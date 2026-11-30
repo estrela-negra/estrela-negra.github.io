@@ -104,7 +104,9 @@ def recorte(src, dst, box=None, w=1400):
 L = B + "/motion/INSTAGRAM/LOTE5/fotos/"
 recorte(L + "T1412_saturno_aneis_cassini.jpg", OUT + "img/hero.jpg")
 recorte(L + "T2012_webb_espelho.jpg", OUT + "img/webb.jpg")
-recorte(B + "/motion/reels_23/00_IMAGENS/c01_lua_cruzando_terra_dscovr.jpg", OUT + "img/sobre.jpg")
+FC = B + "/motion/INSTAGRAM/FOTO_DO_CEU/img/"
+recorte(FC + "f04_aneldosul_webb.jpg", OUT + "img/sobre.jpg", w=2200)  # Nebulosa do Anel do Sul, Webb (weic2207b) · pedido do Bruno 30/11/2026
+recorte(FC + "f02_carina_webb.jpg", OUT + "img/home_carina.jpg", w=2400)  # Penhascos Cósmicos de Carina, Webb (weic2205a)
 recorte(B + "/motion/INSTAGRAM/FOTO_DO_CEU/img/f05_jupiter_webb.jpg", OUT + "img/parceria.jpg", w=700)
 recorte(B + "/motion/apresentacao_2026/00_IMAGENS/bruno_1.png", OUT + "img/bruno.jpg", box=(70, 40, 578, 548), w=640)
 lg = Image.open(B + "/assets/marca/original_2020/logo_estrela_negra_transparente.png").convert("RGBA"); lg.thumbnail((520, 520)); lg.save(OUT + "img/logo.png")
@@ -440,6 +442,7 @@ CSS += """
 .hero:has(.img.foto){position:relative;min-height:560px!important;grid-template-columns:minmax(0,1fr)}
 .hero:has(.img.foto)>div:first-child{position:relative;z-index:2;max-width:560px}
 .hero .img.foto{position:absolute;z-index:1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;min-height:0!important;background-size:cover;background-position:70% center}
+.hero .img.foto .cred{position:absolute;z-index:3;right:calc(50vw - 50% + 0px);right:max(24px,calc((100vw - 1180px)/2));bottom:18px;font-size:10px;letter-spacing:.12em;color:rgba(241,238,233,.55)}
 .hero .img.foto:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0A090E 0%,rgba(10,9,14,.92) 28%,rgba(10,9,14,.55) 52%,rgba(10,9,14,.08) 78%,rgba(10,9,14,0) 100%),linear-gradient(180deg,#0A090E 0%,rgba(10,9,14,0) 14%,rgba(10,9,14,0) 86%,#0A090E 100%)}
 @media (max-width:820px){.hero:has(.img.foto){min-height:480px!important}.hero .img.foto{background-position:65% center}.hero .img.foto:after{background:linear-gradient(180deg,#0A090E 0%,rgba(10,9,14,.35) 30%,rgba(10,9,14,.85) 70%,#0A090E 100%)}.hero .img.luz{height:240px}}
 """
@@ -502,12 +505,12 @@ def it(d, raiz):
 def cta_eq(raiz, txt="Binóculos, telescópios e livros que o canal indica, com o que cada um mostra e o limite de cada um."):
     if not COM_LOJA: return ""
     return '<div class="w"><aside class="ctaeq"><div><span class="rot">Equipamentos</span><h3>Quer ver o céu <span>com os próprios olhos?</span></h3><p>%s</p></div><a class="bt" href="%sequipamentos/">Ver indicações</a></aside></div>' % (txt, raiz)
-def topo_hero(rot, titulo, texto, arte, extra="", alt="420px"):
-    return '<div class="w"><section class="hero" style="min-height:%s"><div><span class="rot">%s</span><h1 class="marca-h">%s</h1>%s%s</div><div class="img %s" style="background-image:url(%s)"></div></section></div></div>' % (alt, rot, titulo, '<p class="lead">%s</p>' % texto if texto else "", extra, "luz" if ("anel" in arte or "hero_" in arte) else "foto", arte)
+def topo_hero(rot, titulo, texto, arte, extra="", alt="420px", cred=""):
+    return '<div class="w"><section class="hero" style="min-height:%s"><div><span class="rot">%s</span><h1 class="marca-h">%s</h1>%s%s</div><div class="img %s" style="background-image:url(%s)">%s</div></section></div></div>' % (alt, rot, titulo, '<p class="lead">%s</p>' % texto if texto else "", extra, "luz" if ("anel" in arte or "hero_" in arte) else "foto", arte, '<span class="cred">%s</span>' % cred if cred else "")
 # ------------------------------------------------------------------ início
 desc0 = "Vídeos de astronomia com fonte: o que se sabe, o que está em debate e de onde vem cada número."
 h = [cabeca("Estrela Negra · astronomia com fonte", desc0, URL, OG["inicio"], "website", "", "")]
-h.append(topo_hero("Canal de astronomia", "Estrela<br><span>Negra</span>", "Buracos negros, estrelas, missões e descobertas. <b>O que já é certo, o que ainda está em debate e de onde vem cada número.</b>", "img/hero_anel.jpg", '<a class="bt" href="%s?sub_confirmation=1">Inscreva-se no canal</a><a class="bt lin" href="episodios/">Ver episódios</a><div class="numeros"><div><b>%d</b><span>Episódios</span></div><div><b>%d</b><span>Fontes citadas</span></div><div><b>1</b><span>Foto do céu por dia</span></div></div>' % (YT, len(DADOS), NFONTES), "620px"))
+h.append(topo_hero("Canal de astronomia", "Estrela<br><span>Negra</span>", "Buracos negros, estrelas, missões e descobertas. <b>O que já é certo, o que ainda está em debate e de onde vem cada número.</b>", "img/home_carina.jpg", '<a class="bt" href="%s?sub_confirmation=1">Inscreva-se no canal</a><a class="bt lin" href="episodios/">Ver episódios</a><div class="numeros"><div><b>%d</b><span>Episódios</span></div><div><b>%d</b><span>Fontes citadas</span></div><div><b>1</b><span>Foto do céu por dia</span></div></div>' % (YT, len(DADOS), NFONTES), "620px", cred="Penhascos Cósmicos de Carina · NASA, ESA, CSA, STScI (James Webb)"))
 if JORNAL:
     n = JORNAL[0]; nimg = "jornal/img/%s.jpg" % n["data"]
     ant = "".join('<a href="%s"><span>%s · %s</span><b>%s</b></a>' % (ed_url(x), data_ext(x["data"], False), e(x["chapeu"]), e(x["titulo"])) for x in JORNAL[1:4])
@@ -550,7 +553,7 @@ h.append(rodape("../")); open(OUT + "fotos/index.html", "w", encoding="utf-8").w
 # ------------------------------------------------------------------ sobre
 os.makedirs(OUT + "sobre")
 h = [cabeca("Sobre · Estrela Negra", desc0, URL + "sobre/", OG["sobre"], "website", "../", "sobre/")]
-h.append(topo_hero("Sobre o canal", "Astronomia<br><span>com fonte</span>", "Um canal sobre o universo que diz o que é certo, o que é debate e o que é hipótese.", "../img/sobre.jpg"))
+h.append(topo_hero("Sobre o canal", "Astronomia<br><span>com fonte</span>", "Um canal sobre o universo que diz o que é certo, o que é debate e o que é hipótese.", "../img/sobre.jpg", cred="Nebulosa do Anel do Sul · NASA, ESA, CSA, STScI (James Webb)"))
 h.append('<div class="w"><section class="secao c"><span class="rot">Galeria</span><h2 class="tit c">O céu visto pelos <span>telescópios</span></h2><div class="fotos">%s</div></section></div>' % "".join('<img src="../%s" alt="Foto de telescópio" loading="lazy">' % x for x in IG[:5]))
 h.append('<div class="w"><section class="secao c en-numeros-sec"><span class="rot">Em números</span><h2 class="tit c">O Estrela Negra <span>até agora</span></h2><div id="en-numeros" class="en-nums" data-raiz="../"></div><p class="en-nota">Os números do YouTube se atualizam sozinhos.</p></section></div>'
          '<style>.en-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin-top:44px;text-align:center}.en-num b{display:block;font-family:Newsreader,serif;font-weight:300;font-size:clamp(46px,7vw,84px);line-height:1;color:var(--tx)}.en-num span{display:block;margin-top:12px;font:700 11px "Space Grotesk",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--rx)}.en-num i{display:block;margin-top:6px;font-style:normal;font-size:12px;color:var(--mu)}.en-nota{margin-top:28px;font-size:12px;color:var(--mu);text-align:center}</style><script src="../assets/numeros.js" defer></script>')
