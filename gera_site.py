@@ -106,7 +106,8 @@ recorte(L + "T1412_saturno_aneis_cassini.jpg", OUT + "img/hero.jpg")
 recorte(L + "T2012_webb_espelho.jpg", OUT + "img/webb.jpg")
 FC = B + "/motion/INSTAGRAM/FOTO_DO_CEU/img/"
 recorte(FC + "f04_aneldosul_webb.jpg", OUT + "img/sobre.jpg", w=2200)  # Nebulosa do Anel do Sul, Webb (weic2207b) · pedido do Bruno 30/11/2026
-recorte(FC + "f02_carina_webb.jpg", OUT + "img/home_carina.jpg", w=2400)  # Penhascos Cósmicos de Carina, Webb (weic2205a)
+recorte(FC + "f04_aneldosul_webb copiar.jpg", OUT + "img/home_anelsul.jpg", w=2600)  # Anel do Sul em versão larga (Bruno, 30/11/2026: "coloque essa foto na home")
+recorte(FC + "f10_tarantula_webb.jpg", OUT + "img/fotos_tarantula.jpg", w=2400)  # Nebulosa da Tarântula, Webb (weic2212a) · topo de Fotos do céu
 recorte(B + "/motion/INSTAGRAM/FOTO_DO_CEU/img/f05_jupiter_webb.jpg", OUT + "img/parceria.jpg", w=700)
 recorte(B + "/motion/apresentacao_2026/00_IMAGENS/bruno_1.png", OUT + "img/bruno.jpg", box=(70, 40, 578, 548), w=640)
 lg = Image.open(B + "/assets/marca/original_2020/logo_estrela_negra_transparente.png").convert("RGBA"); lg.thumbnail((520, 520)); lg.save(OUT + "img/logo.png")
@@ -506,11 +507,11 @@ def cta_eq(raiz, txt="Binóculos, telescópios e livros que o canal indica, com 
     if not COM_LOJA: return ""
     return '<div class="w"><aside class="ctaeq"><div><span class="rot">Equipamentos</span><h3>Quer ver o céu <span>com os próprios olhos?</span></h3><p>%s</p></div><a class="bt" href="%sequipamentos/">Ver indicações</a></aside></div>' % (txt, raiz)
 def topo_hero(rot, titulo, texto, arte, extra="", alt="420px", cred=""):
-    return '<div class="w"><section class="hero" style="min-height:%s"><div><span class="rot">%s</span><h1 class="marca-h">%s</h1>%s%s</div><div class="img %s" style="background-image:url(%s)">%s</div></section></div></div>' % (alt, rot, titulo, '<p class="lead">%s</p>' % texto if texto else "", extra, "luz" if ("anel" in arte or "hero_" in arte) else "foto", arte, '<span class="cred">%s</span>' % cred if cred else "")
+    return '<div class="w"><section class="hero" style="min-height:%s"><div><span class="rot">%s</span><h1 class="marca-h">%s</h1>%s%s</div><div class="img %s" style="background-image:url(%s)">%s</div></section></div></div>' % (alt, rot, titulo, '<p class="lead">%s</p>' % texto if texto else "", extra, "luz" if arte.rsplit("/", 1)[-1] in ("hero_anel.jpg", "anel_pag.jpg") else "foto", arte, '<span class="cred">%s</span>' % cred if cred else "")
 # ------------------------------------------------------------------ início
 desc0 = "Vídeos de astronomia com fonte: o que se sabe, o que está em debate e de onde vem cada número."
 h = [cabeca("Estrela Negra · astronomia com fonte", desc0, URL, OG["inicio"], "website", "", "")]
-h.append(topo_hero("Canal de astronomia", "Estrela<br><span>Negra</span>", "Buracos negros, estrelas, missões e descobertas. <b>O que já é certo, o que ainda está em debate e de onde vem cada número.</b>", "img/home_carina.jpg", '<a class="bt" href="%s?sub_confirmation=1">Inscreva-se no canal</a><a class="bt lin" href="episodios/">Ver episódios</a><div class="numeros"><div><b>%d</b><span>Episódios</span></div><div><b>%d</b><span>Fontes citadas</span></div><div><b>1</b><span>Foto do céu por dia</span></div></div>' % (YT, len(DADOS), NFONTES), "620px", cred="Penhascos Cósmicos de Carina · NASA, ESA, CSA, STScI (James Webb)"))
+h.append(topo_hero("Canal de astronomia", "Estrela<br><span>Negra</span>", "Buracos negros, estrelas, missões e descobertas. <b>O que já é certo, o que ainda está em debate e de onde vem cada número.</b>", "img/home_anelsul.jpg", '<a class="bt" href="%s?sub_confirmation=1">Inscreva-se no canal</a><a class="bt lin" href="episodios/">Ver episódios</a><div class="numeros"><div><b>%d</b><span>Episódios</span></div><div><b>%d</b><span>Fontes citadas</span></div><div><b>1</b><span>Foto do céu por dia</span></div></div>' % (YT, len(DADOS), NFONTES), "620px", cred="Nebulosa do Anel do Sul · NASA, ESA, CSA, STScI (James Webb)"))
 if JORNAL:
     n = JORNAL[0]; nimg = "jornal/img/%s.jpg" % n["data"]
     ant = "".join('<a href="%s"><span>%s · %s</span><b>%s</b></a>' % (ed_url(x), data_ext(x["data"], False), e(x["chapeu"]), e(x["titulo"])) for x in JORNAL[1:4])
@@ -547,7 +548,7 @@ for k, x in enumerate(FC):
     FOTOS.append(x)
     cards.append('<a class="foto" href="%s/" data-c="%s"><img src="../img/fc_%02d.jpg" alt="%s" loading="lazy"><div class="tl"><b>%s</b><span class="tag" style="color:var(--rx)">%s</span></div><p>%s %s</p><p class="cr">Imagem: %s</p></a>' % (x["sl"], e(x["tag"].upper()), k, e(x["titulo"]), e(x["num"]), e(tel), e(x["l1"].rstrip('.') + '.'), e(x["l2"].rstrip('.') + '.'), e(x["cred"])))
 h = [cabeca("Fotos do céu · Estrela Negra", "Fotos dos telescópios James Webb, Hubble, ESO e outros, explicadas.", URL + "fotos/", OG["fotos"], "website", "../", "fotos/")]
-h.append('<div class="w"><section class="hero" style="min-height:420px"><div><span class="rot">James Webb · Hubble · ESO</span><h1 class="marca-h" style="font-size:84px">Fotos<br><span>do céu</span></h1><p>As imagens mais bonitas dos telescópios, explicadas: o que é cada parte, a que distância está e o que as cores querem dizer.</p></div><div class="img foto" style="background-image:url(../img/fc_00.jpg)"></div></section></div></div>')
+h.append('<div class="w"><section class="hero" style="min-height:420px"><div><span class="rot">James Webb · Hubble · ESO</span><h1 class="marca-h" style="font-size:84px">Fotos<br><span>do céu</span></h1><p>As imagens mais bonitas dos telescópios, explicadas: o que é cada parte, a que distância está e o que as cores querem dizer.</p></div><div class="img foto" style="background-image:url(../img/fotos_tarantula.jpg)"><span class="cred">Nebulosa da Tarântula · NASA, ESA, CSA, STScI (James Webb)</span></div></section></div></div>')
 h.append('<div class="w"><section class="lista"><span class="rot">Galeria</span><h2 class="tit2">Uma foto por dia, <span style="color:var(--rx)">explicada</span></h2><div class="filtros" data-alvo=".g3 .foto"><button class="on" data-f="">Todas</button><button data-f="WEBB">James Webb</button><button data-f="HUBBLE">Hubble</button><button data-f="ESO">ESO</button><button data-f="CHANDRA">Chandra</button></div><div class="g3">%s</div></section></div>' % "".join(cards) + FILT_JS)
 h.append(rodape("../")); open(OUT + "fotos/index.html", "w", encoding="utf-8").write("\n".join(h))
 # ------------------------------------------------------------------ sobre
