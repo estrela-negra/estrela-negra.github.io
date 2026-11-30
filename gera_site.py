@@ -432,6 +432,14 @@ MOB = """
 .bt.lin{margin:12px 0 0}
 .trio{grid-template-columns:minmax(0,1fr)}.manchete,.anteriores{grid-template-columns:minmax(0,1fr)}.mast{flex-direction:column;align-items:flex-start}.mast .ed{text-align:left}.mast .nome{font-size:34px}.manchete h2,.art h1{font-size:32px}.art .corpo2 p{font-size:19px}.acervo a{grid-template-columns:minmax(0,1fr);gap:4px}.ctaeq{flex-direction:column;align-items:flex-start;padding:28px 22px}.g3l{grid-template-columns:minmax(0,1fr)}.navv{grid-template-columns:minmax(0,1fr)}.lado{position:static}.rod .w2 .w{height:auto;padding:16px 20px;flex-direction:column;gap:10px}
 """
+CSS += """
+/* imagens do topo sem borda esfumada (Bruno, 30/11/2026) */
+.hero .img{-webkit-mask-image:none!important;mask-image:none!important}
+.hero .img.luz{mix-blend-mode:lighten;background-size:contain;background-repeat:no-repeat;background-position:center}
+.hero .img.foto{align-self:center;justify-self:end;width:100%;max-width:540px;aspect-ratio:4/3;min-height:0!important;height:auto;border-radius:18px;background-size:cover;background-position:center;box-shadow:0 0 0 1px rgba(168,139,255,.28),0 18px 40px rgba(0,0,0,.45)}
+.hero:has(.img.foto){column-gap:64px}
+@media (max-width:820px){.hero .img.foto{justify-self:stretch;max-width:none;width:auto;aspect-ratio:16/10;margin-top:28px;border-radius:14px}.hero .img.luz{height:240px}}
+"""
 for f_ in ("hero_anel.jpg", "anel_pag.jpg", "feixe.jpg", "bruno_anel.jpg", "bruno_foto.jpg", "grao.png"): shutil.copy(AQUI + "/arte/" + f_, OUT + "img/" + f_)
 # ---- refinamento LUZ (27/11/2026): aproxima o site da identidade dos posts (Space Grotesk fina, rótulos espaçados, grão, luz roxa)
 CSS += """
@@ -492,7 +500,7 @@ def cta_eq(raiz, txt="Binóculos, telescópios e livros que o canal indica, com 
     if not COM_LOJA: return ""
     return '<div class="w"><aside class="ctaeq"><div><span class="rot">Equipamentos</span><h3>Quer ver o céu <span>com os próprios olhos?</span></h3><p>%s</p></div><a class="bt" href="%sequipamentos/">Ver indicações</a></aside></div>' % (txt, raiz)
 def topo_hero(rot, titulo, texto, arte, extra="", alt="420px"):
-    return '<div class="w"><section class="hero" style="min-height:%s"><div><span class="rot">%s</span><h1 class="marca-h">%s</h1>%s%s</div><div class="img" style="background-image:url(%s)"></div></section></div></div>' % (alt, rot, titulo, '<p class="lead">%s</p>' % texto if texto else "", extra, arte)
+    return '<div class="w"><section class="hero" style="min-height:%s"><div><span class="rot">%s</span><h1 class="marca-h">%s</h1>%s%s</div><div class="img %s" style="background-image:url(%s)"></div></section></div></div>' % (alt, rot, titulo, '<p class="lead">%s</p>' % texto if texto else "", extra, "luz" if ("anel" in arte or "hero_" in arte) else "foto", arte)
 # ------------------------------------------------------------------ início
 desc0 = "Vídeos de astronomia com fonte: o que se sabe, o que está em debate e de onde vem cada número."
 h = [cabeca("Estrela Negra · astronomia com fonte", desc0, URL, OG["inicio"], "website", "", "")]
@@ -533,7 +541,7 @@ for k, x in enumerate(FC):
     FOTOS.append(x)
     cards.append('<a class="foto" href="%s/" data-c="%s"><img src="../img/fc_%02d.jpg" alt="%s" loading="lazy"><div class="tl"><b>%s</b><span class="tag" style="color:var(--rx)">%s</span></div><p>%s %s</p><p class="cr">Imagem: %s</p></a>' % (x["sl"], e(x["tag"].upper()), k, e(x["titulo"]), e(x["num"]), e(tel), e(x["l1"].rstrip('.') + '.'), e(x["l2"].rstrip('.') + '.'), e(x["cred"])))
 h = [cabeca("Fotos do céu · Estrela Negra", "Fotos dos telescópios James Webb, Hubble, ESO e outros, explicadas.", URL + "fotos/", OG["fotos"], "website", "../", "fotos/")]
-h.append('<div class="w"><section class="hero" style="min-height:420px"><div><span class="rot">James Webb · Hubble · ESO</span><h1 class="marca-h" style="font-size:84px">Fotos<br><span>do céu</span></h1><p>As imagens mais bonitas dos telescópios, explicadas: o que é cada parte, a que distância está e o que as cores querem dizer.</p></div><div class="img" style="background-image:url(../img/fc_00.jpg)"></div></section></div></div>')
+h.append('<div class="w"><section class="hero" style="min-height:420px"><div><span class="rot">James Webb · Hubble · ESO</span><h1 class="marca-h" style="font-size:84px">Fotos<br><span>do céu</span></h1><p>As imagens mais bonitas dos telescópios, explicadas: o que é cada parte, a que distância está e o que as cores querem dizer.</p></div><div class="img foto" style="background-image:url(../img/fc_00.jpg)"></div></section></div></div>')
 h.append('<div class="w"><section class="lista"><span class="rot">Galeria</span><h2 class="tit2">Uma foto por dia, <span style="color:var(--rx)">explicada</span></h2><div class="filtros" data-alvo=".g3 .foto"><button class="on" data-f="">Todas</button><button data-f="WEBB">James Webb</button><button data-f="HUBBLE">Hubble</button><button data-f="ESO">ESO</button><button data-f="CHANDRA">Chandra</button></div><div class="g3">%s</div></section></div>' % "".join(cards) + FILT_JS)
 h.append(rodape("../")); open(OUT + "fotos/index.html", "w", encoding="utf-8").write("\n".join(h))
 # ------------------------------------------------------------------ sobre
