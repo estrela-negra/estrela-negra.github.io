@@ -106,7 +106,7 @@ L = B + "/motion/INSTAGRAM/LOTE5/fotos/"
 recorte(L + "T1412_saturno_aneis_cassini.jpg", OUT + "img/hero.jpg")
 recorte(L + "T2012_webb_espelho.jpg", OUT + "img/webb.jpg")
 FC = B + "/motion/INSTAGRAM/FOTO_DO_CEU/img/"
-recorte(FC + "f04_aneldosul_webb.jpg", OUT + "img/sobre.jpg", w=2200)  # Nebulosa do Anel do Sul, Webb (weic2207b) · pedido do Bruno 30/11/2026
+recorte(FC + "f15_smacs0723_webb.jpg", OUT + "img/sobre.jpg", w=2400)  # Nebulosa do Anel do Sul, Webb (weic2207b) · pedido do Bruno 30/11/2026
 recorte(FC + "f04_aneldosul_webb copiar.jpg", OUT + "img/home_anelsul.jpg", w=2600)  # Anel do Sul em versão larga (Bruno, 30/11/2026: "coloque essa foto na home")
 recorte(FC + "f10_tarantula_webb.jpg", OUT + "img/fotos_tarantula.jpg", w=2400)  # Nebulosa da Tarântula, Webb (weic2212a) · topo de Fotos do céu
 recorte(B + "/motion/INSTAGRAM/FOTO_DO_CEU/img/f05_jupiter_webb.jpg", OUT + "img/parceria.jpg", w=700)
@@ -564,7 +564,7 @@ h.append(rodape("../")); open(OUT + "fotos/index.html", "w", encoding="utf-8").w
 # ------------------------------------------------------------------ sobre
 os.makedirs(OUT + "sobre")
 h = [cabeca("Sobre · Estrela Negra", desc0, URL + "sobre/", OG["sobre"], "website", "../", "sobre/")]
-h.append(topo_hero("Sobre o canal", "Astronomia<br><span>com fonte</span>", "Um canal sobre o universo que diz o que é certo, o que é debate e o que é hipótese.", "../img/sobre.jpg", cred="Nebulosa do Anel do Sul · NASA, ESA, CSA, STScI (James Webb)"))
+h.append(topo_hero("Sobre o canal", "Astronomia<br><span>com fonte</span>", "Um canal sobre o universo que diz o que é certo, o que é debate e o que é hipótese.", "../img/sobre.jpg", cred="Primeiro Campo Profundo do Webb (SMACS 0723) · NASA, ESA, CSA, STScI (James Webb)"))
 h.append('<div class="w"><section class="secao c"><span class="rot">Galeria</span><h2 class="tit c">O céu visto pelos <span>telescópios</span></h2><div class="fotos">%s</div></section></div>' % "".join('<img src="../%s" alt="Foto de telescópio" loading="lazy">' % x for x in IG[:5]))
 h.append('<div class="w"><section class="secao c en-numeros-sec"><span class="rot">Em números</span><h2 class="tit c">O Estrela Negra <span>até agora</span></h2><div id="en-numeros" class="en-nums" data-raiz="../"></div><p class="en-nota">Os números do YouTube se atualizam sozinhos.</p></section></div>'
          '<style>.en-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin-top:44px;text-align:center}.en-num b{display:block;font-family:Newsreader,serif;font-weight:300;font-size:clamp(46px,7vw,84px);line-height:1;color:var(--tx)}.en-num span{display:block;margin-top:12px;font:700 11px "Space Grotesk",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--rx)}.en-num i{display:block;margin-top:6px;font-style:normal;font-size:12px;color:var(--mu)}.en-nota{margin-top:28px;font-size:12px;color:var(--mu);text-align:center}</style><script src="../assets/numeros.js" defer></script>')
