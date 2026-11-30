@@ -548,7 +548,7 @@ for k, x in enumerate(FC):
     shutil.copy(x["foto"], OUT + "img/fc_orig_%02d.jpg" % k)  # resolução original, sem recompressão
     FOTOS.append(x)
     cards.append('<a class="foto" href="%s/" data-c="%s"><img src="../img/fc_%02d.jpg" alt="%s" loading="lazy"><div class="tl"><b>%s</b><span class="tag" style="color:var(--rx)">%s</span></div><p>%s %s</p><p class="cr">Imagem: %s</p></a>' % (x["sl"], e(x["tag"].upper()), k, e(x["titulo"]), e(x["num"]), e(tel), e(x["l1"].rstrip('.') + '.'), e(x["l2"].rstrip('.') + '.'), e(x["cred"])))
-# galeria: só fotos com data até hoje, a mais recente primeiro (Bruno, 30/11/2026: "sempre deixe a última foto por primeiro... pra sempre estar atualizado")
+# galeria: todas as fotos, a mais recente primeiro (Bruno, 30/11/2026: "sempre deixe a última foto por primeiro... pra sempre estar atualizado")
 def _data_fc(x):
     try:
         d_, m_ = [int(v) for v in x.get("data", "").split("/")[:2]]
@@ -556,7 +556,7 @@ def _data_fc(x):
     except Exception:
         return datetime.date(2026, 11, 1)
 _hoje = datetime.date.today()
-GAL = sorted([(x, c_) for x, c_ in zip(FOTOS, cards) if _data_fc(x) <= _hoje], key=lambda t: _data_fc(t[0]), reverse=True)
+GAL = sorted(zip(FOTOS, cards), key=lambda t: _data_fc(t[0]), reverse=True)  # todas as fotos, a de data mais recente primeiro
 h = [cabeca("Fotos do céu · Estrela Negra", "Fotos dos telescópios James Webb, Hubble, ESO e outros, explicadas.", URL + "fotos/", OG["fotos"], "website", "../", "fotos/")]
 h.append('<div class="w"><section class="hero" style="min-height:420px"><div><span class="rot">James Webb · Hubble · ESO</span><h1 class="marca-h" style="font-size:84px">Fotos<br><span>do céu</span></h1><p>As imagens mais bonitas dos telescópios, explicadas: o que é cada parte, a que distância está e o que as cores querem dizer.</p></div><div class="img foto" style="background-image:url(../img/fotos_tarantula.jpg)"><span class="cred">Nebulosa da Tarântula · NASA, ESA, CSA, STScI (James Webb)</span></div></section></div></div>')
 h.append('<div class="w"><section class="lista"><span class="rot">Galeria</span><h2 class="tit2">Uma foto por dia, <span style="color:var(--rx)">explicada</span></h2><div class="filtros" data-alvo=".g3 .foto"><button class="on" data-f="">Todas</button><button data-f="WEBB">James Webb</button><button data-f="HUBBLE">Hubble</button><button data-f="ESO">ESO</button><button data-f="CHANDRA">Chandra</button></div><div class="g3">%s</div></section></div>' % "".join(c_ for _, c_ in GAL) + FILT_JS)
