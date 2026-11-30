@@ -173,9 +173,9 @@ OG = {"inicio": cartao("inicio", "Canal de astronomia", "Astronomia com fonte: o
       "contato": cartao("contato", "Contato", "Fale com a gente: dúvidas, temas e parcerias", L5 + "T2012_webb_espelho.jpg")}
 NFONTES = sum(len(d["fontes"]) for d in DADOS)
 # ------------------------------------------------------------------ estilo
-CSS = """:root{--esc:#0A090E;--esc2:#060509;--gr:#16141C;--pp:#EEEBE6;--off:#F1EEE9;--tx:#16141C;--mu:#6F6B77;--mu2:#9C98A5;--ln:#DCD8D2;--lnd:#25222D;--rx:#8762F3;--rxl:#A88BFF;--glow:0 0 28px rgba(135,98,243,.55)}
+CSS = """:root{--esc:#0A090E;--esc2:#060509;--gr:#16141C;--pp:#FFFFFF;--off:#F1EEE9;--tx:#16141C;--mu:#6F6B77;--mu2:#9C98A5;--ln:#E3E1E8;--lnd:#25222D;--rx:#8762F3;--rxl:#A88BFF;--glow:0 0 28px rgba(135,98,243,.55)}
 *{box-sizing:border-box}html{-webkit-font-smoothing:antialiased}
-body{margin:0;background:var(--pp) url(GRAO) repeat;color:var(--tx);font:16px/1.7 'Space Grotesk',system-ui,sans-serif}
+body{margin:0;background:var(--pp);color:var(--tx);font:16px/1.7 'Space Grotesk',system-ui,sans-serif}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .w{max-width:1200px;margin:0 auto;padding:0 48px}
 .escuro{background:var(--esc) url(GRAO) repeat;color:var(--off)}
