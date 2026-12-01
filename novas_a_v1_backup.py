@@ -1,0 +1,186 @@
+# Estrela Negra · site · PARTE A das páginas novas (30/11/2026, pedido "consegue aplicar tudo isso?")
+# Executado por gera_site.py (exec) depois dos auxiliares: redefine o cabeçalho (menu novo) e o rodapé e cria os blocos
+# reaproveitados (céu de hoje, newsletter, quiz, glossário). As páginas em si ficam em novas_b.py.
+AE_JS = "https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"  # versão fixa
+PRONTAS = {"ceu", "ferramentas", "glossario"}  # páginas/blocos já publicados
+_PR = lambda k: k in PRONTAS
+def _menus(ativo):
+    princ = ([("jornal/", "Jornal")] if JORNAL else []) + [("episodios/", "Episódios")] + ([("materias/", "Matérias")] if MATERIAS else []) + [("fotos/", "Fotos do céu")] \
+        + ([("ceu/", "Céu")] if _PR("ceu") else []) + ([("ferramentas/", "Ferramentas")] if _PR("ferramentas") else []) + ([("perguntas/", "Perguntas")] if _PR("perguntas") else [])
+    mais = ([("equipamentos/", "Equipamentos")] if COM_LOJA else []) + [("discussoes/", "Discussões"), ("sobre/", "Sobre")] \
+        + ([("glossario/", "Glossário")] if _PR("glossario") else []) + ([("missoes/", "Missões")] if _PR("missoes") else []) + [("contato/", "Contato")]
+    return princ, mais
+def cabeca(t, d, u, img, tipo, raiz, ativo, ld=""):
+    princ, mais = _menus(ativo)
+    lk = lambda lst: "".join('<a class="%s" href="%s%s">%s</a>' % ("on" if k == ativo else "", raiz, k, n) for k, n in lst)
+    on_mais = any(k == ativo for k, _ in mais)
+    menu = lk(princ) + '<details class="mais%s"><summary>Mais</summary><div class="mais-g">%s</div></details>' % (" on" if on_mais else "", lk(mais))
+    gav = lk([("", "Início")] + princ + mais)
+    return ("""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:type" content="%s"><meta property="og:url" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Estrela Negra"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet"><link rel="icon" href="%simg/icone.png"><link rel="stylesheet" href="%sestilo.css"><link rel="stylesheet" href="%sassets/novas.css"><script src="%sassets/analytics.js" data-en-analytics data-raiz="%s"></script>%s</head><body>
+<div class="topo"><div class="w"><nav class="nav"><a class="logo" href="%s"><img src="%simg/logo_simbolo.png" alt="Estrela Negra"></a><div class="menu">%s</div>%s<details class="mm"><summary aria-label="Menu"><i></i></summary><div class="gav">%s%s</div></details></nav></div>""" % (t, d, u, t, d, img, tipo, u, t, d, img, raiz, raiz, raiz, raiz, raiz, ld, raiz, raiz, menu, SOC, gav, SOC))
+def rodape(raiz):
+    extra = [("ceu/", "O céu de hoje"), ("ferramentas/", "Ferramentas"), ("glossario/", "Glossário"), ("missoes/", "Missões"), ("perguntas/", "Pergunte ao Estrela Negra")]
+    links = "".join('<a href="%s%s">%s</a>' % (raiz, k, n) for k, n in extra if _PR(k.rstrip("/"))) + '<a href="%sprivacidade/">Privacidade</a><a href="%scontato/">Contato</a>' % (raiz, raiz)
+    return """<footer class="rod"><div class="w"><div class="w1"><div><img src="%simg/logo.png" alt="Estrela Negra"><div>Astronomia com fonte: o que é certo, o que é debate<br>e de onde vem cada número.</div>%s</div><div class="plat"><a href="%s">YouTube</a><a href="%s">Instagram</a><a href="%s">TikTok</a></div><a class="bt" href="%scontato/">Entre em contato</a></div><nav class="rod-lk">%s</nav></div>
+<div class="w2"><div class="w"><span>Estrela Negra © 2026 · feito por Bruno Porciúncula · site produzido com auxílio da Inteligência da Anthropic</span><span>Imagens: NASA · ESA · ESO e créditos em cada página</span><span class="sim"></span></div></div></footer></body></html>""" % (raiz, SOC, YT, INSTA, TT, raiz, links)
+CEU_EVT = json.load(open(AQUI + "/dados/ceu_eventos.json", encoding="utf-8"))
+def ceu_bloco(raiz, modo="resumo"):
+    """'O céu de hoje no Brasil': calculado no navegador (assets/ceu.js + astronomy-engine)"""
+    evs = [{k: x[k] for k in ("data", "hora", "titulo", "texto", "fonte_nome", "fonte_url")} for x in CEU_EVT]
+    return ('<div id="en-ceu" class="en-ceu" data-modo="%s" data-raiz="%s"><p class="en-off">Calculando o céu de hoje…</p></div>'
+            '<script type="application/json" id="en-ceu-eventos">%s</script><script src="%s" defer></script><script src="%sassets/ceu.js" defer></script>'
+            % (modo, raiz, json.dumps(evs, ensure_ascii=False).replace("</", "<\\/"), AE_JS, raiz))
+def ceu_home():
+    if not _PR("ceu"): return ""
+    return '<section class="escuro ceu-home"><div class="w"><div class="secao" style="padding:96px 0"><span class="rot">O céu de hoje no Brasil</span><h2 class="tit">Olhe para cima <span>hoje à noite</span></h2>%s</div></div></section>' % ceu_bloco("")
+NOVAS_URLS = []  # páginas novas para o sitemap (preenchido em novas_b.py)
+FERR_MAT = {"voyager-1-dia-luz": ("luz", "Onde estaria a luz que saiu da Terra agora", "Veja em tempo real quanto a luz demora para chegar à Lua, ao Sol, a Marte e à Voyager 1."),
+            "bepicolombo-mercurio": ("escala", "O Sistema Solar em escala", "Role do Sol até Mercúrio e além, com as distâncias reais."),
+            "kamooalewa-quase-lua": ("escala", "O Sistema Solar em escala", "Veja como a Terra e a Lua são pequenas perto das distâncias do Sistema Solar."),
+            "por-que-nunca-mais-pousamos-na-lua": ("peso", "Quanto você pesaria na Lua?", "Digite o seu peso e compare a Lua com os planetas."),
+            "3i-atlas": ("escala", "O Sistema Solar em escala", "Para ter ideia das distâncias que um cometa interestelar atravessa.")}
+def extras_materia(m):
+    """blocos acrescentados ao fim de cada matéria: ferramenta relacionada, quiz e newsletter"""
+    h = ""
+    f = FERR_MAT.get(m["slug"])
+    if f and _PR("ferramentas"): h += '<a class="lermat" style="margin-top:44px" href="../../ferramentas/%s/"><div><span>Ferramenta interativa</span><b>%s</b><p style="margin:4px 0 0;font-size:14px;color:var(--mu)">%s</p></div><i>→</i></a>' % (f[0], e(f[1]), e(f[2]))
+    if _PR("quiz"): h += quiz_bloco(m)
+    h += news_bloco("../../", "materia")
+    return h
+def quiz_bloco(m): return ""
+def news_bloco(raiz, origem): return ""
+# ------------------------------------------------------------------ glossário ilustrado (item 3)
+# (termo, padrões regex que contam como ocorrência, ícone, definição curta, exemplo/número)
+GLOSS = [
+ ("Ano-luz", r"anos?-luz", "luz", "Distância que a luz percorre em um ano no vácuo: cerca de 9,46 trilhões de quilômetros. É unidade de distância, não de tempo.", "A estrela mais próxima do Sol, Próxima Centauri, está a cerca de 4,2 anos-luz."),
+ ("Dia-luz", r"dias?-luz", "luz", "Distância que a luz percorre em 24 horas: cerca de 25,9 bilhões de quilômetros.", "Em 18/11/2026 a sonda Voyager 1 chegou a um dia-luz da Terra."),
+ ("Unidade astronômica", r"unidades? astronômicas?", "orbita", "A distância média entre a Terra e o Sol, fixada pela União Astronômica Internacional em 149.597.870,7 km. Abreviada como UA.", "Netuno fica a cerca de 30 UA do Sol."),
+ ("Parsec", r"parsecs?", "luz", "Unidade de distância usada por astrônomos: cerca de 3,26 anos-luz. Vem do jeito de medir distância pela paralaxe, o pequeno deslocamento aparente de uma estrela quando a Terra muda de lado na órbita.", "Um quiloparsec (kpc) são mil parsecs."),
+ ("Velocidade da luz", r"velocidade da luz", "luz", "Cerca de 300 mil quilômetros por segundo no vácuo (exatamente 299.792,458 km/s). Nada com massa chega a ela.", "A luz do Sol leva cerca de 8 minutos e 20 segundos para chegar à Terra."),
+ ("Sigma", r"sigmas?|\d+(?:,\d+)? ?σ", "grafico", "Medida estatística de quanto um sinal se destaca do ruído. Quanto mais sigmas, menor a chance de o resultado ser um acaso. Na física, 5 sigma é o padrão para anunciar uma descoberta: cerca de 1 chance em 3,5 milhões de ser flutuação.", "As ondas gravitacionais de 2015 foram detectadas com mais de 5 sigma."),
+ ("Buraco negro", r"buracos? negros?", "buraco", "Região do espaço onde a gravidade é tão forte que nada, nem a luz, consegue sair depois de cruzar o horizonte de eventos. Nasce, por exemplo, do colapso de uma estrela muito grande.", "O buraco negro do centro da Via Láctea tem cerca de 4 milhões de vezes a massa do Sol."),
+ ("Horizonte de eventos", r"horizontes? de eventos", "buraco", "A 'borda sem volta' de um buraco negro: dali para dentro, escapar exigiria ir mais rápido que a luz.", "Não é uma superfície sólida: é um limite no espaço."),
+ ("Estrela de nêutrons", r"estrelas? de nêutrons", "estrela", "O que sobra do núcleo de algumas estrelas que explodiram: uma bola de cerca de 20 km de diâmetro com mais massa que o Sol, feita quase só de nêutrons.", "Uma colher de chá dessa matéria pesaria bilhões de toneladas na Terra."),
+ ("Anã branca", r"anãs? brancas?", "estrela", "O núcleo quente e compacto que fica quando uma estrela como o Sol esgota o combustível e solta as camadas de fora. Tem mais ou menos o tamanho da Terra.", "Esse deve ser o destino do Sol daqui a uns 5 bilhões de anos."),
+ ("Gigante vermelha", r"gigantes? vermelhas?|supergigantes? vermelhas?", "estrela", "Fase em que uma estrela, ao acabar o hidrogênio do núcleo, incha e esfria por fora, ficando avermelhada. As muito grandes são chamadas de supergigantes vermelhas.", "Betelgeuse, no ombro de Órion, é uma supergigante vermelha."),
+ ("Supernova", r"supernovas?", "explosao", "A explosão de uma estrela, que pode brilhar por semanas tanto quanto uma galáxia inteira. Acontece quando uma estrela muito grande colapsa ou quando uma anã branca ganha massa demais.", "Os elementos pesados do nosso corpo foram espalhados por explosões assim."),
+ ("Nebulosa", r"nebulosas?", "nuvem", "Nuvem de gás e poeira no espaço. Algumas são berçários de estrelas; outras são o que sobrou de estrelas que morreram.", "Os Pilares da Criação ficam na Nebulosa da Águia."),
+ ("Galáxia", r"galáxias?", "galaxia", "Conjunto enorme de estrelas, gás, poeira e matéria escura unidos pela gravidade. A nossa é a Via Láctea, com algumas centenas de bilhões de estrelas.", "A galáxia grande mais próxima, Andrômeda, está a cerca de 2,5 milhões de anos-luz."),
+ ("Exoplaneta", r"exoplanetas?|planetas? fora do Sistema Solar", "planeta", "Planeta que gira em volta de outra estrela que não o Sol.", "Mais de 6 mil exoplanetas já foram confirmados, segundo o arquivo da NASA."),
+ ("Espectro", r"espectros?|espectroscopia", "espectro", "A luz de um objeto separada em cores (comprimentos de onda), como num arco-íris. As linhas escuras ou brilhantes do espectro dizem do que o objeto é feito, a temperatura e se ele se afasta ou se aproxima.", "É assim que se sabe a composição de estrelas sem ir até elas."),
+ ("Redshift", r"redshift|desvio para o vermelho", "espectro", "Desvio da luz para o vermelho: quando um objeto se afasta, ou quando o próprio espaço se expande, as ondas de luz chegam esticadas. Quanto maior o redshift, mais longe e mais antigo o que a gente vê.", "As galáxias mais distantes vistas pelo James Webb têm redshift acima de 10."),
+ ("Infravermelho", r"infravermelh[oa]s?", "espectro", "Luz com comprimento de onda maior que o do vermelho, invisível aos nossos olhos. Atravessa poeira e mostra objetos frios ou muito distantes.", "O telescópio James Webb observa principalmente no infravermelho."),
+ ("Matéria escura", r"matéria escura", "galaxia", "Matéria que não emite nem bloqueia luz, mas tem gravidade: é percebida pelo jeito como as galáxias giram e desviam a luz. Ninguém sabe ainda do que é feita.", "Deve haver cerca de cinco vezes mais matéria escura que matéria comum."),
+ ("Energia escura", r"energia escura", "expansao", "Nome dado à causa desconhecida de o universo estar se expandindo cada vez mais rápido.", "A aceleração foi descoberta em 1998, medindo supernovas distantes."),
+ ("Big Bang", r"Big Bang", "expansao", "O modelo de que o universo começou muito quente e denso, há cerca de 13,8 bilhões de anos, e vem se expandindo e esfriando desde então.", "Não foi uma explosão num ponto: o próprio espaço se expandiu."),
+ ("Radiação cósmica de fundo", r"radiação cósmica de fundo|radiação de fundo", "expansao", "A luz mais antiga que dá para ver, liberada cerca de 380 mil anos depois do Big Bang. Hoje chega como micro-ondas de todas as direções do céu.", "Ela tem uma temperatura de cerca de 2,7 graus acima do zero absoluto."),
+ ("Ondas gravitacionais", r"ondas? gravitaciona(?:l|is)", "onda", "Ondulações no próprio espaço-tempo, criadas por massas muito grandes se movendo com violência, como dois buracos negros se fundindo.", "Previstas por Einstein em 1916, foram detectadas pela primeira vez pelo LIGO em 2015."),
+ ("Relatividade geral", r"relatividade geral", "onda", "A teoria da gravidade de Einstein (1915): massa e energia curvam o espaço e o tempo, e essa curvatura é o que sentimos como gravidade.", "O GPS precisa corrigir os relógios dos satélites por causa dela."),
+ ("Órbita", r"órbitas?", "orbita", "O caminho que um corpo faz em volta de outro, preso pela gravidade.", "A Terra leva um ano para completar uma órbita em volta do Sol."),
+ ("Quase-lua", r"quase-luas?|quasi-satélites?", "orbita", "Asteroide que gira em volta do Sol num ritmo tão parecido com o da Terra que, visto daqui, parece andar em volta do nosso planeta. Não é uma lua de verdade: não está preso à Terra.", "Kamo'oalewa é uma quase-lua da Terra."),
+ ("Asteroide", r"asteroides?", "rocha", "Corpo rochoso ou metálico que gira em volta do Sol, menor que um planeta e sem a cauda dos cometas.", "A maioria fica no cinturão entre Marte e Júpiter."),
+ ("Cometa", r"cometas?", "cometa", "Bloco de gelo e poeira que, ao se aproximar do Sol, solta gás e forma uma cabeleira e caudas.", "O 3I/ATLAS é o terceiro objeto vindo de fora do Sistema Solar já descoberto."),
+ ("Objeto interestelar", r"(?:objetos?|cometas?|visitantes?) interestela(?:r|res)", "cometa", "Corpo que veio de fora do Sistema Solar, em trajetória que não está presa ao Sol.", "Só três foram descobertos até 2026: 'Oumuamua, Borisov e 3I/ATLAS."),
+ ("Magnitude", r"magnitudes?", "grafico", "Escala de brilho dos astros vista daqui. É ao contrário do que parece: quanto menor o número, mais brilhante. A olho nu, em céu escuro, dá para ver até cerca de magnitude 6.", "Vênus chega a magnitude −4,9; Sírius, a estrela mais brilhante da noite, a −1,5."),
+ ("Constelação", r"constelaç(?:ão|ões)", "estrela", "Uma das 88 regiões em que a União Astronômica Internacional divide o céu, com os desenhos de estrelas que lhes dão nome.", "Órion, o Escorpião e o Cruzeiro do Sul são constelações."),
+ ("Solstício", r"solstícios?", "orbita", "Momento do ano em que o Sol atinge o ponto mais ao norte ou mais ao sul do céu. Em dezembro marca o início do verão no Hemisfério Sul.", "O solstício de 21/12/2026 acontece às 17h50 de Brasília."),
+ ("Eclipse", r"eclipses?", "orbita", "Quando um astro fica na sombra de outro. No eclipse do Sol, a Lua passa na frente do Sol; no eclipse da Lua, a Lua entra na sombra da Terra.", "Um eclipse anular do Sol, parcial no Brasil, acontece em 06/02/2027."),
+]
+def _gl_slug(t): return slug(t)
+def gl_icone(tipo):
+    """ícones LUZ simples (SVG inline): traço fino lilás sobre fundo escuro, com brilho"""
+    g = '<defs><filter id="gw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+    s = 'fill="none" stroke="#A88BFF" stroke-width="1.6" filter="url(#gw)"'
+    d = {"luz": '<circle cx="22" cy="60" r="5" fill="#F1EEE9" filter="url(#gw)"/><path d="M34 60h56" %s stroke-dasharray="4 6"/><circle cx="98" cy="60" r="3" fill="#A88BFF"/>' % s,
+         "orbita": '<ellipse cx="60" cy="60" rx="40" ry="18" %s/><circle cx="60" cy="60" r="7" fill="#F1EEE9" filter="url(#gw)"/><circle cx="98" cy="56" r="3.5" fill="#A88BFF"/>' % s,
+         "grafico": '<path d="M14 92h92" stroke="#4A4654"/><path d="M14 90 C40 90 46 30 60 30 S80 90 106 90" %s/><path d="M60 30v62" stroke="#4A4654" stroke-dasharray="3 4"/>' % s,
+         "buraco": '<circle cx="60" cy="60" r="30" %s/><circle cx="60" cy="60" r="17" fill="#000" stroke="#F1EEE9" stroke-width="1" filter="url(#gw)"/><ellipse cx="60" cy="60" rx="46" ry="9" %s opacity=".7"/>' % (s, s),
+         "estrela": '<circle cx="60" cy="60" r="9" fill="#F1EEE9" filter="url(#gw)"/><path d="M60 28v14M60 78v14M28 60h14M78 60h14" %s/>' % s,
+         "explosao": '<circle cx="60" cy="60" r="6" fill="#F1EEE9" filter="url(#gw)"/><circle cx="60" cy="60" r="22" %s stroke-dasharray="2 5"/><circle cx="60" cy="60" r="38" %s stroke-dasharray="1 7" opacity=".7"/>' % (s, s),
+         "nuvem": '<path d="M24 74c0-12 12-16 18-12 2-14 22-18 28-6 10-6 24 2 22 14 8 2 8 16-4 16H30c-8 0-10-6-6-12z" %s/><circle cx="58" cy="66" r="2.5" fill="#F1EEE9"/>' % s,
+         "galaxia": '<path d="M60 60c18-6 30 6 24 18s-30 16-44 4-8-34 16-42 46 6 44 24" %s/><circle cx="60" cy="60" r="4" fill="#F1EEE9" filter="url(#gw)"/>' % s,
+         "planeta": '<circle cx="36" cy="60" r="9" fill="#F1EEE9" filter="url(#gw)"/><circle cx="84" cy="60" r="12" %s/><path d="M72 60h24" stroke="#A88BFF" opacity=".5"/>' % s,
+         "espectro": '<defs><linearGradient id="gsp"><stop offset="0" stop-color="#6A4CFF"/><stop offset=".35" stop-color="#3FC7FF"/><stop offset=".6" stop-color="#8BFF7A"/><stop offset=".8" stop-color="#FFD84A"/><stop offset="1" stop-color="#FF4A4A"/></linearGradient></defs><rect x="16" y="46" width="88" height="28" rx="3" fill="url(#gsp)" opacity=".85"/><path d="M40 46v28M70 46v28M82 46v28" stroke="#0A090E" stroke-width="2"/>',
+         "expansao": '<circle cx="60" cy="60" r="10" %s/><circle cx="60" cy="60" r="24" %s opacity=".7"/><circle cx="60" cy="60" r="40" %s opacity=".4"/>' % (s, s, s),
+         "onda": '<path d="M10 60c8-20 14 20 22 0s14 20 22 0 14 20 22 0 14 20 22 0 10 14 12 0" %s/>' % s,
+         "rocha": '<path d="M38 50l14-14 24 4 12 18-6 22-24 8-20-12z" %s/><circle cx="58" cy="58" r="3" fill="#F1EEE9"/>' % s,
+         "cometa": '<circle cx="78" cy="44" r="6" fill="#F1EEE9" filter="url(#gw)"/><path d="M74 48L22 90M78 50L34 94M70 44L16 80" %s opacity=".8"/>' % s}
+    return '<svg viewBox="0 0 120 120" aria-hidden="true">%s%s</svg>' % (g, d.get(tipo, d["estrela"]))
+_GL_RE = [(t, re.compile(r"(?<![\wÀ-ÿ'-])(%s)(?![\wÀ-ÿ-])" % p, re.I)) for t, p, *_ in GLOSS]
+def glossario_linka(html_, raiz="../../"):
+    """primeira ocorrência de cada termo numa matéria vira link para o glossário (só dentro de <p>, fora de links)"""
+    if not _PR("glossario"): return html_
+    usados = set()
+    def faz_p(mp):
+        corpo = mp.group(2)
+        partes = re.split(r"(<[^>]+>)", corpo); dentro_a = False
+        for i, pt in enumerate(partes):
+            if pt.startswith("<"):
+                if pt.startswith("<a"): dentro_a = True
+                elif pt.startswith("</a"): dentro_a = False
+                continue
+            if dentro_a: continue
+            for t, rx in _GL_RE:
+                if t in usados: continue
+                m_ = rx.search(pt)
+                if m_:
+                    usados.add(t); pt = pt[:m_.start()] + '<a class="gl" href="%sglossario/#%s" title="%s: ver no glossário">%s</a>' % (raiz, _gl_slug(t), e(t), m_.group(1)) + pt[m_.end():]
+                    break  # um termo por trecho de texto por vez; o resto do parágrafo segue nas próximas partes
+            partes[i] = pt
+        return mp.group(1) + "".join(partes) + mp.group(3)
+    for _ in range(6):  # várias passadas: permite mais de um termo por parágrafo
+        html_ = re.sub(r"(<p>)(.*?)(</p>)", faz_p, html_, flags=re.S)
+    return html_
+# ------------------------------------------------------------------ itens 4–7: perguntas, quiz, missões, newsletter
+# Perguntas e newsletter gravam no Firestore: só entram no ar quando as regras novas (comunidade/firestore.rules) estiverem publicadas no console.
+REGRAS_PUBLICADAS = os.path.exists(AQUI + "/comunidade/REGRAS_PUBLICADAS")  # arquivo-marca criado depois de publicar e testar as regras
+if REGRAS_PUBLICADAS or os.environ.get("EN_PREVIA") == "1": PRONTAS |= {"perguntas", "newsletter"}
+PRONTAS |= {"quiz", "missoes"}
+MISSOES = json.load(open(AQUI + "/dados/missoes.json", encoding="utf-8")) if os.path.exists(AQUI + "/dados/missoes.json") else []
+_hoje_iso = datetime.date.today().isoformat()
+CEU_EVT += [{"data": x["data"], "hora": "", "titulo": x["titulo"], "texto": x["texto"], "fonte_nome": x["fonte_nome"], "fonte_url": x["fonte_url"]}
+            for x in MISSOES if x["tipo"] == "ceu" and x["precisao"] == "dia" and x.get("visivel_brasil") and x["data"] not in {c["data"] for c in CEU_EVT}]
+CEU_EVT.sort(key=lambda x: x["data"])
+SELO_CERT = {"Confirmado": "c", "Consenso": "c", "Evidência forte": "f", "Em debate": "d", "Hipótese": "h", "Estimativa": "p", "Previsão": "p"}
+QUIZ_JS = ('<script>document.querySelectorAll(".qz").forEach(function(q){var n=0,f=0,t=q.querySelectorAll(".qz-p").length;q.querySelectorAll(".qz-p").forEach(function(p){var bs=p.querySelectorAll("button");'
+           'bs.forEach(function(b){b.onclick=function(){var c=+p.dataset.c;bs.forEach(function(x,i){x.disabled=true;if(i===c)x.classList.add("ok")});if(+b.dataset.i!==c)b.classList.add("no");else n++;'
+           'p.querySelector(".qz-r").style.display="block";f++;if(f===t){var z=q.querySelector(".qz-fim");z.textContent="Você acertou "+n+" de "+t+"."+(n===t?" Mandou bem!":" Vale reler a matéria e tentar de novo.");z.style.display="block"}}})})})</script>')
+def quiz_bloco(m):
+    f = AQUI + "/materias/quiz/%s.json" % m["slug"]
+    if not os.path.exists(f): return ""
+    qs = json.load(open(f, encoding="utf-8"))["perguntas"][:3]
+    h = ""
+    for k, q in enumerate(qs):
+        h += '<div class="qz-p" data-c="%d"><p>%d. %s</p>%s<div class="qz-r"><span class="selo %s">%s</span> %s</div></div>' % (
+            q["certa"], k + 1, e(q["p"]), "".join('<button data-i="%d">%s</button>' % (i, e(a)) for i, a in enumerate(q["alts"])), SELO_CERT.get(q.get("certeza", ""), "p"), e(q.get("certeza", "")), e(q["coment"]))
+    return '<section class="qz"><span class="rot">Teste o que você leu</span><h2 class="tit2 m">Quiz de <span style="color:var(--rx)">3 perguntas</span></h2>%s<p class="qz-fim"></p><p class="cr" style="margin-top:14px;font-size:12px;color:var(--mu)">As respostas saem do texto desta matéria. Nada é gravado: o quiz roda só no seu navegador.</p></section>%s' % (h, QUIZ_JS)
+def news_bloco(raiz, origem):
+    if not _PR("newsletter"): return ""
+    return ('<aside class="nl"><div><span class="rot">Newsletter</span><h3>Receba a semana <span>no universo</span> por e-mail</h3><p>Um resumo por semana: as notícias de astronomia que importam, o vídeo novo e o que olhar no céu. Grátis, sem spam.</p></div>'
+            '<form data-origem="%s" novalidate><div class="lin"><input type="email" required placeholder="seu@email.com" aria-label="Seu e-mail" autocomplete="email"><button class="bt">Quero receber</button></div>'
+            '<label><input type="checkbox" required> Concordo em receber e-mails do Estrela Negra e com a <a href="%sprivacidade/#newsletter">política de privacidade</a>. Dá para sair a qualquer momento.</label><p class="msg" aria-live="polite"></p></form></aside>'
+            '<script src="%sassets/firebase-config.js"></script><script src="%sassets/newsletter.js" defer></script>' % (origem, raiz, raiz, raiz))
+def news_secao(raiz, origem):
+    b = news_bloco(raiz, origem)
+    return '<div class="w">%s</div>' % b if b else ""
+def sobre_explorar():
+    cs = [(k, r, t, d) for k, r, t, d in (("ceu/", "Hoje à noite", "O céu de hoje", "Lua, planetas e pôr do sol, calculados para a sua cidade."), ("ferramentas/", "Interativo", "Ferramentas", "Seu peso em Marte, o Sistema Solar em escala e a viagem da luz."),
+          ("glossario/", "%d termos" % len(GLOSS), "Glossário", "Ano-luz, sigma, redshift: as palavras do universo, explicadas."), ("missoes/", "Contagem regressiva", "Missões e eventos", "Lançamentos, eclipses e chuvas de meteoros com fonte oficial."),
+          ("perguntas/", "Participe", "Pergunte ao Estrela Negra", "Mande a sua pergunta e vote nas outras: as mais votadas viram vídeo.")) if _PR(k.rstrip("/"))]
+    return '<div class="w"><section class="secao" style="padding-top:40px"><span class="rot">Para explorar</span><h2 class="tit">Mais do que <span>vídeos</span></h2><div class="nv-g">%s</div></section></div>' % "".join(
+        '<a class="nv-c" href="../%s"><span class="rot">%s</span><h3>%s</h3><p>%s</p><span class="lermais">Abrir</span></a>' % (k, e(r), e(t), e(d)) for k, r, t, d in cs)
+def priv_ajusta(PRIV):
+    if not _PR("newsletter") and not _PR("perguntas"): return PRIV
+    P = [list(x) for x in PRIV]
+    for x in P:
+        if x[0] == "Quem somos": x[1] = "O Estrela Negra é um canal de divulgação de astronomia feito por Bruno Porciúncula. Este site é estático; os comentários, as Discussões, as Perguntas e a newsletter usam o Firebase (Google) para login e para guardar os dados."
+        if x[0] == "O que guardamos": x[1] = "Quando você entra com o Google para comentar, abrir tópicos, mandar perguntas ou votar, guardamos o seu nome público, a sua foto de perfil e um identificador da conta, junto com o que você publica e a data. Nesses casos não guardamos o seu e-mail. Não vendemos nem compartilhamos dados."
+    novo = ("Newsletter", "Se você se inscrever na newsletter, guardamos só o e-mail que você digitou, a data, a página em que se inscreveu e o registro do seu consentimento. O e-mail é usado só para mandar o resumo semanal do Estrela Negra; não é vendido nem compartilhado. Os envios ainda vão começar, por um serviço de e-mail que será informado aqui antes do primeiro envio. Para sair da lista ou pedir a exclusão do seu e-mail, use o link que virá em todo e-mail ou fale com a gente pela página de contato; o e-mail é apagado da lista. Base legal: o seu consentimento (LGPD, art. 7º, I), que você pode retirar quando quiser.")
+    i = [x[0] for x in P].index("Seus direitos")
+    if _PR("newsletter"): P.insert(i, list(novo))
+    return [tuple(x) for x in P]
+# ------------------------------------------------------------------ item 8: cartão de compartilhamento LUZ por matéria (forma de luz no lugar da capa do vídeo, que tem texto)
+def cartao_materia(m):
+    return cartao("m_" + m["slug"], m.get("chapeu", "Matéria"), m["titulo"], AQUI + "/arte/hero_anel.jpg")

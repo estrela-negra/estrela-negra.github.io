@@ -4,22 +4,33 @@
 AE_JS = "https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"  # versão fixa
 PRONTAS = {"ceu", "ferramentas", "glossario"}  # páginas/blocos já publicados
 _PR = lambda k: k in PRONTAS
+GRUPOS = {"noticias/": ("noticias/", "jornal/", "materias/"), "ceu/": ("ceu/", "fotos/")}  # itens do menu que juntam várias páginas (Bruno, 01/12/2026)
+SUBNAV = {"noticias/": [("noticias/", "Tudo"), ("jornal/", "Jornal diário"), ("materias/", "Matérias")], "ceu/": [("ceu/", "Céu de hoje"), ("fotos/", "Fotos do céu")]}
+def _grupo(ativo):
+    for g, ks in GRUPOS.items():
+        if ativo in ks: return g
+    return ativo
 def _menus(ativo):
-    princ = ([("jornal/", "Jornal")] if JORNAL else []) + [("episodios/", "Episódios")] + ([("materias/", "Matérias")] if MATERIAS else []) + [("fotos/", "Fotos do céu")] \
-        + ([("ceu/", "Céu")] if _PR("ceu") else []) + ([("ferramentas/", "Ferramentas")] if _PR("ferramentas") else []) + ([("perguntas/", "Perguntas")] if _PR("perguntas") else [])
+    princ = [("", "Início")] + ([("noticias/", "Notícias")] if (JORNAL or MATERIAS) else []) + [("episodios/", "Episódios")] \
+        + [("ceu/", "Céu")] + ([("ferramentas/", "Ferramentas")] if _PR("ferramentas") else []) + ([("perguntas/", "Perguntas")] if _PR("perguntas") else [])
     mais = ([("equipamentos/", "Equipamentos")] if COM_LOJA else []) + [("discussoes/", "Discussões"), ("sobre/", "Sobre")] \
         + ([("glossario/", "Glossário")] if _PR("glossario") else []) + ([("missoes/", "Missões")] if _PR("missoes") else []) + [("contato/", "Contato")]
     return princ, mais
+def subnav(ativo, raiz):
+    g = _grupo(ativo)
+    if g not in SUBNAV or ativo == "": return ""
+    return '<div class="w"><div class="subnav">%s</div></div>' % "".join('<a class="%s" href="%s%s">%s</a>' % ("on" if k == ativo else "", raiz, k, n) for k, n in SUBNAV[g])
 def cabeca(t, d, u, img, tipo, raiz, ativo, ld=""):
     princ, mais = _menus(ativo)
-    lk = lambda lst: "".join('<a class="%s" href="%s%s">%s</a>' % ("on" if k == ativo else "", raiz, k, n) for k, n in lst)
+    ga = _grupo(ativo)
+    lk = lambda lst: "".join('<a class="%s" href="%s%s">%s</a>' % ("on" if (k == ga and (k != "" or ativo == "")) else "", raiz, k, n) for k, n in lst)
     on_mais = any(k == ativo for k, _ in mais)
     menu = lk(princ) + '<details class="mais%s"><summary>Mais</summary><div class="mais-g">%s</div></details>' % (" on" if on_mais else "", lk(mais))
-    gav = lk([("", "Início")] + princ + mais)
+    gav = lk(princ + mais)
     return ("""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:type" content="%s"><meta property="og:url" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Estrela Negra"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet"><link rel="icon" href="%simg/icone.png"><link rel="stylesheet" href="%sestilo.css"><link rel="stylesheet" href="%sassets/novas.css"><script src="%sassets/analytics.js" data-en-analytics data-raiz="%s"></script>%s</head><body>
-<div class="topo"><div class="w"><nav class="nav"><a class="logo" href="%s"><img src="%simg/logo_simbolo.png" alt="Estrela Negra"></a><div class="menu">%s</div>%s<details class="mm"><summary aria-label="Menu"><i></i></summary><div class="gav">%s%s</div></details></nav></div>""" % (t, d, u, t, d, img, tipo, u, t, d, img, raiz, raiz, raiz, raiz, raiz, ld, raiz, raiz, menu, SOC, gav, SOC))
+<div class="topo"><div class="w"><nav class="nav"><a class="logo" href="%s"><img src="%simg/logo_simbolo.png" alt="Estrela Negra"></a><div class="menu">%s</div>%s<details class="mm"><summary aria-label="Menu"><i></i></summary><div class="gav">%s%s</div></details></nav></div>%s""" % (t, d, u, t, d, img, tipo, u, t, d, img, raiz, raiz, raiz, raiz, raiz, ld, raiz, raiz, menu, SOC, gav, SOC, subnav(ativo, raiz)))
 def rodape(raiz):
     extra = [("ceu/", "O céu de hoje"), ("ferramentas/", "Ferramentas"), ("glossario/", "Glossário"), ("missoes/", "Missões"), ("perguntas/", "Pergunte ao Estrela Negra")]
     links = "".join('<a href="%s%s">%s</a>' % (raiz, k, n) for k, n in extra if _PR(k.rstrip("/"))) + '<a href="%sprivacidade/">Privacidade</a><a href="%scontato/">Contato</a>' % (raiz, raiz)
