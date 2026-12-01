@@ -52,3 +52,37 @@ if _PR("glossario"):
     corpo = (topo_hero("%d termos" % len(GLOSS), "Glossário<br><span>do universo</span>", "As palavras que aparecem nos vídeos e nas matérias, explicadas de um jeito simples, com um exemplo e onde cada uma aparece no site.", "../img/anel_pag.jpg")
              + '<div class="w"><section class="lista"><input class="gl-busca" type="search" placeholder="Procure um termo: ano-luz, sigma, redshift…" aria-label="Procurar no glossário"><div class="gl-letras">%s</div>%s<p class="nv-fonte">Definições conferidas em publicações da União Astronômica Internacional (<a href="https://www.iau.org/public/themes/measuring/" rel="nofollow">IAU</a>), da <a href="https://science.nasa.gov/universe/" rel="nofollow">NASA</a> e da <a href="https://www.esa.int/Science_Exploration/Space_Science" rel="nofollow">ESA</a>. Valor da unidade astronômica: Resolução B2 da IAU (2012).</p></section></div>' % ("".join('<a href="#letra-%s">%s</a>' % (l, l) for l in letras), "".join(itens)) + js)
     pagina("glossario/", "Glossário de astronomia · Estrela Negra", "Glossário ilustrado de astronomia: ano-luz, unidade astronômica, sigma, horizonte de eventos, redshift, matéria escura e mais, com exemplos.", og_g, "glossario/", corpo)
+# ------------------------------------------------------------------ /perguntas/ (só com as regras novas publicadas)
+if _PR("perguntas"):
+    og_p = cartao("perguntas", "Pergunte ao Estrela Negra", "Mande a sua pergunta e vote: as mais votadas viram vídeo", FC_IMG + "f15_smacs0723_webb.jpg")
+    corpo = (topo_hero("Pergunte ao Estrela Negra", "Sua pergunta<br><span>vira vídeo</span>", "Mande a sua dúvida sobre o universo e vote nas perguntas de quem também acompanha o canal. As mais votadas entram na fila de vídeos.", "../img/anel_pag.jpg")
+             + '<div class="w"><section class="lista" style="padding-top:64px"><span class="rot">Perguntas do público</span><h2 class="tit2">O que você quer <span style="color:var(--rx)">saber?</span></h2><p style="max-width:640px;color:var(--mu)">Entre com o Google (o mesmo login das Discussões), escreva a pergunta e vote. Cada pessoa vota uma vez em cada pergunta.</p><div id="en-perguntas"></div></section></div>'
+             + '<link rel="stylesheet" href="../assets/comunidade.css"><script src="../assets/firebase-config.js"></script><script src="../assets/perguntas.js" defer></script>')
+    pagina("perguntas/", "Pergunte ao Estrela Negra", "Mande a sua pergunta de astronomia e vote nas outras: as mais votadas viram vídeo no canal Estrela Negra.", og_p, "perguntas/", corpo)
+# ------------------------------------------------------------------ /missoes/ (contagem regressiva; o navegador move para "já aconteceu" o que passou)
+if _PR("missoes") and MISSOES:
+    TIPO = {"missao": "Missão", "lancamento": "Lançamento", "ceu": "Céu", "dados": "Dados"}
+    def _quando(x):
+        d_ = datetime.date.fromisoformat(x["data"])
+        if x["precisao"] == "net": return str(d_.year), "data oficial: só o ano (não antes de %d)" % d_.year
+        if x["precisao"] == "mes": return MESES[d_.month - 1].capitalize() + " de %d" % d_.year, "mês previsto pela agência"
+        hb = ""
+        if x.get("hora_utc"):
+            hh, mm = [int(v) for v in x["hora_utc"].split(":")]; t_ = datetime.datetime(d_.year, d_.month, d_.day, hh, mm) - datetime.timedelta(hours=3); hb = " · %02dh%02d de Brasília" % (t_.hour, t_.minute)
+        return "%d %s %d" % (d_.day, MESES[d_.month - 1][:3], d_.year), DIAS[d_.weekday()] + hb
+    def _alvo_ts(x):
+        if x["precisao"] != "dia": return ""
+        return "%sT%s:00Z" % (x["data"], x.get("hora_utc") or "12:00")
+    itens = []
+    for x in MISSOES:
+        q1, q2 = _quando(x); vis = {True: "Visível do Brasil", False: "Não visível do Brasil"}.get(x.get("visivel_brasil"), "")
+        itens.append('<div class="ms-it" data-t="%s" data-d="%s"><div class="ms-d"><b>%s</b><span>%s</span><p class="ms-cd"></p></div><div><span class="tag">%s</span>%s<h3>%s</h3><p>%s</p><p class="nv-fonte" style="margin-top:6px">Fonte: <a href="%s" rel="nofollow">%s</a> · conferido em %s</p></div></div>' % (
+            _alvo_ts(x), x["data"], e(q1), e(q2), TIPO.get(x["tipo"], ""), '<span class="tag" style="color:var(--mu)">%s</span>' % vis if vis else "", e(x["titulo"]), e(x["texto"]), e(x["fonte_url"]), e(x["fonte_nome"]), "/".join(reversed(x["conferido_em"].split("-")))))
+    js = ('<script>(function(){var fut=document.getElementById("ms-fut"),pas=document.getElementById("ms-pas"),hoje=new Date().toISOString().slice(0,10);'
+          'Array.prototype.slice.call(document.querySelectorAll(".ms-it")).forEach(function(i){if(i.dataset.d<hoje&&!(i.dataset.t===""&&i.dataset.d.slice(0,7)>=hoje.slice(0,7))&&!(i.dataset.t===""&&i.querySelector(".ms-d span").textContent.indexOf("só o ano")>-1&&i.dataset.d.slice(0,4)>=hoje.slice(0,4))){i.classList.add("passou");pas.insertBefore(i,pas.firstChild)}else fut.appendChild(i)});'
+          'function cd(){document.querySelectorAll("#ms-fut .ms-it").forEach(function(i){var c=i.querySelector(".ms-cd");if(!i.dataset.t){c.textContent="";return}var s=(new Date(i.dataset.t)-Date.now())/1000;'
+          'if(s<=0){c.textContent="é hoje";return}var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);c.textContent="faltam "+(d?d+(d>1?" dias ":" dia "):"")+h+" h "+m+" min"})}cd();setInterval(cd,30000)})()</script>')
+    og_m = cartao("missoes", "Missões e eventos", "Lançamentos, eclipses e chuvas de meteoros com contagem regressiva", L5 + "T1412_saturno_aneis_cassini.jpg")
+    corpo = (topo_hero("Calendário com fonte oficial", "Missões<br><span>e eventos</span>", "Lançamentos, sondas chegando, eclipses e chuvas de meteoros, com contagem regressiva, o que dá para ver do Brasil e a fonte de cada data.", "../img/anel_pag.jpg")
+             + '<div class="w"><section class="lista"><span class="rot">Próximos</span><h2 class="tit2">O que vem <span style="color:var(--rx)">por aí</span></h2><div id="ms-fut">%s</div><span class="rot" style="display:block;margin-top:80px">Já aconteceu</span><h2 class="tit2">Marcos <span style="color:var(--rx)">recentes</span></h2><div id="ms-pas"></div><p class="nv-fonte">Datas conferidas em páginas oficiais (NASA, JPL, ESA, NASA/GSFC Eclipse e Organização Internacional de Meteoros) em 30/11/2026. Datas de lançamento mudam: quando a agência atualiza, o calendário é corrigido. Horários de eclipses da NASA estão em Tempo Dinâmico, que difere do UTC em cerca de 1 minuto.</p></section></div>' % "".join(itens) + js)
+    pagina("missoes/", "Missões e eventos do céu · Estrela Negra", "Calendário de missões espaciais, lançamentos, eclipses e chuvas de meteoros com contagem regressiva e fonte oficial.", og_m, "missoes/", corpo)

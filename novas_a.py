@@ -47,6 +47,7 @@ def extras_materia(m):
     f = FERR_MAT.get(m["slug"])
     if f and _PR("ferramentas"): h += '<a class="lermat" style="margin-top:44px" href="../../ferramentas/%s/"><div><span>Ferramenta interativa</span><b>%s</b><p style="margin:4px 0 0;font-size:14px;color:var(--mu)">%s</p></div><i>→</i></a>' % (f[0], e(f[1]), e(f[2]))
     if _PR("quiz"): h += quiz_bloco(m)
+    h += news_bloco("../../", "materia")
     return h
 def quiz_bloco(m): return ""
 def news_bloco(raiz, origem): return ""
@@ -132,3 +133,51 @@ def glossario_linka(html_, raiz="../../"):
     for _ in range(6):  # várias passadas: permite mais de um termo por parágrafo
         html_ = re.sub(r"(<p>)(.*?)(</p>)", faz_p, html_, flags=re.S)
     return html_
+# ------------------------------------------------------------------ itens 4–7: perguntas, quiz, missões, newsletter
+# Perguntas e newsletter gravam no Firestore: só entram no ar quando as regras novas (comunidade/firestore.rules) estiverem publicadas no console.
+REGRAS_PUBLICADAS = os.path.exists(AQUI + "/comunidade/REGRAS_PUBLICADAS")  # arquivo-marca criado depois de publicar e testar as regras
+if REGRAS_PUBLICADAS or os.environ.get("EN_PREVIA") == "1": PRONTAS |= {"perguntas", "newsletter"}
+PRONTAS |= {"quiz", "missoes"}
+MISSOES = json.load(open(AQUI + "/dados/missoes.json", encoding="utf-8")) if os.path.exists(AQUI + "/dados/missoes.json") else []
+_hoje_iso = datetime.date.today().isoformat()
+CEU_EVT += [{"data": x["data"], "hora": "", "titulo": x["titulo"], "texto": x["texto"], "fonte_nome": x["fonte_nome"], "fonte_url": x["fonte_url"]}
+            for x in MISSOES if x["tipo"] == "ceu" and x["precisao"] == "dia" and x.get("visivel_brasil") and x["data"] not in {c["data"] for c in CEU_EVT}]
+CEU_EVT.sort(key=lambda x: x["data"])
+SELO_CERT = {"Confirmado": "c", "Consenso": "c", "Evidência forte": "f", "Em debate": "d", "Hipótese": "h", "Estimativa": "p", "Previsão": "p"}
+QUIZ_JS = ('<script>document.querySelectorAll(".qz").forEach(function(q){var n=0,f=0,t=q.querySelectorAll(".qz-p").length;q.querySelectorAll(".qz-p").forEach(function(p){var bs=p.querySelectorAll("button");'
+           'bs.forEach(function(b){b.onclick=function(){var c=+p.dataset.c;bs.forEach(function(x,i){x.disabled=true;if(i===c)x.classList.add("ok")});if(+b.dataset.i!==c)b.classList.add("no");else n++;'
+           'p.querySelector(".qz-r").style.display="block";f++;if(f===t){var z=q.querySelector(".qz-fim");z.textContent="Você acertou "+n+" de "+t+"."+(n===t?" Mandou bem!":" Vale reler a matéria e tentar de novo.");z.style.display="block"}}})})})</script>')
+def quiz_bloco(m):
+    f = AQUI + "/materias/quiz/%s.json" % m["slug"]
+    if not os.path.exists(f): return ""
+    qs = json.load(open(f, encoding="utf-8"))["perguntas"][:3]
+    h = ""
+    for k, q in enumerate(qs):
+        h += '<div class="qz-p" data-c="%d"><p>%d. %s</p>%s<div class="qz-r"><span class="selo %s">%s</span> %s</div></div>' % (
+            q["certa"], k + 1, e(q["p"]), "".join('<button data-i="%d">%s</button>' % (i, e(a)) for i, a in enumerate(q["alts"])), SELO_CERT.get(q.get("certeza", ""), "p"), e(q.get("certeza", "")), e(q["coment"]))
+    return '<section class="qz"><span class="rot">Teste o que você leu</span><h2 class="tit2 m">Quiz de <span style="color:var(--rx)">3 perguntas</span></h2>%s<p class="qz-fim"></p><p class="cr" style="margin-top:14px;font-size:12px;color:var(--mu)">As respostas saem do texto desta matéria. Nada é gravado: o quiz roda só no seu navegador.</p></section>%s' % (h, QUIZ_JS)
+def news_bloco(raiz, origem):
+    if not _PR("newsletter"): return ""
+    return ('<aside class="nl"><div><span class="rot">Newsletter</span><h3>Receba a semana <span>no universo</span> por e-mail</h3><p>Um resumo por semana: as notícias de astronomia que importam, o vídeo novo e o que olhar no céu. Grátis, sem spam.</p></div>'
+            '<form data-origem="%s" novalidate><div class="lin"><input type="email" required placeholder="seu@email.com" aria-label="Seu e-mail" autocomplete="email"><button class="bt">Quero receber</button></div>'
+            '<label><input type="checkbox" required> Concordo em receber e-mails do Estrela Negra e com a <a href="%sprivacidade/#newsletter">política de privacidade</a>. Dá para sair a qualquer momento.</label><p class="msg" aria-live="polite"></p></form></aside>'
+            '<script src="%sassets/firebase-config.js"></script><script src="%sassets/newsletter.js" defer></script>' % (origem, raiz, raiz, raiz))
+def news_secao(raiz, origem):
+    b = news_bloco(raiz, origem)
+    return '<div class="w">%s</div>' % b if b else ""
+def sobre_explorar():
+    cs = [(k, r, t, d) for k, r, t, d in (("ceu/", "Hoje à noite", "O céu de hoje", "Lua, planetas e pôr do sol, calculados para a sua cidade."), ("ferramentas/", "Interativo", "Ferramentas", "Seu peso em Marte, o Sistema Solar em escala e a viagem da luz."),
+          ("glossario/", "%d termos" % len(GLOSS), "Glossário", "Ano-luz, sigma, redshift: as palavras do universo, explicadas."), ("missoes/", "Contagem regressiva", "Missões e eventos", "Lançamentos, eclipses e chuvas de meteoros com fonte oficial."),
+          ("perguntas/", "Participe", "Pergunte ao Estrela Negra", "Mande a sua pergunta e vote nas outras: as mais votadas viram vídeo.")) if _PR(k.rstrip("/"))]
+    return '<div class="w"><section class="secao" style="padding-top:40px"><span class="rot">Para explorar</span><h2 class="tit">Mais do que <span>vídeos</span></h2><div class="nv-g">%s</div></section></div>' % "".join(
+        '<a class="nv-c" href="../%s"><span class="rot">%s</span><h3>%s</h3><p>%s</p><span class="lermais">Abrir</span></a>' % (k, e(r), e(t), e(d)) for k, r, t, d in cs)
+def priv_ajusta(PRIV):
+    if not _PR("newsletter") and not _PR("perguntas"): return PRIV
+    P = [list(x) for x in PRIV]
+    for x in P:
+        if x[0] == "Quem somos": x[1] = "O Estrela Negra é um canal de divulgação de astronomia feito por Bruno Porciúncula. Este site é estático; os comentários, as Discussões, as Perguntas e a newsletter usam o Firebase (Google) para login e para guardar os dados."
+        if x[0] == "O que guardamos": x[1] = "Quando você entra com o Google para comentar, abrir tópicos, mandar perguntas ou votar, guardamos o seu nome público, a sua foto de perfil e um identificador da conta, junto com o que você publica e a data. Nesses casos não guardamos o seu e-mail. Não vendemos nem compartilhamos dados."
+    novo = ("Newsletter", "Se você se inscrever na newsletter, guardamos só o e-mail que você digitou, a data, a página em que se inscreveu e o registro do seu consentimento. O e-mail é usado só para mandar o resumo semanal do Estrela Negra; não é vendido nem compartilhado. Os envios ainda vão começar, por um serviço de e-mail que será informado aqui antes do primeiro envio. Para sair da lista ou pedir a exclusão do seu e-mail, use o link que virá em todo e-mail ou fale com a gente pela página de contato; o e-mail é apagado da lista. Base legal: o seu consentimento (LGPD, art. 7º, I), que você pode retirar quando quiser.")
+    i = [x[0] for x in P].index("Seus direitos")
+    if _PR("newsletter"): P.insert(i, list(novo))
+    return [tuple(x) for x in P]
