@@ -538,6 +538,7 @@ def cta_eq(raiz, txt="Binóculos, telescópios e livros que o canal indica, com 
 def topo_hero(rot, titulo, texto, arte, extra="", alt="420px", cred=""):
     return '<div class="w"><section class="hero" style="min-height:%s"><div><span class="rot">%s</span><h1 class="marca-h">%s</h1>%s%s</div><div class="img %s" style="background-image:url(%s)">%s</div></section></div></div>' % (alt, rot, titulo, '<p class="lead">%s</p>' % texto if texto else "", extra, "luz" if arte.rsplit("/", 1)[-1] in ("hero_anel.jpg", "anel_pag.jpg") else "foto", arte, '<span class="cred">%s</span>' % cred if cred else "")
 exec(open(AQUI + "/novas_a.py", encoding="utf-8").read())  # páginas novas (30/11/2026): menu, rodapé e blocos
+exec(open(AQUI + "/novas_d.py", encoding="utf-8").read())  # camada de UX: ux.css/ux.js em todas as páginas, rodapé novo (01/12/2026)
 # ------------------------------------------------------------------ início
 desc0 = "Vídeos de astronomia com fonte: o que se sabe, o que está em debate e de onde vem cada número."
 h = [cabeca("Estrela Negra · astronomia com fonte", desc0, URL, OG["inicio"], "website", "", "")]
@@ -763,6 +764,7 @@ open(OUT + "links/index.html", "w", encoding="utf-8").write("""<!doctype html><h
 <img class="av" src="../img/icone.png" alt="Estrela Negra"><h1>Estrela <span>Negra</span></h1><p class="bio">Astronomia com fonte: o que é certo, o que é debate e de onde vem cada número.</p>%s%s<small><a href="../">estrela-negra.github.io</a></small></main></body></html>""" % (URL, og_l, "".join('<a class="b%s" href="%s"><span>%s</span><b>%s</b></a>' % (" d" if dd else "", u, e(r), e(t)) for u, r, t, dd in btn), SOC))
 exec(open(AQUI + "/novas_b.py", encoding="utf-8").read())  # /ceu/, /ferramentas/, /glossario/, /perguntas/, /missoes/
 exec(open(AQUI + "/novas_c.py", encoding="utf-8").read())  # /estudos/ (01/12/2026)
+ux_final()  # índice da busca e 404
 hoje = datetime.date.today().isoformat()
 urls = [URL, URL + "discussoes/", URL + "episodios/", URL + "fotos/", URL + "sobre/", URL + "contato/", URL + "links/"] + ([URL + "jornal/"] + [URL + ed_url(n) for n in JORNAL] if JORNAL else []) + ([URL + "equipamentos/"] if COM_LOJA else []) + [URL + d["sl"] + "/" for d in DADOS] + ([URL + "materias/"] + [URL + "materias/%s/" % m["slug"] for m in MATERIAS] if MATERIAS else []) + [URL + "fotos/%s/" % x["sl"] for x in FOTOS] + NOVAS_URLS
 open(OUT + "sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (u, hoje) for u in urls) + "</urlset>")
