@@ -36,3 +36,19 @@ if _PR("ferramentas"):
         outras = "".join('<a class="nv-c" href="../%s/"><span class="rot">%s</span><h3>%s</h3><span class="lermais">Abrir</span></a>' % (k2, e(r2), e(t2)) for k2, t2, d2, r2, _ in FERR if k2 != k)
         pagina("ferramentas/%s/" % k, t + " · Estrela Negra", d, og_k, "ferramentas/",
                '<div class="w"><section class="v-hero so" style="padding-bottom:40px"><div><span class="rot">Ferramenta · %s</span><h1>%s</h1><p>%s</p></div></section></div></div><div class="w"><section style="padding:20px 0 40px">%s<p class="nv-fonte">Fonte: %s</p></section><section class="secao" style="padding-top:40px"><span class="rot">Outras ferramentas</span><div class="nv-g" style="grid-template-columns:repeat(2,minmax(0,1fr))">%s</div></section></div>%s' % (e(r), destaca(t), e(d), _ft_corpo(k), FONTE_FT[k], outras, scr), "../../")
+# ------------------------------------------------------------------ /glossario/
+if _PR("glossario"):
+    og_g = cartao("glossario", "Glossário ilustrado", "Ano-luz, sigma, redshift: as palavras do universo explicadas", FC_IMG + "f01_pilares_webb.jpg", .55, .36)
+    itens, letras = [], []
+    for t, p, ic, df, ex in sorted(GLOSS, key=lambda x: unicodedata.normalize("NFKD", x[0].lower())):
+        rx = re.compile(r"(?<![\wÀ-ÿ'-])(%s)(?![\wÀ-ÿ-])" % p, re.I)
+        onde = [('../materias/%s/' % m["slug"], "Matéria: " + m["titulo"]) for m in MATERIAS if any(rx.search(b) for _, b in m["blocos"])][:4]
+        onde += [('../%s/' % d["sl"], "Vídeo: " + d["titulo"]) for d in DADOS if rx.search(d["titulo"] + " " + " ".join(d["transc"]))][:3]
+        l0 = unicodedata.normalize("NFKD", t[0]).encode("ascii", "ignore").decode().upper()
+        ancora_l = "" if l0 in letras else ' id="letra-%s"' % l0
+        if l0 not in letras: letras.append(l0)
+        itens.append('<div class="gl-it" id="%s" data-t="%s"><div%s>%s</div><div><h2>%s</h2><p>%s</p><p class="ex">%s</p>%s</div></div>' % (_gl_slug(t), e(t.lower()), ancora_l, gl_icone(ic), destaca(t) if " " in t else '<span>%s</span>' % e(t), e(df), e(ex), '<p class="gl-onde">Onde aparece: %s</p>' % " · ".join('<a href="%s">%s</a>' % (u, e(n)) for u, n in onde) if onde else ""))
+    js = '<script>(function(){var b=document.querySelector(".gl-busca");if(!b)return;b.oninput=function(){var q=b.value.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");document.querySelectorAll(".gl-it").forEach(function(i){var t=(i.dataset.t+" "+i.textContent).toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");i.style.display=!q||t.indexOf(q)>-1?"":"none"})}})()</script>'
+    corpo = (topo_hero("%d termos" % len(GLOSS), "Glossário<br><span>do universo</span>", "As palavras que aparecem nos vídeos e nas matérias, explicadas de um jeito simples, com um exemplo e onde cada uma aparece no site.", "../img/anel_pag.jpg")
+             + '<div class="w"><section class="lista"><input class="gl-busca" type="search" placeholder="Procure um termo: ano-luz, sigma, redshift…" aria-label="Procurar no glossário"><div class="gl-letras">%s</div>%s<p class="nv-fonte">Definições conferidas em publicações da União Astronômica Internacional (<a href="https://www.iau.org/public/themes/measuring/" rel="nofollow">IAU</a>), da <a href="https://science.nasa.gov/universe/" rel="nofollow">NASA</a> e da <a href="https://www.esa.int/Science_Exploration/Space_Science" rel="nofollow">ESA</a>. Valor da unidade astronômica: Resolução B2 da IAU (2012).</p></section></div>' % ("".join('<a href="#letra-%s">%s</a>' % (l, l) for l in letras), "".join(itens)) + js)
+    pagina("glossario/", "Glossário de astronomia · Estrela Negra", "Glossário ilustrado de astronomia: ano-luz, unidade astronômica, sigma, horizonte de eventos, redshift, matéria escura e mais, com exemplos.", og_g, "glossario/", corpo)

@@ -719,7 +719,7 @@ if MATERIAS:
         d = m["d"]; u = URL + "materias/%s/" % m["slug"]
         ld = '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": m["titulo"], "description": m["linha_fina"], "datePublished": m.get("data", ""), "dateModified": m.get("data", ""), "image": URL + d["img"], "inLanguage": "pt-BR", "mainEntityOfPage": u, "isBasedOn": ("https://youtu.be/" + d["vid"]) if d["vid"] else d["redes"][0][1], "author": {"@type": "Person", "name": "Bruno Porciúncula"}, "publisher": {"@type": "Organization", "name": "Estrela Negra", "logo": {"@type": "ImageObject", "url": URL + "img/icone.png"}}}, ensure_ascii=False)
         h = [cabeca(e(m["titulo"]) + " · Estrela Negra", e(corta(m["linha_fina"], 160)), u, cartao_video(d), "article", "../../", "materias/", ld), "</div>"]
-        corpo = "".join(("<h2>%s</h2>" if k == "h2" else "<p>%s</p>") % md_inline(t) for k, t in m["blocos"])
+        corpo = glossario_linka("".join(("<h2>%s</h2>" if k == "h2" else "<p>%s</p>") % md_inline(t) for k, t in m["blocos"]))
         fontes = "".join('<li>%s: <a href="%s" rel="nofollow">%s</a></li>' % (e(n), e(l), e(l)) if l else "<li>%s</li>" % e(n) for n, l in m["fontes"])
         mais = MATERIAS[i_ + 1] if i_ + 1 < len(MATERIAS) else None; menos = MATERIAS[i_ - 1] if i_ > 0 else None
         nav = '<nav class="navv">%s%s</nav>' % ('<a href="../%s/"><span>← Matéria anterior</span><b>%s</b></a>' % (mais["slug"], e(mais["titulo"])) if mais else "<div></div>", '<a class="d" href="../%s/"><span>Próxima matéria →</span><b>%s</b></a>' % (menos["slug"], e(menos["titulo"])) if menos else "")
