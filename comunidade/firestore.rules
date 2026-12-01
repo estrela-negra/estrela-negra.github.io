@@ -30,6 +30,44 @@ service cloud.firestore {
         allow write: if logado() && uid == request.auth.uid && request.resource.data.v in [-1, 0, 1];
       }
     }
+    // ---- Pergunte ao Estrela Negra (30/11/2026): só o autor cria a própria pergunta; 1 voto por usuário (documento votos/{uid} + contador no mesmo lote)
+    match /perguntas/{id} {
+      allow read: if true;
+      allow create: if logado() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'nome', 'foto', 'texto', 'votos', 'virouVideo', 'videoUrl', 'removido', 'criado'])
+        && request.resource.data.texto is string && request.resource.data.texto.size() >= 10 && request.resource.data.texto.size() <= 300
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 80
+        && request.resource.data.foto is string && request.resource.data.foto.size() <= 500
+        && request.resource.data.votos == 0 && request.resource.data.virouVideo == false && request.resource.data.videoUrl == ''
+        && request.resource.data.removido == false && request.resource.data.criado == request.time;
+      allow update: if logado() && (
+          (so(['votos']) && request.resource.data.votos == resource.data.votos + 1
+            && !exists(/databases/$(db)/documents/perguntas/$(id)/votos/$(request.auth.uid))
+            && existsAfter(/databases/$(db)/documents/perguntas/$(id)/votos/$(request.auth.uid)))
+        || (so(['votos']) && request.resource.data.votos == resource.data.votos - 1
+            && exists(/databases/$(db)/documents/perguntas/$(id)/votos/$(request.auth.uid))
+            && !existsAfter(/databases/$(db)/documents/perguntas/$(id)/votos/$(request.auth.uid)))
+        || (admin() && so(['virouVideo', 'videoUrl']) && request.resource.data.virouVideo is bool && request.resource.data.videoUrl is string && request.resource.data.videoUrl.size() <= 300)
+        || ((resource.data.uid == request.auth.uid || admin()) && so(['removido']) && request.resource.data.removido == true));
+      allow delete: if admin();
+      match /votos/{uid} {
+        allow read: if true;
+        allow create: if logado() && uid == request.auth.uid && request.resource.data.keys().hasOnly(['criado'])
+          && getAfter(/databases/$(db)/documents/perguntas/$(id)).data.votos == get(/databases/$(db)/documents/perguntas/$(id)).data.votos + 1;
+        allow delete: if logado() && uid == request.auth.uid
+          && getAfter(/databases/$(db)/documents/perguntas/$(id)).data.votos == get(/databases/$(db)/documents/perguntas/$(id)).data.votos - 1;
+      }
+    }
+    // ---- Newsletter (30/11/2026): só criação pública, com consentimento; leitura e remoção só admin
+    match /newsletter/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'consentimento', 'origem', 'criado'])
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && request.resource.data.consentimento == true
+        && request.resource.data.origem is string && request.resource.data.origem.size() <= 60
+        && request.resource.data.criado == request.time;
+      allow read, update, delete: if admin();
+    }
     match /denuncias/{id} {
       allow create: if logado() && request.resource.data.uid == request.auth.uid;
       allow read, delete: if admin();
