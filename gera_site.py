@@ -533,6 +533,7 @@ def cta_eq(raiz, txt="Binóculos, telescópios e livros que o canal indica, com 
     return '<div class="w"><aside class="ctaeq"><div><span class="rot">Equipamentos</span><h3>Quer ver o céu <span>com os próprios olhos?</span></h3><p>%s</p></div><a class="bt" href="%sequipamentos/">Ver indicações</a></aside></div>' % (txt, raiz)
 def topo_hero(rot, titulo, texto, arte, extra="", alt="420px", cred=""):
     return '<div class="w"><section class="hero" style="min-height:%s"><div><span class="rot">%s</span><h1 class="marca-h">%s</h1>%s%s</div><div class="img %s" style="background-image:url(%s)">%s</div></section></div></div>' % (alt, rot, titulo, '<p class="lead">%s</p>' % texto if texto else "", extra, "luz" if arte.rsplit("/", 1)[-1] in ("hero_anel.jpg", "anel_pag.jpg") else "foto", arte, '<span class="cred">%s</span>' % cred if cred else "")
+exec(open(AQUI + "/novas_a.py", encoding="utf-8").read())  # páginas novas (30/11/2026): menu, rodapé e blocos
 # ------------------------------------------------------------------ início
 desc0 = "Vídeos de astronomia com fonte: o que se sabe, o que está em debate e de onde vem cada número."
 h = [cabeca("Estrela Negra · astronomia com fonte", desc0, URL, OG["inicio"], "website", "", "")]
@@ -541,6 +542,7 @@ if JORNAL:
     n = JORNAL[0]; nimg = "jornal/img/%s.jpg" % n["data"]
     ant = "".join('<a href="%s"><span>%s · %s</span><b>%s</b></a>' % (ed_url(x), data_ext(x["data"], False), e(x["chapeu"]), e(x["titulo"])) for x in JORNAL[1:4])
     h.append('<div class="w"><section class="jn"><div class="mast"><div class="nome">O Estrela <em>Negra</em></div><div class="ed">%s<br>Edição nº %d · <a href="jornal/">Acervo</a></div></div><div class="manchete"><div><span class="chapeu">%s</span><h2><a href="%s">%s</a></h2><p class="fina">%s</p><p class="lide">%s</p><a class="lermais" href="%s">Ler a notícia completa</a></div><figure><a href="%s"><img src="%s" alt="%s"></a><figcaption class="cr">%s · %s</figcaption></figure></div>%s</section></div>' % (data_ext(n["data"]), len(JORNAL), e(n["chapeu"]), ed_url(n), e(n["titulo"]), e(n["linha_fina"]), e(corta(n["texto"][0], 320)), ed_url(n), ed_url(n), nimg, e(n["imagem"]["legenda"]), e(n["imagem"]["legenda"]), e(n["imagem"]["credito"]), '<div class="anteriores">%s</div>' % ant if ant else ""))
+h.append(ceu_home())
 if DADOS:
     d = DADOS[0]
     h.append('<div class="w"><section class="ultimo"><a class="fig" href="%s/"><img src="%s" alt="%s"></a><div><span class="rot">Último episódio</span><h2 class="tit">Confira o<br><span>último episódio</span></h2><p class="nome">%s</p><p>%s</p><div class="meta" style="margin-bottom:28px"><span class="tag" style="color:var(--rx)">%s</span><span>%d fontes conferidas</span></div><a class="bt" href="%s/">Assistir agora</a></div></section></div>' % (d["sl"], d["img"], e(d["titulo"]), e(d["titulo"]), e(corta(d["resumo"][0] if d["resumo"] else "", 260)), cat(d["titulo"]), len(d["fontes"]), d["sl"]))
@@ -752,8 +754,9 @@ open(OUT + "links/index.html", "w", encoding="utf-8").write("""<!doctype html><h
 .lk a.b:after{content:"→";position:absolute;right:20px;top:50%%;transform:translateY(-50%%);color:var(--mu2)}
 .lk .soc{justify-content:center;margin:28px 0 18px;display:flex}.lk small{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mu2)}</style></head><body><main class="lk">
 <img class="av" src="../img/icone.png" alt="Estrela Negra"><h1>Estrela <span>Negra</span></h1><p class="bio">Astronomia com fonte: o que é certo, o que é debate e de onde vem cada número.</p>%s%s<small><a href="../">estrela-negra.github.io</a></small></main></body></html>""" % (URL, og_l, "".join('<a class="b%s" href="%s"><span>%s</span><b>%s</b></a>' % (" d" if dd else "", u, e(r), e(t)) for u, r, t, dd in btn), SOC))
+exec(open(AQUI + "/novas_b.py", encoding="utf-8").read())  # /ceu/, /ferramentas/, /glossario/, /perguntas/, /missoes/
 hoje = datetime.date.today().isoformat()
-urls = [URL, URL + "discussoes/", URL + "episodios/", URL + "fotos/", URL + "sobre/", URL + "contato/", URL + "links/"] + ([URL + "jornal/"] + [URL + ed_url(n) for n in JORNAL] if JORNAL else []) + ([URL + "equipamentos/"] if COM_LOJA else []) + [URL + d["sl"] + "/" for d in DADOS] + ([URL + "materias/"] + [URL + "materias/%s/" % m["slug"] for m in MATERIAS] if MATERIAS else []) + [URL + "fotos/%s/" % x["sl"] for x in FOTOS]
+urls = [URL, URL + "discussoes/", URL + "episodios/", URL + "fotos/", URL + "sobre/", URL + "contato/", URL + "links/"] + ([URL + "jornal/"] + [URL + ed_url(n) for n in JORNAL] if JORNAL else []) + ([URL + "equipamentos/"] if COM_LOJA else []) + [URL + d["sl"] + "/" for d in DADOS] + ([URL + "materias/"] + [URL + "materias/%s/" % m["slug"] for m in MATERIAS] if MATERIAS else []) + [URL + "fotos/%s/" % x["sl"] for x in FOTOS] + NOVAS_URLS
 open(OUT + "sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (u, hoje) for u in urls) + "</urlset>")
 # ---- comunidade: Discussões + privacidade + assets
 import shutil
