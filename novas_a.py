@@ -2,7 +2,7 @@
 # Executado por gera_site.py (exec) depois dos auxiliares: redefine o cabeçalho (menu novo) e o rodapé e cria os blocos
 # reaproveitados (céu de hoje, newsletter, quiz, glossário). As páginas em si ficam em novas_b.py.
 AE_JS = "https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"  # versão fixa
-PRONTAS = {"ceu"}  # páginas/blocos já publicados
+PRONTAS = {"ceu", "ferramentas"}  # páginas/blocos já publicados
 _PR = lambda k: k in PRONTAS
 def _menus(ativo):
     princ = ([("jornal/", "Jornal")] if JORNAL else []) + [("episodios/", "Episódios")] + ([("materias/", "Matérias")] if MATERIAS else []) + [("fotos/", "Fotos do céu")] \
@@ -36,3 +36,17 @@ def ceu_home():
     if not _PR("ceu"): return ""
     return '<section class="escuro ceu-home"><div class="w"><div class="secao" style="padding:96px 0"><span class="rot">O céu de hoje no Brasil</span><h2 class="tit">Olhe para cima <span>hoje à noite</span></h2>%s</div></div></section>' % ceu_bloco("")
 NOVAS_URLS = []  # páginas novas para o sitemap (preenchido em novas_b.py)
+FERR_MAT = {"voyager-1-dia-luz": ("luz", "Onde estaria a luz que saiu da Terra agora", "Veja em tempo real quanto a luz demora para chegar à Lua, ao Sol, a Marte e à Voyager 1."),
+            "bepicolombo-mercurio": ("escala", "O Sistema Solar em escala", "Role do Sol até Mercúrio e além, com as distâncias reais."),
+            "kamooalewa-quase-lua": ("escala", "O Sistema Solar em escala", "Veja como a Terra e a Lua são pequenas perto das distâncias do Sistema Solar."),
+            "por-que-nunca-mais-pousamos-na-lua": ("peso", "Quanto você pesaria na Lua?", "Digite o seu peso e compare a Lua com os planetas."),
+            "3i-atlas": ("escala", "O Sistema Solar em escala", "Para ter ideia das distâncias que um cometa interestelar atravessa.")}
+def extras_materia(m):
+    """blocos acrescentados ao fim de cada matéria: ferramenta relacionada, quiz e newsletter"""
+    h = ""
+    f = FERR_MAT.get(m["slug"])
+    if f and _PR("ferramentas"): h += '<a class="lermat" style="margin-top:44px" href="../../ferramentas/%s/"><div><span>Ferramenta interativa</span><b>%s</b><p style="margin:4px 0 0;font-size:14px;color:var(--mu)">%s</p></div><i>→</i></a>' % (f[0], e(f[1]), e(f[2]))
+    if _PR("quiz"): h += quiz_bloco(m)
+    return h
+def quiz_bloco(m): return ""
+def news_bloco(raiz, origem): return ""
