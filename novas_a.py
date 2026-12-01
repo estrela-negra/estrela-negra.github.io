@@ -181,3 +181,6 @@ def priv_ajusta(PRIV):
     i = [x[0] for x in P].index("Seus direitos")
     if _PR("newsletter"): P.insert(i, list(novo))
     return [tuple(x) for x in P]
+# ------------------------------------------------------------------ item 8: cartão de compartilhamento LUZ por matéria (forma de luz no lugar da capa do vídeo, que tem texto)
+def cartao_materia(m):
+    return cartao("m_" + m["slug"], m.get("chapeu", "Matéria"), m["titulo"], AQUI + "/arte/hero_anel.jpg")

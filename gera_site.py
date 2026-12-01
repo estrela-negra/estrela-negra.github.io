@@ -174,7 +174,11 @@ def cartao(nome, rot, titulo, foto=None, fx=.5, fy=.5):
     f_rot = fonte(19, 700); x = 72
     dr.text((x, 92), "  ".join(rot.upper()), font=f_rot, fill=(168, 139, 255))
     tam = 66 if len(titulo) < 40 else 54 if len(titulo) < 70 else 46
-    f_t = fonte(tam, 300); ls = quebra(dr, titulo, f_t, 640 if foto else 1040)[:4]
+    while True:  # diminui a fonte até o título inteiro caber em 4 linhas (30/11/2026: títulos longos eram cortados)
+        f_t = fonte(tam, 300); ls = quebra(dr, titulo, f_t, 640 if foto else 1040)
+        if len(ls) <= 4 or tam <= 32: break
+        tam -= 4
+    ls = ls[:4]
     y = 150; brilho = Image.new("RGBA", (W, H), (0, 0, 0, 0)); db = ImageDraw.Draw(brilho)
     for i, l in enumerate(ls):
         ult = i == len(ls) - 1
@@ -720,7 +724,7 @@ if MATERIAS:
     for i_, m in enumerate(MATERIAS):
         d = m["d"]; u = URL + "materias/%s/" % m["slug"]
         ld = '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": m["titulo"], "description": m["linha_fina"], "datePublished": m.get("data", ""), "dateModified": m.get("data", ""), "image": URL + d["img"], "inLanguage": "pt-BR", "mainEntityOfPage": u, "isBasedOn": ("https://youtu.be/" + d["vid"]) if d["vid"] else d["redes"][0][1], "author": {"@type": "Person", "name": "Bruno Porciúncula"}, "publisher": {"@type": "Organization", "name": "Estrela Negra", "logo": {"@type": "ImageObject", "url": URL + "img/icone.png"}}}, ensure_ascii=False)
-        h = [cabeca(e(m["titulo"]) + " · Estrela Negra", e(corta(m["linha_fina"], 160)), u, cartao_video(d), "article", "../../", "materias/", ld), "</div>"]
+        h = [cabeca(e(m["titulo"]) + " · Estrela Negra", e(corta(m["linha_fina"], 160)), u, cartao_materia(m), "article", "../../", "materias/", ld), "</div>"]
         corpo = glossario_linka("".join(("<h2>%s</h2>" if k == "h2" else "<p>%s</p>") % md_inline(t) for k, t in m["blocos"]))
         fontes = "".join('<li>%s: <a href="%s" rel="nofollow">%s</a></li>' % (e(n), e(l), e(l)) if l else "<li>%s</li>" % e(n) for n, l in m["fontes"])
         mais = MATERIAS[i_ + 1] if i_ + 1 < len(MATERIAS) else None; menos = MATERIAS[i_ - 1] if i_ > 0 else None
