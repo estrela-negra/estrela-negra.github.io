@@ -90,10 +90,34 @@ def le_materia(p):
         if not l.startswith("- "): continue
         u = re.search(r"(https?://\S+)$", l[2:]); m["fontes"].append((l[2:u.start() + 2].strip().rstrip(":").strip() if u else l[2:], u.group(1) if u else ""))
     m["nn"] = int(m["reels"]); return m
+# vídeos que ainda NÃO estão públicos no YouTube mas já estão no ar em outra rede (30/11/2026): outras_redes.json = {"08": {"tiktok": "https://www.tiktok.com/@estrelanegra_p/video/...", "instagram": "https://www.instagram.com/reel/..."}}
+# a matéria sai com um cartão "Assista no TikTok/Instagram" no lugar do player; quando o 16:9 ficar público no YouTube, a página volta sozinha ao player normal (YouTube tem prioridade).
+OUTRAS = {k: v for k, v in json.load(open(AQUI + "/outras_redes.json", encoding="utf-8")).items() if not k.startswith("_")} if os.path.exists(AQUI + "/outras_redes.json") else {}
+def publico_rede(rede, u):
+    """o oEmbed do TikTok responde 200 até para vídeo inexistente (testado em 30/11/2026) e o Instagram não tem verificação sem login:
+    vale o link conferido à mão (no Studio/perfil) e posto em outras_redes.json; aqui só se confere que é da conta do canal"""
+    if not u: return False
+    if rede == "tiktok": return u.startswith("https://www.tiktok.com/@estrelanegra_p/video/")
+    return u.startswith("https://www.instagram.com/reel/") or u.startswith("https://www.instagram.com/p/")
+def dado_outra_rede(m):
+    nn = "%02d" % m["nn"]; redes = OUTRAS.get(nn) or {}
+    links = [(r, redes.get(r)) for r in ("tiktok", "instagram") if publico_rede(r, redes.get(r))]
+    if not links: return None
+    md_p = B + "/motion/reels_%s/05_YOUTUBE/METADADOS_YOUTUBE.md" % nn; titulo = m["titulo"]
+    if os.path.exists(md_p):
+        t_ = re.search(r"^- 16:9: (.+)$", open(md_p, encoding="utf-8").read(), re.M)
+        if t_: titulo = limpa(t_.group(1))
+    sl = "m-" + m["slug"]; img = "img/%s.jpg" % sl; th = B + "/motion/THUMBS_LUZ/THUMB_LUZ_%s_16x9.jpg" % nn
+    if os.path.exists(th): reduz(th, OUT + img, 1280)
+    else: img = "img/anel_pag.jpg"
+    return dict(nn=m["nn"], vid=None, titulo=titulo, sl=sl, img=img, redes=links)
 MATERIAS = []
 for f in sorted(glob.glob(AQUI + "/materias/*.md")):
     m = le_materia(f); d = next((x for x in DADOS if m and x["nn"] == m["nn"]), None)
     if m and d: m["d"] = d; d["mat"] = m; MATERIAS.append(m)
+    elif m:
+        d = dado_outra_rede(m)
+        if d: m["d"] = d; MATERIAS.append(m)
 MATERIAS.sort(key=lambda m: -m["nn"])
 IG = []
 for k, f in enumerate(sorted(glob.glob(B + "/motion/INSTAGRAM/FOTO_DO_CEU/img/f*.jpg"))[:10]):
@@ -681,17 +705,23 @@ if JORNAL:
     h.append('<div class="w"><section class="acervo"><div class="mast"><div class="nome">O Estrela <em>Negra</em></div><div class="ed">Acervo · %d edições<br>Uma notícia de astronomia por dia</div></div>%s</section></div>' % (len(JORNAL), "".join(blocos)))
     h.append(rodape("../")); open(OUT + "jornal/index.html", "w", encoding="utf-8").write("\n".join(h))
 # ------------------------------------------------------------------ matérias: uma página por vídeo público + índice /materias/
+REDE_NOME = {"tiktok": "TikTok", "instagram": "Instagram"}
+def assista(d):
+    """bloco "Assista ao vídeo": player do YouTube quando o 16:9 está público; senão, cartão com link para o TikTok/Instagram (30/11/2026)"""
+    if d["vid"]: return '<h2 class="tit2 m">Assista ao vídeo</h2><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" allowfullscreen></iframe></div><div class="bts"><a class="bt" href="https://youtu.be/%s">Assistir no YouTube</a><a class="bt esc" href="../../%s/">Episódio com transcrição</a></div>' % (d["vid"], e(d["titulo"]), d["vid"], d["sl"])
+    r0, u0 = d["redes"][0]
+    return '<h2 class="tit2 m">Assista ao vídeo</h2><a class="lermat" style="margin-bottom:12px" href="%s" rel="noopener" target="_blank"><div><span>Vídeo no %s</span><b>%s</b></div><i>→</i></a><p class="cr" style="margin-top:10px">A versão para o YouTube entra no canal em breve; quando estiver no ar, o vídeo aparece aqui.</p><div class="bts">%s</div>' % (e(u0), REDE_NOME[r0], e(d["titulo"]), "".join('<a class="bt%s" href="%s" rel="noopener" target="_blank">Assistir no %s</a>' % ("" if k == 0 else " esc", e(u), REDE_NOME[r]) for k, (r, u) in enumerate(d["redes"])))
 def md_inline(t): return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", e(t))
 if MATERIAS:
     for i_, m in enumerate(MATERIAS):
         d = m["d"]; u = URL + "materias/%s/" % m["slug"]
-        ld = '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": m["titulo"], "description": m["linha_fina"], "datePublished": m.get("data", ""), "dateModified": m.get("data", ""), "image": URL + d["img"], "inLanguage": "pt-BR", "mainEntityOfPage": u, "isBasedOn": "https://youtu.be/" + d["vid"], "author": {"@type": "Person", "name": "Bruno Porciúncula"}, "publisher": {"@type": "Organization", "name": "Estrela Negra", "logo": {"@type": "ImageObject", "url": URL + "img/icone.png"}}}, ensure_ascii=False)
+        ld = '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": m["titulo"], "description": m["linha_fina"], "datePublished": m.get("data", ""), "dateModified": m.get("data", ""), "image": URL + d["img"], "inLanguage": "pt-BR", "mainEntityOfPage": u, "isBasedOn": ("https://youtu.be/" + d["vid"]) if d["vid"] else d["redes"][0][1], "author": {"@type": "Person", "name": "Bruno Porciúncula"}, "publisher": {"@type": "Organization", "name": "Estrela Negra", "logo": {"@type": "ImageObject", "url": URL + "img/icone.png"}}}, ensure_ascii=False)
         h = [cabeca(e(m["titulo"]) + " · Estrela Negra", e(corta(m["linha_fina"], 160)), u, cartao_video(d), "article", "../../", "materias/", ld), "</div>"]
         corpo = "".join(("<h2>%s</h2>" if k == "h2" else "<p>%s</p>") % md_inline(t) for k, t in m["blocos"])
         fontes = "".join('<li>%s: <a href="%s" rel="nofollow">%s</a></li>' % (e(n), e(l), e(l)) if l else "<li>%s</li>" % e(n) for n, l in m["fontes"])
         mais = MATERIAS[i_ + 1] if i_ + 1 < len(MATERIAS) else None; menos = MATERIAS[i_ - 1] if i_ > 0 else None
         nav = '<nav class="navv">%s%s</nav>' % ('<a href="../%s/"><span>← Matéria anterior</span><b>%s</b></a>' % (mais["slug"], e(mais["titulo"])) if mais else "<div></div>", '<a class="d" href="../%s/"><span>Próxima matéria →</span><b>%s</b></a>' % (menos["slug"], e(menos["titulo"])) if menos else "")
-        h.append('<div class="w"><article class="art"><span class="chapeu">%s</span><h1>%s</h1><p class="fina">%s</p><div class="meta2"><span>Escrito por Bruno Porciúncula · %s</span><span>Matéria do vídeo do canal</span></div><figure><img src="../../%s" alt="%s"><figcaption class="cr">Capa do vídeo no canal Estrela Negra</figcaption></figure><div class="corpo2" style="margin-top:34px">%s</div><p class="certeza"><b>Grau de certeza</b>%s</p><h2 class="tit2 m">Fontes</h2><ol class="fontes">%s</ol><h2 class="tit2 m">Assista ao vídeo</h2><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" allowfullscreen></iframe></div><div class="bts"><a class="bt" href="https://youtu.be/%s">Assistir no YouTube</a><a class="bt esc" href="../../%s/">Episódio com transcrição</a></div>%s</article></div>' % (e(m["chapeu"]), e(m["titulo"]), e(m["linha_fina"]), data_ext(m["data"], False) if m.get("data") else "", d["img"], e(d["titulo"]), corpo, e(m["certeza"]), fontes, d["vid"], e(d["titulo"]), d["vid"], d["sl"], nav))
+        h.append('<div class="w"><article class="art"><span class="chapeu">%s</span><h1>%s</h1><p class="fina">%s</p><div class="meta2"><span>Escrito por Bruno Porciúncula · %s</span><span>Matéria do vídeo do canal</span></div><figure><img src="../../%s" alt="%s"><figcaption class="cr">Capa do vídeo no canal Estrela Negra</figcaption></figure><div class="corpo2" style="margin-top:34px">%s</div><p class="certeza"><b>Grau de certeza</b>%s</p><h2 class="tit2 m">Fontes</h2><ol class="fontes">%s</ol>%s%s</article></div>' % (e(m["chapeu"]), e(m["titulo"]), e(m["linha_fina"]), data_ext(m["data"], False) if m.get("data") else "", d["img"], e(d["titulo"]), corpo, e(m["certeza"]), fontes, assista(d), nav))
         h.append(com("../../", "/materias/%s/" % m["slug"])); h.append(cta_eq("../../")); h.append(rodape("../../"))
         os.makedirs(OUT + "materias/" + m["slug"], exist_ok=True); open(OUT + "materias/%s/index.html" % m["slug"], "w", encoding="utf-8").write("\n".join(h))
     h = [cabeca("Matérias · Estrela Negra", "Uma matéria para cada vídeo do canal: o tema aprofundado, com grau de certeza e fontes.", URL + "materias/", cartao("materias", "Matérias", "O tema de cada vídeo, aprofundado e com fonte", L5 + "T2012_webb_espelho.jpg"), "website", "../", "materias/")]
