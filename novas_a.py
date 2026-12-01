@@ -46,6 +46,14 @@ def ceu_bloco(raiz, modo="resumo"):
 def ceu_home():
     if not _PR("ceu"): return ""
     return '<section class="escuro ceu-home"><div class="w"><div class="secao" style="padding:96px 0"><span class="rot">O céu de hoje no Brasil</span><h2 class="tit">Olhe para cima <span>hoje à noite</span></h2>%s</div></div></section>' % ceu_bloco("")
+def estudos_home():
+    """CTA da home para /estudos/ (Bruno, 01/12/2026)"""
+    if not _PR("estudos"): return ""
+    tr = (("fisica", "As regras", "Física", "Movimento, energia, gravidade, luz, relatividade e quântica."), ("astronomia", "O lugar", "Astronomia", "O céu, as distâncias, as estrelas, as galáxias e a cosmologia."),
+          ("matematica", "A linguagem", "Matemática", "Potências de dez, funções, trigonometria, cálculo e incerteza."))
+    return ('<div class="w"><section class="est-home"><div class="est-home-t"><span class="rot">Estudos · novo</span><h2 class="tit">Aprenda <span>do começo</span></h2>'
+            '<p>Física, astronomia e matemática para quem está começando: mapas mentais, explicações curtas, as fórmulas que importam e os erros mais comuns.</p><a class="bt" href="estudos/">Começar a estudar</a></div>'
+            '<div class="est-home-l">%s</div></section></div>' % "".join('<a href="estudos/%s/"><span class="rot">%s · 8 tópicos</span><b>%s</b><i>%s</i></a>' % (k, r, n, d) for k, r, n, d in tr))
 NOVAS_URLS = []  # páginas novas para o sitemap (preenchido em novas_b.py)
 FERR_MAT = {"voyager-1-dia-luz": ("luz", "Onde estaria a luz que saiu da Terra agora", "Veja em tempo real quanto a luz demora para chegar à Lua, ao Sol, a Marte e à Voyager 1."),
             "bepicolombo-mercurio": ("escala", "O Sistema Solar em escala", "Role do Sol até Mercúrio e além, com as distâncias reais."),
