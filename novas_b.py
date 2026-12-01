@@ -65,9 +65,18 @@ def _ft_corpo(k):
 if _PR("ferramentas"):
     og_f = cartao("ferramentas", "Ferramentas", "Brinque com o universo: pesos, escalas e a luz", FC_IMG + "f05_jupiter_webb.jpg")
     _cd = lambda lst: "".join('<a class="nv-c" href="%s/"><span class="rot">%s</span><h3>%s</h3><p>%s</p><span class="lermais">Abrir</span></a>' % (k, e(r), e(t), e(d)) for k, t, d, r, _ in lst)
-    cards = _cd([x for x in FERR if x[0] not in FIS_K]) + '</div><div class="ft-sec"><span class="rot">Para estudantes de física</span><h2 class="tit2">Contas de <span style="color:var(--rx)">física e astrofísica</span></h2><p style="color:var(--mu);max-width:640px">Constantes oficiais, conversões, órbitas, radiação de corpo negro, cosmologia e relatividade, com as fórmulas e as fontes de cada valor.</p></div><div class="nv-g">' + _cd(FERR_FIS)
-    pagina("ferramentas/", "Ferramentas · Estrela Negra", "Ferramentas interativas de astronomia: seu peso em outros planetas, o Sistema Solar em escala e a viagem da luz.", og_f, "ferramentas/",
-           topo_hero("Ferramentas interativas", "Brinque com<br><span>o universo</span>", "Contas de astronomia que você faz com um toque, com os números oficiais e a fonte de cada um.", "../img/anel_pag.jpg") + '<div class="w"><section class="secao" style="padding-top:72px"><div class="nv-g">%s</div></section></div>' % cards)
+    _FK = {x[0]: x for x in FERR}
+    _grp = lambda rot, ks: '<h3 class="ft-sub">%s</h3><div class="nv-g ft-g">%s</div>' % (rot, _cd([_FK[k] for k in ks]))
+    # catálogo (Bruno, 01/12/2026): ferramentas para físicos em cima, tudo agrupado por assunto
+    CAT = [("fisica", "Para físicos e estudantes de física", "Contas de <span style=\"color:var(--rx)\">física e astrofísica</span>", "Constantes oficiais, conversões, órbitas, radiação de corpo negro, cosmologia e relatividade, com as fórmulas e a fonte de cada valor.",
+            [("Referência rápida", ["constantes", "conversor"]), ("Gravitação e relatividade", ["kepler", "relatividade"]), ("Radiação e cosmologia", ["corpo-negro", "redshift"])]),
+           ("curiosos", "Astronomia para todo mundo", "Brinque com <span style=\"color:var(--rx)\">o universo</span>", "Sem fórmula na frente: digite um número, role a tela e sinta as escalas.",
+            [("Sistema Solar", ["escala", "peso", "idade"]), ("Luz, distância e tempo", ["luz", "viagem", "cosmico"])])]
+    chips = '<nav class="ft-chips">%s%s</nav>' % ("".join('<a href="#%s">%s <b>%d</b></a>' % (i, e(r), sum(len(ks) for _, ks in gs)) for i, r, _, _, gs in CAT), '<a href="../estudos/">Estudos: física, astronomia e matemática do começo</a>' if _PR("estudos") else "")
+    secs = "".join('<div class="ft-sec%s" id="%s"><span class="rot">%s</span><h2 class="tit2">%s</h2><p style="color:var(--mu);max-width:640px">%s</p>%s</div>' % (" prim" if n == 0 else "", i, e(r), h, e(p), "".join(_grp(e(gr), ks) for gr, ks in gs)) for n, (i, r, h, p, gs) in enumerate(CAT))
+    assert sorted(k for _, _, _, _, gs in CAT for _, ks in gs for k in ks) == sorted(x[0] for x in FERR), "ferramenta fora do catálogo"
+    pagina("ferramentas/", "Ferramentas · Estrela Negra", "Ferramentas de física e astronomia: constantes, conversor de unidades, Kepler, corpo negro, redshift e relatividade, além do Sistema Solar em escala e da viagem da luz.", og_f, "ferramentas/",
+           topo_hero("Ferramentas interativas", "Ferramentas<br><span>de física e astronomia</span>", "Contas que você faz com um toque, com os números oficiais e a fonte de cada um. Primeiro as de quem estuda física; depois as de quem só quer brincar com o universo.", "../img/anel_pag.jpg") + '<div class="w"><section class="secao" style="padding-top:56px">%s%s</section></div>' % (chips, secs))
     for k, t, d, r, foto in FERR:
         og_k = cartao("ft_" + k, "Ferramenta · " + r, t, foto)
         scr = ('<script src="%s"></script>' % AE_JS if k == "luz" else "") + ('<script src="../../assets/fisica.js" defer></script>' if k in FIS_K else '<script src="../../assets/ferramentas.js" defer></script>')
