@@ -273,6 +273,21 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .porque p{color:var(--mu);font-size:16px;margin:0 0 16px}
 .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}.passos div{border-top:1px solid var(--ln);padding-top:18px;font-size:14px;color:var(--mu)}.passos i{font-style:normal;display:block;font-weight:300;font-size:46px;line-height:1;color:var(--tx);margin-bottom:12px}.passos b{display:block;color:var(--tx);font-weight:500;margin-bottom:4px}
 /* contato */
+.cth{padding:72px 0 64px}.cth h1{font-weight:300;font-size:clamp(48px,8vw,104px);line-height:.98;letter-spacing:-.04em;color:var(--off);margin:20px 0 40px}
+.cth-pe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;border-top:1px solid var(--lnd);padding-top:28px}.cth-pe p{margin:0;color:var(--mu2);font-size:16px;line-height:1.6;max-width:420px}
+.cth-mail{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--mu);padding-bottom:12px}.cth-mail a{font-weight:300;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.01em;color:var(--off);word-break:break-all}.cth-mail a:hover{color:var(--rxl)}
+.cth-copia{flex:none;font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--rxl);background:none;border:1px solid var(--lnd);border-radius:99px;padding:9px 16px;cursor:pointer}.cth-copia:hover{border-color:var(--rxl)}
+.ct-mot{padding:80px 0 24px}.ct-redes{padding:56px 0 96px}
+.ct-lista{margin-top:20px;border-top:1px solid var(--tx)}
+.ct-it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid var(--ln);color:var(--tx)}
+.ct-it i{font-style:normal;font-family:Newsreader,serif;font-weight:300;font-size:30px;color:var(--rx)}
+.ct-it h2{font-weight:300;font-size:26px;letter-spacing:-.02em;margin:0 0 6px}.ct-it p{margin:0;font-size:15px;line-height:1.6;color:var(--mu);max-width:620px}
+.ct-ac{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mu);white-space:nowrap;transition:color .2s}.ct-ac svg,.ct-rd svg:last-child{width:18px;height:18px;transition:transform .2s}
+.ct-it:hover h2,.ct-it:hover .ct-ac{color:var(--rx)}.ct-it:hover .ct-ac svg,.ct-rd:hover svg:last-child{transform:translateX(4px)}
+.ct-rd{display:grid;grid-template-columns:40px 160px minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--ln);color:var(--tx)}
+.ct-rd .ct-ic svg{width:22px;height:22px;fill:currentColor}.ct-rd b{font-weight:400;font-size:20px}.ct-rd>span:not(.ct-ic){font-size:14px;color:var(--mu)}.ct-rd:hover{color:var(--rx)}
+.ct-nota{margin-top:32px;font-size:13px;line-height:1.6;color:var(--mu);max-width:640px}
+@media (max-width:820px){.cth{padding:40px 0 44px}.cth-pe{grid-template-columns:minmax(0,1fr);gap:28px}.ct-it{grid-template-columns:40px minmax(0,1fr);gap:6px 14px;padding:22px 0}.ct-it i{font-size:24px}.ct-it h2{font-size:22px}.ct-ac{grid-column:2}.ct-rd{grid-template-columns:32px minmax(0,1fr) auto;gap:4px 14px}.ct-rd>span:not(.ct-ic){grid-column:2;grid-row:2}.ct-rd svg:last-child{grid-column:3;grid-row:1/3}.ct-mot{padding-top:56px}}
 .contato{display:grid;grid-template-columns:1fr 1fr;min-height:600px}
 .contato .roxo{background:var(--rx);position:relative;overflow:hidden}
 .contato .roxo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.8}
@@ -611,9 +626,24 @@ h.append('<div class="w"><p class="en-nota" style="text-align:center;margin:0 au
 h.append(rodape("../")); open(OUT + "sobre/index.html", "w", encoding="utf-8").write("\n".join(h))
 # ------------------------------------------------------------------ contato
 os.makedirs(OUT + "contato")
-h = [cabeca("Contato · Estrela Negra", desc0, URL + "contato/", OG["contato"], "website", "../", "contato/"), "</div>"]
-h.append('<section class="contato"><div class="roxo"><img src="../img/webb.jpg" alt="Espelho do telescópio James Webb"></div><div class="form"><span class="rot">Contato</span><h2>Fale com<br><span style="color:var(--rx)">a gente!</span></h2><p style="color:var(--mu);font-size:15px;margin:0">Dúvidas, sugestões de tema, correções e parcerias. A gente lê tudo.</p><div class="caixa"><a class="campo" style="display:block;color:var(--off)" href="%s">Mensagem direta no Instagram →</a><a class="campo" style="display:block;color:var(--off)" href="%s">Comentários no YouTube →</a><a class="campo" style="display:block;color:var(--off);border:0" href="%s">TikTok →</a></div><a class="bt" href="%s">Mandar mensagem</a></div></section>' % (INSTA, YT, TT, INSTA))
-h.append('<section class="escuro"><div class="w"><div class="parceria"><div><span class="rot">Parcerias</span><h2>Quer fazer<br><span>uma parceria?</span></h2><p>Planetários, escolas, clubes de astronomia e divulgadores de ciência: vamos conversar.</p><a class="bt" href="%s">Falar no Instagram</a></div><div class="circ"><img src="../img/parceria.jpg" alt="Júpiter visto pelo James Webb"></div></div></div></section>' % INSTA)
+EMAIL = "estrelanegra.p@gmail.com"  # e-mail oficial do canal (02/12/2026)
+_ld_ct = '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "ContactPage", "url": URL + "contato/", "mainEntity": {"@type": "Organization", "name": "Estrela Negra", "url": URL, "email": EMAIL, "sameAs": [YT, INSTA, TT], "contactPoint": [{"@type": "ContactPoint", "email": EMAIL, "contactType": "customer support", "availableLanguage": ["Portuguese"]}]}}, ensure_ascii=False)
+h = [cabeca("Contato · Estrela Negra", "Fale com o Estrela Negra: dúvidas, sugestões de tema, correções, parcerias e imprensa. E-mail: " + EMAIL, URL + "contato/", OG["contato"], "website", "../", "contato/", _ld_ct)]
+import urllib.parse
+_mt = lambda assunto: "mailto:%s?subject=%s" % (EMAIL, urllib.parse.quote(assunto))
+_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+h.append('<div class="w"><section class="cth"><span class="rot">Contato</span><h1>Fale com<br>o Estrela Negra</h1>'
+         '<div class="cth-pe"><p>Dúvidas, sugestões de tema, correções e parcerias. A gente lê tudo e responde por e-mail.</p>'
+         '<div class="cth-mail"><a href="mailto:%s">%s</a><button type="button" class="cth-copia" data-mail="%s">Copiar</button></div></div></section></div></div>' % (EMAIL, EMAIL, EMAIL))
+MOT = [("01", "Dúvidas e sugestões de tema", "Tem uma pergunta sobre o universo ou quer ver um assunto no canal? Para votar em perguntas, use também a página <u>Pergunte ao Estrela Negra</u>.", "Dúvida / sugestão de tema"),
+       ("02", "Correções", "Achou um erro num vídeo, numa matéria ou no site? Diga onde está e, se puder, mande a fonte. Corrigimos e damos o crédito.", "Correção"),
+       ("03", "Parcerias", "Universidades, planetários, escolas, clubes de astronomia e divulgadores de ciência: vamos conversar sobre projetos juntos.", "Parceria"),
+       ("04", "Imprensa e uso de conteúdo", "Entrevistas, citações ou uso de vídeos e artes do canal. Conte o veículo, o prazo e o que você precisa.", "Imprensa / uso de conteúdo")]
+h.append('<div class="w"><section class="ct-mot"><span class="rot">Sobre o que você quer falar?</span><div class="ct-lista">%s</div></section>' % "".join(
+    '<a class="ct-it" href="%s"><i>%s</i><div><h2>%s</h2><p>%s</p></div><span class="ct-ac">Escrever %s</span></a>' % (_mt("[Estrela Negra] " + a), n, t, d, _ARROW) for n, t, d, a in MOT))
+h.append('<section class="ct-redes"><span class="rot">Nas redes</span><div class="ct-lista">%s</div><p class="ct-nota">O Estrela Negra nunca pede senha, dados bancários ou pagamento por mensagem.</p></section></div>' % "".join(
+    '<a class="ct-rd" href="%s" rel="me"><span class="ct-ic">%s</span><b>%s</b><span>%s</span>%s</a>' % (u, IC[k], n, at, _ARROW) for u, k, n, at in ((INSTA, "ig", "Instagram", "@estrelanegra_p · mensagem direta"), (YT, "yt", "YouTube", "@estrelanegra_p · comentários"), (TT, "tt", "TikTok", "@estrelanegra_p"))))
+h.append('<script>document.querySelectorAll(".cth-copia").forEach(function(b){b.addEventListener("click",function(){try{navigator.clipboard.writeText(b.dataset.mail).then(function(){b.textContent="Copiado";setTimeout(function(){b.textContent="Copiar"},1600)})}catch(e){}})})</script>')
 h.append(rodape("../")); open(OUT + "contato/index.html", "w", encoding="utf-8").write("\n".join(h))
 # ------------------------------------------------------------------ páginas de vídeo
 for d in DADOS:
