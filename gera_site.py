@@ -764,6 +764,7 @@ open(OUT + "links/index.html", "w", encoding="utf-8").write("""<!doctype html><h
 <img class="av" src="../img/icone.png" alt="Estrela Negra"><h1>Estrela <span>Negra</span></h1><p class="bio">Astronomia com fonte: o que é certo, o que é debate e de onde vem cada número.</p>%s%s<small><a href="../">estrela-negra.github.io</a></small></main></body></html>""" % (URL, og_l, "".join('<a class="b%s" href="%s"><span>%s</span><b>%s</b></a>' % (" d" if dd else "", u, e(r), e(t)) for u, r, t, dd in btn), SOC))
 exec(open(AQUI + "/novas_b.py", encoding="utf-8").read())  # /ceu/, /ferramentas/, /glossario/, /perguntas/, /missoes/
 exec(open(AQUI + "/novas_c.py", encoding="utf-8").read())  # /estudos/ (01/12/2026)
+exec(open(AQUI + "/novas_e.py", encoding="utf-8").read())  # /fontes/ (02/12/2026)
 ux_final()  # índice da busca e 404
 hoje = datetime.date.today().isoformat()
 urls = [URL, URL + "discussoes/", URL + "episodios/", URL + "fotos/", URL + "sobre/", URL + "contato/", URL + "links/"] + ([URL + "jornal/"] + [URL + ed_url(n) for n in JORNAL] if JORNAL else []) + ([URL + "equipamentos/"] if COM_LOJA else []) + [URL + d["sl"] + "/" for d in DADOS] + ([URL + "materias/"] + [URL + "materias/%s/" % m["slug"] for m in MATERIAS] if MATERIAS else []) + [URL + "fotos/%s/" % x["sl"] for x in FOTOS] + NOVAS_URLS

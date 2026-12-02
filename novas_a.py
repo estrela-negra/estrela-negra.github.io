@@ -2,7 +2,7 @@
 # Executado por gera_site.py (exec) depois dos auxiliares: redefine o cabeçalho (menu novo) e o rodapé e cria os blocos
 # reaproveitados (céu de hoje, newsletter, quiz, glossário). As páginas em si ficam em novas_b.py.
 AE_JS = "https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"  # versão fixa
-PRONTAS = {"ceu", "ferramentas", "glossario", "estudos"}  # páginas/blocos já publicados
+PRONTAS = {"ceu", "ferramentas", "glossario", "estudos", "fontes"}  # páginas/blocos já publicados
 _PR = lambda k: k in PRONTAS
 GRUPOS = {"noticias/": ("noticias/", "jornal/", "materias/"), "ceu/": ("ceu/", "fotos/"), "estudos/": ("estudos/", "estudos/fisica/", "estudos/astronomia/", "estudos/matematica/")}  # itens do menu que juntam várias páginas (Bruno, 01/12/2026)
 SUBNAV = {"noticias/": [("noticias/", "Tudo"), ("jornal/", "Jornal diário"), ("materias/", "Matérias")], "ceu/": [("ceu/", "Céu de hoje"), ("fotos/", "Fotos do céu")], "estudos/": [("estudos/", "Visão geral"), ("estudos/fisica/", "Física"), ("estudos/astronomia/", "Astronomia"), ("estudos/matematica/", "Matemática")]}
@@ -13,7 +13,7 @@ def _grupo(ativo):
 def _menus(ativo):
     princ = [("", "Início")] + ([("noticias/", "Notícias")] if (JORNAL or MATERIAS) else []) + [("episodios/", "Episódios")] \
         + [("ceu/", "Céu")] + ([("ferramentas/", "Ferramentas")] if _PR("ferramentas") else []) + ([("estudos/", "Estudos")] if _PR("estudos") else []) + ([("perguntas/", "Perguntas")] if _PR("perguntas") else [])
-    mais = ([("equipamentos/", "Equipamentos")] if COM_LOJA else []) + [("discussoes/", "Discussões"), ("sobre/", "Sobre")] \
+    mais = ([("equipamentos/", "Equipamentos")] if COM_LOJA else []) + [("discussoes/", "Discussões"), ("sobre/", "Sobre")] + ([("fontes/", "Fontes")] if _PR("fontes") else []) \
         + ([("glossario/", "Glossário")] if _PR("glossario") else []) + ([("missoes/", "Missões")] if _PR("missoes") else []) + [("contato/", "Contato")]
     return princ, mais
 def subnav(ativo, raiz):
@@ -32,7 +32,7 @@ def cabeca(t, d, u, img, tipo, raiz, ativo, ld=""):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet"><link rel="icon" href="%simg/icone.png"><link rel="stylesheet" href="%sestilo.css"><link rel="stylesheet" href="%sassets/novas.css"><script src="%sassets/analytics.js" data-en-analytics data-raiz="%s"></script>%s</head><body>
 <div class="topo"><div class="w"><nav class="nav"><a class="logo" href="%s"><img src="%simg/logo_simbolo.png" alt="Estrela Negra"></a><div class="menu">%s</div>%s<details class="mm"><summary aria-label="Menu"><i></i></summary><div class="gav">%s%s</div></details></nav></div>%s""" % (t, d, u, t, d, img, tipo, u, t, d, img, raiz, raiz, raiz, raiz, raiz, ld, raiz, raiz, menu, SOC, gav, SOC, subnav(ativo, raiz)))
 def rodape(raiz):
-    extra = [("ceu/", "O céu de hoje"), ("ferramentas/", "Ferramentas"), ("estudos/", "Estudos"), ("glossario/", "Glossário"), ("missoes/", "Missões"), ("perguntas/", "Pergunte ao Estrela Negra")]
+    extra = [("ceu/", "O céu de hoje"), ("ferramentas/", "Ferramentas"), ("estudos/", "Estudos"), ("glossario/", "Glossário"), ("missoes/", "Missões"), ("fontes/", "Todas as fontes"), ("perguntas/", "Pergunte ao Estrela Negra")]
     links = "".join('<a href="%s%s">%s</a>' % (raiz, k, n) for k, n in extra if _PR(k.rstrip("/"))) + '<a href="%sprivacidade/">Privacidade</a><a href="%scontato/">Contato</a>' % (raiz, raiz)
     return """<footer class="rod"><div class="w"><div class="w1"><div><img src="%simg/logo.png" alt="Estrela Negra"><div>Astronomia com fonte: o que é certo, o que é debate<br>e de onde vem cada número.</div>%s</div><div class="plat"><a href="%s">YouTube</a><a href="%s">Instagram</a><a href="%s">TikTok</a></div><a class="bt" href="%scontato/">Entre em contato</a></div><nav class="rod-lk">%s</nav></div>
 <div class="w2"><div class="w"><span>Estrela Negra © 2026 · feito por Bruno Porciúncula · site produzido com auxílio da Inteligência da Anthropic</span><span>Imagens: NASA · ESA · ESO e créditos em cada página</span><span class="sim"></span></div></div></footer></body></html>""" % (raiz, SOC, YT, INSTA, TT, raiz, links)
