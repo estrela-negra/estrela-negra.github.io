@@ -197,6 +197,7 @@ if _PR("estudos"):
         ("Astronomia", "astronomia/", ["o céu e as distâncias", "estrelas e galáxias", "cosmologia"]),
         ("Matemática", "matematica/", ["potências de dez", "funções e trigonometria", "cálculo e incerteza"]),
         ("Como estudar", "#como", ["um tópico por vez", "refazer as contas", "explicar em voz alta"])], alt=520, titulo="Mapa mental: como física, astronomia e matemática se ligam")
+    _FM_BANNER = ('<a class="fm-banner" href="formulas/"><div><span class="rot">Novo · Formulário</span><h3>As principais fórmulas de <span>matemática e física</span></h3><p>Álgebra, trigonometria, cálculo, estatística, mecânica, gravitação, ondas, termodinâmica, eletromagnetismo, física moderna e as constantes oficiais, numa página só.</p></div><span class="lermais">Abrir o formulário</span></a>')
     cards = "".join('<a class="nv-c" href="%s/"><span class="rot">%s · %d tópicos</span><h3>%s</h3><p>%s</p><span class="lermais">Começar</span></a>' % (k, e(EST_K[k]["rot"]), len(EST_K[k]["topicos"]), e(EST_K[k]["nome"]), e(EST_K[k]["cartao"])) for k in EST_ORD)
     como = ('<section class="secao est-como" id="como"><span class="rot">Como usar</span><h2 class="tit2">Um jeito de <span style="color:var(--rx)">estudar</span></h2><div class="passos">'
             '<div><i>01</i><b>Comece pelo mapa</b><br>Cada área abre com um mapa mental. Olhe o todo antes de entrar nos detalhes: saber onde cada ideia se encaixa ajuda a lembrar depois.</div>'
@@ -206,7 +207,7 @@ if _PR("estudos"):
     pagina("estudos/", "Estudos · Estrela Negra", "Materiais introdutórios de física, astronomia e matemática, com mapas mentais, explicações curtas, fórmulas e os erros mais comuns.", og_e, "estudos/",
            topo_hero("Estudos", "Aprenda<br><span>do começo</span>", "Física, astronomia e matemática para quem está começando: mapas mentais, explicações curtas, as fórmulas que importam e os erros mais comuns.", "../img/anel_pag.jpg")
            + '<section class="escuro"><div class="w"><div class="secao" style="padding:80px 0"><span class="rot">O mapa geral</span><h2 class="tit">Três áreas, <span>uma história</span></h2><p class="mm-lead">A matemática é a linguagem, a física são as regras e a astronomia é onde essas regras são postas à prova nas maiores escalas que existem.</p>%s</div></div></section>' % mapa_geral
-           + '<div class="w"><section class="secao" style="padding-bottom:40px"><span class="rot">Escolha por onde começar</span><h2 class="tit2">As três <span style="color:var(--rx)">trilhas</span></h2><div class="nv-g">%s</div></section>%s</div>' % (cards, como))
+           + '<div class="w"><section class="secao" style="padding-bottom:40px"><span class="rot">Escolha por onde começar</span><h2 class="tit2">As três <span style="color:var(--rx)">trilhas</span></h2><div class="nv-g">%s</div></section>%s</div>' % (cards, _FM_BANNER + como))
     for a in EST:
         og_a = cartao("est_" + a["k"], "Estudos · " + a["nome"], a["nome"] + " do começo, com mapa mental", FC_IMG + "f29_hudf_hubble.jpg")
         mapa = mapa_mental(a["nome"], [(CURTO[t["id"]], "#" + t["id"], t["folhas"]) for t in a["topicos"]], alt=760, titulo="Mapa mental de " + a["nome"])
@@ -226,3 +227,4 @@ if _PR("estudos"):
                  '<section class="secao" style="padding-top:0"><span class="rot">Para ir além</span><h2 class="tit2">Livros e <span style="color:var(--rx)">fontes</span></h2><ol class="fontes" style="margin-top:28px">%s</ol>'
                  '<p class="nv-fonte">Valores numéricos conferidos nas fontes acima. As explicações são introdutórias e simplificam de propósito; os livros indicados trazem o tratamento completo.</p></section>'
                  '<section class="secao" style="padding-top:0"><span class="rot">Outras trilhas</span><div class="nv-g" style="grid-template-columns:repeat(2,minmax(0,1fr))">%s</div></section></div>' % (idx, "".join(tops), fontes, outras), "../../")
+exec(open(AQUI + "/formulario.py", encoding="utf-8").read())  # /estudos/formulas/ (02/12/2026)
