@@ -7,7 +7,7 @@ def cabeca(t, d, u, img, tipo, raiz, ativo, ld=""):
 def rodape(raiz):
     lk = lambda lst: "".join('<a href="%s%s">%s</a>' % (raiz, k, n) for k, n in lst)
     c1 = ([("noticias/", "Notícias")] if (JORNAL or MATERIAS) else []) + ([("jornal/", "Jornal diário")] if JORNAL else []) + ([("materias/", "Matérias")] if MATERIAS else []) + [("episodios/", "Episódios"), ("fotos/", "Fotos do céu")]
-    c2 = [(k, n) for k, n in (("ceu/", "O céu de hoje"), ("ferramentas/", "Ferramentas"), ("estudos/", "Estudos"), ("glossario/", "Glossário"), ("missoes/", "Missões e eventos"), ("perguntas/", "Pergunte ao Estrela Negra")) if _PR(k.rstrip("/"))]
+    c2 = [(k, n) for k, n in (("ceu/", "O céu de hoje"), ("ferramentas/", "Ferramentas"), ("estudos/", "Estudos"), ("glossario/", "Glossário"), ("missoes/", "Missões e eventos"), ("perguntas/", "Pergunte ao Estrela Negra"), ("repositorio/", "Repositório acadêmico")) if _PR(k.rstrip("/"))]
     c3 = [("sobre/", "Sobre"), ("discussoes/", "Discussões")] + ([("equipamentos/", "Equipamentos")] if COM_LOJA else []) + [("contato/", "Contato"), ("privacidade/", "Privacidade")]
     return """<footer class="rod"><div class="w"><div class="rod2"><div><img src="%simg/logo.png" alt="Estrela Negra"><p>Astronomia com fonte: o que é certo, o que é debate e de onde vem cada número.</p>%s<a class="bt" href="%s?sub_confirmation=1">Inscreva-se no canal</a></div>
 <div><h4>Conteúdo</h4><nav>%s</nav></div><div><h4>Explorar</h4><nav>%s<a href="#" data-ux-busca>Buscar no site</a></nav></div><div><h4>Canal</h4><nav>%s</nav></div></div></div>
