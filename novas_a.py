@@ -5,7 +5,7 @@ AE_JS = "https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.
 PRONTAS = {"ceu", "ferramentas", "glossario", "estudos", "fontes"}  # páginas/blocos já publicados
 if (json.load(open(AQUI + "/dados/repositorio.json", encoding="utf-8")).get("ativo") if os.path.exists(AQUI + "/dados/repositorio.json") else False) or "--repositorio" in sys.argv: PRONTAS.add("repositorio")  # novas_f.py
 _PR = lambda k: k in PRONTAS
-GRUPOS = {"noticias/": ("noticias/", "jornal/", "materias/"), "ceu/": ("ceu/", "fotos/"), "estudos/": ("estudos/", "estudos/fisica/", "estudos/astronomia/", "estudos/matematica/")}  # itens do menu que juntam várias páginas (Bruno, 01/12/2026)
+GRUPOS = {"noticias/": ("noticias/", "jornal/", "materias/"), "ceu/": ("ceu/", "fotos/"), "estudos/": ("estudos/", "estudos/fisica/", "estudos/astronomia/", "estudos/matematica/", "estudos/formulas/")}  # itens do menu que juntam várias páginas (Bruno, 01/12/2026)
 SUBNAV = {"noticias/": [("noticias/", "Tudo"), ("jornal/", "Jornal diário"), ("materias/", "Matérias")], "ceu/": [("ceu/", "Céu de hoje"), ("fotos/", "Fotos do céu")], "estudos/": [("estudos/", "Visão geral"), ("estudos/fisica/", "Física"), ("estudos/astronomia/", "Astronomia"), ("estudos/matematica/", "Matemática"), ("estudos/formulas/", "Formulário")]}
 def _grupo(ativo):
     for g, ks in GRUPOS.items():
