@@ -1,13 +1,14 @@
 # Estrela Negra · site · /glossario/ v2 (02/12/2026, pedido do Bruno: "melhore os ícones e a diagramação" + "head nova")
 # Executado por novas_b.py no lugar do bloco antigo. Um ícone próprio por termo (fallback: ícone do tipo, novas_a.gl_icone).
 # Mantém o padrão class="gl-it" id="<slug>" porque novas_d.py (busca) e glossario_linka() dependem dele.
-_gL, _gO, _gD, _gW, _gC = "#A88BFF", "#F1EEE9", "#4A4654", "#FF9A76", "#7FD8FF"
-_S = 'fill="none" stroke="%s" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" filter="url(#glw)"' % _gL
-_SF = 'fill="none" stroke="%s" stroke-width="1.2" stroke-linecap="round"' % _gD
-_G = 'filter="url(#glw)"'
+# versão minimalista (02/12/2026, "imaginei algo mais minimalista"): traço fino grafite + acento roxo, sem fundo, sem brilho
+_gL, _gO, _gD, _gW, _gC = "#8762F3", "#16141C", "#C9C5D1", "#8762F3", "#16141C"
+_S = 'fill="none" stroke="%s" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"' % _gL
+_SF = 'fill="none" stroke="%s" stroke-width="1" stroke-linecap="round"' % _gD
+_G = ''
 def _st(*pts):  # estrelinhas de fundo
     return "".join('<circle cx="%d" cy="%d" r="%s" fill="%s" opacity="%s"/>' % (x, y, r, _gO, op) for x, y, r, op in pts)
-_FUNDO = _st((14, 18, .9, .5), (104, 14, .7, .4), (100, 104, .9, .35), (18, 100, .6, .4), (62, 10, .5, .3))
+_FUNDO = ""
 GL_ICO = {
  "Ano-luz": '<circle cx="22" cy="52" r="6" fill="%s" %s/><path d="M34 52h58" %s stroke-dasharray="5 6"/><circle cx="100" cy="52" r="4" fill="%s"/><path d="M22 80h78" %s/><path d="M22 76v8M41.5 77v6M61 77v6M80.5 77v6M100 76v8" %s/>' % (_gO, _G, _S, _gL, _SF, _SF),
  "Dia-luz": '<circle cx="22" cy="60" r="8" fill="%s" %s/><path d="M36 60h40" %s stroke-dasharray="5 6"/><ellipse cx="88" cy="60" rx="4.5" ry="13" %s/><path d="M92 60h8M100 56h6v8h-6zM106 60l8-14M106 60l8 14" %s/><path d="M22 86h82" %s/><path d="M22 82v8M104 82v8" %s/>' % (_gO, _G, _S, _S, _S, _SF, _SF),
@@ -44,14 +45,13 @@ GL_ICO = {
  "Eclipse": '<circle cx="60" cy="60" r="30" stroke="%s" stroke-width="7" fill="none" opacity=".2"/><circle cx="60" cy="60" r="26" fill="%s" %s/><circle cx="64" cy="58" r="25" fill="#0A090E"/><circle cx="64" cy="58" r="25" stroke="%s" stroke-width=".8" fill="none" opacity=".5"/>' % (_gL, _gO, _G, _gL),
 }
 _GL_DEFS = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="glw" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
-            '<linearGradient id="glsp"><stop offset="0" stop-color="#6A4CFF"/><stop offset=".3" stop-color="#3FC7FF"/><stop offset=".55" stop-color="#8BFF7A"/><stop offset=".78" stop-color="#FFD84A"/><stop offset="1" stop-color="#FF4A4A"/></linearGradient>'
-            '<radialGradient id="glred" cx=".42" cy=".4" r=".7"><stop offset="0" stop-color="#FFB38A"/><stop offset=".55" stop-color="#E0573B"/><stop offset="1" stop-color="#5A1830"/></radialGradient></defs></svg>')
+            '<linearGradient id="glsp"><stop offset="0" stop-color="#8F7CF5"/><stop offset=".3" stop-color="#8FCFEF"/><stop offset=".55" stop-color="#A9E3A0"/><stop offset=".78" stop-color="#F2D98A"/><stop offset="1" stop-color="#EE8F86"/></linearGradient>'
+            '<radialGradient id="glred" cx=".42" cy=".4" r=".7"><stop offset="0" stop-color="#FBE3D8"/><stop offset="1" stop-color="#F2B9A3"/></radialGradient></defs></svg>')
 def gl_icone2(t, ic):
     corpo = GL_ICO.get(t)
-    if corpo is None:  # termo novo sem ícone próprio: usa o do tipo (versão antiga) sem o fundo
-        return gl_icone(ic)
-    return '<svg viewBox="0 0 120 120" aria-hidden="true">%s%s</svg>' % (_FUNDO, corpo)
-
+    if corpo is None: return gl_icone(ic)
+    for k_ in ("#0A090E", "#0E0C16", "#13101F"): corpo = corpo.replace('fill="%s"' % k_, 'fill="#fff"').replace('stroke="%s"' % k_, 'stroke="#fff"')
+    return '<svg viewBox="0 0 120 120" aria-hidden="true">%s</svg>' % corpo
 def _gl_pagina():
     og_g = cartao("glossario", "Glossário ilustrado", "Ano-luz, sigma, redshift: as palavras do universo explicadas", FC_IMG + "f01_pilares_webb.jpg", .55, .36)
     _norm = lambda s_: unicodedata.normalize("NFKD", s_).encode("ascii", "ignore").decode()
@@ -60,31 +60,21 @@ def _gl_pagina():
         rx = re.compile(r"(?<![\wÀ-ÿ'-])(%s)(?![\wÀ-ÿ-])" % p, re.I)
         onde = [('../materias/%s/' % m["slug"], "Matéria", m["titulo"]) for m in MATERIAS if any(rx.search(b) for _, b in m["blocos"])][:4]
         onde += [('../%s/' % d["sl"], "Vídeo", d["titulo"]) for d in DADOS if rx.search(d["titulo"] + " " + " ".join(d["transc"]))][:3]
-        on = ('<details class="gl-onde"><summary>Aparece em %d %s do site</summary><div>%s</div></details>' % (len(onde), "página" if len(onde) == 1 else "páginas", "".join('<a href="%s"><i>%s</i>%s</a>' % (u, k_, e(n)) for u, k_, n in onde))) if onde else ""
-        tit = destaca(t) if " " in t else '<span>%s</span>' % e(t)
-        card = ('<article class="gl-it" id="%s" data-t="%s"><div class="gl-cab"><div class="gl-ic">%s</div><h2>%s</h2><a class="gl-lk" href="#%s" aria-label="Link para %s" title="Copiar link do termo">#</a></div>'
-                '<p class="gl-df">%s</p><p class="gl-ex"><b>Exemplo</b>%s</p>%s</article>') % (_gl_slug(t), e(t.lower()), gl_icone2(t, ic), tit, _gl_slug(t), e(t), e(df), e(ex), on)
+        on = ('<details class="gl-onde"><summary>Aparece em %d %s</summary><ul>%s</ul></details>' % (len(onde), "página" if len(onde) == 1 else "páginas", "".join('<li><a href="%s"><i>%s</i>%s</a></li>' % (u, k_, e(n)) for u, k_, n in onde))) if onde else ""
+        card = ('<article class="gl-it" id="%s" data-t="%s"><div class="gl-ic">%s</div><h2>%s</h2><div class="gl-tx"><p class="gl-df">%s</p><p class="gl-ex">%s</p>%s</div></article>') % (_gl_slug(t), e(t.lower()), gl_icone2(t, ic), e(t), e(df), e(ex), on)
         grupos.setdefault(_norm(t[0]).upper(), []).append(card)
     letras = sorted(grupos)
     nav = "".join(('<a href="#letra-%s">%s</a>' % (l, l)) if l in grupos else '<span>%s</span>' % l for l in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
-    corpo_l = "".join('<section class="gl-grupo" id="letra-%s"><div class="gl-L"><b>%s</b><small>%d %s</small></div><div class="gl-grid">%s</div></section>' % (l, l, len(grupos[l]), "termo" if len(grupos[l]) == 1 else "termos", "".join(grupos[l])) for l in letras)
-    # head nova: título + busca à esquerda, mosaico de ícones (que levam ao termo) à direita
-    MOS = ["Buraco negro", "Ano-luz", "Galáxia", "Redshift", "Supernova", "Exoplaneta", "Ondas gravitacionais", "Eclipse", "Cometa"]
-    POP = ["Ano-luz", "Buraco negro", "Redshift", "Sigma", "Matéria escura"]
-    _ics = {g[0]: g[2] for g in GLOSS}
-    mos = "".join('<a href="#%s" style="--d:%ds" title="%s">%s<span>%s</span></a>' % (_gl_slug(t), n % 3 * 2 + n // 3, e(t), gl_icone2(t, _ics.get(t, "estrela")), e(t)) for n, t in enumerate(x for x in MOS if x in _ics))
-    head = ('<div class="w"><section class="glh"><div class="glh-tx"><span class="rot">Glossário ilustrado · %d termos</span><h1 class="marca-h">As palavras<br><span>do universo</span></h1>'
-            '<p class="lead">O que quer dizer ano-luz, sigma ou redshift? Cada termo que aparece nos vídeos e nas matérias, explicado de um jeito simples, com um exemplo e um desenho.</p>'
-            '<label class="glh-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input class="gl-busca" type="search" placeholder="Procure um termo…" aria-label="Procurar no glossário" autocomplete="off"></label>'
-            '<div class="glh-pop"><span>Mais procurados</span>%s</div></div><div class="glh-mos" aria-label="Alguns termos">%s</div></section></div></div>') % (
-        len(GLOSS), "".join('<a href="#%s">%s</a>' % (_gl_slug(t), e(t)) for t in POP if t in _ics), mos)
+    corpo_l = "".join('<section class="gl-grupo" id="letra-%s"><h3 class="gl-L">%s</h3>%s</section>' % (l, l, "".join(grupos[l])) for l in letras)
+    head = ('<div class="w"><section class="glh"><span class="rot">Glossário · %d termos</span><h1>Glossário</h1>'
+            '<div class="glh-pe"><p>As palavras que aparecem nos vídeos e nas matérias, explicadas de um jeito simples, com um exemplo.</p>'
+            '<label class="glh-busca"><input class="gl-busca" type="search" placeholder="Procurar um termo" aria-label="Procurar no glossário" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></label></div></section></div></div>') % len(GLOSS)
     barra = '<div class="gl-barra"><div class="w"><nav class="gl-letras" aria-label="Letras">%s</nav><span class="gl-cont" aria-live="polite">%d termos</span></div></div>' % (nav, len(GLOSS))
-    fonte = '<p class="nv-fonte gl-fonte">Definições conferidas em publicações da União Astronômica Internacional (<a href="https://www.iau.org/public/themes/measuring/" rel="nofollow">IAU</a>), da <a href="https://science.nasa.gov/universe/" rel="nofollow">NASA</a> e da <a href="https://www.esa.int/Science_Exploration/Space_Science" rel="nofollow">ESA</a>. Valor da unidade astronômica: Resolução B2 da IAU (2012).</p>'
-    vazio = '<div class="gl-vazio" hidden><b>Nenhum termo encontrado.</b> Tente outra palavra, ou <a href="../perguntas/">mande a sua pergunta</a> para virar vídeo.</div>' if _PR("perguntas") else '<div class="gl-vazio" hidden><b>Nenhum termo encontrado.</b> Tente outra palavra.</div>'
+    fonte_ = '<p class="gl-fonte">Definições conferidas em publicações da União Astronômica Internacional (<a href="https://www.iau.org/public/themes/measuring/" rel="nofollow">IAU</a>), da <a href="https://science.nasa.gov/universe/" rel="nofollow">NASA</a> e da <a href="https://www.esa.int/Science_Exploration/Space_Science" rel="nofollow">ESA</a>. Valor da unidade astronômica: Resolução B2 da IAU (2012).</p>'
+    vazio = '<p class="gl-vazio" hidden>Nenhum termo encontrado.</p>'
     js = ('<script>(function(){var b=document.querySelector(".gl-busca"),c=document.querySelector(".gl-cont"),v=document.querySelector(".gl-vazio"),N=function(s){return s.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")};'
           'if(b)b.addEventListener("input",function(){var q=N(b.value.trim()),n=0;document.querySelectorAll(".gl-grupo").forEach(function(g){var k=0;g.querySelectorAll(".gl-it").forEach(function(i){var ok=!q||N(i.dataset.t+" "+i.textContent).indexOf(q)>-1;i.hidden=!ok;if(ok)k++});g.hidden=!k;n+=k});'
-          'c.textContent=n+(n==1?" termo":" termos");v.hidden=n>0;var L=document.querySelector(".gl-lista");if(q&&L.getBoundingClientRect().top>innerHeight*.8)L.scrollIntoView({behavior:"smooth"})});'
-          'document.querySelectorAll(".gl-lk").forEach(function(a){a.addEventListener("click",function(ev){try{navigator.clipboard.writeText(location.href.split("#")[0]+a.getAttribute("href"));a.classList.add("ok");setTimeout(function(){a.classList.remove("ok")},1400)}catch(x){}})})})()</script>')
-    corpo = head + _GL_DEFS + barra + '<div class="w"><section class="gl-lista">%s%s%s</section></div>' % (corpo_l, vazio, fonte) + js
+          'c.textContent=n+(n==1?" termo":" termos");v.hidden=n>0})})()</script>')
+    corpo = head + _GL_DEFS + barra + '<div class="w"><section class="gl-lista">%s%s%s</section></div>' % (corpo_l, vazio, fonte_) + js
     pagina("glossario/", "Glossário de astronomia · Estrela Negra", "Glossário ilustrado de astronomia: ano-luz, unidade astronômica, sigma, horizonte de eventos, redshift, matéria escura e mais, com exemplos.", og_g, "glossario/", corpo)
 _gl_pagina() if _PR("glossario") else None
