@@ -5,8 +5,8 @@ AE_JS = "https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.
 PRONTAS = {"ceu", "ferramentas", "glossario", "estudos", "fontes"}  # páginas/blocos já publicados
 if (json.load(open(AQUI + "/dados/repositorio.json", encoding="utf-8")).get("ativo") if os.path.exists(AQUI + "/dados/repositorio.json") else False) or "--repositorio" in sys.argv: PRONTAS.add("repositorio")  # novas_f.py
 _PR = lambda k: k in PRONTAS
-# 03/12/2026: repositório sem nenhum trabalho publicado sai do menu e do rodapé (a página continua no ar para quem quer submeter)
-REPO_NO_MENU = not (json.load(open(AQUI + "/dados/repositorio.json", encoding="utf-8")).get("cache") if os.path.exists(AQUI + "/dados/repositorio.json") else [])
+# chave para tirar o repositório do menu/rodapé (desligada a pedido do Bruno em 03/12/2026)
+REPO_NO_MENU = False  # 03/12/2026: o Bruno pediu o repositório de volta no menu mesmo vazio
 _MENU = lambda k: _PR(k) and not (k == "repositorio" and REPO_NO_MENU)
 GRUPOS = {"noticias/": ("noticias/", "jornal/", "materias/"), "ceu/": ("ceu/", "fotos/"), "estudos/": ("estudos/", "estudos/fisica/", "estudos/astronomia/", "estudos/matematica/", "estudos/formulas/")}  # itens do menu que juntam várias páginas (Bruno, 01/12/2026)
 SUBNAV = {"noticias/": [("noticias/", "Tudo"), ("jornal/", "Jornal diário"), ("materias/", "Matérias")], "ceu/": [("ceu/", "Céu de hoje"), ("fotos/", "Fotos do céu")], "estudos/": [("estudos/", "Visão geral"), ("estudos/fisica/", "Física"), ("estudos/astronomia/", "Astronomia"), ("estudos/matematica/", "Matemática"), ("estudos/formulas/", "Formulário")]}
