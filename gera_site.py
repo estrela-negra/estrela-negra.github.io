@@ -114,12 +114,20 @@ def dado_outra_rede(m):
     if os.path.exists(th): reduz(th, OUT + img, 1280)
     else: img = "img/anel_pag.jpg"
     return dict(nn=m["nn"], vid=None, titulo=titulo, sl=sl, img=img, redes=links)
+def dado_sem_video(m):
+    """03/12/2026 (pedido do Bruno: "mais matérias"): matéria pronta e revisada sai na data dela mesmo antes do vídeo;
+    a página mostra "o vídeo sai em breve" e troca sozinha pelo player quando o 16:9 ficar público."""
+    if m.get("data", "9999") > datetime.date.today().isoformat(): return None
+    nn = "%02d" % m["nn"]; sl = "m-" + m["slug"]; img = "img/%s.jpg" % sl; th = B + "/motion/THUMBS_LUZ/THUMB_LUZ_%s_16x9.jpg" % nn
+    if os.path.exists(th): reduz(th, OUT + img, 1280)
+    else: img = "img/anel_pag.jpg"
+    return dict(nn=m["nn"], vid=None, titulo=m["titulo"], sl=sl, img=img, redes=[])
 MATERIAS = []
 for f in sorted(glob.glob(AQUI + "/materias/*.md")):
     m = le_materia(f); d = next((x for x in DADOS if m and x["nn"] == m["nn"]), None)
     if m and d: m["d"] = d; d["mat"] = m; MATERIAS.append(m)
     elif m:
-        d = dado_outra_rede(m)
+        d = dado_outra_rede(m) or dado_sem_video(m)
         if d: m["d"] = d; MATERIAS.append(m)
 MATERIAS.sort(key=lambda m: -m["nn"])
 IG = []
@@ -774,13 +782,14 @@ REDE_NOME = {"tiktok": "TikTok", "instagram": "Instagram"}
 def assista(d):
     """bloco "Assista ao vídeo": player do YouTube quando o 16:9 está público; senão, cartão com link para o TikTok/Instagram (30/11/2026)"""
     if d["vid"]: return '<h2 class="tit2 m">Assista ao vídeo</h2><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" allowfullscreen></iframe></div><div class="bts"><a class="bt" href="https://youtu.be/%s">Assistir no YouTube</a><a class="bt esc" href="../../%s/">Episódio com transcrição</a></div>' % (d["vid"], e(d["titulo"]), d["vid"], d["sl"])
+    if not d["redes"]: return '<h2 class="tit2 m">Assista ao vídeo</h2><p class="cr" style="margin-top:6px">O vídeo sobre este tema sai em breve no canal; quando estiver no ar, ele aparece aqui.</p><div class="bts"><a class="bt" href="%s?sub_confirmation=1" rel="noopener">Inscrever-se no YouTube</a><a class="bt esc" href="../../episodios/">Ver os episódios</a></div>' % YT
     r0, u0 = d["redes"][0]
     return '<h2 class="tit2 m">Assista ao vídeo</h2><a class="lermat" style="margin-bottom:12px" href="%s" rel="noopener" target="_blank"><div><span>Vídeo no %s</span><b>%s</b></div><i>→</i></a><p class="cr" style="margin-top:10px">A versão para o YouTube entra no canal em breve; quando estiver no ar, o vídeo aparece aqui.</p><div class="bts">%s</div>' % (e(u0), REDE_NOME[r0], e(d["titulo"]), "".join('<a class="bt%s" href="%s" rel="noopener" target="_blank">Assistir no %s</a>' % ("" if k == 0 else " esc", e(u), REDE_NOME[r]) for k, (r, u) in enumerate(d["redes"])))
 def md_inline(t): return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", e(t))
 if MATERIAS:
     for i_, m in enumerate(MATERIAS):
         d = m["d"]; u = URL + "materias/%s/" % m["slug"]
-        ld = '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": m["titulo"], "description": m["linha_fina"], "datePublished": m.get("data", ""), "dateModified": m.get("data", ""), "image": URL + d["img"], "inLanguage": "pt-BR", "mainEntityOfPage": u, "isBasedOn": ("https://youtu.be/" + d["vid"]) if d["vid"] else d["redes"][0][1], "author": AUTOR_LD, "publisher": {"@type": "Organization", "name": "Estrela Negra", "logo": {"@type": "ImageObject", "url": URL + "img/icone.png"}}}, ensure_ascii=False)
+        ld = '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": m["titulo"], "description": m["linha_fina"], "datePublished": m.get("data", ""), "dateModified": m.get("data", ""), "image": URL + d["img"], "inLanguage": "pt-BR", "mainEntityOfPage": u, "isBasedOn": ("https://youtu.be/" + d["vid"]) if d["vid"] else (d["redes"][0][1] if d["redes"] else URL + "materias/" + m["slug"] + "/"), "author": AUTOR_LD, "publisher": {"@type": "Organization", "name": "Estrela Negra", "logo": {"@type": "ImageObject", "url": URL + "img/icone.png"}}}, ensure_ascii=False)
         h = [cabeca(e(m["titulo"]) + " · Estrela Negra", e(corta(m["linha_fina"], 160)), u, cartao_materia(m), "article", "../../", "materias/", ld), "</div>"]
         corpo = glossario_linka("".join(("<h2>%s</h2>" if k == "h2" else "<p>%s</p>") % md_inline(t) for k, t in m["blocos"]))
         fontes = "".join('<li>%s: <a href="%s" rel="nofollow">%s</a></li>' % (e(n), e(l), e(l)) if l else "<li>%s</li>" % e(n) for n, l in m["fontes"])
@@ -822,6 +831,7 @@ exec(open(AQUI + "/novas_c.py", encoding="utf-8").read())  # /estudos/ (01/12/20
 exec(open(AQUI + "/novas_e.py", encoding="utf-8").read())  # /fontes/ (02/12/2026)
 exec(open(AQUI + "/novas_f.py", encoding="utf-8").read())  # /repositorio/ (02/12/2026)
 ux_final()  # índice da busca e 404
+exec(open(AQUI + "/novas_g.py", encoding="utf-8").read())  # melhorias de 03/12/2026: leia também, glossário nos episódios e no jornal, imagens leves
 hoje = datetime.date.today().isoformat()
 urls = [URL, URL + "discussoes/", URL + "episodios/", URL + "fotos/", URL + "sobre/", URL + "contato/", URL + "links/"] + ([URL + "jornal/"] + [URL + ed_url(n) for n in JORNAL] if JORNAL else []) + ([URL + "equipamentos/"] if COM_LOJA else []) + [URL + d["sl"] + "/" for d in DADOS] + ([URL + "materias/"] + [URL + "materias/%s/" % m["slug"] for m in MATERIAS] if MATERIAS else []) + [URL + "fotos/%s/" % x["sl"] for x in FOTOS] + NOVAS_URLS
 open(OUT + "sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join("<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (u, hoje) for u in urls) + "</urlset>")
