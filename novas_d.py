@@ -2,8 +2,17 @@
 # Executado logo depois de novas_a.py: põe ux.css/ux.js em todas as páginas e troca o rodapé por um com mapa do site.
 # ux_final() roda no fim (depois de novas_c.py): índice da busca (assets/busca.json) e página 404.
 _cab_base = cabeca
+# AdSense (03/12/2026): pronto, mas so liga com dados/adsense.json {"ativo": true, "cliente": "ca-pub-..."}.
+_ADS = json.load(open(AQUI + "/dados/adsense.json", encoding="utf-8"))
+ADS_ON = bool(_ADS.get("ativo")) and str(_ADS.get("cliente", "")).startswith("ca-pub-")
+ADS_PUB = _ADS.get("cliente", "") if ADS_ON else ""
 def cabeca(t, d, u, img, tipo, raiz, ativo, ld=""):
-    return _cab_base(t, d, u, img, tipo, raiz, ativo, ld).replace("</head>", '<meta name="theme-color" content="#0A090E"><link rel="stylesheet" href="%sassets/ux.css"><script src="%sassets/ux.js" defer data-raiz="%s"></script></head>' % (raiz, raiz, raiz), 1)
+    h = _cab_base(t, d, u, img, tipo, raiz, ativo, ld)
+    ads = ""
+    if ADS_ON:
+        h = h.replace("data-en-analytics ", 'data-en-analytics data-ads="1" ', 1)
+        ads = '<meta name="google-adsense-account" content="%s"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" crossorigin="anonymous"></script>' % (ADS_PUB, ADS_PUB)
+    return h.replace("</head>", '<meta name="theme-color" content="#0A090E"><link rel="stylesheet" href="%sassets/ux.css"><script src="%sassets/ux.js" defer data-raiz="%s"></script>%s</head>' % (raiz, raiz, raiz, ads), 1)
 def rodape(raiz):
     lk = lambda lst: "".join('<a href="%s%s">%s</a>' % (raiz, k, n) for k, n in lst)
     c1 = ([("noticias/", "Notícias")] if (JORNAL or MATERIAS) else []) + ([("jornal/", "Jornal diário")] if JORNAL else []) + ([("materias/", "Matérias")] if MATERIAS else []) + [("episodios/", "Episódios"), ("fotos/", "Fotos do céu")]
@@ -13,6 +22,8 @@ def rodape(raiz):
 <div><h4>Conteúdo</h4><nav>%s</nav></div><div><h4>Explorar</h4><nav>%s<a href="#" data-ux-busca>Buscar no site</a></nav></div><div><h4>Canal</h4><nav>%s</nav></div></div></div>
 <div class="w2"><div class="w"><span>Estrela Negra © 2026 · feito por Bruno Porciúncula · site produzido com auxílio da Inteligência da Anthropic</span><span>Imagens: NASA · ESA · ESO e créditos em cada página</span><span class="sim"></span></div></div></footer></body></html>""" % (raiz, raiz, raiz, SOC, YT, lk(c1), lk(c2), lk(c3))
 def ux_final():
+    if ADS_ON: open(OUT + "ads.txt", "w").write("google.com, %s, DIRECT, f08c47fec0942fa0\n" % ADS_PUB.replace("ca-", "", 1))
+    elif os.path.exists(OUT + "ads.txt"): os.remove(OUT + "ads.txt")
     os.makedirs(OUT + "assets", exist_ok=True)
     for f in ("ux.css", "ux.js"): shutil.copy(AQUI + "/comunidade/" + f, OUT + "assets/" + f)
     # ---- índice da busca: lê as páginas geradas (título + descrição) e classifica pelo caminho

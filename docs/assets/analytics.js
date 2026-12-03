@@ -1,22 +1,25 @@
 /* Google Analytics (via Google Tag Manager GTM-MTVFZH8K) com Consent Mode v2 e aviso de cookies (LGPD).
    Padrão: tudo negado; só ativa cookies de análise se a pessoa aceitar. A escolha fica no navegador. */
 (function () {
-  var K = "en_cookies", esc = null;
+  var TAG = document.querySelector("script[data-en-analytics]"), ADS = !!(TAG && TAG.getAttribute("data-ads"));
+  /* Com anúncios ligados a pergunta muda, então a chave muda e o aviso aparece de novo para quem já tinha escolhido. */
+  var K = ADS ? "en_cookies_ads" : "en_cookies", esc = null;
   try { esc = localStorage.getItem(K); } catch (e) {}
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   window.gtag = gtag;
-  gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: esc === "sim" ? "granted" : "denied", wait_for_update: 500 });
+  var ok = esc === "sim" ? "granted" : "denied", adOk = ADS && esc === "sim" ? "granted" : "denied";
+  gtag("consent", "default", { ad_storage: adOk, ad_user_data: adOk, ad_personalization: adOk, analytics_storage: ok, wait_for_update: 500 });
   gtag("js", new Date());
   (function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" }); var f = d.getElementsByTagName(s)[0], j = d.createElement(s); j.async = true; j.src = "https://www.googletagmanager.com/gtm.js?id=" + i; f.parentNode.insertBefore(j, f); })(window, document, "script", "dataLayer", "GTM-MTVFZH8K");
   if (esc) return;
   function aviso() {
     var raiz = (document.currentScript && document.currentScript.getAttribute("data-raiz")) || (document.querySelector("script[data-en-analytics]") || {}).getAttribute && document.querySelector("script[data-en-analytics]").getAttribute("data-raiz") || "/";
     var b = document.createElement("div"); b.className = "en-cookie";
-    b.innerHTML = '<p>Usamos cookies de análise (Google Analytics) para saber quantas pessoas visitam o site e o que leem. Nada de anúncios. <a href="' + raiz + 'privacidade/">Saiba mais</a></p><div><button data-c="nao">Recusar</button><button data-c="sim">Aceitar</button></div>';
+    b.innerHTML = '<p>' + (ADS ? 'Usamos cookies de análise (Google Analytics) e de anúncios (Google AdSense), que ajudam a manter o site. Se recusar, os anúncios continuam, mas sem personalização. ' : 'Usamos cookies de análise (Google Analytics) para saber quantas pessoas visitam o site e o que leem. Nada de anúncios. ') + '<a href="' + raiz + 'privacidade/">Saiba mais</a></p><div><button data-c="nao">Recusar</button><button data-c="sim">Aceitar</button></div>';
     b.addEventListener("click", function (e) { var c = e.target.getAttribute && e.target.getAttribute("data-c"); if (!c) return;
       try { localStorage.setItem(K, c); } catch (x) {}
-      if (c === "sim") gtag("consent", "update", { analytics_storage: "granted" });
+      if (c === "sim") gtag("consent", "update", ADS ? { analytics_storage: "granted", ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" } : { analytics_storage: "granted" });
       b.remove(); });
     document.body.appendChild(b);
     var st = document.createElement("style");

@@ -843,6 +843,9 @@ PRIV = [("Quem somos", "O Estrela Negra é um canal de divulgação de astronomi
         ("Seus direitos", "Você pode remover o que publicou pelo botão Remover. Para apagar todos os seus dados ou tirar dúvidas, use a página de contato do site."),
         ("Regras da conversa", "Sem ofensas, preconceito, spam ou propaganda. Discorde do argumento, não da pessoa. Ao falar de dados, cite a fonte. Conteúdo denunciado pode ser removido pela moderação.")]
 PRIV = priv_ajusta(PRIV)
+if ADS_ON:  # AdSense ligado: troca o texto de estatisticas e explica os anuncios
+    PRIV = [(a, "Se você aceitar no aviso de cookies, o site usa o Google Analytics para contar visitas e páginas lidas, de forma agregada. Se recusar, nenhum cookie de análise é gravado; para mudar a escolha, limpe os dados do site no seu navegador.") if a == "Estatísticas de visita" else (a, b) for a, b in PRIV]
+    PRIV.insert([a for a, b in PRIV].index("Seus direitos"), ("Anúncios", "O site mostra anúncios do Google AdSense para ajudar a manter o projeto. Se você aceitar os cookies, o Google pode usar cookies para personalizar os anúncios; se recusar, os anúncios aparecem sem personalização e sem cookies de publicidade. Você controla os anúncios do Google em adssettings.google.com. Mais detalhes em policies.google.com/technologies/ads."))
 h = [cabeca("Privacidade e regras · Estrela Negra", "Como o Estrela Negra trata os dados de quem comenta e as regras das Discussões.", URL + "privacidade/", URL + "img/og/inicio.jpg", "website", "../", ""), "</div>",
      '<div class="w"><article class="art"><h1>Privacidade e regras</h1>' + "".join('<h2 id="%s">%s</h2><p>%s</p>' % (slug(a), e(a), e(b)) for a, b in PRIV) + "</article></div>", rodape("../")]
 open(OUT + "privacidade/index.html", "w", encoding="utf-8").write("\n".join(h))
