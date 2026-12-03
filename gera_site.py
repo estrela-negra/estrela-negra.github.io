@@ -736,9 +736,7 @@ if COM_LOJA:
 # ------------------------------------------------------------------ assinatura do autor (03/12/2026, pedido do Bruno)
 AUTOR_NOME = "Bruno Porciúncula"
 AUTOR_CARGO = "Estudante de Física, editor e fundador do Estrela Negra"
-AUTOR_BIO = ("Bruno Porciúncula é estudante de Física, editor e fundador do Estrela Negra. Divulga astronomia desde quando o canal ainda se chamava Kuragah, "
-             "que em 2019 recebeu o selo de qualidade de conteúdo da Sociedade Astronômica Brasileira. Escreve sobre o universo com uma regra: "
-             "toda afirmação com fonte, e o grau de certeza dito com clareza.")
+AUTOR_BIO = "Estudante de Física, editor e fundador do Estrela Negra. Escreve sobre o universo com uma regra: toda afirmação tem fonte."
 AUTOR_LD = {"@type": "Person", "name": AUTOR_NOME, "jobTitle": AUTOR_CARGO, "url": URL + "sobre/", "image": URL + "img/bruno_avatar.webp", "sameAs": [YT, INSTA, TT]}
 shutil.copy(AQUI + "/arte/bruno_avatar.webp", OUT + "img/bruno_avatar.webp")
 def autor_by(raiz, extra=""):
