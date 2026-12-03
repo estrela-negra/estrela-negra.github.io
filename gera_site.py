@@ -572,6 +572,7 @@ def cta_eq(raiz, txt="Binóculos, telescópios e livros que o canal indica, com 
 def topo_hero(rot, titulo, texto, arte, extra="", alt="420px", cred=""):
     return '<div class="w"><section class="hero" style="min-height:%s"><div><span class="rot">%s</span><h1 class="marca-h">%s</h1>%s%s</div><div class="img %s" style="background-image:url(%s)">%s</div></section></div></div>' % (alt, rot, titulo, '<p class="lead">%s</p>' % texto if texto else "", extra, "luz" if arte.rsplit("/", 1)[-1] in ("hero_anel.jpg", "anel_pag.jpg") else "foto", arte, '<span class="cred">%s</span>' % cred if cred else "")
 exec(open(AQUI + "/novas_a.py", encoding="utf-8").read())  # páginas novas (30/11/2026): menu, rodapé e blocos
+exec(open(AQUI + "/novas_h.py", encoding="utf-8").read())  # podcast: CTA da home e /podcast/ (03/12/2026)
 exec(open(AQUI + "/novas_d.py", encoding="utf-8").read())  # camada de UX: ux.css/ux.js em todas as páginas, rodapé novo (01/12/2026)
 # ------------------------------------------------------------------ início
 desc0 = "Vídeos de astronomia com fonte: o que se sabe, o que está em debate e de onde vem cada número."
@@ -588,6 +589,7 @@ if DADOS:
 if len(DADOS) > 3:
     tres = DADOS[1:4]
     h.append('<section class="cinza escuro"><div class="w"><span class="rot">Episódios</span><h2 class="tit c">Últimos <span>episódios</span></h2><a class="bt esc" href="episodios/">Ver todos</a><div class="trio">%s</div></div></section>' % "".join('<a class="ep" href="%s/"><img src="%s" alt="%s" loading="lazy"><p>%s</p><p class="s">%s · %d fontes</p></a>' % (x["sl"], x["img"], e(x["titulo"]), e(x["titulo"]), cat(x["titulo"]), len(x["fontes"])) for x in tres))
+h.append(podcast_home())
 h.append(estudos_home())
 h.append('<div class="w"><section class="secao c"><span class="rot">Instagram</span><h2 class="tit c">Uma foto do céu <span>por dia</span></h2><p style="color:var(--mu);margin:16px 0 0">Imagens dos telescópios James Webb, Hubble e ESO, explicadas.</p><div class="fotos">%s</div><p style="margin-top:44px"><a class="bt" href="%s">Seguir @estrelanegra_p</a><a class="bt esc" style="margin-left:12px" href="fotos/">Ver as explicações</a></p></section></div>' % ("".join('<a href="fotos/"><img src="%s" alt="Foto de telescópio" loading="lazy"></a>' % x for x in IG[:5]), INSTA))
 h.append(cta_eq(""))
@@ -830,6 +832,7 @@ exec(open(AQUI + "/novas_b.py", encoding="utf-8").read())  # /ceu/, /ferramentas
 exec(open(AQUI + "/novas_c.py", encoding="utf-8").read())  # /estudos/ (01/12/2026)
 exec(open(AQUI + "/novas_e.py", encoding="utf-8").read())  # /fontes/ (02/12/2026)
 exec(open(AQUI + "/novas_f.py", encoding="utf-8").read())  # /repositorio/ (02/12/2026)
+podcast_pagina()
 ux_final()  # índice da busca e 404
 exec(open(AQUI + "/novas_g.py", encoding="utf-8").read())  # melhorias de 03/12/2026: leia também, glossário nos episódios e no jornal, imagens leves
 hoje = datetime.date.today().isoformat()

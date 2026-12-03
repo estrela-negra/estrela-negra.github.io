@@ -15,7 +15,7 @@ def _grupo(ativo):
         if ativo in ks: return g
     return ativo
 def _menus(ativo):
-    princ = [("", "Início")] + ([("noticias/", "Notícias")] if (JORNAL or MATERIAS) else []) + [("episodios/", "Episódios")] \
+    princ = [("", "Início")] + ([("noticias/", "Notícias")] if (JORNAL or MATERIAS) else []) + [("episodios/", "Episódios"), ("podcast/", "Podcast")] \
         + [("ceu/", "Céu")] + ([("ferramentas/", "Ferramentas")] if _PR("ferramentas") else []) + ([("estudos/", "Estudos")] if _PR("estudos") else []) + ([("perguntas/", "Perguntas")] if _PR("perguntas") else [])
     mais = ([("equipamentos/", "Equipamentos")] if COM_LOJA else []) + [("discussoes/", "Discussões"), ("sobre/", "Sobre")] + ([("fontes/", "Fontes")] if _PR("fontes") else []) + ([("repositorio/", "Repositório")] if _MENU("repositorio") else []) \
         + ([("glossario/", "Glossário")] if _PR("glossario") else []) + ([("missoes/", "Missões")] if _PR("missoes") else []) + [("contato/", "Contato")]

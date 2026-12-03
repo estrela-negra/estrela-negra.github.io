@@ -81,3 +81,22 @@ a.it,.it a,a.ep,.foto a{overflow:hidden}.it .n,.ep p{transition:color .2s}a.it:h
 .leia-g a,.texto .leia-g a{text-decoration:none;color:var(--tx)}
 section.leia>h2{font-size:11px!important;font-weight:700!important;letter-spacing:.26em!important;text-transform:uppercase!important;color:var(--rx)!important;margin:0 0 16px!important;font-family:"Space Grotesk",sans-serif!important;line-height:1.4!important}
 @media (max-width:760px){.leia-g{grid-template-columns:1fr}}
+/* podcast (03/12/2026): CTA da home e /podcast/ */
+.pod-home{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:center;margin:110px 0 0;padding:64px 72px;border-radius:16px;background:var(--esc) url(../img/grao.png) repeat;position:relative;overflow:hidden}
+.pod-home:before{content:"";position:absolute;left:58%;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(135,98,243,.34),rgba(135,98,243,0) 68%)}
+.pod-home>*{position:relative}.pod-home .rot{color:var(--rxl)}.pod-home .tit{color:var(--off);margin:14px 0 18px}.pod-home .tit span{color:var(--rxl);text-shadow:0 0 28px rgba(168,139,255,.45)}
+.pod-home-t p{color:var(--mu2);font-size:17px;line-height:1.6;max-width:480px;margin:0 0 32px}
+.pod-capa{display:block}.pod-capa img{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:1;margin-left:auto;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);transition:transform .3s}
+a.pod-capa:hover img{transform:translateY(-4px)}
+.pod-bts{display:flex;flex-wrap:wrap;gap:12px}
+.pod-selo{display:inline-block;margin:0 0 18px;padding:6px 12px;border-radius:999px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;background:rgba(135,98,243,.18);color:var(--rxl);border:1px solid rgba(168,139,255,.35)}
+.pod-selo.breve:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--rxl);margin-right:8px;vertical-align:1px;box-shadow:0 0 10px var(--rxl);animation:podpulso 1.8s ease-in-out infinite}
+@keyframes podpulso{50%{opacity:.35}}
+.pod-topo{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;padding:72px 0 96px}
+.pod-topo .rot{display:block}.pod-topo .lead{max-width:540px}
+.pod-aviso{max-width:540px;margin:0 0 32px;padding:16px 20px;border-left:2px solid var(--rx);background:rgba(135,98,243,.07);border-radius:0 8px 8px 0;font-size:15px;line-height:1.6}
+.pod-topo .pod-capa img{max-width:440px}
+.pod-volta{padding:110px 0 120px;text-align:center}.pod-volta .tit{margin:14px 0 0}.pod-volta p{max-width:620px;margin:18px auto 0;color:var(--mu2);font-size:17px;line-height:1.6}
+@media (max-width:980px){.pod-home,.pod-topo{grid-template-columns:minmax(0,1fr);gap:40px}.pod-home{padding:48px 28px;margin-top:72px}.pod-capa img{margin:0 auto;max-width:320px}.pod-topo{padding:40px 0 64px}}
+@media (prefers-reduced-motion:reduce){.pod-selo.breve:before{animation:none}}
+.pod-home .pod-selo{display:table}
