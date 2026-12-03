@@ -9,7 +9,10 @@ from PIL import Image
 B = "/Users/porciuncula/Desktop/BRUNO/estrela-negra"; AQUI = os.path.dirname(os.path.abspath(__file__)); OUT = AQUI + "/docs/"
 URL = "https://estrela-negra.github.io/"; TODOS = "--todos" in sys.argv
 LOJA = json.load(open(AQUI + "/loja.json", encoding="utf-8")) if os.path.exists(AQUI + "/loja.json") else None
-JORNAL = sorted([json.load(open(f, encoding="utf-8")) for f in glob.glob(AQUI + "/jornal/20*.json")], key=lambda x: x["data"], reverse=True)
+def _le_jn(f):
+    n = json.load(open(f, encoding="utf-8")); n["_k"] = os.path.basename(f)[:-5]; return n  # _k = nome do arquivo (AAAA-MM-DD ou AAAA-MM-DD-2): chave da imagem
+# várias notícias por dia (03/12/2026): AAAA-MM-DD.json é a 1ª do dia, AAAA-MM-DD-2.json a 2ª etc.; a mais recente fica no topo
+JORNAL = sorted([_le_jn(f) for f in glob.glob(AQUI + "/jornal/20*.json")], key=lambda x: (x["data"], int(x["_k"][11:] or 1)), reverse=True)
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 DIAS = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
 def data_ext(iso, dia_semana=True):
@@ -272,6 +275,12 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .porque{display:grid;grid-template-columns:1fr 1.6fr;gap:72px}
 .porque p{color:var(--mu);font-size:16px;margin:0 0 16px}
 .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}.passos div{border-top:1px solid var(--ln);padding-top:18px;font-size:14px;color:var(--mu)}.passos i{font-style:normal;display:block;font-weight:300;font-size:46px;line-height:1;color:var(--tx);margin-bottom:12px}.passos b{display:block;color:var(--tx);font-weight:500;margin-bottom:4px}
+.autor-by{display:flex;align-items:center;gap:14px;margin:6px 0 18px;color:var(--tx)}.autor-by img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.autor-by b{display:block;font-weight:500;font-size:15px;letter-spacing:0;text-transform:none}.autor-by i{display:block;font-style:normal;font-size:13px;color:var(--mu);margin-top:2px}.autor-by:hover b{color:var(--rx)}
+.autor-box{display:grid;grid-template-columns:88px minmax(0,1fr);gap:24px;align-items:start;margin:56px 0 8px;padding:28px 0;border-top:1px solid var(--tx);border-bottom:1px solid var(--ln)}
+.autor-box img{width:88px;height:88px;border-radius:50%;object-fit:cover}.autor-box h3{font-weight:300;font-size:26px;letter-spacing:-.02em;margin:8px 0 10px}
+.autor-box p{font-size:15px;line-height:1.65;color:var(--mu);margin:0 0 12px;max-width:600px}.autor-box a{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--rx)}
+@media (max-width:600px){.autor-box{grid-template-columns:56px minmax(0,1fr);gap:16px}.autor-box img{width:56px;height:56px}.autor-box h3{font-size:22px}}
 /* contato */
 .cth{padding:72px 0 64px}.cth h1{font-weight:300;font-size:clamp(48px,8vw,104px);line-height:.98;letter-spacing:-.04em;color:var(--off);margin:20px 0 40px}
 .cth-pe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;border-top:1px solid var(--lnd);padding-top:28px}.cth-pe p{margin:0;color:var(--mu2);font-size:16px;line-height:1.6;max-width:420px}
@@ -560,7 +569,7 @@ desc0 = "Vídeos de astronomia com fonte: o que se sabe, o que está em debate e
 h = [cabeca("Estrela Negra · astronomia com fonte", desc0, URL, OG["inicio"], "website", "", "")]
 h.append(topo_hero("Canal de astronomia", "Estrela<br><span>Negra</span>", "Buracos negros, estrelas, missões e descobertas. <b>O que já é certo, o que ainda está em debate e de onde vem cada número.</b>", "img/home_anelsul.jpg", '<a class="bt" href="%s?sub_confirmation=1">Inscreva-se no canal</a><a class="bt lin" href="episodios/">Ver episódios</a><div class="numeros"><div><b>%d</b><span>Episódios</span></div><div><b>%d</b><span>Fontes citadas</span></div><div><b>1</b><span>Foto do céu por dia</span></div></div>' % (YT, len(DADOS), NFONTES), "620px", cred="Nebulosa do Anel do Sul · NASA, ESA, CSA, STScI (James Webb)"))
 if JORNAL:
-    n = JORNAL[0]; nimg = "jornal/img/%s.jpg" % n["data"]
+    n = JORNAL[0]; nimg = "jornal/img/%s.jpg" % n["_k"]
     ant = "".join('<a href="%s"><span>%s · %s</span><b>%s</b></a>' % (ed_url(x), data_ext(x["data"], False), e(x["chapeu"]), e(x["titulo"])) for x in JORNAL[1:4])
     h.append('<div class="w"><section class="jn"><div class="mast"><div class="nome">O Estrela <em>Negra</em></div><div class="ed">%s<br>Edição nº %d · <a href="jornal/">Acervo</a></div></div><div class="manchete"><div><span class="chapeu">%s</span><h2><a href="%s">%s</a></h2><p class="fina">%s</p><p class="lide">%s</p><a class="lermais" href="%s">Ler a notícia completa</a></div><figure><a href="%s"><img src="%s" alt="%s"></a><figcaption class="cr">%s · %s</figcaption></figure></div>%s</section></div>' % (data_ext(n["data"]), len(JORNAL), e(n["chapeu"]), ed_url(n), e(n["titulo"]), e(n["linha_fina"]), e(corta(n["texto"][0], 320)), ed_url(n), ed_url(n), nimg, e(n["imagem"]["legenda"]), e(n["imagem"]["legenda"]), e(n["imagem"]["credito"]), '<div class="anteriores">%s</div>' % ant if ant else ""))
 h.append(ceu_home())
@@ -724,28 +733,40 @@ if COM_LOJA:
         h.append('<section class="lj" id="%s"><span class="rot">%s</span><h2 class="tit2">%s</h2><p class="intro">%s</p><div class="g3l">%s</div></section>' % (sc["id"], "Equipamentos", destaca(sc["titulo"]), e(sc["intro"]), "".join('<div class="cx">%s</div>' % c for c in cards_)))
     h.append('<p class="aviso" style="margin:64px 0 100px">%s Os preços e a disponibilidade mudam na Amazon; confira na página do produto.</p></div>' % AV)
     h.append(rodape("../")); os.makedirs(OUT + "equipamentos", exist_ok=True); open(OUT + "equipamentos/index.html", "w", encoding="utf-8").write("\n".join(h))
+# ------------------------------------------------------------------ assinatura do autor (03/12/2026, pedido do Bruno)
+AUTOR_NOME = "Bruno Porciúncula"
+AUTOR_CARGO = "Estudante de Física, editor e fundador do Estrela Negra"
+AUTOR_BIO = ("Bruno Porciúncula é estudante de Física, editor e fundador do Estrela Negra. Divulga astronomia desde quando o canal ainda se chamava Kuragah, "
+             "que em 2019 recebeu o selo de qualidade de conteúdo da Sociedade Astronômica Brasileira. Escreve sobre o universo com uma regra: "
+             "toda afirmação com fonte, e o grau de certeza dito com clareza.")
+AUTOR_LD = {"@type": "Person", "name": AUTOR_NOME, "jobTitle": AUTOR_CARGO, "url": URL + "sobre/", "image": URL + "img/bruno_avatar.webp", "sameAs": [YT, INSTA, TT]}
+shutil.copy(AQUI + "/arte/bruno_avatar.webp", OUT + "img/bruno_avatar.webp")
+def autor_by(raiz, extra=""):
+    return '<a class="autor-by" href="%ssobre/"><img src="%simg/bruno_avatar.webp" alt="" width="40" height="40"><span><b>Por %s</b><i>%s%s</i></span></a>' % (raiz, raiz, AUTOR_NOME, AUTOR_CARGO, (" · " + extra) if extra else "")
+def autor_box(raiz):
+    return '<aside class="autor-box"><img src="%simg/bruno_avatar.webp" alt="%s" width="88" height="88" loading="lazy"><div><span class="rot">Sobre o autor</span><h3>%s</h3><p>%s</p><a href="%ssobre/">Conheça o canal</a></div></aside>' % (raiz, AUTOR_NOME, AUTOR_NOME, e(AUTOR_BIO), raiz)
 # ------------------------------------------------------------------ jornal: uma página por edição + acervo
 if JORNAL:
     os.makedirs(OUT + "jornal/img", exist_ok=True)
     for i_, n in enumerate(JORNAL):
-        src = AQUI + "/jornal/img/%s.jpg" % n["data"]
-        if os.path.exists(src): shutil.copy(src, OUT + "jornal/img/%s.jpg" % n["data"])
-        og = cartao("j_" + n["data"], "O Estrela Negra · " + data_ext(n["data"], False), n["titulo"], src)
-        ld = '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["titulo"], "description": n["linha_fina"], "datePublished": n["data"], "image": URL + "jornal/img/%s.jpg" % n["data"], "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "Estrela Negra"}, "author": {"@type": "Person", "name": "Bruno Porciúncula"}}, ensure_ascii=False)
+        src = AQUI + "/jornal/img/%s.jpg" % n["_k"]
+        if os.path.exists(src): shutil.copy(src, OUT + "jornal/img/%s.jpg" % n["_k"])
+        og = cartao("j_" + n["_k"], "O Estrela Negra · " + data_ext(n["data"], False), n["titulo"], src)
+        ld = '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["titulo"], "description": n["linha_fina"], "datePublished": n["data"], "image": URL + "jornal/img/%s.jpg" % n["_k"], "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "Estrela Negra"}, "author": AUTOR_LD}, ensure_ascii=False)
         h = [cabeca(e(n["titulo"]) + " · O Estrela Negra", e(n["linha_fina"]), URL + ed_url(n), og, "article", "../../", "jornal/", ld), "</div>"]
         fontes = "".join('<li><a href="%s" rel="nofollow">%s</a></li>' % (e(f["url"]), e(f["nome"])) for f in n["fontes"])
         mais = JORNAL[i_ + 1] if i_ + 1 < len(JORNAL) else None; menos = JORNAL[i_ - 1] if i_ > 0 else None
         nav = '<nav class="navv">%s%s</nav>' % ('<a href="../../%s"><span>← Edição anterior</span><b>%s</b></a>' % (ed_url(mais), e(mais["titulo"])) if mais else "<div></div>", '<a class="d" href="../../%s"><span>Próxima edição →</span><b>%s</b></a>' % (ed_url(menos), e(menos["titulo"])) if menos else "")
-        h.append('<div class="w"><article class="art"><div class="mast"><div class="nome">O Estrela <em>Negra</em></div><div class="ed">%s<br><a href="../">Acervo de edições</a></div></div><span class="chapeu">%s</span><h1>%s</h1><p class="fina">%s</p><div class="meta2"><span>Escrito por Bruno Porciúncula</span><span>Fatos conferidos por revisão independente</span></div><figure><img src="../img/%s.jpg" alt="%s"><figcaption class="cr">%s · Imagem: %s (%s)</figcaption></figure><div class="corpo2" style="margin-top:34px">%s</div><p class="certeza"><b>Grau de certeza</b>%s</p><h2 class="tit2" style="font-size:26px;margin-top:40px">Fontes</h2><ol class="fontes">%s</ol>%s</article></div>' % (data_ext(n["data"]), e(n["chapeu"]), e(n["titulo"]), e(n["linha_fina"]), n["data"], e(n["imagem"]["legenda"]), e(n["imagem"]["legenda"]), e(n["imagem"]["credito"]), e(n["imagem"]["licenca"]), "".join("<p>%s</p>" % e(p) for p in n["texto"]), e(n["certeza"]), fontes, nav))
+        h.append('<div class="w"><article class="art"><div class="mast"><div class="nome">O Estrela <em>Negra</em></div><div class="ed">%s<br><a href="../">Acervo de edições</a></div></div><span class="chapeu">%s</span><h1>%s</h1><p class="fina">%s</p>%s<div class="meta2"><span>Fatos conferidos por revisão independente</span></div><figure><img src="../img/%s.jpg" alt="%s"><figcaption class="cr">%s · Imagem: %s (%s)</figcaption></figure><div class="corpo2" style="margin-top:34px">%s</div><p class="certeza"><b>Grau de certeza</b>%s</p><h2 class="tit2" style="font-size:26px;margin-top:40px">Fontes</h2><ol class="fontes">%s</ol>%s</article></div>' % (data_ext(n["data"]), e(n["chapeu"]), e(n["titulo"]), e(n["linha_fina"]), autor_by("../../"), n["_k"], e(n["imagem"]["legenda"]), e(n["imagem"]["legenda"]), e(n["imagem"]["credito"]), e(n["imagem"]["licenca"]), "".join("<p>%s</p>" % e(p) for p in n["texto"]), e(n["certeza"]), fontes, autor_box("../../") + nav))
         h.append(com("../../", "/" + ed_url(n))); h.append(cta_eq("../../")); h.append(rodape("../../"))
         os.makedirs(OUT + ed_url(n), exist_ok=True); open(OUT + ed_url(n) + "index.html", "w", encoding="utf-8").write("\n".join(h))
-    h = [cabeca("Acervo · O Estrela Negra", "Todas as edições do jornal diário de astronomia do Estrela Negra.", URL + "jornal/", cartao("jornal", "O Estrela Negra", "Uma notícia de astronomia por dia, com fonte", JORNAL[0] and AQUI + "/jornal/img/%s.jpg" % JORNAL[0]["data"]), "website", "../", "jornal/"), "</div>"]
+    h = [cabeca("Acervo · O Estrela Negra", "Todas as edições do jornal diário de astronomia do Estrela Negra.", URL + "jornal/", cartao("jornal", "O Estrela Negra", "As notícias de astronomia do dia, com fonte", JORNAL[0] and AQUI + "/jornal/img/%s.jpg" % JORNAL[0]["_k"]), "website", "../", "jornal/"), "</div>"]
     blocos, mes = [], None
     for n in JORNAL:
         d_ = datetime.date.fromisoformat(n["data"]); m_ = "%s de %d" % (MESES[d_.month - 1].capitalize(), d_.year)
         if m_ != mes: blocos.append("<h3>%s</h3>" % m_); mes = m_
         blocos.append('<a href="../%s"><time>%d %s</time><span><b>%s</b><i>%s · %s</i></span></a>' % (ed_url(n), d_.day, MESES[d_.month - 1][:3], e(n["titulo"]), e(n["chapeu"]), e(n["linha_fina"])))
-    h.append('<div class="w"><section class="acervo"><div class="mast"><div class="nome">O Estrela <em>Negra</em></div><div class="ed">Acervo · %d edições<br>Uma notícia de astronomia por dia</div></div>%s</section></div>' % (len(JORNAL), "".join(blocos)))
+    h.append('<div class="w"><section class="acervo"><div class="mast"><div class="nome">O Estrela <em>Negra</em></div><div class="ed">Acervo · %d edições<br>As notícias de astronomia do dia</div></div>%s</section></div>' % (len(JORNAL), "".join(blocos)))
     h.append(rodape("../")); open(OUT + "jornal/index.html", "w", encoding="utf-8").write("\n".join(h))
 # ------------------------------------------------------------------ matérias: uma página por vídeo público + índice /materias/
 REDE_NOME = {"tiktok": "TikTok", "instagram": "Instagram"}
@@ -758,13 +779,13 @@ def md_inline(t): return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", e(t))
 if MATERIAS:
     for i_, m in enumerate(MATERIAS):
         d = m["d"]; u = URL + "materias/%s/" % m["slug"]
-        ld = '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": m["titulo"], "description": m["linha_fina"], "datePublished": m.get("data", ""), "dateModified": m.get("data", ""), "image": URL + d["img"], "inLanguage": "pt-BR", "mainEntityOfPage": u, "isBasedOn": ("https://youtu.be/" + d["vid"]) if d["vid"] else d["redes"][0][1], "author": {"@type": "Person", "name": "Bruno Porciúncula"}, "publisher": {"@type": "Organization", "name": "Estrela Negra", "logo": {"@type": "ImageObject", "url": URL + "img/icone.png"}}}, ensure_ascii=False)
+        ld = '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": m["titulo"], "description": m["linha_fina"], "datePublished": m.get("data", ""), "dateModified": m.get("data", ""), "image": URL + d["img"], "inLanguage": "pt-BR", "mainEntityOfPage": u, "isBasedOn": ("https://youtu.be/" + d["vid"]) if d["vid"] else d["redes"][0][1], "author": AUTOR_LD, "publisher": {"@type": "Organization", "name": "Estrela Negra", "logo": {"@type": "ImageObject", "url": URL + "img/icone.png"}}}, ensure_ascii=False)
         h = [cabeca(e(m["titulo"]) + " · Estrela Negra", e(corta(m["linha_fina"], 160)), u, cartao_materia(m), "article", "../../", "materias/", ld), "</div>"]
         corpo = glossario_linka("".join(("<h2>%s</h2>" if k == "h2" else "<p>%s</p>") % md_inline(t) for k, t in m["blocos"]))
         fontes = "".join('<li>%s: <a href="%s" rel="nofollow">%s</a></li>' % (e(n), e(l), e(l)) if l else "<li>%s</li>" % e(n) for n, l in m["fontes"])
         mais = MATERIAS[i_ + 1] if i_ + 1 < len(MATERIAS) else None; menos = MATERIAS[i_ - 1] if i_ > 0 else None
         nav = '<nav class="navv">%s%s</nav>' % ('<a href="../%s/"><span>← Matéria anterior</span><b>%s</b></a>' % (mais["slug"], e(mais["titulo"])) if mais else "<div></div>", '<a class="d" href="../%s/"><span>Próxima matéria →</span><b>%s</b></a>' % (menos["slug"], e(menos["titulo"])) if menos else "")
-        h.append('<div class="w"><article class="art"><span class="chapeu">%s</span><h1>%s</h1><p class="fina">%s</p><div class="meta2"><span>Escrito por Bruno Porciúncula · %s</span><span>Matéria do vídeo do canal</span></div><figure><img src="../../%s" alt="%s"><figcaption class="cr">Capa do vídeo no canal Estrela Negra</figcaption></figure><div class="corpo2" style="margin-top:34px">%s</div><p class="certeza"><b>Grau de certeza</b>%s</p><h2 class="tit2 m">Fontes</h2><ol class="fontes">%s</ol>%s%s</article></div>' % (e(m["chapeu"]), e(m["titulo"]), e(m["linha_fina"]), data_ext(m["data"], False) if m.get("data") else "", d["img"], e(d["titulo"]), corpo, e(m["certeza"]), fontes, assista(d) + extras_materia(m), nav))
+        h.append('<div class="w"><article class="art"><span class="chapeu">%s</span><h1>%s</h1><p class="fina">%s</p>%s<div class="meta2"><span>%s</span><span>Matéria do vídeo do canal</span></div><figure><img src="../../%s" alt="%s"><figcaption class="cr">Capa do vídeo no canal Estrela Negra</figcaption></figure><div class="corpo2" style="margin-top:34px">%s</div><p class="certeza"><b>Grau de certeza</b>%s</p><h2 class="tit2 m">Fontes</h2><ol class="fontes">%s</ol>%s%s</article></div>' % (e(m["chapeu"]), e(m["titulo"]), e(m["linha_fina"]), autor_by("../../"), data_ext(m["data"], False) if m.get("data") else "", d["img"], e(d["titulo"]), corpo, e(m["certeza"]), fontes, assista(d) + extras_materia(m) + autor_box("../../"), nav))
         h.append(com("../../", "/materias/%s/" % m["slug"])); h.append(cta_eq("../../")); h.append(rodape("../../"))
         os.makedirs(OUT + "materias/" + m["slug"], exist_ok=True); open(OUT + "materias/%s/index.html" % m["slug"], "w", encoding="utf-8").write("\n".join(h))
     h = [cabeca("Matérias · Estrela Negra", "Uma matéria para cada vídeo do canal: o tema aprofundado, com grau de certeza e fontes.", URL + "materias/", cartao("materias", "Matérias", "O tema de cada vídeo, aprofundado e com fonte", L5 + "T2012_webb_espelho.jpg"), "website", "../", "materias/")]
