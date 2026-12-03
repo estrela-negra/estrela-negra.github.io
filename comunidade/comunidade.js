@@ -30,7 +30,7 @@
 
   function inicia() {
     firebase.initializeApp(CFG); auth = firebase.auth(); db = firebase.firestore();
-    auth.onAuthStateChanged(function (u) { eu = u; if (alvoC) comentarios(alvoC, alvoC.getAttribute("data-pagina") || location.pathname); if (alvoF) forum(); });
+    auth.onAuthStateChanged(function (u) { eu = u; if (alvoC) comentarios(alvoC, alvoC.getAttribute("data-pagina") || location.pathname, alvoC.getAttribute("data-titulo")); if (alvoF) forum(); });
     document.addEventListener("click", function (ev) {
       var b = ev.target.closest("[data-a]"); if (!b) return; var a = b.getAttribute("data-a");
       if (a === "entrar") entrar(); else if (a === "sair") auth.signOut();
@@ -57,7 +57,7 @@
       ligaForm(alvo, pagina);
     }, function (e) { alvo.querySelector(".en-lista").innerHTML = '<p class="en-off">Erro ao carregar (' + esc(e.code) + ').</p>'; });
   }
-  function formC(pai, pagina) { return '<form class="en-form" data-pai="' + pai + '" data-pagina="' + esc(pagina) + '"><textarea maxlength="2000" required placeholder="' + (pai ? "Escreva uma resposta" : "Escreva um comentário") + '"></textarea><button class="en-bt">Publicar</button></form>'; }
+  function formC(pai, pagina) { return '<form class="en-form" data-pai="' + pai + '" data-pagina="' + esc(pagina) + '"><textarea maxlength="2000" required placeholder="' + (pai ? "Escreva uma resposta" : ((alvoC && alvoC.getAttribute("data-placeholder")) || "Escreva um comentário")) + '"></textarea><button class="en-bt">Publicar</button></form>'; }
   function itemC(c, pagina, resp) {
     var dono = eu && eu.uid === c.uid;
     return '<div class="en-item' + (resp ? " en-resp" : "") + '"><img class="en-av" src="' + esc(c.foto) + '" alt=""><div class="en-corpo"><div class="en-meta"><b>' + esc(c.nome) + "</b> · " + quando(c.criado) + "</div><p>" + esc(c.texto).replace(/\n/g, "<br>") + '</p><div class="en-acoes">' +
