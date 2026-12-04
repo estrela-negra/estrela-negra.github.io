@@ -13,7 +13,7 @@ def _pt_pontos(chave, n):
     import random
     r = random.Random(chave); pts = []
     for i in range(n):
-        x = 12 + i * (176 / max(1, n - 1)); y = 46 + (24 if i % 2 else -24) * r.uniform(.35, 1)
+        x = 14 + i * (172 / max(1, n - 1)) + r.uniform(-3, 3); y = 46 + 30 * __import__("math").sin(i * 0.9 + r.uniform(0, .8)) * r.uniform(.4, 1)
         pts.append([round(x, 1), round(y, 1), round(r.uniform(2.2, 4.2), 1)])
     return pts
 
