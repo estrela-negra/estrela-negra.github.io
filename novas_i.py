@@ -29,6 +29,9 @@ _PT_HERO = {
     "aula": ("Aula", "Física, matemática", "e astronomia", "Assista, marque como concluída e ganhe luz."),
 }
 
+import hashlib
+_PT_V = hashlib.md5((open(AQUI + "/plataforma_teste/pt.css", "rb").read() + open(AQUI + "/plataforma_teste/pt.js", "rb").read())).hexdigest()[:8]  # quebra o cache a cada mudança
+
 def _pt_pagina(pg, raiz, site, titulo):
     """Página da plataforma com a identidade do site: cabeca() (menu e topo escuro com grão), área branca e rodape().
     Tira o que a deixaria encontrável ou contada (canonical, og, analytics, contador de leituras) e põe noindex."""
@@ -37,7 +40,7 @@ def _pt_pagina(pg, raiz, site, titulo):
     h = re.sub(r'<link rel="canonical"[^>]*>|<meta property="og:[^>]*>|<meta name="twitter:[^>]*>|<script type="application/ld\+json">.*?</script>', "", h, flags=re.S)
     h = re.sub(r'<script[^>]*(analytics|visitas)\.js[^>]*></script>', "", h)
     h = re.sub(r'<meta name="description"[^>]*>', "", h)
-    h = h.replace("</head>", '<meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow"><link rel="stylesheet" href="%spt.css"></head>' % raiz, 1)
+    h = h.replace("</head>", '<meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow"><link rel="stylesheet" href="%spt.css?v=%s"></head>' % (raiz, _PT_V), 1)
     h = re.sub(r"(<body[^>]*>)", r'\1<div class="pt-faixa">Versão de teste · nada aqui é cobrado</div>', h, count=1)
     sub = [("aluno/", "Minha área", pg == "aluno"), ("", "Vitrine", pg in ("vitrine", "aula")), ("aluno/#ranking", "Ranking", False)]
     return "\n".join([h,
@@ -46,8 +49,8 @@ def _pt_pagina(pg, raiz, site, titulo):
         '<div class="subnav-claro"><div class="w"><div class="subnav">%s</div></div></div>' % "".join('<a class="%s" href="%s%s">%s</a>' % ("on" if on else "", raiz, u, n) for u, n, on in sub),
         '<div class="w pt"><div class="pt-grid"><div id="pt"><p class="vazio">Carregando…</p></div><aside class="pt-lado" id="pt-lado"></aside></div>'
         '<p class="pt-nota">Versão de teste da plataforma de cursos do Estrela Negra. A compra é simulada (R$ 0), os cursos e as aulas são exemplos e o vídeo é do canal no YouTube.</p></div>',
-        '<script>window.PT_CURSOS=%s;window.PT_VIDEO=%s;</script><script src="%sassets/firebase-config.js"></script><script src="%spt.js" defer></script>'
-        % (json.dumps(PT_CURSOS, ensure_ascii=False), json.dumps(PT_VIDEO), site, raiz),
+        '<script>window.PT_CURSOS=%s;window.PT_VIDEO=%s;</script><script src="%sassets/firebase-config.js"></script><script src="%spt.js?v=%s" defer></script>'
+        % (json.dumps(PT_CURSOS, ensure_ascii=False), json.dumps(PT_VIDEO), site, raiz, _PT_V),
         rodape(site)]).replace("<body", '<body data-pg="%s" data-raiz="%s" data-site="%s"' % (pg, raiz, site), 1)
 
 def plataforma_teste():
