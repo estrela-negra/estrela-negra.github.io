@@ -119,3 +119,28 @@ a.pod-capa:hover img{transform:translateY(-4px)}
 .meta2 .en-vis{margin-left:14px}
 .en-vis-site{display:inline-flex;align-items:center;gap:6px}
 @media (max-width:640px){.en-share{gap:10px}.en-share a,.en-share button{height:38px;min-width:38px;padding:0 8px}.en-share [data-sh=copiar] i{display:none}}
+/* ---- versão mobile otimizada (04/12/2026, pedido do Bruno: "melhore a versão mobile, a otimize") ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,summary{-webkit-tap-highlight-color:rgba(135,98,243,.18)}
+img{max-width:100%;height:auto}
+@media (max-width:640px){
+  /* nada passa da largura da tela */
+  body{overflow-x:hidden}
+  .foto .tl{flex-wrap:wrap;row-gap:4px}
+  /* campos com 16px: o iPhone não dá zoom sozinho ao tocar */
+  input,select,textarea{font-size:16px!important}
+  .gl-busca{min-height:44px}
+  /* alvos de toque de pelo menos ~40px */
+  .rod2 nav a{display:block;padding:10px 0;min-height:40px;box-sizing:border-box}
+  .rod-mail{display:inline-block;padding:8px 0}
+  .gl-letras a{display:inline-flex;align-items:center;justify-content:center;min-width:34px;min-height:38px}
+  .en-lang{height:32px!important;padding:0 10px 0 8px!important}
+  .subnav-claro .subnav a{padding:10px 14px}
+  /* texto pequeno demais para ler no celular */
+  .rot{font-size:11.5px}
+  .cred,.cr,p.s,.tag{font-size:11px}
+  .ux-min,.meta2 span{font-size:12px}
+  /* blocos com menos respiro lateral desperdiçado */
+  .w{padding-left:18px;padding-right:18px}
+}
+@media (max-width:700px){[style*="--bgm"]{background-image:var(--bgm)!important}}

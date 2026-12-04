@@ -883,3 +883,58 @@ def _subnav_fora(p):
     s = s[:i] + '<div class="subnav-claro">' + blk + '</div>' + s[i:]
     open(p, "w", encoding="utf-8").write(s); return True
 print("subnav na parte clara:", sum(_subnav_fora(p) for p in glob.glob(OUT + "**/*.html", recursive=True)), "páginas")
+# ---- 04/12/2026, versão mobile otimizada: imagem leve (900 px, WebP) para celular + lazy loading abaixo da primeira tela
+def _mobile_imagens():
+    from PIL import Image as _Im
+    cont, paginas, cache = [0], 0, {}
+    def variantes(src_abs):
+        """versões WebP de 800 e 1200 px (celulares com tela 2x e 3x); devolve [(arquivo, largura)] + largura original"""
+        if src_abs in cache: return cache[src_abs]
+        r = None
+        try:
+            base, ext = os.path.splitext(src_abs)
+            if ext.lower() in (".jpg", ".jpeg", ".png") and os.path.getsize(src_abs) > 60_000:
+                with _Im.open(src_abs) as im:
+                    w, hgt = im.size; vs = []
+                    for alvo in (800, 1200):
+                        if w > alvo * 1.08:
+                            dst = "%s-m%d.webp" % (base, alvo)
+                            if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src_abs):
+                                im2 = im.convert("RGB").resize((alvo, max(1, round(hgt * alvo / w))), _Im.LANCZOS); im2.save(dst, "WEBP", quality=76, method=5); cont[0] += 1
+                            vs.append((os.path.basename(dst), alvo))
+                    if vs: r = (vs, w)
+        except Exception: r = None
+        cache[src_abs] = r; return r
+    for p in glob.glob(OUT + "**/*.html", recursive=True):
+        s = open(p, encoding="utf-8").read(); n_img = [0]; mudou = [False]
+        def troca(m):
+            tag = m.group(0); n_img[0] += 1; novo = tag
+            ms = re.search(r'src="([^"]+)"', tag)
+            if ms and "srcset=" not in tag and not ms.group(1).startswith("http"):
+                src = ms.group(1); src_abs = os.path.normpath(os.path.join(os.path.dirname(p), src))
+                lv = variantes(src_abs) if os.path.exists(src_abs) else None
+                if lv:
+                    pasta = src.rsplit("/", 1)[0] + "/" if "/" in src else ""
+                    ss = ", ".join("%s%s %dw" % (pasta, f, wd) for f, wd in lv[0]) + ", %s %dw" % (src, lv[1])
+                    novo = novo.replace('src="%s"' % src, 'src="%s" srcset="%s" sizes="(max-width:700px) 100vw, 1200px"' % (src, ss), 1)
+            if n_img[0] > 3 and "loading=" not in novo and "logo" not in novo: novo = novo.replace("<img ", '<img loading="lazy" ', 1)
+            if novo != tag: mudou[0] = True
+            return novo
+        s2 = re.sub(r"<img\b[^>]*>", troca, s)
+        if mudou[0]: open(p, "w", encoding="utf-8").write(s2); paginas += 1
+    # fundos dos topos (style="background-image:url(...)"): no celular usa a versão WebP de 1200 px
+    nb = 0
+    for p in glob.glob(OUT + "**/*.html", recursive=True):
+        s = open(p, encoding="utf-8").read()
+        def tbg(m):
+            src = m.group(1); src_abs = os.path.normpath(os.path.join(os.path.dirname(p), src))
+            lv = variantes(src_abs) if os.path.exists(src_abs) else None
+            if not lv: return m.group(0)
+            f = [x for x in lv[0] if x[1] == 1200] or lv[0][-1:]
+            # caminho a partir da raiz do site: url() dentro de variável CSS resolve relativo ao .css, não à página
+            raiz_abs = "/" + os.path.relpath(os.path.join(os.path.dirname(src_abs), f[0][0]), OUT.rstrip("/")).replace(os.sep, "/")
+            return "background-image:url(%s);--bgm:url(%s)" % (src, raiz_abs)
+        s2 = re.sub(r"background-image:url\(([^)]+\.(?:jpg|jpeg|png))\)(?!;--bgm)", tbg, s)
+        if s2 != s: open(p, "w", encoding="utf-8").write(s2); nb += 1
+    print("mobile: %d páginas com imagem leve/lazy · %d versões WebP novas · %d fundos de topo leves" % (paginas, cont[0], nb))
+_mobile_imagens()
