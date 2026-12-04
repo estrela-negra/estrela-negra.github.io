@@ -1,0 +1,841 @@
+{
+ "slug": "pre-calculo",
+ "resumo": "Funções e gráficos, polinômios e funções racionais, exponencial e logaritmo, trigonometria e geometria analítica com vetores no plano: a base para entrar em Cálculo I sem tropeçar na álgebra.",
+ "aulas": [
+  {
+   "t": "Funções e gráficos",
+   "min": 22,
+   "intro": "Quase todo problema de Exatas é uma função disfarçada: posição em função do tempo, força em função da distância, temperatura em função da altura. Saber ler, construir e transformar gráficos é a base de tudo o que vem depois, do cálculo à física.",
+   "secoes": [
+    {
+     "h": "A ideia de função",
+     "p": [
+      "Uma função é uma regra que associa a <b>cada</b> elemento do domínio <b>exatamente um</b> valor da imagem. A palavra importante é «exatamente um»: se para o mesmo x a regra devolver dois valores diferentes, ela não é função. Por isso a circunferência x² + y² = 1, tomada inteira, não é gráfico de função, mas a semicircunferência de cima, y = √(1 − x²), é.",
+      "O <b>domínio</b> é o conjunto dos x para os quais a regra faz sentido. Na prática você o encontra eliminando o que quebra a conta: divisão por zero, raiz de número negativo, logaritmo de número não positivo. A <b>imagem</b> é o conjunto dos valores que de fato saem. Para testar um gráfico, use o teste da reta vertical: se alguma reta vertical corta a curva em mais de um ponto, não é função de x.",
+      "Pense numa função como uma máquina: entra x, sai f(x). Quando a máquina é sempre a mesma, o gráfico mostra o comportamento de todas as entradas de uma vez, e é aí que a intuição aparece: onde cresce, onde decresce, onde cruza o eixo, para onde tende."
+     ]
+    },
+    {
+     "h": "Lendo e construindo gráficos",
+     "p": [
+      "A função afim f(x) = ax + b tem gráfico reto. O coeficiente a é a inclinação: quanto f varia quando x aumenta 1. O coeficiente b é onde a reta corta o eixo y. A lei de Hooke, F = kx, é uma função afim com b = 0: dobrar o alongamento da mola dobra a força.",
+      "A função quadrática f(x) = ax² + bx + c tem gráfico parabólico. Se a > 0 a parábola abre para cima e tem mínimo; se a < 0 abre para baixo e tem máximo. O vértice fica em x = −b/(2a), e as raízes, quando existem, saem da fórmula de Bhaskara, com discriminante Δ = b² − 4ac: duas raízes se Δ > 0, uma se Δ = 0, nenhuma real se Δ < 0.",
+      "Para esboçar qualquer gráfico, procure sempre os mesmos elementos: onde cruza os eixos, o sinal da função, os pontos de máximo e mínimo, e o comportamento nas extremidades. Com esses cinco ou seis dados o desenho praticamente se faz sozinho."
+     ]
+    },
+    {
+     "h": "Transformações de gráficos",
+     "p": [
+      "Em vez de decorar cada gráfico, aprenda a mover os que você já conhece. Somar uma constante por fora, f(x) + k, desloca o gráfico k unidades para cima. Somar por dentro, f(x − h), desloca h unidades para a direita (note o sinal contraintuitivo). Multiplicar por fora, c·f(x), estica na vertical; c negativo também reflete em relação ao eixo x.",
+      "Multiplicar por dentro, f(cx), comprime o gráfico na horizontal por um fator c, e f(−x) o reflete em relação ao eixo y. Combinando: o gráfico de g(x) = −2(x − 1)² + 3 é a parábola x² deslocada para a direita 1, esticada por 2, refletida e subida 3 unidades.",
+      "Essa linguagem aparece o tempo todo: uma onda é um seno esticado e deslocado, e um decaimento é uma exponencial refletida. Quem enxerga transformações enxerga famílias inteiras de funções de uma só vez."
+     ]
+    },
+    {
+     "h": "Composição, inversa e uma aplicação",
+     "p": [
+      "A composição (f∘g)(x) = f(g(x)) aplica g primeiro e f depois, e a ordem importa. Ela é a estrutura por trás da regra da cadeia do cálculo: a velocidade de uma sonda depende da distância, que depende do tempo, e a composição liga as duas dependências.",
+      "A função inversa f⁻¹ desfaz f. Ela só existe se f for injetora, ou seja, se cada valor da imagem vier de um único x (teste da reta horizontal). O gráfico da inversa é o gráfico de f refletido na reta y = x. A parábola y = x², por exemplo, não tem inversa em todo o ℝ, mas tem se você restringir o domínio a x ≥ 0, e a inversa é a raiz quadrada.",
+      "Aplicação: um objeto solto de altura h₀ cai com h(t) = h₀ − 4,9t² (em metros, com g ≈ 9,8 m/s²). Essa é uma quadrática em t com a < 0: máximo em t = 0, e o tempo de queda é a raiz positiva. A inversa dá o tempo em função da altura percorrida, t = √(d/4,9), e é com ela que se estima a profundidade de um poço contando o tempo da pedra."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "f(x) = ax + b",
+     "d": "função afim: a é a inclinação, b o valor em x = 0"
+    },
+    {
+     "f": "x<sub>v</sub> = −b/(2a),  Δ = b² − 4ac",
+     "d": "vértice da parábola e discriminante da quadrática"
+    },
+    {
+     "f": "(f∘g)(x) = f(g(x))",
+     "d": "composição: aplica g primeiro, depois f"
+    },
+    {
+     "f": "f(f⁻¹(y)) = y,  f⁻¹(f(x)) = x",
+     "d": "a inversa desfaz a função (só existe se f for injetora)"
+    },
+    {
+     "f": "f(x − h) + k",
+     "d": "gráfico de f deslocado h para a direita e k para cima"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Encontre o domínio de f(x) = √(x − 2)/(x − 5).",
+     "r": "Passo 1: a raiz exige x − 2 ≥ 0, logo x ≥ 2. Passo 2: o denominador não pode se anular, logo x ≠ 5. Passo 3: juntando as condições, o domínio é [2, 5) ∪ (5, ∞). Conferência: f(3) = √1/(−2) = −0,5 existe; f(5) não existe; f(1) não existe."
+    },
+    {
+     "q": "Descreva e esboce g(x) = −2(x − 1)² + 3: vértice, concavidade e raízes.",
+     "r": "Passo 1: é a parábola x² deslocada 1 para a direita e 3 para cima, esticada por 2 e refletida, então o vértice é (1, 3) e a concavidade é para baixo (máximo 3). Passo 2: g(0) = −2(1) + 3 = 1, que é o corte no eixo y. Passo 3: raízes: −2(x − 1)² + 3 = 0 → (x − 1)² = 1,5 → x = 1 ± √1,5 ≈ 1 ± 1,225, ou seja, x ≈ −0,225 e x ≈ 2,225."
+    }
+   ],
+   "erros": [
+    "Achar que f(x − h) desloca o gráfico para a <b>esquerda</b>. O que anula o parêntese é x = h, então o gráfico vai para a direita. Teste com um ponto: o vértice de (x − 3)² está em x = 3.",
+    "Confundir f⁻¹(x) com 1/f(x). A inversa é outra função (a que desfaz f); o inverso multiplicativo é o resto da divisão de 1 por f(x). Por exemplo, a inversa de f(x) = 2x é x/2, e o inverso de f(x) é 1/(2x).",
+    "Esquecer de restringir o domínio ao inverter uma função não injetora. A inversa de x² em ℝ não existe; para x ≥ 0 ela é √x, e para x ≤ 0 ela é −√x."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Seja f(x) = 3x − 5. Calcule f(4) e a raiz de f.",
+     "r": "f(4) = 3·4 − 5 = 7. A raiz: 3x − 5 = 0 → x = 5/3."
+    },
+    {
+     "nivel": "médio",
+     "q": "Sejam f(x) = 2x + 1 e g(x) = x². Determine (f∘g)(x) e (g∘f)(x) e calcule ambas em x = 3.",
+     "r": "(f∘g)(x) = f(x²) = 2x² + 1, e em x = 3 vale 19. (g∘f)(x) = (2x + 1)², e em x = 3 vale 49. As ordens dão resultados diferentes."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Restrinja f(x) = x² − 4x + 3 a x ≥ 2 e encontre f⁻¹, indicando o domínio de f⁻¹.",
+     "r": "Complete o quadrado: f(x) = (x − 2)² − 1. Com y = (x − 2)² − 1 e x ≥ 2: x − 2 = √(y + 1), logo f⁻¹(y) = 2 + √(y + 1). O domínio da inversa é a imagem de f restrita: y ≥ −1."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual é o domínio de f(x) = √(x + 3)/(x − 1)?",
+     "alts": [
+      "x ≠ 1",
+      "x ≥ −3",
+      "x ≥ −3 e x ≠ 1",
+      "x > −3",
+      "x ≤ −3 ou x ≠ 1"
+     ],
+     "c": 2,
+     "com": "A raiz pede x + 3 ≥ 0 (x ≥ −3) e o denominador pede x ≠ 1. As duas condições valem juntas. A pegadinha é parar numa só delas."
+    },
+    {
+     "q": "Qual é o vértice da parábola y = x² − 6x + 5?",
+     "alts": [
+      "(−3, 5)",
+      "(3, −4)",
+      "(3, 5)",
+      "(6, 5)",
+      "(−3, −4)"
+     ],
+     "c": 1,
+     "com": "x<sub>v</sub> = −b/(2a) = 6/2 = 3 e y<sub>v</sub> = 9 − 18 + 5 = −4. Quem esquece o sinal do −b chega a x = −3."
+    },
+    {
+     "q": "O gráfico de y = f(x − 2) + 1 é obtido do gráfico de y = f(x) por:",
+     "alts": [
+      "deslocamento de 2 para a esquerda e 1 para cima",
+      "deslocamento de 2 para a direita e 1 para baixo",
+      "deslocamento de 2 para a direita e 1 para cima",
+      "deslocamento de 1 para a direita e 2 para cima",
+      "deslocamento de 2 para a esquerda e 1 para baixo"
+     ],
+     "c": 2,
+     "com": "Dentro do parêntese, x − 2 desloca para a direita (o ponto especial passa a ser x = 2). Fora, + 1 sobe o gráfico. A pegadinha é o sentido horizontal."
+    },
+    {
+     "q": "A função f(x) = x², definida em todo o ℝ, possui inversa?",
+     "alts": [
+      "Sim, f⁻¹(x) = √x",
+      "Sim, f⁻¹(x) = 1/x²",
+      "Não, porque não é injetora em ℝ",
+      "Não, porque seu domínio é infinito",
+      "Sim, f⁻¹(x) = −x²"
+     ],
+     "c": 2,
+     "com": "f(2) = f(−2) = 4: dois valores de x dão o mesmo resultado, então f não é injetora e não tem inversa em ℝ. Restringindo a x ≥ 0 passa a ter, e a inversa é √x."
+    }
+   ],
+   "cards": [
+    {
+     "f": "O que é uma função?",
+     "v": "Regra que associa a cada elemento do domínio exatamente um valor da imagem."
+    },
+    {
+     "f": "Como achar o vértice de y = ax² + bx + c?",
+     "v": "x = −b/(2a); depois substitua para achar y."
+    },
+    {
+     "f": "f(x − h) + k faz o quê com o gráfico de f?",
+     "v": "Desloca h para a direita e k para cima."
+    },
+    {
+     "f": "Quando uma função tem inversa?",
+     "v": "Quando é injetora (passa no teste da reta horizontal)."
+    },
+    {
+     "f": "Qual a relação entre os gráficos de f e f⁻¹?",
+     "v": "São simétricos em relação à reta y = x."
+    }
+   ],
+   "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 1 (conjuntos e funções); Stewart, Cálculo, vol. 1, cap. 1 (funções e modelos).",
+   "video": ""
+  },
+  {
+   "t": "Funções polinomiais e racionais",
+   "min": 26,
+   "intro": "Polinômios são as funções mais bem-comportadas que existem e as que mais aproximam as outras: toda série de Taylor é, no fundo, um polinômio. Já as funções racionais, quocientes de polinômios, aparecem sempre que algo cai com a distância, como a lei do inverso do quadrado.",
+   "secoes": [
+    {
+     "h": "Polinômios: grau, raízes e comportamento",
+     "p": [
+      "Um polinômio é uma soma de potências inteiras e não negativas de x com coeficientes: P(x) = aₙxⁿ + … + a₁x + a₀, com aₙ ≠ 0. O número n é o <b>grau</b>. Um polinômio de grau n tem no máximo n raízes reais e exatamente n raízes complexas, contadas com multiplicidade.",
+      "Para grandes valores de |x|, só o termo de maior grau importa: P(x) se comporta como aₙxⁿ. Isso diz tudo sobre as extremidades do gráfico. Grau par com aₙ > 0: sobe nos dois lados. Grau par com aₙ < 0: desce nos dois lados. Grau ímpar: um lado sobe e o outro desce, e o sinal de aₙ decide qual.",
+      "A <b>multiplicidade</b> de uma raiz controla como o gráfico passa pelo eixo. Raiz simples: o gráfico cruza o eixo. Raiz dupla (fator (x − r)²): o gráfico encosta e volta, sem mudar de sinal. Raiz tripla: cruza, mas achatando perto do eixo. Com isso, e com o sinal na extremidade, você esboça o polinômio sem calculadora."
+     ]
+    },
+    {
+     "h": "Divisão, teorema do resto e raízes racionais",
+     "p": [
+      "Dividir P(x) por (x − a) deixa um resto constante, e o <b>teorema do resto</b> diz que esse resto é P(a). Consequência direta, o teorema de d'Alembert: (x − a) divide P(x) exatamente quando P(a) = 0. Achar uma raiz é achar um fator.",
+      "Como chutar raízes de forma inteligente? Se P tem coeficientes inteiros e p/q (fração irredutível) é raiz, então p divide o termo constante a₀ e q divide o coeficiente líder aₙ. Isso reduz o campo de busca a uma lista curta. Teste os candidatos mais simples (±1, ±2) e, ao achar uma raiz, use o dispositivo de Briot-Ruffini para dividir e baixar o grau.",
+      "Depois de baixar até o grau 2, a fórmula de Bhaskara resolve o resto. Para a quadrática ax² + bx + c com raízes x₁ e x₂, as relações de Girard dão x₁ + x₂ = −b/a e x₁x₂ = c/a, úteis para conferir contas ou construir equações a partir das raízes."
+     ]
+    },
+    {
+     "h": "Funções racionais e assíntotas",
+     "p": [
+      "Uma função racional é um quociente f(x) = P(x)/Q(x). O domínio exclui as raízes de Q. Cada raiz de Q que não é cancelada por um fator igual no numerador produz uma <b>assíntota vertical</b>: perto dela, a função explode para +∞ ou −∞. Se o fator for cancelado, aparece apenas um <b>buraco</b> no gráfico, e o valor do buraco se obtém simplificando.",
+      "Para o comportamento no infinito, compare os graus. Se grau P < grau Q, a assíntota horizontal é y = 0. Se os graus são iguais, y = (coeficiente líder de P)/(coeficiente líder de Q). Se grau P é uma unidade maior que grau Q, há uma assíntota oblíqua, obtida pela divisão polinomial. Se for maior que isso, não há assíntota horizontal nem oblíqua.",
+      "O roteiro de esboço é: fatore numerador e denominador, ache raízes e buracos, ache assíntotas verticais, ache a horizontal, estude o sinal em cada intervalo e junte tudo."
+     ]
+    },
+    {
+     "h": "Aplicações: inverso do quadrado e resistores em paralelo",
+     "p": [
+      "A intensidade de uma fonte pontual de luz cai como I = P/(4πr²), onde P é a potência: é uma função racional de r com assíntota vertical em r = 0 e assíntota horizontal I = 0. A lei da gravitação, F = GMm/r², tem a mesma cara. Quando r dobra, a força cai a um quarto: é por isso que Netuno sente um Sol muito mais fraco que a Terra.",
+      "Dois resistores R₁ e R₂ em paralelo têm resistência equivalente R = R₁R₂/(R₁ + R₂), uma função racional. Fixando R₁ = 6 Ω e variando R₂, a equivalente nunca passa de 6 Ω: é a assíntota horizontal R = R₁ vista quando R₂ → ∞, e dá a intuição de que adicionar um caminho nunca aumenta a resistência.",
+      "Em ambos os casos, ler assíntotas é ler a física: o que acontece perto de zero e o que acontece muito longe."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "P(a) = resto de P(x) ÷ (x − a)",
+     "d": "teorema do resto; se P(a) = 0, então (x − a) é fator"
+    },
+    {
+     "f": "p/q com p | a₀ e q | aₙ",
+     "d": "candidatos a raízes racionais de polinômio de coeficientes inteiros"
+    },
+    {
+     "f": "x₁ + x₂ = −b/a,  x₁x₂ = c/a",
+     "d": "relações de Girard para ax² + bx + c"
+    },
+    {
+     "f": "P(x) ≈ aₙxⁿ quando |x| → ∞",
+     "d": "o termo de maior grau domina o comportamento nas pontas"
+    },
+    {
+     "f": "f(x) = P(x)/Q(x),  Q(x) ≠ 0",
+     "d": "função racional; zeros de Q dão assíntotas ou buracos"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Fatore P(x) = x³ − 2x² − 5x + 6 e resolva P(x) > 0.",
+     "r": "Passo 1: candidatos a raízes: divisores de 6, ou seja ±1, ±2, ±3, ±6. Passo 2: P(1) = 1 − 2 − 5 + 6 = 0, então (x − 1) é fator. Passo 3: dividindo por (x − 1) sai x² − x − 6 = (x − 3)(x + 2). Logo P(x) = (x − 1)(x − 3)(x + 2), com raízes −2, 1 e 3, todas simples. Passo 4: grau ímpar e aₙ > 0, então P → +∞ à direita. Alternando o sinal em cada raiz: P > 0 em (−2, 1) e em (3, ∞)."
+    },
+    {
+     "q": "Analise f(x) = (x² − 1)/(x² − x − 2): buraco, assíntotas.",
+     "r": "Passo 1: fatore: (x − 1)(x + 1)/[(x − 2)(x + 1)]. Passo 2: o fator (x + 1) cancela, então há um buraco em x = −1 cujo valor é o da forma simplificada (x − 1)/(x − 2): (−2)/(−3) = 2/3. Passo 3: o fator (x − 2) não cancela, então x = 2 é assíntota vertical. Passo 4: graus iguais com coeficientes líderes 1 e 1, então a assíntota horizontal é y = 1."
+    }
+   ],
+   "erros": [
+    "Tratar toda raiz do denominador como assíntota vertical. Se o mesmo fator aparece no numerador, ele cancela e o que sobra é só um buraco. Sempre fatore antes de concluir.",
+    "Achar que a função não pode cruzar a assíntota horizontal. A assíntota descreve o comportamento no infinito; no meio do caminho o gráfico pode cruzá-la. A assíntota vertical, essa sim, nunca é cruzada.",
+    "Esquecer a multiplicidade ao estudar o sinal. Em uma raiz de multiplicidade par o sinal <b>não</b> muda; em multiplicidade ímpar, muda."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual o resto da divisão de P(x) = x³ + 2x − 5 por (x − 2)?",
+     "r": "Pelo teorema do resto, o resto é P(2) = 8 + 4 − 5 = 7."
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva (x − 1)/(x + 2) ≥ 0.",
+     "r": "Pontos críticos: x = 1 (zera o numerador, incluído) e x = −2 (zera o denominador, excluído). Sinais: para x < −2 o quociente é (−)/(−) = + ; entre −2 e 1 é (−)/(+) = − ; para x > 1 é +. Solução: x < −2 ou x ≥ 1."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Determine k para que (x − 2) divida P(x) = x³ − kx² + x + 6 e fatore P com esse k.",
+     "r": "P(2) = 8 − 4k + 2 + 6 = 16 − 4k = 0, logo k = 4. Então P(x) = x³ − 4x² + x + 6. Dividindo por (x − 2) obtém-se x² − 2x − 3 = (x − 3)(x + 1). Assim P(x) = (x − 2)(x − 3)(x + 1)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Para P(x) = −2x⁴ + 5x² − 1, o que acontece com P(x) quando x → +∞ e x → −∞?",
+     "alts": [
+      "tende a +∞ nos dois casos",
+      "tende a −∞ nos dois casos",
+      "tende a +∞ e −∞, respectivamente",
+      "tende a −∞ e +∞, respectivamente",
+      "tende a 0 nos dois casos"
+     ],
+     "c": 1,
+     "com": "Só o termo −2x⁴ importa nas pontas. Grau par com coeficiente negativo desce nos dois lados. A pegadinha é achar que o sinal troca, como em grau ímpar."
+    },
+    {
+     "q": "A assíntota horizontal de f(x) = (3x² + 1)/(x² − 4) é:",
+     "alts": [
+      "y = 0",
+      "y = 3",
+      "y = −4",
+      "y = 1/3",
+      "não há"
+     ],
+     "c": 1,
+     "com": "Graus iguais: a assíntota é a razão dos coeficientes líderes, 3/1 = 3. Os números 2 e −2 (raízes do denominador) dão assíntotas verticais, não horizontais."
+    },
+    {
+     "q": "Se P tem uma raiz dupla em x = 1, o gráfico de P perto de x = 1:",
+     "alts": [
+      "cruza o eixo x mudando de sinal",
+      "toca o eixo x e volta sem mudar de sinal",
+      "tem uma assíntota vertical",
+      "tem um buraco",
+      "não existe"
+     ],
+     "c": 1,
+     "com": "Multiplicidade par: o fator (x − 1)² é sempre não negativo, então o sinal de P não muda e o gráfico apenas encosta no eixo."
+    },
+    {
+     "q": "Qual das frações NÃO é candidata a raiz racional de 2x³ + x² − 13x + 6?",
+     "alts": [
+      "1/2",
+      "3/2",
+      "2/3",
+      "−3",
+      "6"
+     ],
+     "c": 2,
+     "com": "Candidatos p/q têm p dividindo 6 e q dividindo 2. O numerador 2 divide 6, mas o denominador 3 não divide 2, então 2/3 está fora. As demais são candidatas (de fato, x = 2 é raiz)."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Teorema do resto",
+     "v": "O resto de P(x) ÷ (x − a) é P(a)."
+    },
+    {
+     "f": "Raízes racionais p/q de coeficientes inteiros",
+     "v": "p divide o termo constante e q divide o coeficiente líder."
+    },
+    {
+     "f": "Raiz de multiplicidade par: o que o gráfico faz?",
+     "v": "Toca o eixo x e volta, sem mudar de sinal."
+    },
+    {
+     "f": "Como saber a assíntota horizontal de P/Q?",
+     "v": "Compare graus: menor → y = 0; iguais → razão dos líderes; maior → não há horizontal."
+    },
+    {
+     "f": "Raiz do denominador cancelada pelo numerador dá…",
+     "v": "Um buraco no gráfico, não uma assíntota vertical."
+    }
+   ],
+   "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 6 (complexos, polinômios, equações); Stewart, Cálculo, vol. 1, apêndice sobre polinômios e cap. 1.",
+   "video": ""
+  },
+  {
+   "t": "Exponencial e logaritmo",
+   "min": 24,
+   "intro": "Crescimento de uma população, decaimento radioativo, brilho de estrelas e intensidade de som seguem exponenciais e logaritmos. Entender essa dupla é entender por que tantas escalas da ciência são logarítmicas.",
+   "secoes": [
+    {
+     "h": "Crescimento exponencial",
+     "p": [
+      "A função exponencial f(x) = aˣ, com a > 0 e a ≠ 1, multiplica o resultado por a a cada passo de 1 unidade em x. Se a > 1, ela cresce cada vez mais rápido; se 0 < a < 1, ela decai, aproximando-se de zero sem nunca tocá-lo. O gráfico sempre passa pelo ponto (0, 1), e nunca é negativo.",
+      "Ela descreve qualquer processo em que a variação é proporcional ao que já existe. Juros compostos: o capital C₀ a taxa i por período vira C = C₀(1 + i)ᵗ. Decaimento radioativo: a quantidade cai pela metade a cada meia-vida T, logo N(t) = N₀·(1/2)<sup>t/T</sup>.",
+      "A base mais importante é o número de Euler, e ≈ 2,71828. Ele é a base para a qual a inclinação da curva em x = 0 é exatamente 1, o que faz de eˣ a única função igual à sua própria derivada. Por isso as leis da natureza, escritas com taxas contínuas, usam N(t) = N₀e<sup>kt</sup>."
+     ]
+    },
+    {
+     "h": "Logaritmo: a função inversa",
+     "p": [
+      "Se aˣ = y, o logaritmo responde à pergunta: a que expoente devo elevar a para obter y? Escrevemos x = logₐ y. Em particular logₐ 1 = 0 e logₐ a = 1. Só existe logaritmo de números positivos, e a base é positiva e diferente de 1.",
+      "Como o logaritmo é a inversa da exponencial, o gráfico de logₐ x é o de aˣ refletido na reta y = x: passa por (1, 0), tem assíntota vertical em x = 0 e cresce lentamente. Os dois logaritmos de uso comum são o decimal (log, base 10) e o natural (ln, base e).",
+      "O logaritmo transforma produto em soma, quociente em subtração e potência em multiplicação: log(xy) = log x + log y, log(x/y) = log x − log y e log(xⁿ) = n·log x. Para trocar de base, logₐ x = ln x / ln a. É assim que se calcula log₂ 10 numa calculadora que só tem ln: ln 10 / ln 2 ≈ 3,32."
+     ]
+    },
+    {
+     "h": "Resolvendo equações",
+     "p": [
+      "Quando a incógnita está no expoente, aplique logaritmo dos dois lados. Em 3e<sup>2x</sup> = 12, isole e<sup>2x</sup> = 4 e aplique ln: 2x = ln 4, logo x = ln 2 ≈ 0,693. Quando a incógnita está dentro do logaritmo, junte os logaritmos com as propriedades e use a definição.",
+      "Atenção ao <b>domínio</b>. Em ln x + ln(x − 2) = ln 3, juntar fica ln[x(x − 2)] = ln 3, logo x(x − 2) = 3, que dá x = 3 ou x = −1. Mas o logaritmo exige x > 0 e x − 2 > 0, isto é, x > 2, então só x = 3 serve. Resolver a equação sem verificar a condição de existência é o erro mais comum.",
+      "Para desigualdades, lembre que a exponencial e o logaritmo de base maior que 1 são crescentes, e de base entre 0 e 1 são decrescentes. Nesse segundo caso, a desigualdade inverte o sentido."
+     ]
+    },
+    {
+     "h": "Escalas logarítmicas na ciência",
+     "p": [
+      "Quando uma grandeza varia por muitas ordens de grandeza, o logaritmo comprime a escala. O nível sonoro em decibéis é β = 10·log(I/I₀): multiplicar a intensidade por 10 soma 10 dB, e multiplicar por 100 soma 20 dB. O pH é −log[H⁺], e a magnitude de um terremoto na escala Richter também é logarítmica.",
+      "Na astronomia, a magnitude aparente é logarítmica desde Hiparco. A diferença entre duas estrelas é m₁ − m₂ = −2,5·log(F₁/F₂), onde F é o fluxo. Isso significa que cinco magnitudes de diferença correspondem a um fator 100 em brilho, e uma magnitude, a um fator 100<sup>1/5</sup> ≈ 2,512.",
+      "Gráficos log-log também são ferramenta de laboratório: uma lei de potência y = kxⁿ vira a reta log y = log k + n·log x, cuja inclinação é o expoente n. Foi assim que se ajustaram, por exemplo, relações entre massa e luminosidade de estrelas."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "aˣ = y ⇔ x = logₐ y",
+     "d": "definição de logaritmo (a > 0, a ≠ 1, y > 0)"
+    },
+    {
+     "f": "log(xy) = log x + log y,  log(xⁿ) = n·log x",
+     "d": "propriedades do produto e da potência"
+    },
+    {
+     "f": "logₐ x = ln x / ln a",
+     "d": "mudança de base"
+    },
+    {
+     "f": "N(t) = N₀·(1/2)<sup>t/T</sup>",
+     "d": "decaimento com meia-vida T"
+    },
+    {
+     "f": "m₁ − m₂ = −2,5·log(F₁/F₂)",
+     "d": "diferença de magnitudes aparentes e razão de fluxos"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um capital rende 1% ao mês, composto. Em quantos meses ele dobra?",
+     "r": "Passo 1: queremos 1,01ᵗ = 2. Passo 2: aplique ln: t·ln 1,01 = ln 2. Passo 3: ln 2 ≈ 0,6931 e ln 1,01 ≈ 0,00995, logo t ≈ 0,6931/0,00995 ≈ 69,7. Resposta: cerca de 70 meses. (A regra do 70: tempo para dobrar ≈ 70/(taxa em %).)"
+    },
+    {
+     "q": "Duas estrelas têm magnitudes aparentes 1 e 6. Qual a razão entre os fluxos de luz que recebemos?",
+     "r": "Passo 1: m₁ − m₂ = 1 − 6 = −5. Passo 2: −5 = −2,5·log(F₁/F₂), então log(F₁/F₂) = 2. Passo 3: F₁/F₂ = 10² = 100. A estrela de magnitude 1 é 100 vezes mais brilhante do que a de magnitude 6, que é aproximadamente o limite do olho nu."
+    }
+   ],
+   "erros": [
+    "Escrever log(a + b) = log a + log b. O logaritmo transforma <b>produto</b> em soma, não soma em soma. Teste: log(10 + 10) = log 20 ≈ 1,30, mas log 10 + log 10 = 2.",
+    "Esquecer a condição de existência e aceitar raízes que tornam o logaritmando negativo ou zero. Sempre confira as respostas na equação original.",
+    "Misturar log (base 10) e ln (base e). Em livros de física e matemática avançada, «log» às vezes significa ln. Veja o contexto antes de aplicar 10 ou e."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule log₂ 8 + log₁₀ 1000 − ln e.",
+     "r": "log₂ 8 = 3 (pois 2³ = 8), log₁₀ 1000 = 3 e ln e = 1. Total: 3 + 3 − 1 = 5."
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva ln x + ln(x − 2) = ln 3.",
+     "r": "ln[x(x − 2)] = ln 3 → x² − 2x − 3 = 0 → x = 3 ou x = −1. Condição de existência: x > 2. Logo a única solução é x = 3."
+    },
+    {
+     "nivel": "difícil",
+     "q": "O césio-137 tem meia-vida de 30 anos. Quanto tempo leva para restar apenas 10% de uma amostra?",
+     "r": "Queremos (1/2)<sup>t/30</sup> = 0,1. Aplicando log₂: t/30 = log₂ 10 = ln 10/ln 2 ≈ 2,3026/0,6931 ≈ 3,32. Logo t ≈ 30 × 3,32 ≈ 100 anos."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Quanto vale log₂ 8 + log₂ 4?",
+     "alts": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "32"
+     ],
+     "c": 2,
+     "com": "log₂ 8 = 3 e log₂ 4 = 2, somando 5. Também vale pela propriedade do produto: log₂(8·4) = log₂ 32 = 5. O erro típico é multiplicar 3 por 2 e dar 6."
+    },
+    {
+     "q": "Para qual conjunto de x a função f(x) = ln(x − 3) está definida?",
+     "alts": [
+      "x ≥ 3",
+      "x > 3",
+      "x > 0",
+      "x ≠ 3",
+      "todos os reais"
+     ],
+     "c": 1,
+     "com": "O logaritmo exige argumento estritamente positivo: x − 3 > 0, logo x > 3. Em x = 3, o argumento é 0 e o ln não existe."
+    },
+    {
+     "q": "A intensidade de um som é multiplicada por 100. O nível sonoro, em dB, aumenta de:",
+     "alts": [
+      "2",
+      "10",
+      "20",
+      "100",
+      "1 000"
+     ],
+     "c": 2,
+     "com": "Δβ = 10·log(100) = 10·2 = 20 dB. Cada fator 10 de intensidade soma 10 dB; dois fatores 10 somam 20 dB."
+    },
+    {
+     "q": "Para a, b > 0, qual igualdade é verdadeira?",
+     "alts": [
+      "log(a + b) = log a + log b",
+      "log a / log b = log(a − b)",
+      "log(aᵇ) = b·log a",
+      "(log a)ᵇ = b·log a",
+      "log a · log b = log(a + b)"
+     ],
+     "c": 2,
+     "com": "A propriedade da potência: o expoente desce multiplicando. As outras são armadilhas clássicas que misturam as operações."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Definição de logaritmo",
+     "v": "logₐ y = x significa aˣ = y."
+    },
+    {
+     "f": "log(xy) = ?",
+     "v": "log x + log y (produto vira soma)."
+    },
+    {
+     "f": "Fórmula de mudança de base",
+     "v": "logₐ x = ln x / ln a."
+    },
+    {
+     "f": "Quanto vale e?",
+     "v": "≈ 2,71828; base cuja exponencial é igual à própria derivada."
+    },
+    {
+     "f": "Cinco magnitudes de diferença equivalem a que razão de fluxo?",
+     "v": "Fator 100 (uma magnitude ≈ 2,512)."
+    }
+   ],
+   "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 2 (logaritmos); Stewart, Cálculo, vol. 1, cap. 1 (funções exponenciais e logarítmicas).",
+   "video": ""
+  },
+  {
+   "t": "Trigonometria",
+   "min": 26,
+   "intro": "A trigonometria liga ângulos a comprimentos, e é a linguagem de tudo o que oscila ou gira: ondas, circuitos de corrente alternada, órbitas, navegação e a medida de distâncias a estrelas. Para o cálculo, o que importa é a visão do círculo unitário e do radiano.",
+   "secoes": [
+    {
+     "h": "O círculo unitário e o radiano",
+     "p": [
+      "No círculo de raio 1 centrado na origem, o ângulo θ medido a partir do eixo x positivo marca o ponto (cos θ, sen θ). Seno e cosseno são, portanto, as coordenadas do ponto. Como o ponto está sobre a circunferência x² + y² = 1, vale a identidade fundamental sen²θ + cos²θ = 1.",
+      "Em Exatas medimos ângulos em <b>radianos</b>: o ângulo em radianos é o comprimento do arco dividido pelo raio. Uma volta completa tem 2π rad, e vale π rad = 180°. Para converter graus em radianos, multiplique por π/180. O radiano não é capricho: só nele as derivadas de seno e cosseno ficam simples, e o comprimento de arco é s = rθ.",
+      "Os valores notáveis a saber de memória: sen 30° = 1/2, sen 45° = √2/2, sen 60° = √3/2, com os cossenos na ordem inversa. A tangente é tg θ = sen θ / cos θ, e fica indefinida onde cos θ = 0, isto é, em 90° e 270°."
+     ]
+    },
+    {
+     "h": "Funções trigonométricas e seus gráficos",
+     "p": [
+      "Seno e cosseno são periódicas com período 2π e oscilam entre −1 e 1. O cosseno é o seno deslocado de π/2: cos x = sen(x + π/2). A tangente tem período π e assíntotas verticais em x = π/2 + kπ.",
+      "A forma geral de uma oscilação é y = A·sen(ωt + φ). A <b>amplitude</b> é |A|, a <b>frequência angular</b> é ω (em rad/s), o <b>período</b> é T = 2π/ω e a frequência é f = 1/T. A fase φ desloca o gráfico: o gráfico começa em t = −φ/ω. Uma onda sonora ou uma tensão de 60 Hz têm exatamente essa forma.",
+      "Reconhecer A, ω e φ num gráfico ou numa equação é a competência central do tópico, e reaparece em movimento harmônico simples, em ondas e em séries de Fourier."
+     ]
+    },
+    {
+     "h": "Identidades e equações trigonométricas",
+     "p": [
+      "As identidades de soma, sen(a + b) = sen a cos b + sen b cos a e cos(a + b) = cos a cos b − sen a sen b, geram as de arco duplo: sen 2a = 2 sen a cos a e cos 2a = cos²a − sen²a = 1 − 2sen²a = 2cos²a − 1. Essas versões equivalentes de cos 2a são úteis para transformar potências em ângulos duplos, como em sen²x = (1 − cos 2x)/2.",
+      "Para resolver uma equação, reduza a uma só função e use a periodicidade. Em 2cos²x − cos x − 1 = 0, faça u = cos x: 2u² − u − 1 = (2u + 1)(u − 1) = 0, logo cos x = 1 ou cos x = −1/2. Em [0, 2π), isso dá x = 0, 2π/3 e 4π/3.",
+      "Cuidado com divisões: dividir os dois lados por cos x faz perder as soluções em que cos x = 0. Prefira fatorar e igualar a zero."
+     ]
+    },
+    {
+     "h": "Triângulos e uma aplicação astronômica",
+     "p": [
+      "Num triângulo qualquer de lados a, b, c e ângulos opostos A, B, C, valem a <b>lei dos senos</b>, a/sen A = b/sen B = c/sen C, e a <b>lei dos cossenos</b>, a² = b² + c² − 2bc·cos A. A segunda generaliza Pitágoras: com A = 90° o último termo some.",
+      "A aplicação clássica é a paralaxe estelar. À medida que a Terra orbita o Sol, uma estrela próxima parece se mover contra o fundo de estrelas distantes. O ângulo p (a paralaxe) é o ângulo sob o qual se vê 1 UA da estrela, logo tg p = 1 UA / d. Para ângulos muito pequenos tg p ≈ p (em radianos).",
+      "Um parsec é a distância em que a paralaxe vale 1 segundo de arco, 1/3600 de grau ≈ 4,848×10⁻⁶ rad. Então 1 pc = 1 UA / tg(1″) ≈ 206 265 UA ≈ 3,086×10¹⁶ m. Daí sai a regra prática d(pc) = 1/p(″): uma estrela com paralaxe de 0,1″ está a 10 pc."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "sen²θ + cos²θ = 1",
+     "d": "identidade fundamental, vinda do círculo unitário"
+    },
+    {
+     "f": "sen(a + b) = sen a cos b + sen b cos a",
+     "d": "seno da soma; vale também cos(a + b) = cos a cos b − sen a sen b"
+    },
+    {
+     "f": "cos 2a = cos²a − sen²a",
+     "d": "arco duplo (e sen 2a = 2 sen a cos a)"
+    },
+    {
+     "f": "a² = b² + c² − 2bc·cos A",
+     "d": "lei dos cossenos; a/sen A = b/sen B é a lei dos senos"
+    },
+    {
+     "f": "y = A·sen(ωt + φ),  T = 2π/ω",
+     "d": "oscilação: amplitude A, frequência angular ω, fase φ"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva 2cos²x − cos x − 1 = 0 em [0, 2π).",
+     "r": "Passo 1: faça u = cos x: 2u² − u − 1 = 0. Passo 2: fatore: (2u + 1)(u − 1) = 0, logo u = 1 ou u = −1/2. Passo 3: cos x = 1 → x = 0. cos x = −1/2 → x = 2π/3 ou x = 4π/3 (segundo e terceiro quadrantes). Resposta: x = 0, 2π/3, 4π/3."
+    },
+    {
+     "q": "Dois lados de um triângulo medem 7 e 5, e o ângulo entre eles é 60°. Calcule o terceiro lado.",
+     "r": "Passo 1: lei dos cossenos: a² = 7² + 5² − 2·7·5·cos 60°. Passo 2: a² = 49 + 25 − 70·(1/2) = 74 − 35 = 39. Passo 3: a = √39 ≈ 6,24."
+    }
+   ],
+   "erros": [
+    "Usar a calculadora no modo errado. Se o ângulo está em radianos e a calculadora em graus (ou o contrário), os valores saem absurdos: sen 30 em modo radianos é −0,988, não 0,5.",
+    "Escrever sen(a + b) = sen a + sen b. Seno não é linear. Exemplo: sen(30° + 30°) = √3/2 ≈ 0,866, mas sen 30° + sen 30° = 1.",
+    "Perder soluções ao dividir por uma função trigonométrica que pode ser zero, ou esquecer as demais soluções do intervalo (ângulos em dois quadrantes têm o mesmo seno ou cosseno)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Converta 150° em radianos e calcule sen 150°.",
+     "r": "150° × π/180 = 5π/6 rad. sen 150° = sen(180° − 30°) = sen 30° = 1/2."
+    },
+    {
+     "nivel": "médio",
+     "q": "Determine a amplitude, o período e o deslocamento de fase de y = 3·sen(4x − π).",
+     "r": "Amplitude 3. Período 2π/4 = π/2. Reescrevendo, y = 3·sen[4(x − π/4)], o gráfico está deslocado π/4 para a direita."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Resolva sen x + cos x = 1 em [0, 2π).",
+     "r": "Use sen x + cos x = √2·sen(x + π/4). Então √2·sen(x + π/4) = 1 → sen(x + π/4) = √2/2 → x + π/4 = π/4 ou 3π/4 → x = 0 ou x = π/2. Conferência: x = π/2 dá 1 + 0 = 1; x = 0 dá 0 + 1 = 1."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Quanto vale cos(2π/3)?",
+     "alts": [
+      "1/2",
+      "√3/2",
+      "−√3/2",
+      "−1/2",
+      "−1"
+     ],
+     "c": 3,
+     "com": "2π/3 = 120°, segundo quadrante, onde o cosseno é negativo. Como 120° = 180° − 60°, cos 120° = −cos 60° = −1/2."
+    },
+    {
+     "q": "Qual o período de y = sen(3x)?",
+     "alts": [
+      "π/3",
+      "2π/3",
+      "3π",
+      "6π",
+      "2π"
+     ],
+     "c": 1,
+     "com": "T = 2π/ω com ω = 3, logo T = 2π/3. A pegadinha é responder 2π, que é o período de sen x."
+    },
+    {
+     "q": "Se sen x = 3/5 e x está no segundo quadrante, cos x vale:",
+     "alts": [
+      "4/5",
+      "−4/5",
+      "3/4",
+      "−3/5",
+      "5/4"
+     ],
+     "c": 1,
+     "com": "cos²x = 1 − 9/25 = 16/25, então |cos x| = 4/5. No segundo quadrante o cosseno é negativo: −4/5."
+    },
+    {
+     "q": "Em um triângulo, A = 30°, B = 45° e a = 5. O lado b vale, aproximadamente:",
+     "alts": [
+      "3,54",
+      "5,00",
+      "7,07",
+      "10,0",
+      "14,1"
+     ],
+     "c": 2,
+     "com": "Lei dos senos: b = a·sen B / sen A = 5·0,7071/0,5 ≈ 7,07. Quem inverte a razão chega a 3,54."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Identidade fundamental",
+     "v": "sen²θ + cos²θ = 1."
+    },
+    {
+     "f": "Relação entre graus e radianos",
+     "v": "π rad = 180°; ângulo em rad = arco / raio."
+    },
+    {
+     "f": "Período de y = A·sen(ωt + φ)",
+     "v": "T = 2π/ω; amplitude |A|; fase φ."
+    },
+    {
+     "f": "cos 2a em três formas",
+     "v": "cos²a − sen²a = 1 − 2sen²a = 2cos²a − 1."
+    },
+    {
+     "f": "Parsec",
+     "v": "Distância em que a paralaxe é 1″: 1 pc ≈ 206 265 UA ≈ 3,086×10¹⁶ m."
+    }
+   ],
+   "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 3 (trigonometria); Stewart, Cálculo, vol. 1, apêndice de trigonometria.",
+   "video": ""
+  },
+  {
+   "t": "Geometria analítica e vetores no plano",
+   "min": 26,
+   "intro": "A geometria analítica traduz figuras em equações, e os vetores dão a linguagem para grandezas com direção, como força, velocidade e campo. Juntas, elas descrevem desde a reta tangente de um gráfico até a órbita de um planeta.",
+   "secoes": [
+    {
+     "h": "Pontos, distâncias e retas",
+     "p": [
+      "A distância entre dois pontos A(x₁, y₁) e B(x₂, y₂) vem do teorema de Pitágoras: d = √[(x₂ − x₁)² + (y₂ − y₁)²]. O ponto médio tem coordenadas médias: ((x₁ + x₂)/2, (y₁ + y₂)/2).",
+      "Uma reta pode ser escrita na forma reduzida y = mx + n, onde m é o coeficiente angular (tangente do ângulo de inclinação) e n é o ponto em que corta o eixo y, ou na forma geral ax + by + c = 0. Dados dois pontos, m = Δy/Δx. Duas retas são paralelas se têm o mesmo m e perpendiculares se m₁·m₂ = −1.",
+      "A distância de um ponto P(x₀, y₀) à reta ax + by + c = 0 é d = |ax₀ + by₀ + c|/√(a² + b²). O numerador mede de que lado e quão longe o ponto está; o denominador normaliza. Esse resultado volta no cálculo, ao otimizar distâncias, e na física, ao medir distâncias a planos."
+     ]
+    },
+    {
+     "h": "Circunferência e cônicas",
+     "p": [
+      "A circunferência de centro (a, b) e raio r é o conjunto dos pontos a distância r do centro: (x − a)² + (y − b)² = r². Dada uma equação desenvolvida, como x² + y² − 6x + 4y − 12 = 0, completam-se os quadrados para reconhecer centro e raio.",
+      "As <b>cônicas</b> são as curvas obtidas ao cortar um cone por um plano. A elipse x²/a² + y²/b² = 1 (a > b) é o conjunto dos pontos cuja soma das distâncias a dois focos é constante e igual a 2a. Os focos estão em (±c, 0), com c² = a² − b², e a excentricidade e = c/a mede o quanto ela é achatada (0 = círculo).",
+      "A parábola (e = 1) tem foco e reta diretriz, e é o formato de antenas e espelhos de telescópios, que concentram os raios paralelos em um ponto. A hipérbole (e > 1) é a trajetória de um cometa que passa pelo Sol sem ficar preso. Kepler descobriu que as órbitas dos planetas são elipses com o Sol em um dos focos, e as excentricidades são pequenas: a da Terra é cerca de 0,017."
+     ]
+    },
+    {
+     "h": "Vetores no plano",
+     "p": [
+      "Um vetor tem módulo, direção e sentido. Em componentes, v = (v₁, v₂), e o módulo é |v| = √(v₁² + v₂²). A soma e a multiplicação por escalar são feitas componente a componente: (1, 2) + (3, −1) = (4, 1), e 2·(1, 2) = (2, 4). Geometricamente, a soma é a diagonal do paralelogramo.",
+      "O <b>produto escalar</b> u·v = u₁v₁ + u₂v₂ também vale |u||v|cos θ, onde θ é o ângulo entre os vetores. Daí sai o ângulo entre dois vetores, cos θ = u·v/(|u||v|), e o critério de ortogonalidade: u·v = 0 se e somente se os vetores são perpendiculares. O produto escalar é o que mede o quanto um vetor está na direção do outro.",
+      "A projeção de u sobre a direção de v tem comprimento (u·v)/|v|. É o cálculo que decompõe uma força em componente ao longo e perpendicular a um plano inclinado."
+     ]
+    },
+    {
+     "h": "Aplicação: decompondo forças e movimentos",
+     "p": [
+      "Um bloco de massa m sobre um plano inclinado de ângulo θ sofre o peso P = mg apontando para baixo. Escolhendo eixos ao longo do plano e perpendicular a ele, as componentes são P∥ = mg·sen θ (puxa o bloco para baixo do plano) e P⊥ = mg·cos θ (compensada pela normal). Toda a dinâmica do plano inclinado é essa decomposição vetorial.",
+      "No lançamento oblíquo com velocidade inicial v₀ e ângulo θ, o vetor velocidade inicial é (v₀ cos θ, v₀ sen θ). A componente horizontal é constante e a vertical sofre a gravidade. A equação da trajetória, y = x·tg θ − gx²/(2v₀²cos²θ), é uma parábola: geometria analítica e vetores num problema só.",
+      "Para dois vetores de velocidade, a velocidade relativa é a diferença deles. Um barco que cruza um rio com correnteza tem velocidade em relação à margem igual à soma vetorial da velocidade do barco com a da água, e o módulo vem de Pitágoras."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "d = √[(x₂ − x₁)² + (y₂ − y₁)²]",
+     "d": "distância entre dois pontos"
+    },
+    {
+     "f": "d = |ax₀ + by₀ + c| / √(a² + b²)",
+     "d": "distância do ponto (x₀, y₀) à reta ax + by + c = 0"
+    },
+    {
+     "f": "(x − a)² + (y − b)² = r²",
+     "d": "circunferência de centro (a, b) e raio r"
+    },
+    {
+     "f": "x²/a² + y²/b² = 1,  c² = a² − b²,  e = c/a",
+     "d": "elipse com semieixos a ≥ b, focos em (±c, 0) e excentricidade e"
+    },
+    {
+     "f": "u·v = u₁v₁ + u₂v₂ = |u||v|cos θ",
+     "d": "produto escalar; zero se e só se u ⊥ v"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule a distância do ponto P(1, 2) à reta 3x + 4y − 10 = 0.",
+     "r": "Passo 1: a = 3, b = 4, c = −10. Passo 2: numerador |3·1 + 4·2 − 10| = |3 + 8 − 10| = 1. Passo 3: denominador √(9 + 16) = 5. Resposta: d = 1/5 = 0,2."
+    },
+    {
+     "q": "Calcule o ângulo entre u = (3, 4) e v = (2, −1).",
+     "r": "Passo 1: u·v = 3·2 + 4·(−1) = 6 − 4 = 2. Passo 2: |u| = √(9 + 16) = 5 e |v| = √(4 + 1) = √5 ≈ 2,236. Passo 3: cos θ = 2/(5·2,236) ≈ 0,179, logo θ ≈ arccos(0,179) ≈ 79,7°."
+    }
+   ],
+   "erros": [
+    "Confundir retas perpendiculares com o inverso do coeficiente angular. A condição é m₁·m₂ = −1, o inverso <b>com sinal trocado</b>. A perpendicular a y = 2x + 1 tem m = −1/2, não 1/2.",
+    "Ao completar quadrados, esquecer de somar aos dois lados. Em x² − 6x, somar 9 para formar (x − 3)² obriga a somar 9 também no outro membro da equação.",
+    "Achar que o produto escalar de dois vetores é um vetor. Ele é um <b>número</b>. Quem devolve um vetor é a soma, a diferença ou a multiplicação por escalar."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule a distância entre A(−1, 2) e B(3, 5).",
+     "r": "d = √[(3 + 1)² + (5 − 2)²] = √(16 + 9) = 5."
+    },
+    {
+     "nivel": "médio",
+     "q": "Mostre que x² + y² − 6x + 4y − 12 = 0 é uma circunferência e dê centro e raio.",
+     "r": "Complete os quadrados: (x² − 6x + 9) + (y² + 4y + 4) = 12 + 9 + 4 → (x − 3)² + (y + 2)² = 25. Centro (3, −2) e raio 5."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Para a elipse x²/25 + y²/9 = 1, determine os focos, a excentricidade e a soma das distâncias de qualquer ponto da elipse aos focos.",
+     "r": "a = 5 e b = 3, logo c = √(25 − 9) = 4. Focos em (±4, 0), distantes 8 um do outro. Excentricidade e = c/a = 4/5 = 0,8. A soma das distâncias aos focos é constante e vale 2a = 10."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual o coeficiente angular da reta que passa por (1, 2) e (3, 8)?",
+     "alts": [
+      "2",
+      "3",
+      "1/3",
+      "6",
+      "−3"
+     ],
+     "c": 1,
+     "com": "m = Δy/Δx = (8 − 2)/(3 − 1) = 6/2 = 3. Quem inverte a razão chega a 1/3."
+    },
+    {
+     "q": "Uma reta perpendicular a y = 2x + 1 tem coeficiente angular:",
+     "alts": [
+      "2",
+      "−2",
+      "1/2",
+      "−1/2",
+      "1"
+     ],
+     "c": 3,
+     "com": "A condição é m₁·m₂ = −1: 2·m = −1, logo m = −1/2. As alternativas 1/2 e −2 são as armadilhas de trocar só o sinal ou só inverter."
+    },
+    {
+     "q": "Os vetores u = (1, 2) e v = (2, −1) são:",
+     "alts": [
+      "paralelos",
+      "ortogonais",
+      "de mesmo módulo e paralelos",
+      "opostos",
+      "iguais"
+     ],
+     "c": 1,
+     "com": "u·v = 1·2 + 2·(−1) = 0, então são ortogonais. Eles têm o mesmo módulo (√5), mas isso não os torna paralelos."
+    },
+    {
+     "q": "A excentricidade da elipse x²/16 + y²/7 = 1 é:",
+     "alts": [
+      "3/16",
+      "9/16",
+      "3/4",
+      "√7/4",
+      "3/7"
+     ],
+     "c": 2,
+     "com": "a² = 16, b² = 7, então c² = 9, c = 3 e e = c/a = 3/4. A alternativa √7/4 é b/a, que não é a excentricidade."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Distância entre dois pontos",
+     "v": "√[(Δx)² + (Δy)²], vinda de Pitágoras."
+    },
+    {
+     "f": "Condição de retas perpendiculares",
+     "v": "m₁·m₂ = −1."
+    },
+    {
+     "f": "Excentricidade da elipse",
+     "v": "e = c/a, com c² = a² − b²; 0 ≤ e < 1."
+    },
+    {
+     "f": "Como o produto escalar detecta perpendicularidade?",
+     "v": "u·v = 0 se e somente se u ⊥ v."
+    },
+    {
+     "f": "Componentes do peso num plano inclinado θ",
+     "v": "Ao longo do plano: mg·sen θ; perpendicular: mg·cos θ."
+    }
+   ],
+   "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 7 (geometria analítica); Boldrini, Álgebra Linear, cap. 1 (vetores) e Stewart, Cálculo, vol. 1, apêndice de curvas cônicas.",
+   "video": ""
+  }
+ ]
+}

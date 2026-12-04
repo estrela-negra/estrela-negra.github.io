@@ -1,0 +1,841 @@
+{
+ "slug": "eletromagnetismo-fisica-iii",
+ "resumo": "Disciplina de Física III que cobre eletrostática e lei de Gauss, potencial e capacitores, circuitos, campo magnético e lei de Ampère, e indução com as equações de Maxwell, para o 2º ano de Exatas e Engenharia.",
+ "aulas": [
+  {
+   "t": "Eletrostática: carga, campo elétrico e lei de Gauss",
+   "min": 28,
+   "intro": "Toda a eletricidade começa com uma propriedade da matéria, a carga, e com uma força que cai com o quadrado da distância. A lei de Gauss transforma problemas simétricos, que seriam integrais difíceis, em contas de uma linha.",
+   "secoes": [
+    {
+     "h": "Carga e a lei de Coulomb",
+     "p": [
+      "A carga elétrica é uma propriedade fundamental da matéria: existe em dois tipos (positiva e negativa), é conservada e é quantizada, sempre múltipla da carga elementar <span class='f'>e = 1,602 × 10⁻¹⁹ C</span>. Cargas de mesmo sinal se repelem e de sinais opostos se atraem. Materiais condutores têm cargas livres para se mover; em isolantes, elas ficam presas.",
+      "A lei de Coulomb dá a força entre duas cargas pontuais: <span class='f'>F = k q₁q₂/r²</span>, com <span class='f'>k = 1/(4πε₀) ≈ 8,99 × 10⁹ N·m²/C²</span> e <span class='f'>ε₀ ≈ 8,854 × 10⁻¹² C²/(N·m²)</span>. A força segue a direção da reta que une as cargas. É a mesma estrutura da gravitação newtoniana, mas com uma diferença enorme em intensidade: entre um próton e um elétron, a força elétrica é cerca de 10³⁹ vezes maior que a gravitacional. Por isso a matéria em grande escala é praticamente neutra e a gravidade domina astros.",
+      "Para a carga de um objeto macroscópico, vale lembrar a ordem de grandeza. Um coulomb é uma carga enorme: seriam 6,2 × 10¹⁸ elétrons. Na eletrostática cotidiana, como o atrito de um pente, lidamos com nanocoulombs a microcoulombs. A força entre duas cargas de 1 C separadas por 1 m seria de 9 × 10⁹ N, algo como o peso de um milhão de toneladas."
+     ]
+    },
+    {
+     "h": "O campo elétrico",
+     "p": [
+      "Em vez de falar em força à distância, define-se o campo elétrico <span class='f'>E = F/q₀</span> em cada ponto: a força por unidade de carga que uma carga de prova sentiria. A unidade é N/C (ou V/m). Para uma carga pontual, <span class='f'>E = kQ/r²</span>, radial. Para várias cargas, vale a superposição: o campo total é a soma vetorial dos campos individuais, e você trabalha por componentes.",
+      "As linhas de campo saem das cargas positivas e chegam às negativas; a densidade de linhas indica a intensidade do campo, e elas nunca se cruzam. Distribuições contínuas são integradas: <span class='f'>E = ∫ k dq / r²</span>, com dq = λ dl, σ dA ou ρ dV. Um dipolo elétrico (duas cargas ±q separadas por d) tem momento <span class='f'>p = qd</span>; num campo uniforme sofre torque <span class='f'>τ = p × E</span> e alinha-se a ele, como as moléculas de água em um forno de micro-ondas.",
+      "Um resultado útil é o campo de um anel carregado ao longo do eixo, E = kQz/(z² + R²)^(3/2), que sai da integração e da simetria: só a componente axial sobrevive. Para z ≫ R, recupera o campo de carga pontual, kQ/z², e no centro do anel o campo é zero. Esse tipo de verificação de limites é o melhor teste para suas contas."
+     ]
+    },
+    {
+     "h": "Lei de Gauss",
+     "p": [
+      "O fluxo elétrico por uma superfície é <span class='f'>Φ_E = ∫ E · dA</span>, a medida de quanto campo atravessa a superfície. A lei de Gauss afirma que, para qualquer superfície fechada, <span class='f'>∮ E · dA = Q_int/ε₀</span>: só a carga dentro da superfície conta para o fluxo total. Cargas fora contribuem com fluxo que entra e sai, anulando-se. A lei é equivalente à de Coulomb, mas muito mais poderosa quando há simetria.",
+      "A receita: (1) identifique a simetria (esférica, cilíndrica, plana); (2) escolha uma superfície gaussiana em que E seja constante ou perpendicular ao elemento de área; (3) calcule o fluxo; (4) calcule Q<sub>int</sub> e isole E. Três resultados clássicos: fio infinito com densidade linear λ, <span class='f'>E = λ/(2πε₀r)</span>; plano infinito com densidade superficial σ, <span class='f'>E = σ/(2ε₀)</span>, uniforme; esfera com carga Q, fora dela <span class='f'>E = kQ/r²</span> (como se toda a carga estivesse no centro). Dentro de uma esfera isolante uniformemente carregada de raio R, <span class='f'>E = kQr/R³</span>, crescendo linearmente com r.",
+      "Uma observação sobre Gauss: o fluxo só depende da carga interna, mas o campo em cada ponto depende de todas as cargas, internas e externas. Quando há simetria, as cargas externas, por exemplo, deixam de ter efeito ou ele é bem conhecido (como o de uma casca esférica, que dentro é zero). Por isso a lei de Gauss é o primeiro instrumento a considerar quando o problema tem simetria evidente."
+     ]
+    },
+    {
+     "h": "Condutores em equilíbrio",
+     "p": [
+      "Num condutor em equilíbrio eletrostático, o campo dentro do material é zero (senão as cargas livres se moveriam), e portanto qualquer excesso de carga fica na superfície. Pela lei de Gauss, o campo logo fora da superfície é perpendicular a ela e vale <span class='f'>E = σ/ε₀</span>. Numa cavidade vazia dentro do condutor, o campo também é nulo: é a blindagem eletrostática ou gaiola de Faraday, que protege eletrônicos e quem está dentro de um carro atingido por um raio.",
+      "O campo é mais intenso onde a superfície é pontiaguda, pois a carga se concentra ali: é o efeito de pontas, base do para-raios. Em astronomia e geofísica, a lei de Gauss se repete na gravitação (uma casca esférica de matéria não exerce força líquida em seu interior), com o mesmo raciocínio de simetria.",
+      "Um caso instrutivo: uma casca esférica condutora com carga Q tem campo zero dentro e kQ/r² fora; se colocarmos uma carga q no interior (sem tocar), cargas induzidas aparecem na parede interna (−q) e na externa (Q + q). O campo fora só vê a carga total, e dentro da cavidade o campo depende da posição da carga q."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "F = k q₁q₂/r² ; k = 1/(4πε₀) ≈ 8,99 × 10⁹ N·m²/C²",
+     "d": "lei de Coulomb entre duas cargas pontuais"
+    },
+    {
+     "f": "E = F/q₀ ; E = kQ/r²",
+     "d": "campo elétrico em geral e de uma carga pontual"
+    },
+    {
+     "f": "∮ E · dA = Q<sub>int</sub>/ε₀",
+     "d": "lei de Gauss: o fluxo total depende só da carga interna"
+    },
+    {
+     "f": "E = λ/(2πε₀r) ; E = σ/(2ε₀)",
+     "d": "campo de um fio infinito e de um plano infinito carregados"
+    },
+    {
+     "f": "E = σ/ε₀ (junto à superfície de um condutor)",
+     "d": "campo imediatamente fora de um condutor carregado em equilíbrio"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Duas cargas, +2,0 µC e −2,0 µC, estão separadas por 0,30 m. Qual o módulo da força entre elas e qual o seu tipo?",
+     "r": "F = k |q₁q₂|/r² = 8,99 × 10⁹ × (2,0 × 10⁻⁶)² / (0,30)² = 8,99 × 10⁹ × 4,0 × 10⁻¹² / 0,090 = 3,596 × 10⁻² / 0,090 ≈ 0,40 N. Como os sinais são opostos, a força é atrativa."
+    },
+    {
+     "q": "Uma esfera isolante de raio 5,0 cm tem carga uniforme Q = 10 nC. Calcule o campo a 10 cm do centro e a 2,5 cm do centro.",
+     "r": "Fora (r = 0,10 m): E = kQ/r² = 8,99 × 10⁹ × 10⁻⁸ / 0,010 = 89,9/0,010 ≈ 8.990 N/C. Dentro (r = 0,025 m): E = kQr/R³ = 8,99 × 10⁹ × 10⁻⁸ × 0,025 / (0,05)³ = 2,2475 / 1,25 × 10⁻⁴ ≈ 17.980 N/C. Confirmação: em r = R/2 o campo é a metade do valor na superfície (35.960 N/C), ou seja, 17.980 N/C."
+    }
+   ],
+   "erros": [
+    "Somar módulos de campos como números. Campo é vetor: decomponha em componentes antes de somar, e use a simetria para cancelar componentes.",
+    "Usar a lei de Gauss sem simetria, ou escolher uma superfície em que E não é constante. A lei é sempre verdadeira, mas só é útil para calcular E quando a simetria permite tirar E da integral.",
+    "Incluir na Q<sub>int</sub> cargas fora da superfície gaussiana. Elas alteram E no local, mas não alteram o fluxo total."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual o campo elétrico a 0,50 m de uma carga pontual de 5,0 nC?",
+     "r": "E = kQ/r² = 8,99 × 10⁹ × 5,0 × 10⁻⁹ / 0,25 = 44,95/0,25 ≈ 180 N/C, apontando para fora da carga."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um plano infinito tem densidade superficial de carga σ = 2,0 µC/m². Qual é o campo elétrico em qualquer ponto próximo a ele?",
+     "r": "E = σ/(2ε₀) = 2,0 × 10⁻⁶ / (2 × 8,854 × 10⁻¹²) ≈ 1,13 × 10⁵ N/C, independentemente da distância, perpendicular ao plano."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um fio retilíneo muito longo tem densidade linear de carga λ = 2,0 nC/m. Use a lei de Gauss para obter o campo a 10 cm do fio.",
+     "r": "Superfície gaussiana: cilindro coaxial de raio r e comprimento L. O fluxo passa só pela lateral: E · 2πrL = λL/ε₀, logo E = λ/(2πε₀r) = 2kλ/r = 2 × 8,99 × 10⁹ × 2,0 × 10⁻⁹ / 0,10 ≈ 360 N/C, radial."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A distância entre duas cargas pontuais é dobrada. O módulo da força elétrica entre elas:",
+     "alts": [
+      "dobra",
+      "fica pela metade",
+      "quadruplica",
+      "fica um quarto",
+      "não muda"
+     ],
+     "c": 3,
+     "com": "F ∝ 1/r². Dobrar r reduz F por um fator 2² = 4. Um erro comum é responder metade, lembrando de uma lei linear."
+    },
+    {
+     "q": "Uma carga pontual Q é colocada no centro de uma esfera gaussiana de raio R. Se o raio da esfera for dobrado, o fluxo elétrico total através dela:",
+     "alts": [
+      "dobra",
+      "permanece o mesmo",
+      "quadruplica",
+      "cai pela metade",
+      "fica um quarto"
+     ],
+     "c": 1,
+     "com": "O fluxo é Q/ε₀, independente do tamanho da superfície, desde que a carga interna seja a mesma. O campo cai com 1/r², mas a área cresce com r², e os efeitos se cancelam."
+    },
+    {
+     "q": "Em um condutor carregado em equilíbrio eletrostático, o campo elétrico no interior do material é:",
+     "alts": [
+      "zero",
+      "σ/ε₀",
+      "kQ/R²",
+      "constante e não nulo",
+      "máximo no centro"
+     ],
+     "c": 0,
+     "com": "Se houvesse campo no interior, as cargas livres se moveriam, o que contradiz o equilíbrio. A carga em excesso fica na superfície."
+    },
+    {
+     "q": "Para um fio infinito com densidade linear λ, o campo a uma distância r:",
+     "alts": [
+      "cai com 1/r²",
+      "é constante",
+      "cai com 1/r",
+      "cai com 1/r³",
+      "cresce com r"
+     ],
+     "c": 2,
+     "com": "A superfície cilíndrica tem área 2πrL, que cresce com r; por Gauss, E = λ/(2πε₀r), proporcional a 1/r. A queda com 1/r² é de carga pontual, não de fio."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Carga elementar e constante de Coulomb",
+     "v": "e = 1,602 × 10⁻¹⁹ C ; k ≈ 8,99 × 10⁹ N·m²/C²"
+    },
+    {
+     "f": "Lei de Gauss",
+     "v": "∮ E · dA = Q<sub>int</sub>/ε₀"
+    },
+    {
+     "f": "Campo de um plano infinito carregado",
+     "v": "E = σ/(2ε₀), uniforme"
+    },
+    {
+     "f": "Campo junto à superfície de um condutor",
+     "v": "E = σ/ε₀, perpendicular à superfície"
+    },
+    {
+     "f": "Unidade de campo elétrico",
+     "v": "N/C = V/m"
+    }
+   ],
+   "le": "Halliday/Resnick/Walker, Fundamentos de Física, vol. 3, capítulos de carga elétrica, campo elétrico e lei de Gauss; Nussenzveig, Curso de Física Básica, vol. 3, capítulos de eletrostática; Feynman, Lições de Física, vol. 2, para a intuição de campo.",
+   "video": ""
+  },
+  {
+   "t": "Potencial elétrico, energia e capacitores",
+   "min": 27,
+   "intro": "O potencial transforma o campo vetorial em uma grandeza escalar, muito mais fácil de calcular. Capacitores são a aplicação direta: armazenam energia no campo e estão em circuitos, câmeras de flash e telas sensíveis ao toque.",
+   "secoes": [
+    {
+     "h": "Energia potencial e potencial elétrico",
+     "p": [
+      "A força eletrostática é conservativa, então existe uma energia potencial. Para duas cargas pontuais, <span class='f'>U = k q₁q₂/r</span>, com zero no infinito. O potencial elétrico é a energia por unidade de carga: <span class='f'>V = U/q₀</span>, em volts (1 V = 1 J/C). Para uma carga pontual, <span class='f'>V = kQ/r</span>; para várias, soma-se algebricamente, sem vetores, e é por isso que o potencial é tão prático.",
+      "O trabalho para mover uma carga q entre dois pontos é <span class='f'>W = q ΔV</span> e não depende do caminho. O elétron-volt, <span class='f'>1 eV = 1,602 × 10⁻¹⁹ J</span>, é a energia ganha por um elétron ao atravessar 1 V: unidade natural em física atômica e de partículas. Uma carga positiva abandonada acelera em direção a potenciais menores; uma negativa, a potenciais maiores.",
+      "Na física atômica, um elétron no hidrogênio, a 0,053 nm do próton, tem energia potencial de −27,2 eV (a energia total é −13,6 eV). Esse tipo de cálculo, em eV, é a ponte direta entre a eletrostática e a estrutura da matéria, e reaparece em aceleradores: um próton acelerado por 1 MV ganha 1 MeV de energia cinética."
+     ]
+    },
+    {
+     "h": "Relação entre campo e potencial",
+     "p": [
+      "O campo é o gradiente do potencial com sinal trocado: <span class='f'>E = −∇V</span>, ou, em uma dimensão, <span class='f'>E = −dV/dx</span>. Reciprocamente, <span class='f'>ΔV = −∫ E · dl</span>. Num campo uniforme, <span class='f'>ΔV = −E d</span>; é por isso que se mede campo em V/m. Onde o potencial varia rápido, o campo é intenso; onde V é constante, E é zero.",
+      "Superfícies equipotenciais são aquelas em que V é constante. O campo é sempre perpendicular a elas e aponta no sentido em que V decresce. Um condutor em equilíbrio é um volume equipotencial, o que explica por que a carga se redistribui até que o potencial seja igual em todo o corpo. Mapas de curvas de nível são o análogo gravitacional: a inclinação do terreno é o campo, e a altitude é o potencial.",
+      "Outro resultado é o potencial de uma esfera condutora carregada: V = kQ/R na superfície e igual a esse valor em todo o interior. Duas esferas condutoras ligadas por um fio chegam ao mesmo potencial, e a menor, de raio r, termina com campo superficial maior (σ ∝ 1/r). É por isso que o raio de curvatura define onde surgem as descargas."
+     ]
+    },
+    {
+     "h": "Capacitância e capacitores",
+     "p": [
+      "Um capacitor é um par de condutores que armazena cargas +Q e −Q. A capacitância é <span class='f'>C = Q/V</span>, em farads (1 F = 1 C/V). Ela depende só da geometria e do meio. Para placas paralelas de área A e separação d no vácuo, <span class='f'>C = ε₀A/d</span>. Um capacitor cilíndrico ou esférico segue o mesmo raciocínio, aplicando Gauss para obter E e integrando para obter V. Valores típicos vão de picofarads a milifarads.",
+      "Entre as placas, um dielétrico de constante κ multiplica a capacitância: <span class='f'>C = κ ε₀ A/d</span>. O material se polariza e reduz o campo interno por κ, de modo que, para a mesma carga, a tensão cai e a capacitância sobe. Todo dielétrico tem um limite de campo, a rigidez dielétrica (cerca de 3 × 10⁶ V/m no ar), acima do qual ocorre a ruptura, a faísca.",
+      "No caso cilíndrico, com raios a e b e comprimento L, C = 2πε₀L/ln(b/a); no esférico, C = 4πε₀ab/(b − a), com limite C = 4πε₀R para a esfera isolada. Em ambos, obtém-se o resultado integrando E, deduzido por Gauss, entre os condutores. A Terra, como esfera isolada, tem capacitância de cerca de 700 µF, apenas."
+     ]
+    },
+    {
+     "h": "Associações e energia armazenada",
+     "p": [
+      "Em paralelo, todos os capacitores têm a mesma tensão e as capacitâncias se somam: <span class='f'>C_eq = C₁ + C₂ + ...</span>. Em série, todos têm a mesma carga e valem os inversos: <span class='f'>1/C_eq = 1/C₁ + 1/C₂ + ...</span>. É o contrário dos resistores: série diminui a capacitância, paralelo aumenta.",
+      "Carregar um capacitor exige trabalho, que fica armazenado no campo elétrico: <span class='f'>U = ½ CV² = Q²/(2C) = ½ QV</span>. A densidade de energia do campo é <span class='f'>u = ½ ε₀E²</span>, resultado geral que vale em qualquer região com campo elétrico. A fonte de energia de flashes de câmera é um capacitor que carrega em segundos e descarrega em milissegundos, entregando muita potência. Já as telas capacitivas medem pequenas variações de C causadas pelo seu dedo.",
+      "Em corrente alternada, capacitores deixam passar o sinal e bloqueiam a corrente contínua, o que permite filtros e acoplamentos. Em um supercapacitor, a área efetiva imensa (carvão ativado) e a distância atômica entre cargas dão capacitâncias de centenas de farads, ainda que a tensão máxima seja de poucos volts."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "V = kQ/r ; U = kq₁q₂/r",
+     "d": "potencial de uma carga pontual e energia potencial de duas cargas"
+    },
+    {
+     "f": "E = −dV/dx ; ΔV = −∫ E · dl",
+     "d": "relação entre campo e potencial"
+    },
+    {
+     "f": "C = Q/V ; C = ε₀A/d",
+     "d": "definição de capacitância e placas paralelas no vácuo"
+    },
+    {
+     "f": "C<sub>eq</sub> = ΣC (paralelo) ; 1/C<sub>eq</sub> = Σ 1/C (série)",
+     "d": "associação de capacitores"
+    },
+    {
+     "f": "U = ½CV² ; u = ½ε₀E²",
+     "d": "energia armazenada no capacitor e densidade de energia do campo"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule o potencial a 0,50 m de uma carga pontual de 5,0 nC e o trabalho externo para trazer uma carga de 1,0 nC do infinito até esse ponto.",
+     "r": "V = kQ/r = 8,99 × 10⁹ × 5,0 × 10⁻⁹ / 0,50 = 89,9 V. O trabalho é W = qV = 1,0 × 10⁻⁹ × 89,9 ≈ 9,0 × 10⁻⁸ J = 90 nJ. É positivo porque as cargas têm o mesmo sinal e se repelem, então é preciso empurrar."
+    },
+    {
+     "q": "Um capacitor de placas paralelas tem placas quadradas de 10 cm de lado, separadas por 1,0 mm, no vácuo, ligado a uma fonte de 100 V. Calcule C, Q e a energia armazenada.",
+     "r": "A = (0,10)² = 0,010 m². C = ε₀A/d = 8,854 × 10⁻¹² × 0,010 / 1,0 × 10⁻³ ≈ 8,85 × 10⁻¹¹ F = 88,5 pF. Q = CV = 8,85 × 10⁻⁹ C = 8,85 nC. U = ½CV² = 0,5 × 8,854 × 10⁻¹¹ × 10⁴ ≈ 4,4 × 10⁻⁷ J."
+    }
+   ],
+   "erros": [
+    "Tratar o potencial como vetor. V é escalar: soma-se algebricamente com os sinais das cargas, e só depois, se preciso, deriva-se para obter o campo.",
+    "Inverter as regras de associação. Em série, a carga é a mesma e 1/C soma; em paralelo, a tensão é a mesma e C soma. É o oposto dos resistores.",
+    "Achar que V = 0 implica E = 0 (ou o contrário). O campo depende da variação do potencial, não do seu valor: o ponto médio entre duas cargas iguais e opostas tem V = 0 e E ≠ 0."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um capacitor de 10 µF é carregado com uma fonte de 12 V. Qual a carga armazenada?",
+     "r": "Q = CV = 10 × 10⁻⁶ × 12 = 1,2 × 10⁻⁴ C = 120 µC."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule a capacitância equivalente de dois capacitores de 6 µF e 3 µF ligados em série e depois em paralelo.",
+     "r": "Série: C<sub>eq</sub> = (6 × 3)/(6 + 3) = 2 µF. Paralelo: C<sub>eq</sub> = 6 + 3 = 9 µF."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um capacitor de 10 µF carregado a 100 V é desligado da fonte e ligado em paralelo a outro de 10 µF descarregado. Calcule a tensão final e as energias inicial e final. O que explica a diferença?",
+     "r": "Carga total conservada: Q = 10 µF × 100 V = 1,0 × 10⁻³ C, que se divide em C<sub>eq</sub> = 20 µF: V<sub>f</sub> = 1,0 × 10⁻³ / 20 × 10⁻⁶ = 50 V. Energia inicial: ½ × 10⁻⁵ × 100² = 0,050 J. Final: ½ × 2 × 10⁻⁵ × 50² = 0,025 J. A metade da energia é dissipada (calor, radiação e faísca) durante o redistribuir das cargas pelo fio."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um capacitor de placas paralelas, ligado a uma bateria, tem a distância entre as placas reduzida pela metade. Qual é o efeito sobre a carga armazenada?",
+     "alts": [
+      "metade",
+      "permanece igual",
+      "quadruplica",
+      "cai a um quarto",
+      "dobra"
+     ],
+     "c": 4,
+     "com": "A tensão V fica fixa (bateria). A capacitância C = ε₀A/d dobra quando d cai pela metade, logo Q = CV dobra. A situação seria diferente com o capacitor desconectado: então Q seria fixa."
+    },
+    {
+     "q": "Dois capacitores iguais de capacitância C são ligados em série. A capacitância equivalente é:",
+     "alts": [
+      "2C",
+      "C",
+      "C/2",
+      "C/4",
+      "4C"
+     ],
+     "c": 2,
+     "com": "1/C<sub>eq</sub> = 1/C + 1/C = 2/C, portanto C<sub>eq</sub> = C/2. A associação em série diminui a capacitância total."
+    },
+    {
+     "q": "O campo elétrico em um ponto é:",
+     "alts": [
+      "igual ao potencial naquele ponto",
+      "sempre paralelo às equipotenciais",
+      "sempre zero onde V = 0",
+      "o gradiente do potencial com sinal trocado",
+      "proporcional a V"
+     ],
+     "c": 3,
+     "com": "E = −∇V: o campo aponta no sentido em que o potencial diminui mais rápido e é perpendicular às superfícies equipotenciais. Onde V = 0, o campo pode ser diferente de zero."
+    },
+    {
+     "q": "A energia armazenada em um capacitor carregado com tensão V é:",
+     "alts": [
+      "½ CV²",
+      "CV",
+      "CV²",
+      "Q/V",
+      "½ QV²"
+     ],
+     "c": 0,
+     "com": "U = ½ CV² = ½ QV = Q²/2C. O fator ½ aparece porque a tensão cresce de zero a V durante o carregamento: o trabalho médio por carga é V/2. Quem usa QV obtém o dobro do valor real."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Potencial de uma carga pontual",
+     "v": "V = kQ/r (escalar; zero no infinito)"
+    },
+    {
+     "f": "Capacitância de placas paralelas",
+     "v": "C = ε₀A/d (×κ com dielétrico)"
+    },
+    {
+     "f": "Energia armazenada em um capacitor",
+     "v": "U = ½CV² = Q²/(2C)"
+    },
+    {
+     "f": "Relação entre eV e joule",
+     "v": "1 eV = 1,602 × 10⁻¹⁹ J"
+    },
+    {
+     "f": "Ordem de grandeza: capacitor de placas de 10 cm separadas por 1 mm",
+     "v": "≈ 90 pF"
+    }
+   ],
+   "le": "Halliday/Resnick/Walker, Fundamentos de Física, vol. 3, capítulos de potencial elétrico e capacitância; Nussenzveig, Curso de Física Básica, vol. 3, capítulos de potencial eletrostático e capacitância.",
+   "video": ""
+  },
+  {
+   "t": "Corrente, resistência e circuitos",
+   "min": 26,
+   "intro": "Circuitos são onde o eletromagnetismo vira tecnologia. Com a lei de Ohm e as regras de Kirchhoff, você resolve de uma lanterna a uma placa de computador, e com o circuito RC entende como o tempo entra em jogo.",
+   "secoes": [
+    {
+     "h": "Corrente, resistividade e a lei de Ohm",
+     "p": [
+      "A corrente elétrica é a carga que atravessa uma seção por unidade de tempo: <span class='f'>I = dq/dt</span>, em ampères (1 A = 1 C/s). Por convenção, seu sentido é o do movimento das cargas positivas, mesmo que em metais os portadores sejam elétrons, que se movem no sentido contrário. A velocidade de deriva dos elétrons é minúscula (da ordem de 10⁻⁴ m/s), e o sinal elétrico se propaga porque o campo se estabelece quase à velocidade da luz em todo o fio.",
+      "A resistência de um fio depende do material e da geometria: <span class='f'>R = ρL/A</span>, com ρ a resistividade (cobre: 1,7 × 10⁻⁸ Ω·m). Em materiais ôhmicos, a lei de Ohm vale: <span class='f'>V = RI</span>. Nem tudo é ôhmico: diodos e LEDs têm relação não linear entre V e I. Em metais, a resistividade cresce com a temperatura; em semicondutores, cai.",
+      "Um detalhe conceitual: a densidade de corrente J = I/A relaciona-se com o campo por J = σE (forma microscópica da lei de Ohm, com σ = 1/ρ). Isso mostra que a lei de Ohm é uma relação entre campo e corrente no material, e não uma lei fundamental; R = ρL/A é só a versão integrada para fios."
+     ]
+    },
+    {
+     "h": "Potência, fontes e resistência interna",
+     "p": [
+      "A potência dissipada em um elemento é <span class='f'>P = VI</span>, que num resistor vale <span class='f'>P = RI² = V²/R</span>. A energia é dissipada por efeito Joule, base de chuveiros e fusíveis. A conta de luz cobra energia em quilowatt-hora (1 kWh = 3,6 × 10⁶ J).",
+      "Uma fonte real tem força eletromotriz ε (a tensão em aberto) e uma resistência interna r. A tensão nos terminais, quando circula corrente I, é <span class='f'>V = ε − rI</span>. Por isso uma bateria fraca, com r alta, mostra tensão adequada em aberto, mas cai quando alimenta um dispositivo exigente. A potência máxima entregue a uma carga ocorre quando R = r (casamento de impedâncias), com eficiência de só 50%.",
+      "Para a segurança, o que fere é a corrente, não a tensão: cerca de 10 mA já causam contração muscular involuntária e perto de 100 mA podem provocar fibrilação cardíaca. A pele seca tem resistência de dezenas de milhares de ohms, mas molhada cai para poucos milhares; é por isso que o ambiente úmido é perigoso e que o disjuntor diferencial (DR) corta o circuito com fugas de apenas 30 mA."
+     ]
+    },
+    {
+     "h": "Associações e as regras de Kirchhoff",
+     "p": [
+      "Resistores em série compartilham a mesma corrente e as resistências somam: <span class='f'>R_eq = R₁ + R₂ + ...</span>. Em paralelo compartilham a mesma tensão e somam-se os inversos: <span class='f'>1/R_eq = 1/R₁ + 1/R₂ + ...</span>, sempre abaixo do menor resistor. A tomada de casa é um circuito em paralelo: cada aparelho recebe a mesma tensão, e ligar mais aparelhos aumenta a corrente total.",
+      "Para circuitos que não se reduzem a séries e paralelos, vale Kirchhoff. Regra dos nós: a soma das correntes que entram em um nó é igual à das que saem (conservação da carga). Regra das malhas: a soma das variações de potencial ao redor de uma malha fechada é zero (conservação da energia). Método: escolha sentidos das correntes, escreva uma equação por nó independente e por malha independente, e resolva o sistema linear. Um resultado de corrente negativa só indica que o sentido real é o oposto.",
+      "Um voltímetro ideal tem resistência infinita e se liga em paralelo; um amperímetro ideal tem resistência nula e se liga em série. Ligar o amperímetro em paralelo com uma fonte equivale a fazer um curto-circuito, o que costuma queimar o aparelho ou o fusível. Instrumentos reais têm resistência finita, o que perturba levemente o circuito medido."
+     ]
+    },
+    {
+     "h": "Circuito RC: o tempo entra em cena",
+     "p": [
+      "Um capacitor ligado a uma fonte ε por um resistor R carrega-se de forma exponencial: <span class='f'>q(t) = Cε(1 − e^(−t/RC))</span>. A constante de tempo <span class='f'>τ = RC</span> é o tempo em que a carga chega a 63% do valor final. Em 3τ, está em 95%; em 5τ, em 99,3%. A corrente começa em ε/R e decai com <span class='f'>I = (ε/R) e^(−t/RC)</span>.",
+      "Na descarga, q e V decaem com <span class='f'>e^(−t/RC)</span>. O circuito RC é a base de temporizadores, filtros de áudio e de pisca-piscas. O mesmo formato exponencial aparece no resfriamento de um corpo, no decaimento radioativo e na carga do indutor no circuito RL, com τ = L/R. Quando a escala de tempo do circuito é muito maior que o tempo de propagação, a aproximação de circuito vale.",
+      "No circuito RL, a corrente sobe com I = (ε/R)(1 − e^(−Rt/L)), análogo ao RC. E um circuito LC oscila na frequência ω = 1/√(LC), troca de energia entre campo elétrico e magnético como a massa-mola troca energia cinética e potencial. Com resistência, o RLC é exatamente o oscilador amortecido, e com fonte alternada, o oscilador forçado, com ressonância."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "V = RI ; R = ρL/A",
+     "d": "lei de Ohm e resistência de um fio de seção A e comprimento L"
+    },
+    {
+     "f": "P = VI = RI² = V²/R",
+     "d": "potência elétrica dissipada em um resistor"
+    },
+    {
+     "f": "V<sub>terminal</sub> = ε − rI",
+     "d": "tensão nos terminais de uma fonte com resistência interna r"
+    },
+    {
+     "f": "R<sub>eq</sub> = ΣR (série) ; 1/R<sub>eq</sub> = Σ 1/R (paralelo)",
+     "d": "associação de resistores"
+    },
+    {
+     "f": "τ = RC ; q(t) = Cε(1 − e<sup>−t/RC</sup>)",
+     "d": "constante de tempo e carga de um capacitor em série com um resistor"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Uma fonte de 12 V alimenta um resistor de 4 Ω em série com a associação em paralelo de 6 Ω e 3 Ω. Calcule a corrente total, a corrente em cada resistor do paralelo e a potência total.",
+     "r": "Paralelo: (6 × 3)/(6 + 3) = 2 Ω. Resistência total: 4 + 2 = 6 Ω. Corrente total: I = 12/6 = 2,0 A. Tensão no paralelo: 2,0 × 2 = 4,0 V. Correntes: 4/6 ≈ 0,67 A no de 6 Ω e 4/3 ≈ 1,33 A no de 3 Ω (soma 2,0 A, como esperado pelo nó). Potência total: P = εI = 12 × 2 = 24 W."
+    },
+    {
+     "q": "Um capacitor de 100 µF é carregado por uma fonte de 12 V através de um resistor de 10 kΩ. Calcule τ e a tensão no capacitor após 3,0 s.",
+     "r": "τ = RC = 10⁴ × 10⁻⁴ = 1,0 s. V(t) = ε(1 − e^(−t/τ)) = 12 × (1 − e⁻³) = 12 × (1 − 0,0498) ≈ 11,4 V, cerca de 95% do valor final."
+    }
+   ],
+   "erros": [
+    "Somar resistores em paralelo como em série. Em paralelo, a resistência equivalente é menor que a menor das resistências. Se deu maior, há erro.",
+    "Esquecer a resistência interna da bateria ou considerar que a tensão nos terminais é sempre ε. Só vale quando a corrente é nula.",
+    "Errar o sinal nas malhas de Kirchhoff. Adote um sentido de percurso e, ao atravessar uma fonte do − para o +, some ε; atravessando um resistor no sentido da corrente, subtraia RI."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual a resistência de um fio de cobre de 10 m de comprimento e seção de 1,0 mm²? (ρ = 1,7 × 10⁻⁸ Ω·m)",
+     "r": "R = ρL/A = 1,7 × 10⁻⁸ × 10 / 1,0 × 10⁻⁶ = 0,17 Ω."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma bateria de ε = 9,0 V e resistência interna r = 1,0 Ω é ligada a um resistor R = 8,0 Ω. Calcule a corrente, a tensão nos terminais e a potência na carga.",
+     "r": "I = ε/(R + r) = 9/9 = 1,0 A. Tensão nos terminais: V = ε − rI = 9 − 1 = 8,0 V (igual a RI). Potência na carga: P = RI² = 8,0 × 1 = 8,0 W; 1,0 W é dissipado dentro da bateria."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um capacitor de 1.000 µF, carregado a 10 V, é descarregado por um resistor de 2,0 kΩ. Quanto tempo leva para a tensão cair a 1,0 V? Qual a energia inicial armazenada?",
+     "r": "τ = RC = 2.000 × 10⁻³ = 2,0 s. V = V₀e^(−t/τ) = 1 → e^(−t/τ) = 0,1 → t = τ ln 10 = 2,0 × 2,303 ≈ 4,6 s. Energia inicial: ½CV₀² = ½ × 10⁻³ × 100 = 0,050 J."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Três resistores de 6 Ω são ligados em paralelo. A resistência equivalente é:",
+     "alts": [
+      "18 Ω",
+      "2 Ω",
+      "6 Ω",
+      "3 Ω",
+      "1/2 Ω"
+     ],
+     "c": 1,
+     "com": "1/R<sub>eq</sub> = 3/6 = 1/2, logo R<sub>eq</sub> = 2 Ω. Em paralelo o resultado é sempre menor que o menor resistor; 18 Ω seria o valor em série."
+    },
+    {
+     "q": "Duas lâmpadas idênticas são ligadas em série a uma fonte. Se uma delas queimar (circuito aberto):",
+     "alts": [
+      "a outra brilha mais",
+      "a outra brilha igual",
+      "a corrente dobra",
+      "a tensão cai a zero na fonte",
+      "a outra apaga"
+     ],
+     "c": 4,
+     "com": "Em série existe um único caminho: se um elemento abre, a corrente em todo o circuito é nula. Em paralelo, a outra continuaria acesa, como nas lâmpadas de uma casa."
+    },
+    {
+     "q": "Um aquecedor ôhmico opera com 220 V e 2.200 W. Qual é a sua resistência?",
+     "alts": [
+      "10 Ω",
+      "100 Ω",
+      "22 Ω",
+      "0,1 Ω",
+      "484 Ω"
+     ],
+     "c": 2,
+     "com": "P = V²/R → R = V²/P = 220²/2.200 = 48.400/2.200 = 22 Ω. A corrente é I = P/V = 10 A."
+    },
+    {
+     "q": "No circuito RC de carga, depois de um intervalo igual a uma constante de tempo (t = τ), a carga do capacitor atinge cerca de:",
+     "alts": [
+      "37% do valor final",
+      "50% do valor final",
+      "95% do valor final",
+      "63% do valor final",
+      "100% do valor final"
+     ],
+     "c": 3,
+     "com": "q = q<sub>máx</sub>(1 − e⁻¹) ≈ 0,63 q<sub>máx</sub>. Os 37% correspondem à carga que ainda falta ou, na descarga, à que resta depois de τ."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Lei de Ohm",
+     "v": "V = RI"
+    },
+    {
+     "f": "Resistência de um fio",
+     "v": "R = ρL/A"
+    },
+    {
+     "f": "Regras de Kirchhoff",
+     "v": "Nós: ΣI = 0 (carga). Malhas: ΣΔV = 0 (energia)."
+    },
+    {
+     "f": "Constante de tempo do circuito RC",
+     "v": "τ = RC; em τ a carga atinge 63% (e restam 37% na descarga)"
+    },
+    {
+     "f": "1 kWh em joules",
+     "v": "3,6 × 10⁶ J"
+    }
+   ],
+   "le": "Halliday/Resnick/Walker, Fundamentos de Física, vol. 3, capítulos de corrente, resistência e circuitos; Nussenzveig, Curso de Física Básica, vol. 3, capítulos de corrente elétrica e circuitos.",
+   "video": ""
+  },
+  {
+   "t": "Campo magnético, força de Lorentz e lei de Ampère",
+   "min": 28,
+   "intro": "Cargas em movimento criam campos magnéticos e sentem força neles. É a base de motores, espectrômetros de massa, aceleradores de partículas e das auroras que prendem partículas do Sol no campo da Terra.",
+   "secoes": [
+    {
+     "h": "Força magnética sobre cargas e correntes",
+     "p": [
+      "Uma carga q com velocidade v em um campo magnético B sofre a força <span class='f'>F = q v × B</span>, de módulo <span class='f'>qvB sen θ</span> e direção perpendicular a v e B (regra da mão direita para q positiva). A unidade de B é o tesla (1 T = 1 N/(A·m)); o campo da Terra é de cerca de 5 × 10⁻⁵ T, e um ímã de geladeira, uns 5 × 10⁻³ T. Como F é sempre perpendicular a v, a força magnética não realiza trabalho: muda a direção da velocidade, nunca o seu módulo.",
+      "Num fio reto de comprimento L com corrente I, a força é <span class='f'>F = I L × B</span>. É o princípio do motor elétrico: uma espira com corrente em um campo sofre torque <span class='f'>τ = NIAB sen θ</span>, e o comutador mantém a rotação. Quando há também campo elétrico, a força total é a de Lorentz, <span class='f'>F = q(E + v × B)</span>.",
+      "A razão carga-massa foi medida por Thomson em 1897 usando exatamente esses princípios: feixe de elétrons desviado por campos E e B cruzados. O resultado, e/m ≈ 1,76 × 10¹¹ C/kg, mostrou que o elétron é uma partícula subatômica quase 2.000 vezes mais leve que o hidrogênio. A mesma técnica, hoje, define as massas de moléculas inteiras em laboratórios de química."
+     ]
+    },
+    {
+     "h": "Movimento de cargas em campos magnéticos",
+     "p": [
+      "Uma partícula com velocidade perpendicular a um B uniforme descreve uma circunferência: a força magnética faz o papel de força centrípeta, <span class='f'>qvB = mv²/r</span>, logo <span class='f'>r = mv/(qB)</span>. A frequência de ciclotron, <span class='f'>f = qB/(2πm)</span>, não depende da velocidade nem do raio, característica explorada nos ciclotrons. Se há componente de v paralela a B, o movimento é uma hélice.",
+      "Duas aplicações centrais. O seletor de velocidades usa campos E e B cruzados: só passam, sem desviar, partículas com <span class='f'>v = E/B</span>. O espectrômetro de massa acelera íons por uma tensão V, entra em B e mede o raio: <span class='f'>m/q = B²r²/(2V)</span>, o que separa isótopos. Em escala planetária, o campo da Terra prende partículas carregadas do vento solar em cinturões e as guia para os polos, onde produzem as auroras.",
+      "Para um fio condutor com corrente em campo magnético aparece também o efeito Hall: portadores deslocados para um lado criam uma tensão transversal V_H = IB/(n q t), com n a densidade de portadores e t a espessura. Medindo V_H descobre-se o sinal dos portadores e a sua densidade. É também o princípio dos sensores de campo magnético de celulares e carros."
+     ]
+    },
+    {
+     "h": "Fontes de campo: Biot–Savart e Ampère",
+     "p": [
+      "Correntes criam campo magnético. A lei de Biot–Savart dá a contribuição de um elemento de corrente: <span class='f'>dB = (μ₀/4π) I dl × r̂ / r²</span>, com <span class='f'>μ₀ = 4π × 10⁻⁷ T·m/A</span>. Integrando, obtém-se o campo de um fio longo, <span class='f'>B = μ₀I/(2πr)</span>, com linhas circulares em torno do fio (regra da mão direita: polegar na corrente, dedos no sentido do campo), e no centro de uma espira circular, <span class='f'>B = μ₀I/(2R)</span>.",
+      "Dois fios paralelos com correntes I₁ e I₂ separados por d exercem força por unidade de comprimento <span class='f'>F/L = μ₀I₁I₂/(2πd)</span>; se as correntes têm o mesmo sentido, os fios se atraem; se em sentidos opostos, repelem-se. Essa força era a definição do ampère até 2019, quando o SI passou a se basear na carga elementar fixa.",
+      "A lei de Biot–Savart vale para correntes estacionárias e funciona como a lei de Coulomb do magnetismo, mas com produto vetorial. Para um segmento de fio, B = (μ₀I/4πd)(sen θ₂ − sen θ₁), que reproduz o fio infinito nos limites ±90°. Convém deduzir ao menos uma vez o campo no eixo de uma espira, B = μ₀IR²/[2(R² + z²)^(3/2)], para fixar o método."
+     ]
+    },
+    {
+     "h": "Lei de Ampère e o solenoide",
+     "p": [
+      "A lei de Ampère é para o magnetismo o que a de Gauss é para a eletrostática: <span class='f'>∮ B · dl = μ₀ I_int</span>, para qualquer caminho fechado, com I<sub>int</sub> a corrente que atravessa a superfície delimitada. Com simetria suficiente, dá B em uma linha: para um fio longo, <span class='f'>B · 2πr = μ₀I</span>, que recupera o resultado de Biot–Savart.",
+      "Num solenoide longo com n espiras por metro, o campo é praticamente uniforme dentro e quase nulo fora: <span class='f'>B = μ₀nI</span>. Um toroide, com N espiras e raio médio r, tem <span class='f'>B = μ₀NI/(2πr)</span>. Núcleos de ferro multiplicam o campo por centenas ou milhares (materiais ferromagnéticos), o que viabiliza eletroímãs e transformadores. Ao contrário do campo elétrico, o magnético não tem fontes pontuais: não se conhecem monopolos, e as linhas de B sempre se fecham, o que se expressa em <span class='f'>∮ B · dA = 0</span> (lei de Gauss do magnetismo).",
+      "Materiais respondem ao campo de três maneiras: diamagnéticos (repelidos fracamente, como cobre e água), paramagnéticos (atraídos fracamente, como alumínio) e ferromagnéticos (atraídos fortemente e capazes de reter magnetização, como ferro, níquel e cobalto). A magnetização do ferro vem do spin dos elétrons, e a histerese é a base da gravação magnética em discos rígidos."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "F = q v × B ; F = I L × B",
+     "d": "força magnética sobre uma carga e sobre um fio com corrente"
+    },
+    {
+     "f": "r = mv/(qB) ; f = qB/(2πm)",
+     "d": "raio e frequência de ciclotron de uma partícula em campo uniforme"
+    },
+    {
+     "f": "B = μ₀I/(2πr)",
+     "d": "campo de um fio retilíneo longo (μ₀ = 4π × 10<sup>−7</sup> T·m/A)"
+    },
+    {
+     "f": "∮ B · dl = μ₀ I<sub>int</sub>",
+     "d": "lei de Ampère"
+    },
+    {
+     "f": "B = μ₀nI",
+     "d": "campo no interior de um solenoide longo com n espiras por metro"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um próton (m = 1,673 × 10⁻²⁷ kg, q = 1,602 × 10⁻¹⁹ C) move-se a 1,0 × 10⁶ m/s perpendicularmente a um campo de 0,10 T. Calcule o raio e o período da órbita.",
+     "r": "r = mv/(qB) = 1,673 × 10⁻²⁷ × 10⁶ / (1,602 × 10⁻¹⁹ × 0,10) = 1,673 × 10⁻²¹ / 1,602 × 10⁻²⁰ ≈ 0,104 m, ou 10,4 cm. Período: T = 2πm/(qB) = 2π × 1,673 × 10⁻²⁷ / 1,602 × 10⁻²⁰ ≈ 6,6 × 10⁻⁷ s, ou frequência de cerca de 1,5 MHz, independentemente da velocidade."
+    },
+    {
+     "q": "Um solenoide longo tem 1.000 espiras por metro e conduz 2,0 A. Compare seu campo interno com o de um fio longo, com 10 A, a 5,0 cm do fio.",
+     "r": "Solenoide: B = μ₀nI = 4π × 10⁻⁷ × 1.000 × 2,0 ≈ 2,5 × 10⁻³ T = 2,5 mT. Fio: B = μ₀I/(2πr) = 2 × 10⁻⁷ × 10 / 0,050 = 4,0 × 10⁻⁵ T = 40 µT. O solenoide, ao concentrar o campo no interior, produz um valor cerca de 63 vezes maior com uma corrente menor."
+    }
+   ],
+   "erros": [
+    "Achar que a força magnética acelera a partícula, aumentando sua energia. Ela só muda a direção; o trabalho é zero, e a energia cinética se mantém (num campo magnético puro).",
+    "Errar a direção do produto vetorial ou esquecer que, para carga negativa, o sentido é o oposto ao da regra da mão direita. Se a carga é um elétron, inverta.",
+    "Aplicar a fórmula do solenoide perto das extremidades ou em solenoides curtos. B = μ₀nI vale no interior de um solenoide longo; nas pontas, o campo cai a cerca da metade."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um fio de 0,50 m, percorrido por 4,0 A, está perpendicular a um campo de 0,20 T. Qual a força sobre o fio?",
+     "r": "F = ILB = 4,0 × 0,50 × 0,20 = 0,40 N."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um seletor de velocidades usa E = 5,0 × 10³ V/m e B = 0,010 T. Qual a velocidade das partículas que passam sem desvio?",
+     "r": "A força elétrica compensa a magnética: qE = qvB, logo v = E/B = 5,0 × 10³ / 0,010 = 5,0 × 10⁵ m/s."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um próton é acelerado do repouso por 1.000 V e entra em um campo de 0,10 T perpendicularmente. Calcule a velocidade e o raio da trajetória.",
+     "r": "Energia: qV = ½mv² → v = √(2qV/m) = √(2 × 1,602 × 10⁻¹⁹ × 1.000 / 1,673 × 10⁻²⁷) = √(1,915 × 10¹¹) ≈ 4,4 × 10⁵ m/s. Raio: r = mv/(qB) = 1,673 × 10⁻²⁷ × 4,376 × 10⁵ / (1,602 × 10⁻¹⁹ × 0,10) ≈ 0,046 m = 4,6 cm."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Uma partícula carregada se move em um campo magnético uniforme com velocidade perpendicular ao campo. Qual afirmação é correta?",
+     "alts": [
+      "O módulo da velocidade permanece constante",
+      "A energia cinética aumenta",
+      "A força magnética realiza trabalho positivo",
+      "A trajetória é uma reta",
+      "A carga para depois de meia volta"
+     ],
+     "c": 0,
+     "com": "A força é perpendicular à velocidade: ela altera só a direção e não realiza trabalho. O movimento é circular uniforme, com módulo da velocidade constante."
+    },
+    {
+     "q": "Dois fios paralelos longos conduzem correntes no mesmo sentido. A interação entre eles é:",
+     "alts": [
+      "repulsiva",
+      "nula",
+      "atrativa só se as correntes forem iguais",
+      "atrativa",
+      "um torque, sem força"
+     ],
+     "c": 3,
+     "com": "Correntes paralelas se atraem e antiparalelas se repelem, o inverso da eletrostática (cargas iguais se repelem). Cada fio está no campo do outro."
+    },
+    {
+     "q": "O campo magnético a uma distância r de um fio retilíneo longo com corrente I é proporcional a:",
+     "alts": [
+      "I/r²",
+      "I/r",
+      "I·r",
+      "I²/r",
+      "r/I"
+     ],
+     "c": 1,
+     "com": "Pela lei de Ampère, B · 2πr = μ₀I, logo B = μ₀I/(2πr), proporcional a 1/r. A queda com 1/r² é a de campos de carga ou de dipolo, não de fio."
+    },
+    {
+     "q": "Dentro de um solenoide longo, o campo magnético é:",
+     "alts": [
+      "zero",
+      "mais forte perto do fio da espira",
+      "radial",
+      "proporcional à distância ao eixo",
+      "uniforme e dado por μ₀nI"
+     ],
+     "c": 4,
+     "com": "No interior do solenoide longo B é uniforme e paralelo ao eixo, B = μ₀nI, e fora é praticamente zero. A uniformidade vem da simetria e da lei de Ampère."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Força de Lorentz",
+     "v": "F = q(E + v × B)"
+    },
+    {
+     "f": "Raio da órbita de ciclotron",
+     "v": "r = mv/(qB); frequência f = qB/(2πm)"
+    },
+    {
+     "f": "Campo de um fio longo",
+     "v": "B = μ₀I/(2πr), μ₀ = 4π × 10⁻⁷ T·m/A"
+    },
+    {
+     "f": "Campo no interior de um solenoide",
+     "v": "B = μ₀nI (uniforme)"
+    },
+    {
+     "f": "Ordem de grandeza: campo magnético da Terra",
+     "v": "≈ 5 × 10⁻⁵ T (50 µT)"
+    }
+   ],
+   "le": "Halliday/Resnick/Walker, Fundamentos de Física, vol. 3, capítulos de campos magnéticos e de campos magnéticos produzidos por correntes; Nussenzveig, Curso de Física Básica, vol. 3, capítulos de campo magnético e de lei de Ampère; Griffiths, Eletrodinâmica, magnetostática.",
+   "video": ""
+  },
+  {
+   "t": "Indução eletromagnética e equações de Maxwell",
+   "min": 30,
+   "intro": "Campos magnéticos variáveis geram campos elétricos, e vice-versa. Essa simetria, completada por Maxwell, unifica a eletricidade, o magnetismo e a luz, e está por trás de geradores, transformadores e de toda comunicação sem fio.",
+   "secoes": [
+    {
+     "h": "Lei de Faraday e lei de Lenz",
+     "p": [
+      "O fluxo magnético através de uma superfície é <span class='f'>Φ_B = ∫ B · dA</span>, em webers (1 Wb = 1 T·m²). A lei de Faraday diz que uma variação do fluxo através de um circuito induz uma força eletromotriz: <span class='f'>ε = −N dΦ_B/dt</span>, com N o número de espiras. O fluxo pode variar porque B muda, porque a área muda ou porque o ângulo entre B e a espira muda; qualquer uma dessas causas produz fem.",
+      "O sinal negativo é a lei de Lenz: a corrente induzida cria um campo que se opõe à variação do fluxo que a causou. É a conservação de energia em ação: se o sinal fosse o oposto, a indução reforçaria a própria causa e criaria energia do nada. Um ímã que cai por um tubo de cobre desce devagar porque correntes induzidas (de Foucault) o freiam, princípio dos freios magnéticos de trens e montanhas-russas.",
+      "Em um fio de comprimento L que se move com velocidade v perpendicular a B, a fem de movimento é <span class='f'>ε = BLv</span>. Uma espira que gira com velocidade angular ω em campo uniforme tem <span class='f'>ε = NBAω sen(ωt)</span>: é um gerador de corrente alternada, como o das usinas."
+     ]
+    },
+    {
+     "h": "Indutância e energia magnética",
+     "p": [
+      "Uma corrente variável em um circuito cria um fluxo variável nele mesmo, e portanto uma fem de autoindução: <span class='f'>ε = −L dI/dt</span>, com L a indutância, em henrys (1 H = 1 V·s/A). Para um solenoide longo de comprimento ℓ, área A e N espiras, <span class='f'>L = μ₀N²A/ℓ</span>. O indutor resiste a variações de corrente do mesmo modo que a massa resiste a variações de velocidade.",
+      "A energia armazenada no campo magnético é <span class='f'>U = ½ L I²</span>, com densidade <span class='f'>u = B²/(2μ₀)</span>. Em um circuito RL, a corrente cresce de forma exponencial com constante de tempo <span class='f'>τ = L/R</span>. Dois circuitos acoplados têm indutância mútua M, que é o princípio do transformador: <span class='f'>V_s/V_p = N_s/N_p</span>. A razão entre espiras define a elevação ou a redução da tensão alternada, e é a razão pela qual a transmissão de energia usa alta tensão (perdas RI² menores).",
+      "Dois efeitos práticos da indução merecem nota. As correntes de Foucault aquecem núcleos metálicos maciços em transformadores, e por isso os núcleos são laminados (chapas finas isoladas). E no fogão de indução, um campo alternado intenso induz correntes diretamente no fundo da panela, que esquenta sem que a chapa esquente."
+     ]
+    },
+    {
+     "h": "A corrente de deslocamento e as quatro equações",
+     "p": [
+      "Maxwell notou que a lei de Ampère era inconsistente quando se aplicava a um capacitor em carga: a corrente passa pelos fios, mas não entre as placas. Ele acrescentou um termo, a corrente de deslocamento, <span class='f'>I_d = ε₀ dΦ_E/dt</span>: um campo elétrico variável também gera campo magnético. Faraday diz que B variável cria E; Maxwell completa que E variável cria B.",
+      "As quatro equações de Maxwell, em forma integral: <span class='f'>∮E·dA = Q/ε₀</span> (Gauss elétrica); <span class='f'>∮B·dA = 0</span> (Gauss magnética: sem monopolos); <span class='f'>∮E·dl = −dΦ_B/dt</span> (Faraday); <span class='f'>∮B·dl = μ₀(I + ε₀ dΦ_E/dt)</span> (Ampère–Maxwell). Com a força de Lorentz, resumem todo o eletromagnetismo clássico. Elas implicam a conservação da carga e são compatíveis com a relatividade restrita, que Einstein extraiu justamente do estudo delas.",
+      "Uma consequência notável das equações: o campo elétrico induzido por B variável não é conservativo, ∮E·dl ≠ 0. Por isso, nesse caso, não existe potencial elétrico bem definido no sentido da eletrostática, e a tensão entre dois pontos depende do caminho. Em circuitos, isso é contornado ao tratar a fem de indução como uma fonte localizada no indutor."
+     ]
+    },
+    {
+     "h": "Ondas eletromagnéticas e luz",
+     "p": [
+      "No vácuo, sem cargas nem correntes, as equações de Maxwell levam a equações de onda para E e B, com velocidade <span class='f'>c = 1/√(μ₀ε₀) ≈ 2,998 × 10⁸ m/s</span>. Esse valor coincidia com a velocidade da luz medida, e Maxwell concluiu que a luz é uma onda eletromagnética, o que Hertz confirmou em 1887 gerando ondas de rádio. A onda é transversal, com E, B e a direção de propagação mutuamente perpendiculares, e com <span class='f'>E = cB</span> em cada ponto.",
+      "A energia é transportada pelo campo. A intensidade média de uma onda plana é <span class='f'>I = ½ ε₀ c E₀²</span>, e o vetor de Poynting, <span class='f'>S = E × B / μ₀</span>, dá a direção do fluxo. A radiação também transporta momento, com pressão de radiação I/c sobre uma superfície que absorve tudo. O espectro vai de ondas de rádio a raios gama, e é pela luz que a astronomia recebe quase toda a informação sobre o universo, desde a radiação cósmica de fundo em micro-ondas até os raios X de buracos negros.",
+      "Para a astronomia, as ondas eletromagnéticas carregam tudo: o desvio para o vermelho de galáxias, a polarização da luz de campos magnéticos interestelares, as emissões de pulsares em rádio. O Sol, por exemplo, entrega cerca de 1.360 W/m² no topo da atmosfera (a constante solar), e a pressão de radiação resultante, de aproximadamente 4,6 µPa, é a base conceitual das velas solares."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "ε = −N dΦ<sub>B</sub>/dt ; Φ<sub>B</sub> = ∫ B · dA",
+     "d": "lei de Faraday-Lenz para N espiras"
+    },
+    {
+     "f": "ε = BLv",
+     "d": "fem de movimento em uma haste de comprimento L com velocidade v perpendicular a B"
+    },
+    {
+     "f": "U = ½LI² ; u = B²/(2μ₀)",
+     "d": "energia magnética de um indutor e densidade de energia do campo"
+    },
+    {
+     "f": "∮B · dl = μ₀(I + ε₀ dΦ<sub>E</sub>/dt)",
+     "d": "lei de Ampère–Maxwell, com a corrente de deslocamento"
+    },
+    {
+     "f": "c = 1/√(μ₀ε₀) ; E = cB",
+     "d": "velocidade das ondas eletromagnéticas no vácuo e relação entre os campos"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Uma espira quadrada de 0,20 m de lado, resistência 0,50 Ω, está perpendicular a um campo que cresce de 0 a 0,50 T em 0,10 s. Calcule a fem e a corrente induzida e dê o sentido.",
+     "r": "Área: A = 0,040 m². Variação do fluxo: ΔΦ = 0,040 × 0,50 = 0,020 Wb. ε = ΔΦ/Δt = 0,020/0,10 = 0,20 V. Corrente: I = ε/R = 0,20/0,50 = 0,40 A. Pela lei de Lenz, a corrente cria um campo oposto ao crescimento de B, ou seja, circula em sentido contrário ao da regra da mão direita para B."
+    },
+    {
+     "q": "Uma haste condutora de 0,50 m desliza a 4,0 m/s perpendicularmente a um campo de 0,30 T. Calcule a fem. Em outro caso, qual a energia em um indutor de 50 mH com 2,0 A?",
+     "r": "ε = BLv = 0,30 × 0,50 × 4,0 = 0,60 V. Energia no indutor: U = ½LI² = 0,5 × 0,050 × 2,0² = 0,10 J."
+    }
+   ],
+   "erros": [
+    "Ignorar o sinal da lei de Lenz ou aplicá-lo ao sentido errado. A corrente induzida se opõe à variação do fluxo, não ao próprio fluxo. Se B cresce, ela cria campo contrário; se B decresce, cria campo no mesmo sentido.",
+    "Achar que há fem induzida sempre que há fluxo. O que importa é a variação do fluxo: um campo forte e constante não induz nada.",
+    "Usar transformadores com corrente contínua. O transformador só funciona com fluxo variável; com tensão contínua constante, a fem no secundário é nula."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Uma bobina de 100 espiras sofre variação de fluxo de 2,0 × 10⁻³ Wb em 0,010 s. Qual a fem média induzida?",
+     "r": "|ε| = N ΔΦ/Δt = 100 × 2,0 × 10⁻³ / 0,010 = 20 V."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um transformador ideal abaixa 220 V para 12 V. O primário tem 1.100 espiras. Quantas espiras tem o secundário?",
+     "r": "V<sub>s</sub>/V<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub> → N<sub>s</sub> = 1.100 × 12/220 = 60 espiras."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma onda eletromagnética plana no vácuo tem amplitude de campo elétrico E₀ = 300 V/m. Calcule a amplitude do campo magnético e a intensidade média da onda.",
+     "r": "B₀ = E₀/c = 300 / 3,0 × 10⁸ = 1,0 × 10⁻⁶ T. Intensidade: I = ½ ε₀ c E₀² = 0,5 × 8,854 × 10⁻¹² × 2,998 × 10⁸ × (300)² ≈ 1,19 × 10² W/m², ou seja, cerca de 119 W/m²."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um ímã é afastado de uma espira condutora. Segundo a lei de Lenz, o sentido da corrente induzida é tal que:",
+     "alts": [
+      "reforça o afastamento",
+      "não cria campo nenhum",
+      "cria um campo que tenta manter o fluxo original",
+      "cria um campo oposto ao do ímã sempre",
+      "aumenta a energia do sistema"
+     ],
+     "c": 2,
+     "com": "A corrente induzida se opõe à variação do fluxo: ao afastar o ímã, o fluxo diminui, e a corrente cria um campo que tenta mantê-lo. Dizer que o campo é sempre oposto ao do ímã está errado: depende de a variação ser aumento ou diminuição."
+    },
+    {
+     "q": "O que a lei de Gauss do magnetismo, ∮B·dA = 0, expressa?",
+     "alts": [
+      "a ausência de monopolos magnéticos",
+      "que o campo magnético é sempre nulo",
+      "que a corrente de deslocamento é nula",
+      "que o campo é conservativo",
+      "a lei de Lenz"
+     ],
+     "c": 0,
+     "com": "O fluxo líquido de B por qualquer superfície fechada é zero porque as linhas de campo magnético se fecham: não há cargas magnéticas isoladas. Não significa que B seja zero."
+    },
+    {
+     "q": "A lei de Ampère foi corrigida por Maxwell ao se incluir:",
+     "alts": [
+      "a lei de Lenz",
+      "o monopolo magnético",
+      "a força de Lorentz",
+      "a lei de Biot–Savart",
+      "a corrente de deslocamento ε₀ dΦ_E/dt"
+     ],
+     "c": 4,
+     "com": "Um campo elétrico variável (como entre as placas de um capacitor em carga) também gera campo magnético. Esse termo torna as equações consistentes com a conservação de carga e prevê as ondas eletromagnéticas."
+    },
+    {
+     "q": "Um campo magnético uniforme e constante atravessa uma espira fixa. A fem induzida na espira é:",
+     "alts": [
+      "proporcional a B",
+      "zero",
+      "proporcional à área",
+      "máxima",
+      "negativa"
+     ],
+     "c": 1,
+     "com": "Sem variação do fluxo (B constante, área e ângulo fixos), dΦ/dt = 0 e não há fem. A indução depende da variação, e não do valor do fluxo."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Lei de Faraday-Lenz",
+     "v": "ε = −N dΦ<sub>B</sub>/dt (o sinal é a oposição à variação)"
+    },
+    {
+     "f": "Velocidade das ondas eletromagnéticas no vácuo",
+     "v": "c = 1/√(μ₀ε₀) ≈ 3,00 × 10⁸ m/s"
+    },
+    {
+     "f": "Quatro equações de Maxwell, em palavras",
+     "v": "Gauss elétrica, Gauss magnética (sem monopolos), Faraday, Ampère–Maxwell"
+    },
+    {
+     "f": "Razão do transformador ideal",
+     "v": "V<sub>s</sub>/V<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub> = I<sub>p</sub>/I<sub>s</sub>"
+    },
+    {
+     "f": "Energia de um indutor",
+     "v": "U = ½LI²"
+    }
+   ],
+   "le": "Halliday/Resnick/Walker, Fundamentos de Física, vol. 3, capítulos de indução e indutância, oscilações eletromagnéticas e ondas eletromagnéticas; Nussenzveig, Curso de Física Básica, vol. 3, capítulos de indução, equações de Maxwell e ondas eletromagnéticas; Griffiths, Eletrodinâmica.",
+   "video": ""
+  }
+ ]
+}

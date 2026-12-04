@@ -322,19 +322,208 @@
   }
 
   // ---------- páginas
-  function inicio() {
-    trilha([["Início"]]);
-    var hr = new Date().getHours(), oi = hr < 5 ? "Boa madrugada" : hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite", seg = proxima(), med = medalhas();
-    var segD = seg && C[seg.c].modulos[seg.a[2]];
-    var h = '<div class="pt-topo"><div><h2>' + oi + ", <em>" + esc((eu.displayName || "aluno").split(" ")[0]) + "</em></h2><p>" + (total() ? "Você já concluiu " + pl(total(), "aula") + "." : "Comece pela primeira aula ou escolha uma disciplina no catálogo.") + "</p></div></div>";
-    if (seg) h += '<a class="continua" href="' + aulaUrl(seg.c, seg.i) + '"><span class="cont-play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg></span><div><span class="rot">' + (total() ? "Continuar" : "Primeira aula") + " · " + esc(segD.t) + "</span><b>" + esc(seg.a[0]) + "</b><small>" + esc(C[seg.c].area) + " · " + seg.a[1] + " min · +" + LUZ_AULA + ' de luz</small></div><span class="seta">→</span></a>';
-    h += numeros();
-    h += '<section class="bloco"><div class="bloco-cab"><h3>Medalhas</h3><a href="' + R + 'conquistas/">Conquistas e ranking →</a></div><div class="embs curta">' + med.map(function (x, i) { return medalha(x, i, true); }).join("") + "</div></section>";
-    h += '<section class="bloco"><div class="bloco-cab"><h3>Cursos completos</h3><a href="' + R + 'cursos/">Ver os cursos →</a></div><div class="cursos-mini">' + ORD.map(function (c) { return '<a class="curso-mini a-' + c + '" href="' + R + 'cursos/#c-' + c + '">' + capaCurso(c) + "<div><b>" + esc(C[c].nome) + "</b><small>" + pl(C[c].modulos.length, "disciplina") + " · " + pl(C[c].aulas.length, "aula") + (ST.mat[c] ? " · comprado" : "") + "</small></div></a>"; }).join("") + "</div></section>";
-    h += catalogo("Disciplinas");
-    h += '<a class="biblio-link" href="' + R + 'bibliografia/"><div><span class="rot">Bibliografia</span><b>Os livros de cada área, num lugar só</b><small>' + ORD.reduce(function (s, c) { return s + C[c].livros.length; }, 0) + ' livros indicados, do Halliday ao Griffiths</small></div><span class="seta">→</span></a>';
-    main.innerHTML = h;
+  // ---------- estado de estudo no navegador (questões, flashcards, meta diária) · versão de teste
+  function LSk() { return "pt_" + (eu ? eu.uid : "anon"); }
+  function LS() { var o; try { o = JSON.parse(localStorage.getItem(LSk()) || "{}"); } catch (e) { o = {}; } o.resp = o.resp || {}; o.cards = o.cards || {}; o.hist = o.hist || []; o.meta = o.meta || 60; o.dia = o.dia || {}; if (o.dia.d !== dia()) o.dia = { d: dia(), q: 0, ok: 0, cards: 0 }; return o; }
+  function salvaLS(o) { try { localStorage.setItem(LSk(), JSON.stringify(o)); } catch (e) {} }
+  var BANCO = null;
+  function banco() { return BANCO ? Promise.resolve(BANCO) : fetch(R + "banco.json").then(function (r) { return r.json(); }).then(function (b) { BANCO = b; return b; }); }
+  function ganhaLuz(n) {
+    n = Math.min(LUZ_AULA, Math.round(n)); if (n <= 0) return Promise.resolve();
+    return garanteAluno().then(function () { return db.doc("alunos_teste/" + eu.uid).update({ luz: firebase.firestore.FieldValue.increment(n), nome: nomeCurto(eu), foto: eu.photoURL || "" }); })
+      .then(function () { ST.aluno.luz = (ST.aluno.luz || 0) + n; desenhaBarra(); });
   }
+  function aulaNome(k) { var p = k.split("-"), c = p[0], i = +p[1]; return C[c] && C[c].aulas[i - 1] ? C[c].aulas[i - 1][0] : k; }
+  function ultimaFeita() { var u = null, ud = ""; for (var k in ST.prog.aulas) if (ST.prog.aulas[k] >= ud) { ud = ST.prog.aulas[k]; u = k; } return u; }
+  var INTERV = [0, 1, 3, 7, 15, 30];
+  function addDias(n) { var d = new Date(); d.setDate(d.getDate() + n); return dia(d); }
+  function cardsDevidos(o, b) {
+    var L = [], h = dia();
+    for (var k in ST.prog.aulas) { var x = b[k]; if (!x) continue; x.cards.forEach(function (cd, i) { var id = k + "-" + i, s = o.cards[id]; if (!s || s.p <= h) L.push({ id: id, k: k, cd: cd, novo: !s }); }); }
+    return L;
+  }
+  function tag(t) { var m = { aula: "Aula", q: "Questões", cards: "Flashcards", sim: "Simulado" }; return '<span class="tp tp-' + t + '"><i></i>' + m[t] + "</span>"; }
+  function linhaPlano(x) {
+    return '<a class="rit' + (x.ok ? " feito" : "") + '" href="' + x.u + '"><div class="rit-b"><div class="p"><i style="width:' + Math.round(100 * Math.min(1, x.pr || 0)) + '%"></i></div></div><div class="rit-t"><b>' + esc(x.t) + "</b><small>" + esc(x.s) + "</small></div>" + tag(x.tp) + "</a>";
+  }
+
+  // ---------- Início · Resumo (modelo do painel da Residia, com a identidade do Estrela Negra)
+  function inicio() {
+    trilha([["Início", R], ["Resumo"]]);
+    var o = LS(), hr = new Date().getHours(), oi = hr < 5 ? "Boa madrugada" : hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite";
+    var dataTxt = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }), seg = proxima();
+    main.innerHTML = '<div class="res-cab"><div><h2>' + oi + ", " + esc((eu.displayName || "aluno").split(" ")[0]) + '.</h2><p>' + esc(dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1)) + "</p></div>"
+      + '<div class="pt-acoes">' + (seg ? '<a class="bt escuro" href="' + aulaUrl(seg.c, seg.i) + '">→ Retomar estudo</a>' : "") + '<a class="bt lin" href="' + R + 'plano/">→ Ver plano completo</a></div></div>'
+      + '<section class="card ritmo"><div class="ritmo-cab"><h3>Ritmo de hoje</h3><span id="rit-meta"></span></div><div id="rit"><p class="vazio">Montando o seu dia…</p></div></section>'
+      + '<div class="painel"><div class="c6"><section class="card"><h3>Plantões de dúvida</h3><p class="card-p">Nenhum plantão agendado. Na versão oficial, os professores marcam plantões ao vivo aqui e você entra com um clique.</p></section></div>'
+      + '<div class="c6"><section class="card posicao"><h3>Sua posição <small><a href="' + R + 'ranking/">Ranking ↗</a></small></h3><div id="pos"><p class="vazio">Carregando…</p></div><div class="mis-t">Missões de hoje</div><div id="mis"></div></div></section></div></div>'
+      + numeros()
+      + '<section class="bloco"><div class="bloco-cab"><h3>Medalhas</h3><a href="' + R + 'conquistas/">Conquistas →</a></div><div class="embs curta">' + medalhas().map(function (x, i) { return medalha(x, i, true); }).join("") + "</div></section>"
+      + catalogo("Disciplinas");
+    banco().then(function (b) {
+      var u = ultimaFeita(), devidos = cardsDevidos(o, b), L = [], feitoMin = 0, h = dia();
+      for (var k in ST.prog.aulas) if (ST.prog.aulas[k] === h) { var p = k.split("-"); feitoMin += C[p[0]].aulas[p[1] - 1][1]; L.push({ grp: 0, tp: "aula", t: aulaNome(k), s: "Aula concluída · " + C[p[0]].aulas[p[1] - 1][1] + " min", u: aulaUrl(p[0], +p[1]), pr: 1, ok: 1 }); }
+      if (seg) L.push({ grp: 0, tp: "aula", t: seg.a[0], s: C[seg.c].modulos[seg.a[2]].t + " · " + seg.a[1] + " min", u: aulaUrl(seg.c, seg.i), pr: 0 });
+      var qk = u || (seg ? seg.c + "-" + seg.i : null), nq = qk && b[qk] ? b[qk].q.length : 0;
+      if (nq) L.push({ grp: 0, tp: "q", t: "Questões · " + aulaNome(qk), s: nq + " questões · " + nq * 2 + " min", u: R + "questoes/?aula=" + qk, pr: o.dia.q / nq, ok: o.dia.q >= nq });
+      if (devidos.length) L.push({ grp: 0, tp: "cards", t: "Revisão de flashcards", s: devidos.length + " cards · " + Math.max(1, Math.round(devidos.length / 2)) + " min", u: R + "flashcards/", pr: o.dia.cards / devidos.length, ok: o.dia.cards >= devidos.length && devidos.length > 0 });
+      var prox2 = seg && C[seg.c].aulas[seg.i] ? { c: seg.c, i: seg.i + 1, a: C[seg.c].aulas[seg.i] } : null;
+      if (prox2) L.push({ grp: 1, tp: "aula", t: prox2.a[0], s: "Próxima aula · " + prox2.a[1] + " min", u: aulaUrl(prox2.c, prox2.i), pr: 0 });
+      L.push({ grp: 1, tp: "sim", t: "Simulado rápido", s: "10 questões das aulas que você já estudou · 20 min", u: R + "questoes/", pr: 0 });
+      var plan = L.filter(function (x) { return x.grp === 0; }).reduce(function (s, x) { return s + (parseInt(x.s.split("·").pop(), 10) || 0); }, 0);
+      var feito = feitoMin + o.dia.q * 2 + Math.round(o.dia.cards / 2), meta = Math.max(o.meta, plan), pct = Math.min(100, Math.round(100 * feito / meta));
+      document.getElementById("rit-meta").textContent = dur(meta) + " planejados";
+      document.getElementById("rit").innerHTML = '<div class="dia"><div class="dia-t"><b>Progresso do dia</b><b>' + pct + '%</b></div><div class="xp"><i style="width:' + pct + '%"></i></div><div class="dia-t"><small>' + dur(feito) + " completados</small><small>" + dur(Math.max(0, meta - feito)) + " restantes</small></div></div>"
+        + '<div class="grupo">Obrigatório</div>' + L.filter(function (x) { return !x.grp; }).map(linhaPlano).join("")
+        + '<div class="grupo">Extra <small>· se sobrar tempo</small></div>' + L.filter(function (x) { return x.grp; }).map(linhaPlano).join("");
+    }).catch(function (e) { document.getElementById("rit").innerHTML = '<p class="vazio">Não deu para montar o dia: ' + esc(e.message) + "</p>"; });
+    var hn = hojeN(), n = noites(), mis = [["Conclua 1 aula hoje", hn, 1, 40], ["Responda 4 questões", o.dia.q, 4, 20], ["Revise 10 flashcards", o.dia.cards, 10, 10], ["Estude 3 noites seguidas", n, 3, 40]];
+    document.getElementById("mis").innerHTML = mis.map(function (x) { var v = Math.min(x[1], x[2]); return '<div class="mis"><span>' + x[0] + '</span><div class="p"><i style="width:' + Math.round(100 * v / x[2]) + '%"></i></div><em class="' + (v >= x[2] ? "ok" : "") + '">' + (v >= x[2] ? "✓" : "+" + x[3]) + "</em></div>"; }).join("");
+    db.collection("alunos_teste").orderBy("luz", "desc").limit(200).get().then(function (q) {
+      var tot = 0, pos = 0; q.forEach(function (d) { tot++; if (d.id === eu.uid) pos = tot; });
+      document.getElementById("pos").innerHTML = '<div class="pos-n"><b>#' + (pos || "–") + "</b><span>" + (pos ? "Top " + Math.max(1, Math.round(100 * pos / tot)) + "% da turma" : "Conclua uma aula para entrar") + "</span><small>" + fmt(luz()) + " de luz</small></div>";
+    }).catch(function () { document.getElementById("pos").innerHTML = '<p class="vazio">Ranking indisponível.</p>'; });
+  }
+
+  // ---------- Plano de estudos: distribui as aulas que faltam pela sua meta diária
+  function plano() {
+    trilha([["Início", R], ["Plano de estudos"]]);
+    var o = LS(), resto = [];
+    ORD.forEach(function (c) { C[c].aulas.forEach(function (a, i) { if (!feita(c, i + 1)) resto.push({ c: c, i: i + 1, a: a, m: a[1] + 8 }); }); });
+    var dias = [], cur = null, d = 0;
+    resto.forEach(function (x) { if (!cur || cur.min + x.m > o.meta && cur.it.length) { cur = { d: d++, min: 0, it: [] }; dias.push(cur); } cur.it.push(x); cur.min += x.m; });
+    var sem = []; dias.forEach(function (x) { var w = Math.floor(x.d / 5); (sem[w] = sem[w] || []).push(x); });
+    var dataDe = function (n) { var dt = new Date(); var k = 0; while (n > 0 || dt.getDay() === 0 || dt.getDay() === 6) { dt.setDate(dt.getDate() + 1); if (dt.getDay() !== 0 && dt.getDay() !== 6) n--; if (++k > 900) break; } return dt; };
+    var fdt = function (dt) { return dt.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }).replace(".", ""); };
+    main.innerHTML = '<div class="pt-topo"><div><h2>Plano de estudos</h2><p>As ' + resto.length + " aulas que faltam, distribuídas de segunda a sexta pela sua meta diária (aula + questões). No ritmo atual, você termina tudo em <b>" + Math.ceil(dias.length / 5) + " semanas</b>.</p></div>"
+      + '<label class="meta">Meta diária <select id="pt-meta">' + [30, 45, 60, 90, 120].map(function (m) { return '<option value="' + m + '"' + (m === o.meta ? " selected" : "") + ">" + dur(m) + "</option>"; }).join("") + "</select></label></div>"
+      + sem.slice(0, 6).map(function (w, wi) {
+        return '<section class="card semana-p"><h3>Semana ' + (wi + 1) + " <small>" + fdt(dataDe(w[0].d)) + " – " + fdt(dataDe(w[w.length - 1].d)) + "</small></h3>" + w.map(function (x) {
+          return '<div class="pdia"><span class="pdia-d">' + (x.d === 0 ? "Hoje" : fdt(dataDe(x.d))) + "</span><div>" + x.it.map(function (t) { return '<a href="' + aulaUrl(t.c, t.i) + '" class="a-' + t.c + '"><i class="dot"></i>' + esc(t.a[0]) + "<small>" + esc(C[t.c].modulos[t.a[2]].t) + " · " + t.a[1] + " min + questões</small></a>"; }).join("") + "</div><small>" + dur(x.min) + "</small></div>";
+        }).join("") + "</section>";
+      }).join("") + (sem.length > 6 ? '<p class="vazio">E mais ' + (sem.length - 6) + " semanas depois dessas. O plano se refaz sozinho a cada aula concluída.</p>" : "");
+    document.getElementById("pt-meta").onchange = function () { var x = LS(); x.meta = +this.value; salvaLS(x); plano(); };
+  }
+
+  // ---------- Questões (banco, tutorado ou simulado)
+  var EX = null;
+  function questoes() {
+    trilha([["Início", R], ["Estudo"], ["Questões"]]);
+    main.innerHTML = '<p class="vazio">Carregando o banco…</p>';
+    banco().then(function (b) {
+      var ak = QS.get("aula");
+      if (ak && b[ak]) return roda(b[ak].q.map(function (q) { return { k: ak, q: q }; }), "tutorado", "Questões · " + aulaNome(ak));
+      var o = LS(), u = ultimaFeita(), tot = 0; for (var k in b) tot += b[k].q.length;
+      var h = '<div class="pt-topo"><div><h2>Banco de questões</h2><p>' + tot + " questões de múltipla escolha, com comentário. Monte um exame: escolha o modo, as disciplinas e quantas questões.</p></div></div>";
+      if (u && b[u]) h += '<a class="continua" href="?aula=' + u + '"><span class="cont-play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg></span><div><span class="rot">Continue no seu plano de questões</span><b>Questões de ' + esc(aulaNome(u)) + "</b><small>" + b[u].q.length + " questões · " + b[u].q.length * 2 + ' min</small></div><span class="seta">→</span></a>';
+      h += '<div class="exame"><div><h3 class="sub">Configuração do exame</h3><div class="modos"><button class="modo on" data-modo="tutorado"><b>Tutorado</b><small>Você vê a resposta e o comentário logo após cada questão.</small></button><button class="modo" data-modo="simulado"><b>Simulado</b><small>Sem feedback durante o bloco; a correção sai no final, como na prova.</small></button></div>'
+        + '<h3 class="sub">Disciplinas <small><label><input type="checkbox" id="so-estudadas"' + (u ? " checked" : "") + "> só aulas que já estudei</label></small></h3><div class=\"chips\">" + DISC.map(function (d) { return '<button class="chip on a-' + d.c + '" data-disc="' + d.c + ":" + d.mi + '"><i class="dot"></i>' + esc(d.m.t) + "</button>"; }).join("") + "</div></div>"
+        + '<aside class="card seu-ex"><h3>Seu exame</h3><div class="qtd"><button data-qtd="-">−</button><b id="qtd">10</b><button data-qtd="+">+</button></div><small>questões</small><div class="qtd-r">' + [5, 10, 20, 40].map(function (n) { return '<button data-qn="' + n + '"' + (n === 10 ? ' class="on"' : "") + ">" + n + "</button>"; }).join("") + '</div><button class="bt" data-comecar>Começar exame</button></aside></div>';
+      if (o.hist.length) h += '<section class="bloco"><div class="bloco-cab"><h3>Exames anteriores</h3></div>' + o.hist.slice(-6).reverse().map(function (x) { return '<div class="hist"><b>' + esc(x.t) + "</b><span>" + x.ok + "/" + x.n + " · " + Math.round(100 * x.ok / x.n) + "%</span><small>" + esc(x.d) + " · " + x.modo + "</small></div>"; }).join("") + "</section>";
+      main.innerHTML = h;
+    }).catch(erro);
+  }
+  function montaExame() {
+    var b = BANCO, modo = document.querySelector(".modo.on").getAttribute("data-modo"), n = +document.getElementById("qtd").textContent, so = document.getElementById("so-estudadas").checked;
+    var sel = [].slice.call(document.querySelectorAll(".chip.on[data-disc]")).map(function (x) { return x.getAttribute("data-disc"); }), pool = [];
+    sel.forEach(function (s) { var p = s.split(":"), c = p[0], m = C[c].modulos[+p[1]]; for (var i = m.ini; i < m.ini + m.n; i++) { var k = c + "-" + i; if (b[k] && (!so || feita(c, i))) b[k].q.forEach(function (q) { pool.push({ k: k, q: q }); }); } });
+    if (!pool.length) return toast(so ? "Nenhuma aula estudada nessas disciplinas ainda" : "Escolha ao menos uma disciplina");
+    for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+    roda(pool.slice(0, n), modo, (modo === "simulado" ? "Simulado" : "Exame tutorado") + " · " + Math.min(n, pool.length) + " questões");
+  }
+  function roda(lista, modo, titulo) { EX = { L: lista, i: 0, modo: modo, t: titulo, r: [] }; questao(); }
+  function questao() {
+    var x = EX.L[EX.i], q = x.q, n = EX.L.length;
+    main.innerHTML = '<div class="qz-cab"><span class="rot">' + esc(EX.t) + "</span><span>Questão " + (EX.i + 1) + " de " + n + '</span></div><div class="xp"><i style="width:' + Math.round(100 * EX.i / n) + '%"></i></div>'
+      + '<div class="qz-q"><small>' + esc(aulaNome(x.k)) + "</small><p>" + q.q + '</p><div class="alts">' + q.alts.map(function (a, j) { return '<button class="alt" data-alt="' + j + '"><b>' + "ABCDE"[j] + "</b><span>" + a + "</span></button>"; }).join("") + '</div><div id="qz-com"></div></div><div class="pt-acoes"><button class="bt" data-prox hidden>' + (EX.i + 1 < n ? "Próxima →" : "Ver resultado") + '</button><a class="bt lin" href="' + R + 'questoes/">Sair</a></div>';
+  }
+  function responde(j) {
+    var x = EX.L[EX.i], q = x.q; if (EX.r[EX.i] != null) return;
+    EX.r[EX.i] = j;
+    var alts = document.querySelectorAll(".alt");
+    if (EX.modo === "tutorado") {
+      alts.forEach(function (b, k) { b.disabled = true; if (k === q.c) b.classList.add("certa"); else if (k === j) b.classList.add("errada"); });
+      document.getElementById("qz-com").innerHTML = '<div class="com ' + (j === q.c ? "ok" : "no") + '"><b>' + (j === q.c ? "Certa!" : "Não foi dessa vez. A correta é " + "ABCDE"[q.c] + ".") + "</b><p>" + q.com + "</p></div>";
+    } else alts.forEach(function (b, k) { b.classList.toggle("marcada", k === j); });
+    document.querySelector("[data-prox]").hidden = false;
+  }
+  function fimExame() {
+    var ok = 0, o = LS(); EX.L.forEach(function (x, i) { var c = EX.r[i] === x.q.c; if (c) ok++; var r = o.resp[x.k] || [0, 0]; r[0]++; if (c) r[1]++; o.resp[x.k] = r; });
+    o.dia.q += EX.L.length; o.dia.ok += ok; o.hist.push({ t: EX.t, n: EX.L.length, ok: ok, modo: EX.modo, d: new Date().toLocaleDateString("pt-BR") }); o.hist = o.hist.slice(-30); salvaLS(o);
+    var pts = Math.min(LUZ_AULA, ok * 5);
+    main.innerHTML = '<div class="res-ex"><span class="rot">' + esc(EX.t) + "</span><h2>" + ok + " de " + EX.L.length + " <em>(" + Math.round(100 * ok / EX.L.length) + "%)</em></h2><p>" + (pts ? "+" + pts + " de luz pelas questões certas." : "Revise os comentários e tente de novo.") + '</p><div class="pt-acoes"><a class="bt" href="' + R + 'questoes/">Novo exame</a><a class="bt lin" href="' + R + '">Voltar ao resumo</a></div></div>'
+      + EX.L.map(function (x, i) { var c = EX.r[i] === x.q.c; return '<details class="rev ' + (c ? "ok" : "no") + '"><summary><span>' + (c ? "✓" : "✗") + "</span>" + (i + 1) + ". " + x.q.q + "</summary><p><b>Correta: " + "ABCDE"[x.q.c] + ")</b> " + x.q.alts[x.q.c] + "</p><p>" + x.q.com + "</p></details>"; }).join("");
+    ganhaLuz(pts).catch(function () {});
+  }
+
+  // ---------- Flashcards (repetição espaçada simples, por caixas)
+  var FC = null;
+  function flashcards() {
+    trilha([["Início", R], ["Estudo"], ["Flashcards"]]);
+    main.innerHTML = '<p class="vazio">Carregando os cards…</p>';
+    banco().then(function (b) {
+      var o = LS(), dev = cardsDevidos(o, b), tot = 0, vistos = Object.keys(o.cards).length; for (var k in b) tot += b[k].cards.length;
+      main.innerHTML = '<div class="pt-topo"><div><h2>Flashcards</h2><p>Cada aula concluída libera os seus cards. Os que você acerta voltam depois de 1, 3, 7, 15 e 30 dias; os que você erra voltam amanhã.</p></div></div>'
+        + '<div class="nums n3"><div class="num"><span class="rot">Para revisar hoje</span><b>' + dev.length + '</b><small>de aulas que você já estudou</small></div><div class="num"><span class="rot">Já vistos</span><b>' + vistos + '</b><small>cards no seu baralho</small></div><div class="num"><span class="rot">No banco</span><b>' + tot + "</b><small>cards em " + DISC.length + " disciplinas</small></div></div>"
+        + '<div class="pt-acoes fc-ac">' + (dev.length ? '<button class="bt" data-fc="hoje">Começar a revisão (' + dev.length + ")</button>" : '<span class="vazio">Nada para revisar hoje. Conclua uma aula ou estude os cards de uma disciplina.</span>') + "</div>"
+        + '<h3 class="sub">Estudar uma disciplina</h3><div class="chips">' + DISC.map(function (d) { return '<button class="chip a-' + d.c + '" data-fc="' + d.c + ":" + d.mi + '"><i class="dot"></i>' + esc(d.m.t) + "</button>"; }).join("") + "</div>";
+    }).catch(erro);
+  }
+  function comecaFC(sel) {
+    var b = BANCO, o = LS(), L = [];
+    if (sel === "hoje") L = cardsDevidos(o, b);
+    else { var p = sel.split(":"), c = p[0], m = C[c].modulos[+p[1]]; for (var i = m.ini; i < m.ini + m.n; i++) { var k = c + "-" + i; if (b[k]) b[k].cards.forEach(function (cd, j) { L.push({ id: k + "-" + j, k: k, cd: cd }); }); } }
+    FC = { L: L, i: 0, feitos: 0 }; cartao();
+  }
+  function cartao() {
+    if (FC.i >= FC.L.length) {
+      var o = LS(); o.dia.cards += FC.feitos; salvaLS(o);
+      main.innerHTML = '<div class="res-ex"><span class="rot">Revisão concluída</span><h2>' + FC.feitos + " cards</h2><p>+10 de luz pela revisão.</p><div class=\"pt-acoes\"><a class=\"bt\" href=\"" + R + 'flashcards/">Voltar aos flashcards</a><a class="bt lin" href="' + R + '">Resumo</a></div></div>';
+      if (FC.feitos) ganhaLuz(10).catch(function () {}); return;
+    }
+    var x = FC.L[FC.i];
+    main.innerHTML = '<div class="qz-cab"><span class="rot">' + esc(aulaNome(x.k)) + "</span><span>" + (FC.i + 1) + " de " + FC.L.length + '</span></div><div class="xp"><i style="width:' + Math.round(100 * FC.i / FC.L.length) + '%"></i></div>'
+      + '<button class="fc" data-virar><span class="fc-f">' + x.cd.f + '</span><span class="fc-v">' + x.cd.v + '</span><small>toque para virar</small></button><div class="fc-bt" hidden><button class="bt lin" data-nota="0">Errei</button><button class="bt lin" data-nota="1">Difícil</button><button class="bt" data-nota="2">Fácil</button></div>';
+  }
+  function nota(n) {
+    var x = FC.L[FC.i], o = LS(), s = o.cards[x.id] || { b: 0 };
+    s.b = n === 0 ? 0 : n === 1 ? Math.max(1, s.b) : Math.min(5, s.b + 1); s.p = addDias(n === 0 ? 1 : INTERV[s.b] || 1);
+    o.cards[x.id] = s; salvaLS(o); FC.feitos++; FC.i++; cartao();
+  }
+
+  // ---------- Ranking
+  function rankingPg() {
+    trilha([["Início", R], ["Ranking"]]);
+    main.innerHTML = '<div class="pt-topo"><div><h2>Ranking</h2><p>A turma de teste, pela luz acumulada: aulas concluídas (+' + LUZ_AULA + "), questões certas (+5) e revisões de flashcards (+10).</p></div></div><div id=\"rk\"><p class=\"vazio\">Carregando…</p></div>";
+    db.collection("alunos_teste").orderBy("luz", "desc").limit(100).get().then(function (q) {
+      var L = []; q.forEach(function (d) { var x = d.data(); L.push({ id: d.id, nome: x.nome, foto: x.foto, luz: x.luz || 0 }); });
+      var pos = 0; L.forEach(function (x, i) { if (x.id === eu.uid) pos = i + 1; });
+      var pod = L.slice(0, 3).map(function (x, i) { return '<div class="pod p' + (i + 1) + '"><span class="pt-av">' + avatar(x.foto, x.nome) + "</span><b>" + (x.id === eu.uid ? "Você" : esc(x.nome)) + "</b><small>" + fmt(x.luz) + " de luz</small><span class=\"pod-n\">" + (i + 1) + "º</span></div>"; }).join("");
+      document.getElementById("rk").innerHTML = '<div class="painel"><div class="c4"><section class="card posicao"><h3>Sua posição</h3><div class="pos-n"><b>#' + (pos || "–") + "</b><span>" + (pos ? "Top " + Math.max(1, Math.round(100 * pos / L.length)) + "% da turma" : "") + "</span><small>" + fmt(luz()) + ' de luz</small></div></section></div><div class="c8"><section class="card"><div class="podio">' + pod + "</div></section></div></div>"
+        + '<section class="card"><ul class="rank">' + L.map(function (x, i) { return '<li class="' + (x.id === eu.uid ? "eu" : "") + '"><span class="pos">' + (i + 1) + '</span><span class="a">' + avatar(x.foto, x.nome) + "</span><span>" + (x.id === eu.uid ? "Você" : esc(x.nome)) + '</span><span class="pts">' + fmt(x.luz) + "</span></li>"; }).join("") + "</ul></section>";
+    }).catch(function (e) { document.getElementById("rk").innerHTML = '<p class="vazio">Ranking indisponível: ' + esc(e.message) + "</p>"; });
+  }
+
+  // ---------- teste rápido e flashcards dentro da aula
+  function extrasAula() {
+    var dd = document.getElementById("pt-dados"); if (!dd) return;
+    var D = JSON.parse(dd.textContent), qz = document.getElementById("pt-quiz"), cd = document.getElementById("pt-cards");
+    if (qz && D.q.length) qz.innerHTML = '<div class="box qz"><span class="rot">Teste rápido · ' + D.q.length + " questões</span>" + D.q.map(function (q, i) {
+      return '<div class="qz-i" data-qi="' + i + '"><p><b>' + (i + 1) + ".</b> " + q.q + '</p><div class="alts">' + q.alts.map(function (a, j) { return '<button class="alt" data-qa="' + j + '"><b>' + "ABCDE"[j] + "</b><span>" + a + "</span></button>"; }).join("") + '</div><div class="qz-com"></div></div>';
+    }).join("") + "</div>";
+    if (cd && D.cards.length) cd.innerHTML = '<div class="box cds"><span class="rot">Flashcards da aula · toque para virar</span><div class="cds-l">' + D.cards.map(function (c) { return '<button class="cd"><b>' + c.f + "</b><span>" + c.v + "</span></button>"; }).join("") + "</div></div>";
+    window.PT_D = D;
+  }
+
+  // ---------- busca global (topo)
+  function buscaG(v) {
+    var r = document.getElementById("pt-busca-r"), q = norm(v.trim()); if (!q) { r.hidden = true; return; }
+    var L = [];
+    DISC.forEach(function (d) { if (norm(d.m.t).indexOf(q) >= 0) L.push('<a href="' + discUrl(d.c, d.mi) + '"><span class="tp tp-d">Disciplina</span>' + esc(d.m.t) + "</a>"); });
+    ORD.forEach(function (c) { C[c].aulas.forEach(function (a, i) { if (norm(a[0]).indexOf(q) >= 0) L.push('<a href="' + aulaUrl(c, i + 1) + '"><span class="tp tp-aula">Aula</span>' + esc(a[0]) + "<small>" + esc(C[c].modulos[a[2]].t) + "</small></a>"); }); });
+    r.innerHTML = L.slice(0, 9).join("") || '<p class="vazio">Nada encontrado.</p>'; r.hidden = false;
+  }
+
   function disciplinas() {
     trilha([["Início", R], ["Disciplinas"]]);
     main.innerHTML = catalogo("Disciplinas");
@@ -366,13 +555,14 @@
       : '<div class="video vazio-v"><div><span class="rot">Vídeo da aula · a gravar</span><b>Gravação com o professor</b><code>[VÍDEO ' + esc(marca) + ']</code><small>Quando o vídeo estiver pronto, ele entra aqui. Por enquanto, a aula está no texto abaixo.</small></div></div>';
     main.innerHTML = h;
     var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
+    extrasAula();
     main.insertAdjacentHTML("beforeend", '<div class="pt-acoes aula-acoes">' + (ok ? '<span class="bt feito">✓ Aula concluída · +' + LUZ_AULA + " de luz</span>" : '<button class="bt" data-concluir>Marcar como concluída · +' + LUZ_AULA + " de luz</button>")
       + (AI > 1 ? '<a class="bt lin" href="' + aulaUrl(AC, AI - 1) + '">← Anterior</a>' : "") + (AI < x.aulas.length ? '<a class="bt lin" href="' + aulaUrl(AC, AI + 1) + '">Próxima →</a>' : "") + "</div>");
     var lista = "";
     for (var j = m.ini; j < m.ini + m.n; j++) lista += '<a class="' + (j === AI ? "on " : "") + (feita(AC, j) ? "feita" : "") + '" href="' + aulaUrl(AC, j) + '"><span class="ok"></span><span>' + esc(x.aulas[j - 1][0]) + "</span></a>";
     lado.innerHTML = '<span class="rot">Disciplina</span><h4><a href="' + discUrl(AC, a[2]) + '">' + esc(m.t) + "</a></h4><small class=\"lado-p\">" + discFeitas(AC, a[2]) + " de " + m.n + ' aulas feitas</small><nav class="mods">' + lista + "</nav>"
       + '<div class="lado-links"><a href="' + R + 'disciplinas/">Todas as disciplinas <span>→</span></a><a href="' + discUrl(AC, a[2]) + '#livros">Livros desta área <span>→</span></a><a href="' + R + 'bibliografia/">Bibliografia completa <span>→</span></a></div>'
-      + '<div class="ia"><span class="rot">Monitor · em breve</span><b>Pergunte ao <span>Órion</span></b><p>Na versão oficial, o monitor explica o passo do exercício e passa a dúvida para o professor.</p></div>';
+      ;
   }
   function cursos() {
     trilha([["Início", R], ["Cursos"]]);
@@ -422,10 +612,28 @@
     var grid = document.querySelector(".pt-grid");
     if (!eu) { lado.innerHTML = ""; grid.classList.add("so"); trilha([["Entrar"]]); return gate(); }
     if (PG === "aula") grid.classList.remove("so");
-    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, bibliografia: bibliografia, conquistas: conquistas }[PG] || inicio)();
+    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, questoes: questoes, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, conquistas: conquistas }[PG] || inicio)();
   }
 
   document.addEventListener("click", function (ev) {
+    var z;
+    if ((z = ev.target.closest(".modo"))) { document.querySelectorAll(".modo").forEach(function (b) { b.classList.toggle("on", b === z); }); return; }
+    if ((z = ev.target.closest(".chip[data-disc]"))) { z.classList.toggle("on"); return; }
+    if ((z = ev.target.closest("[data-qn]"))) { document.getElementById("qtd").textContent = z.getAttribute("data-qn"); document.querySelectorAll("[data-qn]").forEach(function (b) { b.classList.toggle("on", b === z); }); return; }
+    if ((z = ev.target.closest("[data-qtd]"))) { var el = document.getElementById("qtd"), v = +el.textContent + (z.getAttribute("data-qtd") === "+" ? 5 : -5); el.textContent = Math.max(5, Math.min(60, v)); return; }
+    if (ev.target.closest("[data-comecar]")) return montaExame();
+    if ((z = ev.target.closest(".alt[data-alt]"))) return responde(+z.getAttribute("data-alt"));
+    if (ev.target.closest("[data-prox]")) { EX.i++; return EX.i < EX.L.length ? questao() : fimExame(); }
+    if ((z = ev.target.closest("[data-fc]"))) return comecaFC(z.getAttribute("data-fc"));
+    if (ev.target.closest("[data-virar]")) { document.querySelector(".fc").classList.add("v"); document.querySelector(".fc-bt").hidden = false; return; }
+    if ((z = ev.target.closest("[data-nota]"))) return nota(+z.getAttribute("data-nota"));
+    if ((z = ev.target.closest(".cd"))) { z.classList.toggle("v"); return; }
+    if ((z = ev.target.closest(".alt[data-qa]"))) {
+      var bl = z.closest(".qz-i"), qi = +bl.getAttribute("data-qi"), q = window.PT_D.q[qi], j = +z.getAttribute("data-qa"); if (bl.classList.contains("r")) return;
+      bl.classList.add("r"); bl.querySelectorAll(".alt").forEach(function (b, k) { b.disabled = true; if (k === q.c) b.classList.add("certa"); else if (k === j) b.classList.add("errada"); });
+      bl.querySelector(".qz-com").innerHTML = '<div class="com ' + (j === q.c ? "ok" : "no") + '"><b>' + (j === q.c ? "Certa!" : "A correta é " + "ABCDE"[q.c] + ".") + "</b><p>" + q.com + "</p></div>";
+      var o = LS(); o.dia.q++; if (j === q.c) o.dia.ok++; var r = o.resp[AC + "-" + AI] || [0, 0]; r[0]++; if (j === q.c) r[1]++; o.resp[AC + "-" + AI] = r; salvaLS(o); return;
+    }
     var fb = ev.target.closest("[data-filtro]");
     if (fb) { document.querySelectorAll(".filtros [data-filtro]").forEach(function (b) { b.classList.toggle("on", b === fb); }); return filtra(); }
     var t = ev.target.closest("[data-entrar],[data-comprar],[data-concluir],[data-apagar],[data-sair]"); if (!t) return;
@@ -435,5 +643,6 @@
     else if (t.hasAttribute("data-apagar")) apagar();
     else if (t.hasAttribute("data-sair")) auth.signOut();
   });
-  document.addEventListener("input", function (ev) { if (ev.target.id === "pt-busca") filtra(); });
+  document.addEventListener("input", function (ev) { if (ev.target.id === "pt-busca") filtra(); if (ev.target.id === "pt-busca-g") buscaG(ev.target.value); });
+  document.addEventListener("focusout", function (ev) { if (ev.target.id === "pt-busca-g") setTimeout(function () { document.getElementById("pt-busca-r").hidden = true; }, 200); });
 })();

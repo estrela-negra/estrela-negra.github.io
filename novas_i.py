@@ -8,6 +8,16 @@
 import hashlib, math, random
 PT_DIR = OUT + "plataforma-teste/"
 _ns = {}; exec(open(AQUI + "/plataforma_teste/cursos.py", encoding="utf-8").read(), _ns); PT_PLANO = _ns["CURSOS"]
+# 04/12 (noite): "melhore muito o conteúdo" — cada disciplina ganhou arquivo próprio em plataforma_teste/conteudo/<slug>.json
+# (5 aulas com seções, fórmulas, exemplos, erros comuns, exercícios, questões e flashcards; formato em conteudo/ESPEC.md).
+import glob
+_PT_CONT = {}
+for _f in sorted(glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")):
+    _d = json.load(open(_f, encoding="utf-8")); _PT_CONT[_d["slug"]] = _d
+for _x in PT_PLANO.values():
+    for _m in _x["modulos"]:
+        _d = _PT_CONT.get(slug(_m["t"]))
+        if _d: _m["aulas"] = _d["aulas"]; _m["resumo"] = _d.get("resumo", "")
 
 def _pt_pontos(chave, n):
     """Uma estrela por aula, num traçado ondulado pelo céu do cartão (200 × 92), sempre igual para o mesmo curso."""
@@ -19,7 +29,7 @@ for _c, _x in PT_PLANO.items():
     _aulas, _mods, _ini = [], [], 1
     for mi, m in enumerate(_x["modulos"]):
         for a in m["aulas"]: _aulas.append([a["t"], a["min"], mi, a.get("video", "")])
-        _mods.append({"t": m["t"], "nivel": m["nivel"], "n": len(m["aulas"]), "ini": _ini, "slug": slug(m["t"])})
+        _mods.append({"t": m["t"], "nivel": m["nivel"], "n": len(m["aulas"]), "ini": _ini, "slug": slug(m["t"]), "resumo": m.get("resumo", "")})
         _ini += len(m["aulas"])
     PT_CURSOS[_c] = {"nome": _x["nome"], "area": _x["area"], "prof": _x["prof"], "desc": _x["desc"], "sigla": _x["sigla"],
                      "modulos": _mods, "aulas": _aulas, "pontos": _pt_pontos(_c, len(_aulas)), "livros": _x["livros"]}
@@ -31,7 +41,15 @@ def _pt_marca(c, n):
     return "%s-M%d-A%02d" % (PT_CURSOS[c]["sigla"], PT_CURSOS[c]["aulas"][n - 1][2] + 1, n)
 
 _PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ("pt.css", "pt.js", "cursos.py"))).hexdigest()[:8]  # quebra o cache a cada mudança
-_PT_ABAS = (("inicio", "", "Início"), ("disciplinas", "disciplinas/", "Disciplinas"), ("cursos", "cursos/", "Cursos"), ("bibliografia", "bibliografia/", "Bibliografia"), ("conquistas", "conquistas/", "Conquistas"))
+_PT_ICO = {  # ícones de traço (24 × 24)
+    "inicio": "M4 11l8-7 8 7v9h-5v-6H9v6H4z", "ranking": "M8 21h8M12 17v4M6 4h12v4a6 6 0 0 1-12 0zM6 6H3a3 3 0 0 0 3 4M18 6h3a3 3 0 0 1-3 4",
+    "conquistas": "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z", "plano": "M4 5h16v15H4zM4 9h16M9 3v4M15 3v4",
+    "disciplinas": "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4", "questoes": "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z",
+    "flashcards": "M3 7h13v13H3zM8 4h13v13", "bibliografia": "M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.8-1 3.2 15.4-3.8.9z", "cursos": "M3 7h18l-2 13H5zM8 7a4 4 0 0 1 8 0"}
+_PT_NAV = (("Início", (("inicio", "", "Resumo"), ("ranking", "ranking/", "Ranking"), ("conquistas", "conquistas/", "Conquistas"))),
+           ("Estudo", (("plano", "plano/", "Plano de estudos"), ("disciplinas", "disciplinas/", "Disciplinas"), ("questoes", "questoes/", "Questões"),
+                       ("flashcards", "flashcards/", "Flashcards"), ("bibliografia", "bibliografia/", "Bibliografia"))),
+           ("Loja", (("cursos", "cursos/", "Cursos"),)))
 
 def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     """Casca comum: menu do site (cabeca) + barra da plataforma no topo escuro (marca, abas, luz e avatar) + área branca + rodapé do site.
@@ -44,12 +62,13 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
                   '<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" rel="stylesheet">'
                   '<link rel="stylesheet" href="%spt.css?v=%s"></head>' % (raiz, _PT_V), 1)
     h = re.sub(r"(<body[^>]*>)", r'\1<div class="pt-faixa">Versão de teste · gratuita · entre com o Google</div>', h, count=1)
-    abas = "".join('<a class="%s" href="%s%s">%s</a>' % ("on" if k == aba else "", raiz, u, n) for k, u, n in _PT_ABAS)
+    nav = "".join('<span class="pt-nav-g">%s</span>' % g + "".join('<a class="%s" href="%s%s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>%s</a>' % ("on" if k == aba else "", raiz, u, _PT_ICO[k], n) for k, u, n in itens) for g, itens in _PT_NAV)
+    nav += '<div class="pt-orion"><span class="rot">Monitor · em breve</span><b>Pergunte ao <span>Órion</span></b><p>Dúvida no exercício? O monitor explica o passo e encaminha ao professor.</p></div>'
     return "\n".join([h,
         '<div class="w"><div class="pt-app"><a class="pt-marca" href="%s"><span>Estrela Negra</span><b>Monitoria <em>Exatas</em></b></a>'
-        '<nav class="pt-abas" aria-label="Plataforma">%s</nav><div id="pt-barra"></div></div></div></div>' % (raiz, abas),
-        '<div class="w pt"><nav class="pt-trilha" id="pt-trilha" aria-label="Você está em"></nav><div class="pt-grid%s"><div id="pt"><p class="vazio">Carregando…</p></div><aside class="pt-lado" id="pt-lado"></aside></div>%s'
-        '<p class="pt-nota">Versão de teste da monitoria do Estrela Negra. Acesso gratuito com a conta Google; os vídeos das aulas ainda serão gravados com os professores.</p></div>'
+        '<div id="pt-barra"></div></div></div></div>' % raiz,
+        '<div class="w pt"><div class="pt-app2"><nav class="pt-nav" aria-label="Plataforma">' + nav + '</nav><div class="pt-main"><div class="pt-topbar"><label class="busca-g"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca-g" placeholder="Buscar disciplinas e aulas…" autocomplete="off"><div class="busca-r" id="pt-busca-r" hidden></div></label></div><nav class="pt-trilha" id="pt-trilha" aria-label="Você está em"></nav><div class="pt-grid%s"><div id="pt"><p class="vazio">Carregando…</p></div><aside class="pt-lado" id="pt-lado"></aside></div>%s'
+        '<p class="pt-nota">Versão de teste da monitoria do Estrela Negra. Acesso gratuito com a conta Google; os vídeos das aulas ainda serão gravados com os professores.</p></div></div></div>'
         % ("" if lado else " so", extra),
         '<script>window.PT_CURSOS=%s;</script><script src="%sassets/firebase-config.js"></script><script src="%spt.js?v=%s" defer></script>'
         % (json.dumps(PT_CURSOS, ensure_ascii=False), site, raiz, _PT_V),
@@ -60,12 +79,27 @@ def _pt_redir(para):
 
 def _pt_materia(a):
     """Texto da aula como matéria. Fica num <template>; o JS só mostra para quem entrou com o Google."""
-    ex_q, ex_r = a["exr"]
-    return ('<template id="pt-materia"><article class="materia">%s'
-            '<div class="box ex"><span class="rot">Exemplo resolvido</span><p>%s</p></div>'
-            '<div class="box exr"><span class="rot">Exercício</span><p>%s</p><details><summary>Ver resposta</summary><p>%s</p></details></div>'
-            '<div class="box le"><span class="rot">Para ler</span><p>%s</p></div></article></template>'
-            % ("".join("<p>%s</p>" % x for x in a["p"]), a["ex"], ex_q, ex_r, e(a["le"])))
+    if "secoes" not in a:  # formato antigo (cursos.py)
+        ex_q, ex_r = a["exr"]
+        return ('<template id="pt-materia"><article class="materia">%s<div class="box ex"><span class="rot">Exemplo resolvido</span><p>%s</p></div>'
+                '<div class="box exr"><span class="rot">Exercício</span><p>%s</p><details><summary>Ver resposta</summary><p>%s</p></details></div>'
+                '<div class="box le"><span class="rot">Para ler</span><p>%s</p></div></article></template>' % ("".join("<p>%s</p>" % x for x in a["p"]), a["ex"], ex_q, ex_r, e(a["le"])))
+    h = ['<template id="pt-materia"><article class="materia">']
+    if a.get("intro"): h.append('<p class="intro">%s</p>' % a["intro"])
+    for sec in a["secoes"]:
+        h.append("<h2>%s</h2>" % sec["h"]); h += ["<p>%s</p>" % p for p in sec["p"]]
+    if a.get("formulas"):
+        h.append('<div class="box fx"><span class="rot">Fórmulas-chave</span><ul>%s</ul></div>' % "".join('<li><span class="f">%s</span><small>%s</small></li>' % (f["f"], f.get("d", "")) for f in a["formulas"]))
+    for k, x in enumerate(a.get("exemplos", [])):
+        h.append('<div class="box ex"><span class="rot">Exemplo resolvido %d</span><p>%s</p><details><summary>Ver a resolução</summary><p>%s</p></details></div>' % (k + 1, x["q"], x["r"]))
+    if a.get("erros"):
+        h.append('<div class="box er"><span class="rot">Erros comuns</span><ul>%s</ul></div>' % "".join("<li>%s</li>" % x for x in a["erros"]))
+    if a.get("exercicios"):
+        h.append('<div class="box exr"><span class="rot">Exercícios</span>%s</div>' % "".join('<div class="exq"><span class="nv">%s</span><p>%s</p><details><summary>Ver resposta</summary><p>%s</p></details></div>' % (e(x.get("nivel", "")), x["q"], x["r"]) for x in a["exercicios"]))
+    h.append('<div id="pt-quiz"></div><div id="pt-cards"></div>')
+    h.append('<div class="box le"><span class="rot">Para ler</span><p>%s</p></div></article></template>' % e(a.get("le", "")))
+    h.append('<script type="application/json" id="pt-dados">%s</script>' % json.dumps({"q": a.get("questoes", []), "cards": a.get("cards", [])}, ensure_ascii=False).replace("</", "<\\/"))
+    return "".join(h)
 
 def _pt_plano_md():
     L = ["# Plano de aulas · Monitoria Exatas do Estrela Negra (versão de teste)", "",
@@ -92,6 +126,18 @@ def plataforma_teste():
     grava("", _pt_pagina("inicio", "", "../", "Início", "inicio"))
     grava("disciplinas/", _pt_pagina("disciplinas", "../", "../../", "Disciplinas", "disciplinas"))
     grava("cursos/", _pt_pagina("cursos", "../", "../../", "Cursos", "cursos"))
+    grava("plano/", _pt_pagina("plano", "../", "../../", "Plano de estudos", "plano"))
+    grava("questoes/", _pt_pagina("questoes", "../", "../../", "Questões", "questoes"))
+    grava("flashcards/", _pt_pagina("flashcards", "../", "../../", "Flashcards", "flashcards"))
+    grava("ranking/", _pt_pagina("ranking", "../", "../../", "Ranking", "ranking"))
+    banco = {}
+    for c, x in PT_PLANO.items():
+        n = 0
+        for mi, m in enumerate(x["modulos"]):
+            for a in m["aulas"]:
+                n += 1
+                if a.get("questoes") or a.get("cards"): banco["%s-%d" % (c, n)] = {"q": a.get("questoes", []), "cards": a.get("cards", [])}
+    json.dump(banco, open(PT_DIR + "banco.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     grava("bibliografia/", _pt_pagina("bibliografia", "../", "../../", "Bibliografia", "bibliografia"))
     grava("conquistas/", _pt_pagina("conquistas", "../", "../../", "Conquistas", "conquistas"))
     n_disc = n_aula = 0
@@ -105,7 +151,7 @@ def plataforma_teste():
                 grava("aula/%s/%d/" % (c, n), _pt_pagina("aula", "../../../", "../../../../", a["t"], "disciplinas", extra=_pt_materia(a), lado=True,
                                                          attrs=' data-curso="%s" data-aula="%d" data-marca="%s"' % (c, n, _pt_marca(c, n))))
     # endereços antigos continuam valendo
-    grava("aluno/", _pt_redir("../")); grava("plano/", _pt_redir("../disciplinas/"))
+    grava("aluno/", _pt_redir("../"))
     grava("aula/", _pt_pagina("aula", "../", "../../", "Aula", "disciplinas"))  # ?c=&a= → o JS manda para a página da aula
     open(AQUI + "/plataforma_teste/PLANO_DE_AULAS.md", "w", encoding="utf-8").write(_pt_plano_md())
     print("plataforma-teste: %d disciplinas, %d aulas + início, bibliografia e conquistas (login Google; noindex, fora do menu, do sitemap e da busca)" % (n_disc, n_aula))

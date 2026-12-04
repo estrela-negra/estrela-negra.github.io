@@ -1,0 +1,841 @@
+{
+ "slug": "oscilacoes-ondas-e-calor-fisica-ii",
+ "resumo": "Disciplina de Física II que cobre oscilações (MHS, amortecidas e forçadas), ondas mecânicas e som, fluidos, temperatura e primeira lei, segunda lei e entropia, para o 1º e 2º ano de Exatas e Engenharia.",
+ "aulas": [
+  {
+   "t": "Oscilações: MHS, amortecimento e ressonância",
+   "min": 26,
+   "intro": "Quase tudo que é estável vibra quando levemente perturbado: moléculas, pontes, relógios, circuitos. O MHS é o modelo que descreve todos eles, e o amortecimento e a ressonância dizem o que acontece no mundo real.",
+   "secoes": [
+    {
+     "h": "Por que tudo oscila",
+     "p": [
+      "Um sistema oscila quando existe uma posição de equilíbrio estável e uma força restauradora que empurra de volta. Para pequenos deslocamentos, quase toda força restauradora é proporcional ao deslocamento: <span class='f'>F = −kx</span>. Isso não é coincidência. Perto de um mínimo de qualquer energia potencial U(x), a expansão em série dá <span class='f'>U ≈ U₀ + ½U″(x₀)(x − x₀)²</span>, uma parábola. Átomos numa rede cristalina, pêndulos, pontes e circuitos LC caem todos nesse mesmo molde.",
+      "Com a segunda lei de Newton, <span class='f'>m x″ = −kx</span>, ou seja, <span class='f'>x″ = −ω²x</span> com <span class='f'>ω = √(k/m)</span>. A solução geral é <span class='f'>x(t) = A cos(ωt + φ)</span>. A amplitude A e a fase φ vêm das condições iniciais; a frequência angular ω não depende delas. Esse é o isocronismo: no movimento harmônico simples (MHS), o período <span class='f'>T = 2π/ω</span> não depende da amplitude.",
+      "Vale um exemplo de ordem de grandeza. Um átomo de carbono em um cristal vibra em torno do seu sítio com frequências da ordem de 10¹³ Hz, o que corresponde a um período de 10⁻¹³ s: a mesma matemática da massa na mola, com k efetivo dado pela ligação química. Já o pêndulo de um relógio de parede, com T de 2 s, usa a mesma equação com escalas totalmente diferentes. Reconhecer a equação x″ = −ω²x em um problema é meio caminho andado."
+     ]
+    },
+    {
+     "h": "Cinemática e energia do MHS",
+     "p": [
+      "Derivando x(t), a velocidade é <span class='f'>v = −ωA sen(ωt + φ)</span> e a aceleração é <span class='f'>a = −ω²x</span>. A velocidade é máxima, <span class='f'>ωA</span>, no ponto de equilíbrio; a aceleração é máxima, <span class='f'>ω²A</span>, nas extremidades, onde a velocidade se anula. Posição e velocidade estão defasadas de 90°.",
+      "A energia cinética <span class='f'>K = ½mv²</span> e a potencial <span class='f'>U = ½kx²</span> trocam de lugar o tempo todo, mas a soma é constante: <span class='f'>E = ½kA²</span>. Em x = ±A toda a energia é potencial; em x = 0, toda cinética. Da conservação sai um atalho valioso: <span class='f'>v = ±ω√(A² − x²)</span>, que dispensa derivar qualquer coisa quando você quer a velocidade numa posição dada.",
+      "No pêndulo simples, o torque restaurador é −mgL sen θ. Para θ pequeno, sen θ ≈ θ e <span class='f'>ω = √(g/L)</span>, sem depender da massa. A aproximação vale até uns 15°; com amplitude de 60° o período real já é cerca de 7% maior. No pêndulo físico (corpo rígido em torno de um eixo), <span class='f'>ω = √(m g d / I)</span>, com d a distância do eixo ao centro de massa."
+     ]
+    },
+    {
+     "h": "Amortecimento",
+     "p": [
+      "Num meio viscoso aparece uma força <span class='f'>−bv</span> e a equação vira <span class='f'>m x″ + b x′ + k x = 0</span>. Se b &lt; 2√(km) (subamortecido), a solução é <span class='f'>x = A e^(−bt/2m) cos(ω′t + φ)</span>, com <span class='f'>ω′ = √(ω₀² − (b/2m)²)</span> e ω₀ = √(k/m). A oscilação continua, um pouco mais lenta, dentro de uma envoltória exponencial que decai. A energia cai com <span class='f'>e^(−bt/m)</span>, então o tempo característico dela é m/b.",
+      "Em <span class='f'>b = 2√(km)</span> temos amortecimento crítico: o sistema volta ao equilíbrio no menor tempo possível sem cruzá-lo. É o alvo de projeto de amortecedores de carro, de portas com mola hidráulica e de ponteiros de instrumentos. Com b maior, o superamortecimento volta ao equilíbrio sem oscilar, porém mais devagar. O fator de qualidade <span class='f'>Q = ω₀m/b</span> mede quantos radianos o sistema avança, aproximadamente, enquanto a energia cai por um fator e: Q alto significa oscilador pouco amortecido.",
+      "Para calcular quanto tempo leva até a amplitude cair a uma fração dada, use a envoltória: A(t) = A₀e^(−bt/2m). Isso é bem mais simples que acompanhar a oscilação inteira, e é o que se usa, por exemplo, para dimensionar quanto tempo um sismógrafo ou um diapasão leva para parar de oscilar de forma perceptível."
+     ]
+    },
+    {
+     "h": "Oscilador forçado e ressonância",
+     "p": [
+      "Aplique agora uma força externa <span class='f'>F₀ cos ωt</span>. Passado o transiente, o sistema oscila na frequência da força, com amplitude <span class='f'>A(ω) = F₀ / √( m²(ω₀² − ω²)² + b²ω² )</span>. O pico fica perto de ω = ω₀, onde <span class='f'>A = F₀/(bω₀)</span>. Quanto menor o amortecimento, mais alto e mais estreito é o pico. Sem amortecimento, a amplitude cresceria sem limite.",
+      "A ressonância é útil e perigosa. Sintonizar um rádio é ajustar a frequência natural de um circuito RLC à da estação. A ressonância magnética nuclear usa a frequência de precessão dos prótons em um campo. Por outro lado, estruturas precisam ter frequências naturais longe das excitações previstas, como vento, passos ou motores. Na astronomia, ressonâncias orbitais com Júpiter esvaziaram as lacunas de Kirkwood no cinturão de asteroides, e ressonâncias entre luas explicam o aquecimento de Io.",
+      "Na prática, a curva de ressonância é caracterizada pela largura do pico: a largura à meia altura é Δω ≈ b/m, o que dá Q ≈ ω₀/Δω. Um diapasão com Q de milhares tem pico finíssimo e soa por muito tempo; um amortecedor de suspensão, com Q em torno de 1, quase não tem pico. O projetista escolhe o amortecimento conforme queira seletividade (rádio) ou segurança (suspensão)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "x(t) = A cos(ωt + φ)",
+     "d": "posição no MHS; A é a amplitude e φ a fase inicial"
+    },
+    {
+     "f": "ω = √(k/m) ; T = 2π/ω = 1/f",
+     "d": "frequência angular e período do sistema massa-mola"
+    },
+    {
+     "f": "E = ½kA² = ½mv² + ½kx²",
+     "d": "energia mecânica total, constante no MHS"
+    },
+    {
+     "f": "ω = √(g/L)",
+     "d": "pêndulo simples para pequenos ângulos, independente da massa"
+    },
+    {
+     "f": "ω′ = √(ω₀² − (b/2m)²)",
+     "d": "frequência do oscilador subamortecido; a amplitude decai com e<sup>−bt/2m</sup>"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um bloco de 0,2 kg preso a uma mola de 80 N/m oscila com amplitude de 5 cm. Calcule ω, o período, a velocidade máxima, a aceleração máxima e a energia total.",
+     "r": "ω = √(k/m) = √(80/0,2) = √400 = 20 rad/s. Período T = 2π/ω = 2π/20 ≈ 0,314 s. Velocidade máxima: v = ωA = 20 × 0,05 = 1,0 m/s. Aceleração máxima: a = ω²A = 400 × 0,05 = 20 m/s². Energia: E = ½kA² = ½ × 80 × (0,05)² = 0,10 J. Conferência: ½mv² = ½ × 0,2 × 1² = 0,10 J, igual, como deve ser."
+    },
+    {
+     "q": "Um oscilador tem m = 0,5 kg, k = 200 N/m e b = 2 kg/s. Calcule ω₀, ω′, o fator Q e o tempo para a amplitude cair à metade.",
+     "r": "ω₀ = √(200/0,5) = 20 rad/s. A taxa de decaimento é b/2m = 2/(2 × 0,5) = 2 s⁻¹. Então ω′ = √(400 − 4) = √396 ≈ 19,9 rad/s, quase igual a ω₀ porque o amortecimento é fraco. Q = ω₀m/b = 20 × 0,5 / 2 = 5. Amplitude pela metade: e^(−2t) = 1/2, logo t = ln 2 / 2 ≈ 0,35 s."
+    }
+   ],
+   "erros": [
+    "Calcular cos(ωt + φ) com a calculadora em graus quando ωt está em radianos. No MHS, ω e a fase são sempre em rad/s e rad.",
+    "Confundir frequência f (Hz) com frequência angular ω = 2πf (rad/s). Se a conta dá um período 6 vezes maior ou menor que o esperado, procure o 2π esquecido.",
+    "Achar que o período do MHS depende da amplitude, ou que o do pêndulo depende da massa. No oscilador ideal, T depende só de k e m (mola) ou de g e L (pêndulo, ângulos pequenos)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um pêndulo simples de 1,0 m de comprimento oscila com pequena amplitude onde g = 9,8 m/s². Qual é o período?",
+     "r": "T = 2π√(L/g) = 2π√(1,0/9,8) = 2π × 0,319 ≈ 2,0 s."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um bloco em uma mola oscila com amplitude A. Qual fração da energia total é cinética quando x = A/2?",
+     "r": "A energia potencial em x = A/2 é ½k(A/2)² = ¼ (½kA²) = E/4. Logo a cinética é E − E/4 = 3E/4: 75% da energia total."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um oscilador de m = 1 kg e k = 100 N/m, com b = 0,5 kg/s, é forçado por F = 2 cos(ωt) N. Qual é a amplitude exatamente na ressonância (ω = ω₀)?",
+     "r": "ω₀ = √(100/1) = 10 rad/s. Em ω = ω₀ o termo m(ω₀² − ω²) se anula e A = F₀/(bω₀) = 2/(0,5 × 10) = 0,40 m. Sem o amortecimento, a amplitude não teria limite."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A massa presa a uma mola é multiplicada por 4, mantendo-se a mesma mola. O período de oscilação:",
+     "alts": [
+      "dobra",
+      "permanece o mesmo",
+      "quadruplica",
+      "cai pela metade",
+      "cai a um quarto"
+     ],
+     "c": 0,
+     "com": "T = 2π√(m/k) é proporcional a √m. Quadruplicar m multiplica T por √4 = 2. A pegadinha é responder 4 achando que T é proporcional a m."
+    },
+    {
+     "q": "No MHS, a amplitude é dobrada e a mola é a mesma. A energia mecânica total fica:",
+     "alts": [
+      "igual",
+      "multiplicada por 2",
+      "dividida por 2",
+      "multiplicada por 4",
+      "multiplicada por 8"
+     ],
+     "c": 3,
+     "com": "E = ½kA² depende do quadrado da amplitude, então dobrar A quadruplica E. O período, por outro lado, não muda."
+    },
+    {
+     "q": "Em qual situação o oscilador amortecido tem amortecimento crítico?",
+     "alts": [
+      "b = √(km)",
+      "b = 2√(km)",
+      "b = k/m",
+      "b = 0",
+      "b = 4km"
+     ],
+     "c": 1,
+     "com": "O amortecimento crítico ocorre quando as duas raízes da equação característica coincidem, o que dá b² = 4km, ou seja, b = 2√(km). Com b menor há oscilação; com b maior, superamortecimento."
+    },
+    {
+     "q": "Num bloco em MHS, no instante em que ele passa pelo extremo da trajetória (x = ±A):",
+     "alts": [
+      "a velocidade e a aceleração são nulas",
+      "a velocidade é máxima e a aceleração é nula",
+      "a velocidade e a aceleração são máximas",
+      "a energia cinética é máxima",
+      "a velocidade é nula e a aceleração tem módulo máximo"
+     ],
+     "c": 4,
+     "com": "Nos extremos o corpo inverte o movimento, então v = 0, mas a força restauradora é máxima (|F| = kA) e a aceleração também. A velocidade só é máxima em x = 0. Confundir isso é o erro mais comum."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Qual a relação entre ω, f e T?",
+     "v": "ω = 2πf = 2π/T (rad/s; Hz = 1/s; s)"
+    },
+    {
+     "f": "Condição para amortecimento crítico",
+     "v": "b = 2√(km)"
+    },
+    {
+     "f": "Velocidade máxima e aceleração máxima no MHS",
+     "v": "v<sub>máx</sub> = ωA e a<sub>máx</sub> = ω²A"
+    },
+    {
+     "f": "Por que o MHS é tão universal?",
+     "v": "Perto de um mínimo de energia potencial, U é aproximadamente uma parábola (força linear restauradora)."
+    },
+    {
+     "f": "Amplitude do oscilador forçado na ressonância",
+     "v": "A = F₀/(bω₀), limitada apenas pelo amortecimento"
+    }
+   ],
+   "le": "Halliday/Resnick/Walker, Fundamentos de Física, vol. 2, capítulo de oscilações; Nussenzveig, Curso de Física Básica, vol. 2, capítulo de oscilações (MHS, amortecidas e forçadas).",
+   "video": ""
+  },
+  {
+   "t": "Ondas mecânicas e som",
+   "min": 27,
+   "intro": "Uma onda leva energia e informação de um ponto a outro sem carregar matéria. É assim com a corda de um violão, com o som da sua voz e com os terremotos que ensinaram a estrutura interna da Terra.",
+   "secoes": [
+    {
+     "h": "O que é uma onda",
+     "p": [
+      "Uma onda mecânica é uma perturbação que se propaga num meio elástico. Em ondas transversais (corda), o meio oscila perpendicularmente à propagação; em ondas longitudinais (som), oscila ao longo dela. O que viaja é a forma da perturbação e a energia, não o material. A onda harmônica que anda no sentido +x é <span class='f'>y(x,t) = A cos(kx − ωt)</span>, com número de onda <span class='f'>k = 2π/λ</span> e frequência angular <span class='f'>ω = 2πf</span>.",
+      "Comprimento de onda, frequência e velocidade se ligam por <span class='f'>v = λf</span>. A velocidade é determinada pelo meio, não pela fonte; a fonte determina a frequência. Quando a onda muda de meio, f permanece e λ se ajusta. A equação de onda, <span class='f'>∂²y/∂t² = v² ∂²y/∂x²</span>, vale para qualquer forma de pulso, e numa corda de tensão T e densidade linear μ resulta <span class='f'>v = √(T/μ)</span>. Corda mais tensa ou mais leve, onda mais rápida.",
+      "Duas famílias aparecem em prova. Na onda transversal, o deslocamento é perpendicular à propagação, como na corda; na longitudinal, é paralelo, como no som. Ondas na superfície da água misturam as duas. A velocidade transversal de um ponto da corda, ∂y/∂t = ωA sen(…), não é a velocidade da onda: o ponto sobe e desce no lugar, e só a forma se desloca."
+     ]
+    },
+    {
+     "h": "Superposição, interferência e ondas estacionárias",
+     "p": [
+      "Para amplitudes pequenas, ondas se somam sem se alterar: é o princípio da superposição. Duas ondas de mesma frequência em fase se reforçam (interferência construtiva, diferença de caminho igual a um número inteiro de λ); em oposição de fase se cancelam (diferença de caminho de meio λ, 3λ/2 e assim por diante). É o princípio dos fones com cancelamento de ruído.",
+      "Duas ondas iguais em sentidos contrários formam uma onda estacionária, <span class='f'>y = 2A sen(kx) cos(ωt)</span>, com nós (amplitude nula) e ventres. Numa corda de comprimento L presa nas duas pontas, só cabem meios comprimentos de onda inteiros: <span class='f'>λₙ = 2L/n</span> e <span class='f'>fₙ = n v/(2L)</span>, com n = 1, 2, 3... A fundamental é n = 1 e os demais são harmônicos. Tocar uma corda mais curta ou mais tensa dá nota mais aguda.",
+      "Duas frequências próximas f₁ e f₂ produzem batimentos, uma modulação de amplitude na frequência <span class='f'>|f₁ − f₂|</span>. Afinadores de violão exploram isso: ajuste a corda até os batimentos desaparecerem."
+     ]
+    },
+    {
+     "h": "Som: pressão, intensidade e Doppler",
+     "p": [
+      "O som é uma onda longitudinal de compressões e rarefações. No ar a 20 °C a velocidade é cerca de 343 m/s, e ela cresce com a temperatura (aproximadamente 331 + 0,6·T(°C) m/s). Na água é cerca de 1.480 m/s e no aço, ao redor de 5.000 m/s. Faixa audível humana: de 20 Hz a 20 kHz, aproximadamente.",
+      "A intensidade é potência por área, <span class='f'>I = P/A</span>, e para uma fonte pontual, <span class='f'>I = P/(4πr²)</span>: cai com o quadrado da distância. Como o ouvido responde de forma logarítmica, usamos o nível sonoro <span class='f'>β = 10 log(I/I₀)</span> em decibéis, com <span class='f'>I₀ = 10⁻¹² W/m²</span>. Cada +10 dB multiplica a intensidade por 10; cada +3 dB, por 2.",
+      "No efeito Doppler, a frequência percebida muda quando há movimento relativo. Com fonte se aproximando a v<sub>f</sub> de um observador parado: <span class='f'>f′ = f · v/(v − v_f)</span>. Com observador se aproximando: <span class='f'>f′ = f (v + v_o)/v</span>. Na forma geral, soma-se no numerador a velocidade do observador em direção à fonte e subtrai-se no denominador a velocidade da fonte em direção ao observador."
+     ]
+    },
+    {
+     "h": "Tubos sonoros e aplicações",
+     "p": [
+      "Colunas de ar em tubos também têm modos estacionários. Um tubo aberto nas duas pontas tem ventres de deslocamento em ambas e <span class='f'>fₙ = n v/(2L)</span>, n = 1, 2, 3... Um tubo fechado numa ponta tem nó no fundo e ventre na boca, e só aparecem harmônicos ímpares: <span class='f'>fₙ = n v/(4L)</span>, n = 1, 3, 5... É por isso que um clarinete (quase tubo fechado) soa diferente de uma flauta (tubo aberto).",
+      "Aplicações ocorrem em toda parte: o ultrassom médico emite ondas de MHz e mede ecos; o sonar mede distâncias por tempo de ida e volta (d = vΔt/2); a sismologia usa ondas P (longitudinais) e S (transversais) para mapear o interior da Terra, e o fato de ondas S não atravessarem o núcleo externo revela que ele é líquido. Em astronomia, a heliosismologia estuda as ondas sonoras que ressoam dentro do Sol.",
+      "Em termos práticos, o comprimento de uma flauta ou de um órgão define a nota por ressonância, e cobrir os orifícios encurta ou alonga a coluna de ar efetiva. Em um violão, apertar a corda contra o traste reduz o comprimento vibrante e eleva a frequência. A mesma lógica explica por que a voz fica mais aguda ao se inalar gás hélio: v cresce (gás mais leve) e as frequências de ressonância do trato vocal sobem."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "v = λf",
+     "d": "relação fundamental de qualquer onda periódica"
+    },
+    {
+     "f": "v = √(T/μ)",
+     "d": "velocidade de ondas transversais em uma corda"
+    },
+    {
+     "f": "fₙ = n v/(2L), n = 1, 2, 3, ...",
+     "d": "harmônicos de corda presa nas pontas ou de tubo aberto nos dois lados"
+    },
+    {
+     "f": "β = 10 log(I/I₀), I₀ = 10<sup>−12</sup> W/m²",
+     "d": "nível sonoro em decibéis"
+    },
+    {
+     "f": "f′ = f (v ± v<sub>o</sub>)/(v ∓ v<sub>f</sub>)",
+     "d": "efeito Doppler: sinal de cima quando observador e fonte se aproximam"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Uma corda de violão tem 0,50 m de comprimento, densidade linear 0,010 kg/m e tensão de 100 N. Calcule a velocidade da onda, a frequência fundamental e a do segundo harmônico.",
+     "r": "v = √(T/μ) = √(100/0,010) = √10.000 = 100 m/s. Fundamental: f₁ = v/(2L) = 100/(2 × 0,50) = 100 Hz, com λ₁ = 2L = 1,0 m. Segundo harmônico: f₂ = 2f₁ = 200 Hz, com um nó no meio da corda."
+    },
+    {
+     "q": "Uma fonte sonora pontual emite 10 W de potência acústica em todas as direções. Qual é a intensidade e o nível sonoro a 5,0 m?",
+     "r": "I = P/(4πr²) = 10/(4π × 25) = 10/314,2 ≈ 3,18 × 10⁻² W/m². Nível: β = 10 log(3,18 × 10⁻² / 10⁻¹²) = 10 log(3,18 × 10¹⁰) = 10 × 10,50 ≈ 105 dB. Valor perto do limite de dor para o ouvido humano em exposição prolongada, por isso protetores auriculares existem."
+    }
+   ],
+   "erros": [
+    "Achar que a velocidade da onda depende da frequência ou da amplitude. Ela depende do meio (tensão e densidade na corda; propriedades do ar no som). Ao mudar f, é λ que muda.",
+    "Somar decibéis como números comuns. Duas fontes de 60 dB juntas dão cerca de 63 dB, não 120 dB. Some as intensidades e depois converta.",
+    "No Doppler, trocar os sinais: aproximação aumenta a frequência percebida, afastamento diminui. Faça sempre o teste de sanidade pelo sentido físico antes de fechar a conta."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual o comprimento de onda de um som de 1.000 Hz no ar a 20 °C (v = 343 m/s)?",
+     "r": "λ = v/f = 343/1000 = 0,343 m."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma ambulância emite 700 Hz e se aproxima, a 30 m/s, de um pedestre parado. Com v = 340 m/s, qual frequência ele ouve?",
+     "r": "f′ = f · v/(v − v_f) = 700 × 340/(340 − 30) = 700 × 1,097 ≈ 768 Hz."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um tubo de 0,50 m, fechado numa ponta e aberto na outra, com v = 343 m/s. Quais são as três menores frequências de ressonância?",
+     "r": "Tubo fechado numa ponta: fₙ = n v/(4L), n ímpar. f₁ = 343/(4 × 0,50) = 171,5 Hz; f₃ = 3 × 171,5 = 514,5 Hz; f₅ = 5 × 171,5 = 857,5 Hz. Os pares (343 Hz, 686 Hz) não existem nesse tubo."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A tensão em uma corda esticada é multiplicada por 4, sem outras mudanças. A velocidade de propagação:",
+     "alts": [
+      "quadruplica",
+      "permanece igual",
+      "dobra",
+      "é multiplicada por √2",
+      "cai pela metade"
+     ],
+     "c": 2,
+     "com": "v = √(T/μ). Com T × 4, v × √4 = 2. Quadruplicar a tensão só dobra a velocidade."
+    },
+    {
+     "q": "O nível sonoro aumenta em 10 dB. A intensidade do som:",
+     "alts": [
+      "é multiplicada por 10",
+      "aumenta 10 W/m²",
+      "dobra",
+      "é multiplicada por 100",
+      "aumenta 10%"
+     ],
+     "c": 0,
+     "com": "β = 10 log(I/I₀): um aumento de 10 dB corresponde a log(I₂/I₁) = 1, ou seja, I₂ = 10 I₁. Em ondas sonoras, a escala é logarítmica, não linear."
+    },
+    {
+     "q": "Duas ondas de mesma frequência chegam a um ponto com diferença de caminho de λ/2. A interferência é:",
+     "alts": [
+      "construtiva",
+      "nula sempre, qualquer que seja a amplitude",
+      "construtiva só se as amplitudes forem diferentes",
+      "indeterminada",
+      "destrutiva"
+     ],
+     "c": 4,
+     "com": "Diferença de caminho de meio comprimento de onda equivale a defasagem de π: crista com vale. Se as amplitudes são iguais, o cancelamento é total; se diferentes, é parcial, mas ainda é destrutiva."
+    },
+    {
+     "q": "Um tubo aberto nos dois lados tem frequência fundamental de 200 Hz. Qual das frequências abaixo também é de ressonância?",
+     "alts": [
+      "300 Hz",
+      "400 Hz",
+      "500 Hz",
+      "100 Hz",
+      "150 Hz"
+     ],
+     "c": 1,
+     "com": "O tubo aberto tem todos os harmônicos fₙ = n × 200 Hz: 200, 400, 600... Só 400 Hz está na lista. Os harmônicos ímpares apenas (como 300 Hz) seriam de um tubo fechado numa ponta."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Velocidade de uma onda periódica",
+     "v": "v = λf"
+    },
+    {
+     "f": "Velocidade de ondas numa corda",
+     "v": "v = √(T/μ)"
+    },
+    {
+     "f": "Velocidade do som no ar a 20 °C",
+     "v": "≈ 343 m/s"
+    },
+    {
+     "f": "Cada +10 dB corresponde a que fator de intensidade?",
+     "v": "×10 (e +3 dB ≈ ×2)"
+    },
+    {
+     "f": "Frequências de ressonância de um tubo fechado numa ponta",
+     "v": "fₙ = n v/(4L), só n ímpar"
+    }
+   ],
+   "le": "Halliday/Resnick/Walker, Fundamentos de Física, vol. 2, capítulos de ondas I e II; Nussenzveig, Curso de Física Básica, vol. 2, capítulos de ondas elásticas e ondas sonoras.",
+   "video": ""
+  },
+  {
+   "t": "Fluidos: estática e dinâmica",
+   "min": 24,
+   "intro": "Fluido é tudo que escoa: líquidos e gases. Entender pressão, empuxo e escoamento explica de barragens a asas de avião e, na astronomia, a estrutura hidrostática de estrelas.",
+   "secoes": [
+    {
+     "h": "Pressão e hidrostática",
+     "p": [
+      "Pressão é a força normal por unidade de área, <span class='f'>p = F/A</span>, em pascal (1 Pa = 1 N/m²). A densidade é <span class='f'>ρ = m/V</span>; a da água vale 1.000 kg/m³ e a do ar ao nível do mar, cerca de 1,2 kg/m³. A pressão atmosférica padrão é <span class='f'>1 atm = 1,013 × 10⁵ Pa</span>, cerca de 760 mmHg.",
+      "Num fluido em repouso, a pressão cresce com a profundidade: <span class='f'>p = p₀ + ρgh</span>. A pressão depende só da profundidade e da densidade, não do formato do recipiente, e é a mesma em todos os pontos de um mesmo nível. A pressão manométrica é p − p₀. Cada 10 m de água acrescentam cerca de 1 atm, razão pela qual mergulhadores sentem a pressão aumentar tão rápido.",
+      "O princípio de Pascal diz que uma variação de pressão aplicada a um fluido incompressível em equilíbrio se transmite integralmente a todos os pontos. Em um macaco hidráulico, <span class='f'>F₁/A₁ = F₂/A₂</span>: uma força pequena em um êmbolo estreito equilibra uma força grande no êmbolo largo. A energia é conservada: o êmbolo pequeno percorre uma distância proporcionalmente maior."
+     ]
+    },
+    {
+     "h": "Empuxo e flutuação",
+     "p": [
+      "O princípio de Arquimedes afirma que um corpo total ou parcialmente imerso sofre uma força vertical para cima igual ao peso do fluido deslocado: <span class='f'>E = ρ_fluido · g · V_imerso</span>. A origem é a diferença de pressão entre o fundo e o topo do corpo, que sempre é maior embaixo.",
+      "Um corpo flutua se sua densidade média é menor que a do fluido. Em equilíbrio, o empuxo iguala o peso, e a fração imersa é <span class='f'>ρ_corpo/ρ_fluido</span>. O gelo (917 kg/m³) boia na água com cerca de 92% do volume submerso. Navios de aço flutuam porque o casco oco faz a densidade média ficar abaixo da da água. O peso aparente de um corpo imerso é P − E, que é como se mede a densidade de uma coroa pela balança, o famoso problema de Arquimedes.",
+      "Uma aplicação prática que une as duas ideias é o submarino. Para afundar, ele admite água em tanques e aumenta a densidade média; para subir, expulsa a água com ar comprimido. O peixe com bexiga natatória faz o mesmo ajustando o volume de gás. Em ambos os casos, a flutuação neutra é obtida quando a densidade média iguala a do meio, e o equilíbrio é estável quando o centro de empuxo está acima do centro de gravidade."
+     ]
+    },
+    {
+     "h": "Dinâmica dos fluidos ideais",
+     "p": [
+      "Para um escoamento ideal (incompressível, não viscoso, estacionário), o fluxo de massa se conserva. Numa tubulação, isso dá a equação da continuidade: <span class='f'>A₁v₁ = A₂v₂</span>, ou seja, vazão <span class='f'>Q = Av</span> constante. Onde o tubo estreita, o fluido acelera: o dedo na ponta da mangueira funciona assim.",
+      "A equação de Bernoulli é a conservação de energia por volume de fluido ao longo de uma linha de corrente: <span class='f'>p + ½ρv² + ρgy = constante</span>. Onde a velocidade é maior, a pressão é menor, para a mesma altura. O tubo de Venturi mede vazões usando a queda de pressão na garganta; o teorema de Torricelli diz que a água sai de um furo a profundidade h com <span class='f'>v = √(2gh)</span>, a mesma velocidade de uma queda livre.",
+      "Sobre a sustentação de uma asa, o raciocínio simples (ar mais rápido por cima, pressão menor) é parte da história; a explicação completa envolve também o ângulo de ataque e a deflexão do ar para baixo, o que é a terceira lei de Newton em ação."
+     ]
+    },
+    {
+     "h": "Viscosidade e limites do modelo ideal",
+     "p": [
+      "Fluidos reais têm viscosidade η, uma espécie de atrito interno. A força sobre uma esfera pequena de raio r, em escoamento lento, é a lei de Stokes: <span class='f'>F = 6πηrv</span>. Uma esfera em queda atinge a velocidade terminal quando peso, empuxo e arrasto se equilibram, método clássico para medir η. Em tubos, a vazão de Poiseuille cai com a quarta potência do raio: <span class='f'>Q = πR⁴Δp/(8ηL)</span>. Reduzir o raio de uma artéria pela metade reduz a vazão a 1/16, o que explica o impacto de placas de gordura.",
+      "O número de Reynolds, <span class='f'>Re = ρvD/η</span>, indica se o escoamento é laminar (Re baixo) ou turbulento (Re alto, em tubos acima de aproximadamente 2.000 a 4.000). Bernoulli só vale no regime ideal; com viscosidade forte ou turbulência, aparecem perdas de carga e a equação deve ser corrigida.",
+      "Há ainda a tensão superficial, que é força por unidade de comprimento na interface de um líquido (água: ≈ 0,072 N/m a 20 °C). Ela explica gotas esféricas, capilaridade e insetos andando sobre a água. Em escalas menores que o milímetro, a tensão superficial passa a dominar sobre a gravidade."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "p = p₀ + ρgh",
+     "d": "pressão a uma profundidade h em um fluido em repouso"
+    },
+    {
+     "f": "E = ρ<sub>fluido</sub> g V<sub>imerso</sub>",
+     "d": "empuxo de Arquimedes"
+    },
+    {
+     "f": "A₁v₁ = A₂v₂",
+     "d": "equação da continuidade (fluido incompressível)"
+    },
+    {
+     "f": "p + ½ρv² + ρgy = constante",
+     "d": "equação de Bernoulli ao longo de uma linha de corrente"
+    },
+    {
+     "f": "v = √(2gh)",
+     "d": "Torricelli: velocidade de saída por um furo a profundidade h"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Qual é a pressão absoluta a 10 m de profundidade na água (ρ = 1.000 kg/m³, g = 9,8 m/s², p₀ = 1,013 × 10⁵ Pa)?",
+     "r": "p = p₀ + ρgh = 1,013 × 10⁵ + 1.000 × 9,8 × 10 = 1,013 × 10⁵ + 0,98 × 10⁵ = 1,993 × 10⁵ Pa, cerca de 2,0 atm. A pressão manométrica é de aproximadamente 1 atm."
+    },
+    {
+     "q": "Num tubo horizontal, a água passa de uma seção de 20 cm² para uma de 5 cm². Na seção larga a velocidade é 2 m/s. Calcule a velocidade na seção estreita e a diferença de pressão entre as duas.",
+     "r": "Continuidade: v₂ = v₁A₁/A₂ = 2 × 20/5 = 8 m/s. Bernoulli na mesma altura: p₁ − p₂ = ½ρ(v₂² − v₁²) = ½ × 1.000 × (64 − 4) = 30.000 Pa = 30 kPa. A pressão é menor na parte estreita, onde o fluido é mais rápido."
+    }
+   ],
+   "erros": [
+    "Usar a área do recipiente ou o volume de líquido na pressão hidrostática. Só importam a profundidade h, a densidade e g; um tubo fino e um lago, à mesma profundidade, têm a mesma pressão.",
+    "Esquecer a pressão atmosférica quando o enunciado pede pressão absoluta (ou incluí-la quando pede manométrica).",
+    "Aplicar Bernoulli em escoamentos com viscosidade importante, turbulência, ou entre linhas de corrente diferentes sem justificar. A equação vale ao longo de uma mesma linha de corrente, em regime ideal."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um cubo de 10 cm de aresta está totalmente imerso na água. Qual é o empuxo? (g = 9,8 m/s²)",
+     "r": "V = (0,10)³ = 1,0 × 10⁻³ m³. E = ρgV = 1.000 × 9,8 × 10⁻³ = 9,8 N."
+    },
+    {
+     "nivel": "médio",
+     "q": "Qual fração do volume de um bloco de gelo (917 kg/m³) fica submersa na água doce (1.000 kg/m³)?",
+     "r": "Em equilíbrio, E = P, então ρ_fluido V_imerso = ρ_gelo V, e a fração é ρ_gelo/ρ_água = 917/1.000 ≈ 0,92: cerca de 92%. Em água do mar (≈1.025 kg/m³) a fração cai para cerca de 89%."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um tanque aberto tem um furo de 1,0 cm² situado 1,8 m abaixo da superfície da água. Calcule a velocidade de saída e a vazão volumétrica, desprezando a viscosidade e a variação do nível. Use g = 9,8 m/s².",
+     "r": "Torricelli: v = √(2gh) = √(2 × 9,8 × 1,8) = √35,28 ≈ 5,94 m/s. Vazão Q = Av = 1,0 × 10⁻⁴ m² × 5,94 m/s ≈ 5,9 × 10⁻⁴ m³/s ≈ 0,59 L/s."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Num macaco hidráulico, o êmbolo menor tem 10 cm² e o maior, 500 cm². Que força no êmbolo menor equilibra uma carga de 10.000 N no maior?",
+     "alts": [
+      "500 N",
+      "20 N",
+      "1.000 N",
+      "200 N",
+      "50 N"
+     ],
+     "c": 3,
+     "com": "F₁ = F₂ A₁/A₂ = 10.000 × 10/500 = 200 N. A pegadinha é inverter a razão e encontrar 500.000 N. O ganho de força custa deslocamento: o êmbolo pequeno percorre 50 vezes mais."
+    },
+    {
+     "q": "Um corpo de 600 kg/m³ flutua na água. Qual a fração do seu volume imersa?",
+     "alts": [
+      "40%",
+      "60%",
+      "100%",
+      "50%",
+      "30%"
+     ],
+     "c": 1,
+     "com": "A fração imersa é ρ_corpo/ρ_água = 600/1.000 = 0,60. Quem responde 40% está calculando a parte que fica fora da água."
+    },
+    {
+     "q": "Segundo a equação de Bernoulli, num escoamento horizontal ideal, onde a velocidade do fluido aumenta:",
+     "alts": [
+      "a pressão diminui",
+      "a pressão aumenta",
+      "a pressão permanece constante",
+      "a densidade diminui",
+      "a vazão aumenta"
+     ],
+     "c": 0,
+     "com": "Com altura constante, p + ½ρv² = constante: se v cresce, p cai. A vazão (Av) é a mesma ao longo do tubo; é a velocidade que muda por causa da seção."
+    },
+    {
+     "q": "A seção de uma tubulação é reduzida à metade. Num escoamento incompressível, a velocidade do fluido na parte estreita:",
+     "alts": [
+      "cai pela metade",
+      "permanece a mesma",
+      "dobra",
+      "quadruplica",
+      "depende só da pressão"
+     ],
+     "c": 2,
+     "com": "Continuidade: A₁v₁ = A₂v₂. Com A₂ = A₁/2, v₂ = 2v₁. A velocidade é inversamente proporcional à área da seção."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Pressão a profundidade h em um líquido",
+     "v": "p = p₀ + ρgh"
+    },
+    {
+     "f": "1 atm em pascal",
+     "v": "≈ 1,013 × 10⁵ Pa (760 mmHg)"
+    },
+    {
+     "f": "Princípio de Arquimedes",
+     "v": "Empuxo = peso do fluido deslocado = ρ<sub>fluido</sub> g V<sub>imerso</sub>"
+    },
+    {
+     "f": "Equação da continuidade",
+     "v": "A₁v₁ = A₂v₂ (vazão constante em fluido incompressível)"
+    },
+    {
+     "f": "Ordem de grandeza da densidade da água e do ar",
+     "v": "água ≈ 1.000 kg/m³; ar ≈ 1,2 kg/m³"
+    }
+   ],
+   "le": "Halliday/Resnick/Walker, Fundamentos de Física, vol. 2, capítulo de fluidos; Nussenzveig, Curso de Física Básica, vol. 2, capítulos de equilíbrio e dinâmica dos fluidos.",
+   "video": ""
+  },
+  {
+   "t": "Temperatura, calor e primeira lei da termodinâmica",
+   "min": 28,
+   "intro": "Calor e temperatura são coisas diferentes, e a primeira lei explica como energia se converte entre calor, trabalho e energia interna. É a base de motores, refrigeradores e do equilíbrio térmico de planetas e estrelas.",
+   "secoes": [
+    {
+     "h": "Temperatura, equilíbrio térmico e dilatação",
+     "p": [
+      "Temperatura é a grandeza que decide a direção do fluxo de calor: dois corpos em equilíbrio térmico (lei zero) têm a mesma temperatura. No SI, usa-se o kelvin, com <span class='f'>T(K) = T(°C) + 273,15</span>. A escala Celsius tem a mesma divisão, mas o zero é deslocado; só a escala Kelvin tem o zero absoluto como origem, e só ela serve nas fórmulas de gás ideal e de rendimento.",
+      "A maioria dos materiais dilata ao esquentar. Para barras, <span class='f'>ΔL = α L₀ ΔT</span>, com α o coeficiente de dilatação linear (aço: ≈ 12 × 10⁻⁶ K⁻¹). O volume segue <span class='f'>ΔV = β V₀ ΔT</span> com β ≈ 3α para sólidos isotrópicos. É por isso que pontes têm juntas de dilatação e trilhos deixam folga. A água é exceção entre 0 °C e 4 °C, quando se contrai ao aquecer, e é isso que mantém o fundo dos lagos líquido no inverno.",
+      "Um aspecto que gera erro é a diferença entre dilatação de recipiente e de líquido. Um frasco cheio de líquido, aquecido, transborda porque o líquido dilata mais que o vidro; o volume aparente que extravasa é a diferença entre as dilatações, ΔV = (β_líquido − β_frasco)V₀ΔT. É o que ocorre no tanque de combustível cheio ao sol."
+     ]
+    },
+    {
+     "h": "Calor, calorimetria e mudanças de fase",
+     "p": [
+      "Calor Q é energia transferida por diferença de temperatura, em joules (1 cal = 4,186 J). Para variar a temperatura de uma massa m sem mudar de fase, <span class='f'>Q = m c ΔT</span>, com c o calor específico (água líquida: 4.186 J/(kg·K), um dos maiores entre as substâncias comuns, o que torna oceanos grandes reguladores de clima). A capacidade térmica é C = mc.",
+      "Em mudança de fase a temperatura fica constante e o calor vai para romper ligações: <span class='f'>Q = m L</span>. Para a água, o calor latente de fusão vale ≈ 334 kJ/kg e o de vaporização, ≈ 2.260 kJ/kg. Na calorimetria, num sistema isolado, a soma dos calores trocados é zero, e a temperatura final de equilíbrio sai desse balanço.",
+      "O calor se propaga por condução (contato, <span class='f'>P = kA ΔT/L</span>), convecção (movimento do fluido) e radiação (ondas eletromagnéticas, <span class='f'>P = εσAT⁴</span>, com σ = 5,67 × 10⁻⁸ W/(m²·K⁴)). O Sol chega a nós só por radiação, pois o espaço é vazio."
+     ]
+    },
+    {
+     "h": "Gás ideal e teoria cinética",
+     "p": [
+      "O gás ideal obedece <span class='f'>pV = nRT</span>, com R = 8,314 J/(mol·K), ou <span class='f'>pV = N k_B T</span>, com k_B = 1,381 × 10⁻²³ J/K. Vale bem para gases rarefeitos e em temperaturas não muito baixas. Um mol ocupa cerca de 22,4 L nas CNTP (0 °C e 1 atm).",
+      "A teoria cinética explica a temperatura: a energia cinética de translação média de uma molécula é <span class='f'>⟨K⟩ = (3/2) k_B T</span>. Temperatura é, portanto, uma medida da agitação média. A velocidade quadrática média é <span class='f'>v_rms = √(3RT/M)</span>: para o nitrogênio (M = 0,028 kg/mol) a 300 K, ≈ 517 m/s. A energia interna de um gás ideal monoatômico, <span class='f'>U = (3/2) nRT</span>, depende só de T. Para gases diatômicos em temperatura ambiente, <span class='f'>U = (5/2) nRT</span> (graus de liberdade rotacionais ativos).",
+      "A teoria cinética também explica a pressão: ela vem dos choques das moléculas nas paredes, e vale p = (1/3)ρ⟨v²⟩. Dobrar a temperatura absoluta a volume constante duplica a energia cinética média e a pressão. A distribuição de velocidades de Maxwell-Boltzmann mostra por que a atmosfera da Terra retém nitrogênio e oxigênio mas perdeu quase todo o hidrogênio: as moléculas mais leves têm cauda de velocidades que ultrapassa a de escape."
+     ]
+    },
+    {
+     "h": "Primeira lei e processos termodinâmicos",
+     "p": [
+      "A primeira lei é a conservação de energia: <span class='f'>ΔU = Q − W</span>, com Q o calor recebido pelo sistema e W o trabalho realizado pelo sistema. Para gás, <span class='f'>W = ∫p dV</span>, a área sob a curva no diagrama p × V (positivo na expansão). Em um ciclo, ΔU = 0 e Q líquido = W líquido, que é a área interna do ciclo.",
+      "Em cada processo, um termo simplifica: isocórico (V constante) tem W = 0; isotérmico (T constante) tem ΔU = 0, logo Q = W = nRT ln(V₂/V₁); isobárico (p constante) tem W = pΔV; adiabático (Q = 0) segue <span class='f'>pV^γ = constante</span>, com γ = C<sub>p</sub>/C<sub>v</sub> (5/3 para monoatômico, 7/5 para diatômico), e ΔU = −W. Para os calores específicos molares, <span class='f'>C_v = (3/2)R</span> (monoatômico), <span class='f'>C_p = C_v + R</span> (relação de Mayer). A maior parte das questões é identificar o processo e aplicar a simplificação certa.",
+      "Em diagramas p × V, as isotermas (pV = constante) são hipérboles e as adiabáticas, mais inclinadas (expoente γ). Em um ciclo, o sentido horário indica que o gás realiza trabalho líquido positivo (máquina); o anti-horário, que recebe trabalho (refrigerador)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "Q = m c ΔT ; Q = m L",
+     "d": "calor sensível e calor latente (mudança de fase, T constante)"
+    },
+    {
+     "f": "pV = nRT",
+     "d": "equação de estado do gás ideal (T em kelvin)"
+    },
+    {
+     "f": "ΔU = Q − W",
+     "d": "primeira lei: W é o trabalho realizado pelo sistema"
+    },
+    {
+     "f": "W = nRT ln(V₂/V₁)",
+     "d": "trabalho em expansão isotérmica do gás ideal"
+    },
+    {
+     "f": "U = (3/2)nRT ; C<sub>p</sub> = C<sub>v</sub> + R",
+     "d": "energia interna de gás monoatômico e relação de Mayer"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um aquecedor de 1.000 W aquece 0,50 kg de água inicialmente a 20 °C durante 2 min, sem perdas. Qual a temperatura final? (c = 4.186 J/(kg·K))",
+     "r": "Calor fornecido: Q = P t = 1.000 × 120 = 1,2 × 10⁵ J. ΔT = Q/(mc) = 1,2 × 10⁵ / (0,50 × 4.186) ≈ 57,3 K. Temperatura final ≈ 20 + 57,3 = 77,3 °C, abaixo de 100 °C, então não há vaporização e a conta é válida."
+    },
+    {
+     "q": "Um mol de gás ideal monoatômico é aquecido a pressão constante de 300 K a 600 K. Calcule Q, W e ΔU. (R = 8,314 J/(mol·K))",
+     "r": "ΔT = 300 K. ΔU = (3/2)nRΔT = 1,5 × 8,314 × 300 ≈ 3.741 J. W = pΔV = nRΔT = 8,314 × 300 ≈ 2.494 J. Q = ΔU + W ≈ 6.235 J, que também é n C_p ΔT = (5/2)R × 300 ≈ 6.235 J. Conferido."
+    }
+   ],
+   "erros": [
+    "Usar graus Celsius em pV = nRT ou em razões de temperatura. Nas fórmulas de gases e de rendimento, converta sempre para kelvin.",
+    "Confundir o sinal do trabalho. Com a convenção ΔU = Q − W, W é positivo quando o gás se expande e realiza trabalho; em compressão, W é negativo.",
+    "Esquecer que o calor latente é fornecido sem mudança de temperatura. Em problemas com gelo, calcule primeiro quanto calor é necessário para chegar a 0 °C, derreter, e só depois esquentar a água resultante."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Uma barra de aço de 10 m (α = 12 × 10⁻⁶ K⁻¹) sofre variação de temperatura de 30 K. Qual a variação de comprimento?",
+     "r": "ΔL = α L₀ ΔT = 12 × 10⁻⁶ × 10 × 30 = 3,6 × 10⁻³ m = 3,6 mm."
+    },
+    {
+     "nivel": "médio",
+     "q": "Misturam-se 200 g de água a 80 °C com 300 g de água a 20 °C, em recipiente isolado. Qual a temperatura final?",
+     "r": "Soma dos calores igual a zero: 200(T − 80) + 300(T − 20) = 0, como o calor específico é o mesmo e se cancela. 500T = 16.000 + 6.000 = 22.000, logo T = 44 °C."
+    },
+    {
+     "nivel": "difícil",
+     "q": "100 g de gelo a 0 °C são colocados em 400 g de água a 30 °C, em um calorímetro ideal. Dados: L_fusão = 334 kJ/kg e c = 4.186 J/(kg·K). Qual a temperatura final de equilíbrio?",
+     "r": "Calor para fundir o gelo: 0,100 × 334.000 = 33.400 J. Calor liberado pela água ao esfriar até 0 °C: 0,400 × 4.186 × 30 = 50.232 J. Como 50.232 > 33.400, todo o gelo derrete e sobram 16.832 J, que aquecem os 0,500 kg de água resultantes: ΔT = 16.832/(0,500 × 4.186) ≈ 8,0 K. Temperatura final ≈ 8,0 °C."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um gás ideal sofre expansão isotérmica. Qual afirmação é correta?",
+     "alts": [
+      "ΔU > 0 e Q = 0",
+      "ΔU = 0 e Q = 0",
+      "W = 0 e Q = ΔU",
+      "ΔU < 0 e Q = W",
+      "ΔU = 0 e Q = W"
+     ],
+     "c": 4,
+     "com": "Para o gás ideal, U depende só de T; se T é constante, ΔU = 0 e a primeira lei dá Q = W. O gás recebe calor e o converte inteiramente em trabalho. Não há contradição com a segunda lei, pois o processo não é cíclico."
+    },
+    {
+     "q": "Na compressão adiabática de um gás ideal, a temperatura:",
+     "alts": [
+      "permanece constante",
+      "diminui",
+      "aumenta",
+      "oscila",
+      "depende só do volume inicial"
+     ],
+     "c": 2,
+     "com": "Em um processo adiabático Q = 0, logo ΔU = −W. Na compressão, W < 0 (o ambiente realiza trabalho sobre o gás), então ΔU > 0 e T sobe. É o princípio do motor diesel e do aquecimento da bomba de bicicleta."
+    },
+    {
+     "q": "Qual a temperatura de 27 °C em kelvin?",
+     "alts": [
+      "246 K",
+      "273 K",
+      "327 K",
+      "300 K",
+      "27 K"
+     ],
+     "c": 3,
+     "com": "T = 27 + 273 = 300 K (usando 273 aproximado). É um valor muito usado por ser fácil de calcular, e quem esquece a conversão paga caro em gás ideal."
+    },
+    {
+     "q": "Para um gás ideal vale a relação de Mayer:",
+     "alts": [
+      "C<sub>p</sub> = C<sub>v</sub> + R",
+      "C<sub>p</sub> = C<sub>v</sub> − R",
+      "C<sub>p</sub> = C<sub>v</sub>",
+      "C<sub>p</sub> = 2C<sub>v</sub>",
+      "C<sub>p</sub> = R/C<sub>v</sub>"
+     ],
+     "c": 0,
+     "com": "A pressão constante, parte do calor vira trabalho de expansão, então é preciso mais calor por kelvin do que a volume constante: C<sub>p</sub> = C<sub>v</sub> + R. Por isso γ = C<sub>p</sub>/C<sub>v</sub> é sempre maior que 1."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Conversão Celsius para Kelvin",
+     "v": "T(K) = T(°C) + 273,15"
+    },
+    {
+     "f": "Calor específico da água líquida",
+     "v": "4.186 J/(kg·K) (1 cal/g·°C)"
+    },
+    {
+     "f": "Primeira lei da termodinâmica",
+     "v": "ΔU = Q − W (W é o trabalho realizado pelo sistema)"
+    },
+    {
+     "f": "Energia cinética translacional média por molécula",
+     "v": "(3/2) k<sub>B</sub> T"
+    },
+    {
+     "f": "Valores de γ = C<sub>p</sub>/C<sub>v</sub> para gás ideal",
+     "v": "5/3 (monoatômico) e 7/5 (diatômico)"
+    }
+   ],
+   "le": "Halliday/Resnick/Walker, Fundamentos de Física, vol. 2, capítulos de temperatura, calor e primeira lei, e teoria cinética dos gases; Nussenzveig, Curso de Física Básica, vol. 2, capítulos de temperatura, calor e primeira lei.",
+   "video": ""
+  },
+  {
+   "t": "Segunda lei, máquinas térmicas e entropia",
+   "min": 27,
+   "intro": "A primeira lei diz que a energia se conserva; a segunda diz em que direção os processos acontecem e quanto calor pode virar trabalho. É a lei por trás da seta do tempo e dos limites de qualquer motor ou refrigerador.",
+   "secoes": [
+    {
+     "h": "Máquinas térmicas e a segunda lei",
+     "p": [
+      "Uma máquina térmica opera em ciclo: recebe calor Q<sub>q</sub> de uma fonte quente, rejeita Q<sub>f</sub> para uma fonte fria e produz trabalho <span class='f'>W = Q<sub>q</sub> − Q<sub>f</sub></span>. O rendimento é <span class='f'>η = W/Q<sub>q</sub> = 1 − Q<sub>f</sub>/Q<sub>q</sub></span>. Em um ciclo, ΔU = 0, então todo o trabalho vem do saldo de calor.",
+      "A segunda lei tem dois enunciados equivalentes. Kelvin-Planck: nenhuma máquina operando em ciclo converte calor integralmente em trabalho, ou seja, sempre há rejeição de calor, η &lt; 1. Clausius: calor não flui espontaneamente de um corpo frio para um quente. A experiência cotidiana é o teste: café esfria, nunca esquenta sozinho.",
+      "O refrigerador é a máquina térmica ao contrário: retira Q<sub>f</sub> do interior frio e despeja Q<sub>q</sub> na cozinha usando trabalho W. O desempenho é o coeficiente de eficácia <span class='f'>K = Q<sub>f</sub>/W</span>, que pode ser bem maior que 1."
+     ]
+    },
+    {
+     "h": "Ciclo de Carnot e limite de rendimento",
+     "p": [
+      "Carnot mostrou que, entre duas temperaturas fixas, nenhuma máquina supera a reversível. O ciclo de Carnot tem quatro etapas: expansão isotérmica a T<sub>q</sub>, expansão adiabática, compressão isotérmica a T<sub>f</sub> e compressão adiabática. Seu rendimento depende só das temperaturas absolutas: <span class='f'>η_C = 1 − T<sub>f</sub>/T<sub>q</sub></span>. Para um refrigerador de Carnot, <span class='f'>K = T<sub>f</sub>/(T<sub>q</sub> − T<sub>f</sub>)</span>.",
+      "Esse limite é uma ferramenta de engenharia. Uma usina termelétrica com vapor a 800 K e condensador a 300 K tem limite de 62,5%; os ciclos reais chegam a 35% a 45%, por causa de atrito, perdas de calor e irreversibilidades. Para melhorar o rendimento, a solução é aumentar T<sub>q</sub> ou reduzir T<sub>f</sub>, e por isso turbinas usam materiais que suportam temperaturas altas.",
+      "Um exemplo numérico mostra o abismo entre o ideal e o real. Uma usina de 1 GW elétricos com η = 40% precisa rejeitar 1,5 GW de calor no ambiente, o equivalente a aquecer rios inteiros. A cogeração aproveita esse calor residual, em vez de jogá-lo fora, para vapor industrial ou aquecimento, elevando o aproveitamento global da energia primária."
+     ]
+    },
+    {
+     "h": "Entropia",
+     "p": [
+      "A desigualdade de Clausius leva a uma função de estado, a entropia S, definida por <span class='f'>dS = δQ_rev / T</span>, em J/K. Como é função de estado, ΔS entre dois estados independe do caminho; para calcular a variação em um processo irreversível, imagina-se um caminho reversível entre os mesmos extremos. Para uma fonte térmica que troca calor Q à temperatura constante, <span class='f'>ΔS = Q/T</span>. Aquecer uma massa m com calor específico c de T₁ a T₂ dá <span class='f'>ΔS = mc ln(T₂/T₁)</span>, e a expansão isotérmica do gás ideal dá <span class='f'>ΔS = nR ln(V₂/V₁)</span>.",
+      "A segunda lei na linguagem da entropia: em um sistema isolado, <span class='f'>ΔS ≥ 0</span>, com igualdade só em processos reversíveis. A entropia do universo nunca diminui. Um sistema pode ter ΔS negativa (a água que vira gelo no congelador), mas o ambiente compensa com um aumento maior.",
+      "A terceira lei fecha o conjunto: não se pode atingir o zero absoluto em um número finito de passos, e a entropia de um cristal perfeito tende a zero quando T → 0. Ela garante que há uma referência absoluta para a entropia e que a capacidade térmica dos materiais tende a zero em baixas temperaturas, resultado explicado só pela quântica."
+     ]
+    },
+    {
+     "h": "Interpretação estatística e a seta do tempo",
+     "p": [
+      "Boltzmann deu o significado microscópico: <span class='f'>S = k_B ln Ω</span>, com Ω o número de microestados compatíveis com o estado macroscópico. Estados desordenados são mais prováveis simplesmente porque existem muitíssimo mais configurações assim. Na expansão livre de um gás para o dobro do volume, cada molécula passa a ter duas vezes mais lugares, Ω cresce por 2<sup>N</sup> e <span class='f'>ΔS = N k_B ln 2 = nR ln 2</span>.",
+      "A segunda lei é estatística, não absoluta: para poucas partículas, flutuações em sentido contrário são possíveis; para 10²³, são tão improváveis que nunca acontecem. A seta do tempo vem daí. Em cosmologia, o universo primordial tinha entropia muito baixa, e o crescimento dela ao longo de bilhões de anos é o que distingue passado de futuro. A entropia de um buraco negro, <span class='f'>S = k_B c³A/(4Għ)</span>, cresce com a área do horizonte e conecta termodinâmica, gravitação e quântica.",
+      "Na vida cotidiana, a irreversibilidade é a regra: o ovo que se quebra, a tinta que se mistura, o atrito que transforma movimento em calor. Todos esses processos produzem entropia, e a conta de entropia quantifica o desperdício. Engenheiros falam em exergia, o trabalho máximo extraível, justamente para identificar onde a entropia está sendo gerada e quanto de trabalho útil se perde."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "η = W/Q<sub>q</sub> = 1 − Q<sub>f</sub>/Q<sub>q</sub>",
+     "d": "rendimento de uma máquina térmica"
+    },
+    {
+     "f": "η<sub>C</sub> = 1 − T<sub>f</sub>/T<sub>q</sub>",
+     "d": "rendimento máximo (Carnot) entre duas fontes, com T em kelvin"
+    },
+    {
+     "f": "K = T<sub>f</sub>/(T<sub>q</sub> − T<sub>f</sub>)",
+     "d": "coeficiente de eficácia de um refrigerador de Carnot"
+    },
+    {
+     "f": "ΔS = Q<sub>rev</sub>/T ; ΔS = mc ln(T₂/T₁)",
+     "d": "variação de entropia: fonte isotérmica e aquecimento de uma massa"
+    },
+    {
+     "f": "S = k<sub>B</sub> ln Ω",
+     "d": "entropia de Boltzmann, com Ω o número de microestados"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Uma máquina de Carnot opera entre 600 K e 300 K, recebendo 1.000 J por ciclo da fonte quente. Calcule η, W, Q<sub>f</sub> e a variação de entropia do universo por ciclo.",
+     "r": "η = 1 − 300/600 = 0,50. W = η Q<sub>q</sub> = 500 J e Q<sub>f</sub> = 500 J. Entropia: a fonte quente perde Q/T = −1.000/600 = −1,667 J/K, a fria ganha +500/300 = +1,667 J/K. A soma é zero, como deve ser em um ciclo reversível."
+    },
+    {
+     "q": "Fluem espontaneamente 600 J de calor de um corpo a 400 K para outro a 300 K. Qual a variação de entropia do conjunto?",
+     "r": "Considere os dois corpos como reservatórios: ΔS = −600/400 + 600/300 = −1,5 + 2,0 = +0,5 J/K. A entropia total aumenta, como esperado para um processo espontâneo irreversível. Se o fluxo fosse no sentido contrário, ΔS = −0,5 J/K, e a segunda lei proibiria."
+    }
+   ],
+   "erros": [
+    "Usar graus Celsius no rendimento de Carnot. A razão T<sub>f</sub>/T<sub>q</sub> só faz sentido em kelvin.",
+    "Dizer que a entropia de qualquer sistema nunca diminui. A lei vale para o sistema isolado (ou para sistema mais ambiente). Um refrigerador diminui a entropia do seu interior à custa de aumentar a da cozinha.",
+    "Calcular ΔS de um processo irreversível com o calor trocado real. Para funções de estado, use um caminho reversível equivalente; ΔS = Q/T só vale quando a troca é isotérmica e reversível."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual o rendimento máximo de uma máquina operando entre 450 K e 300 K?",
+     "r": "η = 1 − 300/450 = 1 − 0,667 = 0,333, ou 33%."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um refrigerador de Carnot mantém o interior a 270 K em uma cozinha a 300 K. Qual o coeficiente de eficácia e quanto trabalho é necessário para retirar 900 J de calor do interior?",
+     "r": "K = T<sub>f</sub>/(T<sub>q</sub> − T<sub>f</sub>) = 270/30 = 9. O trabalho é W = Q<sub>f</sub>/K = 900/9 = 100 J. Um refrigerador real precisa de mais."
+    },
+    {
+     "nivel": "difícil",
+     "q": "1,0 kg de água é aquecido de 20 °C a 80 °C. Calcule a variação de entropia da água (c = 4.186 J/(kg·K)).",
+     "r": "T₁ = 293,15 K e T₂ = 353,15 K. ΔS = mc ln(T₂/T₁) = 1,0 × 4.186 × ln(1,2047) ≈ 4.186 × 0,1862 ≈ 780 J/K. Sendo o processo real irreversível (fonte a temperatura superior), a entropia do universo cresce ainda mais."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Uma inventora afirma ter construído uma máquina que, operando em ciclo, converte 100% do calor recebido em trabalho. Isso viola:",
+     "alts": [
+      "a lei zero",
+      "a segunda lei",
+      "a primeira lei",
+      "a terceira lei apenas",
+      "nenhuma lei"
+     ],
+     "c": 1,
+     "com": "Converter calor integralmente em trabalho em ciclo contraria o enunciado de Kelvin-Planck da segunda lei. A primeira lei não é violada (a energia se conserva), e esse é o ponto que costuma confundir."
+    },
+    {
+     "q": "Em um processo espontâneo em um sistema isolado, a entropia:",
+     "alts": [
+      "sempre diminui",
+      "permanece constante sempre",
+      "é igual a Q/T sempre",
+      "oscila",
+      "nunca diminui"
+     ],
+     "c": 4,
+     "com": "ΔS ≥ 0 para o sistema isolado: aumenta em processos irreversíveis e fica constante só em processos reversíveis. A expansão livre é um exemplo de aumento sem troca de calor."
+    },
+    {
+     "q": "Qual das mudanças aumenta o rendimento de Carnot?",
+     "alts": [
+      "Aumentar T<sub>f</sub>",
+      "Reduzir T<sub>q</sub>",
+      "Aumentar T<sub>q</sub> mantendo T<sub>f</sub>",
+      "Aumentar a massa do gás",
+      "Aumentar a velocidade do ciclo"
+     ],
+     "c": 2,
+     "com": "η = 1 − T<sub>f</sub>/T<sub>q</sub> cresce quando T<sub>q</sub> sobe ou T<sub>f</sub> cai. Massa do gás e velocidade do ciclo não aparecem na fórmula."
+    },
+    {
+     "q": "1 mol de gás ideal sofre expansão livre (no vácuo) até o dobro do volume, em recipiente isolado. A variação de entropia do gás é:",
+     "alts": [
+      "zero, pois Q = 0",
+      "−R ln 2",
+      "R ≈ 8,3 J/K",
+      "R ln 2 ≈ 5,8 J/K",
+      "2R"
+     ],
+     "c": 3,
+     "com": "Mesmo com Q = 0, a entropia é função de estado; usa-se um caminho reversível isotérmico equivalente: ΔS = nR ln(V₂/V₁) = 8,314 × 0,693 ≈ 5,76 J/K. Quem responde zero confunde Q = 0 com processo reversível."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Rendimento de Carnot",
+     "v": "η = 1 − T<sub>f</sub>/T<sub>q</sub> (kelvin)"
+    },
+    {
+     "f": "Enunciado de Clausius",
+     "v": "O calor não passa espontaneamente do corpo frio para o quente."
+    },
+    {
+     "f": "Segunda lei em termos de entropia",
+     "v": "ΔS ≥ 0 em um sistema isolado"
+    },
+    {
+     "f": "Entropia de Boltzmann",
+     "v": "S = k<sub>B</sub> ln Ω"
+    },
+    {
+     "f": "Variação de entropia na fusão do gelo (100 g)",
+     "v": "ΔS = mL/T = 33.400/273,15 ≈ 122 J/K"
+    }
+   ],
+   "le": "Halliday/Resnick/Walker, Fundamentos de Física, vol. 2, capítulos de entropia e segunda lei; Nussenzveig, Curso de Física Básica, vol. 2, capítulos de segunda lei e entropia; Salinas, Introdução à Física Estatística, para o lado estatístico.",
+   "video": ""
+  }
+ ]
+}

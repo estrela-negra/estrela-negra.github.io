@@ -1,0 +1,809 @@
+{
+  "slug": "mecanica-fisica-i",
+  "resumo": "Física I do primeiro ano: dinâmica da partícula, trabalho e energia, momento linear e colisões, rotação e momento angular e gravitação, com as contas de verdade.",
+  "aulas": [
+    {
+      "t": "Dinâmica da partícula: forças, atrito e movimento circular",
+      "min": 28,
+      "intro": "Esta aula revisita as leis de Newton com o nível de exigência da graduação: vetores e componentes, forças dependentes da velocidade e movimento curvilíneo. É a base de toda a Física I, e o ponto em que muita gente descobre que saber a fórmula não basta sem o diagrama.",
+      "secoes": [
+        {
+          "h": "A segunda lei como equação de movimento",
+          "p": [
+            "Na graduação, a segunda lei deixa de ser uma receita para achar a aceleração e vira uma equação diferencial: Σ F = m d²r/dt². Se você conhece as forças em função de posição, velocidade e tempo, em princípio conhece o movimento. Para uma partícula de massa constante, F = ma e F = dp/dt são equivalentes. A forma com momento é a mais geral e a única que sobrevive em relatividade e em sistemas de massa variável.",
+            "O método é sempre o mesmo: escolha um referencial inercial, desenhe o diagrama de corpo livre, projete em eixos adequados e escreva uma equação por componente. Eixos cartesianos servem para movimentos retilíneos e para o lançamento de projéteis; para curvas, os eixos tangencial e normal (ou coordenadas polares) fazem a conta ficar simples. O trabalho mais importante é, de longe, o de escolher bem os eixos.",
+            "Quando a força depende só do tempo, F(t), integra-se duas vezes. Quando depende da posição, F(x), usa-se energia ou a regra da cadeia a = v dv/dx para obter v(x) sem passar por t. Quando depende da velocidade, F(v), surge a ideia de velocidade terminal, discutida abaixo. A escolha da variável de integração é metade da resolução do problema."
+          ]
+        },
+        {
+          "h": "Atrito e resistência do meio",
+          "p": [
+            "O atrito seco obedece a leis empíricas: f_e ≤ μₑ N e f_c = μ_c N, com μ_c < μₑ em geral. Elas são excelentes aproximações para corpos duros e superfícies secas, mas não são leis fundamentais: os coeficientes dependem do material e do estado da superfície, e a área de contato não aparece. A normal é uma força de vínculo, determinada pelas equações de movimento perpendiculares à superfície, nunca uma constante pré-fixada.",
+            "A resistência de um fluido cresce com a velocidade. Em baixas velocidades (corpos pequenos, meios viscosos), é aproximadamente linear: F = −b v. Em velocidades altas, com escoamento turbulento, é quadrática: F = ½ C ρ A v², com C o coeficiente de arrasto, ρ a densidade do fluido e A a área frontal. O sentido é sempre oposto à velocidade.",
+            "Com arrasto, a aceleração diminui à medida que o corpo acelera, até a força de arrasto igualar o peso. A partir daí a velocidade se estabiliza na velocidade terminal. No caso quadrático, v_t = √(2 m g/(C ρ A)); no linear, v_t = m g/b. Um paraquedista em queda livre chega a cerca de 55 m/s (200 km/h), e com o paraquedas aberto, a menos de 10 m/s."
+          ]
+        },
+        {
+          "h": "Movimento circular e referenciais acelerados",
+          "p": [
+            "Num movimento circular de raio r e velocidade v, a aceleração tem duas componentes: a centrípeta, a_c = v²/r = ω²r, que muda a direção da velocidade e aponta para o centro; e a tangencial, a_t = dv/dt, que muda o seu módulo. No movimento circular uniforme, só existe a centrípeta. A segunda lei, projetada no eixo radial, dá a condição: a resultante radial para o centro vale m v²/r.",
+            "Isso explica a curva em estrada plana: o atrito estático fornece a força centrípeta, e a velocidade máxima é v = √(μₑ g r). Numa curva inclinada (sobrelevada) de ângulo θ, e sem atrito, a normal tem componente horizontal e dá a centrípeta, e a velocidade ideal é v = √(g r tan θ). Num pêndulo ou no ‘loop’, a tração e a normal variam ao longo da trajetória, e a velocidade precisa ser suficiente para que o fio fique esticado (ou a normal, positiva) no topo.",
+            "Em um referencial que acelera, a segunda lei só vale se adicionarmos forças fictícias, como −m a_ref (a força que ‘empurra’ você contra o banco quando o carro acelera) e a força centrífuga, m ω² r, num referencial girante. Elas não vêm de nenhuma interação e não têm reação, mas explicam o que se observa dentro do referencial. A Terra gira, então a rigor é um referencial não inercial, e o efeito (cerca de 0,3% de g no equador) só aparece em medidas finas e em fenômenos de grande escala, como ciclones."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "f": "Σ F = m a = m d²r/dt²",
+          "d": "segunda lei como equação de movimento (massa constante)"
+        },
+        {
+          "f": "f<sub>e</sub> ≤ μ<sub>e</sub> N  ·  f<sub>c</sub> = μ<sub>c</sub> N",
+          "d": "atrito estático (limite) e cinético"
+        },
+        {
+          "f": "F<sub>arr</sub> = ½ C ρ A v²  ·  v<sub>t</sub> = √(2mg/(CρA))",
+          "d": "arrasto quadrático e velocidade terminal"
+        },
+        {
+          "f": "a<sub>c</sub> = v²/r = ω²r",
+          "d": "aceleração centrípeta"
+        },
+        {
+          "f": "tan θ = v²/(g r)",
+          "d": "ângulo ideal de uma curva sobrelevada sem atrito"
+        }
+      ],
+      "exemplos": [
+        {
+          "q": "Um carro faz uma curva plana de raio 50 m. O coeficiente de atrito estático entre os pneus e o asfalto é 0,60 (g = 9,8 m/s²). Qual é a velocidade máxima sem derrapar?",
+          "r": "O atrito estático fornece a centrípeta: f_e = m v²/r, com f_e,máx = μₑ N = μₑ m g (na horizontal, N = m g). Então m v²/r = μₑ m g → v = √(μₑ g r) = √(0,60 × 9,8 × 50) = √294 ≈ 17 m/s, ou cerca de 62 km/h. A massa cancela: um carro cheio ou vazio tem o mesmo limite."
+        },
+        {
+          "q": "Uma curva sobrelevada de raio 100 m deve ser projetada para que um carro a 20 m/s a faça sem depender do atrito (g = 9,8 m/s²). Qual deve ser a inclinação θ?",
+          "r": "Sem atrito, a normal N é inclinada de θ. Vertical: N cos θ = m g. Horizontal (centrípeta): N sen θ = m v²/r. Dividindo: tan θ = v²/(g r) = 400/(9,8 × 100) ≈ 0,408. θ = arctan 0,408 ≈ 22°."
+        }
+      ],
+      "erros": [
+        "Desenhar a ‘força centrípeta’ no diagrama como uma força a mais. Ela é a resultante radial das forças reais (tração, normal, atrito, peso); desenhe só as reais e depois escreva que a soma delas na direção radial é m v²/r.",
+        "Supor N = m g em qualquer situação. Em curvas sobrelevadas, planos inclinados e no ‘loop’, a normal precisa ser calculada com as equações do eixo perpendicular à superfície.",
+        "Usar μ_c quando o corpo ainda não desliza. Enquanto não há deslizamento, o atrito é estático e vale o que for necessário (até μₑ N); só no limite é que f = μₑ N."
+      ],
+      "exercicios": [
+        {
+          "nivel": "fácil",
+          "q": "Um corpo de 2,0 kg descreve um círculo de raio 0,50 m com velocidade escalar constante de 3,0 m/s. Qual é a força resultante sobre ele?",
+          "r": "F = m v²/r = 2,0 × 9,0/0,50 = 36 N, apontando para o centro do círculo."
+        },
+        {
+          "nivel": "médio",
+          "q": "Um paraquedista de 80 kg em queda, com C = 1,0 e área frontal A = 0,70 m², no ar de ρ = 1,2 kg/m³ (g = 9,8 m/s²). Estime a velocidade terminal.",
+          "r": "v_t = √(2 m g/(C ρ A)) = √(2 × 80 × 9,8/(1,0 × 1,2 × 0,70)) = √(1568/0,84) = √1867 ≈ 43 m/s (cerca de 156 km/h). Com o corpo aberto, em posição de ‘águia’, a área frontal efetiva é maior e a velocidade terminal fica mais baixa; os números reais variam com C e A."
+        },
+        {
+          "nivel": "difícil",
+          "q": "Uma esfera de 0,20 kg presa a um fio de 0,80 m descreve um círculo vertical. Qual é a menor velocidade no ponto mais baixo para que o fio permaneça esticado no ponto mais alto (g = 9,8 m/s²)?",
+          "r": "No topo, a tração mínima é zero: m g = m v_t²/r → v_t² = g r. Conservação da energia entre o ponto mais baixo (v) e o mais alto (altura 2r): v² = v_t² + 4 g r = 5 g r. Então v = √(5 g r) = √(5 × 9,8 × 0,80) = √39,2 ≈ 6,3 m/s. Nessa velocidade, a tração no ponto mais baixo é T = m g + m v²/r = 6 m g ≈ 11,8 N."
+        }
+      ],
+      "questoes": [
+        {
+          "q": "Um carro faz uma curva plana com velocidade constante. Qual força fornece a centrípeta?",
+          "alts": [
+            "A força do motor",
+            "O peso",
+            "A normal",
+            "O atrito estático dos pneus",
+            "Uma força centrífuga"
+          ],
+          "c": 3,
+          "com": "Numa pista plana, só o atrito estático entre pneus e asfalto tem componente na direção do centro. A normal e o peso são verticais. A centrífuga só existe no referencial do carro e não aparece no inercial."
+        },
+        {
+          "q": "Um carro faz uma curva plana de raio r a velocidade v sem derrapar. Se a velocidade dobrar, o raio mínimo da curva (mesmo atrito) fica:",
+          "alts": [
+            "igual",
+            "o dobro",
+            "metade",
+            "quatro vezes maior",
+            "um quarto"
+          ],
+          "c": 3,
+          "com": "De v² = μₑ g r, r = v²/(μₑ g). Dobrar v multiplica r por 4. Daí a recomendação de reduzir a velocidade em curvas fechadas."
+        },
+        {
+          "q": "Um corpo cai no ar com arrasto proporcional a v². Qual é a aceleração dele quando atinge a velocidade terminal?",
+          "alts": [
+            "g",
+            "g/2",
+            "zero",
+            "maior que g",
+            "depende da massa"
+          ],
+          "c": 2,
+          "com": "Na velocidade terminal, o arrasto equilibra o peso: a resultante é nula e a = 0. A velocidade fica constante, mas o corpo continua caindo."
+        },
+        {
+          "q": "Qual é a velocidade ideal numa curva sobrelevada de raio r e ângulo θ, sem atrito?",
+          "alts": [
+            "√(g r sen θ)",
+            "√(g r cos θ)",
+            "√(g r)",
+            "√(2 g r tan θ)",
+            "√(g r tan θ)"
+          ],
+          "c": 4,
+          "com": "A razão das equações horizontal e vertical dá tan θ = v²/(g r), isto é, v = √(g r tan θ). A massa não aparece."
+        }
+      ],
+      "cards": [
+        {
+          "f": "Aceleração centrípeta",
+          "v": "a = v²/r = ω²r, apontando para o centro; é a resultante radial dividida por m."
+        },
+        {
+          "f": "Velocidade máxima numa curva plana",
+          "v": "v = √(μₑ g r)."
+        },
+        {
+          "f": "Velocidade terminal (arrasto quadrático)",
+          "v": "v_t = √(2 m g/(C ρ A)), quando o arrasto iguala o peso."
+        },
+        {
+          "f": "Condição para o fio esticado no topo do círculo vertical",
+          "v": "v_topo² ≥ g r; no ponto mais baixo, v² ≥ 5 g r."
+        },
+        {
+          "f": "O que é uma força fictícia?",
+          "v": "Força que aparece em referenciais não inerciais (−m a_ref, centrífuga); não vem de interação e não tem reação."
+        }
+      ],
+      "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 5 e 6; Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 4, 5 e 7; Taylor, Mecânica Clássica, capítulo 2.",
+      "video": ""
+    },
+    {
+      "t": "Trabalho e energia",
+      "min": 26,
+      "intro": "O teorema trabalho-energia e a conservação da energia substituem a resolução de equações de movimento por uma contabilidade. Na graduação, o trabalho vira integral de linha, e o gráfico da energia potencial vira uma ferramenta para prever o movimento sem resolvê-lo.",
+      "secoes": [
+        {
+          "h": "Trabalho como integral e teorema trabalho-energia",
+          "p": [
+            "Para uma força variável, o trabalho em uma trajetória é W = ∫F·dr, uma integral de linha. Em uma dimensão, W = ∫F(x) dx, a área sob o gráfico da força. Para uma mola, F = −kx, e o trabalho que um agente externo realiza para comprimi-la de 0 a x é k x²/2. Em uma trajetória curva, só a componente tangencial da força contribui, porque F·dr = F cos θ ds.",
+            "O teorema trabalho-energia segue diretamente da segunda lei. Com F = m dv/dt, vale F·dr = m (dv/dt)·v dt = d(½mv²). Integrando, W_total = ΔK, com K = ½mv². O teorema vale sempre, para qualquer força, conservativa ou não, e é a razão pela qual se pode achar a velocidade em função da posição sem saber o tempo.",
+            "A potência instantânea é P = dW/dt = F·v. Para uma força que acelera um corpo, P = dK/dt. Isso mostra que um motor de potência constante P acelera o carro de forma diferente de uma força constante: com P constante, F = P/v diminui com a velocidade, e a velocidade máxima é aquela em que a força motora iguala o arrasto."
+          ]
+        },
+        {
+          "h": "Forças conservativas e energia potencial",
+          "p": [
+            "Uma força é conservativa se o trabalho dela entre dois pontos não depende do caminho, ou, de forma equivalente, se o trabalho em qualquer caminho fechado é zero. Nesse caso, existe uma função energia potencial U(r) tal que F = −∇U (em uma dimensão, F = −dU/dx) e W = −ΔU. Peso, força elástica, gravitação e força elétrica estática são conservativas; atrito e arrasto não são.",
+            "Com apenas forças conservativas, a energia mecânica E = K + U se conserva. Isso resolve de cabeça problemas como o pêndulo, a montanha-russa e o lançamento de projéteis. Para a gravidade perto da superfície, U = m g h; para a mola, U = ½kx²; para a gravitação universal, U = −G M m/r (aula de Gravitação). O ponto zero de U é arbitrário: só diferenças de U têm significado físico.",
+            "Quando também atuam forças não conservativas, o teorema geral é ΔE_mec = W_nc. O trabalho do atrito cinético é −μ_c N d (negativo), e a energia mecânica perdida aparece como energia térmica nas superfícies. A energia total, contando a térmica, continua conservada: esse é o enunciado completo, e é mais geral que a conservação da energia mecânica."
+          ]
+        },
+        {
+          "h": "Curvas de energia potencial",
+          "p": [
+            "O gráfico de U(x) permite descrever o movimento qualitativamente. A força é F = −dU/dx, então a partícula é empurrada para onde U diminui. Como K = E − U ≥ 0, ela só se move onde U(x) ≤ E, e nos pontos de retorno (U = E) a velocidade se anula e o movimento inverte. A energia E aparece no gráfico como uma reta horizontal.",
+            "Os pontos de equilíbrio são os que têm dU/dx = 0. Se U'' > 0 (mínimo), o equilíbrio é estável e uma perturbação pequena resulta em oscilação em torno do ponto. Se U'' < 0 (máximo), é instável. Perto de um mínimo, U ≈ U₀ + ½U''(x − x₀)², uma parábola, e o movimento é um oscilador harmônico de frequência ω = √(U''/m). Por isso o oscilador harmônico aparece em toda a física: qualquer mínimo de energia potencial é, em primeira aproximação, uma parábola.",
+            "Em duas e três dimensões, F = −∇U significa que a força é perpendicular às superfícies equipotenciais e aponta para o lado em que U decresce mais rápido. Essa relação entre campo de forças e potencial é a mesma que se usa em eletromagnetismo, com campo elétrico e potencial elétrico."
+          ]
+        },
+        {
+          "h": "Aplicações: atrito, potência e conservação em problemas",
+          "p": [
+            "Um problema típico combina vários trechos: uma mola lança um bloco, ele passa por um trecho rugoso e sobe uma rampa lisa. A estratégia é escrever a energia no início e no fim e somar o trabalho de cada força não conservativa no caminho: E_final = E_inicial + W_nc. Os trechos lisos não precisam ser detalhados, e o resultado independe da forma da pista.",
+            "A potência é o que dimensiona máquinas. Um carro a 20 m/s contra um arrasto de 400 N precisa de P = F v = 8 kW só para manter a velocidade, e como o arrasto cresce com v², a potência cresce com v³: dobrar a velocidade de cruzeiro exige oito vezes mais potência. É por isso que consumo de combustível sobe rapidamente em rodovias.",
+            "Um aviso de método: a conservação de energia não dá, sozinha, o tempo nem a direção do movimento, e não resolve problemas com muitos graus de liberdade. Mas, combinada com a conservação do momento (próxima aula), resolve colisões, e combinada com a do momento angular, resolve órbitas e rotações."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "f": "W = ∫ F·dr",
+          "d": "trabalho de uma força variável ao longo de uma trajetória"
+        },
+        {
+          "f": "W<sub>total</sub> = ΔK = Δ(½mv²)",
+          "d": "teorema trabalho-energia cinética (vale sempre)"
+        },
+        {
+          "f": "F = −dU/dx  ·  F = −∇U",
+          "d": "força conservativa como gradiente da energia potencial"
+        },
+        {
+          "f": "ΔE<sub>mec</sub> = W<sub>nc</sub>",
+          "d": "variação da energia mecânica = trabalho das forças não conservativas"
+        },
+        {
+          "f": "P = dW/dt = F·v",
+          "d": "potência instantânea"
+        }
+      ],
+      "exemplos": [
+        {
+          "q": "Uma mola de constante k = 300 N/m é esticada de 0,10 m para 0,30 m a partir da posição natural. Qual é o trabalho realizado pela força externa?",
+          "r": "A força externa que equilibra a mola é F = kx. W = ∫ k x dx de 0,10 a 0,30 = k (0,30² − 0,10²)/2 = 300 × (0,090 − 0,010)/2 = 300 × 0,040 = 12 J. Note que esticar de 0,10 a 0,30 custa muito mais que de 0 a 0,10 (1,5 J), porque a força cresce com x."
+        },
+        {
+          "q": "Um bloco de 2,0 kg desliza em um piso horizontal com velocidade inicial de 6,0 m/s, μ_c = 0,30 (g = 9,8 m/s²). Que distância percorre até parar?",
+          "r": "O único trabalho é o do atrito: W = −μ_c m g d. Pelo teorema, W = ΔK = 0 − ½ m v² = −36 J (½ × 2,0 × 36). Então μ_c m g d = 36: 0,30 × 2,0 × 9,8 × d = 5,88 d = 36 → d ≈ 6,1 m. A massa cancela na forma literal: d = v²/(2 μ_c g)."
+        }
+      ],
+      "erros": [
+        "Aplicar a conservação da energia mecânica com atrito. Com atrito, E_mec diminui; use ΔE_mec = W_nc, lembrando que o trabalho do atrito é negativo.",
+        "Confundir o trabalho de uma força com a variação da energia potencial, esquecendo o sinal: W_conservativa = −ΔU. Ao subir, o peso realiza trabalho negativo e U aumenta.",
+        "Concluir que, num ponto de equilíbrio, a partícula fica parada. dU/dx = 0 só garante F = 0 naquele ponto: se a partícula chega lá com velocidade, continua se movendo (e o equilíbrio pode ser instável)."
+      ],
+      "exercicios": [
+        {
+          "nivel": "fácil",
+          "q": "Qual é o trabalho realizado contra o peso ao levantar 3,0 kg até 2,0 m de altura (g = 9,8 m/s²)?",
+          "r": "W = m g h = 3,0 × 9,8 × 2,0 = 58,8 J."
+        },
+        {
+          "nivel": "médio",
+          "q": "A energia potencial de uma partícula é U(x) = x³ − 3x (em joules, com x em metros). Ache os pontos de equilíbrio e classifique-os.",
+          "r": "dU/dx = 3x² − 3 = 0 → x = ±1. U'' = 6x. Em x = +1, U'' = 6 > 0: mínimo, equilíbrio estável. Em x = −1, U'' = −6 < 0: máximo, equilíbrio instável. A força é F = −(3x² − 3)."
+        },
+        {
+          "nivel": "difícil",
+          "q": "Um bloco de 0,50 kg é lançado por uma mola (k = 200 N/m, comprimida 0,20 m) sobre um piso horizontal liso. Ele passa por um trecho rugoso de 0,50 m com μ_c = 0,40 e depois sobe uma rampa lisa. Que altura atinge (g = 9,8 m/s²)?",
+          "r": "Energia na mola: ½ k x² = ½ × 200 × 0,040 = 4,0 J. Trabalho do atrito: μ_c m g d = 0,40 × 0,50 × 9,8 × 0,50 = 0,98 J. Energia restante: 4,0 − 0,98 = 3,02 J. Na altura máxima, toda ela é potencial: m g h = 3,02 → h = 3,02/(0,50 × 9,8) ≈ 0,62 m (sem o trecho rugoso seria 0,82 m)."
+        }
+      ],
+      "questoes": [
+        {
+          "q": "Qual das forças abaixo é NÃO conservativa?",
+          "alts": [
+            "Peso",
+            "Força elástica de uma mola ideal",
+            "Atrito cinético",
+            "Gravitação universal",
+            "Força elétrica entre cargas fixas"
+          ],
+          "c": 2,
+          "com": "O trabalho do atrito cinético depende do comprimento do caminho (é sempre negativo), logo não há energia potencial associada. As outras quatro são conservativas."
+        },
+        {
+          "q": "Um carro de 1000 kg passa de 10 m/s a 20 m/s. Qual é o trabalho total realizado sobre ele?",
+          "alts": [
+            "10 kJ",
+            "50 kJ",
+            "150 kJ",
+            "200 kJ",
+            "100 kJ"
+          ],
+          "c": 2,
+          "com": "W = ΔK = ½ × 1000 × (20² − 10²) = 500 × 300 = 150 kJ. Quem calcula ½ m (Δv)² obtém 50 kJ, que está errado: K depende de v², não de Δv."
+        },
+        {
+          "q": "No gráfico de U(x), uma partícula de energia E está em um ponto onde U = E. O que acontece nesse ponto?",
+          "alts": [
+            "A energia cinética é máxima",
+            "A partícula está num ponto de retorno (v = 0)",
+            "A força é nula",
+            "A partícula está em equilíbrio estável",
+            "A energia total se anula"
+          ],
+          "c": 1,
+          "com": "K = E − U = 0 nesse ponto, então v = 0, mas a força (−dU/dx) em geral não é nula, e a partícula inverte o movimento. Equilíbrio seria dU/dx = 0, que é outra condição."
+        },
+        {
+          "q": "Um carro mantém velocidade constante contra um arrasto proporcional a v². Se a velocidade dobra, a potência necessária fica multiplicada por:",
+          "alts": [
+            "2",
+            "4",
+            "6",
+            "16",
+            "8"
+          ],
+          "c": 4,
+          "com": "P = F v e F ∝ v², então P ∝ v³. Dobrar v multiplica a potência por 2³ = 8."
+        }
+      ],
+      "cards": [
+        {
+          "f": "Teorema trabalho-energia",
+          "v": "W_total = ΔK, para qualquer força."
+        },
+        {
+          "f": "Relação entre força conservativa e energia potencial",
+          "v": "F = −dU/dx (em 3D, F = −∇U)."
+        },
+        {
+          "f": "Condição de equilíbrio estável",
+          "v": "dU/dx = 0 e U'' > 0 (mínimo)."
+        },
+        {
+          "f": "Energia potencial de uma mola",
+          "v": "U = ½kx²."
+        },
+        {
+          "f": "Trabalho do atrito cinético em um deslocamento d",
+          "v": "W = −μ_c N d (negativo; vira energia térmica)."
+        }
+      ],
+      "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 7 e 8; Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 7 e 8; Taylor, Mecânica Clássica, capítulo 4.",
+      "video": ""
+    },
+    {
+      "t": "Momento linear e colisões",
+      "min": 26,
+      "intro": "O momento linear total de um sistema isolado se conserva, aconteça o que acontecer lá dentro. Isso resolve colisões, explosões e propulsão de foguetes sem precisar conhecer as forças durante o choque, que são curtas e intensas demais para serem descritas.",
+      "secoes": [
+        {
+          "h": "Momento linear, impulso e centro de massa",
+          "p": [
+            "O momento linear de uma partícula é p = m v. A segunda lei na forma geral diz F = dp/dt, e integrando no tempo nasce o teorema do impulso-momento: J = ∫F dt = Δp. O impulso é a área sob o gráfico F × t, e em colisões, em que a força é grande por um tempo muito curto, a força média é F_méd = Δp/Δt. O impulso é medido em N·s, equivalente a kg·m/s.",
+            "Para um sistema de partículas, o momento total é P = Σ mᵢ vᵢ. A derivada dele é a soma das forças externas, porque as forças internas (pares ação-reação) se cancelam duas a duas. Daí a lei de conservação: se a força externa resultante é nula, P é constante. É uma lei vetorial, e vale componente a componente: pode conservar-se em x sem se conservar em y.",
+            "O centro de massa é o ponto r_cm = Σ mᵢ rᵢ / M, onde M é a massa total. A velocidade dele é v_cm = P/M, e ele se move como se toda a massa estivesse nele e só as forças externas agissem. Quando um projétil explode em pleno ar, os fragmentos se espalham, mas o centro de massa segue a parábola original. Em um referencial que acompanha o centro de massa, o momento total é zero, o que simplifica muito o estudo de colisões."
+          ]
+        },
+        {
+          "h": "Colisões elásticas e inelásticas",
+          "p": [
+            "Em qualquer colisão isolada, o momento total se conserva. O que distingue os tipos de colisão é o destino da energia cinética. Na colisão elástica, ela se conserva (as energias internas não mudam). Na inelástica, parte dela é convertida em deformação, calor e som. Na perfeitamente inelástica, os corpos saem juntos e a perda de energia é a máxima compatível com a conservação do momento.",
+            "Na colisão elástica unidimensional entre m₁ (velocidade v₁) e m₂ (v₂), conservar momento e energia leva a v₁' = [(m₁ − m₂) v₁ + 2 m₂ v₂]/(m₁ + m₂) e v₂' = [(m₂ − m₁) v₂ + 2 m₁ v₁]/(m₁ + m₂). Uma consequência elegante: a velocidade relativa se inverte, v₂' − v₁' = −(v₂ − v₁). O coeficiente de restituição e = −(v₂' − v₁')/(v₂ − v₁) vale 1 nas elásticas e 0 nas perfeitamente inelásticas.",
+            "Casos particulares valem a pena de cabeça. Massas iguais trocam de velocidade. Uma massa pequena que bate em uma muito maior parada volta com a mesma velocidade, em sentido contrário (bola na parede). Uma massa grande que bate numa pequena parada passa quase sem alterar a velocidade, e lança a pequena a cerca do dobro dessa velocidade. Em duas dimensões, a conservação do momento é vetorial e vale em cada eixo; na colisão elástica entre massas iguais, com uma delas parada, as velocidades finais saem a 90° uma da outra."
+          ]
+        },
+        {
+          "h": "Sistemas de massa variável: foguetes",
+          "p": [
+            "Um foguete ejeta gás para trás com velocidade vₑ em relação a ele, e por conservação de momento, ganha velocidade para a frente. Em um intervalo curto, m dv = −vₑ dm, onde dm < 0 é a massa ejetada. Integrando, obtém-se a equação de Tsiolkovsky, Δv = vₑ ln(m₀/m_f), onde m₀ é a massa inicial e m_f, a final. Ela vale no espaço livre, sem gravidade nem arrasto.",
+            "A lei logarítmica explica por que chegar à órbita é caro. Uma velocidade orbital baixa na Terra é cerca de 7,8 km/s, e com vₑ ≈ 3 km/s (bons motores químicos), é preciso m₀/m_f ≈ e^(7,8/3) ≈ 13, isto é, mais de 90% da massa inicial é combustível, e isso só no melhor cenário, sem contar a gravidade e o arrasto. Por isso os foguetes têm estágios: descartar a estrutura vazia melhora a razão de massas a cada etapa.",
+            "A mesma ideia vale para um barco, uma pessoa que arremessa uma pedra sobre o gelo ou uma arma que recua: o que é lançado para um lado leva momento que o resto leva para o outro, com velocidades inversamente proporcionais às massas. Sempre que um sistema inicialmente parado se divide em dois, p₁ = −p₂."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "f": "p = m v  ·  F = dp/dt",
+          "d": "momento linear e segunda lei na forma geral"
+        },
+        {
+          "f": "J = ∫F dt = Δp",
+          "d": "impulso igual à variação do momento"
+        },
+        {
+          "f": "r<sub>cm</sub> = Σ m<sub>i</sub> r<sub>i</sub> / M  ·  P = M v<sub>cm</sub>",
+          "d": "centro de massa e momento total do sistema"
+        },
+        {
+          "f": "v₁' = [(m₁ − m₂)v₁ + 2m₂v₂]/(m₁ + m₂)",
+          "d": "velocidade final do corpo 1 em colisão elástica unidimensional"
+        },
+        {
+          "f": "Δv = v<sub>e</sub> ln(m₀/m<sub>f</sub>)",
+          "d": "equação de Tsiolkovsky para foguetes"
+        }
+      ],
+      "exemplos": [
+        {
+          "q": "Um bloco de 2,0 kg a 5,0 m/s colide com um bloco de 3,0 kg parado e os dois saem grudados. Calcule a velocidade final e a energia cinética perdida.",
+          "r": "Conservação do momento: 2,0 × 5,0 = (2,0 + 3,0) v → v = 10/5,0 = 2,0 m/s. K antes: ½ × 2,0 × 25 = 25 J. K depois: ½ × 5,0 × 4,0 = 10 J. Perda: 15 J, isto é, 60% da energia inicial virou deformação e calor."
+        },
+        {
+          "q": "Um corpo de 1,0 kg a 4,0 m/s bate elasticamente, de frente, em um corpo de 3,0 kg parado. Quais são as velocidades finais? Confira com a conservação do momento e da energia.",
+          "r": "v₁' = (m₁ − m₂)/(m₁ + m₂) × v₁ = (1 − 3)/4 × 4,0 = −2,0 m/s. v₂' = 2m₁/(m₁ + m₂) × v₁ = 2/4 × 4,0 = +2,0 m/s. Momento: antes 1,0 × 4,0 = 4,0; depois 1,0 × (−2,0) + 3,0 × 2,0 = 4,0 ✓. Energia: antes ½ × 1,0 × 16 = 8,0 J; depois ½ × 1,0 × 4 + ½ × 3,0 × 4 = 2 + 6 = 8,0 J ✓. O corpo leve volta; o pesado avança."
+        }
+      ],
+      "erros": [
+        "Usar conservação da energia cinética em qualquer colisão. Só as colisões elásticas conservam K; o momento se conserva sempre (se o sistema é isolado). Comece pelo momento.",
+        "Esquecer que o momento é vetorial e tem sinal. Escolha um sentido positivo e escreva as velocidades com sinais, ou projete em x e y em colisões bidimensionais.",
+        "Calcular o impulso com a força máxima. A relação é J = Δp = F_méd Δt; a força de pico é bem maior que a média, e a duração do contato é essencial para obter a força."
+      ],
+      "exercicios": [
+        {
+          "nivel": "fácil",
+          "q": "Uma bola de 0,50 kg, inicialmente parada, é chutada e sai com 20 m/s. O contato dura 0,020 s. Qual é o impulso e a força média?",
+          "r": "J = Δp = 0,50 × 20 = 10 N·s. F_méd = J/Δt = 10/0,020 = 500 N."
+        },
+        {
+          "nivel": "médio",
+          "q": "Um patinador de 60 kg, parado sobre gelo sem atrito, arremessa horizontalmente uma bola de 2,0 kg a 6,0 m/s. Qual é a velocidade de recuo dele?",
+          "r": "Momento inicial zero. 0 = 2,0 × 6,0 + 60 v → v = −12/60 = −0,20 m/s. O patinador recua a 0,20 m/s, em sentido contrário ao da bola."
+        },
+        {
+          "nivel": "difícil",
+          "q": "Uma bala de 10 g atinge um bloco de madeira de 2,0 kg, suspenso por fios, e fica cravada. O conjunto sobe 0,20 m (pêndulo balístico; g = 9,8 m/s²). Qual era a velocidade da bala?",
+          "r": "Depois do choque, a energia se conserva: ½ (M + m) V² = (M + m) g h → V = √(2 g h) = √(2 × 9,8 × 0,20) ≈ 1,98 m/s. No choque (perfeitamente inelástico), o momento se conserva: m v = (M + m) V → v = (2,01/0,010) × 1,98 ≈ 398 m/s, cerca de 4,0×10² m/s. Atenção: a energia NÃO se conserva durante o choque, só depois."
+        }
+      ],
+      "questoes": [
+        {
+          "q": "Numa colisão perfeitamente inelástica entre dois corpos, o que se conserva?",
+          "alts": [
+            "Só a energia cinética",
+            "A energia cinética e o momento",
+            "Só o momento linear total",
+            "Nem a energia nem o momento",
+            "A velocidade de cada corpo"
+          ],
+          "c": 2,
+          "com": "O momento se conserva em qualquer colisão com sistema isolado, e a energia cinética diminui (é a perda máxima). Os corpos saem com a mesma velocidade."
+        },
+        {
+          "q": "Dois carros iguais, cada um com 1000 kg, colidem frontalmente a 20 m/s cada um, e ficam parados. Qual a energia cinética total perdida?",
+          "alts": [
+            "0",
+            "200 kJ",
+            "400 kJ",
+            "800 kJ",
+            "100 kJ"
+          ],
+          "c": 2,
+          "com": "O momento total é zero antes e depois. Energia inicial: 2 × ½ × 1000 × 400 = 400 kJ, tudo convertida em deformação e calor. O erro típico é pensar que só um carro ‘perde’ energia."
+        },
+        {
+          "q": "Em uma colisão elástica frontal entre massas iguais, com uma delas em repouso, o que acontece?",
+          "alts": [
+            "Elas grudam",
+            "A que estava em movimento para e a outra sai com a velocidade dela",
+            "As duas voltam com a mesma velocidade",
+            "A em movimento continua e a outra fica parada",
+            "Metade da energia é perdida"
+          ],
+          "c": 1,
+          "com": "Com m₁ = m₂, as fórmulas dão v₁' = 0 e v₂' = v₁: as massas trocam de velocidade (efeito do ‘pêndulo de Newton’)."
+        },
+        {
+          "q": "Um foguete com vₑ = 2,5 km/s tem razão de massa m₀/m_f = e. Qual é o ganho de velocidade, desprezando gravidade e arrasto?",
+          "alts": [
+            "2,5 km/s",
+            "5,0 km/s",
+            "7,5 km/s",
+            "1,25 km/s",
+            "0,92 km/s"
+          ],
+          "c": 0,
+          "com": "Δv = vₑ ln(m₀/m_f) = 2,5 × ln e = 2,5 km/s. Lembre que a relação é logarítmica: dobrar a massa de combustível não dobra a velocidade."
+        }
+      ],
+      "cards": [
+        {
+          "f": "Teorema impulso-momento",
+          "v": "J = ∫F dt = Δp."
+        },
+        {
+          "f": "Quando o momento total se conserva?",
+          "v": "Quando a força externa resultante é nula (vetorialmente, e em cada eixo separadamente)."
+        },
+        {
+          "f": "Coeficiente de restituição",
+          "v": "e = −(v₂' − v₁')/(v₂ − v₁); 1 nas elásticas, 0 nas perfeitamente inelásticas."
+        },
+        {
+          "f": "Equação de Tsiolkovsky",
+          "v": "Δv = vₑ ln(m₀/m_f)."
+        },
+        {
+          "f": "Como o centro de massa se move em uma explosão?",
+          "v": "Como se nada tivesse acontecido: só as forças externas o alteram."
+        }
+      ],
+      "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 9 (Centro de massa e momento linear); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 9 e 10; Taylor, Mecânica Clássica, capítulos 3 e 4.",
+      "video": ""
+    },
+    {
+      "t": "Rotação e momento angular",
+      "min": 30,
+      "intro": "Rotação reúne conceitos novos (torque, momento de inércia, momento angular) que espelham os da translação. É a ferramenta para entender de rodas e patinadoras a planetas e estrelas de nêutrons.",
+      "secoes": [
+        {
+          "h": "Cinemática da rotação",
+          "p": [
+            "Para um corpo rígido girando em torno de um eixo fixo, cada ponto descreve um círculo, e todos compartilham as mesmas grandezas angulares: ângulo θ (rad), velocidade angular ω = dθ/dt (rad/s) e aceleração angular α = dω/dt (rad/s²). A relação com o movimento linear de um ponto a distância r do eixo é s = rθ, v = ωr e a_t = αr, além da aceleração centrípeta a_c = ω²r.",
+            "As equações da cinemática com aceleração angular constante são análogas às da translação: ω = ω₀ + αt, θ = θ₀ + ω₀t + αt²/2 e ω² = ω₀² + 2αΔθ. Trabalhar em radianos é essencial: as relações s = rθ e v = ωr só valem assim. Conversões úteis: 1 rpm = 2π/60 rad/s ≈ 0,105 rad/s, e a Terra gira em torno do eixo com ω ≈ 7,29×10⁻⁵ rad/s.",
+            "Rotação e translação convivem no rolamento. Uma roda que rola sem deslizar tem velocidade do centro v_cm = ωR, e o ponto de contato com o solo está, naquele instante, em repouso (por isso o atrito é estático). O ponto do topo se move com 2 v_cm. O movimento é uma combinação de translação do centro de massa e rotação em torno dele."
+          ]
+        },
+        {
+          "h": "Torque, momento de inércia e dinâmica da rotação",
+          "p": [
+            "O torque de uma força F aplicada em um ponto de posição r (a partir do eixo) é τ = r × F, de módulo r F sen θ = F · d, com d o braço de alavanca. O torque mede a eficácia da força em produzir rotação: a mesma força na porta, aplicada longe das dobradiças, gira mais facilmente. A unidade é N·m (que não é joule, embora tenha a mesma dimensão).",
+            "O momento de inércia I = Σ mᵢ rᵢ² (ou ∫ r² dm) é a inércia de rotação, e a segunda lei fica τ_ext = I α. Ele depende da distribuição de massa em relação ao eixo: um aro (I = MR²) é mais difícil de girar que um disco (I = ½MR²) de mesma massa e raio, e a esfera maciça tem I = (2/5)MR². Uma barra fina, girando por uma ponta, tem I = ML²/3, e pelo centro, ML²/12.",
+            "O teorema dos eixos paralelos poupa integrais: I = I_cm + M d², onde d é a distância entre o eixo escolhido e um eixo paralelo passando pelo centro de massa. Ele mostra que o menor momento de inércia é sempre o do eixo pelo centro de massa. A energia cinética de rotação é K_rot = ½ I ω², e o trabalho de um torque é W = ∫τ dθ, de modo que o teorema trabalho-energia vale para a rotação."
+          ]
+        },
+        {
+          "h": "Momento angular e sua conservação",
+          "p": [
+            "O momento angular de uma partícula em relação à origem é L = r × p. Para um corpo rígido girando em torno de um eixo de simetria, L = I ω. A segunda lei na forma geral é τ_ext = dL/dt. Logo, se o torque externo resultante é nulo, L se conserva, uma lei tão fundamental quanto a do momento linear, consequência da simetria rotacional do espaço.",
+            "A patinadora que encolhe os braços diminui I, e para L constante, ω aumenta. A energia cinética K = L²/(2I) também aumenta, e a energia extra vem do trabalho que ela faz para recolher os braços contra a ‘força centrífuga’. Um gato em queda se vira no ar mudando o momento de inércia de partes do corpo: sem torque externo, L total é zero e mesmo assim ele gira.",
+            "Em astronomia, a conservação do momento angular explica a segunda lei de Kepler (a velocidade areolar é constante, pois a gravitação central não exerce torque) e por que estrelas que colapsam passam a girar muito rápido. Uma estrela do tamanho do Sol, com rotação de algumas semanas, vira ao colapsar uma estrela de nêutrons de ~10 km, com dezenas ou centenas de rotações por segundo (pulsares). O momento de inércia cai por um fator enorme, e ω sobe na mesma proporção."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "f": "v = ωr  ·  a<sub>t</sub> = αr  ·  a<sub>c</sub> = ω²r",
+          "d": "relações entre movimento linear e angular de um ponto a distância r do eixo"
+        },
+        {
+          "f": "τ = r × F  ·  τ<sub>ext</sub> = Iα",
+          "d": "torque e segunda lei da rotação"
+        },
+        {
+          "f": "I = Σ m<sub>i</sub>r<sub>i</sub>²  ·  I = I<sub>cm</sub> + Md²",
+          "d": "momento de inércia e teorema dos eixos paralelos"
+        },
+        {
+          "f": "K<sub>rot</sub> = ½ I ω²",
+          "d": "energia cinética de rotação"
+        },
+        {
+          "f": "L = r × p  ·  L = Iω  ·  τ = dL/dt",
+          "d": "momento angular; conservado se o torque externo é nulo"
+        }
+      ],
+      "exemplos": [
+        {
+          "q": "Um disco maciço de massa 2,0 kg e raio 0,50 m gira em torno do eixo central. Um torque constante de 5,0 N·m age sobre ele. Qual é a aceleração angular? Quanto vale ω após 3,0 s, partindo do repouso?",
+          "r": "I = ½ M R² = ½ × 2,0 × 0,25 = 0,25 kg·m². α = τ/I = 5,0/0,25 = 20 rad/s². Após 3,0 s: ω = α t = 20 × 3,0 = 60 rad/s (cerca de 573 rpm)."
+        },
+        {
+          "q": "Uma patinadora gira com ω = 2,0 rad/s e momento de inércia 4,0 kg·m². Ao recolher os braços, o momento de inércia cai para 1,5 kg·m². Calcule a nova velocidade angular e compare as energias cinéticas.",
+          "r": "Sem torque externo, L se conserva: I₁ω₁ = I₂ω₂ → ω₂ = 4,0 × 2,0/1,5 ≈ 5,3 rad/s. Energias: K₁ = ½ × 4,0 × 4,0 = 8,0 J; K₂ = ½ × 1,5 × (5,33)² ≈ 21,3 J. A energia aumentou 2,7 vezes (a razão I₁/I₂), com o trabalho vindo dos músculos da patinadora."
+        }
+      ],
+      "erros": [
+        "Usar graus em fórmulas como v = ωr ou s = rθ. Essas relações só valem com ângulos em radianos; converta antes de calcular.",
+        "Usar o momento de inércia de um eixo diferente do que o problema pede. I depende do eixo: use o teorema dos eixos paralelos para trocar do centro de massa para outro eixo.",
+        "Dizer que um corpo que rola sem deslizar tem o ponto de contato com velocidade v. Nesse instante, o ponto de contato está em repouso em relação ao solo (e o centro se move com v = ωR)."
+      ],
+      "exercicios": [
+        {
+          "nivel": "fácil",
+          "q": "Uma roda gira a 120 rpm. Qual é a sua velocidade angular em rad/s e a velocidade linear de um ponto a 0,30 m do eixo?",
+          "r": "ω = 120 × 2π/60 = 4π ≈ 12,6 rad/s. v = ωr = 12,6 × 0,30 ≈ 3,8 m/s."
+        },
+        {
+          "nivel": "médio",
+          "q": "Um cilindro maciço (I = ½MR²) rola sem deslizar em um plano inclinado de 30°. Qual é a aceleração do centro de massa (g = 9,8 m/s²)?",
+          "r": "Para um corpo que rola, a = g sen θ/(1 + I/(MR²)). Com I/(MR²) = 1/2: a = g sen 30°/1,5 = 4,9/1,5 ≈ 3,3 m/s², menor que os 4,9 m/s² de um bloco que desliza sem atrito, porque parte da energia vai para a rotação."
+        },
+        {
+          "nivel": "difícil",
+          "q": "Uma barra uniforme de 3,0 kg e comprimento 1,0 m pode girar sem atrito em torno de uma extremidade fixa. Ela é solta do repouso na horizontal. Calcule a aceleração angular inicial e a velocidade angular quando passa pela vertical (g = 9,8 m/s²).",
+          "r": "I = ML²/3 = 3,0 × 1,0/3 = 1,0 kg·m². Torque inicial do peso (aplicado no centro, a L/2): τ = M g L/2 = 14,7 N·m. α = τ/I = 14,7 rad/s². Na vertical, o centro de massa desceu L/2: ½ I ω² = M g L/2 → ω² = M g L/I = 3,0 × 9,8 × 1,0/1,0 = 29,4 → ω ≈ 5,4 rad/s."
+        }
+      ],
+      "questoes": [
+        {
+          "q": "Uma patinadora gira com os braços abertos e depois os recolhe. O que acontece com a velocidade angular e com o momento angular?",
+          "alts": [
+            "ω aumenta e L aumenta",
+            "ω diminui e L se conserva",
+            "ω aumenta e L se conserva",
+            "ω se conserva e L aumenta",
+            "Os dois se conservam"
+          ],
+          "c": 2,
+          "com": "Sem torque externo, L = Iω se conserva. Como I diminui, ω aumenta. A pegadinha é confundir ‘momento angular’ com ‘velocidade angular’."
+        },
+        {
+          "q": "Qual corpo tem o maior momento de inércia, com a mesma massa M e o mesmo raio R, girando em torno do eixo central?",
+          "alts": [
+            "Esfera maciça",
+            "Disco maciço",
+            "Aro fino",
+            "Todos o mesmo",
+            "Esfera oca fina"
+          ],
+          "c": 2,
+          "com": "Quanto mais a massa está longe do eixo, maior I. O aro (I = MR²) concentra toda a massa em R. Disco: ½MR²; esfera maciça: 2/5 MR²."
+        },
+        {
+          "q": "Um cilindro e um bloco liso partem juntos do repouso do topo de um plano inclinado, o cilindro rolando sem deslizar. Quem chega primeiro à base?",
+          "alts": [
+            "O cilindro",
+            "O bloco",
+            "Chegam juntos",
+            "Depende das massas",
+            "Depende dos raios"
+          ],
+          "c": 1,
+          "com": "No bloco, toda a energia vira translação; no cilindro, parte vira rotação, e a aceleração do centro é menor: g sen θ/(1 + I/MR²). Massa e raio cancelam, e só a forma importa."
+        },
+        {
+          "q": "Qual é a unidade de torque no SI, e com qual grandeza ela costuma ser confundida?",
+          "alts": [
+            "N·m, confundida com o joule",
+            "N/m, confundida com a constante da mola",
+            "kg·m/s, confundida com o momento",
+            "J/s, confundida com o watt",
+            "N·s, confundida com o impulso"
+          ],
+          "c": 0,
+          "com": "Torque = força × braço de alavanca, em N·m. Tem a mesma dimensão do joule, mas não é energia, e por isso é bom escrever ‘N·m’ para o torque e ‘J’ só para energia."
+        }
+      ],
+      "cards": [
+        {
+          "f": "Segunda lei da rotação",
+          "v": "τ_ext = I α (e, em geral, τ = dL/dt)."
+        },
+        {
+          "f": "Momento de inércia: aro, disco e esfera maciça (eixo central)",
+          "v": "MR², ½MR² e (2/5)MR²."
+        },
+        {
+          "f": "Teorema dos eixos paralelos",
+          "v": "I = I_cm + M d²."
+        },
+        {
+          "f": "Quando L se conserva?",
+          "v": "Quando o torque externo resultante é nulo."
+        },
+        {
+          "f": "Rolamento sem deslizar",
+          "v": "v_cm = ωR; o ponto de contato com o solo está em repouso naquele instante."
+        }
+      ],
+      "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 10 e 11 (Rotação; Rolagem, torque e momento angular); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 10 e 11; Taylor, Mecânica Clássica, capítulo 10.",
+      "video": ""
+    },
+    {
+      "t": "Gravitação",
+      "min": 28,
+      "intro": "A lei da gravitação universal unifica a queda de uma maçã e o movimento dos planetas. Com ela, e com energia e momento angular, saem as leis de Kepler, a velocidade de escape e o projeto de qualquer missão espacial.",
+      "secoes": [
+        {
+          "h": "A lei da gravitação universal",
+          "p": [
+            "Newton propôs que duas massas se atraem com uma força proporcional ao produto das massas e inversamente proporcional ao quadrado da distância entre os centros: F = G M m/r², com G = 6,674×10⁻¹¹ N·m²/kg². A força é central, sempre ao longo da reta que liga as partículas, e vale em módulo igual para ambas (terceira lei). Para esferas homogêneas, o teorema das cascas garante que tudo se passa como se a massa estivesse concentrada no centro.",
+            "A aceleração gravitacional a uma distância r do centro de um corpo de massa M é g(r) = G M/r². Na superfície da Terra, com M = 5,972×10²⁴ kg e R = 6,371×10⁶ m, dá g ≈ 9,8 m/s². Ela cai com o quadrado da distância: a 400 km de altitude (onde orbita a Estação Espacial) ainda vale ≈ 8,7 m/s², cerca de 89% do valor no chão. Os astronautas flutuam porque estão em queda livre, e não porque a gravidade desapareceu.",
+            "Dentro de uma esfera homogênea, só a massa interna ao raio r contribui, e g cresce linearmente com r até a superfície. Esse é o resultado do teorema das cascas: a casca externa não exerce força líquida no interior. Em escala cósmica, a gravitação é a única interação relevante, porque a matéria é neutra e as demais forças têm alcance curto."
+          ]
+        },
+        {
+          "h": "Energia potencial gravitacional e velocidade de escape",
+          "p": [
+            "A força gravitacional é conservativa, e a energia potencial associada é U(r) = −G M m/r, tomando U = 0 no infinito. O sinal negativo indica um estado ligado: para afastar o corpo até o infinito é preciso fornecer energia. Perto da superfície, a diferença ΔU = G M m (1/R − 1/(R + h)) ≈ m g h para h ≪ R, o que recupera a fórmula usual.",
+            "A velocidade de escape é aquela para a qual a energia total é zero: ½ m v² − G M m/R = 0, logo v_esc = √(2GM/R). Para a Terra, ≈ 11,2 km/s, para a Lua, ≈ 2,4 km/s e para Júpiter, ≈ 59,5 km/s. Ela vale para qualquer massa do projétil, e independe da direção. É por isso que corpos de baixa gravidade perdem a atmosfera: se a velocidade térmica das moléculas se aproxima da de escape, o gás vai embora.",
+            "A velocidade de uma órbita circular de raio r vem de igualar a gravidade à centrípeta: G M m/r² = m v²/r, logo v_circ = √(GM/r), e v_esc = √2 · v_circ. Para a órbita baixa da Terra, v_circ ≈ 7,7 km/s e o período é de 92 minutos. A energia total de uma órbita circular é E = −G M m/(2r): negativa, e igual a metade da potencial. Para um objeto numa órbita elíptica de semieixo a, E = −G M m/(2a)."
+          ]
+        },
+        {
+          "h": "As leis de Kepler como consequência",
+          "p": [
+            "As três leis empíricas de Kepler seguem da gravitação newtoniana. A primeira: as órbitas ligadas são elipses (ou círculos), com o corpo central em um dos focos; as de energia zero são parábolas e as de energia positiva, hipérboles. A segunda: como a força é central, o torque em relação ao Sol é nulo e o momento angular se conserva, o que significa que a linha Sol-planeta varre áreas iguais em tempos iguais (dA/dt = L/2m).",
+            "A terceira lei sai da órbita circular e se generaliza às elípticas: T² = 4π² a³/(G M). Para o Sistema Solar, com T em anos e a em unidades astronômicas, T² = a³. Ela permite medir a massa de qualquer corpo central a partir da órbita de um satélite: a Terra em torno do Sol dá M_Sol ≈ 2,0×10³⁰ kg, e a Lua em torno da Terra dá M_Terra ≈ 6×10²⁴ kg.",
+            "Um caso importante é o da órbita geoestacionária: período igual ao da rotação da Terra (86 164 s), o que dá um raio de 42 164 km (altitude de cerca de 35 800 km) e faz o satélite ficar parado no céu, sobre o equador. Sem ela, não haveria televisão por satélite nem boa parte das telecomunicações modernas. Missões a outros planetas usam transferências elípticas (de Hohmann), que minimizam o combustível."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "f": "F = G M m / r²",
+          "d": "lei da gravitação universal; G = 6,674×10⁻¹¹ N·m²/kg²"
+        },
+        {
+          "f": "g(r) = G M / r²",
+          "d": "aceleração gravitacional a uma distância r do centro"
+        },
+        {
+          "f": "U(r) = −G M m / r",
+          "d": "energia potencial gravitacional (zero no infinito)"
+        },
+        {
+          "f": "v<sub>esc</sub> = √(2GM/R)  ·  v<sub>circ</sub> = √(GM/r)",
+          "d": "velocidade de escape e velocidade de órbita circular"
+        },
+        {
+          "f": "T² = 4π² a³ / (G M)",
+          "d": "terceira lei de Kepler com a constante determinada"
+        }
+      ],
+      "exemplos": [
+        {
+          "q": "Calcule a aceleração gravitacional a 400 km de altitude (G M_Terra = 3,986×10¹⁴ m³/s², R_Terra = 6371 km).",
+          "r": "r = 6371 + 400 = 6771 km = 6,771×10⁶ m. g = G M/r² = 3,986×10¹⁴ / (6,771×10⁶)² = 3,986×10¹⁴ / 4,585×10¹³ ≈ 8,69 m/s². É cerca de 89% do valor no chão, não zero: a ‘ausência de peso’ vem da queda livre."
+        },
+        {
+          "q": "Determine o raio da órbita geoestacionária, sabendo que o período é 86 164 s (G M_Terra = 3,986×10¹⁴ m³/s²).",
+          "r": "Da terceira lei: r³ = G M T²/(4π²) = 3,986×10¹⁴ × (86 164)² / 39,48. (86 164)² ≈ 7,424×10⁹. Então r³ ≈ 3,986×10¹⁴ × 7,424×10⁹ / 39,48 ≈ 7,50×10²². r = (7,50×10²²)^(1/3) ≈ 4,22×10⁷ m = 42 200 km. Altitude: 42 200 − 6371 ≈ 35 800 km."
+        }
+      ],
+      "erros": [
+        "Achar que não há gravidade em órbita. A 400 km, g ainda é ≈ 8,7 m/s². Os astronautas flutuam porque, junto com a nave, estão em queda livre.",
+        "Usar a altitude no lugar da distância ao centro. Em g = GM/r² e nas fórmulas orbitais, r é medido a partir do centro do planeta: r = R + h.",
+        "Usar U = m g h para grandes alturas. Essa fórmula é a aproximação de U = −GMm/r para h ≪ R; em escalas orbitais, é preciso usar a expressão completa."
+      ],
+      "exercicios": [
+        {
+          "nivel": "fácil",
+          "q": "A aceleração gravitacional na superfície da Lua é cerca de 1,62 m/s². Qual é o peso, na Lua, de um astronauta de 60 kg?",
+          "r": "P = m g_L = 60 × 1,62 ≈ 97 N (cerca de 10 kgf), enquanto na Terra seria 588 N. A massa é a mesma, 60 kg."
+        },
+        {
+          "nivel": "médio",
+          "q": "Calcule a velocidade de escape de Marte (G M = 4,283×10¹³ m³/s², R = 3390 km).",
+          "r": "v_esc = √(2GM/R) = √(2 × 4,283×10¹³ / 3,390×10⁶) = √(2,527×10⁷) ≈ 5,0×10³ m/s, isto é, cerca de 5,0 km/s. É menos da metade da velocidade de escape da Terra (11,2 km/s)."
+        },
+        {
+          "nivel": "difícil",
+          "q": "O cometa Halley tem periélio de 0,586 UA e afélio de 35,1 UA. Estime o período orbital e a razão entre as velocidades no periélio e no afélio.",
+          "r": "Semieixo maior: a = (0,586 + 35,1)/2 ≈ 17,8 UA. Terceira lei, com T em anos: T = a^(3/2) = 17,8^1,5 ≈ 75 anos. Conservação do momento angular (força central): r_p v_p = r_a v_a → v_p/v_a = r_a/r_p = 35,1/0,586 ≈ 60. No periélio, o cometa é 60 vezes mais rápido que no afélio."
+        }
+      ],
+      "questoes": [
+        {
+          "q": "Se a distância entre dois corpos dobra, a força gravitacional entre eles:",
+          "alts": [
+            "dobra",
+            "cai pela metade",
+            "cai para um quarto",
+            "cai para um oitavo",
+            "quadruplica"
+          ],
+          "c": 2,
+          "com": "F ∝ 1/r², então r → 2r dá F → F/4. A pegadinha é responder ‘metade’, tratando a lei como inversa simples."
+        },
+        {
+          "q": "Qual é a razão entre a velocidade de escape e a velocidade de órbita circular rasante (mesmo corpo central)?",
+          "alts": [
+            "1",
+            "√2",
+            "2",
+            "1/√2",
+            "4"
+          ],
+          "c": 1,
+          "com": "v_esc = √(2GM/R) e v_circ = √(GM/R), então v_esc/v_circ = √2 ≈ 1,41. Para a Terra: 11,2 km/s ÷ 7,9 km/s."
+        },
+        {
+          "q": "Um planeta em órbita elíptica passa mais rápido no periélio do que no afélio. Qual princípio explica isso?",
+          "alts": [
+            "Conservação do momento linear",
+            "Conservação da energia cinética",
+            "Terceira lei de Kepler",
+            "Conservação do momento angular",
+            "A lei de Hooke"
+          ],
+          "c": 3,
+          "com": "A força é central, então não há torque em relação ao Sol e L = m r v é constante: r menor implica v maior (segunda lei de Kepler)."
+        },
+        {
+          "q": "Quanto vale a energia mecânica de um satélite em órbita circular de raio r em torno de uma massa M?",
+          "alts": [
+            "+GMm/(2r)",
+            "−GMm/r",
+            "+GMm/r",
+            "−GMm/(2r)",
+            "Zero"
+          ],
+          "c": 3,
+          "com": "K = GMm/(2r) e U = −GMm/r, então E = K + U = −GMm/(2r). O sinal negativo caracteriza o estado ligado. Quem responde −GMm/r esqueceu a energia cinética."
+        }
+      ],
+      "cards": [
+        {
+          "f": "Lei da gravitação universal",
+          "v": "F = G M m/r², com G = 6,674×10⁻¹¹ N·m²/kg²."
+        },
+        {
+          "f": "Velocidade de escape da Terra",
+          "v": "≈ 11,2 km/s; v_esc = √(2GM/R) = √2 · v_circ."
+        },
+        {
+          "f": "Terceira lei de Kepler com a constante",
+          "v": "T² = 4π² a³/(GM); no Sistema Solar, T² = a³ (anos e UA)."
+        },
+        {
+          "f": "Energia total de uma órbita de semieixo a",
+          "v": "E = −GMm/(2a), negativa para órbitas ligadas."
+        },
+        {
+          "f": "Por que a segunda lei de Kepler vale?",
+          "v": "A força é central, o torque é nulo e o momento angular se conserva."
+        }
+      ],
+      "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 2, capítulo 13 (Gravitação); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulo 9; Taylor, Mecânica Clássica, capítulo 8.",
+      "video": ""
+    }
+  ]
+}

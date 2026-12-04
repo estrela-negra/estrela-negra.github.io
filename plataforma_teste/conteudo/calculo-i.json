@@ -1,0 +1,841 @@
+{
+ "slug": "calculo-i",
+ "resumo": "Limites e continuidade, derivada e regras, aplicações e otimização, integral com o Teorema Fundamental e técnicas de integração: a ementa de Cálculo I para quem começa Exatas.",
+ "aulas": [
+  {
+   "t": "Limites e continuidade",
+   "min": 26,
+   "intro": "O limite é a ideia que separa a álgebra do cálculo: ele dá sentido a «o valor para o qual f(x) tende» mesmo quando a função não está definida no ponto. É a base da derivada, da integral e de toda a análise.",
+   "secoes": [
+    {
+     "h": "A ideia de limite",
+     "p": [
+      "Para saber a velocidade de um carro num instante, você não pode dividir distância por tempo, porque num instante o tempo percorrido é zero e a conta vira 0/0. A saída é olhar intervalos cada vez menores e ver para onde a razão tende. Esse valor para o qual ela se aproxima é o <b>limite</b>.",
+      "Escrevemos lim<sub>x→a</sub> f(x) = L quando f(x) fica tão próximo de L quanto se queira, desde que x esteja suficientemente próximo de a, sem precisar ser igual a a. O valor de f em a é irrelevante para o limite. Isso permite falar do limite de (x² − 4)/(x − 2) em x = 2, onde a função nem existe, e concluir que vale 4.",
+      "A definição rigorosa usa ε e δ: para todo ε > 0 existe δ > 0 tal que 0 < |x − a| < δ implica |f(x) − L| < ε. Você não precisa dominá-la para calcular limites no dia a dia, mas ela é a garantia de que «tão perto quanto se queira» tem significado preciso."
+     ]
+    },
+    {
+     "h": "Calculando limites",
+     "p": [
+      "Se a função é composta de polinômios, raízes, senos, exponenciais e você está dentro do domínio, basta substituir. O trabalho começa nas <b>indeterminações</b>, como 0/0. Nelas, o caminho é transformar a expressão: fatorar e cancelar, racionalizar, ou usar limites conhecidos.",
+      "Ferramentas centrais: as propriedades do limite (soma, produto e quociente passam para dentro, quando o denominador não tende a zero), os <b>limites laterais</b> (o limite existe quando os dois laterais existem e coincidem) e o teorema do confronto, que prende uma função entre outras duas com o mesmo limite. Dois limites fundamentais valem em memória: lim sen x / x = 1 (com x em radianos) e lim (1 + 1/x)ˣ = e.",
+      "Exemplo de racionalização: em lim (√(x + 4) − 2)/x com x → 0, multiplique em cima e embaixo por √(x + 4) + 2. O numerador vira x, que cancela com o x do denominador, e sobra 1/(√(x + 4) + 2) → 1/4."
+     ]
+    },
+    {
+     "h": "Limites no infinito e infinitos",
+     "p": [
+      "Quando x cresce sem limite, o que manda numa razão de polinômios é o termo de maior grau. Em (3x² − x)/(2x² + 5), dividir tudo por x² mostra que o limite é 3/2. Se o grau do numerador é menor, o limite é 0; se maior, a função diverge.",
+      "Quando o limite no infinito é um número finito L, a reta y = L é uma <b>assíntota horizontal</b>. Quando f(x) cresce sem limite perto de um ponto a, escrevemos lim f(x) = ±∞, e a reta x = a é uma <b>assíntota vertical</b>. O limite de 1/x em zero não existe: pela direita vai a +∞ e pela esquerda a −∞, e os laterais discordam.",
+      "Na física, limites no infinito aparecem quando perguntamos o que acontece a longo prazo: a velocidade terminal de uma queda com atrito, a carga final de um capacitor, a temperatura de equilíbrio."
+     ]
+    },
+    {
+     "h": "Continuidade e o teorema do valor intermediário",
+     "p": [
+      "Uma função é <b>contínua</b> em a se três condições valem: f(a) existe, o limite em a existe e os dois são iguais. Intuitivamente, é poder desenhar o gráfico sem tirar o lápis do papel. Polinômios, senos, cossenos e exponenciais são contínuos em todo o domínio, e somas, produtos, quocientes e composições de contínuas são contínuas.",
+      "As descontinuidades têm três cores: removível (o limite existe, mas f(a) falta ou está errado, e dá para consertar), de salto (laterais diferentes) e infinita (assíntota vertical). Em função definida por partes, escolha o valor do parâmetro que faz os limites laterais coincidirem.",
+      "O <b>teorema do valor intermediário</b> diz que uma função contínua em [a, b] assume todos os valores entre f(a) e f(b). Em particular, se f(a) e f(b) têm sinais opostos, existe uma raiz entre a e b. Dessa ideia nasce o método da bisseção: calcule o sinal no meio do intervalo e fique com a metade que ainda troca de sinal. A cada passo o intervalo cai à metade, e um computador acha uma raiz com a precisão que você quiser."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "lim<sub>x→a</sub> f(x) = L",
+     "d": "f(x) se aproxima de L quando x se aproxima de a (sem precisar atingir a)"
+    },
+    {
+     "f": "lim<sub>x→0</sub> sen x / x = 1",
+     "d": "limite fundamental trigonométrico, com x em radianos"
+    },
+    {
+     "f": "lim<sub>x→∞</sub> (1 + 1/x)<sup>x</sup> = e",
+     "d": "limite fundamental que define o número e"
+    },
+    {
+     "f": "lim<sub>x→a</sub> f(x) = f(a)",
+     "d": "condição de continuidade em a"
+    },
+    {
+     "f": "f(a)·f(b) < 0 ⇒ existe c ∈ (a, b) com f(c) = 0",
+     "d": "consequência do teorema do valor intermediário"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule lim<sub>x→0</sub> (√(x + 4) − 2)/x.",
+     "r": "Passo 1: substituindo, dá 0/0. Passo 2: multiplique em cima e embaixo pelo conjugado √(x + 4) + 2: o numerador vira (x + 4) − 4 = x. Passo 3: a expressão fica x/[x(√(x + 4) + 2)] = 1/(√(x + 4) + 2) para x ≠ 0. Passo 4: com x → 0, o limite é 1/(2 + 2) = 1/4."
+    },
+    {
+     "q": "Para quais valores de k a função f(x) = (x² − 1)/(x − 1) se x ≠ 1, e f(1) = k, é contínua em x = 1?",
+     "r": "Passo 1: para x ≠ 1, f(x) = (x − 1)(x + 1)/(x − 1) = x + 1. Passo 2: lim<sub>x→1</sub> f(x) = 2. Passo 3: a continuidade exige f(1) = k = 2. Para qualquer outro k a descontinuidade é removível (existe limite, mas o valor está errado)."
+    }
+   ],
+   "erros": [
+    "Achar que o limite é o valor da função no ponto. O limite só olha para x perto de a, nunca em a. A função pode estar indefinida em a, ou valer outra coisa, e o limite continuar existindo.",
+    "Cancelar termos que não são fatores. Em (x² − 4)/(x − 2), você pode cancelar (x − 2) <b>depois de fatorar</b> o numerador. Nunca cancele x² com x ou 4 com 2.",
+    "Escrever que lim 1/x = ∞ quando x → 0 sem checar os lados. Pela direita é +∞, pela esquerda é −∞, e o limite bilateral não existe. Também lembre que ∞ não é número: «o limite é ∞» descreve um comportamento, não um valor."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule lim<sub>x→3</sub> (x² − 9)/(x − 3).",
+     "r": "Fatorando, (x − 3)(x + 3)/(x − 3) = x + 3. O limite é 3 + 3 = 6."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule lim<sub>x→∞</sub> (3x² − x)/(2x² + 5) e lim<sub>x→0</sub> sen(5x)/(2x).",
+     "r": "O primeiro: divida tudo por x², fica (3 − 1/x)/(2 + 5/x²) → 3/2. O segundo: sen(5x)/(2x) = (5/2)·[sen(5x)/(5x)] → (5/2)·1 = 5/2."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Mostre que f(x) = x³ + x − 1 tem uma raiz em (0, 1) e, com dois passos de bisseção, localize-a num intervalo de comprimento 1/4.",
+     "r": "f é polinômio, logo contínua. f(0) = −1 < 0 e f(1) = 1 > 0, então pelo TVI há raiz em (0, 1). Passo 1: ponto médio 0,5: f(0,5) = 0,125 + 0,5 − 1 = −0,375 < 0, a raiz está em (0,5; 1). Passo 2: ponto médio 0,75: f(0,75) = 0,4219 + 0,75 − 1 = 0,1719 > 0, a raiz está em (0,5; 0,75), de comprimento 0,25."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Quanto vale lim<sub>x→2</sub> (x² − 4)/(x − 2)?",
+     "alts": [
+      "0",
+      "2",
+      "4",
+      "não existe",
+      "∞"
+     ],
+     "c": 2,
+     "com": "Fatorando, (x − 2)(x + 2)/(x − 2) = x + 2 para x ≠ 2, e o limite é 4. A pegadinha é concluir que 0/0 significa «não existe»: é indeterminação, e precisa ser trabalhada."
+    },
+    {
+     "q": "Quanto vale lim<sub>x→0</sub> sen(3x)/x?",
+     "alts": [
+      "0",
+      "1",
+      "1/3",
+      "3",
+      "não existe"
+     ],
+     "c": 3,
+     "com": "sen(3x)/x = 3·[sen(3x)/(3x)] → 3·1 = 3. Quem aplica direto o limite fundamental sem ajustar o argumento responde 1."
+    },
+    {
+     "q": "Sobre lim<sub>x→0</sub> 1/x, é correto afirmar que:",
+     "alts": [
+      "vale 0",
+      "vale +∞",
+      "vale −∞",
+      "não existe, pois os limites laterais são diferentes",
+      "vale 1"
+     ],
+     "c": 3,
+     "com": "Pela direita, 1/x → +∞; pela esquerda, 1/x → −∞. Como os laterais não coincidem, o limite bilateral não existe."
+    },
+    {
+     "q": "Quanto vale lim<sub>x→∞</sub> (5x² + x)/(x³ + 1)?",
+     "alts": [
+      "5",
+      "0",
+      "∞",
+      "1",
+      "5/3"
+     ],
+     "c": 1,
+     "com": "O grau do denominador (3) é maior que o do numerador (2), então a razão tende a 0. Dividindo tudo por x³, o numerador vira 5/x + 1/x² → 0 e o denominador → 1."
+    }
+   ],
+   "cards": [
+    {
+     "f": "O que significa lim<sub>x→a</sub> f(x) = L?",
+     "v": "f(x) fica tão perto de L quanto se queira quando x está perto de a, x ≠ a."
+    },
+    {
+     "f": "Quando o limite bilateral existe?",
+     "v": "Quando os dois limites laterais existem e são iguais."
+    },
+    {
+     "f": "Limite fundamental trigonométrico",
+     "v": "lim<sub>x→0</sub> sen x / x = 1 (x em radianos)."
+    },
+    {
+     "f": "Três condições de continuidade em a",
+     "v": "f(a) existe, o limite existe e lim f(x) = f(a)."
+    },
+    {
+     "f": "O que garante o teorema do valor intermediário?",
+     "v": "Função contínua em [a, b] assume todo valor entre f(a) e f(b); sinais opostos nas pontas implicam raiz."
+    }
+   ],
+   "le": "Stewart, Cálculo, vol. 1, cap. 2 (limites e derivadas); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 3 a 5 (limite e continuidade).",
+   "video": ""
+  },
+  {
+   "t": "Derivada e regras de derivação",
+   "min": 28,
+   "intro": "A derivada mede a taxa de variação instantânea: velocidade, aceleração, a inclinação de uma curva, a rapidez com que uma população cresce. As regras de derivação transformam esse limite em uma técnica de rotina.",
+   "secoes": [
+    {
+     "h": "Definição e interpretação",
+     "p": [
+      "A derivada de f no ponto x é f′(x) = lim<sub>h→0</sub> [f(x + h) − f(x)]/h, o limite da taxa média de variação em intervalos cada vez menores. Geometricamente, é a inclinação da reta tangente ao gráfico no ponto. Fisicamente, se s(t) é a posição, s′(t) é a velocidade instantânea e s″(t) é a aceleração.",
+      "Veja a definição funcionando: para f(x) = x², [(x + h)² − x²]/h = (2xh + h²)/h = 2x + h, que tende a 2x quando h → 0. Logo (x²)′ = 2x. Essa conta, repetida para cada função, seria insuportável, e por isso existem as regras.",
+      "Uma função é derivável em x se o limite existe. Derivável implica contínua, mas o contrário falha: f(x) = |x| é contínua em 0, mas tem um bico, e a derivada ali não existe (as inclinações laterais valem −1 e +1)."
+     ]
+    },
+    {
+     "h": "As regras básicas",
+     "p": [
+      "Potência: (xⁿ)′ = n·xⁿ⁻¹, valendo para qualquer expoente real. Constante: a derivada é zero. Linearidade: (cf + g)′ = c·f′ + g′. Com só isso se derivam todos os polinômios: (4x³ − 2x + 7)′ = 12x² − 2.",
+      "Produto: (fg)′ = f′g + fg′. Note que a derivada do produto <b>não</b> é o produto das derivadas. Quociente: (f/g)′ = (f′g − fg′)/g². Quando possível, reescreva o quociente como produto com expoente negativo para ter uma regra a menos.",
+      "Tabela que você precisa saber de cor: (sen x)′ = cos x, (cos x)′ = −sen x, (tg x)′ = sec²x, (eˣ)′ = eˣ, (aˣ)′ = aˣ ln a, (ln x)′ = 1/x. Todas, com exceção das triviais, dependem de x estar em radianos nas funções trigonométricas."
+     ]
+    },
+    {
+     "h": "Regra da cadeia e derivação implícita",
+     "p": [
+      "A regra da cadeia trata de funções compostas: [f(g(x))]′ = f′(g(x))·g′(x). Em palavras, derive a de fora, mantendo a de dentro, e multiplique pela derivada da de dentro. Em y = sen(x²), a de fora é seno e a de dentro é x²: y′ = cos(x²)·2x. Em notação de Leibniz fica quase óbvio: dy/dx = (dy/du)·(du/dx).",
+      "Funções complicadas são camadas empilhadas, e a cadeia é aplicada de fora para dentro, camada por camada. Em y = e<sup>sen 3x</sup>, derive o exponencial (que repete a si mesmo), multiplique por cos 3x e por 3.",
+      "Na <b>derivação implícita</b>, a relação entre x e y não está resolvida para y, como em x² + y² = 25. Derive os dois lados em relação a x, lembrando que y depende de x: 2x + 2y·y′ = 0, logo y′ = −x/y. No ponto (3, 4), a inclinação da circunferência vale −3/4."
+     ]
+    },
+    {
+     "h": "Aplicação: velocidade, aceleração e taxas",
+     "p": [
+      "Se a posição de uma partícula é s(t) = t³ − 6t² + 9t (em metros, com t em segundos), a velocidade é v(t) = 3t² − 12t + 9 = 3(t − 1)(t − 3) e a aceleração é a(t) = 6t − 12. A partícula para em t = 1 s e t = 3 s, e a aceleração é −6 m/s² no primeiro instante e +6 m/s² no segundo. A derivada responde a perguntas como «em que instante ela inverte o movimento?».",
+      "Qualquer grandeza que depende do tempo tem uma taxa de variação: dT/dt na temperatura, dN/dt na população, dq/dt na carga (a corrente elétrica). Muitas leis físicas são justamente afirmações sobre taxas de variação, como F = dp/dt ou a lei de resfriamento de Newton.",
+      "A reta tangente a y = f(x) em x = a é y = f(a) + f′(a)(x − a). Para y = √x em x = 4: f(4) = 2, f′(4) = 1/(2·2) = 1/4, e a tangente é y = 2 + (x − 4)/4 = x/4 + 1. Essa reta é a melhor aproximação linear de √x perto de 4, e voltará na aula de aplicações."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "f′(x) = lim<sub>h→0</sub> [f(x + h) − f(x)]/h",
+     "d": "definição de derivada: inclinação da tangente e taxa instantânea"
+    },
+    {
+     "f": "(fg)′ = f′g + fg′,  (f/g)′ = (f′g − fg′)/g²",
+     "d": "regras do produto e do quociente"
+    },
+    {
+     "f": "[f(g(x))]′ = f′(g(x))·g′(x)",
+     "d": "regra da cadeia"
+    },
+    {
+     "f": "(xⁿ)′ = n·xⁿ⁻¹,  (eˣ)′ = eˣ,  (ln x)′ = 1/x",
+     "d": "derivadas básicas de potência, exponencial e logaritmo"
+    },
+    {
+     "f": "(sen x)′ = cos x,  (cos x)′ = −sen x",
+     "d": "derivadas de seno e cosseno (x em radianos)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Derive f(x) = x²·e<sup>3x</sup>.",
+     "r": "Passo 1: produto de u = x² e v = e<sup>3x</sup>. Passo 2: u′ = 2x e, pela cadeia, v′ = 3e<sup>3x</sup>. Passo 3: f′ = u′v + uv′ = 2x·e<sup>3x</sup> + x²·3e<sup>3x</sup> = x·e<sup>3x</sup>(2 + 3x)."
+    },
+    {
+     "q": "Encontre a equação da reta tangente a y = √x no ponto de abscissa x = 4.",
+     "r": "Passo 1: o ponto é (4, √4) = (4, 2). Passo 2: y′ = 1/(2√x), logo y′(4) = 1/4. Passo 3: y − 2 = (1/4)(x − 4), isto é, y = x/4 + 1. Conferência: em x = 4, y = 2."
+    }
+   ],
+   "erros": [
+    "Derivar o produto como (fg)′ = f′g′. Exemplo: (x·x)′ = 2x, mas f′g′ = 1·1 = 1. A regra do produto tem dois termos.",
+    "Esquecer a regra da cadeia: a derivada de sen(3x) é 3·cos(3x), não cos(3x). Sempre pergunte «tem algo dentro além de x?» antes de derivar.",
+    "Aplicar a regra da potência ao exponencial. (eˣ)′ = eˣ, e não x·eˣ⁻¹. Quando a variável está no expoente, a regra da potência não vale."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Derive f(x) = 4x³ − 2x + 7.",
+     "r": "f′(x) = 12x² − 2."
+    },
+    {
+     "nivel": "médio",
+     "q": "Derive y = sen(x²)/x.",
+     "r": "Quociente com u = sen(x²) e v = x. Pela cadeia, u′ = 2x·cos(x²) e v′ = 1. Então y′ = [2x·cos(x²)·x − sen(x²)·1]/x² = [2x²·cos(x²) − sen(x²)]/x²."
+    },
+    {
+     "nivel": "difícil",
+     "q": "A posição de uma partícula é s(t) = t³ − 6t² + 9t. Determine quando ela para, onde está nesses instantes e qual a aceleração neles.",
+     "r": "v(t) = 3t² − 12t + 9 = 3(t − 1)(t − 3) = 0 em t = 1 s e t = 3 s. Posições: s(1) = 1 − 6 + 9 = 4 m e s(3) = 27 − 54 + 27 = 0 m. Aceleração: a(t) = 6t − 12, então a(1) = −6 m/s² e a(3) = +6 m/s²."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual a derivada de f(x) = ln(x² + 1)?",
+     "alts": [
+      "1/(x² + 1)",
+      "2x/(x² + 1)",
+      "2x·ln(x² + 1)",
+      "1/(2x)",
+      "(x² + 1)/2x"
+     ],
+     "c": 1,
+     "com": "Cadeia: a de fora é ln, cuja derivada é 1/u; multiplicada pela derivada da de dentro, 2x. Resultado: 2x/(x² + 1). Esquecer o 2x é o erro típico."
+    },
+    {
+     "q": "A derivada de y = cos(3x) é:",
+     "alts": [
+      "−sen(3x)",
+      "3 sen(3x)",
+      "−3 sen(3x)",
+      "sen(3x)",
+      "−3 cos(3x)"
+     ],
+     "c": 2,
+     "com": "(cos u)′ = −sen u·u′, com u = 3x e u′ = 3. Logo −3 sen(3x). Falta o fator 3 ou falta o sinal nas outras opções."
+    },
+    {
+     "q": "Qual a inclinação da reta tangente a y = x³ em x = 2?",
+     "alts": [
+      "6",
+      "8",
+      "12",
+      "3",
+      "2"
+     ],
+     "c": 2,
+     "com": "y′ = 3x², e em x = 2 vale 3·4 = 12. O valor 8 é o próprio y(2), que não é a inclinação."
+    },
+    {
+     "q": "A derivada de y = e<sup>2x</sup> é:",
+     "alts": [
+      "e<sup>2x</sup>",
+      "2e<sup>x</sup>",
+      "2x·e<sup>2x − 1</sup>",
+      "2e<sup>2x</sup>",
+      "e<sup>2x</sup>·ln 2"
+     ],
+     "c": 3,
+     "com": "Cadeia: (e<sup>u</sup>)′ = e<sup>u</sup>·u′ com u = 2x, resultando em 2e<sup>2x</sup>. A opção 2x·e<sup>2x − 1</sup> é a regra da potência aplicada por engano."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Definição da derivada",
+     "v": "f′(x) = lim<sub>h→0</sub> [f(x + h) − f(x)]/h."
+    },
+    {
+     "f": "Regra do produto",
+     "v": "(fg)′ = f′g + fg′."
+    },
+    {
+     "f": "Regra da cadeia",
+     "v": "[f(g(x))]′ = f′(g(x))·g′(x): derive a de fora e multiplique pela de dentro."
+    },
+    {
+     "f": "Derivadas de seno e cosseno",
+     "v": "(sen x)′ = cos x; (cos x)′ = −sen x."
+    },
+    {
+     "f": "Reta tangente em x = a",
+     "v": "y = f(a) + f′(a)(x − a)."
+    }
+   ],
+   "le": "Stewart, Cálculo, vol. 1, cap. 3 (regras de derivação); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 6 a 9 (derivada e regras).",
+   "video": ""
+  },
+  {
+   "t": "Aplicações da derivada e otimização",
+   "min": 28,
+   "intro": "Com a derivada você descobre onde uma função cresce, onde atinge o máximo e quanto uma grandeza muda quando outra muda. É assim que se projeta a lata que gasta menos material, se acha o ângulo de maior alcance e se resolve problema de taxas.",
+   "secoes": [
+    {
+     "h": "Crescimento, extremos e concavidade",
+     "p": [
+      "O sinal de f′ conta a história do gráfico: se f′ > 0 num intervalo, f cresce; se f′ < 0, decresce. Um <b>ponto crítico</b> é onde f′(x) = 0 ou f′ não existe, e os extremos locais só podem estar nos pontos críticos. Isso reduz a busca por máximos e mínimos a resolver f′(x) = 0.",
+      "Para classificar um ponto crítico, use o <b>teste da segunda derivada</b>. Se f′(c) = 0 e f″(c) > 0, a curva é côncava para cima e c é mínimo local. Se f″(c) < 0, é máximo local. Se f″(c) = 0, o teste é inconclusivo: f(x) = x³ tem f′(0) = 0 e f″(0) = 0, e 0 nem é máximo nem mínimo, é um ponto de inflexão.",
+      "Em um intervalo fechado [a, b], uma função contínua sempre tem máximo e mínimo absolutos (teorema de Weierstrass). Para achá-los, compare os valores de f nos pontos críticos <b>e nas extremidades</b>. Esquecer as extremidades é o erro clássico."
+     ]
+    },
+    {
+     "h": "Problemas de otimização",
+     "p": [
+      "Otimizar é achar o melhor valor de uma grandeza sob uma restrição. O roteiro é sempre o mesmo: desenhe a situação e dê nomes às variáveis, escreva a grandeza a otimizar, use a restrição para ficar com uma só variável, derive e iguale a zero, confira se é máximo ou mínimo e responda com unidades.",
+      "Exemplo: com 200 m de cerca, queremos o maior retângulo possível junto a um rio, que não precisa de cerca. Seja x cada lado perpendicular ao rio. O lado paralelo é 200 − 2x, e a área é A = x(200 − 2x). A′ = 200 − 4x = 0 dá x = 50, e A″ = −4 < 0 confirma máximo. O retângulo é 50 m × 100 m, com área 5 000 m².",
+      "Exemplo de engenharia: uma lata cilíndrica de 1 litro (1 000 cm³) com área mínima. Com V = πr²h = 1 000, a área é A = 2πr² + 2πrh = 2πr² + 2 000/r. Derivando, A′ = 4πr − 2 000/r² = 0 leva a r³ = 500/π ≈ 159,2, isto é, r ≈ 5,42 cm e h ≈ 10,83 cm, ou seja, h = 2r. A lata de menor custo tem altura igual ao diâmetro."
+     ]
+    },
+    {
+     "h": "Taxas relacionadas e linearização",
+     "p": [
+      "Em <b>taxas relacionadas</b>, duas grandezas variam no tempo e estão ligadas por uma equação. Derive a equação em relação a t pela regra da cadeia. Exemplo: um balão esférico é enchido a 100 cm³/s. De V = (4/3)πr³ tira-se dV/dt = 4πr²·dr/dt. Quando r = 10 cm, dr/dt = 100/(4π·100) = 1/(4π) ≈ 0,08 cm/s. Quanto maior o balão, mais devagar o raio cresce.",
+      "A <b>linearização</b> troca a função por sua tangente perto de um ponto: f(x) ≈ L(x) = f(a) + f′(a)(x − a). Para √4,1, use a = 4: √4,1 ≈ 2 + (1/4)(0,1) = 2,025. O valor exato é 2,02485, então o erro é da ordem de 10⁻⁴. É o que está por trás da aproximação sen θ ≈ θ para ângulos pequenos, usada no pêndulo.",
+      "A <b>regra de L'Hôpital</b> resolve indeterminações 0/0 ou ∞/∞: o limite do quociente é o limite do quociente das derivadas, se esse existir. Em lim (eˣ − 1)/x com x → 0, deriva-se em cima e embaixo: eˣ/1 → 1."
+     ]
+    },
+    {
+     "h": "Aplicação: lançamento e custo mínimo",
+     "p": [
+      "No lançamento de um projétil com velocidade v₀ e ângulo θ, sem resistência do ar, o alcance horizontal é R(θ) = v₀² sen 2θ / g. Para maximizar em θ, derive: R′ = 2v₀² cos 2θ / g = 0 dá cos 2θ = 0, logo 2θ = 90° e θ = 45°. O alcance máximo é v₀²/g. Com v₀ = 20 m/s e g = 9,8 m/s², sai R ≈ 40,8 m.",
+      "O mesmo raciocínio de otimização aparece em economia (custo mínimo, lucro máximo), em ótica (princípio de Fermat: a luz toma o caminho de menor tempo, o que dá a lei de Snell) e em física (equilíbrio estável é um mínimo de energia potencial, com U″ > 0).",
+      "Sempre verifique se a resposta faz sentido físico. Se o ponto crítico dá uma dimensão negativa, o máximo está numa extremidade do domínio permitido."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "f′(c) = 0,  f″(c) > 0 ⇒ mínimo local",
+     "d": "teste da segunda derivada (f″(c) < 0 dá máximo local)"
+    },
+    {
+     "f": "L(x) = f(a) + f′(a)(x − a)",
+     "d": "linearização de f perto de x = a"
+    },
+    {
+     "f": "lim f/g = lim f′/g′",
+     "d": "regra de L'Hôpital para 0/0 ou ∞/∞, se o último limite existir"
+    },
+    {
+     "f": "f(b) − f(a) = f′(c)(b − a)",
+     "d": "teorema do valor médio: existe c entre a e b com essa igualdade"
+    },
+    {
+     "f": "dV/dt = (dV/dr)·(dr/dt)",
+     "d": "regra da cadeia aplicada a taxas relacionadas"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Com 200 m de cerca, queremos cercar um retângulo junto a um rio (o lado do rio não precisa de cerca). Quais as dimensões de área máxima?",
+     "r": "Passo 1: seja x cada lado perpendicular ao rio; o lado paralelo mede 200 − 2x. Passo 2: A(x) = x(200 − 2x) = 200x − 2x², com 0 < x < 100. Passo 3: A′ = 200 − 4x = 0 → x = 50. Passo 4: A″ = −4 < 0, então é máximo. Resposta: 50 m por 100 m, com área de 5 000 m²."
+    },
+    {
+     "q": "Um balão esférico é enchido a 100 cm³/s. Com que rapidez o raio cresce quando r = 10 cm?",
+     "r": "Passo 1: V = (4/3)πr³. Passo 2: derive em t: dV/dt = 4πr²·dr/dt. Passo 3: substitua dV/dt = 100 e r = 10: 100 = 4π·100·dr/dt. Passo 4: dr/dt = 1/(4π) ≈ 0,080 cm/s."
+    }
+   ],
+   "erros": [
+    "Achar que f′(c) = 0 garante máximo ou mínimo. Em f(x) = x³, f′(0) = 0 e não há extremo. Sempre classifique o ponto com o teste da segunda derivada ou pelo sinal de f′.",
+    "Em intervalo fechado, esquecer de testar as extremidades. O máximo absoluto de f(x) = x em [0, 3] está em x = 3, onde f′ nunca se anula.",
+    "Em taxas relacionadas, substituir os valores numéricos <b>antes</b> de derivar em relação ao tempo. Primeiro derive a equação geral em t, depois substitua os valores do instante pedido."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Encontre o ponto crítico de f(x) = x² − 6x + 1 e classifique-o.",
+     "r": "f′(x) = 2x − 6 = 0 → x = 3. f″ = 2 > 0, então é um mínimo local, com f(3) = 9 − 18 + 1 = −8."
+    },
+    {
+     "nivel": "médio",
+     "q": "Encontre e classifique os pontos críticos de f(x) = x³ − 3x.",
+     "r": "f′(x) = 3x² − 3 = 0 → x = ±1. f″(x) = 6x. Em x = −1, f″ = −6 < 0, máximo local com f(−1) = 2. Em x = 1, f″ = 6 > 0, mínimo local com f(1) = −2."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Qual a lata cilíndrica de 1 litro (1 000 cm³) de menor área total? Dê r e h.",
+     "r": "V = πr²h = 1 000 → h = 1 000/(πr²). A = 2πr² + 2πrh = 2πr² + 2 000/r. A′ = 4πr − 2 000/r² = 0 → r³ = 500/π ≈ 159,2 → r ≈ 5,42 cm. Então h = 1 000/(π·5,42²) ≈ 10,83 cm = 2r. A″ = 4π + 4 000/r³ > 0, então é mínimo."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Se f′(c) = 0 e f″(c) > 0, então no ponto c a função tem:",
+     "alts": [
+      "máximo local",
+      "mínimo local",
+      "ponto de inflexão",
+      "descontinuidade",
+      "nada se pode afirmar"
+     ],
+     "c": 1,
+     "com": "f″ > 0 significa concavidade para cima. Com tangente horizontal, o ponto é o fundo da «tigela»: mínimo local. A pegadinha é inverter com o caso de f″ < 0."
+    },
+    {
+     "q": "Quanto vale lim<sub>x→0</sub> (eˣ − 1)/x, usando L'Hôpital?",
+     "alts": [
+      "0",
+      "1",
+      "e",
+      "∞",
+      "não existe"
+     ],
+     "c": 1,
+     "com": "É 0/0. Derivando numerador e denominador: eˣ/1, que tende a 1. Resultado: 1, que também é a derivada de eˣ em 0."
+    },
+    {
+     "q": "Pela linearização de √x em a = 4, qual o valor aproximado de √4,1?",
+     "alts": [
+      "2,01",
+      "2,025",
+      "2,05",
+      "2,10",
+      "2,25"
+     ],
+     "c": 1,
+     "com": "L(x) = 2 + (x − 4)/4. Com x = 4,1, L = 2 + 0,1/4 = 2,025. O valor exato é 2,0248, muito perto."
+    },
+    {
+     "q": "Para f(x) = x³, em x = 0, é correto dizer que:",
+     "alts": [
+      "há um mínimo local, pois f′(0) = 0",
+      "há um máximo local, pois f′(0) = 0",
+      "f′(0) = 0, mas não há extremo local",
+      "f não é derivável em 0",
+      "f′(0) = 1"
+     ],
+     "c": 2,
+     "com": "f′ = 3x², nula em 0, mas positiva dos dois lados: a função só cresce e o ponto é de inflexão, sem extremo. Derivada zero é condição necessária, não suficiente."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Ponto crítico",
+     "v": "Ponto onde f′(x) = 0 ou f′ não existe; candidatos a extremo."
+    },
+    {
+     "f": "Teste da segunda derivada",
+     "v": "f′(c) = 0: se f″(c) > 0, mínimo local; se f″(c) < 0, máximo local."
+    },
+    {
+     "f": "Linearização em a",
+     "v": "L(x) = f(a) + f′(a)(x − a)."
+    },
+    {
+     "f": "Roteiro de otimização",
+     "v": "Variáveis, grandeza, restrição, uma variável só, derivar e igualar a zero, classificar, responder."
+    },
+    {
+     "f": "Quando usar L'Hôpital?",
+     "v": "Em 0/0 ou ∞/∞: lim f/g = lim f′/g′, se o segundo existir."
+    }
+   ],
+   "le": "Stewart, Cálculo, vol. 1, cap. 4 (aplicações da derivação); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 10 a 14 (estudo de funções, máximos e mínimos).",
+   "video": ""
+  },
+  {
+   "t": "Integral e Teorema Fundamental do Cálculo",
+   "min": 28,
+   "intro": "A integral soma infinitas contribuições infinitesimais: área, deslocamento, trabalho, massa, carga. O Teorema Fundamental do Cálculo mostra que somar e derivar são operações inversas, e é o que torna a integral calculável.",
+   "secoes": [
+    {
+     "h": "Área e somas de Riemann",
+     "p": [
+      "Para achar a área sob o gráfico de f entre a e b, divida o intervalo em n pedaços de largura Δx = (b − a)/n, aproxime cada faixa por um retângulo de altura f(xᵢ) e some. Aumentando n, a aproximação melhora. O limite dessa soma é a <b>integral definida</b>: ∫ₐᵇ f(x) dx = lim Σ f(xᵢ)Δx.",
+      "A integral é uma área <b>com sinal</b>: onde f é positiva a contribuição é positiva, onde é negativa subtrai. Por isso ∫₀² (x − 1) dx = 0: as áreas acima e abaixo do eixo se cancelam. Se você quer a área geométrica, é preciso integrar |f|, quebrando o intervalo nas raízes.",
+      "Propriedades úteis: linearidade, aditividade nos intervalos (∫ₐᶜ = ∫ₐᵇ + ∫ᵇᶜ) e inversão (∫ₐᵇ = −∫ᵇₐ). Para funções ímpares em intervalos simétricos, a integral é zero, e para pares vale o dobro da metade."
+     ]
+    },
+    {
+     "h": "O Teorema Fundamental do Cálculo",
+     "p": [
+      "O TFC tem duas partes. A <b>primeira</b> diz que, se F(x) = ∫ₐˣ f(t) dt, então F′(x) = f(x): a integral de uma função contínua, vista como função do limite superior, é uma antiderivada dela. A <b>segunda</b> é a que se usa para calcular: se F′ = f, então ∫ₐᵇ f(x) dx = F(b) − F(a).",
+      "A segunda parte transforma um limite de somas infinitas numa subtração. Em vez de calcular somas de Riemann, achamos uma antiderivada F e avaliamos nos extremos. Por exemplo, ∫₀² (3x² − 2x + 1) dx = [x³ − x² + x]₀² = (8 − 4 + 2) − 0 = 6.",
+      "Com limites variáveis, combine com a regra da cadeia: d/dx ∫₁<sup>x²</sup> ln t dt = ln(x²)·2x = 4x·ln x. A constante C da integral indefinida desaparece na integral definida, porque F(b) − F(a) a cancela."
+     ]
+    },
+    {
+     "h": "Antiderivadas e substituição simples",
+     "p": [
+      "A <b>integral indefinida</b> ∫ f(x) dx é a família de antiderivadas, F(x) + C. Lê-se a tabela de derivadas ao contrário: ∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C para n ≠ −1, ∫ 1/x dx = ln|x| + C, ∫ eˣ dx = eˣ + C, ∫ cos x dx = sen x + C e ∫ sen x dx = −cos x + C.",
+      "A <b>substituição</b> é a regra da cadeia ao contrário. Se você enxerga uma função e sua derivada na integral, chame a função de u. Em ∫ 2x·e<sup>x²</sup> dx, faça u = x², du = 2x dx, e a integral vira ∫ eᵘ du = eᵘ + C = e<sup>x²</sup> + C. Em integrais definidas, troque também os limites: se x vai de 0 a 1, u = x² vai de 0 a 1.",
+      "Sempre confira derivando o resultado: se a derivada da sua resposta não devolve o integrando, há um erro. É a verificação mais barata do cálculo."
+     ]
+    },
+    {
+     "h": "Aplicações: deslocamento, trabalho e valor médio",
+     "p": [
+      "Se v(t) é a velocidade, o deslocamento entre t₁ e t₂ é ∫ v dt, e a distância percorrida é ∫ |v| dt. Se a(t) é a aceleração, a variação de velocidade é ∫ a dt. É a versão contínua de «velocidade vezes tempo».",
+      "O trabalho de uma força variável é W = ∫ F(x) dx. Numa mola com F = kx, comprimir de 0 a 0,1 m com k = 200 N/m exige W = ∫₀<sup>0,1</sup> 200x dx = 100x² avaliado de 0 a 0,1 = 1 J, exatamente a energia potencial kx²/2.",
+      "O valor médio de f em [a, b] é f<sub>méd</sub> = [1/(b − a)]·∫ₐᵇ f(x) dx. Para uma tensão senoidal, é por esse tipo de média (do quadrado) que se define a tensão eficaz da rede elétrica. Integrais também dão volumes, comprimentos de arco, massas e centros de massa."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "∫ₐᵇ f(x) dx = lim Σ f(xᵢ)Δx",
+     "d": "integral definida como limite das somas de Riemann (área com sinal)"
+    },
+    {
+     "f": "∫ₐᵇ f(x) dx = F(b) − F(a),  F′ = f",
+     "d": "Teorema Fundamental do Cálculo, parte 2"
+    },
+    {
+     "f": "d/dx ∫ₐˣ f(t) dt = f(x)",
+     "d": "Teorema Fundamental do Cálculo, parte 1"
+    },
+    {
+     "f": "∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C  (n ≠ −1)",
+     "d": "antiderivada da potência"
+    },
+    {
+     "f": "f<sub>méd</sub> = [1/(b − a)]·∫ₐᵇ f(x) dx",
+     "d": "valor médio de f no intervalo [a, b]"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule ∫₀² (3x² − 2x + 1) dx.",
+     "r": "Passo 1: antiderivada F(x) = x³ − x² + x. Passo 2: F(2) = 8 − 4 + 2 = 6 e F(0) = 0. Passo 3: pelo TFC, a integral vale F(2) − F(0) = 6."
+    },
+    {
+     "q": "Uma mola de k = 200 N/m é comprimida de 0 a 0,1 m. Qual o trabalho realizado?",
+     "r": "Passo 1: a força varia com a compressão, F = kx = 200x. Passo 2: W = ∫₀<sup>0,1</sup> 200x dx = [100x²]₀<sup>0,1</sup>. Passo 3: 100·(0,1)² − 0 = 1 J, o mesmo que kx²/2 = 200·0,01/2."
+    }
+   ],
+   "erros": [
+    "Esquecer a constante C na integral indefinida. A antiderivada é uma família de funções; sem C, a resposta está incompleta. Na integral definida, a constante cancela e não precisa aparecer.",
+    "Confundir integral com área. ∫₀² (x − 1) dx = 0, mas a área entre a curva e o eixo vale 1. Para a área geométrica, integre |f| separando os trechos acima e abaixo do eixo.",
+    "Na substituição de integral definida, trocar de variável sem trocar os limites. Ou troque os limites para os valores de u, ou volte para x antes de avaliar."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule ∫ (4x³ + 2) dx.",
+     "r": "∫ 4x³ dx = x⁴ e ∫ 2 dx = 2x. Resposta: x⁴ + 2x + C."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule ∫₀¹ 2x·e<sup>x²</sup> dx.",
+     "r": "Faça u = x², du = 2x dx; os limites ficam u de 0 a 1. A integral vira ∫₀¹ eᵘ du = e¹ − e⁰ = e − 1 ≈ 1,718."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Seja F(x) = ∫₁<sup>x²</sup> ln t dt, com x > 0. Calcule F′(x).",
+     "r": "Pelo TFC e pela regra da cadeia: F′(x) = ln(x²)·(x²)′ = 2·ln x·2x = 4x·ln x."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Quanto vale ∫₁<sup>e</sup> (1/x) dx?",
+     "alts": [
+      "0",
+      "e − 1",
+      "1",
+      "e",
+      "1/e"
+     ],
+     "c": 2,
+     "com": "A antiderivada de 1/x é ln x. Avaliando: ln e − ln 1 = 1 − 0 = 1."
+    },
+    {
+     "q": "Qual o valor de d/dx ∫₀ˣ sen(t²) dt?",
+     "alts": [
+      "cos(x²)",
+      "sen(x²)",
+      "2x·sen(x²)",
+      "sen(x²)/2x",
+      "−cos(x²)"
+     ],
+     "c": 1,
+     "com": "Pela primeira parte do TFC, a derivada da integral em relação ao limite superior é o integrando calculado no limite: sen(x²). Não é necessário integrar sen(t²), que nem tem antiderivada elementar."
+    },
+    {
+     "q": "Quanto vale ∫₋₁¹ x³ dx?",
+     "alts": [
+      "1/2",
+      "1",
+      "2",
+      "0",
+      "−1"
+     ],
+     "c": 3,
+     "com": "x³ é função ímpar e o intervalo é simétrico: as áreas dos dois lados se cancelam. Conferência: [x⁴/4] de −1 a 1 = 1/4 − 1/4 = 0."
+    },
+    {
+     "q": "A integral definida de f(x) = x − 1 em [0, 2] vale:",
+     "alts": [
+      "2",
+      "1",
+      "0",
+      "−1",
+      "1/2"
+     ],
+     "c": 2,
+     "com": "[x²/2 − x] de 0 a 2 = (2 − 2) − 0 = 0. As áreas acima e abaixo do eixo (cada uma vale 1/2) se cancelam. A área geométrica seria 1, mas isso não é a integral."
+    }
+   ],
+   "cards": [
+    {
+     "f": "O que a integral definida mede?",
+     "v": "Área com sinal sob a curva; limite das somas de Riemann."
+    },
+    {
+     "f": "TFC, parte 2",
+     "v": "∫ₐᵇ f dx = F(b) − F(a), com F′ = f."
+    },
+    {
+     "f": "TFC, parte 1",
+     "v": "Se F(x) = ∫ₐˣ f(t) dt, então F′(x) = f(x)."
+    },
+    {
+     "f": "Valor médio de f em [a, b]",
+     "v": "[1/(b − a)]·∫ₐᵇ f(x) dx."
+    },
+    {
+     "f": "Trabalho de uma mola comprimida de 0 a x",
+     "v": "W = ∫ kx dx = kx²/2."
+    }
+   ],
+   "le": "Stewart, Cálculo, vol. 1, cap. 5 (integrais); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 11 a 13 (integral e Teorema Fundamental).",
+   "video": ""
+  },
+  {
+   "t": "Técnicas de integração",
+   "min": 30,
+   "intro": "Nem toda integral é uma antiderivada da tabela. As técnicas de integração (substituição, partes, frações parciais) e as integrais impróprias completam a caixa de ferramentas do primeiro curso de cálculo, e permitem calcular, por exemplo, a energia de escape de um planeta.",
+   "secoes": [
+    {
+     "h": "Substituição: revisão e variações",
+     "p": [
+      "A substituição desfaz a regra da cadeia: escolha u como a função «de dentro» cuja derivada aparece multiplicando o resto da integral. Em ∫ 2x/(x² + 1) dx, u = x² + 1 dá du = 2x dx e a integral é ∫ du/u = ln|u| + C = ln(x² + 1) + C.",
+      "Quando a derivada não aparece exatamente, ajuste constantes. Em ∫ cos(3x) dx, u = 3x dá du = 3 dx, logo dx = du/3 e o resultado é sen(3x)/3 + C. Nunca ajuste com funções de x, só com constantes.",
+      "Algumas integrais exigem rearranjar antes: ∫ tg x dx = ∫ sen x / cos x dx, com u = cos x, resulta em −ln|cos x| + C. Se a primeira escolha de u não funcionar, tente outra; com prática você reconhece o padrão rápido."
+     ]
+    },
+    {
+     "h": "Integração por partes",
+     "p": [
+      "A integração por partes é a regra do produto ao contrário: ∫ u dv = uv − ∫ v du. Ela troca uma integral por outra, esperando que a nova seja mais simples. É ideal para produtos de tipos diferentes de função, como polinômio × exponencial, polinômio × seno ou ln × polinômio.",
+      "Como escolher u? A regra mnemônica LIATE ordena as prioridades: Logarítmica, Inversa trigonométrica, Algébrica (polinômio), Trigonométrica, Exponencial. O que vem primeiro na lista é u; o resto, com dx, é dv. Em ∫ x·ln x dx, u = ln x e dv = x dx, então du = dx/x e v = x²/2, e a integral vale (x²/2)·ln x − ∫ (x/2) dx = (x²/2)·ln x − x²/4 + C.",
+      "Há casos cíclicos: em ∫ eˣ cos x dx, partes duas vezes devolve a integral original com sinal trocado. Passando-a para o outro lado, tem-se 2I = eˣ(sen x + cos x), logo I = eˣ(sen x + cos x)/2 + C."
+     ]
+    },
+    {
+     "h": "Frações parciais e integrais trigonométricas",
+     "p": [
+      "Para integrar uma função racional P(x)/Q(x), com grau de P menor que o de Q (se não, divida antes), decomponha em frações simples. Se Q tem fatores lineares distintos, escreva cada fator com uma constante. Em (x + 5)/[(x − 1)(x + 2)] = A/(x − 1) + B/(x + 2), multiplicando pelo denominador, x + 5 = A(x + 2) + B(x − 1). Em x = 1: 6 = 3A, A = 2. Em x = −2: 3 = −3B, B = −1. A integral é 2 ln|x − 1| − ln|x + 2| + C.",
+      "Fatores quadráticos irredutíveis, como x² + a², levam ao arco tangente: ∫ dx/(x² + a²) = (1/a)·arctg(x/a) + C. Fatores repetidos pedem um termo para cada potência.",
+      "Para integrais trigonométricas, use as identidades: sen²x = (1 − cos 2x)/2 e cos²x = (1 + cos 2x)/2 reduzem potências pares. Para potências ímpares de seno ou cosseno, separe um fator e use sen²x + cos²x = 1 para substituir. Raízes como √(a² − x²) pedem a substituição trigonométrica x = a·sen θ."
+     ]
+    },
+    {
+     "h": "Integrais impróprias e uma aplicação física",
+     "p": [
+      "Uma integral é <b>imprópria</b> quando o intervalo é infinito ou o integrando explode no intervalo. Define-se como limite: ∫₁^∞ f dx = lim<sub>b→∞</sub> ∫₁ᵇ f dx. Se o limite é finito, a integral converge; senão, diverge. Em ∫₁^∞ dx/x² = lim (1 − 1/b) = 1, a área é finita apesar do intervalo infinito. Já ∫₁^∞ dx/x = lim ln b = ∞ diverge.",
+      "A regra para ∫₁^∞ dx/x<sup>p</sup>: converge se p > 1 e diverge se p ≤ 1. É a fronteira que decide muitos problemas de convergência, inclusive nas séries.",
+      "Aplicação: a energia para levar uma massa m do raio R de um planeta ao infinito é W = ∫ᴿ^∞ GMm/r² dr = GMm/R. Igualando à energia cinética mv²/2, chega-se à velocidade de escape v = √(2GM/R), cerca de 11,2 km/s na Terra. É uma integral imprópria convergente."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "∫ u dv = uv − ∫ v du",
+     "d": "integração por partes (LIATE ajuda a escolher u)"
+    },
+    {
+     "f": "∫ dx/(x² + a²) = (1/a)·arctg(x/a) + C",
+     "d": "integral que leva ao arco tangente"
+    },
+    {
+     "f": "sen²x = (1 − cos 2x)/2,  cos²x = (1 + cos 2x)/2",
+     "d": "identidades para reduzir potências pares"
+    },
+    {
+     "f": "∫₁<sup>∞</sup> dx/x<sup>p</sup> converge ⇔ p > 1",
+     "d": "critério básico das integrais impróprias"
+    },
+    {
+     "f": "∫ tg x dx = −ln|cos x| + C",
+     "d": "exemplo clássico de substituição com u = cos x"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule ∫ x·ln x dx.",
+     "r": "Passo 1: por partes, u = ln x (L vem antes de A em LIATE) e dv = x dx. Passo 2: du = dx/x e v = x²/2. Passo 3: ∫ x ln x dx = (x²/2)·ln x − ∫ (x²/2)(1/x) dx = (x²/2)·ln x − ∫ (x/2) dx = (x²/2)·ln x − x²/4 + C. Conferência: derivando, x·ln x + x/2 − x/2 = x·ln x."
+    },
+    {
+     "q": "Calcule ∫ (x + 5)/[(x − 1)(x + 2)] dx.",
+     "r": "Passo 1: decomponha, (x + 5)/[(x − 1)(x + 2)] = A/(x − 1) + B/(x + 2), com x + 5 = A(x + 2) + B(x − 1). Passo 2: x = 1 dá 6 = 3A, logo A = 2; x = −2 dá 3 = −3B, logo B = −1. Passo 3: integrando, 2 ln|x − 1| − ln|x + 2| + C. Conferência: 2(x + 2) − (x − 1) = x + 5."
+    }
+   ],
+   "erros": [
+    "Escolher u e dv ao contrário em partes. Em ∫ x·ln x dx, tomar u = x e dv = ln x dx obriga a integrar ln x, o que é mais difícil. Siga LIATE: o logaritmo vai para u.",
+    "Em frações parciais, esquecer de dividir antes quando o grau do numerador é maior ou igual ao do denominador. A decomposição só vale com grau do numerador menor.",
+    "Calcular uma integral imprópria substituindo o infinito diretamente. É preciso escrever como limite. ∫₁^∞ dx/x não vale «ln ∞ − 0» como número: diverge."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule ∫ cos(3x) dx.",
+     "r": "Faça u = 3x, du = 3 dx. Então ∫ cos(3x) dx = (1/3)∫ cos u du = sen(3x)/3 + C."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule ∫₀¹ x·eˣ dx.",
+     "r": "Por partes: u = x, dv = eˣ dx, du = dx, v = eˣ. ∫ x eˣ dx = x eˣ − eˣ. Avaliando de 0 a 1: (e − e) − (0 − 1) = 1."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Calcule ∫ eˣ cos x dx.",
+     "r": "Chame I = ∫ eˣ cos x dx. Partes com u = cos x e dv = eˣ dx: I = eˣ cos x + ∫ eˣ sen x dx. Partes de novo, com u = sen x: ∫ eˣ sen x dx = eˣ sen x − I. Logo I = eˣ cos x + eˣ sen x − I, então 2I = eˣ(sen x + cos x) e I = eˣ(sen x + cos x)/2 + C."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Quanto vale ∫ 2x/(x² + 1) dx?",
+     "alts": [
+      "ln(x² + 1) + C",
+      "2·ln(x² + 1) + C",
+      "arctg x + C",
+      "1/(x² + 1) + C",
+      "x²·ln(x² + 1) + C"
+     ],
+     "c": 0,
+     "com": "Com u = x² + 1, du = 2x dx, e a integral é ∫ du/u = ln|u| + C. A derivada do denominador está exatamente no numerador."
+    },
+    {
+     "q": "Quanto vale ∫ x·cos x dx?",
+     "alts": [
+      "x·sen x + C",
+      "x·sen x − cos x + C",
+      "x·sen x + cos x + C",
+      "−x·sen x + cos x + C",
+      "x²·sen x/2 + C"
+     ],
+     "c": 2,
+     "com": "Por partes: u = x, dv = cos x dx. Então ∫ = x·sen x − ∫ sen x dx = x·sen x + cos x + C. Quem erra o sinal da última integral cai na segunda alternativa."
+    },
+    {
+     "q": "A integral imprópria ∫₁<sup>∞</sup> dx/x:",
+     "alts": [
+      "converge para 1",
+      "converge para e",
+      "converge para 0",
+      "diverge",
+      "não está definida em 1"
+     ],
+     "c": 3,
+     "com": "∫₁ᵇ dx/x = ln b, que tende a ∞ quando b → ∞. Diverge, mesmo com o integrando tendendo a zero. O critério é p = 1 ≤ 1."
+    },
+    {
+     "q": "Quanto vale ∫₁<sup>∞</sup> dx/x²?",
+     "alts": [
+      "0",
+      "1/2",
+      "1",
+      "2",
+      "diverge"
+     ],
+     "c": 2,
+     "com": "∫₁ᵇ dx/x² = 1 − 1/b, que tende a 1. Converge, pois p = 2 > 1."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Fórmula da integração por partes",
+     "v": "∫ u dv = uv − ∫ v du."
+    },
+    {
+     "f": "Regra LIATE",
+     "v": "Ordem de escolha de u: Logarítmica, Inversa trig., Algébrica, Trigonométrica, Exponencial."
+    },
+    {
+     "f": "Integral de 1/(x² + a²)",
+     "v": "(1/a)·arctg(x/a) + C."
+    },
+    {
+     "f": "Critério de ∫₁^∞ dx/x^p",
+     "v": "Converge se p > 1; diverge se p ≤ 1."
+    },
+    {
+     "f": "Velocidade de escape",
+     "v": "v = √(2GM/R), vinda de W = ∫ GMm/r² dr de R a ∞; ≈ 11,2 km/s na Terra."
+    }
+   ],
+   "le": "Stewart, Cálculo, vol. 1, cap. 7 (técnicas de integração); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 11 a 14 (técnicas de integração) e vol. 1, cap. sobre integrais impróprias.",
+   "video": ""
+  }
+ ]
+}
