@@ -327,7 +327,7 @@
   function LS() { var o; try { o = JSON.parse(localStorage.getItem(LSk()) || "{}"); } catch (e) { o = {}; } o.resp = o.resp || {}; o.cards = o.cards || {}; o.hist = o.hist || []; o.meta = o.meta || 60; o.dia = o.dia || {}; if (o.dia.d !== dia()) o.dia = { d: dia(), q: 0, ok: 0, cards: 0 }; return o; }
   function salvaLS(o) { try { localStorage.setItem(LSk(), JSON.stringify(o)); } catch (e) {} }
   var BANCO = null;
-  function banco() { return BANCO ? Promise.resolve(BANCO) : fetch(R + "banco.json").then(function (r) { return r.json(); }).then(function (b) { BANCO = b; return b; }); }
+  function banco() { return BANCO ? Promise.resolve(BANCO) : fetch(R + "banco.json?" + ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1]).then(function (r) { return r.json(); }).then(function (b) { BANCO = b; return b; }); }
   function ganhaLuz(n) {
     n = Math.min(LUZ_AULA, Math.round(n)); if (n <= 0) return Promise.resolve();
     return garanteAluno().then(function () { return db.doc("alunos_teste/" + eu.uid).update({ luz: firebase.firestore.FieldValue.increment(n), nome: nomeCurto(eu), foto: eu.photoURL || "" }); })
