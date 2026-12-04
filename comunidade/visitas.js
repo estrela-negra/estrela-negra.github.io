@@ -83,7 +83,7 @@
       else { var bt = D.querySelector(".en-share-topo .en-share-r"); if (bt) bt.parentNode.insertBefore(s, bt.nextSibling); }
     }
     var rod = D.querySelector("footer.rod .w2 .w .sim") || D.querySelector("footer.rod .w2 .w");
-    if (rod && site > 0) { var r = el("span", "en-vis-site", OLHO + fmt(site) + " visitas ao site"); rod.parentNode.insertBefore(r, rod); }
+    if (rod && site > 0) { var r = el("span", "en-vis-site", OLHO + fmt(site) + (site === 1 ? " visita ao site" : " visitas ao site")); rod.parentNode.insertBefore(r, rod); }
   }
   function ler() {
     var docs = ["projects/" + CFG.projectId + "/databases/(default)/documents/visitas/" + id, "projects/" + CFG.projectId + "/databases/(default)/documents/visitas/_site"];

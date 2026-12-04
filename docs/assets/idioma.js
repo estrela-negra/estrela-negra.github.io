@@ -44,5 +44,20 @@
     var nav = document.querySelector(".topo .nav");
     if (nav) nav.insertBefore(a, nav.firstChild); else document.body.appendChild(a);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", botao); else botao();
+  /* o nome do canal não se traduz ("Black Star"): marca cada ocorrência como translate="no" */
+  function protegeNome() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), nos = [], n;
+    while ((n = w.nextNode())) if (/Estrela Negra/.test(n.nodeValue) && !(n.parentNode.closest && n.parentNode.closest("script,style,[translate=no]"))) nos.push(n);
+    nos.forEach(function (t) {
+      var f = document.createDocumentFragment();
+      t.nodeValue.split(/(Estrela Negra)/).forEach(function (p) {
+        if (p === "Estrela Negra") { var s = document.createElement("span"); s.setAttribute("translate", "no"); s.className = "notranslate"; s.textContent = p; f.appendChild(s); }
+        else if (p) f.appendChild(document.createTextNode(p));
+      });
+      t.parentNode.replaceChild(f, t);
+    });
+    document.querySelectorAll("em").forEach(function (e) { if (/^Negra$/.test(e.textContent.trim())) { e.setAttribute("translate", "no"); var p = e.previousSibling; if (p && p.nodeType === 3 && /Estrela\s*$/.test(p.nodeValue)) e.parentNode.setAttribute("translate", "no"); } });
+  }
+  function inicia() { botao(); if (PROXY || document.documentElement.lang) protegeNome(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", inicia); else inicia();
 })();
