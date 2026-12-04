@@ -200,7 +200,7 @@
     var X = function (q) { return (40 + q[0] * 2).toFixed(1); }, Y = function (q) { return (40 + q[1] * 1.9).toFixed(1); };
     for (var i = 0; i < p.length - 1; i++) s += '<path class="' + (f[i] && f[i + 1] ? "k2" : "k1") + '" d="M' + X(p[i]) + " " + Y(p[i]) + "L" + X(p[i + 1]) + " " + Y(p[i + 1]) + '"/>';
     p.forEach(function (q, i) { s += '<circle class="' + (f[i] ? "k3 brilha" : "k4") + '" cx="' + X(q) + '" cy="' + Y(q) + '" r="' + (q[2] * (f[i] ? 1.3 : .9)).toFixed(1) + '"/>'; });
-    return '<div class="capa capa-curso a-' + c + '"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">s + '</svg><span class="capa-sig">' + esc(C[c].sigla) + "</span></div>";
+    return '<div class="capa capa-curso a-' + c + '"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + s + '</svg><span class="capa-sig">' + esc(C[c].sigla) + "</span></div>";
   }
   function cardDisc(d) {
     var c = d.c, m = d.m, f = eu ? discFeitas(c, d.mi) : 0, pct = Math.round(100 * f / m.n), aulas = C[c].aulas.slice(m.ini - 1, m.ini - 1 + m.n);
