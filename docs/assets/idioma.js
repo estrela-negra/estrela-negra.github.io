@@ -29,20 +29,24 @@
   if (!PROXY && h === ORIG && !robo && !temPT && esc !== "pt") { L.replace(urlEN()); return; }
 
   /* botão no canto superior esquerdo */
+  var BR = '<svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="2" fill="#009C3B"/><path d="M10 1.8 18 7l-8 5.2L2 7z" fill="#FFDF00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/></svg>';
+  var US = '<svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" rx="2" fill="#fff"/><path d="M0 0h20v1.1H0zm0 2.15h20v1.1H0zm0 2.15h20v1.1H0zm0 2.15h20v1.1H0zm0 2.15h20v1.1H0zm0 2.15h20v1.1H0zm0 2.15h20v1.1H0z" fill="#B22234"/><rect width="9" height="7.5" fill="#3C3B6E"/></svg>';
   function botao() {
     if (document.querySelector(".en-lang")) return;
     var a = document.createElement("a");
     a.className = "en-lang";
-    if (PROXY) { a.href = urlPT(); a.textContent = "PT"; a.title = "Ver em português"; a.setAttribute("aria-label", "Ver o site em português"); a.setAttribute("hreflang", "pt-BR"); }
-    else { a.href = urlEN(); a.textContent = "EN"; a.title = "Read in English (automatic translation)"; a.setAttribute("aria-label", "Read this site in English"); a.setAttribute("hreflang", "en");
+    if (PROXY) { a.href = urlPT(); a.innerHTML = BR + "<span>PT</span>"; a.title = "Ver em português"; a.setAttribute("aria-label", "Ver o site em português"); a.setAttribute("hreflang", "pt-BR"); }
+    else { a.href = urlEN(); a.innerHTML = US + "<span>EN</span>"; a.title = "Read in English (automatic translation)"; a.setAttribute("aria-label", "Read this site in English"); a.setAttribute("hreflang", "en");
       a.addEventListener("click", function () { grava("en"); if (window.gtag) gtag("event", "idioma", { para: "en" }); }); }
     a.setAttribute("translate", "no"); a.classList.add("notranslate");
     var st = document.createElement("style");
-    st.textContent = ".en-lang{position:absolute;top:14px;left:14px;z-index:1000;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:34px;min-width:44px;padding:0 12px;border-radius:99px;background:#8762F3;color:#fff!important;font:700 12px/1 'Space Grotesk',sans-serif;letter-spacing:.14em;text-decoration:none!important;box-shadow:0 4px 18px rgba(135,98,243,.45);transition:transform .2s}.en-lang:hover{transform:translateY(-1px)}"
-      + ".nav>.en-lang{position:static;margin-right:14px;box-shadow:none}@media(max-width:640px){.en-lang{height:30px;min-width:38px;padding:0 9px;font-size:11px}.nav>.en-lang{margin-right:10px}}";
+    st.textContent = ".en-lang{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:26px;padding:0 9px 0 7px;border-radius:99px;border:1px solid rgba(241,238,233,.22);background:rgba(255,255,255,.04);color:#F1EEE9!important;font:600 10px/1 'Space Grotesk',sans-serif;letter-spacing:.14em;text-decoration:none!important;transition:border-color .2s,background .2s}"
+      + ".en-lang:hover{border-color:#8762F3;background:rgba(135,98,243,.18)}.en-lang svg{width:17px;height:12px;border-radius:2px;display:block}"
+      + ".nav>.en-lang{margin-left:12px}body>.en-lang{position:absolute;top:14px;right:14px;z-index:1000}";
     document.head.appendChild(st);
     var nav = document.querySelector(".topo .nav");
-    if (nav) nav.insertBefore(a, nav.firstChild); else document.body.appendChild(a);
+    var mm = nav && nav.querySelector("details.mm");
+    if (nav) nav.insertBefore(a, mm || null); else document.body.appendChild(a);
   }
   /* o nome do canal não se traduz ("Black Star"): marca cada ocorrência como translate="no" */
   function protegeNome() {

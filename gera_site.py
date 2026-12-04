@@ -867,3 +867,19 @@ open(OUT + "robots.txt", "w").write("User-agent: *\nAllow: /\nSitemap: %ssitemap
 open(OUT + "google019414cc94055bb3.html", "w").write("google-site-verification: google019414cc94055bb3.html")  # Search Console (não apagar)
 print("ok", len(DADOS), "vídeos +", len(MATERIAS), "matérias +", len(FOTOS), "fotos + 5 páginas", "(PRÉVIA COM TODOS)" if TODOS else "")
 
+# ---- 04/12/2026, pedido do Bruno: "tire essa parte dos botões da aba preta, deixe na parte branca do site mesmo, um pouco menos"
+# Move o subnav (Tudo/Jornal/Matérias, Céu/Fotos, Estudos...) de dentro do cabeçalho escuro para logo depois dele, na parte clara.
+def _subnav_fora(p):
+    s = open(p, encoding="utf-8").read()
+    m = re.search(r'<div class="w"><div class="subnav">.*?</div></div>', s, re.S)
+    t0 = s.find('<div class="topo">')
+    if not m or t0 < 0 or m.start() < t0: return False
+    blk = m.group(0); s = s[:m.start()] + s[m.end():]
+    prof, i = 0, t0
+    for tg in re.finditer(r'<div\b|</div>', s[t0:]):
+        prof += 1 if tg.group(0) == "<div" else -1
+        if prof == 0: i = t0 + tg.end(); break
+    else: return False
+    s = s[:i] + '<div class="subnav-claro">' + blk + '</div>' + s[i:]
+    open(p, "w", encoding="utf-8").write(s); return True
+print("subnav na parte clara:", sum(_subnav_fora(p) for p in glob.glob(OUT + "**/*.html", recursive=True)), "páginas")
