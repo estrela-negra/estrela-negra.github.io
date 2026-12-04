@@ -129,7 +129,7 @@
 
   // ---------- vitrine
   function vitrine(titulo) {
-    var h = '<div class="pt-topo"><div><h2>' + (titulo || 'Escolha um <em>curso</em>') + '</h2><p>Física, matemática e astronomia, com professores. Cada aula concluída acende uma estrela da constelação do curso.</p></div></div><div class="vit">';
+    var h = '<div class="pt-topo"><div><h2>' + (titulo || 'Escolha um <em>curso</em>') + '</h2><p>Um curso de cada área. A compra é de teste: R$ 0, sem cartão.</p></div></div><div class="vit">';
     ORD.forEach(function (c) {
       var x = C[c], tem = ST && ST.mat[c];
       h += '<section class="card">' + constelacao(c, !!tem) + "<span class=\"rot\">" + esc(x.area) + "</span><h3>" + esc(x.nome) + "</h3><p>" + esc(x.desc) + "</p><ol>"
