@@ -68,6 +68,12 @@ service cloud.firestore {
         && request.resource.data.criado == request.time;
       allow read, update, delete: if admin();
     }
+    // ---- Contador de leituras (04/12/2026): público e anônimo; só cria com n = 1 e só soma de 1 em 1; ninguém apaga
+    match /visitas/{id} {
+      allow read: if true;
+      allow create: if id.size() <= 200 && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if so(['n']) && request.resource.data.n == resource.data.n + 1;
+    }
     match /denuncias/{id} {
       allow create: if logado() && request.resource.data.uid == request.auth.uid;
       allow read, delete: if admin();
