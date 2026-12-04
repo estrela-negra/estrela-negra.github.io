@@ -22,36 +22,33 @@ PT_CURSOS = {
                              ["Observando a Lua e os planetas", 17], ["Fotografando o céu com o celular", 15]],
                    "pontos": [[25, 60, 3.4], [60, 25, 3.8], [100, 45, 3], [140, 18, 4.2], [178, 52, 3]]},
 }
-_PT_ICO = {
-    "ini": '<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
-    "cur": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5"/>',
-    "rank": '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/>',
-    "site": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+_PT_HERO = {
+    "vitrine": ("Cursos · versão de teste", "Física, matemática", "e astronomia",
+                "Cursos com professores, do começo. Cada aula concluída vale luz e acende uma estrela da constelação do curso."),
+    "aluno": ("Área do aluno", "Seu céu", "de estudos", "Seu brilho, suas noites seguidas, as constelações que você já acendeu e o ranking da turma."),
+    "aula": ("Aula", "Física, matemática", "e astronomia", "Assista, marque como concluída e ganhe luz."),
 }
 
 def _pt_pagina(pg, raiz, site, titulo):
-    ico = lambda k: '<svg viewBox="0 0 24 24">%s</svg>' % _PT_ICO[k]
-    lk = lambda k, href, nome, on: '<a class="%s" href="%s" title="%s">%s</a>' % ("on" if on else "", href, nome, ico(k))
-    mb = lambda k, href, nome, on: '<a class="%s" href="%s">%s%s</a>' % ("on" if on else "", href, ico(k), nome)
-    return """<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">
-<title>%s · Plataforma (teste) · Estrela Negra</title><link rel="icon" href="%simg/icone.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="%spt.css"></head>
-<body data-pg="%s" data-raiz="%s" data-site="%s"><div class="faixa">Versão de teste · nada aqui é cobrado</div>
-<div class="app"><aside class="trilho" aria-label="Navegação">
-<a href="%s" title="Site do Estrela Negra"><svg class="logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="12" fill="none" stroke="#F1EEE9" stroke-width="2"/><circle cx="20" cy="20" r="5" fill="#F1EEE9"/><circle cx="31" cy="11" r="2.6" fill="#8762F3"/><circle cx="8" cy="26" r="1.8" fill="#A88BFF"/><circle cx="24" cy="35" r="1.6" fill="#F1EEE9"/></svg></a>
-%s%s%s<div class="fim"><div class="av pt-av">?</div></div></aside>
-<aside class="lado" id="pt-lado"></aside>
-<main><div class="barra" id="pt-barra"></div><div id="pt"><p class="vazio">Carregando…</p></div>
-<p class="nota">Versão de teste da plataforma de cursos do Estrela Negra. A compra é simulada (R$ 0), os cursos e aulas são exemplos e o vídeo é do canal no YouTube.</p></main></div>
-<nav class="mob-nav">%s%s%s%s</nav>
-<script>window.PT_CURSOS=%s;window.PT_VIDEO=%s;</script><script src="%sassets/firebase-config.js"></script><script src="%spt.js" defer></script>
-</body></html>""" % (e(titulo), site, raiz, pg, raiz, site, site,
-                     lk("ini", raiz + "aluno/", "Área do aluno", pg == "aluno"), lk("cur", raiz, "Vitrine", pg in ("vitrine", "aula")), lk("rank", raiz + "aluno/#ranking", "Ranking", False),
-                     mb("ini", raiz + "aluno/", "Início", pg == "aluno"), mb("cur", raiz, "Cursos", pg in ("vitrine", "aula")), mb("rank", raiz + "aluno/#ranking", "Ranking", False), mb("site", site, "Site", False),
-                     json.dumps(PT_CURSOS, ensure_ascii=False), json.dumps(PT_VIDEO), site, raiz)
+    """Página da plataforma com a identidade do site: cabeca() (menu e topo escuro com grão), área branca e rodape().
+    Tira o que a deixaria encontrável ou contada (canonical, og, analytics, contador de leituras) e põe noindex."""
+    rot, l1, l2, lead = _PT_HERO[pg]
+    h = cabeca(titulo + " · Plataforma (teste)", lead, URL, URL + "img/og/inicio.jpg", "website", site, "plataforma-teste/")
+    h = re.sub(r'<link rel="canonical"[^>]*>|<meta property="og:[^>]*>|<meta name="twitter:[^>]*>|<script type="application/ld\+json">.*?</script>', "", h, flags=re.S)
+    h = re.sub(r'<script[^>]*(analytics|visitas)\.js[^>]*></script>', "", h)
+    h = re.sub(r'<meta name="description"[^>]*>', "", h)
+    h = h.replace("</head>", '<meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow"><link rel="stylesheet" href="%spt.css"></head>' % raiz, 1)
+    h = re.sub(r"(<body[^>]*>)", r'\1<div class="pt-faixa">Versão de teste · nada aqui é cobrado</div>', h, count=1)
+    sub = [("aluno/", "Minha área", pg == "aluno"), ("", "Vitrine", pg in ("vitrine", "aula")), ("aluno/#ranking", "Ranking", False)]
+    return "\n".join([h,
+        '<div class="w"><section class="hero pt-hero"><div><span class="rot">%s</span><h1 class="marca-h">%s<br><span>%s</span></h1><p class="lead">%s</p></div>'
+        '<div id="pt-barra"></div></section></div></div>' % (e(rot), e(l1), e(l2), e(lead)),
+        '<div class="subnav-claro"><div class="w"><div class="subnav">%s</div></div></div>' % "".join('<a class="%s" href="%s%s">%s</a>' % ("on" if on else "", raiz, u, n) for u, n, on in sub),
+        '<div class="w pt"><div class="pt-grid"><div id="pt"><p class="vazio">Carregando…</p></div><aside class="pt-lado" id="pt-lado"></aside></div>'
+        '<p class="pt-nota">Versão de teste da plataforma de cursos do Estrela Negra. A compra é simulada (R$ 0), os cursos e as aulas são exemplos e o vídeo é do canal no YouTube.</p></div>',
+        '<script>window.PT_CURSOS=%s;window.PT_VIDEO=%s;</script><script src="%sassets/firebase-config.js"></script><script src="%spt.js" defer></script>'
+        % (json.dumps(PT_CURSOS, ensure_ascii=False), json.dumps(PT_VIDEO), site, raiz),
+        rodape(site)]).replace("<body", '<body data-pg="%s" data-raiz="%s" data-site="%s"' % (pg, raiz, site), 1)
 
 def plataforma_teste():
     for d in ("", "aluno/", "aula/"): os.makedirs(PT_DIR + d, exist_ok=True)

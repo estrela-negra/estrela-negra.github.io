@@ -5,7 +5,7 @@
 (function () {
   var B = document.body, PG = B.getAttribute("data-pg"), R = B.getAttribute("data-raiz"), S = B.getAttribute("data-site");
   var C = window.PT_CURSOS, ORD = Object.keys(C), LUZ_AULA = 40, LUZ_MAG = 200;
-  var main = document.getElementById("pt"), barra = document.getElementById("pt-barra"), lado = document.getElementById("pt-lado"), avs = document.querySelectorAll(".pt-av");
+  var main = document.getElementById("pt"), barra = document.getElementById("pt-barra"), lado = document.getElementById("pt-lado");
   var auth, db, eu = null, ST = null;
   var QS = new URLSearchParams(location.search), AC = QS.get("c"), AI = parseInt(QS.get("a") || "1", 10);
 
@@ -15,7 +15,7 @@
   function antes(n) { var d = new Date(); d.setDate(d.getDate() - n); return d; }
   function toast(t) { var el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(function () { el.classList.add("on"); }, 20); setTimeout(function () { el.classList.remove("on"); setTimeout(function () { el.remove(); }, 400); }, 2600); }
   function carrega(u) { return new Promise(function (ok, erro) { var s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = erro; document.head.appendChild(s); }); }
-  function erro(e) { console.error(e); main.innerHTML = '<div class="msg"><h1>Algo <em>falhou</em></h1><p>' + esc(e && e.message || e) + '</p><a class="bt" href="' + R + '">Voltar à vitrine</a></div>'; }
+  function erro(e) { console.error(e); main.innerHTML = '<div class="pt-msg"><h2>Algo <em>falhou</em></h2><p>' + esc(e && e.message || e) + '</p><a class="bt lin" href="' + R + '">Voltar à vitrine</a></div>'; }
   function iniciais(n) { return (n || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(function (p) { return p[0]; }).join("").toUpperCase(); }
   function avatar(foto, nome) { return foto ? '<img src="' + esc(foto) + '" alt="" referrerpolicy="no-referrer">' : esc(iniciais(nome)); }
   function nomeCurto(u) { var p = (u.displayName || "Aluno").trim().split(/\s+/); return p[0] + (p.length > 1 ? " " + p[p.length - 1][0] + "." : ""); }
@@ -54,8 +54,7 @@
     firebase.initializeApp(window.EN_FIREBASE); auth = firebase.auth(); db = firebase.firestore();
     auth.onAuthStateChanged(function (u) {
       eu = u; ST = null;
-      avs.forEach(function (a) { a.innerHTML = u ? avatar(u.photoURL, u.displayName) : "?"; });
-      if (!u) return desenha();
+            if (!u) return desenha();
       carregaDados().then(function () {
         var pend = null; try { pend = sessionStorage.getItem("pt_compra"); sessionStorage.removeItem("pt_compra"); } catch (e) {}
         if (pend && C[pend] && !ST.mat[pend]) return comprar(pend);
@@ -107,36 +106,37 @@
 
   // ---------- partes comuns
   function desenhaBarra() {
-    if (!eu) { barra.innerHTML = '<div class="dir"><button class="bt pri" data-entrar>Entrar com Google</button></div>'; return; }
-    barra.innerHTML = '<div class="dir"><span class="chip" title="Noites seguidas estudando"><span class="fogo">●</span> ' + noites() + ' noite' + (noites() === 1 ? "" : "s") + ' seguida' + (noites() === 1 ? "" : "s") + '</span>'
-      + '<span class="chip" title="Luz acumulada (pontos)"><span class="luz">✦</span> ' + fmt(luz()) + ' de luz</span></div>';
+    if (!eu) { barra.innerHTML = '<button class="bt" data-entrar>Entrar com Google</button>'; return; }
+    var n = noites();
+    barra.innerHTML = '<span class="pt-chip" title="Noites seguidas estudando"><i>●</i> ' + n + " noite" + (n === 1 ? "" : "s") + " seguida" + (n === 1 ? "" : "s") + '</span><span class="pt-chip" title="Luz acumulada (pontos)"><i>✦</i> ' + fmt(luz()) + " de luz</span>";
   }
   function desenhaLado() {
-    var h = "<h2>" + (PG === "aula" && C[AC] ? esc(C[AC].nome) : "Plataforma") + "</h2><nav>";
+    var h = "";
+    if (eu) h += '<div class="pt-perfil"><span class="pt-av">' + avatar(eu.photoURL, eu.displayName) + "</span><span>" + esc(eu.displayName || "Aluno") + "</span></div>";
     if (PG === "aula" && C[AC]) {
       var f = feitas(AC);
-      h += '<div class="aulas">' + C[AC].aulas.map(function (a, i) { return '<a class="' + (i + 1 === AI ? "on " : "") + (f[i] ? "feita" : "") + '" href="?c=' + AC + "&a=" + (i + 1) + '"><span class="ok"></span><span>' + esc(a[0]) + "</span></a>"; }).join("") + "</div>";
+      h += "<h4>" + esc(C[AC].nome) + "</h4><nav>" + C[AC].aulas.map(function (a, i) { return '<a class="' + (i + 1 === AI ? "on " : "") + (f[i] ? "feita" : "") + '" href="?c=' + AC + "&a=" + (i + 1) + '"><span class="ok"></span><span>' + esc(a[0]) + "</span></a>"; }).join("") + "</nav>";
     } else {
-      h += '<a class="' + (PG === "aluno" ? "on" : "") + '" href="' + R + 'aluno/">Resumo</a><a class="' + (PG === "vitrine" ? "on" : "") + '" href="' + R + '">Vitrine de cursos</a><a href="' + R + 'aluno/#ranking">Ranking</a>';
+      h += '<h4>Plataforma</h4><nav><a class="' + (PG === "aluno" ? "on" : "") + '" href="' + R + 'aluno/">Minha área</a><a class="' + (PG === "vitrine" ? "on" : "") + '" href="' + R + '">Vitrine de cursos</a><a href="' + R + 'aluno/#ranking">Ranking</a>';
       meus().forEach(function (c) { h += '<a href="' + R + "aula/?c=" + c + '&a=1">' + esc(C[c].nome) + "<i>" + nFeitas(c) + "/" + C[c].aulas.length + "</i></a>"; });
+      h += "</nav>";
     }
-    h += "</nav>";
-    h += '<div class="ia"><span class="rot">Monitor</span><b>Pergunte ao <span>Órion</span></b><p>Na versão oficial, o monitor explica o passo do exercício e passa a dúvida para o professor. Aqui ainda é só a vitrine da ideia.</p><button disabled style="opacity:.5">Em breve</button></div>';
-    if (eu) h += '<button class="sair" data-apagar>Apagar meus dados de teste</button><button class="sair" data-sair>Sair da conta</button>';
+    h += '<div class="ia"><span class="rot">Monitor · em breve</span><b>Pergunte ao <span>Órion</span></b><p>Na versão oficial, o monitor explica o passo do exercício e passa a dúvida para o professor.</p></div>';
+    if (eu) h += '<button class="pt-sair" data-apagar>Apagar meus dados de teste</button><button class="pt-sair" data-sair>Sair da conta</button>';
     lado.innerHTML = h;
   }
-  function pedeLogin(t) { main.innerHTML = '<div class="msg"><span class="rot">Versão de teste</span><h1>' + t + '</h1><p>Entre com a sua conta Google. Nada é cobrado: a compra é simulada e serve só para testar a plataforma.</p><button class="bt pri" data-entrar>Entrar com Google</button> <a class="bt" href="' + R + '">Ver a vitrine</a></div>'; }
+  function pedeLogin(t) { main.innerHTML = '<div class="pt-msg"><span class="rot">Versão de teste</span><h2>' + t + '</h2><p>Entre com a sua conta Google. Nada é cobrado: a compra é simulada e serve só para testar a plataforma.</p><div class="pt-acoes"><button class="bt" data-entrar>Entrar com Google</button><a class="bt lin" href="' + R + '">Ver a vitrine</a></div></div>'; }
 
   // ---------- vitrine
   function vitrine(titulo) {
-    var h = '<span class="migalha">Cursos › Vitrine</span><div class="topo"><div><h1>' + (titulo || 'Cursos do <em>Estrela Negra</em>') + '</h1><p>Matemática, física e astronomia, com professores. Cada aula concluída acende uma estrela da constelação do curso.</p></div></div><div class="vit">';
+    var h = '<div class="pt-topo"><div><h2>' + (titulo || 'Escolha um <em>curso</em>') + '</h2><p>Física, matemática e astronomia, com professores. Cada aula concluída acende uma estrela da constelação do curso.</p></div></div><div class="vit">';
     ORD.forEach(function (c) {
       var x = C[c], tem = ST && ST.mat[c];
       h += '<section class="card">' + constelacao(c, !!tem) + "<span class=\"rot\">" + esc(x.area) + "</span><h3>" + esc(x.nome) + "</h3><p>" + esc(x.desc) + "</p><ol>"
         + x.aulas.map(function (a) { return "<li>" + esc(a[0]) + " · " + a[1] + " min</li>"; }).join("") + "</ol>"
-        + '<p style="margin:0 0 12px;font-size:12.5px">' + x.aulas.length + " aulas · " + esc(x.prof) + "</p>"
+        + '<p class="info">' + x.aulas.length + " aulas · " + esc(x.prof) + "</p>"
         + '<div class="preco"><b>R$ 0</b><s>preço a definir</s></div>'
-        + (tem ? '<a class="bt" href="' + R + "aula/?c=" + c + '&a=1">Já é seu · abrir o curso</a>' : '<button class="bt pri" data-comprar="' + c + '">Comprar (teste)</button>') + "</section>";
+        + (tem ? '<a class="bt lin" href="' + R + "aula/?c=" + c + '&a=1">Já é seu · abrir o curso</a>' : '<button class="bt" data-comprar="' + c + '">Comprar (teste)</button>') + "</section>";
     });
     return h + "</div>";
   }
@@ -149,9 +149,9 @@
     var prox = [], fe = [];
     meus().forEach(function (c) { feitas(c).forEach(function (f, i) { var t = { c: c, i: i + 1, a: C[c].aulas[i] }; if (!f) prox.push(t); else if (ST.prog.aulas[c + "-" + (i + 1)] === dia()) fe.push(t); }); });
     var seg = prox[0];
-    var h = '<span class="migalha">Início › Resumo</span><div class="topo"><div><h1>' + oi + ', <em>' + esc((eu.displayName || "aluno").split(" ")[0]) + "</em>.</h1><p>" + esc(dataTxt) + " · faltam " + Math.ceil(falta / LUZ_AULA) + " aula" + (Math.ceil(falta / LUZ_AULA) === 1 ? "" : "s") + " para você subir de magnitude</p></div>"
-      + '<div class="acoes">' + (seg ? '<a class="bt pri" href="' + R + "aula/?c=" + seg.c + "&a=" + seg.i + '">▶ Continuar: ' + esc(seg.a[0]) + "</a>" : "") + '<a class="bt" href="' + R + '">Ver a vitrine</a></div></div>';
-    h += '<div class="grade"><div>';
+    var h = '<span class="pt-migalha">Início › Resumo</span><div class="pt-topo"><div><h2>' + oi + ', <em>' + esc((eu.displayName || "aluno").split(" ")[0]) + "</em>.</h2><p>" + esc(dataTxt) + " · faltam " + Math.ceil(falta / LUZ_AULA) + " aula" + (Math.ceil(falta / LUZ_AULA) === 1 ? "" : "s") + " para você subir de magnitude</p></div>"
+      + '<div class="pt-acoes">' + (seg ? '<a class="bt" href="' + R + "aula/?c=" + seg.c + "&a=" + seg.i + '">▶ Continuar: ' + esc(seg.a[0]) + "</a>" : "") + '<a class="bt lin" href="' + R + '">Ver a vitrine</a></div></div>';
+    h += '<div class="pt-dupla"><div>';
     var dash = 289, off = dash * (1 - pct);
     h += '<section class="card nivel"><div class="estrela-n"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="46" fill="none" stroke="#25222D" stroke-width="6"/><circle cx="52" cy="52" r="46" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + dash + '" stroke-dashoffset="' + off.toFixed(0) + '"/><defs><linearGradient id="g"><stop offset="0" stop-color="#6E4AE0"/><stop offset="1" stop-color="#A88BFF"/></linearGradient></defs></svg><b>' + magTxt(m) + "</b><span>MAG</span></div>"
       + '<div><span class="rot">Seu brilho</span><h4>Estrela de magnitude ' + magTxt(m) + "</h4><p>" + magDesc(m) + " Quanto menor a magnitude, mais brilhante a estrela.</p>"
@@ -198,14 +198,14 @@
   // ---------- aula
   function aula() {
     var x = C[AC], a = x && x.aulas[AI - 1];
-    if (!a) { main.innerHTML = '<div class="msg"><h1>Aula não <em>encontrada</em></h1><a class="bt" href="' + R + '">Voltar à vitrine</a></div>'; return; }
+    if (!a) { main.innerHTML = '<div class="pt-msg"><h2>Aula não <em>encontrada</em></h2><a class="bt lin" href="' + R + '">Voltar à vitrine</a></div>'; return; }
     if (!eu) return pedeLogin("Entre para ver <em>a aula</em>");
-    if (!ST.mat[AC]) { main.innerHTML = '<div class="msg"><span class="rot">' + esc(x.nome) + '</span><h1>Esta aula é do <em>curso</em></h1><p>Faça a compra de teste (R$ 0) para liberar as ' + x.aulas.length + ' aulas.</p><button class="bt pri" data-comprar="' + AC + '">Comprar (teste)</button> <a class="bt" href="' + R + '">Ver a vitrine</a></div>'; return; }
+    if (!ST.mat[AC]) { main.innerHTML = '<div class="pt-msg"><span class="rot">' + esc(x.nome) + '</span><h2>Esta aula é do <em>curso</em></h2><p>Faça a compra de teste (R$ 0) para liberar as ' + x.aulas.length + ' aulas.</p><div class="pt-acoes"><button class="bt" data-comprar="' + AC + '">Comprar (teste)</button><a class="bt lin" href="' + R + '">Ver a vitrine</a></div></div>'; return; }
     var feita = !!ST.prog.aulas[AC + "-" + AI];
-    var h = '<span class="migalha">' + esc(x.nome) + " › Aula " + AI + " de " + x.aulas.length + '</span><div class="topo"><div><h1>' + esc(a[0]) + "</h1><p>" + esc(x.prof) + " · " + a[1] + " min · vídeo de exemplo do canal</p></div></div>";
+    var h = '<span class="pt-migalha">' + esc(x.nome) + " › Aula " + AI + " de " + x.aulas.length + '</span><div class="pt-topo"><div><h2>' + esc(a[0]) + "</h2><p>" + esc(x.prof) + " · " + a[1] + " min · vídeo de exemplo do canal</p></div></div>";
     h += '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + window.PT_VIDEO + '?rel=0" title="Vídeo de exemplo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
-    h += '<div class="topo" style="margin-top:22px"><div class="acoes" style="margin-left:0">' + (feita ? '<span class="bt feito">✓ Aula concluída · +' + LUZ_AULA + " de luz</span>" : '<button class="bt pri" data-concluir>✦ Marcar como concluída · +' + LUZ_AULA + " de luz</button>")
-      + (AI > 1 ? '<a class="bt" href="?c=' + AC + "&a=" + (AI - 1) + '">← Anterior</a>' : "") + (AI < x.aulas.length ? '<a class="bt" href="?c=' + AC + "&a=" + (AI + 1) + '">Próxima →</a>' : "") + "</div></div>";
+    h += '<div class="pt-topo" style="margin-top:22px"><div class="pt-acoes" style="margin-left:0">' + (feita ? '<span class="bt feito">✓ Aula concluída · +' + LUZ_AULA + " de luz</span>" : '<button class="bt" data-concluir>✦ Marcar como concluída · +' + LUZ_AULA + " de luz</button>")
+      + (AI > 1 ? '<a class="bt lin" href="?c=' + AC + "&a=" + (AI - 1) + '">← Anterior</a>' : "") + (AI < x.aulas.length ? '<a class="bt lin" href="?c=' + AC + "&a=" + (AI + 1) + '">Próxima →</a>' : "") + "</div></div>";
     h += '<section class="card"><h3>Constelação do curso <small>' + nFeitas(AC) + " de " + x.aulas.length + ' estrelas acesas</small></h3><div style="max-width:420px;margin-top:10px" class="con">' + constelacao(AC, true) + "</div></section>";
     main.innerHTML = h;
   }
