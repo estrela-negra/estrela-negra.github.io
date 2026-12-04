@@ -1,0 +1,837 @@
+{
+ "slug": "mecanica-celeste",
+ "resumo": "Mecânica celeste para estudantes de Exatas: leis de Kepler e gravitação, problema de dois corpos, energia orbital e manobras, marés e ressonâncias, exoplanetas e métodos de detecção.",
+ "aulas": [
+  {
+   "t": "Leis de Kepler e gravitação",
+   "min": 28,
+   "intro": "As três leis de Kepler são o primeiro resultado quantitativo de verdade da astronomia moderna, e a gravitação de Newton é o que as explica. Quem domina esta aula consegue pesar o Sol, a Terra e Júpiter apenas medindo períodos e distâncias.",
+   "secoes": [
+    {
+     "h": "De Ptolomeu a Kepler",
+     "p": [
+      "Durante mais de mil anos os movimentos dos planetas foram descritos com círculos sobre círculos (epiciclos), e o modelo de Ptolomeu previa posições bem o bastante para a navegação e o calendário. Copérnico (1543) pôs o Sol no centro, mas manteve os círculos. Foi Tycho Brahe quem mediu as posições de Marte, a olho nu, com precisão de cerca de 1′ (um minuto de arco), e Johannes Kepler, que herdou esses dados, mostrou que nenhum círculo os reproduzia: a diferença para uma órbita circular era de 8′, maior que o erro de Tycho. Em vez de aceitar a discrepância, Kepler concluiu que a órbita não era circular.",
+      "O resultado são três leis, publicadas em 1609 e 1619. A <b>primeira</b>: cada planeta se move numa elipse, com o Sol num dos focos. A <b>segunda</b>: a reta Sol-planeta varre áreas iguais em tempos iguais. A <b>terceira</b>: o quadrado do período orbital é proporcional ao cubo do semieixo maior, T² ∝ a³, com a mesma constante para todos os planetas. As duas primeiras valem para qualquer corpo sob uma força central do tipo 1/r²; a terceira traz a massa do corpo central.",
+      "Uma elipse tem semieixo maior a, semieixo menor b e <b>excentricidade</b> e = √(1 − b²/a²), entre 0 (círculo) e 1 (elipse muito achatada). O ponto mais próximo do Sol é o periélio, r<sub>p</sub> = a(1 − e); o mais distante, o afélio, r<sub>a</sub> = a(1 + e). Os planetas têm órbitas quase circulares (e = 0,0167 para a Terra, 0,0934 para Marte e 0,2056 para Mercúrio); já os cometas de período longo podem ter e próximo de 1."
+     ]
+    },
+    {
+     "h": "A segunda lei é conservação de momento angular",
+     "p": [
+      "A segunda lei tem uma explicação física direta: a gravidade do Sol é uma força central, sempre na direção da linha que une o planeta ao Sol, e portanto não produz torque em relação ao Sol. O momento angular L = m r v<sub>⊥</sub> é constante. A área varrida por unidade de tempo vale dA/dt = r v<sub>⊥</sub>/2 = L/(2m), constante: é exatamente a segunda lei. Ela vale para <i>qualquer</i> força central, não só para a gravidade.",
+      "A consequência prática é que o planeta se move mais rápido perto do Sol e mais devagar longe dele. Nos dois extremos (periélio e afélio) a velocidade é perpendicular ao raio, então r<sub>p</sub> v<sub>p</sub> = r<sub>a</sub> v<sub>a</sub> e v<sub>p</sub>/v<sub>a</sub> = r<sub>a</sub>/r<sub>p</sub> = (1 + e)/(1 − e). Para a Terra, com e = 0,0167, a velocidade varia só 3,4%, de 29,3 km/s (afélio) a 30,3 km/s (periélio). Para um cometa de e = 0,967, a razão chega a quase 60.",
+      "É também por isso que a Terra leva menos tempo para ir do equinócio de setembro ao de março (passando pelo periélio, 179 dias) que no sentido contrário (186 dias), como visto na astronomia de posição: a diferença é de cerca de 7 dias."
+     ]
+    },
+    {
+     "h": "A gravitação universal e a terceira lei",
+     "p": [
+      "Newton propôs que a atração entre quaisquer duas massas é F = G m₁m₂/r², com G = 6,6743×10⁻¹¹ N·m²/kg². A prova de que a mesma força que derruba a maçã mantém a Lua em órbita é o 'teste da Lua': a aceleração da gravidade cai com 1/r², e a Lua está a cerca de 60,3 raios terrestres do centro da Terra, então sua aceleração centrípeta deve ser g/60,3² ≈ 9,8/3 640 = 0,0027 m/s². Com essa aceleração, um corpo a 384 400 km de distância completa uma volta em 2π√(r/a) ≈ 27,5 dias, muito perto dos 27,3 observados. Foi o argumento decisivo.",
+      "Para uma órbita circular de raio r, a gravidade fornece a força centrípeta, GMm/r² = mv²/r = m(2π/T)²r, e daí T² = 4π²r³/(GM). No caso geral, vale T² = 4π²a³ / [G(M + m)], com a semieixo maior e M + m a soma das massas. Se m ≪ M (planeta e Sol), M + m ≈ M. Em unidades convenientes, com T em anos, a em UA e M em massas solares, fica T² = a³/M. Para a Terra, a = 1 UA e T = 1 ano, M = 1 M☉. Para Marte, a = 1,524 UA e T = 1,881 anos.",
+      "Medir T e a dá a massa do astro central: M = 4π²a³/(GT²). É assim que se pesa o Sol (com a órbita da Terra), a Terra (com a da Lua ou de um satélite), Júpiter (com Io, Europa, Ganimedes e Calisto) e qualquer estrela com planetas ou companheira. Note que o que o método mede de fato é o produto GM, que conhecemos com precisão muito melhor que G e M separados: GM☉ = 1,32712440×10²⁰ m³/s² e GM⊕ = 3,986004×10¹⁴ m³/s²."
+     ]
+    },
+    {
+     "h": "Aplicações: cometas, binárias e satélites",
+     "p": [
+      "A terceira lei vale para qualquer sistema em órbita. Em estrelas binárias, a soma das massas é (a/UA)³/(T/ano)² massas solares, e é a base das massas estelares medidas diretamente. Em torno de Sagitário A*, estrelas como S2 completam uma órbita em 16 anos num semieixo de cerca de 1 000 UA, e a lei dá cerca de 4 milhões de massas solares para o buraco negro no centro da Galáxia.",
+      "Os cometas ilustram a segunda lei de modo vistoso. O cometa Halley tem a = 17,83 UA e e = 0,967: periélio a 0,59 UA (dentro da órbita de Vênus) e afélio a 35,1 UA (além de Netuno). O período é T = 17,83^1,5 ≈ 75,3 anos, e a velocidade no periélio é quase 60 vezes a do afélio. Passa a maior parte do tempo longe, devagar, e atravessa rapidamente a região interna do Sistema Solar.",
+      "Com satélites artificiais, a lei serve de ferramenta de projeto. O período orbital cresce com a altitude: a Estação Espacial Internacional, a 400 km, dá uma volta em 92 minutos; um satélite geoestacionário, a 35 786 km de altitude (r = 42 164 km), tem T = 23 h 56 min, igual ao dia sideral, e por isso fica parado sobre um ponto do equador."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "T² = 4π²a³ / [G(M + m)]",
+     "d": "terceira lei de Kepler com gravitação; a é o semieixo maior"
+    },
+    {
+     "f": "r<sub>p</sub> = a(1 − e), r<sub>a</sub> = a(1 + e)",
+     "d": "distâncias de periélio e afélio a partir de a e da excentricidade e"
+    },
+    {
+     "f": "dA/dt = L/(2m) = constante; r<sub>p</sub>v<sub>p</sub> = r<sub>a</sub>v<sub>a</sub>",
+     "d": "segunda lei: velocidade areolar constante, consequência da conservação de momento angular"
+    },
+    {
+     "f": "F = G m₁m₂ / r²",
+     "d": "lei da gravitação universal; G = 6,6743×10⁻¹¹ N·m²/kg²"
+    },
+    {
+     "f": "T²(anos) = a³(UA) / M(M<sub>☉</sub>)",
+     "d": "terceira lei em unidades astronômicas; para o Sistema Solar, M = 1 e T² = a³"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "O cometa Halley tem semieixo maior a = 17,83 UA e excentricidade e = 0,967. Calcule o período, as distâncias de periélio e afélio e a razão entre as velocidades.",
+     "r": "<b>1)</b> Terceira lei com M = 1 M☉: T = a^1,5 = 17,83^1,5 = 17,83 × 4,222 ≈ 75,3 anos. <b>2)</b> Periélio: r<sub>p</sub> = a(1 − e) = 17,83 × 0,033 = 0,588 UA. <b>3)</b> Afélio: r<sub>a</sub> = a(1 + e) = 17,83 × 1,967 = 35,07 UA. <b>4)</b> Conservação do momento angular: v<sub>p</sub>/v<sub>a</sub> = r<sub>a</sub>/r<sub>p</sub> = 35,07/0,588 = 59,6. O cometa passa pelo periélio quase 60 vezes mais rápido do que no afélio."
+    },
+    {
+     "q": "Io orbita Júpiter com semieixo maior a = 4,218×10⁸ m e período T = 1,769 dia. Calcule a massa de Júpiter.",
+     "r": "<b>1)</b> Converta o período: T = 1,769 × 86 400 = 1,5285×10⁵ s. <b>2)</b> M = 4π²a³/(GT²) (a massa de Io é desprezível). <b>3)</b> a³ = (4,218×10⁸)³ = 7,504×10²⁵ m³ e T² = 2,336×10¹⁰ s². <b>4)</b> Numerador: 39,48 × 7,504×10²⁵ = 2,963×10²⁷. Denominador: 6,674×10⁻¹¹ × 2,336×10¹⁰ = 1,559. <b>5)</b> M = 2,963×10²⁷ / 1,559 ≈ 1,90×10²⁷ kg, ou cerca de 318 massas da Terra. É o valor aceito para Júpiter."
+    }
+   ],
+   "erros": [
+    "Colocar o Sol no centro da elipse. O Sol está num dos focos, e o outro foco é um ponto vazio. A distância ao centro da elipse é a·e, que para a Terra é só 2,5 milhões de km.",
+    "Achar que a velocidade do planeta é maior no afélio ou constante. A velocidade é máxima no periélio, porque o momento angular se conserva e r é mínimo. Use r·v constante nos dois extremos.",
+    "Aplicar T² = a³ em unidades erradas ou com um astro central diferente do Sol. Em UA e anos a forma simples só vale se M = 1 M☉; para uma estrela de massa M, use T² = a³/M, e para satélites da Terra use GM⊕."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um planeta orbita uma estrela de 1 massa solar a 4 UA. Qual é o seu período?",
+     "r": "T² = a³ = 64, então T = 8 anos."
+    },
+    {
+     "nivel": "médio",
+     "q": "Em um sistema binário, as estrelas orbitam uma à outra com semieixo maior relativo a = 8 UA e período T = 12 anos. Qual é a massa total do sistema?",
+     "r": "M₁ + M₂ = a³/T² = 512/144 = 3,56 massas solares."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Qual o raio da órbita de um satélite geoestacionário (período sideral T = 86 164 s) e qual sua altitude, sabendo que GM⊕ = 3,986×10¹⁴ m³/s² e R⊕ = 6 378 km?",
+     "r": "Da terceira lei, r³ = GM T²/(4π²) = 3,986×10¹⁴ × (86 164)² / 39,48 = 3,986×10¹⁴ × 7,424×10⁹ / 39,48 = 7,496×10²² m³, então r = 4,216×10⁷ m = 42 164 km. A altitude é 42 164 − 6 378 = 35 786 km."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Segundo a segunda lei de Kepler, um planeta se move com maior velocidade:",
+     "alts": [
+      "no afélio",
+      "no periélio",
+      "no ponto médio da órbita",
+      "quando está sobre o semieixo menor",
+      "a velocidade é sempre a mesma"
+     ],
+     "c": 1,
+     "com": "A linha Sol-planeta varre áreas iguais em tempos iguais; para isso, quando o planeta está perto do Sol (periélio) precisa andar mais rápido. É a conservação do momento angular: r·v<sub>⊥</sub> constante."
+    },
+    {
+     "q": "Se o semieixo maior da órbita de um planeta dobra (mesma estrela), o período fica multiplicado por:",
+     "alts": [
+      "2",
+      "4",
+      "2√2 ≈ 2,83",
+      "8",
+      "√2 ≈ 1,41"
+     ],
+     "c": 2,
+     "com": "T² ∝ a³ → T ∝ a^(3/2). Dobrando a, T fica multiplicado por 2^(3/2) = 2√2 ≈ 2,83. A pegadinha é tomar T ∝ a (resposta 2) ou T ∝ a² (resposta 4)."
+    },
+    {
+     "q": "Na primeira lei de Kepler, onde está o Sol em relação à elipse da órbita?",
+     "alts": [
+      "em um dos focos",
+      "no centro",
+      "no ponto mais próximo",
+      "no ponto mais distante",
+      "sobre o semieixo menor"
+     ],
+     "c": 0,
+     "com": "O Sol ocupa um dos dois focos da elipse, e o outro foco está vazio. No círculo (e = 0) os dois focos coincidem com o centro."
+    },
+    {
+     "q": "Qual lei física explica a segunda lei de Kepler?",
+     "alts": [
+      "conservação da energia mecânica",
+      "conservação da massa",
+      "terceira lei de Newton",
+      "conservação do momento linear",
+      "conservação do momento angular, pela força central da gravidade"
+     ],
+     "c": 4,
+     "com": "A força gravitacional é central e não faz torque em relação ao Sol, então L = m r v<sub>⊥</sub> é constante e dA/dt = L/2m também. A energia se conserva, mas sozinha não implica áreas iguais; a conservação do momento linear não vale para o planeta sozinho."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Enuncie a terceira lei de Kepler (Sistema Solar).",
+     "v": "T² = a³ (T em anos, a em UA); em geral, T² = 4π²a³/[G(M+m)]."
+    },
+    {
+     "f": "Quanto vale GM☉?",
+     "v": "1,32712440×10²⁰ m³/s² (e GM⊕ = 3,986004×10¹⁴ m³/s²)."
+    },
+    {
+     "f": "Quanto vale 1 UA?",
+     "v": "1,495978707×10¹¹ m (≈ 150 milhões de km)."
+    },
+    {
+     "f": "Como se calculam periélio e afélio?",
+     "v": "r<sub>p</sub> = a(1 − e) e r<sub>a</sub> = a(1 + e)."
+    },
+    {
+     "f": "Razão entre as velocidades de periélio e afélio?",
+     "v": "v<sub>p</sub>/v<sub>a</sub> = (1 + e)/(1 − e)."
+    }
+   ],
+   "le": "Taylor, Mecânica Clássica, capítulo sobre problemas de força central de dois corpos; Kepler e Saraiva, Astronomia e Astrofísica, capítulo sobre as leis de Kepler e a gravitação; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre mecânica celeste.",
+   "video": ""
+  },
+  {
+   "t": "O problema de dois corpos e as órbitas",
+   "min": 28,
+   "intro": "Quando dois corpos se atraem só pela gravidade, o problema tem solução exata: o movimento relativo é uma cônica. Esta aula mostra como chegar lá, como localizar o corpo na órbita em cada instante e onde o modelo ideal começa a falhar.",
+   "secoes": [
+    {
+     "h": "Redução a um problema de um corpo",
+     "p": [
+      "Dois corpos de massas m₁ e m₂ se atraem com a força F = Gm₁m₂/r². Sem forças externas, o centro de massa (o <b>baricentro</b>) se move em linha reta com velocidade constante, e podemos escolher o referencial em que ele está parado. Em torno dele, os dois corpos descrevem órbitas semelhantes, com tamanhos inversamente proporcionais às massas: o corpo leve percorre a órbita maior.",
+      "O truque é usar o vetor posição relativa, r = r₂ − r₁. A equação do movimento fica μ r̈ = −(G m₁m₂/r²) r̂, onde <b>μ = m₁m₂/(m₁ + m₂)</b> é a <b>massa reduzida</b>. É um problema de uma só partícula de massa μ sob uma força central, e a solução já conhecida (as leis de Kepler) vale com M = m₁ + m₂ no lugar da massa do Sol. Foi isso que deu a terceira lei com G(M + m).",
+      "O Sol não fica parado. O baricentro Sol-Júpiter está a cerca de 7,4×10⁵ km do centro do Sol, ou seja, 1,07 raio solar, fora da superfície. O Sol dá uma volta em torno desse ponto a cada 11,9 anos. É esse balanço que permite descobrir planetas em outras estrelas pelo efeito Doppler da estrela."
+     ]
+    },
+    {
+     "h": "A forma da órbita: cônicas",
+     "p": [
+      "O momento angular por unidade de massa, h = r²ḟ, é constante, e a energia por unidade de massa, ε = v²/2 − GM/r, também. Combinando as duas, chega-se à equação polar da órbita: <b>r = p/(1 + e cos f)</b>, em que f é a <b>anomalia verdadeira</b> (o ângulo medido a partir do periápside), p = h²/GM é o semilatus rectum e e a excentricidade. Na elipse, p = a(1 − e²).",
+      "A excentricidade e a energia decidem o tipo de cônica. Com e = 0, é um círculo. Com 0 &lt; e &lt; 1, uma elipse, ε &lt; 0 (órbita ligada), e ε = −GM/2a. Com e = 1, uma parábola, ε = 0, exatamente a velocidade de escape. Com e > 1, uma hipérbole, ε > 0: o corpo passa uma vez e vai embora, como os cometas interestelares 1I/ʻOumuamua e 2I/Borisov, que chegaram de fora do Sistema Solar.",
+      "Uma órbita no espaço tem seis parâmetros, os <b>elementos orbitais</b>: semieixo maior a e excentricidade e (tamanho e forma), inclinação i, longitude do nodo ascendente Ω e argumento do periápside ω (orientação) e a posição ao longo da órbita, dada pela anomalia média M₀ numa época de referência ou pelo instante de passagem pelo periápside t<sub>p</sub>. São esses números que aparecem em catálogos de asteroides, cometas e satélites."
+     ]
+    },
+    {
+     "h": "Onde está o corpo no instante t: a equação de Kepler",
+     "p": [
+      "A equação polar dá a posição em função do ângulo, mas queremos a posição em função do tempo. Aqui entram as outras duas anomalias. A <b>anomalia média</b> M = n(t − t<sub>p</sub>), com <b>n = 2π/T = √(GM/a³)</b> o movimento médio, cresce uniformemente com o tempo: seria o ângulo de um corpo fictício em órbita circular de mesmo período. A <b>anomalia excêntrica</b> E é um ângulo auxiliar, medido no círculo que circunscreve a elipse, e se liga a M pela <b>equação de Kepler</b>: <b>M = E − e sen E</b>.",
+      "Dado o tempo, calcula-se M, resolve-se a equação para E (não há solução fechada, mas o método de Newton converge em poucas iterações: E<sub>k+1</sub> = E<sub>k</sub> − (E<sub>k</sub> − e sen E<sub>k</sub> − M)/(1 − e cos E<sub>k</sub>), partindo de E₀ = M) e obtém-se a distância r = a(1 − e cos E) e a anomalia verdadeira por tan(f/2) = √[(1 + e)/(1 − e)] tan(E/2). Todos os ângulos precisam estar em radianos, caso contrário o termo e sen E fica errado.",
+      "Para e pequeno, a expansão E ≈ M + e sen M já dá uma boa primeira aproximação, e f ≈ M + 2e sen M. A diferença f − M, a 'equação do centro', é o quanto o corpo adianta ou atrasa em relação ao movimento uniforme. Para a Terra ela chega a 1,9°, e é um dos termos da equação do tempo."
+     ]
+    },
+    {
+     "h": "Quando o modelo de dois corpos falha",
+     "p": [
+      "Num sistema real há mais de dois corpos, e cada planeta perturba os outros. As perturbações são pequenas (as massas dos planetas são bem menores que a do Sol), mas se acumulam: o periélio dos planetas precessa lentamente. Para Mercúrio, a precessão total do periélio é de cerca de 5 600″ por século em relação ao equinócio, dos quais cerca de 5 025″ vêm da precessão dos equinócios e 532″ das perturbações dos outros planetas. Sobravam cerca de 43″ sem explicação no século XIX.",
+      "Esses 43″ por século foram explicados por Einstein em 1915: na relatividade geral, a gravidade acrescenta um pequeno termo que faz a elipse girar a cada volta, num ângulo Δϖ = 6πGM/[c² a (1 − e²)]. Mercúrio, o planeta mais perto do Sol e de maior excentricidade entre os grandes, mostra o efeito melhor. Foi o primeiro teste bem-sucedido da teoria. O mesmo termo é muito maior em pulsares binários e em estrelas em torno do buraco negro central da Galáxia.",
+      "O problema de três corpos não tem solução geral em fórmulas, e o movimento pode ser caótico. Mesmo assim, casos particulares são úteis, como o problema restrito (um corpo de massa desprezível sob dois grandes), que dá os pontos de Lagrange. Na prática, as efemérides modernas resolvem numericamente as equações para todos os corpos do Sistema Solar, incluindo termos relativísticos, e preveem posições planetárias com precisão de poucos quilômetros."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "μ = m₁m₂ / (m₁ + m₂)",
+     "d": "massa reduzida do problema de dois corpos"
+    },
+    {
+     "f": "r = p / (1 + e cos f), p = a(1 − e²) = h²/(GM)",
+     "d": "equação polar da órbita; f é a anomalia verdadeira"
+    },
+    {
+     "f": "n = 2π/T = √(GM/a³); M = n (t − t<sub>p</sub>)",
+     "d": "movimento médio e anomalia média"
+    },
+    {
+     "f": "M = E − e sen E",
+     "d": "equação de Kepler; E é a anomalia excêntrica (ângulos em radianos)"
+    },
+    {
+     "f": "Δϖ = 6πGM / [c² a (1 − e²)]",
+     "d": "avanço relativístico do periélio por revolução (radianos)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva a equação de Kepler para e = 0,5 e M = 1,0 rad, e calcule a distância ao foco em unidades de a.",
+     "r": "<b>1)</b> Newton: E₀ = M = 1. f(E) = E − 0,5 sen E − 1; f(1) = 1 − 0,4207 − 1 = −0,4207 e f′ = 1 − 0,5 cos 1 = 0,7299, então E₁ = 1 + 0,4207/0,7299 = 1,5765. <b>2)</b> f(E₁) = 1,5765 − 0,5 × 0,99998 − 1 = 0,0765 e f′ = 1,0028, então E₂ = 1,5765 − 0,0763 = 1,5002. <b>3)</b> Mais uma iteração dá E₃ = 1,4987 rad (85,9°), e a próxima não muda mais as quatro casas. <b>4)</b> r/a = 1 − e cos E = 1 − 0,5 × cos(1,4987) = 1 − 0,5 × 0,0721 = 0,964. A anomalia verdadeira é f = 116,4°: o corpo está já bem depois do periápside, a 96% do semieixo maior."
+    },
+    {
+     "q": "Calcule o avanço do periélio de Mercúrio previsto pela relatividade geral, por século (a = 5,791×10¹⁰ m, e = 0,2056, T = 0,24085 ano).",
+     "r": "<b>1)</b> Por revolução: Δϖ = 6πGM/[c²a(1 − e²)] com GM☉ = 1,3271×10²⁰ m³/s² e c² = 8,988×10¹⁶ m²/s². <b>2)</b> Numerador: 6π × 1,3271×10²⁰ = 2,502×10²¹. <b>3)</b> Denominador: 8,988×10¹⁶ × 5,791×10¹⁰ × (1 − 0,0423) = 4,985×10²⁷. <b>4)</b> Δϖ = 5,02×10⁻⁷ rad por volta. <b>5)</b> Em um século há 100/0,24085 = 415 voltas: 2,084×10⁻⁴ rad = 2,084×10⁻⁴ × 206 265″ = 43,0″ por século. É exatamente o resíduo que a mecânica newtoniana não explicava."
+    }
+   ],
+   "erros": [
+    "Usar a massa só do Sol (ou só do planeta) onde a fórmula pede M + m, ou a massa reduzida. Para Terra-Lua, ignorar a massa da Lua gera erro de 1%; para estrelas binárias, de 100%.",
+    "Confundir as três anomalias: média (cresce uniformemente com t), excêntrica (ângulo auxiliar) e verdadeira (ângulo real a partir do periápside). Só a média é proporcional ao tempo; para convertê-la em posição, passa-se por E.",
+    "Calcular a equação de Kepler com ângulos em graus. O termo e sen E só faz sentido com M e E em radianos; converta ao fim. Outro descuido é parar o método de Newton cedo demais para e grande."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Uma órbita tem a = 10 UA e e = 0,2. Calcule as distâncias de periélio e afélio.",
+     "r": "r<sub>p</sub> = a(1 − e) = 10 × 0,8 = 8 UA; r<sub>a</sub> = a(1 + e) = 10 × 1,2 = 12 UA."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule a distância do baricentro Sol-Júpiter ao centro do Sol (a<sub>J</sub> = 5,2026 UA = 7,784×10⁸ km, M☉/M<sub>J</sub> = 1 048,3) e compare com o raio solar (695 700 km).",
+     "r": "O Sol está a d = a<sub>J</sub> m<sub>J</sub>/(M☉ + m<sub>J</sub>) = 7,784×10⁸ / (1 + 1 048,3) = 7,784×10⁸ / 1 049,3 ≈ 7,42×10⁵ km do baricentro. Isso é 1,07 raio solar: o baricentro fica logo fora da superfície do Sol."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Para a Terra (e = 0,0167, T = 365,256 d), quanto tempo depois do periélio a anomalia excêntrica vale E = 90°?",
+     "r": "M = E − e sen E = π/2 − 0,0167 × 1 = 1,5708 − 0,0167 = 1,5541 rad. Como M = 2π(t − t<sub>p</sub>)/T, t − t<sub>p</sub> = T × M/(2π) = 365,256 × 1,5541/6,2832 = 365,256 × 0,24735 = 90,3 dias. Esse valor é um pouco menor que um quarto de ano (91,3 dias): o ponto E = 90° é alcançado antes porque o planeta é mais rápido perto do periélio."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Para duas massas iguais m, a massa reduzida do problema de dois corpos é:",
+     "alts": [
+      "2m",
+      "m",
+      "m/4",
+      "m²",
+      "m/2"
+     ],
+     "c": 4,
+     "com": "μ = m₁m₂/(m₁ + m₂) = m²/(2m) = m/2. Para m₂ ≪ m₁, μ ≈ m₂, e o corpo leve se comporta como uma partícula-teste em torno do pesado."
+    },
+    {
+     "q": "Uma órbita com e = 1 e energia específica ε = 0 é:",
+     "alts": [
+      "um círculo",
+      "uma elipse muito achatada",
+      "uma parábola, na velocidade de escape",
+      "uma hipérbole",
+      "uma reta"
+     ],
+     "c": 2,
+     "com": "e = 1 e ε = 0 caracterizam a parábola: o corpo chega ao infinito com velocidade zero, exatamente a velocidade de escape. Já e > 1 e ε > 0 é a hipérbole, em que o corpo ainda sobra com velocidade no infinito."
+    },
+    {
+     "q": "A órbita de um corpo sob força central é plana porque se conserva:",
+     "alts": [
+      "a energia mecânica",
+      "o momento linear",
+      "a massa",
+      "o momento angular",
+      "a velocidade areolar do centro de massa"
+     ],
+     "c": 3,
+     "com": "O momento angular L = r × p é um vetor constante, e r e p ficam sempre perpendiculares a ele, ou seja, num plano fixo. A energia conserva-se também, mas ela não fixa a direção do movimento."
+    },
+    {
+     "q": "O avanço do periélio de Mercúrio previsto pela relatividade geral é de cerca de:",
+     "alts": [
+      "5 600″ por século",
+      "532″ por século",
+      "43″ por século",
+      "43″ por ano",
+      "0,43″ por século"
+     ],
+     "c": 2,
+     "com": "A relatividade geral explica os 43″/século que a mecânica newtoniana (com as perturbações dos outros planetas) não explicava. Os 5 600″ são a precessão total observada em relação ao equinócio, que inclui o efeito dos equinócios e dos planetas."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Massa reduzida?",
+     "v": "μ = m₁m₂/(m₁ + m₂). Para m₂ ≪ m₁, μ ≈ m₂."
+    },
+    {
+     "f": "Tipos de órbita e excentricidade?",
+     "v": "e = 0 círculo; 0 &lt; e &lt; 1 elipse; e = 1 parábola; e > 1 hipérbole."
+    },
+    {
+     "f": "Quais os seis elementos orbitais?",
+     "v": "a, e, i, Ω, ω e a anomalia média M₀ (ou o instante t<sub>p</sub> do periápside)."
+    },
+    {
+     "f": "Equação de Kepler?",
+     "v": "M = E − e sen E, com M = n(t − t<sub>p</sub>) e ângulos em radianos."
+    },
+    {
+     "f": "Precessão do periélio de Mercúrio pela RG?",
+     "v": "≈ 43″ por século, Δϖ = 6πGM/[c²a(1 − e²)] por volta."
+    }
+   ],
+   "le": "Taylor, Mecânica Clássica, capítulo sobre problemas de força central de dois corpos; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre mecânica celeste; Kepler e Saraiva, Astronomia e Astrofísica.",
+   "video": ""
+  },
+  {
+   "t": "Energia orbital e manobras",
+   "min": 28,
+   "intro": "Mudar de órbita custa combustível, e o combustível é o recurso mais caro de qualquer missão espacial. A energia orbital e a equação vis-viva mostram quanto de velocidade (Δv) cada manobra exige, e por que as sondas seguem trajetórias tão curvas até Marte.",
+   "secoes": [
+    {
+     "h": "Energia de uma órbita e a equação vis-viva",
+     "p": [
+      "Em órbita, um corpo de massa m troca energia cinética por potencial o tempo todo, mas a soma é constante. Por unidade de massa, a energia específica é ε = v²/2 − GM/r. Para uma elipse de semieixo maior a, o valor é ε = −GM/(2a): a energia depende só do <b>semieixo maior</b>, não da excentricidade. Duas órbitas com o mesmo a têm o mesmo período e a mesma energia, mesmo que uma seja circular e a outra muito alongada.",
+      "Igualando as duas expressões, sai a equação <b>vis-viva</b>: v² = GM(2/r − 1/a). Ela dá a velocidade em qualquer ponto de qualquer órbita ligada, conhecendo só r e a. Para um círculo (r = a), v<sub>c</sub> = √(GM/r). Para uma parábola (a → ∞), v<sub>esc</sub> = √(2GM/r) = √2 v<sub>c</sub>. Em uma órbita baixa da Terra (r ≈ 6 700 km), v<sub>c</sub> ≈ 7,7 km/s; a velocidade de escape na superfície vale 11,2 km/s.",
+      "Quanto mais alta a órbita circular, mais devagar o satélite anda, mas mais energia ele tem. A Estação Espacial, a 400 km, voa a 7,67 km/s; um satélite geoestacionário, a 42 164 km do centro, a 3,07 km/s; a Lua, a 384 400 km, a 1,02 km/s. Subir de órbita, portanto, exige acelerar, e o resultado é um satélite mais lento: a energia aumentou, mas parte dela vira energia potencial."
+     ]
+    },
+    {
+     "h": "A transferência de Hohmann",
+     "p": [
+      "Como ir de uma órbita circular de raio r₁ a outra, também circular, de raio r₂? A forma mais econômica em combustível, com dois impulsos, é a <b>transferência de Hohmann</b> (1925): uma meia elipse tangente às duas órbitas, com periápside em r₁ e apoápside em r₂, ou seja, semieixo a<sub>t</sub> = (r₁ + r₂)/2. O primeiro impulso, tangencial e no sentido do movimento, leva o corpo da circular de r₁ à elipse; o segundo, no apoápside, circulariza em r₂.",
+      "Com a vis-viva: Δv₁ = √(GM/r₁) [√(2r₂/(r₁ + r₂)) − 1] e Δv₂ = √(GM/r₂) [1 − √(2r₁/(r₁ + r₂))]. O tempo de voo é meio período da elipse, t = π√(a<sub>t</sub>³/GM). Entre a órbita baixa da Terra (r₁ = 6 678 km, 300 km de altitude) e a geoestacionária (r₂ = 42 164 km), o Δv total é de cerca de 3,9 km/s, e a viagem leva 5,3 horas.",
+      "Entre planetas, a ideia é a mesma, com o Sol no centro. A Hohmann Terra-Marte tem a<sub>t</sub> = (1 + 1,524)/2 = 1,262 UA, e tempo de voo de 0,5 × 1,262^1,5 ≈ 0,71 ano (258 dias). Como Marte percorre 360° × 258/687 = 135° nesse tempo, ele precisa estar 45° à frente da Terra no momento da partida. Essa configuração se repete a cada período sinódico de 780 dias, cerca de 26 meses: é a janela de lançamento para Marte."
+     ]
+    },
+    {
+     "h": "Outras manobras: mudar de plano, assistência gravitacional e efeito Oberth",
+     "p": [
+      "Mudar o plano orbital é caro: girar o vetor velocidade de um ângulo Δi custa Δv = 2v sen(Δi/2). Para uma órbita baixa a 7,7 km/s, uma correção de 28,5° (a inclinação de lançamento de Cabo Canaveral para a órbita equatorial) custaria 3,8 km/s, quase o preço de ir da órbita baixa à geoestacionária. Por isso o plano se muda onde a velocidade é mínima, no apoápside, e se combina com outro impulso: no caso da transferência para a órbita geoestacionária, fazer a correção de 28,5° junto com a circularização no apogeu custa 1,8 km/s, contra cerca de 3,0 km/s se as duas manobras fossem separadas.",
+      "Para razões r₂/r₁ muito grandes, uma transferência <b>bielíptica</b> de três impulsos pode gastar menos que a de Hohmann: acima de r₂/r₁ ≈ 15,6 ela é sempre melhor, e entre cerca de 11,9 e 15,6 depende da órbita intermediária, ao custo de um tempo de voo muito maior. O <b>efeito Oberth</b> diz que um impulso dado no ponto de maior velocidade (o periápside) rende mais energia, pois a variação de energia cinética é v Δv. Por isso os impulsos de partida são dados bem perto do planeta.",
+      "A <b>assistência gravitacional</b> usa o movimento de um planeta para ganhar ou perder velocidade sem gastar combustível. No referencial do planeta, o módulo da velocidade da sonda na saída é igual ao da chegada; só muda a direção. Mas como o planeta se move, no referencial do Sol a sonda pode ganhar até cerca de 2V do planeta. A Voyager 2 usou Júpiter, Saturno, Urano e Netuno para visitá-los em sequência entre 1979 e 1989. Esse 'estilingue' é possível porque o planeta perde uma quantidade ínfima de energia orbital, imensurável."
+     ]
+    },
+    {
+     "h": "O orçamento de Δv e a equação do foguete",
+     "p": [
+      "Todo plano de missão é um <b>orçamento de Δv</b>: soma-se o Δv de cada manobra e verifica-se se o foguete aguenta. A equação do foguete de Tsiolkovsky liga o Δv à razão de massas: Δv = v<sub>e</sub> ln(m₀/m<sub>f</sub>), com v<sub>e</sub> a velocidade de exaustão (v<sub>e</sub> = I<sub>sp</sub> g₀) e m₀ e m<sub>f</sub> as massas inicial e final. A dependência é exponencial: cada km/s a mais exige multiplicar a razão de massas por e^(1/v<sub>e</sub>). Para v<sub>e</sub> ≈ 3 km/s, acrescentar 3 km/s de Δv multiplica a massa inicial por e ≈ 2,7.",
+      "Chegar à órbita baixa da Terra exige cerca de 9,3 a 9,4 km/s, bem mais que os 7,7 km/s da velocidade orbital, por causa do arrasto e da perda gravitacional na subida. Daí vêm os foguetes de vários estágios: ao descartar a massa inerte dos tanques vazios, a razão de massas de cada estágio pode ser menor. Da órbita baixa, partir para Marte custa 3,6 km/s; capturar na órbita de Marte, 1 a 2 km/s a mais; e pousar, mais uma parte, com a ajuda da atmosfera.",
+      "Propulsão elétrica (íons, plasma) tem v<sub>e</sub> de 20 a 50 km/s e portanto gasta muito menos combustível, mas com empuxo minúsculo e manobras de meses ou anos. A sonda Dawn visitou Vesta e Ceres usando isso. A escolha entre os dois tipos de motor é sempre um compromisso entre velocidade da manobra e massa de propelente."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "v² = GM (2/r − 1/a)",
+     "d": "equação vis-viva: velocidade em qualquer ponto de uma órbita de semieixo maior a"
+    },
+    {
+     "f": "ε = v²/2 − GM/r = −GM/(2a)",
+     "d": "energia específica orbital; depende só do semieixo maior"
+    },
+    {
+     "f": "Δv₁ = √(GM/r₁) [√(2r₂/(r₁+r₂)) − 1]",
+     "d": "primeiro impulso da transferência de Hohmann (no periápside, r₁)"
+    },
+    {
+     "f": "Δv₂ = √(GM/r₂) [1 − √(2r₁/(r₁+r₂))]",
+     "d": "segundo impulso de Hohmann (no apoápside, r₂); tempo de voo t = π√(a<sub>t</sub>³/GM)"
+    },
+    {
+     "f": "Δv = v<sub>e</sub> ln(m₀/m<sub>f</sub>)",
+     "d": "equação do foguete de Tsiolkovsky"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule os impulsos e o tempo de voo da transferência de Hohmann da órbita baixa (r₁ = 6 678 km) para a geoestacionária (r₂ = 42 164 km). GM⊕ = 3,986×10¹⁴ m³/s².",
+     "r": "<b>1)</b> Velocidade circular inicial: v₁ = √(GM/r₁) = √(3,986×10¹⁴/6,678×10⁶) = 7 726 m/s. <b>2)</b> Semieixo da elipse: a<sub>t</sub> = (6 678 + 42 164)/2 = 24 421 km. <b>3)</b> Velocidade no periápside da elipse (vis-viva): v<sub>p</sub> = √[GM(2/r₁ − 1/a<sub>t</sub>)] = 10 151 m/s, então Δv₁ = 10 151 − 7 726 = 2 425 m/s. <b>4)</b> Velocidade no apoápside: v<sub>a</sub> = v<sub>p</sub> r₁/r₂ = 1 608 m/s; a circular em r₂ é v₂ = 3 075 m/s, então Δv₂ = 1 467 m/s. <b>5)</b> Total: 2,43 + 1,47 = 3,89 km/s. <b>6)</b> Tempo: t = π√(a<sub>t</sub>³/GM) = π × 6 044 s = 18 990 s ≈ 5,3 h."
+    },
+    {
+     "q": "Qual o Δv necessário, a partir da órbita baixa da Terra (r = 6 678 km), para injetar uma sonda numa transferência de Hohmann para Marte? (Velocidade orbital da Terra: 29,78 km/s; Marte a 1,524 UA.)",
+     "r": "<b>1)</b> Excesso de velocidade heliocêntrico: v<sub>∞</sub> = 29,78 × [√(2 × 1,524/2,524) − 1] = 29,78 × (1,0989 − 1) = 2,95 km/s. <b>2)</b> A sonda precisa sair do poço da Terra com essa velocidade residual: v² no periápside = v<sub>esc</sub>² + v<sub>∞</sub>² = 2GM/r + v<sub>∞</sub>² = 1,194×10⁸ + 8,7×10⁶ = 1,280×10⁸ m²/s², então v = 11,32 km/s. <b>3)</b> Velocidade da órbita circular: 7,73 km/s. <b>4)</b> Δv = 11,32 − 7,73 ≈ 3,59 km/s. É o impulso típico de 'injeção trans-Marte'."
+    }
+   ],
+   "erros": [
+    "Medir r a partir da superfície em vez de a partir do centro do corpo central. Em todas as fórmulas, r inclui o raio do planeta: a 400 km de altitude, r = 6 371 + 400 = 6 771 km.",
+    "Aplicar o impulso no sentido errado ou no ponto errado. Para subir de órbita, o primeiro impulso é prógrado, no ponto mais baixo (que vira o periápside da elipse), e o segundo é prógrado no apoápside. Frear (retrógrado) baixa a órbita.",
+    "Achar que acelerar no sentido do movimento faz o satélite andar mais rápido na nova órbita. Ele ganha energia e vai para uma órbita mais alta, onde a velocidade circular é menor; ele acaba mais devagar que antes."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule a velocidade de escape na superfície da Terra (r = 6 371 km, GM = 3,986×10¹⁴ m³/s²).",
+     "r": "v<sub>esc</sub> = √(2GM/r) = √(2 × 3,986×10¹⁴ / 6,371×10⁶) = √(1,251×10⁸) = 11 186 m/s ≈ 11,2 km/s."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um satélite está em órbita elíptica com r<sub>p</sub> = 7 000 km e r<sub>a</sub> = 14 000 km. Calcule a velocidade no perigeu e no apogeu.",
+     "r": "a = (7 000 + 14 000)/2 = 10 500 km. Vis-viva no perigeu: v<sub>p</sub>² = 3,986×10¹⁴ × (2/7×10⁶ − 1/1,05×10⁷) = 3,986×10¹⁴ × 1,905×10⁻⁷ = 7,593×10⁷, então v<sub>p</sub> = 8,71 km/s. No apogeu, pelo momento angular: v<sub>a</sub> = v<sub>p</sub> r<sub>p</sub>/r<sub>a</sub> = 4,36 km/s."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um foguete com v<sub>e</sub> = 3,0 km/s precisa fornecer Δv = 9,4 km/s para chegar à órbita baixa. Qual a razão de massas necessária e que fração da massa inicial é propelente?",
+     "r": "m₀/m<sub>f</sub> = e^(Δv/v<sub>e</sub>) = e^(9,4/3,0) = e^3,133 ≈ 22,9. A fração de propelente é 1 − m<sub>f</sub>/m₀ = 1 − 1/22,9 ≈ 95,6%. Só 4,4% da massa de partida sobrariam para estrutura, motores e carga: por isso se usam vários estágios, que descartam a massa de tanques vazios."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Em uma transferência de Hohmann de uma órbita circular baixa para uma mais alta, o primeiro impulso é aplicado:",
+     "alts": [
+      "no ponto da órbita inicial, na direção do movimento (prógrado)",
+      "no ponto mais alto da elipse, retrógrado",
+      "em direção ao centro do planeta",
+      "perpendicular ao plano orbital",
+      "na direção oposta ao movimento, no ponto mais baixo"
+     ],
+     "c": 0,
+     "com": "O primeiro impulso é tangencial e prógrado, na órbita inicial: esse ponto vira o periápside da elipse de transferência. O segundo, também prógrado, é dado no apoápside para circularizar. O impulso retrógrado baixaria a órbita."
+    },
+    {
+     "q": "A energia específica de uma órbita elíptica ligada depende apenas de:",
+     "alts": [
+      "da excentricidade",
+      "da massa do satélite",
+      "do período, e não do semieixo maior",
+      "do semieixo maior",
+      "do ângulo de inclinação"
+     ],
+     "c": 3,
+     "com": "ε = −GM/(2a). Órbitas com o mesmo semieixo maior têm a mesma energia e o mesmo período, qualquer que seja a excentricidade. É por isso que o período só depende de a, como na terceira lei de Kepler."
+    },
+    {
+     "q": "Numa assistência gravitacional, a sonda ganha velocidade em relação ao Sol porque:",
+     "alts": [
+      "o planeta lhe cede combustível",
+      "o planeta se move, e a sonda troca momento com ele; no referencial do planeta o módulo da velocidade é conservado",
+      "o planeta aumenta sua atração durante a passagem",
+      "a atmosfera do planeta a empurra",
+      "ocorre um impulso do motor da sonda"
+     ],
+     "c": 1,
+     "com": "No referencial do planeta o encontro é elástico: a velocidade muda de direção e não de módulo. Passando para o referencial do Sol, a rotação do vetor soma uma fração da velocidade do planeta. Não há gasto de combustível: o planeta perde uma energia desprezível."
+    },
+    {
+     "q": "A mudança de plano orbital é mais barata quando o impulso é aplicado:",
+     "alts": [
+      "no periápside, onde a velocidade é máxima",
+      "no ponto de maior velocidade circular",
+      "no centro do planeta",
+      "perpendicular ao impulso de Hohmann",
+      "no apoápside, onde a velocidade é mínima"
+     ],
+     "c": 4,
+     "com": "Δv = 2v sen(Δi/2): o custo cresce com a velocidade v, então convém mudar de plano onde v é mínima, o apoápside. É por isso que a correção de inclinação de satélites geoestacionários é combinada com a circularização no apogeu da transferência."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Equação vis-viva?",
+     "v": "v² = GM(2/r − 1/a). Círculo: v = √(GM/r); escape: v = √(2GM/r)."
+    },
+    {
+     "f": "Relação entre velocidade de escape e circular?",
+     "v": "v<sub>esc</sub> = √2 · v<sub>c</sub> ≈ 1,414 v<sub>c</sub> (11,2 km/s contra 7,9 km/s na superfície)."
+    },
+    {
+     "f": "Tempo de voo de uma Hohmann?",
+     "v": "t = π√(a<sub>t</sub>³/GM), com a<sub>t</sub> = (r₁ + r₂)/2: meio período da elipse."
+    },
+    {
+     "f": "Equação do foguete de Tsiolkovsky?",
+     "v": "Δv = v<sub>e</sub> ln(m₀/m<sub>f</sub>), com v<sub>e</sub> = I<sub>sp</sub> g₀."
+    },
+    {
+     "f": "Janela de lançamento para Marte?",
+     "v": "A cada período sinódico de 780 dias (~26 meses); voo de Hohmann de cerca de 258 dias."
+    }
+   ],
+   "le": "Taylor, Mecânica Clássica, capítulos sobre energia e sobre problemas de força central de dois corpos; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre mecânica celeste; Kepler e Saraiva, Astronomia e Astrofísica.",
+   "video": ""
+  },
+  {
+   "t": "Marés e ressonâncias",
+   "min": 26,
+   "intro": "A gravidade não só mantém os corpos em órbita: quando varia de um lado ao outro de um objeto, ela o deforma e troca momento angular com ele. Esta aula explica as marés, por que a Lua se afasta da Terra, onde anéis e luas se formam e como períodos em razão de inteiros organizam o Sistema Solar.",
+   "secoes": [
+    {
+     "h": "A força de maré: diferença, não atração",
+     "p": [
+      "A Lua atrai a Terra, e todo mundo sabe que ela atrai os oceanos. Mas a maré não vem da atração em si: vem da <b>diferença</b> da atração entre pontos diferentes da Terra. O lado voltado para a Lua está mais perto e é puxado com mais força que o centro, que por sua vez é puxado mais forte que o lado oposto. Em relação ao centro, o lado mais próximo é esticado em direção à Lua e o lado mais distante é 'deixado para trás', o que forma dois bojos alinhados com a Lua.",
+      "Para um corpo de raio R a uma distância d de um corpo de massa M, a aceleração de maré ao longo da linha que os une é a<sub>maré</sub> ≈ 2GMR/d³. Ela cai com o <b>cubo</b> da distância (a gravidade cai só com o quadrado), e por isso o astro mais próximo domina: a Lua, mesmo sendo 27 milhões de vezes menos massiva que o Sol, produz uma maré cerca de 2,2 vezes maior, porque está 390 vezes mais perto (390³ ≈ 6×10⁷, contra a razão de massas de 2,7×10⁷). A aceleração de maré lunar é de apenas ~10⁻⁶ m/s², ou 10⁻⁷ g.",
+      "A Terra gira sob os dois bojos, então cada ponto passa por duas marés altas e duas baixas por dia lunar (24 h 50 min), com intervalo de 12 h 25 min. Na lua nova e na cheia, Sol e Lua se alinham e as marés se somam (<b>sizígia</b>, marés vivas); nos quartos, os efeitos se cruzam e se subtraem (<b>quadratura</b>, marés mortas). A amplitude real depende da forma das bacias oceânicas: em mar aberto são cerca de 0,5 m, mas na baía de Fundy, no Canadá, a ressonância com a bacia chega a mais de 15 m."
+     ]
+    },
+    {
+     "h": "Atrito de maré: Terra, Lua e rotação síncrona",
+     "p": [
+      "Os bojos de maré não ficam exatamente alinhados com a Lua. Como a Terra gira mais rápido (24 h) que a Lua orbita (27,3 dias), o atrito arrasta o bojo para a frente da linha Terra-Lua. A Lua atrai esse bojo, e a atração tem uma componente que a acelera na órbita, enquanto a Terra é freada. O momento angular total do sistema se conserva, então a rotação da Terra desacelera (o dia aumenta cerca de 2 ms por século) e a Lua se afasta da Terra a cerca de 3,8 cm por ano, valor medido por laser com os refletores deixados pelas missões Apollo.",
+      "O inverso aconteceu com a Lua: a maré da Terra sobre ela era muito maior, e o atrito freou a sua rotação até que seu período igualasse o orbital, a <b>rotação síncrona</b>. Hoje ela mostra sempre a mesma face. Mercúrio, afetado pela maré do Sol, está numa ressonância spin-órbita de 3:2 (três rotações a cada duas órbitas), e Plutão e Caronte estão travados um no outro, mostrando sempre a mesma face mútua.",
+      "A maré também aquece. Io, a lua mais interna de Júpiter, é espremida e esticada a cada volta, por causa da órbita levemente elíptica mantida por ressonâncias com Europa e Ganimedes. O calor dissipado produz centenas de vulcões ativos, e Io é o corpo vulcanicamente mais ativo do Sistema Solar. Já se acredita que o oceano sob o gelo de Europa seja mantido líquido, em parte, pelo mesmo mecanismo."
+     ]
+    },
+    {
+     "h": "Limite de Roche e esfera de Hill",
+     "p": [
+      "A maré pode também destruir. Um satélite mantido unido só pela própria gravidade se desfaz se chegar perto demais do planeta, onde a diferença de atração entre seus dois lados vence a coesão. Para um satélite fluido e sem coesão, o <b>limite de Roche</b> é d ≈ 2,44 R<sub>p</sub>(ρ<sub>p</sub>/ρ<sub>s</sub>)^(1/3), com R<sub>p</sub> e ρ<sub>p</sub> o raio e a densidade do planeta e ρ<sub>s</sub> a do satélite. Os anéis de Saturno estão quase todos dentro dele: a matéria ali não consegue se juntar numa lua. Corpos sólidos, com resistência mecânica, aguentam um pouco mais perto.",
+      "O oposto da maré é a região onde o corpo domina a gravidade local: a <b>esfera de Hill</b>, de raio r<sub>H</sub> = a(m/3M)^(1/3), onde a é a distância ao astro central de massa M e m é a massa do corpo. Dentro dela, os satélites têm órbitas estáveis. A esfera de Hill da Terra tem raio de 1,5 milhão de km, quatro vezes a distância da Lua. Por isso a Lua é estável em volta da Terra, apesar de o Sol a atrair mais forte do que a Terra.",
+      "O mesmo raio é a distância dos pontos de Lagrange L1 e L2, ao longo da linha entre o Sol e a Terra. O telescópio espacial James Webb orbita L2, a 1,5 milhão de km da Terra no lado oposto ao Sol, onde Sol, Terra e Lua ficam sempre do mesmo lado do telescópio e é fácil proteger os detectores do calor."
+     ]
+    },
+    {
+     "h": "Ressonâncias orbitais",
+     "p": [
+      "Uma <b>ressonância orbital</b> ocorre quando dois períodos estão numa razão de inteiros pequenos, como 2:1 ou 3:2. Nesse caso os corpos se encontram sempre nos mesmos pontos das órbitas, e as pequenas perturbações, em vez de se anular, se somam ciclo após ciclo. Dependendo da geometria, o efeito pode estabilizar ou desestabilizar a órbita. Em ressonância, a razão dos semieixos fica a₂/a₁ = (p/q)^(2/3) pela terceira lei de Kepler.",
+      "No cinturão de asteroides, as ressonâncias com Júpiter abrem <b>lacunas de Kirkwood</b>: asteroides na ressonância 3:1 (a = 5,2026 × (1/3)^(2/3) = 2,50 UA) ou 2:1 (3,28 UA) têm a excentricidade aumentada aos poucos e são empurrados para fora, dando lugar a espaços vazios. Já outras ressonâncias protegem: Plutão está em ressonância 3:2 com Netuno (a cada 3 voltas de Netuno, ele dá 2), o que evita aproximações perigosas, apesar de a órbita dele cruzar a de Netuno.",
+      "As três luas galileanas mais internas, Io, Europa e Ganimedes, estão na <b>ressonância de Laplace</b> 4:2:1 (Io dá 4 voltas, Europa 2 e Ganimedes 1). No sistema TRAPPIST-1, sete planetas do tamanho da Terra estão numa cadeia de ressonâncias. Os asteroides troianos de Júpiter, que ficam nos pontos L4 e L5, a 60° à frente e atrás do planeta, estão em ressonância 1:1 e são estáveis porque a razão de massas Sol/Júpiter é maior que 25 (critério de Routh)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "a<sub>maré</sub> ≈ 2GMR / d³",
+     "d": "aceleração de maré ao longo da linha que une os corpos; cai com 1/d³"
+    },
+    {
+     "f": "d<sub>Roche</sub> ≈ 2,44 R<sub>p</sub> (ρ<sub>p</sub>/ρ<sub>s</sub>)<sup>1/3</sup>",
+     "d": "limite de Roche de um satélite fluido, sem coesão"
+    },
+    {
+     "f": "r<sub>H</sub> = a (m / 3M)<sup>1/3</sup>",
+     "d": "raio da esfera de Hill; distância aproximada de L1 e L2"
+    },
+    {
+     "f": "a₂/a₁ = (p/q)<sup>2/3</sup>",
+     "d": "razão dos semieixos de duas órbitas com períodos na razão p:q (terceira lei de Kepler)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Compare as marés produzidas na Terra pela Lua (M = 7,342×10²² kg, d = 3,844×10⁸ m) e pelo Sol (GM = 1,327×10²⁰ m³/s², d = 1,496×10¹¹ m). Use R⊕ = 6,371×10⁶ m.",
+     "r": "<b>1)</b> Lua: a = 2GMR/d³ = 2 × (6,674×10⁻¹¹ × 7,342×10²²) × 6,371×10⁶ / (3,844×10⁸)³ = 6,24×10¹⁹ / 5,68×10²⁵ = 1,10×10⁻⁶ m/s². <b>2)</b> Sol: a = 2 × 1,327×10²⁰ × 6,371×10⁶ / (1,496×10¹¹)³ = 1,69×10²⁷ / 3,35×10³³ = 5,05×10⁻⁷ m/s². <b>3)</b> Razão Lua/Sol = 1,10×10⁻⁶ / 5,05×10⁻⁷ ≈ 2,2. <b>4)</b> A Lua, mais próxima, vence apesar de ter uma massa muito menor, porque a força de maré cai com 1/d³. Em sizígia as duas se somam (1 + 0,46 = 1,46 da maré lunar); em quadratura, subtraem (1 − 0,46 = 0,54)."
+    },
+    {
+     "q": "Calcule o raio da esfera de Hill da Terra (a = 1,496×10¹¹ m, m/M = 3,003×10⁻⁶) e compare com a distância da Lua.",
+     "r": "<b>1)</b> r<sub>H</sub> = a (m/3M)^(1/3) = 1,496×10¹¹ × (3,003×10⁻⁶/3)^(1/3). <b>2)</b> m/3M = 1,001×10⁻⁶ e sua raiz cúbica é 0,010003. <b>3)</b> r<sub>H</sub> = 1,496×10¹¹ × 0,010003 = 1,50×10⁹ m = 1,5 milhão de km. <b>4)</b> A Lua está a 384 400 km, ou seja, a 26% do raio de Hill, e nessa região satélites progrados têm órbitas estáveis (a estabilidade vale até cerca de metade do raio de Hill). O L2 do Sol-Terra, onde está o telescópio James Webb, fica nessa mesma distância de 1,5 milhão de km."
+    }
+   ],
+   "erros": [
+    "Dizer que a maré 'vem da gravidade da Lua puxando a água'. Se fosse só a atração, haveria uma maré por dia, só do lado da Lua. A maré vem da diferença de atração entre os pontos, e por isso há dois bojos.",
+    "Achar que o Sol não importa nas marés. O efeito do Sol é cerca de 46% do lunar, e é por isso que as marés vivas e mortas seguem as fases da Lua. Também é errado dizer que a Lua causa a maré sozinha.",
+    "Confundir limite de Roche com esfera de Hill. Roche é o limite interno, onde a maré destrói um satélite; Hill é o limite externo, onde a atração do astro central supera a do planeta e o satélite deixa de ser ligado."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual é o intervalo médio entre duas marés altas consecutivas num porto de mar aberto?",
+     "r": "O dia lunar tem 24 h 50 min e há duas marés altas por dia, então o intervalo é 12 h 25 min."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule o limite de Roche fluido de Saturno (R = 60 268 km, ρ = 687 kg/m³) para um satélite de gelo (ρ = 920 kg/m³). Compare com os anéis, que se estendem de ~74 500 a ~137 000 km.",
+     "r": "d = 2,44 × 60 268 × (687/920)^(1/3) = 2,44 × 60 268 × 0,907 = 1,33×10⁵ km. Os anéis principais estão quase inteiros dentro desse limite (133 000 km): a matéria ali não forma luas. Satélites como Mimas, mais afastados, escapam."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Qual o semieixo maior de um asteroide em ressonância 2:1 com Júpiter (a<sub>J</sub> = 5,2026 UA), isto é, com período igual à metade do de Júpiter?",
+     "r": "Pela terceira lei, a ∝ T^(2/3). Com T = T<sub>J</sub>/2, a = a<sub>J</sub> (1/2)^(2/3) = 5,2026 × 0,62996 = 3,28 UA. É onde está a lacuna de Kirkwood 2:1. A ressonância 3:1 fica em 5,2026 × (1/3)^(2/3) = 2,50 UA."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "As marés vivas (maiores amplitudes) ocorrem:",
+     "alts": [
+      "nos quartos crescente e minguante",
+      "somente no verão",
+      "na lua nova e na lua cheia",
+      "quando a Lua está no apogeu, em qualquer fase",
+      "durante os eclipses apenas"
+     ],
+     "c": 2,
+     "com": "Na lua nova e na cheia, Sol, Terra e Lua estão alinhados e as marés do Sol e da Lua se somam (sizígia). Nos quartos elas se cruzam e a amplitude é menor (quadratura). O apogeu reduz a maré lunar em cerca de 20%, mas não é a causa."
+    },
+    {
+     "q": "A aceleração de maré de um astro de massa M a uma distância d varia com:",
+     "alts": [
+      "1/d",
+      "1/d³",
+      "1/d²",
+      "d",
+      "d²"
+     ],
+     "c": 1,
+     "com": "É a diferença da gravidade (∝ 1/d²) entre dois pontos separados por R, e daí 2GMR/d³. A pegadinha é responder 1/d², que é a lei da força gravitacional, não a da força de maré."
+    },
+    {
+     "q": "Por que a Lua se afasta da Terra a cerca de 3,8 cm por ano?",
+     "alts": [
+      "porque a massa da Terra diminui",
+      "porque o Sol a atrai",
+      "porque a Lua perde massa",
+      "porque a Terra gira em torno do Sol",
+      "porque o atrito de maré transfere momento angular da rotação da Terra para a órbita da Lua"
+     ],
+     "c": 4,
+     "com": "O bojo de maré está à frente da linha Terra-Lua e acelera a Lua na órbita, enquanto freia a rotação da Terra. O momento angular total se conserva. Isso foi medido por laser, com refletores deixados na Lua."
+    },
+    {
+     "q": "Os asteroides troianos de Júpiter ficam:",
+     "alts": [
+      "nos pontos L4 e L5, 60° à frente e atrás de Júpiter, em ressonância 1:1",
+      "dentro do limite de Roche de Júpiter",
+      "na lacuna de Kirkwood 3:1",
+      "no ponto L1, entre o Sol e Júpiter",
+      "nos anéis de Júpiter"
+     ],
+     "c": 0,
+     "com": "Os pontos L4 e L5 são estáveis quando M₁/M₂ > 25 (aproximadamente), o que vale para Sol-Júpiter. Os troianos compartilham o período de Júpiter (ressonância 1:1). L1, L2 e L3 são instáveis."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Como varia a força de maré com a distância?",
+     "v": "Com 1/d³: a<sub>maré</sub> ≈ 2GMR/d³. Por isso a Lua (próxima) vence o Sol na maré."
+    },
+    {
+     "f": "Quanto a Lua se afasta da Terra por ano?",
+     "v": "≈ 3,8 cm/ano, por atrito de maré (medido por laser)."
+    },
+    {
+     "f": "Limite de Roche fluido?",
+     "v": "d ≈ 2,44 R<sub>p</sub> (ρ<sub>p</sub>/ρ<sub>s</sub>)^(1/3)."
+    },
+    {
+     "f": "Ressonância de Laplace das luas galileanas?",
+     "v": "Io : Europa : Ganimedes = 4 : 2 : 1 em períodos."
+    },
+    {
+     "f": "Onde fica o telescópio James Webb?",
+     "v": "Em torno de L2 do Sistema Sol-Terra, a 1,5 milhão de km da Terra (raio de Hill ≈ 1,5×10⁶ km)."
+    }
+   ],
+   "le": "Taylor, Mecânica Clássica, capítulos sobre problemas de força central e sobre referenciais não inerciais; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre mecânica celeste e marés; Kepler e Saraiva, Astronomia e Astrofísica, capítulo sobre o sistema Terra-Lua.",
+   "video": ""
+  },
+  {
+   "t": "Exoplanetas e métodos de detecção",
+   "min": 28,
+   "intro": "Planetas fora do Sistema Solar são pequenos, escuros e escondidos pelo brilho da estrela, e quase nenhum foi fotografado. Mesmo assim sabemos de milhares, porque a mecânica celeste desta disciplina deixa marcas mensuráveis na luz e no movimento da estrela.",
+   "secoes": [
+    {
+     "h": "Um panorama: de 1992 a hoje",
+     "p": [
+      "Os primeiros exoplanetas foram achados em 1992 por Aleksander Wolszczan e Dale Frail, em torno do pulsar PSR B1257+12, por pequenas variações no tempo de chegada dos pulsos. Em 1995, Michel Mayor e Didier Queloz anunciaram 51 Pegasi b, o primeiro planeta em torno de uma estrela parecida com o Sol, um 'Júpiter quente' com período de 4,2 dias, que lhes rendeu o Nobel de Física de 2019. Era uma surpresa: ninguém esperava um gigante gasoso tão perto da estrela.",
+      "O telescópio espacial Kepler (2009–2018) mostrou que planetas são comuns, e o TESS (desde 2018) faz o levantamento do céu inteiro. Hoje passam de 6 mil os planetas confirmados. A estatística indica que a maioria das estrelas tem ao menos um planeta, que super-Terras e sub-Netunos (de 1 a 4 raios terrestres), que não existem no Sistema Solar, são os mais comuns, e que há uma lacuna de tamanhos entre cerca de 1,5 e 2 raios terrestres (o 'vale de Fulton').",
+      "A <b>zona habitável</b> é a faixa de órbitas em que a água líquida poderia existir na superfície. A temperatura de equilíbrio de um planeta é T<sub>eq</sub> = T<sub>*</sub> √(R<sub>*</sub>/2a) (1 − A)^(1/4), com A o albedo. Para a Terra (T<sub>*</sub> = 5 772 K, a = 1 UA, A = 0,3) dá 255 K, e o efeito estufa leva a média real a 288 K. Estar na zona habitável é condição necessária, não suficiente, para um planeta ser habitável."
+     ]
+    },
+    {
+     "h": "Velocidade radial: a estrela balança",
+     "p": [
+      "Estrela e planeta orbitam o baricentro comum (aula anterior). A estrela descreve uma órbita pequena, e o movimento na linha de visada desloca as linhas do espectro por efeito Doppler, Δλ/λ = v<sub>r</sub>/c. A curva de velocidade radial é uma senoide de período igual ao do planeta, com semiamplitude K. Para um planeta de massa m ≪ M, K ≈ 28,4 m/s × (m sen i/M<sub>J</sub>) × (P/1 ano)^(−1/3) × (M<sub>*</sub>/M☉)^(−2/3), onde i é a inclinação da órbita em relação ao plano do céu.",
+      "Note o fator sen i: só a componente da velocidade ao longo da linha de visada é medida, então o método dá a <b>massa mínima</b> m sen i, e não a massa verdadeira. Se a órbita é vista de lado (i = 90°), a massa mínima é a real; se é vista de cima (i ≈ 0°), não há sinal. Júpiter produz K = 12,5 m/s no Sol, e a Terra, só 9 cm/s. Os espectrógrafos atuais, como o ESPRESSO, alcançam precisão de dezenas de cm/s, o que já permite detectar planetas de poucas massas terrestres em estrelas pequenas.",
+      "O método favorece planetas massivos, de período curto e estrelas calmas e de baixa massa; atividade estelar (manchas, flares) cria ruído que pode imitar ou esconder um planeta pequeno. Os gigantes de período longo exigem anos de observação, pois é preciso cobrir ao menos uma órbita inteira."
+     ]
+    },
+    {
+     "h": "Trânsito: o brilho cai",
+     "p": [
+      "No método de <b>trânsito</b>, o planeta passa na frente da estrela e bloqueia uma fração da luz: a profundidade é δ = (R<sub>p</sub>/R<sub>*</sub>)². Júpiter na frente do Sol tira 1%; a Terra, 84 partes por milhão. A curva de luz tem uma queda em forma de U, com duração que depende da órbita: T ≈ (P/π)(R<sub>*</sub>/a), cerca de 13 horas para a Terra e de 2 a 3 horas para um Júpiter quente. O método dá o <b>raio</b> do planeta em unidades do raio da estrela, e o período.",
+      "O custo é geométrico: o planeta só passa na frente se a órbita for vista quase de lado, com probabilidade P ≈ R<sub>*</sub>/a. Para a Terra em torno do Sol, 0,47%; para um Júpiter quente a 0,05 UA, 9,3%. Por isso o Kepler observou cerca de 150 mil estrelas ao mesmo tempo para achar milhares de planetas. Mais ainda: a maioria dos sistemas não é vista em trânsito.",
+      "A combinação dos dois métodos é poderosa. Se um planeta transita (dá o raio) e também aparece em velocidade radial (dá a massa, com sen i ≈ 1 porque ele transita), obtemos a densidade média ρ = 3m/(4πR³) e dá para distinguir um mundo rochoso (ρ ≈ 5 g/cm³), um gelado ou um gasoso (ρ ≈ 1 g/cm³ ou menos). O espectro da luz estelar que atravessa a atmosfera do planeta durante o trânsito revela ainda sua composição: o JWST já detectou dióxido de carbono e vapor d'água em atmosferas de gigantes gasosos."
+     ]
+    },
+    {
+     "h": "Outros métodos e viés de seleção",
+     "p": [
+      "O <b>imageamento direto</b> fotografa o planeta, mas exige coronógrafos que bloqueiem a estrela: a razão de brilho entre planeta e estrela é de 10⁻⁴ a 10⁻⁹ no infravermelho e 10⁻¹⁰ para uma Terra no visível. Só planetas jovens, massivos (ainda quentes) e distantes da estrela são acessíveis, como os quatro de HR 8799 e β Pictoris b. A <b>astrometria</b> mede o deslocamento da posição da estrela no céu, de amplitude α = (m/M)(a/d), em segundos de arco com a em UA e d em pc: Júpiter, visto de 10 pc, desloca o Sol por 0,5 milissegundo de arco, ao alcance do Gaia.",
+      "Na <b>microlente gravitacional</b>, uma estrela em primeiro plano ao alinhar com uma de fundo amplia a luz desta, e um planeta ao redor da lente produz um pico extra de horas a dias. É sensível a planetas frios, a 1–5 UA, e a estrelas distantes demais para outros métodos, mas o evento não se repete. Outro método é medir variações de tempo de eventos periódicos, como em pulsares e em trânsitos (TTV), que revelam planetas que perturbam uns aos outros.",
+      "Cada técnica enxerga um tipo de planeta, e por isso a amostra conhecida não representa a população real. Velocidade radial e trânsito acham planetas próximos da estrela; imageamento, os distantes; microlente, os frios. Para saber quantos planetas existem de cada tipo, é preciso corrigir a amostra pelo viés de seleção de cada método. É por isso que 'Júpiteres quentes são comuns' é falso: eles são apenas fáceis de achar, e ocorrem em cerca de 1% das estrelas parecidas com o Sol."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "δ = (R<sub>p</sub> / R<sub>*</sub>)²",
+     "d": "profundidade do trânsito: fração da luz da estrela bloqueada pelo planeta"
+    },
+    {
+     "f": "P<sub>trânsito</sub> ≈ R<sub>*</sub> / a",
+     "d": "probabilidade geométrica de o planeta transitar, para órbita circular"
+    },
+    {
+     "f": "K ≈ 28,4 m/s · (m sen i / M<sub>J</sub>) · (P/1 ano)<sup>−1/3</sup> · (M<sub>*</sub>/M<sub>☉</sub>)<sup>−2/3</sup>",
+     "d": "semiamplitude da velocidade radial induzida na estrela (m ≪ M, órbita circular)"
+    },
+    {
+     "f": "α = (m/M)(a/d)",
+     "d": "amplitude astrométrica em segundos de arco, com a em UA e d em pc"
+    },
+    {
+     "f": "T<sub>eq</sub> = T<sub>*</sub> √(R<sub>*</sub>/2a) (1 − A)<sup>1/4</sup>",
+     "d": "temperatura de equilíbrio do planeta, com albedo A"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "51 Pegasi b tem massa mínima m sen i = 0,47 M<sub>J</sub> e período P = 4,23 dias, em torno de uma estrela de M<sub>*</sub> ≈ 1,1 M☉. Estime a semiamplitude K da velocidade radial.",
+     "r": "<b>1)</b> Converta o período: P = 4,23/365,25 = 0,01158 ano. <b>2)</b> (P/1 ano)^(−1/3) = (0,01158)^(−1/3) = 4,42. <b>3)</b> (M<sub>*</sub>/M☉)^(−2/3) = 1,1^(−2/3) = 0,938. <b>4)</b> K = 28,4 × 0,47 × 4,42 × 0,938 = 55 m/s. O valor observado é de cerca de 56 m/s. Um sinal desse tamanho já era detectável na década de 1990, e é por isso que o primeiro planeta de estrela comum foi um Júpiter quente."
+    },
+    {
+     "q": "Um planeta transita (raio medido: 1,6 R⊕) e, por velocidade radial, tem massa de 5 M⊕. Qual a densidade média, e o que ela sugere? (ρ⊕ = 5,51 g/cm³)",
+     "r": "<b>1)</b> Em unidades terrestres, ρ/ρ⊕ = (m/m⊕)/(R/R⊕)³ = 5/1,6³ = 5/4,096 = 1,22. <b>2)</b> ρ = 1,22 × 5,51 = 6,7 g/cm³. <b>3)</b> A densidade é maior que a da Terra: o planeta é rochoso, com núcleo de ferro relativamente grande. Um sub-Netuno com envelope de gás teria ρ de 1 a 3 g/cm³. A massa e o raio juntos revelam o tipo de planeta, algo que nenhum método sozinho consegue."
+    }
+   ],
+   "erros": [
+    "Interpretar m sen i como a massa real. A velocidade radial só dá o limite inferior; a massa real é m = (m sen i)/sen i, e só se conhece i por outro meio (trânsito, astrometria, imagem).",
+    "Esquecer o viés de seleção. A amostra de exoplanetas é dominada pelo que os métodos conseguem ver; concluir que 'planetas gigantes e quentes são os mais comuns' é um erro de amostra, não um fato sobre a Galáxia.",
+    "Achar que um planeta na zona habitável é habitável (ou que tem água líquida). A zona habitável depende só da quantidade de luz recebida; atmosfera, composição e campo magnético também importam, e nada disso é visto diretamente."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Júpiter (R = 71 492 km) passa na frente do Sol (R = 695 700 km). Qual a profundidade do trânsito?",
+     "r": "δ = (R<sub>J</sub>/R☉)² = (71 492/695 700)² = (0,1028)² = 0,0106, ou seja, cerca de 1,1%."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um planeta orbita uma estrela de raio solar a 0,05 UA. Qual a probabilidade de transitar? (1 UA = 215 R☉)",
+     "r": "P ≈ R<sub>*</sub>/a = 1 R☉ / (0,05 × 215 R☉) = 1/10,75 = 0,093, ou seja, 9,3%. Para a Terra (a = 215 R☉), 1/215 = 0,47%."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Mostre que a Terra faz o Sol oscilar com K ≈ 9 cm/s, usando a fórmula de K com M<sub>J</sub> = 317,8 M⊕, P = 1 ano e M<sub>*</sub> = 1 M☉.",
+     "r": "m sen i/M<sub>J</sub> = 1/317,8 = 3,15×10⁻³ (órbita de lado, sen i = 1). Os outros dois fatores valem 1. Então K = 28,4 × 3,15×10⁻³ = 0,0894 m/s ≈ 9 cm/s. É uma fração mínima da velocidade de uma pessoa caminhando (cerca de 1,4 m/s), e o desafio da próxima geração de espectrógrafos é medir isso sobre anos, contra o ruído de atividade da estrela."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "O método da velocidade radial fornece diretamente:",
+     "alts": [
+      "o raio do planeta",
+      "a massa verdadeira do planeta",
+      "a densidade do planeta",
+      "a massa mínima m sen i do planeta",
+      "a temperatura do planeta"
+     ],
+     "c": 3,
+     "com": "O efeito Doppler só mede a componente da velocidade ao longo da linha de visada, que contém o fator sen i. Sem conhecer a inclinação, obtém-se a massa mínima. A massa real exige informação adicional, como o trânsito."
+    },
+    {
+     "q": "Um planeta cujo raio é 1/10 do raio da estrela produz, no trânsito, uma queda de brilho de cerca de:",
+     "alts": [
+      "1%",
+      "10%",
+      "0,1%",
+      "100%",
+      "0,01%"
+     ],
+     "c": 0,
+     "com": "δ = (R<sub>p</sub>/R<sub>*</sub>)² = (0,1)² = 0,01 = 1%. A queda vai com o quadrado da razão de raios, e não com a razão. A resposta de 10% seria a de um planeta com 1/3 do raio da estrela."
+    },
+    {
+     "q": "Combinando trânsito e velocidade radial de um mesmo planeta, obtém-se:",
+     "alts": [
+      "apenas o período orbital",
+      "a distância da estrela ao observador",
+      "a densidade média, a partir de massa e raio",
+      "a composição química exata",
+      "a idade do sistema"
+     ],
+     "c": 2,
+     "com": "O trânsito dá o raio (e sen i ≈ 1); a velocidade radial dá a massa. Com m e R, calcula-se a densidade ρ = 3m/(4πR³), que distingue planetas rochosos, gelados e gasosos. A composição exata exige espectros da atmosfera."
+    },
+    {
+     "q": "A microlente gravitacional é especialmente sensível a:",
+     "alts": [
+      "planetas muito próximos da estrela, de período curto",
+      "planetas frios, a 1–5 UA, em estrelas distantes, num evento que não se repete",
+      "planetas jovens e quentes, vistos diretamente",
+      "planetas com atmosfera de CO₂",
+      "planetas em trânsito rasante"
+     ],
+     "c": 1,
+     "com": "O sinal de microlente aparece quando a lente (estrela mais planeta) passa na frente de uma estrela de fundo. Ele funciona para planetas a distâncias de 1 a 5 UA da estrela, inclusive em estrelas muito distantes, mas dura horas ou dias e não se repete. Planetas quentes e próximos são o território de velocidade radial e trânsito."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Profundidade de um trânsito?",
+     "v": "δ = (R<sub>p</sub>/R<sub>*</sub>)². Júpiter: ≈ 1%. Terra: ≈ 84 ppm."
+    },
+    {
+     "f": "Probabilidade geométrica de trânsito?",
+     "v": "P ≈ R<sub>*</sub>/a. Terra-Sol: 0,47%; Júpiter quente a 0,05 UA: ≈ 9%."
+    },
+    {
+     "f": "Velocidade radial induzida por Júpiter e pela Terra no Sol?",
+     "v": "≈ 12,5 m/s por Júpiter e ≈ 9 cm/s pela Terra."
+    },
+    {
+     "f": "Que massa dá o método de velocidade radial?",
+     "v": "A massa mínima, m sen i; a real exige conhecer a inclinação."
+    },
+    {
+     "f": "Quem descobriu 51 Pegasi b, e quando?",
+     "v": "Michel Mayor e Didier Queloz, em 1995; Nobel de Física de 2019."
+    }
+   ],
+   "le": "Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre sistemas planetários extrassolares; Kepler e Saraiva, Astronomia e Astrofísica, capítulo sobre exoplanetas; Friaça et al., Astronomia: uma visão geral do Universo.",
+   "video": ""
+  }
+ ]
+}

@@ -1,0 +1,833 @@
+{
+ "slug": "equacoes-diferenciais",
+ "resumo": "Equações diferenciais ordinárias para Exatas: primeira ordem, lineares de segunda ordem, oscilações forçadas e ressonância, sistemas de EDOs e transformada de Laplace. Para quem cursa física, matemática ou engenharia.",
+ "aulas": [
+  {
+   "t": "EDOs de primeira ordem",
+   "min": 25,
+   "intro": "Quase toda lei da física que envolve variação no tempo é uma equação diferencial: resfriamento, decaimento radioativo, queda com resistência do ar, carga de um capacitor. Nesta aula você aprende os três métodos que resolvem a maior parte das EDOs de primeira ordem que aparecem na graduação.",
+   "secoes": [
+    {
+     "h": "O que é uma EDO e o que significa resolvê-la",
+     "p": [
+      "Uma equação diferencial ordinária (EDO) relaciona uma função desconhecida y(x) com suas derivadas. A <b>ordem</b> é a da maior derivada que aparece: <span class='f'>y' = 2xy</span> é de primeira ordem, <span class='f'>y'' + y = 0</span> é de segunda. Resolver significa achar a função y que, colocada na equação, a transforma numa identidade.",
+      "Integrar uma vez gera uma constante de integração, então a solução de uma EDO de primeira ordem vem numa <b>família</b> de curvas, a solução geral, com uma constante C. Para escolher uma curva só, você precisa de uma condição inicial y(x₀) = y₀. Equação mais condição inicial formam um <b>problema de valor inicial</b> (PVI).",
+      "Antes de aplicar qualquer método, vale perguntar se a solução existe e se é única. Para <span class='f'>y' = f(x, y)</span>, se f e ∂f/∂y são contínuas perto do ponto inicial, existe uma única solução local. Um exemplo clássico de que a solução pode deixar de existir: <span class='f'>y' = y²</span> com y(0) = 1 dá <span class='f'>y = 1/(1 − x)</span>, que explode em x = 1 mesmo com o lado direito perfeitamente suave."
+     ]
+    },
+    {
+     "h": "Equações separáveis",
+     "p": [
+      "Se a equação pode ser escrita como <span class='f'>dy/dx = g(x)·h(y)</span>, você separa as variáveis: coloca tudo de y de um lado e tudo de x do outro, e integra os dois lados. O resultado é <span class='f'>∫ dy/h(y) = ∫ g(x) dx</span>. É o método mais rápido e vale tentá-lo primeiro.",
+      "O caso mais importante da física é o crescimento ou decaimento exponencial, <span class='f'>y' = ky</span>, com solução <span class='f'>y = y₀ e<sup>kt</sup></span>. Com k &lt; 0 ele descreve o decaimento radioativo, em que a meia-vida é <span class='f'>t<sub>½</sub> = ln 2 / |k|</span>. Depois de n meias-vidas sobra a fração (1/2)<sup>n</sup> da amostra, sem precisar resolver nada de novo.",
+      "Cuidado ao dividir por h(y): você pode perder soluções constantes onde h(y) = 0. Na equação y' = y(1 − y), por exemplo, y = 0 e y = 1 são soluções (equilíbrios) que a separação de variáveis não mostra diretamente."
+     ]
+    },
+    {
+     "h": "Equações lineares e o fator integrante",
+     "p": [
+      "Uma EDO linear de primeira ordem tem a forma <span class='f'>y' + p(x)y = q(x)</span>. A ideia é multiplicar tudo por uma função μ(x) escolhida para que o lado esquerdo vire a derivada de um produto: <span class='f'>(μy)' = μy' + μ'y</span>. Isso exige μ' = pμ, ou seja, <span class='f'>μ = e<sup>∫p dx</sup></span>, o fator integrante.",
+      "Com ele, a equação vira <span class='f'>(μy)' = μq</span>, que se resolve integrando: <span class='f'>y = (1/μ)(∫μq dx + C)</span>. O roteiro é sempre o mesmo: coloque a equação na forma padrão (coeficiente de y' igual a 1), calcule μ, multiplique, integre, divida por μ. A constante C só aparece no final, e depois você impõe a condição inicial.",
+      "Existe ainda a <b>equação exata</b>: <span class='f'>M dx + N dy = 0</span> com ∂M/∂y = ∂N/∂x. Nesse caso há uma função F(x, y) com ∂F/∂x = M e ∂F/∂y = N, e a solução é a curva de nível F(x, y) = C. Você integra M em x, acrescenta uma função g(y) e determina g impondo ∂F/∂y = N."
+     ]
+    },
+    {
+     "h": "Aplicação: a lei de resfriamento de Newton",
+     "p": [
+      "Um corpo à temperatura T num ambiente a T<sub>a</sub> troca calor a uma taxa proporcional à diferença: <span class='f'>dT/dt = −k(T − T<sub>a</sub>)</span>. Com u = T − T<sub>a</sub> a equação vira u' = −ku, e a solução é <span class='f'>T(t) = T<sub>a</sub> + (T₀ − T<sub>a</sub>)e<sup>−kt</sup></span>. O corpo se aproxima da temperatura ambiente exponencialmente, com constante de tempo 1/k.",
+      "O mesmo molde aparece em outros lugares: a carga de um capacitor num circuito RC (τ = RC), a velocidade de queda com arrasto linear (que satura numa velocidade terminal) e a relaxação de um sistema perto do equilíbrio. Reconhecer a forma <span class='f'>y' = −k(y − y<sub>∞</sub>)</span> poupa uma conta inteira."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "dy/dx = g(x)h(y) → ∫dy/h(y) = ∫g(x)dx",
+     "d": "separação de variáveis"
+    },
+    {
+     "f": "y' + p(x)y = q(x),  μ = e<sup>∫p dx</sup>,  (μy)' = μq",
+     "d": "linear de primeira ordem com fator integrante"
+    },
+    {
+     "f": "M dx + N dy = 0 é exata se ∂M/∂y = ∂N/∂x",
+     "d": "teste de exatidão; a solução é F(x, y) = C"
+    },
+    {
+     "f": "T(t) = T<sub>a</sub> + (T₀ − T<sub>a</sub>)e<sup>−kt</sup>",
+     "d": "resfriamento de Newton"
+    },
+    {
+     "f": "t<sub>½</sub> = ln 2 / k",
+     "d": "meia-vida de um decaimento y' = −ky"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva <span class='f'>y' + y/x = x²</span> para x > 0, com y(1) = 1.",
+     "r": "A equação já está na forma padrão com p = 1/x. O fator integrante é μ = e<sup>∫dx/x</sup> = x. Multiplicando: (xy)' = x³. Integrando: xy = x⁴/4 + C, logo y = x³/4 + C/x. Com y(1) = 1: 1 = 1/4 + C, então C = 3/4. Resposta: <span class='f'>y = x³/4 + 3/(4x)</span>."
+    },
+    {
+     "q": "Um café a 90 °C é deixado numa sala a 20 °C. Após 5 min ele está a 70 °C. Quanto tempo leva para chegar a 40 °C?",
+     "r": "T(t) = 20 + 70e<sup>−kt</sup>. Em t = 5: 70 = 20 + 70e<sup>−5k</sup>, então e<sup>−5k</sup> = 5/7 e k = ln(7/5)/5 ≈ 0,0673 min⁻¹. Para T = 40: 20 = 70e<sup>−kt</sup>, e<sup>−kt</sup> = 2/7, t = ln(7/2)/k = 1,2528/0,0673 ≈ 18,6 min."
+    }
+   ],
+   "erros": [
+    "Aplicar o fator integrante sem antes dividir pela função que multiplica y'. Se a equação é x y' + y = x³, primeiro vire y' + y/x = x² e só então calcule μ.",
+    "Esquecer a constante de integração, ou colocá-la antes de multiplicar por 1/μ. Na equação linear, a constante C também é dividida por μ.",
+    "Dividir por h(y) na separação de variáveis e esquecer as soluções constantes onde h(y) = 0, que podem ser exatamente o equilíbrio que o problema pede."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Resolva <span class='f'>dy/dx = 3y</span> com y(0) = 2.",
+     "r": "Separando: dy/y = 3dx → ln|y| = 3x + c → y = Ce<sup>3x</sup>. Com y(0) = 2, C = 2. Resposta: <span class='f'>y = 2e<sup>3x</sup></span>."
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva <span class='f'>y' + 2y = 6</span>, com y(0) = 0.",
+     "r": "μ = e<sup>2x</sup>, (e<sup>2x</sup>y)' = 6e<sup>2x</sup> → e<sup>2x</sup>y = 3e<sup>2x</sup> + C → y = 3 + Ce<sup>−2x</sup>. Com y(0) = 0, C = −3. Resposta: <span class='f'>y = 3(1 − e<sup>−2x</sup>)</span>, que tende ao equilíbrio y = 3."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Mostre que <span class='f'>(2xy + 3)dx + (x² − 1)dy = 0</span> é exata e ache a solução geral.",
+     "r": "M = 2xy + 3, N = x² − 1. ∂M/∂y = 2x = ∂N/∂x, então é exata. Integrando M em x: F = x²y + 3x + g(y). ∂F/∂y = x² + g' = x² − 1, logo g = −y. A solução é <span class='f'>x²y − y + 3x = C</span>, ou y = (C − 3x)/(x² − 1)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual é o fator integrante de <span class='f'>y' + (2/x)y = x</span>, para x > 0?",
+     "alts": [
+      "x",
+      "x²",
+      "1/x²",
+      "e<sup>2x</sup>",
+      "ln x"
+     ],
+     "c": 1,
+     "com": "μ = e<sup>∫2/x dx</sup> = e<sup>2 ln x</sup> = x². A pegadinha é responder x² confundindo com e<sup>2x</sup>: a integral de 2/x é 2 ln x, e não 2x."
+    },
+    {
+     "q": "A solução de <span class='f'>y' = y²</span> com y(0) = 1 deixa de existir em qual valor de x?",
+     "alts": [
+      "x = 0",
+      "x = −1",
+      "x = 2",
+      "nunca deixa de existir",
+      "x = 1"
+     ],
+     "c": 4,
+     "com": "Separando: dy/y² = dx → −1/y = x + C. Com y(0) = 1, C = −1, então y = 1/(1 − x), que explode em x = 1. O lado direito y² é suave, mas isso só garante solução local, não global."
+    },
+    {
+     "q": "Uma amostra radioativa tem meia-vida de 10 dias. Que fração dela resta após 30 dias?",
+     "alts": [
+      "1/8",
+      "1/3",
+      "1/6",
+      "1/9",
+      "1/4"
+     ],
+     "c": 0,
+     "com": "30 dias são três meias-vidas, e (1/2)³ = 1/8. A pegadinha é dividir 30 por 10 e concluir 1/3: o decaimento é exponencial, e não linear."
+    },
+    {
+     "q": "A equação <span class='f'>M dx + N dy = 0</span> é exata quando",
+     "alts": [
+      "M = N",
+      "∂M/∂x = ∂N/∂y",
+      "M·N = 0",
+      "∂M/∂x = −∂N/∂y",
+      "∂M/∂y = ∂N/∂x"
+     ],
+     "c": 4,
+     "com": "A condição é ∂M/∂y = ∂N/∂x: é a igualdade das derivadas cruzadas de F, com F<sub>x</sub> = M e F<sub>y</sub> = N. Trocar as variáveis da derivada (alternativa B) é o erro mais comum."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Fator integrante de y' + p(x)y = q(x)",
+     "v": "μ = e<sup>∫p dx</sup>; então (μy)' = μq"
+    },
+    {
+     "f": "Como separar variáveis?",
+     "v": "Escreva dy/dx = g(x)h(y) e integre ∫dy/h = ∫g dx"
+    },
+    {
+     "f": "Solução de y' = ky",
+     "v": "y = y₀e<sup>kt</sup>"
+    },
+    {
+     "f": "Meia-vida em função de k",
+     "v": "t<sub>½</sub> = ln 2 / k"
+    },
+    {
+     "f": "Resfriamento de Newton",
+     "v": "T = T<sub>a</sub> + (T₀ − T<sub>a</sub>)e<sup>−kt</sup>"
+    }
+   ],
+   "le": "Boyce & DiPrima, Equações Diferenciais Elementares, capítulos 1 e 2 (equações de primeira ordem, lineares, separáveis e exatas).",
+   "video": ""
+  },
+  {
+   "t": "EDOs lineares de segunda ordem com coeficientes constantes",
+   "min": 26,
+   "intro": "A segunda lei de Newton é uma EDO de segunda ordem, e o caso linear com coeficientes constantes descreve molas, pêndulos de pequena amplitude e circuitos RLC. É a família de equações mais importante da física básica, e ela tem receita completa de solução.",
+   "secoes": [
+    {
+     "h": "Estrutura da solução: o princípio da superposição",
+     "p": [
+      "A equação é <span class='f'>a y'' + b y' + c y = g(x)</span>, com a, b e c constantes. Comece pela <b>homogênea</b>, g = 0. Ela é linear, então qualquer combinação <span class='f'>C₁y₁ + C₂y₂</span> de duas soluções também é solução. Se y₁ e y₂ são linearmente independentes, essa combinação cobre todas as soluções: duas constantes para uma equação de segunda ordem.",
+      "A independência se testa com o <b>wronskiano</b> <span class='f'>W = y₁y₂' − y₁'y₂</span>: se W ≠ 0, as soluções são independentes. Para a equação completa, a solução geral é <span class='f'>y = y<sub>h</sub> + y<sub>p</sub></span>: a solução geral da homogênea mais qualquer solução particular da equação com g. A parte homogênea carrega as constantes e a particular carrega o forçamento.",
+      "Para achar y<sub>h</sub> você tenta y = e<sup>rx</sup>. Substituindo, a derivada traz um fator r por derivada e a exponencial se cancela, sobrando a <b>equação característica</b> <span class='f'>ar² + br + c = 0</span>. O problema de cálculo vira um problema de álgebra."
+     ]
+    },
+    {
+     "h": "Os três casos da equação característica",
+     "p": [
+      "Se o discriminante b² − 4ac é positivo, há duas raízes reais distintas r₁ e r₂, e <span class='f'>y<sub>h</sub> = C₁e<sup>r₁x</sup> + C₂e<sup>r₂x</sup></span>. Se for zero, há uma raiz dupla r, e a segunda solução independente é x·e<sup>rx</sup>: <span class='f'>y<sub>h</sub> = (C₁ + C₂x)e<sup>rx</sup></span>.",
+      "Se for negativo, as raízes são complexas conjugadas <span class='f'>r = α ± iβ</span>. Pela fórmula de Euler, e<sup>iβx</sup> = cos βx + i sen βx, e as partes real e imaginária são soluções reais: <span class='f'>y<sub>h</sub> = e<sup>αx</sup>(C₁ cos βx + C₂ sen βx)</span>. A parte α dá crescimento ou decaimento, e β dá a oscilação.",
+      "Esse resultado tem uma leitura física direta. Raízes reais negativas significam decaimento sem oscilar. Raízes complexas com α &lt; 0 significam oscilação que morre aos poucos. Se α = 0, a oscilação é permanente (movimento harmônico simples); se α > 0, a amplitude cresce, o que indica instabilidade."
+     ]
+    },
+    {
+     "h": "Solução particular: coeficientes indeterminados",
+     "p": [
+      "Quando g(x) é um polinômio, uma exponencial, um seno ou cosseno (ou produtos deles), você chuta uma solução particular com a mesma forma de g e determina as constantes. Para g = 5e<sup>2x</sup>, tente y<sub>p</sub> = Ae<sup>2x</sup>. Para g = x², tente um polinômio completo de grau 2, <span class='f'>Ax² + Bx + C</span>. Para g = cos 3x, tente <span class='f'>A cos 3x + B sen 3x</span>, sempre com os dois termos.",
+      "A regra de ouro é a <b>ressonância</b>: se o chute já é solução da homogênea, multiplique-o por x (ou por x², se for raiz dupla). Em y'' − y' − 2y = 4e<sup>2x</sup>, a raiz r = 2 da característica faz Ae<sup>2x</sup> falhar, e o chute correto é Axe<sup>2x</sup>. Quando g é mais complicada (uma tangente, um logaritmo), o método geral é a variação de parâmetros, que usa o wronskiano.",
+      "Só depois de somar y<sub>h</sub> + y<sub>p</sub> você aplica as duas condições iniciais, y(0) e y'(0), para achar C₁ e C₂. Um erro clássico é impor as condições na homogênea antes de somar a particular."
+     ]
+    },
+    {
+     "h": "Aplicação: massa-mola amortecida e circuito RLC",
+     "p": [
+      "Uma massa m presa a uma mola de constante k, com amortecimento viscoso b, obedece <span class='f'>m x'' + b x' + k x = 0</span>. A característica é mr² + br + k = 0, e o sinal do discriminante b² − 4mk define três regimes: <b>superamortecido</b> (b² > 4mk, retorno lento sem oscilar), <b>criticamente amortecido</b> (b² = 4mk, retorno mais rápido sem oscilar) e <b>subamortecido</b> (b² &lt; 4mk, oscilação com envoltória decrescente).",
+      "O circuito RLC em série, <span class='f'>L q'' + R q' + q/C = 0</span>, é matematicamente idêntico: L faz o papel da massa, R o do amortecimento e 1/C o da mola. Por isso os engenheiros projetam a suspensão de um carro para ficar perto do amortecimento crítico: queremos que o carro volte rápido ao nível da pista, sem balançar."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "ar² + br + c = 0",
+     "d": "equação característica de a y'' + b y' + c y = 0"
+    },
+    {
+     "f": "r<sub>1</sub> ≠ r<sub>2</sub>: y = C₁e<sup>r₁x</sup> + C₂e<sup>r₂x</sup>",
+     "d": "raízes reais distintas"
+    },
+    {
+     "f": "r dupla: y = (C₁ + C₂x)e<sup>rx</sup>",
+     "d": "raiz real repetida"
+    },
+    {
+     "f": "r = α ± iβ: y = e<sup>αx</sup>(C₁ cos βx + C₂ sen βx)",
+     "d": "raízes complexas conjugadas"
+    },
+    {
+     "f": "W = y₁y₂' − y₁'y₂",
+     "d": "wronskiano; W ≠ 0 indica soluções independentes"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva <span class='f'>y'' − 5y' + 6y = 0</span> com y(0) = 1 e y'(0) = 0.",
+     "r": "Característica: r² − 5r + 6 = 0 → r = 2 e r = 3. Então y = C₁e<sup>2x</sup> + C₂e<sup>3x</sup>. De y(0) = 1: C₁ + C₂ = 1. De y'(0) = 0: 2C₁ + 3C₂ = 0. Da segunda, C₁ = −3C₂/2; na primeira: −C₂/2 = 1 → C₂ = −2 e C₁ = 3. Resposta: <span class='f'>y = 3e<sup>2x</sup> − 2e<sup>3x</sup></span>."
+    },
+    {
+     "q": "Resolva <span class='f'>y'' + 2y' + 5y = 10</span> com y(0) = 0 e y'(0) = 0.",
+     "r": "Característica: r² + 2r + 5 = 0 → r = −1 ± 2i, então y<sub>h</sub> = e<sup>−x</sup>(C₁ cos 2x + C₂ sen 2x). Para g = 10 (constante), y<sub>p</sub> = A: 5A = 10 → A = 2. Logo y = 2 + e<sup>−x</sup>(C₁ cos 2x + C₂ sen 2x). De y(0) = 0: 2 + C₁ = 0 → C₁ = −2. A derivada em 0 dá −C₁ + 2C₂ = 0 → C₂ = −1. Resposta: <span class='f'>y = 2 − e<sup>−x</sup>(2 cos 2x + sen 2x)</span>."
+    }
+   ],
+   "erros": [
+    "Esquecer o fator x quando o chute da solução particular já é solução da homogênea (ressonância). O sintoma é que a substituição dá 0 = g(x), sem solução para A.",
+    "Impor as condições iniciais só na parte homogênea. As constantes C₁ e C₂ devem ser determinadas na solução completa y<sub>h</sub> + y<sub>p</sub>.",
+    "Com raízes complexas, escrever a solução com e<sup>iβx</sup> e esquecer de passar para senos e cossenos reais, ou perder o fator e<sup>αx</sup> da parte real."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Ache a solução geral de <span class='f'>y'' − 4y = 0</span>.",
+     "r": "r² − 4 = 0 → r = ±2. Resposta: <span class='f'>y = C₁e<sup>2x</sup> + C₂e<sup>−2x</sup></span>."
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva <span class='f'>y'' + 4y' + 4y = 0</span> com y(0) = 1 e y'(0) = 0.",
+     "r": "r² + 4r + 4 = (r + 2)² → raiz dupla r = −2, y = (C₁ + C₂x)e<sup>−2x</sup>. y(0) = 1 dá C₁ = 1. y' = [C₂ − 2(C₁ + C₂x)]e<sup>−2x</sup>; em 0: C₂ − 2 = 0 → C₂ = 2. Resposta: <span class='f'>y = (1 + 2x)e<sup>−2x</sup></span>."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Ache a solução geral de <span class='f'>y'' − y' − 2y = 4e<sup>2x</sup></span>.",
+     "r": "Característica: r² − r − 2 = (r − 2)(r + 1) → r = 2, −1, então y<sub>h</sub> = C₁e<sup>2x</sup> + C₂e<sup>−x</sup>. Como e<sup>2x</sup> é solução da homogênea, tente y<sub>p</sub> = Axe<sup>2x</sup>. Então y<sub>p</sub>' = A(1 + 2x)e<sup>2x</sup>, y<sub>p</sub>'' = A(4 + 4x)e<sup>2x</sup>, e y<sub>p</sub>'' − y<sub>p</sub>' − 2y<sub>p</sub> = Ae<sup>2x</sup>[(4 + 4x) − (1 + 2x) − 2x] = 3Ae<sup>2x</sup>. Igualando a 4e<sup>2x</sup>: A = 4/3. Resposta: <span class='f'>y = C₁e<sup>2x</sup> + C₂e<sup>−x</sup> + (4/3)xe<sup>2x</sup></span>."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "As raízes da equação característica são <span class='f'>r = −1 ± 3i</span>. A solução geral da homogênea é",
+     "alts": [
+      "C₁e<sup>−x</sup> + C₂e<sup>3x</sup>",
+      "e<sup>3x</sup>(C₁ cos x + C₂ sen x)",
+      "e<sup>−x</sup>(C₁ cos 3x + C₂ sen 3x)",
+      "(C₁ + C₂x)e<sup>−x</sup>",
+      "C₁ cos 3x + C₂ sen 3x"
+     ],
+     "c": 2,
+     "com": "Com r = α ± iβ, a solução é e<sup>αx</sup>(C₁ cos βx + C₂ sen βx), com α = −1 e β = 3. A alternativa E ignora o decaimento e<sup>−x</sup>, e B troca os papéis de α e β."
+    },
+    {
+     "q": "Um sistema massa-mola tem m = 2 kg e k = 8 N/m. Qual o valor de b (em N·s/m) para amortecimento crítico?",
+     "alts": [
+      "4",
+      "16",
+      "2",
+      "8",
+      "32"
+     ],
+     "c": 3,
+     "com": "O amortecimento crítico exige b² = 4mk = 4·2·8 = 64, então b = 8 N·s/m. A pegadinha é esquecer a raiz quadrada e responder 64 (ou 16 se tomar √(mk) sem o fator 2)."
+    },
+    {
+     "q": "Para <span class='f'>y'' − 3y' + 2y = e<sup>x</sup></span>, a forma correta do chute da solução particular é",
+     "alts": [
+      "Axe<sup>x</sup>",
+      "Ae<sup>x</sup>",
+      "Ax²e<sup>x</sup>",
+      "Ae<sup>2x</sup>",
+      "A cos x + B sen x"
+     ],
+     "c": 0,
+     "com": "As raízes de r² − 3r + 2 são 1 e 2, então e<sup>x</sup> já resolve a homogênea. É caso de ressonância simples e o chute leva um fator x: Axe<sup>x</sup>. Ae<sup>x</sup> daria 0 = e<sup>x</sup>."
+    },
+    {
+     "q": "A equação <span class='f'>y'' + 9y = 0</span> tem solução periódica de período",
+     "alts": [
+      "3",
+      "6π",
+      "2π",
+      "π/3",
+      "2π/3"
+     ],
+     "c": 4,
+     "com": "r² + 9 = 0 → r = ±3i, então a frequência angular é ω = 3 e o período é T = 2π/ω = 2π/3. Responder 2π é esquecer que ω = 3."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Equação característica de a y'' + b y' + c y = 0",
+     "v": "ar² + br + c = 0 (de tentar y = e<sup>rx</sup>)"
+    },
+    {
+     "f": "Raízes complexas α ± iβ: forma da solução",
+     "v": "e<sup>αx</sup>(C₁ cos βx + C₂ sen βx)"
+    },
+    {
+     "f": "Raiz dupla r: segunda solução",
+     "v": "x·e<sup>rx</sup>"
+    },
+    {
+     "f": "Condição de amortecimento crítico",
+     "v": "b² = 4mk"
+    },
+    {
+     "f": "Ressonância no chute de y<sub>p</sub>",
+     "v": "Se o chute já resolve a homogênea, multiplique por x (ou x²)"
+    }
+   ],
+   "le": "Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 3 (equações lineares de segunda ordem, coeficientes indeterminados e variação de parâmetros).",
+   "video": ""
+  },
+  {
+   "t": "Oscilações forçadas e ressonância",
+   "min": 25,
+   "intro": "Empurrar um balanço no ritmo certo, sintonizar um rádio, a taça que quebra com a voz da cantora: tudo isso é ressonância, e tudo isso é a mesma EDO de segunda ordem com um termo de forçamento senoidal.",
+   "secoes": [
+    {
+     "h": "O oscilador amortecido livre",
+     "p": [
+      "Divida a equação m x'' + b x' + k x = 0 por m e use as grandezas naturais do problema: a frequência natural <span class='f'>ω₀ = √(k/m)</span> e a taxa de amortecimento <span class='f'>γ = b/(2m)</span>. A equação fica <span class='f'>x'' + 2γx' + ω₀²x = 0</span>, e a característica tem raízes <span class='f'>r = −γ ± √(γ² − ω₀²)</span>.",
+      "No caso subamortecido (γ &lt; ω₀), a solução é <span class='f'>x = Ae<sup>−γt</sup> cos(ω<sub>d</sub>t − φ)</span>, com frequência amortecida <span class='f'>ω<sub>d</sub> = √(ω₀² − γ²)</span>. A envoltória e<sup>−γt</sup> faz a amplitude cair em um fator e a cada 1/γ segundos. O fator de qualidade <span class='f'>Q = ω₀/(2γ)</span> mede aproximadamente quantas oscilações o sistema faz antes de a amplitude cair bastante: Q alto é pouco amortecimento."
+     ]
+    },
+    {
+     "h": "Forçamento senoidal: transiente e regime estacionário",
+     "p": [
+      "Agora aplique uma força externa periódica <span class='f'>F₀ cos ωt</span>: <span class='f'>x'' + 2γx' + ω₀²x = (F₀/m) cos ωt</span>. A solução geral é y<sub>h</sub> + y<sub>p</sub>. A parte homogênea é o <b>transiente</b>: ela decai como e<sup>−γt</sup> e some depois de algum tempo. O que sobra é a solução particular, o <b>regime estacionário</b>, que oscila na frequência da força e não na natural.",
+      "Chutando <span class='f'>x<sub>p</sub> = A cos(ωt − δ)</span> e substituindo, obtém-se a amplitude <span class='f'>A(ω) = (F₀/m) / √((ω₀² − ω²)² + 4γ²ω²)</span> e a fase <span class='f'>tan δ = 2γω / (ω₀² − ω²)</span>. A fase é o atraso da resposta em relação à força: perto de zero para ω ≪ ω₀ (o sistema acompanha a força), π/2 em ω = ω₀ e perto de π para ω ≫ ω₀ (o sistema vai em oposição à força).",
+      "Para ω → 0 a amplitude vale F₀/k, o deslocamento estático. Para ω muito grande ela tende a zero: o sistema não consegue acompanhar uma força rápida demais. Entre os dois extremos há um máximo, e é aí que está a ressonância."
+     ]
+    },
+    {
+     "h": "Ressonância",
+     "p": [
+      "Derivando A(ω) em relação a ω, o máximo ocorre em <span class='f'>ω<sub>r</sub> = √(ω₀² − 2γ²)</span>, desde que ω₀² > 2γ². Para amortecimento fraco, ω<sub>r</sub> ≈ ω₀, e a amplitude no pico vale cerca de Q vezes o deslocamento estático F₀/k. Quanto menor o amortecimento, mais alto e mais estreito é o pico. Um rádio sintonizado usa justamente um circuito RLC de Q alto para selecionar uma estação e rejeitar as vizinhas.",
+      "Sem nenhum amortecimento (γ = 0) e forçando exatamente em ω = ω₀, não existe estado estacionário: a solução particular é <span class='f'>x<sub>p</sub> = (F₀/2mω₀) t sen ω₀t</span>, com amplitude que cresce linearmente com o tempo. É o caso de ressonância pura da aula anterior (chute multiplicado por t). Na prática o amortecimento ou a não linearidade acaba limitando a amplitude, mas a estrutura pode ser destruída antes disso.",
+      "Se a frequência de forçamento é próxima da natural, mas diferente, aparecem os <b>batimentos</b>. Com x(0) = x'(0) = 0 e γ = 0, a solução é <span class='f'>x = [2F₀/m(ω₀² − ω²)] sen((ω₀ + ω)t/2) sen((ω₀ − ω)t/2)</span>: uma oscilação rápida modulada por uma envoltória lenta, de frequência (ω₀ − ω)/2. É o que você ouve ao afinar duas cordas de violão quase no mesmo tom."
+     ]
+    },
+    {
+     "h": "Onde aparece",
+     "p": [
+      "Estruturas têm modos próprios de vibração. Edifícios, pontes de pedestres e turbinas são projetados para que as frequências naturais fiquem longe das frequências de forçamento previsíveis (passos, vento, rotação). O colapso da ponte de Tacoma Narrows, em 1940, é muitas vezes citado como ressonância simples, mas hoje se entende como flutter aeroelástico, um fenômeno autoexcitado: um bom lembrete de que o modelo linear forçado é uma aproximação.",
+      "Na física atômica, um átomo absorve luz com muito mais eficiência quando a frequência da luz coincide com a de uma transição, o que é um oscilador forçado com pico de resposta. A ressonância magnética nuclear, as cavidades de laser e os modos de oscilação de estrelas (sismologia estelar) são variações do mesmo tema."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "x'' + 2γx' + ω₀²x = (F₀/m) cos ωt",
+     "d": "oscilador forçado, com ω₀ = √(k/m) e γ = b/2m"
+    },
+    {
+     "f": "A(ω) = (F₀/m) / √((ω₀² − ω²)² + 4γ²ω²)",
+     "d": "amplitude do regime estacionário"
+    },
+    {
+     "f": "tan δ = 2γω / (ω₀² − ω²)",
+     "d": "atraso de fase da resposta"
+    },
+    {
+     "f": "ω<sub>r</sub> = √(ω₀² − 2γ²)",
+     "d": "frequência em que a amplitude é máxima"
+    },
+    {
+     "f": "Q = ω₀ / (2γ)",
+     "d": "fator de qualidade; pico ≈ Q vezes o deslocamento estático"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um sistema tem m = 1 kg, k = 100 N/m e b = 2 N·s/m, e recebe a força 5 cos(8t) N. Ache a amplitude e a fase do regime estacionário.",
+     "r": "ω₀ = √100 = 10 rad/s e γ = b/2m = 1 s⁻¹. A = 5/√((100 − 64)² + 4·1·64) = 5/√(1296 + 256) = 5/√1552 ≈ 5/39,4 ≈ 0,127 m. A fase: tan δ = 2·1·8/(100 − 64) = 16/36 ≈ 0,444, então δ ≈ 24° (0,42 rad): a resposta atrasa cerca de 24° em relação à força."
+    },
+    {
+     "q": "No mesmo sistema, em que frequência a amplitude é máxima e quanto vale esse máximo?",
+     "r": "ω<sub>r</sub> = √(ω₀² − 2γ²) = √(100 − 2) = √98 ≈ 9,90 rad/s. No pico, ω₀² − ω² = 2γ² = 2 e 4γ²ω² = 4·98 = 392, então A<sub>máx</sub> = 5/√(4 + 392) = 5/√396 ≈ 0,251 m. Com Q = ω₀/2γ = 5 e F₀/k = 0,05 m, Q·F₀/k = 0,25 m: a aproximação dá quase exatamente o valor calculado, porque o amortecimento é fraco."
+    }
+   ],
+   "erros": [
+    "Achar que a ressonância ocorre exatamente em ω₀. Com amortecimento, o máximo da amplitude está em √(ω₀² − 2γ²), um pouco abaixo (e ω<sub>d</sub> = √(ω₀² − γ²) é outra frequência, a das oscilações livres).",
+    "Confundir b com γ. A taxa de amortecimento é γ = b/(2m), e é ela que entra em A(ω) e em Q; usar b direto distorce todas as contas.",
+    "Esquecer que o transiente existe. A solução estacionária só descreve o sistema depois de alguns tempos 1/γ; as condições iniciais valem para a solução completa, não só para a particular."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Uma massa de 0,5 kg está presa a uma mola de 200 N/m. Qual a frequência natural em rad/s e em Hz?",
+     "r": "ω₀ = √(k/m) = √400 = 20 rad/s e f = ω₀/2π ≈ 3,18 Hz."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um oscilador tem m = 2 kg, k = 50 N/m e b = 2 N·s/m, com força F₀ = 10 N em ω = ω₀. Ache Q e a amplitude, e compare com o deslocamento estático.",
+     "r": "ω₀ = √(50/2) = 5 rad/s e γ = 2/(2·2) = 0,5 s⁻¹, então Q = ω₀/2γ = 5. Em ω = ω₀, A = (F₀/m)/(2γω₀) = 5/(2·0,5·5) = 1,0 m. O deslocamento estático é F₀/k = 0,2 m, então A/(F₀/k) = 5 = Q, como previsto."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Resolva <span class='f'>x'' + x = cos(0,9t)</span> com x(0) = x'(0) = 0. Qual a amplitude máxima e o período dos batimentos (intervalo entre máximos da envoltória)?",
+     "r": "Aqui ω₀ = 1, ω = 0,9 e F = 1. x = [1/(1 − 0,81)](cos 0,9t − cos t) = 2/0,19 · sen(0,95t) sen(0,05t). A amplitude máxima é 2/0,19 ≈ 10,5. A envoltória é |sen(0,05t)|, com máximos a cada π/0,05 ≈ 62,8 s; esse é o período dos batimentos, 2π/(ω₀ − ω)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um oscilador sem amortecimento é forçado exatamente em sua frequência natural. A amplitude da resposta",
+     "alts": [
+      "permanece constante",
+      "oscila entre zero e F₀/k",
+      "cresce linearmente com o tempo",
+      "cresce exponencialmente",
+      "tende a zero"
+     ],
+     "c": 2,
+     "com": "Com γ = 0 e ω = ω₀, a solução particular é (F₀/2mω₀) t sen ω₀t: a amplitude cresce linearmente em t. Crescimento exponencial exigiria raízes com parte real positiva, o que não ocorre aqui."
+    },
+    {
+     "q": "Se o fator de qualidade Q de um oscilador aumenta, o pico de ressonância fica",
+     "alts": [
+      "mais alto e mais estreito",
+      "mais baixo e mais largo",
+      "mais alto e mais largo",
+      "no mesmo lugar e da mesma altura",
+      "mais baixo e mais estreito"
+     ],
+     "c": 0,
+     "com": "Q = ω₀/2γ cresce quando o amortecimento diminui. O pico, de altura ≈ Q·F₀/k, sobe e a largura, ≈ 2γ, diminui. É por isso que um circuito de rádio de Q alto seleciona bem a estação."
+    },
+    {
+     "q": "Para ω muito maior que ω₀, a fase δ entre a resposta e a força tende a",
+     "alts": [
+      "0",
+      "π/2",
+      "π/4",
+      "π",
+      "2π"
+     ],
+     "c": 3,
+     "com": "tan δ = 2γω/(ω₀² − ω²) e, para ω ≫ ω₀, o denominador é negativo, com δ indo para π: a resposta fica em oposição à força. Em ω = ω₀ vale π/2, e para ω ≪ ω₀ vale perto de 0."
+    },
+    {
+     "q": "Uma massa de 0,2 kg numa mola de 80 N/m tem frequência natural, em rad/s, de",
+     "alts": [
+      "10",
+      "40",
+      "400",
+      "4",
+      "20"
+     ],
+     "c": 4,
+     "com": "ω₀ = √(k/m) = √(80/0,2) = √400 = 20 rad/s. Responder 400 é esquecer a raiz; 4 é inverter k e m."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Frequência natural e taxa de amortecimento",
+     "v": "ω₀ = √(k/m); γ = b/(2m)"
+    },
+    {
+     "f": "Frequência amortecida",
+     "v": "ω<sub>d</sub> = √(ω₀² − γ²)"
+    },
+    {
+     "f": "Fator de qualidade Q",
+     "v": "Q = ω₀/(2γ); pico de ressonância ≈ Q·F₀/k"
+    },
+    {
+     "f": "Frequência de máxima amplitude (forçado)",
+     "v": "ω<sub>r</sub> = √(ω₀² − 2γ²)"
+    },
+    {
+     "f": "Fase da resposta em ω = ω₀",
+     "v": "δ = π/2 (a resposta atrasa 90° em relação à força)"
+    }
+   ],
+   "le": "Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 3 (vibrações mecânicas forçadas); Taylor, Mecânica Clássica, capítulo 5 (oscilações).",
+   "video": ""
+  },
+  {
+   "t": "Sistemas de EDOs e plano de fase",
+   "min": 27,
+   "intro": "Quando duas ou mais grandezas se influenciam mutuamente, como presas e predadores, duas massas acopladas ou as populações de um circuito, uma EDO só não basta. Sistemas de EDOs organizam o problema com matrizes, e os autovalores contam a história completa do comportamento.",
+   "secoes": [
+    {
+     "h": "Do problema acoplado ao sistema de primeira ordem",
+     "p": [
+      "Um sistema de primeira ordem tem a forma <span class='f'>x' = f(x, y), y' = g(x, y)</span>. Ele é <b>linear</b> quando f e g são combinações lineares de x e y, e então se escreve <span class='f'>x' = Ax</span>, com x = (x, y) e A uma matriz constante. A condição inicial é o vetor x(0).",
+      "Qualquer EDO de ordem n vira um sistema de n equações de primeira ordem. Para <span class='f'>x'' + 4x = 0</span>, chame u = x e v = x': então u' = v e v' = −4u, ou <span class='f'>(u, v)' = [[0, 1], [−4, 0]](u, v)</span>. O par (u, v), posição e velocidade, é um ponto do <b>espaço de fase</b>, e a solução é uma trajetória nele. Essa reformulação é o que permite usar o mesmo método para qualquer ordem, e é a base dos integradores numéricos."
+     ]
+    },
+    {
+     "h": "Sistemas lineares: autovalores e autovetores",
+     "p": [
+      "Para a equação escalar x' = ax a solução é e<sup>at</sup>. Por analogia, tente <span class='f'>x = v e<sup>λt</sup></span> no sistema, com v um vetor constante. Substituindo, λv e<sup>λt</sup> = Av e<sup>λt</sup>, ou seja, <span class='f'>Av = λv</span>: λ é autovalor de A e v é autovetor. Os autovalores vêm da equação característica <span class='f'>det(A − λI) = 0</span>.",
+      "Se A (2×2) tem dois autovalores reais distintos, a solução geral é <span class='f'>x = c₁v₁e<sup>λ₁t</sup> + c₂v₂e<sup>λ₂t</sup></span>. Com autovalores complexos <span class='f'>λ = α ± iβ</span>, as partes real e imaginária de v e<sup>λt</sup> dão duas soluções reais, com o fator e<sup>αt</sup> multiplicando oscilações de frequência β. Com autovalor duplo e só um autovetor v, a segunda solução é <span class='f'>(vt + w)e<sup>λt</sup></span>, em que w resolve (A − λI)w = v.",
+      "As constantes c₁ e c₂ saem da condição inicial, resolvendo um sistema linear: x(0) = c₁v₁ + c₂v₂. O procedimento inteiro (característica, autovetores, combinar, ajustar) é o mesmo de qualquer curso de álgebra linear, só que agora cada autovetor é multiplicado por uma exponencial."
+     ]
+    },
+    {
+     "h": "O retrato de fase e a classificação",
+     "p": [
+      "Os autovalores de uma matriz 2×2 vêm de <span class='f'>λ² − τλ + Δ = 0</span>, com τ = tr A e Δ = det A. Assim, sem calcular as raízes, você classifica o ponto de equilíbrio na origem. Autovalores reais com o mesmo sinal: <b>nó</b>, estável se ambos negativos (τ &lt; 0, Δ > 0) e instável se positivos. Autovalores reais de sinais opostos (Δ &lt; 0): <b>sela</b>, sempre instável.",
+      "Autovalores complexos α ± iβ: <b>espiral</b>, estável se α &lt; 0 e instável se α > 0. Com α = 0 (τ = 0, Δ > 0), as trajetórias são curvas fechadas em torno da origem, um <b>centro</b>: é o oscilador harmônico sem amortecimento. Um equilíbrio é assintoticamente estável quando todos os autovalores têm parte real negativa, ou seja, quando toda trajetória vizinha volta a ele.",
+      "O retrato de fase é a figura com várias trajetórias. Numa sela, por exemplo, as trajetórias se aproximam da origem ao longo do autovetor do autovalor negativo e se afastam ao longo do autovetor do positivo: apenas condições iniciais exatamente sobre essa reta convergem."
+     ]
+    },
+    {
+     "h": "Sistemas não lineares: linearização",
+     "p": [
+      "Na vida real as equações raramente são lineares. O truque é achar os <b>equilíbrios</b>, pontos onde f = g = 0, e estudar o que acontece perto de cada um com a <b>matriz jacobiana</b> J = [[∂f/∂x, ∂f/∂y], [∂g/∂x, ∂g/∂y]] calculada ali. Perto do equilíbrio, o sistema se comporta aproximadamente como x' = Jx, e a classificação acima vale (com a ressalva de que um centro linear precisa de uma checagem extra).",
+      "O modelo de Lotka-Volterra é o exemplo clássico: presas x e predadores y obedecem x' = ax − bxy e y' = −cy + dxy. Há um equilíbrio na origem (sela: sem predadores as presas crescem, sem presas os predadores morrem) e outro em (c/d, a/b), onde a linearização tem autovalores ±i√(ac): as populações oscilam em ciclos. O pêndulo, <span class='f'>θ' = ω, ω' = −(g/L) sen θ</span>, tem equilíbrios em θ = 0 (centro, posição de repouso) e θ = π (sela, equilíbrio instável com o pêndulo para cima)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "x' = Ax,  x = Σ c<sub>i</sub> v<sub>i</sub> e<sup>λ<sub>i</sub>t</sup>",
+     "d": "solução geral com autovalores distintos"
+    },
+    {
+     "f": "det(A − λI) = 0",
+     "d": "equação característica dos autovalores"
+    },
+    {
+     "f": "λ² − τλ + Δ = 0,  τ = tr A,  Δ = det A",
+     "d": "classifica o equilíbrio em 2D sem calcular as raízes"
+    },
+    {
+     "f": "J = [[∂f/∂x, ∂f/∂y], [∂g/∂x, ∂g/∂y]]",
+     "d": "jacobiana para linearizar perto de um equilíbrio"
+    },
+    {
+     "f": "Re λ &lt; 0 para todos os λ ⇒ equilíbrio estável",
+     "d": "critério de estabilidade assintótica do sistema linear"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva <span class='f'>x' = [[1, 2], [3, 2]] x</span> com x(0) = (3, 2). Classifique a origem.",
+     "r": "det(A − λI) = (1 − λ)(2 − λ) − 6 = λ² − 3λ − 4 = (λ − 4)(λ + 1), então λ = 4 e λ = −1. Para λ = 4: (A − 4I)v = 0 dá −3a + 2b = 0, v₁ = (2, 3). Para λ = −1: 2a + 2b = 0, v₂ = (1, −1). A solução é x = c₁(2, 3)e<sup>4t</sup> + c₂(1, −1)e<sup>−t</sup>. De x(0) = (3, 2): 2c₁ + c₂ = 3 e 3c₁ − c₂ = 2, somando 5c₁ = 5, c₁ = 1 e c₂ = 1. Resposta: <span class='f'>x = (2e<sup>4t</sup> + e<sup>−t</sup>, 3e<sup>4t</sup> − e<sup>−t</sup>)</span>. Autovalores de sinais opostos: a origem é uma sela."
+    },
+    {
+     "q": "Para <span class='f'>x' = 2x − xy, y' = −y + xy</span>, ache os equilíbrios e classifique-os por linearização.",
+     "r": "x(2 − y) = 0 e y(x − 1) = 0 dão (0, 0) e (1, 2). J = [[2 − y, −x], [y, −1 + x]]. Em (0, 0), J = [[2, 0], [0, −1]]: autovalores 2 e −1, uma sela. Em (1, 2), J = [[0, −1], [2, 0]]: λ² + 2 = 0, λ = ±i√2, um centro linear, com oscilações de período ≈ 2π/√2 ≈ 4,44 (unidades de tempo do modelo). Para esse sistema específico existe uma quantidade conservada, então as órbitas ao redor de (1, 2) de fato são fechadas."
+    }
+   ],
+   "erros": [
+    "Tomar os autovetores como colunas aleatórias e esquecer que cada autovetor v<sub>i</sub> tem de ser multiplicado pela exponencial do seu próprio autovalor, e<sup>λ<sub>i</sub>t</sup>. Trocar os pares dá outra solução.",
+    "Concluir estabilidade só pelo traço, ou só pelo determinante. Para estabilidade em 2D é preciso τ &lt; 0 e Δ > 0 ao mesmo tempo; com Δ &lt; 0 é sela, mesmo com τ &lt; 0.",
+    "Afirmar que um centro linear é sempre um centro do sistema não linear. Autovalores imaginários puros são o caso limite, e a linearização sozinha não decide: é preciso uma análise extra, como uma quantidade conservada."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Resolva <span class='f'>x' = [[2, 0], [0, −3]] x</span> e classifique a origem.",
+     "r": "A matriz é diagonal, e as equações desacoplam: x₁' = 2x₁, x₂' = −3x₂. Resposta: <span class='f'>x = c₁(1, 0)e<sup>2t</sup> + c₂(0, 1)e<sup>−3t</sup></span>. Autovalores de sinais opostos: sela, instável."
+    },
+    {
+     "nivel": "médio",
+     "q": "Classifique a origem para <span class='f'>A = [[−1, 2], [−2, −1]]</span> usando traço e determinante, e confirme com os autovalores.",
+     "r": "τ = −2 e Δ = (−1)(−1) − (2)(−2) = 5. λ² + 2λ + 5 = 0 → λ = −1 ± 2i. Parte real negativa e parte imaginária não nula: espiral estável. As soluções oscilam com frequência 2 e decaem como e<sup>−t</sup>."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Para <span class='f'>A = [[3, −2], [2, −1]]</span>, mostre que há um único autovetor e escreva a solução geral. Classifique a origem.",
+     "r": "det(A − λI) = (3 − λ)(−1 − λ) + 4 = λ² − 2λ + 1 = (λ − 1)², autovalor duplo λ = 1. (A − I)v = 0 dá 2a − 2b = 0, só v = (1, 1) (uma reta). Para a segunda solução, resolva (A − I)w = v: 2a − 2b = 1, escolha w = (1/2, 0). A solução geral é <span class='f'>x = c₁(1, 1)e<sup>t</sup> + c₂[(1, 1)t + (1/2, 0)]e<sup>t</sup></span>. Como λ = 1 > 0, é um nó impróprio instável."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Os autovalores de <span class='f'>A = [[0, 1], [−9, 0]]</span> são",
+     "alts": [
+      "±3",
+      "±9i",
+      "±3i",
+      "0 (duplo)",
+      "−3 e −9"
+     ],
+     "c": 2,
+     "com": "λ² + 9 = 0 → λ = ±3i. Autovalores imaginários puros dão um centro, com oscilações de frequência 3; é o oscilador x'' + 9x = 0 escrito como sistema."
+    },
+    {
+     "q": "Um sistema linear 2×2 tem autovalores reais −1 e −4. A origem é",
+     "alts": [
+      "nó estável",
+      "sela",
+      "espiral estável",
+      "centro",
+      "nó instável"
+     ],
+     "c": 0,
+     "com": "Autovalores reais e ambos negativos: todas as trajetórias decaem para a origem sem oscilar, um nó estável. Para ser sela, os sinais precisariam ser opostos."
+    },
+    {
+     "q": "Uma matriz 2×2 tem traço τ = 1 e determinante Δ = −2. A origem é",
+     "alts": [
+      "nó estável",
+      "centro",
+      "espiral instável",
+      "sela",
+      "nó instável"
+     ],
+     "c": 3,
+     "com": "λ² − λ − 2 = (λ − 2)(λ + 1), autovalores 2 e −1, de sinais opostos: sela. Δ &lt; 0 já basta para concluir sela, qualquer que seja o traço."
+    },
+    {
+     "q": "No pêndulo ideal, <span class='f'>θ' = ω, ω' = −(g/L) sen θ</span>, o equilíbrio θ = π (pêndulo para cima) é",
+     "alts": [
+      "um centro",
+      "uma sela",
+      "uma espiral estável",
+      "um nó estável",
+      "uma espiral instável"
+     ],
+     "c": 1,
+     "com": "A jacobiana em (π, 0) é [[0, 1], [(g/L), 0]], com λ² = g/L e λ = ±√(g/L): autovalores reais de sinais opostos, uma sela. Em θ = 0 a jacobiana é [[0, 1], [−g/L, 0]] e o equilíbrio é um centro."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Como transformar x'' + ... em sistema?",
+     "v": "Chame u = x e v = x'; a EDO de ordem n vira n equações de primeira ordem"
+    },
+    {
+     "f": "Solução de x' = Ax com autovalor λ e autovetor v",
+     "v": "x = v·e<sup>λt</sup>"
+    },
+    {
+     "f": "Sela (2D): condição nos autovalores",
+     "v": "Autovalores reais de sinais opostos (Δ &lt; 0); sempre instável"
+    },
+    {
+     "f": "Centro (2D): condição nos autovalores",
+     "v": "Autovalores imaginários puros (τ = 0, Δ > 0); órbitas fechadas"
+    },
+    {
+     "f": "O que é a matriz jacobiana?",
+     "v": "Matriz das derivadas parciais de f e g; linearização perto do equilíbrio"
+    }
+   ],
+   "le": "Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 7 (sistemas de equações lineares) e capítulo 9 (equações não lineares e estabilidade).",
+   "video": ""
+  },
+  {
+   "t": "Transformada de Laplace",
+   "min": 28,
+   "intro": "A transformada de Laplace troca derivadas por multiplicações, e então uma EDO linear vira uma equação algébrica. Ela é a ferramenta padrão em circuitos e sistemas de controle, e trata forçamentos descontínuos (liga e desliga, impulso) com uma facilidade que os coeficientes indeterminados não têm.",
+   "secoes": [
+    {
+     "h": "Definição e a ideia central",
+     "p": [
+      "A transformada de Laplace de uma função f(t), definida para t ≥ 0, é <span class='f'>F(s) = L{f}(s) = ∫₀<sup>∞</sup> e<sup>−st</sup> f(t) dt</span>. Para f de crescimento no máximo exponencial, a integral converge quando Re s é grande o bastante. O fator e<sup>−st</sup> faz o papel de um filtro que mata a divergência de f.",
+      "A propriedade que importa é a da derivada. Integrando por partes, <span class='f'>L{f'} = sF(s) − f(0)</span> e, aplicando duas vezes, <span class='f'>L{f''} = s²F(s) − s f(0) − f'(0)</span>. Derivar vira multiplicar por s, e as condições iniciais já entram sozinhas na equação, sem constantes arbitrárias a ajustar depois.",
+      "O plano de ataque é então sempre o mesmo: transforma-se a EDO, resolve-se a equação algébrica para Y(s) e volta-se ao tempo com a transformada inversa. O trabalho se concentra na última etapa, e para ela se usa uma tabela e frações parciais."
+     ]
+    },
+    {
+     "h": "A tabela e as propriedades",
+     "p": [
+      "Poucas transformadas básicas resolvem quase tudo: <span class='f'>L{1} = 1/s</span>, <span class='f'>L{t<sup>n</sup>} = n!/s<sup>n+1</sup></span>, <span class='f'>L{e<sup>at</sup>} = 1/(s − a)</span>, <span class='f'>L{sen ωt} = ω/(s² + ω²)</span> e <span class='f'>L{cos ωt} = s/(s² + ω²)</span>. A transformada é linear, então L{af + bg} = aF + bG, o que permite decompor uma função complicada em pedaços da tabela.",
+      "Duas regras de deslocamento multiplicam a utilidade da tabela. Multiplicar por e<sup>at</sup> no tempo desloca s: <span class='f'>L{e<sup>at</sup>f(t)} = F(s − a)</span>. Atrasar a função em c, usando o degrau unitário u(t − c) (zero antes de c e um depois), multiplica por exponencial: <span class='f'>L{u(t − c) f(t − c)} = e<sup>−cs</sup>F(s)</span>. Daí L{t e<sup>2t</sup>} = 1/(s − 2)² sem fazer nenhuma integral.",
+      "A <b>convolução</b> <span class='f'>(f * g)(t) = ∫₀<sup>t</sup> f(τ)g(t − τ) dτ</span> tem transformada igual ao produto, <span class='f'>L{f * g} = F(s)G(s)</span>. É a chave para escrever a solução de uma EDO com qualquer forçamento como uma integral, e a porta de entrada para as funções de Green."
+     ]
+    },
+    {
+     "h": "Resolvendo problemas de valor inicial",
+     "p": [
+      "Veja a mecânica em y'' + 3y' + 2y = 0, y(0) = 1, y'(0) = 0. Transformando: s²Y − s + 3(sY − 1) + 2Y = 0, isto é, (s² + 3s + 2)Y = s + 3. A característica da EDO reaparece como o polinômio que multiplica Y: <span class='f'>Y = (s + 3)/((s + 1)(s + 2))</span>. As raízes do denominador (os <b>polos</b>) dão os expoentes da solução.",
+      "Para voltar ao tempo, decomponha em frações parciais: <span class='f'>Y = 2/(s + 1) − 1/(s + 2)</span>, e a tabela dá <span class='f'>y = 2e<sup>−t</sup> − e<sup>−2t</sup></span>. Polos reais negativos dão decaimentos; polos complexos α ± iβ dão e<sup>αt</sup> com senos e cossenos; polos com parte real positiva indicam soluções que crescem. Em controle, a estabilidade de um sistema é lida diretamente nos polos."
+     ]
+    },
+    {
+     "h": "Degraus, impulsos e a função de transferência",
+     "p": [
+      "O degrau u(t − c) modela algo que liga no instante c, como uma chave fechando num circuito. O <b>delta de Dirac</b> δ(t − c) modela um impulso, um golpe de martelo: uma força enorme durante um tempo curtíssimo, com integral finita (o impulso transferido). Sua transformada é <span class='f'>L{δ(t − c)} = e<sup>−cs</sup></span>. Esses forçamentos são trabalhosos para os coeficientes indeterminados, mas triviais para Laplace.",
+      "Para um sistema linear com condições iniciais nulas, <span class='f'>Y(s) = H(s)F(s)</span>, em que H(s) é a <b>função de transferência</b>. Para m y'' + b y' + k y = f(t), H(s) = 1/(ms² + bs + k). A resposta ao impulso unitário é a transformada inversa de H, e a resposta a qualquer força é a convolução dessa resposta com f. Esse é o conceito central para engenheiros de controle e para quem estuda sistemas lineares em geral."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "L{f}(s) = ∫₀<sup>∞</sup> e<sup>−st</sup> f(t) dt",
+     "d": "definição da transformada de Laplace"
+    },
+    {
+     "f": "L{f'} = sF − f(0);  L{f''} = s²F − s f(0) − f'(0)",
+     "d": "transformada das derivadas, já com as condições iniciais"
+    },
+    {
+     "f": "L{e<sup>at</sup>} = 1/(s − a);  L{sen ωt} = ω/(s² + ω²);  L{cos ωt} = s/(s² + ω²)",
+     "d": "pares básicos da tabela"
+    },
+    {
+     "f": "L{e<sup>at</sup>f} = F(s − a);  L{u(t − c)f(t − c)} = e<sup>−cs</sup>F(s)",
+     "d": "deslocamentos em s e em t"
+    },
+    {
+     "f": "L{f * g} = F(s)·G(s)",
+     "d": "convolução vira produto"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva <span class='f'>y'' + 3y' + 2y = 0</span> com y(0) = 1 e y'(0) = 0 usando Laplace.",
+     "r": "Transformando: s²Y − s + 3(sY − 1) + 2Y = 0 → (s² + 3s + 2)Y = s + 3 → Y = (s + 3)/((s + 1)(s + 2)). Frações parciais: Y = A/(s + 1) + B/(s + 2), com A = (−1 + 3)/(−1 + 2) = 2 e B = (−2 + 3)/(−2 + 1) = −1. Logo <span class='f'>y = 2e<sup>−t</sup> − e<sup>−2t</sup></span>. Conferência: y(0) = 1 e y'(0) = −2 + 2 = 0."
+    },
+    {
+     "q": "Resolva <span class='f'>y' + 2y = u(t − 1)</span> com y(0) = 0 (uma força constante que liga em t = 1).",
+     "r": "sY + 2Y = e<sup>−s</sup>/s → Y = e<sup>−s</sup>/(s(s + 2)). Frações parciais: 1/(s(s + 2)) = (1/2)[1/s − 1/(s + 2)], cuja inversa é (1/2)(1 − e<sup>−2t</sup>). Com o fator e<sup>−s</sup> (atraso de 1): <span class='f'>y = (1/2)(1 − e<sup>−2(t−1)</sup>) u(t − 1)</span>. Nada acontece até t = 1; depois a resposta sobe exponencialmente até o equilíbrio 1/2."
+    }
+   ],
+   "erros": [
+    "Esquecer as condições iniciais ao transformar a derivada, usando L{y''} = s²Y e esquecendo os termos s·y(0) e y'(0). Isso muda a solução inteira.",
+    "No atraso com degrau, transformar u(t − c)·f(t) em vez de u(t − c)·f(t − c). A regra e<sup>−cs</sup>F(s) só vale quando a própria função é atrasada junto; do contrário é preciso reescrever f(t) em termos de (t − c).",
+    "Errar as frações parciais ao esquecer de checar as constantes. Um teste rápido é substituir um valor de s (como s = 0) dos dois lados, ou conferir y(0) e y'(0) no final."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Ache <span class='f'>L{3t² + 5}</span>.",
+     "r": "Pela linearidade e L{t²} = 2/s³, L{1} = 1/s: 3·2/s³ + 5/s = <span class='f'>6/s³ + 5/s</span>."
+    },
+    {
+     "nivel": "médio",
+     "q": "Ache a transformada inversa de <span class='f'>(2s + 1)/(s² + 4)</span>.",
+     "r": "Separando: 2s/(s² + 4) + 1/(s² + 4). O primeiro termo é 2 cos 2t. O segundo é (1/2)·2/(s² + 4), cuja inversa é (1/2) sen 2t. Resposta: <span class='f'>2 cos 2t + (1/2) sen 2t</span>."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Resolva <span class='f'>y'' + 4y = sen 2t</span> com y(0) = y'(0) = 0 (força na frequência natural). Descreva o comportamento.",
+     "r": "(s² + 4)Y = 2/(s² + 4), então Y = 2/(s² + 4)². Da tabela, L{sen ωt − ωt cos ωt} = 2ω³/(s² + ω²)², que com ω = 2 dá 16/(s² + 4)². Logo Y = (1/8)·16/(s² + 4)², e <span class='f'>y = (sen 2t − 2t cos 2t)/8</span>. O termo −(t/4) cos 2t cresce linearmente: é ressonância, com amplitude que aumenta sem limite."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A transformada de Laplace de <span class='f'>e<sup>−3t</sup></span> é",
+     "alts": [
+      "1/(s − 3)",
+      "1/(s + 3)",
+      "3/(s² + 9)",
+      "s/(s + 3)",
+      "−3/s"
+     ],
+     "c": 1,
+     "com": "L{e<sup>at</sup>} = 1/(s − a), com a = −3, então 1/(s + 3). Errar o sinal e responder 1/(s − 3) é o equívoco mais comum."
+    },
+    {
+     "q": "Se <span class='f'>y(0) = 2</span>, a transformada de <span class='f'>y'</span> é",
+     "alts": [
+      "sY",
+      "sY + 2",
+      "Y/s − 2",
+      "s²Y − 2",
+      "sY − 2"
+     ],
+     "c": 4,
+     "com": "L{y'} = sY − y(0) = sY − 2. A alternativa A esquece a condição inicial, e B troca o sinal."
+    },
+    {
+     "q": "A transformada inversa de <span class='f'>1/(s² + 9)</span> é",
+     "alts": [
+      "sen 3t",
+      "cos 3t",
+      "(1/3) sen 3t",
+      "(1/9) sen 3t",
+      "3 sen 3t"
+     ],
+     "c": 2,
+     "com": "L{sen 3t} = 3/(s² + 9), então 1/(s² + 9) corresponde a (1/3) sen 3t. É preciso ajustar o fator ω do numerador, e não usar a tabela às cegas."
+    },
+    {
+     "q": "A transformada de <span class='f'>t·e<sup>2t</sup></span> é",
+     "alts": [
+      "1/(s − 2)²",
+      "1/(s + 2)²",
+      "2/s²",
+      "1/(s² − 4)",
+      "s/(s − 2)²"
+     ],
+     "c": 0,
+     "com": "L{t} = 1/s², e multiplicar por e<sup>2t</sup> desloca s → s − 2 (deslocamento em s): 1/(s − 2)². O sinal é o oposto do que muita gente chuta, porque e<sup>at</sup> leva a F(s − a)."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Definição de L{f}",
+     "v": "∫₀<sup>∞</sup> e<sup>−st</sup> f(t) dt"
+    },
+    {
+     "f": "L{y''} em função de Y",
+     "v": "s²Y − s·y(0) − y'(0)"
+    },
+    {
+     "f": "L{e<sup>at</sup>}",
+     "v": "1/(s − a)"
+    },
+    {
+     "f": "Efeito de um atraso c no tempo (degrau)",
+     "v": "Multiplica a transformada por e<sup>−cs</sup>"
+    },
+    {
+     "f": "O que é a função de transferência H(s)?",
+     "v": "Razão Y(s)/F(s) com condições iniciais nulas; seus polos dizem se o sistema é estável"
+    }
+   ],
+   "le": "Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 6 (transformada de Laplace, funções degrau e impulso, convolução).",
+   "video": ""
+  }
+ ]
+}

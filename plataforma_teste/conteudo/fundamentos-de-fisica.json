@@ -1,841 +1,841 @@
 {
-  "slug": "fundamentos-de-fisica",
-  "resumo": "Medidas e unidades, vetores, cinemática, leis de Newton e energia: a base de física para quem vai entrar na universidade ou precisa firmar o básico antes da Física I.",
-  "aulas": [
+ "slug": "fundamentos-de-fisica",
+ "resumo": "Medidas e unidades, vetores, cinemática, leis de Newton e energia: a base de física para quem vai entrar na universidade ou precisa firmar o básico antes da Física I.",
+ "aulas": [
+  {
+   "t": "Medidas, unidades e análise dimensional",
+   "min": 22,
+   "intro": "Toda a física começa em medir bem e em saber o que cada número significa. Unidades e dimensões são a ferramenta mais barata para conferir uma conta, e aparecem em toda prova, do vestibular à pós-graduação.",
+   "secoes": [
     {
-      "t": "Medidas, unidades e análise dimensional",
-      "min": 22,
-      "intro": "Toda a física começa em medir bem e em saber o que cada número significa. Unidades e dimensões são a ferramenta mais barata para conferir uma conta, e aparecem em toda prova, do vestibular à pós-graduação.",
-      "secoes": [
-        {
-          "h": "Grandezas físicas e o Sistema Internacional",
-          "p": [
-            "Medir é comparar. Uma grandeza física só tem sentido quando vem com um número e uma unidade: ‘5’ não diz nada, ‘5 m’ diz. Ao longo da física você vai combinar grandezas de poucas famílias (comprimento, massa, tempo, carga, temperatura) por meio de equações, e a unidade acompanha cada passo.",
-            "O Sistema Internacional de Unidades (SI) adota sete unidades de base: metro (m), quilograma (kg), segundo (s), ampere (A), kelvin (K), mol (mol) e candela (cd). Todas as outras são derivadas: o newton é kg·m/s², o joule é kg·m²/s² = N·m e o watt é J/s. Desde 2019, o SI define as sete unidades fixando o valor exato de constantes da natureza. A velocidade da luz, por exemplo, vale exatamente 299 792 458 m/s, e é isso que define o metro a partir do segundo.",
-            "Prefixos poupam zeros: quilo (10³), mega (10⁶), giga (10⁹), mili (10⁻³), micro (10⁻⁶) e nano (10⁻⁹). Nas contas, converta tudo para o SI antes de começar. A causa número um de erro em prova quase nunca é a física: é misturar km/h com m/s ou g com kg."
-          ]
-        },
-        {
-          "h": "Conversão de unidades",
-          "p": [
-            "Converter unidades é multiplicar por frações iguais a 1. Como 1 km = 1000 m e 1 h = 3600 s, vale 1 km/h = 1000 m / 3600 s = 1/3,6 m/s. Na prática: para ir de km/h para m/s, divida por 3,6; para ir de m/s para km/h, multiplique por 3,6.",
-            "Escreva as unidades junto aos números e deixe que elas se cancelem como se fossem letras de uma fração. Se no final sobrar a unidade errada, é sinal de que algum fator de conversão entrou de cabeça para baixo. Esse hábito de ‘carregar as unidades’ pega mais erro do que qualquer revisão no fim.",
-            "Em astronomia as unidades do SI ficam pequenas demais, e entram unidades próprias: a unidade astronômica (1 UA = 1,496×10¹¹ m, a distância média Terra-Sol), o ano-luz (a distância que a luz percorre em um ano, cerca de 9,46×10¹⁵ m) e o parsec (cerca de 3,26 anos-luz). Elas são só fatores de conversão, e valem as mesmas regras."
-          ]
-        },
-        {
-          "h": "Análise dimensional",
-          "p": [
-            "Dimensão é a natureza de uma grandeza, independente da unidade escolhida. Na mecânica bastam três símbolos: M (massa), L (comprimento) e T (tempo). Velocidade tem dimensão L·T⁻¹, aceleração L·T⁻², força M·L·T⁻² e energia M·L²·T⁻². Os colchetes indicam ‘dimensão de’: [v] = L·T⁻¹.",
-            "O princípio da homogeneidade dimensional diz que só se pode somar, subtrair ou igualar grandezas de mesma dimensão, e que os argumentos de seno, exponencial e logaritmo são adimensionais. Se uma equação viola isso, ela está errada, não importa o quanto pareça elegante.",
-            "A análise dimensional serve para duas coisas. Para conferir: depois de deduzir uma fórmula, veja se os dois lados têm a mesma dimensão. Para descobrir: se você sabe de quais grandezas um resultado depende, muitas vezes só existe uma combinação com a dimensão certa. O método tem limites. Ele não fornece constantes numéricas, como o 2π do pêndulo, e não distingue grandezas de mesma dimensão, como trabalho e torque."
-          ]
-        },
-        {
-          "h": "Algarismos significativos, incerteza e ordem de grandeza",
-          "p": [
-            "Nenhum resultado é mais preciso que a medida que o gerou. Algarismos significativos contam-se a partir do primeiro dígito diferente de zero: 0,00450 tem 3, e 4,50×10⁻³ é a mesma medida em notação científica. No produto e no quociente, o resultado leva o número de algarismos do dado menos preciso; na soma e na subtração, as casas decimais do dado menos preciso. Arredonde apenas no fim.",
-            "Uma medida honesta vem com incerteza: x = 2,00 ± 0,02 kg. Na multiplicação e na divisão, as incertezas relativas se somam (estimativa conservadora). Numa potência xⁿ, a incerteza relativa é multiplicada por n. Por isso medir a velocidade com cuidado vale mais que medir a massa quando a energia cinética depende de v².",
-            "Ordem de grandeza é a potência de 10 mais próxima da medida, e serve para estimar sem calculadora e para checar se um resultado é plausível. Alguns valores de referência: um átomo mede cerca de 10⁻¹⁰ m, um ser humano tem cerca de 10² kg, o raio da Terra é 6,4×10⁶ m e a distância Terra-Sol é 1,5×10¹¹ m. Se a sua conta dá a altura de um prédio em quilômetros, algo saiu do lugar."
-          ]
-        }
-      ],
-      "formulas": [
-        {
-          "f": "1 km/h = 1/3,6 m/s",
-          "d": "converter km/h em m/s: divida por 3,6"
-        },
-        {
-          "f": "[F] = M·L·T<sup>−2</sup>  ·  [E] = M·L<sup>2</sup>·T<sup>−2</sup>",
-          "d": "dimensões de força e de energia; 1 N = 1 kg·m/s², 1 J = 1 N·m"
-        },
-        {
-          "f": "T = 2π√(L/g)",
-          "d": "período do pêndulo simples (pequenas amplitudes); a análise dimensional dá √(L/g)"
-        },
-        {
-          "f": "δ(xy)/(xy) ≈ δx/x + δy/y",
-          "d": "incertezas relativas se somam em produtos e quocientes"
-        },
-        {
-          "f": "1 ano-luz ≈ 9,46×10<sup>15</sup> m",
-          "d": "distância percorrida pela luz em um ano"
-        }
-      ],
-      "exemplos": [
-        {
-          "q": "Use análise dimensional para descobrir como o período T de um pêndulo depende do comprimento L e da aceleração da gravidade g. Depois calcule T para L = 1,00 m e g = 9,8 m/s², sabendo que o fator numérico vale 2π.",
-          "r": "Suponha T = k·L<sup>a</sup>·g<sup>b</sup>, com k adimensional. Dimensões: [T] = T, [L] = L, [g] = L·T⁻². Então T = L<sup>a</sup>·L<sup>b</sup>·T<sup>−2b</sup>. Igualando os expoentes de T: 1 = −2b, logo b = −1/2. Igualando os de L: 0 = a + b, logo a = 1/2. Portanto T = k√(L/g). Com k = 2π: T = 2π√(1,00/9,8) = 2π × 0,319 ≈ 2,0 s."
-        },
-        {
-          "q": "Um ano-luz é a distância que a luz percorre em um ano. Calcule-o em metros e diga quantos anos-luz tem uma distância de 4,0×10¹⁶ m.",
-          "r": "Um ano tem 365,25 × 24 × 3600 ≈ 3,156×10⁷ s. Com c = 3,00×10⁸ m/s: 1 ano-luz = 3,00×10⁸ × 3,156×10⁷ ≈ 9,46×10¹⁵ m. Para a distância pedida: 4,0×10¹⁶ / 9,46×10¹⁵ ≈ 4,2 anos-luz, aproximadamente a distância até a estrela mais próxima do Sol, Próxima Centauri."
-        }
-      ],
-      "erros": [
-        "Aplicar o fator de conversão de cabeça para baixo (multiplicar por 3,6 para ir de km/h a m/s). Escreva as unidades e deixe que elas se cancelem: se sobrar km/h², o fator está invertido.",
-        "Somar grandezas de dimensões diferentes, por exemplo uma distância com uma velocidade. Antes de somar, confira dimensões termo a termo.",
-        "Arredondar nos passos intermediários e perder precisão no fim. Guarde casas extras durante a conta e arredonde apenas o resultado final, respeitando os algarismos significativos."
-      ],
-      "exercicios": [
-        {
-          "nivel": "fácil",
-          "q": "Converta 72 km/h para m/s.",
-          "r": "72 / 3,6 = 20 m/s."
-        },
-        {
-          "nivel": "médio",
-          "q": "Qual é a dimensão (e a unidade no SI) da constante G da lei da gravitação, F = G·m₁·m₂/r²?",
-          "r": "G = F·r²/(m₁·m₂). Dimensão: (M·L·T⁻²)·L² / M² = L³·M⁻¹·T⁻². No SI: m³·kg⁻¹·s⁻², ou N·m²/kg²."
-        },
-        {
-          "nivel": "difícil",
-          "q": "Uma massa m = 2,00 ± 0,02 kg tem velocidade v = 3,0 ± 0,1 m/s. Calcule a energia cinética K = mv²/2 com sua incerteza.",
-          "r": "K = 0,5 × 2,00 × 3,0² = 9,0 J. Incertezas relativas: δm/m = 0,02/2,00 = 1,0% e δv/v = 0,1/3,0 = 3,3%. Como v está ao quadrado, entra 2 × 3,3% = 6,7%. Total ≈ 1,0 + 6,7 = 7,7%. δK ≈ 0,077 × 9,0 ≈ 0,7 J. Resultado: K = (9,0 ± 0,7) J."
-        }
-      ],
-      "questoes": [
-        {
-          "q": "Qual das alternativas NÃO é uma unidade de base do Sistema Internacional?",
-          "alts": [
-            "quilograma",
-            "ampere",
-            "newton",
-            "kelvin",
-            "mol"
-          ],
-          "c": 2,
-          "com": "O newton é derivado: 1 N = 1 kg·m/s². As outras quatro são de base. A pegadinha é o quilograma: ele é a unidade de base de massa (e não o grama)."
-        },
-        {
-          "q": "Qual é a dimensão de energia em termos de M, L e T?",
-          "alts": [
-            "M·L·T⁻¹",
-            "M·L·T⁻²",
-            "M·L²·T⁻¹",
-            "M·L⁻¹·T⁻²",
-            "M·L²·T⁻²"
-          ],
-          "c": 4,
-          "com": "Energia = força × distância = (M·L·T⁻²)·L = M·L²·T⁻². A alternativa M·L·T⁻² é a dimensão de força, e M·L²·T⁻¹ é a de momento angular (a pegadinha clássica)."
-        },
-        {
-          "q": "Quantos algarismos significativos tem a medida 0,00450 m?",
-          "alts": [
-            "2",
-            "3",
-            "5",
-            "6",
-            "4"
-          ],
-          "c": 1,
-          "com": "Zeros à esquerda do primeiro dígito não nulo não contam; o zero final depois do 5 conta, pois indica que a medida foi feita até essa casa. Ficam 4, 5 e 0: três algarismos. Em notação científica: 4,50×10⁻³."
-        },
-        {
-          "q": "Um carro viaja a 90 km/h. Qual é a sua velocidade em m/s?",
-          "alts": [
-            "9,0",
-            "15",
-            "20",
-            "25",
-            "32,4"
-          ],
-          "c": 3,
-          "com": "90 / 3,6 = 25 m/s. A alternativa 32,4 vem de multiplicar por 0,36 por engano, e 15 de dividir por 6."
-        }
-      ],
-      "cards": [
-        {
-          "f": "Quais são as sete unidades de base do SI?",
-          "v": "m, kg, s, A, K, mol e cd."
-        },
-        {
-          "f": "Como converter km/h em m/s?",
-          "v": "Divida por 3,6. Para o caminho inverso, multiplique por 3,6."
-        },
-        {
-          "f": "O que a análise dimensional NÃO fornece?",
-          "v": "Constantes numéricas (como o 2π do pêndulo) e a distinção entre grandezas de mesma dimensão."
-        },
-        {
-          "f": "Como as incertezas se combinam num produto?",
-          "v": "As incertezas relativas se somam; numa potência xⁿ, a relativa é multiplicada por n."
-        },
-        {
-          "f": "Ordem de grandeza da distância Terra-Sol?",
-          "v": "1,5×10¹¹ m (1 UA), da ordem de 10¹¹ m."
-        }
-      ],
-      "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulo 1 (Medição); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulo 1.",
-      "video": ""
+     "h": "Grandezas físicas e o Sistema Internacional",
+     "p": [
+      "Medir é comparar. Uma grandeza física só tem sentido quando vem com um número e uma unidade: ‘5’ não diz nada, ‘5 m’ diz. Ao longo da física você vai combinar grandezas de poucas famílias (comprimento, massa, tempo, carga, temperatura) por meio de equações, e a unidade acompanha cada passo.",
+      "O Sistema Internacional de Unidades (SI) adota sete unidades de base: metro (m), quilograma (kg), segundo (s), ampere (A), kelvin (K), mol (mol) e candela (cd). Todas as outras são derivadas: o newton é kg·m/s², o joule é kg·m²/s² = N·m e o watt é J/s. Desde 2019, o SI define as sete unidades fixando o valor exato de constantes da natureza. A velocidade da luz, por exemplo, vale exatamente 299 792 458 m/s, e é isso que define o metro a partir do segundo.",
+      "Prefixos poupam zeros: quilo (10³), mega (10⁶), giga (10⁹), mili (10⁻³), micro (10⁻⁶) e nano (10⁻⁹). Nas contas, converta tudo para o SI antes de começar. A causa número um de erro em prova quase nunca é a física: é misturar km/h com m/s ou g com kg."
+     ]
     },
     {
-      "t": "Vetores",
-      "min": 22,
-      "intro": "Força, velocidade e aceleração têm módulo, direção e sentido, e não se somam como números comuns. Dominar vetores é o que separa resolver um problema de mecânica em duas linhas ou se perder em ângulos.",
-      "secoes": [
-        {
-          "h": "Escalares e vetores",
-          "p": [
-            "Uma grandeza escalar fica completamente descrita por um número e uma unidade: massa, tempo, energia, temperatura. Uma grandeza vetorial precisa também de direção e sentido: deslocamento, velocidade, aceleração, força. Dizer que um avião voa a 800 km/h é uma informação incompleta; ‘800 km/h para o norte’ é um vetor.",
-            "Vetores se representam por setas. O comprimento é o módulo, a reta é a direção e a ponta indica o sentido. Dois vetores são iguais quando têm mesmo módulo, direção e sentido, não importa onde estejam desenhados. Isso permite deslocá-los livremente no papel, o que é a base da soma gráfica: coloque o início do segundo na ponta do primeiro, e a soma vai do início do primeiro à ponta do segundo.",
-            "O módulo de um vetor é sempre não negativo, e a soma de módulos só coincide com o módulo da soma quando os vetores têm a mesma direção e sentido. Um deslocamento de 3 m seguido de um de 4 m pode resultar em 1 m, 5 m, 7 m ou qualquer valor intermediário, dependendo do ângulo entre eles."
-          ]
-        },
-        {
-          "h": "Componentes e soma analítica",
-          "p": [
-            "A forma mais confiável de trabalhar com vetores é por componentes. Escolha eixos x e y e projete o vetor: se A tem módulo A e faz ângulo θ com o eixo x, então Aₓ = A cos θ e A_y = A sen θ. O caminho de volta é A = √(Aₓ² + A_y²) e θ = arctan(A_y/Aₓ), com cuidado para escolher o quadrante certo pelos sinais das componentes.",
-            "Com componentes, somar vira aritmética: as componentes x se somam entre si e as componentes y entre si. Se R = A + B, então Rₓ = Aₓ + Bₓ e R_y = A_y + B_y. A diferença A − B funciona do mesmo jeito. Essa regra vale para qualquer número de vetores e dispensa lei dos cossenos ou construção geométrica.",
-            "Os vetores unitários î, ĵ e k̂ têm módulo 1 e apontam nos sentidos positivos dos eixos x, y e z. Escrever A = Aₓ î + A_y ĵ + A_z k̂ deixa claro que o vetor é a soma de três contribuições independentes. É essa independência das componentes que permite, na cinemática, tratar o lançamento oblíquo como dois movimentos separados."
-          ]
-        },
-        {
-          "h": "Produto escalar e produto vetorial",
-          "p": [
-            "O produto escalar de dois vetores é um número: A·B = A B cos θ = AₓBₓ + A_yB_y + A_zB_z, onde θ é o ângulo entre eles. Ele mede quanto um vetor ‘anda na direção’ do outro. Dois vetores perpendiculares têm produto escalar zero, e é assim que se testa perpendicularidade. O exemplo físico mais importante é o trabalho: W = F·d, só a componente da força ao longo do deslocamento realiza trabalho.",
-            "O produto vetorial é um vetor: A × B tem módulo A B sen θ, direção perpendicular ao plano de A e B e sentido dado pela regra da mão direita (dedos de A para B, polegar aponta o resultado). O módulo é a área do paralelogramo formado pelos dois vetores. Vetores paralelos dão produto vetorial nulo, e a ordem importa: B × A = −(A × B).",
-            "Na física, o produto vetorial aparece onde algo gira: torque τ = r × F, momento angular L = r × p e força magnética F = q v × B. Em componentes, ele se calcula com o determinante de î, ĵ e k̂. Guarde o resumo: o escalar mede alinhamento (cos θ), o vetorial mede o quanto estão ‘de través’ (sen θ)."
-          ]
-        },
-        {
-          "h": "Aplicações: rios, planos inclinados e equilíbrio",
-          "p": [
-            "Um barco que atravessa um rio tem velocidade em relação à água e a água tem velocidade em relação à margem. A velocidade em relação à margem é a soma vetorial das duas. Se o barco aponta perpendicularmente à margem, a correnteza o arrasta rio abaixo, e o tempo de travessia depende apenas da componente perpendicular à margem.",
-            "Em planos inclinados, a escolha dos eixos faz toda a diferença: com um eixo ao longo do plano e outro perpendicular a ele, o peso se decompõe em m g sen θ (paralela, acelera o corpo) e m g cos θ (perpendicular, equilibrada pela normal). Aprender a decompor forças é o que torna a dinâmica das próximas aulas simples.",
-            "Para um corpo em equilíbrio, a soma vetorial das forças é nula, o que equivale a duas (ou três) equações de componentes. Se você conhece todas as forças menos uma, ela é o oposto da soma das outras. Essa ideia é usada de pontes e guindastes a estruturas em que a gravidade e a tração de cabos se equilibram."
-          ]
-        }
-      ],
-      "formulas": [
-        {
-          "f": "Aₓ = A cos θ  ·  A<sub>y</sub> = A sen θ",
-          "d": "componentes de um vetor de módulo A e ângulo θ com o eixo x"
-        },
-        {
-          "f": "A = √(Aₓ² + A<sub>y</sub>²)  ·  tan θ = A<sub>y</sub>/Aₓ",
-          "d": "módulo e direção a partir das componentes"
-        },
-        {
-          "f": "A·B = AB cos θ = AₓBₓ + A<sub>y</sub>B<sub>y</sub> + A<sub>z</sub>B<sub>z</sub>",
-          "d": "produto escalar: um número; zero se os vetores são perpendiculares"
-        },
-        {
-          "f": "|A × B| = AB sen θ",
-          "d": "módulo do produto vetorial: área do paralelogramo; zero se paralelos"
-        },
-        {
-          "f": "R = A + B ⇒ Rₓ = Aₓ + Bₓ, R<sub>y</sub> = A<sub>y</sub> + B<sub>y</sub>",
-          "d": "soma por componentes"
-        }
-      ],
-      "exemplos": [
-        {
-          "q": "Um corredor anda 3,0 km para leste e depois 4,0 km para o norte. Qual é o módulo e a direção do deslocamento total?",
-          "r": "Eixo x para leste, eixo y para o norte. Componentes do deslocamento: Rₓ = 3,0 km e R_y = 4,0 km. Módulo: R = √(3,0² + 4,0²) = √25 = 5,0 km. Direção: θ = arctan(4,0/3,0) = arctan 1,33 ≈ 53° ao norte do leste. A distância percorrida foi 7,0 km, mas o módulo do deslocamento é só 5,0 km."
-        },
-        {
-          "q": "Dados A = (2, 3) e B = (4, −1), calcule A·B e o ângulo entre os vetores.",
-          "r": "A·B = 2×4 + 3×(−1) = 8 − 3 = 5. Módulos: |A| = √13 ≈ 3,606 e |B| = √17 ≈ 4,123. cos θ = 5 / (3,606 × 4,123) = 5/14,87 ≈ 0,336. θ = arccos 0,336 ≈ 70°. Como o produto escalar é positivo, o ângulo é menor que 90°."
-        }
-      ],
-      "erros": [
-        "Somar módulos como se fossem números. |A + B| só é igual a |A| + |B| quando os vetores são paralelos e de mesmo sentido. Some sempre as componentes.",
-        "Trocar seno e cosseno ao decompor. Se o ângulo é medido a partir do eixo x, a componente x usa cos θ; se for medido a partir do eixo y (ou da vertical), as funções se invertem. Desenhe o triângulo antes de escrever.",
-        "Confundir o produto escalar com o vetorial. O escalar devolve um número (cos θ), o vetorial devolve um vetor (sen θ) e muda de sinal se você trocar a ordem dos fatores."
-      ],
-      "exercicios": [
-        {
-          "nivel": "fácil",
-          "q": "Uma velocidade de 10 m/s forma 30° com o eixo x. Quais são suas componentes?",
-          "r": "vₓ = 10 cos 30° ≈ 8,7 m/s e v_y = 10 sen 30° = 5,0 m/s."
-        },
-        {
-          "nivel": "médio",
-          "q": "Um barco aponta perpendicularmente à margem com velocidade de 4,0 m/s em relação à água, num rio cuja correnteza é de 3,0 m/s. Qual é o módulo da velocidade em relação à margem e o ângulo com a perpendicular?",
-          "r": "As componentes são 4,0 m/s (perpendicular à margem) e 3,0 m/s (ao longo da margem). Módulo: √(16 + 9) = 5,0 m/s. Ângulo com a perpendicular: tan θ = 3/4, então θ ≈ 37°."
-        },
-        {
-          "nivel": "difícil",
-          "q": "Calcule o ângulo entre os vetores A = (1, 2, 2) e B = (2, −1, 2).",
-          "r": "A·B = 1×2 + 2×(−1) + 2×2 = 2 − 2 + 4 = 4. |A| = √(1 + 4 + 4) = 3 e |B| = √(4 + 1 + 4) = 3. cos θ = 4/9 ≈ 0,444, portanto θ ≈ 63,6°."
-        }
-      ],
-      "questoes": [
-        {
-          "q": "Qual das grandezas abaixo é um escalar?",
-          "alts": [
-            "Velocidade",
-            "Aceleração",
-            "Energia",
-            "Força",
-            "Deslocamento"
-          ],
-          "c": 2,
-          "com": "Energia é escalar: não tem direção. Velocidade, aceleração, força e deslocamento são vetores. A pegadinha é a velocidade: o seu módulo (rapidez) é escalar, mas a velocidade em si é vetor."
-        },
-        {
-          "q": "Dois vetores de módulos 3 e 4 somam, em módulo, 5. Qual é o ângulo entre eles?",
-          "alts": [
-            "0°",
-            "45°",
-            "60°",
-            "90°",
-            "180°"
-          ],
-          "c": 3,
-          "com": "Só no caso perpendicular vale o teorema de Pitágoras: 3² + 4² = 5². Com 0° o módulo seria 7, e com 180° seria 1."
-        },
-        {
-          "q": "Os vetores A = (2, k) e B = (3, −6) são perpendiculares. Qual é o valor de k?",
-          "alts": [
-            "−1",
-            "0",
-            "1",
-            "2",
-            "3"
-          ],
-          "c": 2,
-          "com": "Perpendiculares implicam A·B = 0: 2×3 + k×(−6) = 6 − 6k = 0, logo k = 1. Erra quem iguala as componentes (isso daria paralelos, não perpendiculares)."
-        },
-        {
-          "q": "Qual é o módulo de A × B quando |A| = 2, |B| = 5 e o ângulo entre eles é 30°?",
-          "alts": [
-            "5",
-            "10",
-            "8,7",
-            "2,5",
-            "0"
-          ],
-          "c": 0,
-          "com": "|A × B| = A B sen 30° = 2 × 5 × 0,5 = 5. A alternativa 8,7 vem de usar cos 30° (que daria o produto escalar), e 10 de esquecer o fator do seno."
-        }
-      ],
-      "cards": [
-        {
-          "f": "Componentes de um vetor A com ângulo θ do eixo x?",
-          "v": "Aₓ = A cos θ e A_y = A sen θ."
-        },
-        {
-          "f": "Como se testa se dois vetores são perpendiculares?",
-          "v": "Produto escalar nulo: A·B = 0."
-        },
-        {
-          "f": "Qual a interpretação geométrica de |A × B|?",
-          "v": "A área do paralelogramo formado por A e B."
-        },
-        {
-          "f": "O produto vetorial é comutativo?",
-          "v": "Não: B × A = −(A × B)."
-        },
-        {
-          "f": "Como somar vetores analiticamente?",
-          "v": "Some as componentes x entre si e as componentes y entre si."
-        }
-      ],
-      "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulo 3 (Vetores); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulo 2.",
-      "video": ""
+     "h": "Conversão de unidades",
+     "p": [
+      "Converter unidades é multiplicar por frações iguais a 1. Como 1 km = 1000 m e 1 h = 3600 s, vale 1 km/h = 1000 m / 3600 s = 1/3,6 m/s. Na prática: para ir de km/h para m/s, divida por 3,6; para ir de m/s para km/h, multiplique por 3,6.",
+      "Escreva as unidades junto aos números e deixe que elas se cancelem como se fossem letras de uma fração. Se no final sobrar a unidade errada, é sinal de que algum fator de conversão entrou de cabeça para baixo. Esse hábito de ‘carregar as unidades’ pega mais erro do que qualquer revisão no fim.",
+      "Em astronomia as unidades do SI ficam pequenas demais, e entram unidades próprias: a unidade astronômica (1 UA = 1,496×10¹¹ m, a distância média Terra-Sol), o ano-luz (a distância que a luz percorre em um ano, cerca de 9,46×10¹⁵ m) e o parsec (cerca de 3,26 anos-luz). Elas são só fatores de conversão, e valem as mesmas regras."
+     ]
     },
     {
-      "t": "Cinemática",
-      "min": 25,
-      "intro": "Cinemática é a descrição do movimento: onde o corpo está, com que velocidade e com que aceleração. É o primeiro uso sério de derivadas e integrais em física, e o vocabulário de toda a mecânica.",
-      "secoes": [
-        {
-          "h": "Posição, velocidade e aceleração",
-          "p": [
-            "Para descrever um movimento é preciso um referencial: um ponto de origem, eixos e um relógio. A posição x(t) dá o lugar do corpo em cada instante. O deslocamento Δx = x₂ − x₁ é a diferença entre duas posições e pode ser negativo; já a distância percorrida é sempre positiva e depende do caminho.",
-            "A velocidade média é Δx/Δt; a instantânea é o limite quando Δt tende a zero, ou seja, a derivada v = dx/dt. Do mesmo modo, a aceleração é a taxa de variação da velocidade, a = dv/dt = d²x/dt². Se você sabe integrar, o caminho inverso funciona: v = ∫a dt e x = ∫v dt, com as constantes de integração dadas pelas condições iniciais.",
-            "Os gráficos contam a mesma história de três jeitos. No gráfico x × t, a inclinação da tangente é a velocidade. No gráfico v × t, a inclinação é a aceleração e a área sob a curva é o deslocamento. No gráfico a × t, a área é a variação da velocidade. Treinar a leitura desses gráficos resolve metade das questões de cinemática sem precisar de fórmula."
-          ]
-        },
-        {
-          "h": "Movimento com aceleração constante",
-          "p": [
-            "O caso mais cobrado é a aceleração constante, que descreve com boa aproximação um carro freando, um corpo em queda livre ou um carrinho num plano inclinado. Integrando a = constante duas vezes, saem as equações: v = v₀ + at, x = x₀ + v₀t + at²/2 e, eliminando o tempo, v² = v₀² + 2aΔx.",
-            "A escolha da equação é uma questão de olhar o que o problema fornece e o que pede. Se não há tempo nem no enunciado nem na pergunta, use v² = v₀² + 2aΔx. Se não há aceleração, use x = x₀ + (v + v₀)t/2. A cada equação falta uma variável; basta escolher a que não está em jogo.",
-            "Na queda livre, desprezando o ar, todos os corpos têm a mesma aceleração, g ≈ 9,8 m/s² para baixo na superfície da Terra. Cuidado com os sinais: escolha um sentido positivo e mantenha-o. Se o eixo aponta para cima, então a = −g, e um corpo lançado para cima tem v positivo na subida, zero no topo e negativo na descida, com a aceleração sempre a mesma."
-          ]
-        },
-        {
-          "h": "Movimento em duas dimensões: lançamento de projéteis",
-          "p": [
-            "Em duas ou três dimensões, posição, velocidade e aceleração são vetores, e cada componente evolui de forma independente das demais. Essa independência, descoberta por Galileu, é a chave do lançamento oblíquo: na horizontal não há aceleração (movimento uniforme) e na vertical a aceleração é −g.",
-            "Para um lançamento com velocidade v₀ e ângulo θ, as componentes iniciais são v₀ₓ = v₀ cos θ e v₀_y = v₀ sen θ. Vale x = v₀ₓ t e y = v₀_y t − g t²/2. O tempo de voo até voltar à altura inicial é 2v₀_y/g, a altura máxima é v₀_y²/(2g) e o alcance é R = v₀² sen 2θ / g, máximo em 45°. Esse resultado só vale para o terreno plano e sem resistência do ar.",
-            "A trajetória é uma parábola. No ponto mais alto a componente vertical da velocidade é nula, mas a horizontal permanece: a velocidade nesse ponto não é zero, e a aceleração continua sendo g para baixo. Essa é uma das pegadinhas mais comuns em provas."
-          ]
-        },
-        {
-          "h": "Movimento circular uniforme e aplicações",
-          "p": [
-            "No movimento circular uniforme, o módulo da velocidade é constante, mas a direção muda a todo instante, então há aceleração. Ela aponta para o centro (aceleração centrípeta) e vale a = v²/r = ω²r, onde ω = v/r é a velocidade angular em rad/s. O período é T = 2πr/v e a frequência é f = 1/T.",
-            "Esses resultados descrevem desde um disco girando até a Lua em volta da Terra. Para um satélite em órbita circular a 400 km de altitude, por exemplo, a velocidade é cerca de 7,7 km/s e a aceleração centrípeta, quase igual a g, é fornecida pela própria gravidade. Isso será retomado na aula de Leis de Newton.",
-            "Uma estratégia geral para qualquer problema de cinemática: desenhe o movimento, escolha eixos e a origem, liste os dados com sinais, escreva as equações das componentes e só então substitua os números. Conferir as unidades e a ordem de grandeza ao final é o que impede os erros de sinal e de conversão que custam mais pontos."
-          ]
-        }
-      ],
-      "formulas": [
-        {
-          "f": "v = dx/dt  ·  a = dv/dt",
-          "d": "definições de velocidade e aceleração instantâneas"
-        },
-        {
-          "f": "x = x₀ + v₀t + at²/2",
-          "d": "posição com aceleração constante"
-        },
-        {
-          "f": "v = v₀ + at  ·  v² = v₀² + 2aΔx",
-          "d": "velocidade com aceleração constante, com e sem o tempo"
-        },
-        {
-          "f": "R = v₀² sen 2θ / g",
-          "d": "alcance do lançamento oblíquo (mesma altura de partida e chegada, sem ar)"
-        },
-        {
-          "f": "a<sub>c</sub> = v²/r = ω²r",
-          "d": "aceleração centrípeta no movimento circular uniforme"
-        }
-      ],
-      "exemplos": [
-        {
-          "q": "Um carro a 20 m/s freia com aceleração constante de 5,0 m/s² (em sentido contrário ao movimento). Em quanto tempo e em que distância ele para?",
-          "r": "Adote o sentido do movimento como positivo: v₀ = 20 m/s e a = −5,0 m/s². Tempo: v = v₀ + at → 0 = 20 − 5t → t = 4,0 s. Distância, sem usar o tempo: v² = v₀² + 2aΔx → 0 = 400 − 10Δx → Δx = 40 m. Conferência pela média: (20 + 0)/2 × 4,0 = 40 m."
-        },
-        {
-          "q": "Uma bola é lançada do solo com velocidade de 20 m/s, formando 30° com a horizontal (g = 9,8 m/s², sem ar). Determine o tempo de voo, a altura máxima e o alcance.",
-          "r": "Componentes: v₀ₓ = 20 cos 30° ≈ 17,3 m/s e v₀_y = 20 sen 30° = 10 m/s. Tempo de voo: 2v₀_y/g = 20/9,8 ≈ 2,04 s. Altura máxima: v₀_y²/(2g) = 100/19,6 ≈ 5,1 m. Alcance: v₀ₓ × t = 17,3 × 2,04 ≈ 35,3 m. Conferência: R = v₀² sen 60° / g = 400 × 0,866 / 9,8 ≈ 35,3 m."
-        }
-      ],
-      "erros": [
-        "Tratar o ponto mais alto de um lançamento como ‘velocidade zero, aceleração zero’. Só a componente vertical da velocidade é nula ali; a horizontal continua e a aceleração é g para baixo.",
-        "Usar as equações de aceleração constante quando a aceleração varia com o tempo. Se a(t) não é constante, é preciso integrar a(t) e v(t), e não aplicar x = x₀ + v₀t + at²/2.",
-        "Errar o sinal de g. Escolha o sentido positivo no início e mantenha. Se o eixo aponta para cima, a = −g; se aponta para baixo, a = +g. Misturar as duas convenções no meio da conta dá resultados absurdos."
-      ],
-      "exercicios": [
-        {
-          "nivel": "fácil",
-          "q": "Um carro percorre 150 km em 2,0 h. Qual é a velocidade média, em km/h e em m/s?",
-          "r": "v = 150/2,0 = 75 km/h. Dividindo por 3,6: ≈ 20,8 m/s."
-        },
-        {
-          "nivel": "médio",
-          "q": "Uma pedra é solta do repouso de 80 m de altura (g = 10 m/s², sem ar). Calcule o tempo de queda e a velocidade ao chegar ao chão.",
-          "r": "80 = 10t²/2 → t² = 16 → t = 4,0 s. v = gt = 10 × 4,0 = 40 m/s. Conferência: v² = 2gh = 1600 → v = 40 m/s."
-        },
-        {
-          "nivel": "difícil",
-          "q": "Um carro A passa por um ponto com velocidade constante de 20 m/s. No mesmo instante, um carro B parte do repouso desse ponto, com aceleração constante de 4,0 m/s², no mesmo sentido. Quando e onde B alcança A, e qual é a velocidade de B nesse instante?",
-          "r": "Posições: x_A = 20t e x_B = 2,0t². Igualando: 20t = 2t² → t = 10 s (a solução t = 0 é a partida). Posição: 20 × 10 = 200 m. Velocidade de B: 4,0 × 10 = 40 m/s, o dobro da de A. Quando alcança A, B já está bem mais rápido, e por isso o ultrapassa."
-        }
-      ],
-      "questoes": [
-        {
-          "q": "Num gráfico velocidade × tempo, o deslocamento do corpo é dado por:",
-          "alts": [
-            "a inclinação da reta",
-            "a área sob a curva",
-            "o valor da velocidade final",
-            "o valor médio da aceleração",
-            "o ponto em que a curva cruza o eixo"
-          ],
-          "c": 1,
-          "com": "A área entre o gráfico de v(t) e o eixo do tempo é a integral de v dt, isto é, o deslocamento. A inclinação seria a aceleração (a pegadinha)."
-        },
-        {
-          "q": "Um corpo parte do repouso com aceleração constante de 2,0 m/s². Que distância percorre em 5,0 s?",
-          "alts": [
-            "10 m",
-            "20 m",
-            "50 m",
-            "12,5 m",
-            "25 m"
-          ],
-          "c": 4,
-          "com": "x = at²/2 = 2,0 × 25/2 = 25 m. Quem esquece o fator 1/2 chega em 50 m, e quem usa v·t com v = 10 m/s (a velocidade final) chega, de novo, em 50 m."
-        },
-        {
-          "q": "No ponto mais alto da trajetória de um projétil lançado obliquamente, sem resistência do ar:",
-          "alts": [
-            "a velocidade é zero",
-            "a aceleração é zero",
-            "a componente vertical da velocidade é zero",
-            "a velocidade horizontal é zero",
-            "a energia cinética é zero"
-          ],
-          "c": 2,
-          "com": "No topo, só vᵧ se anula. A componente horizontal se mantém (logo a velocidade e a energia cinética não são nulas), e a aceleração continua sendo g, para baixo."
-        },
-        {
-          "q": "Um disco gira em movimento circular uniforme com raio de 0,50 m e velocidade escalar de 3,0 m/s. Qual é a aceleração centrípeta?",
-          "alts": [
-            "1,5 m/s²",
-            "6,0 m/s²",
-            "9,0 m/s²",
-            "18 m/s²",
-            "4,5 m/s²"
-          ],
-          "c": 3,
-          "com": "a = v²/r = 9,0/0,50 = 18 m/s². Quem faz v/r obtém 6,0 e quem faz v²/(2r), 9,0."
-        }
-      ],
-      "cards": [
-        {
-          "f": "O que é a aceleração em termos de derivada?",
-          "v": "a = dv/dt = d²x/dt²."
-        },
-        {
-          "f": "Equação de Torricelli",
-          "v": "v² = v₀² + 2aΔx (aceleração constante, sem o tempo)."
-        },
-        {
-          "f": "Alcance do lançamento oblíquo",
-          "v": "R = v₀² sen 2θ / g; máximo em 45°."
-        },
-        {
-          "f": "Aceleração centrípeta",
-          "v": "a = v²/r = ω²r, apontando para o centro."
-        },
-        {
-          "f": "Valor de g na superfície da Terra",
-          "v": "Cerca de 9,8 m/s², para baixo."
-        }
-      ],
-      "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 2 e 4 (movimento em uma dimensão e em duas e três dimensões); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 2 e 3.",
-      "video": ""
+     "h": "Análise dimensional",
+     "p": [
+      "Dimensão é a natureza de uma grandeza, independente da unidade escolhida. Na mecânica bastam três símbolos: M (massa), L (comprimento) e T (tempo). Velocidade tem dimensão L·T⁻¹, aceleração L·T⁻², força M·L·T⁻² e energia M·L²·T⁻². Os colchetes indicam ‘dimensão de’: [v] = L·T⁻¹.",
+      "O princípio da homogeneidade dimensional diz que só se pode somar, subtrair ou igualar grandezas de mesma dimensão, e que os argumentos de seno, exponencial e logaritmo são adimensionais. Se uma equação viola isso, ela está errada, não importa o quanto pareça elegante.",
+      "A análise dimensional serve para duas coisas. Para conferir: depois de deduzir uma fórmula, veja se os dois lados têm a mesma dimensão. Para descobrir: se você sabe de quais grandezas um resultado depende, muitas vezes só existe uma combinação com a dimensão certa. O método tem limites. Ele não fornece constantes numéricas, como o 2π do pêndulo, e não distingue grandezas de mesma dimensão, como trabalho e torque."
+     ]
     },
     {
-      "t": "Leis de Newton",
-      "min": 28,
-      "intro": "As três leis de Newton explicam por que os corpos se movem como se movem, de uma maçã que cai a um satélite em órbita. Saber desenhar o diagrama de forças e escrever F = ma por componentes resolve a maioria dos problemas de dinâmica.",
-      "secoes": [
-        {
-          "h": "As três leis",
-          "p": [
-            "A primeira lei (inércia) diz que, se a força resultante sobre um corpo é nula, ele mantém sua velocidade: parado continua parado, em movimento continua em linha reta e com velocidade constante. A lei só vale em referenciais inerciais, aqueles que não aceleram. O ônibus que freia e joga você para a frente é um referencial não inercial.",
-            "A segunda lei estabelece que a aceleração é proporcional à força resultante e inversamente proporcional à massa: F_res = m a, em vetores. Na forma geral, F = dp/dt, onde p = mv é o momento linear. O newton é a unidade da força: 1 N = 1 kg·m/s². Massa é a medida da inércia do corpo e não depende do lugar; peso é a força gravitacional, P = m g, e muda de planeta para planeta.",
-            "A terceira lei diz que, quando um corpo A exerce uma força sobre B, B exerce em A uma força de mesmo módulo, mesma direção e sentido oposto. Os dois membros do par agem em corpos diferentes, e por isso nunca se cancelam. O peso e a normal sobre um livro em cima da mesa não são um par ação-reação: são duas forças sobre o mesmo corpo que se equilibram."
-          ]
-        },
-        {
-          "h": "O diagrama de corpo livre",
-          "p": [
-            "A técnica mais valiosa da dinâmica é o diagrama de corpo livre. Isole o corpo de interesse, desenhe somente as forças que atuam sobre ele (não as que ele exerce nos outros) e escolha eixos convenientes. Geralmente um eixo ao longo da aceleração e outro perpendicular. Só depois escreva ΣFₓ = m aₓ e ΣF_y = m a_y.",
-            "As forças que aparecem com mais frequência são o peso (para baixo, m g), a normal (perpendicular à superfície de contato, e que vale o que for preciso para o corpo não afundar), a tração (ao longo do fio, que num fio ideal é a mesma em toda a extensão) e o atrito. Uma força só existe se houver outro corpo causando-a. Se você não consegue dizer quem a exerce, ela não existe.",
-            "Se o corpo está em equilíbrio (a = 0), a soma das forças em cada eixo é zero. Se acelera, a soma não é zero e é igual a m a. Em corpos ligados por um fio inextensível, as acelerações têm o mesmo módulo, e isso fecha o sistema de equações."
-          ]
-        },
-        {
-          "h": "Atrito",
-          "p": [
-            "O atrito é a força paralela à superfície que se opõe ao deslizamento (ou à tendência de deslizar). O atrito estático age enquanto não há movimento e se ajusta à força aplicada, até um limite máximo f_e,máx = μₑ N. Passado esse limite o corpo desliza e o atrito se torna cinético, f_c = μ_c N, em geral menor que o máximo estático. Os coeficientes μ são adimensionais e dependem do par de superfícies.",
-            "Um erro frequente é supor que a normal sempre iguala o peso. Num plano inclinado, N = m g cos θ; com uma força puxando para cima, N diminui; num elevador acelerado, N muda. A normal é determinada pelas equações de equilíbrio na direção perpendicular à superfície, nunca decorada.",
-            "Em um plano inclinado de ângulo θ, o corpo começa a escorregar quando tan θ = μₑ, o que mostra um jeito prático de medir o coeficiente de atrito estático: aumente a inclinação até o bloco começar a deslizar e meça o ângulo."
-          ]
-        },
-        {
-          "h": "Aplicações: elevador, polias e movimento circular",
-          "p": [
-            "No elevador, a balança mede a normal. Se o elevador sobe com aceleração a, a segunda lei dá N − m g = m a, então N = m(g + a): você se sente mais pesado. Na descida acelerada, N = m(g − a), e na queda livre N = 0: é a ausência aparente de peso dos astronautas, que na verdade caem junto com a nave.",
-            "Na máquina de Atwood, dois blocos de massas m₁ > m₂ pendurados num fio que passa por uma polia ideal têm aceleração a = (m₁ − m₂)g/(m₁ + m₂) e tração T = 2m₁m₂g/(m₁ + m₂). Essa estrutura (equação para cada corpo, acelerações ligadas pelo fio) vale para quase todo problema de blocos conectados.",
-            "No movimento circular uniforme, a força resultante aponta para o centro e vale F = m v²/r. A força centrípeta não é uma força nova: é o nome da resultante, que pode ser a tração de um fio, o atrito do pneu na curva ou a gravidade na órbita de um satélite. A Lua, por exemplo, cai continuamente em direção à Terra, mas com velocidade lateral suficiente para sempre errar o alvo."
-          ]
-        }
-      ],
-      "formulas": [
-        {
-          "f": "ΣF = m a",
-          "d": "segunda lei: a força resultante é a massa vezes a aceleração (em vetores)"
-        },
-        {
-          "f": "P = m g",
-          "d": "peso; g ≈ 9,8 m/s² na superfície da Terra"
-        },
-        {
-          "f": "f<sub>c</sub> = μ<sub>c</sub> N  ·  f<sub>e,máx</sub> = μ<sub>e</sub> N",
-          "d": "atrito cinético e limite do atrito estático"
-        },
-        {
-          "f": "a = (m₁ − m₂)g/(m₁ + m₂)",
-          "d": "aceleração da máquina de Atwood"
-        },
-        {
-          "f": "F<sub>c</sub> = m v²/r",
-          "d": "resultante centrípeta no movimento circular uniforme"
-        }
-      ],
-      "exemplos": [
-        {
-          "q": "Uma pessoa de 70 kg está sobre uma balança dentro de um elevador que sobe com aceleração de 2,0 m/s² (g = 9,8 m/s²). Quanto marca a balança?",
-          "r": "Eixo para cima. Forças sobre a pessoa: normal N (para cima) e peso m g (para baixo). Segunda lei: N − m g = m a → N = m(g + a) = 70 × (9,8 + 2,0) = 70 × 11,8 = 826 N. A balança marca 826 N, ou cerca de 84 kg: ela está mais ‘pesada’ do que em repouso (686 N)."
-        },
-        {
-          "q": "Um bloco de 5,0 kg desce um plano inclinado de 30° com coeficiente de atrito cinético 0,20 (g = 9,8 m/s²). Calcule a aceleração e a força de atrito.",
-          "r": "Eixo x ao longo do plano, para baixo; eixo y perpendicular. Direção y: N = m g cos 30° = 5,0 × 9,8 × 0,866 ≈ 42,4 N. Atrito: f = μ N = 0,20 × 42,4 ≈ 8,5 N. Direção x: m g sen 30° − f = m a → 24,5 − 8,5 = 5,0 a → a ≈ 3,2 m/s². Sem atrito seria 4,9 m/s²."
-        }
-      ],
-      "erros": [
-        "Achar que o peso e a normal formam um par ação-reação. Ação e reação agem em corpos diferentes; peso (Terra sobre o livro) e normal (mesa sobre o livro) agem no mesmo corpo. O par do peso é a atração do livro sobre a Terra.",
-        "Supor que a normal sempre vale m g. Em planos inclinados, elevadores e com forças verticais extras ela muda. Calcule N pela equação do eixo perpendicular à superfície.",
-        "Incluir a ‘força centrípeta’ no diagrama como mais uma força. Ela é a resultante das forças reais que apontam para o centro; desenhe as forças reais e só então diga qual é a resultante."
-      ],
-      "exercicios": [
-        {
-          "nivel": "fácil",
-          "q": "Uma força resultante de 30 N age sobre um corpo de 10 kg. Qual é a aceleração?",
-          "r": "a = F/m = 30/10 = 3,0 m/s²."
-        },
-        {
-          "nivel": "médio",
-          "q": "Numa máquina de Atwood, m₁ = 3,0 kg e m₂ = 2,0 kg (g = 10 m/s², polia e fio ideais). Calcule a aceleração e a tração no fio.",
-          "r": "a = (m₁ − m₂)g/(m₁ + m₂) = 1,0 × 10/5,0 = 2,0 m/s². Para m₂, que sobe: T − m₂g = m₂a → T = 2,0 × (10 + 2,0) = 24 N. Conferência com m₁, que desce: m₁g − T = m₁a → 30 − 24 = 6 = 3,0 × 2,0."
-        },
-        {
-          "nivel": "difícil",
-          "q": "Um bloco de 4,0 kg está sobre uma mesa sem atrito e é ligado, por um fio que passa por uma polia ideal na borda da mesa, a um bloco pendurado de 1,0 kg (g = 10 m/s²). Calcule a aceleração do sistema e a tração.",
-          "r": "Bloco da mesa (horizontal): T = 4,0 a. Bloco pendurado: 1,0 × 10 − T = 1,0 a. Somando: 10 = 5,0 a → a = 2,0 m/s². T = 4,0 × 2,0 = 8,0 N, menor que o peso do bloco pendurado (10 N), porque ele acelera para baixo."
-        }
-      ],
-      "questoes": [
-        {
-          "q": "Um livro está em repouso sobre uma mesa. Qual é a força de reação ao peso do livro, segundo a terceira lei de Newton?",
-          "alts": [
-            "A normal que a mesa exerce sobre o livro",
-            "A atração gravitacional que o livro exerce sobre a Terra",
-            "A força de atrito entre o livro e a mesa",
-            "A força que o livro exerce sobre a mesa",
-            "Não existe reação ao peso"
-          ],
-          "c": 1,
-          "com": "O peso é a força da Terra sobre o livro; sua reação é a força do livro sobre a Terra. A normal é a pegadinha: ela equilibra o peso, mas as duas agem no mesmo corpo."
-        },
-        {
-          "q": "Uma pessoa de 60 kg está num elevador em queda livre (g = 10 m/s²). Quanto marca a balança sob seus pés?",
-          "alts": [
-            "600 N",
-            "0",
-            "1200 N",
-            "300 N",
-            "60 N"
-          ],
-          "c": 1,
-          "com": "N = m(g − a), com a = g na queda livre: N = 0. A pessoa parece sem peso, embora a força gravitacional continue valendo 600 N."
-        },
-        {
-          "q": "Qual é a aceleração de um bloco que desce um plano inclinado de 30° sem atrito (g = 10 m/s²)?",
-          "alts": [
-            "10 m/s²",
-            "8,7 m/s²",
-            "2,5 m/s²",
-            "5,0 m/s²",
-            "0"
-          ],
-          "c": 3,
-          "com": "a = g sen 30° = 10 × 0,5 = 5,0 m/s². A massa e a normal não aparecem. Quem usa cos 30° chega em 8,7 m/s²."
-        },
-        {
-          "q": "Um bloco de 2,0 kg é empurrado com força horizontal de 10 N sobre uma superfície com atrito cinético de 4,0 N. Qual é a aceleração?",
-          "alts": [
-            "5,0 m/s²",
-            "7,0 m/s²",
-            "2,0 m/s²",
-            "3,0 m/s²",
-            "6,0 m/s²"
-          ],
-          "c": 3,
-          "com": "A resultante é 10 − 4,0 = 6,0 N, e a = 6,0/2,0 = 3,0 m/s². Esquecer o atrito dá 5,0 m/s²."
-        }
-      ],
-      "cards": [
-        {
-          "f": "Primeira lei de Newton",
-          "v": "Sem força resultante, a velocidade permanece constante (em referencial inercial)."
-        },
-        {
-          "f": "Segunda lei de Newton",
-          "v": "ΣF = m a; na forma geral, F = dp/dt."
-        },
-        {
-          "f": "Por que ação e reação não se cancelam?",
-          "v": "Porque agem em corpos diferentes."
-        },
-        {
-          "f": "Peso versus massa",
-          "v": "Massa é inércia (kg, constante); peso é a força gravitacional P = m g (N, muda de lugar para lugar)."
-        },
-        {
-          "f": "Ângulo de deslizamento no plano inclinado",
-          "v": "O bloco começa a deslizar quando tan θ = μₑ."
-        }
-      ],
-      "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 5 e 6 (Força e movimento); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 4 e 5.",
-      "video": ""
-    },
-    {
-      "t": "Trabalho e energia",
-      "min": 26,
-      "intro": "Energia é a grandeza que se conserva e que permite resolver sem saber o tempo nem a trajetória. Muito problema de dinâmica que parece difícil vira uma linha de álgebra quando se usa conservação de energia.",
-      "secoes": [
-        {
-          "h": "Trabalho de uma força",
-          "p": [
-            "Quando uma força F desloca um corpo de d, o trabalho que ela realiza é W = F·d = F d cos θ, onde θ é o ângulo entre a força e o deslocamento. Só conta a componente da força ao longo do movimento. Se a força é perpendicular ao deslocamento (a normal num piso horizontal, a força centrípeta numa órbita circular), o trabalho é zero. A unidade é o joule: 1 J = 1 N·m.",
-            "O trabalho tem sinal. Positivo quando a força ajuda o movimento (θ < 90°), negativo quando se opõe (θ > 90°, como no atrito cinético). Para forças variáveis ou trajetórias curvas, o trabalho é a integral W = ∫F·dr; para uma força que só depende da posição em uma dimensão, é a área sob o gráfico F × x.",
-            "O trabalho total sobre um corpo é o trabalho da força resultante, e é igual à soma dos trabalhos de cada força. É isso que torna a ideia útil: você pode contar o trabalho de cada força separadamente, sem precisar compor as forças antes."
-          ]
-        },
-        {
-          "h": "Energia cinética e o teorema trabalho-energia",
-          "p": [
-            "A energia cinética de um corpo de massa m e velocidade v é K = m v²/2. O teorema trabalho-energia diz que o trabalho total realizado sobre o corpo é igual à variação da energia cinética: W_total = ΔK = K_f − K_i. Ele sai da segunda lei integrada ao longo do deslocamento e vale sempre, com forças constantes ou variáveis, conservativas ou não.",
-            "Na prática, o teorema relaciona velocidade e deslocamento diretamente, sem passar pelo tempo. Se um carro de 1000 kg freia de 20 m/s até parar, o trabalho do atrito deve ser −200 kJ; com uma força de frenagem constante de 5000 N, a distância é 200 000/5000 = 40 m. Dobrar a velocidade quadruplica a distância de frenagem, porque K cresce com v², e é por isso que o limite de velocidade importa tanto.",
-            "A potência é a rapidez com que o trabalho é realizado: P = dW/dt = F·v. A unidade é o watt (1 W = 1 J/s); 1 cv equivale a cerca de 735 W. Um elevador que levanta uma carga de 500 kg a 2,0 m/s tem de fornecer P = m g v ≈ 9,8 kW só para vencer o peso."
-          ]
-        },
-        {
-          "h": "Energia potencial e conservação",
-          "p": [
-            "Uma força é conservativa quando o trabalho que ela realiza entre dois pontos não depende do caminho. Nesse caso é possível definir uma energia potencial U, com W = −ΔU, ou, em uma dimensão, F = −dU/dx. A força aponta sempre ‘ladeira abaixo’ de U. Peso e força elástica são conservativas; atrito e arrasto não são.",
-            "Perto da superfície da Terra, a energia potencial gravitacional é U = m g h (a escolha do zero é livre; só diferenças importam). Para uma mola ideal, U = k x²/2, com x medido a partir do comprimento natural. A energia mecânica E = K + U se conserva se só forças conservativas realizam trabalho, e isso permite descrever o movimento sem resolver as equações de movimento.",
-            "Quando há forças não conservativas, a variação da energia mecânica é igual ao trabalho delas: ΔE = W_nc. O atrito, por exemplo, transforma energia mecânica em energia térmica, e a energia total (incluindo a térmica) continua conservada. Esse é o conteúdo da conservação de energia, um dos princípios mais sólidos de toda a física."
-          ]
-        },
-        {
-          "h": "Gráficos de energia e aplicações",
-          "p": [
-            "O gráfico de U(x) é um mapa do movimento. Os pontos onde dU/dx = 0 são de equilíbrio: se U é mínimo, o equilíbrio é estável (um deslocamento pequeno gera uma força restauradora); se é máximo, é instável. Como K = E − U não pode ser negativa, a partícula só se move onde U ≤ E, e os pontos onde U = E são pontos de retorno.",
-            "Na montanha-russa, o carrinho que parte do repouso em uma altura h chega à base com v = √(2 g h), independentemente da forma da pista (se o atrito for desprezível). Em um loop circular, ele precisa passar do topo com velocidade suficiente para a normal não se anular, e esse é o argumento que resolve o problema do ‘looping’ na prova.",
-            "Energia aparece em todo lugar: a energia química do combustível vira cinética no carro e térmica nos freios, a energia gravitacional da água em uma barragem move turbinas e a energia solar vem da conversão de massa em energia no Sol. Em todos os casos o método é o mesmo: defina o sistema, liste as formas de energia no início e no fim e iguale, incluindo o trabalho das forças não conservativas."
-          ]
-        }
-      ],
-      "formulas": [
-        {
-          "f": "W = F·d = F d cos θ",
-          "d": "trabalho de uma força constante; unidade joule (J)"
-        },
-        {
-          "f": "W<sub>total</sub> = ΔK = ½mv<sub>f</sub>² − ½mv<sub>i</sub>²",
-          "d": "teorema trabalho-energia cinética"
-        },
-        {
-          "f": "U = mgh  ·  U = ½kx²",
-          "d": "energias potenciais gravitacional (perto da Terra) e elástica"
-        },
-        {
-          "f": "E = K + U = constante",
-          "d": "conservação da energia mecânica (sem forças não conservativas)"
-        },
-        {
-          "f": "P = dW/dt = F·v",
-          "d": "potência; unidade watt (W)"
-        }
-      ],
-      "exemplos": [
-        {
-          "q": "Um bloco de 2,0 kg é solto do repouso no topo de uma rampa lisa, 5,0 m acima da base (g = 9,8 m/s²). Qual é a velocidade na base?",
-          "r": "Sem atrito, a energia mecânica se conserva: m g h = m v²/2. A massa cancela: v = √(2 g h) = √(2 × 9,8 × 5,0) = √98 ≈ 9,9 m/s. O resultado não depende do formato da rampa nem da massa."
-        },
-        {
-          "q": "Uma mola de constante k = 400 N/m é comprimida 0,10 m contra um bloco de 0,20 kg numa superfície lisa e depois liberada. Qual é a velocidade do bloco ao deixar a mola?",
-          "r": "Energia elástica armazenada: U = k x²/2 = 400 × 0,010/2 = 2,0 J. Toda ela vira cinética: m v²/2 = 2,0 → v² = 2 × 2,0/0,20 = 20 → v ≈ 4,5 m/s."
-        }
-      ],
-      "erros": [
-        "Dizer que a força normal ou a força centrípeta realiza trabalho. Se a força é perpendicular ao deslocamento, cos 90° = 0 e o trabalho é nulo.",
-        "Usar a conservação da energia mecânica quando há atrito. Com forças não conservativas, é preciso escrever ΔE = W_nc, e o trabalho do atrito é negativo (−μ N d).",
-        "Esquecer que a energia cinética depende de v². Dobrar a velocidade quadruplica K (e a distância de frenagem); é um erro linear comum em questões de trânsito."
-      ],
-      "exercicios": [
-        {
-          "nivel": "fácil",
-          "q": "Uma força de 50 N puxa um caixote por 4,0 m, formando 60° com o deslocamento. Qual é o trabalho realizado?",
-          "r": "W = F d cos θ = 50 × 4,0 × cos 60° = 50 × 4,0 × 0,5 = 100 J."
-        },
-        {
-          "nivel": "médio",
-          "q": "Um carro de 1000 kg parte do repouso e atinge 20 m/s em 10 s. Qual é o trabalho realizado sobre ele e a potência média?",
-          "r": "W = ΔK = ½ × 1000 × 20² = 200 000 J = 200 kJ. Potência média: P = W/Δt = 200 000/10 = 20 kW (cerca de 27 cv), desprezando as perdas por atrito e arrasto."
-        },
-        {
-          "nivel": "difícil",
-          "q": "Um pêndulo de comprimento L = 1,0 m, com uma esfera de 0,50 kg, é solto do repouso com o fio na horizontal (g = 9,8 m/s²). Calcule a velocidade e a tração do fio no ponto mais baixo.",
-          "r": "Conservação da energia: m g L = m v²/2 → v = √(2 g L) = √19,6 ≈ 4,4 m/s. No ponto mais baixo, a resultante centrípeta é T − m g = m v²/L = m · 2 g L/L = 2 m g, logo T = 3 m g = 3 × 0,50 × 9,8 ≈ 14,7 N. A tração, curiosamente, não depende de L."
-        }
-      ],
-      "questoes": [
-        {
-          "q": "Um satélite em órbita circular tem a força gravitacional sempre perpendicular à velocidade. O trabalho dessa força durante a órbita é:",
-          "alts": [
-            "positivo",
-            "negativo",
-            "nulo",
-            "igual à energia cinética",
-            "igual à energia potencial"
-          ],
-          "c": 2,
-          "com": "Força perpendicular ao deslocamento realiza trabalho nulo (cos 90° = 0). Por isso a energia cinética do satélite em órbita circular é constante."
-        },
-        {
-          "q": "Se a velocidade de um carro dobra, sua energia cinética:",
-          "alts": [
-            "dobra",
-            "triplica",
-            "fica igual",
-            "cresce 50%",
-            "quadruplica"
-          ],
-          "c": 4,
-          "com": "K = m v²/2 cresce com o quadrado da velocidade: v → 2v dá K → 4K. Quem responde ‘dobra’ trata K como proporcional a v."
-        },
-        {
-          "q": "Um objeto de 3,0 kg é levantado 2,0 m com velocidade constante (g = 9,8 m/s²). Qual é o trabalho da força da mão?",
-          "alts": [
-            "6,0 J",
-            "29,4 J",
-            "58,8 J",
-            "0",
-            "−58,8 J"
-          ],
-          "c": 2,
-          "com": "Com velocidade constante, a mão equilibra o peso: F = m g = 29,4 N, e W = F d = 29,4 × 2,0 = 58,8 J. O trabalho do peso é −58,8 J, e o total é nulo, como pede o teorema trabalho-energia."
-        },
-        {
-          "q": "Uma mola de constante 200 N/m está comprimida de 0,10 m. Qual é a energia potencial elástica armazenada?",
-          "alts": [
-            "20 J",
-            "2,0 J",
-            "1,0 J",
-            "10 J",
-            "0,2 J"
-          ],
-          "c": 2,
-          "com": "U = k x²/2 = 200 × 0,010/2 = 1,0 J. Quem esquece o 1/2 chega em 2,0 J, e quem esquece de elevar x ao quadrado chega em 10 J."
-        }
-      ],
-      "cards": [
-        {
-          "f": "Teorema trabalho-energia",
-          "v": "O trabalho total sobre um corpo é igual à variação da sua energia cinética: W = ΔK."
-        },
-        {
-          "f": "Quando uma força é conservativa?",
-          "v": "Quando o trabalho dela entre dois pontos não depende do caminho (existe U com F = −dU/dx)."
-        },
-        {
-          "f": "Energia cinética",
-          "v": "K = m v²/2, em joules."
-        },
-        {
-          "f": "Potência de uma força",
-          "v": "P = dW/dt = F·v, em watts (1 W = 1 J/s)."
-        },
-        {
-          "f": "Equilíbrio estável num gráfico U(x)",
-          "v": "Ponto onde dU/dx = 0 e U é um mínimo."
-        }
-      ],
-      "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 7 e 8 (Energia cinética e trabalho; Energia potencial e conservação da energia); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 7 e 8.",
-      "video": ""
+     "h": "Algarismos significativos, incerteza e ordem de grandeza",
+     "p": [
+      "Nenhum resultado é mais preciso que a medida que o gerou. Algarismos significativos contam-se a partir do primeiro dígito diferente de zero: 0,00450 tem 3, e 4,50×10⁻³ é a mesma medida em notação científica. No produto e no quociente, o resultado leva o número de algarismos do dado menos preciso; na soma e na subtração, as casas decimais do dado menos preciso. Arredonde apenas no fim.",
+      "Uma medida honesta vem com incerteza: x = 2,00 ± 0,02 kg. Na multiplicação e na divisão, as incertezas relativas se somam (estimativa conservadora). Numa potência xⁿ, a incerteza relativa é multiplicada por n. Por isso medir a velocidade com cuidado vale mais que medir a massa quando a energia cinética depende de v².",
+      "Ordem de grandeza é a potência de 10 mais próxima da medida, e serve para estimar sem calculadora e para checar se um resultado é plausível. Alguns valores de referência: um átomo mede cerca de 10⁻¹⁰ m, um ser humano tem cerca de 10² kg, o raio da Terra é 6,4×10⁶ m e a distância Terra-Sol é 1,5×10¹¹ m. Se a sua conta dá a altura de um prédio em quilômetros, algo saiu do lugar."
+     ]
     }
-  ]
+   ],
+   "formulas": [
+    {
+     "f": "1 km/h = 1/3,6 m/s",
+     "d": "converter km/h em m/s: divida por 3,6"
+    },
+    {
+     "f": "[F] = M·L·T<sup>−2</sup>  ·  [E] = M·L<sup>2</sup>·T<sup>−2</sup>",
+     "d": "dimensões de força e de energia; 1 N = 1 kg·m/s², 1 J = 1 N·m"
+    },
+    {
+     "f": "T = 2π√(L/g)",
+     "d": "período do pêndulo simples (pequenas amplitudes); a análise dimensional dá √(L/g)"
+    },
+    {
+     "f": "δ(xy)/(xy) ≈ δx/x + δy/y",
+     "d": "incertezas relativas se somam em produtos e quocientes"
+    },
+    {
+     "f": "1 ano-luz ≈ 9,46×10<sup>15</sup> m",
+     "d": "distância percorrida pela luz em um ano"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Use análise dimensional para descobrir como o período T de um pêndulo depende do comprimento L e da aceleração da gravidade g. Depois calcule T para L = 1,00 m e g = 9,8 m/s², sabendo que o fator numérico vale 2π.",
+     "r": "Suponha T = k·L<sup>a</sup>·g<sup>b</sup>, com k adimensional. Dimensões: [T] = T, [L] = L, [g] = L·T⁻². Então T = L<sup>a</sup>·L<sup>b</sup>·T<sup>−2b</sup>. Igualando os expoentes de T: 1 = −2b, logo b = −1/2. Igualando os de L: 0 = a + b, logo a = 1/2. Portanto T = k√(L/g). Com k = 2π: T = 2π√(1,00/9,8) = 2π × 0,319 ≈ 2,0 s."
+    },
+    {
+     "q": "Um ano-luz é a distância que a luz percorre em um ano. Calcule-o em metros e diga quantos anos-luz tem uma distância de 4,0×10¹⁶ m.",
+     "r": "Um ano tem 365,25 × 24 × 3600 ≈ 3,156×10⁷ s. Com c = 3,00×10⁸ m/s: 1 ano-luz = 3,00×10⁸ × 3,156×10⁷ ≈ 9,46×10¹⁵ m. Para a distância pedida: 4,0×10¹⁶ / 9,46×10¹⁵ ≈ 4,2 anos-luz, aproximadamente a distância até a estrela mais próxima do Sol, Próxima Centauri."
+    }
+   ],
+   "erros": [
+    "Aplicar o fator de conversão de cabeça para baixo (multiplicar por 3,6 para ir de km/h a m/s). Escreva as unidades e deixe que elas se cancelem: se sobrar km/h², o fator está invertido.",
+    "Somar grandezas de dimensões diferentes, por exemplo uma distância com uma velocidade. Antes de somar, confira dimensões termo a termo.",
+    "Arredondar nos passos intermediários e perder precisão no fim. Guarde casas extras durante a conta e arredonde apenas o resultado final, respeitando os algarismos significativos."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Converta 72 km/h para m/s.",
+     "r": "72 / 3,6 = 20 m/s."
+    },
+    {
+     "nivel": "médio",
+     "q": "Qual é a dimensão (e a unidade no SI) da constante G da lei da gravitação, F = G·m₁·m₂/r²?",
+     "r": "G = F·r²/(m₁·m₂). Dimensão: (M·L·T⁻²)·L² / M² = L³·M⁻¹·T⁻². No SI: m³·kg⁻¹·s⁻², ou N·m²/kg²."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma massa m = 2,00 ± 0,02 kg tem velocidade v = 3,0 ± 0,1 m/s. Calcule a energia cinética K = mv²/2 com sua incerteza.",
+     "r": "K = 0,5 × 2,00 × 3,0² = 9,0 J. Incertezas relativas: δm/m = 0,02/2,00 = 1,0% e δv/v = 0,1/3,0 = 3,3%. Como v está ao quadrado, entra 2 × 3,3% = 6,7%. Total ≈ 1,0 + 6,7 = 7,7%. δK ≈ 0,077 × 9,0 ≈ 0,7 J. Resultado: K = (9,0 ± 0,7) J."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual das alternativas NÃO é uma unidade de base do Sistema Internacional?",
+     "alts": [
+      "quilograma",
+      "ampere",
+      "newton",
+      "kelvin",
+      "mol"
+     ],
+     "c": 2,
+     "com": "O newton é derivado: 1 N = 1 kg·m/s². As outras quatro são de base. A pegadinha é o quilograma: ele é a unidade de base de massa (e não o grama)."
+    },
+    {
+     "q": "Qual é a dimensão de energia em termos de M, L e T?",
+     "alts": [
+      "M·L·T⁻¹",
+      "M·L·T⁻²",
+      "M·L²·T⁻¹",
+      "M·L⁻¹·T⁻²",
+      "M·L²·T⁻²"
+     ],
+     "c": 4,
+     "com": "Energia = força × distância = (M·L·T⁻²)·L = M·L²·T⁻². A alternativa M·L·T⁻² é a dimensão de força, e M·L²·T⁻¹ é a de momento angular (a pegadinha clássica)."
+    },
+    {
+     "q": "Quantos algarismos significativos tem a medida 0,00450 m?",
+     "alts": [
+      "2",
+      "3",
+      "5",
+      "6",
+      "4"
+     ],
+     "c": 1,
+     "com": "Zeros à esquerda do primeiro dígito não nulo não contam; o zero final depois do 5 conta, pois indica que a medida foi feita até essa casa. Ficam 4, 5 e 0: três algarismos. Em notação científica: 4,50×10⁻³."
+    },
+    {
+     "q": "Um carro viaja a 90 km/h. Qual é a sua velocidade em m/s?",
+     "alts": [
+      "9,0",
+      "15",
+      "20",
+      "25",
+      "32,4"
+     ],
+     "c": 3,
+     "com": "90 / 3,6 = 25 m/s. A alternativa 32,4 vem de multiplicar por 0,36 por engano, e 15 de dividir por 6."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Quais são as sete unidades de base do SI?",
+     "v": "m, kg, s, A, K, mol e cd."
+    },
+    {
+     "f": "Como converter km/h em m/s?",
+     "v": "Divida por 3,6. Para o caminho inverso, multiplique por 3,6."
+    },
+    {
+     "f": "O que a análise dimensional NÃO fornece?",
+     "v": "Constantes numéricas (como o 2π do pêndulo) e a distinção entre grandezas de mesma dimensão."
+    },
+    {
+     "f": "Como as incertezas se combinam num produto?",
+     "v": "As incertezas relativas se somam; numa potência xⁿ, a relativa é multiplicada por n."
+    },
+    {
+     "f": "Ordem de grandeza da distância Terra-Sol?",
+     "v": "1,5×10¹¹ m (1 UA), da ordem de 10¹¹ m."
+    }
+   ],
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulo 1 (Medição); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulo 1.",
+   "video": ""
+  },
+  {
+   "t": "Vetores",
+   "min": 22,
+   "intro": "Força, velocidade e aceleração têm módulo, direção e sentido, e não se somam como números comuns. Dominar vetores é o que separa resolver um problema de mecânica em duas linhas ou se perder em ângulos.",
+   "secoes": [
+    {
+     "h": "Escalares e vetores",
+     "p": [
+      "Uma grandeza escalar fica completamente descrita por um número e uma unidade: massa, tempo, energia, temperatura. Uma grandeza vetorial precisa também de direção e sentido: deslocamento, velocidade, aceleração, força. Dizer que um avião voa a 800 km/h é uma informação incompleta; ‘800 km/h para o norte’ é um vetor.",
+      "Vetores se representam por setas. O comprimento é o módulo, a reta é a direção e a ponta indica o sentido. Dois vetores são iguais quando têm mesmo módulo, direção e sentido, não importa onde estejam desenhados. Isso permite deslocá-los livremente no papel, o que é a base da soma gráfica: coloque o início do segundo na ponta do primeiro, e a soma vai do início do primeiro à ponta do segundo.",
+      "O módulo de um vetor é sempre não negativo, e a soma de módulos só coincide com o módulo da soma quando os vetores têm a mesma direção e sentido. Um deslocamento de 3 m seguido de um de 4 m pode resultar em 1 m, 5 m, 7 m ou qualquer valor intermediário, dependendo do ângulo entre eles."
+     ]
+    },
+    {
+     "h": "Componentes e soma analítica",
+     "p": [
+      "A forma mais confiável de trabalhar com vetores é por componentes. Escolha eixos x e y e projete o vetor: se A tem módulo A e faz ângulo θ com o eixo x, então Aₓ = A cos θ e A_y = A sen θ. O caminho de volta é A = √(Aₓ² + A_y²) e θ = arctan(A_y/Aₓ), com cuidado para escolher o quadrante certo pelos sinais das componentes.",
+      "Com componentes, somar vira aritmética: as componentes x se somam entre si e as componentes y entre si. Se R = A + B, então Rₓ = Aₓ + Bₓ e R_y = A_y + B_y. A diferença A − B funciona do mesmo jeito. Essa regra vale para qualquer número de vetores e dispensa lei dos cossenos ou construção geométrica.",
+      "Os vetores unitários î, ĵ e k̂ têm módulo 1 e apontam nos sentidos positivos dos eixos x, y e z. Escrever A = Aₓ î + A_y ĵ + A_z k̂ deixa claro que o vetor é a soma de três contribuições independentes. É essa independência das componentes que permite, na cinemática, tratar o lançamento oblíquo como dois movimentos separados."
+     ]
+    },
+    {
+     "h": "Produto escalar e produto vetorial",
+     "p": [
+      "O produto escalar de dois vetores é um número: A·B = A B cos θ = AₓBₓ + A_yB_y + A_zB_z, onde θ é o ângulo entre eles. Ele mede quanto um vetor ‘anda na direção’ do outro. Dois vetores perpendiculares têm produto escalar zero, e é assim que se testa perpendicularidade. O exemplo físico mais importante é o trabalho: W = F·d, só a componente da força ao longo do deslocamento realiza trabalho.",
+      "O produto vetorial é um vetor: A × B tem módulo A B sen θ, direção perpendicular ao plano de A e B e sentido dado pela regra da mão direita (dedos de A para B, polegar aponta o resultado). O módulo é a área do paralelogramo formado pelos dois vetores. Vetores paralelos dão produto vetorial nulo, e a ordem importa: B × A = −(A × B).",
+      "Na física, o produto vetorial aparece onde algo gira: torque τ = r × F, momento angular L = r × p e força magnética F = q v × B. Em componentes, ele se calcula com o determinante de î, ĵ e k̂. Guarde o resumo: o escalar mede alinhamento (cos θ), o vetorial mede o quanto estão ‘de través’ (sen θ)."
+     ]
+    },
+    {
+     "h": "Aplicações: rios, planos inclinados e equilíbrio",
+     "p": [
+      "Um barco que atravessa um rio tem velocidade em relação à água e a água tem velocidade em relação à margem. A velocidade em relação à margem é a soma vetorial das duas. Se o barco aponta perpendicularmente à margem, a correnteza o arrasta rio abaixo, e o tempo de travessia depende apenas da componente perpendicular à margem.",
+      "Em planos inclinados, a escolha dos eixos faz toda a diferença: com um eixo ao longo do plano e outro perpendicular a ele, o peso se decompõe em m g sen θ (paralela, acelera o corpo) e m g cos θ (perpendicular, equilibrada pela normal). Aprender a decompor forças é o que torna a dinâmica das próximas aulas simples.",
+      "Para um corpo em equilíbrio, a soma vetorial das forças é nula, o que equivale a duas (ou três) equações de componentes. Se você conhece todas as forças menos uma, ela é o oposto da soma das outras. Essa ideia é usada de pontes e guindastes a estruturas em que a gravidade e a tração de cabos se equilibram."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "Aₓ = A cos θ  ·  A<sub>y</sub> = A sen θ",
+     "d": "componentes de um vetor de módulo A e ângulo θ com o eixo x"
+    },
+    {
+     "f": "A = √(Aₓ² + A<sub>y</sub>²)  ·  tan θ = A<sub>y</sub>/Aₓ",
+     "d": "módulo e direção a partir das componentes"
+    },
+    {
+     "f": "A·B = AB cos θ = AₓBₓ + A<sub>y</sub>B<sub>y</sub> + A<sub>z</sub>B<sub>z</sub>",
+     "d": "produto escalar: um número; zero se os vetores são perpendiculares"
+    },
+    {
+     "f": "|A × B| = AB sen θ",
+     "d": "módulo do produto vetorial: área do paralelogramo; zero se paralelos"
+    },
+    {
+     "f": "R = A + B ⇒ Rₓ = Aₓ + Bₓ, R<sub>y</sub> = A<sub>y</sub> + B<sub>y</sub>",
+     "d": "soma por componentes"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um corredor anda 3,0 km para leste e depois 4,0 km para o norte. Qual é o módulo e a direção do deslocamento total?",
+     "r": "Eixo x para leste, eixo y para o norte. Componentes do deslocamento: Rₓ = 3,0 km e R_y = 4,0 km. Módulo: R = √(3,0² + 4,0²) = √25 = 5,0 km. Direção: θ = arctan(4,0/3,0) = arctan 1,33 ≈ 53° ao norte do leste. A distância percorrida foi 7,0 km, mas o módulo do deslocamento é só 5,0 km."
+    },
+    {
+     "q": "Dados A = (2, 3) e B = (4, −1), calcule A·B e o ângulo entre os vetores.",
+     "r": "A·B = 2×4 + 3×(−1) = 8 − 3 = 5. Módulos: |A| = √13 ≈ 3,606 e |B| = √17 ≈ 4,123. cos θ = 5 / (3,606 × 4,123) = 5/14,87 ≈ 0,336. θ = arccos 0,336 ≈ 70°. Como o produto escalar é positivo, o ângulo é menor que 90°."
+    }
+   ],
+   "erros": [
+    "Somar módulos como se fossem números. |A + B| só é igual a |A| + |B| quando os vetores são paralelos e de mesmo sentido. Some sempre as componentes.",
+    "Trocar seno e cosseno ao decompor. Se o ângulo é medido a partir do eixo x, a componente x usa cos θ; se for medido a partir do eixo y (ou da vertical), as funções se invertem. Desenhe o triângulo antes de escrever.",
+    "Confundir o produto escalar com o vetorial. O escalar devolve um número (cos θ), o vetorial devolve um vetor (sen θ) e muda de sinal se você trocar a ordem dos fatores."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Uma velocidade de 10 m/s forma 30° com o eixo x. Quais são suas componentes?",
+     "r": "vₓ = 10 cos 30° ≈ 8,7 m/s e v_y = 10 sen 30° = 5,0 m/s."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um barco aponta perpendicularmente à margem com velocidade de 4,0 m/s em relação à água, num rio cuja correnteza é de 3,0 m/s. Qual é o módulo da velocidade em relação à margem e o ângulo com a perpendicular?",
+     "r": "As componentes são 4,0 m/s (perpendicular à margem) e 3,0 m/s (ao longo da margem). Módulo: √(16 + 9) = 5,0 m/s. Ângulo com a perpendicular: tan θ = 3/4, então θ ≈ 37°."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Calcule o ângulo entre os vetores A = (1, 2, 2) e B = (2, −1, 2).",
+     "r": "A·B = 1×2 + 2×(−1) + 2×2 = 2 − 2 + 4 = 4. |A| = √(1 + 4 + 4) = 3 e |B| = √(4 + 1 + 4) = 3. cos θ = 4/9 ≈ 0,444, portanto θ ≈ 63,6°."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual das grandezas abaixo é um escalar?",
+     "alts": [
+      "Velocidade",
+      "Aceleração",
+      "Energia",
+      "Força",
+      "Deslocamento"
+     ],
+     "c": 2,
+     "com": "Energia é escalar: não tem direção. Velocidade, aceleração, força e deslocamento são vetores. A pegadinha é a velocidade: o seu módulo (rapidez) é escalar, mas a velocidade em si é vetor."
+    },
+    {
+     "q": "Dois vetores de módulos 3 e 4 somam, em módulo, 5. Qual é o ângulo entre eles?",
+     "alts": [
+      "0°",
+      "45°",
+      "60°",
+      "90°",
+      "180°"
+     ],
+     "c": 3,
+     "com": "Só no caso perpendicular vale o teorema de Pitágoras: 3² + 4² = 5². Com 0° o módulo seria 7, e com 180° seria 1."
+    },
+    {
+     "q": "Os vetores A = (2, k) e B = (3, −6) são perpendiculares. Qual é o valor de k?",
+     "alts": [
+      "−1",
+      "0",
+      "1",
+      "2",
+      "3"
+     ],
+     "c": 2,
+     "com": "Perpendiculares implicam A·B = 0: 2×3 + k×(−6) = 6 − 6k = 0, logo k = 1. Erra quem iguala as componentes (isso daria paralelos, não perpendiculares)."
+    },
+    {
+     "q": "Qual é o módulo de A × B quando |A| = 2, |B| = 5 e o ângulo entre eles é 30°?",
+     "alts": [
+      "5",
+      "10",
+      "8,7",
+      "2,5",
+      "0"
+     ],
+     "c": 0,
+     "com": "|A × B| = A B sen 30° = 2 × 5 × 0,5 = 5. A alternativa 8,7 vem de usar cos 30° (que daria o produto escalar), e 10 de esquecer o fator do seno."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Componentes de um vetor A com ângulo θ do eixo x?",
+     "v": "Aₓ = A cos θ e A_y = A sen θ."
+    },
+    {
+     "f": "Como se testa se dois vetores são perpendiculares?",
+     "v": "Produto escalar nulo: A·B = 0."
+    },
+    {
+     "f": "Qual a interpretação geométrica de |A × B|?",
+     "v": "A área do paralelogramo formado por A e B."
+    },
+    {
+     "f": "O produto vetorial é comutativo?",
+     "v": "Não: B × A = −(A × B)."
+    },
+    {
+     "f": "Como somar vetores analiticamente?",
+     "v": "Some as componentes x entre si e as componentes y entre si."
+    }
+   ],
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulo 3 (Vetores); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulo 2.",
+   "video": ""
+  },
+  {
+   "t": "Cinemática",
+   "min": 25,
+   "intro": "Cinemática é a descrição do movimento: onde o corpo está, com que velocidade e com que aceleração. É o primeiro uso sério de derivadas e integrais em física, e o vocabulário de toda a mecânica.",
+   "secoes": [
+    {
+     "h": "Posição, velocidade e aceleração",
+     "p": [
+      "Para descrever um movimento é preciso um referencial: um ponto de origem, eixos e um relógio. A posição x(t) dá o lugar do corpo em cada instante. O deslocamento Δx = x₂ − x₁ é a diferença entre duas posições e pode ser negativo; já a distância percorrida é sempre positiva e depende do caminho.",
+      "A velocidade média é Δx/Δt; a instantânea é o limite quando Δt tende a zero, ou seja, a derivada v = dx/dt. Do mesmo modo, a aceleração é a taxa de variação da velocidade, a = dv/dt = d²x/dt². Se você sabe integrar, o caminho inverso funciona: v = ∫a dt e x = ∫v dt, com as constantes de integração dadas pelas condições iniciais.",
+      "Os gráficos contam a mesma história de três jeitos. No gráfico x × t, a inclinação da tangente é a velocidade. No gráfico v × t, a inclinação é a aceleração e a área sob a curva é o deslocamento. No gráfico a × t, a área é a variação da velocidade. Treinar a leitura desses gráficos resolve metade das questões de cinemática sem precisar de fórmula."
+     ]
+    },
+    {
+     "h": "Movimento com aceleração constante",
+     "p": [
+      "O caso mais cobrado é a aceleração constante, que descreve com boa aproximação um carro freando, um corpo em queda livre ou um carrinho num plano inclinado. Integrando a = constante duas vezes, saem as equações: v = v₀ + at, x = x₀ + v₀t + at²/2 e, eliminando o tempo, v² = v₀² + 2aΔx.",
+      "A escolha da equação é uma questão de olhar o que o problema fornece e o que pede. Se não há tempo nem no enunciado nem na pergunta, use v² = v₀² + 2aΔx. Se não há aceleração, use x = x₀ + (v + v₀)t/2. A cada equação falta uma variável; basta escolher a que não está em jogo.",
+      "Na queda livre, desprezando o ar, todos os corpos têm a mesma aceleração, g ≈ 9,8 m/s² para baixo na superfície da Terra. Cuidado com os sinais: escolha um sentido positivo e mantenha-o. Se o eixo aponta para cima, então a = −g, e um corpo lançado para cima tem v positivo na subida, zero no topo e negativo na descida, com a aceleração sempre a mesma."
+     ]
+    },
+    {
+     "h": "Movimento em duas dimensões: lançamento de projéteis",
+     "p": [
+      "Em duas ou três dimensões, posição, velocidade e aceleração são vetores, e cada componente evolui de forma independente das demais. Essa independência, descoberta por Galileu, é a chave do lançamento oblíquo: na horizontal não há aceleração (movimento uniforme) e na vertical a aceleração é −g.",
+      "Para um lançamento com velocidade v₀ e ângulo θ, as componentes iniciais são v₀ₓ = v₀ cos θ e v₀_y = v₀ sen θ. Vale x = v₀ₓ t e y = v₀_y t − g t²/2. O tempo de voo até voltar à altura inicial é 2v₀_y/g, a altura máxima é v₀_y²/(2g) e o alcance é R = v₀² sen 2θ / g, máximo em 45°. Esse resultado só vale para o terreno plano e sem resistência do ar.",
+      "A trajetória é uma parábola. No ponto mais alto a componente vertical da velocidade é nula, mas a horizontal permanece: a velocidade nesse ponto não é zero, e a aceleração continua sendo g para baixo. Essa é uma das pegadinhas mais comuns em provas."
+     ]
+    },
+    {
+     "h": "Movimento circular uniforme e aplicações",
+     "p": [
+      "No movimento circular uniforme, o módulo da velocidade é constante, mas a direção muda a todo instante, então há aceleração. Ela aponta para o centro (aceleração centrípeta) e vale a = v²/r = ω²r, onde ω = v/r é a velocidade angular em rad/s. O período é T = 2πr/v e a frequência é f = 1/T.",
+      "Esses resultados descrevem desde um disco girando até a Lua em volta da Terra. Para um satélite em órbita circular a 400 km de altitude, por exemplo, a velocidade é cerca de 7,7 km/s e a aceleração centrípeta, quase igual a g, é fornecida pela própria gravidade. Isso será retomado na aula de Leis de Newton.",
+      "Uma estratégia geral para qualquer problema de cinemática: desenhe o movimento, escolha eixos e a origem, liste os dados com sinais, escreva as equações das componentes e só então substitua os números. Conferir as unidades e a ordem de grandeza ao final é o que impede os erros de sinal e de conversão que custam mais pontos."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "v = dx/dt  ·  a = dv/dt",
+     "d": "definições de velocidade e aceleração instantâneas"
+    },
+    {
+     "f": "x = x₀ + v₀t + at²/2",
+     "d": "posição com aceleração constante"
+    },
+    {
+     "f": "v = v₀ + at  ·  v² = v₀² + 2aΔx",
+     "d": "velocidade com aceleração constante, com e sem o tempo"
+    },
+    {
+     "f": "R = v₀² sen 2θ / g",
+     "d": "alcance do lançamento oblíquo (mesma altura de partida e chegada, sem ar)"
+    },
+    {
+     "f": "a<sub>c</sub> = v²/r = ω²r",
+     "d": "aceleração centrípeta no movimento circular uniforme"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um carro a 20 m/s freia com aceleração constante de 5,0 m/s² (em sentido contrário ao movimento). Em quanto tempo e em que distância ele para?",
+     "r": "Adote o sentido do movimento como positivo: v₀ = 20 m/s e a = −5,0 m/s². Tempo: v = v₀ + at → 0 = 20 − 5t → t = 4,0 s. Distância, sem usar o tempo: v² = v₀² + 2aΔx → 0 = 400 − 10Δx → Δx = 40 m. Conferência pela média: (20 + 0)/2 × 4,0 = 40 m."
+    },
+    {
+     "q": "Uma bola é lançada do solo com velocidade de 20 m/s, formando 30° com a horizontal (g = 9,8 m/s², sem ar). Determine o tempo de voo, a altura máxima e o alcance.",
+     "r": "Componentes: v₀ₓ = 20 cos 30° ≈ 17,3 m/s e v₀_y = 20 sen 30° = 10 m/s. Tempo de voo: 2v₀_y/g = 20/9,8 ≈ 2,04 s. Altura máxima: v₀_y²/(2g) = 100/19,6 ≈ 5,1 m. Alcance: v₀ₓ × t = 17,3 × 2,04 ≈ 35,3 m. Conferência: R = v₀² sen 60° / g = 400 × 0,866 / 9,8 ≈ 35,3 m."
+    }
+   ],
+   "erros": [
+    "Tratar o ponto mais alto de um lançamento como ‘velocidade zero, aceleração zero’. Só a componente vertical da velocidade é nula ali; a horizontal continua e a aceleração é g para baixo.",
+    "Usar as equações de aceleração constante quando a aceleração varia com o tempo. Se a(t) não é constante, é preciso integrar a(t) e v(t), e não aplicar x = x₀ + v₀t + at²/2.",
+    "Errar o sinal de g. Escolha o sentido positivo no início e mantenha. Se o eixo aponta para cima, a = −g; se aponta para baixo, a = +g. Misturar as duas convenções no meio da conta dá resultados absurdos."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um carro percorre 150 km em 2,0 h. Qual é a velocidade média, em km/h e em m/s?",
+     "r": "v = 150/2,0 = 75 km/h. Dividindo por 3,6: ≈ 20,8 m/s."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma pedra é solta do repouso de 80 m de altura (g = 10 m/s², sem ar). Calcule o tempo de queda e a velocidade ao chegar ao chão.",
+     "r": "80 = 10t²/2 → t² = 16 → t = 4,0 s. v = gt = 10 × 4,0 = 40 m/s. Conferência: v² = 2gh = 1600 → v = 40 m/s."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um carro A passa por um ponto com velocidade constante de 20 m/s. No mesmo instante, um carro B parte do repouso desse ponto, com aceleração constante de 4,0 m/s², no mesmo sentido. Quando e onde B alcança A, e qual é a velocidade de B nesse instante?",
+     "r": "Posições: x_A = 20t e x_B = 2,0t². Igualando: 20t = 2t² → t = 10 s (a solução t = 0 é a partida). Posição: 20 × 10 = 200 m. Velocidade de B: 4,0 × 10 = 40 m/s, o dobro da de A. Quando alcança A, B já está bem mais rápido, e por isso o ultrapassa."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Num gráfico velocidade × tempo, o deslocamento do corpo é dado por:",
+     "alts": [
+      "a inclinação da reta",
+      "a área sob a curva",
+      "o valor da velocidade final",
+      "o valor médio da aceleração",
+      "o ponto em que a curva cruza o eixo"
+     ],
+     "c": 1,
+     "com": "A área entre o gráfico de v(t) e o eixo do tempo é a integral de v dt, isto é, o deslocamento. A inclinação seria a aceleração (a pegadinha)."
+    },
+    {
+     "q": "Um corpo parte do repouso com aceleração constante de 2,0 m/s². Que distância percorre em 5,0 s?",
+     "alts": [
+      "10 m",
+      "20 m",
+      "50 m",
+      "12,5 m",
+      "25 m"
+     ],
+     "c": 4,
+     "com": "x = at²/2 = 2,0 × 25/2 = 25 m. Quem esquece o fator 1/2 chega em 50 m, e quem usa v·t com v = 10 m/s (a velocidade final) chega, de novo, em 50 m."
+    },
+    {
+     "q": "No ponto mais alto da trajetória de um projétil lançado obliquamente, sem resistência do ar:",
+     "alts": [
+      "a velocidade é zero",
+      "a aceleração é zero",
+      "a componente vertical da velocidade é zero",
+      "a velocidade horizontal é zero",
+      "a energia cinética é zero"
+     ],
+     "c": 2,
+     "com": "No topo, só vᵧ se anula. A componente horizontal se mantém (logo a velocidade e a energia cinética não são nulas), e a aceleração continua sendo g, para baixo."
+    },
+    {
+     "q": "Um disco gira em movimento circular uniforme com raio de 0,50 m e velocidade escalar de 3,0 m/s. Qual é a aceleração centrípeta?",
+     "alts": [
+      "1,5 m/s²",
+      "6,0 m/s²",
+      "9,0 m/s²",
+      "18 m/s²",
+      "4,5 m/s²"
+     ],
+     "c": 3,
+     "com": "a = v²/r = 9,0/0,50 = 18 m/s². Quem faz v/r obtém 6,0 e quem faz v²/(2r), 9,0."
+    }
+   ],
+   "cards": [
+    {
+     "f": "O que é a aceleração em termos de derivada?",
+     "v": "a = dv/dt = d²x/dt²."
+    },
+    {
+     "f": "Equação de Torricelli",
+     "v": "v² = v₀² + 2aΔx (aceleração constante, sem o tempo)."
+    },
+    {
+     "f": "Alcance do lançamento oblíquo",
+     "v": "R = v₀² sen 2θ / g; máximo em 45°."
+    },
+    {
+     "f": "Aceleração centrípeta",
+     "v": "a = v²/r = ω²r, apontando para o centro."
+    },
+    {
+     "f": "Valor de g na superfície da Terra",
+     "v": "Cerca de 9,8 m/s², para baixo."
+    }
+   ],
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 2 e 4 (movimento em uma dimensão e em duas e três dimensões); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 2 e 3.",
+   "video": ""
+  },
+  {
+   "t": "Leis de Newton",
+   "min": 28,
+   "intro": "As três leis de Newton explicam por que os corpos se movem como se movem, de uma maçã que cai a um satélite em órbita. Saber desenhar o diagrama de forças e escrever F = ma por componentes resolve a maioria dos problemas de dinâmica.",
+   "secoes": [
+    {
+     "h": "As três leis",
+     "p": [
+      "A primeira lei (inércia) diz que, se a força resultante sobre um corpo é nula, ele mantém sua velocidade: parado continua parado, em movimento continua em linha reta e com velocidade constante. A lei só vale em referenciais inerciais, aqueles que não aceleram. O ônibus que freia e joga você para a frente é um referencial não inercial.",
+      "A segunda lei estabelece que a aceleração é proporcional à força resultante e inversamente proporcional à massa: F_res = m a, em vetores. Na forma geral, F = dp/dt, onde p = mv é o momento linear. O newton é a unidade da força: 1 N = 1 kg·m/s². Massa é a medida da inércia do corpo e não depende do lugar; peso é a força gravitacional, P = m g, e muda de planeta para planeta.",
+      "A terceira lei diz que, quando um corpo A exerce uma força sobre B, B exerce em A uma força de mesmo módulo, mesma direção e sentido oposto. Os dois membros do par agem em corpos diferentes, e por isso nunca se cancelam. O peso e a normal sobre um livro em cima da mesa não são um par ação-reação: são duas forças sobre o mesmo corpo que se equilibram."
+     ]
+    },
+    {
+     "h": "O diagrama de corpo livre",
+     "p": [
+      "A técnica mais valiosa da dinâmica é o diagrama de corpo livre. Isole o corpo de interesse, desenhe somente as forças que atuam sobre ele (não as que ele exerce nos outros) e escolha eixos convenientes. Geralmente um eixo ao longo da aceleração e outro perpendicular. Só depois escreva ΣFₓ = m aₓ e ΣF_y = m a_y.",
+      "As forças que aparecem com mais frequência são o peso (para baixo, m g), a normal (perpendicular à superfície de contato, e que vale o que for preciso para o corpo não afundar), a tração (ao longo do fio, que num fio ideal é a mesma em toda a extensão) e o atrito. Uma força só existe se houver outro corpo causando-a. Se você não consegue dizer quem a exerce, ela não existe.",
+      "Se o corpo está em equilíbrio (a = 0), a soma das forças em cada eixo é zero. Se acelera, a soma não é zero e é igual a m a. Em corpos ligados por um fio inextensível, as acelerações têm o mesmo módulo, e isso fecha o sistema de equações."
+     ]
+    },
+    {
+     "h": "Atrito",
+     "p": [
+      "O atrito é a força paralela à superfície que se opõe ao deslizamento (ou à tendência de deslizar). O atrito estático age enquanto não há movimento e se ajusta à força aplicada, até um limite máximo f_e,máx = μₑ N. Passado esse limite o corpo desliza e o atrito se torna cinético, f_c = μ_c N, em geral menor que o máximo estático. Os coeficientes μ são adimensionais e dependem do par de superfícies.",
+      "Um erro frequente é supor que a normal sempre iguala o peso. Num plano inclinado, N = m g cos θ; com uma força puxando para cima, N diminui; num elevador acelerado, N muda. A normal é determinada pelas equações de equilíbrio na direção perpendicular à superfície, nunca decorada.",
+      "Em um plano inclinado de ângulo θ, o corpo começa a escorregar quando tan θ = μₑ, o que mostra um jeito prático de medir o coeficiente de atrito estático: aumente a inclinação até o bloco começar a deslizar e meça o ângulo."
+     ]
+    },
+    {
+     "h": "Aplicações: elevador, polias e movimento circular",
+     "p": [
+      "No elevador, a balança mede a normal. Se o elevador sobe com aceleração a, a segunda lei dá N − m g = m a, então N = m(g + a): você se sente mais pesado. Na descida acelerada, N = m(g − a), e na queda livre N = 0: é a ausência aparente de peso dos astronautas, que na verdade caem junto com a nave.",
+      "Na máquina de Atwood, dois blocos de massas m₁ > m₂ pendurados num fio que passa por uma polia ideal têm aceleração a = (m₁ − m₂)g/(m₁ + m₂) e tração T = 2m₁m₂g/(m₁ + m₂). Essa estrutura (equação para cada corpo, acelerações ligadas pelo fio) vale para quase todo problema de blocos conectados.",
+      "No movimento circular uniforme, a força resultante aponta para o centro e vale F = m v²/r. A força centrípeta não é uma força nova: é o nome da resultante, que pode ser a tração de um fio, o atrito do pneu na curva ou a gravidade na órbita de um satélite. A Lua, por exemplo, cai continuamente em direção à Terra, mas com velocidade lateral suficiente para sempre errar o alvo."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "ΣF = m a",
+     "d": "segunda lei: a força resultante é a massa vezes a aceleração (em vetores)"
+    },
+    {
+     "f": "P = m g",
+     "d": "peso; g ≈ 9,8 m/s² na superfície da Terra"
+    },
+    {
+     "f": "f<sub>c</sub> = μ<sub>c</sub> N  ·  f<sub>e,máx</sub> = μ<sub>e</sub> N",
+     "d": "atrito cinético e limite do atrito estático"
+    },
+    {
+     "f": "a = (m₁ − m₂)g/(m₁ + m₂)",
+     "d": "aceleração da máquina de Atwood"
+    },
+    {
+     "f": "F<sub>c</sub> = m v²/r",
+     "d": "resultante centrípeta no movimento circular uniforme"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Uma pessoa de 70 kg está sobre uma balança dentro de um elevador que sobe com aceleração de 2,0 m/s² (g = 9,8 m/s²). Quanto marca a balança?",
+     "r": "Eixo para cima. Forças sobre a pessoa: normal N (para cima) e peso m g (para baixo). Segunda lei: N − m g = m a → N = m(g + a) = 70 × (9,8 + 2,0) = 70 × 11,8 = 826 N. A balança marca 826 N, ou cerca de 84 kg: ela está mais ‘pesada’ do que em repouso (686 N)."
+    },
+    {
+     "q": "Um bloco de 5,0 kg desce um plano inclinado de 30° com coeficiente de atrito cinético 0,20 (g = 9,8 m/s²). Calcule a aceleração e a força de atrito.",
+     "r": "Eixo x ao longo do plano, para baixo; eixo y perpendicular. Direção y: N = m g cos 30° = 5,0 × 9,8 × 0,866 ≈ 42,4 N. Atrito: f = μ N = 0,20 × 42,4 ≈ 8,5 N. Direção x: m g sen 30° − f = m a → 24,5 − 8,5 = 5,0 a → a ≈ 3,2 m/s². Sem atrito seria 4,9 m/s²."
+    }
+   ],
+   "erros": [
+    "Achar que o peso e a normal formam um par ação-reação. Ação e reação agem em corpos diferentes; peso (Terra sobre o livro) e normal (mesa sobre o livro) agem no mesmo corpo. O par do peso é a atração do livro sobre a Terra.",
+    "Supor que a normal sempre vale m g. Em planos inclinados, elevadores e com forças verticais extras ela muda. Calcule N pela equação do eixo perpendicular à superfície.",
+    "Incluir a ‘força centrípeta’ no diagrama como mais uma força. Ela é a resultante das forças reais que apontam para o centro; desenhe as forças reais e só então diga qual é a resultante."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Uma força resultante de 30 N age sobre um corpo de 10 kg. Qual é a aceleração?",
+     "r": "a = F/m = 30/10 = 3,0 m/s²."
+    },
+    {
+     "nivel": "médio",
+     "q": "Numa máquina de Atwood, m₁ = 3,0 kg e m₂ = 2,0 kg (g = 10 m/s², polia e fio ideais). Calcule a aceleração e a tração no fio.",
+     "r": "a = (m₁ − m₂)g/(m₁ + m₂) = 1,0 × 10/5,0 = 2,0 m/s². Para m₂, que sobe: T − m₂g = m₂a → T = 2,0 × (10 + 2,0) = 24 N. Conferência com m₁, que desce: m₁g − T = m₁a → 30 − 24 = 6 = 3,0 × 2,0."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um bloco de 4,0 kg está sobre uma mesa sem atrito e é ligado, por um fio que passa por uma polia ideal na borda da mesa, a um bloco pendurado de 1,0 kg (g = 10 m/s²). Calcule a aceleração do sistema e a tração.",
+     "r": "Bloco da mesa (horizontal): T = 4,0 a. Bloco pendurado: 1,0 × 10 − T = 1,0 a. Somando: 10 = 5,0 a → a = 2,0 m/s². T = 4,0 × 2,0 = 8,0 N, menor que o peso do bloco pendurado (10 N), porque ele acelera para baixo."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um livro está em repouso sobre uma mesa. Qual é a força de reação ao peso do livro, segundo a terceira lei de Newton?",
+     "alts": [
+      "A normal que a mesa exerce sobre o livro",
+      "A atração gravitacional que o livro exerce sobre a Terra",
+      "A força de atrito entre o livro e a mesa",
+      "A força que o livro exerce sobre a mesa",
+      "Não existe reação ao peso"
+     ],
+     "c": 1,
+     "com": "O peso é a força da Terra sobre o livro; sua reação é a força do livro sobre a Terra. A normal é a pegadinha: ela equilibra o peso, mas as duas agem no mesmo corpo."
+    },
+    {
+     "q": "Uma pessoa de 60 kg está num elevador em queda livre (g = 10 m/s²). Quanto marca a balança sob seus pés?",
+     "alts": [
+      "600 N",
+      "0",
+      "1200 N",
+      "300 N",
+      "60 N"
+     ],
+     "c": 1,
+     "com": "N = m(g − a), com a = g na queda livre: N = 0. A pessoa parece sem peso, embora a força gravitacional continue valendo 600 N."
+    },
+    {
+     "q": "Qual é a aceleração de um bloco que desce um plano inclinado de 30° sem atrito (g = 10 m/s²)?",
+     "alts": [
+      "10 m/s²",
+      "8,7 m/s²",
+      "2,5 m/s²",
+      "5,0 m/s²",
+      "0"
+     ],
+     "c": 3,
+     "com": "a = g sen 30° = 10 × 0,5 = 5,0 m/s². A massa e a normal não aparecem. Quem usa cos 30° chega em 8,7 m/s²."
+    },
+    {
+     "q": "Um bloco de 2,0 kg é empurrado com força horizontal de 10 N sobre uma superfície com atrito cinético de 4,0 N. Qual é a aceleração?",
+     "alts": [
+      "5,0 m/s²",
+      "7,0 m/s²",
+      "2,0 m/s²",
+      "3,0 m/s²",
+      "6,0 m/s²"
+     ],
+     "c": 3,
+     "com": "A resultante é 10 − 4,0 = 6,0 N, e a = 6,0/2,0 = 3,0 m/s². Esquecer o atrito dá 5,0 m/s²."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Primeira lei de Newton",
+     "v": "Sem força resultante, a velocidade permanece constante (em referencial inercial)."
+    },
+    {
+     "f": "Segunda lei de Newton",
+     "v": "ΣF = m a; na forma geral, F = dp/dt."
+    },
+    {
+     "f": "Por que ação e reação não se cancelam?",
+     "v": "Porque agem em corpos diferentes."
+    },
+    {
+     "f": "Peso versus massa",
+     "v": "Massa é inércia (kg, constante); peso é a força gravitacional P = m g (N, muda de lugar para lugar)."
+    },
+    {
+     "f": "Ângulo de deslizamento no plano inclinado",
+     "v": "O bloco começa a deslizar quando tan θ = μₑ."
+    }
+   ],
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 5 e 6 (Força e movimento); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 4 e 5.",
+   "video": ""
+  },
+  {
+   "t": "Trabalho e energia",
+   "min": 26,
+   "intro": "Energia é a grandeza que se conserva e que permite resolver sem saber o tempo nem a trajetória. Muito problema de dinâmica que parece difícil vira uma linha de álgebra quando se usa conservação de energia.",
+   "secoes": [
+    {
+     "h": "Trabalho de uma força",
+     "p": [
+      "Quando uma força F desloca um corpo de d, o trabalho que ela realiza é W = F·d = F d cos θ, onde θ é o ângulo entre a força e o deslocamento. Só conta a componente da força ao longo do movimento. Se a força é perpendicular ao deslocamento (a normal num piso horizontal, a força centrípeta numa órbita circular), o trabalho é zero. A unidade é o joule: 1 J = 1 N·m.",
+      "O trabalho tem sinal. Positivo quando a força ajuda o movimento (θ &lt; 90°), negativo quando se opõe (θ > 90°, como no atrito cinético). Para forças variáveis ou trajetórias curvas, o trabalho é a integral W = ∫F·dr; para uma força que só depende da posição em uma dimensão, é a área sob o gráfico F × x.",
+      "O trabalho total sobre um corpo é o trabalho da força resultante, e é igual à soma dos trabalhos de cada força. É isso que torna a ideia útil: você pode contar o trabalho de cada força separadamente, sem precisar compor as forças antes."
+     ]
+    },
+    {
+     "h": "Energia cinética e o teorema trabalho-energia",
+     "p": [
+      "A energia cinética de um corpo de massa m e velocidade v é K = m v²/2. O teorema trabalho-energia diz que o trabalho total realizado sobre o corpo é igual à variação da energia cinética: W_total = ΔK = K_f − K_i. Ele sai da segunda lei integrada ao longo do deslocamento e vale sempre, com forças constantes ou variáveis, conservativas ou não.",
+      "Na prática, o teorema relaciona velocidade e deslocamento diretamente, sem passar pelo tempo. Se um carro de 1000 kg freia de 20 m/s até parar, o trabalho do atrito deve ser −200 kJ; com uma força de frenagem constante de 5000 N, a distância é 200 000/5000 = 40 m. Dobrar a velocidade quadruplica a distância de frenagem, porque K cresce com v², e é por isso que o limite de velocidade importa tanto.",
+      "A potência é a rapidez com que o trabalho é realizado: P = dW/dt = F·v. A unidade é o watt (1 W = 1 J/s); 1 cv equivale a cerca de 735 W. Um elevador que levanta uma carga de 500 kg a 2,0 m/s tem de fornecer P = m g v ≈ 9,8 kW só para vencer o peso."
+     ]
+    },
+    {
+     "h": "Energia potencial e conservação",
+     "p": [
+      "Uma força é conservativa quando o trabalho que ela realiza entre dois pontos não depende do caminho. Nesse caso é possível definir uma energia potencial U, com W = −ΔU, ou, em uma dimensão, F = −dU/dx. A força aponta sempre ‘ladeira abaixo’ de U. Peso e força elástica são conservativas; atrito e arrasto não são.",
+      "Perto da superfície da Terra, a energia potencial gravitacional é U = m g h (a escolha do zero é livre; só diferenças importam). Para uma mola ideal, U = k x²/2, com x medido a partir do comprimento natural. A energia mecânica E = K + U se conserva se só forças conservativas realizam trabalho, e isso permite descrever o movimento sem resolver as equações de movimento.",
+      "Quando há forças não conservativas, a variação da energia mecânica é igual ao trabalho delas: ΔE = W_nc. O atrito, por exemplo, transforma energia mecânica em energia térmica, e a energia total (incluindo a térmica) continua conservada. Esse é o conteúdo da conservação de energia, um dos princípios mais sólidos de toda a física."
+     ]
+    },
+    {
+     "h": "Gráficos de energia e aplicações",
+     "p": [
+      "O gráfico de U(x) é um mapa do movimento. Os pontos onde dU/dx = 0 são de equilíbrio: se U é mínimo, o equilíbrio é estável (um deslocamento pequeno gera uma força restauradora); se é máximo, é instável. Como K = E − U não pode ser negativa, a partícula só se move onde U ≤ E, e os pontos onde U = E são pontos de retorno.",
+      "Na montanha-russa, o carrinho que parte do repouso em uma altura h chega à base com v = √(2 g h), independentemente da forma da pista (se o atrito for desprezível). Em um loop circular, ele precisa passar do topo com velocidade suficiente para a normal não se anular, e esse é o argumento que resolve o problema do ‘looping’ na prova.",
+      "Energia aparece em todo lugar: a energia química do combustível vira cinética no carro e térmica nos freios, a energia gravitacional da água em uma barragem move turbinas e a energia solar vem da conversão de massa em energia no Sol. Em todos os casos o método é o mesmo: defina o sistema, liste as formas de energia no início e no fim e iguale, incluindo o trabalho das forças não conservativas."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "W = F·d = F d cos θ",
+     "d": "trabalho de uma força constante; unidade joule (J)"
+    },
+    {
+     "f": "W<sub>total</sub> = ΔK = ½mv<sub>f</sub>² − ½mv<sub>i</sub>²",
+     "d": "teorema trabalho-energia cinética"
+    },
+    {
+     "f": "U = mgh  ·  U = ½kx²",
+     "d": "energias potenciais gravitacional (perto da Terra) e elástica"
+    },
+    {
+     "f": "E = K + U = constante",
+     "d": "conservação da energia mecânica (sem forças não conservativas)"
+    },
+    {
+     "f": "P = dW/dt = F·v",
+     "d": "potência; unidade watt (W)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um bloco de 2,0 kg é solto do repouso no topo de uma rampa lisa, 5,0 m acima da base (g = 9,8 m/s²). Qual é a velocidade na base?",
+     "r": "Sem atrito, a energia mecânica se conserva: m g h = m v²/2. A massa cancela: v = √(2 g h) = √(2 × 9,8 × 5,0) = √98 ≈ 9,9 m/s. O resultado não depende do formato da rampa nem da massa."
+    },
+    {
+     "q": "Uma mola de constante k = 400 N/m é comprimida 0,10 m contra um bloco de 0,20 kg numa superfície lisa e depois liberada. Qual é a velocidade do bloco ao deixar a mola?",
+     "r": "Energia elástica armazenada: U = k x²/2 = 400 × 0,010/2 = 2,0 J. Toda ela vira cinética: m v²/2 = 2,0 → v² = 2 × 2,0/0,20 = 20 → v ≈ 4,5 m/s."
+    }
+   ],
+   "erros": [
+    "Dizer que a força normal ou a força centrípeta realiza trabalho. Se a força é perpendicular ao deslocamento, cos 90° = 0 e o trabalho é nulo.",
+    "Usar a conservação da energia mecânica quando há atrito. Com forças não conservativas, é preciso escrever ΔE = W_nc, e o trabalho do atrito é negativo (−μ N d).",
+    "Esquecer que a energia cinética depende de v². Dobrar a velocidade quadruplica K (e a distância de frenagem); é um erro linear comum em questões de trânsito."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Uma força de 50 N puxa um caixote por 4,0 m, formando 60° com o deslocamento. Qual é o trabalho realizado?",
+     "r": "W = F d cos θ = 50 × 4,0 × cos 60° = 50 × 4,0 × 0,5 = 100 J."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um carro de 1000 kg parte do repouso e atinge 20 m/s em 10 s. Qual é o trabalho realizado sobre ele e a potência média?",
+     "r": "W = ΔK = ½ × 1000 × 20² = 200 000 J = 200 kJ. Potência média: P = W/Δt = 200 000/10 = 20 kW (cerca de 27 cv), desprezando as perdas por atrito e arrasto."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um pêndulo de comprimento L = 1,0 m, com uma esfera de 0,50 kg, é solto do repouso com o fio na horizontal (g = 9,8 m/s²). Calcule a velocidade e a tração do fio no ponto mais baixo.",
+     "r": "Conservação da energia: m g L = m v²/2 → v = √(2 g L) = √19,6 ≈ 4,4 m/s. No ponto mais baixo, a resultante centrípeta é T − m g = m v²/L = m · 2 g L/L = 2 m g, logo T = 3 m g = 3 × 0,50 × 9,8 ≈ 14,7 N. A tração, curiosamente, não depende de L."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um satélite em órbita circular tem a força gravitacional sempre perpendicular à velocidade. O trabalho dessa força durante a órbita é:",
+     "alts": [
+      "positivo",
+      "negativo",
+      "nulo",
+      "igual à energia cinética",
+      "igual à energia potencial"
+     ],
+     "c": 2,
+     "com": "Força perpendicular ao deslocamento realiza trabalho nulo (cos 90° = 0). Por isso a energia cinética do satélite em órbita circular é constante."
+    },
+    {
+     "q": "Se a velocidade de um carro dobra, sua energia cinética:",
+     "alts": [
+      "dobra",
+      "triplica",
+      "fica igual",
+      "cresce 50%",
+      "quadruplica"
+     ],
+     "c": 4,
+     "com": "K = m v²/2 cresce com o quadrado da velocidade: v → 2v dá K → 4K. Quem responde ‘dobra’ trata K como proporcional a v."
+    },
+    {
+     "q": "Um objeto de 3,0 kg é levantado 2,0 m com velocidade constante (g = 9,8 m/s²). Qual é o trabalho da força da mão?",
+     "alts": [
+      "6,0 J",
+      "29,4 J",
+      "58,8 J",
+      "0",
+      "−58,8 J"
+     ],
+     "c": 2,
+     "com": "Com velocidade constante, a mão equilibra o peso: F = m g = 29,4 N, e W = F d = 29,4 × 2,0 = 58,8 J. O trabalho do peso é −58,8 J, e o total é nulo, como pede o teorema trabalho-energia."
+    },
+    {
+     "q": "Uma mola de constante 200 N/m está comprimida de 0,10 m. Qual é a energia potencial elástica armazenada?",
+     "alts": [
+      "20 J",
+      "2,0 J",
+      "1,0 J",
+      "10 J",
+      "0,2 J"
+     ],
+     "c": 2,
+     "com": "U = k x²/2 = 200 × 0,010/2 = 1,0 J. Quem esquece o 1/2 chega em 2,0 J, e quem esquece de elevar x ao quadrado chega em 10 J."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Teorema trabalho-energia",
+     "v": "O trabalho total sobre um corpo é igual à variação da sua energia cinética: W = ΔK."
+    },
+    {
+     "f": "Quando uma força é conservativa?",
+     "v": "Quando o trabalho dela entre dois pontos não depende do caminho (existe U com F = −dU/dx)."
+    },
+    {
+     "f": "Energia cinética",
+     "v": "K = m v²/2, em joules."
+    },
+    {
+     "f": "Potência de uma força",
+     "v": "P = dW/dt = F·v, em watts (1 W = 1 J/s)."
+    },
+    {
+     "f": "Equilíbrio estável num gráfico U(x)",
+     "v": "Ponto onde dU/dx = 0 e U é um mínimo."
+    }
+   ],
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 7 e 8 (Energia cinética e trabalho; Energia potencial e conservação da energia); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 7 e 8.",
+   "video": ""
+  }
+ ]
 }

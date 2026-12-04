@@ -49,9 +49,11 @@ Monitoria de física do básico ao fim da graduação: mecânica, ondas, termodi
 
 ### Disciplina 6 · Física avançada: analítica, quântica e estatística (3º e 4º ano)
 
-- **FIS-M6-A26** · Mecânica analítica: Lagrange e Hamilton · 22 min · leitura: Taylor, Mecânica Clássica; Marion e Thornton, Dinâmica Clássica de Partículas e Sistemas.
-- **FIS-M6-A27** · Mecânica quântica · 22 min · leitura: Griffiths, Mecânica Quântica; Eisberg e Resnick para revisar a base.
-- **FIS-M6-A28** · Física estatística · 20 min · leitura: Salinas, Introdução à Física Estatística.
+- **FIS-M6-A26** · Mecânica Lagrangiana e Hamiltoniana · 30 min · leitura: Taylor, Mecânica Clássica, capítulos de cálculo variacional, mecânica lagrangiana e hamiltoniana; Nussenzveig, vol. 1, capítulos de dinâmica; Griffiths, Mecânica Quântica, capítulo 1 (comutadores).
+- **FIS-M6-A27** · Equação de Schrödinger, poço e oscilador · 30 min · leitura: Griffiths, Mecânica Quântica, capítulos 1 e 2; Eisberg & Resnick, Física Quântica, capítulos 5 e 6; Tipler & Llewellyn, Física Moderna, capítulo da equação de Schrödinger.
+- **FIS-M6-A28** · Átomo de hidrogênio e spin · 30 min · leitura: Griffiths, Mecânica Quântica, capítulos 4 e 5; Eisberg & Resnick, Física Quântica, capítulos 7 a 9; Tipler & Llewellyn, Física Moderna, capítulos sobre átomos.
+- **FIS-M6-A29** · Ensemble canônico e função de partição · 30 min · leitura: Salinas, Introdução à Física Estatística, capítulos sobre o ensemble canônico; Halliday/Resnick/Walker, vol. 2, capítulos de teoria cinética e entropia; Tipler & Llewellyn, Física Moderna, capítulo de física estatística.
+- **FIS-M6-A30** · Estatísticas quânticas · 30 min · leitura: Salinas, Introdução à Física Estatística, capítulos de gases quânticos; Eisberg & Resnick, Física Quântica, capítulos 11 e 12; Griffiths, Mecânica Quântica, capítulo 5 (partículas idênticas e gases quânticos).
 
 **Livros:**
 
@@ -102,15 +104,19 @@ Monitoria de matemática do pré-cálculo ao fim da graduação: cálculo, álge
 
 ### Disciplina 5 · Equações diferenciais (2º ano)
 
-- **MAT-M5-A21** · EDOs de primeira ordem · 18 min · leitura: Boyce e DiPrima.
-- **MAT-M5-A22** · EDOs lineares de segunda ordem · 20 min · leitura: Boyce e DiPrima.
-- **MAT-M5-A23** · Transformada de Laplace e sistemas · 18 min · leitura: Boyce e DiPrima.
+- **MAT-M5-A21** · EDOs de primeira ordem · 25 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulos 1 e 2 (equações de primeira ordem, lineares, separáveis e exatas).
+- **MAT-M5-A22** · EDOs lineares de segunda ordem com coeficientes constantes · 26 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 3 (equações lineares de segunda ordem, coeficientes indeterminados e variação de parâmetros).
+- **MAT-M5-A23** · Oscilações forçadas e ressonância · 25 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 3 (vibrações mecânicas forçadas); Taylor, Mecânica Clássica, capítulo 5 (oscilações).
+- **MAT-M5-A24** · Sistemas de EDOs e plano de fase · 27 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 7 (sistemas de equações lineares) e capítulo 9 (equações não lineares e estabilidade).
+- **MAT-M5-A25** · Transformada de Laplace · 28 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 6 (transformada de Laplace, funções degrau e impulso, convolução).
 
 ### Disciplina 6 · Métodos matemáticos (3º e 4º ano)
 
-- **MAT-M6-A24** · Séries e transformada de Fourier · 20 min · leitura: Butkov, Física Matemática.
-- **MAT-M6-A25** · Equações diferenciais parciais · 20 min · leitura: Butkov; Boyce e DiPrima, capítulos de EDP.
-- **MAT-M6-A26** · Variáveis complexas · 20 min · leitura: Brown e Churchill, Variáveis Complexas e Aplicações.
+- **MAT-M6-A26** · Séries de Fourier · 27 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10 (séries de Fourier); Butkov, Física Matemática, capítulo sobre séries de Fourier.
+- **MAT-M6-A27** · EDPs e separação de variáveis · 28 min · leitura: Butkov, Física Matemática, capítulos sobre equações diferenciais parciais (calor, onda, Laplace) e separação de variáveis; Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10.
+- **MAT-M6-A28** · Funções especiais: Legendre e Bessel · 28 min · leitura: Butkov, Física Matemática, capítulos de funções especiais (Legendre e Bessel); Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 5 (solução em séries, equações de Legendre e Bessel); Griffiths, Eletrodinâmica, capítulo 3 (expansão em multipolos).
+- **MAT-M6-A29** · Variáveis complexas e resíduos · 29 min · leitura: Brown & Churchill, Variáveis Complexas e Aplicações, capítulos de funções analíticas, integrais, séries e resíduos; Butkov, Física Matemática, capítulos de variáveis complexas.
+- **MAT-M6-A30** · Transformada de Fourier e funções de Green · 30 min · leitura: Butkov, Física Matemática, capítulos sobre transformada de Fourier e funções de Green; Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10 (conexão com a série de Fourier); Griffiths, Eletrodinâmica, capítulo 1 (delta de Dirac).
 
 **Livros:**
 
@@ -129,27 +135,35 @@ Para quem faz Exatas: astronomia de posição, mecânica celeste, radiação, es
 
 ### Disciplina 1 · Astronomia de posição (Básico)
 
-- **AST-M1-A01** · Esfera celeste e coordenadas · 16 min · leitura: Kepler e Saraiva, Astronomia e Astrofísica, sistemas de coordenadas.
-- **AST-M1-A02** · Tempo, estações e calendário · 14 min · leitura: Kepler e Saraiva, movimento anual do Sol e estações.
-- **AST-M1-A03** · Lua, eclipses e marés · 16 min · leitura: Kepler e Saraiva, fases da Lua, eclipses e marés.
+- **AST-M1-A01** · Esfera celeste e coordenadas · 26 min · leitura: Kepler e Saraiva, Astronomia e Astrofísica, capítulo sobre sistemas de coordenadas e movimento diurno; Friaça et al., Astronomia: uma visão geral do Universo, capítulo de astronomia de posição.
+- **AST-M1-A02** · Movimento diurno e anual · 26 min · leitura: Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre movimento diurno, movimento anual do Sol e estações; Friaça et al., Astronomia: uma visão geral do Universo.
+- **AST-M1-A03** · Tempo e calendário · 24 min · leitura: Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre o tempo e o calendário; Friaça et al., Astronomia: uma visão geral do Universo.
+- **AST-M1-A04** · Fases da Lua e eclipses · 28 min · leitura: Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre a Lua, fases e eclipses; Friaça et al., Astronomia: uma visão geral do Universo, capítulo sobre o sistema Terra-Lua.
+- **AST-M1-A05** · Instrumentos e observação · 26 min · leitura: Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre instrumentos e telescópios; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre a luz e a detecção da luz; Friaça et al., Astronomia: uma visão geral do Universo.
 
 ### Disciplina 2 · Mecânica celeste (Intermediário)
 
-- **AST-M2-A04** · Leis de Kepler e gravitação · 18 min · leitura: Kepler e Saraiva, leis de Kepler e gravitação; Carroll e Ostlie, capítulo de mecânica celeste.
-- **AST-M2-A05** · Órbitas, energia e manobras · 18 min · leitura: Carroll e Ostlie, mecânica celeste; Taylor, Mecânica Clássica, forças centrais.
-- **AST-M2-A06** · Exoplanetas e como encontrá-los · 16 min · leitura: Carroll e Ostlie, sistemas planetários extrassolares.
+- **AST-M2-A06** · Leis de Kepler e gravitação · 28 min · leitura: Taylor, Mecânica Clássica, capítulo sobre problemas de força central de dois corpos; Kepler e Saraiva, Astronomia e Astrofísica, capítulo sobre as leis de Kepler e a gravitação; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre mecânica celeste.
+- **AST-M2-A07** · O problema de dois corpos e as órbitas · 28 min · leitura: Taylor, Mecânica Clássica, capítulo sobre problemas de força central de dois corpos; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre mecânica celeste; Kepler e Saraiva, Astronomia e Astrofísica.
+- **AST-M2-A08** · Energia orbital e manobras · 28 min · leitura: Taylor, Mecânica Clássica, capítulos sobre energia e sobre problemas de força central de dois corpos; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre mecânica celeste; Kepler e Saraiva, Astronomia e Astrofísica.
+- **AST-M2-A09** · Marés e ressonâncias · 26 min · leitura: Taylor, Mecânica Clássica, capítulos sobre problemas de força central e sobre referenciais não inerciais; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre mecânica celeste e marés; Kepler e Saraiva, Astronomia e Astrofísica, capítulo sobre o sistema Terra-Lua.
+- **AST-M2-A10** · Exoplanetas e métodos de detecção · 28 min · leitura: Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre sistemas planetários extrassolares; Kepler e Saraiva, Astronomia e Astrofísica, capítulo sobre exoplanetas; Friaça et al., Astronomia: uma visão geral do Universo.
 
 ### Disciplina 3 · Radiação e estrelas (Intermediário)
 
-- **AST-M3-A07** · Radiação e espectros · 18 min · leitura: Kepler e Saraiva, radiação; Carroll e Ostlie, espectros estelares.
-- **AST-M3-A08** · Estrutura e evolução das estrelas · 20 min · leitura: Carroll e Ostlie, interiores e evolução estelar; Kepler e Saraiva.
-- **AST-M3-A09** · Anãs brancas, estrelas de nêutrons e buracos negros · 18 min · leitura: Carroll e Ostlie, objetos compactos; Kepler e Saraiva.
+- **AST-M3-A11** · Radiação de corpo negro e magnitudes · 26 min · leitura: Kepler e Saraiva, Astronomia e Astrofísica, capítulos de radiação e de magnitudes; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre radiação contínua (Continuous Radiation).
+- **AST-M3-A12** · Espectroscopia e classificação estelar · 27 min · leitura: Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre espectros e classificação estelar; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre interação da luz com a matéria e sobre a classificação de espectros estelares.
+- **AST-M3-A13** · Diagrama HR e estrutura estelar · 28 min · leitura: Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre o Sol e sobre as estrelas; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre os interiores estelares (The Interiors of Stars) e sobre estrelas da sequência principal.
+- **AST-M3-A14** · Evolução estelar · 28 min · leitura: Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre evolução estelar e meio interestelar; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre formação estelar, evolução pós-sequência principal e o destino das estrelas massivas.
+- **AST-M3-A15** · Remanescentes: anãs brancas, estrelas de nêutrons e buracos negros · 30 min · leitura: Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre a morte das estrelas e objetos compactos; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre remanescentes degenerados, relatividade geral e buracos negros.
 
 ### Disciplina 4 · Galáxias e cosmologia (Avançado)
 
-- **AST-M4-A10** · A Via Láctea e as galáxias · 18 min · leitura: Carroll e Ostlie, a Via Láctea e a natureza das galáxias.
-- **AST-M4-A11** · A expansão do universo · 18 min · leitura: Ryden, Introduction to Cosmology; Kepler e Saraiva, cosmologia.
-- **AST-M4-A12** · Big Bang e radiação cósmica de fundo · 20 min · leitura: Ryden, Introduction to Cosmology; Friaça e outros, Astronomia: uma visão geral do universo.
+- **AST-M4-A16** · A Via Láctea · 26 min · leitura: Kepler e Saraiva, Astronomia e Astrofísica, capítulo sobre a Via Láctea; Friaça e outros, Astronomia: uma visão geral do Universo, capítulos sobre a galáxia; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre a Via Láctea.
+- **AST-M4-A17** · Galáxias e classificação · 27 min · leitura: Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre galáxias e galáxias ativas; Friaça e outros, Astronomia: uma visão geral do Universo, capítulos sobre galáxias; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre a natureza das galáxias.
+- **AST-M4-A18** · Matéria escura · 28 min · leitura: Ryden, Introduction to Cosmology, capítulo sobre matéria escura; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre galáxias e cosmologia; Kepler e Saraiva, Astronomia e Astrofísica, capítulo sobre matéria escura.
+- **AST-M4-A19** · Expansão do Universo e lei de Hubble · 28 min · leitura: Ryden, Introduction to Cosmology, capítulos sobre a expansão e a dinâmica cósmica; Kepler e Saraiva, Astronomia e Astrofísica, capítulo de cosmologia; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre cosmologia.
+- **AST-M4-A20** · Big Bang, radiação cósmica de fundo e o modelo ΛCDM · 30 min · leitura: Ryden, Introduction to Cosmology, capítulos sobre a radiação cósmica de fundo, a nucleossíntese e os modelos de Universo; Friaça e outros, Astronomia: uma visão geral do Universo, capítulo de cosmologia; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre cosmologia e Universo primordial.
 
 **Livros:**
 

@@ -1,822 +1,841 @@
 {
-  "slug": "algebra-linear",
-  "resumo": "Sistemas e matrizes, espaços vetoriais e bases, transformações lineares, determinantes, autovalores e diagonalização, para quem cursa Álgebra Linear em Exatas e Engenharias.",
-  "aulas": [
+ "slug": "algebra-linear",
+ "resumo": "Sistemas e matrizes, espaços vetoriais e bases, transformações lineares, determinantes, autovalores e diagonalização, para quem cursa Álgebra Linear em Exatas e Engenharias.",
+ "aulas": [
+  {
+   "t": "Sistemas lineares e matrizes",
+   "min": 26,
+   "intro": "Sistemas lineares aparecem em circuitos, estática, balanceamento químico, economia e em qualquer problema que a computação resolve numericamente. Matrizes são a linguagem compacta para eles.",
+   "secoes": [
     {
-      "t": "Sistemas lineares e matrizes",
-      "min": 26,
-      "intro": "Sistemas lineares aparecem em circuitos, estática, balanceamento químico, economia e em qualquer problema que a computação resolve numericamente. Matrizes são a linguagem compacta para eles.",
-      "secoes": [
-        {
-          "h": "Sistemas e sua geometria",
-          "p": [
-            "Um sistema linear é um conjunto de equações de primeiro grau nas mesmas incógnitas. Com duas incógnitas, cada equação é uma reta e a solução é onde elas se cruzam; com três, cada equação é um plano. Há só três casos possíveis: uma única solução (interseção em um ponto), nenhuma (retas paralelas, por exemplo) ou infinitas (retas coincidentes, planos que se cortam numa reta).",
-            "Escreve-se o sistema como <span class=\"f\">Ax = b</span>, em que A é a matriz dos coeficientes, x o vetor das incógnitas e b o vetor dos termos independentes. A matriz aumentada [A | b] guarda tudo, e é com ela que se trabalha. Outra leitura: Ax é uma combinação linear das colunas de A, então o sistema pergunta se b está no espaço gerado pelas colunas."
-          ]
-        },
-        {
-          "h": "Eliminação de Gauss",
-          "p": [
-            "O método é sistemático: usando só três operações elementares (trocar duas linhas, multiplicar uma linha por número não nulo, somar a uma linha um múltiplo de outra), leva-se a matriz à forma escalonada, com degraus. Essas operações não alteram o conjunto de soluções. Depois, resolve-se de baixo para cima (substituição retroativa); se continuar até a forma reduzida, é Gauss-Jordan.",
-            "Os pivôs (primeiro elemento não nulo de cada linha) mandam. O número de pivôs é o posto. O sistema é possível se posto(A) = posto([A | b]); se for possível, a solução é única quando posto = número de incógnitas, e há infinitas, com (n − posto) variáveis livres, caso contrário. Uma linha do tipo [0 0 0 | c], com c ≠ 0, indica sistema impossível."
-          ]
-        },
-        {
-          "h": "Álgebra de matrizes e inversa",
-          "p": [
-            "Somar matrizes e multiplicar por número é termo a termo. O produto AB só existe se o número de colunas de A for igual ao de linhas de B, e o elemento (i, j) é a linha i de A vezes a coluna j de B. Interprete como composição: AB é 'faça B e depois A'. Por isso, em geral, <span class=\"f\">AB ≠ BA</span>. Valem a associatividade e a distributividade, e <span class=\"f\">(AB)ᵀ = BᵀAᵀ</span>.",
-            "A é invertível se existe <span class=\"f\">A⁻¹</span> com AA⁻¹ = A⁻¹A = I. Então Ax = b tem solução única, <span class=\"f\">x = A⁻¹b</span>, e <span class=\"f\">(AB)⁻¹ = B⁻¹A⁻¹</span> (a ordem inverte, como ao tirar meias e sapatos). Para achar a inversa, escalona-se [A | I] até obter [I | A⁻¹]. Para 2×2: <span class=\"f\">A⁻¹ = (1/(ad − bc)) [[d, −b], [−c, a]]</span>, que só existe se ad − bc ≠ 0."
-          ]
-        },
-        {
-          "h": "Aplicação: circuitos e balanceamento",
-          "p": [
-            "As leis de Kirchhoff transformam um circuito com várias malhas num sistema linear nas correntes: uma equação por malha (soma das tensões igual a zero) e uma por nó (a soma das correntes é zero). Um circuito de 3 malhas vira um sistema 3×3, que o computador resolve por eliminação em milissegundos.",
-            "O balanceamento de uma reação química também é um sistema: cada elemento dá uma equação linear nos coeficientes estequiométricos. O mesmo vale para o equilíbrio de forças numa estrutura, o ajuste de curvas e as simulações de elementos finitos, que resolvem sistemas com milhões de incógnitas usando variações da eliminação (decomposição LU)."
-          ]
-        }
-      ],
-      "formulas": [
-        {
-          "f": "Ax = b",
-          "d": "forma matricial de um sistema linear"
-        },
-        {
-          "f": "posto(A) = posto([A|b])",
-          "d": "condição para o sistema ter solução"
-        },
-        {
-          "f": "(AB)ᵀ = BᵀAᵀ;  (AB)⁻¹ = B⁻¹A⁻¹",
-          "d": "a ordem se inverte"
-        },
-        {
-          "f": "A⁻¹ = 1/(ad − bc) · [[d, −b], [−c, a]]",
-          "d": "inversa de uma matriz 2×2"
-        },
-        {
-          "f": "n = posto + variáveis livres",
-          "d": "contagem de graus de liberdade da solução"
-        }
-      ],
-      "exemplos": [
-        {
-          "q": "Resolva: x + 2y + z = 4;  2x + y − z = 2;  x − y + 2z = 2.",
-          "r": "L2 − 2L1: −3y − 3z = −6, ou seja, y + z = 2. L3 − L1: −3y + z = −2. Da primeira, y = 2 − z; na segunda, −6 + 3z + z = −2, então z = 1. Daí y = 1 e x = 4 − 2 − 1 = 1. Solução única (1, 1, 1): verifique em cada equação."
-        },
-        {
-          "q": "Resolva: x + y + z = 3;  2x + 2y + 3z = 8.",
-          "r": "L2 − 2L1: z = 2. Fica x + y = 1. Há 3 incógnitas e posto 2, então 1 variável livre: com y = t, x = 1 − t. Solução: (1 − t, t, 2), uma reta de soluções em R³."
-        }
-      ],
-      "erros": [
-        "Multiplicar matrizes na ordem errada ou assumir AB = BA. Isso falha até em 2×2 e invalida 'fórmulas' do tipo (A + B)² = A² + 2AB + B².",
-        "Escalonar mexendo só no lado esquerdo e esquecer o vetor b: as operações valem para a linha inteira da matriz aumentada.",
-        "Achar que 'mais incógnitas que equações' implica infinitas soluções. Pode ser impossível (se uma linha ficar 0 = c), então verifique a consistência antes."
-      ],
-      "exercicios": [
-        {
-          "nivel": "fácil",
-          "q": "Resolva <span class=\"f\">2x + y = 5, x − y = 1</span>.",
-          "r": "Somando as equações: 3x = 6, x = 2. Então y = 1."
-        },
-        {
-          "nivel": "médio",
-          "q": "Ache a inversa de <span class=\"f\">A = [[2, 1], [5, 3]]</span>.",
-          "r": "det = 2·3 − 1·5 = 1. A⁻¹ = [[3, −1], [−5, 2]]. Teste: A·A⁻¹ tem linhas (6 − 5, −2 + 2) = (1, 0) e (15 − 15, −5 + 6) = (0, 1)."
-        },
-        {
-          "nivel": "difícil",
-          "q": "O sistema <span class=\"f\">x + y + z = 1, x + 2y + 3z = 2, 2x + 3y + az = b</span>. Para quais a e b há infinitas soluções?",
-          "r": "L3 − L1 − L2: (a − 4)z = b − 3. Se a ≠ 4, solução única. Se a = 4 e b ≠ 3, impossível. Se a = 4 e b = 3, a linha zera e há infinitas soluções (z livre)."
-        }
-      ],
-      "questoes": [
-        {
-          "q": "Um sistema 3×3 com posto da matriz de coeficientes igual a 2 e consistente tem:",
-          "alts": [
-            "solução única",
-            "nenhuma solução",
-            "infinitas soluções",
-            "exatamente duas soluções",
-            "só a solução nula"
-          ],
-          "c": 2,
-          "com": "Posto 2 com 3 incógnitas deixa 1 variável livre: infinitas soluções. Nunca há exatamente duas soluções num sistema linear."
-        },
-        {
-          "q": "A transposta do produto, <span class=\"f\">(AB)ᵀ</span>, é:",
-          "alts": [
-            "AᵀBᵀ",
-            "BᵀAᵀ",
-            "ABᵀ",
-            "BAᵀ",
-            "(BA)ᵀ"
-          ],
-          "c": 1,
-          "com": "A transposição inverte a ordem, como a inversa. AᵀBᵀ costuma estar mal-definida em dimensões diferentes e é a pegadinha."
-        },
-        {
-          "q": "Para <span class=\"f\">A = [[1, 2], [0, 1]]</span> e <span class=\"f\">B = [[1, 0], [3, 1]]</span>, AB é:",
-          "alts": [
-            "[[1, 2], [3, 1]]",
-            "[[7, 2], [3, 1]]",
-            "[[1, 0], [0, 1]]",
-            "[[4, 2], [3, 1]]",
-            "[[7, 0], [3, 1]]"
-          ],
-          "c": 1,
-          "com": "Linha 1: (1·1 + 2·3, 1·0 + 2·1) = (7, 2). Linha 2: (0·1 + 1·3, 0·0 + 1·1) = (3, 1). Multiplicar elemento a elemento é erro comum."
-        },
-        {
-          "q": "A matriz <span class=\"f\">[[1, 2], [2, 4]]</span>:",
-          "alts": [
-            "é invertível, com det = 8",
-            "é invertível, com det = 0",
-            "não é invertível, com det = 0",
-            "não é invertível, com det = 8",
-            "é a identidade"
-          ],
-          "c": 2,
-          "com": "det = 1·4 − 2·2 = 0, e a segunda linha é o dobro da primeira. Matriz com det 0 não tem inversa."
-        }
-      ],
-      "cards": [
-        {
-          "f": "Operações elementares com linhas",
-          "v": "Trocar linhas; multiplicar por número não nulo; somar a uma linha um múltiplo de outra."
-        },
-        {
-          "f": "Posto de uma matriz",
-          "v": "Número de pivôs na forma escalonada (dimensão do espaço-coluna)."
-        },
-        {
-          "f": "Quando Ax = b tem solução única?",
-          "v": "Quando posto(A) = nº de incógnitas e o sistema é consistente."
-        },
-        {
-          "f": "Fórmula da inversa 2×2",
-          "v": "A⁻¹ = 1/(ad − bc) · [[d, −b], [−c, a]]."
-        },
-        {
-          "f": "Condição para AB existir",
-          "v": "Colunas de A = linhas de B."
-        }
-      ],
-      "le": "Boldrini, Álgebra Linear, cap. 1 (matrizes e sistemas); Strang, Álgebra Linear e Aplicações, cap. 1.",
-      "video": ""
+     "h": "Sistemas e sua geometria",
+     "p": [
+      "Um sistema linear é um conjunto de equações de primeiro grau nas mesmas incógnitas. Com duas incógnitas, cada equação é uma reta e a solução é onde elas se cruzam; com três, cada equação é um plano. Há só três casos possíveis: uma única solução (interseção em um ponto), nenhuma (retas paralelas, por exemplo) ou infinitas (retas coincidentes, planos que se cortam numa reta).",
+      "Escreve-se o sistema como <span class=\"f\">Ax = b</span>, em que A é a matriz dos coeficientes, x o vetor das incógnitas e b o vetor dos termos independentes. A matriz aumentada [A | b] guarda tudo, e é com ela que se trabalha. Outra leitura: Ax é uma combinação linear das colunas de A, então o sistema pergunta se b está no espaço gerado pelas colunas.",
+      "Os três casos em 2D: x + y = 2 repetida duas vezes tem infinitas soluções (a mesma reta); x + y = 2 e x + y = 3 são paralelas, sem solução; x + y = 2 e x − y = 0 se cruzam em (1, 1). Em 3D, três planos podem se cortar num ponto, numa reta (como as páginas de um livro entreaberto) ou não ter ponto comum a todos (como as faces de um prisma triangular, que se cortam duas a duas sem ponto comum aos três)."
+     ]
     },
     {
-      "t": "Espaços vetoriais e bases",
-      "min": 28,
-      "intro": "A ideia de vetor vai além de setas: polinômios, funções e matrizes também se somam e se multiplicam por números. Entender espaços vetoriais é entender o que há de comum entre eles.",
-      "secoes": [
-        {
-          "h": "Espaços e subespaços",
-          "p": [
-            "Um espaço vetorial é um conjunto em que somar vetores e multiplicar por escalar fazem sentido e obedecem às regras usuais (comutatividade, existência do zero, distributividade, etc.). Exemplos: Rⁿ, o conjunto Pₙ dos polinômios de grau ≤ n, as matrizes m×n e as funções contínuas em [0, 1]. A aritmética muda de objeto, mas a estrutura é a mesma.",
-            "Um subespaço é um subconjunto que é espaço vetorial por si: precisa conter o zero e ser fechado na soma e na multiplicação por escalar. Retas e planos pela origem são subespaços de R³; uma reta que não passa pela origem, não. Teste rápido: se o zero não está, não é subespaço."
-          ]
-        },
-        {
-          "h": "Independência linear, geração e base",
-          "p": [
-            "Vetores v₁, …, vₖ são linearmente independentes (LI) se a única combinação <span class=\"f\">c₁v₁ + … + cₖvₖ = 0</span> é a trivial (todos c = 0). Se algum for combinação dos outros, são dependentes (LD). O conjunto gera o espaço se todo vetor é combinação deles. Em Rⁿ, para testar, monte a matriz com os vetores nas colunas e calcule o posto.",
-            "Uma base é um conjunto LI que gera o espaço: nem vetores sobrando (dependência), nem faltando (não geração). Todas as bases têm o mesmo número de vetores, a dimensão. Num espaço de dimensão n, n vetores LI já formam base, e mais de n são sempre LD. Em R³, 4 vetores quaisquer são LD.",
-            "Dada uma base B, cada vetor tem coordenadas únicas, os coeficientes da combinação. A mesma seta tem coordenadas diferentes em bases diferentes, o que é essencial depois: escolher a base certa simplifica o problema."
-          ]
-        },
-        {
-          "h": "Subespaços fundamentais e posto-nulidade",
-          "p": [
-            "Associados a uma matriz A (m×n) há quatro subespaços. O espaço-coluna é o gerado pelas colunas (as imagens possíveis de Ax), com dimensão igual ao posto; o núcleo é o conjunto das soluções de Ax = 0, de dimensão chamada de nulidade. O posto-linha é igual ao posto-coluna, resultado nada óbvio.",
-            "O teorema do posto-nulidade diz <span class=\"f\">posto(A) + nulidade(A) = n</span>, em que n é o número de colunas. Dos n graus de liberdade, uma parte é 'usada' pelo posto, e o resto são as variáveis livres, que descrevem o núcleo. A soma e a interseção de subespaços seguem <span class=\"f\">dim(U + W) = dim U + dim W − dim(U ∩ W)</span>."
-          ]
-        },
-        {
-          "h": "Aplicação: soluções de EDOs, funções e quântica",
-          "p": [
-            "O conjunto das soluções de y″ + y = 0 é um espaço vetorial de dimensão 2 (a ordem da equação), com base {cos t, sen t}. Isso é o princípio da superposição: soma de soluções é solução, e toda solução é combinação das duas básicas.",
-            "Em física, o estado de um sistema quântico é um vetor de um espaço vetorial (de dimensão finita ou não), e a escolha de uma base corresponde à escolha do que se mede. Na série de Fourier, sen nx e cos nx formam uma base do espaço das funções periódicas, e as 'coordenadas' são os coeficientes de Fourier."
-          ]
-        }
-      ],
-      "formulas": [
-        {
-          "f": "c₁v₁ + … + cₖvₖ = 0 ⇒ todos cᵢ = 0",
-          "d": "definição de independência linear"
-        },
-        {
-          "f": "dim V = nº de vetores de uma base",
-          "d": "dimensão: o mesmo número para qualquer base"
-        },
-        {
-          "f": "posto(A) + nulidade(A) = n",
-          "d": "n = nº de colunas de A"
-        },
-        {
-          "f": "dim(U + W) = dim U + dim W − dim(U ∩ W)",
-          "d": "dimensão da soma de subespaços"
-        },
-        {
-          "f": "v = c₁b₁ + … + cₙbₙ ⇒ [v]<sub>B</sub> = (c₁, …, cₙ)",
-          "d": "coordenadas de v na base B"
-        }
-      ],
-      "exemplos": [
-        {
-          "q": "Os vetores <span class=\"f\">v₁ = (1, 2, 3), v₂ = (0, 1, 1), v₃ = (1, 3, 4)</span> são LI?",
-          "r": "Note que v₁ + v₂ = (1, 3, 4) = v₃. Então v₁ + v₂ − v₃ = 0, uma combinação não trivial: são LD. Eles geram só um plano (dimensão 2), com base {v₁, v₂}."
-        },
-        {
-          "q": "Ache uma base do núcleo de <span class=\"f\">A = [[1, 2, 3], [2, 4, 6]]</span>.",
-          "r": "Escalonando, L2 − 2L1 = 0: só resta x + 2y + 3z = 0, posto 1. Posto + nulidade = 3, então a nulidade é 2. Com y = s e z = t livres: x = −2s − 3t, ou seja, (x, y, z) = s(−2, 1, 0) + t(−3, 0, 1). Base do núcleo: {(−2, 1, 0), (−3, 0, 1)}."
-        }
-      ],
-      "erros": [
-        "Achar que um conjunto com o vetor nulo, ou com o dobro de outro, pode ser LI. Qualquer conjunto com o 0 é LD, e v e 2v são dependentes.",
-        "Confundir 'gerar' com 'ser LI': 4 vetores podem gerar o R³ e ser LD; para ser base precisa das duas coisas.",
-        "Dar como subespaço um conjunto definido por uma equação não homogênea, como x + y = 1. Falta o zero e o fechamento na soma."
-      ],
-      "exercicios": [
-        {
-          "nivel": "fácil",
-          "q": "O conjunto <span class=\"f\">{(x, y, z) : x + y + z = 0}</span> é subespaço de R³? Qual a dimensão?",
-          "r": "Sim: contém 0, e soma e múltiplos continuam satisfazendo a equação. Uma equação independente em R³ deixa dimensão 3 − 1 = 2 (um plano pela origem)."
-        },
-        {
-          "nivel": "médio",
-          "q": "Os vetores <span class=\"f\">(1, 2, 0), (0, 1, 1), (1, 0, 1)</span> formam base de R³?",
-          "r": "Calculamos det de [[1, 2, 0], [0, 1, 1], [1, 0, 1]] = 1(1·1 − 1·0) − 2(0·1 − 1·1) + 0 = 1 + 2 = 3 ≠ 0. São LI e, como são 3 em R³, formam base."
-        },
-        {
-          "nivel": "difícil",
-          "q": "Qual a dimensão do espaço das matrizes 2×2 simétricas? Dê uma base.",
-          "r": "Uma matriz simétrica é [[a, b], [b, c]] = a·E₁₁ + b·(E₁₂ + E₂₁) + c·E₂₂. Base: {E₁₁, E₁₂ + E₂₁, E₂₂}. Dimensão 3."
-        }
-      ],
-      "questoes": [
-        {
-          "q": "O conjunto <span class=\"f\">{(x, y) ∈ R² : y = x + 1}</span> é:",
-          "alts": [
-            "subespaço de dimensão 1",
-            "subespaço de dimensão 2",
-            "um subespaço, mas só em R³",
-            "não é subespaço (não contém a origem)",
-            "o próprio R²"
-          ],
-          "c": 3,
-          "com": "Em (0, 0), y = 0 ≠ 1: a origem não pertence. É uma reta paralela à y = x, mas deslocada, e retas assim não são subespaços."
-        },
-        {
-          "q": "A dimensão de <span class=\"f\">P₃</span> (polinômios de grau ≤ 3) é:",
-          "alts": [
-            "3",
-            "4",
-            "5",
-            "infinita",
-            "2"
-          ],
-          "c": 1,
-          "com": "Base {1, x, x², x³}: 4 vetores. O erro típico é responder 3 (o grau), esquecendo o termo constante."
-        },
-        {
-          "q": "Uma matriz 3×5 tem posto 2. A dimensão do núcleo é:",
-          "alts": [
-            "2",
-            "1",
-            "5",
-            "0",
-            "3"
-          ],
-          "c": 4,
-          "com": "Posto + nulidade = nº de colunas = 5, então nulidade = 3. Usar o nº de linhas (3) em vez do de colunas leva a 1."
-        },
-        {
-          "q": "Cinco vetores de <span class=\"f\">R⁴</span> são sempre:",
-          "alts": [
-            "LI",
-            "uma base",
-            "LD",
-            "iguais",
-            "geradores de R⁵"
-          ],
-          "c": 2,
-          "com": "A dimensão é 4, e mais de 4 vetores são sempre LD. Podem gerar o R⁴, mas não formam base."
-        }
-      ],
-      "cards": [
-        {
-          "f": "Subespaço: três condições",
-          "v": "Contém o zero; fechado na soma; fechado na multiplicação por escalar."
-        },
-        {
-          "f": "Base de um espaço",
-          "v": "Conjunto LI que gera o espaço."
-        },
-        {
-          "f": "Teorema do posto-nulidade",
-          "v": "posto(A) + nulidade(A) = número de colunas."
-        },
-        {
-          "f": "Dimensão de Rⁿ e de Pₙ",
-          "v": "dim Rⁿ = n; dim Pₙ = n + 1."
-        },
-        {
-          "f": "Coordenadas de (4, 5) na base {(1, 1), (1, −1)}",
-          "v": "a + b = 4 e a − b = 5: (9/2, −1/2)."
-        }
-      ],
-      "le": "Boldrini, Álgebra Linear, cap. 4 (espaços vetoriais); Strang, Álgebra Linear e Aplicações, cap. 2.",
-      "video": ""
+     "h": "Eliminação de Gauss",
+     "p": [
+      "O método é sistemático: usando só três operações elementares (trocar duas linhas, multiplicar uma linha por número não nulo, somar a uma linha um múltiplo de outra), leva-se a matriz à forma escalonada, com degraus. Essas operações não alteram o conjunto de soluções. Depois, resolve-se de baixo para cima (substituição retroativa); se continuar até a forma reduzida, é Gauss-Jordan.",
+      "Os pivôs (primeiro elemento não nulo de cada linha) mandam. O número de pivôs é o posto. O sistema é possível se posto(A) = posto([A | b]); se for possível, a solução é única quando posto = número de incógnitas, e há infinitas, com (n − posto) variáveis livres, caso contrário. Uma linha do tipo [0 0 0 | c], com c ≠ 0, indica sistema impossível.",
+      "O custo de escalonar uma matriz n×n é da ordem de 2n³/3 operações, viável para n = 10 000 em segundos ou poucos minutos. Sem cuidado, a eliminação pode dividir por números minúsculos e amplificar erros de arredondamento, então os programas trocam linhas para usar o maior pivô disponível (pivoteamento parcial). Esse cuidado separa um resultado correto de lixo numérico em sistemas mal condicionados."
+     ]
     },
     {
-      "t": "Transformações lineares",
-      "min": 28,
-      "intro": "Rotações, projeções, escalas, derivadas: boa parte do que se faz com vetores é linear. Uma transformação linear é, em dimensão finita, uma matriz, e entender a matriz como uma 'máquina' que age em vetores é o centro da disciplina.",
-      "secoes": [
-        {
-          "h": "Definição e exemplos",
-          "p": [
-            "Uma função T: V → W é linear se <span class=\"f\">T(u + v) = T(u) + T(v)</span> e <span class=\"f\">T(cv) = cT(v)</span>. Consequências imediatas: T(0) = 0 e retas pela origem vão em retas (ou no ponto 0). Uma translação não é linear, pois move a origem, e <span class=\"f\">(x, y) ↦ (x + 1, y)</span> é o exemplo clássico a evitar.",
-            "Exemplos: rotação no plano, projeção ortogonal sobre uma reta, reflexão, cisalhamento e escalas. Em espaços de funções, a derivada e a integral também são lineares, e é por isso que as equações diferenciais lineares têm o princípio da superposição."
-          ]
-        },
-        {
-          "h": "A matriz de uma transformação",
-          "p": [
-            "Em dimensão finita, T fica determinada pelas imagens da base. Se e₁, …, eₙ é a base canônica, a matriz de T tem como colunas T(e₁), …, T(eₙ), e T(x) = Ax. A composição de transformações corresponde ao produto de matrizes: <span class=\"f\">(S∘T)(x) = (SA_T)x</span>, na ordem em que se lê a composição, da direita para a esquerda.",
-            "A rotação anti-horária de ângulo θ no plano tem matriz <span class=\"f\">[[cos θ, −sen θ], [sen θ, cos θ]]</span>, pois T(e₁) = (cos θ, sen θ) e T(e₂) = (−sen θ, cos θ). A matriz depende da base: se P muda de base, a nova matriz é <span class=\"f\">P⁻¹AP</span> (matrizes semelhantes representam a mesma transformação)."
-          ]
-        },
-        {
-          "h": "Núcleo, imagem e isomorfismos",
-          "p": [
-            "O núcleo <span class=\"f\">N(T) = {v : T(v) = 0}</span> reúne os vetores 'achatados' em zero, e a imagem é o conjunto dos valores atingidos. Ambos são subespaços. O teorema fundamental: <span class=\"f\">dim V = dim N(T) + dim Im(T)</span>. Se há um núcleo grande, a imagem é pequena, e vice-versa.",
-            "T é injetora se e somente se N(T) = {0}. É sobrejetora se Im(T) = W. Se é as duas coisas, é um isomorfismo, e a matriz é quadrada e invertível. Daí vem uma ideia poderosa: todo espaço de dimensão n se comporta como Rⁿ, e por isso o estudo de Rⁿ basta em dimensão finita."
-          ]
-        },
-        {
-          "h": "Aplicações",
-          "p": [
-            "Na computação gráfica, cada movimento de objeto 3D é um produto de matrizes (rotação, escala, projeção). Compor 10 transformações é multiplicar 10 matrizes e aplicar o resultado a milhões de vértices, e a ordem do produto importa.",
-            "Na mecânica de corpos rígidos, o momento angular é <span class=\"f\">L = Iω</span>, com I o tensor de inércia, uma transformação linear de R³ em R³; L e ω só são paralelos nos eixos principais, os autovetores de I. A derivada, vista como operador linear nos polinômios, tem núcleo formado pelas constantes."
-          ]
-        }
-      ],
-      "formulas": [
-        {
-          "f": "T(u + v) = T(u) + T(v);  T(cv) = cT(v)",
-          "d": "definição de linearidade"
-        },
-        {
-          "f": "[T] = [T(e₁) | T(e₂) | … | T(eₙ)]",
-          "d": "a matriz tem como colunas as imagens da base"
-        },
-        {
-          "f": "R<sub>θ</sub> = [[cos θ, −sen θ], [sen θ, cos θ]]",
-          "d": "rotação anti-horária por θ"
-        },
-        {
-          "f": "dim V = dim N(T) + dim Im(T)",
-          "d": "teorema do núcleo e da imagem"
-        },
-        {
-          "f": "[T]<sub>B′</sub> = P⁻¹ A P",
-          "d": "mudança de base (semelhança)"
-        }
-      ],
-      "exemplos": [
-        {
-          "q": "Seja <span class=\"f\">T(x, y) = (2x + y, x − y, 3y)</span>. Ache a matriz, o núcleo e a dimensão da imagem.",
-          "r": "T(e₁) = (2, 1, 0) e T(e₂) = (1, −1, 3), então a matriz é [[2, 1], [1, −1], [0, 3]] (3×2). Núcleo: 2x + y = 0, x − y = 0, 3y = 0 dá x = y = 0, só o vetor nulo. Pelo teorema, dim Im = 2 − 0 = 2: a imagem é um plano em R³. T é injetora, mas não sobrejetora."
-        },
-        {
-          "q": "Componha a rotação de 90° (anti-horária) R com a reflexão S no eixo x, aplicando primeiro R. Calcule (S∘R)(1, 2).",
-          "r": "R = [[0, −1], [1, 0]] e S = [[1, 0], [0, −1]]. S∘R = SR = [[0, −1], [−1, 0]]. Aplicado a (1, 2): (−2, −1). Confira passo a passo: R(1, 2) = (−2, 1) e S(−2, 1) = (−2, −1). A composição é a reflexão na reta y = −x."
-        }
-      ],
-      "erros": [
-        "Dizer que uma função é linear porque o gráfico é 'uma reta', como f(x) = 2x + 1. Linear exige f(0) = 0; esta é afim.",
-        "Montar a matriz com as imagens nas linhas em vez de nas colunas, o que dá a transposta.",
-        "Compor transformações na ordem errada: (S∘T) aplica T primeiro, e na matriz o produto é SA_T, não A_T S."
-      ],
-      "exercicios": [
-        {
-          "nivel": "fácil",
-          "q": "Ache a matriz de <span class=\"f\">T(x, y) = (x + y, 2x)</span> e calcule T(3, 1).",
-          "r": "T(e₁) = (1, 2), T(e₂) = (1, 0). Matriz: [[1, 1], [2, 0]]. T(3, 1) = (4, 6)."
-        },
-        {
-          "nivel": "médio",
-          "q": "T é linear com <span class=\"f\">T(1, 0) = (2, 1)</span> e <span class=\"f\">T(0, 1) = (−1, 3)</span>. Calcule T(2, −3).",
-          "r": "T(2, −3) = 2T(e₁) − 3T(e₂) = (4, 2) − (−3, 9) = (7, −7)."
-        },
-        {
-          "nivel": "difícil",
-          "q": "Para <span class=\"f\">T(x, y, z) = (x + y, y + z)</span>, ache o núcleo e a imagem. Verifique o teorema.",
-          "r": "Núcleo: x = −y e z = −y, então N = {t(−1, 1, −1)}, dimensão 1. Imagem: as colunas (1, 0), (1, 1), (0, 1) geram R², dimensão 2. 3 = 1 + 2."
-        }
-      ],
-      "questoes": [
-        {
-          "q": "Qual transformação NÃO é linear?",
-          "alts": [
-            "T(x, y) = (2x, 3y)",
-            "T(x, y) = (y, x)",
-            "T(x, y) = (x + 1, y)",
-            "T(x, y) = (x + y, 0)",
-            "T(x, y) = (0, 0)"
-          ],
-          "c": 2,
-          "com": "T(0, 0) = (1, 0) ≠ (0, 0), então a origem não fica fixa, e não é linear (é uma translação). T(0) = 0 é condição necessária."
-        },
-        {
-          "q": "A rotação de 90° anti-horária leva (1, 0) em:",
-          "alts": [
-            "(1, 0)",
-            "(0, −1)",
-            "(−1, 0)",
-            "(0, 1)",
-            "(1, 1)"
-          ],
-          "c": 3,
-          "com": "A primeira coluna da matriz [[0, −1], [1, 0]] é (0, 1). O sentido anti-horário leva o eixo x ao eixo y positivo."
-        },
-        {
-          "q": "T: R⁵ → R³ é sobrejetora. A dimensão do núcleo é:",
-          "alts": [
-            "0",
-            "1",
-            "2",
-            "3",
-            "5"
-          ],
-          "c": 2,
-          "com": "dim Im = 3 e 5 = dim N + 3, então dim N = 2. O núcleo nunca é zero aqui, pois dim R⁵ > dim R³."
-        },
-        {
-          "q": "A projeção ortogonal sobre o eixo x tem matriz [[1, 0], [0, 0]] e satisfaz:",
-          "alts": [
-            "P² = I",
-            "P² = P",
-            "P² = 0",
-            "P = Pᵀ = I",
-            "P⁻¹ = P"
-          ],
-          "c": 1,
-          "com": "Projetar duas vezes é o mesmo que projetar uma vez: P² = P. P é singular (det 0), então não há inversa."
-        }
-      ],
-      "cards": [
-        {
-          "f": "Condição de linearidade",
-          "v": "T(u + v) = T(u) + T(v) e T(cv) = cT(v)."
-        },
-        {
-          "f": "Como montar a matriz de T",
-          "v": "Colunas = T(e₁), …, T(eₙ)."
-        },
-        {
-          "f": "Núcleo de T",
-          "v": "N(T) = {v : T(v) = 0}."
-        },
-        {
-          "f": "T injetora ⇔",
-          "v": "N(T) = {0}."
-        },
-        {
-          "f": "Matriz de rotação por θ",
-          "v": "[[cos θ, −sen θ], [sen θ, cos θ]]"
-        }
-      ],
-      "le": "Boldrini, Álgebra Linear, cap. 5 (transformações lineares); Strang, Álgebra Linear e Aplicações, cap. 2.",
-      "video": ""
+     "h": "Álgebra de matrizes e inversa",
+     "p": [
+      "Somar matrizes e multiplicar por número é termo a termo. O produto AB só existe se o número de colunas de A for igual ao de linhas de B, e o elemento (i, j) é a linha i de A vezes a coluna j de B. Interprete como composição: AB é 'faça B e depois A'. Por isso, em geral, <span class=\"f\">AB ≠ BA</span>. Valem a associatividade e a distributividade, e <span class=\"f\">(AB)ᵀ = BᵀAᵀ</span>.",
+      "A é invertível se existe <span class=\"f\">A⁻¹</span> com AA⁻¹ = A⁻¹A = I. Então Ax = b tem solução única, <span class=\"f\">x = A⁻¹b</span>, e <span class=\"f\">(AB)⁻¹ = B⁻¹A⁻¹</span> (a ordem inverte, como ao tirar meias e sapatos). Para achar a inversa, escalona-se [A | I] até obter [I | A⁻¹]. Para 2×2: <span class=\"f\">A⁻¹ = (1/(ad − bc)) [[d, −b], [−c, a]]</span>, que só existe se ad − bc ≠ 0.",
+      "Matrizes especiais: a identidade I (AI = IA = A), a diagonal, a simétrica (A = Aᵀ), a triangular e a ortogonal (AᵀA = I, preserva comprimentos). Exemplo de produto: com <span class=\"f\">A = [[1, 2], [3, 4]]</span> e <span class=\"f\">v = (1, 1)ᵀ</span>, Av = (3, 7)ᵀ, que é a soma das colunas, pois v = 1·col₁ + 1·col₂. Ler Av como combinação das colunas de A é o que dá sentido geométrico a quase tudo no resto da disciplina."
+     ]
     },
     {
-      "t": "Determinantes",
-      "min": 24,
-      "intro": "O determinante é um número que resume uma matriz quadrada: diz se ela é invertível e por quanto ela multiplica áreas e volumes. Aparece de novo em autovalores, Jacobianos e na regra de Cramer.",
-      "secoes": [
-        {
-          "h": "O que o determinante mede",
-          "p": [
-            "Em 2×2, <span class=\"f\">det [[a, b], [c, d]] = ad − bc</span> é a área (com sinal) do paralelogramo formado pelas colunas. Em 3×3, é o volume com sinal do paralelepípedo. O sinal indica se a transformação preserva ou inverte a orientação (um espelhamento tem det negativo). Se as colunas são LD, o paralelepípedo é achatado, e det = 0.",
-            "Daí o resultado central: A é invertível se e somente se det A ≠ 0. Equivalentemente, Ax = 0 só tem a solução nula, as colunas são LI, o posto é n e T(x) = Ax é injetora. Todas essas condições dizem a mesma coisa, e o determinante é o jeito mais rápido de testar numa matriz pequena."
-          ]
-        },
-        {
-          "h": "Propriedades e cálculo por eliminação",
-          "p": [
-            "O determinante é linear em cada linha (separadamente). Trocar duas linhas muda o sinal; multiplicar uma linha por c multiplica o det por c; somar a uma linha um múltiplo de outra não altera nada. Matriz com duas linhas iguais ou uma linha nula tem det 0. Em matriz triangular, o det é o produto da diagonal.",
-            "Valem também <span class=\"f\">det(AB) = det A · det B</span>, <span class=\"f\">det Aᵀ = det A</span>, <span class=\"f\">det A⁻¹ = 1/det A</span> e <span class=\"f\">det(cA) = cⁿ det A</span> (n é a ordem, pois c multiplica cada uma das n linhas). Observe que det(A + B) ≠ det A + det B em geral. O método eficiente é escalonar, controlando os sinais das trocas, e multiplicar a diagonal: cerca de n³ operações."
-          ]
-        },
-        {
-          "h": "Cofatores, inversa e regra de Cramer",
-          "p": [
-            "A expansão de Laplace desenvolve o determinante por uma linha ou coluna: <span class=\"f\">det A = Σ aᵢⱼ Cᵢⱼ</span>, com cofator <span class=\"f\">Cᵢⱼ = (−1)^(i+j) Mᵢⱼ</span> e Mᵢⱼ o determinante da submatriz sem a linha i e coluna j. Escolha a linha ou coluna com mais zeros. A fórmula de Sarrus vale só para 3×3.",
-            "A inversa pode ser escrita como <span class=\"f\">A⁻¹ = adj(A)/det A</span>, em que adj(A) é a transposta da matriz de cofatores. A regra de Cramer resolve Ax = b com <span class=\"f\">xᵢ = det(Aᵢ)/det A</span>, em que Aᵢ é A com a coluna i trocada por b. Ambas são bonitas para teoria e para matrizes 2×2 e 3×3, mas lentas demais para matrizes grandes (a expansão tem n! termos)."
-          ]
-        },
-        {
-          "h": "Aplicações",
-          "p": [
-            "Determinantes de Jacobiano mudam variáveis em integrais múltiplas: o fator |det| é a razão entre áreas. O produto misto <span class=\"f\">u · (v × w)</span> é o determinante de 3 vetores, e o volume do paralelepípedo é o seu módulo. Em 2D, a área de um triângulo de vértices na origem, P e Q é <span class=\"f\">½|det[P Q]|</span>.",
-            "Na teoria de autovalores, a condição <span class=\"f\">det(A − λI) = 0</span> é a equação característica. Em equações diferenciais, o wronskiano, um determinante de funções, diz se um conjunto de soluções é LI. E se det A = 0 num problema físico, algo está degenerado: um mecanismo com movimento livre, ou um circuito com equações dependentes."
-          ]
-        }
-      ],
-      "formulas": [
-        {
-          "f": "det [[a, b], [c, d]] = ad − bc",
-          "d": "determinante 2×2"
-        },
-        {
-          "f": "det A = Σⱼ aᵢⱼ Cᵢⱼ,  Cᵢⱼ = (−1)<sup>i+j</sup> Mᵢⱼ",
-          "d": "expansão de Laplace pela linha i"
-        },
-        {
-          "f": "det(AB) = det A · det B;  det(cA) = cⁿ det A",
-          "d": "propriedades multiplicativas (A n×n)"
-        },
-        {
-          "f": "A⁻¹ = adj(A)/det A",
-          "d": "inversa pela adjunta"
-        },
-        {
-          "f": "xᵢ = det(Aᵢ)/det A",
-          "d": "regra de Cramer"
-        }
-      ],
-      "exemplos": [
-        {
-          "q": "Calcule <span class=\"f\">det [[2, 1, 3], [0, 4, −1], [1, 0, 2]]</span>.",
-          "r": "Expansão pela 1ª coluna (que tem um zero): 2·det[[4, −1], [0, 2]] − 0 + 1·det[[1, 3], [4, −1]] = 2·8 + (−1 − 12) = 16 − 13 = 3. Confira por Sarrus: 2·4·2 + 1·(−1)·1 + 3·0·0 − 3·4·1 − 2·(−1)·0 − 1·0·2 = 15 − 12 = 3."
-        },
-        {
-          "q": "Resolva <span class=\"f\">2x + y = 5, x + 3y = 5</span> pela regra de Cramer.",
-          "r": "det A = 2·3 − 1·1 = 5. x = det[[5, 1], [5, 3]]/5 = (15 − 5)/5 = 2. y = det[[2, 5], [1, 5]]/5 = (10 − 5)/5 = 1. Teste: 2·2 + 1 = 5 e 2 + 3·1 = 5."
-        }
-      ],
-      "erros": [
-        "Achar que det(A + B) = det A + det B. A propriedade multiplicativa vale para o produto, mas a soma não tem fórmula simples.",
-        "Esquecer o sinal (−1)^(i+j) nos cofatores, ou aplicar Sarrus em matrizes 4×4 (só vale para 3×3).",
-        "Em det(cA), multiplicar por c em vez de cⁿ. Uma matriz 3×3 com det 4 tem det(2A) = 8·4 = 32, não 8."
-      ],
-      "exercicios": [
-        {
-          "nivel": "fácil",
-          "q": "Calcule <span class=\"f\">det [[3, 2], [1, 4]]</span>.",
-          "r": "3·4 − 2·1 = 10."
-        },
-        {
-          "nivel": "médio",
-          "q": "Uma matriz 3×3 A tem det A = 4. Calcule det(2A) e det(A⁻¹).",
-          "r": "det(2A) = 2³·4 = 32. det(A⁻¹) = 1/4."
-        },
-        {
-          "nivel": "difícil",
-          "q": "Calcule <span class=\"f\">det [[1, 2, 3], [4, 5, 6], [7, 8, 10]]</span> por eliminação ou cofatores.",
-          "r": "Por cofatores na 1ª linha: 1(5·10 − 6·8) − 2(4·10 − 6·7) + 3(4·8 − 5·7) = 1·2 − 2·(−2) + 3·(−3) = 2 + 4 − 9 = −3. Por eliminação: L2 − 4L1 = (0, −3, −6); L3 − 7L1 = (0, −6, −11); L3 − 2L2 = (0, 0, 1). Produto da diagonal: 1·(−3)·1 = −3."
-        }
-      ],
-      "questoes": [
-        {
-          "q": "O determinante de uma matriz triangular com diagonal 2, 3, −1 é:",
-          "alts": [
-            "4",
-            "−6",
-            "6",
-            "0",
-            "5"
-          ],
-          "c": 1,
-          "com": "É o produto da diagonal: 2·3·(−1) = −6. Somar (4) é um erro comum."
-        },
-        {
-          "q": "Trocar duas linhas de uma matriz faz o determinante:",
-          "alts": [
-            "permanecer igual",
-            "ficar zero",
-            "dobrar",
-            "mudar de sinal",
-            "ficar inverso"
-          ],
-          "c": 3,
-          "com": "Trocar linhas inverte a orientação, e o det muda de sinal. Somar um múltiplo de uma linha a outra é que não altera nada."
-        },
-        {
-          "q": "Se <span class=\"f\">det A = 0</span>, então:",
-          "alts": [
-            "A é invertível",
-            "as colunas de A são LD",
-            "Ax = b sempre tem solução",
-            "A é a matriz nula",
-            "A⁻¹ = Aᵀ"
-          ],
-          "c": 1,
-          "com": "det A = 0 equivale a colunas LD, posto menor que n e A não invertível. Ax = b pode ter infinitas soluções ou nenhuma, mas não solução única."
-        },
-        {
-          "q": "Se A é 2×2 e <span class=\"f\">det A = 5</span>, então det(3A) vale:",
-          "alts": [
-            "15",
-            "135",
-            "75",
-            "25",
-            "45"
-          ],
-          "c": 4,
-          "com": "det(cA) = cⁿ det A = 3²·5 = 45. Escolher 15 é esquecer o expoente."
-        }
-      ],
-      "cards": [
-        {
-          "f": "Condição para A ser invertível",
-          "v": "det A ≠ 0."
-        },
-        {
-          "f": "Determinante de matriz triangular",
-          "v": "Produto dos elementos da diagonal."
-        },
-        {
-          "f": "det(AB)",
-          "v": "det A · det B."
-        },
-        {
-          "f": "Área do triângulo de vértices (0,0), (4,1), (2,5)",
-          "v": "½|4·5 − 1·2| = 9."
-        },
-        {
-          "f": "Interpretação geométrica de |det A|",
-          "v": "Fator pelo qual a transformação multiplica áreas (ou volumes)."
-        }
-      ],
-      "le": "Boldrini, Álgebra Linear, cap. 6 (determinantes); Strang, Álgebra Linear e Aplicações, cap. 4.",
-      "video": ""
-    },
-    {
-      "t": "Autovalores, autovetores e diagonalização",
-      "min": 30,
-      "intro": "Autovetores são as direções que uma transformação só estica ou comprime, sem girar. Achar essas direções simplifica problemas que parecem difíceis, de vibrações a dados de milhões de pontos.",
-      "secoes": [
-        {
-          "h": "Autovalores e autovetores",
-          "p": [
-            "Um vetor v ≠ 0 é autovetor de A com autovalor λ se <span class=\"f\">Av = λv</span>: a transformação só estica v por λ (inverte, se λ < 0; achata em zero, se λ = 0). O conjunto dos autovetores de λ, com o zero, é um subespaço, o autoespaço.",
-            "Como (A − λI)v = 0 precisa ter solução não nula, A − λI é singular: <span class=\"f\">det(A − λI) = 0</span>. Isso é o polinômio característico, de grau n, e suas raízes são os autovalores. Dois fatos úteis: a soma dos autovalores é o traço, e o produto é o determinante. Para cada λ, resolve-se (A − λI)v = 0 para ver os autovetores."
-          ]
-        },
-        {
-          "h": "Como calcular e propriedades",
-          "p": [
-            "Em 2×2, <span class=\"f\">λ² − (tr A)λ + det A = 0</span>. Em matrizes triangulares, os autovalores são os elementos da diagonal. Se A tem autovalor λ, então Aᵏ tem λᵏ, A⁻¹ tem 1/λ e A + cI tem λ + c, todos com o mesmo autovetor. A é singular se e somente se 0 é autovalor.",
-            "A multiplicidade algébrica de λ é a de sua raiz no polinômio característico; a geométrica é a dimensão do autoespaço, sempre menor ou igual à algébrica. Autovetores de autovalores distintos são sempre LI. Autovalores podem ser complexos: a rotação de 90° tem autovalores ±i, o que reflete que nenhum vetor real mantém a direção."
-          ]
-        },
-        {
-          "h": "Diagonalização e o teorema espectral",
-          "p": [
-            "A é diagonalizável se existem n autovetores LI. Com P tendo-os como colunas e D = diag(λ₁, …, λₙ), vale <span class=\"f\">A = PDP⁻¹</span>. Em outras palavras, na base de autovetores a transformação é só uma escala em cada eixo. Basta que os n autovalores sejam distintos; com autovalores repetidos, é preciso conferir a multiplicidade geométrica. [[1, 1], [0, 1]] não é diagonalizável: λ = 1 é duplo, mas há só um autovetor independente.",
-            "A grande utilidade é <span class=\"f\">Aᵏ = PDᵏP⁻¹</span>, pois elevar uma diagonal à potência é trivial. Define-se também <span class=\"f\">eᴬ = P eᴰ P⁻¹</span>, usada nos sistemas x′ = Ax. O teorema espectral diz que toda matriz simétrica real tem autovalores reais e autovetores ortogonais, <span class=\"f\">A = QΛQᵀ</span> com Q ortogonal (QᵀQ = I)."
-          ]
-        },
-        {
-          "h": "Aplicações",
-          "p": [
-            "Sequência de Fibonacci: <span class=\"f\">(Fₙ₊₁, Fₙ)ᵀ = M ⁿ (1, 0)ᵀ</span> com M = [[1, 1], [1, 0]]. Os autovalores são as raízes de λ² − λ − 1 = 0, ou seja, <span class=\"f\">φ = (1 + √5)/2 ≈ 1,618</span> e <span class=\"f\">(1 − √5)/2</span>, e dá a fórmula <span class=\"f\">Fₙ ≈ φⁿ/√5</span>. O crescimento é decidido pelo maior autovalor.",
-            "Em física, os modos normais de vibração de moléculas e estruturas são autovetores da matriz de rigidez, com frequências ligadas aos autovalores. Na mecânica quântica, observáveis são matrizes hermitianas, e os resultados de medida são seus autovalores. Em dados, a análise de componentes principais (PCA) diagonaliza a matriz de covariância e o PageRank do Google é o autovetor dominante de uma matriz de links."
-          ]
-        }
-      ],
-      "formulas": [
-        {
-          "f": "Av = λv,  v ≠ 0",
-          "d": "autovetor v com autovalor λ"
-        },
-        {
-          "f": "det(A − λI) = 0",
-          "d": "equação característica"
-        },
-        {
-          "f": "soma dos λ = tr A;  produto dos λ = det A",
-          "d": "relações entre traço, determinante e autovalores"
-        },
-        {
-          "f": "A = P D P⁻¹;  Aᵏ = P Dᵏ P⁻¹",
-          "d": "diagonalização e potências"
-        },
-        {
-          "f": "A = QΛQᵀ (A simétrica real)",
-          "d": "teorema espectral: Q ortogonal"
-        }
-      ],
-      "exemplos": [
-        {
-          "q": "Ache os autovalores e autovetores de <span class=\"f\">A = [[4, 1], [2, 3]]</span>.",
-          "r": "tr = 7 e det = 12 − 2 = 10, então λ² − 7λ + 10 = 0, com λ = 5 e λ = 2. Para λ = 5: (A − 5I) = [[−1, 1], [2, −2]] → v = (1, 1). Para λ = 2: [[2, 1], [2, 1]] → v = (1, −2). Teste: A(1, −2) = (4 − 2, 2 − 6) = (2, −4) = 2(1, −2). Como os autovalores são distintos, A = PDP⁻¹ com P = [[1, 1], [1, −2]] e D = diag(5, 2)."
-        },
-        {
-          "q": "Estime o 10º número de Fibonacci pela fórmula de autovalores.",
-          "r": "Aqui F₀ = 0, F₁ = 1, F₂ = 1, …, e F₁₀ = 55. Pela fórmula, Fₙ ≈ φⁿ/√5. Com φ² ≈ 2,618, φ⁴ ≈ 6,854, φ⁸ ≈ 46,98 e φ¹⁰ ≈ 122,99: F₁₀ ≈ 122,99/2,236 ≈ 55,0. O outro autovalor, (1 − √5)/2 ≈ −0,618, contribui com menos de 0,01 em n = 10, e por isso a aproximação é quase exata."
-        }
-      ],
-      "erros": [
-        "Aceitar v = 0 como autovetor. Por definição, v ≠ 0; λ = 0 pode ser autovalor, mas o vetor nulo nunca é autovetor.",
-        "Dizer que toda matriz é diagonalizável. [[1, 1], [0, 1]] tem autovalor duplo e um só autovetor independente, e falha.",
-        "Esquecer que P tem de ter os autovetores nas colunas, na mesma ordem dos autovalores da D. Trocar a ordem em D sem trocar P dá uma matriz diferente."
-      ],
-      "exercicios": [
-        {
-          "nivel": "fácil",
-          "q": "Ache os autovalores, o traço e o determinante de <span class=\"f\">diag(3, −2, 5)</span>.",
-          "r": "Autovalores 3, −2, 5 (diagonal). Traço 6 (soma) e det −30 (produto)."
-        },
-        {
-          "nivel": "médio",
-          "q": "Ache os autovalores e autovetores de <span class=\"f\">[[1, 2], [2, 1]]</span>.",
-          "r": "tr = 2, det = −3: λ² − 2λ − 3 = 0, λ = 3 e −1. Para λ = 3: v = (1, 1). Para λ = −1: v = (1, −1). São ortogonais, como diz o teorema espectral."
-        },
-        {
-          "nivel": "difícil",
-          "q": "A matriz <span class=\"f\">[[2, 1], [0, 2]]</span> é diagonalizável?",
-          "r": "Autovalor λ = 2 duplo (triangular). A − 2I = [[0, 1], [0, 0]] tem posto 1, então o núcleo tem dimensão 1: só um autovetor independente, (1, 0). Não há base de autovetores, e A não é diagonalizável."
-        }
-      ],
-      "questoes": [
-        {
-          "q": "Uma matriz 2×2 tem traço 5 e determinante 6. Seus autovalores são:",
-          "alts": [
-            "1 e 6",
-            "2 e 3",
-            "−2 e −3",
-            "5 e 6",
-            "0 e 5"
-          ],
-          "c": 1,
-          "com": "λ² − 5λ + 6 = 0 → (λ − 2)(λ − 3) = 0. Soma = 5 e produto = 6."
-        },
-        {
-          "q": "Uma matriz n×n é diagonalizável se, e somente se, tem:",
-          "alts": [
-            "det ≠ 0",
-            "autovalores reais",
-            "n autovetores linearmente independentes",
-            "autovalores todos iguais",
-            "n autovalores distintos, e só nesse caso"
-          ],
-          "c": 2,
-          "com": "É a condição exata. Autovalores distintos garantem a diagonalização, mas autovalores repetidos também podem permitir (a identidade, por exemplo)."
-        },
-        {
-          "q": "A matriz A é singular se e somente se:",
-          "alts": [
-            "tr A = 0",
-            "0 é autovalor de A",
-            "A é simétrica",
-            "1 é autovalor de A",
-            "os autovalores são complexos"
-          ],
-          "c": 1,
-          "com": "det A é o produto dos autovalores, e é zero exatamente quando algum autovalor é 0. Traço zero não implica singular."
-        },
-        {
-          "q": "A tem autovalores 2 e 3. Os autovalores de <span class=\"f\">A³</span> são:",
-          "alts": [
-            "6 e 9",
-            "5 e 6",
-            "2 e 3",
-            "8 e 27",
-            "8 e 9"
-          ],
-          "c": 3,
-          "com": "Aᵏ tem autovalores λᵏ: 2³ = 8 e 3³ = 27. Com A = PDP⁻¹, A³ = PD³P⁻¹."
-        }
-      ],
-      "cards": [
-        {
-          "f": "Definição de autovetor",
-          "v": "v ≠ 0 com Av = λv."
-        },
-        {
-          "f": "Como achar os autovalores",
-          "v": "Resolver det(A − λI) = 0."
-        },
-        {
-          "f": "Soma e produto dos autovalores",
-          "v": "Soma = traço; produto = determinante."
-        },
-        {
-          "f": "Fórmula de diagonalização",
-          "v": "A = PDP⁻¹, com P = autovetores nas colunas e D = diag(autovalores)."
-        },
-        {
-          "f": "Propriedade das matrizes simétricas reais",
-          "v": "Autovalores reais e autovetores ortogonais (teorema espectral)."
-        }
-      ],
-      "le": "Boldrini, Álgebra Linear, cap. 7 (autovalores e autovetores); Strang, Álgebra Linear e Aplicações, cap. 5 e 6.",
-      "video": ""
+     "h": "Aplicação: circuitos e balanceamento",
+     "p": [
+      "As leis de Kirchhoff transformam um circuito com várias malhas num sistema linear nas correntes: uma equação por malha (soma das tensões igual a zero) e uma por nó (a soma das correntes é zero). Um circuito de 3 malhas vira um sistema 3×3, que o computador resolve por eliminação em milissegundos.",
+      "O balanceamento de uma reação química também é um sistema: cada elemento dá uma equação linear nos coeficientes estequiométricos. O mesmo vale para o equilíbrio de forças numa estrutura, o ajuste de curvas e as simulações de elementos finitos, que resolvem sistemas com milhões de incógnitas usando variações da eliminação (decomposição LU).",
+      "Num circuito de duas malhas que compartilham um resistor de 2 Ω, com resistores externos de 1 Ω e 3 Ω e fontes de 10 V e 4 V, as correntes de malha obedecem a <span class=\"f\">3i₁ − 2i₂ = 10</span> e <span class=\"f\">−2i₁ + 5i₂ = −4</span>. Resolvendo, <span class=\"f\">i₁ = 42/11 ≈ 3,82 A</span> e <span class=\"f\">i₂ = 8/11 ≈ 0,73 A</span>. Substituindo na segunda equação, −84/11 + 40/11 = −4, o que confere."
+     ]
     }
-  ]
+   ],
+   "formulas": [
+    {
+     "f": "Ax = b",
+     "d": "forma matricial de um sistema linear"
+    },
+    {
+     "f": "posto(A) = posto([A|b])",
+     "d": "condição para o sistema ter solução"
+    },
+    {
+     "f": "(AB)ᵀ = BᵀAᵀ;  (AB)⁻¹ = B⁻¹A⁻¹",
+     "d": "a ordem se inverte"
+    },
+    {
+     "f": "A⁻¹ = 1/(ad − bc) · [[d, −b], [−c, a]]",
+     "d": "inversa de uma matriz 2×2"
+    },
+    {
+     "f": "n = posto + variáveis livres",
+     "d": "contagem de graus de liberdade da solução"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva: x + 2y + z = 4;  2x + y − z = 2;  x − y + 2z = 2.",
+     "r": "L2 − 2L1: −3y − 3z = −6, ou seja, y + z = 2. L3 − L1: −3y + z = −2. Da primeira, y = 2 − z; na segunda, −6 + 3z + z = −2, então z = 1. Daí y = 1 e x = 4 − 2 − 1 = 1. Solução única (1, 1, 1): verifique em cada equação."
+    },
+    {
+     "q": "Resolva: x + y + z = 3;  2x + 2y + 3z = 8.",
+     "r": "L2 − 2L1: z = 2. Fica x + y = 1. Há 3 incógnitas e posto 2, então 1 variável livre: com y = t, x = 1 − t. Solução: (1 − t, t, 2), uma reta de soluções em R³."
+    }
+   ],
+   "erros": [
+    "Multiplicar matrizes na ordem errada ou assumir AB = BA. Isso falha até em 2×2 e invalida 'fórmulas' do tipo (A + B)² = A² + 2AB + B².",
+    "Escalonar mexendo só no lado esquerdo e esquecer o vetor b: as operações valem para a linha inteira da matriz aumentada.",
+    "Achar que 'mais incógnitas que equações' implica infinitas soluções. Pode ser impossível (se uma linha ficar 0 = c), então verifique a consistência antes."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Resolva <span class=\"f\">2x + y = 5, x − y = 1</span>.",
+     "r": "Somando as equações: 3x = 6, x = 2. Então y = 1."
+    },
+    {
+     "nivel": "médio",
+     "q": "Ache a inversa de <span class=\"f\">A = [[2, 1], [5, 3]]</span>.",
+     "r": "det = 2·3 − 1·5 = 1. A⁻¹ = [[3, −1], [−5, 2]]. Teste: A·A⁻¹ tem linhas (6 − 5, −2 + 2) = (1, 0) e (15 − 15, −5 + 6) = (0, 1)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "O sistema <span class=\"f\">x + y + z = 1, x + 2y + 3z = 2, 2x + 3y + az = b</span>. Para quais a e b há infinitas soluções?",
+     "r": "L3 − L1 − L2: (a − 4)z = b − 3. Se a ≠ 4, solução única. Se a = 4 e b ≠ 3, impossível. Se a = 4 e b = 3, a linha zera e há infinitas soluções (z livre)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um sistema 3×3 com posto da matriz de coeficientes igual a 2 e consistente tem:",
+     "alts": [
+      "solução única",
+      "nenhuma solução",
+      "infinitas soluções",
+      "exatamente duas soluções",
+      "só a solução nula"
+     ],
+     "c": 2,
+     "com": "Posto 2 com 3 incógnitas deixa 1 variável livre: infinitas soluções. Nunca há exatamente duas soluções num sistema linear."
+    },
+    {
+     "q": "A transposta do produto, <span class=\"f\">(AB)ᵀ</span>, é:",
+     "alts": [
+      "AᵀBᵀ",
+      "BᵀAᵀ",
+      "ABᵀ",
+      "BAᵀ",
+      "(BA)ᵀ"
+     ],
+     "c": 1,
+     "com": "A transposição inverte a ordem, como a inversa. AᵀBᵀ costuma estar mal-definida em dimensões diferentes e é a pegadinha."
+    },
+    {
+     "q": "Para <span class=\"f\">A = [[1, 2], [0, 1]]</span> e <span class=\"f\">B = [[1, 0], [3, 1]]</span>, AB é:",
+     "alts": [
+      "[[1, 2], [3, 1]]",
+      "[[7, 2], [3, 1]]",
+      "[[1, 0], [0, 1]]",
+      "[[4, 2], [3, 1]]",
+      "[[7, 0], [3, 1]]"
+     ],
+     "c": 1,
+     "com": "Linha 1: (1·1 + 2·3, 1·0 + 2·1) = (7, 2). Linha 2: (0·1 + 1·3, 0·0 + 1·1) = (3, 1). Multiplicar elemento a elemento é erro comum."
+    },
+    {
+     "q": "A matriz <span class=\"f\">[[1, 2], [2, 4]]</span>:",
+     "alts": [
+      "é invertível, com det = 8",
+      "é invertível, com det = 0",
+      "não é invertível, com det = 0",
+      "não é invertível, com det = 8",
+      "é a identidade"
+     ],
+     "c": 2,
+     "com": "det = 1·4 − 2·2 = 0, e a segunda linha é o dobro da primeira. Matriz com det 0 não tem inversa."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Operações elementares com linhas",
+     "v": "Trocar linhas; multiplicar por número não nulo; somar a uma linha um múltiplo de outra."
+    },
+    {
+     "f": "Posto de uma matriz",
+     "v": "Número de pivôs na forma escalonada (dimensão do espaço-coluna)."
+    },
+    {
+     "f": "Quando Ax = b tem solução única?",
+     "v": "Quando posto(A) = nº de incógnitas e o sistema é consistente."
+    },
+    {
+     "f": "Fórmula da inversa 2×2",
+     "v": "A⁻¹ = 1/(ad − bc) · [[d, −b], [−c, a]]."
+    },
+    {
+     "f": "Condição para AB existir",
+     "v": "Colunas de A = linhas de B."
+    }
+   ],
+   "le": "Boldrini, Álgebra Linear, cap. 1 (matrizes e sistemas); Strang, Álgebra Linear e Aplicações, cap. 1.",
+   "video": ""
+  },
+  {
+   "t": "Espaços vetoriais e bases",
+   "min": 28,
+   "intro": "A ideia de vetor vai além de setas: polinômios, funções e matrizes também se somam e se multiplicam por números. Entender espaços vetoriais é entender o que há de comum entre eles.",
+   "secoes": [
+    {
+     "h": "Espaços e subespaços",
+     "p": [
+      "Um espaço vetorial é um conjunto em que somar vetores e multiplicar por escalar fazem sentido e obedecem às regras usuais (comutatividade, existência do zero, distributividade, etc.). Exemplos: Rⁿ, o conjunto Pₙ dos polinômios de grau ≤ n, as matrizes m×n e as funções contínuas em [0, 1]. A aritmética muda de objeto, mas a estrutura é a mesma.",
+      "Um subespaço é um subconjunto que é espaço vetorial por si: precisa conter o zero e ser fechado na soma e na multiplicação por escalar. Retas e planos pela origem são subespaços de R³; uma reta que não passa pela origem, não. Teste rápido: se o zero não está, não é subespaço.",
+      "Exemplo: as matrizes 2×2 de traço zero formam subespaço (a soma de duas delas tem traço zero), com base <span class=\"f\">{[[1, 0], [0, −1]], [[0, 1], [0, 0]], [[0, 0], [1, 0]]}</span> e dimensão 3. Já o conjunto das matrizes invertíveis não é subespaço: a nula não é invertível, e a soma de duas invertíveis pode ser singular (A + (−A) = 0). Perguntar qual propriedade falha é a melhor forma de achar contraexemplos."
+     ]
+    },
+    {
+     "h": "Independência linear, geração e base",
+     "p": [
+      "Vetores v₁, …, vₖ são linearmente independentes (LI) se a única combinação <span class=\"f\">c₁v₁ + … + cₖvₖ = 0</span> é a trivial (todos c = 0). Se algum for combinação dos outros, são dependentes (LD). O conjunto gera o espaço se todo vetor é combinação deles. Em Rⁿ, para testar, monte a matriz com os vetores nas colunas e calcule o posto.",
+      "Uma base é um conjunto LI que gera o espaço: nem vetores sobrando (dependência), nem faltando (não geração). Todas as bases têm o mesmo número de vetores, a dimensão. Num espaço de dimensão n, n vetores LI já formam base, e mais de n são sempre LD. Em R³, 4 vetores quaisquer são LD.",
+      "Dada uma base B, cada vetor tem coordenadas únicas, os coeficientes da combinação. A mesma seta tem coordenadas diferentes em bases diferentes, o que é essencial depois: escolher a base certa simplifica o problema."
+     ]
+    },
+    {
+     "h": "Subespaços fundamentais e posto-nulidade",
+     "p": [
+      "Associados a uma matriz A (m×n) há quatro subespaços. O espaço-coluna é o gerado pelas colunas (as imagens possíveis de Ax), com dimensão igual ao posto; o núcleo é o conjunto das soluções de Ax = 0, de dimensão chamada de nulidade. O posto-linha é igual ao posto-coluna, resultado nada óbvio.",
+      "O teorema do posto-nulidade diz <span class=\"f\">posto(A) + nulidade(A) = n</span>, em que n é o número de colunas. Dos n graus de liberdade, uma parte é 'usada' pelo posto, e o resto são as variáveis livres, que descrevem o núcleo. A soma e a interseção de subespaços seguem <span class=\"f\">dim(U + W) = dim U + dim W − dim(U ∩ W)</span>.",
+      "Exemplo de cálculo: em <span class=\"f\">A = [[1, 2, 0], [0, 0, 1]]</span>, os pivôs estão nas colunas 1 e 3, então o posto é 2, o espaço-coluna é todo o R² (as colunas 1 e 3 formam base) e a nulidade é 3 − 2 = 1. O núcleo vem de x + 2y = 0 e z = 0, e é gerado por (−2, 1, 0). Regra geral: as colunas pivô de A (na matriz original) formam base do espaço-coluna, e as variáveis livres dão a base do núcleo."
+     ]
+    },
+    {
+     "h": "Aplicação: soluções de EDOs, funções e quântica",
+     "p": [
+      "O conjunto das soluções de y″ + y = 0 é um espaço vetorial de dimensão 2 (a ordem da equação), com base {cos t, sen t}. Isso é o princípio da superposição: soma de soluções é solução, e toda solução é combinação das duas básicas.",
+      "Em física, o estado de um sistema quântico é um vetor de um espaço vetorial (de dimensão finita ou não), e a escolha de uma base corresponde à escolha do que se mede. Na série de Fourier, sen nx e cos nx formam uma base do espaço das funções periódicas, e as 'coordenadas' são os coeficientes de Fourier.",
+      "A mudança de base é o ponto operacional: se B = {b₁, b₂} é base de R² e P tem b₁ e b₂ nas colunas, então <span class=\"f\">v = P[v]_B</span> e <span class=\"f\">[v]_B = P⁻¹v</span>. Em engenharia, muda-se de base para desacoplar um problema (modos de vibração); em computação gráfica, para ir do referencial do objeto ao do mundo. O vetor não muda; só os números que o descrevem."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "c₁v₁ + … + cₖvₖ = 0 ⇒ todos cᵢ = 0",
+     "d": "definição de independência linear"
+    },
+    {
+     "f": "dim V = nº de vetores de uma base",
+     "d": "dimensão: o mesmo número para qualquer base"
+    },
+    {
+     "f": "posto(A) + nulidade(A) = n",
+     "d": "n = nº de colunas de A"
+    },
+    {
+     "f": "dim(U + W) = dim U + dim W − dim(U ∩ W)",
+     "d": "dimensão da soma de subespaços"
+    },
+    {
+     "f": "v = c₁b₁ + … + cₙbₙ ⇒ [v]<sub>B</sub> = (c₁, …, cₙ)",
+     "d": "coordenadas de v na base B"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Os vetores <span class=\"f\">v₁ = (1, 2, 3), v₂ = (0, 1, 1), v₃ = (1, 3, 4)</span> são LI?",
+     "r": "Note que v₁ + v₂ = (1, 3, 4) = v₃. Então v₁ + v₂ − v₃ = 0, uma combinação não trivial: são LD. Eles geram só um plano (dimensão 2), com base {v₁, v₂}."
+    },
+    {
+     "q": "Ache uma base do núcleo de <span class=\"f\">A = [[1, 2, 3], [2, 4, 6]]</span>.",
+     "r": "Escalonando, L2 − 2L1 = 0: só resta x + 2y + 3z = 0, posto 1. Posto + nulidade = 3, então a nulidade é 2. Com y = s e z = t livres: x = −2s − 3t, ou seja, (x, y, z) = s(−2, 1, 0) + t(−3, 0, 1). Base do núcleo: {(−2, 1, 0), (−3, 0, 1)}."
+    }
+   ],
+   "erros": [
+    "Achar que um conjunto com o vetor nulo, ou com o dobro de outro, pode ser LI. Qualquer conjunto com o 0 é LD, e v e 2v são dependentes.",
+    "Confundir 'gerar' com 'ser LI': 4 vetores podem gerar o R³ e ser LD; para ser base precisa das duas coisas.",
+    "Dar como subespaço um conjunto definido por uma equação não homogênea, como x + y = 1. Falta o zero e o fechamento na soma."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "O conjunto <span class=\"f\">{(x, y, z) : x + y + z = 0}</span> é subespaço de R³? Qual a dimensão?",
+     "r": "Sim: contém 0, e soma e múltiplos continuam satisfazendo a equação. Uma equação independente em R³ deixa dimensão 3 − 1 = 2 (um plano pela origem)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Os vetores <span class=\"f\">(1, 2, 0), (0, 1, 1), (1, 0, 1)</span> formam base de R³?",
+     "r": "Calculamos det de [[1, 2, 0], [0, 1, 1], [1, 0, 1]] = 1(1·1 − 1·0) − 2(0·1 − 1·1) + 0 = 1 + 2 = 3 ≠ 0. São LI e, como são 3 em R³, formam base."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Qual a dimensão do espaço das matrizes 2×2 simétricas? Dê uma base.",
+     "r": "Uma matriz simétrica é [[a, b], [b, c]] = a·E₁₁ + b·(E₁₂ + E₂₁) + c·E₂₂. Base: {E₁₁, E₁₂ + E₂₁, E₂₂}. Dimensão 3."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "O conjunto <span class=\"f\">{(x, y) ∈ R² : y = x + 1}</span> é:",
+     "alts": [
+      "subespaço de dimensão 1",
+      "subespaço de dimensão 2",
+      "um subespaço, mas só em R³",
+      "não é subespaço (não contém a origem)",
+      "o próprio R²"
+     ],
+     "c": 3,
+     "com": "Em (0, 0), y = 0 ≠ 1: a origem não pertence. É uma reta paralela à y = x, mas deslocada, e retas assim não são subespaços."
+    },
+    {
+     "q": "A dimensão de <span class=\"f\">P₃</span> (polinômios de grau ≤ 3) é:",
+     "alts": [
+      "3",
+      "4",
+      "5",
+      "infinita",
+      "2"
+     ],
+     "c": 1,
+     "com": "Base {1, x, x², x³}: 4 vetores. O erro típico é responder 3 (o grau), esquecendo o termo constante."
+    },
+    {
+     "q": "Uma matriz 3×5 tem posto 2. A dimensão do núcleo é:",
+     "alts": [
+      "2",
+      "1",
+      "5",
+      "0",
+      "3"
+     ],
+     "c": 4,
+     "com": "Posto + nulidade = nº de colunas = 5, então nulidade = 3. Usar o nº de linhas (3) em vez do de colunas leva a 1."
+    },
+    {
+     "q": "Cinco vetores de <span class=\"f\">R⁴</span> são sempre:",
+     "alts": [
+      "LI",
+      "uma base",
+      "LD",
+      "iguais",
+      "geradores de R⁵"
+     ],
+     "c": 2,
+     "com": "A dimensão é 4, e mais de 4 vetores são sempre LD. Podem gerar o R⁴, mas não formam base."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Subespaço: três condições",
+     "v": "Contém o zero; fechado na soma; fechado na multiplicação por escalar."
+    },
+    {
+     "f": "Base de um espaço",
+     "v": "Conjunto LI que gera o espaço."
+    },
+    {
+     "f": "Teorema do posto-nulidade",
+     "v": "posto(A) + nulidade(A) = número de colunas."
+    },
+    {
+     "f": "Dimensão de Rⁿ e de Pₙ",
+     "v": "dim Rⁿ = n; dim Pₙ = n + 1."
+    },
+    {
+     "f": "Coordenadas de (4, 5) na base {(1, 1), (1, −1)}",
+     "v": "a + b = 4 e a − b = 5: (9/2, −1/2)."
+    }
+   ],
+   "le": "Boldrini, Álgebra Linear, cap. 4 (espaços vetoriais); Strang, Álgebra Linear e Aplicações, cap. 2.",
+   "video": ""
+  },
+  {
+   "t": "Transformações lineares",
+   "min": 28,
+   "intro": "Rotações, projeções, escalas, derivadas: boa parte do que se faz com vetores é linear. Uma transformação linear é, em dimensão finita, uma matriz, e entender a matriz como uma 'máquina' que age em vetores é o centro da disciplina.",
+   "secoes": [
+    {
+     "h": "Definição e exemplos",
+     "p": [
+      "Uma função T: V → W é linear se <span class=\"f\">T(u + v) = T(u) + T(v)</span> e <span class=\"f\">T(cv) = cT(v)</span>. Consequências imediatas: T(0) = 0 e retas pela origem vão em retas (ou no ponto 0). Uma translação não é linear, pois move a origem, e <span class=\"f\">(x, y) ↦ (x + 1, y)</span> é o exemplo clássico a evitar.",
+      "Exemplos: rotação no plano, projeção ortogonal sobre uma reta, reflexão, cisalhamento e escalas. Em espaços de funções, a derivada e a integral também são lineares, e é por isso que as equações diferenciais lineares têm o princípio da superposição.",
+      "Na prática, T é linear se cada componente da saída é combinação linear das componentes de entrada, sem termos constantes, produtos ou funções não lineares. Assim, (x, y) ↦ (x + y, 2x) é linear; (x, y) ↦ (xy, x) e (x, y) ↦ (x², y) não são. Um caso sutil é |x|: não é linear, pois |−1 + 1| = 0 ≠ |−1| + |1| = 2."
+     ]
+    },
+    {
+     "h": "A matriz de uma transformação",
+     "p": [
+      "Em dimensão finita, T fica determinada pelas imagens da base. Se e₁, …, eₙ é a base canônica, a matriz de T tem como colunas T(e₁), …, T(eₙ), e T(x) = Ax. A composição de transformações corresponde ao produto de matrizes: <span class=\"f\">(S∘T)(x) = (SA_T)x</span>, na ordem em que se lê a composição, da direita para a esquerda.",
+      "A rotação anti-horária de ângulo θ no plano tem matriz <span class=\"f\">[[cos θ, −sen θ], [sen θ, cos θ]]</span>, pois T(e₁) = (cos θ, sen θ) e T(e₂) = (−sen θ, cos θ). A matriz depende da base: se P muda de base, a nova matriz é <span class=\"f\">P⁻¹AP</span> (matrizes semelhantes representam a mesma transformação).",
+      "Exemplo com polinômios: a derivada D: P₂ → P₁, com bases {1, x, x²} e {1, x}, tem matriz <span class=\"f\">[[0, 1, 0], [0, 0, 2]]</span>, pois D(1) = 0, D(x) = 1 e D(x²) = 2x. Aplicada a 3 + 5x + 4x², de coordenadas (3, 5, 4), dá (5, 8), ou seja, 5 + 8x, que de fato é a derivada. A matriz traduz o cálculo em álgebra."
+     ]
+    },
+    {
+     "h": "Núcleo, imagem e isomorfismos",
+     "p": [
+      "O núcleo <span class=\"f\">N(T) = {v : T(v) = 0}</span> reúne os vetores 'achatados' em zero, e a imagem é o conjunto dos valores atingidos. Ambos são subespaços. O teorema fundamental: <span class=\"f\">dim V = dim N(T) + dim Im(T)</span>. Se há um núcleo grande, a imagem é pequena, e vice-versa.",
+      "T é injetora se e somente se N(T) = {0}. É sobrejetora se Im(T) = W. Se é as duas coisas, é um isomorfismo, e a matriz é quadrada e invertível. Daí vem uma ideia poderosa: todo espaço de dimensão n se comporta como Rⁿ, e por isso o estudo de Rⁿ basta em dimensão finita.",
+      "Exemplo: a projeção P(x, y, z) = (x, y, 0) sobre o plano xy tem núcleo igual ao eixo z (dimensão 1) e imagem igual ao plano xy (dimensão 2), e 3 = 1 + 2. Não é injetora (muitos pontos têm a mesma sombra) nem sobrejetora (nada sai do plano). Já a rotação em R³ tem núcleo {0} e imagem R³: é um isomorfismo, e a inversa é a rotação no sentido contrário."
+     ]
+    },
+    {
+     "h": "Aplicações",
+     "p": [
+      "Na computação gráfica, cada movimento de objeto 3D é um produto de matrizes (rotação, escala, projeção). Compor 10 transformações é multiplicar 10 matrizes e aplicar o resultado a milhões de vértices, e a ordem do produto importa.",
+      "Na mecânica de corpos rígidos, o momento angular é <span class=\"f\">L = Iω</span>, com I o tensor de inércia, uma transformação linear de R³ em R³; L e ω só são paralelos nos eixos principais, os autovetores de I. A derivada, vista como operador linear nos polinômios, tem núcleo formado pelas constantes.",
+      "Em dimensão infinita, a transformação linear central é a derivada. No espaço de todos os polinômios, ela é sobrejetora (todo polinômio é derivada de outro), mas tem núcleo não nulo (as constantes). Em mecânica quântica, observáveis são operadores lineares em espaços de funções, e o comutador <span class=\"f\">AB − BA</span> diz se dois deles podem ser medidos juntos: posição e momento não comutam, e disso nasce o princípio da incerteza."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "T(u + v) = T(u) + T(v);  T(cv) = cT(v)",
+     "d": "definição de linearidade"
+    },
+    {
+     "f": "[T] = [T(e₁) | T(e₂) | … | T(eₙ)]",
+     "d": "a matriz tem como colunas as imagens da base"
+    },
+    {
+     "f": "R<sub>θ</sub> = [[cos θ, −sen θ], [sen θ, cos θ]]",
+     "d": "rotação anti-horária por θ"
+    },
+    {
+     "f": "dim V = dim N(T) + dim Im(T)",
+     "d": "teorema do núcleo e da imagem"
+    },
+    {
+     "f": "[T]<sub>B′</sub> = P⁻¹ A P",
+     "d": "mudança de base (semelhança)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Seja <span class=\"f\">T(x, y) = (2x + y, x − y, 3y)</span>. Ache a matriz, o núcleo e a dimensão da imagem.",
+     "r": "T(e₁) = (2, 1, 0) e T(e₂) = (1, −1, 3), então a matriz é [[2, 1], [1, −1], [0, 3]] (3×2). Núcleo: 2x + y = 0, x − y = 0, 3y = 0 dá x = y = 0, só o vetor nulo. Pelo teorema, dim Im = 2 − 0 = 2: a imagem é um plano em R³. T é injetora, mas não sobrejetora."
+    },
+    {
+     "q": "Componha a rotação de 90° (anti-horária) R com a reflexão S no eixo x, aplicando primeiro R. Calcule (S∘R)(1, 2).",
+     "r": "R = [[0, −1], [1, 0]] e S = [[1, 0], [0, −1]]. S∘R = SR = [[0, −1], [−1, 0]]. Aplicado a (1, 2): (−2, −1). Confira passo a passo: R(1, 2) = (−2, 1) e S(−2, 1) = (−2, −1). A composição é a reflexão na reta y = −x."
+    }
+   ],
+   "erros": [
+    "Dizer que uma função é linear porque o gráfico é 'uma reta', como f(x) = 2x + 1. Linear exige f(0) = 0; esta é afim.",
+    "Montar a matriz com as imagens nas linhas em vez de nas colunas, o que dá a transposta.",
+    "Compor transformações na ordem errada: (S∘T) aplica T primeiro, e na matriz o produto é SA_T, não A_T S."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Ache a matriz de <span class=\"f\">T(x, y) = (x + y, 2x)</span> e calcule T(3, 1).",
+     "r": "T(e₁) = (1, 2), T(e₂) = (1, 0). Matriz: [[1, 1], [2, 0]]. T(3, 1) = (4, 6)."
+    },
+    {
+     "nivel": "médio",
+     "q": "T é linear com <span class=\"f\">T(1, 0) = (2, 1)</span> e <span class=\"f\">T(0, 1) = (−1, 3)</span>. Calcule T(2, −3).",
+     "r": "T(2, −3) = 2T(e₁) − 3T(e₂) = (4, 2) − (−3, 9) = (7, −7)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Para <span class=\"f\">T(x, y, z) = (x + y, y + z)</span>, ache o núcleo e a imagem. Verifique o teorema.",
+     "r": "Núcleo: x = −y e z = −y, então N = {t(−1, 1, −1)}, dimensão 1. Imagem: as colunas (1, 0), (1, 1), (0, 1) geram R², dimensão 2. 3 = 1 + 2."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual transformação NÃO é linear?",
+     "alts": [
+      "T(x, y) = (2x, 3y)",
+      "T(x, y) = (y, x)",
+      "T(x, y) = (x + 1, y)",
+      "T(x, y) = (x + y, 0)",
+      "T(x, y) = (0, 0)"
+     ],
+     "c": 2,
+     "com": "T(0, 0) = (1, 0) ≠ (0, 0), então a origem não fica fixa, e não é linear (é uma translação). T(0) = 0 é condição necessária."
+    },
+    {
+     "q": "A rotação de 90° anti-horária leva (1, 0) em:",
+     "alts": [
+      "(1, 0)",
+      "(0, −1)",
+      "(−1, 0)",
+      "(0, 1)",
+      "(1, 1)"
+     ],
+     "c": 3,
+     "com": "A primeira coluna da matriz [[0, −1], [1, 0]] é (0, 1). O sentido anti-horário leva o eixo x ao eixo y positivo."
+    },
+    {
+     "q": "T: R⁵ → R³ é sobrejetora. A dimensão do núcleo é:",
+     "alts": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "5"
+     ],
+     "c": 2,
+     "com": "dim Im = 3 e 5 = dim N + 3, então dim N = 2. O núcleo nunca é zero aqui, pois dim R⁵ > dim R³."
+    },
+    {
+     "q": "A projeção ortogonal sobre o eixo x tem matriz [[1, 0], [0, 0]] e satisfaz:",
+     "alts": [
+      "P² = I",
+      "P² = P",
+      "P² = 0",
+      "P = Pᵀ = I",
+      "P⁻¹ = P"
+     ],
+     "c": 1,
+     "com": "Projetar duas vezes é o mesmo que projetar uma vez: P² = P. P é singular (det 0), então não há inversa."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Condição de linearidade",
+     "v": "T(u + v) = T(u) + T(v) e T(cv) = cT(v)."
+    },
+    {
+     "f": "Como montar a matriz de T",
+     "v": "Colunas = T(e₁), …, T(eₙ)."
+    },
+    {
+     "f": "Núcleo de T",
+     "v": "N(T) = {v : T(v) = 0}."
+    },
+    {
+     "f": "T injetora ⇔",
+     "v": "N(T) = {0}."
+    },
+    {
+     "f": "Matriz de rotação por θ",
+     "v": "[[cos θ, −sen θ], [sen θ, cos θ]]"
+    }
+   ],
+   "le": "Boldrini, Álgebra Linear, cap. 5 (transformações lineares); Strang, Álgebra Linear e Aplicações, cap. 2.",
+   "video": ""
+  },
+  {
+   "t": "Determinantes",
+   "min": 24,
+   "intro": "O determinante é um número que resume uma matriz quadrada: diz se ela é invertível e por quanto ela multiplica áreas e volumes. Aparece de novo em autovalores, Jacobianos e na regra de Cramer.",
+   "secoes": [
+    {
+     "h": "O que o determinante mede",
+     "p": [
+      "Em 2×2, <span class=\"f\">det [[a, b], [c, d]] = ad − bc</span> é a área (com sinal) do paralelogramo formado pelas colunas. Em 3×3, é o volume com sinal do paralelepípedo. O sinal indica se a transformação preserva ou inverte a orientação (um espelhamento tem det negativo). Se as colunas são LD, o paralelepípedo é achatado, e det = 0.",
+      "Daí o resultado central: A é invertível se e somente se det A ≠ 0. Equivalentemente, Ax = 0 só tem a solução nula, as colunas são LI, o posto é n e T(x) = Ax é injetora. Todas essas condições dizem a mesma coisa, e o determinante é o jeito mais rápido de testar numa matriz pequena.",
+      "Exemplo geométrico: as colunas (3, 0) e (1, 2) formam um paralelogramo de área |3·2 − 0·1| = 6. A transformação associada multiplica qualquer área por 6, então um círculo de área π vira uma elipse de área 6π. Trocando a ordem das colunas, o det vira −6: mesma área, orientação invertida. Em 3D, uma rotação tem det = 1 (preserva volume e orientação) e uma reflexão tem det = −1."
+     ]
+    },
+    {
+     "h": "Propriedades e cálculo por eliminação",
+     "p": [
+      "O determinante é linear em cada linha (separadamente). Trocar duas linhas muda o sinal; multiplicar uma linha por c multiplica o det por c; somar a uma linha um múltiplo de outra não altera nada. Matriz com duas linhas iguais ou uma linha nula tem det 0. Em matriz triangular, o det é o produto da diagonal.",
+      "Valem também <span class=\"f\">det(AB) = det A · det B</span>, <span class=\"f\">det Aᵀ = det A</span>, <span class=\"f\">det A⁻¹ = 1/det A</span> e <span class=\"f\">det(cA) = cⁿ det A</span> (n é a ordem, pois c multiplica cada uma das n linhas). Observe que det(A + B) ≠ det A + det B em geral. O método eficiente é escalonar, controlando os sinais das trocas, e multiplicar a diagonal: cerca de n³ operações.",
+      "Exemplo: para <span class=\"f\">det [[1, 2, 3], [2, 5, 7], [1, 1, 4]]</span>, faça L2 − 2L1 = (0, 1, 1), L3 − L1 = (0, −1, 1) e L3 + L2 = (0, 0, 2). Nenhuma troca de linha foi feita, então det = 1·1·2 = 2. Por cofatores: 1(20 − 7) − 2(8 − 7) + 3(2 − 5) = 13 − 2 − 9 = 2. A eliminação é bem mais curta a partir de 4×4."
+     ]
+    },
+    {
+     "h": "Cofatores, inversa e regra de Cramer",
+     "p": [
+      "A expansão de Laplace desenvolve o determinante por uma linha ou coluna: <span class=\"f\">det A = Σ aᵢⱼ Cᵢⱼ</span>, com cofator <span class=\"f\">Cᵢⱼ = (−1)^(i+j) Mᵢⱼ</span> e Mᵢⱼ o determinante da submatriz sem a linha i e coluna j. Escolha a linha ou coluna com mais zeros. A fórmula de Sarrus vale só para 3×3.",
+      "A inversa pode ser escrita como <span class=\"f\">A⁻¹ = adj(A)/det A</span>, em que adj(A) é a transposta da matriz de cofatores. A regra de Cramer resolve Ax = b com <span class=\"f\">xᵢ = det(Aᵢ)/det A</span>, em que Aᵢ é A com a coluna i trocada por b. Ambas são bonitas para teoria e para matrizes 2×2 e 3×3, mas lentas demais para matrizes grandes (a expansão tem n! termos).",
+      "A adjunta em 2×2: os cofatores de [[a, b], [c, d]] são C₁₁ = d, C₁₂ = −c, C₂₁ = −b e C₂₂ = a, e a adjunta (transposta da matriz de cofatores) é [[d, −b], [−c, a]]. Dividindo por det = ad − bc, volta a fórmula conhecida da inversa. O mesmo caminho vale em 3×3, mas já exige nove cofatores; por isso, na prática, escalona-se [A | I]."
+     ]
+    },
+    {
+     "h": "Aplicações",
+     "p": [
+      "Determinantes de Jacobiano mudam variáveis em integrais múltiplas: o fator |det| é a razão entre áreas. O produto misto <span class=\"f\">u · (v × w)</span> é o determinante de 3 vetores, e o volume do paralelepípedo é o seu módulo. Em 2D, a área de um triângulo de vértices na origem, P e Q é <span class=\"f\">½|det[P Q]|</span>.",
+      "Na teoria de autovalores, a condição <span class=\"f\">det(A − λI) = 0</span> é a equação característica. Em equações diferenciais, o wronskiano, um determinante de funções, diz se um conjunto de soluções é LI. E se det A = 0 num problema físico, algo está degenerado: um mecanismo com movimento livre, ou um circuito com equações dependentes.",
+      "Um exemplo físico: as frequências de vibração vêm de <span class=\"f\">det(K − ω²M) = 0</span>. Para duas massas iguais m ligadas entre duas paredes por três molas k, K = [[2k, −k], [−k, 2k]] e M = mI, então <span class=\"f\">(2k − mω²)² − k² = 0</span>, ou seja, mω² = k ou 3k. Os dois modos têm ω = √(k/m) (massas juntas) e ω = √(3k/m) (massas em oposição)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "det [[a, b], [c, d]] = ad − bc",
+     "d": "determinante 2×2"
+    },
+    {
+     "f": "det A = Σⱼ aᵢⱼ Cᵢⱼ,  Cᵢⱼ = (−1)<sup>i+j</sup> Mᵢⱼ",
+     "d": "expansão de Laplace pela linha i"
+    },
+    {
+     "f": "det(AB) = det A · det B;  det(cA) = cⁿ det A",
+     "d": "propriedades multiplicativas (A n×n)"
+    },
+    {
+     "f": "A⁻¹ = adj(A)/det A",
+     "d": "inversa pela adjunta"
+    },
+    {
+     "f": "xᵢ = det(Aᵢ)/det A",
+     "d": "regra de Cramer"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule <span class=\"f\">det [[2, 1, 3], [0, 4, −1], [1, 0, 2]]</span>.",
+     "r": "Expansão pela 1ª coluna (que tem um zero): 2·det[[4, −1], [0, 2]] − 0 + 1·det[[1, 3], [4, −1]] = 2·8 + (−1 − 12) = 16 − 13 = 3. Confira por Sarrus: 2·4·2 + 1·(−1)·1 + 3·0·0 − 3·4·1 − 2·(−1)·0 − 1·0·2 = 15 − 12 = 3."
+    },
+    {
+     "q": "Resolva <span class=\"f\">2x + y = 5, x + 3y = 5</span> pela regra de Cramer.",
+     "r": "det A = 2·3 − 1·1 = 5. x = det[[5, 1], [5, 3]]/5 = (15 − 5)/5 = 2. y = det[[2, 5], [1, 5]]/5 = (10 − 5)/5 = 1. Teste: 2·2 + 1 = 5 e 2 + 3·1 = 5."
+    }
+   ],
+   "erros": [
+    "Achar que det(A + B) = det A + det B. A propriedade multiplicativa vale para o produto, mas a soma não tem fórmula simples.",
+    "Esquecer o sinal (−1)^(i+j) nos cofatores, ou aplicar Sarrus em matrizes 4×4 (só vale para 3×3).",
+    "Em det(cA), multiplicar por c em vez de cⁿ. Uma matriz 3×3 com det 4 tem det(2A) = 8·4 = 32, não 8."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule <span class=\"f\">det [[3, 2], [1, 4]]</span>.",
+     "r": "3·4 − 2·1 = 10."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma matriz 3×3 A tem det A = 4. Calcule det(2A) e det(A⁻¹).",
+     "r": "det(2A) = 2³·4 = 32. det(A⁻¹) = 1/4."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Calcule <span class=\"f\">det [[1, 2, 3], [4, 5, 6], [7, 8, 10]]</span> por eliminação ou cofatores.",
+     "r": "Por cofatores na 1ª linha: 1(5·10 − 6·8) − 2(4·10 − 6·7) + 3(4·8 − 5·7) = 1·2 − 2·(−2) + 3·(−3) = 2 + 4 − 9 = −3. Por eliminação: L2 − 4L1 = (0, −3, −6); L3 − 7L1 = (0, −6, −11); L3 − 2L2 = (0, 0, 1). Produto da diagonal: 1·(−3)·1 = −3."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "O determinante de uma matriz triangular com diagonal 2, 3, −1 é:",
+     "alts": [
+      "4",
+      "−6",
+      "6",
+      "0",
+      "5"
+     ],
+     "c": 1,
+     "com": "É o produto da diagonal: 2·3·(−1) = −6. Somar (4) é um erro comum."
+    },
+    {
+     "q": "Trocar duas linhas de uma matriz faz o determinante:",
+     "alts": [
+      "permanecer igual",
+      "ficar zero",
+      "dobrar",
+      "mudar de sinal",
+      "ficar inverso"
+     ],
+     "c": 3,
+     "com": "Trocar linhas inverte a orientação, e o det muda de sinal. Somar um múltiplo de uma linha a outra é que não altera nada."
+    },
+    {
+     "q": "Se <span class=\"f\">det A = 0</span>, então:",
+     "alts": [
+      "A é invertível",
+      "as colunas de A são LD",
+      "Ax = b sempre tem solução",
+      "A é a matriz nula",
+      "A⁻¹ = Aᵀ"
+     ],
+     "c": 1,
+     "com": "det A = 0 equivale a colunas LD, posto menor que n e A não invertível. Ax = b pode ter infinitas soluções ou nenhuma, mas não solução única."
+    },
+    {
+     "q": "Se A é 2×2 e <span class=\"f\">det A = 5</span>, então det(3A) vale:",
+     "alts": [
+      "15",
+      "135",
+      "75",
+      "25",
+      "45"
+     ],
+     "c": 4,
+     "com": "det(cA) = cⁿ det A = 3²·5 = 45. Escolher 15 é esquecer o expoente."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Condição para A ser invertível",
+     "v": "det A ≠ 0."
+    },
+    {
+     "f": "Determinante de matriz triangular",
+     "v": "Produto dos elementos da diagonal."
+    },
+    {
+     "f": "det(AB)",
+     "v": "det A · det B."
+    },
+    {
+     "f": "Área do triângulo de vértices (0,0), (4,1), (2,5)",
+     "v": "½|4·5 − 1·2| = 9."
+    },
+    {
+     "f": "Interpretação geométrica de |det A|",
+     "v": "Fator pelo qual a transformação multiplica áreas (ou volumes)."
+    }
+   ],
+   "le": "Boldrini, Álgebra Linear, cap. 6 (determinantes); Strang, Álgebra Linear e Aplicações, cap. 4.",
+   "video": ""
+  },
+  {
+   "t": "Autovalores, autovetores e diagonalização",
+   "min": 30,
+   "intro": "Autovetores são as direções que uma transformação só estica ou comprime, sem girar. Achar essas direções simplifica problemas que parecem difíceis, de vibrações a dados de milhões de pontos.",
+   "secoes": [
+    {
+     "h": "Autovalores e autovetores",
+     "p": [
+      "Um vetor v ≠ 0 é autovetor de A com autovalor λ se <span class=\"f\">Av = λv</span>: a transformação só estica v por λ (inverte, se λ &lt; 0; achata em zero, se λ = 0). O conjunto dos autovetores de λ, com o zero, é um subespaço, o autoespaço.",
+      "Como (A − λI)v = 0 precisa ter solução não nula, A − λI é singular: <span class=\"f\">det(A − λI) = 0</span>. Isso é o polinômio característico, de grau n, e suas raízes são os autovalores. Dois fatos úteis: a soma dos autovalores é o traço, e o produto é o determinante. Para cada λ, resolve-se (A − λI)v = 0 para ver os autovetores.",
+      "Interpretação geométrica: para <span class=\"f\">A = [[2, 0], [0, 1/2]]</span>, tudo é esticado por 2 no eixo x e encolhido por 1/2 no eixo y. Os eixos são autovetores, e o círculo unitário vira uma elipse. Para a rotação de 90°, nenhuma direção real é preservada, e é por isso que os autovalores são complexos, ±i. Autovetores são, portanto, os eixos naturais de uma transformação."
+     ]
+    },
+    {
+     "h": "Como calcular e propriedades",
+     "p": [
+      "Em 2×2, <span class=\"f\">λ² − (tr A)λ + det A = 0</span>. Em matrizes triangulares, os autovalores são os elementos da diagonal. Se A tem autovalor λ, então Aᵏ tem λᵏ, A⁻¹ tem 1/λ e A + cI tem λ + c, todos com o mesmo autovetor. A é singular se e somente se 0 é autovalor.",
+      "A multiplicidade algébrica de λ é a de sua raiz no polinômio característico; a geométrica é a dimensão do autoespaço, sempre menor ou igual à algébrica. Autovetores de autovalores distintos são sempre LI. Autovalores podem ser complexos: a rotação de 90° tem autovalores ±i, o que reflete que nenhum vetor real mantém a direção.",
+      "Exemplo: se A = [[4, 1], [2, 3]] (autovalores 5 e 2), então A − 2I tem autovalores 3 e 0 (singular), A² tem 25 e 4, A⁻¹ tem 1/5 e 1/2 e A + 3I tem 8 e 5. Para conferir, use traço e determinante: <span class=\"f\">tr A² = 29 = 25 + 4</span> e <span class=\"f\">det A² = 100 = 25·4</span>. Esse tipo de teste pega muitos erros de conta."
+     ]
+    },
+    {
+     "h": "Diagonalização e o teorema espectral",
+     "p": [
+      "A é diagonalizável se existem n autovetores LI. Com P tendo-os como colunas e D = diag(λ₁, …, λₙ), vale <span class=\"f\">A = PDP⁻¹</span>. Em outras palavras, na base de autovetores a transformação é só uma escala em cada eixo. Basta que os n autovalores sejam distintos; com autovalores repetidos, é preciso conferir a multiplicidade geométrica. [[1, 1], [0, 1]] não é diagonalizável: λ = 1 é duplo, mas há só um autovetor independente.",
+      "A grande utilidade é <span class=\"f\">Aᵏ = PDᵏP⁻¹</span>, pois elevar uma diagonal à potência é trivial. Define-se também <span class=\"f\">eᴬ = P eᴰ P⁻¹</span>, usada nos sistemas x′ = Ax. O teorema espectral diz que toda matriz simétrica real tem autovalores reais e autovetores ortogonais, <span class=\"f\">A = QΛQᵀ</span> com Q ortogonal (QᵀQ = I).",
+      "Exemplo de potência: com A = [[4, 1], [2, 3]], P = [[1, 1], [1, −2]] e D = diag(5, 2), temos <span class=\"f\">A⁵ = PD⁵P⁻¹ = [[2094, 1031], [2062, 1063]]</span>. Conferência: traço 3157 = 5⁵ + 2⁵ e determinante 10⁵ = 100 000. Calcular A⁵ multiplicando A cinco vezes é possível, mas para A¹⁰⁰ só a diagonalização é prática."
+     ]
+    },
+    {
+     "h": "Aplicações",
+     "p": [
+      "Sequência de Fibonacci: <span class=\"f\">(Fₙ₊₁, Fₙ)ᵀ = M ⁿ (1, 0)ᵀ</span> com M = [[1, 1], [1, 0]]. Os autovalores são as raízes de λ² − λ − 1 = 0, ou seja, <span class=\"f\">φ = (1 + √5)/2 ≈ 1,618</span> e <span class=\"f\">(1 − √5)/2</span>, e dá a fórmula <span class=\"f\">Fₙ ≈ φⁿ/√5</span>. O crescimento é decidido pelo maior autovalor.",
+      "Em física, os modos normais de vibração de moléculas e estruturas são autovetores da matriz de rigidez, com frequências ligadas aos autovalores. Na mecânica quântica, observáveis são matrizes hermitianas, e os resultados de medida são seus autovalores. Em dados, a análise de componentes principais (PCA) diagonaliza a matriz de covariância e o PageRank do Google é o autovetor dominante de uma matriz de links.",
+      "Na estabilidade de sistemas dinâmicos, as soluções de <span class=\"f\">x′ = Ax</span> são combinações de <span class=\"f\">e^(λt)v</span>, então o sinal da parte real dos autovalores decide: todos negativos, o equilíbrio é estável (as soluções decaem); algum positivo, instável. Para sistemas discretos <span class=\"f\">xₖ₊₁ = Axₖ</span>, o critério é |λ| &lt; 1. É assim que se analisa a estabilidade de circuitos, populações e algoritmos iterativos sem resolver as equações em detalhe."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "Av = λv,  v ≠ 0",
+     "d": "autovetor v com autovalor λ"
+    },
+    {
+     "f": "det(A − λI) = 0",
+     "d": "equação característica"
+    },
+    {
+     "f": "soma dos λ = tr A;  produto dos λ = det A",
+     "d": "relações entre traço, determinante e autovalores"
+    },
+    {
+     "f": "A = P D P⁻¹;  Aᵏ = P Dᵏ P⁻¹",
+     "d": "diagonalização e potências"
+    },
+    {
+     "f": "A = QΛQᵀ (A simétrica real)",
+     "d": "teorema espectral: Q ortogonal"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Ache os autovalores e autovetores de <span class=\"f\">A = [[4, 1], [2, 3]]</span>.",
+     "r": "tr = 7 e det = 12 − 2 = 10, então λ² − 7λ + 10 = 0, com λ = 5 e λ = 2. Para λ = 5: (A − 5I) = [[−1, 1], [2, −2]] → v = (1, 1). Para λ = 2: [[2, 1], [2, 1]] → v = (1, −2). Teste: A(1, −2) = (4 − 2, 2 − 6) = (2, −4) = 2(1, −2). Como os autovalores são distintos, A = PDP⁻¹ com P = [[1, 1], [1, −2]] e D = diag(5, 2)."
+    },
+    {
+     "q": "Estime o 10º número de Fibonacci pela fórmula de autovalores.",
+     "r": "Aqui F₀ = 0, F₁ = 1, F₂ = 1, …, e F₁₀ = 55. Pela fórmula, Fₙ ≈ φⁿ/√5. Com φ² ≈ 2,618, φ⁴ ≈ 6,854, φ⁸ ≈ 46,98 e φ¹⁰ ≈ 122,99: F₁₀ ≈ 122,99/2,236 ≈ 55,0. O outro autovalor, (1 − √5)/2 ≈ −0,618, contribui com menos de 0,01 em n = 10, e por isso a aproximação é quase exata."
+    }
+   ],
+   "erros": [
+    "Aceitar v = 0 como autovetor. Por definição, v ≠ 0; λ = 0 pode ser autovalor, mas o vetor nulo nunca é autovetor.",
+    "Dizer que toda matriz é diagonalizável. [[1, 1], [0, 1]] tem autovalor duplo e um só autovetor independente, e falha.",
+    "Esquecer que P tem de ter os autovetores nas colunas, na mesma ordem dos autovalores da D. Trocar a ordem em D sem trocar P dá uma matriz diferente."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Ache os autovalores, o traço e o determinante de <span class=\"f\">diag(3, −2, 5)</span>.",
+     "r": "Autovalores 3, −2, 5 (diagonal). Traço 6 (soma) e det −30 (produto)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Ache os autovalores e autovetores de <span class=\"f\">[[1, 2], [2, 1]]</span>.",
+     "r": "tr = 2, det = −3: λ² − 2λ − 3 = 0, λ = 3 e −1. Para λ = 3: v = (1, 1). Para λ = −1: v = (1, −1). São ortogonais, como diz o teorema espectral."
+    },
+    {
+     "nivel": "difícil",
+     "q": "A matriz <span class=\"f\">[[2, 1], [0, 2]]</span> é diagonalizável?",
+     "r": "Autovalor λ = 2 duplo (triangular). A − 2I = [[0, 1], [0, 0]] tem posto 1, então o núcleo tem dimensão 1: só um autovetor independente, (1, 0). Não há base de autovetores, e A não é diagonalizável."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Uma matriz 2×2 tem traço 5 e determinante 6. Seus autovalores são:",
+     "alts": [
+      "1 e 6",
+      "2 e 3",
+      "−2 e −3",
+      "5 e 6",
+      "0 e 5"
+     ],
+     "c": 1,
+     "com": "λ² − 5λ + 6 = 0 → (λ − 2)(λ − 3) = 0. Soma = 5 e produto = 6."
+    },
+    {
+     "q": "Uma matriz n×n é diagonalizável se, e somente se, tem:",
+     "alts": [
+      "det ≠ 0",
+      "autovalores reais",
+      "n autovetores linearmente independentes",
+      "autovalores todos iguais",
+      "n autovalores distintos, e só nesse caso"
+     ],
+     "c": 2,
+     "com": "É a condição exata. Autovalores distintos garantem a diagonalização, mas autovalores repetidos também podem permitir (a identidade, por exemplo)."
+    },
+    {
+     "q": "A matriz A é singular se e somente se:",
+     "alts": [
+      "tr A = 0",
+      "0 é autovalor de A",
+      "A é simétrica",
+      "1 é autovalor de A",
+      "os autovalores são complexos"
+     ],
+     "c": 1,
+     "com": "det A é o produto dos autovalores, e é zero exatamente quando algum autovalor é 0. Traço zero não implica singular."
+    },
+    {
+     "q": "A tem autovalores 2 e 3. Os autovalores de <span class=\"f\">A³</span> são:",
+     "alts": [
+      "6 e 9",
+      "5 e 6",
+      "2 e 3",
+      "8 e 27",
+      "8 e 9"
+     ],
+     "c": 3,
+     "com": "Aᵏ tem autovalores λᵏ: 2³ = 8 e 3³ = 27. Com A = PDP⁻¹, A³ = PD³P⁻¹."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Definição de autovetor",
+     "v": "v ≠ 0 com Av = λv."
+    },
+    {
+     "f": "Como achar os autovalores",
+     "v": "Resolver det(A − λI) = 0."
+    },
+    {
+     "f": "Soma e produto dos autovalores",
+     "v": "Soma = traço; produto = determinante."
+    },
+    {
+     "f": "Fórmula de diagonalização",
+     "v": "A = PDP⁻¹, com P = autovetores nas colunas e D = diag(autovalores)."
+    },
+    {
+     "f": "Propriedade das matrizes simétricas reais",
+     "v": "Autovalores reais e autovetores ortogonais (teorema espectral)."
+    }
+   ],
+   "le": "Boldrini, Álgebra Linear, cap. 7 (autovalores e autovetores); Strang, Álgebra Linear e Aplicações, cap. 5 e 6.",
+   "video": ""
+  }
+ ]
 }

@@ -1,0 +1,833 @@
+{
+ "slug": "metodos-matematicos",
+ "resumo": "Métodos matemáticos da física: séries de Fourier, EDPs por separação de variáveis, funções de Legendre e Bessel, variáveis complexas e resíduos, transformada de Fourier e funções de Green. Para o 2º e 3º ano de Exatas.",
+ "aulas": [
+  {
+   "t": "Séries de Fourier",
+   "min": 27,
+   "intro": "Qualquer som, sinal elétrico ou vibração periódica pode ser decomposto em senos e cossenos de frequências múltiplas de uma fundamental. Essa decomposição é a base da análise de sinais e das soluções de EDPs que você vai ver nas próximas aulas.",
+   "secoes": [
+    {
+     "h": "A ideia: decompor em harmônicos",
+     "p": [
+      "Quando uma nota é tocada num violino e numa flauta, a altura é a mesma, mas o timbre é diferente. A diferença está nas amplitudes dos <b>harmônicos</b>, os componentes de frequência f, 2f, 3f... A série de Fourier formaliza isso: uma função periódica de período 2L é escrita como <span class='f'>f(x) = a₀/2 + Σ [a<sub>n</sub> cos(nπx/L) + b<sub>n</sub> sen(nπx/L)]</span>, soma de n = 1 a ∞.",
+      "Isso funciona porque os senos e cossenos formam um conjunto <b>ortogonal</b> no intervalo [−L, L]: a integral do produto de duas funções diferentes da família é zero, e a do quadrado de cada uma é L. Por exemplo, ∫ sen(mπx/L) sen(nπx/L) dx = L·δ<sub>mn</sub> e ∫ sen·cos = 0 para todo m e n. É o mesmo mecanismo com que se extrai a componente de um vetor projetando-o sobre os eixos: aqui os eixos são as funções da família."
+     ]
+    },
+    {
+     "h": "Os coeficientes e o papel da paridade",
+     "p": [
+      "Multiplicando a série por cos(mπx/L) e integrando de −L a L, só o termo m sobrevive (ortogonalidade), e você obtém <span class='f'>a<sub>n</sub> = (1/L)∫ f(x) cos(nπx/L) dx</span> e, analogamente, <span class='f'>b<sub>n</sub> = (1/L)∫ f(x) sen(nπx/L) dx</span>, ambos de −L a L. O termo a₀/2 é a média de f sobre um período.",
+      "A <b>paridade</b> encurta o trabalho. Se f é par (f(−x) = f(x)), todos os b<sub>n</sub> se anulam e a série tem só cossenos. Se f é ímpar, os a<sub>n</sub> e a₀ se anulam e sobram só senos. Nos dois casos, a integral em [−L, L] vale o dobro da integral em [0, L]. Antes de calcular qualquer coisa, olhe se a função é par ou ímpar.",
+      "Existe uma forma complexa, mais compacta: <span class='f'>f(x) = Σ c<sub>n</sub> e<sup>inπx/L</sup></span>, com n de −∞ a ∞ e <span class='f'>c<sub>n</sub> = (1/2L)∫ f e<sup>−inπx/L</sup> dx</span>. Ela vai ser a ponte para a transformada de Fourier, na última aula."
+     ]
+    },
+    {
+     "h": "Convergência e o fenômeno de Gibbs",
+     "p": [
+      "O teorema de Dirichlet diz que, se f é contínua por partes e tem derivadas laterais, a série converge para f(x) nos pontos de continuidade e para a <b>média dos limites laterais</b>, [f(x⁺) + f(x⁻)]/2, nos saltos. Num salto de −1 para 1, a série dá 0 no ponto do salto, e isso não é erro nenhum.",
+      "Perto de um salto, as somas parciais têm um excesso de cerca de 9% da altura do salto, e esse excesso <b>não diminui</b> quando você acrescenta termos: ele só fica mais estreito e se aproxima do salto. É o fenômeno de Gibbs. Em processamento de sinais, isso aparece como o 'toque' (ringing) ao redor de bordas bruscas.",
+      "A <b>identidade de Parseval</b> diz que a energia é a mesma nos dois domínios: <span class='f'>(1/L)∫ f² dx = a₀²/2 + Σ (a<sub>n</sub>² + b<sub>n</sub>²)</span>. Ela também dá resultados de matemática pura, como a soma Σ 1/n² = π²/6, que sai de uma série de Fourier bem escolhida."
+     ]
+    },
+    {
+     "h": "Onda quadrada e aplicações",
+     "p": [
+      "A onda quadrada é o exemplo-padrão: f = −1 para −π &lt; x &lt; 0 e f = 1 para 0 &lt; x &lt; π. Ela é ímpar, só há senos, e b<sub>n</sub> = (2/π)∫₀<sup>π</sup> sen nx dx = (2/π)(1 − cos nπ)/n, que vale 4/(nπ) para n ímpar e 0 para n par. Sintetizadores usam exatamente isso: somar harmônicos ímpares com amplitudes 1/n dá o timbre 'oco' da onda quadrada.",
+      "Em engenharia elétrica, a série explica por que uma onda quadrada precisa de largura de banda grande (muitos harmônicos) para ser reproduzida com bordas retas. Em física, as vibrações de uma corda de violão e o calor numa barra são resolvidos com séries de Fourier, como veremos na próxima aula."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "f(x) = a₀/2 + Σ [a<sub>n</sub> cos(nπx/L) + b<sub>n</sub> sen(nπx/L)]",
+     "d": "série de Fourier de período 2L"
+    },
+    {
+     "f": "a<sub>n</sub> = (1/L)∫<sub>−L</sub><sup>L</sup> f cos(nπx/L) dx;  b<sub>n</sub> = (1/L)∫<sub>−L</sub><sup>L</sup> f sen(nπx/L) dx",
+     "d": "coeficientes, por ortogonalidade"
+    },
+    {
+     "f": "f par ⇒ b<sub>n</sub> = 0;  f ímpar ⇒ a<sub>n</sub> = 0",
+     "d": "simplificação por paridade"
+    },
+    {
+     "f": "(1/L)∫ f² dx = a₀²/2 + Σ (a<sub>n</sub>² + b<sub>n</sub>²)",
+     "d": "identidade de Parseval"
+    },
+    {
+     "f": "c<sub>n</sub> = (1/2L)∫ f e<sup>−inπx/L</sup> dx",
+     "d": "coeficientes da forma complexa"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Ache a série de Fourier de <span class='f'>f(x) = x</span> em (−π, π), com período 2π, e use-a para obter a soma de π²/6.",
+     "r": "f é ímpar, então só há senos, e b<sub>n</sub> = (2/π)∫₀<sup>π</sup> x sen nx dx. Por partes: ∫₀<sup>π</sup> x sen nx dx = [−x cos nx/n]₀<sup>π</sup> + (1/n)∫₀<sup>π</sup> cos nx dx = −π cos(nπ)/n = π(−1)<sup>n+1</sup>/n. Então b<sub>n</sub> = 2(−1)<sup>n+1</sup>/n e <span class='f'>x = 2(sen x − sen 2x/2 + sen 3x/3 − ...)</span>. Parseval: (1/π)∫<sub>−π</sub><sup>π</sup> x² dx = 2π²/3 = Σ b<sub>n</sub>² = 4 Σ 1/n², logo Σ 1/n² = π²/6."
+    },
+    {
+     "q": "Mostre que a série da onda quadrada, calculada em x = π/2, resulta na série de Leibniz para π.",
+     "r": "Para a onda quadrada, f(x) = (4/π)(sen x + sen 3x/3 + sen 5x/5 + ...). Em x = π/2, f = 1 e sen(nπ/2) vale 1, 0, −1, 0, ... para n = 1, 2, 3, 4. Só os ímpares sobram: 1 = (4/π)(1 − 1/3 + 1/5 − 1/7 + ...). Portanto <span class='f'>π/4 = 1 − 1/3 + 1/5 − 1/7 + ...</span>."
+    }
+   ],
+   "erros": [
+    "Calcular todos os coeficientes sem checar a paridade. Para uma função ímpar, a<sub>n</sub> = 0 de graça, e calcular a integral dos cossenos é perda de tempo (e fonte de erros).",
+    "Esquecer o termo constante a₀/2 e dividir por 2 de menos ou de mais. O termo é a média de f no período; ele vale zero apenas se a média for nula (como em funções ímpares).",
+    "Achar que a série converge para f(x) também nos saltos. Nos pontos de descontinuidade ela converge para a média dos limites laterais, e o excesso de Gibbs não some com mais termos."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Sem calcular integrais, ache a série de Fourier de <span class='f'>sen²x</span> (período 2π).",
+     "r": "Pela identidade sen²x = (1 − cos 2x)/2, a função já está escrita como soma de harmônicos: a₀/2 = 1/2 e a₂ = −1/2, e todos os outros coeficientes são nulos. Resposta: <span class='f'>sen²x = 1/2 − (1/2) cos 2x</span>."
+    },
+    {
+     "nivel": "médio",
+     "q": "Ache a série de Fourier de <span class='f'>f(x) = x²</span> em (−π, π) e deduza Σ 1/n².",
+     "r": "f é par: b<sub>n</sub> = 0. a₀ = (2/π)∫₀<sup>π</sup> x² dx = 2π²/3, então a₀/2 = π²/3. Para n ≥ 1, por partes duas vezes, ∫₀<sup>π</sup> x² cos nx dx = 2π(−1)<sup>n</sup>/n², e a<sub>n</sub> = 4(−1)<sup>n</sup>/n². Então <span class='f'>x² = π²/3 + 4 Σ (−1)<sup>n</sup> cos nx / n²</span>. Em x = π: π² = π²/3 + 4Σ 1/n² → Σ 1/n² = π²/6."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Use a série de x² e a identidade de Parseval para calcular Σ 1/n⁴.",
+     "r": "Parseval para x² em (−π, π): (1/π)∫<sub>−π</sub><sup>π</sup> x⁴ dx = 2π⁴/5. O lado direito é a₀²/2 + Σ a<sub>n</sub>² = (2π²/3)²/2 + Σ 16/n⁴ = 2π⁴/9 + 16 Σ 1/n⁴. Então 16 Σ 1/n⁴ = 2π⁴/5 − 2π⁴/9 = 8π⁴/45, e <span class='f'>Σ 1/n⁴ = π⁴/90</span>."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A série de Fourier de uma função ímpar contém",
+     "alts": [
+      "apenas cossenos e o termo constante",
+      "apenas senos",
+      "senos e cossenos em partes iguais",
+      "apenas o termo constante",
+      "só harmônicos pares"
+     ],
+     "c": 1,
+     "com": "Uma função ímpar tem a<sub>n</sub> = 0 (inclusive a₀), pois a integral de f·cos sobre um intervalo simétrico se anula. Sobram apenas os senos. A série de cossenos é o caso de função par."
+    },
+    {
+     "q": "No ponto de um salto, a série de Fourier de f converge para",
+     "alts": [
+      "o limite pela direita",
+      "o limite pela esquerda",
+      "zero, sempre",
+      "a média dos limites laterais",
+      "infinito"
+     ],
+     "c": 3,
+     "com": "O teorema de Dirichlet garante a convergência para [f(x⁺) + f(x⁻)]/2 nos saltos. Só é zero se, por acaso, os limites laterais forem opostos (como na onda quadrada)."
+    },
+    {
+     "q": "Para inteiros m e n quaisquer, o valor de <span class='f'>∫<sub>−π</sub><sup>π</sup> sen(mx) cos(nx) dx</span> é",
+     "alts": [
+      "0",
+      "π",
+      "2π",
+      "π/2",
+      "depende de m e n"
+     ],
+     "c": 0,
+     "com": "O integrando é um produto de função ímpar por par, que é ímpar, e a integral sobre um intervalo simétrico vale zero para todo m e n, inclusive m = n. Já sen·sen e cos·cos só se anulam para m ≠ n."
+    },
+    {
+     "q": "O fenômeno de Gibbs descreve que, perto de um salto,",
+     "alts": [
+      "a série diverge",
+      "o excesso de cerca de 9% desaparece com mais termos",
+      "o excesso persiste, de cerca de 9% do salto, só ficando mais estreito",
+      "o erro é de 50% do salto",
+      "a série converge uniformemente"
+     ],
+     "c": 2,
+     "com": "As somas parciais têm um excesso de aproximadamente 9% da altura do salto, que não diminui quando N cresce; apenas fica cada vez mais próximo do salto. A convergência não é uniforme perto de descontinuidades."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Coeficiente a<sub>n</sub> (período 2L)",
+     "v": "(1/L)∫ f(x) cos(nπx/L) dx, de −L a L"
+    },
+    {
+     "f": "Que coeficientes se anulam se f é ímpar?",
+     "v": "Os a<sub>n</sub> (incluindo a₀); sobram só senos"
+    },
+    {
+     "f": "Para onde a série converge num salto?",
+     "v": "Para a média dos limites laterais"
+    },
+    {
+     "f": "Identidade de Parseval",
+     "v": "(1/L)∫ f² dx = a₀²/2 + Σ (a<sub>n</sub>² + b<sub>n</sub>²)"
+    },
+    {
+     "f": "Série de Fourier da onda quadrada (±1)",
+     "v": "(4/π)(sen x + sen 3x/3 + sen 5x/5 + ...)"
+    }
+   ],
+   "le": "Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10 (séries de Fourier); Butkov, Física Matemática, capítulo sobre séries de Fourier.",
+   "video": ""
+  },
+  {
+   "t": "EDPs e separação de variáveis",
+   "min": 28,
+   "intro": "O calor em uma barra, a vibração de uma corda e o potencial elétrico numa região sem cargas são governados por equações diferenciais parciais. A separação de variáveis, combinada com as séries de Fourier, resolve os problemas clássicos de forma exata.",
+   "secoes": [
+    {
+     "h": "As três EDPs clássicas",
+     "p": [
+      "Uma EDP envolve derivadas parciais de uma função de várias variáveis. As três mais importantes da física são lineares de segunda ordem: a <b>equação do calor</b> (ou da difusão), <span class='f'>u<sub>t</sub> = α u<sub>xx</sub></span>; a <b>equação da onda</b>, <span class='f'>u<sub>tt</sub> = c² u<sub>xx</sub></span>; e a <b>equação de Laplace</b>, <span class='f'>u<sub>xx</sub> + u<sub>yy</sub> = 0</span>. Elas são, respectivamente, do tipo parabólico, hiperbólico e elíptico.",
+      "O tipo importa porque determina o comportamento. A equação da onda propaga informação a velocidade finita c e preserva detalhes (uma corda vibra para sempre se não houver atrito). A do calor suaviza tudo: picos se espalham e o sistema relaxa para o equilíbrio, e o tempo tem uma direção. A de Laplace descreve estados de equilíbrio, e o valor em cada ponto é a média dos vizinhos.",
+      "Uma EDP precisa de <b>condições de contorno</b> e, se depende do tempo, de condições iniciais. Num problema com extremos fixos em u = 0, as condições são u(0, t) = u(L, t) = 0. Sem elas, a solução não é única: há uma família enorme de funções que satisfaz a equação."
+     ]
+    },
+    {
+     "h": "O método de separação de variáveis",
+     "p": [
+      "Procure soluções do tipo produto, <span class='f'>u(x, t) = X(x)T(t)</span>. Para o calor, substituindo: X T' = α X'' T. Dividindo por α X T, obtém-se T'/(αT) = X''/X. Um lado só depende de t e o outro só de x, então ambos são iguais a uma constante, que chamamos de −λ. A EDP vira duas EDOs: <span class='f'>X'' + λX = 0</span> e <span class='f'>T' + αλT = 0</span>.",
+      "As condições de contorno X(0) = X(L) = 0 restringem λ: só há solução não nula se <span class='f'>λ<sub>n</sub> = (nπ/L)²</span>, com X<sub>n</sub> = sen(nπx/L), n = 1, 2, 3... Esse é um problema de autovalores (Sturm-Liouville), e a quantização das frequências, familiar da quântica, nasce aqui, da condição de contorno e não de um postulado.",
+      "A parte temporal depende da equação. Para o calor, T<sub>n</sub> = e<sup>−α(nπ/L)²t</sup>, um decaimento. Para a onda, T'' + c²λT = 0 dá T<sub>n</sub> = A cos(nπct/L) + B sen(nπct/L), uma oscilação, e as frequências f<sub>n</sub> = nc/(2L) são os harmônicos da corda."
+     ]
+    },
+    {
+     "h": "Superposição e o ajuste pela série de Fourier",
+     "p": [
+      "Como a EDP é linear, qualquer soma dos produtos X<sub>n</sub>T<sub>n</sub> também é solução. A solução geral do calor é <span class='f'>u(x, t) = Σ b<sub>n</sub> e<sup>−α(nπ/L)²t</sup> sen(nπx/L)</span>, e a da onda é <span class='f'>u = Σ [A<sub>n</sub> cos(nπct/L) + B<sub>n</sub> sen(nπct/L)] sen(nπx/L)</span>.",
+      "Resta ajustar a condição inicial. Em t = 0, o calor exige u(x, 0) = Σ b<sub>n</sub> sen(nπx/L) = f(x): é a série de Fourier de senos de f, e então <span class='f'>b<sub>n</sub> = (2/L)∫₀<sup>L</sup> f(x) sen(nπx/L) dx</span>. Na onda, A<sub>n</sub> vem do perfil inicial e B<sub>n</sub> da velocidade inicial, ambos por Fourier. As duas aulas se encaixam: a série de Fourier é exatamente o que falta para fechar o problema.",
+      "Uma observação prática: no calor, o fator e<sup>−α(nπ/L)²t</sup> decai muito mais rápido para n grande. Por isso, depois de algum tempo, só o primeiro modo (n = 1) importa, com constante de tempo τ = L²/(απ²). Detalhes finos se apagam primeiro."
+     ]
+    },
+    {
+     "h": "Aplicações",
+     "p": [
+      "Na corda de violão, cada harmônico é um modo de vibração, e a mistura entre eles define o timbre. Onde você puxa a corda (perto da ponte ou no meio) determina quais modos são excitados: puxar no centro favorece os ímpares e elimina os pares. O mesmo vale para tubos de órgão e para o tambor, que veremos na aula de Bessel.",
+      "No calor, o método descreve a barra de metal que esfria depois de aquecida, o tempo de uma xícara de café esfriar e o resfriamento de uma parede. Em eletrostática e em transferência de calor, a equação de Laplace governa o potencial eletrostático e o regime estacionário de temperatura, com a separação em coordenadas retangulares dando senos e senos hiperbólicos."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "u<sub>t</sub> = α u<sub>xx</sub>;   u<sub>tt</sub> = c² u<sub>xx</sub>;   ∇²u = 0",
+     "d": "calor, onda e Laplace"
+    },
+    {
+     "f": "u = X(x)T(t) ⇒ X'' + λX = 0",
+     "d": "separação de variáveis, com constante de separação −λ"
+    },
+    {
+     "f": "λ<sub>n</sub> = (nπ/L)²,  X<sub>n</sub> = sen(nπx/L)",
+     "d": "autovalores e autofunções com extremos fixos"
+    },
+    {
+     "f": "u = Σ b<sub>n</sub> e<sup>−α(nπ/L)²t</sup> sen(nπx/L)",
+     "d": "solução geral do calor com extremos a 0"
+    },
+    {
+     "f": "b<sub>n</sub> = (2/L)∫₀<sup>L</sup> f(x) sen(nπx/L) dx",
+     "d": "ajuste da condição inicial pela série de senos"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Uma barra de cobre (α = 10⁻⁴ m²/s) de comprimento L = 1 m tem os extremos mantidos a 0 °C e temperatura inicial u(x, 0) = 100 sen(πx) °C. Quanto tempo leva para o centro chegar a 50 °C?",
+     "r": "A condição inicial já é o primeiro modo (n = 1), então u(x, t) = 100 e<sup>−απ²t</sup> sen(πx). No centro, sen(π/2) = 1, então u = 100 e<sup>−απ²t</sup> = 50 quando e<sup>−απ²t</sup> = 1/2, isto é, t = ln 2/(απ²) = 0,693/(10⁻⁴ × 9,87) ≈ 702 s, cerca de 11,7 min."
+    },
+    {
+     "q": "Uma corda de comprimento L = 0,65 m, com velocidade de onda c = 143 m/s, é solta do repouso com formato inicial u(x, 0) = h sen(2πx/L). Descreva o movimento e a frequência.",
+     "r": "O formato inicial é o modo n = 2, e a velocidade inicial é zero, então B<sub>n</sub> = 0: u(x, t) = h cos(2πct/L) sen(2πx/L). A corda vibra no segundo harmônico, com um nó no centro, na frequência f = 2c/(2L) = c/L = 143/0,65 = 220 Hz (o dobro da fundamental de 110 Hz)."
+    }
+   ],
+   "erros": [
+    "Dizer que a constante de separação pode ter qualquer sinal sem checar. Com condições de contorno de extremos fixos, só λ > 0 dá soluções não triviais; λ ≤ 0 leva a u ≡ 0.",
+    "Ajustar a condição inicial com uma única autofunção quando ela não é uma. Se f(x) não é um seno puro, é preciso a série inteira, com b<sub>n</sub> pela integral de ortogonalidade.",
+    "Esquecer o fator 2/L em b<sub>n</sub> (ou usar 1/L, o valor para o intervalo −L a L). Em [0, L] a norma de sen² vale L/2."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Classifique <span class='f'>u<sub>tt</sub> = 4u<sub>xx</sub></span>, <span class='f'>u<sub>t</sub> = 3u<sub>xx</sub></span> e <span class='f'>u<sub>xx</sub> + u<sub>yy</sub> = 0</span>, e dê a velocidade de propagação na primeira.",
+     "r": "A primeira é hiperbólica (onda), com c² = 4, c = 2 (em unidades de comprimento por tempo). A segunda é parabólica (difusão, α = 3). A terceira é elíptica (Laplace)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva <span class='f'>X'' = −λX</span> com <span class='f'>X(0) = 0</span> e <span class='f'>X'(L) = 0</span> (extremo esquerdo fixo, direito isolado).",
+     "r": "Com λ = k², X = A sen kx (o cosseno é eliminado por X(0) = 0). X'(L) = Ak cos kL = 0 exige kL = (2n − 1)π/2. Então <span class='f'>λ<sub>n</sub> = [(2n − 1)π/(2L)]²</span> e X<sub>n</sub> = sen[(2n − 1)πx/(2L)], n = 1, 2, 3... São só os harmônicos ímpares de um quarto de onda, o caso de um tubo fechado numa ponta."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma barra de comprimento L tem extremos a 0 e temperatura inicial <span class='f'>u(x, 0) = x(L − x)</span>. Ache a solução.",
+     "r": "b<sub>n</sub> = (2/L)∫₀<sup>L</sup> x(L − x) sen(nπx/L) dx. Com a substituição ξ = πx/L, a integral se reduz a (L³/π³)·∫₀<sup>π</sup> ξ(π − ξ) sen nξ dξ = (L³/π³)·2(1 − (−1)<sup>n</sup>)/n³, e então b<sub>n</sub> = 4L²(1 − (−1)<sup>n</sup>)/(π³n³), que vale 8L²/(π³n³) para n ímpar e 0 para n par. Resposta: <span class='f'>u = Σ<sub>n ímpar</sub> [8L²/(π³n³)] e<sup>−α(nπ/L)²t</sup> sen(nπx/L)</span>. Conferência: em t = 0 e x = L/2, a soma dá (8L²/π³)(π³/32) = L²/4, que é f(L/2)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A equação do calor <span class='f'>u<sub>t</sub> = α u<sub>xx</sub></span> é classificada como",
+     "alts": [
+      "parabólica",
+      "hiperbólica",
+      "elíptica",
+      "não linear",
+      "de primeira ordem"
+     ],
+     "c": 0,
+     "com": "O calor é parabólico (uma derivada no tempo e duas no espaço), a onda é hiperbólica e Laplace é elíptica. A pegadinha da alternativa E: é de primeira ordem no tempo, mas de segunda no espaço, então a ordem da equação é 2."
+    },
+    {
+     "q": "Para <span class='f'>X'' = −λX</span> com X(0) = X(L) = 0, os autovalores são",
+     "alts": [
+      "λ = nπL",
+      "λ = nπ/L",
+      "λ = (nL/π)²",
+      "λ = (nπ/L)²",
+      "qualquer λ real"
+     ],
+     "c": 3,
+     "com": "X = sen kx com sen kL = 0 → k = nπ/L, e λ = k² = (nπ/L)². A alternativa B é k, e não λ = k²."
+    },
+    {
+     "q": "Na solução do calor numa barra, por que o primeiro modo domina depois de um tempo longo?",
+     "alts": [
+      "porque n = 1 tem amplitude maior no início",
+      "porque e<sup>−α(nπ/L)²t</sup> decai mais rápido quanto maior o n",
+      "porque os outros modos oscilam e se cancelam",
+      "porque a condição de contorno elimina n ≥ 2",
+      "porque α é pequeno"
+     ],
+     "c": 1,
+     "com": "Cada modo decai com taxa α(nπ/L)², proporcional a n². Modos de n maior somem primeiro, e sobra o modo fundamental. Não depende da amplitude inicial nem de cancelamento por oscilação (o calor não oscila)."
+    },
+    {
+     "q": "A velocidade da onda numa corda é <span class='f'>c = √(T/μ)</span>. Se a tensão T quadruplica, a frequência fundamental",
+     "alts": [
+      "quadruplica",
+      "fica igual",
+      "dobra",
+      "fica pela metade",
+      "cai a um quarto"
+     ],
+     "c": 2,
+     "com": "f₁ = c/(2L) ∝ √T. Quadruplicar T dobra c e, portanto, dobra f₁. Responder 'quadruplica' é esquecer a raiz quadrada."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Equação do calor 1D",
+     "v": "u<sub>t</sub> = α u<sub>xx</sub> (parabólica)"
+    },
+    {
+     "f": "Equação da onda 1D",
+     "v": "u<sub>tt</sub> = c² u<sub>xx</sub> (hiperbólica)"
+    },
+    {
+     "f": "Autovalores de X'' = −λX com X(0) = X(L) = 0",
+     "v": "λ<sub>n</sub> = (nπ/L)², X<sub>n</sub> = sen(nπx/L)"
+    },
+    {
+     "f": "Constante de tempo do primeiro modo do calor",
+     "v": "τ = L²/(απ²)"
+    },
+    {
+     "f": "Frequências de uma corda presa nas pontas",
+     "v": "f<sub>n</sub> = n·c/(2L), harmônicos inteiros da fundamental"
+    }
+   ],
+   "le": "Butkov, Física Matemática, capítulos sobre equações diferenciais parciais (calor, onda, Laplace) e separação de variáveis; Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10.",
+   "video": ""
+  },
+  {
+   "t": "Funções especiais: Legendre e Bessel",
+   "min": 28,
+   "intro": "Quando a separação de variáveis é feita em coordenadas esféricas ou cilíndricas, as EDOs que sobram não têm senos e cossenos como solução, e sim as funções de Legendre e de Bessel. Elas aparecem no potencial de uma distribuição de cargas, nos modos de um tambor e nos orbitais atômicos.",
+   "secoes": [
+    {
+     "h": "De onde vêm as funções especiais",
+     "p": [
+      "Em coordenadas retangulares, a separação de variáveis dá X'' = −λX, e as soluções são seno e cosseno. Em coordenadas esféricas, a parte angular da equação de Laplace, com simetria em torno do eixo z, leva à <b>equação de Legendre</b>: <span class='f'>(1 − x²)y'' − 2xy' + l(l + 1)y = 0</span>, com x = cos θ. Em coordenadas cilíndricas, a parte radial leva à <b>equação de Bessel</b>: <span class='f'>x²y'' + xy' + (x² − ν²)y = 0</span>.",
+      "Nenhuma das duas tem solução em funções elementares. Elas são resolvidas por séries de potências (método de Frobenius), e as soluções ganham nome próprio. O ponto prático é que elas se comportam como senos e cossenos generalizados: oscilam, têm infinitos zeros e formam conjuntos ortogonais nos quais se pode expandir qualquer função razoável, exatamente como em uma série de Fourier."
+     ]
+    },
+    {
+     "h": "Polinômios de Legendre",
+     "p": [
+      "Se l é inteiro, a equação de Legendre tem uma solução polinomial regular em x = ±1, o polinômio de Legendre P<sub>l</sub>(x). Os primeiros são <span class='f'>P₀ = 1</span>, <span class='f'>P₁ = x</span>, <span class='f'>P₂ = (3x² − 1)/2</span>, <span class='f'>P₃ = (5x³ − 3x)/2</span>. Todos valem 1 em x = 1, e P<sub>l</sub>(−x) = (−1)<sup>l</sup> P<sub>l</sub>(x). A fórmula de Rodrigues, <span class='f'>P<sub>l</sub> = (1/(2<sup>l</sup> l!)) d<sup>l</sup>/dx<sup>l</sup>(x² − 1)<sup>l</sup></span>, gera todos.",
+      "Eles são <b>ortogonais</b> em [−1, 1] com peso 1: <span class='f'>∫₋₁¹ P<sub>m</sub>P<sub>n</sub> dx = 2δ<sub>mn</sub>/(2n + 1)</span>. Assim, uma função f em [−1, 1] se expande como Σ c<sub>l</sub>P<sub>l</sub>, com <span class='f'>c<sub>l</sub> = (2l + 1)/2 ∫₋₁¹ f P<sub>l</sub> dx</span>.",
+      "A função geradora, <span class='f'>1/√(1 − 2xt + t²) = Σ P<sub>l</sub>(x) t<sup>l</sup></span>, é a que liga tudo à física. O potencial de uma carga unitária a uma distância r' da origem, medido a uma distância r > r' num ângulo θ, é 1/√(r² + r'² − 2rr' cos θ) = Σ (r'<sup>l</sup>/r<sup>l+1</sup>) P<sub>l</sub>(cos θ). É a expansão em multipolos: l = 0 é monopolo, l = 1 é dipolo, l = 2 é quadrupolo. A parte angular completa, com a dependência em φ, são os harmônicos esféricos, que descrevem os orbitais do átomo de hidrogênio."
+     ]
+    },
+    {
+     "h": "Funções de Bessel",
+     "p": [
+      "As soluções da equação de Bessel de ordem ν são <span class='f'>J<sub>ν</sub>(x) = Σ (−1)<sup>k</sup>/(k! Γ(k + ν + 1)) (x/2)<sup>2k+ν</sup></span>, regular na origem, e a função de Neumann Y<sub>ν</sub>, que diverge em x = 0. Em problemas dentro de um disco ou cilindro, a solução precisa ser finita no centro, então só J<sub>ν</sub> entra.",
+      "J₀ vale 1 na origem e oscila, cruzando o zero pela primeira vez em x ≈ 2,405, depois em 5,520, 8,654... Para x grande, <span class='f'>J<sub>ν</sub>(x) ≈ √(2/(πx)) cos(x − νπ/2 − π/4)</span>: uma oscilação de amplitude que decai como 1/√x, ao contrário do cosseno, e com zeros quase equiespaçados por π. Para ordem semi-inteira, as Bessel são elementares: J<sub>1/2</sub>(x) = √(2/(πx)) sen x.",
+      "Os zeros de J<sub>ν</sub> permitem uma ortogonalidade análoga à de Fourier, mas com o peso x: ∫₀<sup>a</sup> J<sub>ν</sub>(j<sub>ν,m</sub>x/a) J<sub>ν</sub>(j<sub>ν,n</sub>x/a) x dx = 0 para m ≠ n, em que j<sub>ν,n</sub> é o n-ésimo zero de J<sub>ν</sub>. Isso permite expandir uma função num disco de raio a em série de Bessel, do mesmo modo que se expande numa série de senos num intervalo."
+     ]
+    },
+    {
+     "h": "Aplicação: o tambor circular",
+     "p": [
+      "A equação da onda numa membrana circular de raio a, presa na borda, separa em u = J<sub>m</sub>(kr) cos(mφ) cos(ωt), e a condição u(a) = 0 pede J<sub>m</sub>(ka) = 0, isto é, ka = j<sub>m,n</sub>. As frequências dos modos são <span class='f'>f<sub>mn</sub> = j<sub>m,n</sub> c/(2πa)</span>, com c = √(T/σ).",
+      "Como os zeros de J₀ (2,405; 5,520; 8,654...) não estão na razão 1 : 2 : 3, os sobretons de um tambor não são múltiplos inteiros da fundamental. Por isso um tambor não tem uma altura bem definida como a corda de violão, cujos harmônicos são inteiros. Essa diferença matemática é a diferença entre percussão e instrumento melódico."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "(1 − x²)y'' − 2xy' + l(l + 1)y = 0",
+     "d": "equação de Legendre; soluções P<sub>l</sub>(x) para l inteiro"
+    },
+    {
+     "f": "∫₋₁¹ P<sub>m</sub>P<sub>n</sub> dx = 2δ<sub>mn</sub>/(2n + 1)",
+     "d": "ortogonalidade dos polinômios de Legendre"
+    },
+    {
+     "f": "1/√(1 − 2xt + t²) = Σ P<sub>l</sub>(x) t<sup>l</sup>",
+     "d": "função geradora; base da expansão em multipolos"
+    },
+    {
+     "f": "x²y'' + xy' + (x² − ν²)y = 0",
+     "d": "equação de Bessel; solução regular J<sub>ν</sub>(x)"
+    },
+    {
+     "f": "J<sub>ν</sub>(x) ≈ √(2/(πx)) cos(x − νπ/2 − π/4)",
+     "d": "comportamento assintótico para x grande"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Expanda <span class='f'>f(x) = x²</span> em polinômios de Legendre.",
+     "r": "c₀ = (1/2)∫₋₁¹ x² dx = 1/3. c₁ = 0 (integrando ímpar). c₂ = (5/2)∫₋₁¹ x²(3x² − 1)/2 dx = (5/4)(3·2/5 − 2/3) = (5/4)(8/15) = 2/3. Os coeficientes de l ≥ 3 são nulos, porque x² é um polinômio de grau 2. Resposta: <span class='f'>x² = (1/3)P₀ + (2/3)P₂</span>. Conferência: (1/3) + (2/3)(3x² − 1)/2 = 1/3 + x² − 1/3 = x²."
+    },
+    {
+     "q": "Uma membrana circular de raio a = 0,20 m tem c = 100 m/s. Ache as frequências dos dois primeiros modos axissimétricos (m = 0) e a razão entre elas.",
+     "r": "f₀₁ = j₀,₁ c/(2πa) = 2,405 × 100/(2π × 0,20) = 240,5/1,257 ≈ 191 Hz. f₀₂ = 5,520 × 100/1,257 ≈ 439 Hz. A razão é 5,520/2,405 ≈ 2,29, não um número inteiro, o que torna o som inarmônico."
+    }
+   ],
+   "erros": [
+    "Tratar os polinômios de Legendre como ortonormais. A norma é ∫P<sub>n</sub>² = 2/(2n + 1), e esquecer esse fator estraga os coeficientes de expansão.",
+    "Usar Y<sub>ν</sub> (ou N<sub>ν</sub>) em problemas que incluem a origem. Essa função diverge em x = 0, e só J<sub>ν</sub> é finita ali.",
+    "Esquecer o peso x na ortogonalidade de Bessel. A integral ∫J<sub>ν</sub>J<sub>ν</sub> dx sem o peso não se anula para m ≠ n."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule <span class='f'>P₂(0,5)</span> e <span class='f'>P₃(1)</span>.",
+     "r": "P₂(0,5) = (3 × 0,25 − 1)/2 = (0,75 − 1)/2 = −0,125. P₃(1) = (5 − 3)/2 = 1 (todos os P<sub>l</sub> valem 1 em x = 1)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule <span class='f'>∫₋₁¹ (3x² − 1)² dx</span> e confirme que a norma de P₂ é 2/5.",
+     "r": "(3x² − 1)² = 9x⁴ − 6x² + 1. Integrando de −1 a 1: 9·(2/5) − 6·(2/3) + 2 = 18/5 − 4 + 2 = 8/5. Como P₂ = (3x² − 1)/2, ∫P₂² = (1/4)(8/5) = 2/5 = 2/(2·2 + 1)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Mostre que o primeiro termo da série de J<sub>1/2</sub>(x) coincide com o de √(2/(πx)) sen x, e deduza os zeros de J<sub>1/2</sub>.",
+     "r": "Para k = 0: J<sub>1/2</sub> ≈ (x/2)<sup>1/2</sup>/Γ(3/2) = (x/2)<sup>1/2</sup>/(√π/2) = √(2x/π). Para x pequeno, √(2/(πx)) sen x ≈ √(2/(πx))·x = √(2x/π), e os dois coincidem (os termos seguintes também coincidem, o que confirma J<sub>1/2</sub> = √(2/(πx)) sen x). Os zeros ocorrem onde sen x = 0, isto é, <span class='f'>x = nπ</span>, n = 1, 2, 3..., exatamente equiespaçados."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Os polinômios de Legendre são ortogonais no intervalo",
+     "alts": [
+      "[0, ∞) com peso e<sup>−x</sup>",
+      "[0, 1] com peso x",
+      "(−∞, ∞) com peso e<sup>−x²</sup>",
+      "[−1, 1] com peso 1",
+      "[0, π] com peso sen x"
+     ],
+     "c": 3,
+     "com": "∫₋₁¹ P<sub>m</sub>P<sub>n</sub> dx = 0 para m ≠ n, sem peso. A alternativa A é a de Laguerre, a C é a de Hermite, e a B lembra a de Bessel, que usa o peso x."
+    },
+    {
+     "q": "O primeiro zero positivo de J₀(x) fica em aproximadamente",
+     "alts": [
+      "1,00",
+      "π",
+      "3,83",
+      "5,52",
+      "2,405"
+     ],
+     "c": 4,
+     "com": "J₀ cruza o zero em 2,405; 5,520; 8,654... O valor 3,83 é o primeiro zero de J₁. π seria o zero do seno, e J₀ não é um seno puro."
+    },
+    {
+     "q": "Na equação de Laplace em coordenadas esféricas com simetria azimutal, a parte angular leva à equação de",
+     "alts": [
+      "Bessel",
+      "Legendre",
+      "Hermite",
+      "Laguerre",
+      "Airy"
+     ],
+     "c": 1,
+     "com": "A parte angular, com x = cos θ, é a equação de Legendre. Bessel aparece na parte radial das coordenadas cilíndricas."
+    },
+    {
+     "q": "Para x grande, as funções de Bessel J<sub>ν</sub>(x) se comportam como",
+     "alts": [
+      "uma exponencial crescente",
+      "uma constante",
+      "um cosseno de amplitude constante",
+      "uma oscilação de amplitude decrescente como 1/√x",
+      "um polinômio"
+     ],
+     "c": 3,
+     "com": "J<sub>ν</sub> ≈ √(2/(πx)) cos(x − νπ/2 − π/4): oscila e decai como x<sup>−1/2</sup>. É como um cosseno que perde amplitude porque a energia se espalha pelo círculo."
+    }
+   ],
+   "cards": [
+    {
+     "f": "P₂(x) e P₃(x)",
+     "v": "P₂ = (3x² − 1)/2;  P₃ = (5x³ − 3x)/2"
+    },
+    {
+     "f": "Norma dos polinômios de Legendre",
+     "v": "∫₋₁¹ P<sub>n</sub>² dx = 2/(2n + 1)"
+    },
+    {
+     "f": "Função geradora de Legendre",
+     "v": "1/√(1 − 2xt + t²) = Σ P<sub>l</sub>(x) t<sup>l</sup>"
+    },
+    {
+     "f": "Primeiros zeros de J₀",
+     "v": "2,405; 5,520; 8,654"
+    },
+    {
+     "f": "Frequências do tambor circular",
+     "v": "f<sub>mn</sub> = j<sub>m,n</sub> c/(2πa); sobretons não são inteiros"
+    }
+   ],
+   "le": "Butkov, Física Matemática, capítulos de funções especiais (Legendre e Bessel); Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 5 (solução em séries, equações de Legendre e Bessel); Griffiths, Eletrodinâmica, capítulo 3 (expansão em multipolos).",
+   "video": ""
+  },
+  {
+   "t": "Variáveis complexas e resíduos",
+   "min": 29,
+   "intro": "Integrais que parecem impossíveis em variável real, como a de cos x/(x² + 1) sobre toda a reta, ficam curtas quando você as leva para o plano complexo. O teorema dos resíduos reduz uma integral a uma soma de números que se leem na forma da função.",
+   "secoes": [
+    {
+     "h": "Funções analíticas e as equações de Cauchy-Riemann",
+     "p": [
+      "Um número complexo é z = x + iy. Uma função f(z) = u(x, y) + i v(x, y) é <b>analítica</b> (holomorfa) numa região se tem derivada complexa em todos os pontos dela. Isso é muito mais restritivo que ser derivável em variável real, porque o limite do quociente de diferenças precisa existir qualquer que seja a direção da aproximação no plano.",
+      "A condição é dada pelas <b>equações de Cauchy-Riemann</b>: <span class='f'>u<sub>x</sub> = v<sub>y</sub></span> e <span class='f'>u<sub>y</sub> = −v<sub>x</sub></span>. A função z² = (x² − y²) + i(2xy) satisfaz as duas, e z̄ = x − iy não satisfaz (u<sub>x</sub> = 1 e v<sub>y</sub> = −1). As partes real e imaginária de uma função analítica são harmônicas, isto é, u<sub>xx</sub> + u<sub>yy</sub> = 0. Essa é a conexão com a física: o potencial eletrostático bidimensional e o campo de escoamento de um fluido ideal podem ser encontrados como partes de funções analíticas."
+     ]
+    },
+    {
+     "h": "Integrais de contorno e o teorema de Cauchy",
+     "p": [
+      "A integral de f(z) ao longo de uma curva C é <span class='f'>∫<sub>C</sub> f dz</span>, calculada parametrizando z(t). Para a circunferência |z| = R, com z = Re<sup>iθ</sup>, a integral de 1/z vale 2πi, qualquer que seja R. É o resultado básico: ∮ dz/z = 2πi, e ∮ z<sup>n</sup> dz = 0 para todo n inteiro diferente de −1.",
+      "O <b>teorema de Cauchy</b> diz que, se f é analítica dentro e sobre uma curva fechada simples C, então ∮ f dz = 0. Disso decorre a <b>fórmula integral de Cauchy</b>: <span class='f'>f(z₀) = (1/2πi) ∮ f(z)/(z − z₀) dz</span>, que recupera o valor de f dentro de C só com os valores sobre C. Uma função analítica é totalmente determinada pelo que acontece na fronteira.",
+      "Perto de uma singularidade isolada z₀, f tem uma <b>série de Laurent</b>, f = Σ a<sub>n</sub>(z − z₀)<sup>n</sup>, com n de −∞ a ∞. O coeficiente a₋₁ é o <b>resíduo</b> de f em z₀, e é só ele que contribui para a integral em torno de z₀, já que (z − z₀)<sup>n</sup> integra a zero exceto para n = −1."
+     ]
+    },
+    {
+     "h": "O teorema dos resíduos",
+     "p": [
+      "Se f é analítica em C, exceto num número finito de singularidades isoladas dentro de C, então <span class='f'>∮<sub>C</sub> f dz = 2πi Σ Res(f, z<sub>k</sub>)</span>. O trabalho todo é calcular resíduos. Para um polo simples em z₀, <span class='f'>Res = lim<sub>z→z₀</sub> (z − z₀) f(z)</span>. Se f = p/q, com q(z₀) = 0 e q'(z₀) ≠ 0, vale Res = p(z₀)/q'(z₀).",
+      "Para um polo de ordem m, <span class='f'>Res = (1/(m − 1)!) lim<sub>z→z₀</sub> d<sup>m−1</sup>/dz<sup>m−1</sup>[(z − z₀)<sup>m</sup> f(z)]</span>. Em polos de ordem 2, é só uma derivada. Em e<sup>z</sup>/z², por exemplo, m = 2 e o resíduo é d/dz(e<sup>z</sup>) em z = 0, que vale 1.",
+      "Cuidado: o resíduo só conta se a singularidade está dentro do contorno. Uma mudança no raio do círculo pode incluir ou excluir polos e mudar o valor da integral."
+     ]
+    },
+    {
+     "h": "Calculando integrais reais",
+     "p": [
+      "Para uma integral ∫₋∞^∞ f(x) dx com f racional que decai como 1/x² ou mais rápido, feche o contorno com um grande semicírculo no semiplano superior; sua contribuição vai a zero quando o raio cresce, e a integral é <span class='f'>2πi Σ Res</span> nos polos de Im z > 0. Para ∫ cos(kx) g(x) dx, use e<sup>ikz</sup> (com k > 0), que decai no semiplano superior (lema de Jordan), e tome a parte real do resultado.",
+      "Para integrais trigonométricas de 0 a 2π, use z = e<sup>iθ</sup>, cos θ = (z + 1/z)/2 e dθ = dz/(iz): a integral vira uma integral sobre o círculo unitário. O método aparece na física em transformadas de Fourier de funções de resposta, em causalidade (as relações de Kramers-Kronig) e na teoria de escoamento, e é a base do cálculo das funções de Green na próxima aula."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "u<sub>x</sub> = v<sub>y</sub>,  u<sub>y</sub> = −v<sub>x</sub>",
+     "d": "equações de Cauchy-Riemann para f = u + iv analítica"
+    },
+    {
+     "f": "f(z₀) = (1/2πi) ∮ f(z)/(z − z₀) dz",
+     "d": "fórmula integral de Cauchy"
+    },
+    {
+     "f": "∮ f dz = 2πi Σ Res(f, z<sub>k</sub>)",
+     "d": "teorema dos resíduos"
+    },
+    {
+     "f": "Res = lim<sub>z→z₀</sub> (z − z₀) f(z)",
+     "d": "resíduo num polo simples"
+    },
+    {
+     "f": "Res = (1/(m − 1)!) lim d<sup>m−1</sup>/dz<sup>m−1</sup>[(z − z₀)<sup>m</sup> f]",
+     "d": "resíduo num polo de ordem m"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule <span class='f'>∮ e<sup>z</sup>/(z(z − 1)) dz</span> sobre |z| = 2, no sentido anti-horário.",
+     "r": "Os polos simples z = 0 e z = 1 estão dentro do círculo. Res em 0: e⁰/(0 − 1) = −1. Res em 1: e¹/1 = e. A integral vale <span class='f'>2πi(e − 1)</span>."
+    },
+    {
+     "q": "Calcule <span class='f'>∫₋∞^∞ cos x/(x² + 1) dx</span>.",
+     "r": "A integral é a parte real de ∫ e<sup>ix</sup>/(x² + 1) dx. Fechando no semiplano superior, o único polo é z = i (de z² + 1). Res = e<sup>iz</sup>/(2z) em z = i = e<sup>−1</sup>/(2i). Então a integral é 2πi · e<sup>−1</sup>/(2i) = π/e. Como o resultado é real, <span class='f'>∫₋∞^∞ cos x/(x² + 1) dx = π/e ≈ 1,156</span>."
+    }
+   ],
+   "erros": [
+    "Contar polos fora do contorno, ou deixar de contar um dentro dele. Antes de somar resíduos, marque no plano onde estão os polos e quais ficam dentro de C.",
+    "Usar a fórmula do polo simples num polo de ordem maior. Se (z − z₀)f(z) ainda diverge em z₀, o polo é múltiplo e é preciso derivar.",
+    "Fechar o contorno no semiplano errado. Para e<sup>ikz</sup> com k > 0, é o semiplano superior que dá decaimento; com k &lt; 0 seria o inferior (e o sentido horário muda o sinal)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "A função <span class='f'>f(z) = z̄ = x − iy</span> satisfaz as equações de Cauchy-Riemann?",
+     "r": "u = x e v = −y: u<sub>x</sub> = 1 e v<sub>y</sub> = −1, que são diferentes. Logo não satisfaz, e f não é analítica em nenhum ponto."
+    },
+    {
+     "nivel": "médio",
+     "q": "Ache os resíduos de <span class='f'>f(z) = 1/(z²(z − 1))</span> e calcule ∮ f dz sobre |z| = 2.",
+     "r": "Em z = 1 (polo simples): Res = 1/1² = 1. Em z = 0 (polo duplo): Res = d/dz[1/(z − 1)] em 0 = −1/(z − 1)² em 0 = −1. A integral é 2πi(1 − 1) = <span class='f'>0</span>. (A soma dos resíduos é zero porque f decai como 1/z³ no infinito.)"
+    },
+    {
+     "nivel": "difícil",
+     "q": "Calcule <span class='f'>∫₀<sup>2π</sup> dθ/(2 + cos θ)</span> usando resíduos.",
+     "r": "Com z = e<sup>iθ</sup>: cos θ = (z + 1/z)/2 e dθ = dz/(iz). A integral vira ∮ 2 dz/(i(z² + 4z + 1)) sobre |z| = 1. As raízes de z² + 4z + 1 são −2 ± √3; só z₀ = −2 + √3 ≈ −0,268 está dentro do círculo. Res = 1/(2z₀ + 4) = 1/(2√3). A integral é 2πi · (2/i) · 1/(2√3) = <span class='f'>2π/√3 ≈ 3,63</span>."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "O resíduo de <span class='f'>f(z) = e<sup>z</sup>/z²</span> em z = 0 é",
+     "alts": [
+      "0",
+      "1",
+      "2",
+      "1/2",
+      "e"
+     ],
+     "c": 1,
+     "com": "Polo duplo: Res = d/dz(e<sup>z</sup>) em 0 = 1. Pela série, e<sup>z</sup>/z² = 1/z² + 1/z + 1/2 + ..., e o coeficiente de 1/z é 1."
+    },
+    {
+     "q": "O valor de <span class='f'>∮ dz/z</span> sobre |z| = 1, no sentido anti-horário, é",
+     "alts": [
+      "0",
+      "1",
+      "πi",
+      "2π",
+      "2πi"
+     ],
+     "c": 4,
+     "com": "Com z = e<sup>iθ</sup>, dz/z = i dθ, e a integral é i · 2π = 2πi. Esse é o resultado que fundamenta todo o teorema dos resíduos."
+    },
+    {
+     "q": "O valor de <span class='f'>∫₋∞^∞ dx/(x² + 9)</span> é",
+     "alts": [
+      "π/9",
+      "π/3",
+      "π",
+      "2π/3",
+      "3π"
+     ],
+     "c": 1,
+     "com": "No semiplano superior só há o polo z = 3i, com Res = 1/(2z) = 1/(6i). A integral é 2πi/(6i) = π/3. De modo geral, ∫ dx/(x² + a²) = π/a."
+    },
+    {
+     "q": "Para ser analítica, f = u + iv deve satisfazer",
+     "alts": [
+      "u<sub>x</sub> = −v<sub>y</sub> e u<sub>y</sub> = v<sub>x</sub>",
+      "u<sub>x</sub> = u<sub>y</sub>",
+      "u<sub>x</sub> = v<sub>y</sub> e u<sub>y</sub> = −v<sub>x</sub>",
+      "u = v",
+      "u<sub>xx</sub> = v<sub>yy</sub>"
+     ],
+     "c": 2,
+     "com": "As equações de Cauchy-Riemann são u<sub>x</sub> = v<sub>y</sub> e u<sub>y</sub> = −v<sub>x</sub>. A alternativa A troca os sinais, o que descreveria a função anti-analítica z̄."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Equações de Cauchy-Riemann",
+     "v": "u<sub>x</sub> = v<sub>y</sub>;  u<sub>y</sub> = −v<sub>x</sub>"
+    },
+    {
+     "f": "Valor de ∮ dz/z em |z| = 1",
+     "v": "2πi"
+    },
+    {
+     "f": "Teorema dos resíduos",
+     "v": "∮ f dz = 2πi · (soma dos resíduos dentro de C)"
+    },
+    {
+     "f": "Resíduo de p(z)/q(z) num polo simples z₀",
+     "v": "p(z₀)/q'(z₀)"
+    },
+    {
+     "f": "Valor de ∫₋∞^∞ dx/(x² + a²)",
+     "v": "π/a (a > 0)"
+    }
+   ],
+   "le": "Brown & Churchill, Variáveis Complexas e Aplicações, capítulos de funções analíticas, integrais, séries e resíduos; Butkov, Física Matemática, capítulos de variáveis complexas.",
+   "video": ""
+  },
+  {
+   "t": "Transformada de Fourier e funções de Green",
+   "min": 30,
+   "intro": "A transformada de Fourier estende a série de Fourier para funções não periódicas e troca derivadas por multiplicações. A função de Green resolve uma equação linear com qualquer fonte, a partir da resposta a uma fonte pontual. Juntas, elas formam a linguagem de ondas, sinais e campos.",
+   "secoes": [
+    {
+     "h": "Da série à transformada",
+     "p": [
+      "Na forma complexa da série de Fourier, os modos têm frequências discretas nπ/L. Se o período L cresce até o infinito, as frequências ficam cada vez mais próximas e a soma vira uma integral. Para uma função f(x) que decai no infinito, a transformada é <span class='f'>F(k) = ∫₋∞^∞ f(x) e<sup>−ikx</sup> dx</span> e a inversa é <span class='f'>f(x) = (1/2π) ∫₋∞^∞ F(k) e<sup>ikx</sup> dk</span>. A função F(k) diz quanto de cada frequência espacial k existe em f.",
+      "Há outras convenções, com o fator 2π distribuído de formas diferentes, então vale checar a do livro. Um resultado importante: a transformada de uma gaussiana é uma gaussiana. Para <span class='f'>f = e<sup>−x²/(2σ²)</sup></span>, vem <span class='f'>F = σ√(2π) e<sup>−σ²k²/2</sup></span>. Largura σ em x vira largura 1/σ em k: quanto mais localizada a função, mais espalhado o espectro.",
+      "Esse comportamento é a relação de incerteza, <span class='f'>Δx Δk ≥ 1/2</span>, que é uma propriedade matemática de qualquer par de Fourier. Com p = ħk, vira o princípio de incerteza de Heisenberg, e o mesmo vale para tempo e frequência: um pulso curto precisa de muita largura de banda."
+     ]
+    },
+    {
+     "h": "Propriedades que resolvem equações",
+     "p": [
+      "A propriedade central é a da derivada: <span class='f'>F{f'} = ik F(k)</span>, obtida por partes (os termos de fronteira somem porque f decai). Derivar vira multiplicar por ik, e uma EDO linear com coeficientes constantes vira uma equação algébrica em F(k). Para uma EDP, o efeito é eliminar as derivadas na variável transformada.",
+      "As outras propriedades: o deslocamento f(x − a) multiplica F por e<sup>−ika</sup>; a <b>convolução</b> (f * g)(x) = ∫ f(x')g(x − x') dx' vira o produto <span class='f'>F{f * g} = F(k)G(k)</span>; e vale a identidade de Parseval-Plancherel, <span class='f'>∫|f|² dx = (1/2π)∫|F|² dk</span>, a conservação da energia entre os dois domínios.",
+      "Aplicada ao calor numa barra infinita, u<sub>t</sub> = αu<sub>xx</sub> vira dU/dt = −αk²U, com solução U = U₀e<sup>−αk²t</sup>. Voltando ao espaço, uma condição inicial pontual se espalha como uma gaussiana de largura crescente √(2αt): é a difusão, a mesma lei do movimento browniano."
+     ]
+    },
+    {
+     "h": "Delta de Dirac e funções de Green",
+     "p": [
+      "O <b>delta de Dirac</b> δ(x − a) é a idealização de uma fonte concentrada num ponto, com a propriedade <span class='f'>∫ f(x) δ(x − a) dx = f(a)</span>. Não é função no sentido usual, mas uma distribuição. Sua transformada é F{δ(x − a)} = e<sup>−ika</sup>, e a da função δ(x) é 1: um impulso contém todas as frequências com a mesma intensidade.",
+      "A <b>função de Green</b> G(x, x') de um operador linear L é a resposta a uma fonte pontual em x': <span class='f'>L G(x, x') = δ(x − x')</span>, com as condições de contorno do problema. Como qualquer fonte f é uma soma (integral) de fontes pontuais, e L é linear, a solução de L u = f é <span class='f'>u(x) = ∫ G(x, x') f(x') dx'</span>.",
+      "A função de Green isola o que depende só do sistema (operador e contorno) do que depende da fonte. Calculada uma vez, serve para qualquer f. Em eletrostática, a G de ∇² no espaço livre é −1/(4π|r − r'|), e a solução da equação de Poisson com carga ρ é a integral de ρ com essa função, que reproduz a lei de Coulomb."
+     ]
+    },
+    {
+     "h": "Aplicação: resposta ao impulso e causalidade",
+     "p": [
+      "Para um oscilador, m x'' + b x' + k x = F(t), a função de Green é a resposta a um golpe em t'. Com γ = b/(2m) e ω<sub>d</sub> = √(k/m − γ²), é <span class='f'>G(t) = e<sup>−γt</sup> sen(ω<sub>d</sub>t)/(mω<sub>d</sub>)</span> para t > 0, e zero para t &lt; 0. A resposta não pode anteceder o golpe: é a <b>causalidade</b>, que na transformada de Fourier se traduz em propriedades de analiticidade da função de resposta.",
+      "A resposta a uma força qualquer é a convolução x(t) = ∫ G(t − t') F(t') dt'. É a base da engenharia de sistemas lineares e também de problemas como a difração: no regime de Fraunhofer, o padrão de difração de uma abertura é o módulo da transformada de Fourier da abertura, razão pela qual uma fenda estreita espalha muito e uma larga, pouco."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "F(k) = ∫ f(x) e<sup>−ikx</sup> dx;   f(x) = (1/2π) ∫ F(k) e<sup>ikx</sup> dk",
+     "d": "par de transformadas de Fourier (convenção usada aqui)"
+    },
+    {
+     "f": "F{f'} = ik F(k);   F{f * g} = F(k)·G(k)",
+     "d": "derivada vira multiplicação; convolução vira produto"
+    },
+    {
+     "f": "∫|f|² dx = (1/2π) ∫|F|² dk",
+     "d": "Parseval-Plancherel"
+    },
+    {
+     "f": "∫ f(x) δ(x − a) dx = f(a);   F{δ(x − a)} = e<sup>−ika</sup>",
+     "d": "propriedades do delta de Dirac"
+    },
+    {
+     "f": "L G(x, x') = δ(x − x'),   u(x) = ∫ G(x, x') f(x') dx'",
+     "d": "função de Green e solução para a fonte f"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Ache a transformada de Fourier de <span class='f'>f(x) = e<sup>−a|x|</sup></span> (a > 0).",
+     "r": "F(k) = ∫₀^∞ e<sup>−(a+ik)x</sup> dx + ∫₋∞^0 e<sup>(a−ik)x</sup> dx = 1/(a + ik) + 1/(a − ik) = <span class='f'>2a/(a² + k²)</span>. Conferência pela inversa em x = 0: f(0) = 1 = (1/2π)∫ 2a/(a² + k²) dk = (a/π)(π/a) = 1."
+    },
+    {
+     "q": "Ache a função de Green de <span class='f'>u'' = f(x)</span> em [0, 1] com u(0) = u(1) = 0 e use-a para f = 1.",
+     "r": "Procure G com G'' = δ(x − x'), G(0) = G(1) = 0. Fora de x', G é linear: G = A x para x &lt; x' e G = B(x − 1) para x > x'. Continuidade em x': A x' = B(x' − 1). Salto da derivada em x' igual a 1: B − A = 1. Resolvendo: A = x' − 1 e B = x'. Logo G(x, x') = x(x' − 1) para x &lt; x' e G = x'(x − 1) para x > x'. Para f = 1: u = ∫₀<sup>x</sup> x'(x − 1) dx' + ∫<sub>x</sub><sup>1</sup> x(x' − 1) dx' = (x − 1)x²/2 − x(x − 1)²/2 = <span class='f'>x(x − 1)/2</span>, que coincide com a integração direta de u'' = 1."
+    }
+   ],
+   "erros": [
+    "Esquecer o fator 1/2π na inversa, ou usá-lo nos dois lados misturando convenções. Antes de usar uma tabela de transformadas, confira em que convenção ela está.",
+    "Esquecer a condição de contorno ao construir G. A mesma equação L G = δ tem funções de Green diferentes para contornos diferentes (extremos fixos, espaço livre etc.).",
+    "Ignorar o sinal da função de Green de Poisson. Como ∇²(1/r) = −4πδ, a função que satisfaz ∇²G = δ é G = −1/(4πr), com sinal negativo."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule <span class='f'>∫₋∞^∞ (x² + 1) δ(x − 3) dx</span> e a transformada de Fourier de δ(x − a).",
+     "r": "Pela propriedade de peneira, a integral é f(3) = 9 + 1 = 10. A transformada é F(k) = ∫ δ(x − a) e<sup>−ikx</sup> dx = <span class='f'>e<sup>−ika</sup></span>."
+    },
+    {
+     "nivel": "médio",
+     "q": "Ache a função G(x) tal que <span class='f'>G'' − G = −δ(x)</span> na reta toda, com G → 0 no infinito.",
+     "r": "Transformando: (−k² − 1)Ĝ = −1, então Ĝ = 1/(k² + 1). Pelo exemplo, a transformada de e<sup>−a|x|</sup> é 2a/(a² + k²); com a = 1, 1/(k² + 1) corresponde a <span class='f'>G(x) = e<sup>−|x|</sup>/2</span>. Conferência: G' tem um salto de −1 em x = 0, como exige o delta."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um oscilador com m = 1 kg, b = 2 N·s/m e k = 5 N/m parte do repouso e recebe uma força constante F₀ a partir de t = 0. Ache x(t) usando a função de Green.",
+     "r": "γ = 1 s⁻¹ e ω<sub>d</sub> = √(5 − 1) = 2 rad/s, então G(t) = e<sup>−t</sup> sen(2t)/2. x(t) = F₀∫₀<sup>t</sup> G(s) ds. Como ∫ e<sup>−s</sup> sen 2s ds = e<sup>−s</sup>(−sen 2s − 2 cos 2s)/5, vem x = (F₀/2)[2 − e<sup>−t</sup>(sen 2t + 2 cos 2t)]/5 = <span class='f'>(F₀/5)[1 − e<sup>−t</sup>(cos 2t + ½ sen 2t)]</span>. Para t grande, x → F₀/5 = F₀/k, o deslocamento estático, como esperado."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Com a convenção F(k) = ∫ f e<sup>−ikx</sup> dx, a transformada da derivada f' é",
+     "alts": [
+      "F(k)/ik",
+      "−F(k)",
+      "k²F(k)",
+      "ik F(k)",
+      "F'(k)"
+     ],
+     "c": 3,
+     "com": "Integrando por partes, F{f'} = ik F(k). A segunda derivada vira −k²F. É por isso que EDOs lineares de coeficientes constantes viram álgebra."
+    },
+    {
+     "q": "Se uma função é muito estreita em x, a sua transformada F(k) é",
+     "alts": [
+      "também estreita",
+      "larga",
+      "nula",
+      "idêntica a f",
+      "sempre real e positiva"
+     ],
+     "c": 1,
+     "com": "É a relação de incerteza ΔxΔk ≥ 1/2: estreito em x implica largo em k. No limite do delta de Dirac, F(k) = 1, constante em todo k."
+    },
+    {
+     "q": "A transformada de Fourier de uma convolução f * g é",
+     "alts": [
+      "F(k) + G(k)",
+      "F(k)/G(k)",
+      "F(k) · G(k)",
+      "F(k) * G(k)",
+      "F(G(k))"
+     ],
+     "c": 2,
+     "com": "A convolução vira produto no espaço de Fourier (e o produto de funções vira convolução). Esse é o teorema da convolução, e é o que transforma a resposta de um sistema linear em multiplicação por H(k)."
+    },
+    {
+     "q": "Qual função de Green satisfaz <span class='f'>∇²G = δ³(r)</span> no espaço livre (3D)?",
+     "alts": [
+      "1/(4πr)",
+      "−1/(4πr)",
+      "1/r",
+      "−1/r",
+      "1/(4πr²)"
+     ],
+     "c": 1,
+     "com": "Como ∇²(1/r) = −4πδ³(r), a função com ∇²G = +δ³ é G = −1/(4πr). A alternativa A é a correta para ∇²G = −δ³, e a E é o campo, e não o potencial."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Transformada de Fourier (convenção usada)",
+     "v": "F(k) = ∫ f(x) e<sup>−ikx</sup> dx;  inversa com 1/2π"
+    },
+    {
+     "f": "Transformada da derivada",
+     "v": "F{f'} = ik F(k)"
+    },
+    {
+     "f": "Teorema da convolução",
+     "v": "F{f * g} = F(k)·G(k)"
+    },
+    {
+     "f": "Definição de função de Green",
+     "v": "L G(x, x') = δ(x − x'); então u = ∫ G f dx'"
+    },
+    {
+     "f": "Função de Green do Laplaciano em 3D",
+     "v": "G = −1/(4π|r − r'|)"
+    }
+   ],
+   "le": "Butkov, Física Matemática, capítulos sobre transformada de Fourier e funções de Green; Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10 (conexão com a série de Fourier); Griffiths, Eletrodinâmica, capítulo 1 (delta de Dirac).",
+   "video": ""
+  }
+ ]
+}

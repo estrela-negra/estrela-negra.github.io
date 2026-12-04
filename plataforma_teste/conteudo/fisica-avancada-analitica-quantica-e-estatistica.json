@@ -1,0 +1,842 @@
+{
+ "slug": "fisica-avancada-analitica-quantica-e-estatistica",
+ "resumo": "Mecânica lagrangiana e hamiltoniana, equação de Schrödinger, átomo de hidrogênio e spin, mecânica estatística canônica e estatísticas quânticas: a física avançada do fim da graduação em Física.",
+ "aulas": [
+  {
+   "t": "Mecânica Lagrangiana e Hamiltoniana",
+   "min": 30,
+   "intro": "Newton exige somar forças vetoriais, inclusive as de vínculo. Lagrange e Hamilton reformulam a mecânica com uma única função escalar, que trata qualquer sistema com as mesmas equações e revela as leis de conservação. É a ponte direta para a mecânica quântica.",
+   "secoes": [
+    {
+     "h": "Coordenadas generalizadas e o princípio de Hamilton",
+     "p": [
+      "Um pêndulo é uma massa presa por uma haste: a posição (x, y) tem duas coordenadas, mas só uma é livre, porque o vínculo x² + y² = ℓ² amarra as duas. O ângulo θ descreve tudo. Chamamos de <b>coordenadas generalizadas</b> q<sub>1</sub>, …, q<sub>n</sub> um conjunto mínimo que fixa a configuração do sistema, e n é o número de graus de liberdade. A vantagem é grande: as forças de vínculo (tensão da haste, normal de um trilho) simplesmente não aparecem nas equações.",
+      "Define-se a <b>Lagrangiana</b> <span class=\"f\">L(q, q̇, t) = T − V</span>, a energia cinética menos a potencial, escritas em função das coordenadas generalizadas e de suas velocidades. O <b>princípio de Hamilton</b> diz que o movimento real entre dois instantes é aquele que torna estacionária a ação <span class=\"f\">S = ∫ L dt</span>. De todas as trajetórias possíveis entre dois pontos, a natural é um ponto crítico dessa integral.",
+      "Esse enunciado tem uma consequência prática enorme: ele não depende do sistema de coordenadas. Você escolhe as coordenadas que simplificam o problema, polares para movimento central, esféricas para o átomo, ângulos para pêndulos, e escreve L nelas. As equações saem automaticamente."
+     ]
+    },
+    {
+     "h": "As equações de Euler-Lagrange",
+     "p": [
+      "Exigir que a variação de S seja nula para variações arbitrárias da trajetória leva às equações de Euler-Lagrange, uma para cada coordenada: <span class=\"f\">d/dt (∂L/∂q̇<sub>i</sub>) − ∂L/∂q<sub>i</sub> = 0</span>. Para uma partícula em uma dimensão com L = ½mẋ² − V(x), a derivada ∂L/∂ẋ = mẋ é o momento, e ∂L/∂x = −V′ é a força; a equação vira mẍ = −V′(x), a segunda lei de Newton. Nada de novo na física, só um jeito mais poderoso de chegar nela.",
+      "Define-se o <b>momento canônico</b> <span class=\"f\">p<sub>i</sub> = ∂L/∂q̇<sub>i</sub></span>. Em coordenadas generalizadas ele pode não ser mv: se q é um ângulo, p é momento angular. Se a Lagrangiana não depende de uma coordenada q<sub>k</sub> (coordenada cíclica), a equação de E-L mostra que p<sub>k</sub> é constante. Esse é o caso mais simples do teorema de Noether: cada simetria contínua dá uma grandeza conservada. Simetria sob translações espaciais conserva o momento linear, sob rotações o momento angular, e sob translações no tempo, a energia.",
+      "Para um sistema com vínculos independentes do tempo, a energia conservada é <span class=\"f\">E = Σ p<sub>i</sub>q̇<sub>i</sub> − L = T + V</span>. Perceber qual coordenada é cíclica costuma ser o passo mais valioso na solução de problemas."
+     ]
+    },
+    {
+     "h": "A Hamiltoniana e o espaço de fase",
+     "p": [
+      "A formulação de Hamilton troca as velocidades q̇ pelos momentos p como variáveis independentes. A transformada de Legendre faz isso: <span class=\"f\">H(q, p, t) = Σ p<sub>i</sub>q̇<sub>i</sub> − L</span>. As equações de movimento, no lugar de n equações de segunda ordem, passam a ser 2n de primeira ordem: <span class=\"f\">q̇<sub>i</sub> = ∂H/∂p<sub>i</sub>,  ṗ<sub>i</sub> = −∂H/∂q<sub>i</sub></span>. Para o oscilador harmônico, H = p²/2m + kx²/2 dá ẋ = p/m e ṗ = −kx.",
+      "O estado do sistema é um ponto no <b>espaço de fase</b> (q, p), e o movimento é uma curva nele. Para o oscilador, as curvas são elipses de energia constante; para o pêndulo, elipses para pequenas amplitudes e curvas abertas quando ele gira. O teorema de Liouville garante que o volume ocupado por um conjunto de condições iniciais no espaço de fase se conserva, resultado que sustenta a mecânica estatística.",
+      "A evolução de qualquer grandeza f(q, p) é dada pelo <b>colchete de Poisson</b>: ḟ = {f, H}, com {q, p} = 1. A passagem para a mecânica quântica é quase mecânica: o colchete vira o comutador, {q, p} = 1 → [x̂, p̂] = iħ. Por isso quem entende Hamilton aprende a quântica mais rápido."
+     ]
+    },
+    {
+     "h": "Aplicações: pêndulos, vínculos e órbitas",
+     "p": [
+      "No pêndulo simples, T = ½mℓ²θ̇² e V = −mgℓ cos θ, logo <span class=\"f\">L = ½mℓ²θ̇² + mgℓ cos θ</span>. A equação de E-L dá θ̈ = −(g/ℓ) sen θ, e para ângulos pequenos, θ̈ = −(g/ℓ)θ, com ω = √(g/ℓ). Sem calcular tensão alguma. Em problemas de roldanas, planos inclinados e contas em arames, o ganho é igual.",
+      "Em astronomia, o problema de dois corpos se reduz a um corpo de massa reduzida μ num potencial V(r) = −GMm/r. Em coordenadas polares, L = ½μ(ṙ² + r²θ̇²) − V(r); como θ é cíclica, <span class=\"f\">ℓ = μr²θ̇</span> é constante (momento angular), o que é a segunda lei de Kepler (áreas iguais em tempos iguais). Resta um problema unidimensional em r com potencial efetivo V<sub>ef</sub> = V + ℓ²/(2μr²), de onde saem as órbitas cônicas.",
+      "Quando houver dúvida sobre qual formulação usar: Lagrange para obter as equações de movimento de sistemas com vínculos, Hamilton para entender a estrutura (espaço de fase, conservação, ponte para a quântica e a estatística)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "L = T − V",
+     "d": "Lagrangiana: energia cinética menos potencial, em coordenadas generalizadas"
+    },
+    {
+     "f": "d/dt (∂L/∂q̇<sub>i</sub>) − ∂L/∂q<sub>i</sub> = 0",
+     "d": "equações de Euler-Lagrange, uma por coordenada"
+    },
+    {
+     "f": "p<sub>i</sub> = ∂L/∂q̇<sub>i</sub>",
+     "d": "momento canônico; conservado se q<sub>i</sub> é cíclica"
+    },
+    {
+     "f": "H = Σ p<sub>i</sub>q̇<sub>i</sub> − L",
+     "d": "Hamiltoniana (transformada de Legendre da Lagrangiana)"
+    },
+    {
+     "f": "q̇ = ∂H/∂p,  ṗ = −∂H/∂q",
+     "d": "equações canônicas de Hamilton"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Use a Lagrangiana para obter a equação do pêndulo simples de comprimento ℓ = 1,0 m e calcule o período para pequenas oscilações (g = 9,8 m/s²).",
+     "r": "1) L = ½mℓ²θ̇² + mgℓ cos θ. 2) ∂L/∂θ̇ = mℓ²θ̇, então d/dt(∂L/∂θ̇) = mℓ²θ̈. 3) ∂L/∂θ = −mgℓ sen θ. 4) E-L: mℓ²θ̈ + mgℓ sen θ = 0, ou θ̈ = −(g/ℓ) sen θ. 5) Para θ pequeno, sen θ ≈ θ: ω = √(g/ℓ) = √9,8 ≈ 3,13 rad/s. 6) T = 2π/ω ≈ 2,01 s."
+    },
+    {
+     "q": "Máquina de Atwood: massas m₁ = 3 kg e m₂ = 1 kg ligadas por um fio ideal sobre uma polia ideal. Encontre a aceleração por Lagrange (g = 9,8 m/s²).",
+     "r": "1) Coordenada generalizada: x, a posição de m₁ medida para baixo; m₂ está a ℓ − x. 2) T = ½(m₁ + m₂)ẋ². 3) V = −m₁gx − m₂g(ℓ − x). 4) L = ½(m₁ + m₂)ẋ² + m₁gx + m₂g(ℓ − x). 5) E-L: (m₁ + m₂)ẍ = (m₁ − m₂)g. 6) a = (m₁ − m₂)g/(m₁ + m₂) = (2 × 9,8)/4 = 4,9 m/s². A tensão do fio nem apareceu."
+    }
+   ],
+   "erros": [
+    "Escrever L = T + V. A Lagrangiana é a diferença, T − V; a Hamiltoniana (energia) é a soma.",
+    "Confundir p<sub>i</sub> = ∂L/∂q̇<sub>i</sub> com mv em qualquer coordenada. Para uma coordenada angular, o momento canônico é momento angular, e a dimensão é diferente.",
+    "Calcular a derivada total de ∂L/∂q̇ sem derivar em relação ao tempo as outras variáveis. Em d/dt(∂L/∂q̇) a regra da cadeia atua sobre todas as q e q̇ que aparecem nele."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Para uma partícula livre de massa m em uma dimensão, escreva L, p e H.",
+     "r": "L = ½mẋ². p = ∂L/∂ẋ = mẋ. H = pẋ − L = p²/m − p²/2m = p²/2m."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma partícula num plano, sob potencial central V(r). Escreva L em coordenadas polares e mostre que o momento angular é conservado.",
+     "r": "L = ½m(ṙ² + r²θ̇²) − V(r). L não depende de θ (coordenada cíclica), então p<sub>θ</sub> = ∂L/∂θ̇ = mr²θ̇ é constante. É o momento angular ℓ. A equação radial é mr̈ = ℓ²/(mr³) − V′(r), com o primeiro termo sendo a força centrífuga."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma conta de massa m desliza sem atrito num aro de raio R que gira com velocidade angular constante Ω em torno do diâmetro vertical. Com θ medido a partir do ponto mais baixo, obtenha a equação de movimento e as posições de equilíbrio.",
+     "r": "T = ½mR²θ̇² + ½mR²Ω² sen²θ; V = −mgR cos θ. L = ½mR²θ̇² + ½mR²Ω² sen²θ + mgR cos θ. E-L: mR²θ̈ = mR²Ω² sen θ cos θ − mgR sen θ, ou θ̈ = sen θ (Ω² cos θ − g/R). Equilíbrio: sen θ = 0 (θ = 0, base, e θ = π, topo) ou cos θ₀ = g/(RΩ²), que só existe se Ω² > g/R. Acima dessa rotação crítica, o ponto da base fica instável e a conta se afasta dele."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A Lagrangiana de um sistema mecânico simples é:",
+     "alts": [
+      "T + V",
+      "T − V",
+      "T · V",
+      "V − T²",
+      "T/V"
+     ],
+     "c": 1,
+     "com": "L = T − V. A soma T + V é a energia (a Hamiltoniana, quando os vínculos não dependem do tempo)."
+    },
+    {
+     "q": "Se a Lagrangiana não depende explicitamente de uma coordenada q<sub>k</sub>, então:",
+     "alts": [
+      "q<sub>k</sub> é constante",
+      "o sistema não tem solução",
+      "a energia é nula",
+      "q̇<sub>k</sub> é sempre zero",
+      "p<sub>k</sub> = ∂L/∂q̇<sub>k</sub> é constante"
+     ],
+     "c": 4,
+     "com": "A equação de E-L fica d p<sub>k</sub>/dt = ∂L/∂q<sub>k</sub> = 0, então o momento conjugado se conserva. A coordenada em si pode variar. A pegadinha é achar que q<sub>k</sub> fica fixa."
+    },
+    {
+     "q": "Nas equações de Hamilton, a derivada temporal do momento é:",
+     "alts": [
+      "ṗ = ∂H/∂q",
+      "ṗ = ∂H/∂p",
+      "ṗ = −∂H/∂q",
+      "ṗ = −∂H/∂p",
+      "ṗ = H/q"
+     ],
+     "c": 2,
+     "com": "ṗ = −∂H/∂q (a força, com sinal de menos) e q̇ = ∂H/∂p. Para H = p²/2m + V, ṗ = −V′, a segunda lei de Newton."
+    },
+    {
+     "q": "A grande vantagem das coordenadas generalizadas em problemas com vínculos é:",
+     "alts": [
+      "as forças de vínculo não precisam ser calculadas",
+      "a energia deixa de se conservar",
+      "não é preciso derivar",
+      "é possível ignorar a massa",
+      "só funcionam em uma dimensão"
+     ],
+     "c": 0,
+     "com": "Ao escolher coordenadas compatíveis com os vínculos, as forças de vínculo (que não realizam trabalho) desaparecem das equações de E-L. É a grande economia de Lagrange em relação a Newton."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Equações de Euler-Lagrange",
+     "v": "d/dt(∂L/∂q̇) − ∂L/∂q = 0."
+    },
+    {
+     "f": "O que é uma coordenada cíclica?",
+     "v": "Uma coordenada que não aparece em L; seu momento conjugado se conserva."
+    },
+    {
+     "f": "Definição de Hamiltoniana",
+     "v": "H = Σ pq̇ − L; para vínculos estáticos, H = T + V."
+    },
+    {
+     "f": "Equações de Hamilton",
+     "v": "q̇ = ∂H/∂p e ṗ = −∂H/∂q."
+    },
+    {
+     "f": "Colchete de Poisson fundamental",
+     "v": "{q, p} = 1; na quântica vira [x̂, p̂] = iħ."
+    }
+   ],
+   "le": "Taylor, Mecânica Clássica, capítulos de cálculo variacional, mecânica lagrangiana e hamiltoniana; Nussenzveig, vol. 1, capítulos de dinâmica; Griffiths, Mecânica Quântica, capítulo 1 (comutadores).",
+   "video": ""
+  },
+  {
+   "t": "Equação de Schrödinger, poço e oscilador",
+   "min": 30,
+   "intro": "A equação de Schrödinger é a lei de movimento da mecânica quântica. Resolvê-la para o poço e para o oscilador mostra de onde vêm os níveis discretos de energia, que sustentam desde lasers a moléculas.",
+   "secoes": [
+    {
+     "h": "A função de onda e a equação de Schrödinger",
+     "p": [
+      "Na mecânica quântica, o estado de uma partícula é dado por uma função de onda Ψ(x, t), geralmente complexa. Pela interpretação de Born, <span class=\"f\">|Ψ(x,t)|²dx</span> é a probabilidade de encontrar a partícula entre x e x + dx. Como ela tem de estar em algum lugar, a função é normalizada: <span class=\"f\">∫|Ψ|²dx = 1</span>. Funções que não podem ser normalizadas (divergem no infinito) não representam estados físicos.",
+      "A evolução temporal é dada pela <b>equação de Schrödinger</b>: <span class=\"f\">iħ ∂Ψ/∂t = ĤΨ = [−(ħ²/2m)∂²/∂x² + V(x)]Ψ</span>. Ela é linear, o que significa que somas de soluções também são soluções: é a origem da superposição. O operador Ĥ é a Hamiltoniana clássica, com p substituído por −iħ∂/∂x.",
+      "Quando V não depende do tempo, procuramos soluções separáveis Ψ = ψ(x)e<sup>−iEt/ħ</sup>. A parte espacial obedece à equação <b>independente do tempo</b>: <span class=\"f\">−(ħ²/2m) ψ″ + Vψ = Eψ</span>. Essas soluções, chamadas estados estacionários, têm densidade de probabilidade |ψ|² que não muda no tempo. A condição de que ψ seja normalizável e contínua é o que quantiza a energia: só alguns valores de E funcionam."
+     ]
+    },
+    {
+     "h": "Poço infinito: a partícula na caixa",
+     "p": [
+      "O modelo mais simples: V = 0 para 0 &lt; x &lt; L, e V = ∞ fora. A partícula não pode estar fora, então ψ(0) = ψ(L) = 0. Dentro, a equação é ψ″ = −k²ψ com k² = 2mE/ħ², cujas soluções são senos. A condição ψ(L) = 0 exige kL = nπ, e a normalização fixa a amplitude: <span class=\"f\">ψ<sub>n</sub>(x) = √(2/L) sen(nπx/L)</span>, <span class=\"f\">E<sub>n</sub> = n²π²ħ²/(2mL²) = n²h²/(8mL²)</span>, com n = 1, 2, 3…",
+      "Três consequências. Primeira, a energia é quantizada e cresce com n². Segunda, o estado fundamental n = 1 tem energia não nula, a energia de ponto zero: confinar uma partícula aumenta sua energia cinética (relação de incerteza). Terceira, quanto menor a caixa, maiores as energias, escala L<sup>−2</sup>. É o princípio por trás dos pontos quânticos, cuja cor depende do tamanho.",
+      "A função ψ<sub>n</sub> tem n − 1 nós (pontos de probabilidade nula) no interior. Estados diferentes são ortogonais: ∫ψ<sub>m</sub>ψ<sub>n</sub>dx = 0 se m ≠ n. Qualquer estado dentro do poço é uma superposição desses, com coeficientes cujo módulo ao quadrado dá a probabilidade de medir cada energia."
+     ]
+    },
+    {
+     "h": "Poço finito e tunelamento",
+     "p": [
+      "Num poço de profundidade finita V₀, a função de onda não termina na parede: penetra na região proibida classicamente, decaindo exponencialmente com comprimento da ordem de ħ/√(2m(V₀ − E)). Isso reduz a curvatura dentro do poço, e as energias ficam menores do que no poço infinito de mesma largura. Há um número finito de estados ligados, e sempre pelo menos um no poço unidimensional.",
+      "O mesmo fenômeno permite o <b>tunelamento</b>: uma partícula com energia menor que a altura de uma barreira tem probabilidade não nula de atravessá-la, em geral da ordem de e<sup>−2κa</sup>, onde a é a largura da barreira e κ = √(2m(V₀ − E))/ħ. A probabilidade cai muito rápido com a largura e com a massa.",
+      "Isso explica o decaimento alfa dos núcleos, a fusão no núcleo do Sol (que ocorre a temperaturas abaixo das necessárias classicamente para vencer a repulsão coulombiana), o microscópio de tunelamento (STM), que enxerga átomos individuais, e diodos de tunelamento."
+     ]
+    },
+    {
+     "h": "O oscilador harmônico quântico",
+     "p": [
+      "Quase todo sistema perto de um equilíbrio estável se comporta como um oscilador: V = ½mω²x². Moléculas vibrando, átomos em cristais, modos do campo eletromagnético. Resolver a equação de Schrödinger com esse potencial dá níveis igualmente espaçados: <span class=\"f\">E<sub>n</sub> = (n + ½)ħω</span>, com n = 0, 1, 2…",
+      "O estado fundamental tem E₀ = ħω/2, a energia de ponto zero, e a função de onda é uma gaussiana, ψ₀ ∝ e<sup>−mωx²/2ħ</sup>. Os demais estados são polinômios de Hermite multiplicados por essa gaussiana. Ao contrário do caso clássico, em que a partícula passa mais tempo perto dos extremos, o estado fundamental está concentrado no centro, e estados altos reproduzem gradualmente o comportamento clássico (princípio da correspondência).",
+      "Os níveis igualmente espaçados explicam o espectro vibracional de moléculas (infravermelho), o calor específico de sólidos e a própria quantização do campo eletromagnético: cada modo de luz é um oscilador, e seus níveis são os fótons. A emissão ou absorção ocorre entre níveis vizinhos, ΔE = ħω.",
+      "Um roteiro útil para resolver problemas: 1) escreva V(x) e as condições de contorno; 2) resolva a equação em cada região; 3) imponha continuidade de ψ e de ψ′ nas fronteiras (ψ = 0 nas paredes infinitas); 4) normalize; 5) confira as unidades de E com ħ²/(2mL²) ou ħω. Se a energia sair negativa num poço infinito, ou menor que o ponto zero, há erro."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "iħ ∂Ψ/∂t = ĤΨ",
+     "d": "equação de Schrödinger dependente do tempo; Ĥ = −(ħ²/2m)∂²/∂x² + V"
+    },
+    {
+     "f": "−(ħ²/2m) ψ″ + Vψ = Eψ",
+     "d": "equação independente do tempo; resolve estados estacionários"
+    },
+    {
+     "f": "E<sub>n</sub> = n²π²ħ²/(2mL²)",
+     "d": "níveis do poço infinito de largura L, com n = 1, 2, 3…"
+    },
+    {
+     "f": "E<sub>n</sub> = (n + ½)ħω",
+     "d": "níveis do oscilador harmônico, n = 0, 1, 2…"
+    },
+    {
+     "f": "∫|ψ|²dx = 1",
+     "d": "condição de normalização"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um elétron está num poço infinito de largura L = 0,50 nm. Calcule E₁ e o comprimento de onda do fóton emitido na transição de n = 2 para n = 1.",
+     "r": "1) E₁ = h²/(8mL²) = (6,626×10<sup>−34</sup>)²/(8 × 9,109×10<sup>−31</sup> × (5,0×10<sup>−10</sup>)²) ≈ 2,41×10<sup>−19</sup> J ≈ 1,50 eV. 2) E₂ = 4E₁ = 6,02 eV, então ΔE = E₂ − E₁ = 3E₁ ≈ 4,51 eV. 3) λ = 1240/4,51 ≈ 275 nm, no ultravioleta."
+    },
+    {
+     "q": "Para uma partícula no estado fundamental do poço infinito, qual a probabilidade de encontrá-la no primeiro terço do poço (0 &lt; x &lt; L/3)?",
+     "r": "1) P = ∫<sub>0</sub><sup>L/3</sup> (2/L) sen²(πx/L) dx. 2) Usando sen²θ = (1 − cos 2θ)/2: P = [x/L − sen(2πx/L)/(2π)] entre 0 e L/3. 3) P = 1/3 − sen(2π/3)/(2π) = 0,3333 − 0,8660/6,2832 ≈ 0,3333 − 0,1378 ≈ 0,196. 4) ≈ 19,6%, menos que 1/3, pois a densidade se concentra no centro."
+    }
+   ],
+   "erros": [
+    "Esquecer que n começa em 1 no poço infinito (n = 0 daria ψ = 0, sem partícula) e em 0 no oscilador.",
+    "Achar que o oscilador pode ter energia zero. O nível mais baixo é ħω/2, por causa da incerteza.",
+    "Interpretar |ψ|² como probabilidade em um ponto. É densidade de probabilidade; a probabilidade vem de integrar em um intervalo."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "No poço infinito, qual a razão E₃/E₁?",
+     "r": "E<sub>n</sub> ∝ n², então E₃/E₁ = 9."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma ligação molecular vibra com ω = 1,0×10¹⁴ rad/s. Qual a energia do ponto zero, em eV?",
+     "r": "E₀ = ħω/2 = 1,0546×10<sup>−34</sup> × 1,0×10<sup>14</sup>/2 ≈ 5,27×10<sup>−21</sup> J ≈ 0,033 eV."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma partícula em 0 ≤ x ≤ L tem ψ(x) = A x(L − x) e ψ = 0 fora. Determine A pela normalização.",
+     "r": "∫<sub>0</sub><sup>L</sup> x²(L − x)² dx = L⁵(1/3 − 1/2 + 1/5) = L⁵/30. Então A² L⁵/30 = 1 e A = √(30/L⁵)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual o significado físico de |Ψ(x, t)|²?",
+     "alts": [
+      "a energia da partícula",
+      "a carga elétrica",
+      "o momento da partícula",
+      "a densidade de probabilidade de encontrá-la em x",
+      "a velocidade em x"
+     ],
+     "c": 3,
+     "com": "Interpretação de Born: |Ψ|²dx é a probabilidade de encontrar a partícula entre x e x + dx. A função Ψ em si pode ser complexa e não tem interpretação direta."
+    },
+    {
+     "q": "Num poço infinito, se a largura L dobra, a energia do estado fundamental:",
+     "alts": [
+      "dobra",
+      "cai a um quarto",
+      "cai à metade",
+      "quadruplica",
+      "não muda"
+     ],
+     "c": 1,
+     "com": "E₁ ∝ 1/L². Dobrar L divide a energia por 4. É por isso que confinamento maior aumenta tanto a energia."
+    },
+    {
+     "q": "Os níveis de energia do oscilador harmônico quântico são:",
+     "alts": [
+      "proporcionais a n²",
+      "iguais a nħω, com n começando em zero",
+      "proporcionais a 1/n²",
+      "contínuos",
+      "igualmente espaçados, E<sub>n</sub> = (n + ½)ħω"
+     ],
+     "c": 4,
+     "com": "O espaçamento é constante, ħω, e o nível mais baixo é ħω/2. A alternativa com nħω esquece o ponto zero. Os níveis proporcionais a n² são do poço infinito e os a 1/n² são do hidrogênio."
+    },
+    {
+     "q": "O tunelamento quântico ocorre quando:",
+     "alts": [
+      "a partícula tem energia maior que a barreira",
+      "a massa da partícula é nula",
+      "a partícula atravessa uma barreira de potencial maior que sua energia",
+      "a função de onda é real",
+      "a partícula é um fóton"
+     ],
+     "c": 2,
+     "com": "No tunelamento, a função de onda decai, mas não zera, na barreira e há probabilidade de a partícula aparecer do outro lado, mesmo com E &lt; V₀. Classicamente isso é proibido."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Equação de Schrödinger independente do tempo",
+     "v": "−(ħ²/2m)ψ″ + Vψ = Eψ."
+    },
+    {
+     "f": "Níveis do poço infinito",
+     "v": "E<sub>n</sub> = n²π²ħ²/(2mL²), n = 1, 2, 3…"
+    },
+    {
+     "f": "Níveis do oscilador harmônico",
+     "v": "E<sub>n</sub> = (n + ½)ħω, n = 0, 1, 2…"
+    },
+    {
+     "f": "Condição de normalização",
+     "v": "∫|ψ|²dx = 1."
+    },
+    {
+     "f": "Valor de ħ",
+     "v": "ħ = h/2π = 1,0546×10⁻³⁴ J·s."
+    }
+   ],
+   "le": "Griffiths, Mecânica Quântica, capítulos 1 e 2; Eisberg & Resnick, Física Quântica, capítulos 5 e 6; Tipler & Llewellyn, Física Moderna, capítulo da equação de Schrödinger.",
+   "video": ""
+  },
+  {
+   "t": "Átomo de hidrogênio e spin",
+   "min": 30,
+   "intro": "O hidrogênio é o único átomo que a mecânica quântica resolve exatamente, e seus números quânticos organizam toda a tabela periódica. O spin, uma propriedade sem análogo clássico, completa o quadro.",
+   "secoes": [
+    {
+     "h": "A equação de Schrödinger com potencial coulombiano",
+     "p": [
+      "O elétron do hidrogênio sente o potencial V(r) = −e²/(4πε₀r), que só depende da distância ao núcleo. Em três dimensões, a equação de Schrödinger fica separável em coordenadas esféricas: ψ(r, θ, φ) = R(r)Y(θ, φ), onde Y são os harmônicos esféricos, que descrevem a forma angular. As condições de que a solução seja finita e normalizável dão três números quânticos inteiros.",
+      "O <b>número quântico principal</b> n = 1, 2, 3… determina a energia: <span class=\"f\">E<sub>n</sub> = −13,6 eV/n²</span>, exatamente a fórmula de Bohr, agora obtida sem postulados. O <b>número quântico orbital</b> l = 0, 1, …, n − 1 determina o módulo do momento angular: <span class=\"f\">L = ħ√(l(l+1))</span>. O <b>número quântico magnético</b> m = −l, …, +l determina a componente ao longo de um eixo: <span class=\"f\">L<sub>z</sub> = mħ</span>.",
+      "Letras antigas da espectroscopia nomeiam os valores de l: s (0), p (1), d (2), f (3). Um estado 3d tem n = 3 e l = 2. A energia só depende de n, então todos os estados com o mesmo n são degenerados: n² estados orbitais por nível (sem spin). Para n = 2: o 2s e os três 2p, ou seja 4 estados."
+     ]
+    },
+    {
+     "h": "Orbitais e probabilidade radial",
+     "p": [
+      "O estado fundamental é <span class=\"f\">ψ₁₀₀ = e<sup>−r/a₀</sup>/√(πa₀³)</span>, esfericamente simétrico, decaindo exponencialmente com a₀ = 0,0529 nm. Não há órbita: há uma nuvem de probabilidade. A densidade de probabilidade é máxima no núcleo, mas a probabilidade de encontrar o elétron a uma distância r (casca esférica de espessura dr) é P(r) = 4r²|ψ|², e tem máximo em r = a₀, o raio de Bohr. O valor médio ⟨r⟩ é 1,5a₀, porque a cauda é longa.",
+      "Os orbitais s são esféricos; os p têm dois lóbulos com um plano nodal; os d têm formas de trevo. O número de nós radiais é n − l − 1 e o de nós angulares é l. Esses formatos são a base das ligações químicas: a geometria das moléculas (a água em V, o metano tetraédrico) vem da orientação dos orbitais.",
+      "Para n maior, os orbitais se afastam do núcleo (r médio cresce com n²) e a energia sobe em direção a zero. Perto do limite n → ∞, os níveis ficam tão próximos que o espectro se aproxima de um contínuo, correspondente à ionização."
+     ]
+    },
+    {
+     "h": "Spin e experimento de Stern-Gerlach",
+     "p": [
+      "Em 1922, Stern e Gerlach passaram um feixe de átomos de prata por um campo magnético não uniforme e esperavam um espalhamento contínuo. Viram dois feixes separados. A explicação, de Uhlenbeck e Goudsmit (1925), é que o elétron tem um momento angular intrínseco, o <b>spin</b>, com número quântico s = ½. O módulo é <span class=\"f\">S = ħ√(s(s+1)) = (√3/2)ħ</span> e a componente ao longo de um eixo só pode ser <span class=\"f\">S<sub>z</sub> = m<sub>s</sub>ħ = ±ħ/2</span>.",
+      "O spin não é rotação literal da partícula: não tem análogo clássico, e partículas pontuais como o elétron não têm \"superfície\" para girar. É uma propriedade quântica como a carga. Ele vem acompanhado de um momento magnético μ = −g μ<sub>B</sub> m<sub>s</sub> com g ≈ 2 e μ<sub>B</sub> = eħ/2m<sub>e</sub> = 9,274×10<sup>−24</sup> J/T = 5,788×10<sup>−5</sup> eV/T (magnéton de Bohr). Em um campo B, os dois estados de spin têm energias separadas por 2μ<sub>B</sub>B, base do efeito Zeeman, da ressonância magnética (RMN, imagens médicas) e de relógios atômicos.",
+      "Com o spin, cada orbital (n, l, m) tem dois estados, m<sub>s</sub> = ±½, e a degenerescência total de um nível n passa a ser 2n². Partículas com spin semi-inteiro (elétron, próton, nêutron) são férmions; com spin inteiro (fóton, s = 1) são bósons. Mais sobre isso na última aula."
+     ]
+    },
+    {
+     "h": "Exclusão de Pauli, tabela periódica e transições",
+     "p": [
+      "Em átomos com vários elétrons, vale o <b>princípio de exclusão de Pauli</b>: dois elétrons não podem ter os mesmos quatro números quânticos (n, l, m, m<sub>s</sub>). Cada subcamada comporta, portanto, 2(2l + 1) elétrons: 2 em s, 6 em p, 10 em d, 14 em f. O preenchimento sucessivo dos orbitais em ordem de energia reproduz as linhas e colunas da tabela periódica: a estabilidade dos gases nobres (camadas completas), a reatividade dos alcalinos (um elétron sozinho em s) e a química do carbono.",
+      "Os átomos emitem e absorvem luz em transições entre estados. Como o fóton tem spin 1, as <b>regras de seleção</b> de dipolo elétrico exigem Δl = ±1 e Δm = 0, ±1. Assim, 3p → 1s é permitida, mas 2s → 1s não. Isso explica por que algumas linhas são fortes e outras (proibidas) quase não são vistas; essas últimas, em nebulosas muito rarefeitas, aparecem como linhas \"proibidas\" de oxigênio, as marcas verdes de nebulosas planetárias.",
+      "A estrutura fina (acoplamento spin-órbita) e a hiperfina (spin do núcleo) dividem ainda mais as linhas. A famosa linha do hidrogênio neutro em 21 cm vem da inversão do spin do elétron em relação ao do próton, e permite mapear o gás da Via Láctea e de outras galáxias."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "E<sub>n</sub> = −13,6 eV/n²",
+     "d": "energias do hidrogênio; degenerescência de n² (sem spin) ou 2n² (com spin)"
+    },
+    {
+     "f": "L = ħ√(l(l+1)),  L<sub>z</sub> = mħ",
+     "d": "momento angular orbital; l = 0, …, n − 1 e m = −l, …, l"
+    },
+    {
+     "f": "S = ħ√(s(s+1)),  S<sub>z</sub> = ±ħ/2",
+     "d": "spin do elétron, s = ½"
+    },
+    {
+     "f": "ψ₁₀₀ = e<sup>−r/a₀</sup>/√(πa₀³)",
+     "d": "estado fundamental do hidrogênio; a₀ = 0,0529 nm"
+    },
+    {
+     "f": "μ<sub>B</sub> = eħ/2m<sub>e</sub> = 9,274×10⁻²⁴ J/T",
+     "d": "magnéton de Bohr, unidade do momento magnético do elétron"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Quantos estados quânticos (incluindo o spin) tem o nível n = 3 do hidrogênio? A transição 3s → 2s é permitida?",
+     "r": "1) Para n = 3: l = 0, 1, 2. O número de valores de m é 1 + 3 + 5 = 9 orbitais. 2) Com o spin, 2 × 9 = 18 estados (2n² = 18). 3) A regra de seleção exige Δl = ±1; 3s → 2s tem Δl = 0, portanto é proibida por dipolo elétrico. 3d → 2p (Δl = −1) e 3s → 2p (Δl = +1) são permitidas, e ambas contribuem para a linha Hα."
+    },
+    {
+     "q": "Um elétron está num estado com l = 2. Calcule o módulo do momento angular, os valores possíveis de L<sub>z</sub> e o menor ângulo entre L e o eixo z.",
+     "r": "1) L = ħ√(2·3) = √6 ħ ≈ 2,45ħ. 2) m = −2, −1, 0, 1, 2, então L<sub>z</sub> = −2ħ, −ħ, 0, ħ, 2ħ. 3) cos θ = m/√6. O menor ângulo vem de m = 2: cos θ = 2/2,449 = 0,8165, então θ ≈ 35,3°. L nunca se alinha com o eixo z, porque L<sub>z</sub> máximo (2ħ) é menor que L (2,45ħ)."
+    }
+   ],
+   "erros": [
+    "Achar que o spin é o elétron girando como um pião. É um momento angular intrínseco, de natureza quântica.",
+    "Usar L = lħ em vez de ħ√(l(l+1)). O módulo é maior que lħ, e só a componente z é mħ.",
+    "Esquecer o spin ao contar estados e elétrons. Cada orbital cabe dois elétrons, e o nível n comporta 2n² elétrons."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Quantos valores de m existem para l = 3, e quantos elétrons cabem numa subcamada f?",
+     "r": "m = −3, …, 3: 7 valores. Com o spin, 14 elétrons."
+    },
+    {
+     "nivel": "médio",
+     "q": "Mostre que a probabilidade radial P(r) = (4/a₀³)r² e<sup>−2r/a₀</sup> do estado 1s tem máximo em r = a₀.",
+     "r": "Derive: dP/dr ∝ (2r − 2r²/a₀)e<sup>−2r/a₀</sup> = 0, então 2r(1 − r/a₀) = 0 e r = a₀ (a raiz r = 0 é um mínimo, P = 0)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Calcule ⟨r⟩ para o estado 1s do hidrogênio.",
+     "r": "⟨r⟩ = ∫<sub>0</sub><sup>∞</sup> r P(r) dr = (4/a₀³)∫ r³e<sup>−2r/a₀</sup> dr. Usando ∫<sub>0</sub><sup>∞</sup> r³e<sup>−br</sup>dr = 6/b⁴ com b = 2/a₀: = (4/a₀³)(6a₀⁴/16) = 1,5a₀ ≈ 0,079 nm. É maior que o raio mais provável (a₀) porque a distribuição tem cauda longa."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual o valor de l permitido para n = 2?",
+     "alts": [
+      "somente 0",
+      "0 ou 1",
+      "0, 1 ou 2",
+      "1 ou 2",
+      "qualquer inteiro"
+     ],
+     "c": 1,
+     "com": "l vai de 0 a n − 1. Para n = 2, l = 0 (2s) ou l = 1 (2p). O valor l = 2 só aparece a partir de n = 3."
+    },
+    {
+     "q": "As componentes possíveis do spin do elétron ao longo de um eixo são:",
+     "alts": [
+      "0 e ħ",
+      "0, ±ħ",
+      "±ħ",
+      "±ħ/2",
+      "qualquer valor entre −ħ e ħ"
+     ],
+     "c": 3,
+     "com": "Para s = ½, S<sub>z</sub> = ±ħ/2. O módulo do spin é (√3/2)ħ, que não coincide com a componente."
+    },
+    {
+     "q": "Pelo princípio de exclusão de Pauli, o número máximo de elétrons na subcamada p é:",
+     "alts": [
+      "2",
+      "3",
+      "4",
+      "6",
+      "10"
+     ],
+     "c": 3,
+     "com": "Para l = 1 há 3 orbitais (m = −1, 0, 1), cada um com 2 estados de spin: 6 elétrons. 10 é para d."
+    },
+    {
+     "q": "A transição 2s → 1s num átomo de hidrogênio, em termos de dipolo elétrico, é:",
+     "alts": [
+      "permitida",
+      "proibida porque o elétron muda de spin",
+      "proibida, porque n não muda",
+      "permitida, pois n muda",
+      "proibida, pois Δl = 0"
+     ],
+     "c": 4,
+     "com": "A regra de seleção exige Δl = ±1, e 2s → 1s tem Δl = 0. A pegadinha é a mudança de n, que não é o critério."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Valores permitidos de l e m",
+     "v": "l = 0, …, n − 1; m = −l, …, +l."
+    },
+    {
+     "f": "Degenerescência do nível n (com spin)",
+     "v": "2n²."
+    },
+    {
+     "f": "Raio mais provável do 1s",
+     "v": "a₀ = 0,0529 nm; ⟨r⟩ = 1,5a₀."
+    },
+    {
+     "f": "Regra de seleção de dipolo elétrico",
+     "v": "Δl = ±1 e Δm = 0, ±1."
+    },
+    {
+     "f": "O que é spin?",
+     "v": "Momento angular intrínseco; o elétron tem s = ½, com S<sub>z</sub> = ±ħ/2."
+    }
+   ],
+   "le": "Griffiths, Mecânica Quântica, capítulos 4 e 5; Eisberg & Resnick, Física Quântica, capítulos 7 a 9; Tipler & Llewellyn, Física Moderna, capítulos sobre átomos.",
+   "video": ""
+  },
+  {
+   "t": "Ensemble canônico e função de partição",
+   "min": 30,
+   "intro": "A física estatística liga o mundo microscópico, de 10²³ partículas, às grandezas de laboratório, como energia, pressão e entropia. A função de partição é a ferramenta central: conhecê-la é conhecer a termodinâmica do sistema.",
+   "secoes": [
+    {
+     "h": "Microestados, macroestados e entropia",
+     "p": [
+      "Um <b>microestado</b> especifica tudo sobre o sistema, como a posição e o momento de cada partícula (clássico) ou o estado quântico de todas elas. Um <b>macroestado</b> é descrito por poucas variáveis, como energia, volume e número de partículas. Um macroestado corresponde a um enorme número Ω de microestados. A hipótese fundamental da mecânica estatística é que, em equilíbrio, um sistema isolado tem igual probabilidade de estar em cada microestado acessível.",
+      "Boltzmann ligou isso à entropia: <span class=\"f\">S = k ln Ω</span>, com k = 1,380649×10<sup>−23</sup> J/K (valor exato desde 2019). O logaritmo faz S ser aditiva: dois sistemas independentes têm Ω = Ω₁Ω₂ e S = S₁ + S₂. A segunda lei da termodinâmica passa a ser estatística: o sistema evolui para o macroestado de maior Ω simplesmente porque ele é imensamente mais provável.",
+      "Esse é o <b>ensemble microcanônico</b>, de energia fixa, útil mas nem sempre prático. A situação mais comum na prática é um sistema em contato com um reservatório térmico a temperatura T, que troca energia com ele. Isso leva ao ensemble canônico."
+     ]
+    },
+    {
+     "h": "O ensemble canônico e a distribuição de Boltzmann",
+     "p": [
+      "Um sistema em contato com um grande reservatório a temperatura T não tem energia fixa: flutua. A probabilidade de encontrá-lo no microestado i, de energia E<sub>i</sub>, é a <b>distribuição de Boltzmann</b>: <span class=\"f\">P<sub>i</sub> = e<sup>−βE<sub>i</sub></sup>/Z</span>, com <span class=\"f\">β = 1/kT</span>. O fator de Boltzmann e<sup>−E/kT</sup> diz que estados de energia muito maior que kT são raramente ocupados. A comparação entre E e kT é a chave de quase tudo: a 300 K, kT ≈ 0,0259 eV.",
+      "A constante de normalização é a <b>função de partição</b>, <span class=\"f\">Z = Σ<sub>i</sub> e<sup>−βE<sub>i</sub></sup></span>, soma sobre todos os microestados (ou, se há estados degenerados com g<sub>j</sub> estados de energia E<sub>j</sub>, Σ g<sub>j</sub>e<sup>−βE<sub>j</sub></sup>). A razão das populações entre dois níveis é <span class=\"f\">N₂/N₁ = (g₂/g₁)e<sup>−(E₂−E₁)/kT</sup></span>.",
+      "Z contém toda a informação termodinâmica. A energia livre de Helmholtz é <span class=\"f\">F = −kT ln Z</span>. A energia média é <span class=\"f\">⟨E⟩ = −∂(ln Z)/∂β</span>, e o calor específico é C<sub>V</sub> = ∂⟨E⟩/∂T. A entropia é S = −k Σ P<sub>i</sub> ln P<sub>i</sub>. Se você calcular Z, o resto é derivada."
+     ]
+    },
+    {
+     "h": "Exemplos fundamentais: dois níveis, oscilador e gás ideal",
+     "p": [
+      "<b>Sistema de dois níveis</b> (energias 0 e ε): Z = 1 + e<sup>−βε</sup>. A probabilidade do nível excitado é e<sup>−βε</sup>/(1 + e<sup>−βε</sup>): tende a 0 em baixas temperaturas e a 1/2 em altas (nunca passa de 1/2: a população só se inverte com temperatura negativa). A energia média é ⟨E⟩ = ε/(e<sup>βε</sup> + 1). Esse modelo aparece em spins num campo magnético, em transições atômicas e em qubits.",
+      "<b>Oscilador harmônico quântico</b> (E<sub>n</sub> = (n + ½)ħω): Z = e<sup>−βħω/2</sup>/(1 − e<sup>−βħω</sup>), e a energia média é <span class=\"f\">⟨E⟩ = ħω[½ + 1/(e<sup>βħω</sup> − 1)]</span>. Em altas temperaturas (kT ≫ ħω), ⟨E⟩ → kT, o resultado clássico da equipartição. Em baixas temperaturas, ⟨E⟩ → ħω/2: o oscilador \"congela\" no estado fundamental. É a explicação de Einstein para o calor específico dos sólidos cair a zero em baixas temperaturas.",
+      "<b>Gás ideal clássico</b>: a função de partição de uma partícula é Z₁ = V/λ³, com λ = h/√(2πmkT) o comprimento de onda térmico de de Broglie. Para N partículas indistinguíveis, Z = Z₁<sup>N</sup>/N!. Daí saem ⟨E⟩ = (3/2)NkT, a equação de estado P = NkT/V (pois P = kT ∂ln Z/∂V) e, em geral, o <b>teorema da equipartição</b>: cada grau de liberdade quadrático contribui com ½kT à energia média."
+     ]
+    },
+    {
+     "h": "Aplicações em astrofísica e na física do cotidiano",
+     "p": [
+      "A equação de Boltzmann explica o espectro das estrelas. As linhas de Balmer do hidrogênio (n = 2 → n ≥ 3) exigem átomos com elétrons em n = 2, a 10,2 eV do fundamental. Em estrelas muito frias (kT ≪ 10 eV) quase nada está em n = 2; em muito quentes, o hidrogênio está ionizado. As linhas de Balmer são mais fortes em estrelas de tipo A, com ~10 000 K. Combinada com a equação de Saha, a de Boltzmann permite determinar temperaturas estelares a partir de linhas espectrais.",
+      "Na vida comum, o fator de Boltzmann governa a evaporação, as velocidades de reações químicas (e<sup>−E<sub>a</sub>/kT</sup> de Arrhenius), a condutividade de semicondutores e a distribuição de velocidades de Maxwell. A distribuição de Maxwell-Boltzmann é a distribuição de Boltzmann aplicada à energia cinética de translação.",
+      "O ensemble canônico é a ponte entre a física quântica que você viu e a termodinâmica: dados os níveis de energia de um sistema (poço, oscilador, átomo), basta somar Z e você obtém suas propriedades térmicas."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "S = k ln Ω",
+     "d": "entropia de Boltzmann; k = 1,380649×10⁻²³ J/K"
+    },
+    {
+     "f": "P<sub>i</sub> = e<sup>−E<sub>i</sub>/kT</sup>/Z",
+     "d": "distribuição de Boltzmann no ensemble canônico"
+    },
+    {
+     "f": "Z = Σ<sub>i</sub> e<sup>−E<sub>i</sub>/kT</sup>",
+     "d": "função de partição canônica"
+    },
+    {
+     "f": "F = −kT ln Z,  ⟨E⟩ = −∂ln Z/∂β",
+     "d": "energia livre e energia média a partir de Z"
+    },
+    {
+     "f": "N₂/N₁ = (g₂/g₁)e<sup>−ΔE/kT</sup>",
+     "d": "razão das populações de dois níveis em equilíbrio térmico"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Estime a razão entre as populações dos níveis n = 2 e n = 1 do hidrogênio numa atmosfera estelar a T = 5800 K. (ΔE = 10,2 eV; g = 2n²; k = 8,617×10⁻⁵ eV/K)",
+     "r": "1) kT = 8,617×10<sup>−5</sup> × 5800 ≈ 0,500 eV. 2) ΔE/kT = 10,2/0,500 ≈ 20,4. 3) e<sup>−20,4</sup> ≈ 1,4×10<sup>−9</sup>. 4) g₂/g₁ = 8/2 = 4. 5) N₂/N₁ ≈ 4 × 1,4×10<sup>−9</sup> ≈ 5,5×10<sup>−9</sup>. Só uma em 200 milhões de átomos está em n = 2, e ainda assim as linhas de Balmer são fortes no Sol, porque há átomos demais."
+    },
+    {
+     "q": "Um sistema de dois níveis (0 e ε = 0,050 eV) está a 300 K. Qual a probabilidade de estar no nível excitado e a energia média?",
+     "r": "1) kT = 0,02585 eV, então βε = 0,050/0,02585 ≈ 1,934. 2) e<sup>−1,934</sup> ≈ 0,1445. 3) Z = 1 + 0,1445 = 1,1445. 4) P<sub>exc</sub> = 0,1445/1,1445 ≈ 0,126, ou 12,6%. 5) ⟨E⟩ = ε × P<sub>exc</sub> ≈ 0,050 × 0,126 ≈ 6,3 meV."
+    }
+   ],
+   "erros": [
+    "Esquecer a degenerescência g na razão de populações. Comparar estados (não níveis) é diferente de comparar níveis.",
+    "Usar T em graus Celsius ou k em J/K junto com energias em eV. Use T em kelvin e k = 8,617×10⁻⁵ eV/K com eV, ou 1,381×10⁻²³ J/K com J.",
+    "Dividir Z^N sem o N! para partículas idênticas num gás. A correção de Gibbs garante a extensividade da entropia."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual a energia cinética média de translação de uma molécula de gás monoatômico a 300 K?",
+     "r": "⟨K⟩ = (3/2)kT = 1,5 × 1,381×10<sup>−23</sup> × 300 ≈ 6,2×10<sup>−21</sup> J ≈ 0,039 eV."
+    },
+    {
+     "nivel": "médio",
+     "q": "Mostre que, para o oscilador quântico, ⟨E⟩ → kT quando kT ≫ ħω.",
+     "r": "Com x = ħω/kT ≪ 1, 1/(e<sup>x</sup> − 1) ≈ 1/x − 1/2. Então ⟨E⟩ = ħω[½ + 1/x − ½] = ħω/x = kT, o resultado clássico da equipartição."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Para um sistema de dois níveis (0 e ε), calcule o calor específico C = ∂⟨E⟩/∂T e seu valor em kT = ε.",
+     "r": "⟨E⟩ = ε/(e<sup>βε</sup> + 1). Derivando em relação a T (com β = 1/kT): C = k(βε)² e<sup>βε</sup>/(e<sup>βε</sup> + 1)². Em kT = ε, βε = 1 e C = k e/(e + 1)² = k × 2,718/13,82 ≈ 0,197k. C → 0 tanto em T → 0 quanto em T → ∞ (anomalia de Schottky), pois o sistema tem energia máxima limitada."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A função de partição canônica de um sistema é:",
+     "alts": [
+      "Z = Σ e<sup>−E<sub>i</sub>/kT</sup>",
+      "Z = Σ E<sub>i</sub>/kT",
+      "Z = Π E<sub>i</sub>",
+      "Z = e<sup>E/kT</sup>",
+      "Z = Ω"
+     ],
+     "c": 0,
+     "com": "Z soma o fator de Boltzmann sobre todos os microestados. Ω é a multiplicidade do ensemble microcanônico."
+    },
+    {
+     "q": "Se a temperatura de um sistema de dois níveis tende ao infinito, a probabilidade do nível excitado tende a:",
+     "alts": [
+      "0",
+      "1/4",
+      "1/3",
+      "1/2",
+      "1"
+     ],
+     "c": 3,
+     "com": "Com βε → 0, e<sup>−βε</sup> → 1 e P<sub>exc</sub> = 1/(1 + 1) = 1/2 (para níveis não degenerados). Nunca passa de 1/2 em equilíbrio com T positivo."
+    },
+    {
+     "q": "Pelo teorema da equipartição, a energia média de um gás ideal monoatômico de N partículas é:",
+     "alts": [
+      "NkT/2",
+      "NkT",
+      "3NkT",
+      "(3/2)NkT",
+      "(5/2)NkT"
+     ],
+     "c": 3,
+     "com": "Há 3 graus de liberdade de translação por partícula, cada um com ½kT: (3/2)NkT. (5/2)NkT seria um gás diatômico a temperatura média, com 2 rotações extras."
+    },
+    {
+     "q": "O que acontece com a razão N₂/N₁ entre os níveis excitado e fundamental quando a temperatura aumenta?",
+     "alts": [
+      "diminui",
+      "aumenta",
+      "não muda",
+      "fica negativa",
+      "vai a zero"
+     ],
+     "c": 1,
+     "com": "e<sup>−ΔE/kT</sup> cresce com T. Em baixas temperaturas, quase todos os sistemas estão no fundamental; em temperaturas altas, os níveis se igualam."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Entropia de Boltzmann",
+     "v": "S = k ln Ω, k = 1,380649×10⁻²³ J/K."
+    },
+    {
+     "f": "Fator de Boltzmann",
+     "v": "e<sup>−E/kT</sup>; a 300 K, kT ≈ 0,0259 eV."
+    },
+    {
+     "f": "Como obter ⟨E⟩ a partir de Z?",
+     "v": "⟨E⟩ = −∂(ln Z)/∂β, com β = 1/kT."
+    },
+    {
+     "f": "Energia livre de Helmholtz em termos de Z",
+     "v": "F = −kT ln Z."
+    },
+    {
+     "f": "Teorema da equipartição",
+     "v": "Cada grau de liberdade quadrático contribui com ½kT à energia média."
+    }
+   ],
+   "le": "Salinas, Introdução à Física Estatística, capítulos sobre o ensemble canônico; Halliday/Resnick/Walker, vol. 2, capítulos de teoria cinética e entropia; Tipler & Llewellyn, Física Moderna, capítulo de física estatística.",
+   "video": ""
+  },
+  {
+   "t": "Estatísticas quânticas",
+   "min": 30,
+   "intro": "Partículas idênticas quânticas são indistinguíveis, e isso muda a contagem de estados. Daí saem duas estatísticas, a de Fermi-Dirac e a de Bose-Einstein, que explicam metais, estrelas anãs brancas, o laser e o corpo negro.",
+   "secoes": [
+    {
+     "h": "Indistinguibilidade: bósons e férmions",
+     "p": [
+      "Na física clássica, duas partículas idênticas poderiam ser rastreadas e distinguidas por sua trajetória. Na quântica, isso não é possível: a função de onda de duas partículas idênticas não muda de módulo ao trocá-las, e só há duas possibilidades. Ou a função de onda é simétrica sob a troca (<b>bósons</b>) ou antissimétrica (<b>férmions</b>).",
+      "O <b>teorema spin-estatística</b> liga isso ao spin: partículas de spin inteiro (fóton, glúon, o méson π, o átomo de hélio-4) são bósons; as de spin semi-inteiro (elétron, próton, nêutron, neutrino) são férmions. Para férmions, a antissimetria implica que dois não podem ocupar o mesmo estado quântico: é o princípio de exclusão de Pauli, que você já viu. Já os bósons podem se acumular em um único estado, em número ilimitado.",
+      "Isso muda toda a estatística. O ensemble canônico trata o sistema pela soma sobre microestados, mas os microestados quânticos de partículas idênticas são contados de maneira diferente. Em vez de cada partícula, indicamos quantas partículas ocupam cada estado de uma partícula. É mais simples trabalhar com o <b>ensemble grande-canônico</b>, em que o sistema troca também partículas com um reservatório, caracterizado pelo potencial químico μ."
+     ]
+    },
+    {
+     "h": "As três distribuições",
+     "p": [
+      "O número médio de partículas num estado de energia ε, em equilíbrio a temperatura T e potencial químico μ, é dado pela distribuição de <b>Fermi-Dirac</b> para férmions, <span class=\"f\">n(ε) = 1/(e<sup>(ε−μ)/kT</sup> + 1)</span>, e pela de <b>Bose-Einstein</b> para bósons, <span class=\"f\">n(ε) = 1/(e<sup>(ε−μ)/kT</sup> − 1)</span>. No limite em que e<sup>(ε−μ)/kT</sup> ≫ 1, as duas se reduzem à de Maxwell-Boltzmann, <span class=\"f\">n ≈ e<sup>−(ε−μ)/kT</sup></span>, que descreve os gases comuns, diluídos e quentes.",
+      "A diferença é visível perto de ε ≈ μ. Para férmions, n nunca excede 1, e em ε = μ vale exatamente 1/2. A temperatura zero, é um degrau: todos os estados abaixo de μ (que nesse limite se chama energia de Fermi, E<sub>F</sub>) estão ocupados e todos os acima, vazios. Para bósons, n diverge quando ε → μ: é preciso μ &lt; ε<sub>mín</sub>, e os bósons se aglomeram nos estados de menor energia. Para fótons, o número não é conservado e μ = 0.",
+      "O critério de quando a estatística clássica serve é a comparação entre o comprimento de onda térmico λ e a distância entre as partículas: se nλ³ ≪ 1 (gás diluído), vale Maxwell-Boltzmann; se nλ³ ≳ 1, os efeitos quânticos dominam."
+     ]
+    },
+    {
+     "h": "Gás de Fermi: metais e estrelas compactas",
+     "p": [
+      "Os elétrons de condução de um metal formam um gás de férmions. A temperatura zero, eles ocupam todos os estados de menor energia até E<sub>F</sub>: <span class=\"f\">E<sub>F</sub> = (ħ²/2m)(3π²n)<sup>2/3</sup></span>, em que n é a densidade de elétrons. Para o cobre (n = 8,49×10<sup>28</sup> m<sup>−3</sup>), E<sub>F</sub> ≈ 7,0 eV, o que corresponde a uma temperatura de Fermi T<sub>F</sub> = E<sub>F</sub>/k ≈ 8×10<sup>4</sup> K. À temperatura ambiente, kT ≈ 0,026 eV ≪ E<sub>F</sub>: o gás é fortemente degenerado, e só os elétrons perto da superfície de Fermi, numa faixa da ordem de kT, podem absorver energia térmica.",
+      "Isso resolve um enigma clássico: o calor específico eletrônico dos metais é muito menor que o 3Nk/2 previsto pela equipartição, e proporcional a T, C ∝ (T/T<sub>F</sub>)Nk. Resolve também por que os elétrons mantêm energias cinéticas altas mesmo em T → 0.",
+      "O mesmo princípio sustenta estrelas compactas. Numa anã branca, a pressão de degenerescência dos elétrons equilibra a gravidade; ela existe até a massa limite de Chandrasekhar, ≈ 1,4 massa solar. Acima disso, a estrela colapsa, e a pressão de degenerescência dos nêutrons sustenta uma estrela de nêutrons, de raio ~10 km. Acima de ~2 a 3 massas solares, nem ela resiste, e o resultado é um buraco negro."
+     ]
+    },
+    {
+     "h": "Gás de Bose: radiação, condensação e superfluidez",
+     "p": [
+      "O primeiro exemplo de estatística de Bose-Einstein é o gás de fótons: com μ = 0 e densidade de estados em ν², a distribuição de Bose-Einstein reproduz exatamente a lei de Planck do corpo negro, que você viu na aula sobre radiação térmica. Foi assim que Bose, em 1924, derivou a lei de Planck sem hipóteses ad hoc, e Einstein estendeu a ideia a átomos.",
+      "Para bósons massivos e conservados, abaixo de uma temperatura crítica <span class=\"f\">T<sub>c</sub> = (2πħ²/mk)(n/2,612)<sup>2/3</sup></span> uma fração macroscópica das partículas ocupa o estado fundamental: é a <b>condensação de Bose-Einstein</b>. Foi observada em 1995 em vapores de rubídio-87 resfriados a ~170 nK. O hélio-4 líquido tem uma transição análoga em 2,17 K, a superfluidez, em que o fluido escoa sem viscosidade.",
+      "Outras manifestações: o laser, em que muitos fótons se acumulam no mesmo modo da cavidade; a supercondutividade, em que elétrons formam pares (pares de Cooper) de spin inteiro que se condensam; e o hélio-3, um férmion, que só se torna superfluido em T ≈ 2,5 mK, quando forma pares."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "n(ε) = 1/(e<sup>(ε−μ)/kT</sup> + 1)",
+     "d": "distribuição de Fermi-Dirac (férmions); n ≤ 1"
+    },
+    {
+     "f": "n(ε) = 1/(e<sup>(ε−μ)/kT</sup> − 1)",
+     "d": "distribuição de Bose-Einstein (bósons); μ &lt; ε<sub>mín</sub>"
+    },
+    {
+     "f": "n(ε) ≈ e<sup>−(ε−μ)/kT</sup>",
+     "d": "limite clássico de Maxwell-Boltzmann"
+    },
+    {
+     "f": "E<sub>F</sub> = (ħ²/2m)(3π²n)<sup>2/3</sup>",
+     "d": "energia de Fermi de um gás de elétrons livres a T = 0"
+    },
+    {
+     "f": "T<sub>c</sub> = (2πħ²/mk)(n/2,612)<sup>2/3</sup>",
+     "d": "temperatura crítica de condensação de Bose-Einstein"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule a energia de Fermi do cobre (n = 8,49×10²⁸ m⁻³), a temperatura de Fermi e compare com a energia térmica a 300 K.",
+     "r": "1) 3π²n = 29,61 × 8,49×10<sup>28</sup> ≈ 2,51×10<sup>30</sup> m<sup>−3</sup>. 2) (2,51×10<sup>30</sup>)<sup>2/3</sup> ≈ 1,85×10<sup>20</sup> m<sup>−2</sup>. 3) ħ²/2m = (1,0546×10<sup>−34</sup>)²/(2 × 9,109×10<sup>−31</sup>) ≈ 6,10×10<sup>−39</sup> J·m². 4) E<sub>F</sub> ≈ 6,10×10<sup>−39</sup> × 1,85×10<sup>20</sup> ≈ 1,13×10<sup>−18</sup> J ≈ 7,05 eV. 5) T<sub>F</sub> = 7,05/8,617×10<sup>−5</sup> ≈ 8,2×10<sup>4</sup> K. 6) Em 300 K, kT = 0,026 eV ≈ E<sub>F</sub>/270: o gás é muito degenerado."
+    },
+    {
+     "q": "Compare a ocupação média de um estado com ε = μ + kT para férmions, bósons e partículas clássicas.",
+     "r": "Com (ε − μ)/kT = 1: 1) Fermi-Dirac: 1/(e + 1) = 1/3,718 ≈ 0,269. 2) Bose-Einstein: 1/(e − 1) = 1/1,718 ≈ 0,582. 3) Maxwell-Boltzmann: e<sup>−1</sup> ≈ 0,368. O resultado clássico fica entre os dois: férmions se evitam (ocupação menor) e bósons se atraem estatisticamente (maior)."
+    }
+   ],
+   "erros": [
+    "Aplicar Fermi-Dirac ou Bose-Einstein quando o gás é diluído e quente. Nesse limite, a clássica de Maxwell-Boltzmann é suficiente e bem mais simples.",
+    "Achar que E<sub>F</sub> é a energia do elétron mais rápido a qualquer temperatura. É o valor de μ em T = 0, e para T ≪ T<sub>F</sub> ele é praticamente igual.",
+    "Esquecer que fótons têm μ = 0, porque seu número não é conservado, e que bósons exigem μ menor que a energia do estado fundamental."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual a ocupação de Fermi-Dirac de um estado com ε = μ, a qualquer T > 0?",
+     "r": "n = 1/(e⁰ + 1) = 1/2."
+    },
+    {
+     "nivel": "médio",
+     "q": "Qual a ocupação de Bose-Einstein de um estado com ε − μ = 2kT?",
+     "r": "n = 1/(e² − 1) = 1/(7,389 − 1) ≈ 0,157."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Calcule a energia de Fermi do sódio, com n = 2,65×10²⁸ m⁻³.",
+     "r": "3π²n = 29,61 × 2,65×10<sup>28</sup> ≈ 7,85×10<sup>29</sup>. (7,85×10<sup>29</sup>)<sup>2/3</sup> ≈ 8,51×10<sup>19</sup> m<sup>−2</sup>. E<sub>F</sub> = 6,10×10<sup>−39</sup> × 8,51×10<sup>19</sup> ≈ 5,19×10<sup>−19</sup> J ≈ 3,24 eV."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual das seguintes partículas é um bóson?",
+     "alts": [
+      "elétron",
+      "próton",
+      "nêutron",
+      "neutrino",
+      "fóton"
+     ],
+     "c": 4,
+     "com": "O fóton tem spin 1 (inteiro), portanto é bóson. Elétron, próton, nêutron e neutrino têm spin ½ e são férmions."
+    },
+    {
+     "q": "Num gás de férmions a T = 0, a energia de Fermi corresponde a:",
+     "alts": [
+      "a energia do estado mais baixo",
+      "a energia média dos elétrons",
+      "a energia do mais alto estado ocupado",
+      "a temperatura do gás",
+      "a energia dos fótons"
+     ],
+     "c": 2,
+     "com": "A T = 0, todos os estados até E<sub>F</sub> estão ocupados e os acima, vazios. A energia média é (3/5)E<sub>F</sub>, que não é E<sub>F</sub>."
+    },
+    {
+     "q": "Por que a pressão de degenerescência não depende (essencialmente) da temperatura numa anã branca?",
+     "alts": [
+      "porque T ≪ T<sub>F</sub> e o princípio de Pauli impõe a energia dos elétrons",
+      "porque a estrela não tem temperatura",
+      "porque os elétrons são bósons",
+      "porque a gravidade é fraca",
+      "porque os elétrons não interagem"
+     ],
+     "c": 0,
+     "com": "Com T muito menor que T<sub>F</sub>, os estados mais baixos estão ocupados por exclusão de Pauli, e a energia cinética dos elétrons é fixada pela densidade, não por T. Por isso a anã branca se mantém ao esfriar."
+    },
+    {
+     "q": "A distribuição de Bose-Einstein reproduz a lei de Planck para a radiação porque:",
+     "alts": [
+      "os fótons são férmions",
+      "os fótons obedecem a Maxwell-Boltzmann",
+      "os fótons têm massa",
+      "os fótons são bósons com μ = 0",
+      "o número de fótons é conservado"
+     ],
+     "c": 3,
+     "com": "Fótons são bósons e seu número não é conservado (são criados e absorvidos pelas paredes), o que implica μ = 0. Com essa condição e a densidade de estados, sai a lei de Planck."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Distribuição de Fermi-Dirac",
+     "v": "n = 1/(e<sup>(ε−μ)/kT</sup> + 1); nunca passa de 1."
+    },
+    {
+     "f": "Distribuição de Bose-Einstein",
+     "v": "n = 1/(e<sup>(ε−μ)/kT</sup> − 1); μ abaixo do nível mais baixo."
+    },
+    {
+     "f": "Energia de Fermi do cobre",
+     "v": "≈ 7,0 eV (T<sub>F</sub> ≈ 8×10⁴ K)."
+    },
+    {
+     "f": "Teorema spin-estatística",
+     "v": "Spin inteiro: bóson. Spin semi-inteiro: férmion."
+    },
+    {
+     "f": "Massa-limite de Chandrasekhar",
+     "v": "≈ 1,4 massa solar (anã branca)."
+    }
+   ],
+   "le": "Salinas, Introdução à Física Estatística, capítulos de gases quânticos; Eisberg & Resnick, Física Quântica, capítulos 11 e 12; Griffiths, Mecânica Quântica, capítulo 5 (partículas idênticas e gases quânticos).",
+   "video": ""
+  }
+ ]
+}

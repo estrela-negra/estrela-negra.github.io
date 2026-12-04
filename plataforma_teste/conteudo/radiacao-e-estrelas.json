@@ -1,0 +1,835 @@
+{
+ "slug": "radiacao-e-estrelas",
+ "resumo": "Radiação e estrelas: da luz de corpo negro e das magnitudes à espectroscopia, ao diagrama HR, à evolução estelar e aos remanescentes (anãs brancas, estrelas de nêutrons e buracos negros), para quem cursa Exatas.",
+ "aulas": [
+  {
+   "t": "Radiação de corpo negro e magnitudes",
+   "min": 26,
+   "intro": "Quase tudo o que sabemos sobre as estrelas chega até nós como luz. Nesta aula você aprende a transformar brilho e cor em temperatura, luminosidade e distância, as três chaves de toda a astrofísica estelar.",
+   "secoes": [
+    {
+     "h": "Fluxo, luminosidade e a lei do inverso do quadrado",
+     "p": [
+      "Uma estrela emite energia em todas as direções. A <b>luminosidade</b> L é a energia total emitida por segundo (em watts); o <b>fluxo</b> F é a energia que atravessa cada metro quadrado do seu detector por segundo (W/m²). Se a estrela está a uma distância d e emite igualmente em todas as direções, a energia se espalha sobre uma esfera de área 4πd², e então <span class=\"f\">F = L/(4πd²)</span>. O brilho que você vê cai com o quadrado da distância: duas vezes mais longe, quatro vezes mais fraca.",
+      "Isso dá o primeiro método de medir distâncias em astronomia: se você conhece L (uma vela padrão) e mede F, obtém d. O Sol tem L = 3,828×10²⁶ W; na Terra, a 1 UA, o fluxo vale <span class=\"f\">F ≈ 1 361 W/m²</span>, a chamada constante solar. Os astrônomos distinguem o fluxo bolométrico, somado em todos os comprimentos de onda, do fluxo medido numa faixa específica, como a do visual, porque cada detector enxerga só uma parte do espectro."
+     ]
+    },
+    {
+     "h": "Radiação de corpo negro",
+     "p": [
+      "Uma estrela se comporta, em boa aproximação, como um <b>corpo negro</b>: um objeto que absorve toda a radiação que recebe e emite um espectro contínuo que depende somente da temperatura. No fim do século XIX a física clássica (Rayleigh-Jeans) previa intensidade crescendo sem limite no ultravioleta, a «catástrofe do ultravioleta». Planck resolveu o problema em 1900 supondo que a energia é trocada em pacotes <span class=\"f\">E = hf</span> e chegou à função de Planck: <span class=\"f\">B<sub>λ</sub>(T) = (2hc²/λ⁵) / (e<sup>hc/λkT</sup> − 1)</span>.",
+      "Dois resultados práticos saem daí. A <b>lei de Wien</b> diz que o pico do espectro está em <span class=\"f\">λ<sub>máx</sub>·T = 2,898×10⁻³ m·K</span>: quanto mais quente, mais azul. A <b>lei de Stefan-Boltzmann</b> diz que cada metro quadrado da superfície emite <span class=\"f\">σT⁴</span>, com <span class=\"f\">σ = 5,670×10⁻⁸ W·m⁻²·K⁻⁴</span>. Multiplicando pela área 4πR², a luminosidade de uma estrela é <span class=\"f\">L = 4πR²σT⁴</span>. Repare na sensibilidade à temperatura: dobrar T multiplica por 16 a potência emitida por área.",
+      "A temperatura que você obtém ajustando essa curva (ou usando L e R) é a <b>temperatura efetiva</b>, T<sub>ef</sub>: a de um corpo negro com o mesmo raio e a mesma luminosidade da estrela. Para o Sol, T<sub>ef</sub> = 5 772 K. Nessas contas use sempre kelvin; com graus Celsius o resultado sai absurdo."
+     ]
+    },
+    {
+     "h": "Magnitudes: a escala logarítmica do brilho",
+     "p": [
+      "Hiparco classificou as estrelas visíveis em seis grupos, da 1ª (mais brilhante) à 6ª magnitude. O olho humano responde de forma aproximadamente logarítmica ao brilho, e por isso a escala moderna, fixada por Pogson em 1856, também é logarítmica: cinco magnitudes correspondem exatamente a um fator 100 no fluxo, e portanto uma magnitude equivale a um fator 100<sup>1/5</sup> ≈ 2,512. A fórmula é <span class=\"f\">m₁ − m₂ = −2,5 log(F₁/F₂)</span>. O sinal negativo faz com que objetos mais brilhantes tenham magnitude menor: Vênus chega a −4,6, Sirius tem −1,46 e o Sol, −26,74.",
+      "A <b>magnitude aparente</b> m diz como o astro parece daqui. A <b>magnitude absoluta</b> M é a magnitude que ele teria a 10 parsecs (1 pc = 3,086×10¹⁶ m) e mede o brilho intrínseco. A diferença entre as duas é o <b>módulo de distância</b>: <span class=\"f\">m − M = 5 log(d/10 pc)</span>, ou seja, <span class=\"f\">m − M = 5 log d − 5</span> com d em parsecs. O Sol tem M = +4,83: a 10 pc seria uma estrela fraca, visível a olho nu apenas em céu escuro.",
+      "Medindo o brilho através de filtros (U, B, V, ...), obtêm-se índices de cor como B − V, a diferença entre as magnitudes nos filtros azul e visual. Estrelas quentes são azuis e têm B − V pequeno ou negativo; estrelas frias são vermelhas e têm B − V grande. A cor é, portanto, um termômetro que não exige espectro. Cuidado com a poeira interestelar: ela absorve mais o azul que o vermelho e deixa as estrelas mais fracas e mais avermelhadas do que realmente são. É preciso corrigir essa extinção antes de usar o módulo de distância."
+     ]
+    },
+    {
+     "h": "Aplicação: raio, temperatura e luminosidade se amarram",
+     "p": [
+      "Betelgeuse é uma supergigante vermelha com T<sub>ef</sub> ≈ 3 500 K e raio de cerca de 700 R☉. Dividindo a lei de Stefan-Boltzmann pela do Sol, <span class=\"f\">L/L☉ = (R/R☉)² (T/T☉)⁴</span>, obtém-se <span class=\"f\">L ≈ 700² × (3 500/5 772)⁴ ≈ 490 000 × 0,135 ≈ 6,6×10⁴ L☉</span>.",
+      "Ela é fria, mas enorme, e por isso extremamente luminosa. É assim que raio, temperatura e luminosidade se amarram: conhecendo dois, calcula-se o terceiro. Esse trio será a base do diagrama de Hertzsprung-Russell, na aula 3. Antes, na aula 2, veremos como o espectro revela a temperatura com mais precisão que a cor."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "F = L / (4πd²)",
+     "d": "fluxo recebido a uma distância d de uma fonte de luminosidade L"
+    },
+    {
+     "f": "λ<sub>máx</sub>·T = 2,898×10⁻³ m·K",
+     "d": "lei de Wien: comprimento de onda do pico do corpo negro"
+    },
+    {
+     "f": "L = 4πR²σT⁴",
+     "d": "lei de Stefan-Boltzmann aplicada a uma estrela (T em kelvin)"
+    },
+    {
+     "f": "m₁ − m₂ = −2,5 log(F₁/F₂)",
+     "d": "relação de Pogson entre magnitudes e fluxos"
+    },
+    {
+     "f": "m − M = 5 log(d / 10 pc)",
+     "d": "módulo de distância, sem extinção"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Sirius tem m = −1,46 e o Sol, m = −26,74. Quantas vezes o Sol é mais brilhante que Sirius no nosso céu?",
+     "r": "Passo 1: Δm = m<sub>Sirius</sub> − m<sub>Sol</sub> = −1,46 − (−26,74) = 25,28. Passo 2: F<sub>Sol</sub>/F<sub>Sirius</sub> = 10<sup>0,4 × 25,28</sup> = 10<sup>10,11</sup>. Passo 3: ≈ 1,3×10¹⁰. O Sol aparece cerca de 13 bilhões de vezes mais brilhante."
+    },
+    {
+     "q": "Uma estrela tem magnitude aparente m = 8 e magnitude absoluta M = 3. A que distância está, ignorando a extinção?",
+     "r": "Passo 1: m − M = 5. Passo 2: 5 log(d/10 pc) = 5, logo log(d/10) = 1. Passo 3: d/10 = 10, ou seja, d = 100 pc (≈ 326 anos-luz)."
+    }
+   ],
+   "erros": [
+    "Usar graus Celsius na lei de Wien ou na de Stefan-Boltzmann. Converta antes: K = °C + 273,15.",
+    "Achar que magnitude maior é mais brilhante. A escala é invertida: −1 é mais brilhante que +1, e cada 5 magnitudes valem exatamente um fator 100.",
+    "Esquecer que L depende de R² e de T⁴ ao mesmo tempo, ou trocar o módulo de distância (m = M quando d = 10 pc: se não der zero nesse caso, a fórmula está errada)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual o comprimento de onda de pico de uma estrela com T = 29 000 K? Em que faixa do espectro fica?",
+     "r": "λ = 2,898×10⁻³ / 29 000 ≈ 1,0×10⁻⁷ m = 100 nm, no ultravioleta. Vemos a estrela azul porque a cauda do espectro ainda cobre o visual."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma estrela tem o dobro da temperatura do Sol e metade do raio. Qual a sua luminosidade em L☉?",
+     "r": "L/L☉ = (R/R☉)² (T/T☉)⁴ = (1/2)² × 2⁴ = 0,25 × 16 = 4 L☉."
+    },
+    {
+     "nivel": "difícil",
+     "q": "A estrela A tem m = 4,0 e a estrela B tem m = 9,0. A luminosidade de B é 4 vezes a de A. Qual a razão d<sub>B</sub>/d<sub>A</sub> entre as distâncias?",
+     "r": "F<sub>A</sub>/F<sub>B</sub> = 10<sup>0,4×5</sup> = 100. Como F = L/(4πd²): 100 = (L<sub>A</sub>/L<sub>B</sub>)(d<sub>B</sub>/d<sub>A</sub>)² = (1/4)(d<sub>B</sub>/d<sub>A</sub>)². Logo (d<sub>B</sub>/d<sub>A</sub>)² = 400 e d<sub>B</sub>/d<sub>A</sub> = 20."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Se a temperatura de um corpo negro dobra e a área não muda, a potência emitida:",
+     "alts": [
+      "dobra",
+      "quadruplica",
+      "aumenta 8 vezes",
+      "aumenta 16 vezes",
+      "aumenta 32 vezes"
+     ],
+     "c": 3,
+     "com": "Pela lei de Stefan-Boltzmann, P ∝ T⁴, e 2⁴ = 16. Quem responde «dobra» esquece o expoente; quem responde «quadruplica» usou T² em vez de T⁴."
+    },
+    {
+     "q": "Duas estrelas têm magnitudes aparentes 2 e 7. Em fluxo, a primeira é mais brilhante por um fator de:",
+     "alts": [
+      "2,5",
+      "5",
+      "100",
+      "250",
+      "500"
+     ],
+     "c": 2,
+     "com": "Δm = 5 corresponde exatamente a um fator 100 no fluxo. O 2,5 é a armadilha: ele aparece na fórmula (−2,5 log), mas o fator por magnitude é ≈ 2,512, e aqui são cinco magnitudes."
+    },
+    {
+     "q": "O Sol tem pico de emissão perto de 500 nm. Uma estrela com o dobro da temperatura do Sol (≈ 11 500 K) tem pico perto de:",
+     "alts": [
+      "125 nm",
+      "250 nm",
+      "500 nm",
+      "1 000 nm",
+      "2 000 nm"
+     ],
+     "c": 1,
+     "com": "Wien: λ<sub>máx</sub> ∝ 1/T. Dobrando T, o pico cai pela metade, de 500 nm para ≈ 250 nm (ultravioleta). A pegadinha é inverter a proporção e achar 1 000 nm."
+    },
+    {
+     "q": "Uma estrela com magnitude aparente m = 5 e magnitude absoluta M = 0 está a uma distância de:",
+     "alts": [
+      "100 pc",
+      "10 pc",
+      "50 pc",
+      "500 pc",
+      "1 000 pc"
+     ],
+     "c": 0,
+     "com": "m − M = 5 log(d/10) = 5 → d/10 = 10 → d = 100 pc. Quem esquece de dividir por 10 pc dentro do logaritmo chega a 10 pc ou a 1 000 pc."
+    }
+   ],
+   "cards": [
+    {
+     "f": "O que diz a lei de Wien?",
+     "v": "λ<sub>máx</sub>·T = 2,898×10⁻³ m·K. Quanto mais quente, mais azul."
+    },
+    {
+     "f": "Luminosidade de uma estrela em função de R e T?",
+     "v": "L = 4πR²σT⁴, com σ = 5,670×10⁻⁸ W·m⁻²·K⁻⁴."
+    },
+    {
+     "f": "Quanto vale a luminosidade do Sol?",
+     "v": "L☉ = 3,828×10²⁶ W."
+    },
+    {
+     "f": "O que é o módulo de distância?",
+     "v": "m − M = 5 log(d/10 pc). Vale zero a 10 pc."
+    },
+    {
+     "f": "Cinco magnitudes correspondem a que razão de fluxo?",
+     "v": "Um fator 100 (uma magnitude ≈ 2,512)."
+    }
+   ],
+   "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos de radiação e de magnitudes; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre radiação contínua (Continuous Radiation).",
+   "video": ""
+  },
+  {
+   "t": "Espectroscopia e classificação estelar",
+   "min": 27,
+   "intro": "Um espectro é a carteira de identidade de uma estrela: dele saem temperatura, composição, velocidade e até o tamanho. Nesta aula você aprende de onde vêm as linhas espectrais e como elas organizam as estrelas na sequência OBAFGKM.",
+   "secoes": [
+    {
+     "h": "Por que as linhas existem",
+     "p": [
+      "Kirchhoff e Bunsen formularam em 1859 três regras: um gás denso e quente emite espectro contínuo; um gás quente e rarefeito emite apenas em linhas isoladas (emissão); e um gás mais frio diante de uma fonte contínua absorve exatamente nas mesmas linhas (absorção). Numa estrela, a fotosfera, densa e quente, fornece o contínuo, e as camadas mais altas e mais frias da atmosfera imprimem as linhas escuras de absorção, descritas por Fraunhofer em 1814.",
+      "A origem está na estrutura quântica do átomo. Os elétrons ocupam níveis de energia discretos (no hidrogênio, <span class=\"f\">Eₙ = −13,6 eV / n²</span>) e só absorvem ou emitem fótons com energia igual à diferença entre dois níveis, <span class=\"f\">ΔE = hc/λ</span>. Para o hidrogênio vale a fórmula de Rydberg, <span class=\"f\">1/λ = R<sub>H</sub>(1/n² − 1/m²)</span>, com <span class=\"f\">R<sub>H</sub> = 1,097×10⁷ m⁻¹</span>. A série de Lyman (n = 1) fica no ultravioleta, a de Balmer (n = 2) no visível, com Hα em 656,3 nm, Hβ em 486,1 nm e Hγ em 434,0 nm, e a de Paschen (n = 3) no infravermelho.",
+      "Cada elemento e cada estado de ionização tem o seu conjunto único de linhas, uma impressão digital. O hélio foi identificado no espectro do Sol, em 1868, quase trinta anos antes de ser isolado na Terra, e o nome vem de <i>helios</i>, o Sol em grego."
+     ]
+    },
+    {
+     "h": "O que uma linha revela",
+     "p": [
+      "A força de uma linha depende de quantos átomos estão no nível de partida e no estado de ionização certo. Dois fatores controlam isso. A <b>equação de Boltzmann</b> dá a população dos níveis, <span class=\"f\">N<sub>b</sub>/N<sub>a</sub> = (g<sub>b</sub>/g<sub>a</sub>) e<sup>−(E<sub>b</sub>−E<sub>a</sub>)/kT</sup></span>, e a <b>equação de Saha</b> dá a fração ionizada, que cresce rapidamente com T e cai com a densidade de elétrons. As linhas de Balmer exigem elétrons no nível n = 2, a 10,2 eV do fundamental: em estrelas frias quase nenhum átomo está excitado, e em estrelas muito quentes o hidrogênio está ionizado. O máximo ocorre perto de 10 000 K.",
+      "O <b>efeito Doppler</b> mede a velocidade radial: <span class=\"f\">Δλ/λ₀ = v<sub>r</sub>/c</span> para v ≪ c, com sinal positivo (desvio para o vermelho) quando a fonte se afasta. A largura das linhas conta mais coisas: rotação rápida alarga as linhas (estrelas A giram a mais de 100 km/s), a pressão alarga mais nas anãs que nas gigantes (daí se tira a gravidade superficial) e campos magnéticos desdobram as linhas pelo efeito Zeeman, usado para medir campos em manchas solares e estrelas magnéticas.",
+      "Quanto à composição, a conclusão errada durou décadas. Em 1925 Cecilia Payne mostrou, em sua tese, que as diferenças entre os espectros das estrelas refletem sobretudo a temperatura, e não a composição química. Ao corrigir a ionização, ela concluiu que as estrelas são feitas quase só de hidrogênio e hélio: no Sol, cerca de 74% da massa é hidrogênio, 25% hélio e apenas 1 a 2% elementos mais pesados."
+     ]
+    },
+    {
+     "h": "Classificação espectral de Harvard e Morgan-Keenan",
+     "p": [
+      "As primeiras classes (A, B, C...) ordenavam as estrelas pela força das linhas de hidrogênio. Annie Cannon e colegas de Harvard perceberam que a ordem fazia sentido por temperatura e rearranjaram as letras na sequência <b>O B A F G K M</b>, da mais quente para a mais fria, cada classe dividida em subtipos de 0 a 9 (o Sol é G2). Em resumo: O, acima de 30 000 K, com He II, azul; B, de 10 000 a 30 000 K, com He I; A, de 7 500 a 10 000 K, com Balmer no máximo; F, de 6 000 a 7 500 K; G, de 5 200 a 6 000 K, com Ca II e metais neutros; K, de 3 700 a 5 200 K; M, de 2 400 a 3 700 K, com bandas de óxido de titânio. Abaixo disso vêm L, T e Y, as anãs marrons.",
+      "Só a temperatura não basta: uma estrela M pode ser pequena e fraca ou gigantesca. A classificação de Morgan-Keenan (1943) acrescenta a <b>classe de luminosidade</b>: I (supergigantes, com Ia e Ib), II (gigantes brilhantes), III (gigantes), IV (subgigantes) e V (anãs, a sequência principal). A pressão na atmosfera alarga as linhas, e é essa largura que distingue uma gigante de uma anã de mesma T. O Sol é G2V, Sirius A é A1V e Betelgeuse é M1-2 Ia-ab.",
+      "Isso permite a <b>paralaxe espectroscópica</b>: o espectro dá o tipo MK, o tipo dá a magnitude absoluta M (pelo diagrama HR), a magnitude aparente m dá o módulo de distância e daí sai d. É útil onde a paralaxe geométrica, hoje fornecida em abundância pelo satélite Gaia, é imprecisa demais."
+     ]
+    },
+    {
+     "h": "Aplicação: binárias e exoplanetas pelo Doppler",
+     "p": [
+      "Numa binária espectroscópica, as linhas de cada estrela oscilam em torno de um valor médio com o período orbital. A curva de velocidade radial dá o período e as amplitudes K₁ e K₂, e a razão entre as massas sai direto: M₁/M₂ = K₂/K₁. A terceira lei de Kepler completa a conta e dá a soma das massas. Quase toda massa estelar medida com precisão vem de binárias.",
+      "O mesmo princípio acha planetas. Júpiter faz o Sol balançar a 12,5 m/s e a Terra, a apenas 0,09 m/s. O primeiro planeta ao redor de uma estrela comum, 51 Pegasi b, foi descoberto assim em 1995 por Mayor e Queloz (Nobel de 2019), com amplitude de cerca de 56 m/s e período de 4,2 dias. Espectrógrafos modernos, como o HARPS e o ESPRESSO, alcançam precisão de algo como 1 m/s ou menos."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "1/λ = R<sub>H</sub> (1/n² − 1/m²)",
+     "d": "fórmula de Rydberg para o hidrogênio (R<sub>H</sub> = 1,097×10⁷ m⁻¹)"
+    },
+    {
+     "f": "Δλ/λ₀ = v<sub>r</sub> / c",
+     "d": "efeito Doppler (v ≪ c); positivo = afastamento"
+    },
+    {
+     "f": "N<sub>b</sub>/N<sub>a</sub> = (g<sub>b</sub>/g<sub>a</sub>) e<sup>−ΔE/kT</sup>",
+     "d": "Boltzmann: população relativa de dois níveis"
+    },
+    {
+     "f": "E<sub>n</sub> = −13,6 eV / n²",
+     "d": "níveis de energia do hidrogênio"
+    },
+    {
+     "f": "M₁/M₂ = K₂/K₁",
+     "d": "razão das massas numa binária espectroscópica, pelas amplitudes de velocidade"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule o comprimento de onda de Hα, transição n = 3 → 2 do hidrogênio.",
+     "r": "Passo 1: 1/λ = 1,097×10⁷ (1/2² − 1/3²) = 1,097×10⁷ × (5/36). Passo 2: 1/36×5 = 0,1389, então 1/λ = 1,524×10⁶ m⁻¹. Passo 3: λ = 6,563×10⁻⁷ m = 656,3 nm, no vermelho."
+    },
+    {
+     "q": "A linha Hα (λ₀ = 656,3 nm) de uma estrela é medida em 656,5 nm. Qual a velocidade radial?",
+     "r": "Passo 1: Δλ = 0,2 nm. Passo 2: v = c Δλ/λ₀ = 299 792 km/s × 0,2/656,3 ≈ 91 km/s. Passo 3: Δλ positivo, então a estrela se afasta a ≈ 91 km/s."
+    }
+   ],
+   "erros": [
+    "Achar que as linhas de Balmer são mais fortes nas estrelas A porque elas têm mais hidrogênio. A composição é quase igual; o que muda é a fração de átomos excitados e não ionizados.",
+    "Decorar a sequência OBAFGKM como ordem alfabética ou ao contrário. Ela é decrescente em temperatura: O é a mais quente, M a mais fria.",
+    "Trocar o sinal do Doppler: desvio para o vermelho (λ maior que o de laboratório) é afastamento; para o azul, aproximação."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule o comprimento de onda da linha Lyman-α (n = 2 → 1).",
+     "r": "1/λ = 1,097×10⁷ (1 − 1/4) = 8,23×10⁶ m⁻¹, logo λ ≈ 1,215×10⁻⁷ m = 121,5 nm, no ultravioleta."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma linha aparece com Δλ/λ₀ = −1,0×10⁻⁴. Qual a velocidade radial e o que isso significa?",
+     "r": "v = c × Δλ/λ₀ = 3,0×10⁸ × (−1,0×10⁻⁴) = −3,0×10⁴ m/s = −30 km/s. O sinal negativo indica aproximação a 30 km/s."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Para o hidrogênio a T = 10 000 K, estime a razão N₂/N₁ entre os átomos no nível n = 2 e no n = 1 (g<sub>n</sub> = 2n², k = 8,617×10⁻⁵ eV/K).",
+     "r": "ΔE = 13,6(1 − 1/4) = 10,2 eV e kT = 0,862 eV. g₂/g₁ = 8/2 = 4. N₂/N₁ = 4 e<sup>−10,2/0,862</sup> = 4 e<sup>−11,84</sup> ≈ 4 × 7,2×10⁻⁶ ≈ 3×10⁻⁵. Quase todo o hidrogênio está no fundamental, mas como há um número enorme de átomos na fotosfera, essa fração minúscula já produz linhas de Balmer fortes."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual tipo espectral corresponde às estrelas mais quentes?",
+     "alts": [
+      "M",
+      "K",
+      "G",
+      "F",
+      "O"
+     ],
+     "c": 4,
+     "com": "A sequência em temperatura decrescente é O B A F G K M, então O é a mais quente. A armadilha é supor que a ordem alfabética tenha algo a ver com a temperatura."
+    },
+    {
+     "q": "As linhas de Balmer do hidrogênio atingem intensidade máxima em estrelas A (≈ 10 000 K) porque:",
+     "alts": [
+      "essas estrelas têm mais hidrogênio que as outras",
+      "em T menores quase nenhum átomo está excitado em n = 2, e em T maiores o hidrogênio se ioniza",
+      "as linhas de Balmer só existem em estrelas A",
+      "a atmosfera da Terra absorve a luz azul",
+      "o hidrogênio só existe nas estrelas A"
+     ],
+     "c": 1,
+     "com": "É o jogo entre Boltzmann (excitação) e Saha (ionização). A composição química é praticamente a mesma em todas as classes; a primeira alternativa era o erro histórico que Cecilia Payne desfez."
+    },
+    {
+     "q": "Uma linha de λ₀ = 500 nm é observada em 500,5 nm. A velocidade radial é de aproximadamente:",
+     "alts": [
+      "30 km/s, aproximando",
+      "30 km/s, afastando",
+      "300 km/s, afastando",
+      "300 km/s, aproximando",
+      "3 000 km/s, afastando"
+     ],
+     "c": 2,
+     "com": "Δλ/λ₀ = 0,5/500 = 10⁻³, e v = 10⁻³ × c ≈ 300 km/s. Como o comprimento de onda aumentou, a fonte se afasta. O erro típico é errar uma casa decimal ou o sentido."
+    },
+    {
+     "q": "Sirius A é classificada como A1V. O «V» indica que ela é:",
+     "alts": [
+      "supergigante",
+      "gigante",
+      "subgigante",
+      "estrela da sequência principal",
+      "anã branca"
+     ],
+     "c": 3,
+     "com": "A classe de luminosidade V é a da sequência principal (as «anãs»). Não confunda com anã branca, que é um remanescente e tem outra classificação (tipo D)."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Quais as três leis de Kirchhoff?",
+     "v": "Gás denso e quente: contínuo. Gás quente e rarefeito: emissão. Gás frio diante de fonte contínua: absorção."
+    },
+    {
+     "f": "Ordem dos tipos espectrais?",
+     "v": "O B A F G K M, da mais quente para a mais fria (subtipos de 0 a 9)."
+    },
+    {
+     "f": "Efeito Doppler não relativístico?",
+     "v": "Δλ/λ₀ = v<sub>r</sub>/c; positivo = afastamento."
+    },
+    {
+     "f": "Tipo espectral do Sol?",
+     "v": "G2V, com T<sub>ef</sub> = 5 772 K."
+    },
+    {
+     "f": "O que é a série de Balmer?",
+     "v": "Transições do hidrogênio de ou para n = 2. Hα (3 → 2) tem 656,3 nm."
+    }
+   ],
+   "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre espectros e classificação estelar; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre interação da luz com a matéria e sobre a classificação de espectros estelares.",
+   "video": ""
+  },
+  {
+   "t": "Diagrama HR e estrutura estelar",
+   "min": 28,
+   "intro": "O diagrama de Hertzsprung-Russell é o mapa da astrofísica estelar: cada estrela tem um lugar nele, e o lugar conta o que ela é por dentro. Esta aula liga o mapa à física do interior estelar, do equilíbrio de forças à fusão nuclear.",
+   "secoes": [
+    {
+     "h": "O diagrama de Hertzsprung-Russell",
+     "p": [
+      "Em 1911 Hertzsprung e, em 1913, Russell colocaram as estrelas num gráfico de luminosidade (ou magnitude absoluta) contra temperatura (ou tipo espectral ou cor). Por convenção histórica, a temperatura cresce para a esquerda. As estrelas não se espalham ao acaso: ocupam regiões bem definidas. Como <span class=\"f\">L = 4πR²σT⁴</span>, as retas diagonais do diagrama são linhas de raio constante, e quanto mais acima e à direita, maior a estrela.",
+      "A <b>sequência principal</b> é a faixa diagonal que vai das estrelas quentes e luminosas até as frias e fracas. Nela ficam cerca de 90% das estrelas, fundindo hidrogênio em hélio no núcleo, e o Sol está nela. Acima à direita ficam as <b>gigantes</b> e <b>supergigantes</b>: frias, mas enormes (de 10 a 100 R☉ nas gigantes e até cerca de 1 000 R☉ nas supergigantes). Embaixo à esquerda ficam as <b>anãs brancas</b>: quentes, mas do tamanho da Terra, cerca de 0,01 R☉.",
+      "O diagrama funciona também para aglomerados estelares. Todas as estrelas de um aglomerado estão à mesma distância, então o diagrama de magnitude aparente contra cor é um HR deslocado verticalmente. Esse deslocamento dá a distância do aglomerado, e o ponto onde a sequência principal acaba (o turnoff) dá a idade, tema da aula 4."
+     ]
+    },
+    {
+     "h": "Equilíbrio hidrostático",
+     "p": [
+      "Uma estrela fica estável porque, em cada camada, a pressão para fora equilibra a gravidade para dentro: <span class=\"f\">dP/dr = −G m(r) ρ(r) / r²</span>, com <span class=\"f\">dm/dr = 4πr²ρ</span>. Se a pressão ganhasse, a estrela se expandiria; se perdesse, colapsaria em um tempo de queda livre da ordem de <span class=\"f\">1/√(Gρ̄)</span>, cerca de 30 minutos para o Sol. Como o Sol existe há 4,6 bilhões de anos, o equilíbrio é muito bom.",
+      "Isso permite estimar a temperatura interna sem resolver nada. Pelo teorema do virial, <span class=\"f\">2K = −U</span> com <span class=\"f\">U ≈ −(3/5) GM²/R</span>, e para um gás de partículas de massa média <span class=\"f\">μ m<sub>H</sub></span> resulta <span class=\"f\">T̄ ≈ G M μ m<sub>H</sub> / (5kR)</span>. Para o Sol (μ ≈ 0,6) dá alguns milhões de kelvin. A temperatura no centro, mais alta, vale 1,57×10⁷ K, com densidade de cerca de 1,5×10⁵ kg/m³ (150 g/cm³), mais de dez vezes a do chumbo.",
+      "O equilíbrio é também um termostato. Se a fusão acelera, o núcleo se aquece, a pressão sobe, a estrela se expande, o núcleo esfria e a fusão desacelera de volta. Esse mecanismo falha quando a matéria é degenerada, como no núcleo de hélio de uma gigante, e isso explica o flash do hélio da aula seguinte."
+     ]
+    },
+    {
+     "h": "Fusão nuclear: a fonte de energia",
+     "p": [
+      "Dois prótons se repelem eletricamente, e a barreira de Coulomb a ~1 fm vale cerca de 1 MeV. Mas a energia térmica típica no centro do Sol é kT ≈ 1,35 keV, mil vezes menor. A fusão acontece por <b>tunelamento quântico</b> dos prótons mais rápidos da cauda da distribuição de Maxwell. A taxa resultante é extremamente sensível à temperatura, e é isso que faz o termostato funcionar.",
+      "A cadeia próton-próton começa com p + p → ²H + e⁺ + ν, uma reação mediada pela força fraca e por isso lentíssima (é por isso que o Sol dura 10 bilhões de anos), seguida de ²H + p → ³He + γ e ³He + ³He → ⁴He + 2p. O saldo é <span class=\"f\">4 ¹H → ⁴He + 2e⁺ + 2ν + 26,7 MeV</span>: cerca de 0,7% da massa vira energia, <span class=\"f\">E = Δm c²</span>. Nessa cadeia, <span class=\"f\">ε ∝ T⁴</span>. O <b>ciclo CNO</b> usa carbono, nitrogênio e oxigênio como catalisadores, é muito mais sensível a T (ε ∝ T<sup>16</sup> a T<sup>20</sup>) e domina em estrelas acima de ~1,3 M☉; no Sol responde por cerca de 1% da energia.",
+      "Com isso dá para estimar a vida do Sol: só o núcleo, cerca de 10% da massa, chega a fundir. A energia disponível é <span class=\"f\">0,007 × 0,1 × M☉c² ≈ 1,3×10⁴⁴ J</span>, e dividindo pela luminosidade de 3,83×10²⁶ W obtêm-se 3×10¹⁷ s, ou cerca de 10 bilhões de anos. A conta confere com a idade da Terra e dos meteoritos, e com a evolução do Sol que vem a seguir."
+     ]
+    },
+    {
+     "h": "Transporte de energia e relação massa-luminosidade",
+     "p": [
+      "A energia gerada no núcleo precisa sair. Há dois jeitos: <b>radiação</b>, quando a opacidade é baixa, e <b>convecção</b>, quando o gás é opaco e o gradiente de temperatura é muito íngreme. No Sol, o núcleo e a zona radiativa vão até 0,71 R☉ e, acima, o gás ferve em células convectivas, a granulação que se vê na superfície. Um fóton dá um passeio aleatório de ~10⁵ anos até emergir, enquanto o neutrino sai em 2 segundos. Estrelas de menos de ~0,35 M☉ são inteiramente convectivas; as mais massivas que ~1,3 M☉ têm o núcleo convectivo.",
+      "Resolvendo as equações da estrutura estelar, obtém-se a <b>relação massa-luminosidade</b> da sequência principal, <span class=\"f\">L ∝ M<sup>3,5</sup></span> (o expoente varia de ~2,3 a ~4 conforme a faixa de massa). Como o combustível é proporcional a M e o consumo a L, o tempo de vida é <span class=\"f\">t ∝ M/L ∝ M<sup>−2,5</sup></span>. Uma estrela de 10 M☉ queima 3 000 vezes mais rápido que o Sol e vive em torno de 30 milhões de anos. Uma anã vermelha de 0,5 M☉ vive dezenas de bilhões de anos, mais que a idade do Universo."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "dP/dr = −G m(r) ρ / r²",
+     "d": "equilíbrio hidrostático"
+    },
+    {
+     "f": "L ∝ M<sup>3,5</sup>",
+     "d": "relação massa-luminosidade na sequência principal (aproximada)"
+    },
+    {
+     "f": "t<sub>SP</sub> ≈ 10¹⁰ anos × (M/M☉)<sup>−2,5</sup>",
+     "d": "tempo de vida na sequência principal"
+    },
+    {
+     "f": "4 ¹H → ⁴He + 2e⁺ + 2ν + 26,7 MeV",
+     "d": "saldo da cadeia próton-próton"
+    },
+    {
+     "f": "L/L☉ = (R/R☉)² (T/T☉)⁴",
+     "d": "raio, temperatura e luminosidade em unidades solares"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Estime quanto o Sol converte de massa em energia por segundo e quanto hidrogênio consome.",
+     "r": "Passo 1: massa convertida = L/c² = 3,83×10²⁶ / (9,0×10¹⁶) ≈ 4,3×10⁹ kg/s, uns 4 milhões de toneladas por segundo. Passo 2: cada reação (4 H → He) libera 26,7 MeV = 4,28×10⁻¹² J, então há 3,83×10²⁶ / 4,28×10⁻¹² ≈ 9×10³⁷ reações/s. Passo 3: cada uma consome 4 prótons (4 × 1,67×10⁻²⁷ kg), ou 6,7×10⁻²⁷ kg: 9×10³⁷ × 6,7×10⁻²⁷ ≈ 6×10¹¹ kg/s, cerca de 600 milhões de toneladas de hidrogênio por segundo."
+    },
+    {
+     "q": "Qual o tempo de vida na sequência principal de uma estrela de 10 M☉, e quanta luminosidade ela tem?",
+     "r": "Passo 1: L ≈ 10<sup>3,5</sup> L☉ ≈ 3 200 L☉. Passo 2: t ∝ M<sup>−2,5</sup> = 10<sup>−2,5</sup> ≈ 0,0032 do tempo do Sol. Passo 3: t ≈ 10¹⁰ × 0,0032 ≈ 3×10⁷ anos, apenas 30 milhões de anos."
+    }
+   ],
+   "erros": [
+    "Achar que a estrela está em equilíbrio porque a gravidade e a pressão são iguais. O equilíbrio é do gradiente: dP/dr balanceia o peso, e a pressão precisa crescer para dentro.",
+    "Pensar que estrelas mais massivas vivem mais por terem mais combustível. Elas queimam muito mais rápido (L ∝ M<sup>3,5</sup>), e o tempo de vida cai com M<sup>−2,5</sup>.",
+    "Ler o diagrama HR com a temperatura crescendo para a direita. A convenção é invertida: as estrelas quentes ficam à esquerda."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual a luminosidade de uma estrela de 2 M☉ na sequência principal, usando L ∝ M<sup>3,5</sup>?",
+     "r": "L = 2<sup>3,5</sup> L☉ = 11,3 L☉."
+    },
+    {
+     "nivel": "médio",
+     "q": "Qual o tempo de vida na sequência principal de uma anã vermelha de 0,5 M☉? Compare com a idade do Universo (13,8 bilhões de anos).",
+     "r": "t ≈ 10¹⁰ × 0,5<sup>−2,5</sup> = 10¹⁰ × 5,66 ≈ 5,7×10¹⁰ anos, mais de quatro vezes a idade do Universo. Nenhuma anã vermelha de 0,5 M☉ ainda saiu da sequência principal."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma estrela da sequência principal tem T = 10 000 K e L = 40 L☉. Qual o seu raio em R☉? (T☉ = 5 772 K)",
+     "r": "L/L☉ = (R/R☉)² (T/T☉)⁴ → 40 = r² × (10 000/5 772)⁴ = r² × 9,01. Então r² = 4,44 e r ≈ 2,1 R☉."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "No diagrama HR convencional, uma estrela fria e muito luminosa fica:",
+     "alts": [
+      "canto inferior esquerdo",
+      "canto inferior direito",
+      "canto superior esquerdo",
+      "canto superior direito",
+      "no meio da sequência principal"
+     ],
+     "c": 3,
+     "com": "Temperatura baixa fica à direita (eixo invertido), luminosidade alta fica no alto. Como L = 4πR²σT⁴, ela precisa ser enorme: é uma gigante ou supergigante vermelha."
+    },
+    {
+     "q": "A condição de equilíbrio hidrostático diz que:",
+     "alts": [
+      "a pressão é igual em todas as camadas",
+      "a temperatura é a mesma em todas as camadas",
+      "a pressão cresce para o centro e sustenta o peso das camadas externas",
+      "a gravidade é maior na superfície que no centro e a pressão também",
+      "a fusão ocorre por igual em toda a estrela"
+     ],
+     "c": 2,
+     "com": "Cada camada se sustenta porque a diferença de pressão entre sua base e seu topo equilibra o seu peso: dP/dr = −Gmρ/r². Isso exige pressão crescendo para dentro."
+    },
+    {
+     "q": "Em relação ao Sol, uma estrela de 4 M☉ na sequência principal vive aproximadamente:",
+     "alts": [
+      "32 vezes menos",
+      "4 vezes menos",
+      "o mesmo tempo",
+      "4 vezes mais",
+      "32 vezes mais"
+     ],
+     "c": 0,
+     "com": "t ∝ M<sup>−2,5</sup>, e 4<sup>2,5</sup> = 32. Estrelas mais massivas têm mais combustível, mas queimam muito mais depressa; a pegadinha é supor que viveriam mais."
+    },
+    {
+     "q": "Por que a fusão no centro do Sol exige o tunelamento quântico?",
+     "alts": [
+      "a temperatura central passa de 10⁹ K",
+      "a energia térmica típica (~1 keV) é muito menor que a barreira de Coulomb (~1 MeV)",
+      "não há prótons no núcleo",
+      "os neutrinos bloqueiam a reação",
+      "a pressão central é baixa demais"
+     ],
+     "c": 1,
+     "com": "Classicamente os prótons quase nunca se aproximariam o suficiente. A fusão acontece pela cauda de alta energia da distribuição de velocidades e pelo tunelamento através da barreira."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Equação do equilíbrio hidrostático?",
+     "v": "dP/dr = −G m(r) ρ / r²."
+    },
+    {
+     "f": "Relação massa-luminosidade e tempo de vida na sequência principal?",
+     "v": "L ∝ M<sup>3,5</sup> e, por consequência, t ∝ M<sup>−2,5</sup>."
+    },
+    {
+     "f": "Saldo da cadeia próton-próton?",
+     "v": "4 ¹H → ⁴He + 2e⁺ + 2ν + 26,7 MeV; cerca de 0,7% da massa vira energia."
+    },
+    {
+     "f": "Qual fusão domina em estrelas acima de ~1,3 M☉?",
+     "v": "O ciclo CNO, muito mais sensível a T (ε ∝ T<sup>16</sup> a T<sup>20</sup>)."
+    },
+    {
+     "f": "Temperatura central do Sol?",
+     "v": "Cerca de 1,5×10⁷ K (1,57×10⁷ K)."
+    }
+   ],
+   "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre o Sol e sobre as estrelas; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre os interiores estelares (The Interiors of Stars) e sobre estrelas da sequência principal.",
+   "video": ""
+  },
+  {
+   "t": "Evolução estelar",
+   "min": 28,
+   "intro": "As estrelas nascem, mudam e morrem, e a massa inicial decide quase tudo: quanto tempo vivem, que elementos fabricam e o que deixam para trás. Esta aula percorre o ciclo completo, da nuvem de gás ao remanescente.",
+   "secoes": [
+    {
+     "h": "Nascimento: da nuvem à sequência principal",
+     "p": [
+      "As estrelas nascem em nuvens moleculares frias (10 a 20 K), densas o bastante para proteger as moléculas da radiação. Uma região colapsa quando sua gravidade vence a pressão do gás, o que acontece acima da massa de Jeans, <span class=\"f\">M<sub>J</sub> ≈ (5kT / Gμm<sub>H</sub>)<sup>3/2</sup> (3 / 4πρ)<sup>1/2</sup></span>. Quanto mais frio e mais denso o gás, menor a massa de Jeans: a nuvem fragmenta em dezenas ou centenas de pedaços, e é por isso que as estrelas nascem em aglomerados.",
+      "A protoestrela se contrai e se aquece, irradiando a energia gravitacional liberada. O tempo dessa fase é o de Kelvin-Helmholtz, <span class=\"f\">t<sub>KH</sub> ≈ GM²/(RL)</span>, cerca de 3×10⁷ anos para o Sol. Ela percorre a trilha de Hayashi no diagrama HR, quase vertical e totalmente convectiva, até a temperatura central chegar a ~10⁷ K. Então a fusão do hidrogênio acende, a estrela entra em equilíbrio e chega à <b>sequência principal de idade zero</b> (ZAMS).",
+      "Existe um limite inferior: objetos com menos de ~0,08 M☉ (cerca de 80 massas de Júpiter) nunca atingem a temperatura de fusão do hidrogênio e viram <b>anãs marrons</b>; acima de ~13 massas de Júpiter eles chegam a fundir o deutério. A função de massa inicial favorece muito as estrelas pequenas: para cada estrela de 10 M☉ nascem centenas de anãs vermelhas."
+     ]
+    },
+    {
+     "h": "Estrelas como o Sol: de gigante vermelha a anã branca",
+     "p": [
+      "Quando o hidrogênio do núcleo acaba, o núcleo de hélio, agora sem fusão, se contrai e se aquece, e a fusão se desloca para uma casca de hidrogênio ao redor dele. O envelope se expande e esfria: a estrela sobe pelo <b>ramo das gigantes vermelhas</b>. Nesse ponto o Sol terá algumas centenas de R☉ e cerca de 2 000 L☉, perdendo massa em ventos fortes.",
+      "Em estrelas de ~0,5 a 2 M☉, o núcleo de hélio é degenerado, de modo que a pressão não depende da temperatura e o termostato quebra. Quando o centro chega a ~10⁸ K, o hélio acende de forma explosiva no <b>flash do hélio</b>, e a reação é a <b>triplo-alfa</b>: <span class=\"f\">3 ⁴He → ¹²C + γ (7,275 MeV)</span>, seguida de <span class=\"f\">¹²C + ⁴He → ¹⁶O</span>. A estrela se reajusta no ramo horizontal. Depois, com núcleo inerte de carbono e oxigênio, vem o ramo assintótico das gigantes, com pulsos térmicos e ventos intensos.",
+      "No fim, o envelope é ejetado e forma uma <b>nebulosa planetária</b>, ionizada pelo núcleo exposto e quente (o nome é histórico, vem do aspecto de disco nos telescópios antigos). Ela dura cerca de 10⁴ anos, e o núcleo que sobra é uma anã branca de carbono e oxigênio, com ~0,55 M☉ para uma estrela inicial de 1 M☉. O Sol sairá da sequência principal em ~5 bilhões de anos e terminará assim."
+     ]
+    },
+    {
+     "h": "Estrelas massivas e supernovas",
+     "p": [
+      "Estrelas com mais de ~8 M☉ atingem temperaturas para fundir carbono (~6×10⁸ K), neônio, oxigênio e silício, em sequência. Cada estágio é mais curto que o anterior: numa estrela de 25 M☉, hidrogênio dura ~7 milhões de anos, hélio ~0,7 milhão, carbono ~200 anos, oxigênio meses e silício cerca de um dia. O interior fica em camadas, como uma cebola. O processo termina no ferro: o <sup>56</sup>Fe e o <sup>62</sup>Ni têm a maior energia de ligação por núcleon (~8,8 MeV), então fundi-los ou fissioná-los absorve energia em vez de liberar.",
+      "Sem fonte de energia, o núcleo de ferro (~1,4 M☉) colapsa em menos de um segundo. A fotodesintegração do ferro e a captura de elétrons por prótons, e⁻ + p → n + ν, removem a pressão que o sustentava, e o núcleo cai de milhares de km até cerca de 10 km, na densidade nuclear. A energia gravitacional liberada é da ordem de <span class=\"f\">(3/5)GM²/R ≈ 3×10⁴⁶ J</span>, e cerca de 99% dela é levada por neutrinos. Só ~10⁴⁴ J vão para a energia cinética do material ejetado, e ~10⁴² J viram luz. Na SN 1987A, na Grande Nuvem de Magalhães, foram detectados 24 neutrinos em ~13 segundos, a confirmação direta do modelo.",
+      "As supernovas do tipo Ia são diferentes: uma anã branca de C-O em sistema binário ganha massa (ou se funde com uma companheira) e chega perto de 1,4 M☉, onde a fusão do carbono dispara de forma descontrolada e destrói a estrela por completo. Como a luminosidade de pico é bem calibrada (M ≈ −19,3), elas funcionam como velas padrão e foram essenciais para descobrir a expansão acelerada do Universo, assunto do curso de galáxias e cosmologia."
+     ]
+    },
+    {
+     "h": "Aglomerados como relógios e a origem dos elementos",
+     "p": [
+      "Num aglomerado, as estrelas nascem juntas com a mesma idade e composição, e as mais massivas deixam a sequência principal primeiro. O ponto do diagrama HR em que a sequência principal termina, o <b>ponto de desvio</b> (turnoff), indica a idade: <span class=\"f\">idade = t<sub>SP</sub>(M<sub>turnoff</sub>)</span>. Aglomerados abertos como as Plêiades têm cerca de 100 milhões de anos; os aglomerados globulares, cerca de 12 a 13 bilhões, entre os objetos mais antigos da Via Láctea.",
+      "As estrelas são também as fábricas dos elementos. O Big Bang forneceu hidrogênio, hélio e traços de lítio. O carbono, o oxigênio e tudo até o ferro foram feitos por fusão em estrelas; os elementos mais pesados que o ferro vêm de captura de nêutrons: o processo s, em gigantes do ramo assintótico, e o processo r, em eventos muito ricos em nêutrons, como a fusão de duas estrelas de nêutrons (kilonova da GW170817, em 2017). O cálcio dos seus ossos e o ferro do seu sangue foram forjados em estrelas, e espalhados por ventos e supernovas."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "M<sub>J</sub> ≈ (5kT / Gμm<sub>H</sub>)<sup>3/2</sup> (3 / 4πρ)<sup>1/2</sup>",
+     "d": "massa de Jeans: acima dela a nuvem colapsa"
+    },
+    {
+     "f": "t<sub>KH</sub> ≈ GM² / (RL)",
+     "d": "tempo de contração de Kelvin-Helmholtz (protoestrela)"
+    },
+    {
+     "f": "3 ⁴He → ¹²C + γ (7,275 MeV)",
+     "d": "reação triplo-alfa"
+    },
+    {
+     "f": "t<sub>SP</sub> ≈ 10¹⁰ anos × (M/M☉)<sup>−2,5</sup>",
+     "d": "idade de um aglomerado a partir da massa no ponto de desvio"
+    },
+    {
+     "f": "E ≈ (3/5) G M² / R",
+     "d": "energia gravitacional de uma esfera uniforme; usada no colapso do núcleo"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Compare o rendimento energético por massa do combustível da fusão do hidrogênio com o da fusão do hélio (triplo-alfa).",
+     "r": "Passo 1: H → He libera 26,7 MeV para 4 átomos de H (≈ 4,03 u): 26,7/4,03 ≈ 6,6 MeV/u. Passo 2: triplo-alfa libera 7,275 MeV para 3 núcleos de He-4 (≈ 12 u): 7,275/12 ≈ 0,61 MeV/u. Passo 3: razão ≈ 11. A fusão do hélio rende uma décima parte por massa e ainda ocorre a uma luminosidade maior, por isso a fase de gigante dura só ~10% da vida na sequência principal."
+    },
+    {
+     "q": "Compare a energia liberada em neutrinos por uma supernova de colapso (~3×10⁴⁶ J) com toda a energia que o Sol irradiará em 10 bilhões de anos.",
+     "r": "Passo 1: 10¹⁰ anos × 3,156×10⁷ s/ano = 3,16×10¹⁷ s. Passo 2: E<sub>Sol</sub> = L t = 3,83×10²⁶ × 3,16×10¹⁷ ≈ 1,2×10⁴⁴ J. Passo 3: razão = 3×10⁴⁶ / 1,2×10⁴⁴ ≈ 250. Em segundos, os neutrinos de uma supernova levam embora 250 vezes a energia que o Sol emite durante a vida toda."
+    }
+   ],
+   "erros": [
+    "Dizer que o Sol vai virar supernova ou buraco negro. Falta massa: ele ejeta uma nebulosa planetária e termina como anã branca.",
+    "Imaginar que a supernova de colapso é uma explosão da fusão do ferro. É um colapso gravitacional: o ferro não gera energia, e a energia vem da queda do núcleo.",
+    "Confundir nebulosa planetária com planetas, ou o limite de 8 M☉ com a massa final do remanescente: ele se refere à massa inicial da estrela."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "A massa mínima para fusão de hidrogênio é 0,08 M☉. Quantas massas de Júpiter (M<sub>J</sub> = 9,5×10⁻⁴ M☉) isso representa?",
+     "r": "0,08 / 9,5×10⁻⁴ ≈ 84 massas de Júpiter."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um aglomerado tem o ponto de desvio em estrelas de 2 M☉. Estime a idade.",
+     "r": "t ≈ 10¹⁰ × 2<sup>−2,5</sup> = 10¹⁰ × 0,177 ≈ 1,8×10⁹ anos, ou 1,8 bilhão de anos."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um núcleo de ferro de 1,4 M☉ colapsa de um raio de 3 000 km para 12 km. Estime a energia gravitacional liberada com E ≈ (3/5)GM²/R<sub>final</sub> (G = 6,674×10⁻¹¹ SI, M☉ = 1,989×10³⁰ kg).",
+     "r": "M = 1,4 × 1,989×10³⁰ = 2,78×10³⁰ kg. GM² = 6,674×10⁻¹¹ × (2,78×10³⁰)² = 5,18×10⁵⁰. Multiplicando por 3/5 = 3,1×10⁵⁰ e dividindo por R = 1,2×10⁴ m: E ≈ 2,6×10⁴⁶ J. A energia inicial (R = 3 000 km) é desprezível perto da final."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Uma estrela de 1 M☉ termina sua vida como:",
+     "alts": [
+      "buraco negro",
+      "estrela de nêutrons",
+      "anã branca, depois de ejetar uma nebulosa planetária",
+      "supernova do tipo II",
+      "anã marrom"
+     ],
+     "c": 2,
+     "com": "Falta massa ao Sol para explodir. Ele ejeta o envelope numa nebulosa planetária e deixa uma anã branca de C-O. Supernova de colapso do núcleo é destino de estrelas com mais de ~8 M☉."
+    },
+    {
+     "q": "O flash do hélio ocorre em estrelas de ~1 M☉ porque:",
+     "alts": [
+      "a temperatura central cai de repente",
+      "o núcleo de hélio está em fusão contínua desde a sequência principal",
+      "o hidrogênio da casca explode",
+      "as camadas externas desabam sobre o núcleo",
+      "o núcleo é degenerado: a pressão não depende de T, então o aquecimento não faz o núcleo expandir e esfriar"
+     ],
+     "c": 4,
+     "com": "Num gás degenerado não há termostato. Ao acender, o triplo-alfa aquece o núcleo sem expandi-lo, o que acelera a reação até que a degenerescência seja levantada."
+    },
+    {
+     "q": "Um aglomerado estelar tem ponto de desvio em estrelas de 2 M☉. Sua idade é aproximadamente:",
+     "alts": [
+      "10 bilhões de anos",
+      "1,8 bilhão de anos",
+      "180 milhões de anos",
+      "18 bilhões de anos",
+      "18 milhões de anos"
+     ],
+     "c": 1,
+     "com": "t ∝ M<sup>−2,5</sup> e 2<sup>−2,5</sup> ≈ 0,18, então t ≈ 0,18 × 10¹⁰ = 1,8×10⁹ anos. O erro típico é trocar a ordem de grandeza ou esquecer o sinal do expoente."
+    },
+    {
+     "q": "Por que o colapso do núcleo de ferro libera tanta energia?",
+     "alts": [
+      "porque o ferro funde violentamente",
+      "porque o ferro sofre fissão",
+      "porque as camadas externas queimam ao cair",
+      "porque o núcleo cai de milhares de km para ~10 km, liberando energia gravitacional levada quase toda por neutrinos",
+      "porque elétrons e pósitrons se aniquilam em grande quantidade"
+     ],
+     "c": 3,
+     "com": "A fonte é gravitacional: E ≈ (3/5)GM²/R na estrela de nêutrons, ~3×10⁴⁶ J. Fundir ou fissionar ferro não libera energia, e por isso o colapso começa."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Massa mínima para fusão do hidrogênio?",
+     "v": "≈ 0,08 M☉ (≈ 80 massas de Júpiter); abaixo disso, anã marrom."
+    },
+    {
+     "f": "O que é o flash do hélio?",
+     "v": "Ignição explosiva do hélio num núcleo degenerado, em estrelas de ~0,5 a 2 M☉."
+    },
+    {
+     "f": "Reação triplo-alfa?",
+     "v": "3 ⁴He → ¹²C + γ, liberando 7,275 MeV."
+    },
+    {
+     "f": "Por que a fusão para no ferro?",
+     "v": "O ⁵⁶Fe e o ⁶²Ni têm a maior energia de ligação por núcleon (~8,8 MeV)."
+    },
+    {
+     "f": "Massa inicial mínima para supernova de colapso do núcleo?",
+     "v": "≳ 8 M☉."
+    }
+   ],
+   "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre evolução estelar e meio interestelar; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre formação estelar, evolução pós-sequência principal e o destino das estrelas massivas.",
+   "video": ""
+  },
+  {
+   "t": "Remanescentes: anãs brancas, estrelas de nêutrons e buracos negros",
+   "min": 30,
+   "intro": "Quando uma estrela esgota o combustível, o que sobra é o objeto mais denso que a gravidade e a mecânica quântica permitem para a sua massa. Esta aula percorre os três destinos finais e mostra como a física muda de um para o outro.",
+   "secoes": [
+    {
+     "h": "Anãs brancas e a pressão de degenerescência",
+     "p": [
+      "Quando o combustível acaba, o núcleo se contrai até os elétrons ficarem tão apertados que o princípio de exclusão de Pauli impede mais compressão. Essa <b>pressão de degenerescência</b> não depende da temperatura. Uma estimativa: se os elétrons estão confinados a Δx ~ n<sup>−1/3</sup>, o momento é Δp ~ ħn<sup>1/3</sup> e a pressão cresce como ρ<sup>5/3</sup> no regime não relativístico. Isso leva a uma relação contraintuitiva, <span class=\"f\">R ∝ M<sup>−1/3</sup></span>: quanto mais massiva a anã branca, menor ela é.",
+      "Chandrasekhar mostrou, em 1930-31, que quando os elétrons se tornam relativísticos a pressão passa a crescer como ρ<sup>4/3</sup>, e esse regime não sustenta mais que <span class=\"f\">M<sub>Ch</sub> ≈ 1,4 M☉</span> (1,44 M☉ para carbono e oxigênio). Sirius B, companheira de Sirius A, é a anã branca mais famosa: tem cerca de 1,0 M☉ num raio de 0,008 R☉ (≈ 5 800 km, como a Terra), densidade média de ≈ 2,4×10⁹ kg/m³, ou seja, cerca de duas toneladas e meia por centímetro cúbico. A massa típica de uma anã branca é ~0,6 M☉.",
+      "Sem fonte de energia, as anãs brancas apenas esfriam, por bilhões de anos, e as mais frias do disco da Via Láctea servem de cronômetro para a sua idade. A forte gravidade superficial também causa o desvio gravitacional para o vermelho: em Sirius B, z ≈ GM/(Rc²) ≈ 2,6×10⁻⁴, equivalente a ~80 km/s, uma confirmação da relatividade geral."
+     ]
+    },
+    {
+     "h": "Estrelas de nêutrons e pulsares",
+     "p": [
+      "Se o núcleo remanescente passa de M<sub>Ch</sub>, os elétrons são capturados pelos prótons, e<sup>−</sup> + p → n + ν, e o que sobra é uma <b>estrela de nêutrons</b>, sustentada pela degenerescência dos nêutrons e pela repulsão da força nuclear forte. Uma massa típica é 1,4 M☉ num raio de 10 a 12 km: densidade de ≈ 5×10¹⁷ kg/m³, da ordem da densidade nuclear. Uma colher de chá dessa matéria pesaria bilhões de toneladas. A massa máxima (limite de Tolman-Oppenheimer-Volkoff) é de ~2,2 a 2,3 M☉; pulsares de cerca de 2 M☉ já foram medidos.",
+      "A conservação do momento angular, <span class=\"f\">ω₂ = ω₁ (R₁/R₂)²</span>, e a do fluxo magnético fazem o colapso produzir rotação rápida e campos intensos, tipicamente de 10⁸ T (10¹² G); nos magnetares chegam a 10¹⁰ a 10¹¹ T. Se o eixo magnético é inclinado em relação ao de rotação, o feixe de rádio varre o espaço como um farol, e a Terra recebe pulsos periódicos: um <b>pulsar</b>. Jocelyn Bell descobriu o primeiro, em 1967, com período de 1,337 s. O pulsar do Caranguejo, formado na supernova de 1054, gira a cada 33 ms; o mais rápido conhecido dá 716 voltas por segundo.",
+      "As estrelas de nêutrons também são laboratórios de relatividade. Hulse e Taylor mediram, a partir de 1974, o encolhimento da órbita de um pulsar binário, exatamente como previsto pela emissão de ondas gravitacionais (Nobel de 1993). Em 17 de agosto de 2017, o LIGO e o Virgo detectaram a fusão de duas estrelas de nêutrons a ~40 Mpc, seguida de observação em todo o espectro eletromagnético: a kilonova mostrou a síntese de ouro e platina."
+     ]
+    },
+    {
+     "h": "Buracos negros",
+     "p": [
+      "Se o remanescente passa de ~2 a 3 M☉, nenhuma pressão conhecida o sustenta, e ele colapsa. A relatividade geral (solução de Schwarzschild, 1916) prevê um <b>horizonte de eventos</b> de raio <span class=\"f\">R<sub>s</sub> = 2GM/c² ≈ 2,95 km × (M/M☉)</span>, dentro do qual nem a luz escapa. Não é uma superfície material: é a fronteira do ponto sem retorno. Pelo teorema da calvície, um buraco negro é descrito só por massa, momento angular e carga (solução de Kerr, para rotação). A última órbita circular estável fica em 3R<sub>s</sub> = 6GM/c².",
+      "Longe do horizonte, o campo é o de qualquer massa M: se o Sol virasse um buraco negro de mesma massa, a órbita da Terra não mudaria. A densidade média dentro do horizonte cai com o quadrado da massa, e as forças de maré no horizonte são fatais para buracos pequenos e suaves para os supermassivos. Hawking mostrou, em 1974, que eles emitem radiação térmica de temperatura <span class=\"f\">T<sub>H</sub> = ħc³ / (8πGMk<sub>B</sub>) ≈ 6×10⁻⁸ K × (M☉/M)</span>, muito abaixo da radiação cósmica de fundo; hoje eles absorvem mais do que emitem.",
+      "A matéria que cai forma um disco de acreção, e a eficiência de converter massa em energia vai de ~6% (sem rotação) a até ~42% (rotação máxima), contra 0,7% da fusão do hidrogênio: é a fonte dos quasares. Cygnus X-1 foi o primeiro candidato, a partir de raios X. Em 14 de setembro de 2015, o LIGO detectou a fusão de dois buracos negros de ~36 e ~29 M☉ (GW150914), e cerca de 3 M☉c² viraram ondas gravitacionais. O Event Horizon Telescope obteve a imagem da sombra de M87* (6,5×10⁹ M☉), em 2019, e de Sagitário A* (4×10⁶ M☉), em 2022."
+     ]
+    },
+    {
+     "h": "Comparando os três: compacidade",
+     "p": [
+      "Uma forma de unificar os três é a <b>compacidade</b> <span class=\"f\">C = R<sub>s</sub>/R = 2GM/(Rc²)</span>. Para o Sol, C ≈ 4×10⁻⁶; para Sirius B, ≈ 5×10⁻⁴; para uma estrela de nêutrons de 1,4 M☉ e 12 km, ≈ 0,35; para um buraco negro, C = 1. Quando C se aproxima de 1, a gravidade de Newton falha e a relatividade geral é obrigatória: é o caso das estrelas de nêutrons e dos buracos negros.",
+      "O destino depende principalmente da massa inicial e de como ela é perdida em ventos: abaixo de ~8 M☉ a estrela termina como anã branca; entre ~8 e ~20 M☉, como estrela de nêutrons; acima disso, como buraco negro, às vezes por colapso direto sem uma supernova brilhante. Os limites dependem de rotação, de metalicidade e de binaridade e continuam sendo estudados."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "R<sub>s</sub> = 2GM / c²",
+     "d": "raio de Schwarzschild: ≈ 2,95 km por massa solar"
+    },
+    {
+     "f": "M<sub>Ch</sub> ≈ 1,4 M☉",
+     "d": "limite de Chandrasekhar, massa máxima de uma anã branca"
+    },
+    {
+     "f": "ω₂ = ω₁ (R₁/R₂)²",
+     "d": "conservação do momento angular numa esfera: rotação acelera no colapso"
+    },
+    {
+     "f": "T<sub>H</sub> = ħc³ / (8πGMk<sub>B</sub>)",
+     "d": "temperatura de Hawking de um buraco negro"
+    },
+    {
+     "f": "C = 2GM / (Rc²)",
+     "d": "compacidade: R<sub>s</sub>/R; vale 1 num buraco negro"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule o raio de Schwarzschild e a densidade média dentro do horizonte de um buraco negro de 10 M☉.",
+     "r": "Passo 1: R<sub>s</sub> = 2,95 km × 10 = 29,5 km. Passo 2: volume = (4/3)π(2,95×10⁴ m)³ = 1,08×10¹⁴ m³. Passo 3: M = 1,99×10³¹ kg, então ρ = 1,99×10³¹ / 1,08×10¹⁴ ≈ 1,8×10¹⁷ kg/m³, da mesma ordem de uma estrela de nêutrons."
+    },
+    {
+     "q": "O núcleo de uma estrela gira com período de 100 s e raio de 3 000 km. Ele colapsa para uma estrela de nêutrons de 12 km, conservando o momento angular (esfera uniforme). Qual o novo período?",
+     "r": "Passo 1: ω₂/ω₁ = (R₁/R₂)² = (3 000/12)² = 250² = 62 500. Passo 2: P₂ = P₁/62 500 = 100/62 500 = 1,6×10⁻³ s. Passo 3: ≈ 1,6 ms, o período de um pulsar de milissegundo. É uma estimativa de ordem de grandeza, pois o núcleo real perde parte do momento angular."
+    }
+   ],
+   "erros": [
+    "Dizer que buracos negros «sugam» tudo. Longe do horizonte, a atração é a de qualquer massa igual: se o Sol virasse um buraco negro, a órbita da Terra não mudaria.",
+    "Confundir o raio de Schwarzschild com o tamanho do objeto. R<sub>s</sub> é o raio do horizonte de eventos; a matéria está concentrada na singularidade.",
+    "Tratar pressão de degenerescência como pressão térmica. Ela vem de Pauli e independe de T, e por isso a anã branca não encolhe mais ao esfriar e fica estável sem fonte de energia."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual o raio de Schwarzschild de um buraco negro de 5 M☉?",
+     "r": "R<sub>s</sub> = 2,95 km × 5 ≈ 14,8 km."
+    },
+    {
+     "nivel": "médio",
+     "q": "Sagitário A* tem 4×10⁶ M☉. Calcule R<sub>s</sub> e compare com o raio do Sol (6,96×10⁵ km) e com a UA (1,496×10⁸ km).",
+     "r": "R<sub>s</sub> = 2,95 × 4×10⁶ ≈ 1,2×10⁷ km. Em relação ao Sol: 1,2×10⁷ / 6,96×10⁵ ≈ 17 R☉. Em relação à UA: 1,2×10⁷ / 1,5×10⁸ ≈ 0,08 UA, menos que a órbita de Mercúrio (0,39 UA)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Calcule a velocidade de escape da superfície de Sirius B (M = 2,03×10³⁰ kg, R = 5,85×10⁶ m) e compare com c.",
+     "r": "v = √(2GM/R) = √(2 × 6,674×10⁻¹¹ × 2,03×10³⁰ / 5,85×10⁶) = √(4,63×10¹³) ≈ 6,8×10⁶ m/s ≈ 6 800 km/s, ou cerca de 2,3% de c. Como v/c é pequeno, a gravidade newtoniana ainda dá uma boa aproximação, e o desvio para o vermelho é pequeno, z ≈ 2,6×10⁻⁴."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "O limite de Chandrasekhar, ≈ 1,4 M☉, é a massa máxima de:",
+     "alts": [
+      "uma estrela de nêutrons",
+      "um buraco negro",
+      "uma estrela da sequência principal",
+      "uma anã marrom",
+      "uma anã branca"
+     ],
+     "c": 4,
+     "com": "É o limite para a pressão de degenerescência dos elétrons. Estrelas de nêutrons têm outro limite (~2,2 M☉), e para os buracos negros não há massa máxima por esse critério."
+    },
+    {
+     "q": "Se o Sol fosse substituído, de repente, por um buraco negro de 1 M☉, a órbita da Terra:",
+     "alts": [
+      "não mudaria",
+      "encolheria rapidamente",
+      "seria engolida em poucos dias",
+      "se tornaria elíptica e muito excêntrica",
+      "ficaria 10 vezes maior"
+     ],
+     "c": 0,
+     "com": "O campo gravitacional fora do horizonte depende só da massa total. A Terra, a 1 UA, está muito longe de R<sub>s</sub> ≈ 3 km, e nada muda na órbita (a luz deixaria de chegar, o que é outra história)."
+    },
+    {
+     "q": "O núcleo de uma estrela, ao reduzir seu raio por um fator 1 000 conservando o momento angular (esfera rígida), passa a girar mais rápido por um fator de:",
+     "alts": [
+      "10³",
+      "10⁴",
+      "10⁶",
+      "10⁹",
+      "10"
+     ],
+     "c": 2,
+     "com": "ω ∝ 1/R², e (10³)² = 10⁶. Quem responde 10³ esqueceu o quadrado: o momento de inércia de uma esfera é proporcional a R²."
+    },
+    {
+     "q": "A evidência mais direta da fusão de dois buracos negros estelares veio de:",
+     "alts": [
+      "fotografias da luz emitida pelo horizonte de eventos",
+      "ondas gravitacionais detectadas pelo LIGO em 2015",
+      "supernovas do tipo Ia",
+      "a radiação cósmica de fundo",
+      "pulsares de milissegundo"
+     ],
+     "c": 1,
+     "com": "GW150914 registrou o sinal de dois buracos negros de ~36 e ~29 M☉ se fundindo. A luz não escapa do horizonte; as imagens do EHT mostram a sombra e a emissão do gás ao redor."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Raio de Schwarzschild?",
+     "v": "R<sub>s</sub> = 2GM/c² ≈ 2,95 km × (M/M☉)."
+    },
+    {
+     "f": "Limite de Chandrasekhar?",
+     "v": "≈ 1,4 M☉: acima disso a degenerescência dos elétrons não sustenta a anã branca."
+    },
+    {
+     "f": "Valores típicos de uma estrela de nêutrons?",
+     "v": "1,4 M☉, raio de 10 a 12 km, densidade ≈ 5×10¹⁷ kg/m³."
+    },
+    {
+     "f": "Relação raio-massa nas anãs brancas?",
+     "v": "R ∝ M<sup>−1/3</sup>: quanto mais massiva, menor."
+    },
+    {
+     "f": "Eficiência de acreção em buracos negros?",
+     "v": "De ~6% a ~42% de mc², contra 0,7% da fusão do hidrogênio."
+    }
+   ],
+   "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre a morte das estrelas e objetos compactos; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre remanescentes degenerados, relatividade geral e buracos negros.",
+   "video": ""
+  }
+ ]
+}

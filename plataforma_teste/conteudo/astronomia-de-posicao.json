@@ -1,0 +1,841 @@
+{
+ "slug": "astronomia-de-posicao",
+ "resumo": "Astronomia de posição para estudantes de Exatas: esfera celeste e coordenadas, movimentos diurno e anual, tempo e calendário, fases da Lua e eclipses, instrumentos e observação.",
+ "aulas": [
+  {
+   "t": "Esfera celeste e coordenadas",
+   "min": 26,
+   "intro": "Antes de calcular qualquer coisa no céu, é preciso dizer onde está o astro. A esfera celeste e seus sistemas de coordenadas são a linguagem de catálogos, telescópios com montagem equatorial, almanaques e até do GPS astronômico de navegadores antigos.",
+   "secoes": [
+    {
+     "h": "A esfera celeste: só direções importam",
+     "p": [
+      "As estrelas estão a distâncias tão diferentes que, a olho nu, parecem coladas numa casca esférica de raio indefinido em volta de você. A astronomia de posição adota exatamente essa ideia: a <b>esfera celeste</b> é uma esfera de raio arbitrário (em geral tomado como 1) centrada no observador, e cada astro é um ponto nela. Só interessa a direção em que ele está, nunca a que distância. Por isso as distâncias entre astros nessa esfera são sempre <i>ângulos</i>: a separação entre duas estrelas vale tantos graus, e não tantos metros.",
+      "Prolongando o eixo de rotação da Terra, ele fura a esfera nos <b>polos celestes</b>; prolongando o equador terrestre, obtemos o <b>equador celeste</b>. Para cada observador há ainda o <b>horizonte</b> (o círculo a 90° do zênite), o <b>zênite</b> (o ponto exatamente sobre a cabeça) e o <b>meridiano local</b>, o círculo máximo que liga o polo celeste ao zênite e ao nadir. O movimento diurno do céu nada mais é que a rotação da Terra vista de dentro: a esfera inteira parece girar em torno do eixo polar.",
+      "Uma consequência geométrica importante: a altura do polo celeste elevado acima do horizonte é igual à latitude do observador. Em São Paulo (latitude ≈ 23,5° S) o polo sul celeste está a 23,5° do horizonte, na direção sul; no Equador ele está no horizonte; no polo geográfico, no zênite. É assim que se achava a latitude no mar muito antes de haver satélites."
+     ]
+    },
+    {
+     "h": "Coordenadas horizontais e equatoriais",
+     "p": [
+      "O sistema mais intuitivo é o <b>horizontal</b>: a <b>altura</b> h (de 0° no horizonte a 90° no zênite) e o <b>azimute</b> A, medido ao longo do horizonte a partir do norte, crescendo para leste (algumas fontes contam a partir do sul; confira sempre a convenção). O problema é que h e A de uma estrela mudam o tempo todo e dependem de onde você está. Servem para apontar o telescópio agora, não para catalogar.",
+      "Para catalogar usa-se o sistema <b>equatorial</b>, preso às estrelas. A <b>declinação</b> δ é o análogo da latitude: vai de −90° a +90°, contada a partir do equador celeste. A <b>ascensão reta</b> α é o análogo da longitude: é medida ao longo do equador celeste, para leste, a partir do <b>ponto vernal</b> (γ), a interseção do equador celeste com a eclíptica onde o Sol cruza para o hemisfério norte no equinócio de março. Como a esfera dá 360° em 24 h, a ascensão reta vem em horas, minutos e segundos: 1 h = 15°, 1 min de tempo = 15′ de arco.",
+      "Existe ainda o sistema <b>eclíptico</b> (longitude λ e latitude β eclípticas), natural para o Sistema Solar, já que os planetas ficam perto da eclíptica. As coordenadas equatoriais de uma estrela variam muito devagar, por causa da precessão do eixo da Terra (cerca de 50″ por ano), e por isso todo catálogo informa a <b>época</b> a que se referem, hoje quase sempre J2000.0."
+     ]
+    },
+    {
+     "h": "Ângulo horário e tempo sideral",
+     "p": [
+      "Para ligar os dois sistemas é preciso saber que parte da esfera equatorial está cruzando seu meridiano agora. O <b>tempo sideral local</b> (TSL) responde isso: é a ascensão reta dos astros que estão sobre o meridiano do lugar neste instante. O <b>ângulo horário</b> de um astro é H = TSL − α, medido para oeste a partir do meridiano. Se H = 0, o astro está em culminação superior, o ponto mais alto da sua trajetória diária; H positivo significa que ele já passou pelo meridiano.",
+      "Com δ, H e a latitude φ, a altura sai de um triângulo esférico (o triângulo de posição, com vértices no polo, no zênite e no astro): sen h = sen φ sen δ + cos φ cos δ cos H. Quando H = 0 a conta simplifica, e a altura de culminação é h = 90° − |φ − δ|. Isso explica por que, de São Paulo, estrelas de declinação perto de −23° passam quase no zênite, enquanto estrelas de declinação +60° mal se levantam do horizonte norte.",
+      "O mesmo triângulo dá o arco diurno: um astro nasce e se põe quando h = 0, o que ocorre em H₀ com cos H₀ = −tan φ tan δ. O tempo que ele passa acima do horizonte é 2H₀ (em horas, 2H₀/15 com H₀ em graus). Se a conta pede um cosseno maior que 1 em módulo, não há nascer nem pôr: o astro é circumpolar ou nunca aparece."
+     ]
+    },
+    {
+     "h": "Circumpolares, nascer e pôr, aplicação ao céu real",
+     "p": [
+      "Um astro é <b>circumpolar</b> quando o círculo diurno dele fica inteiro acima do horizonte. Isso vale se |δ| > 90° − |φ| e δ tem o mesmo sinal de φ. Em Porto Alegre (φ ≈ −30°), estrelas com δ &lt; −60° nunca se põem; em São Paulo é preciso δ &lt; −66,5°. Do lado oposto, estrelas com δ > +66,5° nunca aparecem para quem está em São Paulo. No Equador, nenhum astro é circumpolar, e em compensação todos nascem e se põem.",
+      "O ponto onde o astro nasce no horizonte também sai da geometria: cos A = sen δ / cos φ (com A contado a partir do norte). Astros de δ = 0 nascem exatamente a leste e se põem a oeste em qualquer latitude; é o que ocorre com o Sol nos equinócios. Astros de declinação negativa nascem ao sul do leste no hemisfério sul, e os de declinação positiva, ao norte do leste.",
+      "Na prática, um telescópio de montagem equatorial é simplesmente uma montagem alinhada com o eixo polar: basta girar em torno desse eixo a 15° por hora (a velocidade sideral) para seguir a estrela. Planetários, apps de céu e ferramentas de observação usam exatamente as fórmulas desta aula, repetidas para cada estrela do catálogo."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "h<sub>polo</sub> = |φ|",
+     "d": "a altura do polo celeste elevado é igual ao módulo da latitude do observador"
+    },
+    {
+     "f": "H = TSL − α",
+     "d": "ângulo horário de um astro; zero na culminação superior"
+    },
+    {
+     "f": "sen h = sen φ sen δ + cos φ cos δ cos H",
+     "d": "altura do astro a partir da latitude, da declinação e do ângulo horário"
+    },
+    {
+     "f": "h<sub>máx</sub> = 90° − |φ − δ|",
+     "d": "altura de culminação (H = 0) de um astro de declinação δ"
+    },
+    {
+     "f": "cos H₀ = −tan φ tan δ",
+     "d": "ângulo horário do nascer e do pôr; o astro fica 2H₀ acima do horizonte"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Sírius tem δ = −16,7° e α = 6 h 45 min. Para um observador em São Paulo (φ = −23,55°), calcule a altura máxima e quanto tempo a estrela passa acima do horizonte.",
+     "r": "<b>1)</b> Altura de culminação: h<sub>máx</sub> = 90° − |φ − δ| = 90° − |−23,55° + 16,7°| = 90° − 6,8° ≈ 83,2°. Sírius passa a menos de 7° do zênite. <b>2)</b> Arco diurno: cos H₀ = −tan φ tan δ = −(−0,4358)(−0,3006) = −0,131. <b>3)</b> H₀ = arccos(−0,131) ≈ 97,5°, ou 6,50 h. <b>4)</b> Tempo acima do horizonte = 2H₀ ≈ 13,0 h. Sírius fica cerca de 13 horas por dia visível de São Paulo, e o restante abaixo do horizonte."
+    },
+    {
+     "q": "Em São Paulo (φ = −23,55°), uma estrela de δ = +20° está com ângulo horário H = 2 h. Qual é a altura dela?",
+     "r": "<b>1)</b> Converta H para graus: 2 h × 15°/h = 30°. <b>2)</b> Aplique sen h = sen φ sen δ + cos φ cos δ cos H. <b>3)</b> sen φ sen δ = (−0,3995)(0,3420) = −0,1366. <b>4)</b> cos φ cos δ cos H = (0,9168)(0,9397)(0,8660) = 0,7461. <b>5)</b> sen h = 0,7461 − 0,1366 = 0,6095, então h = arcsen(0,6095) ≈ 37,5°. A estrela está a cerca de 37° acima do horizonte, do lado oeste do meridiano (H positivo)."
+    }
+   ],
+   "erros": [
+    "Esquecer que ascensão reta é dada em horas e converter errado: 1 h = 15°, e 1 min de tempo = 15′ de arco (não 1′). Anote sempre a unidade antes de somar ou subtrair.",
+    "Trocar a altura do polo pela colatitude: a altura do polo celeste é igual à latitude, e o zênite é que fica a 90° − |φ| do equador celeste. Desenhe a esfera antes de aplicar a fórmula.",
+    "Achar que as coordenadas equatoriais mudam a cada noite como as horizontais. As equatoriais são praticamente fixas (só variam pela precessão, algumas dezenas de segundos de arco por ano); h e A mudam o tempo todo."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual é a altura do polo sul celeste em Brasília (latitude 15,8° S)?",
+     "r": "É igual ao módulo da latitude: h = 15,8°, na direção sul. Quanto mais ao sul você vai, mais alto o polo sobe."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma estrela tem α = 18 h 30 min e, num dado instante, o tempo sideral local é TSL = 20 h 15 min. Qual é o ângulo horário em graus? A estrela já passou pelo meridiano?",
+     "r": "H = TSL − α = 1 h 45 min = 1,75 h. Em graus: 1,75 × 15° = 26,25°. Como H > 0, a estrela já culminou e está 26,25° a oeste do meridiano."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Acrux (α Crucis) tem δ = −63,1°. Ela é circumpolar em São Paulo (φ = −23,55°)? E em Porto Alegre (φ = −30,0°)?",
+     "r": "Circumpolar se |δ| > 90° − |φ|. Em São Paulo, 90° − 23,55° = 66,45° e |δ| = 63,1° &lt; 66,45°: não é circumpolar, nasce e se põe. Em Porto Alegre, 90° − 30,0° = 60,0° e 63,1° > 60,0°: é circumpolar. Por isso Acrux nunca se põe no Sul do país, enquanto em São Paulo ela chega a ficar abaixo do horizonte, por uma margem pequena (cerca de 3°)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A altura do polo celeste elevado acima do horizonte de um observador é igual:",
+     "alts": [
+      "à colatitude do lugar",
+      "ao módulo da latitude do lugar",
+      "à longitude do lugar",
+      "à declinação do Sol",
+      "ao ângulo horário do ponto vernal"
+     ],
+     "c": 1,
+     "com": "A altura do polo é igual à latitude (em módulo). A colatitude, 90° − |φ|, é a distância angular do zênite ao polo, que é uma pegadinha comum. Longitude não entra: ela só altera a hora em que cada astro culmina."
+    },
+    {
+     "q": "A ascensão reta de uma estrela é medida:",
+     "alts": [
+      "ao longo do horizonte, a partir do norte",
+      "ao longo da eclíptica, a partir do solstício de dezembro",
+      "do zênite até a estrela",
+      "ao longo do equador celeste, para leste, a partir do ponto vernal",
+      "do polo celeste até a estrela"
+     ],
+     "c": 3,
+     "com": "Ascensão reta é a longitude do sistema equatorial, contada no equador celeste para leste desde o ponto vernal. Contar do norte no horizonte é o azimute; do polo até a estrela é a distância polar, 90° − δ."
+    },
+    {
+     "q": "Quando o ângulo horário de um astro vale zero, ele:",
+     "alts": [
+      "está no meridiano local, em culminação superior",
+      "está nascendo",
+      "está se pondo",
+      "está no nadir",
+      "tem declinação zero"
+     ],
+     "c": 0,
+     "com": "H = TSL − α = 0 significa que a ascensão reta do astro é igual à do meridiano agora: ele está na culminação superior, o ponto mais alto da trajetória. Nascer e pôr ocorrem em H = ∓H₀, com cos H₀ = −tan φ tan δ."
+    },
+    {
+     "q": "No Equador terrestre (φ = 0°), uma estrela de declinação δ = +30° fica acima do horizonte durante:",
+     "alts": [
+      "4 horas",
+      "10 horas",
+      "12 horas sideral, exatamente metade do dia",
+      "14 horas",
+      "24 horas, é circumpolar"
+     ],
+     "c": 2,
+     "com": "Com φ = 0, cos H₀ = −tan 0 · tan δ = 0, então H₀ = 90° em qualquer declinação: todo astro fica exatamente 12 h siderais acima do horizonte. Nenhuma estrela é circumpolar no Equador, e todas aparecem em algum momento."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Altura do polo celeste elevado?",
+     "v": "Igual ao módulo da latitude do observador."
+    },
+    {
+     "f": "Quantos graus vale 1 hora de ascensão reta?",
+     "v": "15° (360° ÷ 24 h)."
+    },
+    {
+     "f": "O que é o ponto vernal?",
+     "v": "Interseção do equador celeste com a eclíptica onde o Sol passa do hemisfério sul para o norte celeste (equinócio de março). Origem da ascensão reta."
+    },
+    {
+     "f": "Como se calcula o ângulo horário?",
+     "v": "H = TSL − α. É zero na culminação superior do astro."
+    },
+    {
+     "f": "Condição para um astro ser circumpolar?",
+     "v": "|δ| > 90° − |φ| e δ com o mesmo sinal de φ."
+    }
+   ],
+   "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulo sobre sistemas de coordenadas e movimento diurno; Friaça et al., Astronomia: uma visão geral do Universo, capítulo de astronomia de posição.",
+   "video": ""
+  },
+  {
+   "t": "Movimento diurno e anual",
+   "min": 26,
+   "intro": "O céu muda de duas maneiras: ao longo da noite (movimento diurno) e ao longo do ano (movimento anual). Entender as duas escalas explica por que o Sol nasce em lugares diferentes, por que existem estações e por que as constelações do verão não são as do inverno.",
+   "secoes": [
+    {
+     "h": "Movimento diurno: a rotação vista de dentro",
+     "p": [
+      "O movimento diurno é só a rotação da Terra, de oeste para leste, vista por quem está sobre ela. Para nós, todo o céu parece girar de leste para oeste em torno do eixo dos polos celestes, a 15° por hora. As estrelas descrevem círculos paralelos ao equador celeste, cada uma com raio angular 90° − |δ| em torno do polo. Em fotografias de longa exposição apontadas para o polo sul celeste, esses círculos aparecem como arcos concêntricos.",
+      "A inclinação dessas trajetórias em relação ao horizonte é 90° − |φ|. Perto do Equador, as estrelas nascem e se põem quase na vertical; perto dos polos, circulam quase paralelas ao horizonte. É por isso que, no Brasil, o Sol e a Lua nascem e se põem de forma tão abrupta (a trajetória é muito inclinada), e o crepúsculo é curto comparado ao de latitudes altas.",
+      "A velocidade angular da rotação, tomada em relação às estrelas, é 360° por <b>dia sideral</b>, que vale 23 h 56 min 4 s. É menor que 24 h porque 24 h é o dia <b>solar</b>, medido em relação ao Sol, e o Sol não é fixo no fundo de estrelas: ele parece se deslocar cerca de 1° por dia para leste. A Terra precisa girar esse grau extra, o que leva uns 3 min 56 s, para o Sol voltar ao meridiano."
+     ]
+    },
+    {
+     "h": "O Sol e a eclíptica",
+     "p": [
+      "Ao longo do ano o Sol percorre, contra o fundo das estrelas, um círculo máximo chamado <b>eclíptica</b>, no sentido oeste-leste, a cerca de 0,9856° por dia (360° em 365,26 dias). Essa trajetória aparente reflete o movimento orbital da Terra: vista da Terra, é o Sol que parece caminhar entre as constelações do zodíaco. A eclíptica é inclinada de ε = 23,44° em relação ao equador celeste, porque o eixo de rotação da Terra é inclinado esses mesmos 23,44° em relação à perpendicular ao plano orbital.",
+      "Essa inclinação determina os quatro pontos especiais. Nos <b>equinócios</b> (por volta de 20 de março e 22 de setembro), o Sol cruza o equador celeste, δ☉ = 0, e o dia dura aproximadamente 12 h em qualquer latitude. Nos <b>solstícios</b> (por volta de 21 de junho e 21 de dezembro), ele atinge as declinações extremas, +23,44° e −23,44°. Uma boa aproximação para a declinação do Sol no dia N do ano é δ☉ ≈ −23,44° cos[360°(N + 10)/365], com erro típico de até cerca de 1°, suficiente para estimativas.",
+      "Daí sai um fato que surpreende: o Sol só nasce exatamente a leste duas vezes por ano. No resto do tempo ele nasce ao norte do leste (de março a setembro, quando δ☉ > 0) ou ao sul do leste (de setembro a março), em qualquer hemisfério, de acordo com cos A = sen δ☉ / cos φ."
+     ]
+    },
+    {
+     "h": "Estações, duração do dia e altura do Sol",
+     "p": [
+      "As estações vêm da inclinação do eixo, e não da distância ao Sol. Quando o hemisfério sul está inclinado em direção ao Sol (dezembro), o Sol sobe mais alto no céu ao meio-dia, os raios chegam mais perpendiculares (mais energia por metro quadrado) e o dia dura mais. É o inverso no hemisfério norte. A Terra passa mais perto do Sol (periélio, 0,983 UA) por volta de 3 de janeiro, em pleno verão austral, e mais longe (afélio, 1,017 UA) por volta de 4 de julho, e a variação de distância de ±1,7% muda a irradiação em cerca de 7%, bem menos que o efeito da inclinação.",
+      "Para o observador na latitude φ, a altura do Sol ao meio-dia solar é h = 90° − |φ − δ☉|. A duração do dia vem do arco diurno da aula anterior: cos H₀ = −tan φ tan δ☉, dia = 2H₀/15 em horas (valor geométrico, sem a refração atmosférica e o tamanho do disco solar, que acrescentam alguns minutos). No círculo polar, a conta dá |cos H₀| > 1: o Sol da meia-noite ou a noite polar.",
+      "Como a Terra anda mais rápido perto do periélio (segunda lei de Kepler), as estações têm durações diferentes: do solstício de dezembro ao equinócio de março passam cerca de 89 dias, e do solstício de junho ao equinócio de setembro, cerca de 94. O verão austral é, portanto, uns cinco dias mais curto que o boreal."
+     ]
+    },
+    {
+     "h": "Efeitos lentos e o céu de cada estação",
+     "p": [
+      "Como a Terra volta ao mesmo ponto da órbita a cada ano, as estrelas visíveis à meia-noite mudam de estação para estação: a constelação que está atrás do Sol ao longo do dia é a que fica ausente do céu noturno. Escorpião domina as noites de inverno austral, Órion as de verão. A ascensão reta das constelações visíveis à meia-noite avança cerca de 2 h por mês, o mesmo efeito de as estrelas nascerem ~4 minutos mais cedo a cada noite.",
+      "Dois efeitos mais sutis merecem nota. A <b>precessão dos equinócios</b>: o torque do Sol e da Lua sobre o bojo equatorial da Terra faz o eixo de rotação girar como um pião, um ciclo em cerca de 25 772 anos, e o ponto vernal recua cerca de 50,3″ por ano sobre a eclíptica. Daí os polos celestes mudarem de lugar: a estrela polar norte atual é Polaris, mas em 13 000 anos será Vega. O sul não tem uma estrela polar brilhante hoje.",
+      "O segundo efeito é a <b>paralaxe anual</b>: durante o ano, a Terra muda de posição em até 2 UA, e as estrelas próximas parecem descrever pequenas elipses contra o fundo distante. Por definição, uma estrela cuja paralaxe é p = 1″ está a 1 parsec; em geral d(pc) = 1/p(″). Medir paralaxes foi a primeira prova direta de que a Terra se move e a base de toda a escala de distâncias astronômicas."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "15° por hora = 360° / 23 h 56 min 4 s",
+     "d": "velocidade angular do movimento diurno (relativa às estrelas)"
+    },
+    {
+     "f": "δ<sub>☉</sub> ≈ −23,44° cos[360°(N + 10)/365]",
+     "d": "declinação aproximada do Sol no dia N do ano (erro típico de até ~1°)"
+    },
+    {
+     "f": "h<sub>meio-dia</sub> = 90° − |φ − δ<sub>☉</sub>|",
+     "d": "altura do Sol ao meio-dia solar na latitude φ"
+    },
+    {
+     "f": "dia = 2H₀/15, cos H₀ = −tan φ tan δ<sub>☉</sub>",
+     "d": "duração geométrica do dia, em horas (sem refração)"
+    },
+    {
+     "f": "d(pc) = 1 / p(″)",
+     "d": "distância em parsecs a partir da paralaxe anual em segundos de arco"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule a duração geométrica do dia em São Paulo (φ = −23,55°) nos solstícios de dezembro (δ☉ = −23,44°) e de junho (δ☉ = +23,44°).",
+     "r": "<b>1)</b> tan 23,55° = 0,4358 e tan 23,44° = 0,4335, então |tan φ tan δ| = 0,1889. <b>2)</b> Dezembro: φ e δ são negativos, o produto é positivo, cos H₀ = −0,1889, H₀ = 100,9° = 6,73 h, dia = 2H₀ ≈ 13,45 h ≈ 13 h 27 min. <b>3)</b> Junho: δ é positivo, o produto vale −0,1889, cos H₀ = +0,1889, H₀ = 79,1° = 5,27 h, dia ≈ 10,55 h ≈ 10 h 33 min. <b>4)</b> A diferença é cerca de 3 h de luz entre os solstícios; a refração e o disco solar somam cerca de 8 min a cada dia."
+    },
+    {
+     "q": "Qual é a altura do Sol ao meio-dia solar em Porto Alegre (φ = −30,0°) em cada solstício?",
+     "r": "<b>1)</b> Fórmula: h = 90° − |φ − δ☉|. <b>2)</b> Solstício de dezembro (δ☉ = −23,44°): |−30,0° + 23,44°| = 6,6°, então h = 83,4°, a apenas 6,6° do zênite, com o Sol ao norte dele (δ☉ está ao norte de φ). <b>3)</b> Solstício de junho (δ☉ = +23,44°): |−30,0° − 23,44°| = 53,4°, h = 36,6°, com o Sol ao norte, bem baixo. <b>4)</b> A diferença de altura entre os solstícios é 2ε = 46,9°, para qualquer latitude."
+    }
+   ],
+   "erros": [
+    "Dizer que as estações vêm da distância ao Sol. A Terra está mais perto do Sol em janeiro, e é verão no sul e inverno no norte. A causa é a inclinação do eixo (23,44°), que muda a altura do Sol e a duração do dia.",
+    "Confundir dia sideral (23 h 56 min 4 s) com dia solar (24 h). O primeiro é medido em relação às estrelas, o segundo em relação ao Sol; a diferença acumulada em um ano é de exatamente um dia (366,26 voltas siderais contra 365,26 dias solares).",
+    "Achar que o Sol nasce sempre a leste e se põe a oeste. Só em equinócios (δ☉ = 0) o ponto do nascer é leste verdadeiro; no resto do ano ele se desloca para o sul ou para o norte, até cerca de 25° em latitudes tropicais."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Quantos graus o céu gira em 20 minutos de tempo?",
+     "r": "A rotação aparente é de 15° por hora, então em 20 min são 15° × (20/60) = 5°."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma estrela nasce às 20:00 hoje. Aproximadamente a que horas ela nascerá daqui a 30 dias?",
+     "r": "Ela nasce cerca de 3 min 56 s mais cedo a cada dia: 30 × 3,94 min ≈ 118 min ≈ 1 h 58 min. Então nascerá por volta das 18:02."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Em um ano trópico (365,2422 dias solares) a Terra faz uma volta sideral a mais que o número de dias solares. Calcule a duração do dia sideral em horas, minutos e segundos.",
+     "r": "Em um ano há 366,2422 rotações siderais e 365,2422 dias solares, então 1 dia sideral = 24 h × 365,2422/366,2422 = 24 h × (1 − 1/366,2422). Em segundos: 86 400 − 86 400/366,2422 = 86 400 − 235,9 = 86 164,1 s = 23 h 56 min 4,1 s."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual é a principal causa das estações do ano?",
+     "alts": [
+      "a variação da distância da Terra ao Sol",
+      "a atividade solar ao longo do ano",
+      "a inclinação do eixo de rotação da Terra em relação ao plano da órbita",
+      "a precessão do eixo da Terra",
+      "a forma elíptica da órbita lunar"
+     ],
+     "c": 2,
+     "com": "É a inclinação de 23,44° do eixo. A pegadinha é achar que é distância: a Terra está mais perto do Sol em janeiro, quando é inverno no hemisfério norte. A inclinação muda a altura do Sol e a duração do dia durante o ano."
+    },
+    {
+     "q": "O dia sideral é cerca de 4 minutos mais curto que o dia solar porque:",
+     "alts": [
+      "a Terra avança na órbita e precisa girar um pouco mais para o Sol voltar ao meridiano",
+      "a rotação da Terra acelera durante a noite",
+      "o Sol gira mais rápido que a Terra",
+      "a atmosfera atrasa a luz solar",
+      "o dia solar é medido em horas siderais"
+     ],
+     "c": 0,
+     "com": "Em um dia, a Terra se desloca cerca de 1° em volta do Sol; para o Sol voltar ao meridiano, ela gira 361° em vez de 360°. Esse grau extra leva 3 min 56 s. Em relação às estrelas, a rotação não muda."
+    },
+    {
+     "q": "Em qualquer latitude, nos equinócios, a duração geométrica do dia é:",
+     "alts": [
+      "24 h nos polos e 0 h no Equador",
+      "sempre maior que a noite no hemisfério sul",
+      "depende apenas da longitude",
+      "aproximadamente 12 h",
+      "6 h no Equador e 18 h nos polos"
+     ],
+     "c": 3,
+     "com": "Nos equinócios δ☉ = 0, então cos H₀ = 0 e H₀ = 90°: dia de 12 h geométricas em toda latitude (exceto os polos, onde o Sol acompanha o horizonte). O dia real ainda soma alguns minutos por causa da refração e do disco solar."
+    },
+    {
+     "q": "A precessão dos equinócios tem período de cerca de:",
+     "alts": [
+      "365 dias",
+      "26 000 anos",
+      "18,6 anos",
+      "25 anos",
+      "2 600 anos"
+     ],
+     "c": 1,
+     "com": "O eixo da Terra completa um giro de precessão em cerca de 25 772 anos (≈ 26 000), causado pelo torque do Sol e da Lua sobre o bojo equatorial. O valor de 18,6 anos é a regressão dos nós da órbita lunar, que é outro fenômeno."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Obliquidade da eclíptica?",
+     "v": "ε ≈ 23,44° (23° 26′), inclinação do equador celeste em relação à eclíptica."
+    },
+    {
+     "f": "Duração do dia sideral?",
+     "v": "23 h 56 min 4 s."
+    },
+    {
+     "f": "Período da precessão dos equinócios?",
+     "v": "≈ 25 772 anos; o ponto vernal recua ~50,3″ por ano."
+    },
+    {
+     "f": "Quando a Terra passa pelo periélio, e a que distância?",
+     "v": "Por volta de 3 de janeiro, a ≈ 0,983 UA (afélio em julho, ≈ 1,017 UA)."
+    },
+    {
+     "f": "Relação entre paralaxe e distância?",
+     "v": "d(pc) = 1/p(″). Uma estrela de paralaxe 1″ está a 1 pc ≈ 3,26 anos-luz."
+    }
+   ],
+   "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre movimento diurno, movimento anual do Sol e estações; Friaça et al., Astronomia: uma visão geral do Universo.",
+   "video": ""
+  },
+  {
+   "t": "Tempo e calendário",
+   "min": 24,
+   "intro": "Medir o tempo é medir a rotação e a translação da Terra. Neste capítulo você vê por que o meio-dia do relógio quase nunca coincide com o meio-dia do Sol, como se constrói um fuso horário e por que o calendário precisa de anos bissextos.",
+   "secoes": [
+    {
+     "h": "Tempo solar verdadeiro, tempo solar médio e a equação do tempo",
+     "p": [
+      "O tempo mais natural é o <b>solar verdadeiro</b>: marca 12 h quando o Sol está no meridiano local. O problema é que o intervalo entre duas passagens do Sol não é constante: varia de cerca de 23 h 59 min 39 s a 24 h 00 min 30 s ao longo do ano. Dois efeitos produzem isso. A órbita da Terra é uma elipse, e o Sol parece mais rápido na eclíptica perto do periélio (janeiro) que perto do afélio (julho). Além disso, a eclíptica é inclinada em relação ao equador, e o relógio de ascensão reta mede o movimento do Sol projetado no equador, que não é uniforme.",
+      "Para ter um relógio regular, definiu-se um <b>Sol médio</b> fictício, que anda sobre o equador celeste a velocidade constante, com período igual ao do Sol real. O tempo solar médio é uniforme, e a diferença entre os dois é a <b>equação do tempo</b>: E = tempo solar verdadeiro − tempo solar médio. Ela oscila entre cerca de −14 min (meados de fevereiro) e +16 min (início de novembro), com zeros em abril, junho, setembro e dezembro. É a curva que aparece como a figura em forma de 8, o analema, em fotos do Sol no mesmo horário ao longo do ano.",
+      "Quando o Sol verdadeiro está adiantado (E > 0, como em novembro), ele cruza o meridiano antes do meio-dia solar médio. Quando está atrasado (E &lt; 0, como em fevereiro), cruza depois. Isso explica uma assimetria curiosa: os dias de nascer do Sol mais tarde e de pôr do Sol mais cedo não coincidem com o solstício, nem entre si."
+     ]
+    },
+    {
+     "h": "Fusos horários, UT e UTC",
+     "p": [
+      "O tempo solar médio local depende da longitude: como a Terra gira 15° por hora, lugares separados por 1° de longitude diferem em 4 minutos. Se todos usassem o próprio tempo solar médio, cada cidade teria uma hora distinta. Em 1884 padronizou-se o meridiano de Greenwich como origem, e o planeta foi dividido em fusos de aproximadamente 15°, com o tempo legal variando de hora em hora. O horário oficial de Brasília é UTC−3, correspondente ao meridiano de 45° W.",
+      "O <b>Tempo Universal</b> (UT1) é o tempo solar médio de Greenwich, definido pela rotação da Terra. Como a rotação é irregular e diminui lentamente (efeito de marés), o padrão atual é o <b>UTC</b>, tempo atômico que acompanha o UT1 com diferença menor que 0,9 s, ajustado ocasionalmente por segundos intercalares. O tempo atômico internacional (TAI) é contínuo, sem ajustes, e o tempo terrestre (TT) é o usado para efemérides. Em 2022 a Conferência Geral de Pesos e Medidas decidiu parar de adicionar segundos intercalares até 2035.",
+      "A conversão entre tempo legal e solar médio local usa a longitude λ (positiva para leste): TSM local = UT + λ/15. São Paulo está a 46,63° W, então o tempo solar médio local é UT − 3 h 06 min 31 s; com o relógio em UTC−3, o relógio avança 6,5 min em relação ao tempo solar médio da cidade. Nos extremos de um fuso a diferença pode ser grande: no ponto mais a leste do Brasil (cerca de 35° W), o tempo solar médio local adianta uns 40 min em relação ao meridiano de 45° W."
+     ]
+    },
+    {
+     "h": "Tempo sideral e dia juliano",
+     "p": [
+      "Astrônomos usam o <b>tempo sideral local</b> (TSL) para saber que parte do céu está no meridiano: o TSL é a ascensão reta dos astros sobre o meridiano do lugar. Relaciona-se ao de Greenwich pela longitude: TSL = TSG + λ/15 (λ positiva a leste). O tempo sideral de Greenwich pode ser calculado de modo prático por TSG ≈ 18,6974 h + 24,0657 h × D, onde D é o número de dias (com fração) desde J2000.0 em UT; a fórmula completa traz termos de correção pequenos. O coeficiente 24,0657 mostra que o tempo sideral adianta cerca de 3 min 56 s por dia em relação ao solar.",
+      "Para contar dias sem se preocupar com meses, anos bissextos e mudanças de calendário, usa-se o <b>dia juliano</b> (JD): contagem contínua de dias a partir do meio-dia do dia 1 de janeiro de 4713 a.C. no calendário juliano proléptico. A época padrão de hoje é J2000.0, que é 1 de janeiro de 2000 às 12 h (TT), ou JD 2 451 545,0. O dia juliano começa ao meio-dia, para que as observações de uma noite caiam todas no mesmo número. O dia juliano modificado, MJD = JD − 2 400 000,5, começa à meia-noite e tem menos algarismos.",
+      "Com o JD, o intervalo entre dois eventos é uma simples subtração, algo essencial para períodos de estrelas variáveis, trânsitos de exoplanetas, efemérides de cometas e pulsares. Séculos de observações de eclipses, cometas e novas usam a mesma escala."
+     ]
+    },
+    {
+     "h": "O calendário e o ano trópico",
+     "p": [
+      "O ano <b>trópico</b>, intervalo entre dois equinócios de março, vale 365,2422 dias solares médios. É ele que mantém as estações no mesmo mês. O ano <b>sideral</b> (uma volta em relação às estrelas) é um pouco mais longo, 365,2564 dias, por causa da precessão dos equinócios, que faz o ponto vernal andar ao encontro do Sol. Como o ano não tem número inteiro de dias, o calendário precisa de ajustes.",
+      "O calendário <b>juliano</b> (45 a.C.) tinha um bissexto a cada 4 anos, ano médio de 365,25 dias. Era 0,0078 dia por ano longo demais, e em 1 257 anos (de 325, concílio de Niceia, a 1582) o equinócio deslizou cerca de 10 dias. O calendário <b>gregoriano</b> (1582) manteve os bissextos de 4 em 4 anos, exceto nos anos-século que não são divisíveis por 400. Em 400 anos há 97 bissextos, e o ano médio é 365,2425 dias, uma defasagem de 0,0003 dia por ano em relação ao trópico, ou 1 dia a cada cerca de 3 300 anos. Para corrigir o desvio acumulado, o papa Gregório XIII pulou 10 dias: após 4 de outubro de 1582 veio 15 de outubro.",
+      "Em astronomia, o dia juliano evita esse labirinto, mas o calendário civil ainda importa: datas de eclipses históricos, por exemplo, só se interpretam corretamente sabendo se o registro usa o calendário juliano ou o gregoriano. O Brasil usa o gregoriano desde a colonização, adotado em Portugal em 1582."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "E = T<sub>verdadeiro</sub> − T<sub>médio</sub>",
+     "d": "equação do tempo; varia entre ≈ −14 min e ≈ +16 min ao longo do ano"
+    },
+    {
+     "f": "T<sub>solar médio local</sub> = UT + λ/15",
+     "d": "tempo solar médio local em horas, com a longitude λ em graus, positiva para leste"
+    },
+    {
+     "f": "TSL = TSG + λ/15",
+     "d": "tempo sideral local em horas a partir do de Greenwich"
+    },
+    {
+     "f": "TSG ≈ 18,6974 h + 24,0657 h · D",
+     "d": "tempo sideral médio de Greenwich; D = JD − 2 451 545,0 em UT (mod 24 h)"
+    },
+    {
+     "f": "MJD = JD − 2 400 000,5",
+     "d": "dia juliano modificado, que começa à meia-noite"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Em 1º de novembro, a equação do tempo vale E ≈ +16 min. A que horas o Sol cruza o meridiano em São Paulo (longitude 46,63° W), com o relógio em UTC−3?",
+     "r": "<b>1)</b> O Sol verdadeiro cruza o meridiano quando o tempo solar verdadeiro é 12 h, ou seja, quando o tempo solar médio local é 12 h − E = 11 h 44 min. <b>2)</b> A longitude dá a diferença entre tempo solar médio local e UT: 46,63/15 = 3,109 h = 3 h 06 min 31 s atrás de Greenwich. <b>3)</b> O relógio de UTC−3 está 3 h atrás de Greenwich, então avança 6 min 31 s em relação ao tempo solar médio local. <b>4)</b> Hora no relógio = 11 h 44 min + 6,5 min ≈ 11 h 50 min. O Sol passa pelo meridiano de São Paulo às 11 h 50 min do relógio, antes do meio-dia legal."
+    },
+    {
+     "q": "Calcule o dia juliano e o MJD à meia-noite UT de 1º de janeiro de 2026, e estime o tempo sideral de Greenwich nesse instante.",
+     "r": "<b>1)</b> De 1 jan 2000, 12 h até 1 jan 2026, 0 h passam 26 anos completos. Os bissextos de 2000, 2004, 2008, 2012, 2016, 2020 e 2024 são 7, então 26 × 365 + 7 = 9 497 dias desde 1 jan 2000 às 0 h, ou 9 496,5 dias desde J2000.0. <b>2)</b> JD = 2 451 545,0 + 9 496,5 = 2 461 041,5. <b>3)</b> MJD = 2 461 041,5 − 2 400 000,5 = 61 041,0. <b>4)</b> D = 9 496,5: TSG = 18,6974 + 24,0657 × 9 496,5 = 228 558,71 h; subtraindo 9 523 × 24 h = 228 552 h, resta 6,71 h = 6 h 42 min. É o tempo sideral de Greenwich à meia-noite UT em 1º de janeiro, por volta de 6 h 40 min."
+    }
+   ],
+   "erros": [
+    "Errar o sinal da longitude. Convencione leste positivo (λ > 0) nas fórmulas de tempo: TSL = TSG + λ/15. Para lugares a oeste, como o Brasil, λ é negativa e o TSL fica atrás do de Greenwich.",
+    "Confundir hora legal com hora solar. O meio-dia do relógio não é o meio-dia do Sol: a diferença soma a defasagem do fuso (longitude) e a equação do tempo, e pode passar de 30 min em alguns lugares e datas.",
+    "Achar que todo ano divisível por 4 é bissexto. Anos-século só são bissextos se forem divisíveis por 400: 1900 e 2100 não são, 2000 foi. Esquecer isso gera erro de um dia em cálculos longos."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual é a diferença entre o tempo solar médio local de uma cidade a 45° W e o UT?",
+     "r": "A longitude é −45°, então λ/15 = −3 h: o tempo solar médio local é UT − 3 h. Foi esse meridiano que deu origem ao fuso UTC−3 de Brasília."
+    },
+    {
+     "nivel": "médio",
+     "q": "Mostre que a duração média do ano gregoriano é 365,2425 dias.",
+     "r": "Em 400 anos há 100 múltiplos de 4. Dos 4 anos-século do ciclo, só 1 é divisível por 400, então 3 deixam de ser bissextos: 100 − 3 = 97 bissextos. Total de dias: 400 × 365 + 97 = 146 097. Média: 146 097/400 = 365,2425 dias."
+    },
+    {
+     "nivel": "difícil",
+     "q": "O calendário juliano tem ano médio de 365,25 dias e o ano trópico vale 365,2422 dias. Quantos dias o equinócio deslizou entre o Concílio de Niceia (325) e a reforma gregoriana (1582)?",
+     "r": "Diferença anual = 365,25 − 365,2422 = 0,0078 dia/ano. Em 1582 − 325 = 1 257 anos: 1 257 × 0,0078 ≈ 9,8 dias, ou seja, cerca de 10 dias. Foi exatamente o salto que Gregório XIII aplicou em 1582 para recolocar o equinócio de março no dia 21."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A equação do tempo existe porque:",
+     "alts": [
+      "a rotação da Terra é muito irregular",
+      "a Terra gira em torno do Sol a velocidade constante",
+      "o Sol está a distâncias diferentes de cada fuso",
+      "o Sol verdadeiro se move na eclíptica a velocidade não uniforme, e a eclíptica é inclinada em relação ao equador",
+      "os fusos horários são largos demais"
+     ],
+     "c": 3,
+     "com": "Dois efeitos: a excentricidade da órbita (velocidade aparente do Sol varia) e a obliquidade da eclíptica (o movimento projetado no equador não é uniforme). A irregularidade da rotação da Terra é outra coisa, bem menor, e é corrigida pelos segundos intercalares."
+    },
+    {
+     "q": "O dia juliano que corresponde à época J2000.0 (1 de janeiro de 2000, 12 h TT) é:",
+     "alts": [
+      "JD 2 400 000,5",
+      "JD 2 451 545,0",
+      "JD 2 000 000,0",
+      "JD 2 461 041,5",
+      "JD 0"
+     ],
+     "c": 1,
+     "com": "J2000.0 = JD 2 451 545,0. O valor 2 400 000,5 é o ponto zero do MJD, e 2 461 041,5 é o JD de 1 jan 2026, 0 h UT. O dia juliano 0 é em 4713 a.C.; a escolha de um número com 7 dígitos é só convenção."
+    },
+    {
+     "q": "No calendário gregoriano, o ano 2100:",
+     "alts": [
+      "será bissexto, por ser divisível por 4",
+      "será bissexto, por ser divisível por 100",
+      "não será bissexto, por ser ano-século não divisível por 400",
+      "terá 367 dias",
+      "será bissexto apenas nos fusos a oeste"
+     ],
+     "c": 2,
+     "com": "Anos-século só são bissextos se divisíveis por 400: 2000 foi, 2100 não será. Essa regra é o que baixa o ano médio de 365,25 para 365,2425 dias."
+    },
+    {
+     "q": "A diferença entre UTC e UT1 é mantida abaixo de 0,9 s por meio de:",
+     "alts": [
+      "relógios de pêndulo em Greenwich",
+      "ajuste do eixo da Terra",
+      "mudança periódica do fuso horário",
+      "segundos intercalares",
+      "dias bissextos"
+     ],
+     "c": 3,
+     "com": "O UTC usa segundos atômicos (contínuos) e é corrigido por segundos intercalares para acompanhar o UT1, que segue a rotação da Terra. Anos bissextos ajustam o calendário ao ano trópico, e não o relógio ao tempo de rotação."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Faixa de variação da equação do tempo?",
+     "v": "De ≈ −14 min (meados de fevereiro) a ≈ +16 min (início de novembro)."
+    },
+    {
+     "f": "Duração do ano trópico?",
+     "v": "365,2422 dias solares médios (intervalo entre equinócios de março)."
+    },
+    {
+     "f": "Duração média do ano gregoriano?",
+     "v": "365,2425 dias (97 bissextos a cada 400 anos)."
+    },
+    {
+     "f": "Quantos graus de longitude equivalem a 1 hora?",
+     "v": "15° (1° = 4 minutos de tempo)."
+    },
+    {
+     "f": "Qual o dia juliano de J2000.0?",
+     "v": "JD 2 451 545,0 (1 jan 2000, 12 h TT). MJD = JD − 2 400 000,5."
+    }
+   ],
+   "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre o tempo e o calendário; Friaça et al., Astronomia: uma visão geral do Universo.",
+   "video": ""
+  },
+  {
+   "t": "Fases da Lua e eclipses",
+   "min": 28,
+   "intro": "A Lua é o astro mais próximo e o que mais muda no céu. Entender por que ela tem fases, por que os eclipses não acontecem todo mês e como prever o próximo é um exercício completo de geometria com três corpos.",
+   "secoes": [
+    {
+     "h": "Por que a Lua tem fases",
+     "p": [
+      "A Lua não tem luz própria: reflete a luz do Sol, com albedo médio de apenas 0,12 (reflete 12% do que recebe). A cada instante, metade dela está iluminada. O que muda é quanto dessa metade iluminada fica virada para nós, e isso depende da posição da Lua na órbita em relação ao Sol e à Terra. Na <b>lua nova</b> ela está entre a Terra e o Sol, com o lado escuro voltado para nós; na <b>cheia</b>, a Terra está entre os dois e vemos o lado iluminado inteiro; nos <b>quartos</b> a elongação (ângulo Sol-Terra-Lua) é de 90° e vemos metade do disco.",
+      "A fração iluminada do disco visível vale f = (1 − cos E)/2, com E a elongação. Os horários seguem da geometria: a lua cheia nasce quando o Sol se põe e se põe quando ele nasce; o quarto crescente nasce por volta do meio-dia, passa pelo meridiano ao pôr do Sol e se põe à meia-noite; o quarto minguante nasce à meia-noite e passa pelo meridiano ao nascer do Sol. Como a Lua avança cerca de 13° por dia para leste entre as estrelas, ela nasce em média uns 50 minutos mais tarde a cada dia.",
+      "Um equívoco muito comum é achar que as fases vêm da sombra da Terra sobre a Lua. A sombra da Terra só atinge a Lua nos eclipses lunares, e dura poucas horas. As fases acontecem todo mês, e são puramente efeito de perspectiva sobre a parte iluminada."
+     ]
+    },
+    {
+     "h": "Os meses da Lua e a rotação sincronizada",
+     "p": [
+      "O <b>mês sideral</b>, uma volta completa em relação às estrelas, dura 27,3217 dias. O <b>mês sinódico</b>, de uma lua nova até a seguinte, dura 29,5306 dias: é mais longo porque, enquanto a Lua dá sua volta, a Terra avançou cerca de 27° na órbita, e a Lua precisa andar mais uns dois dias para alinhar de novo com o Sol. A relação é 1/S = 1/P − 1/T, onde P é o mês sideral, S o sinódico e T o ano sideral (365,2564 dias). Com os números certos: 1/27,3217 − 1/365,2564 = 0,033864, e S = 29,53 dias.",
+      "A Lua gira sobre si mesma em exatamente o mesmo tempo que leva para orbitar, 27,32 dias, e por isso mostra sempre a mesma face. Isso é <b>rotação síncrona</b>, e é consequência de bilhões de anos de atrito de maré, que freou a rotação até travar na direção da Terra. Mesmo assim, graças à excentricidade da órbita (0,055) e à inclinação do eixo, a Lua parece balançar um pouco, a <b>libração</b>, e ao longo do mês vemos cerca de 59% da superfície, e não 50%.",
+      "A órbita da Lua é uma elipse com semieixo maior de 384 400 km. A distância varia de cerca de 363 300 km no perigeu a 405 500 km no apogeu. O diâmetro angular (θ ≈ 2R/d, com R = 1 737 km) vai de uns 29,5′ a uns 32,9′; o do Sol varia pouco, de 31,4′ a 32,5′. É esse jogo de diâmetros angulares quase iguais que define o tipo de eclipse solar."
+     ]
+    },
+    {
+     "h": "Eclipses solares e lunares",
+     "p": [
+      "Um <b>eclipse solar</b> ocorre na lua nova, quando a Lua passa na frente do Sol e projeta sua sombra na Terra. Um <b>eclipse lunar</b> ocorre na lua cheia, quando a Lua entra na sombra da Terra. Se isso acontecesse a cada fase, haveria dois eclipses por mês. Não há porque a órbita da Lua é inclinada 5,14° em relação à eclíptica: na maioria dos meses, a lua nova passa um pouco acima ou abaixo do Sol, e a cheia passa fora da sombra. Só há eclipse quando a fase coincide com a Lua perto de um dos <b>nodos</b>, pontos onde a órbita lunar cruza a eclíptica.",
+      "O Sol atravessa a linha dos nodos duas vezes por ano, a cada 173,3 dias em média (metade do <b>ano dracônico</b> de 346,62 dias, menor que o ano porque os nodos recuam com período de 18,6 anos). Essas janelas, as <b>temporadas de eclipses</b>, duram cerca de 35 dias, tempo suficiente para uma lua nova e uma cheia caírem nelas. Por isso há pelo menos dois eclipses solares por ano e no máximo cinco, e muitas vezes um lunar de cada lado.",
+      "Os eclipses solares podem ser <b>totais</b> (a Lua cobre o Sol por completo, no máximo por 7 min 32 s, numa faixa de até uns 270 km), <b>anulares</b> (a Lua aparece menor que o Sol e deixa um anel brilhante) ou <b>parciais</b> (fora da faixa central). Em 29 de maio de 1919, um eclipse total visto em Sobral (Ceará) e na ilha do Príncipe foi usado para medir a deflexão da luz estelar perto do Sol, 1,75″ previstos pela relatividade geral, e confirmou Einstein. Os eclipses lunares são visíveis de todo o hemisfério noturno e podem ser <b>totais</b> (a totalidade chega a 1 h 47 min), parciais ou penumbrais; na totalidade a Lua fica avermelhada porque a atmosfera da Terra refrata a luz vermelha para dentro da sombra."
+     ]
+    },
+    {
+     "h": "Previsão de eclipses: o ciclo de Saros",
+     "p": [
+      "Eclipses se repetem num padrão porque três períodos quase coincidem: 223 meses sinódicos (6 585,32 dias), 242 meses dracônicos (6 585,36 dias) e 239 meses anomalísticos (perigeu a perigeu). Depois de 6 585,3 dias, ou 18 anos, 11 dias e 8 horas (o <b>ciclo de Saros</b>), o Sol, a Lua e os nodos voltam quase à mesma configuração, e um eclipse semelhante acontece. As 8 horas extras fazem a Terra girar um terço de volta, e o eclipse seguinte da série é visível 120° de longitude mais a oeste. Três Saros (o <i>exeligmos</i>, cerca de 54 anos e 33 dias) devolvem o eclipse quase à mesma longitude.",
+      "Cada série de Saros dura de 12 a 15 séculos, com cerca de 70 eclipses, e várias séries correm em paralelo, o que dá a distribuição observada. Registros babilônicos de eclipses, e o mecanismo de Anticítera, mostram que os antigos já usavam esse ciclo para prever eclipses sem saber da física.",
+      "Hoje a previsão usa efemérides numéricas do movimento da Lua e da Terra (das quais o Saros é uma aproximação elegante), que dão o horário de cada contato com precisão de segundos e a faixa de totalidade com precisão de quilômetros. A conta de geometria a seguir mostra por que alguns eclipses são totais e outros anulares."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "1/S = 1/P − 1/T",
+     "d": "mês sinódico S a partir do sideral P e do ano sideral T"
+    },
+    {
+     "f": "f = (1 − cos E)/2",
+     "d": "fração iluminada do disco lunar a partir da elongação E (Sol-Terra-Lua)"
+    },
+    {
+     "f": "θ ≈ 2R/d",
+     "d": "diâmetro angular em radianos de um corpo de raio R a distância d"
+    },
+    {
+     "f": "L<sub>umbra</sub> = R<sub>L</sub>·D / (R<sub>☉</sub> − R<sub>L</sub>)",
+     "d": "comprimento do cone de sombra da Lua; D é a distância Sol-Lua"
+    },
+    {
+     "f": "Saros = 223 S ≈ 242 D ≈ 6 585,3 d",
+     "d": "223 meses sinódicos ≈ 242 meses dracônicos; 18 anos, 11 dias, 8 h"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule o diâmetro angular da Lua no perigeu (363 300 km) e no apogeu (405 500 km) e compare com o do Sol (31,4′ a 32,5′). Que tipos de eclipse solar central são possíveis?",
+     "r": "<b>1)</b> Com R<sub>L</sub> = 1 737 km, 2R = 3 474 km. <b>2)</b> Perigeu: θ = 3 474/363 300 = 0,009564 rad = 0,548° = 32,9′. <b>3)</b> Apogeu: θ = 3 474/405 500 = 0,008569 rad = 0,491° = 29,5′. <b>4)</b> O Sol varia de 31,4′ (afélio) a 32,5′ (periélio). Com a Lua perto do perigeu (32,9′ &gt; 32,5′), ela cobre o Sol completamente: eclipse total. Com a Lua perto do apogeu (29,5′ &lt; 31,4′), sobra um anel: eclipse anular. Entre os dois extremos, ambos os tipos aparecem, e um mesmo eclipse pode ser anular em alguns pontos e total em outros (híbrido)."
+    },
+    {
+     "q": "Calcule o comprimento do cone de sombra (umbra) da Lua e compare com a distância Lua-Terra. Use R☉ = 695 700 km, R<sub>L</sub> = 1 737 km e D = 1,496×10⁸ km.",
+     "r": "<b>1)</b> Triângulos semelhantes: L = R<sub>L</sub>·D/(R<sub>☉</sub> − R<sub>L</sub>). <b>2)</b> R☉ − R<sub>L</sub> = 693 963 km. <b>3)</b> L = 1 737 × 1,496×10⁸ / 693 963 = 3,75×10⁵ km. <b>4)</b> A distância Lua-Terra varia de 363 300 a 405 500 km (da superfície, 6 371 km a menos). Perto do perigeu a ponta da umbra chega à superfície (357 000 km &lt; 375 000 km): eclipse total. Perto do apogeu não chega (399 000 km &gt; 375 000 km): a Lua parece menor e o eclipse é anular. A umbra termina quase na superfície da Terra, e por isso totalidades raramente passam de alguns minutos."
+    }
+   ],
+   "erros": [
+    "Atribuir as fases à sombra da Terra. As fases são efeito de perspectiva sobre a metade iluminada da Lua; a sombra da Terra só aparece nos eclipses lunares, que são raros e curtos.",
+    "Achar que o eclipse deveria ocorrer todo mês. A órbita da Lua é inclinada 5,14°; só há eclipse se a lua nova ou cheia ocorrer perto de um nodo, o que acontece duas vezes por ano, nas temporadas de eclipses.",
+    "Confundir mês sideral (27,32 d) com sinódico (29,53 d). As fases se repetem no sinódico; a volta contra as estrelas é no sideral. A diferença é a Terra ter avançado na órbita."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Hoje é lua nova. Em que fase estará a Lua daqui a 22 dias?",
+     "r": "O ciclo dura 29,53 dias, então 22 dias são 22/29,53 ≈ 0,745 do ciclo. O quarto crescente fica em 0,25, a cheia em 0,5 e o quarto minguante em 0,75, logo ela estará no quarto minguante (22,1 d)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule o mês sinódico a partir do mês sideral P = 27,3217 d e do ano sideral T = 365,2564 d.",
+     "r": "1/S = 1/P − 1/T = 1/27,3217 − 1/365,2564 = 0,036602 − 0,002738 = 0,033864 dia⁻¹. Então S = 1/0,033864 ≈ 29,53 dias."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Os nodos da órbita lunar recuam, dando uma volta em 6 798,4 dias (18,6 anos). Calcule o intervalo entre duas passagens consecutivas do Sol pelo mesmo nodo (o ano dracônico) e o espaçamento das temporadas de eclipses.",
+     "r": "O Sol avança para leste e os nodos recuam para oeste, então as taxas se somam: 1/E = 1/365,2564 + 1/6 798,4 = 0,002738 + 0,000147 = 0,002885 dia⁻¹, e E ≈ 346,6 dias. As temporadas ocorrem a cada meio ano dracônico: 346,6/2 ≈ 173,3 dias, por isso 'a cada seis meses menos três semanas'."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Você vê a Lua nascer por volta da meia-noite. Qual a fase aproximada?",
+     "alts": [
+      "quarto minguante",
+      "lua nova",
+      "lua cheia",
+      "quarto crescente",
+      "crescente gibosa"
+     ],
+     "c": 0,
+     "com": "O quarto minguante nasce à meia-noite e passa pelo meridiano ao nascer do Sol. A cheia nasce no pôr do Sol, o quarto crescente por volta do meio-dia e a lua nova nasce junto com o Sol (por isso não se vê)."
+    },
+    {
+     "q": "Por que a Lua mostra sempre a mesma face para a Terra?",
+     "alts": [
+      "porque a Lua não gira",
+      "porque a Lua gira muito mais rápido que a Terra",
+      "porque a rotação da Lua tem o mesmo período da sua órbita (rotação síncrona), efeito de marés",
+      "porque a face oculta é mais escura",
+      "porque o Sol sempre ilumina o mesmo lado"
+     ],
+     "c": 2,
+     "com": "A Lua gira, sim: uma volta a cada 27,32 dias, igual ao período orbital. Essa sincronização é resultado do atrito de maré. A pegadinha é dizer que ela não gira: se não girasse, mostraria todas as faces ao longo do mês."
+    },
+    {
+     "q": "Para ocorrer um eclipse solar total, é preciso:",
+     "alts": [
+      "lua cheia, Lua perto de um nodo",
+      "lua nova, qualquer posição na órbita",
+      "quarto crescente com a Lua no apogeu",
+      "lua nova, Lua perto de um nodo e perto do perigeu",
+      "lua cheia, Lua perto do perigeu"
+     ],
+     "c": 3,
+     "com": "Lua nova (para estar entre a Terra e o Sol), perto de um nodo (para estar no plano da eclíptica) e perto do perigeu (diâmetro angular maior que o do Sol). Sem esta última condição, o eclipse é anular."
+    },
+    {
+     "q": "Por que a totalidade de um eclipse lunar pode durar quase 2 horas, enquanto a de um solar dura no máximo cerca de 7 minutos?",
+     "alts": [
+      "porque a Lua se move mais devagar no eclipse lunar",
+      "porque a sombra da Terra na distância da Lua é muito maior que a Lua, ao passo que a sombra da Lua mal alcança a Terra",
+      "porque a atmosfera da Terra espalha a luz",
+      "porque o Sol é maior que a Terra",
+      "porque a Terra gira mais devagar que a Lua"
+     ],
+     "c": 1,
+     "com": "A umbra da Terra mede cerca de 2,6 diâmetros lunares na distância da Lua, então a Lua leva horas para atravessá-la. A umbra da Lua mal toca a Terra, com uns 270 km no máximo, e se move a mais de 1 700 km/h na superfície."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Mês sinódico e mês sideral da Lua?",
+     "v": "Sinódico: 29,53 d (fase a fase). Sideral: 27,32 d (volta contra as estrelas)."
+    },
+    {
+     "f": "Distância média Terra-Lua e extremos?",
+     "v": "384 400 km; perigeu ≈ 363 300 km, apogeu ≈ 405 500 km."
+    },
+    {
+     "f": "Inclinação da órbita da Lua?",
+     "v": "5,14° em relação à eclíptica; é por isso que não há eclipse todo mês."
+    },
+    {
+     "f": "Duração do ciclo de Saros?",
+     "v": "6 585,3 dias = 18 anos, 11 dias e 8 h (223 meses sinódicos)."
+    },
+    {
+     "f": "Tipos de eclipse solar?",
+     "v": "Total, anular, parcial (e híbrido). Total exige a Lua com diâmetro angular maior que o do Sol."
+    }
+   ],
+   "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre a Lua, fases e eclipses; Friaça et al., Astronomia: uma visão geral do Universo, capítulo sobre o sistema Terra-Lua.",
+   "video": ""
+  },
+  {
+   "t": "Instrumentos e observação",
+   "min": 26,
+   "intro": "Fechando a astronomia de posição: como a luz atravessa a atmosfera, o que um telescópio realmente faz por você, como medir posições com instrumentos simples e como planejar uma noite de observação com números, e não só com palpite.",
+   "secoes": [
+    {
+     "h": "Luz, magnitudes e o céu real",
+     "p": [
+      "O brilho aparente das estrelas é medido em <b>magnitudes</b>, uma escala logarítmica herdada de Hiparco. Por definição, uma diferença de 5 magnitudes corresponde a um fator 100 no fluxo, então m₁ − m₂ = −2,5 log(F₁/F₂): quanto menor a magnitude, mais brilhante o astro. O olho nu, com pupila dilatada de 7 mm, enxerga até magnitude 6 em um céu bem escuro, e a Lua cheia tem magnitude −12,7, enquanto o Sol tem −26,7. A diferença de 14 magnitudes corresponde a um fator 10<sup>0,4×14</sup> ≈ 400 000: o Sol é cerca de 400 mil vezes mais brilhante que a Lua cheia.",
+      "A atmosfera interfere de três modos. A <b>refração</b> curva a luz para baixo e faz o astro parecer mais alto que a posição real: ≈ 58″ × tan z para distâncias zenitais z até uns 70°, e cerca de 34′ no horizonte, mais que o diâmetro do Sol. Quando o Sol parece tocar o horizonte, ele já está geometricamente abaixo dele. A <b>extinção</b> enfraquece a luz de acordo com a massa de ar, X ≈ sec z: perto do horizonte a massa de ar passa de 10, e as estrelas perdem 2 magnitudes ou mais. A <b>turbulência</b> (o <i>seeing</i>) borra as imagens a cerca de 1″ nos bons sítios e 2″–3″ nos comuns, o que limita a resolução na prática.",
+      "Poluição luminosa é a quarta limitação. Em cidades grandes, a magnitude limite a olho nu cai para 3 ou 4, e o céu mostra poucas centenas de estrelas, contra as cerca de 2 500 estrelas visíveis de uma vez em um céu escuro. A escala de Bortle classifica o céu de 1 (excelente) a 9 (centro de cidade). Observatórios profissionais ficam em montanhas secas e distantes de cidades, e por isso o Observatório do Pico dos Dias, em Minas Gerais, tem um céu bem melhor que o de São Paulo."
+     ]
+    },
+    {
+     "h": "Telescópios: abertura, foco e resolução",
+     "p": [
+      "Um telescópio faz três coisas: coleta mais luz que o olho, resolve detalhes mais finos e amplia a imagem. A primeira depende da <b>abertura</b> D, porque a luz coletada é proporcional à área, D². Um telescópio de 200 mm coleta (200/7)² ≈ 820 vezes mais luz que uma pupila de 7 mm, ganho de 7,3 magnitudes: a magnitude limite visual sobe de 6,5 para cerca de 13,8. Uma boa estimativa é m<sub>lim</sub> ≈ 6,5 + 5 log(D/7 mm).",
+      "A resolução teórica é limitada pela difração: o disco de Airy tem raio angular θ = 1,22 λ/D (critério de Rayleigh). Para luz visível (λ ≈ 550 nm), θ ≈ 138″/D(mm): 0,69″ para 200 mm. Só vale se o ar permitir; abaixo de cerca de 150 mm, o telescópio é limitado por difração, acima, em geral pelo seeing. Radiotelescópios têm comprimentos de onda 10⁵ a 10⁶ vezes maiores e, para a mesma resolução, precisam de antenas ou redes enormes: é para isso que existe a interferometria.",
+      "Dois outros parâmetros definem o que se vê. A <b>razão focal</b> N = f/D (f/5, f/10) controla o brilho de objetos extensos e o campo; a <b>ampliação</b> visual é M = f<sub>obj</sub>/f<sub>ocular</sub>. Em câmeras, a <b>escala de placa</b> s = 206 265″ / f (″ por mm, f em mm) diz quanto céu cabe em cada pixel: com f = 1 000 mm, 1 mm no sensor equivale a 206″. Os refratores usam lentes, os refletores espelhos (sem aberração cromática, e espelhos são mais baratos em diâmetros grandes), e os catadióptricos combinam os dois num tubo curto."
+     ]
+    },
+    {
+     "h": "Medindo posições: do astrolábio ao Gaia",
+     "p": [
+      "A astronomia de posição nasceu da necessidade de medir ângulos. O <b>quadrante</b> e o <b>sextante</b> medem a altura de um astro; o <b>círculo meridiano</b> mede o instante de passagem pelo meridiano e a altura, dando α e δ. A latitude de um lugar vem de uma medida simples: se o Sol passa pelo meridiano com altura h e declinação δ☉ (tabelada), a distância zenital é z = 90° − h, e φ = δ☉ ± z (soma se o Sol está ao sul, subtrai se ao norte). Para a longitude é preciso conhecer a hora de Greenwich no mesmo instante, motivo por que o cronômetro marinho (John Harrison, séc. XVIII) foi tão importante.",
+      "Hoje, as posições mais precisas vêm de satélites. O Hipparcos (1989–1993) mediu cerca de 120 000 estrelas com precisão de milissegundos de arco. O <b>Gaia</b>, lançado em 2013, mede posições, paralaxes e movimentos próprios de mais de um bilhão de estrelas com precisão de dezenas de microssegundos de arco para as mais brilhantes. Os catálogos modernos (Hipparcos, Gaia) definem o referencial celeste, ancorado em fontes extragalácticas muito distantes que, na prática, não se movem.",
+      "O <b>movimento próprio</b> μ, em ″/ano, soma-se à paralaxe: a Estrela de Barnard, o maior conhecido, desloca-se 10,4″ por ano. Com a distância d, a velocidade tangencial é v<sub>t</sub> = 4,74 μ d (km/s, μ em ″/ano, d em pc). Combinada com a velocidade radial, obtida do efeito Doppler, ela dá a velocidade espacial da estrela."
+     ]
+    },
+    {
+     "h": "Detectores e observação na prática",
+     "p": [
+      "O olho integra a luz por uma fração de segundo e detecta no máximo 10% dos fótons. Um sensor CCD ou CMOS astronômico tem eficiência quântica de 60% a mais de 90% e acumula luz por minutos ou horas, o que permite ver objetos 100 a 1 000 vezes mais fracos que o olho, mesmo no mesmo telescópio. A fotometria mede brilho, a espectroscopia separa a luz em comprimentos de onda (composição, temperatura, velocidade radial), e a astrometria mede posições.",
+      "Toda a atmosfera atrapalha de um modo diferente: ela é transparente na janela visível e na de rádio, e opaca ao ultravioleta, ao raio X e a boa parte do infravermelho. Por isso há telescópios espaciais (Hubble, JWST, Chandra) e telescópios em altas montanhas. A interferometria combina antenas distantes: o Event Horizon Telescope reuniu radiotelescópios em vários continentes, com linha de base da ordem do diâmetro da Terra, e fotografou a sombra do buraco negro de M87 em 2019, com resolução da ordem de 20 microssegundos de arco.",
+      "Para uma noite de observação, algumas regras valem ouro: deixe os olhos se adaptarem ao escuro por 20 a 30 minutos, usando luz vermelha fraca para ler mapas; use a visão desviada (olhar um pouco ao lado) para objetos fracos; escolha noites sem Lua para objetos de céu profundo; planeje a altura do alvo (acima de 30°, para ter menos massa de ar) e confira a previsão de transparência e seeing. Anote sempre data, hora (em UTC), local, condições e instrumento, para que a observação seja reproduzível."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "m₁ − m₂ = −2,5 log(F₁/F₂)",
+     "d": "diferença de magnitudes e razão de fluxos; Δm = 5 equivale a fator 100"
+    },
+    {
+     "f": "θ<sub>Rayleigh</sub> = 1,22 λ/D ≈ 138″ / D(mm)",
+     "d": "resolução teórica por difração, para λ = 550 nm"
+    },
+    {
+     "f": "m<sub>lim</sub> ≈ 6,5 + 5 log(D / 7 mm)",
+     "d": "magnitude limite visual aproximada de um telescópio de abertura D"
+    },
+    {
+     "f": "s = 206 265″ / f",
+     "d": "escala de placa em ″ por mm, com a distância focal f em mm"
+    },
+    {
+     "f": "R ≈ 58″ · tan z",
+     "d": "refração atmosférica para distância zenital z menor que cerca de 70°"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um refletor newtoniano tem D = 200 mm e f = 1 000 mm, com ocular de 25 mm. Calcule razão focal, ampliação, resolução teórica, magnitude limite visual e ganho de luz sobre o olho.",
+     "r": "<b>1)</b> Razão focal: N = f/D = 1 000/200 = 5, ou seja, f/5. <b>2)</b> Ampliação: M = 1 000/25 = 40×. <b>3)</b> Resolução: 138″/200 = 0,69″. <b>4)</b> Magnitude limite: 6,5 + 5 log(200/7) = 6,5 + 5 × 1,456 = 13,8. <b>5)</b> Ganho de luz: (200/7)² ≈ 816, ou 7,3 magnitudes. A 40× o seeing de 2″ domina a imagem sobre os 0,69″ teóricos, então ampliar muito além disso não revela mais detalhes."
+    },
+    {
+     "q": "A mesma câmera tem pixel de 5 μm acoplada ao telescópio de f = 1 000 mm. Qual a escala em ″/pixel? Com seeing de 2″, a amostragem é adequada? E se a latitude do observador for desconhecida, como obtê-la medindo o Sol ao norte a 60° de altura, com δ☉ = +10°?",
+     "r": "<b>1)</b> Escala de placa: s = 206 265/1 000 = 206,3″/mm. Pixel de 0,005 mm: 206,3 × 0,005 = 1,03″/pixel. <b>2)</b> Seeing de 2″ cobre cerca de 2 pixels: amostragem adequada (o ideal é de 2 a 3 pixels por seeing). <b>3)</b> Latitude: z = 90° − 60° = 30°. Sol ao norte do zênite significa φ = δ☉ − z = 10° − 30° = −20°, isto é, 20° S."
+    }
+   ],
+   "erros": [
+    "Confundir ampliação com qualidade. A imagem útil é limitada pelo seeing e pela abertura; o máximo útil é da ordem de 2× a abertura em milímetros (50× por polegada). Mais que isso só borra.",
+    "Trocar o sentido da escala de magnitudes: magnitude menor é mais brilhante, e Δm = 5 é um fator 100 de fluxo, não 5. Cada magnitude vale um fator de cerca de 2,512.",
+    "Ignorar a refração e a massa de ar em medidas de altura e brilho perto do horizonte. A 10° de altura, a massa de ar vale ≈ 5,8 e a refração passa de 5′; o Sol e a Lua aparecem achatados e mais altos."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Quantas vezes mais luz coleta um telescópio de 100 mm que um olho com pupila de 5 mm?",
+     "r": "A luz coletada é proporcional à área, D²: (100/5)² = 20² = 400 vezes mais."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um telescópio tem D = 150 mm e f = 750 mm. Qual a razão focal, a ampliação com ocular de 10 mm e a resolução teórica?",
+     "r": "Razão focal: 750/150 = 5, f/5. Ampliação: 750/10 = 75×. Resolução (Rayleigh): 138″/150 = 0,92″."
+    },
+    {
+     "nivel": "difícil",
+     "q": "O Event Horizon Telescope operou em λ = 1,3 mm com uma linha de base da ordem do diâmetro da Terra (12 700 km). Calcule a resolução teórica e compare com o tamanho angular da sombra do buraco negro de M87, cerca de 40 μas.",
+     "r": "θ = 1,22 λ/D = 1,22 × 1,3×10⁻³ / 1,27×10⁷ = 1,25×10⁻¹⁰ rad. Em segundos de arco: 1,25×10⁻¹⁰ × 206 265 = 2,6×10⁻⁵″ = 26 μas. A sombra mede cerca de 40 μas, então a resolução de 26 μas é suficiente para resolvê-la, ainda que mal. Esse é o limite do que se faz de cima da Terra: para resolver mais, é preciso um comprimento de onda menor ou uma linha de base maior."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Ao dobrar o diâmetro da abertura de um telescópio (de 100 mm para 200 mm), a quantidade de luz coletada:",
+     "alts": [
+      "dobra",
+      "quadruplica",
+      "fica oito vezes maior",
+      "aumenta 40%",
+      "não muda"
+     ],
+     "c": 1,
+     "com": "A luz coletada é proporcional à área do espelho ou da lente, D². Dobrar D multiplica a área por 4, o que equivale a 1,5 magnitude a mais. A pegadinha é pensar que o ganho é linear no diâmetro."
+    },
+    {
+     "q": "O poder de resolução teórico (critério de Rayleigh) melhora quando:",
+     "alts": [
+      "a abertura aumenta ou o comprimento de onda diminui",
+      "a razão focal aumenta",
+      "a ampliação aumenta",
+      "a abertura diminui",
+      "o comprimento de onda aumenta"
+     ],
+     "c": 0,
+     "com": "θ = 1,22 λ/D: abertura maior e λ menor dão θ menor, ou seja, melhor resolução. A ampliação e a razão focal não alteram o limite de difração, só a escala em que a imagem é apresentada."
+    },
+    {
+     "q": "Um telescópio de abertura D = 200 mm e razão focal f/10 tem distância focal:",
+     "alts": [
+      "200 mm",
+      "1 000 mm",
+      "2 000 mm",
+      "20 mm",
+      "10 mm"
+     ],
+     "c": 2,
+     "com": "A razão focal é N = f/D, então f = N × D = 10 × 200 = 2 000 mm. A resposta de 1 000 mm seria de um f/5. Atenção: razão focal e distância focal são grandezas diferentes."
+    },
+    {
+     "q": "A refração atmosférica faz com que um astro perto do horizonte pareça:",
+     "alts": [
+      "mais baixo que a posição geométrica",
+      "mais fraco, mas na posição correta",
+      "mais vermelho, mas na posição correta",
+      "mais alto que a posição geométrica",
+      "mais afastado do zênite"
+     ],
+     "c": 3,
+     "com": "O ar mais denso perto do solo curva a luz para baixo; o observador a vê vir de uma direção mais alta. No horizonte o efeito é de cerca de 34′, mais que o diâmetro angular do Sol, então ele ainda é visível quando está geometricamente abaixo do horizonte."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Resolução de Rayleigh em segundos de arco?",
+     "v": "θ ≈ 138″ / D(mm), para λ = 550 nm."
+    },
+    {
+     "f": "Quanto vale Δm = 5 em fluxo?",
+     "v": "Fator 100; cada magnitude é um fator 2,512 (100^(1/5))."
+    },
+    {
+     "f": "Razão focal?",
+     "v": "N = f/D. Exemplo: f = 1 000 mm e D = 200 mm dão f/5."
+    },
+    {
+     "f": "Refração atmosférica no horizonte?",
+     "v": "≈ 34′, um pouco mais que o diâmetro do Sol."
+    },
+    {
+     "f": "Adaptação dos olhos ao escuro?",
+     "v": "20 a 30 minutos; use luz vermelha fraca para não perdê-la."
+    }
+   ],
+   "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre instrumentos e telescópios; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre a luz e a detecção da luz; Friaça et al., Astronomia: uma visão geral do Universo.",
+   "video": ""
+  }
+ ]
+}
