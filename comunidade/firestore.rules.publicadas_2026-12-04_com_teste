@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function logado() { return request.auth != null; }
+    function admin() { return logado() && request.auth.uid in ['MQPdq8bCmFMUqQ5ZyyTXuikqZlI2', 'I5HI7uZTTTTR6EfkT3W6BHZXZ443']; }
+    function so(campos) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(campos); }
+
+    match /comentarios/{id} {
+      allow read: if true;
+      allow create: if logado() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.texto is string && request.resource.data.texto.size() > 0 && request.resource.data.texto.size() <= 2000
+        && request.resource.data.pagina is string && request.resource.data.pagina.size() < 300
+        && request.resource.data.removido == false && request.resource.data.criado == request.time;
+      allow update: if (logado() && resource.data.uid == request.auth.uid || admin()) && so(['removido']) && request.resource.data.removido == true;
+      allow delete: if admin();
+    }
+    match /topicos/{id} {
+      allow read: if true;
+      allow create: if logado() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.titulo is string && request.resource.data.titulo.size() > 0 && request.resource.data.titulo.size() <= 140
+        && request.resource.data.texto is string && request.resource.data.texto.size() <= 5000
+        && request.resource.data.score == 0 && request.resource.data.nresp == 0 && request.resource.data.removido == false;
+      allow update: if logado() && (
+          (so(['score']) && request.resource.data.score - resource.data.score <= 2 && resource.data.score - request.resource.data.score <= 2)
+        || (so(['nresp', 'ativo']) && request.resource.data.nresp == resource.data.nresp + 1)
+        || ((resource.data.uid == request.auth.uid || admin()) && so(['removido']) && request.resource.data.removido == true));
+      allow delete: if admin();
+      match /votos/{uid} {
+        allow read: if true;
+        allow write: if logado() && uid == request.auth.uid && request.resource.data.v in [-1, 0, 1];
+      }
+    }
+    // ---- Contador de leituras (04/12/2026): público e anônimo; só cria com n = 1 e só soma de 1 em 1; ninguém apaga
+    match /visitas/{id} {
+      allow read: if true;
+      allow create: if id.size() <= 200 && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if so(['n']) && request.resource.data.n == resource.data.n + 1;
+    }
+    match /denuncias/{id} {
+      allow create: if logado() && request.resource.data.uid == request.auth.uid;
+      allow read, delete: if admin();
+    }
+    // ---- Plataforma de cursos, VERSÃO DE TESTE (04/12/2026), em /plataforma-teste/: compra simulada, nada é cobrado.
+    // Cada aluno lê e grava só o que é dele; o ranking (alunos_teste) é público, mas só aceita nome, foto e luz.
+    match /matriculas_teste/{id} {
+      allow read: if logado() && resource.data.uid == request.auth.uid;
+      allow create: if logado() && request.resource.data.uid == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.curso
+        && request.resource.data.curso in ['fisica', 'matematica', 'observacao']
+        && request.resource.data.keys().hasOnly(['uid', 'curso', 'valor', 'criado'])
+        && request.resource.data.valor == 0 && request.resource.data.criado == request.time;
+      allow delete: if (logado() && resource.data.uid == request.auth.uid) || admin();
+    }
+    match /progresso_teste/{uid} {
+      allow read: if logado() && uid == request.auth.uid;
+      allow create, update: if logado() && uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['aulas', 'dias'])
+        && request.resource.data.aulas is map && request.resource.data.aulas.size() <= 100
+        && request.resource.data.dias is list && request.resource.data.dias.size() <= 400;
+      allow delete: if (logado() && uid == request.auth.uid) || admin();
+    }
+    match /alunos_teste/{uid} {
+      allow read: if true;
+      allow create: if logado() && uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['nome', 'foto', 'luz'])
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 80
+        && request.resource.data.foto is string && request.resource.data.foto.size() <= 500
+        && request.resource.data.luz == 0;
+      allow update: if logado() && uid == request.auth.uid && so(['nome', 'foto', 'luz'])
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 80
+        && request.resource.data.foto is string && request.resource.data.foto.size() <= 500
+        && request.resource.data.luz is int && request.resource.data.luz >= resource.data.luz && request.resource.data.luz <= resource.data.luz + 40;
+      allow delete: if (logado() && uid == request.auth.uid) || admin();
+    }
+  }
+}

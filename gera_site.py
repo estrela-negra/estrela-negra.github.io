@@ -938,3 +938,4 @@ def _mobile_imagens():
         if s2 != s: open(p, "w", encoding="utf-8").write(s2); nb += 1
     print("mobile: %d páginas com imagem leve/lazy · %d versões WebP novas · %d fundos de topo leves" % (paginas, cont[0], nb))
 _mobile_imagens()
+exec(open(AQUI + "/novas_i.py", encoding="utf-8").read())  # /plataforma-teste/ escondida: plataforma de cursos em versão de teste (04/12/2026), depois da busca e do sitemap

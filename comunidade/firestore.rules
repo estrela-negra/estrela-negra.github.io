@@ -78,5 +78,37 @@ service cloud.firestore {
       allow create: if logado() && request.resource.data.uid == request.auth.uid;
       allow read, delete: if admin();
     }
+    // ---- Plataforma de cursos, VERSÃO DE TESTE (04/12/2026), em /plataforma-teste/: compra simulada, nada é cobrado.
+    // Cada aluno lê e grava só o que é dele; o ranking (alunos_teste) é público, mas só aceita nome, foto e luz.
+    match /matriculas_teste/{id} {
+      allow read: if logado() && resource.data.uid == request.auth.uid;
+      allow create: if logado() && request.resource.data.uid == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.curso
+        && request.resource.data.curso in ['fisica', 'matematica', 'observacao']
+        && request.resource.data.keys().hasOnly(['uid', 'curso', 'valor', 'criado'])
+        && request.resource.data.valor == 0 && request.resource.data.criado == request.time;
+      allow delete: if (logado() && resource.data.uid == request.auth.uid) || admin();
+    }
+    match /progresso_teste/{uid} {
+      allow read: if logado() && uid == request.auth.uid;
+      allow create, update: if logado() && uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['aulas', 'dias'])
+        && request.resource.data.aulas is map && request.resource.data.aulas.size() <= 100
+        && request.resource.data.dias is list && request.resource.data.dias.size() <= 400;
+      allow delete: if (logado() && uid == request.auth.uid) || admin();
+    }
+    match /alunos_teste/{uid} {
+      allow read: if true;
+      allow create: if logado() && uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['nome', 'foto', 'luz'])
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 80
+        && request.resource.data.foto is string && request.resource.data.foto.size() <= 500
+        && request.resource.data.luz == 0;
+      allow update: if logado() && uid == request.auth.uid && so(['nome', 'foto', 'luz'])
+        && request.resource.data.nome is string && request.resource.data.nome.size() <= 80
+        && request.resource.data.foto is string && request.resource.data.foto.size() <= 500
+        && request.resource.data.luz is int && request.resource.data.luz >= resource.data.luz && request.resource.data.luz <= resource.data.luz + 40;
+      allow delete: if (logado() && uid == request.auth.uid) || admin();
+    }
   }
 }
