@@ -141,7 +141,7 @@
     var pontos = aulas.map(function (_, j) { return "<i" + (feita(c, m.ini + j) ? ' class="on"' : "") + "></i>"; }).join("");
     var min = aulas.reduce(function (s, a) { return s + a[1]; }, 0);
     return '<a class="disc a-' + c + '" href="' + discUrl(c, d.mi) + '" data-q="' + esc(q) + '" data-c="' + c + '"><div class="disc-t"><span class="sig">' + esc(C[c].sigla) + '</span><span class="niv">' + esc(m.nivel) + "</span></div>"
-      + "<b>" + esc(m.t) + '</b><small class="disc-m">' + pl(m.n, "aula") + " · " + Math.round(min / 60 * 10) / 10 + ' h</small><span class="achou"></span>'
+      + "<b>" + esc(m.t) + '</b><small class="disc-m">' + pl(m.n, "aula") + " · " + String(Math.round(min / 60 * 10) / 10).replace(".", ",") + ' h</small><span class="achou"></span>'
       + '<div class="disc-p">' + pontos + "</div><div class=\"disc-f\"><span>" + (f === m.n ? "Concluída ✓" : f ? f + " de " + m.n + " feitas" : "Começar") + '</span><div class="p"><i style="width:' + pct + '%"></i></div></div></a>';
   }
   function catalogo(titulo) {
@@ -248,7 +248,7 @@
     var hr = new Date().getHours(), oi = hr < 5 ? "Boa madrugada" : hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite", seg = proxima(), med = medalhas();
     var segD = seg && C[seg.c].modulos[seg.a[2]];
     var h = '<div class="pt-topo"><div><h2>' + oi + ", <em>" + esc((eu.displayName || "aluno").split(" ")[0]) + "</em>.</h2><p>" + (total() ? "Você já concluiu " + pl(total(), "aula") + ". Bora continuar?" : "Escolha uma disciplina no catálogo abaixo ou comece pela primeira aula.") + "</p></div></div>";
-    if (seg) h += '<a class="continua" href="' + aulaUrl(seg.c, seg.i) + '"><span class="play">▶</span><div><span class="rot">' + (total() ? "Continuar de onde parou" : "Primeira aula") + " · " + esc(segD.t) + "</span><b>" + esc(seg.a[0]) + "</b><small>" + esc(C[seg.c].nome) + " · aula " + seg.i + " · " + seg.a[1] + ' min · +' + LUZ_AULA + ' de luz</small></div><span class="seta">→</span></a>';
+    if (seg) h += '<a class="continua" href="' + aulaUrl(seg.c, seg.i) + '"><span class="cont-play">▶</span><div><span class="rot">' + (total() ? "Continuar de onde parou" : "Primeira aula") + " · " + esc(segD.t) + "</span><b>" + esc(seg.a[0]) + "</b><small>" + esc(C[seg.c].nome) + " · aula " + seg.i + " · " + seg.a[1] + ' min · +' + LUZ_AULA + ' de luz</small></div><span class="seta">→</span></a>';
     h += '<div class="painel"><div class="c6">' + cardNivel() + '</div><div class="c3">' + cardSeq() + '</div><div class="c3">' + cardMissoes() + "</div></div>";
     h += '<section class="card faixa-med"><h3>Medalhas <small>' + med.filter(function (x) { return x.ok; }).length + " de " + med.length + ' conquistadas</small><a class="mais" href="' + R + 'conquistas/">Ver conquistas e ranking →</a></h3><div class="embs curta">' + med.map(function (x, i) { return medalha(x, i, true); }).join("") + "</div></section>";
     h += catalogo("Catálogo de <em>disciplinas</em>");
