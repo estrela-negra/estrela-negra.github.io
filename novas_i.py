@@ -31,7 +31,7 @@ def _pt_marca(c, n):
     return "%s-M%d-A%02d" % (PT_CURSOS[c]["sigla"], PT_CURSOS[c]["aulas"][n - 1][2] + 1, n)
 
 _PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ("pt.css", "pt.js", "cursos.py"))).hexdigest()[:8]  # quebra o cache a cada mudança
-_PT_ABAS = (("inicio", "", "Início"), ("disciplinas", "disciplinas/", "Disciplinas"), ("bibliografia", "bibliografia/", "Bibliografia"), ("conquistas", "conquistas/", "Conquistas"))
+_PT_ABAS = (("inicio", "", "Início"), ("disciplinas", "disciplinas/", "Disciplinas"), ("cursos", "cursos/", "Cursos"), ("bibliografia", "bibliografia/", "Bibliografia"), ("conquistas", "conquistas/", "Conquistas"))
 
 def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     """Casca comum: menu do site (cabeca) + barra da plataforma no topo escuro (marca, abas, luz e avatar) + área branca + rodapé do site.
@@ -91,6 +91,7 @@ def plataforma_teste():
         os.makedirs(PT_DIR + rel, exist_ok=True); open(PT_DIR + rel + "index.html", "w", encoding="utf-8").write(html_)
     grava("", _pt_pagina("inicio", "", "../", "Início", "inicio"))
     grava("disciplinas/", _pt_pagina("disciplinas", "../", "../../", "Disciplinas", "disciplinas"))
+    grava("cursos/", _pt_pagina("cursos", "../", "../../", "Cursos", "cursos"))
     grava("bibliografia/", _pt_pagina("bibliografia", "../", "../../", "Bibliografia", "bibliografia"))
     grava("conquistas/", _pt_pagina("conquistas", "../", "../../", "Conquistas", "conquistas"))
     n_disc = n_aula = 0

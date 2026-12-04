@@ -80,10 +80,17 @@
   }
   function entrar() { auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) { if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") alert("Não deu para entrar: " + e.message); }); }
   function carregaDados() {
-    return Promise.all([db.doc("progresso_teste/" + eu.uid).get(), db.doc("alunos_teste/" + eu.uid).get()]).then(function (r) {
-      ST = { prog: r[0].exists ? r[0].data() : {}, aluno: r[1].exists ? r[1].data() : null };
+    return Promise.all([db.doc("progresso_teste/" + eu.uid).get(), db.doc("alunos_teste/" + eu.uid).get(), db.collection("matriculas_teste").where("uid", "==", eu.uid).get().catch(function () { return { forEach: function () {} }; })]).then(function (r) {
+      ST = { prog: r[0].exists ? r[0].data() : {}, aluno: r[1].exists ? r[1].data() : null, mat: {} };
+      r[2].forEach(function (d) { ST.mat[d.data().curso] = true; });
       ST.prog.aulas = ST.prog.aulas || {}; ST.prog.dias = ST.prog.dias || [];
     });
+  }
+  function comprar(c, bt) {
+    bt.disabled = true;
+    db.doc("matriculas_teste/" + eu.uid + "_" + c).set({ uid: eu.uid, curso: c, valor: 0, criado: firebase.firestore.FieldValue.serverTimestamp() })
+      .then(garanteAluno).then(function () { ST.mat[c] = true; toast("Compra de teste feita · R$ 0"); desenha(); })
+      .catch(function (e) { bt.disabled = false; erro(e); });
   }
   function garanteAluno() {
     if (ST.aluno) return Promise.resolve();
@@ -186,6 +193,15 @@
     var ceu = ""; for (var k = 0; k < 22; k++) { h = (h * 1103515245 + 12345) >>> 0; var x = h % 240; h = (h * 1103515245 + 12345) >>> 0; ceu += '<circle class="k4" cx="' + x + '" cy="' + (h % 120) + '" r="' + (k % 5 ? .5 : .9) + '" opacity="' + (k % 3 ? .35 : .7) + '"/>'; }
     var desenho = (CAPA[m.slug] || CAPA["galaxias-e-cosmologia"])();
     return '<div class="capa' + (larga ? " larga" : "") + '"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid ' + (larga ? "slice" : "meet") + '" aria-hidden="true">' + ceu + desenho + '</svg><span class="capa-n">' + esc(C[c].sigla) + " · " + ("0" + (mi + 1)).slice(-2) + "</span></div>";
+  }
+  function capaCurso(c) {
+    var p = C[c].pontos, f = ST ? feitas(c) : [], s = "", h = 7;
+    for (var k = 0; k < 60; k++) { h = (h * 1103515245 + 12345 + c.length) >>> 0; var x = h % 480; h = (h * 1103515245 + 12345) >>> 0; s += '<circle class="k4" cx="' + x + '" cy="' + (h % 240) + '" r="' + (k % 6 ? .6 : 1.1) + '" opacity="' + (k % 3 ? .3 : .65) + '"/>'; }
+    var X = function (q) { return (40 + q[0] * 2).toFixed(1); }, Y = function (q) { return (30 + q[1] * 1.9).toFixed(1); };
+    for (var i = 0; i < p.length - 1; i++) s += '<path class="' + (f[i] && f[i + 1] ? "k2" : "k1") + '" d="M' + X(p[i]) + " " + Y(p[i]) + "L" + X(p[i + 1]) + " " + Y(p[i + 1]) + '"/>';
+    p.forEach(function (q, i) { s += '<circle class="' + (f[i] ? "k3 brilha" : "k4") + '" cx="' + X(q) + '" cy="' + Y(q) + '" r="' + (q[2] * (f[i] ? 1.3 : .9)).toFixed(1) + '"/>'; });
+    var motivo = (CAPA[C[c].modulos[C[c].modulos.length - 1].slug] || function () { return ""; })();
+    return '<div class="capa capa-curso a-' + c + '"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(240 0)" opacity=".28">' + motivo + "</g>" + s + '</svg><span class="capa-sig">' + esc(C[c].sigla) + "</span></div>";
   }
   function cardDisc(d) {
     var c = d.c, m = d.m, f = eu ? discFeitas(c, d.mi) : 0, pct = Math.round(100 * f / m.n), aulas = C[c].aulas.slice(m.ini - 1, m.ini - 1 + m.n);
@@ -315,6 +331,7 @@
     if (seg) h += '<a class="continua" href="' + aulaUrl(seg.c, seg.i) + '"><span class="cont-play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg></span><div><span class="rot">' + (total() ? "Continuar" : "Primeira aula") + " · " + esc(segD.t) + "</span><b>" + esc(seg.a[0]) + "</b><small>" + esc(C[seg.c].area) + " · " + seg.a[1] + " min · +" + LUZ_AULA + ' de luz</small></div><span class="seta">→</span></a>';
     h += numeros();
     h += '<section class="bloco"><div class="bloco-cab"><h3>Medalhas</h3><a href="' + R + 'conquistas/">Conquistas e ranking →</a></div><div class="embs curta">' + med.map(function (x, i) { return medalha(x, i, true); }).join("") + "</div></section>";
+    h += '<section class="bloco"><div class="bloco-cab"><h3>Cursos completos</h3><a href="' + R + 'cursos/">Ver os cursos →</a></div><div class="cursos-mini">' + ORD.map(function (c) { return '<a class="curso-mini a-' + c + '" href="' + R + 'cursos/#c-' + c + '">' + capaCurso(c) + "<div><b>" + esc(C[c].nome) + "</b><small>" + pl(C[c].modulos.length, "disciplina") + " · " + pl(C[c].aulas.length, "aula") + (ST.mat[c] ? " · comprado" : "") + "</small></div></a>"; }).join("") + "</div></section>";
     h += catalogo("Disciplinas");
     h += '<a class="biblio-link" href="' + R + 'bibliografia/"><div><span class="rot">Bibliografia</span><b>Os livros de cada área, num lugar só</b><small>' + ORD.reduce(function (s, c) { return s + C[c].livros.length; }, 0) + ' livros indicados, do Halliday ao Griffiths</small></div><span class="seta">→</span></a>';
     main.innerHTML = h;
@@ -358,6 +375,19 @@
       + '<div class="lado-links"><a href="' + R + 'disciplinas/">Todas as disciplinas <span>→</span></a><a href="' + discUrl(AC, a[2]) + '#livros">Livros desta área <span>→</span></a><a href="' + R + 'bibliografia/">Bibliografia completa <span>→</span></a></div>'
       + '<div class="ia"><span class="rot">Monitor · em breve</span><b>Pergunte ao <span>Órion</span></b><p>Na versão oficial, o monitor explica o passo do exercício e passa a dúvida para o professor.</p></div>';
   }
+  function cursos() {
+    trilha([["Início", R], ["Cursos"]]);
+    main.innerHTML = '<div class="pt-topo"><div><h2>Cursos</h2><p>Cada curso reúne as disciplinas de uma área, do básico ao fim da graduação. Nesta versão de teste a compra é simulada: R$ 0, sem cartão.</p></div></div><div class="loja">'
+      + ORD.map(function (c) {
+        var x = C[c], tem = ST.mat[c], min = x.aulas.reduce(function (s, a) { return s + a[1]; }, 0);
+        return '<article class="curso a-' + c + '" id="c-' + c + '">' + capaCurso(c) + '<div class="curso-in"><span class="rot"><i class="dot"></i>' + esc(x.area) + "</span><h3>" + esc(x.nome) + "</h3><p>" + esc(x.desc) + "</p>"
+          + '<ul class="inclui"><li><b>' + x.modulos.length + "</b>disciplinas</li><li><b>" + x.aulas.length + "</b>aulas</li><li><b>" + Math.round(min / 60) + " h</b>de conteúdo</li><li><b>" + x.livros.length + "</b>livros indicados</li></ul>"
+          + '<ol class="curso-discs">' + x.modulos.map(function (m, mi) { return '<li><a href="' + discUrl(c, mi) + '">' + esc(m.t) + "</a><small>" + esc(m.nivel) + "</small></li>"; }).join("") + "</ol>"
+          + '<div class="preco"><div><b>R$ 0</b><small>versão de teste · preço a definir</small></div>'
+          + (tem ? '<span class="comprado">✓ Comprado</span><a class="bt lin" href="' + discUrl(c, 0) + '">Abrir o curso</a>' : '<button class="bt" data-comprar="' + c + '">Comprar (teste)</button>') + "</div></div></article>";
+      }).join("") + "</div>";
+    if (location.hash) setTimeout(function () { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }, 30);
+  }
   function bibliografia() {
     trilha([["Início", R], ["Bibliografia"]]);
     main.innerHTML = '<div class="pt-topo"><div><h2>Bibliografia</h2><p>Os livros indicados em cada área. Os textos das aulas apontam para eles na seção “Para ler”.</p></div></div>'
@@ -393,13 +423,14 @@
     var grid = document.querySelector(".pt-grid");
     if (!eu) { lado.innerHTML = ""; grid.classList.add("so"); trilha([["Entrar"]]); return gate(); }
     if (PG === "aula") grid.classList.remove("so");
-    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, bibliografia: bibliografia, conquistas: conquistas }[PG] || inicio)();
+    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, bibliografia: bibliografia, conquistas: conquistas }[PG] || inicio)();
   }
 
   document.addEventListener("click", function (ev) {
     var fb = ev.target.closest("[data-filtro]");
     if (fb) { document.querySelectorAll(".filtros [data-filtro]").forEach(function (b) { b.classList.toggle("on", b === fb); }); return filtra(); }
-    var t = ev.target.closest("[data-entrar],[data-concluir],[data-apagar],[data-sair]"); if (!t) return;
+    var t = ev.target.closest("[data-entrar],[data-comprar],[data-concluir],[data-apagar],[data-sair]"); if (!t) return;
+    if (t.hasAttribute("data-comprar")) return comprar(t.getAttribute("data-comprar"), t);
     if (t.hasAttribute("data-entrar")) entrar();
     else if (t.hasAttribute("data-concluir")) concluir(AC, AI, t);
     else if (t.hasAttribute("data-apagar")) apagar();

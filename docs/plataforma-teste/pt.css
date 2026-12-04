@@ -331,3 +331,32 @@
 .disc .capa svg{transition:transform .5s}.disc:hover .capa svg{transform:scale(1.04)}
 .disc>.niv{margin-top:4px}
 .capa-n{background:rgba(10,9,14,.78);padding:4px 7px;border-radius:5px;left:10px;bottom:9px}
+/* capas dos cursos e vitrine de compra */
+.capa-curso{margin:0;aspect-ratio:2/1;border-radius:16px}
+.capa .brilha{filter:drop-shadow(0 0 5px var(--acl))}
+.capa-sig{position:absolute;right:18px;top:14px;font-size:44px;font-weight:300;letter-spacing:-.02em;color:rgba(241,238,233,.9)}
+.cursos-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.curso-mini{display:block;color:var(--tx);text-decoration:none}
+.curso-mini .capa-sig{font-size:30px;top:10px;right:14px}
+.curso-mini svg{transition:transform .5s}.curso-mini:hover svg{transform:scale(1.04)}
+.curso-mini>div{padding:14px 2px 0}.curso-mini b{display:block;font-size:16px;font-weight:500}.curso-mini small{color:var(--mu);font-size:13px}
+.curso-mini:hover b{color:var(--ac)}
+.loja{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.curso{border:1px solid var(--ln);border-radius:20px;overflow:hidden;background:#fff;scroll-margin-top:24px}
+.curso .capa-curso{border-radius:0}
+.curso-in{padding:24px}
+.curso h3{font-size:24px;font-weight:400;letter-spacing:-.02em;margin:10px 0 8px}
+.curso-in>p{color:var(--mu);font-size:14px;line-height:1.55;margin:0 0 18px}
+.inclui{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ln)}
+.inclui li{padding:12px 0;border-bottom:1px solid var(--ln);font-size:12.5px;color:var(--mu)}
+.inclui b{display:block;font-size:22px;font-weight:300;color:var(--tx);letter-spacing:-.02em}
+.curso-discs{margin:0 0 20px;padding:0;list-style:none;counter-reset:d}
+.curso-discs li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:13.5px;counter-increment:d}
+.curso-discs li:before{content:counter(d,decimal-leading-zero);color:var(--mu2);font-size:11px;font-weight:600;width:24px;flex:none;padding-top:2px}
+.curso-discs a{flex:1;color:var(--tx);text-decoration:none}.curso-discs a:hover{color:var(--ac)}
+.curso-discs small{color:var(--mu2);font-size:11.5px;white-space:nowrap}
+.preco{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--ln)}
+.preco b{display:block;font-size:30px;font-weight:300;letter-spacing:-.03em}.preco small{color:var(--mu2);font-size:12px}
+.comprado{font-size:13px;font-weight:500;color:#2E9C6A}
+@media (max-width:1100px){.loja{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:720px){.loja,.cursos-mini{grid-template-columns:minmax(0,1fr)}}
