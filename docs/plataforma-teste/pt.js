@@ -192,16 +192,15 @@
     var m = C[c].modulos[mi], h = 0; for (var i = 0; i < m.slug.length; i++) h = (h * 31 + m.slug.charCodeAt(i)) >>> 0;
     var ceu = ""; for (var k = 0; k < 22; k++) { h = (h * 1103515245 + 12345) >>> 0; var x = h % 240; h = (h * 1103515245 + 12345) >>> 0; ceu += '<circle class="k4" cx="' + x + '" cy="' + (h % 120) + '" r="' + (k % 5 ? .5 : .9) + '" opacity="' + (k % 3 ? .35 : .7) + '"/>'; }
     var desenho = (CAPA[m.slug] || CAPA["galaxias-e-cosmologia"])();
-    return '<div class="capa' + (larga ? " larga" : "") + '"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid ' + (larga ? "slice" : "meet") + '" aria-hidden="true">' + ceu + desenho + '</svg><span class="capa-n">' + esc(C[c].sigla) + " · " + ("0" + (mi + 1)).slice(-2) + "</span></div>";
+    return '<div class="capa' + (larga ? " larga" : "") + '"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + ceu + desenho + '</svg><span class="capa-n">' + esc(C[c].sigla) + " · " + ("0" + (mi + 1)).slice(-2) + "</span></div>";
   }
   function capaCurso(c) {
     var p = C[c].pontos, f = ST ? feitas(c) : [], s = "", h = 7;
     for (var k = 0; k < 60; k++) { h = (h * 1103515245 + 12345 + c.length) >>> 0; var x = h % 480; h = (h * 1103515245 + 12345) >>> 0; s += '<circle class="k4" cx="' + x + '" cy="' + (h % 240) + '" r="' + (k % 6 ? .6 : 1.1) + '" opacity="' + (k % 3 ? .3 : .65) + '"/>'; }
-    var X = function (q) { return (40 + q[0] * 2).toFixed(1); }, Y = function (q) { return (30 + q[1] * 1.9).toFixed(1); };
+    var X = function (q) { return (40 + q[0] * 2).toFixed(1); }, Y = function (q) { return (40 + q[1] * 1.9).toFixed(1); };
     for (var i = 0; i < p.length - 1; i++) s += '<path class="' + (f[i] && f[i + 1] ? "k2" : "k1") + '" d="M' + X(p[i]) + " " + Y(p[i]) + "L" + X(p[i + 1]) + " " + Y(p[i + 1]) + '"/>';
     p.forEach(function (q, i) { s += '<circle class="' + (f[i] ? "k3 brilha" : "k4") + '" cx="' + X(q) + '" cy="' + Y(q) + '" r="' + (q[2] * (f[i] ? 1.3 : .9)).toFixed(1) + '"/>'; });
-    var motivo = (CAPA[C[c].modulos[C[c].modulos.length - 1].slug] || function () { return ""; })();
-    return '<div class="capa capa-curso a-' + c + '"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(240 0)" opacity=".28">' + motivo + "</g>" + s + '</svg><span class="capa-sig">' + esc(C[c].sigla) + "</span></div>";
+    return '<div class="capa capa-curso a-' + c + '"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">s + '</svg><span class="capa-sig">' + esc(C[c].sigla) + "</span></div>";
   }
   function cardDisc(d) {
     var c = d.c, m = d.m, f = eu ? discFeitas(c, d.mi) : 0, pct = Math.round(100 * f / m.n), aulas = C[c].aulas.slice(m.ini - 1, m.ini - 1 + m.n);
