@@ -1,43 +1,43 @@
-# Plano de aulas · Plataforma Estrela Negra (versão de teste)
+# Plano de aulas · Monitoria Exatas do Estrela Negra (versão de teste)
 
-Gerado por `site/novas_i.py` a partir de `site/plataforma_teste/cursos.py` (onde ficam os textos). Monitoria para Exatas, do básico ao fim da graduação.
+Gerado por `site/novas_i.py` a partir de `site/plataforma_teste/cursos.py` (onde ficam os textos). Do básico ao fim da graduação.
 A marcação (ex.: FIS-M1-A01) é o nome a dar ao arquivo do vídeo gravado com o professor. Para publicar o vídeo, preencha `video` da aula em `cursos.py`.
 
 ## Física para Exatas
 
 Monitoria de física do básico ao fim da graduação: mecânica, ondas, termodinâmica, eletromagnetismo, física moderna, mecânica analítica, quântica e estatística.
 
-### Módulo 1 · Fundamentos (Pré-universitário)
+### Disciplina 1 · Fundamentos de física (Pré-universitário)
 
 - **FIS-M1-A01** · Medidas, unidades e análise dimensional · 14 min · leitura: Halliday, vol. 1, capítulo de medição; Nussenzveig, vol. 1, introdução.
 - **FIS-M1-A02** · Cinemática · 16 min · leitura: Halliday, vol. 1, movimento em uma e em duas dimensões.
 - **FIS-M1-A03** · Leis de Newton · 18 min · leitura: Halliday, vol. 1, força e movimento; Hewitt, Física Conceitual, para a intuição.
 
-### Módulo 2 · Mecânica · Física I (1º ano)
+### Disciplina 2 · Mecânica · Física I (1º ano)
 
 - **FIS-M2-A04** · Trabalho e energia · 18 min · leitura: Halliday, vol. 1, energia cinética, trabalho e conservação da energia.
 - **FIS-M2-A05** · Momento linear e colisões · 16 min · leitura: Halliday, vol. 1, centro de massa e momento linear.
 - **FIS-M2-A06** · Rotação e momento angular · 20 min · leitura: Halliday, vol. 1, rotação e rolamento; Nussenzveig, vol. 1.
 
-### Módulo 3 · Oscilações, ondas e calor · Física II (1º e 2º ano)
+### Disciplina 3 · Oscilações, ondas e calor · Física II (1º e 2º ano)
 
 - **FIS-M3-A07** · Oscilações · 18 min · leitura: Nussenzveig, vol. 2, oscilador harmônico; Halliday, vol. 2.
 - **FIS-M3-A08** · Ondas e som · 18 min · leitura: Nussenzveig, vol. 2, ondas e som; Halliday, vol. 2.
 - **FIS-M3-A09** · Termodinâmica · 20 min · leitura: Nussenzveig, vol. 2, termodinâmica; Halliday, vol. 2.
 
-### Módulo 4 · Eletromagnetismo · Física III (2º ano)
+### Disciplina 4 · Eletromagnetismo · Física III (2º ano)
 
 - **FIS-M4-A10** · Campo elétrico e lei de Gauss · 20 min · leitura: Halliday, vol. 3, lei de Gauss e potencial; Nussenzveig, vol. 3.
 - **FIS-M4-A11** · Circuitos, magnetismo e indução · 18 min · leitura: Halliday, vol. 3, circuitos, campos magnéticos e indução.
 - **FIS-M4-A12** · Equações de Maxwell e ótica · 20 min · leitura: Halliday, vol. 4; Nussenzveig, vols. 3 e 4.
 
-### Módulo 5 · Física moderna · Física IV (2º e 3º ano)
+### Disciplina 5 · Física moderna · Física IV (2º e 3º ano)
 
 - **FIS-M5-A13** · Relatividade restrita · 20 min · leitura: Tipler e Llewellyn, Física Moderna, relatividade; Nussenzveig, vol. 4.
 - **FIS-M5-A14** · Origens da física quântica · 20 min · leitura: Eisberg e Resnick, Física Quântica; Tipler e Llewellyn.
 - **FIS-M5-A15** · Átomos, núcleos e partículas · 18 min · leitura: Tipler e Llewellyn, Física Moderna; Eisberg e Resnick.
 
-### Módulo 6 · Fim da graduação (3º e 4º ano)
+### Disciplina 6 · Física avançada: analítica, quântica e estatística (3º e 4º ano)
 
 - **FIS-M6-A16** · Mecânica analítica: Lagrange e Hamilton · 22 min · leitura: Taylor, Mecânica Clássica; Marion e Thornton, Dinâmica Clássica de Partículas e Sistemas.
 - **FIS-M6-A17** · Mecânica quântica · 22 min · leitura: Griffiths, Mecânica Quântica; Eisberg e Resnick para revisar a base.
@@ -58,37 +58,37 @@ Monitoria de física do básico ao fim da graduação: mecânica, ondas, termodi
 
 Monitoria de matemática do pré-cálculo ao fim da graduação: cálculo, álgebra linear, equações diferenciais e métodos matemáticos.
 
-### Módulo 1 · Pré-cálculo (Pré-universitário)
+### Disciplina 1 · Pré-cálculo (Pré-universitário)
 
 - **MAT-M1-A01** · Funções e gráficos · 14 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 1.
 - **MAT-M1-A02** · Trigonometria · 16 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 3.
 - **MAT-M1-A03** · Exponenciais e logaritmos · 15 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 2.
 
-### Módulo 2 · Cálculo I (1º ano)
+### Disciplina 2 · Cálculo I (1º ano)
 
 - **MAT-M2-A04** · Limites e continuidade · 18 min · leitura: Guidorizzi, vol. 1; Stewart, vol. 1.
 - **MAT-M2-A05** · Derivadas · 20 min · leitura: Stewart, vol. 1; Guidorizzi, vol. 1.
 - **MAT-M2-A06** · Integrais · 20 min · leitura: Stewart, vol. 1; Guidorizzi, vol. 1.
 
-### Módulo 3 · Cálculo II e III (1º e 2º ano)
+### Disciplina 3 · Cálculo II e III (1º e 2º ano)
 
 - **MAT-M3-A07** · Sequências e séries · 18 min · leitura: Stewart, vol. 2; Guidorizzi, vol. 4.
 - **MAT-M3-A08** · Funções de várias variáveis · 20 min · leitura: Stewart, vol. 2; Guidorizzi, vols. 2 e 3.
 - **MAT-M3-A09** · Cálculo vetorial · 20 min · leitura: Stewart, vol. 2.
 
-### Módulo 4 · Álgebra linear (1º e 2º ano)
+### Disciplina 4 · Álgebra linear (1º e 2º ano)
 
 - **MAT-M4-A10** · Matrizes e sistemas lineares · 18 min · leitura: Boldrini, Álgebra Linear; Strang, Introduction to Linear Algebra.
 - **MAT-M4-A11** · Espaços vetoriais e transformações lineares · 18 min · leitura: Boldrini, Álgebra Linear; Strang.
 - **MAT-M4-A12** · Autovalores e autovetores · 20 min · leitura: Boldrini; Strang.
 
-### Módulo 5 · Equações diferenciais (2º ano)
+### Disciplina 5 · Equações diferenciais (2º ano)
 
 - **MAT-M5-A13** · EDOs de primeira ordem · 18 min · leitura: Boyce e DiPrima.
 - **MAT-M5-A14** · EDOs lineares de segunda ordem · 20 min · leitura: Boyce e DiPrima.
 - **MAT-M5-A15** · Transformada de Laplace e sistemas · 18 min · leitura: Boyce e DiPrima.
 
-### Módulo 6 · Métodos matemáticos (3º e 4º ano)
+### Disciplina 6 · Métodos matemáticos (3º e 4º ano)
 
 - **MAT-M6-A16** · Séries e transformada de Fourier · 20 min · leitura: Butkov, Física Matemática.
 - **MAT-M6-A17** · Equações diferenciais parciais · 20 min · leitura: Butkov; Boyce e DiPrima, capítulos de EDP.
@@ -109,25 +109,25 @@ Monitoria de matemática do pré-cálculo ao fim da graduação: cálculo, álge
 
 Para quem faz Exatas: astronomia de posição, mecânica celeste, radiação, estrelas, galáxias e cosmologia, com as contas de verdade.
 
-### Módulo 1 · Astronomia de posição (Básico)
+### Disciplina 1 · Astronomia de posição (Básico)
 
 - **AST-M1-A01** · Esfera celeste e coordenadas · 16 min · leitura: Kepler e Saraiva, Astronomia e Astrofísica, sistemas de coordenadas.
 - **AST-M1-A02** · Tempo, estações e calendário · 14 min · leitura: Kepler e Saraiva, movimento anual do Sol e estações.
 - **AST-M1-A03** · Lua, eclipses e marés · 16 min · leitura: Kepler e Saraiva, fases da Lua, eclipses e marés.
 
-### Módulo 2 · Mecânica celeste (Intermediário)
+### Disciplina 2 · Mecânica celeste (Intermediário)
 
 - **AST-M2-A04** · Leis de Kepler e gravitação · 18 min · leitura: Kepler e Saraiva, leis de Kepler e gravitação; Carroll e Ostlie, capítulo de mecânica celeste.
 - **AST-M2-A05** · Órbitas, energia e manobras · 18 min · leitura: Carroll e Ostlie, mecânica celeste; Taylor, Mecânica Clássica, forças centrais.
 - **AST-M2-A06** · Exoplanetas e como encontrá-los · 16 min · leitura: Carroll e Ostlie, sistemas planetários extrassolares.
 
-### Módulo 3 · Radiação e estrelas (Intermediário)
+### Disciplina 3 · Radiação e estrelas (Intermediário)
 
 - **AST-M3-A07** · Radiação e espectros · 18 min · leitura: Kepler e Saraiva, radiação; Carroll e Ostlie, espectros estelares.
 - **AST-M3-A08** · Estrutura e evolução das estrelas · 20 min · leitura: Carroll e Ostlie, interiores e evolução estelar; Kepler e Saraiva.
 - **AST-M3-A09** · Anãs brancas, estrelas de nêutrons e buracos negros · 18 min · leitura: Carroll e Ostlie, objetos compactos; Kepler e Saraiva.
 
-### Módulo 4 · Galáxias e cosmologia (Avançado)
+### Disciplina 4 · Galáxias e cosmologia (Avançado)
 
 - **AST-M4-A10** · A Via Láctea e as galáxias · 18 min · leitura: Carroll e Ostlie, a Via Láctea e a natureza das galáxias.
 - **AST-M4-A11** · A expansão do universo · 18 min · leitura: Ryden, Introduction to Cosmology; Kepler e Saraiva, cosmologia.

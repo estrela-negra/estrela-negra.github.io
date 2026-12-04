@@ -26,7 +26,7 @@ CURSOS["fisica"] = {
         ("Lições de Física de Feynman", "Richard P. Feynman, Robert Leighton e Matthew Sands", "Bookman", "Para ler junto com tudo e ganhar intuição."),
     ],
     "modulos": [
-        {"t": "Fundamentos", "nivel": "Pré-universitário", "aulas": [
+        {"t": "Fundamentos de física", "nivel": "Pré-universitário", "aulas": [
             A("Medidas, unidades e análise dimensional", 14, [
                 "Toda medida é um número com unidade. O Sistema Internacional tem sete unidades de base (metro, quilograma, segundo, ampere, kelvin, mol e candela) e, desde 2019, todas são definidas a partir de constantes da natureza com valor fixo, como a velocidade da luz e a constante de Planck.",
                 "A análise dimensional é a ferramenta mais barata da física: os dois lados de uma equação precisam ter as mesmas dimensões. Se a conta dá metros de um lado e segundos do outro, há erro. Ela também ajuda a adivinhar a forma de uma lei antes de deduzi-la.",
@@ -141,7 +141,7 @@ CURSOS["fisica"] = {
                 ("1 g de iodo-131 (meia-vida de 8 dias). Quanto sobra após 24 dias?", "Três meias-vidas: 1/8 g = 0,125 g."),
                 "Tipler e Llewellyn, Física Moderna; Eisberg e Resnick."),
         ]},
-        {"t": "Fim da graduação", "nivel": "3º e 4º ano", "aulas": [
+        {"t": "Física avançada: analítica, quântica e estatística", "nivel": "3º e 4º ano", "aulas": [
             A("Mecânica analítica: Lagrange e Hamilton", 22, [
                 "A lagrangiana é " + F("L = T − V") + ". O princípio de Hamilton diz que a trajetória real torna a ação estacionária, o que leva às equações de Euler-Lagrange " + F("d/dt(∂L/∂q̇) − ∂L/∂q = 0") + ". Coordenadas generalizadas eliminam as forças de vínculo.",
                 "A hamiltoniana " + F("H = Σpq̇ − L") + " gera as equações " + F("q̇ = ∂H/∂p") + " e " + F("ṗ = −∂H/∂q") + ", que descrevem o movimento no espaço de fase.",
