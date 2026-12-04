@@ -144,3 +144,32 @@ img{max-width:100%;height:auto}
   .w{padding-left:18px;padding-right:18px}
 }
 @media (max-width:700px){[style*="--bgm"]{background-image:var(--bgm)!important}}
+/* ---- barra do topo mais compacta (04/12/2026, pedido do Bruno: "otimize essa barra, ela está ficando sem espaço e o 'mais' está ficando meio pra cima") ---- */
+@media (min-width:821px){
+  .nav{gap:20px}
+  .nav .menu{gap:24px;letter-spacing:.16em;flex:1 1 auto;justify-content:center;min-width:0}
+  .nav .menu>a,.nav .mais summary{font-size:11px;letter-spacing:.16em;line-height:1}
+  /* "Mais" na mesma linha das outras palavras, seta ao lado e não embaixo */
+  .nav .mais{display:flex;align-items:center}
+  .nav .mais summary{display:inline-flex;align-items:center;white-space:nowrap}
+  .nav .mais summary:after{margin:0 0 3px 7px;flex:none}
+  /* ícones do lado direito menores e juntos */
+  .nav>.soc{gap:6px}
+  .nav>.soc a{width:32px;height:32px}
+  .nav>.soc a svg{width:14px;height:14px}
+  .nav .ux-lupa,.nav [data-ux-busca]{width:32px;height:32px}
+  .nav>.en-lang{margin-left:4px}
+}
+/* telas médias: sai o trio de redes do topo (continua no rodapé e no menu do celular) */
+@media (min-width:821px) and (max-width:1360px){
+  .nav>.soc{display:none}
+  .nav .menu{gap:18px;letter-spacing:.12em}
+  .nav .menu>a,.nav .mais summary{letter-spacing:.12em}
+}
+@media (min-width:821px) and (max-width:1060px){
+  .nav{gap:14px}
+  .nav .logo{margin-right:6px!important}
+  .nav .menu{gap:13px;letter-spacing:.07em}
+  .nav .menu>a,.nav .mais summary{font-size:10.5px;letter-spacing:.07em}
+  .nav .mais{margin-right:8px}
+}
