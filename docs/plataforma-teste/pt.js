@@ -136,11 +136,62 @@
   }
 
   // ---------- catálogo de disciplinas (Início e Disciplinas)
+  // ---------- capas das disciplinas: um diagrama em traço fino por assunto, no céu escuro do site (240 × 120)
+  function P(f, a, b, n) { var s = ""; for (var k = 0; k <= n; k++) { var x = a + (b - a) * k / n, y = f(x); s += (k ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); } return s; }
+  function seta(x1, y1, x2, y2, cl) {
+    var a = Math.atan2(y2 - y1, x2 - x1), h = 7, p = function (d) { return (x2 - h * Math.cos(a + d)).toFixed(1) + " " + (y2 - h * Math.sin(a + d)).toFixed(1); };
+    return '<path class="' + cl + '" d="M' + x1 + " " + y1 + "L" + x2 + " " + y2 + "M" + p(.45) + "L" + x2 + " " + y2 + "L" + p(-.45) + '"/>';
+  }
+  var CAPA = {
+    "fundamentos-de-fisica": function () { var s = ""; for (var i = 0; i < 9; i++) for (var j = 0; j < 4; j++) s += '<circle class="k4" cx="' + (40 + i * 20) + '" cy="' + (30 + j * 20) + '" r=".9"/>';
+      return s + seta(60, 90, 170, 34, "k2") + seta(60, 90, 170, 90, "k1") + seta(170, 90, 170, 34, "k1") + '<path class="k1 tr" d="M160 90V80H170"/>'; },
+    "mecanica-fisica-i": function () { var s = '<path class="k1" d="M20 100H220"/><path class="k1 tr" d="M30 100Q120 -40 210 100"/>';
+      for (var k = 1; k < 8; k++) { var t = k / 8, x = 30 + 180 * t, y = 100 - 140 * t * (1 - t); s += '<circle class="k3" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (2 + k * .2) + '"/>'; }
+      return s + seta(30, 100, 62, 62, "k2"); },
+    "oscilacoes-ondas-e-calor-fisica-ii": function () { return '<path class="k1 tr" d="M20 60H220"/>' + '<path class="k1" d="' + P(function (x) { return 60 - 18 * Math.sin((x - 20) / 12); }, 20, 220, 120) + '"/>'
+      + '<path class="k2" d="' + P(function (x) { return 60 - 38 * Math.exp(-(x - 20) / 160) * Math.sin((x - 20) / 18); }, 20, 220, 120) + '"/>'; },
+    "eletromagnetismo-fisica-iii": function () { var s = ""; for (var k = -3; k <= 3; k++) if (k) s += '<path class="' + (Math.abs(k) === 1 ? "k2" : "k1") + '" d="M78 60Q120 ' + (60 + k * 26) + ' 162 60"/>';
+      return s + '<path class="k1" d="M30 60H78M162 60H210"/><circle class="k3" cx="78" cy="60" r="7"/><circle class="k5" cx="162" cy="60" r="7"/>'; },
+    "fisica-moderna-fisica-iv": function () { return [0, 60, 120].map(function (r, i) { return '<ellipse class="' + (i ? "k1" : "k2") + '" cx="120" cy="60" rx="74" ry="20" transform="rotate(' + r + ' 120 60)"/>'; }).join("")
+      + '<circle class="k3" cx="120" cy="60" r="6"/><circle class="k4" cx="194" cy="60" r="3"/>'; },
+    "fisica-avancada-analitica-quantica-e-estatistica": function () { var g = function (x) { return Math.exp(-Math.pow((x - 120) / 38, 2)); };
+      return '<path class="k1" d="M20 92H220"/><path class="k1 tr" d="' + P(function (x) { return 92 - 62 * g(x); }, 20, 220, 100) + '"/><path class="k2" d="' + P(function (x) { return 92 - 62 * g(x) * (0.5 + 0.5 * Math.cos((x - 120) / 5)); }, 20, 220, 260) + '"/>'; },
+    "pre-calculo": function () { var a = -0.65, x = 120 + 40 * Math.cos(a), y = 60 + 40 * Math.sin(a);
+      return '<path class="k1" d="M60 60H180M120 12V108"/><circle class="k1" cx="120" cy="60" r="40"/><path class="k2" d="M120 60L' + x.toFixed(1) + " " + y.toFixed(1) + '"/><path class="k1 tr" d="M' + x.toFixed(1) + " " + y.toFixed(1) + "V60M" + x.toFixed(1) + " " + y.toFixed(1) + 'H120"/><path class="k2" d="M134 60A14 14 0 0 0 ' + (120 + 14 * Math.cos(a)).toFixed(1) + " " + (60 + 14 * Math.sin(a)).toFixed(1) + '"/><circle class="k3" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.5"/>'; },
+    "calculo-i": function () { var f = function (x) { return 70 - 34 * Math.sin((x - 30) / 34); }, x0 = 118, d = -Math.cos((x0 - 30) / 34);
+      return '<path class="k1" d="M20 104H220M30 112V14"/><path class="k1" d="' + P(f, 30, 215, 120) + '"/><path class="k2" d="M' + (x0 - 60) + " " + (f(x0) - 60 * d).toFixed(1) + "L" + (x0 + 60) + " " + (f(x0) + 60 * d).toFixed(1) + '"/><circle class="k3" cx="' + x0 + '" cy="' + f(x0).toFixed(1) + '" r="3.5"/>'; },
+    "calculo-ii-e-iii": function () { var f = function (x) { return 100 - 64 * Math.exp(-Math.pow((x - 125) / 55, 2)); }, s = '<path class="k1" d="M20 100H220"/>';
+      for (var x = 45; x < 205; x += 16) s += '<path class="k5r" d="M' + x + " 100V" + f(x + 8).toFixed(1) + "H" + (x + 16) + 'V100"/>';
+      return s + '<path class="k1" d="' + P(f, 20, 220, 100) + '"/>'; },
+    "algebra-linear": function () { var s = "", u = [26, -9], v = [9, 22], o = [70, 88];
+      for (var i = -2; i <= 5; i++) s += '<path class="k1 fino" d="M' + (o[0] + i * u[0] - 3 * v[0]) + " " + (o[1] + i * u[1] - 3 * v[1]) + "L" + (o[0] + i * u[0] + 1 * v[0]) + " " + (o[1] + i * u[1] + 1 * v[1]) + '"/>';
+      for (var j = -3; j <= 1; j++) s += '<path class="k1 fino" d="M' + (o[0] - 2 * u[0] + j * v[0]) + " " + (o[1] - 2 * u[1] + j * v[1]) + "L" + (o[0] + 5 * u[0] + j * v[0]) + " " + (o[1] + 5 * u[1] + j * v[1]) + '"/>';
+      return s + '<path class="k5" d="M70 88L96 79L105 101L79 110Z" opacity=".35"/>' + seta(70, 88, 122, 70, "k2") + seta(70, 88, 79, 110, "k2"); },
+    "equacoes-diferenciais": function () { var s = ""; for (var x = 30; x <= 210; x += 18) for (var y = 22; y <= 100; y += 16) { var m = (y - 60) / 40 - (x - 120) / 160, a = Math.atan(m), dx = 5 * Math.cos(a), dy = 5 * Math.sin(a);
+        s += '<path class="k1 fino" d="M' + (x - dx).toFixed(1) + " " + (y - dy).toFixed(1) + "L" + (x + dx).toFixed(1) + " " + (y + dy).toFixed(1) + '"/>'; }
+      return s + '<path class="k2" d="' + P(function (x) { return 60 + 30 * Math.sin((x - 20) / 50) - (x - 120) / 8; }, 20, 220, 80) + '"/>'; },
+    "metodos-matematicos": function () { var sq = function (x) { return Math.sin((x - 20) / 20) >= 0 ? 36 : 84; }, fo = function (x) { var t = (x - 20) / 20, s = 0; for (var k = 1; k <= 7; k += 2) s += Math.sin(k * t) / k; return 60 - 30 * s; };
+      return '<path class="k1 tr" d="' + P(sq, 20, 220, 400) + '"/><path class="k2" d="' + P(fo, 20, 220, 240) + '"/>'; },
+    "astronomia-de-posicao": function () { return '<circle class="k1" cx="120" cy="60" r="46"/><ellipse class="k1" cx="120" cy="60" rx="46" ry="12"/><ellipse class="k1 tr" cx="120" cy="60" rx="15" ry="46"/><ellipse class="k2" cx="120" cy="60" rx="46" ry="12" transform="rotate(-23 120 60)"/><circle class="k3" cx="162" cy="43" r="3.5"/><path class="k1" d="M120 6V14M120 106V114"/>'; },
+    "mecanica-celeste": function () { var e = function (t) { return [120 + 82 * Math.cos(t), 60 + 38 * Math.sin(t)]; }, A = e(-.35), Bp = e(.35), Cq = e(2.6), D = e(3.1);
+      return '<path class="k5r" d="M51 60L' + A.join(" ") + "A82 38 0 0 1 " + Bp.join(" ") + 'Z"/><path class="k5r" d="M51 60L' + Cq.join(" ") + "A82 38 0 0 1 " + D.join(" ") + 'Z"/><ellipse class="k1" cx="120" cy="60" rx="82" ry="38"/><circle class="k3" cx="51" cy="60" r="6"/><circle class="k4" cx="' + A[0].toFixed(1) + '" cy="' + A[1].toFixed(1) + '" r="3"/>'; },
+    "radiacao-e-estrelas": function () { var B = function (l, T) { return 1 / (Math.pow(l, 5) * (Math.exp(14388 / (l * T)) - 1)); }, mx = B(2898 / 7000, 7000), s = '<path class="k1" d="M20 104H220M20 112V14"/>';
+      [3500, 5000, 7000].forEach(function (T, i) { s += '<path class="' + (i === 2 ? "k2" : "k1") + '" d="' + P(function (x) { return 104 - 82 * B(0.1 + (x - 20) / 200 * 2.4, T) / mx; }, 21, 220, 160) + '"/>'; });
+      return s; },
+    "galaxias-e-cosmologia": function () { var s = ""; for (var arm = 0; arm < 2; arm++) { var d = ""; for (var t = 0; t <= 9.4; t += .12) { var r = 4 * Math.exp(.3 * t), a = t + arm * Math.PI; d += (t ? "L" : "M") + (120 + r * Math.cos(a)).toFixed(1) + " " + (60 + .5 * r * Math.sin(a)).toFixed(1); } s += '<path class="' + (arm ? "k1" : "k2") + '" d="' + d + '"/>'; }
+      return s + '<circle class="k3" cx="120" cy="60" r="5"/>'; }
+  };
+  function capa(c, mi, larga) {
+    var m = C[c].modulos[mi], h = 0; for (var i = 0; i < m.slug.length; i++) h = (h * 31 + m.slug.charCodeAt(i)) >>> 0;
+    var ceu = ""; for (var k = 0; k < 22; k++) { h = (h * 1103515245 + 12345) >>> 0; var x = h % 240; h = (h * 1103515245 + 12345) >>> 0; ceu += '<circle class="k4" cx="' + x + '" cy="' + (h % 120) + '" r="' + (k % 5 ? .5 : .9) + '" opacity="' + (k % 3 ? .35 : .7) + '"/>'; }
+    var desenho = (CAPA[m.slug] || CAPA["galaxias-e-cosmologia"])();
+    return '<div class="capa' + (larga ? " larga" : "") + '"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid ' + (larga ? "slice" : "meet") + '" aria-hidden="true">' + ceu + desenho + '</svg><span class="capa-n">' + esc(C[c].sigla) + " · " + ("0" + (mi + 1)).slice(-2) + "</span></div>";
+  }
   function cardDisc(d) {
     var c = d.c, m = d.m, f = eu ? discFeitas(c, d.mi) : 0, pct = Math.round(100 * f / m.n), aulas = C[c].aulas.slice(m.ini - 1, m.ini - 1 + m.n);
     var q = norm([m.t, m.nivel, C[c].area, C[c].nome].concat(aulas.map(function (a) { return a[0]; })).join(" "));
     var min = aulas.reduce(function (s, a) { return s + a[1]; }, 0);
-    return '<a class="disc a-' + c + '" href="' + discUrl(c, d.mi) + '" data-q="' + esc(q) + '" data-c="' + c + '"><span class="niv">' + esc(m.nivel) + "</span>"
+    return '<a class="disc a-' + c + '" href="' + discUrl(c, d.mi) + '" data-q="' + esc(q) + '" data-c="' + c + '">' + capa(c, d.mi) + '<span class="niv">' + esc(m.nivel) + "</span>"
       + "<b>" + esc(m.t) + '</b><small class="disc-m">' + pl(m.n, "aula") + " · " + dur(min) + '</small><span class="achou"></span>'
       + '<div class="disc-f"><div class="p"><i style="width:' + pct + '%"></i></div><span>' + (f === m.n ? "Concluída" : f ? f + "/" + m.n : "Começar →") + "</span></div></a>";
   }
@@ -284,7 +335,7 @@
     var lista = "";
     for (var j = m.ini; j < m.ini + m.n; j++) { var a = x.aulas[j - 1], ok = feita(c, j); lista += '<a class="tarefa' + (ok ? " feita" : "") + '" href="' + aulaUrl(c, j) + '"><span class="ok"></span><div><b>' + esc(a[0]) + "</b><small>Aula " + (j - m.ini + 1) + " de " + m.n + " · " + a[1] + " min" + (a[3] ? " · com vídeo" : "") + '</small></div><span class="tag t-aula">' + (ok ? "Feita" : "+" + LUZ_AULA) + "</span></a>"; }
     var irmas = x.modulos.map(function (mm, k) { return '<a class="' + (k === MI ? "on" : "") + '" href="' + discUrl(c, k) + '"><span>' + (k + 1) + "</span>" + esc(mm.t) + "<i>" + discFeitas(c, k) + "/" + mm.n + "</i></a>"; }).join("");
-    main.innerHTML = '<div class="disc-cab a-' + c + '"><div><span class="rot"><i class="dot"></i>' + esc(x.area) + " · " + esc(m.nivel) + " · disciplina " + (MI + 1) + " de " + x.modulos.length + "</span><h2>" + esc(m.t) + "</h2><p>" + pl(m.n, "aula") + " · " + esc(x.prof) + " · " + f + " de " + m.n + ' feitas</p><div class="xp"><i style="width:' + Math.round(100 * f / m.n) + '%"></i></div></div>'
+    main.innerHTML = '<div class="a-' + c + '">' + capa(c, MI, true) + '</div><div class="disc-cab a-' + c + '"><div><span class="rot"><i class="dot"></i>' + esc(x.area) + " · " + esc(m.nivel) + " · disciplina " + (MI + 1) + " de " + x.modulos.length + "</span><h2>" + esc(m.t) + "</h2><p>" + pl(m.n, "aula") + " · " + esc(x.prof) + " · " + f + " de " + m.n + ' feitas</p><div class="xp"><i style="width:' + Math.round(100 * f / m.n) + '%"></i></div></div>'
       + '<div class="pt-acoes"><a class="bt" href="' + aulaUrl(c, prox || m.ini) + '">' + (f === m.n ? "Rever a 1ª aula" : f ? "Continuar" : "Começar") + '</a><a class="bt lin" href="#livros">Livros</a></div></div>'
       + '<div class="disc-corpo"><section class="card"><h3>Aulas <small>cada uma vale +' + LUZ_AULA + " de luz</small></h3>" + lista + "</section>"
       + '<div><section class="card"><h3>' + esc(x.nome) + '</h3><nav class="irmas">' + irmas + '</nav></section><section class="card" id="livros"><h3>Livros indicados <small><a href="' + R + 'bibliografia/#b-' + c + '">ver toda a bibliografia</a></small></h3>' + livros(c) + "</section></div></div>";
