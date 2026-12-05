@@ -2,9 +2,9 @@ reels: 23
 slug: kamooalewa-quase-lua
 chapeu: Asteroides
 titulo: Kamoʻoalewa, a quase-lua da Terra, é um pedaço da Lua? O que mudou em 2026
-linha_fina: A sonda chinesa Tianwen-2 chegou em julho ao asteroide de cerca de 20 metros que acompanha a Terra em volta do Sol. No mesmo ano, observações do James Webb enfraqueceram a hipótese de que ele seria um estilhaço lunar. Só a amostra, prevista para novembro de 2027, deve encerrar a dúvida.
+linha_fina: A sonda chinesa Tianwen-2 chegou em julho ao asteroide de cerca de 20 metros que acompanha a Terra em volta do Sol. No mesmo ano, observações do James Webb enfraqueceram a hipótese de que ele seria um estilhaço lunar. Em 5 de dezembro, a sonda fez a primeira coleta de amostra; só a análise desse material, que deve chegar à Terra até o fim de 2027, deve encerrar a dúvida.
 data: 2026-11-26
-certeza: Chegada da sonda, tamanho (cerca de 20 m) e rotação (cerca de 28 min): confirmados. Origem lunar: hipótese em debate, hoje minoritária. Origem no cinturão de asteroides: favorecida por estudos de 2026, sem consenso sobre a composição. Coleta até abril de 2027, retorno em novembro de 2027 e chegada a um cometa por volta de 2035: plano.
+certeza: Primeira coleta em 5/12/2026, às 11h59 de Pequim, confirmada pela CNSA (massa não divulgada). Chegada da sonda, tamanho (cerca de 20 m) e rotação (cerca de 28 min): confirmados. Origem lunar: hipótese em debate, hoje minoritária. Origem no cinturão de asteroides: favorecida por estudos de 2026, sem consenso sobre a composição. Coleta até abril de 2027, retorno até o fim de 2027 (o plano anterior citava novembro) e chegada a um cometa por volta de 2035: plano.
 ---
 No começo de julho de 2026, a sonda chinesa Tianwen-2 chegou a cerca de 20 quilômetros do asteroide 469219 Kamoʻoalewa e fez a primeira foto de perto. A Administração Espacial Nacional da China (CNSA) anunciou a chegada em 6 de julho, depois de cerca de 400 dias de voo e 1 bilhão de quilômetros percorridos. O alvo é um bloco de rocha de uns 20 metros que acompanha a Terra em volta do Sol há cerca de um século. Durante anos, a principal suspeita sobre a origem dele foi a Lua. Em 2026, essa hipótese perdeu força.
 
@@ -36,13 +36,20 @@ A gravidade é tão fraca que a nave não orbita o asteroide no sentido usual: v
 
 Por isso a Tianwen-2 leva três modos de coleta. No primeiro, a nave paira sobre um ponto, girando junto com o asteroide, e um braço robótico alcança o chão. No segundo, ela encosta por alguns segundos e sai, como fizeram a japonesa Hayabusa2 e a americana OSIRIS-REx. No terceiro, quatro braços com brocas se agarram à rocha. Até 24 de novembro de 2026, a China não havia anunciado qual método usará nem se a coleta já ocorreu. A última declaração oficial localizada, de 13 de outubro, dizia que a sonda acompanhava o asteroide e se preparava para a coleta e o retorno. Como a China costuma anunciar essas etapas depois de concluídas, a ausência de anúncio não significa que a coleta não aconteceu.
 
+## A primeira coleta, em 5 de dezembro
+
+Às 11h59 de Pequim do sábado, 5 de dezembro de 2026 (0h59 em Brasília), a Tianwen-2 tocou o Kamoʻoalewa e recolheu a primeira amostra, segundo a CNSA, em comunicado divulgado pela agência oficial Xinhua. A nave partiu de 30 metros de altura e, com navegação autônoma, igualou a própria rotação e orientação às do asteroide antes de descer na vertical até o ponto escolhido. O coletor usa escovas e jatos de gás em alta velocidade para soltar e coletar material da superfície antes de a nave subir de novo. As imagens da câmera que acompanha a operação confirmaram que havia material recolhido.
+
+A CNSA descreve o Kamoʻoalewa como o menor corpo celeste em que uma missão já fez coleta. Como ele tem rotação complexa, a equipe preferiu decidir durante o voo: acompanhou a rotação, testou estratégias em simulações no solo e fez descidas de ensaio a várias altitudes antes da tentativa. A quantidade recolhida não foi divulgada. Segundo a agência, a missão fará novas coletas e observações enquanto a segurança da nave permitir, até iniciar a volta em abril de 2027. É a terceira coleta de material fora da Terra feita pela China, depois das missões lunares Chang'e-5 e Chang'e-6.
+
 ## O que vem pela frente
 
-Pelo plano, a coleta ocorre até abril de 2027 e a cápsula volta à Terra no fim de novembro de 2027. A meta mais citada é de pelo menos 100 gramas de amostra. Depois, a nave seguirá para o 311P/PANSTARRS, um cometa do cinturão principal, com chegada prevista para o início de 2035.
+Pelo plano, as coletas seguem até abril de 2027; a CNSA diz que a cápsula deve entregar as amostras na Terra até o fim de 2027 (o plano divulgado antes falava em novembro). A meta mais citada é de pelo menos 100 gramas de amostra. Depois, a nave seguirá para o 311P/PANSTARRS, um cometa do cinturão principal, com chegada prevista para o cerca de 2035.
 
-A amostra deve decidir a questão. Comparadas com as rochas lunares já trazidas pelas missões Apollo e Chang'e, as medidas de laboratório podem mostrar se o Kamoʻoalewa é um fragmento da Lua, talvez da face oculta, ou um asteroide comum que ficou preso nessa dança com a Terra.
+A análise da amostra deve resolver a questão. Comparadas com as rochas lunares já trazidas pelas missões Apollo e Chang'e, as medidas de laboratório podem mostrar se o Kamoʻoalewa é um fragmento da Lua, talvez da face oculta, ou um asteroide comum que ficou preso na vizinhança da Terra.
 
 ## Fontes
+- Xinhua/CNSA, China's Tianwen-2 probe conducts first asteroid sampling (5/12/2026): https://english.news.cn/20261205/b8251b9b5c9f4b3ea0830bd9cb4f60a5/c.html
 - CNSA, chegada da Tianwen-2 ao asteroide (6/7/2026): https://www.cnsa.gov.cn/n6758823/n6758838/c10760422/content.html
 - Science and Technology Daily, declaração da CASC (13/10/2026): https://www.stdaily.com/web/gdxw/2026-10/13/content_595309.html
 - NASA/JPL, Small Asteroid Is Earth's Constant Companion (2016): https://www.jpl.nasa.gov/news/small-asteroid-is-earths-constant-companion/
