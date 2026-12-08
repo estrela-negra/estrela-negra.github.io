@@ -72,27 +72,60 @@ Monitoria de física do básico ao fim da graduação: mecânica, ondas, termodi
 - **FIS-M6-A46** · Instrumentos e circuitos: multímetro, osciloscópio, circuito RC e ponte de Wheatstone · 30 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 3, caps. 26 (resistência) e 27 (circuitos, amperímetro e voltímetro, circuitos RC).
 - **FIS-M6-A47** · Laboratório de eletromagnetismo: campo de bobina com sensor Hall, indução e razão e/m · 30 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 3, caps. 28 (descoberta do elétron e efeito Hall), 29 (campo de bobina) e 30 (indução).
 
-### Disciplina 7 · Física moderna · Física IV (2º e 3º ano)
+### Disciplina 7 · Circuitos elétricos (2º e 3º ano)
 
-- **FIS-M7-A48** · Relatividade restrita · 30 min · leitura: Tipler & Llewellyn, Física Moderna, capítulos de relatividade; Halliday/Resnick/Walker, vol. 4, capítulo de relatividade; Nussenzveig, vol. 4, capítulos finais.
-- **FIS-M7-A49** · Dinâmica relativística e E = mc² · 28 min · leitura: Tipler & Llewellyn, Física Moderna, cap. 2 (Relatividade II); Halliday/Resnick/Walker, vol. 4, cap. 37 (momento e energia); Griffiths, Eletrodinâmica, cap. 12 (mecânica relativística).
-- **FIS-M7-A50** · Corpo negro e efeito fotoelétrico · 28 min · leitura: Tipler & Llewellyn, Física Moderna, capítulo de radiação térmica e fotoelétrico; Eisberg & Resnick, Física Quântica, capítulos 1 e 2; Halliday/Resnick/Walker, vol. 4, capítulo de fótons e ondas de matéria.
-- **FIS-M7-A51** · Átomo de Bohr e espectros · 28 min · leitura: Tipler & Llewellyn, Física Moderna, capítulo do modelo de Bohr; Eisberg & Resnick, Física Quântica, capítulo 4; Halliday/Resnick/Walker, vol. 4, capítulo sobre átomos.
-- **FIS-M7-A52** · Raios X, efeito Compton e criação de pares · 30 min · leitura: Tipler & Llewellyn, Física Moderna, cap. 3 (raios X e efeito Compton) e cap. 4 (espectros de raios X); Eisberg & Resnick, Física Quântica, cap. 2 (fótons).
-- **FIS-M7-A53** · Dualidade onda-partícula e ondas de matéria · 28 min · leitura: Tipler & Llewellyn, Física Moderna, capítulos de propriedades ondulatórias da matéria; Eisberg & Resnick, Física Quântica, capítulos 3 e 5; Griffiths, Mecânica Quântica, capítulo 1.
-- **FIS-M7-A54** · Núcleo e radioatividade · 30 min · leitura: Tipler & Llewellyn, Física Moderna, capítulos de física nuclear; Halliday/Resnick/Walker, vol. 4, capítulo de física nuclear; Eisberg & Resnick, Física Quântica, capítulo 15.
-- **FIS-M7-A55** · Partículas elementares e o Modelo Padrão · 30 min · leitura: Tipler & Llewellyn, Física Moderna, cap. 12 (física de partículas); Halliday/Resnick/Walker, vol. 4, cap. 44 (quarks, léptons e o big bang); Eisberg & Resnick, Física Quântica, caps. 17 e 18.
+- **FIS-M7-A48** · Grandezas elétricas, leis de Kirchhoff e associações · 28 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 1 e 2 (Conceitos básicos; Leis básicas).
+- **FIS-M7-A49** · Análise nodal e análise de malhas · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 3 (Métodos de análise).
+- **FIS-M7-A50** · Teoremas de Thévenin, Norton e superposição · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 4 (Teoremas de circuitos).
+- **FIS-M7-A51** · Capacitores, indutores e circuitos de 1ª ordem · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 6 (Capacitores e indutores) e cap. 7 (Circuitos de primeira ordem).
+- **FIS-M7-A52** · Circuitos de 2ª ordem: RLC e amortecimento · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 8 (Circuitos de segunda ordem).
+- **FIS-M7-A53** · Regime senoidal e fasores · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 9 (Senoides e fasores) e cap. 10 (Análise em regime estacionário senoidal).
+- **FIS-M7-A54** · Potência em CA e fator de potência · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 11 (Análise de potência em CA).
+- **FIS-M7-A55** · Resposta em frequência, filtros e amplificador operacional · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 5 (Amplificadores operacionais) e cap. 14 (Resposta de frequência).
 
-### Disciplina 8 · Física avançada: analítica, quântica e estatística (3º e 4º ano)
+### Disciplina 8 · Termodinâmica (2º ano)
 
-- **FIS-M8-A56** · Mecânica Lagrangiana e Hamiltoniana · 30 min · leitura: Taylor, Mecânica Clássica, capítulos de cálculo variacional, mecânica lagrangiana e hamiltoniana; Nussenzveig, vol. 1, capítulos de dinâmica; Griffiths, Mecânica Quântica, capítulo 1 (comutadores).
-- **FIS-M8-A57** · Pequenas oscilações e corpo rígido · 30 min · leitura: Taylor, Mecânica Clássica, caps. 10 (rotação de corpos rígidos) e 11 (oscilações acopladas e modos normais); Feynman, Lições de Física, vol. 1, cap. 20 (rotação no espaço).
-- **FIS-M8-A58** · Equação de Schrödinger, poço e oscilador · 30 min · leitura: Griffiths, Mecânica Quântica, capítulos 1 e 2; Eisberg & Resnick, Física Quântica, capítulos 5 e 6; Tipler & Llewellyn, Física Moderna, capítulo da equação de Schrödinger.
-- **FIS-M8-A59** · Formalismo de Dirac, operadores e princípio da incerteza · 30 min · leitura: Griffiths, Mecânica Quântica, cap. 3 (formalismo); Feynman, Lições de Física, vol. 3, caps. 8 (a matriz hamiltoniana) e 20 (operadores).
-- **FIS-M8-A60** · Átomo de hidrogênio e spin · 30 min · leitura: Griffiths, Mecânica Quântica, capítulos 4 e 5; Eisberg & Resnick, Física Quântica, capítulos 7 a 9; Tipler & Llewellyn, Física Moderna, capítulos sobre átomos.
-- **FIS-M8-A61** · Teoria de perturbação independente do tempo · 30 min · leitura: Griffiths, Mecânica Quântica, cap. 6 (teoria de perturbação independente do tempo); Eisberg & Resnick, Física Quântica, cap. 8 (spin e estrutura fina); Tipler & Llewellyn, Física Moderna, cap. 7.
-- **FIS-M8-A62** · Ensemble canônico e função de partição · 30 min · leitura: Salinas, Introdução à Física Estatística, capítulos sobre o ensemble canônico; Halliday/Resnick/Walker, vol. 2, capítulos de teoria cinética e entropia; Tipler & Llewellyn, Física Moderna, capítulo de física estatística.
-- **FIS-M8-A63** · Estatísticas quânticas · 30 min · leitura: Salinas, Introdução à Física Estatística, capítulos de gases quânticos; Eisberg & Resnick, Física Quântica, capítulos 11 e 12; Griffiths, Mecânica Quântica, capítulo 5 (partículas idênticas e gases quânticos).
+- **FIS-M8-A56** · Sistemas, propriedades e estado · 25 min · leitura: Çengel & Boles, Termodinâmica, cap. 1 (Introdução e conceitos básicos) e cap. 2, seções 2.1–2.2; Moran & Shapiro, cap. 1.
+- **FIS-M8-A57** · Substâncias puras, tabelas de vapor e gás ideal · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 3 (Propriedades das substâncias puras); Borgnakke & Sonntag, cap. 2.
+- **FIS-M8-A58** · Primeira lei para sistemas fechados · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 4 (Análise energética de sistemas fechados); Moran & Shapiro, cap. 2 e seções 3.8–3.12.
+- **FIS-M8-A59** · Primeira lei para volumes de controle: bocais, turbinas e trocadores · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 5 (Análise de massa e energia de volumes de controle); Moran & Shapiro, cap. 4.
+- **FIS-M8-A60** · Segunda lei, ciclo de Carnot e eficiência · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 6 (A segunda lei da termodinâmica); Moran & Shapiro, cap. 5.
+- **FIS-M8-A61** · Entropia e processos isentrópicos · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 7 (Entropia); Moran & Shapiro, cap. 6.
+- **FIS-M8-A62** · Ciclos de potência: Rankine, Otto, Diesel e Brayton · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 9 (Ciclos de potência a gás) e cap. 10 (Ciclos de potência a vapor e combinados).
+- **FIS-M8-A63** · Refrigeração, bombas de calor e exergia · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 11 (Ciclos de refrigeração) e cap. 8 (Exergia); Moran & Shapiro, caps. 10 e 7.
+
+### Disciplina 9 · Mecânica dos fluidos (3º ano)
+
+- **FIS-M9-A64** · Propriedades dos fluidos e viscosidade · 26 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 2 (Conceitos fundamentais: viscosidade e tensão superficial); Çengel & Cimbala, cap. 2.
+- **FIS-M9-A65** · Estática dos fluidos e forças em superfícies · 28 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 3 (Estática dos fluidos); Brunetti, Mecânica dos Fluidos, cap. 2.
+- **FIS-M9-A66** · Cinemática e equação da continuidade · 25 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 4 (conservação da massa) e cap. 5 (aceleração de uma partícula, função de corrente); Brunetti, cap. 3.
+- **FIS-M9-A67** · Bernoulli e aplicações (Venturi, Pitot) · 28 min · leitura: Çengel & Cimbala, Mecânica dos Fluidos, cap. 5 (equação de Bernoulli e aplicações); Fox et al., cap. 6.
+- **FIS-M9-A68** · Quantidade de movimento em volumes de controle · 28 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 4 (equação da quantidade de movimento para volume de controle); Brunetti, cap. 5.
+- **FIS-M9-A69** · Análise dimensional e semelhança (Reynolds, Buckingham Π) · 27 min · leitura: White, Mecânica dos Fluidos, cap. 5 (Análise dimensional e semelhança); Fox et al., cap. 7.
+- **FIS-M9-A70** · Escoamento em tubos, perda de carga e diagrama de Moody · 30 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 8 (Escoamento interno viscoso e incompressível); Çengel & Cimbala, cap. 8.
+- **FIS-M9-A71** · Camada limite, arrasto e sustentação · 30 min · leitura: Çengel & Cimbala, Mecânica dos Fluidos, cap. 11 (Escoamento externo: arrasto e sustentação); Fox et al., cap. 9.
+
+### Disciplina 10 · Física moderna · Física IV (2º e 3º ano)
+
+- **FIS-M10-A72** · Relatividade restrita · 30 min · leitura: Tipler & Llewellyn, Física Moderna, capítulos de relatividade; Halliday/Resnick/Walker, vol. 4, capítulo de relatividade; Nussenzveig, vol. 4, capítulos finais.
+- **FIS-M10-A73** · Dinâmica relativística e E = mc² · 28 min · leitura: Tipler & Llewellyn, Física Moderna, cap. 2 (Relatividade II); Halliday/Resnick/Walker, vol. 4, cap. 37 (momento e energia); Griffiths, Eletrodinâmica, cap. 12 (mecânica relativística).
+- **FIS-M10-A74** · Corpo negro e efeito fotoelétrico · 28 min · leitura: Tipler & Llewellyn, Física Moderna, capítulo de radiação térmica e fotoelétrico; Eisberg & Resnick, Física Quântica, capítulos 1 e 2; Halliday/Resnick/Walker, vol. 4, capítulo de fótons e ondas de matéria.
+- **FIS-M10-A75** · Átomo de Bohr e espectros · 28 min · leitura: Tipler & Llewellyn, Física Moderna, capítulo do modelo de Bohr; Eisberg & Resnick, Física Quântica, capítulo 4; Halliday/Resnick/Walker, vol. 4, capítulo sobre átomos.
+- **FIS-M10-A76** · Raios X, efeito Compton e criação de pares · 30 min · leitura: Tipler & Llewellyn, Física Moderna, cap. 3 (raios X e efeito Compton) e cap. 4 (espectros de raios X); Eisberg & Resnick, Física Quântica, cap. 2 (fótons).
+- **FIS-M10-A77** · Dualidade onda-partícula e ondas de matéria · 28 min · leitura: Tipler & Llewellyn, Física Moderna, capítulos de propriedades ondulatórias da matéria; Eisberg & Resnick, Física Quântica, capítulos 3 e 5; Griffiths, Mecânica Quântica, capítulo 1.
+- **FIS-M10-A78** · Núcleo e radioatividade · 30 min · leitura: Tipler & Llewellyn, Física Moderna, capítulos de física nuclear; Halliday/Resnick/Walker, vol. 4, capítulo de física nuclear; Eisberg & Resnick, Física Quântica, capítulo 15.
+- **FIS-M10-A79** · Partículas elementares e o Modelo Padrão · 30 min · leitura: Tipler & Llewellyn, Física Moderna, cap. 12 (física de partículas); Halliday/Resnick/Walker, vol. 4, cap. 44 (quarks, léptons e o big bang); Eisberg & Resnick, Física Quântica, caps. 17 e 18.
+
+### Disciplina 11 · Física avançada: analítica, quântica e estatística (3º e 4º ano)
+
+- **FIS-M11-A80** · Mecânica Lagrangiana e Hamiltoniana · 30 min · leitura: Taylor, Mecânica Clássica, capítulos de cálculo variacional, mecânica lagrangiana e hamiltoniana; Nussenzveig, vol. 1, capítulos de dinâmica; Griffiths, Mecânica Quântica, capítulo 1 (comutadores).
+- **FIS-M11-A81** · Pequenas oscilações e corpo rígido · 30 min · leitura: Taylor, Mecânica Clássica, caps. 10 (rotação de corpos rígidos) e 11 (oscilações acopladas e modos normais); Feynman, Lições de Física, vol. 1, cap. 20 (rotação no espaço).
+- **FIS-M11-A82** · Equação de Schrödinger, poço e oscilador · 30 min · leitura: Griffiths, Mecânica Quântica, capítulos 1 e 2; Eisberg & Resnick, Física Quântica, capítulos 5 e 6; Tipler & Llewellyn, Física Moderna, capítulo da equação de Schrödinger.
+- **FIS-M11-A83** · Formalismo de Dirac, operadores e princípio da incerteza · 30 min · leitura: Griffiths, Mecânica Quântica, cap. 3 (formalismo); Feynman, Lições de Física, vol. 3, caps. 8 (a matriz hamiltoniana) e 20 (operadores).
+- **FIS-M11-A84** · Átomo de hidrogênio e spin · 30 min · leitura: Griffiths, Mecânica Quântica, capítulos 4 e 5; Eisberg & Resnick, Física Quântica, capítulos 7 a 9; Tipler & Llewellyn, Física Moderna, capítulos sobre átomos.
+- **FIS-M11-A85** · Teoria de perturbação independente do tempo · 30 min · leitura: Griffiths, Mecânica Quântica, cap. 6 (teoria de perturbação independente do tempo); Eisberg & Resnick, Física Quântica, cap. 8 (spin e estrutura fina); Tipler & Llewellyn, Física Moderna, cap. 7.
+- **FIS-M11-A86** · Ensemble canônico e função de partição · 30 min · leitura: Salinas, Introdução à Física Estatística, capítulos sobre o ensemble canônico; Halliday/Resnick/Walker, vol. 2, capítulos de teoria cinética e entropia; Tipler & Llewellyn, Física Moderna, capítulo de física estatística.
+- **FIS-M11-A87** · Estatísticas quânticas · 30 min · leitura: Salinas, Introdução à Física Estatística, capítulos de gases quânticos; Eisberg & Resnick, Física Quântica, capítulos 11 e 12; Griffiths, Mecânica Quântica, capítulo 5 (partículas idênticas e gases quânticos).
 
 **Livros:**
 
@@ -108,6 +141,9 @@ Monitoria de física do básico ao fim da graduação: mecânica, ondas, termodi
 - Fundamentos da Teoria de Erros, José Henrique Vuolo (Blucher). Incertezas, propagação e ajuste: a base dos laboratórios.
 - An Introduction to Error Analysis, John R. Taylor (University Science Books). O guia mais claro de análise de erros para laboratório.
 - Tratamento Estatístico de Dados em Física Experimental, Otaviano Helene e Vito Vanin (Blucher). Clássico brasileiro de tratamento de dados.
+- Fundamentos de Circuitos Elétricos, Charles K. Alexander e Matthew N. O. Sadiku (AMGH). O livro de circuitos das engenharias, com muitos exemplos.
+- Termodinâmica, Yunus A. Çengel e Michael A. Boles (AMGH). Termodinâmica para engenharia, com tabelas e ciclos.
+- Introdução à Mecânica dos Fluidos, Robert W. Fox, Alan T. McDonald e Philip J. Pritchard (LTC). Mecânica dos fluidos clássica das engenharias.
 
 ## Matemática para Exatas
 
@@ -284,9 +320,22 @@ Para quem faz Exatas: astronomia de posição, mecânica celeste, radiação, es
 - **AST-M4-A31** · Estrutura em grande escala e lentes gravitacionais · 30 min · leitura: Ryden, Introduction to Cosmology, capítulo sobre matéria escura (lentes gravitacionais) e capítulos sobre formação de estruturas; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre a estrutura do Universo.
 - **AST-M4-A32** · Big Bang, radiação cósmica de fundo e o modelo ΛCDM · 30 min · leitura: Ryden, Introduction to Cosmology, capítulos sobre a radiação cósmica de fundo, a nucleossíntese e os modelos de Universo; Friaça e outros, Astronomia: uma visão geral do Universo, capítulo de cosmologia; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre cosmologia e Universo primordial.
 
+### Disciplina 5 · Relatividade geral e ondas gravitacionais (Avançado)
+
+- **AST-M5-A33** · Princípio de equivalência e redshift gravitacional · 26 min · leitura: Hartle, Gravity, cap. 6 (Gravity as Geometry: princípio de equivalência e redshift gravitacional).
+- **AST-M5-A34** · Espaço-tempo curvo, métrica e geodésicas · 28 min · leitura: Hartle, Gravity, cap. 7 (The Description of Curved Spacetime) e cap. 8 (Geodesics).
+- **AST-M5-A35** · A métrica de Schwarzschild · 27 min · leitura: Hartle, Gravity, cap. 9 (The Geometry Outside a Spherical Star), seções 9.1 e 9.2.
+- **AST-M5-A36** · Testes clássicos: Mercúrio, deflexão da luz, atraso de Shapiro e GPS · 28 min · leitura: Hartle, Gravity, cap. 9, seções 9.3 e 9.4 (precessão do periélio, deflexão e atraso da luz) e cap. 10 (Solar System Tests of General Relativity).
+- **AST-M5-A37** · Buracos negros: horizonte, órbitas e sombra · 28 min · leitura: Hartle, Gravity, cap. 12 (Gravitational Collapse and Black Holes) e cap. 13 (Astrophysical Black Holes).
+- **AST-M5-A38** · Ondas gravitacionais: o que são e como se medem · 29 min · leitura: Hartle, Gravity, cap. 16 (Gravitational Waves) e cap. 23 (Gravitational Wave Emission).
+- **AST-M5-A39** · Pulsares binários e testes de precisão · 27 min · leitura: Hartle, Gravity, cap. 23 (Gravitational Wave Emission), discussão do pulsar binário, e cap. 11 (Relativistic Gravity in Action).
+- **AST-M5-A40** · Relatividade e cosmologia: FLRW e equações de Friedmann · 29 min · leitura: Ryden, Introduction to Cosmology, cap. 3 (Newton versus Einstein: métrica de Robertson–Walker), cap. 4 (Cosmic Dynamics) e cap. 5 (Model Universes).
+
 **Livros:**
 
 - Astronomia e Astrofísica, Kepler de Souza Oliveira Filho e Maria de Fátima Saraiva (Livraria da Física). A referência em português; também disponível no site do Departamento de Astronomia da UFRGS.
 - Astronomia: uma visão geral do universo, Amâncio Friaça, Elisabete Dal Pino, Laerte Sodré Jr. e Vera Jatenco-Pereira (orgs.) (Edusp). Panorama escrito por pesquisadores do IAG-USP.
 - An Introduction to Modern Astrophysics, Bradley Carroll e Dale Ostlie (Cambridge). Em inglês; o livro-texto de astrofísica da graduação.
 - Introduction to Cosmology, Barbara Ryden (Cambridge). Em inglês; cosmologia com a matemática no nível certo.
+- Gravity: an introduction to Einstein's general relativity, James B. Hartle (Addison-Wesley). Relatividade geral com a física primeiro e a matemática na medida.
+- A First Course in General Relativity, Bernard Schutz (Cambridge). Introdução clássica, de tensores a ondas gravitacionais.

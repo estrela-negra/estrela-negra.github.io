@@ -779,6 +779,19 @@
     }).catch(function (e) { document.getElementById("pt-rank").innerHTML = '<p class="vazio">Ranking indisponível: ' + esc(e.message) + "</p>"; });
   }
 
+  // 08/12 (noite): Questões e Flashcards vêm do banco com TeX cru; o KaTeX (só nessas páginas) desenha a matemática quando o conteúdo muda
+  function katexVivo() {
+    if (PG !== "questoes" && PG !== "flashcards") return;
+    var k = R + "katex/";
+    carrega(k + "katex.min.js").then(function () { return carrega(k + "auto-render.min.js"); }).then(function () {
+      var op = { delimiters: [{ left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }], throwOnError: false, strict: "ignore",
+        macros: { "\\sen": "\\operatorname{sen}", "\\tg": "\\operatorname{tg}", "\\cotg": "\\operatorname{cotg}", "\\cossec": "\\operatorname{cossec}", "\\arcsen": "\\operatorname{arcsen}", "\\arctg": "\\operatorname{arctg}" } };
+      var t = 0, vai = function () { clearTimeout(t); t = setTimeout(function () { obs.disconnect(); renderMathInElement(main, op); obs.observe(main, { childList: true, subtree: true }); }, 30); };
+      var obs = new MutationObserver(vai); obs.observe(main, { childList: true, subtree: true }); vai();
+    });
+  }
+  katexVivo();
+
   function desenha() {
     desenhaBarra();
     var grid = document.querySelector(".pt-grid");

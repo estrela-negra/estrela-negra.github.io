@@ -44,6 +44,14 @@ def _pt_tex_tudo():
     sub = lambda m: html_[pend[(m.group(1) or m.group(2), bool(m.group(2)))]]
     for dono, k in strs: dono[k] = _TEX_RE.sub(sub, dono[k])
     print("plataforma-teste: %d fórmulas TeX renderizadas com KaTeX" % len(pend))
+import copy
+_PT_CRU = {}  # questões e cards com o TeX cru: o banco.json fica leve e o KaTeX desenha no navegador (Questões e Flashcards)
+for _c, _x in PT_PLANO.items():
+    _n = 0
+    for _m in _x["modulos"]:
+        for _a in _m["aulas"]:
+            _n += 1
+            if _a.get("questoes") or _a.get("cards"): _PT_CRU["%s-%d" % (_c, _n)] = copy.deepcopy({"q": _a.get("questoes", []), "cards": _a.get("cards", [])})
 _pt_tex_tudo()
 
 def _pt_pontos(chave, n):
@@ -185,6 +193,7 @@ def plataforma_teste():
     for f in ("pt.css", "pt.js"): shutil.copy(AQUI + "/plataforma_teste/" + f, PT_DIR + f)
     os.makedirs(PT_DIR + "katex/fonts")  # KaTeX servido daqui (só woff2), sem depender de CDN
     shutil.copy(_KATEX + "katex.min.css", PT_DIR + "katex/katex.min.css")
+    shutil.copy(_KATEX + "katex.min.js", PT_DIR + "katex/katex.min.js"); shutil.copy(_KATEX + "contrib/auto-render.min.js", PT_DIR + "katex/auto-render.min.js")
     for g in glob.glob(_KATEX + "fonts/*.woff2"): shutil.copy(g, PT_DIR + "katex/fonts/")
     open(PT_DIR + "cursos.js", "w", encoding="utf-8").write("window.PT_CURSOS=%s;" % json.dumps(PT_CURSOS, ensure_ascii=False, separators=(",", ":")))  # 08/12: uma vez em cache, não repetido em cada página
     json.dump(_pt_biblio(), open(PT_DIR + "biblio.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -199,13 +208,7 @@ def plataforma_teste():
     grava("ranking/", _pt_pagina("ranking", "../", "../../", "Ranking", "ranking"))
     grava("trilhas/", _pt_pagina("trilhas", "../", "../../", "Trilhas", "trilhas"))
     grava("desempenho/", _pt_pagina("desempenho", "../", "../../", "Meu desempenho", "desempenho"))
-    banco = {}
-    for c, x in PT_PLANO.items():
-        n = 0
-        for mi, m in enumerate(x["modulos"]):
-            for a in m["aulas"]:
-                n += 1
-                if a.get("questoes") or a.get("cards"): banco["%s-%d" % (c, n)] = {"q": a.get("questoes", []), "cards": a.get("cards", [])}
+    banco = _PT_CRU
     json.dump(banco, open(PT_DIR + "banco.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     grava("bibliografia/", _pt_pagina("bibliografia", "../", "../../", "Bibliografia", "bibliografia"))
     grava("conquistas/", _pt_pagina("conquistas", "../", "../../", "Conquistas", "conquistas"))
