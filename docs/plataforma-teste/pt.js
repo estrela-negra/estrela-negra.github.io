@@ -529,8 +529,8 @@
   var TRILHAS = [
     { id: "engenharia", t: "Engenharia · ciclo básico", s: "Os quatro primeiros semestres de qualquer engenharia: cálculo, álgebra, física com laboratório, estatística e métodos numéricos.", cols: ["1º semestre", "2º semestre", "3º semestre", "4º semestre"], n: [
       { id: "pc", t: "Pré-cálculo", col: 0, d: D("matematica", 0) },
-      { id: "ff", t: "Fundamentos de física", col: 0, d: D("fisica", 0) },
       { id: "c1", t: "Cálculo I", col: 0, req: ["pc"], d: D("matematica", 1) },
+      { id: "ff", t: "Fundamentos de física", col: 0, d: D("fisica", 0) },
       { id: "ga", t: "Geometria analítica e álgebra linear", col: 1, req: ["pc"], d: D("matematica", 3) },
       { id: "c2", t: "Cálculo II e III", col: 1, req: ["c1"], d: D("matematica", 2) },
       { id: "f1", t: "Física I · Mecânica", col: 1, req: ["c1", "ff"], d: D("fisica", 1) },
@@ -539,9 +539,9 @@
       { id: "edo", t: "Equações diferenciais", col: 2, req: ["c2", "ga"], d: D("matematica", 4) },
       { id: "f2", t: "Física II · Ondas e calor", col: 2, req: ["f1", "c2"], d: D("fisica", 2) },
       { id: "l2", t: "Física experimental II", col: 2, req: ["l1", "f2"] },
+      { id: "cn", t: "Cálculo numérico", col: 3, req: ["c1", "ga"] },
       { id: "f3", t: "Física III · Eletromagnetismo", col: 3, req: ["f1", "c2"], d: D("fisica", 3) },
-      { id: "l3", t: "Física experimental III", col: 3, req: ["l2", "f3"] },
-      { id: "cn", t: "Cálculo numérico", col: 3, req: ["c1", "ga"] }
+      { id: "l3", t: "Física experimental III", col: 3, req: ["l2", "f3"] }
     ] },
     { id: "mat-medio", t: "Matemática · ensino médio e vestibular", s: "Da matemática básica à geometria analítica, na ordem em que um assunto apoia o outro.", cols: ["Base", "Funções", "Geometria", "Álgebra", "Contagem e dados"], n: [
       { id: "mb", t: "Matemática básica", col: 0 },
@@ -586,13 +586,13 @@
   function mapa(T) {
     var W = 1000, H = 440, nc = T.cols.length, por = {}, ix = {};
     T.n.forEach(function (x) { (por[x.col] = por[x.col] || []).push(x); });
-    T.n.forEach(function (x) { var L = por[x.col], k = L.indexOf(x); x.x = 90 + x.col * (W - 180) / (nc - 1); x.y = 70 + (k + 0.5) * (H - 110) / L.length + (x.col % 2 ? 14 : -14); ix[x.id] = x; });
+    T.n.forEach(function (x) { var L = por[x.col], k = L.indexOf(x); x.x = 110 + x.col * (W - 220) / (nc - 1); x.y = 70 + (k + 0.5) * (H - 110) / L.length + (x.col % 2 ? 14 : -14); ix[x.id] = x; });
     var dep = {}; T.n.forEach(function (x) { (x.req || []).forEach(function (r) { dep[r] = (dep[r] || 0) + 1; }); });
     var cor = { fisica: "#B9A2FF", matematica: "#F59A72", observacao: "#6FB6EE" }, h = "";
     // estrelas de fundo, fixas por trilha
     var sd = T.id.length * 97; function rnd() { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }
     for (var i = 0; i < 70; i++) h += '<circle cx="' + (rnd() * W).toFixed(0) + '" cy="' + (rnd() * H).toFixed(0) + '" r="' + (rnd() * 1.1 + .3).toFixed(1) + '" fill="#fff" opacity="' + (rnd() * .35 + .1).toFixed(2) + '"/>';
-    T.cols.forEach(function (c, k) { h += '<text x="' + (90 + k * (W - 180) / (nc - 1)) + '" y="26" class="mp-col">' + esc(c.toUpperCase()) + "</text>"; });
+    T.cols.forEach(function (c, k) { h += '<text x="' + (110 + k * (W - 220) / (nc - 1)) + '" y="26" class="mp-col">' + esc(c.toUpperCase()) + "</text>"; });
     T.n.forEach(function (x) { (x.req || []).forEach(function (r) { var a = ix[r]; if (!a) return; var ok = noStatus(a).st === "feita"; h += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + x.x + '" y2="' + x.y + '" class="mp-l' + (ok ? " ok" : "") + '"/>'; }); });
     T.n.forEach(function (x) {
       var s = noStatus(x), r = 5 + Math.min(4, dep[x.id] || 0) * 1.6, c = s.c ? cor[s.c] : "#6E6A78", g = "";
