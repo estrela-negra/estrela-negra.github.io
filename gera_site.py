@@ -951,3 +951,23 @@ def _mobile_imagens():
     print("mobile: %d páginas com imagem leve/lazy · %d versões WebP novas · %d fundos de topo leves" % (paginas, cont[0], nb))
 _mobile_imagens()
 exec(open(AQUI + "/novas_i.py", encoding="utf-8").read())  # /plataforma-teste/ escondida: plataforma de cursos em versão de teste (04/12/2026), depois da busca e do sitemap
+# home: fontes citadas separadas em vídeos, matérias e notícias (08/12/2026), contadas nas listas <ol class="fontes"> das páginas geradas
+def _fontes_home():
+    def conta(pasta):
+        t = 0
+        for p in glob.glob(OUT + pasta + "/*/index.html"):
+            m = re.search(r'<ol class="fontes">(.*?)</ol>', open(p, encoding="utf-8").read(), re.S)
+            if m: t += m.group(1).count("<li")
+        return t
+    nm, nn = conta("materias"), conta("jornal")
+    p = OUT + "index.html"; s = open(p, encoding="utf-8").read()
+    velho = '<div><b>%d</b><span>Fontes citadas</span></div>' % NFONTES
+    novo = ('<div><b>%d</b><span>Fontes citadas<br>em vídeos</span></div>'
+            '<div><b>%d</b><span>Fontes citadas<br>em matérias</span></div>'
+            '<div><b>%d</b><span>Fontes citadas<br>em notícias</span></div>') % (NFONTES, nm, nn)
+    if velho in s:
+        s = s.replace(velho, novo, 1)
+        s = s.replace('</head>', '<style>.hero .numeros{flex-wrap:wrap;gap:26px 36px}.hero .numeros span{line-height:1.5}</style></head>', 1)
+        open(p, "w", encoding="utf-8").write(s)
+    print("home: fontes %d vídeos · %d matérias · %d notícias" % (NFONTES, nm, nn))
+_fontes_home()
