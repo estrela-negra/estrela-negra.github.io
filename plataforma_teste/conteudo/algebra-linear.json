@@ -1,6 +1,6 @@
 {
  "slug": "algebra-linear",
- "resumo": "Sistemas e matrizes, espaços vetoriais e bases, transformações lineares, determinantes, autovalores e diagonalização, para quem cursa Álgebra Linear em Exatas e Engenharias.",
+ "resumo": "Álgebra Linear e Geometria Analítica: sistemas e matrizes, vetores, retas e planos no espaço, espaços vetoriais, transformações lineares, produto interno e mínimos quadrados, determinantes, autovalores, formas quadráticas, cônicas, quádricas e SVD, para quem cursa Exatas e Engenharias.",
  "aulas": [
   {
    "t": "Sistemas lineares e matrizes",
@@ -166,8 +166,215 @@
      "v": "Colunas de A = linhas de B."
     }
    ],
-   "le": "Boldrini, Álgebra Linear, cap. 1 (matrizes e sistemas); Strang, Álgebra Linear e Aplicações, cap. 1.",
-   "video": ""
+   "le": "Boldrini, Álgebra Linear, cap. 1 (matrizes) e cap. 2 (sistemas); Strang, Álgebra Linear e Aplicações, cap. 1.",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Boldrini, J. L.; Costa, S. I. R.; Figueiredo, V. L.; Wetzler, H. G. Álgebra Linear, 3ª ed., Harbra, 1980, cap. 1 (matrizes) e cap. 2 (sistemas de equações lineares)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Strang, G. Álgebra Linear e Aplicações, 4ª ed., Cengage, 2010, cap. 1 (1.1–1.6: eliminação gaussiana, matrizes, inversas)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, seção 9.6 (Solving Systems with Gaussian Elimination)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/9-6-solving-systems-with-gaussian-elimination"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 18.06 Linear Algebra (G. Strang), primavera de 2010, aulas 1–4",
+     "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+    }
+   ]
+  },
+  {
+   "t": "Vetores no espaço, retas e planos",
+   "min": 28,
+   "intro": "É a Geometria Analítica da Engenharia: com vetores em R³ você descreve forças, torques, órbitas, a normal de uma superfície e a posição relativa de retas e planos. Três operações (produto escalar, vetorial e misto) resolvem quase tudo.",
+   "secoes": [
+    {
+     "h": "Vetores em R³ e o produto escalar",
+     "p": [
+      "Um vetor no espaço é uma classe de setas com mesmo módulo, direção e sentido; em coordenadas, é a terna <span class=\"f\">v = (v₁, v₂, v₃) = v₁i + v₂j + v₃k</span>, em que i, j, k são os unitários dos eixos. O vetor que vai do ponto A ao ponto B é <span class=\"f\">AB = B − A</span>, coordenada a coordenada, e o módulo é <span class=\"f\">|v| = √(v₁² + v₂² + v₃²)</span>. Dividir um vetor pelo próprio módulo dá o <b>versor</b>, o unitário na mesma direção.",
+      "O produto escalar é <span class=\"f\">u · v = u₁v₁ + u₂v₂ + u₃v₃ = |u||v| cos θ</span>, em que θ ∈ [0, π] é o ângulo entre eles. A segunda forma é a interpretação: o produto escalar mede quanto um vetor \"anda junto\" com o outro. Se u · v = 0 (com u e v não nulos), eles são ortogonais; se é positivo, o ângulo é agudo; se é negativo, obtuso. Daí sai o ângulo entre dois vetores sem desenhar nada: <span class=\"f\">cos θ = u · v / (|u||v|)</span>.",
+      "A <b>projeção</b> de v na direção de u é <span class=\"f\">proj<sub>u</sub> v = (u · v / |u|²) u</span>. Em física, o trabalho de uma força constante F num deslocamento d é W = F · d: só a componente de F ao longo de d trabalha. Os cossenos diretores de v, <span class=\"f\">cos α = v₁/|v|, cos β = v₂/|v|, cos γ = v₃/|v|</span>, satisfazem cos²α + cos²β + cos²γ = 1 e dizem a inclinação de v em relação a cada eixo."
+     ]
+    },
+    {
+     "h": "Produto vetorial e produto misto",
+     "p": [
+      "O produto vetorial u × v é um vetor perpendicular a u e a v, com sentido dado pela regra da mão direita e módulo <span class=\"f\">|u × v| = |u||v| sen θ</span>, que é a área do paralelogramo de lados u e v. Em coordenadas, <span class=\"f\">u × v = (u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁)</span>, que é o \"determinante simbólico\" com i, j, k na primeira linha (a aula de determinantes explica por quê). Propriedades: <span class=\"f\">v × u = −(u × v)</span> (não comuta!), u × u = 0, e i × j = k, j × k = i, k × i = j.",
+      "O produto misto <span class=\"f\">[u, v, w] = u · (v × w)</span> é o determinante da matriz 3×3 com u, v e w nas linhas. Seu módulo é o volume do paralelepípedo formado pelos três vetores, e o tetraedro com as mesmas arestas tem 1/6 desse volume. Se o produto misto é zero, os três vetores são coplanares (linearmente dependentes); essa é a forma mais rápida de testar se quatro pontos estão no mesmo plano.",
+      "Em física o produto vetorial aparece em toda rotação: torque <span class=\"f\">τ = r × F</span>, momento angular <span class=\"f\">L = r × p</span>, força magnética <span class=\"f\">F = q v × B</span>, velocidade de um ponto de um corpo girando, <span class=\"f\">v = ω × r</span>. Exemplo: uma chave de 0,30 m ao longo de x com força de 50 N ao longo de y dá <span class=\"f\">τ = (0,3; 0; 0) × (0; 50; 0) = (0; 0; 15) N·m</span>, apontando para fora do plano em que você aperta o parafuso."
+     ]
+    },
+    {
+     "h": "Equações de retas e planos",
+     "p": [
+      "Uma reta fica determinada por um ponto P₀ e um vetor diretor d: <span class=\"f\">r(t) = P₀ + t d</span>, t ∈ R (equação vetorial). Escrevendo coordenada a coordenada, você tem as equações paramétricas x = x₀ + t d₁, y = y₀ + t d₂, z = z₀ + t d₃; eliminando t (se nenhum dᵢ é zero), as simétricas <span class=\"f\">(x − x₀)/d₁ = (y − y₀)/d₂ = (z − z₀)/d₃</span>. A mesma reta tem infinitas equações: qualquer ponto dela e qualquer múltiplo não nulo de d servem.",
+      "Um plano fica determinado por um ponto P₀ e um vetor normal n = (a, b, c): os pontos P do plano são aqueles com <span class=\"f\">n · (P − P₀) = 0</span>, o que dá a equação geral <span class=\"f\">ax + by + cz + d = 0</span>. Os coeficientes de x, y e z são as coordenadas da normal: lendo 2x − y + 3z = 5, você sabe na hora que n = (2, −1, 3). Se o plano for dado por três pontos A, B, C não colineares, a normal é <span class=\"f\">n = AB × AC</span>.",
+      "Posições relativas se decidem com os vetores diretores e normais. Duas retas são paralelas se os diretores são múltiplos; se não forem e não se cruzarem, são reversas (só existe isso no espaço, não no plano). Dois planos são paralelos se as normais são múltiplas, e senão se cortam numa reta com diretor <span class=\"f\">d = n₁ × n₂</span>. Uma reta é paralela a um plano se d · n = 0, e o ângulo φ entre reta e plano vem de <span class=\"f\">sen φ = |d · n| / (|d||n|)</span>. Para achar a interseção reta-plano, substitua as paramétricas da reta na equação do plano e resolva para t."
+     ]
+    },
+    {
+     "h": "Distâncias e aplicações",
+     "p": [
+      "A distância de um ponto P₁ = (x₁, y₁, z₁) ao plano ax + by + cz + d = 0 é a projeção de qualquer vetor do plano até P₁ na direção da normal: <span class=\"f\">D = |ax₁ + by₁ + cz₁ + d| / √(a² + b² + c²)</span>. A distância de um ponto P a uma reta (P₀, d) usa a área do paralelogramo: <span class=\"f\">D = |P₀P × d| / |d|</span>. E entre duas retas reversas, com pontos A e B e diretores d₁ e d₂, a distância é <span class=\"f\">D = |AB · (d₁ × d₂)| / |d₁ × d₂|</span>: o volume do paralelepípedo dividido pela área da base.",
+      "Na engenharia, essas fórmulas estão em todo lugar: verificar se três apoios de uma laje são coplanares, calcular a folga entre duas tubulações reversas, achar a normal de uma face num modelo CAD (computação gráfica usa a normal para calcular iluminação: o brilho é proporcional a n · ℓ, com ℓ a direção da luz). Em estruturas, a soma de momentos Σ r × F = 0 é uma das condições de equilíbrio estático.",
+      "Em astronomia, o plano de uma órbita é o plano que contém o vetor posição r e a velocidade v do corpo. Sua normal é o momento angular específico <span class=\"f\">h = r × v</span>, que se conserva para forças centrais, e por isso a órbita fica sempre no mesmo plano. A inclinação da órbita é o ângulo entre h e o eixo z do referencial (o polo da eclíptica ou do equador): <span class=\"f\">cos i = h<sub>z</sub> / |h|</span>. Com dois vetores medidos, um produto vetorial e um produto escalar dão a geometria da órbita."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "u · v = u₁v₁ + u₂v₂ + u₃v₃ = |u||v| cos θ",
+     "d": "produto escalar; zero ⇔ vetores ortogonais"
+    },
+    {
+     "f": "u × v = (u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁)",
+     "d": "produto vetorial; |u × v| = área do paralelogramo"
+    },
+    {
+     "f": "u · (v × w) = det[u; v; w]",
+     "d": "produto misto; |·| = volume do paralelepípedo"
+    },
+    {
+     "f": "r(t) = P₀ + t d  ·  ax + by + cz + d = 0",
+     "d": "reta (ponto + diretor) e plano (normal n = (a, b, c))"
+    },
+    {
+     "f": "D = |ax₁ + by₁ + cz₁ + d| / √(a² + b² + c²)",
+     "d": "distância de ponto a plano"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Ache a equação do plano que passa por <span class=\"f\">A(1, 0, 0), B(0, 2, 0) e C(0, 0, 3)</span>, a área do triângulo ABC e a distância do plano à origem.",
+     "r": "AB = (−1, 2, 0) e AC = (−1, 0, 3). A normal é n = AB × AC = (2·3 − 0·0, 0·(−1) − (−1)·3, (−1)·0 − 2·(−1)) = (6, 3, 2). O plano é 6x + 3y + 2z + d = 0; com A: 6 + d = 0, d = −6. Logo <span class=\"f\">6x + 3y + 2z = 6</span> (confira B: 6; C: 6). |n| = √(36 + 9 + 4) = 7, e a área do triângulo é |n|/2 = 3,5. Distância à origem: |0 − 6|/7 = 6/7 ≈ 0,857."
+    },
+    {
+     "q": "Onde a reta <span class=\"f\">r(t) = (1, 2, 3) + t(1, −1, 2)</span> fura o plano <span class=\"f\">x + y + z = 10</span>, e qual o ângulo entre eles?",
+     "r": "Substituindo x = 1 + t, y = 2 − t, z = 3 + 2t: (1 + t) + (2 − t) + (3 + 2t) = 6 + 2t = 10, então t = 2 e o ponto é (3, 0, 7) (confira: 3 + 0 + 7 = 10). Ângulo: d = (1, −1, 2), n = (1, 1, 1), d · n = 2, |d| = √6, |n| = √3, sen φ = 2/√18 ≈ 0,471, então φ ≈ 28,1°."
+    }
+   ],
+   "erros": [
+    "Achar que u × v = v × u. O produto vetorial é anticomutativo: trocar a ordem inverte o sentido, e isso muda o sinal de torques e normais.",
+    "Confundir o vetor normal do plano com um vetor diretor do plano. Em ax + by + cz + d = 0, (a, b, c) é perpendicular ao plano, não contido nele.",
+    "Concluir que duas retas no espaço se cruzam só porque não são paralelas. Elas podem ser reversas; teste resolvendo o sistema ou calculando o produto misto [AB, d₁, d₂] (zero ⇔ coplanares)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual o ângulo entre <span class=\"f\">u = (1, 1, 0)</span> e <span class=\"f\">v = (1, 0, 1)</span>?",
+     "r": "u · v = 1, |u| = |v| = √2, cos θ = 1/2, θ = 60°."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule a distância do ponto <span class=\"f\">P(2, 1, −1)</span> ao plano <span class=\"f\">2x − y + 2z = 3</span>.",
+     "r": "Escrevendo 2x − y + 2z − 3 = 0: D = |2·2 − 1 + 2·(−1) − 3| / √(4 + 1 + 4) = |−2|/3 = 2/3."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Mostre que as retas <span class=\"f\">r₁: (0, 0, 0) + t(1, 0, 0)</span> e <span class=\"f\">r₂: (0, 1, 2) + s(0, 1, 1)</span> são reversas e calcule a distância entre elas.",
+     "r": "Os diretores não são múltiplos. Pontos de r₂ têm x = 0, e para estar em r₁ precisariam de y = 1 + s = 0 e z = 2 + s = 0, impossível: não se cruzam, logo são reversas. n = d₁ × d₂ = (1, 0, 0) × (0, 1, 1) = (0, −1, 1), AB = (0, 1, 2), AB · n = 1. D = 1/√2 ≈ 0,707."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "O produto vetorial <span class=\"f\">j × i</span> vale:",
+     "alts": [
+      "k",
+      "−k",
+      "0",
+      "i + j",
+      "1"
+     ],
+     "c": 1,
+     "com": "i × j = k, e trocar a ordem inverte o sinal: j × i = −k. A alternativa k é a pegadinha de quem esquece a anticomutatividade."
+    },
+    {
+     "q": "Um vetor normal ao plano <span class=\"f\">2x − y + 3z = 5</span> é:",
+     "alts": [
+      "(2, −1, 5)",
+      "(5, 0, 0)",
+      "(1, 2, 0)",
+      "(−1, 3, 5)",
+      "(−4, 2, −6)"
+     ],
+     "c": 4,
+     "com": "A normal é (2, −1, 3) ou qualquer múltiplo não nulo; (−4, 2, −6) = −2·(2, −1, 3). (1, 2, 0) é perpendicular à normal, ou seja, paralelo ao plano."
+    },
+    {
+     "q": "O volume do paralelepípedo de arestas <span class=\"f\">u = (1, 0, 0), v = (0, 2, 0), w = (1, 1, 3)</span> é:",
+     "alts": [
+      "3",
+      "5",
+      "6",
+      "2",
+      "0"
+     ],
+     "c": 2,
+     "com": "u · (v × w): v × w = (2·3 − 0·1, 0·1 − 0·3, 0·1 − 2·1) = (6, 0, −2), e u · (6, 0, −2) = 6. O volume é |6| = 6."
+    },
+    {
+     "q": "As retas <span class=\"f\">r: (1, 0, 0) + t(2, 4, −2)</span> e <span class=\"f\">s: (0, 1, 1) + u(−1, −2, 1)</span> são:",
+     "alts": [
+      "paralelas distintas",
+      "coincidentes",
+      "concorrentes",
+      "reversas",
+      "perpendiculares"
+     ],
+     "c": 0,
+     "com": "(2, 4, −2) = −2·(−1, −2, 1): mesma direção. (0, 1, 1) está em r? x = 0 pede t = −1/2, que dá (0, −2, 1) ≠ (0, 1, 1). Logo são paralelas e distintas."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Ângulo entre vetores",
+     "v": "cos θ = u · v / (|u||v|)."
+    },
+    {
+     "f": "Significado de |u × v|",
+     "v": "Área do paralelogramo de lados u e v."
+    },
+    {
+     "f": "Normal do plano 3x − 2y + z = 7",
+     "v": "n = (3, −2, 1)."
+    },
+    {
+     "f": "Teste de coplanaridade de u, v, w",
+     "v": "u · (v × w) = 0."
+    },
+    {
+     "f": "Plano da órbita",
+     "v": "Normal a h = r × v (momento angular específico), constante sob força central."
+    }
+   ],
+   "le": "Winterle, Vetores e Geometria Analítica, caps. 1 a 6; Stewart, Cálculo, vol. 2, cap. 12 (vetores e a geometria do espaço).",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Winterle, P. Vetores e Geometria Analítica, Makron Books, 2000, caps. 1–4 (vetores, produtos escalar, vetorial e misto) e caps. 5–6 (a reta e o plano)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 2, 7ª ed., Cengage, 2013, cap. 12 (12.2–12.5: vetores, produto escalar, produto vetorial, equações de retas e planos)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus Volume 3, seção 2.4 (The Cross Product)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus Volume 3, seção 2.5 (Equations of Lines and Planes in Space)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space"
+    }
+   ]
   },
   {
    "t": "Espaços vetoriais e bases",
@@ -334,7 +541,22 @@
     }
    ],
    "le": "Boldrini, Álgebra Linear, cap. 4 (espaços vetoriais); Strang, Álgebra Linear e Aplicações, cap. 2.",
-   "video": ""
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Boldrini, J. L.; Costa, S. I. R.; Figueiredo, V. L.; Wetzler, H. G. Álgebra Linear, 3ª ed., Harbra, 1980, cap. 4 (espaço vetorial: subespaços, dependência linear, base, dimensão, mudança de base)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Strang, G. Álgebra Linear e Aplicações, 4ª ed., Cengage, 2010, cap. 2 (2.1–2.4: espaços vetoriais, independência, base, os quatro subespaços fundamentais)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 18.06SC Linear Algebra, outono de 2011, Unidade I (Ax = b and the Four Subspaces)",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    }
+   ]
   },
   {
    "t": "Transformações lineares",
@@ -501,7 +723,209 @@
     }
    ],
    "le": "Boldrini, Álgebra Linear, cap. 5 (transformações lineares); Strang, Álgebra Linear e Aplicações, cap. 2.",
-   "video": ""
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Boldrini, J. L.; Costa, S. I. R.; Figueiredo, V. L.; Wetzler, H. G. Álgebra Linear, 3ª ed., Harbra, 1980, cap. 5 (transformações lineares: núcleo, imagem, matriz de uma transformação)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Strang, G. Álgebra Linear e Aplicações, 4ª ed., Cengage, 2010, cap. 2, seção 2.6 (transformações lineares)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 18.06 Linear Algebra (G. Strang), primavera de 2010, aula 30 (transformações lineares e suas matrizes)",
+     "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+    }
+   ]
+  },
+  {
+   "t": "Produto interno, ortogonalidade, Gram-Schmidt e mínimos quadrados",
+   "min": 30,
+   "intro": "Ângulo e comprimento não são exclusivos das setas: com um produto interno, funções e sinais também ficam \"perpendiculares\". Isso gera bases ortonormais (Gram-Schmidt) e o método dos mínimos quadrados, a ferramenta para ajustar modelos a dados com erro.",
+   "secoes": [
+    {
+     "h": "Produto interno, norma e ângulo",
+     "p": [
+      "Um <b>produto interno</b> num espaço vetorial real é uma regra ⟨u, v⟩ que dá um número e é simétrica, linear em cada argumento e positiva: <span class=\"f\">⟨v, v⟩ > 0</span> para v ≠ 0. O exemplo-padrão é o produto escalar de Rⁿ, <span class=\"f\">⟨u, v⟩ = uᵀv = Σ uᵢvᵢ</span>. Mas no espaço das funções contínuas em [a, b] também vale <span class=\"f\">⟨f, g⟩ = ∫<sub>a</sub><sup>b</sup> f(x) g(x) dx</span>, e é esse que sustenta as séries de Fourier.",
+      "Com produto interno vem a norma <span class=\"f\">‖v‖ = √⟨v, v⟩</span> e a desigualdade de Cauchy-Schwarz, <span class=\"f\">|⟨u, v⟩| ≤ ‖u‖‖v‖</span>, que garante que <span class=\"f\">cos θ = ⟨u, v⟩/(‖u‖‖v‖)</span> fica entre −1 e 1 e, portanto, define um ângulo. Dela sai a desigualdade triangular ‖u + v‖ ≤ ‖u‖ + ‖v‖. Vetores com ⟨u, v⟩ = 0 são <b>ortogonais</b>, e para eles vale Pitágoras: <span class=\"f\">‖u + v‖² = ‖u‖² + ‖v‖²</span>.",
+      "Exemplo com funções: em [−π, π], <span class=\"f\">⟨sen x, cos x⟩ = ∫ sen x cos x dx = 0</span> (integrando ímpar), então seno e cosseno são ortogonais; e <span class=\"f\">‖sen x‖² = ∫ sen²x dx = π</span>. Uma base é <b>ortonormal</b> se seus vetores são unitários e dois a dois ortogonais. Nela, as coordenadas saem sem resolver sistema: <span class=\"f\">v = Σ ⟨v, qᵢ⟩ qᵢ</span>. É exatamente assim que se calculam coeficientes de Fourier."
+     ]
+    },
+    {
+     "h": "Projeções e complemento ortogonal",
+     "p": [
+      "A projeção de b na reta gerada por a é o ponto da reta mais próximo de b: <span class=\"f\">p = (aᵀb / aᵀa) a</span>, e o erro e = b − p é perpendicular a a. Em forma de matriz, <span class=\"f\">p = P b</span> com <span class=\"f\">P = a aᵀ / (aᵀa)</span>. Toda matriz de projeção é simétrica e satisfaz <span class=\"f\">P² = P</span>: projetar duas vezes é o mesmo que projetar uma.",
+      "O <b>complemento ortogonal</b> de um subespaço W é o conjunto W<sup>⊥</sup> de todos os vetores perpendiculares a W, e <span class=\"f\">dim W + dim W<sup>⊥</sup> = n</span>. Os quatro subespaços de uma matriz se encaixam assim: o núcleo de A é o complemento ortogonal do espaço-linha, e o núcleo de Aᵀ é o complemento do espaço-coluna. Por isso Ax = b tem solução exatamente quando b é ortogonal a todo y com Aᵀy = 0.",
+      "Projetar num subespaço de dimensão maior, o espaço-coluna de uma matriz A (m×n, colunas LI), dá <span class=\"f\">p = A(AᵀA)⁻¹Aᵀb</span>. A conta vem da exigência de que o erro b − Ax̂ seja ortogonal a todas as colunas: <span class=\"f\">Aᵀ(b − Ax̂) = 0</span>. Essa equação é o coração dos mínimos quadrados, que aparecem na última seção."
+     ]
+    },
+    {
+     "h": "Gram-Schmidt e a fatoração QR",
+     "p": [
+      "Dada uma base qualquer v₁, …, vₙ, o processo de <b>Gram-Schmidt</b> produz uma base ortogonal do mesmo espaço. A ideia é tirar de cada vetor as componentes nas direções já construídas: <span class=\"f\">u₁ = v₁</span>, <span class=\"f\">u₂ = v₂ − (⟨v₂, u₁⟩/⟨u₁, u₁⟩) u₁</span>, <span class=\"f\">u₃ = v₃ − proj<sub>u₁</sub>v₃ − proj<sub>u₂</sub>v₃</span>, e assim por diante. No fim, normaliza-se: qᵢ = uᵢ/‖uᵢ‖. Se algum uₖ der zero, é porque vₖ era combinação dos anteriores: o conjunto original era LD.",
+      "Registrando as contas em matriz, Gram-Schmidt vira a fatoração <span class=\"f\">A = QR</span>: Q tem colunas ortonormais (QᵀQ = I) e R é triangular superior com rᵢⱼ = ⟨qᵢ, aⱼ⟩. Matrizes quadradas com colunas ortonormais são as <b>matrizes ortogonais</b>: preservam comprimentos e ângulos (rotações e reflexões), têm <span class=\"f\">Q⁻¹ = Qᵀ</span> e det Q = ±1. Por isso são as queridinhas do cálculo numérico: não amplificam erros de arredondamento.",
+      "Aplicado a funções, Gram-Schmidt faz coisas famosas. Começando de 1, x, x², x³, … com ⟨f, g⟩ = ∫<sub>−1</sub><sup>1</sup> fg dx, saem (a menos de normalização) os <b>polinômios de Legendre</b> 1, x, x² − 1/3, …, que aparecem no potencial gravitacional e elétrico. Trocando o intervalo e o peso da integral, saem Hermite (oscilador quântico) e Laguerre (átomo de hidrogênio). A álgebra linear de dimensão finita e a física matemática usam a mesma ideia."
+     ]
+    },
+    {
+     "h": "Mínimos quadrados: ajustar modelos a dados",
+     "p": [
+      "Com mais equações que incógnitas e dados com ruído, Ax = b em geral não tem solução: b não está no espaço-coluna. A melhor resposta possível é o x̂ que minimiza o erro quadrático <span class=\"f\">‖b − Ax‖²</span>, e geometricamente Ax̂ é a projeção de b no espaço-coluna. Daí as <b>equações normais</b> <span class=\"f\">AᵀA x̂ = Aᵀb</span>. Na prática numérica, resolve-se pela fatoração QR (<span class=\"f\">R x̂ = Qᵀb</span>), mais estável que formar AᵀA.",
+      "Ajuste de reta: para pontos (tᵢ, yᵢ) e o modelo y = a + bt, a matriz A tem uma coluna de 1 e uma de tᵢ, e as equações normais ficam <span class=\"f\">n a + (Σtᵢ) b = Σyᵢ</span> e <span class=\"f\">(Σtᵢ) a + (Σtᵢ²) b = Σtᵢyᵢ</span>. O mesmo vale para qualquer modelo <b>linear nos parâmetros</b>: parábolas, somas de senos, polinômios de grau alto. Os resíduos de um ajuste com termo constante sempre somam zero, um bom teste de conta.",
+      "Historicamente, o método nasceu na astronomia: Gauss o usou em 1801 para recalcular a órbita do asteroide Ceres a partir de poucas observações, e Legendre publicou o método em 1805. Hoje ele está na lei de Hubble-Lemaître (ajustar v = H₀d por mínimos quadrados dá <span class=\"f\">H₀ = Σdᵢvᵢ / Σdᵢ²</span>), na determinação de posição por GPS (mais satélites que incógnitas), na calibração de sensores e em toda regressão linear de engenharia e estatística."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "|⟨u, v⟩| ≤ ‖u‖ ‖v‖",
+     "d": "desigualdade de Cauchy-Schwarz"
+    },
+    {
+     "f": "p = (aᵀb / aᵀa) a  ·  P = a aᵀ / aᵀa",
+     "d": "projeção de b na reta gerada por a; P² = P"
+    },
+    {
+     "f": "u<sub>k</sub> = v<sub>k</sub> − Σ<sub>j&lt;k</sub> (⟨v<sub>k</sub>, u<sub>j</sub>⟩/⟨u<sub>j</sub>, u<sub>j</sub>⟩) u<sub>j</sub>",
+     "d": "passo de Gram-Schmidt"
+    },
+    {
+     "f": "AᵀA x̂ = Aᵀb",
+     "d": "equações normais dos mínimos quadrados"
+    },
+    {
+     "f": "A = QR, QᵀQ = I",
+     "d": "fatoração QR (Gram-Schmidt em forma de matriz)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Aplique Gram-Schmidt a <span class=\"f\">v₁ = (1, 1, 0)</span> e <span class=\"f\">v₂ = (1, 0, 1)</span>.",
+     "r": "u₁ = (1, 1, 0). ⟨v₂, u₁⟩ = 1 e ⟨u₁, u₁⟩ = 2, então u₂ = (1, 0, 1) − ½(1, 1, 0) = (½, −½, 1). Confira: u₁ · u₂ = ½ − ½ + 0 = 0. Normalizando: q₁ = (1, 1, 0)/√2 e, como ‖u₂‖ = √(3/2), q₂ = (1, −1, 2)/√6."
+    },
+    {
+     "q": "Ajuste a reta <span class=\"f\">y = a + bt</span> aos pontos (0, 1), (1, 3), (2, 4), (3, 4) por mínimos quadrados.",
+     "r": "n = 4, Σt = 6, Σt² = 14, Σy = 12, Σty = 0 + 3 + 8 + 12 = 23. Equações normais: 4a + 6b = 12 e 6a + 14b = 23. Da primeira, a = 3 − 1,5b; na segunda, 18 + 5b = 23, b = 1 e a = 1,5. Reta: <span class=\"f\">y = 1,5 + t</span>. Resíduos: −0,5; 0,5; 0,5; −0,5 (somam zero e são ortogonais à coluna t: 0 + 0,5 + 1 − 1,5 = 0)."
+    }
+   ],
+   "erros": [
+    "Esquecer de normalizar no fim de Gram-Schmidt (ou normalizar no meio e depois usar a fórmula com ⟨uⱼ, uⱼ⟩ no denominador como se não fosse 1). Escolha uma versão e seja consistente.",
+    "Achar que mínimos quadrados exige modelo linear em t. O que precisa ser linear são os parâmetros: y = a + bt² + c sen t é linear em a, b, c e se resolve pelas equações normais.",
+    "Usar a fórmula de projeção p = A(AᵀA)⁻¹Aᵀb com colunas LD. AᵀA só é invertível se as colunas de A forem LI."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Projete <span class=\"f\">b = (2, 3)</span> na reta gerada por <span class=\"f\">a = (1, 1)</span>.",
+     "r": "aᵀb = 5, aᵀa = 2, p = (5/2)(1, 1) = (2,5; 2,5). Erro e = (−0,5; 0,5), perpendicular a a."
+    },
+    {
+     "nivel": "médio",
+     "q": "Com <span class=\"f\">⟨f, g⟩ = ∫<sub>−π</sub><sup>π</sup> fg dx</span>, mostre que sen x e cos x são ortogonais e calcule ‖sen x‖.",
+     "r": "sen x cos x = ½ sen 2x, cuja integral em [−π, π] é 0. ‖sen x‖² = ∫ sen²x dx = ∫ (1 − cos 2x)/2 dx = π, então ‖sen x‖ = √π ≈ 1,772."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Escreva a matriz P de projeção na reta gerada por <span class=\"f\">a = (1, 2, 2)</span> e verifique que P² = P e tr P = 1.",
+     "r": "aᵀa = 9, P = (1/9)[[1, 2, 2], [2, 4, 4], [2, 4, 4]]. P² = a(aᵀa)aᵀ/81 = 9aaᵀ/81 = P. tr P = (1 + 4 + 4)/9 = 1, a dimensão do espaço sobre o qual se projeta."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A solução de mínimos quadrados de Ax = b satisfaz:",
+     "alts": [
+      "Ax̂ = b",
+      "AAᵀx̂ = b",
+      "AᵀA x̂ = Aᵀb",
+      "x̂ = Aᵀb",
+      "Aᵀx̂ = b"
+     ],
+     "c": 2,
+     "com": "O erro b − Ax̂ precisa ser ortogonal ao espaço-coluna: Aᵀ(b − Ax̂) = 0. Ax̂ = b em geral não tem solução, por isso se usa o método."
+    },
+    {
+     "q": "Se Q é uma matriz quadrada com colunas ortonormais, então:",
+     "alts": [
+      "Q é sempre simétrica",
+      "det Q = 0",
+      "Q² = I sempre",
+      "Q⁻¹ = Qᵀ",
+      "Q é diagonal"
+     ],
+     "c": 3,
+     "com": "QᵀQ = I significa que Qᵀ é a inversa. Uma rotação de 30° é ortogonal, mas não é simétrica nem satisfaz Q² = I."
+    },
+    {
+     "q": "Ao aplicar Gram-Schmidt a v₁, v₂, v₃, você obtém u₃ = 0. Isso indica que:",
+     "alts": [
+      "houve erro de conta, sempre",
+      "v₃ é combinação linear de v₁ e v₂",
+      "v₃ é ortogonal a v₁ e v₂",
+      "v₁ = 0",
+      "o espaço tem dimensão 3"
+     ],
+     "c": 1,
+     "com": "u₃ é o que sobra de v₃ depois de tirar as componentes em u₁ e u₂. Se não sobra nada, v₃ estava no plano gerado por v₁ e v₂: o conjunto é LD."
+    },
+    {
+     "q": "Para u e v ortogonais com ‖u‖ = 3 e ‖v‖ = 4, ‖u + v‖ vale:",
+     "alts": [
+      "5",
+      "7",
+      "1",
+      "12",
+      "25"
+     ],
+     "c": 0,
+     "com": "Pitágoras: ‖u + v‖² = 9 + 16 = 25. Somar normas (7) só vale para vetores paralelos de mesmo sentido; 25 é o quadrado, não a norma."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Desigualdade de Cauchy-Schwarz",
+     "v": "|⟨u, v⟩| ≤ ‖u‖‖v‖."
+    },
+    {
+     "f": "Propriedades de uma matriz de projeção",
+     "v": "Pᵀ = P e P² = P."
+    },
+    {
+     "f": "Equações normais",
+     "v": "AᵀA x̂ = Aᵀb."
+    },
+    {
+     "f": "Matriz ortogonal",
+     "v": "QᵀQ = I, Q⁻¹ = Qᵀ, det Q = ±1; preserva comprimentos."
+    },
+    {
+     "f": "Quem criou os mínimos quadrados e para quê",
+     "v": "Legendre (1805) e Gauss (órbita de Ceres, 1801)."
+    }
+   ],
+   "le": "Strang, Álgebra Linear e Aplicações, cap. 3 (ortogonalidade, projeções, mínimos quadrados, Gram-Schmidt); Boldrini, Álgebra Linear, cap. 8 (produto interno).",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Strang, G. Álgebra Linear e Aplicações, 4ª ed., Cengage, 2010, cap. 3 (3.1–3.4: subespaços ortogonais, projeções, mínimos quadrados, bases ortogonais e Gram-Schmidt)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Boldrini, J. L.; Costa, S. I. R.; Figueiredo, V. L.; Wetzler, H. G. Álgebra Linear, 3ª ed., Harbra, 1980, cap. 8 (produto interno: norma, ortogonalidade, processo de Gram-Schmidt, complemento ortogonal)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 18.06SC Linear Algebra, outono de 2011, Unidade II (projeções, mínimos quadrados, Gram-Schmidt)",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus Volume 3, seção 2.3 (The Dot Product)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product"
+    }
+   ]
   },
   {
    "t": "Determinantes",
@@ -667,8 +1091,28 @@
      "v": "Fator pelo qual a transformação multiplica áreas (ou volumes)."
     }
    ],
-   "le": "Boldrini, Álgebra Linear, cap. 6 (determinantes); Strang, Álgebra Linear e Aplicações, cap. 4.",
-   "video": ""
+   "le": "Boldrini, Álgebra Linear, cap. 3 (determinante e matriz inversa); Strang, Álgebra Linear e Aplicações, cap. 4.",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Boldrini, J. L.; Costa, S. I. R.; Figueiredo, V. L.; Wetzler, H. G. Álgebra Linear, 3ª ed., Harbra, 1980, cap. 3 (determinante e matriz inversa)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Strang, G. Álgebra Linear e Aplicações, 4ª ed., Cengage, 2010, cap. 4 (4.1–4.4: propriedades, fórmulas, cofatores, regra de Cramer, volumes)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, seção 9.8 (Solving Systems with Cramer's Rule)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/9-8-solving-systems-with-cramers-rule"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 18.06SC Linear Algebra, outono de 2011, Unidade II (Least Squares, Determinants and Eigenvalues)",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/"
+    }
+   ]
   },
   {
    "t": "Autovalores, autovetores e diagonalização",
@@ -834,8 +1278,215 @@
      "v": "Autovalores reais e autovetores ortogonais (teorema espectral)."
     }
    ],
-   "le": "Boldrini, Álgebra Linear, cap. 7 (autovalores e autovetores); Strang, Álgebra Linear e Aplicações, cap. 5 e 6.",
-   "video": ""
+   "le": "Boldrini, Álgebra Linear, cap. 6 (autovalores e autovetores) e cap. 7 (diagonalização); Strang, Álgebra Linear e Aplicações, cap. 5 e 6.",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Boldrini, J. L.; Costa, S. I. R.; Figueiredo, V. L.; Wetzler, H. G. Álgebra Linear, 3ª ed., Harbra, 1980, cap. 6 (autovalores e autovetores) e cap. 7 (diagonalização de operadores)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Strang, G. Álgebra Linear e Aplicações, 4ª ed., Cengage, 2010, cap. 5 (5.1–5.6: autovalores, diagonalização, equações de diferenças e diferenciais, matrizes simétricas)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 18.06 Linear Algebra (G. Strang), primavera de 2010, aulas 21–25",
+     "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+    }
+   ]
+  },
+  {
+   "t": "Formas quadráticas, cônicas, quádricas e SVD",
+   "min": 30,
+   "intro": "Toda elipse inclinada, todo tensor de inércia e todo problema de \"achar as direções principais\" é uma matriz simétrica disfarçada. Diagonalizá-la por rotação classifica cônicas e quádricas; a decomposição em valores singulares (SVD) estende a ideia a qualquer matriz.",
+   "secoes": [
+    {
+     "h": "Formas quadráticas e matrizes simétricas",
+     "p": [
+      "Uma forma quadrática em n variáveis é um polinômio homogêneo de grau 2, como <span class=\"f\">Q(x, y) = ax² + 2bxy + cy²</span>. Ela sempre se escreve como <span class=\"f\">Q(x) = xᵀAx</span> com A simétrica: aqui A = [[a, b], [b, c]] (atenção: o coeficiente do termo cruzado se divide ao meio entre as duas posições fora da diagonal). Em três variáveis, A é 3×3 e simétrica do mesmo jeito.",
+      "Pelo teorema espectral, A simétrica tem autovalores reais e autovetores ortonormais: <span class=\"f\">A = QΛQᵀ</span>, com Q ortogonal (uma rotação, ajustando o sinal de uma coluna se preciso). Mudando para as coordenadas <span class=\"f\">x' = Qᵀx</span>, a forma perde o termo cruzado: <span class=\"f\">Q = λ₁x'² + λ₂y'²</span>. Os autovetores são os <b>eixos principais</b>, e é por isso que essa operação também se chama rotação de eixos.",
+      "A forma (e a matriz) é <b>positiva definida</b> se Q(x) > 0 para todo x ≠ 0, o que equivale a todos os autovalores positivos, ou a todos os menores principais líderes positivos (critério de Sylvester; em 2×2, a > 0 e ac − b² > 0). Positiva definida é a versão matricial de \"concavidade para cima\": num ponto crítico de f(x, y), a hessiana positiva definida garante mínimo local, e energia cinética ½vᵀMv é sempre positiva definida."
+     ]
+    },
+    {
+     "h": "Classificação de cônicas e quádricas",
+     "p": [
+      "A cônica <span class=\"f\">ax² + 2bxy + cy² = k</span> (centrada na origem) vira <span class=\"f\">λ₁x'² + λ₂y'² = k</span> nos eixos principais. Com k > 0: autovalores de mesmo sinal positivo dão <b>elipse</b> de semieixos √(k/λ₁) e √(k/λ₂); sinais opostos dão <b>hipérbole</b>; um autovalor nulo dá par de retas paralelas ou parábola, quando há termo linear. Atalho: o sinal de <span class=\"f\">det A = ac − b²</span> (produto dos autovalores) já separa elipse (> 0) de hipérbole (&lt; 0).",
+      "Em 3D a história se repete com três autovalores e as <b>quádricas</b>: <span class=\"f\">x²/a² + y²/b² + z²/c² = 1</span> é elipsoide; com um sinal negativo, <span class=\"f\">x²/a² + y²/b² − z²/c² = 1</span> é hiperboloide de uma folha (a forma das torres de resfriamento); com dois negativos, hiperboloide de duas folhas. Com termo linear em z, <span class=\"f\">z = x²/a² + y²/b²</span> é paraboloide elíptico (antena parabólica, espelho de telescópio) e <span class=\"f\">z = x²/a² − y²/b²</span> é paraboloide hiperbólico, a sela.",
+      "Na prática: escreva a matriz simétrica, ache os autovalores, conte os sinais. Se houver termos lineares, depois da rotação complete quadrados para transladar o centro. A geometria inteira (tipo, eixos, tamanhos, inclinação) sai dos autovalores e autovetores, sem desenhar a curva."
+     ]
+    },
+    {
+     "h": "Decomposição em valores singulares (SVD)",
+     "p": [
+      "Matrizes não simétricas, ou nem quadradas, não têm teorema espectral. Mas toda matriz real A (m×n) se fatora como <span class=\"f\">A = UΣVᵀ</span>, com U (m×m) e V (n×n) ortogonais e Σ \"diagonal\" com os <b>valores singulares</b> σ₁ ≥ σ₂ ≥ … ≥ 0. Geometricamente: toda transformação linear é uma rotação (Vᵀ), seguida de esticamentos ao longo dos eixos (Σ), seguida de outra rotação (U). A esfera unitária vira um elipsoide de semieixos σᵢ.",
+      "Como calcular: <span class=\"f\">AᵀA = VΣᵀΣVᵀ</span>, então os vᵢ são os autovetores de AᵀA e <span class=\"f\">σᵢ = √λᵢ(AᵀA)</span>; depois, <span class=\"f\">uᵢ = Avᵢ/σᵢ</span> para σᵢ ≠ 0. O número de valores singulares não nulos é o posto de A, e σ₁ é a norma de A (o maior fator de esticamento). A razão σ₁/σₙ, o número de condição, mede quanto um sistema Ax = b amplifica erros dos dados.",
+      "Escrevendo <span class=\"f\">A = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ + …</span>, cortar a soma nos k primeiros termos dá a melhor aproximação de posto k (teorema de Eckart-Young, 1936), com erro σₖ₊₁ na norma 2. A SVD também dá a pseudoinversa, que resolve mínimos quadrados mesmo com colunas dependentes, e é calculada de forma estável pelo algoritmo de Golub e Kahan (1965)."
+     ]
+    },
+    {
+     "h": "Aplicações: inércia, dados e imagens",
+     "p": [
+      "O tensor de inércia I de um corpo rígido é uma matriz 3×3 simétrica, e a energia de rotação <span class=\"f\">T = ½ ωᵀIω</span> é uma forma quadrática positiva definida. Os autovetores de I são os eixos principais de inércia; ao longo deles, L = Iω fica paralelo a ω e o corpo gira sem \"bambear\". É a mesma conta que classifica uma quádrica: o elipsoide de inércia é a superfície ωᵀIω = 1.",
+      "Em dados, a análise de componentes principais (PCA) é a SVD da matriz de dados centrada: as direções vᵢ são as de maior variância, e σᵢ² é proporcional à variância em cada direção. Em astronomia, isso separa sinal de ruído em espectros e decompõe imagens de galáxias; em engenharia, identifica modos dominantes de vibração a partir de medidas de sensores.",
+      "Compressão de imagem: uma foto em tons de cinza de 1000×1000 pixels é uma matriz com 10⁶ números. Guardando só os 50 maiores termos σᵢuᵢvᵢᵀ, você armazena 50 × (1000 + 1000 + 1) = 100 050 números, cerca de 10% do original, e a imagem continua reconhecível, porque em fotos os σᵢ caem rápido. O mesmo princípio está por trás de sistemas de recomendação e da redução de dimensionalidade em aprendizado de máquina."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "Q(x) = xᵀAx, A = Aᵀ",
+     "d": "forma quadrática com matriz simétrica"
+    },
+    {
+     "f": "A = QΛQᵀ ⇒ Q = λ₁x'² + λ₂y'² + λ₃z'²",
+     "d": "eixos principais: a forma sem termos cruzados"
+    },
+    {
+     "f": "λ₁λ₂ = ac − b² > 0 ⇒ elipse; &lt; 0 ⇒ hipérbole",
+     "d": "classificação de ax² + 2bxy + cy² = k (k > 0, λ > 0 no caso elipse)"
+    },
+    {
+     "f": "A = UΣVᵀ, σᵢ = √λᵢ(AᵀA)",
+     "d": "decomposição em valores singulares"
+    },
+    {
+     "f": "A<sub>k</sub> = Σ<sub>i≤k</sub> σᵢuᵢvᵢᵀ, ‖A − A<sub>k</sub>‖₂ = σ<sub>k+1</sub>",
+     "d": "melhor aproximação de posto k (Eckart-Young)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Classifique e desenhe mentalmente a cônica <span class=\"f\">5x² − 4xy + 8y² = 36</span>.",
+     "r": "A = [[5, −2], [−2, 8]] (o −4 se divide em −2 e −2). Autovalores: λ² − 13λ + (40 − 4) = 0, λ² − 13λ + 36 = 0, λ = 4 e 9. Nos eixos principais: 4x'² + 9y'² = 36, ou x'²/9 + y'²/4 = 1: elipse de semieixos 3 e 2. O eixo maior segue o autovetor de λ = 4: (5 − 4)x − 2y = 0 ⇒ (2, 1)/√5, inclinado arctg(1/2) ≈ 26,6° em relação ao eixo x."
+    },
+    {
+     "q": "Calcule os valores singulares e a SVD de <span class=\"f\">A = [[3, 0], [4, 5]]</span>.",
+     "r": "AᵀA = [[25, 20], [20, 25]], autovalores 45 e 5, então σ₁ = √45 = 3√5 ≈ 6,708 e σ₂ = √5 ≈ 2,236. Confira: σ₁σ₂ = 15 = |det A| e σ₁² + σ₂² = 50 = soma dos quadrados das entradas. v₁ = (1, 1)/√2, v₂ = (1, −1)/√2; u₁ = Av₁/σ₁ = (1, 3)/√10 e u₂ = Av₂/σ₂ = (3, −1)/√10. A melhor aproximação de posto 1 erra √5 na norma 2."
+    }
+   ],
+   "erros": [
+    "Montar a matriz da forma com o coeficiente cruzado inteiro fora da diagonal: em 5x² − 4xy + 8y², as entradas são −2, não −4.",
+    "Achar que os valores singulares são os autovalores de A. São as raízes dos autovalores de AᵀA; só coincidem (em módulo) quando A é simétrica.",
+    "Classificar a quádrica pelos coeficientes da equação sem antes eliminar os termos cruzados: x² + y² + z² + 4xy = 1 parece elipsoide, mas a matriz tem autovalores 3, −1 e 1, e é um hiperboloide de uma folha."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Classifique a cônica <span class=\"f\">x² + 4xy + y² = 1</span>.",
+     "r": "A = [[1, 2], [2, 1]], autovalores 3 e −1 (sinais opostos; det = −3 &lt; 0). Nos eixos principais: 3x'² − y'² = 1, uma hipérbole."
+    },
+    {
+     "nivel": "médio",
+     "q": "A matriz <span class=\"f\">[[2, −1], [−1, 2]]</span> é positiva definida? Use dois critérios.",
+     "r": "Autovalores: λ² − 4λ + 3 = 0, λ = 1 e 3, ambos positivos. Menores líderes: 2 > 0 e 4 − 1 = 3 > 0. Sim, positiva definida."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Ache a SVD de <span class=\"f\">A = [[1, 1], [1, 1]]</span> e interprete.",
+     "r": "AᵀA = [[2, 2], [2, 2]], autovalores 4 e 0, logo σ₁ = 2 e σ₂ = 0 (posto 1). v₁ = (1, 1)/√2, u₁ = Av₁/2 = (1, 1)/√2. A = 2u₁v₁ᵀ: a matriz projeta tudo na direção (1, 1) e estica por 2; a direção (1, −1) vai para zero."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A cônica <span class=\"f\">xy = 1</span> é:",
+     "alts": [
+      "uma elipse",
+      "uma parábola",
+      "um par de retas",
+      "uma circunferência",
+      "uma hipérbole"
+     ],
+     "c": 4,
+     "com": "A matriz é [[0, ½], [½, 0]], com autovalores ½ e −½: sinais opostos, hipérbole (equilátera, girada 45°)."
+    },
+    {
+     "q": "A superfície <span class=\"f\">z = x² − y²</span> é um:",
+     "alts": [
+      "paraboloide hiperbólico",
+      "paraboloide elíptico",
+      "hiperboloide de uma folha",
+      "cone",
+      "elipsoide"
+     ],
+     "c": 0,
+     "com": "Termo linear em z e quadráticos com sinais opostos: a sela. O paraboloide elíptico teria x² + y²."
+    },
+    {
+     "q": "Os valores singulares de uma matriz A são:",
+     "alts": [
+      "os autovalores de A",
+      "as entradas da diagonal de A",
+      "as raízes quadradas dos autovalores de AᵀA",
+      "os autovalores de A + Aᵀ",
+      "os pivôs da eliminação"
+     ],
+     "c": 2,
+     "com": "AᵀA é simétrica e positiva semidefinida, e σᵢ = √λᵢ(AᵀA) ≥ 0. Autovalores de A podem ser negativos ou complexos; valores singulares nunca."
+    },
+    {
+     "q": "Uma forma quadrática em R³ cuja matriz tem autovalores 2, 5 e −1, igualada a 1, representa:",
+     "alts": [
+      "um elipsoide",
+      "um hiperboloide de uma folha",
+      "um hiperboloide de duas folhas",
+      "um paraboloide",
+      "um cilindro"
+     ],
+     "c": 1,
+     "com": "2x'² + 5y'² − z'² = 1: dois positivos e um negativo com o lado direito positivo é hiperboloide de uma folha. Com dois negativos seria de duas folhas."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Matriz de ax² + 2bxy + cy²",
+     "v": "[[a, b], [b, c]]."
+    },
+    {
+     "f": "Elipse ou hipérbole? (ax² + 2bxy + cy² = k > 0)",
+     "v": "ac − b² > 0 (e a > 0): elipse; &lt; 0: hipérbole."
+    },
+    {
+     "f": "Positiva definida (critério)",
+     "v": "Todos os autovalores > 0, ou todos os menores principais líderes > 0."
+    },
+    {
+     "f": "SVD",
+     "v": "A = UΣVᵀ: rotação, esticamento por σᵢ, rotação."
+    },
+    {
+     "f": "Eixos principais de inércia",
+     "v": "Autovetores do tensor de inércia (matriz simétrica 3×3)."
+    }
+   ],
+   "le": "Strang, Álgebra Linear e Aplicações, cap. 6 (matrizes positivas definidas e SVD); Boldrini, Álgebra Linear, caps. 10 e 11 (formas quadráticas, cônicas e quádricas).",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Strang, G. Álgebra Linear e Aplicações, 4ª ed., Cengage, 2010, cap. 6 (6.1–6.3: mínimos e máximos, testes de positividade, decomposição em valores singulares)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Boldrini, J. L.; Costa, S. I. R.; Figueiredo, V. L.; Wetzler, H. G. Álgebra Linear, 3ª ed., Harbra, 1980, cap. 10 (formas lineares, bilineares e quadráticas) e cap. 11 (classificação de cônicas e quádricas)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus Volume 3, seção 2.6 (Quadric Surfaces)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/2-6-quadric-surfaces"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Eckart, C.; Young, G. The approximation of one matrix by another of lower rank. Psychometrika, 1, 211–218, 1936. DOI 10.1007/BF02288367",
+     "url": "https://doi.org/10.1007/BF02288367"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Golub, G.; Kahan, W. Calculating the singular values and pseudo-inverse of a matrix. J. SIAM Ser. B Numer. Anal., 2, 205–224, 1965. DOI 10.1137/0702016",
+     "url": "https://doi.org/10.1137/0702016"
+    }
+   ]
   }
  ]
 }

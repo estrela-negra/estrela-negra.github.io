@@ -1,6 +1,6 @@
 {
  "slug": "astronomia-de-posicao",
- "resumo": "Astronomia de posição para estudantes de Exatas: esfera celeste e coordenadas, movimentos diurno e anual, tempo e calendário, fases da Lua e eclipses, instrumentos e observação.",
+ "resumo": "Astronomia de posição para estudantes de Exatas: esfera celeste e coordenadas, trigonometria esférica, movimentos diurno e anual, tempo e calendário, precessão, refração e aberração, fases da Lua e eclipses, instrumentos e o céu do hemisfério sul na prática.",
  "aulas": [
   {
    "t": "Esfera celeste e coordenadas",
@@ -167,6 +167,212 @@
     }
    ],
    "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulo sobre sistemas de coordenadas e movimento diurno; Friaça et al., Astronomia: uma visão geral do Universo, capítulo de astronomia de posição.",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"A esfera celeste\" e cap. \"Sistemas de coordenadas\" (horizontal, equatorial, eclíptico)."
+    },
+    {
+     "tipo": "livro",
+     "t": "Carroll, B. W.; Ostlie, D. A. An Introduction to Modern Astrophysics, 2. ed., Cambridge University Press, 2017, cap. 1 (The Celestial Sphere), seção 1.3 (The Positions of Objects on the Celestial Sphere)."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 2.1 (The Sky Above).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 4.1 (Earth and Sky: latitude, longitude e coordenadas celestes).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/4-1-earth-and-sky"
+    }
+   ]
+  },
+  {
+   "t": "Trigonometria esférica e conversão de coordenadas",
+   "min": 28,
+   "intro": "Na esfera celeste não existem retas, só arcos de círculo máximo, e a geometria plana deixa de valer: a soma dos ângulos de um triângulo passa de 180°. A trigonometria esférica é a ferramenta que transforma ascensão reta e declinação em altura e azimute, mede a separação entre duas estrelas e calcula a rota mais curta entre duas cidades.",
+   "secoes": [
+    {
+     "h": "Círculos máximos e triângulos esféricos",
+     "p": [
+      "Na superfície de uma esfera, o caminho mais curto entre dois pontos é um arco de <b>círculo máximo</b>: o círculo cujo plano passa pelo centro da esfera. O equador, os meridianos e o horizonte são círculos máximos; os paralelos de declinação (exceto o equador) não são, e por isso são chamados de círculos menores. Um <b>triângulo esférico</b> é a figura formada por três arcos de círculo máximo que se cruzam dois a dois.",
+      "A grande diferença para o plano é que os <i>lados</i> também são ângulos. O lado a de um triângulo esférico é o ângulo, visto do centro da esfera, entre os dois vértices que ele liga. Numa esfera de raio 1 o comprimento do arco é igual ao ângulo em radianos; na Terra (R ≈ 6371 km), basta multiplicar por R. Já os <i>ângulos</i> do triângulo, A, B e C, são os ângulos entre os planos dos círculos máximos que se encontram em cada vértice.",
+      "Outra diferença: a soma A + B + C é sempre maior que 180°. O excesso E = A + B + C − 180° é proporcional à área do triângulo (área = E·R², com E em radianos). Um exemplo extremo: o triângulo com um vértice no polo norte e dois no equador, separados por 90° de longitude, tem três ângulos retos e soma 270°. Para triângulos muito pequenos o excesso some e a trigonometria plana volta a valer, o que explica por que um terreno pode ser medido com a geometria de Euclides, mas um continente não."
+     ]
+    },
+    {
+     "h": "As fórmulas fundamentais",
+     "p": [
+      "Tudo sai de duas relações. A <b>lei dos cossenos</b> para os lados, cos a = cos b cos c + sen b sen c cos A, liga um lado aos outros dois e ao ângulo oposto. A <b>lei dos senos</b>, sen a / sen A = sen b / sen B = sen c / sen C, liga lados e ângulos opostos. Há ainda a fórmula dos cinco elementos (ou do seno-cosseno), sen a cos B = cos b sen c − sen b cos c cos A, útil para obter um ângulo sem ambiguidade de quadrante.",
+      "Um jeito seguro de deduzir ou conferir qualquer uma delas é trabalhar com vetores unitários. Escreva a direção de cada vértice como um vetor de três componentes (em função de suas coordenadas esféricas) e use que o produto escalar de dois vetores unitários é o cosseno do ângulo entre eles. A lei dos cossenos nada mais é que esse produto escalar escrito em coordenadas. Com rotações de eixos (matrizes de rotação) você passa de um sistema de coordenadas para outro sem decorar nada.",
+      "Cuidado com a ambiguidade: arco-seno devolve valores entre −90° e +90°, e arco-cosseno entre 0° e 180°. Um azimute pode estar em qualquer um dos quatro quadrantes. A saída prática é calcular o seno e o cosseno do ângulo separadamente e usar a função atan2(seno, cosseno), que acerta o quadrante. Programas de planetário fazem exatamente isso."
+     ]
+    },
+    {
+     "h": "Do equatorial para o horizontal (e de volta)",
+     "p": [
+      "O <b>triângulo de posição</b> (ou astronômico) tem vértices no polo celeste elevado P, no zênite Z e no astro X. Os lados são: PZ = 90° − φ (colatitude), PX = 90° − δ (distância polar) e ZX = 90° − h (distância zenital). O ângulo em P é o ângulo horário H; o ângulo em Z está ligado ao azimute. Aplicando a lei dos cossenos ao lado ZX, sai a fórmula da altura: sen h = sen φ sen δ + cos φ cos δ cos H.",
+      "Para o azimute A (contado do norte para leste), as duas componentes são cos h sen A = −cos δ sen H e cos h cos A = sen δ cos φ − cos δ cos H sen φ. Com as duas, atan2 dá A sem ambiguidade. O caminho inverso é simétrico: sen δ = sen φ sen h + cos φ cos h cos A, e cos δ sen H = −cos h sen A. Repare que as fórmulas valem para qualquer latitude, desde que você use φ com sinal (negativo no hemisfério sul).",
+      "A mesma lógica faz a conversão entre equatorial e eclíptico (uma rotação de ε ≈ 23,44° em torno do eixo que aponta para o ponto vernal) e entre equatorial e galáctico. Em todos os casos é uma rotação dos eixos: um sistema de coordenadas esféricas é só um jeito de escrever um vetor unitário, e trocar de sistema é girar o vetor. Quem programa normalmente prefere matrizes de rotação a fórmulas trigonométricas soltas, porque o erro de quadrante desaparece."
+     ]
+    },
+    {
+     "h": "Distância angular e navegação",
+     "p": [
+      "A separação angular θ entre dois astros sai da lei dos cossenos aplicada ao triângulo formado pelo polo e pelos dois astros: cos θ = sen δ₁ sen δ₂ + cos δ₁ cos δ₂ cos(α₁ − α₂). É assim que se calcula quanto Júpiter está longe de uma estrela numa conjunção, ou se dois objetos cabem no mesmo campo de uma câmera. Para separações muito pequenas (segundos de arco) o cosseno fica perto de 1 e perde precisão numérica; nesse caso use a fórmula do haversine, hav θ = hav(Δδ) + cos δ₁ cos δ₂ hav(Δα), com hav x = sen²(x/2).",
+      "A fórmula é a mesma para dois pontos na Terra, trocando δ por latitude e α por longitude. É a <b>ortodromia</b>, a rota de círculo máximo usada por aviões e navios. Ela parece curva num mapa de Mercator (por isso voos entre Europa e América do Norte passam perto da Groenlândia), mas é a mais curta. A rota de rumo constante, a <b>loxodromia</b>, é uma reta no mapa de Mercator e é mais longa.",
+      "A navegação astronômica clássica junta tudo: o navegador mede com o sextante a altura de uma estrela, anota a hora (que dá o ângulo horário em Greenwich) e, com o almanaque, resolve o triângulo de posição. Cada estrela medida define um círculo de posição na Terra; duas ou três estrelas fixam o navio. O GPS aposentou o método no dia a dia, mas a geometria é a mesma que os telescópios robóticos usam para apontar."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "cos a = cos b cos c + sen b sen c cos A",
+     "d": "lei dos cossenos para os lados de um triângulo esférico"
+    },
+    {
+     "f": "sen a / sen A = sen b / sen B = sen c / sen C",
+     "d": "lei dos senos esférica"
+    },
+    {
+     "f": "sen h = sen φ sen δ + cos φ cos δ cos H",
+     "d": "altura a partir de latitude, declinação e ângulo horário"
+    },
+    {
+     "f": "cos h sen A = −cos δ sen H ; cos h cos A = sen δ cos φ − cos δ cos H sen φ",
+     "d": "componentes do azimute (A contado do norte para leste); use atan2"
+    },
+    {
+     "f": "cos θ = sen δ₁ sen δ₂ + cos δ₁ cos δ₂ cos(α₁ − α₂)",
+     "d": "distância angular entre dois astros (ou entre duas cidades, com latitude e longitude)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule a separação angular entre Sírius (α = 6h45m08,9s, δ = −16°42′58″) e Canopus (α = 6h23m57,1s, δ = −52°41′44″).",
+     "r": "<b>1)</b> Converta: Δα = 21m11,8s = 0,35328 h = 5,299°. δ₁ = −16,716°, δ₂ = −52,696°. <b>2)</b> sen δ₁ sen δ₂ = (−0,28763)(−0,79546) = 0,22880. <b>3)</b> cos δ₁ cos δ₂ cos Δα = 0,95774 × 0,60601 × 0,99573 = 0,57793. <b>4)</b> cos θ = 0,80673, logo θ ≈ 36,2°. <b>5)</b> Note que o resultado é bem menor que a simples diferença de declinações somada à de ascensão reta, e quase igual a |Δδ| = 36,0°, porque as duas estrelas têm ascensões retas parecidas."
+    },
+    {
+     "q": "Em São Paulo (φ = −23,55°), quando o tempo sideral local é 18h00m, onde está Antares (α = 16h29m24s, δ = −26°25′55″)?",
+     "r": "<b>1)</b> H = TSL − α = 1h30m36s = 22,65° (a estrela já passou do meridiano). <b>2)</b> sen h = sen(−23,55°) sen(−26,432°) + cos(−23,55°) cos(−26,432°) cos 22,65° = 0,17784 + 0,75759 = 0,93542, então h ≈ 69,3°. <b>3)</b> cos h sen A = −cos δ sen H = −0,8955 × 0,3851 = −0,3449; cos h cos A = sen δ cos φ − cos δ cos H sen φ = (−0,4452)(0,9167) − (0,8955)(0,9229)(−0,3996) = −0,0778. <b>4)</b> atan2(−0,3449; −0,0778) = 257,3°. <b>5)</b> Antares está alta, a 69° de altura, no rumo oés-sudoeste: começou a descer depois de culminar quase no zênite."
+    }
+   ],
+   "erros": [
+    "Usar a lei dos cossenos do plano (a² = b² + c² − 2bc cos A) na esfera. Para arcos de dezenas de graus o erro é enorme; no triângulo esférico os lados entram dentro de senos e cossenos.",
+    "Calcular o azimute só com arco-seno ou só com arco-cosseno e errar o quadrante. Calcule seno e cosseno e use atan2.",
+    "Esquecer o sinal da latitude e da declinação no hemisfério sul, ou misturar convenções de azimute (norte = 0° contra sul = 0°). Escreva a convenção no topo da conta."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Duas estrelas estão sobre o equador celeste, com ascensões retas 2h00m e 4h00m. Qual a distância angular entre elas?",
+     "r": "Com δ₁ = δ₂ = 0, cos θ = cos Δα. Δα = 2 h = 30°, logo θ = 30°. No equador celeste, diferença de ascensão reta é diretamente separação angular (1 h = 15°)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Qual a altura de uma estrela com δ = −60° quando H = 6 h (90°), vista de Porto Alegre (φ = −30°)?",
+     "r": "sen h = sen(−30°) sen(−60°) + cos(−30°) cos(−60°) cos 90° = (−0,5)(−0,866) + 0 = 0,433. h ≈ 25,7°. Com H = 90°, o termo do cosseno some e a altura depende só de φ e δ."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Calcule a distância de círculo máximo entre São Paulo (23,55° S, 46,63° O) e Lisboa (38,72° N, 9,14° O), com R⊕ = 6371 km.",
+     "r": "cos θ = sen(−23,55°) sen(38,72°) + cos(−23,55°) cos(38,72°) cos(37,49°) = (−0,3996)(0,6255) + (0,9167)(0,7802)(0,7934) = −0,2499 + 0,5675 = 0,3175. θ = 71,48° = 1,2476 rad. Distância = 1,2476 × 6371 ≈ 7,95×10³ km."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A soma dos ângulos internos de um triângulo esférico é:",
+     "alts": [
+      "sempre exatamente 180°",
+      "sempre menor que 180°",
+      "sempre maior que 180°, e o excesso é proporcional à área",
+      "sempre 270°",
+      "igual a 360° menos a área"
+     ],
+     "c": 2,
+     "com": "O excesso esférico E = A + B + C − 180° é positivo e vale área/R² (em radianos). Os 270° só ocorrem no triângulo particular com três ângulos retos."
+    },
+    {
+     "q": "No triângulo de posição, o lado entre o polo celeste elevado e o zênite vale:",
+     "alts": [
+      "90° − δ",
+      "90° − h",
+      "o ângulo horário H",
+      "90° − |φ|",
+      "o azimute A"
+     ],
+     "c": 3,
+     "com": "O polo está a |φ| de altura, então dista 90° − |φ| do zênite (a colatitude). 90° − δ é a distância polar do astro e 90° − h, a distância zenital."
+    },
+    {
+     "q": "Por que se usa atan2 para obter o azimute?",
+     "alts": [
+      "porque é mais rápido",
+      "porque recebe seno e cosseno e devolve o ângulo no quadrante certo, de 0° a 360°",
+      "porque funciona só no hemisfério sul",
+      "porque converte horas em graus",
+      "porque elimina a refração"
+     ],
+     "c": 1,
+     "com": "arcsen e arccos cobrem só metade do círculo; o azimute pode estar em qualquer quadrante. atan2 usa os sinais das duas componentes."
+    },
+    {
+     "q": "A rota de avião mais curta entre duas cidades distantes segue:",
+     "alts": [
+      "uma loxodromia, de rumo constante",
+      "um paralelo de latitude",
+      "uma reta no mapa de Mercator",
+      "o equador",
+      "um arco de círculo máximo (ortodromia)"
+     ],
+     "c": 4,
+     "com": "A geodésica na esfera é o círculo máximo. A loxodromia (reta em Mercator) mantém o rumo fixo, mas é mais longa, exceto ao longo de meridianos e do equador."
+    }
+   ],
+   "cards": [
+    {
+     "f": "O que é um círculo máximo?",
+     "v": "Círculo cujo plano passa pelo centro da esfera; o arco dele é o caminho mais curto."
+    },
+    {
+     "f": "Lei dos cossenos esférica",
+     "v": "cos a = cos b cos c + sen b sen c cos A."
+    },
+    {
+     "f": "Excesso esférico",
+     "v": "E = A + B + C − 180°; área = E·R² (E em rad)."
+    },
+    {
+     "f": "Vértices do triângulo de posição",
+     "v": "Polo celeste elevado, zênite e astro."
+    },
+    {
+     "f": "Fórmula para separações minúsculas",
+     "v": "Haversine: hav θ = hav Δδ + cos δ₁ cos δ₂ hav Δα."
+    }
+   ],
+   "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulo de trigonometria esférica; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo 1 (a esfera celeste).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"Trigonometria esférica\" (triângulo esférico, lei dos senos e dos cossenos, triângulo de posição)."
+    },
+    {
+     "tipo": "livro",
+     "t": "Carroll, B. W.; Ostlie, D. A. An Introduction to Modern Astrophysics, 2. ed., Cambridge University Press, 2017, cap. 1 (The Celestial Sphere), seção 1.3, posições na esfera celeste e transformações de coordenadas."
+    },
+    {
+     "tipo": "livro",
+     "t": "Smart, W. M.; Green, R. M. Textbook on Spherical Astronomy, 6. ed., Cambridge University Press, 1977, cap. 1 e 2 (trigonometria esférica; a esfera celeste)."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 2.1 (The Sky Above).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above"
+    }
+   ],
    "video": ""
   },
   {
@@ -334,7 +540,27 @@
     }
    ],
    "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre movimento diurno, movimento anual do Sol e estações; Friaça et al., Astronomia: uma visão geral do Universo.",
-   "video": ""
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"Movimento diurno dos astros\" e cap. \"Movimento anual do Sol e as estações\"."
+    },
+    {
+     "tipo": "livro",
+     "t": "Friaça, A. C. S.; Dal Pino, E.; Sodré Jr., L.; Jatenco-Pereira, V. (orgs.). Astronomia: uma visão geral do Universo, 2. ed., Edusp, 2003, cap. 1 (movimentos aparentes do céu e estações do ano)."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 2.1 (The Sky Above: rotação aparente do céu e movimento anual do Sol).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 4.2 (The Seasons).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons"
+    }
+   ]
   },
   {
    "t": "Tempo e calendário",
@@ -501,6 +727,217 @@
     }
    ],
    "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre o tempo e o calendário; Friaça et al., Astronomia: uma visão geral do Universo.",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"Medida do tempo\" (tempo solar, sideral, equação do tempo) e cap. \"Calendário\"."
+    },
+    {
+     "tipo": "livro",
+     "t": "Carroll, B. W.; Ostlie, D. A. An Introduction to Modern Astrophysics, 2. ed., Cambridge University Press, 2017, cap. 1 (The Celestial Sphere), seção 1.3, tempo sideral e ângulo horário."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 4.3 (Keeping Time).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/4-3-keeping-time"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 4.4 (The Calendar).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/4-4-the-calendar"
+    }
+   ]
+  },
+  {
+   "t": "Precessão, nutação, refração e aberração",
+   "min": 28,
+   "intro": "Se você aponta um telescópio para as coordenadas de um catálogo e a estrela não aparece no centro do campo, a culpa quase sempre é de um destes quatro efeitos. Precessão e nutação movem o sistema de referência; refração e aberração movem a imagem da estrela. Toda redução astrométrica, do almanaque náutico ao Gaia, corrige os quatro.",
+   "secoes": [
+    {
+     "h": "Precessão: o pião terrestre",
+     "p": [
+      "A Terra é achatada: o raio equatorial (6378 km) é 21 km maior que o polar. O Sol e a Lua puxam esse bojo equatorial e tentam alinhá-lo com o plano das suas órbitas. Como a Terra gira, o resultado não é endireitar o eixo, e sim fazê-lo precessionar, como um pião inclinado: o eixo de rotação descreve um cone de semiabertura igual à obliquidade (ε ≈ 23,44°) em torno do polo da eclíptica, com período de cerca de 25 800 anos. É a <b>precessão lunissolar</b>; somada ao pequeno movimento do próprio plano da eclíptica causado pelos planetas, forma a <b>precessão geral</b>, de cerca de 50,3″ por ano em longitude.",
+      "Consequências práticas: o polo celeste passeia entre as estrelas. Hoje Polaris está a menos de 1° do polo norte; daqui a uns 12 mil anos a estrela polar do norte será Vega. No sul não há estrela brilhante perto do polo atualmente (σ Octantis, de magnitude 5,4, está a cerca de 1°). O ponto vernal também recua ao longo da eclíptica, cerca de 1° a cada 72 anos: há dois milênios ele estava em Áries, hoje está em Peixes. Por isso os signos do zodíaco astrológico não coincidem mais com as constelações.",
+      "A precessão também separa dois tipos de ano. O <b>ano trópico</b> (365,24219 dias, de equinócio a equinócio) é o que regula as estações e o calendário. O <b>ano sideral</b> (365,25636 dias) é o período em relação às estrelas. A diferença, de cerca de 20 minutos, é justamente o tempo que a Terra leva para percorrer os 50,3″ que o ponto vernal recua a cada ano."
+     ]
+    },
+    {
+     "h": "Corrigindo coordenadas: épocas e nutação",
+     "p": [
+      "Como o equador e o ponto vernal se movem, as coordenadas (α, δ) de uma estrela mudam mesmo que ela esteja parada no espaço. Por isso todo catálogo indica a <b>época</b> (hoje, J2000.0, o instante 1º de janeiro de 2000, 12h TT). Para intervalos de algumas décadas, as fórmulas aproximadas bastam: Δα ≈ (m + n sen α tan δ) Δt e Δδ ≈ n cos α Δt, com m ≈ 3,075 s/ano e n ≈ 1,336 s/ano = 20,04″/ano. Para precisão de miliarcossegundos usa-se o modelo da IAU (precessão IAU 2006 e nutação IAU 2000A), em forma de matrizes de rotação.",
+      "Por cima da precessão lenta existe uma oscilação menor, a <b>nutação</b>. O torque da Lua varia porque o plano da órbita lunar também precessiona, com período de 18,6 anos. Isso faz o polo oscilar com amplitude de cerca de 17,2″ em longitude e 9,2″ em obliquidade. Bradley descobriu a nutação em 1748, depois de acompanhar estrelas por quase duas décadas. Há ainda termos menores, de meio ano e de meio mês.",
+      "Na prática, um software de telescópio aplica, nesta ordem: movimento próprio da estrela, precessão e nutação da época do catálogo até a data, aberração, paralaxe (para estrelas próximas e para a Lua) e, por último, a refração no local. Pular uma etapa dá erros de dezenas de segundos de arco, o que tira um objeto pequeno do campo de um detector."
+     ]
+    },
+    {
+     "h": "Refração atmosférica",
+     "p": [
+      "A luz que entra na atmosfera passa de um meio menos denso para um mais denso e se curva em direção à vertical. Resultado: todo astro parece <b>mais alto</b> do que está. O efeito é zero no zênite e cresce para o horizonte. Para distâncias zenitais moderadas (até uns 70°), vale a aproximação R ≈ 58″ tan z, que sai de tratar a atmosfera como camadas planas: só importa o índice de refração junto ao solo (n − 1 ≈ 2,8×10⁻⁴ ao nível do mar).",
+      "Perto do horizonte a curvatura da Terra entra em jogo e usam-se fórmulas empíricas, como a de Bennett: R (em minutos de arco) ≈ 1 / tan(h + 7,31/(h + 4,4)), com h em graus. No horizonte a refração vale cerca de 34′, um pouco mais que o diâmetro aparente do Sol (32′). Quando você vê o Sol tocando o horizonte no poente, geometricamente ele já está todo abaixo dele. A refração também achata o disco do Sol e da Lua perto do horizonte, porque a borda inferior é mais levantada que a superior.",
+      "A refração depende de pressão e temperatura, e varia de noite para noite. Por isso as horas de nascer e pôr do Sol dos almanaques adotam uma convenção: o Sol nasce quando o centro está a −50′ de altura geométrica (16′ de semidiâmetro mais 34′ de refração). Para observações de precisão também importa a <b>refração diferencial</b> com a cor: a imagem de uma estrela vira um pequeno espectro vertical perto do horizonte, a origem do famoso raio verde."
+     ]
+    },
+    {
+     "h": "Aberração da luz",
+     "p": [
+      "Imagine que você corre na chuva vertical: precisa inclinar o guarda-chuva para frente. Com a luz é igual. Como a Terra se move a cerca de 29,8 km/s em torno do Sol, a direção aparente de uma estrela se inclina na direção do movimento por um ângulo de até κ = v/c ≈ 20,5″, a <b>constante de aberração</b>. Ao longo do ano, cada estrela descreve uma pequena elipse: um círculo de raio 20,5″ para estrelas no polo da eclíptica, um segmento de reta para as que estão na eclíptica.",
+      "James Bradley descobriu a aberração em 1727, quando tentava medir a paralaxe de γ Draconis. O deslocamento tinha a forma errada para ser paralaxe: o máximo acontecia três meses defasado do esperado, e era igual para todas as estrelas, independentemente da distância. Bradley entendeu que era a velocidade da Terra combinada com a velocidade finita da luz, e de quebra mediu c com boa precisão e deu a primeira prova direta de que a Terra se move.",
+      "Há também a aberração diurna, causada pela rotação da Terra (0,32″ cos φ), e a correção relativística completa, que os catálogos modernos aplicam. Compare as ordens de grandeza: aberração anual 20,5″, nutação 17″, paralaxe da estrela mais próxima 0,77″, refração no horizonte 2000″. Saber qual correção é grande e qual é pequena para o seu problema é metade do trabalho."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "Δα ≈ (m + n sen α tan δ) Δt ; Δδ ≈ n cos α Δt",
+     "d": "precessão anual aproximada; m ≈ 3,075 s/ano, n ≈ 1,336 s/ano = 20,04″/ano"
+    },
+    {
+     "f": "T<sub>prec</sub> ≈ 1 296 000″ / 50,3″ ≈ 25 800 anos",
+     "d": "período da precessão geral"
+    },
+    {
+     "f": "R ≈ 58″ tan z",
+     "d": "refração para distâncias zenitais moderadas (z ≲ 70°)"
+    },
+    {
+     "f": "R(′) ≈ 1 / tan(h + 7,31/(h + 4,4))",
+     "d": "fórmula de Bennett para a refração, com h em graus"
+    },
+    {
+     "f": "κ = v/c ≈ 20,5″",
+     "d": "constante de aberração anual (v ≈ 29,8 km/s)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Sírius tem, em J2000, α = 6h45m09s e δ = −16°43′. Estime quanto suas coordenadas mudam em 50 anos por precessão.",
+     "r": "<b>1)</b> α = 101,29°: sen α = 0,9807, cos α = −0,1958; tan δ = −0,3005. <b>2)</b> Δα por ano = 3,075 + 1,336 × 0,9807 × (−0,3005) = 3,075 − 0,394 = 2,682 s. Em 50 anos: 134 s = 2m14s. <b>3)</b> Δδ por ano = 20,04″ × (−0,1958) = −3,92″. Em 50 anos: −196″ ≈ −3,3′. <b>4)</b> Para um campo de telescópio de 10′, ignorar a precessão já desloca o alvo em um terço do campo; com 2m14s de ascensão reta (≈ 32′ no céu, a essa declinação), a estrela sai do campo."
+    },
+    {
+     "q": "Quanto a refração e o semidiâmetro do Sol alongam o dia em São Paulo (φ = −23,55°) num equinócio?",
+     "r": "<b>1)</b> No pôr do Sol 'oficial' o centro está a −50′ = −0,833° de altura geométrica. <b>2)</b> No equinócio (δ = 0), o Sol cruza o horizonte com taxa vertical 15°/h × cos φ = 15 × 0,9167 = 13,75°/h. <b>3)</b> Tempo extra = 0,833/13,75 h = 0,0606 h ≈ 3,6 min. <b>4)</b> Isso vale no nascer e no pôr: o dia claro do equinócio tem cerca de 12 h 07 min, e não 12 h exatas."
+    }
+   ],
+   "erros": [
+    "Achar que precessão muda a inclinação do eixo da Terra. A obliquidade varia pouco (entre 22,1° e 24,5° em ~41 mil anos, por outro efeito); a precessão muda a <i>direção</i> do eixo, mantendo o ângulo.",
+    "Confundir aberração com paralaxe. A aberração depende da velocidade da Terra e é igual (20,5″) para todas as estrelas; a paralaxe depende da distância e é menor que 1″.",
+    "Aplicar R ≈ 58″ tan z perto do horizonte. Para z = 90° a fórmula diverge; use Bennett ou tabelas."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule a constante de aberração com v = 29,78 km/s.",
+     "r": "κ = v/c = 29,78 / 299 792 = 9,934×10⁻⁵ rad; × 206 265″/rad = 20,49″."
+    },
+    {
+     "nivel": "médio",
+     "q": "Quanto tempo o ponto vernal leva para recuar 30° (um 'signo') ao longo da eclíptica?",
+     "r": "30° = 108 000″. 108 000 / 50,29 ≈ 2,15×10³ anos. É por isso que, em pouco mais de dois mil anos, o equinócio passou de Áries para Peixes."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Use a fórmula de Bennett para estimar a refração a h = 10° e compare com 58″ tan z.",
+     "r": "Bennett: 7,31/14,4 = 0,508°; tan(10,508°) = 0,1855; R = 1/0,1855 = 5,39′ = 323″. Aproximação plana: z = 80°, tan z = 5,67, R = 58 × 5,67 = 329″. Diferem só ~2%; abaixo de uns 10° a diferença cresce rápido."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A precessão dos equinócios é causada principalmente:",
+     "alts": [
+      "pelo torque do Sol e da Lua sobre o bojo equatorial da Terra",
+      "pela velocidade orbital da Terra",
+      "pela refração atmosférica",
+      "pelo movimento próprio das estrelas",
+      "pelas marés oceânicas"
+     ],
+     "c": 0,
+     "com": "Sem o achatamento não haveria torque. A velocidade orbital causa aberração; marés dissipam energia, mas não causam a precessão."
+    },
+    {
+     "q": "A diferença de ~20 min entre ano sideral e ano trópico se deve:",
+     "alts": [
+      "à nutação",
+      "à refração",
+      "à precessão do ponto vernal",
+      "ao horário de verão",
+      "à excentricidade da órbita"
+     ],
+     "c": 2,
+     "com": "O ponto vernal recua ~50″ por ano ao encontro do Sol, então o equinócio chega antes de a Terra completar uma volta em relação às estrelas."
+    },
+    {
+     "q": "Por que Bradley concluiu que o deslocamento de γ Draconis não era paralaxe?",
+     "alts": [
+      "porque era maior no inverno",
+      "porque a estrela era muito brilhante",
+      "porque desaparecia com o telescópio inclinado",
+      "porque o máximo vinha três meses defasado do previsto e o efeito não dependia da distância",
+      "porque era causado pela Lua"
+     ],
+     "c": 3,
+     "com": "A paralaxe acompanha a posição da Terra; a aberração acompanha a velocidade, defasada de 90° (três meses). Todas as estrelas mostram 20,5″."
+    },
+    {
+     "q": "No instante em que o Sol parece tocar o horizonte com a borda inferior, geometricamente:",
+     "alts": [
+      "ele está 34′ acima do horizonte",
+      "ele está exatamente no horizonte",
+      "ele já se pôs, porque a refração (~34′) é maior que o diâmetro do disco",
+      "ele está no zênite",
+      "a refração é nula"
+     ],
+     "c": 2,
+     "com": "A refração no horizonte (~34′) supera o diâmetro solar (~32′): o disco inteiro já está geometricamente abaixo do horizonte."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Período da precessão",
+     "v": "≈ 25 800 anos (≈ 50,3″/ano)."
+    },
+    {
+     "f": "Nutação principal",
+     "v": "Período de 18,6 anos; ≈ 17,2″ em longitude e 9,2″ em obliquidade."
+    },
+    {
+     "f": "Refração no horizonte",
+     "v": "≈ 34′ (mais que o diâmetro do Sol)."
+    },
+    {
+     "f": "Constante de aberração",
+     "v": "κ = v/c ≈ 20,5″."
+    },
+    {
+     "f": "Época padrão dos catálogos",
+     "v": "J2000.0 (1º jan. 2000, 12h TT)."
+    }
+   ],
+   "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre coordenadas, precessão e movimento da Terra; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo 1, seção 1.3 (precessão e coordenadas).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"Sistemas de coordenadas\" (precessão dos equinócios e mudança de coordenadas) e cap. \"Movimentos da Terra\"."
+    },
+    {
+     "tipo": "livro",
+     "t": "Carroll, B. W.; Ostlie, D. A. An Introduction to Modern Astrophysics, 2. ed., Cambridge University Press, 2017, cap. 1 (The Celestial Sphere), seção 1.3, precessão e correção de coordenadas."
+    },
+    {
+     "tipo": "livro",
+     "t": "Smart, W. M.; Green, R. M. Textbook on Spherical Astronomy, 6. ed., Cambridge University Press, 1977, cap. 3 (refração), cap. 9 (aberração) e cap. 11 (precessão e nutação)."
+    },
+    {
+     "tipo": "artigo",
+     "t": "Capitaine, N.; Wallace, P. T.; Chapront, J. Expressions for IAU 2000 precession quantities. Astronomy & Astrophysics, 412, 567–586, 2003. DOI: 10.1051/0004-6361:20031539.",
+     "url": "https://doi.org/10.1051/0004-6361:20031539"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Bradley, J. A letter ... giving an account of a new discovered motion of the fix'd stars. Philosophical Transactions of the Royal Society, 35, 637–661, 1728. DOI: 10.1098/rstl.1727.0064.",
+     "url": "https://doi.org/10.1098/rstl.1727.0064"
+    }
+   ],
    "video": ""
   },
   {
@@ -668,7 +1105,32 @@
     }
    ],
    "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre a Lua, fases e eclipses; Friaça et al., Astronomia: uma visão geral do Universo, capítulo sobre o sistema Terra-Lua.",
-   "video": ""
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"Movimento da Lua\" (fases, meses sinódico e sideral) e cap. \"Eclipses\"."
+    },
+    {
+     "tipo": "livro",
+     "t": "Friaça, A. C. S.; Dal Pino, E.; Sodré Jr., L.; Jatenco-Pereira, V. (orgs.). Astronomia: uma visão geral do Universo, 2. ed., Edusp, 2003, cap. sobre o sistema Terra-Lua (fases, marés e eclipses)."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 4.5 (Phases and Motions of the Moon).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 4.7 (Eclipses of the Sun and Moon).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/4-7-eclipses-of-the-sun-and-moon"
+    },
+    {
+     "tipo": "dados",
+     "t": "NASA Goddard Space Flight Center. NASA Eclipse Web Site (catálogos e mapas de eclipses solares e lunares).",
+     "url": "https://eclipse.gsfc.nasa.gov/eclipse.html"
+    }
+   ]
   },
   {
    "t": "Instrumentos e observação",
@@ -835,6 +1297,218 @@
     }
    ],
    "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre instrumentos e telescópios; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre a luz e a detecção da luz; Friaça et al., Astronomia: uma visão geral do Universo.",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"Telescópios\" (refratores, refletores, resolução e montagens)."
+    },
+    {
+     "tipo": "livro",
+     "t": "Carroll, B. W.; Ostlie, D. A. An Introduction to Modern Astrophysics, 2. ed., Cambridge University Press, 2017, cap. 6 (Telescopes), seções 6.1 (Basic Optics) e 6.2 (Optical Telescopes)."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 6.1 (Telescopes).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/6-1-telescopes"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 6.3 (Visible-Light Detectors and Instruments).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/6-3-visible-light-detectors-and-instruments"
+    }
+   ]
+  },
+  {
+   "t": "Céu do hemisfério sul na prática",
+   "min": 26,
+   "intro": "Toda a teoria de coordenadas, tempo e instrumentos só vale a pena quando você sai de casa e reconhece o céu. Esta aula é um roteiro para quem observa do Brasil: como achar o polo sul celeste, o que muda ao longo do ano, o que ver com olho nu e binóculo, e como fazer as primeiras astrofotografias sem montagem equatorial.",
+   "secoes": [
+    {
+     "h": "Orientação: o Cruzeiro do Sul e o polo sul celeste",
+     "p": [
+      "No hemisfério sul não há uma estrela polar brilhante. A referência é o <b>Cruzeiro do Sul</b> (Crux), a menor das 88 constelações oficiais da IAU. As quatro estrelas principais são Acrux (α Cru, magnitude 0,8), Mimosa (β Cru, 1,3), Gacrux (γ Cru, 1,6) e δ Cru (2,8); a pequena ε Cru (3,6), a 'Intrometida', fica fora da cruz. Ao lado, Alfa e Beta Centauri, as 'Guardas', ajudam a distinguir o Cruzeiro verdadeiro do 'falso cruzeiro', um asterismo maior e mais apagado em Carina e Vela.",
+      "Para achar o polo sul celeste, prolongue o braço maior da cruz (de Gacrux para Acrux) cerca de quatro vezes e meia o seu comprimento. O braço tem ~6° e Acrux está a cerca de 27° do polo, o que dá a conta. Um segundo caminho: trace a mediatriz do segmento entre Alfa e Beta Centauri; ela cruza o prolongamento da cruz perto do polo. Desça dali uma vertical até o horizonte e você tem o ponto cardeal sul, com erro de poucos graus.",
+      "O polo está a uma altura igual à sua latitude (em Porto Alegre, ~30°; em São Paulo, ~23,5°; em Manaus, ~3°). Isso define quais estrelas são circumpolares: em Porto Alegre, Acrux (δ ≈ −63°) nunca se põe; em São Paulo, ela desce poucos graus abaixo do horizonte na culminação inferior. Perto do equador, o Cruzeiro nasce e se põe como qualquer outra constelação, e fica invisível por uma parte do ano no início da noite."
+     ]
+    },
+    {
+     "h": "O céu ao longo do ano",
+     "p": [
+      "Como o Sol avança cerca de 1° por dia na eclíptica, as estrelas nascem cerca de 4 minutos mais cedo a cada noite, e o céu do início da noite muda com as estações. No <b>verão</b> (dezembro a fevereiro) dominam Órion, com as Três Marias, Sírius (a estrela mais brilhante do céu, magnitude −1,46), Canopus (−0,74), Aldebarã e as Plêiades. No <b>outono</b>, Leão, Hidra e o Cruzeiro alto no céu. No <b>inverno</b> (junho a agosto), Escorpião passa quase no zênite para quem está no Sul e Sudeste, com a avermelhada Antares, e Sagitário marca a direção do centro da Via Láctea. Na <b>primavera</b>, Fomalhaut, Achernar e o quadrado de Pégaso, baixo no norte.",
+      "O céu austral é privilegiado. A faixa mais brilhante da Via Láctea, entre Escorpião, Sagitário e Carina, passa alta. Ao lado do Cruzeiro fica o <b>Saco de Carvão</b>, uma nuvem escura de poeira. Os povos tupi-guarani viam nessa região a constelação da Ema, cujo aparecimento ao anoitecer, em junho, marca o início do inverno no sul do Brasil. As <b>Nuvens de Magalhães</b>, galáxias satélites da nossa a cerca de 50 kpc (Grande) e 60 kpc (Pequena), são visíveis a olho nu de locais escuros.",
+      "A bandeira do Brasil mostra o céu do Rio de Janeiro na manhã de 15 de novembro de 1889, com o Cruzeiro no meridiano, desenhado como se a esfera celeste fosse vista de fora (por isso as constelações aparecem espelhadas). É um bom exercício de coordenadas: com o tempo sideral da data e da hora, dá para conferir que estrelas estavam acima do horizonte."
+     ]
+    },
+    {
+     "h": "Observando: olho, binóculo e catálogos",
+     "p": [
+      "O olho humano adaptado ao escuro ganha sensibilidade durante 20 a 30 minutos; uma luz branca forte zera esse ganho em segundos. Use lanterna vermelha. O limite de magnitude a olho nu é ~6 num céu escuro e cai para 3 ou menos no centro de uma metrópole. A escala de Bortle (1 a 9) classifica a qualidade do céu; vale mais viajar 50 km do que comprar um telescópio maior.",
+      "Um <b>binóculo 10×50</b> (aumento 10, objetivas de 50 mm) é o melhor primeiro instrumento: capta ~50 vezes mais luz que a pupila (área ∝ D², (50/7)² ≈ 51), tem campo largo e mostra crateras da Lua, as luas galileanas, aglomerados e nebulosas. Uma regra prática para a magnitude limite de um instrumento de abertura D é m<sub>lim</sub> ≈ 2 + 5 log₁₀ D(mm), cerca de 10 para 50 mm. Alvos clássicos do sul: o aglomerado globular ω Centauri (o maior da Galáxia), 47 Tucanae ao lado da Pequena Nuvem, a nebulosa de Eta Carinae, a Caixa de Joias (NGC 4755) junto a Mimosa e a nebulosa de Órion (M42).",
+      "Para planejar use cartas celestes e aplicativos de planetário, mas confira as coordenadas com um catálogo (Messier, NGC, Caldwell) e as efemérides de um almanaque oficial, como o do Observatório Naval dos EUA, para Sol, Lua e planetas. Anote data, hora, local, instrumento e condições: um caderno de observação bem feito é dado científico, e programas de ciência cidadã (estrelas variáveis, meteoros) aceitam essas medidas."
+     ]
+    },
+    {
+     "h": "Astrofotografia básica sem montagem equatorial",
+     "p": [
+      "Com câmera em tripé, lente grande-angular, foco manual no infinito (ajustado com zoom no visor sobre uma estrela brilhante), arquivo RAW, abertura máxima e ISO entre 1600 e 6400, já dá para fotografar a Via Láctea. O limite é o tempo de exposição: a Terra gira 15,04″ por segundo, e uma estrela de declinação δ se desloca 15,04″ cos δ por segundo no céu. Se a exposição for longa, os pontos viram traços.",
+      "A <b>regra dos 500</b> dá uma estimativa: tempo máximo ≈ 500 / (f × fator de corte) segundos, com f em mm. Uma lente de 18 mm numa câmera APS-C (fator 1,5) dá ~18 s. Para avaliar de verdade, compare a deriva com a escala de placa, 206 265″ × p / f, em que p é o tamanho do pixel: com pixels de 3,9 µm e f = 18 mm, cada pixel cobre ~45″. Perto do polo celeste (cos δ pequeno) as estrelas andam menos e você pode expor mais; perto do equador celeste, menos.",
+      "O ruído também é física. O sinal cresce com o tempo, mas o ruído de fótons cresce com a raiz; empilhar N fotos melhora a relação sinal-ruído por √N. Por isso astrofotógrafos fazem dezenas de exposições curtas e as somam no computador, além de quadros escuros (dark) para tirar o ruído térmico do sensor. Se, em vez de evitar os traços, você quiser destacá-los, aponte para o polo sul celeste e faça exposições longas: os traços viram arcos concêntricos, 15° por hora, e o centro deles marca o polo."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "h<sub>polo</sub> = |φ|",
+     "d": "altura do polo celeste elevado; base para achar o sul pelo Cruzeiro"
+    },
+    {
+     "f": "h<sub>cul</sub> = 90° − |φ − δ|",
+     "d": "altura de culminação superior de um astro"
+    },
+    {
+     "f": "deriva = 15,04″/s × cos δ",
+     "d": "quanto uma estrela anda no céu por segundo de tempo, por causa da rotação da Terra"
+    },
+    {
+     "f": "escala = 206 265″ × p / f",
+     "d": "tamanho angular de um pixel de lado p numa ótica de distância focal f"
+    },
+    {
+     "f": "t<sub>max</sub> ≈ 500 / (f × corte) s",
+     "d": "regra prática para exposição sem rastros visíveis"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Qual a altura de Acrux (δ = −63,10°) na culminação superior e na inferior, vista de São Paulo (φ = −23,55°)? Ela é circumpolar lá?",
+     "r": "<b>1)</b> Culminação superior: h = 90° − |φ − δ| = 90° − |−23,55 + 63,10| = 90° − 39,55° = 50,45°. <b>2)</b> Culminação inferior: h = |φ| + |δ| − 90° = 23,55 + 63,10 − 90 = −3,35°. <b>3)</b> Fica 3,35° abaixo do horizonte, então não é circumpolar em São Paulo (precisaria de δ < −66,45°). <b>4)</b> Em Porto Alegre (φ = −30°) a culminação inferior fica em +3,1°: lá Acrux nunca se põe, embora a névoa do horizonte possa escondê-la."
+    },
+    {
+     "q": "Com uma lente de 18 mm numa câmera APS-C (fator 1,5, pixels de 3,9 µm), quanto tempo expor pela regra dos 500, e quantos pixels uma estrela de δ = −60° anda nesse tempo?",
+     "r": "<b>1)</b> t = 500 / (18 × 1,5) = 500 / 27 ≈ 18,5 s. <b>2)</b> Escala: 206 265 × 3,9×10⁻⁶ / 0,018 ≈ 44,7″/pixel. <b>3)</b> Deriva: 15,04 × cos 60° × 18,5 = 15,04 × 0,5 × 18,5 ≈ 139″. <b>4)</b> 139/44,7 ≈ 3,1 pixels. Na tela do celular parece um ponto; ampliado, é um traço curto. Para pontos perfeitos, use ~6 s ou uma montagem com acompanhamento."
+    }
+   ],
+   "erros": [
+    "Procurar uma 'estrela polar do sul'. Não há estrela brilhante no polo sul celeste; use o Cruzeiro e as Guardas para achar o ponto vazio.",
+    "Confundir o Cruzeiro do Sul com o 'falso cruzeiro' (Carina/Vela). O verdadeiro é menor, mais brilhante, tem a ε Cru e fica ao lado de Alfa e Beta Centauri.",
+    "Aplicar a regra dos 500 como lei física. Ela ignora o tamanho do pixel e a declinação; com sensores modernos de pixel pequeno os traços aparecem antes."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Em Manaus (φ ≈ −3°), a que altura fica o polo sul celeste? Dá para usar o Cruzeiro o ano todo?",
+     "r": "A ~3° do horizonte. O Cruzeiro (δ ≈ −57° a −63°) nasce e se põe; em parte do ano fica abaixo do horizonte no começo da noite, e o horizonte sul precisa estar desobstruído."
+    },
+    {
+     "nivel": "médio",
+     "q": "Quantas vezes mais luz um binóculo de 50 mm capta que a pupila adaptada ao escuro (7 mm)? Quantas magnitudes isso representa?",
+     "r": "Razão de áreas = (50/7)² ≈ 51. Em magnitudes: 2,5 log₁₀ 51 ≈ 4,3. Se o olho chega a 6, o binóculo chega a ~10, de acordo com a regra prática."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Numa exposição de 2 h apontada para o polo sul celeste, que ângulo cada traço de estrela descreve? E qual o comprimento do traço de uma estrela de δ = −80°, em graus de arco no céu?",
+     "r": "Ângulo em torno do polo = 15°/h × 2 h = 30°. A estrela está a 10° do polo, num círculo de raio angular 10°; o comprimento do arco no céu vale 30° × cos δ = 30° × sen 10° = 30° × 0,174 ≈ 5,2°. Mesmo sendo 2 h, o traço é curto porque a estrela está perto do polo."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Para achar o polo sul celeste a partir do Cruzeiro do Sul, prolonga-se o braço maior:",
+     "alts": [
+      "de Acrux para Gacrux, uma vez o comprimento",
+      "de Gacrux para Acrux, cerca de 4,5 vezes o comprimento",
+      "de Mimosa para δ Cru, duas vezes",
+      "até Sírius",
+      "até as Três Marias"
+     ],
+     "c": 1,
+     "com": "O braço tem ~6° e Acrux está a ~27° do polo. Indo de Acrux para Gacrux você vai para o lado oposto, em direção ao equador celeste."
+    },
+    {
+     "q": "Em que época as Três Marias e Sírius dominam o céu do início da noite no Brasil?",
+     "alts": [
+      "junho a agosto",
+      "setembro",
+      "dezembro a fevereiro",
+      "o ano todo, porque são circumpolares",
+      "só durante eclipses"
+     ],
+     "c": 2,
+     "com": "Órion e Sírius estão perto de α ≈ 5–7 h, opostos ao Sol no começo do ano. No inverno, quem domina é Escorpião (α ≈ 16–17 h)."
+    },
+    {
+     "q": "O que são as Nuvens de Magalhães?",
+     "alts": [
+      "nebulosas de emissão dentro da Via Láctea",
+      "nuvens de gelo na alta atmosfera",
+      "aglomerados globulares",
+      "galáxias satélites da Via Láctea, a ~50 e ~60 kpc",
+      "restos de supernova"
+     ],
+     "c": 3,
+     "com": "São galáxias anãs irregulares; a Grande Nuvem foi palco da supernova 1987A. Só são visíveis bem ao sul, por isso foram registradas por navegadores europeus."
+    },
+    {
+     "q": "Empilhar 16 fotos iguais de uma mesma região do céu melhora a relação sinal-ruído por um fator de:",
+     "alts": [
+      "4",
+      "16",
+      "2",
+      "256",
+      "não melhora"
+     ],
+     "c": 0,
+     "com": "O sinal soma N vezes, o ruído aleatório soma em quadratura (√N). SNR ∝ √N = √16 = 4."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Estrela mais brilhante do Cruzeiro",
+     "v": "Acrux (α Cru), magnitude ≈ 0,8."
+    },
+    {
+     "f": "Estrela mais brilhante do céu noturno",
+     "v": "Sírius, magnitude −1,46."
+    },
+    {
+     "f": "Velocidade de deriva no equador celeste",
+     "v": "15,04″ por segundo de tempo."
+    },
+    {
+     "f": "Escala de placa",
+     "v": "206 265″ × (tamanho do pixel / distância focal)."
+    },
+    {
+     "f": "Quanto tempo o olho leva para se adaptar ao escuro?",
+     "v": "20 a 30 minutos; use luz vermelha."
+    }
+   ],
+   "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre constelações e movimento diurno; Friaça et al., Astronomia: uma visão geral do Universo, capítulo de astronomia de posição.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"Constelações\" e cap. \"Movimento diurno dos astros\" (circumpolares, culminação, orientação pelo Cruzeiro)."
+    },
+    {
+     "tipo": "livro",
+     "t": "Friaça, A. C. S.; Dal Pino, E.; Sodré Jr., L.; Jatenco-Pereira, V. (orgs.). Astronomia: uma visão geral do Universo, 2. ed., Edusp, 2003, cap. 1 (astronomia de posição: esfera celeste, constelações e orientação)."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 2.1 (The Sky Above: constelações e esfera celeste).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above"
+    },
+    {
+     "tipo": "dados",
+     "t": "U.S. Naval Observatory, Astronomical Applications Department. Complete Sun and Moon Data for One Day (efemérides de nascer e pôr do Sol e da Lua).",
+     "url": "https://aa.usno.navy.mil/data/RS_OneDay"
+    },
+    {
+     "tipo": "dados",
+     "t": "ESO. The Milky Way panorama (imagem eso0932a, a Via Láctea vista do hemisfério sul).",
+     "url": "https://www.eso.org/public/images/eso0932a/"
+    }
+   ],
    "video": ""
   }
  ]

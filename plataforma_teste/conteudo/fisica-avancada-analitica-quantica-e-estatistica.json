@@ -1,6 +1,6 @@
 {
  "slug": "fisica-avancada-analitica-quantica-e-estatistica",
- "resumo": "Mecânica lagrangiana e hamiltoniana, equação de Schrödinger, átomo de hidrogênio e spin, mecânica estatística canônica e estatísticas quânticas: a física avançada do fim da graduação em Física.",
+ "resumo": "Mecânica lagrangiana e hamiltoniana, pequenas oscilações e corpo rígido, equação de Schrödinger, formalismo de Dirac e princípio da incerteza, átomo de hidrogênio e spin, teoria de perturbação, mecânica estatística canônica e estatísticas quânticas: a física avançada do fim da graduação em Física.",
  "aulas": [
   {
    "t": "Mecânica Lagrangiana e Hamiltoniana",
@@ -167,6 +167,217 @@
     }
    ],
    "le": "Taylor, Mecânica Clássica, capítulos de cálculo variacional, mecânica lagrangiana e hamiltoniana; Nussenzveig, vol. 1, capítulos de dinâmica; Griffiths, Mecânica Quântica, capítulo 1 (comutadores).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Taylor, J. R. Mecânica Clássica, Bookman, 2013, caps. 6 (Cálculo das variações), 7 (Equações de Lagrange) e 13 (Mecânica hamiltoniana)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Feynman, Leighton, Sands. Lições de Física de Feynman, vol. 2, Bookman, 2008, cap. 19 (O princípio da mínima ação)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 8.09 Classical Mechanics III, Fall 2014",
+     "url": "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 8.223 Classical Mechanics II, January IAP 2017",
+     "url": "https://ocw.mit.edu/courses/8-223-classical-mechanics-ii-january-iap-2017/"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Pequenas oscilações e corpo rígido",
+   "min": 30,
+   "intro": "Perto de um equilíbrio estável, quase todo sistema mecânico se comporta como um conjunto de osciladores harmônicos independentes, os modos normais. E quando o corpo é extenso e gira, o momento angular deixa de ser paralelo à velocidade angular, o que explica piões, giroscópios e a precessão do eixo da Terra.",
+   "secoes": [
+    {
+     "h": "Expandindo em torno do equilíbrio",
+     "p": [
+      "Considere um sistema com uma coordenada generalizada q e energia potencial U(q). No equilíbrio q₀, U′(q₀) = 0. Expandindo em série de Taylor, <span class=\"f\">U(q) ≈ U(q₀) + ½U″(q₀)η²</span>, com η = q − q₀: o termo linear some e o primeiro termo que importa é quadrático, como numa mola. Se U″(q₀) é positivo, o equilíbrio é estável e o sistema oscila; se U″(q₀) é negativo, a perturbação cresce exponencialmente.",
+      "Com a energia cinética escrita como <span class=\"f\">T = ½m<sub>ef</sub>η̇²</span> (m<sub>ef</sub> pode depender de q₀, como ml² no pêndulo), a lagrangiana L = T − U dá <span class=\"f\">m<sub>ef</sub>η̈ = −U″(q₀)η</span>, e a frequência é <span class=\"f\">ω = √(U″(q₀)/m<sub>ef</sub>)</span>. No pêndulo simples, U = mgl(1 − cos θ), U″(0) = mgl e m<sub>ef</sub> = ml², o que dá ω = √(g/l) sem desenhar nenhuma força.",
+      "Com várias coordenadas, as mesmas aproximações levam a <span class=\"f\">T = ½ η̇ᵀMη̇</span> e <span class=\"f\">U = ½ ηᵀKη</span>, com M (massas) e K (rigidez) matrizes simétricas constantes. As equações de Lagrange viram <span class=\"f\">Mη̈ + Kη = 0</span>, um sistema linear acoplado. A estratégia geral é procurar soluções em que todas as coordenadas oscilam com a mesma frequência."
+     ]
+    },
+    {
+     "h": "Modos normais: osciladores acoplados",
+     "p": [
+      "Testando η(t) = a cos(ωt − δ), o sistema vira <span class=\"f\">(K − ω²M)a = 0</span>, que só tem solução não nula se <span class=\"f\">det(K − ω²M) = 0</span>. As raízes são as frequências normais, e cada vetor a correspondente é um <b>modo normal</b>: um padrão em que todas as partes oscilam juntas, na mesma frequência. Um sistema com n graus de liberdade tem n modos, e qualquer movimento pequeno é uma superposição deles.",
+      "O exemplo clássico: duas massas m entre duas paredes, presas por molas k nas extremidades e acopladas por uma mola k′ no meio. No modo em fase, as massas andam juntas, a mola do meio não se deforma e <span class=\"f\">ω₁ = √(k/m)</span>. No modo em oposição de fase, a mola do meio trabalha dobrado e <span class=\"f\">ω₂ = √((k + 2k′)/m)</span>. Se você desloca só uma das massas, excita os dois modos; a soma de duas frequências próximas gera batimentos, e a energia passa de uma massa para a outra e volta.",
+      "Modos normais estão em toda parte. A molécula de CO₂ tem um modo de estiramento simétrico, um antissimétrico e dois de flexão; os que mudam o momento de dipolo absorvem infravermelho, e é isso que faz do CO₂ um gás de efeito estufa. Uma cadeia de N átomos tem N modos que, no limite contínuo, viram ondas: os fônons de um sólido. Prédios e pontes são projetados para que seus modos normais fiquem longe das frequências de vento e de terremotos."
+     ]
+    },
+    {
+     "h": "Corpo rígido: tensor de inércia e equações de Euler",
+     "p": [
+      "Para um corpo rígido girando com velocidade angular ω, o momento angular é <span class=\"f\">L = Iω</span>, mas I é um <b>tensor</b> (uma matriz 3 × 3): <span class=\"f\">I<sub>ij</sub> = Σ m(r²δ<sub>ij</sub> − r<sub>i</sub>r<sub>j</sub>)</span>. Os termos fora da diagonal, os produtos de inércia, fazem L apontar numa direção diferente de ω. É por isso que uma roda desbalanceada vibra no eixo: L gira junto com a roda e o eixo precisa fornecer torque o tempo todo.",
+      "Sendo simétrico, o tensor tem três autovetores ortogonais, os <b>eixos principais</b>, com momentos principais I₁, I₂, I₃. Girando em torno de um eixo principal, L é paralelo a ω. Em eixos principais, a energia cinética é <span class=\"f\">T = ½(I₁ω₁² + I₂ω₂² + I₃ω₃²)</span>. Para trocar de eixo paralelo, use o teorema de Steiner: <span class=\"f\">I = I<sub>cm</sub> + Md²</span>.",
+      "Escrevendo dL/dt = Γ no referencial que gira com o corpo, obtêm-se as <b>equações de Euler</b>: <span class=\"f\">I₁ω̇₁ − (I₂ − I₃)ω₂ω₃ = Γ₁</span>, e as outras duas por permutação cíclica. Sem torque, elas mostram que a rotação em torno do eixo de maior ou de menor momento de inércia é estável, mas em torno do eixo intermediário é instável: jogue um celular ou uma raquete girando em torno do eixo do meio e ele dá meia-volta no ar. No espaço, esse efeito (de Dzhanibekov) foi filmado com uma porca de borboleta na estação Salyut 7."
+     ]
+    },
+    {
+     "h": "Precessão: piões, giroscópios e a Terra",
+     "p": [
+      "Um pião girando rápido, com o eixo inclinado, sofre o torque do peso em relação ao ponto de apoio. Esse torque é horizontal e perpendicular a L, então muda a direção de L sem mudar seu módulo: o eixo gira em torno da vertical com velocidade angular de precessão <span class=\"f\">Ω = Mgl/(I₃ω₃)</span>, em que l é a distância do apoio ao centro de massa. Quanto mais rápido o giro, mais lenta a precessão. Giroscópios de navegação usam essa rigidez do eixo de rotação.",
+      "Um corpo simétrico sem torque também pode precessar, se ω não estiver alinhado ao eixo de simetria: é a <b>precessão livre</b>. Pelas equações de Euler, no referencial do corpo ω gira em torno do eixo de simetria com <span class=\"f\">Ω<sub>b</sub> = ((I₃ − I₁)/I₁)ω₃</span>. A Terra é achatada, com (I₃ − I₁)/I₁ ≈ 1/305; a teoria rígida prevê um período de cerca de 305 dias. Observa-se o movimento de Chandler, com cerca de 433 dias; a diferença vem de a Terra não ser rígida (oceanos e manto elástico).",
+      "O achatamento da Terra também produz uma precessão forçada: o Sol e a Lua puxam a protuberância equatorial e exercem torque sobre ela. O eixo de rotação descreve um cone em cerca de 26 mil anos, a <b>precessão dos equinócios</b>, já notada por Hiparco no século II a.C. Por isso a estrela polar muda ao longo dos milênios e as coordenadas dos catálogos estelares sempre vêm com uma época de referência, como J2000."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "ω = √(U″(q₀)/m<sub>ef</sub>)",
+     "d": "frequência de pequenas oscilações em torno de um mínimo do potencial"
+    },
+    {
+     "f": "det(K − ω²M) = 0",
+     "d": "equação característica das frequências normais"
+    },
+    {
+     "f": "I<sub>ij</sub> = Σ m(r²δ<sub>ij</sub> − r<sub>i</sub>r<sub>j</sub>) ; L = Iω",
+     "d": "tensor de inércia e momento angular de um corpo rígido"
+    },
+    {
+     "f": "I₁ω̇₁ − (I₂ − I₃)ω₂ω₃ = Γ₁",
+     "d": "equação de Euler (as outras por permutação cíclica 1→2→3)"
+    },
+    {
+     "f": "Ω = Mgl/(I₃ω₃)",
+     "d": "precessão de um pião rápido sob a gravidade"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Duas massas de 0,50 kg estão presas a paredes por molas k = 20 N/m e acopladas por uma mola k′ = 5,0 N/m. Calcule as frequências normais e o tempo para a energia passar toda de uma massa para a outra quando só uma é deslocada inicialmente.",
+     "r": "ω₁ = √(k/m) = √40 ≈ 6,32 rad/s. ω₂ = √((k + 2k′)/m) = √60 ≈ 7,75 rad/s. Deslocando só a massa 1, x₁ ∝ cos(Δω t/2)cos(ω̄t), com Δω = 1,42 rad/s. A amplitude de x₁ zera (energia toda na massa 2) em t = π/Δω ≈ 2,2 s, e a energia volta à massa 1 em 2π/Δω ≈ 4,4 s."
+    },
+    {
+     "q": "Um pião é um disco de 0,30 kg e raio 4,0 cm, com centro de massa a 5,0 cm do ponto de apoio, girando a 20 voltas por segundo. Calcule o período de precessão.",
+     "r": "I₃ = ½MR² = ½ × 0,30 × 0,040² = 2,4 × 10⁻⁴ kg·m². ω₃ = 2π × 20 ≈ 126 rad/s. Ω = Mgl/(I₃ω₃) = 0,30 × 9,81 × 0,050/(2,4 × 10⁻⁴ × 126) ≈ 0,147/0,0302 ≈ 4,9 rad/s. Período: 2π/Ω ≈ 1,3 s. A aproximação de pião rápido vale porque Ω ≪ ω₃."
+    }
+   ],
+   "erros": [
+    "Supor sempre L = Iω com I escalar. Isso só vale para rotação em torno de um eixo principal; em geral L e ω não são paralelos.",
+    "Esquecer de expandir também a energia cinética em torno do equilíbrio. Em pequenas oscilações, M é avaliada em q₀ e termos como θ²θ̇² são descartados.",
+    "Usar o teorema de Steiner a partir de um eixo que não passa pelo centro de massa. A fórmula I = I<sub>cm</sub> + Md² exige que o eixo de partida passe pelo CM."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Use U(θ) = mgl(1 − cos θ) e T = ½ml²θ̇² para obter o período de um pêndulo de 1,00 m para pequenas oscilações (g = 9,81 m/s²).",
+     "r": "U″(0) = mgl, m<sub>ef</sub> = ml² → ω = √(g/l) = √9,81 ≈ 3,13 rad/s. T = 2π/ω ≈ 2,01 s."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma haste uniforme de 1,0 m e 2,0 kg oscila presa por uma extremidade. Calcule o momento de inércia em relação ao pivô e o período de pequenas oscilações.",
+     "r": "I<sub>cm</sub> = ML²/12 ≈ 0,167 kg·m². Steiner com d = 0,50 m: I = 0,167 + 2,0 × 0,25 = 0,667 kg·m² (= ML²/3). Pêndulo físico: T = 2π√(I/(Mgd)) = 2π√(0,667/(2,0 × 9,81 × 0,50)) ≈ 2π × 0,261 ≈ 1,64 s."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Para a Terra, (I₃ − I₁)/I₁ ≈ 3,27 × 10⁻³. Use as equações de Euler sem torque para estimar o período da precessão livre do eixo de rotação, visto da Terra.",
+     "r": "Com I₁ = I₂, a equação de Euler para ω₃ dá ω₃ constante, e as outras duas dão ω̈₁ = −Ω<sub>b</sub>²ω₁, com Ω<sub>b</sub> = ((I₃ − I₁)/I₁)ω₃. Período: T = (1/3,27 × 10⁻³) dias ≈ 306 dias (usando ω₃ = 2π/dia). O valor observado (Chandler) é cerca de 433 dias, porque a Terra se deforma."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Em dois pêndulos idênticos acoplados por uma mola fraca, o modo normal em que os pêndulos oscilam em fase tem frequência:",
+     "alts": [
+      "maior que a de um pêndulo isolado",
+      "nula",
+      "igual à soma das frequências",
+      "igual à de um pêndulo isolado",
+      "dependente apenas da constante da mola"
+     ],
+     "c": 3,
+     "com": "Em fase, a mola de acoplamento não se deforma e não atua: cada pêndulo oscila como se estivesse sozinho, ω = √(g/l). O modo em oposição de fase é que tem frequência maior."
+    },
+    {
+     "q": "Um corpo rígido com três momentos principais diferentes gira livremente no espaço. A rotação é instável em torno do eixo de momento de inércia:",
+     "alts": [
+      "maior",
+      "intermediário",
+      "menor",
+      "de todos os eixos",
+      "de nenhum eixo"
+     ],
+     "c": 1,
+     "com": "As equações de Euler linearizadas dão oscilação (estável) em torno dos eixos de maior e menor I, e crescimento exponencial em torno do intermediário: é o efeito da raquete de tênis."
+    },
+    {
+     "q": "Se a rotação de um pião rápido dobra, sua velocidade angular de precessão:",
+     "alts": [
+      "cai à metade",
+      "dobra",
+      "não muda",
+      "quadruplica",
+      "cai para um quarto"
+     ],
+     "c": 0,
+     "com": "Ω = Mgl/(I₃ω₃) é inversamente proporcional a ω₃. É por isso que um pião que perde rotação precessa cada vez mais rápido antes de cair."
+    },
+    {
+     "q": "O momento de inércia de um corpo de massa M em relação a um eixo paralelo ao que passa pelo seu centro de massa, à distância d, é:",
+     "alts": [
+      "I<sub>cm</sub> − Md²",
+      "I<sub>cm</sub>d²",
+      "Md²",
+      "I<sub>cm</sub> + Md",
+      "I<sub>cm</sub> + Md²"
+     ],
+     "c": 4,
+     "com": "Teorema de Steiner (eixos paralelos): I = I<sub>cm</sub> + Md². O momento de inércia é mínimo para eixos pelo centro de massa."
+    }
+   ],
+   "cards": [
+    {
+     "f": "O que é um modo normal?",
+     "v": "Movimento em que todas as partes oscilam com a mesma frequência e relações de fase fixas."
+    },
+    {
+     "f": "Equação das frequências normais",
+     "v": "det(K − ω²M) = 0."
+    },
+    {
+     "f": "Quando L é paralelo a ω num corpo rígido?",
+     "v": "Quando ω está ao longo de um eixo principal de inércia."
+    },
+    {
+     "f": "Precessão de um pião rápido",
+     "v": "Ω = Mgl/(I₃ω₃)."
+    },
+    {
+     "f": "Período da precessão dos equinócios",
+     "v": "Cerca de 26 mil anos."
+    }
+   ],
+   "le": "Taylor, Mecânica Clássica, caps. 10 (rotação de corpos rígidos) e 11 (oscilações acopladas e modos normais); Feynman, Lições de Física, vol. 1, cap. 20 (rotação no espaço).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Taylor, J. R. Mecânica Clássica, Bookman, 2013, cap. 10 (Movimento rotacional de corpos rígidos), seções 10.1 a 10.10"
+    },
+    {
+     "tipo": "livro",
+     "t": "Taylor, J. R. Mecânica Clássica, Bookman, 2013, cap. 11 (Oscilações acopladas e modos normais), seções 11.1 a 11.5"
+    },
+    {
+     "tipo": "livro",
+     "t": "Feynman, Leighton, Sands. Lições de Física de Feynman, vol. 1, Bookman, 2008, caps. 18 (Rotação em duas dimensões) e 20 (Rotação no espaço)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 1, 2016, seção 11.4 Precession of a Gyroscope",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/11-4-precession-of-a-gyroscope"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 8.09 Classical Mechanics III, Fall 2014",
+     "url": "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/"
+    }
+   ],
    "video": ""
   },
   {
@@ -335,6 +546,222 @@
     }
    ],
    "le": "Griffiths, Mecânica Quântica, capítulos 1 e 2; Eisberg & Resnick, Física Quântica, capítulos 5 e 6; Tipler & Llewellyn, Física Moderna, capítulo da equação de Schrödinger.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Griffiths, D. J. Mecânica Quântica, 2. ed., Pearson, 2011, caps. 1 (A função de onda) e 2 (Equação de Schrödinger independente do tempo), seções 2.1 a 2.3 e 2.6"
+    },
+    {
+     "tipo": "livro",
+     "t": "Eisberg, R.; Resnick, R. Física Quântica, Campus, 1979, caps. 5 (Teoria de Schrödinger) e 6 (Soluções da equação de Schrödinger independente do tempo)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 3, 2016, seção 7.4 The Quantum Particle in a Box",
+     "url": "https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 3, 2016, seção 7.5 The Quantum Harmonic Oscillator",
+     "url": "https://openstax.org/books/university-physics-volume-3/pages/7-5-the-quantum-harmonic-oscillator"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Schrödinger, E. Quantisierung als Eigenwertproblem. Annalen der Physik, 384, 361–376, 1926",
+     "url": "https://doi.org/10.1002/andp.19263840404"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Formalismo de Dirac, operadores e princípio da incerteza",
+   "min": 30,
+   "intro": "Funções de onda, matrizes de spin e operadores de escada parecem ferramentas diferentes, mas são a mesma estrutura: vetores num espaço de Hilbert e operadores lineares agindo neles. A notação de Dirac organiza essa estrutura e mostra que o princípio da incerteza é consequência direta de operadores que não comutam.",
+   "secoes": [
+    {
+     "h": "Estados como vetores: kets, bras e bases",
+     "p": [
+      "Na notação de Dirac, o estado de um sistema é um vetor, o <b>ket</b> |ψ⟩, num espaço vetorial complexo com produto interno, o espaço de Hilbert. Para cada ket existe um <b>bra</b> ⟨ψ|, seu dual, e o produto interno se escreve <span class=\"f\">⟨φ|ψ⟩</span>, um número complexo com ⟨φ|ψ⟩ = ⟨ψ|φ⟩*. Estados físicos são normalizados, ⟨ψ|ψ⟩ = 1. Superposição é soma de vetores: se |a⟩ e |b⟩ são estados possíveis, c₁|a⟩ + c₂|b⟩ também é.",
+      "Escolhida uma base ortonormal {|n⟩}, com ⟨m|n⟩ = δ<sub>mn</sub>, qualquer estado se expande como <span class=\"f\">|ψ⟩ = Σ c<sub>n</sub>|n⟩</span>, com <span class=\"f\">c<sub>n</sub> = ⟨n|ψ⟩</span>. Juntando as duas coisas, aparece a <b>relação de completeza</b> <span class=\"f\">Σ |n⟩⟨n| = 1</span>, o operador identidade escrito como soma de projetores. Inserir esse 1 no meio de uma expressão é o truque mais usado em toda a mecânica quântica.",
+      "A função de onda é só a componente do estado na base de posição: <span class=\"f\">ψ(x) = ⟨x|ψ⟩</span>, e a completeza vira ∫|x⟩⟨x| dx = 1, de modo que ⟨φ|ψ⟩ = ∫φ*(x)ψ(x) dx. Na base de momento, φ(p) = ⟨p|ψ⟩ é a transformada de Fourier de ψ(x). O mesmo estado pode ser descrito em qualquer base, assim como um vetor no plano pode ser escrito em eixos girados: a física não depende da base."
+     ]
+    },
+    {
+     "h": "Observáveis são operadores hermitianos",
+     "p": [
+      "Cada grandeza mensurável corresponde a um operador linear <span class=\"f\">Â</span> que é <b>hermitiano</b>: ⟨φ|Âψ⟩ = ⟨Âφ|ψ⟩, ou seja, Â = Â†. Dois teoremas tornam isso a escolha certa: os autovalores de um operador hermitiano são reais (resultados de medida são números reais), e autovetores de autovalores diferentes são ortogonais e formam uma base. Exemplos: posição x̂, momento <span class=\"f\">p̂ = −iħ d/dx</span> na base de posição, hamiltoniano Ĥ = p̂²/2m + V(x̂), e as componentes do spin, que para spin ½ são matrizes 2 × 2, Ŝ<sub>z</sub> = (ħ/2)σ<sub>z</sub>.",
+      "O <b>postulado da medida</b>: medir A num estado |ψ⟩ dá um dos autovalores a<sub>n</sub> de Â, com probabilidade <span class=\"f\">P(a<sub>n</sub>) = |⟨a<sub>n</sub>|ψ⟩|²</span>, e logo após a medida o estado passa a ser |a<sub>n</sub>⟩ (colapso). O valor esperado, média de muitas medidas em sistemas preparados igualmente, é <span class=\"f\">⟨A⟩ = ⟨ψ|Â|ψ⟩ = Σ a<sub>n</sub>|c<sub>n</sub>|²</span>.",
+      "Numa base, um operador vira uma matriz, com elementos <span class=\"f\">A<sub>mn</sub> = ⟨m|Â|n⟩</span>. Hermitiano significa matriz igual à sua transposta conjugada. Resolver a equação de Schrödinger independente do tempo é diagonalizar Ĥ: encontrar a base em que sua matriz é diagonal. Em sistemas de poucos níveis, como um spin num campo magnético ou dois estados de uma molécula, isso se faz com álgebra linear de 2 × 2, sem nenhuma equação diferencial."
+     ]
+    },
+    {
+     "h": "Comutadores e o princípio da incerteza",
+     "p": [
+      "O <b>comutador</b> de dois operadores é <span class=\"f\">[Â, B̂] = ÂB̂ − B̂Â</span>. Para posição e momento, aplicando a uma função qualquer f(x): x̂p̂f = −iħxf′ e p̂x̂f = −iħ(f + xf′), logo <span class=\"f\">[x̂, p̂] = iħ</span>. Essa relação canônica é o coração da mecânica quântica; ela substitui o parêntese de Poisson {x, p} = 1 da mecânica hamiltoniana, como Dirac percebeu em 1925.",
+      "Se dois observáveis comutam, existe uma base de autovetores comuns, e os dois podem ter valores bem definidos ao mesmo tempo (observáveis <b>compatíveis</b>), como L² e L<sub>z</sub> no átomo de hidrogênio. Se não comutam, não existe tal base. Usando a desigualdade de Schwarz, prova-se a <b>relação de incerteza de Robertson</b>: <span class=\"f\">σ<sub>A</sub>σ<sub>B</sub> ≥ ½|⟨[Â, B̂]⟩|</span>, em que σ é o desvio padrão de muitas medidas sobre o mesmo estado. Para x e p, isso dá <span class=\"f\">σ<sub>x</sub>σ<sub>p</sub> ≥ ħ/2</span>.",
+      "Interprete com cuidado: a relação não fala de perturbação do aparelho de medida nem de imprecisão do instrumento, e sim de que não existe estado preparável em que x e p estejam simultaneamente bem definidos. O mínimo é atingido por pacotes gaussianos, como o estado fundamental do oscilador harmônico. A relação energia-tempo, ΔE Δt ≳ ħ/2, tem outra natureza (t não é um operador): Δt é o tempo característico de mudança do sistema. Ela explica a largura natural das linhas espectrais: um estado excitado com vida média τ tem largura em energia Γ ≈ ħ/τ."
+     ]
+    },
+    {
+     "h": "Evolução temporal e aplicações",
+     "p": [
+      "Na notação de Dirac, a equação de Schrödinger é <span class=\"f\">iħ d|ψ⟩/dt = Ĥ|ψ⟩</span>. Expandindo o estado inicial nos autoestados de energia, |ψ(0)⟩ = Σ c<sub>n</sub>|n⟩, a solução é <span class=\"f\">|ψ(t)⟩ = Σ c<sub>n</sub>e<sup>−iE<sub>n</sub>t/ħ</sup>|n⟩</span>. Cada componente só ganha uma fase; o que muda com o tempo são as interferências entre componentes de energias diferentes, que oscilam com frequências (E<sub>n</sub> − E<sub>m</sub>)/ħ.",
+      "O <b>teorema de Ehrenfest</b> dá a evolução de valores esperados: <span class=\"f\">d⟨A⟩/dt = (i/ħ)⟨[Ĥ, Â]⟩ + ⟨∂Â/∂t⟩</span>. Daí saem d⟨x⟩/dt = ⟨p⟩/m e d⟨p⟩/dt = −⟨dV/dx⟩: as médias obedecem a algo parecido com as leis de Newton. E um observável que comuta com Ĥ é uma constante de movimento: momento linear para partícula livre, momento angular para potencial central.",
+      "O formalismo brilha no oscilador harmônico. Definindo os operadores de escada <span class=\"f\">â = (mωx̂ + ip̂)/√(2ħmω)</span> e seu adjunto â†, obtém-se [â, â†] = 1 e <span class=\"f\">Ĥ = ħω(â†â + ½)</span>. Só com álgebra de comutadores saem os níveis E<sub>n</sub> = (n + ½)ħω, com â†|n⟩ = √(n+1)|n+1⟩ e â|n⟩ = √n|n−1⟩. A mesma álgebra descreve fótons num modo do campo eletromagnético e fônons num cristal. Sistemas de dois níveis, descritos por vetores de duas componentes, são os qubits dos computadores quânticos e os spins nucleares da ressonância magnética."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "|ψ⟩ = Σ c<sub>n</sub>|n⟩ ; c<sub>n</sub> = ⟨n|ψ⟩ ; Σ|n⟩⟨n| = 1",
+     "d": "expansão numa base ortonormal e relação de completeza"
+    },
+    {
+     "f": "P(a<sub>n</sub>) = |⟨a<sub>n</sub>|ψ⟩|² ; ⟨A⟩ = ⟨ψ|Â|ψ⟩",
+     "d": "regra de Born e valor esperado"
+    },
+    {
+     "f": "[x̂, p̂] = iħ",
+     "d": "relação de comutação canônica"
+    },
+    {
+     "f": "σ<sub>A</sub>σ<sub>B</sub> ≥ ½|⟨[Â, B̂]⟩| ; σ<sub>x</sub>σ<sub>p</sub> ≥ ħ/2",
+     "d": "relação de incerteza de Robertson e de Heisenberg"
+    },
+    {
+     "f": "d⟨A⟩/dt = (i/ħ)⟨[Ĥ, Â]⟩ + ⟨∂Â/∂t⟩",
+     "d": "teorema de Ehrenfest"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Uma partícula num poço infinito está no estado |ψ⟩ = (1/√3)|1⟩ + √(2/3)|2⟩, com E<sub>n</sub> = n²E₁. Quais os resultados possíveis de uma medida de energia e suas probabilidades? Calcule ⟨E⟩ e σ<sub>E</sub>.",
+     "r": "Resultados: E₁ com probabilidade |1/√3|² = 1/3 e 4E₁ com probabilidade 2/3 (soma 1, estado normalizado). ⟨E⟩ = (1/3)E₁ + (2/3)(4E₁) = 3E₁, um valor que nunca sai numa medida individual. ⟨E²⟩ = (1/3)E₁² + (2/3)(16E₁²) = 11E₁². σ<sub>E</sub> = √(11 − 9) E₁ = √2 E₁ ≈ 1,41E₁."
+    },
+    {
+     "q": "Um elétron de spin ½ está no estado |+x⟩ = (|↑⟩ + |↓⟩)/√2. Mede-se S<sub>z</sub>. Quais os resultados, ⟨S<sub>z</sub>⟩ e σ<sub>Sz</sub>? Depois, verifique a relação de Robertson para S<sub>x</sub> e S<sub>y</sub> no estado |↑⟩, sabendo que [Ŝ<sub>x</sub>, Ŝ<sub>y</sub>] = iħŜ<sub>z</sub>.",
+     "r": "S<sub>z</sub>: +ħ/2 ou −ħ/2, cada um com probabilidade |1/√2|² = 1/2. ⟨S<sub>z</sub>⟩ = 0 e ⟨S<sub>z</sub>²⟩ = ħ²/4, logo σ<sub>Sz</sub> = ħ/2. Para |↑⟩: ⟨S<sub>z</sub>⟩ = ħ/2, então σ<sub>Sx</sub>σ<sub>Sy</sub> ≥ ½ × ħ × ħ/2 = ħ²/4. Como ⟨S<sub>x</sub>⟩ = ⟨S<sub>y</sub>⟩ = 0 e S<sub>x</sub>² = S<sub>y</sub>² = ħ²/4, σ<sub>Sx</sub> = σ<sub>Sy</sub> = ħ/2 e o produto é exatamente ħ²/4: o estado satura a desigualdade."
+    }
+   ],
+   "erros": [
+    "Confundir ⟨A⟩ com um resultado possível de medida. O valor esperado é uma média; numa medida individual só saem autovalores.",
+    "Tratar operadores como números e trocar a ordem dos produtos. x̂p̂ ≠ p̂x̂; ao expandir (x̂ + p̂)², por exemplo, aparecem x̂p̂ + p̂x̂, e não 2x̂p̂.",
+    "Interpretar a relação de incerteza como limitação dos instrumentos. Ela é uma propriedade dos estados quânticos e vale para qualquer aparelho, por melhor que seja."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Mostre que [x̂, p̂] = iħ aplicando o comutador a uma função f(x), com p̂ = −iħ d/dx.",
+     "r": "x̂p̂f = −iħxf′. p̂x̂f = −iħ d(xf)/dx = −iħ(f + xf′). Diferença: x̂p̂f − p̂x̂f = −iħxf′ + iħf + iħxf′ = iħf. Como vale para qualquer f, [x̂, p̂] = iħ."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um elétron está confinado numa região com σ<sub>x</sub> = 0,10 nm (tamanho de um átomo). Estime o menor σ<sub>p</sub> e a energia cinética típica correspondente.",
+     "r": "σ<sub>p</sub> ≥ ħ/(2σ<sub>x</sub>) = 1,055 × 10⁻³⁴/(2 × 10⁻¹⁰) ≈ 5,3 × 10⁻²⁵ kg·m/s. K ≈ σ<sub>p</sub>²/(2m) = (5,3 × 10⁻²⁵)²/(2 × 9,11 × 10⁻³¹) ≈ 1,5 × 10⁻¹⁹ J ≈ 0,95 eV. A ordem de grandeza (eV) é a das energias atômicas: o confinamento sozinho já impõe energia cinética."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Para uma partícula livre, Ĥ = p̂²/2m. Use o teorema de Ehrenfest para mostrar que ⟨p⟩ é constante e que d⟨x⟩/dt = ⟨p⟩/m.",
+     "r": "[Ĥ, p̂] = 0, porque p̂ comuta com p̂²; logo d⟨p⟩/dt = 0. Para x: [p̂², x̂] = p̂[p̂, x̂] + [p̂, x̂]p̂ = −2iħp̂, então [Ĥ, x̂] = −iħp̂/m. d⟨x⟩/dt = (i/ħ)(−iħ⟨p⟩/m) = ⟨p⟩/m. O centro do pacote se move como uma partícula clássica livre, enquanto a largura σ<sub>x</sub> cresce com o tempo."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Os autovalores de um operador hermitiano são sempre:",
+     "alts": [
+      "positivos",
+      "inteiros",
+      "reais",
+      "imaginários puros",
+      "nulos ou unitários"
+     ],
+     "c": 2,
+     "com": "Hermiticidade garante autovalores reais, por isso observáveis são hermitianos. Eles podem ser negativos (energia de estados ligados, componentes de spin), e não precisam ser inteiros."
+    },
+    {
+     "q": "O menor valor possível de σ<sub>x</sub>σ<sub>p</sub> é ħ/2. Que tipo de estado atinge esse mínimo?",
+     "alts": [
+      "um pacote gaussiano",
+      "uma onda plana",
+      "um autoestado de posição",
+      "o primeiro estado excitado do poço infinito",
+      "qualquer estado estacionário"
+     ],
+     "c": 0,
+     "com": "O gaussiano satura a desigualdade (é o fundamental do oscilador). Uma onda plana tem σ<sub>p</sub> = 0 mas σ<sub>x</sub> infinito, e nem é normalizável; estados excitados têm produto maior."
+    },
+    {
+     "q": "Num estado |ψ⟩, a probabilidade de uma medida de A dar o autovalor a<sub>n</sub> (não degenerado) é:",
+     "alts": [
+      "⟨ψ|Â|ψ⟩",
+      "a<sub>n</sub>|⟨a<sub>n</sub>|ψ⟩|²",
+      "⟨a<sub>n</sub>|ψ⟩",
+      "|⟨a<sub>n</sub>|ψ⟩|²",
+      "|a<sub>n</sub>|²"
+     ],
+     "c": 3,
+     "com": "Regra de Born: módulo quadrado da amplitude ⟨a<sub>n</sub>|ψ⟩. A amplitude sozinha é complexa e não é probabilidade; ⟨ψ|Â|ψ⟩ é o valor esperado."
+    },
+    {
+     "q": "Dois observáveis podem ter valores bem definidos simultaneamente em todos os estados de uma base comum se e somente se seus operadores:",
+     "alts": [
+      "forem iguais",
+      "comutarem",
+      "tiverem os mesmos autovalores",
+      "forem diagonais em qualquer base",
+      "anticomutarem"
+     ],
+     "c": 1,
+     "com": "Operadores hermitianos que comutam admitem uma base comum de autovetores (observáveis compatíveis), como L² e L<sub>z</sub>. Se não comutam, como x e p, vale uma relação de incerteza."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Relação de completeza",
+     "v": "Σ|n⟩⟨n| = 1 (ou ∫|x⟩⟨x|dx = 1 no caso contínuo)."
+    },
+    {
+     "f": "Comutador canônico",
+     "v": "[x̂, p̂] = iħ."
+    },
+    {
+     "f": "Relação de incerteza de Robertson",
+     "v": "σ<sub>A</sub>σ<sub>B</sub> ≥ ½|⟨[Â, B̂]⟩|."
+    },
+    {
+     "f": "Hamiltoniano do oscilador com operadores de escada",
+     "v": "Ĥ = ħω(â†â + ½); [â, â†] = 1."
+    },
+    {
+     "f": "Constante de movimento quântica",
+     "v": "Todo observável sem dependência explícita do tempo que comuta com Ĥ."
+    }
+   ],
+   "le": "Griffiths, Mecânica Quântica, cap. 3 (formalismo); Feynman, Lições de Física, vol. 3, caps. 8 (a matriz hamiltoniana) e 20 (operadores).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Griffiths, D. J. Mecânica Quântica, 2. ed., Pearson, 2011, cap. 3 (Formalismo), seções 3.1 a 3.6"
+    },
+    {
+     "tipo": "livro",
+     "t": "Griffiths, D. J. Mecânica Quântica, 2. ed., Pearson, 2011, cap. 2, seção 2.3.1 (método algébrico do oscilador harmônico)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Feynman, Leighton, Sands. Lições de Física de Feynman, vol. 3, Bookman, 2008, caps. 8 (A matriz hamiltoniana) e 20 (Operadores)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 8.05 Quantum Physics II, Fall 2013",
+     "url": "https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Robertson, H. P. The uncertainty principle. Physical Review, 34, 163–164, 1929",
+     "url": "https://doi.org/10.1103/PhysRev.34.163"
+    }
+   ],
    "video": ""
   },
   {
@@ -502,6 +929,222 @@
     }
    ],
    "le": "Griffiths, Mecânica Quântica, capítulos 4 e 5; Eisberg & Resnick, Física Quântica, capítulos 7 a 9; Tipler & Llewellyn, Física Moderna, capítulos sobre átomos.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Griffiths, D. J. Mecânica Quântica, 2. ed., Pearson, 2011, caps. 4 (Mecânica quântica em três dimensões) e 5 (Partículas idênticas), seções 4.1 a 4.4 e 5.2"
+    },
+    {
+     "tipo": "livro",
+     "t": "Eisberg, R.; Resnick, R. Física Quântica, Campus, 1979, caps. 7 (Átomos de um elétron), 8 (Momentos de dipolo magnético, spin e taxas de transição) e 9 (Átomos multieletrônicos)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 3, 2016, seção 8.1 The Hydrogen Atom",
+     "url": "https://openstax.org/books/university-physics-volume-3/pages/8-1-the-hydrogen-atom"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 3, 2016, seção 8.3 Electron Spin",
+     "url": "https://openstax.org/books/university-physics-volume-3/pages/8-3-electron-spin"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Gerlach, W.; Stern, O. Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld. Zeitschrift für Physik, 9, 349–352, 1922",
+     "url": "https://doi.org/10.1007/BF01326983"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Teoria de perturbação independente do tempo",
+   "min": 30,
+   "intro": "Pouquíssimos problemas quânticos têm solução exata: poço, oscilador, hidrogênio e quase mais nada. A teoria de perturbação calcula, em série, como os níveis e estados mudam quando se acrescenta um efeito pequeno a um problema resolvido, e é assim que se explicam a estrutura fina do hidrogênio, o efeito Zeeman e o efeito Stark.",
+   "secoes": [
+    {
+     "h": "A ideia: um problema resolvido mais um pequeno efeito",
+     "p": [
+      "Suponha que você conhece os autoestados e autovalores de um hamiltoniano Ĥ⁰: Ĥ⁰|n⁰⟩ = E<sub>n</sub>⁰|n⁰⟩. O sistema real tem <span class=\"f\">Ĥ = Ĥ⁰ + λĤ′</span>, em que Ĥ′ é uma perturbação pequena e λ é um parâmetro de controle (no fim, λ = 1). A aposta é que os níveis e estados mudam suavemente com λ e podem ser escritos como séries: <span class=\"f\">E<sub>n</sub> = E<sub>n</sub>⁰ + λE<sub>n</sub>¹ + λ²E<sub>n</sub>² + ...</span> e |n⟩ = |n⁰⟩ + λ|n¹⟩ + ...",
+      "Substituindo na equação de autovalores e igualando as potências de λ, cada ordem dá uma equação. A ordem zero é o problema conhecido. A primeira ordem, projetada sobre ⟨n⁰|, dá a correção de energia. Projetada sobre os outros estados ⟨m⁰|, dá a correção do estado. A segunda ordem, projetada sobre ⟨n⁰|, dá a correção de energia seguinte.",
+      "Os exemplos reais são muitos. No átomo de hidrogênio, Ĥ⁰ é o problema coulombiano de Schrödinger, e as perturbações são a correção relativística da energia cinética, o acoplamento spin-órbita, campos externos e a interação com o spin do núcleo. Em moléculas, a anarmonicidade da ligação química corrige o oscilador. Em sólidos, o potencial periódico fraco perturba elétrons quase livres e abre as bandas proibidas."
+     ]
+    },
+    {
+     "h": "Correções de primeira e segunda ordem (caso não degenerado)",
+     "p": [
+      "A correção de energia de primeira ordem é o valor esperado da perturbação no estado não perturbado: <span class=\"f\">E<sub>n</sub>¹ = ⟨n⁰|Ĥ′|n⁰⟩</span>. É o resultado mais usado da teoria: basta uma integral. A correção do estado é <span class=\"f\">|n¹⟩ = Σ<sub>m≠n</sub> ⟨m⁰|Ĥ′|n⁰⟩/(E<sub>n</sub>⁰ − E<sub>m</sub>⁰) |m⁰⟩</span>: a perturbação mistura no estado n um pouco de cada estado m, mais dos que estão perto em energia.",
+      "A correção de segunda ordem é <span class=\"f\">E<sub>n</sub>² = Σ<sub>m≠n</sub> |⟨m⁰|Ĥ′|n⁰⟩|²/(E<sub>n</sub>⁰ − E<sub>m</sub>⁰)</span>. Dois fatos saem direto dela. Para o estado fundamental, todos os denominadores são negativos, então a correção de segunda ordem do fundamental é sempre negativa ou nula. E níveis que se acoplam se repelem: o de baixo desce, o de cima sobe (repulsão de níveis).",
+      "A série só faz sentido se os elementos de matriz forem pequenos frente às diferenças de energia: <span class=\"f\">|⟨m⁰|Ĥ′|n⁰⟩| ≪ |E<sub>n</sub>⁰ − E<sub>m</sub>⁰|</span>. Quando dois níveis estão muito próximos (ou iguais), os denominadores explodem e a abordagem acima falha; é preciso o tratamento degenerado. Uma boa checagem é sempre comparar com um caso exatamente solúvel, como o oscilador com mola levemente mais dura ou num campo uniforme."
+     ]
+    },
+    {
+     "h": "Níveis degenerados: diagonalizar no subespaço",
+     "p": [
+      "Se E<sub>n</sub>⁰ tem degenerescência g, qualquer combinação dos g estados é autoestado de Ĥ⁰, e a perturbação escolhe combinações específicas, os <b>estados bons</b>. O procedimento: monte a matriz <span class=\"f\">W<sub>ij</sub> = ⟨i⁰|Ĥ′|j⁰⟩</span> dentro do subespaço degenerado (g × g) e diagonalize-a. Os autovalores de W são as correções de primeira ordem, <span class=\"f\">det(W − E¹·1) = 0</span>, e os autovetores são os estados bons. Se Ĥ′ já é diagonal na base escolhida, a fórmula não degenerada volta a valer.",
+      "Um atalho útil: se existe um operador hermitiano Â que comuta com Ĥ⁰ e com Ĥ′, use autoestados simultâneos de Ĥ⁰ e Â. Como Ĥ′ não mistura autovalores diferentes de Â, ele fica diagonal no subespaço. No hidrogênio com acoplamento spin-órbita, por exemplo, os estados bons são os de momento angular total j e m<sub>j</sub>, e não os de m<sub>l</sub> e m<sub>s</sub> separados.",
+      "O exemplo clássico é o <b>efeito Stark linear</b> no nível n = 2 do hidrogênio, num campo elétrico uniforme E ao longo de z: Ĥ′ = eEz. Os estados 2s e 2p com m = 0 têm a mesma energia, e o único elemento de matriz não nulo entre eles é ⟨2s|z|2p₀⟩ = −3a₀. Diagonalizando a matriz 2 × 2, os níveis se deslocam por <span class=\"f\">±3eEa₀</span>, linearmente com o campo, enquanto os estados 2p com m = ±1 não se deslocam em primeira ordem. Num átomo sem degenerescência, como no estado fundamental, o efeito Stark só aparece em segunda ordem, proporcional a E²."
+     ]
+    },
+    {
+     "h": "Aplicações: estrutura fina, Zeeman e o que se mede no céu",
+     "p": [
+      "A <b>estrutura fina</b> do hidrogênio combina a correção relativística (p⁴/8m³c²) com o acoplamento spin-órbita. Em primeira ordem, o resultado depende só de n e de j: <span class=\"f\">E<sub>fs</sub> = −(E<sub>n</sub>⁰)²/(2mc²) × [4n/(j + ½) − 3]</span>. A escala é α² vezes a energia de Bohr, com α ≈ 1/137: correções de cerca de 10⁻⁴ eV para n = 2. O desvio de Lamb (1947), que separa 2s<sub>½</sub> de 2p<sub>½</sub> em cerca de 1.058 MHz, está fora desse cálculo e exigiu a eletrodinâmica quântica.",
+      "No <b>efeito Zeeman</b>, um campo magnético B acopla-se aos momentos magnéticos orbital e de spin. Em campo fraco (pequeno frente à estrutura fina), a teoria de primeira ordem dá <span class=\"f\">ΔE = g<sub>J</sub>μ<sub>B</sub>Bm<sub>j</sub></span>, com μ<sub>B</sub> = 5,788 × 10⁻⁵ eV/T e g<sub>J</sub> o fator de Landé. Cada nível se divide em 2j + 1 subníveis igualmente espaçados. Em campo forte, a perturbação dominante muda e os estados bons passam a ser os de m<sub>l</sub> e m<sub>s</sub> (efeito Paschen-Back).",
+      "Essas pequenas correções são ferramentas de medida. Em 1908, Hale observou linhas espectrais desdobradas pelo efeito Zeeman em manchas solares e mostrou que elas têm campos magnéticos de milhares de gauss (décimos de tesla); hoje magnetógrafos em satélites mapeiam o campo do Sol continuamente. A interação hiperfina entre os spins do elétron e do próton, outra perturbação, separa o fundamental do hidrogênio em 5,9 µeV, e a transição entre esses subníveis emite a linha de 21 cm (1.420,4 MHz) com que os radioastrônomos mapearam os braços espirais da Via Láctea."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "E<sub>n</sub>¹ = ⟨n⁰|Ĥ′|n⁰⟩",
+     "d": "correção de energia de primeira ordem"
+    },
+    {
+     "f": "E<sub>n</sub>² = Σ<sub>m≠n</sub> |⟨m⁰|Ĥ′|n⁰⟩|²/(E<sub>n</sub>⁰ − E<sub>m</sub>⁰)",
+     "d": "correção de energia de segunda ordem"
+    },
+    {
+     "f": "|n¹⟩ = Σ<sub>m≠n</sub> ⟨m⁰|Ĥ′|n⁰⟩/(E<sub>n</sub>⁰ − E<sub>m</sub>⁰) |m⁰⟩",
+     "d": "correção do estado em primeira ordem"
+    },
+    {
+     "f": "det(W − E¹·1) = 0 ; W<sub>ij</sub> = ⟨i⁰|Ĥ′|j⁰⟩",
+     "d": "caso degenerado: diagonalizar Ĥ′ no subespaço"
+    },
+    {
+     "f": "ΔE = g<sub>J</sub>μ<sub>B</sub>Bm<sub>j</sub> ; μ<sub>B</sub> = 5,788 × 10⁻⁵ eV/T",
+     "d": "efeito Zeeman em campo fraco"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um oscilador harmônico (massa m, constante k) tem a mola enrijecida para k(1 + ε), com ε ≪ 1. Calcule a correção de primeira ordem da energia e compare com o resultado exato.",
+     "r": "Ĥ′ = ½εkx². E<sub>n</sub>¹ = ε⟨n|½kx²|n⟩. Para o oscilador, a energia potencial média é metade da energia total (teorema do virial), logo E<sub>n</sub>¹ = εE<sub>n</sub>⁰/2. Exato: ω′ = √(k(1 + ε)/m) = ω√(1 + ε) ≈ ω(1 + ε/2 − ε²/8), logo E<sub>n</sub> ≈ E<sub>n</sub>⁰(1 + ε/2 − ε²/8). O termo de primeira ordem confere; o −ε²/8 viria da segunda ordem."
+    },
+    {
+     "q": "Uma partícula de carga q num oscilador harmônico é submetida a um campo elétrico uniforme E: Ĥ′ = −qEx. Calcule a correção de primeira e de segunda ordem para o estado fundamental, usando ⟨1|x|0⟩ = √(ħ/2mω) (os outros ⟨m|x|0⟩ são nulos).",
+     "r": "Primeira ordem: E₀¹ = −qE⟨0|x|0⟩ = 0, porque |ψ₀|² é par e x é ímpar. Segunda ordem: só m = 1 contribui. E₀² = q²E²(ħ/2mω)/(E₀⁰ − E₁⁰) = q²E²(ħ/2mω)/(−ħω) = −q²E²/(2mω²). Completando o quadrado no potencial, ½mω²x² − qEx = ½mω²(x − x₀)² − q²E²/(2mω²): o resultado exato é esse mesmo deslocamento. Aqui a série termina na segunda ordem."
+    }
+   ],
+   "erros": [
+    "Usar a fórmula não degenerada num nível degenerado. Os denominadores E<sub>n</sub>⁰ − E<sub>m</sub>⁰ zeram; é preciso antes diagonalizar Ĥ′ no subespaço.",
+    "Incluir o termo m = n nas somas de segunda ordem ou da correção do estado. Ele é excluído por construção.",
+    "Aplicar a teoria quando a perturbação não é pequena. Compare os elementos de matriz com as separações de níveis antes de confiar na série."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um elétron (g ≈ 2, só spin) está num campo magnético de 1,0 T. Qual a separação entre os níveis m<sub>s</sub> = +½ e −½ e a frequência do fóton que induz a transição?",
+     "r": "ΔE = gμ<sub>B</sub>B × (½ − (−½)) = 2 × 5,788 × 10⁻⁵ × 1,0 ≈ 1,16 × 10⁻⁴ eV. f = ΔE/h = 1,16 × 10⁻⁴/4,136 × 10⁻¹⁵ ≈ 2,8 × 10¹⁰ Hz = 28 GHz: é a ressonância paramagnética eletrônica, em micro-ondas."
+    },
+    {
+     "nivel": "médio",
+     "q": "Num poço infinito de largura a (entre x = 0 e x = a), acrescenta-se Ĥ′ = V₀ apenas na metade esquerda (entre x = 0 e x = a/2). Calcule a correção de primeira ordem de todos os níveis.",
+     "r": "E<sub>n</sub>¹ = V₀ ∫₀<sup>a/2</sup> (2/a) sen²(nπx/a) dx. Com sen² = (1 − cos(2nπx/a))/2, a integral dá ½ − sen(nπ)/(2nπ) = ½ para qualquer n, porque sen(nπ) = 0. Logo E<sub>n</sub>¹ = V₀/2: a partícula passa, em média, metade do tempo em cada metade do poço."
+    },
+    {
+     "nivel": "difícil",
+     "q": "No efeito Stark linear do nível n = 2 do hidrogênio, calcule o deslocamento para E = 1,0 × 10⁵ V/m (a₀ = 5,29 × 10⁻¹¹ m) e compare com a separação de estrutura fina entre 2p<sub>½</sub> e 2p<sub>3/2</sub> (4,5 × 10⁻⁵ eV). O tratamento só com Stark é confiável?",
+     "r": "ΔE = ±3eEa₀ = ±3 × 1,0 × 10⁵ × 5,29 × 10⁻¹¹ eV ≈ ±1,6 × 10⁻⁵ eV. É da mesma ordem da estrutura fina (4,5 × 10⁻⁵ eV), então não dá para tratar o campo como perturbação sobre níveis exatamente degenerados ignorando a estrutura fina: as duas perturbações precisam ser diagonalizadas juntas. Para campos bem maiores (≳ 10⁶ V/m), o Stark domina e o resultado ±3eEa₀ vale bem."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A correção de primeira ordem à energia de um nível não degenerado |n⁰⟩ é:",
+     "alts": [
+      "Σ<sub>m</sub> ⟨m⁰|Ĥ′|n⁰⟩",
+      "⟨n⁰|Ĥ′|n⁰⟩",
+      "|⟨n⁰|Ĥ′|n⁰⟩|²",
+      "⟨n⁰|Ĥ⁰|n⁰⟩",
+      "zero sempre"
+     ],
+     "c": 1,
+     "com": "E<sub>n</sub>¹ é o valor esperado da perturbação no estado não perturbado. O módulo quadrado de elementos de matriz aparece na segunda ordem, divididos por diferenças de energia."
+    },
+    {
+     "q": "A correção de segunda ordem à energia do estado fundamental é sempre:",
+     "alts": [
+      "positiva",
+      "igual à de primeira ordem",
+      "imaginária",
+      "negativa ou nula",
+      "maior que a de primeira ordem"
+     ],
+     "c": 3,
+     "com": "No fundamental, E₀⁰ − E<sub>m</sub>⁰ é negativo para todo m e os numeradores são |…|² ≥ 0: cada termo é ≤ 0. O nível de baixo sempre é empurrado para baixo pelos de cima."
+    },
+    {
+     "q": "Quando o nível não perturbado é degenerado, o procedimento correto em primeira ordem é:",
+     "alts": [
+      "diagonalizar Ĥ′ dentro do subespaço degenerado",
+      "usar a fórmula não degenerada e descartar os termos infinitos",
+      "somar as correções de todos os estados degenerados",
+      "ignorar a perturbação",
+      "usar apenas a segunda ordem"
+     ],
+     "c": 0,
+     "com": "Os autovalores da matriz W<sub>ij</sub> = ⟨i⁰|Ĥ′|j⁰⟩ são as correções, e os autovetores são os estados bons. Descartar termos divergentes leva a resultados errados."
+    },
+    {
+     "q": "Um oscilador harmônico carregado é posto num campo elétrico uniforme. A correção de primeira ordem à energia de qualquer nível é:",
+     "alts": [
+      "−qE√(ħ/2mω)",
+      "proporcional a E²",
+      "proporcional a n",
+      "infinita",
+      "nula"
+     ],
+     "c": 4,
+     "com": "⟨n|x|n⟩ = 0 por paridade: |ψ<sub>n</sub>|² é par e x é ímpar. O deslocamento real, −q²E²/(2mω²), é de segunda ordem e igual para todos os níveis."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Correção de energia de primeira ordem",
+     "v": "E<sub>n</sub>¹ = ⟨n⁰|Ĥ′|n⁰⟩."
+    },
+    {
+     "f": "Condição de validade da teoria de perturbação",
+     "v": "|⟨m⁰|Ĥ′|n⁰⟩| ≪ |E<sub>n</sub>⁰ − E<sub>m</sub>⁰|."
+    },
+    {
+     "f": "O que são estados bons?",
+     "v": "Combinações do subespaço degenerado que diagonalizam Ĥ′."
+    },
+    {
+     "f": "Magnéton de Bohr em eV/T",
+     "v": "μ<sub>B</sub> ≈ 5,788 × 10⁻⁵ eV/T."
+    },
+    {
+     "f": "Escala da estrutura fina",
+     "v": "α² × energia de Bohr, com α ≈ 1/137."
+    }
+   ],
+   "le": "Griffiths, Mecânica Quântica, cap. 6 (teoria de perturbação independente do tempo); Eisberg & Resnick, Física Quântica, cap. 8 (spin e estrutura fina); Tipler & Llewellyn, Física Moderna, cap. 7.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Griffiths, D. J. Mecânica Quântica, 2. ed., Pearson, 2011, cap. 6 (Teoria de perturbação independente do tempo), seções 6.1 a 6.4"
+    },
+    {
+     "tipo": "livro",
+     "t": "Eisberg, R.; Resnick, R. Física Quântica, Campus, 1979, cap. 8 (Momentos de dipolo magnético, spin e taxas de transição), seções sobre interação spin-órbita e estrutura fina"
+    },
+    {
+     "tipo": "livro",
+     "t": "Tipler, P. A.; Llewellyn, R. A. Física Moderna, 6. ed., LTC, 2014, cap. 7 (Física atômica), seções sobre spin-órbita e efeito Zeeman"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 8.06 Quantum Physics III, Spring 2018",
+     "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Hale, G. E. On the probable existence of a magnetic field in sun-spots. The Astrophysical Journal, 28, 315–343, 1908",
+     "url": "https://doi.org/10.1086/141602"
+    }
+   ],
    "video": ""
   },
   {
@@ -669,6 +1312,30 @@
     }
    ],
    "le": "Salinas, Introdução à Física Estatística, capítulos sobre o ensemble canônico; Halliday/Resnick/Walker, vol. 2, capítulos de teoria cinética e entropia; Tipler & Llewellyn, Física Moderna, capítulo de física estatística.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Salinas, S. R. A. Introdução à Física Estatística, 2. ed., Edusp, 2005, caps. 3 (Ensemble microcanônico), 5 (Ensemble canônico) e 6 (Gás clássico no formalismo canônico)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Halliday, Resnick, Walker. Fundamentos de Física, vol. 2, 10. ed., LTC, 2016, caps. 19 (A teoria cinética dos gases) e 20 (Entropia e a segunda lei da termodinâmica)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Feynman, Leighton, Sands. Lições de Física de Feynman, vol. 1, Bookman, 2008, cap. 40 (Os princípios da mecânica estatística)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 2, 2016, seção 4.7 Entropy on a Microscopic Scale",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/4-7-entropy-on-a-microscopic-scale"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 8.044 Statistical Physics I, Spring 2013",
+     "url": "https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/"
+    }
+   ],
    "video": ""
   },
   {
@@ -836,6 +1503,30 @@
     }
    ],
    "le": "Salinas, Introdução à Física Estatística, capítulos de gases quânticos; Eisberg & Resnick, Física Quântica, capítulos 11 e 12; Griffiths, Mecânica Quântica, capítulo 5 (partículas idênticas e gases quânticos).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Salinas, S. R. A. Introdução à Física Estatística, 2. ed., Edusp, 2005, caps. 8 (Gás ideal quântico), 9 (Gás ideal de Fermi) e 10 (Condensação de Bose-Einstein)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Eisberg, R.; Resnick, R. Física Quântica, Campus, 1979, cap. 11 (Estatística quântica)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Griffiths, D. J. Mecânica Quântica, 2. ed., Pearson, 2011, cap. 5 (Partículas idênticas), seções 5.3 e 5.4"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 8.333 Statistical Mechanics I: Statistical Mechanics of Particles, Fall 2013",
+     "url": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Anderson, M. H. et al. Observation of Bose-Einstein condensation in a dilute atomic vapor. Science, 269, 198–201, 1995",
+     "url": "https://doi.org/10.1126/science.269.5221.198"
+    }
+   ],
    "video": ""
   }
  ]

@@ -1,6 +1,6 @@
 {
  "slug": "radiacao-e-estrelas",
- "resumo": "Radiação e estrelas: da luz de corpo negro e das magnitudes à espectroscopia, ao diagrama HR, à evolução estelar e aos remanescentes (anãs brancas, estrelas de nêutrons e buracos negros), para quem cursa Exatas.",
+ "resumo": "Radiação e estrelas para quem cursa Exatas: corpo negro e magnitudes, telescópios, detectores e fotometria, espectroscopia e classificação, binárias e massas estelares, diagrama HR e estrutura, o Sol e a nucleossíntese, evolução estelar e remanescentes (anãs brancas, estrelas de nêutrons e buracos negros).",
  "aulas": [
   {
    "t": "Radiação de corpo negro e magnitudes",
@@ -165,6 +165,223 @@
     }
    ],
    "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos de radiação e de magnitudes; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre radiação contínua (Continuous Radiation).",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Carroll, B. W.; Ostlie, D. A. An Introduction to Modern Astrophysics, 2. ed., Cambridge University Press, 2017, cap. 3 (The Continuous Spectrum of Light), seções 3.2 (escala de magnitudes), 3.4 (radiação de corpo negro) e 3.6 (índices de cor)."
+    },
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"Radiação eletromagnética\" e cap. \"Fotometria\" (magnitudes e índices de cor)."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 17.1 (The Brightness of Stars).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/17-1-the-brightness-of-stars"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics Volume 3, 2016, seção 6.1 (Blackbody Radiation).",
+     "url": "https://openstax.org/books/university-physics-volume-3/pages/6-1-blackbody-radiation"
+    },
+    {
+     "tipo": "dados",
+     "t": "NIST. Fundamental Physical Constants (valores CODATA de σ, h, k e c).",
+     "url": "https://physics.nist.gov/cuu/Constants/"
+    }
+   ]
+  },
+  {
+   "t": "Telescópios, detectores e fotometria",
+   "min": 28,
+   "intro": "Quase tudo o que sabemos sobre estrelas vem de contar fótons. Esta aula mostra o que um telescópio realmente faz (juntar luz e separar detalhes), como os detectores modernos transformam fótons em números e como se mede o brilho de uma estrela com uma incerteza de milésimos de magnitude, a técnica que descobre exoplanetas por trânsito.",
+   "secoes": [
+    {
+     "h": "As duas funções de um telescópio: coletar e resolver",
+     "p": [
+      "A primeira função de um telescópio é <b>coletar luz</b>. A quantidade de fótons recolhida por segundo é proporcional à área da abertura, ou seja, a D². Um espelho de 8,2 m, como os do VLT, recolhe (8,2/0,007)² ≈ 1,4 milhão de vezes mais luz que a pupila de 7 mm. Em magnitudes, o ganho é 2,5 log₁₀ dessa razão: cerca de 15 magnitudes. Aumento, ao contrário do que muita gente pensa, é secundário: estrelas continuam pontos em qualquer aumento.",
+      "A segunda é <b>resolver</b>, isto é, separar detalhes. Pela difração, a imagem de uma fonte pontual através de uma abertura circular é o disco de Airy, e duas fontes só são separáveis se estiverem a mais que θ ≈ 1,22 λ/D (critério de Rayleigh). O Hubble (2,4 m) chega a ~0,05″ no visível; o James Webb (6,5 m) a ~0,08″ em 2 µm; o ELT do ESO, com 39 m, chegará a poucos milésimos de segundo de arco no infravermelho próximo.",
+      "No solo, porém, a turbulência da atmosfera borra as imagens: é o <b>seeing</b>, tipicamente 0,5″ a 1″ nos melhores sítios (como Paranal e Mauna Kea) e 2″ ou mais em locais comuns. Um telescópio amador de 20 cm tem limite de difração de ~0,7″, mas quase sempre trabalha limitado pelo seeing. Para contornar isso existem a <b>óptica adaptativa</b>, que deforma um espelho centenas de vezes por segundo para corrigir a frente de onda, os telescópios espaciais e a <b>interferometria</b>, que combina antenas separadas por uma distância B e atinge θ ≈ λ/B: é assim que o Event Horizon Telescope, com antenas espalhadas pela Terra, resolve dezenas de microssegundos de arco."
+     ]
+    },
+    {
+     "h": "Detectores: do olho ao CCD",
+     "p": [
+      "A eficiência quântica (QE) é a fração dos fótons que chegam e que o detector realmente registra. O olho humano fica em poucos por cento; a placa fotográfica, que dominou a astronomia de 1880 a 1980, em 1 a 3%. Os <b>CCDs</b> (dispositivos de carga acoplada) e os sensores CMOS científicos modernos passam de 90% em parte do espectro. Esse salto, mais do que o aumento dos espelhos, foi o que revolucionou a astronomia observacional a partir dos anos 1980.",
+      "Num CCD, cada fóton absorvido no silício libera um elétron (efeito fotoelétrico), que fica preso no poço de potencial do pixel. Ao fim da exposição, as cargas são transferidas pixel a pixel até um amplificador e convertidas em números (ADU). O detector é linear até perto da saturação: o dobro de fótons dá o dobro de contagem, o que torna a fotometria quantitativa. No infravermelho usam-se outros materiais (HgCdTe, InSb), e acima de ~1 µm o próprio telescópio e a atmosfera brilham, daí a vantagem de ir ao espaço e resfriar o instrumento, como no Webb.",
+      "Toda imagem científica passa por calibração: o <b>bias</b> (nível zero eletrônico), o <b>dark</b> (corrente térmica do sensor, reduzida resfriando-o) e o <b>flat field</b> (imagem de uma fonte uniforme, que corrige diferenças de sensibilidade entre pixels e poeira no caminho óptico). Sem isso, variações de 1% entre pixels arruinariam qualquer medida de precisão."
+     ]
+    },
+    {
+     "h": "Fotometria: sinal, ruído e magnitudes",
+     "p": [
+      "Fotometria é medir fluxo. Soma-se a contagem dentro de uma abertura em torno da estrela, subtrai-se o céu (medido num anel ao redor) e converte-se em magnitude instrumental m = −2,5 log₁₀(contagens/s) + constante. A constante (ponto zero) é obtida observando estrelas-padrão de magnitude conhecida. Em vez de luz branca, mede-se através de <b>filtros</b> padronizados: o sistema de Johnson-Cousins (U, B, V, R, I), o do SDSS (u, g, r, i, z) e o do Gaia (G, G<sub>BP</sub>, G<sub>RP</sub>). A diferença entre dois filtros, como B − V, é o índice de cor, que mede a temperatura.",
+      "O limite de qualquer medida é o ruído. A chegada de fótons segue a estatística de Poisson: se você conta N, a incerteza é √N. Somando as fontes de ruído, chega-se à <b>equação do CCD</b>: SNR = N<sub>*</sub> / √(N<sub>*</sub> + n<sub>pix</sub>(N<sub>céu</sub> + N<sub>dark</sub> + R²)), em que R é o ruído de leitura por pixel. Para fontes brilhantes domina o próprio ruído da estrela e SNR ≈ √N<sub>*</sub>; para fontes fracas domina o céu. A incerteza em magnitude é σ<sub>m</sub> ≈ 1,0857/SNR.",
+      "A atmosfera absorve parte da luz, mais quanto maior o caminho. A <b>massa de ar</b> X ≈ sec z (para z ≲ 60°) mede esse caminho em unidades do caminho vertical, e a magnitude observada é m = m₀ + kX, com coeficiente de extinção k ≈ 0,1–0,3 mag por massa de ar no visível. Observando a mesma estrela em várias alturas obtém-se k e o valor fora da atmosfera, m₀."
+     ]
+    },
+    {
+     "h": "Aplicações: fotometria diferencial, trânsitos e levantamentos",
+     "p": [
+      "Quando o objetivo é medir variações, a técnica mais poderosa é a <b>fotometria diferencial</b>: compara-se a estrela-alvo com estrelas de comparação no mesmo campo, observadas ao mesmo tempo e pela mesma atmosfera. Variações de transparência e de extinção se cancelam. Do solo se chega a ~1 milésimo de magnitude; do espaço, com Kepler e TESS, a dezenas de partes por milhão.",
+      "É assim que se detectam exoplanetas por trânsito. Um planeta do tamanho de Júpiter passando na frente de uma estrela como o Sol bloqueia (R<sub>p</sub>/R<sub>*</sub>)² ≈ (0,1)² = 1% da luz; um planeta como a Terra, só 0,008%. A missão Kepler, medindo cerca de 150 mil estrelas continuamente por quatro anos, descobriu milhares de planetas com essa técnica. A mesma fotometria de precisão mede oscilações estelares (astrossismologia), estrelas variáveis cefeidas para a escala de distâncias e curvas de luz de supernovas.",
+      "Os grandes levantamentos juntam tudo: o Gaia mede posições, paralaxes, fotometria e espectros de quase 2 bilhões de estrelas; o SDSS mapeou centenas de milhões de objetos em cinco filtros; o Observatório Vera Rubin, no Chile, vai fotografar o céu austral inteiro a cada poucas noites. Para quem estuda estrelas, saber como esses números foram produzidos (e com que incerteza) é tão importante quanto saber a física que os explica."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "θ ≈ 1,22 λ / D",
+     "d": "limite de difração (critério de Rayleigh), em radianos"
+    },
+    {
+     "f": "F<sub>coletado</sub> ∝ D² ; Δm = 5 log₁₀(D₁/D₂)",
+     "d": "ganho de luz com a abertura, em fluxo e em magnitudes"
+    },
+    {
+     "f": "SNR = N<sub>*</sub> / √(N<sub>*</sub> + n<sub>pix</sub>(N<sub>céu</sub> + N<sub>dark</sub> + R²))",
+     "d": "equação do CCD"
+    },
+    {
+     "f": "σ<sub>m</sub> ≈ 1,0857 / SNR",
+     "d": "incerteza em magnitude a partir da relação sinal-ruído"
+    },
+    {
+     "f": "m = m₀ + kX ; X ≈ sec z",
+     "d": "extinção atmosférica com a massa de ar"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Compare o poder de resolução do Hubble (D = 2,4 m, λ = 500 nm) e do James Webb (D = 6,5 m, λ = 2 µm).",
+     "r": "<b>1)</b> Hubble: θ = 1,22 × 5×10⁻⁷ / 2,4 = 2,54×10⁻⁷ rad × 206 265 = 0,052″. <b>2)</b> Webb: θ = 1,22 × 2×10⁻⁶ / 6,5 = 3,75×10⁻⁷ rad = 0,077″. <b>3)</b> Apesar do espelho 2,7 vezes maior, o Webb tem resolução parecida (um pouco pior) porque observa em comprimento de onda 4 vezes maior. <b>4)</b> A vantagem do Webb é a área (7,3 vezes maior) e o infravermelho, que atravessa poeira e capta galáxias muito distantes, com a luz desviada para o vermelho."
+    },
+    {
+     "q": "Numa exposição, a estrela gera 20 000 elétrons, distribuídos em 25 pixels; o céu dá 50 e⁻ por pixel, a corrente escura é desprezível e o ruído de leitura é 5 e⁻. Qual a SNR e a incerteza em magnitude?",
+     "r": "<b>1)</b> Ruído² = 20 000 + 25 × (50 + 5²) = 20 000 + 1 875 = 21 875. <b>2)</b> Ruído = 147,9 e⁻. <b>3)</b> SNR = 20 000 / 147,9 ≈ 135. <b>4)</b> σ<sub>m</sub> ≈ 1,0857 / 135 ≈ 0,008 mag. O ruído da própria estrela domina (√20 000 = 141); o céu e a leitura acrescentam pouco nesse caso."
+    }
+   ],
+   "erros": [
+    "Achar que o mais importante num telescópio é o aumento. Abertura define quanta luz e quanto detalhe; aumento sem abertura só amplia um borrão.",
+    "Usar 1,22 λ/D com λ em nm e D em m sem converter. Ponha tudo no SI para obter radianos e depois multiplique por 206 265 para ter segundos de arco.",
+    "Esquecer que, no regime limitado pelo ruído da fonte, a SNR cresce com a raiz do tempo: quadruplicar a exposição só dobra a SNR."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual o limite de difração de um telescópio de 20 cm em λ = 550 nm? Ele é atingido numa cidade?",
+     "r": "θ = 1,22 × 5,5×10⁻⁷ / 0,20 = 3,36×10⁻⁶ rad ≈ 0,69″. Numa cidade o seeing é de 2″ ou mais, então o telescópio fica limitado pela atmosfera, não pela difração."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma estrela tem magnitude observada 10,45 a X = 1,0 e 10,70 a X = 2,0. Ache k e a magnitude fora da atmosfera.",
+     "r": "k = (10,70 − 10,45)/(2,0 − 1,0) = 0,25 mag por massa de ar. m₀ = 10,45 − 0,25 × 1,0 = 10,20."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma exposição de 60 s dá SNR = 20 numa estrela fraca, no regime limitado pelo céu. Quanto tempo é preciso para SNR = 100?",
+     "r": "No regime de ruído de Poisson (céu ou fonte), sinal ∝ t e ruído ∝ √t, então SNR ∝ √t. t = 60 × (100/20)² = 60 × 25 = 1500 s = 25 min. O ruído de leitura, se não fosse desprezível, tornaria melhor fazer uma exposição longa do que muitas curtas."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um telescópio de 4 m comparado a um de 2 m, ambos limitados pela difração:",
+     "alts": [
+      "coleta 2 vezes mais luz e resolve igual",
+      "coleta 4 vezes mais luz e resolve detalhes 2 vezes menores",
+      "coleta 16 vezes mais luz",
+      "resolve 4 vezes melhor e coleta igual",
+      "não há diferença"
+     ],
+     "c": 1,
+     "com": "Luz ∝ D² (fator 4) e θ ∝ 1/D (fator 2). 16 seria D⁴, pegadinha comum."
+    },
+    {
+     "q": "A principal razão da revolução dos CCDs na astronomia foi:",
+     "alts": [
+      "imagens coloridas",
+      "menor custo",
+      "eficiência quântica acima de 80–90% e resposta linear",
+      "dispensar telescópios",
+      "funcionar sem eletricidade"
+     ],
+     "c": 2,
+     "com": "A placa fotográfica registrava ~1–3% dos fótons e não era linear. O CCD multiplicou a eficiência dezenas de vezes."
+    },
+    {
+     "q": "Para estrelas brilhantes, a SNR de uma medida fotométrica cresce com o número de fótons N como:",
+     "alts": [
+      "N",
+      "N²",
+      "log N",
+      "não depende de N",
+      "√N"
+     ],
+     "c": 4,
+     "com": "Ruído de Poisson: σ = √N, então N/√N = √N."
+    },
+    {
+     "q": "A fotometria diferencial é usada porque:",
+     "alts": [
+      "cancela variações de transparência e extinção comuns às estrelas do campo",
+      "aumenta a resolução angular",
+      "dispensa o uso de filtros",
+      "elimina a difração",
+      "mede distâncias diretamente"
+     ],
+     "c": 0,
+     "com": "Comparando o alvo com estrelas do mesmo campo, efeitos da atmosfera e do instrumento se cancelam, e sobra a variação intrínseca, como um trânsito planetário."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Critério de Rayleigh",
+     "v": "θ ≈ 1,22 λ/D (rad)."
+    },
+    {
+     "f": "Seeing típico de um bom sítio",
+     "v": "≈ 0,5″ a 1″."
+    },
+    {
+     "f": "Eficiência quântica de um CCD moderno",
+     "v": "> 90% no pico (placa fotográfica: 1–3%)."
+    },
+    {
+     "f": "Incerteza em magnitude",
+     "v": "σ<sub>m</sub> ≈ 1,0857/SNR."
+    },
+    {
+     "f": "Profundidade do trânsito de um Júpiter numa estrela solar",
+     "v": "≈ (R<sub>J</sub>/R☉)² ≈ 1%."
+    }
+   ],
+   "le": "Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre telescópios; Kepler e Saraiva, Astronomia e Astrofísica, capítulo sobre telescópios e fotometria.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Carroll, B. W.; Ostlie, D. A. An Introduction to Modern Astrophysics, 2. ed., Cambridge University Press, 2017, cap. 6 (Telescopes), seções 6.1 (Basic Optics), 6.2 (Optical Telescopes) e 6.4 (Infrared, Ultraviolet, X-ray, and Gamma-Ray Astronomy)."
+    },
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"Telescópios\" e cap. \"Fotometria\" (magnitudes, filtros e extinção)."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 6.3 (Visible-Light Detectors and Instruments).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/6-3-visible-light-detectors-and-instruments"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 6.2 (Telescopes Today).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/6-2-telescopes-today"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Bessell, M. S. Standard photometric systems. Annual Review of Astronomy and Astrophysics, 43, 293–336, 2005. DOI: 10.1146/annurev.astro.41.082801.100251.",
+     "url": "https://doi.org/10.1146/annurev.astro.41.082801.100251"
+    }
+   ],
    "video": ""
   },
   {
@@ -331,6 +548,218 @@
     }
    ],
    "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre espectros e classificação estelar; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre interação da luz com a matéria e sobre a classificação de espectros estelares.",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Carroll, B. W.; Ostlie, D. A. An Introduction to Modern Astrophysics, 2. ed., Cambridge University Press, 2017, cap. 5 (The Interaction of Light and Matter) e cap. 8 (The Classification of Stellar Spectra), seção 8.1 (The Spectra of Stars: equações de Boltzmann e Saha)."
+    },
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"Espectroscopia\" e cap. \"Classificação espectral\"."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 5.5 (Formation of Spectral Lines).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/5-5-formation-of-spectral-lines"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 17.3 (The Spectra of Stars (and Brown Dwarfs)).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs"
+    }
+   ]
+  },
+  {
+   "t": "Estrelas binárias e massas estelares",
+   "min": 28,
+   "intro": "A massa é o parâmetro que mais determina a vida de uma estrela, e o único jeito direto de medi-la é pela gravidade: observar outra coisa orbitando a estrela. Como cerca de metade das estrelas de tipo solar tem companheira, os sistemas binários são o laboratório onde se pesam estrelas, se medem seus raios e se calibra a relação massa-luminosidade.",
+   "secoes": [
+    {
+     "h": "Tipos de binárias",
+     "p": [
+      "Classificamos as binárias pelo modo como são detectadas, não pela física. <b>Binárias visuais</b> têm as duas componentes resolvidas no telescópio, e a órbita relativa pode ser acompanhada ao longo de anos ou décadas. <b>Binárias astrométricas</b> mostram só uma estrela, mas ela 'bambeia' em torno de um ponto invisível, o centro de massa (foi assim que Bessel inferiu, em 1844, a companheira de Sírius, vista só em 1862).",
+      "<b>Binárias espectroscópicas</b> são reveladas pelo efeito Doppler: as linhas espectrais oscilam periodicamente. Se só um espectro aparece, é uma SB1; se aparecem os dois, deslocando-se em sentidos opostos, é uma SB2. <b>Binárias eclipsantes</b> são aquelas em que o plano da órbita está quase de perfil para nós, e uma estrela passa na frente da outra, produzindo quedas periódicas no brilho (Algol, em Perseu, é o exemplo clássico, com período de 2,87 dias).",
+      "Essas categorias se sobrepõem, e é justamente quando se sobrepõem que a informação fica completa. Uma binária que é ao mesmo tempo espectroscópica de duas linhas e eclipsante dá as massas e os raios de cada estrela com incertezas melhores que 2%. Catálogos dessas estrelas, com algumas centenas de sistemas, são a base empírica das teorias de estrutura estelar.",
+      "Quantas estrelas são binárias? Depende da massa. Entre estrelas de tipo solar, cerca de metade tem pelo menos uma companheira; entre as estrelas O e B, muito massivas, a fração passa de 70%, e muitas delas vão interagir durante a vida; entre as anãs vermelhas, é menor, perto de um quarto. Os períodos orbitais vão de horas a milhões de anos, e as separações, de alguns raios estelares a milhares de UA. O Gaia, medindo as posições de ~2 bilhões de estrelas com precisão de dezenas de microssegundos de arco, está multiplicando o número de binárias astrométricas conhecidas e já revelou buracos negros 'dormentes' em órbita de estrelas comuns."
+     ]
+    },
+    {
+     "h": "Massas a partir da terceira lei de Kepler",
+     "p": [
+      "Para duas estrelas em órbita mútua, a terceira lei de Kepler, na forma de Newton, dá a soma das massas: G(M₁ + M₂) = 4π²a³/P², em que a é o semieixo maior da órbita relativa. Em unidades convenientes (a em UA, P em anos, massas em M☉) ela fica simplesmente M₁ + M₂ = a³/P². Para uma binária visual, mede-se o semieixo angular α (em segundos de arco) e a paralaxe ϖ (também em segundos de arco); então a (UA) = α/ϖ. A distância entra ao cubo, e por isso paralaxes precisas, como as do Gaia, são essenciais.",
+      "A razão das massas vem do centro de massa: cada estrela descreve uma elipse em torno dele, com semieixos a₁ e a₂ tais que M₁a₁ = M₂a₂. Logo M₁/M₂ = a₂/a₁. Em binárias espectroscópicas, as velocidades seguem a mesma regra, M₁/M₂ = K₂/K₁, em que K é a semiamplitude da curva de velocidade radial. Com soma e razão, sai cada massa.",
+      "Para binárias espectroscópicas, sem saber a inclinação i da órbita, só se obtém (M₁ + M₂) sen³i = P(K₁ + K₂)³/(2πG) (para órbitas circulares). Numa SB1 só se tem a <b>função de massa</b>, f(M) = PK₁³/(2πG) = M₂³ sen³i/(M₁ + M₂)², que dá um limite inferior para a massa da companheira invisível. É a mesma conta usada para estimar a massa mínima de exoplanetas por velocidade radial e para identificar buracos negros em binárias de raios X, quando f(M) passa de ~3 M☉."
+     ]
+    },
+    {
+     "h": "Binárias eclipsantes: raios e temperaturas",
+     "p": [
+      "Num sistema eclipsante, i ≈ 90° e sen³i ≈ 1, o que remove a ambiguidade das massas. Além disso, a curva de luz traz informação geométrica. Supondo órbita circular e i = 90°, o tempo entre o primeiro contato (início do eclipse) e o segundo (eclipse total ou máximo) corresponde à estrela menor atravessar sua própria largura: R<sub>pequena</sub> = (v/2)(t₂ − t₁), com v = v₁ + v₂ a velocidade relativa. O tempo entre o primeiro e o terceiro contato dá o raio da maior.",
+      "A profundidade dos eclipses compara os brilhos superficiais. O eclipse mais profundo (primário) ocorre quando a estrela mais quente é encoberta. Como o fluxo por unidade de área vale σT⁴, a razão das profundidades dá a razão (T<sub>quente</sub>/T<sub>fria</sub>)⁴. Assim se obtêm massas, raios e razão de temperaturas de estrelas a milhares de anos-luz, só com fotometria e espectroscopia.",
+      "Binárias próximas trocam massa quando uma das estrelas, ao evoluir e inchar, enche o seu lóbulo de Roche (a região limitada pela superfície equipotencial que passa por L1). Isso resolve o 'paradoxo de Algol': nesse sistema, a estrela menos massiva é a mais evoluída, porque ela era a mais massiva e cedeu matéria para a companheira. Binárias interagentes produzem novas, supernovas de tipo Ia, binárias de raios X e, no fim, as fusões de objetos compactos detectadas por ondas gravitacionais."
+     ]
+    },
+    {
+     "h": "A relação massa-luminosidade",
+     "p": [
+      "Juntando massas medidas em binárias com luminosidades obtidas das magnitudes e distâncias, encontra-se, para estrelas da sequência principal, uma relação empírica aproximada L ∝ M<sup>a</sup>, com a ≈ 3,5 a 4 na faixa de massas próximas à solar, menor para estrelas muito leves e muito massivas. É uma das relações mais importantes da astrofísica: uma estrela de 10 M☉ é milhares de vezes mais luminosa que o Sol.",
+      "Daí sai uma consequência sobre a vida das estrelas. O combustível disponível é proporcional a M, e a taxa de queima, a L. O tempo de vida na sequência principal escala como t ∝ M/L ∝ M<sup>1−a</sup>, aproximadamente M<sup>−2,5</sup>. Com o Sol durando ~10 bilhões de anos, uma estrela de 10 M☉ dura algumas dezenas de milhões de anos, e uma anã vermelha de 0,2 M☉ dura trilhões de anos, mais que a idade atual do Universo.",
+      "A relação também é uma ferramenta prática: uma vez calibrada nas binárias, permite estimar a massa de estrelas isoladas da sequência principal só pela luminosidade, ou pela posição no diagrama HR. Exoplanetas herdam essa incerteza, porque a massa do planeta medida por velocidade radial depende da massa da estrela. Toda a cadeia começa no velho teste de Kepler."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "M₁ + M₂ = a³ / P²",
+     "d": "massas em M☉, a em UA, P em anos (terceira lei de Kepler)"
+    },
+    {
+     "f": "a (UA) = α″ / ϖ″",
+     "d": "semieixo em UA a partir do semieixo angular e da paralaxe"
+    },
+    {
+     "f": "M₁ / M₂ = a₂ / a₁ = K₂ / K₁",
+     "d": "razão das massas pelo centro de massa"
+    },
+    {
+     "f": "(M₁ + M₂) sen³i = P (K₁ + K₂)³ / (2πG)",
+     "d": "massas de uma binária espectroscópica de duas linhas (órbita circular)"
+    },
+    {
+     "f": "f(M) = P K₁³ / (2πG) = M₂³ sen³i / (M₁ + M₂)²",
+     "d": "função de massa de uma SB1"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Sírius A e B: semieixo angular α = 7,50″, paralaxe ϖ = 0,3792″, período P = 50,13 anos. Qual a massa total?",
+     "r": "<b>1)</b> a = α/ϖ = 7,50/0,3792 = 19,78 UA. <b>2)</b> a³ = 7738; P² = 2513. <b>3)</b> M₁ + M₂ = 7738/2513 ≈ 3,08 M☉. <b>4)</b> Medindo as órbitas em torno do centro de massa, obtém-se que Sírius A tem ≈ 2,06 M☉ e a anã branca Sírius B ≈ 1,02 M☉: uma estrela com a massa do Sol no tamanho da Terra."
+    },
+    {
+     "q": "Uma binária eclipsante de duas linhas tem P = 10,0 dias, K₁ = 50,0 km/s e K₂ = 100 km/s, órbita circular e i ≈ 90°. Ache as massas e a separação.",
+     "r": "<b>1)</b> P = 8,64×10⁵ s; K₁ + K₂ = 1,50×10⁵ m/s. <b>2)</b> M₁ + M₂ = P(K₁ + K₂)³/(2πG) = 8,64×10⁵ × 3,375×10¹⁵ / (2π × 6,674×10⁻¹¹) = 6,95×10³⁰ kg ≈ 3,50 M☉. <b>3)</b> M₁/M₂ = K₂/K₁ = 2: M₁ ≈ 2,33 M☉ e M₂ ≈ 1,17 M☉. <b>4)</b> a = (K₁ + K₂)P/(2π) = 2,06×10¹⁰ m ≈ 29,6 R☉ ≈ 0,14 UA."
+    }
+   ],
+   "erros": [
+    "Esquecer que M₁ + M₂ = a³/P² só vale com a em UA, P em anos e M em massas solares. Em SI, use G(M₁+M₂) = 4π²a³/P².",
+    "Inverter a razão das massas: a estrela mais massiva tem a órbita menor e a menor velocidade (M₁/M₂ = K₂/K₁).",
+    "Tratar a massa de uma SB1 sem eclipse como medida. A função de massa dá só um limite inferior, porque sen i é desconhecido."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Uma binária visual tem a = 4 UA e P = 4 anos. Qual a massa total?",
+     "r": "M = a³/P² = 64/16 = 4 M☉."
+    },
+    {
+     "nivel": "médio",
+     "q": "Se L ∝ M<sup>3,5</sup>, quantas vezes mais luminosa que o Sol é uma estrela de 5 M☉, e qual sua vida na sequência principal (Sol: 10 bilhões de anos)?",
+     "r": "L = 5<sup>3,5</sup> ≈ 280 L☉. t ∝ M/L = 5/280 ≈ 0,018 do Sol ≈ 1,8×10⁸ anos."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Na binária de raios X V404 Cygni, a estrela visível tem P = 6,473 dias e K₁ = 208,5 km/s. Calcule a função de massa e conclua sobre a companheira invisível.",
+     "r": "P = 5,593×10⁵ s; K₁³ = (2,085×10⁵)³ = 9,06×10¹⁵ m³/s³. f = PK₁³/(2πG) = 5,593×10⁵ × 9,06×10¹⁵ / (2π × 6,674×10⁻¹¹) = 1,21×10³¹ kg ≈ 6,1 M☉. Como f(M) = M₂³ sen³i/(M₁+M₂)² ≤ M₂, a companheira tem no mínimo 6,1 M☉, acima do limite máximo de uma estrela de nêutrons (~2–3 M☉), e não emite luz: é um buraco negro."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Uma binária espectroscópica de duas linhas (SB2) é identificada por:",
+     "alts": [
+      "duas estrelas resolvidas no telescópio",
+      "eclipses periódicos",
+      "dois conjuntos de linhas espectrais que se deslocam periodicamente em sentidos opostos",
+      "oscilação da posição de uma só estrela",
+      "pulsos de rádio"
+     ],
+     "c": 2,
+     "com": "O Doppler das duas componentes faz as linhas se separarem e se juntarem a cada órbita. Eclipses definem binárias eclipsantes."
+    },
+    {
+     "q": "Numa binária, a estrela A tem semiamplitude de velocidade radial 30 km/s e B tem 90 km/s. Então:",
+     "alts": [
+      "M<sub>A</sub> = 3 M<sub>B</sub>",
+      "M<sub>B</sub> = 3 M<sub>A</sub>",
+      "as massas são iguais",
+      "M<sub>A</sub> = 9 M<sub>B</sub>",
+      "não dá para saber nada"
+     ],
+     "c": 0,
+     "com": "M<sub>A</sub>/M<sub>B</sub> = K<sub>B</sub>/K<sub>A</sub> = 90/30 = 3. A mais massiva se move menos em torno do centro de massa."
+    },
+    {
+     "q": "Por que binárias eclipsantes são tão valiosas?",
+     "alts": [
+      "porque são mais brilhantes",
+      "porque estão mais perto",
+      "porque não precisam de espectro",
+      "porque i ≈ 90° fixa as massas e a curva de luz dá os raios",
+      "porque não têm órbita"
+     ],
+     "c": 3,
+     "com": "Sem a inclinação as massas ficam multiplicadas por sen³i. Com eclipses, i ≈ 90° e os tempos de contato dão os raios."
+    },
+    {
+     "q": "O 'paradoxo de Algol' é resolvido por:",
+     "alts": [
+      "erro de medida",
+      "transferência de massa: a estrela hoje menos massiva era a mais massiva e cedeu matéria",
+      "um terceiro corpo",
+      "a expansão do Universo",
+      "a relatividade geral"
+     ],
+     "c": 1,
+     "com": "Ao evoluir, a estrela mais massiva encheu o lóbulo de Roche e passou massa para a companheira, invertendo a razão."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Terceira lei de Kepler em unidades solares",
+     "v": "M₁ + M₂ = a³/P² (UA, anos, M☉)."
+    },
+    {
+     "f": "Razão das massas",
+     "v": "M₁/M₂ = a₂/a₁ = K₂/K₁."
+    },
+    {
+     "f": "Relação massa-luminosidade",
+     "v": "L ∝ M<sup>~3,5–4</sup> na sequência principal (perto de 1 M☉)."
+    },
+    {
+     "f": "Função de massa",
+     "v": "f = PK₁³/(2πG): limite inferior de M₂."
+    },
+    {
+     "f": "Lóbulo de Roche",
+     "v": "Região em torno de cada estrela limitada pela equipotencial que passa por L1."
+    }
+   ],
+   "le": "Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulo sobre sistemas binários e parâmetros estelares; Kepler e Saraiva, Astronomia e Astrofísica, capítulo sobre estrelas binárias.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Carroll, B. W.; Ostlie, D. A. An Introduction to Modern Astrophysics, 2. ed., Cambridge University Press, 2017, cap. 7 (Binary Systems and Stellar Parameters), seções 7.1 a 7.3 (classificação, binárias visuais, binárias espectroscópicas eclipsantes)."
+    },
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"Estrelas binárias\" (massas estelares e relação massa-luminosidade)."
+    },
+    {
+     "tipo": "livro",
+     "t": "Carroll, B. W.; Ostlie, D. A. An Introduction to Modern Astrophysics, 2. ed., Cambridge University Press, 2017, cap. 18 (Close Binary Star Systems), seções 18.1 e 18.2 (lóbulos de Roche e transferência de massa)."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 18.2 (Measuring Stellar Masses).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/18-2-measuring-stellar-masses"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Eker, Z. et al. Interrelated main-sequence mass–luminosity, mass–radius, and mass–effective temperature relations. Monthly Notices of the Royal Astronomical Society, 479, 5491–5511, 2018. DOI: 10.1093/mnras/sty1834.",
+     "url": "https://doi.org/10.1093/mnras/sty1834"
+    }
+   ],
    "video": ""
   },
   {
@@ -497,6 +926,218 @@
     }
    ],
    "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre o Sol e sobre as estrelas; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre os interiores estelares (The Interiors of Stars) e sobre estrelas da sequência principal.",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Carroll, B. W.; Ostlie, D. A. An Introduction to Modern Astrophysics, 2. ed., Cambridge University Press, 2017, cap. 8 (The Classification of Stellar Spectra), seção 8.2 (diagrama HR), e cap. 10 (The Interiors of Stars), seções 10.1, 10.4 e 10.6."
+    },
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"Estrelas\" (diagrama HR) e cap. \"Estrutura estelar\"."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 18.4 (The H–R Diagram).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Gaia Collaboration (Babusiaux, C. et al.). Gaia Data Release 2: Observational Hertzsprung-Russell diagrams. Astronomy & Astrophysics, 616, A10, 2018. DOI: 10.1051/0004-6361/201832843.",
+     "url": "https://doi.org/10.1051/0004-6361/201832843"
+    }
+   ]
+  },
+  {
+   "t": "O Sol e a nucleossíntese estelar",
+   "min": 30,
+   "intro": "O Sol é a única estrela que vemos de perto, e por isso é a pedra de toque de toda a teoria estelar. Esta aula mostra de onde vem a energia dele, como ela chega até nós e como as estrelas, ao longo de gerações, fabricaram quase todos os elementos químicos além do hidrogênio e do hélio, inclusive o carbono do seu corpo.",
+   "secoes": [
+    {
+     "h": "O Sol em números e o problema da fonte de energia",
+     "p": [
+      "Os valores nominais adotados pela IAU (2015) são: luminosidade L☉ = 3,828×10²⁶ W, raio R☉ = 6,957×10⁸ m e parâmetro gravitacional GM☉ = 1,327 1244×10²⁰ m³/s², que dá M☉ ≈ 1,989×10³⁰ kg. A temperatura efetiva, definida por L = 4πR²σT⁴, é 5772 K. No centro, os modelos dão cerca de 1,57×10⁷ K e densidade ~1,5×10⁵ kg/m³; a idade, pela datação de meteoritos, é 4,57 bilhões de anos.",
+      "No século XIX, Kelvin e Helmholtz propuseram que o Sol brilhasse à custa da contração gravitacional. A energia disponível é da ordem de GM²/R, e o tempo que ela sustentaria a luminosidade atual é t<sub>KH</sub> ~ GM²/(RL) ≈ 3×10⁷ anos. Geólogos e biólogos (Darwin incluído) já sabiam que a Terra era muito mais velha. A química também não serve: uma estrela de carvão queimaria em poucos milhares de anos.",
+      "A solução veio com a relatividade e a física nuclear. Em 1920, Eddington sugeriu que o Sol transforma hidrogênio em hélio, aproveitando a diferença de massa (E = mc²). Em 1938–39, Bethe e outros detalharam as reações. A fusão libera ~0,7% da massa de repouso do hidrogênio, energia suficiente para ~10¹⁰ anos, de acordo com as idades geológicas."
+     ]
+    },
+    {
+     "h": "A cadeia próton-próton e o ciclo CNO",
+     "p": [
+      "No Sol, 99% da energia vem da <b>cadeia próton-próton</b>. Na versão principal (ppI): p + p → ²H + e⁺ + ν<sub>e</sub>; depois ²H + p → ³He + γ; por fim ³He + ³He → ⁴He + 2p. O saldo é 4 ¹H → ⁴He + 2e⁺ + 2ν<sub>e</sub>, liberando 26,73 MeV, dos quais uma pequena parte (≈ 2%, em média) sai com os neutrinos e escapa do Sol diretamente. A primeira etapa depende da interação fraca (um próton tem de virar nêutron) e é lentíssima: um próton no centro do Sol espera, em média, bilhões de anos para reagir. É por isso que o Sol dura tanto.",
+      "Há um paradoxo clássico. A 1,57×10⁷ K, a energia térmica típica é kT ≈ 1,4 keV, enquanto a barreira de Coulomb entre dois prótons é ~1 MeV, mil vezes maior. Classicamente nada aconteceria. A fusão ocorre por <b>tunelamento quântico</b> (Gamow, 1928): a probabilidade é minúscula, mas há prótons em quantidade astronômica, e a combinação da cauda da distribuição de Maxwell com a probabilidade de tunelamento cria uma janela de energias efetivas, o pico de Gamow, de alguns keV.",
+      "Em estrelas um pouco mais massivas que o Sol (centro acima de ~1,7×10⁷ K, massas acima de ~1,3 M☉) domina o <b>ciclo CNO</b>, em que carbono, nitrogênio e oxigênio funcionam como catalisadores do mesmo resultado líquido (4 prótons → 1 hélio). A taxa do CNO cresce com uma potência muito alta da temperatura (~T¹⁶ a T²⁰), o que concentra a geração de energia no centro e cria núcleos convectivos. No Sol, ele responde por cerca de 1% da energia, e seus neutrinos foram detectados pelo experimento Borexino em 2020."
+     ]
+    },
+    {
+     "h": "Do núcleo à superfície, e os neutrinos",
+     "p": [
+      "A energia produzida no núcleo (a parte interna até ~0,25 R☉) sai primeiro por <b>radiação</b>: fótons são absorvidos e reemitidos inúmeras vezes, num passeio aleatório tão longo que a energia leva de dezenas a centenas de milhares de anos para atravessar a zona radiativa. A cerca de 0,71 R☉ o gradiente de temperatura fica grande demais e começa a <b>zona convectiva</b>: bolhas de gás quente sobem e as frias descem, visíveis na superfície como granulação. A fotosfera, a 'superfície' de onde sai a luz, tem só algumas centenas de km de espessura.",
+      "Os neutrinos, ao contrário, saem do Sol em ~2 segundos e chegam à Terra em 8 minutos. Eles carregam informação direta do núcleo. Experimentos a partir dos anos 1960 (Ray Davis, em Homestake) mediram só um terço do esperado: o 'problema dos neutrinos solares'. A solução veio em 2001–2002 com o SNO, no Canadá, que mostrou que os neutrinos mudam de sabor no caminho (oscilação de neutrinos), o que implica que têm massa. O modelo do Sol estava certo; a física de partículas é que precisou mudar.",
+      "Outra janela para o interior é a <b>heliossismologia</b>. A superfície do Sol oscila em milhões de modos, com períodos em torno de 5 minutos. As frequências dependem da velocidade do som em cada camada, e invertê-las dá o perfil interno de temperatura, a profundidade da zona convectiva (0,713 R☉) e a rotação interna. Os resultados concordam com o modelo solar padrão em menos de 1% na velocidade do som."
+     ]
+    },
+    {
+     "h": "Nucleossíntese: a origem dos elementos",
+     "p": [
+      "O Big Bang produziu quase só hidrogênio, hélio (~25% da massa) e traços de lítio. Todo o resto foi fabricado em estrelas, como mostraram Burbidge, Burbidge, Fowler e Hoyle em 1957. Quando o hidrogênio central acaba, o núcleo contrai, esquenta até ~10⁸ K e começa a queima do hélio pelo <b>processo triplo-alfa</b>: 3 ⁴He → ¹²C, que libera 7,27 MeV e só é eficiente graças a um estado excitado do carbono-12 a 7,65 MeV, previsto por Hoyle. Capturando mais um hélio, o carbono vira oxigênio. Estrelas como o Sol param aí e deixam anãs brancas de carbono e oxigênio.",
+      "Estrelas acima de ~8 M☉ continuam: queimam carbono, neônio, oxigênio e silício, em camadas como uma cebola, cada estágio mais curto que o anterior, até formar um núcleo de ferro e níquel. Ali a energia de ligação por núcleon é máxima (~8,8 MeV, perto do ⁵⁶Fe e do ⁶²Ni): fundir mais consome energia em vez de liberá-la. O núcleo colapsa e a estrela explode como supernova de colapso do núcleo, espalhando os elementos produzidos.",
+      "Elementos mais pesados que o ferro são feitos por <b>captura de nêutrons</b>, que não sofre barreira de Coulomb. No <b>processo s</b> (lento), nas estrelas gigantes do ramo assintótico, os núcleos capturam nêutrons um a um e decaem antes do próximo: produz bário, estrôncio e chumbo. No <b>processo r</b> (rápido), fluxos enormes de nêutrons criam núcleos muito ricos em nêutrons, que depois decaem em ouro, platina e urânio. Em 2017, a fusão de duas estrelas de nêutrons GW170817, vista em ondas gravitacionais e luz, mostrou uma quilonova com assinatura de elementos do processo r. O carbono dos seus músculos e o ferro do seu sangue foram feitos dentro de estrelas que morreram antes de o Sol nascer."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "4 ¹H → ⁴He + 2e⁺ + 2ν<sub>e</sub> + 26,73 MeV",
+     "d": "resultado líquido da cadeia pp (e do ciclo CNO)"
+    },
+    {
+     "f": "Δm/m = 0,0071",
+     "d": "fração da massa convertida em energia na fusão H → He"
+    },
+    {
+     "f": "t<sub>KH</sub> ~ GM²/(RL)",
+     "d": "escala de tempo de Kelvin-Helmholtz (contração gravitacional)"
+    },
+    {
+     "f": "t<sub>SP</sub> ≈ 0,1 × 0,007 Mc² / L",
+     "d": "vida na sequência principal: só ~10% da massa (o núcleo) é queimada"
+    },
+    {
+     "f": "3 ⁴He → ¹²C + 7,27 MeV",
+     "d": "processo triplo-alfa (queima do hélio)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Quantos neutrinos solares atravessam cada cm² da Terra por segundo? Use L☉ = 3,828×10²⁶ W, 26,73 MeV por ⁴He formado e 2 neutrinos por reação, d = 1,496×10¹¹ m.",
+     "r": "<b>1)</b> Energia por reação: 26,73 MeV × 1,602×10⁻¹³ J/MeV = 4,282×10⁻¹² J. <b>2)</b> Reações por segundo: 3,828×10²⁶ / 4,282×10⁻¹² = 8,94×10³⁷ s⁻¹. <b>3)</b> Neutrinos: 1,79×10³⁸ s⁻¹. <b>4)</b> Fluxo: 1,79×10³⁸ / (4π × (1,496×10¹¹)²) = 1,79×10³⁸ / 2,81×10²³ = 6,4×10¹⁴ m⁻² s⁻¹ = 6,4×10¹⁰ cm⁻² s⁻¹. Dezenas de bilhões por cm² por segundo, quase todos atravessando a Terra sem interagir."
+    },
+    {
+     "q": "Quanta massa o Sol converte em energia por segundo, quanto hidrogênio ele 'queima', e qual a sua vida na sequência principal?",
+     "r": "<b>1)</b> Massa convertida: L/c² = 3,828×10²⁶ / (8,988×10¹⁶) = 4,26×10⁹ kg/s, ~4 milhões de toneladas por segundo. <b>2)</b> Hidrogênio consumido: L/(0,007 c²) ≈ 6,1×10¹¹ kg/s, ~600 milhões de toneladas por segundo. <b>3)</b> Se só os ~10% centrais queimam: t = 0,1 × 0,007 × 1,989×10³⁰ × 8,988×10¹⁶ / 3,828×10²⁶ = 3,27×10¹⁷ s ≈ 1,0×10¹⁰ anos. <b>4)</b> Com 4,57 bilhões de anos, o Sol está perto da metade da vida na sequência principal."
+    }
+   ],
+   "erros": [
+    "Dizer que o Sol 'queima' como fogo. É fusão nuclear; combustão química duraria milhares de anos, não bilhões.",
+    "Achar que a temperatura do centro do Sol é suficiente para vencer a barreira de Coulomb. Não é (kT ~ 1 keV contra ~1 MeV); a fusão depende do tunelamento quântico.",
+    "Dizer que todos os elementos pesados vêm de supernovas. Boa parte dos elementos além do ferro vem do processo s em gigantes e do processo r, em grande parte em fusões de estrelas de nêutrons."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule a energia liberada em 4 ¹H → ⁴He com as massas atômicas m(¹H) = 1,007825 u e m(⁴He) = 4,002603 u (1 u = 931,494 MeV/c²).",
+     "r": "Δm = 4 × 1,007825 − 4,002603 = 0,028697 u. E = 0,028697 × 931,494 ≈ 26,73 MeV. Fração: 0,028697/4,0313 ≈ 0,71%."
+    },
+    {
+     "nivel": "médio",
+     "q": "Compare kT no centro do Sol (T = 1,57×10⁷ K) com a barreira de Coulomb entre dois prótons a 1 fm (e²/4πε₀r ≈ 1,44 MeV·fm / r).",
+     "r": "kT = 1,381×10⁻²³ × 1,57×10⁷ J = 2,17×10⁻¹⁶ J ≈ 1,35 keV. Barreira ≈ 1,44 MeV. A razão é ~1000: classicamente quase nenhum próton passaria; o tunelamento quântico é que permite a fusão."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Calcule a energia liberada no processo triplo-alfa (m(⁴He) = 4,002603 u; m(¹²C) = 12,000000 u, por definição). Por que essa queima precisa de ~10⁸ K, e não de ~10⁷ K como o hidrogênio?",
+     "r": "Δm = 3 × 4,002603 − 12,000000 = 0,007809 u → 7,27 MeV. A barreira de Coulomb é ∝ Z₁Z₂: entre dois He (Z = 2) é 4 vezes a de dois prótons, e o tunelamento cai exponencialmente com Z₁Z₂. Além disso, ⁸Be é instável (vive ~10⁻¹⁶ s), e é preciso densidade e temperatura altas para capturar um terceiro hélio a tempo."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A etapa mais lenta da cadeia próton-próton é:",
+     "alts": [
+      "³He + ³He → ⁴He + 2p",
+      "p + p → ²H + e⁺ + ν, porque depende da interação fraca",
+      "²H + p → ³He + γ",
+      "a aniquilação de pósitrons",
+      "a convecção na superfície"
+     ],
+     "c": 1,
+     "com": "Um próton precisa se converter em nêutron durante a colisão, processo da interação fraca: é o gargalo que faz o Sol durar bilhões de anos."
+    },
+    {
+     "q": "O 'problema dos neutrinos solares' foi resolvido:",
+     "alts": [
+      "corrigindo a temperatura central do Sol",
+      "descobrindo que o Sol está se apagando",
+      "com a descoberta de que neutrinos oscilam entre sabores, o que exige massa",
+      "com a heliossismologia",
+      "abandonando a fusão nuclear"
+     ],
+     "c": 2,
+     "com": "O SNO mediu o total de neutrinos (todos os sabores) e achou o previsto; os detectores antigos só viam o ν<sub>e</sub>. O modelo solar estava certo."
+    },
+    {
+     "q": "Por que a fusão nuclear em estrelas não avança além do ferro e do níquel com liberação de energia?",
+     "alts": [
+      "porque falta hidrogênio",
+      "porque a temperatura cai",
+      "porque esses núcleos são radioativos",
+      "porque a energia de ligação por núcleon é máxima perto do ⁵⁶Fe/⁶²Ni",
+      "porque a gravidade se anula"
+     ],
+     "c": 3,
+     "com": "Além do pico de energia de ligação, fundir consome energia. O núcleo de ferro perde suporte e colapsa, gerando a supernova."
+    },
+    {
+     "q": "A maior parte do ouro e da platina do Universo foi produzida:",
+     "alts": [
+      "pelo processo r, em eventos como fusões de estrelas de nêutrons",
+      "pelo Big Bang",
+      "pela cadeia pp",
+      "pelo ciclo CNO",
+      "pelo processo triplo-alfa"
+     ],
+     "c": 0,
+     "com": "Precisa de fluxos enormes de nêutrons. A quilonova de GW170817 (2017) mostrou essa produção diretamente."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Luminosidade nominal do Sol (IAU)",
+     "v": "L☉ = 3,828×10²⁶ W."
+    },
+    {
+     "f": "Energia da fusão 4H → He",
+     "v": "26,73 MeV (0,7% da massa)."
+    },
+    {
+     "f": "Fluxo de neutrinos solares na Terra",
+     "v": "≈ 6×10¹⁰ cm⁻² s⁻¹."
+    },
+    {
+     "f": "Base da zona convectiva do Sol",
+     "v": "≈ 0,71 R☉ (heliossismologia)."
+    },
+    {
+     "f": "Artigo fundador da nucleossíntese estelar",
+     "v": "B²FH: Burbidge, Burbidge, Fowler e Hoyle, 1957."
+    }
+   ],
+   "le": "Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre os interiores estelares e sobre o Sol; Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre o Sol e sobre reações nucleares; Halliday, Fundamentos de Física, vol. 4, capítulo de energia nuclear.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Carroll, B. W.; Ostlie, D. A. An Introduction to Modern Astrophysics, 2. ed., Cambridge University Press, 2017, cap. 10 (The Interiors of Stars), seção 10.3 (The Sources of Stellar Energy: tunelamento, cadeia pp, CNO e triplo-alfa) e cap. 11 (The Sun), seção 11.1 (The Solar Interior)."
+    },
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 4, 10. ed., LTC, 2016, cap. 43 (Energia nuclear), seções sobre fusão termonuclear no Sol e nas estrelas."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 16.3 (The Solar Interior: Theory).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/16-3-the-solar-interior-theory"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Burbidge, E. M.; Burbidge, G. R.; Fowler, W. A.; Hoyle, F. Synthesis of the elements in stars. Reviews of Modern Physics, 29, 547–650, 1957. DOI: 10.1103/RevModPhys.29.547.",
+     "url": "https://doi.org/10.1103/RevModPhys.29.547"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Borexino Collaboration. Experimental evidence of neutrinos produced in the CNO fusion cycle in the Sun. Nature, 587, 577–582, 2020. DOI: 10.1038/s41586-020-2934-0.",
+     "url": "https://doi.org/10.1038/s41586-020-2934-0"
+    }
+   ],
    "video": ""
   },
   {
@@ -663,7 +1304,27 @@
     }
    ],
    "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre evolução estelar e meio interestelar; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre formação estelar, evolução pós-sequência principal e o destino das estrelas massivas.",
-   "video": ""
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Carroll, B. W.; Ostlie, D. A. An Introduction to Modern Astrophysics, 2. ed., Cambridge University Press, 2017, cap. 12 (The Interstellar Medium and Star Formation), cap. 13 (Main Sequence and Post-Main-Sequence Stellar Evolution) e cap. 15 (The Fate of Massive Stars)."
+    },
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"Evolução estelar\"."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 22.1 (Evolution from the Main Sequence to Red Giants).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/22-1-evolution-from-the-main-sequence-to-red-giants"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 22.5 (The Evolution of More Massive Stars).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/22-5-the-evolution-of-more-massive-stars"
+    }
+   ]
   },
   {
    "t": "Remanescentes: anãs brancas, estrelas de nêutrons e buracos negros",
@@ -829,7 +1490,32 @@
     }
    ],
    "le": "Kepler e Saraiva, Astronomia e Astrofísica, capítulos sobre a morte das estrelas e objetos compactos; Carroll e Ostlie, An Introduction to Modern Astrophysics, capítulos sobre remanescentes degenerados, relatividade geral e buracos negros.",
-   "video": ""
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Carroll, B. W.; Ostlie, D. A. An Introduction to Modern Astrophysics, 2. ed., Cambridge University Press, 2017, cap. 16 (The Degenerate Remnants of Stars) e cap. 17 (General Relativity and Black Holes), seção 17.3."
+    },
+    {
+     "tipo": "livro",
+     "t": "Kepler, K. S. O.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, cap. \"Estrelas compactas\" (anãs brancas, estrelas de nêutrons e buracos negros)."
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 23.4 (Pulsars and the Discovery of Neutron Stars).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/23-4-pulsars-and-the-discovery-of-neutron-stars"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Fraknoi, A.; Morrison, D.; Wolff, S. et al. Astronomy 2e, OpenStax, 2022, seção 24.5 (Black Holes).",
+     "url": "https://openstax.org/books/astronomy-2e/pages/24-5-black-holes"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Abbott, B. P. et al. (LIGO Scientific Collaboration and Virgo Collaboration). Observation of gravitational waves from a binary black hole merger. Physical Review Letters, 116, 061102, 2016. DOI: 10.1103/PhysRevLett.116.061102.",
+     "url": "https://doi.org/10.1103/PhysRevLett.116.061102"
+    }
+   ]
   }
  ]
 }

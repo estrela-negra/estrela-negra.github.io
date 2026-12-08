@@ -1,6 +1,6 @@
 {
  "slug": "calculo-ii-e-iii",
- "resumo": "Séries e séries de Taylor, funções de várias variáveis, gradiente e otimização com Lagrange, integrais múltiplas e cálculo vetorial (Green, Stokes e Gauss), para quem cursa Cálculo II e III em Exatas e Engenharias.",
+ "resumo": "Séries e Taylor, curvas parametrizadas e coordenadas polares, funções de várias variáveis, gradiente e Lagrange, integrais múltiplas com mudança de variáveis e coordenadas cilíndricas e esféricas, integrais de linha e de superfície e os teoremas de Green, Stokes e Gauss, para quem cursa Cálculo II e III em Exatas e Engenharias.",
  "aulas": [
   {
    "t": "Séries numéricas, séries de potências e Taylor",
@@ -167,6 +167,217 @@
     }
    ],
    "le": "Stewart, Cálculo, vol. 2, caps. de sequências, séries e séries de potências; Guidorizzi, vol. 4.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 2, 7. ed., Cengage Learning, 2013, cap. 11, seções 11.2 a 11.10 (séries, testes de convergência, séries de potências, Taylor e Maclaurin)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Guidorizzi, H. L. Um Curso de Cálculo, vol. 4, 5. ed., LTC, 2001, capítulos de séries numéricas, séries de potências e série de Taylor"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 2, Rice University, 2016, seção 5.3 (The Divergence and Integral Tests)",
+     "url": "https://openstax.org/books/calculus-volume-2/pages/5-3-the-divergence-and-integral-tests"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 2, Rice University, 2016, seção 6.3 (Taylor and Maclaurin Series)",
+     "url": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Curvas parametrizadas e coordenadas polares",
+   "min": 28,
+   "intro": "Uma trajetória não precisa ser gráfico de função: um planeta volta ao mesmo x, uma roda descreve laços. Parametrizar a curva pelo tempo, ou descrevê-la por distância e ângulo, resolve isso e é a linguagem natural das órbitas, das engrenagens e de qualquer movimento no plano.",
+   "secoes": [
+    {
+     "h": "Curvas como trajetórias",
+     "p": [
+      "Uma <b>curva parametrizada</b> é dada por r(t) = (x(t), y(t)), com t num intervalo: a cada instante t, um ponto do plano. A circunferência de raio R é (R cos t, R sen t), 0 ≤ t ≤ 2π, percorrida no sentido anti-horário. A mesma curva admite muitas parametrizações: (R cos 2t, R sen 2t) com 0 ≤ t ≤ π desenha o mesmo círculo duas vezes mais rápido. A parametrização carrega informação que o desenho não tem: sentido e velocidade.",
+      "Às vezes dá para <b>eliminar o parâmetro</b>. Em x = 3 cos t, y = 2 sen t, use cos² + sen² = 1: x²/9 + y²/4 = 1, uma elipse. Em x = t², y = t³, tire t = y<sup>1/3</sup> e obtenha x = y<sup>2/3</sup>, uma curva com bico na origem. Mas muitas curvas importantes não têm forma y = f(x) simples, e aí a parametrização é a única descrição prática.",
+      "O exemplo clássico é a <b>cicloide</b>, a curva descrita por um ponto da borda de uma roda de raio R que rola sem deslizar: x = R(t − sen t), y = R(1 − cos t). Em t = 0, 2π, 4π, … o ponto toca o chão e, por um instante, fica parado: é por isso que o ponto de contato de um pneu não escorrega."
+     ]
+    },
+    {
+     "h": "Cálculo com curvas paramétricas",
+     "p": [
+      "O vetor velocidade é r′(t) = (x′(t), y′(t)), tangente à curva, e a rapidez é |r′(t)| = √(x′² + y′²). A inclinação da tangente sai pela regra da cadeia: dy/dx = (dy/dt)/(dx/dt), desde que dx/dt ≠ 0. Onde dy/dt = 0 (e dx/dt ≠ 0) a tangente é horizontal; onde dx/dt = 0 (e dy/dt ≠ 0), vertical. A segunda derivada exige mais um passo: d²y/dx² = [d/dt(dy/dx)]/(dx/dt).",
+      "O comprimento é a integral da rapidez: L = ∫ √(x′² + y′²) dt. Para um arco da cicloide, x′ = R(1 − cos t) e y′ = R sen t, e x′² + y′² = 2R²(1 − cos t) = 4R² sen²(t/2). Então L = ∫₀^{2π} 2R sen(t/2) dt = 2R·[−2 cos(t/2)]₀^{2π} = 8R. Um arco tem exatamente 8 raios de comprimento, resultado obtido por Christopher Wren no século XVII.",
+      "A área sob a curva também se escreve no parâmetro: A = ∫ y dx = ∫ y(t)·x′(t) dt. Para o arco da cicloide, A = ∫₀^{2π} R²(1 − cos t)² dt = R²(2π + π) = 3πR², três vezes a área da roda."
+     ]
+    },
+    {
+     "h": "Coordenadas polares",
+     "p": [
+      "Em polares, um ponto é dado pela distância r à origem e pelo ângulo θ com o eixo x positivo: x = r cos θ, y = r sen θ e, de volta, r² = x² + y², tg θ = y/x. Cuidado: tg θ não decide o quadrante. O ponto (−1, √3) tem r = 2 e θ = 2π/3, não −π/3. E o mesmo ponto tem muitos nomes: (2, 2π/3), (2, 2π/3 + 2π) e até (−2, −π/3).",
+      "Curvas com simetria em torno de um ponto ficam simples. r = a é um círculo; r = 2a cos θ é o círculo de raio a centrado em (a, 0) (multiplique por r: x² + y² = 2ax). A <b>cardioide</b> r = 1 + cos θ tem forma de coração, e a <b>rosácea</b> r = cos 2θ tem 4 pétalas (r = cos nθ tem n pétalas se n é ímpar e 2n se n é par).",
+      "A área usa setores, não retângulos: um setor fino de raio r e ângulo dθ tem área ½r² dθ, e A = ½∫ r² dθ. A cardioide inteira tem A = ½∫₀^{2π} (1 + cos θ)² dθ = ½(2π + π) = 3π/2. O comprimento em polares é L = ∫ √(r² + (dr/dθ)²) dθ, e o da cardioide vale 8. Os limites de θ têm de varrer a região exatamente uma vez."
+     ]
+    },
+    {
+     "h": "Aplicação: órbitas de Kepler",
+     "p": [
+      "Com o Sol na origem (num foco), as órbitas newtonianas são cônicas, e a forma polar é a mais limpa: r(θ) = p/(1 + e cos θ), com e a excentricidade e θ medido a partir do periélio. Se 0 ≤ e &lt; 1 é uma elipse, e = 1 uma parábola, e > 1 uma hipérbole. Na elipse de semieixo maior a, p = a(1 − e²), o periélio é r = a(1 − e) (θ = 0) e o afélio é r = a(1 + e) (θ = π).",
+      "A Terra tem a ≈ 1 UA e e ≈ 0,0167: periélio ≈ 0,983 UA (no começo de janeiro) e afélio ≈ 1,017 UA (no começo de julho). A diferença de distância é de só 3,4%, pequena demais para explicar as estações, que vêm da inclinação do eixo. O cometa Halley, com e ≈ 0,967, vai de dentro da órbita de Vênus a além da de Netuno.",
+      "A segunda lei de Kepler é cálculo polar puro: a área varrida pelo raio vetor cresce com dA/dt = ½r²·dθ/dt, que é constante porque o momento angular por unidade de massa, r²·dθ/dt, se conserva. Perto do periélio r é pequeno e o planeta precisa varrer ângulo mais depressa: ele corre mais."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "dy/dx = (dy/dt)/(dx/dt)",
+     "d": "inclinação da tangente a uma curva paramétrica"
+    },
+    {
+     "f": "L = ∫ √(x′(t)² + y′(t)²) dt",
+     "d": "comprimento de uma curva parametrizada"
+    },
+    {
+     "f": "x = r cos θ,  y = r sen θ,  r² = x² + y²",
+     "d": "conversão entre polares e cartesianas"
+    },
+    {
+     "f": "A = ½∫<sub>α</sub><sup>β</sup> r² dθ",
+     "d": "área de uma região polar"
+    },
+    {
+     "f": "r = a(1 − e²)/(1 + e cos θ)",
+     "d": "órbita cônica com o foco na origem (elipse se e &lt; 1)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Ache a reta tangente à cicloide x = t − sen t, y = 1 − cos t (R = 1) em t = π/2.",
+     "r": "Passo 1: ponto: x = π/2 − 1 ≈ 0,571, y = 1. Passo 2: dx/dt = 1 − cos t = 1, dy/dt = sen t = 1, então dy/dx = 1. Passo 3: tangente: y − 1 = x − (π/2 − 1), isto é, y = x + 2 − π/2."
+    },
+    {
+     "q": "Calcule a área de uma pétala da rosácea r = cos 2θ.",
+     "r": "Passo 1: uma pétala corresponde a r ≥ 0 com θ entre −π/4 e π/4. Passo 2: A = ½∫<sub>−π/4</sub><sup>π/4</sup> cos²2θ dθ. Passo 3: cos²2θ = (1 + cos 4θ)/2, cuja integral nesse intervalo é π/4 (o termo em cos 4θ integra a zero). Passo 4: A = ½·π/4 = π/8. As 4 pétalas somam π/2, metade do disco unitário."
+    }
+   ],
+   "erros": [
+    "Tirar θ = arctg(y/x) sem olhar o quadrante. Para (−1, √3), arctg(−√3) = −π/3, mas o ponto está no 2º quadrante: θ = 2π/3.",
+    "Em áreas polares, integrar de 0 a 2π sem conferir quantas vezes a curva é percorrida. Para r = cos 2θ, ½∫₀^{2π} r² dθ = π/2 conta as 4 pétalas uma vez cada; para r = cos 3θ, o intervalo [0, 2π] percorre as 3 pétalas duas vezes.",
+    "Usar dy/dx = (dy/dt)/(dx/dt) onde dx/dt = 0: ali a tangente é vertical (ou o ponto é singular), e a fórmula não se aplica."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Converta o ponto (−1, √3) para polares.",
+     "r": "r = √(1 + 3) = 2. O ponto está no 2º quadrante com tg θ = −√3, logo θ = 2π/3."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule o comprimento de x = t², y = (2/3)t³, 0 ≤ t ≤ 1.",
+     "r": "x′ = 2t, y′ = 2t², rapidez = 2t√(1 + t²). L = ∫₀¹ 2t√(1 + t²) dt = (2/3)[(1 + t²)<sup>3/2</sup>]₀¹ = (2/3)(2√2 − 1) ≈ 1,219."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Calcule a área limitada pela cardioide r = 1 + cos θ.",
+     "r": "A = ½∫₀^{2π} (1 + 2cos θ + cos²θ) dθ = ½(2π + 0 + π) = 3π/2 ≈ 4,71."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A curva x = 3 cos t, y = 3 sen t, 0 ≤ t ≤ 2π, é:",
+     "alts": [
+      "uma reta",
+      "uma circunferência de raio 3 centrada na origem",
+      "uma elipse de semieixos 3 e 1",
+      "uma parábola",
+      "uma circunferência de raio 9"
+     ],
+     "c": 1,
+     "com": "x² + y² = 9(cos²t + sen²t) = 9: circunferência de raio 3. O 9 é o raio ao quadrado, daí a pegadinha."
+    },
+    {
+     "q": "O ponto de coordenadas polares (r, θ) = (2, π) é, em cartesianas:",
+     "alts": [
+      "(2, 0)",
+      "(0, 2)",
+      "(−2, 0)",
+      "(0, −2)",
+      "(2, π)"
+     ],
+     "c": 2,
+     "com": "x = 2 cos π = −2, y = 2 sen π = 0. O ângulo π aponta para o semieixo x negativo."
+    },
+    {
+     "q": "A área da região limitada por r = 2 é:",
+     "alts": [
+      "2π",
+      "π",
+      "8π",
+      "4π",
+      "4"
+     ],
+     "c": 3,
+     "com": "½∫₀^{2π} 2² dθ = 4π, a área do disco de raio 2. Esquecer o ½ dá 8π."
+    },
+    {
+     "q": "A órbita da Terra tem a ≈ 1 UA e e ≈ 0,0167. A distância no periélio é cerca de:",
+     "alts": [
+      "0,967 UA",
+      "1,017 UA",
+      "1,000 UA",
+      "0,833 UA",
+      "0,983 UA"
+     ],
+     "c": 4,
+     "com": "Periélio a(1 − e) ≈ 0,983 UA; 1,017 UA é o afélio, a(1 + e). A pegadinha 0,967 confunde com a excentricidade do Halley."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Inclinação em curva paramétrica",
+     "v": "dy/dx = (dy/dt)/(dx/dt)."
+    },
+    {
+     "f": "Comprimento de um arco de cicloide",
+     "v": "8R."
+    },
+    {
+     "f": "Área em polares",
+     "v": "A = ½∫ r² dθ."
+    },
+    {
+     "f": "Cardioide r = 1 + cos θ",
+     "v": "Área 3π/2, comprimento 8."
+    },
+    {
+     "f": "Periélio e afélio",
+     "v": "a(1 − e) e a(1 + e)."
+    }
+   ],
+   "le": "Stewart, Cálculo, vol. 2, cap. 10 (equações paramétricas e coordenadas polares); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 13 (coordenadas polares e aplicações da integral).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 2, 7. ed., Cengage Learning, 2013, cap. 10, seções 10.1 a 10.4 (curvas paramétricas, cálculo com paramétricas, coordenadas polares, áreas e comprimentos) e 10.6 (cônicas em coordenadas polares)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Guidorizzi, H. L. Um Curso de Cálculo, vol. 1, 5. ed., LTC, 2001, cap. 13 (mais algumas aplicações da integral; coordenadas polares)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Oliveira Filho, K. S.; Saraiva, M. F. O. Astronomia e Astrofísica, 4. ed., Livraria da Física, 2017, capítulos sobre as leis de Kepler e a gravitação universal"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 2, Rice University, 2016, seção 7.2 (Calculus of Parametric Curves)",
+     "url": "https://openstax.org/books/calculus-volume-2/pages/7-2-calculus-of-parametric-curves"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 2, Rice University, 2016, seção 7.4 (Area and Arc Length in Polar Coordinates)",
+     "url": "https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates"
+    }
+   ],
    "video": ""
   },
   {
@@ -334,6 +545,26 @@
     }
    ],
    "le": "Stewart, Cálculo, vol. 2, cap. de derivadas parciais; Guidorizzi, vol. 2, funções de várias variáveis.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 2, 7. ed., Cengage Learning, 2013, cap. 14, seções 14.1 a 14.5 (funções de várias variáveis, derivadas parciais, plano tangente, regra da cadeia)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Guidorizzi, H. L. Um Curso de Cálculo, vol. 2, 5. ed., LTC, 2001, capítulos de funções de várias variáveis, derivadas parciais, diferenciabilidade e regra da cadeia"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 3, Rice University, 2016, seção 4.3 (Partial Derivatives)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 3, Rice University, 2016, seção 4.5 (The Chain Rule)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule"
+    }
+   ],
    "video": ""
   },
   {
@@ -501,6 +732,31 @@
     }
    ],
    "le": "Stewart, Cálculo, vol. 2, gradiente, máximos e mínimos e multiplicadores de Lagrange; Guidorizzi, vol. 2.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 2, 7. ed., Cengage Learning, 2013, cap. 14, seções 14.6 (derivadas direcionais e gradiente), 14.7 (máximos e mínimos) e 14.8 (multiplicadores de Lagrange)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Guidorizzi, H. L. Um Curso de Cálculo, vol. 2, 5. ed., LTC, 2001, capítulos de gradiente e derivada direcional, máximos e mínimos e multiplicadores de Lagrange"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 3, Rice University, 2016, seção 4.6 (Directional Derivatives and the Gradient)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 3, Rice University, 2016, seção 4.8 (Lagrange Multipliers)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 18.02SC Multivariable Calculus (Fall 2010), D. Auroux",
+     "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+    }
+   ],
    "video": ""
   },
   {
@@ -668,6 +924,408 @@
     }
    ],
    "le": "Stewart, Cálculo, vol. 2, integrais múltiplas; Guidorizzi, vol. 3.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 2, 7. ed., Cengage Learning, 2013, cap. 15, seções 15.1 a 15.5 e 15.7 (integrais duplas, polares, aplicações, integrais triplas)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Guidorizzi, H. L. Um Curso de Cálculo, vol. 3, 5. ed., LTC, 2001, capítulos de integral dupla e integral tripla"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 3, Rice University, 2016, seção 5.1 (Double Integrals over Rectangular Regions)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 3, Rice University, 2016, seção 5.3 (Double Integrals in Polar Coordinates)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Mudança de variáveis, jacobiano e coordenadas cilíndricas e esféricas",
+   "min": 30,
+   "intro": "Uma integral tripla que parece impossível em x, y, z vira uma linha em coordenadas esféricas. O segredo é saber quanto um pedacinho de área ou de volume se deforma quando você troca de coordenadas, e é isso que o jacobiano mede. É a ferramenta usada para calcular massas de planetas, momentos de inércia e campos com simetria.",
+   "secoes": [
+    {
+     "h": "Por que trocar de coordenadas",
+     "p": [
+      "Em Cálculo I, a substituição u = g(x) troca dx por g′(u)du: o fator g′ corrige o quanto o intervalo estica ou encolhe. Em várias variáveis a ideia é a mesma, só que o que estica é uma área ou um volume. Troca-se de coordenadas por dois motivos: para que a <b>região</b> fique retangular nas novas variáveis, ou para que o <b>integrando</b> fique simples.",
+      "Um disco, x² + y² ≤ R², é horrível em x e y (limites com √(R² − x²)) e trivial em polares (0 ≤ r ≤ R, 0 ≤ θ ≤ 2π). Um paralelogramo limitado pelas retas x + y = 0, x + y = 1, x − y = 0 e x − y = 2 vira o retângulo 0 ≤ u ≤ 1, 0 ≤ v ≤ 2 com u = x + y e v = x − y. A escolha das variáveis vem da geometria do problema.",
+      "O preço é um fator de correção no elemento de área. Em polares, uma «caixinha» com lados dr e dθ é um pedaço de anel de largura dr e comprimento de arco r dθ, logo dA = r dr dθ. Esse r é o jacobiano das polares, e esquecê-lo é o erro número um da disciplina."
+     ]
+    },
+    {
+     "h": "O jacobiano",
+     "p": [
+      "Seja x = x(u, v), y = y(u, v). Um retângulo pequeno du × dv no plano uv vira, no plano xy, quase um paralelogramo gerado pelos vetores (x<sub>u</sub>, y<sub>u</sub>)du e (x<sub>v</sub>, y<sub>v</sub>)dv. A área desse paralelogramo é o módulo do determinante: dA = |J| du dv, com J = ∂(x, y)/∂(u, v) = x<sub>u</sub>y<sub>v</sub> − x<sub>v</sub>y<sub>u</sub>. A fórmula de mudança de variáveis é ∬<sub>R</sub> f(x, y) dx dy = ∬<sub>S</sub> f(x(u, v), y(u, v))·|J| du dv.",
+      "No paralelogramo acima, x = (u + v)/2 e y = (u − v)/2, então J = (1/2)(−1/2) − (1/2)(1/2) = −1/2 e |J| = 1/2. Um atalho útil: muitas vezes é mais fácil calcular ∂(u, v)/∂(x, y), e vale ∂(x, y)/∂(u, v) = 1/[∂(u, v)/∂(x, y)]. Aqui, ∂(u, v)/∂(x, y) = (1)(−1) − (1)(1) = −2, e o inverso é −1/2, como antes.",
+      "Para a elipse x²/a² + y²/b² ≤ 1, faça x = au, y = bv: a região vira o disco unitário em uv e J = ab. A área é ab·π = πab, sem nenhuma integral nova. Em três dimensões, J é o determinante 3 × 3 das derivadas parciais, e mede a razão entre volumes."
+     ]
+    },
+    {
+     "h": "Coordenadas cilíndricas e esféricas",
+     "p": [
+      "As <b>cilíndricas</b> são polares no plano xy mais a altura z: x = r cos θ, y = r sen θ, z = z, com dV = r dr dθ dz. Servem para cilindros, cones e paraboloides com eixo de simetria vertical: o cilindro x² + y² ≤ 4, 0 ≤ z ≤ 3, vira 0 ≤ r ≤ 2, 0 ≤ θ ≤ 2π, 0 ≤ z ≤ 3.",
+      "As <b>esféricas</b> usam a distância ρ à origem, o ângulo φ medido a partir do eixo z positivo (0 ≤ φ ≤ π) e o ângulo θ das polares (0 ≤ θ ≤ 2π): x = ρ sen φ cos θ, y = ρ sen φ sen θ, z = ρ cos φ. A caixinha tem arestas dρ, ρ dφ (arco de meridiano) e ρ sen φ dθ (arco de paralelo, cujo raio é ρ sen φ), logo dV = ρ² sen φ dρ dφ dθ. O volume da bola de raio R sai em uma linha: ∫₀^{2π}∫₀^π∫₀ᴿ ρ² sen φ dρ dφ dθ = (R³/3)(2)(2π) = (4/3)πR³.",
+      "Atenção à convenção. A notação acima é a do Stewart e da maioria dos livros de cálculo. Na física (e na norma ISO), θ costuma ser o ângulo polar a partir de z e φ o azimutal, com os papéis trocados, e o raio às vezes é r. O elemento de volume é o mesmo, «raio² vezes seno do ângulo polar»; confira sempre qual ângulo vai de 0 a π."
+     ]
+    },
+    {
+     "h": "Aplicações: planetas, momentos de inércia e massas",
+     "p": [
+      "O momento de inércia de uma esfera maciça e homogênea de densidade δ em relação ao eixo z é I = ∭ δ(x² + y²) dV. Em esféricas, x² + y² = ρ² sen²φ, então I = δ∫₀^{2π}∫₀^π∫₀ᴿ ρ⁴ sen³φ dρ dφ dθ = δ·(R⁵/5)·(4/3)·(2π) = (8π/15)δR⁵. Como M = (4/3)πR³δ, sai I = (2/5)MR², o valor que aparece em toda tabela de física.",
+      "Planetas reais não são homogêneos. Um modelo simples é a densidade caindo linearmente do centro à superfície, δ(ρ) = δ₀(1 − ρ/R). A massa é M = ∫₀ᴿ δ₀(1 − ρ/R)·4πρ² dρ = 4πδ₀(R³/3 − R³/4) = πδ₀R³/3, e a densidade média é M/((4/3)πR³) = δ₀/4. Para a Terra, a densidade média é cerca de 5,5 g/cm³ e o momento de inércia é I ≈ 0,33MR², menor que 0,4MR²: a massa está concentrada perto do centro, no núcleo de ferro.",
+      "Em cilíndricas, os mesmos cálculos dão massa e inércia de eixos, tubos e discos de freio. Um cilindro de raio 1 m e altura 2 m cuja densidade cresce com a distância ao eixo, δ = r kg/m³ (r em metros), tem M = ∫₀²∫₀^{2π}∫₀¹ r·r dr dθ dz = (1/3)(2π)(2) = 4π/3 ≈ 4,19 kg. O r extra do jacobiano é o que faz a periferia pesar mais."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "∬ f dx dy = ∬ f(x(u, v), y(u, v))·|∂(x, y)/∂(u, v)| du dv",
+     "d": "mudança de variáveis em integrais duplas"
+    },
+    {
+     "f": "∂(x, y)/∂(u, v) = x<sub>u</sub>y<sub>v</sub> − x<sub>v</sub>y<sub>u</sub>",
+     "d": "jacobiano 2 × 2 (use o módulo na integral)"
+    },
+    {
+     "f": "dA = r dr dθ;  dV = r dr dθ dz",
+     "d": "polares e cilíndricas"
+    },
+    {
+     "f": "dV = ρ² sen φ dρ dφ dθ",
+     "d": "esféricas, com φ medido a partir do eixo z (0 ≤ φ ≤ π)"
+    },
+    {
+     "f": "I<sub>esfera</sub> = (2/5)MR²",
+     "d": "momento de inércia de esfera maciça homogênea"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule ∬<sub>R</sub> (x² − y²) dA, com R o paralelogramo limitado por x + y = 0, x + y = 1, x − y = 0 e x − y = 2.",
+     "r": "Passo 1: u = x + y, v = x − y; R vira 0 ≤ u ≤ 1, 0 ≤ v ≤ 2. Passo 2: x² − y² = (x + y)(x − y) = uv. Passo 3: |J| = 1/2. Passo 4: ∫₀¹∫₀² uv·(1/2) dv du = (1/2)·(1/2)·2 = 1/2."
+    },
+    {
+     "q": "Calcule o volume do «sorvete»: dentro da esfera ρ ≤ 2 e do cone φ ≤ π/3.",
+     "r": "Passo 1: V = ∫₀^{2π}∫₀^{π/3}∫₀² ρ² sen φ dρ dφ dθ. Passo 2: ∫₀² ρ² dρ = 8/3; ∫₀^{π/3} sen φ dφ = 1 − cos(π/3) = 1/2; ∫ dθ = 2π. Passo 3: V = (8/3)(1/2)(2π) = 8π/3 ≈ 8,38."
+    }
+   ],
+   "erros": [
+    "Esquecer o jacobiano (r em polares e cilíndricas, ρ² sen φ em esféricas). O integrando fica errado e o resultado também, mesmo com os limites certos.",
+    "Usar o jacobiano com sinal. A área é |J| du dv; um J negativo só indica que a orientação foi invertida.",
+    "Fazer φ variar de 0 a 2π em esféricas. Com φ medido a partir do eixo z, 0 ≤ φ ≤ π cobre tudo; quem vai até 2π é θ."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule a área da elipse x²/9 + y²/4 ≤ 1.",
+     "r": "x = 3u, y = 2v leva ao disco unitário com |J| = 6. Área = 6·π = 6π ≈ 18,8."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um cilindro de raio 1 m e altura 2 m tem densidade δ = r kg/m³ (r = distância ao eixo, em m). Qual a massa?",
+     "r": "M = ∫₀²∫₀^{2π}∫₀¹ r·r dr dθ dz = (1/3)(2π)(2) = 4π/3 ≈ 4,19 kg."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um planeta de raio R tem densidade δ(ρ) = δ₀(1 − ρ/R). Ache a massa e a densidade média.",
+     "r": "M = ∫₀ᴿ δ₀(1 − ρ/R)4πρ² dρ = 4πδ₀(R³/3 − R³/4) = πδ₀R³/3. Densidade média: M/((4/3)πR³) = δ₀/4."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "O jacobiano da mudança para coordenadas polares, ∂(x, y)/∂(r, θ), vale:",
+     "alts": [
+      "1",
+      "r",
+      "r²",
+      "1/r",
+      "r sen θ"
+     ],
+     "c": 1,
+     "com": "x<sub>r</sub>y<sub>θ</sub> − x<sub>θ</sub>y<sub>r</sub> = cos θ·r cos θ − (−r sen θ)·sen θ = r. Daí dA = r dr dθ."
+    },
+    {
+     "q": "Em coordenadas esféricas, com φ medido a partir do eixo z, o elemento de volume é:",
+     "alts": [
+      "ρ dρ dφ dθ",
+      "ρ² dρ dφ dθ",
+      "ρ² cos φ dρ dφ dθ",
+      "ρ sen φ dρ dφ dθ",
+      "ρ² sen φ dρ dφ dθ"
+     ],
+     "c": 4,
+     "com": "As arestas da caixinha são dρ, ρ dφ e ρ sen φ dθ. O cos φ aparece quando φ é medido a partir do equador (latitude), daí a pegadinha."
+    },
+    {
+     "q": "Com u = x + y e v = x − y, o valor de |∂(x, y)/∂(u, v)| é:",
+     "alts": [
+      "2",
+      "1",
+      "1/2",
+      "−1/2",
+      "1/4"
+     ],
+     "c": 2,
+     "com": "∂(u, v)/∂(x, y) = −2, e o jacobiano inverso é −1/2; em módulo, 1/2. A pegadinha 2 é usar o jacobiano na direção errada."
+    },
+    {
+     "q": "O momento de inércia de uma esfera maciça homogênea em relação a um diâmetro é:",
+     "alts": [
+      "MR²",
+      "(2/3)MR²",
+      "(1/2)MR²",
+      "(2/5)MR²",
+      "(7/5)MR²"
+     ],
+     "c": 3,
+     "com": "A integral em esféricas dá (2/5)MR². (2/3)MR² é a casca esférica fina, e (7/5)MR² é em relação a um eixo tangente (Steiner)."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Jacobiano 2 × 2",
+     "v": "∂(x, y)/∂(u, v) = x<sub>u</sub>y<sub>v</sub> − x<sub>v</sub>y<sub>u</sub>."
+    },
+    {
+     "f": "dV em cilíndricas",
+     "v": "r dr dθ dz."
+    },
+    {
+     "f": "dV em esféricas",
+     "v": "ρ² sen φ dρ dφ dθ."
+    },
+    {
+     "f": "Área da elipse de semieixos a e b",
+     "v": "πab (jacobiano ab)."
+    },
+    {
+     "f": "I da esfera maciça",
+     "v": "(2/5)MR²; Terra ≈ 0,33MR²."
+    }
+   ],
+   "le": "Stewart, Cálculo, vol. 2, seções 15.8 a 15.10 (integrais triplas em cilíndricas e esféricas; mudança de variáveis); Guidorizzi, Um Curso de Cálculo, vol. 3 (mudança de variáveis nas integrais duplas e triplas).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 2, 7. ed., Cengage Learning, 2013, cap. 15, seções 15.4 (integrais duplas em coordenadas polares), 15.8 (cilíndricas), 15.9 (esféricas) e 15.10 (mudança de variáveis em integrais múltiplas)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Guidorizzi, H. L. Um Curso de Cálculo, vol. 3, 5. ed., LTC, 2001, capítulos de mudança de variáveis na integral dupla e na integral tripla"
+    },
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 1, 10. ed., LTC, 2016, cap. 10 (rotação: cálculo do momento de inércia)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 3, Rice University, 2016, seção 5.5 (Triple Integrals in Cylindrical and Spherical Coordinates)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 3, Rice University, 2016, seção 5.7 (Change of Variables in Multiple Integrals)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Integrais de linha, campos conservativos e integrais de superfície",
+   "min": 30,
+   "intro": "Trabalho de uma força ao longo de um caminho, massa de um fio, fluxo de água por uma rede, fluxo de campo elétrico por uma esfera: todas são integrais sobre curvas e superfícies. Esta aula monta essas integrais e mostra quando o caminho não importa, o que prepara os teoremas de Green, Stokes e Gauss.",
+   "secoes": [
+    {
+     "h": "Integrais de linha: escalar e vetorial",
+     "p": [
+      "Seja C uma curva parametrizada por r(t), a ≤ t ≤ b. A <b>integral de linha de um campo escalar</b> soma f ao longo da curva, pesando pelo comprimento: ∫<sub>C</sub> f ds = ∫ₐᵇ f(r(t))·|r′(t)| dt. Se f é a densidade linear de um fio, o resultado é a massa. Exemplo: f = x² + y² no círculo de raio 2, r(t) = (2 cos t, 2 sen t): f = 4 e |r′| = 2, logo ∫ f ds = ∫₀^{2π} 4·2 dt = 16π. Com f = 1, a integral é o comprimento.",
+      "A <b>integral de linha de um campo vetorial</b> soma só a componente de F tangente ao caminho: ∫<sub>C</sub> F·dr = ∫ₐᵇ F(r(t))·r′(t) dt. Se F é uma força, é o trabalho. Exemplo: F = (x², xy) ao longo de r(t) = (t, t²), 0 ≤ t ≤ 1. Então r′ = (1, 2t), F(r(t)) = (t², t³) e F·r′ = t² + 2t⁴. A integral vale 1/3 + 2/5 = 11/15.",
+      "Uma diferença importante: invertendo o sentido do percurso, ∫ F·dr troca de sinal (o trabalho de ida é o negativo do de volta), mas ∫ f ds não muda (a massa do fio não depende de onde você começa a contar). A integral vetorial também não depende da parametrização escolhida, só da curva e do sentido."
+     ]
+    },
+    {
+     "h": "Campos conservativos e o teorema fundamental das integrais de linha",
+     "p": [
+      "Se F = ∇φ para alguma função φ (o <b>potencial</b>), então ∫<sub>C</sub> F·dr = φ(B) − φ(A), em que A e B são as pontas de C. É o Teorema Fundamental do Cálculo com uma dimensão a mais: o trabalho depende só das pontas, e não do caminho. Três afirmações são equivalentes num domínio conexo: F é gradiente; ∫ F·dr independe do caminho; e ∮ F·dr = 0 em toda curva fechada.",
+      "Como testar? Se F = (P, Q) = ∇φ, então P = φ<sub>x</sub> e Q = φ<sub>y</sub>, e a igualdade das derivadas cruzadas obriga ∂Q/∂x = ∂P/∂y. Em 3D, a condição é rot F = 0. A recíproca vale se o domínio é <b>simplesmente conexo</b> (sem buracos). Para achar φ, integre P em x e ajuste a «constante», que pode depender de y. Com F = (2xy + 1, x² + 3y²): Q<sub>x</sub> = 2x = P<sub>y</sub>. φ = x²y + x + g(y), e φ<sub>y</sub> = x² + g′(y) = x² + 3y² dá g = y³. Logo φ = x²y + x + y³.",
+      "O contraexemplo clássico mostra por que o domínio importa. F = (−y, x)/(x² + y²) tem Q<sub>x</sub> = P<sub>y</sub> em todo ponto fora da origem, mas a circulação no círculo unitário vale 2π, não zero. A origem é um buraco no domínio, e em torno dela o campo «gira». É exatamente o campo magnético de um fio retilíneo, cuja circulação mede a corrente (lei de Ampère)."
+     ]
+    },
+    {
+     "h": "Superfícies parametrizadas e integrais de superfície",
+     "p": [
+      "Uma superfície é parametrizada por dois parâmetros: r(u, v). Os vetores r<sub>u</sub> e r<sub>v</sub> são tangentes, e r<sub>u</sub> × r<sub>v</sub> é normal à superfície; o pedacinho de área é dS = |r<sub>u</sub> × r<sub>v</sub>| du dv. Na esfera de raio R, r(φ, θ) = R(sen φ cos θ, sen φ sen θ, cos φ) dá |r<sub>φ</sub> × r<sub>θ</sub>| = R² sen φ, e a área é ∫₀^{2π}∫₀^π R² sen φ dφ dθ = 4πR². Para um gráfico z = g(x, y), dS = √(1 + g<sub>x</sub>² + g<sub>y</sub>²) dA.",
+      "A <b>integral de superfície de um campo escalar</b>, ∬<sub>S</sub> f dS, soma f pesando por área: massa de uma casca, carga numa placa. A de um <b>campo vetorial</b> é o <b>fluxo</b>: Φ = ∬<sub>S</sub> F·n dS = ∬ F(r(u, v))·(r<sub>u</sub> × r<sub>v</sub>) du dv. Só a componente normal atravessa a superfície; a tangente desliza por ela e não conta.",
+      "O fluxo exige uma <b>orientação</b>: escolher para que lado aponta n. Em superfícies fechadas, a convenção é a normal para fora. Trocar a orientação troca o sinal do fluxo. Se r<sub>u</sub> × r<sub>v</sub> apontar para dentro, inverta a ordem do produto vetorial. Existem superfícies sem dois lados, como a faixa de Möbius, e nelas o fluxo não está definido."
+     ]
+    },
+    {
+     "h": "Aplicações: trabalho gravitacional, vazão e lei de Gauss",
+     "p": [
+      "A força gravitacional F = −GMm r̂/r² é o gradiente de φ = GMm/r (ou seja, F = −∇U com U = −GMm/r). Então o trabalho da gravidade entre os raios r₁ e r₂ é GMm(1/r₂ − 1/r₁), por qualquer caminho: espiral, linha reta ou órbita de transferência. É por isso que existe energia potencial gravitacional e que o atrito, que não é gradiente, a «dissipa».",
+      "Se v é o campo de velocidades de um fluido, o fluxo ∬ v·n dS é a vazão volumétrica pela superfície, em m³/s. Água subindo com v = (0, 0, 3) m/s por um disco horizontal de raio 0,5 m tem vazão 3·π(0,5)² = 0,75π ≈ 2,36 m³/s. Se o mesmo disco for inclinado de 60° em relação à horizontal, só a componente normal conta e a vazão cai pela metade.",
+      "Para uma carga pontual q na origem, E = q r̂/(4πε₀r²). Numa esfera de raio R, n = r̂, E·n = q/(4πε₀R²) é constante e a área é 4πR², então o fluxo é q/ε₀, independentemente do raio. Esse é o conteúdo da lei de Gauss, e o teorema da divergência, na próxima aula, mostra que vale para qualquer superfície fechada em torno da carga."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "∫<sub>C</sub> f ds = ∫ₐᵇ f(r(t))·|r′(t)| dt",
+     "d": "integral de linha de campo escalar (massa de fio, comprimento)"
+    },
+    {
+     "f": "∫<sub>C</sub> F·dr = ∫ₐᵇ F(r(t))·r′(t) dt",
+     "d": "integral de linha de campo vetorial (trabalho)"
+    },
+    {
+     "f": "∫<sub>C</sub> ∇φ·dr = φ(B) − φ(A)",
+     "d": "teorema fundamental das integrais de linha"
+    },
+    {
+     "f": "dS = |r<sub>u</sub> × r<sub>v</sub>| du dv",
+     "d": "elemento de área de uma superfície parametrizada"
+    },
+    {
+     "f": "Φ = ∬<sub>S</sub> F·n dS = ∬ F·(r<sub>u</sub> × r<sub>v</sub>) du dv",
+     "d": "fluxo de F através de S orientada"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Mostre que F = (2xy + 1, x² + 3y²) é conservativo e calcule o trabalho de (0, 0) a (1, 2).",
+     "r": "Passo 1: P<sub>y</sub> = 2x = Q<sub>x</sub>, em ℝ² (sem buracos): conservativo. Passo 2: φ = ∫ (2xy + 1) dx = x²y + x + g(y); φ<sub>y</sub> = x² + g′ = x² + 3y² → g = y³. Passo 3: φ = x²y + x + y³. Passo 4: W = φ(1, 2) − φ(0, 0) = (2 + 1 + 8) − 0 = 11, por qualquer caminho."
+    },
+    {
+     "q": "Calcule o fluxo de F = (x, y, z) para fora da esfera de raio R centrada na origem.",
+     "r": "Passo 1: na esfera, n = (x, y, z)/R. Passo 2: F·n = (x² + y² + z²)/R = R²/R = R, constante. Passo 3: Φ = R·(área) = R·4πR² = 4πR³. Conferência com Gauss (próxima aula): div F = 3 e 3·(4/3)πR³ = 4πR³."
+    }
+   ],
+   "erros": [
+    "Esquecer |r′(t)| na integral escalar ∫ f ds. Sem ele, o resultado depende da parametrização e deixa de ser massa ou comprimento.",
+    "Concluir que F é conservativo só porque rot F = 0 num domínio com buraco. Teste com (−y, x)/(x² + y²): rotacional nulo, circulação 2π.",
+    "Calcular fluxo sem fixar a orientação. Se r<sub>u</sub> × r<sub>v</sub> aponta para dentro numa superfície fechada, o sinal sai trocado."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule ∫<sub>C</sub> ds no segmento de (0, 0) a (3, 4).",
+     "r": "É o comprimento: r(t) = (3t, 4t), |r′| = 5, ∫₀¹ 5 dt = 5."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule o trabalho de F = (yz, xz, xy) de (0, 0, 0) a (1, 2, 3).",
+     "r": "F = ∇(xyz), pois as derivadas parciais de xyz são yz, xz e xy. W = 1·2·3 − 0 = 6, por qualquer caminho."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Calcule a área do paraboloide z = x² + y² abaixo de z = 1.",
+     "r": "dS = √(1 + 4x² + 4y²) dA = √(1 + 4r²) r dr dθ. A = 2π∫₀¹ r√(1 + 4r²) dr = 2π·(1/12)[(1 + 4r²)<sup>3/2</sup>]₀¹ = (π/6)(5√5 − 1) ≈ 5,33."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Se F = ∇φ num domínio conexo, a integral ∮ F·dr em uma curva fechada é:",
+     "alts": [
+      "dependente da curva",
+      "2π",
+      "0",
+      "igual ao comprimento da curva",
+      "infinita"
+     ],
+     "c": 2,
+     "com": "∮ ∇φ·dr = φ(A) − φ(A) = 0. O 2π aparece em campos com rotacional nulo mas domínio furado, que não são gradientes em todo o domínio."
+    },
+    {
+     "q": "Qual dos campos abaixo é conservativo em ℝ²?",
+     "alts": [
+      "(−y, x)",
+      "(y, −x)",
+      "(x², xy)",
+      "(2x, 2y)",
+      "(y, 0)"
+     ],
+     "c": 3,
+     "com": "(2x, 2y) = ∇(x² + y²). Nos outros, Q<sub>x</sub> ≠ P<sub>y</sub>: em (x², xy), Q<sub>x</sub> = y e P<sub>y</sub> = 0; em (y, 0), Q<sub>x</sub> = 0 e P<sub>y</sub> = 1."
+    },
+    {
+     "q": "Na esfera de raio R parametrizada por (φ, θ), o elemento de área é:",
+     "alts": [
+      "R dφ dθ",
+      "R² dφ dθ",
+      "R sen φ dφ dθ",
+      "R² cos φ dφ dθ",
+      "R² sen φ dφ dθ"
+     ],
+     "c": 4,
+     "com": "|r<sub>φ</sub> × r<sub>θ</sub>| = R² sen φ; integrando, 4πR². A dimensão já elimina as opções com R¹: área é comprimento ao quadrado."
+    },
+    {
+     "q": "O fluxo do campo elétrico de uma carga pontual q através de uma esfera de raio R centrada nela é:",
+     "alts": [
+      "q/ε₀",
+      "q/(4πε₀R²)",
+      "qR²/ε₀",
+      "0",
+      "4πq/ε₀"
+     ],
+     "c": 0,
+     "com": "E·n = q/(4πε₀R²) vezes a área 4πR² dá q/ε₀, sem depender de R. A segunda alternativa é o módulo do campo, não o fluxo."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Integral de linha vetorial",
+     "v": "∫ F(r(t))·r′(t) dt: trabalho ao longo de C."
+    },
+    {
+     "f": "Teste de campo conservativo em 2D",
+     "v": "∂Q/∂x = ∂P/∂y num domínio sem buracos."
+    },
+    {
+     "f": "Teorema fundamental das integrais de linha",
+     "v": "∫<sub>C</sub> ∇φ·dr = φ(B) − φ(A)."
+    },
+    {
+     "f": "Elemento de área de superfície",
+     "v": "dS = |r<sub>u</sub> × r<sub>v</sub>| du dv."
+    },
+    {
+     "f": "Fluxo",
+     "v": "∬ F·n dS: só a componente normal atravessa."
+    }
+   ],
+   "le": "Stewart, Cálculo, vol. 2, seções 16.1 a 16.3 e 16.6 a 16.7 (campos vetoriais, integrais de linha, teorema fundamental, superfícies e integrais de superfície); Guidorizzi, Um Curso de Cálculo, vol. 3.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 2, 7. ed., Cengage Learning, 2013, cap. 16, seções 16.1 (campos vetoriais), 16.2 (integrais de linha), 16.3 (teorema fundamental para integrais de linha), 16.6 (superfícies parametrizadas e suas áreas) e 16.7 (integrais de superfície)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Guidorizzi, H. L. Um Curso de Cálculo, vol. 3, 5. ed., LTC, 2001, capítulos de integral de linha, campos conservativos e integral de superfície"
+    },
+    {
+     "tipo": "livro",
+     "t": "Feynman, R. P.; Leighton, R. B.; Sands, M. Lições de Física de Feynman, vol. II, Bookman, 2008, cap. 3 (cálculo integral vetorial)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 3, Rice University, 2016, seção 6.3 (Conservative Vector Fields)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 3, Rice University, 2016, seção 6.6 (Surface Integrals)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals"
+    }
+   ],
    "video": ""
   },
   {
@@ -835,6 +1493,31 @@
     }
    ],
    "le": "Stewart, Cálculo, vol. 2, cálculo vetorial; Guidorizzi, vol. 3 e 4; Butkov, Física Matemática.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 2, 7. ed., Cengage Learning, 2013, cap. 16, seções 16.4 (Green), 16.5 (rotacional e divergente), 16.8 (Stokes) e 16.9 (teorema do divergente)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Feynman, R. P.; Leighton, R. B.; Sands, M. Lições de Física de Feynman, vol. II, Bookman, 2008, caps. 2 e 3 (cálculo diferencial e integral vetorial)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 3, Rice University, 2016, seção 6.4 (Green’s Theorem)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 3, Rice University, 2016, seção 6.7 (Stokes’ Theorem)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/6-7-stokes-theorem"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus, vol. 3, Rice University, 2016, seção 6.8 (The Divergence Theorem)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/6-8-the-divergence-theorem"
+    }
+   ],
    "video": ""
   }
  ]

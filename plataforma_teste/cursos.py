@@ -428,3 +428,30 @@ CURSOS["observacao"] = {
         ]},
     ],
 }
+
+# ======================================================================================= 08/12: disciplinas novas e livros
+# Pedido: cursos completos (8 aulas por disciplina), referências por aula e bibliografia integrada; trilha de Engenharia e do médio.
+# O texto das aulas fica em conteudo/<slug>.json; aqui só a posição da disciplina no curso. Sem arquivo de conteúdo, a disciplina não aparece.
+def _ins(c, antes_de, t, nivel):
+    ms = CURSOS[c]["modulos"]; i = [m["t"] for m in ms].index(antes_de) if antes_de else len(ms)
+    ms.insert(i, {"t": t, "nivel": nivel, "aulas": []})
+_ins("matematica", "Cálculo I", "Geometria plana e espacial", "Ensino médio")
+_ins("matematica", "Cálculo I", "Combinatória, probabilidade e sequências", "Ensino médio")
+_ins("matematica", "Métodos matemáticos", "Probabilidade e estatística", "2º ano")
+_ins("matematica", "Métodos matemáticos", "Cálculo numérico", "2º ano")
+_ins("fisica", "Física moderna · Física IV", "Óptica", "Médio ao 2º ano")
+_ins("fisica", "Física moderna · Física IV", "Física experimental", "1º e 2º ano")
+CURSOS["fisica"]["livros"] += [
+    ("Óptica", "Eugene Hecht", "Fundação Calouste Gulbenkian / Pearson", "Referência de óptica geométrica e ondulatória, com ótimas figuras."),
+    ("Fundamentos da Teoria de Erros", "José Henrique Vuolo", "Blucher", "Incertezas, propagação e ajuste: a base dos laboratórios."),
+    ("An Introduction to Error Analysis", "John R. Taylor", "University Science Books", "O guia mais claro de análise de erros para laboratório."),
+    ("Tratamento Estatístico de Dados em Física Experimental", "Otaviano Helene e Vito Vanin", "Blucher", "Clássico brasileiro de tratamento de dados."),
+]
+CURSOS["matematica"]["livros"] += [
+    ("A Matemática do Ensino Médio (vols. 1 a 3)", "Elon Lages Lima, Paulo Cezar Carvalho, Eduardo Wagner e Augusto Morgado", "SBM", "Matemática do médio com rigor e boas ideias."),
+    ("Fundamentos de Matemática Elementar: geometria plana e espacial (vols. 9 e 10)", "Osvaldo Dolce e José Nicolau Pompeo", "Atual", "Geometria com teoria completa e muitos exercícios."),
+    ("Estatística Aplicada e Probabilidade para Engenheiros", "Douglas C. Montgomery e George C. Runger", "LTC", "O texto de probabilidade e estatística das engenharias."),
+    ("Estatística Básica", "Wilton O. Bussab e Pedro A. Morettin", "Saraiva", "Referência brasileira de estatística."),
+    ("Cálculo Numérico: aspectos teóricos e computacionais", "Márcia A. G. Ruggiero e Vera L. R. Lopes", "Pearson", "O livro de cálculo numérico mais usado no Brasil."),
+    ("Análise Numérica", "Richard L. Burden e J. Douglas Faires", "Cengage", "Métodos numéricos com algoritmos e análise de erro."),
+]

@@ -1,0 +1,1154 @@
+{
+ "slug": "combinatoria-probabilidade-e-sequencias",
+ "resumo": "Progressões aritméticas e geométricas, análise combinatória, binômio de Newton, probabilidade, estatística básica e matemática financeira no nível do ensino médio, com questões originais no estilo de vestibular e ENEM.",
+ "aulas": [
+  {
+   "t": "Progressões aritméticas e geométricas",
+   "min": 25,
+   "intro": "Sequências aparecem sempre que algo muda em passos regulares: uma prestação que sobe R$ 50 por mês, uma população que dobra a cada geração, o brilho das estrelas na escala de magnitudes. As duas mais importantes, a PA e a PG, caem em todo vestibular e são a porta de entrada para juros compostos e funções exponenciais.",
+   "secoes": [
+    {
+     "h": "A ideia: somar sempre o mesmo ou multiplicar sempre pelo mesmo",
+     "p": [
+      "Uma <b>sequência</b> é uma lista ordenada de números (a<sub>1</sub>, a<sub>2</sub>, a<sub>3</sub>, …), em que o índice diz a posição de cada termo. Duas regras simples de passagem de um termo para o seguinte geram quase todas as sequências que você vai encontrar no ensino médio.",
+      "Na <b>progressão aritmética (PA)</b>, você passa de um termo ao próximo <b>somando</b> sempre a mesma quantidade, a <b>razão r</b>: 3, 7, 11, 15, … tem r = 4. Se r > 0 a PA é crescente, se r &lt; 0 é decrescente e se r = 0 é constante. O gráfico dos termos em função da posição é um conjunto de pontos alinhados numa reta: a PA é a versão “em degraus” da função afim.",
+      "Na <b>progressão geométrica (PG)</b>, você passa ao próximo termo <b>multiplicando</b> sempre pelo mesmo número, a <b>razão q</b>: 3, 6, 12, 24, … tem q = 2. Se q > 1 (com termos positivos) a PG cresce cada vez mais rápido; se 0 &lt; q &lt; 1 ela encolhe em direção a zero; se q &lt; 0 os sinais alternam. Os pontos da PG seguem uma curva exponencial. Resumindo a intuição: PA é crescimento por <i>adição</i>, PG é crescimento por <i>multiplicação</i>, e a diferença entre os dois fica enorme com o tempo. Para sentir a diferença: comece em 1 e some 2 trinta vezes, e você chega a 61. Comece em 1 e multiplique por 2 trinta vezes, e chega a 2<sup>30</sup> = 1 073 741 824, mais de um bilhão. É a velha história da folha dobrada: uma folha de 0,1 mm dobrada 42 vezes teria espessura 0,1 mm·2<sup>42</sup> ≈ 4,4·10<sup>8</sup> m, mais que a distância média da Terra à Lua, de cerca de 3,84·10<sup>8</sup> m."
+     ]
+    },
+    {
+     "h": "Termo geral e soma da PA",
+     "p": [
+      "Para chegar ao termo de posição n de uma PA, partindo de a<sub>1</sub>, você dá n − 1 passos de tamanho r. Daí o <b>termo geral</b> <span class=\"f\">a<sub>n</sub> = a<sub>1</sub> + (n − 1)·r</span>. Mais útil ainda é a forma entre dois termos quaisquer: <span class=\"f\">a<sub>n</sub> = a<sub>k</sub> + (n − k)·r</span>. Se você sabe a<sub>3</sub> e a<sub>8</sub>, entre eles há 5 passos, e a razão sai de uma divisão.",
+      "A soma dos n primeiros termos vem do truque atribuído a Gauss: escreva a soma em ordem crescente e embaixo em ordem decrescente. Cada coluna soma a<sub>1</sub> + a<sub>n</sub>, pois o que um termo ganha o outro perde. Há n colunas e a soma foi contada duas vezes, logo <span class=\"f\">S<sub>n</sub> = (a<sub>1</sub> + a<sub>n</sub>)·n/2</span>. Para 1 + 2 + … + 100, isso dá (1 + 100)·100/2 = 5050.",
+      "Outra propriedade que economiza contas: em uma PA, cada termo do meio é a <b>média aritmética</b> dos seus vizinhos, a<sub>k</sub> = (a<sub>k−1</sub> + a<sub>k+1</sub>)/2. É por isso que, em questões do tipo “x − 1, 2x, 3x + 5 formam uma PA”, você monta 2·(2x) = (x − 1) + (3x + 5) e resolve. Para três termos de uma PA com soma conhecida, escrever (x − r, x, x + r) faz o r sumir da soma e simplifica muito. No ENEM, a PA aparece disfarçada em padrões geométricos: figuras feitas de palitos em que cada nova figura acrescenta o mesmo número de palitos. Se a figura 1 usa 4 palitos e cada figura nova acrescenta 3, a figura n usa 4 + 3(n − 1) = 3n + 1 palitos, e a de número 50 usa 151. Identificar o que se repete a cada passo é identificar a razão."
+     ]
+    },
+    {
+     "h": "Termo geral e soma da PG",
+     "p": [
+      "Na PG, cada passo multiplica por q, então n − 1 passos multiplicam por q<sup>n−1</sup>: <span class=\"f\">a<sub>n</sub> = a<sub>1</sub>·q<sup>n−1</sup></span>. O termo do meio agora é a <b>média geométrica</b> dos vizinhos: a<sub>k</sub>² = a<sub>k−1</sub>·a<sub>k+1</sub>. Para três termos com produto conhecido, a escolha esperta é (x/q, x, x·q), cujo produto é simplesmente x³.",
+      "A soma dos n primeiros termos sai de outro truque: multiplique S<sub>n</sub> por q e subtraia de S<sub>n</sub>. Quase tudo se cancela e sobra <span class=\"f\">S<sub>n</sub> = a<sub>1</sub>·(q<sup>n</sup> − 1)/(q − 1)</span>, válida para q ≠ 1 (se q = 1, todos os termos são iguais e S<sub>n</sub> = n·a<sub>1</sub>).",
+      "Quando |q| &lt; 1, os termos encolhem tão depressa que a soma de <b>infinitos</b> termos tem um valor finito: q<sup>n</sup> vai a zero e a fórmula vira <span class=\"f\">S<sub>∞</sub> = a<sub>1</sub>/(1 − q)</span>. É assim que 1 + 1/2 + 1/4 + 1/8 + … = 2, e é assim que uma dízima periódica vira fração: 0,333… = 0,3 + 0,03 + 0,003 + … = 0,3/(1 − 0,1) = 1/3. Se |q| ≥ 1, a soma infinita não converge e a fórmula não pode ser usada. Um exemplo físico de soma infinita é o paradoxo de Zenão. Para atravessar 1 m, você percorre 1/2 m, depois 1/4 m, depois 1/8 m, e assim por diante: infinitas etapas, mas a soma é (1/2)/(1 − 1/2) = 1 m. Andando com velocidade constante, os tempos de cada etapa também formam uma PG de razão 1/2, e o tempo total é finito. A soma infinita da PG desfaz o aparente paradoxo."
+     ]
+    },
+    {
+     "h": "Onde isso aparece: física, astronomia e dinheiro",
+     "p": [
+      "Um corpo em movimento uniformemente variado, observado em intervalos iguais de tempo, tem velocidades em PA: com aceleração de 2 m/s², medindo a cada segundo, a velocidade aumenta 2 m/s por medida. Já as distâncias percorridas em segundos sucessivos numa queda livre a partir do repouso seguem a razão 1 : 3 : 5 : 7 …, outra PA, resultado que Galileu já conhecia.",
+      "A escala de magnitudes da astronomia é uma PG disfarçada. Por definição, uma diferença de 5 magnitudes corresponde a um fator 100 no brilho, então cada magnitude corresponde a um fator 100<sup>1/5</sup> ≈ 2,512. Uma estrela de magnitude 1 é cerca de 2,512 vezes mais brilhante que uma de magnitude 2, e 2,512² ≈ 6,31 vezes mais que uma de magnitude 3. Somar magnitudes (PA) equivale a multiplicar brilhos (PG). O mesmo acontece no decaimento radioativo: a cada meia-vida, a quantidade de material cai pela metade, e os valores a cada meia-vida formam uma PG de razão 1/2.",
+      "No dinheiro, juros simples geram montantes em PA (soma-se sempre o mesmo juro) e juros compostos geram montantes em PG (multiplica-se sempre pelo mesmo fator 1 + i). É por isso que, no longo prazo, os compostos dominam. Guarde essa ligação: ela volta na aula de matemática financeira, e os vestibulares adoram misturar os dois assuntos numa mesma questão. Em engenharia, as séries de valores comerciais de resistores (a série E12, por exemplo) são aproximadamente uma PG: 12 valores por década, com razão 10<sup>1/12</sup> ≈ 1,21, para que a diferença relativa entre valores vizinhos seja sempre a mesma. A escala musical temperada segue a mesma lógica: cada semitom multiplica a frequência por 2<sup>1/12</sup> ≈ 1,0595, e 12 semitons dobram a frequência, uma oitava."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "a<sub>n</sub> = a<sub>1</sub> + (n − 1)·r",
+     "d": "termo geral da PA de razão r"
+    },
+    {
+     "f": "S<sub>n</sub> = (a<sub>1</sub> + a<sub>n</sub>)·n/2",
+     "d": "soma dos n primeiros termos da PA"
+    },
+    {
+     "f": "a<sub>n</sub> = a<sub>1</sub>·q<sup>n−1</sup>",
+     "d": "termo geral da PG de razão q"
+    },
+    {
+     "f": "S<sub>n</sub> = a<sub>1</sub>(q<sup>n</sup> − 1)/(q − 1)",
+     "d": "soma dos n primeiros termos da PG (q ≠ 1)"
+    },
+    {
+     "f": "S<sub>∞</sub> = a<sub>1</sub>/(1 − q),  |q| &lt; 1",
+     "d": "soma de infinitos termos de uma PG convergente"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Numa PA, a<sub>3</sub> = 11 e a<sub>8</sub> = 26. Calcule a<sub>20</sub> e a soma dos 20 primeiros termos.",
+     "r": "Passo 1: de a<sub>3</sub> até a<sub>8</sub> há 5 passos, então 5r = 26 − 11 = 15 e r = 3. Passo 2: a<sub>1</sub> = a<sub>3</sub> − 2r = 11 − 6 = 5. Passo 3: a<sub>20</sub> = 5 + 19·3 = 62. Passo 4: S<sub>20</sub> = (5 + 62)·20/2 = 67·10 = 670."
+    },
+    {
+     "q": "Uma bola é solta de 10 m de altura e, a cada quique, sobe até 60% da altura anterior. Qual a distância vertical total percorrida até parar?",
+     "r": "Passo 1: a descida inicial é 10 m. Passo 2: depois, cada subida tem a mesma altura da descida seguinte: 6 m, 3,6 m, 2,16 m, … , PG com a<sub>1</sub> = 6 e q = 0,6. Passo 3: soma das subidas: S<sub>∞</sub> = 6/(1 − 0,6) = 15 m; as descidas depois do primeiro quique somam outros 15 m. Passo 4: total = 10 + 2·15 = 40 m."
+    }
+   ],
+   "erros": [
+    "Usar n em vez de n − 1 no termo geral. O primeiro termo não tem nenhum passo de razão; o décimo tem nove. Teste a fórmula com n = 1: ela tem que devolver a<sub>1</sub>.",
+    "Aplicar S<sub>∞</sub> = a<sub>1</sub>/(1 − q) com |q| ≥ 1. Com q = 2, por exemplo, a fórmula daria um número negativo para uma soma de positivos crescentes, o que é absurdo: a soma diverge.",
+    "Confundir a razão da PG com a diferença entre termos. Em 2, 6, 18, … a razão é 6/2 = 3, não 6 − 2 = 4. Na PA se subtrai, na PG se divide."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Na PA (7, 12, 17, …), calcule o 15º termo.",
+     "r": "r = 5 e a<sub>15</sub> = 7 + 14·5 = 77."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule a soma de todos os múltiplos de 3 entre 1 e 200.",
+     "r": "Os múltiplos vão de 3 a 198, PA de razão 3. Número de termos: 198 = 3 + (n − 1)·3 → n = 66. Soma: (3 + 198)·66/2 = 201·33 = 6633."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Três números positivos formam uma PG; sua soma é 21 e seu produto é 216. Determine-os.",
+     "r": "Escreva (x/q, x, xq). Produto: x³ = 216 → x = 6. Soma: 6/q + 6 + 6q = 21 → 6q² − 15q + 6 = 0 → 2q² − 5q + 2 = 0 → q = 2 ou q = 1/2. Nos dois casos os números são 3, 6 e 12."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um atleta em preparação corre 2 km no primeiro dia de treino e, a cada dia seguinte, corre 0,5 km a mais que no dia anterior. No dia em que correr 10 km pela primeira vez, ele encerra o ciclo. A distância total percorrida no ciclo, incluindo esse último dia, é:",
+     "alts": [
+      "96 km",
+      "102 km",
+      "108 km",
+      "170 km",
+      "85 km"
+     ],
+     "c": 1,
+     "com": "PA com a<sub>1</sub> = 2 e r = 0,5: 10 = 2 + (n − 1)·0,5 → n = 17 dias. S<sub>17</sub> = (2 + 10)·17/2 = 102 km. A pegadinha é achar n = 16 esquecendo o primeiro dia."
+    },
+    {
+     "q": "Em um laboratório, uma cultura começa com 500 bactérias e a população dobra a cada 20 minutos. Mantidas as condições, quantas bactérias haverá 2 horas após o início?",
+     "alts": [
+      "6 000",
+      "3 000",
+      "32 000",
+      "64 000",
+      "16 000"
+     ],
+     "c": 2,
+     "com": "Em 2 h há 6 períodos de 20 min, logo 500·2<sup>6</sup> = 500·64 = 32 000. Quem pensa em PA (500 + 6·500) chega a 3 500, que nem está entre as opções; quem conta 7 períodos chega a 64 000."
+    },
+    {
+     "q": "O valor da soma infinita 18 + 6 + 2 + 2/3 + … é:",
+     "alts": [
+      "26",
+      "24",
+      "54",
+      "36",
+      "27"
+     ],
+     "c": 4,
+     "com": "PG com a<sub>1</sub> = 18 e q = 1/3, logo S<sub>∞</sub> = 18/(1 − 1/3) = 18/(2/3) = 27. A soma dos quatro termos escritos já passa de 26, então 24 e 26 são impossíveis."
+    },
+    {
+     "q": "Os números x + 1, 3x e 4x + 2, nessa ordem, formam uma progressão aritmética. A razão dessa progressão é:",
+     "alts": [
+      "3",
+      "4",
+      "6",
+      "5",
+      "9"
+     ],
+     "c": 3,
+     "com": "Termo do meio = média dos vizinhos: 2·3x = (x + 1) + (4x + 2) → 6x = 5x + 3 → x = 3. A PA é 4, 9, 14, de razão 5. Cuidado: 3 é o valor de x, não a razão."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Termo geral da PA",
+     "v": "a<sub>n</sub> = a<sub>1</sub> + (n − 1)·r"
+    },
+    {
+     "f": "Soma dos n termos da PA",
+     "v": "S<sub>n</sub> = (a<sub>1</sub> + a<sub>n</sub>)·n/2"
+    },
+    {
+     "f": "Termo geral da PG",
+     "v": "a<sub>n</sub> = a<sub>1</sub>·q<sup>n−1</sup>"
+    },
+    {
+     "f": "Quando existe a soma infinita da PG?",
+     "v": "Quando |q| &lt; 1; vale a<sub>1</sub>/(1 − q)."
+    },
+    {
+     "f": "Fator de brilho entre magnitudes consecutivas",
+     "v": "100<sup>1/5</sup> ≈ 2,512 (5 magnitudes = fator 100)."
+    }
+   ],
+   "le": "Iezzi & Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulos de Progressão Aritmética e Progressão Geométrica.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4: Sequências, Matrizes, Determinantes, Sistemas. Atual, capítulos Progressão Aritmética e Progressão Geométrica"
+    },
+    {
+     "tipo": "livro",
+     "t": "Lima, E. L.; Carvalho, P. C. P.; Wagner, E.; Morgado, A. C. A Matemática do Ensino Médio, vol. 2. SBM (Coleção do Professor de Matemática), capítulo Progressões"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Portal da OBMEP. Módulo Progressões Aritméticas (2º ano do ensino médio)",
+     "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=79"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Portal da OBMEP. Módulo Progressões Geométricas (2º ano do ensino médio)",
+     "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=80"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. College Algebra 2e, seções 9.2 Arithmetic Sequences e 9.3 Geometric Sequences",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/9-2-arithmetic-sequences"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Princípio fundamental da contagem e permutações",
+   "min": 24,
+   "intro": "Contar parece fácil até a lista ficar grande demais para escrever. Quantas placas de carro, senhas ou anagramas existem? A análise combinatória responde sem listar nada, e quase toda ela nasce de uma única ideia: o princípio multiplicativo.",
+   "secoes": [
+    {
+     "h": "A ideia: decisões em sequência",
+     "p": [
+      "Imagine montar uma roupa com 3 camisetas e 2 calças. Para cada camiseta escolhida, há 2 calças possíveis, então são 3 + 3? Não: são 3 grupos de 2, ou seja, 3·2 = 6 combinações. Se você desenhar a <b>árvore de possibilidades</b>, verá 3 galhos saindo da raiz e 2 galhos saindo de cada um deles: 6 pontas.",
+      "Esse é o <b>princípio fundamental da contagem (PFC)</b>: se uma tarefa é feita em etapas sucessivas e independentes, com m<sub>1</sub> maneiras de fazer a primeira, m<sub>2</sub> a segunda, …, m<sub>k</sub> a última, o número total de maneiras é o produto m<sub>1</sub>·m<sub>2</sub>·…·m<sub>k</sub>. A palavra-chave é <b>“e”</b>: escolho camiseta <i>e</i> calça <i>e</i> tênis, e multiplico.",
+      "Quando as opções são alternativas que se excluem (“ou”), você soma: ir de ônibus (3 linhas) <i>ou</i> de metrô (2 linhas) dá 3 + 2 = 5 maneiras. Esse é o <b>princípio aditivo</b>. Boa parte dos erros de combinatória vem de trocar um pelo outro, então, antes de calcular, pergunte-se: estou tomando decisões em sequência (multiplico) ou separando casos que não se misturam (somo)? Um teste rápido ajuda: se você consegue descrever o objeto contado como uma sequência de escolhas (“primeiro escolho isto, depois aquilo”), use o PFC; se o problema se divide em tipos que não se misturam (“ou o número termina em 0, ou termina em 2, 4, 6 ou 8”), some os casos. Muitos problemas usam os dois: separam casos e, dentro de cada caso, multiplicam."
+     ]
+    },
+    {
+     "h": "PFC na prática: restrições primeiro",
+     "p": [
+      "Uma placa no padrão Mercosul usado no Brasil tem o formato LLL N L NN (letra, letra, letra, algarismo, letra, algarismo, algarismo). Com 26 letras e 10 algarismos, e repetição permitida, são 26·26·26·10·26·10·10 = 26<sup>4</sup>·10<sup>3</sup> = 456 976 000 placas. No padrão antigo, LLL-NNNN, eram 26<sup>3</sup>·10<sup>4</sup> = 175 760 000. Cada posição é uma etapa.",
+      "Quando há restrição, comece pela etapa mais restrita. Para contar números de 3 algarismos distintos, o primeiro algarismo não pode ser 0: são 9 opções; o segundo pode ser 0 mas não pode repetir o primeiro: 9 opções; o terceiro: 8. Total 9·9·8 = 648. Se você começasse pela última casa, não saberia se o 0 já foi usado e a conta travaria.",
+      "Quando a restrição cria situações diferentes, divida em casos e some. Contar números pares de 4 algarismos distintos é o exemplo clássico: terminar em 0 é um caso (o 0 não pode mais aparecer no início), terminar em 2, 4, 6 ou 8 é outro (agora o 0 ainda está disponível, mas não pode ser o primeiro). Cada caso usa o PFC; o total é a soma. Também ajuda contar o contrário. Quantos números de 3 algarismos têm pelo menos um algarismo repetido? Há 9·10·10 = 900 números de 3 algarismos, e 648 deles têm todos os algarismos distintos; logo 900 − 648 = 252 têm alguma repetição. Contar diretamente exigiria separar “dois iguais” e “três iguais”, bem mais trabalhoso."
+     ]
+    },
+    {
+     "h": "Permutações: simples, com repetição e circulares",
+     "p": [
+      "<b>Permutar</b> é reordenar todos os elementos de um conjunto. Para n objetos distintos em fila: n escolhas para o 1º lugar, n − 1 para o 2º, e assim por diante até 1. O total é o <b>fatorial</b> <span class=\"f\">P<sub>n</sub> = n! = n·(n − 1)·…·2·1</span>, com 0! = 1 por convenção. Os anagramas de BRASIL (6 letras distintas) são 6! = 720. O fatorial cresce assustadoramente: 10! = 3 628 800.",
+      "Se há letras repetidas, trocar duas letras iguais de lugar não gera palavra nova, então você divide pelos rearranjos internos de cada grupo repetido: <span class=\"f\">P<sub>n</sub><sup>a,b,…</sup> = n!/(a!·b!·…)</span>. ARARA tem 5 letras, com A três vezes e R duas: 5!/(3!·2!) = 120/12 = 10 anagramas. PLANETA tem 7 letras com A duas vezes: 7!/2! = 2520.",
+      "Em uma mesa redonda, girar todo mundo uma cadeira para o lado não muda quem está ao lado de quem. Cada arranjo circular aparece n vezes na contagem em fila, então a <b>permutação circular</b> é <span class=\"f\">PC<sub>n</sub> = n!/n = (n − 1)!</span>. Um truque equivalente: fixe uma pessoa numa cadeira e permute as outras n − 1. Um caso que confunde é o dos colares. Num colar, além de girar, você pode virar a peça do avesso, então arranjos espelhados também são iguais e a contagem cai para (n − 1)!/2, para n ≥ 3. Com 5 contas distintas, são 4!/2 = 12 colares diferentes, contra 24 disposições de 5 pessoas numa mesa redonda."
+     ]
+    },
+    {
+     "h": "Aplicações: caminhos, códigos e o tamanho dos números",
+     "p": [
+      "Num mapa em grade, para ir de uma esquina a outra 4 quarteirões a leste e 3 ao norte, andando sempre para leste (L) ou norte (N), todo caminho mínimo é uma “palavra” com 4 L e 3 N, como LLNLNNL. O número de caminhos é o número de anagramas de LLLLNNN: 7!/(4!·3!) = 35. A mesma ideia conta trajetórias de robôs, rotas em redes e sequências de passos num passeio aleatório, modelo usado em física para descrever a difusão de moléculas.",
+      "Em biologia, uma sequência de DNA com 10 bases, cada uma podendo ser A, C, G ou T, tem 4<sup>10</sup> = 1 048 576 possibilidades. Em segurança digital, o PFC explica por que senhas longas são melhores que senhas “complicadas” curtas: cada caractere a mais multiplica o número de tentativas de quem tenta adivinhar.",
+      "A lição prática é de ordem de grandeza: o número de arranjos explode com o tamanho do problema. É por isso que, em vestibular, ninguém espera que você liste casos, e sim que monte a multiplicação certa. Desconfie sempre de respostas pequenas demais e confira com um caso pequeno que você consiga listar à mão. Um cálculo que dá a dimensão: um cadeado de 4 rodas, com algarismos de 0 a 9, tem 10<sup>4</sup> = 10 000 combinações; testando uma a cada 2 segundos, alguém levaria até 20 000 s, cerca de 5,6 horas, para testar todas. Com 6 rodas seriam 10<sup>6</sup> combinações e até 2·10<sup>6</sup> s, mais de 23 dias. Duas rodas a mais multiplicam o trabalho por 100: é o PFC protegendo você."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "N = m<sub>1</sub>·m<sub>2</sub>·…·m<sub>k</sub>",
+     "d": "princípio fundamental da contagem (etapas sucessivas)"
+    },
+    {
+     "f": "P<sub>n</sub> = n!",
+     "d": "permutação simples de n objetos distintos"
+    },
+    {
+     "f": "P<sub>n</sub><sup>a,b,…</sup> = n!/(a!·b!·…)",
+     "d": "permutação com elementos repetidos"
+    },
+    {
+     "f": "PC<sub>n</sub> = (n − 1)!",
+     "d": "permutação circular de n objetos"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Uma senha tem 4 algarismos. Quantas senhas existem se os algarismos podem se repetir? E se precisam ser distintos?",
+     "r": "Passo 1: com repetição, cada posição tem 10 opções: 10·10·10·10 = 10 000. Passo 2: sem repetição, as opções caem a cada posição: 10·9·8·7 = 5040. Passo 3: comparação: proibir repetição elimina 10 000 − 5040 = 4960 senhas, quase metade."
+    },
+    {
+     "q": "Quantos anagramas da palavra PLANETA começam por vogal?",
+     "r": "Passo 1: as vogais são A, A, E. Caso 1, começa com A: sobram P, L, N, E, T, A, todas distintas: 6! = 720. Caso 2, começa com E: sobram P, L, A, N, T, A, com A repetido: 6!/2! = 360. Passo 2: total = 720 + 360 = 1080. Conferência: 3 das 7 letras são vogais, e 3/7 de 2520 = 1080."
+    }
+   ],
+   "erros": [
+    "Somar quando deveria multiplicar (e vice-versa). Etapas sucessivas (“e”) multiplicam; casos que se excluem (“ou”) somam.",
+    "Ignorar a restrição do zero à esquerda em contagem de números. Comece pela casa mais restrita e, se necessário, divida em casos.",
+    "Esquecer de dividir pelas repetições: os anagramas de ARARA não são 5! = 120, e sim 120/(3!·2!) = 10."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Uma pessoa tem 5 camisetas, 3 calças e 2 pares de tênis. De quantas maneiras pode se vestir usando uma peça de cada tipo?",
+     "r": "PFC: 5·3·2 = 30 maneiras."
+    },
+    {
+     "nivel": "médio",
+     "q": "Quantos anagramas tem a palavra CARRO? Em quantos deles os dois R ficam juntos?",
+     "r": "Total: 5!/2! = 60. Com RR juntos, trate RR como um bloco: C, A, O, [RR] são 4 objetos distintos, 4! = 24."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Quantos números pares de 4 algarismos distintos existem?",
+     "r": "Caso 1, termina em 0: as outras três casas têm 9·8·7 = 504. Caso 2, termina em 2, 4, 6 ou 8 (4 opções): a primeira casa não pode ser 0 nem o final (8 opções), depois 8 e 7: 4·8·8·7 = 1792. Total: 504 + 1792 = 2296."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um restaurante oferece um menu executivo com 4 entradas, 5 pratos principais e 3 sobremesas. O cliente escolhe obrigatoriamente uma entrada e um prato principal, e pode escolher uma sobremesa ou dispensá-la. O número de pedidos diferentes possíveis é:",
+     "alts": [
+      "60",
+      "80",
+      "12",
+      "64",
+      "100"
+     ],
+     "c": 1,
+     "com": "A sobremesa tem 3 + 1 = 4 opções (as três ou nenhuma). Total 4·5·4 = 80. A pegadinha é esquecer a opção “sem sobremesa” e responder 60."
+    },
+    {
+     "q": "O número de anagramas da palavra MATEMATICA (sem acento) é:",
+     "alts": [
+      "151 200",
+      "3 628 800",
+      "302 400",
+      "75 600",
+      "453 600"
+     ],
+     "c": 0,
+     "com": "São 10 letras, com M duas vezes, A três vezes e T duas vezes: 10!/(2!·3!·2!) = 3 628 800/24 = 151 200. 3 628 800 é 10!, que trata letras iguais como diferentes."
+    },
+    {
+     "q": "Cinco amigos vão sentar em cinco poltronas vizinhas de um cinema. Duas delas, Ana e Bia, fazem questão de ficar lado a lado. O número de maneiras de ocupar as poltronas é:",
+     "alts": [
+      "120",
+      "24",
+      "72",
+      "96",
+      "48"
+     ],
+     "c": 4,
+     "com": "Bloco [Ana Bia] + 3 pessoas = 4 objetos: 4! = 24 ordens; dentro do bloco, Ana e Bia trocam de lugar: ×2. Total 48. Esquecer a troca interna leva a 24."
+    },
+    {
+     "q": "Sete pesquisadores vão se sentar ao redor de uma mesa circular para uma reunião. Considerando iguais as disposições que diferem apenas por rotação, o número de disposições é:",
+     "alts": [
+      "5 040",
+      "840",
+      "720",
+      "120",
+      "360"
+     ],
+     "c": 2,
+     "com": "Permutação circular: (7 − 1)! = 6! = 720. A resposta 5 040 = 7! conta cada disposição 7 vezes, uma para cada rotação."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Princípio fundamental da contagem",
+     "v": "Etapas sucessivas: multiplique o número de opções de cada etapa."
+    },
+    {
+     "f": "Quanto vale 0!?",
+     "v": "1, por convenção (há uma única forma de ordenar nada)."
+    },
+    {
+     "f": "Anagramas com letras repetidas",
+     "v": "n!/(a!·b!·…), dividindo pelas repetições."
+    },
+    {
+     "f": "Permutação circular de n objetos",
+     "v": "(n − 1)!"
+    },
+    {
+     "f": "Quanto vale 10!?",
+     "v": "3 628 800 (ordem de 10<sup>6</sup>)."
+    }
+   ],
+   "le": "Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulo de Análise Combinatória (princípio fundamental da contagem e permutações).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Hazzan, S. Fundamentos de Matemática Elementar, vol. 5: Combinatória, Probabilidade. Atual, capítulo Análise Combinatória (princípio fundamental da contagem, permutações)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Lima, E. L.; Carvalho, P. C. P.; Wagner, E.; Morgado, A. C. A Matemática do Ensino Médio, vol. 2. SBM (Coleção do Professor de Matemática), capítulo Análise Combinatória"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Portal da OBMEP. Módulo Princípios Básicos de Contagem",
+     "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=15"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Portal da OBMEP. Módulo Métodos Sofisticados de Contagem (permutações com repetição e circulares)",
+     "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=16"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Contemporary Mathematics, seções 7.1 The Multiplication Rule for Counting e 7.2 Permutations",
+     "url": "https://openstax.org/books/contemporary-mathematics/pages/7-1-the-multiplication-rule-for-counting"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Arranjos, combinações e binômio de Newton",
+   "min": 26,
+   "intro": "Escolher 3 pessoas para uma comissão não é o mesmo que escolher presidente, vice e secretário entre as mesmas pessoas. Saber quando a ordem importa é o coração desta aula, e a mesma conta das combinações reaparece nos coeficientes do binômio de Newton e no triângulo de Pascal.",
+   "secoes": [
+    {
+     "h": "A ideia: a ordem importa ou não?",
+     "p": [
+      "Pegue 8 candidatos. Se você vai preencher os cargos de presidente, vice e secretário, escolher Ana-Beto-Caio é diferente de Beto-Ana-Caio: os cargos distinguem as posições. Isso é um <b>arranjo</b>: agrupamentos em que a <b>ordem</b> (ou a função) de cada escolhido faz diferença.",
+      "Se você vai só formar uma comissão de 3 membros iguais, {Ana, Beto, Caio} é a mesma comissão em qualquer ordem. Isso é uma <b>combinação</b>: agrupamentos em que só importa <b>quem</b> foi escolhido. O teste prático é sempre o mesmo: troque dois escolhidos de lugar; se o resultado muda, é arranjo; se não muda, é combinação.",
+      "A ponte entre os dois é simples. Cada comissão de 3 pessoas pode ser ordenada de 3! = 6 maneiras, e cada ordenação é um arranjo diferente. Logo, número de arranjos = número de combinações × 3!. Com 8 candidatos: arranjos 8·7·6 = 336 e combinações 336/6 = 56. Uma imagem que ajuda: arranjo é como montar um pódio (ouro, prata e bronze são lugares diferentes); combinação é como escolher quem vai para a final (os classificados formam um grupo, sem ordem). Com 8 atletas há 336 pódios possíveis, mas só 56 trios de finalistas, e cada trio gera 3! = 6 pódios."
+     ]
+    },
+    {
+     "h": "As fórmulas e o número binomial",
+     "p": [
+      "Pelo PFC, arranjar p objetos escolhidos entre n é preencher p posições com n, n − 1, …, n − p + 1 opções: <span class=\"f\">A<sub>n,p</sub> = n!/(n − p)!</span>. Dividindo pelas p! ordens de cada grupo, sai a combinação: <span class=\"f\">C<sub>n,p</sub> = n!/[p!·(n − p)!]</span>, também escrita como o <b>número binomial</b> (n p), lido “n escolhe p”. Repare que A<sub>n,p</sub> = C<sub>n,p</sub>·p!: escolher e depois ordenar dá o mesmo que arranjar diretamente. Guardar essa relação é mais útil do que decorar as duas fórmulas separadas, porque ela também lembra quando dividir por p! e quando não dividir.",
+      "Duas propriedades poupam muito trabalho. Primeira, <b>complementares</b>: escolher p para entrar é o mesmo que escolher n − p para ficar de fora, então C<sub>n,p</sub> = C<sub>n,n−p</sub>; por exemplo, C<sub>10,8</sub> = C<sub>10,2</sub> = 45. Segunda, a <b>relação de Stifel</b>: C<sub>n,p</sub> = C<sub>n−1,p−1</sub> + C<sub>n−1,p</sub>. Ela diz que, fixando uma pessoa, as comissões ou a incluem ou não a incluem.",
+      "Na prática de prova, calcule simplificando antes: C<sub>60,6</sub> = (60·59·58·57·56·55)/(6·5·4·3·2·1) = 50 063 860. Esse é o número de jogos simples possíveis na Mega-Sena, e a probabilidade de acertar a sena com uma aposta de 6 números é 1 em 50 063 860. Problemas com “pelo menos” costumam sair mais fácil pelo complemento: total menos os casos proibidos. No ENEM aparece muito a contagem com restrição de grupo: formar uma comissão de 5 pessoas, com pelo menos 1 mulher, entre 6 homens e 4 mulheres. O total é C<sub>10,5</sub> = 252; as comissões sem nenhuma mulher são C<sub>6,5</sub> = 6; logo 252 − 6 = 246 têm pelo menos uma mulher. Somar os casos de 1, 2, 3 e 4 mulheres dá o mesmo resultado, com muito mais conta."
+     ]
+    },
+    {
+     "h": "Binômio de Newton e triângulo de Pascal",
+     "p": [
+      "Ao expandir (a + b)<sup>n</sup> = (a + b)(a + b)…(a + b), cada termo do resultado nasce de escolher, em cada um dos n parênteses, a letra a ou a letra b. O termo a<sup>n−k</sup>b<sup>k</sup> aparece tantas vezes quantas são as maneiras de escolher em quais k parênteses pegar o b: C<sub>n,k</sub>. Daí o <b>binômio de Newton</b>: <span class=\"f\">(a + b)<sup>n</sup> = Σ C<sub>n,k</sub>·a<sup>n−k</sup>·b<sup>k</sup></span>, com k de 0 a n.",
+      "O <b>termo geral</b> (o de ordem k + 1) é <span class=\"f\">T<sub>k+1</sub> = C<sub>n,k</sub>·a<sup>n−k</sup>·b<sup>k</sup></span>. É ele que resolve questões como “coeficiente de x<sup>4</sup>” ou “termo independente de x”: você escreve o termo geral, junta as potências de x e impõe o expoente desejado.",
+      "Os coeficientes organizados por linhas formam o <b>triângulo de Pascal</b>: 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1; … Cada número é a soma dos dois de cima (é a relação de Stifel), as linhas são simétricas (complementares) e a soma da linha n é 2<sup>n</sup>. Essa última vem de fazer a = b = 1 no binômio, e em geral a soma dos coeficientes de qualquer polinômio se obtém trocando x por 1. Veja a linha 4 do triângulo em ação: (x + 1)<sup>4</sup> = x<sup>4</sup> + 4x³ + 6x² + 4x + 1. Os coeficientes 1, 4, 6, 4, 1 somam 16 = 2<sup>4</sup> e também contam quantas sequências de 4 lançamentos de moeda têm 4, 3, 2, 1 ou 0 caras: 1 + 4 + 6 + 4 + 1 = 16 sequências ao todo."
+     ]
+    },
+    {
+     "h": "Aplicações: loterias, aproximações e física",
+     "p": [
+      "Na Mega-Sena, apostar 7 números equivale a apostar em todos os C<sub>7,6</sub> = 7 jogos de 6 números contidos neles; apostar 8 números equivale a C<sub>8,6</sub> = 28 jogos. Por isso o preço de uma aposta com mais números cresce como uma combinação, e não proporcionalmente à quantidade de números marcados.",
+      "O binômio também dá aproximações usadas o tempo todo em física e engenharia. Para x pequeno, (1 + x)<sup>n</sup> ≈ 1 + n·x, pois os termos seguintes envolvem x², x³, … que ficam desprezíveis. Exemplo: 1,01<sup>10</sup> ≈ 1 + 10·0,01 = 1,10, enquanto o valor exato é 1,1046…: erro menor que 0,5%. Essa mesma aproximação aparece em relatividade, óptica e no estudo de pequenas oscilações.",
+      "Por fim, as combinações contam “quantos sucessos em n tentativas”. Lançando uma moeda 5 vezes, há C<sub>5,3</sub> = 10 sequências com exatamente 3 caras entre as 2<sup>5</sup> = 32 possíveis. Essa contagem é a base da distribuição binomial da próxima aula, e também do passeio aleatório que descreve a difusão de partículas num gás. Em engenharia de confiabilidade a mesma conta aparece: se um sistema tem 10 componentes, o número de maneiras de exatamente 2 deles falharem é C<sub>10,2</sub> = 45, e é esse número que multiplica a probabilidade de cada cenário de falha. Em física estatística, contar de quantas maneiras partículas se distribuem entre estados é o primeiro passo para definir a entropia."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "A<sub>n,p</sub> = n!/(n − p)!",
+     "d": "arranjo: escolha de p entre n em que a ordem importa"
+    },
+    {
+     "f": "C<sub>n,p</sub> = n!/[p!·(n − p)!]",
+     "d": "combinação: escolha de p entre n em que a ordem não importa"
+    },
+    {
+     "f": "C<sub>n,p</sub> = C<sub>n,n−p</sub>",
+     "d": "binomiais complementares"
+    },
+    {
+     "f": "T<sub>k+1</sub> = C<sub>n,k</sub>·a<sup>n−k</sup>·b<sup>k</sup>",
+     "d": "termo geral do desenvolvimento de (a + b)<sup>n</sup>"
+    },
+    {
+     "f": "Σ C<sub>n,k</sub> = 2<sup>n</sup>",
+     "d": "soma de uma linha do triângulo de Pascal"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "De um grupo de 8 pessoas, de quantas maneiras se pode (a) formar uma comissão de 3 membros e (b) escolher presidente, vice e secretário?",
+     "r": "Passo 1: em (a) a ordem não importa: C<sub>8,3</sub> = (8·7·6)/(3·2·1) = 56. Passo 2: em (b) os cargos diferenciam: A<sub>8,3</sub> = 8·7·6 = 336. Passo 3: conferência: 336 = 56·3!, pois cada comissão pode distribuir os 3 cargos de 6 maneiras."
+    },
+    {
+     "q": "Determine o coeficiente de x<sup>4</sup> no desenvolvimento de (2x − 1)<sup>6</sup>.",
+     "r": "Passo 1: termo geral com a = 2x e b = −1: T<sub>k+1</sub> = C<sub>6,k</sub>·(2x)<sup>6−k</sup>·(−1)<sup>k</sup>. Passo 2: expoente de x igual a 4 → 6 − k = 4 → k = 2. Passo 3: coeficiente = C<sub>6,2</sub>·2<sup>4</sup>·(−1)<sup>2</sup> = 15·16·1 = 240."
+    }
+   ],
+   "erros": [
+    "Usar combinação quando os escolhidos têm funções diferentes (cargos, posições, ordem de chegada). Faça o teste da troca: se trocar dois escolhidos muda o resultado, é arranjo.",
+    "Esquecer o sinal e a potência do coeficiente no binômio: em (2x − 1)<sup>6</sup>, o 2 também é elevado e o −1 traz sinal (−1)<sup>k</sup>.",
+    "Confundir T<sub>k</sub> com T<sub>k+1</sub>: o termo de C<sub>n,k</sub> é o (k + 1)-ésimo, pois a contagem começa em k = 0."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Em uma reunião com 6 pessoas, cada uma cumprimenta todas as outras uma única vez. Quantos apertos de mão ocorrem?",
+     "r": "Cada aperto é um par sem ordem: C<sub>6,2</sub> = 15."
+    },
+    {
+     "nivel": "médio",
+     "q": "Quantas comissões de 4 pessoas podem ser formadas com 6 homens e 5 mulheres, de modo que haja exatamente 2 mulheres?",
+     "r": "Escolha as mulheres e os homens: C<sub>5,2</sub>·C<sub>6,2</sub> = 10·15 = 150."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Encontre o termo independente de x no desenvolvimento de (x + 1/x²)<sup>9</sup>.",
+     "r": "T<sub>k+1</sub> = C<sub>9,k</sub>·x<sup>9−k</sup>·x<sup>−2k</sup> = C<sub>9,k</sub>·x<sup>9−3k</sup>. Independente: 9 − 3k = 0 → k = 3. Termo: C<sub>9,3</sub> = 84."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um campeonato tem 10 equipes, e cada equipe enfrenta cada uma das outras duas vezes, uma em seu estádio e outra no estádio adversário. O número total de jogos é:",
+     "alts": [
+      "45",
+      "90",
+      "100",
+      "20",
+      "180"
+     ],
+     "c": 1,
+     "com": "Jogo “A em casa contra B” é diferente de “B em casa contra A”: a ordem importa, A<sub>10,2</sub> = 10·9 = 90. Pensando em pares: C<sub>10,2</sub> = 45 confrontos, cada um jogado 2 vezes. 45 é a resposta de turno único."
+    },
+    {
+     "q": "Um polígono convexo de 10 lados é desenhado em um painel, e um artista quer traçar todas as suas diagonais. Quantas diagonais ele vai traçar?",
+     "alts": [
+      "45",
+      "70",
+      "90",
+      "35",
+      "40"
+     ],
+     "c": 3,
+     "com": "Cada par de vértices define um segmento: C<sub>10,2</sub> = 45. Desses, 10 são lados, sobram 35 diagonais. Confere com a fórmula n(n − 3)/2 = 10·7/2 = 35."
+    },
+    {
+     "q": "A soma dos coeficientes do polinômio obtido ao desenvolver (3x − 1)<sup>5</sup> é:",
+     "alts": [
+      "32",
+      "243",
+      "1 024",
+      "0",
+      "64"
+     ],
+     "c": 0,
+     "com": "A soma dos coeficientes é o valor do polinômio em x = 1: (3 − 1)<sup>5</sup> = 2<sup>5</sup> = 32. 1 024 = 4<sup>5</sup> seria a soma dos módulos dos coeficientes."
+    },
+    {
+     "q": "Em uma loteria, o apostador marca números em um volante e ganha o prêmio máximo se os 6 números sorteados estiverem entre os marcados. Comparada à aposta mínima, de 6 números, a aposta de 8 números multiplica a chance de ganhar o prêmio máximo por:",
+     "alts": [
+      "8",
+      "2",
+      "14",
+      "56",
+      "28"
+     ],
+     "c": 4,
+     "com": "A aposta de 8 números contém C<sub>8,6</sub> = 28 jogos de 6 números, então a chance é 28 vezes maior. A pegadinha é achar que 2 números a mais dariam uma chance só 8/6 ou 2 vezes maior."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Arranjo ou combinação: como decidir?",
+     "v": "Troque dois escolhidos: se o resultado muda, arranjo; se não muda, combinação."
+    },
+    {
+     "f": "Fórmula de C<sub>n,p</sub>",
+     "v": "n!/[p!·(n − p)!]"
+    },
+    {
+     "f": "Relação de Stifel",
+     "v": "C<sub>n,p</sub> = C<sub>n−1,p−1</sub> + C<sub>n−1,p</sub>"
+    },
+    {
+     "f": "Soma da linha n do triângulo de Pascal",
+     "v": "2<sup>n</sup>"
+    },
+    {
+     "f": "Número de jogos de 6 dezenas entre 60",
+     "v": "C<sub>60,6</sub> = 50 063 860 (ordem de 5·10<sup>7</sup>)."
+    }
+   ],
+   "le": "Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulos de Análise Combinatória (arranjos e combinações) e Binômio de Newton.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Hazzan, S. Fundamentos de Matemática Elementar, vol. 5: Combinatória, Probabilidade. Atual, capítulos Análise Combinatória (arranjos e combinações) e Binômio de Newton"
+    },
+    {
+     "tipo": "livro",
+     "t": "Lima, E. L.; Carvalho, P. C. P.; Wagner, E.; Morgado, A. C. A Matemática do Ensino Médio, vol. 2. SBM (Coleção do Professor de Matemática), capítulo Análise Combinatória"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Portal da OBMEP. Módulo Binômio de Newton e o Triângulo de Pascal",
+     "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=37"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. College Algebra 2e, seção 9.6 Binomial Theorem",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/9-6-binomial-theorem"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Contemporary Mathematics, seção 7.3 Combinations",
+     "url": "https://openstax.org/books/contemporary-mathematics/pages/7-3-combinations"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Probabilidade",
+   "min": 28,
+   "intro": "Probabilidade é a matemática da incerteza: previsão do tempo, testes médicos, controle de qualidade, decaimento radioativo. No ENEM ela aparece quase sempre ligada a uma situação real, e a maior parte das questões se resolve com quatro ferramentas: casos favoráveis sobre possíveis, complemento, regra da soma e probabilidade condicional.",
+   "secoes": [
+    {
+     "h": "A ideia: espaço amostral e eventos",
+     "p": [
+      "Um <b>experimento aleatório</b> é aquele que, repetido nas mesmas condições, pode dar resultados diferentes: lançar um dado, sortear uma carta, testar uma peça. O conjunto de todos os resultados possíveis é o <b>espaço amostral</b> Ω, e qualquer subconjunto dele é um <b>evento</b>. Para um dado, Ω = {1, 2, 3, 4, 5, 6}, e “sair número par” é o evento {2, 4, 6}.",
+      "Quando todos os resultados são <b>igualmente prováveis</b>, a probabilidade de um evento A é a fração de casos favoráveis: <span class=\"f\">P(A) = n(A)/n(Ω)</span>. Para o dado, P(par) = 3/6 = 1/2. Toda probabilidade fica entre 0 (evento impossível) e 1 (evento certo), e é comum escrevê-la em porcentagem.",
+      "A hipótese de equiprobabilidade é importante e nem sempre vale. Ao lançar dois dados e olhar a soma, os resultados 2 a 12 <b>não</b> são igualmente prováveis: soma 7 sai de 6 pares ordenados, soma 2 só de (1, 1). Por isso o espaço amostral certo é o dos 36 pares ordenados, e não o das 11 somas. Use a combinatória das aulas anteriores para contar n(A) e n(Ω) quando listar ficar inviável. Há também a visão <b>frequentista</b>: a probabilidade é o valor do qual a frequência relativa se aproxima quando o experimento é repetido muitas vezes. Lançando uma moeda 10 vezes, sair 7 caras não é estranho; lançando 10 000 vezes, a fração de caras fica muito perto de 50%. Essa é a lei dos grandes números, e é com ela que seguradoras, laboratórios e institutos de pesquisa estimam probabilidades a partir de dados."
+     ]
+    },
+    {
+     "h": "Complemento, união e a regra da soma",
+     "p": [
+      "O <b>complemento</b> de A, o evento “A não acontece”, tem probabilidade <span class=\"f\">P(Ā) = 1 − P(A)</span>. Ele é o atalho mais poderoso da matéria: sempre que aparecer “pelo menos um”, calcule a probabilidade de “nenhum” e subtraia de 1. A chance de tirar pelo menos um 6 em 4 lançamentos de um dado é 1 − (5/6)<sup>4</sup> = 671/1296 ≈ 51,8%.",
+      "Para a <b>união</b> (A <i>ou</i> B), some e desconte a interseção, que foi contada duas vezes: <span class=\"f\">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</span>. Num baralho de 52 cartas, P(copas ou rei) = 13/52 + 4/52 − 1/52 = 16/52 = 4/13, pois o rei de copas estava nos dois grupos. Se A e B são <b>mutuamente exclusivos</b> (não podem ocorrer juntos), a interseção é vazia e basta somar.",
+      "Em questões com dados de pesquisa (“25 gostam de física, 18 de química, 10 de ambas”), monte um diagrama de Venn começando pela interseção. Isso transforma o texto em números de cada região e evita contar duas vezes quem está nos dois grupos. Exemplo de prova: numa pesquisa com 200 pessoas, 120 usam o aplicativo A, 90 usam o B e 40 usam ambos. Usam só A: 120 − 40 = 80; só B: 90 − 40 = 50; ambos: 40; nenhum: 200 − 170 = 30. Com o diagrama preenchido, qualquer pergunta vira leitura: P(usar exatamente um) = 130/200 = 65%."
+     ]
+    },
+    {
+     "h": "Probabilidade condicional, independência e a lei binomial",
+     "p": [
+      "A <b>probabilidade condicional</b> P(A | B) é a probabilidade de A sabendo que B ocorreu: a informação reduz o espaço amostral a B. A fórmula é <span class=\"f\">P(A | B) = P(A ∩ B)/P(B)</span>, que reescrita dá a regra do produto: P(A ∩ B) = P(B)·P(A | B). Ao retirar duas bolas de uma urna com 5 azuis e 3 vermelhas, sem reposição, P(ambas azuis) = 5/8 · 4/7 = 5/14, porque a segunda retirada depende da primeira.",
+      "Dois eventos são <b>independentes</b> quando saber de um não muda a chance do outro: P(A | B) = P(A), ou seja, <span class=\"f\">P(A ∩ B) = P(A)·P(B)</span>. Lançamentos sucessivos de uma moeda honesta são independentes; retiradas sem reposição não são.",
+      "Repetindo n vezes, de forma independente, um experimento com probabilidade p de “sucesso”, a chance de exatamente k sucessos é <span class=\"f\">P = C<sub>n,k</sub>·p<sup>k</sup>·(1 − p)<sup>n−k</sup></span>: C<sub>n,k</sub> escolhe em quais tentativas ocorrem os sucessos, e o produto dá a chance de cada sequência. Para 3 caras em 5 lançamentos: C<sub>5,3</sub>·(1/2)<sup>5</sup> = 10/32 = 5/16. Cuidado com a “falácia do apostador”: depois de 5 caras seguidas numa moeda honesta, a chance de sair cara no 6º lançamento continua 1/2, porque a moeda não tem memória. O que é pequeno é a chance de 6 caras seguidas calculada antes do primeiro lançamento: (1/2)<sup>6</sup> = 1/64."
+     ]
+    },
+    {
+     "h": "Aplicação: testes diagnósticos e decaimento",
+     "p": [
+      "Um exame tem <b>sensibilidade</b> de 90% (acusa positivo em 90% dos doentes) e dá falso positivo em 5% dos sadios. A doença atinge 1% da população. Se o seu exame deu positivo, qual a chance de você estar doente? Em 10 000 pessoas, 100 são doentes e 90 delas dão positivo; das 9 900 sadias, 5% = 495 dão positivo. Dos 585 positivos, só 90 são doentes: P(doente | positivo) = 90/585 ≈ 15,4%.",
+      "O resultado surpreende quase todo mundo, e é exatamente o tipo de raciocínio que vestibulares cobram. A explicação é que a doença é rara: os poucos verdadeiros positivos são superados pelos falsos positivos vindos da multidão de sadios. Montar uma tabela com uma população hipotética (10 000 pessoas) é a forma mais segura de resolver esse tipo de problema sem se perder em fórmulas.",
+      "Na física, o decaimento radioativo é probabilístico: cada núcleo tem a mesma chance de decair num intervalo de tempo, independentemente dos outros e do seu “passado”. Durante uma meia-vida, cada núcleo tem probabilidade 1/2 de decair; a chance de um núcleo sobreviver a 3 meias-vidas é (1/2)<sup>3</sup> = 1/8. Com um número enorme de núcleos, essa probabilidade vira a fração que sobra, e a lei estatística fica praticamente exata. Em engenharia, a independência é a base dos sistemas redundantes. Se uma bomba d’água falha com probabilidade 0,05 num dia e se instala uma segunda bomba, independente, em paralelo, o sistema só para se as duas falharem: 0,05·0,05 = 0,0025, ou 0,25%. Uma redundância simples reduz o risco 20 vezes, e aviões, hospitais e centros de dados usam exatamente esse raciocínio."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "P(A) = n(A)/n(Ω)",
+     "d": "probabilidade com resultados equiprováveis"
+    },
+    {
+     "f": "P(Ā) = 1 − P(A)",
+     "d": "complemento; use para “pelo menos um”"
+    },
+    {
+     "f": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+     "d": "regra da soma (união de eventos)"
+    },
+    {
+     "f": "P(A | B) = P(A ∩ B)/P(B)",
+     "d": "probabilidade condicional"
+    },
+    {
+     "f": "P(k) = C<sub>n,k</sub>·p<sup>k</sup>·(1 − p)<sup>n−k</sup>",
+     "d": "exatamente k sucessos em n tentativas independentes"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Lançam-se dois dados honestos. Qual a probabilidade de a soma ser 7? E de ser pelo menos 10?",
+     "r": "Passo 1: Ω tem 6·6 = 36 pares ordenados equiprováveis. Passo 2: soma 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1), 6 casos, P = 6/36 = 1/6. Passo 3: soma ≥ 10: (4,6), (6,4), (5,5), (5,6), (6,5), (6,6), também 6 casos, P = 1/6."
+    },
+    {
+     "q": "Uma doença atinge 1% da população. Um exame dá positivo em 90% dos doentes e em 5% dos sadios. Uma pessoa testou positivo. Qual a probabilidade de estar doente?",
+     "r": "Passo 1: P(doente e +) = 0,01·0,90 = 0,009. Passo 2: P(sadio e +) = 0,99·0,05 = 0,0495. Passo 3: P(+) = 0,009 + 0,0495 = 0,0585. Passo 4: P(doente | +) = 0,009/0,0585 ≈ 0,154, ou seja, cerca de 15,4%."
+    }
+   ],
+   "erros": [
+    "Tratar como equiprováveis resultados que não são (como as somas de dois dados). Conte sempre no espaço amostral em que os resultados elementares têm a mesma chance.",
+    "Esquecer de descontar a interseção na união, ou multiplicar probabilidades de eventos que não são independentes (como retiradas sem reposição).",
+    "Confundir P(A | B) com P(B | A): a chance de dar positivo sendo doente (90%) é muito diferente da chance de ser doente dado o positivo (≈ 15%)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Retira-se uma carta de um baralho comum de 52 cartas. Qual a probabilidade de ser de copas ou um rei?",
+     "r": "13/52 + 4/52 − 1/52 = 16/52 = 4/13 ≈ 30,8%."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma urna tem 5 bolas azuis e 3 vermelhas. Retiram-se duas bolas, sem reposição. Qual a probabilidade de ambas serem azuis?",
+     "r": "5/8 · 4/7 = 20/56 = 5/14 ≈ 35,7%. (Pela contagem: C<sub>5,2</sub>/C<sub>8,2</sub> = 10/28 = 5/14.)"
+    },
+    {
+     "nivel": "difícil",
+     "q": "Qual a probabilidade de obter pelo menos um 6 em 4 lançamentos de um dado honesto?",
+     "r": "Complemento: P(nenhum 6) = (5/6)<sup>4</sup> = 625/1296. Logo P = 1 − 625/1296 = 671/1296 ≈ 51,8%."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Em uma turma de 40 alunos, 25 dizem gostar de física, 18 de química e 10 gostam das duas disciplinas. Sorteando-se um aluno ao acaso, a probabilidade de que ele não goste de nenhuma das duas é:",
+     "alts": [
+      "3/40",
+      "33/40",
+      "7/40",
+      "15/40",
+      "1/4"
+     ],
+     "c": 2,
+     "com": "Gostam de pelo menos uma: 25 + 18 − 10 = 33. Não gostam de nenhuma: 40 − 33 = 7, logo 7/40 = 17,5%. Quem esquece de descontar a interseção soma 43 > 40, sinal claro de erro."
+    },
+    {
+     "q": "Um casal planeja ter três filhos. Supondo que cada nascimento tenha probabilidades iguais de ser menino ou menina, independentemente dos demais, a probabilidade de o casal ter exatamente duas meninas é:",
+     "alts": [
+      "1/2",
+      "1/4",
+      "2/3",
+      "3/8",
+      "1/8"
+     ],
+     "c": 3,
+     "com": "Lei binomial: C<sub>3,2</sub>·(1/2)<sup>2</sup>·(1/2) = 3/8. As sequências favoráveis são MMH, MHM e HMM entre 8 possíveis. A resposta 1/4 vem de esquecer as diferentes ordens."
+    },
+    {
+     "q": "Uma doença afeta 2% de uma população. Um teste detecta 95% dos doentes, mas também dá positivo para 10% das pessoas sadias. Uma pessoa dessa população fez o teste e o resultado foi positivo. A probabilidade de ela ter a doença é, aproximadamente:",
+     "alts": [
+      "16%",
+      "95%",
+      "90%",
+      "2%",
+      "50%"
+     ],
+     "c": 0,
+     "com": "P(doente e +) = 0,02·0,95 = 0,019; P(sadio e +) = 0,98·0,10 = 0,098. P(doente | +) = 0,019/0,117 ≈ 16%. 95% é P(+ | doente), a confusão clássica entre as duas condicionais."
+    },
+    {
+     "q": "A previsão do tempo para um fim de semana dá 30% de chance de chuva no sábado e 40% no domingo, e considera os dois dias independentes. A probabilidade de chover em pelo menos um dos dois dias é:",
+     "alts": [
+      "70%",
+      "12%",
+      "42%",
+      "50%",
+      "58%"
+     ],
+     "c": 4,
+     "com": "Complemento: P(não chover nos dois) = 0,7·0,6 = 0,42, logo P(chover em pelo menos um) = 1 − 0,42 = 0,58. Somar dá 70%, que conta duas vezes a chance de chover nos dois dias (12%)."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Probabilidade com casos equiprováveis",
+     "v": "P(A) = favoráveis/possíveis"
+    },
+    {
+     "f": "Atalho para “pelo menos um”",
+     "v": "1 − P(nenhum)"
+    },
+    {
+     "f": "P(A ∪ B)",
+     "v": "P(A) + P(B) − P(A ∩ B)"
+    },
+    {
+     "f": "Quando A e B são independentes?",
+     "v": "Quando P(A ∩ B) = P(A)·P(B)."
+    },
+    {
+     "f": "Chance de soma 7 com dois dados",
+     "v": "6/36 = 1/6 (a soma mais provável)."
+    }
+   ],
+   "le": "Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulo de Probabilidade (probabilidade condicional, independência e distribuição binomial).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Hazzan, S. Fundamentos de Matemática Elementar, vol. 5: Combinatória, Probabilidade. Atual, capítulo Probabilidade"
+    },
+    {
+     "tipo": "livro",
+     "t": "Lima, E. L.; Carvalho, P. C. P.; Wagner, E.; Morgado, A. C. A Matemática do Ensino Médio, vol. 2. SBM (Coleção do Professor de Matemática), capítulo Probabilidade"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Portal da OBMEP. Módulo Introdução à Probabilidade",
+     "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=46"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Portal da OBMEP. Módulo Probabilidade Condicional (inclui a lei binomial)",
+     "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=47"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Contemporary Mathematics, seção 7.9 Conditional Probability and the Multiplication Rule",
+     "url": "https://openstax.org/books/contemporary-mathematics/pages/7-9-conditional-probability-and-the-multiplication-rule"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Estatística básica: médias, mediana, moda, desvio padrão e gráficos",
+   "min": 26,
+   "intro": "Todo experimento de laboratório, pesquisa eleitoral ou boletim de notas gera uma lista de números que precisa ser resumida. A estatística descritiva faz isso com poucas medidas, de centro e de dispersão, e com gráficos que, bem lidos, mostram o essencial e, mal lidos, enganam. O ENEM cobra as duas coisas.",
+   "secoes": [
+    {
+     "h": "A ideia: resumir uma lista em poucos números",
+     "p": [
+      "Diante de uma lista de dados, as duas perguntas naturais são: <b>em torno de que valor</b> os dados se concentram e <b>quão espalhados</b> eles estão. As medidas de tendência central (média, mediana, moda) respondem à primeira; as medidas de dispersão (amplitude, variância, desvio padrão) respondem à segunda. Só uma delas nunca basta: as turmas com notas 5, 5, 5, 5 e 2, 4, 6, 8 têm a mesma média 5, mas são muito diferentes.",
+      "Antes de calcular, organize. Uma <b>tabela de frequências</b> lista cada valor (ou faixa de valores) e quantas vezes ele aparece, a frequência absoluta; dividindo pelo total, você obtém a frequência relativa, normalmente em porcentagem. Para dados numéricos muito variados, como alturas ou salários, agrupe em <b>classes</b> (faixas de mesmo tamanho).",
+      "Uma distinção que aparece em provas: <b>população</b> é o conjunto inteiro de interesse, <b>amostra</b> é a parte efetivamente observada. Pesquisas eleitorais entrevistam alguns milhares de eleitores (amostra) para estimar o comportamento de milhões (população), e a qualidade da estimativa depende de a amostra ser escolhida ao acaso. Antes de calcular, veja também o tipo de variável. “Tipo sanguíneo” e “meio de transporte” são <b>qualitativas</b>: só faz sentido contar frequências e falar em moda. “Altura” e “nota” são <b>quantitativas</b>: média, mediana e desvio padrão fazem sentido. Calcular a “média do tipo sanguíneo” é um erro de categoria, e questões conceituais exploram isso."
+     ]
+    },
+    {
+     "h": "Média, mediana e moda",
+     "p": [
+      "A <b>média aritmética</b> é a soma dos valores dividida pela quantidade: <span class=\"f\">x̄ = (x<sub>1</sub> + … + x<sub>n</sub>)/n</span>. Ela é o “ponto de equilíbrio” dos dados. Quando os valores têm importâncias diferentes, usa-se a <b>média ponderada</b>, <span class=\"f\">x̄ = Σ p<sub>i</sub>x<sub>i</sub> / Σ p<sub>i</sub></span>: provas com pesos, médias de turmas de tamanhos diferentes, ou uma tabela de frequências, em que o peso de cada valor é sua frequência.",
+      "A <b>mediana</b> é o valor do meio da lista <b>ordenada</b>. Com n ímpar, é o termo de posição (n + 1)/2; com n par, é a média dos dois termos centrais. A <b>moda</b> é o valor mais frequente, e pode não existir ou haver mais de uma. Em 4, 7, 7, 8, 9, 10, 11, a média é 56/7 = 8, a mediana é 8 (4º termo) e a moda é 7.",
+      "Qual usar? A média é sensível a valores extremos; a mediana não. Se numa empresa nove pessoas ganham R$ 3 000 e o dono ganha R$ 100 000, a média salarial é R$ 12 700, valor que ninguém ali recebe, enquanto a mediana, R$ 3 000, descreve bem o funcionário típico. Por isso estatísticas de renda costumam usar a mediana. A moda é a única que faz sentido para dados não numéricos, como a cor de carro mais vendida. Com tabela de frequências, a mediana sai das <b>frequências acumuladas</b>: vá somando as frequências até passar da metade do total. Com 15 dados, a mediana é o 8º valor; se as linhas acumulam 2, 6, 11, 14 e 15 dados, o 8º valor está na terceira linha, e é ela que dá a mediana."
+     ]
+    },
+    {
+     "h": "Dispersão: variância e desvio padrão",
+     "p": [
+      "A medida mais simples de dispersão é a <b>amplitude</b>, maior valor menos menor valor, mas ela só olha os extremos. Para usar todos os dados, mede-se quanto cada valor se afasta da média, o <b>desvio</b> x<sub>i</sub> − x̄. A soma dos desvios é sempre zero (os positivos compensam os negativos), então elevamos ao quadrado antes de fazer a média: essa é a <b>variância</b>, <span class=\"f\">σ² = Σ(x<sub>i</sub> − x̄)²/n</span>.",
+      "A variância tem a unidade ao quadrado (notas², m²/s⁴), o que atrapalha a interpretação. Tirando a raiz, obtemos o <b>desvio padrão</b> <span class=\"f\">σ = √σ²</span>, na mesma unidade dos dados. Em 4, 7, 7, 8, 9, 10, 11 (média 8), os desvios ao quadrado são 16, 1, 1, 0, 1, 4, 9, somando 32: σ² = 32/7 ≈ 4,57 e σ ≈ 2,14. Em muitos livros e calculadoras, para <i>amostras</i>, divide-se por n − 1 em vez de n; no ensino médio, salvo aviso, use n.",
+      "Duas propriedades valem ouro em questão conceitual. Somar uma constante a todos os dados desloca a média pela mesma constante e <b>não muda</b> o desvio padrão (todos andam juntos). Multiplicar todos os dados por uma constante k multiplica a média e o desvio padrão por |k|. Num grupo com dados muito concentrados, o desvio padrão é pequeno, e o grupo é chamado de <b>homogêneo</b>. Uma leitura útil do desvio padrão vem das distribuições em forma de sino, como alturas de pessoas ou erros de medida: cerca de 68% dos dados ficam a menos de 1 desvio padrão da média e cerca de 95% a menos de 2. Se a altura média de um grupo é 1,70 m, com desvio padrão de 0,08 m, cerca de 95% das pessoas medem entre 1,54 m e 1,86 m."
+     ]
+    },
+    {
+     "h": "Gráficos e uma aplicação de laboratório",
+     "p": [
+      "<b>Gráfico de barras</b> compara quantidades entre categorias; <b>histograma</b> é o de barras para classes numéricas contíguas; <b>gráfico de linhas</b> mostra evolução no tempo; <b>gráfico de setores</b> (pizza) mostra partes de um todo, e o ângulo de cada setor é 360° vezes a frequência relativa: 25% vira 90°, 20% vira 72°. Ao ler qualquer gráfico, comece pelo título, pelas unidades dos eixos e pela escala.",
+      "A pegadinha mais comum é o <b>eixo vertical que não começa em zero</b>: duas barras de 98 e 102 parecem muito diferentes se o eixo vai de 95 a 105, mas a diferença real é de 4%. Outra é comparar valores absolutos quando o certo seria comparar proporções (por exemplo, número de casos de uma doença em cidades de tamanhos muito diferentes).",
+      "No laboratório, ninguém confia numa medida só. Suponha cinco medidas da aceleração da gravidade: 9,78; 9,82; 9,80; 9,85 e 9,75 m/s². A média é 9,80 m/s², e o desvio padrão (dividindo por n) é cerca de 0,034 m/s². Relata-se algo como g = (9,80 ± 0,03) m/s²: a média é a melhor estimativa e o desvio padrão indica o tamanho típico das flutuações. Toda ciência experimental, da física à astronomia, usa essas mesmas duas medidas. Em controle de qualidade, uma fábrica de parafusos com diâmetro médio de 6,00 mm e desvio padrão de 0,02 mm sabe que uma peça de 6,10 mm está 5 desvios padrão acima da média: algo praticamente impossível com o processo funcionando bem, e portanto sinal de máquina desregulada. Medir a distância até a média em unidades de desvio padrão é a forma mais rápida de dizer se um valor é comum ou estranho."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "x̄ = (x<sub>1</sub> + x<sub>2</sub> + … + x<sub>n</sub>)/n",
+     "d": "média aritmética"
+    },
+    {
+     "f": "x̄ = Σ p<sub>i</sub>x<sub>i</sub> / Σ p<sub>i</sub>",
+     "d": "média ponderada (pesos ou frequências)"
+    },
+    {
+     "f": "σ² = Σ(x<sub>i</sub> − x̄)²/n",
+     "d": "variância (média dos quadrados dos desvios)"
+    },
+    {
+     "f": "σ = √σ²",
+     "d": "desvio padrão, na mesma unidade dos dados"
+    },
+    {
+     "f": "ângulo do setor = 360°·f<sub>r</sub>",
+     "d": "gráfico de setores, com f<sub>r</sub> a frequência relativa"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Para os dados 4, 7, 7, 8, 9, 10, 11, calcule média, mediana, moda e desvio padrão.",
+     "r": "Passo 1: média = 56/7 = 8. Passo 2: a lista já está ordenada e n = 7, logo a mediana é o 4º termo, 8. Passo 3: moda = 7 (aparece duas vezes). Passo 4: desvios −4, −1, −1, 0, 1, 2, 3; quadrados 16, 1, 1, 0, 1, 4, 9, soma 32. σ² = 32/7 ≈ 4,57 e σ ≈ 2,14."
+    },
+    {
+     "q": "Um aluno tirou 6,0 na prova 1 (peso 2), 8,0 na prova 2 (peso 3) e 5,0 na prova 3 (peso 5). Qual a média final?",
+     "r": "Passo 1: soma ponderada: 6·2 + 8·3 + 5·5 = 12 + 24 + 25 = 61. Passo 2: soma dos pesos: 2 + 3 + 5 = 10. Passo 3: média = 61/10 = 6,1. A média simples daria 6,33, mais alta, porque a nota baixa tem o maior peso."
+    }
+   ],
+   "erros": [
+    "Calcular a mediana sem ordenar os dados. O “termo do meio” só faz sentido na lista ordenada.",
+    "Fazer a média simples de médias de grupos de tamanhos diferentes. Pondere pelo número de elementos de cada grupo.",
+    "Achar que somar uma constante a todos os dados muda o desvio padrão. Muda só a média; o espalhamento continua o mesmo."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Determine a mediana de 3, 9, 1, 7, 5, 12.",
+     "r": "Ordenando: 1, 3, 5, 7, 9, 12. Com n = 6, a mediana é a média dos termos centrais: (5 + 7)/2 = 6."
+    },
+    {
+     "nivel": "médio",
+     "q": "A média de 20 alunos numa prova foi 6,5. Um aluno que faltou fez a prova depois e tirou 9,0. Qual a nova média da turma?",
+     "r": "Soma inicial: 20·6,5 = 130. Nova soma: 139, com 21 alunos. Média = 139/21 ≈ 6,62."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Calcule o desvio padrão dos conjuntos A = {5, 5, 5, 5} e B = {2, 4, 6, 8} e compare.",
+     "r": "Ambos têm média 5. Em A todos os desvios são 0, então σ = 0. Em B os desvios são −3, −1, 1, 3, quadrados 9, 1, 1, 9, soma 20; σ² = 20/4 = 5 e σ = √5 ≈ 2,24. Mesma média, dispersões muito diferentes: A é homogêneo."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um time disputou 15 jogos e o número de gols marcados por partida está na tabela: 0 gol em 3 jogos; 1 gol em 5 jogos; 2 gols em 4 jogos; 3 gols em 2 jogos; 4 gols em 1 jogo. A média, a mediana e a moda do número de gols por jogo são, respectivamente:",
+     "alts": [
+      "1,53; 2; 1",
+      "2; 1; 5",
+      "1,53; 1; 5",
+      "1,53; 1; 1",
+      "2; 2; 1"
+     ],
+     "c": 3,
+     "com": "Total de gols: 0·3 + 1·5 + 2·4 + 3·2 + 4·1 = 23, média 23/15 ≈ 1,53. Ordenando os 15 valores, o 8º é 1 (posições 4 a 8 valem 1): mediana 1. Moda: 1 gol, o valor mais frequente. A pegadinha é dar como moda a frequência (5), e não o valor."
+    },
+    {
+     "q": "Em um gráfico de setores sobre o meio de transporte de um grupo de estudantes, o setor correspondente a “bicicleta” tem ângulo central de 72°. A porcentagem de estudantes que usam bicicleta é:",
+     "alts": [
+      "72%",
+      "20%",
+      "36%",
+      "25%",
+      "18%"
+     ],
+     "c": 1,
+     "com": "72°/360° = 0,2 = 20%. Ler o ângulo direto como porcentagem (72%) é o erro que a questão quer pegar."
+    },
+    {
+     "q": "Todos os funcionários de uma empresa recebem um abono fixo de R$ 200,00 no salário. Em relação à média e ao desvio padrão dos salários antes do abono, é correto afirmar que:",
+     "alts": [
+      "a média e o desvio padrão aumentam R$ 200,00",
+      "a média aumenta R$ 200,00 e o desvio padrão dobra",
+      "a média não muda e o desvio padrão aumenta R$ 200,00",
+      "a média e o desvio padrão não mudam",
+      "a média aumenta R$ 200,00 e o desvio padrão não muda"
+     ],
+     "c": 4,
+     "com": "Somar a mesma constante a todos desloca a média pelo mesmo valor, mas os desvios x<sub>i</sub> − x̄ continuam iguais, logo o desvio padrão não muda. Ele só mudaria com um reajuste percentual, que multiplica todos os salários."
+    },
+    {
+     "q": "Numa escola, a turma A, com 30 alunos, teve média 7,0 em uma avaliação, e a turma B, com 20 alunos, teve média 6,0. A média das duas turmas juntas é:",
+     "alts": [
+      "6,5",
+      "6,4",
+      "6,6",
+      "6,8",
+      "7,0"
+     ],
+     "c": 2,
+     "com": "Média ponderada: (30·7 + 20·6)/50 = (210 + 120)/50 = 330/50 = 6,6. A média simples das médias (6,5) ignora que a turma A tem mais alunos."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Mediana com n par",
+     "v": "Média dos dois termos centrais da lista ordenada."
+    },
+    {
+     "f": "Qual medida de centro é robusta a valores extremos?",
+     "v": "A mediana."
+    },
+    {
+     "f": "Fórmula da variância (população)",
+     "v": "σ² = Σ(x<sub>i</sub> − x̄)²/n"
+    },
+    {
+     "f": "Somar k a todos os dados muda o desvio padrão?",
+     "v": "Não; só a média aumenta k."
+    },
+    {
+     "f": "Ângulo de um setor de 25% num gráfico de pizza",
+     "v": "0,25·360° = 90°"
+    }
+   ],
+   "le": "Iezzi, Hazzan & Degenszajn, Fundamentos de Matemática Elementar, vol. 11, parte de Estatística Descritiva (medidas de centralidade e de dispersão, gráficos).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Hazzan, S.; Degenszajn, D. Fundamentos de Matemática Elementar, vol. 11: Matemática Comercial, Matemática Financeira, Estatística Descritiva. Atual, parte Estatística Descritiva (medidas de centralidade e de dispersão)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Lima, E. L.; Carvalho, P. C. P.; Wagner, E.; Morgado, A. C. A Matemática do Ensino Médio, vol. 2. SBM (Coleção do Professor de Matemática), capítulo Médias"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Portal da OBMEP. Módulo Estatística Básica I (medidas de posição e de dispersão)",
+     "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=99"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Portal da OBMEP. Módulo Noções Básicas de Estatística",
+     "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=64"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Contemporary Mathematics, seção 8.4 Range and Standard Deviation",
+     "url": "https://openstax.org/books/contemporary-mathematics/pages/8-4-range-and-standard-deviation"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Matemática financeira: porcentagem, juros simples e compostos",
+   "min": 25,
+   "intro": "Desconto na loja, reajuste de salário, inflação, financiamento, rendimento da poupança: tudo é porcentagem aplicada uma ou várias vezes. Esta aula fecha o curso ligando porcentagem às progressões: juros simples formam uma PA, juros compostos formam uma PG, e entender isso evita os erros mais caros, na prova e na vida.",
+   "secoes": [
+    {
+     "h": "A ideia: porcentagem como fator multiplicativo",
+     "p": [
+      "Porcentagem é uma razão de denominador 100: 15% = 15/100 = 0,15. Calcular 15% de R$ 80 é fazer 0,15·80 = R$ 12. Até aqui, nada novo. O salto de qualidade vem quando você passa a pensar em <b>fatores</b>: aumentar 15% é multiplicar por 1,15; descontar 15% é multiplicar por 0,85. Em geral, uma variação de i (na forma decimal) corresponde ao fator <span class=\"f\">1 + i</span>, com i negativo para descontos.",
+      "A vantagem dos fatores aparece nas variações sucessivas: elas se <b>multiplicam</b>, não se somam. Dois aumentos de 10% dão 1,1·1,1 = 1,21, ou seja, 21% e não 20%. Um aumento de 20% seguido de um desconto de 20% dá 1,2·0,8 = 0,96: o preço final é 4% <i>menor</i> que o inicial, porque o desconto incide sobre um valor já aumentado.",
+      "Para descobrir a variação percentual entre dois valores, divida o final pelo inicial: se um produto foi de R$ 50 para R$ 65, o fator é 65/50 = 1,3, um aumento de 30%. Para desfazer um aumento, divida pelo fator: depois de subir 25%, um preço precisa cair 1 − 1/1,25 = 20% para voltar ao valor original, e não 25%. Outra armadilha frequente é a diferença entre <b>pontos percentuais</b> e porcentagem. Se a taxa de desemprego passa de 8% para 10%, ela subiu 2 pontos percentuais, mas aumentou 25% em termos relativos (10/8 = 1,25). Manchetes que confundem as duas coisas são material típico de questões de interpretação do ENEM."
+     ]
+    },
+    {
+     "h": "Juros simples",
+     "p": [
+      "Quem empresta dinheiro cobra um aluguel por ele: os <b>juros</b>. Os elementos são o <b>capital</b> C (valor inicial), a <b>taxa</b> i (porcentagem por período) e o <b>tempo</b> t (número de períodos), com o <b>montante</b> M = C + J sendo o valor final. A taxa e o tempo precisam estar na <b>mesma unidade</b>: taxa mensal com tempo em meses, taxa anual com tempo em anos.",
+      "Nos <b>juros simples</b>, o juro de cada período é sempre calculado sobre o capital inicial, então é o mesmo em todos os períodos: <span class=\"f\">J = C·i·t</span> e <span class=\"f\">M = C·(1 + i·t)</span>. Os montantes ao fim de cada período formam uma <b>PA</b> de razão C·i, e o gráfico de M em função de t é uma reta.",
+      "Juros simples aparecem em situações de curto prazo e em muitos problemas de vestibular, como multas por atraso calculadas proporcionalmente aos dias. Por exemplo, R$ 5 000 a 2% ao mês durante 6 meses rendem J = 5 000·0,02·6 = R$ 600, montante de R$ 5 600. Inverter a fórmula também cai: para ter R$ 6 000 daqui a 10 meses, a juros simples de 2% ao mês, o capital necessário é C = 6 000/(1 + 0,02·10) = 6 000/1,2 = R$ 5 000."
+     ]
+    },
+    {
+     "h": "Juros compostos e taxas equivalentes",
+     "p": [
+      "Nos <b>juros compostos</b>, os juros de cada período são incorporados ao capital e passam a render também, os famosos “juros sobre juros”. A cada período o montante é multiplicado pelo fator 1 + i, então <span class=\"f\">M = C·(1 + i)<sup>t</sup></span>. Os montantes formam uma <b>PG</b> de razão 1 + i, e o crescimento é exponencial. Com os mesmos R$ 5 000 a 2% ao mês por 6 meses: M = 5 000·1,02<sup>6</sup> ≈ R$ 5 630,81, ou R$ 30,81 a mais que nos juros simples.",
+      "No curto prazo a diferença é pequena; no longo prazo é enorme. Para saber em quanto tempo um capital dobra a 1% ao mês, resolva 1,01<sup>t</sup> = 2 com logaritmos: t = log 2/log 1,01 ≈ 69,7 meses, quase 6 anos. Uma regra prática de bolso, a “regra do 72”, estima o tempo de duplicação como 72 dividido pela taxa em porcentagem: 72/1 = 72 meses, bem perto.",
+      "Taxas em unidades diferentes se convertem por <b>equivalência</b>, não por proporção: <span class=\"f\">(1 + i<sub>anual</sub>) = (1 + i<sub>mensal</sub>)<sup>12</sup></span>. Uma taxa de 1% ao mês equivale a 1,01<sup>12</sup> − 1 ≈ 12,68% ao ano, e não 12%. Uma dívida de cartão a 3% ao mês vira 1,03<sup>12</sup> − 1 ≈ 42,6% ao ano. É por isso que taxas mensais aparentemente pequenas pesam tanto. No ENEM, o enunciado costuma fornecer potências ou logaritmos prontos, como 1,1<sup>5</sup> ≈ 1,61 ou log 2 ≈ 0,30, e espera que você monte a equação certa em vez de fazer contas longas. Sabendo que 1,1<sup>5</sup> ≈ 1,61, um capital a 10% ao ano chega a cerca de 1,61 vez o valor inicial em 5 anos e, como 1,61² ≈ 2,59, a cerca de 2,59 vezes em 10 anos."
+     ]
+    },
+    {
+     "h": "Aplicações: inflação, poder de compra e crescimento",
+     "p": [
+      "<b>Inflação</b> é o aumento geral de preços, e também funciona com fatores. Se os preços sobem 5% num ano e o salário sobe 3%, o poder de compra é multiplicado por 1,03/1,05 ≈ 0,981: perda de cerca de 1,9%, não de exatamente 2%. A divisão dos fatores, e não a subtração das taxas, dá o <b>ganho real</b>.",
+      "A mesma matemática descreve fenômenos naturais. Uma população que cresce 2% ao ano segue P = P<sub>0</sub>·1,02<sup>t</sup>; uma substância radioativa que perde metade da massa a cada meia-vida segue m = m<sub>0</sub>·(1/2)<sup>t/T</sup>, que é um “juro composto negativo”. Entender juros compostos é entender crescimento e decaimento exponencial em qualquer área.",
+      "Na hora da decisão, compare sempre as alternativas na mesma unidade de tempo e com o mesmo regime de juros. Um desconto à vista pode valer mais do que parcelar “sem juros”, e uma aplicação que rende pouco por mês pode render bastante em muitos anos. Ler o problema identificando C, i, t e o regime (simples ou composto) resolve a maior parte das questões. Em engenharia e economia, a mesma fórmula traz valores do futuro para o presente: um pagamento de R$ 1 100 daqui a um ano, com juros de 10% ao ano, vale hoje 1 100/1,1 = R$ 1 000. Esse <b>valor presente</b> é o que permite comparar um preço à vista com um parcelado: cada parcela futura é dividida pelo fator de juros do seu prazo antes de somar."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "valor final = valor inicial·(1 + i)",
+     "d": "variação percentual como fator (i &lt; 0 para desconto)"
+    },
+    {
+     "f": "J = C·i·t,  M = C·(1 + i·t)",
+     "d": "juros simples: montantes em PA"
+    },
+    {
+     "f": "M = C·(1 + i)<sup>t</sup>",
+     "d": "juros compostos: montantes em PG"
+    },
+    {
+     "f": "1 + i<sub>a</sub> = (1 + i<sub>m</sub>)<sup>12</sup>",
+     "d": "taxas equivalentes, mensal e anual, em juros compostos"
+    },
+    {
+     "f": "fator real = (1 + i<sub>nominal</sub>)/(1 + i<sub>inflação</sub>)",
+     "d": "ganho ou perda real descontada a inflação"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Aplicam-se R$ 5 000,00 a 2% ao mês durante 6 meses. Compare o montante a juros simples e a juros compostos.",
+     "r": "Passo 1: simples: J = 5 000·0,02·6 = 600, M = R$ 5 600,00. Passo 2: compostos: M = 5 000·1,02<sup>6</sup>; 1,02<sup>6</sup> ≈ 1,126162, então M ≈ R$ 5 630,81. Passo 3: diferença ≈ R$ 30,81 a favor dos compostos, que crescerá cada vez mais com o tempo."
+    },
+    {
+     "q": "Um preço sofre um aumento de 20% e, em seguida, um desconto de 20%. Qual a variação total?",
+     "r": "Passo 1: fatores: 1,20 e 0,80. Passo 2: fator total: 1,20·0,80 = 0,96. Passo 3: o preço final é 96% do inicial, uma queda de 4%. O desconto incide sobre o valor já aumentado, por isso não volta ao original."
+    }
+   ],
+   "erros": [
+    "Somar porcentagens sucessivas. Aumentos de 10% e 10% dão 21%; multiplique os fatores.",
+    "Converter taxa composta por proporção: 1% ao mês não é 12% ao ano em juros compostos, e sim cerca de 12,68%.",
+    "Misturar unidades de taxa e tempo (taxa anual com tempo em meses). Converta antes de usar a fórmula."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um produto custa R$ 80,00 e está com 15% de desconto. Qual o preço final?",
+     "r": "80·0,85 = R$ 68,00."
+    },
+    {
+     "nivel": "médio",
+     "q": "O preço de um produto subiu 25%. Que desconto percentual faz o preço voltar ao valor original?",
+     "r": "Fator do aumento: 1,25. Para voltar, o fator precisa ser 1/1,25 = 0,8, ou seja, desconto de 20%."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma dívida de R$ 2 000,00 é corrigida a juros compostos de 3% ao mês. Qual o valor após 12 meses e qual a taxa anual equivalente?",
+     "r": "M = 2 000·1,03<sup>12</sup> ≈ 2 000·1,425761 ≈ R$ 2 851,52. Taxa anual equivalente: 1,03<sup>12</sup> − 1 ≈ 42,58%, bem acima dos 36% que a conta proporcional sugeriria."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Uma loja faz a promoção “leve 3, pague 2” para um produto de preço unitário fixo. Para quem leva 3 unidades, o desconto efetivo sobre o preço de cada unidade é de, aproximadamente:",
+     "alts": [
+      "25%",
+      "30%",
+      "50%",
+      "66,7%",
+      "33,3%"
+     ],
+     "c": 4,
+     "com": "Paga-se 2 preços por 3 unidades: cada unidade sai por 2/3 do preço, desconto de 1/3 ≈ 33,3%. Quem pensa em “uma de graça a cada duas pagas” pode marcar 50%, que seria o desconto sobre as unidades pagas, não sobre cada unidade levada."
+    },
+    {
+     "q": "O preço da passagem de ônibus de uma cidade foi reajustado em 10% em janeiro e novamente em 10% em julho, sobre o valor já reajustado. O aumento acumulado no ano foi de:",
+     "alts": [
+      "20%",
+      "11%",
+      "22%",
+      "21%",
+      "10%"
+     ],
+     "c": 3,
+     "com": "Fator acumulado: 1,1·1,1 = 1,21, aumento de 21%. O segundo reajuste incide sobre um valor maior, por isso o total passa de 20%."
+    },
+    {
+     "q": "Um capital de R$ 1 000,00 é aplicado por 3 anos à taxa de 10% ao ano. A diferença entre o montante obtido a juros compostos e o obtido a juros simples é:",
+     "alts": [
+      "R$ 0,00",
+      "R$ 30,00",
+      "R$ 31,00",
+      "R$ 33,00",
+      "R$ 331,00"
+     ],
+     "c": 2,
+     "com": "Compostos: 1 000·1,1<sup>3</sup> = R$ 1 331,00. Simples: 1 000·(1 + 0,1·3) = R$ 1 300,00. Diferença: R$ 31,00, que são justamente os “juros sobre juros”. 331 é o juro composto total, não a diferença."
+    },
+    {
+     "q": "Em um ano, a inflação foi de 5% e um trabalhador teve o salário reajustado em 3%. Em relação ao poder de compra do início do ano, esse trabalhador teve:",
+     "alts": [
+      "perda de cerca de 1,9%",
+      "perda de exatamente 2%",
+      "ganho de 2%",
+      "perda de 8%",
+      "nenhuma perda"
+     ],
+     "c": 0,
+     "com": "Fator real: 1,03/1,05 ≈ 0,981, ou seja, perda de cerca de 1,9%. Subtrair as taxas (3% − 5% = −2%) é só uma aproximação; o ENEM costuma cobrar a conta pelos fatores."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Aumento de i% como fator",
+     "v": "Multiplicar por (1 + i/100)."
+    },
+    {
+     "f": "Dois aumentos de 10% equivalem a",
+     "v": "1,1·1,1 = 1,21 → 21%"
+    },
+    {
+     "f": "Montante a juros compostos",
+     "v": "M = C·(1 + i)<sup>t</sup>"
+    },
+    {
+     "f": "1% ao mês equivale a quanto ao ano (compostos)?",
+     "v": "≈ 12,68% (1,01<sup>12</sup> − 1)"
+    },
+    {
+     "f": "Juros simples e compostos formam que sequências?",
+     "v": "Simples: PA. Compostos: PG."
+    }
+   ],
+   "le": "Iezzi, Hazzan & Degenszajn, Fundamentos de Matemática Elementar, vol. 11, partes de Matemática Comercial (porcentagem) e Matemática Financeira (juros simples e compostos).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Hazzan, S.; Degenszajn, D. Fundamentos de Matemática Elementar, vol. 11: Matemática Comercial, Matemática Financeira, Estatística Descritiva. Atual, partes Matemática Comercial (porcentagem) e Matemática Financeira (juros simples e compostos)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Lima, E. L.; Carvalho, P. C. P.; Wagner, E.; Morgado, A. C. A Matemática do Ensino Médio, vol. 2. SBM (Coleção do Professor de Matemática), capítulo Matemática Financeira"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Portal da OBMEP. Módulo Matemática Financeira",
+     "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=90"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Portal da OBMEP. Módulo Porcentagem e Juros",
+     "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=26"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Contemporary Mathematics, seção 6.4 Compound Interest",
+     "url": "https://openstax.org/books/contemporary-mathematics/pages/6-4-compound-interest"
+    }
+   ],
+   "video": ""
+  }
+ ]
+}

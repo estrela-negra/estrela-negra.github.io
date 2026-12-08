@@ -525,57 +525,57 @@
   }
 
   // ---------- Trilhas: mapas de constelação com pré-requisitos (estrutura inspirada em plataformas de vestibular, conteúdo nosso)
-  function D(c, mi) { return { c: c, mi: mi }; }
+  function D(sl) { for (var k = 0; k < DISC.length; k++) if (DISC[k].m.slug === sl) return { c: DISC[k].c, mi: DISC[k].mi }; return null; }
   var TRILHAS = [
     { id: "engenharia", t: "Engenharia · ciclo básico", s: "Os quatro primeiros semestres de qualquer engenharia: cálculo, álgebra, física com laboratório, estatística e métodos numéricos.", cols: ["1º semestre", "2º semestre", "3º semestre", "4º semestre"], n: [
-      { id: "pc", t: "Pré-cálculo", col: 0, d: D("matematica", 0) },
-      { id: "c1", t: "Cálculo I", col: 0, req: ["pc"], d: D("matematica", 1) },
-      { id: "ff", t: "Fundamentos de física", col: 0, d: D("fisica", 0) },
-      { id: "ga", t: "Geometria analítica e álgebra linear", col: 1, req: ["pc"], d: D("matematica", 3) },
-      { id: "c2", t: "Cálculo II e III", col: 1, req: ["c1"], d: D("matematica", 2) },
-      { id: "f1", t: "Física I · Mecânica", col: 1, req: ["c1", "ff"], d: D("fisica", 1) },
-      { id: "l1", t: "Física experimental I", col: 1, req: ["f1"] },
-      { id: "pe", t: "Probabilidade e estatística", col: 2, req: ["c1"] },
-      { id: "edo", t: "Equações diferenciais", col: 2, req: ["c2", "ga"], d: D("matematica", 4) },
-      { id: "f2", t: "Física II · Ondas e calor", col: 2, req: ["f1", "c2"], d: D("fisica", 2) },
-      { id: "l2", t: "Física experimental II", col: 2, req: ["l1", "f2"] },
-      { id: "cn", t: "Cálculo numérico", col: 3, req: ["c1", "ga"] },
-      { id: "f3", t: "Física III · Eletromagnetismo", col: 3, req: ["f1", "c2"], d: D("fisica", 3) },
-      { id: "l3", t: "Física experimental III", col: 3, req: ["l2", "f3"] }
+      { id: "pc", t: "Pré-cálculo", col: 0, d: D("pre-calculo") },
+      { id: "c1", t: "Cálculo I", col: 0, req: ["pc"], d: D("calculo-i") },
+      { id: "ff", t: "Fundamentos de física", col: 0, d: D("fundamentos-de-fisica") },
+      { id: "ga", t: "Geometria analítica e álgebra linear", col: 1, req: ["pc"], d: D("algebra-linear") },
+      { id: "c2", t: "Cálculo II e III", col: 1, req: ["c1"], d: D("calculo-ii-e-iii") },
+      { id: "f1", t: "Física I · Mecânica", col: 1, req: ["c1", "ff"], d: D("mecanica-fisica-i") },
+      { id: "l1", t: "Física experimental I", col: 1, req: ["f1"], d: D("fisica-experimental") },
+      { id: "pe", t: "Probabilidade e estatística", col: 2, req: ["c1"], d: D("probabilidade-e-estatistica") },
+      { id: "edo", t: "Equações diferenciais", col: 2, req: ["c2", "ga"], d: D("equacoes-diferenciais") },
+      { id: "f2", t: "Física II · Ondas e calor", col: 2, req: ["f1", "c2"], d: D("oscilacoes-ondas-e-calor-fisica-ii") },
+      { id: "l2", t: "Física experimental II", col: 2, req: ["l1", "f2"], d: D("fisica-experimental") },
+      { id: "cn", t: "Cálculo numérico", col: 3, req: ["c1", "ga"], d: D("calculo-numerico") },
+      { id: "f3", t: "Física III · Eletromagnetismo", col: 3, req: ["f1", "c2"], d: D("eletromagnetismo-fisica-iii") },
+      { id: "l3", t: "Física experimental III", col: 3, req: ["l2", "f3"], d: D("fisica-experimental") }
     ] },
     { id: "mat-medio", t: "Matemática · ensino médio e vestibular", s: "Da matemática básica à geometria analítica, na ordem em que um assunto apoia o outro.", cols: ["Base", "Funções", "Geometria", "Álgebra", "Contagem e dados"], n: [
-      { id: "mb", t: "Matemática básica", col: 0 },
-      { id: "cj", t: "Conjuntos", col: 0, req: ["mb"] },
-      { id: "fn", t: "Funções (1º e 2º grau)", col: 1, req: ["cj"], d: D("matematica", 0) },
-      { id: "md", t: "Módulo", col: 1, req: ["fn"] },
-      { id: "el", t: "Exponencial e logaritmo", col: 1, req: ["fn"], d: D("matematica", 0) },
-      { id: "tg", t: "Trigonometria", col: 2, req: ["fn"], d: D("matematica", 0) },
-      { id: "gp", t: "Geometria plana", col: 2, req: ["mb"] },
-      { id: "ge", t: "Geometria espacial", col: 2, req: ["gp"] },
-      { id: "gan", t: "Geometria analítica", col: 2, req: ["fn", "gp"], d: D("matematica", 0) },
-      { id: "sq", t: "Sequências e progressões", col: 3, req: ["fn"] },
-      { id: "mx", t: "Matrizes e sistemas lineares", col: 3, req: ["mb"], d: D("matematica", 3) },
-      { id: "cp", t: "Complexos e polinômios", col: 3, req: ["fn", "tg"] },
-      { id: "ac", t: "Análise combinatória", col: 4, req: ["mb"] },
-      { id: "pr", t: "Probabilidade", col: 4, req: ["ac"] },
-      { id: "es", t: "Estatística", col: 4, req: ["mb"] }
+      { id: "mb", t: "Matemática básica", col: 0, d: D("pre-calculo") },
+      { id: "cj", t: "Conjuntos", col: 0, req: ["mb"], d: D("pre-calculo") },
+      { id: "fn", t: "Funções (1º e 2º grau)", col: 1, req: ["cj"], d: D("pre-calculo") },
+      { id: "md", t: "Módulo", col: 1, req: ["fn"], d: D("pre-calculo") },
+      { id: "el", t: "Exponencial e logaritmo", col: 1, req: ["fn"], d: D("pre-calculo") },
+      { id: "tg", t: "Trigonometria", col: 2, req: ["fn"], d: D("pre-calculo") },
+      { id: "gp", t: "Geometria plana", col: 2, req: ["mb"], d: D("geometria-plana-e-espacial") },
+      { id: "ge", t: "Geometria espacial", col: 2, req: ["gp"], d: D("geometria-plana-e-espacial") },
+      { id: "gan", t: "Geometria analítica", col: 2, req: ["fn", "gp"], d: D("pre-calculo") },
+      { id: "sq", t: "Sequências e progressões", col: 3, req: ["fn"], d: D("combinatoria-probabilidade-e-sequencias") },
+      { id: "mx", t: "Matrizes e sistemas lineares", col: 3, req: ["mb"], d: D("algebra-linear") },
+      { id: "cp", t: "Complexos e polinômios", col: 3, req: ["fn", "tg"], d: D("pre-calculo") },
+      { id: "ac", t: "Análise combinatória", col: 4, req: ["mb"], d: D("combinatoria-probabilidade-e-sequencias") },
+      { id: "pr", t: "Probabilidade", col: 4, req: ["ac"], d: D("combinatoria-probabilidade-e-sequencias") },
+      { id: "es", t: "Estatística", col: 4, req: ["mb"], d: D("combinatoria-probabilidade-e-sequencias") }
     ] },
     { id: "fis-medio", t: "Física · ensino médio e vestibular", s: "Mecânica primeiro; depois calor, ondas, eletricidade e física moderna.", cols: ["Mecânica", "Energia e gravitação", "Calor e fluidos", "Ondas e óptica", "Eletricidade e moderna"], n: [
-      { id: "ci", t: "Cinemática", col: 0, d: D("fisica", 0) },
-      { id: "vt", t: "Vetores", col: 0, d: D("fisica", 0) },
-      { id: "dn", t: "Leis de Newton", col: 0, req: ["ci", "vt"], d: D("fisica", 0) },
-      { id: "en", t: "Trabalho e energia", col: 1, req: ["dn"], d: D("fisica", 0) },
-      { id: "qm", t: "Impulso e quantidade de movimento", col: 1, req: ["dn"], d: D("fisica", 1) },
-      { id: "gr", t: "Gravitação", col: 1, req: ["dn"], d: D("fisica", 1) },
-      { id: "hd", t: "Hidrostática", col: 2, req: ["dn"], d: D("fisica", 2) },
-      { id: "tm", t: "Termologia e calorimetria", col: 2, d: D("fisica", 2) },
-      { id: "td", t: "Termodinâmica", col: 2, req: ["tm", "en"], d: D("fisica", 2) },
-      { id: "on", t: "Ondulatória e som", col: 3, req: ["en"], d: D("fisica", 2) },
-      { id: "op", t: "Óptica geométrica", col: 3, req: ["on"] },
-      { id: "el", t: "Eletrostática", col: 4, req: ["dn"], d: D("fisica", 3) },
-      { id: "ed", t: "Eletrodinâmica", col: 4, req: ["el"], d: D("fisica", 3) },
-      { id: "mg", t: "Magnetismo e indução", col: 4, req: ["ed"], d: D("fisica", 3) },
-      { id: "fm", t: "Física moderna", col: 4, req: ["on", "mg"], d: D("fisica", 4) }
+      { id: "ci", t: "Cinemática", col: 0, d: D("fundamentos-de-fisica") },
+      { id: "vt", t: "Vetores", col: 0, d: D("fundamentos-de-fisica") },
+      { id: "dn", t: "Leis de Newton", col: 0, req: ["ci", "vt"], d: D("fundamentos-de-fisica") },
+      { id: "en", t: "Trabalho e energia", col: 1, req: ["dn"], d: D("fundamentos-de-fisica") },
+      { id: "qm", t: "Impulso e quantidade de movimento", col: 1, req: ["dn"], d: D("mecanica-fisica-i") },
+      { id: "gr", t: "Gravitação", col: 1, req: ["dn"], d: D("mecanica-fisica-i") },
+      { id: "hd", t: "Hidrostática", col: 2, req: ["dn"], d: D("fundamentos-de-fisica") },
+      { id: "tm", t: "Termologia e calorimetria", col: 2, d: D("fundamentos-de-fisica") },
+      { id: "td", t: "Termodinâmica", col: 2, req: ["tm", "en"], d: D("oscilacoes-ondas-e-calor-fisica-ii") },
+      { id: "on", t: "Ondulatória e som", col: 3, req: ["en"], d: D("oscilacoes-ondas-e-calor-fisica-ii") },
+      { id: "op", t: "Óptica geométrica", col: 3, req: ["on"], d: D("optica") },
+      { id: "el", t: "Eletrostática", col: 4, req: ["dn"], d: D("eletromagnetismo-fisica-iii") },
+      { id: "ed", t: "Eletrodinâmica", col: 4, req: ["el"], d: D("fundamentos-de-fisica") },
+      { id: "mg", t: "Magnetismo e indução", col: 4, req: ["ed"], d: D("eletromagnetismo-fisica-iii") },
+      { id: "fm", t: "Física moderna", col: 4, req: ["on", "mg"], d: D("fisica-moderna-fisica-iv") }
     ] }
   ];
   function noStatus(x) {
@@ -672,14 +672,47 @@
     main.innerHTML = h;
     var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
     extrasAula();
-    main.insertAdjacentHTML("beforeend", '<div class="pt-acoes aula-acoes">' + (ok ? '<span class="bt feito">✓ Aula concluída · +' + LUZ_AULA + " de luz</span>" : '<button class="bt" data-concluir>Marcar como concluída · +' + LUZ_AULA + " de luz</button>")
-      + (AI > 1 ? '<a class="bt lin" href="' + aulaUrl(AC, AI - 1) + '">← Anterior</a>' : "") + (AI < x.aulas.length ? '<a class="bt lin" href="' + aulaUrl(AC, AI + 1) + '">Próxima →</a>' : "") + "</div>");
+    main.insertAdjacentHTML("beforeend", '<div class="pt-acoes aula-acoes">' + (ok ? '<span class="bt feito">✓ Aula concluída · +' + LUZ_AULA + " de luz</span>" : '<button class="bt" data-concluir>Marcar como concluída · +' + LUZ_AULA + " de luz</button>") + "</div>"
+      + '<nav class="aula-nav" aria-label="Outras aulas">' + (AI > 1 ? '<a class="ant" href="' + aulaUrl(AC, AI - 1) + '"><small>← Anterior</small><b>' + esc(x.aulas[AI - 2][0]) + "</b></a>" : "<span></span>")
+      + (AI < x.aulas.length ? '<a class="prx" href="' + aulaUrl(AC, AI + 1) + '"><small>Próxima →</small><b>' + esc(x.aulas[AI][0]) + "</b></a>" : "") + "</nav>");
+    sumario();
     var lista = "";
     for (var j = m.ini; j < m.ini + m.n; j++) lista += '<a class="' + (j === AI ? "on " : "") + (feita(AC, j) ? "feita" : "") + '" href="' + aulaUrl(AC, j) + '"><span class="ok"></span><span>' + esc(x.aulas[j - 1][0]) + "</span></a>";
     lado.innerHTML = '<span class="rot">Disciplina</span><h4><a href="' + discUrl(AC, a[2]) + '">' + esc(m.t) + "</a></h4><small class=\"lado-p\">" + discFeitas(AC, a[2]) + " de " + m.n + ' aulas feitas</small><nav class="mods">' + lista + "</nav>"
-      + '<div class="lado-links"><a href="' + R + 'disciplinas/">Todas as disciplinas <span>→</span></a><a href="' + discUrl(AC, a[2]) + '#livros">Livros desta área <span>→</span></a><a href="' + R + 'bibliografia/">Bibliografia completa <span>→</span></a></div>'
-      ;
+      + '<div class="toc" id="pt-toc"></div>'
+      + '<div class="lado-links"><a href="' + R + 'disciplinas/">Todas as disciplinas <span>→</span></a><a href="' + discUrl(AC, a[2]) + '#livros">Livros desta área <span>→</span></a><a href="' + R + 'bibliografia/#b-' + AC + '">Bibliografia completa <span>→</span></a></div>';
+    sumario();
   }
+  // 08/12: sumário da aula (com a seção atual acesa), barra de leitura e atalhos ← →
+  var TOC_OK = false;
+  function sumario() {
+    var toc = document.getElementById("pt-toc"), mat = main.querySelector(".materia"); if (!toc || !mat) return;
+    var L = [];
+    mat.querySelectorAll("h2[id]").forEach(function (h) { L.push([h.id, h.textContent]); });
+    [[".box.fx", "fx", "Fórmulas-chave"], [".box.ex", "ex", "Exemplos resolvidos"], [".box.er", "er", "Erros comuns"], [".box.exr", "exr", "Exercícios"], [".box.qz", "qz", "Teste rápido"], [".box.cds", "cds", "Flashcards"], ["#referencias", "referencias", "Referências"]].forEach(function (z) {
+      var el = mat.querySelector(z[0]); if (!el) return; if (!el.id) el.id = z[1]; L.push([el.id, z[2]]);
+    });
+    toc.innerHTML = '<span class="rot">Nesta aula</span><ol>' + L.map(function (z) { return '<li><a href="#' + z[0] + '" data-toc="' + z[0] + '">' + esc(z[1]) + "</a></li>"; }).join("") + "</ol>";
+    if (!document.getElementById("pt-ler")) document.body.insertAdjacentHTML("afterbegin", '<div class="pt-ler" id="pt-ler"><i></i></div>');
+    if (TOC_OK) return; TOC_OK = true;
+    var tic = false;
+    window.addEventListener("scroll", function () {
+      if (tic) return; tic = true;
+      requestAnimationFrame(function () {
+        tic = false; var m = main.querySelector(".materia"); if (!m) return;
+        var r = m.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .35 - r.top) / r.height));
+        document.querySelector("#pt-ler i").style.transform = "scaleX(" + p.toFixed(3) + ")";
+        var cur = null; document.querySelectorAll("[data-toc]").forEach(function (a) { var el = document.getElementById(a.getAttribute("data-toc")); if (el && el.getBoundingClientRect().top < innerHeight * .3) cur = a; });
+        document.querySelectorAll("[data-toc]").forEach(function (a) { a.classList.toggle("on", a === cur); });
+      });
+    }, { passive: true });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.target.closest("input,textarea,select") || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      var a = ev.key === "ArrowLeft" ? document.querySelector(".aula-nav .ant") : ev.key === "ArrowRight" ? document.querySelector(".aula-nav .prx") : null;
+      if (a) location.href = a.href;
+    });
+  }
+
   function cursos() {
     trilha([["Início", R], ["Cursos"]]);
     main.innerHTML = '<div class="pt-topo"><div><h2>Cursos</h2><p>Cada curso reúne as disciplinas de uma área, do básico ao fim da graduação. Nesta versão de teste a compra é simulada: R$ 0, sem cartão.</p></div></div><div class="loja">'
@@ -693,12 +726,26 @@
       }).join("") + "</div>";
     if (location.hash) setTimeout(function () { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }, 30);
   }
+  // 08/12: bibliografia integrada: livros com as aulas que os citam + materiais abertos (links conferidos), com busca
   function bibliografia() {
     trilha([["Início", R], ["Bibliografia"]]);
-    main.innerHTML = '<div class="pt-topo"><div><h2>Bibliografia</h2><p>Os livros indicados em cada área. Os textos das aulas apontam para eles na seção “Para ler”.</p></div></div>'
-      + '<div class="filtros">' + ORD.map(function (c) { return '<a href="#b-' + c + '" class="a-' + c + '"><i class="dot"></i>' + esc(C[c].area) + " <small>" + C[c].livros.length + "</small></a>"; }).join("") + "</div>"
-      + ORD.map(function (c) { return '<section class="card biblio a-' + c + '" id="b-' + c + '"><h3><i class="dot"></i>' + esc(C[c].nome) + "<small>" + pl(C[c].livros.length, "livro") + "</small></h3>" + livros(c) + "</section>"; }).join("");
-    if (location.hash) setTimeout(function () { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }, 30);
+    main.innerHTML = '<div class="pt-topo"><div><h2>Bibliografia</h2><p>Livros-texto de cada área e materiais abertos citados nas aulas. Cada item mostra em que aulas aparece; toque numa aula para ir direto a ela.</p></div></div><div class="sk"><i></i><i></i><i></i></div>';
+    fetch(R + "biblio.json?" + ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1]).then(function (r) { return r.json(); }).then(function (BB) {
+      var nL = 0, nA = 0; ORD.forEach(function (c) { nL += C[c].livros.length; nA += (BB[c] ? BB[c].abertos.length : 0); });
+      var chips = function (c, L) { return L && L.length ? '<div class="cit"><span>Citado em ' + pl(L.length, "aula") + "</span>" + L.slice(0, 40).map(function (n) { var a = C[c].aulas[n - 1]; return a ? '<a href="' + aulaUrl(c, n) + '" title="' + esc(a[0]) + '">' + esc(a[0]) + "</a>" : ""; }).join("") + "</div>" : '<div class="cit"><span>Leitura complementar</span></div>'; };
+      var h = '<div class="bib-bar"><label class="bib-q"><input type="search" id="bib-q" placeholder="Filtrar por autor, título ou assunto…" autocomplete="off"></label><div class="filtros">'
+        + ORD.map(function (c) { return '<a href="#b-' + c + '" class="a-' + c + '"><i class="dot"></i>' + esc(C[c].area) + "</a>"; }).join("") + '</div><small class="bib-n">' + nL + " livros · " + nA + " materiais abertos</small></div>";
+      h += ORD.map(function (c) {
+        var B_ = BB[c] || { livros: [], abertos: [] };
+        var liv = C[c].livros.map(function (l, k) { return '<li class="bib-i" data-bq="' + esc(norm(l.join(" "))) + '"><div><b>' + esc(l[0]) + "</b><span>" + esc(l[1]) + " · " + esc(l[2]) + "</span><small>" + esc(l[3]) + "</small></div>" + chips(c, B_.livros[k]) + "</li>"; }).join("");
+        var ab = B_.abertos.map(function (o) { return '<li class="bib-i" data-bq="' + esc(norm(o.t)) + '"><div><span class="rt rt-' + esc(o.tp) + '">' + ({ aberto: "Aberto", artigo: "Artigo", dados: "Dados" }[o.tp] || "Aberto") + '</span><a class="bib-l" href="' + esc(o.u) + '" target="_blank" rel="noopener">' + o.t + ' <span aria-hidden="true">↗</span></a></div>' + chips(c, o.a) + "</li>"; }).join("");
+        return '<section class="card biblio a-' + c + '" id="b-' + c + '"><h3><i class="dot"></i>' + esc(C[c].nome) + "<small>" + pl(C[c].livros.length, "livro") + (B_.abertos.length ? " · " + pl(B_.abertos.length, "material aberto", "materiais abertos") : "") + '</small></h3><h4 class="bib-h">Livros-texto</h4><ul class="bib">' + liv + "</ul>"
+          + (ab ? '<h4 class="bib-h">Materiais abertos e fontes primárias</h4><ul class="bib">' + ab + "</ul>" : "") + "</section>";
+      }).join("");
+      main.innerHTML = main.innerHTML.replace(/<div class="sk">[\s\S]*$/, "") + h;
+      document.getElementById("bib-q").addEventListener("input", function () { var q = norm(this.value.trim()); document.querySelectorAll(".bib-i").forEach(function (li) { li.hidden = q && li.getAttribute("data-bq").indexOf(q) < 0 && norm(li.textContent).indexOf(q) < 0; }); });
+      if (location.hash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+    }).catch(function () { main.insertAdjacentHTML("beforeend", '<section class="card biblio">' + ORD.map(function (c) { return "<h3>" + esc(C[c].nome) + "</h3>" + livros(c); }).join("") + "</section>"); });
   }
   function conquistas() {
     trilha([["Início", R], ["Conquistas"]]);
@@ -730,6 +777,15 @@
     if (PG === "aula") grid.classList.remove("so");
     ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, trilhas: trilhas, desempenho: desempenho, questoes: questoes, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, conquistas: conquistas }[PG] || inicio)();
   }
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.target.closest("input,textarea,select") || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    var k = ev.key.toLowerCase(), n = "12345".indexOf(k) >= 0 ? +k - 1 : "abcde".indexOf(k), b;
+    if (n >= 0 && (b = document.querySelectorAll(".alt[data-alt]:not([disabled])")[n])) { b.click(); return; }
+    if (k === "enter" && (b = document.querySelector("[data-prox]"))) { ev.preventDefault(); b.click(); return; }
+    if (k === " " && (b = document.querySelector(".fc[data-virar]"))) { ev.preventDefault(); b.click(); return; }
+    if ("123".indexOf(k) >= 0 && k && (b = document.querySelector('.fc-bt:not([hidden]) [data-nota="' + (+k - 1) + '"]'))) b.click();
+  });
 
   document.addEventListener("click", function (ev) {
     var z;

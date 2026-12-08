@@ -52,3 +52,14 @@ Cada disciplina vira um arquivo `conteudo/<slug>.json`, lido por `novas_i.py` e 
 - Física: Halliday/Resnick/Walker (Fundamentos de Física); Moysés Nussenzveig (Curso de Física Básica); Tipler & Llewellyn (Física Moderna); Eisberg & Resnick (Física Quântica); Taylor (Mecânica Clássica); Griffiths (Eletrodinâmica e Mecânica Quântica); Salinas (Introdução à Física Estatística); Feynman (Lições de Física).
 - Matemática: Iezzi (Fundamentos de Matemática Elementar); Stewart (Cálculo); Guidorizzi (Um Curso de Cálculo); Boldrini (Álgebra Linear); Strang (Álgebra Linear e Aplicações); Boyce & DiPrima (Equações Diferenciais Elementares); Butkov (Física Matemática); Brown & Churchill (Variáveis Complexas).
 - Astronomia: Kepler & Saraiva (Astronomia e Astrofísica, UFRGS); Friaça et al. (Astronomia: uma visão geral do Universo, Edusp); Carroll & Ostlie (An Introduction to Modern Astrophysics); Ryden (Introduction to Cosmology).
+
+## Revisão 08/12 · cursos completos + referências
+- Cada disciplina passa a ter **8 aulas** (as 5 que existem + 3 novas no fim, ou intercaladas onde fizer sentido didático) cobrindo a ementa inteira de uma universidade brasileira (USP/Unicamp/UFRJ/UFSCar como modelo). Disciplinas novas: 6 a 8 aulas.
+- Texto de cada aula nova: 4 seções, ≈ 1000–1400 palavras, com intuição → matemática → aplicação (engenharia, física, astronomia).
+- **Campo novo obrigatório em TODA aula (inclusive as antigas): `"refs"`**, lista de 3 a 5 referências:
+  `{"tipo": "livro" | "aberto" | "artigo" | "dados", "t": "Autor(es). Título, vol., ed., editora, ano, cap. N (seções)", "url": "https://..."}`
+  - `livro`: livro-texto da lista do curso, sempre com capítulo/seção específicos. Pelo menos 2 por aula. Sem url.
+  - `aberto`: material aberto e confiável com url: OpenStax (openstax.org/books/...), MIT OpenCourseWare (ocw.mit.edu/courses/...), Feynman Lectures online (feynmanlectures.caltech.edu), e-Disciplinas/Apostilas de universidades públicas brasileiras, Khan Academy só para o médio.
+  - `artigo`/`dados`: artigos revisados por pares (com DOI) ou NASA/ESA/ESO/BIPM/NIST/CODATA/IAU.
+  - **Toda url precisa ser conferida (abrir a página e ver que existe e é do assunto). Se não conseguir conferir, deixe sem url.** Nunca Wikipédia, blog ou vídeo de canal.
+- Mantenha `le` (leitura principal, 1 linha) e `video: ""`.

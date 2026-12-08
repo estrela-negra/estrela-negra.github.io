@@ -577,3 +577,79 @@ a.tri-i:hover b{color:var(--ac)}.tri-i.br b{color:var(--mu)}
   .dz-l{grid-template-columns:minmax(0,1fr) auto}.dz-b{grid-column:1/-1;order:3}
   .tri-p{min-width:90px}
 }
+
+/* 08/12 · refinamento: leitura, sumário, referências, navegação entre aulas, bibliografia integrada, esqueleto de carregamento */
+.pt ::selection{background:#E4DCFD;color:#1B1726}
+.pt a:focus-visible,.pt button:focus-visible,.pt input:focus-visible,.pt summary:focus-visible{outline:2px solid var(--rx);outline-offset:3px;border-radius:6px}
+.pt h1,.pt h2,.pt h3{text-wrap:balance}.pt p{text-wrap:pretty}
+.pt b,.pt small,.pt .rot{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.pt *,.pt-ler i{transition:none!important;animation:none!important}}
+/* barra de leitura */
+.pt-ler{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;pointer-events:none}
+.pt-ler i{display:block;height:100%;background:linear-gradient(90deg,#B9A3FF,var(--rx));transform:scaleX(0);transform-origin:0 50%;transition:transform .12s linear}
+/* matéria: seções numeradas, âncoras que não ficam escondidas */
+.materia{counter-reset:sec}
+.materia h2[id]{counter-increment:sec;scroll-margin-top:28px;position:relative}
+.materia h2[id]:before{content:counter(sec,decimal-leading-zero);display:block;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--rx);margin-bottom:10px}
+.materia .box{scroll-margin-top:28px}
+.materia>p b{font-weight:600;color:var(--tx)}
+.materia code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.84em;background:#F6F4FA;border-radius:6px;padding:2px 6px}
+.materia pre,.materia code[class],.box pre{white-space:pre-wrap}
+.box.fx{background:#FAF9FC;border:1px solid var(--ln);border-radius:16px;padding:20px 22px 8px}
+.box.er li{position:relative;padding:8px 0 8px 22px;font-size:15.5px;line-height:1.6;color:#2A2732}
+.box.er li:before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;border-radius:50%;border:1.5px solid #E0663F}
+.box .exq{padding:16px 0;border-bottom:1px solid var(--ln)}.box .exq:last-child{border:0}
+.box .nv{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mu2);border:1px solid var(--ln);border-radius:99px;padding:3px 9px}
+/* sumário da aula */
+.toc{margin:30px 0 0;padding-top:22px;border-top:1px solid var(--ln)}
+.toc ol{list-style:none;margin:12px 0 0;padding:0;border-left:1px solid var(--ln)}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--mu);text-decoration:none;font-size:13px;line-height:1.35;transition:color .2s,border-color .2s}
+.toc a:hover{color:var(--tx)}.toc a.on{color:var(--rx);border-left-color:var(--rx);font-weight:500}
+.pt-lado{max-height:calc(100vh - 48px);overflow:auto;scrollbar-width:thin;padding-right:4px}
+/* referências */
+.box.refs{background:#FAF9FC;border:1px solid var(--ln);border-radius:16px;padding:22px 24px;margin-top:40px}
+.refs .le-p{font-size:15px}
+.refs ol{margin:14px 0 6px;padding:0;list-style:none;counter-reset:ref}
+.refs li{counter-increment:ref;display:grid;grid-template-columns:28px 64px minmax(0,1fr);gap:8px;align-items:baseline;padding:10px 0;border-top:1px solid var(--ln);font-size:14px;line-height:1.55;color:#2A2732}
+.refs li:before{content:"[" counter(ref) "]";font-size:12px;color:var(--mu2)}
+.refs a{color:var(--tx);text-decoration:underline;text-decoration-color:#CFC4F7;text-underline-offset:3px}.refs a:hover{color:var(--rx);text-decoration-color:var(--rx)}
+.ext{font-size:.85em;margin-left:4px;color:var(--rx)}
+.rt{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);border:1px solid var(--ln);border-radius:99px;padding:2px 8px;text-align:center;white-space:nowrap}
+.rt-aberto{color:#2E9C6A;border-color:#BFE6D3}.rt-artigo{color:#2E7FC4;border-color:#C5DDF2}.rt-dados{color:#E0663F;border-color:#F4CDBF}
+.refs-b{display:inline-block;margin-top:10px;font-size:13px;color:var(--rx);text-decoration:none}
+/* anterior / próxima */
+.aula-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:680px;margin:20px 0 0}
+.aula-nav a{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid var(--ln);border-radius:16px;text-decoration:none;color:var(--tx);transition:border-color .2s,transform .2s}
+.aula-nav a:hover{border-color:var(--rx);transform:translateY(-2px)}
+.aula-nav .prx{text-align:right;grid-column:2}.aula-nav small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu2)}.aula-nav b{font-size:15px;font-weight:500;line-height:1.35}
+/* bibliografia */
+.bib-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:0 0 28px}
+.bib-q{flex:1 1 280px}.bib-q input{width:100%;border:1px solid var(--ln);border-radius:99px;padding:12px 18px;font:inherit;font-size:14px;background:#fff;outline:0;transition:border-color .2s}.bib-q input:focus{border-color:var(--rx)}
+.bib-bar .filtros{margin:0}.bib-n{color:var(--mu2);font-size:12.5px;width:100%}
+.bib-h{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mu2);margin:26px 0 4px}
+.bib{list-style:none;margin:0;padding:0}
+.bib-i{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:18px 0;border-bottom:1px solid var(--ln)}.bib-i:last-child{border:0}
+.bib-i b{display:block;font-size:15.5px;font-weight:500;line-height:1.35}.bib-i>div>span{display:block;font-size:13px;color:var(--mu);margin:4px 0}.bib-i small{display:block;font-size:13px;color:var(--mu2);line-height:1.5}
+.bib-l{color:var(--tx);text-decoration:none;font-size:14.5px;line-height:1.5;display:block;margin-top:6px}.bib-l:hover{color:var(--rx)}
+.cit{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.cit span{width:100%;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu2);margin-bottom:2px}
+.cit a{font-size:12.5px;color:var(--mu);text-decoration:none;border:1px solid var(--ln);border-radius:99px;padding:4px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .2s,border-color .2s}
+.cit a:hover{color:var(--rx);border-color:var(--rx)}
+/* esqueleto */
+.sk{display:flex;flex-direction:column;gap:14px;padding:8px 0}
+.sk i{display:block;height:18px;border-radius:9px;background:linear-gradient(90deg,#F1EFF5 0%,#F8F7FB 40%,#F1EFF5 80%);background-size:300% 100%;animation:sk 1.3s ease-in-out infinite}
+.sk i:first-child{height:44px;width:55%;border-radius:12px}.sk i:nth-child(2){width:85%}.sk i:nth-child(3){width:70%}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:0 0}}
+@media (max-width:720px){
+  .bib-i{grid-template-columns:minmax(0,1fr);gap:12px}
+  .refs li{grid-template-columns:24px minmax(0,1fr)}.refs li .rt{grid-column:2;justify-self:start}.refs li>span:last-child{grid-column:2}
+  .aula-nav{grid-template-columns:minmax(0,1fr)}.aula-nav .prx{grid-column:1}
+  .pt-lado{max-height:none;overflow:visible}
+  .box.fx,.box.refs{padding:18px 16px}
+}
+/* tabelas de iteração e blocos de código nas aulas (cálculo numérico, laboratório) */
+.materia table{display:block;overflow-x:auto;border-collapse:collapse;margin:14px 0 22px;font-size:13.5px;font-variant-numeric:tabular-nums;max-width:100%}
+.materia th,.materia td{padding:8px 14px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}
+.materia th{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mu2);border-bottom-color:#D9D4E5}
+.materia th:first-child,.materia td:first-child{text-align:left}
+.materia code{display:inline}.materia p>code:only-child,.materia code:has(br){display:block;padding:14px 16px;background:#17151D;color:#E9E5F5;border-radius:12px;font-size:13px;line-height:1.65;overflow-x:auto;white-space:pre}

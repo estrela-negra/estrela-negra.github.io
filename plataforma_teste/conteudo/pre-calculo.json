@@ -1,7 +1,198 @@
 {
  "slug": "pre-calculo",
- "resumo": "Funções e gráficos, polinômios e funções racionais, exponencial e logaritmo, trigonometria e geometria analítica com vetores no plano: a base para entrar em Cálculo I sem tropeçar na álgebra.",
+ "resumo": "Conjuntos, reais, inequações e módulo; funções, composição, inversa e transformações de gráficos; polinômios e funções racionais, exponencial e logaritmo, trigonometria, geometria analítica com vetores e números complexos: a base para entrar em Cálculo I sem tropeçar na álgebra.",
  "aulas": [
+  {
+   "t": "Conjuntos, números reais, inequações e módulo",
+   "min": 26,
+   "intro": "Antes de função, derivada ou integral, vem a reta real: saber onde os números moram, comparar quantidades e resolver desigualdades. É o que você usa para achar o domínio de uma função, para dizer que um erro de medida é menor que uma tolerância e, mais adiante, para escrever a definição de limite.",
+   "secoes": [
+    {
+     "h": "Conjuntos e os conjuntos numéricos",
+     "p": [
+      "Um conjunto é uma coleção de objetos, e a linguagem básica é curta: x ∈ A (x pertence a A), A ⊂ B (todo elemento de A está em B), A ∪ B (união: está em A <b>ou</b> em B), A ∩ B (interseção: está em A <b>e</b> em B) e A − B (diferença: está em A e não está em B). Com A = {1, 2, 3, 4} e B = {3, 4, 5}, temos A ∪ B = {1, 2, 3, 4, 5}, A ∩ B = {3, 4} e A − B = {1, 2}. Parece burocracia, mas é exatamente assim que se descreve o domínio de uma função ou o conjunto solução de uma inequação.",
+      "Os conjuntos numéricos se encaixam um dentro do outro: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ. Os naturais contam, os inteiros incluem os negativos, os racionais são as frações p/q com q ≠ 0, e os reais completam a reta, incluindo os <b>irracionais</b> como √2, π e e. Todo racional tem expansão decimal finita ou periódica (1/3 = 0,333…, 1/7 = 0,142857142857…); os irracionais têm expansão infinita sem período.",
+      "Por que √2 não é fração? Suponha √2 = p/q com a fração já simplificada. Então p² = 2q², logo p² é par e p também é par: p = 2k. Substituindo, 4k² = 2q², ou seja, q² = 2k², e q também é par. Mas p e q pares contradizem a fração estar simplificada. Essa prova por absurdo, de mais de 2 000 anos, mostra que a reta dos racionais tem buracos, e os reais existem para tapá-los. Sem essa completude não haveria limite, nem derivada."
+     ]
+    },
+    {
+     "h": "A reta real, intervalos e as regras de ordem",
+     "p": [
+      "Os reais são ordenados: dados a e b, vale exatamente uma das três, a &lt; b, a = b ou a > b. Os subconjuntos mais usados são os <b>intervalos</b>. Em livros brasileiros aparece a notação [a, b] para a ≤ x ≤ b (fechado), ]a, b[ para a &lt; x &lt; b (aberto) e as mistas [a, b[ e ]a, b]; em livros de língua inglesa, o aberto é escrito (a, b). Infinito nunca é número, então o lado infinito é sempre aberto: [2, +∞[ significa x ≥ 2.",
+      "As regras de ordem são poucas, e uma delas derruba muita gente. Você pode somar o mesmo número aos dois lados (a &lt; b ⇒ a + c &lt; b + c) e multiplicar por um número <b>positivo</b> (a &lt; b e c > 0 ⇒ ac &lt; bc). Multiplicar por um número <b>negativo inverte</b> o sentido: de 2 &lt; 5 vem −2 > −5. Por isso, em −3x ≤ 12, a divisão por −3 dá x ≥ −4.",
+      "Consequência prática: nunca multiplique os dois lados de uma inequação por uma expressão cujo sinal você não conhece, como x ou (x − 1). O sinal dela muda conforme x, e o sentido da desigualdade mudaria junto. Nesses casos o caminho seguro é passar tudo para um lado, deixar zero do outro e estudar o sinal."
+     ]
+    },
+    {
+     "h": "Inequações produto e quociente: o quadro de sinais",
+     "p": [
+      "Para resolver (x − 1)(x + 3) ≤ 0, ache as raízes de cada fator, x = 1 e x = −3, e marque-as na reta. Em cada intervalo o sinal de cada fator é constante: para x &lt; −3 os dois são negativos e o produto é positivo; entre −3 e 1 um é positivo e o outro negativo, e o produto é negativo; para x > 1 ambos são positivos. Como queremos ≤ 0, a solução é [−3, 1], com as extremidades incluídas porque ali o produto vale zero.",
+      "No quociente vale o mesmo quadro, com um cuidado: a raiz do denominador nunca entra na solução. Em (x + 2)/(x − 1) ≥ 0, as raízes são −2 (numerador) e 1 (denominador). O quociente é positivo para x &lt; −2 e para x > 1, negativo entre eles, zero em x = −2 e indefinido em x = 1. Solução: ]−∞, −2] ∪ ]1, +∞[.",
+      "Inequações do 2º grau são casos particulares. Em x² − 5x + 6 &lt; 0, fatore: (x − 2)(x − 3) &lt; 0, solução ]2, 3[. Pela parábola: com a > 0 ela tem concavidade para cima e fica abaixo do eixo apenas entre as raízes. E se o discriminante for negativo, como em x² + x + 1, o trinômio tem sempre o sinal de a: x² + x + 1 > 0 para todo x real."
+     ]
+    },
+    {
+     "h": "Módulo: distância na reta e tolerâncias",
+     "p": [
+      "O módulo (ou valor absoluto) é a distância até a origem: |x| = x se x ≥ 0 e |x| = −x se x &lt; 0. Assim |−7| = 7 e |x − a| é a distância entre x e a. Também vale |x| = √(x²): a raiz quadrada devolve sempre o valor não negativo, então √((−3)²) = 3, e não −3.",
+      "Lendo o módulo como distância, as inequações ficam geométricas. |x − a| &lt; r significa «x está a menos de r de a», isto é, a − r &lt; x &lt; a + r. Já |x| > r significa x &lt; −r ou x > r, dois pedaços separados. Exemplo: |2x − 3| ≤ 5 dá −5 ≤ 2x − 3 ≤ 5, ou −1 ≤ x ≤ 4. A desigualdade triangular |a + b| ≤ |a| + |b| diz que um atalho nunca é mais longo que o caminho em dois trechos, e é a ferramenta mais usada em demonstrações de limite.",
+      "Em engenharia e laboratório, o módulo escreve tolerâncias. Um eixo especificado como 20,00 ± 0,05 mm é aceito se |d − 20,00| ≤ 0,05, isto é, 19,95 ≤ d ≤ 20,05 mm. Um valor medido de g = (9,81 ± 0,02) m/s² afirma que |g − 9,81| ≤ 0,02. E a definição de limite que você verá em Cálculo I é exatamente uma frase com dois módulos: se |x − a| &lt; δ, então |f(x) − L| &lt; ε."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "a &lt; b e c &lt; 0 ⇒ ac > bc",
+     "d": "multiplicar por negativo inverte o sentido da desigualdade"
+    },
+    {
+     "f": "|x − a| &lt; r ⇔ a − r &lt; x &lt; a + r",
+     "d": "x está a menos de r de a"
+    },
+    {
+     "f": "|x| > r ⇔ x &lt; −r ou x > r",
+     "d": "fora do intervalo [−r, r] (r > 0)"
+    },
+    {
+     "f": "√(x²) = |x|",
+     "d": "a raiz quadrada é sempre não negativa"
+    },
+    {
+     "f": "|a + b| ≤ |a| + |b|",
+     "d": "desigualdade triangular"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva |2x − 3| ≤ 5.",
+     "r": "Passo 1: pela definição de distância, −5 ≤ 2x − 3 ≤ 5. Passo 2: some 3 nos três membros: −2 ≤ 2x ≤ 8. Passo 3: divida por 2 (positivo, o sentido se mantém): −1 ≤ x ≤ 4. Resposta: S = [−1, 4]. Conferência: x = 4 dá |5| = 5 ≤ 5, ok; x = 5 dá |7| = 7 > 5, fora."
+    },
+    {
+     "q": "Resolva (x + 2)/(x − 1) ≥ 0.",
+     "r": "Passo 1: raízes x = −2 (numerador) e x = 1 (denominador, nunca entra). Passo 2: quadro de sinais: para x &lt; −2, (−)/(−) = +; entre −2 e 1, (+)/(−) = −; para x > 1, (+)/(+) = +. Passo 3: queremos ≥ 0: os intervalos positivos e o zero do numerador. Resposta: S = ]−∞, −2] ∪ ]1, +∞[."
+    }
+   ],
+   "erros": [
+    "Multiplicar os dois lados por uma expressão de sinal desconhecido. Em 1/x > 2, passar x para o outro lado dá x &lt; 1/2, que inclui negativos errados. O certo é (1 − 2x)/x > 0, cuja solução é ]0, 1/2[.",
+    "Escrever √(x²) = x. Vale √(x²) = |x|; para x = −3 o resultado é 3.",
+    "Juntar os dois pedaços de |x| > 3 como −3 > x > 3, que não tem solução. O certo é x &lt; −3 <b>ou</b> x > 3, isto é, ]−∞, −3[ ∪ ]3, +∞[."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Com A = {1, 2, 3, 4} e B = {3, 4, 5}, calcule A ∪ B, A ∩ B e A − B.",
+     "r": "A ∪ B = {1, 2, 3, 4, 5}; A ∩ B = {3, 4}; A − B = {1, 2}."
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva x² − 5x + 6 &lt; 0.",
+     "r": "Fatorando, (x − 2)(x − 3) &lt; 0. O produto é negativo só entre as raízes: S = ]2, 3[."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Resolva |x − 1| + |x + 2| = 5.",
+     "r": "Divida nos pontos 1 e −2. Para x ≥ 1: (x − 1) + (x + 2) = 2x + 1 = 5 → x = 2, válido. Para −2 ≤ x &lt; 1: (1 − x) + (x + 2) = 3 ≠ 5, sem solução. Para x &lt; −2: (1 − x) − (x + 2) = −2x − 1 = 5 → x = −3, válido. S = {−3, 2}. Leitura geométrica: a soma das distâncias a 1 e a −2 é 5."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual dos números abaixo é irracional?",
+     "alts": [
+      "0,333…",
+      "√16",
+      "√2",
+      "22/7",
+      "−5"
+     ],
+     "c": 2,
+     "com": "√2 não é fração (prova por absurdo da aula). 0,333… = 1/3 e 22/7 são racionais, √16 = 4. A pegadinha é 22/7, que só aproxima π."
+    },
+    {
+     "q": "O conjunto solução de |x − 4| &lt; 1 é:",
+     "alts": [
+      "]−∞, 3[ ∪ ]5, +∞[",
+      "[3, 5]",
+      "]−3, 5[",
+      "]4, 5[",
+      "]3, 5["
+     ],
+     "c": 4,
+     "com": "Distância a 4 menor que 1: 3 &lt; x &lt; 5. O intervalo é aberto porque a desigualdade é estrita; a primeira alternativa é a solução de |x − 4| > 1."
+    },
+    {
+     "q": "O conjunto solução de 1/x > 2 é:",
+     "alts": [
+      "]0, 1/2[",
+      "]−∞, 1/2[",
+      "]1/2, +∞[",
+      "x &lt; 1/2, com x ≠ 0",
+      "ℝ − {0}"
+     ],
+     "c": 0,
+     "com": "Escreva 1/x − 2 = (1 − 2x)/x > 0: positivo só para 0 &lt; x &lt; 1/2. Multiplicar direto por x dá x &lt; 1/2, que erra todos os negativos (para x = −1, 1/x = −1 não é > 2)."
+    },
+    {
+     "q": "Quanto vale √((−3)²)?",
+     "alts": [
+      "−3",
+      "±3",
+      "9",
+      "3",
+      "não está definido"
+     ],
+     "c": 3,
+     "com": "(−3)² = 9 e √9 = 3. A raiz quadrada é sempre não negativa: √(x²) = |x|. O ± aparece ao resolver x² = 9, não ao calcular uma raiz."
+    }
+   ],
+   "cards": [
+    {
+     "f": "ℚ",
+     "v": "Frações p/q com q ≠ 0; decimal finito ou periódico."
+    },
+    {
+     "f": "|x − a| &lt; r",
+     "v": "a − r &lt; x &lt; a + r: x a menos de r de a."
+    },
+    {
+     "f": "Multiplicar inequação por negativo",
+     "v": "Inverte o sentido: 2 &lt; 5 ⇒ −2 > −5."
+    },
+    {
+     "f": "√(x²)",
+     "v": "|x|, nunca simplesmente x."
+    },
+    {
+     "f": "Desigualdade triangular",
+     "v": "|a + b| ≤ |a| + |b|."
+    }
+   ],
+   "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 1 (conjuntos, conjuntos numéricos, inequações e função modular); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 1 (números reais).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual Editora, caps. II e III (conjuntos e conjuntos numéricos), cap. VI (inequações produto e quociente) e cap. VIII (função modular)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Guidorizzi, H. L. Um Curso de Cálculo, vol. 1, 5. ed., LTC, 2001, cap. 1 (números reais: ordem, intervalos, módulo e desigualdade triangular)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 1, 7. ed., Cengage Learning, 2013, apêndice A (números, desigualdades e valores absolutos)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. College Algebra 2e, Rice University, 2021, seção 1.1 (Real Numbers: Algebra Essentials)",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/1-1-real-numbers-algebra-essentials"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. College Algebra 2e, Rice University, 2021, seção 2.7 (Linear Inequalities and Absolute Value Inequalities)",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities"
+    }
+   ],
+   "video": ""
+  },
   {
    "t": "Funções e gráficos",
    "min": 22,
@@ -167,6 +358,218 @@
     }
    ],
    "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 1 (conjuntos e funções); Stewart, Cálculo, vol. 1, cap. 1 (funções e modelos).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual Editora, cap. V (introdução às funções) e cap. VII (função quadrática)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 1, 7. ed., Cengage Learning, 2013, cap. 1, seções 1.1 a 1.3 (funções, modelos e transformações)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 1.1 (Functions and Function Notation)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/1-1-functions-and-function-notation"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 1.3 (Rates of Change and Behavior of Graphs)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/1-3-rates-of-change-and-behavior-of-graphs"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Composição, inversa e transformações de gráficos",
+   "min": 26,
+   "intro": "Quase nenhuma função da física aparece pura: é um seno esticado e deslocado, uma exponencial dentro de outra função, uma escala que precisa ser desfeita. Composição, inversa e transformações são as três operações que montam e desmontam funções, e são a base direta da regra da cadeia e das funções trigonométricas inversas do cálculo.",
+   "secoes": [
+    {
+     "h": "Transformações: mover gráficos que você já conhece",
+     "p": [
+      "Toda transformação cabe no molde y = a·f(b(x − h)) + k. Por fora (no valor de y): k desloca para cima, a estica na vertical e, se negativo, reflete no eixo x. Por dentro (no x): h desloca para a direita, b comprime na horizontal pelo fator b e, se negativo, reflete no eixo y. A regra de bolso é que o que está por dentro age «ao contrário» do que a intuição sugere: f(x − 2) anda para a <b>direita</b> e f(2x) <b>encolhe</b>.",
+      "A ordem importa quando há fator e deslocamento horizontais juntos. Em y = 3 sen(2x − π/2), não leia «desloca π/2». Ponha o fator em evidência: y = 3 sen(2(x − π/4)). Agora sim: amplitude 3, período 2π/2 = π e deslocamento de π/4 para a direita. Quem esquece de fatorar erra a fase por um fator 2.",
+      "Com o molde, famílias inteiras ficam óbvias. y = −2|x + 1| + 4 é o «V» de |x| deslocado 1 para a esquerda, esticado por 2, virado para baixo e subido 4: vértice em (−1, 4). Uma onda x(t) = A cos(ωt + φ) é um cosseno com amplitude A, período 2π/ω e fase φ. E o perfil de temperatura que cai com a altitude é uma reta transladada e refletida."
+     ]
+    },
+    {
+     "h": "Composição de funções e o domínio",
+     "p": [
+      "A composta (f∘g)(x) = f(g(x)) aplica g primeiro e f depois. A ordem importa: com f(x) = x² e g(x) = x + 1, f(g(x)) = (x + 1)² e g(f(x)) = x² + 1, funções diferentes. Pense numa linha de produção: a saída de g é a entrada de f.",
+      "O domínio da composta é o conjunto dos x que estão no domínio de g <b>e</b> cujo g(x) está no domínio de f. Com f(x) = √x e g(x) = 1 − x², f(g(x)) = √(1 − x²) exige 1 − x² ≥ 0, isto é, x ∈ [−1, 1]. Na ordem inversa, g(f(x)) = 1 − (√x)² = 1 − x, mas o domínio <b>não</b> é ℝ: x precisa ser ≥ 0 para √x existir. Simplificar a fórmula final não apaga a restrição do caminho.",
+      "Saber <b>decompor</b> é tão importante quanto compor. h(x) = e<sup>sen 3x</sup> é exp ∘ sen ∘ (3x), três camadas. No cálculo, a regra da cadeia deriva cada camada de fora para dentro, então enxergar as camadas é metade do trabalho."
+     ]
+    },
+    {
+     "h": "Função inversa: quando existe e como achar",
+     "p": [
+      "A inversa f⁻¹ desfaz f: f⁻¹(f(x)) = x e f(f⁻¹(y)) = y. Ela só existe se f for <b>injetora</b> (valores diferentes de x dão valores diferentes de y), o que se testa com a reta horizontal: nenhuma reta horizontal corta o gráfico mais de uma vez. O domínio de f⁻¹ é a imagem de f, e o gráfico de f⁻¹ é o de f refletido na reta y = x. Cuidado com a notação: f⁻¹(x) não é 1/f(x).",
+      "Receita: escreva y = f(x), isole x e troque os nomes. Para f(x) = (2x + 1)/(x − 3): y(x − 3) = 2x + 1 → xy − 3y = 2x + 1 → x(y − 2) = 3y + 1 → x = (3y + 1)/(y − 2). Logo f⁻¹(x) = (3x + 1)/(x − 2), definida para x ≠ 2. Faz sentido: y = 2 é a assíntota horizontal de f, valor que f nunca atinge.",
+      "Quando f não é injetora, restringe-se o domínio. O seno não tem inversa em ℝ, mas em [−π/2, π/2] é injetor, e daí nasce arcsen: [−1, 1] → [−π/2, π/2]. Do mesmo modo, arccos usa [0, π] e arctg usa ]−π/2, π/2[. Por isso arcsen(sen(5π/6)) = arcsen(1/2) = π/6, e não 5π/6: a resposta tem de cair no intervalo principal. A calculadora segue a mesma convenção, e é dela que vêm muitos ângulos «errados» em problemas de física."
+     ]
+    },
+    {
+     "h": "Aplicações: escalas de temperatura e magnitude estelar",
+     "p": [
+      "Conversões de unidade são composições e inversas. De Celsius para Fahrenheit, F(C) = 9C/5 + 32; a inversa é C(F) = 5(F − 32)/9. De Celsius para kelvin, K(C) = C + 273,15. Compondo, K(F) = 5(F − 32)/9 + 273,15: 98,6 °F dá 37 °C e 310,15 K. Uma conta de três etapas virou uma função só.",
+      "Em astronomia, o brilho aparente se mede em magnitudes: m = −2,5 log₁₀(F/F₀), em que F é o fluxo recebido e F₀ o fluxo de referência. A inversa é F = F₀·10<sup>−0,4m</sup>. Uma diferença de 5 magnitudes corresponde a um fator 10² = 100 em fluxo, e de 1 magnitude a 10<sup>0,4</sup> ≈ 2,512. Note que a escala é refletida (o sinal de menos): maior magnitude, objeto mais fraco.",
+      "Composição também organiza modelos físicos. O período de um pêndulo simples é T = 2π√(L/g), composição de uma raiz com uma razão; a inversa L = g(T/2π)² diz qual comprimento dá um período desejado. Com g = 9,81 m/s² e T = 2,00 s, L = 9,81·(1/π)² ≈ 0,994 m, o famoso «pêndulo de segundos»."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "y = a·f(b(x − h)) + k",
+     "d": "molde das transformações: a e k agem na vertical, b e h na horizontal"
+    },
+    {
+     "f": "(f∘g)(x) = f(g(x))",
+     "d": "aplica g primeiro, depois f; em geral f∘g ≠ g∘f"
+    },
+    {
+     "f": "f(f⁻¹(x)) = x e f⁻¹(f(x)) = x",
+     "d": "a inversa desfaz a função (f precisa ser injetora)"
+    },
+    {
+     "f": "arcsen: [−1, 1] → [−π/2, π/2]",
+     "d": "inversa do seno restrito ao intervalo principal"
+    },
+    {
+     "f": "F = F₀·10<sup>−0,4m</sup>",
+     "d": "inversa da magnitude m = −2,5 log₁₀(F/F₀)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Ache a inversa de f(x) = (2x + 1)/(x − 3) e dê seu domínio.",
+     "r": "Passo 1: y = (2x + 1)/(x − 3). Passo 2: y(x − 3) = 2x + 1 → xy − 2x = 3y + 1 → x(y − 2) = 3y + 1. Passo 3: x = (3y + 1)/(y − 2). Passo 4: troque os nomes: f⁻¹(x) = (3x + 1)/(x − 2), domínio x ≠ 2. Conferência: f(0) = −1/3 e f⁻¹(−1/3) = (−1 + 1)/(−1/3 − 2) = 0."
+    },
+    {
+     "q": "Com f(x) = √x e g(x) = 1 − x², calcule f∘g e g∘f com seus domínios.",
+     "r": "f(g(x)) = √(1 − x²), que exige 1 − x² ≥ 0: domínio [−1, 1] (o gráfico é a semicircunferência superior de raio 1). g(f(x)) = 1 − (√x)² = 1 − x, mas só para x ≥ 0, porque √x precisa existir: domínio [0, +∞[. As duas compostas são diferentes, em fórmula e em domínio."
+    }
+   ],
+   "erros": [
+    "Confundir f⁻¹(x) com 1/f(x). Para f(x) = 2x, f⁻¹(x) = x/2, enquanto 1/f(x) = 1/(2x).",
+    "Ler o deslocamento direto de f(bx − c). Em sen(2x − π/2) o deslocamento é π/4, não π/2: ponha o fator em evidência, sen(2(x − π/4)).",
+    "Calcular o domínio da composta só pela fórmula simplificada. g(f(x)) = 1 − x com f(x) = √x não vale para x negativo."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Com f(x) = 2x + 3 e g(x) = x², calcule f(g(2)) e g(f(2)).",
+     "r": "g(2) = 4 e f(4) = 11. f(2) = 7 e g(7) = 49. Resultados diferentes: a ordem importa."
+    },
+    {
+     "nivel": "médio",
+     "q": "Ache a inversa de f(x) = e<sup>2x</sup> − 1 e seu domínio.",
+     "r": "y + 1 = e<sup>2x</sup> → 2x = ln(y + 1) → x = ½ ln(y + 1). Logo f⁻¹(x) = ½ ln(x + 1), para x > −1 (a imagem de f é ]−1, +∞[)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Descreva y = −2|x + 1| + 4 a partir de |x| e ache onde y ≥ 0.",
+     "r": "Desloca 1 para a esquerda, estica por 2, reflete no eixo x e sobe 4: vértice (−1, 4). y ≥ 0 ⇔ |x + 1| ≤ 2 ⇔ −3 ≤ x ≤ 1. O «V» invertido corta o eixo x em −3 e 1."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Em relação ao gráfico de y = f(x), o gráfico de y = f(x + 2) − 1 está:",
+     "alts": [
+      "2 unidades à direita e 1 abaixo",
+      "2 unidades à direita e 1 acima",
+      "2 unidades à esquerda e 1 acima",
+      "2 unidades à esquerda e 1 abaixo",
+      "esticado 2 vezes e 1 abaixo"
+     ],
+     "c": 3,
+     "com": "Somar 2 por dentro desloca para a esquerda (x = −2 faz o papel de x = 0). Subtrair 1 por fora desce. A pegadinha é o sinal do deslocamento horizontal."
+    },
+    {
+     "q": "Se f(x) = 3x − 6, então f⁻¹(x) vale:",
+     "alts": [
+      "1/(3x − 6)",
+      "3x + 6",
+      "(x + 6)/3",
+      "x/3 − 6",
+      "(x − 6)/3"
+     ],
+     "c": 2,
+     "com": "y = 3x − 6 → x = (y + 6)/3. Conferência: f⁻¹(f(1)) = f⁻¹(−3) = 1. A primeira alternativa é 1/f, não a inversa."
+    },
+    {
+     "q": "Quanto vale arcsen(sen(5π/6))?",
+     "alts": [
+      "5π/6",
+      "π/6",
+      "−π/6",
+      "7π/6",
+      "1/2"
+     ],
+     "c": 1,
+     "com": "sen(5π/6) = 1/2, e arcsen devolve um ângulo em [−π/2, π/2]: π/6. A inversa só desfaz o seno dentro do intervalo principal."
+    },
+    {
+     "q": "Com f(x) = √x e g(x) = x², o domínio de g∘f é:",
+     "alts": [
+      "ℝ",
+      "x ≠ 0",
+      "x > 0",
+      "x ≤ 0",
+      "x ≥ 0"
+     ],
+     "c": 4,
+     "com": "g(f(x)) = (√x)² = x, mas só para x ≥ 0, porque √x tem de existir primeiro. A fórmula simplificada esconde a restrição."
+    }
+   ],
+   "cards": [
+    {
+     "f": "f(x − h)",
+     "v": "Desloca o gráfico h unidades para a direita."
+    },
+    {
+     "f": "(f∘g)(x)",
+     "v": "f(g(x)): g primeiro, f depois."
+    },
+    {
+     "f": "Quando existe f⁻¹?",
+     "v": "Quando f é injetora (teste da reta horizontal)."
+    },
+    {
+     "f": "Gráfico de f⁻¹",
+     "v": "Reflexo do gráfico de f na reta y = x."
+    },
+    {
+     "f": "Imagem do arctg",
+     "v": "]−π/2, π/2[."
+    }
+   ],
+   "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 1 (função composta e função inversa); Stewart, Cálculo, vol. 1, seções 1.3 e 1.6 (novas funções a partir de conhecidas; funções inversas).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual Editora, cap. X (função composta e função inversa)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 1, 7. ed., Cengage Learning, 2013, cap. 1, seções 1.3 (novas funções a partir de conhecidas) e 1.6 (funções inversas e logaritmos)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 1.4 (Composition of Functions)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/1-4-composition-of-functions"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 1.5 (Transformation of Functions)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/1-5-transformation-of-functions"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 1.7 (Inverse Functions)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/1-7-inverse-functions"
+    }
+   ],
    "video": ""
   },
   {
@@ -334,6 +737,31 @@
     }
    ],
    "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 6 (complexos, polinômios, equações); Stewart, Cálculo, vol. 1, apêndice sobre polinômios e cap. 1.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), Atual Editora, cap. II (polinômios) e cap. III (equações polinomiais)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 1, 7. ed., Cengage Learning, 2013, cap. 1, seção 1.2 (modelos matemáticos: polinômios e funções racionais)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 3.5 (Dividing Polynomials)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/3-5-dividing-polynomials"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 3.6 (Zeros of Polynomial Functions)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/3-6-zeros-of-polynomial-functions"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 3.7 (Rational Functions)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/3-7-rational-functions"
+    }
+   ],
    "video": ""
   },
   {
@@ -501,6 +929,31 @@
     }
    ],
    "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 2 (logaritmos); Stewart, Cálculo, vol. 1, cap. 1 (funções exponenciais e logarítmicas).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Fundamentos de Matemática Elementar, vol. 2 (Logaritmos), Atual Editora, capítulos de função exponencial, logaritmos e função logarítmica"
+    },
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 1, 7. ed., Cengage Learning, 2013, cap. 1, seções 1.5 (funções exponenciais) e 1.6 (funções inversas e logaritmos)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 4.1 (Exponential Functions)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/4-1-exponential-functions"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 4.3 (Logarithmic Functions)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/4-3-logarithmic-functions"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 4.6 (Exponential and Logarithmic Equations)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/4-6-exponential-and-logarithmic-equations"
+    }
+   ],
    "video": ""
   },
   {
@@ -668,6 +1121,31 @@
     }
    ],
    "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 3 (trigonometria); Stewart, Cálculo, vol. 1, apêndice de trigonometria.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Fundamentos de Matemática Elementar, vol. 3 (Trigonometria), Atual Editora, capítulos de ciclo trigonométrico, funções circulares, transformações (identidades) e resolução de triângulos"
+    },
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 1, 7. ed., Cengage Learning, 2013, apêndice D (trigonometria)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 5.2 (Unit Circle: Sine and Cosine Functions)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/5-2-unit-circle-sine-and-cosine-functions"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 7.1 (Simplifying and Verifying Trigonometric Identities)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/7-1-simplifying-and-verifying-trigonometric-identities"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 8.1 (Non-right Triangles: Law of Sines)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/8-1-non-right-triangles-law-of-sines"
+    }
+   ],
    "video": ""
   },
   {
@@ -834,7 +1312,222 @@
      "v": "Ao longo do plano: mg·sen θ; perpendicular: mg·cos θ."
     }
    ],
-   "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 7 (geometria analítica); Boldrini, Álgebra Linear, cap. 1 (vetores) e Stewart, Cálculo, vol. 1, apêndice de curvas cônicas.",
+   "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 7 (geometria analítica); Stewart, Cálculo, vol. 2, cap. 12 (vetores) e vol. 1, apêndices B e C (retas e cônicas).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Fundamentos de Matemática Elementar, vol. 7 (Geometria Analítica), Atual Editora, capítulos de ponto, reta, circunferência e cônicas"
+    },
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 2, 7. ed., Cengage Learning, 2013, cap. 12, seções 12.1 a 12.3 (vetores e produto escalar)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 1, 7. ed., Cengage Learning, 2013, apêndices B (geometria analítica e retas) e C (gráficos de equações de segundo grau)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 8.8 (Vectors)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/8-8-vectors"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 10.1 (The Ellipse)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/10-1-the-ellipse"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Números complexos e polinômios",
+   "min": 28,
+   "intro": "Os complexos nasceram para resolver equações que «não tinham solução» e acabaram virando a linguagem natural de tudo o que oscila: circuitos de corrente alternada, ondas, mecânica quântica. Com eles, todo polinômio se fatora por completo, e é isso que fecha o pré-cálculo.",
+   "secoes": [
+    {
+     "h": "Por que inventar i",
+     "p": [
+      "A equação x² + 1 = 0 não tem solução real, porque nenhum quadrado real é negativo. Define-se então a unidade imaginária i com i² = −1, e os números <b>complexos</b> z = a + bi, com a = Re z (parte real) e b = Im z (parte imaginária). Os complexos não foram inventados por capricho: no século XVI, a fórmula de Cardano para equações do 3º grau passava por raízes de números negativos mesmo quando as três soluções eram reais, e só funcionava aceitando essas quantidades.",
+      "As contas seguem a álgebra usual, trocando i² por −1. Soma: (2 + 3i) + (1 − i) = 3 + 2i. Produto: (2 + 3i)(1 − i) = 2 − 2i + 3i − 3i² = 2 + i + 3 = 5 + i. As potências de i se repetem de 4 em 4: i, −1, −i, 1. Logo i<sup>2026</sup> = i² = −1, porque 2026 deixa resto 2 na divisão por 4.",
+      "O <b>conjugado</b> de z = a + bi é z̄ = a − bi, e z·z̄ = a² + b², um número real não negativo. É o truque da divisão: multiplique em cima e embaixo pelo conjugado do denominador. (3 + 4i)/(1 − 2i) = (3 + 4i)(1 + 2i)/(1 + 4) = (3 + 6i + 4i + 8i²)/5 = (−5 + 10i)/5 = −1 + 2i."
+     ]
+    },
+    {
+     "h": "O plano complexo e a forma polar",
+     "p": [
+      "Todo complexo z = a + bi é um ponto (a, b) do plano, o plano de Argand-Gauss. A distância à origem é o <b>módulo</b> |z| = √(a² + b²), e o ângulo com o eixo real positivo é o <b>argumento</b> θ. Então a = r cos θ e b = r sen θ, e z = r(cos θ + i sen θ). Cuidado com o quadrante: para z = −1 − i, r = √2 e θ = 5π/4 (ou −3π/4), e não π/4, apesar de b/a = 1.",
+      "A fórmula de Euler, e<sup>iθ</sup> = cos θ + i sen θ, deixa a forma polar compacta: z = r·e<sup>iθ</sup>. Com ela, multiplicar é multiplicar módulos e <b>somar argumentos</b>: z₁z₂ = r₁r₂·e<sup>i(θ₁ + θ₂)</sup>. Multiplicar por i, que é e<sup>iπ/2</sup>, gira o ponto 90° no sentido anti-horário. Com θ = π sai a famosa identidade e<sup>iπ</sup> + 1 = 0.",
+      "Daí vem a fórmula de De Moivre: zⁿ = rⁿ(cos nθ + i sen nθ). Potências que seriam um pesadelo na forma algébrica viram uma linha: 1 + i tem r = √2 e θ = π/4, então (1 + i)⁸ = (√2)⁸·(cos 2π + i sen 2π) = 16."
+     ]
+    },
+    {
+     "h": "Raízes n-ésimas e o Teorema Fundamental da Álgebra",
+     "p": [
+      "A equação zⁿ = w, com w = r·e<sup>iθ</sup> ≠ 0, tem exatamente n soluções: w<sub>k</sub> = r<sup>1/n</sup>·e<sup>i(θ + 2kπ)/n</sup>, com k = 0, 1, …, n − 1. Geometricamente, são os vértices de um polígono regular de n lados centrado na origem. As raízes cúbicas de 1 são 1 e −1/2 ± i√3/2, um triângulo equilátero, e as n raízes da unidade sempre somam zero.",
+      "O <b>Teorema Fundamental da Álgebra</b> garante que todo polinômio de grau n ≥ 1 com coeficientes complexos tem exatamente n raízes complexas, contadas com multiplicidade, e portanto se fatora como p(x) = aₙ(x − z₁)(x − z₂)…(x − zₙ). Se os coeficientes são <b>reais</b>, as raízes não reais vêm em pares conjugados: se 1 + i é raiz, 1 − i também é. Consequência: todo polinômio real de grau ímpar tem pelo menos uma raiz real.",
+      "As relações de Girard ligam raízes e coeficientes: para aₙxⁿ + aₙ₋₁xⁿ⁻¹ + … + a₀, a soma das raízes é −aₙ₋₁/aₙ e o produto é (−1)ⁿa₀/aₙ. Exemplo: x³ − 4x² + 6x − 4 tem a raiz 1 + i; então 1 − i também é raiz, e (x − 1 − i)(x − 1 + i) = x² − 2x + 2 divide o polinômio. A divisão dá x − 2, e as raízes são 1 ± i e 2. Conferência por Girard: a soma é 4 = −(−4)/1 e o produto é 2·2 = 4 = −(−4)/1."
+     ]
+    },
+    {
+     "h": "Aplicação: circuitos de corrente alternada e oscilações",
+     "p": [
+      "Em corrente alternada, tensões e correntes são senoides de mesma frequência, e o engenheiro as representa por complexos (os fasores; na engenharia elétrica usa-se j no lugar de i, para não confundir com corrente). Resistor, indutor e capacitor viram <b>impedâncias</b>: Z<sub>R</sub> = R, Z<sub>L</sub> = jωL e Z<sub>C</sub> = 1/(jωC) = −j/(ωC). Em série, somam-se como complexos.",
+      "Exemplo: um resistor de 30 Ω em série com um indutor de reatância ωL = 40 Ω tem Z = 30 + 40j Ω, de módulo |Z| = 50 Ω e argumento arctg(40/30) ≈ 53,1°. Ligado a 220 V (eficazes), a corrente eficaz é 220/50 = 4,4 A, atrasada 53,1° em relação à tensão. A lei de Ohm continua V = ZI, só que agora com complexos, e derivadas no tempo viram multiplicações por jω.",
+      "Nas oscilações amortecidas, a equação característica de x″ + 2x′ + 5x = 0 é r² + 2r + 5 = 0, com raízes r = −1 ± 2i. A parte real dá o decaimento e<sup>−t</sup> e a parte imaginária dá a oscilação com ω = 2 rad/s: x(t) = e<sup>−t</sup>(A cos 2t + B sen 2t). A mecânica quântica vai além: a função de onda é intrinsecamente complexa, e só |ψ|² tem significado de probabilidade."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "i² = −1;  z·z̄ = a² + b² = |z|²",
+     "d": "unidade imaginária e produto pelo conjugado"
+    },
+    {
+     "f": "z = r(cos θ + i sen θ) = r·e<sup>iθ</sup>",
+     "d": "forma polar, com a fórmula de Euler"
+    },
+    {
+     "f": "zⁿ = rⁿ(cos nθ + i sen nθ)",
+     "d": "fórmula de De Moivre"
+    },
+    {
+     "f": "w<sub>k</sub> = r<sup>1/n</sup>·e<sup>i(θ + 2kπ)/n</sup>, k = 0, …, n − 1",
+     "d": "as n raízes n-ésimas de r·e<sup>iθ</sup>"
+    },
+    {
+     "f": "z₁ + … + zₙ = −aₙ₋₁/aₙ;  z₁·…·zₙ = (−1)ⁿa₀/aₙ",
+     "d": "relações de Girard"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule (3 + 4i)/(1 − 2i).",
+     "r": "Passo 1: multiplique em cima e embaixo pelo conjugado 1 + 2i. Passo 2: denominador (1 − 2i)(1 + 2i) = 1 + 4 = 5. Passo 3: numerador (3 + 4i)(1 + 2i) = 3 + 6i + 4i + 8i² = −5 + 10i. Resposta: (−5 + 10i)/5 = −1 + 2i. Conferência: (−1 + 2i)(1 − 2i) = −1 + 2i + 2i − 4i² = 3 + 4i."
+    },
+    {
+     "q": "Resolva z³ = 8i.",
+     "r": "Passo 1: 8i = 8·e<sup>iπ/2</sup>. Passo 2: módulo das raízes 8<sup>1/3</sup> = 2; argumentos (π/2 + 2kπ)/3 = π/6, 5π/6, 3π/2. Passo 3: 2e<sup>iπ/6</sup> = √3 + i; 2e<sup>i5π/6</sup> = −√3 + i; 2e<sup>i3π/2</sup> = −2i. Conferência: (−2i)³ = −8i³ = −8(−i) = 8i. As três formam um triângulo equilátero."
+    }
+   ],
+   "erros": [
+    "Usar √a·√b = √(ab) com negativos: √(−4)·√(−9) não é √36 = 6. O certo é 2i·3i = 6i² = −6.",
+    "Tirar o argumento só pelo arctg(b/a), sem olhar o quadrante. z = −1 − i está no 3º quadrante: θ = 5π/4, não π/4.",
+    "Aplicar a regra dos pares conjugados a polinômios com coeficientes complexos. x − i tem a raiz i sem ter −i; a regra vale só para coeficientes reais."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule i<sup>2026</sup>.",
+     "r": "As potências de i têm período 4. 2026 = 4·506 + 2, então i<sup>2026</sup> = i² = −1."
+    },
+    {
+     "nivel": "médio",
+     "q": "Para z = 1 − √3 i, ache |z|, o argumento e z⁶.",
+     "r": "|z| = √(1 + 3) = 2; z está no 4º quadrante com tg θ = −√3, então θ = −π/3. Por De Moivre, z⁶ = 2⁶·e<sup>−2πi</sup> = 64."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Sabendo que 1 + i é raiz de p(x) = x³ − 4x² + 6x − 4, ache todas as raízes.",
+     "r": "Coeficientes reais, então 1 − i também é raiz, e (x − 1)² + 1 = x² − 2x + 2 divide p. A divisão dá x − 2: p(x) = (x² − 2x + 2)(x − 2). Raízes: 1 + i, 1 − i e 2."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Quanto vale (1 + i)²?",
+     "alts": [
+      "2",
+      "2i",
+      "0",
+      "1 + i",
+      "−2i"
+     ],
+     "c": 1,
+     "com": "(1 + i)² = 1 + 2i + i² = 1 + 2i − 1 = 2i. A pegadinha é esquecer o termo cruzado 2i e responder 1 + i² = 0."
+    },
+    {
+     "q": "O módulo de 3 − 4i é:",
+     "alts": [
+      "7",
+      "−1",
+      "25",
+      "5",
+      "√7"
+     ],
+     "c": 3,
+     "com": "|z| = √(3² + (−4)²) = √25 = 5. O sinal da parte imaginária não importa, porque entra ao quadrado; 25 é |z|², não |z|."
+    },
+    {
+     "q": "Um polinômio de coeficientes reais e grau 5 tem as raízes 2i e 3 + i. Quantas raízes reais ele tem, no mínimo?",
+     "alts": [
+      "1",
+      "0",
+      "2",
+      "3",
+      "nada se pode afirmar"
+     ],
+     "c": 0,
+     "com": "Com coeficientes reais, −2i e 3 − i também são raízes: já são 4 não reais. A quinta raiz não tem par, então é real. Grau ímpar real sempre tem ao menos uma raiz real."
+    },
+    {
+     "q": "A soma das três raízes cúbicas de 1 vale:",
+     "alts": [
+      "3",
+      "1",
+      "i",
+      "−1",
+      "0"
+     ],
+     "c": 4,
+     "com": "As raízes são 1 e −1/2 ± i√3/2, e a soma é 0. Por Girard em z³ − 1 = 0, a soma é −(coeficiente de z²)/1 = 0. Geometricamente, os vértices do triângulo equilátero se equilibram na origem."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Conjugado de a + bi",
+     "v": "a − bi; z·z̄ = a² + b²."
+    },
+    {
+     "f": "Fórmula de Euler",
+     "v": "e<sup>iθ</sup> = cos θ + i sen θ."
+    },
+    {
+     "f": "Multiplicar complexos na forma polar",
+     "v": "Multiplica os módulos e soma os argumentos."
+    },
+    {
+     "f": "Teorema Fundamental da Álgebra",
+     "v": "Grau n ⇒ exatamente n raízes complexas (com multiplicidade)."
+    },
+    {
+     "f": "Impedância de um indutor",
+     "v": "Z<sub>L</sub> = jωL."
+    }
+   ],
+   "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 6 (números complexos, polinômios e equações polinomiais); Stewart, Cálculo, vol. 1, apêndice H (números complexos).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), Atual Editora, cap. I (números complexos), cap. II (polinômios) e cap. III (equações polinomiais)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, vol. 1, 7. ed., Cengage Learning, 2013, apêndice H (números complexos)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Feynman, R. P.; Leighton, R. B.; Sands, M. Lições de Física de Feynman, vol. I, Bookman, 2008, cap. 22 (Álgebra: números complexos e a fórmula de Euler)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 3.1 (Complex Numbers)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/3-1-complex-numbers"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Precalculus 2e, Rice University, 2021, seção 8.5 (Polar Form of Complex Numbers)",
+     "url": "https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers"
+    }
+   ],
    "video": ""
   }
  ]

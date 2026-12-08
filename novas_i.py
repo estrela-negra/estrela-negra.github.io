@@ -18,6 +18,7 @@ for _x in PT_PLANO.values():
     for _m in _x["modulos"]:
         _d = _PT_CONT.get(slug(_m["t"]))
         if _d: _m["aulas"] = _d["aulas"]; _m["resumo"] = _d.get("resumo", "")
+    _x["modulos"] = [_m for _m in _x["modulos"] if _m["aulas"]]  # 08/12: disciplina nova só aparece quando o conteúdo existe
 
 def _pt_pontos(chave, n):
     """Uma estrela por aula, num traçado ondulado pelo céu do cartão (200 × 92), sempre igual para o mesmo curso."""
@@ -40,7 +41,7 @@ def _pt_marca(c, n):
     """Marcação do vídeo de cada aula, para casar com o arquivo gravado: FIS-M2-A05 = Física, disciplina 2, aula 5 do curso."""
     return "%s-M%d-A%02d" % (PT_CURSOS[c]["sigla"], PT_CURSOS[c]["aulas"][n - 1][2] + 1, n)
 
-_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ("pt.css", "pt.js", "cursos.py"))).hexdigest()[:8]  # quebra o cache a cada mudança
+_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "cursos.py"] + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")))).hexdigest()[:8]  # quebra o cache a cada mudança
 _PT_ICO = {  # ícones de traço (24 × 24)
     "inicio": "M4 11l8-7 8 7v9h-5v-6H9v6H4z", "ranking": "M8 21h8M12 17v4M6 4h12v4a6 6 0 0 1-12 0zM6 6H3a3 3 0 0 0 3 4M18 6h3a3 3 0 0 1-3 4",
     "conquistas": "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z", "plano": "M4 5h16v15H4zM4 9h16M9 3v4M15 3v4",
@@ -59,7 +60,7 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     h = re.sub(r'<link rel="canonical"[^>]*>|<meta property="og:[^>]*>|<meta name="twitter:[^>]*>|<script type="application/ld\+json">.*?</script>', "", h, flags=re.S)
     h = re.sub(r'<script[^>]*(analytics|visitas)\.js[^>]*></script>', "", h)
     h = re.sub(r'<meta name="description"[^>]*>', "", h)
-    h = h.replace("</head>", '<meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">'
+    h = h.replace("</head>", '<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">'
                   '<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" rel="stylesheet">'
                   '<link rel="stylesheet" href="%spt.css?v=%s"></head>' % (raiz, _PT_V), 1)
     h = re.sub(r"(<body[^>]*>)", r'\1<div class="pt-faixa">Versão de teste · gratuita · entre com o Google</div>', h, count=1)
@@ -68,11 +69,11 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     return "\n".join([h,
         '<div class="w"><div class="pt-app"><a class="pt-marca" href="%s"><span>Estrela Negra</span><b>Monitoria <em>Exatas</em></b></a>'
         '<div id="pt-barra"></div></div></div></div>' % raiz,
-        '<div class="w pt"><div class="pt-app2"><nav class="pt-nav" aria-label="Plataforma">' + nav + '</nav><div class="pt-main"><div class="pt-topbar"><label class="busca-g"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca-g" placeholder="Buscar disciplinas e aulas…" autocomplete="off"><div class="busca-r" id="pt-busca-r" hidden></div></label></div><nav class="pt-trilha" id="pt-trilha" aria-label="Você está em"></nav><div class="pt-grid%s"><div id="pt"><p class="vazio">Carregando…</p></div><aside class="pt-lado" id="pt-lado"></aside></div>%s'
+        '<div class="w pt"><div class="pt-app2"><nav class="pt-nav" aria-label="Plataforma">' + nav + '</nav><div class="pt-main"><div class="pt-topbar"><label class="busca-g"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca-g" placeholder="Buscar disciplinas e aulas…" autocomplete="off"><div class="busca-r" id="pt-busca-r" hidden></div></label></div><nav class="pt-trilha" id="pt-trilha" aria-label="Você está em"></nav><div class="pt-grid%s"><div id="pt"><div class="sk" aria-label="Carregando"><i></i><i></i><i></i></div></div><aside class="pt-lado" id="pt-lado"></aside></div>%s'
         '<p class="pt-nota">Versão de teste da monitoria do Estrela Negra. Acesso gratuito com a conta Google; os vídeos das aulas ainda serão gravados com os professores.</p></div></div></div>'
         % ("" if lado else " so", extra),
-        '<script>window.PT_CURSOS=%s;</script><script src="%sassets/firebase-config.js"></script><script src="%spt.js?v=%s" defer></script>'
-        % (json.dumps(PT_CURSOS, ensure_ascii=False), site, raiz, _PT_V),
+        '<script src="%scursos.js?v=%s"></script><script src="%sassets/firebase-config.js"></script><script src="%spt.js?v=%s" defer></script>'
+        % (raiz, _PT_V, site, raiz, _PT_V),
         rodape(site)]).replace("<body", '<body data-pg="%s" data-raiz="%s" data-site="%s"%s' % (pg, raiz, site, attrs), 1)
 
 def _pt_redir(para):
@@ -87,8 +88,8 @@ def _pt_materia(a):
                 '<div class="box le"><span class="rot">Para ler</span><p>%s</p></div></article></template>' % ("".join("<p>%s</p>" % x for x in a["p"]), a["ex"], ex_q, ex_r, e(a["le"])))
     h = ['<template id="pt-materia"><article class="materia">']
     if a.get("intro"): h.append('<p class="intro">%s</p>' % a["intro"])
-    for sec in a["secoes"]:
-        h.append("<h2>%s</h2>" % sec["h"]); h += ["<p>%s</p>" % p for p in sec["p"]]
+    for k, sec in enumerate(a["secoes"]):
+        h.append('<h2 id="s%d">%s</h2>' % (k + 1, sec["h"])); h += ["<p>%s</p>" % p for p in sec["p"]]
     if a.get("formulas"):
         h.append('<div class="box fx"><span class="rot">Fórmulas-chave</span><ul>%s</ul></div>' % "".join('<li><span class="f">%s</span><small>%s</small></li>' % (f["f"], f.get("d", "")) for f in a["formulas"]))
     for k, x in enumerate(a.get("exemplos", [])):
@@ -98,9 +99,20 @@ def _pt_materia(a):
     if a.get("exercicios"):
         h.append('<div class="box exr"><span class="rot">Exercícios</span>%s</div>' % "".join('<div class="exq"><span class="nv">%s</span><p>%s</p><details><summary>Ver resposta</summary><p>%s</p></details></div>' % (e(x.get("nivel", "")), x["q"], x["r"]) for x in a["exercicios"]))
     h.append('<div id="pt-quiz"></div><div id="pt-cards"></div>')
-    h.append('<div class="box le"><span class="rot">Para ler</span><p>%s</p></div></article></template>' % e(a.get("le", "")))
+    h.append(_pt_refs(a) + '</article></template>')
     h.append('<script type="application/json" id="pt-dados">%s</script>' % json.dumps({"q": a.get("questoes", []), "cards": a.get("cards", [])}, ensure_ascii=False).replace("</", "<\\/"))
     return "".join(h)
+
+_PT_TIPO = {"livro": "Livro", "aberto": "Aberto", "artigo": "Artigo", "dados": "Dados"}
+def _pt_refs(a):
+    """08/12: bloco de referências da aula (leitura principal + lista numerada; links abertos conferidos pelos redatores)."""
+    li = []
+    for r in a.get("refs", []):
+        t = r.get("t", "")
+        if r.get("url"): t = '<a href="%s" target="_blank" rel="noopener">%s<span class="ext" aria-hidden="true">↗</span></a>' % (e(r["url"]), t)
+        li.append('<li><span class="rt rt-%s">%s</span><span>%s</span></li>' % (e(r.get("tipo", "livro")), _PT_TIPO.get(r.get("tipo"), "Livro"), t))
+    return ('<section class="box refs" id="referencias"><span class="rot">Referências</span>' + ('<p class="le-p"><b>Leitura principal.</b> %s</p>' % e(a["le"]) if a.get("le") else "")
+            + ('<ol>%s</ol>' % "".join(li) if li else "") + '<a class="refs-b" href="../../../bibliografia/">Ver toda a bibliografia →</a></section>')
 
 def _pt_plano_md():
     L = ["# Plano de aulas · Monitoria Exatas do Estrela Negra (versão de teste)", "",
@@ -118,10 +130,32 @@ def _pt_plano_md():
         L += ["**Livros:**", ""] + ["- %s, %s (%s). %s" % l for l in x["livros"]] + [""]
     return "\n".join(L)
 
+_PT_CHAVE = {"Cálculo (vols. 1 e 2)": r"Stewart", "Variáveis Complexas": r"Churchill", "Astronomia e Astrofísica": r"Kepler|Saraiva|Oliveira Filho",
+             "Astronomia: uma visão": r"Friaça|Fria[cç]a|Dal Pino|Sodré", "Mecânica Clássica": r"Taylor[^.;]*(Mec[aâ]nica Cl[aá]ssica|Classical)|(Mec[aâ]nica Cl[aá]ssica|Classical Mechanics)[^.;]*Taylor",
+             "An Introduction to Error Analysis": r"Error Analysis|An[aá]lise de Erros", "Lições de Física": r"Feynman", "A Matemática do Ensino Médio": r"Matem[aá]tica do Ensino M[eé]dio",
+             "Fundamentos de Matemática Elementar: geometria": r"Dolce|Pompeo", "Fundamentos de Matemática Elementar": r"Iezzi"}
+def _pt_biblio():
+    """08/12: bibliografia integrada. Para cada curso: em que aulas cada livro é citado, e os materiais abertos (com link) citados nas aulas."""
+    out = {}
+    for c, x in PT_PLANO.items():
+        aulas = [a for m in x["modulos"] for a in m["aulas"]]
+        livs = []
+        for l in x["livros"]:
+            k = next((v for t, v in _PT_CHAVE.items() if l[0].startswith(t)), None) or re.escape(re.split(r",| e ", l[1])[0].split()[-1])
+            livs.append([n + 1 for n, a in enumerate(aulas) if re.search(k, " ".join([a.get("le", "")] + [r.get("t", "") for r in a.get("refs", [])]))])
+        ab = {}
+        for n, a in enumerate(aulas):
+            for r in a.get("refs", []):
+                if r.get("url"): ab.setdefault(r["url"], {"t": r["t"], "u": r["url"], "tp": r.get("tipo", "aberto"), "a": []})["a"].append(n + 1)
+        out[c] = {"livros": livs, "abertos": sorted(ab.values(), key=lambda z: (z["tp"], z["t"]))}
+    return out
+
 def plataforma_teste():
     if os.path.isdir(PT_DIR): shutil.rmtree(PT_DIR)  # a pasta é só desta parte; limpa páginas de estruturas antigas
     os.makedirs(PT_DIR)
     for f in ("pt.css", "pt.js"): shutil.copy(AQUI + "/plataforma_teste/" + f, PT_DIR + f)
+    open(PT_DIR + "cursos.js", "w", encoding="utf-8").write("window.PT_CURSOS=%s;" % json.dumps(PT_CURSOS, ensure_ascii=False, separators=(",", ":")))  # 08/12: uma vez em cache, não repetido em cada página
+    json.dump(_pt_biblio(), open(PT_DIR + "biblio.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     def grava(rel, html_):
         os.makedirs(PT_DIR + rel, exist_ok=True); open(PT_DIR + rel + "index.html", "w", encoding="utf-8").write(html_)
     grava("", _pt_pagina("inicio", "", "../", "Início", "inicio"))

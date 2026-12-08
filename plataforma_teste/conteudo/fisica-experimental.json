@@ -1,0 +1,1529 @@
+{
+ "slug": "fisica-experimental",
+ "resumo": "Física experimental (laboratórios I a III de Física e Engenharia): incertezas do tipo A e B, propagação, gráficos e mínimos quadrados, relatório científico e roteiros completos de mecânica, oscilações e ondas, termodinâmica, instrumentos e circuitos e eletromagnetismo, com tratamento de dados e fontes de erro.",
+ "aulas": [
+  {
+   "t": "Medidas e incertezas",
+   "min": 28,
+   "intro": "Toda medida é um intervalo, não um número: o resultado de laboratório só tem valor quando vem com a sua incerteza. Esta aula monta a base de todo o curso de física experimental: avaliar incertezas do tipo A e do tipo B, escrever o resultado com os algarismos certos e propagar incertezas para grandezas calculadas.",
+   "secoes": [
+    {
+     "h": "Erro, incerteza e o que uma medida realmente diz",
+     "p": [
+      "O <b>erro</b> de uma medida é a diferença entre o valor medido e o valor verdadeiro da grandeza, que você nunca conhece. Por isso o laboratório trabalha com a <b>incerteza</b>: um número que diz quão espalhados estão os valores que poderiam ser razoavelmente atribuídos ao mensurando. Escrever L = (99,5 ± 0,2) cm significa que o melhor valor é 99,5 cm e que a incerteza-padrão é 0,2 cm, não que o valor verdadeiro está com certeza entre 99,3 e 99,7.",
+      "Separe dois tipos de efeito. Os <b>erros aleatórios</b> variam de uma repetição para outra (seu tempo de reação ao disparar o cronômetro, a vibração da mesa, o ruído do sensor) e diminuem quando você faz a média de muitas leituras. Os <b>erros sistemáticos</b> empurram todas as leituras para o mesmo lado (régua dilatada, cronômetro adiantado, zero do paquímetro deslocado, comprimento do pêndulo medido até a ponta do fio e não até o centro da massa) e não somem com repetição: só se descobrem mudando o método, calibrando ou comparando com outro instrumento.",
+      "Também convém distinguir <b>exatidão</b> (proximidade do valor verdadeiro, ligada aos sistemáticos) de <b>precisão</b> (pouca dispersão entre repetições, ligada aos aleatórios). Um cronômetro com centésimos de segundo pode dar leituras muito precisas e ainda assim inexatas, se estiver mal calibrado. O vocabulário oficial está no <i>Guia para a Expressão da Incerteza de Medição</i> (GUM, JCGM 100:2008), que é o padrão internacional seguido pelos laboratórios de metrologia e pelos livros de teoria de erros."
+     ]
+    },
+    {
+     "h": "Incerteza do tipo A: a estatística das repetições",
+     "p": [
+      "A incerteza do <b>tipo A</b> é a avaliada por estatística de uma série de medidas repetidas. Se você mede N vezes a mesma grandeza e obtém x<sub>1</sub>, …, x<sub>N</sub>, o melhor valor é a média x̄ = (∑x<sub>i</sub>)/N. A dispersão de cada leitura em torno da média é o <b>desvio-padrão amostral</b> s = √[∑(x<sub>i</sub> − x̄)²/(N − 1)]. O N − 1 aparece porque a média foi calculada com os mesmos dados, o que consome um grau de liberdade.",
+      "O ponto que mais gente confunde: s mede a dispersão de <i>uma</i> leitura; a incerteza da <i>média</i> é o <b>desvio-padrão da média</b>, σ<sub>x̄</sub> = s/√N. Repetir a medida 4 vezes reduz a incerteza da média pela metade; repetir 100 vezes reduz por 10. Esse ganho com √N tem limite prático: em algum momento a incerteza do tipo A fica menor que a do instrumento ou que os sistemáticos, e repetir mais não melhora nada.",
+      "Exemplo de bancada: cinco medidas do tempo de 10 oscilações de um pêndulo deram 20,12; 20,08; 20,15; 20,05 e 20,10 s. A média é 20,100 s; os desvios são +0,02; −0,02; +0,05; −0,05 e 0, cuja soma dos quadrados é 0,0058 s². Então s = √(0,0058/4) = 0,038 s e σ<sub>x̄</sub> = 0,038/√5 = 0,017 s. Medir 10 oscilações em vez de uma é truque clássico: a incerteza do tempo total se divide por 10 ao calcular o período, T = 2,0100 s com incerteza 0,0017 s."
+     ]
+    },
+    {
+     "h": "Incerteza do tipo B, incerteza combinada e algarismos significativos",
+     "p": [
+      "A incerteza do <b>tipo B</b> é a avaliada por qualquer outro meio que não a estatística das repetições: resolução do instrumento, especificação do fabricante, certificado de calibração, experiência prévia. Quando tudo o que você sabe é que o valor está num intervalo de meia-largura a, com qualquer ponto igualmente provável (distribuição retangular), o GUM manda usar u = a/√3. Para um instrumento digital de resolução δ, a = δ/2 e u = δ/(2√3) ≈ 0,29δ; um cronômetro de resolução 0,01 s contribui com 0,0029 s. Muitos laboratórios didáticos brasileiros usam, por convenção, metade da menor divisão para instrumentos analógicos; siga a convenção do seu roteiro e diga qual usou no relatório.",
+      "As contribuições independentes se somam <b>em quadratura</b>: u<sub>c</sub> = √(u<sub>A</sub>² + u<sub>B</sub>²). No exemplo do pêndulo, √(0,017² + 0,0029²) = 0,0173 s: a incerteza do tipo A domina e a resolução do cronômetro é irrelevante. A soma em quadratura vem do fato de que efeitos independentes raramente se acumulam todos para o mesmo lado; somar linearmente superestima a incerteza.",
+      "Regras de escrita: a incerteza leva 1 ou 2 algarismos significativos (use 2 quando o primeiro for 1 ou 2, para não perder informação no arredondamento), e o valor é arredondado na mesma casa decimal da incerteza. Escreva g = (9,72 ± 0,03) m/s², nunca g = 9,722785 ± 0,0275 m/s². Zeros à esquerda não contam como significativos (0,0035 tem dois), zeros à direita depois da vírgula contam (2,010 s tem quatro e diz que você mediu até o milésimo). Em notação científica a ambiguidade some: (1,74 ± 0,09) × 10<sup>11</sup> C/kg."
+     ]
+    },
+    {
+     "h": "Propagação de incertezas",
+     "p": [
+      "Quase nunca você mede diretamente a grandeza que quer. Você mede L e T e calcula g = 4π²L/T²; mede massa e dimensões e calcula densidade. Se f depende de x, y, … independentes, a incerteza de f vem da expansão de primeira ordem: u<sub>f</sub>² = (∂f/∂x)² u<sub>x</sub>² + (∂f/∂y)² u<sub>y</sub>² + … Cada termo é o quanto f mexe quando aquela variável mexe uma incerteza, e os termos se somam em quadratura como antes.",
+      "Dois atalhos resolvem a maioria dos casos. Em somas e diferenças, as incertezas <i>absolutas</i> se somam em quadratura: se f = x − y, u<sub>f</sub> = √(u<sub>x</sub>² + u<sub>y</sub>²). Em produtos, quocientes e potências, as incertezas <i>relativas</i> se somam em quadratura, cada uma multiplicada pelo módulo do expoente: se f = x<sup>a</sup>y<sup>b</sup>, (u<sub>f</sub>/f)² = a²(u<sub>x</sub>/x)² + b²(u<sub>y</sub>/y)². É por isso que o período, que entra ao quadrado em g, pesa o dobro na incerteza relativa.",
+      "Cuidado com diferenças de números próximos: medir a espessura de uma parede como diferença entre dois diâmetros quase iguais pode dar incerteza relativa enorme, mesmo com instrumentos bons. E a fórmula de quadratura vale para variáveis independentes; se as duas medidas vêm do mesmo instrumento com o mesmo erro de calibração, há correlação, e o termo de covariância aparece (ele é tratado nos capítulos de covariância de Taylor e de Vuolo). A propagação também orienta o projeto do experimento: calcule antes qual termo domina e invista em melhorar aquela medida, não as outras."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "x̄ = (1/N) ∑ x<sub>i</sub> ;  s = √[∑(x<sub>i</sub> − x̄)²/(N − 1)]",
+     "d": "média e desvio-padrão amostral de N repetições"
+    },
+    {
+     "f": "u<sub>A</sub> = σ<sub>x̄</sub> = s/√N",
+     "d": "incerteza do tipo A: desvio-padrão da média"
+    },
+    {
+     "f": "u<sub>B</sub> = a/√3 ;  digital: u<sub>B</sub> = δ/(2√3)",
+     "d": "incerteza do tipo B com distribuição retangular de meia-largura a (δ = resolução)"
+    },
+    {
+     "f": "u<sub>c</sub> = √(u<sub>A</sub>² + u<sub>B</sub>²)",
+     "d": "incerteza combinada de contribuições independentes"
+    },
+    {
+     "f": "u<sub>f</sub>² = ∑ (∂f/∂x<sub>i</sub>)² u<sub>i</sub>² ;  f = x<sup>a</sup>y<sup>b</sup> ⇒ (u<sub>f</sub>/f)² = a²(u<sub>x</sub>/x)² + b²(u<sub>y</sub>/y)²",
+     "d": "propagação de incertezas para variáveis independentes"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um pêndulo tem L = (0,995 ± 0,002) m e período T = (2,010 ± 0,002) s. Calcule g = 4π²L/T² com a incerteza.",
+     "r": "Passo 1: g = 4π² × 0,995/2,010² = 39,478 × 0,995/4,0401 = 9,7228 m/s². Passo 2: incertezas relativas: u<sub>L</sub>/L = 0,002/0,995 = 0,00201; o período entra ao quadrado, então 2u<sub>T</sub>/T = 2 × 0,002/2,010 = 0,00199. Passo 3: u<sub>g</sub>/g = √(0,00201² + 0,00199²) = 0,00283. Passo 4: u<sub>g</sub> = 9,7228 × 0,00283 = 0,0275 m/s². Resultado: g = (9,72 ± 0,03) m/s². As duas medidas pesam quase igual, então melhorar só uma delas ajuda pouco."
+    },
+    {
+     "q": "Um cilindro de aço tem massa m = (200,5 ± 0,1) g, diâmetro d = (25,40 ± 0,02) mm e altura h = (50,10 ± 0,02) mm (paquímetro). Calcule a densidade com a incerteza.",
+     "r": "Passo 1: V = πd²h/4 = 0,7854 × (2,540 cm)² × 5,010 cm = 25,39 cm³. Passo 2: ρ = m/V = 200,5/25,39 = 7,898 g/cm³. Passo 3: ρ = 4m/(πd²h), então (u<sub>ρ</sub>/ρ)² = (u<sub>m</sub>/m)² + (2u<sub>d</sub>/d)² + (u<sub>h</sub>/h)² = (0,00050)² + (0,00157)² + (0,00040)². Passo 4: u<sub>ρ</sub>/ρ = 0,00170, u<sub>ρ</sub> = 0,013 g/cm³. Resultado: ρ = (7,898 ± 0,013) g/cm³, compatível com aço (≈ 7,85 a 7,9 g/cm³). O diâmetro, ao quadrado, domina a incerteza."
+    }
+   ],
+   "erros": [
+    "Usar o desvio-padrão s como incerteza da média. A incerteza da média é s/√N; com 10 leituras, usar s superestima a incerteza por um fator ≈ 3.",
+    "Somar incertezas linearmente quando são independentes. A regra é a soma em quadratura; a soma linear só vale como limite superior grosseiro ou para efeitos totalmente correlacionados.",
+    "Escrever o resultado com todos os dígitos da calculadora, como 9,722785 ± 0,0275. A incerteza fica com 1 ou 2 algarismos significativos e o valor é arredondado na mesma casa."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Arredonde corretamente: (a) v = 3,14159 ± 0,0237 m/s; (b) R = 1523,8 ± 46 Ω.",
+     "r": "(a) incerteza com 2 algarismos começando por 2: 0,024; valor na mesma casa: v = (3,142 ± 0,024) m/s. (b) a incerteza começa por 4, então fica com 1 algarismo: 46 → 5 × 10¹ Ω; o valor vai até a casa das dezenas: R = (1,52 ± 0,05) × 10³ Ω."
+    },
+    {
+     "nivel": "médio",
+     "q": "Seis leituras de uma tensão num multímetro de resolução 0,01 V: 4,73; 4,75; 4,72; 4,74; 4,76; 4,74 V. Calcule u<sub>A</sub>, u<sub>B</sub> (retangular) e u<sub>c</sub>.",
+     "r": "Média = 28,44/6 = 4,740 V. Desvios: −0,01; +0,01; −0,02; 0; +0,02; 0 → ∑d² = 0,0010 V². s = √(0,0010/5) = 0,0141 V; u<sub>A</sub> = 0,0141/√6 = 0,0058 V. u<sub>B</sub> = 0,01/(2√3) = 0,0029 V. u<sub>c</sub> = √(0,0058² + 0,0029²) = 0,0065 V. V = (4,740 ± 0,007) V (sem contar a exatidão especificada pelo fabricante, que costuma dominar; veja a aula de instrumentos)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "A aceleração num plano inclinado é obtida por a = 2x/t², com x = (0,800 ± 0,001) m e t = (1,30 ± 0,01) s. Qual medida limita o resultado e quantas vezes seria preciso repetir t (supondo incerteza do tipo A de 0,02 s por leitura) para a incerteza relativa de a cair abaixo de 1%?",
+     "r": "a = 1,600/1,69 = 0,947 m/s². u<sub>a</sub>/a = √[(0,001/0,8)² + (2 × 0,01/1,30)²] = √(0,00125² + 0,0154²) = 0,0154: o tempo domina (1,5%). Para u<sub>a</sub>/a &lt; 0,01 precisamos 2u<sub>t</sub>/t &lt; 0,0099, ou u<sub>t</sub> &lt; 0,0064 s. Com 0,02 s por leitura, 0,02/√N &lt; 0,0064 → √N > 3,1 → N ≥ 10 leituras."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Dez medidas de um comprimento têm desvio-padrão amostral s = 0,30 mm. A incerteza do tipo A da média é aproximadamente:",
+     "alts": [
+      "0,30 mm",
+      "0,030 mm",
+      "0,095 mm",
+      "0,95 mm",
+      "3,0 mm"
+     ],
+     "c": 2,
+     "com": "u<sub>A</sub> = s/√N = 0,30/√10 = 0,095 mm. Responder 0,30 mm é confundir a dispersão de uma leitura com a incerteza da média; 0,030 mm seria dividir por N em vez de √N."
+    },
+    {
+     "q": "Uma grandeza é calculada por f = x²/y. Se u<sub>x</sub>/x = 1% e u<sub>y</sub>/y = 2%, a incerteza relativa de f é:",
+     "alts": [
+      "3%",
+      "4%",
+      "1,7%",
+      "2,2%",
+      "2,8%"
+     ],
+     "c": 4,
+     "com": "(u<sub>f</sub>/f)² = (2 × 1%)² + (2%)² = 8 (%)², então u<sub>f</sub>/f = 2,8%. A soma linear daria 4%; esquecer o expoente 2 daria 2,2%."
+    },
+    {
+     "q": "Qual destas é uma avaliação do tipo B de incerteza?",
+     "alts": [
+      "Desvio-padrão de 20 leituras repetidas",
+      "Desvio-padrão da média de 5 leituras",
+      "Resíduos de um ajuste por mínimos quadrados",
+      "Exatidão declarada no manual do multímetro",
+      "Dispersão dos períodos medidos por grupos diferentes"
+     ],
+     "c": 3,
+     "com": "Tipo B é toda avaliação que não vem da estatística das repetições feitas por você: resolução, especificação do fabricante, certificados. As outras alternativas são avaliações estatísticas (tipo A)."
+    },
+    {
+     "q": "Qual é a forma correta de apresentar o resultado?",
+     "alts": [
+      "g = (9,7228 ± 0,0275) m/s²",
+      "g = (9,72 ± 0,03) m/s²",
+      "g = (9,7 ± 0,0275) m/s²",
+      "g = 9,72 m/s² ± 3%",
+      "g = (9,722 ± 0,03) m/s²"
+     ],
+     "c": 1,
+     "com": "A incerteza vai com 1 ou 2 algarismos e o valor é arredondado na mesma casa decimal dela. Em (e) o valor tem uma casa a mais que a incerteza; em (c) a incerteza tem mais casas que o valor."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Incerteza do tipo A",
+     "v": "Avaliada pela estatística de repetições: u<sub>A</sub> = s/√N."
+    },
+    {
+     "f": "Incerteza do tipo B de um instrumento digital",
+     "v": "Distribuição retangular: u = δ/(2√3) ≈ 0,29 × resolução."
+    },
+    {
+     "f": "Como combinar incertezas independentes?",
+     "v": "Em quadratura: u<sub>c</sub> = √(u<sub>1</sub>² + u<sub>2</sub>² + …)."
+    },
+    {
+     "f": "Incerteza relativa de x<sup>n</sup>",
+     "v": "|n| vezes a incerteza relativa de x."
+    },
+    {
+     "f": "Quantos algarismos na incerteza?",
+     "v": "1 ou 2 (2 se começar por 1 ou 2); o valor vai até a mesma casa."
+    }
+   ],
+   "le": "Taylor, An Introduction to Error Analysis, caps. 2 a 4; Vuolo, Fundamentos da Teoria de Erros, caps. sobre incertezas e propagação.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "J. R. Taylor. An Introduction to Error Analysis, 2. ed., University Science Books, 1997, caps. 2 (como reportar incertezas), 3 (propagação, seções 3.1–3.11) e 4 (análise estatística: média, desvio-padrão, desvio-padrão da média)"
+    },
+    {
+     "tipo": "livro",
+     "t": "J. H. Vuolo. Fundamentos da Teoria de Erros, 2. ed., Blucher, 1996, capítulos sobre conceitos básicos (erro e incerteza), valor médio e desvio-padrão, e propagação de incertezas"
+    },
+    {
+     "tipo": "livro",
+     "t": "O. A. M. Helene e V. R. Vanin. Tratamento Estatístico de Dados em Física Experimental, 2. ed., Blucher, 1991, capítulos sobre incertezas, desvio-padrão da média e propagação"
+    },
+    {
+     "tipo": "dados",
+     "t": "JCGM 100:2008. Evaluation of measurement data: Guide to the expression of uncertainty in measurement (GUM), BIPM, seções 4 (avaliação tipo A e tipo B) e 5 (incerteza combinada)",
+     "url": "https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 1, seção 1.6 (Significant Figures)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Gráficos, linearização e método dos mínimos quadrados",
+   "min": 28,
+   "intro": "Uma tabela de números não mostra a lei física; um gráfico bem feito mostra. Nesta aula você aprende a transformar relações curvas em retas, a ajustar a melhor reta pelo método dos mínimos quadrados e a tirar dos coeficientes a grandeza física com a sua incerteza.",
+   "secoes": [
+    {
+     "h": "O gráfico como instrumento de análise",
+     "p": [
+      "No laboratório o gráfico não é enfeite: ele é onde você vê se a teoria descreve os dados, se há um ponto estranho, se aparece uma tendência que a fórmula não prevê. Regras de um gráfico útil: eixos com nome da grandeza e unidade, escala que use a maior parte da área, origem só quando for relevante, pontos marcados com <b>barras de incerteza</b> e, se houver modelo, a curva ajustada por cima. Nunca ligue os pontos experimentais com uma linha quebrada: os dados são pontos; a linha é o modelo.",
+      "Escolha a variável independente (a que você controla, como o comprimento do pêndulo ou a massa pendurada) para o eixo horizontal e a dependente (a resposta, como o período) para o vertical. O método dos mínimos quadrados simples supõe que a incerteza está só em y; se uma variável é bem mais precisa que a outra, coloque a precisa no eixo x.",
+      "Antes de qualquer ajuste, olhe o gráfico. Se os pontos fazem uma curva clara, ajustar uma reta dá números sem sentido. Se um ponto está muito fora, verifique a anotação e a montagem antes de descartá-lo; dado só se exclui com justificativa experimental ou com critério estatístico declarado (como o de Chauvenet, discutido em Taylor), nunca porque estragou o resultado. Na prática de bancada, faça um gráfico rápido <i>durante</i> o experimento, ainda com a montagem de pé: se aparecer um ponto estranho, você pode medi-lo de novo na hora, o que é muito melhor do que discutir depois se ele deve ou não entrar."
+     ]
+    },
+    {
+     "h": "Linearização: transformar curvas em retas",
+     "p": [
+      "O olho humano reconhece uma reta muito melhor que qualquer outra curva, e a reta tem só dois parâmetros. Por isso a estratégia padrão é <b>linearizar</b>: escolher variáveis tais que o modelo vire Y = aX + b. No pêndulo simples, T = 2π√(L/g) não é linear em L, mas T² = (4π²/g)L é: no gráfico de T² contra L o coeficiente angular vale 4π²/g, e g = 4π²/a.",
+      "Para exponenciais, use logaritmo. A descarga de um capacitor, V = V<sub>0</sub>e<sup>−t/τ</sup>, vira ln V = ln V<sub>0</sub> − t/τ: gráfico de ln V contra t é reta de inclinação −1/τ. Para leis de potência, y = kx<sup>n</sup>, use log dos dois lados: log y = log k + n log x, e a inclinação no gráfico log-log é o expoente n. É assim que se descobre um expoente desconhecido; o papel monolog e o papel di-log dos laboratórios antigos fazem exatamente isso, e hoje qualquer planilha faz.",
+      "Atenção: linearizar muda as incertezas. Se u<sub>T</sub> é a incerteza do período, a de T² é 2T u<sub>T</sub>; a de ln V é u<sub>V</sub>/V. Pontos que eram igualmente precisos em V deixam de ser em ln V (os de V pequeno ficam muito piores), e é aí que o ajuste ponderado passa a importar. Um exemplo: se V tem incerteza fixa de 0,01 V, o ponto com V = 5,00 V tem u(ln V) = 0,002, enquanto o ponto com V = 0,10 V tem u(ln V) = 0,10, cinquenta vezes pior. Num ajuste não ponderado os dois pesariam igual, e a cauda ruidosa da exponencial puxaria a inclinação."
+     ]
+    },
+    {
+     "h": "Método dos mínimos quadrados (MMQ)",
+     "p": [
+      "Dados N pontos (x<sub>i</sub>, y<sub>i</sub>) e o modelo y = ax + b, o MMQ escolhe a e b que minimizam a soma dos quadrados dos resíduos, S = ∑(y<sub>i</sub> − ax<sub>i</sub> − b)². Derivando S em relação a a e a b e igualando a zero, saem duas equações lineares cuja solução é: a = (N∑xy − ∑x∑y)/Δ e b = (∑x²∑y − ∑x∑xy)/Δ, com Δ = N∑x² − (∑x)². A justificativa estatística: se os erros em y são gaussianos com a mesma variância, essa escolha é a de máxima verossimilhança.",
+      "As incertezas dos parâmetros vêm da dispersão dos pontos em torno da reta. Estime σ<sub>y</sub> = √[∑(y<sub>i</sub> − ax<sub>i</sub> − b)²/(N − 2)] (N − 2 porque dois parâmetros foram ajustados) e então σ<sub>a</sub> = σ<sub>y</sub>√(N/Δ) e σ<sub>b</sub> = σ<sub>y</sub>√(∑x²/Δ). Quando cada ponto tem incerteza própria σ<sub>i</sub>, use o <b>ajuste ponderado</b>, com pesos w<sub>i</sub> = 1/σ<sub>i</sub>², em que todas as somas levam w<sub>i</sub> (e N vira ∑w).",
+      "Para julgar se o modelo é bom, olhe os <b>resíduos</b> (devem oscilar aleatoriamente em torno de zero, sem forma de U ou de tendência) e, no ajuste ponderado, o <b>qui-quadrado reduzido</b> χ²<sub>ν</sub> = [∑(y<sub>i</sub> − ax<sub>i</sub> − b)²/σ<sub>i</sub>²]/(N − 2). Valores perto de 1 indicam que modelo e incertezas são coerentes; muito maior que 1 indica modelo errado ou incertezas subestimadas; muito menor que 1, incertezas superestimadas. Hoje qualquer planilha ou biblioteca (a função de ajuste linear do LibreOffice, o numpy.polyfit ou o scipy.optimize.curve_fit do Python) faz essas contas; o que o software não faz é decidir se o modelo é adequado, se as barras são realistas e se os resíduos têm estrutura. Faça as contas à mão pelo menos uma vez, com 4 ou 5 pontos, para saber o que os números da tela significam."
+     ]
+    },
+    {
+     "h": "Do coeficiente à grandeza física",
+     "p": [
+      "O ajuste devolve a e b; a física está no que eles representam. No pêndulo, a = 4π²/g e b deveria ser zero. Se b sair compatível com zero, ótimo; se não sair, há algo sistemático, como comprimento medido com um deslocamento fixo (por exemplo, até a ponta do fio em vez do centro da esfera). Um coeficiente linear incompatível com zero é diagnóstico, não lixo.",
+      "Para passar a incerteza do coeficiente à grandeza, use propagação: g = 4π²/a dá u<sub>g</sub>/g = u<sub>a</sub>/a. No gráfico log-log de uma lei de potência, o expoente é a própria inclinação. Exemplo astronômico: com os semieixos e períodos de Mercúrio a Júpiter, o gráfico de log T contra log a tem inclinação 1,499, a terceira lei de Kepler (T² ∝ a³) lida diretamente de uma reta.",
+      "Duas armadilhas práticas: não force a reta pela origem sem motivo físico (isso esconde sistemáticos e distorce a inclinação), e não extrapole o ajuste muito além do intervalo medido. Em geral, espalhe os pontos por todo o intervalo disponível: quanto maior a faixa de x, menor σ<sub>a</sub>, porque Δ cresce."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "a = (N∑xy − ∑x∑y)/Δ ;  b = (∑x²∑y − ∑x∑xy)/Δ ;  Δ = N∑x² − (∑x)²",
+     "d": "coeficientes angular e linear da melhor reta pelo MMQ"
+    },
+    {
+     "f": "σ<sub>y</sub> = √[∑(y<sub>i</sub> − ax<sub>i</sub> − b)²/(N − 2)]",
+     "d": "dispersão dos pontos em torno da reta ajustada"
+    },
+    {
+     "f": "σ<sub>a</sub> = σ<sub>y</sub>√(N/Δ) ;  σ<sub>b</sub> = σ<sub>y</sub>√(∑x²/Δ)",
+     "d": "incertezas dos coeficientes"
+    },
+    {
+     "f": "χ²<sub>ν</sub> = [∑(y<sub>i</sub> − ax<sub>i</sub> − b)²/σ<sub>i</sub>²]/(N − 2)",
+     "d": "qui-quadrado reduzido; ≈ 1 indica ajuste coerente com as incertezas"
+    },
+    {
+     "f": "T² = (4π²/g) L ;  ln V = ln V<sub>0</sub> − t/τ ;  log y = log k + n log x",
+     "d": "linearizações típicas: pêndulo, exponencial, lei de potência"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Medidas de um pêndulo: L (m) = 0,20; 0,40; 0,60; 0,80; 1,00 e T² (s²) = 0,81; 1,61; 2,42; 3,23; 4,03. Ajuste T² = aL + b e obtenha g.",
+     "r": "Passo 1: ∑x = 3,00; ∑y = 12,10; ∑x² = 2,20; ∑xy = 8,872; N = 5; Δ = 5 × 2,20 − 3,00² = 2,00. Passo 2: a = (5 × 8,872 − 3,00 × 12,10)/2,00 = (44,36 − 36,30)/2,00 = 4,030 s²/m. b = (2,20 × 12,10 − 3,00 × 8,872)/2,00 = 0,002 s². Passo 3: resíduos y − (ax + b) = +0,002; −0,004; 0,000; +0,004; −0,002 s²; ∑r² = 4,0 × 10⁻⁵ s⁴, e σ<sub>y</sub> = √(4,0 × 10⁻⁵/3) = 0,0037 s². Passo 4: σ<sub>a</sub> = 0,0037√(5/2) = 0,006 s²/m; σ<sub>b</sub> = 0,0037√(2,2/2) = 0,004 s² (b compatível com zero). Passo 5: g = 4π²/a = 39,478/4,030 = 9,796 m/s², u<sub>g</sub> = g × 0,006/4,030 = 0,014. Resultado: g = (9,796 ± 0,014) m/s²."
+    },
+    {
+     "q": "Use os dados planetários (a em UA, T em anos): Mercúrio 0,387 e 0,241; Vênus 0,723 e 0,615; Terra 1 e 1; Marte 1,524 e 1,881; Júpiter 5,203 e 11,86. Linearize e determine o expoente n em T ∝ aⁿ.",
+     "r": "Passo 1: tome logaritmos decimais: X = log a = −0,412; −0,141; 0; 0,183; 0,716 e Y = log T = −0,618; −0,211; 0; 0,274; 1,074. Passo 2: o modelo vira Y = nX + log k. Passo 3: o MMQ dá n = 1,499 e log k ≈ 0,000 (k ≈ 1 ano/UA<sup>3/2</sup>, como esperado em unidades terrestres). Passo 4: n = 3/2 é a terceira lei de Kepler, T² ∝ a³. O gráfico log-log transforma uma lei de potência numa reta cuja inclinação é o expoente."
+    }
+   ],
+   "erros": [
+    "Ligar os pontos experimentais com segmentos de reta. Os dados ficam como pontos com barras de incerteza; a linha que se desenha é a do modelo ajustado.",
+    "Esquecer de propagar a incerteza para a variável linearizada. Se você plota T², a barra é 2Tu<sub>T</sub>; se plota ln V, a barra é u<sub>V</sub>/V, e os pontos deixam de ter o mesmo peso.",
+    "Forçar a reta pela origem para «ficar mais bonito». Isso esconde erros sistemáticos e distorce a inclinação; deixe b livre e verifique se é compatível com zero."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Que gráfico você faria para obter g a partir de uma esfera largada do repouso, medindo a altura de queda h e o tempo t? O que representa a inclinação?",
+     "r": "h = gt²/2. Gráfico de h (vertical) contra t² (horizontal): reta pela origem de inclinação g/2, logo g = 2a. Alternativa: t² contra h, inclinação 2/g."
+    },
+    {
+     "nivel": "médio",
+     "q": "Ajuste y = ax + b aos pontos (1; 2,1), (2; 3,9), (3; 6,2), (4; 7,8). Dê a e b.",
+     "r": "∑x = 10; ∑y = 20,0; ∑x² = 30; ∑xy = 2,1 + 7,8 + 18,6 + 31,2 = 59,7; Δ = 4 × 30 − 100 = 20. a = (4 × 59,7 − 10 × 20,0)/20 = (238,8 − 200)/20 = 1,94. b = (30 × 20,0 − 10 × 59,7)/20 = (600 − 597)/20 = 0,15. Reta: y = 1,94x + 0,15."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Num ajuste ponderado com N = 12 pontos você obtém χ² = 41. O que isso indica e o que você faria?",
+     "r": "χ²<sub>ν</sub> = 41/(12 − 2) = 4,1, bem maior que 1: os pontos se afastam da reta cerca de √4,1 ≈ 2 vezes mais do que as barras de incerteza permitem. Ou o modelo linear não descreve os dados (olhe os resíduos: se têm forma, o modelo está errado) ou as incertezas foram subestimadas (reveja as fontes de tipo B esquecidas). Não basta multiplicar as barras para forçar χ²<sub>ν</sub> = 1 sem justificar."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Para verificar a lei y = kx³ e obter k, o gráfico mais direto é:",
+     "alts": [
+      "y contra x",
+      "y contra x³, com inclinação k",
+      "ln y contra x",
+      "y contra ln x",
+      "√y contra x"
+     ],
+     "c": 1,
+     "com": "Com X = x³ o modelo vira y = kX, uma reta pela origem cuja inclinação é k. Se o expoente fosse desconhecido, usaria log y contra log x."
+    },
+    {
+     "q": "No ajuste de y = ax + b por mínimos quadrados não ponderado, o divisor N − 2 na estimativa de σ<sub>y</sub> aparece porque:",
+     "alts": [
+      "há duas variáveis, x e y",
+      "o método é de segunda ordem",
+      "é uma correção empírica para pontos fora da curva",
+      "metade dos pontos fica acima da reta",
+      "dois parâmetros foram estimados a partir dos próprios dados"
+     ],
+     "c": 4,
+     "com": "Cada parâmetro ajustado consome um grau de liberdade; com a e b ajustados sobram N − 2. É a mesma lógica do N − 1 no desvio-padrão amostral, que consome um grau para a média."
+    },
+    {
+     "q": "Um ajuste ponderado dá χ²<sub>ν</sub> = 0,15. A interpretação mais provável é:",
+     "alts": [
+      "as incertezas dos pontos foram superestimadas",
+      "o modelo está errado",
+      "há um ponto muito fora da curva",
+      "o ajuste é excelente e nada precisa ser revisto",
+      "faltaram pontos"
+     ],
+     "c": 0,
+     "com": "Com χ²<sub>ν</sub> muito abaixo de 1, os pontos estão mais perto da reta do que as barras sugerem: as incertezas provavelmente estão grandes demais. Modelo errado ou ponto fora dariam χ²<sub>ν</sub> maior que 1."
+    },
+    {
+     "q": "A descarga de um capacitor segue V = V<sub>0</sub>e<sup>−t/τ</sup>. No gráfico de ln V contra t, a inclinação vale:",
+     "alts": [
+      "τ",
+      "1/τ",
+      "−V<sub>0</sub>/τ",
+      "−1/τ",
+      "ln V<sub>0</sub>"
+     ],
+     "c": 3,
+     "com": "ln V = ln V<sub>0</sub> − t/τ: inclinação −1/τ e coeficiente linear ln V<sub>0</sub>. O sinal negativo é a pegadinha."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Como linearizar T = 2π√(L/g)?",
+     "v": "Gráfico de T² contra L: inclinação 4π²/g."
+    },
+    {
+     "f": "Inclinação do gráfico log-log de y = kxⁿ",
+     "v": "É o expoente n."
+    },
+    {
+     "f": "O que o MMQ minimiza?",
+     "v": "A soma dos quadrados dos resíduos ∑(y<sub>i</sub> − ax<sub>i</sub> − b)²."
+    },
+    {
+     "f": "Peso de um ponto no ajuste ponderado",
+     "v": "w<sub>i</sub> = 1/σ<sub>i</sub>²."
+    },
+    {
+     "f": "χ²<sub>ν</sub> ideal",
+     "v": "Próximo de 1: modelo e incertezas coerentes."
+    }
+   ],
+   "le": "Taylor, An Introduction to Error Analysis, cap. 8 (ajuste por mínimos quadrados) e cap. 12 (teste de qui-quadrado).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "J. R. Taylor. An Introduction to Error Analysis, 2. ed., University Science Books, 1997, cap. 8 (Least-Squares Fitting, seções 8.1–8.6) e cap. 12 (teste de χ²)"
+    },
+    {
+     "tipo": "livro",
+     "t": "J. H. Vuolo. Fundamentos da Teoria de Erros, 2. ed., Blucher, 1996, capítulo sobre o método dos mínimos quadrados e ajuste de reta"
+    },
+    {
+     "tipo": "livro",
+     "t": "O. A. M. Helene e V. R. Vanin. Tratamento Estatístico de Dados em Física Experimental, 2. ed., Blucher, 1991, capítulos sobre o método dos mínimos quadrados e o teste de χ²"
+    },
+    {
+     "tipo": "dados",
+     "t": "NIST/SEMATECH. e-Handbook of Statistical Methods, seção 4.4.3.1 (Least Squares)",
+     "url": "https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd431.htm"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "O relatório científico",
+   "min": 24,
+   "intro": "Um experimento só existe para os outros quando está escrito. O relatório é onde você mostra o que mediu, como mediu, com que incerteza e se o resultado concorda com a teoria; é também a nota que mais pesa nas disciplinas de laboratório. Esta aula dá a estrutura, as regras de tabelas e gráficos e, principalmente, o jeito certo de comparar seu resultado com o valor aceito.",
+   "secoes": [
+    {
+     "h": "A estrutura do relatório",
+     "p": [
+      "A estrutura segue a do artigo científico, em versão curta. <b>Título</b> informativo («Determinação de g com pêndulo simples», não «Experimento 3»). <b>Resumo</b> de 4 a 6 linhas: objetivo, método, resultado principal com incerteza e conclusão. Quem lê só o resumo deve saber o que você achou. <b>Introdução e teoria</b>: o problema físico e as equações que você vai usar, com as hipóteses (pequenas amplitudes, atrito desprezível, gás ideal), sem copiar o livro inteiro.",
+      "<b>Procedimento experimental</b>: montagem (com esquema ou foto identificada), instrumentos com resolução e faixa, e o que foi feito, no passado e de forma que outro grupo consiga repetir. <b>Resultados</b>: tabelas e gráficos com as medidas, os ajustes e os valores obtidos. <b>Discussão</b>: o que os números significam, comparação com o esperado, fontes de erro identificadas e o quanto cada uma pesa. <b>Conclusão</b>: resposta direta ao objetivo, em poucas linhas. <b>Referências</b>: livros, roteiro, tabelas de constantes.",
+      "Estilo: impessoal ou primeira pessoa do plural, sempre consistente; frases curtas; cada figura e tabela numerada, com legenda e citada no texto. Não descreva a teoria em três páginas e os resultados em meia: o peso do relatório está em resultados e discussão. Um tamanho razoável para um relatório de disciplina introdutória é de 4 a 8 páginas, com a teoria em uma e o resto dedicado ao que você fez e encontrou. E não escreva «o experimento deu certo»: escreva que o valor obtido é compatível ou não com o esperado, com o número que justifica."
+     ]
+    },
+    {
+     "h": "Tabelas, gráficos e algarismos",
+     "p": [
+      "Na tabela, cada coluna tem cabeçalho com grandeza, unidade e, se for igual para todas as linhas, a incerteza: «L (m) ± 0,002». Os valores de uma mesma coluna têm o mesmo número de casas decimais. Grandezas calculadas (T², ln V) também ganham coluna, com a sua incerteza propagada. Fator de escala vai no cabeçalho: «t (10⁻³ s)», nunca um 10⁻³ repetido em todas as linhas.",
+      "O gráfico segue a aula anterior: eixos com nome e unidade, barras de incerteza (ou a frase «barras menores que os símbolos»), curva do modelo ajustado e, na legenda, os parâmetros com incerteza. Se o ajuste foi feito em software, diga qual método (MMQ simples ou ponderado) e reporte χ²<sub>ν</sub> quando houver pesos.",
+      "Os resultados finais vão em destaque e escritos corretamente: g = (9,80 ± 0,01) m/s², incerteza com 1 ou 2 algarismos e valor na mesma casa decimal. Explique de onde vem a incerteza: tipo A, tipo B, ajuste. Um resultado sem incerteza não pode ser comparado com nada, e um relatório sem comparação não tem conclusão. Mostre pelo menos uma conta de propagação completa no texto (ou em apêndice) e indique qual fonte domina: o leitor precisa conseguir refazer o número."
+     ]
+    },
+    {
+     "h": "Comparando com o valor aceito",
+     "p": [
+      "A pergunta certa não é «quanto errei em porcentagem», e sim «a diferença entre meu valor e o de referência é explicável pelas incertezas?». Calcule a discrepância |x − x<sub>ref</sub>| e divida pela incerteza combinada: z = |x − x<sub>ref</sub>|/u, com u = √(u<sub>x</sub>² + u<sub>ref</sub>²). Se o valor de referência for muito mais preciso (constantes do CODATA, por exemplo), u<sub>ref</sub> é desprezível e u ≈ u<sub>x</sub>.",
+      "A convenção usada na maioria dos laboratórios didáticos (Vuolo, Helene e Vanin, Taylor): z &lt; 2, resultados <b>compatíveis</b>; 2 ≤ z ≤ 3, compatibilidade <b>duvidosa</b>, merece discussão; z > 3, <b>incompatíveis</b>, há erro sistemático não identificado ou modelo inadequado. A lógica é gaussiana: uma flutuação puramente aleatória maior que 2σ acontece em cerca de 5% das vezes, e maior que 3σ em cerca de 0,3%.",
+      "O <b>desvio percentual</b> |x − x<sub>ref</sub>|/x<sub>ref</sub> só diz o tamanho da diferença, não se ela é significativa. Um desvio de 0,7% pode ser incompatível se a incerteza for 0,1%, e um de 5% pode ser compatível se a incerteza for 4%. Use-o como informação complementar, nunca como critério. O mesmo teste vale para comparar dois resultados medidos (dois grupos, dois métodos): z = |x<sub>1</sub> − x<sub>2</sub>|/√(u<sub>1</sub>² + u<sub>2</sub>²). Escolha bem o valor de referência: para g, use o valor local (ele varia de cerca de 9,78 m/s² no equador a 9,83 m/s² nos polos, e diminui com a altitude), não o padrão 9,80665 m/s², que é só uma convenção; para constantes fundamentais, use o CODATA mais recente; para propriedades de materiais, diga de qual tabela tirou e lembre que ligas comerciais variam."
+     ]
+    },
+    {
+     "h": "A discussão: o que fazer com a discrepância",
+     "p": [
+      "Se o resultado é compatível, diga isso e aponte qual fonte de incerteza dominou e como reduzi-la. Se não é, a discussão vira investigação: liste os efeitos sistemáticos plausíveis, estime o sinal e o tamanho de cada um e veja quais conseguem explicar a diferença. «Erro humano» e «imprecisão dos instrumentos» não são explicação: a imprecisão dos instrumentos já está na incerteza.",
+      "Exemplo do pêndulo: g = (9,72 ± 0,03) m/s² contra um valor local de referência de 9,786 m/s² dá z = 0,066/0,03 = 2,2, compatibilidade duvidosa. Candidatos: comprimento medido até o topo da esfera em vez do centro (L subestimado, g subestimado, na direção certa), amplitude grande (o período cresce cerca de 0,2% a 10°, o que reduz g em 0,4%, também na direção certa), massa do fio. Calcule cada um: se o raio da esfera é 1 cm e L foi medido até o topo, L está 1% baixo, o que sozinho explica a diferença. Isso é uma discussão de verdade.",
+      "Feche com o que você mudaria: mais oscilações por medida, vários comprimentos e ajuste de T² contra L (o coeficiente linear denuncia o erro no comprimento), fotoporta no lugar do cronômetro manual. A conclusão responde ao objetivo em duas ou três frases, com o número final, a comparação e o principal fator limitante."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "z = |x − x<sub>ref</sub>| / √(u<sub>x</sub>² + u<sub>ref</sub>²)",
+     "d": "discrepância em unidades de incerteza combinada"
+    },
+    {
+     "f": "z &lt; 2: compatível ;  2 ≤ z ≤ 3: duvidoso ;  z > 3: incompatível",
+     "d": "critério usual de compatibilidade nos laboratórios didáticos"
+    },
+    {
+     "f": "z = |x<sub>1</sub> − x<sub>2</sub>| / √(u<sub>1</sub>² + u<sub>2</sub>²)",
+     "d": "comparação entre dois resultados medidos"
+    },
+    {
+     "f": "δ% = 100 × |x − x<sub>ref</sub>| / x<sub>ref</sub>",
+     "d": "desvio percentual: tamanho da diferença, não critério de compatibilidade"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um grupo obteve g = (9,72 ± 0,03) m/s² com pêndulo simples. O valor de referência local é 9,786 m/s² (incerteza desprezível). Classifique o resultado e proponha uma explicação quantitativa, sabendo que a esfera tem raio 1,0 cm e L = 0,995 m foi medido do ponto de suspensão ao topo da esfera.",
+     "r": "Passo 1: z = |9,72 − 9,786|/0,03 = 0,066/0,03 = 2,2: compatibilidade duvidosa. Passo 2: o comprimento correto vai até o centro da esfera: L' = 0,995 + 0,010 = 1,005 m. Passo 3: g é proporcional a L, então g' = 9,72 × 1,005/0,995 = 9,82 m/s². Passo 4: com a correção, z = |9,82 − 9,786|/0,03 = 1,1: compatível. O efeito sistemático identificado explica a discrepância e tem o sinal certo."
+    },
+    {
+     "q": "Dois grupos mediram o calor específico de uma amostra metálica: c<sub>1</sub> = (0,88 ± 0,01) J/(g·K) e c<sub>2</sub> = (0,91 ± 0,02) J/(g·K). Os resultados são compatíveis entre si? E com o valor tabelado do alumínio, 0,900 J/(g·K)?",
+     "r": "Passo 1: entre si: u = √(0,01² + 0,02²) = 0,022; z = 0,03/0,022 = 1,3 → compatíveis. Passo 2: c<sub>1</sub> com a tabela: z = 0,020/0,01 = 2,0, no limite da compatibilidade. Passo 3: c<sub>2</sub> com a tabela: z = 0,010/0,02 = 0,5 → compatível. Passo 4: a média ponderada (pesos 1/u²) é (0,88 × 10000 + 0,91 × 2500)/12500 = 0,886, com incerteza 1/√12500 = 0,009; z = 0,014/0,009 = 1,6 → compatível com alumínio."
+    }
+   ],
+   "erros": [
+    "Usar o desvio percentual como critério («deu 2%, está bom»). Sem a incerteza não se sabe se 2% é muito ou pouco; o critério é a discrepância dividida pela incerteza.",
+    "Escrever «erros humanos» ou «imprecisão dos aparelhos» como explicação da discrepância. A imprecisão já está na incerteza; a discussão precisa apontar efeitos sistemáticos concretos, com sinal e tamanho estimados.",
+    "Tabelas sem unidade e incerteza no cabeçalho, ou com números de casas decimais diferentes numa mesma coluna. Quem lê não consegue saber a precisão de cada valor."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "O valor de referência da velocidade do som no ar a 20 °C é 343 m/s. Você mediu (338 ± 4) m/s. Calcule o desvio percentual e z, e classifique.",
+     "r": "δ% = 100 × 5/343 = 1,5%. z = 5/4 = 1,25 &lt; 2: compatível. A diferença de 1,5% é explicada pela incerteza."
+    },
+    {
+     "nivel": "médio",
+     "q": "Escreva um resumo de 4 frases para o experimento: pêndulo, 5 comprimentos de 0,20 a 1,00 m, ajuste de T² contra L, resultado g = (9,796 ± 0,014) m/s², referência local 9,786 m/s².",
+     "r": "Modelo: «Determinamos a aceleração da gravidade local com um pêndulo simples de comprimento variável. Medimos o período para cinco comprimentos entre 0,20 e 1,00 m e ajustamos uma reta a T² em função de L pelo método dos mínimos quadrados. Obtivemos g = (9,796 ± 0,014) m/s². O resultado é compatível com o valor de referência local, 9,786 m/s² (z = 0,7).»"
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um grupo obteve e/m = (1,92 ± 0,04) × 10<sup>11</sup> C/kg. O valor CODATA é 1,758820 × 10<sup>11</sup> C/kg. Classifique e indique que tipo de efeito precisa ser procurado.",
+     "r": "z = 0,16/0,04 = 4,0 > 3: incompatível. Como a incerteza estatística não explica a diferença de 9%, há um sistemático não incluído. Em e/m = 2V/(B²r²), um r subestimado ou B subestimado (por exemplo, campo calculado com o raio errado das bobinas ou sem descontar o campo da Terra) aumenta e/m: erro de 4,5% em r ou em B basta para 9% em e/m, porque ambos entram ao quadrado."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um resultado x = (5,30 ± 0,05) é comparado com o valor de referência 5,12 (incerteza desprezível). A classificação correta é:",
+     "alts": [
+      "compatível, pois a diferença é de só 3,5%",
+      "compatível, pois z &lt; 2",
+      "compatibilidade duvidosa, pois 2 ≤ z ≤ 3",
+      "incompatível, pois z = 3,6",
+      "nada se pode dizer sem o desvio percentual"
+     ],
+     "c": 3,
+     "com": "z = 0,18/0,05 = 3,6 > 3: incompatível. O desvio percentual pequeno (3,5%) engana: com uma incerteza de 1%, uma diferença de 3,5% é grande demais para ser acaso."
+    },
+    {
+     "q": "Em que seção do relatório entra a estimativa de quanto cada efeito sistemático altera o resultado?",
+     "alts": [
+      "Resumo",
+      "Introdução",
+      "Procedimento experimental",
+      "Conclusão",
+      "Discussão"
+     ],
+     "c": 4,
+     "com": "A discussão interpreta os resultados: compara com o esperado e quantifica as fontes de erro. O procedimento descreve o que foi feito; a conclusão só resume a resposta ao objetivo."
+    },
+    {
+     "q": "Dois grupos obtiveram (12,4 ± 0,3) s e (13,0 ± 0,4) s para o mesmo período. Eles são:",
+     "alts": [
+      "compatíveis, z = 1,2",
+      "incompatíveis, z = 3,4",
+      "compatíveis, z = 0,6",
+      "duvidosos, z = 2,0",
+      "incompatíveis, pois as barras não se cruzam"
+     ],
+     "c": 0,
+     "com": "u = √(0,3² + 0,4²) = 0,5 e z = 0,6/0,5 = 1,2 &lt; 2: compatíveis. Olhar se as barras se cruzam não é o critério; o certo é combinar as incertezas em quadratura."
+    },
+    {
+     "q": "Qual cabeçalho de coluna está correto numa tabela de relatório?",
+     "alts": [
+      "Tempo",
+      "t = s",
+      "t (s) ± 0,01",
+      "t, segundos, mais ou menos",
+      "t (s/10)"
+     ],
+     "c": 2,
+     "com": "O cabeçalho traz símbolo, unidade entre parênteses e, quando é a mesma para todas as linhas, a incerteza. Sem unidade a coluna não tem significado."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Critério de compatibilidade",
+     "v": "z = |Δ|/u: &lt; 2 compatível; 2 a 3 duvidoso; > 3 incompatível."
+    },
+    {
+     "f": "O que vai no resumo?",
+     "v": "Objetivo, método, resultado com incerteza e conclusão, em poucas linhas."
+    },
+    {
+     "f": "Por que o desvio percentual não basta?",
+     "v": "Mede o tamanho da diferença, não se ela é explicável pela incerteza."
+    },
+    {
+     "f": "Probabilidade de flutuação gaussiana além de 2σ",
+     "v": "≈ 5% (além de 3σ, ≈ 0,3%)."
+    },
+    {
+     "f": "Combinação de incertezas na comparação de dois resultados",
+     "v": "u = √(u<sub>1</sub>² + u<sub>2</sub>²)."
+    }
+   ],
+   "le": "Taylor, An Introduction to Error Analysis, cap. 2 (seções 2.5 a 2.8: discrepância e comparação de valores).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "J. R. Taylor. An Introduction to Error Analysis, 2. ed., University Science Books, 1997, cap. 2 (seções 2.5 a 2.8: discrepância, comparação de valores medidos e aceitos) e cap. 5 (distribuição normal e níveis de confiança)"
+    },
+    {
+     "tipo": "livro",
+     "t": "J. H. Vuolo. Fundamentos da Teoria de Erros, 2. ed., Blucher, 1996, capítulos sobre intervalo de confiança e comparação de resultados"
+    },
+    {
+     "tipo": "livro",
+     "t": "O. A. M. Helene e V. R. Vanin. Tratamento Estatístico de Dados em Física Experimental, 2. ed., Blucher, 1991, capítulo sobre níveis de confiança e compatibilidade"
+    },
+    {
+     "tipo": "dados",
+     "t": "B. N. Taylor e C. E. Kuyatt. NIST Technical Note 1297: Guidelines for Evaluating and Expressing the Uncertainty of NIST Measurement Results, NIST, 1994",
+     "url": "https://www.nist.gov/pml/nist-technical-note-1297"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 8.13-14 Experimental Physics I & II «Junior Lab», 2016–2017 (roteiros dos experimentos do laboratório avançado de graduação)",
+     "url": "https://ocw.mit.edu/courses/8-13-14-experimental-physics-i-ii-junior-lab-fall-2016-spring-2017/"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Laboratório de mecânica: pêndulo, plano inclinado e colisões",
+   "min": 30,
+   "intro": "Os três experimentos clássicos do primeiro laboratório testam leis que você já conhece da teoria: o período do pêndulo, a aceleração num plano inclinado e a conservação do momento linear. O que muda aqui é a pergunta: não é «quanto dá», é «com que incerteza, e a teoria passa no teste?». Cada roteiro traz objetivo, material, procedimento, tratamento de dados com números e fontes de erro.",
+   "secoes": [
+    {
+     "h": "Roteiro 1: pêndulo simples e a medida de g",
+     "p": [
+      "<b>Objetivo:</b> verificar que o período de pequenas oscilações independe da massa e da amplitude e é proporcional a √L, e medir g. <b>Material:</b> esfera metálica (raio ≈ 1 cm) presa a fio inextensível, suporte rígido, trena (resolução 1 mm), paquímetro para o diâmetro da esfera, cronômetro digital (0,01 s) ou fotoporta, transferidor. Teoria: para amplitude pequena, T = 2π√(L/g), com L medido do ponto de suspensão ao <b>centro</b> da esfera. Para amplitude θ<sub>0</sub> finita, T ≈ T<sub>0</sub>(1 + θ<sub>0</sub>²/16): a 10° o período cresce 0,19%, a 15°, 0,43%.",
+      "<b>Procedimento:</b> (1) meça L para 5 a 8 comprimentos entre 0,20 e 1,00 m; (2) solte o pêndulo com θ<sub>0</sub> ≤ 10°, sem dar impulso, e espere uma oscilação antes de disparar o cronômetro; (3) cronometre 10 oscilações, sempre pela passagem no ponto mais baixo (onde a esfera é mais rápida e o instante é mais bem definido); (4) repita 3 a 5 vezes cada comprimento; (5) para testar massa e amplitude, fixe L e troque a esfera, depois varie θ<sub>0</sub> de 5° a 30°.",
+      "<b>Tratamento:</b> período médio T = t<sub>10</sub>/10 com u<sub>T</sub> = u<sub>t10</sub>/10; gráfico de T² contra L com barras 2Tu<sub>T</sub>; ajuste linear. Com os dados da aula de gráficos (0,20 a 1,00 m) a inclinação sai 4,030 ± 0,006 s²/m e g = 4π²/a = (9,796 ± 0,014) m/s², com coeficiente linear 0,002 ± 0,004 s², compatível com zero. Um coeficiente linear incompatível com zero denuncia erro fixo em L (por exemplo, medir até o topo da esfera: T² = (4π²/g)(L<sub>medido</sub> + r) gera b = 4π²r/g ≈ 0,04 s² para r = 1 cm)."
+     ]
+    },
+    {
+     "h": "Roteiro 2: plano inclinado com trilho de ar",
+     "p": [
+      "<b>Objetivo:</b> medir a aceleração de um carrinho num plano inclinado praticamente sem atrito e comparar com a = g sen θ. <b>Material:</b> trilho de ar com compressor, carrinho, calços de altura conhecida (bloco de 10,0 mm medido com paquímetro), duas ou mais fotoportas ligadas a um cronômetro digital, trena. O ângulo vem da geometria: se um calço de altura h é colocado sob um pé do trilho e a distância entre os pés é D, sen θ = h/D.",
+      "<b>Procedimento:</b> (1) nivele o trilho sem calço: o carrinho deve ficar parado em qualquer posição (este é o teste mais importante e o mais esquecido); (2) coloque o calço e meça h e D; (3) solte o carrinho do repouso sempre na mesma marca, sem empurrar; (4) meça o tempo t até fotoportas posicionadas a distâncias x diferentes; (5) repita cada posição 5 vezes. Variante com esfera rolando numa canaleta: se a esfera maciça rola sem deslizar sobre uma superfície plana, a = (5/7) g sen θ, porque parte da energia vai para a rotação.",
+      "<b>Tratamento:</b> de x = at²/2, gráfico de x contra t² com inclinação a/2, ou para um único ponto a = 2x/t². Com h = 0,100 m e D = 1,000 m (sen θ = 0,100) e g = 9,79 m/s², o esperado é 0,979 m/s². O exemplo resolvido abaixo mostra a comparação completa. <b>Fontes de erro:</b> nivelamento (um desnível residual de 1 mm em 1 m muda a em ≈ 0,01 m/s², 1%), arrasto viscoso do colchão de ar (proporcional à velocidade, reduz a), posição real do sensor da fotoporta em relação à marca da régua, carrinho solto com velocidade inicial."
+     ]
+    },
+    {
+     "h": "Roteiro 3: colisões em trilho de ar",
+     "p": [
+      "<b>Objetivo:</b> verificar a conservação do momento linear em colisões unidimensionais e medir a fração de energia cinética conservada em colisões elásticas e perfeitamente inelásticas. <b>Material:</b> trilho de ar nivelado, dois carrinhos com massas medidas em balança (resolução 0,1 g), para-choques de elástico (colisão quase elástica) e de velcro ou massa de modelar (colisão perfeitamente inelástica), bandeirolas de largura conhecida e duas fotoportas. A velocidade é v = d/Δt, com d a largura da bandeirola e Δt o tempo de bloqueio.",
+      "<b>Procedimento:</b> (1) nivele o trilho; (2) meça as massas e a largura das bandeirolas com paquímetro; (3) deixe o carrinho 2 em repouso entre as fotoportas e lance o 1 de modo que passe pela primeira fotoporta antes do choque; (4) registre as velocidades antes e depois; (5) repita para massas iguais e diferentes (acrescente pesos ao carrinho 2) e para os dois tipos de para-choque. Para massas iguais e choque elástico, o carrinho 1 para e o 2 sai com a velocidade que o 1 tinha; no perfeitamente inelástico, os dois seguem juntos com metade da velocidade, e metade da energia cinética vira calor e deformação.",
+      "<b>Tratamento:</b> calcule p<sub>antes</sub> = m<sub>1</sub>v<sub>1</sub> e p<sub>depois</sub> = m<sub>1</sub>v<sub>1</sub>' + m<sub>2</sub>v<sub>2</sub>', com incertezas propagadas, e teste a compatibilidade de Δp com zero. Calcule também K<sub>depois</sub>/K<sub>antes</sub> e compare com o previsto: 1 (elástica) ou m<sub>1</sub>/(m<sub>1</sub> + m<sub>2</sub>) (perfeitamente inelástica com alvo parado). <b>Fontes de erro:</b> atrito residual e arrasto (o carrinho perde velocidade entre a fotoporta e o choque), desnível, largura efetiva da bandeirola, choque que não é perfeitamente frontal, massa do velcro esquecida."
+     ]
+    },
+    {
+     "h": "Fontes de erro: identificar, estimar e reduzir",
+     "p": [
+      "Nos três roteiros, o padrão é o mesmo: a incerteza estatística (tipo A) cai com repetições, mas os sistemáticos ficam. Para cada fonte, a discussão precisa dizer o <b>sinal</b> (aumenta ou diminui o resultado?) e o <b>tamanho</b> (quanto, aproximadamente?). Um efeito de 0,1% não explica uma discrepância de 3%; um efeito com sinal errado também não.",
+      "Táticas de laboratório que valem sempre: medir muitas oscilações ou distâncias longas para diluir o tempo de reação; usar fotoporta em vez de cronômetro manual; variar o parâmetro (vários L, vários x) e ajustar uma reta em vez de fazer uma medida só, porque o coeficiente linear captura erros fixos; checar casos-limite (trilho nivelado sem calço, carrinho deve ficar parado; pêndulo com duas massas diferentes, mesmo período).",
+      "Escreva o caderno de laboratório na hora: valores brutos, unidades, condições (temperatura, quem cronometrou, qual fotoporta), problemas que aconteceram. Nunca apague um dado; risque e anote o motivo. O caderno é o que permite, depois, descobrir um sistemático que ninguém percebeu na bancada."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "T = 2π√(L/g) ;  T ≈ T<sub>0</sub>(1 + θ<sub>0</sub>²/16)",
+     "d": "período do pêndulo simples e correção de amplitude (θ<sub>0</sub> em radianos)"
+    },
+    {
+     "f": "a = g sen θ ;  a<sub>esfera</sub> = (5/7) g sen θ",
+     "d": "aceleração no plano sem atrito; esfera maciça rolando sem deslizar"
+    },
+    {
+     "f": "x = at²/2 ⇒ a = 2x/t²",
+     "d": "movimento uniformemente acelerado a partir do repouso"
+    },
+    {
+     "f": "m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = m<sub>1</sub>v<sub>1</sub>' + m<sub>2</sub>v<sub>2</sub>'",
+     "d": "conservação do momento linear em colisão unidimensional"
+    },
+    {
+     "f": "K'/K = m<sub>1</sub>/(m<sub>1</sub> + m<sub>2</sub>)",
+     "d": "fração de energia cinética que sobra numa colisão perfeitamente inelástica com alvo em repouso"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Plano inclinado no trilho de ar: h = (100,0 ± 0,5) mm, D = 1,000 m, x = (0,800 ± 0,001) m, t = (1,30 ± 0,01) s (média de 5 leituras). Use g = 9,79 m/s². Compare a medida com g sen θ.",
+     "r": "Passo 1: a = 2x/t² = 1,600/1,690 = 0,947 m/s². Passo 2: u<sub>a</sub>/a = √[(0,001/0,800)² + (2 × 0,01/1,30)²] = 0,0154, u<sub>a</sub> = 0,015 m/s². Passo 3: esperado g sen θ = 9,79 × 0,1000 = 0,979 m/s², com incerteza 0,005 (vinda de h). Passo 4: z = 0,032/√(0,015² + 0,005²) = 0,032/0,016 = 2,0: compatibilidade duvidosa. Passo 5: discussão: a medida é menor que o esperado, o que tem o sinal do arrasto do ar e de um possível desnível. Para separar, repita sem calço e veja se o carrinho fica parado, e meça para vários x: arrasto viscoso faz x contra t² se curvar."
+    },
+    {
+     "q": "Colisão perfeitamente inelástica: m<sub>1</sub> = m<sub>2</sub> = 0,2500 kg; carrinho 2 em repouso; v<sub>1</sub> = (0,420 ± 0,005) m/s antes; depois os dois seguem juntos a (0,205 ± 0,005) m/s. Verifique a conservação do momento e calcule K'/K.",
+     "r": "Passo 1: p<sub>antes</sub> = 0,2500 × 0,420 = 0,1050 kg·m/s, u = 0,2500 × 0,005 = 0,0013. Passo 2: p<sub>depois</sub> = 0,5000 × 0,205 = 0,1025 kg·m/s, u = 0,5000 × 0,005 = 0,0025. Passo 3: Δp = 0,0025, u<sub>Δp</sub> = √(0,0013² + 0,0025²) = 0,0028, z = 0,9: o momento se conserva dentro da incerteza. Passo 4: K'/K = (½ × 0,5000 × 0,205²)/(½ × 0,2500 × 0,420²) = 0,01051/0,02205 = 0,48, perto do previsto m<sub>1</sub>/(m<sub>1</sub> + m<sub>2</sub>) = 0,50. A pequena perda extra de velocidade é coerente com arrasto entre as fotoportas."
+    }
+   ],
+   "erros": [
+    "Medir L até o topo ou até a base da esfera. O comprimento do pêndulo simples vai até o centro de massa; o erro é sistemático e aparece como coeficiente linear no gráfico de T² contra L.",
+    "Não nivelar o trilho antes de medir. Um desnível de 1 mm por metro já introduz cerca de 1% na aceleração e distorce o momento antes e depois da colisão.",
+    "Concluir que «a energia não se conservou, então o experimento falhou» numa colisão inelástica. O momento se conserva; a energia cinética não precisa, e a fração que sobra é uma previsão testável."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um pêndulo é solto a 20°. Em quanto o período real excede o de pequenas oscilações? Que erro isso causa em g se você usar T<sub>0</sub> = 2π√(L/g)?",
+     "r": "θ<sub>0</sub> = 20° = 0,349 rad; θ<sub>0</sub>²/16 = 0,0076: o período é 0,76% maior. Como g ∝ 1/T², g sai 1,5% menor que o real. Por isso o roteiro pede θ<sub>0</sub> ≤ 10°."
+    },
+    {
+     "nivel": "médio",
+     "q": "Colisão elástica no trilho: m<sub>1</sub> = 0,200 kg a 0,500 m/s contra m<sub>2</sub> = 0,400 kg parado. Preveja v<sub>1</sub>' e v<sub>2</sub>'.",
+     "r": "v<sub>1</sub>' = (m<sub>1</sub> − m<sub>2</sub>)/(m<sub>1</sub> + m<sub>2</sub>) × v<sub>1</sub> = (−0,200/0,600) × 0,500 = −0,167 m/s (volta). v<sub>2</sub>' = 2m<sub>1</sub>/(m<sub>1</sub> + m<sub>2</sub>) × v<sub>1</sub> = (0,400/0,600) × 0,500 = 0,333 m/s. Confira: p = 0,200 × (−0,167) + 0,400 × 0,333 = 0,100 kg·m/s = p inicial."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma esfera maciça rola sem deslizar num plano com sen θ = 0,0500 e percorre 1,000 m a partir do repouso. Quanto tempo leva? Se um aluno usar a = g sen θ, que valor de g ele obtém a partir desse tempo (use g = 9,79 m/s²)?",
+     "r": "a = (5/7) × 9,79 × 0,0500 = 0,3496 m/s²; t = √(2x/a) = √(2/0,3496) = 2,392 s. Usando a = g sen θ, o aluno calcula g = 2x/(t² sen θ) = 2/(5,720 × 0,0500) = 6,99 m/s², exatamente 5/7 do valor real: esquecer a energia de rotação é um sistemático de 29%."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "No gráfico de T² contra L de um pêndulo, o coeficiente linear saiu (0,045 ± 0,005) s². A causa mais provável é:",
+     "alts": [
+      "amplitude grande demais",
+      "massa da esfera muito alta",
+      "L medido sem incluir o raio da esfera",
+      "tempo de reação do cronômetro",
+      "resistência do ar"
+     ],
+     "c": 2,
+     "com": "T² = (4π²/g)(L<sub>medido</sub> + r) gera um coeficiente linear 4π²r/g; com r ≈ 1,1 cm dá ≈ 0,045 s². Amplitude e tempo de reação alteram a inclinação ou a dispersão, não criam um deslocamento fixo em L."
+    },
+    {
+     "q": "Numa colisão perfeitamente inelástica com m<sub>1</sub> = m e m<sub>2</sub> = 3m (em repouso), a fração de energia cinética que sobra é:",
+     "alts": [
+      "1/4",
+      "3/4",
+      "1/2",
+      "1/3",
+      "1"
+     ],
+     "c": 0,
+     "com": "K'/K = m<sub>1</sub>/(m<sub>1</sub> + m<sub>2</sub>) = m/4m = 1/4. Quem inverte a razão responde 3/4."
+    },
+    {
+     "q": "Por que se cronometram 10 oscilações em vez de uma?",
+     "alts": [
+      "para eliminar a dependência da amplitude",
+      "porque o pêndulo só fica regular depois de 10 oscilações",
+      "para reduzir a resistência do ar",
+      "para dividir por 10 a incerteza do disparo do cronômetro no período",
+      "porque a fórmula vale para 10 períodos"
+     ],
+     "c": 3,
+     "com": "O tempo de reação afeta o início e o fim da contagem, não cada oscilação; dividindo o tempo total por 10, a incerteza do período fica 10 vezes menor."
+    },
+    {
+     "q": "Num trilho de ar bem nivelado, sem calço, o carrinho solto em repouso deve:",
+     "alts": [
+      "acelerar lentamente para um dos lados",
+      "oscilar em torno do centro",
+      "permanecer parado ou quase parado",
+      "andar com velocidade constante",
+      "ser levantado pelo ar e cair"
+     ],
+     "c": 2,
+     "com": "Sem inclinação e sem atrito não há força resultante horizontal; se ele acelera sempre para o mesmo lado, o trilho está desnivelado e isso vira sistemático em todos os roteiros."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Comprimento do pêndulo simples",
+     "v": "Do ponto de suspensão ao centro da esfera."
+    },
+    {
+     "f": "Correção de amplitude do período",
+     "v": "T ≈ T<sub>0</sub>(1 + θ<sub>0</sub>²/16); 0,19% a 10°."
+    },
+    {
+     "f": "Aceleração de esfera maciça rolando",
+     "v": "a = (5/7) g sen θ."
+    },
+    {
+     "f": "Velocidade com fotoporta",
+     "v": "v = d/Δt, d = largura da bandeirola."
+    },
+    {
+     "f": "Colisão elástica com massas iguais, alvo parado",
+     "v": "As velocidades se trocam: o primeiro para, o segundo sai com v<sub>1</sub>."
+    }
+   ],
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, cap. 9 (colisões) e vol. 2, cap. 15 (pêndulos).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "D. Halliday, R. Resnick e J. Walker. Fundamentos de Física, vol. 1, 10. ed., LTC, 2016, cap. 6 (atrito e plano inclinado), cap. 9 (momento linear e colisões em uma dimensão) e cap. 11 (rolamento)"
+    },
+    {
+     "tipo": "livro",
+     "t": "D. Halliday, R. Resnick e J. Walker. Fundamentos de Física, vol. 2, 10. ed., LTC, 2016, cap. 15 (oscilações: pêndulos)"
+    },
+    {
+     "tipo": "livro",
+     "t": "H. M. Nussenzveig. Curso de Física Básica, vol. 1: Mecânica, 5. ed., Blucher, 2013, capítulos «Conservação do momento» e «Colisões»"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 1, seção 15.4 (Pendulums)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 1, seção 9.4 (Types of Collisions)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/9-4-types-of-collisions"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Laboratório de oscilações e ondas: MHS com sensor, corda vibrante e tubo ressonante",
+   "min": 30,
+   "intro": "Oscilações e ondas são o território em que a física experimental mais rende com pouco material: uma mola, um fio esticado e um tubo com água bastam para medir constantes elásticas, velocidades de onda e a velocidade do som com incerteza abaixo de 1%. Os três roteiros desta aula são os do laboratório de Física II.",
+   "secoes": [
+    {
+     "h": "Roteiro 1: sistema massa-mola com sensor",
+     "p": [
+      "<b>Objetivo:</b> medir a constante elástica k de uma mola por dois métodos (estático e dinâmico), verificar T = 2π√(m/k) e medir o amortecimento. <b>Material:</b> mola helicoidal, suporte, conjunto de massas aferidas (50 g a 250 g), balança, sensor de movimento por ultrassom ou sensor de força ligado a uma interface de aquisição (taxa de 50 a 100 pontos por segundo), régua. O sensor registra x(t) e o software permite ajustar uma senoide amortecida x(t) = A e<sup>−γt</sup> cos(ωt + φ) + x<sub>0</sub>.",
+      "<b>Procedimento:</b> (1) <i>estático</i>: pendure massas crescentes e meça o alongamento; o gráfico de mg contra Δx tem inclinação k; (2) <i>dinâmico</i>: para cada massa, puxe 2 a 3 cm para baixo, solte e registre 10 a 20 s de oscilação; (3) extraia o período (ajuste da senoide ou tempo de 10 ciclos) e o envelope de amplitude; (4) pese a mola. A massa da mola importa: no modelo de mola uniforme, ela contribui com um terço da sua massa para a inércia efetiva, m<sub>ef</sub> = m + m<sub>mola</sub>/3.",
+      "<b>Tratamento:</b> faça T² contra m: T² = (4π²/k)(m + m<sub>mola</sub>/3), reta de inclinação 4π²/k cujo coeficiente linear dá a massa efetiva da mola. Exemplo: m = 0,200 kg e T = 0,632 s dariam, ignorando a mola, k = 4π²m/T² = 19,8 N/m; com uma mola de 40 g, m<sub>ef</sub> = 0,213 kg e k = 21,1 N/m, diferença de 7%. O amortecimento sai do envelope: se a amplitude cai de 5,0 cm para 2,5 cm em 12 s, γ = ln 2/12 = 0,058 s⁻¹ e o fator de qualidade Q = ω/(2γ) ≈ 86. <b>Fontes de erro:</b> massa da mola ignorada, oscilação pendular lateral, sensor de ultrassom muito perto (zona morta) ou mirando a borda da massa, mola que não obedece Hooke para alongamentos grandes."
+     ]
+    },
+    {
+     "h": "Roteiro 2: corda vibrante (experimento de Melde)",
+     "p": [
+      "<b>Objetivo:</b> observar ondas estacionárias numa corda, verificar f<sub>n</sub> = (n/2L)√(T/μ) e medir a densidade linear μ ou a velocidade da onda. <b>Material:</b> fio ou corda (μ conhecida ou a medir: pese um pedaço longo e divida pelo comprimento), alto-falante vibrador ou vibrador mecânico ligado a um gerador de funções, polia, porta-massas e massas, trena, estroboscópio opcional. A tensão é o peso pendurado, T = mg; L é a distância entre o ponto de vibração e o ponto de contato com a polia.",
+      "<b>Procedimento:</b> (1) com tensão fixa, varie a frequência do gerador devagar e anote as frequências em que aparecem 1, 2, 3, 4… ventres de amplitude máxima; (2) repita com outras massas penduradas; (3) meça L. O ponto de vibração não é um nó perfeito (o vibrador tem amplitude pequena), por isso a ressonância é identificada pela amplitude máxima dos ventres, não pelo nó na ponta.",
+      "<b>Tratamento:</b> gráfico de f<sub>n</sub> contra n, reta de inclinação v/(2L). Com L = 1,20 m, μ = 1,50 g/m e 0,300 kg pendurados (T = 0,300 × 9,79 = 2,937 N), a teoria dá v = √(T/μ) = 44,2 m/s e f<sub>1</sub> = 18,4 Hz. Leituras de 18,3; 36,8; 55,1; 73,6 Hz para n = 1 a 4 dão inclinação (18,42 ± 0,03) Hz e v = 2L × 18,42 = 44,2 m/s, de onde μ = T/v² = 1,50 × 10⁻³ kg/m. Para variar a tensão, faça f<sub>1</sub>² contra T: reta de inclinação 1/(4L²μ). <b>Fontes de erro:</b> elongação do fio com a tensão (muda μ e L), atrito na polia (a tensão no fio é menor que mg), frequência do gerador com calibração ruim (confira com um frequencímetro ou osciloscópio), identificação visual do máximo."
+     ]
+    },
+    {
+     "h": "Roteiro 3: ressonância em tubo e a velocidade do som",
+     "p": [
+      "<b>Objetivo:</b> medir a velocidade do som no ar pela ressonância de uma coluna de ar fechada numa extremidade. <b>Material:</b> tubo de vidro ou acrílico com coluna de água de altura regulável (reservatório móvel) ou pistão, diapasão de frequência conhecida (por exemplo 512 Hz) ou alto-falante com gerador de funções, trena, termômetro. Para um tubo aberto numa ponta e fechado na outra, a coluna de ar ressoa quando o comprimento é um múltiplo ímpar de um quarto de comprimento de onda: L<sub>n</sub> = (2n − 1)λ/4.",
+      "<b>Procedimento:</b> (1) excite o diapasão perto da boca do tubo; (2) baixe o nível da água lentamente a partir do topo e marque a posição em que o som fica mais forte (primeira ressonância, L<sub>1</sub>); (3) continue baixando e marque a segunda (L<sub>2</sub>), e a terceira se o tubo permitir; (4) refaça cada posição subindo e descendo e tire a média; (5) anote a temperatura do ar. O antinó de deslocamento na boca fica um pouco <b>fora</b> do tubo, cerca de 0,6r além da borda (r = raio interno): é a correção de extremidade.",
+      "<b>Tratamento:</b> a diferença entre ressonâncias consecutivas é λ/2 e a correção de extremidade se cancela: λ = 2(L<sub>2</sub> − L<sub>1</sub>). Com f = 512 Hz, L<sub>1</sub> = 0,162 m e L<sub>2</sub> = 0,498 m, λ = 0,672 m e v = fλ = 344 m/s; com u<sub>L</sub> = 2 mm em cada posição, u<sub>v</sub> = 512 × 2√2 × 0,002 = 2,9 m/s, logo v = (344 ± 3) m/s. A teoria para o ar seco, v ≈ 331,3√(1 + θ/273,15) m/s (θ em °C), dá 343,2 m/s a 20 °C: z = 0,3, compatível. A correção de extremidade sai de λ/4 − L<sub>1</sub> = 0,006 m, coerente com 0,6r para r = 1,0 cm. <b>Fontes de erro:</b> julgamento auditivo do máximo (largo), temperatura diferente da anotada, frequência do diapasão alterada por desgaste, menisco da água."
+     ]
+    },
+    {
+     "h": "Do sinal à grandeza: ajustes e ressonância",
+     "p": [
+      "Os três roteiros têm a mesma estrutura: a teoria prevê uma frequência ou período em função de parâmetros controláveis, e a estratégia é variar o parâmetro e linearizar. T² contra m para a mola, f contra n ou f² contra T para a corda, L<sub>n</sub> contra (2n − 1) para o tubo (inclinação λ/4, coeficiente linear menos a correção de extremidade). O ajuste usa todos os pontos e separa o que é sistemático fixo (coeficiente linear) do que é a física procurada (inclinação).",
+      "Com aquisição por sensor, aproveite os dados completos: o ajuste de x(t) a uma senoide amortecida dá o período com incerteza muito menor que a cronometragem manual, e a curva de ressonância (amplitude estacionária contra frequência de excitação) dá a frequência natural ω<sub>0</sub> e a largura Δω ≈ 2γ, cuja razão é o fator Q. Em ressonância, a amplitude é Q vezes a resposta estática: é por isso que estruturas pouco amortecidas são perigosas quando excitadas na frequência certa.",
+      "Valores de referência úteis para a comparação: velocidade do som no ar seco a 20 °C ≈ 343 m/s (cresce cerca de 0,6 m/s por °C); g local entre 9,78 e 9,79 m/s² na maior parte do Brasil, que você pode tirar de um levantamento gravimétrico ou do próprio experimento do pêndulo; densidade linear de fios medida por pesagem. Use sempre o valor nas condições do seu experimento (temperatura, umidade), não o de uma tabela genérica."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "T = 2π√(m<sub>ef</sub>/k) ;  m<sub>ef</sub> = m + m<sub>mola</sub>/3",
+     "d": "período do sistema massa-mola com a correção da massa da mola"
+    },
+    {
+     "f": "x(t) = A e<sup>−γt</sup> cos(ωt + φ) ;  Q = ω<sub>0</sub>/(2γ)",
+     "d": "oscilação amortecida e fator de qualidade"
+    },
+    {
+     "f": "f<sub>n</sub> = (n/2L)√(T/μ)",
+     "d": "frequências das ondas estacionárias numa corda fixa nas duas pontas"
+    },
+    {
+     "f": "L<sub>n</sub> + e = (2n − 1)λ/4 ;  e ≈ 0,6r",
+     "d": "ressonâncias de tubo fechado numa ponta, com correção de extremidade"
+    },
+    {
+     "f": "v ≈ 331,3 √(1 + θ/273,15) m/s",
+     "d": "velocidade do som no ar seco, θ em °C"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Massa-mola: com massas m = 0,100; 0,200; 0,300 kg, os períodos medidos foram T = 0,461; 0,632; 0,766 s. Determine k e a massa efetiva da mola pelo gráfico de T² contra m.",
+     "r": "Passo 1: T² = 0,2125; 0,3994; 0,5868 s². Passo 2: inclinação a = (0,5868 − 0,2125)/(0,300 − 0,100) = 1,872 s²/kg (com três pontos quase colineares, o MMQ dá o mesmo valor). Passo 3: k = 4π²/a = 39,478/1,872 = 21,1 N/m. Passo 4: coeficiente linear b = 0,3994 − 1,872 × 0,200 = 0,0250 s²; como T² = (4π²/k)(m + m<sub>mola</sub>/3), b/a = m<sub>mola</sub>/3 = 0,0134 kg, ou seja, m<sub>mola</sub> ≈ 40 g. Passo 5: compare com a pesagem da mola: concordância valida o modelo."
+    },
+    {
+     "q": "Tubo ressonante com diapasão de 512 Hz: L<sub>1</sub> = (0,162 ± 0,002) m, L<sub>2</sub> = (0,498 ± 0,002) m, temperatura 20 °C, raio interno 1,0 cm. Determine v, compare com a teoria e calcule a correção de extremidade.",
+     "r": "Passo 1: λ/2 = L<sub>2</sub> − L<sub>1</sub> = 0,336 m, λ = 0,672 m. Passo 2: v = fλ = 512 × 0,672 = 344,1 m/s. Passo 3: u(L<sub>2</sub> − L<sub>1</sub>) = √2 × 0,002 = 0,0028 m; u<sub>λ</sub> = 0,0057 m; u<sub>v</sub> = 512 × 0,0057 = 2,9 m/s. v = (344 ± 3) m/s. Passo 4: teoria a 20 °C: 331,3 × √(293,15/273,15) = 343,2 m/s; z = 0,9/2,9 = 0,3, compatível. Passo 5: e = λ/4 − L<sub>1</sub> = 0,168 − 0,162 = 0,006 m = 0,6r. Usar só L<sub>1</sub> com λ = 4L<sub>1</sub> daria v = 332 m/s, erro de 3,5% por esquecer a correção."
+    }
+   ],
+   "erros": [
+    "Ignorar a massa da mola. Com uma mola de massa comparável a 10% da massa pendurada, k sai alguns por cento errado; o coeficiente linear de T² contra m existe justamente por isso.",
+    "Calcular λ = 4L<sub>1</sub> no tubo. A correção de extremidade faz o primeiro comprimento ressonante ser menor que λ/4; use a diferença entre ressonâncias consecutivas, que a elimina.",
+    "Usar T = mg na corda sem conferir a polia. Atrito na polia ou fio inclinado reduzem a tensão efetiva, e a densidade linear calculada sai errada."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Uma corda de 1,50 m com μ = 2,0 g/m está sob tensão de 4,9 N. Quais as três primeiras frequências de ressonância?",
+     "r": "v = √(4,9/0,0020) = √2450 = 49,5 m/s. f<sub>1</sub> = v/(2L) = 49,5/3,00 = 16,5 Hz; f<sub>2</sub> = 33,0 Hz; f<sub>3</sub> = 49,5 Hz."
+    },
+    {
+     "nivel": "médio",
+     "q": "A amplitude de um oscilador cai de 4,0 cm para 1,0 cm em 30 s, com período 0,50 s. Calcule γ e Q.",
+     "r": "4,0 → 1,0 é queda por fator 4: e<sup>−γ·30</sup> = 1/4 → γ = ln 4/30 = 0,0462 s⁻¹. ω = 2π/0,50 = 12,57 rad/s. Q = ω/(2γ) = 12,57/0,0924 = 136."
+    },
+    {
+     "nivel": "difícil",
+     "q": "No tubo ressonante a 30 °C, com diapasão de 440 Hz e raio interno 1,5 cm, em que posições L<sub>1</sub> e L<sub>2</sub> você espera as duas primeiras ressonâncias?",
+     "r": "v = 331,3√(1 + 30/273,15) = 331,3 × 1,0535 = 349,0 m/s. λ = 349,0/440 = 0,793 m. e ≈ 0,6 × 0,015 = 0,009 m. L<sub>1</sub> = λ/4 − e = 0,198 − 0,009 = 0,189 m; L<sub>2</sub> = 3λ/4 − e = 0,595 − 0,009 = 0,586 m."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "No experimento de Melde, quadruplicar a tensão na corda faz a frequência fundamental:",
+     "alts": [
+      "quadruplicar",
+      "cair à metade",
+      "dobrar",
+      "ficar igual",
+      "cair a um quarto"
+     ],
+     "c": 2,
+     "com": "f ∝ v ∝ √T. Tensão 4 vezes maior dá v e f 2 vezes maiores."
+    },
+    {
+     "q": "Num tubo fechado numa ponta, a distância entre duas posições de ressonância consecutivas vale:",
+     "alts": [
+      "λ/2",
+      "λ/4",
+      "λ",
+      "3λ/4",
+      "2λ"
+     ],
+     "c": 0,
+     "com": "L<sub>n</sub> = (2n − 1)λ/4 − e; a diferença entre n + 1 e n é 2λ/4 = λ/2, e a correção de extremidade se cancela."
+    },
+    {
+     "q": "Num gráfico de T² contra m para um sistema massa-mola, o coeficiente linear positivo indica:",
+     "alts": [
+      "erro de leitura do sensor",
+      "atrito com o ar",
+      "constante elástica variável",
+      "a contribuição da massa da própria mola",
+      "amplitude grande demais"
+     ],
+     "c": 3,
+     "com": "T² = (4π²/k)(m + m<sub>mola</sub>/3): o coeficiente linear é (4π²/k)(m<sub>mola</sub>/3), não zero."
+    },
+    {
+     "q": "Um oscilador tem Q = 50. Na ressonância, comparada à deformação estática sob a mesma força máxima, a amplitude é aproximadamente:",
+     "alts": [
+      "igual",
+      "2 vezes maior",
+      "√50 vezes maior",
+      "50 vezes menor",
+      "50 vezes maior"
+     ],
+     "c": 4,
+     "com": "Para amortecimento fraco, a amplitude na ressonância é ≈ Q vezes a resposta estática F<sub>0</sub>/k."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Massa efetiva da mola",
+     "v": "m<sub>mola</sub>/3 somada à massa pendurada."
+    },
+    {
+     "f": "Fator de qualidade Q",
+     "v": "Q = ω<sub>0</sub>/(2γ) ≈ ω<sub>0</sub>/Δω (largura da ressonância)."
+    },
+    {
+     "f": "Frequência na corda vibrante",
+     "v": "f<sub>n</sub> = (n/2L)√(T/μ)."
+    },
+    {
+     "f": "Correção de extremidade de tubo",
+     "v": "e ≈ 0,6 × raio interno, além da boca."
+    },
+    {
+     "f": "Velocidade do som no ar a 20 °C",
+     "v": "≈ 343 m/s; ≈ +0,6 m/s por °C."
+    }
+   ],
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 2, caps. 15 (oscilações), 16 (ondas estacionárias) e 17 (tubos sonoros).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "D. Halliday, R. Resnick e J. Walker. Fundamentos de Física, vol. 2, 10. ed., LTC, 2016, cap. 15 (MHS, amortecimento, oscilações forçadas e ressonância), cap. 16 (ondas estacionárias numa corda) e cap. 17 (fontes de sons musicais: tubos)"
+    },
+    {
+     "tipo": "livro",
+     "t": "H. M. Nussenzveig. Curso de Física Básica, vol. 2: Fluidos, Oscilações e Ondas, Calor, 5. ed., Blucher, 2014, capítulos «O oscilador harmônico», «Oscilações amortecidas e forçadas», «Ondas» e «Som»"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 1, seção 16.6 (Standing Waves and Resonance)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 1, seção 17.4 (Normal Modes of a Standing Sound Wave)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/17-4-normal-modes-of-a-standing-sound-wave"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 8.03SC Physics III: Vibrations and Waves, 2016",
+     "url": "https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Laboratório de termodinâmica: calorimetria, lei dos gases e equivalente mecânico do calor",
+   "min": 30,
+   "intro": "No laboratório de calor, o inimigo é sempre o mesmo: a energia que escapa para o ambiente sem pedir licença. Os três roteiros desta aula (calorimetria, lei dos gases e equivalente mecânico do calor) ensinam a medir temperaturas e pressões com cuidado e, principalmente, a controlar e estimar perdas.",
+   "secoes": [
+    {
+     "h": "Roteiro 1: calorimetria e calor específico",
+     "p": [
+      "<b>Objetivo:</b> determinar a capacidade térmica de um calorímetro e o calor específico de uma amostra metálica pelo método das misturas. <b>Material:</b> calorímetro (recipiente isolado com tampa, agitador e termômetro), balança (0,1 g), termômetro digital ou termopar (0,1 °C), béquer e aquecedor para água fervente, amostra metálica presa a um fio, cronômetro. Princípio: num sistema isolado, o calor cedido pelos corpos quentes é igual ao recebido pelos frios, ∑mcΔT = 0, incluindo o próprio calorímetro, de capacidade térmica C.",
+      "<b>Procedimento (parte A, constante do calorímetro):</b> (1) coloque uma massa m<sub>f</sub> de água à temperatura ambiente no calorímetro e espere o equilíbrio (T<sub>f</sub>); (2) acrescente uma massa m<sub>q</sub> de água quente (T<sub>q</sub>), tampe, agite e anote a temperatura a cada 15 s até ela estabilizar (T<sub>e</sub>). <b>Parte B, calor específico:</b> (1) aqueça a amostra em água fervente por alguns minutos (a temperatura da amostra é a da água, perto de 98 °C dependendo da altitude: meça); (2) transfira rapidamente para o calorímetro com água fria pesada; (3) registre a temperatura até o equilíbrio.",
+      "<b>Tratamento:</b> parte A: m<sub>q</sub>c(T<sub>q</sub> − T<sub>e</sub>) = (m<sub>f</sub>c + C)(T<sub>e</sub> − T<sub>f</sub>). Com 100 g de água a 60,0 °C misturados com 100 g a 20,0 °C e equilíbrio a 38,5 °C (c = 4,18 J/(g·K)), o calor cedido é 100 × 4,18 × 21,5 = 8987 J, e 418 + C = 8987/18,5 = 485,8 J/K, logo C ≈ 68 J/K (equivalente a 16 g de água). Parte B: c<sub>x</sub> = (m<sub>a</sub>c + C)(T<sub>e</sub> − T<sub>a</sub>)/[m<sub>x</sub>(T<sub>x</sub> − T<sub>e</sub>)]; veja o exemplo resolvido. <b>Fontes de erro:</b> perda de calor durante a transferência da amostra (ela esfria no ar e carrega água quente), troca com o ambiente durante a mistura, termômetro lento, evaporação."
+     ]
+    },
+    {
+     "h": "Roteiro 2: lei dos gases (Boyle e Gay-Lussac)",
+     "p": [
+      "<b>Objetivo:</b> verificar pV = constante a temperatura constante (lei de Boyle) e p ∝ T a volume constante, e estimar o zero absoluto por extrapolação. <b>Material:</b> seringa graduada vedada ligada a sensor de pressão absoluta (ou manômetro), bulbo de vidro ou metal com volume fixo ligado ao sensor, banhos de água a temperaturas de 0 °C (gelo fundente) a 100 °C, termômetro. Hipótese: ar seco a baixa pressão se comporta como gás ideal, pV = nRT, com erro de bem menos de 1% nessas condições.",
+      "<b>Procedimento:</b> (1) <i>Boyle</i>: comprima a seringa em passos (por exemplo de 20 mL a 8 mL), esperando cada leitura de pressão estabilizar, para que o gás volte à temperatura ambiente (compressão rápida aquece o gás); (2) <i>volume constante</i>: mergulhe o bulbo em banhos a 0, 25, 50, 75 e 100 °C, agite e espere estabilizar antes de ler p e T. O tubo que liga a seringa ao sensor tem um <b>volume morto</b> V<sub>m</sub> que a escala não mostra; ele não some e precisa entrar no modelo.",
+      "<b>Tratamento:</b> para Boyle, p(V + V<sub>m</sub>) = constante, então 1/p contra V é uma reta cujo coeficiente linear dividido pela inclinação dá V<sub>m</sub>. Para volume constante, p = a(θ − θ<sub>0</sub>) com θ em °C: ajuste p contra θ e extrapole até p = 0. Com p = 95,0; 103,8; 112,3; 121,1; 129,8 kPa a 0, 25, 50, 75, 100 °C, o MMQ dá a = (0,3476 ± 0,0010) kPa/°C e b = (95,02 ± 0,06) kPa, logo θ<sub>0</sub> = −b/a = −273,4 °C, com incerteza ≈ 0,9 °C (incluindo a covariância entre a e b), compatível com −273,15 °C. <b>Fontes de erro:</b> vazamento na seringa (pV cai com o tempo), temperatura do gás diferente da do banho (parte do gás fica no tubo fora do banho), volume morto, dilatação do bulbo."
+     ]
+    },
+    {
+     "h": "Roteiro 3: equivalente mecânico do calor",
+     "p": [
+      "<b>Objetivo:</b> medir quantos joules equivalem a uma caloria, refazendo em versão de bancada a ideia de Joule: transformar trabalho mecânico conhecido em aumento de temperatura. <b>Material:</b> aparelho de Callendar (cilindro de alumínio girado por manivela, com uma fita de atrito enrolada que sustenta uma massa pendurada), termômetro inserido no cilindro, contador de voltas, balança, paquímetro. Quando a manivela gira com velocidade tal que a massa fica suspensa parada, a força de atrito na fita vale mg e o trabalho por volta é mg·πd.",
+      "<b>Procedimento:</b> (1) meça a massa do cilindro, seu diâmetro d e a massa pendurada m; (2) resfrie o cilindro alguns graus abaixo da temperatura ambiente; (3) gire a manivela N vezes mantendo a massa suspensa, até o cilindro ficar mais ou menos o mesmo tanto acima do ambiente; (4) anote temperaturas inicial e final. Começar abaixo e terminar acima do ambiente (técnica de Rumford) faz o calor ganho do ambiente na primeira metade compensar aproximadamente o perdido na segunda. Variante elétrica: aquecer uma massa de água com um resistor e medir W = VIt.",
+      "<b>Tratamento:</b> W = N·mg·πd, Q (em calorias) = m<sub>cil</sub>c<sub>Al</sub>ΔT, J = W/Q. Com N = 200, m = 5,00 kg, d = 48,0 mm e g = 9,79 m/s², W = 200 × 5,00 × 9,79 × π × 0,0480 = 1476 J; com cilindro de 200 g de alumínio (c = 0,215 cal/(g·°C), C = 43,0 cal/°C) e ΔT = 8,0 °C, Q = 344 cal e J = 4,29 J/cal. O valor aceito é 4,186 J/cal (caloria a 15 °C ≈ 4,1855 J). <b>Fontes de erro:</b> perdas para o ambiente (diminuem ΔT e aumentam J medido: sinal coerente com o resultado acima), capacidade térmica do termômetro e do eixo, massa não perfeitamente parada (a força de atrito não é exatamente mg), resolução de 0,1 °C numa variação de só 8 °C (1,3%)."
+     ]
+    },
+    {
+     "h": "Controlando as perdas: o jeito experimental",
+     "p": [
+      "Todo experimento térmico perde calor; a pergunta é quanto. A ferramenta mais útil é a <b>curva de temperatura no tempo</b>: registre T antes, durante e depois da mistura. Antes e depois do evento, a temperatura deriva lentamente (troca com o ambiente); extrapolando as duas derivas até o instante da mistura, você obtém o ΔT que haveria sem perdas. É a correção usada nos calorímetros de verdade, e qualquer planilha faz.",
+      "Outras táticas: minimizar o tempo de transferência; usar ΔT grandes em relação à resolução do termômetro, mas temperaturas finais perto do ambiente (as perdas crescem com a diferença para o ambiente, lei de resfriamento de Newton); agitar sempre; tampar. No experimento de gases, esperar o equilíbrio térmico depois de cada compressão e manter todo o gás na temperatura medida.",
+      "Na discussão, use o sinal dos erros. Perdas no calorímetro fazem a água esfriar menos (no método das misturas com amostra quente) e o calor específico calculado sair <i>menor</i>; no Callendar, perdas fazem ΔT menor e J <i>maior</i>. Se o seu desvio tem o sinal previsto por uma perda e o tamanho compatível com a deriva observada, você tem uma explicação quantitativa; se tem o sinal contrário, procure outra causa."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "Q = mcΔT ;  ∑ m<sub>i</sub>c<sub>i</sub>ΔT<sub>i</sub> + CΔT<sub>cal</sub> = 0",
+     "d": "calor sensível e balanço de energia num calorímetro isolado"
+    },
+    {
+     "f": "c<sub>x</sub> = (m<sub>a</sub>c<sub>a</sub> + C)(T<sub>e</sub> − T<sub>a</sub>) / [m<sub>x</sub>(T<sub>x</sub> − T<sub>e</sub>)]",
+     "d": "calor específico pelo método das misturas"
+    },
+    {
+     "f": "pV = nRT ;  p(V + V<sub>m</sub>) = constante",
+     "d": "gás ideal; lei de Boyle com volume morto"
+    },
+    {
+     "f": "p = a(θ − θ<sub>0</sub>) ;  θ<sub>0</sub> = −b/a",
+     "d": "extrapolação do zero absoluto a volume constante"
+    },
+    {
+     "f": "J = W/Q = N·mg·πd / (m<sub>cil</sub>c ΔT) ;  1 cal ≈ 4,186 J",
+     "d": "equivalente mecânico do calor no aparelho de Callendar"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Uma amostra metálica de 150,0 g, aquecida a 98,0 °C, é colocada num calorímetro (C = 67,8 J/K) com 200,0 g de água a 22,0 °C. O equilíbrio é 31,7 °C. Calcule c com incerteza (u = 0,1 °C em cada temperatura; c<sub>água</sub> = 4,18 J/(g·K)) e compare com o alumínio (0,900 J/(g·K)).",
+     "r": "Passo 1: calor recebido: (200,0 × 4,18 + 67,8)(31,7 − 22,0) = 903,8 × 9,7 = 8767 J. Passo 2: c = 8767/[150,0 × (98,0 − 31,7)] = 8767/9945 = 0,882 J/(g·K). Passo 3: propagação (derivadas em relação a T<sub>e</sub>, T<sub>a</sub> e T<sub>x</sub>): o termo dominante é ΔT<sub>a</sub> = 9,7 °C, com 0,1/9,7 ≈ 1%; a combinação dá u<sub>c</sub> ≈ 0,014. Passo 4: c = (0,88 ± 0,01) J/(g·K). Passo 5: z = 0,018/0,014 = 1,3: compatível com alumínio. O desvio é para baixo, o sinal esperado de perda de calor da amostra durante a transferência."
+    },
+    {
+     "q": "Aparelho de Callendar: N = 200 voltas, m = 5,00 kg, d = (48,0 ± 0,1) mm, cilindro de 200 g de alumínio (43,0 cal/°C), ΔT = (8,0 ± 0,1) °C, g = 9,79 m/s². Calcule J e compare com 4,186 J/cal.",
+     "r": "Passo 1: W = N·mg·πd = 200 × 5,00 × 9,79 × π × 0,0480 = 1476 J. Passo 2: Q = 43,0 × 8,0 = 344 cal. Passo 3: J = 1476/344 = 4,29 J/cal. Passo 4: u<sub>J</sub>/J = √[(0,1/8,0)² + (0,1/48,0)²] = 0,0127, u<sub>J</sub> = 0,05 J/cal. Passo 5: z = (4,29 − 4,186)/0,05 = 1,9: compatível no limite. O desvio é para cima, como previsto para perdas de calor (ΔT medido menor que o ideal); a técnica de começar abaixo do ambiente reduz o efeito."
+    }
+   ],
+   "erros": [
+    "Esquecer a capacidade térmica do calorímetro. Ela costuma equivaler a 10 a 20 g de água e, ignorada, distorce o calor específico em vários por cento.",
+    "Ler a pressão logo depois de comprimir a seringa. O gás aquece na compressão rápida; leia depois que a pressão estabilizar, quando o gás voltou à temperatura ambiente.",
+    "Usar a temperatura da água fervente como 100 °C sem medir. A temperatura de ebulição depende da pressão local (em altitude é menor); meça a água do banho."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um resistor dissipa 30,0 W durante 300 s em 200 g de água dentro de um calorímetro com C = 67,8 J/K. Qual a elevação de temperatura sem perdas?",
+     "r": "Q = 30,0 × 300 = 9000 J. Capacidade total = 200 × 4,18 + 67,8 = 903,8 J/K. ΔT = 9000/903,8 = 9,96 °C."
+    },
+    {
+     "nivel": "médio",
+     "q": "A volume constante, um gás tem p = 101,3 kPa a 20,0 °C. Supondo gás ideal, qual a pressão a 80,0 °C?",
+     "r": "p ∝ T absoluta: p = 101,3 × (353,15/293,15) = 101,3 × 1,2047 = 122,0 kPa. Usar °C na razão (80/20 = 4) daria 405 kPa, absurdo."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Numa seringa vedada, você lê 101,3 kPa com 20,0 mL e 193,4 kPa com 10,0 mL (escala da seringa), à mesma temperatura. Estime o volume morto do tubo.",
+     "r": "Sem volume morto, a pressão deveria dobrar (202,6 kPa). Com V<sub>m</sub>: 101,3(20,0 + V<sub>m</sub>) = 193,4(10,0 + V<sub>m</sub>) → 2026 − 1934 = (193,4 − 101,3)V<sub>m</sub> → V<sub>m</sub> = 92/92,1 ≈ 1,0 mL."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "No método das misturas, a amostra quente perde calor para o ar durante a transferência. O calor específico calculado tende a sair:",
+     "alts": [
+      "menor que o real",
+      "maior que o real",
+      "igual, pois a perda é desprezível sempre",
+      "maior ou menor ao acaso",
+      "nulo"
+     ],
+     "c": 0,
+     "com": "Entra no calorímetro menos energia do que mc(T<sub>x</sub> − T<sub>e</sub>) prevê com a temperatura inicial medida; a água esquenta menos e c calculado sai menor."
+    },
+    {
+     "q": "O gráfico de p contra θ (°C) de um gás a volume constante é extrapolado até p = 0. O valor esperado de θ é:",
+     "alts": [
+      "0 °C",
+      "−100 °C",
+      "−459,67 °C",
+      "−273,15 °C",
+      "−237,15 °C"
+     ],
+     "c": 3,
+     "com": "Para gás ideal, p ∝ T absoluta, e p = 0 em T = 0 K = −273,15 °C. −459,67 é o zero absoluto em °F."
+    },
+    {
+     "q": "No aparelho de Callendar, por que se começa com o cilindro abaixo da temperatura ambiente?",
+     "alts": [
+      "para o atrito ser maior",
+      "porque o termômetro só mede abaixo do ambiente",
+      "para compensar o calor ganho do ambiente no início com o perdido no fim",
+      "para o alumínio ter calor específico maior",
+      "para evitar dilatação"
+     ],
+     "c": 2,
+     "com": "Se as temperaturas inicial e final ficam simétricas em torno do ambiente, o ganho de calor na primeira metade compensa aproximadamente a perda na segunda (técnica de Rumford)."
+    },
+    {
+     "q": "Numa experiência de Boyle, o produto pV (V lido na escala da seringa) diminui sistematicamente à medida que o gás é comprimido, e cada leitura fica estável no tempo. A causa mais provável é:",
+     "alts": [
+      "vazamento na seringa",
+      "aquecimento do gás na compressão",
+      "o termômetro está descalibrado",
+      "a constante R varia com a pressão",
+      "o volume morto do tubo não incluído em V"
+     ],
+     "c": 4,
+     "com": "Com volume morto, p(V + V<sub>m</sub>) é constante, então pV = constante − pV<sub>m</sub> cai quando p cresce. Vazamento faria a pressão derivar no tempo; aquecimento na compressão faria pV crescer, não cair."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Capacidade térmica do calorímetro",
+     "v": "C (J/K), medida por mistura de águas; equivale a uma massa de água m = C/c."
+    },
+    {
+     "f": "Zero absoluto em Celsius",
+     "v": "−273,15 °C."
+    },
+    {
+     "f": "1 caloria em joules",
+     "v": "≈ 4,186 J (caloria a 15 °C ≈ 4,1855 J)."
+    },
+    {
+     "f": "Trabalho por volta no Callendar",
+     "v": "mg·πd."
+    },
+    {
+     "f": "Técnica de Rumford",
+     "v": "Começar abaixo e terminar acima do ambiente pelo mesmo tanto para compensar trocas."
+    }
+   ],
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 2, caps. 18 (calor e primeira lei) e 19 (gases ideais).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "D. Halliday, R. Resnick e J. Walker. Fundamentos de Física, vol. 2, 10. ed., LTC, 2016, cap. 18 (temperatura, calor, absorção de calor por sólidos e líquidos, primeira lei) e cap. 19 (gases ideais)"
+    },
+    {
+     "tipo": "livro",
+     "t": "H. M. Nussenzveig. Curso de Física Básica, vol. 2: Fluidos, Oscilações e Ondas, Calor, 5. ed., Blucher, 2014, capítulos «Temperatura», «Calor, primeira lei da termodinâmica» (experiência de Joule) e «Propriedades dos gases»"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 2, seção 1.4 (Heat Transfer, Specific Heat, and Calorimetry)",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 2, seção 2.1 (Molecular Model of an Ideal Gas)",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 2, seção 3.2 (Work, Heat, and Internal Energy)",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/3-2-work-heat-and-internal-energy"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Instrumentos e circuitos: multímetro, osciloscópio, circuito RC e ponte de Wheatstone",
+   "min": 30,
+   "intro": "No laboratório de eletricidade, o instrumento faz parte do circuito: um voltímetro mal escolhido muda a tensão que mede, e um osciloscópio mal ajustado mostra um sinal que não existe. Esta aula ensina a usar multímetro e osciloscópio com consciência das suas incertezas e traz dois roteiros clássicos: carga e descarga de capacitor e ponte de Wheatstone.",
+   "secoes": [
+    {
+     "h": "Multímetro: funções, exatidão e efeito de carga",
+     "p": [
+      "O multímetro digital mede tensão (em paralelo com o elemento), corrente (em <b>série</b>, abrindo o circuito) e resistência (com o componente <b>fora</b> do circuito alimentado). Um voltímetro ideal teria resistência interna infinita e um amperímetro ideal, zero; os reais têm tipicamente 10 MΩ na escala de tensão e de décimos de ohm a alguns ohms na de corrente. Ligar o amperímetro em paralelo é o erro clássico que queima o fusível do aparelho.",
+      "A incerteza do tipo B de um multímetro não é só a resolução: o manual traz a <b>exatidão</b> na forma ±(p% da leitura + n dígitos). Numa leitura de 4,73 V na escala de 20 V (resolução 0,01 V) com especificação ±(0,5% + 2 d), o limite é 0,005 × 4,73 + 2 × 0,01 = 0,044 V. Tratando como distribuição retangular, u = 0,044/√3 = 0,025 V, bem maior que a contribuição da resolução (0,003 V). Na maioria das medidas elétricas didáticas, é a exatidão do instrumento que domina.",
+      "O <b>efeito de carga</b> aparece quando a resistência do instrumento é comparável à do circuito. Medindo a tensão sobre um resistor de 1 MΩ com um voltímetro de 10 MΩ, o conjunto vale 1 MΩ ∥ 10 MΩ = 0,909 MΩ, e a tensão lida pode sair cerca de 9% errada. Sobre um resistor de 10 kΩ, o efeito cai para 0,1%. Regra prática: o voltímetro deve ter resistência pelo menos 100 vezes maior que a do trecho medido; o amperímetro, pelo menos 100 vezes menor que a do ramo em que entra."
+     ]
+    },
+    {
+     "h": "Osciloscópio: ver a tensão no tempo",
+     "p": [
+      "O osciloscópio desenha a tensão de entrada contra o tempo. Os controles essenciais: escala vertical (V/div), escala horizontal (s/div), <b>trigger</b> (nível e borda que definem quando a varredura começa, o que deixa a imagem parada) e acoplamento (DC mostra o sinal inteiro; AC remove a componente contínua). A entrada típica tem 1 MΩ em paralelo com ~15 pF; a ponta de prova ×10 aumenta essa impedância para 10 MΩ e divide o sinal por 10, o que precisa estar configurado no canal.",
+      "Medidas básicas: amplitude pico a pico (número de divisões × V/div), período (divisões de um ciclo × s/div) e diferença de fase entre dois canais, φ = 360° × Δt/T. Um sinal que ocupa 6,4 divisões pico a pico a 0,5 V/div tem V<sub>pp</sub> = 3,2 V, V<sub>p</sub> = 1,6 V e, se for senoidal, V<sub>rms</sub> = V<sub>p</sub>/√2 = 1,13 V. Um período de 4,0 divisões a 0,5 ms/div dá T = 2,0 ms e f = 500 Hz. Use os cursores do osciloscópio digital, mas saiba de onde vêm os números.",
+      "Incertezas: leitura visual tem cerca de 0,1 a 0,2 divisão; a exatidão vertical de osciloscópios comuns fica em 2 a 3% e a da base de tempo é bem melhor (da ordem de 0,01%). Ou seja, tempos e frequências se medem bem no osciloscópio; amplitudes, melhor com multímetro em tensão alternada (lembrando que ele mede rms, e muitos só valem para senoides de frequência baixa)."
+     ]
+    },
+    {
+     "h": "Roteiro: carga e descarga de um capacitor (circuito RC)",
+     "p": [
+      "<b>Objetivo:</b> verificar o comportamento exponencial da tensão num capacitor e medir a constante de tempo τ = RC, comparando com o valor nominal. <b>Material:</b> fonte de tensão contínua (5 V), resistor de 10,0 kΩ (medido com multímetro), capacitor eletrolítico de 100 µF (tolerância nominal típica de ±20%), chave de duas posições, multímetro ou interface com sensor de tensão, cronômetro; para τ curtos, gerador de onda quadrada e osciloscópio. Teoria: carga V<sub>C</sub> = ε(1 − e<sup>−t/τ</sup>), descarga V<sub>C</sub> = V<sub>0</sub>e<sup>−t/τ</sup>; a tensão cai à metade em t<sub>1/2</sub> = τ ln 2 = 0,693τ.",
+      "<b>Procedimento:</b> (1) meça R com o multímetro; (2) carregue o capacitor ligando-o à fonte por mais de 5τ (a tensão chega a 99,3% de ε); (3) vire a chave para descarregar pelo resistor e registre V a cada 0,5 s (com interface) ou filme o multímetro junto com um cronômetro; (4) repita a carga registrando V(t); (5) com onda quadrada e osciloscópio, use R e C menores (por exemplo 1 kΩ e 100 nF, τ = 0,1 ms) e meça t<sub>1/2</sub> diretamente com cursores. Respeite a polaridade do eletrolítico.",
+      "<b>Tratamento:</b> linearize: ln V contra t na descarga tem inclinação −1/τ. Com V = 5,00; 3,03; 1,84; 1,12; 0,68 V em t = 0; 0,5; 1,0; 1,5; 2,0 s, o MMQ dá inclinação −0,997 s⁻¹ e τ = 1,003 s, logo C = τ/R = 100 µF, dentro da tolerância nominal (que é ±20 µF): o experimento mede C muito melhor que a etiqueta. <b>Fontes de erro:</b> resistência interna da fonte e do voltímetro (com R = 10 kΩ e voltímetro de 10 MΩ o efeito é 0,1%; com R = 1 MΩ seria 9%), corrente de fuga do eletrolítico, atraso entre virar a chave e iniciar a contagem, deriva térmica."
+     ]
+    },
+    {
+     "h": "Roteiro: ponte de Wheatstone",
+     "p": [
+      "<b>Objetivo:</b> medir resistências desconhecidas pelo método de zero, comparando com uma resistência padrão. <b>Material:</b> ponte de fio (fio homogêneo de 1,000 m sobre régua milimetrada, com cursor), resistência padrão R<sub>p</sub> (década ou resistor de 0,1%), resistor desconhecido R<sub>x</sub>, galvanômetro ou microamperímetro de zero central, fonte de baixa tensão, resistor de proteção para o galvanômetro. Princípio: quando o galvanômetro não acusa corrente, os pontos que ele liga estão ao mesmo potencial e as razões entre as resistências dos braços são iguais: R<sub>x</sub>/R<sub>p</sub> = R<sub>1</sub>/R<sub>2</sub>. No fio homogêneo, a resistência de cada trecho é proporcional ao comprimento, e R<sub>x</sub> = R<sub>p</sub>·ℓ/(L − ℓ).",
+      "<b>Procedimento:</b> (1) monte a ponte com R<sub>p</sub> de valor próximo ao esperado para R<sub>x</sub>; (2) com o resistor de proteção em série com o galvanômetro, deslize o cursor até a deflexão zero; (3) retire a proteção e refine; (4) anote ℓ; (5) troque R<sub>x</sub> e R<sub>p</sub> de lugar e repita (a média das duas posições cancela erros de contato nas pontas do fio). O método é de zero: não depende da calibração do galvanômetro, só da sua sensibilidade.",
+      "<b>Tratamento:</b> com R<sub>p</sub> = 100,0 Ω (±0,1%) e equilíbrio em ℓ = (42,3 ± 0,1) cm num fio de 100,0 cm, R<sub>x</sub> = 100,0 × 42,3/57,7 = 73,3 Ω. A derivada ∂R<sub>x</sub>/∂ℓ = R<sub>p</sub>L/(L − ℓ)² = 3,0 Ω/cm dá 0,30 Ω; somando a tolerância do padrão (0,07 Ω) em quadratura, R<sub>x</sub> = (73,3 ± 0,3) Ω. A sensibilidade é máxima com o equilíbrio perto do meio do fio: escolha R<sub>p</sub> parecido com R<sub>x</sub>. <b>Fontes de erro:</b> resistência de contato e dos fios de ligação, fio não homogêneo, aquecimento por corrente alta, paralaxe na leitura da régua."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "u = [p% × leitura + n × resolução]/√3",
+     "d": "incerteza do tipo B de um multímetro a partir da exatidão especificada"
+    },
+    {
+     "f": "R<sub>ef</sub> = R R<sub>V</sub>/(R + R<sub>V</sub>)",
+     "d": "efeito de carga de um voltímetro de resistência interna R<sub>V</sub>"
+    },
+    {
+     "f": "V<sub>C</sub> = ε(1 − e<sup>−t/RC</sup>) ;  V<sub>C</sub> = V<sub>0</sub>e<sup>−t/RC</sup> ;  t<sub>1/2</sub> = RC ln 2",
+     "d": "carga e descarga do capacitor; meia-vida da tensão"
+    },
+    {
+     "f": "R<sub>x</sub> = R<sub>p</sub> ℓ/(L − ℓ)",
+     "d": "ponte de fio de Wheatstone em equilíbrio"
+    },
+    {
+     "f": "V<sub>rms</sub> = V<sub>p</sub>/√2 ;  φ = 360° × Δt/T",
+     "d": "valor eficaz de senoide; diferença de fase no osciloscópio"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Descarga RC com R = (10,0 ± 0,1) kΩ: V = 5,00; 3,03; 1,84; 1,12; 0,68 V em t = 0; 0,5; 1,0; 1,5; 2,0 s. Determine τ e C.",
+     "r": "Passo 1: ln V = 1,609; 1,109; 0,610; 0,113; −0,386. Passo 2: MMQ de ln V contra t: ∑t = 5,0; ∑t² = 7,5; ∑ln V = 3,056; ∑t·ln V = 0 + 0,554 + 0,610 + 0,170 − 0,771 = 0,563; Δ = 5 × 7,5 − 5,0² = 12,5; inclinação = (5 × 0,563 − 5,0 × 3,056)/12,5 = −0,997 s⁻¹. Passo 3: τ = 1/0,997 = 1,003 s. Passo 4: C = τ/R = 1,003/10,0 × 10³ = 100 µF, com incerteza dominada por R (1%): C = (100 ± 1) µF. Passo 5: o valor nominal 100 µF ± 20% é compatível; a medida é 20 vezes mais precisa que a etiqueta."
+    },
+    {
+     "q": "Ponte de fio: R<sub>p</sub> = 100,0 Ω (±0,1%), L = 100,0 cm, equilíbrio em ℓ = (42,3 ± 0,1) cm. Calcule R<sub>x</sub> e a incerteza. Onde deveria ficar o equilíbrio para a melhor sensibilidade?",
+     "r": "Passo 1: R<sub>x</sub> = 100,0 × 42,3/57,7 = 73,31 Ω. Passo 2: ∂R<sub>x</sub>/∂ℓ = R<sub>p</sub>L/(L − ℓ)² = 100,0 × 100,0/57,7² = 3,00 Ω/cm → 0,30 Ω. Passo 3: do padrão: 0,1% de 73,3 = 0,07 Ω. Passo 4: u = √(0,30² + 0,07²) = 0,31 Ω; R<sub>x</sub> = (73,3 ± 0,3) Ω. Passo 5: a incerteza relativa u<sub>ℓ</sub>L/[ℓ(L − ℓ)] é mínima para ℓ = L/2; por isso se escolhe R<sub>p</sub> ≈ R<sub>x</sub>."
+    }
+   ],
+   "erros": [
+    "Ligar o amperímetro em paralelo. Ele tem resistência quase nula e vira um curto-circuito: queima o fusível ou o componente. Amperímetro sempre em série.",
+    "Usar só a resolução como incerteza do multímetro. A exatidão especificada (% da leitura + dígitos) costuma ser bem maior e é ela que entra como tipo B.",
+    "Medir a tensão de um circuito de alta resistência sem pensar no efeito de carga. Com resistências de MΩ, o voltímetro de 10 MΩ altera o circuito; compare R do circuito com R do instrumento antes de confiar no número."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um multímetro com exatidão ±(1,0% + 3 d) lê 2,456 kΩ na escala de 20 kΩ (resolução 0,001 kΩ). Qual a incerteza-padrão tipo B?",
+     "r": "Limite = 0,010 × 2,456 + 3 × 0,001 = 0,0276 kΩ. u = 0,0276/√3 = 0,016 kΩ. R = (2,456 ± 0,016) kΩ."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um capacitor de 47 µF descarrega por 22 kΩ. Quanto tempo leva para a tensão cair de 12 V para 3 V?",
+     "r": "τ = 22 × 10³ × 47 × 10⁻⁶ = 1,034 s. V cai por fator 4: t = τ ln 4 = 1,034 × 1,386 = 1,43 s (duas meias-vidas)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Num circuito RC com R = 1,00 MΩ e C = 1,00 µF, a tensão no capacitor é acompanhada durante a descarga por um voltímetro de 10,0 MΩ ligado em paralelo. Qual τ você mede e qual o erro relativo?",
+     "r": "Durante a descarga, o capacitor descarrega por R e R<sub>V</sub> em paralelo: R<sub>ef</sub> = 1,00 × 10,0/11,0 = 0,909 MΩ. τ<sub>medido</sub> = 0,909 × 1,00 = 0,909 s, contra τ = 1,00 s: erro de −9,1%. Solução: usar osciloscópio com ponta ×10 (10 MΩ também!) não basta; melhor reduzir R para ≤ 100 kΩ ou usar um seguidor de tensão de alta impedância."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Para medir a corrente num resistor, o amperímetro deve ser ligado:",
+     "alts": [
+      "em paralelo com o resistor",
+      "em paralelo com a fonte",
+      "em série com o resistor",
+      "entre os terminais do resistor, com o circuito desligado",
+      "em qualquer posição, desde que na escala certa"
+     ],
+     "c": 2,
+     "com": "O amperímetro mede a corrente que o atravessa, por isso entra em série. Em paralelo ele vira um curto."
+    },
+    {
+     "q": "Num osciloscópio, um ciclo de senoide ocupa 5,0 divisões com a base de tempo em 0,2 ms/div. A frequência é:",
+     "alts": [
+      "1,0 kHz",
+      "100 Hz",
+      "500 Hz",
+      "2,0 kHz",
+      "10 kHz"
+     ],
+     "c": 0,
+     "com": "T = 5,0 × 0,2 ms = 1,0 ms; f = 1/T = 1,0 kHz."
+    },
+    {
+     "q": "Na descarga de um capacitor, o gráfico de ln V contra t tem inclinação −0,50 s⁻¹. A meia-vida da tensão é:",
+     "alts": [
+      "0,50 s",
+      "2,0 s",
+      "0,35 s",
+      "1,0 s",
+      "1,39 s"
+     ],
+     "c": 4,
+     "com": "τ = 1/0,50 = 2,0 s; t<sub>1/2</sub> = τ ln 2 = 2,0 × 0,693 = 1,39 s. Quem para em τ responde 2,0 s."
+    },
+    {
+     "q": "A grande vantagem da ponte de Wheatstone é que:",
+     "alts": [
+      "dispensa fonte de tensão",
+      "é um método de zero: o resultado não depende da calibração do galvanômetro",
+      "mede resistências de qualquer valor com um só padrão",
+      "funciona sem resistência padrão",
+      "elimina a resistência dos fios automaticamente"
+     ],
+     "c": 1,
+     "com": "No equilíbrio só importa que a corrente seja zero; o galvanômetro precisa ser sensível, não calibrado. A resistência dos fios de ligação continua sendo fonte de erro."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Resistência interna típica de um voltímetro digital",
+     "v": "≈ 10 MΩ."
+    },
+    {
+     "f": "Meia-vida da tensão no RC",
+     "v": "t<sub>1/2</sub> = RC ln 2 ≈ 0,693 RC."
+    },
+    {
+     "f": "Quanto o capacitor carrega em 5τ?",
+     "v": "99,3% (1 − e<sup>−5</sup>)."
+    },
+    {
+     "f": "Condição de equilíbrio da ponte",
+     "v": "R<sub>x</sub>/R<sub>p</sub> = R<sub>1</sub>/R<sub>2</sub> (corrente zero no galvanômetro)."
+    },
+    {
+     "f": "V<sub>rms</sub> de uma senoide",
+     "v": "V<sub>p</sub>/√2 ≈ 0,707 V<sub>p</sub>."
+    }
+   ],
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 3, caps. 26 (resistência) e 27 (circuitos, amperímetro e voltímetro, circuitos RC).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "D. Halliday, R. Resnick e J. Walker. Fundamentos de Física, vol. 3, 10. ed., LTC, 2016, cap. 26 (corrente e resistência) e cap. 27 (circuitos: amperímetro e voltímetro, circuitos RC)"
+    },
+    {
+     "tipo": "livro",
+     "t": "H. M. Nussenzveig. Curso de Física Básica, vol. 3: Eletromagnetismo, 2. ed., Blucher, 2015, capítulos «Capacitância» e «Corrente elétrica» (circuitos de corrente contínua, circuito RC)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 2, seção 10.4 (Electrical Measuring Instruments)",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/10-4-electrical-measuring-instruments"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 2, seção 10.5 (RC Circuits)",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 2, seção 10.3 (Kirchhoff's Rules)",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Laboratório de eletromagnetismo: campo de bobina com sensor Hall, indução e razão e/m",
+   "min": 30,
+   "intro": "O laboratório de Física III mostra que as leis de Biot-Savart, de Faraday e de Lorentz não são só equações de prova: com uma bobina, um sensor Hall e um tubo de feixe eletrônico, você mede campos de militesla, tensões induzidas de milivolts e a razão carga/massa do elétron com poucos por cento de incerteza. Três roteiros, com tratamento de dados e fontes de erro.",
+   "secoes": [
+    {
+     "h": "Roteiro 1: campo magnético de uma bobina com sensor Hall",
+     "p": [
+      "<b>Objetivo:</b> medir o campo no eixo de uma bobina circular em função da corrente e da distância ao centro e comparar com Biot-Savart. <b>Material:</b> bobina de N espiras e raio médio R (por exemplo N = 200, R = 10,0 cm), fonte de corrente contínua, amperímetro, sensor Hall (sonda axial) ligado a teslâmetro ou interface, trilho ou régua para posicionar a sonda no eixo. O sensor Hall é uma lâmina semicondutora: com corrente I<sub>s</sub> passando por ela, um campo B perpendicular desvia os portadores e cria a tensão V<sub>H</sub> = I<sub>s</sub>B/(nqt), proporcional a B.",
+      "<b>Procedimento:</b> (1) com corrente zero na bobina, zere o sensor no local da medida (isso desconta o campo da Terra, cerca de 23 µT no Sudeste do Brasil, e o offset da sonda; não mova a montagem depois); (2) no centro, varie I de 0 a 1,00 A e meça B; (3) com I fixa, mova a sonda ao longo do eixo de −2R a +2R; (4) inverta a corrente e repita alguns pontos (a média das duas polaridades cancela offsets residuais); (5) se houver par de Helmholtz, meça a uniformidade do campo entre as bobinas.",
+      "<b>Tratamento:</b> no centro, B = µ<sub>0</sub>NI/(2R): B contra I é reta de inclinação µ<sub>0</sub>N/(2R) = 4π × 10⁻⁷ × 200/0,200 = 1,257 mT/A. No eixo, B(z) = µ<sub>0</sub>NIR²/[2(R² + z²)<sup>3/2</sup>]: com I = 1,00 A, a teoria dá 1,257; 0,899; 0,444 e 0,214 mT em z = 0; 5; 10 e 15 cm. Para testar a forma, faça B contra (1 + z²/R²)<sup>−3/2</sup>, que deve ser reta pela origem. <b>Fontes de erro:</b> raio médio mal definido (a bobina tem espessura: use a média entre raio interno e externo), sonda fora do eixo ou inclinada (mede só a componente ao longo dela), aquecimento da bobina com corrente alta (R muda, corrente deriva), deriva do zero do sensor, objetos de ferro na bancada."
+     ]
+    },
+    {
+     "h": "Roteiro 2: indução eletromagnética",
+     "p": [
+      "<b>Objetivo:</b> verificar a lei de Faraday, ε = −N dΦ/dt, mostrando que a tensão induzida é proporcional à frequência, ao número de espiras e à amplitude do campo. <b>Material:</b> bobina primária (ou par de Helmholtz) alimentada por gerador de funções com amplificador, resistor shunt para medir a corrente, bobina de prova pequena (N<sub>p</sub> espiras, raio r conhecido), osciloscópio de dois canais; para a parte qualitativa, ímã, bobina de muitas espiras e interface de aquisição rápida.",
+      "<b>Procedimento:</b> (1) alimente a primária com corrente senoidal de amplitude fixa e meça o campo no centro (pelo cálculo de Biot-Savart ou com o sensor Hall em AC); (2) coloque a bobina de prova no centro, coaxial, e meça a amplitude de ε no osciloscópio; (3) varie a frequência de 50 Hz a 2 kHz mantendo a corrente constante (confira no canal do shunt); (4) gire a bobina de prova e veja ε cair com cos θ; (5) parte qualitativa: deixe o ímã cair pela bobina e registre o pulso de ε(t), com dois lobos de sinais opostos (entrando e saindo).",
+      "<b>Tratamento:</b> para B = B<sub>0</sub> sen ωt uniforme na área A da bobina de prova, ε<sub>0</sub> = N<sub>p</sub>AB<sub>0</sub>ω. Com N<sub>p</sub> = 500, r = 1,0 cm (A = 3,14 × 10⁻⁴ m²), B<sub>0</sub> = 1,0 mT e f = 60 Hz, ε<sub>0</sub> = 500 × 3,14 × 10⁻⁴ × 1,0 × 10⁻³ × 377 = 59 mV de pico (42 mV rms). O gráfico de ε<sub>0</sub> contra f é reta pela origem de inclinação 2πN<sub>p</sub>AB<sub>0</sub>; dele se obtém B<sub>0</sub> e se compara com Biot-Savart. No ímã caindo, a área sob cada lobo de ε(t) é N·ΔΦ, igual nos dois lobos. <b>Fontes de erro:</b> campo não uniforme na área da bobina de prova, área efetiva incerta (enrolamento com espessura), corrente da primária que muda com a frequência (a indutância cresce com ω: por isso se mede pelo shunt), capacitâncias parasitas acima de alguns kHz."
+     ]
+    },
+    {
+     "h": "Roteiro 3: razão carga/massa do elétron (e/m)",
+     "p": [
+      "<b>Objetivo:</b> medir e/m pela curvatura de um feixe de elétrons num campo magnético uniforme, na versão moderna do experimento de Thomson (1897). <b>Material:</b> tubo de feixe fino (gás a baixa pressão que torna o feixe visível), canhão de elétrons com fonte de aceleração V (150 a 300 V), par de bobinas de Helmholtz (por exemplo N = 130 espiras por bobina, R = 15,0 cm) com fonte e amperímetro, régua espelhada ou escala interna do tubo para medir o diâmetro da órbita. Teoria: o elétron acelerado por V tem eV = ½mv²; no campo B perpendicular, a força magnética é centrípeta, evB = mv²/r. Eliminando v: e/m = 2V/(B²r²).",
+      "<b>Procedimento:</b> (1) ajuste V e aumente a corrente das bobinas até o feixe fechar um círculo; (2) gire o tubo para o feixe sair exatamente perpendicular ao campo (senão vira hélice); (3) meça o diâmetro da órbita alinhando o feixe com sua imagem no espelho da régua (elimina paralaxe); (4) repita para 4 a 5 valores de I com V fixo, e para 4 a 5 valores de V com I fixo. Campo das bobinas de Helmholtz no centro: B = (4/5)<sup>3/2</sup>µ<sub>0</sub>NI/R. Para N = 130, R = 0,150 m e I = 1,50 A, B = 0,7155 × 4π × 10⁻⁷ × 130 × 1,50/0,150 = 1,169 mT.",
+      "<b>Tratamento:</b> linearize: r² = (2m/e)V/B², então r² contra V/B² é reta de inclinação 2/(e/m). Com um ponto: V = 200 V, B = 1,169 mT e r = (4,10 ± 0,10) cm dão e/m = 2 × 200/[(1,169 × 10⁻³)² × 0,0410²] = 1,74 × 10<sup>11</sup> C/kg. O valor de referência CODATA 2022 é e/m = 1,758 820 008 38(55) × 10<sup>11</sup> C/kg. <b>Fontes de erro:</b> leitura do raio (entra ao quadrado e domina), campo não uniforme fora do centro das bobinas (o feixe percorre regiões de campo um pouco diferente), campo da Terra somando ou subtraindo de B (oriente o aparelho ou meça com a corrente invertida), energia do elétron menor que eV por perdas no gás e pelo potencial de contato do cátodo."
+     ]
+    },
+    {
+     "h": "O que estes experimentos ensinam sobre medir campos",
+     "p": [
+      "Os três roteiros dependem de calcular um campo a partir de geometria e corrente. A geometria é quase sempre a maior fonte de sistemático: o raio de uma bobina real é uma média, as espiras não estão todas no mesmo plano, e o campo calculado no centro não é o mesmo a alguns centímetros dele. Quando possível, calibre: meça B com o sensor Hall e use o valor medido em vez do calculado, ou meça com os dois e compare.",
+      "Outra lição é a das <b>medidas diferenciais</b>. Zerar o sensor com corrente nula, inverter a corrente e tirar a média, girar o tubo de e/m para ver o efeito do campo terrestre: todas são formas de cancelar efeitos que você não controla sem precisar conhecê-los. É a mesma ideia da ponte de Wheatstone e do método de Rumford: projetar o experimento para que o erro se cancele, em vez de estimá-lo depois.",
+      "Por fim, ordens de grandeza para conferir resultados: campo da Terra ~ 20 a 60 µT (no Brasil, cerca de 23 µT, um dos mais fracos do planeta por causa da Anomalia Magnética do Atlântico Sul); bobina didática ~ 1 mT; ímã de geladeira ~ 5 mT na superfície; ímã de neodímio ~ 0,3 a 1 T; elétron acelerado por 200 V tem v ≈ 8,4 × 10⁶ m/s, cerca de 3% da velocidade da luz, então a mecânica não relativística vale com folga."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "B(z) = µ<sub>0</sub>NIR² / [2(R² + z²)<sup>3/2</sup>] ;  B(0) = µ<sub>0</sub>NI/(2R)",
+     "d": "campo no eixo de uma bobina circular de N espiras"
+    },
+    {
+     "f": "B = (4/5)<sup>3/2</sup> µ<sub>0</sub>NI/R ≈ 0,7155 µ<sub>0</sub>NI/R",
+     "d": "campo no centro de um par de Helmholtz (separação = R)"
+    },
+    {
+     "f": "V<sub>H</sub> = I<sub>s</sub>B/(nqt)",
+     "d": "tensão Hall numa lâmina de espessura t com n portadores por volume"
+    },
+    {
+     "f": "ε = −N dΦ/dt ;  ε<sub>0</sub> = NAB<sub>0</sub>ω",
+     "d": "lei de Faraday; amplitude para campo senoidal uniforme"
+    },
+    {
+     "f": "e/m = 2V/(B²r²)",
+     "d": "razão carga/massa pelo raio da órbita no campo magnético"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Bobina com N = 200 e R = 10,0 cm. Medidas no centro com o sensor Hall zerado: B = 0,25; 0,50; 0,74; 0,99; 1,24 mT para I = 0,20; 0,40; 0,60; 0,80; 1,00 A. Compare a inclinação com a teoria e estime o raio efetivo.",
+     "r": "Passo 1: MMQ: ∑I = 3,00; ∑B = 3,72; ∑I² = 2,20; ∑IB = 2,726; Δ = 5 × 2,20 − 9,00 = 2,00; inclinação = (5 × 2,726 − 3,00 × 3,72)/2,00 = 1,235 mT/A. Passo 2: teoria µ<sub>0</sub>N/(2R) = 1,257 mT/A; diferença de 1,8%. Passo 3: se a diferença vem só do raio, R<sub>ef</sub> = µ<sub>0</sub>N/(2 × 1,235 × 10⁻³) = 0,1018 m, ou seja, 1,8 mm maior que o nominal, plausível para uma bobina com enrolamento espesso. Passo 4: verifique com o paquímetro os raios interno e externo antes de concluir."
+    },
+    {
+     "q": "Tubo de e/m: V = (200 ± 1) V, bobinas de Helmholtz N = 130, R = 0,150 m, I = (1,50 ± 0,01) A, raio da órbita r = (4,10 ± 0,10) cm. Calcule e/m com incerteza e compare com o CODATA.",
+     "r": "Passo 1: B = 0,7155 × 4π × 10⁻⁷ × 130 × 1,50/0,150 = 1,169 × 10⁻³ T. Passo 2: e/m = 2 × 200/[(1,169 × 10⁻³)² × (0,0410)²] = 400/(1,3664 × 10⁻⁶ × 1,681 × 10⁻³) = 1,741 × 10<sup>11</sup> C/kg. Passo 3: incerteza relativa: (u/x)² = (1/200)² + (2 × 0,01/1,50)² + (2 × 0,10/4,10)² = 0,005² + 0,0133² + 0,0488² → 0,051. Passo 4: e/m = (1,74 ± 0,09) × 10<sup>11</sup> C/kg. Passo 5: CODATA 1,7588 × 10<sup>11</sup>: z = 0,018/0,09 = 0,2, compatível. O raio domina a incerteza; medir r com 1 mm em 4 cm já custa 5% em e/m."
+    }
+   ],
+   "erros": [
+    "Não zerar o sensor Hall com corrente nula. O campo da Terra e o offset da sonda somam dezenas de µT, o que é desprezível a 1 mT mas vira erro grande longe da bobina, onde o campo cai.",
+    "Medir o raio da órbita no tubo de e/m sem cuidar da paralaxe. O raio entra ao quadrado; 1 mm de erro em 4 cm muda e/m em 5%. Use a régua espelhada ou a escala interna.",
+    "Esquecer que a corrente da bobina primária muda com a frequência no experimento de indução. A reatância indutiva cresce com ω; meça a corrente em cada frequência, senão a proporcionalidade ε ∝ f parece falhar."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual o campo no centro de uma bobina de 500 espiras, raio 5,0 cm, com corrente 0,40 A?",
+     "r": "B = µ<sub>0</sub>NI/(2R) = 4π × 10⁻⁷ × 500 × 0,40/0,100 = 2,51 × 10⁻³ T = 2,5 mT."
+    },
+    {
+     "nivel": "médio",
+     "q": "Num tubo de e/m com V = 250 V e bobinas de Helmholtz N = 130, R = 0,150 m, que corrente é necessária para o feixe descrever um círculo de raio 4,5 cm? (Use e/m = 1,759 × 10<sup>11</sup> C/kg.)",
+     "r": "B = √(2V/(e/m))/r = √(500/1,759 × 10<sup>11</sup>)/0,045 = (5,33 × 10⁻⁵)/0,045 = 1,185 × 10⁻³ T. I = BR/(0,7155µ<sub>0</sub>N) = 1,185 × 10⁻³ × 0,150/(0,7155 × 4π × 10⁻⁷ × 130) = 1,52 A."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma lâmina Hall de 1,0 mm de espessura, com corrente de 10 mA, dá V<sub>H</sub> = 50 mV num campo de 0,10 T. Qual a densidade de portadores? É metal ou semicondutor?",
+     "r": "n = I<sub>s</sub>B/(qtV<sub>H</sub>) = 0,010 × 0,10/(1,602 × 10⁻¹⁹ × 1,0 × 10⁻³ × 0,050) = 1,2 × 10<sup>20</sup> m⁻³. Metais têm n ~ 10<sup>28</sup> a 10<sup>29</sup> m⁻³; o valor baixo indica semicondutor, por isso os sensores Hall são semicondutores: V<sub>H</sub> ∝ 1/n fica grande o bastante para medir."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "No eixo de uma bobina circular, a uma distância z = R do centro, o campo vale que fração do campo no centro?",
+     "alts": [
+      "1/2",
+      "1/4",
+      "1/8",
+      "≈ 0,35",
+      "≈ 0,71"
+     ],
+     "c": 3,
+     "com": "B(R)/B(0) = R³/(R² + R²)<sup>3/2</sup> = 1/2<sup>3/2</sup> = 0,354. Quem pensa em 1/z² ou 1/z³ chuta 1/4 ou 1/8."
+    },
+    {
+     "q": "No experimento de e/m, dobrar a tensão de aceleração mantendo B fixo faz o raio da órbita:",
+     "alts": [
+      "dobrar",
+      "crescer por √2",
+      "cair à metade",
+      "ficar igual",
+      "quadruplicar"
+     ],
+     "c": 1,
+     "com": "r = √(2V/(e/m))/B, então r ∝ √V. Dobrar V multiplica r por √2 ≈ 1,41."
+    },
+    {
+     "q": "Uma bobina de prova num campo senoidal tem amplitude induzida de 20 mV a 100 Hz. Mantendo B<sub>0</sub>, a 300 Hz a amplitude será:",
+     "alts": [
+      "60 mV",
+      "20 mV",
+      "6,7 mV",
+      "180 mV",
+      "35 mV"
+     ],
+     "c": 0,
+     "com": "ε<sub>0</sub> = NAB<sub>0</sub>ω ∝ f com B<sub>0</sub> fixo: 3 vezes a frequência, 3 vezes a tensão."
+    },
+    {
+     "q": "Por que se zera o sensor Hall com a corrente da bobina desligada, sem mover a montagem depois?",
+     "alts": [
+      "para calibrar a escala do sensor",
+      "para descontar o campo da Terra e o offset do sensor naquele ponto",
+      "para evitar aquecer a bobina",
+      "porque o sensor só mede variações de campo",
+      "para medir a indutância da bobina"
+     ],
+     "c": 1,
+     "com": "O zero desconta o campo de fundo (Terra, objetos de ferro) e o offset da sonda; se a sonda muda de posição ou orientação, o fundo muda e o zero deixa de valer. Zerar não calibra o ganho."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Campo no centro de uma bobina de N espiras",
+     "v": "B = µ<sub>0</sub>NI/(2R)."
+    },
+    {
+     "f": "Bobinas de Helmholtz",
+     "v": "Separação = R; B = (4/5)<sup>3/2</sup>µ<sub>0</sub>NI/R, campo quase uniforme no centro."
+    },
+    {
+     "f": "e/m do elétron (CODATA 2022)",
+     "v": "1,758 820 008 38(55) × 10<sup>11</sup> C/kg (em módulo)."
+    },
+    {
+     "f": "Lei de Faraday",
+     "v": "ε = −N dΦ/dt; o sinal é a lei de Lenz."
+    },
+    {
+     "f": "Campo magnético da Terra no Brasil",
+     "v": "≈ 23 µT (Anomalia do Atlântico Sul)."
+    }
+   ],
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 3, caps. 28 (descoberta do elétron e efeito Hall), 29 (campo de bobina) e 30 (indução).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "D. Halliday, R. Resnick e J. Walker. Fundamentos de Física, vol. 3, 10. ed., LTC, 2016, cap. 28 (campos cruzados: descoberta do elétron; efeito Hall), cap. 29 (campo magnético de espira e bobina) e cap. 30 (lei de Faraday e lei de Lenz)"
+    },
+    {
+     "tipo": "livro",
+     "t": "H. M. Nussenzveig. Curso de Física Básica, vol. 3: Eletromagnetismo, 2. ed., Blucher, 2015, capítulos «O campo magnético», «A lei de Ampère» e «A lei da indução»"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 2, seção 12.4 (Magnetic Field of a Current Loop)",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/12-4-magnetic-field-of-a-current-loop"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 2, seção 11.3 (Motion of a Charged Particle in a Magnetic Field)",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/11-3-motion-of-a-charged-particle-in-a-magnetic-field"
+    },
+    {
+     "tipo": "dados",
+     "t": "NIST. CODATA Internationally Recommended 2022 Values: electron charge to mass quotient",
+     "url": "https://physics.nist.gov/cgi-bin/cuu/Value?esme"
+    }
+   ],
+   "video": ""
+  }
+ ]
+}

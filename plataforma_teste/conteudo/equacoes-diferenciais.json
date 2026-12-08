@@ -1,6 +1,6 @@
 {
  "slug": "equacoes-diferenciais",
- "resumo": "Equações diferenciais ordinárias para Exatas: primeira ordem, lineares de segunda ordem, oscilações forçadas e ressonância, sistemas de EDOs e transformada de Laplace. Para quem cursa física, matemática ou engenharia.",
+ "resumo": "Equações diferenciais ordinárias para Exatas: primeira ordem (separáveis, lineares, exatas, existência e unicidade), lineares de segunda ordem, coeficientes indeterminados e variação de parâmetros, oscilações forçadas e ressonância, soluções por séries, sistemas de EDOs e transformada de Laplace. Para quem cursa física, matemática ou engenharia.",
  "aulas": [
   {
    "t": "EDOs de primeira ordem",
@@ -166,7 +166,219 @@
     }
    ],
    "le": "Boyce & DiPrima, Equações Diferenciais Elementares, capítulos 1 e 2 (equações de primeira ordem, lineares, separáveis e exatas).",
-   "video": ""
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Boyce, W. E.; DiPrima, R. C. Equações Diferenciais Elementares e Problemas de Valores de Contorno, 9ª ed., LTC, 2010, cap. 1 (classificação) e cap. 2 (2.1–2.3: lineares e fator integrante, separáveis, modelagem)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Stewart, J. Cálculo, 7ª ed., Cengage, 2013, cap. 9 (equações diferenciais: separáveis, lineares, modelos)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus Volume 2, seção 4.3 (Separable Equations)",
+     "url": "https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus Volume 2, seção 4.5 (First-order Linear Equations)",
+     "url": "https://openstax.org/books/calculus-volume-2/pages/4-5-first-order-linear-equations"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 18.03SC Differential Equations, outono de 2011, Unidade I (First Order Differential Equations)",
+     "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/"
+    }
+   ]
+  },
+  {
+   "t": "Equações exatas, fator integrante, existência e unicidade",
+   "min": 27,
+   "intro": "Nem toda EDO de primeira ordem é separável ou linear. As equações exatas são as que escondem uma função potencial, e o fator integrante é o truque para revelá-la. No fim, a pergunta que vem antes de qualquer método: a solução existe e é única?",
+   "secoes": [
+    {
+     "h": "Equações exatas: a função potencial escondida",
+     "p": [
+      "Escreva a EDO na forma diferencial <span class=\"f\">M(x, y) dx + N(x, y) dy = 0</span>. Ela é <b>exata</b> se existe uma função ψ(x, y) com <span class=\"f\">∂ψ/∂x = M</span> e <span class=\"f\">∂ψ/∂y = N</span>. Nesse caso, ao longo de uma solução y(x), a regra da cadeia dá <span class=\"f\">dψ/dx = M + N y' = 0</span>, ou seja, ψ é constante: as soluções são as curvas de nível <span class=\"f\">ψ(x, y) = C</span>. É a mesma ideia de energia conservada: você não acha y(x) diretamente, acha a grandeza que não muda.",
+      "Como saber se ψ existe? Se M e N têm derivadas parciais contínuas num retângulo, a equação é exata exatamente quando <span class=\"f\">∂M/∂y = ∂N/∂x</span>. A necessidade vem da igualdade das derivadas mistas (ψ<sub>xy</sub> = ψ<sub>yx</sub>); a suficiência é a mesma condição que diz que um campo F = (M, N) no plano, sem buracos no domínio, é conservativo, isto é, um gradiente.",
+      "O roteiro: (1) teste M<sub>y</sub> = N<sub>x</sub>; (2) integre M em x, <span class=\"f\">ψ = ∫M dx + h(y)</span>, com uma \"constante\" que pode depender de y; (3) derive em y e iguale a N para achar h'(y); (4) escreva ψ = C e use a condição inicial. Se no passo (3) aparecer x em h'(y), houve erro de conta, porque a exatidão garante que os termos em x se cancelam."
+     ]
+    },
+    {
+     "h": "Fator integrante",
+     "p": [
+      "Quando M<sub>y</sub> ≠ N<sub>x</sub>, às vezes uma função μ torna a equação exata: <span class=\"f\">μM dx + μN dy = 0</span> com <span class=\"f\">(μM)<sub>y</sub> = (μN)<sub>x</sub></span>. Em geral isso é uma EDP para μ, mais difícil que a original. Mas, se μ depende só de x, a condição vira <span class=\"f\">μ'/μ = (M<sub>y</sub> − N<sub>x</sub>)/N</span>, que funciona quando o lado direito depende só de x. Se μ depende só de y, <span class=\"f\">μ'/μ = (N<sub>x</sub> − M<sub>y</sub>)/M</span>, que precisa depender só de y.",
+      "O fator integrante das equações lineares, <span class=\"f\">μ = e<sup>∫p dx</sup></span>, é um caso particular: escrevendo y' + p(x)y = q(x) como (py − q) dx + dy = 0, temos M<sub>y</sub> − N<sub>x</sub> = p e N = 1, então μ'/μ = p. Multiplicar por μ não muda as soluções, desde que μ não se anule nem crie divisões por zero; confira se não se perdeu nenhuma solução (como y = 0) no processo.",
+      "Há um exemplo físico de primeira linha. Para 1 mol de gás ideal, o calor trocado num processo reversível é <span class=\"f\">δQ = C<sub>V</sub> dT + (RT/V) dV</span>. Aqui M = C<sub>V</sub> e N = RT/V: M<sub>V</sub> = 0, mas N<sub>T</sub> = R/V, então δQ <b>não é exata</b> (calor não é função de estado). O fator integrante é 1/T: <span class=\"f\">δQ/T = C<sub>V</sub> dT/T + R dV/V</span> é exata, e sua função potencial é a entropia, <span class=\"f\">S = C<sub>V</sub> ln T + R ln V + const</span>. A segunda lei da termodinâmica, na sua forma matemática, é a afirmação de que 1/T é fator integrante de δQ."
+     ]
+    },
+    {
+     "h": "Existência e unicidade",
+     "p": [
+      "Antes de resolver, vale perguntar se o problema de valor inicial <span class=\"f\">y' = f(x, y), y(x₀) = y₀</span> tem solução e se ela é única. O teorema de Picard-Lindelöf responde: se f e <span class=\"f\">∂f/∂y</span> são contínuas num retângulo em torno de (x₀, y₀), existe um intervalo em torno de x₀ em que há <b>exatamente uma</b> solução. A prova constrói a solução por <b>iterações de Picard</b>, <span class=\"f\">φₙ₊₁(x) = y₀ + ∫<sub>x₀</sub><sup>x</sup> f(t, φₙ(t)) dt</span>. Com y' = y, y(0) = 1: φ₀ = 1, φ₁ = 1 + x, φ₂ = 1 + x + x²/2, … convergindo para eˣ.",
+      "Para equações <b>lineares</b>, y' + p(x)y = q(x), o resultado é mais forte e mais útil: se p e q são contínuas num intervalo aberto I que contém x₀, a solução existe e é única em <b>todo</b> I. Você acha o intervalo sem resolver nada: basta olhar onde p e q são contínuas. Para não lineares, o intervalo depende da condição inicial e não dá para prever só olhando a equação.",
+      "Dois exemplos mostram por que as hipóteses importam. Em <span class=\"f\">y' = y<sup>1/3</sup>, y(0) = 0</span>, ∂f/∂y = (1/3)y<sup>−2/3</sup> explode em y = 0, e de fato há mais de uma solução: y = 0 e <span class=\"f\">y = (2x/3)<sup>3/2</sup></span> (x ≥ 0). Em <span class=\"f\">y' = y², y(0) = 1</span>, f é perfeitamente suave, mas a solução <span class=\"f\">y = 1/(1 − x)</span> explode em x = 1: a existência é só local, e a solução \"morre\" num tempo finito mesmo com coeficientes bem comportados."
+     ]
+    },
+    {
+     "h": "Por que isso importa na física e na engenharia",
+     "p": [
+      "A unicidade é o que torna a mecânica determinista: dadas posição e velocidade iniciais, a trajetória é uma só. Uma consequência prática é que curvas-solução de y' = f(x, y) nunca se cruzam onde o teorema vale. Por isso, no plano de fase, órbitas diferentes não se tocam, e um equilíbrio só é atingido assintoticamente (t → ∞), nunca em tempo finito, se f for suave.",
+      "O exemplo y' = y<sup>1/3</sup> não é patologia de livro. A \"cúpula de Norton\" é um sistema mecânico clássico construído com uma força que se comporta como √r perto do topo, e nele uma bolinha parada no cume pode começar a deslizar em qualquer instante sem violar a segunda lei de Newton. A falha de unicidade vem exatamente de ∂f/∂y não ser limitada no equilíbrio.",
+      "A explosão em tempo finito também tem leitura física: modelos com crescimento mais rápido que linear (y' = y², reações autocatalíticas, colapso gravitacional idealizado) podem prever infinito num instante finito, o que sinaliza que o modelo deixou de valer antes disso. E na prática numérica, saber o intervalo de existência evita que um integrador (Euler, Runge-Kutta) \"resolva\" uma equação além do ponto onde a solução deixou de existir, produzindo números sem sentido."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "M dx + N dy = 0 exata ⇔ ∂M/∂y = ∂N/∂x",
+     "d": "teste de exatidão (M, N com derivadas contínuas, domínio sem buracos)"
+    },
+    {
+     "f": "ψ<sub>x</sub> = M, ψ<sub>y</sub> = N ⇒ ψ(x, y) = C",
+     "d": "soluções são curvas de nível da função potencial"
+    },
+    {
+     "f": "μ(x) = exp ∫ (M<sub>y</sub> − N<sub>x</sub>)/N dx",
+     "d": "fator integrante dependente só de x"
+    },
+    {
+     "f": "μ(y) = exp ∫ (N<sub>x</sub> − M<sub>y</sub>)/M dy",
+     "d": "fator integrante dependente só de y"
+    },
+    {
+     "f": "φₙ₊₁(x) = y₀ + ∫<sub>x₀</sub><sup>x</sup> f(t, φₙ(t)) dt",
+     "d": "iterações de Picard (prova de existência)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva <span class=\"f\">(2xy + 3) dx + (x² − 1) dy = 0</span>, com y(0) = 2.",
+     "r": "M<sub>y</sub> = 2x = N<sub>x</sub>: exata. ψ = ∫(2xy + 3) dx = x²y + 3x + h(y). ψ<sub>y</sub> = x² + h'(y) = x² − 1, então h = −y. Solução: x²y + 3x − y = C. Com (0, 2): −2 = C. Isolando: <span class=\"f\">y = (3x + 2)/(1 − x²)</span>, válida em −1 &lt; x &lt; 1 (o intervalo que contém x = 0). Confira em x = 0: y = 2."
+    },
+    {
+     "q": "Resolva <span class=\"f\">y dx + (2x − y eʸ) dy = 0</span>.",
+     "r": "M<sub>y</sub> = 1 e N<sub>x</sub> = 2: não é exata. (N<sub>x</sub> − M<sub>y</sub>)/M = 1/y depende só de y, então μ = e<sup>∫dy/y</sup> = y. Nova equação: y² dx + (2xy − y²eʸ) dy = 0, com M<sub>y</sub> = 2y = N<sub>x</sub>. ψ = xy² + h(y); ψ<sub>y</sub> = 2xy + h' = 2xy − y²eʸ, h = −∫y²eʸ dy = −eʸ(y² − 2y + 2). Solução: <span class=\"f\">xy² − eʸ(y² − 2y + 2) = C</span>."
+    }
+   ],
+   "erros": [
+    "Esquecer que a \"constante\" de integração em ψ = ∫M dx pode depender de y. Sem o h(y), a resposta fica incompleta e o teste ψ<sub>y</sub> = N falha.",
+    "Dar a resposta como ψ(x, y) sem o \"= C\": a função potencial não é a solução; as soluções são as curvas de nível dela.",
+    "Usar o teorema de existência e unicidade como se garantisse solução para todo x. Para equações não lineares a garantia é local; y' = y² com y(0) = 1 explode em x = 1."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "A equação <span class=\"f\">(3x² + y) dx + (x + 4y³) dy = 0</span> é exata? Resolva.",
+     "r": "M<sub>y</sub> = 1 = N<sub>x</sub>: exata. ψ = x³ + xy + h(y); ψ<sub>y</sub> = x + h' = x + 4y³, h = y⁴. Solução: x³ + xy + y⁴ = C."
+    },
+    {
+     "nivel": "médio",
+     "q": "Sem resolver, ache o maior intervalo em que <span class=\"f\">(x − 3)y' + (ln x) y = 2x, y(1) = 2</span> tem solução única.",
+     "r": "Na forma padrão, y' + [ln x/(x − 3)] y = 2x/(x − 3). p e q são contínuas para x > 0 e x ≠ 3. O intervalo que contém x₀ = 1 é 0 &lt; x &lt; 3."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Resolva <span class=\"f\">y' = y², y(0) = 2</span> e diga até onde a solução existe. Isso contradiz o teorema de existência?",
+     "r": "Separando: −1/y = x + C; com y(0) = 2, C = −1/2, então y = 1/(1/2 − x) = 2/(1 − 2x). Existe para x &lt; 1/2 e explode em x = 1/2. Não contradiz: o teorema garante existência apenas num intervalo em torno de x₀, e para não lineares esse intervalo depende do dado inicial (aqui, quanto maior y₀, mais cedo a explosão: x* = 1/y₀)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A equação <span class=\"f\">M dx + N dy = 0</span> é exata (num retângulo, com derivadas contínuas) se e somente se:",
+     "alts": [
+      "M = N",
+      "∂M/∂x = ∂N/∂y",
+      "M<sub>x</sub> + N<sub>y</sub> = 0",
+      "M e N são polinômios",
+      "∂M/∂y = ∂N/∂x"
+     ],
+     "c": 4,
+     "com": "Vem de ψ<sub>xy</sub> = ψ<sub>yx</sub>. A pegadinha é trocar as variáveis: derivar M em x e N em y não testa nada."
+    },
+    {
+     "q": "O PVI <span class=\"f\">y' = y<sup>1/3</sup>, y(0) = 0</span> tem mais de uma solução porque:",
+     "alts": [
+      "f não é contínua em y = 0",
+      "∂f/∂y não é contínua (é ilimitada) em y = 0",
+      "a equação é linear",
+      "a equação não é separável",
+      "falta uma segunda condição inicial"
+     ],
+     "c": 1,
+     "com": "f = y<sup>1/3</sup> é contínua (então existe solução), mas ∂f/∂y = (1/3)y<sup>−2/3</sup> explode em y = 0, e a hipótese da unicidade falha. De fato, y = 0 e y = (2x/3)<sup>3/2</sup> resolvem."
+    },
+    {
+     "q": "Existe fator integrante que depende só de x quando:",
+     "alts": [
+      "(M<sub>y</sub> − N<sub>x</sub>)/N depende só de x",
+      "M<sub>y</sub> = N<sub>x</sub>",
+      "(M<sub>y</sub> − N<sub>x</sub>)/M depende só de x",
+      "N = 0",
+      "M depende só de x"
+     ],
+     "c": 0,
+     "com": "Impondo (μM)<sub>y</sub> = (μN)<sub>x</sub> com μ(x): μM<sub>y</sub> = μ'N + μN<sub>x</sub>, logo μ'/μ = (M<sub>y</sub> − N<sub>x</sub>)/N, que precisa ser função só de x. Dividir por M é a fórmula de μ(y)."
+    },
+    {
+     "q": "O maior intervalo de existência e unicidade para <span class=\"f\">y' + y/(t − 2) = 1/(t + 1), y(0) = 1</span> é:",
+     "alts": [
+      "(−∞, ∞)",
+      "(−1, ∞)",
+      "(2, ∞)",
+      "(−1, 2)",
+      "(0, 2)"
+     ],
+     "c": 3,
+     "com": "p = 1/(t − 2) é descontínua em t = 2 e q = 1/(t + 1) em t = −1. O intervalo aberto que contém t₀ = 0 é (−1, 2)."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Teste de exatidão",
+     "v": "∂M/∂y = ∂N/∂x."
+    },
+    {
+     "f": "Solução de uma equação exata",
+     "v": "Curvas de nível ψ(x, y) = C da função potencial."
+    },
+    {
+     "f": "Fator integrante de δQ (gás ideal)",
+     "v": "1/T; δQ/T = dS é exata (entropia)."
+    },
+    {
+     "f": "Hipóteses de Picard-Lindelöf",
+     "v": "f e ∂f/∂y contínuas perto de (x₀, y₀) ⇒ solução local única."
+    },
+    {
+     "f": "Intervalo para y' + p y = q",
+     "v": "Maior intervalo aberto contendo x₀ onde p e q são contínuas."
+    }
+   ],
+   "le": "Boyce & DiPrima, Equações Diferenciais Elementares, cap. 2 (2.4 lineares × não lineares, 2.6 equações exatas e fatores integrantes, 2.8 teorema de existência e unicidade).",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Boyce, W. E.; DiPrima, R. C. Equações Diferenciais Elementares e Problemas de Valores de Contorno, 9ª ed., LTC, 2010, cap. 2 (2.4 diferenças entre equações lineares e não lineares; 2.6 equações exatas e fatores integrantes; 2.8 o teorema de existência e unicidade)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Nussenzveig, H. M. Curso de Física Básica, vol. 2, 5ª ed., Blucher, 2014, cap. 10 (a segunda lei da termodinâmica e a entropia)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus Volume 2, seção 4.1 (Basics of Differential Equations: problemas de valor inicial)",
+     "url": "https://openstax.org/books/calculus-volume-2/pages/4-1-basics-of-differential-equations"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 18.034 Honors Differential Equations, primavera de 2009 (existência e unicidade, iterações de Picard)",
+     "url": "https://ocw.mit.edu/courses/18-034-honors-differential-equations-spring-2009/"
+    }
+   ]
   },
   {
    "t": "EDOs lineares de segunda ordem com coeficientes constantes",
@@ -332,7 +544,214 @@
     }
    ],
    "le": "Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 3 (equações lineares de segunda ordem, coeficientes indeterminados e variação de parâmetros).",
-   "video": ""
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Boyce, W. E.; DiPrima, R. C. Equações Diferenciais Elementares e Problemas de Valores de Contorno, 9ª ed., LTC, 2010, cap. 3 (3.1–3.5: homogêneas com coeficientes constantes, Wronskiano, raízes complexas e repetidas, coeficientes indeterminados)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Taylor, J. R. Mecânica Clássica, Bookman, 2013, cap. 5 (5.4: oscilações amortecidas)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus Volume 3, seção 7.1 (Second-Order Linear Equations)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/7-1-second-order-linear-equations"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 18.03SC Differential Equations, outono de 2011, Unidade II (Second Order Constant Coefficient Linear Equations)",
+     "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/"
+    }
+   ]
+  },
+  {
+   "t": "Coeficientes indeterminados e variação de parâmetros",
+   "min": 28,
+   "intro": "Uma força externa transforma a equação homogênea em não homogênea, e a resposta do sistema é a solução particular. Esta aula fecha os dois métodos clássicos: coeficientes indeterminados (rápido, para forças \"bem-comportadas\") e variação de parâmetros (geral, para qualquer força).",
+   "secoes": [
+    {
+     "h": "Estrutura: Wronskiano e solução geral",
+     "p": [
+      "Para <span class=\"f\">y'' + p(x)y' + q(x)y = g(x)</span>, a solução geral é <span class=\"f\">y = C₁y₁ + C₂y₂ + y<sub>p</sub></span>: a homogênea (que carrega as condições iniciais) mais uma particular qualquer. A diferença de duas soluções da não homogênea resolve a homogênea, e é por isso que basta achar uma y<sub>p</sub>. Fisicamente: a parte homogênea é o comportamento livre do sistema; a particular, a resposta à força.",
+      "Duas soluções y₁ e y₂ da homogênea formam um <b>conjunto fundamental</b> se o Wronskiano <span class=\"f\">W = y₁y₂' − y₁'y₂</span> não se anula. W ≠ 0 é o que garante que dá para ajustar C₁ e C₂ a quaisquer y(x₀) e y'(x₀). A fórmula de Abel, <span class=\"f\">W(x) = C e<sup>−∫p dx</sup></span>, mostra que W é sempre nulo ou nunca nulo no intervalo, então basta testar num ponto.",
+      "Quando você conhece só uma solução y₁, a <b>redução de ordem</b> dá a outra: tente y = v(x)y₁, e a equação para v' fica de primeira ordem. É assim que, no caso de raiz dupla r da equação característica, aparece a segunda solução <span class=\"f\">x e<sup>rx</sup></span>, e é a mesma ideia (multiplicar por x) que reaparece na regra de modificação dos coeficientes indeterminados."
+     ]
+    },
+    {
+     "h": "Coeficientes indeterminados, versão completa",
+     "p": [
+      "Para coeficientes constantes e g(x) do tipo polinômio, exponencial, seno/cosseno ou produtos deles, a derivada de g tem a mesma \"família\" de g, então você chuta y<sub>p</sub> nessa família. Tabela: g = polinômio de grau n → <span class=\"f\">A₀ + A₁x + … + Aₙxⁿ</span>; g = e<sup>αx</sup> → <span class=\"f\">Ae<sup>αx</sup></span>; g = cos βx ou sen βx → <span class=\"f\">A cos βx + B sen βx</span> (sempre os dois!); g = Pₙ(x)e<sup>αx</sup>cos βx → polinômios completos de grau n vezes e<sup>αx</sup>cos βx e e<sup>αx</sup>sen βx.",
+      "<b>Regra de modificação:</b> se algum termo do chute já resolve a homogênea, multiplique o chute por <span class=\"f\">xˢ</span>, com s = 1 ou 2, o menor que elimina a coincidência. Em termos da característica: s é a multiplicidade de α + iβ como raiz. Em y'' − 3y' + 2y = e<sup>2x</sup>, r = 2 é raiz simples, chute Axe<sup>2x</sup>; em y'' + 2y' + y = e<sup>−x</sup>, r = −1 é raiz dupla, chute Ax²e<sup>−x</sup>.",
+      "Se g é soma de termos de tipos diferentes, use <b>superposição</b>: resolva separadamente para cada parcela e some as y<sub>p</sub>. Por exemplo, para g = 3x + 5 cos 2x, trate 3x e 5 cos 2x como dois problemas. Limitação do método: ele não funciona para g = tg x, 1/x, ln x, sec x, nem para coeficientes variáveis. Aí entra a variação de parâmetros."
+     ]
+    },
+    {
+     "h": "Variação de parâmetros e a função de Green",
+     "p": [
+      "A ideia, de Lagrange: troque as constantes da homogênea por funções, <span class=\"f\">y<sub>p</sub> = u₁(x)y₁ + u₂(x)y₂</span>. Há duas funções incógnitas e uma equação, então você pode impor uma condição extra; a escolha conveniente é <span class=\"f\">u₁'y₁ + u₂'y₂ = 0</span>, que elimina as derivadas segundas de u. Substituindo na EDO, sobra <span class=\"f\">u₁'y₁' + u₂'y₂' = g</span>. É um sistema 2×2 cujo determinante é o Wronskiano.",
+      "Por Cramer: <span class=\"f\">u₁' = −y₂g/W</span> e <span class=\"f\">u₂' = y₁g/W</span>. Integre e monte y<sub>p</sub>. Atenção: a fórmula supõe coeficiente 1 em y''. Se a equação é <span class=\"f\">a(x)y'' + … = f(x)</span>, use g = f/a. O método vale para qualquer g contínua e também para coeficientes variáveis, desde que você conheça y₁ e y₂.",
+      "Juntando as integrais numa só, com condições iniciais nulas em x₀: <span class=\"f\">y<sub>p</sub>(x) = ∫<sub>x₀</sub><sup>x</sup> G(x, s) g(s) ds</span>, com <span class=\"f\">G(x, s) = [y₁(s)y₂(x) − y₁(x)y₂(s)]/W(s)</span>. G é a <b>função de Green</b> (ou resposta ao impulso): a resposta a um golpe unitário no instante s. A solução para uma força qualquer é a soma das respostas a uma sequência de golpes. Para o oscilador y'' + ω²y = g, sai <span class=\"f\">G = sen(ω(x − s))/ω</span>."
+     ]
+    },
+    {
+     "h": "Aplicação: ressonância e forças arbitrárias",
+     "p": [
+      "Um oscilador sem amortecimento forçado exatamente na frequência natural, <span class=\"f\">x'' + ω₀²x = (F₀/m) cos ω₀t</span>, é o caso da regra de modificação: cos ω₀t já resolve a homogênea. O chute x<sub>p</sub> = t(A cos ω₀t + B sen ω₀t) dá <span class=\"f\">x<sub>p</sub> = [F₀/(2mω₀)] t sen ω₀t</span>, uma oscilação cuja amplitude cresce linearmente com o tempo. Com m = 1 kg, k = 100 N/m (ω₀ = 10 rad/s) e F₀ = 2 N, a amplitude cresce 0,1 m a cada segundo, até o modelo linear deixar de valer (a mola deforma além do regime elástico, ou o amortecimento real limita o crescimento).",
+      "Em circuitos, <span class=\"f\">L q'' + R q' + q/C = V(t)</span> é a mesma equação. Para tensões senoidais, coeficientes indeterminados (ou fasores, que são a mesma conta com números complexos) bastam. Para um pulso de forma arbitrária, um sinal digitalizado ou uma rampa, a variação de parâmetros, na forma da integral de Green, dá a resposta para qualquer V(t), e é exatamente isso que um engenheiro de controle chama de convolução com a resposta ao impulso.",
+      "A mesma estrutura aparece em sismologia e engenharia estrutural: o espectro de resposta de um prédio a um terremoto é calculado tratando o prédio como oscilador e o registro do sismo como g(t), integrado contra a função de Green. Em astronomia, perturbações periódicas de um planeta sobre outro, quando quase ressonantes, produzem termos que crescem com o tempo, os chamados termos seculares, cuja origem matemática é a mesma de t sen ω₀t."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "W = y₁y₂' − y₁'y₂ ≠ 0",
+     "d": "Wronskiano: y₁ e y₂ formam conjunto fundamental"
+    },
+    {
+     "f": "y<sub>p</sub> = xˢ · (chute da tabela)",
+     "d": "regra de modificação; s = multiplicidade de α + iβ como raiz característica"
+    },
+    {
+     "f": "u₁' = −y₂g/W, u₂' = y₁g/W",
+     "d": "variação de parâmetros (coeficiente de y'' igual a 1)"
+    },
+    {
+     "f": "y<sub>p</sub> = ∫ G(x, s) g(s) ds, G = [y₁(s)y₂(x) − y₁(x)y₂(s)]/W(s)",
+     "d": "forma de Green da variação de parâmetros"
+    },
+    {
+     "f": "x<sub>p</sub> = [F₀/(2mω₀)] t sen ω₀t",
+     "d": "ressonância sem amortecimento: amplitude linear em t"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Ache uma solução particular de <span class=\"f\">y'' − 3y' + 2y = 4e<sup>2x</sup></span>.",
+     "r": "Característica r² − 3r + 2 = 0, r = 1 e 2. Como e<sup>2x</sup> resolve a homogênea, o chute é y<sub>p</sub> = Axe<sup>2x</sup>. y' = Ae<sup>2x</sup>(1 + 2x), y'' = Ae<sup>2x</sup>(4 + 4x). Substituindo: Ae<sup>2x</sup>[(4 + 4x) − 3(1 + 2x) + 2x] = Ae<sup>2x</sup>·1 = 4e<sup>2x</sup>, A = 4. Logo <span class=\"f\">y<sub>p</sub> = 4xe<sup>2x</sup></span> e y = C₁eˣ + C₂e<sup>2x</sup> + 4xe<sup>2x</sup>."
+    },
+    {
+     "q": "Resolva <span class=\"f\">y'' + y = sec x</span> em 0 &lt; x &lt; π/2.",
+     "r": "y₁ = cos x, y₂ = sen x, W = cos²x + sen²x = 1. u₁' = −sen x · sec x = −tg x, u₁ = ln(cos x). u₂' = cos x · sec x = 1, u₂ = x. Então <span class=\"f\">y<sub>p</sub> = cos x · ln(cos x) + x sen x</span> e y = C₁cos x + C₂sen x + y<sub>p</sub>. Coeficientes indeterminados não serviriam: sec x não tem família finita de derivadas."
+    }
+   ],
+   "erros": [
+    "Chutar só A cos βx quando g = cos βx. A derivada gera seno; o chute precisa ter A cos βx + B sen βx (B pode dar zero no fim, mas tem de estar no chute).",
+    "Aplicar u₁' = −y₂g/W com a equação fora da forma padrão. Em 2y'' + … = f, use g = f/2.",
+    "Esquecer a regra de modificação: com g = e<sup>2x</sup> e e<sup>2x</sup> na homogênea, o chute Ae<sup>2x</sup> dá 0 = e<sup>2x</sup>, sinal claro de que faltava multiplicar por x."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual a forma de y<sub>p</sub> para <span class=\"f\">y'' + 4y = 3 cos 2x</span>? Ache-a.",
+     "r": "Raízes ±2i: cos 2x resolve a homogênea, chute x(A cos 2x + B sen 2x). Com y = Cx sen 2x: y'' = C(4 cos 2x − 4x sen 2x), e y'' + 4y = 4C cos 2x = 3 cos 2x, C = 3/4 (e A = 0). y<sub>p</sub> = (3/4)x sen 2x."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule o Wronskiano de eˣ e xeˣ e diga se formam conjunto fundamental.",
+     "r": "W = eˣ(eˣ + xeˣ) − eˣ · xeˣ = e<sup>2x</sup> ≠ 0. Sim: são as soluções de y'' − 2y' + y = 0 (raiz dupla r = 1)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Resolva por variação de parâmetros <span class=\"f\">y'' − 2y' + y = eˣ/x</span>, x > 0.",
+     "r": "y₁ = eˣ, y₂ = xeˣ, W = e<sup>2x</sup>. u₁' = −xeˣ(eˣ/x)/e<sup>2x</sup> = −1, u₁ = −x. u₂' = eˣ(eˣ/x)/e<sup>2x</sup> = 1/x, u₂ = ln x. y<sub>p</sub> = −xeˣ + xeˣ ln x; o termo −xeˣ é homogêneo e pode ser absorvido. y = C₁eˣ + C₂xeˣ + xeˣ ln x."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A forma correta do chute para <span class=\"f\">y'' + 2y' + y = e<sup>−x</sup></span> é:",
+     "alts": [
+      "Ae<sup>−x</sup>",
+      "Axe<sup>−x</sup>",
+      "(A + Bx)e<sup>−x</sup>",
+      "A cos x + B sen x",
+      "Ax²e<sup>−x</sup>"
+     ],
+     "c": 4,
+     "com": "r = −1 é raiz dupla, então e<sup>−x</sup> e xe<sup>−x</sup> já resolvem a homogênea: s = 2. Axe<sup>−x</sup> é a pegadinha de quem multiplica só uma vez."
+    },
+    {
+     "q": "Para <span class=\"f\">y'' + y = tg x</span>, o método adequado é:",
+     "alts": [
+      "coeficientes indeterminados com A tg x",
+      "coeficientes indeterminados com A tg x + B sec x",
+      "variação de parâmetros",
+      "separação de variáveis",
+      "não há método"
+     ],
+     "c": 2,
+     "com": "As derivadas de tg x geram sec²x, sec²x tg x, … sem fechar uma família finita, então coeficientes indeterminados não funciona. Variação de parâmetros vale para qualquer g contínua."
+    },
+    {
+     "q": "Na variação de parâmetros, a condição imposta <span class=\"f\">u₁'y₁ + u₂'y₂ = 0</span> serve para:",
+     "alts": [
+      "eliminar as derivadas segundas de u₁ e u₂",
+      "garantir W = 0",
+      "tornar a equação homogênea",
+      "achar as raízes características",
+      "impor as condições iniciais"
+     ],
+     "c": 0,
+     "com": "Com essa escolha, y<sub>p</sub>' = u₁y₁' + u₂y₂', sem u', e a substituição na EDO só gera derivadas primeiras de u: um sistema algébrico 2×2."
+    },
+    {
+     "q": "Um oscilador sem amortecimento forçado na frequência natural tem resposta particular proporcional a:",
+     "alts": [
+      "cos ω₀t",
+      "t sen ω₀t",
+      "e<sup>−t</sup> sen ω₀t",
+      "uma constante",
+      "t²"
+     ],
+     "c": 1,
+     "com": "É a regra de modificação (raízes ±iω₀ coincidem com a força): x<sub>p</sub> = [F₀/(2mω₀)] t sen ω₀t, amplitude crescendo linearmente."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Solução geral da não homogênea",
+     "v": "y = C₁y₁ + C₂y₂ + y<sub>p</sub>."
+    },
+    {
+     "f": "Regra de modificação",
+     "v": "Se o chute resolve a homogênea, multiplique por x (ou x², se raiz dupla)."
+    },
+    {
+     "f": "Variação de parâmetros: u₁' e u₂'",
+     "v": "u₁' = −y₂g/W, u₂' = y₁g/W."
+    },
+    {
+     "f": "Função de Green de y'' + ω²y = g",
+     "v": "G(x, s) = sen(ω(x − s))/ω, para x > s."
+    },
+    {
+     "f": "Fórmula de Abel",
+     "v": "W = C exp(−∫p dx): ou sempre zero, ou nunca."
+    }
+   ],
+   "le": "Boyce & DiPrima, Equações Diferenciais Elementares, cap. 3 (3.2 Wronskiano, 3.4 redução de ordem, 3.5 coeficientes indeterminados, 3.6 variação de parâmetros).",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Boyce, W. E.; DiPrima, R. C. Equações Diferenciais Elementares e Problemas de Valores de Contorno, 9ª ed., LTC, 2010, cap. 3 (3.2 soluções fundamentais e Wronskiano; 3.4 raízes repetidas e redução de ordem; 3.5 coeficientes indeterminados; 3.6 variação de parâmetros)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Taylor, J. R. Mecânica Clássica, Bookman, 2013, cap. 5 (5.5 oscilações forçadas; 5.6 ressonância)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus Volume 3, seção 7.2 (Nonhomogeneous Linear Equations: coeficientes indeterminados e variação de parâmetros)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/7-2-nonhomogeneous-linear-equations"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 18.03 Differential Equations, primavera de 2010 (equações não homogêneas, ressonância, resposta ao impulso)",
+     "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/"
+    }
+   ]
   },
   {
    "t": "Oscilações forçadas e ressonância",
@@ -497,7 +916,213 @@
     }
    ],
    "le": "Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 3 (vibrações mecânicas forçadas); Taylor, Mecânica Clássica, capítulo 5 (oscilações).",
-   "video": ""
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Boyce, W. E.; DiPrima, R. C. Equações Diferenciais Elementares e Problemas de Valores de Contorno, 9ª ed., LTC, 2010, cap. 3 (3.7 vibrações mecânicas e elétricas; 3.8 vibrações forçadas)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Taylor, J. R. Mecânica Clássica, Bookman, 2013, cap. 5 (5.5 oscilações amortecidas forçadas; 5.6 ressonância)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 2, 8ª ed., LTC, 2009, cap. 15 (oscilações: amortecidas, forçadas, ressonância)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus Volume 3, seção 7.3 (Applications: massa-mola e circuitos RLC)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/7-3-applications"
+    }
+   ]
+  },
+  {
+   "t": "Soluções por séries de potências",
+   "min": 29,
+   "intro": "Quando os coeficientes da EDO dependem de x, as exponenciais deixam de servir. A saída é procurar a solução como série de potências, e é desse jeito que nascem as funções de Airy, Legendre, Bessel e Hermite, as \"funções especiais\" da física.",
+   "secoes": [
+    {
+     "h": "A ideia e a revisão de séries",
+     "p": [
+      "Uma série de potências em torno de x₀ é <span class=\"f\">Σ aₙ(x − x₀)ⁿ</span>. Ela converge para |x − x₀| &lt; R, com raio <span class=\"f\">R = lim |aₙ/aₙ₊₁|</span> (quando o limite existe, pelo teste da razão). Dentro do raio, pode ser derivada termo a termo: <span class=\"f\">y' = Σ n aₙ xⁿ⁻¹</span>, <span class=\"f\">y'' = Σ n(n − 1) aₙ xⁿ⁻²</span>, e duas séries iguais em todo um intervalo têm os mesmos coeficientes. Essas três propriedades são o método inteiro.",
+      "O roteiro: substitua y = Σ aₙxⁿ na EDO, reindexe as somas para que todas tenham xⁿ, e iguale a zero o coeficiente de cada potência. Isso produz uma <b>relação de recorrência</b> que dá aₙ₊₂ (ou aₙ) em função dos anteriores. As constantes livres a₀ = y(0) e a₁ = y'(0) aparecem naturalmente, uma para cada condição inicial.",
+      "Teste com y'' + y = 0. A recorrência sai <span class=\"f\">aₙ₊₂ = −aₙ/[(n + 2)(n + 1)]</span>. Com a₀ = 1 e a₁ = 0: a₂ = −1/2, a₄ = 1/24, …, que é a série de cos x; com a₀ = 0 e a₁ = 1, sai sen x. O método reconstrói funções que você já conhecia, e serve sem mudança quando não existe fórmula fechada."
+     ]
+    },
+    {
+     "h": "Ponto ordinário: o teorema e a equação de Airy",
+     "p": [
+      "Para <span class=\"f\">P(x)y'' + Q(x)y' + R(x)y = 0</span>, o ponto x₀ é <b>ordinário</b> se p = Q/P e q = R/P são analíticas em x₀ (em particular, se P(x₀) ≠ 0 com P, Q, R polinômios). Teorema: aí existem duas soluções em série de potências linearmente independentes, e o raio de convergência é <b>pelo menos</b> a distância de x₀ à singularidade mais próxima de p e q <b>no plano complexo</b>. Para (1 + x²)y'' + y = 0, as singularidades são ±i: em torno de 0, R ≥ 1, mesmo sem nada estranho na reta real.",
+      "A equação de <b>Airy</b>, <span class=\"f\">y'' − xy = 0</span>, é o exemplo clássico. Substituindo, Σ(n + 2)(n + 1)aₙ₊₂xⁿ = Σ aₙ₋₁xⁿ (n ≥ 1), e o termo n = 0 dá 2a₂ = 0. Recorrência: <span class=\"f\">aₙ₊₂ = aₙ₋₁/[(n + 2)(n + 1)]</span>, que salta de 3 em 3. Os coeficientes andam em três \"trilhos\": a₀ → a₃ → a₆, a₁ → a₄ → a₇, e a₂ = a₅ = … = 0.",
+      "O resultado: <span class=\"f\">y = a₀(1 + x³/6 + x⁶/180 + …) + a₁(x + x⁴/12 + x⁷/504 + …)</span>, que converge para todo x (os coeficientes do polinômio não têm singularidade). Para x &lt; 0 as soluções oscilam; para x > 0 uma delas cresce e outra decai. Essa transição é exatamente o que acontece com a luz perto de uma cáustica, como o brilho máximo do arco-íris, e com uma partícula quântica num potencial linear, em que o ponto x = 0 faz o papel de ponto de retorno clássico."
+     ]
+    },
+    {
+     "h": "Pontos singulares regulares e o método de Frobenius",
+     "p": [
+      "Se P(x₀) = 0, x₀ é singular, e a solução pode não ser analítica lá (pense em √x ou ln x). O caso tratável é o <b>singular regular</b>: <span class=\"f\">(x − x₀)p(x)</span> e <span class=\"f\">(x − x₀)²q(x)</span> são analíticas. O modelo é a equação de Euler, x²y'' + αxy' + βy = 0, com soluções xʳ, em que r resolve <span class=\"f\">r(r − 1) + αr + β = 0</span>.",
+      "Frobenius generaliza: tente <span class=\"f\">y = xʳ Σ aₙxⁿ</span> (a₀ ≠ 0). O coeficiente da menor potência dá a <b>equação indicial</b> <span class=\"f\">r(r − 1) + p₀r + q₀ = 0</span>, com p₀ = lim xp e q₀ = lim x²q quando x → 0. Se as raízes r₁ ≥ r₂ não diferem por inteiro, há duas soluções de Frobenius. Se diferem por inteiro (ou são iguais), a segunda solução pode conter um termo y₁ ln x.",
+      "A equação de <b>Bessel</b>, <span class=\"f\">x²y'' + xy' + (x² − ν²)y = 0</span>, tem x = 0 singular regular com p₀ = 1 e q₀ = −ν², então a indicial é r² = ν² e r = ±ν. A raiz r = ν gera J<sub>ν</sub>(x); quando ν é inteiro, as raízes diferem por inteiro e a segunda solução, Y<sub>ν</sub>, tem logaritmo e diverge na origem. Por isso, num tambor circular, que inclui o centro, só J<sub>ν</sub> entra na solução."
+     ]
+    },
+    {
+     "h": "Aplicação: o oscilador harmônico quântico",
+     "p": [
+      "Na equação de Schrödinger do oscilador harmônico, depois de tirar o comportamento gaussiano e<sup>−ξ²/2</sup> para |ξ| grande, sobra a equação de <b>Hermite</b> <span class=\"f\">h'' − 2ξh' + (K − 1)h = 0</span>, com K = 2E/(ħω). Por séries, a recorrência é <span class=\"f\">aⱼ₊₂ = (2j + 1 − K)aⱼ/[(j + 1)(j + 2)]</span>. Para j grande, aⱼ₊₂ ≈ (2/j)aⱼ, o mesmo comportamento da série de e<sup>ξ²</sup>, e a função de onda deixaria de ser normalizável.",
+      "A única saída é a série <b>terminar</b>: para algum n, 2n + 1 − K = 0. Então <span class=\"f\">K = 2n + 1</span>, ou seja, <span class=\"f\">E = (n + ½)ħω</span>. A quantização da energia aparece como condição para que a série de potências vire polinômio, e os polinômios que surgem são os de Hermite, H₀ = 1, H₁ = 2ξ, H₂ = 4ξ² − 2. É um dos momentos em que um método de EDO \"explica\" física: nenhum postulado extra é necessário além de exigir uma solução fisicamente aceitável.",
+      "Na engenharia, o mesmo raciocínio aparece na flambagem de colunas com seção variável, em vigas sobre fundação elástica e na condução de calor em aletas cônicas, problemas que levam a equações de Bessel ou Airy. Na prática numérica, uma série truncada com poucos termos dá valores muito precisos perto de x₀, e para x grande usam-se expansões assintóticas ou integração numérica a partir dos valores da série."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "y = Σ aₙxⁿ, y' = Σ naₙxⁿ⁻¹, y'' = Σ n(n − 1)aₙxⁿ⁻²",
+     "d": "substituição e derivação termo a termo"
+    },
+    {
+     "f": "R ≥ distância de x₀ à singularidade complexa mais próxima de p e q",
+     "d": "raio garantido em ponto ordinário"
+    },
+    {
+     "f": "aₙ₊₂ = aₙ₋₁/[(n + 2)(n + 1)]",
+     "d": "recorrência da equação de Airy y'' − xy = 0"
+    },
+    {
+     "f": "r(r − 1) + p₀r + q₀ = 0",
+     "d": "equação indicial de Frobenius (p₀ = lim xp, q₀ = lim x²q)"
+    },
+    {
+     "f": "E<sub>n</sub> = (n + ½)ħω",
+     "d": "energia do oscilador quântico: condição de a série terminar"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva <span class=\"f\">y'' − xy = 0</span> por série em torno de x = 0 até o termo em x⁷.",
+     "r": "Recorrência aₙ₊₂ = aₙ₋₁/[(n + 2)(n + 1)] e a₂ = 0. a₃ = a₀/6, a₄ = a₁/12, a₅ = a₂/20 = 0, a₆ = a₃/30 = a₀/180, a₇ = a₄/42 = a₁/504. Logo <span class=\"f\">y = a₀(1 + x³/6 + x⁶/180 + …) + a₁(x + x⁴/12 + x⁷/504 + …)</span>, com a₀ = y(0) e a₁ = y'(0)."
+    },
+    {
+     "q": "Ache as raízes indiciais e o início das duas soluções de <span class=\"f\">2x²y'' − xy' + (1 + x)y = 0</span>.",
+     "r": "Com y = Σ aₙx<sup>n+r</sup>: Σ[2(n + r)(n + r − 1) − (n + r) + 1]aₙx<sup>n+r</sup> + Σ aₙx<sup>n+r+1</sup> = 0. Com F(s) = 2s² − 3s + 1 = (2s − 1)(s − 1), a indicial é F(r) = 0: r = 1 e r = 1/2 (não diferem por inteiro). Recorrência: F(n + r)aₙ = −aₙ₋₁. Para r = 1: aₙ = −aₙ₋₁/[n(2n + 1)], y₁ = x(1 − x/3 + x²/30 − …). Para r = 1/2: aₙ = −aₙ₋₁/[n(2n − 1)], y₂ = x<sup>1/2</sup>(1 − x + x²/6 − …)."
+    }
+   ],
+   "erros": [
+    "Errar a reindexação: ao trocar n − 2 por n em Σ n(n − 1)aₙxⁿ⁻², o limite inferior muda (n = 2 vira n = 0) e o termo geral vira (n + 2)(n + 1)aₙ₊₂xⁿ. Escreva os primeiros termos das duas formas para conferir.",
+    "Achar o raio de convergência só olhando a reta real. Em (1 + x²)y'' + y = 0 não há singularidade real, mas ±i limitam o raio garantido em torno de 0 a 1.",
+    "Aplicar série de potências comum num ponto singular regular. Em x = 0 de x²y'' + xy' + (x² − ν²)y = 0 é preciso Frobenius (xʳΣaₙxⁿ), senão você perde a solução ou chega a a₀ = 0."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual o raio de convergência de <span class=\"f\">Σ xⁿ/2ⁿ</span>?",
+     "r": "aₙ/aₙ₊₁ = 2ⁿ⁺¹/2ⁿ = 2, então R = 2 (é a série geométrica de razão x/2)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Que raio de convergência mínimo o teorema garante para soluções em série de <span class=\"f\">(x² − 2x + 5)y'' + y = 0</span> em torno de x₀ = 0?",
+     "r": "x² − 2x + 5 = 0 dá x = 1 ± 2i. Distância de 0 até 1 + 2i: √(1 + 4) = √5 ≈ 2,24. R ≥ √5."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Na equação <span class=\"f\">y'' − 2xy' + λy = 0</span>, mostre que há solução polinomial para λ = 4 e ache-a.",
+     "r": "Substituindo, aₙ₊₂ = (2n − λ)aₙ/[(n + 2)(n + 1)]. Com λ = 4: a₂ = −4a₀/2 = −2a₀, a₄ = (4 − 4)a₂/12 = 0, e a série par termina. Com a₁ = 0: y = a₀(1 − 2x²), proporcional ao polinômio de Hermite H₂ = 4x² − 2."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um ponto x₀ é ordinário para <span class=\"f\">P y'' + Q y' + R y = 0</span> (P, Q, R polinômios sem fator comum) quando:",
+     "alts": [
+      "P(x₀) = 0",
+      "Q(x₀) = 0",
+      "R(x₀) ≠ 0",
+      "P(x₀) ≠ 0",
+      "P(x₀) = Q(x₀)"
+     ],
+     "c": 3,
+     "com": "Com P(x₀) ≠ 0, p = Q/P e q = R/P são analíticas em x₀, e a solução em série de potências existe. Onde P se anula o ponto é singular."
+    },
+    {
+     "q": "As raízes indiciais da equação de Bessel <span class=\"f\">x²y'' + xy' + (x² − ν²)y = 0</span> em x = 0 são:",
+     "alts": [
+      "0 e 1",
+      "ν e ν + 1",
+      "±ν",
+      "±1",
+      "0 e ν"
+     ],
+     "c": 2,
+     "com": "p₀ = 1 e q₀ = −ν²: r(r − 1) + r − ν² = r² − ν² = 0. A raiz r = ν gera J<sub>ν</sub>."
+    },
+    {
+     "q": "Para <span class=\"f\">y'' + y = 0</span>, a recorrência dos coeficientes é:",
+     "alts": [
+      "aₙ₊₂ = −aₙ/[(n + 2)(n + 1)]",
+      "aₙ₊₂ = aₙ/[(n + 2)(n + 1)]",
+      "aₙ₊₁ = −aₙ/(n + 1)",
+      "aₙ₊₂ = −aₙ",
+      "aₙ₊₂ = −(n + 2)aₙ"
+     ],
+     "c": 0,
+     "com": "Σ(n + 2)(n + 1)aₙ₊₂xⁿ + Σaₙxⁿ = 0. Gera as séries de cos x e sen x. Sem o sinal de menos sairiam cosh e senh, de y'' − y = 0."
+    },
+    {
+     "q": "No oscilador harmônico quântico, a energia é quantizada porque:",
+     "alts": [
+      "a série diverge para qualquer energia",
+      "o raio de convergência é zero",
+      "a equação de Hermite não tem solução",
+      "ħ é pequeno",
+      "a série precisa terminar (virar polinômio) para a função de onda ser normalizável"
+     ],
+     "c": 4,
+     "com": "Se a série não termina, cresce como e<sup>ξ²</sup> e a função de onda não é normalizável. Terminar exige K = 2n + 1, ou E = (n + ½)ħω."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Raio garantido em ponto ordinário",
+     "v": "Distância à singularidade (complexa) mais próxima de p e q."
+    },
+    {
+     "f": "Equação de Airy",
+     "v": "y'' − xy = 0; aₙ₊₂ = aₙ₋₁/[(n + 2)(n + 1)]."
+    },
+    {
+     "f": "Ansatz de Frobenius",
+     "v": "y = xʳ Σ aₙxⁿ, a₀ ≠ 0."
+    },
+    {
+     "f": "Equação indicial",
+     "v": "r(r − 1) + p₀r + q₀ = 0."
+    },
+    {
+     "f": "Origem de E = (n + ½)ħω",
+     "v": "Série de Hermite precisa terminar: K = 2n + 1."
+    }
+   ],
+   "le": "Boyce & DiPrima, Equações Diferenciais Elementares, cap. 5 (soluções em série: pontos ordinários, equação de Euler, pontos singulares regulares, equação de Bessel).",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Boyce, W. E.; DiPrima, R. C. Equações Diferenciais Elementares e Problemas de Valores de Contorno, 9ª ed., LTC, 2010, cap. 5 (5.1 revisão de séries de potências; 5.2–5.3 soluções perto de ponto ordinário; 5.4 equações de Euler; 5.5–5.7 pontos singulares regulares, Frobenius e equação de Bessel)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Griffiths, D. J. Mecânica Quântica, 2ª ed., Pearson, 2011, cap. 2 (2.3.2: o oscilador harmônico pelo método analítico, série de potências e polinômios de Hermite)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus Volume 3, seção 7.4 (Series Solutions of Differential Equations)",
+     "url": "https://openstax.org/books/calculus-volume-3/pages/7-4-series-solutions-of-differential-equations"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Calculus Volume 2, seção 6.1 (Power Series and Functions: raio e intervalo de convergência)",
+     "url": "https://openstax.org/books/calculus-volume-2/pages/6-1-power-series-and-functions"
+    }
+   ]
   },
   {
    "t": "Sistemas de EDOs e plano de fase",
@@ -662,7 +1287,22 @@
     }
    ],
    "le": "Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 7 (sistemas de equações lineares) e capítulo 9 (equações não lineares e estabilidade).",
-   "video": ""
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Boyce, W. E.; DiPrima, R. C. Equações Diferenciais Elementares e Problemas de Valores de Contorno, 9ª ed., LTC, 2010, cap. 7 (7.5–7.8: sistemas lineares homogêneos, autovalores reais, complexos e repetidos) e cap. 9 (9.1–9.3: plano de fase, estabilidade, linearização)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Strang, G. Álgebra Linear e Aplicações, 4ª ed., Cengage, 2010, cap. 5 (5.4: equações diferenciais e e<sup>At</sup>)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 18.03SC Differential Equations, outono de 2011, Unidade IV (First-order Systems)",
+     "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/"
+    }
+   ]
   },
   {
    "t": "Transformada de Laplace",
@@ -827,7 +1467,27 @@
     }
    ],
    "le": "Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 6 (transformada de Laplace, funções degrau e impulso, convolução).",
-   "video": ""
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Boyce, W. E.; DiPrima, R. C. Equações Diferenciais Elementares e Problemas de Valores de Contorno, 9ª ed., LTC, 2010, cap. 6 (6.1–6.6: definição, PVI, funções degrau, impulso, convolução)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Zill, D. G. Equações Diferenciais com Aplicações em Modelagem, 3ª ed., Cengage, 2016, cap. 7 (a transformada de Laplace)"
+    },
+    {
+     "tipo": "dados",
+     "t": "NIST. Digital Library of Mathematical Functions, §1.14 (Integral Transforms: Fourier e Laplace)",
+     "url": "https://dlmf.nist.gov/1.14"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 18.03SC Differential Equations, outono de 2011, Unidade III (Fourier Series and Laplace Transform)",
+     "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/"
+    }
+   ]
   }
  ]
 }

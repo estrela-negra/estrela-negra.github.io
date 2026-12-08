@@ -1,7 +1,198 @@
 {
  "slug": "mecanica-fisica-i",
- "resumo": "Física I do primeiro ano: dinâmica da partícula, trabalho e energia, momento linear e colisões, rotação e momento angular e gravitação, com as contas de verdade.",
+ "resumo": "Física I do primeiro ano: cinemática vetorial, dinâmica da partícula, energia, sistemas de partículas e momento linear, rotação, equilíbrio e elasticidade e gravitação, com as contas de verdade.",
  "aulas": [
+  {
+   "t": "Cinemática vetorial e movimento relativo",
+   "min": 26,
+   "intro": "Antes de perguntar por que as coisas se movem, a Física I precisa de uma linguagem precisa para dizer como elas se movem em três dimensões. Vetores posição, velocidade e aceleração, componentes tangencial e normal, coordenadas polares e a troca de referencial são as ferramentas que todas as aulas seguintes usam.",
+   "secoes": [
+    {
+     "h": "Posição, velocidade e aceleração como vetores",
+     "p": [
+      "Escolhida uma origem e três eixos, a posição de uma partícula é o vetor <span class=\"f\">r(t) = x(t) î + y(t) ĵ + z(t) k̂</span>. Velocidade e aceleração são as derivadas temporais: <span class=\"f\">v = dr/dt</span> e <span class=\"f\">a = dv/dt = d²r/dt²</span>. Como os vetores unitários cartesianos são fixos, derivar r é só derivar cada componente: vₓ = dx/dt, aₓ = d²x/dt², e assim por diante.",
+      "A ideia central é a <b>independência das componentes</b>: o movimento em x não ‘sabe’ do movimento em y, a menos que uma força os acople. É isso que transforma um lançamento oblíquo em dois problemas de uma dimensão. O caminho inverso também é direto: integrando a(t) obtém-se v(t) a menos de uma constante (a velocidade inicial), e integrando v(t) obtém-se r(t) a menos da posição inicial. Para aceleração constante, <span class=\"f\">r = r₀ + v₀t + ½at²</span> vale como equação vetorial.",
+      "A velocidade é sempre tangente à trajetória, e seu módulo é a rapidez (o que o velocímetro marca). Já a aceleração aponta, em geral, para ‘dentro’ da curva e não precisa ser tangente. Ter |v| constante não significa aceleração nula: basta a direção de v mudar, como em qualquer curva."
+     ]
+    },
+    {
+     "h": "Aceleração tangencial e normal; coordenadas polares",
+     "p": [
+      "Uma decomposição muito útil separa a aceleração em duas partes: a <b>tangencial</b>, ao longo de v, que muda a rapidez, <span class=\"f\">a<sub>t</sub> = d|v|/dt</span>; e a <b>normal</b> (centrípeta), perpendicular a v e voltada para o centro de curvatura, que muda só a direção, <span class=\"f\">a<sub>n</sub> = v²/ρ</span>, onde ρ é o raio de curvatura local. No movimento circular uniforme a<sub>t</sub> = 0 e a<sub>n</sub> = v²/R = ω²R. Num carro acelerando numa curva, as duas existem, e |a| = √(a<sub>t</sub>² + a<sub>n</sub>²).",
+      "Para movimentos com simetria em torno de um ponto (órbitas, rotação), as <b>coordenadas polares</b> são mais naturais. Com os unitários r̂ (radial) e θ̂ (transversal), que giram junto com a partícula, a posição é r = r r̂ e, derivando com cuidado (dr̂/dt = θ̇ θ̂ e dθ̂/dt = −θ̇ r̂), obtemos <span class=\"f\">v = ṙ r̂ + r θ̇ θ̂</span> e <span class=\"f\">a = (r̈ − r θ̇²) r̂ + (r θ̈ + 2ṙθ̇) θ̂</span>.",
+      "Cada termo tem significado: −rθ̇² é a aceleração centrípeta; rθ̈ é a aceleração angular vezes o raio; 2ṙθ̇ aparece quando a partícula se afasta do centro enquanto gira (é o primo cinemático da aceleração de Coriolis). Essas expressões são exatamente as que, na aula de gravitação, levam às leis de Kepler."
+     ]
+    },
+    {
+     "h": "Projéteis como problema vetorial",
+     "p": [
+      "Sem resistência do ar, um projétil tem aceleração constante a = g = −g ĵ. Pela equação vetorial, x = x₀ + v₀ cos θ · t e y = y₀ + v₀ sen θ · t − ½gt². Eliminando t, a trajetória é uma parábola. Lançado e recolhido na mesma altura, o tempo de voo é 2v₀ sen θ/g e o alcance é <span class=\"f\">R = v₀² sen 2θ / g</span>, máximo para 45°; ângulos complementares (30° e 60°, por exemplo) dão o mesmo alcance.",
+      "Muitas questões ficam simples se você pensar em vetores em vez de fórmulas prontas. No ponto mais alto, v é horizontal e a = g continua vertical: ali a aceleração é toda normal, e o raio de curvatura do topo é ρ = (v₀ cos θ)²/g. Ao longo do voo, a componente horizontal de v nunca muda, então dois projéteis com a mesma vₓ ficam sempre na mesma vertical, qualquer que seja vᵧ.",
+      "Os limites do modelo importam: para uma bola de futebol, o arrasto do ar reduz o alcance de forma visível; para um projétil de artilharia de longo alcance, entram ainda a curvatura e a rotação da Terra. O modelo parabólico é o ponto de partida, não a resposta final de engenharia."
+     ]
+    },
+    {
+     "h": "Movimento relativo e referenciais de Galileu",
+     "p": [
+      "Posição e velocidade dependem de quem observa. Se P é uma partícula, A e B dois referenciais, vale a soma vetorial <span class=\"f\">r<sub>PA</sub> = r<sub>PB</sub> + r<sub>BA</sub></span> e, derivando, <span class=\"f\">v<sub>PA</sub> = v<sub>PB</sub> + v<sub>BA</sub></span>. A regra mnemônica é ‘cancelar os índices internos’. E v<sub>AB</sub> = −v<sub>BA</sub>. Se B se move com velocidade constante em relação a A, derivando mais uma vez vem a<sub>PA</sub> = a<sub>PB</sub>: todos os referenciais inerciais medem a mesma aceleração, e por isso a segunda lei de Newton vale igual em todos eles (relatividade de Galileu).",
+      "As aplicações são clássicas: o avião que precisa corrigir o rumo por causa do vento, o barco que atravessa o rio, a chuva que parece inclinada para quem está num carro em movimento. Em todas, o truque é escrever a equação vetorial com os índices certos e desenhar o triângulo de velocidades antes de fazer conta.",
+      "Na astronomia, o movimento relativo aparece em toda parte. O movimento retrógrado de Marte é o efeito de a Terra, na órbita interna e mais rápida, ‘ultrapassar’ Marte. A <b>aberração da luz</b> é a ‘chuva inclinada’ das estrelas: como a Terra se move a cerca de 29,8 km/s, a direção aparente de uma estrela se desloca até v/c ≈ 10⁻⁴ rad, cerca de 20,5″, ao longo do ano. Esse efeito, descoberto por Bradley em 1728, foi a primeira prova direta do movimento da Terra em torno do Sol."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "v = dr/dt  ·  a = dv/dt",
+     "d": "velocidade e aceleração como derivadas do vetor posição"
+    },
+    {
+     "f": "a = (d|v|/dt) t̂ + (v²/ρ) n̂",
+     "d": "componentes tangencial e normal (ρ = raio de curvatura)"
+    },
+    {
+     "f": "a = (r̈ − rθ̇²) r̂ + (rθ̈ + 2ṙθ̇) θ̂",
+     "d": "aceleração em coordenadas polares"
+    },
+    {
+     "f": "r = r₀ + v₀t + ½at²",
+     "d": "movimento com aceleração constante, forma vetorial"
+    },
+    {
+     "f": "v<sub>PA</sub> = v<sub>PB</sub> + v<sub>BA</sub>",
+     "d": "composição de velocidades (Galileu)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Uma partícula tem r(t) = (3t² − 2t) î + (4 − t³) ĵ, em metros e segundos. Em t = 2 s, ache v, a e as componentes tangencial e normal da aceleração.",
+     "r": "v = (6t − 2) î − 3t² ĵ e a = 6 î − 6t ĵ. Em t = 2 s: v = 10 î − 12 ĵ m/s, |v| = √244 ≈ 15,6 m/s; a = 6 î − 12 ĵ m/s², |a| = √180 ≈ 13,4 m/s². Tangencial: a<sub>t</sub> = a·v/|v| = (60 + 144)/15,6 ≈ 13,1 m/s². Normal: a<sub>n</sub> = √(|a|² − a<sub>t</sub>²) = √(180 − 170,6) ≈ 3,1 m/s². A partícula está acelerando (a<sub>t</sub> > 0) e curvando pouco."
+    },
+    {
+     "q": "Um avião voa a 250 km/h em relação ao ar. Sopra um vento de 50 km/h de oeste para leste. Para que rumo o piloto deve apontar para ir exatamente para o norte, e qual a velocidade em relação ao solo?",
+     "r": "v<sub>avião,solo</sub> = v<sub>avião,ar</sub> + v<sub>ar,solo</sub>. Para a soma apontar para o norte, a componente leste do avião em relação ao ar deve cancelar o vento: 250 sen φ = 50 ⇒ sen φ = 0,2 ⇒ φ ≈ 11,5° a oeste do norte. Velocidade em relação ao solo: √(250² − 50²) = √60 000 ≈ 245 km/h."
+    }
+   ],
+   "erros": [
+    "Trocar os índices na composição de velocidades. Escreva v<sub>PA</sub> = v<sub>PB</sub> + v<sub>BA</sub> e confira que os índices internos se cancelam; lembre que v<sub>AB</sub> = −v<sub>BA</sub>.",
+    "Achar que velocidade de módulo constante implica aceleração nula. Mudar só a direção já exige a<sub>n</sub> = v²/ρ.",
+    "Usar R = v₀² sen 2θ/g quando o ponto de chegada está em altura diferente da de lançamento. Nesse caso, resolva y(t) = y<sub>final</sub> e substitua em x(t)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um barco aponta perpendicularmente à margem com 3,0 m/s em relação à água, num rio de 60 m de largura com correnteza de 4,0 m/s. Qual a velocidade em relação à margem, o tempo de travessia e quanto ele é arrastado rio abaixo?",
+     "r": "|v| = √(3² + 4²) = 5,0 m/s. Tempo: 60/3,0 = 20 s (só a componente perpendicular conta). Arraste: 4,0 × 20 = 80 m."
+    },
+    {
+     "nivel": "médio",
+     "q": "A chuva cai verticalmente a 8,0 m/s. Para o motorista de um carro a 6,0 m/s, com que velocidade e com que ângulo em relação à vertical as gotas parecem cair?",
+     "r": "v<sub>gota,carro</sub> = v<sub>gota,solo</sub> − v<sub>carro,solo</sub>: componentes 6,0 m/s para trás e 8,0 m/s para baixo. Módulo 10 m/s; ângulo com a vertical: tan θ = 6/8 ⇒ θ ≈ 37°, inclinadas na direção do motorista."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma partícula se move num círculo de raio fixo r = 2,0 m com θ(t) = 3t² (rad). Ache as componentes radial e transversal da aceleração e o módulo em t = 1,0 s.",
+     "r": "ṙ = r̈ = 0; θ̇ = 6t = 6 rad/s, θ̈ = 6 rad/s². a<sub>r</sub> = −rθ̇² = −2 × 36 = −72 m/s² (centrípeta); a<sub>θ</sub> = rθ̈ = 12 m/s² (tangencial). |a| = √(72² + 12²) = √5328 ≈ 73 m/s²."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "No movimento circular uniforme, a aceleração da partícula:",
+     "alts": [
+      "é nula, porque a rapidez é constante",
+      "é tangente à trajetória",
+      "aponta para o centro e vale v²/R",
+      "aponta para fora do círculo",
+      "tem componentes tangencial e normal iguais"
+     ],
+     "c": 2,
+     "com": "Rapidez constante zera só a componente tangencial; a direção de v muda, e isso exige a<sub>n</sub> = v²/R para o centro. ‘Para fora’ é a confusão com a força centrífuga de quem está no referencial girante."
+    },
+    {
+     "q": "Um passageiro num trem a 20 m/s joga uma bola para a frente a 5,0 m/s em relação ao trem. A velocidade da bola em relação ao solo é:",
+     "alts": [
+      "15 m/s",
+      "20 m/s",
+      "5,0 m/s",
+      "√425 m/s",
+      "25 m/s"
+     ],
+     "c": 4,
+     "com": "v<sub>bola,solo</sub> = v<sub>bola,trem</sub> + v<sub>trem,solo</sub> = 5 + 20 = 25 m/s, mesma direção. Usar Pitágoras só faria sentido se as velocidades fossem perpendiculares."
+    },
+    {
+     "q": "Num certo instante, uma partícula tem a<sub>t</sub> = 0 e a<sub>n</sub> ≠ 0. Isso significa que:",
+     "alts": [
+      "a rapidez é constante e a direção do movimento está mudando",
+      "a partícula está parada",
+      "a partícula se move em linha reta com aceleração constante",
+      "a rapidez está aumentando",
+      "a trajetória é necessariamente um círculo"
+     ],
+     "c": 0,
+     "com": "a<sub>t</sub> = d|v|/dt = 0 fixa a rapidez naquele instante; a<sub>n</sub> ≠ 0 indica curva. A trajetória não precisa ser um círculo, basta ter curvatura ali."
+    },
+    {
+     "q": "A aberração anual da luz das estrelas desloca a posição aparente delas, no máximo, por cerca de:",
+     "alts": [
+      "0,2″",
+      "2″",
+      "20″",
+      "3′",
+      "1°"
+     ],
+     "c": 2,
+     "com": "O ângulo é ≈ v/c = 29,8/299 792 ≈ 10⁻⁴ rad ≈ 20,5″. É bem maior que a paralaxe da estrela mais próxima (≈ 0,77″), e foi detectado antes dela."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Aceleração normal (centrípeta)?",
+     "v": "a<sub>n</sub> = v²/ρ, perpendicular à velocidade; muda só a direção."
+    },
+    {
+     "f": "Velocidade em polares?",
+     "v": "v = ṙ r̂ + rθ̇ θ̂."
+    },
+    {
+     "f": "Composição de velocidades?",
+     "v": "v<sub>PA</sub> = v<sub>PB</sub> + v<sub>BA</sub> (índices internos se cancelam)."
+    },
+    {
+     "f": "Ângulo de alcance máximo (mesma altura, sem ar)?",
+     "v": "45°; ângulos complementares dão o mesmo alcance."
+    },
+    {
+     "f": "Ordem de grandeza da aberração anual?",
+     "v": "≈ 20″ (v<sub>Terra</sub>/c ≈ 10⁻⁴ rad)."
+    }
+   ],
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulo 4 (Movimento em duas e três dimensões, incluindo movimento relativo); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulo 3; Taylor, Mecânica Clássica, capítulo 1 (seção de coordenadas polares).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 1, 10. ed., LTC, 2016, cap. 4 (Movimento em duas e três dimensões: projéteis, movimento circular, movimento relativo em uma e duas dimensões)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Nussenzveig, H. M. Curso de Física Básica, vol. 1, 5. ed., Blucher, 2013, cap. 3 (Movimento bidimensional)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Taylor, J. R. Mecânica Clássica, Bookman, 2013, cap. 1 (Leis de Newton: seções 1.4, referenciais inerciais, e 1.7, coordenadas polares bidimensionais)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax (Ling, Sanny, Moebs et al.). University Physics, vol. 1, OpenStax, 2016, seção 4.5 (Relative Motion in One and Two Dimensions)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/4-5-relative-motion-in-one-and-two-dimensions"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax (Ling, Sanny, Moebs et al.). University Physics, vol. 1, OpenStax, 2016, seção 4.4 (Uniform and Nonuniform Circular Motion)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-circular-motion"
+    }
+   ],
+   "video": ""
+  },
   {
    "t": "Dinâmica da partícula: forças, atrito e movimento circular",
    "min": 28,
@@ -158,7 +349,31 @@
      "v": "Força que aparece em referenciais não inerciais (−m a_ref, centrífuga); não vem de interação e não tem reação."
     }
    ],
-   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 5 e 6; Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 4, 5 e 7; Taylor, Mecânica Clássica, capítulo 2.",
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 5 e 6; Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 4, 5 e 13 (Forças de inércia); Taylor, Mecânica Clássica, capítulo 2.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 1, 10. ed., LTC, 2016, caps. 5 e 6 (Força e movimento I e II)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Nussenzveig, H. M. Curso de Física Básica, vol. 1, 5. ed., Blucher, 2013, caps. 4 (Os princípios da dinâmica), 5 (Aplicações das leis de Newton) e 13 (Forças de inércia)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Taylor, J. R. Mecânica Clássica, Bookman, 2013, caps. 1 (Leis de Newton) e 2 (Projéteis e partículas carregadas: resistência do ar)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax (Ling, Sanny, Moebs et al.). University Physics, vol. 1, OpenStax, 2016, cap. 6 (Applications of Newton’s Laws)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/6-introduction"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 8.01SC Classical Mechanics (Fall 2016), notas de aula e problemas resolvidos",
+     "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/"
+    }
+   ],
    "video": ""
   },
   {
@@ -325,7 +540,217 @@
      "v": "W = −μ_c N d (negativo; vira energia térmica)."
     }
    ],
-   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 7 e 8; Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 7 e 8; Taylor, Mecânica Clássica, capítulo 4.",
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 7 e 8; Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 6 e 7; Taylor, Mecânica Clássica, capítulo 4.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 1, 10. ed., LTC, 2016, caps. 7 (Energia cinética e trabalho) e 8 (Energia potencial e conservação da energia)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Nussenzveig, H. M. Curso de Física Básica, vol. 1, 5. ed., Blucher, 2013, caps. 6 (Trabalho e energia mecânica) e 7 (Conservação da energia no movimento geral)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Taylor, J. R. Mecânica Clássica, Bookman, 2013, cap. 4 (Energia: forças conservativas, energia potencial, curvas de energia)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax (Ling, Sanny, Moebs et al.). University Physics, vol. 1, OpenStax, 2016, cap. 8 (Potential Energy and Conservation of Energy)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/8-introduction"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Sistemas de partículas e centro de massa",
+   "min": 28,
+   "intro": "Um martelo girando no ar, fogos que explodem, a Terra e a Lua orbitando juntas: o movimento parece complicado, mas há um ponto que se move de forma simples. Esta aula mostra como achar esse ponto, o centro de massa, e por que ele carrega a dinâmica de qualquer sistema, de moléculas a estrelas binárias.",
+   "secoes": [
+    {
+     "h": "Por que existe um ponto especial",
+     "p": [
+      "Jogue um martelo girando: cada ponto dele descreve uma curva complicada, mas existe um ponto que faz uma parábola perfeita, como se fosse uma partícula com toda a massa do martelo sujeita apenas ao peso. Esse ponto é o <b>centro de massa</b> (CM). O mesmo vale para um fogo de artifício que explode no ar: os fragmentos se espalham, mas o CM deles continua a parábola original (enquanto nenhum toca o chão).",
+      "A razão é que as forças entre as partes de um sistema (forças internas) vêm em pares de ação e reação, que se cancelam na soma. Quem muda o movimento do conjunto são só as forças externas. O CM é exatamente o ponto cujo movimento ‘enxerga’ apenas essas forças externas.",
+      "Isso permite separar qualquer problema de muitas partículas em duas partes: o movimento do CM (simples, como uma partícula só) e o movimento das partes <i>em relação</i> ao CM (rotação, vibração, deformação). Toda a mecânica de corpos rígidos das próximas aulas é construída sobre essa separação."
+     ]
+    },
+    {
+     "h": "Calculando o centro de massa",
+     "p": [
+      "Para N partículas, o CM é a média das posições ponderada pelas massas: <span class=\"f\">r<sub>CM</sub> = (Σ m<sub>i</sub> r<sub>i</sub>)/M</span>, com M = Σm<sub>i</sub>, componente a componente. Para um corpo contínuo, a soma vira integral: <span class=\"f\">r<sub>CM</sub> = (1/M) ∫ r dm</span>, e o trabalho é escrever dm em termos de uma coordenada, com uma densidade linear (dm = λ dx), superficial (σ dA) ou volumétrica (ρ dV).",
+      "A simetria economiza contas: se o corpo é homogêneo e tem um eixo ou plano de simetria, o CM está nele. Assim, o CM de uma barra uniforme está no meio, o de um disco ou anel uniforme no centro, o de um triângulo homogêneo no baricentro (encontro das medianas). Para corpos compostos, trate cada parte como uma partícula localizada no próprio CM e aplique a fórmula discreta; um furo pode ser tratado como ‘massa negativa’.",
+      "O CM não precisa estar dentro do material. O de um anel está no centro vazio; o de um bumerangue, fora dos braços. Saltadores em altura exploram isso: no estilo Fosbury, o corpo arqueado contorna a barra enquanto o CM pode passar ligeiramente por baixo dela, de modo que a mesma energia permite saltar mais alto. E num campo gravitacional uniforme, o CM coincide com o centro de gravidade, o ponto onde se pode considerar aplicado o peso total."
+     ]
+    },
+    {
+     "h": "Dinâmica e energia de um sistema de partículas",
+     "p": [
+      "Somando a segunda lei de Newton para todas as partículas, as forças internas se cancelam aos pares e sobra <span class=\"f\">M a<sub>CM</sub> = ΣF<sub>ext</sub></span>. O momento linear total é P = Σm<sub>i</sub>v<sub>i</sub> = M v<sub>CM</sub>, e dP/dt = ΣF<sub>ext</sub>. Se a resultante externa é nula, v<sub>CM</sub> é constante: é a conservação do momento vista pelo CM. Dois patinadores parados que se empurram saem em sentidos opostos, mas o CM deles continua parado.",
+      "A energia é diferente. Escrevendo a velocidade de cada partícula como v<sub>i</sub> = v<sub>CM</sub> + v′<sub>i</sub> (v′ é a velocidade relativa ao CM), a energia cinética total se separa em duas partes (teorema de König): <span class=\"f\">K = ½ M v<sub>CM</sub>² + K′</span>, com K′ = Σ ½ m<sub>i</sub> v′<sub>i</sub>². A primeira parcela é a energia do movimento do conjunto; a segunda, a energia ‘interna’ de movimento (rotação, vibração, agitação térmica).",
+      "Forças internas não mudam P, mas podem mudar K′. Numa explosão, a energia química vira energia cinética dos fragmentos sem alterar v<sub>CM</sub>; numa colisão inelástica, parte de K′ vira calor e deformação. Só a parcela K′ pode ser dissipada numa colisão: ½Mv<sub>CM</sub>² sobrevive a qualquer choque entre as partes, o que explica por que uma colisão perfeitamente inelástica dissipa o máximo possível, mas nunca tudo (se o momento total não for nulo)."
+     ]
+    },
+    {
+     "h": "Problema de dois corpos e massa reduzida",
+     "p": [
+      "Dois corpos que interagem só entre si (planeta e estrela, duas estrelas, os átomos de uma molécula diatômica) são o caso mais importante. Sem forças externas, o CM se move em linha reta com velocidade constante e pode ser tomado como origem. A coordenada relativa r = r₁ − r₂ obedece a <span class=\"f\">μ r̈ = F(r)</span>, com a <b>massa reduzida</b> <span class=\"f\">μ = m₁m₂/(m₁ + m₂)</span>. O problema de dois corpos vira o de um corpo só, de massa μ, sob a força mútua.",
+      "Cada corpo descreve uma órbita em torno do CM comum (o <b>baricentro</b>), com raios inversamente proporcionais às massas: m₁r₁ = m₂r₂. Para Terra e Lua, com razão de massas 0,0123 e distância média de 384 400 km, o baricentro fica a cerca de 4670 km do centro da Terra, ainda dentro dela (raio de 6371 km). Já para o Sol e Júpiter, o baricentro fica a cerca de 7,4×10⁸ m do centro do Sol, ligeiramente fora da superfície solar (raio de 6,96×10⁸ m).",
+      "Essa ‘dança’ é como se descobrem exoplanetas pelo método da velocidade radial. O Sol, puxado por Júpiter, oscila em torno do baricentro com velocidade de cerca de 12,5 m/s, e um observador distante veria esse vaivém como um pequeno deslocamento Doppler periódico nas linhas do espectro solar, com período de 11,9 anos. Espectrógrafos modernos medem variações de velocidade radial abaixo de 1 m/s, o suficiente para detectar planetas bem menores que Júpiter."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "r<sub>CM</sub> = Σ m<sub>i</sub> r<sub>i</sub> / M  ·  r<sub>CM</sub> = (1/M) ∫ r dm",
+     "d": "centro de massa discreto e contínuo"
+    },
+    {
+     "f": "M a<sub>CM</sub> = ΣF<sub>ext</sub>  ·  P = M v<sub>CM</sub>",
+     "d": "só as forças externas movem o CM"
+    },
+    {
+     "f": "K = ½ M v<sub>CM</sub>² + K′",
+     "d": "teorema de König: energia do CM + energia relativa ao CM"
+    },
+    {
+     "f": "μ = m₁m₂/(m₁ + m₂)  ·  μ r̈ = F(r)",
+     "d": "massa reduzida no problema de dois corpos"
+    },
+    {
+     "f": "m₁ r₁ = m₂ r₂",
+     "d": "distâncias de cada corpo ao baricentro"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Uma barra de comprimento L = 2,0 m tem densidade linear λ(x) = c x, com c = 3,0 kg/m² e x medido a partir de uma extremidade. Ache a massa e a posição do CM.",
+     "r": "M = ∫₀ᴸ c x dx = cL²/2 = 3,0 × 4,0/2 = 6,0 kg. ∫ x dm = ∫₀ᴸ c x² dx = cL³/3 = 3,0 × 8,0/3 = 8,0 kg·m. x<sub>CM</sub> = 8,0/6,0 ≈ 1,33 m = 2L/3. O CM se desloca para o lado mais denso, como esperado."
+    },
+    {
+     "q": "Um projétil é lançado com v₀ = 20 m/s a 45° (g = 9,8 m/s², sem ar) e, no ponto mais alto, explode em dois pedaços de mesma massa. Um deles fica com velocidade nula logo após a explosão e cai na vertical. Onde cai o outro?",
+     "r": "Sem explosão, o alcance seria R = v₀² sen 90°/g = 400/9,8 ≈ 40,8 m, com o topo em x = R/2 ≈ 20,4 m. As forças da explosão são internas: o CM continua a parábola e chega a x = 40,8 m. Os dois pedaços partem da mesma altura com velocidade vertical nula, então caem ao mesmo tempo. Um cai em 20,4 m; pela definição de CM, (20,4 + x₂)/2 = 40,8 ⇒ x₂ ≈ 61,2 m = 3R/2."
+    }
+   ],
+   "erros": [
+    "Achar que o CM está sempre ‘no meio’ do objeto ou dentro do material. Ele é uma média ponderada pelas massas e pode estar no vazio (anel, bumerangue).",
+    "Pensar que forças internas (explosões, empurrões entre partes) mudam o movimento do CM. Elas mudam a energia cinética, mas não P = Mv<sub>CM</sub>.",
+    "No problema de dois corpos, supor que o corpo mais massivo fica parado. Os dois orbitam o baricentro; usar M em vez de μ (ou ignorar o movimento da estrela) é o que esconde o sinal de um exoplaneta."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Partículas de 1,0 kg em (0, 0), 2,0 kg em (2,0; 0) e 3,0 kg em (0; 3,0), coordenadas em metros. Onde está o CM?",
+     "r": "M = 6,0 kg. x<sub>CM</sub> = (2,0 × 2,0)/6,0 ≈ 0,67 m; y<sub>CM</sub> = (3,0 × 3,0)/6,0 = 1,5 m."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma pessoa de 60 kg está numa ponta de um barco de 120 kg e 3,0 m de comprimento, parado em água calma. Ela caminha até a outra ponta. Quanto o barco se desloca? (despreze o atrito com a água)",
+     "r": "Sem força horizontal externa, o CM não se move. Se o barco recua d, a pessoa avança 3,0 − d em relação à água: 60(3,0 − d) = 120 d ⇒ 180 = 180 d ⇒ d = 1,0 m, no sentido oposto ao da caminhada."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Com M<sub>Sol</sub> = 1,988×10³⁰ kg, M<sub>Júpiter</sub> = 1,898×10²⁷ kg, semieixo maior de Júpiter a = 7,785×10¹¹ m e velocidade orbital de Júpiter 13,06 km/s, ache a distância do baricentro ao centro do Sol e a velocidade do Sol em torno dele. Compare com o raio solar, 6,96×10⁸ m.",
+     "r": "d = a M<sub>J</sub>/(M<sub>Sol</sub> + M<sub>J</sub>) = 7,785×10¹¹ × 1,898×10²⁷/1,990×10³⁰ ≈ 7,42×10⁸ m ≈ 1,07 raio solar: o baricentro fica logo acima da superfície do Sol. Como ambos giram com o mesmo período, v<sub>Sol</sub> = v<sub>J</sub> M<sub>J</sub>/M<sub>Sol</sub> ≈ 13 060 × 9,55×10⁻⁴ ≈ 12,5 m/s."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Uma granada é lançada obliquamente e explode no ar em vários fragmentos. Desprezando o ar, enquanto nenhum fragmento toca o chão, o centro de massa dos fragmentos:",
+     "alts": [
+      "para no ponto da explosão",
+      "cai verticalmente a partir do ponto da explosão",
+      "segue a mesma parábola que a granada seguiria",
+      "passa a se mover em linha reta com velocidade constante",
+      "segue a trajetória do fragmento mais pesado"
+     ],
+     "c": 2,
+     "com": "A explosão é interna; a única força externa continua sendo o peso total, então a<sub>CM</sub> = g e a parábola não muda. Isso deixa de valer quando algum fragmento toca o chão (aparece força externa)."
+    },
+    {
+     "q": "Onde fica o centro de massa de um anel circular homogêneo?",
+     "alts": [
+      "Em qualquer ponto do anel",
+      "No ponto mais baixo do anel",
+      "Indeterminado, pois o anel é oco",
+      "No centro geométrico, fora do material",
+      "A meio caminho entre o centro e o anel"
+     ],
+     "c": 3,
+     "com": "Por simetria, o CM está no centro, onde não há massa nenhuma. O CM é um ponto geométrico, não precisa pertencer ao corpo."
+    },
+    {
+     "q": "Qual é a massa reduzida de um sistema de dois corpos de massas iguais a m?",
+     "alts": [
+      "m/2",
+      "m",
+      "2m",
+      "m²",
+      "m/4"
+     ],
+     "c": 0,
+     "com": "μ = m·m/(m + m) = m/2. A massa reduzida é sempre menor que a menor das duas massas e tende à menor massa quando a outra é muito maior."
+    },
+    {
+     "q": "Dois patinadores, inicialmente parados no gelo sem atrito, se empurram. Logo depois:",
+     "alts": [
+      "o momento total e a energia cinética total são nulos",
+      "o momento total aumenta e a energia cinética se conserva",
+      "os dois saem com a mesma rapidez, independentemente das massas",
+      "o momento total continua nulo, mas a energia cinética total aumentou",
+      "o CM passa a se mover para o lado do mais leve"
+     ],
+     "c": 3,
+     "com": "As forças do empurrão são internas: P continua zero e o CM fica parado. A energia cinética, porém, vem do trabalho muscular (energia interna) e cresce. Momento e energia obedecem a regras de conservação diferentes."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Definição do centro de massa?",
+     "v": "r<sub>CM</sub> = Σ m<sub>i</sub> r<sub>i</sub>/M (ou (1/M)∫ r dm)."
+    },
+    {
+     "f": "Equação de movimento do CM?",
+     "v": "M a<sub>CM</sub> = ΣF<sub>ext</sub>; forças internas não entram."
+    },
+    {
+     "f": "Teorema de König?",
+     "v": "K = ½ M v<sub>CM</sub>² + energia cinética relativa ao CM."
+    },
+    {
+     "f": "Massa reduzida?",
+     "v": "μ = m₁m₂/(m₁ + m₂)."
+    },
+    {
+     "f": "Velocidade do Sol causada por Júpiter?",
+     "v": "≈ 12,5 m/s, com período de ≈ 11,9 anos."
+    }
+   ],
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulo 9 (Centro de massa e momento linear); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulo 8 (Conservação do momento); Taylor, Mecânica Clássica, capítulos 3 (seção 3.3) e 8 (seção 8.2).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 1, 10. ed., LTC, 2016, cap. 9 (Centro de massa e momento linear: centro de massa, segunda lei para um sistema de partículas)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Nussenzveig, H. M. Curso de Física Básica, vol. 1, 5. ed., Blucher, 2013, cap. 8 (Conservação do momento: centro de massa e sistemas de partículas)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Taylor, J. R. Mecânica Clássica, Bookman, 2013, caps. 3 (seção 3.3, centro de massa) e 8 (seção 8.2, coordenadas do CM e relativa; massa reduzida)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax (Ling, Sanny, Moebs et al.). University Physics, vol. 1, OpenStax, 2016, seção 9.6 (Center of Mass)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/9-6-center-of-mass"
+    },
+    {
+     "tipo": "dados",
+     "t": "NASA NSSDCA. Jupiter Fact Sheet (massa, semieixo maior, velocidade orbital)",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+    }
+   ],
    "video": ""
   },
   {
@@ -484,7 +909,31 @@
      "v": "Como se nada tivesse acontecido: só as forças externas o alteram."
     }
    ],
-   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 9 (Centro de massa e momento linear); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 9 e 10; Taylor, Mecânica Clássica, capítulos 3 e 4.",
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulo 9 (Centro de massa e momento linear); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 8 e 9; Taylor, Mecânica Clássica, capítulos 3 e 4.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 1, 10. ed., LTC, 2016, cap. 9 (Centro de massa e momento linear: impulso, colisões, sistemas de massa variável)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Nussenzveig, H. M. Curso de Física Básica, vol. 1, 5. ed., Blucher, 2013, caps. 8 (Conservação do momento) e 9 (Colisões)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Taylor, J. R. Mecânica Clássica, Bookman, 2013, cap. 3 (Momento e momento angular: seções 3.1 e 3.2, foguetes)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax (Ling, Sanny, Moebs et al.). University Physics, vol. 1, OpenStax, 2016, seção 9.3 (Conservation of Linear Momentum)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/9-3-conservation-of-linear-momentum"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax (Ling, Sanny, Moebs et al.). University Physics, vol. 1, OpenStax, 2016, seção 9.7 (Rocket Propulsion)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/9-7-rocket-propulsion"
+    }
+   ],
    "video": ""
   },
   {
@@ -643,7 +1092,223 @@
      "v": "v_cm = ωR; o ponto de contato com o solo está em repouso naquele instante."
     }
    ],
-   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 10 e 11 (Rotação; Rolagem, torque e momento angular); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 10 e 11; Taylor, Mecânica Clássica, capítulo 10.",
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 10 e 11 (Rotação; Rolagem, torque e momento angular); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 11 e 12; Taylor, Mecânica Clássica, capítulo 10.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 1, 10. ed., LTC, 2016, caps. 10 (Rotação) e 11 (Rolagem, torque e momento angular)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Nussenzveig, H. M. Curso de Física Básica, vol. 1, 5. ed., Blucher, 2013, caps. 11 (Rotações e momento angular) e 12 (Dinâmica de corpos rígidos)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Taylor, J. R. Mecânica Clássica, Bookman, 2013, cap. 10 (Movimento rotacional de corpos rígidos)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax (Ling, Sanny, Moebs et al.). University Physics, vol. 1, OpenStax, 2016, cap. 10 (Fixed-Axis Rotation)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/10-introduction"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax (Ling, Sanny, Moebs et al.). University Physics, vol. 1, OpenStax, 2016, cap. 11 (Angular Momentum)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/11-introduction"
+    }
+   ],
+   "video": ""
+  },
+  {
+   "t": "Equilíbrio de corpos rígidos e elasticidade",
+   "min": 27,
+   "intro": "Pontes, guindastes, escadas, o seu antebraço segurando um copo: tudo o que fica parado precisa que forças e torques se anulem. E, como nenhum material é perfeitamente rígido, a mesma aula fecha com a elasticidade, que diz quanto as coisas se deformam e quando quebram.",
+   "secoes": [
+    {
+     "h": "As duas condições de equilíbrio",
+     "p": [
+      "Para uma partícula, equilíbrio é ΣF = 0. Um corpo extenso pode ter resultante nula e ainda assim girar: duas forças iguais e opostas aplicadas em pontos diferentes (um binário) giram um volante sem deslocá-lo. Por isso o <b>equilíbrio estático</b> de um corpo rígido exige duas condições: <span class=\"f\">ΣF = 0</span> (não há aceleração do CM) e <span class=\"f\">Στ = 0</span> (não há aceleração angular).",
+      "Um resultado que poupa muito trabalho: se ΣF = 0, a soma dos torques é a mesma em relação a qualquer ponto. Então, para Στ = 0, você pode escolher o polo onde quiser, e a boa escolha é o ponto por onde passam as forças desconhecidas mais incômodas, que assim somem da equação. Lembre que o torque de uma força F aplicada em r (medido a partir do polo) é τ = r × F, de módulo r F sen θ = F × (braço de alavanca).",
+      "O peso de um corpo extenso pode ser tratado como uma única força aplicada no <b>centro de gravidade</b>, que coincide com o CM quando g é uniforme. No plano, o equilíbrio dá três equações escalares (ΣFₓ = 0, ΣFᵧ = 0, Στ = 0), e portanto permite achar até três incógnitas. Com mais incógnitas, o problema é <i>estaticamente indeterminado</i> e precisa da elasticidade dos materiais para ser resolvido."
+     ]
+    },
+    {
+     "h": "Resolvendo problemas e estabilidade",
+     "p": [
+      "Roteiro que funciona: (1) isole o corpo e desenhe todas as forças no ponto onde agem, inclusive o peso no CM; (2) escolha eixos e escreva ΣFₓ = 0 e ΣFᵧ = 0; (3) escolha o polo que elimina mais incógnitas e escreva Στ = 0 com sinal (anti-horário positivo, por exemplo); (4) resolva e confira o sinal das respostas. Força com sinal negativo só quer dizer que o sentido desenhado estava errado.",
+      "Casos clássicos: a viga apoiada em dois pontos com cargas (as reações não são iguais se a carga não estiver no meio); a escada encostada numa parede lisa (o atrito no chão é o que impede o deslizamento); o antebraço segurando um peso. Neste último, o bíceps se insere a poucos centímetros do cotovelo, enquanto a mão está a cerca de 30 cm: a força muscular precisa ser várias vezes maior que o peso segurado. O corpo troca força por velocidade e amplitude de movimento.",
+      "Nem todo equilíbrio se mantém. Ele é <b>estável</b> se, após uma pequena perturbação, o corpo volta (o CM sobe ao ser deslocado, como num pêndulo), <b>instável</b> se ele se afasta (lápis em pé na ponta) e <b>indiferente</b> se ele fica onde foi deixado (esfera num plano). Um corpo apoiado não tomba enquanto a vertical pelo CM cair dentro da base de apoio: é por isso que a Torre de Pisa continua de pé, e que caminhões altos tombam em curvas fechadas."
+     ]
+    },
+    {
+     "h": "Tensão, deformação e módulos elásticos",
+     "p": [
+      "Corpos reais se deformam sob carga. Para comparar materiais independentemente do tamanho da peça, usam-se grandezas normalizadas: a <b>tensão</b> σ = F/A (força por área, em Pa) e a <b>deformação</b> ε = ΔL/L₀ (adimensional). Para pequenas deformações vale a lei de Hooke na forma <span class=\"f\">σ = Y ε</span>, ou F/A = Y ΔL/L₀, onde Y é o <b>módulo de Young</b>. Ordens de grandeza: aço ≈ 200 GPa, alumínio ≈ 70 GPa, vidro ≈ 70 GPa, concreto ≈ 30 GPa, borracha ≈ 0,01 a 0,1 GPa.",
+      "Há outros dois tipos de deformação. No <b>cisalhamento</b>, forças tangenciais deslizam camadas umas sobre as outras: F/A = G (Δx/L), com G o módulo de cisalhamento. Na <b>compressão volumétrica</b>, uma pressão uniforme reduz o volume: Δp = −B (ΔV/V), com B o módulo volumétrico. Para a água, B ≈ 2,2 GPa: ela é ‘quase incompressível’, mas não totalmente.",
+      "A lei de Hooke só vale até o <b>limite de proporcionalidade</b>. Acima do <b>limite de escoamento</b> a deformação fica permanente (deformação plástica), e no limite de ruptura a peça se rompe. Um aço estrutural comum escoa por volta de 250 MPa. Projetos de engenharia trabalham bem abaixo disso, com coeficientes de segurança, porque a peça deve voltar ao formato original depois de cada carga."
+     ]
+    },
+    {
+     "h": "Aplicações: estruturas, ossos e montanhas",
+     "p": [
+      "Cabos de pontes pênseis e estaiadas trabalham em tração, onde o aço é excelente; pilares e arcos trabalham em compressão, onde concreto e pedra são baratos e fortes. A forma de arco de catedrais e aquedutos romanos existe para que a pedra só sofra compressão. Vigas sofrem flexão: um lado é tracionado e o outro comprimido, e por isso o perfil em ‘I’ concentra material longe do centro, onde a tensão é maior.",
+      "A mesma física explica por que animais grandes têm ossos proporcionalmente mais grossos. O peso cresce com o volume (L³), mas a resistência do osso cresce com a área da seção (L²): dobrando todas as dimensões, a tensão no osso dobra. Galileu já tinha percebido esse argumento de escala.",
+      "Em escala planetária, a resistência das rochas limita a altura das montanhas. A pressão na base de uma montanha de altura h é da ordem de ρgh; quando ela supera a resistência das rochas da base, estas fluem e a montanha ‘afunda’. Com resistências de algumas centenas de megapascals e ρ ≈ 3000 kg/m³, o limite na Terra fica na casa de 10 km, compatível com o Everest (8,85 km). Em Marte, com g ≈ 3,7 m/s² (cerca de 38% da terrestre), cabem montanhas mais altas, e de fato o Monte Olimpo tem cerca de 22 km."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "ΣF = 0  e  Στ = 0",
+     "d": "condições de equilíbrio estático de um corpo rígido"
+    },
+    {
+     "f": "τ = r F sen θ",
+     "d": "torque de uma força (força × braço de alavanca)"
+    },
+    {
+     "f": "σ = F/A = Y ΔL/L₀",
+     "d": "lei de Hooke em tração/compressão (Y = módulo de Young)"
+    },
+    {
+     "f": "F/A = G Δx/L",
+     "d": "cisalhamento (G = módulo de cisalhamento)"
+    },
+    {
+     "f": "Δp = −B ΔV/V",
+     "d": "compressão volumétrica (B = módulo volumétrico)"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Uma viga uniforme de 4,0 m e 20 kg está apoiada nas extremidades A e B. Uma caixa de 30 kg está a 1,0 m de A. Quais as forças nos apoios? (g = 9,8 m/s²)",
+     "r": "Pesos: viga 196 N no centro (2,0 m de A); caixa 294 N a 1,0 m de A. Torques em relação a A: N<sub>B</sub> × 4,0 = 196 × 2,0 + 294 × 1,0 = 686 ⇒ N<sub>B</sub> = 171,5 N. Forças verticais: N<sub>A</sub> = 196 + 294 − 171,5 = 318,5 N. O apoio mais próximo da caixa carrega mais, como esperado."
+    },
+    {
+     "q": "Um fio de aço (Y = 2,0×10¹¹ Pa) de 2,0 m e 1,0 mm de diâmetro sustenta uma massa de 10 kg. Qual a tensão no fio e o alongamento? Ele escoa? (escoamento ≈ 250 MPa)",
+     "r": "A = π(0,50×10⁻³)² ≈ 7,85×10⁻⁷ m². σ = 98/7,85×10⁻⁷ ≈ 1,25×10⁸ Pa = 125 MPa. ε = σ/Y ≈ 6,2×10⁻⁴. ΔL = εL₀ ≈ 1,2 mm. Como 125 MPa < 250 MPa, o fio fica no regime elástico, com coeficiente de segurança de 2."
+    }
+   ],
+   "erros": [
+    "Achar que, numa viga com dois apoios, cada apoio sustenta metade do peso total. Isso só vale com cargas simétricas; use Στ = 0.",
+    "Esquecer o peso do próprio corpo (viga, escada) aplicado no CM, ou calcular o torque com a distância ao longo da barra em vez do braço de alavanca perpendicular.",
+    "Aplicar a lei de Hooke além do limite de proporcionalidade, ou confundir tensão σ (Pa) com força F (N): o mesmo peso em fios de áreas diferentes produz tensões diferentes."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Numa gangorra, uma criança de 30 kg senta a 2,0 m do apoio. Onde deve sentar uma criança de 40 kg, do outro lado, para equilibrar?",
+     "r": "Στ = 0: 30 × 2,0 = 40 × x ⇒ x = 1,5 m do apoio."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma escada uniforme de 5,0 m e 12 kg apoia-se numa parede lisa, com a base a 3,0 m da parede (topo a 4,0 m de altura). Ache as forças na parede e no chão e o coeficiente de atrito mínimo. (g = 9,8 m/s²)",
+     "r": "Peso 117,6 N no meio (1,5 m da parede na horizontal). Torques na base: N<sub>parede</sub> × 4,0 = 117,6 × 1,5 ⇒ N<sub>parede</sub> = 44,1 N. Horizontal: atrito no chão = 44,1 N. Vertical: N<sub>chão</sub> = 117,6 N. μ<sub>mín</sub> = 44,1/117,6 = 0,375."
+    },
+    {
+     "nivel": "difícil",
+     "q": "No fundo do oceano, a 4000 m de profundidade (ρ = 1025 kg/m³), em quanto por cento a água é comprimida? (B<sub>água</sub> ≈ 2,2×10⁹ Pa)",
+     "r": "Δp ≈ ρgh = 1025 × 9,8 × 4000 ≈ 4,0×10⁷ Pa. |ΔV/V| = Δp/B ≈ 4,0×10⁷/2,2×10⁹ ≈ 0,018, ou cerca de 1,8%. Pouco, mas não desprezível: se a água fosse totalmente incompressível, o nível do mar seria algumas dezenas de metros mais alto."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Para que um corpo rígido esteja em equilíbrio estático, é necessário e suficiente que:",
+     "alts": [
+      "a força resultante seja nula",
+      "o torque resultante seja nulo em relação ao CM",
+      "o corpo não tenha velocidade",
+      "a força resultante e o torque resultante sejam nulos (e o corpo parta do repouso)",
+      "o peso passe pelo ponto de apoio"
+     ],
+     "c": 3,
+     "com": "ΣF = 0 sozinha permite rotação (binário); Στ = 0 sozinha permite translação acelerada. É preciso das duas e, para ser estático, que o corpo comece parado."
+    },
+    {
+     "q": "Os fios A e B são do mesmo aço e sustentam a mesma carga. B tem o dobro do comprimento e o dobro do diâmetro de A. O alongamento de B em relação ao de A é:",
+     "alts": [
+      "o dobro",
+      "a metade",
+      "o mesmo",
+      "um quarto",
+      "quatro vezes maior"
+     ],
+     "c": 1,
+     "com": "ΔL = F L₀/(Y A). Dobrar L₀ multiplica por 2; dobrar o diâmetro multiplica a área por 4. Resultado: 2/4 = 1/2. Quem esquece que A depende do quadrado do diâmetro marca ‘o mesmo’."
+    },
+    {
+     "q": "A unidade SI do módulo de Young é:",
+     "alts": [
+      "N",
+      "N/m",
+      "adimensional",
+      "J",
+      "Pa"
+     ],
+     "c": 4,
+     "com": "Y = σ/ε, tensão (Pa) dividida por deformação (adimensional), então Y tem unidade de pressão. N/m é a unidade da constante elástica k de uma mola específica."
+    },
+    {
+     "q": "Uma escada está encostada numa parede lisa (sem atrito) e apoiada num chão áspero, em equilíbrio. A força de atrito no chão:",
+     "alts": [
+      "aponta para a parede e equilibra a normal da parede",
+      "aponta para longe da parede",
+      "é nula",
+      "é vertical",
+      "é igual ao peso da escada"
+     ],
+     "c": 0,
+     "com": "A parede lisa só empurra a escada horizontalmente para fora; a única outra força horizontal é o atrito no chão, que precisa apontar para a parede. Sem ele, a base escorrega."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Condições de equilíbrio de um corpo rígido?",
+     "v": "ΣF = 0 e Στ = 0 (em relação a qualquer polo)."
+    },
+    {
+     "f": "Melhor escolha de polo para Στ = 0?",
+     "v": "O ponto por onde passam mais forças desconhecidas."
+    },
+    {
+     "f": "Lei de Hooke para materiais?",
+     "v": "σ = Y ε, ou F/A = Y ΔL/L₀."
+    },
+    {
+     "f": "Módulo de Young do aço?",
+     "v": "≈ 2×10¹¹ Pa (200 GPa)."
+    },
+    {
+     "f": "Quando um corpo apoiado tomba?",
+     "v": "Quando a vertical pelo CM sai da base de apoio."
+    }
+   ],
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 2, capítulo 12 (Equilíbrio e elasticidade); Feynman, Lições de Física, vol. II, capítulo 38 (Elasticidade).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 2, 10. ed., LTC, 2016, cap. 12 (Equilíbrio e elasticidade: condições de equilíbrio, centro de gravidade, estruturas indeterminadas, elasticidade)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Feynman, R. P.; Leighton, R. B.; Sands, M. Lições de Física de Feynman, vol. II, Bookman, 2008, cap. 38 (Elasticidade)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax (Ling, Sanny, Moebs et al.). University Physics, vol. 1, OpenStax, 2016, seção 12.1 (Conditions for Static Equilibrium)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax (Ling, Sanny, Moebs et al.). University Physics, vol. 1, OpenStax, 2016, seção 12.3 (Stress, Strain, and Elastic Modulus)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+    },
+    {
+     "tipo": "aberto",
+     "t": "MIT OpenCourseWare. 2.001 Mechanics & Materials I (Fall 2006)",
+     "url": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/"
+    }
+   ],
    "video": ""
   },
   {
@@ -802,7 +1467,32 @@
      "v": "A força é central, o torque é nulo e o momento angular se conserva."
     }
    ],
-   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 2, capítulo 13 (Gravitação); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulo 9; Taylor, Mecânica Clássica, capítulo 8.",
+   "le": "Halliday, Resnick e Walker, Fundamentos de Física, vol. 2, capítulo 13 (Gravitação); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulo 10; Taylor, Mecânica Clássica, capítulo 8.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 2, 10. ed., LTC, 2016, cap. 13 (Gravitação: lei de Newton, energia potencial, Kepler, satélites)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Nussenzveig, H. M. Curso de Física Básica, vol. 1, 5. ed., Blucher, 2013, cap. 10 (Gravitação)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax (Ling, Sanny, Moebs et al.). University Physics, vol. 1, OpenStax, 2016, seção 13.3 (Gravitational Potential Energy and Total Energy)",
+     "url": "https://openstax.org/books/university-physics-volume-1/pages/13-3-gravitational-potential-energy-and-total-energy"
+    },
+    {
+     "tipo": "artigo",
+     "t": "Cavendish, H. Experiments to determine the density of the Earth. Philosophical Transactions of the Royal Society of London 88, 469–526 (1798). DOI 10.1098/rstl.1798.0022",
+     "url": "https://doi.org/10.1098/rstl.1798.0022"
+    },
+    {
+     "tipo": "dados",
+     "t": "NASA NSSDCA. Planetary Fact Sheet (massa, raio, densidade e gravidade dos planetas)",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+    }
+   ],
    "video": ""
   }
  ]
