@@ -756,6 +756,18 @@ def autor_by(raiz, extra=""):
     return '<a class="autor-by" href="%ssobre/"><img src="%simg/bruno_avatar.webp" alt="" width="40" height="40"><span><b>Por %s</b><i>%s%s</i></span></a>' % (raiz, raiz, AUTOR_NOME, AUTOR_CARGO, (" · " + extra) if extra else "")
 def autor_box(raiz):
     return '<aside class="autor-box"><img src="%simg/bruno_avatar.webp" alt="%s" width="88" height="88" loading="lazy"><div><span class="rot">Sobre o autor</span><h3>%s</h3><p>%s</p><a href="%ssobre/">Conheça o canal</a></div></aside>' % (raiz, AUTOR_NOME, AUTOR_NOME, e(AUTOR_BIO), raiz)
+# 07/12/2026, galeria opcional na notícia (pedido do Bruno: "poste fotos no site ... todas as fotos em alta resolução").
+# Campo opcional no JSON: "galeria": [{"arquivo": "img/<nome>.jpg", "titulo", "legenda", "credito", "alta": URL oficial, "alta_rotulo"}] e "galeria_titulo". Sem o campo, a página sai igual a antes.
+def galeria_jornal(n):
+    g = n.get("galeria")
+    if not g: return ""
+    o = ['<h2 class="tit2" style="font-size:26px;margin-top:44px">%s</h2>' % e(n.get("galeria_titulo", "As imagens"))]
+    for x in g:
+        nome = os.path.basename(x["arquivo"]); src = AQUI + "/jornal/img/" + nome
+        if os.path.exists(src): shutil.copy(src, OUT + "jornal/img/" + nome)
+        alta = '<br><a href="%s" target="_blank" rel="noopener nofollow" style="display:inline-block;margin-top:10px;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rx)">%s →</a>' % (e(x["alta"]), e(x.get("alta_rotulo", "Ver em alta resolução"))) if x.get("alta") else ""
+        o.append('<figure style="margin:30px 0 0"><img src="../img/%s" alt="%s" loading="lazy" style="max-height:none;object-fit:contain;height:auto"><figcaption class="cr" style="font-size:13px"><b style="display:block;font-size:17px;margin:6px 0 4px">%s</b>%s<br>Imagem: %s%s</figcaption></figure>' % (nome, e(x["legenda"]), e(x.get("titulo", "")), e(x["legenda"]), e(x["credito"]), alta))
+    return "".join(o)
 # ------------------------------------------------------------------ jornal: uma página por edição + acervo
 if JORNAL:
     os.makedirs(OUT + "jornal/img", exist_ok=True)
@@ -768,7 +780,7 @@ if JORNAL:
         fontes = "".join('<li><a href="%s" rel="nofollow">%s</a></li>' % (e(f["url"]), e(f["nome"])) for f in n["fontes"])
         mais = JORNAL[i_ + 1] if i_ + 1 < len(JORNAL) else None; menos = JORNAL[i_ - 1] if i_ > 0 else None
         nav = '<nav class="navv">%s%s</nav>' % ('<a href="../../%s"><span>← Edição anterior</span><b>%s</b></a>' % (ed_url(mais), e(mais["titulo"])) if mais else "<div></div>", '<a class="d" href="../../%s"><span>Próxima edição →</span><b>%s</b></a>' % (ed_url(menos), e(menos["titulo"])) if menos else "")
-        h.append('<div class="w"><article class="art"><div class="mast"><div class="nome">O Estrela <em>Negra</em></div><div class="ed">%s<br><a href="../">Acervo de edições</a></div></div><span class="chapeu">%s</span><h1>%s</h1><p class="fina">%s</p>%s<div class="meta2"><span>Fatos conferidos por revisão independente</span></div><figure><img src="../img/%s.jpg" alt="%s"><figcaption class="cr">%s · Imagem: %s (%s)</figcaption></figure><div class="corpo2" style="margin-top:34px">%s</div><p class="certeza"><b>Grau de certeza</b>%s</p><h2 class="tit2" style="font-size:26px;margin-top:40px">Fontes</h2><ol class="fontes">%s</ol>%s</article></div>' % (data_ext(n["data"]), e(n["chapeu"]), e(n["titulo"]), e(n["linha_fina"]), autor_by("../../"), n["_k"], e(n["imagem"]["legenda"]), e(n["imagem"]["legenda"]), e(n["imagem"]["credito"]), e(n["imagem"]["licenca"]), "".join("<p>%s</p>" % e(p) for p in n["texto"]), e(n["certeza"]), fontes, autor_box("../../") + nav))
+        h.append('<div class="w"><article class="art"><div class="mast"><div class="nome">O Estrela <em>Negra</em></div><div class="ed">%s<br><a href="../">Acervo de edições</a></div></div><span class="chapeu">%s</span><h1>%s</h1><p class="fina">%s</p>%s<div class="meta2"><span>Fatos conferidos por revisão independente</span></div><figure><img src="../img/%s.jpg" alt="%s"><figcaption class="cr">%s · Imagem: %s (%s)</figcaption></figure><div class="corpo2" style="margin-top:34px">%s</div>%s<p class="certeza"><b>Grau de certeza</b>%s</p><h2 class="tit2" style="font-size:26px;margin-top:40px">Fontes</h2><ol class="fontes">%s</ol>%s</article></div>' % (data_ext(n["data"]), e(n["chapeu"]), e(n["titulo"]), e(n["linha_fina"]), autor_by("../../"), n["_k"], e(n["imagem"]["legenda"]), e(n["imagem"]["legenda"]), e(n["imagem"]["credito"]), e(n["imagem"]["licenca"]), "".join("<p>%s</p>" % e(p) for p in n["texto"]), galeria_jornal(n), e(n["certeza"]), fontes, autor_box("../../") + nav))
         h.append(com("../../", "/" + ed_url(n))); h.append(cta_eq("../../")); h.append(rodape("../../"))
         os.makedirs(OUT + ed_url(n), exist_ok=True); open(OUT + ed_url(n) + "index.html", "w", encoding="utf-8").write("\n".join(h))
     h = [cabeca("Acervo · O Estrela Negra", "Todas as edições do jornal diário de astronomia do Estrela Negra.", URL + "jornal/", cartao("jornal", "O Estrela Negra", "As notícias de astronomia do dia, com fonte", JORNAL[0] and AQUI + "/jornal/img/%s.jpg" % JORNAL[0]["_k"]), "website", "../", "jornal/"), "</div>"]
