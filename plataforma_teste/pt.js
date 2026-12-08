@@ -352,12 +352,17 @@
     trilha([["Início", R], ["Resumo"]]);
     var o = LS(), hr = new Date().getHours(), oi = hr < 5 ? "Boa madrugada" : hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite";
     var dataTxt = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }), seg = proxima();
-    main.innerHTML = '<div class="res-cab"><div><h2>' + oi + ", " + esc((eu.displayName || "aluno").split(" ")[0]) + '.</h2><p>' + esc(dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1)) + "</p></div>"
-      + '<div class="pt-acoes">' + (seg ? '<a class="bt escuro" href="' + aulaUrl(seg.c, seg.i) + '">→ Retomar estudo</a>' : "") + '<a class="bt lin" href="' + R + 'plano/">→ Ver plano completo</a></div></div>'
-      + '<section class="card ritmo"><div class="ritmo-cab"><h3>Ritmo de hoje</h3><span id="rit-meta"></span></div><div id="rit"><p class="vazio">Montando o seu dia…</p></div></section>'
-      + '<div class="painel"><div class="c6"><section class="card"><h3>Plantões de dúvida</h3><p class="card-p">Nenhum plantão agendado. Na versão oficial, os professores marcam plantões ao vivo aqui e você entra com um clique.</p></section></div>'
-      + '<div class="c6"><section class="card posicao"><h3>Sua posição <small><a href="' + R + 'ranking/">Ranking ↗</a></small></h3><div id="pos"><p class="vazio">Carregando…</p></div><div class="mis-t">Missões de hoje</div><div id="mis"></div></div></section></div></div>'
-      + numeros()
+    // 08/12 (noite): Início redesenhado. Painel escuro com a próxima aula e o céu dos três cursos; depois o ritmo do dia e a posição.
+    var tot = ORD.reduce(function (s_, c) { return s_ + C[c].aulas.length; }, 0), fe = total(), mz = seg ? C[seg.c].modulos[seg.a[2]] : null, fd = seg ? discFeitas(seg.c, seg.a[2]) : 0;
+    main.innerHTML = '<section class="hero">'
+      + '<div class="hero-a"><span class="rot">' + esc(dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1)) + '</span><h2>' + oi + ", " + esc((eu.displayName || "aluno").split(" ")[0]) + ".</h2>"
+      + (seg ? '<a class="hero-prox a-' + seg.c + '" href="' + aulaUrl(seg.c, seg.i) + '"><span class="rot"><i class="dot"></i>' + (fe ? "Continue de onde parou" : "Comece por aqui") + " · " + esc(mz.t) + "</span><b>" + esc(seg.a[0]) + "</b><small>Aula " + (seg.i - mz.ini + 1) + " de " + mz.n + " · " + seg.a[1] + ' min de estudo</small><div class="xp"><i style="width:' + Math.round(100 * fd / mz.n) + '%"></i></div><span class="hero-bt">Retomar estudo →</span></a>'
+        : '<p class="hero-fim">Você concluiu todas as aulas. Que tal um simulado?</p>')
+      + '<div class="hero-links"><a href="' + R + 'plano/">Plano de estudos</a><a href="' + R + 'trilhas/">Trilhas</a><a href="' + R + 'questoes/">Questões</a><a href="' + R + 'flashcards/">Flashcards</a></div></div>'
+      + '<div class="hero-b"><div class="hero-n"><div><b>' + fe + "<em>/" + tot + '</em></b><small>aulas concluídas</small></div><div><b>' + fmt(luz()) + '</b><small>de luz</small></div><div><b>' + noites() + '</b><small>noites seguidas</small></div></div>'
+      + '<div class="hero-ceu">' + ORD.map(function (c) { var n_ = nFeitas(c), t_ = C[c].aulas.length; return '<a class="hc a-' + c + '" href="' + R + "disciplinas/?area=" + c + '">' + constelacao(c) + "<span>" + esc(C[c].area) + "</span><small>" + Math.round(100 * n_ / t_) + "%</small></a>"; }).join("") + "</div></div></section>"
+      + '<div class="painel"><div class="c8"><section class="card ritmo"><div class="ritmo-cab"><h3>Ritmo de hoje</h3><span id="rit-meta"></span></div><div id="rit"><div class="sk"><i></i><i></i><i></i></div></div></section></div>'
+      + '<div class="c4"><section class="card posicao"><h3>Sua posição <small><a href="' + R + 'ranking/">Ranking ↗</a></small></h3><div id="pos"><div class="sk"><i></i></div></div><div class="mis-t">Missões de hoje</div><div id="mis"></div></section></div></div>'
       + '<section class="bloco"><div class="bloco-cab"><h3>Medalhas</h3><a href="' + R + 'conquistas/">Conquistas →</a></div><div class="embs curta">' + medalhas().map(function (x, i) { return medalha(x, i, true); }).join("") + "</div></section>"
       + catalogo("Disciplinas");
     banco().then(function (b) {
@@ -527,7 +532,7 @@
   // ---------- Trilhas: mapas de constelação com pré-requisitos (estrutura inspirada em plataformas de vestibular, conteúdo nosso)
   function D(sl) { for (var k = 0; k < DISC.length; k++) if (DISC[k].m.slug === sl) return { c: DISC[k].c, mi: DISC[k].mi }; return null; }
   var TRILHAS = [
-    { id: "engenharia", t: "Engenharia · ciclo básico", s: "Os quatro primeiros semestres de qualquer engenharia: cálculo, álgebra, física com laboratório, estatística e métodos numéricos.", cols: ["1º semestre", "2º semestre", "3º semestre", "4º semestre"], n: [
+    { id: "engenharia", t: "Engenharia · ciclo básico", s: "Os quatro primeiros semestres de qualquer engenharia: cálculo, álgebra, física com laboratório, estatística e métodos numéricos.", cols: ["1º semestre", "2º semestre", "3º semestre", "4º semestre e além"], n: [
       { id: "pc", t: "Pré-cálculo", col: 0, d: D("pre-calculo") },
       { id: "c1", t: "Cálculo I", col: 0, req: ["pc"], d: D("calculo-i") },
       { id: "ff", t: "Fundamentos de física", col: 0, d: D("fundamentos-de-fisica") },
@@ -541,7 +546,10 @@
       { id: "l2", t: "Física experimental II", col: 2, req: ["l1", "f2"], d: D("fisica-experimental") },
       { id: "cn", t: "Cálculo numérico", col: 3, req: ["c1", "ga"], d: D("calculo-numerico") },
       { id: "f3", t: "Física III · Eletromagnetismo", col: 3, req: ["f1", "c2"], d: D("eletromagnetismo-fisica-iii") },
-      { id: "l3", t: "Física experimental III", col: 3, req: ["l2", "f3"], d: D("fisica-experimental") }
+      { id: "l3", t: "Física experimental III", col: 3, req: ["l2", "f3"], d: D("fisica-experimental") },
+      { id: "ce", t: "Circuitos elétricos", col: 3, req: ["f3", "edo"], d: D("circuitos-eletricos") },
+      { id: "tdm", t: "Termodinâmica", col: 3, req: ["f2"], d: D("termodinamica") },
+      { id: "mf", t: "Mecânica dos fluidos", col: 3, req: ["f2", "c2"], d: D("mecanica-dos-fluidos") }
     ] },
     { id: "mat-medio", t: "Matemática · ensino médio e vestibular", s: "Da matemática básica à geometria analítica, na ordem em que um assunto apoia o outro.", cols: ["Base", "Funções", "Geometria", "Álgebra", "Contagem e dados"], n: [
       { id: "mb", t: "Matemática básica", col: 0, d: D("pre-calculo") },
@@ -586,6 +594,7 @@
   function mapa(T) {
     var W = 1000, H = 440, nc = T.cols.length, por = {}, ix = {};
     T.n.forEach(function (x) { (por[x.col] = por[x.col] || []).push(x); });
+    for (var q in por) H = Math.max(H, 110 + por[q].length * 66);  // coluna cheia ganha altura em vez de espremer os rótulos
     T.n.forEach(function (x) { var L = por[x.col], k = L.indexOf(x); x.x = 110 + x.col * (W - 220) / (nc - 1); x.y = 70 + (k + 0.5) * (H - 110) / L.length + (x.col % 2 ? 14 : -14); ix[x.id] = x; });
     var dep = {}; T.n.forEach(function (x) { (x.req || []).forEach(function (r) { dep[r] = (dep[r] || 0) + 1; }); });
     var cor = { fisica: "#B9A2FF", matematica: "#F59A72", observacao: "#6FB6EE" }, h = "";

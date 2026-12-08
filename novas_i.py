@@ -20,6 +20,32 @@ for _x in PT_PLANO.values():
         if _d: _m["aulas"] = _d["aulas"]; _m["resumo"] = _d.get("resumo", "")
     _x["modulos"] = [_m for _m in _x["modulos"] if _m["aulas"]]  # 08/12: disciplina nova só aparece quando o conteúdo existe
 
+# 08/12 (noite): "melhore a diagramação da escrita matemática… como fica no LaTeX". As aulas escrevem a matemática em TeX
+# (\( \) inline, \[ \] em destaque) e aqui tudo vira HTML do KaTeX na geração (sem JS no navegador; só o CSS e as fontes em katex/).
+import subprocess
+_KATEX = os.path.expanduser("~/.local/share/katex-build/node_modules/katex/dist/")
+_TEX_RE = re.compile(r"\\\((.+?)\\\)|\\\[(.+?)\\\]", re.S)
+def _pt_tex_tudo():
+    pend, strs = {}, []
+    def anda(x, dono, k):
+        if isinstance(x, str):
+            if "\\(" in x or "\\[" in x:
+                strs.append((dono, k))
+                for m in _TEX_RE.finditer(x): pend.setdefault((m.group(1) or m.group(2), bool(m.group(2))), str(len(pend)))
+        elif isinstance(x, dict):
+            for kk in list(x): anda(x[kk], x, kk)
+        elif isinstance(x, list):
+            for i in range(len(x)): anda(x[i], x, i)
+    for x in PT_PLANO.values():
+        for m in x["modulos"]: anda(m["aulas"], None, None)
+    if not pend: return
+    r = subprocess.run([os.path.expanduser("~/.local/node/bin/node"), AQUI + "/plataforma_teste/katex_render.js"], input=json.dumps({v: [t, d] for (t, d), v in pend.items()}), capture_output=True, text=True, check=True)
+    html_ = json.loads(r.stdout)
+    sub = lambda m: html_[pend[(m.group(1) or m.group(2), bool(m.group(2)))]]
+    for dono, k in strs: dono[k] = _TEX_RE.sub(sub, dono[k])
+    print("plataforma-teste: %d fórmulas TeX renderizadas com KaTeX" % len(pend))
+_pt_tex_tudo()
+
 def _pt_pontos(chave, n):
     """Uma estrela por aula, num traçado ondulado pelo céu do cartão (200 × 92), sempre igual para o mesmo curso."""
     r = random.Random(chave)
@@ -62,7 +88,7 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     h = re.sub(r'<meta name="description"[^>]*>', "", h)
     h = h.replace("</head>", '<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">'
                   '<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" rel="stylesheet">'
-                  '<link rel="stylesheet" href="%spt.css?v=%s"></head>' % (raiz, _PT_V), 1)
+                  '<link rel="stylesheet" href="%skatex/katex.min.css"><link rel="stylesheet" href="%spt.css?v=%s"></head>' % (raiz, raiz, _PT_V), 1)
     h = re.sub(r"(<body[^>]*>)", r'\1<div class="pt-faixa">Versão de teste · gratuita · entre com o Google</div>', h, count=1)
     nav = "".join('<span class="pt-nav-g">%s</span>' % g + "".join('<a class="%s" href="%s%s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>%s</a>' % ("on" if k == aba else "", raiz, u, _PT_ICO[k], n) for k, u, n in itens) for g, itens in _PT_NAV)
     nav += '<div class="pt-orion"><span class="rot">Monitor · em breve</span><b>Pergunte ao <span>Órion</span></b><p>Dúvida no exercício? O monitor explica o passo e encaminha ao professor.</p></div>'
@@ -90,8 +116,11 @@ def _pt_materia(a):
     if a.get("intro"): h.append('<p class="intro">%s</p>' % a["intro"])
     for k, sec in enumerate(a["secoes"]):
         h.append('<h2 id="s%d">%s</h2>' % (k + 1, sec["h"])); h += ["<p>%s</p>" % p for p in sec["p"]]
+        for fg in a.get("figs", []):  # 08/12 (noite): ilustrações SVG da aula, depois da seção indicada
+            if fg.get("s", 0) == k and "<script" not in fg.get("svg", ""):
+                h.append('<figure class="fig">%s<figcaption>%s</figcaption></figure>' % (fg["svg"], fg.get("leg", "")))
     if a.get("formulas"):
-        h.append('<div class="box fx"><span class="rot">Fórmulas-chave</span><ul>%s</ul></div>' % "".join('<li><span class="f">%s</span><small>%s</small></li>' % (f["f"], f.get("d", "")) for f in a["formulas"]))
+        h.append('<div class="box fx"><span class="rot">Fórmulas-chave</span><ul>%s</ul></div>' % "".join('<li>%s<small>%s</small></li>' % (('<div class="fx-f">%s</div>' if "katex" in f["f"] else '<span class="f">%s</span>') % f["f"], f.get("d", "")) for f in a["formulas"]))
     for k, x in enumerate(a.get("exemplos", [])):
         h.append('<div class="box ex"><span class="rot">Exemplo resolvido %d</span><p>%s</p><details><summary>Ver a resolução</summary><p>%s</p></details></div>' % (k + 1, x["q"], x["r"]))
     if a.get("erros"):
@@ -154,6 +183,9 @@ def plataforma_teste():
     if os.path.isdir(PT_DIR): shutil.rmtree(PT_DIR)  # a pasta é só desta parte; limpa páginas de estruturas antigas
     os.makedirs(PT_DIR)
     for f in ("pt.css", "pt.js"): shutil.copy(AQUI + "/plataforma_teste/" + f, PT_DIR + f)
+    os.makedirs(PT_DIR + "katex/fonts")  # KaTeX servido daqui (só woff2), sem depender de CDN
+    shutil.copy(_KATEX + "katex.min.css", PT_DIR + "katex/katex.min.css")
+    for g in glob.glob(_KATEX + "fonts/*.woff2"): shutil.copy(g, PT_DIR + "katex/fonts/")
     open(PT_DIR + "cursos.js", "w", encoding="utf-8").write("window.PT_CURSOS=%s;" % json.dumps(PT_CURSOS, ensure_ascii=False, separators=(",", ":")))  # 08/12: uma vez em cache, não repetido em cada página
     json.dump(_pt_biblio(), open(PT_DIR + "biblio.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     def grava(rel, html_):

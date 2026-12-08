@@ -63,3 +63,20 @@ Cada disciplina vira um arquivo `conteudo/<slug>.json`, lido por `novas_i.py` e 
   - `artigo`/`dados`: artigos revisados por pares (com DOI) ou NASA/ESA/ESO/BIPM/NIST/CODATA/IAU.
   - **Toda url precisa ser conferida (abrir a página e ver que existe e é do assunto). Se não conseguir conferir, deixe sem url.** Nunca Wikipédia, blog ou vídeo de canal.
 - Mantenha `le` (leitura principal, 1 linha) e `video: ""`.
+
+## Revisão 08/12 (noite) · ilustrações e revisão
+- **Campo novo `figs`** em cada aula: 1 a 2 ilustrações SVG que expliquem de verdade (diagrama de forças, circuito, gráfico de função com eixos e escala, órbita, raio de luz numa lente, histograma, malha de iteração…). Formato:
+  `{"s": 0, "svg": "<svg viewBox=\"0 0 640 300\" ...>...</svg>", "leg": "Legenda de 1 frase que diz o que olhar."}` — `s` = índice (0-based) da seção depois da qual a figura entra.
+- Regras do SVG: `viewBox` com largura 640 (altura 220–360), sem width/height fixos, fundo transparente, sem <script>, sem imagens externas, sem <style>, sem fontes externas. Traço principal `#1B1726` 1.5px; destaque roxo `#8762F3`; secundárias `#E0663F` (laranja) e `#2E7FC4` (azul); preenchimentos leves com fill-opacity ≤ 0.15; texto `font-family="Space Grotesk, sans-serif"` 13–14px `fill="#2A2732"`; setas com <marker>. Estilo minimalista, linhas finas, muito respiro. Gráficos de função: gere os pontos do path com Python (valores corretos), eixos rotulados.
+- Confira cada SVG: parseie com `xml.etree.ElementTree.fromstring` e (se possível) renderize com `rsvg-convert`/`cairosvg` para ver se está legível. Nada de texto sobreposto.
+- **Revisão**: refaça em Python as contas dos exemplos, exercícios e questões; corrija erros. Aulas com menos de 1000 palavras somando as seções: aprofunde até ~1100–1300 (mais intuição, mais uma aplicação, mais um passo da dedução). Não mude a quantidade nem a ordem das aulas.
+
+## Revisão 08/12 (noite) · matemática em LaTeX (OBRIGATÓRIO)
+O Bruno pediu a escrita matemática "como fica no LaTeX". Toda matemática passa a ser TeX, renderizada com KaTeX na geração do site.
+- Inline: `\(...\)`  ·  Em destaque (bloco): `\[...\]`. Nunca use `$`. Nada de `<span class="f">` nem de `<sub>/<sup>`/Unicode para matemática.
+- Em JSON a barra é escapada (`\\(`), mas escrevendo com Python `json.dump` basta usar strings Python normais: `r"\(\nabla^2 f\)"`.
+- `formulas[].f`: TeX em bloco, ex.: `r"\[\nabla^2 f=\frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial f}{\partial r}\right)+\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial f}{\partial\theta}\right)+\frac{1}{r^2\sin^2\theta}\frac{\partial^2 f}{\partial\varphi^2}\]"`.
+- Use `\frac`, `\sqrt`, `\int_a^b`, `\sum`, `\lim_{x\to a}`, `\vec{F}`, `\mathbf{}`, `\,\mathrm{m/s}` para unidades (`\mathrm{}` com espaço fino), `\operatorname{sen}` para seno em português (e `\cos`, `\ln`, `\log`, `\tan` → `\operatorname{tg}`), vírgula decimal como `{,}` (ex.: `9{,}8`).
+- Fórmula longa (mais de ~60 caracteres) vai em `\[...\]`, nunca inline. Dentro de \[ \] pode usar `\begin{aligned}...\end{aligned}` para quebrar em linhas.
+- Questões, alternativas, cards, exemplos, exercícios e comentários também em TeX.
+- Teste cada string com KaTeX: `~/.local/node/bin/node /Users/porciuncula/Desktop/BRUNO/estrela-negra/site/plataforma_teste/katex_check.js ARQ.json` (lista as fórmulas que não compilam). Corrija até dar 0 erros.

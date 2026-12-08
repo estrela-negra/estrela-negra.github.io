@@ -455,3 +455,17 @@ CURSOS["matematica"]["livros"] += [
     ("Cálculo Numérico: aspectos teóricos e computacionais", "Márcia A. G. Ruggiero e Vera L. R. Lopes", "Pearson", "O livro de cálculo numérico mais usado no Brasil."),
     ("Análise Numérica", "Richard L. Burden e J. Douglas Faires", "Cengage", "Métodos numéricos com algoritmos e análise de erro."),
 ]
+# 08/12 (noite): mais disciplinas (Engenharia e Astronomia avançada)
+_ins("fisica", "Física moderna · Física IV", "Circuitos elétricos", "2º e 3º ano")
+_ins("fisica", "Física moderna · Física IV", "Termodinâmica", "2º ano")
+_ins("fisica", "Física moderna · Física IV", "Mecânica dos fluidos", "3º ano")
+_ins("observacao", None, "Relatividade geral e ondas gravitacionais", "Avançado")
+CURSOS["fisica"]["livros"] += [
+    ("Fundamentos de Circuitos Elétricos", "Charles K. Alexander e Matthew N. O. Sadiku", "AMGH", "O livro de circuitos das engenharias, com muitos exemplos."),
+    ("Termodinâmica", "Yunus A. Çengel e Michael A. Boles", "AMGH", "Termodinâmica para engenharia, com tabelas e ciclos."),
+    ("Introdução à Mecânica dos Fluidos", "Robert W. Fox, Alan T. McDonald e Philip J. Pritchard", "LTC", "Mecânica dos fluidos clássica das engenharias."),
+]
+CURSOS["observacao"]["livros"] += [
+    ("Gravity: an introduction to Einstein's general relativity", "James B. Hartle", "Addison-Wesley", "Relatividade geral com a física primeiro e a matemática na medida."),
+    ("A First Course in General Relativity", "Bernard Schutz", "Cambridge", "Introdução clássica, de tensores a ondas gravitacionais."),
+]
