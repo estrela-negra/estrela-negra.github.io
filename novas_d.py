@@ -12,7 +12,7 @@ def cabeca(t, d, u, img, tipo, raiz, ativo, ld=""):
     if ADS_ON:
         h = h.replace("data-en-analytics ", 'data-en-analytics data-ads="1" ', 1)
         ads = '<meta name="google-adsense-account" content="%s"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" crossorigin="anonymous"></script>' % (ADS_PUB, ADS_PUB)
-    return h.replace("</head>", '<meta name="theme-color" content="#0A090E"><link rel="stylesheet" href="%sassets/ux.css"><script src="%sassets/ux.js" defer data-raiz="%s"></script><script src="%sassets/visitas.js" defer></script><script src="%sassets/idioma.js"></script>%s</head>' % (raiz, raiz, raiz, raiz, raiz, ads), 1)
+    return h.replace("</head>", '<meta name="theme-color" content="#0A090E"><link rel="stylesheet" href="%sassets/ux.css"><script src="%sassets/ux.js" defer data-raiz="%s"></script><script src="%sassets/visitas.js" defer></script><script src="%sassets/paginacao.js" defer></script><script src="%sassets/idioma.js"></script>%s</head>' % (raiz, raiz, raiz, raiz, raiz, raiz, ads), 1)
 def rodape(raiz):
     lk = lambda lst: "".join('<a href="%s%s">%s</a>' % (raiz, k, n) for k, n in lst)
     c1 = ([("noticias/", "Notícias")] if (JORNAL or MATERIAS) else []) + ([("jornal/", "Jornal diário")] if JORNAL else []) + ([("materias/", "Matérias")] if MATERIAS else []) + [("episodios/", "Episódios"), ("podcast/", "Podcast"), ("fotos/", "Fotos do céu")]
@@ -25,7 +25,7 @@ def ux_final():
     if ADS_ON: open(OUT + "ads.txt", "w").write("google.com, %s, DIRECT, f08c47fec0942fa0\n" % ADS_PUB.replace("ca-", "", 1))
     elif os.path.exists(OUT + "ads.txt"): os.remove(OUT + "ads.txt")
     os.makedirs(OUT + "assets", exist_ok=True)
-    for f in ("ux.css", "ux.js", "visitas.js", "idioma.js"): shutil.copy(AQUI + "/comunidade/" + f, OUT + "assets/" + f)
+    for f in ("ux.css", "ux.js", "visitas.js", "idioma.js", "paginacao.js"): shutil.copy(AQUI + "/comunidade/" + f, OUT + "assets/" + f)
     # ---- índice da busca: lê as páginas geradas (título + descrição) e classifica pelo caminho
     CAT = (("jornal/", "Notícia", 3), ("materias/", "Matéria", 4), ("fotos/", "Foto do céu", 1), ("ferramentas/", "Ferramenta", 3), ("estudos/", "Estudos", 3), ("glossario/", "Glossário", 2), ("missoes/", "Missões", 2), ("ceu/", "Céu", 3))
     FORA = ("links/", "privacidade/", "404")
