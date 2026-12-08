@@ -625,7 +625,7 @@ def _data_fc(x):
     except Exception:
         return datetime.date(2026, 11, 1)
 _hoje = datetime.date.today()
-GAL = sorted(zip(FOTOS, cards), key=lambda t: _data_fc(t[0]), reverse=True)  # todas as fotos, a de data mais recente primeiro
+GAL = sorted([t for t in zip(FOTOS, cards) if _data_fc(t[0]) <= _hoje], key=lambda t: (_data_fc(t[0]), -t[0].get("tela", 0)), reverse=True)  # só as que já saíram (Bruno 08/12: "atualize as fotos por dia"); carrossel na ordem das telas  # todas as fotos, a de data mais recente primeiro
 h = [cabeca("Fotos do céu · Estrela Negra", "Fotos dos telescópios James Webb, Hubble, ESO e outros, explicadas.", URL + "fotos/", OG["fotos"], "website", "../", "fotos/")]
 h.append('<div class="w"><section class="hero" style="min-height:420px"><div><span class="rot">James Webb · Hubble · ESO</span><h1 class="marca-h" style="font-size:84px">Fotos<br><span>do céu</span></h1><p>As imagens mais bonitas dos telescópios, explicadas: o que é cada parte, a que distância está e o que as cores querem dizer.</p></div><div class="img foto" style="background-image:url(../img/fotos_tarantula.jpg)"><span class="cred">Nebulosa da Tarântula · NASA, ESA, CSA, STScI (James Webb)</span></div></section></div></div>')
 h.append('<div class="w"><section class="lista"><span class="rot">Galeria</span><h2 class="tit2">Uma foto por dia, <span style="color:var(--rx)">explicada</span></h2><div class="filtros" data-alvo=".g3 .foto"><button class="on" data-f="">Todas</button><button data-f="WEBB">James Webb</button><button data-f="HUBBLE">Hubble</button><button data-f="ESO">ESO</button><button data-f="CHANDRA">Chandra</button></div><div class="g3">%s</div></section></div>' % "".join(c_ for _, c_ in GAL) + FILT_JS)
