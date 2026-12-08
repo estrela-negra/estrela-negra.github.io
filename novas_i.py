@@ -45,9 +45,10 @@ _PT_ICO = {  # ícones de traço (24 × 24)
     "inicio": "M4 11l8-7 8 7v9h-5v-6H9v6H4z", "ranking": "M8 21h8M12 17v4M6 4h12v4a6 6 0 0 1-12 0zM6 6H3a3 3 0 0 0 3 4M18 6h3a3 3 0 0 1-3 4",
     "conquistas": "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z", "plano": "M4 5h16v15H4zM4 9h16M9 3v4M15 3v4",
     "disciplinas": "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4", "questoes": "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z",
-    "flashcards": "M3 7h13v13H3zM8 4h13v13", "bibliografia": "M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.8-1 3.2 15.4-3.8.9z", "cursos": "M3 7h18l-2 13H5zM8 7a4 4 0 0 1 8 0"}
-_PT_NAV = (("Início", (("inicio", "", "Resumo"), ("ranking", "ranking/", "Ranking"), ("conquistas", "conquistas/", "Conquistas"))),
-           ("Estudo", (("plano", "plano/", "Plano de estudos"), ("disciplinas", "disciplinas/", "Disciplinas"), ("questoes", "questoes/", "Questões"),
+    "flashcards": "M3 7h13v13H3zM8 4h13v13", "bibliografia": "M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.8-1 3.2 15.4-3.8.9z", "cursos": "M3 7h18l-2 13H5zM8 7a4 4 0 0 1 8 0",
+    "trilhas": "M5 18l5-7 4 4 5-9M5 18h.01M10 11h.01M14 15h.01M19 6h.01", "desempenho": "M4 20V10M10 20V4M16 20v-7M22 20H2"}
+_PT_NAV = (("Início", (("inicio", "", "Resumo"), ("desempenho", "desempenho/", "Meu desempenho"), ("ranking", "ranking/", "Ranking"), ("conquistas", "conquistas/", "Conquistas"))),
+           ("Estudo", (("trilhas", "trilhas/", "Trilhas"), ("plano", "plano/", "Plano de estudos"), ("disciplinas", "disciplinas/", "Disciplinas"), ("questoes", "questoes/", "Questões"),
                        ("flashcards", "flashcards/", "Flashcards"), ("bibliografia", "bibliografia/", "Bibliografia"))),
            ("Loja", (("cursos", "cursos/", "Cursos"),)))
 
@@ -130,6 +131,8 @@ def plataforma_teste():
     grava("questoes/", _pt_pagina("questoes", "../", "../../", "Questões", "questoes"))
     grava("flashcards/", _pt_pagina("flashcards", "../", "../../", "Flashcards", "flashcards"))
     grava("ranking/", _pt_pagina("ranking", "../", "../../", "Ranking", "ranking"))
+    grava("trilhas/", _pt_pagina("trilhas", "../", "../../", "Trilhas", "trilhas"))
+    grava("desempenho/", _pt_pagina("desempenho", "../", "../../", "Meu desempenho", "desempenho"))
     banco = {}
     for c, x in PT_PLANO.items():
         n = 0

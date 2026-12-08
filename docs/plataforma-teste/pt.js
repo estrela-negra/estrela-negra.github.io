@@ -524,6 +524,122 @@
     r.innerHTML = L.slice(0, 9).join("") || '<p class="vazio">Nada encontrado.</p>'; r.hidden = false;
   }
 
+  // ---------- Trilhas: mapas de constelação com pré-requisitos (estrutura inspirada em plataformas de vestibular, conteúdo nosso)
+  function D(c, mi) { return { c: c, mi: mi }; }
+  var TRILHAS = [
+    { id: "engenharia", t: "Engenharia · ciclo básico", s: "Os quatro primeiros semestres de qualquer engenharia: cálculo, álgebra, física com laboratório, estatística e métodos numéricos.", cols: ["1º semestre", "2º semestre", "3º semestre", "4º semestre"], n: [
+      { id: "pc", t: "Pré-cálculo", col: 0, d: D("matematica", 0) },
+      { id: "ff", t: "Fundamentos de física", col: 0, d: D("fisica", 0) },
+      { id: "c1", t: "Cálculo I", col: 0, req: ["pc"], d: D("matematica", 1) },
+      { id: "ga", t: "Geometria analítica e álgebra linear", col: 1, req: ["pc"], d: D("matematica", 3) },
+      { id: "c2", t: "Cálculo II e III", col: 1, req: ["c1"], d: D("matematica", 2) },
+      { id: "f1", t: "Física I · Mecânica", col: 1, req: ["c1", "ff"], d: D("fisica", 1) },
+      { id: "l1", t: "Física experimental I", col: 1, req: ["f1"] },
+      { id: "pe", t: "Probabilidade e estatística", col: 2, req: ["c1"] },
+      { id: "edo", t: "Equações diferenciais", col: 2, req: ["c2", "ga"], d: D("matematica", 4) },
+      { id: "f2", t: "Física II · Ondas e calor", col: 2, req: ["f1", "c2"], d: D("fisica", 2) },
+      { id: "l2", t: "Física experimental II", col: 2, req: ["l1", "f2"] },
+      { id: "f3", t: "Física III · Eletromagnetismo", col: 3, req: ["f1", "c2"], d: D("fisica", 3) },
+      { id: "l3", t: "Física experimental III", col: 3, req: ["l2", "f3"] },
+      { id: "cn", t: "Cálculo numérico", col: 3, req: ["c1", "ga"] }
+    ] },
+    { id: "mat-medio", t: "Matemática · ensino médio e vestibular", s: "Da matemática básica à geometria analítica, na ordem em que um assunto apoia o outro.", cols: ["Base", "Funções", "Geometria", "Álgebra", "Contagem e dados"], n: [
+      { id: "mb", t: "Matemática básica", col: 0 },
+      { id: "cj", t: "Conjuntos", col: 0, req: ["mb"] },
+      { id: "fn", t: "Funções (1º e 2º grau)", col: 1, req: ["cj"], d: D("matematica", 0) },
+      { id: "md", t: "Módulo", col: 1, req: ["fn"] },
+      { id: "el", t: "Exponencial e logaritmo", col: 1, req: ["fn"], d: D("matematica", 0) },
+      { id: "tg", t: "Trigonometria", col: 2, req: ["fn"], d: D("matematica", 0) },
+      { id: "gp", t: "Geometria plana", col: 2, req: ["mb"] },
+      { id: "ge", t: "Geometria espacial", col: 2, req: ["gp"] },
+      { id: "gan", t: "Geometria analítica", col: 2, req: ["fn", "gp"], d: D("matematica", 0) },
+      { id: "sq", t: "Sequências e progressões", col: 3, req: ["fn"] },
+      { id: "mx", t: "Matrizes e sistemas lineares", col: 3, req: ["mb"], d: D("matematica", 3) },
+      { id: "cp", t: "Complexos e polinômios", col: 3, req: ["fn", "tg"] },
+      { id: "ac", t: "Análise combinatória", col: 4, req: ["mb"] },
+      { id: "pr", t: "Probabilidade", col: 4, req: ["ac"] },
+      { id: "es", t: "Estatística", col: 4, req: ["mb"] }
+    ] },
+    { id: "fis-medio", t: "Física · ensino médio e vestibular", s: "Mecânica primeiro; depois calor, ondas, eletricidade e física moderna.", cols: ["Mecânica", "Energia e gravitação", "Calor e fluidos", "Ondas e óptica", "Eletricidade e moderna"], n: [
+      { id: "ci", t: "Cinemática", col: 0, d: D("fisica", 0) },
+      { id: "vt", t: "Vetores", col: 0, d: D("fisica", 0) },
+      { id: "dn", t: "Leis de Newton", col: 0, req: ["ci", "vt"], d: D("fisica", 0) },
+      { id: "en", t: "Trabalho e energia", col: 1, req: ["dn"], d: D("fisica", 0) },
+      { id: "qm", t: "Impulso e quantidade de movimento", col: 1, req: ["dn"], d: D("fisica", 1) },
+      { id: "gr", t: "Gravitação", col: 1, req: ["dn"], d: D("fisica", 1) },
+      { id: "hd", t: "Hidrostática", col: 2, req: ["dn"], d: D("fisica", 2) },
+      { id: "tm", t: "Termologia e calorimetria", col: 2, d: D("fisica", 2) },
+      { id: "td", t: "Termodinâmica", col: 2, req: ["tm", "en"], d: D("fisica", 2) },
+      { id: "on", t: "Ondulatória e som", col: 3, req: ["en"], d: D("fisica", 2) },
+      { id: "op", t: "Óptica geométrica", col: 3, req: ["on"] },
+      { id: "el", t: "Eletrostática", col: 4, req: ["dn"], d: D("fisica", 3) },
+      { id: "ed", t: "Eletrodinâmica", col: 4, req: ["el"], d: D("fisica", 3) },
+      { id: "mg", t: "Magnetismo e indução", col: 4, req: ["ed"], d: D("fisica", 3) },
+      { id: "fm", t: "Física moderna", col: 4, req: ["on", "mg"], d: D("fisica", 4) }
+    ] }
+  ];
+  function noStatus(x) {
+    if (!x.d || !C[x.d.c] || !C[x.d.c].modulos[x.d.mi]) return { st: "breve", p: 0 };
+    var m = C[x.d.c].modulos[x.d.mi], f = discFeitas(x.d.c, x.d.mi);
+    return { st: f >= m.n ? "feita" : f ? "andando" : "aberta", p: f / m.n, u: discUrl(x.d.c, x.d.mi), c: x.d.c };
+  }
+  function mapa(T) {
+    var W = 1000, H = 440, nc = T.cols.length, por = {}, ix = {};
+    T.n.forEach(function (x) { (por[x.col] = por[x.col] || []).push(x); });
+    T.n.forEach(function (x) { var L = por[x.col], k = L.indexOf(x); x.x = 90 + x.col * (W - 180) / (nc - 1); x.y = 70 + (k + 0.5) * (H - 110) / L.length + (x.col % 2 ? 14 : -14); ix[x.id] = x; });
+    var dep = {}; T.n.forEach(function (x) { (x.req || []).forEach(function (r) { dep[r] = (dep[r] || 0) + 1; }); });
+    var cor = { fisica: "#B9A2FF", matematica: "#F59A72", observacao: "#6FB6EE" }, h = "";
+    // estrelas de fundo, fixas por trilha
+    var sd = T.id.length * 97; function rnd() { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }
+    for (var i = 0; i < 70; i++) h += '<circle cx="' + (rnd() * W).toFixed(0) + '" cy="' + (rnd() * H).toFixed(0) + '" r="' + (rnd() * 1.1 + .3).toFixed(1) + '" fill="#fff" opacity="' + (rnd() * .35 + .1).toFixed(2) + '"/>';
+    T.cols.forEach(function (c, k) { h += '<text x="' + (90 + k * (W - 180) / (nc - 1)) + '" y="26" class="mp-col">' + esc(c.toUpperCase()) + "</text>"; });
+    T.n.forEach(function (x) { (x.req || []).forEach(function (r) { var a = ix[r]; if (!a) return; var ok = noStatus(a).st === "feita"; h += '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + x.x + '" y2="' + x.y + '" class="mp-l' + (ok ? " ok" : "") + '"/>'; }); });
+    T.n.forEach(function (x) {
+      var s = noStatus(x), r = 5 + Math.min(4, dep[x.id] || 0) * 1.6, c = s.c ? cor[s.c] : "#6E6A78", g = "";
+      if (s.st !== "breve") g += '<circle cx="' + x.x + '" cy="' + x.y + '" r="' + (r + 9) + '" fill="' + c + '" opacity=".16"/>';
+      if (s.st === "andando") g += '<circle cx="' + x.x + '" cy="' + x.y + '" r="' + (r + 4) + '" fill="none" stroke="' + c + '" stroke-width="1.5" stroke-dasharray="' + (2 * Math.PI * (r + 4) * s.p).toFixed(1) + ' 999" transform="rotate(-90 ' + x.x + " " + x.y + ')"/>';
+      g += '<circle cx="' + x.x + '" cy="' + x.y + '" r="' + r + '" fill="' + (s.st === "breve" ? "none" : s.st === "feita" ? "#fff" : c) + '" stroke="' + (s.st === "breve" ? "#6E6A78" : c) + '" stroke-width="1.4"/>';
+      var lb = x.t.length > 26 ? x.t.replace(/^(.{0,24}\S*)\s(.*)$/, "$1|$2").split("|") : [x.t];
+      g += lb.map(function (t, k) { return '<text x="' + x.x + '" y="' + (x.y + r + 17 + k * 14) + '" class="mp-t' + (s.st === "breve" ? " br" : "") + '">' + esc(t) + "</text>"; }).join("");
+      h += s.u ? '<a href="' + s.u + '"><title>' + esc(x.t) + "</title>" + g + "</a>" : '<g><title>' + esc(x.t) + " · em breve</title>" + g + "</g>";
+    });
+    return '<div class="mapa"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Mapa de pré-requisitos: ' + esc(T.t) + '">' + h + "</svg></div>";
+  }
+  function trilhas() {
+    trilha([["Início", R], ["Estudo"], ["Trilhas"]]);
+    var q = QS.get("t"), T = TRILHAS.filter(function (x) { return x.id === q; })[0] || TRILHAS[0];
+    var dep = {}; T.n.forEach(function (x) { (x.req || []).forEach(function (r) { dep[r] = (dep[r] || 0) + 1; }); });
+    var nome = {}; T.n.forEach(function (x) { nome[x.id] = x.t; });
+    var abertas = T.n.filter(function (x) { return noStatus(x).st !== "breve"; }).length;
+    main.innerHTML = '<div class="pt-topo"><div><h2>Trilhas</h2><p>Cada estrela é uma disciplina; cada linha, um pré-requisito. Estrelas maiores sustentam mais disciplinas adiante. Estrelas vazias ainda estão em produção.</p></div></div>'
+      + '<div class="filtros tri-ab">' + TRILHAS.map(function (x) { return '<a href="?t=' + x.id + '" class="' + (x === T ? "on" : "") + '">' + esc(x.t.split(" · ")[0]) + "<small>" + esc(x.t.split(" · ")[1] || "") + "</small></a>"; }).join("") + "</div>"
+      + '<div class="tri-cab"><h3>' + esc(T.t) + "</h3><p>" + esc(T.s) + "</p><small>" + abertas + " de " + T.n.length + ' disponíveis na versão de teste</small><div class="leg"><span><i class="lg-a"></i>Disponível</span><span><i class="lg-f"></i>Concluída</span><span><i class="lg-b"></i>Em breve</span></div></div>'
+      + mapa(T)
+      + T.cols.map(function (c, k) {
+        return '<section class="tri-col"><h4>' + esc(c) + "</h4>" + T.n.filter(function (x) { return x.col === k; }).map(function (x) {
+          var s = noStatus(x), req = (x.req || []).map(function (r) { return nome[r]; }).join(", ");
+          var inner = '<div><b>' + esc(x.t) + "</b><small>" + (req ? "Antes: " + esc(req) : "Sem pré-requisito") + (dep[x.id] ? " · base para " + pl(dep[x.id], "disciplina") : "") + "</small></div>"
+            + (s.st === "breve" ? '<span class="tp">Em breve</span>' : '<span class="tri-p"><span class="p"><i style="width:' + Math.round(100 * s.p) + '%"></i></span>' + Math.round(100 * s.p) + "%</span>");
+          return s.u ? '<a class="tri-i a-' + s.c + '" href="' + s.u + '">' + inner + "</a>" : '<div class="tri-i br">' + inner + "</div>";
+        }).join("") + "</section>";
+      }).join("");
+  }
+
+  // ---------- Meu desempenho (acertos por disciplina e por aula)
+  function desempenho() {
+    trilha([["Início", R], ["Meu desempenho"]]);
+    var o = LS(), tq = 0, tok = 0, por = {}, fracas = [];
+    for (var k in o.resp) { var r = o.resp[k], p = k.split("-"), c = p[0], i = +p[1]; if (!C[c] || !C[c].aulas[i - 1]) continue; tq += r[0]; tok += r[1]; var mi = C[c].aulas[i - 1][2], key = c + ":" + mi; var d = por[key] = por[key] || { c: c, mi: mi, n: 0, ok: 0 }; d.n += r[0]; d.ok += r[1]; if (r[0] >= 2 && r[1] / r[0] < .6) fracas.push({ k: k, r: r }); }
+    var pct = tq ? Math.round(100 * tok / tq) : 0;
+    var h = '<div class="pt-topo"><div><h2>Meu desempenho</h2><p>Suas questões, aulas e revisões. Use a lista de assuntos fracos para decidir o que estudar de novo.</p></div></div>'
+      + '<div class="nums"><div class="num"><span class="rot">Aulas concluídas</span><b>' + total() + "</b><small>de " + ORD.reduce(function (s, c) { return s + C[c].aulas.length; }, 0) + '</small></div><div class="num"><span class="rot">Questões resolvidas</span><b>' + tq + "</b><small>" + o.dia.q + ' hoje</small></div><div class="num"><span class="rot">Taxa de acerto</span><b>' + (tq ? pct + "%" : "–") + "</b><small>" + tok + ' certas</small></div><div class="num"><span class="rot">Cards no baralho</span><b>' + Object.keys(o.cards).length + "</b><small>" + o.dia.cards + ' revisados hoje</small></div><div class="num"><span class="rot">Noites seguidas</span><b>' + noites() + "</b><small>estudando</small></div></div>";
+    var L = Object.keys(por).map(function (k) { return por[k]; });
+    h += '<section class="card dz"><h3>Acerto por disciplina</h3>' + (L.length ? L.map(function (d) { var p = Math.round(100 * d.ok / d.n); return '<a class="dz-l a-' + d.c + '" href="' + discUrl(d.c, d.mi) + '"><span><i class="dot"></i>' + esc(C[d.c].modulos[d.mi].t) + '</span><span class="dz-b"><i style="width:' + p + '%"></i></span><span class="dz-n"><b>' + p + "%</b><small>" + d.ok + " certas · " + (d.n - d.ok) + " erradas</small></span></a>"; }).join("") : '<p class="vazio">Ainda sem questões respondidas. Faça o teste rápido no fim de uma aula ou monte um exame em Questões.</p>') + "</section>";
+    h += '<div class="painel"><div class="c6"><section class="card"><h3>Assuntos para revisar</h3>' + (fracas.length ? fracas.slice(0, 8).map(function (x) { return '<a class="tarefa" href="' + R + "questoes/?aula=" + x.k + '"><span class="ok"></span><b>' + esc(aulaNome(x.k)) + "<small>" + x.r[1] + " de " + x.r[0] + " certas</small></b><span class=\"tag\">Refazer</span></a>"; }).join("") : '<p class="card-p">Nenhum assunto abaixo de 60% de acerto. Quando houver, ele aparece aqui com um atalho para refazer as questões.</p>') + "</section></div>"
+      + '<div class="c6"><section class="card"><h3>Evolução nos exames</h3>' + (o.hist.length ? '<div class="evo">' + o.hist.slice(-12).map(function (x) { var p = Math.round(100 * x.ok / x.n); return '<span title="' + esc(x.t + " · " + x.d) + '"><i style="height:' + Math.max(4, p) + '%"></i><small>' + p + "%</small></span>"; }).join("") + "</div>" : '<p class="card-p">Seus exames aparecem aqui, do mais antigo ao mais recente.</p>') + "</section></div></div>";
+    main.innerHTML = h;
+  }
+
   function disciplinas() {
     trilha([["Início", R], ["Disciplinas"]]);
     main.innerHTML = catalogo("Disciplinas");
@@ -612,7 +728,7 @@
     var grid = document.querySelector(".pt-grid");
     if (!eu) { lado.innerHTML = ""; grid.classList.add("so"); trilha([["Entrar"]]); return gate(); }
     if (PG === "aula") grid.classList.remove("so");
-    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, questoes: questoes, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, conquistas: conquistas }[PG] || inicio)();
+    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, trilhas: trilhas, desempenho: desempenho, questoes: questoes, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, conquistas: conquistas }[PG] || inicio)();
   }
 
   document.addEventListener("click", function (ev) {
