@@ -24,14 +24,15 @@ for _x in PT_PLANO.values():
 # (\( \) inline, \[ \] em destaque) e aqui tudo vira HTML do KaTeX na geração (sem JS no navegador; só o CSS e as fontes em katex/).
 import subprocess
 _KATEX = os.path.expanduser("~/.local/share/katex-build/node_modules/katex/dist/")
-_TEX_RE = re.compile(r"\\\((.+?)\\\)|\\\[(.+?)\\\]", re.S)
+_TEX_RE = re.compile(r"\\\((.+?)\\\)|\\\[(.+?)\\\]([.,;:](?!\d))?", re.S)  # pontuação logo depois de \] entra na fórmula, como no LaTeX
+def _tx(m): return (m.group(1), False) if m.group(1) is not None else (m.group(2) + ("\\," + m.group(3) if m.group(3) else ""), True)
 def _pt_tex_tudo():
     pend, strs = {}, []
     def anda(x, dono, k):
         if isinstance(x, str):
             if "\\(" in x or "\\[" in x:
                 strs.append((dono, k))
-                for m in _TEX_RE.finditer(x): pend.setdefault((m.group(1) or m.group(2), bool(m.group(2))), str(len(pend)))
+                for m in _TEX_RE.finditer(x): pend.setdefault(_tx(m), str(len(pend)))
         elif isinstance(x, dict):
             for kk in list(x): anda(x[kk], x, kk)
         elif isinstance(x, list):
@@ -41,7 +42,7 @@ def _pt_tex_tudo():
     if not pend: return
     r = subprocess.run([os.path.expanduser("~/.local/node/bin/node"), AQUI + "/plataforma_teste/katex_render.js"], input=json.dumps({v: [t, d] for (t, d), v in pend.items()}), capture_output=True, text=True, check=True)
     html_ = json.loads(r.stdout)
-    sub = lambda m: html_[pend[(m.group(1) or m.group(2), bool(m.group(2)))]]
+    sub = lambda m: html_[pend[_tx(m)]]
     for dono, k in strs: dono[k] = _TEX_RE.sub(sub, dono[k])
     print("plataforma-teste: %d fórmulas TeX renderizadas com KaTeX" % len(pend))
 import copy
