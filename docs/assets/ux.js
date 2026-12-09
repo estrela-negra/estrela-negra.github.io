@@ -100,12 +100,78 @@
     painel.classList.add("on"); H.style.overflow = "hidden"; vazio(dados ? "" : "Carregando o índice…"); entrada.value = ""; entrada.focus(); setTimeout(function () { entrada.focus(); }, 60);
   }
   function fechar() { if (painel) { painel.classList.remove("on"); H.style.overflow = ""; } }
-  if (nav) { var bt = el("button", "ux-bt", IC_LUPA); bt.type = "button"; bt.setAttribute("aria-label", "Buscar no site"); bt.title = "Buscar ( / )"; bt.onclick = abrir; var ref = nav.querySelector(":scope > .soc") || mm; nav.insertBefore(bt, ref || null); }
+  if (nav) { var bt = el("button", "ux-bt", IC_LUPA + "<span>Buscar</span><kbd>/</kbd>"); bt.type = "button"; bt.setAttribute("aria-label", "Buscar no site"); bt.title = "Buscar ( / )"; bt.onclick = abrir; var ref = nav.querySelector(":scope > .soc") || mm; nav.insertBefore(bt, ref || null); }
   D.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-ux-busca]"); if (t) { e.preventDefault(); abrir(); } });
   D.addEventListener("keydown", function (e) {
     var tag = (e.target.tagName || "").toLowerCase(), digitando = tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable;
     if (e.key === "Escape") { fechar(); if (mm) mm.open = false; if (mais) mais.open = false; }
     else if ((e.key === "/" && !digitando) || ((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K"))) { e.preventDefault(); abrir(); }
   });
+
+  /* ===== usabilidade geral (09/12/2026) ===== */
+  var MQ = window.matchMedia ? matchMedia("(max-width: 820px)") : null;
+  /* gaveta do celular: abre abaixo do topo, trava a rolagem do fundo e fecha ao escolher um link */
+  if (mm) {
+    var sm = mm.querySelector("summary");
+    var gavSync = function () {
+      if (sm) sm.setAttribute("aria-expanded", mm.open ? "true" : "false");
+      if (mm.open) { var nb = (D.querySelector(".nav") || mm).getBoundingClientRect().bottom; H.style.setProperty("--ux-gav", Math.max(0, Math.round(nb)) + "px"); }
+      H.classList.toggle("ux-gav-on", mm.open && (!MQ || MQ.matches));
+      if (sm) sm.setAttribute("aria-label", mm.open ? "Fechar menu" : "Abrir menu");
+    };
+    mm.addEventListener("toggle", gavSync); gavSync();
+    mm.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest(".gav a, .gav [data-ux-busca]"); if (a) mm.open = false; });
+    if (MQ && MQ.addEventListener) MQ.addEventListener("change", function () { if (!MQ.matches) mm.open = false; });
+  }
+
+  /* "você está em": seção do menu + página do subnav + título, só em páginas internas */
+  function cam(a) { try { return new URL(a.href, location.href).pathname.replace(/index\.html$/, ""); } catch (x) { return ""; } }
+  var aqui = location.pathname.replace(/index\.html$/, "");
+  var topOn = D.querySelector(".nav .menu > a.on"), subOn = D.querySelector(".subnav a.on");
+  var interna = topOn && cam(topOn) !== aqui && !(subOn && cam(subOn) === aqui);
+  if (interna) {
+    var tit = (D.querySelector("h1") || {}).textContent || D.title.split(" · ")[0];
+    tit = (tit || "").replace(/\s+/g, " ").trim();
+    var tr = el("nav", "ux-crumb"); tr.setAttribute("aria-label", "Você está em");
+    var partes = ['<a href="' + (RAIZ || "./") + '">Início</a>', '<a href="' + topOn.getAttribute("href") + '">' + esc(topOn.textContent) + "</a>"];
+    if (subOn && cam(subOn) !== cam(topOn)) partes.push('<a href="' + subOn.getAttribute("href") + '">' + esc(subOn.textContent) + "</a>");
+    if (tit) partes.push('<b aria-current="page">' + esc(tit) + "</b>");
+    tr.innerHTML = partes.join("<i aria-hidden=\"true\">/</i>");
+    var faixa = D.querySelector(".subnav-claro > .w");
+    if (!faixa) {
+      var sc = el("div", "subnav-claro ux-so-trilha"); faixa = el("div", "w"); sc.appendChild(faixa);
+      var tp = D.querySelector(".topo"); if (tp && tp.parentNode) tp.parentNode.insertBefore(sc, tp.nextSibling);
+    }
+    faixa.appendChild(tr);
+  }
+
+  /* "continue explorando": próximo passo no fim das páginas que terminavam sem um */
+  var PROX = {
+    "noticias/": [["episodios/", "Vídeos", "Episódios", "Cada tema explicado em vídeo, com transcrição e fontes."], ["ceu/", "Hoje à noite", "Céu de hoje", "Lua, planetas e pôr do sol na sua cidade."], ["estudos/", "Do começo", "Estudos", "Física, astronomia e matemática para entender as notícias."]],
+    "episodios/": [["materias/", "Para ler", "Matérias", "O tema de cada vídeo, aprofundado e com fonte."], ["podcast/", "Para ouvir", "Podcast", "O resumo da semana em áudio."], ["glossario/", "Termos", "Glossário", "As palavras da astronomia, explicadas."]],
+    "ceu/": [["fotos/", "Telescópios", "Fotos do céu", "Uma imagem por dia, explicada."], ["missoes/", "Calendário", "Missões e eventos", "Lançamentos, eclipses e chuvas de meteoros."], ["ferramentas/", "Calcule", "Ferramentas", "Distâncias, luz, Kepler e redshift na prática."]],
+    "estudos/": [["ferramentas/", "Na prática", "Ferramentas", "Calculadoras para testar o que você aprendeu."], ["glossario/", "Termos", "Glossário", "As palavras da astronomia, explicadas."], ["episodios/", "Vídeos", "Episódios", "Os temas do canal, com fontes."]],
+    "ferramentas/": [["estudos/", "Do começo", "Estudos", "A física por trás de cada calculadora."], ["ceu/", "Hoje à noite", "Céu de hoje", "O que dá para ver no céu da sua cidade."], ["glossario/", "Termos", "Glossário", "As palavras da astronomia, explicadas."]],
+    "sobre/": [["noticias/", "Todo dia", "Notícias", "A astronomia do dia, com fonte."], ["episodios/", "Vídeos", "Episódios", "Os temas do canal, com transcrição e fontes."], ["contato/", "Fale com a gente", "Contato", "Dúvidas, sugestões de tema e parcerias."]]
+  };
+  var rod = D.querySelector("footer.rod");
+  if (topOn && rod && !D.querySelector(".leia, .navv, .leia-g, .ux-404, .pod-volta")) {
+    var g = cam(topOn).replace(RAIZ ? new URL(RAIZ, location.href).pathname : "/", ""), sug = PROX[g];
+    if (sug) {
+      sug = sug.filter(function (x) { return new URL(RAIZ + x[0], location.href).pathname !== aqui; }).slice(0, 3);
+      var px = el("div", "w"), sec = el("section", "ux-prox");
+      sec.innerHTML = '<span class="rot">Continue explorando</span><div class="ux-prox-g">' + sug.map(function (x) { return '<a href="' + RAIZ + x[0] + '"><small>' + x[1] + "</small><b>" + x[2] + "</b><span>" + x[3] + "</span></a>"; }).join("") + "</div>";
+      px.appendChild(sec); rod.parentNode.insertBefore(px, rod);
+    }
+  }
+
+  /* aviso de cookies: o botão de voltar ao topo sobe e o fim da página não fica escondido */
+  function ck() {
+    var c = D.querySelector(".en-cookie"), h = c ? c.offsetHeight + 12 : 0;
+    H.style.setProperty("--ux-ckb", h + "px"); H.style.setProperty("--ux-ck", h + "px"); B.classList.toggle("ux-ck", !!c);
+  }
+  ck(); if ("MutationObserver" in window) new MutationObserver(ck).observe(B, { childList: true });
+  window.addEventListener("resize", ck);
+
   rolar();
 })();

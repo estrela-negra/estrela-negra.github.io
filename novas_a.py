@@ -8,33 +8,48 @@ _PR = lambda k: k in PRONTAS
 # chave para tirar o repositório do menu/rodapé (desligada a pedido do Bruno em 03/12/2026)
 REPO_NO_MENU = False  # 03/12/2026: o Bruno pediu o repositório de volta no menu mesmo vazio
 _MENU = lambda k: _PR(k) and not (k == "repositorio" and REPO_NO_MENU)
-GRUPOS = {"noticias/": ("noticias/", "jornal/", "materias/"), "ceu/": ("ceu/", "fotos/"), "estudos/": ("estudos/", "estudos/fisica/", "estudos/astronomia/", "estudos/matematica/", "estudos/formulas/")}  # itens do menu que juntam várias páginas (Bruno, 01/12/2026)
-SUBNAV = {"noticias/": [("noticias/", "Tudo"), ("jornal/", "Jornal diário"), ("materias/", "Matérias")], "ceu/": [("ceu/", "Céu de hoje"), ("fotos/", "Fotos do céu")], "estudos/": [("estudos/", "Visão geral"), ("estudos/fisica/", "Física"), ("estudos/astronomia/", "Astronomia"), ("estudos/matematica/", "Matemática"), ("estudos/formulas/", "Formulário")]}
+# ---- menu agrupado (09/12/2026, pedido do Bruno: "melhore toda a usabilidade do site, ele deve ficar mais bonito e mais intuitivo!")
+# Seis portas no topo, sem "Mais": cada uma abre uma seção, e o subnav claro mostra as páginas daquela seção. URLs não mudam.
+# A gaveta do celular mostra os mesmos grupos, com as páginas de cada um embaixo.
+def _secoes():
+    """[(chave do grupo, rótulo no topo, [(url, rótulo no subnav)])] na ordem do menu"""
+    s = []
+    if JORNAL or MATERIAS: s.append(("noticias/", "Notícias", [("noticias/", "Tudo")] + ([("jornal/", "Jornal diário")] if JORNAL else []) + ([("materias/", "Matérias")] if MATERIAS else [])))
+    s.append(("episodios/", "Episódios", [("episodios/", "Vídeos"), ("podcast/", "Podcast")]))
+    s.append(("ceu/", "Céu", [("ceu/", "Céu de hoje"), ("fotos/", "Fotos do céu")] + ([("missoes/", "Missões e eventos")] if _PR("missoes") else []) + ([("equipamentos/", "Equipamentos")] if COM_LOJA else [])))
+    if _PR("estudos"): s.append(("estudos/", "Estudos", [("estudos/", "Visão geral"), ("estudos/fisica/", "Física"), ("estudos/astronomia/", "Astronomia"), ("estudos/matematica/", "Matemática"), ("estudos/formulas/", "Formulário")] + ([("glossario/", "Glossário")] if _PR("glossario") else [])))
+    if _PR("ferramentas"): s.append(("ferramentas/", "Ferramentas", []))
+    s.append(("sobre/", "Sobre", [("sobre/", "O projeto")] + ([("fontes/", "Fontes")] if _PR("fontes") else []) + ([("repositorio/", "Repositório")] if _MENU("repositorio") else [])
+              + ([("perguntas/", "Perguntas")] if _PR("perguntas") else []) + [("discussoes/", "Discussões"), ("contato/", "Contato")]))
+    return s
+# calculados na hora (PRONTAS ganha "missoes"/"perguntas" mais abaixo neste arquivo)
+def _grupos(): return {g: tuple(k for k, _ in sub) for g, _, sub in _secoes() if sub}
+def _subnavs(): return {g: sub for g, _, sub in _secoes() if len(sub) > 1}
 def _grupo(ativo):
-    for g, ks in GRUPOS.items():
+    for g, ks in _grupos().items():
         if ativo in ks: return g
     return ativo
 def _menus(ativo):
-    princ = [("", "Início")] + ([("noticias/", "Notícias")] if (JORNAL or MATERIAS) else []) + [("episodios/", "Episódios"), ("podcast/", "Podcast")] \
-        + [("ceu/", "Céu")] + ([("ferramentas/", "Ferramentas")] if _PR("ferramentas") else []) + ([("estudos/", "Estudos")] if _PR("estudos") else []) + ([("perguntas/", "Perguntas")] if _PR("perguntas") else [])
-    mais = ([("equipamentos/", "Equipamentos")] if COM_LOJA else []) + [("discussoes/", "Discussões"), ("sobre/", "Sobre")] + ([("fontes/", "Fontes")] if _PR("fontes") else []) + ([("repositorio/", "Repositório")] if _MENU("repositorio") else []) \
-        + ([("glossario/", "Glossário")] if _PR("glossario") else []) + ([("missoes/", "Missões")] if _PR("missoes") else []) + [("contato/", "Contato")]
-    return princ, mais
+    """mantido para quem ainda chama: (itens do topo, itens extras)"""
+    return [("", "Início")] + [(g, n) for g, n, _ in _secoes()], []
 def subnav(ativo, raiz):
-    g = _grupo(ativo)
-    if g not in SUBNAV or ativo == "": return ""
-    return '<div class="w"><div class="subnav">%s</div></div>' % "".join('<a class="%s" href="%s%s">%s</a>' % ("on" if k == ativo else "", raiz, k, n) for k, n in SUBNAV[g])
+    g = _grupo(ativo); SB = _subnavs()
+    if g not in SB or ativo == "": return ""
+    # o /podcast/ é todo escuro e fica dentro do .topo: lá o subnav continua no escuro (classe extra = _subnav_fora não move)
+    cls = "subnav subnav-esc" if ativo == "podcast/" else "subnav"
+    return '<div class="w"><div class="%s">%s</div></div>' % (cls, "".join('<a class="%s" href="%s%s"%s>%s</a>' % ("on" if k == ativo else "", raiz, k, ' aria-current="page"' if k == ativo else "", n) for k, n in SB[g]))
 def cabeca(t, d, u, img, tipo, raiz, ativo, ld=""):
-    princ, mais = _menus(ativo)
-    ga = _grupo(ativo)
-    lk = lambda lst: "".join('<a class="%s" href="%s%s">%s</a>' % ("on" if (k == ga and (k != "" or ativo == "")) else "", raiz, k, n) for k, n in lst)
-    on_mais = any(k == ativo for k, _ in mais)
-    menu = lk(princ) + '<details class="mais%s"><summary>Mais</summary><div class="mais-g">%s</div></details>' % (" on" if on_mais else "", lk(mais))
-    gav = lk(princ + mais)
+    ga = _grupo(ativo); sec = _secoes()
+    menu = "".join('<a class="%s" href="%s%s"%s>%s</a>' % ("on" if g == ga else "", raiz, g, ' aria-current="true"' if g == ga else "", n) for g, n, _ in sec)
+    def bloco(g, n, sub):
+        it = "".join('<a class="%s" href="%s%s">%s</a>' % ("on" if k == ativo else "", raiz, k, sn) for k, sn in sub if k != g or len(sub) == 1) if len(sub) > 1 else ""
+        return '<div class="gav-g%s"><a class="gav-h%s" href="%s%s">%s</a>%s</div>' % (" on" if g == ga else "", " on" if g == ativo else "", raiz, g, n, '<div class="gav-s">%s</div>' % it if it else "")
+    gav = ('<div class="gav-g%s"><a class="gav-h%s" href="%s">Início</a></div>' % (" on" if ativo == "" else "", " on" if ativo == "" else "", raiz or "./")) + "".join(bloco(*x) for x in sec)
+    gav = '<button type="button" class="gav-busca" data-ux-busca>Buscar no site</button>' + gav
     return ("""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%s</title><meta name="description" content="%s"><link rel="canonical" href="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:image" content="%s"><meta property="og:type" content="%s"><meta property="og:url" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Estrela Negra"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet"><link rel="icon" href="%simg/icone.png"><link rel="stylesheet" href="%sestilo.css"><link rel="stylesheet" href="%sassets/novas.css"><script src="%sassets/analytics.js" data-en-analytics data-raiz="%s"></script>%s</head><body>
-<div class="topo"><div class="w"><nav class="nav"><a class="logo" href="%s"><img src="%simg/logo_simbolo.png" alt="Estrela Negra"></a><div class="menu">%s</div>%s<details class="mm"><summary aria-label="Menu"><i></i></summary><div class="gav">%s%s</div></details></nav></div>%s""" % (t, d, u, t, d, img, tipo, u, t, d, img, raiz, raiz, raiz, raiz, raiz, ld, raiz, raiz, menu, SOC, gav, SOC, subnav(ativo, raiz)))
+<div class="topo"><div class="w"><nav class="nav" aria-label="Menu principal"><a class="logo" href="%s" aria-label="Estrela Negra, página inicial"><img src="%simg/logo_simbolo.png" alt="Estrela Negra"></a><div class="menu">%s</div>%s<details class="mm"><summary aria-label="Abrir menu"><i></i></summary><div class="gav">%s%s</div></details></nav></div>%s""" % (t, d, u, t, d, img, tipo, u, t, d, img, raiz, raiz, raiz, raiz, raiz, ld, raiz or "./", raiz, menu, SOC, gav, SOC, subnav(ativo, raiz)))
 def rodape(raiz):
     extra = [("ceu/", "O céu de hoje"), ("ferramentas/", "Ferramentas"), ("estudos/", "Estudos"), ("glossario/", "Glossário"), ("missoes/", "Missões"), ("fontes/", "Todas as fontes"), ("perguntas/", "Pergunte ao Estrela Negra")]
     links = "".join('<a href="%s%s">%s</a>' % (raiz, k, n) for k, n in extra if _PR(k.rstrip("/"))) + '<a href="%sprivacidade/">Privacidade</a><a href="%scontato/">Contato</a>' % (raiz, raiz)
