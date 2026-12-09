@@ -51,25 +51,52 @@ def ceu_home():
     if not _PR("ceu"): return ""
     return '<section class="escuro ceu-home"><div class="w"><div class="secao" style="padding:96px 0"><span class="rot">O céu de hoje no Brasil</span><h2 class="tit">Olhe para cima <span>hoje à noite</span></h2>%s</div></div></section>' % ceu_bloco("")
 def tudo_home():
-    """Bloco compacto da home com tudo o que o site tem, agrupado (Bruno, 09/12/2026: "o site tem muita funcionalidade oculta";
-    o céu de hoje saiu da home e virou um item deste bloco)"""
-    G = [("Céu", [("ceu/", "Céu de hoje", "Lua, planetas e pôr do sol na sua cidade"), ("fotos/", "Fotos do céu", "Uma imagem de telescópio por dia, explicada"),
-                 ("missoes/", "Missões e eventos", "Lançamentos, eclipses e chuvas de meteoros"), ("equipamentos/", "Equipamentos", "Binóculos e telescópios para começar")]),
-         ("Ler e ouvir", [("noticias/", "Notícias", "O que aconteceu na astronomia hoje"), ("jornal/", "Jornal diário", "As edições do dia, uma por notícia"),
-                          ("materias/", "Matérias", "O tema de cada vídeo, aprofundado"), ("episodios/", "Episódios", "Os vídeos com transcrição e fontes"), ("podcast/", "Podcast", "O resumo da semana em áudio")]),
-         ("Aprender", [("plataforma-teste/", "Cursos <em>novo</em>", "Matemática, física e engenharia, com aulas e exercícios"), ("estudos/", "Estudos", "Física, astronomia e matemática do começo"),
-                       ("ferramentas/", "Ferramentas", "Calculadoras: luz, Kepler, redshift, relatividade"), ("glossario/", "Glossário", "Os termos da astronomia, ilustrados")]),
-         ("Pesquisar e participar", [("fontes/", "Fontes", "Todos os artigos e agências que a gente cita"), ("repositorio/", "Repositório", "Trabalhos acadêmicos em português"),
-                                     ("discussoes/", "Discussões", "Pergunte e converse sobre astronomia"), ("contato/", "Contato", "Dúvidas, temas e parcerias")])]
-    col = "".join('<div class="tudo-g"><span class="rot">%s</span>%s</div>' % (t, "".join('<a href="%s"><b>%s</b><i>%s</i></a>' % (u, n, d) for u, n, d in its)) for t, its in G)
-    css = ('<style>.tudo-home{padding:72px 0}.tudo-home .tit{margin-bottom:36px}.tudo-gs{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 36px}'
-           '.tudo-g{display:flex;flex-direction:column;border-top:1px solid rgba(135,98,243,.35);padding-top:16px}.tudo-g .rot{margin-bottom:6px}'
-           '.tudo-g a{display:block;padding:10px 0;border-bottom:1px solid rgba(127,127,140,.15);text-decoration:none;color:inherit;transition:padding .2s}'
-           '.tudo-g a:hover{padding-left:6px}.tudo-g a:hover b{color:#8762F3}.tudo-g b{display:block;font-weight:600;font-size:16px}'
-           '.tudo-g b em{font-style:normal;font:700 9px "Space Grotesk",sans-serif;letter-spacing:.2em;text-transform:uppercase;background:#8762F3;color:#fff;border-radius:99px;padding:3px 8px;margin-left:8px;vertical-align:2px}'
-           '.tudo-g i{display:block;font-style:normal;font-size:13px;opacity:.65;margin-top:2px}'
-           '@media (max-width:1000px){.tudo-gs{grid-template-columns:repeat(2,1fr)}}@media (max-width:560px){.tudo-gs{grid-template-columns:1fr}.tudo-home{padding:56px 0}}</style>')
-    return '<div class="w"><section class="tudo-home"><span class="rot">Tudo no Estrela Negra</span><h2 class="tit">O que você <span>encontra aqui</span></h2><div class="tudo-gs">%s</div></section></div>%s' % (col, css)
+    """Bloco compacto da home com tudo o que o site tem, agrupado e com ícones (Bruno, 09/12/2026: "o site tem muita funcionalidade oculta";
+    "coloque ícones nessa seção, diagrame melhor"). O céu de hoje saiu da home e virou um item deste bloco."""
+    IC = {"ceu": '<path d="M24 20.5A11 11 0 1 1 11.5 6a8.5 8.5 0 0 0 12.5 14.5z"/><path d="M22 4l1 2.5L25.5 7.5 23 8.5 22 11l-1-2.5L18.5 7.5 21 6.5z"/><path d="M27 13.5v3M25.5 15h3"/>',
+          "fotos": '<rect x="4" y="6" width="24" height="20" rx="3"/><path d="M4 22l7-7 5 5 4-4 8 8"/><circle cx="21" cy="12" r="2.2"/>',
+          "missoes": '<g transform="rotate(-40 16 15)"><rect x="12" y="10" width="8" height="10" rx="2"/><rect x="14.5" y="12.5" width="3" height="5" rx="1.5"/><rect x="1.5" y="12" width="8" height="6" rx="1"/><path d="M5.5 12v6M1.5 15h8M9.5 15H12M20 15h2.5M16 10V7.5"/><rect x="22.5" y="12" width="8" height="6" rx="1"/><path d="M26.5 12v6M22.5 15h8"/><path d="M12.5 23.5a3.5 3.5 0 0 0 7 0z"/><path d="M16 27v1.5"/><circle cx="16" cy="29.5" r="1"/></g>',
+          "equip": '<path d="M5 14.5l15-6.5 2.5 5.5-15 6.5z"/><path d="M20 8l3.5-1.5 2.5 5.5-3.5 1.5M8.5 17l-1.5-3.5M15 17v3M15 20l-5 8M15 20l5 8M15 20v8"/>',
+          "noticias": '<path d="M7 6h18v18a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V11h2"/><path d="M7 6v18a2 2 0 0 1-2 2"/><rect x="11" y="10" width="10" height="5" rx="1"/><path d="M11 19h10M11 23h6"/>',
+          "jornal": '<rect x="4" y="7" width="24" height="21" rx="3"/><path d="M4 13h24M10 4v6M22 4v6"/><path d="M11 20l3 3 6-6"/>',
+          "materias": '<path d="M8 4h11l6 6v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M19 4v6h6M10 15h12M10 19h12M10 23h7"/>',
+          "episodios": '<rect x="3" y="6" width="26" height="17" rx="3"/><path d="M13 10.5l7 4-7 4z"/><path d="M11 28h10M16 23v5"/>',
+          "podcast": '<rect x="11" y="3" width="10" height="16" rx="5"/><path d="M7 15a9 9 0 0 0 18 0M16 24v5M11 29h10M11 9h3M11 13h3"/>',
+          "cursos": '<path d="M2 12l14-7 14 7-14 7z"/><path d="M8 15v6c4 3.5 12 3.5 16 0v-6M28 13v8"/><circle cx="28" cy="23" r="1.5"/>',
+          "estudos": '<rect x="4" y="21" width="24" height="7" rx="1.5"/><path d="M9 21v7M12 24.5h12"/><rect x="6" y="14" width="20" height="7" rx="1.5"/><path d="M21 14v7M9 17.5h9"/><g transform="rotate(-10 16 10)"><rect x="8" y="6" width="17" height="7" rx="1.5"/><path d="M12 6v7M15 9.5h7"/></g>',
+          "ferram": '<rect x="7" y="3" width="18" height="26" rx="3"/><rect x="10" y="7" width="12" height="5" rx="1"/><path d="M11 17h.01M16 17h.01M21 17h.01M11 21h.01M16 21h.01M11 25h.01M16 25h.01M21 21v4"/>',
+          "glossario": '<path d="M4 7h8a4 4 0 0 1 4 4v17a3 3 0 0 0-3-3H4zM28 7h-8a4 4 0 0 0-4 4v17a3 3 0 0 1 3-3h9z"/><path d="M7.5 18l2.5-6 2.5 6M8.3 16h3.4M20 12h4.5l-4.5 6h4.5"/>',
+          "fontes": '<path d="M8 4h10l5 5v6"/><path d="M8 4a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h7"/><path d="M10 11h7M10 15h5"/><circle cx="21" cy="21" r="4.5"/><path d="M24.5 24.5L29 29"/>',
+          "repo": '<rect x="3" y="5" width="26" height="7" rx="1.5"/><path d="M5 12v13a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3V12"/><path d="M12 17h8"/>',
+          "discussoes": '<path d="M4 6h15a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M24 11h4a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2v4l-5-4h-6a2 2 0 0 1-2-2v-1"/><path d="M7 11h9M7 14h6"/>',
+          "contato": '<rect x="3" y="7" width="26" height="19" rx="3"/><path d="M3 10l13 9 13-9M3 25l9-8M29 25l-9-8"/>'}
+    G = [("Céu", "Para olhar para cima", [("ceu", "ceu/", "Céu de hoje", "Lua, planetas e pôr do sol na sua cidade"), ("fotos", "fotos/", "Fotos do céu", "Uma imagem de telescópio por dia"),
+                 ("missoes", "missoes/", "Missões e eventos", "Lançamentos, eclipses e meteoros"), ("equip", "equipamentos/", "Equipamentos", "Binóculos e telescópios para começar")]),
+         ("Ler e ouvir", "O que acontece no universo", [("noticias", "noticias/", "Notícias", "A astronomia do dia, com fonte"), ("jornal", "jornal/", "Jornal diário", "Todas as edições, dia a dia"),
+                          ("materias", "materias/", "Matérias", "O tema de cada vídeo, aprofundado"), ("episodios", "episodios/", "Episódios", "Vídeos com transcrição e fontes"), ("podcast", "podcast/", "Podcast", "O resumo da semana em áudio")]),
+         ("Aprender", "Do começo ao avançado", [("cursos", "plataforma-teste/", "Cursos", "Matemática, física e engenharia, com exercícios"), ("estudos", "estudos/", "Estudos", "Física, astronomia e matemática do zero"),
+                       ("ferram", "ferramentas/", "Ferramentas", "13 calculadoras: luz, Kepler, redshift"), ("glossario", "glossario/", "Glossário", "Os termos da astronomia, ilustrados")]),
+         ("Pesquisar e participar", "Para ir mais fundo", [("fontes", "fontes/", "Fontes", "Os artigos e agências que a gente cita"), ("repo", "repositorio/", "Repositório", "Trabalhos acadêmicos em português"),
+                                     ("discussoes", "discussoes/", "Discussões", "Pergunte e converse sobre astronomia"), ("contato", "contato/", "Contato", "Dúvidas, temas e parcerias")])]
+    svg = lambda k: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%s</svg>' % IC[k]
+    def item(k, u, n, d):
+        dest = k == "cursos"
+        return '<a class="tudo-i%s" href="%s"><span class="tudo-ic">%s</span><span class="tudo-tx"><b>%s%s</b><i>%s</i></span></a>' % (" dest" if dest else "", u, svg(k), n, '<em>novo</em>' if dest else "", d)
+    col = "".join('<div class="tudo-g"><div class="tudo-gh"><span class="rot">%s</span><small>%s</small></div>%s</div>' % (t, sub, "".join(item(*x) for x in its)) for t, sub, its in G)
+    css = ('<style>.tudo-home{padding:80px 0}.tudo-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:36px;flex-wrap:wrap}'
+           '.tudo-top .tit{margin:6px 0 0}.tudo-top p{max-width:380px;margin:0;font-size:15px;opacity:.7}'
+           '.tudo-gs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}'
+           '.tudo-g{background:#F7F5FC;border:1px solid #ECE8F6;border-radius:22px;padding:22px 14px 14px;display:flex;flex-direction:column;gap:2px}'
+           '.tudo-gh{padding:0 8px 12px;margin-bottom:6px;border-bottom:1px solid #E4DFF2}.tudo-gh small{display:block;font-size:13px;opacity:.6;margin-top:4px}'
+           '.tudo-i{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:9px 8px;border-radius:14px;text-decoration:none;color:inherit;transition:background .2s,box-shadow .2s,transform .2s}'
+           '.tudo-i:hover{background:#fff;box-shadow:0 6px 18px rgba(60,40,120,.08);transform:translateY(-1px)}'
+           '.tudo-ic{width:40px;height:40px;color:#8762F3;display:flex;align-items:center;justify-content:center}'
+           '.tudo-ic svg{width:34px;height:34px}.tudo-i:hover .tudo-ic{color:#6A43E0}'
+           '.tudo-tx b{display:block;font-weight:600;font-size:15px;line-height:1.25}.tudo-tx i{display:block;font-style:normal;font-size:12.5px;opacity:.62;line-height:1.35;margin-top:2px}'
+           '.tudo-tx em{font-style:normal;font:700 8.5px "Space Grotesk",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:#8762F3;color:#fff;border-radius:99px;padding:3px 7px;margin-left:7px;vertical-align:2px}'
+           '@media (max-width:1100px){.tudo-gs{grid-template-columns:repeat(2,1fr)}}@media (max-width:600px){.tudo-gs{grid-template-columns:1fr}.tudo-home{padding:56px 0}.tudo-g{padding:18px 10px 10px}}</style>')
+    return ('<div class="w"><section class="tudo-home"><div class="tudo-top"><div><span class="rot">Tudo no Estrela Negra</span><h2 class="tit">O que você <span>encontra aqui</span></h2></div>'
+            '<p>Céu, notícias, cursos e ferramentas: tudo o que o site tem, num lugar só.</p></div><div class="tudo-gs">%s</div></section></div>%s' % (col, css))
 def estudos_home():
     """CTA da home para /estudos/ (Bruno, 01/12/2026)"""
     if not _PR("estudos"): return ""
