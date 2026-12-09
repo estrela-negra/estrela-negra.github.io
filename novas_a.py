@@ -50,6 +50,26 @@ def ceu_bloco(raiz, modo="resumo"):
 def ceu_home():
     if not _PR("ceu"): return ""
     return '<section class="escuro ceu-home"><div class="w"><div class="secao" style="padding:96px 0"><span class="rot">O céu de hoje no Brasil</span><h2 class="tit">Olhe para cima <span>hoje à noite</span></h2>%s</div></div></section>' % ceu_bloco("")
+def tudo_home():
+    """Bloco compacto da home com tudo o que o site tem, agrupado (Bruno, 09/12/2026: "o site tem muita funcionalidade oculta";
+    o céu de hoje saiu da home e virou um item deste bloco)"""
+    G = [("Céu", [("ceu/", "Céu de hoje", "Lua, planetas e pôr do sol na sua cidade"), ("fotos/", "Fotos do céu", "Uma imagem de telescópio por dia, explicada"),
+                 ("missoes/", "Missões e eventos", "Lançamentos, eclipses e chuvas de meteoros"), ("equipamentos/", "Equipamentos", "Binóculos e telescópios para começar")]),
+         ("Ler e ouvir", [("noticias/", "Notícias", "O que aconteceu na astronomia hoje"), ("jornal/", "Jornal diário", "As edições do dia, uma por notícia"),
+                          ("materias/", "Matérias", "O tema de cada vídeo, aprofundado"), ("episodios/", "Episódios", "Os vídeos com transcrição e fontes"), ("podcast/", "Podcast", "O resumo da semana em áudio")]),
+         ("Aprender", [("plataforma-teste/", "Cursos <em>novo</em>", "Matemática, física e engenharia, com aulas e exercícios"), ("estudos/", "Estudos", "Física, astronomia e matemática do começo"),
+                       ("ferramentas/", "Ferramentas", "Calculadoras: luz, Kepler, redshift, relatividade"), ("glossario/", "Glossário", "Os termos da astronomia, ilustrados")]),
+         ("Pesquisar e participar", [("fontes/", "Fontes", "Todos os artigos e agências que a gente cita"), ("repositorio/", "Repositório", "Trabalhos acadêmicos em português"),
+                                     ("discussoes/", "Discussões", "Pergunte e converse sobre astronomia"), ("contato/", "Contato", "Dúvidas, temas e parcerias")])]
+    col = "".join('<div class="tudo-g"><span class="rot">%s</span>%s</div>' % (t, "".join('<a href="%s"><b>%s</b><i>%s</i></a>' % (u, n, d) for u, n, d in its)) for t, its in G)
+    css = ('<style>.tudo-home{padding:72px 0}.tudo-home .tit{margin-bottom:36px}.tudo-gs{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 36px}'
+           '.tudo-g{display:flex;flex-direction:column;border-top:1px solid rgba(135,98,243,.35);padding-top:16px}.tudo-g .rot{margin-bottom:6px}'
+           '.tudo-g a{display:block;padding:10px 0;border-bottom:1px solid rgba(127,127,140,.15);text-decoration:none;color:inherit;transition:padding .2s}'
+           '.tudo-g a:hover{padding-left:6px}.tudo-g a:hover b{color:#8762F3}.tudo-g b{display:block;font-weight:600;font-size:16px}'
+           '.tudo-g b em{font-style:normal;font:700 9px "Space Grotesk",sans-serif;letter-spacing:.2em;text-transform:uppercase;background:#8762F3;color:#fff;border-radius:99px;padding:3px 8px;margin-left:8px;vertical-align:2px}'
+           '.tudo-g i{display:block;font-style:normal;font-size:13px;opacity:.65;margin-top:2px}'
+           '@media (max-width:1000px){.tudo-gs{grid-template-columns:repeat(2,1fr)}}@media (max-width:560px){.tudo-gs{grid-template-columns:1fr}.tudo-home{padding:56px 0}}</style>')
+    return '<div class="w"><section class="tudo-home"><span class="rot">Tudo no Estrela Negra</span><h2 class="tit">O que você <span>encontra aqui</span></h2><div class="tudo-gs">%s</div></section></div>%s' % (col, css)
 def estudos_home():
     """CTA da home para /estudos/ (Bruno, 01/12/2026)"""
     if not _PR("estudos"): return ""

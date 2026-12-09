@@ -582,7 +582,7 @@ if JORNAL:
     n = JORNAL[0]; nimg = "jornal/img/%s.jpg" % n["_k"]
     ant = "".join('<a href="%s"><span>%s · %s</span><b>%s</b></a>' % (ed_url(x), data_ext(x["data"], False), e(x["chapeu"]), e(x["titulo"])) for x in JORNAL[1:4])
     h.append('<div class="w"><section class="jn"><div class="mast"><div class="nome">O Estrela <em>Negra</em></div><div class="ed">%s<br>Edição nº %d · <a href="jornal/">Acervo</a></div></div><div class="manchete"><div><span class="chapeu">%s</span><h2><a href="%s">%s</a></h2><p class="fina">%s</p><p class="lide">%s</p><a class="lermais" href="%s">Ler a notícia completa</a></div><figure><a href="%s"><img src="%s" alt="%s"></a><figcaption class="cr">%s · %s</figcaption></figure></div>%s</section></div>' % (data_ext(n["data"]), len(JORNAL), e(n["chapeu"]), ed_url(n), e(n["titulo"]), e(n["linha_fina"]), e(corta(n["texto"][0], 320)), ed_url(n), ed_url(n), nimg, e(n["imagem"]["legenda"]), e(n["imagem"]["legenda"]), e(n["imagem"]["credito"]), '<div class="anteriores">%s</div>' % ant if ant else ""))
-h.append(ceu_home())
+h.append(tudo_home())  # 09/12: o céu de hoje saiu da home e entrou no bloco agrupado
 if DADOS:
     d = DADOS[0]
     h.append('<div class="w"><section class="ultimo"><a class="fig" href="%s/"><img src="%s" alt="%s"></a><div><span class="rot">Último episódio</span><h2 class="tit">Confira o<br><span>último episódio</span></h2><p class="nome">%s</p><p>%s</p><div class="meta" style="margin-bottom:28px"><span class="tag" style="color:var(--rx)">%s</span><span>%d fontes conferidas</span></div><a class="bt" href="%s/">Assistir agora</a></div></section></div>' % (d["sl"], d["img"], e(d["titulo"]), e(d["titulo"]), e(corta(d["resumo"][0] if d["resumo"] else "", 260)), cat(d["titulo"]), len(d["fontes"]), d["sl"]))
