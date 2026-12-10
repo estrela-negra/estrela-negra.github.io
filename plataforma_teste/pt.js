@@ -694,7 +694,11 @@
   }
 
   // 10/12: Laboratório virtual. Simuladores próprios (identidade Estrela Negra) + PhET (CC BY 4.0, Universidade do Colorado), carregados só no clique.
-  var SIMS_EN = [{ id: "lancamento", t: "Lançamento oblíquo", d: "Ângulo, velocidade, altura e arrasto do ar em quatro gravidades, com trajetória e gráficos em tempo real.", k: /lan[cç]amento|proj[ée]til|cinem[áa]tica|movimento (em duas|bidimensional|no plano)|queda livre/i }];
+  var SIMS_EN = [{ id: "lancamento", t: "Lançamento oblíquo", d: "Ângulo, velocidade, altura e arrasto do ar em quatro gravidades, com trajetória e gráficos em tempo real.", k: /lan[cç]amento|proj[ée]til|cinem[áa]tica|movimento (em duas|bidimensional|no plano)|queda livre/i },
+    { id: "oscilador", t: "Massa-mola e pêndulo", d: "Oscilador com amortecimento e força externa: período, energia em barras e ressonância.", k: /oscila|mhs|harm[ôo]nico simples|p[êe]ndulo|massa-mola|ressonância/i },
+    { id: "kepler", t: "Órbitas e leis de Kepler", d: "Lance um planeta, veja a elipse, as áreas iguais em tempos iguais e confira T² ∝ a³.", k: /kepler|[óo]rbitas?\b|gravita[cç][ãa]o|dois corpos/i },
+    { id: "rc", t: "Circuito RC", d: "Carga e descarga do capacitor com a chave, elétrons em movimento e as curvas exponenciais.", k: /circuitos? rc|capacitor|circuitos de 1|rc, rl/i },
+    { id: "fenda", t: "Fenda dupla e difração", d: "Young, fenda única e rede: ondas, figura na tela e intensidade calculada com os valores reais.", k: /interfer[êe]ncia|difra[cç][ãa]o|fenda|young/i }];
   var PHET = [
     ["projectile-motion", "Movimento de projéteis", "Mecânica", /proj[ée]til|lan[cç]amento|cinem[áa]tica/i],
     ["forces-and-motion-basics", "Forças e movimento", "Mecânica", /leis de newton|for[cç]as? e movimento|din[âa]mica|atrito/i],
@@ -745,7 +749,9 @@
   function simEN(id, alvo) {
     function vai() { window.EN_SIMS[id](alvo); }
     if (window.EN_SIMS && window.EN_SIMS[id]) return vai();
-    var sc = document.createElement("script"); sc.src = R + "sims/" + id + ".js?v=" + (window.PT_V || ""); sc.onload = vai; document.head.appendChild(sc);
+    var v = "?v=" + (((document.querySelector('script[src*="pt.js"]') || {}).src || "").split("v=")[1] || "");
+    function carrega(arq, fn) { var sc = document.createElement("script"); sc.src = R + "sims/" + arq + ".js" + v; sc.onload = fn; document.head.appendChild(sc); }
+    if (window.EN_UI) carrega(id, vai); else carrega("_ui", function () { carrega(id, vai); });
   }
   function simCaixa(x) { return '<div class="sm" data-sim="' + x.id + '"><div class="sm-cab"><span class="rot">Laboratório Estrela Negra</span><b>' + esc(x.t) + "</b><small>" + esc(x.d) + "</small></div><div class=\"sm-corpo\"></div></div>"; }
   document.addEventListener("click", function (e) {
