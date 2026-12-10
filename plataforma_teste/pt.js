@@ -680,7 +680,7 @@
       : '<div class="video vazio-v"><div><span class="rot">Vídeo da aula · a gravar</span><b>Gravação com o professor</b><code>[VÍDEO ' + esc(marca) + ']</code><small>Quando o vídeo estiver pronto, ele entra aqui. Por enquanto, a aula está no texto abaixo.</small></div></div>';
     main.innerHTML = h;
     var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
-    extrasAula();
+    extrasAula(); labNaAula(a[0]);
     main.insertAdjacentHTML("beforeend", '<div class="pt-acoes aula-acoes">' + (ok ? '<span class="bt feito">✓ Aula concluída · +' + LUZ_AULA + " de luz</span>" : '<button class="bt" data-concluir>Marcar como concluída · +' + LUZ_AULA + " de luz</button>") + "</div>"
       + '<nav class="aula-nav" aria-label="Outras aulas">' + (AI > 1 ? '<a class="ant" href="' + aulaUrl(AC, AI - 1) + '"><small>← Anterior</small><b>' + esc(x.aulas[AI - 2][0]) + "</b></a>" : "<span></span>")
       + (AI < x.aulas.length ? '<a class="prx" href="' + aulaUrl(AC, AI + 1) + '"><small>Próxima →</small><b>' + esc(x.aulas[AI][0]) + "</b></a>" : "") + "</nav>");
@@ -691,6 +691,93 @@
       + '<div class="toc" id="pt-toc"></div>'
       + '<div class="lado-links"><a href="' + R + 'disciplinas/">Todas as disciplinas <span>→</span></a><a href="' + discUrl(AC, a[2]) + '#livros">Livros desta área <span>→</span></a><a href="' + R + 'bibliografia/#b-' + AC + '">Bibliografia completa <span>→</span></a></div>';
     sumario();
+  }
+
+  // 10/12: Laboratório virtual. Simuladores próprios (identidade Estrela Negra) + PhET (CC BY 4.0, Universidade do Colorado), carregados só no clique.
+  var SIMS_EN = [{ id: "lancamento", t: "Lançamento oblíquo", d: "Ângulo, velocidade, altura e arrasto do ar em quatro gravidades, com trajetória e gráficos em tempo real.", k: /lan[cç]amento|proj[ée]til|cinem[áa]tica|movimento (em duas|bidimensional|no plano)|queda livre/i }];
+  var PHET = [
+    ["projectile-motion", "Movimento de projéteis", "Mecânica", /proj[ée]til|lan[cç]amento|cinem[áa]tica/i],
+    ["forces-and-motion-basics", "Forças e movimento", "Mecânica", /leis de newton|for[cç]as? e movimento|din[âa]mica|atrito/i],
+    ["vector-addition", "Soma de vetores", "Mecânica", /vetor(es)?\b|vetorial/i],
+    ["energy-skate-park", "Pista de skate: energia", "Mecânica", /energia mec[âa]nica|conserva[cç][ãa]o da energia|trabalho e energia/i],
+    ["collision-lab", "Laboratório de colisões", "Mecânica", /colis|momento linear|quantidade de movimento|impulso/i],
+    ["masses-and-springs", "Massas e molas", "Oscilações", /mola|massa-mola|lei de hooke|osciladores?|mhs|harm[ôo]nico simples/i],
+    ["pendulum-lab", "Laboratório do pêndulo", "Oscilações", /p[êe]ndulo/i],
+    ["normal-modes", "Modos normais", "Oscilações", /modos normais|osciladores acoplados/i],
+    ["wave-on-a-string", "Onda em uma corda", "Ondas", /onda(s)? (em|na) corda|ondas mec[âa]nicas|ondas estacion[áa]rias/i],
+    ["wave-interference", "Interferência de ondas", "Ondas", /interfer[êe]ncia|difra[cç][ãa]o|fenda dupla|young/i],
+    ["sound-waves", "Ondas sonoras", "Ondas", /\bsom\b|sonor|ac[úu]stica|doppler/i],
+    ["fourier-making-waves", "Fourier: fazendo ondas", "Ondas", /fourier/i],
+    ["bending-light", "Refração da luz", "Óptica", /refra[cç]|snell|reflex[ãa]o total/i],
+    ["geometric-optics", "Óptica geométrica", "Óptica", /lentes?|espelhos?|[óo]ptica geom/i],
+    ["gravity-and-orbits", "Gravidade e órbitas", "Gravitação", /gravita[cç]|[óo]rbita/i],
+    ["keplers-laws", "Leis de Kepler", "Gravitação", /kepler/i],
+    ["my-solar-system", "Meu sistema solar", "Gravitação", /problema de (dois|tr[êe]s|n) corpos|sistema solar|mec[âa]nica celeste/i],
+    ["gravity-force-lab", "Lei da gravitação", "Gravitação", /gravita[cç][ãa]o universal|lei de newton da gravita/i],
+    ["under-pressure", "Sob pressão", "Fluidos", /press[ãa]o hidrost|stevin|hidrost[áa]tica/i],
+    ["buoyancy", "Empuxo", "Fluidos", /empuxo|arquimedes/i],
+    ["density", "Densidade", "Fluidos", /densidade|massa espec[íi]fica/i],
+    ["gas-properties", "Propriedades dos gases", "Termodinâmica", /gases? ide|teoria cin[ée]tica|equa[cç][ãa]o de estado/i],
+    ["states-of-matter", "Estados da matéria", "Termodinâmica", /estados da mat[ée]ria|mudan[cç]as? de fase|transi[cç][ãa]o de fase/i],
+    ["energy-forms-and-changes", "Formas de energia", "Termodinâmica", /calor|primeira lei da termo/i],
+    ["coulombs-law", "Lei de Coulomb", "Eletromagnetismo", /coulomb/i],
+    ["charges-and-fields", "Cargas e campos", "Eletromagnetismo", /campo el[ée]trico|potencial el[ée]trico|eletrost[áa]tica/i],
+    ["capacitor-lab-basics", "Capacitores", "Eletromagnetismo", /capacit/i],
+    ["ohms-law", "Lei de Ohm", "Circuitos", /lei de ohm|resist[êe]ncia el[ée]trica/i],
+    ["resistance-in-a-wire", "Resistência em um fio", "Circuitos", /resistividade/i],
+    ["circuit-construction-kit-dc", "Kit de circuitos (CC)", "Circuitos", /circuitos?( de corrente cont[íi]nua| cc| el[ée]tricos?)?\b|kirchhoff|associa[cç][ãa]o de resistores/i],
+    ["circuit-construction-kit-ac", "Kit de circuitos (CA)", "Circuitos", /corrente alternada|circuitos? ca\b|rlc|imped[âa]ncia/i],
+    ["faradays-law", "Lei de Faraday", "Eletromagnetismo", /faraday|indu[cç][ãa]o eletromag/i],
+    ["faradays-electromagnetic-lab", "Laboratório eletromagnético", "Eletromagnetismo", /ím[ãa]|campo magn[ée]tico|eletroím[ãa]|transformador|gerador/i],
+    ["blackbody-spectrum", "Espectro de corpo negro", "Física moderna", /corpo negro|planck|wien|stefan/i],
+    ["models-of-the-hydrogen-atom", "Modelos do átomo de hidrogênio", "Física moderna", /[áa]tomo de hidrog|bohr|modelos at[ôo]micos|espectro de linhas/i],
+    ["rutherford-scattering", "Espalhamento de Rutherford", "Física moderna", /rutherford|espalhamento/i],
+    ["build-a-nucleus", "Monte um núcleo", "Física moderna", /n[úu]cleo|decaimento|radioativ|energia de liga[cç][ãa]o/i],
+    ["calculus-grapher", "Gráficos de cálculo", "Matemática", /derivadas?\b|integra(l|is)\b|c[áa]lculo (diferencial|integral)/i],
+    ["plinko-probability", "Probabilidade (Plinko)", "Matemática", /binomial|distribui[cç][ãa]o normal|probabilidade/i],
+    ["least-squares-regression", "Regressão por mínimos quadrados", "Matemática", /m[íi]nimos quadrados|regress[ãa]o|ajuste de curvas/i],
+    ["center-and-variability", "Centro e variabilidade", "Matemática", /m[ée]dia|mediana|desvio padr|vari[âa]ncia|estat[íi]stica descritiva/i]];
+  function phetUrl(id) { return "https://phet.colorado.edu/sims/html/" + id + "/latest/" + id + "_all.html?locale=pt_BR"; }
+  function phetCaixa(p) {
+    return '<div class="lab-ph" data-phet="' + p[0] + '"><div class="lab-capa"><span class="rot">PhET · ' + esc(p[2]) + "</span><b>" + esc(p[1]) + '</b><button class="bt" data-abre-phet>Abrir simulador</button><small>Carrega só ao clicar (~5 MB).</small></div></div>'
+      + '<p class="lab-cred">Simulação <a href="https://phet.colorado.edu/pt_BR/" target="_blank" rel="noopener">PhET Interactive Simulations</a>, Universidade do Colorado Boulder · licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="' + phetUrl(p[0]) + '" target="_blank" rel="noopener">abrir em tela cheia ↗</a></p>';
+  }
+  function simEN(id, alvo) {
+    function vai() { window.EN_SIMS[id](alvo); }
+    if (window.EN_SIMS && window.EN_SIMS[id]) return vai();
+    var sc = document.createElement("script"); sc.src = R + "sims/" + id + ".js?v=" + (window.PT_V || ""); sc.onload = vai; document.head.appendChild(sc);
+  }
+  function simCaixa(x) { return '<div class="sm" data-sim="' + x.id + '"><div class="sm-cab"><span class="rot">Laboratório Estrela Negra</span><b>' + esc(x.t) + "</b><small>" + esc(x.d) + "</small></div><div class=\"sm-corpo\"></div></div>"; }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-abre-phet]"); if (!b) return;
+    var c = b.closest("[data-phet]"), id = c.getAttribute("data-phet");
+    c.innerHTML = '<iframe src="' + phetUrl(id) + '" title="Simulação PhET" allowfullscreen loading="lazy"></iframe>'; c.classList.add("on");
+  });
+  function montaSims(raiz) { raiz.querySelectorAll(".sm[data-sim]").forEach(function (el) { if (el.dataset.ok) return; el.dataset.ok = 1; simEN(el.getAttribute("data-sim"), el.querySelector(".sm-corpo")); }); }
+  function labNaAula(titulo) {
+    var proprio = SIMS_EN.filter(function (x) { return x.k.test(titulo); }), ph = PHET.filter(function (p) { return p[3].test(titulo); }).slice(0, 2);
+    if (!proprio.length && !ph.length) return;
+    var h = '<section class="lab-aula" id="laboratorio"><span class="rot">Laboratório virtual</span><h2>Experimente</h2>';
+    proprio.forEach(function (x) { h += simCaixa(x); }); ph.forEach(function (p) { h += phetCaixa(p); });
+    var mat = main.querySelector(".materia"), ref = mat && mat.querySelector(".refs");
+    if (ref) ref.insertAdjacentHTML("beforebegin", h + "</section>"); else main.insertAdjacentHTML("beforeend", h + "</section>");
+    montaSims(main);
+  }
+  function laboratorio() {
+    trilha([["Início", R], ["Estudo"], ["Laboratório"]]);
+    var areas = [], h = '<div class="pt-cab"><span class="rot">Estudo</span><h1>Laboratório virtual</h1><p>Mexa nos parâmetros e veja a física acontecer. Os simuladores Estrela Negra são feitos aqui; os do PhET vêm da Universidade do Colorado.</p></div>';
+    h += '<h2 class="lab-sec">Simuladores Estrela Negra</h2>' + SIMS_EN.map(simCaixa).join("");
+    PHET.forEach(function (p) { if (areas.indexOf(p[2]) < 0) areas.push(p[2]); });
+    h += '<h2 class="lab-sec">PhET · ' + PHET.length + ' simulações</h2><nav class="lab-f"><button class="on" data-f="">Todas</button>' + areas.map(function (a) { return '<button data-f="' + esc(a) + '">' + esc(a) + "</button>"; }).join("") + "</nav>";
+    h += '<div class="lab-grade">' + PHET.map(function (p) { return '<article class="lab-card" data-a="' + esc(p[2]) + '"><span class="rot">' + esc(p[2]) + "</span><b>" + esc(p[1]) + '</b><div class="lab-acoes"><a class="bt" href="' + phetUrl(p[0]) + '" target="_blank" rel="noopener">Abrir ↗</a></div></article>'; }).join("") + "</div>";
+    h += '<p class="lab-cred">Simulações PhET: <a href="https://phet.colorado.edu/pt_BR/" target="_blank" rel="noopener">PhET Interactive Simulations</a>, Universidade do Colorado Boulder, licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY 4.0</a>. Dentro das aulas, cada uma aparece na seção certa.</p>';
+    main.innerHTML = h; if (lado) lado.innerHTML = "";
+    main.querySelector(".lab-f").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-f]"); if (!b) return; var f = b.getAttribute("data-f");
+      this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      main.querySelectorAll(".lab-card").forEach(function (c) { c.hidden = !!f && c.getAttribute("data-a") !== f; });
+    });
+    montaSims(main);
   }
   // 08/12: sumário da aula (com a seção atual acesa), barra de leitura e atalhos ← →
   var TOC_OK = false;
@@ -797,7 +884,7 @@
     var grid = document.querySelector(".pt-grid");
     if (!eu) { lado.innerHTML = ""; grid.classList.add("so"); trilha([["Entrar"]]); return gate(); }
     if (PG === "aula") grid.classList.remove("so");
-    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, trilhas: trilhas, desempenho: desempenho, questoes: questoes, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, conquistas: conquistas }[PG] || inicio)();
+    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, trilhas: trilhas, desempenho: desempenho, questoes: questoes, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, laboratorio: laboratorio, conquistas: conquistas }[PG] || inicio)();
   }
 
   document.addEventListener("keydown", function (ev) {

@@ -76,16 +76,16 @@ def _pt_marca(c, n):
     """Marcação do vídeo de cada aula, para casar com o arquivo gravado: FIS-M2-A05 = Física, disciplina 2, aula 5 do curso."""
     return "%s-M%d-A%02d" % (PT_CURSOS[c]["sigla"], PT_CURSOS[c]["aulas"][n - 1][2] + 1, n)
 
-_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "cursos.py"] + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")))).hexdigest()[:8]  # quebra o cache a cada mudança
+_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "cursos.py"] + sorted("sims/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/sims/*.js")) + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")))).hexdigest()[:8]  # quebra o cache a cada mudança
 _PT_ICO = {  # ícones de traço (24 × 24)
     "inicio": "M4 11l8-7 8 7v9h-5v-6H9v6H4z", "ranking": "M8 21h8M12 17v4M6 4h12v4a6 6 0 0 1-12 0zM6 6H3a3 3 0 0 0 3 4M18 6h3a3 3 0 0 1-3 4",
     "conquistas": "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z", "plano": "M4 5h16v15H4zM4 9h16M9 3v4M15 3v4",
     "disciplinas": "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4", "questoes": "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z",
-    "flashcards": "M3 7h13v13H3zM8 4h13v13", "bibliografia": "M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.8-1 3.2 15.4-3.8.9z", "cursos": "M3 7h18l-2 13H5zM8 7a4 4 0 0 1 8 0",
+    "flashcards": "M3 7h13v13H3zM8 4h13v13", "laboratorio": "M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10", "bibliografia": "M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.8-1 3.2 15.4-3.8.9z", "cursos": "M3 7h18l-2 13H5zM8 7a4 4 0 0 1 8 0",
     "trilhas": "M5 18l5-7 4 4 5-9M5 18h.01M10 11h.01M14 15h.01M19 6h.01", "desempenho": "M4 20V10M10 20V4M16 20v-7M22 20H2"}
 _PT_NAV = (("Início", (("inicio", "", "Resumo"), ("desempenho", "desempenho/", "Meu desempenho"), ("ranking", "ranking/", "Ranking"), ("conquistas", "conquistas/", "Conquistas"))),
            ("Estudo", (("trilhas", "trilhas/", "Trilhas"), ("plano", "plano/", "Plano de estudos"), ("disciplinas", "disciplinas/", "Disciplinas"), ("questoes", "questoes/", "Questões"),
-                       ("flashcards", "flashcards/", "Flashcards"), ("bibliografia", "bibliografia/", "Bibliografia"))),
+                       ("flashcards", "flashcards/", "Flashcards"), ("laboratorio", "laboratorio/", "Laboratório"), ("bibliografia", "bibliografia/", "Bibliografia"))),
            ("Loja", (("cursos", "cursos/", "Cursos"),)))
 
 def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
@@ -212,6 +212,8 @@ def plataforma_teste():
     banco = _PT_CRU
     json.dump(banco, open(PT_DIR + "banco.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     grava("bibliografia/", _pt_pagina("bibliografia", "../", "../../", "Bibliografia", "bibliografia"))
+    shutil.copytree(AQUI + "/plataforma_teste/sims", PT_DIR + "sims")  # 10/12: simuladores próprios (Laboratório)
+    grava("laboratorio/", _pt_pagina("laboratorio", "../", "../../", "Laboratório", "laboratorio"))
     grava("conquistas/", _pt_pagina("conquistas", "../", "../../", "Conquistas", "conquistas"))
     n_disc = n_aula = 0
     for c, x in PT_PLANO.items():
