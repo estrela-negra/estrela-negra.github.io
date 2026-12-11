@@ -73,6 +73,7 @@ for nn in sorted(IDS, key=int):
     fontes = [limpa(re.sub(r"^\d+\.\s*", "", l)) for l in secao(md, "📚 Fontes", ("🖼", "Identidade", "#", "##")).split("\n") if l.strip()]
     imgs = limpa(md.split("🖼", 1)[1].split("\n", 1)[0].split(":", 1)[-1]) if "🖼" in md else ""
     tts = B + "/scripts/motion/tempos/tts/r%s.txt" % nn; transc = []
+    if os.path.exists(tts[:-4] + "_site.txt"): tts = tts[:-4] + "_site.txt"  # 11/12/2026: transcrição da versão vigente quando a locução ganhou trecho depois (reels_38)
     if os.path.exists(tts): transc = [re.sub(r"\[[^\]]*\]\s*", "", p).strip() for p in open(tts, encoding="utf-8").read().split("\n\n") if p.strip()]
     sl = slug(titulo); th = B + "/motion/THUMBS_LUZ/THUMB_LUZ_%s_16x9.jpg" % nn
     if os.path.exists(th): reduz(th, OUT + "img/%s.jpg" % sl, 1280)
@@ -121,7 +122,8 @@ def dado_sem_video(m):
     nn = "%02d" % m["nn"]; sl = "m-" + m["slug"]; img = "img/%s.jpg" % sl; th = B + "/motion/THUMBS_LUZ/THUMB_LUZ_%s_16x9.jpg" % nn
     if os.path.exists(th): reduz(th, OUT + img, 1280)
     else: img = "img/anel_pag.jpg"
-    return dict(nn=m["nn"], vid=None, titulo=m["titulo"], sl=sl, img=img, redes=[])
+    # 11/12/2026: cabeçalho opcional "previa: ID" (vídeo público do canal, ex. o trailer) e "aviso: texto" para a matéria que sai antes do vídeo
+    return dict(nn=m["nn"], vid=None, titulo=m["titulo"], sl=sl, img=img, redes=[], previa=m.get("previa"), aviso=m.get("aviso"))
 MATERIAS = []
 for f in sorted(glob.glob(AQUI + "/materias/*.md")):
     m = le_materia(f); d = next((x for x in DADOS if m and x["nn"] == m["nn"]), None)
@@ -796,6 +798,7 @@ REDE_NOME = {"tiktok": "TikTok", "instagram": "Instagram"}
 def assista(d):
     """bloco "Assista ao vídeo": player do YouTube quando o 16:9 está público; senão, cartão com link para o TikTok/Instagram (30/11/2026)"""
     if d["vid"]: return '<h2 class="tit2 m">Assista ao vídeo</h2><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" allowfullscreen></iframe></div><div class="bts"><a class="bt" href="https://youtu.be/%s">Assistir no YouTube</a><a class="bt esc" href="../../%s/">Episódio com transcrição</a></div>' % (d["vid"], e(d["titulo"]), d["vid"], d["sl"])
+    if not d["redes"] and d.get("previa") and publico(d["previa"]): return '<h2 class="tit2 m">Assista ao trailer</h2><p class="cr" style="margin:6px 0 14px">%s</p><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="Trailer do canal Estrela Negra" loading="lazy" allowfullscreen></iframe></div><div class="bts"><a class="bt" href="%s?sub_confirmation=1" rel="noopener">Inscrever-se no YouTube</a><a class="bt esc" href="https://youtu.be/%s">Ver o trailer no YouTube</a></div>' % (e(d.get("aviso") or "O vídeo completo sobre este tema sai em breve no canal; quando estiver no ar, ele aparece aqui."), d["previa"], YT, d["previa"])
     if not d["redes"]: return '<h2 class="tit2 m">Assista ao vídeo</h2><p class="cr" style="margin-top:6px">O vídeo sobre este tema sai em breve no canal; quando estiver no ar, ele aparece aqui.</p><div class="bts"><a class="bt" href="%s?sub_confirmation=1" rel="noopener">Inscrever-se no YouTube</a><a class="bt esc" href="../../episodios/">Ver os episódios</a></div>' % YT
     r0, u0 = d["redes"][0]
     return '<h2 class="tit2 m">Assista ao vídeo</h2><a class="lermat" style="margin-bottom:12px" href="%s" rel="noopener" target="_blank"><div><span>Vídeo no %s</span><b>%s</b></div><i>→</i></a><p class="cr" style="margin-top:10px">A versão para o YouTube entra no canal em breve; quando estiver no ar, o vídeo aparece aqui.</p><div class="bts">%s</div>' % (e(u0), REDE_NOME[r0], e(d["titulo"]), "".join('<a class="bt%s" href="%s" rel="noopener" target="_blank">Assistir no %s</a>' % ("" if k == 0 else " esc", e(u), REDE_NOME[r]) for k, (r, u) in enumerate(d["redes"])))

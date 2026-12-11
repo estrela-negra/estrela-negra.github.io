@@ -24,14 +24,18 @@ Formato do arquivo: cabeçalho `chave: valor` (reels, slug, chapeu, titulo, linh
 | reels_25 | Por que a gente nunca mais pousou na Lua? | https://estrela-negra.github.io/materias/por-que-nunca-mais-pousamos-na-lua/ | YouTube 16:9 `NShn1KXhbGY` programado 14/12 18:00; matéria pronta |
 | reels_26 | O que é o Paradoxo de Fermi? | https://estrela-negra.github.io/materias/paradoxo-de-fermi/ | YouTube 16:9 `1V5P94QCB2Q` programado 30/11 18:00; matéria pronta |
 | reels_27 | Como nascem as estrelas? | https://estrela-negra.github.io/materias/como-nascem-as-estrelas/ | primeiro vídeo com o CTA no fim; matéria pronta; falta pôr o ID do 16:9 em ids_extra.json ("27") |
+| reels_35 | Dá pra viajar no tempo? | https://estrela-negra.github.io/materias/da-pra-viajar-no-tempo/ | matéria e quiz prontos (02/12/2026); falta publicar o 16:9 e pôr o ID em ids_extra.json ("35") |
 
 Os vídeos de reels_24 a reels_26 já foram renderizados sem o CTA; o CTA no fim do vídeo começa no reels_27.
+| reels_38 | Matéria escura existe mesmo? | https://estrela-negra.github.io/materias/materia-escura-existe-mesmo/ | matéria NO AR desde 11/12/2026, antes do vídeo (mostra o trailer do canal, cabeçalho `previa:`); YouTube 16:9 `qRrKafz4DFM` programado 11/12 18:00, em ids_extra.json ("38"); a página troca sozinha para o vídeo na regeração seguinte |
+
+Matéria antes do vídeo (03/12 e 11/12/2026): com `data:` de hoje ou anterior, a matéria sai mesmo sem vídeo público. Cabeçalhos opcionais: `previa: ID` (vídeo público do canal mostrado no lugar, por exemplo o trailer) e `aviso: texto`. O gerador lê `motion/reels_NN/05_YOUTUBE/METADADOS_YOUTUBE.md`; nas pastas que só têm `METADADOS_E_LEGENDAS.md` (reels_37, reels_38) é preciso criar esse espelho, senão o episódio não entra quando o vídeo fica público. Transcrição de versão posterior: `scripts/motion/tempos/tts/rNN_site.txt` tem prioridade sobre `rNN.txt`.
 
 ## Vídeos com metadados mas não públicos no YouTube (oEmbed 403 em 26/11/2026; slug reservado caso sejam publicados)
 | Pasta | Vídeo | Endereço |
 |---|---|---|
-| reels_05 | A estrela mais rápida da Galáxia | https://estrela-negra.github.io/materias/estrela-mais-rapida-da-galaxia/ |
-| reels_06 | Betelgeuse não está sozinha | https://estrela-negra.github.io/materias/betelgeuse-companheira/ |
+| reels_05 | A estrela mais rápida da Galáxia (NO AR desde 30/11/2026) | https://estrela-negra.github.io/materias/estrela-mais-rapida-da-galaxia/ |
+| reels_06 | Betelgeuse não está sozinha (NO AR desde 30/11/2026) | https://estrela-negra.github.io/materias/betelgeuse-companheira/ |
 | reels_07 | Gaia DR4: o maior mapa da Via Láctea | https://estrela-negra.github.io/materias/gaia-dr4/ |
 | reels_08 | Estrelas negras: o Webb achou uma? | https://estrela-negra.github.io/materias/estrelas-negras/ |
 | reels_09 | Rajadas rápidas de rádio | https://estrela-negra.github.io/materias/rajadas-rapidas-de-radio/ |
@@ -46,3 +50,6 @@ Os vídeos de reels_24 a reels_26 já foram renderizados sem o CTA; o CTA no fim
 | reels_19 | A estrela que vai acender no céu (T Coronae Borealis) | https://estrela-negra.github.io/materias/t-coronae-borealis/ |
 | reels_20 | 5 anos do James Webb | https://estrela-negra.github.io/materias/cinco-anos-do-james-webb/ |
 | reels_21 | Artemis II: fomos até a Lua para olhar para trás | https://estrela-negra.github.io/materias/artemis-ii/ |
+
+## Vídeos no ar só no TikTok/Instagram (30/11/2026)
+Para publicar a matéria antes do YouTube: escrever `site/materias/<slug>.md` (slug da tabela acima) e pôr o link PÚBLICO conferido em `site/outras_redes.json` ("NN": {"tiktok": ..., "instagram": ...}). A página sai com cartão para a rede; quando o 16:9 ficar público no YouTube, volta sozinha ao player.
