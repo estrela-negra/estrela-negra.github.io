@@ -140,11 +140,13 @@
       else { var j = J(), novo = !j.p || j.p !== foco.id; j.p = foco.id; if (!j.lv) j.lv = nivel(D.luz); salvaJ(j); m.remove(); document.body.classList.remove("j-trava"); if (novo) entrouNaEquipe(foco); montaTudo(); }
     });
   }
+  // foto real (NASA/ESO) de cada área, usada nas faixas e nos banners
+  var FAREA = { observacao: ["f-nebulosa", "Nebulosa de Órion · ESO/J. Emerson/VISTA"], fisica: ["f-eclipse", "Eclipse visto da Artemis II · NASA"], matematica: ["f-via", "Via Láctea · ESO/S. Brunier"] };
   function entrouNaEquipe(p) {
-    var b = document.createElement("div"); b.className = "j-faixa j-faixa2 a-" + p.area;
+    var b = document.createElement("div"); b.className = "j-faixa j-faixa2 a-" + p.area; b.style.setProperty("--jx-f", "url(" + IMG + "fundos/" + FAREA[p.area][0] + ".webp)");
     b.innerHTML = '<div class="j-faixa-in"><div class="jx-tx"><p class="jx-k">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + '</p><b>' + esc(p.n) + '</b><span class="j-tag">Tripulante</span><p class="jx-e">entrou na sua equipe</p>'
       + '<div class="jx-cols"><div><h4>Quem é</h4><p>' + esc(HIST[p.id]) + '</p></div><div><h4>Como ajuda nos seus estudos</h4><p>' + esc(p.h) + "</p></div></div></div>"
-      + '<div class="jx-arte"><i class="jx-raio"></i><i class="jx-raio b"></i><img src="' + figura(p) + '" alt=""></div></div><p class="j-fechar">Toque em qualquer lugar para fechar</p>';
+      + '<div class="jx-arte"><img src="' + figura(p) + '" alt=""><small class="jx-cr">' + esc(FAREA[p.area][1]) + '</small></div></div><p class="j-fechar">Toque em qualquer lugar para fechar</p>';
     document.body.appendChild(b); setTimeout(function () { b.classList.add("on"); }, 30);
     b.addEventListener("click", function () { b.remove(); });
   }
@@ -165,8 +167,8 @@
     { id: "m-base", c: "mold", n: "Fio simples", p: 0 }, { id: "m-prata", c: "mold", n: "Anel de prata", req: { lv: 3 } }, { id: "m-violeta", c: "mold", n: "Anel violeta", req: { lv: 6 } },
     { id: "m-orbita", c: "mold", n: "Órbita dupla", p: 400 }, { id: "m-cristal", c: "mold", n: "Retículo de cristal", p: 500 }, { id: "m-ouro", c: "mold", n: "Coroa solar", p: 900 },
     { id: "m-noite", c: "mold", n: "Lua notívaga", req: { noites: 7 }, ex: 1 },
-    { id: "f-campo", c: "fundo", n: "Campo de estrelas", p: 0 }, { id: "f-nebulosa", c: "fundo", n: "Nebulosa de Órion", p: 300 }, { id: "f-aurora", c: "fundo", n: "Aurora boreal", p: 300 },
-    { id: "f-saturno", c: "fundo", n: "Anéis de Saturno", p: 450 }, { id: "f-eclipse", c: "fundo", n: "Eclipse total", p: 600 }, { id: "f-via", c: "fundo", n: "Galáxia espiral", req: { lv: 10 }, ex: 1 },
+    { id: "f-campo", c: "fundo", n: "Campo de estrelas", p: 0, cr: "ESO/S. Brunier" }, { id: "f-nebulosa", c: "fundo", n: "Nebulosa de Órion", p: 300, cr: "ESO/J. Emerson/VISTA" }, { id: "f-aurora", c: "fundo", n: "Aurora vista da ISS", p: 300, cr: "NASA, Expedição 43" },
+    { id: "f-saturno", c: "fundo", n: "Saturno pela Cassini", p: 450, cr: "NASA/JPL/Space Science Institute" }, { id: "f-eclipse", c: "fundo", n: "Eclipse da Artemis II", p: 600, cr: "NASA, missão Artemis II" }, { id: "f-via", c: "fundo", n: "Via Láctea", req: { lv: 10 }, ex: 1, cr: "ESO/S. Brunier" },
     { id: "t-nivel", c: "tit", n: "Título do nível", p: 0 }, { id: "t-pega", c: "tit", n: "Caçador de pegadinhas", p: 250 }, { id: "t-calc", c: "tit", n: "Calculista de bordo", p: 250 },
     { id: "t-carto", c: "tit", n: "Cartógrafo do céu", p: 250 }, { id: "t-noct", c: "tit", n: "Notívago", req: { noites: 7 }, ex: 1 }
   ];
@@ -200,7 +202,7 @@
     if (d.last === h || document.querySelector(".j-diaria, .j-sel, .j-faixa")) return;
     var seq = d.last === dstr(on) ? (d.seq % 7) + 1 : 1;
     var b = document.createElement("div"); b.className = "j-diaria";
-    b.innerHTML = '<div class="j-diaria-in"><i class="jx-raio"></i><p class="jf-tag">Login diário · dia ' + seq + ' de 7</p><h3>Recompensa diária</h3><p class="j-diaria-s">Entrou na estação hoje? A tripulação junta fótons para você. Faltou um dia, o calendário volta ao começo.</p><div class="j-dias">'
+    b.innerHTML = '<div class="j-diaria-in"><p class="jf-tag">Login diário · dia ' + seq + ' de 7</p><h3>Recompensa diária</h3><p class="j-diaria-s">Entrou na estação hoje? A tripulação junta fótons para você. Faltou um dia, o calendário volta ao começo.</p><div class="j-dias">'
       + DIA.map(function (v, k) { var n = k + 1; return '<div class="j-dc' + (n < seq ? " pego" : n === seq ? " hoje" : "") + (n === 7 ? " grande" : "") + '"><span>Dia ' + n + '</span><i class="j-po"></i><b>' + v + "</b>" + (n < seq ? '<em>✓</em>' : "") + "</div>"; }).join("")
       + '</div><button class="j-bt" data-jrec>Receber ' + DIA[seq - 1] + ' fótons</button></div>';
     document.body.appendChild(b); setTimeout(function () { b.classList.add("on"); }, 30);
@@ -232,7 +234,7 @@
             + "<b>" + esc(i.n) + "</b><small>" + (u ? "Em uso" : ok ? "Liberado" : i.req ? reqTxt(i) : '<i class="j-po"></i>' + i.p) + "</small></button>";
         }).join("") + "</div>"
         + '<aside class="j-pan jl-pan"><p class="jf-tag">' + (it.c === "pose" ? "Pose do tripulante" : it.c === "fundo" ? "Cenário do tripulante" : "Seu avatar") + "</p>" + prev + "<h3>" + esc(p.n) + '</h3><p class="j-t">' + esc(it.c === "tit" ? (it.id === "t-nivel" ? titulo(lv) : it.n) : tituloEq(lv)) + "</p>"
-        + '<p class="j-d">' + esc(it.n) + (it.ex ? " · exclusivo: não se compra, só se ganha." : it.req ? " · liberado por progresso." : it.p ? " · " + it.p + " fótons." : " · padrão.") + (it.c === "pose" ? " Vale para todos os tripulantes." : "") + "</p>"
+        + '<p class="j-d">' + esc(it.n) + (it.ex ? " · exclusivo: não se compra, só se ganha." : it.req ? " · liberado por progresso." : it.p ? " · " + it.p + " fótons." : " · padrão.") + (it.c === "pose" ? " Vale para todos os tripulantes." : "") + (it.cr ? '<small class="jl-cr">Foto real: ' + esc(it.cr) + "</small>" : "") + "</p>"
         + (tem(it) ? '<button class="j-bt" data-jeq' + (usa ? " disabled" : "") + ">" + (usa ? "Em uso" : "Usar") + "</button>"
           : it.req ? '<button class="j-bt" disabled>Libera com: ' + reqTxt(it) + "</button>" : '<button class="j-bt" data-jcomp' + (po < it.p ? " disabled" : "") + ">" + (po < it.p ? "Faltam " + (it.p - po) + " fótons" : "Comprar por " + it.p + " fótons") + "</button>")
         + '<p class="j-prox">Fótons se ganham estudando: aulas, questões, flashcards, noites seguidas e a recompensa diária.</p></aside></div>';
@@ -305,7 +307,7 @@
     var quem = '<p class="jb-q"><b>' + esc(p.n) + "</b> " + esc(p.t) + "</p>", h;
     if (c.v === "dialogo") h = '<aside class="jb jb-dialogo a-' + p.area + '"><span class="jb-ret"><img src="' + IMG + p.id + '_r.webp" alt=""></span><div class="jb-tx">' + quem + "<p>" + esc(c.f) + '</p></div><i class="jb-seta"></i></aside>';
     else if (c.v === "janela") h = '<aside class="jb jb-janela a-' + p.area + '"><div class="jb-tx"><p class="jb-k">' + c.k + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-vig"><i></i><img src="' + IMG + p.id + '_r.webp" alt=""></span></aside>';
-    else h = '<aside class="jb jb-' + c.v + " a-" + p.area + '"><div class="jb-tx"><p class="jb-k">' + c.k + '</p><p class="jb-big">' + c.big + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-fig"><img src="' + figura(p) + '" alt=""></span></aside>';
+    else h = '<aside class="jb jb-' + c.v + " a-" + p.area + '" style="--jx-f:url(' + IMG + "fundos/" + FAREA[p.area][0] + '.webp)"><div class="jb-tx"><p class="jb-k">' + c.k + '</p><p class="jb-big">' + c.big + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-fig"><img src="' + figura(p) + '" alt=""></span></aside>';
     alvo.insertAdjacentHTML("afterend", h);
   }
 

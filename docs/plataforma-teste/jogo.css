@@ -547,7 +547,7 @@ body.jogo .pt-nav a svg path{stroke:#CFC9DB!important;stroke-width:1.6}body.jogo
    destaque = coluna de luz clara e fio branco, nunca roxo→lilás; barras de cor chapada. */
 body.jogo{--v5-pan:rgba(13,12,20,.84);--v5-pan2:rgba(20,19,30,.9);--v5-fio:rgba(255,255,255,.12);--v5-luz:255,246,232;
   --jcard:var(--v5-pan);--jcard-h:var(--v5-pan2);--sr-pan:var(--v5-pan);
-  background:#07070C url(personagens/fundos/f-campo.webp) center/cover fixed!important}
+  background:#07070C url(personagens/fundos/site.webp) center/cover fixed!important}
 /* painéis lisos */
 .jf-pan,.jm,.j-dock-b,.jb-dialogo,.j-pop,.j-dicas,.j-diaria-in,.jl-it,.j-passe,.j-ficha,.jb,.jf{background:var(--v5-pan)!important;backdrop-filter:blur(6px)}
 .jl-it:hover{background:var(--v5-pan2)!important}
@@ -563,8 +563,8 @@ body.jogo .pt-nav a:hover{background:rgba(255,255,255,.04)!important}
 .jf-dia{background:#141220!important;border-color:#fff!important;box-shadow:0 0 14px rgba(255,255,255,.25)!important}
 body.jogo .modo.on,body.jogo .alt.marcada{background:rgba(255,255,255,.08)!important;border-color:#fff!important}
 body.jogo .cd.v{background:var(--v5-pan2)!important}
-body.jogo .mapa{background:rgba(8,8,14,.7) url(personagens/fundos/f-campo.webp) center/cover!important}
-.j-sel{background:#07070C url(personagens/fundos/f-campo.webp) center/cover!important}
+body.jogo .mapa{background:rgba(8,8,14,.7) url(personagens/fundos/site.webp) center/cover!important}
+.j-sel{background:#050508 url(personagens/fundos/site.webp) center/cover!important}
 .j-sel:before{opacity:.0}
 /* coluna de luz (referência do mapa): estreita, clara, vertical */
 .jf-palco:before,.jb-destaque:before,.jb-esq:before,.j-passe.com-fig:before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:50%;width:150px;transform:translateX(-50%);
@@ -624,3 +624,17 @@ body.jogo .mapa{background:rgba(8,8,14,.7) url(personagens/fundos/f-campo.webp) 
   body.jogo{background-attachment:scroll!important}
 }
 .jx-arte{padding:0!important}
+
+/* ===================== V6 · 16/12 · fotos reais (NASA/ESO), fundo escuro em alta ===================== */
+body.jogo{background:#050508 url(personagens/fundos/site.webp) center/cover fixed!important}
+body.jogo .pt-app2,body.jogo main{background:transparent!important}
+/* faixa: foto real da área em vez de arte pintada */
+.j-faixa2 .jx-arte{background:#050508 var(--jx-f) 70% center/cover!important}
+.jx-arte:after{background:linear-gradient(0deg,rgba(5,5,8,.55),rgba(5,5,8,.15) 50%,rgba(5,5,8,.4))!important}
+.j-faixa2 .jx-arte img{z-index:2}
+.jx-cr{position:absolute;z-index:3;right:12px;bottom:10px;font-size:10px;letter-spacing:.06em;color:rgba(255,255,255,.55)}
+.jx-raio{display:none}
+/* banners com figura: foto da área à direita, apagada */
+.jb-destaque[style*="--jx-f"],.jb-esq[style*="--jx-f"]{background:linear-gradient(90deg,rgba(12,11,18,.97) 38%,rgba(12,11,18,.55) 75%,rgba(12,11,18,.35)),#0C0B12 var(--jx-f) right center/cover!important}
+.jl-cr{display:block;margin-top:6px;font-size:11px;color:#8E889E}
+.jl-pose:after{background:linear-gradient(180deg,transparent 75%,rgba(7,7,12,.7))!important}
