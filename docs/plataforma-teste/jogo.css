@@ -1240,6 +1240,12 @@ body.tema-escuro:not(.jogo) .fx-foco.on i{color:#1c0070}
 
 
 
+
+
+
+
+
+
 /* ===== V9: ajustes finos dos temas (depois do bloco gerado) ===== */
 /* botão de tema dentro da chave de layout */
 .j-modo-s{width:1px;align-self:stretch;margin:4px 4px;background:currentColor;opacity:.15}
@@ -1378,3 +1384,84 @@ body.jogo.tema-claro .j-card .j-est{color:#C9B5FF!important}
 .jf2 .jf-palco:after{background:linear-gradient(180deg,rgba(7,7,12,.25),transparent 30%)}
 .jf2 .jf-palco{background-position:center bottom}
 .jf2 .jf-palco:before{display:none}
+
+/* ===== V11: banco de tripulantes (escolha) — tela de jogo, sempre escura ===== */
+.j-banco{--tx:#F1EDF9;--mu:#B3ACC4;--mu2:#8C859D;--jl:rgba(255,255,255,.1);--jrl:#B9A2FF;color:var(--tx);color-scheme:dark;
+  background:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff9,transparent),radial-gradient(1.5px 1.5px at 38% 64%,#fff7,transparent),radial-gradient(1px 1px at 86% 72%,#fff8,transparent),radial-gradient(1px 1px at 55% 30%,#fff6,transparent),radial-gradient(1.5px 1.5px at 22% 86%,#fff6,transparent),radial-gradient(1px 1px at 94% 40%,#fff7,transparent),
+  radial-gradient(60% 50% at 80% 110%,rgba(110,70,225,.35),transparent 70%),radial-gradient(50% 40% at 10% 0%,rgba(110,70,225,.18),transparent 70%),#06050B!important;backdrop-filter:none!important}
+body .j-sel.j-banco,body.jogo.tema-claro .j-sel.j-banco,body.jogo.tema-claro .j-banco{background:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff9,transparent),radial-gradient(1.5px 1.5px at 38% 64%,#fff7,transparent),radial-gradient(1px 1px at 86% 72%,#fff8,transparent),radial-gradient(1px 1px at 55% 30%,#fff6,transparent),radial-gradient(1.5px 1.5px at 22% 86%,#fff6,transparent),radial-gradient(1px 1px at 94% 40%,#fff7,transparent),
+  radial-gradient(60% 50% at 80% 110%,rgba(110,70,225,.35),transparent 70%),radial-gradient(50% 40% at 10% 0%,rgba(110,70,225,.18),transparent 70%),#06050B!important}
+body .j-sel.j-banco{background:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 12%,#fff9,transparent),radial-gradient(1.5px 1.5px at 38% 64%,#fff7,transparent),radial-gradient(1px 1px at 86% 72%,#fff8,transparent),radial-gradient(1px 1px at 55% 30%,#fff6,transparent),radial-gradient(1.5px 1.5px at 22% 86%,#fff6,transparent),radial-gradient(1px 1px at 94% 40%,#fff7,transparent),
+  radial-gradient(60% 50% at 80% 110%,rgba(110,70,225,.35),transparent 70%),radial-gradient(50% 40% at 10% 0%,rgba(110,70,225,.18),transparent 70%),#06050B!important}
+.jbk-in{display:grid;grid-template-columns:250px minmax(0,1fr);height:100%;max-width:1500px;margin:0 auto}
+.jbk-lado{padding:34px 22px 28px 34px;border-right:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:30px}
+.jbk-cab{display:flex;align-items:center;gap:12px}
+.jbk-cab small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--jrl)}
+.jbk-cab b{display:block;font-size:22px;font-weight:500;color:#fff;letter-spacing:-.01em}
+.j-banco .j-logo{background:radial-gradient(circle,rgba(135,98,243,.25),transparent 70%),url(/img/logo_simbolo.png) center/30px auto no-repeat!important;border-color:rgba(255,255,255,.12)!important}
+.jbk-fil{display:flex;flex-direction:column;gap:6px}
+.jbk-fil button{display:flex;align-items:center;gap:14px;padding:12px 14px;border:0;border-radius:10px;background:none;color:var(--mu);font:500 16px/1 "Space Grotesk",system-ui,sans-serif;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.jbk-fil button em{margin-left:auto;font-style:normal;font-size:12px;color:var(--mu2)}
+.jbk-fil button:hover{color:#fff;background:rgba(255,255,255,.04)}
+.jbk-fil button.on{color:#fff;background:linear-gradient(90deg,rgba(135,98,243,.28),rgba(135,98,243,.04));box-shadow:inset 2px 0 0 #B9A2FF}
+.jbk-fi{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+.jbk-fil button.on .jbk-fi{background:#F1EDF9;border-color:#F1EDF9}
+.jbk-fil button.on .jbk-fi svg{stroke:#120E1E}
+.jbk-fi svg,.jbk-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.jbk-main{position:relative;overflow:auto;padding:26px 34px 40px;scrollbar-width:thin}
+.jbk-topo{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 22px;min-height:40px}
+.jbk-idx{margin-left:auto;font-size:19px;color:#fff;letter-spacing:.01em}.jbk-idx em{font-style:normal;color:#E7C46B}
+.j-banco .j-x{position:relative;inset:auto;flex:none;margin-left:14px}
+.jbk-volta{display:inline-flex;align-items:center;gap:6px;padding:9px 14px 9px 10px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.03);color:#fff;font:500 13px/1 "Space Grotesk",system-ui,sans-serif;cursor:pointer}
+.jbk-volta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* grade de cartões */
+.jbk-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:22px 18px}
+.jbk-c{position:relative;display:block;aspect-ratio:.6;padding:0;border:1px solid rgba(255,255,255,.08);border-radius:10px 10px 4px 4px;overflow:hidden;cursor:pointer;
+  background:linear-gradient(180deg,#14111F 0%,#0B0A12 55%,#1C1338 100%);transition:transform .2s,border-color .2s,box-shadow .2s;color:#fff;text-align:center}
+.jbk-c:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#7C5AF0,#B9A2FF)}
+.jbk-c.e5{background:linear-gradient(180deg,#17121F 0%,#0C0A12 55%,#2A1F12 100%)}
+.jbk-c.e5:after{background:linear-gradient(90deg,#D9A845,#F3D88C)}
+.jbk-c:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.28)}
+.jbk-c.on{border:2px solid #F1EDF9;box-shadow:0 0 0 3px rgba(185,162,255,.35),0 18px 40px -16px rgba(135,98,243,.7)}
+.jbk-fig{position:absolute;left:50%;top:4%;width:auto;height:170%;max-width:none;transform:translateX(-50%);object-fit:contain;transition:transform .35s}
+.jbk-c:hover .jbk-fig{transform:translateX(-50%) scale(1.04)}
+.jbk-c:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 52%,rgba(6,5,11,.92) 82%);pointer-events:none}
+.jbk-ico{position:absolute;z-index:2;top:10px;left:10px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(6,5,11,.6);border:1px solid rgba(255,255,255,.15);color:#D9CCFF}
+.jbk-novo{position:absolute;z-index:2;top:10px;right:10px;padding:4px 9px;border-radius:999px;background:linear-gradient(180deg,#F6DE97,#D9A845);color:#2A1C05;font:600 11px/1 "Space Grotesk",system-ui,sans-serif}
+.jbk-eq{position:absolute;z-index:2;left:50%;top:56%;transform:translateX(-50%);padding:6px 12px;background:#F1EDF9;color:#120E1E;font:600 12px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap}
+.jbk-nm{position:absolute;z-index:2;left:6px;right:6px;bottom:34px;font:500 17px/1.1 "Space Grotesk",system-ui,sans-serif;text-shadow:0 2px 8px #000}
+.jbk-est{position:absolute;z-index:2;left:0;right:0;bottom:14px;font-size:12px;letter-spacing:3px;color:#E7C46B}
+.jbk-est.big{position:static;display:block;font-size:15px;margin:-6px 0 0}
+/* ficha do tripulante escolhido */
+.jbk-ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:stretch}
+.jbk-palco{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:560px;border-radius:14px;overflow:hidden;background:radial-gradient(70% 45% at 50% 108%,rgba(110,70,225,.55),transparent 70%),#07060C;border:1px solid rgba(255,255,255,.07)}
+.jbk-palco .jf-fig{height:520px}
+.jbk-palco .jf-fig>img:first-child{display:block;height:100%;filter:drop-shadow(0 18px 28px rgba(0,0,0,.6))}
+.jbk-palco .jf-fig .jf-pisca{position:absolute;height:auto;opacity:0;pointer-events:none;animation:j-pisca 5.2s infinite;animation-delay:var(--d,0s)}
+.jbk-info{display:flex;flex-direction:column;gap:16px;padding:10px 0}
+.jbk-info h3{margin:-6px 0 0;font-size:52px;font-weight:400;letter-spacing:-.02em;color:#fff}
+.jbk-info .jf2-sub{margin:0;color:#D9CCFF;font-size:16px}
+.jbk-d{margin:0;color:var(--mu);font-size:15px;line-height:1.6}
+.jbk-info .j-tabs{display:flex;gap:6px}
+.jbk-info .j-tabs span{padding:8px 14px;border:1px solid rgba(255,255,255,.12);border-radius:999px;font-size:13px;color:var(--mu);cursor:pointer}
+.jbk-info .j-tabs span.on{background:#F1EDF9;color:#120E1E;border-color:#F1EDF9}
+.jbk-tx p{margin:0;color:#DCD6EA;font-size:15px;line-height:1.65}
+.jbk-info .j-hi{display:none}.jbk-info[data-t="1"] .j-hi{display:block}.jbk-info[data-t="1"] .j-h{display:none}
+.jbk-info blockquote{margin:0;padding:14px 18px;border-left:2px solid #B9A2FF;background:rgba(135,98,243,.08);color:#F1EDF9;font-size:15px;font-style:italic}
+.jbk-info .j-bt{margin-top:auto;align-self:flex-start;padding:14px 26px;border:0;border-radius:999px;background:#F1EDF9;color:#120E1E;font:600 15px/1 "Space Grotesk",system-ui,sans-serif;cursor:pointer}
+.jbk-info .j-bt[disabled]{opacity:.55;cursor:default}
+/* loja: aba Tripulante usa os mesmos cartões */
+.j-loja .jbk-grade{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.j-loja .jbk-nm{font-size:15px}
+@media (max-width:860px){
+  .jbk-in{grid-template-columns:minmax(0,1fr);height:auto;min-height:100%}.jbk-lado{min-width:0}
+  .jbk-lado{padding:20px 16px 0;border:0;gap:14px}
+  .jbk-fil{flex-direction:row;overflow-x:auto;gap:6px;scrollbar-width:none}
+  .jbk-fil button{flex:none;padding:8px 12px 8px 8px;font-size:14px;gap:8px}.jbk-fil button em{display:none}
+  .jbk-fi{width:30px;height:30px}
+  .jbk-main{padding:14px 16px 90px;overflow:visible}
+  .jbk-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .jbk-ficha{grid-template-columns:1fr;gap:18px}.jbk-palco{min-height:420px}.jbk-palco .jf-fig{height:390px}
+  .jbk-info h3{font-size:38px}.jbk-idx{font-size:15px}
+}
+.jbk-info .j-tabs{background:none!important;border:0!important;padding:0!important;width:auto}

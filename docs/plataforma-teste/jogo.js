@@ -142,6 +142,15 @@
   function espera(teste, fn, max) { var t = 0, iv = setInterval(function () { var el = teste(); if (el || ++t > (max || 80)) { clearInterval(iv); if (el) fn(el); } }, 150); }
 
   // ---------- tela de seleção (banco de dados de personagens)
+  // cartão do banco de tripulantes: retrato alto sobre o breu, área no canto, nome e estrelas embaixo, barra da raridade
+  function vistos() { var j = J(); return j.vistos || []; }
+  function marcaVisto(id) { var j = J(); j.vistos = j.vistos || []; if (j.vistos.indexOf(id) < 0) { j.vistos.push(id); salvaJ(j); } }
+  function cardB(p, sel, attr) {
+    var vs = vistos(), at = eu(), novo = vs.indexOf(p.id) < 0 && !(at && at.id === p.id);
+    return '<button class="jbk-c e' + p.e + " a-" + p.area + (sel ? " on" : "") + '" ' + (attr || "data-jp") + '="' + p.id + '"><img class="jbk-fig" src="' + IMG + p.id + '.webp" alt="" loading="lazy">'
+      + '<span class="jbk-ico">' + ICO[p.area] + "</span>" + (novo ? '<span class="jbk-novo">Novo</span>' : "") + (at && at.id === p.id ? '<span class="jbk-eq">Na equipe</span>' : "")
+      + '<span class="jbk-nm">' + esc(p.n) + '</span><span class="jbk-est">' + new Array(p.e + 1).join("✦") + "</span></button>";
+  }
   function cardP(p, sel) {
     return '<button class="j-card a-' + p.area + (sel ? " on" : "") + '" data-jp="' + p.id + '"><span class="j-ico">' + ICO[p.area] + '</span>'
       + '<img src="' + IMG + p.id + '_r.webp" alt="" loading="lazy"><span class="j-nm">' + esc(p.n) + "</span>" + estrelas(p.e) + "</button>";
@@ -157,32 +166,45 @@
       + '<button class="j-bt" data-jok="' + p.id + '">' + (eu() && eu().id === p.id ? "Tripulante atual" : "Escolher " + esc(p.n)) + "</button></aside></div>";
   }
   function selecao(fecha) {
-    var atual = eu(), foco = atual || PERS[0], filtro = "todos";
-    var m = document.createElement("div"); m.className = "j-sel";
+    var atual = eu(), foco = null, filtro = "todos";
+    var m = document.createElement("div"); m.className = "j-sel j-banco";
+    var FIL = [["todos", "Todos"], ["fisica", "Física"], ["matematica", "Matemática"], ["observacao", "Astronomia"]];
+    var TODOS = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 13.5l4 4-4 4-4-4z"/></svg>';
     function desenha() {
       var L = PERS.filter(function (p) { return filtro === "todos" || p.area === filtro; });
-      m.innerHTML = '<div class="j-sel-in"><header class="j-cab"><span class="j-logo"></span><div><small>Banco de dados</small><b>Tripulantes</b></div>'
-        + '<span class="j-idx">Escolhidos <em>' + (atual ? 1 : 0) + "/1</em></span>" + (fecha ? '<button class="j-x" data-jx aria-label="Fechar"></button>' : "") + "</header>"
-        + '<nav class="j-fil">' + [["todos", "Todos"], ["fisica", "Física"], ["matematica", "Matemática"], ["observacao", "Astronomia"]].map(function (f) {
-          return '<button data-jf="' + f[0] + '" class="' + (f[0] === filtro ? "on" : "") + '"><span class="j-ico">' + (ICO[f[0]] || '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 13.5l4 4-4 4-4-4z"/></svg>') + "</span>" + f[1] + "</button>";
-        }).join("") + "</nav>"
-        + '<div class="j-grade">' + L.map(function (p) { return cardP(p, p === foco); }).join("") + "</div>"
-        + detalhes(foco) + "</div>";
+      var vs = vistos(), conh = PERS.filter(function (p) { return vs.indexOf(p.id) >= 0 || (atual && atual.id === p.id); }).length;
+      var lado = '<aside class="jbk-lado"><header class="jbk-cab"><span class="j-logo"></span><div><small>Banco de dados</small><b>Tripulantes</b></div></header><nav class="jbk-fil">'
+        + FIL.map(function (f) { var n = f[0] === "todos" ? PERS.length : PERS.filter(function (p) { return p.area === f[0]; }).length; return '<button data-jf="' + f[0] + '" class="' + (f[0] === filtro && !foco ? "on" : "") + '"><span class="jbk-fi">' + (ICO[f[0]] || TODOS) + "</span>" + f[1] + "<em>" + n + "</em></button>"; }).join("")
+        + "</nav></aside>";
+      var topo = '<div class="jbk-topo">' + (foco ? '<button class="jbk-volta" data-jv>' + '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Todos os tripulantes</button>' : "<span></span>")
+        + '<span class="jbk-idx">Conhecidos <em>' + conh + "/" + PERS.length + "</em></span>" + (fecha ? '<button class="j-x" data-jx aria-label="Fechar"></button>' : "") + "</div>";
+      var corpo = foco ? fichaB(foco) : '<div class="jbk-grade">' + L.map(function (p) { return cardB(p, atual && p.id === atual.id); }).join("") + "</div>";
+      m.innerHTML = '<div class="jbk-in">' + lado + '<main class="jbk-main">' + topo + corpo + "</main></div>";
+    }
+    function fichaB(p) {
+      return '<div class="jbk-ficha a-' + p.area + '"><div class="jbk-palco"><i class="jf-chao"></i>' + figuraViva(p, "", true) + "</div>"
+        + '<div class="jbk-info"><p class="jf2-tag">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + '</p><h3>' + esc(p.n) + '</h3><span class="jbk-est big">' + new Array(p.e + 1).join("✦") + "</span>"
+        + '<p class="jf2-sub">' + esc(p.t) + '</p><p class="jbk-d">' + esc(p.d) + "</p>"
+        + '<div class="j-tabs"><span class="on" data-jtab="0">Especialidade</span><span data-jtab="1">História</span></div><div class="jbk-tx"><p class="j-h">' + esc(p.h) + '</p><p class="j-hi">' + esc(HIST[p.id]) + "</p></div>"
+        + '<blockquote>“' + esc(p.oi) + "”</blockquote>"
+        + (atual && atual.id === p.id ? '<button class="j-bt" disabled>Já está na sua equipe</button>' : '<button class="j-bt" data-jok="' + p.id + '">Levar ' + esc(p.n) + " para a equipe</button>")
+        + "</div></div>";
     }
     desenha(); document.body.appendChild(m); document.body.classList.add("j-trava");
     m.addEventListener("click", function (e) {
-      var tb = e.target.closest("[data-jtab]"); if (tb) { var pan = tb.closest(".j-pan"); pan.setAttribute("data-t", tb.getAttribute("data-jtab")); [].forEach.call(pan.querySelectorAll("[data-jtab]"), function (s) { s.classList.toggle("on", s === tb); }); return; }
-      var t = e.target.closest("[data-jp],[data-jf],[data-jok],[data-jx]"); if (!t) return;
-      if (t.hasAttribute("data-jp")) { foco = PM[t.getAttribute("data-jp")]; desenha(); }
-      else if (t.hasAttribute("data-jf")) { filtro = t.getAttribute("data-jf"); desenha(); }
+      var tb = e.target.closest("[data-jtab]"); if (tb) { var info = tb.closest(".jbk-info"); info.setAttribute("data-t", tb.getAttribute("data-jtab")); [].forEach.call(info.querySelectorAll("[data-jtab]"), function (s) { s.classList.toggle("on", s === tb); }); return; }
+      var t = e.target.closest("[data-jp],[data-jf],[data-jok],[data-jx],[data-jv]"); if (!t) return;
+      if (t.hasAttribute("data-jp")) { foco = PM[t.getAttribute("data-jp")]; marcaVisto(foco.id); desenha(); m.querySelector(".jbk-main").scrollTop = 0; }
+      else if (t.hasAttribute("data-jf")) { filtro = t.getAttribute("data-jf"); foco = null; desenha(); }
+      else if (t.hasAttribute("data-jv")) { foco = null; desenha(); }
       else if (t.hasAttribute("data-jx")) { m.remove(); document.body.classList.remove("j-trava"); }
-      else { var j = J(), novo = !j.p || j.p !== foco.id; j.p = foco.id; if (!j.lv) j.lv = nivel(D.luz); salvaJ(j); m.remove(); document.body.classList.remove("j-trava"); if (novo) entrouNaEquipe(foco); montaTudo(); }
+      else { var j = J(), novo = !j.p || j.p !== foco.id; j.p = foco.id; if (!j.lv) j.lv = nivel(D.luz); salvaJ(j); marcaVisto(foco.id); m.remove(); document.body.classList.remove("j-trava"); if (novo) entrouNaEquipe(foco); atualizaAv(); }
     });
   }
   // foto real (NASA/ESO) de cada área, usada nas faixas e nos banners
   var FAREA = { observacao: ["f-nebulosa", "Nebulosa de Órion · ESO/J. Emerson/VISTA"], fisica: ["f-eclipse", "Eclipse visto da Artemis II · NASA"], matematica: ["f-via", "Via Láctea · ESO/S. Brunier"] };
   function entrouNaEquipe(p) {
-    var b = document.createElement("div"); b.className = "j-faixa j-faixa2 a-" + p.area; b.style.setProperty("--jx-f", "url(" + IMG + "fundos/" + FAREA[p.area][0] + ".webp)");
+    var b = document.createElement("div"); b.className = "j-faixa j-faixa2 a-" + p.area; b.style.setProperty("--jx-f", "url(" + IMG + "fundos/" + FAREA[p.area][0] + ".webp?v=11)");
     b.innerHTML = '<div class="j-faixa-in"><div class="jx-tx"><p class="jx-k">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + '</p><b>' + esc(p.n) + '</b><span class="j-tag">Tripulante</span><p class="jx-e">entrou na sua equipe</p>'
       + '<div class="jx-cols"><div><h4>Quem é</h4><p>' + esc(HIST[p.id]) + '</p></div><div><h4>Como ajuda nos seus estudos</h4><p>' + esc(p.h) + "</p></div></div></div>"
       + '<div class="jx-arte"><img src="' + figura(p) + '" alt=""><small class="jx-cr">' + esc(FAREA[p.area][1]) + '</small></div></div><p class="j-fechar">Toque em qualquer lugar para fechar</p>';
@@ -230,8 +252,8 @@
   var COMPOSE = { lyra: 1, aurora: 1, iris: 1, orion: 1, sirius: 1, atlas: 1 };
   // animação 2D do tripulante: remendo de olhos fechados (piscar) e brilhos nos objetos mágicos, em % da figura base
   var VIVO = {"lyra":{"o":[42.09,4.91,16.26],"g":[[82,8,12]]},"aurora":{"o":[43.87,3.64,17.73],"g":[[27,6,10]]},"iris":{"o":[42.84,4.55,15.7],"g":[[68,16,7]]},"orion":{"o":[41.74,2.82,14.25],"g":[[15,9,10]]},"sirius":{"o":[40.88,4.09,13.72],"g":[[17,16,12]]},"atlas":{"o":[38.96,3.64,15.75],"g":[[75,19,9],[15,5,5]]},"vega":{"o":[38.31,5.27,18.1],"g":[[14,14,11]]},"nova":{"o":[43.48,5.45,17.86],"g":[[25,10,8]]},"selene":{"o":[45.16,7.36,16.13],"g":[[18,23,14],[78,27,10]]},"rigel":{"o":[43.65,5.82,14.77],"g":[[82,16,14],[20,30,12]]},"altair":{"o":[42.11,4.45,14.29],"g":[[18,14,12]]},"deneb":{"o":[40.93,4.27,14.37],"g":[[70,31,18],[30,53,18]]},"lyra_acao":{"g":[[42.7,6.9,9.1]],"o":[44.83,25.43,15.52]},"lyra_estudo":{"g":[[75.0,15.3,9.0]],"o":[37.54,7.0,17.03]},"aurora_acao":{"g":[[32.5,8.2,9.0]],"o":[42.93,16.71,16.3]},"aurora_estudo":{"g":[[70.0,39.7,6.0]],"o":[52.0,10.49,18.82]},"iris_acao":{"g":[[47.5,7.9,9.0]],"o":[44.83,19.79,14.04]},"iris_estudo":{"g":[[25.0,6.8,5.0],[65.0,25.4,6.0]],"o":[38.0,8.21,15.47]},"orion_acao":{"g":[[32.5,15.4,11.0]],"o":[57.68,12.5,14.73]},"orion_estudo":{"g":[[22.5,6.5,7.0]],"o":[41.79,12.29,15.32]},"sirius_acao":{"g":[[77.5,6.7,9.0],[77.5,26.7,7.0]],"o":[40.11,7.79,14.76]},"sirius_estudo":{"g":[[30.0,32.0,10.0]]},"atlas_acao":{"g":[[80.0,11.8,11.0],[67.5,55.5,5.0]],"o":[43.68,11.43,16.26]},"atlas_estudo":{"g":[[75.0,11.9,6.0],[70.0,30.7,7.0]],"o":[40.21,8.79,15.92]}};
-  function figuraViva(p, cls) {
-    var pose = eq("pose"), base = !(pose && pose !== "p-base" && COMPOSE[p.id]), chv = base ? p.id : p.id + "_" + pose.slice(2), v = VIVO[chv], h = '<span class="jf-fig' + (cls ? " " + cls : "") + '" style="--d:' + ((p.id.charCodeAt(0) % 5) * 0.7).toFixed(1) + 's" title="Trocar de tripulante"><img src="' + figura(p) + '" alt="' + esc(p.n) + '">';
+  function figuraViva(p, cls, soBase) {
+    var pose = soBase ? "p-base" : eq("pose"), base = !(pose && pose !== "p-base" && COMPOSE[p.id]), chv = base ? p.id : p.id + "_" + pose.slice(2), v = VIVO[chv], h = '<span class="jf-fig' + (cls ? " " + cls : "") + '" style="--d:' + ((p.id.charCodeAt(0) % 5) * 0.7).toFixed(1) + 's" title="Trocar de tripulante"><img src="' + figura(p) + '" alt="' + esc(p.n) + '">';
     if (v) {
       if (v.o) h += '<img class="jf-pisca" src="' + IMG + "piscar/" + chv + '.webp" alt="" aria-hidden="true" style="left:' + v.o[0] + "%;top:" + v.o[1] + "%;width:" + v.o[2] + '%">';
       v.g.forEach(function (g, i) {
@@ -255,7 +277,7 @@
   var MOLDIMG = { "m-prata": 1, "m-violeta": 1, "m-orbita": 1, "m-cristal": 1, "m-constelacao": 1, "m-ouro": 1, "m-astrolabio": 1, "m-noite": 1 };
   function av(p, mold, fundo, cls) {
     var m = MOLDIMG[mold] ? '<img class="j-av-m j-av-png" src="' + IMG + "molduras/" + mold + '.webp" alt="" aria-hidden="true">' : '<svg class="j-av-m" viewBox="0 0 120 120" aria-hidden="true">' + (MOLD[mold] || MOLD["m-base"]) + "</svg>";
-    return '<span class="j-av2' + (mold === "m-cristal" ? " hex" : "") + (cls ? " " + cls : "") + '"><span class="j-av-in" style="background-image:url(' + IMG + "fundos/" + fundo + '.webp)"><img src="' + IMG + p.id + '_r.webp" alt=""></span>' + m + "</span>";
+    return '<span class="j-av2' + (mold === "m-cristal" ? " hex" : "") + (cls ? " " + cls : "") + '"><span class="j-av-in" style="background-image:url(' + IMG + "fundos/" + fundo + '.webp?v=11)"><img src="' + IMG + p.id + '_r.webp" alt=""></span>' + m + "</span>";
   }
   function retrato(p, cls) { return av(p, eq("mold"), eq("fundo"), cls); }
   function atualizaAv() { var p = eu(); if (!p) return; [].forEach.call(document.querySelectorAll(".jm, .jf, .jf2, .jb"), function (e) { e.remove(); }); montaTudo(); }
@@ -281,7 +303,7 @@
     function cartao(i) {
       var lv = nivel(D.luz);
       if (i.c === "tit") return '<span class="jl-tit">' + esc(i.id === "t-nivel" ? titulo(lv) : i.n) + "</span>";
-      if (i.c === "pose" || i.c === "fundo") return '<span class="jl-pose" style="background-image:url(' + IMG + "fundos/" + (i.c === "fundo" ? i.id : eq("fundo")) + '.webp)"><img src="' + figura(p, i.c === "pose" ? i.id : null) + '" alt="" loading="lazy"></span>';
+      if (i.c === "pose" || i.c === "fundo") return '<span class="jl-pose" style="background-image:url(' + IMG + "fundos/" + (i.c === "fundo" ? i.id : eq("fundo")) + '.webp?v=11)"><img src="' + figura(p, i.c === "pose" ? i.id : null) + '" alt="" loading="lazy"></span>';
       return av(p, i.c === "mold" ? i.id : eq("mold"), i.c === "fundo" ? i.id : eq("fundo"));
     }
     var abas = [["trip", "Tripulante"], ["pose", "Poses"], ["mold", "Molduras"], ["fundo", "Cenários"], ["tit", "Títulos"]];
@@ -290,17 +312,15 @@
     function desenhaTrip() {
       var q = PM[sel] || p, atual = eu(), lv = nivel(D.luz);
       m.innerHTML = '<div class="j-sel-in jl-in">' + cab(poeira()) + navAbas()
-        + '<div class="jl-grade poses jl-trip">' + PERS.map(function (x) {
-          return '<button class="jl-it ' + (x.id === sel ? "on" : "") + '" data-jtp="' + x.id + '"><span class="jl-pose" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp)"><img src="' + IMG + x.id + '.webp" alt="" loading="lazy"></span><b>' + esc(x.n) + "</b><small>" + (x.id === atual.id ? "Na equipe" : esc(AREA[x.area])) + "</small></button>";
-        }).join("") + "</div>"
-        + '<aside class="j-pan jl-pan"><p class="jf-tag">Trocar de tripulante</p><div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp)"><img src="' + IMG + q.id + '.webp" alt=""></div><h3>' + esc(q.n) + '</h3><p class="j-t">' + esc(AREA[q.area]) + " · Caminho do " + esc(q.cam) + '</p><p class="j-d">' + esc(q.h) + "</p>"
+        + '<div class="jbk-grade jl-trip">' + PERS.map(function (x) { return cardB(x, x.id === sel, "data-jtp"); }).join("") + "</div>"
+        + '<aside class="j-pan jl-pan"><p class="jf-tag">Trocar de tripulante</p><div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=11)"><img src="' + IMG + q.id + '.webp" alt=""></div><h3>' + esc(q.n) + '</h3><p class="j-t">' + esc(AREA[q.area]) + " · Caminho do " + esc(q.cam) + '</p><p class="j-d">' + esc(q.h) + "</p>"
         + (q.id === atual.id ? '<button class="j-bt" disabled>Já está na sua equipe</button>' : '<button class="j-bt" data-jtroc="' + q.id + '">Levar ' + esc(q.n) + " para a equipe</button>")
         + '<p class="j-prox">Trocar é grátis e não perde nada: nível, fótons, molduras e cenários continuam seus.</p></aside></div>';
     }
     function desenha() {
       if (aba === "trip") return desenhaTrip();
       var it = LM[sel], lv = nivel(D.luz), po = poeira(), usa = eq(it.c) === it.id;
-      var prev = it.c === "pose" || it.c === "fundo" ? '<div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + (it.c === "fundo" ? it.id : eq("fundo")) + '.webp)"><img src="' + figura(p, it.c === "pose" ? it.id : null) + '" alt=""></div>'
+      var prev = it.c === "pose" || it.c === "fundo" ? '<div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + (it.c === "fundo" ? it.id : eq("fundo")) + '.webp?v=11)"><img src="' + figura(p, it.c === "pose" ? it.id : null) + '" alt=""></div>'
         : '<div class="jl-prev">' + av(p, it.c === "mold" ? it.id : eq("mold"), it.c === "fundo" ? it.id : eq("fundo"), "g") + "</div>";
       m.innerHTML = '<div class="j-sel-in jl-in">' + cab(po) + navAbas()
         + '<div class="jl-grade' + (aba === "pose" || aba === "fundo" ? " poses" : "") + '">' + LOJA.filter(function (i) { return i.c === aba; }).map(function (i) {
@@ -395,7 +415,7 @@
           + (mm.wbonus ? '<span class="jmi-b feito">Recebido</span>' : tudo ? '<button class="jmi-b" data-jmw>Receber</button>' : '<span class="jmi-b feito">Bloqueado</span>') + "</li></ul></div>";
       }
       var fala = e.pend ? "Tem recompensa esperando por você. Pega antes que o dia vire!" : aba === "d" ? "Missão diária é treino curto: uma aula e dez questões já mudam o dia." : "As semanais pagam melhor. Três noites de estudo e a semana está garantida.";
-      m.innerHTML = '<div class="j-sel-in jm-in">' + cab + corpo + '<aside class="j-pan jm-pan"><div class="jm-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp)"><img src="' + figura(p) + '" alt=""></div><p class="jb-q"><b>' + esc(p.n) + "</b> " + esc(p.t) + '</p><p class="j-d">' + esc(fala) + '</p><p class="j-prox">Recebidos no total: <b>' + fmt(mm.tot) + " fótons</b></p></aside></div>";
+      m.innerHTML = '<div class="j-sel-in jm-in">' + cab + corpo + '<aside class="j-pan jm-pan"><div class="jm-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=11)"><img src="' + figura(p) + '" alt=""></div><p class="jb-q"><b>' + esc(p.n) + "</b> " + esc(p.t) + '</p><p class="j-d">' + esc(fala) + '</p><p class="j-prox">Recebidos no total: <b>' + fmt(mm.tot) + " fótons</b></p></aside></div>";
     }
     desenha(); document.body.appendChild(m); document.body.classList.add("j-trava");
     m.addEventListener("click", function (ev) {
@@ -423,7 +443,7 @@
     var st = [["Luz", fmt(D.luz)], ["Noites seguidas", D.noites], ["Fótons", fmt(poeira())]];
     var prox = RECOMP.filter(function (r) { return r.lv > lv; })[0];
     return '<section class="jf2 a-' + p.area + '">'
-      + '<div class="jf-palco" style="background-image:url(' + IMG + 'fundos/' + eq("fundo") + '.webp)"><i class="jf-chao"></i>' + figuraViva(p) + '<button class="jf-trocar" data-jtroca>' + IC.troca + 'Trocar tripulante</button></div>'
+      + '<div class="jf-palco" style="background-image:url(' + IMG + 'fundos/' + eq("fundo") + '.webp?v=11)"><i class="jf-chao"></i>' + figuraViva(p) + '<button class="jf-trocar" data-jtroca>' + IC.troca + 'Trocar tripulante</button></div>'
       + '<div class="jf2-pan"><p class="jf2-tag">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + "</p>"
       + '<h3>' + esc(p.n) + "</h3>" + '<p class="jf2-sub">' + esc(p.t) + "</p>"
       + '<div class="jf2-lv"><span class="jf2-nv"><small>Nível</small><b>' + lv + '</b></span><div><p><b>' + esc(tituloEq(lv)) + "</b><span>" + xp + '/100 de luz</span></p><div class="j-bar"><i style="width:' + xp + '%"></i></div>'
@@ -465,7 +485,7 @@
     var quem = '<p class="jb-q"><b>' + esc(p.n) + "</b> " + esc(p.t) + "</p>", h;
     if (c.v === "dialogo") h = '<aside class="jb jb-dialogo a-' + p.area + '"><span class="jb-ret"><img src="' + IMG + p.id + '_r.webp" alt=""></span><div class="jb-tx">' + quem + "<p>" + esc(c.f) + '</p></div><i class="jb-seta"></i></aside>';
     else if (c.v === "janela") h = '<aside class="jb jb-janela a-' + p.area + '"><div class="jb-tx"><p class="jb-k">' + c.k + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-vig"><i></i><img src="' + IMG + p.id + '_r.webp" alt=""></span></aside>';
-    else h = '<aside class="jb jb-' + c.v + " a-" + p.area + '" style="--jx-f:url(' + IMG + "fundos/" + FAREA[p.area][0] + '.webp)"><div class="jb-tx"><p class="jb-k">' + c.k + '</p><p class="jb-big">' + c.big + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-fig"><img src="' + figura(p) + '" alt=""></span></aside>';
+    else h = '<aside class="jb jb-' + c.v + " a-" + p.area + '" style="--jx-f:url(' + IMG + "fundos/" + FAREA[p.area][0] + '.webp?v=11)"><div class="jb-tx"><p class="jb-k">' + c.k + '</p><p class="jb-big">' + c.big + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-fig"><img src="' + figura(p) + '" alt=""></span></aside>';
     alvo.insertAdjacentHTML("afterend", h);
   }
 
