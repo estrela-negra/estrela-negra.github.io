@@ -206,7 +206,7 @@
     { id: "m-base", c: "mold", n: "Fio simples", p: 0 }, { id: "m-prata", c: "mold", n: "Anel de prata", req: { lv: 3 } }, { id: "m-violeta", c: "mold", n: "Ametista real", req: { lv: 6 } },
     { id: "m-orbita", c: "mold", n: "Órbitas gêmeas", p: 400 }, { id: "m-cristal", c: "mold", n: "Retículo de cristal", p: 500 }, { id: "m-constelacao", c: "mold", n: "Constelação", p: 650 },
     { id: "m-ouro", c: "mold", n: "Coroa solar", p: 900 }, { id: "m-astrolabio", c: "mold", n: "Astrolábio antigo", p: 1200 }, { id: "m-noite", c: "mold", n: "Lua notívaga", req: { noites: 7 }, ex: 1 },
-    { id: "f-conves", c: "fundo", n: "Convés de observação", p: 0, d: "A janela panorâmica da estação, de frente para a nebulosa." }, { id: "f-biblioteca", c: "fundo", n: "Biblioteca estelar", p: 300, d: "Estantes sem fim e mapas de constelações flutuando." },
+    { id: "f-conves", c: "fundo", n: "Breu estelar", p: 0, d: "Preto profundo, com um brilho roxo vindo do chão." }, { id: "f-biblioteca", c: "fundo", n: "Biblioteca estelar", p: 300, d: "Estantes sem fim e mapas de constelações flutuando." },
     { id: "f-observatorio", c: "fundo", n: "Cúpula do observatório", p: 300, d: "O grande telescópio da estação apontado para o céu." }, { id: "f-laboratorio", c: "fundo", n: "Laboratório quântico", p: 450, d: "Orbitais e ondas de interferência pairando sobre os consoles." },
     { id: "f-jardim", c: "fundo", n: "Jardim de cristais", p: 450, d: "Ametistas gigantes numa lua, com um planeta de anéis no céu." }, { id: "f-ponte", c: "fundo", n: "Ponte de comando", p: 600, d: "A nave saltando: as estrelas viram riscos de luz." },
     { id: "f-mirante", c: "fundo", n: "Mirante de Saturno", p: 750, d: "A varanda da estação em órbita de Saturno." }, { id: "f-aurora-lua", c: "fundo", n: "Lago da aurora", req: { lv: 10 }, ex: 1, d: "Aurora refletida no gelo de uma lua distante." },
@@ -215,13 +215,32 @@
   ];
   var LM = {}; LOJA.forEach(function (i) { LM[i.id] = i; });
   var PAD = { pose: "p-base", mold: "m-base", fundo: "f-conves", tit: "t-nivel" };
-  function lj() { var j = J(); j.loja = j.loja || { tem: [], eq: {} }; j.loja.eq = j.loja.eq || {}; return j; }
+  // cenários de foto que saíram da loja na V9/V10: devolve os fótons de quem comprou (uma vez só)
+  var SAIU = { "f-nebulosa": 300, "f-aurora": 300, "f-saturno": 450, "f-eclipse": 600 };
+  function lj() {
+    var j = J(); j.loja = j.loja || { tem: [], eq: {} }; j.loja.eq = j.loja.eq || {};
+    if (!j.v10) { var dev = 0; j.loja.tem = (j.loja.tem || []).filter(function (id) { if (SAIU[id]) { dev += SAIU[id]; return false; } return true; }); if (SAIU[j.loja.eq.fundo]) delete j.loja.eq.fundo; j.gasto = (j.gasto || 0) - dev; j.v10 = 1; if (dev) j.devolvido = dev; salvaJ(j); }
+    return j;
+  }
   function reqOk(i) { var r = i.req; if (!r) return true; return (!r.lv || nivel(D.luz) >= r.lv) && (!r.noites || (D.noites || 0) >= r.noites) && (!r.sem || ((J().mis || {}).semOk || 0) >= r.sem); }
   function reqTxt(i) { var r = i.req || {}; return r.lv ? "Nível " + r.lv : r.noites ? r.noites + " noites seguidas" : r.sem ? "1 semana completa de missões" : ""; }
   function tem(i) { var j = lj(); return i.p === 0 || (i.req ? reqOk(i) : j.loja.tem.indexOf(i.id) >= 0); }
   function eq(c) { var id = lj().loja.eq[c]; return id && LM[id] && tem(LM[id]) ? id : PAD[c]; }
   function tituloEq(lv) { var t = eq("tit"); return t !== "t-nivel" ? LM[t].n : titulo(lv); }
   var COMPOSE = { lyra: 1, aurora: 1, iris: 1, orion: 1, sirius: 1, atlas: 1 };
+  // animação 2D do tripulante: remendo de olhos fechados (piscar) e brilhos nos objetos mágicos, em % da figura base
+  var VIVO = {"lyra":{"o":[42.09,4.91,16.26],"g":[[82,8,12]]},"aurora":{"o":[43.87,3.64,17.73],"g":[[27,6,10]]},"iris":{"o":[42.84,4.55,15.7],"g":[[68,16,7]]},"orion":{"o":[41.74,2.82,14.25],"g":[[15,9,10]]},"sirius":{"o":[40.88,4.09,13.72],"g":[[17,16,12]]},"atlas":{"o":[38.96,3.64,15.75],"g":[[75,19,9],[15,5,5]]},"vega":{"o":[38.31,5.27,18.1],"g":[[14,14,11]]},"nova":{"o":[43.48,5.45,17.86],"g":[[25,10,8]]},"selene":{"o":[45.16,7.36,16.13],"g":[[18,23,14],[78,27,10]]},"rigel":{"o":[43.65,5.82,14.77],"g":[[82,16,14],[20,30,12]]},"altair":{"o":[42.11,4.45,14.29],"g":[[18,14,12]]},"deneb":{"o":[40.93,4.27,14.37],"g":[[70,31,18],[30,53,18]]},"lyra_acao":{"g":[[42.7,6.9,9.1]],"o":[44.83,25.43,15.52]},"lyra_estudo":{"g":[[75.0,15.3,9.0]],"o":[37.54,7.0,17.03]},"aurora_acao":{"g":[[32.5,8.2,9.0]],"o":[42.93,16.71,16.3]},"aurora_estudo":{"g":[[70.0,39.7,6.0]],"o":[52.0,10.49,18.82]},"iris_acao":{"g":[[47.5,7.9,9.0]],"o":[44.83,19.79,14.04]},"iris_estudo":{"g":[[25.0,6.8,5.0],[65.0,25.4,6.0]],"o":[38.0,8.21,15.47]},"orion_acao":{"g":[[32.5,15.4,11.0]],"o":[57.68,12.5,14.73]},"orion_estudo":{"g":[[22.5,6.5,7.0]],"o":[41.79,12.29,15.32]},"sirius_acao":{"g":[[77.5,6.7,9.0],[77.5,26.7,7.0]],"o":[40.11,7.79,14.76]},"sirius_estudo":{"g":[[30.0,32.0,10.0]]},"atlas_acao":{"g":[[80.0,11.8,11.0],[67.5,55.5,5.0]],"o":[43.68,11.43,16.26]},"atlas_estudo":{"g":[[75.0,11.9,6.0],[70.0,30.7,7.0]],"o":[40.21,8.79,15.92]}};
+  function figuraViva(p, cls) {
+    var pose = eq("pose"), base = !(pose && pose !== "p-base" && COMPOSE[p.id]), chv = base ? p.id : p.id + "_" + pose.slice(2), v = VIVO[chv], h = '<span class="jf-fig' + (cls ? " " + cls : "") + '" style="--d:' + ((p.id.charCodeAt(0) % 5) * 0.7).toFixed(1) + 's" title="Trocar de tripulante"><img src="' + figura(p) + '" alt="' + esc(p.n) + '">';
+    if (v) {
+      if (v.o) h += '<img class="jf-pisca" src="' + IMG + "piscar/" + chv + '.webp" alt="" aria-hidden="true" style="left:' + v.o[0] + "%;top:" + v.o[1] + "%;width:" + v.o[2] + '%">';
+      v.g.forEach(function (g, i) {
+        h += '<i class="jf-brilho" style="left:' + g[0] + "%;top:" + g[1] + "%;--r:" + g[2] + "%;animation-delay:" + (i * 1.3) + 's"></i>';
+        for (var k = 0; k < 5; k++) h += '<i class="jf-faisca" style="left:' + g[0] + "%;top:" + g[1] + "%;--r:" + g[2] + "%;--a:" + (k * 72 + i * 30) + "deg;animation-delay:" + (k * -0.9 - i * 0.4).toFixed(1) + 's"></i>';
+      });
+    }
+    return h + "</span>";
+  }
   function figura(p, pose) { pose = pose || eq("pose"); return IMG + (pose && pose !== "p-base" && COMPOSE[p.id] ? "poses/" + p.id + "_" + pose.slice(2) : p.id) + ".webp"; }
   // molduras desenhadas em SVG (viewBox 120): anéis, marcas e ornamentos por cima do retrato redondo
   var MOLD = {
@@ -239,7 +258,7 @@
     return '<span class="j-av2' + (mold === "m-cristal" ? " hex" : "") + (cls ? " " + cls : "") + '"><span class="j-av-in" style="background-image:url(' + IMG + "fundos/" + fundo + '.webp)"><img src="' + IMG + p.id + '_r.webp" alt=""></span>' + m + "</span>";
   }
   function retrato(p, cls) { return av(p, eq("mold"), eq("fundo"), cls); }
-  function atualizaAv() { var p = eu(); if (!p) return; [].forEach.call(document.querySelectorAll(".jm, .jf, .jb"), function (e) { e.remove(); }); montaTudo(); }
+  function atualizaAv() { var p = eu(); if (!p) return; [].forEach.call(document.querySelectorAll(".jm, .jf, .jf2, .jb"), function (e) { e.remove(); }); montaTudo(); }
 
   function diaria() {
     var j = J(), d = j.dia || {}, h = dstr(new Date()), on = new Date(); on.setDate(on.getDate() - 1);
@@ -401,17 +420,16 @@
   };
   function painel(p) {
     var lv = nivel(D.luz), tt = teto(lv), xp = D.luz % 100;
-    var st = [["Luz", fmt(D.luz)], ["Noites seguidas", D.noites], ["Aulas concluídas", D.aulas], ["Precisão", D.prec == null ? "—" : D.prec + "%"], ["Flashcards", D.cards], ["Fótons", fmt(poeira())]];
+    var st = [["Luz", fmt(D.luz)], ["Noites seguidas", D.noites], ["Fótons", fmt(poeira())]];
     var prox = RECOMP.filter(function (r) { return r.lv > lv; })[0];
-    return '<section class="jf a-' + p.area + '">'
-      + '<div class="jf-palco" style="background-image:url(' + IMG + 'fundos/' + eq("fundo") + '.webp)"><span class="jf-ver">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + '</span><i class="jf-an"></i><i class="jf-an b"></i><i class="j-orb"></i><img class="' + moldura(lv) + '" src="' + figura(p) + '" alt="' + esc(p.n) + '" title="Trocar de tripulante"><button class="jf-trocar" data-jtroca>' + IC.troca + 'Trocar tripulante</button></div>'
-      + '<div class="jf-pan"><p class="jf-tag">Ficha do tripulante</p>'
-      + '<h3>' + esc(p.n) + '<span class="j-ico">' + ICO[p.area] + "</span></h3>" + estrelas(p.e)
-      + '<p class="jf-sub">' + esc(p.t) + ' · <b>' + esc(tituloEq(lv)) + "</b></p>"
-      + '<div class="jf-lv"><div class="jf-dia"><b>' + lv + '</b></div><div><p>Nível <b>' + lv + "</b> de " + tt + '</p><div class="j-bar"><i style="width:' + xp + '%"></i></div><small>' + xp + "/100 de luz para o próximo nível</small></div></div>"
-      + '<dl class="jf-st">' + st.map(function (s) { return "<div><dt>" + s[0] + "</dt><dd>" + s[1] + "</dd></div>"; }).join("") + "</dl>"
-      + (prox ? '<p class="jf-prox"><span>Próxima recompensa · Nv. ' + prox.lv + "</span><b>" + esc(prox.t + " · " + prox.s) + "</b></p>" : "")
-      + '<nav class="jf-ac"><a href="' + R + 'conquistas/">' + IC.conq + 'Conquistas</a><a href="' + R + 'plano/">' + IC.passe + 'Passe estelar</a><a href="' + R + 'ranking/">' + IC.rank + 'Ranking</a><button data-jmis>' + IC.mis + 'Missões</button><button data-jloja>' + IC.loja + 'Loja</button><button data-jtroca>' + IC.troca + "Trocar</button></nav>"
+    return '<section class="jf2 a-' + p.area + '">'
+      + '<div class="jf-palco" style="background-image:url(' + IMG + 'fundos/' + eq("fundo") + '.webp)"><i class="jf-chao"></i>' + figuraViva(p) + '<button class="jf-trocar" data-jtroca>' + IC.troca + 'Trocar tripulante</button></div>'
+      + '<div class="jf2-pan"><p class="jf2-tag">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + "</p>"
+      + '<h3>' + esc(p.n) + "</h3>" + '<p class="jf2-sub">' + esc(p.t) + "</p>"
+      + '<div class="jf2-lv"><span class="jf2-nv"><small>Nível</small><b>' + lv + '</b></span><div><p><b>' + esc(tituloEq(lv)) + "</b><span>" + xp + '/100 de luz</span></p><div class="j-bar"><i style="width:' + xp + '%"></i></div>'
+      + (prox ? '<small class="jf2-prox">No nível ' + prox.lv + ": " + esc(prox.t + " · " + prox.s) + "</small>" : "") + "</div></div>"
+      + '<dl class="jf2-st">' + st.map(function (s) { return "<div><dt>" + s[0] + "</dt><dd>" + s[1] + "</dd></div>"; }).join("") + "</dl>"
+      + '<nav class="jf2-ac"><button data-jmis>' + IC.mis + 'Missões</button><button data-jloja>' + IC.loja + 'Loja</button><a href="' + R + 'plano/">' + IC.passe + 'Passe</a><a href="' + R + 'conquistas/">' + IC.conq + 'Conquistas</a><a href="' + R + 'ranking/">' + IC.rank + "Ranking</a></nav>"
       + "</div></section>";
   }
 
@@ -488,7 +506,7 @@
   }
   function montaHome() {
     espera(function () { return document.querySelector("#pt .hero2"); }, function (hero) {
-      var p = eu(); if (!p || document.querySelector(".jf")) return;
+      var p = eu(); if (!p || document.querySelector(".jf, .jf2")) return;
       hero.insertAdjacentHTML("beforebegin", painel(p));
     });
   }
@@ -625,7 +643,7 @@
   }
   insignias(); var insT = 0; new MutationObserver(function () { if (document.querySelector(".emb > svg")) { clearTimeout(insT); insT = setTimeout(insignias, 40); } }).observe(B, { childList: true, subtree: true });
   if (PG === "trilhas") { var mpT = 0; new MutationObserver(function () { clearTimeout(mpT); mpT = setTimeout(mapaEstelar, 60); }).observe(document.body, { childList: true, subtree: true }); setTimeout(mapaEstelar, 300); }
-  document.addEventListener("click", function (e) { if (e.target.closest("[data-jtroca]")) { e.preventDefault(); selecao(true); } else if (e.target.closest("[data-jloja]")) { e.preventDefault(); loja(); } else if (e.target.closest("[data-jmis]")) { e.preventDefault(); missoes(); } else if (e.target.closest(".jf-palco img") && eu()) selecao(true); });
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-jtroca]")) { e.preventDefault(); selecao(true); } else if (e.target.closest("[data-jloja]")) { e.preventDefault(); loja(); } else if (e.target.closest("[data-jmis]")) { e.preventDefault(); missoes(); } else if (e.target.closest(".jf-fig") && eu()) selecao(true); });
 
   // no site real o Firebase chega em partes (app, auth, firestore) e o pt.js inicia o app depois: espera tudo pronto
   espera(function () { var f = window.firebase; return f && f.auth && f.firestore && (window.PT_DEMO || (f.apps && f.apps.length)) ? f : null; }, function () {

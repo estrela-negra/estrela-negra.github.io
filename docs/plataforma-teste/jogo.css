@@ -1232,6 +1232,14 @@ body.tema-escuro:not(.jogo) .fx-foco.on i{color:#1c0070}
 
 
 
+
+
+
+
+
+
+
+
 /* ===== V9: ajustes finos dos temas (depois do bloco gerado) ===== */
 /* botão de tema dentro da chave de layout */
 .j-modo-s{width:1px;align-self:stretch;margin:4px 4px;background:currentColor;opacity:.15}
@@ -1289,3 +1297,84 @@ body.tema-claro[data-pg=aula] .j-dock-b,body:not(.jogo):not(.tema-escuro)[data-p
 @media (max-width:760px){.j-modo{max-width:100%;font-size:12.5px}.j-modo-t,.j-mx{display:none}.j-modo button{padding:8px 11px}}
 body.jogo.tema-claro{--v5-pan:rgba(252,251,255,.97)!important}
 body.jogo.tema-claro .j-pop,body.jogo.tema-claro .j-dicas{background:#FCFBFF!important;box-shadow:0 18px 50px -14px rgba(40,20,90,.35)}
+
+/* ===== V10: ficha nova (jf2), tripulante animado em 2D, home mais limpa, leitura do modo claro ===== */
+.jf2{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);min-height:470px;margin:0 0 28px;border:1px solid var(--jl);border-radius:14px;overflow:hidden;background:var(--v5-pan)}
+.jf2 .jf-palco{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:470px;overflow:hidden;background-size:cover;background-position:center;border-radius:0;clip-path:none}
+.jf2 .jf-palco:after{background:linear-gradient(180deg,rgba(7,7,12,.15),transparent 45%,rgba(7,7,12,.55))}
+.jf2 .jf-palco img{position:static;height:auto;max-width:none;width:auto;animation:none;filter:none;object-fit:fill;cursor:pointer}
+.jf-fig{position:relative;z-index:2;display:block;height:430px;margin:0 0 14px;animation:j-flutua 6s ease-in-out infinite;animation-delay:calc(var(--d,0s) * -1);cursor:pointer}
+.jf2 .jf-fig>img:first-child{display:block;height:100%;filter:drop-shadow(0 18px 28px rgba(0,0,0,.6))}
+.jf2 .jf-fig .jf-pisca{position:absolute;height:auto;opacity:0;pointer-events:none;animation:j-pisca 5.2s infinite;animation-delay:var(--d,0s)}
+.jf-brilho{position:absolute;z-index:3;width:calc(var(--r) * 2.2);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,rgba(226,210,255,.55),rgba(150,110,255,.28) 38%,transparent 68%);animation:j-pulsa 3.4s ease-in-out infinite}
+.jf-faisca{position:absolute;z-index:3;width:calc(var(--r) * 2.6);aspect-ratio:1;pointer-events:none;transform:translate(-50%,-50%) rotate(var(--a));animation:j-orbita 7s linear infinite}
+.jf-faisca:before{content:"";position:absolute;top:0;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#F4EEFF;box-shadow:0 0 6px 2px rgba(190,160,255,.9);animation:j-cintila 2.3s ease-in-out infinite;animation-delay:inherit}
+.jf-chao{position:absolute;z-index:1;left:50%;bottom:18px;width:260px;height:34px;margin-left:-130px;border-radius:50%;background:radial-gradient(ellipse,rgba(135,98,243,.45),rgba(0,0,0,.35) 45%,transparent 70%);animation:j-chao 6s ease-in-out infinite}
+@keyframes j-flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes j-chao{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.86);opacity:.6}}
+@keyframes j-pisca{0%,90.9%{opacity:0}91%,93.4%{opacity:1}93.5%,100%{opacity:0}}
+@keyframes j-pulsa{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.92)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes j-orbita{from{transform:translate(-50%,-50%) rotate(var(--a))}to{transform:translate(-50%,-50%) rotate(calc(var(--a) + 360deg))}}
+@keyframes j-cintila{0%,100%{opacity:0;transform:scale(.4)}40%,60%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.jf-fig,.jf-chao,.jf-brilho,.jf-faisca,.jf-faisca:before{animation:none!important}.jf-faisca{display:none}}
+.jf2-pan{display:flex;flex-direction:column;gap:20px;padding:38px 40px;min-width:0}
+.jf2-tag{margin:0;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--jrl)}
+.jf2-pan h3{margin:-8px 0 0;font-size:46px;font-weight:400;line-height:1.05;letter-spacing:-.02em;color:var(--tx)}
+.jf2-sub{margin:-10px 0 0;font-size:15px;color:var(--mu)}
+.jf2-lv{display:grid;grid-template-columns:66px minmax(0,1fr);gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--jl);border-bottom:1px solid var(--jl)}
+.jf2-nv{display:grid;place-items:center;align-content:center;width:66px;height:66px;border:1.5px solid var(--jrl);border-radius:50%;line-height:1}
+.jf2-nv small{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.jf2-nv b{font-size:26px;font-weight:500;color:var(--tx)}
+.jf2-lv p{display:flex;justify-content:space-between;gap:10px;margin:0 0 9px;font-size:14px;color:var(--tx)}
+.jf2-lv p span{color:var(--mu);font-size:13px}
+.jf2-lv .j-bar{height:6px}
+.jf2-prox{display:block;margin-top:9px;font-size:12.5px;color:var(--mu)}
+.jf2-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.jf2-st div{margin:0}.jf2-st dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu2)}
+.jf2-st dd{margin:6px 0 0;font-size:28px;font-weight:400;letter-spacing:-.01em;color:var(--tx)}
+.jf2-ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.jf2-ac a,.jf2-ac button{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--jl);border-radius:999px;background:transparent;color:var(--tx);font:500 13px/1 "Space Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s}
+.jf2-ac svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.jf2-ac a:hover,.jf2-ac button:hover{border-color:var(--jrl);background:rgba(135,98,243,.12)}
+@media (max-width:900px){.jf2{grid-template-columns:1fr}.jf2 .jf-palco{min-height:400px}.jf-fig{height:360px}.jf2-pan{padding:26px 22px}.jf2-pan h3{font-size:36px}}
+/* home: sem trilha/título repetidos, sem números duplicados no herói */
+body.jogo[data-pg=inicio] .pt-trilha,body.jogo[data-pg=inicio] .j-tela{display:none!important}
+body.jogo[data-pg=inicio] .hero2 .h2-n{display:none}
+body.jogo[data-pg=inicio] .pt-topbar{margin-bottom:22px}
+/* modo claro: leitura */
+body.jogo.tema-claro .j-logo{background:radial-gradient(circle,rgba(135,98,243,.16),transparent 70%),url(personagens/ui/logo_simbolo_escuro.png) center/30px auto no-repeat;border-color:#DCD6EA}
+body.jogo.tema-claro{--rx:#6440D6;--rxl:#6440D6;--jrl:#6440D6;--jr:#6440D6}
+body.jogo.tema-claro .pt .card,body.jogo.tema-claro .pt a.cat,body.jogo.tema-claro .pt .bloco a{background:#fff!important;border-color:#E2DDEE!important}
+body.jogo.tema-claro .hero2{--tx:#F1EDF9;--mu:#B8B1C9;--mu2:#9A93AB;color:#F1EDF9}
+body.jogo.tema-claro .hero2 h2,body.jogo.tema-claro .hero2 h3,body.jogo.tema-claro .hero2 b{color:#F6F3FC!important}
+body.jogo.tema-claro .hero2 p,body.jogo.tema-claro .hero2 small,body.jogo.tema-claro .hero2 .rot{color:#B8B1C9!important}
+body.jogo.tema-claro .jf2 .jf-palco .jf-trocar{color:#F1ECFF}
+body.jogo.tema-claro .jf2-ac a:hover,body.jogo.tema-claro .jf2-ac button:hover{background:rgba(100,64,214,.08)}
+body.jogo.tema-claro .pt-trilha i{color:#9C96AA}
+/* V10: leitura do modo claro, página por página */
+body.jogo.tema-claro{--jp:#FFFFFF;--jl:#E2DDEE}
+body.jogo.tema-claro .pt-orion{background:#fff!important}
+body.jogo.tema-claro .j-modo button[aria-pressed=true] i{color:#C9B5FF}
+body.jogo.tema-claro .pt-trilha i{color:#8A8499!important}
+body.jogo.tema-claro .pt .rot,body.jogo.tema-claro .pt .niv{color:#5E5870}
+body.jogo.tema-claro .pt .box.er .rot{color:#B33A36}
+body.jogo.tema-claro .pt .rt{color:#1F7A50}
+/* blocos que continuam escuros no claro (herói, "continue", fala do tripulante, capa de simulador): texto claro */
+body.jogo.tema-claro .continua,body.jogo.tema-claro .jb,body.jogo.tema-claro .lab-capa{--tx:#F1EDF9;--mu:#B8B1C9;--mu2:#9A93AB}
+body.jogo.tema-claro .continua b,body.jogo.tema-claro .continua h3{color:#F6F3FC!important}
+body.jogo.tema-claro .continua small,body.jogo.tema-claro .continua p,body.jogo.tema-claro .lab-capa small{color:#B8B1C9!important}
+body.jogo.tema-claro .continua .rot{color:#C9B5FF!important}
+body.jogo.tema-claro .jb-dialogo{background:#15121F!important;border-color:#2A2438!important}
+body.jogo.tema-claro .pt-av{background:#6440D6;color:#fff}
+body.jogo.tema-claro .emb.ganha small{color:#2A2438}
+body.jogo.tema-claro .jb{background:#15121F!important;border-color:#2A2438!important}
+body.jogo.tema-claro .lab-capa .rot{color:#C9B5FF!important}
+body.jogo.tema-claro .pt .pt-av{background:#6440D6!important;color:#fff!important}
+body.jogo.tema-claro .pod small{color:#2A2438!important}
+body.jogo.tema-claro .jm-pan .jb-q{color:#5E5870!important}
+body.jogo.tema-claro .jm-pan .jb-q b{color:#16141C!important}
+body.jogo.tema-claro .j-card .j-est{color:#C9B5FF!important}
+.jf2-st div{display:flex;flex-direction:column}.jf2-st dd{margin-top:auto;padding-top:6px}
+.jf2 .jf-palco:after{background:linear-gradient(180deg,rgba(7,7,12,.25),transparent 30%)}
+.jf2 .jf-palco{background-position:center bottom}
+.jf2 .jf-palco:before{display:none}
