@@ -145,23 +145,102 @@
   }
 
   // ---------- painel do tripulante na Home (ficha do personagem)
+  var IC = {
+    conq: '<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>',
+    passe: '<svg viewBox="0 0 24 24"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>',
+    rank: '<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M6 4h12v4a6 6 0 0 1-12 0zM6 6H3a3 3 0 0 0 3 4M18 6h3a3 3 0 0 1-3 4"/></svg>',
+    troca: '<svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>'
+  };
   function painel(p) {
     var lv = nivel(D.luz), tt = teto(lv), xp = D.luz % 100;
-    var st = [["Luz", fmt(D.luz)], ["Noites seguidas", D.noites], ["Aulas concluídas", D.aulas], ["Precisão nas questões", D.prec == null ? "—" : D.prec + "%"], ["Flashcards em revisão", D.cards]];
+    var st = [["Luz", fmt(D.luz)], ["Noites seguidas", D.noites], ["Aulas concluídas", D.aulas], ["Precisão", D.prec == null ? "—" : D.prec + "%"], ["Flashcards", D.cards], ["Título", esc(titulo(lv))]];
     var prox = RECOMP.filter(function (r) { return r.lv > lv; })[0];
-    return '<section class="j-ficha a-' + p.area + '"><div class="j-ficha-l"><small>Ficha do tripulante</small><b>' + AREA[p.area] + " / " + esc(p.n) + "</b>"
-      + '<nav><a href="' + R + 'conquistas/">Conquistas</a><a href="' + R + 'plano/">Passe estelar</a><a href="' + R + 'ranking/">Ranking</a><button data-jtroca>Trocar tripulante</button></nav></div>'
-      + '<div class="j-ficha-c"><i class="j-orb"></i><img class="' + moldura(lv) + '" src="' + IMG + p.id + '.webp" alt="' + esc(p.n) + '"></div>'
-      + '<div class="j-ficha-r"><h3>' + esc(p.n) + '<span class="j-ico">' + ICO[p.area] + '</span></h3><div class="j-cam">' + ICO[p.area] + "Caminho do " + esc(p.cam) + "</div>"
-      + '<p class="j-tit">' + esc(titulo(lv)) + "</p>"
-      + '<div class="j-lv"><span>Nv. <b>' + lv + "</b>/" + tt + "</span><span>" + xp + '/100 de luz</span></div><div class="j-bar"><i style="width:' + xp + '%"></i></div>'
-      + '<div class="j-tabs"><span class="on">Atributos</span></div><dl>' + st.map(function (s) { return "<div><dt>" + s[0] + "</dt><dd>" + s[1] + "</dd></div>"; }).join("") + "</dl>"
-      + (prox ? '<p class="j-prox">Próxima recompensa no nível ' + prox.lv + ": <b>" + esc(prox.t + " · " + prox.s) + "</b></p>" : "")
+    return '<section class="jf a-' + p.area + '">'
+      + '<div class="jf-palco"><span class="jf-ver">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + '</span><i class="jf-an"></i><i class="jf-an b"></i><i class="j-orb"></i><img class="' + moldura(lv) + '" src="' + IMG + p.id + '.webp" alt="' + esc(p.n) + '"></div>'
+      + '<div class="jf-pan"><p class="jf-tag">Ficha do tripulante</p>'
+      + '<h3>' + esc(p.n) + '<span class="j-ico">' + ICO[p.area] + "</span></h3>" + estrelas(p.e)
+      + '<p class="jf-sub">' + esc(p.t) + "</p>"
+      + '<div class="jf-lv"><div class="jf-dia"><b>' + lv + '</b></div><div><p>Nível <b>' + lv + "</b> de " + tt + '</p><div class="j-bar"><i style="width:' + xp + '%"></i></div><small>' + xp + "/100 de luz para o próximo nível</small></div></div>"
+      + '<dl class="jf-st">' + st.map(function (s) { return "<div><dt>" + s[0] + "</dt><dd>" + s[1] + "</dd></div>"; }).join("") + "</dl>"
+      + (prox ? '<p class="jf-prox"><span>Próxima recompensa · Nv. ' + prox.lv + "</span><b>" + esc(prox.t + " · " + prox.s) + "</b></p>" : "")
+      + '<nav class="jf-ac"><a href="' + R + 'conquistas/">' + IC.conq + 'Conquistas</a><a href="' + R + 'plano/">' + IC.passe + 'Passe estelar</a><a href="' + R + 'ranking/">' + IC.rank + 'Ranking</a><button data-jtroca>' + IC.troca + "Trocar</button></nav>"
       + "</div></section>";
+  }
+
+  // ---------- cartão do tripulante no topo do menu lateral
+  function cartaoMenu(p) {
+    var n = document.querySelector(".pt-nav"); if (!n || n.querySelector(".jm")) return;
+    var lv = nivel(D.luz), xp = D.luz % 100;
+    n.insertAdjacentHTML("afterbegin", '<button class="jm a-' + p.area + '" data-jtroca title="Trocar tripulante"><span class="jm-av"><img src="' + IMG + p.id + '_r.webp" alt=""></span><span class="jm-t"><b>' + esc(p.n) + "</b><small>Nv. " + lv + " · " + esc(titulo(lv)) + '</small><i class="j-bar"><i style="width:' + xp + '%"></i></i></span></button>');
+  }
+
+  // ---------- o tripulante em cada tela, em posições diferentes
+  function falaDaTela(p) {
+    var nIns = document.querySelectorAll(".emb.ganha").length, txt = document.body.textContent, pos = (txt.match(/Sua posição\s*#(\d+)/) || [])[1];
+    return {
+      conquistas: { v: "destaque", k: "Registro de insígnias", big: nIns + "<small>/8</small>", f: nIns >= 8 ? "Todas as insígnias. Você fechou o registro!" : "A próxima insígnia está mais perto do que parece. Uma aula por noite já faz a diferença." },
+      desempenho: { v: "destaque", k: "Precisão nas questões", big: (D.prec == null ? "—" : D.prec + "<small>%</small>"), f: "Os assuntos com menos de 60% de acerto são o nosso próximo alvo. Bora revisar juntos?" },
+      ranking: { v: "esq", k: "Seu nível de tripulante", big: "Nv. " + nivel(D.luz) + "<small>" + fmt(D.luz) + " de luz</small>", f: "Cada aula concluída vale 40 de luz. Dá para subir umas posições ainda essa semana." },
+      trilhas: { v: "janela", k: "Navegação", f: "Cada estrela é uma disciplina. Siga as linhas: elas mostram o que vem antes de cada uma." },
+      questoes: { v: "dialogo", f: "Errou? Ótimo. O comentário de cada questão é onde a gente mais aprende. Monta um exame aí embaixo." },
+      flashcards: { v: "dialogo", f: D.cards ? D.cards + " cartões esperando revisão hoje. Revisar no dia certo é o truque para não esquecer." : "Revisar no dia certo é o truque para não esquecer. Cada aula concluída libera novos cartões." },
+      laboratorio: { v: "dialogo", f: "Mexe nos parâmetros sem medo. Física se entende vendo acontecer." },
+      disciplinas: { v: "dialogo", f: "Escolhe uma disciplina e eu vou junto. Começa pelo que está mais fresco na cabeça." },
+      glossario: { v: "dialogo", f: "Esqueceu uma fórmula? Normal. Tá tudo aqui, com o significado de cada símbolo." },
+      bibliografia: { v: "dialogo", f: "Todos os livros que sustentam as aulas. Fonte boa é metade do caminho." }
+    }[PG];
+  }
+  function bannerTela(p) {
+    var m = document.getElementById("pt"); if (!m || document.querySelector(".jb")) return;
+    var c = falaDaTela(p); if (!c) return;
+    var alvo = m.querySelector(".pt-topo, .pt-cab"), h1 = m.querySelector("h1");
+    if (!alvo && h1) alvo = h1.nextElementSibling && h1.nextElementSibling.tagName === "P" ? h1.nextElementSibling : h1;
+    if (!alvo) return;
+    var quem = '<p class="jb-q"><b>' + esc(p.n) + "</b> " + esc(p.t) + "</p>", h;
+    if (c.v === "dialogo") h = '<aside class="jb jb-dialogo a-' + p.area + '"><span class="jb-ret"><img src="' + IMG + p.id + '_r.webp" alt=""></span><div class="jb-tx">' + quem + "<p>" + esc(c.f) + '</p></div><i class="jb-seta"></i></aside>';
+    else if (c.v === "janela") h = '<aside class="jb jb-janela a-' + p.area + '"><div class="jb-tx"><p class="jb-k">' + c.k + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-vig"><i></i><img src="' + IMG + p.id + '_r.webp" alt=""></span></aside>';
+    else h = '<aside class="jb jb-' + c.v + " a-" + p.area + '"><div class="jb-tx"><p class="jb-k">' + c.k + '</p><p class="jb-big">' + c.big + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-fig"><img src="' + IMG + p.id + '.webp" alt=""></span></aside>';
+    alvo.insertAdjacentHTML("afterend", h);
+  }
+
+  // ---------- mapa das trilhas no estilo de mapa estelar de RPG
+  var NS = "http://www.w3.org/2000/svg";
+  function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function mapaEstelar() {
+    [].forEach.call(document.querySelectorAll(".mapa svg:not(.jmap)"), function (s) {
+      if (!s.getBoundingClientRect().width) return;
+      s.classList.add("jmap");
+      var vb = s.viewBox.baseVal, W = vb.width, H = vb.height, fundo = el("g", { "class": "jmap-bg" });
+      for (var x = 40; x < W; x += 40) fundo.appendChild(el("line", { x1: x, y1: 0, x2: x, y2: H }));
+      for (var y = 40; y < H; y += 40) fundo.appendChild(el("line", { x1: 0, y1: y, x2: W, y2: y }));
+      [140, 260, 400].forEach(function (r) { fundo.appendChild(el("circle", { cx: W * .52, cy: H * .52, r: r, "class": "jmap-an" })); });
+      s.insertBefore(fundo, s.firstChild);
+      [].forEach.call(s.querySelectorAll(".mp-col"), function (t) {
+        var x = +t.getAttribute("x");
+        s.insertBefore(el("line", { x1: x, y1: 44, x2: x, y2: H - 10, "class": "jmap-guia" }), fundo.nextSibling);
+        var b = t.getBBox(), g = el("rect", { x: b.x - 14, y: b.y - 7, width: b.width + 28, height: b.height + 14, "class": "jmap-cab" });
+        t.parentNode.insertBefore(g, t);
+      });
+      [].forEach.call(s.querySelectorAll("a, g:not(.jmap-bg)"), function (n) {
+        var cs = n.querySelectorAll(":scope > circle"); if (!cs.length) return;
+        var c = cs[cs.length - 1], cx = +c.getAttribute("cx"), cy = +c.getAttribute("cy"), r = +c.getAttribute("r");
+        var cor = c.getAttribute("stroke"), breve = c.getAttribute("fill") === "none", feita = c.getAttribute("fill") === "#fff";
+        n.classList.add("jmap-no"); if (breve) n.classList.add("br"); if (feita) n.classList.add("ok");
+        if (cs.length > 1 && cs[0].getAttribute("opacity")) cs[0].setAttribute("class", "jmap-halo");
+        var d = r + 3, dia = el("path", { d: "M" + cx + " " + (cy - d) + "L" + (cx + d) + " " + cy + "L" + cx + " " + (cy + d) + "L" + (cx - d) + " " + cy + "Z", fill: breve ? "#0E0C16" : feita ? "#fff" : cor, stroke: breve ? "#5E5A6A" : "#fff", "stroke-width": breve ? 1.2 : 1, "class": "jmap-dia" });
+        var anel = el("circle", { cx: cx, cy: cy, r: d + 7, fill: "none", stroke: breve ? "#4A4656" : cor, "stroke-width": 1, "stroke-dasharray": "3 4", "class": "jmap-anel" });
+        c.parentNode.replaceChild(dia, c); n.insertBefore(anel, dia);
+        if (feita) n.appendChild(el("path", { d: "M" + (cx - 3) + " " + cy + "l2 2 4-4", fill: "none", stroke: "#14121A", "stroke-width": 1.6 }));
+        var ts = n.querySelectorAll("text"); if (!ts.length) return;
+        var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+        [].forEach.call(ts, function (t) { var b = t.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
+        n.insertBefore(el("rect", { x: x0 - 8, y: y0 - 3, width: x1 - x0 + 16, height: y1 - y0 + 6, rx: 2, "class": "jmap-rot" }), ts[0]);
+      });
+    });
   }
   function montaHome() {
     espera(function () { return document.querySelector("#pt .hero2"); }, function (hero) {
-      var p = eu(); if (!p || document.querySelector(".j-ficha")) return;
+      var p = eu(); if (!p || document.querySelector(".jf")) return;
       hero.insertAdjacentHTML("beforebegin", painel(p));
     });
   }
@@ -169,7 +248,8 @@
   // ---------- passe estelar (Plano de estudos)
   function passe() {
     var lv = nivel(D.luz), xp = D.luz % 100;
-    return '<section class="j-passe"><header><div class="j-lvc"><b>' + lv + '</b></div><div class="j-pb"><p>Passe estelar · temporada de dezembro</p><div class="j-bar"><i style="width:' + xp + '%"></i></div><small>' + xp + "/100 de luz para o nível " + (lv + 1) + " · cada aula concluída vale 40 de luz</small></div></header>"
+    var p = eu();
+    return '<section class="j-passe' + (p ? ' com-fig' : '') + '">' + (p ? '<span class="j-passe-fig"><img src="' + IMG + p.id + '.webp" alt=""></span>' : '') + '<header><div class="j-lvc"><b>' + lv + '</b></div><div class="j-pb"><p>Passe estelar · temporada de dezembro</p><div class="j-bar"><i style="width:' + xp + '%"></i></div><small>' + xp + "/100 de luz para o nível " + (lv + 1) + " · cada aula concluída vale 40 de luz</small></div></header>"
       + '<div class="j-trilho">' + RECOMP.map(function (r) {
         var ok = lv >= r.lv;
         return '<div class="j-niv' + (ok ? " j-ganho" : "") + (r.lv === lv ? " j-atual" : "") + '"><span>Nv. ' + r.lv + '</span><div class="j-rec"><i class="j-ri j-' + (r.t === "Moldura" ? "mold" : r.t === "Título" ? "tit" : "ext") + '"></i>' + (ok ? '<em class="j-ok">✓</em>' : '<em class="j-cad"></em>') + "</div><b>" + esc(r.t) + "</b><small>" + esc(r.s) + "</small></div>";
@@ -220,6 +300,8 @@
     var troca = function () { [].forEach.call(document.querySelectorAll("#pt-barra .pt-av, .pt-eu .pt-av"), function (a) { if (!a.querySelector(".j-eu-av")) a.innerHTML = '<img class="j-eu-av" src="' + IMG + p.id + '_r.webp" alt="">'; });
       [].forEach.call(document.querySelectorAll(".rank li, .rank > *, .pod"), function (r) { if (/\bVocê\b/.test(r.textContent)) { var a = r.querySelector(".pt-av"); if (a && !a.querySelector(".j-eu-av")) a.innerHTML = '<img class="j-eu-av" src="' + IMG + p.id + '_r.webp" alt="">'; } }); };
     troca(); setTimeout(troca, 1500); setTimeout(troca, 4000);
+    cartaoMenu(p); setTimeout(function () { cartaoMenu(p); }, 1500);
+    espera(function () { var m = document.getElementById("pt"); return m && m.querySelector("h1, .pt-topo, .pt-cab") ? m : null; }, function () { setTimeout(function () { bannerTela(p); }, PG === "conquistas" || PG === "ranking" ? 700 : 0); }, 60);
     if (PG === "inicio") montaHome();
     if (PG === "plano") montaPlano();
     if (PG === "aula") espera(function () { return document.querySelector(".pa li"); }, montaAula, 120);
@@ -235,6 +317,7 @@
     });
   }
   insignias(); var insT = 0; new MutationObserver(function () { if (document.querySelector(".emb > svg")) { clearTimeout(insT); insT = setTimeout(insignias, 40); } }).observe(B, { childList: true, subtree: true });
+  if (PG === "trilhas") { var mpT = 0; new MutationObserver(function () { clearTimeout(mpT); mpT = setTimeout(mapaEstelar, 60); }).observe(document.body, { childList: true, subtree: true }); setTimeout(mapaEstelar, 300); }
   document.addEventListener("click", function (e) { if (e.target.closest("[data-jtroca]")) { e.preventDefault(); selecao(true); } });
 
   // no site real o Firebase chega em partes (app, auth, firestore) e o pt.js inicia o app depois: espera tudo pronto
