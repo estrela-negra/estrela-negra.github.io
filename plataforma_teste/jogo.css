@@ -235,3 +235,64 @@ body.jogo .j-modo button:hover:not([aria-pressed=true]){background:rgba(255,255,
 @media print{.j-modo{display:none!important}}
 @media (max-width:720px){.j-modo{width:100%;justify-content:space-between;margin:0 0 10px}.j-modo-t{display:none}.j-modo button{flex:1;justify-content:center;padding:9px 8px}}
 @media (max-width:720px){.pt-topbar:has(.j-modo){flex-wrap:wrap!important}.pt-topbar:has(.j-modo)>*:not(.j-modo){flex:1 1 100%;min-width:0;max-width:100%}}
+
+/* ====== REFINO 16/12 (noite): nada de caixa branca no modelo gamificado ====== */
+body.jogo{--jcard:linear-gradient(180deg,rgba(28,23,44,.92),rgba(16,13,26,.92));--jcard-h:linear-gradient(180deg,rgba(44,34,74,.95),rgba(20,16,34,.95));--jfio:rgba(201,181,255,.16);--jfio-h:rgba(201,181,255,.5)}
+/* cartões de disciplina, explorar, laboratório, cursos, flashcards, modos */
+body.jogo .disc,body.jogo .ex-a,body.jogo .ex-t,body.jogo .lab-card,body.jogo .curso,body.jogo .cd,body.jogo .modo,body.jogo .dia,body.jogo .alt,body.jogo .seu-ex{background:var(--jcard)!important;border:1px solid var(--jfio)!important;color:var(--tx)!important;box-shadow:none!important}
+body.jogo .disc:hover,body.jogo .ex-a:hover,body.jogo .ex-t:hover,body.jogo .lab-card:hover,body.jogo .cd:hover,body.jogo .modo:hover,body.jogo .alt:hover{background:var(--jcard-h)!important;border-color:var(--jfio-h)!important;transform:translateY(-2px)}
+body.jogo .disc b,body.jogo .disc h3,body.jogo .ex-a b,body.jogo .ex-t b,body.jogo .lab-card b,body.jogo .curso h3,body.jogo .curso b,body.jogo .cd b,body.jogo .modo b,body.jogo .alt,body.jogo .alt span,body.jogo .dia b,body.jogo .curso a{color:#F1EDF9!important}
+body.jogo .disc small,body.jogo .disc p,body.jogo .ex-a small,body.jogo .ex-t small,body.jogo .lab-card p,body.jogo .lab-card small,body.jogo .curso p,body.jogo .curso small,body.jogo .modo small,body.jogo .modo p,body.jogo .dia small,body.jogo .dia span{color:#A9A3B8!important}
+body.jogo .disc{border-left:3px solid var(--ac,#8762F3)!important}
+body.jogo .disc-f .p,body.jogo .emb .bar{background:rgba(255,255,255,.1)!important}
+body.jogo .emb .bar i{background:linear-gradient(90deg,#8762F3,#C9B5FF)!important}
+body.jogo .cd.v{background:linear-gradient(180deg,rgba(60,44,110,.9),rgba(24,18,42,.95))!important}
+body.jogo .modo.on,body.jogo .alt.marcada{background:linear-gradient(180deg,rgba(135,98,243,.32),rgba(40,28,80,.8))!important;border-color:#B9A2FF!important}
+body.jogo .alt b{background:transparent!important;border-color:rgba(255,255,255,.3)!important;color:#fff!important}
+body.jogo .alt.marcada b{background:#8762F3!important;border-color:#8762F3!important}
+body.jogo .alt.certa{border-color:#3FBF86!important;background:linear-gradient(180deg,rgba(63,191,134,.22),rgba(20,40,32,.8))!important}
+body.jogo .alt.errada{border-color:#E0663F!important;background:linear-gradient(180deg,rgba(224,102,63,.2),rgba(48,22,16,.8))!important}
+/* botões pequenos e chips */
+body.jogo .chip,body.jogo .auto button,body.jogo .qtd button,body.jogo .qtd-r button,body.jogo .gav-busca{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.14)!important;color:#DCD7E6!important}
+body.jogo .chip.on,body.jogo .qtd-r button.on{background:#EDEAF5!important;color:#16141C!important;border-color:#EDEAF5!important}
+body.jogo .auto button.on{background:rgba(63,191,134,.18)!important;color:#7FE0B4!important;border-color:#3FBF86!important}
+body.jogo .auto button.on.no{background:rgba(224,102,63,.18)!important;color:#FF9C7A!important;border-color:#E0663F!important}
+/* exercícios: resposta e rótulo */
+body.jogo .exq details p,body.jogo .exq>p{background:rgba(255,255,255,.04)!important;color:#DCD7E6!important;border-color:var(--jfio)!important}
+body.jogo .exq .nv{background:rgba(135,98,243,.2)!important;color:#D9CCFF!important}
+body.jogo .exq .katex,body.jogo .exq details .katex{color:#F1EDF9}
+/* capas dos cartões continuam escuras, com fio */
+body.jogo .capa{border-radius:0!important}
+body.jogo .curso{border-radius:6px!important}
+/* topo de cada tela: menos espaço morto */
+.j-tela{margin:6px 0 18px!important}
+body.jogo .pt-topbar{margin-bottom:10px}
+/* ficha do tripulante: menu como botões de jogo */
+.j-ficha-l nav{gap:8px!important}
+.j-ficha-l a,.j-ficha-l button{position:relative;justify-content:space-between;padding:12px 16px!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:4px!important;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.01))!important;font-size:15px!important}
+.j-ficha-l a:after,.j-ficha-l button:after{content:"›";color:var(--jrl);font-size:18px;line-height:1}
+.j-ficha-l a:hover,.j-ficha-l button:hover{border-color:rgba(201,181,255,.45)!important;background:linear-gradient(90deg,rgba(135,98,243,.28),rgba(135,98,243,.04))!important}
+/* insígnias */
+body.jogo .emb{padding-top:14px!important}
+.j-ins{display:block;width:96px;height:96px;margin:0 auto 10px;object-fit:contain;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
+body.jogo .emb:not(.ganha) .j-ins{filter:grayscale(1) brightness(.55) contrast(1.1);opacity:.75}
+body.jogo .emb.ganha .j-ins{filter:drop-shadow(0 0 18px rgba(167,139,255,.55))}
+body.jogo .embs.mini{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+body.jogo .embs.mini .emb{padding:8px 4px!important;min-width:0}
+body.jogo .embs.mini .j-ins{width:52px;height:52px;margin-bottom:4px}
+body.jogo .embs.mini .emb b{font-size:11px!important;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+body.jogo .embs.mini .emb .bar,body.jogo .embs.mini .emb em{display:none}
+body.jogo .embs.mini .emb b{display:none!important}body.jogo .embs.mini .emb{padding:10px 4px!important;aspect-ratio:1;display:grid!important;place-items:center}body.jogo .embs.mini .j-ins{width:58px;height:58px;margin:0}
+.pt-grid>.j-tela{grid-column:1/-1;margin-bottom:calc(18px - 64px)!important}
+@media (max-width:1100px){.pt-grid>.j-tela{margin-bottom:6px!important}}
+.j-ficha-l a,.j-ficha-l button{justify-content:flex-start!important}
+.j-ficha-l a:after,.j-ficha-l button:after{margin-left:auto}
+body.jogo .m-ok{color:#C9B5FF!important;letter-spacing:.04em}
+body.jogo .emb.ganha{border-color:rgba(201,181,255,.55)!important}
+body.jogo .lab-f button{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.14)!important;color:#DCD7E6!important}
+body.jogo .lab-f button.on{background:#EDEAF5!important;color:#16141C!important;border-color:#EDEAF5!important}
+/* página com título próprio: a faixa de jogo vira só o selo (sem repetir o nome) */
+.pt-grid:has(#pt h1)>.j-tela b{display:none}
+.pt-grid:has(#pt h1)>.j-tela small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#B9A2FF}
+.pt-grid:has(#pt h1)>.j-tela{margin-bottom:calc(4px - 64px)!important}
+@media (max-width:720px){.j-ficha-l nav{display:grid!important;grid-template-columns:1fr 1fr}.j-ficha-l a,.j-ficha-l button{width:100%;font-size:14px!important;padding:11px 12px!important}}

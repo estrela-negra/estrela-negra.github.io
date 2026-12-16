@@ -185,7 +185,7 @@
     c.innerHTML = '<div class="j-fala"><b>' + esc(p.n) + '</b><p></p><button data-jfx aria-label="Esconder">×</button></div><button class="j-av ' + moldura(nivel(D.luz)) + '" data-jav><img src="' + IMG + p.id + '_r.webp" alt="' + esc(p.n) + '"></button>';
     document.body.appendChild(c);
     var fala = c.querySelector("p"), ult = "", vistos = {};
-    function diz(t) { if (t === ult) return; ult = t; fala.textContent = t; c.classList.remove("cala"); c.classList.add("pula"); setTimeout(function () { c.classList.remove("pula"); }, 500); }
+    function diz(t) { if (t === ult) return; ult = t; fala.textContent = t; c.classList.remove("cala"); c.classList.add("pula"); setTimeout(function () { c.classList.remove("pula"); }, 500); clearTimeout(c._t); c._t = setTimeout(function () { c.classList.add("cala"); }, 8000); }
     c.addEventListener("click", function (e) {
       if (e.target.closest("[data-jfx]")) { c.classList.add("cala"); return; }
       if (e.target.closest("[data-jav]")) { if (c.classList.contains("cala")) c.classList.remove("cala"); else diz(p.f[Math.floor(Math.random() * p.f.length)]); }
@@ -224,6 +224,17 @@
     if (PG === "plano") montaPlano();
     if (PG === "aula") espera(function () { return document.querySelector(".pa li"); }, montaAula, 120);
   }
+  // insígnias: no modelo gamificado os emblemas SVG do pt.js viram as insígnias desenhadas (personagens/insignias)
+  var INS = { "Primeira luz": "primeira-luz", "Três noites": "tres-noites", "Órbita completa": "orbita", "Maratona": "maratona", "Disciplina fechada": "disciplina", "Supernova": "supernova", "Explorador": "explorador", "Via Láctea": "via-lactea" };
+  function insignias() {
+    [].forEach.call(document.querySelectorAll(".emb > svg"), function (s) {
+      var emb = s.parentNode, b = emb.querySelector("b"), n = b ? b.textContent.trim() : (emb.getAttribute("title") || "").split(":")[0];
+      var f = INS[n]; if (!f) return;
+      var im = document.createElement("img"); im.className = "j-ins"; im.alt = ""; im.src = IMG + "insignias/" + f + ".webp"; im.loading = "lazy";
+      emb.replaceChild(im, s);
+    });
+  }
+  insignias(); var insT = 0; new MutationObserver(function () { if (document.querySelector(".emb > svg")) { clearTimeout(insT); insT = setTimeout(insignias, 40); } }).observe(B, { childList: true, subtree: true });
   document.addEventListener("click", function (e) { if (e.target.closest("[data-jtroca]")) { e.preventDefault(); selecao(true); } });
 
   // no site real o Firebase chega em partes (app, auth, firestore) e o pt.js inicia o app depois: espera tudo pronto
