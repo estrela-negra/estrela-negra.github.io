@@ -541,3 +541,86 @@ body.jogo .pt-nav a svg path{stroke:#CFC9DB!important;stroke-width:1.6}body.jogo
 }
 @media print{.j-dock,.j-pop,.j-dicas,.j-diaria{display:none!important}}
 .jl-saldo em{margin-left:6px}.jf-sub b{color:#C9B5FF;font-weight:500}
+
+/* ===================== V5 · 16/12 · luz de Star Rail, sem degradê roxo de IA =====================
+   Regras: fundo é foto de céu escura (não degradê); painéis lisos translúcidos com fio fino;
+   destaque = coluna de luz clara e fio branco, nunca roxo→lilás; barras de cor chapada. */
+body.jogo{--v5-pan:rgba(13,12,20,.84);--v5-pan2:rgba(20,19,30,.9);--v5-fio:rgba(255,255,255,.12);--v5-luz:255,246,232;
+  --jcard:var(--v5-pan);--jcard-h:var(--v5-pan2);--sr-pan:var(--v5-pan);
+  background:#07070C url(personagens/fundos/f-campo.webp) center/cover fixed!important}
+/* painéis lisos */
+.jf-pan,.jm,.j-dock-b,.jb-dialogo,.j-pop,.j-dicas,.j-diaria-in,.jl-it,.j-passe,.j-ficha,.jb,.jf{background:var(--v5-pan)!important;backdrop-filter:blur(6px)}
+.jl-it:hover{background:var(--v5-pan2)!important}
+body.jogo .pt-nav a.on{background:rgba(255,255,255,.07)!important;box-shadow:inset 2px 0 0 #fff}
+body.jogo .pt-nav a:hover{background:rgba(255,255,255,.04)!important}
+.j-fil button.on,.jf-prox{background:rgba(255,255,255,.07)!important}
+.jf-prox{border-left-color:#fff!important}
+.j-bar i,body.jogo .emb .bar i{background:#ECE6FA!important;box-shadow:0 0 8px rgba(255,255,255,.5)!important}
+.j-card:after{background:#ECE6FA}
+.jl-tit{background:rgba(255,255,255,.05)!important}
+.j-dc,.j-dc.grande{background:rgba(255,255,255,.03)!important}
+.j-dc.hoje{background:rgba(var(--v5-luz),.1)!important;box-shadow:0 0 0 1px #fff inset,0 0 22px rgba(var(--v5-luz),.25)!important}
+.jf-dia{background:#141220!important;border-color:#fff!important;box-shadow:0 0 14px rgba(255,255,255,.25)!important}
+body.jogo .modo.on,body.jogo .alt.marcada{background:rgba(255,255,255,.08)!important;border-color:#fff!important}
+body.jogo .cd.v{background:var(--v5-pan2)!important}
+body.jogo .mapa{background:rgba(8,8,14,.7) url(personagens/fundos/f-campo.webp) center/cover!important}
+.j-sel{background:#07070C url(personagens/fundos/f-campo.webp) center/cover!important}
+.j-sel:before{opacity:.0}
+/* coluna de luz (referência do mapa): estreita, clara, vertical */
+.jf-palco:before,.jb-destaque:before,.jb-esq:before,.j-passe.com-fig:before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:50%;width:150px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(var(--v5-luz),.07) 25%,rgba(var(--v5-luz),.14) 50%,rgba(var(--v5-luz),.07) 75%,transparent)!important;pointer-events:none}
+.jb-destaque:before,.jb-esq:before{left:auto;right:150px;transform:none}
+.j-passe.com-fig:before{left:auto;right:60px;transform:none}
+.jf-palco{background-color:#0A0A12;background-size:cover;background-position:center}
+.jf-palco:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,7,12,.35),rgba(7,7,12,.1) 40%,rgba(7,7,12,.85));pointer-events:none}
+.jf-palco img{cursor:pointer}
+.jf-palco .j-orb,.jf-palco .jf-an{opacity:.35}
+
+/* retrato redondo com moldura desenhada (SVG) */
+.j-av2{clip-path:none!important;overflow:visible!important;background:none!important;border-radius:50%}
+.j-av2:after{display:none!important}
+.j-av-in{position:absolute;inset:12%;border-radius:50%;overflow:hidden;background:#0B0A12 center/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+.j-av-in img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.j-av-m{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}
+
+/* loja: poses */
+.jl-grade.poses{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jl-pose{display:grid;place-items:end center;width:100%;height:230px;background:#0B0A12 center/cover;overflow:hidden;position:relative}
+.jl-pose:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,7,12,.8))}
+.jl-pose img{position:relative;z-index:1;height:94%;width:auto;max-width:100%;object-fit:contain}
+.jl-it.lock .jl-pose img{filter:grayscale(.6) brightness(.7)}
+.jl-fig{display:grid;place-items:end center;height:340px;margin:4px 0 8px;background:#0B0A12 center/cover;overflow:hidden;position:relative}
+.jl-fig img{position:relative;height:96%;max-width:100%;object-fit:contain}
+.jl-it.on{border-color:#fff!important;box-shadow:0 0 0 1px #fff inset,0 0 26px rgba(var(--v5-luz),.18)}
+.jl-it.ex:before{background:#fff!important;color:#0B0A12!important}
+
+/* faixa "entrou na equipe" (referência Silver Wolf) */
+.j-faixa2{background:rgba(5,5,9,.72)!important}
+.j-faixa2 .j-faixa-in{position:relative;height:auto;min-height:360px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#0D0C13!important;border-top:1px solid rgba(255,255,255,.28);border-bottom:1px solid rgba(255,255,255,.28);overflow:hidden}
+.j-faixa2 .j-faixa-in:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.018) 46px 47px);pointer-events:none}
+.j-faixa2 .jx-tx{position:relative;z-index:2;padding:34px 4% 34px 14%!important}
+.jx-k{margin:0 0 6px!important;font-size:12px!important;letter-spacing:.2em;text-transform:uppercase;color:#9C97AD!important}
+.j-faixa2 .jx-tx b{font-size:46px;line-height:1.05}
+.j-faixa2 .j-tag{display:inline-block;margin:10px 0 6px;padding:3px 10px;background:#8762F3;color:#fff;font-size:15px;border-radius:0}
+.jx-e{font-size:20px!important;color:#ECE6FA!important;margin:0 0 18px!important}
+.jx-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:720px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.jx-cols h4{margin:0 0 6px;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.jx-cols h4:before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;transform:rotate(45deg);background:#fff;vertical-align:1px}
+.jx-cols p{margin:0;font-size:14px!important;line-height:1.55;color:#BDB7CC!important}
+.jx-arte{position:relative;align-self:stretch;overflow:hidden;background:url(personagens/fundos/f-nebulosa.webp) center/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.j-faixa2.a-fisica .jx-arte{background-image:url(personagens/fundos/f-eclipse.webp)}
+.j-faixa2.a-matematica .jx-arte{background-image:url(personagens/fundos/f-via.webp)}
+.jx-arte:after{content:"";position:absolute;inset:0;background:rgba(10,9,16,.35)}
+.jx-raio{position:absolute;z-index:1;top:-20%;bottom:-20%;left:46%;width:2px;background:rgba(255,255,255,.55);transform:rotate(18deg);box-shadow:0 0 18px rgba(255,255,255,.6)}
+.jx-raio.b{left:62%;width:1px;opacity:.5}
+.j-faixa2 .jx-arte img{position:absolute;z-index:2;left:50%;top:6%;transform:translateX(-50%);height:190%;width:auto;max-width:none;margin:0;object-fit:contain;object-position:top;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.j-diaria-in{position:relative;overflow:hidden}
+.j-diaria-in .jx-raio{left:82%;opacity:.35}
+@media (max-width:900px){
+  .j-faixa2 .j-faixa-in{grid-template-columns:1fr}.j-faixa2 .jx-tx{padding:24px 20px!important;order:2}
+  .jx-arte{height:210px;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+  .jx-cols{grid-template-columns:1fr;gap:12px}.j-faixa2 .jx-tx b{font-size:34px}
+  .jl-grade.poses{grid-template-columns:repeat(2,minmax(0,1fr))}.jl-pose{height:180px}
+  body.jogo{background-attachment:scroll!important}
+}
+.jx-arte{padding:0!important}
