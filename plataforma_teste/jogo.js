@@ -52,6 +52,31 @@
       d: "Aventureiro e de bem com a vida. Viaja com a sonda Pi e quer entender o universo inteiro, do Big Bang às galáxias.",
       h: "Especialista em galáxias e cosmologia. Nas aulas de Astronomia ele leva você até a borda do universo observável.",
       oi: "Fala! Eu sou o Atlas, e essa aqui é a Pi. Partiu universo?", f: ["A Pi calculou: você já está mais perto da próxima estrela.", "O universo tem 13,8 bilhões de anos. Dá tempo de aprender, relaxa."] }
+,
+    { id: "vega", n: "Vega", area: "fisica", cam: "Quantum", t: "Pesquisadora do laboratório quântico", e: 5,
+      d: "Curiosa e debochada. Vive dizendo que o elétron não está em lugar nenhum até alguém olhar, e adora quando a intuição clássica quebra.",
+      h: "Especialista em física moderna e mecânica quântica. Nas aulas de Física ela explica fóton, átomo e incerteza sem mistério.",
+      oi: "Oi, eu sou a Vega. Prometo que a quântica é estranha, não impossível.", f: ["Energia do fóton é h vezes f. Frequência maior, fóton mais energético.", "Na dúvida, confere a ordem de grandeza: átomo é 10⁻¹⁰ m."] },
+    { id: "nova", n: "Nova", area: "observacao", cam: "Espectro", t: "Leitora da luz das estrelas", e: 5,
+      d: "Serena e detalhista. Com um prisma na mão, descobre do que uma estrela é feita, a que temperatura está e se está se afastando.",
+      h: "Especialista em radiação e espectroscopia estelar. Nas aulas de Astronomia ela mostra o que a luz conta sobre cada estrela.",
+      oi: "Eu sou a Nova. Toda luz traz um recado. Vamos ler juntos?", f: ["Estrela azul é mais quente que estrela vermelha. Lei de Wien.", "Linha escura no espectro é impressão digital de um elemento."] },
+    { id: "selene", n: "Selene", area: "matematica", cam: "Vetor", t: "Arquiteta das matrizes", e: 5,
+      d: "Organizada e animada. Transforma qualquer bagunça em uma tabela, um vetor ou uma matriz, e acha isso muito divertido.",
+      h: "Especialista em álgebra linear. Nas aulas de Matemática ela mostra o que matriz, autovalor e base significam no desenho.",
+      oi: "Selene! Me dá um sistema bagunçado que eu te devolvo uma matriz arrumada.", f: ["Matriz é uma transformação: pergunta o que ela faz com os vetores.", "Determinante zero quer dizer que algo foi achatado."] },
+    { id: "rigel", n: "Rigel", area: "fisica", cam: "Onda", t: "Técnico de som e calor", e: 5,
+      d: "Tranquilo, bem-humorado e sempre de fone. Ouve física em tudo: no violão, no micro-ondas, no trovão que chega depois do raio.",
+      h: "Especialista em oscilações, ondas e termodinâmica. Nas aulas de Física ele traduz frequência, ressonância e calor para o dia a dia.",
+      oi: "E aí, Rigel aqui. Escuta só: tudo que vibra é física.", f: ["v = λ·f vale para qualquer onda. Som, luz, corda de violão.", "Calor é energia em trânsito. Temperatura é outra coisa."] },
+    { id: "altair", n: "Altair", area: "observacao", cam: "Órbita", t: "Navegador da mecânica celeste", e: 5,
+      d: "Calmo e paciente, fala como quem já viu muitos eclipses. Calcula onde cada planeta vai estar daqui a cem anos com um orrery de bolso.",
+      h: "Especialista em mecânica celeste e leis de Kepler. Nas aulas de Astronomia ele mostra por que as órbitas são do jeito que são.",
+      oi: "Altair. Sem pressa: os planetas também não têm.", f: ["Kepler 3: o quadrado do período é proporcional ao cubo do raio.", "Mais perto do Sol, o planeta anda mais rápido. Áreas iguais."] },
+    { id: "deneb", n: "Deneb", area: "matematica", cam: "Equação", t: "Estrategista das equações diferenciais", e: 5,
+      d: "Sério, exigente e direto. Vê o futuro de qualquer sistema desenhando campos de direção, e cobra rigor em cada passo.",
+      h: "Especialista em equações diferenciais e métodos matemáticos. Nas aulas de Matemática ele mostra como uma equação prevê o movimento.",
+      oi: "Deneb. Uma equação diferencial é uma previsão. Vamos fazer a nossa.", f: ["Antes de resolver, classifica: ordem, linear ou não, homogênea ou não.", "Confere a solução derivando e substituindo de volta."] }
   ];
   var HIST = {
     lyra: "Cresceu na torre norte do Observatório, catalogando à mão as estrelas que se apagavam. O Catálogo de Lyra é o único registro de como o céu era antes da Estrela Negra se apagar. Foi ela quem treinou o Atlas quando ele chegou à estação.",
@@ -59,9 +84,15 @@
     iris: "Desenhou a estrutura inteira da estação. Os cristais que flutuam em volta dela são os poliedros com que calcula tudo. Perfeccionista, é a única que consegue organizar as ideias soltas do Sírius.",
     orion: "Piloto e guardião das órbitas: é ele quem mantém a estação na órbita certa em volta da estrela apagada. Tem uma rivalidade amigável com o Sírius sobre quem resolve mais rápido.",
     sirius: "O mais jovem da tripulação. Carrega o Livro dos Limites, onde tenta escrever a equação que explica por que a Estrela Negra se apagou. Fala pouco, pensa rápido e perde a paciência com o Órion.",
-    atlas: "Voltou de uma expedição ao espaço profundo com a sonda Pi e uma teoria que ninguém leva a sério: a Estrela Negra não morreu, está escondida. A Lyra vive lembrando que primeiro ele precisa olhar o mapa."
+    atlas: "Voltou de uma expedição ao espaço profundo com a sonda Pi e uma teoria que ninguém leva a sério: a Estrela Negra não morreu, está escondida. A Lyra vive lembrando que primeiro ele precisa olhar o mapa.",
+    vega: "Chegou à estação depois que o laboratório quântico dela detectou um sinal impossível vindo da Estrela Negra. Acha que a estrela apagada guarda um estado quântico ainda não medido. Implica com o Órion e se dá bem com a Aurora.",
+    nova: "Aprendiz da Lyra, mas foi além: enquanto a mestra cataloga posições, ela lê a luz. Foi a primeira a notar que o espectro da Estrela Negra tinha uma linha que não devia estar ali.",
+    selene: "Organiza os dados de toda a estação: nenhum número entra no sistema sem passar pelas matrizes dela. Divide a sala de cálculo com a Íris e vive tentando convencer o Deneb a tirar uma folga.",
+    rigel: "Cuida dos motores e do controle térmico da estação. Descobriu que a estrutura vibra num tom estranho perto da Estrela Negra, como se ela ainda pulsasse. Melhor amigo do Atlas.",
+    altair: "O tripulante mais antigo. Navegou por décadas antes da estação existir e ensinou o Órion a pilotar. Guarda no orrery a última posição conhecida de cada planeta em volta da estrela apagada.",
+    deneb: "Ex-estrategista da frota, chegou para prever o comportamento da Estrela Negra com equações. Rival intelectual do Sírius, parceiro de cálculo da Selene e o único que o Altair chama de impaciente."
   };
-  var PEG = { lyra: "Anota no seu catálogo:", aurora: "Já levei choque com essa:", iris: "Cuidado com esse detalhe:", orion: "Não cai nessa:", sirius: "Atenção aqui:", atlas: "A Pi apitou nessa:" };
+  var PEG = { lyra: "Anota no seu catálogo:", aurora: "Já levei choque com essa:", iris: "Cuidado com esse detalhe:", orion: "Não cai nessa:", sirius: "Atenção aqui:", atlas: "A Pi apitou nessa:", vega: "Medi aqui, e cuidado:", nova: "A luz entregou essa:", selene: "Organiza antes de errar:", rigel: "Essa aqui dá ruído:", altair: "Já vi muita gente errar aqui:", deneb: "Rigor neste passo:" };
   var PM = {}; PERS.forEach(function (p) { PM[p.id] = p; });
   var RECOMP = [
     { lv: 1, t: "Personagem", s: "Seu primeiro tripulante" }, { lv: 2, t: "Título", s: "Aprendiz de órbita" },
@@ -161,7 +192,7 @@
   // ---------- economia: luz (nunca se gasta) e fótons (moeda da loja)
   function dstr(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   var DIA = [10, 10, 15, 15, 20, 20, 50];
-  function poeira() { var j = J(); return Math.floor((D.luz || 0) / 2) + (D.noites || 0) * 10 + ((j.dia && j.dia.tot) || 0) - (j.gasto || 0); }
+  function poeira() { var j = J(); return Math.floor((D.luz || 0) / 2) + (D.noites || 0) * 10 + ((j.dia && j.dia.tot) || 0) + ((j.mis && j.mis.tot) || 0) - (j.gasto || 0); }
   var LOJA = [
     { id: "p-base", c: "pose", n: "Pose padrão", p: 0 }, { id: "p-estudo", c: "pose", n: "Pose de estudo", p: 350 }, { id: "p-acao", c: "pose", n: "Pose de ação", p: 700 },
     { id: "m-base", c: "mold", n: "Fio simples", p: 0 }, { id: "m-prata", c: "mold", n: "Anel de prata", req: { lv: 3 } }, { id: "m-violeta", c: "mold", n: "Anel violeta", req: { lv: 6 } },
@@ -170,17 +201,18 @@
     { id: "f-campo", c: "fundo", n: "Campo de estrelas", p: 0, cr: "ESO/S. Brunier" }, { id: "f-nebulosa", c: "fundo", n: "Nebulosa de Órion", p: 300, cr: "ESO/J. Emerson/VISTA" }, { id: "f-aurora", c: "fundo", n: "Aurora vista da ISS", p: 300, cr: "NASA, Expedição 43" },
     { id: "f-saturno", c: "fundo", n: "Saturno pela Cassini", p: 450, cr: "NASA/JPL/Space Science Institute" }, { id: "f-eclipse", c: "fundo", n: "Eclipse da Artemis II", p: 600, cr: "NASA, missão Artemis II" }, { id: "f-via", c: "fundo", n: "Via Láctea", req: { lv: 10 }, ex: 1, cr: "ESO/S. Brunier" },
     { id: "t-nivel", c: "tit", n: "Título do nível", p: 0 }, { id: "t-pega", c: "tit", n: "Caçador de pegadinhas", p: 250 }, { id: "t-calc", c: "tit", n: "Calculista de bordo", p: 250 },
-    { id: "t-carto", c: "tit", n: "Cartógrafo do céu", p: 250 }, { id: "t-noct", c: "tit", n: "Notívago", req: { noites: 7 }, ex: 1 }
+    { id: "t-carto", c: "tit", n: "Cartógrafo do céu", p: 250 }, { id: "t-noct", c: "tit", n: "Notívago", req: { noites: 7 }, ex: 1 }, { id: "t-semana", c: "tit", n: "Tripulante da semana", req: { sem: 1 }, ex: 1 }
   ];
   var LM = {}; LOJA.forEach(function (i) { LM[i.id] = i; });
   var PAD = { pose: "p-base", mold: "m-base", fundo: "f-campo", tit: "t-nivel" };
   function lj() { var j = J(); j.loja = j.loja || { tem: [], eq: {} }; j.loja.eq = j.loja.eq || {}; return j; }
-  function reqOk(i) { var r = i.req; if (!r) return true; return (!r.lv || nivel(D.luz) >= r.lv) && (!r.noites || (D.noites || 0) >= r.noites); }
-  function reqTxt(i) { var r = i.req || {}; return r.lv ? "Nível " + r.lv : r.noites ? r.noites + " noites seguidas" : ""; }
+  function reqOk(i) { var r = i.req; if (!r) return true; return (!r.lv || nivel(D.luz) >= r.lv) && (!r.noites || (D.noites || 0) >= r.noites) && (!r.sem || ((J().mis || {}).semOk || 0) >= r.sem); }
+  function reqTxt(i) { var r = i.req || {}; return r.lv ? "Nível " + r.lv : r.noites ? r.noites + " noites seguidas" : r.sem ? "1 semana completa de missões" : ""; }
   function tem(i) { var j = lj(); return i.p === 0 || (i.req ? reqOk(i) : j.loja.tem.indexOf(i.id) >= 0); }
   function eq(c) { var id = lj().loja.eq[c]; return id && LM[id] && tem(LM[id]) ? id : PAD[c]; }
   function tituloEq(lv) { var t = eq("tit"); return t !== "t-nivel" ? LM[t].n : titulo(lv); }
-  function figura(p, pose) { pose = pose || eq("pose"); return IMG + (pose && pose !== "p-base" ? "poses/" + p.id + "_" + pose.slice(2) : p.id) + ".webp"; }
+  var COMPOSE = { lyra: 1, aurora: 1, iris: 1, orion: 1, sirius: 1, atlas: 1 };
+  function figura(p, pose) { pose = pose || eq("pose"); return IMG + (pose && pose !== "p-base" && COMPOSE[p.id] ? "poses/" + p.id + "_" + pose.slice(2) : p.id) + ".webp"; }
   // molduras desenhadas em SVG (viewBox 120): anéis, marcas e ornamentos por cima do retrato redondo
   var MOLD = {
     "m-base": '<circle cx="60" cy="60" r="47" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>',
@@ -234,7 +266,7 @@
             + "<b>" + esc(i.n) + "</b><small>" + (u ? "Em uso" : ok ? "Liberado" : i.req ? reqTxt(i) : '<i class="j-po"></i>' + i.p) + "</small></button>";
         }).join("") + "</div>"
         + '<aside class="j-pan jl-pan"><p class="jf-tag">' + (it.c === "pose" ? "Pose do tripulante" : it.c === "fundo" ? "Cenário do tripulante" : "Seu avatar") + "</p>" + prev + "<h3>" + esc(p.n) + '</h3><p class="j-t">' + esc(it.c === "tit" ? (it.id === "t-nivel" ? titulo(lv) : it.n) : tituloEq(lv)) + "</p>"
-        + '<p class="j-d">' + esc(it.n) + (it.ex ? " · exclusivo: não se compra, só se ganha." : it.req ? " · liberado por progresso." : it.p ? " · " + it.p + " fótons." : " · padrão.") + (it.c === "pose" ? " Vale para todos os tripulantes." : "") + (it.cr ? '<small class="jl-cr">Foto real: ' + esc(it.cr) + "</small>" : "") + "</p>"
+        + '<p class="j-d">' + esc(it.n) + (it.ex ? " · exclusivo: não se compra, só se ganha." : it.req ? " · liberado por progresso." : it.p ? " · " + it.p + " fótons." : " · padrão.") + (it.c === "pose" ? (COMPOSE[p.id] ? " Vale para todos os tripulantes." : " As poses de " + p.n + " chegam em breve; vale para os outros tripulantes.") : "") + (it.cr ? '<small class="jl-cr">Foto real: ' + esc(it.cr) + "</small>" : "") + "</p>"
         + (tem(it) ? '<button class="j-bt" data-jeq' + (usa ? " disabled" : "") + ">" + (usa ? "Em uso" : "Usar") + "</button>"
           : it.req ? '<button class="j-bt" disabled>Libera com: ' + reqTxt(it) + "</button>" : '<button class="j-bt" data-jcomp' + (po < it.p ? " disabled" : "") + ">" + (po < it.p ? "Faltam " + (it.p - po) + " fótons" : "Comprar por " + it.p + " fótons") + "</button>")
         + '<p class="j-prox">Fótons se ganham estudando: aulas, questões, flashcards, noites seguidas e a recompensa diária.</p></aside></div>';
@@ -252,7 +284,89 @@
     });
   }
 
+  // ---------- missões: metas diárias e semanais (HSR "treino diário" + "semanais"), pagam fótons
+  function stats() {
+    var s = { aulas: D.aulas || 0, q: 0, ok: 0, cards: D.cards || 0 };
+    try { var o = JSON.parse(localStorage.getItem("pt_" + (U ? U.uid : "demo")) || "{}"); for (var k in (o.resp || {})) { s.q += o.resp[k][0]; s.ok += o.resp[k][1]; } s.cards = Math.max(s.cards, Object.keys(o.cards || {}).length); } catch (e) {}
+    if (!U && window.PT_DEMO) { s.q = Math.max(s.q, D.q || 0); s.ok = Math.max(s.ok, D.ok || 0); }
+    return s;
+  }
+  function segunda(d) { var x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return dstr(x); }
+  function misJ() {
+    var j = J(), h = dstr(new Date()), w = segunda(new Date()), s = stats(), m = j.mis || {};
+    if (m.d !== h) { m.d = h; m.b = s; m.got = []; m.bau = []; }
+    if (m.w !== w) { m.w = w; m.wb = s; m.wgot = []; m.wbonus = 0; }
+    m.tot = m.tot || 0; m.semOk = m.semOk || 0; j.mis = m; salvaJ(j); return j;
+  }
+  var MD = [
+    { id: "d-login", t: "Receber a recompensa diária", meta: 1, a: 100, r: 10, f: function (s, b, j) { return j.dia && j.dia.last === dstr(new Date()) ? 1 : 0; } },
+    { id: "d-aula", t: "Concluir 1 aula", meta: 1, a: 200, r: 30, f: function (s, b) { return s.aulas - b.aulas; } },
+    { id: "d-q", t: "Responder 10 questões", meta: 10, a: 100, r: 20, f: function (s, b) { return s.q - b.q; } },
+    { id: "d-ok", t: "Acertar 6 questões", meta: 6, a: 100, r: 20, f: function (s, b) { return s.ok - b.ok; } },
+    { id: "d-cards", t: "Estudar 10 flashcards", meta: 10, a: 100, r: 15, f: function (s, b) { return s.cards - b.cards; } }
+  ];
+  var BAU = [[100, 10], [200, 15], [300, 20], [400, 25], [500, 60]];
+  var MW = [
+    { id: "w-aulas", t: "Concluir 5 aulas", meta: 5, r: 80, f: function (s, b) { return s.aulas - b.aulas; } },
+    { id: "w-q", t: "Responder 50 questões", meta: 50, r: 60, f: function (s, b) { return s.q - b.q; } },
+    { id: "w-prec", t: "Acertar 70% em pelo menos 30 questões", meta: 30, r: 80, f: function (s, b) { var q = s.q - b.q, ok = s.ok - b.ok; return q && ok / q >= 0.7 ? q : Math.min(q, 29); } },
+    { id: "w-noites", t: "Estudar em 3 dias diferentes", meta: 3, r: 60, f: function (s, b, j, m) { return (D.dias || []).filter(function (d) { return d >= m.w; }).length; } },
+    { id: "w-cards", t: "Estudar 40 flashcards", meta: 40, r: 50, f: function (s, b) { return s.cards - b.cards; } }
+  ];
+  var WBONUS = 150;
+  function misEstado() {
+    var j = misJ(), m = j.mis, s = stats();
+    var d = MD.map(function (x) { var v = Math.max(0, x.f(s, m.b, j, m)); return { x: x, v: Math.min(v, x.meta), ok: v >= x.meta, got: m.got.indexOf(x.id) >= 0 }; });
+    var w = MW.map(function (x) { var v = Math.max(0, x.f(s, m.wb, j, m)); return { x: x, v: Math.min(v, x.meta), ok: v >= x.meta, got: m.wgot.indexOf(x.id) >= 0 }; });
+    var atv = d.reduce(function (t, i) { return t + (i.got ? i.x.a : 0); }, 0);
+    var pend = d.filter(function (i) { return i.ok && !i.got; }).length + w.filter(function (i) { return i.ok && !i.got; }).length
+      + BAU.filter(function (b) { return atv >= b[0] && m.bau.indexOf(b[0]) < 0; }).length + (w.every(function (i) { return i.got; }) && !m.wbonus ? 1 : 0);
+    return { j: j, m: m, d: d, w: w, atv: atv, pend: pend };
+  }
+  function marcaMis() { var n = misEstado().pend; [].forEach.call(document.querySelectorAll("[data-jmis]"), function (b) { b.classList.toggle("j-tem", n > 0); }); }
+  function falta() { var a = new Date(), b = new Date(); b.setHours(24, 0, 0, 0); var h = Math.ceil((b - a) / 36e5); return h <= 1 ? "menos de 1 h" : h + " h"; }
+  function missoes(aba) {
+    var p = eu(); if (!p) return; aba = aba || "d";
+    var m = document.createElement("div"); m.className = "j-sel j-mis";
+    function linha(i, sem) {
+      var x = i.x, pc = Math.round(100 * i.v / x.meta);
+      return '<li class="jmi' + (i.got ? " got" : i.ok ? " pronta" : "") + '"><div class="jmi-t"><b>' + esc(x.t) + '</b><span class="j-bar"><i style="width:' + pc + '%"></i></span><small>' + i.v + " / " + x.meta + "</small></div>"
+        + '<div class="jmi-r">' + (sem ? "" : '<span class="jmi-a">+' + x.a + "<em>atividade</em></span>") + '<span class="jmi-f"><i class="j-po"></i>' + x.r + "</span></div>"
+        + (i.got ? '<span class="jmi-b feito">Recebido</span>' : i.ok ? '<button class="jmi-b" data-jmr="' + x.id + '">Receber</button>' : '<a class="jmi-b ir" href="' + R + (x.id.indexOf("cards") >= 0 ? "flashcards/" : x.id.indexOf("aula") >= 0 ? "trilhas/" : x.id === "d-login" ? "" : x.id === "w-noites" ? "trilhas/" : "questoes/") + '">Ir</a>') + "</li>";
+    }
+    function desenha() {
+      var e = misEstado(), mm = e.m;
+      var cab = '<header class="j-cab"><span class="j-logo"></span><div><small>Estação Estrela Negra</small><b>Missões</b></div><span class="j-idx jl-saldo"><i class="j-po"></i>' + fmt(poeira()) + ' <em>fótons</em></span><button class="j-x" data-jx aria-label="Fechar"></button></header>'
+        + '<nav class="j-fil"><button data-jma="d" class="' + (aba === "d" ? "on" : "") + '">Diárias</button><button data-jma="w" class="' + (aba === "w" ? "on" : "") + '">Semanais</button></nav>';
+      var corpo;
+      if (aba === "d") {
+        corpo = '<div class="jm-cx"><div class="jm-atv"><div class="jm-atv-h"><p class="jf-tag">Atividade de hoje</p><b>' + e.atv + "<small>/500</small></b><span>Renova em " + falta() + '</span></div><div class="jm-trilho"><i style="width:' + Math.min(100, e.atv / 5) + '%"></i>'
+          + BAU.map(function (b) { var ok = e.atv >= b[0], got = mm.bau.indexOf(b[0]) >= 0; return '<button class="jm-bau' + (got ? " got" : ok ? " pronto" : "") + '" style="left:' + b[0] / 5 + '%" ' + (ok && !got ? 'data-jmb="' + b[0] + '"' : "disabled") + '><span>◆</span><small>' + b[0] + '</small><em><i class="j-po"></i>' + b[1] + "</em></button>"; }).join("")
+          + '</div></div><ul class="jm-lista">' + e.d.map(function (i) { return linha(i); }).join("") + "</ul></div>";
+      } else {
+        var tudo = e.w.every(function (i) { return i.got; });
+        corpo = '<div class="jm-cx"><div class="jm-atv"><div class="jm-atv-h"><p class="jf-tag">Semana de ' + mm.w.split("-").reverse().slice(0, 2).join("/") + "</p><b>" + e.w.filter(function (i) { return i.got; }).length + "<small>/" + MW.length + '</small></b><span>Renova na segunda</span></div></div><ul class="jm-lista">' + e.w.map(function (i) { return linha(i, 1); }).join("")
+          + '<li class="jmi bonus' + (mm.wbonus ? " got" : tudo ? " pronta" : "") + '"><div class="jmi-t"><b>Semana completa</b><small>Feche as 5 semanais: ' + WBONUS + ' fótons e o título exclusivo “Tripulante da semana”.</small></div><div class="jmi-r"><span class="jmi-f"><i class="j-po"></i>' + WBONUS + "</span></div>"
+          + (mm.wbonus ? '<span class="jmi-b feito">Recebido</span>' : tudo ? '<button class="jmi-b" data-jmw>Receber</button>' : '<span class="jmi-b feito">Bloqueado</span>') + "</li></ul></div>";
+      }
+      var fala = e.pend ? "Tem recompensa esperando por você. Pega antes que o dia vire!" : aba === "d" ? "Missão diária é treino curto: uma aula e dez questões já mudam o dia." : "As semanais pagam melhor. Três noites de estudo e a semana está garantida.";
+      m.innerHTML = '<div class="j-sel-in jm-in">' + cab + corpo + '<aside class="j-pan jm-pan"><div class="jm-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp)"><img src="' + figura(p) + '" alt=""></div><p class="jb-q"><b>' + esc(p.n) + "</b> " + esc(p.t) + '</p><p class="j-d">' + esc(fala) + '</p><p class="j-prox">Recebidos no total: <b>' + fmt(mm.tot) + " fótons</b></p></aside></div>";
+    }
+    desenha(); document.body.appendChild(m); document.body.classList.add("j-trava");
+    m.addEventListener("click", function (ev) {
+      var t = ev.target.closest("[data-jma],[data-jmr],[data-jmb],[data-jmw],[data-jx]"); if (!t || t.disabled) return;
+      var j = misJ(), mm = j.mis;
+      if (t.hasAttribute("data-jma")) aba = t.getAttribute("data-jma");
+      else if (t.hasAttribute("data-jmr")) { var id = t.getAttribute("data-jmr"), x = MD.concat(MW).filter(function (y) { return y.id === id; })[0]; var lst = id[0] === "d" ? mm.got : mm.wgot; if (lst.indexOf(id) < 0) { lst.push(id); mm.tot += x.r; salvaJ(j); } }
+      else if (t.hasAttribute("data-jmb")) { var v = +t.getAttribute("data-jmb"); if (mm.bau.indexOf(v) < 0) { mm.bau.push(v); mm.tot += BAU.filter(function (b) { return b[0] === v; })[0][1]; salvaJ(j); } }
+      else if (t.hasAttribute("data-jmw")) { if (!mm.wbonus) { mm.wbonus = 1; mm.semOk = (mm.semOk || 0) + 1; mm.tot += WBONUS; salvaJ(j); } }
+      else { m.remove(); document.body.classList.remove("j-trava"); atualizaAv(); return; }
+      desenha(); marcaMis();
+    });
+  }
+
   var IC = {
+    mis: '<svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8.5 9l1.5 1.5L13 7.5M8.5 15l1.5 1.5 3-3M15 9.5h1.5M15 15.5h1.5"/></svg>',
     loja: '<svg viewBox="0 0 24 24"><path d="M4 9h16l-1.5 11h-13zM8 9V7a4 4 0 0 1 8 0v2"/></svg>',
     conq: '<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>',
     passe: '<svg viewBox="0 0 24 24"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>',
@@ -271,7 +385,7 @@
       + '<div class="jf-lv"><div class="jf-dia"><b>' + lv + '</b></div><div><p>Nível <b>' + lv + "</b> de " + tt + '</p><div class="j-bar"><i style="width:' + xp + '%"></i></div><small>' + xp + "/100 de luz para o próximo nível</small></div></div>"
       + '<dl class="jf-st">' + st.map(function (s) { return "<div><dt>" + s[0] + "</dt><dd>" + s[1] + "</dd></div>"; }).join("") + "</dl>"
       + (prox ? '<p class="jf-prox"><span>Próxima recompensa · Nv. ' + prox.lv + "</span><b>" + esc(prox.t + " · " + prox.s) + "</b></p>" : "")
-      + '<nav class="jf-ac"><a href="' + R + 'conquistas/">' + IC.conq + 'Conquistas</a><a href="' + R + 'plano/">' + IC.passe + 'Passe estelar</a><a href="' + R + 'ranking/">' + IC.rank + 'Ranking</a><button data-jloja>' + IC.loja + 'Loja</button><button data-jtroca>' + IC.troca + "Trocar</button></nav>"
+      + '<nav class="jf-ac"><a href="' + R + 'conquistas/">' + IC.conq + 'Conquistas</a><a href="' + R + 'plano/">' + IC.passe + 'Passe estelar</a><a href="' + R + 'ranking/">' + IC.rank + 'Ranking</a><button data-jmis>' + IC.mis + 'Missões</button><button data-jloja>' + IC.loja + 'Loja</button><button data-jtroca>' + IC.troca + "Trocar</button></nav>"
       + "</div></section>";
   }
 
@@ -279,7 +393,7 @@
   function cartaoMenu(p) {
     var n = document.querySelector(".pt-nav"); if (!n || n.querySelector(".jm")) return;
     var lv = nivel(D.luz), xp = D.luz % 100;
-    n.insertAdjacentHTML("afterbegin", '<div class="jm a-' + p.area + '"><button class="jm-b" data-jloja title="Loja e avatar">' + retrato(p, "jm-av") + '<span class="jm-t"><b>' + esc(p.n) + "</b><small>Nv. " + lv + " · " + esc(tituloEq(lv)) + '</small><i class="j-bar"><i style="width:' + xp + '%"></i></i></span></button><div class="jm-r"><span title="Fótons"><i class="j-po"></i>' + fmt(poeira()) + '</span><button data-jloja>Loja</button><button data-jtroca>Trocar</button></div></div>');
+    n.insertAdjacentHTML("afterbegin", '<div class="jm a-' + p.area + '"><button class="jm-b" data-jloja title="Loja e avatar">' + retrato(p, "jm-av") + '<span class="jm-t"><b>' + esc(p.n) + "</b><small>Nv. " + lv + " · " + esc(tituloEq(lv)) + '</small><i class="j-bar"><i style="width:' + xp + '%"></i></i></span></button><div class="jm-r"><span title="Fótons"><i class="j-po"></i>' + fmt(poeira()) + '</span><button data-jmis>Missões</button><button data-jloja>Loja</button></div></div>'); marcaMis();
   }
 
   // ---------- o tripulante em cada tela, em posições diferentes
@@ -485,7 +599,7 @@
   }
   insignias(); var insT = 0; new MutationObserver(function () { if (document.querySelector(".emb > svg")) { clearTimeout(insT); insT = setTimeout(insignias, 40); } }).observe(B, { childList: true, subtree: true });
   if (PG === "trilhas") { var mpT = 0; new MutationObserver(function () { clearTimeout(mpT); mpT = setTimeout(mapaEstelar, 60); }).observe(document.body, { childList: true, subtree: true }); setTimeout(mapaEstelar, 300); }
-  document.addEventListener("click", function (e) { if (e.target.closest("[data-jtroca]")) { e.preventDefault(); selecao(true); } else if (e.target.closest("[data-jloja]")) { e.preventDefault(); loja(); } else if (e.target.closest(".jf-palco img") && eu()) entrouNaEquipe(eu()); });
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-jtroca]")) { e.preventDefault(); selecao(true); } else if (e.target.closest("[data-jloja]")) { e.preventDefault(); loja(); } else if (e.target.closest("[data-jmis]")) { e.preventDefault(); missoes(); } else if (e.target.closest(".jf-palco img") && eu()) entrouNaEquipe(eu()); });
 
   // no site real o Firebase chega em partes (app, auth, firestore) e o pt.js inicia o app depois: espera tudo pronto
   espera(function () { var f = window.firebase; return f && f.auth && f.firestore && (window.PT_DEMO || (f.apps && f.apps.length)) ? f : null; }, function () {
