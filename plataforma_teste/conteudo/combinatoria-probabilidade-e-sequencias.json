@@ -1225,6 +1225,416 @@
      "leg": "Com inflação de 5% ao ano, \\(\\text{R\\$}\\,100\\) compram \\(\\frac{100}{1{,}05^t}\\) em valores de hoje: metade em \\(t=\\frac{\\ln 2}{\\ln 1{,}05}\\approx 14{,}2\\) anos."
     }
    ]
+  },
+  {
+   "t": "Indução matemática, somatórios e recorrências",
+   "min": 28,
+   "intro": "Testar uma fórmula para \\(n=1,2,3\\) não prova que ela vale para todo \\(n\\). A indução matemática é a ferramenta que fecha essa lacuna, e anda junto com os somatórios e as recorrências: regras do tipo “o próximo termo depende do anterior”, que descrevem desde a Torre de Hanói até a dose de um remédio no sangue.",
+   "secoes": [
+    {
+     "h": "A ideia: uma fila de dominós",
+     "p": [
+      "Imagine uma fila infinita de dominós em pé. Para ter certeza de que todos vão cair, você precisa de duas garantias: o <b>primeiro</b> cai, e <b>cada</b> dominó, ao cair, derruba o seguinte. Não importa quantos sejam; com essas duas garantias, nenhum fica de pé. A indução matemática é exatamente esse raciocínio aplicado a afirmações que dependem de um número natural \\(n\\).",
+      "Por que não basta testar muitos casos? Porque padrões enganam. O polinômio \\(n^2+n+41\\) dá número primo para \\(n=0,1,2,\\ldots,39\\): são 40 testes seguidos que funcionam. Mas para \\(n=40\\) ele vale \\(1681=41^2\\), que não é primo. Na ciência experimental, muitos casos favoráveis aumentam a confiança; na matemática, só uma demonstração garante. E é comum o vestibular cobrar justamente isso: perguntar o que se pode concluir de uma verificação parcial.",
+      "O <b>princípio da indução finita</b> diz: seja \\(P(n)\\) uma afirmação sobre o natural \\(n\\). Se (1) \\(P(n_0)\\) é verdadeira (a <b>base</b>) e (2) para todo \\(k\\ge n_0\\), supor \\(P(k)\\) verdadeira (a <b>hipótese de indução</b>) permite provar \\(P(k+1)\\) (o <b>passo indutivo</b>), então \\(P(n)\\) vale para todo \\(n\\ge n_0\\). Repare que a base não precisa ser \\(n=1\\): a desigualdade \\(2^n\\gt n^2\\) é falsa para \\(n=2,3,4\\) e verdadeira a partir de \\(n=5\\), e a indução prova isso começando em \\(n_0=5\\).",
+      "Existe ainda a <b>indução forte</b>, em que o passo pode usar todos os casos anteriores, \\(P(n_0),\\ldots,P(k)\\), e não só \\(P(k)\\). Ela é natural quando cada termo depende de mais de um anterior, como em Fibonacci, que soma os dois últimos: para provar algo sobre \\(F_{k+1}\\), você precisa da afirmação valendo para \\(F_k\\) e para \\(F_{k-1}\\), e por isso a base passa a ter dois casos verificados. No ensino médio, quase tudo sai com a indução simples, mas vale saber que a ideia dos dominós aceita essa extensão sem perder o rigor."
+     ]
+    },
+    {
+     "h": "Provando por indução, passo a passo",
+     "p": [
+      "Vamos provar que a soma dos \\(n\\) primeiros ímpares é um quadrado perfeito: \\(1+3+5+\\cdots+(2n-1)=n^2\\). <b>Base</b>: para \\(n=1\\), o lado esquerdo é 1 e o direito é \\(1^2=1\\). <b>Hipótese</b>: suponha que \\(1+3+\\cdots+(2k-1)=k^2\\) para algum \\(k\\ge1\\). <b>Passo</b>: a soma até o ímpar seguinte é \\(\\underbrace{1+3+\\cdots+(2k-1)}_{k^2}+(2k+1)=k^2+2k+1=(k+1)^2\\), que é a fórmula para \\(n=k+1\\). Os dominós caem todos, e a afirmação vale para todo \\(n\\ge1\\).",
+      "O truque do passo é sempre o mesmo: escreva o caso \\(k+1\\), encontre dentro dele o caso \\(k\\) e substitua pela hipótese. O resto é álgebra. Funciona também para divisibilidade. Para provar que \\(4^n-1\\) é múltiplo de 3: a base é \\(4^1-1=3\\); no passo, \\(4^{k+1}-1=4\\cdot4^k-1=4(4^k-1)+3\\). Pela hipótese, \\(4^k-1=3m\\), então \\(4^{k+1}-1=3(4m+1)\\), também múltiplo de 3. Desigualdades seguem o mesmo roteiro, com uma etapa a mais de estimativa. Para \\(2^n\\gt n^2\\) com \\(n\\ge5\\): a base é \\(32\\gt25\\); no passo, \\(2^{k+1}=2\\cdot2^k\\gt2k^2\\), e basta ver que \\(2k^2\\ge(k+1)^2\\), o que equivale a \\(k^2-2k-1\\ge0\\), verdadeiro para todo \\(k\\ge3\\). Logo \\(2^{k+1}\\gt(k+1)^2\\).",
+      "Dois cuidados evitam quase todos os erros. Primeiro: a base é obrigatória. A afirmação falsa “\\(n=n+1\\)” tem passo indutivo válido (se \\(k=k+1\\), somando 1 aos dois lados, \\(k+1=k+2\\)), mas nenhum dominó cai, porque não existe base verdadeira. Segundo: no passo você <b>usa</b> \\(P(k)\\) para chegar a \\(P(k+1)\\); não pode partir de \\(P(k+1)\\) como se já fosse verdade. Escrever “\\(P(k+1)\\) é verdadeira, logo…” é andar em círculo."
+     ]
+    },
+    {
+     "h": "Somatórios: a notação Σ e as somas notáveis",
+     "p": [
+      "Escrever “\\(1^2+2^2+\\cdots+n^2\\)” é longo e ambíguo. A notação de <b>somatório</b> resolve: \\(\\sum_{k=1}^{n}k^2\\) se lê “soma de \\(k^2\\) para \\(k\\) de 1 até \\(n\\)”. O \\(k\\) é uma variável muda (trocar por \\(i\\) não muda nada), e o número de parcelas é \\(n-1+1=n\\). Duas propriedades fazem quase todo o trabalho: constantes saem da soma e somas se separam, \\(\\sum(a\\,x_k+b\\,y_k)=a\\sum x_k+b\\sum y_k\\). Além disso, somar uma constante \\(n\\) vezes dá \\(\\sum_{k=1}^{n}c=n\\,c\\). Cuidado: a soma de produtos <b>não</b> é o produto das somas.",
+      "Com isso, três somas notáveis resolvem muitos problemas: \\(\\sum k=\\frac{n(n+1)}{2}\\) (o truque de Gauss, que você já viu na PA), \\(\\sum k^2=\\frac{n(n+1)(2n+1)}{6}\\) e \\(\\sum k^3=\\left[\\frac{n(n+1)}{2}\\right]^2\\). A segunda se prova por indução: supondo a fórmula para \\(k\\), some \\((k+1)^2\\) e fatore \\(\\frac{k(k+1)(2k+1)}{6}+(k+1)^2=\\frac{(k+1)(2k^2+7k+6)}{6}=\\frac{(k+1)(k+2)(2k+3)}{6}\\), que é a fórmula com \\(k+1\\) no lugar de \\(n\\). A terceira diz algo curioso: \\(1^3+2^3+\\cdots+n^3\\) é o quadrado de \\(1+2+\\cdots+n\\). Para \\(n=10\\): \\(55^2=3025\\).",
+      "Outra técnica valiosa é a <b>soma telescópica</b>: quando cada parcela é uma diferença \\(b_k-b_{k+1}\\), quase tudo se cancela, como um telescópio que se fecha. Como \\(\\frac{1}{k(k+1)}=\\frac1k-\\frac{1}{k+1}\\), a soma \\(\\sum_{k=1}^{n}\\frac{1}{k(k+1)}=\\left(1-\\frac12\\right)+\\left(\\frac12-\\frac13\\right)+\\cdots=1-\\frac{1}{n+1}=\\frac{n}{n+1}\\). Com as somas notáveis você calcula, por exemplo, \\(\\sum_{k=1}^{20}(3k+2)=3\\cdot210+20\\cdot2=670\\) sem somar termo a termo. A soma dos naturais também aparece disfarçada em contagem: se cada uma de \\(n\\) pessoas cumprimenta todas as outras uma única vez, a primeira dá \\(n-1\\) apertos novos, a segunda \\(n-2\\), e assim por diante, num total de \\(\\sum_{k=1}^{n-1}k=\\frac{n(n-1)}{2}=\\binom{n}{2}\\), o mesmo número de combinações que você viu na aula de combinatória. Com 30 pessoas, são 435 apertos de mão. E a soma dos quadrados conta as laranjas de uma pilha em forma de pirâmide de base quadrada: com 10 camadas, \\(1+4+9+\\cdots+100=385\\) laranjas."
+     ]
+    },
+    {
+     "h": "Recorrências: Hanói, Fibonacci e a ligação com PA e PG",
+     "p": [
+      "Uma <b>recorrência</b> define cada termo a partir dos anteriores, junto com o(s) termo(s) inicial(is). Você já conhece duas: a PA é \\(a_{n+1}=a_n+r\\) e a PG é \\(a_{n+1}=q\\,a_n\\). Resolver a recorrência é achar uma <b>fórmula fechada</b> que dê \\(a_n\\) direto, e a indução é a ferramenta natural para provar que a fórmula encontrada está certa, porque a própria recorrência é o passo indutivo.",
+      "Na <b>Torre de Hanói</b>, você move \\(n\\) discos de uma haste para outra, um de cada vez, sem nunca pôr disco maior sobre menor. Para mover \\(n\\) discos, é preciso tirar os \\(n-1\\) de cima (\\(H_{n-1}\\) movimentos), mover o maior (1 movimento) e recolocar os \\(n-1\\) sobre ele (\\(H_{n-1}\\) de novo): \\(H_n=2H_{n-1}+1\\), com \\(H_1=1\\). Os valores 1, 3, 7, 15, 31 sugerem \\(H_n=2^n-1\\), e o passo indutivo confirma: \\(2(2^k-1)+1=2^{k+1}-1\\). Repare a ligação com a PG: somando 1, \\(H_n+1=2(H_{n-1}+1)\\), ou seja, \\(H_n+1\\) é uma PG de razão 2. A lenda dos 64 discos exigiria \\(2^{64}-1\\approx1{,}8\\times10^{19}\\) movimentos; a um por segundo, cerca de \\(5{,}8\\times10^{11}\\) anos, umas 42 vezes a idade do Universo (13,8 bilhões de anos).",
+      "A <b>sequência de Fibonacci</b> soma os dois anteriores: \\(F_1=F_2=1\\), \\(F_{n+1}=F_n+F_{n-1}\\), gerando 1, 1, 2, 3, 5, 8, 13, 21, 34… Ela conta, por exemplo, os modos de subir uma escada dando passos de 1 ou 2 degraus: o último passo é de 1 ou de 2, então o total para \\(n\\) degraus é a soma dos totais para \\(n-1\\) e \\(n-2\\). A razão entre termos vizinhos se aproxima de \\(\\varphi=\\frac{1+\\sqrt5}{2}\\approx1{,}618\\), e a indução prova identidades como \\(F_1+F_2+\\cdots+F_n=F_{n+2}-1\\) (para \\(n=10\\): \\(143=144-1\\)).",
+      "Uma aplicação concreta é a recorrência \\(a_{n+1}=q\\,a_n+b\\), que mistura PG e PA. Um paciente toma 100 mg de um remédio a cada 8 horas, e nesse intervalo o corpo elimina metade do que havia: \\(a_{n+1}=0{,}5\\,a_n+100\\). O ponto de equilíbrio \\(L\\) satisfaz \\(L=0{,}5L+100\\), ou seja, \\(L=200\\) mg, e a diferença \\(a_n-L\\) é uma PG de razão 0,5. Com \\(a_1=100\\), fica \\(a_n=200-200\\cdot0{,}5^{n}\\): 100, 150, 175, 187,5… mg, subindo para o patamar de 200 mg. É o mesmo raciocínio usado em farmacologia, no resfriamento por etapas e em algoritmos de computação, cujo tempo de execução costuma ser descrito por recorrências."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[\\begin{aligned}&P(n_0)\\ \\text{verdadeira}\\\\ &P(k)\\Rightarrow P(k+1)\\ \\ \\forall k\\ge n_0\\end{aligned}\\ \\Longrightarrow\\ P(n)\\ \\forall n\\ge n_0\\]",
+     "d": "princípio da indução finita: base + passo indutivo"
+    },
+    {
+     "f": "\\[\\sum_{k=1}^{n}k=\\frac{n(n+1)}{2}\\qquad \\sum_{k=1}^{n}k^2=\\frac{n(n+1)(2n+1)}{6}\\]",
+     "d": "soma dos \\(n\\) primeiros naturais e dos seus quadrados"
+    },
+    {
+     "f": "\\[\\sum_{k=1}^{n}k^3=\\left[\\frac{n(n+1)}{2}\\right]^2\\]",
+     "d": "a soma dos cubos é o quadrado da soma dos naturais"
+    },
+    {
+     "f": "\\[H_n=2H_{n-1}+1,\\ H_1=1\\ \\Longrightarrow\\ H_n=2^n-1\\]",
+     "d": "número mínimo de movimentos na Torre de Hanói com \\(n\\) discos"
+    },
+    {
+     "f": "\\[F_{n+1}=F_n+F_{n-1},\\quad F_1=F_2=1,\\quad \\frac{F_{n+1}}{F_n}\\to\\varphi=\\frac{1+\\sqrt5}{2}\\]",
+     "d": "recorrência de Fibonacci e o limite da razão entre termos vizinhos"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Prove por indução que \\(2+4+6+\\cdots+2n=n(n+1)\\) para todo \\(n\\ge1\\).",
+     "r": "Passo 1 (base): para \\(n=1\\), o lado esquerdo vale 2 e o direito \\(1\\cdot2=2\\). Passo 2 (hipótese): suponha \\(2+4+\\cdots+2k=k(k+1)\\). Passo 3 (passo indutivo): \\(2+4+\\cdots+2k+2(k+1)=k(k+1)+2(k+1)=(k+1)(k+2)\\), que é a fórmula para \\(n=k+1\\). Passo 4: pelo princípio da indução, a igualdade vale para todo \\(n\\ge1\\). (Conferência: \\(n=4\\) dá \\(2+4+6+8=20=4\\cdot5\\).)"
+    },
+    {
+     "q": "Um paciente toma 100 mg de um remédio a cada 8 horas, e em 8 horas o organismo elimina metade da quantidade presente. Sendo \\(a_n\\) a quantidade logo após a \\(n\\)-ésima dose, com \\(a_1=100\\) mg, ache a fórmula de \\(a_n\\), o valor após a 4ª dose e o patamar de longo prazo.",
+     "r": "Passo 1: a recorrência é \\(a_{n+1}=0{,}5\\,a_n+100\\). Passo 2: equilíbrio \\(L=0{,}5L+100\\Rightarrow L=200\\). Passo 3: \\(b_n=a_n-200\\) satisfaz \\(b_{n+1}=0{,}5\\,b_n\\), uma PG com \\(b_1=100-200=-100\\), logo \\(b_n=-100\\cdot0{,}5^{n-1}=-200\\cdot0{,}5^{n}\\). Passo 4: \\(a_n=200-200\\cdot0{,}5^{n}\\). Passo 5: \\(a_4=200-200/16=187{,}5\\) mg. Passo 6: como \\(0{,}5^n\\to0\\), a quantidade tende a 200 mg."
+    }
+   ],
+   "erros": [
+    "Pular a base. O passo indutivo sozinho não prova nada: “\\(n=n+1\\)” tem passo válido e é falsa para todo \\(n\\). Verifique sempre \\(P(n_0)\\), e escolha \\(n_0\\) certo (\\(2^n\\gt n^2\\) só vale a partir de \\(n=5\\)).",
+    "Partir de \\(P(k+1)\\) no passo indutivo. O caminho correto é escrever o caso \\(k+1\\), achar dentro dele o caso \\(k\\) e só então usar a hipótese.",
+    "Errar a manipulação do somatório: contar mal o número de parcelas (de \\(k=3\\) a \\(k=10\\) há 8, não 7), esquecer que \\(\\sum_{k=1}^{n}c=n\\,c\\) ou trocar \\(\\sum a_kb_k\\) por \\(\\sum a_k\\cdot\\sum b_k\\)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\sum_{k=1}^{20}(3k+2)\\).",
+     "r": "\\(3\\sum_{k=1}^{20}k+\\sum_{k=1}^{20}2=3\\cdot\\frac{20\\cdot21}{2}+20\\cdot2=630+40=670\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\frac{1}{1\\cdot2}+\\frac{1}{2\\cdot3}+\\frac{1}{3\\cdot4}+\\cdots+\\frac{1}{99\\cdot100}\\).",
+     "r": "Como \\(\\frac{1}{k(k+1)}=\\frac1k-\\frac{1}{k+1}\\), a soma é telescópica: \\(1-\\frac{1}{100}=\\frac{99}{100}=0{,}99\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma sequência satisfaz \\(a_1=1\\) e \\(a_{n+1}=3a_n+2\\). Encontre uma fórmula fechada para \\(a_n\\), prove-a por indução e calcule \\(a_6\\).",
+     "r": "Equilíbrio: \\(L=3L+2\\Rightarrow L=-1\\); então \\(a_n+1\\) é PG de razão 3 com \\(a_1+1=2\\): \\(a_n=2\\cdot3^{n-1}-1\\). Base: \\(a_1=2\\cdot1-1=1\\). Passo: \\(a_{k+1}=3(2\\cdot3^{k-1}-1)+2=2\\cdot3^{k}-1\\). Logo \\(a_6=2\\cdot243-1=485\\) (confira: 1, 5, 17, 53, 161, 485)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Na Torre de Hanói, o número mínimo de movimentos para transferir \\(n\\) discos satisfaz \\(H_n=2H_{n-1}+1\\), com \\(H_1=1\\). Com 7 discos, esse número mínimo é:",
+     "alts": [
+      "\\(128\\)",
+      "\\(127\\)",
+      "\\(64\\)",
+      "\\(63\\)",
+      "\\(49\\)"
+     ],
+     "c": 1,
+     "com": "A fórmula fechada é \\(H_n=2^n-1\\), logo \\(H_7=128-1=127\\) (confira pela recorrência: 1, 3, 7, 15, 31, 63, 127). 128 esquece o “\\(-1\\)”, 63 é \\(H_6\\) e 49 é \\(7^2\\), um palpite de crescimento quadrático."
+    },
+    {
+     "q": "O valor de \\(1^2+2^2+3^2+\\cdots+10^2\\) é:",
+     "alts": [
+      "\\(55\\)",
+      "\\(3025\\)",
+      "\\(100\\)",
+      "\\(330\\)",
+      "\\(385\\)"
+     ],
+     "c": 4,
+     "com": "\\(\\sum_{k=1}^{10}k^2=\\frac{10\\cdot11\\cdot21}{6}=385\\). 55 é a soma \\(1+2+\\cdots+10\\), 100 é só o último termo e 3025 \\(=55^2\\) é a soma dos <b>cubos</b> de 1 a 10."
+    },
+    {
+     "q": "Uma pessoa sobe uma escada dando, a cada passo, 1 ou 2 degraus. O número de maneiras diferentes de subir uma escada de 8 degraus é:",
+     "alts": [
+      "\\(34\\)",
+      "\\(21\\)",
+      "\\(55\\)",
+      "\\(16\\)",
+      "\\(28\\)"
+     ],
+     "c": 0,
+     "com": "Se \\(w_n\\) é o número de maneiras, o último passo é de 1 ou de 2 degraus, então \\(w_n=w_{n-1}+w_{n-2}\\), com \\(w_1=1\\) e \\(w_2=2\\): 1, 2, 3, 5, 8, 13, 21, 34. É Fibonacci deslocada (\\(w_n=F_{n+1}\\)). 21 é a resposta para 7 degraus; 16 \\(=2\\cdot8\\) não tem base combinatória."
+    },
+    {
+     "q": "Um estudante quer provar uma propriedade \\(P(n)\\) dos números naturais. Ele mostra que, para todo \\(k\\ge1\\), se \\(P(k)\\) é verdadeira então \\(P(k+1)\\) também é, e verifica diretamente que \\(P(3)\\) é verdadeira. Com base apenas nisso, pode-se concluir que:",
+     "alts": [
+      "\\(P(n)\\) é verdadeira para todo \\(n\\ge1\\).",
+      "\\(P(n)\\) é verdadeira apenas para \\(n=3\\).",
+      "nada se pode concluir, pois a base deveria ser \\(n=1\\).",
+      "\\(P(n)\\) é verdadeira para todo \\(n\\ge3\\).",
+      "\\(P(1)\\) e \\(P(2)\\) são falsas."
+     ],
+     "c": 3,
+     "com": "Com a base em \\(n_0=3\\) e o passo válido, os “dominós” caem de 3 em diante: \\(P(n)\\) vale para \\(n\\ge3\\). Nada se sabe sobre \\(P(1)\\) e \\(P(2)\\): podem ser verdadeiras ou falsas, então tanto “todo \\(n\\ge1\\)” quanto “\\(P(1)\\) e \\(P(2)\\) são falsas” afirmam o que não foi provado."
+    }
+   ],
+   "cards": [
+    {
+     "f": "As duas etapas da indução",
+     "v": "Base \\(P(n_0)\\) e passo \\(P(k)\\Rightarrow P(k+1)\\)."
+    },
+    {
+     "f": "\\(\\sum_{k=1}^{n}k^2\\)",
+     "v": "\\(\\frac{n(n+1)(2n+1)}{6}\\)"
+    },
+    {
+     "f": "\\(\\sum_{k=1}^{n}k^3\\)",
+     "v": "\\(\\left[\\frac{n(n+1)}{2}\\right]^2\\) (o quadrado da soma dos naturais)"
+    },
+    {
+     "f": "Movimentos mínimos na Torre de Hanói",
+     "v": "\\(2^n-1\\) (64 discos: \\(\\approx1{,}8\\times10^{19}\\))"
+    },
+    {
+     "f": "Limite de \\(F_{n+1}/F_n\\) em Fibonacci",
+     "v": "\\(\\varphi=\\frac{1+\\sqrt5}{2}\\approx1{,}618\\)"
+    }
+   ],
+   "le": "Hefez, Indução Matemática (Programa de Iniciação Científica da OBMEP, vol. 4), capítulos 1 a 3: princípio de indução, recorrências, Torre de Hanói, Fibonacci e somatórios.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Lima, E. L.; Carvalho, P. C. P.; Wagner, E.; Morgado, A. C. A Matemática do Ensino Médio, vol. 1. SBM (Coleção do Professor de Matemática), capítulo Números Naturais (princípio da indução)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Lima, E. L.; Carvalho, P. C. P.; Wagner, E.; Morgado, A. C. A Matemática do Ensino Médio, vol. 2. SBM (Coleção do Professor de Matemática), capítulo Recorrências"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4: Sequências, Matrizes, Determinantes, Sistemas. Atual, capítulos Progressão Aritmética e Progressão Geométrica"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Hefez, A. Indução Matemática. Programa de Iniciação Científica da OBMEP, vol. 4, 2009, cap. 1 (indução e recorrência), cap. 2 (Torre de Hanói, Fibonacci) e cap. 3.1 (somatórios)",
+     "url": "https://www.obmep.org.br/docs/apostila4.pdf"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. College Algebra 2e, seção 9.4 Series and Their Notations (notação de somatório)",
+     "url": "https://openstax.org/books/college-algebra-2e/pages/9-4-series-and-their-notations"
+    }
+   ],
+   "video": "",
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><rect x=\"80\" y=\"50\" width=\"40\" height=\"40\" fill=\"#8762F3\" fill-opacity=\"0.13\" stroke=\"#8762F3\" stroke-width=\"1\"/><rect x=\"120\" y=\"50\" width=\"40\" height=\"40\" fill=\"#2E7FC4\" fill-opacity=\"0.13\" stroke=\"#2E7FC4\" stroke-width=\"1\"/><rect x=\"160\" y=\"50\" width=\"40\" height=\"40\" fill=\"#E0663F\" fill-opacity=\"0.13\" stroke=\"#E0663F\" stroke-width=\"1\"/><rect x=\"200\" y=\"50\" width=\"40\" height=\"40\" fill=\"#8762F3\" fill-opacity=\"0.13\" stroke=\"#8762F3\" stroke-width=\"1\"/><rect x=\"240\" y=\"50\" width=\"40\" height=\"40\" fill=\"#2E7FC4\" fill-opacity=\"0.13\" stroke=\"#2E7FC4\" stroke-width=\"1\"/><rect x=\"80\" y=\"90\" width=\"40\" height=\"40\" fill=\"#2E7FC4\" fill-opacity=\"0.13\" stroke=\"#2E7FC4\" stroke-width=\"1\"/><rect x=\"120\" y=\"90\" width=\"40\" height=\"40\" fill=\"#2E7FC4\" fill-opacity=\"0.13\" stroke=\"#2E7FC4\" stroke-width=\"1\"/><rect x=\"160\" y=\"90\" width=\"40\" height=\"40\" fill=\"#E0663F\" fill-opacity=\"0.13\" stroke=\"#E0663F\" stroke-width=\"1\"/><rect x=\"200\" y=\"90\" width=\"40\" height=\"40\" fill=\"#8762F3\" fill-opacity=\"0.13\" stroke=\"#8762F3\" stroke-width=\"1\"/><rect x=\"240\" y=\"90\" width=\"40\" height=\"40\" fill=\"#2E7FC4\" fill-opacity=\"0.13\" stroke=\"#2E7FC4\" stroke-width=\"1\"/><rect x=\"80\" y=\"130\" width=\"40\" height=\"40\" fill=\"#E0663F\" fill-opacity=\"0.13\" stroke=\"#E0663F\" stroke-width=\"1\"/><rect x=\"120\" y=\"130\" width=\"40\" height=\"40\" fill=\"#E0663F\" fill-opacity=\"0.13\" stroke=\"#E0663F\" stroke-width=\"1\"/><rect x=\"160\" y=\"130\" width=\"40\" height=\"40\" fill=\"#E0663F\" fill-opacity=\"0.13\" stroke=\"#E0663F\" stroke-width=\"1\"/><rect x=\"200\" y=\"130\" width=\"40\" height=\"40\" fill=\"#8762F3\" fill-opacity=\"0.13\" stroke=\"#8762F3\" stroke-width=\"1\"/><rect x=\"240\" y=\"130\" width=\"40\" height=\"40\" fill=\"#2E7FC4\" fill-opacity=\"0.13\" stroke=\"#2E7FC4\" stroke-width=\"1\"/><rect x=\"80\" y=\"170\" width=\"40\" height=\"40\" fill=\"#8762F3\" fill-opacity=\"0.13\" stroke=\"#8762F3\" stroke-width=\"1\"/><rect x=\"120\" y=\"170\" width=\"40\" height=\"40\" fill=\"#8762F3\" fill-opacity=\"0.13\" stroke=\"#8762F3\" stroke-width=\"1\"/><rect x=\"160\" y=\"170\" width=\"40\" height=\"40\" fill=\"#8762F3\" fill-opacity=\"0.13\" stroke=\"#8762F3\" stroke-width=\"1\"/><rect x=\"200\" y=\"170\" width=\"40\" height=\"40\" fill=\"#8762F3\" fill-opacity=\"0.13\" stroke=\"#8762F3\" stroke-width=\"1\"/><rect x=\"240\" y=\"170\" width=\"40\" height=\"40\" fill=\"#2E7FC4\" fill-opacity=\"0.13\" stroke=\"#2E7FC4\" stroke-width=\"1\"/><rect x=\"80\" y=\"210\" width=\"40\" height=\"40\" fill=\"#2E7FC4\" fill-opacity=\"0.13\" stroke=\"#2E7FC4\" stroke-width=\"1\"/><rect x=\"120\" y=\"210\" width=\"40\" height=\"40\" fill=\"#2E7FC4\" fill-opacity=\"0.13\" stroke=\"#2E7FC4\" stroke-width=\"1\"/><rect x=\"160\" y=\"210\" width=\"40\" height=\"40\" fill=\"#2E7FC4\" fill-opacity=\"0.13\" stroke=\"#2E7FC4\" stroke-width=\"1\"/><rect x=\"200\" y=\"210\" width=\"40\" height=\"40\" fill=\"#2E7FC4\" fill-opacity=\"0.13\" stroke=\"#2E7FC4\" stroke-width=\"1\"/><rect x=\"240\" y=\"210\" width=\"40\" height=\"40\" fill=\"#2E7FC4\" fill-opacity=\"0.13\" stroke=\"#2E7FC4\" stroke-width=\"1\"/><path d=\"M80 90 L120 90 L120 50\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><path d=\"M80 130 L160 130 L160 50\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><path d=\"M80 170 L200 170 L200 50\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><path d=\"M80 210 L240 210 L240 50\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><path d=\"M80 250 L280 250 L280 50\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><rect x=\"80\" y=\"50\" width=\"200\" height=\"200\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><text x=\"180.0\" y=\"280.0\" font-size=\"13\" fill=\"#1B1726\" text-anchor=\"middle\">lado n = 5</text><circle cx=\"330\" cy=\"71\" r=\"5\" fill=\"#8762F3\" fill-opacity=\"0.6\"/><text x=\"346.0\" y=\"76.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"start\">1 = 1²</text><circle cx=\"330\" cy=\"111\" r=\"5\" fill=\"#2E7FC4\" fill-opacity=\"0.6\"/><text x=\"346.0\" y=\"116.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"start\">1 + 3 = 4 = 2²</text><circle cx=\"330\" cy=\"151\" r=\"5\" fill=\"#E0663F\" fill-opacity=\"0.6\"/><text x=\"346.0\" y=\"156.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"start\">1 + 3 + 5 = 9 = 3²</text><circle cx=\"330\" cy=\"191\" r=\"5\" fill=\"#8762F3\" fill-opacity=\"0.6\"/><text x=\"346.0\" y=\"196.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"start\">1 + 3 + 5 + 7 = 16 = 4²</text><circle cx=\"330\" cy=\"231\" r=\"5\" fill=\"#2E7FC4\" fill-opacity=\"0.6\"/><text x=\"346.0\" y=\"236.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"start\" font-weight=\"600\">1 + 3 + 5 + 7 + 9 = 25 = 5²</text><text x=\"346.0\" y=\"280.0\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"start\">cada L novo tem 2k − 1 quadradinhos</text></svg>",
+     "leg": "Cada camada em L acrescenta o próximo ímpar \\(2k-1\\) e transforma o quadrado \\(k-1\\) por \\(k-1\\) no quadrado \\(k\\) por \\(k\\): é o passo indutivo de \\(1+3+\\cdots+(2n-1)=n^2\\) desenhado."
+    },
+    {
+     "s": 3,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 310\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"c7fk\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker></defs><line x1=\"90\" y1=\"228.6\" x2=\"590\" y2=\"228.6\" stroke=\"#D9D6DE\" stroke-width=\"0.75\"/><text x=\"80.0\" y=\"232.6\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">1,0</text><line x1=\"90\" y1=\"165.7\" x2=\"590\" y2=\"165.7\" stroke=\"#D9D6DE\" stroke-width=\"0.75\"/><text x=\"80.0\" y=\"169.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">1,4</text><line x1=\"90\" y1=\"102.9\" x2=\"590\" y2=\"102.9\" stroke=\"#D9D6DE\" stroke-width=\"0.75\"/><text x=\"80.0\" y=\"106.9\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">1,8</text><line x1=\"90\" y1=\"40.0\" x2=\"590\" y2=\"40.0\" stroke=\"#D9D6DE\" stroke-width=\"0.75\"/><text x=\"80.0\" y=\"44.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">2,2</text><line x1=\"90\" y1=\"260\" x2=\"610\" y2=\"260\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#c7fk)\"/><line x1=\"90\" y1=\"260\" x2=\"90\" y2=\"25\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#c7fk)\"/><text x=\"90.0\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">1</text><text x=\"135.5\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">2</text><text x=\"180.9\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">3</text><text x=\"226.4\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">4</text><text x=\"271.8\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">5</text><text x=\"317.3\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">6</text><text x=\"362.7\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">7</text><text x=\"408.2\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">8</text><text x=\"453.6\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">9</text><text x=\"499.1\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">10</text><text x=\"544.5\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">11</text><text x=\"590.0\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">12</text><text x=\"610.0\" y=\"298.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">n</text><text x=\"100.0\" y=\"26.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">Fₙ₊₁ / Fₙ</text><line x1=\"90\" y1=\"131.5\" x2=\"590\" y2=\"131.5\" stroke=\"#E0663F\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><text x=\"590.0\" y=\"105.5\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"end\" font-weight=\"600\">φ = (1 + √5)/2 ≈ 1,618</text><polyline points=\"90.0,228.6 135.5,71.4 180.9,150.0 226.4,123.8 271.8,134.3 317.3,130.4 362.7,131.9 408.2,131.3 453.6,131.5 499.1,131.4 544.5,131.5 590.0,131.4\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"1.2\" stroke-opacity=\"0.6\"/><circle cx=\"90.0\" cy=\"228.6\" r=\"4\" fill=\"#8762F3\"/><circle cx=\"135.5\" cy=\"71.4\" r=\"4\" fill=\"#8762F3\"/><circle cx=\"180.9\" cy=\"150.0\" r=\"4\" fill=\"#8762F3\"/><circle cx=\"226.4\" cy=\"123.8\" r=\"4\" fill=\"#8762F3\"/><circle cx=\"271.8\" cy=\"134.3\" r=\"4\" fill=\"#8762F3\"/><circle cx=\"317.3\" cy=\"130.4\" r=\"4\" fill=\"#8762F3\"/><circle cx=\"362.7\" cy=\"131.9\" r=\"4\" fill=\"#8762F3\"/><circle cx=\"408.2\" cy=\"131.3\" r=\"4\" fill=\"#8762F3\"/><circle cx=\"453.6\" cy=\"131.5\" r=\"4\" fill=\"#8762F3\"/><circle cx=\"499.1\" cy=\"131.4\" r=\"4\" fill=\"#8762F3\"/><circle cx=\"544.5\" cy=\"131.5\" r=\"4\" fill=\"#8762F3\"/><circle cx=\"590.0\" cy=\"131.4\" r=\"4\" fill=\"#8762F3\"/><text x=\"145.5\" y=\"75.4\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"start\">2/1</text><text x=\"180.9\" y=\"170.0\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"middle\">3/2</text><text x=\"234.4\" y=\"113.8\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"middle\">5/3</text><text x=\"100.0\" y=\"232.6\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"start\">1/1</text></svg>",
+     "leg": "A razão entre termos vizinhos de Fibonacci oscila acima e abaixo de \\(\\varphi\\approx1{,}618\\) e se aproxima dele cada vez mais: em \\(n=12\\), \\(\\frac{233}{144}\\approx1{,}6181\\)."
+    }
+   ],
+   "id": 79
+  },
+  {
+   "t": "Probabilidade condicional, teorema de Bayes e distribuição binomial",
+   "min": 30,
+   "intro": "Na aula de probabilidade você viu a definição de condicional e um primeiro teste diagnóstico resolvido com uma população hipotética. Agora vamos transformar essas ideias em ferramentas gerais: tabelas de dupla entrada, a lei da probabilidade total, o teorema de Bayes (inclusive com dois testes seguidos) e a distribuição binomial completa, com valor esperado \\(n\\,p\\) e desvio padrão.",
+   "secoes": [
+    {
+     "h": "A ideia: informação nova encolhe o espaço amostral",
+     "p": [
+      "Saber que algo aconteceu muda as chances do resto. Se você sorteia um aluno de uma escola, a chance de ele ser do noturno é uma; se alguém conta que ele trabalha durante o dia, essa chance sobe. Formalmente, condicionar a \\(B\\) é jogar fora tudo o que está fora de \\(B\\) e medir \\(A\\) dentro do que sobrou: \\(P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}\\). É um “zoom” no espaço amostral.",
+      "Em questões com dados, a forma mais segura de enxergar isso é a <b>tabela de dupla entrada</b>. Numa escola com 200 alunos, 80 estudam à noite; destes, 60 trabalham, enquanto entre os 120 do diurno só 30 trabalham. Então \\(P(\\text{trabalha}\\mid\\text{noturno})=\\frac{60}{80}=75\\%\\), mas \\(P(\\text{noturno}\\mid\\text{trabalha})=\\frac{60}{90}\\approx66{,}7\\%\\). Os dois números usam a mesma casa da tabela (60) no numerador, e o que muda é o denominador: a linha ou a coluna em que você deu o zoom. Ler a condição como “dentre os que…” deixa claro qual total usar.",
+      "Dois eventos são <b>independentes</b> quando o zoom não muda nada: \\(P(A\\mid B)=P(A)\\), ou, de forma equivalente, \\(P(A\\cap B)=P(A)\\,P(B)\\). Na escola, \\(P(\\text{trabalha})=\\frac{90}{200}=45\\%\\), diferente dos 75% do noturno, então trabalhar e estudar à noite são dependentes. Atenção a uma confusão clássica: independente <b>não</b> é o mesmo que mutuamente exclusivo. Se \\(A\\) e \\(B\\) são exclusivos e ambos têm probabilidade positiva, saber que \\(B\\) ocorreu garante que \\(A\\) não ocorreu, o que é dependência máxima: \\(P(A\\mid B)=0\\ne P(A)\\)."
+     ]
+    },
+    {
+     "h": "Árvores e a lei da probabilidade total",
+     "p": [
+      "Quando o experimento acontece em etapas, a <b>árvore de probabilidades</b> organiza tudo. Em cada nó, os ramos que saem somam 1; ao longo de um caminho você <b>multiplica</b> (regra do produto, \\(P(A\\cap B)=P(A)\\,P(B\\mid A)\\)); e, para juntar caminhos diferentes que levam ao mesmo resultado, você <b>soma</b>. Essas duas regras, multiplicar no caminho e somar entre caminhos, resolvem a maioria das questões de vestibular com etapas.",
+      "Exemplo: uma fábrica produz peças em três máquinas. A máquina A faz 50% das peças, B faz 30% e C faz 20%, com taxas de defeito de 2%, 3% e 5%. A chance de uma peça qualquer ser defeituosa junta os três caminhos que terminam em “defeito”: \\(P(D)=0{,}5\\cdot0{,}02+0{,}3\\cdot0{,}03+0{,}2\\cdot0{,}05=0{,}010+0{,}009+0{,}010=0{,}029\\), ou seja, 2,9%. Repare que não é a média simples das taxas, \\(\\frac{2+3+5}{3}\\approx3{,}3\\%\\): cada taxa pesa conforme a produção da máquina.",
+      "Esse cálculo é a <b>lei da probabilidade total</b>. Se os eventos \\(B_1,B_2,\\ldots,B_n\\) formam uma <b>partição</b> do espaço amostral (não se sobrepõem e cobrem todos os casos, como “feita em A, B ou C”), então \\(P(D)=\\sum_i P(B_i)\\,P(D\\mid B_i)\\). Em outras palavras, a probabilidade total é uma média ponderada das condicionais, com pesos \\(P(B_i)\\). A mesma conta aparece num site que recebe 60% dos acessos pelo celular, com 2% de compras, e 40% pelo computador, com 5%: \\(P(\\text{compra})=0{,}6\\cdot0{,}02+0{,}4\\cdot0{,}05=3{,}2\\%\\). Um resultado da árvore que surpreende: numa urna com 3 bolas brancas e 2 pretas, retirando duas sem reposição, a chance de a <b>segunda</b> ser branca é \\(\\frac35\\cdot\\frac24+\\frac25\\cdot\\frac34=\\frac{6}{20}+\\frac{6}{20}=\\frac35\\), igual à da primeira. Sem saber o que saiu antes, nenhuma posição da fila é privilegiada, e é por isso que a ordem de um sorteio sem reposição não muda a chance de cada participante."
+     ]
+    },
+    {
+     "h": "Teorema de Bayes: invertendo a condicional",
+     "p": [
+      "Muitas vezes você conhece \\(P(\\text{efeito}\\mid\\text{causa})\\) e quer o contrário, \\(P(\\text{causa}\\mid\\text{efeito})\\). Uma peça defeituosa apareceu: qual a chance de ter vindo da máquina C? Basta aplicar a definição de condicional e usar a probabilidade total no denominador: \\(P(C\\mid D)=\\frac{P(C)\\,P(D\\mid C)}{P(D)}=\\frac{0{,}010}{0{,}029}\\approx34{,}5\\%\\). A máquina C faz só 20% das peças, mas responde por mais de um terço dos defeitos. Esse é o <b>teorema de Bayes</b>: a chance da causa depois da evidência é a parte do caminho dela dividida pela soma de todos os caminhos que produzem a mesma evidência.",
+      "Vale ler a fórmula com nomes: \\(P(C)\\) é a probabilidade <b>a priori</b> (antes da evidência), \\(P(D\\mid C)\\) mede o quanto a evidência é típica dessa causa, e \\(P(C\\mid D)\\) é a probabilidade <b>a posteriori</b>. Bayes é a regra de atualização de crenças com dados, usada em filtros de spam, diagnóstico médico, previsão do tempo e na análise de sinais em astronomia, quando se pergunta se uma pequena queda no brilho de uma estrela vem de um planeta em trânsito ou de ruído do instrumento.",
+      "Agora o diagnóstico com um passo a mais. Uma doença atinge 2% da população; o teste detecta 98% dos doentes (sensibilidade) e dá falso positivo em 4% dos sadios (especificidade de 96%). Após um positivo: \\(P(\\text{doente}\\mid+)=\\frac{0{,}02\\cdot0{,}98}{0{,}02\\cdot0{,}98+0{,}98\\cdot0{,}04}=\\frac{0{,}0196}{0{,}0588}=\\frac13\\approx33\\%\\). Por isso o médico pede um segundo exame. Se ele for independente do primeiro e também der positivo, a probabilidade a priori agora é \\(\\frac13\\), e Bayes dá \\(\\frac{\\frac13\\cdot0{,}98}{\\frac13\\cdot0{,}98+\\frac23\\cdot0{,}04}\\approx92{,}5\\%\\). Cada evidência nova atualiza a anterior. E o resultado negativo também informa: \\(P(\\text{sadio}\\mid-)=\\frac{0{,}98\\cdot0{,}96}{0{,}98\\cdot0{,}96+0{,}02\\cdot0{,}02}\\approx99{,}96\\%\\), quase certeza. Se preferir números inteiros, o raciocínio com população hipotética confere a conta: em 10 000 pessoas, 200 são doentes e 196 delas dão positivo; das 9 800 sadias, 392 dão falso positivo; dos 588 positivos, 196 são doentes, exatamente \\(\\frac13\\)."
+     ]
+    },
+    {
+     "h": "Distribuição binomial: quantos sucessos esperar",
+     "p": [
+      "A lei binomial vale quando há \\(n\\) tentativas <b>independentes</b>, cada uma com só dois resultados (sucesso ou fracasso) e a <b>mesma</b> probabilidade \\(p\\) de sucesso. Se \\(X\\) é o número de sucessos, \\(P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}\\), para \\(k=0,1,\\ldots,n\\). O conjunto desses \\(n+1\\) valores é a <b>distribuição</b> de \\(X\\), e eles somam 1, porque são exatamente os termos do binômio de Newton \\((p+(1-p))^n=1\\). Se as tentativas não são independentes ou \\(p\\) muda (retiradas sem reposição de uma urna pequena, por exemplo), a binomial não se aplica.",
+      "Um jogador acerta 70% dos lances livres. Em 10 lances, o histograma de \\(X\\) mostra onde a probabilidade se concentra: \\(P(X=7)=\\binom{10}{7}0{,}7^7\\,0{,}3^3\\approx0{,}267\\) é o valor mais provável, seguido de 8 (0,233) e 6 (0,200). O centro da distribuição é o <b>valor esperado</b> \\(E(X)=n\\,p=7\\): a média de acertos se o jogador repetisse muitas séries de 10 lances. A intuição é direta, já que cada lance contribui em média com \\(p\\) acertos e há \\(n\\) lances. A <b>variância</b> é \\(n\\,p\\,(1-p)=2{,}1\\), e o desvio padrão \\(\\sqrt{2{,}1}\\approx1{,}45\\) mede o quanto o resultado costuma se afastar de 7. A binomial também responde perguntas de planejamento. Se cada tentativa tem \\(p=0{,}1\\) de sucesso, quantas tentativas garantem pelo menos 95% de chance de ao menos um sucesso? Pelo complemento, \\(1-0{,}9^n\\ge0{,}95\\), ou \\(0{,}9^n\\le0{,}05\\): como \\(0{,}9^{28}\\approx0{,}052\\) e \\(0{,}9^{29}\\approx0{,}047\\), são necessárias 29 tentativas, quase o triplo das 10 em que, em média, já se espera um sucesso (\\(n\\,p=10\\cdot0{,}1=1\\)).",
+      "A binomial aparece em controle de qualidade, em chutes de prova e na física. Num lote de 20 peças com 5% de defeito, espera-se \\(20\\cdot0{,}05=1\\) defeituosa, mas a chance de nenhuma é \\(0{,}95^{20}\\approx35{,}8\\%\\). Numa amostra com 1000 núcleos radioativos, depois de uma meia-vida cada um sobreviveu com \\(p=\\frac12\\): espera-se \\(E=500\\), com desvio padrão \\(\\sqrt{1000\\cdot\\frac12\\cdot\\frac12}\\approx15{,}8\\). A flutuação cresce como \\(\\sqrt n\\), mas a flutuação <b>relativa</b> \\(\\frac{\\sqrt{n\\,p(1-p)}}{n\\,p}\\) cai como \\(\\frac{1}{\\sqrt n}\\): com \\(10^{20}\\) núcleos ela é desprezível, e é por isso que a lei de decaimento, estatística na origem, parece exata no laboratório."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)},\\qquad A,B\\ \\text{independentes}\\iff P(A\\cap B)=P(A)\\,P(B)\\]",
+     "d": "probabilidade condicional e o critério de independência"
+    },
+    {
+     "f": "\\[P(D)=\\sum_{i=1}^{n}P(B_i)\\,P(D\\mid B_i)\\]",
+     "d": "lei da probabilidade total, com \\(B_1,\\ldots,B_n\\) formando uma partição"
+    },
+    {
+     "f": "\\[P(B_j\\mid D)=\\frac{P(B_j)\\,P(D\\mid B_j)}{\\sum_{i}P(B_i)\\,P(D\\mid B_i)}\\]",
+     "d": "teorema de Bayes: probabilidade a posteriori da causa \\(B_j\\)"
+    },
+    {
+     "f": "\\[P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}\\]",
+     "d": "distribuição binomial: \\(k\\) sucessos em \\(n\\) tentativas independentes"
+    },
+    {
+     "f": "\\[E(X)=n\\,p,\\qquad \\sigma^2=n\\,p\\,(1-p)\\]",
+     "d": "valor esperado e variância da binomial"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "A urna 1 tem 3 bolas brancas e 2 pretas; a urna 2 tem 1 branca e 4 pretas. Lança-se uma moeda honesta para escolher a urna e retira-se uma bola, que é branca. Qual a probabilidade de ela ter vindo da urna 1?",
+     "r": "Passo 1 (caminhos): \\(P(U_1\\cap\\text{branca})=\\frac12\\cdot\\frac35=0{,}3\\) e \\(P(U_2\\cap\\text{branca})=\\frac12\\cdot\\frac15=0{,}1\\). Passo 2 (probabilidade total): \\(P(\\text{branca})=0{,}3+0{,}1=0{,}4\\). Passo 3 (Bayes): \\(P(U_1\\mid\\text{branca})=\\frac{0{,}3}{0{,}4}=\\frac34=75\\%\\). A bola branca é três vezes mais provável na urna 1, e por isso a chance a posteriori passa de 50% para 75%."
+    },
+    {
+     "q": "Uma prova tem 10 questões de 5 alternativas, e um aluno chuta todas, de forma independente. Qual o número esperado de acertos e a probabilidade de acertar pelo menos 3?",
+     "r": "Passo 1: \\(X\\) é binomial com \\(n=10\\) e \\(p=0{,}2\\), então \\(E(X)=10\\cdot0{,}2=2\\). Passo 2 (complemento): \\(P(X\\ge3)=1-[P(0)+P(1)+P(2)]\\). Passo 3: \\(P(0)=0{,}8^{10}\\approx0{,}1074\\); \\(P(1)=10\\cdot0{,}2\\cdot0{,}8^9\\approx0{,}2684\\); \\(P(2)=45\\cdot0{,}2^2\\cdot0{,}8^8\\approx0{,}3020\\). Passo 4: \\(P(X\\ge3)\\approx1-0{,}6778=0{,}3222\\), cerca de 32%."
+    }
+   ],
+   "erros": [
+    "Ignorar a taxa-base (a probabilidade a priori). Um teste com 98% de sensibilidade não dá 98% de chance de doença após um positivo; com prevalência de 2% e 4% de falsos positivos, a chance é de apenas \\(\\frac13\\).",
+    "Achar que eventos mutuamente exclusivos são independentes. Se \\(A\\cap B=\\varnothing\\) e \\(P(A),P(B)\\gt0\\), então \\(P(A\\cap B)=0\\ne P(A)\\,P(B)\\): eles são dependentes.",
+    "Usar a binomial quando as tentativas não são independentes ou \\(p\\) muda, como em retiradas sem reposição de uma urna pequena. Nesse caso, conte com combinações (ou use a árvore com as probabilidades corrigidas a cada etapa)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Numa escola com 200 alunos, 80 estudam à noite e, destes, 60 trabalham; dos 120 do diurno, 30 trabalham. Sorteado um aluno que trabalha, qual a probabilidade de ele estudar à noite?",
+     "r": "Os que trabalham são \\(60+30=90\\). Logo \\(P(\\text{noturno}\\mid\\text{trabalha})=\\frac{60}{90}=\\frac23\\approx66{,}7\\%\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma fábrica tem três máquinas: A produz 50% das peças com 2% de defeito, B produz 30% com 3% e C produz 20% com 5%. Uma peça defeituosa é sorteada. Qual a probabilidade de ter vindo da máquina A?",
+     "r": "\\(P(D)=0{,}010+0{,}009+0{,}010=0{,}029\\). Por Bayes, \\(P(A\\mid D)=\\frac{0{,}5\\cdot0{,}02}{0{,}029}=\\frac{0{,}010}{0{,}029}\\approx34{,}5\\%\\). (Coincide com a de C, pois os produtos \\(0{,}5\\cdot0{,}02\\) e \\(0{,}2\\cdot0{,}05\\) são iguais; B fica com \\(\\approx31\\%\\).)"
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um lote tem 20 peças, cada uma defeituosa com probabilidade 5%, independentemente. Calcule o número esperado de defeituosas e a probabilidade de haver pelo menos 2 defeituosas.",
+     "r": "\\(E=20\\cdot0{,}05=1\\). \\(P(0)=0{,}95^{20}\\approx0{,}3585\\) e \\(P(1)=20\\cdot0{,}05\\cdot0{,}95^{19}\\approx0{,}3774\\). Logo \\(P(X\\ge2)=1-0{,}3585-0{,}3774\\approx0{,}264\\), cerca de 26%."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Dois eventos \\(A\\) e \\(B\\) de um mesmo espaço amostral têm \\(P(A)=0{,}4\\), \\(P(B)=0{,}5\\) e \\(P(A\\cup B)=0{,}7\\). Então \\(P(A\\mid B)\\) vale:",
+     "alts": [
+      "\\(0{,}2\\), e \\(A\\) e \\(B\\) são independentes",
+      "\\(0{,}5\\), e \\(A\\) e \\(B\\) são dependentes",
+      "\\(0{,}8\\), e \\(A\\) e \\(B\\) são dependentes",
+      "\\(0{,}4\\), e \\(A\\) e \\(B\\) são independentes",
+      "\\(0{,}4\\), e \\(A\\) e \\(B\\) são mutuamente exclusivos"
+     ],
+     "c": 3,
+     "com": "\\(P(A\\cap B)=0{,}4+0{,}5-0{,}7=0{,}2\\), logo \\(P(A\\mid B)=\\frac{0{,}2}{0{,}5}=0{,}4=P(A)\\): saber de \\(B\\) não muda a chance de \\(A\\), e eles são independentes (de fato, \\(0{,}4\\cdot0{,}5=0{,}2\\)). Não são exclusivos, pois a interseção não é vazia; 0,2 é \\(P(A\\cap B)\\), não a condicional."
+    },
+    {
+     "q": "Um site recebe 60% dos acessos pelo celular e 40% pelo computador. Entre os acessos pelo celular, 2% terminam em compra; entre os pelo computador, 5%. A probabilidade de um acesso qualquer terminar em compra é:",
+     "alts": [
+      "\\(3{,}2\\%\\)",
+      "\\(3{,}5\\%\\)",
+      "\\(7\\%\\)",
+      "\\(2\\%\\)",
+      "\\(1{,}2\\%\\)"
+     ],
+     "c": 0,
+     "com": "Probabilidade total: \\(0{,}6\\cdot0{,}02+0{,}4\\cdot0{,}05=0{,}012+0{,}020=0{,}032\\). A média simples \\(\\frac{2+5}{2}=3{,}5\\%\\) ignora que o celular tem mais acessos; 7% soma as taxas e 1,2% é só o caminho do celular."
+    },
+    {
+     "q": "Em uma caixa de entrada, 30% das mensagens são spam. A palavra “grátis” aparece em 40% dos spams e em 5% das mensagens legítimas. Uma mensagem contém “grátis”. A probabilidade de ser spam é, aproximadamente:",
+     "alts": [
+      "\\(40\\%\\)",
+      "\\(12\\%\\)",
+      "\\(77\\%\\)",
+      "\\(30\\%\\)",
+      "\\(89\\%\\)"
+     ],
+     "c": 2,
+     "com": "Bayes: \\(P(\\text{spam}\\mid\\text{grátis})=\\frac{0{,}3\\cdot0{,}4}{0{,}3\\cdot0{,}4+0{,}7\\cdot0{,}05}=\\frac{0{,}12}{0{,}155}\\approx77\\%\\). 40% é \\(P(\\text{grátis}\\mid\\text{spam})\\), a condicional invertida; 12% é \\(P(\\text{spam}\\cap\\text{grátis})\\); 30% é a probabilidade a priori, antes de ver a palavra."
+    },
+    {
+     "q": "Em uma clínica, cada paciente agendado falta à consulta com probabilidade 0,1, independentemente dos outros. Em um dia com 20 consultas agendadas, o número esperado de faltas e a probabilidade aproximada de nenhum paciente faltar são, respectivamente:",
+     "alts": [
+      "\\(2\\) e \\(90\\%\\)",
+      "\\(10\\) e \\(12\\%\\)",
+      "\\(2\\) e \\(0\\%\\)",
+      "\\(0{,}1\\) e \\(88\\%\\)",
+      "\\(2\\) e \\(12\\%\\)"
+     ],
+     "c": 4,
+     "com": "\\(X\\) é binomial com \\(n=20\\), \\(p=0{,}1\\): \\(E(X)=20\\cdot0{,}1=2\\) e \\(P(X=0)=0{,}9^{20}\\approx0{,}122\\), cerca de 12%. 90% é a chance de <b>um</b> paciente comparecer, não de todos; 88% é a chance de pelo menos uma falta."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Lei da probabilidade total",
+     "v": "\\(P(D)=\\sum P(B_i)\\,P(D\\mid B_i)\\): média ponderada das condicionais."
+    },
+    {
+     "f": "Teorema de Bayes em uma frase",
+     "v": "Caminho da causa dividido pela soma de todos os caminhos que levam à mesma evidência."
+    },
+    {
+     "f": "Exclusivos são independentes?",
+     "v": "Não: se \\(P(A),P(B)\\gt0\\) e \\(A\\cap B=\\varnothing\\), eles são dependentes."
+    },
+    {
+     "f": "Valor esperado da binomial",
+     "v": "\\(E(X)=n\\,p\\)"
+    },
+    {
+     "f": "Desvio padrão da binomial",
+     "v": "\\(\\sqrt{n\\,p\\,(1-p)}\\) (1000 moedas: \\(\\approx15{,}8\\))"
+    }
+   ],
+   "le": "Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulo de Probabilidade (probabilidade condicional, teorema da probabilidade total, teorema de Bayes e distribuição binomial).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Hazzan, S. Fundamentos de Matemática Elementar, vol. 5: Combinatória, Probabilidade. Atual, capítulo Probabilidade (probabilidade condicional, teorema de Bayes, distribuição binomial)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Morgado, A. C.; Carvalho, J. B. P.; Carvalho, P. C. P.; Fernandez, P. Análise Combinatória e Probabilidade. SBM (Coleção do Professor de Matemática), capítulo Probabilidade (probabilidade condicional e distribuição binomial)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Lima, E. L.; Carvalho, P. C. P.; Wagner, E.; Morgado, A. C. A Matemática do Ensino Médio, vol. 2. SBM (Coleção do Professor de Matemática), capítulo Probabilidade"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Introductory Statistics 2e, seção 3.5 Tree and Venn Diagrams",
+     "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-5-tree-and-venn-diagrams"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Introductory Statistics 2e, seção 4.3 Binomial Distribution (média \\(np\\) e desvio padrão)",
+     "url": "https://openstax.org/books/introductory-statistics-2e/pages/4-3-binomial-distribution"
+    }
+   ],
+   "video": "",
+   "figs": [
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 360\" font-family=\"Space Grotesk, sans-serif\"><circle cx=\"60\" cy=\"170\" r=\"5\" fill=\"#1B1726\"/><text x=\"60.0\" y=\"156.0\" font-size=\"13\" fill=\"#1B1726\" text-anchor=\"middle\" font-weight=\"600\">peça</text><line x1=\"60\" y1=\"170\" x2=\"230\" y2=\"62\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><circle cx=\"230\" cy=\"62\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"230.0\" y=\"50.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">máquina A</text><text x=\"139.0\" y=\"110.0\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"end\">50%</text><line x1=\"230\" y1=\"62\" x2=\"400\" y2=\"36\" stroke=\"#9A96A3\" stroke-width=\"1.5\"/><line x1=\"230\" y1=\"62\" x2=\"400\" y2=\"88\" stroke=\"#9A96A3\" stroke-width=\"1.5\"/><circle cx=\"400\" cy=\"36\" r=\"4\" fill=\"#E0663F\"/><circle cx=\"400\" cy=\"88\" r=\"4\" fill=\"#9A96A3\"/><text x=\"320.0\" y=\"41.0\" font-size=\"12\" fill=\"#E0663F\" text-anchor=\"middle\">2%</text><text x=\"412.0\" y=\"41.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">defeito: 0,5 · 0,02 = 0,010</text><text x=\"412.0\" y=\"93.0\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"start\">boa</text><line x1=\"60\" y1=\"170\" x2=\"230\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><circle cx=\"230\" cy=\"170\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"230.0\" y=\"158.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">máquina B</text><text x=\"145.0\" y=\"162.0\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"middle\">30%</text><line x1=\"230\" y1=\"170\" x2=\"400\" y2=\"144\" stroke=\"#9A96A3\" stroke-width=\"1.5\"/><line x1=\"230\" y1=\"170\" x2=\"400\" y2=\"196\" stroke=\"#9A96A3\" stroke-width=\"1.5\"/><circle cx=\"400\" cy=\"144\" r=\"4\" fill=\"#E0663F\"/><circle cx=\"400\" cy=\"196\" r=\"4\" fill=\"#9A96A3\"/><text x=\"320.0\" y=\"149.0\" font-size=\"12\" fill=\"#E0663F\" text-anchor=\"middle\">3%</text><text x=\"412.0\" y=\"149.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">defeito: 0,3 · 0,03 = 0,009</text><text x=\"412.0\" y=\"201.0\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"start\">boa</text><line x1=\"60\" y1=\"170\" x2=\"230\" y2=\"278\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><circle cx=\"230\" cy=\"278\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"230.0\" y=\"266.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">máquina C</text><text x=\"139.0\" y=\"240.0\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"end\">20%</text><line x1=\"230\" y1=\"278\" x2=\"400\" y2=\"252\" stroke=\"#E0663F\" stroke-width=\"2\"/><line x1=\"230\" y1=\"278\" x2=\"400\" y2=\"304\" stroke=\"#9A96A3\" stroke-width=\"1.5\"/><circle cx=\"400\" cy=\"252\" r=\"4\" fill=\"#E0663F\"/><circle cx=\"400\" cy=\"304\" r=\"4\" fill=\"#9A96A3\"/><text x=\"320.0\" y=\"257.0\" font-size=\"12\" fill=\"#E0663F\" text-anchor=\"middle\">5%</text><text x=\"412.0\" y=\"257.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-weight=\"600\">defeito: 0,2 · 0,05 = 0,010</text><text x=\"412.0\" y=\"309.0\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"start\">boa</text><text x=\"320.0\" y=\"334.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">P(D) = 0,010 + 0,009 + 0,010 = 0,029</text><text x=\"320.0\" y=\"354.0\" font-size=\"14\" fill=\"#E0663F\" text-anchor=\"middle\" font-weight=\"600\">P(C | D) = 0,010 / 0,029 ≈ 34,5%</text></svg>",
+     "leg": "Multiplique ao longo de cada caminho e some os que terminam em defeito: \\(P(D)=0{,}029\\). Bayes é a fração do caminho laranja nesse total, \\(\\frac{0{,}010}{0{,}029}\\approx34{,}5\\%\\)."
+    },
+    {
+     "s": 3,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 310\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"c8bk\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker></defs><line x1=\"90\" y1=\"186.7\" x2=\"590\" y2=\"186.7\" stroke=\"#D9D6DE\" stroke-width=\"0.75\"/><line x1=\"90\" y1=\"113.3\" x2=\"590\" y2=\"113.3\" stroke=\"#D9D6DE\" stroke-width=\"0.75\"/><line x1=\"90\" y1=\"40.0\" x2=\"590\" y2=\"40.0\" stroke=\"#D9D6DE\" stroke-width=\"0.75\"/><text x=\"80.0\" y=\"264.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">0,0</text><text x=\"80.0\" y=\"190.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">0,1</text><text x=\"80.0\" y=\"117.3\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">0,2</text><text x=\"80.0\" y=\"44.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">0,3</text><rect x=\"96.0\" y=\"260.0\" width=\"33.5\" height=\"0.0\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"112.7\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">0</text><rect x=\"141.5\" y=\"259.9\" width=\"33.5\" height=\"0.1\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"158.2\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">1</text><rect x=\"186.9\" y=\"258.9\" width=\"33.5\" height=\"1.1\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"203.6\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">2</text><rect x=\"232.4\" y=\"253.4\" width=\"33.5\" height=\"6.6\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"249.1\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">3</text><rect x=\"277.8\" y=\"233.0\" width=\"33.5\" height=\"27.0\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"294.5\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">4</text><text x=\"294.5\" y=\"227.0\" font-size=\"11\" fill=\"#8762F3\" text-anchor=\"middle\">0,037</text><rect x=\"323.3\" y=\"184.5\" width=\"33.5\" height=\"75.5\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"340.0\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">5</text><text x=\"340.0\" y=\"178.5\" font-size=\"11\" fill=\"#8762F3\" text-anchor=\"middle\">0,103</text><rect x=\"368.7\" y=\"113.2\" width=\"33.5\" height=\"146.8\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"385.5\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">6</text><text x=\"385.5\" y=\"107.2\" font-size=\"11\" fill=\"#8762F3\" text-anchor=\"middle\">0,200</text><rect x=\"414.2\" y=\"64.3\" width=\"33.5\" height=\"195.7\" fill=\"#E0663F\" fill-opacity=\"0.15\" stroke=\"#E0663F\" stroke-width=\"1.2\"/><text x=\"430.9\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">7</text><text x=\"430.9\" y=\"58.3\" font-size=\"11\" fill=\"#E0663F\" text-anchor=\"middle\">0,267</text><rect x=\"459.6\" y=\"88.8\" width=\"33.5\" height=\"171.2\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"476.4\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">8</text><text x=\"476.4\" y=\"82.8\" font-size=\"11\" fill=\"#8762F3\" text-anchor=\"middle\">0,233</text><rect x=\"505.1\" y=\"171.2\" width=\"33.5\" height=\"88.8\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"521.8\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">9</text><text x=\"521.8\" y=\"165.2\" font-size=\"11\" fill=\"#8762F3\" text-anchor=\"middle\">0,121</text><rect x=\"550.5\" y=\"239.3\" width=\"33.5\" height=\"20.7\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"567.3\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">10</text><text x=\"567.3\" y=\"233.3\" font-size=\"11\" fill=\"#8762F3\" text-anchor=\"middle\">0,028</text><line x1=\"90\" y1=\"260\" x2=\"610\" y2=\"260\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#c8bk)\"/><line x1=\"90\" y1=\"260\" x2=\"90\" y2=\"25\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#c8bk)\"/><text x=\"100.0\" y=\"26.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">P(X = k)</text><text x=\"610.0\" y=\"300.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">k = acertos em 10 lances (p = 0,7)</text><text x=\"110.0\" y=\"88.0\" font-size=\"14\" fill=\"#E0663F\" text-anchor=\"start\" font-weight=\"600\">E(X) = n·p = 10 · 0,7 = 7</text><text x=\"110.0\" y=\"108.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">σ = √(n·p·(1 − p)) ≈ 1,45</text></svg>",
+     "leg": "Distribuição de acertos em 10 lances com \\(p=0{,}7\\): o pico fica em \\(k=7=n\\,p\\), e mais de 90% da probabilidade está entre 5 e 9 acertos."
+    }
+   ],
+   "id": 80
   }
  ]
 }

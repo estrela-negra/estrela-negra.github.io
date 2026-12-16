@@ -51,8 +51,8 @@ for _c, _x in PT_PLANO.items():
     _n = 0
     for _m in _x["modulos"]:
         for _a in _m["aulas"]:
-            _n += 1
-            if _a.get("questoes") or _a.get("cards"): _PT_CRU["%s-%d" % (_c, _n)] = copy.deepcopy({"q": _a.get("questoes", []), "cards": _a.get("cards", [])})
+            if "id" not in _a: _n += 1  # 16/12: aula nova inserida no meio tem "id" fixo no JSON; as demais mantêm a numeração antiga (chave estável do progresso)
+            if _a.get("questoes") or _a.get("cards"): _PT_CRU["%s-%d" % (_c, _a.get("id", _n))] = copy.deepcopy({"q": _a.get("questoes", []), "cards": _a.get("cards", [])})
 _pt_tex_tudo()
 
 def _pt_pontos(chave, n):
@@ -62,9 +62,11 @@ def _pt_pontos(chave, n):
 
 PT_CURSOS = {}  # versão leve (sem os textos das aulas) que vai em toda página para o JS
 for _c, _x in PT_PLANO.items():
-    _aulas, _mods, _ini = [], [], 1
+    _aulas, _mods, _ini, _id = [], [], 1, 0
     for mi, m in enumerate(_x["modulos"]):
-        for a in m["aulas"]: _aulas.append([a["t"], a["min"], mi, a.get("video", "")])
+        for a in m["aulas"]:
+            if "id" not in a: _id += 1
+            _aulas.append([a["t"], a["min"], mi, a.get("video", ""), a.get("id", _id)])
         _mods.append({"t": m["t"], "nivel": m["nivel"], "n": len(m["aulas"]), "ini": _ini, "slug": slug(m["t"]), "resumo": m.get("resumo", "")})
         _ini += len(m["aulas"])
     PT_CURSOS[_c] = {"nome": _x["nome"], "area": _x["area"], "prof": _x["prof"], "desc": _x["desc"], "sigla": _x["sigla"],
@@ -82,10 +84,11 @@ _PT_ICO = {  # ícones de traço (24 × 24)
     "conquistas": "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z", "plano": "M4 5h16v15H4zM4 9h16M9 3v4M15 3v4",
     "disciplinas": "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4", "questoes": "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z",
     "flashcards": "M3 7h13v13H3zM8 4h13v13", "laboratorio": "M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10", "bibliografia": "M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.8-1 3.2 15.4-3.8.9z", "cursos": "M3 7h18l-2 13H5zM8 7a4 4 0 0 1 8 0",
-    "trilhas": "M5 18l5-7 4 4 5-9M5 18h.01M10 11h.01M14 15h.01M19 6h.01", "desempenho": "M4 20V10M10 20V4M16 20v-7M22 20H2"}
+    "trilhas": "M5 18l5-7 4 4 5-9M5 18h.01M10 11h.01M14 15h.01M19 6h.01", "desempenho": "M4 20V10M10 20V4M16 20v-7M22 20H2",
+    "glossario": "M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM18 20h2V8M8 9h6M8 13h4"}  # 16/12: Fórmulas e conceitos
 _PT_NAV = (("Início", (("inicio", "", "Resumo"), ("desempenho", "desempenho/", "Meu desempenho"), ("ranking", "ranking/", "Ranking"), ("conquistas", "conquistas/", "Conquistas"))),
            ("Estudo", (("trilhas", "trilhas/", "Trilhas"), ("plano", "plano/", "Plano de estudos"), ("disciplinas", "disciplinas/", "Disciplinas"), ("questoes", "questoes/", "Questões"),
-                       ("flashcards", "flashcards/", "Flashcards"), ("laboratorio", "laboratorio/", "Laboratório"), ("bibliografia", "bibliografia/", "Bibliografia"))),
+                       ("flashcards", "flashcards/", "Flashcards"), ("laboratorio", "laboratorio/", "Laboratório"), ("glossario", "glossario/", "Fórmulas e conceitos"), ("bibliografia", "bibliografia/", "Bibliografia"))),
            ("Loja", (("cursos", "cursos/", "Cursos"),)))
 
 def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
@@ -188,6 +191,19 @@ def _pt_biblio():
         out[c] = {"livros": livs, "abertos": sorted(ab.values(), key=lambda z: (z["tp"], z["t"]))}
     return out
 
+def _pt_formulario(m, c, ini):
+    """16/12: formulário e lista de exercícios da disciplina, para revisar e imprimir na véspera da prova."""
+    f, x = [], []
+    for k, a in enumerate(m["aulas"]):
+        n = ini + k
+        if a.get("formulas"):
+            f.append('<section class="fo-a"><h3><span>%02d</span><a href="../../../aula/%s/%d/">%s</a></h3><ul>%s</ul></section>' % (k + 1, c, n, a["t"], "".join('<li>%s<small>%s</small></li>' % (('<div class="fx-f">%s</div>' if "katex" in q["f"] else '<span class="f">%s</span>') % q["f"], q.get("d", "")) for q in a["formulas"])))
+        for j, q in enumerate(a.get("exercicios", [])):
+            x.append('<li class="exq"><span class="nv">%s</span><p><b>%d.</b> %s <a class="fo-de" href="../../../aula/%s/%d/">aula %d</a></p><details><summary>Ver resposta</summary><p>%s</p></details></li>' % (e(q.get("nivel", "")), len(x) + 1, q["q"], c, n, k + 1, q["r"]))
+    return ('<template id="pt-materia"><article class="materia fo"><section id="formulario"><span class="rot">Parte 1</span><h2>Formulário</h2>%s</section>'
+            '<section id="lista" class="box exr"><span class="rot">Parte 2</span><h2>Lista de exercícios</h2><p class="fo-dica">Do fácil ao difícil, aula por aula. Tente cada um no papel antes de abrir a resposta.</p><ol class="fo-l">%s</ol></section>'
+            '<section class="fo-gab"><span class="rot">Gabarito</span><h2>Respostas</h2><ol>%s</ol></section></article></template>') % ("".join(f), "".join(x), "".join('<li>%s</li>' % q["r"] for a in m["aulas"] for q in a.get("exercicios", [])))
+
 def plataforma_teste():
     if os.path.isdir(PT_DIR): shutil.rmtree(PT_DIR)  # a pasta é só desta parte; limpa páginas de estruturas antigas
     os.makedirs(PT_DIR)
@@ -215,12 +231,15 @@ def plataforma_teste():
     shutil.copytree(AQUI + "/plataforma_teste/sims", PT_DIR + "sims")  # 10/12: simuladores próprios (Laboratório)
     grava("laboratorio/", _pt_pagina("laboratorio", "../", "../../", "Laboratório", "laboratorio"))
     grava("conquistas/", _pt_pagina("conquistas", "../", "../../", "Conquistas", "conquistas"))
+    grava("glossario/", _pt_pagina("glossario", "../", "../../", "Fórmulas e conceitos", "glossario"))  # 16/12: glossário com os cards das aulas
+    grava("certificado/", _pt_pagina("certificado", "../", "../../", "Certificado", "conquistas"))  # 16/12: certificado de disciplina (imprimir/PDF)
     n_disc = n_aula = 0
     for c, x in PT_PLANO.items():
         n = 0
         for mi, m in enumerate(x["modulos"]):
             n_disc += 1
             grava("disciplinas/%s/" % PT_CURSOS[c]["modulos"][mi]["slug"], _pt_pagina("disciplina", "../../", "../../../", m["t"], "disciplinas", attrs=' data-curso="%s" data-mod="%d"' % (c, mi)))
+            grava("disciplinas/%s/formulario/" % PT_CURSOS[c]["modulos"][mi]["slug"], _pt_pagina("formulario", "../../../", "../../../../", m["t"] + " · formulário e lista", "disciplinas", extra=_pt_formulario(m, c, n + 1), attrs=' data-curso="%s" data-mod="%d"' % (c, mi)))
             for a in m["aulas"]:
                 n += 1; n_aula += 1
                 grava("aula/%s/%d/" % (c, n), _pt_pagina("aula", "../../../", "../../../../", a["t"], "disciplinas", extra=_pt_materia(a), lado=True,

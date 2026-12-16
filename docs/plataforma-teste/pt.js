@@ -39,7 +39,11 @@
     return m > 5 ? "Só aparece longe da cidade, num céu bem escuro. Toda estrela começa assim." : m > 4 ? "Já aparece num céu de subúrbio." : m > 3 ? "Já dá para ver da cidade."
       : m > 2 ? "Visível de quase qualquer lugar." : m > 1 ? "Entre as estrelas mais brilhantes do céu." : "Brilho de Sirius: ninguém deixa de ver.";
   }
-  function feita(c, i) { return !!(ST && ST.prog.aulas[c + "-" + i]); }
+  function feita(c, i) { return !!(ST && ST.prog.aulas[ka(c, i)]); }
+  // 16/12: chave estável da aula (progresso, questões, cards). Aulas novas inseridas no meio de uma disciplina ganham id próprio, então ninguém perde o que já fez.
+  var IDX = {}; for (var c_ in C) C[c_].aulas.forEach(function (a, j) { IDX[c_ + "-" + (a[4] || j + 1)] = j + 1; });
+  function ka(c, i) { var a = C[c] && C[c].aulas[i - 1]; return c + "-" + (a && a[4] || i); }
+  function ki(k) { return IDX[k] || 0; }
   function feitas(c) { return C[c].aulas.map(function (_, i) { return feita(c, i + 1); }); }
   function nFeitas(c) { return feitas(c).filter(Boolean).length; }
   function discFeitas(c, mi) { var m = C[c].modulos[mi], n = 0; for (var i = m.ini; i < m.ini + m.n; i++) if (feita(c, i)) n++; return n; }
@@ -53,11 +57,24 @@
   function proxima() {
     var ult = null, ud = "";
     for (var k in ST.prog.aulas) if (ST.prog.aulas[k] >= ud) { ud = ST.prog.aulas[k]; ult = k.split("-")[0]; }
+    var pf = LS().perfil;  // 16/12: sem nada feito, começa pelo objetivo escolhido nas boas-vindas
+    if (!ult && pf && OBJ[pf.obj]) for (var z = 0; z < OBJ[pf.obj].ini.length; z++) { var ic = OBJ[pf.obj].ini[z]; if (!feita(ic[0], ic[1])) return { c: ic[0], i: ic[1], a: C[ic[0]].aulas[ic[1] - 1] }; }
+    // 16/12: segue a partir da última aula concluída (não volta para a 1ª que falta no curso inteiro)
+    var uk = null, udd = ""; for (var kk in ST.prog.aulas) { var dk = ST.prog.aulas[kk], ik = ki(kk); if (dk > udd || (dk === udd && uk && kk.split("-")[0] === uk.split("-")[0] && ik > ki(uk))) { udd = dk; uk = kk; } }
+    if (uk) { var uc = uk.split("-")[0], ui = ki(uk); if (C[uc]) for (var j2 = ui; j2 < C[uc].aulas.length; j2++) if (!feita(uc, j2 + 1)) return { c: uc, i: j2 + 1, a: C[uc].aulas[j2] }; }
     var ordem = ult && C[ult] ? [ult].concat(ORD.filter(function (c) { return c !== ult; })) : ORD;
     for (var j = 0; j < ordem.length; j++) { var f = feitas(ordem[j]), i = f.indexOf(false); if (i >= 0) return { c: ordem[j], i: i + 1, a: C[ordem[j]].aulas[i] }; }
     return null;
   }
 
+  function constDisc(c, mi) {  // 16/12: só as estrelas de uma disciplina, espalhadas pelo quadro (celebração e certificado)
+    var m = C[c].modulos[mi], n = m.n, sd = m.slug.length * 7919, pts = [], s = "";
+    function rnd() { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }
+    for (var i = 0; i < n; i++) pts.push([20 + i * 160 / Math.max(1, n - 1), 46 + (rnd() - .5) * 56, 2.6 + rnd() * 1.8]);
+    for (i = 0; i < n - 1; i++) s += '<path class="l' + (feita(c, m.ini + i) && feita(c, m.ini + i + 1) ? " on" : "") + '" d="M' + pts[i][0].toFixed(1) + " " + pts[i][1].toFixed(1) + "L" + pts[i + 1][0].toFixed(1) + " " + pts[i + 1][1].toFixed(1) + '"/>';
+    pts.forEach(function (q, k) { s += '<circle class="s' + (feita(c, m.ini + k) ? " on" : "") + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + q[2].toFixed(1) + '"/>'; });
+    return '<svg viewBox="0 0 200 92" aria-hidden="true">' + s + "</svg>";
+  }
   function constelacao(c) {
     var p = C[c].pontos, f = feitas(c), s = "";
     for (var i = 0; i < p.length - 1; i++) s += '<path class="l' + (f[i] && f[i + 1] ? " on" : "") + '" d="M' + p[i][0] + " " + p[i][1] + " " + p[i + 1][0] + " " + p[i + 1][1] + '"/>';
@@ -66,8 +83,8 @@
   }
 
   // ---------- Firebase
-  carrega("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js")
-    .then(function () { return Promise.all([carrega("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"), carrega("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js")]); })
+  (window.PT_DEMO && window.firebase ? Promise.resolve() : carrega("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js")  // PT_DEMO: só no preview local (dev/serve.py)
+    .then(function () { return Promise.all([carrega("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"), carrega("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js")]); }))
     .then(inicia).catch(erro);
 
   function inicia() {
@@ -98,7 +115,7 @@
     return db.doc("alunos_teste/" + eu.uid).set(a).then(function () { ST.aluno = a; });
   }
   function concluir(c, i, bt) {
-    var k = c + "-" + i; if (ST.prog.aulas[k]) return;
+    var k = ka(c, i); if (ST.prog.aulas[k]) return;
     bt.disabled = true;
     var antesMed = medalhas().filter(function (x) { return x.ok; }).length;
     garanteAluno().then(function () {
@@ -108,8 +125,8 @@
       return b.commit().then(function () {
         ST.prog.aulas[k] = h; if (ST.prog.dias.indexOf(h) < 0) ST.prog.dias.push(h); ST.aluno.luz = (ST.aluno.luz || 0) + LUZ_AULA;
         var novas = medalhas().filter(function (x) { return x.ok; });
-        toast(novas.length > antesMed ? "Nova medalha: " + novas[novas.length - 1].nome + " ✦" : "+" + LUZ_AULA + " de luz · uma estrela acendeu ✦");
-        desenha();
+        if (novas.length > antesMed) toast("Nova medalha: " + novas[novas.length - 1].nome + " ✦");
+        desenha(); if (PG === "aula") celebra(c, i); else toast("+" + LUZ_AULA + " de luz · uma estrela acendeu ✦");
       });
     }).catch(function (e) { bt.disabled = false; erro(e); });
   }
@@ -131,7 +148,7 @@
       + '</a><a class="pt-eu" href="' + R + 'conquistas/" title="Suas conquistas"><span class="pt-av">' + avatar(eu.photoURL, eu.displayName) + "</span></a>";
   }
   function trilha(itens) {
-    trilhaEl.innerHTML = itens.map(function (x, i) { return i === itens.length - 1 ? "<span>" + esc(x[0]) + "</span>" : '<a href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join("<i>›</i>");
+    trilhaEl.innerHTML = itens.map(function (x, i) { return i === itens.length - 1 || !x[1] ? "<span>" + esc(x[0]) + "</span>" : '<a href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join("<i>›</i>");
   }
   function gate() {
     var na = DISC.length, nl = ORD.reduce(function (s, c) { return s + C[c].aulas.length; }, 0);
@@ -185,6 +202,29 @@
     "radiacao-e-estrelas": function () { var B = function (l, T) { return 1 / (Math.pow(l, 5) * (Math.exp(14388 / (l * T)) - 1)); }, mx = B(2898 / 7000, 7000), s = '<path class="k1" d="M20 104H220M20 112V14"/>';
       [3500, 5000, 7000].forEach(function (T, i) { s += '<path class="' + (i === 2 ? "k2" : "k1") + '" d="' + P(function (x) { return 104 - 82 * B(0.1 + (x - 20) / 200 * 2.4, T) / mx; }, 21, 220, 160) + '"/>'; });
       return s; },
+    // 16/12: capas das disciplinas que ainda usavam a galáxia genérica
+    "optica": function () { var s = '<path class="k1" d="M20 60H220"/><ellipse class="k2" cx="120" cy="60" rx="9" ry="42"/>';
+      [-24, -12, 0, 12, 24].forEach(function (y) { s += '<path class="k1" d="M20 ' + (60 + y) + 'H120L196 60"/>'; }); return s + '<circle class="k3" cx="196" cy="60" r="3.5"/>'; },
+    "fisica-experimental": function () { var s = '<path class="k1" d="M30 100H220M30 100V14"/>', pts = [[50, 86], [74, 77], [98, 70], [122, 58], [146, 52], [170, 40], [194, 33]];
+      pts.forEach(function (q, i) { s += '<path class="k1 fino" d="M' + q[0] + " " + (q[1] - 7 - i % 2 * 3) + "V" + (q[1] + 7 + i % 2 * 3) + '"/><circle class="k3" cx="' + q[0] + '" cy="' + q[1] + '" r="3"/>'; }); return s + '<path class="k2" d="M40 92L206 28"/>'; },
+    "circuitos-eletricos": function () { var z = "M86 30"; for (var i = 0; i < 8; i++) z += "L" + (92 + i * 8) + " " + (i % 2 ? 38 : 22); z += "L160 30";
+      return '<path class="k1" d="M40 30H86M160 30H200V90H134M106 90H40V68M40 52V30"/><path class="k2" d="' + z + '"/><path class="k2" d="M106 76V104M134 76V104"/><path class="k1" d="M28 52H52M34 68H46"/><circle class="k3" cx="200" cy="60" r="3"/>'; },
+    "termodinamica": function () { return '<path class="k1" d="M30 104H220M30 104V14"/><path class="k2" d="M60 30Q120 34 180 70"/><path class="k1" d="M180 70L170 96Q110 88 70 52Z"/><path class="k2" d="M60 30L70 52"/><circle class="k3" cx="60" cy="30" r="3"/><circle class="k3" cx="180" cy="70" r="3"/><circle class="k4" cx="170" cy="96" r="3"/><circle class="k4" cx="70" cy="52" r="3"/>'; },
+    "mecanica-dos-fluidos": function () { var s = '<path class="k1" d="M20 26C80 26 100 46 120 46S160 26 220 26M20 94C80 94 100 74 120 74S160 94 220 94"/>';
+      [40, 52, 60, 68, 80].forEach(function (y, i) { var a = (y - 60) * 0.55; s += '<path class="' + (i === 2 ? "k2" : "k1 fino") + '" d="M20 ' + y + "C80 " + y + " 100 " + (60 + a) + " 120 " + (60 + a) + "S160 " + y + " 220 " + y + '"/>'; }); return s; },
+    "geometria-plana-e-espacial": function () { return '<path class="k1" d="M70 96L120 24L170 96Z"/><path class="k1 tr" d="M120 24V96"/><path class="k2" d="M70 96L120 76L170 96"/><path class="k1 tr" d="M70 96L120 116"/><circle class="k3" cx="120" cy="24" r="3.5"/><circle class="k1" cx="120" cy="80" r="16" opacity=".5"/>'; },
+    "combinatoria-probabilidade-e-sequencias": function () { var s = "", lv = [[120, 20]];
+      for (var n = 0; n < 3; n++) { var nv = []; lv.forEach(function (q, i) { [-1, 1].forEach(function (d) { var x = q[0] + d * 44 / (n + 1), y = q[1] + 32; s += '<path class="' + (n === 2 && i === 0 && d < 0 ? "k2" : "k1") + '" d="M' + q[0] + " " + q[1] + "L" + x + " " + y + '"/>'; nv.push([x, y]); }); }); lv = nv; }
+      lv.forEach(function (q, i) { s += '<circle class="' + (i ? "k4" : "k3") + '" cx="' + q[0] + '" cy="' + q[1] + '" r="3"/>'; }); return s + '<circle class="k3" cx="120" cy="20" r="3.5"/>'; },
+    "probabilidade-e-estatistica": function () { var g = function (x) { return 100 - 70 * Math.exp(-Math.pow((x - 120) / 34, 2) / 2); }, s = '<path class="k1" d="M20 100H220"/>';
+      for (var x = 40; x < 200; x += 14) s += '<path class="k5r" d="M' + x + " 100V" + (g(x + 7) + 6 * Math.sin(x)).toFixed(1) + "H" + (x + 14) + 'V100"/>';
+      return s + '<path class="k2" d="' + P(g, 20, 220, 120) + '"/><path class="k1 tr" d="M120 100V30"/>'; },
+    "calculo-numerico": function () { var f = function (x) { return 96 - 0.004 * Math.pow(x - 40, 2); }, s = '<path class="k1" d="M20 60H220"/><path class="k1" d="' + P(f, 30, 215, 100) + '"/>', x = 200;
+      for (var k = 0; k < 3; k++) { var y = f(x), d = -0.008 * (x - 40), x2 = x - (y - 60) / d; s += '<path class="k2" d="M' + x.toFixed(1) + " " + y.toFixed(1) + "L" + x2.toFixed(1) + ' 60"/><path class="k1 tr" d="M' + x2.toFixed(1) + " 60V" + f(x2).toFixed(1) + '"/><circle class="k3" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3"/>'; x = x2; }
+      return s; },
+    "relatividade-geral-e-ondas-gravitacionais": function () { var s = ""; for (var j = 0; j < 7; j++) { var y0 = 22 + j * 13; s += '<path class="k1 fino" d="' + P(function (x) { return y0 + 34 * Math.exp(-Math.pow((x - 120) / 36, 2)) * (1 - Math.abs(j - 3) / 6); }, 20, 220, 80) + '"/>'; }
+      for (var i = 0; i < 9; i++) { var x0 = 20 + i * 25; s += '<path class="k1 fino" d="' + P(function (y) { return x0 + (120 - x0) * 0.25 * Math.exp(-Math.pow((y - 60) / 30, 2)); }, 16, 104, 40).replace(/([ML])([\d.]+) ([\d.]+)/g, function (_, c, a, b) { return c + b + " " + a; }) + '"/>'; }
+      return s + '<circle class="k3" cx="120" cy="66" r="7"/>'; },
     "galaxias-e-cosmologia": function () { var s = ""; for (var arm = 0; arm < 2; arm++) { var d = ""; for (var t = 0; t <= 9.4; t += .12) { var r = 4 * Math.exp(.3 * t), a = t + arm * Math.PI; d += (t ? "L" : "M") + (120 + r * Math.cos(a)).toFixed(1) + " " + (60 + .5 * r * Math.sin(a)).toFixed(1); } s += '<path class="' + (arm ? "k1" : "k2") + '" d="' + d + '"/>'; }
       return s + '<circle class="k3" cx="120" cy="60" r="5"/>'; }
   };
@@ -333,7 +373,7 @@
     return garanteAluno().then(function () { return db.doc("alunos_teste/" + eu.uid).update({ luz: firebase.firestore.FieldValue.increment(n), nome: nomeCurto(eu), foto: eu.photoURL || "" }); })
       .then(function () { ST.aluno.luz = (ST.aluno.luz || 0) + n; desenhaBarra(); });
   }
-  function aulaNome(k) { var p = k.split("-"), c = p[0], i = +p[1]; return C[c] && C[c].aulas[i - 1] ? C[c].aulas[i - 1][0] : k; }
+  function aulaNome(k) { var p = k.split("-"), c = p[0], i = ki(k); return C[c] && C[c].aulas[i - 1] ? C[c].aulas[i - 1][0] : k; }
   function ultimaFeita() { var u = null, ud = ""; for (var k in ST.prog.aulas) if (ST.prog.aulas[k] >= ud) { ud = ST.prog.aulas[k]; u = k; } return u; }
   var INTERV = [0, 1, 3, 7, 15, 30];
   function addDias(n) { var d = new Date(); d.setDate(d.getDate() + n); return dia(d); }
@@ -345,49 +385,6 @@
   function tag(t) { var m = { aula: "Aula", q: "Questões", cards: "Flashcards", sim: "Simulado" }; return '<span class="tp tp-' + t + '"><i></i>' + m[t] + "</span>"; }
   function linhaPlano(x) {
     return '<a class="rit' + (x.ok ? " feito" : "") + '" href="' + x.u + '"><div class="rit-b"><div class="p"><i style="width:' + Math.round(100 * Math.min(1, x.pr || 0)) + '%"></i></div></div><div class="rit-t"><b>' + esc(x.t) + "</b><small>" + esc(x.s) + "</small></div>" + tag(x.tp) + "</a>";
-  }
-
-  // ---------- Início · Resumo (modelo do painel da Residia, com a identidade do Estrela Negra)
-  function inicio() {
-    trilha([["Início", R], ["Resumo"]]);
-    var o = LS(), hr = new Date().getHours(), oi = hr < 5 ? "Boa madrugada" : hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite";
-    var dataTxt = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }), seg = proxima();
-    // 08/12 (noite): Início redesenhado. Painel escuro com a próxima aula e o céu dos três cursos; depois o ritmo do dia e a posição.
-    var tot = ORD.reduce(function (s_, c) { return s_ + C[c].aulas.length; }, 0), fe = total(), mz = seg ? C[seg.c].modulos[seg.a[2]] : null, fd = seg ? discFeitas(seg.c, seg.a[2]) : 0;
-    main.innerHTML = '<section class="hero">'
-      + '<div class="hero-a"><span class="rot">' + esc(dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1)) + '</span><h2>' + oi + ", " + esc((eu.displayName || "aluno").split(" ")[0]) + ".</h2>"
-      + (seg ? '<a class="hero-prox a-' + seg.c + '" href="' + aulaUrl(seg.c, seg.i) + '"><span class="rot"><i class="dot"></i>' + (fe ? "Continue de onde parou" : "Comece por aqui") + " · " + esc(mz.t) + "</span><b>" + esc(seg.a[0]) + "</b><small>Aula " + (seg.i - mz.ini + 1) + " de " + mz.n + " · " + seg.a[1] + ' min de estudo</small><div class="xp"><i style="width:' + Math.round(100 * fd / mz.n) + '%"></i></div><span class="hero-bt">Retomar estudo →</span></a>'
-        : '<p class="hero-fim">Você concluiu todas as aulas. Que tal um simulado?</p>')
-      + '<div class="hero-links"><a href="' + R + 'plano/">Plano de estudos</a><a href="' + R + 'trilhas/">Trilhas</a><a href="' + R + 'questoes/">Questões</a><a href="' + R + 'flashcards/">Flashcards</a></div></div>'
-      + '<div class="hero-b"><div class="hero-n"><div><b>' + fe + "<em>/" + tot + '</em></b><small>aulas concluídas</small></div><div><b>' + fmt(luz()) + '</b><small>de luz</small></div><div><b>' + noites() + '</b><small>noites seguidas</small></div></div>'
-      + '<div class="hero-ceu">' + ORD.map(function (c) { var n_ = nFeitas(c), t_ = C[c].aulas.length; return '<a class="hc a-' + c + '" href="' + R + "disciplinas/?area=" + c + '">' + constelacao(c) + "<span>" + esc(C[c].area) + "</span><small>" + Math.round(100 * n_ / t_) + "%</small></a>"; }).join("") + "</div></div></section>"
-      + '<div class="painel"><div class="c8"><section class="card ritmo"><div class="ritmo-cab"><h3>Ritmo de hoje</h3><span id="rit-meta"></span></div><div id="rit"><div class="sk"><i></i><i></i><i></i></div></div></section></div>'
-      + '<div class="c4"><section class="card posicao"><h3>Sua posição <small><a href="' + R + 'ranking/">Ranking ↗</a></small></h3><div id="pos"><div class="sk"><i></i></div></div><div class="mis-t">Missões de hoje</div><div id="mis"></div></section></div></div>'
-      + '<section class="bloco"><div class="bloco-cab"><h3>Medalhas</h3><a href="' + R + 'conquistas/">Conquistas →</a></div><div class="embs curta">' + medalhas().map(function (x, i) { return medalha(x, i, true); }).join("") + "</div></section>"
-      + catalogo("Disciplinas");
-    banco().then(function (b) {
-      var u = ultimaFeita(), devidos = cardsDevidos(o, b), L = [], feitoMin = 0, h = dia();
-      for (var k in ST.prog.aulas) if (ST.prog.aulas[k] === h) { var p = k.split("-"); feitoMin += C[p[0]].aulas[p[1] - 1][1]; L.push({ grp: 0, tp: "aula", t: aulaNome(k), s: "Aula concluída · " + C[p[0]].aulas[p[1] - 1][1] + " min", u: aulaUrl(p[0], +p[1]), pr: 1, ok: 1 }); }
-      if (seg) L.push({ grp: 0, tp: "aula", t: seg.a[0], s: C[seg.c].modulos[seg.a[2]].t + " · " + seg.a[1] + " min", u: aulaUrl(seg.c, seg.i), pr: 0 });
-      var qk = u || (seg ? seg.c + "-" + seg.i : null), nq = qk && b[qk] ? b[qk].q.length : 0;
-      if (nq) L.push({ grp: 0, tp: "q", t: "Questões · " + aulaNome(qk), s: nq + " questões · " + nq * 2 + " min", u: R + "questoes/?aula=" + qk, pr: o.dia.q / nq, ok: o.dia.q >= nq });
-      if (devidos.length) L.push({ grp: 0, tp: "cards", t: "Revisão de flashcards", s: devidos.length + " cards · " + Math.max(1, Math.round(devidos.length / 2)) + " min", u: R + "flashcards/", pr: o.dia.cards / devidos.length, ok: o.dia.cards >= devidos.length && devidos.length > 0 });
-      var prox2 = seg && C[seg.c].aulas[seg.i] ? { c: seg.c, i: seg.i + 1, a: C[seg.c].aulas[seg.i] } : null;
-      if (prox2) L.push({ grp: 1, tp: "aula", t: prox2.a[0], s: "Próxima aula · " + prox2.a[1] + " min", u: aulaUrl(prox2.c, prox2.i), pr: 0 });
-      L.push({ grp: 1, tp: "sim", t: "Simulado rápido", s: "10 questões das aulas que você já estudou · 20 min", u: R + "questoes/", pr: 0 });
-      var plan = L.filter(function (x) { return x.grp === 0; }).reduce(function (s, x) { return s + (parseInt(x.s.split("·").pop(), 10) || 0); }, 0);
-      var feito = feitoMin + o.dia.q * 2 + Math.round(o.dia.cards / 2), meta = Math.max(o.meta, plan), pct = Math.min(100, Math.round(100 * feito / meta));
-      document.getElementById("rit-meta").textContent = dur(meta) + " planejados";
-      document.getElementById("rit").innerHTML = '<div class="dia"><div class="dia-t"><b>Progresso do dia</b><b>' + pct + '%</b></div><div class="xp"><i style="width:' + pct + '%"></i></div><div class="dia-t"><small>' + dur(feito) + " completados</small><small>" + dur(Math.max(0, meta - feito)) + " restantes</small></div></div>"
-        + '<div class="grupo">Obrigatório</div>' + L.filter(function (x) { return !x.grp; }).map(linhaPlano).join("")
-        + '<div class="grupo">Extra <small>· se sobrar tempo</small></div>' + L.filter(function (x) { return x.grp; }).map(linhaPlano).join("");
-    }).catch(function (e) { document.getElementById("rit").innerHTML = '<p class="vazio">Não deu para montar o dia: ' + esc(e.message) + "</p>"; });
-    var hn = hojeN(), n = noites(), mis = [["Conclua 1 aula hoje", hn, 1, 40], ["Responda 4 questões", o.dia.q, 4, 20], ["Revise 10 flashcards", o.dia.cards, 10, 10], ["Estude 3 noites seguidas", n, 3, 40]];
-    document.getElementById("mis").innerHTML = mis.map(function (x) { var v = Math.min(x[1], x[2]); return '<div class="mis"><span>' + x[0] + '</span><div class="p"><i style="width:' + Math.round(100 * v / x[2]) + '%"></i></div><em class="' + (v >= x[2] ? "ok" : "") + '">' + (v >= x[2] ? "✓" : "+" + x[3]) + "</em></div>"; }).join("");
-    db.collection("alunos_teste").orderBy("luz", "desc").limit(200).get().then(function (q) {
-      var tot = 0, pos = 0; q.forEach(function (d) { tot++; if (d.id === eu.uid) pos = tot; });
-      document.getElementById("pos").innerHTML = '<div class="pos-n"><b>#' + (pos || "–") + "</b><span>" + (pos ? "Top " + Math.max(1, Math.round(100 * pos / tot)) + "% da turma" : "Conclua uma aula para entrar") + "</span><small>" + fmt(luz()) + " de luz</small></div>";
-    }).catch(function () { document.getElementById("pos").innerHTML = '<p class="vazio">Ranking indisponível.</p>'; });
   }
 
   // ---------- Plano de estudos: distribui as aulas que faltam pela sua meta diária
@@ -431,7 +428,7 @@
   function montaExame() {
     var b = BANCO, modo = document.querySelector(".modo.on").getAttribute("data-modo"), n = +document.getElementById("qtd").textContent, so = document.getElementById("so-estudadas").checked;
     var sel = [].slice.call(document.querySelectorAll(".chip.on[data-disc]")).map(function (x) { return x.getAttribute("data-disc"); }), pool = [];
-    sel.forEach(function (s) { var p = s.split(":"), c = p[0], m = C[c].modulos[+p[1]]; for (var i = m.ini; i < m.ini + m.n; i++) { var k = c + "-" + i; if (b[k] && (!so || feita(c, i))) b[k].q.forEach(function (q) { pool.push({ k: k, q: q }); }); } });
+    sel.forEach(function (s) { var p = s.split(":"), c = p[0], m = C[c].modulos[+p[1]]; for (var i = m.ini; i < m.ini + m.n; i++) { var k = ka(c, i); if (b[k] && (!so || feita(c, i))) b[k].q.forEach(function (q) { pool.push({ k: k, q: q }); }); } });
     if (!pool.length) return toast(so ? "Nenhuma aula estudada nessas disciplinas ainda" : "Escolha ao menos uma disciplina");
     for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
     roda(pool.slice(0, n), modo, (modo === "simulado" ? "Simulado" : "Exame tutorado") + " · " + Math.min(n, pool.length) + " questões");
@@ -472,12 +469,13 @@
         + '<div class="nums n3"><div class="num"><span class="rot">Para revisar hoje</span><b>' + dev.length + '</b><small>de aulas que você já estudou</small></div><div class="num"><span class="rot">Já vistos</span><b>' + vistos + '</b><small>cards no seu baralho</small></div><div class="num"><span class="rot">No banco</span><b>' + tot + "</b><small>cards em " + DISC.length + " disciplinas</small></div></div>"
         + '<div class="pt-acoes fc-ac">' + (dev.length ? '<button class="bt" data-fc="hoje">Começar a revisão (' + dev.length + ")</button>" : '<span class="vazio">Nada para revisar hoje. Conclua uma aula ou estude os cards de uma disciplina.</span>') + "</div>"
         + '<h3 class="sub">Estudar uma disciplina</h3><div class="chips">' + DISC.map(function (d) { return '<button class="chip a-' + d.c + '" data-fc="' + d.c + ":" + d.mi + '"><i class="dot"></i>' + esc(d.m.t) + "</button>"; }).join("") + "</div>";
+      if (QS.get("hoje") && dev.length) comecaFC("hoje");
     }).catch(erro);
   }
   function comecaFC(sel) {
     var b = BANCO, o = LS(), L = [];
     if (sel === "hoje") L = cardsDevidos(o, b);
-    else { var p = sel.split(":"), c = p[0], m = C[c].modulos[+p[1]]; for (var i = m.ini; i < m.ini + m.n; i++) { var k = c + "-" + i; if (b[k]) b[k].cards.forEach(function (cd, j) { L.push({ id: k + "-" + j, k: k, cd: cd }); }); } }
+    else { var p = sel.split(":"), c = p[0], m = C[c].modulos[+p[1]]; for (var i = m.ini; i < m.ini + m.n; i++) { var k = ka(c, i); if (b[k]) b[k].cards.forEach(function (cd, j) { L.push({ id: k + "-" + j, k: k, cd: cd }); }); } }
     FC = { L: L, i: 0, feitos: 0 }; cartao();
   }
   function cartao() {
@@ -488,8 +486,9 @@
     }
     var x = FC.L[FC.i];
     main.innerHTML = '<div class="qz-cab"><span class="rot">' + esc(aulaNome(x.k)) + "</span><span>" + (FC.i + 1) + " de " + FC.L.length + '</span></div><div class="xp"><i style="width:' + Math.round(100 * FC.i / FC.L.length) + '%"></i></div>'
-      + '<button class="fc" data-virar><span class="fc-f">' + x.cd.f + '</span><span class="fc-v">' + x.cd.v + '</span><small>toque para virar</small></button><div class="fc-bt" hidden><button class="bt lin" data-nota="0">Errei</button><button class="bt lin" data-nota="1">Difícil</button><button class="bt" data-nota="2">Fácil</button></div>';
+      + '<button class="fc" data-virar><span class="fc-f">' + x.cd.f + '</span><span class="fc-v">' + x.cd.v + '</span><small>toque para virar</small></button><div class="fc-bt" hidden><button class="bt lin" data-nota="0">Errei<small>amanhã · 1</small></button><button class="bt lin" data-nota="1">Difícil<small>' + quando(x.id, 1) + ' · 2</small></button><button class="bt" data-nota="2">Fácil<small>' + quando(x.id, 2) + ' · 3</small></button></div>';
   }
+  function quando(id, n) { var s_ = LS().cards[id] || { b: 0 }, b_ = n === 1 ? Math.max(1, s_.b) : Math.min(5, s_.b + 1), d_ = INTERV[b_] || 1; return d_ === 1 ? "amanhã" : "em " + d_ + " dias"; }
   function nota(n) {
     var x = FC.L[FC.i], o = LS(), s = o.cards[x.id] || { b: 0 };
     s.b = n === 0 ? 0 : n === 1 ? Math.max(1, s.b) : Math.min(5, s.b + 1); s.p = addDias(n === 0 ? 1 : INTERV[s.b] || 1);
@@ -526,7 +525,9 @@
     var L = [];
     DISC.forEach(function (d) { if (norm(d.m.t).indexOf(q) >= 0) L.push('<a href="' + discUrl(d.c, d.mi) + '"><span class="tp tp-d">Disciplina</span>' + esc(d.m.t) + "</a>"); });
     ORD.forEach(function (c) { C[c].aulas.forEach(function (a, i) { if (norm(a[0]).indexOf(q) >= 0) L.push('<a href="' + aulaUrl(c, i + 1) + '"><span class="tp tp-aula">Aula</span>' + esc(a[0]) + "<small>" + esc(C[c].modulos[a[2]].t) + "</small></a>"); }); });
-    r.innerHTML = L.slice(0, 9).join("") || '<p class="vazio">Nada encontrado.</p>'; r.hidden = false;
+    SIMS_EN.forEach(function (x) { if (norm(x.t + " " + x.d).indexOf(q) >= 0) L.push('<a href="' + R + "laboratorio/?sim=" + x.id + '"><span class="tp tp-sim">Simulador</span>' + esc(x.t) + "</a>"); });
+    L.push('<a href="' + R + "glossario/?q=" + encodeURIComponent(v.trim()) + '"><span class="tp tp-q">Fórmulas</span>Procurar “' + esc(v.trim()) + '” em fórmulas e conceitos</a>');
+    r.innerHTML = L.slice(0, 10).join(""); r.hidden = false;
   }
 
   // ---------- Trilhas: mapas de constelação com pré-requisitos (estrutura inspirada em plataformas de vestibular, conteúdo nosso)
@@ -638,7 +639,7 @@
   function desempenho() {
     trilha([["Início", R], ["Meu desempenho"]]);
     var o = LS(), tq = 0, tok = 0, por = {}, fracas = [];
-    for (var k in o.resp) { var r = o.resp[k], p = k.split("-"), c = p[0], i = +p[1]; if (!C[c] || !C[c].aulas[i - 1]) continue; tq += r[0]; tok += r[1]; var mi = C[c].aulas[i - 1][2], key = c + ":" + mi; var d = por[key] = por[key] || { c: c, mi: mi, n: 0, ok: 0 }; d.n += r[0]; d.ok += r[1]; if (r[0] >= 2 && r[1] / r[0] < .6) fracas.push({ k: k, r: r }); }
+    for (var k in o.resp) { var r = o.resp[k], p = k.split("-"), c = p[0], i = ki(k); if (!C[c] || !C[c].aulas[i - 1]) continue; tq += r[0]; tok += r[1]; var mi = C[c].aulas[i - 1][2], key = c + ":" + mi; var d = por[key] = por[key] || { c: c, mi: mi, n: 0, ok: 0 }; d.n += r[0]; d.ok += r[1]; if (r[0] >= 2 && r[1] / r[0] < .6) fracas.push({ k: k, r: r }); }
     var pct = tq ? Math.round(100 * tok / tq) : 0;
     var h = '<div class="pt-topo"><div><h2>Meu desempenho</h2><p>Suas questões, aulas e revisões. Use a lista de assuntos fracos para decidir o que estudar de novo.</p></div></div>'
       + '<div class="nums"><div class="num"><span class="rot">Aulas concluídas</span><b>' + total() + "</b><small>de " + ORD.reduce(function (s, c) { return s + C[c].aulas.length; }, 0) + '</small></div><div class="num"><span class="rot">Questões resolvidas</span><b>' + tq + "</b><small>" + o.dia.q + ' hoje</small></div><div class="num"><span class="rot">Taxa de acerto</span><b>' + (tq ? pct + "%" : "–") + "</b><small>" + tok + ' certas</small></div><div class="num"><span class="rot">Cards no baralho</span><b>' + Object.keys(o.cards).length + "</b><small>" + o.dia.cards + ' revisados hoje</small></div><div class="num"><span class="rot">Noites seguidas</span><b>' + noites() + "</b><small>estudando</small></div></div>";
@@ -666,7 +667,7 @@
     for (var j = m.ini; j < m.ini + m.n; j++) { var a = x.aulas[j - 1], ok = feita(c, j); lista += '<a class="tarefa' + (ok ? " feita" : "") + '" href="' + aulaUrl(c, j) + '"><span class="ok"></span><div><b>' + esc(a[0]) + "</b><small>Aula " + (j - m.ini + 1) + " de " + m.n + " · " + a[1] + " min" + (a[3] ? " · com vídeo" : "") + '</small></div><span class="tag t-aula">' + (ok ? "Feita" : "+" + LUZ_AULA) + "</span></a>"; }
     var irmas = x.modulos.map(function (mm, k) { return '<a class="' + (k === MI ? "on" : "") + '" href="' + discUrl(c, k) + '"><span>' + (k + 1) + "</span>" + esc(mm.t) + "<i>" + discFeitas(c, k) + "/" + mm.n + "</i></a>"; }).join("");
     main.innerHTML = '<div class="a-' + c + '">' + capa(c, MI, true) + '</div><div class="disc-cab a-' + c + '"><div><span class="rot"><i class="dot"></i>' + esc(x.area) + " · " + esc(m.nivel) + " · disciplina " + (MI + 1) + " de " + x.modulos.length + "</span><h2>" + esc(m.t) + "</h2><p>" + pl(m.n, "aula") + " · " + esc(x.prof) + " · " + f + " de " + m.n + ' feitas</p><div class="xp"><i style="width:' + Math.round(100 * f / m.n) + '%"></i></div></div>'
-      + '<div class="pt-acoes"><a class="bt" href="' + aulaUrl(c, prox || m.ini) + '">' + (f === m.n ? "Rever a 1ª aula" : f ? "Continuar" : "Começar") + '</a><a class="bt lin" href="#livros">Livros</a></div></div>'
+      + '<div class="pt-acoes"><a class="bt" href="' + aulaUrl(c, prox || m.ini) + '">' + (f === m.n ? "Rever a 1ª aula" : f ? "Continuar" : "Começar") + '</a>' + (f === m.n ? '<a class="bt lin" href="' + R + "certificado/?d=" + m.slug + '">Certificado</a>' : "") + '<a class="bt lin" href="' + discUrl(c, MI) + 'formulario/">Formulário e lista</a><a class="bt lin" href="#livros">Livros</a></div></div>'
       + '<div class="disc-corpo"><section class="card"><h3>Aulas <small>cada uma vale +' + LUZ_AULA + " de luz</small></h3>" + lista + "</section>"
       + '<div><section class="card"><h3>' + esc(x.nome) + '</h3><nav class="irmas">' + irmas + '</nav></section><section class="card" id="livros"><h3>Livros indicados <small><a href="' + R + 'bibliografia/#b-' + c + '">ver toda a bibliografia</a></small></h3>' + livros(c) + "</section></div></div>";
   }
@@ -677,7 +678,7 @@
     trilha([["Início", R], ["Disciplinas", R + "disciplinas/"], [m.t, discUrl(AC, a[2])], ["Aula " + n]]);
     var h = '<div class="aula-cab"><span class="rot">' + esc(x.area) + " · " + esc(m.t) + " · aula " + n + " de " + m.n + "</span><h1>" + esc(a[0]) + "</h1><p>" + a[1] + " min · " + esc(m.nivel) + (ok ? ' · <b class="ok-t">✓ concluída</b>' : "") + "</p></div>";
     h += a[3] ? '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(a[3]) + '?rel=0" title="' + esc(a[0]) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
-      : '<div class="video vazio-v"><div><span class="rot">Vídeo da aula · a gravar</span><b>Gravação com o professor</b><code>[VÍDEO ' + esc(marca) + ']</code><small>Quando o vídeo estiver pronto, ele entra aqui. Por enquanto, a aula está no texto abaixo.</small></div></div>';
+      : '<p class="v-breve" data-marca="' + esc(marca) + '"><span class="rot"><i class="dot"></i>Videoaula em gravação</span><span>Enquanto ela não chega, a aula completa está aqui embaixo: texto, exemplos resolvidos, exercícios e teste.</span></p>';
     main.innerHTML = h;
     var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
     extrasAula(); labNaAula(a[0]);
@@ -689,8 +690,10 @@
     for (var j = m.ini; j < m.ini + m.n; j++) lista += '<a class="' + (j === AI ? "on " : "") + (feita(AC, j) ? "feita" : "") + '" href="' + aulaUrl(AC, j) + '"><span class="ok"></span><span>' + esc(x.aulas[j - 1][0]) + "</span></a>";
     lado.innerHTML = '<span class="rot">Disciplina</span><h4><a href="' + discUrl(AC, a[2]) + '">' + esc(m.t) + "</a></h4><small class=\"lado-p\">" + discFeitas(AC, a[2]) + " de " + m.n + ' aulas feitas</small><nav class="mods">' + lista + "</nav>"
       + '<div class="toc" id="pt-toc"></div>'
-      + '<div class="lado-links"><a href="' + R + 'disciplinas/">Todas as disciplinas <span>→</span></a><a href="' + discUrl(AC, a[2]) + '#livros">Livros desta área <span>→</span></a><a href="' + R + 'bibliografia/#b-' + AC + '">Bibliografia completa <span>→</span></a></div>';
+      + '<div class="lado-links"><a href="' + discUrl(AC, a[2]) + 'formulario/">Formulário e lista da disciplina <span>→</span></a><a href="' + R + 'glossario/">Fórmulas e conceitos <span>→</span></a><a href="' + R + 'disciplinas/">Todas as disciplinas <span>→</span></a><a href="' + discUrl(AC, a[2]) + '#livros">Livros desta área <span>→</span></a><a href="' + R + 'bibliografia/#b-' + AC + '">Bibliografia completa <span>→</span></a></div>';
     sumario();
+    var fx = document.getElementById("pt-fixa"); if (fx) fx.remove();
+    aulaExtras();
   }
 
   // 10/12: Laboratório virtual. Simuladores próprios (identidade Estrela Negra) + PhET (CC BY 4.0, Universidade do Colorado), carregados só no clique.
@@ -698,7 +701,14 @@
     { id: "oscilador", t: "Massa-mola e pêndulo", d: "Oscilador com amortecimento e força externa: período, energia em barras e ressonância.", k: /oscila|mhs|harm[ôo]nico simples|p[êe]ndulo|massa-mola|ressonância/i },
     { id: "kepler", t: "Órbitas e leis de Kepler", d: "Lance um planeta, veja a elipse, as áreas iguais em tempos iguais e confira T² ∝ a³.", k: /kepler|[óo]rbitas?\b|gravita[cç][ãa]o|dois corpos/i },
     { id: "rc", t: "Circuito RC", d: "Carga e descarga do capacitor com a chave, elétrons em movimento e as curvas exponenciais.", k: /circuitos? rc|capacitor|circuitos de 1|rc, rl/i },
-    { id: "fenda", t: "Fenda dupla e difração", d: "Young, fenda única e rede: ondas, figura na tela e intensidade calculada com os valores reais.", k: /interfer[êe]ncia|difra[cç][ãa]o|fenda|young/i }];
+    { id: "fenda", t: "Fenda dupla e difração", d: "Young, fenda única e rede: ondas, figura na tela e intensidade calculada com os valores reais.", k: /interfer[êe]ncia|difra[cç][ãa]o|fenda|young/i },
+    // 16/12: mais seis simuladores próprios (matemática, eletromagnetismo, ondas, astrofísica e relatividade)
+    { id: "derivada", t: "Da secante à tangente", d: "Encolha h e veja a secante virar a reta tangente: a derivada nasce como limite, com o gráfico de f′(x) embaixo.", k: /derivada|limites e continuidade|esbo[çc]o de gr[áa]ficos|otimiza/i },
+    { id: "riemann", t: "Integral como soma de retângulos", d: "Somas de Riemann, trapézio e Simpson contra a integral exata, com o erro caindo à medida que n cresce.", k: /integral e teorema|integra[çc][ãa]o num[ée]rica|t[ée]cnicas de integra|aplica[çc][õo]es da integral/i },
+    { id: "campo", t: "Campo e potencial elétrico", d: "Arraste cargas e uma sonda: linhas de campo, equipotenciais e o valor de E e V em cada ponto.", k: /eletrost[áa]tica|potencial el[ée]trico|campo el[ée]trico|diel[ée]tricos/i },
+    { id: "ondas", t: "Superposição e ondas estacionárias", d: "Some duas ondas, forme nós e ventres e encontre os harmônicos de uma corda presa.", k: /superposi[çc][ãa]o|ondas estacion|ondas mec[âa]nicas|corda vibrante/i },
+    { id: "corponegro", t: "Corpo negro e a cor das estrelas", d: "Espectro de Planck, lei de Wien e σT⁴: por que estrelas quentes são azuis e não existem estrelas verdes.", k: /corpo negro|espectroscopia e classifica|diagrama hr/i },
+    { id: "relogio", t: "Relógio de luz e dilatação do tempo", d: "Um fóton entre dois espelhos, parado e a bordo de uma nave: γ, tiques atrasados e a nave encolhida.", k: /relatividade restrita|din[âa]mica relativ|princ[íi]pio de equival/i }];
   var PHET = [
     ["projectile-motion", "Movimento de projéteis", "Mecânica", /proj[ée]til|lan[cç]amento|cinem[áa]tica/i],
     ["forces-and-motion-basics", "Forças e movimento", "Mecânica", /leis de newton|for[cç]as? e movimento|din[âa]mica|atrito/i],
@@ -763,26 +773,10 @@
   function labNaAula(titulo) {
     var proprio = SIMS_EN.filter(function (x) { return x.k.test(titulo); }), ph = PHET.filter(function (p) { return p[3].test(titulo); }).slice(0, 2);
     if (!proprio.length && !ph.length) return;
-    var h = '<section class="lab-aula" id="laboratorio"><span class="rot">Laboratório virtual</span><h2>Experimente</h2>';
+    var h = '<section class="lab-aula" id="laboratorio"><span class="rot">Laboratório virtual</span><h2>Agora mexa você</h2><p class="lab-dica">Antes das fórmulas, brinque com os parâmetros e veja a teoria acontecer.</p>';
     proprio.forEach(function (x) { h += simCaixa(x); }); ph.forEach(function (p) { h += phetCaixa(p); });
-    var mat = main.querySelector(".materia"), ref = mat && mat.querySelector(".refs");
+    var mat = main.querySelector(".materia"), ref = mat && (mat.querySelector(".box.fx") || mat.querySelector(".box.ex") || mat.querySelector(".refs"));
     if (ref) ref.insertAdjacentHTML("beforebegin", h + "</section>"); else main.insertAdjacentHTML("beforeend", h + "</section>");
-    montaSims(main);
-  }
-  function laboratorio() {
-    trilha([["Início", R], ["Estudo"], ["Laboratório"]]);
-    var areas = [], h = '<div class="pt-cab"><span class="rot">Estudo</span><h1>Laboratório virtual</h1><p>Mexa nos parâmetros e veja a física acontecer. Os simuladores Estrela Negra são feitos aqui; os do PhET vêm da Universidade do Colorado.</p></div>';
-    h += '<h2 class="lab-sec">Simuladores Estrela Negra</h2>' + SIMS_EN.map(simCaixa).join("");
-    PHET.forEach(function (p) { if (areas.indexOf(p[2]) < 0) areas.push(p[2]); });
-    h += '<h2 class="lab-sec">PhET · ' + PHET.length + ' simulações</h2><nav class="lab-f"><button class="on" data-f="">Todas</button>' + areas.map(function (a) { return '<button data-f="' + esc(a) + '">' + esc(a) + "</button>"; }).join("") + "</nav>";
-    h += '<div class="lab-grade">' + PHET.map(function (p) { return '<article class="lab-card" data-a="' + esc(p[2]) + '"><span class="rot">' + esc(p[2]) + "</span><b>" + esc(p[1]) + '</b><div class="lab-acoes"><a class="bt" href="' + phetUrl(p[0]) + '" target="_blank" rel="noopener">Abrir ↗</a></div></article>'; }).join("") + "</div>";
-    h += '<p class="lab-cred">Simulações PhET: <a href="https://phet.colorado.edu/pt_BR/" target="_blank" rel="noopener">PhET Interactive Simulations</a>, Universidade do Colorado Boulder, licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY 4.0</a>. Dentro das aulas, cada uma aparece na seção certa.</p>';
-    main.innerHTML = h; if (lado) lado.innerHTML = "";
-    main.querySelector(".lab-f").addEventListener("click", function (e) {
-      var b = e.target.closest("[data-f]"); if (!b) return; var f = b.getAttribute("data-f");
-      this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
-      main.querySelectorAll(".lab-card").forEach(function (c) { c.hidden = !!f && c.getAttribute("data-a") !== f; });
-    });
     montaSims(main);
   }
   // 08/12: sumário da aula (com a seção atual acesa), barra de leitura e atalhos ← →
@@ -858,7 +852,7 @@
       + '<div class="painel"><div class="c8"><section class="card"><h3>Constelações <small>uma estrela por aula</small></h3><div class="cons">'
       + ORD.map(function (c) { var n_ = nFeitas(c), t_ = C[c].aulas.length; return '<a class="con" href="' + R + "disciplinas/?area=" + c + '">' + constelacao(c) + "<b>" + esc(C[c].nome) + "</b><small>" + n_ + " de " + t_ + ' estrelas</small><div class="p"><i style="width:' + Math.round(100 * n_ / t_) + '%"></i></div></a>'; }).join("")
       + '</div></section></div><div class="c4"><section class="card" id="ranking"><h3>Ranking <small>alunos de teste</small></h3><div id="pt-rank"><p class="vazio">Carregando…</p></div></section>'
-      + '<section class="card conta"><div class="pt-perfil"><span class="pt-av">' + avatar(eu.photoURL, eu.displayName) + "</span><span>" + esc(eu.displayName || "Aluno") + '</span></div><button class="pt-sair" data-sair>Sair da conta</button><button class="pt-sair" data-apagar>Apagar meus dados de teste</button></section></div></div>';
+      + '<section class="card"><h3>Certificados</h3><p class="card-p">' + (function () { var n_ = DISC.filter(function (d) { return discFeitas(d.c, d.mi) === d.m.n; }).length; return n_ ? pl(n_, "disciplina fechada", "disciplinas fechadas") + "." : "Feche uma disciplina para liberar o primeiro."; })() + '</p><a class="bt lin" href="' + R + 'certificado/">Ver certificados</a></section><section class="card"><h3>Objetivo e meta</h3><p class="card-p">' + (LS().perfil && OBJ[LS().perfil.obj] ? esc(OBJ[LS().perfil.obj].t) + " · " + LS().meta + " min por dia" : "Ainda não definido.") + '</p><button class="bt lin" data-ob-abre>Mudar</button></section><section class="card conta"><div class="pt-perfil"><span class="pt-av">' + avatar(eu.photoURL, eu.displayName) + "</span><span>" + esc(eu.displayName || "Aluno") + '</span></div><button class="pt-sair" data-sair>Sair da conta</button><button class="pt-sair" data-apagar>Apagar meus dados de teste</button></section></div></div>';
     ranking();
   }
   function ranking() {
@@ -874,7 +868,7 @@
 
   // 08/12 (noite): Questões e Flashcards vêm do banco com TeX cru; o KaTeX (só nessas páginas) desenha a matemática quando o conteúdo muda
   function katexVivo() {
-    if (PG !== "questoes" && PG !== "flashcards") return;
+    if (["questoes", "flashcards", "inicio", "glossario"].indexOf(PG) < 0) return;
     var k = R + "katex/";
     carrega(k + "katex.min.js").then(function () { return carrega(k + "auto-render.min.js"); }).then(function () {
       var op = { delimiters: [{ left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }], throwOnError: false, strict: "ignore",
@@ -885,12 +879,321 @@
   }
   katexVivo();
 
+  // ======================= 16/12/2026 · Home nova, aula guiada, desafio da semana, glossário, certificado e navegação no celular =======================
+  var OBJ = {
+    vest: { t: "Vestibular e ENEM", d: "Física e matemática do ensino médio, com muita questão comentada.", ini: [["fisica", 1], ["matematica", 1]], tr: "medio" },
+    grad: { t: "Graduação em Exatas", d: "Cálculo, Física I a IV e o ciclo básico de engenharia.", ini: [["matematica", 21], ["fisica", 9]], tr: "engenharia" },
+    astro: { t: "Astronomia por paixão", d: "Céu, órbitas, estrelas e cosmologia, com a matemática que precisar.", ini: [["observacao", 1], ["observacao", 9]], tr: "" }
+  };
+  function semana() { var d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5 + 3) / 7); }
+  function minHoje(o) { var h = dia(), m = 0; for (var k in ST.prog.aulas) if (ST.prog.aulas[k] === h) { var p = k.split("-"), ii = ki(k); if (C[p[0]] && C[p[0]].aulas[ii - 1]) m += C[p[0]].aulas[ii - 1][1]; } return m + o.dia.q * 2 + Math.round(o.dia.cards / 2); }
+  function anel(pct, centro, sub) {
+    var r = 52, L = 2 * Math.PI * r;
+    return '<div class="anel"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="' + r + '" class="anel-f"/><circle cx="60" cy="60" r="' + r + '" class="anel-v" stroke-dasharray="' + L.toFixed(1) + '" stroke-dashoffset="' + (L * (1 - Math.min(1, pct))).toFixed(1) + '"/></svg><div><b>' + centro + "</b><small>" + sub + "</small></div></div>";
+  }
+  function emAndamento() { return DISC.filter(function (d) { var f = discFeitas(d.c, d.mi); return f > 0 && f < d.m.n; }); }
+
+  // ---------- boas-vindas: objetivo e meta diária (uma vez; dá para refazer em Conquistas)
+  function onboarding(forca) {
+    var o = LS(); if ((o.perfil && !forca) || document.querySelector(".pt-modal")) return;
+    var m = document.createElement("div"); m.className = "pt-modal pt";
+    m.innerHTML = '<div class="pt-mcx" role="dialog" aria-modal="true" aria-labelledby="ob-t"><span class="rot">Boas-vindas à monitoria</span><h2 id="ob-t">O que você quer <em>estudar</em>?</h2>'
+      + "<p>Com isso a gente escolhe por onde você começa e monta o ritmo do dia. Dá para mudar quando quiser.</p><div class=\"ob-ops\">"
+      + Object.keys(OBJ).map(function (k) { return '<button class="ob-op' + (o.perfil && o.perfil.obj === k ? " on" : "") + '" data-ob="' + k + '"><b>' + OBJ[k].t + "</b><small>" + OBJ[k].d + "</small></button>"; }).join("")
+      + '</div><h3 class="sub">Quanto tempo por dia?</h3><div class="qtd-r ob-meta">' + [20, 30, 45, 60, 90].map(function (n) { return '<button data-obm="' + n + '"' + (n === (o.perfil ? o.meta : 30) ? ' class="on"' : "") + ">" + n + " min</button>"; }).join("")
+      + '</div><div class="pt-acoes"><button class="bt" data-ob-ok' + (o.perfil ? "" : " disabled") + '>Começar</button><button class="bt lin" data-ob-pula>Agora não</button></div></div>';
+    document.body.appendChild(m); setTimeout(function () { m.classList.add("on"); var b = m.querySelector(".ob-op"); if (b) b.focus(); }, 20);
+  }
+  function fechaModal() { var m = document.querySelector(".pt-modal"); if (!m) return; m.classList.remove("on"); setTimeout(function () { m.remove(); }, 250); }
+
+  // ---------- Início (16/12): continuar + meta do dia no topo; revisão, desafio e missões; ritmo; o que está em andamento; explorar
+  function inicio() {
+    trilha([["Início", R], ["Resumo"]]);
+    var o = LS(), hr = new Date().getHours(), oi = hr < 5 ? "Boa madrugada" : hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite";
+    var dataTxt = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }), seg = proxima(), pf = o.perfil;
+    var tot = ORD.reduce(function (s_, c) { return s_ + C[c].aulas.length; }, 0), fe = total(), mz = seg ? C[seg.c].modulos[seg.a[2]] : null, fd = seg ? discFeitas(seg.c, seg.a[2]) : 0;
+    var feito = minHoje(o), meta = o.meta || 30, n = noites(), l = luz(), mg = mag(l);
+    var sem = ""; for (var i = 6; i >= 0; i--) { var d = antes(i), f = ST.prog.dias.indexOf(dia(d)) >= 0; sem += '<span class="' + (f ? "on" : "") + (i === 0 ? " hj" : "") + '"><i></i>' + "DSTQQSS"[d.getDay()] + "</span>"; }
+    var falta = Math.max(0, meta - feito);
+    var h = '<section class="hero2">'
+      + '<div class="h2-topo"><span class="rot">' + esc(dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1)) + '</span><span class="rot">' + (pf && OBJ[pf.obj] ? esc(OBJ[pf.obj].t) : "Monitoria Exatas") + '</span></div>'
+      + '<div class="h2-a"><h2>' + oi + ", " + esc((eu.displayName || "aluno").split(" ")[0]) + ".</h2>"
+      + '<p class="h2-sub">' + (feito >= meta ? "Meta de hoje cumprida. O que vier agora é bônus." : feito ? "Faltam " + dur(falta) + " para fechar a meta de hoje." : n ? "Você está há " + pl(n, "noite") + " sem falhar. Bora manter?" : "Uma aula por dia já acende a sua primeira constelação.") + "</p>"
+      + (seg ? '<a class="hero-prox a-' + seg.c + '" href="' + aulaUrl(seg.c, seg.i) + '"><span class="rot"><i class="dot"></i>' + (fe ? "Continue de onde parou" : "Comece por aqui") + " · " + esc(mz.t) + "</span><b>" + esc(seg.a[0]) + "</b><small>Aula " + (seg.i - mz.ini + 1) + " de " + mz.n + " · " + seg.a[1] + ' min</small><div class="xp"><i style="width:' + Math.round(100 * fd / mz.n) + '%"></i></div><span class="hero-bt">' + (fe ? "Continuar" : "Começar") + " →</span></a>"
+        : '<p class="hero-fim">Você concluiu todas as aulas. Que tal um simulado?</p>')
+      + "</div>"
+      + '<div class="h2-b"><i class="h2-x" aria-hidden="true"></i>' + anel(feito / meta, dur(feito), "de " + dur(meta) + " hoje")
+      + '<div class="h2-sem" title="Últimos 7 dias">' + sem + '</div><div class="h2-n"><div><b>' + n + "</b><small>" + (n === 1 ? "noite seguida" : "noites seguidas") + '</small></div><div><b>' + fmt(l) + '</b><small>de luz</small></div><div><b>' + magTxt(mg) + '</b><small>magnitude</small></div><div><b>' + fe + "<em>/" + tot + '</em></b><small>aulas</small></div></div>'
+      + '<button class="h2-meta" data-ob-abre>' + (pf ? "Objetivo e meta diária" : "Definir objetivo e meta") + "</button></div></section>";
+    // faixa de três cartões: revisão, desafio, missões
+    h += '<div class="trio"><section class="card rev-c" id="rev-c"><h3>Revisão de hoje</h3><div class="sk"><i></i></div></section>'
+      + '<section class="card dz" id="dz"><h3>Desafio da semana <small>+20 de luz</small></h3><div class="sk"><i></i><i></i></div></section>'
+      + '<section class="card"><h3>Missões de hoje</h3><div id="mis"></div></section></div>';
+    h += '<div class="painel"><div class="c8"><section class="card ritmo"><div class="ritmo-cab"><h3>Ritmo de hoje</h3><span id="rit-meta"></span></div><div id="rit"><div class="sk"><i></i><i></i><i></i></div></div></section></div>'
+      + '<div class="c4"><section class="card posicao"><h3>Sua posição <small><a href="' + R + 'ranking/">Ranking ↗</a></small></h3><div id="pos"><div class="sk"><i></i></div></div><div class="mis-t">Medalhas</div><div class="embs mini">' + medalhas().map(function (x, i) { return medalha(x, i, true); }).join("") + '</div><a class="lk" href="' + R + 'conquistas/">Ver conquistas →</a></section></div></div>';
+    var and = emAndamento();
+    if (and.length) h += '<section class="bloco"><div class="bloco-cab"><h3>Em andamento</h3><a href="' + R + 'disciplinas/">Todas as disciplinas →</a></div><div class="discs">' + and.slice(0, 3).map(cardDisc).join("") + "</div></section>";
+    else if (pf && OBJ[pf.obj]) h += '<section class="bloco"><div class="bloco-cab"><h3>Sugestões para ' + esc(OBJ[pf.obj].t.toLowerCase()) + '</h3><a href="' + R + 'trilhas/">Ver trilhas →</a></div><div class="discs">' + OBJ[pf.obj].ini.map(function (x) { var mi = C[x[0]].aulas[x[1] - 1][2]; return cardDisc({ c: x[0], mi: mi, m: C[x[0]].modulos[mi] }); }).join("") + "</div></section>";
+    h += '<section class="bloco"><div class="bloco-cab"><h3>Explorar</h3><a href="' + R + 'disciplinas/">Catálogo completo →</a></div><div class="explora">'
+      + ORD.map(function (c) { var n_ = nFeitas(c), t_ = C[c].aulas.length; return '<a class="ex-a a-' + c + '" href="' + R + "disciplinas/?area=" + c + '">' + constelacao(c) + '<span class="rot"><i class="dot"></i>' + esc(C[c].area) + "</span><b>" + esc(C[c].nome) + "</b><small>" + pl(C[c].modulos.length, "disciplina") + " · " + n_ + "/" + t_ + " aulas</small></a>"; }).join("")
+      + '<a class="ex-t" href="' + R + 'laboratorio/"><span class="rot">Laboratório</span><b>' + SIMS_EN.length + ' simuladores</b><small>derivada, campo elétrico, órbitas, corpo negro…</small></a>'
+      + '<a class="ex-t" href="' + R + 'glossario/"><span class="rot">Consulta rápida</span><b>Fórmulas e conceitos</b><small>todos os cards num só lugar, com busca</small></a></div></section>';
+    main.innerHTML = h;
+    banco().then(function (b) {
+      var u = ultimaFeita(), devidos = cardsDevidos(o, b), L = [], feitoMin = 0, hj = dia();
+      for (var k in ST.prog.aulas) if (ST.prog.aulas[k] === hj) { var p = k.split("-"), ii = ki(k); if (!ii) continue; feitoMin += C[p[0]].aulas[ii - 1][1]; L.push({ grp: 0, tp: "aula", t: aulaNome(k), s: "Aula concluída · " + C[p[0]].aulas[ii - 1][1] + " min", u: aulaUrl(p[0], ii), pr: 1, ok: 1 }); }
+      if (seg) L.push({ grp: 0, tp: "aula", t: seg.a[0], s: C[seg.c].modulos[seg.a[2]].t + " · " + seg.a[1] + " min", u: aulaUrl(seg.c, seg.i), pr: 0 });
+      var qk = u || (seg ? ka(seg.c, seg.i) : null), nq = qk && b[qk] ? b[qk].q.length : 0;
+      if (nq) L.push({ grp: 0, tp: "q", t: "Questões · " + aulaNome(qk), s: nq + " questões · " + nq * 2 + " min", u: R + "questoes/?aula=" + qk, pr: o.dia.q / nq, ok: o.dia.q >= nq });
+      if (devidos.length) L.push({ grp: 0, tp: "cards", t: "Revisão de flashcards", s: devidos.length + " cards · " + Math.max(1, Math.round(devidos.length / 2)) + " min", u: R + "flashcards/", pr: o.dia.cards / devidos.length, ok: o.dia.cards >= devidos.length && devidos.length > 0 });
+      var prox2 = seg && C[seg.c].aulas[seg.i] ? { c: seg.c, i: seg.i + 1, a: C[seg.c].aulas[seg.i] } : null;
+      if (prox2) L.push({ grp: 1, tp: "aula", t: prox2.a[0], s: "Próxima aula · " + prox2.a[1] + " min", u: aulaUrl(prox2.c, prox2.i), pr: 0 });
+      L.push({ grp: 1, tp: "sim", t: "Simulado rápido", s: "10 questões das aulas que você já estudou · 20 min", u: R + "questoes/", pr: 0 });
+      var plan = L.filter(function (x) { return x.grp === 0; }).reduce(function (s, x) { return s + (parseInt(x.s.split("·").pop(), 10) || 0); }, 0);
+      var fm = feitoMin + o.dia.q * 2 + Math.round(o.dia.cards / 2), mt = Math.max(meta, plan), pct = Math.min(100, Math.round(100 * fm / mt));
+      document.getElementById("rit-meta").textContent = dur(mt) + " planejados";
+      document.getElementById("rit").innerHTML = '<div class="dia"><div class="dia-t"><b>Progresso do dia</b><b>' + pct + '%</b></div><div class="xp"><i style="width:' + pct + '%"></i></div><div class="dia-t"><small>' + dur(fm) + " completados</small><small>" + dur(Math.max(0, mt - fm)) + " restantes</small></div></div>"
+        + '<div class="grupo">Obrigatório</div>' + L.filter(function (x) { return !x.grp; }).map(linhaPlano).join("")
+        + '<div class="grupo">Extra <small>· se sobrar tempo</small></div>' + L.filter(function (x) { return x.grp; }).map(linhaPlano).join("");
+      var vistos = Object.keys(o.cards).length;
+      document.getElementById("rev-c").innerHTML = '<h3>Revisão de hoje</h3><div class="rev-n"><b>' + devidos.length + "</b><span>" + (devidos.length === 1 ? "card para revisar" : "cards para revisar") + "</span></div>"
+        + "<p class=\"card-p\">" + (devidos.length ? "Revisar no dia certo é o que faz a matéria ficar. Leva uns " + Math.max(1, Math.round(devidos.length / 2)) + " min." : vistos ? "Nada vencido hoje. Seu baralho tem " + vistos + " cards." : "Cada aula concluída libera cards para revisar nos dias certos (1, 3, 7, 15 e 30 dias).") + "</p>"
+        + (devidos.length ? '<a class="bt" href="' + R + 'flashcards/?hoje=1">Revisar agora</a>' : '<a class="bt lin" href="' + R + 'flashcards/">Abrir flashcards</a>');
+      desafio(b);
+    }).catch(function (e) { document.getElementById("rit").innerHTML = '<p class="vazio">Não deu para montar o dia: ' + esc(e.message) + "</p>"; });
+    var hn = hojeN(), mis = [["Conclua 1 aula hoje", hn, 1, 40], ["Responda 4 questões", o.dia.q, 4, 20], ["Revise 10 flashcards", o.dia.cards, 10, 10], ["Estude 3 noites seguidas", n, 3, 40]];
+    document.getElementById("mis").innerHTML = mis.map(function (x) { var v = Math.min(x[1], x[2]); return '<div class="mis"><span>' + x[0] + '<small>' + v + " de " + x[2] + '</small></span><div class="p"><i style="width:' + Math.round(100 * v / x[2]) + '%"></i></div><em class="' + (v >= x[2] ? "ok" : "") + '">' + (v >= x[2] ? "✓" : "+" + x[3]) + "</em></div>"; }).join("");
+    db.collection("alunos_teste").orderBy("luz", "desc").limit(200).get().then(function (q) {
+      var tt = 0, pos = 0; q.forEach(function (d) { tt++; if (d.id === eu.uid) pos = tt; });
+      document.getElementById("pos").innerHTML = '<div class="pos-n"><b>#' + (pos || "–") + "</b><span>" + (pos ? "Top " + Math.max(1, Math.round(100 * pos / tt)) + "% da turma" : "Conclua uma aula para entrar") + "</span><small>" + fmt(luz()) + " de luz</small></div>";
+    }).catch(function () { document.getElementById("pos").innerHTML = '<p class="vazio">Ranking indisponível.</p>'; });
+    if (!o.perfil && !o.pulouOb) setTimeout(function () { onboarding(); }, 500);
+  }
+
+  // ---------- desafio da semana: a mesma questão para a turma inteira, sorteada pela semana; vale +20 de luz uma vez
+  function desafio(b) {
+    var el = document.getElementById("dz"); if (!el) return;
+    var ks = Object.keys(b).filter(function (k) { return b[k].q.length; }).sort(), w = semana(), x = (w * 2654435761 >>> 0) % ks.length, k = ks[x], qi = w % b[k].q.length, q = b[k].q[qi], o = LS(), r = o.desafio && o.desafio.w === w ? o.desafio : null;
+    window.PT_DZ = { q: q, k: k, w: w };
+    el.innerHTML = '<h3>Desafio da semana <small>+20 de luz</small></h3><small class="dz-de">' + esc(aulaNome(k)) + '</small><p class="dz-q">' + q.q + '</p><div class="alts dz-alts">'
+      + q.alts.map(function (a, j) { var cl = r ? (j === q.c ? " certa" : j === r.j ? " errada" : "") : ""; return '<button class="alt' + cl + '" data-dz="' + j + '"' + (r ? " disabled" : "") + "><b>" + "ABCDE"[j] + "</b><span>" + a + "</span></button>"; }).join("") + '</div><div class="dz-com">'
+      + (r ? '<div class="com ' + (r.j === q.c ? "ok" : "no") + '"><b>' + (r.j === q.c ? "Certa! +20 de luz." : "A correta é " + "ABCDE"[q.c] + ".") + "</b><p>" + q.com + '</p><small>Novo desafio na segunda-feira.</small></div>' : "") + "</div>";
+  }
+  function respondeDesafio(j) {
+    var D = window.PT_DZ, o = LS(); if (!D || (o.desafio && o.desafio.w === D.w)) return;
+    o.desafio = { w: D.w, j: j }; o.dia.q++; if (j === D.q.c) o.dia.ok++; var r = o.resp[D.k] || [0, 0]; r[0]++; if (j === D.q.c) r[1]++; o.resp[D.k] = r; salvaLS(o);
+    if (j === D.q.c) ganhaLuz(20).then(function () { toast("Desafio certo · +20 de luz ✦"); }).catch(function () {});
+    banco().then(desafio);
+  }
+
+  // ---------- aula guiada: progresso da aula, exercícios com autoavaliação, nota do teste, anotações, barra fixa e celebração
+  function aulaK() { return ka(AC, AI); }
+  function progressoAula() {
+    var mat = main.querySelector(".materia"), o = LS(), k = aulaK(), st = (o.aula || {})[k] || {}, el = document.getElementById("pt-pa"); if (!el || !mat) return;
+    var nex = mat.querySelectorAll(".exq").length, nq = (window.PT_D && window.PT_D.q.length) || 0, ex = Object.keys(st.ex || {}).length, qz = Object.keys(st.qz || {}).length, ok = feita(AC, AI), lido = Math.round(100 * (st.lido || 0));
+    var itens = [["Leitura", lido >= 90, lido + "%"], nex ? ["Exercícios", ex >= nex, ex + " de " + nex] : null, nq ? ["Teste rápido", qz >= nq, qz + " de " + nq] : null, ["Aula concluída", ok, ok ? "+" + LUZ_AULA + " ✦" : ""]].filter(Boolean);
+    el.innerHTML = '<span class="rot">Seu progresso nesta aula</span><ol class="pa">' + itens.map(function (x) { return '<li class="' + (x[1] ? "feito" : "") + '"><span class="pa-c"></span><b>' + x[0] + "</b><small>" + x[2] + "</small></li>"; }).join("") + "</ol>";
+    var bt = document.querySelector(".pt-fixa [data-concluir]"), pronto = lido >= 80 && (!nq || qz >= nq);
+    if (bt) bt.classList.toggle("pulsa", pronto && !ok);
+  }
+  function salvaAula(fn) { var o = LS(); o.aula = o.aula || {}; var k = aulaK(), st = o.aula[k] = o.aula[k] || {}; fn(st); salvaLS(o); progressoAula(); }
+  function aulaExtras() {
+    var mat = main.querySelector(".materia"); if (!mat) return;
+    var o = LS(), st = ((o.aula || {})[aulaK()]) || {};
+    // tempo de leitura e o que tem na aula
+    var pal = (mat.textContent || "").split(/\s+/).length, nex = mat.querySelectorAll(".exq").length, nexm = mat.querySelectorAll(".box.ex").length, nq = (window.PT_D && window.PT_D.q.length) || 0;
+    var cab = main.querySelector(".aula-cab");
+    if (cab) cab.insertAdjacentHTML("beforeend", '<ul class="aula-tem"><li>' + Math.max(5, Math.round(pal / 180)) + " min de leitura</li>" + (nexm ? "<li>" + pl(nexm, "exemplo resolvido", "exemplos resolvidos") + "</li>" : "") + (nex ? "<li>" + pl(nex, "exercício") + "</li>" : "") + (nq ? "<li>teste com " + pl(nq, "questão", "questões") + "</li>" : "") + (main.querySelector(".sm,.lab-ph") || document.querySelector("#laboratorio") ? "<li>simulador</li>" : "") + "</ul>");
+    // exercícios: depois de ver a resposta, o aluno diz se acertou
+    mat.querySelectorAll(".exq").forEach(function (q, i) {
+      var r = (st.ex || {})[i];
+      q.insertAdjacentHTML("beforeend", '<div class="auto" data-ex="' + i + '"' + (r == null ? " hidden" : "") + '><span>Como foi?</span><button data-exr="1" class="' + (r === 1 ? "on" : "") + '">Acertei</button><button data-exr="0" class="' + (r === 0 ? "on no" : "") + '">Errei ou travei</button></div>');
+      var dt = q.querySelector("details"); if (dt) dt.addEventListener("toggle", function () { if (dt.open) q.querySelector(".auto").hidden = false; });
+    });
+    // teste rápido: recupera respostas já dadas e mostra a nota
+    if (st.qz && window.PT_D) Object.keys(st.qz).forEach(function (qi) { marcaQuiz(+qi, st.qz[qi], true); });
+    notaQuiz();
+    // anotações pessoais (ficam neste navegador)
+    var lado_ = document.getElementById("pt-lado");
+    if (lado_) lado_.insertAdjacentHTML("afterbegin", '<div class="pt-pa" id="pt-pa"></div>');
+    if (lado_) { var toc = document.getElementById("pt-toc"); (toc || lado_).insertAdjacentHTML(toc ? "afterend" : "beforeend", '<div class="notas"><span class="rot">Minhas anotações</span><textarea id="pt-nota" rows="5" placeholder="Escreva aqui o que quer lembrar desta aula. Fica salvo neste navegador.">' + esc(st.nota || "") + '</textarea><small id="pt-nota-s"></small></div>'); }
+    // barra fixa: anterior · concluir · próxima
+    var x = C[AC], ok = feita(AC, AI);
+    document.body.insertAdjacentHTML("beforeend", '<div class="pt-fixa pt" id="pt-fixa"><div class="w"><div class="pt-fixa-in">'
+      + (AI > 1 ? '<a class="fx-n" href="' + aulaUrl(AC, AI - 1) + '" title="' + esc(x.aulas[AI - 2][0]) + '">← <span>Anterior</span></a>' : "<span></span>")
+      + '<span class="fx-c"><button class="fx-foco" data-foco title="Pomodoro: 25 min de estudo sem distração"></button>' + (ok ? '<span class="bt feito">✓ Concluída</span>' : '<button class="bt" data-concluir>Concluir aula · +' + LUZ_AULA + "</button>") + "</span>"
+      + (AI < x.aulas.length ? '<a class="fx-n prx" href="' + aulaUrl(AC, AI + 1) + '" title="' + esc(x.aulas[AI][0]) + '"><span>Próxima</span> →</a>' : "<span></span>") + "</div></div></div>");
+    foco();
+    var ult = 0;
+    window.addEventListener("scroll", function () {
+      var m = main.querySelector(".materia"); if (!m) return;
+      var r = m.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / r.height));
+      document.getElementById("pt-fixa").classList.toggle("on", r.top < 0);
+      if (p > .97) p = 1;
+      if (p > (st.lido || 0) + .02) { st.lido = p; clearTimeout(ult); ult = setTimeout(function () { salvaAula(function (s) { s.lido = Math.max(s.lido || 0, st.lido); }); }, 400); }
+    }, { passive: true });
+    progressoAula();
+  }
+  function marcaQuiz(qi, j, silencio) {
+    var bl = document.querySelector('.qz-i[data-qi="' + qi + '"]'), q = window.PT_D && window.PT_D.q[qi]; if (!bl || !q || bl.classList.contains("r")) return;
+    bl.classList.add("r"); bl.querySelectorAll(".alt").forEach(function (b, k) { b.disabled = true; if (k === q.c) b.classList.add("certa"); else if (k === j) b.classList.add("errada"); });
+    bl.querySelector(".qz-com").innerHTML = '<div class="com ' + (j === q.c ? "ok" : "no") + '"><b>' + (j === q.c ? "Certa!" : "A correta é " + "ABCDE"[q.c] + ".") + "</b><p>" + q.com + "</p></div>";
+    if (silencio) return;
+    var o = LS(); o.dia.q++; if (j === q.c) o.dia.ok++; var r = o.resp[aulaK()] || [0, 0]; r[0]++; if (j === q.c) r[1]++; o.resp[aulaK()] = r; salvaLS(o);
+    salvaAula(function (s) { s.qz = s.qz || {}; s.qz[qi] = j; }); notaQuiz();
+  }
+  function notaQuiz() {
+    var D = window.PT_D, box = document.querySelector(".box.qz"); if (!D || !box) return;
+    var st = ((LS().aula || {})[aulaK()] || {}).qz || {}, n = Object.keys(st).length, ok = Object.keys(st).filter(function (k) { return st[k] === D.q[k].c; }).length, el = box.querySelector(".qz-nota");
+    if (!el) { box.insertAdjacentHTML("beforeend", '<div class="qz-nota" hidden></div>'); el = box.querySelector(".qz-nota"); }
+    if (n < D.q.length) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = "<b>" + ok + " de " + D.q.length + "</b><span>" + (ok === D.q.length ? "Gabaritou. Pode concluir a aula com tranquilidade." : ok >= D.q.length / 2 ? "Bom. Releia os comentários das que errou antes de seguir." : "Vale reler a aula: os comentários mostram onde está o pulo do gato.") + '</span><button class="bt lin" data-qz-refaz>Refazer o teste</button>';
+  }
+  function celebra(c, i) {
+    var x = C[c], a = x.aulas[i - 1], m = x.modulos[a[2]], f = discFeitas(c, a[2]), prox = x.aulas[i] ? { i: i + 1, t: x.aulas[i][0] } : null, fim = f === m.n;
+    var md = document.createElement("div"); md.className = "pt-modal pt";
+    md.innerHTML = '<div class="pt-mcx cel a-' + c + '" role="dialog" aria-modal="true"><div class="cel-ceu">' + constDisc(c, a[2]) + '</div><span class="rot">Aula concluída · +' + LUZ_AULA + ' de luz</span><h2>' + (fim ? "Disciplina <em>fechada</em>." : "Mais uma estrela <em>acesa</em>.") + "</h2>"
+      + "<p>" + esc(m.t) + ": " + f + " de " + m.n + " aulas. " + (noites() > 1 ? "Você está há " + pl(noites(), "noite") + " seguidas estudando." : "Volte amanhã para começar uma sequência.") + "</p>"
+      + '<div class="pt-acoes">' + (fim ? '<a class="bt" href="' + R + "certificado/?d=" + m.slug + '">Ver o certificado</a>' : prox ? '<a class="bt" href="' + aulaUrl(c, prox.i) + '">Próxima aula →</a>' : "")
+      + '<a class="bt lin" href="' + R + "questoes/?aula=" + ka(c, i) + '">Fazer questões</a><button class="bt lin" data-fecha>Ficar aqui</button></div></div>';
+    document.body.appendChild(md); setTimeout(function () { md.classList.add("on"); }, 20);
+  }
+
+  // ---------- Fórmulas e conceitos (glossário montado com os flashcards das aulas)
+  function glossario() {
+    trilha([["Início", R], ["Estudo"], ["Fórmulas e conceitos"]]);
+    main.innerHTML = '<p class="vazio">Carregando…</p>';
+    banco().then(function (b) {
+      var L = [];
+      ORD.forEach(function (c) { C[c].aulas.forEach(function (a, i) { var k = ka(c, i + 1); if (b[k]) b[k].cards.forEach(function (cd) { L.push({ c: c, k: k, mi: a[2], f: cd.f, v: cd.v, q: norm(cd.f + " " + cd.v.replace(/\\[a-z]+/g, " ") + " " + a[0]) }); }); }); });
+      var h = '<div class="pt-topo"><div><h2>Fórmulas e conceitos</h2><p>' + L.length + " definições e fórmulas das aulas, para consultar rápido na hora do exercício. Cada uma leva à aula de onde veio.</p></div></div>"
+        + '<div class="gl-bar"><label class="busca"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="gl-q" placeholder="Ex.: derivada, Kepler, entropia, Gauss…" autocomplete="off"></label>'
+        + '<div class="filtros"><button class="on" data-gl="">Todas</button>' + ORD.map(function (c) { return '<button class="a-' + c + '" data-gl="' + c + '"><i class="dot"></i>' + esc(C[c].area) + "</button>"; }).join("") + '</div></div><div id="gl-l"></div>';
+      main.innerHTML = h;
+      var fc = "", ini = QS.get("q") || "";
+      function lista() {
+        var q = norm(document.getElementById("gl-q").value.trim()), R_ = L.filter(function (x) { return (!fc || x.c === fc) && (!q || x.q.indexOf(q) >= 0); }), grp = {}, ordem = [];
+        R_.forEach(function (x) { var g = x.c + ":" + x.mi; if (!grp[g]) { grp[g] = []; ordem.push(g); } grp[g].push(x); });
+        document.getElementById("gl-l").innerHTML = (R_.length ? '<p class="gl-n">' + pl(R_.length, "resultado") + "</p>" : '<p class="vazio">Nada encontrado. Tente outra palavra.</p>')
+          + ordem.slice(0, 40).map(function (g) { var p = g.split(":"), m = C[p[0]].modulos[+p[1]]; return '<section class="gl-g a-' + p[0] + '"><h3><i class="dot"></i>' + esc(m.t) + "<small>" + pl(grp[g].length, "item", "itens") + '</small></h3><dl>'
+            + grp[g].slice(0, q ? 60 : 12).map(function (x) { var pp = x.k.split("-"); return '<div class="gl-i"><dt>' + x.f + "</dt><dd>" + x.v + '<a href="' + aulaUrl(pp[0], ki(x.k)) + '">' + esc(aulaNome(x.k)) + " →</a></dd></div>"; }).join("")
+            + (!q && grp[g].length > 12 ? '<p class="gl-mais">+' + (grp[g].length - 12) + ' nesta disciplina · use a busca</p>' : "") + "</dl></section>"; }).join("");
+      }
+      document.getElementById("gl-q").value = ini;
+      main.addEventListener("input", function (e) { if (e.target.id === "gl-q") lista(); });
+      main.querySelector(".filtros").addEventListener("click", function (e) { var bb = e.target.closest("[data-gl]"); if (!bb) return; fc = bb.getAttribute("data-gl"); this.querySelectorAll("button").forEach(function (z) { z.classList.toggle("on", z === bb); }); lista(); });
+      lista();
+    }).catch(erro);
+  }
+
+  // ---------- modo foco (pomodoro de 25 min, vale entre aulas: fica no localStorage)
+  var FOCO_T = 0;
+  function foco(alterna) {
+    var b = document.querySelector("[data-foco]"); if (!b) return;
+    var fim = +(localStorage.getItem("pt_foco") || 0);
+    if (alterna) { if (fim > Date.now()) { if (!confirm("Parar o foco agora?")) return; fim = 0; } else fim = Date.now() + 25 * 60000; localStorage.setItem("pt_foco", fim); }
+    clearInterval(FOCO_T);
+    function tic() {
+      var r = fim - Date.now();
+      if (r <= 0) {
+        b.classList.remove("on"); b.innerHTML = "<i>◷</i> Foco 25 min";
+        if (fim) { localStorage.removeItem("pt_foco"); clearInterval(FOCO_T); fim = 0; toast("Pomodoro feito. Levanta, bebe água: 5 min de pausa."); document.title = document.title.replace(/^\(\d+:\d+\) /, ""); }
+        return;
+      }
+      var mm = Math.floor(r / 60000), ss = Math.floor(r % 60000 / 1000), t = mm + ":" + (ss < 10 ? "0" : "") + ss;
+      b.classList.add("on"); b.innerHTML = "<i>◷</i> " + t;
+      document.title = "(" + t + ") " + document.title.replace(/^\(\d+:\d+\) /, "");
+    }
+    tic(); if (fim > Date.now()) FOCO_T = setInterval(tic, 1000);
+  }
+
+  // ---------- formulário e lista de exercícios da disciplina (16/12)
+  function formulario() {
+    var c = B.getAttribute("data-curso"), mi = +B.getAttribute("data-mod"), m = C[c].modulos[mi], x = C[c];
+    trilha([["Início", R], ["Disciplinas", R + "disciplinas/"], [m.t, discUrl(c, mi)], ["Formulário e lista"]]);
+    main.innerHTML = '<div class="pt-topo fo-topo a-' + c + '"><div><span class="rot"><i class="dot"></i>' + esc(x.area) + " · " + esc(m.nivel) + "</span><h2>" + esc(m.t) + '</h2><p>Todas as fórmulas da disciplina numa página e a lista com os exercícios das ' + pl(m.n, "aula") + '. Imprima ou salve em PDF para estudar longe da tela.</p></div><div class="pt-acoes"><button class="bt" onclick="window.print()">Imprimir ou salvar PDF</button><a class="bt lin" href="#lista">Ir para a lista</a></div></div>';
+    var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
+  }
+
+  // ---------- certificado de disciplina (para imprimir ou salvar em PDF)
+  function certificado() {
+    trilha([["Início", R], ["Conquistas", R + "conquistas/"], ["Certificado"]]);
+    var sl = QS.get("d"), d = DISC.filter(function (x) { return x.m.slug === sl; })[0];
+    var prontas = DISC.filter(function (x) { return discFeitas(x.c, x.mi) === x.m.n; });
+    if (!d) {
+      main.innerHTML = '<div class="pt-topo"><div><h2>Certificados</h2><p>Cada disciplina terminada gera um certificado de conclusão (versão de teste, sem valor oficial).</p></div></div>'
+        + (prontas.length ? '<div class="discs">' + prontas.map(function (x) { return '<a class="cert-l a-' + x.c + '" href="?d=' + x.m.slug + '"><span class="rot"><i class="dot"></i>' + esc(C[x.c].area) + "</span><b>" + esc(x.m.t) + "</b><small>Ver certificado →</small></a>"; }).join("") + "</div>"
+          : '<p class="vazio">Você ainda não fechou nenhuma disciplina. Termine todas as aulas de uma delas para liberar o primeiro certificado.</p>');
+      return;
+    }
+    var f = discFeitas(d.c, d.mi), aulas = C[d.c].aulas.slice(d.m.ini - 1, d.m.ini - 1 + d.m.n), min = aulas.reduce(function (s, a) { return s + a[1]; }, 0);
+    if (f < d.m.n) { main.innerHTML = '<div class="pt-msg"><h2>Quase <em>lá</em></h2><p>Faltam ' + pl(d.m.n - f, "aula") + " de " + esc(d.m.t) + ' para liberar este certificado.</p><a class="bt" href="' + discUrl(d.c, d.mi) + '">Voltar à disciplina</a></div>'; return; }
+    var datas = []; for (var i = d.m.ini; i < d.m.ini + d.m.n; i++) datas.push(ST.prog.aulas[ka(d.c, i)]); datas.sort();
+    var dt = new Date(datas[datas.length - 1] + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" }), cod = (eu.uid.slice(0, 4) + "-" + d.m.slug.slice(0, 4) + "-" + datas[datas.length - 1].replace(/-/g, "")).toUpperCase();
+    main.innerHTML = '<div class="cert a-' + d.c + '"><div class="cert-in"><img src="' + B.getAttribute("data-site") + 'img/logo_simbolo.png" alt="" class="cert-logo"><span class="rot">Certificado de conclusão</span>'
+      + '<p class="cert-p">Certificamos que</p><h2>' + esc(eu.displayName || "Aluno") + "</h2><p class=\"cert-p\">concluiu a disciplina</p><h3>" + esc(d.m.t) + "</h3>"
+      + '<p class="cert-d">' + esc(C[d.c].nome) + " · " + esc(d.m.nivel) + " · " + pl(d.m.n, "aula") + " · " + dur(min) + " de estudo</p>"
+      + '<div class="cert-pe"><div><b>' + dt + '</b><small>data de conclusão</small></div><div class="cert-ceu">' + constDisc(d.c, d.mi) + '</div><div><b>' + cod + '</b><small>código</small></div></div>'
+      + '<p class="cert-av">Monitoria Exatas do Estrela Negra · versão de teste, sem valor de certificado oficial</p></div></div>'
+      + '<div class="pt-acoes cert-ac"><button class="bt" onclick="window.print()">Imprimir ou salvar em PDF</button><a class="bt lin" href="' + discUrl(d.c, d.mi) + '">Voltar à disciplina</a></div>';
+  }
+
+  // ---------- Laboratório (16/12): vitrine em cartões; um simulador aberto por vez, com link direto (?sim=)
+  var SIM_AREA = { lancamento: "Física", oscilador: "Física", rc: "Física", fenda: "Física", campo: "Física", ondas: "Física", relogio: "Física", kepler: "Astronomia", corponegro: "Astronomia", derivada: "Matemática", riemann: "Matemática" };
+  function laboratorio() {
+    trilha([["Início", R], ["Estudo"], ["Laboratório"]]);
+    var areas = [], aberto = QS.get("sim");
+    var h = '<div class="pt-cab"><span class="rot">Estudo</span><h1>Laboratório virtual</h1><p>Mexa nos parâmetros e veja a física e a matemática acontecerem. Os simuladores Estrela Negra são feitos aqui; os do PhET vêm da Universidade do Colorado. Dentro das aulas, cada simulador aparece na aula certa.</p></div>';
+    h += '<h2 class="lab-sec">Simuladores Estrela Negra <small>' + SIMS_EN.length + '</small></h2><nav class="lab-f" id="lab-fe"><button class="on" data-fe="">Todos</button>' + ["Física", "Matemática", "Astronomia"].map(function (a) { return '<button data-fe="' + a + '">' + a + "</button>"; }).join("") + "</nav>"
+      + '<div class="sims-g">' + SIMS_EN.map(function (x) { return '<button class="sim-c' + (x.id === aberto ? " on" : "") + '" data-abre-sim="' + x.id + '" data-a="' + (SIM_AREA[x.id] || "Física") + '"><span class="sim-ic"><img src="' + R + "sims/capa/" + x.id + '.svg" alt="" loading="lazy" onerror="this.remove()"></span><span class="rot">' + (SIM_AREA[x.id] || "Física") + "</span><b>" + esc(x.t) + "</b><small>" + esc(x.d) + "</small></button>"; }).join("") + "</div>"
+      + '<div id="sim-v"></div>';
+    PHET.forEach(function (p) { if (areas.indexOf(p[2]) < 0) areas.push(p[2]); });
+    h += '<h2 class="lab-sec">PhET <small>' + PHET.length + '</small></h2><nav class="lab-f" id="lab-fp"><button class="on" data-f="">Todas</button>' + areas.map(function (a) { return '<button data-f="' + esc(a) + '">' + esc(a) + "</button>"; }).join("") + "</nav>";
+    h += '<div class="lab-grade">' + PHET.map(function (p) { return '<article class="lab-card" data-a="' + esc(p[2]) + '"><span class="rot">' + esc(p[2]) + "</span><b>" + esc(p[1]) + '</b><div class="lab-acoes"><a class="bt" href="' + phetUrl(p[0]) + '" target="_blank" rel="noopener">Abrir ↗</a></div></article>'; }).join("") + "</div>";
+    h += '<p class="lab-cred">Simulações PhET: <a href="https://phet.colorado.edu/pt_BR/" target="_blank" rel="noopener">PhET Interactive Simulations</a>, Universidade do Colorado Boulder, licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY 4.0</a>.</p>';
+    main.innerHTML = h; if (lado) lado.innerHTML = "";
+    document.getElementById("lab-fp").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-f]"); if (!b) return; var f = b.getAttribute("data-f");
+      this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      main.querySelectorAll(".lab-card").forEach(function (c) { c.hidden = !!f && c.getAttribute("data-a") !== f; });
+    });
+    document.getElementById("lab-fe").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-fe]"); if (!b) return; var f = b.getAttribute("data-fe");
+      this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      main.querySelectorAll(".sim-c").forEach(function (c) { c.hidden = !!f && c.getAttribute("data-a") !== f; });
+    });
+    if (aberto) abreSim(aberto, true);
+  }
+  function abreSim(id, inicial) {
+    var x = SIMS_EN.filter(function (s) { return s.id === id; })[0], v = document.getElementById("sim-v"); if (!x || !v) return;
+    document.querySelectorAll(".sim-c").forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-abre-sim") === id); });
+    var aulas = []; ORD.forEach(function (c) { C[c].aulas.forEach(function (a, i) { if (x.k.test(a[0])) aulas.push('<a href="' + aulaUrl(c, i + 1) + '">' + esc(a[0]) + "</a>"); }); });
+    v.innerHTML = simCaixa(x) + (aulas.length ? '<p class="sim-aulas"><span>Usado nas aulas:</span>' + aulas.slice(0, 6).join("") + "</p>" : "");
+    var sc = v.querySelector(".sm-cab"); sc.insertAdjacentHTML("beforeend", '<button class="sm-x" data-fecha-sim aria-label="Fechar simulador">Fechar ✕</button>');
+    montaSims(v);
+    if (!inicial) history.replaceState(null, "", "?sim=" + id);
+    setTimeout(function () { v.scrollIntoView({ behavior: inicial ? "auto" : "smooth", block: "start" }); }, 60);
+  }
+
+  // ---------- navegação de baixo no celular (as 4 páginas mais usadas + "Mais", que abre o menu inteiro)
+  function navCelular() {
+    if (document.getElementById("pt-bnav")) return;
+    var it = [["inicio", "", "Início"], ["disciplinas", "disciplinas/", "Estudar"], ["questoes", "questoes/", "Questões"], ["flashcards", "flashcards/", "Revisar"]];
+    var ic = { inicio: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", disciplinas: "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4", questoes: "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z", flashcards: "M3 7h13v13H3zM8 4h13v13", mais: "M4 7h16M4 12h16M4 17h16" };
+    var atual = { aula: "disciplinas", disciplina: "disciplinas", trilhas: "disciplinas", plano: "disciplinas" }[PG] || PG;
+    var h = it.map(function (x) { return '<a href="' + R + x[1] + '" class="' + (atual === x[0] ? "on" : "") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ic[x[0]] + '"/></svg><span>' + x[2] + "</span></a>"; }).join("")
+      + '<button data-mais><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ic.mais + '"/></svg><span>Mais</span></button>';
+    document.body.insertAdjacentHTML("beforeend", '<nav class="pt-bnav pt" id="pt-bnav" aria-label="Atalhos">' + h + '</nav><div class="pt-gaveta pt" id="pt-gaveta" hidden><div class="pt-gaveta-in"><div class="pt-gaveta-cab"><b>Menu</b><button data-mais aria-label="Fechar">✕</button></div>' + (document.querySelector(".pt-nav") || { innerHTML: "" }).innerHTML + "</div></div>");
+  }
+
   function desenha() {
     desenhaBarra();
     var grid = document.querySelector(".pt-grid");
     if (!eu) { lado.innerHTML = ""; grid.classList.add("so"); trilha([["Entrar"]]); return gate(); }
     if (PG === "aula") grid.classList.remove("so");
-    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, trilhas: trilhas, desempenho: desempenho, questoes: questoes, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, laboratorio: laboratorio, conquistas: conquistas }[PG] || inicio)();
+    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, trilhas: trilhas, desempenho: desempenho, questoes: questoes, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, laboratorio: laboratorio, conquistas: conquistas, glossario: glossario, certificado: certificado, formulario: formulario }[PG] || inicio)();
+    navCelular();
   }
 
   document.addEventListener("keydown", function (ev) {
@@ -915,12 +1218,22 @@
     if (ev.target.closest("[data-virar]")) { document.querySelector(".fc").classList.add("v"); document.querySelector(".fc-bt").hidden = false; return; }
     if ((z = ev.target.closest("[data-nota]"))) return nota(+z.getAttribute("data-nota"));
     if ((z = ev.target.closest(".cd"))) { z.classList.toggle("v"); return; }
-    if ((z = ev.target.closest(".alt[data-qa]"))) {
-      var bl = z.closest(".qz-i"), qi = +bl.getAttribute("data-qi"), q = window.PT_D.q[qi], j = +z.getAttribute("data-qa"); if (bl.classList.contains("r")) return;
-      bl.classList.add("r"); bl.querySelectorAll(".alt").forEach(function (b, k) { b.disabled = true; if (k === q.c) b.classList.add("certa"); else if (k === j) b.classList.add("errada"); });
-      bl.querySelector(".qz-com").innerHTML = '<div class="com ' + (j === q.c ? "ok" : "no") + '"><b>' + (j === q.c ? "Certa!" : "A correta é " + "ABCDE"[q.c] + ".") + "</b><p>" + q.com + "</p></div>";
-      var o = LS(); o.dia.q++; if (j === q.c) o.dia.ok++; var r = o.resp[AC + "-" + AI] || [0, 0]; r[0]++; if (j === q.c) r[1]++; o.resp[AC + "-" + AI] = r; salvaLS(o); return;
-    }
+    if ((z = ev.target.closest(".alt[data-qa]"))) return marcaQuiz(+z.closest(".qz-i").getAttribute("data-qi"), +z.getAttribute("data-qa"));
+    // 16/12: boas-vindas, desafio, aula guiada, laboratório e menu do celular
+    if ((z = ev.target.closest("[data-ob]"))) { document.querySelectorAll("[data-ob]").forEach(function (b) { b.classList.toggle("on", b === z); }); document.querySelector("[data-ob-ok]").disabled = false; return; }
+    if ((z = ev.target.closest("[data-obm]"))) { document.querySelectorAll("[data-obm]").forEach(function (b) { b.classList.toggle("on", b === z); }); return; }
+    if (ev.target.closest("[data-ob-ok]")) { var oo = LS(), ob = document.querySelector("[data-ob].on"), om = document.querySelector("[data-obm].on"); oo.perfil = { obj: ob.getAttribute("data-ob"), d: dia() }; oo.meta = om ? +om.getAttribute("data-obm") : 30; salvaLS(oo); fechaModal(); toast("Pronto: plano ajustado ✦"); return desenha(); }
+    if (ev.target.closest("[data-ob-pula]")) { var op = LS(); op.pulouOb = 1; salvaLS(op); return fechaModal(); }
+    if (ev.target.closest("[data-ob-abre]")) return onboarding(true);
+    if (ev.target.closest("[data-fecha]") || ev.target.classList.contains("pt-modal")) return fechaModal();
+    if ((z = ev.target.closest("[data-dz]"))) return respondeDesafio(+z.getAttribute("data-dz"));
+    if ((z = ev.target.closest("[data-exr]"))) { var bx = z.closest("[data-ex]"), ei = +bx.getAttribute("data-ex"), ev_ = +z.getAttribute("data-exr"); bx.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === z); b.classList.toggle("no", b === z && !ev_); }); return salvaAula(function (s_) { s_.ex = s_.ex || {}; s_.ex[ei] = ev_; }); }
+    if (ev.target.closest("[data-qz-refaz]")) { salvaAula(function (s_) { s_.qz = {}; }); var dq = document.getElementById("pt-dados"); if (dq) { extrasAula(); notaQuiz(); } return; }
+    if ((z = ev.target.closest("[data-abre-sim]"))) return abreSim(z.getAttribute("data-abre-sim"));
+    if (ev.target.closest("[data-fecha-sim]")) { document.getElementById("sim-v").innerHTML = ""; document.querySelectorAll(".sim-c.on").forEach(function (c) { c.classList.remove("on"); }); history.replaceState(null, "", location.pathname); return; }
+    if (ev.target.closest("[data-mais]")) { var gv = document.getElementById("pt-gaveta"); gv.hidden = !gv.hidden; document.body.classList.toggle("sem-rolar", !gv.hidden); return; }
+    if (ev.target.id === "pt-gaveta") { ev.target.hidden = true; document.body.classList.remove("sem-rolar"); return; }
+    if (ev.target.closest("[data-foco]")) return foco(true);
     var fb = ev.target.closest("[data-filtro]");
     if (fb) { document.querySelectorAll(".filtros [data-filtro]").forEach(function (b) { b.classList.toggle("on", b === fb); }); return filtra(); }
     var t = ev.target.closest("[data-entrar],[data-comprar],[data-concluir],[data-apagar],[data-sair]"); if (!t) return;
@@ -930,6 +1243,11 @@
     else if (t.hasAttribute("data-apagar")) apagar();
     else if (t.hasAttribute("data-sair")) auth.signOut();
   });
+  var notaT = 0;
+  document.addEventListener("input", function (ev) {
+    if (ev.target.id === "pt-nota") { clearTimeout(notaT); var v = ev.target.value; notaT = setTimeout(function () { salvaAula(function (s_) { s_.nota = v; }); var st = document.getElementById("pt-nota-s"); if (st) st.textContent = "Salvo"; }, 500); }
+  });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { fechaModal(); var gv = document.getElementById("pt-gaveta"); if (gv && !gv.hidden) { gv.hidden = true; document.body.classList.remove("sem-rolar"); } } });
   document.addEventListener("input", function (ev) { if (ev.target.id === "pt-busca") filtra(); if (ev.target.id === "pt-busca-g") buscaG(ev.target.value); });
   document.addEventListener("focusout", function (ev) { if (ev.target.id === "pt-busca-g") setTimeout(function () { document.getElementById("pt-busca-r").hidden = true; }, 200); });
 })();

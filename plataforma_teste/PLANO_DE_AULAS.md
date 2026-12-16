@@ -59,73 +59,74 @@ Monitoria de física do básico ao fim da graduação: mecânica, ondas, termodi
 - **FIS-M5-A36** · Interferência: Young, filmes finos e o interferômetro de Michelson · 30 min · leitura: Halliday/Resnick/Walker, Fundamentos de Física, vol. 4, cap. 35 (módulos 35-1 a 35-5); Hecht, Optics, cap. 9 (9.3 a 9.8); Nussenzveig, Curso de Física Básica, vol. 4, capítulo de interferência.
 - **FIS-M5-A37** · Difração: fenda simples, rede, critério de Rayleigh e resolução de telescópios · 30 min · leitura: Halliday/Resnick/Walker, Fundamentos de Física, vol. 4, cap. 36 (módulos 36-1 a 36-6); Hecht, Optics, cap. 10 (10.2); Nussenzveig, Curso de Física Básica, vol. 4, capítulo de difração.
 - **FIS-M5-A38** · Polarização: lei de Malus, ângulo de Brewster e birrefringência · 28 min · leitura: Halliday/Resnick/Walker, Fundamentos de Física, vol. 4, cap. 33 (módulos 33-4 e 33-7); Hecht, Optics, cap. 8; Nussenzveig, Curso de Física Básica, vol. 4, capítulo de polarização.
-- **FIS-M5-A39** · Óptica e astronomia: espectrógrafos, óptica adaptativa e interferometria · 30 min · leitura: Carroll & Ostlie, An Introduction to Modern Astrophysics, cap. 6 (telescópios); Hecht, Optics, caps. 9 e 10; Halliday/Resnick/Walker, Fundamentos de Física, vol. 4, cap. 36 (módulo 36-6).
+- **FIS-M5-A39** · Lasers e fibras ópticas: emissão estimulada, coerência e guias de onda · 28 min · leitura: Hecht, Optics, cap. 13 (13.1, lasers) e cap. 12 (coerência), seção 5.6 (fibras); Halliday/Resnick/Walker, Fundamentos de Física, vol. 4, cap. 40 (módulo do laser) e cap. 33 (reflexão interna total).
+- **FIS-M5-A40** · Óptica e astronomia: espectrógrafos, óptica adaptativa e interferometria · 30 min · leitura: Carroll & Ostlie, An Introduction to Modern Astrophysics, cap. 6 (telescópios); Hecht, Optics, caps. 9 e 10; Halliday/Resnick/Walker, Fundamentos de Física, vol. 4, cap. 36 (módulo 36-6).
 
 ### Disciplina 6 · Física experimental (1º e 2º ano)
 
-- **FIS-M6-A40** · Medidas e incertezas · 28 min · leitura: Taylor, An Introduction to Error Analysis, caps. 2 a 4; Vuolo, Fundamentos da Teoria de Erros, caps. sobre incertezas e propagação.
-- **FIS-M6-A41** · Gráficos, linearização e método dos mínimos quadrados · 28 min · leitura: Taylor, An Introduction to Error Analysis, cap. 8 (ajuste por mínimos quadrados) e cap. 12 (teste de qui-quadrado).
-- **FIS-M6-A42** · O relatório científico · 24 min · leitura: Taylor, An Introduction to Error Analysis, cap. 2 (seções 2.5 a 2.8: discrepância e comparação de valores).
-- **FIS-M6-A43** · Laboratório de mecânica: pêndulo, plano inclinado e colisões · 30 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, cap. 9 (colisões) e vol. 2, cap. 15 (pêndulos).
-- **FIS-M6-A44** · Laboratório de oscilações e ondas: MHS com sensor, corda vibrante e tubo ressonante · 30 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 2, caps. 15 (oscilações), 16 (ondas estacionárias) e 17 (tubos sonoros).
-- **FIS-M6-A45** · Laboratório de termodinâmica: calorimetria, lei dos gases e equivalente mecânico do calor · 30 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 2, caps. 18 (calor e primeira lei) e 19 (gases ideais).
-- **FIS-M6-A46** · Instrumentos e circuitos: multímetro, osciloscópio, circuito RC e ponte de Wheatstone · 30 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 3, caps. 26 (resistência) e 27 (circuitos, amperímetro e voltímetro, circuitos RC).
-- **FIS-M6-A47** · Laboratório de eletromagnetismo: campo de bobina com sensor Hall, indução e razão e/m · 30 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 3, caps. 28 (descoberta do elétron e efeito Hall), 29 (campo de bobina) e 30 (indução).
+- **FIS-M6-A41** · Medidas e incertezas · 28 min · leitura: Taylor, An Introduction to Error Analysis, caps. 2 a 4; Vuolo, Fundamentos da Teoria de Erros, caps. sobre incertezas e propagação.
+- **FIS-M6-A42** · Gráficos, linearização e método dos mínimos quadrados · 28 min · leitura: Taylor, An Introduction to Error Analysis, cap. 8 (ajuste por mínimos quadrados) e cap. 12 (teste de qui-quadrado).
+- **FIS-M6-A43** · O relatório científico · 24 min · leitura: Taylor, An Introduction to Error Analysis, cap. 2 (seções 2.5 a 2.8: discrepância e comparação de valores).
+- **FIS-M6-A44** · Laboratório de mecânica: pêndulo, plano inclinado e colisões · 30 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, cap. 9 (colisões) e vol. 2, cap. 15 (pêndulos).
+- **FIS-M6-A45** · Laboratório de oscilações e ondas: MHS com sensor, corda vibrante e tubo ressonante · 30 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 2, caps. 15 (oscilações), 16 (ondas estacionárias) e 17 (tubos sonoros).
+- **FIS-M6-A46** · Laboratório de termodinâmica: calorimetria, lei dos gases e equivalente mecânico do calor · 30 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 2, caps. 18 (calor e primeira lei) e 19 (gases ideais).
+- **FIS-M6-A47** · Instrumentos e circuitos: multímetro, osciloscópio, circuito RC e ponte de Wheatstone · 30 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 3, caps. 26 (resistência) e 27 (circuitos, amperímetro e voltímetro, circuitos RC).
+- **FIS-M6-A48** · Laboratório de eletromagnetismo: campo de bobina com sensor Hall, indução e razão e/m · 30 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 3, caps. 28 (descoberta do elétron e efeito Hall), 29 (campo de bobina) e 30 (indução).
 
 ### Disciplina 7 · Circuitos elétricos (2º e 3º ano)
 
-- **FIS-M7-A48** · Grandezas elétricas, leis de Kirchhoff e associações · 28 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 1 e 2 (Conceitos básicos; Leis básicas).
-- **FIS-M7-A49** · Análise nodal e análise de malhas · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 3 (Métodos de análise).
-- **FIS-M7-A50** · Teoremas de Thévenin, Norton e superposição · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 4 (Teoremas de circuitos).
-- **FIS-M7-A51** · Capacitores, indutores e circuitos de 1ª ordem · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 6 (Capacitores e indutores) e cap. 7 (Circuitos de primeira ordem).
-- **FIS-M7-A52** · Circuitos de 2ª ordem: RLC e amortecimento · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 8 (Circuitos de segunda ordem).
-- **FIS-M7-A53** · Regime senoidal e fasores · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 9 (Senoides e fasores) e cap. 10 (Análise em regime estacionário senoidal).
-- **FIS-M7-A54** · Potência em CA e fator de potência · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 11 (Análise de potência em CA).
-- **FIS-M7-A55** · Resposta em frequência, filtros e amplificador operacional · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 5 (Amplificadores operacionais) e cap. 14 (Resposta de frequência).
+- **FIS-M7-A49** · Grandezas elétricas, leis de Kirchhoff e associações · 28 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 1 e 2 (Conceitos básicos; Leis básicas).
+- **FIS-M7-A50** · Análise nodal e análise de malhas · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 3 (Métodos de análise).
+- **FIS-M7-A51** · Teoremas de Thévenin, Norton e superposição · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 4 (Teoremas de circuitos).
+- **FIS-M7-A52** · Capacitores, indutores e circuitos de 1ª ordem · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 6 (Capacitores e indutores) e cap. 7 (Circuitos de primeira ordem).
+- **FIS-M7-A53** · Circuitos de 2ª ordem: RLC e amortecimento · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 8 (Circuitos de segunda ordem).
+- **FIS-M7-A54** · Regime senoidal e fasores · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 9 (Senoides e fasores) e cap. 10 (Análise em regime estacionário senoidal).
+- **FIS-M7-A55** · Potência em CA e fator de potência · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 11 (Análise de potência em CA).
+- **FIS-M7-A56** · Resposta em frequência, filtros e amplificador operacional · 30 min · leitura: Alexander & Sadiku, Fundamentos de Circuitos Elétricos, cap. 5 (Amplificadores operacionais) e cap. 14 (Resposta de frequência).
 
 ### Disciplina 8 · Termodinâmica (2º ano)
 
-- **FIS-M8-A56** · Sistemas, propriedades e estado · 25 min · leitura: Çengel & Boles, Termodinâmica, cap. 1 (Introdução e conceitos básicos) e cap. 2, seções 2.1–2.2; Moran & Shapiro, cap. 1.
-- **FIS-M8-A57** · Substâncias puras, tabelas de vapor e gás ideal · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 3 (Propriedades das substâncias puras); Borgnakke & Sonntag, cap. 2.
-- **FIS-M8-A58** · Primeira lei para sistemas fechados · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 4 (Análise energética de sistemas fechados); Moran & Shapiro, cap. 2 e seções 3.8–3.12.
-- **FIS-M8-A59** · Primeira lei para volumes de controle: bocais, turbinas e trocadores · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 5 (Análise de massa e energia de volumes de controle); Moran & Shapiro, cap. 4.
-- **FIS-M8-A60** · Segunda lei, ciclo de Carnot e eficiência · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 6 (A segunda lei da termodinâmica); Moran & Shapiro, cap. 5.
-- **FIS-M8-A61** · Entropia e processos isentrópicos · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 7 (Entropia); Moran & Shapiro, cap. 6.
-- **FIS-M8-A62** · Ciclos de potência: Rankine, Otto, Diesel e Brayton · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 9 (Ciclos de potência a gás) e cap. 10 (Ciclos de potência a vapor e combinados).
-- **FIS-M8-A63** · Refrigeração, bombas de calor e exergia · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 11 (Ciclos de refrigeração) e cap. 8 (Exergia); Moran & Shapiro, caps. 10 e 7.
+- **FIS-M8-A57** · Sistemas, propriedades e estado · 25 min · leitura: Çengel & Boles, Termodinâmica, cap. 1 (Introdução e conceitos básicos) e cap. 2, seções 2.1–2.2; Moran & Shapiro, cap. 1.
+- **FIS-M8-A58** · Substâncias puras, tabelas de vapor e gás ideal · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 3 (Propriedades das substâncias puras); Borgnakke & Sonntag, cap. 2.
+- **FIS-M8-A59** · Primeira lei para sistemas fechados · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 4 (Análise energética de sistemas fechados); Moran & Shapiro, cap. 2 e seções 3.8–3.12.
+- **FIS-M8-A60** · Primeira lei para volumes de controle: bocais, turbinas e trocadores · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 5 (Análise de massa e energia de volumes de controle); Moran & Shapiro, cap. 4.
+- **FIS-M8-A61** · Segunda lei, ciclo de Carnot e eficiência · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 6 (A segunda lei da termodinâmica); Moran & Shapiro, cap. 5.
+- **FIS-M8-A62** · Entropia e processos isentrópicos · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 7 (Entropia); Moran & Shapiro, cap. 6.
+- **FIS-M8-A63** · Ciclos de potência: Rankine, Otto, Diesel e Brayton · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 9 (Ciclos de potência a gás) e cap. 10 (Ciclos de potência a vapor e combinados).
+- **FIS-M8-A64** · Refrigeração, bombas de calor e exergia · 30 min · leitura: Çengel & Boles, Termodinâmica, cap. 11 (Ciclos de refrigeração) e cap. 8 (Exergia); Moran & Shapiro, caps. 10 e 7.
 
 ### Disciplina 9 · Mecânica dos fluidos (3º ano)
 
-- **FIS-M9-A64** · Propriedades dos fluidos e viscosidade · 26 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 2 (Conceitos fundamentais: viscosidade e tensão superficial); Çengel & Cimbala, cap. 2.
-- **FIS-M9-A65** · Estática dos fluidos e forças em superfícies · 28 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 3 (Estática dos fluidos); Brunetti, Mecânica dos Fluidos, cap. 2.
-- **FIS-M9-A66** · Cinemática e equação da continuidade · 25 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 4 (conservação da massa) e cap. 5 (aceleração de uma partícula, função de corrente); Brunetti, cap. 3.
-- **FIS-M9-A67** · Bernoulli e aplicações (Venturi, Pitot) · 28 min · leitura: Çengel & Cimbala, Mecânica dos Fluidos, cap. 5 (equação de Bernoulli e aplicações); Fox et al., cap. 6.
-- **FIS-M9-A68** · Quantidade de movimento em volumes de controle · 28 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 4 (equação da quantidade de movimento para volume de controle); Brunetti, cap. 5.
-- **FIS-M9-A69** · Análise dimensional e semelhança (Reynolds, Buckingham Π) · 27 min · leitura: White, Mecânica dos Fluidos, cap. 5 (Análise dimensional e semelhança); Fox et al., cap. 7.
-- **FIS-M9-A70** · Escoamento em tubos, perda de carga e diagrama de Moody · 30 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 8 (Escoamento interno viscoso e incompressível); Çengel & Cimbala, cap. 8.
-- **FIS-M9-A71** · Camada limite, arrasto e sustentação · 30 min · leitura: Çengel & Cimbala, Mecânica dos Fluidos, cap. 11 (Escoamento externo: arrasto e sustentação); Fox et al., cap. 9.
+- **FIS-M9-A65** · Propriedades dos fluidos e viscosidade · 26 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 2 (Conceitos fundamentais: viscosidade e tensão superficial); Çengel & Cimbala, cap. 2.
+- **FIS-M9-A66** · Estática dos fluidos e forças em superfícies · 28 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 3 (Estática dos fluidos); Brunetti, Mecânica dos Fluidos, cap. 2.
+- **FIS-M9-A67** · Cinemática e equação da continuidade · 25 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 4 (conservação da massa) e cap. 5 (aceleração de uma partícula, função de corrente); Brunetti, cap. 3.
+- **FIS-M9-A68** · Bernoulli e aplicações (Venturi, Pitot) · 28 min · leitura: Çengel & Cimbala, Mecânica dos Fluidos, cap. 5 (equação de Bernoulli e aplicações); Fox et al., cap. 6.
+- **FIS-M9-A69** · Quantidade de movimento em volumes de controle · 28 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 4 (equação da quantidade de movimento para volume de controle); Brunetti, cap. 5.
+- **FIS-M9-A70** · Análise dimensional e semelhança (Reynolds, Buckingham Π) · 27 min · leitura: White, Mecânica dos Fluidos, cap. 5 (Análise dimensional e semelhança); Fox et al., cap. 7.
+- **FIS-M9-A71** · Escoamento em tubos, perda de carga e diagrama de Moody · 30 min · leitura: Fox et al., Introdução à Mecânica dos Fluidos, cap. 8 (Escoamento interno viscoso e incompressível); Çengel & Cimbala, cap. 8.
+- **FIS-M9-A72** · Camada limite, arrasto e sustentação · 30 min · leitura: Çengel & Cimbala, Mecânica dos Fluidos, cap. 11 (Escoamento externo: arrasto e sustentação); Fox et al., cap. 9.
 
 ### Disciplina 10 · Física moderna · Física IV (2º e 3º ano)
 
-- **FIS-M10-A72** · Relatividade restrita · 30 min · leitura: Tipler & Llewellyn, Física Moderna, capítulos de relatividade; Halliday/Resnick/Walker, vol. 4, capítulo de relatividade; Nussenzveig, vol. 4, capítulos finais.
-- **FIS-M10-A73** · Dinâmica relativística e E = mc² · 28 min · leitura: Tipler & Llewellyn, Física Moderna, cap. 2 (Relatividade II); Halliday/Resnick/Walker, vol. 4, cap. 37 (momento e energia); Griffiths, Eletrodinâmica, cap. 12 (mecânica relativística).
-- **FIS-M10-A74** · Corpo negro e efeito fotoelétrico · 28 min · leitura: Tipler & Llewellyn, Física Moderna, capítulo de radiação térmica e fotoelétrico; Eisberg & Resnick, Física Quântica, capítulos 1 e 2; Halliday/Resnick/Walker, vol. 4, capítulo de fótons e ondas de matéria.
-- **FIS-M10-A75** · Átomo de Bohr e espectros · 28 min · leitura: Tipler & Llewellyn, Física Moderna, capítulo do modelo de Bohr; Eisberg & Resnick, Física Quântica, capítulo 4; Halliday/Resnick/Walker, vol. 4, capítulo sobre átomos.
-- **FIS-M10-A76** · Raios X, efeito Compton e criação de pares · 30 min · leitura: Tipler & Llewellyn, Física Moderna, cap. 3 (raios X e efeito Compton) e cap. 4 (espectros de raios X); Eisberg & Resnick, Física Quântica, cap. 2 (fótons).
-- **FIS-M10-A77** · Dualidade onda-partícula e ondas de matéria · 28 min · leitura: Tipler & Llewellyn, Física Moderna, capítulos de propriedades ondulatórias da matéria; Eisberg & Resnick, Física Quântica, capítulos 3 e 5; Griffiths, Mecânica Quântica, capítulo 1.
-- **FIS-M10-A78** · Núcleo e radioatividade · 30 min · leitura: Tipler & Llewellyn, Física Moderna, capítulos de física nuclear; Halliday/Resnick/Walker, vol. 4, capítulo de física nuclear; Eisberg & Resnick, Física Quântica, capítulo 15.
-- **FIS-M10-A79** · Partículas elementares e o Modelo Padrão · 30 min · leitura: Tipler & Llewellyn, Física Moderna, cap. 12 (física de partículas); Halliday/Resnick/Walker, vol. 4, cap. 44 (quarks, léptons e o big bang); Eisberg & Resnick, Física Quântica, caps. 17 e 18.
+- **FIS-M10-A73** · Relatividade restrita · 30 min · leitura: Tipler & Llewellyn, Física Moderna, capítulos de relatividade; Halliday/Resnick/Walker, vol. 4, capítulo de relatividade; Nussenzveig, vol. 4, capítulos finais.
+- **FIS-M10-A74** · Dinâmica relativística e E = mc² · 28 min · leitura: Tipler & Llewellyn, Física Moderna, cap. 2 (Relatividade II); Halliday/Resnick/Walker, vol. 4, cap. 37 (momento e energia); Griffiths, Eletrodinâmica, cap. 12 (mecânica relativística).
+- **FIS-M10-A75** · Corpo negro e efeito fotoelétrico · 28 min · leitura: Tipler & Llewellyn, Física Moderna, capítulo de radiação térmica e fotoelétrico; Eisberg & Resnick, Física Quântica, capítulos 1 e 2; Halliday/Resnick/Walker, vol. 4, capítulo de fótons e ondas de matéria.
+- **FIS-M10-A76** · Átomo de Bohr e espectros · 28 min · leitura: Tipler & Llewellyn, Física Moderna, capítulo do modelo de Bohr; Eisberg & Resnick, Física Quântica, capítulo 4; Halliday/Resnick/Walker, vol. 4, capítulo sobre átomos.
+- **FIS-M10-A77** · Raios X, efeito Compton e criação de pares · 30 min · leitura: Tipler & Llewellyn, Física Moderna, cap. 3 (raios X e efeito Compton) e cap. 4 (espectros de raios X); Eisberg & Resnick, Física Quântica, cap. 2 (fótons).
+- **FIS-M10-A78** · Dualidade onda-partícula e ondas de matéria · 28 min · leitura: Tipler & Llewellyn, Física Moderna, capítulos de propriedades ondulatórias da matéria; Eisberg & Resnick, Física Quântica, capítulos 3 e 5; Griffiths, Mecânica Quântica, capítulo 1.
+- **FIS-M10-A79** · Núcleo e radioatividade · 30 min · leitura: Tipler & Llewellyn, Física Moderna, capítulos de física nuclear; Halliday/Resnick/Walker, vol. 4, capítulo de física nuclear; Eisberg & Resnick, Física Quântica, capítulo 15.
+- **FIS-M10-A80** · Partículas elementares e o Modelo Padrão · 30 min · leitura: Tipler & Llewellyn, Física Moderna, cap. 12 (física de partículas); Halliday/Resnick/Walker, vol. 4, cap. 44 (quarks, léptons e o big bang); Eisberg & Resnick, Física Quântica, caps. 17 e 18.
 
 ### Disciplina 11 · Física avançada: analítica, quântica e estatística (3º e 4º ano)
 
-- **FIS-M11-A80** · Mecânica Lagrangiana e Hamiltoniana · 30 min · leitura: Taylor, Mecânica Clássica, capítulos de cálculo variacional, mecânica lagrangiana e hamiltoniana; Nussenzveig, vol. 1, capítulos de dinâmica; Griffiths, Mecânica Quântica, capítulo 1 (comutadores).
-- **FIS-M11-A81** · Pequenas oscilações e corpo rígido · 30 min · leitura: Taylor, Mecânica Clássica, caps. 10 (rotação de corpos rígidos) e 11 (oscilações acopladas e modos normais); Feynman, Lições de Física, vol. 1, cap. 20 (rotação no espaço).
-- **FIS-M11-A82** · Equação de Schrödinger, poço e oscilador · 30 min · leitura: Griffiths, Mecânica Quântica, capítulos 1 e 2; Eisberg & Resnick, Física Quântica, capítulos 5 e 6; Tipler & Llewellyn, Física Moderna, capítulo da equação de Schrödinger.
-- **FIS-M11-A83** · Formalismo de Dirac, operadores e princípio da incerteza · 30 min · leitura: Griffiths, Mecânica Quântica, cap. 3 (formalismo); Feynman, Lições de Física, vol. 3, caps. 8 (a matriz hamiltoniana) e 20 (operadores).
-- **FIS-M11-A84** · Átomo de hidrogênio e spin · 30 min · leitura: Griffiths, Mecânica Quântica, capítulos 4 e 5; Eisberg & Resnick, Física Quântica, capítulos 7 a 9; Tipler & Llewellyn, Física Moderna, capítulos sobre átomos.
-- **FIS-M11-A85** · Teoria de perturbação independente do tempo · 30 min · leitura: Griffiths, Mecânica Quântica, cap. 6 (teoria de perturbação independente do tempo); Eisberg & Resnick, Física Quântica, cap. 8 (spin e estrutura fina); Tipler & Llewellyn, Física Moderna, cap. 7.
-- **FIS-M11-A86** · Ensemble canônico e função de partição · 30 min · leitura: Salinas, Introdução à Física Estatística, capítulos sobre o ensemble canônico; Halliday/Resnick/Walker, vol. 2, capítulos de teoria cinética e entropia; Tipler & Llewellyn, Física Moderna, capítulo de física estatística.
-- **FIS-M11-A87** · Estatísticas quânticas · 30 min · leitura: Salinas, Introdução à Física Estatística, capítulos de gases quânticos; Eisberg & Resnick, Física Quântica, capítulos 11 e 12; Griffiths, Mecânica Quântica, capítulo 5 (partículas idênticas e gases quânticos).
+- **FIS-M11-A81** · Mecânica Lagrangiana e Hamiltoniana · 30 min · leitura: Taylor, Mecânica Clássica, capítulos de cálculo variacional, mecânica lagrangiana e hamiltoniana; Nussenzveig, vol. 1, capítulos de dinâmica; Griffiths, Mecânica Quântica, capítulo 1 (comutadores).
+- **FIS-M11-A82** · Pequenas oscilações e corpo rígido · 30 min · leitura: Taylor, Mecânica Clássica, caps. 10 (rotação de corpos rígidos) e 11 (oscilações acopladas e modos normais); Feynman, Lições de Física, vol. 1, cap. 20 (rotação no espaço).
+- **FIS-M11-A83** · Equação de Schrödinger, poço e oscilador · 30 min · leitura: Griffiths, Mecânica Quântica, capítulos 1 e 2; Eisberg & Resnick, Física Quântica, capítulos 5 e 6; Tipler & Llewellyn, Física Moderna, capítulo da equação de Schrödinger.
+- **FIS-M11-A84** · Formalismo de Dirac, operadores e princípio da incerteza · 30 min · leitura: Griffiths, Mecânica Quântica, cap. 3 (formalismo); Feynman, Lições de Física, vol. 3, caps. 8 (a matriz hamiltoniana) e 20 (operadores).
+- **FIS-M11-A85** · Átomo de hidrogênio e spin · 30 min · leitura: Griffiths, Mecânica Quântica, capítulos 4 e 5; Eisberg & Resnick, Física Quântica, capítulos 7 a 9; Tipler & Llewellyn, Física Moderna, capítulos sobre átomos.
+- **FIS-M11-A86** · Teoria de perturbação independente do tempo · 30 min · leitura: Griffiths, Mecânica Quântica, cap. 6 (teoria de perturbação independente do tempo); Eisberg & Resnick, Física Quântica, cap. 8 (spin e estrutura fina); Tipler & Llewellyn, Física Moderna, cap. 7.
+- **FIS-M11-A87** · Ensemble canônico e função de partição · 30 min · leitura: Salinas, Introdução à Física Estatística, capítulos sobre o ensemble canônico; Halliday/Resnick/Walker, vol. 2, capítulos de teoria cinética e entropia; Tipler & Llewellyn, Física Moderna, capítulo de física estatística.
+- **FIS-M11-A88** · Estatísticas quânticas · 30 min · leitura: Salinas, Introdução à Física Estatística, capítulos de gases quânticos; Eisberg & Resnick, Física Quântica, capítulos 11 e 12; Griffiths, Mecânica Quântica, capítulo 5 (partículas idênticas e gases quânticos).
 
 **Livros:**
 
@@ -168,92 +169,96 @@ Monitoria de matemática do pré-cálculo ao fim da graduação: cálculo, álge
 - **MAT-M2-A12** · Prismas e cilindros · 25 min · leitura: Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 10 (Geometria Espacial), capítulos de prisma e cilindro, incluindo o princípio de Cavalieri.
 - **MAT-M2-A13** · Pirâmides e cones · 25 min · leitura: Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 10, capítulos de pirâmide, cone e troncos.
 - **MAT-M2-A14** · Esfera e sólidos inscritos · 25 min · leitura: Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 10, capítulos de esfera e de inscrição e circunscrição de sólidos.
+- **MAT-M2-A15** · Geometria analítica: ponto, reta e distâncias · 28 min · leitura: Iezzi, Fundamentos de Matemática Elementar vol. 7 (Geometria Analítica), capítulos de coordenadas cartesianas, equação da reta, teoria angular e distância de ponto a reta.
+- **MAT-M2-A16** · Circunferência e cônicas: elipse, hipérbole e parábola · 30 min · leitura: Iezzi, Fundamentos de Matemática Elementar vol. 7 (Geometria Analítica), capítulos de circunferência, problemas sobre circunferências e cônicas.
 
 ### Disciplina 3 · Combinatória, probabilidade e sequências (Ensino médio)
 
-- **MAT-M3-A15** · Progressões aritméticas e geométricas · 25 min · leitura: Iezzi & Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulos de Progressão Aritmética e Progressão Geométrica.
-- **MAT-M3-A16** · Princípio fundamental da contagem e permutações · 24 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulo de Análise Combinatória (princípio fundamental da contagem e permutações).
-- **MAT-M3-A17** · Arranjos, combinações e binômio de Newton · 26 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulos de Análise Combinatória (arranjos e combinações) e Binômio de Newton.
-- **MAT-M3-A18** · Probabilidade · 28 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulo de Probabilidade (probabilidade condicional, independência e distribuição binomial).
-- **MAT-M3-A19** · Estatística básica: médias, mediana, moda, desvio padrão e gráficos · 26 min · leitura: Iezzi, Hazzan & Degenszajn, Fundamentos de Matemática Elementar, vol. 11, parte de Estatística Descritiva (medidas de centralidade e de dispersão, gráficos).
-- **MAT-M3-A20** · Matemática financeira: porcentagem, juros simples e compostos · 25 min · leitura: Iezzi, Hazzan & Degenszajn, Fundamentos de Matemática Elementar, vol. 11, partes de Matemática Comercial (porcentagem) e Matemática Financeira (juros simples e compostos).
+- **MAT-M3-A17** · Progressões aritméticas e geométricas · 25 min · leitura: Iezzi & Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulos de Progressão Aritmética e Progressão Geométrica.
+- **MAT-M3-A18** · Princípio fundamental da contagem e permutações · 24 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulo de Análise Combinatória (princípio fundamental da contagem e permutações).
+- **MAT-M3-A19** · Arranjos, combinações e binômio de Newton · 26 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulos de Análise Combinatória (arranjos e combinações) e Binômio de Newton.
+- **MAT-M3-A20** · Probabilidade · 28 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulo de Probabilidade (probabilidade condicional, independência e distribuição binomial).
+- **MAT-M3-A21** · Estatística básica: médias, mediana, moda, desvio padrão e gráficos · 26 min · leitura: Iezzi, Hazzan & Degenszajn, Fundamentos de Matemática Elementar, vol. 11, parte de Estatística Descritiva (medidas de centralidade e de dispersão, gráficos).
+- **MAT-M3-A22** · Matemática financeira: porcentagem, juros simples e compostos · 25 min · leitura: Iezzi, Hazzan & Degenszajn, Fundamentos de Matemática Elementar, vol. 11, partes de Matemática Comercial (porcentagem) e Matemática Financeira (juros simples e compostos).
+- **MAT-M3-A23** · Indução matemática, somatórios e recorrências · 28 min · leitura: Hefez, Indução Matemática (Programa de Iniciação Científica da OBMEP, vol. 4), capítulos 1 a 3: princípio de indução, recorrências, Torre de Hanói, Fibonacci e somatórios.
+- **MAT-M3-A24** · Probabilidade condicional, teorema de Bayes e distribuição binomial · 30 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulo de Probabilidade (probabilidade condicional, teorema da probabilidade total, teorema de Bayes e distribuição binomial).
 
 ### Disciplina 4 · Cálculo I (1º ano)
 
-- **MAT-M4-A21** · Limites e continuidade · 26 min · leitura: Stewart, Cálculo, vol. 1, cap. 2 (limites e derivadas); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 3 a 5 (limite e continuidade).
-- **MAT-M4-A22** · Derivada e regras de derivação · 28 min · leitura: Stewart, Cálculo, vol. 1, cap. 3 (regras de derivação); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 6 a 9 (derivada e regras).
-- **MAT-M4-A23** · Aplicações da derivada e otimização · 28 min · leitura: Stewart, Cálculo, vol. 1, cap. 4 (aplicações da derivação); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 10 a 14 (estudo de funções, máximos e mínimos).
-- **MAT-M4-A24** · Esboço de gráficos e regra de L'Hôpital · 28 min · leitura: Stewart, Cálculo, vol. 1, seções 4.3 a 4.5 (derivadas e forma do gráfico, L'Hôspital, esboço de curvas); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 9 (estudo da variação das funções).
-- **MAT-M4-A25** · Integral e Teorema Fundamental do Cálculo · 28 min · leitura: Stewart, Cálculo, vol. 1, cap. 5 (integrais); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 11 a 13 (integral e Teorema Fundamental).
-- **MAT-M4-A26** · Técnicas de integração · 30 min · leitura: Stewart, Cálculo, vol. 1, cap. 7 (técnicas de integração); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 11 a 14 (técnicas de integração) e vol. 1, cap. sobre integrais impróprias.
-- **MAT-M4-A27** · Aplicações da integral: áreas, volumes, comprimento e trabalho · 30 min · leitura: Stewart, Cálculo, vol. 1, cap. 6 (aplicações de integração) e seção 8.1 (comprimento de arco); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 13 (mais algumas aplicações da integral).
-- **MAT-M4-A28** · Integrais impróprias · 26 min · leitura: Stewart, Cálculo, vol. 1, seção 7.8 (integrais impróprias); Guidorizzi, Um Curso de Cálculo, vol. 2, capítulo de extensões do conceito de integral (integrais impróprias e critérios de comparação).
+- **MAT-M4-A25** · Limites e continuidade · 26 min · leitura: Stewart, Cálculo, vol. 1, cap. 2 (limites e derivadas); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 3 a 5 (limite e continuidade).
+- **MAT-M4-A26** · Derivada e regras de derivação · 28 min · leitura: Stewart, Cálculo, vol. 1, cap. 3 (regras de derivação); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 6 a 9 (derivada e regras).
+- **MAT-M4-A27** · Aplicações da derivada e otimização · 28 min · leitura: Stewart, Cálculo, vol. 1, cap. 4 (aplicações da derivação); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 10 a 14 (estudo de funções, máximos e mínimos).
+- **MAT-M4-A28** · Esboço de gráficos e regra de L'Hôpital · 28 min · leitura: Stewart, Cálculo, vol. 1, seções 4.3 a 4.5 (derivadas e forma do gráfico, L'Hôspital, esboço de curvas); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 9 (estudo da variação das funções).
+- **MAT-M4-A29** · Integral e Teorema Fundamental do Cálculo · 28 min · leitura: Stewart, Cálculo, vol. 1, cap. 5 (integrais); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 11 a 13 (integral e Teorema Fundamental).
+- **MAT-M4-A30** · Técnicas de integração · 30 min · leitura: Stewart, Cálculo, vol. 1, cap. 7 (técnicas de integração); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 11 a 14 (técnicas de integração) e vol. 1, cap. sobre integrais impróprias.
+- **MAT-M4-A31** · Aplicações da integral: áreas, volumes, comprimento e trabalho · 30 min · leitura: Stewart, Cálculo, vol. 1, cap. 6 (aplicações de integração) e seção 8.1 (comprimento de arco); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 13 (mais algumas aplicações da integral).
+- **MAT-M4-A32** · Integrais impróprias · 26 min · leitura: Stewart, Cálculo, vol. 1, seção 7.8 (integrais impróprias); Guidorizzi, Um Curso de Cálculo, vol. 2, capítulo de extensões do conceito de integral (integrais impróprias e critérios de comparação).
 
 ### Disciplina 5 · Cálculo II e III (1º e 2º ano)
 
-- **MAT-M5-A29** · Séries numéricas, séries de potências e Taylor · 28 min · leitura: Stewart, Cálculo, vol. 2, caps. de sequências, séries e séries de potências; Guidorizzi, vol. 4.
-- **MAT-M5-A30** · Curvas parametrizadas e coordenadas polares · 28 min · leitura: Stewart, Cálculo, vol. 2, cap. 10 (equações paramétricas e coordenadas polares); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 13 (coordenadas polares e aplicações da integral).
-- **MAT-M5-A31** · Funções de várias variáveis e derivadas parciais · 26 min · leitura: Stewart, Cálculo, vol. 2, cap. de derivadas parciais; Guidorizzi, vol. 2, funções de várias variáveis.
-- **MAT-M5-A32** · Gradiente, extremos e multiplicadores de Lagrange · 28 min · leitura: Stewart, Cálculo, vol. 2, gradiente, máximos e mínimos e multiplicadores de Lagrange; Guidorizzi, vol. 2.
-- **MAT-M5-A33** · Integrais múltiplas · 28 min · leitura: Stewart, Cálculo, vol. 2, integrais múltiplas; Guidorizzi, vol. 3.
-- **MAT-M5-A34** · Mudança de variáveis, jacobiano e coordenadas cilíndricas e esféricas · 30 min · leitura: Stewart, Cálculo, vol. 2, seções 15.8 a 15.10 (integrais triplas em cilíndricas e esféricas; mudança de variáveis); Guidorizzi, Um Curso de Cálculo, vol. 3 (mudança de variáveis nas integrais duplas e triplas).
-- **MAT-M5-A35** · Integrais de linha, campos conservativos e integrais de superfície · 30 min · leitura: Stewart, Cálculo, vol. 2, seções 16.1 a 16.3 e 16.6 a 16.7 (campos vetoriais, integrais de linha, teorema fundamental, superfícies e integrais de superfície); Guidorizzi, Um Curso de Cálculo, vol. 3.
-- **MAT-M5-A36** · Cálculo vetorial: Green, Stokes e Gauss · 30 min · leitura: Stewart, Cálculo, vol. 2, cálculo vetorial; Guidorizzi, vol. 3 e 4; Butkov, Física Matemática.
+- **MAT-M5-A33** · Séries numéricas, séries de potências e Taylor · 28 min · leitura: Stewart, Cálculo, vol. 2, caps. de sequências, séries e séries de potências; Guidorizzi, vol. 4.
+- **MAT-M5-A34** · Curvas parametrizadas e coordenadas polares · 28 min · leitura: Stewart, Cálculo, vol. 2, cap. 10 (equações paramétricas e coordenadas polares); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 13 (coordenadas polares e aplicações da integral).
+- **MAT-M5-A35** · Funções de várias variáveis e derivadas parciais · 26 min · leitura: Stewart, Cálculo, vol. 2, cap. de derivadas parciais; Guidorizzi, vol. 2, funções de várias variáveis.
+- **MAT-M5-A36** · Gradiente, extremos e multiplicadores de Lagrange · 28 min · leitura: Stewart, Cálculo, vol. 2, gradiente, máximos e mínimos e multiplicadores de Lagrange; Guidorizzi, vol. 2.
+- **MAT-M5-A37** · Integrais múltiplas · 28 min · leitura: Stewart, Cálculo, vol. 2, integrais múltiplas; Guidorizzi, vol. 3.
+- **MAT-M5-A38** · Mudança de variáveis, jacobiano e coordenadas cilíndricas e esféricas · 30 min · leitura: Stewart, Cálculo, vol. 2, seções 15.8 a 15.10 (integrais triplas em cilíndricas e esféricas; mudança de variáveis); Guidorizzi, Um Curso de Cálculo, vol. 3 (mudança de variáveis nas integrais duplas e triplas).
+- **MAT-M5-A39** · Integrais de linha, campos conservativos e integrais de superfície · 30 min · leitura: Stewart, Cálculo, vol. 2, seções 16.1 a 16.3 e 16.6 a 16.7 (campos vetoriais, integrais de linha, teorema fundamental, superfícies e integrais de superfície); Guidorizzi, Um Curso de Cálculo, vol. 3.
+- **MAT-M5-A40** · Cálculo vetorial: Green, Stokes e Gauss · 30 min · leitura: Stewart, Cálculo, vol. 2, cálculo vetorial; Guidorizzi, vol. 3 e 4; Butkov, Física Matemática.
 
 ### Disciplina 6 · Álgebra linear (1º e 2º ano)
 
-- **MAT-M6-A37** · Sistemas lineares e matrizes · 26 min · leitura: Boldrini, Álgebra Linear, cap. 1 (matrizes) e cap. 2 (sistemas); Strang, Álgebra Linear e Aplicações, cap. 1.
-- **MAT-M6-A38** · Vetores no espaço, retas e planos · 28 min · leitura: Winterle, Vetores e Geometria Analítica, caps. 1 a 6; Stewart, Cálculo, vol. 2, cap. 12 (vetores e a geometria do espaço).
-- **MAT-M6-A39** · Espaços vetoriais e bases · 28 min · leitura: Boldrini, Álgebra Linear, cap. 4 (espaços vetoriais); Strang, Álgebra Linear e Aplicações, cap. 2.
-- **MAT-M6-A40** · Transformações lineares · 28 min · leitura: Boldrini, Álgebra Linear, cap. 5 (transformações lineares); Strang, Álgebra Linear e Aplicações, cap. 2.
-- **MAT-M6-A41** · Produto interno, ortogonalidade, Gram-Schmidt e mínimos quadrados · 30 min · leitura: Strang, Álgebra Linear e Aplicações, cap. 3 (ortogonalidade, projeções, mínimos quadrados, Gram-Schmidt); Boldrini, Álgebra Linear, cap. 8 (produto interno).
-- **MAT-M6-A42** · Determinantes · 24 min · leitura: Boldrini, Álgebra Linear, cap. 3 (determinante e matriz inversa); Strang, Álgebra Linear e Aplicações, cap. 4.
-- **MAT-M6-A43** · Autovalores, autovetores e diagonalização · 30 min · leitura: Boldrini, Álgebra Linear, cap. 6 (autovalores e autovetores) e cap. 7 (diagonalização); Strang, Álgebra Linear e Aplicações, cap. 5 e 6.
-- **MAT-M6-A44** · Formas quadráticas, cônicas, quádricas e SVD · 30 min · leitura: Strang, Álgebra Linear e Aplicações, cap. 6 (matrizes positivas definidas e SVD); Boldrini, Álgebra Linear, caps. 10 e 11 (formas quadráticas, cônicas e quádricas).
+- **MAT-M6-A41** · Sistemas lineares e matrizes · 26 min · leitura: Boldrini, Álgebra Linear, cap. 1 (matrizes) e cap. 2 (sistemas); Strang, Álgebra Linear e Aplicações, cap. 1.
+- **MAT-M6-A42** · Vetores no espaço, retas e planos · 28 min · leitura: Winterle, Vetores e Geometria Analítica, caps. 1 a 6; Stewart, Cálculo, vol. 2, cap. 12 (vetores e a geometria do espaço).
+- **MAT-M6-A43** · Espaços vetoriais e bases · 28 min · leitura: Boldrini, Álgebra Linear, cap. 4 (espaços vetoriais); Strang, Álgebra Linear e Aplicações, cap. 2.
+- **MAT-M6-A44** · Transformações lineares · 28 min · leitura: Boldrini, Álgebra Linear, cap. 5 (transformações lineares); Strang, Álgebra Linear e Aplicações, cap. 2.
+- **MAT-M6-A45** · Produto interno, ortogonalidade, Gram-Schmidt e mínimos quadrados · 30 min · leitura: Strang, Álgebra Linear e Aplicações, cap. 3 (ortogonalidade, projeções, mínimos quadrados, Gram-Schmidt); Boldrini, Álgebra Linear, cap. 8 (produto interno).
+- **MAT-M6-A46** · Determinantes · 24 min · leitura: Boldrini, Álgebra Linear, cap. 3 (determinante e matriz inversa); Strang, Álgebra Linear e Aplicações, cap. 4.
+- **MAT-M6-A47** · Autovalores, autovetores e diagonalização · 30 min · leitura: Boldrini, Álgebra Linear, cap. 6 (autovalores e autovetores) e cap. 7 (diagonalização); Strang, Álgebra Linear e Aplicações, cap. 5 e 6.
+- **MAT-M6-A48** · Formas quadráticas, cônicas, quádricas e SVD · 30 min · leitura: Strang, Álgebra Linear e Aplicações, cap. 6 (matrizes positivas definidas e SVD); Boldrini, Álgebra Linear, caps. 10 e 11 (formas quadráticas, cônicas e quádricas).
 
 ### Disciplina 7 · Equações diferenciais (2º ano)
 
-- **MAT-M7-A45** · EDOs de primeira ordem · 25 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulos 1 e 2 (equações de primeira ordem, lineares, separáveis e exatas).
-- **MAT-M7-A46** · Equações exatas, fator integrante, existência e unicidade · 27 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 2 (2.4 lineares × não lineares, 2.6 equações exatas e fatores integrantes, 2.8 teorema de existência e unicidade).
-- **MAT-M7-A47** · EDOs lineares de segunda ordem com coeficientes constantes · 26 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 3 (equações lineares de segunda ordem, coeficientes indeterminados e variação de parâmetros).
-- **MAT-M7-A48** · Coeficientes indeterminados e variação de parâmetros · 28 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 3 (3.2 Wronskiano, 3.4 redução de ordem, 3.5 coeficientes indeterminados, 3.6 variação de parâmetros).
-- **MAT-M7-A49** · Oscilações forçadas e ressonância · 25 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 3 (vibrações mecânicas forçadas); Taylor, Mecânica Clássica, capítulo 5 (oscilações).
-- **MAT-M7-A50** · Soluções por séries de potências · 29 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 5 (soluções em série: pontos ordinários, equação de Euler, pontos singulares regulares, equação de Bessel).
-- **MAT-M7-A51** · Sistemas de EDOs e plano de fase · 27 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 7 (sistemas de equações lineares) e capítulo 9 (equações não lineares e estabilidade).
-- **MAT-M7-A52** · Transformada de Laplace · 28 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 6 (transformada de Laplace, funções degrau e impulso, convolução).
+- **MAT-M7-A49** · EDOs de primeira ordem · 25 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulos 1 e 2 (equações de primeira ordem, lineares, separáveis e exatas).
+- **MAT-M7-A50** · Equações exatas, fator integrante, existência e unicidade · 27 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 2 (2.4 lineares × não lineares, 2.6 equações exatas e fatores integrantes, 2.8 teorema de existência e unicidade).
+- **MAT-M7-A51** · EDOs lineares de segunda ordem com coeficientes constantes · 26 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 3 (equações lineares de segunda ordem, coeficientes indeterminados e variação de parâmetros).
+- **MAT-M7-A52** · Coeficientes indeterminados e variação de parâmetros · 28 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 3 (3.2 Wronskiano, 3.4 redução de ordem, 3.5 coeficientes indeterminados, 3.6 variação de parâmetros).
+- **MAT-M7-A53** · Oscilações forçadas e ressonância · 25 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 3 (vibrações mecânicas forçadas); Taylor, Mecânica Clássica, capítulo 5 (oscilações).
+- **MAT-M7-A54** · Soluções por séries de potências · 29 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 5 (soluções em série: pontos ordinários, equação de Euler, pontos singulares regulares, equação de Bessel).
+- **MAT-M7-A55** · Sistemas de EDOs e plano de fase · 27 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 7 (sistemas de equações lineares) e capítulo 9 (equações não lineares e estabilidade).
+- **MAT-M7-A56** · Transformada de Laplace · 28 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 6 (transformada de Laplace, funções degrau e impulso, convolução).
 
 ### Disciplina 8 · Probabilidade e estatística (2º ano)
 
-- **MAT-M8-A53** · Estatística descritiva: posição, dispersão, histograma e boxplot · 26 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 6 (Estatística descritiva); Bussab & Morettin, Estatística Básica, caps. 2 e 3.
-- **MAT-M8-A54** · Probabilidade, probabilidade condicional e teorema de Bayes · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 2 (Probabilidade); Meyer, Probabilidade, caps. 1 a 3.
-- **MAT-M8-A55** · Variáveis aleatórias discretas: binomial, Poisson e geométrica · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 3 (Variáveis aleatórias discretas); Meyer, Probabilidade, cap. 8.
-- **MAT-M8-A56** · Variáveis aleatórias contínuas: uniforme, exponencial e normal · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 4 (Variáveis aleatórias contínuas); Meyer, Probabilidade, cap. 9.
-- **MAT-M8-A57** · Esperança, variância, covariância e Teorema Central do Limite · 30 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 5 (Distribuições conjuntas: covariância, correlação, combinações lineares) e seção 7.2 (TCL); Meyer, Probabilidade, caps. 7 e 12.
-- **MAT-M8-A58** · Estimação pontual e intervalos de confiança · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 7 (Estimação pontual) e cap. 8 (Intervalos estatísticos para uma única amostra); Bussab & Morettin, Estatística Básica, cap. 11.
-- **MAT-M8-A59** · Testes de hipóteses: z, t, qui-quadrado e valor-p · 30 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 9 (Testes de hipóteses para uma única amostra); Bussab & Morettin, Estatística Básica, caps. 12 e 14.
-- **MAT-M8-A60** · Correlação e regressão linear simples · 30 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 11 (Regressão linear simples e correlação); Bussab & Morettin, Estatística Básica, caps. 4 e 16.
+- **MAT-M8-A57** · Estatística descritiva: posição, dispersão, histograma e boxplot · 26 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 6 (Estatística descritiva); Bussab & Morettin, Estatística Básica, caps. 2 e 3.
+- **MAT-M8-A58** · Probabilidade, probabilidade condicional e teorema de Bayes · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 2 (Probabilidade); Meyer, Probabilidade, caps. 1 a 3.
+- **MAT-M8-A59** · Variáveis aleatórias discretas: binomial, Poisson e geométrica · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 3 (Variáveis aleatórias discretas); Meyer, Probabilidade, cap. 8.
+- **MAT-M8-A60** · Variáveis aleatórias contínuas: uniforme, exponencial e normal · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 4 (Variáveis aleatórias contínuas); Meyer, Probabilidade, cap. 9.
+- **MAT-M8-A61** · Esperança, variância, covariância e Teorema Central do Limite · 30 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 5 (Distribuições conjuntas: covariância, correlação, combinações lineares) e seção 7.2 (TCL); Meyer, Probabilidade, caps. 7 e 12.
+- **MAT-M8-A62** · Estimação pontual e intervalos de confiança · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 7 (Estimação pontual) e cap. 8 (Intervalos estatísticos para uma única amostra); Bussab & Morettin, Estatística Básica, cap. 11.
+- **MAT-M8-A63** · Testes de hipóteses: z, t, qui-quadrado e valor-p · 30 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 9 (Testes de hipóteses para uma única amostra); Bussab & Morettin, Estatística Básica, caps. 12 e 14.
+- **MAT-M8-A64** · Correlação e regressão linear simples · 30 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 11 (Regressão linear simples e correlação); Bussab & Morettin, Estatística Básica, caps. 4 e 16.
 
 ### Disciplina 9 · Cálculo numérico (2º ano)
 
-- **MAT-M9-A61** · Erros e aritmética de ponto flutuante · 28 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 1 (Noções básicas sobre erros); Burden & Faires, Análise Numérica, seção 1.2.
-- **MAT-M9-A62** · Zeros de funções: bisseção, Newton-Raphson e secante · 28 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 2 (Zeros reais de funções reais); Burden & Faires, Análise Numérica, cap. 2.
-- **MAT-M9-A63** · Sistemas lineares: Gauss com pivoteamento, LU e condicionamento · 30 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 3 (Resolução de sistemas lineares, métodos diretos); Burden & Faires, Análise Numérica, cap. 6.
-- **MAT-M9-A64** · Sistemas lineares: métodos iterativos de Jacobi e Gauss-Seidel · 26 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 3 (métodos iterativos: Gauss-Jacobi e Gauss-Seidel, critérios das linhas e de Sassenfeld); Burden & Faires, Análise Numérica, cap. 7.
-- **MAT-M9-A65** · Interpolação polinomial: Lagrange, Newton, fenômeno de Runge e splines · 28 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 5 (Interpolação); Burden & Faires, Análise Numérica, cap. 3.
-- **MAT-M9-A66** · Ajuste de curvas pelo método dos mínimos quadrados · 26 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 6 (Ajuste de curvas pelo método dos quadrados mínimos); Burden & Faires, Análise Numérica, seção 8.1.
-- **MAT-M9-A67** · Integração numérica: trapézio, Simpson e quadratura de Gauss · 27 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 7 (Integração numérica); Burden & Faires, Análise Numérica, cap. 4.
-- **MAT-M9-A68** · EDOs numéricas: Euler, Runge-Kutta e estabilidade · 30 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 8 (Soluções numéricas de equações diferenciais ordinárias); Burden & Faires, Análise Numérica, cap. 5.
+- **MAT-M9-A65** · Erros e aritmética de ponto flutuante · 28 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 1 (Noções básicas sobre erros); Burden & Faires, Análise Numérica, seção 1.2.
+- **MAT-M9-A66** · Zeros de funções: bisseção, Newton-Raphson e secante · 28 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 2 (Zeros reais de funções reais); Burden & Faires, Análise Numérica, cap. 2.
+- **MAT-M9-A67** · Sistemas lineares: Gauss com pivoteamento, LU e condicionamento · 30 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 3 (Resolução de sistemas lineares, métodos diretos); Burden & Faires, Análise Numérica, cap. 6.
+- **MAT-M9-A68** · Sistemas lineares: métodos iterativos de Jacobi e Gauss-Seidel · 26 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 3 (métodos iterativos: Gauss-Jacobi e Gauss-Seidel, critérios das linhas e de Sassenfeld); Burden & Faires, Análise Numérica, cap. 7.
+- **MAT-M9-A69** · Interpolação polinomial: Lagrange, Newton, fenômeno de Runge e splines · 28 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 5 (Interpolação); Burden & Faires, Análise Numérica, cap. 3.
+- **MAT-M9-A70** · Ajuste de curvas pelo método dos mínimos quadrados · 26 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 6 (Ajuste de curvas pelo método dos quadrados mínimos); Burden & Faires, Análise Numérica, seção 8.1.
+- **MAT-M9-A71** · Integração numérica: trapézio, Simpson e quadratura de Gauss · 27 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 7 (Integração numérica); Burden & Faires, Análise Numérica, cap. 4.
+- **MAT-M9-A72** · EDOs numéricas: Euler, Runge-Kutta e estabilidade · 30 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 8 (Soluções numéricas de equações diferenciais ordinárias); Burden & Faires, Análise Numérica, cap. 5.
 
 ### Disciplina 10 · Métodos matemáticos (3º e 4º ano)
 
-- **MAT-M10-A69** · Análise vetorial em coordenadas curvilíneas · 28 min · leitura: Griffiths, Eletrodinâmica, cap. 1 (1.4 coordenadas curvilíneas) e apêndice A; Butkov, Física Matemática, capítulo de vetores, matrizes e coordenadas.
-- **MAT-M10-A70** · Função gama, delta de Dirac e distribuições · 28 min · leitura: Griffiths, Eletrodinâmica, cap. 1 (1.5 a função delta de Dirac); Butkov, Física Matemática, capítulo de elementos da teoria das distribuições.
-- **MAT-M10-A71** · Séries de Fourier · 27 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10 (séries de Fourier); Butkov, Física Matemática, capítulo sobre séries de Fourier.
-- **MAT-M10-A72** · EDPs e separação de variáveis · 28 min · leitura: Butkov, Física Matemática, capítulos sobre equações diferenciais parciais (calor, onda, Laplace) e separação de variáveis; Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10.
-- **MAT-M10-A73** · Funções especiais: Legendre e Bessel · 28 min · leitura: Butkov, Física Matemática, capítulos de funções especiais (Legendre e Bessel); Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 5 (solução em séries, equações de Legendre e Bessel); Griffiths, Eletrodinâmica, capítulo 3 (expansão em multipolos).
-- **MAT-M10-A74** · Sturm-Liouville, polinômios ortogonais e cálculo variacional · 30 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 11 (problemas de Sturm-Liouville); Taylor, Mecânica Clássica, cap. 6 (cálculo variacional) e cap. 7 (Lagrange).
-- **MAT-M10-A75** · Variáveis complexas e resíduos · 29 min · leitura: Brown & Churchill, Variáveis Complexas e Aplicações, capítulos de funções analíticas, integrais, séries e resíduos; Butkov, Física Matemática, capítulos de variáveis complexas.
-- **MAT-M10-A76** · Transformada de Fourier e funções de Green · 30 min · leitura: Butkov, Física Matemática, capítulos sobre transformada de Fourier e funções de Green; Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10 (conexão com a série de Fourier); Griffiths, Eletrodinâmica, capítulo 1 (delta de Dirac).
+- **MAT-M10-A73** · Análise vetorial em coordenadas curvilíneas · 28 min · leitura: Griffiths, Eletrodinâmica, cap. 1 (1.4 coordenadas curvilíneas) e apêndice A; Butkov, Física Matemática, capítulo de vetores, matrizes e coordenadas.
+- **MAT-M10-A74** · Função gama, delta de Dirac e distribuições · 28 min · leitura: Griffiths, Eletrodinâmica, cap. 1 (1.5 a função delta de Dirac); Butkov, Física Matemática, capítulo de elementos da teoria das distribuições.
+- **MAT-M10-A75** · Séries de Fourier · 27 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10 (séries de Fourier); Butkov, Física Matemática, capítulo sobre séries de Fourier.
+- **MAT-M10-A76** · EDPs e separação de variáveis · 28 min · leitura: Butkov, Física Matemática, capítulos sobre equações diferenciais parciais (calor, onda, Laplace) e separação de variáveis; Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10.
+- **MAT-M10-A77** · Funções especiais: Legendre e Bessel · 28 min · leitura: Butkov, Física Matemática, capítulos de funções especiais (Legendre e Bessel); Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 5 (solução em séries, equações de Legendre e Bessel); Griffiths, Eletrodinâmica, capítulo 3 (expansão em multipolos).
+- **MAT-M10-A78** · Sturm-Liouville, polinômios ortogonais e cálculo variacional · 30 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 11 (problemas de Sturm-Liouville); Taylor, Mecânica Clássica, cap. 6 (cálculo variacional) e cap. 7 (Lagrange).
+- **MAT-M10-A79** · Variáveis complexas e resíduos · 29 min · leitura: Brown & Churchill, Variáveis Complexas e Aplicações, capítulos de funções analíticas, integrais, séries e resíduos; Butkov, Física Matemática, capítulos de variáveis complexas.
+- **MAT-M10-A80** · Transformada de Fourier e funções de Green · 30 min · leitura: Butkov, Física Matemática, capítulos sobre transformada de Fourier e funções de Green; Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10 (conexão com a série de Fourier); Griffiths, Eletrodinâmica, capítulo 1 (delta de Dirac).
 
 **Livros:**
 

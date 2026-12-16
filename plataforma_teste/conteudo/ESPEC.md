@@ -80,3 +80,7 @@ O Bruno pediu a escrita matemática "como fica no LaTeX". Toda matemática passa
 - Fórmula longa (mais de ~60 caracteres) vai em `\[...\]`, nunca inline. Dentro de \[ \] pode usar `\begin{aligned}...\end{aligned}` para quebrar em linhas.
 - Questões, alternativas, cards, exemplos, exercícios e comentários também em TeX.
 - Teste cada string com KaTeX: `~/.local/node/bin/node /Users/porciuncula/Desktop/BRUNO/estrela-negra/site/plataforma_teste/katex_check.js ARQ.json` (lista as fórmulas que não compilam). Corrija até dar 0 erros.
+
+## Revisão 16/12 · aulas inseridas e chave estável
+O progresso do aluno (Firestore `progresso_teste`, questões e cards) usa a chave `<curso>-<id>`. Por padrão o id é a posição antiga da aula no curso.
+**Toda aula nova inserida no meio de uma disciplina precisa de `"id"` fixo no JSON**, maior que o maior id já usado no curso (hoje: Física 88, Matemática 80, Astronomia 40). Sem isso, as chaves das aulas seguintes mudam e os alunos perdem o progresso. Aulas já existentes nunca ganham nem trocam `id`.
