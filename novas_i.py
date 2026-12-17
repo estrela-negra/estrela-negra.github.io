@@ -98,21 +98,21 @@ _PT_NAV = (("Início", (("inicio", "", "Resumo"), ("desempenho", "desempenho/", 
 def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     """Casca comum: menu do site (cabeca) + barra da plataforma no topo escuro (marca, abas, luz e avatar) + área branca + rodapé do site.
     Tira o que a deixaria encontrável ou contada (canonical, og, analytics, contador de leituras) e põe noindex."""
-    h = cabeca(titulo + " · Monitoria Exatas (teste)", "", URL, URL + "img/og/inicio.jpg", "website", site, "plataforma-teste/")
+    h = cabeca(titulo + " · Astra Academy", "", URL, URL + "img/og/inicio.jpg", "website", site, "plataforma-teste/")
     h = re.sub(r'<link rel="canonical"[^>]*>|<meta property="og:[^>]*>|<meta name="twitter:[^>]*>|<script type="application/ld\+json">.*?</script>', "", h, flags=re.S)
     h = re.sub(r'<script[^>]*(analytics|visitas)\.js[^>]*></script>', "", h)
     h = re.sub(r'<meta name="description"[^>]*>', "", h)
     h = h.replace("</head>", '<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">'
                   '<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" rel="stylesheet">'
                   '<link rel="stylesheet" href="%skatex/katex.min.css"><link rel="stylesheet" href="%spt.css?v=%s"><link rel="stylesheet" href="%sjogo.css?v=%s"></head>' % (raiz, raiz, _PT_V, raiz, _PT_V), 1)
-    h = re.sub(r"(<body[^>]*>)", r'\1<div class="pt-faixa">Versão de teste · gratuita · entre com o Google</div>', h, count=1)
+    h = re.sub(r"(<body[^>]*>)", r'\1<div class="pt-faixa">Astra Academy · acesso por convite · entre com o Google</div>', h, count=1)
     nav = "".join('<span class="pt-nav-g">%s</span>' % g + "".join('<a class="%s" href="%s%s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>%s</a>' % ("on" if k == aba else "", raiz, u, _PT_ICO[k], n) for k, u, n in itens) for g, itens in _PT_NAV)
     nav += '<div class="pt-orion"><span class="rot">Monitor · em breve</span><b>Pergunte ao <span>Órion</span></b><p>Dúvida no exercício? O monitor explica o passo e encaminha ao professor.</p></div>'
     return "\n".join([h,
-        '<div class="w"><div class="pt-app"><a class="pt-marca" href="%s"><span>Estrela Negra</span><b>Monitoria <em>Exatas</em></b></a>'
+        '<div class="w"><div class="pt-app"><a class="pt-marca" href="%s"><span>Estrela Negra</span><b>Astra <em>Academy</em></b></a>'
         '<div id="pt-barra"></div></div></div></div>' % raiz,
         '<div class="w pt"><div class="pt-app2"><nav class="pt-nav" aria-label="Plataforma">' + nav + '</nav><div class="pt-main"><div class="pt-topbar"><label class="busca-g"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca-g" placeholder="Buscar disciplinas e aulas…" autocomplete="off"><div class="busca-r" id="pt-busca-r" hidden></div></label></div><nav class="pt-trilha" id="pt-trilha" aria-label="Você está em"></nav><div class="pt-grid%s"><div id="pt"><div class="sk" aria-label="Carregando"><i></i><i></i><i></i></div></div><aside class="pt-lado" id="pt-lado"></aside></div>%s'
-        '<p class="pt-nota">Versão de teste da monitoria do Estrela Negra. Acesso gratuito com a conta Google; os vídeos das aulas ainda serão gravados com os professores.</p></div></div></div>'
+        '<p class="pt-nota">Astra Academy, a plataforma de exatas do Estrela Negra. Acesso por convite com a conta Google; os vídeos das aulas ainda serão gravados com os professores.</p></div></div></div>'
         % ("" if lado else " so", extra),
         '<script src="%scursos.js?v=%s"></script><script src="%sassets/firebase-config.js"></script><script src="%spt.js?v=%s" defer></script><script src="%sjogo.js?v=%s" defer></script>'
         % (raiz, _PT_V, site, raiz, _PT_V, raiz, _PT_V),
@@ -160,7 +160,7 @@ def _pt_refs(a):
             + ('<ol>%s</ol>' % "".join(li) if li else "") + '<a class="refs-b" href="../../../bibliografia/">Livros-texto de todas as áreas →</a></section>')
 
 def _pt_plano_md():
-    L = ["# Plano de aulas · Monitoria Exatas do Estrela Negra (versão de teste)", "",
+    L = ["# Plano de aulas · Astra Academy · Estrela Negra (versão de teste)", "",
          "Gerado por `site/novas_i.py` a partir de `site/plataforma_teste/cursos.py` (onde ficam os textos). Do básico ao fim da graduação.",
          "A marcação (ex.: FIS-M1-A01) é o nome a dar ao arquivo do vídeo gravado com o professor. Para publicar o vídeo, preencha `video` da aula em `cursos.py`.", ""]
     for c, x in PT_PLANO.items():
@@ -235,6 +235,7 @@ def plataforma_teste():
     grava("disciplinas/", _pt_pagina("disciplinas", "../", "../../", "Aulas e disciplinas", "disciplinas"))
     grava("cursos/", _pt_pagina("cursos", "../", "../../", "Cursos", "cursos"))
     grava("acesso/", _pt_pagina("acesso", "../", "../../", "Entrar e planos", "acesso"))  # 19/12 (V25): login com Google + planos e valores
+    grava("admin/", _pt_pagina("admin", "../", "../../", "Administração", "admin"))  # 19/12 (V28): liberação de acesso (só os e-mails de administração)
     grava("plano/", _pt_pagina("plano", "../", "../../", "Plano de estudos", "plano"))
     grava("questoes/", _pt_pagina("questoes", "../", "../../", "Simulados", "questoes"))
     grava("flashcards/", _pt_pagina("flashcards", "../", "../../", "Flashcards", "flashcards"))

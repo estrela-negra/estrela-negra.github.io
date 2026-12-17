@@ -1,4 +1,4 @@
-/* Estrela Negra · Monitoria Exatas · CAMADA DE JOGO (16/12/2026)
+/* Estrela Negra · Astra Academy · CAMADA DE JOGO (16/12/2026)
    Pedido do Bruno: plataforma inteira gamificada, com personagem que acompanha o aluno, menus com cara de jogo
    (referência visual de RPG gacha, em preto e roxo do Estrela Negra). Arquivo independente do pt.js: lê o Firebase
    (o mesmo progresso_teste / alunos_teste) e o DOM que o pt.js desenha, e acrescenta a camada de jogo por cima.
@@ -32,7 +32,7 @@
     var ja = null; try { ja = localStorage.getItem("pt_modo_escolhido"); } catch (e) {}
     if (ja) return;
     var o = document.createElement("div"); o.className = "v-modo"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-labelledby", "v-modo-t");
-    o.innerHTML = '<div class="v-modo-in vp"><p class="vk">Bem-vindo à Monitoria Exatas</p><h2 id="v-modo-t">Como você prefere estudar?</h2><p>Escolha o visual da plataforma. As aulas, os exercícios e o seu progresso são os mesmos nos dois.</p>'
+    o.innerHTML = '<div class="v-modo-in vp"><p class="vk">Bem-vindo à Astra Academy</p><h2 id="v-modo-t">Como você prefere estudar?</h2><p>Escolha o visual da plataforma. As aulas, os exercícios e o seu progresso são os mesmos nos dois.</p>'
       + '<div class="v-modo-ops"><button type="button" class="v-op" data-vmodo="jogo"><span class="v-op-fig v-op-jogo" style="background-image:url(' + R + 'personagens/fundos/f-nebulosa.webp)"><img src="' + R + 'personagens/aurora.webp" alt=""><i>Nv. 1</i></span><b>Gamificado</b><small>Personagens, missões, itens, relíquias e um mapa de níveis. Para quem gosta de jogar enquanto aprende.</small><em class="vpill">Escolher gamificado</em></button>'
       + '<button type="button" class="v-op" data-vmodo="classico"><span class="v-op-fig v-op-cl"><i></i><i></i><i></i><i></i></span><b>Clássico</b><small>Visual limpo e direto, só com as aulas, os exercícios e o seu progresso. Sem distrações.</small><em class="vpill lin">Escolher clássico</em></button></div>'
       + '<p class="v-modo-nota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/></svg><span>Você pode trocar quando quiser no botão <b>Layout</b>, no topo da plataforma.</span></p></div>';
@@ -196,7 +196,7 @@
   // ---------- dados (mesmas coleções do pt.js)
   function carregaDados() {
     var fb = window.firebase; if (!fb || !fb.auth) return Promise.reject("sem firebase");
-    return new Promise(function (ok) { var d = fb.auth().onAuthStateChanged(function (u) { if (u) { U = u; ok(u); } }); }).then(function () {
+    return new Promise(function (ok) { var d = fb.auth().onAuthStateChanged(function (u) { if (u) { U = u; var iv = setInterval(function () { if (window.PT_LIBERADO === true) { clearInterval(iv); ok(u); } }, 120); } }); }).then(function () {
       var db = fb.firestore();
       return Promise.all([db.doc("progresso_teste/" + U.uid).get(), db.doc("alunos_teste/" + U.uid).get()]).then(function (r) {
         var p = r[0].exists ? r[0].data() : {}, a = r[1].exists ? r[1].data() : {};
@@ -235,6 +235,7 @@
       + '<blockquote>“' + esc(p.oi) + "”</blockquote>"
       + '<button class="j-bt" data-jok="' + p.id + '">' + (eu() && eu().id === p.id ? "Tripulante atual" : "Escolher " + esc(p.n)) + "</button></aside></div>";
   }
+  document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var x = document.querySelector(".j-sel [data-jx], .js-in [data-jx]"); if (x) { e.preventDefault(); x.click(); } });
   function selecao(fecha) {
     var atual = eu(), foco = null, filtro = "todos";
     var m = document.createElement("div"); m.className = "j-sel j-banco";
@@ -247,7 +248,7 @@
         + FIL.map(function (f) { var n = f[0] === "todos" ? PERS.length : PERS.filter(function (p) { return p.area === f[0]; }).length; return '<button data-jf="' + f[0] + '" class="' + (f[0] === filtro && !foco ? "on" : "") + '"><span class="jbk-fi">' + (ICO[f[0]] || TODOS) + "</span>" + f[1] + "<em>" + n + "</em></button>"; }).join("")
         + "</nav></aside>";
       var topo = '<div class="jbk-topo">' + (foco ? '<button class="jbk-volta" data-jv>' + '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Todos os tripulantes</button>' : "<span></span>")
-        + '<button class="jbk-sinal" data-jsinal><i class="j-pu"></i>Sinal · ' + pulsares() + '</button><span class="jbk-idx">Tripulantes <em>' + conh + "/" + PERS.length + "</em></span>" + (fecha ? '<button class="j-x" data-jx aria-label="Fechar"></button>' : "") + "</div>";
+        + '<button class="jbk-sinal" data-jsinal><i class="j-pu"></i>Sinal · ' + pulsares() + '</button><span class="jbk-idx">Tripulantes <em>' + conh + "/" + PERS.length + "</em></span>" + '<button class="j-x" data-jx aria-label="Fechar" title="Fechar (Esc)"></button>' + "</div>";
       var corpo = foco ? fichaB(foco) : '<div class="jbk-grade">' + L.map(function (p) { return cardB(p, atual && p.id === atual.id); }).join("") + "</div>";
       m.innerHTML = '<div class="jbk-in">' + lado + '<main class="jbk-main">' + topo + corpo + "</main></div>";
     }
@@ -261,7 +262,7 @@
         + '<div class="jbk-info"><p class="jf2-tag">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + '</p><h3>' + esc(p.n) + '</h3><span class="jbk-est big">' + new Array(p.e + 1).join("✦") + "</span>"
         + '<p class="jf2-sub">' + esc(p.t) + '</p><p class="jbk-d">' + esc(p.d) + "</p>"
         + '<div class="j-tabs"><span class="on" data-jtab="0">Especialidade</span><span data-jtab="1">História</span></div><div class="jbk-tx"><p class="j-h">' + esc(p.h) + '</p><p class="j-hi">' + esc(HIST[p.id]) + "</p></div>"
-        + '<blockquote>“' + esc(p.oi) + "”</blockquote>"
+        + '<blockquote>“' + esc(p.oi) + "”" + btVoz(p.id, "oi", "Ouvir " + p.n) + "</blockquote>"
         + (atual && atual.id === p.id ? '<button class="j-bt" disabled>Já está na sua equipe</button>' : '<button class="j-bt" data-jok="' + p.id + '">Levar ' + esc(p.n) + " para a equipe</button>")
         + "</div></div>";
     }
@@ -269,10 +270,10 @@
     m.addEventListener("click", function (e) {
       var tb = e.target.closest("[data-jtab]"); if (tb) { var info = tb.closest(".jbk-info"); info.setAttribute("data-t", tb.getAttribute("data-jtab")); [].forEach.call(info.querySelectorAll("[data-jtab]"), function (s) { s.classList.toggle("on", s === tb); }); return; }
       var t = e.target.closest("[data-jp],[data-jf],[data-jok],[data-jx],[data-jv]"); if (!t) return;
-      if (t.hasAttribute("data-jp")) { foco = PM[t.getAttribute("data-jp")]; if (liberado(foco)) marcaVisto(foco.id); desenha(); m.querySelector(".jbk-main").scrollTop = 0; }
+      if (t.hasAttribute("data-jp")) { foco = PM[t.getAttribute("data-jp")]; if (liberado(foco)) { marcaVisto(foco.id); vozTrip(foco.id, "oi", null); } desenha(); m.querySelector(".jbk-main").scrollTop = 0; }
       else if (t.hasAttribute("data-jf")) { filtro = t.getAttribute("data-jf"); foco = null; desenha(); }
-      else if (t.hasAttribute("data-jv")) { foco = null; desenha(); }
-      else if (t.hasAttribute("data-jx")) { m.remove(); document.body.classList.remove("j-trava"); }
+      else if (t.hasAttribute("data-jv")) { foco = null; vozPara(); desenha(); }
+      else if (t.hasAttribute("data-jx")) { vozPara(); m.remove(); document.body.classList.remove("j-trava"); }
       else { var j = J(), novo = !j.p || j.p !== foco.id; j.p = foco.id; if (!j.lv) j.lv = nivel(D.luz); salvaJ(j); marcaVisto(foco.id); m.remove(); document.body.classList.remove("j-trava"); if (novo) entrouNaEquipe(foco); atualizaAv(); }
     });
   }
@@ -281,6 +282,7 @@
   function absIMG() { return new URL(IMG, location.href).href; }
   var FAREA = { observacao: ["f-nebulosa", "Nebulosa de Órion · ESO/J. Emerson/VISTA"], fisica: ["f-eclipse", "Eclipse visto da Artemis II · NASA"], matematica: ["f-via", "Via Láctea · ESO/S. Brunier"] };
   function entrouNaEquipe(p) {
+    setTimeout(function () { vozTrip(p.id, "oi", null); }, 500);
     var b = document.createElement("div"); b.className = "j-faixa j-faixa2 a-" + p.area; b.style.setProperty("--jx-f", "url(" + absIMG() + "fundos/" + FAREA[p.area][0] + ".webp?v=11)");
     b.innerHTML = '<div class="j-faixa-in"><div class="jx-tx"><p class="jx-k">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + '</p><b>' + esc(p.n) + '</b><span class="j-tag">Tripulante</span><p class="jx-e">entrou na sua equipe</p>'
       + '<div class="jx-cols"><div><h4>Quem é</h4><p>' + esc(HIST[p.id]) + '</p></div><div><h4>Como ajuda nos seus estudos</h4><p>' + esc(p.h) + "</p></div></div></div>"
@@ -301,7 +303,7 @@
   var DIA = [10, 10, 15, 15, 20, 20, 50];
   function poeira() { var j = J(); return Math.floor((D.luz || 0) / 2) + (D.noites || 0) * 10 + ((j.dia && j.dia.tot) || 0) + ((j.mis && j.mis.tot) || 0) + (j.gFot || 0) - (j.gasto || 0); }
   var LOJA = [
-    { id: "r-base", c: "roupa", n: "Uniforme de bordo", p: 0, d: "A roupa de sempre de cada tripulante." }, { id: "r-campo", c: "roupa", n: "Jaqueta de expedição", p: 400, d: "Lona encerada, bolsos de campo, colete e bota de couro: para noites de observação longe da cidade." }, { id: "r-polar", c: "roupa", n: "Parka do observatório polar", p: 800, d: "Pluma grossa até o joelho, capuz de fleece e luva de neve, feita para a noite antártica." },
+    { id: "r-base", c: "roupa", n: "Uniforme de bordo", p: 0, d: "A roupa de sempre de cada tripulante." }, { id: "r-campo", c: "roupa", n: "Jaqueta de expedição", p: 400, d: "Lona encerada, bolsos de campo, colete e bota de couro: para noites de observação longe da cidade." }, { id: "r-classico", c: "roupa", n: "Uniforme clássico", p: 300, so: { rigel: 1, altair: 1, antares: 1, castor: 1, selene: 1 }, d: "O primeiro uniforme, de antes da reforma do guarda-roupa da estação. Só para Rigel, Altair, Antares, Castor e Selene." }, { id: "r-polar", c: "roupa", n: "Parka do observatório polar", p: 800, d: "Pluma grossa até o joelho, capuz de fleece e luva de neve, feita para a noite antártica." },
     { id: "m-base", c: "mold", n: "Fio simples", p: 0 }, { id: "m-prata", c: "mold", n: "Anel de prata", req: { lv: 3 } }, { id: "m-violeta", c: "mold", n: "Ametista real", req: { lv: 6 } },
     { id: "m-orbita", c: "mold", n: "Órbitas gêmeas", p: 400 }, { id: "m-cristal", c: "mold", n: "Retículo de cristal", p: 500 }, { id: "m-constelacao", c: "mold", n: "Constelação", p: 650 },
     { id: "m-ouro", c: "mold", n: "Coroa solar", p: 900 }, { id: "m-astrolabio", c: "mold", n: "Astrolábio antigo", p: 1200 }, { id: "m-noite", c: "mold", n: "Lua notívaga", req: { noites: 7 }, ex: 1 },
@@ -309,11 +311,29 @@
     { id: "f-observatorio", c: "fundo", n: "Cúpula do observatório", p: 300, d: "O grande telescópio da estação apontado para o céu." }, { id: "f-laboratorio", c: "fundo", n: "Laboratório quântico", p: 450, d: "Orbitais e ondas de interferência pairando sobre os consoles." },
     { id: "f-jardim", c: "fundo", n: "Jardim de cristais", p: 450, d: "Ametistas gigantes numa lua, com um planeta de anéis no céu." }, { id: "f-ponte", c: "fundo", n: "Ponte de comando", p: 600, d: "A nave saltando: as estrelas viram riscos de luz." },
     { id: "f-mirante", c: "fundo", n: "Mirante de Saturno", p: 750, d: "A varanda da estação em órbita de Saturno." }, { id: "f-aurora-lua", c: "fundo", n: "Lago da aurora", req: { lv: 10 }, ex: 1, d: "Aurora refletida no gelo de uma lua distante." },
+    { id: "a-drone", c: "acc", s: "comp", n: "Drone batedor", p: 450, d: "Uma esfera de aço com lente roxa que voa ao lado e registra tudo o que você estuda." },
+    { id: "a-drone2", c: "acc", s: "comp", n: "Drone de pesquisa", p: 600, d: "O modelo de laboratório: casco roxo, hélices dobráveis e o símbolo do átomo." },
+    { id: "a-livro", c: "acc", s: "comp", n: "Livro das órbitas", p: 500, d: "Um caderno de couro que flutua aberto nas elipses de Kepler." },
+    { id: "a-coruja", c: "acc", s: "comp", n: "Coruja de latão", p: 750, d: "Engrenagens e placas de latão; os olhos são duas lentes que nunca piscam." },
+    { id: "a-gato", c: "acc", s: "comp", n: "Gato-cometa", p: 950, d: "Um gato preto que dorme no ar; a cauda vira poeira de cometa." },
+    { id: "a-lua", c: "acc", s: "cab", n: "Lua de estimação", p: 400, d: "Uma luazinha cheia de crateras em órbita da sua cabeça." },
+    { id: "a-halo", c: "acc", s: "cab", n: "Anel planetário", p: 550, d: "Um aro de latão com três planetas correndo por ele." },
+    { id: "a-coroa", c: "acc", s: "cab", n: "Coroa de constelação", p: 850, d: "Estrelas de prata ligadas por linhas finas, como num mapa do céu." },
+    { id: "a-relogio", c: "acc", s: "cos", n: "Relógio astronômico", p: 650, d: "O mostrador de um relógio astronômico antigo girando devagar nas suas costas." },
+    { id: "a-aneis", c: "acc", s: "cos", n: "Anéis de Saturno", p: 750, d: "Faixas de gelo e poeira em volta do corpo, com a divisão de Cassini no meio." },
+    { id: "a-asas", c: "acc", s: "cos", n: "Velas solares", p: 950, d: "Painéis dobráveis que abrem como asas, empurrados pela pressão da luz." },
+    { id: "a-rosa", c: "acc", s: "chao", n: "Rosa dos ventos", p: 350, d: "Uma rosa dos ventos de latão incrustada no chão da estação." },
+    { id: "a-cristais", c: "acc", s: "chao", n: "Pedestal de ametista", p: 600, d: "Uma pedra escura cercada de cristais de ametista." },
     { id: "t-nivel", c: "tit", n: "Título do nível", p: 0 }, { id: "t-pega", c: "tit", n: "Caçador de pegadinhas", p: 250 }, { id: "t-calc", c: "tit", n: "Calculista de bordo", p: 250 },
     { id: "t-carto", c: "tit", n: "Cartógrafo do céu", p: 250 }, { id: "t-noct", c: "tit", n: "Notívago", req: { noites: 7 }, ex: 1 }, { id: "t-semana", c: "tit", n: "Tripulante da semana", req: { sem: 1 }, ex: 1 }
   ];
   var LM = {}; LOJA.forEach(function (i) { LM[i.id] = i; });
   var PAD = { roupa: "r-base", mold: "m-base", fundo: "f-conves", tit: "t-nivel" };
+  // V29: acessórios: um por encaixe (companheiro, cabeça, costas, chão); a chave de uso é "a-<encaixe>"
+  var SLOT = { comp: "Companheiro", cab: "Cabeça", cos: "Costas", chao: "Chão" };
+  function slotK(it) { return it.c === "acc" ? "a-" + it.s : it.c; }
+  function eqAcc() { var e = lj().loja.eq, r = {}; Object.keys(SLOT).forEach(function (s) { var id = e["a-" + s]; if (id && LM[id] && tem(LM[id])) r[s] = id; }); return r; }
+  function usando(it) { return it.c === "acc" ? eqAcc()[it.s] === it.id : eq(it.c) === it.id; }
   // cenários de foto que saíram da loja na V9/V10: devolve os fótons de quem comprou (uma vez só)
   var SAIU = { "f-nebulosa": 300, "f-aurora": 300, "f-saturno": 450, "f-eclipse": 600 };
   function lj() {
@@ -336,8 +356,30 @@
     mira: { o: [42.22, 6.28, 24.63], g: [] }, antares: { o: [43.8, 7.06, 22.78], g: [] }, capella: { o: [34.36, 8.12, 21.6], g: [] },
     castor: { o: [46.9, 8.46, 21.58], g: [] }, spica: { o: [35.1, 7.78, 24.08], g: [] }, hadar: { o: [41.3, 6.37, 19.51], g: [] }
   }); // V12: roupas da loja
+  // V29: roupas novas de Rigel, Altair, Antares, Castor e Selene; a antiga virou "Uniforme clássico" (o piscar dela vai junto)
+  ["rigel", "altair", "antares", "castor", "selene"].forEach(function (id) { if (VIVO[id]) VIVO[id + "_classico"] = VIVO[id]; ["", "_fala", "_acao", "_estudo", "_aponta", "_comemora", "_pensa"].forEach(function (s) { delete VIVO[id + s]; }); });
+  // V29: pontos de encaixe de cada figura, em % da imagem: [cabeça x, topo da cabeça y, largura da cabeça, pés x, pés y, largura dos pés, ombro esq x, ombro dir x, largura/altura]
+  var ANC = {"altair":[53.7,1.7,26.8,55.2,98.9,53.5,5.3,89.8,0.447],"antares":[51.8,2.0,31.6,49.3,99.0,92.7,5.7,96.8,0.336],"atlas":[41.0,0.7,28.4,42.9,99.9,62.8,4.1,96.9,0.56],"aurora":[52.5,0.5,22.9,51.2,99.9,64.8,15.5,86.9,0.615],"capella":[49.1,1.4,31.4,50.9,98.9,54.4,2.5,84.0,0.403],"castor":[57.8,2.1,27.6,42.3,98.9,80.6,5.8,97.8,0.458],"deneb":[50.0,3.4,16.6,50.5,98.5,41.6,31.1,69.8,0.663],"hadar":[54.1,1.3,25.5,39.7,98.9,74.9,27.0,92.2,0.477],"iris":[45.8,0.8,24.5,47.9,99.9,44.1,11.6,90.9,0.596],"lyra":[48.1,0.2,20.8,43.7,99.9,45.0,0.0,99.6,0.626],"mira":[55.4,1.3,29.2,62.6,98.8,60.4,2.4,97.6,0.452],"nova":[51.3,3.0,19.6,51.9,97.5,31.8,24.4,79.5,0.666],"orion":[58.3,0.9,0.3,48.7,99.9,51.3,10.5,73.9,0.638],"rigel":[54.8,2.5,28.9,51.2,99.0,67.6,15.6,80.0,0.449],"selene":[37.3,1.7,38.9,45.8,98.9,58.9,11.5,97.1,0.378],"sirius":[47.3,0.8,17.0,49.2,99.9,44.9,6.7,81.3,0.663],"spica":[42.7,1.2,31.7,40.6,98.8,46.9,2.4,97.2,0.419],"vega":[52.7,3.5,19.8,59.5,98.4,33.7,18.3,74.3,0.665],"altair_acao":[54.4,1.7,26.4,55.8,98.9,52.8,9.6,96.4,0.455],"altair_aponta":[43.2,1.7,21.6,44.4,98.9,43.0,18.5,98.0,0.555],"altair_comemora":[52.2,5.7,19.6,50.3,98.9,62.7,19.8,85.9,0.56],"altair_estudo":[49.1,2.0,26.0,53.7,98.9,52.3,19.7,93.9,0.465],"altair_fala":[54.0,1.7,22.0,53.2,99.0,44.5,22.0,98.2,0.541],"altair_pensa":[53.7,1.7,26.8,55.1,98.9,53.7,25.2,85.4,0.447],"antares_acao":[50.1,2.1,22.6,48.5,98.9,66.4,2.1,97.9,0.471],"antares_aponta":[41.3,2.0,20.0,39.8,99.0,58.2,2.4,98.0,0.537],"antares_comemora":[53.9,7.2,0.7,44.7,98.9,58.4,1.8,98.0,0.545],"antares_estudo":[58.7,2.2,26.6,52.5,98.9,77.4,3.4,97.3,0.403],"antares_fala":[40.1,2.0,24.5,38.2,99.0,70.3,2.9,97.8,0.445],"antares_pensa":[51.9,2.1,32.1,49.6,99.0,93.2,6.0,96.7,0.335],"atlas_acao":[45.8,4.6,25.3,61.1,97.0,19.7,3.3,97.9,0.672],"atlas_aponta":[37.7,2.5,24.2,39.5,98.1,53.5,6.3,92.7,0.635],"atlas_comemora":[44.4,8.5,21.6,45.0,96.0,55.9,2.9,87.0,0.657],"atlas_estudo":[43.1,1.6,23.4,52.2,97.1,57.7,15.1,82.4,0.682],"atlas_fala":[43.7,1.7,26.1,44.3,99.0,62.1,9.5,98.0,0.555],"atlas_pensa":[47.4,2.5,33.0,50.2,98.1,66.8,15.8,87.5,0.471],"aurora_acao":[36.1,3.0,20.8,34.9,98.9,9.8,5.1,77.7,0.657],"aurora_aponta":[47.3,2.5,22.3,48.3,98.1,60.6,15.0,90.6,0.636],"aurora_comemora":[52.2,5.6,22.7,51.1,98.1,61.1,22.8,84.6,0.61],"aurora_estudo":[59.8,1.3,21.5,49.1,99.9,76.3,22.4,81.8,0.836],"aurora_fala":[50.6,1.3,24.5,46.8,98.9,54.1,22.5,98.3,0.626],"aurora_pensa":[53.3,2.9,23.0,53.3,98.1,52.1,34.7,81.8,0.558],"capella_acao":[50.4,1.6,19.7,47.7,98.9,14.1,17.0,76.0,0.634],"capella_aponta":[36.7,2.0,21.5,34.2,98.1,41.1,6.0,93.4,0.579],"capella_comemora":[52.2,10.4,21.0,57.4,98.1,46.1,7.7,85.0,0.568],"capella_estudo":[52.3,1.3,29.1,54.1,98.9,50.7,2.3,80.3,0.431],"capella_fala":[46.9,1.5,25.4,48.4,98.9,44.3,25.4,97.8,0.491],"capella_pensa":[50.4,1.8,33.4,48.2,98.1,63.9,25.2,88.1,0.375],"castor_acao":[55.3,13.7,23.7,55.7,98.9,14.1,18.6,96.3,0.611],"castor_aponta":[54.0,2.1,26.0,39.5,98.9,75.0,5.4,97.8,0.49],"castor_comemora":[46.0,8.2,27.3,42.2,99.0,76.6,5.8,96.1,0.489],"castor_estudo":[62.9,1.7,30.7,46.4,98.9,88.0,17.2,97.6,0.417],"castor_fala":[56.7,2.1,27.0,41.4,98.9,78.6,5.8,97.9,0.467],"castor_pensa":[67.4,1.9,33.7,49.9,98.9,94.6,23.4,86.9,0.388],"deneb_acao":[48.9,3.4,16.9,49.5,98.4,41.9,23.7,80.5,0.656],"deneb_aponta":[36.6,2.7,24.6,37.4,98.1,61.8,4.4,95.8,0.45],"deneb_comemora":[50.6,6.1,19.3,51.5,98.1,48.4,5.3,96.5,0.565],"deneb_estudo":[49.3,3.3,17.0,50.2,98.5,41.3,19.5,68.4,0.667],"deneb_fala":[50.3,3.3,16.1,50.1,98.5,38.2,28.9,85.7,0.666],"deneb_pensa":[48.6,2.7,34.7,49.9,98.1,88.2,9.0,87.9,0.315],"hadar_acao":[50.7,15.6,22.1,50.0,98.9,86.0,6.0,95.0,0.43],"hadar_aponta":[41.9,2.3,22.0,40.8,98.1,52.1,4.2,96.5,0.541],"hadar_comemora":[49.3,13.5,17.9,48.3,98.1,50.7,6.2,95.2,0.628],"hadar_estudo":[57.9,2.4,30.1,49.4,98.9,72.4,2.7,97.1,0.396],"hadar_fala":[43.6,1.5,24.5,44.0,98.9,51.8,9.7,97.8,0.496],"hadar_pensa":[49.9,2.4,34.3,48.6,98.1,75.0,5.2,94.6,0.353],"iris_acao":[49.2,2.0,24.4,47.9,99.9,22.9,11.8,91.6,0.636],"iris_aponta":[46.1,2.5,23.3,48.0,98.1,41.4,13.9,87.7,0.613],"iris_comemora":[45.1,6.5,15.1,40.2,98.1,33.3,6.6,86.3,0.636],"iris_estudo":[50.6,3.4,23.2,27.1,96.1,28.9,2.0,89.6,0.679],"iris_fala":[46.0,1.8,23.9,48.0,99.4,42.5,14.0,89.1,0.609],"iris_pensa":[48.5,2.5,24.1,49.7,98.1,21.8,25.5,84.0,0.584],"lyra_acao":[42.2,3.0,21.3,51.8,99.9,51.7,4.1,75.6,0.621],"lyra_aponta":[48.2,2.0,19.5,43.9,98.1,42.3,2.8,96.7,0.643],"lyra_comemora":[45.7,9.0,19.0,41.8,98.1,41.2,2.9,96.5,0.631],"lyra_estudo":[44.0,0.1,20.9,37.0,95.7,49.3,0.4,87.4,0.679],"lyra_fala":[49.8,1.2,20.9,45.2,99.3,44.9,1.6,90.9,0.619],"lyra_pensa":[49.6,2.0,20.1,45.2,98.1,43.6,2.9,93.3,0.625],"mira_acao":[53.1,11.3,25.3,35.1,98.9,11.4,13.1,91.2,0.519],"mira_aponta":[44.3,2.1,27.9,52.9,98.1,59.1,6.8,95.8,0.455],"mira_comemora":[51.5,8.5,23.2,61.5,98.1,39.9,4.0,95.3,0.54],"mira_estudo":[53.7,1.2,33.8,62.2,98.9,70.0,2.6,87.2,0.391],"mira_fala":[45.5,1.2,29.5,52.6,98.8,60.8,15.6,97.6,0.45],"mira_pensa":[54.0,1.9,37.5,62.7,98.1,41.2,25.2,94.1,0.371],"nova_acao":[52.3,16.1,18.2,54.0,97.0,25.3,31.0,68.7,0.666],"nova_aponta":[44.4,1.9,25.1,42.8,98.1,42.3,6.1,96.2,0.507],"nova_comemora":[50.9,5.4,23.4,57.5,98.1,32.7,18.4,87.5,0.559],"nova_estudo":[51.3,1.8,19.6,51.9,98.7,31.7,30.7,79.4,0.684],"nova_fala":[52.1,3.0,20.0,52.8,97.5,32.0,17.2,80.7,0.655],"nova_pensa":[60.8,1.9,1.1,46.1,98.1,53.0,10.6,92.1,0.405],"orion_acao":[64.2,7.4,16.6,22.3,99.9,10.4,5.4,87.9,0.684],"orion_aponta":[49.0,2.6,15.9,48.7,98.1,48.3,25.1,94.0,0.651],"orion_comemora":[49.6,8.5,15.6,49.1,98.1,48.1,17.1,87.5,0.631],"orion_estudo":[49.3,7.9,18.3,77.9,99.9,15.8,14.0,81.2,0.653],"orion_fala":[52.7,1.8,16.0,48.8,99.2,49.5,15.3,93.7,0.646],"orion_pensa":[56.8,2.9,0.3,48.7,98.1,48.3,30.6,73.9,0.651],"rigel_acao":[36.9,2.4,22.1,24.1,99.0,11.9,1.6,88.1,0.58],"rigel_aponta":[42.1,2.5,27.3,38.9,98.9,63.7,5.3,97.9,0.476],"rigel_comemora":[52.0,2.5,24.6,49.7,99.0,61.6,1.8,98.0,0.495],"rigel_estudo":[58.6,2.4,31.2,54.9,99.0,72.5,16.7,97.6,0.419],"rigel_fala":[48.0,2.5,25.8,44.8,99.0,59.5,13.7,97.9,0.512],"rigel_pensa":[61.6,2.4,32.9,57.4,99.0,75.7,27.7,93.2,0.401],"selene_acao":[45.1,5.4,28.7,45.7,99.0,15.9,8.9,90.8,0.554],"selene_aponta":[33.6,1.8,30.4,40.2,98.9,46.2,3.4,97.7,0.485],"selene_comemora":[45.2,3.5,27.8,39.3,99.0,37.4,10.9,88.4,0.543],"selene_estudo":[37.4,1.8,39.2,45.9,98.9,59.1,11.5,97.1,0.378],"selene_fala":[34.3,1.8,36.0,42.2,98.9,54.3,7.7,97.4,0.412],"selene_pensa":[45.2,1.7,47.2,55.7,98.9,71.7,14.0,96.8,0.312],"sirius_acao":[47.7,4.1,15.4,50.9,99.9,72.1,1.2,91.0,0.668],"sirius_aponta":[59.6,2.6,1.7,50.6,98.1,42.5,20.2,87.5,0.678],"sirius_comemora":[49.1,10.5,14.6,49.3,98.1,42.3,12.5,77.8,0.683],"sirius_estudo":[51.7,0.2,16.1,50.5,99.9,89.6,14.7,76.0,0.853],"sirius_fala":[48.4,0.8,14.7,49.2,99.9,44.9,29.1,87.7,0.666],"sirius_pensa":[48.6,2.6,14.1,49.3,98.1,42.5,30.6,79.6,0.678],"spica_acao":[49.7,16.7,17.4,44.2,98.9,39.5,1.9,97.1,0.571],"spica_aponta":[35.3,2.0,24.7,32.6,98.1,45.5,3.4,92.8,0.534],"spica_comemora":[51.5,11.7,22.5,46.6,98.1,44.4,7.0,92.8,0.545],"spica_estudo":[48.5,1.3,35.5,44.9,98.9,52.2,2.7,97.0,0.376],"spica_fala":[43.8,1.2,32.4,41.7,98.8,47.8,2.4,97.1,0.409],"spica_pensa":[48.6,2.0,42.7,49.3,98.1,61.3,5.7,92.6,0.317],"vega_acao":[52.0,3.6,20.3,49.1,98.8,52.6,19.4,82.7,0.671],"vega_aponta":[43.9,2.0,29.9,33.3,98.1,51.4,4.1,95.7,0.444],"vega_comemora":[50.7,3.1,23.7,58.8,98.1,40.5,15.2,86.4,0.556],"vega_estudo":[52.5,2.1,20.0,53.4,97.9,21.5,18.8,73.4,0.676],"vega_fala":[52.8,3.5,19.6,59.5,98.3,33.6,33.7,87.7,0.666],"vega_pensa":[47.6,2.1,39.0,61.0,98.1,66.8,7.2,82.1,0.34],"altair_campo":[49.3,1.7,17.6,50.3,97.9,35.6,17.3,73.5,0.682],"altair_classico":[49.3,2.5,17.6,50.3,98.0,35.4,17.4,73.1,0.675],"altair_polar":[49.6,3.9,17.7,50.8,98.0,36.4,17.6,75.2,0.663],"antares_campo":[52.3,2.1,31.8,49.9,98.8,93.7,9.0,96.2,0.332],"antares_classico":[52.3,2.1,31.8,49.9,98.8,93.7,8.8,96.2,0.332],"antares_polar":[52.4,2.1,31.5,49.7,98.8,93.5,7.9,96.7,0.335],"atlas_campo":[46.8,4.9,22.7,48.5,97.5,49.3,18.9,90.7,0.664],"atlas_polar":[48.7,4.7,22.1,49.3,98.8,46.3,23.2,69.4,0.657],"aurora_campo":[53.8,3.6,21.5,52.8,98.8,59.8,18.6,84.0,0.631],"aurora_polar":[61.6,3.1,24.7,60.3,99.2,69.9,19.6,96.0,0.552],"capella_campo":[55.5,1.3,35.6,57.3,98.9,64.9,2.8,95.6,0.355],"capella_polar":[53.6,1.3,32.9,55.4,98.9,60.7,2.6,93.3,0.382],"castor_campo":[57.7,2.3,27.5,42.3,98.9,80.2,4.4,97.4,0.459],"castor_classico":[57.7,2.2,27.7,42.4,98.8,80.0,5.9,97.6,0.46],"castor_polar":[57.8,2.2,27.4,42.3,98.8,79.9,2.8,97.4,0.462],"deneb_campo":[49.7,3.3,16.4,50.5,98.5,41.3,30.3,68.5,0.666],"deneb_polar":[51.0,3.4,17.0,52.2,98.9,42.5,30.9,70.8,0.653],"hadar_campo":[54.3,1.5,25.9,39.6,98.9,74.7,27.0,92.2,0.477],"hadar_polar":[54.2,1.2,25.3,40.1,98.8,75.6,25.7,93.7,0.477],"iris_campo":[48.2,1.9,18.6,48.6,98.8,39.9,26.5,85.8,0.683],"iris_polar":[48.9,3.9,22.0,50.9,98.5,41.8,20.6,89.0,0.645],"lyra_campo":[50.8,2.6,19.7,55.7,98.9,25.8,5.6,89.3,0.645],"lyra_polar":[49.6,1.2,18.6,54.7,98.5,26.1,6.4,86.5,0.685],"mira_campo":[55.5,1.2,29.1,62.6,98.8,60.8,2.4,97.6,0.453],"mira_polar":[55.1,1.2,29.0,62.1,98.9,60.6,2.2,97.6,0.455],"nova_campo":[51.6,3.0,19.8,52.3,97.7,32.7,24.3,79.9,0.662],"nova_polar":[51.2,2.5,19.7,51.9,97.6,32.4,23.5,79.5,0.67],"orion_campo":[50.4,1.9,15.5,49.2,99.4,49.5,12.3,73.2,0.652],"orion_polar":[49.4,1.9,15.3,48.4,99.4,49.0,12.0,73.5,0.666],"rigel_campo":[50.5,4.4,16.5,48.5,97.5,43.6,27.1,66.8,0.667],"rigel_classico":[52.0,4.5,17.9,49.4,97.5,44.0,27.6,68.1,0.655],"rigel_polar":[54.5,4.5,18.7,51.7,98.7,46.5,28.6,71.7,0.632],"selene_campo":[46.2,3.4,21.9,51.1,97.9,33.2,31.9,79.6,0.665],"selene_classico":[46.0,3.4,21.8,50.7,98.7,32.6,31.6,79.5,0.673],"selene_polar":[46.1,2.0,21.7,50.8,98.0,33.5,31.4,79.4,0.675],"sirius_campo":[57.8,0.8,17.6,58.8,99.9,53.7,9.3,86.3,0.558],"sirius_polar":[48.0,1.1,15.0,48.8,99.6,46.4,16.3,72.0,0.66],"spica_campo":[42.8,1.2,31.7,41.6,98.9,48.9,2.6,97.4,0.418],"spica_polar":[43.0,1.2,31.7,40.8,98.9,48.2,2.6,97.4,0.419],"vega_campo":[52.7,1.2,19.7,59.5,98.2,33.4,18.5,74.2,0.683],"vega_polar":[52.7,3.5,19.8,59.5,98.3,33.6,18.4,74.6,0.666]};
+  var ACC_AR = { "a-drone": "640/504", "a-drone2": "640/472", "a-coruja": "640/477", "a-gato": "551/632", "a-livro": "640/456", "a-halo": "640/241", "a-coroa": "640/303", "a-lua": "640/366", "a-asas": "640/311", "a-aneis": "640/352", "a-relogio": "640/639", "a-rosa": "640/213", "a-cristais": "640/218" };
+  var ACC_W = { "a-drone": 22, "a-drone2": 22, "a-livro": 20, "a-coruja": 22, "a-gato": 20, "a-relogio": 52, "a-aneis": 74, "a-asas": 80, "a-rosa": 44, "a-cristais": 46 };
+  function acessHtml(chv, acc) {
+    var a = ANC[chv]; if (!a || !acc) return "";
+    var h = "", R = a[8] || 0.5;
+    function el(id, s, st) { return '<span class="jac jac-' + s + " " + id + '" aria-hidden="true" style="' + st + ";aspect-ratio:" + ACC_AR[id] + ";background-image:url(" + IMG + "acess/" + id.slice(2) + '.webp)"></span>'; }
+    if (acc.cos) h += el(acc.cos, "cos", "left:" + a[0] + "%;top:" + (a[1] + 17) + "%;--w:" + (ACC_W[acc.cos] / R).toFixed(1) + "%");
+    if (acc.chao) h += el(acc.chao, "chao", "left:" + a[3] + "%;top:" + a[4] + "%;--w:" + Math.max(ACC_W[acc.chao] / R, a[5] * 1.25).toFixed(1) + "%");
+    if (acc.cab) {
+      var c = acc.cab, w = c === "a-lua" ? a[2] * 0.42 : c === "a-halo" ? a[2] * 1.35 : a[2] * 1.05;
+      h += el(c, "cab", "left:" + (c === "a-lua" ? a[0] + a[2] * 0.62 : a[0]) + "%;top:" + (c === "a-lua" ? a[1] + 3 : a[1] + (c === "a-halo" ? 0.6 : 1.6)) + "%;--w:" + w.toFixed(1) + "%");
+    }
+    if (acc.comp) h += el(acc.comp, "comp", "left:" + Math.min(a[7] + 2, 96) + "%;top:" + (a[1] + 6) + "%;--w:" + (ACC_W[acc.comp] / R).toFixed(1) + "%");
+    return h;
+  }
+  // figura simples (loja): imagem + acessórios, sem piscar
+  function figAcc(p, roupa, acc) { var chv = chaveFig(p, "p-base", roupa); return '<span class="jac-w"><img src="' + IMG + pasta(chv) + chv + '.webp" alt="" loading="lazy">' + acessHtml(chv, acc) + "</span>"; }
   function figuraViva(p, cls, soBase) {
     var pose = soBase === true ? "p-base" : soBase || poseAqui(), chv = chaveFig(p, pose, soBase === true ? "r-base" : null), v = VIVO[chv], h = '<span class="jf-fig pg-' + (PG || "x") + (chv.indexOf("_") < 0 ? " p-base" : " " + chv.slice(chv.indexOf("_") + 1)) + (cls ? " " + cls : "") + '" style="--d:' + ((p.id.charCodeAt(0) % 5) * 0.7).toFixed(1) + 's" title="Trocar de tripulante"><img src="' + IMG + pasta(chv) + chv + '.webp" alt="' + esc(p.n) + '">';
+    if (soBase !== true) h += acessHtml(chv, eqAcc());
     if (v) {
       if (v.o) h += '<img class="jf-pisca" src="' + IMG + "piscar/" + chv + '.webp" alt="" aria-hidden="true" style="left:' + v.o[0] + "%;top:" + v.o[1] + "%;width:" + v.o[2] + '%">';
       v.g.forEach(function (g, i) {
@@ -351,8 +393,8 @@
   // V12: a roupa (loja) vale em todas as páginas; sem roupa, cada página tem a sua pose
   var POSEPG = { inicio: "p-base", disciplinas: "p-fala", disciplina: "p-estudo", flashcards: "p-estudo", bibliografia: "p-estudo", trilhas: "p-aponta", conquistas: "p-comemora", ranking: "p-comemora", plano: "p-aponta", aula: "p-fala", exercicios: "p-acao", questoes: "p-acao", desempenho: "p-pensa", laboratorio: "p-acao", glossario: "p-pensa", formulario: "p-estudo", certificado: "p-comemora" };
   function poseAqui() { return POSEPG[PG] || "p-base"; }
-  function chaveFig(p, pose, roupa) { var r = roupa || eq("roupa"); if (r !== "r-base") return p.id + "_" + r.slice(2); return temPose(p, pose) ? p.id + "_" + pose.slice(2) : p.id; }
-  function pasta(chv) { return /_(campo|polar)$/.test(chv) ? "roupas/" : chv.indexOf("_") > 0 ? "poses/" : ""; }
+  function chaveFig(p, pose, roupa) { var r = roupa || eq("roupa"); if (r !== "r-base" && LM[r] && LM[r].so && !LM[r].so[p.id]) r = "r-base"; if (r !== "r-base") return p.id + "_" + r.slice(2); return temPose(p, pose) ? p.id + "_" + pose.slice(2) : p.id; }
+  function pasta(chv) { return /_(campo|polar|classico)$/.test(chv) ? "roupas/" : chv.indexOf("_") > 0 ? "poses/" : ""; }
   function figura(p, pose, roupa) { var c = chaveFig(p, pose || poseAqui(), roupa); return IMG + pasta(c) + c + ".webp"; }
   // molduras desenhadas em SVG (viewBox 120): anéis, marcas e ornamentos por cima do retrato redondo
   var MOLD = {
@@ -433,7 +475,7 @@
       var x = res[i], v = document.createElement("div"); v.className = "js-rev" + (x.p ? " ouro a-" + x.p.area : "");
       v.innerHTML = x.p ? '<div class="js-rv-fig"><i class="js-anel"></i>' + figuraViva(x.p, "", "p-acao") + '</div><div class="js-rv-tx"><p class="js-k">Novo tripulante · ' + esc(AREA[x.p.area]) + '</p><h2>' + esc(x.p.n) + '</h2><span class="jbk-est big">' + new Array(x.p.e + 1).join("✦") + '</span><p class="js-d">' + esc(x.p.t) + '</p><blockquote>“' + esc(x.p.oi) + '”</blockquote><div class="js-ac"><button class="j-bt" data-jlev="' + x.p.id + '">Levar para a equipe</button><button class="j-bt lin" data-jseg>' + (i < res.length - 1 ? "Próximo sinal" : "Continuar") + "</button></div></div>"
         : '<div class="js-rv-f"><i class="j-po g"></i><b>+' + x.f + '</b><p>fótons recolhidos do sinal</p><button class="j-bt lin" data-jseg>' + (i < res.length - 1 ? "Próximo sinal" : "Continuar") + "</button></div>";
-      m.appendChild(v); setTimeout(function () { v.classList.add("on"); }, 30);
+      m.appendChild(v); setTimeout(function () { v.classList.add("on"); }, 30); if (x.p) setTimeout(function () { vozTrip(x.p.id, "oi", null); }, 900);
       v.addEventListener("click", function (e) {
         var lv = e.target.closest("[data-jlev]");
         if (lv) { var j = J(); j.p = lv.getAttribute("data-jlev"); salvaJ(j); marcaVisto(j.p); }
@@ -450,14 +492,17 @@
 
   function loja(aba) {
     var p = eu(); if (!p) return; aba = aba || "trip";
-    var m = document.createElement("div"); m.className = "j-sel j-loja"; var sel = aba === "trip" ? p.id : eq(aba);
+    var m = document.createElement("div"); m.className = "j-sel j-loja"; var sel = aba === "trip" ? p.id : selDe(aba);
+    function selDe(ab) { if (ab !== "acc") return eq(ab); var e = eqAcc(), k = Object.keys(e); return k.length ? e[k[0]] : LOJA.filter(function (i) { return i.c === "acc"; })[0].id; }
+    function accCom(it) { var e = eqAcc(), o = {}; Object.keys(e).forEach(function (k) { o[k] = e[k]; }); o[it.s] = it.id; return o; }
     function cartao(i) {
       var lv = nivel(D.luz);
       if (i.c === "tit") return item(TIMG[i.id] || "t-nivel", { r: i.ex ? 5 : i.p ? 4 : 3, st: 0, cls: "jl-ji" }) + '<span class="jl-tit">' + esc(i.id === "t-nivel" ? titulo(lv) : i.n) + "</span>";
+      if (i.c === "acc") return '<span class="jl-pose jl-acc" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=11)">' + figAcc(p, null, accCom(i)) + "</span>";
       if (i.c === "roupa" || i.c === "fundo") return '<span class="jl-pose" style="background-image:url(' + IMG + "fundos/" + (i.c === "fundo" ? i.id : eq("fundo")) + '.webp?v=11)"><img src="' + figura(p, "p-base", i.c === "roupa" ? i.id : null) + '" alt="" loading="lazy"></span>';
       return av(p, i.c === "mold" ? i.id : eq("mold"), i.c === "fundo" ? i.id : eq("fundo"));
     }
-    var abas = [["trip", "Tripulante"], ["roupa", "Roupas"], ["mold", "Molduras"], ["fundo", "Cenários"], ["tit", "Títulos"]];
+    var abas = [["trip", "Tripulante"], ["roupa", "Roupas"], ["acc", "Acessórios"], ["mold", "Molduras"], ["fundo", "Cenários"], ["tit", "Títulos"]];
     function navAbas() { return '<nav class="j-fil">' + abas.map(function (a) { return '<button data-jab="' + a[0] + '" class="' + (a[0] === aba ? "on" : "") + '">' + a[1] + "</button>"; }).join("") + "</nav>"; }
     function cab(po) { return '<header class="j-cab"><span class="j-logo"></span><div><small>Estação Estrela Negra</small><b>Loja e avatar</b></div><span class="j-idx jl-saldo"><i class="j-po"></i>' + fmt(po) + ' <em>fótons</em></span><button class="j-x" data-jx aria-label="Fechar"></button></header>'; }
     function desenhaTrip() {
@@ -470,31 +515,32 @@
     }
     function desenha() {
       if (aba === "trip") return desenhaTrip();
-      var it = LM[sel], lv = nivel(D.luz), po = poeira(), usa = eq(it.c) === it.id;
-      var prev = it.c === "roupa" || it.c === "fundo" ? '<div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + (it.c === "fundo" ? it.id : eq("fundo")) + '.webp?v=11)"><img src="' + figura(p, "p-base", it.c === "roupa" ? it.id : null) + '" alt=""></div>'
+      var it = LM[sel], lv = nivel(D.luz), po = poeira(), usa = usando(it);
+      var prev = it.c === "acc" ? '<div class="jl-fig jl-acc" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=11)">' + figAcc(p, null, accCom(it)) + "</div>" : it.c === "roupa" || it.c === "fundo" ? '<div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + (it.c === "fundo" ? it.id : eq("fundo")) + '.webp?v=11)"><img src="' + figura(p, "p-base", it.c === "roupa" ? it.id : null) + '" alt=""></div>'
         : '<div class="jl-prev">' + av(p, it.c === "mold" ? it.id : eq("mold"), it.c === "fundo" ? it.id : eq("fundo"), "g") + "</div>";
       m.innerHTML = '<div class="j-sel-in jl-in">' + cab(po) + navAbas()
-        + '<div class="jl-grade' + (aba === "roupa" || aba === "fundo" ? " poses" : "") + '">' + LOJA.filter(function (i) { return i.c === aba; }).map(function (i) {
-          var ok = tem(i), u = eq(i.c) === i.id;
+        + '<div class="jl-grade' + (aba === "roupa" || aba === "fundo" || aba === "acc" ? " poses" : "") + '">' + LOJA.filter(function (i) { return i.c === aba && (!i.so || i.so[p.id]); }).map(function (i) {
+          var ok = tem(i), u = usando(i);
           return '<button class="jl-it r' + (i.ex ? 5 : i.req || i.p >= 600 ? 4 : 3) + " " + (i.id === sel ? "on " : "") + (ok ? "" : "lock") + (i.ex ? " ex" : "") + '" data-jit="' + i.id + '">' + cartao(i)
-            + "<b>" + esc(i.n) + "</b><small>" + (u ? "Em uso" : ok ? "Liberado" : i.req ? reqTxt(i) : '<i class="j-po"></i>' + i.p) + "</small></button>";
+            + "<b>" + esc(i.n) + "</b><small>" + (i.c === "acc" ? '<em class="jl-slot">' + SLOT[i.s] + "</em>" : "") + (u ? "Em uso" : ok ? "Liberado" : i.req ? reqTxt(i) : '<i class="j-po"></i>' + i.p) + "</small></button>";
         }).join("") + "</div>"
-        + '<aside class="j-pan jl-pan"><p class="jf-tag">' + (it.c === "roupa" ? "Roupa do tripulante" : it.c === "fundo" ? "Cenário do tripulante" : "Seu avatar") + "</p>" + prev + "<h3>" + esc(p.n) + '</h3><p class="j-t">' + esc(it.c === "tit" ? (it.id === "t-nivel" ? titulo(lv) : it.n) : tituloEq(lv)) + "</p>"
-        + '<p class="j-d">' + esc(it.n) + (it.ex ? " · exclusivo: não se compra, só se ganha." : it.req ? " · liberado por progresso." : it.p ? " · " + it.p + " fótons." : " · padrão.") + (it.c === "roupa" ? " Vale para todos os tripulantes." : "") + (it.d ? '<small class="jl-cr">' + esc(it.d) + "</small>" : "") + "</p>"
-        + (tem(it) ? '<button class="j-bt" data-jeq' + (usa ? " disabled" : "") + ">" + (usa ? "Em uso" : "Usar") + "</button>"
+        + '<aside class="j-pan jl-pan"><p class="jf-tag">' + (it.c === "acc" ? "Acessório · " + SLOT[it.s] : it.c === "roupa" ? "Roupa do tripulante" : it.c === "fundo" ? "Cenário do tripulante" : "Seu avatar") + "</p>" + prev + "<h3>" + esc(p.n) + '</h3><p class="j-t">' + esc(it.c === "tit" ? (it.id === "t-nivel" ? titulo(lv) : it.n) : tituloEq(lv)) + "</p>"
+        + '<p class="j-d">' + esc(it.n) + (it.ex ? " · exclusivo: não se compra, só se ganha." : it.req ? " · liberado por progresso." : it.p ? " · " + it.p + " fótons." : " · padrão.") + (it.c === "roupa" && !it.so ? " Vale para todos os tripulantes." : it.c === "acc" ? " Vale para todos os tripulantes; um acessório por encaixe." : "") + (it.d ? '<small class="jl-cr">' + esc(it.d) + "</small>" : "") + "</p>"
+        + (tem(it) ? (it.c === "acc" ? '<button class="j-bt" ' + (usa ? "data-jtira>Tirar" : "data-jeq>Usar") + "</button>" : '<button class="j-bt" data-jeq' + (usa ? " disabled" : "") + ">" + (usa ? "Em uso" : "Usar") + "</button>")
           : it.req ? '<button class="j-bt" disabled>Libera com: ' + reqTxt(it) + "</button>" + (qtd("cartao") ? '<button class="j-bt jl-cartao" data-jcart>' + mini("cartao") + "Liberar agora com 1 Cartão de acesso</button>" : '<p class="j-prox">Ou use um Cartão de acesso do inventário.</p>') : '<button class="j-bt" data-jcomp' + (po < it.p ? " disabled" : "") + ">" + (po < it.p ? "Faltam " + (it.p - po) + " fótons" : "Comprar por " + it.p + " fótons") + "</button>")
         + '<p class="j-prox">Fótons se ganham estudando: aulas, questões, flashcards, noites seguidas e a recompensa diária.</p></aside></div>';
     }
     desenha(); document.body.appendChild(m); document.body.classList.add("j-trava");
     m.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-jab],[data-jit],[data-jeq],[data-jcomp],[data-jcart],[data-jx],[data-jtp],[data-jtroc]"); if (!t || t.disabled) return;
+      var t = e.target.closest("[data-jab],[data-jit],[data-jeq],[data-jtira],[data-jcomp],[data-jcart],[data-jx],[data-jtp],[data-jtroc]"); if (!t || t.disabled) return;
       var j = lj();
-      if (t.hasAttribute("data-jab")) { aba = t.getAttribute("data-jab"); sel = aba === "trip" ? eu().id : eq(aba); }
+      if (t.hasAttribute("data-jab")) { aba = t.getAttribute("data-jab"); sel = aba === "trip" ? eu().id : selDe(aba); }
       else if (t.hasAttribute("data-jtp")) sel = t.getAttribute("data-jtp");
       else if (t.hasAttribute("data-jtroc")) { j.p = t.getAttribute("data-jtroc"); if (!j.lv) j.lv = nivel(D.luz); salvaJ(j); p = eu(); m.remove(); document.body.classList.remove("j-trava"); atualizaAv(); entrouNaEquipe(p); return; }
       else if (t.hasAttribute("data-jit")) sel = t.getAttribute("data-jit");
-      else if (t.hasAttribute("data-jcomp")) { var it = LM[sel]; if (poeira() >= it.p) { j.loja.tem.push(it.id); j.gasto = (j.gasto || 0) + it.p; j.loja.eq[it.c] = it.id; salvaJ(j); } }
-      else if (t.hasAttribute("data-jeq")) { j.loja.eq[LM[sel].c] = sel; salvaJ(j); }
+      else if (t.hasAttribute("data-jcomp")) { var it = LM[sel]; if (poeira() >= it.p) { j.loja.tem.push(it.id); j.gasto = (j.gasto || 0) + it.p; j.loja.eq[slotK(it)] = it.id; salvaJ(j); } }
+      else if (t.hasAttribute("data-jeq")) { j.loja.eq[slotK(LM[sel])] = sel; salvaJ(j); }
+      else if (t.hasAttribute("data-jtira")) { delete j.loja.eq[slotK(LM[sel])]; salvaJ(j); }
       else if (t.hasAttribute("data-jcart")) { if (gasta("cartao", 1)) { j = lj(); j.loja.tem.push(sel); j.loja.eq[LM[sel].c] = sel; salvaJ(j); obtidos([{ img: TIMG[sel] || ({ mold: "r-moldura", tit: "r-titulo" })[LM[sel].c] || "r-personagem", r: 5, n: LM[sel].n }], "Item exclusivo liberado", "O Cartão de acesso abriu a porta."); } }
       else { m.remove(); document.body.classList.remove("j-trava"); atualizaAv(); return; }
       desenha();
@@ -599,7 +645,7 @@
     return '<section class="jf2 a-' + p.area + '">'
       + '<div class="jf-palco" style="background-image:url(' + IMG + 'fundos/' + eq("fundo") + '.webp?v=11)"><i class="jf-chao"></i>' + figuraViva(p) + '<a class="jf-md" href="' + R + 'ranking/" aria-label="Medalha de ranking: ' + mdNome(lv) + '">' + medalha(lv) + '<span>' + mdNome(lv) + '</span></a><button class="jf-trocar" data-jtroca>' + IC.troca + 'Trocar tripulante</button></div>'
       + '<div class="jf2-pan"><p class="jf2-tag">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + "</p>"
-      + '<h3>' + esc(p.n) + "</h3>" + '<p class="jf2-sub">' + esc(p.t) + "</p>"
+      + '<h3>' + esc(p.n) + "</h3>" + '<p class="jf2-sub">' + esc(p.t) + "</p>" + '<div class="jf2-vz">' + btVoz(p.id, "oi", "Ouvir " + p.n) + "</div>"
       + '<div class="jf2-lv"><span class="jf2-nv"><small>Nível</small><b>' + lv + '</b><small class="jf2-md">' + mdNome(lv) + '</small></span><div><p><b>' + esc(tituloEq(lv)) + "</b><span>" + xp + '/100 de luz</span></p><div class="j-bar"><i style="width:' + xp + '%"></i></div>'
       + (prox ? '<small class="jf2-prox">No nível ' + prox.lv + ": " + esc(prox.t + " · " + prox.s) + "</small>" : "") + "</div></div>"
       + '<dl class="jf2-st">' + st.map(function (s) { return "<div><dt>" + s[0] + "</dt><dd>" + s[1] + "</dd></div>"; }).join("") + "</dl>"
@@ -668,7 +714,7 @@
   window.PT_MEDALHA = medalha;
 
   // ---------- V26/V27: a Lyra fica no cantinho. Fala sozinha na 1ª vez que a página abre; ao clicar nela, comenta a página (alterna fala e comentário).
-  var FALAS = {"disciplinas": "Aqui ficam todas as disciplinas! Escolhe uma e a gente começa pela primeira aula, no seu ritmo.", "disciplina": "Essa disciplina tem várias aulas em sequência. Vai uma de cada vez, que o conteúdo encaixa direitinho!", "aula": "Hora da aula! Lê com calma, faz os exemplos e depois testa nos exercícios. Eu tô aqui do seu lado!", "exercicios": "Exercícios! Resolve no papel, digita o resultado e aperta Conferir. Você tem duas tentativas, viu?", "questoes": "Simulado é treino de prova de verdade. Respira fundo, lê o enunciado inteiro... você consegue!", "desempenho": "Aqui você vê seus acertos e erros. Errar faz parte, tá? É assim que a gente descobre o que revisar.", "ranking": "O ranking da tripulação! Cada aula concluída te faz subir. E a sua medalha cresce junto!", "conquistas": "Suas conquistas! Cada uma conta um pedacinho da sua jornada. Tô muito orgulhosa de você!", "trilhas": "As trilhas montam o caminho certinho até o seu objetivo. É só seguir as estrelas!", "plano": "Vamos organizar a semana? Um plano de estudos bem feito vale mais que maratona de última hora.", "flashcards": "Flashcards! Vira o cartão, tenta lembrar antes... e repete amanhã. A memória adora repetição.", "laboratorio": "Chegamos ao laboratório! Mexe nos controles e vê a física acontecendo bem na sua frente.", "glossario": "Esqueceu uma fórmula? Tá tudo aqui, explicadinho, com o que cada letra significa.", "formulario": "O formulário junta as fórmulas da aula num lugar só. Ótimo pra revisar antes da prova!", "bibliografia": "Esses são os livros que a gente usa nas aulas. Quer se aprofundar? Começa por aqui!", "cursos": "Esses são os cursos completos da Monitoria. Dá uma olhada e escolhe o seu próximo desafio!", "certificado": "Você terminou! Esse certificado é todinho seu. Parabéns, tripulante!", "acesso": "Oi! Entra com a sua conta Google e vem estudar com a gente. Tem plano grátis pra começar!", "inicio": "Oiê! Eu sou a Lyra! Que bom ter você aqui na Monitoria Exatas! A gente vai estudar física, matemática e astronomia juntinhos, e eu vou estar do seu lado em cada aula. Bora começar?"}, COMENT = {"inicio": "Dica da Lyra: uma aula por dia já faz a sua medalha crescer rapidinho. Constância vale mais que pressa!", "disciplinas": "Se tá começando, vai de Matemática básica. É a base de tudo, até da física das estrelas!", "disciplina": "Repara na barrinha de progresso: cada aula concluída acende mais um pedacinho. Bonito, né?", "aula": "Travou em alguma parte? Abre o exemplo resolvido antes de desistir. Às vezes falta só ver alguém fazendo uma vez.", "exercicios": "Errou? Tudo bem! Olha a resolução, entende onde escorregou e tenta o próximo. É assim que a gente aprende de verdade.", "questoes": "Truque de prova: lê as alternativas antes de calcular. Às vezes dá pra eliminar metade só pela unidade!", "desempenho": "O gráfico mostra onde você tá mandando bem e onde vale revisar. Começa pela disciplina com mais erros, tá?", "ranking": "Psiu... uma aula concluída vale quarenta de luz. Dá pra passar umas posições ainda essa semana!", "conquistas": "Tem conquista escondida por aí! Estudar à noite, acertar em sequência... vai descobrindo!", "trilhas": "Cada trilha junta as disciplinas na ordem certa. Escolhe uma e deixa que eu te guio!", "plano": "Coloca horários curtinhos e realistas. Vinte minutos todo dia rendem mais que cinco horas no domingo!", "flashcards": "Se lembrou fácil, marca que lembrou. Se demorou, marca de novo. O sistema traz o cartão de volta na hora certa!", "laboratorio": "Experimenta mudar um controle de cada vez. É assim que os cientistas descobrem o que causa o quê!", "glossario": "Toda fórmula conta uma história. Lê o que cada letra significa e ela deixa de ser decoreba!", "formulario": "Salva esse formulário. Revisar as fórmulas antes de dormir ajuda a memória a fixar!", "bibliografia": "Os livros ligados a mais aulas são os mais usados. Começa por eles se quiser se aprofundar!", "cursos": "Terminou um curso, ganhou certificado! E cada aula ainda conta luz pro seu ranking.", "certificado": "Pode baixar e compartilhar, viu? Mostra pra todo mundo o que você conquistou!", "acesso": "Escola pública paga metade! E quem assina o plano anual economiza bastante. Vem com a gente!"}, BV_A = null, BV_T = 0, LY_N = 0;
+  var FALAS = {"disciplinas": "Aqui ficam todas as disciplinas! Escolhe uma e a gente começa pela primeira aula, no seu ritmo.", "disciplina": "Essa disciplina tem várias aulas em sequência. Vai uma de cada vez, que o conteúdo encaixa direitinho!", "aula": "Hora da aula! Lê com calma, faz os exemplos e depois testa nos exercícios. Eu tô aqui do seu lado!", "exercicios": "Exercícios! Resolve no papel, digita o resultado e aperta Conferir. Você tem duas tentativas, viu?", "questoes": "Simulado é treino de prova de verdade. Respira fundo, lê o enunciado inteiro... você consegue!", "desempenho": "Aqui você vê seus acertos e erros. Errar faz parte, tá? É assim que a gente descobre o que revisar.", "ranking": "O ranking da tripulação! Cada aula concluída te faz subir. E a sua medalha cresce junto!", "conquistas": "Suas conquistas! Cada uma conta um pedacinho da sua jornada. Tô muito orgulhosa de você!", "trilhas": "As trilhas montam o caminho certinho até o seu objetivo. É só seguir as estrelas!", "plano": "Vamos organizar a semana? Um plano de estudos bem feito vale mais que maratona de última hora.", "flashcards": "Flashcards! Vira o cartão, tenta lembrar antes... e repete amanhã. A memória adora repetição.", "laboratorio": "Chegamos ao laboratório! Mexe nos controles e vê a física acontecendo bem na sua frente.", "glossario": "Esqueceu uma fórmula? Tá tudo aqui, explicadinho, com o que cada letra significa.", "formulario": "O formulário junta as fórmulas da aula num lugar só. Ótimo pra revisar antes da prova!", "bibliografia": "Esses são os livros que a gente usa nas aulas. Quer se aprofundar? Começa por aqui!", "cursos": "Esses são os cursos completos da Astra Academy. Dá uma olhada e escolhe o seu próximo desafio!", "certificado": "Você terminou! Esse certificado é todinho seu. Parabéns, tripulante!", "acesso": "Oi! Entra com a sua conta Google e vem estudar com a gente. Tem plano grátis pra começar!", "inicio": "Oiê! Eu sou a Lyra! Que bom ter você aqui na Astra Academy! A gente vai estudar física, matemática e astronomia juntinhos, e eu vou estar do seu lado em cada aula. Bora começar?"}, COMENT = {"inicio": "Dica da Lyra: uma aula por dia já faz a sua medalha crescer rapidinho. Constância vale mais que pressa!", "disciplinas": "Se tá começando, vai de Matemática básica. É a base de tudo, até da física das estrelas!", "disciplina": "Repara na barrinha de progresso: cada aula concluída acende mais um pedacinho. Bonito, né?", "aula": "Travou em alguma parte? Abre o exemplo resolvido antes de desistir. Às vezes falta só ver alguém fazendo uma vez.", "exercicios": "Errou? Tudo bem! Olha a resolução, entende onde escorregou e tenta o próximo. É assim que a gente aprende de verdade.", "questoes": "Truque de prova: lê as alternativas antes de calcular. Às vezes dá pra eliminar metade só pela unidade!", "desempenho": "O gráfico mostra onde você tá mandando bem e onde vale revisar. Começa pela disciplina com mais erros, tá?", "ranking": "Psiu... uma aula concluída vale quarenta de luz. Dá pra passar umas posições ainda essa semana!", "conquistas": "Tem conquista escondida por aí! Estudar à noite, acertar em sequência... vai descobrindo!", "trilhas": "Cada trilha junta as disciplinas na ordem certa. Escolhe uma e deixa que eu te guio!", "plano": "Coloca horários curtinhos e realistas. Vinte minutos todo dia rendem mais que cinco horas no domingo!", "flashcards": "Se lembrou fácil, marca que lembrou. Se demorou, marca de novo. O sistema traz o cartão de volta na hora certa!", "laboratorio": "Experimenta mudar um controle de cada vez. É assim que os cientistas descobrem o que causa o quê!", "glossario": "Toda fórmula conta uma história. Lê o que cada letra significa e ela deixa de ser decoreba!", "formulario": "Salva esse formulário. Revisar as fórmulas antes de dormir ajuda a memória a fixar!", "bibliografia": "Os livros ligados a mais aulas são os mais usados. Começa por eles se quiser se aprofundar!", "cursos": "Terminou um curso, ganhou certificado! E cada aula ainda conta luz pro seu ranking.", "certificado": "Pode baixar e compartilhar, viu? Mostra pra todo mundo o que você conquistou!", "acesso": "Escola pública paga metade! E quem assina o plano anual economiza bastante. Vem com a gente!"}, BV_A = null, BV_T = 0, LY_N = 0;
   function lyraMuda() { return localStorage.getItem("pt_lyra_mudo") === "1"; }
   function lyPg() { return FALAS[PG] ? PG : null; }
   function bvFecha() { var c = document.querySelector(".bv"); clearTimeout(BV_T); if (BV_A) BV_A.pause(); if (c) { c.classList.remove("on"); setTimeout(function () { if (!c.classList.contains("on")) c.remove(); }, 450); } }
@@ -695,7 +741,7 @@
     document.body.insertAdjacentHTML("beforeend", '<aside class="bv' + (mudo ? " bv-mudo" : "") + '" role="status" aria-live="polite"><button type="button" class="bv-x" data-bvx aria-label="Fechar">×</button>'
       + '<p class="bv-k"><b>Lyra</b> · ' + (tipo === "c" ? "comentário" : "Astrônoma da torre norte") + '</p><p class="bv-f">' + esc(tx) + "</p>"
       + '<div class="bv-ac"><button type="button" class="bv-play" data-bvplay data-arq="' + arq + '"><i></i><span>Ouvir de novo</span></button>'
-      + '<button type="button" class="bv-som" data-bvmudo aria-pressed="' + mudo + '">' + (mudo ? "Ligar a voz" : "Silenciar a voz") + "</button></div></aside>");
+      + '<button type="button" class="bv-som" data-bvmudo aria-pressed="' + mudo + '">' + (mudo ? "Ligar as vozes" : "Silenciar as vozes") + "</button></div></aside>");
     setTimeout(function () { var c = document.querySelector(".bv"); if (c) c.classList.add("on"); }, 30);
     bvToca(arq, auto);
   }
@@ -709,7 +755,7 @@
     var t = e.target;
     if (t.closest("[data-ly]")) { var c0 = document.querySelector(".bv"); if (c0 && c0.classList.contains("bv-fala")) { BV_A.pause(); bvFecha(); return; } LY_N++; lyDiz(LY_N % 2 ? "c" : "f", false); var dc = document.querySelector(".ly-dica"); if (dc) dc.remove(); return; }
     var pl = t.closest("[data-bvplay]"); if (pl) { var c1 = document.querySelector(".bv"); if (c1 && c1.classList.contains("bv-fala")) BV_A.pause(); else bvToca(pl.getAttribute("data-arq"), false); return; }
-    var m = t.closest("[data-bvmudo]"); if (m) { var mu = !lyraMuda(); localStorage.setItem("pt_lyra_mudo", mu ? "1" : "0"); m.setAttribute("aria-pressed", mu); m.textContent = mu ? "Ligar a voz" : "Silenciar a voz"; var c2 = m.closest(".bv"); c2.classList.toggle("bv-mudo", mu); if (mu && BV_A) BV_A.pause(); return; }
+    var m = t.closest("[data-bvmudo]"); if (m) { var mu = !lyraMuda(); localStorage.setItem("pt_lyra_mudo", mu ? "1" : "0"); m.setAttribute("aria-pressed", mu); m.textContent = mu ? "Ligar as vozes" : "Silenciar as vozes"; if (mu && typeof vozPara === "function") vozPara(); var c2 = m.closest(".bv"); c2.classList.toggle("bv-mudo", mu); if (mu && BV_A) BV_A.pause(); return; }
     if (t.closest("[data-bvx]")) bvFecha();
   });
 
@@ -738,12 +784,12 @@
     document.body.insertAdjacentHTML("beforeend", '<div class="mus"><button type="button" class="mus-b" data-mus><span class="mus-ic"><i></i><i></i><i></i><i></i></span><span class="mus-x"></span></button>'
       + "</div>");
     musBotao(); musToca();
-    var primeira = function () { document.removeEventListener("pointerdown", primeira, true); document.removeEventListener("keydown", primeira, true); if (!MUS.el || MUS.el.paused) musToca(); };
-    document.addEventListener("pointerdown", primeira, true); document.addEventListener("keydown", primeira, true);
+    var primeira = function () { if (!MUS.el || MUS.el.paused) musToca(); if (MUS.el && !MUS.el.paused) ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(function (ev) { document.removeEventListener(ev, primeira, true); }); };
+    ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(function (ev) { document.addEventListener(ev, primeira, true); }); window.addEventListener("focus", function () { if (MUS.el && MUS.el.paused && !musMuda()) musToca(); });
     setInterval(function () { if (MUS.el && !MUS.el.paused) sessionStorage.setItem("pt_mus_t_" + musN(), MUS.el.currentTime.toFixed(1)); }, 2000);
     window.addEventListener("pagehide", function () { if (MUS.el) sessionStorage.setItem("pt_mus_t_" + musN(), MUS.el.currentTime.toFixed(1)); });
     // abaixa a música enquanto a Lyra fala
-    new MutationObserver(function () { if (!MUS.el || MUS.el.paused) return; musFade(document.querySelector(".ly.ly-fala") ? .025 : MUS.vol); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true });
+    new MutationObserver(function () { if (!MUS.el || MUS.el.paused) return; musFade(document.querySelector(".ly.ly-fala, body.voz-fala") ? .025 : MUS.vol); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true });
   }
   document.addEventListener("click", function (e) {
     var t = e.target, pop = document.querySelector(".mus-pop");
@@ -752,14 +798,34 @@
     var tr = t.closest("[data-mustr]"); if (tr) { localStorage.setItem("pt_musica_mudo", "0"); musTroca(+tr.getAttribute("data-mustr")); if (pop) pop.hidden = true; return; }
     if (pop && !pop.hidden && !t.closest(".mus")) pop.hidden = true;
   });
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(musMonta, 600); }); else setTimeout(musMonta, 600);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", musMonta); else musMonta();
 
+  // ---------- V28: cada tripulante tem a própria voz (vozes/p/<id>_oi|f1|f2.m4a). Respeita o "Silenciar a voz" da Lyra.
+  var VZ_A = null, VZ_N = {};
+  function vozPara() { if (VZ_A) { VZ_A.pause(); VZ_A = null; } document.body.classList.remove("voz-fala"); document.querySelectorAll(".vz-on").forEach(function (b) { b.classList.remove("vz-on"); }); }
+  function vozTrip(id, k, bt) {
+    vozPara(); if (lyraMuda() || !id) return;
+    if (BV_A) { BV_A.pause(); }
+    var a = VZ_A = new Audio(IMG + "vozes/p/" + id + "_" + k + ".m4a"); a.volume = .95;
+    a.addEventListener("play", function () { document.body.classList.add("voz-fala"); if (bt) bt.classList.add("vz-on"); });
+    a.addEventListener("ended", vozPara); a.addEventListener("pause", function () { document.body.classList.remove("voz-fala"); if (bt) bt.classList.remove("vz-on"); });
+    var pr = a.play(); if (pr && pr.catch) pr.catch(function () { document.body.classList.remove("voz-fala"); });
+  }
+  function vozDica(id, bt) { VZ_N[id] = ((VZ_N[id] || 0) % 2) + 1; vozTrip(id, "f" + VZ_N[id], bt); return PM[id] ? PM[id].f[VZ_N[id] - 1] : ""; }
+  function btVoz(id, k, rot) { return '<button type="button" class="vz-bt" data-vz="' + id + '" data-vzk="' + k + '" aria-label="' + esc(rot) + '" title="' + esc(rot) + '"><i class="vz-ic"><b></b><b></b><b></b></i><span>' + esc(rot) + "</span></button>"; }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-vz]"); if (!b) return; e.preventDefault(); e.stopPropagation();
+    if (b.classList.contains("vz-on")) { vozPara(); return; }
+    var id = b.getAttribute("data-vz"), k = b.getAttribute("data-vzk");
+    if (k === "dica") { var tx = vozDica(id, b), alvo = b.closest(".jr"); if (alvo && tx) { var d = alvo.querySelector(".jr-fala"); if (!d) { alvo.querySelector(".jr-tx").insertAdjacentHTML("beforeend", '<p class="jr-fala"></p>'); d = alvo.querySelector(".jr-fala"); } d.textContent = "“" + tx + "”"; } }
+    else vozTrip(id, k, b);
+  }, true);
   function cartaoResumo(p, o) {
     var min = localStorage.getItem("pt_jr_min") === "1";
     var semFig = PG === "aula";  // 19/12 (V25): na aula o tripulante já está no canto (dock); o resumo fica só texto, sem personagem repetido
     return '<aside class="jr a-' + p.area + (JR_LADO[PG] || "") + (min ? " jr-min" : "") + (semFig ? " jr-sf" : "") + '" aria-label="Resumo de ' + esc(p.n) + '">' + (semFig ? "" : '<div class="jr-fig"><div class="jr-mov">' + figuraViva(p, "jr-f", "p-" + (o.pose || "fala")) + '</div><span class="jr-md">' + medalha(nivel(D.luz)) + '</span></div>')
       + '<div class="jr-tx"><p class="jr-k">' + (semFig ? '<span class="jr-mdi">' + medalha(nivel(D.luz)) + "</span>" : "") + "<b>" + esc(p.n) + "</b> · " + esc(o.k || "Resumo da página") + '</p><p class="jr-t">' + esc(o.t) + "</p>"
-      + '<ul class="jr-l">' + (o.itens || []).filter(Boolean).map(function (t, i) { return '<li style="--i:' + i + '">' + esc(t) + "</li>"; }).join("") + "</ul>" + (o.dica ? '<p class="jr-d">' + esc(o.dica) + "</p>" : "") + "</div>"
+      + '<ul class="jr-l">' + (o.itens || []).filter(Boolean).map(function (t, i) { return '<li style="--i:' + i + '">' + esc(t) + "</li>"; }).join("") + "</ul>" + (o.dica ? '<p class="jr-d">' + esc(o.dica) + "</p>" : "") + btVoz(p.id, "dica", "Dica de " + p.n) + "</div>"
       + '<button type="button" class="jr-x" data-jrx aria-label="' + (min ? "Abrir o resumo" : "Recolher o resumo") + '"><i></i></button></aside>';
   }
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-jrx]"); if (!b) return; var a = b.closest(".jr"), mn = a.classList.toggle("jr-min"); localStorage.setItem("pt_jr_min", mn ? "1" : "0"); b.setAttribute("aria-label", mn ? "Abrir o resumo" : "Recolher o resumo"); });

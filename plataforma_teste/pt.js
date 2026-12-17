@@ -1,4 +1,4 @@
-/* Estrela Negra · Monitoria Exatas · VERSÃO DE TESTE (04/12/2026)
+/* Estrela Negra · Astra Academy · VERSÃO DE TESTE (04/12/2026)
    Acesso: só com a conta Google (Firebase Auth). Entrou, acessa tudo; não há compra.
    Coleções: progresso_teste/{uid} (privada: aulas concluídas e dias), alunos_teste/{uid} (pública: nome, foto, luz → ranking).
    Páginas (data-pg): inicio, disciplinas, disciplina, aula, bibliografia, conquistas. Os cursos chegam em window.PT_CURSOS (novas_i.py). */
@@ -99,11 +99,68 @@
   function inicia() {
     firebase.initializeApp(window.EN_FIREBASE); auth = firebase.auth(); db = firebase.firestore();
     auth.onAuthStateChanged(function (u) {
-      eu = u; ST = null;
+      eu = u; ST = null; LIB = null; window.PT_LIBERADO = null;
       if (!u) return desenha();
-      carregaDados().then(desenha).catch(erro);
+      checaAcesso().then(function (ok) { LIB = ok; window.PT_LIBERADO = ok; if (!ok) return desenha(); return carregaDados().then(desenha); }).catch(erro);
     });
   }
+  // ---------- 19/12 (V28): Astra Academy fechada. Só entra quem o administrador liberar (coleção acesso_astra, chave = e-mail).
+  var ADM = ["bruno.kh2@gmail.com", "m.kuragah@gmail.com"], LIB = null;
+  function meuEmail() { return ((eu && eu.email) || "").toLowerCase(); }
+  function souAdm() { return !!eu && ADM.indexOf(meuEmail()) >= 0 && eu.emailVerified !== false; }
+  function checaAcesso() {
+    if (souAdm()) return Promise.resolve(true);
+    var em = meuEmail(); if (!em) return Promise.resolve(false);
+    var ref = db.doc("acesso_astra/" + em);
+    return ref.get().then(function (d) {
+      if (d.exists) return d.data().ok === true;
+      return ref.set({ email: em, nome: nomeCurto(eu), foto: eu.photoURL || "", ok: false, pedido: firebase.firestore.FieldValue.serverTimestamp() }).then(function () { return false; }, function () { return false; });
+    }, function () { return false; });
+  }
+  function aguarda() {
+    main.innerHTML = '<div class="pt-login pt-espera"><div><span class="rot">Astra Academy · acesso por convite</span><h2>Seu pedido está <em>em análise</em></h2>'
+      + "<p>Recebemos seu pedido de acesso com a conta <b>" + esc(meuEmail()) + "</b>. Assim que a equipe liberar, é só voltar aqui: a plataforma abre sozinha.</p>"
+      + '<div class="pt-esp-ac"><button class="bt" data-reconf>Já fui liberado, conferir de novo</button><button class="bt lin" data-sair>Entrar com outra conta</button></div>'
+      + '<small>Dúvidas ou acesso para escolas: fale com a gente pelo Instagram @estrelanegra_p.</small><a class="pt-login-pl" href="' + R + 'acesso/#planos">Ver planos e valores →</a></div></div>';
+  }
+  function adminPg() {
+    trilha([["Administração"]]);
+    if (!souAdm()) { main.innerHTML = '<div class="pt-msg"><h2>Área <em>restrita</em></h2><p>Só a administração da Astra Academy vê esta página.</p><a class="bt lin" href="' + R + '">Voltar ao início</a></div>'; return; }
+    main.innerHTML = '<section class="adm"><p class="vk">Astra Academy · administração</p><h1>Quem pode <em>entrar</em></h1><p class="adm-sub">Ninguém entra na plataforma sem estar liberado aqui. Quem tenta entrar aparece em <b>Pedidos</b>; você também pode liberar um e-mail antes de a pessoa tentar.</p>'
+      + '<form class="adm-add" data-admadd><input type="email" required placeholder="email@exemplo.com" aria-label="E-mail para liberar"><button class="bt">Liberar e-mail</button></form>'
+      + '<div class="adm-abas" role="tablist"><button class="on" data-admaba="p">Pedidos <b data-admn="p">·</b></button><button data-admaba="l">Liberados <b data-admn="l">·</b></button></div><ul class="adm-l" data-adml></ul></section>';
+    admCarrega("p");
+  }
+  var ADM_L = [], ADM_ABA = "p";
+  function admCarrega(aba) {
+    ADM_ABA = aba || ADM_ABA;
+    db.collection("acesso_astra").get().then(function (q) {
+      ADM_L = []; q.forEach(function (d) { var x = d.data(); x.id = d.id; ADM_L.push(x); });
+      ADM_L.sort(function (a, b) { var ta = a.pedido && a.pedido.seconds || 0, tb = b.pedido && b.pedido.seconds || 0; return tb - ta; });
+      admDesenha();
+    }).catch(function (e) { var l = main.querySelector("[data-adml]"); if (l) l.innerHTML = '<li class="adm-vz">Não deu para ler os pedidos: ' + esc(e.message || e) + "</li>"; });
+  }
+  function admDesenha() {
+    var l = main.querySelector("[data-adml]"); if (!l) return;
+    var P = ADM_L.filter(function (x) { return !x.ok; }), L = ADM_L.filter(function (x) { return x.ok; }), V = ADM_ABA === "p" ? P : L;
+    main.querySelector('[data-admn="p"]').textContent = P.length; main.querySelector('[data-admn="l"]').textContent = L.length;
+    main.querySelectorAll("[data-admaba]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-admaba") === ADM_ABA); });
+    var dt = function (t) { if (!t) return ""; var d = t.toDate ? t.toDate() : t.seconds ? new Date(t.seconds * 1000) : new Date(t); if (isNaN(d)) return ""; return d.toLocaleDateString("pt-BR") + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); };
+    l.innerHTML = V.length ? V.map(function (x) {
+      return '<li><span class="adm-av">' + (x.foto ? '<img src="' + esc(x.foto) + '" alt="" referrerpolicy="no-referrer">' : esc((x.nome || x.id).charAt(0).toUpperCase())) + '</span><div class="adm-q"><b>' + esc(x.nome || "Ainda não entrou") + "</b><small>" + esc(x.id) + (x.pedido ? " · pediu em " + dt(x.pedido) : "") + (x.liberado ? " · liberado em " + dt(x.liberado) : "") + "</small></div>"
+        + (x.ok ? '<button class="bt lin" data-admrev="' + esc(x.id) + '">Revogar</button>' : '<button class="bt" data-admok="' + esc(x.id) + '">Liberar</button><button class="bt lin" data-admdel="' + esc(x.id) + '">Recusar</button>') + "</li>";
+    }).join("") : '<li class="adm-vz">' + (ADM_ABA === "p" ? "Nenhum pedido esperando. Quando alguém tentar entrar, aparece aqui." : "Ninguém liberado ainda.") + "</li>";
+  }
+  function admSet(em, ok) { var r = db.doc("acesso_astra/" + em); return (ok ? r.set({ email: em, ok: true, liberado: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }) : r.update({ ok: false })).then(function () { toast(ok ? "Liberado: " + em : "Acesso revogado: " + em); admCarrega(); }).catch(function (e) { toast("Não deu: " + (e.message || e)); }); }
+  document.addEventListener("click", function (e) {
+    var t = e.target, b;
+    if ((b = t.closest("[data-reconf]"))) { checaAcesso().then(function (ok) { LIB = ok; window.PT_LIBERADO = ok; if (ok) location.reload(); else toast("Ainda não foi liberado. Assim que for, a plataforma abre."); }); return; }
+    if ((b = t.closest("[data-admaba]"))) { ADM_ABA = b.getAttribute("data-admaba"); admDesenha(); return; }
+    if ((b = t.closest("[data-admok]"))) { admSet(b.getAttribute("data-admok"), true); return; }
+    if ((b = t.closest("[data-admrev]"))) { if (confirm("Revogar o acesso de " + b.getAttribute("data-admrev") + "?")) admSet(b.getAttribute("data-admrev"), false); return; }
+    if ((b = t.closest("[data-admdel]"))) { var em = b.getAttribute("data-admdel"); if (confirm("Recusar e apagar o pedido de " + em + "?")) db.doc("acesso_astra/" + em).delete().then(function () { toast("Pedido apagado: " + em); admCarrega(); }); }
+  });
+  document.addEventListener("submit", function (e) { var f = e.target.closest("[data-admadd]"); if (!f) return; e.preventDefault(); var i = f.querySelector("input"), em = (i.value || "").trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return toast("E-mail inválido"); admSet(em, true); i.value = ""; ADM_ABA = "l"; });
   function entrar() { auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) { if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") alert("Não deu para entrar: " + e.message); }); }
   function carregaDados() {
     return Promise.all([db.doc("progresso_teste/" + eu.uid).get(), db.doc("alunos_teste/" + eu.uid).get(), db.collection("matriculas_teste").where("uid", "==", eu.uid).get().catch(function () { return { forEach: function () {} }; })]).then(function (r) {
@@ -161,8 +218,8 @@
   }
   function gate() {
     var na = DISC.length, nl = ORD.reduce(function (s, c) { return s + C[c].aulas.length; }, 0);
-    main.innerHTML = '<div class="pt-login"><div><span class="rot">Monitoria Exatas · versão de teste</span><h2>Entre para <em>estudar</em></h2>'
-      + "<p>Física, matemática e astronomia do básico ao fim da graduação, com texto, exemplo resolvido e exercício em cada aula. Acesso gratuito com a sua conta Google.</p>"
+    main.innerHTML = '<div class="pt-login"><div><span class="rot">Astra Academy · acesso por convite</span><h2>Entre para <em>estudar</em></h2>'
+      + "<p>Física, matemática e astronomia do básico ao fim da graduação, com texto, exemplo resolvido e exercício em cada aula. Entre com a sua conta Google: o primeiro acesso passa pela liberação da equipe.</p>"
       + '<button class="bt bt-g" data-entrar><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg>Entrar com Google</button>'
       + '<small>Só usamos seu nome e foto para o ranking da turma. Dá para apagar tudo depois, em Conquistas.</small><a class="pt-login-pl" href="' + R + 'acesso/#planos">Ver planos e valores →</a></div>'
       + '<ul class="pt-login-n"><li><b>' + ORD.length + "</b>áreas</li><li><b>" + na + "</b>disciplinas</li><li><b>" + nl + '</b>aulas</li><li><b>8</b>medalhas</li></ul></div>';
@@ -1103,13 +1160,13 @@
 
   function cursos() {
     trilha([["Início", R], ["Cursos"]]);
-    main.innerHTML = '<div class="pt-topo"><div><h2>Cursos</h2><p>Cada curso reúne as disciplinas de uma área, do básico ao fim da graduação. Nesta versão de teste a compra é simulada: R$ 0, sem cartão.</p></div></div><div class="loja">'
+    main.innerHTML = '<div class="pt-topo"><div><h2>Cursos</h2><p>Cada curso reúne as disciplinas de uma área, do básico ao fim da graduação. Por enquanto a matrícula é liberada pela equipe: R$ 0, sem cartão.</p></div></div><div class="loja">'
       + ORD.map(function (c) {
         var x = C[c], tem = ST.mat[c], min = x.aulas.reduce(function (s, a) { return s + a[1]; }, 0);
         return '<article class="curso a-' + c + '" id="c-' + c + '">' + capaCurso(c) + '<div class="curso-in"><span class="rot"><i class="dot"></i>' + esc(x.area) + "</span><h3>" + esc(x.nome) + "</h3><p>" + esc(x.desc) + "</p>"
           + '<ul class="inclui"><li><b>' + x.modulos.length + "</b>disciplinas</li><li><b>" + x.aulas.length + "</b>aulas</li><li><b>" + Math.round(min / 60) + " h</b>de conteúdo</li><li><b>" + x.livros.length + "</b>livros indicados</li></ul>"
           + '<ol class="curso-discs">' + x.modulos.map(function (m, mi) { return '<li><a href="' + discUrl(c, mi) + '">' + esc(m.t) + "</a><small>" + esc(m.nivel) + "</small></li>"; }).join("") + "</ol>"
-          + '<div class="preco"><div><b>R$ 0</b><small>versão de teste · preço a definir</small></div>'
+          + '<div class="preco"><div><b>R$ 0</b><small>acesso por convite · cobrança em breve</small></div>'
           + (tem ? '<span class="comprado">✓ Comprado</span><a class="bt lin" href="' + discUrl(c, 0) + '">Abrir o curso</a>' : '<button class="bt" data-comprar="' + c + '">Comprar (teste)</button>') + "</div></div></article>";
       }).join("") + "</div>";
     if (location.hash) setTimeout(function () { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }, 30);
@@ -1211,7 +1268,7 @@
     var sem = ""; for (var i = 6; i >= 0; i--) { var d = antes(i), f = ST.prog.dias.indexOf(dia(d)) >= 0; sem += '<span class="' + (f ? "on" : "") + (i === 0 ? " hj" : "") + '"><i></i>' + "DSTQQSS"[d.getDay()] + "</span>"; }
     var falta = Math.max(0, meta - feito);
     var h = '<section class="hero2">'
-      + '<div class="h2-topo"><span class="rot">' + esc(dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1)) + '</span><span class="rot">' + (pf && OBJ[pf.obj] ? esc(OBJ[pf.obj].t) : "Monitoria Exatas") + '</span></div>'
+      + '<div class="h2-topo"><span class="rot">' + esc(dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1)) + '</span><span class="rot">' + (pf && OBJ[pf.obj] ? esc(OBJ[pf.obj].t) : "Astra Academy") + '</span></div>'
       + '<div class="h2-a"><h2>' + oi + ", " + esc((eu.displayName || "aluno").split(" ")[0]) + ".</h2>"
       + '<p class="h2-sub">' + (feito >= meta ? "Meta de hoje cumprida. O que vier agora é bônus." : feito ? "Faltam " + dur(falta) + " para fechar a meta de hoje." : n ? "Você está há " + pl(n, "noite") + " sem falhar. Bora manter?" : "Uma aula por dia já acende a sua primeira constelação.") + "</p>"
       + (seg ? '<a class="hero-prox a-' + seg.c + '" href="' + aulaUrl(seg.c, seg.i) + '"><span class="rot"><i class="dot"></i>' + (fe ? "Continue de onde parou" : "Comece por aqui") + " · " + esc(mz.t) + "</span><b>" + esc(seg.a[0]) + "</b><small>Aula " + (seg.i - mz.ini + 1) + " de " + mz.n + " · " + seg.a[1] + ' min</small><div class="xp"><i style="width:' + Math.round(100 * fd / mz.n) + '%"></i></div><span class="hero-bt">' + (fe ? "Continuar" : "Começar") + " →</span></a>"
@@ -1443,7 +1500,7 @@
     var sl = QS.get("d"), d = DISC.filter(function (x) { return x.m.slug === sl; })[0];
     var prontas = DISC.filter(function (x) { return discFeitas(x.c, x.mi) === x.m.n; });
     if (!d) {
-      main.innerHTML = '<div class="pt-topo"><div><h2>Certificados</h2><p>Cada disciplina terminada gera um certificado de conclusão (versão de teste, sem valor oficial).</p></div></div>'
+      main.innerHTML = '<div class="pt-topo"><div><h2>Certificados</h2><p>Cada disciplina terminada gera um certificado de conclusão da Astra Academy (curso livre, sem valor de diploma).</p></div></div>'
         + (prontas.length ? '<div class="discs">' + prontas.map(function (x) { return '<a class="cert-l a-' + x.c + '" href="?d=' + x.m.slug + '"><span class="rot"><i class="dot"></i>' + esc(C[x.c].area) + "</span><b>" + esc(x.m.t) + "</b><small>Ver certificado →</small></a>"; }).join("") + "</div>"
           : '<p class="vazio">Você ainda não fechou nenhuma disciplina. Termine todas as aulas de uma delas para liberar o primeiro certificado.</p>');
       return;
@@ -1456,7 +1513,7 @@
       + '<p class="cert-p">Certificamos que</p><h2>' + esc(eu.displayName || "Aluno") + "</h2><p class=\"cert-p\">concluiu a disciplina</p><h3>" + esc(d.m.t) + "</h3>"
       + '<p class="cert-d">' + esc(C[d.c].nome) + " · " + esc(d.m.nivel) + " · " + pl(d.m.n, "aula") + " · " + dur(min) + " de estudo</p>"
       + '<div class="cert-pe"><div><b>' + dt + '</b><small>data de conclusão</small></div><div class="cert-ceu">' + constDisc(d.c, d.mi) + '</div><div><b>' + cod + '</b><small>código</small></div></div>'
-      + '<p class="cert-av">Monitoria Exatas do Estrela Negra · versão de teste, sem valor de certificado oficial</p></div></div>'
+      + '<p class="cert-av">Astra Academy · Estrela Negra · curso livre, sem valor de diploma</p></div></div>'
       + '<div class="pt-acoes cert-ac"><button class="bt" onclick="window.print()">Imprimir ou salvar em PDF</button><a class="bt lin" href="' + discUrl(d.c, d.mi) + '">Voltar à disciplina</a></div>';
   }
 
@@ -1784,12 +1841,12 @@
     var ok = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var li = function (L) { return "<ul>" + L.map(function (t) { return "<li>" + ok + "<span>" + t + "</span></li>"; }).join("") + "</ul>"; };
     var cta = eu ? '<a class="vpill ac-go" href="' + R + '">Ir para a plataforma ' + ICV.seta + "</a>" : '<button class="bt bt-g ac-g" data-entrar>' + GSVG + "Entrar com Google</button>";
-    var h = '<section class="ac-hero"><div class="ac-hero-t"><p class="vk">Monitoria Exatas · Estrela Negra</p><h1>Física, matemática e astronomia, <em>do básico ao fim da graduação</em></h1>'
+    var h = '<section class="ac-hero"><div class="ac-hero-t"><p class="vk">Astra Academy · Estrela Negra</p><h1>Física, matemática e astronomia, <em>do básico ao fim da graduação</em></h1>'
       + "<p>Aulas curtas com texto, exemplo resolvido, exercício com correção na hora e teste rápido. Você entra com a sua conta Google, sem senha nova, e o progresso fica salvo em qualquer aparelho.</p>"
       + '<div class="ac-cta">' + cta + '<a class="vpill lin" href="#planos">Ver planos e valores</a></div>'
       + (eu ? '<p class="ac-eu">Você está conectado como <b>' + esc(eu.displayName || eu.email || "aluno") + "</b>.</p>" : '<p class="ac-eu">Só usamos seu nome e foto para o ranking da turma. Dá para apagar tudo depois.</p>') + "</div>"
       + '<ul class="ac-n"><li><b>' + na + "</b><span>disciplinas</span></li><li><b>" + nl + "</b><span>aulas</span></li><li><b>" + nex.toLocaleString("pt-BR") + '</b><span>exercícios com correção</span></li><li><b>3</b><span>áreas</span></li></ul></section>';
-    h += '<section class="ac-planos" id="planos"><div class="ac-cab"><div><p class="vk">Planos</p><h2>Escolha como estudar</h2><p>Preços de lançamento. Na versão de teste está tudo liberado de graça; a cobrança só começa quando a plataforma sair do teste.</p></div>'
+    h += '<section class="ac-planos" id="planos"><div class="ac-cab"><div><p class="vk">Planos</p><h2>Escolha como estudar</h2><p>Preços de lançamento. Por enquanto o acesso é por convite e sem cobrança; quando os planos abrirem, quem já estuda aqui garante o valor de lançamento.</p></div>'
       + '<div class="ac-per" role="radiogroup" aria-label="Período"><button role="radio" aria-checked="false" data-acp="m">Mensal</button><button role="radio" aria-checked="true" class="on" data-acp="a">Anual <small>−33%</small></button></div></div>';
     h += '<div class="ac-g">'
       + '<article class="ac-p"><p class="ac-k">Grátis</p><p class="ac-v"><b>R$ 0</b></p><p class="ac-s">Para conhecer a plataforma.</p>' + li(["A 1ª aula de cada disciplina", "Exercícios com correção nessas aulas", "Ranking e conquistas", "Flashcards do dia"]) + (eu ? '<a class="vpill lin" href="' + R + '">Continuar grátis</a>' : '<button class="vpill lin" data-entrar>Começar grátis</button>') + "</article>"
@@ -1805,7 +1862,7 @@
       + '<p class="ac-tb-n">Plano anual, cobrado por boleto ou nota fiscal. Escolas públicas têm 40% de desconto.</p><button class="vpill" data-assinar="escola">Quero para a minha escola</button></div></section>';
     h += '<section class="ac-faq"><p class="vk">Dúvidas</p><h2>Perguntas frequentes</h2>' + [
       ["Por que entrar com o Google?", "É mais rápido e seguro: você não cria senha nova, e o seu progresso (aulas, exercícios, conquistas) fica salvo na sua conta e aparece em qualquer aparelho."],
-      ["Já posso pagar?", "Ainda não. Na versão de teste tudo está liberado de graça. Quando a cobrança começar, quem já estuda aqui recebe o preço de lançamento."],
+      ["Já posso pagar?", "Ainda não. Por enquanto o acesso é por convite e sem cobrança. Quando os planos abrirem, quem já estuda aqui recebe o preço de lançamento."],
       ["Posso cancelar quando quiser?", "Sim. No mensal você cancela a qualquer momento; no anual, o acesso continua até o fim do período pago."],
       ["Como funciona o desconto de escola pública?", "Você envia o comprovante de matrícula (escola, universidade pública, ProUni ou Fies) uma vez por ano e paga metade do preço."],
       ["Os exercícios têm correção?", "Têm. Você digita a resposta, a plataforma confere na hora, mostra o gabarito e a resolução, e soma os acertos e erros no seu desempenho."]
@@ -1817,7 +1874,7 @@
         main.querySelectorAll("[data-acv]").forEach(function (v) { v.querySelector("span").textContent = v.getAttribute("data-acv").split("|")[an ? 1 : 0]; });
         main.querySelectorAll("[data-acs]").forEach(function (v) { v.textContent = v.getAttribute("data-acs").split("|")[an ? 1 : 0]; }); return; }
       b = e.target.closest("[data-assinar]");
-      if (b) toast(b.getAttribute("data-assinar") === "escola" ? "Anotado! O contato com escolas abre junto com a cobrança. Por enquanto a turma pode usar tudo de graça." : "A cobrança ainda não está ativa: na versão de teste está tudo liberado.");
+      if (b) toast(b.getAttribute("data-assinar") === "escola" ? "Anotado! O contato com escolas abre junto com a cobrança. Por enquanto a turma pode usar tudo de graça." : "A cobrança ainda não está ativa: por enquanto o acesso é por convite e sem custo.");
     });
     // sem cartão de resumo aqui: a página já é uma vitrine
   }
@@ -1826,6 +1883,9 @@
     var grid = document.querySelector(".pt-grid");
     if (PG === "acesso") { lado.innerHTML = ""; grid.classList.add("so"); acesso(); navCelular(); return; }
     if (!eu) { lado.innerHTML = ""; grid.classList.add("so"); trilha([["Entrar"]]); return gate(); }
+    if (!LIB) { lado.innerHTML = ""; grid.classList.add("so"); trilha([["Acesso"]]); return aguarda(); }
+    if (souAdm()) { var nv = document.querySelector(".pt-nav"); if (nv && !nv.querySelector(".pt-nav-adm")) { var o = nv.querySelector(".pt-orion"), h = '<span class="pt-nav-g">Administração</span><a class="pt-nav-adm' + (PG === "admin" ? " on" : "") + '" href="' + R + 'admin/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Liberar acessos</a>'; if (o) o.insertAdjacentHTML("beforebegin", h); else nv.insertAdjacentHTML("beforeend", h); } }
+    if (PG === "admin") { grid.classList.add("so"); adminPg(); navCelular(); return; }
     if (PG === "aula") grid.classList.remove("so");
     ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, trilhas: trilhas, desempenho: desempenho, questoes: questoes, exercicios: exercicios, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, laboratorio: laboratorio, conquistas: conquistas, glossario: glossario, certificado: certificado, formulario: formulario }[PG] || inicio)();
     navCelular();
