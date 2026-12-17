@@ -473,93 +473,152 @@
     document.getElementById("pt-meta").onchange = function () { var x = LS(); x.meta = +this.value; salvaLS(x); plano(); };
   }
 
-  // ---------- Questões (banco, tutorado ou simulado)
-  var EX = null;
+  // ---------- Simulados (19/12, V19): montar em 3 passos + tela de questão e resultado mais claras
+  var EX = null, SQ = { e: "", a: "", sel: {} };
+  function nQ(d, so) { var b = BANCO || {}, n = 0; for (var i = d.m.ini; i < d.m.ini + d.m.n; i++) { var k = ka(d.c, i); if (b[k] && (!so || feita(d.c, i))) n += b[k].q.length; } return n; }
+  function etapaPadrao() { var pf = LS().perfil, e = pf ? ({ fund: "escola", vest: "escola", grad: "faculdade", astro: "astronomia" })[pf.obj] : ""; if (e) return e; var u = ultimaFeita(); if (u) { var c = u.split("-")[0], m = C[c] && C[c].modulos[modDe(c, ki(u))]; if (m) return etapaDe(m); } return "escola"; }
   function questoes() {
-    trilha([["Início", R], ["Estudo"], ["Questões"]]);
+    trilha([["Início", R], ["Estudo"], ["Simulados"]]);
     main.innerHTML = '<p class="vazio">Carregando o banco…</p>';
     banco().then(function (b) {
       var ak = QS.get("aula");
       if (ak && b[ak]) return roda(b[ak].q.map(function (q) { return { k: ak, q: q }; }), "tutorado", "Questões · " + aulaNome(ak));
       var o = LS(), u = ultimaFeita(), tot = 0; for (var k in b) tot += b[k].q.length;
-      var h = '<div class="pt-topo"><div><h2>Simulados</h2><p>' + tot + ' questões de múltipla escolha, com comentário. Monte um simulado: escolha o modo, as disciplinas e quantas questões. Para treinar um assunto só, use <a href="' + R + 'exercicios/">Exercícios por assunto</a>.</p></div></div>';
-      if (u && b[u]) h += '<a class="continua" href="?aula=' + u + '"><span class="cont-play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg></span><div><span class="rot">Continue no seu plano de questões</span><b>Questões de ' + esc(aulaNome(u)) + "</b><small>" + b[u].q.length + " questões · " + b[u].q.length * 2 + ' min</small></div><span class="seta">→</span></a>';
-      h += '<div class="exame"><div><h3 class="sub">Configuração do exame</h3><div class="modos"><button class="modo on" data-modo="tutorado"><b>Tutorado</b><small>Você vê a resposta e o comentário logo após cada questão.</small></button><button class="modo" data-modo="simulado"><b>Simulado</b><small>Sem feedback durante o bloco; a correção sai no final, como na prova.</small></button></div>'
-        + '<h3 class="sub">Disciplinas <small><label><input type="checkbox" id="so-estudadas"' + (u ? " checked" : "") + "> só aulas que já estudei</label></small></h3><div class=\"chips\">" + ETAPAS.map(function (e) { return '<div class="chips-g"><button class="chip-e" data-qe="' + e + '">' + esc(ETQ[e].t) + " <small>só esta</small></button>" + DISC.filter(function (d) { return etapaDe(d.m) === e; }).map(function (d) { return '<button class="chip on a-' + d.c + '" data-disc="' + d.c + ":" + d.mi + '"><i class="dot"></i>' + esc(d.m.t) + "</button>"; }).join("") + "</div>"; }).join("") + "</div></div>"
-        + '<aside class="card seu-ex"><h3>Seu exame</h3><div class="qtd"><button data-qtd="-">−</button><b id="qtd">10</b><button data-qtd="+">+</button></div><small>questões</small><div class="qtd-r">' + [5, 10, 20, 40].map(function (n) { return '<button data-qn="' + n + '"' + (n === 10 ? ' class="on"' : "") + ">" + n + "</button>"; }).join("") + '</div><button class="bt" data-comecar>Começar exame</button></aside></div>';
-      if (o.hist.length) h += '<section class="bloco"><div class="bloco-cab"><h3>Exames anteriores</h3></div>' + o.hist.slice(-6).reverse().map(function (x) { return '<div class="hist"><b>' + esc(x.t) + "</b><span>" + x.ok + "/" + x.n + " · " + Math.round(100 * x.ok / x.n) + "%</span><small>" + esc(x.d) + " · " + x.modo + "</small></div>"; }).join("") + "</section>";
-      main.innerHTML = h;
+      if (!SQ.e) { SQ.e = etapaPadrao(); DISC.forEach(function (d) { if (etapaDe(d.m) === SQ.e && (!u || discFeitas(d.c, d.mi))) SQ.sel[d.c + ":" + d.mi] = 1; }); }
+      var h = '<div class="pt-topo"><div><h2>Simulados</h2><p>' + fmt(tot) + ' questões de múltipla escolha, todas com comentário. Monte o seu em três passos. Para treinar um assunto só, use <a href="' + R + 'exercicios/">Exercícios por assunto</a>.</p></div></div>';
+      if (u && b[u]) h += '<a class="vp sq-cont" href="?aula=' + u + '"><span class="vk">Atalho · continue de onde parou</span><b>Questões de ' + esc(aulaNome(u)) + "</b><small>" + b[u].q.length + " questões · uns " + b[u].q.length * 2 + ' min · com correção na hora</small><em class="vpill">Fazer agora ' + ICV.seta + "</em></a>";
+      h += '<div class="sq"><div class="sq-passos">'
+        + '<section class="vp sq-p"><p class="vk">Passo 1</p><h3>Como você quer treinar?</h3><div class="modos sq-modos">'
+        + '<button class="modo on" data-modo="tutorado"><span class="sq-ico">✓</span><b>Treino com correção</b><small>Você responde e já vê se acertou, com o comentário explicando. Ideal para aprender.</small></button>'
+        + '<button class="modo" data-modo="simulado"><span class="sq-ico">⏱</span><b>Simulado de prova</b><small>Responde tudo sem ver o gabarito. A correção sai no final, como num vestibular.</small></button></div></section>'
+        + '<section class="vp sq-p"><p class="vk">Passo 2</p><h3>O que vai cair?</h3><p class="sq-dica">Escolha a etapa e marque as disciplinas. Pode misturar etapas.</p>'
+        + '<div class="sq-tabs">' + ETAPAS.map(function (e) { return '<button class="vchip' + (e === SQ.e ? " on" : "") + '" data-sqe="' + e + '">' + esc(ETQ[e].t) + ' <small data-sqn="' + e + '"></small></button>'; }).join("") + "</div>"
+        + '<div class="sq-bar"><label class="sq-so"><input type="checkbox" id="so-estudadas"' + (u ? " checked" : "") + '> <span>Só das aulas que já estudei</span></label><span><button class="sq-lk" data-sqt="1">Marcar todas</button> · <button class="sq-lk" data-sqt="0">Limpar</button></span></div>'
+        + '<div id="sq-discs"></div></section>'
+        + '<section class="vp sq-p"><p class="vk">Passo 3</p><h3>Quantas questões?</h3><div class="qtd-r sq-qn">' + [5, 10, 20, 40].map(function (n) { return '<button class="vchip' + (n === 10 ? " on" : "") + '" data-qn="' + n + '">' + n + " <small>~" + n * 2 + " min</small></button>"; }).join("") + '</div><b id="qtd" hidden>10</b></section></div>'
+        + '<aside class="vp noite sq-res" id="sq-res"></aside></div>';
+      if (o.hist.length) h += '<section class="vp sq-hist"><p class="vk">Seus últimos simulados</p><ol>' + o.hist.slice(-6).reverse().map(function (x) { var pc = Math.round(100 * x.ok / x.n); return '<li><b>' + esc(x.t) + '</b><span class="vbar"><i style="width:' + pc + '%"></i></span><span class="sq-pc">' + x.ok + "/" + x.n + " · " + pc + "%</span><small>" + esc(x.d) + " · " + (x.modo === "simulado" ? "prova" : "treino") + "</small></li>"; }).join("") + "</ol></section>";
+      main.innerHTML = h; sqDiscs(); sqResumo();
     }).catch(erro);
   }
-  function montaExame() {
-    var b = BANCO, modo = document.querySelector(".modo.on").getAttribute("data-modo"), n = +document.getElementById("qtd").textContent, so = document.getElementById("so-estudadas").checked;
-    var sel = [].slice.call(document.querySelectorAll(".chip.on[data-disc]")).map(function (x) { return x.getAttribute("data-disc"); }), pool = [];
-    sel.forEach(function (s) { var p = s.split(":"), c = p[0], m = C[c].modulos[+p[1]]; for (var i = m.ini; i < m.ini + m.n; i++) { var k = ka(c, i); if (b[k] && (!so || feita(c, i))) b[k].q.forEach(function (q) { pool.push({ k: k, q: q }); }); } });
-    if (!pool.length) return toast(so ? "Nenhuma aula estudada nessas disciplinas ainda" : "Escolha ao menos uma disciplina");
-    for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
-    roda(pool.slice(0, n), modo, (modo === "simulado" ? "Simulado" : "Exame tutorado") + " · " + Math.min(n, pool.length) + " questões");
+  function sqDiscs() {
+    var el = document.getElementById("sq-discs"); if (!el) return; var so = document.getElementById("so-estudadas").checked;
+    el.innerHTML = AREAS.map(function (c) {
+      var ds = DISC.filter(function (d) { return d.c === c && etapaDe(d.m) === SQ.e; }); if (!ds.length) return "";
+      return '<div class="sq-area"><h4>' + esc(C[c].area) + '</h4><div class="sq-ds">' + ds.map(function (d) {
+        var id = d.c + ":" + d.mi, n = nQ(d, so), on = SQ.sel[id];
+        return '<button class="chip sq-d' + (on ? " on" : "") + (n ? "" : " vaz") + '" data-disc="' + id + '"><span class="sq-ck"></span><span class="sq-dt"><b>' + esc(d.m.t) + "</b><small>" + esc(d.m.nivel) + " · " + (n ? n + " questões" : so ? "nenhuma aula estudada" : "sem questões") + "</small></span></button>";
+      }).join("") + "</div></div>";
+    }).join("");
   }
-  function roda(lista, modo, titulo) { EX = { L: lista, i: 0, modo: modo, t: titulo, r: [] }; questao(); }
+  function sqResumo() {
+    var r = document.getElementById("sq-res"); if (!r) return;
+    var so = document.getElementById("so-estudadas").checked, modo = document.querySelector(".modo.on").getAttribute("data-modo"), n = +document.getElementById("qtd").textContent, nd = 0, pool = 0, porE = {};
+    DISC.forEach(function (d) { var id = d.c + ":" + d.mi; if (!SQ.sel[id]) return; nd++; var q = nQ(d, so); pool += q; var e = etapaDe(d.m); porE[e] = (porE[e] || 0) + 1; });
+    ETAPAS.forEach(function (e) { var sm = document.querySelector('[data-sqn="' + e + '"]'); if (sm) sm.textContent = porE[e] ? porE[e] + " marcada" + (porE[e] > 1 ? "s" : "") : ""; });
+    var real = Math.min(n, pool);
+    r.innerHTML = '<p class="vk">Seu simulado</p><p class="vbig">' + real + '<small> questões</small></p><ul class="sq-rl"><li><span>Modo</span><b>' + (modo === "simulado" ? "Simulado de prova" : "Treino com correção") + "</b></li><li><span>Disciplinas</span><b>" + (nd ? nd + " marcada" + (nd > 1 ? "s" : "") : "nenhuma") + "</b></li><li><span>Banco disponível</span><b>" + pool + " questões</b></li><li><span>Tempo</span><b>uns " + real * 2 + " min</b></li></ul>"
+      + (pool ? '<button class="vpill sq-go" data-comecar>Começar ' + ICV.seta + "</button>" + (pool < n ? '<small class="sq-av">Só há ' + pool + " questões nessas disciplinas; o simulado terá " + pool + ".</small>" : "") : '<p class="sq-av">' + (nd ? "Essas disciplinas ainda não têm questões das aulas que você estudou. Desmarque “Só das aulas que já estudei” ou marque outras." : "Marque ao menos uma disciplina no passo 2.") + "</p>");
+  }
+  function montaExame() {
+    var b = BANCO, modo = document.querySelector(".modo.on").getAttribute("data-modo"), n = +document.getElementById("qtd").textContent, so = document.getElementById("so-estudadas").checked, pool = [];
+    Object.keys(SQ.sel).forEach(function (s) { if (!SQ.sel[s]) return; var p = s.split(":"), c = p[0], m = C[c].modulos[+p[1]]; for (var i = m.ini; i < m.ini + m.n; i++) { var k = ka(c, i); if (b[k] && (!so || feita(c, i))) b[k].q.forEach(function (q) { pool.push({ k: k, q: q }); }); } });
+    if (!pool.length) return toast("Marque ao menos uma disciplina com questões");
+    for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+    roda(pool.slice(0, n), modo, (modo === "simulado" ? "Simulado de prova" : "Treino com correção") + " · " + Math.min(n, pool.length) + " questões");
+  }
+  function roda(lista, modo, titulo) { if (!lista || !lista.length) return toast("Nenhuma questão para essa escolha"); EX = { L: lista, i: 0, modo: modo, t: titulo, r: [] }; questao(); scrollTo(0, 0); }
   function questao() {
-    var x = EX.L[EX.i], q = x.q, n = EX.L.length;
-    main.innerHTML = '<div class="qz-cab"><span class="rot">' + esc(EX.t) + "</span><span>Questão " + (EX.i + 1) + " de " + n + '</span></div><div class="xp"><i style="width:' + Math.round(100 * EX.i / n) + '%"></i></div>'
-      + '<div class="qz-q"><small>' + esc(aulaNome(x.k)) + "</small><p>" + q.q + '</p><div class="alts">' + q.alts.map(function (a, j) { return '<button class="alt" data-alt="' + j + '"><b>' + "ABCDE"[j] + "</b><span>" + a + "</span></button>"; }).join("") + '</div><div id="qz-com"></div></div><div class="pt-acoes"><button class="bt" data-prox hidden>' + (EX.i + 1 < n ? "Próxima →" : "Ver resultado") + '</button><a class="bt lin" href="' + R + 'questoes/">Sair</a></div>';
+    var x = EX.L[EX.i], q = x.q, n = EX.L.length, sim = EX.modo === "simulado", rr = EX.r[EX.i];
+    main.innerHTML = '<div class="vp qz2"><header class="qz2-cab"><div><p class="vk">' + esc(EX.t) + '</p><b class="qz2-n">Questão ' + (EX.i + 1) + "<small> de " + n + '</small></b></div><a class="vpill lin" href="' + R + 'questoes/">Sair</a></header>'
+      + '<div class="qz2-dots">' + EX.L.map(function (_, k) { var c = k === EX.i ? "at" : EX.r[k] == null ? "" : sim ? "feita" : EX.r[k] === EX.L[k].q.c ? "ok" : "no"; return '<i class="' + c + '"></i>'; }).join("") + "</div>"
+      + '<p class="qz2-de">' + esc(aulaNome(x.k)) + '</p><div class="qz2-q">' + q.q + '</div><p class="qz2-dica">' + (sim ? "Escolha uma alternativa. Dá para trocar antes de seguir; a correção sai no final." : "Escolha uma alternativa para ver se acertou.") + ' <span>Atalho: teclas A a E.</span></p>'
+      + '<div class="alts qz2-alts">' + q.alts.map(function (a, j) { return '<button class="alt' + (sim && rr === j ? " marcada" : "") + '" data-alt="' + j + '"><b>' + "ABCDE"[j] + "</b><span>" + a + "</span></button>"; }).join("") + '</div><div id="qz-com"></div>'
+      + '<footer class="qz2-pe"><span class="qz2-st">' + (rr == null ? "" : sim ? "Resposta marcada" : "") + '</span><button class="vpill" data-prox' + (rr == null ? " hidden" : "") + ">" + (EX.i + 1 < n ? "Próxima questão " + ICV.seta : "Ver resultado " + ICV.seta) + "</button></footer></div>";
   }
   function responde(j) {
-    var x = EX.L[EX.i], q = x.q; if (EX.r[EX.i] != null) return;
+    var x = EX.L[EX.i], q = x.q, sim = EX.modo === "simulado"; if (EX.r[EX.i] != null && !sim) return;
     EX.r[EX.i] = j;
-    var alts = document.querySelectorAll(".alt");
-    if (EX.modo === "tutorado") {
+    var alts = document.querySelectorAll(".alt[data-alt]");
+    if (!sim) {
       alts.forEach(function (b, k) { b.disabled = true; if (k === q.c) b.classList.add("certa"); else if (k === j) b.classList.add("errada"); });
-      document.getElementById("qz-com").innerHTML = '<div class="com ' + (j === q.c ? "ok" : "no") + '"><b>' + (j === q.c ? "Certa!" : "Não foi dessa vez. A correta é " + "ABCDE"[q.c] + ".") + "</b><p>" + q.com + "</p></div>";
-    } else alts.forEach(function (b, k) { b.classList.toggle("marcada", k === j); });
+      document.getElementById("qz-com").innerHTML = '<div class="qz2-com ' + (j === q.c ? "ok" : "no") + '"><b>' + (j === q.c ? "Acertou." : "Não foi dessa vez. A correta é a " + "ABCDE"[q.c] + ".") + "</b><p>" + q.com + "</p></div>";
+      var dt = document.querySelectorAll(".qz2-dots i")[EX.i]; if (dt) dt.className = j === q.c ? "ok" : "no";
+    } else { alts.forEach(function (b, k) { b.classList.toggle("marcada", k === j); }); document.querySelector(".qz2-st").textContent = "Resposta marcada"; }
     document.querySelector("[data-prox]").hidden = false;
   }
   function fimExame() {
-    var ok = 0, o = LS(); EX.L.forEach(function (x, i) { var c = EX.r[i] === x.q.c; if (c) ok++; var r = o.resp[x.k] || [0, 0]; r[0]++; if (c) r[1]++; o.resp[x.k] = r; });
+    var ok = 0, o = LS(), erradas = []; EX.L.forEach(function (x, i) { var c = EX.r[i] === x.q.c; if (c) ok++; else erradas.push(x); var r = o.resp[x.k] || [0, 0]; r[0]++; if (c) r[1]++; o.resp[x.k] = r; });
     o.dia.q += EX.L.length; o.dia.ok += ok; o.hist.push({ t: EX.t, n: EX.L.length, ok: ok, modo: EX.modo, d: new Date().toLocaleDateString("pt-BR") }); o.hist = o.hist.slice(-30); salvaLS(o);
-    var pts = Math.min(LUZ_AULA, ok * 5);
-    main.innerHTML = '<div class="res-ex"><span class="rot">' + esc(EX.t) + "</span><h2>" + ok + " de " + EX.L.length + " <em>(" + Math.round(100 * ok / EX.L.length) + "%)</em></h2><p>" + (pts ? "+" + pts + " de luz pelas questões certas." : "Revise os comentários e tente de novo.") + '</p><div class="pt-acoes"><a class="bt" href="' + R + 'questoes/">Novo exame</a><a class="bt lin" href="' + R + '">Voltar ao resumo</a></div></div>'
-      + EX.L.map(function (x, i) { var c = EX.r[i] === x.q.c; return '<details class="rev ' + (c ? "ok" : "no") + '"><summary><span>' + (c ? "✓" : "✗") + "</span>" + (i + 1) + ". " + x.q.q + "</summary><p><b>Correta: " + "ABCDE"[x.q.c] + ")</b> " + x.q.alts[x.q.c] + "</p><p>" + x.q.com + "</p></details>"; }).join("");
+    var pts = Math.min(LUZ_AULA, ok * 5), pc = Math.round(100 * ok / EX.L.length); EX.erradas = erradas;
+    main.innerHTML = '<section class="vp qz2-res"><div class="vring"><b>' + pc + "<small>%</small></b></div><div><p class=\"vk\">Resultado · " + esc(EX.t) + '</p><p class="vbig">' + ok + "<small>/" + EX.L.length + " certas</small></p><p>" + (pc >= 70 ? "Mandou bem." : pc >= 40 ? "No caminho. Leia os comentários das que errou." : "Vale rever as aulas e tentar de novo.") + (pts ? " +" + pts + " de luz." : "") + '</p><div class="qz2-ac">' + (erradas.length ? '<button class="vpill" data-refaz>Refazer as ' + erradas.length + " que errei</button>" : "") + '<a class="vpill lin" href="' + R + 'questoes/">Montar outro</a></div></div></section>'
+      + '<section class="vp qz2-rev"><p class="vk">Correção, questão por questão</p>' + EX.L.map(function (x, i) { var c = EX.r[i] === x.q.c, m = EX.r[i]; return '<details class="rev ' + (c ? "ok" : "no") + '"><summary><span class="rev-s">' + (c ? "✓" : "✗") + "</span><span class=\"rev-t\">" + (i + 1) + ". " + x.q.q + "</span></summary>" + (m != null && !c ? "<p><b>Você marcou " + "ABCDE"[m] + ")</b> " + x.q.alts[m] + "</p>" : m == null ? "<p><b>Em branco.</b></p>" : "") + "<p><b>Correta: " + "ABCDE"[x.q.c] + ")</b> " + x.q.alts[x.q.c] + '</p><p class="rev-c">' + x.q.com + "</p></details>"; }).join("") + "</section>";
     ganhaLuz(pts).catch(function () {});
   }
 
-  // ---------- Flashcards (repetição espaçada simples, por caixas)
-  var FC = null;
+  // ---------- Flashcards (19/12, V19): revisão do dia em destaque, como funciona em 3 passos, disciplinas por etapa
+  var FC = null, FCE = "";
   function flashcards() {
     trilha([["Início", R], ["Estudo"], ["Flashcards"]]);
     main.innerHTML = '<p class="vazio">Carregando os cards…</p>';
     banco().then(function (b) {
-      var o = LS(), dev = cardsDevidos(o, b), tot = 0, vistos = Object.keys(o.cards).length; for (var k in b) tot += b[k].cards.length;
-      main.innerHTML = '<div class="pt-topo"><div><h2>Flashcards</h2><p>Cada aula concluída libera os seus cards. Os que você acerta voltam depois de 1, 3, 7, 15 e 30 dias; os que você erra voltam amanhã.</p></div></div>'
-        + '<div class="nums n3"><div class="num"><span class="rot">Para revisar hoje</span><b>' + dev.length + '</b><small>de aulas que você já estudou</small></div><div class="num"><span class="rot">Já vistos</span><b>' + vistos + '</b><small>cards no seu baralho</small></div><div class="num"><span class="rot">No banco</span><b>' + tot + "</b><small>cards em " + DISC.length + " disciplinas</small></div></div>"
-        + '<div class="pt-acoes fc-ac">' + (dev.length ? '<button class="bt" data-fc="hoje">Começar a revisão (' + dev.length + ")</button>" : '<span class="vazio">Nada para revisar hoje. Conclua uma aula ou estude os cards de uma disciplina.</span>') + "</div>"
-        + '<h3 class="sub">Estudar uma disciplina</h3><div class="chips">' + DISC.map(function (d) { return '<button class="chip a-' + d.c + '" data-fc="' + d.c + ":" + d.mi + '"><i class="dot"></i>' + esc(d.m.t) + "</button>"; }).join("") + "</div>";
+      var o = LS(), dev = cardsDevidos(o, b), tot = 0, vistos = Object.keys(o.cards).length, dom = 0; for (var k in b) tot += b[k].cards.length; for (var id in o.cards) if (o.cards[id].b >= 4) dom++;
+      if (!FCE) FCE = etapaPadrao();
+      var h = '<div class="pt-topo"><div><h2>Flashcards</h2><p>Cartões de pergunta e resposta para fixar as fórmulas e os conceitos. O sistema decide quando cada cartão volta, para você revisar na hora certa.</p></div></div>'
+        + '<div class="fc2-topo"><section class="vp fc2-hoje"><p class="vk">Revisão de hoje</p><p class="vbig">' + dev.length + "<small> cartões</small></p>"
+        + (dev.length ? "<p>São os cartões das aulas que você já estudou e que vencem hoje. Leva uns " + Math.max(1, Math.round(dev.length * 0.25)) + ' min.</p><button class="vpill" data-fc="hoje">Começar a revisão ' + ICV.seta + "</button>" : "<p>Nada vence hoje. Conclua uma aula para liberar cartões novos, ou estude os cartões de uma disciplina aqui embaixo.</p>")
+        + '<dl class="vst"><div><dt>No seu baralho</dt><dd>' + vistos + "</dd></div><div><dt>Dominados</dt><dd>" + dom + "</dd></div><div><dt>No banco</dt><dd>" + fmt(tot) + "</dd></div></dl></section>"
+        + '<section class="vp noite fc2-como"><p class="vk">Como funciona</p><ol><li><em>1</em><b>Leia a pergunta</b><small>Tente lembrar a resposta antes de virar.</small></li><li><em>2</em><b>Vire o cartão</b><small>Clique no cartão ou aperte espaço.</small></li><li><em>3</em><b>Diga como foi</b><small>Errei volta amanhã. Lembrei com esforço volta em poucos dias. Sabia de cara volta bem depois.</small></li></ol></section></div>'
+        + '<section class="vp fc2-ds"><p class="vk">Estudar os cartões de uma disciplina</p><div class="sq-tabs">' + ETAPAS.map(function (e) { return '<button class="vchip' + (e === FCE ? " on" : "") + '" data-fce="' + e + '">' + esc(ETQ[e].t) + "</button>"; }).join("") + '</div><div id="fc2-l"></div></section>';
+      main.innerHTML = h; fcLista();
       if (QS.get("hoje") && dev.length) comecaFC("hoje");
     }).catch(erro);
   }
+  function fcLista() {
+    var el = document.getElementById("fc2-l"); if (!el) return; var b = BANCO, o = LS(), h_ = dia();
+    el.innerHTML = AREAS.map(function (c) {
+      var ds = DISC.filter(function (d) { return d.c === c && etapaDe(d.m) === FCE; }); if (!ds.length) return "";
+      return '<div class="sq-area"><h4>' + esc(C[c].area) + '</h4><div class="fc2-g">' + ds.map(function (d) {
+        var n = 0, vis = 0; for (var i = d.m.ini; i < d.m.ini + d.m.n; i++) { var k = ka(d.c, i); if (b[k]) b[k].cards.forEach(function (_, j) { n++; if (o.cards[k + "-" + j]) vis++; }); }
+        return '<button class="fc2-d" data-fc="' + d.c + ":" + d.mi + '"' + (n ? "" : " disabled") + ">" + tile(d.c, d.mi, { w: 52, st: 0 }) + '<span class="fc2-dt"><b>' + esc(d.m.t) + "</b><small>" + n + " cartões" + (vis ? " · " + vis + " já vistos" : "") + '</small><span class="vbar"><i style="width:' + (n ? Math.round(100 * vis / n) : 0) + '%"></i></span></span><em class="vpill">Estudar</em></button>';
+      }).join("") + "</div></div>";
+    }).join("");
+  }
   function comecaFC(sel) {
-    var b = BANCO, o = LS(), L = [];
+    var b = BANCO, o = LS(), L = [], t = "Revisão de hoje";
     if (sel === "hoje") L = cardsDevidos(o, b);
-    else { var p = sel.split(":"), c = p[0], m = C[c].modulos[+p[1]]; for (var i = m.ini; i < m.ini + m.n; i++) { var k = ka(c, i); if (b[k]) b[k].cards.forEach(function (cd, j) { L.push({ id: k + "-" + j, k: k, cd: cd }); }); } }
-    FC = { L: L, i: 0, feitos: 0 }; cartao();
+    else { var p = sel.split(":"), c = p[0], m = C[c].modulos[+p[1]]; t = m.t; for (var i = m.ini; i < m.ini + m.n; i++) { var k = ka(c, i); if (b[k]) b[k].cards.forEach(function (cd, j) { L.push({ id: k + "-" + j, k: k, cd: cd }); }); } }
+    FC = { L: L, i: 0, feitos: 0, t: t, n: [0, 0, 0] }; cartao(); scrollTo(0, 0);
   }
   function cartao() {
     if (FC.i >= FC.L.length) {
       var o = LS(); o.dia.cards += FC.feitos; salvaLS(o);
-      main.innerHTML = '<div class="res-ex"><span class="rot">Revisão concluída</span><h2>' + FC.feitos + " cards</h2><p>+10 de luz pela revisão.</p><div class=\"pt-acoes\"><a class=\"bt\" href=\"" + R + 'flashcards/">Voltar aos flashcards</a><a class="bt lin" href="' + R + '">Resumo</a></div></div>';
+      main.innerHTML = '<section class="vp qz2-res"><div class="vring"><b>' + FC.feitos + '</b></div><div><p class="vk">Revisão concluída · ' + esc(FC.t) + '</p><p class="vbig">' + FC.feitos + '<small> cartões</small></p><dl class="vst fc2-st"><div><dt>Sabia</dt><dd>' + FC.n[2] + "</dd></div><div><dt>Com esforço</dt><dd>" + FC.n[1] + "</dd></div><div><dt>Errei</dt><dd>" + FC.n[0] + "</dd></div></dl><p>" + (FC.feitos ? "+10 de luz pela revisão. Os que você errou voltam amanhã." : "") + '</p><div class="qz2-ac"><a class="vpill" href="' + R + 'flashcards/">Voltar aos flashcards</a><a class="vpill lin" href="' + R + '">Resumo</a></div></div></section>';
       if (FC.feitos) ganhaLuz(10).catch(function () {}); return;
     }
-    var x = FC.L[FC.i];
-    main.innerHTML = '<div class="qz-cab"><span class="rot">' + esc(aulaNome(x.k)) + "</span><span>" + (FC.i + 1) + " de " + FC.L.length + '</span></div><div class="xp"><i style="width:' + Math.round(100 * FC.i / FC.L.length) + '%"></i></div>'
-      + '<button class="fc" data-virar><span class="fc-f">' + x.cd.f + '</span><span class="fc-v">' + x.cd.v + '</span><small>toque para virar</small></button><div class="fc-bt" hidden><button class="bt lin" data-nota="0">Errei<small>amanhã · 1</small></button><button class="bt lin" data-nota="1">Difícil<small>' + quando(x.id, 1) + ' · 2</small></button><button class="bt" data-nota="2">Fácil<small>' + quando(x.id, 2) + ' · 3</small></button></div>';
+    var x = FC.L[FC.i], n = FC.L.length;
+    main.innerHTML = '<div class="vp qz2 fc2"><header class="qz2-cab"><div><p class="vk">Flashcards · ' + esc(FC.t) + '</p><b class="qz2-n">Cartão ' + (FC.i + 1) + "<small> de " + n + '</small></b></div><a class="vpill lin" href="' + R + 'flashcards/">Sair</a></header><span class="vbar"><i style="width:' + Math.round(100 * FC.i / n) + '%"></i></span>'
+      + '<p class="qz2-de">' + esc(aulaNome(x.k)) + "</p>"
+      + '<button class="fc3" data-virar aria-label="Virar o cartão"><span class="fc3-in"><span class="fc3-f"><span class="vk">Pergunta</span><span class="fc3-t">' + x.cd.f + '</span><small>Pense na resposta e clique para virar</small></span><span class="fc3-v"><span class="vk">Resposta</span><span class="fc3-t">' + x.cd.v + "</span></span></span></button>"
+      + '<div class="fc3-ac"><button class="vpill fc3-vira" data-virar>Mostrar a resposta <small>espaço</small></button>'
+      + '<div class="fc-bt" hidden><p>Como foi?</p><div><button class="fc3-n n0" data-nota="0"><b>Errei</b><small>volta amanhã · tecla 1</small></button><button class="fc3-n n1" data-nota="1"><b>Lembrei com esforço</b><small>volta ' + quando(x.id, 1) + ' · tecla 2</small></button><button class="fc3-n n2" data-nota="2"><b>Sabia de cara</b><small>volta ' + quando(x.id, 2) + " · tecla 3</small></button></div></div></div></div>";
   }
   function quando(id, n) { var s_ = LS().cards[id] || { b: 0 }, b_ = n === 1 ? Math.max(1, s_.b) : Math.min(5, s_.b + 1), d_ = INTERV[b_] || 1; return d_ === 1 ? "amanhã" : "em " + d_ + " dias"; }
   function nota(n) {
     var x = FC.L[FC.i], o = LS(), s = o.cards[x.id] || { b: 0 };
     s.b = n === 0 ? 0 : n === 1 ? Math.max(1, s.b) : Math.min(5, s.b + 1); s.p = addDias(n === 0 ? 1 : INTERV[s.b] || 1);
-    o.cards[x.id] = s; salvaLS(o); FC.feitos++; FC.i++; cartao();
+    o.cards[x.id] = s; salvaLS(o); FC.feitos++; FC.n[n]++; FC.i++; cartao();
   }
+  document.addEventListener("click", function (ev) {
+    var z;
+    if ((z = ev.target.closest("[data-sqe]"))) { SQ.e = z.getAttribute("data-sqe"); document.querySelectorAll("[data-sqe]").forEach(function (b) { b.classList.toggle("on", b === z); }); sqDiscs(); return sqResumo(); }
+    if ((z = ev.target.closest("[data-sqt]"))) { var on = z.getAttribute("data-sqt") === "1"; DISC.forEach(function (d) { if (etapaDe(d.m) === SQ.e) SQ.sel[d.c + ":" + d.mi] = on ? 1 : 0; }); sqDiscs(); return sqResumo(); }
+    if ((z = ev.target.closest(".sq-d[data-disc]"))) { var id = z.getAttribute("data-disc"); setTimeout(function () { SQ.sel[id] = z.classList.contains("on") ? 1 : 0; sqResumo(); }, 0); return; }
+    if (ev.target.closest(".modo") || ev.target.closest("[data-qn]")) { setTimeout(sqResumo, 0); return; }
+    if ((z = ev.target.closest("[data-fce]"))) { FCE = z.getAttribute("data-fce"); document.querySelectorAll("[data-fce]").forEach(function (b) { b.classList.toggle("on", b === z); }); return fcLista(); }
+    if (ev.target.closest("[data-refaz]")) { roda(EX.erradas.slice(), "tutorado", "Refazendo as que errei · " + EX.erradas.length + " questões"); scrollTo(0, 0); }
+  });
+  document.addEventListener("change", function (ev) { if (ev.target.id === "so-estudadas") { sqDiscs(); sqResumo(); } });
 
   // ---------- Ranking
   function rankingPg() {  // 18/12 (V18): ficha "Sua posição" + pódio em tiles (ouro, roxo, azul) + tabela no estilo do Passe
@@ -1357,7 +1416,7 @@
     var k = ev.key.toLowerCase(), n = "12345".indexOf(k) >= 0 ? +k - 1 : "abcde".indexOf(k), b;
     if (n >= 0 && (b = document.querySelectorAll(".alt[data-alt]:not([disabled])")[n])) { b.click(); return; }
     if (k === "enter" && (b = document.querySelector("[data-prox]"))) { ev.preventDefault(); b.click(); return; }
-    if (k === " " && (b = document.querySelector(".fc[data-virar]"))) { ev.preventDefault(); b.click(); return; }
+    if (k === " " && (b = document.querySelector(".fc3[data-virar]"))) { ev.preventDefault(); b.click(); return; }
     if ("123".indexOf(k) >= 0 && k && (b = document.querySelector('.fc-bt:not([hidden]) [data-nota="' + (+k - 1) + '"]'))) b.click();
   });
 
@@ -1369,9 +1428,9 @@
     if ((z = ev.target.closest("[data-qtd]"))) { var el = document.getElementById("qtd"), v = +el.textContent + (z.getAttribute("data-qtd") === "+" ? 5 : -5); el.textContent = Math.max(5, Math.min(60, v)); return; }
     if (ev.target.closest("[data-comecar]")) return montaExame();
     if ((z = ev.target.closest(".alt[data-alt]"))) return responde(+z.getAttribute("data-alt"));
-    if (ev.target.closest("[data-prox]")) { EX.i++; return EX.i < EX.L.length ? questao() : fimExame(); }
+    if (ev.target.closest("[data-prox]")) { EX.i++; scrollTo(0, 0); return EX.i < EX.L.length ? questao() : fimExame(); }
     if ((z = ev.target.closest("[data-fc]"))) return comecaFC(z.getAttribute("data-fc"));
-    if (ev.target.closest("[data-virar]")) { document.querySelector(".fc").classList.add("v"); document.querySelector(".fc-bt").hidden = false; return; }
+    if (ev.target.closest("[data-virar]")) { document.querySelector(".fc3").classList.add("v"); document.querySelector(".fc-bt").hidden = false; var fv = document.querySelector(".fc3-vira"); if (fv) fv.hidden = true; return; }
     if ((z = ev.target.closest("[data-nota]"))) return nota(+z.getAttribute("data-nota"));
     if ((z = ev.target.closest(".cd"))) { z.classList.toggle("v"); return; }
     if ((z = ev.target.closest(".alt[data-qa]"))) return marcaQuiz(+z.closest(".qz-i").getAttribute("data-qi"), +z.getAttribute("data-qa"));
