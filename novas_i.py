@@ -6,7 +6,8 @@
 # Escondida: noindex,nofollow; fora do menu, do rodapé, do sitemap (não entra em NOVAS_URLS) e da busca (roda depois de ux_final()).
 # Conteúdo (textos, livros, marcação dos vídeos) em plataforma_teste/cursos.py; visual e lógica em plataforma_teste/pt.css e pt.js.
 import hashlib, math, random
-PT_DIR = OUT + "plataforma-teste/"
+PT_DIR = OUT + "astra/"  # 17/12 (Bruno): endereço novo estrela-negra.github.io/astra; /plataforma-teste/ vira redirecionamento
+PT_VELHO = OUT + "plataforma-teste/"
 _ns = {}; exec(open(AQUI + "/plataforma_teste/cursos.py", encoding="utf-8").read(), _ns); PT_PLANO = _ns["CURSOS"]
 # 04/12 (noite): "melhore muito o conteúdo" — cada disciplina ganhou arquivo próprio em plataforma_teste/conteudo/<slug>.json
 # (5 aulas com seções, fórmulas, exemplos, erros comuns, exercícios, questões e flashcards; formato em conteudo/ESPEC.md).
@@ -98,7 +99,7 @@ _PT_NAV = (("Início", (("inicio", "", "Resumo"), ("desempenho", "desempenho/", 
 def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     """Casca comum: menu do site (cabeca) + barra da plataforma no topo escuro (marca, abas, luz e avatar) + área branca + rodapé do site.
     Tira o que a deixaria encontrável ou contada (canonical, og, analytics, contador de leituras) e põe noindex."""
-    h = cabeca(titulo + " · Astra Academy", "", URL, URL + "img/og/inicio.jpg", "website", site, "plataforma-teste/")
+    h = cabeca(titulo + " · Astra Academy", "", URL, URL + "img/og/inicio.jpg", "website", site, "astra/")
     h = re.sub(r'<link rel="canonical"[^>]*>|<meta property="og:[^>]*>|<meta name="twitter:[^>]*>|<script type="application/ld\+json">.*?</script>', "", h, flags=re.S)
     h = re.sub(r'<script[^>]*(analytics|visitas)\.js[^>]*></script>', "", h)
     h = re.sub(r'<meta name="description"[^>]*>', "", h)
@@ -270,3 +271,22 @@ def plataforma_teste():
     print("plataforma-teste: %d disciplinas, %d aulas + início, bibliografia e conquistas (login Google; noindex, fora do menu, do sitemap e da busca)" % (n_disc, n_aula))
 
 plataforma_teste()
+
+def astra_redirecionamentos():
+    """17/12: o endereço antigo /plataforma-teste/... continua funcionando e leva para a mesma página em /astra/ (com ?parâmetros e #âncora)."""
+    if os.path.isdir(PT_VELHO): shutil.rmtree(PT_VELHO)
+    n = 0
+    for raiz_, dirs, files in os.walk(PT_DIR):
+        if "index.html" not in files: continue
+        rel = os.path.relpath(raiz_, PT_DIR).replace(os.sep, "/")
+        rel = "" if rel == "." else rel + "/"
+        para = "/astra/" + rel
+        os.makedirs(PT_VELHO + rel, exist_ok=True)
+        open(PT_VELHO + rel + "index.html", "w", encoding="utf-8").write(
+            '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Astra Academy</title>'
+            '<link rel="canonical" href="%s"><script>location.replace("%s"+location.search+location.hash)</script>'
+            '<meta http-equiv="refresh" content="0;url=%s"><p><a href="%s">A Astra Academy mudou de endereço. Continuar</a></p></html>' % (para, para, para, para))
+        n += 1
+    print("astra: %d redirecionamentos de /plataforma-teste/ para /astra/" % n)
+
+astra_redirecionamentos()
