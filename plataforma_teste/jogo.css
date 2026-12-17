@@ -1248,6 +1248,7 @@ body.tema-escuro:not(.jogo) .fx-foco.on i{color:#1c0070}
 
 
 
+
 /* ===== V9: ajustes finos dos temas (depois do bloco gerado) ===== */
 /* botão de tema dentro da chave de layout */
 .j-modo-s{width:1px;align-self:stretch;margin:4px 4px;background:currentColor;opacity:.15}
@@ -2065,3 +2066,59 @@ body.jogo .jf2 .jf-fig > img:not(.jf-pisca){animation:j15-respira 6s ease-in-out
   body[data-pg=aula] .materia{max-width:none!important;font-size:17.5px}
   body[data-pg=aula] .aula-nav{max-width:none}
 }
+
+/* ===================== V16 (17/12): Escola · Faculdade · Astronomia, blocos de exercícios ===================== */
+.capa .kt{fill:#F1EEE9;font:500 26px "Space Grotesk",sans-serif}.capa .kt.sm{font-size:15px}.capa .k3t{fill:#F2D27A}
+.cat.v16 .etapas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 22px}
+.cat.v16 .et{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:20px 22px 18px;border-radius:18px;border:1px solid var(--jfio,rgba(255,255,255,.12));background:var(--jcard,rgba(255,255,255,.04));position:relative;overflow:hidden;transition:transform .3s,border-color .3s,background .3s}
+.cat.v16 .et:hover{transform:translateY(-3px);border-color:var(--jfio-h,rgba(201,181,255,.5))}
+.cat.v16 .et::after{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(135,98,243,.28),transparent 65%);opacity:0;transition:opacity .4s}
+.cat.v16 .et.on{border-color:#8762F3;background:linear-gradient(150deg,rgba(135,98,243,.26),rgba(135,98,243,.06) 60%),var(--jcard,rgba(255,255,255,.04));box-shadow:0 18px 40px -24px rgba(135,98,243,.9)}
+.cat.v16 .et.on::after{opacity:1}
+.cat.v16 .et .rot{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.cat.v16 .et b{font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.05}
+.cat.v16 .et small{font-size:13.5px;line-height:1.45;opacity:.75;max-width:40ch}
+.cat.v16 .et em{font-style:normal;font-size:12px;margin-top:6px;color:#C9B5FF;font-family:"JetBrains Mono",ui-monospace,monospace}
+.cat.v16 .et-astronomia b::after{content:"extra";font-size:11px;letter-spacing:.12em;text-transform:uppercase;vertical-align:middle;margin-left:10px;padding:3px 8px;border-radius:99px;border:1px solid rgba(111,182,238,.5);color:#9DCBF2}
+.cat.v16 .etapas.mini .et{padding:14px 18px}.cat.v16 .etapas.mini .et b{font-size:22px}
+.cat.v16 .cat-etapa{display:flex;flex-direction:column;gap:34px}
+.cat.v16 .cat-etapa.busca-on::before{content:attr(data-etapa);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#C9B5FF;margin-bottom:-18px}
+.cat.v16 .cat-etapa + .cat-etapa.busca-on{margin-top:30px}
+.cat.v16 .cat-area{margin:0}
+.cat.v16 .cat-seg + .cat-seg{margin-top:22px}
+.cat.v16 .cat-seg h4{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;opacity:.8}
+.cat.v16 .cat-seg h4::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--jfio,rgba(255,255,255,.14)),transparent)}
+.cat.v16 .filtros{margin-bottom:22px}
+.cat-ex{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 18px;margin-top:38px;padding:20px 24px;border-radius:18px;border:1px dashed rgba(201,181,255,.45);text-decoration:none;color:inherit;background:rgba(135,98,243,.07);transition:background .3s,transform .3s}
+.cat-ex:hover{background:rgba(135,98,243,.14);transform:translateY(-2px)}
+.cat-ex .rot{grid-column:1;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C9B5FF}.cat-ex b{grid-column:1;font-size:20px;font-weight:500}.cat-ex small{grid-column:1;opacity:.7}
+.cat-ex i{grid-column:2;grid-row:1/4;font-style:normal;font-size:26px;color:#C9B5FF}
+/* blocos de exercícios */
+.bls{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.bl{position:relative;display:flex;flex-direction:column;gap:6px;min-height:132px;padding:16px 18px 14px;border-radius:14px;text-decoration:none;color:inherit;border:1px solid var(--jfio,rgba(255,255,255,.12));border-top:3px solid var(--acl,#8762F3);background:var(--jcard,rgba(255,255,255,.04));transition:transform .3s,border-color .3s,background .3s,box-shadow .3s}
+.bl:hover{transform:translateY(-4px);background:var(--jcard-h,rgba(255,255,255,.07));box-shadow:0 20px 40px -24px rgba(135,98,243,.75)}
+.bl .bl-n{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.bl b{font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.2}
+.bl small{font-size:12.5px;opacity:.75}
+.bl .bl-a{margin-top:auto;font-size:11.5px;font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--acl,#C9B5FF)}
+.bl i{position:absolute;right:16px;bottom:12px;font-style:normal;opacity:0;transform:translateX(-6px);transition:.3s;color:var(--acl,#C9B5FF)}
+.bl:hover i{opacity:1;transform:none}
+.bl[hidden],.cat.v16 [hidden]{display:none!important}
+.bl-topo .pt-acoes{margin-top:16px}
+.bl-aula{margin-top:16px}
+.bl-aula-cab{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.bl-aula-cab h3{margin:0}.bl-aula-cab a{font-size:13px;color:#C9B5FF;text-decoration:none;white-space:nowrap}
+.bl-ex{list-style:none;counter-reset:bx;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.bl-ex li{counter-increment:bx;position:relative;padding:12px 14px 12px 46px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--jfio,rgba(255,255,255,.08))}
+.bl-ex li::before{content:counter(bx);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(135,98,243,.22);color:#E5DBFF}
+.bl-ex .nv{display:inline-block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid rgba(201,181,255,.35);color:#C9B5FF;margin-bottom:6px}
+.bl-ex p{margin:4px 0}.bl-ex details summary{cursor:pointer;font-size:13px;color:#C9B5FF;margin-top:6px}
+.bl-ex details[open] summary{margin-bottom:6px}
+/* simulados: chips por etapa */
+.chips-g{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--jfio,rgba(255,255,255,.08))}
+.chips-g:first-child{border-top:0}
+.chip-e{all:unset;cursor:pointer;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#C9B5FF;margin-right:6px;padding:6px 10px;border-radius:99px;border:1px solid rgba(201,181,255,.35)}
+.chip-e small{text-transform:none;letter-spacing:0;opacity:.6;margin-left:4px}.chip-e:hover{background:rgba(135,98,243,.16)}
+/* home: onde você está */
+.onde .explora .ex-e b{font-size:26px}
+@media (max-width:900px){.cat.v16 .etapas{grid-template-columns:1fr;gap:10px}.cat.v16 .et{padding:14px 16px}.cat.v16 .et b{font-size:22px}.cat.v16 .et small{display:none}.cat.v16 .etapas.mini{grid-template-columns:repeat(3,1fr)}.cat.v16 .etapas.mini .et{padding:10px 12px}.cat.v16 .etapas.mini .et b{font-size:16px}.cat.v16 .etapas.mini .et .rot,.cat.v16 .etapas.mini .et em{display:none}.bls{grid-template-columns:1fr 1fr}.bl{min-height:118px;padding:12px 14px}.bl b{font-size:16px}}

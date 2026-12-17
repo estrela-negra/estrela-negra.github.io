@@ -1,0 +1,1333 @@
+{
+ "slug": "exponencial-e-logaritmo",
+ "resumo": "Potências, equações e funções exponenciais e logarítmicas para a 1ª série do Ensino Médio, com aplicações em juros, pH, som e radioatividade.",
+ "aulas": [
+  {
+   "t": "Potências e equações exponenciais",
+   "tema": "Exponencial",
+   "min": 18,
+   "intro": "Quando a incógnita sobe para o expoente, as regras de potência viram ferramenta para resolver equações. É a porta de entrada para crescimento de populações, juros e decaimento.",
+   "secoes": [
+    {
+     "h": "Potências: o que você precisa lembrar",
+     "p": [
+      "Uma potência é uma multiplicação repetida: \\(2^5=2\\cdot2\\cdot2\\cdot2\\cdot2=32\\). O número de baixo é a <b>base</b> e o de cima é o <b>expoente</b>. Essa ideia aparece em muito lugar: a memória dos celulares costuma dobrar de uma geração para outra (32 GB, 64 GB, 128 GB), uma corrente em que cada pessoa repassa a mensagem para 3 amigos alcança \\(3^{10}=59\\,049\\) pessoas na décima rodada, e uma doença em que cada semana dobra o número de casos cresce como \\(2^n\\).",
+      "As propriedades saem direto da definição. Multiplicar potências de mesma base soma os expoentes, porque você está juntando fatores: \\(2^3\\cdot2^4=2^7\\). Dividir subtrai: \\(5^6:5^2=5^4\\). Potência de potência multiplica os expoentes: \\((3^2)^4=3^8\\). E a potência de um produto se distribui: \\((2\\cdot5)^3=2^3\\cdot5^3=1000\\).",
+      "Os expoentes «estranhos» também têm sentido. Para \\(a\\ne0\\), vale \\(a^0=1\\), porque \\(a^n:a^n=a^{n-n}=a^0\\) e todo número dividido por ele mesmo dá 1. Expoente negativo significa inverso: \\(2^{-3}=\\frac{1}{2^3}=\\frac18\\). Expoente fracionário significa raiz: \\(8^{1/3}=\\sqrt[3]{8}=2\\) e \\(9^{3/2}=(\\sqrt9)^3=27\\). Com essas combinações, as mesmas regras valem para qualquer expoente racional.",
+      "Cuidado com sinais e parênteses: \\((-2)^4=16\\), porque o sinal entra na multiplicação, mas \\(-2^4=-16\\), porque o expoente vale só para o 2. Treine também as potências de 10, que aparecem na notação científica: \\(10^3=1000\\), \\(10^{-2}=0{,}01\\) e \\(10^3\\cdot10^{-5}=10^{-2}\\). Saber de cabeça as primeiras potências de 2 (até \\(2^{10}=1024\\)), de 3 (até \\(3^5=243\\)) e de 5 (até \\(5^4=625\\)) acelera muito as equações desta aula."
+     ]
+    },
+    {
+     "h": "Incógnita no expoente",
+     "p": [
+      "Uma equação é <b>exponencial</b> quando a incógnita aparece no expoente. Exemplo: \\(2^x=32\\). A pergunta é: «2 elevado a quanto dá 32?». Como \\(32=2^5\\), a resposta é \\(x=5\\). Repare que isso é bem diferente de \\(x^2=32\\), em que a incógnita está na base e a ferramenta certa seria a raiz quadrada.",
+      "O método funciona por um motivo simples: com base \\(a\\gt0\\) e \\(a\\ne1\\), a potência \\(a^x\\) nunca repete valores. Expoentes diferentes dão resultados diferentes. Então, se \\(a^m=a^n\\), obrigatoriamente \\(m=n\\). Por isso a estratégia principal é <b>escrever os dois lados como potências da mesma base</b> e depois igualar os expoentes. A base 1 fica de fora porque \\(1^x=1\\) para todo x, e aí não dá para descobrir o expoente.",
+      "Veja \\(9^x=27\\). Nenhum lado parece potência do outro, mas os dois são potências de 3: \\(9^x=(3^2)^x=3^{2x}\\) e \\(27=3^3\\). Igualando os expoentes, \\(2x=3\\) e \\(x=\\frac32\\). Confira: \\(9^{3/2}=(\\sqrt9)^3=27\\). Funciona também com frações: \\(4^x=\\frac18\\) vira \\(2^{2x}=2^{-3}\\), logo \\(2x=-3\\) e \\(x=-\\frac32\\).",
+      "Um cuidado importante: com base positiva, \\(a^x\\) é <b>sempre positivo</b>, qualquer que seja o expoente. Por isso uma equação como \\(2^x=-4\\) não tem solução real. Não é falta de conta, é impossível. O mesmo vale para \\(3^x=0\\): nenhuma potência de 3 dá zero."
+     ]
+    },
+    {
+     "h": "Técnicas para equações mais cheias",
+     "p": [
+      "Quando aparece soma de potências, coloque em evidência. Em \\(3^{x+1}+3^x=36\\), use \\(3^{x+1}=3\\cdot3^x\\). A equação fica \\(3\\cdot3^x+3^x=4\\cdot3^x=36\\), então \\(3^x=9\\) e \\(x=2\\). O segredo é enxergar que \\(3^{x+1}\\), \\(3^{x+2}\\) e \\(3^{x-1}\\) são todos múltiplos de \\(3^x\\): \\(3^{x+2}=9\\cdot3^x\\) e \\(3^{x-1}=\\frac13\\cdot3^x\\).",
+      "Outra situação comum é a equação exponencial que esconde uma equação do 2º grau. Em \\(4^x-6\\cdot2^x+8=0\\), note que \\(4^x=(2^2)^x=(2^x)^2\\). Chamando \\(y=2^x\\), a equação vira \\(y^2-6y+8=0\\), com raízes \\(y=2\\) e \\(y=4\\). Voltando para x: \\(2^x=2\\) dá \\(x=1\\) e \\(2^x=4\\) dá \\(x=2\\). Se alguma raiz em y fosse negativa ou zero, ela seria descartada, porque \\(2^x\\) nunca assume esses valores.",
+      "Para conferir, substitua na equação original. Em \\(x=2\\): \\(4^2-6\\cdot2^2+8=16-24+8=0\\). Em \\(x=1\\): \\(4-12+8=0\\). Esse hábito leva dez segundos e pega erro de sinal, conta errada e raiz que não serve.",
+      "Às vezes a equação tem frações e raízes misturadas, e o trabalho é só de reescrita. Em \\(\\sqrt{2^x}=\\frac14\\), o lado esquerdo é \\(2^{x/2}\\) e o direito é \\(2^{-2}\\), então \\(\\frac x2=-2\\) e \\(x=-4\\). Em \\(0{,}5^x=16\\), como \\(0{,}5=2^{-1}\\), fica \\(2^{-x}=2^4\\) e \\(x=-4\\). Transformar decimais em frações e frações em potências de expoente negativo é a habilidade que mais aparece em prova."
+     ]
+    },
+    {
+     "h": "Quando as bases não combinam",
+     "p": [
+      "Nem sempre dá para escrever os dois lados na mesma base. Em \\(2^x=10\\), não existe inteiro que resolva: \\(2^3=8\\) e \\(2^4=16\\), então x está entre 3 e 4, mais perto de 3. O valor exato, \\(x\\approx3{,}32\\), vai sair com o <b>logaritmo</b>, assunto das próximas aulas. O gráfico de \\(y=2^x\\) ajuda a ver isso: cada altura no eixo y corresponde a um único x.",
+      "Mesmo sem logaritmo, dá para estimar testando potências, e isso ajuda a julgar se uma resposta faz sentido. Se um perfil numa rede social dobra de seguidores toda semana a partir de 1, a pergunta «em quantas semanas passa de 1000?» se resolve assim: \\(2^9=512\\) e \\(2^{10}=1024\\), então são 10 semanas.",
+      "Resumindo o roteiro: <ul><li>reescreva os números como potências de uma base comum;</li><li>use as propriedades para deixar uma única potência de cada lado, ou troque a variável se surgir uma equação do 2º grau;</li><li>iguale os expoentes e resolva;</li><li>confira na equação original e descarte o que for impossível.</li></ul>",
+      "Por fim, desconfie de respostas fora do contexto. Se o problema fala de tempo decorrido, um x negativo provavelmente não faz sentido; se fala de quantidade de pessoas, a resposta precisa ser inteira. Interpretar o resultado faz parte da solução, e não é detalhe."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[a^m\\cdot a^n=a^{m+n},\\qquad \\frac{a^m}{a^n}=a^{m-n},\\qquad (a^m)^n=a^{m\\cdot n}\\]",
+     "d": "Mesma base: multiplicar soma expoentes, dividir subtrai, potência de potência multiplica."
+    },
+    {
+     "f": "\\[a^0=1,\\qquad a^{-n}=\\frac{1}{a^n},\\qquad a^{p/q}=\\sqrt[q]{a^p}\\]",
+     "d": "Expoente zero, negativo (inverso) e fracionário (raiz), para \\(a\\gt0\\)."
+    },
+    {
+     "f": "\\[a^m=a^n\\ \\Leftrightarrow\\ m=n\\qquad(a\\gt0,\\ a\\ne1)\\]",
+     "d": "Com a mesma base, potências iguais têm expoentes iguais: é a chave das equações exponenciais."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva \\(2^x=64\\).",
+     "r": "Passo 1: escreva 64 como potência de 2: \\(64=2^6\\). Passo 2: \\(2^x=2^6\\). Passo 3: iguale os expoentes: \\(x=6\\)."
+    },
+    {
+     "q": "Resolva \\(25^{x-1}=125\\).",
+     "r": "Passo 1: as duas bases são potências de 5: \\(25=5^2\\) e \\(125=5^3\\). Passo 2: \\((5^2)^{x-1}=5^3\\Rightarrow5^{2x-2}=5^3\\). Passo 3: \\(2x-2=3\\Rightarrow x=\\frac52\\). Conferência: \\(25^{3/2}=(\\sqrt{25})^3=5^3=125\\)."
+    },
+    {
+     "q": "Resolva \\(9^x-4\\cdot3^x+3=0\\).",
+     "r": "Passo 1: \\(9^x=(3^x)^2\\). Faça \\(y=3^x\\). Passo 2: \\(y^2-4y+3=0\\), com raízes \\(y=1\\) e \\(y=3\\) (soma 4, produto 3). Passo 3: \\(3^x=1\\Rightarrow x=0\\) e \\(3^x=3\\Rightarrow x=1\\). Passo 4: conferindo, \\(1-4+3=0\\) e \\(9-12+3=0\\). Solução: \\(\\{0,1\\}\\)."
+    }
+   ],
+   "erros": [
+    "Igualar expoentes com bases diferentes: em \\(2^x=3^4\\) não dá para concluir \\(x=4\\). Só iguale expoentes depois de deixar a <b>mesma base</b> dos dois lados.",
+    "Achar que \\(2^{x+1}=2^x+2\\) ou que \\((2+3)^x=2^x+3^x\\). O certo é \\(2^{x+1}=2\\cdot2^x\\), e potência não se distribui sobre soma.",
+    "Aceitar uma raiz negativa depois da troca de variável. Se \\(y=2^x\\) deu \\(y=-3\\), essa raiz é descartada, porque \\(2^x\\gt0\\) sempre."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(3^x=81\\).",
+     "r": "\\(81=3^4\\), logo \\(x=4\\)."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(5^x=\\frac{1}{25}\\).",
+     "r": "\\(\\frac{1}{25}=5^{-2}\\), logo \\(x=-2\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(8^x=4^{x+1}\\).",
+     "r": "\\(2^{3x}=2^{2x+2}\\Rightarrow3x=2x+2\\Rightarrow x=2\\). Conferência: \\(8^2=64=4^3\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(2^{x+2}+2^x=40\\).",
+     "r": "\\(2^{x+2}=4\\cdot2^x\\), então \\(5\\cdot2^x=40\\Rightarrow2^x=8\\Rightarrow x=3\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Resolva \\(4^x-10\\cdot2^x+16=0\\).",
+     "r": "Com \\(y=2^x\\): \\(y^2-10y+16=0\\Rightarrow y=2\\) ou \\(y=8\\). Logo \\(x=1\\) ou \\(x=3\\). Conferindo \\(x=3\\): \\(64-80+16=0\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma cultura de bactérias começa com 500 indivíduos e dobra a cada 20 minutos. Depois de quanto tempo ela terá 16 000 bactérias?",
+     "r": "Após n períodos de 20 min: \\(500\\cdot2^n=16\\,000\\Rightarrow2^n=32=2^5\\Rightarrow n=5\\). Tempo: \\(5\\cdot20=100\\) minutos, ou seja, 1 h 40 min."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A solução de \\(2^{x-3}=16\\) é:",
+     "alts": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "c": 3,
+     "com": "\\(16=2^4\\), então \\(x-3=4\\) e \\(x=7\\). A pegadinha é responder 4, esquecendo de somar o 3."
+    },
+    {
+     "q": "Qual é a solução de \\(27^x=9\\)?",
+     "alts": [
+      "\\(\\frac23\\)",
+      "\\(\\frac32\\)",
+      "\\(\\frac13\\)",
+      "3",
+      "2"
+     ],
+     "c": 0,
+     "com": "\\(3^{3x}=3^2\\Rightarrow3x=2\\Rightarrow x=\\frac23\\). Quem inverte a conta marca \\(\\frac32\\), que resolveria \\(9^x=27\\)."
+    },
+    {
+     "q": "O conjunto solução de \\(2^x=-8\\), nos reais, é:",
+     "alts": [
+      "\\(\\{3\\}\\)",
+      "\\(\\{-3\\}\\)",
+      "o conjunto vazio",
+      "\\(\\{-3,3\\}\\)",
+      "\\(\\{\\frac18\\}\\)"
+     ],
+     "c": 2,
+     "com": "Potência de base positiva é sempre positiva, então nenhum x real dá \\(-8\\). Marcar \\(\\{-3\\}\\) confunde \\(2^{-3}=\\frac18\\) com \\(-8\\)."
+    },
+    {
+     "q": "Se \\(3^{x+1}+3^x=108\\), então x vale:",
+     "alts": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "3"
+     ],
+     "c": 4,
+     "com": "\\(3\\cdot3^x+3^x=4\\cdot3^x=108\\Rightarrow3^x=27\\Rightarrow x=3\\). Errar a evidência e somar expoentes leva a respostas sem sentido."
+    },
+    {
+     "q": "O valor de \\(16^{3/4}\\) é:",
+     "alts": [
+      "12",
+      "8",
+      "4",
+      "6",
+      "64"
+     ],
+     "c": 1,
+     "com": "\\(16^{3/4}=(\\sqrt[4]{16})^3=2^3=8\\). A pegadinha 12 vem de fazer \\(16\\cdot\\frac34\\), confundindo potência com multiplicação."
+    }
+   ],
+   "cards": [
+    {
+     "f": "\\(a^m\\cdot a^n=\\) ?",
+     "v": "\\(a^{m+n}\\): mesma base, soma os expoentes."
+    },
+    {
+     "f": "\\(a^{-n}=\\) ?",
+     "v": "\\(\\frac{1}{a^n}\\) (inverso)."
+    },
+    {
+     "f": "\\(a^{1/2}\\) é o quê?",
+     "v": "\\(\\sqrt a\\)."
+    },
+    {
+     "f": "Ideia central da equação exponencial",
+     "v": "Mesma base dos dois lados, depois iguala os expoentes."
+    },
+    {
+     "f": "\\(2^x=-4\\) tem solução real?",
+     "v": "Não: \\(2^x\\gt0\\) para todo x."
+    }
+   ],
+   "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 1, capítulo sobre função exponencial (potências e equações exponenciais).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, Saraiva, capítulo sobre potências e equações exponenciais"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 1, Ática, capítulo sobre função exponencial (equações exponenciais)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Murakami, C. Fundamentos de Matemática Elementar, vol. 2 (Logaritmos), Atual, capítulo sobre potências e raízes e equações exponenciais"
+    }
+   ],
+   "video": "",
+   "figs": [
+    {
+     "s": 3,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"e1k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"e1p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"e1o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"e1b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker></defs><line x1=\"85.0\" y1=\"275.0\" x2=\"568.0\" y2=\"275.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e1k)\"/><line x1=\"232.4\" y1=\"280.0\" x2=\"232.4\" y2=\"17.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e1k)\"/><line x1=\"90.0\" y1=\"272.0\" x2=\"90.0\" y2=\"278.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"90.0\" y=\"292.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >−2</text><line x1=\"161.2\" y1=\"272.0\" x2=\"161.2\" y2=\"278.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"161.2\" y=\"292.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >−1</text><line x1=\"303.6\" y1=\"272.0\" x2=\"303.6\" y2=\"278.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"303.6\" y=\"292.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >1</text><line x1=\"374.8\" y1=\"272.0\" x2=\"374.8\" y2=\"278.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"374.8\" y=\"292.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >2</text><line x1=\"446.1\" y1=\"272.0\" x2=\"446.1\" y2=\"278.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"446.1\" y=\"292.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >3</text><line x1=\"517.3\" y1=\"272.0\" x2=\"517.3\" y2=\"278.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"517.3\" y=\"292.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >4</text><line x1=\"229.4\" y1=\"225.0\" x2=\"235.4\" y2=\"225.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"224.4\" y=\"229.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >4</text><line x1=\"229.4\" y1=\"175.0\" x2=\"235.4\" y2=\"175.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"224.4\" y=\"179.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >8</text><line x1=\"229.4\" y1=\"125.0\" x2=\"235.4\" y2=\"125.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"224.4\" y=\"129.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >12</text><line x1=\"229.4\" y1=\"75.0\" x2=\"235.4\" y2=\"75.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"224.4\" y=\"79.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >16</text><text x=\"570.0\" y=\"267.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\" >x</text><text x=\"240.4\" y=\"23.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" >y</text><path d=\"M90.0 271.9 L92.2 271.8 L94.5 271.7 L96.7 271.7 L99.0 271.6 L101.2 271.5 L103.5 271.4 L105.7 271.4 L107.9 271.3 L110.2 271.2 L112.4 271.1 L114.7 271.0 L116.9 270.9 L119.2 270.8 L121.4 270.8 L123.6 270.7 L125.9 270.6 L128.1 270.5 L130.4 270.4 L132.6 270.3 L134.9 270.2 L137.1 270.1 L139.3 269.9 L141.6 269.8 L143.8 269.7 L146.1 269.6 L148.3 269.5 L150.6 269.4 L152.8 269.2 L155.1 269.1 L157.3 269.0 L159.5 268.9 L161.8 268.7 L164.0 268.6 L166.3 268.4 L168.5 268.3 L170.8 268.1 L173.0 268.0 L175.2 267.8 L177.5 267.7 L179.7 267.5 L182.0 267.4 L184.2 267.2 L186.5 267.0 L188.7 266.8 L190.9 266.7 L193.2 266.5 L195.4 266.3 L197.7 266.1 L199.9 265.9 L202.2 265.7 L204.4 265.5 L206.6 265.3 L208.9 265.1 L211.1 264.8 L213.4 264.6 L215.6 264.4 L217.9 264.2 L220.1 263.9 L222.3 263.7 L224.6 263.4 L226.8 263.2 L229.1 262.9 L231.3 262.6 L233.6 262.4 L235.8 262.1 L238.1 261.8 L240.3 261.5 L242.5 261.2 L244.8 260.9 L247.0 260.6 L249.3 260.3 L251.5 259.9 L253.8 259.6 L256.0 259.3 L258.2 258.9 L260.5 258.6 L262.7 258.2 L265.0 257.8 L267.2 257.5 L269.5 257.1 L271.7 256.7 L273.9 256.3 L276.2 255.9 L278.4 255.4 L280.7 255.0 L282.9 254.6 L285.2 254.1 L287.4 253.7 L289.6 253.2 L291.9 252.7 L294.1 252.2 L296.4 251.7 L298.6 251.2 L300.9 250.7 L303.1 250.1 L305.3 249.6 L307.6 249.0 L309.8 248.4 L312.1 247.9 L314.3 247.3 L316.6 246.6 L318.8 246.0 L321.0 245.4 L323.3 244.7 L325.5 244.1 L327.8 243.4 L330.0 242.7 L332.3 242.0 L334.5 241.2 L336.8 240.5 L339.0 239.7 L341.2 239.0 L343.5 238.2 L345.7 237.3 L348.0 236.5 L350.2 235.7 L352.5 234.8 L354.7 233.9 L356.9 233.0 L359.2 232.1 L361.4 231.1 L363.7 230.2 L365.9 229.2 L368.2 228.2 L370.4 227.1 L372.6 226.1 L374.9 225.0 L377.1 223.9 L379.4 222.8 L381.6 221.6 L383.9 220.4 L386.1 219.2 L388.3 218.0 L390.6 216.7 L392.8 215.4 L395.1 214.1 L397.3 212.8 L399.6 211.4 L401.8 210.0 L404.0 208.6 L406.3 207.1 L408.5 205.6 L410.8 204.1 L413.0 202.5 L415.3 200.9 L417.5 199.3 L419.7 197.6 L422.0 195.9 L424.2 194.1 L426.5 192.4 L428.7 190.5 L431.0 188.7 L433.2 186.8 L435.4 184.8 L437.7 182.8 L439.9 180.8 L442.2 178.7 L444.4 176.6 L446.7 174.4 L448.9 172.2 L451.2 169.9 L453.4 167.6 L455.6 165.2 L457.9 162.8 L460.1 160.3 L462.4 157.8 L464.6 155.2 L466.9 152.6 L469.1 149.9 L471.3 147.1 L473.6 144.3 L475.8 141.4 L478.1 138.4 L480.3 135.4 L482.6 132.3 L484.8 129.2 L487.0 126.0 L489.3 122.7 L491.5 119.3 L493.8 115.9 L496.0 112.4 L498.3 108.8 L500.5 105.1 L502.7 101.4 L505.0 97.5 L507.2 93.6 L509.5 89.6 L511.7 85.5 L514.0 81.3 L516.2 77.1 L518.4 72.7 L520.7 68.2 L522.9 63.7 L525.2 59.0 L527.4 54.2 L529.7 49.4 L531.9 44.4 L534.1 39.3 L536.4 34.1 L538.6 28.8\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\" /><line x1=\"232.4\" y1=\"175.0\" x2=\"446.1\" y2=\"175.0\" stroke=\"#8762F3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"446.1\" y1=\"175.0\" x2=\"446.1\" y2=\"275.0\" stroke=\"#8762F3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><circle cx=\"161.2\" cy=\"268.8\" r=\"3\" fill=\"#1B1726\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><circle cx=\"232.4\" cy=\"262.5\" r=\"3\" fill=\"#1B1726\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><circle cx=\"303.6\" cy=\"250.0\" r=\"3\" fill=\"#1B1726\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><circle cx=\"374.8\" cy=\"225.0\" r=\"3\" fill=\"#1B1726\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><circle cx=\"446.1\" cy=\"175.0\" r=\"4\" fill=\"#8762F3\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><text x=\"434.1\" y=\"165.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >(3, 8):  2³ = 8</text><text x=\"544.6\" y=\"42.8\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"start\" >y = 2ˣ</text><text x=\"456.1\" y=\"265.0\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"start\" >x = 3</text></svg>",
+     "leg": "Resolver 2ˣ = 8 é achar o x em que a curva y = 2ˣ atinge a altura 8: x = 3."
+    }
+   ],
+   "id": 148
+  },
+  {
+   "t": "Função exponencial e crescimento",
+   "tema": "Exponencial",
+   "min": 20,
+   "intro": "Algumas coisas crescem somando sempre o mesmo valor; outras crescem multiplicando sempre pelo mesmo fator. A segunda é a função exponencial, e ela explica de juros a epidemias.",
+   "secoes": [
+    {
+     "h": "A função exponencial",
+     "p": [
+      "Uma <b>função exponencial</b> tem a forma \\(f(x)=a^x\\), com base \\(a\\gt0\\) e \\(a\\ne1\\). As restrições têm motivo: com base negativa, \\((-2)^{1/2}=\\sqrt{-2}\\) nem é real; com base 1, \\(1^x=1\\) é constante e não serve para modelar crescimento. Com base positiva diferente de 1, \\(a^x\\) existe para todo x real.",
+      "Monte uma tabela para \\(f(x)=2^x\\): \\(f(-2)=\\frac14\\), \\(f(-1)=\\frac12\\), \\(f(0)=1\\), \\(f(1)=2\\), \\(f(2)=4\\), \\(f(3)=8\\). Repare que, a cada passo de 1 em x, o valor de y é <b>multiplicado por 2</b>. Em uma função afim, a cada passo o valor seria somado de uma constante. Essa é a diferença essencial entre crescimento linear e exponencial.",
+      "Três fatos valem para toda função \\(f(x)=a^x\\): o domínio é \\(\\mathbb{R}\\); a imagem é \\(]0,+\\infty[\\), porque a potência é sempre positiva; e o gráfico passa por \\((0,1)\\), já que \\(a^0=1\\). Além disso, a curva chega cada vez mais perto do eixo x de um dos lados, sem nunca tocá-lo.",
+      "Por que o nome «exponencial»? Porque a variável está no expoente. Compare \\(x^2\\), com a variável na base, e \\(2^x\\). Para x pequeno elas até se parecem: em \\(x=4\\), as duas valem 16. Mas depois a exponencial dispara: \\(10^2=100\\), enquanto \\(2^{10}=1024\\); \\(20^2=400\\), enquanto \\(2^{20}\\) passa de um milhão. Toda exponencial de base maior que 1 acaba ultrapassando qualquer potência de x."
+     ]
+    },
+    {
+     "h": "Crescente ou decrescente",
+     "p": [
+      "Quem decide o formato é a base. Se \\(a\\gt1\\), a função é <b>crescente</b>: quanto maior x, maior \\(a^x\\). Se \\(0\\lt a\\lt1\\), a função é <b>decrescente</b>. Compare \\(2^x\\) com \\(\\left(\\frac12\\right)^x\\): como \\(\\left(\\frac12\\right)^x=2^{-x}\\), um gráfico é o espelho do outro em relação ao eixo y.",
+      "Essa monotonia resolve <b>inequações</b>. Se a base é maior que 1, a desigualdade dos expoentes tem o mesmo sentido da desigualdade das potências: \\(2^x\\gt8=2^3\\Leftrightarrow x\\gt3\\). Se a base está entre 0 e 1, o sentido inverte: \\(\\left(\\frac13\\right)^x\\ge\\frac19=\\left(\\frac13\\right)^2\\Leftrightarrow x\\le2\\). É o erro mais comum nesse assunto: esquecer de inverter quando a base é menor que 1.",
+      "Uma forma de lembrar: com base \\(\\frac13\\), aumentar o expoente faz o número ficar <i>menor</i> (\\(\\frac13,\\frac19,\\frac1{27},\\dots\\)). Então, para o resultado ser grande, o expoente precisa ser pequeno.",
+      "No gráfico, a base também controla a «velocidade». Quanto maior a base, mais íngreme a curva para x positivo: \\(3^x\\) sobe mais rápido que \\(2^x\\), que sobe mais rápido que \\(1{,}1^x\\). Para x negativo acontece o contrário: \\(3^{-2}=\\frac19\\) fica mais perto do eixo x que \\(2^{-2}=\\frac14\\). Todas, porém, passam pelo ponto \\((0,1)\\)."
+     ]
+    },
+    {
+     "h": "Crescimento e decrescimento no mundo real",
+     "p": [
+      "Na prática, o modelo é \\(f(t)=k\\cdot a^t\\), em que \\(k=f(0)\\) é o valor inicial e \\(a\\) é o fator multiplicado a cada unidade de tempo. Se algo cresce uma taxa \\(i\\) por período, o fator é \\(a=1+i\\); se diminui uma taxa \\(i\\), o fator é \\(a=1-i\\). Crescer 5% ao ano significa multiplicar por 1,05 a cada ano; perder 10% ao ano significa multiplicar por 0,9.",
+      "Exemplo: uma cidade de 20 000 habitantes cresce 5% ao ano. Então \\(P(t)=20\\,000\\cdot1{,}05^t\\), e em 2 anos \\(P(2)=20\\,000\\cdot1{,}1025=22\\,050\\). Note que o aumento do segundo ano (1 050) é maior que o do primeiro (1 000): a taxa é a mesma, mas incide sobre um valor maior. Um carro de R$ 80 000 que desvaloriza 10% ao ano vale \\(80\\,000\\cdot0{,}9^3=58\\,320\\) reais depois de 3 anos.",
+      "No começo, o crescimento exponencial parece lento, e por isso engana. Compare quem ganha 300 a mais a cada passo com quem dobra a cada passo, os dois começando em 300: depois de 5 passos, o primeiro tem \\(300+5\\cdot300=1800\\) e o segundo tem \\(300\\cdot2^5=9600\\). A figura mostra a diferença ganhando corpo.",
+      "Preste atenção também na expressão «dobra a cada tanto tempo». Se algo dobra a cada 3 horas, depois de t horas foi multiplicado por \\(2^{t/3}\\), e o modelo fica \\(f(t)=k\\cdot2^{t/3}\\). Em 3 horas, o fator é \\(2^1=2\\); em 6 horas, \\(2^2=4\\); em 1 hora e meia, \\(2^{1/2}\\approx1{,}41\\). O expoente conta quantos períodos de duplicação se passaram."
+     ]
+    },
+    {
+     "h": "Lendo uma tabela: linear ou exponencial?",
+     "p": [
+      "Para descobrir o tipo de crescimento a partir de dados igualmente espaçados no tempo, faça dois testes. Se as <b>diferenças</b> entre valores consecutivos são constantes, o modelo é linear. Se as <b>razões</b> (um valor dividido pelo anterior) são constantes, o modelo é exponencial, e a razão é o fator \\(a\\).",
+      "Por exemplo, a tabela 300, 600, 1 200, 2 400 tem razão 2 em todos os passos, então \\(f(t)=300\\cdot2^t\\) e \\(f(6)=300\\cdot64=19\\,200\\). Já 300, 450, 600, 750 tem diferença constante 150: é linear. Em dados reais, as razões ficam só aproximadamente constantes, e o modelo exponencial é uma boa descrição enquanto o crescimento não esbarra em limites de espaço, comida ou dinheiro.",
+      "Uma última dica de leitura: num gráfico, crescimento linear aparece como reta, e crescimento exponencial, como uma curva que fica cada vez mais inclinada. Se você marcar os pontos de uma tabela e eles formarem uma curva que «empina», teste as razões. Se forem parecidas, você encontrou o fator \\(a\\); com o valor inicial \\(k\\), já tem a lei da função e pode fazer previsões."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[f(x)=a^x,\\qquad a\\gt0,\\ a\\ne1,\\qquad D=\\mathbb{R},\\quad \\operatorname{Im}=\\,]0,+\\infty[\\]",
+     "d": "Função exponencial: definida para todo x real, sempre positiva."
+    },
+    {
+     "f": "\\[f(t)=k\\cdot a^t\\]",
+     "d": "Modelo de crescimento ou decrescimento: k é o valor inicial e a é o fator por período."
+    },
+    {
+     "f": "\\[a=1+i\\ \\text{(crescimento)},\\qquad a=1-i\\ \\text{(decrescimento)}\\]",
+     "d": "Taxa i por período (em forma decimal) vira o fator multiplicativo a."
+    },
+    {
+     "f": "\\[a\\gt1:\\ a^m\\lt a^n\\Leftrightarrow m\\lt n;\\qquad 0\\lt a\\lt1:\\ a^m\\lt a^n\\Leftrightarrow m\\gt n\\]",
+     "d": "Base maior que 1 mantém o sentido da desigualdade; base entre 0 e 1 inverte."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Para \\(f(x)=3^x\\), calcule \\(f(2)\\), \\(f(0)\\) e \\(f(-1)\\).",
+     "r": "\\(f(2)=3^2=9\\); \\(f(0)=3^0=1\\); \\(f(-1)=3^{-1}=\\frac13\\)."
+    },
+    {
+     "q": "Uma cidade tem 20 000 habitantes e cresce 5% ao ano. Escreva a lei e calcule a população em 2 anos.",
+     "r": "Passo 1: fator \\(a=1+0{,}05=1{,}05\\), valor inicial \\(k=20\\,000\\). Passo 2: \\(P(t)=20\\,000\\cdot1{,}05^t\\). Passo 3: \\(P(2)=20\\,000\\cdot1{,}1025=22\\,050\\) habitantes."
+    },
+    {
+     "q": "Um carro custa R$ 80 000 e perde 10% do valor a cada ano. Quanto vale após 3 anos?",
+     "r": "Passo 1: fator \\(a=1-0{,}10=0{,}9\\). Passo 2: \\(V(3)=80\\,000\\cdot0{,}9^3=80\\,000\\cdot0{,}729\\). Passo 3: \\(V(3)=58\\,320\\) reais. Repare que não é \\(80\\,000-3\\cdot8000=56\\,000\\): os 10% incidem sobre o valor que sobrou a cada ano."
+    }
+   ],
+   "erros": [
+    "Tratar crescimento percentual como linear: crescer 10% ao ano por 3 anos não é crescer 30%, é multiplicar por \\(1{,}1^3=1{,}331\\), ou seja, 33,1%.",
+    "Esquecer de inverter a desigualdade quando a base está entre 0 e 1: \\(\\left(\\frac12\\right)^x\\gt\\frac18\\) dá \\(x\\lt3\\), e não \\(x\\gt3\\).",
+    "Achar que \\(a^x\\) pode ser zero ou negativo. A imagem é \\(]0,+\\infty[\\); o gráfico se aproxima do eixo x, mas nunca o toca."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Para \\(f(x)=2^x\\), calcule \\(f(5)\\) e \\(f(-2)\\).",
+     "r": "\\(f(5)=32\\) e \\(f(-2)=\\frac14\\)."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Diga se cada função é crescente ou decrescente: \\(f(x)=0{,}8^x\\) e \\(g(x)=\\left(\\frac53\\right)^x\\).",
+     "r": "f é decrescente (base \\(0\\lt0{,}8\\lt1\\)); g é crescente (base \\(\\frac53\\gt1\\))."
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(\\left(\\frac13\\right)^x\\ge\\frac19\\).",
+     "r": "\\(\\frac19=\\left(\\frac13\\right)^2\\). Como a base está entre 0 e 1, o sentido inverte: \\(x\\le2\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma tabela registra 300, 600, 1 200 e 2 400 bactérias nas horas 0, 1, 2 e 3. Ache a lei e o valor na hora 6.",
+     "r": "Razão constante 2, valor inicial 300: \\(f(t)=300\\cdot2^t\\). \\(f(6)=300\\cdot64=19\\,200\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Um paciente tem 400 mg de um remédio no sangue, e a cada hora o organismo elimina 20% da quantidade presente. Quanto resta após 3 horas?",
+     "r": "Fator \\(1-0{,}2=0{,}8\\). \\(Q(3)=400\\cdot0{,}8^3=400\\cdot0{,}512=204{,}8\\) mg."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Proposta A: salário de R$ 2 000 com aumento de R$ 200 por ano. Proposta B: R$ 2 000 com aumento de 8% ao ano. A partir de qual ano B paga mais que A?",
+     "r": "\\(A(t)=2000+200t\\) e \\(B(t)=2000\\cdot1{,}08^t\\). Ano 6: \\(A=3200\\), \\(B\\approx3173{,}75\\). Ano 7: \\(A=3400\\), \\(B\\approx3427{,}65\\). A partir do 7º ano, B paga mais."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual das funções é crescente?",
+     "alts": [
+      "\\(y=0{,}5^x\\)",
+      "\\(y=\\left(\\frac13\\right)^x\\)",
+      "\\(y=\\left(\\frac32\\right)^x\\)",
+      "\\(y=0{,}99^x\\)",
+      "\\(y=\\left(\\frac25\\right)^x\\)"
+     ],
+     "c": 2,
+     "com": "Só \\(\\frac32\\) é maior que 1. A pegadinha é \\(0{,}99\\): perto de 1, mas ainda menor, logo decrescente."
+    },
+    {
+     "q": "A imagem de \\(f(x)=2^x\\) é:",
+     "alts": [
+      "\\(\\mathbb{R}\\)",
+      "\\(]0,+\\infty[\\)",
+      "\\([0,+\\infty[\\)",
+      "\\(]1,+\\infty[\\)",
+      "\\(\\mathbb{R}^*\\)"
+     ],
+     "c": 1,
+     "com": "\\(2^x\\) assume todos os valores positivos e nunca vale 0. Marcar \\([0,+\\infty[\\) inclui o zero, que não é atingido."
+    },
+    {
+     "q": "Uma função \\(f(t)=k\\cdot a^t\\) satisfaz \\(f(0)=5\\) e \\(f(1)=15\\). Quanto vale \\(f(2)\\)?",
+     "alts": [
+      "45",
+      "25",
+      "30",
+      "75",
+      "135"
+     ],
+     "c": 0,
+     "com": "\\(k=5\\) e \\(a=3\\), então \\(f(2)=5\\cdot9=45\\). Responder 25 é pensar em crescimento linear (+10 por passo)."
+    },
+    {
+     "q": "Um bem perde 20% do valor a cada ano. Após 2 anos, ele vale que porcentagem do valor original?",
+     "alts": [
+      "40%",
+      "60%",
+      "80%",
+      "36%",
+      "64%"
+     ],
+     "c": 4,
+     "com": "\\(0{,}8^2=0{,}64\\), isto é, 64%. A pegadinha 60% vem de subtrair 20% duas vezes do valor original."
+    },
+    {
+     "q": "A solução de \\(\\left(\\frac12\\right)^x\\lt\\frac18\\) é:",
+     "alts": [
+      "\\(x\\lt3\\)",
+      "\\(x\\lt-3\\)",
+      "\\(x\\gt-3\\)",
+      "\\(x\\gt3\\)",
+      "\\(x\\gt8\\)"
+     ],
+     "c": 3,
+     "com": "\\(\\frac18=\\left(\\frac12\\right)^3\\) e a base é menor que 1, então o sentido inverte: \\(x\\gt3\\). Quem não inverte marca \\(x\\lt3\\)."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Condições da base em \\(a^x\\)",
+     "v": "\\(a\\gt0\\) e \\(a\\ne1\\)."
+    },
+    {
+     "f": "Ponto comum a todo gráfico \\(y=a^x\\)",
+     "v": "\\((0,1)\\)."
+    },
+    {
+     "f": "Crescer 5% ao período: fator?",
+     "v": "1,05."
+    },
+    {
+     "f": "Como reconhecer crescimento exponencial numa tabela?",
+     "v": "Razão constante entre valores consecutivos."
+    },
+    {
+     "f": "\\(0\\lt a\\lt1\\) em inequação",
+     "v": "Inverte o sentido da desigualdade."
+    }
+   ],
+   "le": "Dante, Matemática: contexto e aplicações, vol. 1, capítulo sobre função exponencial.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 1, Ática, capítulo sobre função exponencial (gráfico, crescimento e inequações)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, Saraiva, capítulo sobre função exponencial"
+    },
+    {
+     "tipo": "livro",
+     "t": "Lima, E. L. et al. A Matemática do Ensino Médio, vol. 1, SBM, capítulo sobre funções exponenciais e logarítmicas (caracterização da função exponencial)"
+    }
+   ],
+   "video": "",
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 310\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"e2k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"e2p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"e2o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"e2b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker></defs><line x1=\"105.0\" y1=\"285.0\" x2=\"538.0\" y2=\"285.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e2k)\"/><line x1=\"320.0\" y1=\"290.0\" x2=\"320.0\" y2=\"17.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e2k)\"/><line x1=\"123.1\" y1=\"282.0\" x2=\"123.1\" y2=\"288.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"123.1\" y=\"302.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >−3</text><line x1=\"188.8\" y1=\"282.0\" x2=\"188.8\" y2=\"288.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"188.8\" y=\"302.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >−2</text><line x1=\"254.4\" y1=\"282.0\" x2=\"254.4\" y2=\"288.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"254.4\" y=\"302.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >−1</text><line x1=\"385.6\" y1=\"282.0\" x2=\"385.6\" y2=\"288.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"385.6\" y=\"302.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >1</text><line x1=\"451.2\" y1=\"282.0\" x2=\"451.2\" y2=\"288.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"451.2\" y=\"302.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >2</text><line x1=\"516.9\" y1=\"282.0\" x2=\"516.9\" y2=\"288.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"516.9\" y=\"302.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >3</text><line x1=\"317.0\" y1=\"224.5\" x2=\"323.0\" y2=\"224.5\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"312.0\" y=\"228.5\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >2</text><line x1=\"317.0\" y1=\"164.1\" x2=\"323.0\" y2=\"164.1\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"312.0\" y=\"168.1\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >4</text><line x1=\"317.0\" y1=\"103.6\" x2=\"323.0\" y2=\"103.6\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"312.0\" y=\"107.6\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >6</text><line x1=\"317.0\" y1=\"43.1\" x2=\"323.0\" y2=\"43.1\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"312.0\" y=\"47.1\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >8</text><text x=\"540.0\" y=\"277.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\" >x</text><text x=\"328.0\" y=\"23.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" >y</text><path d=\"M110.0 281.7 L112.1 281.6 L114.1 281.6 L116.2 281.5 L118.2 281.4 L120.3 281.3 L122.3 281.3 L124.4 281.2 L126.4 281.1 L128.5 281.0 L130.5 280.9 L132.6 280.8 L134.6 280.7 L136.7 280.6 L138.7 280.5 L140.8 280.4 L142.8 280.3 L144.9 280.2 L146.9 280.1 L149.0 280.0 L151.0 279.9 L153.1 279.8 L155.1 279.7 L157.2 279.6 L159.2 279.5 L161.3 279.3 L163.3 279.2 L165.4 279.1 L167.4 279.0 L169.5 278.8 L171.5 278.7 L173.6 278.6 L175.6 278.4 L177.7 278.3 L179.7 278.1 L181.8 278.0 L183.8 277.8 L185.9 277.7 L187.9 277.5 L190.0 277.3 L192.0 277.2 L194.1 277.0 L196.1 276.8 L198.2 276.6 L200.2 276.5 L202.3 276.3 L204.3 276.1 L206.4 275.9 L208.4 275.7 L210.5 275.5 L212.5 275.3 L214.6 275.1 L216.6 274.9 L218.7 274.6 L220.7 274.4 L222.8 274.2 L224.8 273.9 L226.9 273.7 L228.9 273.4 L231.0 273.2 L233.0 272.9 L235.1 272.7 L237.1 272.4 L239.2 272.1 L241.2 271.8 L243.3 271.6 L245.4 271.3 L247.4 271.0 L249.5 270.6 L251.5 270.3 L253.6 270.0 L255.6 269.7 L257.7 269.4 L259.7 269.0 L261.8 268.7 L263.8 268.3 L265.9 267.9 L267.9 267.6 L270.0 267.2 L272.0 266.8 L274.1 266.4 L276.1 266.0 L278.2 265.6 L280.2 265.1 L282.3 264.7 L284.3 264.3 L286.4 263.8 L288.4 263.3 L290.5 262.9 L292.5 262.4 L294.6 261.9 L296.6 261.4 L298.7 260.9 L300.7 260.3 L302.8 259.8 L304.8 259.2 L306.9 258.7 L308.9 258.1 L311.0 257.5 L313.0 256.9 L315.1 256.3 L317.1 255.7 L319.2 255.0 L321.2 254.4 L323.3 253.7 L325.3 253.0 L327.4 252.3 L329.4 251.6 L331.5 250.9 L333.5 250.1 L335.6 249.4 L337.6 248.6 L339.7 247.8 L341.7 247.0 L343.8 246.1 L345.8 245.3 L347.9 244.4 L349.9 243.5 L352.0 242.6 L354.0 241.7 L356.1 240.7 L358.1 239.8 L360.2 238.8 L362.2 237.8 L364.3 236.7 L366.3 235.7 L368.4 234.6 L370.4 233.5 L372.5 232.4 L374.6 231.2 L376.6 230.0 L378.7 228.8 L380.7 227.6 L382.8 226.3 L384.8 225.1 L386.9 223.7 L388.9 222.4 L391.0 221.0 L393.0 219.6 L395.1 218.2 L397.1 216.7 L399.2 215.2 L401.2 213.7 L403.3 212.2 L405.3 210.6 L407.4 208.9 L409.4 207.3 L411.5 205.6 L413.5 203.8 L415.6 202.0 L417.6 200.2 L419.7 198.4 L421.7 196.5 L423.8 194.5 L425.8 192.6 L427.9 190.5 L429.9 188.5 L432.0 186.3 L434.0 184.2 L436.1 182.0 L438.1 179.7 L440.2 177.4 L442.2 175.1 L444.3 172.7 L446.3 170.2 L448.4 167.7 L450.4 165.1 L452.5 162.5 L454.5 159.8 L456.6 157.1 L458.6 154.3 L460.7 151.4 L462.7 148.5 L464.8 145.5 L466.8 142.4 L468.9 139.3 L470.9 136.1 L473.0 132.9 L475.0 129.5 L477.1 126.1 L479.1 122.6 L481.2 119.1 L483.2 115.5 L485.3 111.7 L487.3 107.9 L489.4 104.1 L491.4 100.1 L493.5 96.1 L495.5 91.9 L497.6 87.7 L499.6 83.4 L501.7 79.0 L503.8 74.4 L505.8 69.8 L507.9 65.1 L509.9 60.3 L512.0 55.4 L514.0 50.4 L516.1 45.2 L518.1 40.0 L520.2 34.6\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\" /><path d=\"M119.8 34.6 L121.9 40.0 L123.9 45.2 L126.0 50.4 L128.0 55.4 L130.1 60.3 L132.1 65.1 L134.2 69.8 L136.3 74.4 L138.3 79.0 L140.4 83.4 L142.4 87.7 L144.5 91.9 L146.5 96.1 L148.6 100.1 L150.6 104.1 L152.7 107.9 L154.7 111.7 L156.8 115.5 L158.8 119.1 L160.9 122.6 L162.9 126.1 L165.0 129.5 L167.0 132.9 L169.1 136.1 L171.1 139.3 L173.2 142.4 L175.2 145.5 L177.3 148.5 L179.3 151.4 L181.4 154.3 L183.4 157.1 L185.5 159.8 L187.5 162.5 L189.6 165.1 L191.6 167.7 L193.7 170.2 L195.7 172.7 L197.8 175.1 L199.8 177.4 L201.9 179.7 L203.9 182.0 L206.0 184.2 L208.0 186.3 L210.1 188.5 L212.1 190.5 L214.2 192.6 L216.2 194.5 L218.3 196.5 L220.3 198.4 L222.4 200.2 L224.4 202.0 L226.5 203.8 L228.5 205.6 L230.6 207.3 L232.6 208.9 L234.7 210.6 L236.7 212.2 L238.8 213.7 L240.8 215.2 L242.9 216.7 L244.9 218.2 L247.0 219.6 L249.0 221.0 L251.1 222.4 L253.1 223.7 L255.2 225.1 L257.2 226.3 L259.3 227.6 L261.3 228.8 L263.4 230.0 L265.4 231.2 L267.5 232.4 L269.6 233.5 L271.6 234.6 L273.7 235.7 L275.7 236.7 L277.8 237.8 L279.8 238.8 L281.9 239.8 L283.9 240.7 L286.0 241.7 L288.0 242.6 L290.1 243.5 L292.1 244.4 L294.2 245.3 L296.2 246.1 L298.3 247.0 L300.3 247.8 L302.4 248.6 L304.4 249.4 L306.5 250.1 L308.5 250.9 L310.6 251.6 L312.6 252.3 L314.7 253.0 L316.7 253.7 L318.8 254.4 L320.8 255.0 L322.9 255.7 L324.9 256.3 L327.0 256.9 L329.0 257.5 L331.1 258.1 L333.1 258.7 L335.2 259.2 L337.2 259.8 L339.3 260.3 L341.3 260.9 L343.4 261.4 L345.4 261.9 L347.5 262.4 L349.5 262.9 L351.6 263.3 L353.6 263.8 L355.7 264.3 L357.7 264.7 L359.8 265.1 L361.8 265.6 L363.9 266.0 L365.9 266.4 L368.0 266.8 L370.0 267.2 L372.1 267.6 L374.1 267.9 L376.2 268.3 L378.2 268.7 L380.3 269.0 L382.3 269.4 L384.4 269.7 L386.4 270.0 L388.5 270.3 L390.5 270.6 L392.6 271.0 L394.6 271.3 L396.7 271.6 L398.8 271.8 L400.8 272.1 L402.9 272.4 L404.9 272.7 L407.0 272.9 L409.0 273.2 L411.1 273.4 L413.1 273.7 L415.2 273.9 L417.2 274.2 L419.3 274.4 L421.3 274.6 L423.4 274.9 L425.4 275.1 L427.5 275.3 L429.5 275.5 L431.6 275.7 L433.6 275.9 L435.7 276.1 L437.7 276.3 L439.8 276.5 L441.8 276.6 L443.9 276.8 L445.9 277.0 L448.0 277.2 L450.0 277.3 L452.1 277.5 L454.1 277.7 L456.2 277.8 L458.2 278.0 L460.3 278.1 L462.3 278.3 L464.4 278.4 L466.4 278.6 L468.5 278.7 L470.5 278.8 L472.6 279.0 L474.6 279.1 L476.7 279.2 L478.7 279.3 L480.8 279.5 L482.8 279.6 L484.9 279.7 L486.9 279.8 L489.0 279.9 L491.0 280.0 L493.1 280.1 L495.1 280.2 L497.2 280.3 L499.2 280.4 L501.3 280.5 L503.3 280.6 L505.4 280.7 L507.4 280.8 L509.5 280.9 L511.5 281.0 L513.6 281.1 L515.6 281.2 L517.7 281.3 L519.7 281.3 L521.8 281.4 L523.8 281.5 L525.9 281.6 L527.9 281.6 L530.0 281.7\" fill=\"none\" stroke=\"#E0663F\" stroke-width=\"2\" /><circle cx=\"320.0\" cy=\"254.8\" r=\"4\" fill=\"#1B1726\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><text x=\"328.0\" y=\"246.8\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\" >(0, 1)</text><text x=\"508.9\" y=\"47.1\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"end\" >y = 2ˣ (cresce)</text><text x=\"131.1\" y=\"47.1\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"start\" >y = (1/2)ˣ (decresce)</text></svg>",
+     "leg": "Base 2 sobe, base 1/2 desce; as duas passam por (0, 1) e nunca tocam o eixo x."
+    },
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"e2bk\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"e2bp\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"e2bo\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"e2bb\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker></defs><line x1=\"70.0\" y1=\"280.0\" x2=\"610.0\" y2=\"280.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" /><rect x=\"90\" y=\"273.1\" width=\"22\" height=\"6.9\" fill=\"#2E7FC4\" fill-opacity=\"0.15\" stroke=\"#2E7FC4\" stroke-width=\"1.2\"/><rect x=\"118\" y=\"273.1\" width=\"22\" height=\"6.9\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"115.0\" y=\"297.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >t = 0</text><text x=\"129.0\" y=\"267.1\" font-size=\"11\" fill=\"#8762F3\" text-anchor=\"middle\" >300</text><rect x=\"178\" y=\"266.2\" width=\"22\" height=\"13.7\" fill=\"#2E7FC4\" fill-opacity=\"0.15\" stroke=\"#2E7FC4\" stroke-width=\"1.2\"/><rect x=\"206\" y=\"266.2\" width=\"22\" height=\"13.7\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"203.0\" y=\"297.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >t = 1</text><text x=\"217.0\" y=\"260.2\" font-size=\"11\" fill=\"#8762F3\" text-anchor=\"middle\" >600</text><rect x=\"266\" y=\"259.4\" width=\"22\" height=\"20.6\" fill=\"#2E7FC4\" fill-opacity=\"0.15\" stroke=\"#2E7FC4\" stroke-width=\"1.2\"/><rect x=\"294\" y=\"252.5\" width=\"22\" height=\"27.5\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"291.0\" y=\"297.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >t = 2</text><text x=\"305.0\" y=\"246.5\" font-size=\"11\" fill=\"#8762F3\" text-anchor=\"middle\" >1 200</text><rect x=\"354\" y=\"252.5\" width=\"22\" height=\"27.5\" fill=\"#2E7FC4\" fill-opacity=\"0.15\" stroke=\"#2E7FC4\" stroke-width=\"1.2\"/><rect x=\"382\" y=\"225.0\" width=\"22\" height=\"55.0\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"379.0\" y=\"297.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >t = 3</text><text x=\"393.0\" y=\"219.0\" font-size=\"11\" fill=\"#8762F3\" text-anchor=\"middle\" >2 400</text><rect x=\"442\" y=\"245.6\" width=\"22\" height=\"34.4\" fill=\"#2E7FC4\" fill-opacity=\"0.15\" stroke=\"#2E7FC4\" stroke-width=\"1.2\"/><rect x=\"470\" y=\"170.0\" width=\"22\" height=\"110.0\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"467.0\" y=\"297.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >t = 4</text><text x=\"481.0\" y=\"164.0\" font-size=\"11\" fill=\"#8762F3\" text-anchor=\"middle\" >4 800</text><rect x=\"530\" y=\"238.8\" width=\"22\" height=\"41.2\" fill=\"#2E7FC4\" fill-opacity=\"0.15\" stroke=\"#2E7FC4\" stroke-width=\"1.2\"/><rect x=\"558\" y=\"60.0\" width=\"22\" height=\"220.0\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\" stroke-width=\"1.2\"/><text x=\"555.0\" y=\"297.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >t = 5</text><text x=\"569.0\" y=\"54.0\" font-size=\"11\" fill=\"#8762F3\" text-anchor=\"middle\" >9 600</text><rect x=\"100\" y=\"34\" width=\"12\" height=\"12\" fill=\"#2E7FC4\" fill-opacity=\"0.15\" stroke=\"#2E7FC4\"/><text x=\"120.0\" y=\"45.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" >soma 300 a cada passo (linear)</text><rect x=\"100\" y=\"56\" width=\"12\" height=\"12\" fill=\"#8762F3\" fill-opacity=\"0.15\" stroke=\"#8762F3\"/><text x=\"120.0\" y=\"67.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" >multiplica por 2 a cada passo (exponencial)</text></svg>",
+     "leg": "Somar 300 contra dobrar, a partir de 300: no passo 5, 1 800 contra 9 600."
+    }
+   ],
+   "id": 149
+  },
+  {
+   "t": "Logaritmo: definição e propriedades",
+   "tema": "Logaritmo",
+   "min": 20,
+   "intro": "O logaritmo responde à pergunta «a que expoente devo elevar a base para obter este número?». Com ele, multiplicações viram somas e equações com x no expoente passam a ter resposta.",
+   "secoes": [
+    {
+     "h": "A pergunta que o logaritmo responde",
+     "p": [
+      "Na aula de equações exponenciais, \\(2^x=8\\) tinha resposta fácil: \\(x=3\\). O logaritmo dá nome a essa resposta: \\(\\log_2 8=3\\), que se lê «logaritmo de 8 na base 2 é 3». Em geral, \\(\\log_a b=x\\) significa exatamente \\(a^x=b\\). O logaritmo <b>é um expoente</b>: o expoente que transforma a base no número.",
+      "Alguns exemplos para treinar a leitura: \\(\\log_{10}1000=3\\) porque \\(10^3=1000\\); \\(\\log_3\\frac19=-2\\) porque \\(3^{-2}=\\frac19\\); \\(\\log_4 2=\\frac12\\) porque \\(4^{1/2}=\\sqrt4=2\\). Sempre que travar, reescreva na forma de potência e pergunte qual expoente serve.",
+      "Duas bases têm nome próprio. O <b>logaritmo decimal</b>, de base 10, é escrito só \\(\\log x\\), sem a base: \\(\\log100=2\\). O <b>logaritmo natural</b> usa a base \\(e\\approx2{,}718\\) e é escrito \\(\\ln x\\). As calculadoras científicas têm as duas teclas, e a base \\(e\\) aparece com naturalidade em crescimento contínuo, que você vai ver mais adiante no curso.",
+      "Uma boa forma de criar intuição é ver o logaritmo decimal como um «contador de zeros»: \\(\\log10=1\\), \\(\\log100=2\\), \\(\\log1\\,000\\,000=6\\). Para números entre essas potências, o logaritmo fica entre os inteiros: \\(\\log500\\) está entre 2 e 3, perto de 2,7. Para números entre 0 e 1, o logaritmo é negativo: \\(\\log0{,}001=-3\\). Em resumo, o logaritmo mede a <b>ordem de grandeza</b> de um número. É por isso que cientistas dizem que dois números «diferem por três ordens de grandeza» quando um é cerca de mil vezes o outro: a diferença entre seus logaritmos decimais é 3."
+     ]
+    },
+    {
+     "h": "Condições de existência e consequências da definição",
+     "p": [
+      "Para \\(\\log_a b\\) existir, exigimos \\(b\\gt0\\), \\(a\\gt0\\) e \\(a\\ne1\\). O motivo vem das potências: \\(a^x\\) com base positiva é sempre positivo, então nunca dá zero nem número negativo; por isso \\(\\log_2(-4)\\) e \\(\\log_2 0\\) não existem. Base 1 é proibida porque \\(1^x=1\\) sempre, e \\(\\log_1 5\\) não teria resposta.",
+      "Da definição saem consequências que valem para qualquer base permitida: \\(\\log_a 1=0\\) (porque \\(a^0=1\\)); \\(\\log_a a=1\\) (porque \\(a^1=a\\)); \\(\\log_a a^n=n\\); e \\(a^{\\log_a b}=b\\). Esta última parece estranha, mas diz só que, se você eleva a base ao expoente que dá b, o resultado é b.",
+      "Outra consequência útil: \\(\\log_a b=\\log_a c\\) acontece só quando \\(b=c\\). Assim como potências de mesma base não repetem valores, logaritmos de mesma base também não. Isso será a chave das equações logarítmicas.",
+      "Um exemplo que junta tudo: calcule \\(\\log_2 8+\\log_5 1+3^{\\log_3 4}\\). O primeiro termo vale 3, o segundo vale 0 e o terceiro, pela última consequência, vale 4. Resultado: 7. Também dá para fazer de cabeça \\(\\log_2 1024=\\log_2 2^{10}=10\\) e \\(\\log_{1/2}4=\\log_{1/2}\\left(\\frac12\\right)^{-2}=-2\\). Em prova, enxergar essas consequências economiza contas longas."
+     ]
+    },
+    {
+     "h": "Propriedades operatórias",
+     "p": [
+      "As propriedades do logaritmo são as propriedades das potências vistas «pelo lado do expoente». Se \\(a^m=b\\) e \\(a^n=c\\), então \\(bc=a^{m+n}\\), e por isso \\(\\log_a(bc)=\\log_a b+\\log_a c\\): <b>o logaritmo do produto é a soma dos logaritmos</b>. Do mesmo jeito, \\(\\log_a\\frac bc=\\log_a b-\\log_a c\\) e \\(\\log_a b^n=n\\cdot\\log_a b\\).",
+      "Com poucos valores conhecidos, você calcula muitos outros. Usando \\(\\log2\\approx0{,}301\\) e \\(\\log3\\approx0{,}477\\): \\(\\log6=\\log2+\\log3\\approx0{,}778\\); \\(\\log12=2\\log2+\\log3\\approx1{,}079\\); \\(\\log1{,}5=\\log3-\\log2\\approx0{,}176\\); e \\(\\log5=\\log\\frac{10}2=1-\\log2\\approx0{,}699\\).",
+      "Fique atento ao que <b>não</b> é propriedade: \\(\\log(b+c)\\) não se separa em soma, e \\((\\log b)^2\\) é diferente de \\(\\log b^2=2\\log b\\). Para conferir, teste com números: \\(\\log(10+10)=\\log20\\approx1{,}301\\), enquanto \\(\\log10+\\log10=2\\).",
+      "Mais uma propriedade útil, que vem da potência: \\(\\log_a\\sqrt[n]{b}=\\frac1n\\log_a b\\), porque raiz é expoente fracionário. Assim, \\(\\log\\sqrt{10}=\\frac12\\) e \\(\\log_2\\sqrt[3]{4}=\\frac13\\cdot2=\\frac23\\). Com produto, quociente, potência e raiz, você consegue «abrir» expressões como \\(\\log\\frac{x^2\\sqrt y}{z}=2\\log x+\\frac12\\log y-\\log z\\), o que facilita equações e simplificações. O caminho contrário, «fechar» vários logaritmos num só, é o que você vai usar para resolver equações logarítmicas na próxima aula."
+     ]
+    },
+    {
+     "h": "Para que serve, afinal",
+     "p": [
+      "Os logaritmos foram publicados por John Napier em 1614 para acelerar contas de astronomia e navegação. Com uma tábua de logaritmos, multiplicar dois números enormes virava somar seus logaritmos e consultar a tábua de volta. Durante mais de 300 anos, até a chegada das calculadoras, a régua de cálculo de engenheiros funcionou com esse princípio.",
+      "Uma aplicação que impressiona: contar algarismos de números gigantes. O número \\(2^{50}\\) tem logaritmo \\(50\\cdot\\log2\\approx50\\cdot0{,}30103\\approx15{,}05\\). Então \\(2^{50}\\approx10^{15{,}05}\\), um número entre \\(10^{15}\\) e \\(10^{16}\\), que tem <b>16 algarismos</b>. De fato, \\(2^{50}=1\\,125\\,899\\,906\\,842\\,624\\).",
+      "O logaritmo também está por trás de escalas que você já conhece, como o pH de uma solução, o nível sonoro em decibéis e a magnitude de terremotos. Em todas elas, cada unidade a mais significa multiplicar uma grandeza por um mesmo fator, como mostra a régua da figura.",
+      "Outra aplicação: comparar números que nem cabem na calculadora. Qual é maior, \\(2^{100}\\) ou \\(3^{60}\\)? Compare os logaritmos: \\(100\\cdot0{,}301=30{,}1\\) e \\(60\\cdot0{,}477\\approx28{,}6\\). Como o logaritmo decimal é crescente, \\(2^{100}\\) é o maior. A diferença de quase 1,5 entre os logaritmos indica que ele é cerca de 30 vezes maior que \\(3^{60}\\). Esse tipo de comparação aparece em segurança digital, quando se compara o número de senhas possíveis com tamanhos e alfabetos diferentes: uma senha de 10 dígitos tem \\(10^{10}\\) possibilidades, e uma de 8 letras minúsculas tem \\(26^8\\approx2\\cdot10^{11}\\), cerca de 20 vezes mais."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[\\log_a b=x\\ \\Leftrightarrow\\ a^x=b\\qquad(a\\gt0,\\ a\\ne1,\\ b\\gt0)\\]",
+     "d": "Definição: o logaritmo é o expoente que leva a base ao número."
+    },
+    {
+     "f": "\\[\\log_a 1=0,\\qquad \\log_a a=1,\\qquad a^{\\log_a b}=b\\]",
+     "d": "Consequências diretas da definição."
+    },
+    {
+     "f": "\\[\\log_a(bc)=\\log_a b+\\log_a c,\\qquad \\log_a\\frac bc=\\log_a b-\\log_a c\\]",
+     "d": "Produto vira soma; quociente vira diferença."
+    },
+    {
+     "f": "\\[\\log_a b^n=n\\cdot\\log_a b\\]",
+     "d": "O expoente do logaritmando desce multiplicando."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule \\(\\log_2 32\\), \\(\\log_5\\frac1{25}\\) e \\(\\log_9 3\\).",
+     "r": "\\(2^5=32\\Rightarrow\\log_2 32=5\\). \\(5^{-2}=\\frac1{25}\\Rightarrow\\log_5\\frac1{25}=-2\\). \\(9^{1/2}=3\\Rightarrow\\log_9 3=\\frac12\\)."
+    },
+    {
+     "q": "Dados \\(\\log2\\approx0{,}301\\) e \\(\\log3\\approx0{,}477\\), calcule \\(\\log18\\).",
+     "r": "Passo 1: fatore \\(18=2\\cdot3^2\\). Passo 2: \\(\\log18=\\log2+2\\log3\\). Passo 3: \\(0{,}301+2\\cdot0{,}477=0{,}301+0{,}954=1{,}255\\)."
+    },
+    {
+     "q": "Quantos algarismos tem \\(2^{50}\\)? Use \\(\\log2\\approx0{,}30103\\).",
+     "r": "Passo 1: \\(\\log2^{50}=50\\cdot0{,}30103\\approx15{,}05\\). Passo 2: \\(10^{15}\\lt2^{50}\\lt10^{16}\\). Passo 3: um número entre \\(10^{15}\\) e \\(10^{16}\\) tem 16 algarismos."
+    }
+   ],
+   "erros": [
+    "Separar logaritmo de soma: \\(\\log(b+c)\\ne\\log b+\\log c\\). A soma de logaritmos vem de um <b>produto</b>: \\(\\log b+\\log c=\\log(bc)\\).",
+    "Calcular logaritmo de zero ou de negativo. \\(\\log_a b\\) só existe para \\(b\\gt0\\); \\(\\log(-100)\\) não é \\(-2\\), simplesmente não existe nos reais.",
+    "Confundir \\((\\log b)^n\\) com \\(\\log b^n\\). Só no segundo o expoente desce: \\(\\log10^3=3\\), mas \\((\\log10)^3=1\\)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\log_3 81\\).",
+     "r": "\\(3^4=81\\), logo \\(\\log_3 81=4\\)."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\log_4 1+\\log_7 7+\\log0{,}01\\).",
+     "r": "\\(0+1+(-2)=-1\\), pois \\(4^0=1\\), \\(7^1=7\\) e \\(10^{-2}=0{,}01\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Com \\(\\log2\\approx0{,}301\\) e \\(\\log3\\approx0{,}477\\), calcule \\(\\log24\\).",
+     "r": "\\(24=2^3\\cdot3\\): \\(\\log24=3\\cdot0{,}301+0{,}477=1{,}380\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Com \\(\\log2\\approx0{,}301\\), calcule \\(\\log50\\).",
+     "r": "\\(50=\\frac{100}2\\): \\(\\log50=2-0{,}301=1{,}699\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Se \\(\\log_a b=3\\) e \\(\\log_a c=2\\), calcule \\(\\log_a\\frac{b^2}c\\) e \\(\\log_a(\\sqrt b\\cdot c)\\).",
+     "r": "\\(\\log_a\\frac{b^2}c=2\\cdot3-2=4\\). \\(\\log_a(\\sqrt b\\cdot c)=\\frac12\\cdot3+2=3{,}5\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Um jogo tem 40 rodadas, e em cada uma o jogador escolhe entre 3 opções. O número de sequências possíveis é \\(3^{40}\\). Com \\(\\log3\\approx0{,}477\\), quantos algarismos tem esse número?",
+     "r": "\\(\\log3^{40}=40\\cdot0{,}477=19{,}08\\). Então \\(10^{19}\\lt3^{40}\\lt10^{20}\\), e o número tem 20 algarismos."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "\\(\\log_2 64\\) vale:",
+     "alts": [
+      "5",
+      "6",
+      "8",
+      "32",
+      "12"
+     ],
+     "c": 1,
+     "com": "\\(2^6=64\\). A pegadinha 32 vem de dividir 64 por 2."
+    },
+    {
+     "q": "\\(\\log_{1/2}8\\) vale:",
+     "alts": [
+      "3",
+      "\\(\\frac13\\)",
+      "\\(-\\frac13\\)",
+      "−3",
+      "4"
+     ],
+     "c": 3,
+     "com": "\\(\\left(\\frac12\\right)^{-3}=2^3=8\\), logo o valor é \\(-3\\). Quem ignora a base fracionária responde 3."
+    },
+    {
+     "q": "Se \\(\\log2=0{,}30\\), então \\(\\log8\\) é:",
+     "alts": [
+      "0,60",
+      "2,40",
+      "1,20",
+      "0,09",
+      "0,90"
+     ],
+     "c": 4,
+     "com": "\\(\\log8=\\log2^3=3\\cdot0{,}30=0{,}90\\). Elevar \\(0{,}30\\) ao cubo dá \\(0{,}027\\), e multiplicar por 8 dá 2,40: as duas são confusões."
+    },
+    {
+     "q": "Para que \\(\\log_{x-1}7\\) exista, é preciso:",
+     "alts": [
+      "\\(x\\gt1\\) e \\(x\\ne2\\)",
+      "\\(x\\gt1\\)",
+      "\\(x\\ne2\\)",
+      "\\(x\\gt0\\)",
+      "\\(x\\ge1\\)"
+     ],
+     "c": 0,
+     "com": "A base precisa ser positiva e diferente de 1: \\(x-1\\gt0\\) e \\(x-1\\ne1\\). A alternativa \\(x\\gt1\\) esquece que a base não pode valer 1."
+    },
+    {
+     "q": "Para \\(a\\gt0\\) e \\(a\\ne1\\), \\(a^{\\log_a 7}\\) é igual a:",
+     "alts": [
+      "a",
+      "7a",
+      "7",
+      "\\(\\log_a 7\\)",
+      "1"
+     ],
+     "c": 2,
+     "com": "\\(\\log_a 7\\) é o expoente que leva a em 7; elevando a esse expoente, obtém-se 7."
+    }
+   ],
+   "cards": [
+    {
+     "f": "\\(\\log_a b=x\\) significa:",
+     "v": "\\(a^x=b\\)."
+    },
+    {
+     "f": "\\(\\log_a(bc)=\\) ?",
+     "v": "\\(\\log_a b+\\log_a c\\)."
+    },
+    {
+     "f": "\\(\\log_a b^n=\\) ?",
+     "v": "\\(n\\log_a b\\)."
+    },
+    {
+     "f": "Condições de existência do logaritmo",
+     "v": "\\(b\\gt0\\), \\(a\\gt0\\), \\(a\\ne1\\)."
+    },
+    {
+     "f": "\\(\\log\\) sem base indicada e \\(\\ln\\)",
+     "v": "Base 10 e base \\(e\\approx2{,}718\\)."
+    }
+   ],
+   "le": "Iezzi, Dolce e Murakami, Fundamentos de Matemática Elementar, vol. 2, capítulo sobre logaritmos (definição e propriedades).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Murakami, C. Fundamentos de Matemática Elementar, vol. 2 (Logaritmos), Atual, capítulo sobre logaritmos (definição, consequências e propriedades operatórias)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, Saraiva, capítulo sobre logaritmos"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 1, Ática, capítulo sobre logaritmo e suas propriedades"
+    }
+   ],
+   "video": "",
+   "figs": [
+    {
+     "s": 3,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 290\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"e3k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"e3p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"e3o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"e3b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker></defs><text x=\"320.0\" y=\"22.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" >Cada passo de 1 no logaritmo multiplica o número por 10</text><line x1=\"60.0\" y1=\"115.0\" x2=\"605.0\" y2=\"115.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e3k)\"/><line x1=\"60.0\" y1=\"215.0\" x2=\"605.0\" y2=\"215.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e3k)\"/><text x=\"50.0\" y=\"119.0\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"end\" >número</text><text x=\"50.0\" y=\"219.0\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"end\" >log</text><line x1=\"80.0\" y1=\"110.0\" x2=\"80.0\" y2=\"120.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" /><line x1=\"80.0\" y1=\"210.0\" x2=\"80.0\" y2=\"220.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" /><text x=\"80.0\" y=\"103.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" >1</text><text x=\"80.0\" y=\"237.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" >0</text><line x1=\"80.0\" y1=\"123.0\" x2=\"80.0\" y2=\"207.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><path d=\"M90.0 85 Q142.5 63 195.0 85\" fill=\"none\" stroke=\"#E0663F\" stroke-width=\"1.2\" marker-end=\"url(#e3o)\"/><text x=\"142.5\" y=\"57.0\" font-size=\"12\" fill=\"#E0663F\" text-anchor=\"middle\" >×10</text><text x=\"142.5\" y=\"260.0\" font-size=\"12\" fill=\"#2E7FC4\" text-anchor=\"middle\" >+1</text><line x1=\"205.0\" y1=\"110.0\" x2=\"205.0\" y2=\"120.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" /><line x1=\"205.0\" y1=\"210.0\" x2=\"205.0\" y2=\"220.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" /><text x=\"205.0\" y=\"103.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" >10</text><text x=\"205.0\" y=\"237.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" >1</text><line x1=\"205.0\" y1=\"123.0\" x2=\"205.0\" y2=\"207.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><path d=\"M215.0 85 Q267.5 63 320.0 85\" fill=\"none\" stroke=\"#E0663F\" stroke-width=\"1.2\" marker-end=\"url(#e3o)\"/><text x=\"267.5\" y=\"57.0\" font-size=\"12\" fill=\"#E0663F\" text-anchor=\"middle\" >×10</text><text x=\"267.5\" y=\"260.0\" font-size=\"12\" fill=\"#2E7FC4\" text-anchor=\"middle\" >+1</text><line x1=\"330.0\" y1=\"110.0\" x2=\"330.0\" y2=\"120.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" /><line x1=\"330.0\" y1=\"210.0\" x2=\"330.0\" y2=\"220.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" /><text x=\"330.0\" y=\"103.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" >100</text><text x=\"330.0\" y=\"237.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" >2</text><line x1=\"330.0\" y1=\"123.0\" x2=\"330.0\" y2=\"207.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><path d=\"M340.0 85 Q392.5 63 445.0 85\" fill=\"none\" stroke=\"#E0663F\" stroke-width=\"1.2\" marker-end=\"url(#e3o)\"/><text x=\"392.5\" y=\"57.0\" font-size=\"12\" fill=\"#E0663F\" text-anchor=\"middle\" >×10</text><text x=\"392.5\" y=\"260.0\" font-size=\"12\" fill=\"#2E7FC4\" text-anchor=\"middle\" >+1</text><line x1=\"455.0\" y1=\"110.0\" x2=\"455.0\" y2=\"120.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" /><line x1=\"455.0\" y1=\"210.0\" x2=\"455.0\" y2=\"220.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" /><text x=\"455.0\" y=\"103.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" >1 000</text><text x=\"455.0\" y=\"237.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" >3</text><line x1=\"455.0\" y1=\"123.0\" x2=\"455.0\" y2=\"207.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><path d=\"M465.0 85 Q517.5 63 570.0 85\" fill=\"none\" stroke=\"#E0663F\" stroke-width=\"1.2\" marker-end=\"url(#e3o)\"/><text x=\"517.5\" y=\"57.0\" font-size=\"12\" fill=\"#E0663F\" text-anchor=\"middle\" >×10</text><text x=\"517.5\" y=\"260.0\" font-size=\"12\" fill=\"#2E7FC4\" text-anchor=\"middle\" >+1</text><line x1=\"580.0\" y1=\"110.0\" x2=\"580.0\" y2=\"120.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" /><line x1=\"580.0\" y1=\"210.0\" x2=\"580.0\" y2=\"220.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" /><text x=\"580.0\" y=\"103.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" >10 000</text><text x=\"580.0\" y=\"237.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" >4</text><line x1=\"580.0\" y1=\"123.0\" x2=\"580.0\" y2=\"207.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><circle cx=\"117.6\" cy=\"115.0\" r=\"3\" fill=\"#2E7FC4\" stroke=\"#2E7FC4\" stroke-width=\"1.5\"/><text x=\"117.6\" y=\"137.0\" font-size=\"12\" fill=\"#2E7FC4\" text-anchor=\"middle\" >2</text><circle cx=\"117.6\" cy=\"215.0\" r=\"3\" fill=\"#2E7FC4\" stroke=\"#2E7FC4\" stroke-width=\"1.5\"/><text x=\"117.6\" y=\"203.0\" font-size=\"11\" fill=\"#2E7FC4\" text-anchor=\"middle\" >0,301</text><circle cx=\"167.4\" cy=\"115.0\" r=\"3\" fill=\"#2E7FC4\" stroke=\"#2E7FC4\" stroke-width=\"1.5\"/><text x=\"167.4\" y=\"137.0\" font-size=\"12\" fill=\"#2E7FC4\" text-anchor=\"middle\" >5</text><circle cx=\"167.4\" cy=\"215.0\" r=\"3\" fill=\"#2E7FC4\" stroke=\"#2E7FC4\" stroke-width=\"1.5\"/><text x=\"167.4\" y=\"203.0\" font-size=\"11\" fill=\"#2E7FC4\" text-anchor=\"middle\" >0,699</text></svg>",
+     "leg": "Na régua de cima o número multiplica por 10; na de baixo o logaritmo soma 1. O 2 cai em 0,301 e o 5 em 0,699."
+    }
+   ],
+   "id": 150
+  },
+  {
+   "t": "Equações logarítmicas e mudança de base",
+   "tema": "Logaritmo",
+   "min": 22,
+   "intro": "Com a definição e as propriedades em mãos, dá para resolver equações com x dentro do logaritmo e, com a mudança de base, achar o expoente de qualquer equação exponencial.",
+   "secoes": [
+    {
+     "h": "Os tipos de equação logarítmica",
+     "p": [
+      "O tipo mais direto é \\(\\log_a f(x)=k\\). Pela definição, isso equivale a \\(f(x)=a^k\\). Em \\(\\log_3(2x+1)=2\\), escreva \\(2x+1=3^2=9\\), e \\(x=4\\). Pronto: o logaritmo some quando você volta para a forma de potência.",
+      "O segundo tipo tem logaritmos de mesma base dos dois lados: \\(\\log_a f(x)=\\log_a g(x)\\). Como logaritmos de mesma base não repetem valores, conclui-se \\(f(x)=g(x)\\). Em \\(\\log_2(3x-1)=\\log_2(x+5)\\), fica \\(3x-1=x+5\\), e \\(x=3\\).",
+      "No terceiro tipo, você junta vários logaritmos com as propriedades até cair num dos casos anteriores. Há ainda o caso que esconde uma equação do 2º grau, como \\((\\log x)^2-3\\log x+2=0\\): com \\(y=\\log x\\), fica \\(y^2-3y+2=0\\), com \\(y=1\\) ou \\(y=2\\), e então \\(x=10\\) ou \\(x=100\\).",
+      "Antes de escolher o método, faça um diagnóstico rápido da equação. Tem um único logaritmo igual a um número? Use a definição e volte para a potência. Tem um logaritmo de cada lado, na mesma base? Iguale os logaritmandos. Tem soma ou diferença de logaritmos? Junte tudo num só logaritmo com as propriedades do produto e do quociente. Tem o mesmo logaritmo aparecendo ao quadrado? Troque a variável. Quase todas as equações do Ensino Médio caem num desses quatro moldes, e reconhecer o molde é metade do trabalho. A outra metade é a conferência final."
+     ]
+    },
+    {
+     "h": "Condição de existência: sempre confira",
+     "p": [
+      "Toda equação logarítmica tem uma armadilha: depois de tirar os logaritmos, a equação que sobra pode ter raízes que <b>não servem</b> na original. Por isso, antes ou depois de resolver, escreva as condições: cada logaritmando deve ser positivo, e cada base positiva e diferente de 1.",
+      "Exemplo clássico: \\(\\log_2 x+\\log_2(x-2)=3\\). Juntando, \\(\\log_2[x(x-2)]=3\\), então \\(x(x-2)=2^3=8\\), ou \\(x^2-2x-8=0\\), com raízes \\(x=4\\) e \\(x=-2\\). A condição pede \\(x\\gt0\\) e \\(x-2\\gt0\\), isto é, \\(x\\gt2\\). Só \\(x=4\\) serve. Testando \\(x=-2\\), aparece \\(\\log_2(-2)\\), que não existe.",
+      "Um jeito prático é substituir cada candidata na equação original. Se algum logaritmando ficar zero ou negativo, descarte. Em prova, esse passo vale ponto, e muita alternativa errada é exatamente o conjunto com a raiz falsa.",
+      "A condição também pode ser escrita antes de resolver, o que evita esquecimento. Em \\(\\log_3(x-1)+\\log_3(x+1)=1\\), a condição é \\(x\\gt1\\). Resolvendo, \\((x-1)(x+1)=3\\), ou \\(x^2=4\\), com \\(x=2\\) ou \\(x=-2\\). Só \\(x=2\\) respeita a condição. Conferindo: \\(\\log_3 1+\\log_3 3=0+1=1\\). Repare que \\(x^2=4\\) sozinha teria duas respostas; foi a condição herdada do logaritmo que eliminou uma. Isso acontece porque o produto \\((x-1)(x+1)\\) pode ser positivo mesmo quando os dois fatores são negativos."
+     ]
+    },
+    {
+     "h": "Mudança de base",
+     "p": [
+      "A calculadora só tem \\(\\log\\) (base 10) e \\(\\ln\\) (base e). Como calcular \\(\\log_2 10\\)? Chame \\(x=\\log_2 10\\), ou seja, \\(2^x=10\\). Aplique \\(\\log\\) dos dois lados: \\(\\log2^x=\\log10\\), então \\(x\\cdot\\log2=1\\) e \\(x=\\frac{1}{\\log2}\\approx\\frac{1}{0{,}301}\\approx3{,}32\\). A ideia vale sempre: \\(\\log_a b=\\frac{\\log_c b}{\\log_c a}\\), para qualquer base c permitida.",
+      "A mudança de base também simplifica produtos e equações com bases diferentes. Uma consequência bonita: \\(\\log_a b\\cdot\\log_b a=\\frac{\\log b}{\\log a}\\cdot\\frac{\\log a}{\\log b}=1\\). E \\(\\log_{a^n}b=\\frac1n\\log_a b\\): por exemplo, \\(\\log_4 x=\\frac12\\log_2 x\\), porque \\(\\log 4=2\\log2\\).",
+      "Com isso, resolve-se \\(\\log_2 x-\\log_4 x=2\\): troque \\(\\log_4 x\\) por \\(\\frac12\\log_2 x\\) e fique com \\(\\frac12\\log_2 x=2\\), ou \\(\\log_2 x=4\\) e \\(x=16\\).",
+      "Na prática, a mudança de base é o que você faz na calculadora. Para \\(\\log_5 30\\), calcule \\(\\log30\\div\\log5\\approx1{,}477\\div0{,}699\\approx2{,}11\\). Faz sentido: \\(5^2=25\\) e \\(5^3=125\\), então o valor tinha mesmo de ficar entre 2 e 3, mais perto de 2. Sempre que puder, faça essa estimativa para pegar erros de digitação. Quando a estimativa e a calculadora discordam muito, quase sempre a divisão foi feita ao contrário."
+     ]
+    },
+    {
+     "h": "Equações exponenciais com bases que não combinam",
+     "p": [
+      "Agora dá para resolver \\(2^x=10\\) sem chute. Aplicando log dos dois lados: \\(x\\log2=\\log10\\), e \\(x=\\frac{\\log10}{\\log2}\\approx3{,}32\\). Em \\(3^x=5\\): \\(x=\\frac{\\log5}{\\log3}\\approx\\frac{0{,}699}{0{,}477}\\approx1{,}465\\). A receita é sempre a mesma: o logaritmo «desce» o expoente e a equação vira de 1º grau.",
+      "Isso responde perguntas práticas. Uma cidade de 100 000 habitantes cresce 2% ao ano: quando chega a 150 000? Monte \\(100\\,000\\cdot1{,}02^t=150\\,000\\), ou \\(1{,}02^t=1{,}5\\). Aplicando log: \\(t=\\frac{\\log1{,}5}{\\log1{,}02}\\approx\\frac{0{,}176}{0{,}0086}\\approx20{,}5\\). Em cerca de 21 anos a cidade passa de 150 000 habitantes.",
+      "O mesmo vale para decaimento. Se um remédio perde 20% da quantidade a cada hora, quando restará metade? \\(0{,}8^t=0{,}5\\) dá \\(t=\\frac{\\log0{,}5}{\\log0{,}8}\\approx\\frac{-0{,}301}{-0{,}097}\\approx3{,}1\\) horas. Os dois logaritmos são negativos, porque 0,5 e 0,8 são menores que 1, e o quociente fica positivo, como se espera de um tempo. Compare com o exemplo da cidade, em que os dois logaritmos eram positivos: o sinal do logaritmo diz se o número é maior ou menor que 1.",
+      "Tanto faz usar \\(\\log\\) ou \\(\\ln\\): \\(\\frac{\\ln1{,}5}{\\ln1{,}02}\\) dá o mesmo 20,5, porque a mudança de base garante que a razão não depende da base escolhida. Use a tecla que estiver à mão. Em provas sem calculadora, os valores de \\(\\log2\\), \\(\\log3\\) e \\(\\log7\\) costumam vir no enunciado, e o resto você monta com as propriedades."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[\\log_a f(x)=k\\ \\Leftrightarrow\\ f(x)=a^k\\qquad(f(x)\\gt0)\\]",
+     "d": "Voltar para a forma de potência elimina o logaritmo."
+    },
+    {
+     "f": "\\[\\log_a b=\\frac{\\log_c b}{\\log_c a}\\]",
+     "d": "Mudança de base: qualquer logaritmo vira razão de logaritmos na base que você quiser (10 ou e, na calculadora)."
+    },
+    {
+     "f": "\\[\\log_a b\\cdot\\log_b a=1\\]",
+     "d": "Trocar base e logaritmando inverte o valor."
+    },
+    {
+     "f": "\\[a^x=b\\ \\Rightarrow\\ x=\\frac{\\log b}{\\log a}\\]",
+     "d": "Resolve equação exponencial com bases que não combinam."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva \\(\\log_3(2x+1)=2\\).",
+     "r": "Passo 1: condição \\(2x+1\\gt0\\), ou \\(x\\gt-\\frac12\\). Passo 2: \\(2x+1=3^2=9\\). Passo 3: \\(x=4\\), que satisfaz a condição."
+    },
+    {
+     "q": "Resolva \\(\\log_2 x+\\log_2(x-2)=3\\).",
+     "r": "Passo 1: condição \\(x\\gt2\\). Passo 2: \\(\\log_2[x(x-2)]=3\\Rightarrow x^2-2x=8\\). Passo 3: \\(x^2-2x-8=0\\Rightarrow x=4\\) ou \\(x=-2\\). Passo 4: só \\(x=4\\) respeita \\(x\\gt2\\). Solução: \\(\\{4\\}\\)."
+    },
+    {
+     "q": "Resolva \\((\\log x)^2-3\\log x+2=0\\).",
+     "r": "Passo 1: condição \\(x\\gt0\\). Passo 2: com \\(y=\\log x\\), \\(y^2-3y+2=0\\Rightarrow y=1\\) ou \\(y=2\\). Passo 3: \\(\\log x=1\\Rightarrow x=10\\); \\(\\log x=2\\Rightarrow x=100\\). Solução: \\(\\{10,100\\}\\)."
+    }
+   ],
+   "erros": [
+    "Esquecer a condição de existência e aceitar raízes que deixam logaritmando negativo ou zero. Sempre teste as candidatas na equação original.",
+    "Fazer a mudança de base de cabeça para baixo: \\(\\log_2 10\\) é \\(\\frac{\\log10}{\\log2}\\), e não \\(\\frac{\\log2}{\\log10}\\). A base vai para o <b>denominador</b>.",
+    "Simplificar \\(\\frac{\\log 8}{\\log 2}\\) como \\(\\log4\\). Razão de logaritmos não é logaritmo da razão: \\(\\frac{\\log8}{\\log2}=\\frac{3\\log2}{\\log2}=3\\)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(\\log_5(x-1)=2\\).",
+     "r": "\\(x-1=25\\Rightarrow x=26\\) (e \\(26-1\\gt0\\))."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(\\log_2(3x-1)=\\log_2(x+5)\\).",
+     "r": "\\(3x-1=x+5\\Rightarrow x=3\\). Conferência: \\(\\log_2 8=\\log_2 8\\), logaritmandos positivos."
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(\\log_6 x+\\log_6(x+1)=1\\).",
+     "r": "Condição \\(x\\gt0\\). \\(x(x+1)=6\\Rightarrow x^2+x-6=0\\Rightarrow x=2\\) ou \\(x=-3\\). Só \\(x=2\\) serve."
+    },
+    {
+     "nivel": "médio",
+     "q": "Com \\(\\log2\\approx0{,}301\\) e \\(\\log3\\approx0{,}477\\), calcule \\(\\log_3 2\\).",
+     "r": "\\(\\log_3 2=\\frac{\\log2}{\\log3}\\approx\\frac{0{,}301}{0{,}477}\\approx0{,}631\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma cidade tem 100 000 habitantes e cresce 2% ao ano. Use \\(\\log1{,}5\\approx0{,}176\\) e \\(\\log1{,}02\\approx0{,}0086\\) para estimar em quantos anos ela passa de 150 000 habitantes.",
+     "r": "\\(1{,}02^t=1{,}5\\Rightarrow t=\\frac{0{,}176}{0{,}0086}\\approx20{,}5\\). Ela passa de 150 000 durante o 21º ano."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Resolva \\(\\log_2 x-\\log_4 x=2\\).",
+     "r": "\\(\\log_4 x=\\frac{\\log_2 x}{\\log_2 4}=\\frac12\\log_2 x\\). Então \\(\\frac12\\log_2 x=2\\Rightarrow\\log_2 x=4\\Rightarrow x=16\\)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A solução de \\(\\log_2(x+3)=4\\) é:",
+     "alts": [
+      "1",
+      "5",
+      "13",
+      "16",
+      "19"
+     ],
+     "c": 2,
+     "com": "\\(x+3=2^4=16\\Rightarrow x=13\\). Responder 16 é esquecer de subtrair 3; 5 vem de fazer \\(4\\cdot2-3\\)."
+    },
+    {
+     "q": "O conjunto solução de \\(\\log x+\\log(x-3)=1\\) é:",
+     "alts": [
+      "\\(\\{-2,5\\}\\)",
+      "\\(\\{5\\}\\)",
+      "\\(\\{-2\\}\\)",
+      "\\(\\{2,5\\}\\)",
+      "\\(\\{10\\}\\)"
+     ],
+     "c": 1,
+     "com": "\\(x(x-3)=10\\Rightarrow x^2-3x-10=0\\Rightarrow x=5\\) ou \\(x=-2\\). A condição \\(x\\gt3\\) elimina \\(-2\\). A pegadinha é \\(\\{-2,5\\}\\)."
+    },
+    {
+     "q": "\\(\\log_9 27\\) vale:",
+     "alts": [
+      "3",
+      "\\(\\frac23\\)",
+      "18",
+      "\\(\\frac13\\)",
+      "\\(\\frac32\\)"
+     ],
+     "c": 4,
+     "com": "\\(\\log_9 27=\\frac{\\log_3 27}{\\log_3 9}=\\frac32\\). Inverter a fração dá \\(\\frac23\\)."
+    },
+    {
+     "q": "O produto \\(\\log_3 5\\cdot\\log_5 9\\) vale:",
+     "alts": [
+      "2",
+      "3",
+      "5",
+      "9",
+      "45"
+     ],
+     "c": 0,
+     "com": "Mudando para base 3: \\(\\log_3 5\\cdot\\frac{\\log_3 9}{\\log_3 5}=\\log_3 9=2\\)."
+    },
+    {
+     "q": "Com \\(\\log2=0{,}30\\), a solução de \\(5^x=20\\) é aproximadamente:",
+     "alts": [
+      "4,00",
+      "0,54",
+      "1,30",
+      "1,86",
+      "2,30"
+     ],
+     "c": 3,
+     "com": "\\(x=\\frac{\\log20}{\\log5}=\\frac{1+0{,}30}{1-0{,}30}=\\frac{1{,}30}{0{,}70}\\approx1{,}86\\). Marcar 1,30 é esquecer de dividir por \\(\\log5\\)."
+    }
+   ],
+   "cards": [
+    {
+     "f": "\\(\\log_a f(x)=k\\) equivale a:",
+     "v": "\\(f(x)=a^k\\)."
+    },
+    {
+     "f": "Fórmula de mudança de base",
+     "v": "\\(\\log_a b=\\frac{\\log b}{\\log a}\\)."
+    },
+    {
+     "f": "\\(\\log_a b\\cdot\\log_b a=\\) ?",
+     "v": "1."
+    },
+    {
+     "f": "Último passo de toda equação logarítmica",
+     "v": "Conferir a condição de existência."
+    },
+    {
+     "f": "Como resolver \\(3^x=5\\)?",
+     "v": "\\(x=\\frac{\\log5}{\\log3}\\approx1{,}465\\)."
+    }
+   ],
+   "le": "Iezzi, Dolce e Murakami, Fundamentos de Matemática Elementar, vol. 2, capítulos sobre equações logarítmicas e mudança de base.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Murakami, C. Fundamentos de Matemática Elementar, vol. 2 (Logaritmos), Atual, capítulo sobre equações exponenciais e logarítmicas e mudança de base"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, Saraiva, capítulo sobre logaritmos (equações logarítmicas e mudança de base)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 1, Ática, capítulo sobre equações logarítmicas"
+    }
+   ],
+   "video": "",
+   "figs": [
+    {
+     "s": 0,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"e4k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"e4p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"e4o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"e4b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker></defs><line x1=\"75.0\" y1=\"181.7\" x2=\"588.0\" y2=\"181.7\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e4k)\"/><line x1=\"80.0\" y1=\"280.0\" x2=\"80.0\" y2=\"17.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e4k)\"/><line x1=\"125.5\" y1=\"178.7\" x2=\"125.5\" y2=\"184.7\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"125.5\" y=\"198.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >1</text><line x1=\"170.9\" y1=\"178.7\" x2=\"170.9\" y2=\"184.7\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"170.9\" y=\"198.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >2</text><line x1=\"261.8\" y1=\"178.7\" x2=\"261.8\" y2=\"184.7\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"261.8\" y=\"198.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >4</text><line x1=\"352.7\" y1=\"178.7\" x2=\"352.7\" y2=\"184.7\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"352.7\" y=\"198.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >6</text><line x1=\"443.6\" y1=\"178.7\" x2=\"443.6\" y2=\"184.7\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"443.6\" y=\"198.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >8</text><line x1=\"534.5\" y1=\"178.7\" x2=\"534.5\" y2=\"184.7\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"534.5\" y=\"198.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >10</text><line x1=\"77.0\" y1=\"256.3\" x2=\"83.0\" y2=\"256.3\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"72.0\" y=\"260.3\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >−2</text><line x1=\"77.0\" y1=\"219.0\" x2=\"83.0\" y2=\"219.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"72.0\" y=\"223.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >−1</text><line x1=\"77.0\" y1=\"144.4\" x2=\"83.0\" y2=\"144.4\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"72.0\" y=\"148.4\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >1</text><line x1=\"77.0\" y1=\"107.1\" x2=\"83.0\" y2=\"107.1\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"72.0\" y=\"111.1\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >2</text><line x1=\"77.0\" y1=\"69.8\" x2=\"83.0\" y2=\"69.8\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"72.0\" y=\"73.8\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >3</text><line x1=\"77.0\" y1=\"32.5\" x2=\"83.0\" y2=\"32.5\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"72.0\" y=\"36.5\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >4</text><text x=\"590.0\" y=\"173.7\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\" >x</text><text x=\"88.0\" y=\"23.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" >y</text><path d=\"M88.2 274.0 L90.6 259.9 L93.1 248.7 L95.6 239.4 L98.0 231.5 L100.5 224.6 L102.9 218.5 L105.4 213.1 L107.9 208.1 L110.3 203.5 L112.8 199.3 L115.2 195.4 L117.7 191.8 L120.2 188.4 L122.6 185.2 L125.1 182.2 L127.5 179.3 L130.0 176.6 L132.4 174.0 L134.9 171.5 L137.4 169.2 L139.8 166.9 L142.3 164.8 L144.7 162.7 L147.2 160.7 L149.7 158.7 L152.1 156.9 L154.6 155.1 L157.0 153.3 L159.5 151.6 L162.0 150.0 L164.4 148.4 L166.9 146.8 L169.3 145.3 L171.8 143.9 L174.2 142.5 L176.7 141.1 L179.2 139.7 L181.6 138.4 L184.1 137.1 L186.5 135.9 L189.0 134.6 L191.5 133.4 L193.9 132.3 L196.4 131.1 L198.8 130.0 L201.3 128.9 L203.8 127.8 L206.2 126.7 L208.7 125.7 L211.1 124.7 L213.6 123.7 L216.1 122.7 L218.5 121.7 L221.0 120.8 L223.4 119.9 L225.9 118.9 L228.4 118.0 L230.8 117.2 L233.3 116.3 L235.7 115.4 L238.2 114.6 L240.6 113.8 L243.1 112.9 L245.6 112.1 L248.0 111.3 L250.5 110.6 L252.9 109.8 L255.4 109.0 L257.9 108.3 L260.3 107.5 L262.8 106.8 L265.2 106.1 L267.7 105.4 L270.2 104.7 L272.6 104.0 L275.1 103.3 L277.5 102.6 L280.0 102.0 L282.4 101.3 L284.9 100.7 L287.4 100.0 L289.8 99.4 L292.3 98.7 L294.7 98.1 L297.2 97.5 L299.7 96.9 L302.1 96.3 L304.6 95.7 L307.0 95.1 L309.5 94.6 L312.0 94.0 L314.4 93.4 L316.9 92.8 L319.3 92.3 L321.8 91.7 L324.3 91.2 L326.7 90.7 L329.2 90.1 L331.6 89.6 L334.1 89.1 L336.5 88.6 L339.0 88.0 L341.5 87.5 L343.9 87.0 L346.4 86.5 L348.8 86.0 L351.3 85.5 L353.8 85.1 L356.2 84.6 L358.7 84.1 L361.1 83.6 L363.6 83.2 L366.1 82.7 L368.5 82.2 L371.0 81.8 L373.4 81.3 L375.9 80.9 L378.4 80.4 L380.8 80.0 L383.3 79.5 L385.7 79.1 L388.2 78.7 L390.7 78.3 L393.1 77.8 L395.6 77.4 L398.0 77.0 L400.5 76.6 L402.9 76.2 L405.4 75.8 L407.9 75.4 L410.3 74.9 L412.8 74.5 L415.2 74.2 L417.7 73.8 L420.2 73.4 L422.6 73.0 L425.1 72.6 L427.5 72.2 L430.0 71.8 L432.5 71.5 L434.9 71.1 L437.4 70.7 L439.8 70.3 L442.3 70.0 L444.7 69.6 L447.2 69.2 L449.7 68.9 L452.1 68.5 L454.6 68.2 L457.0 67.8 L459.5 67.5 L462.0 67.1 L464.4 66.8 L466.9 66.4 L469.3 66.1 L471.8 65.8 L474.3 65.4 L476.7 65.1 L479.2 64.8 L481.6 64.4 L484.1 64.1 L486.6 63.8 L489.0 63.4 L491.5 63.1 L493.9 62.8 L496.4 62.5 L498.9 62.2 L501.3 61.9 L503.8 61.5 L506.2 61.2 L508.7 60.9 L511.1 60.6 L513.6 60.3 L516.1 60.0 L518.5 59.7 L521.0 59.4 L523.4 59.1 L525.9 58.8 L528.4 58.5 L530.8 58.2 L533.3 57.9 L535.7 57.6 L538.2 57.3 L540.7 57.0 L543.1 56.8 L545.6 56.5 L548.0 56.2 L550.5 55.9 L553.0 55.6 L555.4 55.3 L557.9 55.1 L560.3 54.8 L562.8 54.5 L565.2 54.2 L567.7 54.0 L570.2 53.7 L572.6 53.4 L575.1 53.2 L577.5 52.9 L580.0 52.6\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\" /><line x1=\"80.0\" y1=\"69.8\" x2=\"443.6\" y2=\"69.8\" stroke=\"#E0663F\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"443.6\" y1=\"69.8\" x2=\"443.6\" y2=\"181.7\" stroke=\"#E0663F\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><circle cx=\"443.6\" cy=\"69.8\" r=\"4\" fill=\"#E0663F\" stroke=\"#E0663F\" stroke-width=\"1.5\"/><text x=\"451.6\" y=\"59.8\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\" >(8, 3)</text><circle cx=\"125.5\" cy=\"181.7\" r=\"3\" fill=\"#1B1726\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><text x=\"117.5\" y=\"171.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >(1, 0)</text><circle cx=\"170.9\" cy=\"144.4\" r=\"3\" fill=\"#1B1726\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><circle cx=\"261.8\" cy=\"107.1\" r=\"3\" fill=\"#1B1726\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><text x=\"570.9\" y=\"41.6\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"end\" >y = log₂ x</text><text x=\"316.4\" y=\"241.4\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"start\" >log₂ x = 3  ⇔  x = 2³ = 8</text></svg>",
+     "leg": "Resolver log₂ x = 3 é achar onde a curva atinge a altura 3: em x = 8."
+    }
+   ],
+   "id": 151
+  },
+  {
+   "t": "Função logarítmica",
+   "tema": "Logaritmo",
+   "min": 20,
+   "intro": "A função logarítmica desfaz a exponencial. Ela cresce devagar, só existe para x positivo e é ótima para descrever coisas que variam por muitas ordens de grandeza.",
+   "secoes": [
+    {
+     "h": "A inversa da exponencial",
+     "p": [
+      "A função exponencial \\(y=2^x\\) responde: «dado o expoente, qual é o resultado?». A função \\(y=\\log_2 x\\) faz a pergunta ao contrário: «dado o resultado, qual foi o expoente?». Uma desfaz a outra, e por isso dizemos que são <b>funções inversas</b>: \\(\\log_2(2^x)=x\\) e \\(2^{\\log_2 x}=x\\).",
+      "Dá para ver isso numa tabela. Para \\(y=2^x\\): \\(x=-1,0,1,2,3\\) dá \\(y=\\frac12,1,2,4,8\\). Para \\(y=\\log_2 x\\), basta trocar as colunas: \\(x=\\frac12,1,2,4,8\\) dá \\(y=-1,0,1,2,3\\). Cada ponto \\((a,b)\\) de um gráfico vira o ponto \\((b,a)\\) do outro.",
+      "Em geral, a <b>função logarítmica</b> de base a é \\(f(x)=\\log_a x\\), com \\(a\\gt0\\) e \\(a\\ne1\\). O domínio é \\(]0,+\\infty[\\), porque só existe logaritmo de número positivo, e a imagem é \\(\\mathbb{R}\\): o logaritmo pode dar qualquer valor real. Note que domínio e imagem trocam de papel em relação à exponencial.",
+      "Por que se preocupar com inversas? Porque elas permitem voltar do resultado para a causa. Se uma população cresce como \\(2^t\\) e você sabe quanto ela vale hoje, a função logarítmica diz há quanto tempo ela começou. Se você sabe a intensidade de um som, o logaritmo dá o nível em decibéis. Sempre que a pergunta for «qual é o expoente?», a função logarítmica é a ferramenta."
+     ]
+    },
+    {
+     "h": "Gráfico e comportamento",
+     "p": [
+      "Trocar x com y equivale a refletir o gráfico na reta \\(y=x\\). Por isso a curva de \\(\\log_2 x\\) é o espelho da curva de \\(2^x\\) nessa reta, como mostra a figura. Todo gráfico de \\(\\log_a x\\) passa por \\((1,0)\\), porque \\(\\log_a 1=0\\), e por \\((a,1)\\), porque \\(\\log_a a=1\\).",
+      "Se \\(a\\gt1\\), a função é crescente; se \\(0\\lt a\\lt1\\), é decrescente. O eixo y funciona como <b>assíntota vertical</b>: quando x se aproxima de 0 pela direita, \\(\\log_2 x\\) despenca para valores cada vez mais negativos (\\(\\log_2\\frac1{1024}=-10\\)), sem nunca tocar o eixo.",
+      "Do outro lado, o crescimento é lentíssimo. Para \\(\\log_2 x\\) chegar a 10, x precisa valer 1 024; para chegar a 20, x precisa passar de um milhão. A exponencial dispara e a logarítmica se arrasta, e as duas são a mesma relação vista por lados diferentes.",
+      "Para esboçar \\(y=\\log_a x\\) à mão, marque três pontos fáceis: \\(\\left(\\frac1a,-1\\right)\\), \\((1,0)\\) e \\((a,1)\\). Para \\(\\log_3 x\\), são \\(\\left(\\frac13,-1\\right)\\), \\((1,0)\\) e \\((3,1)\\); acrescente \\((9,2)\\) para ver a curva se achatando. Depois ligue os pontos com uma curva suave, que cola no eixo y pela direita e segue subindo devagar. Se a base estiver entre 0 e 1, os mesmos três pontos funcionam, mas a curva desce."
+     ]
+    },
+    {
+     "h": "Domínio de funções com logaritmo",
+     "p": [
+      "Quando o logaritmando é uma expressão, o domínio vem da condição de existência. Em \\(f(x)=\\log(x-3)\\), é preciso \\(x-3\\gt0\\), logo \\(D=\\,]3,+\\infty[\\). Em \\(g(x)=\\log_2(2x-6)\\), é preciso \\(2x-6\\gt0\\), ou \\(x\\gt3\\). Em \\(h(x)=\\log(5-x)\\), é preciso \\(x\\lt5\\).",
+      "Se o logaritmando for do 2º grau, estude o sinal. Para \\(\\log(x^2-5x+6)\\), o trinômio \\((x-2)(x-3)\\) é positivo fora das raízes, então o domínio é \\(x\\lt2\\) ou \\(x\\gt3\\). E se x aparecer na base, ela também precisa ser positiva e diferente de 1.",
+      "Transformações funcionam como em qualquer função: \\(\\log_2 x+1\\) sobe o gráfico uma unidade; \\(\\log_2(x-3)\\) o desloca 3 unidades para a direita, levando a assíntota para a reta \\(x=3\\).",
+      "Uma dúvida comum: \\(\\log x^2\\) e \\(2\\log x\\) têm o mesmo domínio? Não. \\(\\log x^2\\) existe para todo \\(x\\ne0\\), porque \\(x^2\\) é positivo; já \\(2\\log x\\) só existe para \\(x\\gt0\\). A propriedade da potência vale quando o logaritmando é positivo, e por isso é preciso cuidado ao usá-la em equações e ao desenhar gráficos."
+     ]
+    },
+    {
+     "h": "Inequações e uma aplicação",
+     "p": [
+      "A monotonia resolve inequações, sem esquecer o domínio. Com base maior que 1, o sentido se mantém: \\(\\log_2 x\\gt3\\Leftrightarrow x\\gt8\\). Com base entre 0 e 1, o sentido inverte: \\(\\log_{1/2}x\\gt2\\Leftrightarrow0\\lt x\\lt\\frac14\\). O «\\(0\\lt\\)» vem da condição de existência.",
+      "Um exemplo do dia a dia digital: para achar um nome numa lista telefônica ordenada, você abre no meio, descarta a metade errada e repete. Com n nomes, o número de passos é cerca de \\(\\log_2 n\\). Uma lista de 1 000 000 de nomes exige só uns 20 passos, porque \\(2^{20}=1\\,048\\,576\\). Programas de busca usam esse truque, chamado busca binária, e é a lentidão do logaritmo que os torna tão rápidos.",
+      "Outro exemplo com tudo junto: \\(\\log_2(x-1)\\lt3\\). A condição é \\(x\\gt1\\); pela monotonia, \\(x-1\\lt8\\), ou \\(x\\lt9\\). A solução é a interseção: \\(1\\lt x\\lt9\\). Desenhar as duas condições numa reta e pegar a parte comum evita perder pedaços da resposta.",
+      "Essa lentidão aparece também em escalas da ciência, como o pH e os decibéis, que você verá na próxima aula: grandezas que variam de 1 a um trilhão viram números de 0 a 12. A função logarítmica funciona como uma lupa ao contrário, que encolhe o que é gigante e espalha o que é pequeno."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[f(x)=\\log_a x,\\qquad D=\\,]0,+\\infty[,\\qquad \\operatorname{Im}=\\mathbb{R}\\]",
+     "d": "Função logarítmica: só para x positivo, mas assume qualquer valor real."
+    },
+    {
+     "f": "\\[y=\\log_a x\\ \\Leftrightarrow\\ x=a^y\\]",
+     "d": "Logarítmica e exponencial de mesma base são inversas; os gráficos são simétricos em relação a y = x."
+    },
+    {
+     "f": "\\[a\\gt1:\\ \\log_a x_1\\lt\\log_a x_2\\Leftrightarrow x_1\\lt x_2\\]",
+     "d": "Base maior que 1: função crescente, a desigualdade mantém o sentido (com base entre 0 e 1, inverte)."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Para \\(f(x)=\\log_3 x\\), calcule \\(f(1)\\), \\(f(9)\\) e \\(f\\left(\\frac13\\right)\\).",
+     "r": "\\(f(1)=0\\) (\\(3^0=1\\)); \\(f(9)=2\\) (\\(3^2=9\\)); \\(f\\left(\\frac13\\right)=-1\\) (\\(3^{-1}=\\frac13\\))."
+    },
+    {
+     "q": "Encontre o domínio de \\(f(x)=\\log_2(2x-6)\\).",
+     "r": "Passo 1: o logaritmando deve ser positivo: \\(2x-6\\gt0\\). Passo 2: \\(x\\gt3\\). Domínio: \\(]3,+\\infty[\\)."
+    },
+    {
+     "q": "Resolva \\(\\log_{1/3}(x-1)\\gt-2\\).",
+     "r": "Passo 1: condição \\(x-1\\gt0\\). Passo 2: \\(-2=\\log_{1/3}9\\), pois \\(\\left(\\frac13\\right)^{-2}=9\\). Passo 3: base menor que 1 inverte: \\(x-1\\lt9\\). Passo 4: juntando, \\(0\\lt x-1\\lt9\\), ou seja, \\(1\\lt x\\lt10\\)."
+    }
+   ],
+   "erros": [
+    "Esquecer o domínio nas inequações: \\(\\log_{1/2}x\\gt2\\) não é só \\(x\\lt\\frac14\\); é \\(0\\lt x\\lt\\frac14\\), porque logaritmo de número negativo não existe.",
+    "Achar que o gráfico de \\(\\log_a x\\) corta o eixo y. Ele nunca toca o eixo y (assíntota vertical) e corta o eixo x em \\((1,0)\\).",
+    "Confundir a inversa \\(\\log_a x\\) com o inverso \\(\\frac{1}{a^x}\\). A função inversa desfaz a operação; não é «1 sobre» a função."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Para \\(f(x)=\\log_2 x\\), calcule \\(f(16)\\) e \\(f\\left(\\frac18\\right)\\).",
+     "r": "\\(f(16)=4\\) e \\(f\\left(\\frac18\\right)=-3\\)."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Determine o domínio de \\(f(x)=\\log(5-x)\\).",
+     "r": "\\(5-x\\gt0\\Rightarrow x\\lt5\\). Domínio: \\(]-\\infty,5[\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(\\log_3(x+1)\\le2\\).",
+     "r": "Condição \\(x+1\\gt0\\). Base maior que 1: \\(x+1\\le9\\). Logo \\(-1\\lt x\\le8\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "O gráfico de \\(f(x)=\\log_a x\\) passa por \\((25,2)\\). Ache a e calcule \\(f(125)\\).",
+     "r": "\\(a^2=25\\Rightarrow a=5\\) (base positiva). \\(f(125)=\\log_5 125=3\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Determine o domínio de \\(f(x)=\\log(x^2-5x+6)\\).",
+     "r": "\\(x^2-5x+6=(x-2)(x-3)\\gt0\\) fora das raízes: \\(x\\lt2\\) ou \\(x\\gt3\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Em um teste de atenção, o tempo médio para escolher entre n opções é \\(T=200+150\\log_2 n\\), em milissegundos. Qual é o tempo com 8 opções? Com quantas opções o tempo chega a 800 ms?",
+     "r": "Com \\(n=8\\): \\(T=200+150\\cdot3=650\\) ms. Para \\(T=800\\): \\(150\\log_2 n=600\\Rightarrow\\log_2 n=4\\Rightarrow n=16\\) opções."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "O domínio de \\(f(x)=\\log_2(x-4)\\) é:",
+     "alts": [
+      "\\(x\\gt0\\)",
+      "\\(x\\ge4\\)",
+      "\\(x\\gt4\\)",
+      "\\(x\\ne4\\)",
+      "\\(x\\lt4\\)"
+     ],
+     "c": 2,
+     "com": "\\(x-4\\gt0\\Rightarrow x\\gt4\\). A alternativa \\(x\\ge4\\) inclui \\(x=4\\), que daria \\(\\log_2 0\\), inexistente."
+    },
+    {
+     "q": "Qual ponto pertence ao gráfico de \\(y=\\log_a x\\) para qualquer base a?",
+     "alts": [
+      "\\((0,1)\\)",
+      "\\((1,1)\\)",
+      "\\((0,0)\\)",
+      "\\((1,0)\\)",
+      "\\((a,0)\\)"
+     ],
+     "c": 3,
+     "com": "\\(\\log_a 1=0\\) para toda base. \\((0,1)\\) é o ponto comum das <i>exponenciais</i>: a pegadinha troca as duas."
+    },
+    {
+     "q": "A função inversa de \\(f(x)=3^x\\) é:",
+     "alts": [
+      "\\(\\log_3 x\\)",
+      "\\(x^3\\)",
+      "\\(\\frac{1}{3^x}\\)",
+      "\\(\\sqrt[3]{x}\\)",
+      "\\(\\log_x 3\\)"
+     ],
+     "c": 0,
+     "com": "A inversa desfaz a exponencial: \\(\\log_3(3^x)=x\\). A alternativa \\(\\frac1{3^x}\\) é o inverso multiplicativo, não a função inversa."
+    },
+    {
+     "q": "A solução de \\(\\log_{1/2}x\\gt2\\) é:",
+     "alts": [
+      "\\(x\\gt4\\)",
+      "\\(x\\gt\\frac14\\)",
+      "\\(x\\lt4\\)",
+      "\\(0\\lt x\\lt4\\)",
+      "\\(0\\lt x\\lt\\frac14\\)"
+     ],
+     "c": 4,
+     "com": "\\(2=\\log_{1/2}\\frac14\\); base menor que 1 inverte o sentido, e o domínio exige \\(x\\gt0\\). Quem não inverte marca \\(x\\gt\\frac14\\)."
+    },
+    {
+     "q": "Para \\(f(x)=\\log_2 x\\), o valor de \\(f(1024)-f(2)\\) é:",
+     "alts": [
+      "10",
+      "9",
+      "512",
+      "8",
+      "1022"
+     ],
+     "c": 1,
+     "com": "\\(f(1024)=10\\) e \\(f(2)=1\\), diferença 9. Também: \\(\\log_2\\frac{1024}2=\\log_2 512=9\\). Responder 512 confunde o logaritmo com o próprio número."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Domínio de \\(\\log_a x\\)",
+     "v": "\\(]0,+\\infty[\\)."
+    },
+    {
+     "f": "Imagem de \\(\\log_a x\\)",
+     "v": "\\(\\mathbb{R}\\)."
+    },
+    {
+     "f": "Inversa de \\(a^x\\)",
+     "v": "\\(\\log_a x\\)."
+    },
+    {
+     "f": "Simetria entre \\(a^x\\) e \\(\\log_a x\\)",
+     "v": "Reflexão na reta \\(y=x\\)."
+    },
+    {
+     "f": "Assíntota de \\(y=\\log_a x\\)",
+     "v": "O eixo y (reta x = 0)."
+    }
+   ],
+   "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 1, capítulo sobre função logarítmica.",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, Saraiva, capítulo sobre função logarítmica"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Murakami, C. Fundamentos de Matemática Elementar, vol. 2 (Logaritmos), Atual, capítulo sobre função logarítmica e inequações logarítmicas"
+    },
+    {
+     "tipo": "livro",
+     "t": "Lima, E. L. et al. A Matemática do Ensino Médio, vol. 1, SBM, capítulo sobre funções exponenciais e logarítmicas (a função logarítmica como inversa)"
+    }
+   ],
+   "video": "",
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 345\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"e5k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"e5p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"e5o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"e5b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker></defs><line x1=\"165.0\" y1=\"225.0\" x2=\"478.0\" y2=\"225.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e5k)\"/><line x1=\"270.0\" y1=\"330.0\" x2=\"270.0\" y2=\"17.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e5k)\"/><line x1=\"203.3\" y1=\"222.0\" x2=\"203.3\" y2=\"228.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"203.3\" y=\"242.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >−2</text><line x1=\"403.3\" y1=\"222.0\" x2=\"403.3\" y2=\"228.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"403.3\" y=\"242.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >4</text><line x1=\"267.0\" y1=\"291.7\" x2=\"273.0\" y2=\"291.7\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"262.0\" y=\"295.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >−2</text><line x1=\"267.0\" y1=\"158.3\" x2=\"273.0\" y2=\"158.3\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"262.0\" y=\"162.3\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >2</text><line x1=\"267.0\" y1=\"91.7\" x2=\"273.0\" y2=\"91.7\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"262.0\" y=\"95.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >4</text><text x=\"480.0\" y=\"217.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\" >x</text><text x=\"278.0\" y=\"23.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" >y</text><path d=\"M170.0 325.0 L171.5 323.5 L172.9 322.1 L174.4 320.6 L175.9 319.1 L177.3 317.7 L178.8 316.2 L180.3 314.7 L181.7 313.3 L183.2 311.8 L184.7 310.3 L186.1 308.9 L187.6 307.4 L189.1 305.9 L190.5 304.5 L192.0 303.0 L193.5 301.5 L194.9 300.1 L196.4 298.6 L197.9 297.1 L199.3 295.7 L200.8 294.2 L202.3 292.7 L203.7 291.3 L205.2 289.8 L206.7 288.3 L208.1 286.9 L209.6 285.4 L211.1 283.9 L212.5 282.5 L214.0 281.0 L215.5 279.5 L216.9 278.1 L218.4 276.6 L219.9 275.1 L221.3 273.7 L222.8 272.2 L224.3 270.7 L225.7 269.3 L227.2 267.8 L228.7 266.3 L230.1 264.9 L231.6 263.4 L233.1 261.9 L234.5 260.5 L236.0 259.0 L237.5 257.5 L238.9 256.1 L240.4 254.6 L241.9 253.1 L243.3 251.7 L244.8 250.2 L246.3 248.7 L247.7 247.3 L249.2 245.8 L250.7 244.3 L252.1 242.9 L253.6 241.4 L255.1 239.9 L256.5 238.5 L258.0 237.0 L259.5 235.5 L260.9 234.1 L262.4 232.6 L263.9 231.1 L265.3 229.7 L266.8 228.2 L268.3 226.7 L269.7 225.3 L271.2 223.8 L272.7 222.3 L274.1 220.9 L275.6 219.4 L277.1 217.9 L278.5 216.5 L280.0 215.0 L281.5 213.5 L282.9 212.1 L284.4 210.6 L285.9 209.1 L287.3 207.7 L288.8 206.2 L290.3 204.7 L291.7 203.3 L293.2 201.8 L294.7 200.3 L296.1 198.9 L297.6 197.4 L299.1 195.9 L300.5 194.5 L302.0 193.0 L303.5 191.5 L304.9 190.1 L306.4 188.6 L307.9 187.1 L309.3 185.7 L310.8 184.2 L312.3 182.7 L313.7 181.3 L315.2 179.8 L316.7 178.3 L318.1 176.9 L319.6 175.4 L321.1 173.9 L322.5 172.5 L324.0 171.0 L325.5 169.5 L326.9 168.1 L328.4 166.6 L329.9 165.1 L331.3 163.7 L332.8 162.2 L334.3 160.7 L335.7 159.3 L337.2 157.8 L338.7 156.3 L340.1 154.9 L341.6 153.4 L343.1 151.9 L344.5 150.5 L346.0 149.0 L347.5 147.5 L348.9 146.1 L350.4 144.6 L351.9 143.1 L353.3 141.7 L354.8 140.2 L356.3 138.7 L357.7 137.3 L359.2 135.8 L360.7 134.3 L362.1 132.9 L363.6 131.4 L365.1 129.9 L366.5 128.5 L368.0 127.0 L369.5 125.5 L370.9 124.1 L372.4 122.6 L373.9 121.1 L375.3 119.7 L376.8 118.2 L378.3 116.7 L379.7 115.3 L381.2 113.8 L382.7 112.3 L384.1 110.9 L385.6 109.4 L387.1 107.9 L388.5 106.5 L390.0 105.0 L391.5 103.5 L392.9 102.1 L394.4 100.6 L395.9 99.1 L397.3 97.7 L398.8 96.2 L400.3 94.7 L401.7 93.3 L403.2 91.8 L404.7 90.3 L406.1 88.9 L407.6 87.4 L409.1 85.9 L410.5 84.5 L412.0 83.0 L413.5 81.5 L414.9 80.1 L416.4 78.6 L417.9 77.1 L419.3 75.7 L420.8 74.2 L422.3 72.7 L423.7 71.3 L425.2 69.8 L426.7 68.3 L428.1 66.9 L429.6 65.4 L431.1 63.9 L432.5 62.5 L434.0 61.0 L435.5 59.5 L436.9 58.1 L438.4 56.6 L439.9 55.1 L441.3 53.7 L442.8 52.2 L444.3 50.7 L445.7 49.3 L447.2 47.8 L448.7 46.3 L450.1 44.9 L451.6 43.4 L453.1 41.9 L454.5 40.5 L456.0 39.0 L457.5 37.5 L458.9 36.1 L460.4 34.6 L461.9 33.1 L463.3 31.7\" fill=\"none\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M170.0 220.8 L170.9 220.8 L171.8 220.7 L172.8 220.6 L173.7 220.5 L174.6 220.4 L175.6 220.3 L176.5 220.2 L177.4 220.1 L178.3 220.0 L179.2 219.9 L180.2 219.9 L181.1 219.8 L182.0 219.6 L182.9 219.5 L183.9 219.4 L184.8 219.3 L185.7 219.2 L186.7 219.1 L187.6 219.0 L188.5 218.9 L189.4 218.8 L190.3 218.6 L191.3 218.5 L192.2 218.4 L193.1 218.3 L194.0 218.1 L195.0 218.0 L195.9 217.9 L196.8 217.7 L197.8 217.6 L198.7 217.4 L199.6 217.3 L200.5 217.1 L201.4 217.0 L202.4 216.8 L203.3 216.7 L204.2 216.5 L205.2 216.3 L206.1 216.2 L207.0 216.0 L207.9 215.8 L208.8 215.7 L209.8 215.5 L210.7 215.3 L211.6 215.1 L212.6 214.9 L213.5 214.7 L214.4 214.5 L215.3 214.3 L216.2 214.1 L217.2 213.9 L218.1 213.7 L219.0 213.5 L219.9 213.2 L220.9 213.0 L221.8 212.8 L222.7 212.5 L223.6 212.3 L224.6 212.0 L225.5 211.8 L226.4 211.5 L227.3 211.3 L228.3 211.0 L229.2 210.7 L230.1 210.5 L231.1 210.2 L232.0 209.9 L232.9 209.6 L233.8 209.3 L234.8 209.0 L235.7 208.7 L236.6 208.4 L237.5 208.0 L238.4 207.7 L239.4 207.4 L240.3 207.0 L241.2 206.7 L242.1 206.3 L243.1 206.0 L244.0 205.6 L244.9 205.2 L245.8 204.8 L246.8 204.4 L247.7 204.0 L248.6 203.6 L249.6 203.2 L250.5 202.8 L251.4 202.4 L252.3 201.9 L253.2 201.5 L254.2 201.0 L255.1 200.5 L256.0 200.1 L256.9 199.6 L257.9 199.1 L258.8 198.6 L259.7 198.1 L260.6 197.6 L261.6 197.0 L262.5 196.5 L263.4 195.9 L264.4 195.4 L265.3 194.8 L266.2 194.2 L267.1 193.6 L268.1 193.0 L269.0 192.4 L269.9 191.7 L270.8 191.1 L271.8 190.4 L272.7 189.8 L273.6 189.1 L274.5 188.4 L275.4 187.7 L276.4 186.9 L277.3 186.2 L278.2 185.4 L279.1 184.7 L280.1 183.9 L281.0 183.1 L281.9 182.3 L282.9 181.5 L283.8 180.6 L284.7 179.7 L285.6 178.9 L286.5 178.0 L287.5 177.1 L288.4 176.1 L289.3 175.2 L290.2 174.2 L291.2 173.2 L292.1 172.2 L293.0 171.2 L293.9 170.2 L294.9 169.1 L295.8 168.0 L296.7 166.9 L297.6 165.8 L298.6 164.6 L299.5 163.4 L300.4 162.2 L301.4 161.0 L302.3 159.8 L303.2 158.5 L304.1 157.2 L305.1 155.9 L306.0 154.6 L306.9 153.2 L307.8 151.8 L308.8 150.4 L309.7 148.9 L310.6 147.5 L311.5 146.0 L312.4 144.4 L313.4 142.9 L314.3 141.3 L315.2 139.6 L316.1 138.0 L317.1 136.3 L318.0 134.6 L318.9 132.8 L319.9 131.0 L320.8 129.2 L321.7 127.3 L322.6 125.4 L323.5 123.5 L324.5 121.5 L325.4 119.5 L326.3 117.5 L327.2 115.4 L328.2 113.2 L329.1 111.1 L330.0 108.9 L330.9 106.6 L331.9 104.3 L332.8 102.0 L333.7 99.6 L334.6 97.1 L335.6 94.7 L336.5 92.1 L337.4 89.5 L338.4 86.9 L339.3 84.2 L340.2 81.5 L341.1 78.7 L342.1 75.9 L343.0 73.0 L343.9 70.0 L344.8 67.0 L345.8 63.9 L346.7 60.8 L347.6 57.6 L348.5 54.4 L349.5 51.1 L350.4 47.7 L351.3 44.2 L352.2 40.7 L353.1 37.2 L354.1 33.5 L355.0 29.8\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\" /><path d=\"M274.3 323.1 L275.3 313.3 L276.3 305.2 L277.3 298.2 L278.2 292.2 L279.2 286.8 L280.2 281.9 L281.2 277.5 L282.2 273.5 L283.1 269.8 L284.1 266.3 L285.1 263.1 L286.1 260.1 L287.1 257.2 L288.0 254.6 L289.0 252.0 L290.0 249.6 L291.0 247.3 L291.9 245.1 L292.9 243.0 L293.9 241.0 L294.9 239.1 L295.9 237.2 L296.8 235.4 L297.8 233.7 L298.8 232.0 L299.8 230.4 L300.7 228.9 L301.7 227.4 L302.7 225.9 L303.7 224.5 L304.7 223.1 L305.6 221.8 L306.6 220.5 L307.6 219.2 L308.6 218.0 L309.6 216.8 L310.5 215.6 L311.5 214.5 L312.5 213.3 L313.5 212.2 L314.4 211.2 L315.4 210.1 L316.4 209.1 L317.4 208.1 L318.4 207.1 L319.3 206.1 L320.3 205.2 L321.3 204.3 L322.3 203.4 L323.2 202.5 L324.2 201.6 L325.2 200.7 L326.2 199.9 L327.2 199.1 L328.1 198.2 L329.1 197.4 L330.1 196.7 L331.1 195.9 L332.1 195.1 L333.0 194.4 L334.0 193.6 L335.0 192.9 L336.0 192.2 L336.9 191.5 L337.9 190.8 L338.9 190.1 L339.9 189.4 L340.9 188.7 L341.8 188.1 L342.8 187.4 L343.8 186.8 L344.8 186.1 L345.8 185.5 L346.7 184.9 L347.7 184.3 L348.7 183.7 L349.7 183.1 L350.6 182.5 L351.6 181.9 L352.6 181.4 L353.6 180.8 L354.6 180.2 L355.5 179.7 L356.5 179.1 L357.5 178.6 L358.5 178.1 L359.4 177.5 L360.4 177.0 L361.4 176.5 L362.4 176.0 L363.4 175.5 L364.3 175.0 L365.3 174.5 L366.3 174.0 L367.3 173.5 L368.3 173.0 L369.2 172.5 L370.2 172.1 L371.2 171.6 L372.2 171.1 L373.1 170.7 L374.1 170.2 L375.1 169.8 L376.1 169.3 L377.1 168.9 L378.0 168.5 L379.0 168.0 L380.0 167.6 L381.0 167.2 L382.0 166.7 L382.9 166.3 L383.9 165.9 L384.9 165.5 L385.9 165.1 L386.8 164.7 L387.8 164.3 L388.8 163.9 L389.8 163.5 L390.8 163.1 L391.7 162.7 L392.7 162.3 L393.7 161.9 L394.7 161.6 L395.6 161.2 L396.6 160.8 L397.6 160.4 L398.6 160.1 L399.6 159.7 L400.5 159.4 L401.5 159.0 L402.5 158.6 L403.5 158.3 L404.5 157.9 L405.4 157.6 L406.4 157.2 L407.4 156.9 L408.4 156.6 L409.3 156.2 L410.3 155.9 L411.3 155.5 L412.3 155.2 L413.3 154.9 L414.2 154.6 L415.2 154.2 L416.2 153.9 L417.2 153.6 L418.1 153.3 L419.1 152.9 L420.1 152.6 L421.1 152.3 L422.1 152.0 L423.0 151.7 L424.0 151.4 L425.0 151.1 L426.0 150.8 L427.0 150.5 L427.9 150.2 L428.9 149.9 L429.9 149.6 L430.9 149.3 L431.8 149.0 L432.8 148.7 L433.8 148.4 L434.8 148.1 L435.8 147.9 L436.7 147.6 L437.7 147.3 L438.7 147.0 L439.7 146.7 L440.6 146.5 L441.6 146.2 L442.6 145.9 L443.6 145.6 L444.6 145.4 L445.5 145.1 L446.5 144.8 L447.5 144.6 L448.5 144.3 L449.5 144.0 L450.4 143.8 L451.4 143.5 L452.4 143.3 L453.4 143.0 L454.3 142.8 L455.3 142.5 L456.3 142.2 L457.3 142.0 L458.3 141.7 L459.2 141.5 L460.2 141.2 L461.2 141.0 L462.2 140.8 L463.2 140.5 L464.1 140.3 L465.1 140.0 L466.1 139.8 L467.1 139.5 L468.0 139.3 L469.0 139.1 L470.0 138.8\" fill=\"none\" stroke=\"#E0663F\" stroke-width=\"2\" /><circle cx=\"270.0\" cy=\"191.7\" r=\"3\" fill=\"#8762F3\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><text x=\"262.0\" y=\"185.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >(0, 1)</text><circle cx=\"303.3\" cy=\"225.0\" r=\"3\" fill=\"#E0663F\" stroke=\"#E0663F\" stroke-width=\"1.5\"/><text x=\"307.3\" y=\"243.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\" >(1, 0)</text><circle cx=\"336.7\" cy=\"91.7\" r=\"3\" fill=\"#8762F3\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><text x=\"344.7\" y=\"95.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\" >(2, 4)</text><circle cx=\"403.3\" cy=\"158.3\" r=\"3\" fill=\"#E0663F\" stroke=\"#E0663F\" stroke-width=\"1.5\"/><text x=\"409.3\" y=\"176.3\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\" >(4, 2)</text><line x1=\"336.7\" y1=\"91.7\" x2=\"403.3\" y2=\"158.3\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"350.7\" y=\"31.7\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"end\" >y = 2ˣ</text><text x=\"470.0\" y=\"126.8\" font-size=\"14\" fill=\"#E0663F\" text-anchor=\"end\" >y = log₂ x</text><text x=\"460.0\" y=\"27.0\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"end\" >y = x</text></svg>",
+     "leg": "Os gráficos de 2ˣ e log₂ x são espelhos na reta y = x: o ponto (2, 4) de um vira (4, 2) do outro."
+    }
+   ],
+   "id": 152
+  },
+  {
+   "t": "Aplicações: juros compostos, pH, decibéis e meia-vida",
+   "tema": "Exponencial",
+   "min": 25,
+   "intro": "Dinheiro rendendo, acidez de um suco, volume de um fone e idade de um fóssil: quatro situações reais que se resolvem com exponencial e logaritmo.",
+   "secoes": [
+    {
+     "h": "Juros compostos",
+     "p": [
+      "Nos <b>juros compostos</b>, o juro de cada mês entra no saldo e passa a render também. Se você aplica um capital C a uma taxa i por período, depois de t períodos o montante é \\(M=C\\,(1+i)^t\\). É exatamente o modelo exponencial \\(k\\cdot a^t\\), com \\(k=C\\) e \\(a=1+i\\). Nos juros simples, ao contrário, o juro é sempre calculado sobre C, e o crescimento é linear: \\(M=C(1+it)\\).",
+      "Exemplo: R$ 1 000 a 1% ao mês por 12 meses vira \\(1000\\cdot1{,}01^{12}\\approx1126{,}83\\) reais nos juros compostos, contra R$ 1 120 nos simples. A diferença parece pequena, mas cresce com o tempo. O mesmo vale para dívidas: o rotativo do cartão de crédito, com taxas acima de 10% ao mês, faz uma dívida mais que triplicar em um ano, porque \\(1{,}10^{12}\\approx3{,}14\\).",
+      "Para saber quando o dinheiro dobra, use logaritmo: \\(1{,}01^t=2\\) dá \\(t=\\frac{\\log2}{\\log1{,}01}\\approx\\frac{0{,}3010}{0{,}00432}\\approx70\\) meses. Uma regra prática, a «regra do 70», diz que o tempo para dobrar é cerca de 70 dividido pela taxa em porcentagem.",
+      "Quando a taxa é anual e o prazo está em meses, ajuste antes de calcular: taxa e tempo precisam estar na mesma unidade. E desconfie da conta «1% ao mês é 12% ao ano»: nos juros compostos, 1% ao mês equivale a \\(1{,}01^{12}-1\\approx12{,}7\\%\\) ao ano."
+     ]
+    },
+    {
+     "h": "pH: acidez em escala logarítmica",
+     "p": [
+      "A acidez de uma solução depende da concentração de íons \\(\\mathrm{H^+}\\), medida em mol por litro. Essas concentrações vão de cerca de 1 a \\(10^{-14}\\) mol/L, números incômodos de comparar. Por isso os químicos usam \\(\\mathrm{pH}=-\\log[\\mathrm{H^+}]\\). Se \\([\\mathrm{H^+}]=10^{-3}\\) mol/L, o pH é 3.",
+      "A 25 °C, a água pura tem \\([\\mathrm{H^+}]=10^{-7}\\) mol/L, então pH 7, que é neutro. Abaixo de 7 a solução é ácida (o suco de limão fica perto de pH 2); acima de 7 é básica (o sangue humano fica perto de 7,4). O sinal de menos na fórmula serve só para deixar o pH positivo.",
+      "Como a escala é logarítmica, <b>cada unidade de pH a menos significa 10 vezes mais íons \\(\\mathrm{H^+}\\)</b>. Uma solução de pH 3 é \\(10^3=1000\\) vezes mais ácida que uma de pH 6. Na hora de comparar, subtraia os pHs e eleve 10 à diferença.",
+      "O caminho inverso também aparece: se o pH é 5, a concentração é \\([\\mathrm{H^+}]=10^{-5}\\) mol/L. Se o pH não for inteiro, como 4,5, a concentração é \\(10^{-4{,}5}\\approx3{,}2\\cdot10^{-5}\\) mol/L, um valor entre \\(10^{-5}\\) e \\(10^{-4}\\)."
+     ]
+    },
+    {
+     "h": "Decibéis: o volume do som",
+     "p": [
+      "O ouvido humano percebe intensidades sonoras que vão de \\(10^{-12}\\,\\mathrm{W/m^2}\\), o som mais fraco audível, até cerca de \\(1\\,\\mathrm{W/m^2}\\), onde o som começa a doer: um fator de um trilhão. O nível sonoro em decibéis comprime essa faixa: \\(\\beta=10\\log\\frac{I}{I_0}\\), com \\(I_0=10^{-12}\\,\\mathrm{W/m^2}\\). Uma conversa, com \\(I=10^{-6}\\,\\mathrm{W/m^2}\\), tem \\(10\\log10^6=60\\) dB.",
+      "A regra para comparar: <b>somar 10 dB multiplica a intensidade por 10</b>, e somar 20 dB multiplica por 100. Somar só 3 dB já dobra a intensidade, porque \\(10\\log2\\approx3\\). Por isso um fone a 100 dB tem intensidade \\(10^4=10\\,000\\) vezes maior que uma conversa a 60 dB, mesmo que o número pareça «só» um pouco maior.",
+      "A legislação trabalhista brasileira limita a exposição a 85 dB por 8 horas diárias; acima disso, o tempo permitido cai rapidamente. A régua da figura mostra alguns sons do dia a dia.",
+      "Para achar a intensidade a partir dos decibéis, desfaça o logaritmo: \\(I=I_0\\cdot10^{\\beta/10}\\). Um show de 110 dB tem \\(I=10^{-12}\\cdot10^{11}=10^{-1}\\,\\mathrm{W/m^2}\\). Repare que essa fórmula é uma exponencial: o caminho de ida usa logaritmo, o de volta usa potência."
+     ]
+    },
+    {
+     "h": "Meia-vida: decaimento radioativo",
+     "p": [
+      "Um material radioativo perde massa a uma taxa proporcional à quantidade presente. O tempo para metade dos núcleos se desintegrar é a <b>meia-vida</b> T, e ela não depende de quanto material há. A lei é \\(N(t)=N_0\\left(\\frac12\\right)^{t/T}\\). O iodo-131, usado em medicina, tem meia-vida de cerca de 8 dias: 80 g viram 40 g em 8 dias, 20 g em 16 e 10 g em 24 dias.",
+      "O carbono-14 tem meia-vida de cerca de 5 730 anos e permite datar restos de seres vivos. Se um fóssil tem 25% do carbono-14 original, passaram duas meias-vidas, cerca de 11 460 anos. Para frações que não são potências de \\(\\frac12\\), use logaritmo: se resta 40%, \\(t=5730\\cdot\\frac{\\log0{,}4}{\\log0{,}5}\\approx5730\\cdot1{,}32\\approx7570\\) anos.",
+      "A meia-vida também diz por quanto tempo um material continua perigoso. Depois de 10 meias-vidas resta \\(\\left(\\frac12\\right)^{10}=\\frac1{1024}\\), menos de 0,1% do original. Para o iodo-131, isso dá cerca de 80 dias; para o césio-137, com meia-vida de cerca de 30 anos, dá três séculos. Por isso o lixo radioativo de vida longa exige tanto cuidado.",
+      "Repare no padrão das quatro aplicações: quando a pergunta é «quanto vai ter?», use a exponencial; quando é «quanto tempo?» ou «qual o nível?», use o logaritmo. É a mesma dupla de funções inversas da aula anterior, agora trabalhando em problemas reais."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[M=C\\,(1+i)^t\\]",
+     "d": "Montante nos juros compostos: capital C, taxa i por período (decimal), t períodos."
+    },
+    {
+     "f": "\\[\\mathrm{pH}=-\\log[\\mathrm{H^+}]\\]",
+     "d": "pH a partir da concentração de íons H⁺ em mol/L; 1 unidade a menos = 10 vezes mais ácido."
+    },
+    {
+     "f": "\\[\\beta=10\\log\\frac{I}{I_0},\\qquad I_0=10^{-12}\\,\\mathrm{W/m^2}\\]",
+     "d": "Nível sonoro em decibéis; +10 dB = intensidade 10 vezes maior."
+    },
+    {
+     "f": "\\[N(t)=N_0\\left(\\tfrac12\\right)^{t/T}\\]",
+     "d": "Decaimento com meia-vida T: a cada T, a quantidade cai pela metade."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Você aplica R$ 2 000 a 2% ao mês, juros compostos. Qual o montante após 3 meses?",
+     "r": "Passo 1: \\(M=2000\\cdot1{,}02^3\\). Passo 2: \\(1{,}02^3=1{,}061208\\). Passo 3: \\(M\\approx2122{,}42\\) reais. Nos juros simples seriam R$ 2 120."
+    },
+    {
+     "q": "Uma solução tem \\([\\mathrm{H^+}]=10^{-3}\\) mol/L. Qual o pH? Quantas vezes ela é mais ácida que uma solução de pH 6?",
+     "r": "Passo 1: \\(\\mathrm{pH}=-\\log10^{-3}=3\\). Passo 2: diferença de pH: \\(6-3=3\\). Passo 3: \\(10^3=1000\\) vezes mais ácida."
+    },
+    {
+     "q": "Um hospital recebe 80 g de iodo-131 (meia-vida de 8 dias). Quanto resta após 24 dias? Em quantos dias restarão 5 g?",
+     "r": "Passo 1: \\(24/8=3\\) meias-vidas: \\(80\\cdot\\left(\\frac12\\right)^3=10\\) g. Passo 2: \\(80\\cdot\\left(\\frac12\\right)^{n}=5\\Rightarrow\\left(\\frac12\\right)^n=\\frac1{16}\\Rightarrow n=4\\). Passo 3: \\(4\\cdot8=32\\) dias."
+    }
+   ],
+   "erros": [
+    "Usar juros simples onde são compostos: 10% ao ano por 2 anos não dá 20%, dá \\(1{,}1^2-1=21\\%\\).",
+    "Ler pH ou decibéis como escalas lineares: pH 4 não é «um pouco mais ácido» que pH 5, é 10 vezes; 90 dB não é 50% a mais que 60 dB, é 1 000 vezes a intensidade.",
+    "Achar que após duas meias-vidas a amostra acaba. Sobra um quarto; cada meia-vida corta pela metade o que <b>restou</b>, não o valor inicial."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual o pH de uma solução com \\([\\mathrm{H^+}]=10^{-5}\\) mol/L?",
+     "r": "\\(\\mathrm{pH}=-\\log10^{-5}=5\\) (ácida)."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual o nível sonoro de um som com \\(I=10^{-4}\\,\\mathrm{W/m^2}\\)?",
+     "r": "\\(\\beta=10\\log\\frac{10^{-4}}{10^{-12}}=10\\log10^8=80\\) dB."
+    },
+    {
+     "nivel": "médio",
+     "q": "Quanto rende R$ 5 000 a 10% ao ano, juros compostos, em 2 anos?",
+     "r": "\\(M=5000\\cdot1{,}1^2=6050\\) reais; o rendimento é R$ 1 050."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma amostra de 64 g tem meia-vida de 5 anos. Quanto resta após 20 anos?",
+     "r": "\\(20/5=4\\) meias-vidas: \\(64\\cdot\\left(\\frac12\\right)^4=4\\) g."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Um fone de ouvido no volume máximo produz 100 dB, e uma conversa produz 60 dB. Quantas vezes a intensidade sonora do fone é maior que a da conversa?",
+     "r": "\\(\\beta_1-\\beta_2=10\\log\\frac{I_1}{I_2}\\Rightarrow40=10\\log\\frac{I_1}{I_2}\\Rightarrow\\frac{I_1}{I_2}=10^4=10\\,000\\) vezes."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Em quantos anos completos R$ 1 000 a 5% ao ano (juros compostos) passam a valer pelo menos R$ 2 000? Use \\(\\log2\\approx0{,}301\\) e \\(\\log1{,}05\\approx0{,}0212\\).",
+     "r": "\\(1{,}05^t\\ge2\\Rightarrow t\\ge\\frac{0{,}301}{0{,}0212}\\approx14{,}2\\). São 15 anos: \\(1{,}05^{14}\\approx1{,}98\\) e \\(1{,}05^{15}\\approx2{,}08\\)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Uma solução de pH 4 é quantas vezes mais ácida que uma de pH 7?",
+     "alts": [
+      "3",
+      "30",
+      "300",
+      "1 000",
+      "\\(\\frac37\\)"
+     ],
+     "c": 3,
+     "com": "Diferença de 3 unidades: \\(10^3=1000\\). Responder 3 é tratar a escala como linear."
+    },
+    {
+     "q": "Se o nível sonoro aumenta 20 dB, a intensidade fica multiplicada por:",
+     "alts": [
+      "2",
+      "20",
+      "100",
+      "200",
+      "10"
+     ],
+     "c": 2,
+     "com": "\\(20=10\\log\\frac{I_2}{I_1}\\Rightarrow\\frac{I_2}{I_1}=10^2=100\\). A pegadinha 20 trata decibel como intensidade."
+    },
+    {
+     "q": "R$ 1 000 aplicados a 10% ao ano, juros compostos, viram em 3 anos:",
+     "alts": [
+      "R$ 1 300,00",
+      "R$ 1 331,00",
+      "R$ 1 030,00",
+      "R$ 1 210,00",
+      "R$ 1 464,10"
+     ],
+     "c": 1,
+     "com": "\\(1000\\cdot1{,}1^3=1331\\). R$ 1 300 seria juros simples; R$ 1 210 é o valor após 2 anos."
+    },
+    {
+     "q": "Um fóssil tem 12,5% do carbono-14 original (meia-vida de 5 730 anos). Sua idade aproximada é:",
+     "alts": [
+      "17 190 anos",
+      "5 730 anos",
+      "11 460 anos",
+      "22 920 anos",
+      "8 595 anos"
+     ],
+     "c": 0,
+     "com": "\\(12{,}5\\%=\\left(\\frac12\\right)^3\\): três meias-vidas, \\(3\\cdot5730=17\\,190\\) anos. 11 460 anos corresponderia a 25%."
+    },
+    {
+     "q": "Uma solução com \\([\\mathrm{H^+}]=10^{-9}\\) mol/L tem:",
+     "alts": [
+      "pH 9 e é ácida",
+      "pH −9 e é ácida",
+      "pH 0,9 e é neutra",
+      "pH −9 e é básica",
+      "pH 9 e é básica"
+     ],
+     "c": 4,
+     "com": "\\(\\mathrm{pH}=-\\log10^{-9}=9\\), acima de 7: básica. Quem esquece o sinal de menos marca pH −9."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Fórmula dos juros compostos",
+     "v": "\\(M=C(1+i)^t\\)."
+    },
+    {
+     "f": "pH da água pura a 25 °C",
+     "v": "7 (neutro)."
+    },
+    {
+     "f": "+10 dB significa",
+     "v": "Intensidade 10 vezes maior."
+    },
+    {
+     "f": "Meia-vida do carbono-14",
+     "v": "Cerca de 5 730 anos."
+    },
+    {
+     "f": "Restam 25% de um material radioativo: quantas meias-vidas?",
+     "v": "Duas."
+    }
+   ],
+   "le": "Dante, Matemática: contexto e aplicações, vol. 1, capítulos sobre função exponencial e logarítmica (aplicações).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 1, Ática, capítulo sobre aplicações de exponenciais e logaritmos (juros, pH, decibéis, radioatividade)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, Saraiva, capítulo sobre função logarítmica e suas aplicações"
+    },
+    {
+     "tipo": "livro",
+     "t": "Lima, E. L. et al. A Matemática do Ensino Médio, vol. 1, SBM, capítulo sobre funções exponenciais e logarítmicas (aplicações)"
+    }
+   ],
+   "video": "",
+   "figs": [
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 260\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"e6bk\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"e6bp\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"e6bo\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"e6bb\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker></defs><line x1=\"60.0\" y1=\"150.0\" x2=\"605.0\" y2=\"150.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e6bk)\"/><text x=\"600.0\" y=\"184.0\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"end\" >dB</text><line x1=\"70.0\" y1=\"144.0\" x2=\"70.0\" y2=\"156.0\" stroke=\"#8762F3\" stroke-width=\"1.5\" /><circle cx=\"70.0\" cy=\"150.0\" r=\"3\" fill=\"#8762F3\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><text x=\"70.0\" y=\"174.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >0</text><line x1=\"70.0\" y1=\"142.0\" x2=\"70.0\" y2=\"116.0\" stroke=\"#9A96A3\" stroke-width=\"1\" /><text x=\"70.0\" y=\"110.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >limiar da audição</text><text x=\"70.0\" y=\"194.0\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\" >10⁻¹² W/m²</text><line x1=\"190.0\" y1=\"144.0\" x2=\"190.0\" y2=\"156.0\" stroke=\"#8762F3\" stroke-width=\"1.5\" /><circle cx=\"190.0\" cy=\"150.0\" r=\"3\" fill=\"#8762F3\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><text x=\"190.0\" y=\"174.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >30</text><line x1=\"190.0\" y1=\"142.0\" x2=\"190.0\" y2=\"76.0\" stroke=\"#9A96A3\" stroke-width=\"1\" /><text x=\"190.0\" y=\"70.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >sussurro</text><text x=\"190.0\" y=\"212.0\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\" >10⁻⁹</text><line x1=\"310.0\" y1=\"144.0\" x2=\"310.0\" y2=\"156.0\" stroke=\"#8762F3\" stroke-width=\"1.5\" /><circle cx=\"310.0\" cy=\"150.0\" r=\"3\" fill=\"#8762F3\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><text x=\"310.0\" y=\"174.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >60</text><line x1=\"310.0\" y1=\"142.0\" x2=\"310.0\" y2=\"116.0\" stroke=\"#9A96A3\" stroke-width=\"1\" /><text x=\"310.0\" y=\"110.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >conversa</text><text x=\"310.0\" y=\"194.0\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\" >10⁻⁶</text><line x1=\"410.0\" y1=\"144.0\" x2=\"410.0\" y2=\"156.0\" stroke=\"#E0663F\" stroke-width=\"1.5\" /><circle cx=\"410.0\" cy=\"150.0\" r=\"3\" fill=\"#E0663F\" stroke=\"#E0663F\" stroke-width=\"1.5\"/><text x=\"410.0\" y=\"174.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >85</text><line x1=\"410.0\" y1=\"142.0\" x2=\"410.0\" y2=\"76.0\" stroke=\"#9A96A3\" stroke-width=\"1\" /><text x=\"410.0\" y=\"70.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >limite para 8 h</text><text x=\"410.0\" y=\"212.0\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\" >10⁻³·⁵</text><line x1=\"510.0\" y1=\"144.0\" x2=\"510.0\" y2=\"156.0\" stroke=\"#E0663F\" stroke-width=\"1.5\" /><circle cx=\"510.0\" cy=\"150.0\" r=\"3\" fill=\"#E0663F\" stroke=\"#E0663F\" stroke-width=\"1.5\"/><text x=\"510.0\" y=\"174.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >110</text><line x1=\"510.0\" y1=\"142.0\" x2=\"510.0\" y2=\"116.0\" stroke=\"#9A96A3\" stroke-width=\"1\" /><text x=\"510.0\" y=\"110.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >show de rock</text><text x=\"510.0\" y=\"194.0\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\" >10⁻¹</text><line x1=\"550.0\" y1=\"144.0\" x2=\"550.0\" y2=\"156.0\" stroke=\"#E0663F\" stroke-width=\"1.5\" /><circle cx=\"550.0\" cy=\"150.0\" r=\"3\" fill=\"#E0663F\" stroke=\"#E0663F\" stroke-width=\"1.5\"/><text x=\"550.0\" y=\"174.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >120</text><line x1=\"550.0\" y1=\"142.0\" x2=\"550.0\" y2=\"76.0\" stroke=\"#9A96A3\" stroke-width=\"1\" /><text x=\"550.0\" y=\"70.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >limiar da dor</text><text x=\"550.0\" y=\"212.0\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\" >1 W/m²</text><text x=\"320.0\" y=\"245.0\" font-size=\"13\" fill=\"#2E7FC4\" text-anchor=\"middle\" >+10 dB = intensidade 10 vezes maior</text></svg>",
+     "leg": "Na régua de decibéis, cada 10 dB a mais multiplica a intensidade por 10."
+    },
+    {
+     "s": 3,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"e6k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"e6p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"e6o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"e6b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker></defs><line x1=\"75.0\" y1=\"270.0\" x2=\"588.0\" y2=\"270.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e6k)\"/><line x1=\"80.0\" y1=\"275.0\" x2=\"80.0\" y2=\"22.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e6k)\"/><line x1=\"191.1\" y1=\"267.0\" x2=\"191.1\" y2=\"273.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"191.1\" y=\"287.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >8</text><line x1=\"302.2\" y1=\"267.0\" x2=\"302.2\" y2=\"273.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"302.2\" y=\"287.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >16</text><line x1=\"413.3\" y1=\"267.0\" x2=\"413.3\" y2=\"273.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"413.3\" y=\"287.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >24</text><line x1=\"524.4\" y1=\"267.0\" x2=\"524.4\" y2=\"273.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"524.4\" y=\"287.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\" >32</text><line x1=\"77.0\" y1=\"215.5\" x2=\"83.0\" y2=\"215.5\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"72.0\" y=\"219.5\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >25</text><line x1=\"77.0\" y1=\"160.9\" x2=\"83.0\" y2=\"160.9\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"72.0\" y=\"164.9\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >50</text><line x1=\"77.0\" y1=\"106.4\" x2=\"83.0\" y2=\"106.4\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"72.0\" y=\"110.4\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >75</text><line x1=\"77.0\" y1=\"51.8\" x2=\"83.0\" y2=\"51.8\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"72.0\" y=\"55.8\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\" >100</text><text x=\"590.0\" y=\"262.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\" >dias</text><text x=\"88.0\" y=\"28.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" >massa (g)</text><path d=\"M80.0 51.8 L82.3 54.9 L84.6 58.0 L86.9 61.0 L89.2 63.9 L91.5 66.9 L93.8 69.8 L96.0 72.6 L98.3 75.4 L100.6 78.2 L102.9 80.9 L105.2 83.6 L107.5 86.2 L109.8 88.8 L112.1 91.4 L114.4 93.9 L116.7 96.4 L119.0 98.9 L121.2 101.3 L123.5 103.7 L125.8 106.1 L128.1 108.4 L130.4 110.7 L132.7 113.0 L135.0 115.2 L137.3 117.4 L139.6 119.6 L141.9 121.7 L144.2 123.8 L146.5 125.9 L148.8 127.9 L151.0 129.9 L153.3 131.9 L155.6 133.9 L157.9 135.8 L160.2 137.7 L162.5 139.6 L164.8 141.4 L167.1 143.3 L169.4 145.1 L171.7 146.8 L174.0 148.6 L176.2 150.3 L178.5 152.0 L180.8 153.7 L183.1 155.3 L185.4 157.0 L187.7 158.6 L190.0 160.2 L192.3 161.7 L194.6 163.2 L196.9 164.8 L199.2 166.3 L201.5 167.7 L203.8 169.2 L206.0 170.6 L208.3 172.0 L210.6 173.4 L212.9 174.8 L215.2 176.1 L217.5 177.5 L219.8 178.8 L222.1 180.1 L224.4 181.4 L226.7 182.6 L229.0 183.9 L231.2 185.1 L233.5 186.3 L235.8 187.5 L238.1 188.6 L240.4 189.8 L242.7 190.9 L245.0 192.1 L247.3 193.2 L249.6 194.3 L251.9 195.3 L254.2 196.4 L256.5 197.4 L258.8 198.5 L261.0 199.5 L263.3 200.5 L265.6 201.5 L267.9 202.4 L270.2 203.4 L272.5 204.3 L274.8 205.3 L277.1 206.2 L279.4 207.1 L281.7 208.0 L284.0 208.9 L286.2 209.7 L288.5 210.6 L290.8 211.4 L293.1 212.3 L295.4 213.1 L297.7 213.9 L300.0 214.7 L302.3 215.5 L304.6 216.3 L306.9 217.0 L309.2 217.8 L311.5 218.5 L313.8 219.2 L316.0 220.0 L318.3 220.7 L320.6 221.4 L322.9 222.1 L325.2 222.7 L327.5 223.4 L329.8 224.1 L332.1 224.7 L334.4 225.4 L336.7 226.0 L339.0 226.6 L341.2 227.2 L343.5 227.8 L345.8 228.4 L348.1 229.0 L350.4 229.6 L352.7 230.2 L355.0 230.8 L357.3 231.3 L359.6 231.9 L361.9 232.4 L364.2 232.9 L366.5 233.5 L368.8 234.0 L371.0 234.5 L373.3 235.0 L375.6 235.5 L377.9 236.0 L380.2 236.5 L382.5 236.9 L384.8 237.4 L387.1 237.9 L389.4 238.3 L391.7 238.8 L394.0 239.2 L396.2 239.7 L398.5 240.1 L400.8 240.5 L403.1 240.9 L405.4 241.3 L407.7 241.8 L410.0 242.2 L412.3 242.5 L414.6 242.9 L416.9 243.3 L419.2 243.7 L421.5 244.1 L423.8 244.4 L426.0 244.8 L428.3 245.2 L430.6 245.5 L432.9 245.9 L435.2 246.2 L437.5 246.5 L439.8 246.9 L442.1 247.2 L444.4 247.5 L446.7 247.8 L449.0 248.2 L451.2 248.5 L453.5 248.8 L455.8 249.1 L458.1 249.4 L460.4 249.7 L462.7 250.0 L465.0 250.2 L467.3 250.5 L469.6 250.8 L471.9 251.1 L474.2 251.3 L476.5 251.6 L478.8 251.9 L481.0 252.1 L483.3 252.4 L485.6 252.6 L487.9 252.9 L490.2 253.1 L492.5 253.4 L494.8 253.6 L497.1 253.8 L499.4 254.1 L501.7 254.3 L504.0 254.5 L506.2 254.7 L508.5 254.9 L510.8 255.2 L513.1 255.4 L515.4 255.6 L517.7 255.8 L520.0 256.0 L522.3 256.2 L524.6 256.4 L526.9 256.6 L529.2 256.8 L531.5 256.9 L533.8 257.1 L536.0 257.3 L538.3 257.5\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\" /><line x1=\"191.1\" y1=\"160.9\" x2=\"191.1\" y2=\"270.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"80.0\" y1=\"160.9\" x2=\"191.1\" y2=\"160.9\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><circle cx=\"191.1\" cy=\"160.9\" r=\"4\" fill=\"#8762F3\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><text x=\"199.1\" y=\"152.9\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\" >50 g</text><line x1=\"302.2\" y1=\"215.5\" x2=\"302.2\" y2=\"270.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"80.0\" y1=\"215.5\" x2=\"302.2\" y2=\"215.5\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><circle cx=\"302.2\" cy=\"215.5\" r=\"4\" fill=\"#8762F3\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><text x=\"310.2\" y=\"207.5\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\" >25 g</text><line x1=\"413.3\" y1=\"242.7\" x2=\"413.3\" y2=\"270.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"80.0\" y1=\"242.7\" x2=\"413.3\" y2=\"242.7\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><circle cx=\"413.3\" cy=\"242.7\" r=\"4\" fill=\"#8762F3\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><text x=\"421.3\" y=\"234.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\" >12,5 g</text><circle cx=\"80.0\" cy=\"51.8\" r=\"3\" fill=\"#1B1726\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><text x=\"88.0\" y=\"45.8\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\" >100 g</text><text x=\"580.0\" y=\"60.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\" >a cada meia-vida (8 dias), a massa cai pela metade</text></svg>",
+     "leg": "Decaimento do iodo-131: 100 g caem para 50, 25 e 12,5 g a cada 8 dias."
+    }
+   ],
+   "id": 153
+  }
+ ]
+}

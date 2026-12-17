@@ -46,12 +46,14 @@ def _pt_tex_tudo():
     for dono, k in strs: dono[k] = _TEX_RE.sub(sub, dono[k])
     print("plataforma-teste: %d fórmulas TeX renderizadas com KaTeX" % len(pend))
 import copy
+_PT_EX = {}
 _PT_CRU = {}  # questões e cards com o TeX cru: o banco.json fica leve e o KaTeX desenha no navegador (Questões e Flashcards)
 for _c, _x in PT_PLANO.items():
     _n = 0
     for _m in _x["modulos"]:
         for _a in _m["aulas"]:
             if "id" not in _a: _n += 1  # 16/12: aula nova inserida no meio tem "id" fixo no JSON; as demais mantêm a numeração antiga (chave estável do progresso)
+            if _a.get("exercicios"): _PT_EX["%s-%d" % (_c, _a.get("id", _n))] = copy.deepcopy(_a["exercicios"])  # 17/12: página Exercícios (blocos por tema)
             if _a.get("questoes") or _a.get("cards"): _PT_CRU["%s-%d" % (_c, _a.get("id", _n))] = copy.deepcopy({"q": _a.get("questoes", []), "cards": _a.get("cards", [])})
 _pt_tex_tudo()
 
@@ -66,8 +68,8 @@ for _c, _x in PT_PLANO.items():
     for mi, m in enumerate(_x["modulos"]):
         for a in m["aulas"]:
             if "id" not in a: _id += 1
-            _aulas.append([a["t"], a["min"], mi, a.get("video", ""), a.get("id", _id)])
-        _mods.append({"t": m["t"], "nivel": m["nivel"], "n": len(m["aulas"]), "ini": _ini, "slug": slug(m["t"]), "resumo": m.get("resumo", "")})
+            _aulas.append([a["t"], a["min"], mi, a.get("video", ""), a.get("id", _id), a.get("tema") or _ns["TEMAS"].get(a["t"]) or (m["t"] if m.get("etapa") != "escola" else a["t"]), len(a.get("exercicios", [])), len(a.get("questoes", []))])  # 17/12: tema (bloco de exercícios), nº de exercícios e de questões
+        _mods.append({"t": m["t"], "nivel": m["nivel"], "n": len(m["aulas"]), "ini": _ini, "slug": slug(m["t"]), "resumo": m.get("resumo", ""), "etapa": m.get("etapa", "faculdade"), "seg": m.get("seg", ""), "ord": m.get("ord", 0)})
         _ini += len(m["aulas"])
     PT_CURSOS[_c] = {"nome": _x["nome"], "area": _x["area"], "prof": _x["prof"], "desc": _x["desc"], "sigla": _x["sigla"],
                      "modulos": _mods, "aulas": _aulas, "pontos": _pt_pontos(_c, len(_aulas)), "livros": _x["livros"]}
@@ -83,11 +85,11 @@ _PT_ICO = {  # ícones de traço (24 × 24)
     "inicio": "M4 11l8-7 8 7v9h-5v-6H9v6H4z", "ranking": "M8 21h8M12 17v4M6 4h12v4a6 6 0 0 1-12 0zM6 6H3a3 3 0 0 0 3 4M18 6h3a3 3 0 0 1-3 4",
     "conquistas": "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z", "plano": "M4 5h16v15H4zM4 9h16M9 3v4M15 3v4",
     "disciplinas": "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4", "questoes": "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z",
-    "flashcards": "M3 7h13v13H3zM8 4h13v13", "laboratorio": "M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10", "bibliografia": "M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.8-1 3.2 15.4-3.8.9z", "cursos": "M3 7h18l-2 13H5zM8 7a4 4 0 0 1 8 0",
+    "flashcards": "M3 7h13v13H3zM8 4h13v13", "exercicios": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 16.5h7M16.5 13v7", "laboratorio": "M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10", "bibliografia": "M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.8-1 3.2 15.4-3.8.9z", "cursos": "M3 7h18l-2 13H5zM8 7a4 4 0 0 1 8 0",
     "trilhas": "M5 18l5-7 4 4 5-9M5 18h.01M10 11h.01M14 15h.01M19 6h.01", "desempenho": "M4 20V10M10 20V4M16 20v-7M22 20H2",
     "glossario": "M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM18 20h2V8M8 9h6M8 13h4"}  # 16/12: Fórmulas e conceitos
 _PT_NAV = (("Início", (("inicio", "", "Resumo"), ("desempenho", "desempenho/", "Meu desempenho"), ("ranking", "ranking/", "Ranking"), ("conquistas", "conquistas/", "Conquistas"))),
-           ("Estudo", (("trilhas", "trilhas/", "Trilhas"), ("plano", "plano/", "Plano de estudos"), ("disciplinas", "disciplinas/", "Disciplinas"), ("questoes", "questoes/", "Questões"),
+           ("Estudo", (("disciplinas", "disciplinas/", "Aulas e disciplinas"), ("exercicios", "exercicios/", "Exercícios"), ("questoes", "questoes/", "Simulados"), ("trilhas", "trilhas/", "Trilhas"), ("plano", "plano/", "Plano de estudos"),
                        ("flashcards", "flashcards/", "Flashcards"), ("laboratorio", "laboratorio/", "Laboratório"), ("glossario", "glossario/", "Fórmulas e conceitos"), ("bibliografia", "bibliografia/", "Bibliografia"))),
            ("Loja", (("cursos", "cursos/", "Cursos"),)))
 
@@ -218,16 +220,18 @@ def plataforma_teste():
     def grava(rel, html_):
         os.makedirs(PT_DIR + rel, exist_ok=True); open(PT_DIR + rel + "index.html", "w", encoding="utf-8").write(html_)
     grava("", _pt_pagina("inicio", "", "../", "Início", "inicio"))
-    grava("disciplinas/", _pt_pagina("disciplinas", "../", "../../", "Disciplinas", "disciplinas"))
+    grava("disciplinas/", _pt_pagina("disciplinas", "../", "../../", "Aulas e disciplinas", "disciplinas"))
     grava("cursos/", _pt_pagina("cursos", "../", "../../", "Cursos", "cursos"))
     grava("plano/", _pt_pagina("plano", "../", "../../", "Plano de estudos", "plano"))
-    grava("questoes/", _pt_pagina("questoes", "../", "../../", "Questões", "questoes"))
+    grava("questoes/", _pt_pagina("questoes", "../", "../../", "Simulados", "questoes"))
     grava("flashcards/", _pt_pagina("flashcards", "../", "../../", "Flashcards", "flashcards"))
     grava("ranking/", _pt_pagina("ranking", "../", "../../", "Ranking", "ranking"))
     grava("trilhas/", _pt_pagina("trilhas", "../", "../../", "Trilhas", "trilhas"))
     grava("desempenho/", _pt_pagina("desempenho", "../", "../../", "Meu desempenho", "desempenho"))
     banco = _PT_CRU
     json.dump(banco, open(PT_DIR + "banco.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(_PT_EX, open(PT_DIR + "exercicios.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))  # 17/12
+    grava("exercicios/", _pt_pagina("exercicios", "../", "../../", "Exercícios por assunto", "exercicios"))
     grava("bibliografia/", _pt_pagina("bibliografia", "../", "../../", "Bibliografia", "bibliografia"))
     shutil.copytree(AQUI + "/plataforma_teste/sims", PT_DIR + "sims")  # 10/12: simuladores próprios (Laboratório)
     grava("laboratorio/", _pt_pagina("laboratorio", "../", "../../", "Laboratório", "laboratorio"))

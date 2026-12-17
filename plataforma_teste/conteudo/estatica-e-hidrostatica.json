@@ -1,0 +1,1347 @@
+{
+ "slug": "estatica-e-hidrostatica",
+ "resumo": "Equilíbrio de forças e torques, pressão nos líquidos, prensa hidráulica e empuxo, para a 1ª série do Ensino Médio.",
+ "aulas": [
+  {
+   "t": "Equilíbrio do ponto material",
+   "tema": "Estática",
+   "min": 20,
+   "intro": "Um lustre pendurado, uma placa presa por dois cabos, um quadro na parede: tudo isso está parado porque as forças se cancelam. Nesta aula você aprende a achar as forças que seguram as coisas no lugar.",
+   "secoes": [
+    {
+     "h": "O que significa estar em equilíbrio",
+     "p": [
+      "Pense num lustre pendurado no teto da sala. Ele não sobe, não desce e não vai para o lado. Mesmo assim, há forças agindo nele o tempo todo: a Terra puxa o lustre para baixo (o peso) e o fio puxa para cima (a tração). Se ele está parado, é porque esses puxões se anulam. Isso é o que a física chama de <b>equilíbrio</b>.",
+      "Quando o tamanho do objeto não importa para o problema, tratamos o corpo como um <b>ponto material</b>: todas as forças agem num mesmo ponto. É o caso do nó onde vários fios se encontram, ou de uma caixa pequena puxada por cordas. Nesses casos, o corpo não tem como girar, só como se deslocar, e a condição de equilíbrio fica bem simples: a <b>força resultante</b> tem que ser zero, \\(\\vec F_R=\\vec 0\\).",
+      "Repare que equilíbrio não quer dizer necessariamente estar parado. Pela primeira lei de Newton, um corpo com resultante nula pode estar em repouso (<b>equilíbrio estático</b>) ou em movimento retilíneo com velocidade constante (<b>equilíbrio dinâmico</b>). Um ônibus andando a \\(60\\,\\mathrm{km/h}\\) numa reta, sem acelerar nem frear, também está em equilíbrio. Nesta disciplina vamos olhar principalmente o caso estático, que é o das estruturas, cabos e suportes.",
+      "Um jeito prático de reconhecer o equilíbrio é perguntar: se eu tirasse uma das forças, o corpo começaria a se mexer? Se o fio do lustre arrebentar, sobra só o peso e o lustre cai. Isso mostra que, antes, o fio fazia exatamente a força necessária para cancelar o peso, nem mais nem menos."
+     ]
+    },
+    {
+     "h": "Decompondo forças em x e y",
+     "p": [
+      "Forças são vetores: têm intensidade, direção e sentido. Duas forças de \\(10\\,\\mathrm{N}\\) só se cancelam se apontarem em sentidos opostos na mesma direção. Quando os fios estão inclinados, o jeito mais seguro de trabalhar é <b>decompor</b> cada força em duas partes: uma horizontal (eixo x) e uma vertical (eixo y).",
+      "Se uma força \\(F\\) faz um ângulo \\(\\theta\\) com a horizontal, a parte horizontal é \\(F_x=F\\cos\\theta\\) e a parte vertical é \\(F_y=F\\operatorname{sen}\\theta\\). Por exemplo, uma força de \\(50\\,\\mathrm{N}\\) inclinada \\(37^\\circ\\) tem \\(F_x=50\\cdot 0{,}8=40\\,\\mathrm{N}\\) e \\(F_y=50\\cdot 0{,}6=30\\,\\mathrm{N}\\). É como se aquela força inclinada fosse trocada por duas forças, uma deitada e outra em pé, que juntas fazem o mesmo efeito.",
+      "Com as forças decompostas, o equilíbrio vira duas contas separadas: a soma de tudo o que puxa para a direita tem que ser igual à soma do que puxa para a esquerda, e a soma do que puxa para cima tem que ser igual à soma do que puxa para baixo. Em símbolos, \\(\\sum F_x=0\\) e \\(\\sum F_y=0\\). São duas equações, então dá para descobrir até duas forças desconhecidas.",
+      "Um roteiro que funciona sempre: <ul><li>desenhe o corpo (ou o nó) sozinho, com todas as forças que agem nele;</li><li>escolha os eixos x e y;</li><li>decomponha as forças inclinadas;</li><li>escreva as duas somas iguais a zero e resolva.</li></ul>"
+     ]
+    },
+    {
+     "h": "Três forças: o triângulo fechado",
+     "p": [
+      "Quando só três forças agem no ponto, existe um atalho visual. Se você desenhar os três vetores um na ponta do outro, eles têm que formar um <b>triângulo fechado</b>: voltar ao ponto de partida é exatamente dizer que a soma é zero. Se as três forças forem, por exemplo, \\(3\\,\\mathrm{N}\\), \\(4\\,\\mathrm{N}\\) e \\(5\\,\\mathrm{N}\\), com as duas menores perpendiculares, elas formam o famoso triângulo retângulo 3-4-5.",
+      "Desse triângulo sai o <b>teorema de Lamy</b>: cada força dividida pelo seno do ângulo oposto a ela (o ângulo entre as outras duas) dá o mesmo valor. Ele é útil em vestibulares, mas a decomposição em x e y resolve os mesmos problemas sem precisar decorar nada novo.",
+      "Um resultado importante aparece quando um objeto é pendurado por dois fios iguais, simétricos. Se cada fio faz ângulo \\(\\alpha\\) com a horizontal, a parte vertical das duas trações sustenta o peso: \\(2T\\operatorname{sen}\\alpha=P\\). Quanto menor o ângulo, menor o seno e <b>maior a tração</b>. Por isso um varal muito esticado, quase reto, pode arrebentar com uma roupa molhada: a tração fica muitas vezes maior que o peso."
+     ]
+    },
+    {
+     "h": "Onde isso aparece",
+     "p": [
+      "Engenheiros calculam o equilíbrio de cabos em pontes estaiadas, semáforos pendurados em cruzamentos, teleféricos e guindastes. Cada cabo precisa aguentar a tração calculada com folga de segurança. Na sua casa, é a mesma conta que decide se um prego segura o quadro ou se o suporte da TV aguenta o peso.",
+      "No corpo humano também: quando você segura uma sacola de compras com o braço esticado para o lado, os músculos e tendões fazem forças inclinadas que precisam se equilibrar com o peso da sacola. Fisioterapeutas usam esse raciocínio em trações ortopédicas, com polias e pesos que puxam a perna do paciente numa direção bem escolhida.",
+      "Sempre que a resposta parecer estranha, faça um teste de bom senso: uma tração nunca pode ser negativa (fio não empurra), e num sistema simétrico os dois fios precisam ter a mesma tração."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[\\vec F_R=\\vec F_1+\\vec F_2+\\dots+\\vec F_n=\\vec 0\\]",
+     "d": "condição de equilíbrio do ponto material: a soma vetorial das forças é nula."
+    },
+    {
+     "f": "\\[\\sum F_x=0\\qquad \\sum F_y=0\\]",
+     "d": "a mesma condição escrita por eixos: o que puxa para um lado é igual ao que puxa para o outro."
+    },
+    {
+     "f": "\\[F_x=F\\cos\\theta\\qquad F_y=F\\operatorname{sen}\\theta\\]",
+     "d": "decomposição de uma força que faz ângulo \\(\\theta\\) com a horizontal."
+    },
+    {
+     "f": "\\[\\frac{F_1}{\\operatorname{sen}\\alpha_1}=\\frac{F_2}{\\operatorname{sen}\\alpha_2}=\\frac{F_3}{\\operatorname{sen}\\alpha_3}\\]",
+     "d": "teorema de Lamy para três forças em equilíbrio; cada ângulo é o formado entre as outras duas forças."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um vaso de \\(3\\,\\mathrm{kg}\\) está pendurado por um único fio vertical. Qual é a tração no fio? Use \\(g=10\\,\\mathrm{m/s^2}\\).",
+     "r": "Passo 1: o peso é \\(P=mg=3\\cdot 10=30\\,\\mathrm{N}\\), para baixo. Passo 2: a única outra força é a tração, para cima. Passo 3: equilíbrio na vertical: \\(T-P=0\\), logo \\(T=30\\,\\mathrm{N}\\)."
+    },
+    {
+     "q": "Um quadro de \\(40\\,\\mathrm{N}\\) é pendurado por dois fios iguais, cada um fazendo \\(30^\\circ\\) com a horizontal. Qual a tração em cada fio?",
+     "r": "Passo 1: por simetria, as duas trações são iguais e as partes horizontais se cancelam. Passo 2: na vertical, \\(2T\\operatorname{sen}30^\\circ=40\\). Passo 3: como \\(\\operatorname{sen}30^\\circ=0{,}5\\), fica \\(2T\\cdot 0{,}5=40\\), ou seja, \\(T=40\\,\\mathrm{N}\\). Cada fio aguenta uma força igual ao peso inteiro do quadro, por causa do ângulo pequeno."
+    },
+    {
+     "q": "Um semáforo de \\(100\\,\\mathrm{N}\\) está preso por dois cabos: o cabo 1 faz \\(37^\\circ\\) com a horizontal e o cabo 2 faz \\(53^\\circ\\). Ache as trações. Use \\(\\operatorname{sen}37^\\circ=\\cos 53^\\circ=0{,}6\\) e \\(\\cos 37^\\circ=\\operatorname{sen}53^\\circ=0{,}8\\).",
+     "r": "Passo 1, eixo x: \\(T_1\\cos 37^\\circ=T_2\\cos 53^\\circ\\), isto é, \\(0{,}8\\,T_1=0{,}6\\,T_2\\), logo \\(T_2=\\tfrac{4}{3}T_1\\). Passo 2, eixo y: \\(T_1\\operatorname{sen}37^\\circ+T_2\\operatorname{sen}53^\\circ=100\\), isto é, \\(0{,}6\\,T_1+0{,}8\\,T_2=100\\). Passo 3: substituindo, \\(0{,}6\\,T_1+0{,}8\\cdot\\tfrac43 T_1=100\\Rightarrow \\tfrac{5}{3}T_1=100\\Rightarrow T_1=60\\,\\mathrm{N}\\). Passo 4: \\(T_2=\\tfrac43\\cdot 60=80\\,\\mathrm{N}\\). O cabo mais inclinado (mais perto da vertical) segura mais."
+    }
+   ],
+   "erros": [
+    "Somar as intensidades das forças como números comuns. Forças inclinadas precisam ser decompostas: duas forças de \\(10\\,\\mathrm{N}\\) a \\(90^\\circ\\) dão resultante de \\(10\\sqrt2\\approx 14{,}1\\,\\mathrm{N}\\), não \\(20\\,\\mathrm{N}\\).",
+    "Trocar seno e cosseno. A componente <b>adjacente</b> ao ângulo usa cosseno; a <b>oposta</b> usa seno. Se o ângulo for medido com a vertical, os papéis se invertem.",
+    "Achar que equilíbrio exige repouso. Movimento retilíneo com velocidade constante também é equilíbrio (resultante nula)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Uma força de \\(10\\,\\mathrm{N}\\) faz \\(60^\\circ\\) com a horizontal. Calcule suas componentes horizontal e vertical.",
+     "r": "\\(F_x=10\\cos 60^\\circ=10\\cdot 0{,}5=5\\,\\mathrm{N}\\) e \\(F_y=10\\operatorname{sen}60^\\circ=10\\cdot\\tfrac{\\sqrt3}{2}\\approx 8{,}66\\,\\mathrm{N}\\)."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Sobre um ponto agem uma força de \\(6\\,\\mathrm{N}\\) para leste e outra de \\(8\\,\\mathrm{N}\\) para norte. Que terceira força deixa o ponto em equilíbrio?",
+     "r": "A resultante das duas é \\(\\sqrt{6^2+8^2}=10\\,\\mathrm{N}\\), apontando para nordeste. A terceira força deve ter \\(10\\,\\mathrm{N}\\) e sentido oposto (para sudoeste), cancelando a resultante."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma luminária de \\(2\\,\\mathrm{kg}\\) é presa ao teto por dois fios iguais, cada um a \\(45^\\circ\\) da horizontal. Qual a tração em cada fio? (\\(g=10\\,\\mathrm{m/s^2}\\))",
+     "r": "\\(2T\\operatorname{sen}45^\\circ=20\\Rightarrow 2T\\cdot\\tfrac{\\sqrt2}{2}=20\\Rightarrow T=\\tfrac{20}{\\sqrt2}\\approx 14{,}1\\,\\mathrm{N}\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um bloco de \\(4\\,\\mathrm{kg}\\) está parado num plano inclinado de \\(30^\\circ\\), sem atrito, preso por um fio paralelo à rampa. Ache a tração no fio e a força normal. (\\(g=10\\,\\mathrm{m/s^2}\\))",
+     "r": "Peso \\(P=40\\,\\mathrm{N}\\). Ao longo da rampa: \\(T=P\\operatorname{sen}30^\\circ=40\\cdot 0{,}5=20\\,\\mathrm{N}\\). Perpendicular à rampa: \\(N=P\\cos 30^\\circ=40\\cdot 0{,}866\\approx 34{,}6\\,\\mathrm{N}\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma camiseta molhada de \\(1\\,\\mathrm{kg}\\) é pendurada no meio de um varal bem esticado. Cada metade do varal fica inclinada apenas \\(5^\\circ\\) abaixo da horizontal. Estime a tração no varal e explique por que varais muito esticados arrebentam. Use \\(\\operatorname{sen}5^\\circ\\approx 0{,}087\\).",
+     "r": "Na vertical: \\(2T\\operatorname{sen}5^\\circ=10\\Rightarrow T=\\tfrac{10}{2\\cdot 0{,}087}\\approx 57\\,\\mathrm{N}\\). A tração é quase 6 vezes o peso da camiseta. Quanto mais reto o varal, menor o seno do ângulo e maior a tração necessária para sustentar o mesmo peso."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um corpo de peso \\(60\\,\\mathrm{N}\\) está preso a um nó. Do nó saem um fio horizontal (fio 1) preso a uma parede e um fio inclinado \\(60^\\circ\\) com a horizontal (fio 2) preso ao teto. Calcule as trações.",
+     "r": "Vertical: \\(T_2\\operatorname{sen}60^\\circ=60\\Rightarrow T_2=\\tfrac{60}{0{,}866}\\approx 69{,}3\\,\\mathrm{N}\\). Horizontal: \\(T_1=T_2\\cos 60^\\circ\\approx 69{,}3\\cdot 0{,}5\\approx 34{,}6\\,\\mathrm{N}\\)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um ponto material está em equilíbrio quando:",
+     "alts": [
+      "sua velocidade é zero, obrigatoriamente",
+      "a força resultante sobre ele é nula",
+      "apenas uma força age sobre ele",
+      "o peso é maior que a tração",
+      "todas as forças têm o mesmo módulo"
+     ],
+     "c": 1,
+     "com": "Equilíbrio é resultante nula. A pegadinha é a alternativa da velocidade zero: um corpo em movimento retilíneo uniforme também está em equilíbrio."
+    },
+    {
+     "q": "A componente horizontal de uma força de \\(20\\,\\mathrm{N}\\) inclinada \\(30^\\circ\\) acima da horizontal vale aproximadamente:",
+     "alts": [
+      "\\(10\\,\\mathrm{N}\\)",
+      "\\(11{,}5\\,\\mathrm{N}\\)",
+      "\\(20\\,\\mathrm{N}\\)",
+      "\\(14{,}1\\,\\mathrm{N}\\)",
+      "\\(17{,}3\\,\\mathrm{N}\\)"
+     ],
+     "c": 4,
+     "com": "\\(F_x=20\\cos30^\\circ=20\\cdot 0{,}866\\approx 17{,}3\\,\\mathrm{N}\\). Quem marca \\(10\\,\\mathrm{N}\\) usou o seno no lugar do cosseno."
+    },
+    {
+     "q": "Um quadro é pendurado por dois fios simétricos. Se os fios forem trocados por outros mais longos, de modo que fiquem mais próximos da vertical, a tração em cada fio:",
+     "alts": [
+      "aumenta",
+      "fica igual",
+      "diminui",
+      "dobra",
+      "vira zero"
+     ],
+     "c": 2,
+     "com": "Como \\(2T\\operatorname{sen}\\alpha=P\\), aumentar o ângulo com a horizontal aumenta o seno e reduz \\(T\\). O mínimo é \\(T=P/2\\), com os fios verticais."
+    },
+    {
+     "q": "Três forças coplanares de \\(3\\,\\mathrm{N}\\), \\(4\\,\\mathrm{N}\\) e \\(F\\) mantêm um ponto em equilíbrio, com as duas primeiras perpendiculares entre si. Quanto vale \\(F\\)?",
+     "alts": [
+      "\\(1\\,\\mathrm{N}\\)",
+      "\\(5\\,\\mathrm{N}\\)",
+      "\\(7\\,\\mathrm{N}\\)",
+      "\\(12\\,\\mathrm{N}\\)",
+      "\\(3{,}5\\,\\mathrm{N}\\)"
+     ],
+     "c": 1,
+     "com": "A terceira força cancela a resultante das duas primeiras: \\(\\sqrt{3^2+4^2}=5\\,\\mathrm{N}\\). Somar dá 7 e subtrair dá 1, ambos errados porque ignoram a direção."
+    },
+    {
+     "q": "Um carro anda em linha reta numa estrada plana com velocidade constante de 80 km/h. Sobre ele:",
+     "alts": [
+      "a resultante aponta para a frente",
+      "não age nenhuma força",
+      "a resultante é nula, ele está em equilíbrio dinâmico",
+      "o peso é anulado pela velocidade",
+      "só age o atrito"
+     ],
+     "c": 2,
+     "com": "Velocidade constante em linha reta significa aceleração nula e, pela segunda lei, resultante nula. As forças existem (peso, normal, atrito, resistência do ar), mas se cancelam."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Condição de equilíbrio do ponto material",
+     "v": "Resultante nula: \\(\\sum F_x=0\\) e \\(\\sum F_y=0\\)."
+    },
+    {
+     "f": "Componentes de \\(F\\) com ângulo \\(\\theta\\) da horizontal",
+     "v": "\\(F_x=F\\cos\\theta\\), \\(F_y=F\\operatorname{sen}\\theta\\)."
+    },
+    {
+     "f": "Equilíbrio estático × dinâmico",
+     "v": "Estático: em repouso. Dinâmico: em MRU. Nos dois a resultante é zero."
+    },
+    {
+     "f": "Dois fios simétricos a \\(\\alpha\\) da horizontal",
+     "v": "\\(2T\\operatorname{sen}\\alpha=P\\): ângulo pequeno, tração grande."
+    },
+    {
+     "f": "Três forças em equilíbrio formam...",
+     "v": "Um triângulo fechado quando desenhadas uma na ponta da outra."
+    }
+   ],
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 260\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"a7e2k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"a7e2p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"a7e2o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"a7e2b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"a7e2g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><line x1=\"200.0\" y1=\"210.0\" x2=\"440.0\" y2=\"210.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#a7e2k)\"/><line x1=\"200.0\" y1=\"210.0\" x2=\"200.0\" y2=\"40.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#a7e2k)\"/><text x=\"446.0\" y=\"214.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">x</text><text x=\"196.0\" y=\"32.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">y</text><line x1=\"359.7\" y1=\"89.6\" x2=\"359.7\" y2=\"210.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"200.0\" y1=\"89.6\" x2=\"359.7\" y2=\"89.6\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"200.0\" y1=\"210.0\" x2=\"359.7\" y2=\"89.6\" stroke=\"#8762F3\" stroke-width=\"2\" marker-end=\"url(#a7e2p)\"/><line x1=\"200.0\" y1=\"210.0\" x2=\"359.7\" y2=\"210.0\" stroke=\"#2E7FC4\" stroke-width=\"2\" marker-end=\"url(#a7e2b)\"/><line x1=\"200.0\" y1=\"210.0\" x2=\"200.0\" y2=\"89.6\" stroke=\"#E0663F\" stroke-width=\"2\" marker-end=\"url(#a7e2o)\"/><path d=\"M240 210 A40 40 0 0 0 231.9 185.9\" stroke=\"#1B1726\" stroke-width=\"1\" fill=\"none\"/><text x=\"246.0\" y=\"200.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">θ</text><text x=\"319.7\" y=\"79.6\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">F = 50 N</text><text x=\"279.9\" y=\"230.0\" font-size=\"13\" fill=\"#2E7FC4\" text-anchor=\"middle\">F<tspan baseline-shift=\"sub\" font-size=\"10\">x</tspan> = F·cos θ = 40 N</text><text x=\"192.0\" y=\"149.8\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"end\">F<tspan baseline-shift=\"sub\" font-size=\"10\">y</tspan> = F·sen θ = 30 N</text><text x=\"480.0\" y=\"100.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">cos 37° ≈ 0,8</text><text x=\"480.0\" y=\"124.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">sen 37° ≈ 0,6</text></svg>",
+     "leg": "Uma força inclinada é trocada por duas: a horizontal usa cosseno e a vertical usa seno."
+    },
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 310\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"a7e1k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"a7e1p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"a7e1o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"a7e1b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"a7e1g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><line x1=\"40.0\" y1=\"40.0\" x2=\"360.0\" y2=\"40.0\" stroke=\"#1B1726\" stroke-width=\"2\"/><line x1=\"48.0\" y1=\"40.0\" x2=\"40.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"64.0\" y1=\"40.0\" x2=\"56.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"80.0\" y1=\"40.0\" x2=\"72.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"96.0\" y1=\"40.0\" x2=\"88.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"112.0\" y1=\"40.0\" x2=\"104.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"128.0\" y1=\"40.0\" x2=\"120.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"144.0\" y1=\"40.0\" x2=\"136.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"160.0\" y1=\"40.0\" x2=\"152.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"176.0\" y1=\"40.0\" x2=\"168.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"192.0\" y1=\"40.0\" x2=\"184.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"208.0\" y1=\"40.0\" x2=\"200.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"224.0\" y1=\"40.0\" x2=\"216.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"240.0\" y1=\"40.0\" x2=\"232.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"256.0\" y1=\"40.0\" x2=\"248.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"272.0\" y1=\"40.0\" x2=\"264.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"288.0\" y1=\"40.0\" x2=\"280.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"304.0\" y1=\"40.0\" x2=\"296.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"320.0\" y1=\"40.0\" x2=\"312.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"336.0\" y1=\"40.0\" x2=\"328.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"352.0\" y1=\"40.0\" x2=\"344.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"57.5\" y1=\"40.0\" x2=\"230.0\" y2=\"170.0\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"328.0\" y1=\"40.0\" x2=\"230.0\" y2=\"170.0\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"230.0\" y1=\"170.0\" x2=\"230.0\" y2=\"222.0\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><path d=\"M208 248 Q230 214 252 248 Z\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"97.5\" y=\"62.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">37°</text><text x=\"276.0\" y=\"62.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">53°</text><text x=\"95.0\" y=\"135.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">fio 1</text><text x=\"282.0\" y=\"150.0\" font-size=\"13\" fill=\"#2E7FC4\" text-anchor=\"start\">fio 2</text><text x=\"230.0\" y=\"272.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">P = 100 N</text><circle cx=\"230.0\" cy=\"170.0\" r=\"3\" fill=\"#1B1726\"/><line x1=\"390.0\" y1=\"170.0\" x2=\"590.0\" y2=\"170.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"490.0\" y1=\"170.0\" x2=\"432.4\" y2=\"126.8\" stroke=\"#8762F3\" stroke-width=\"2\" marker-end=\"url(#a7e1p)\"/><line x1=\"490.0\" y1=\"170.0\" x2=\"547.6\" y2=\"93.2\" stroke=\"#2E7FC4\" stroke-width=\"2\" marker-end=\"url(#a7e1b)\"/><line x1=\"490.0\" y1=\"170.0\" x2=\"490.0\" y2=\"290.0\" stroke=\"#E0663F\" stroke-width=\"2\" marker-end=\"url(#a7e1o)\"/><circle cx=\"490.0\" cy=\"170.0\" r=\"3\" fill=\"#1B1726\"/><text x=\"398.0\" y=\"118.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">T₁ = 60 N</text><text x=\"520.0\" y=\"72.0\" font-size=\"13\" fill=\"#2E7FC4\" text-anchor=\"start\">T₂ = 80 N</text><text x=\"500.0\" y=\"280.0\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"start\">P = 100 N</text><text x=\"490.0\" y=\"30.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">forças no nó</text></svg>",
+     "leg": "Semáforo preso por dois cabos: no nó, as trações e o peso se cancelam (exemplo 3)."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 1, Moderna, capítulo sobre equilíbrio do ponto material"
+    },
+    {
+     "tipo": "livro",
+     "t": "Gaspar, A. Compreendendo a Física, vol. 1, Ática, capítulo sobre estática do ponto material"
+    },
+    {
+     "tipo": "livro",
+     "t": "GREF (IF-USP). Leituras de Física: Mecânica, leituras sobre equilíbrio e forças em cabos"
+    }
+   ],
+   "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre equilíbrio do ponto material.",
+   "video": "",
+   "id": 126
+  },
+  {
+   "t": "Torque e equilíbrio do corpo extenso",
+   "tema": "Estática",
+   "min": 22,
+   "intro": "Por que a maçaneta fica longe da dobradiça? Por que uma criança leve consegue equilibrar um adulto na gangorra? A resposta é o torque, a grandeza que mede a capacidade de uma força fazer algo girar.",
+   "secoes": [
+    {
+     "h": "A força que faz girar",
+     "p": [
+      "Tente abrir uma porta empurrando bem perto da dobradiça. É difícil. Agora empurre na maçaneta, do outro lado: a porta abre quase sem esforço. A força pode ser a mesma, mas o efeito de girar é muito maior quando ela é aplicada longe do eixo. Esse efeito de rotação se chama <b>momento de uma força</b> ou <b>torque</b>.",
+      "O torque depende de duas coisas: da intensidade da força e do <b>braço</b>, que é a distância do eixo de rotação até a linha da força, medida na perpendicular. Para uma força perpendicular à porta, \\(M=F\\cdot d\\). Empurrar com \\(20\\,\\mathrm{N}\\) a \\(0{,}8\\,\\mathrm{m}\\) da dobradiça dá \\(16\\,\\mathrm{N\\cdot m}\\); empurrar com os mesmos \\(20\\,\\mathrm{N}\\) a \\(0{,}1\\,\\mathrm{m}\\) dá só \\(2\\,\\mathrm{N\\cdot m}\\).",
+      "Se a força for inclinada, só a parte perpendicular ao braço ajuda a girar. Com ângulo \\(\\theta\\) entre a força e a barra, \\(M=F\\,r\\operatorname{sen}\\theta\\). Uma força puxando ao longo da própria porta, em direção à dobradiça, tem \\(\\theta=0\\) e não gira nada, por mais forte que seja. A unidade do torque no SI é o newton-metro, \\(\\mathrm{N\\cdot m}\\).",
+      "Daí vem o truque do borracheiro: quando o parafuso da roda está muito apertado, ele encaixa um cano na ponta da chave para aumentar o braço. Com o dobro do braço, a mesma força do braço humano produz o dobro do torque. Ninguém ficou mais forte; a ferramenta é que ficou mais comprida. Pela mesma razão, é mais fácil girar um volante grande do que um pequeno."
+     ]
+    },
+    {
+     "h": "As duas condições de equilíbrio",
+     "p": [
+      "Na aula anterior, o corpo era um ponto e só podia se deslocar. Um corpo de tamanho real, como uma viga, uma escada ou uma gangorra, é um <b>corpo extenso</b>: além de se deslocar, ele pode girar. Por isso, para ele ficar parado, são necessárias <b>duas condições</b>.",
+      "Primeira: a força resultante é nula, \\(\\sum\\vec F=\\vec 0\\), para não haver translação. Segunda: o torque resultante em relação a qualquer ponto é nulo, \\(\\sum M=0\\), para não haver rotação. Para somar torques, adotamos um sinal: por exemplo, positivo para os que tendem a girar no sentido anti-horário e negativo para os do sentido horário.",
+      "Um truque que economiza conta: escolha como polo (o ponto em relação ao qual calcula os torques) o lugar onde está uma força desconhecida. Como o braço dela vale zero, ela some da equação dos torques, e você resolve a outra incógnita direto. Depois usa a soma das forças para achar a que faltava.",
+      "Veja como fica numa barra apoiada nas duas pontas com uma carga no meio. Pela simetria, cada apoio segura metade da carga. Se a carga for empurrada para perto de um dos apoios, a conta dos torques mostra que esse apoio passa a segurar a maior parte, e o outro quase nada. Quem já carregou um móvel comprido com um amigo sabe disso: quem fica do lado mais pesado sofre mais."
+     ]
+    },
+    {
+     "h": "Gangorras, alavancas e centro de gravidade",
+     "p": [
+      "Na gangorra, o eixo fica no meio. Uma criança de \\(30\\,\\mathrm{kg}\\) sentada a \\(2\\,\\mathrm{m}\\) do eixo produz torque \\(300\\cdot 2=600\\,\\mathrm{N\\cdot m}\\). Para equilibrar, alguém de \\(40\\,\\mathrm{kg}\\) (\\(400\\,\\mathrm{N}\\)) deve sentar a \\(1{,}5\\,\\mathrm{m}\\) do outro lado, porque \\(400\\cdot 1{,}5=600\\,\\mathrm{N\\cdot m}\\). Quem é mais pesado senta mais perto do eixo.",
+      "Essa é a <b>lei da alavanca</b>, que Arquimedes enunciou há mais de dois mil anos: \\(F_1d_1=F_2d_2\\). Com um braço longo, uma força pequena equilibra uma força grande. Pé de cabra, tesoura, alicate, carrinho de mão, abridor de garrafa e o remo de um barco funcionam assim.",
+      "Para incluir o peso do próprio objeto, usamos o <b>centro de gravidade</b>: o ponto onde podemos imaginar todo o peso concentrado. Numa barra homogênea, ele fica no meio. Um objeto apoiado fica em pé se a vertical que passa pelo centro de gravidade cai dentro da base de apoio; se cai fora, o peso faz um torque que tomba o objeto. É por isso que caminhões altos tombam em curvas e que você abre as pernas para não cair num ônibus que freia."
+     ]
+    },
+    {
+     "h": "Vigas, pontes e o seu braço",
+     "p": [
+      "Em uma ponte ou prateleira apoiada nas pontas, os apoios fazem forças para cima que dependem de onde a carga está. Uma carga perto do apoio A pesa mais sobre A do que sobre B. Engenheiros fazem exatamente as contas que você vai treinar nesta aula para dimensionar pilares e vigas.",
+      "O seu antebraço é uma alavanca. O cotovelo é o eixo, o bíceps puxa a uns \\(5\\,\\mathrm{cm}\\) do cotovelo e a mão segura a carga a uns \\(35\\,\\mathrm{cm}\\). Como o braço do músculo é sete vezes menor, a força do bíceps precisa ser cerca de sete vezes maior que o peso segurado. O corpo troca força por velocidade e alcance: um pequeno encurtamento do músculo move a mão uma distância grande.",
+      "Resumo do método: desenhe o corpo com todas as forças nos lugares certos, escolha o polo, escreva \\(\\sum M=0\\) e depois \\(\\sum F=0\\). Confira o resultado com bom senso: os apoios somados devem igualar todo o peso."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[M=F\\cdot d\\]",
+     "d": "torque (momento) de uma força perpendicular ao braço \\(d\\), em \\(\\mathrm{N\\cdot m}\\)."
+    },
+    {
+     "f": "\\[M=F\\,r\\operatorname{sen}\\theta\\]",
+     "d": "torque de uma força que faz ângulo \\(\\theta\\) com a barra de comprimento \\(r\\)."
+    },
+    {
+     "f": "\\[\\sum\\vec F=\\vec 0\\quad\\text{e}\\quad\\sum M=0\\]",
+     "d": "as duas condições de equilíbrio do corpo extenso: sem translação e sem rotação."
+    },
+    {
+     "f": "\\[F_1\\,d_1=F_2\\,d_2\\]",
+     "d": "lei da alavanca (gangorra): os torques dos dois lados do eixo são iguais."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Para soltar o parafuso de uma roda, você aplica \\(50\\,\\mathrm{N}\\) perpendicularmente na ponta de uma chave de \\(0{,}4\\,\\mathrm{m}\\). Qual o torque?",
+     "r": "Passo 1: braço \\(d=0{,}4\\,\\mathrm{m}\\), força perpendicular. Passo 2: \\(M=F\\cdot d=50\\cdot 0{,}4=20\\,\\mathrm{N\\cdot m}\\). Com uma chave de \\(0{,}8\\,\\mathrm{m}\\), o mesmo torque sairia com metade da força."
+    },
+    {
+     "q": "Numa gangorra, uma criança de \\(30\\,\\mathrm{kg}\\) senta a \\(2\\,\\mathrm{m}\\) do eixo. A que distância do eixo deve sentar uma criança de \\(40\\,\\mathrm{kg}\\) para equilibrar?",
+     "r": "Passo 1: pesos \\(300\\,\\mathrm{N}\\) e \\(400\\,\\mathrm{N}\\) (\\(g=10\\,\\mathrm{m/s^2}\\)). Passo 2: \\(300\\cdot 2=400\\cdot d\\). Passo 3: \\(d=600/400=1{,}5\\,\\mathrm{m}\\)."
+    },
+    {
+     "q": "Uma viga homogênea de \\(4\\,\\mathrm{m}\\) e peso \\(200\\,\\mathrm{N}\\) está apoiada nas pontas A e B. Uma caixa de \\(600\\,\\mathrm{N}\\) está a \\(1\\,\\mathrm{m}\\) de A. Ache as forças dos apoios.",
+     "r": "Passo 1: o peso da viga age no meio, a \\(2\\,\\mathrm{m}\\) de A. Passo 2: torques em relação a A (assim \\(N_A\\) some): \\(N_B\\cdot 4=200\\cdot 2+600\\cdot 1=1000\\), logo \\(N_B=250\\,\\mathrm{N}\\). Passo 3: forças verticais: \\(N_A+N_B=200+600\\), logo \\(N_A=800-250=550\\,\\mathrm{N}\\). O apoio mais perto da caixa segura mais, como esperado."
+    }
+   ],
+   "erros": [
+    "Usar a distância até o ponto de aplicação quando a força é inclinada. O braço é a distância perpendicular do eixo até a linha de ação da força (ou use \\(M=F\\,r\\operatorname{sen}\\theta\\)).",
+    "Esquecer o peso da própria barra. Em barra homogênea ele age no centro, e faz torque como qualquer outra força.",
+    "Misturar sinais: escolha um sentido positivo (por exemplo, anti-horário) e mantenha até o fim da conta."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Uma força de \\(20\\,\\mathrm{N}\\) é aplicada perpendicularmente a uma porta, a \\(0{,}3\\,\\mathrm{m}\\) da dobradiça. Qual o torque?",
+     "r": "\\(M=20\\cdot 0{,}3=6\\,\\mathrm{N\\cdot m}\\)."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Na mesma porta, que força seria necessária para produzir os mesmos \\(6\\,\\mathrm{N\\cdot m}\\) empurrando a \\(0{,}1\\,\\mathrm{m}\\) da dobradiça?",
+     "r": "\\(F=M/d=6/0{,}1=60\\,\\mathrm{N}\\): três vezes mais perto, três vezes mais força."
+    },
+    {
+     "nivel": "médio",
+     "q": "Num carrinho de mão, a carga de \\(600\\,\\mathrm{N}\\) fica a \\(0{,}4\\,\\mathrm{m}\\) do eixo da roda e as mãos seguram a \\(1{,}2\\,\\mathrm{m}\\) do eixo. Que força vertical as mãos fazem?",
+     "r": "Torques em relação à roda: \\(F\\cdot 1{,}2=600\\cdot 0{,}4\\Rightarrow F=200\\,\\mathrm{N}\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma força de \\(40\\,\\mathrm{N}\\) é aplicada na ponta de uma chave de \\(0{,}25\\,\\mathrm{m}\\), formando \\(30^\\circ\\) com a chave. Qual o torque?",
+     "r": "\\(M=F\\,r\\operatorname{sen}\\theta=40\\cdot 0{,}25\\cdot 0{,}5=5\\,\\mathrm{N\\cdot m}\\). Se a força fosse perpendicular, seriam \\(10\\,\\mathrm{N\\cdot m}\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma prancha homogênea de \\(6\\,\\mathrm{m}\\) e \\(300\\,\\mathrm{N}\\) está apoiada nas pontas A e B. Uma pessoa de \\(700\\,\\mathrm{N}\\) está a \\(2\\,\\mathrm{m}\\) de A. Calcule as reações dos apoios.",
+     "r": "Torques em A: \\(N_B\\cdot 6=300\\cdot 3+700\\cdot 2=2300\\Rightarrow N_B\\approx 383{,}3\\,\\mathrm{N}\\). Forças: \\(N_A=1000-383{,}3\\approx 616{,}7\\,\\mathrm{N}\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma pessoa segura um peso de \\(30\\,\\mathrm{N}\\) na mão, com o antebraço na horizontal. A mão está a \\(35\\,\\mathrm{cm}\\) do cotovelo e o bíceps se prende a \\(5\\,\\mathrm{cm}\\) do cotovelo, puxando na vertical. Desprezando o peso do antebraço, qual a força do bíceps?",
+     "r": "Torques em relação ao cotovelo: \\(F\\cdot 0{,}05=30\\cdot 0{,}35\\Rightarrow F=210\\,\\mathrm{N}\\), sete vezes o peso segurado."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A unidade de torque no Sistema Internacional é:",
+     "alts": [
+      "\\(\\mathrm{N}\\)",
+      "\\(\\mathrm{N/m}\\)",
+      "\\(\\mathrm{J/s}\\)",
+      "\\(\\mathrm{N\\cdot m}\\)",
+      "\\(\\mathrm{kg\\cdot m}\\)"
+     ],
+     "c": 3,
+     "com": "Torque é força vezes distância: \\(\\mathrm{N\\cdot m}\\). Embora o joule também seja \\(\\mathrm{N\\cdot m}\\), para torque se usa a forma newton-metro."
+    },
+    {
+     "q": "Numa gangorra, uma criança de \\(20\\,\\mathrm{kg}\\) está a \\(3\\,\\mathrm{m}\\) do eixo. Onde deve sentar uma de \\(30\\,\\mathrm{kg}\\) para equilibrar?",
+     "alts": [
+      "\\(2\\,\\mathrm{m}\\) do eixo",
+      "\\(3\\,\\mathrm{m}\\) do eixo",
+      "\\(4{,}5\\,\\mathrm{m}\\) do eixo",
+      "\\(1{,}5\\,\\mathrm{m}\\) do eixo",
+      "\\(1\\,\\mathrm{m}\\) do eixo"
+     ],
+     "c": 0,
+     "com": "\\(200\\cdot 3=300\\cdot d\\Rightarrow d=2\\,\\mathrm{m}\\). A pegadinha \\(4{,}5\\,\\mathrm{m}\\) põe o mais pesado mais longe, o que desequilibra ainda mais."
+    },
+    {
+     "q": "A maçaneta fica no lado oposto à dobradiça porque assim:",
+     "alts": [
+      "a força necessária aumenta",
+      "o braço é maior e a mesma força gera mais torque",
+      "a porta fica mais leve",
+      "o atrito da dobradiça some",
+      "o centro de gravidade muda de lugar"
+     ],
+     "c": 1,
+     "com": "Torque é força vezes braço. Maior braço, mais torque com a mesma força."
+    },
+    {
+     "q": "Para um corpo extenso ficar em equilíbrio, é necessário que:",
+     "alts": [
+      "só a força resultante seja nula",
+      "só o torque resultante seja nulo",
+      "o corpo esteja apoiado em dois pontos",
+      "a força resultante e o torque resultante sejam nulos",
+      "o peso seja zero"
+     ],
+     "c": 3,
+     "com": "Força resultante nula impede a translação; torque resultante nulo impede a rotação. Um binário (duas forças opostas fora da mesma linha) tem resultante zero e mesmo assim gira o corpo."
+    },
+    {
+     "q": "Uma barra homogênea de \\(2\\,\\mathrm{m}\\) está apoiada no centro. Um peso de \\(100\\,\\mathrm{N}\\) fica a \\(0{,}5\\,\\mathrm{m}\\) do apoio, de um lado. Que peso, a \\(1\\,\\mathrm{m}\\) do apoio do outro lado, equilibra a barra?",
+     "alts": [
+      "\\(100\\,\\mathrm{N}\\)",
+      "\\(200\\,\\mathrm{N}\\)",
+      "\\(25\\,\\mathrm{N}\\)",
+      "\\(75\\,\\mathrm{N}\\)",
+      "\\(50\\,\\mathrm{N}\\)"
+     ],
+     "c": 4,
+     "com": "O peso da barra age no apoio e não faz torque. \\(100\\cdot 0{,}5=P\\cdot 1\\Rightarrow P=50\\,\\mathrm{N}\\)."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Torque de uma força perpendicular",
+     "v": "\\(M=F\\cdot d\\), em \\(\\mathrm{N\\cdot m}\\)."
+    },
+    {
+     "f": "Braço de uma força",
+     "v": "Distância perpendicular do eixo até a linha de ação da força."
+    },
+    {
+     "f": "Condições de equilíbrio do corpo extenso",
+     "v": "\\(\\sum\\vec F=\\vec 0\\) e \\(\\sum M=0\\)."
+    },
+    {
+     "f": "Lei da alavanca",
+     "v": "\\(F_1d_1=F_2d_2\\)."
+    },
+    {
+     "f": "Quando um objeto apoiado tomba?",
+     "v": "Quando a vertical do centro de gravidade cai fora da base de apoio."
+    }
+   ],
+   "figs": [
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 250\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"a7e3k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"a7e3p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"a7e3o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"a7e3b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"a7e3g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><path d=\"M320.0 160.0 L298.0 200.0 L342.0 200.0 Z\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><line x1=\"160.0\" y1=\"200.0\" x2=\"480.0\" y2=\"200.0\" stroke=\"#9A96A3\" stroke-width=\"1\"/><rect x=\"110.0\" y=\"152.0\" width=\"420.0\" height=\"8.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.08\"/><rect x=\"142.0\" y=\"116.0\" width=\"36.0\" height=\"36.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#2E7FC4\" fill-opacity=\"0.12\"/><text x=\"160.0\" y=\"138.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">30 kg</text><rect x=\"420.0\" y=\"112.0\" width=\"40.0\" height=\"40.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#E0663F\" fill-opacity=\"0.12\"/><text x=\"440.0\" y=\"136.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">40 kg</text><line x1=\"160.0\" y1=\"160.0\" x2=\"160.0\" y2=\"220.0\" stroke=\"#2E7FC4\" stroke-width=\"2\" marker-end=\"url(#a7e3b)\"/><text x=\"168.0\" y=\"222.0\" font-size=\"13\" fill=\"#2E7FC4\" text-anchor=\"start\">300 N</text><line x1=\"440.0\" y1=\"160.0\" x2=\"440.0\" y2=\"220.0\" stroke=\"#E0663F\" stroke-width=\"2\" marker-end=\"url(#a7e3o)\"/><text x=\"448.0\" y=\"222.0\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"start\">400 N</text><line x1=\"320.0\" y1=\"200.0\" x2=\"320.0\" y2=\"90.0\" stroke=\"#8762F3\" stroke-width=\"2\" marker-end=\"url(#a7e3p)\"/><text x=\"328.0\" y=\"90.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">N = 700 N</text><line x1=\"160.0\" y1=\"60.0\" x2=\"320.0\" y2=\"60.0\" stroke=\"#1B1726\" stroke-width=\"1\" marker-end=\"url(#a7e3k)\" marker-start=\"url(#a7e3k)\"/><text x=\"240.0\" y=\"52.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">2 m</text><line x1=\"320.0\" y1=\"60.0\" x2=\"440.0\" y2=\"60.0\" stroke=\"#1B1726\" stroke-width=\"1\" marker-end=\"url(#a7e3k)\" marker-start=\"url(#a7e3k)\"/><text x=\"380.0\" y=\"52.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">1,5 m</text><text x=\"320.0\" y=\"236.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">300 · 2 = 400 · 1,5 = 600 N·m</text></svg>",
+     "leg": "Na gangorra, quem pesa mais senta mais perto do eixo: os dois torques valem 600 N·m."
+    },
+    {
+     "s": 3,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 240\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"a7e4k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"a7e4p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"a7e4o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"a7e4b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"a7e4g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><rect x=\"120.0\" y=\"110.0\" width=\"400.0\" height=\"10.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.08\"/><path d=\"M120.0 120.0 L106.0 144.0 L134.0 144.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M520.0 120.0 L506.0 144.0 L534.0 144.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><line x1=\"120.0\" y1=\"146.0\" x2=\"120.0\" y2=\"40.0\" stroke=\"#2E7FC4\" stroke-width=\"2\" marker-end=\"url(#a7e4b)\"/><text x=\"110.0\" y=\"36.0\" font-size=\"13\" fill=\"#2E7FC4\" text-anchor=\"middle\">N<tspan baseline-shift=\"sub\" font-size=\"10\">A</tspan> = 550 N</text><line x1=\"520.0\" y1=\"146.0\" x2=\"520.0\" y2=\"70.0\" stroke=\"#2E7FC4\" stroke-width=\"2\" marker-end=\"url(#a7e4b)\"/><text x=\"530.0\" y=\"66.0\" font-size=\"13\" fill=\"#2E7FC4\" text-anchor=\"middle\">N<tspan baseline-shift=\"sub\" font-size=\"10\">B</tspan> = 250 N</text><line x1=\"220.0\" y1=\"60.0\" x2=\"220.0\" y2=\"110.0\" stroke=\"#E0663F\" stroke-width=\"2\" marker-end=\"url(#a7e4o)\"/><text x=\"220.0\" y=\"54.0\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"middle\">600 N</text><line x1=\"320.0\" y1=\"120.0\" x2=\"320.0\" y2=\"180.0\" stroke=\"#1B1726\" stroke-width=\"2\" marker-end=\"url(#a7e4k)\"/><text x=\"328.0\" y=\"182.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">peso da viga 200 N</text><text x=\"120.0\" y=\"162.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">A</text><text x=\"520.0\" y=\"162.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">B</text><line x1=\"120.0\" y1=\"210.0\" x2=\"220.0\" y2=\"210.0\" stroke=\"#1B1726\" stroke-width=\"1\" marker-end=\"url(#a7e4k)\" marker-start=\"url(#a7e4k)\"/><text x=\"170.0\" y=\"228.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">1 m</text><line x1=\"220.0\" y1=\"210.0\" x2=\"520.0\" y2=\"210.0\" stroke=\"#1B1726\" stroke-width=\"1\" marker-end=\"url(#a7e4k)\" marker-start=\"url(#a7e4k)\"/><text x=\"370.0\" y=\"228.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">3 m</text></svg>",
+     "leg": "Viga do exemplo 3: o apoio A, mais perto da caixa, faz mais força que o apoio B."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 1, Moderna, capítulo sobre equilíbrio dos corpos extensos e momento de uma força"
+    },
+    {
+     "tipo": "livro",
+     "t": "Gaspar, A. Compreendendo a Física, vol. 1, Ática, capítulo sobre estática do corpo rígido"
+    },
+    {
+     "tipo": "livro",
+     "t": "Hewitt, P. G. Física Conceitual, Bookman, capítulo sobre torque e centro de gravidade"
+    }
+   ],
+   "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre equilíbrio dos corpos extensos.",
+   "video": "",
+   "id": 127
+  },
+  {
+   "t": "Densidade e pressão",
+   "tema": "Hidrostática",
+   "min": 18,
+   "intro": "Por que uma faca afiada corta e uma cega não? Por que o óleo boia na água? Duas grandezas respondem: densidade, que compara massa e volume, e pressão, que compara força e área.",
+   "secoes": [
+    {
+     "h": "Densidade: quanta massa cabe em cada pedaço",
+     "p": [
+      "Um quilo de algodão e um quilo de ferro têm a mesma massa, mas o algodão ocupa um volume enorme e o ferro cabe na palma da mão. O que muda é a <b>densidade</b>: a massa que existe em cada unidade de volume. Em símbolos, \\(d=\\frac{m}{V}\\).",
+      "Na prática, usamos duas unidades. Em \\(\\mathrm{g/cm^3}\\), a água vale \\(1\\): cada centímetro cúbico de água tem um grama. No SI, a unidade é \\(\\mathrm{kg/m^3}\\), e a água vale \\(1000\\,\\mathrm{kg/m^3}\\). Para converter, basta multiplicar por mil: \\(1\\,\\mathrm{g/cm^3}=1000\\,\\mathrm{kg/m^3}\\). Outra ligação útil: \\(1\\,\\mathrm{L}=1000\\,\\mathrm{cm^3}\\), então um litro de água tem \\(1\\,\\mathrm{kg}\\).",
+      "Alguns valores para ter na cabeça: óleo de cozinha, cerca de \\(0{,}9\\,\\mathrm{g/cm^3}\\); gelo, \\(0{,}92\\); alumínio, \\(2{,}7\\); ferro, \\(7{,}9\\); mercúrio, \\(13{,}6\\); ouro, \\(19{,}3\\). Quem tem densidade menor que a do líquido tende a boiar nele; por isso o óleo fica por cima da água no prato.",
+      "Muitos livros fazem uma distinção fina. <b>Massa específica</b> é a propriedade da substância (o aço tem cerca de \\(7{,}8\\,\\mathrm{g/cm^3}\\)). <b>Densidade</b> de um corpo é a massa dele dividida pelo volume total que ocupa, incluindo partes ocas. Um navio de aço tem densidade média bem menor que a do aço, porque dentro dele há muito ar."
+     ]
+    },
+    {
+     "h": "Pressão: força espalhada numa área",
+     "p": [
+      "Apoie a palma da mão numa almofada e empurre. Agora empurre com a mesma força usando só a ponta de um lápis. A força é igual, mas o lápis afunda muito mais. A diferença está na área: a <b>pressão</b> mede quanta força age em cada unidade de área, \\(p=\\frac{F}{A}\\), com a força perpendicular à superfície.",
+      "No SI, a pressão é medida em pascal: \\(1\\,\\mathrm{Pa}=1\\,\\mathrm{N/m^2}\\). É uma unidade pequena: uma folha de papel deitada na mesa faz cerca de \\(1\\,\\mathrm{Pa}\\). Por isso aparecem muito o quilopascal (\\(\\mathrm{kPa}\\)), a atmosfera (\\(1\\,\\mathrm{atm}\\approx 1{,}01\\times10^5\\,\\mathrm{Pa}\\)) e, nos postos de gasolina, a libra por polegada quadrada (psi).",
+      "Atenção com a área. Se ela vier em \\(\\mathrm{cm^2}\\), converta: \\(1\\,\\mathrm{m^2}=10\\,000\\,\\mathrm{cm^2}\\), então \\(1\\,\\mathrm{cm^2}=10^{-4}\\,\\mathrm{m^2}\\). Esquecer essa conversão é o erro número um nas provas.",
+      "Um exemplo de posto de gasolina: o pneu de um carro costuma ser calibrado com cerca de \\(30\\,\\mathrm{psi}\\). Como \\(1\\,\\mathrm{psi}\\approx6{,}9\\,\\mathrm{kPa}\\), isso dá uns \\(2{,}1\\times10^5\\,\\mathrm{Pa}\\) acima da pressão do ar, ou seja, pouco mais de duas atmosferas extras. É essa pressão, multiplicada pela área de contato do pneu com o chão, que sustenta o peso do carro."
+     ]
+    },
+    {
+     "h": "Mesma força, pressões diferentes",
+     "p": [
+      "Um tijolo de \\(2\\,\\mathrm{kg}\\), com medidas \\(20\\times10\\times5\\,\\mathrm{cm}\\), pesa \\(20\\,\\mathrm{N}\\) em qualquer posição. Deitado sobre a face maior (\\(200\\,\\mathrm{cm^2}\\)), faz \\(1000\\,\\mathrm{Pa}\\) no chão. De lado (\\(100\\,\\mathrm{cm^2}\\)), faz \\(2000\\,\\mathrm{Pa}\\). Em pé (\\(50\\,\\mathrm{cm^2}\\)), \\(4000\\,\\mathrm{Pa}\\). A força não muda; o que muda é como ela se distribui.",
+      "Essa ideia explica muita coisa do cotidiano: <ul><li>a faca afiada tem um fio com área minúscula e faz uma pressão enorme;</li><li>o prego e a tachinha têm ponta fina para entrar fácil;</li><li>esquis e raquetes de neve espalham o peso para a pessoa não afundar;</li><li>pneus de tratores são largos para não atolar na terra fofa;</li><li>a mochila com alças largas machuca menos o ombro.</li></ul>",
+      "Uma comparação curiosa: um elefante de \\(5\\,\\mathrm{t}\\) apoiado em quatro patas de \\(0{,}1\\,\\mathrm{m^2}\\) faz cerca de \\(1{,}25\\times10^5\\,\\mathrm{Pa}\\) no chão. Uma pessoa de \\(50\\,\\mathrm{kg}\\) apoiando metade do peso num salto fino de \\(1\\,\\mathrm{cm^2}\\) faz \\(2{,}5\\times10^6\\,\\mathrm{Pa}\\), vinte vezes mais. É por isso que saltos finos marcam pisos de madeira e o elefante não.",
+      "A conta vale também ao contrário: quando queremos pressão pequena, aumentamos a área. Camas de pregos de faquir funcionam porque são centenas de pregos dividindo o peso do corpo; cada prego faz uma pressão pequena demais para furar a pele. Já um prego sozinho, com o mesmo peso em cima, perfuraria."
+     ]
+    },
+    {
+     "h": "Por que isso importa para os líquidos",
+     "p": [
+      "Nos sólidos, a força de um objeto apoiado age só para baixo. Nos líquidos e gases, chamados de <b>fluidos</b>, a pressão age em todas as direções e sempre perpendicular às paredes. É por isso que a água de uma caixa empurra também os lados da caixa, e que um balão inflado fica redondo.",
+      "Densidade e pressão são as duas ferramentas de toda a hidrostática. Nas próximas aulas, você vai ver que a pressão no fundo de uma piscina depende da densidade da água e da profundidade, que uma prensa hidráulica multiplica forças usando pressão e que um navio flutua por causa da densidade média.",
+      "Você pode testar densidade em casa. Coloque um ovo cru num copo de água: ele afunda, porque é um pouco mais denso que a água. Vá dissolvendo sal e mexendo. A densidade da água salgada aumenta, e em certo momento o ovo sobe e flutua. O ovo não mudou; o líquido ficou mais denso que ele.",
+      "Os gases também exercem pressão: as moléculas de ar batem o tempo todo nas paredes do recipiente, e cada batida é um pequeno empurrão. Somando trilhões de batidas por segundo, aparece uma força distribuída na área, que é a pressão do gás. Encher mais um pneu é colocar mais moléculas lá dentro, aumentando o número de batidas."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[d=\\frac{m}{V}\\]",
+     "d": "densidade: massa por unidade de volume (\\(\\mathrm{g/cm^3}\\) ou \\(\\mathrm{kg/m^3}\\))."
+    },
+    {
+     "f": "\\[p=\\frac{F}{A}\\]",
+     "d": "pressão: força perpendicular por unidade de área; no SI, \\(1\\,\\mathrm{Pa}=1\\,\\mathrm{N/m^2}\\)."
+    },
+    {
+     "f": "\\[1\\,\\mathrm{g/cm^3}=1000\\,\\mathrm{kg/m^3}\\qquad 1\\,\\mathrm{cm^2}=10^{-4}\\,\\mathrm{m^2}\\]",
+     "d": "as duas conversões que mais caem em prova."
+    },
+    {
+     "f": "\\[1\\,\\mathrm{atm}\\approx 1{,}01\\times10^{5}\\,\\mathrm{Pa}\\]",
+     "d": "pressão atmosférica ao nível do mar, em pascal."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um bloco de alumínio tem massa \\(270\\,\\mathrm{g}\\) e volume \\(100\\,\\mathrm{cm^3}\\). Qual sua densidade em \\(\\mathrm{g/cm^3}\\) e em \\(\\mathrm{kg/m^3}\\)?",
+     "r": "Passo 1: \\(d=m/V=270/100=2{,}7\\,\\mathrm{g/cm^3}\\). Passo 2: multiplicando por mil, \\(2700\\,\\mathrm{kg/m^3}\\)."
+    },
+    {
+     "q": "Uma pessoa de \\(60\\,\\mathrm{kg}\\) está em pé, e a área dos dois pés no chão é \\(0{,}04\\,\\mathrm{m^2}\\). Qual a pressão no chão? (\\(g=10\\,\\mathrm{m/s^2}\\))",
+     "r": "Passo 1: a força é o peso, \\(P=600\\,\\mathrm{N}\\). Passo 2: \\(p=600/0{,}04=15\\,000\\,\\mathrm{Pa}=1{,}5\\times10^4\\,\\mathrm{Pa}\\). Se ela ficar num pé só, a área cai pela metade e a pressão dobra para \\(3\\times10^4\\,\\mathrm{Pa}\\)."
+    },
+    {
+     "q": "Um tijolo de \\(2\\,\\mathrm{kg}\\) mede \\(20\\,\\mathrm{cm}\\times10\\,\\mathrm{cm}\\times5\\,\\mathrm{cm}\\). Calcule sua densidade e a maior e a menor pressão que ele pode fazer no chão.",
+     "r": "Passo 1: volume \\(=20\\cdot10\\cdot5=1000\\,\\mathrm{cm^3}\\), então \\(d=2000/1000=2\\,\\mathrm{g/cm^3}\\). Passo 2: peso \\(20\\,\\mathrm{N}\\). Passo 3: menor pressão com a maior face, \\(200\\,\\mathrm{cm^2}=0{,}02\\,\\mathrm{m^2}\\): \\(p=20/0{,}02=1000\\,\\mathrm{Pa}\\). Passo 4: maior pressão com a menor face, \\(50\\,\\mathrm{cm^2}=0{,}005\\,\\mathrm{m^2}\\): \\(p=20/0{,}005=4000\\,\\mathrm{Pa}\\)."
+    }
+   ],
+   "erros": [
+    "Usar a área em \\(\\mathrm{cm^2}\\) com a força em newtons e chamar o resultado de pascal. Converta: \\(1\\,\\mathrm{cm^2}=10^{-4}\\,\\mathrm{m^2}\\).",
+    "Confundir pressão com força. Uma força pequena numa área minúscula pode gerar pressão enorme (agulha), e uma força enorme numa área grande pode gerar pressão pequena (elefante).",
+    "Achar que um objeto de material denso sempre afunda. O que conta é a densidade média do corpo, que inclui as partes ocas."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um líquido tem massa \\(500\\,\\mathrm{g}\\) e ocupa \\(625\\,\\mathrm{cm^3}\\). Qual sua densidade?",
+     "r": "\\(d=500/625=0{,}8\\,\\mathrm{g/cm^3}=800\\,\\mathrm{kg/m^3}\\). Ele boia na água."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Escreva a densidade do mercúrio, \\(13{,}6\\,\\mathrm{g/cm^3}\\), em \\(\\mathrm{kg/m^3}\\), e diga a massa de \\(1\\,\\mathrm{L}\\) de mercúrio.",
+     "r": "\\(13{,}6\\cdot1000=13\\,600\\,\\mathrm{kg/m^3}\\). Um litro (\\(1000\\,\\mathrm{cm^3}\\)) tem \\(13\\,600\\,\\mathrm{g}=13{,}6\\,\\mathrm{kg}\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Você empurra uma tachinha com \\(50\\,\\mathrm{N}\\). A cabeça tem \\(1\\,\\mathrm{cm^2}\\) e a ponta \\(0{,}1\\,\\mathrm{mm^2}\\). Calcule a pressão no dedo e na parede.",
+     "r": "Cabeça: \\(A=10^{-4}\\,\\mathrm{m^2}\\), \\(p=50/10^{-4}=5\\times10^5\\,\\mathrm{Pa}\\). Ponta: \\(0{,}1\\,\\mathrm{mm^2}=10^{-7}\\,\\mathrm{m^2}\\), \\(p=50/10^{-7}=5\\times10^8\\,\\mathrm{Pa}\\), mil vezes maior. A força é a mesma nas duas pontas."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma esfera de aço tem volume externo de \\(100\\,\\mathrm{cm^3}\\) e massa \\(390\\,\\mathrm{g}\\). A massa específica do aço é \\(7{,}8\\,\\mathrm{g/cm^3}\\). A esfera é maciça? Se não, qual o volume da parte oca?",
+     "r": "Densidade da esfera: \\(390/100=3{,}9\\,\\mathrm{g/cm^3}\\), metade da do aço: ela é oca. Volume de aço: \\(390/7{,}8=50\\,\\mathrm{cm^3}\\). Parte oca: \\(100-50=50\\,\\mathrm{cm^3}\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma caixa-d'água de \\(1000\\,\\mathrm{L}\\), cheia, fica sobre uma laje. A base da caixa tem área de \\(1{,}25\\,\\mathrm{m^2}\\). Desprezando a massa da caixa, qual a pressão média que a água faz na laje? (\\(g=10\\,\\mathrm{m/s^2}\\))",
+     "r": "Massa de água: \\(1000\\,\\mathrm{kg}\\); peso \\(10\\,000\\,\\mathrm{N}\\). Pressão: \\(p=10\\,000/1{,}25=8000\\,\\mathrm{Pa}\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Compare a pressão no chão de um elefante de \\(5000\\,\\mathrm{kg}\\) com quatro patas de \\(0{,}1\\,\\mathrm{m^2}\\) cada, e a de uma pessoa de \\(50\\,\\mathrm{kg}\\) que apoia metade do peso num salto de \\(1\\,\\mathrm{cm^2}\\).",
+     "r": "Elefante: \\(p=50\\,000/0{,}4=1{,}25\\times10^5\\,\\mathrm{Pa}\\). Salto: \\(p=250/10^{-4}=2{,}5\\times10^6\\,\\mathrm{Pa}\\). O salto faz 20 vezes mais pressão."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "No Sistema Internacional, a unidade de pressão é o pascal, que equivale a:",
+     "alts": [
+      "\\(\\mathrm{N\\cdot m}\\)",
+      "\\(\\mathrm{kg/m^3}\\)",
+      "\\(\\mathrm{N/m^2}\\)",
+      "\\(\\mathrm{N/m}\\)",
+      "\\(\\mathrm{J/s}\\)"
+     ],
+     "c": 2,
+     "com": "Pressão é força dividida por área: \\(\\mathrm{N/m^2}\\). \\(\\mathrm{kg/m^3}\\) é unidade de densidade."
+    },
+    {
+     "q": "Qual é, aproximadamente, a massa de 2 litros de água?",
+     "alts": [
+      "\\(2\\,\\mathrm{g}\\)",
+      "\\(20\\,\\mathrm{g}\\)",
+      "\\(200\\,\\mathrm{g}\\)",
+      "\\(2\\,\\mathrm{kg}\\)",
+      "\\(20\\,\\mathrm{kg}\\)"
+     ],
+     "c": 3,
+     "com": "Água: \\(1\\,\\mathrm{g/cm^3}\\) e \\(1\\,\\mathrm{L}=1000\\,\\mathrm{cm^3}\\), logo \\(1\\,\\mathrm{kg}\\) por litro e \\(2\\,\\mathrm{kg}\\) em dois litros."
+    },
+    {
+     "q": "Uma faca afiada corta melhor que uma cega, com a mesma força, porque:",
+     "alts": [
+      "a área de contato é menor e a pressão é maior",
+      "a força aumenta quando a faca é afiada",
+      "a faca afiada tem mais massa",
+      "a pressão diminui no fio",
+      "o atrito some"
+     ],
+     "c": 0,
+     "com": "Com \\(p=F/A\\), diminuir a área aumenta a pressão. A força é a mesma; a pegadinha é dizer que a força aumenta."
+    },
+    {
+     "q": "Um cubo maciço de \\(2\\,\\mathrm{cm}\\) de aresta tem massa \\(64\\,\\mathrm{g}\\). Sua densidade é:",
+     "alts": [
+      "\\(32\\,\\mathrm{g/cm^3}\\)",
+      "\\(16\\,\\mathrm{g/cm^3}\\)",
+      "\\(4\\,\\mathrm{g/cm^3}\\)",
+      "\\(2\\,\\mathrm{g/cm^3}\\)",
+      "\\(8\\,\\mathrm{g/cm^3}\\)"
+     ],
+     "c": 4,
+     "com": "Volume \\(=2^3=8\\,\\mathrm{cm^3}\\), então \\(d=64/8=8\\,\\mathrm{g/cm^3}\\). Quem marca \\(32\\) dividiu pela aresta; quem marca \\(16\\), pela área de uma face."
+    },
+    {
+     "q": "Um tijolo é colocado sobre uma mesa em pé (menor face) e depois deitado (maior face). Comparando as duas situações:",
+     "alts": [
+      "a força e a pressão são maiores em pé",
+      "a força é igual e a pressão é maior em pé",
+      "a força é igual e a pressão é maior deitado",
+      "a força é maior deitado",
+      "força e pressão são iguais nas duas"
+     ],
+     "c": 1,
+     "com": "A força no apoio é o peso, igual nas duas posições. A área menor (em pé) gera pressão maior."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Fórmula da densidade",
+     "v": "\\(d=m/V\\)."
+    },
+    {
+     "f": "Densidade da água",
+     "v": "\\(1\\,\\mathrm{g/cm^3}=1000\\,\\mathrm{kg/m^3}\\); 1 L de água tem 1 kg."
+    },
+    {
+     "f": "Fórmula da pressão",
+     "v": "\\(p=F/A\\), em pascal (\\(\\mathrm{N/m^2}\\))."
+    },
+    {
+     "f": "\\(1\\,\\mathrm{cm^2}\\) em \\(\\mathrm{m^2}\\)",
+     "v": "\\(10^{-4}\\,\\mathrm{m^2}\\)."
+    },
+    {
+     "f": "Densidade × massa específica",
+     "v": "Massa específica: da substância. Densidade: do corpo inteiro, incluindo partes ocas."
+    }
+   ],
+   "figs": [
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 270\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"a7e5k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"a7e5p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"a7e5o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"a7e5b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"a7e5g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><line x1=\"30.0\" y1=\"190.0\" x2=\"610.0\" y2=\"190.0\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><rect x=\"60.0\" y=\"160.0\" width=\"120.0\" height=\"30.0\" rx=\"0\" stroke=\"#E0663F\" stroke-width=\"1.5\" fill=\"#E0663F\" fill-opacity=\"0.12\"/><line x1=\"120.0\" y1=\"126.0\" x2=\"120.0\" y2=\"156.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#a7e5k)\"/><text x=\"126.0\" y=\"138.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\">20 N</text><text x=\"120.0\" y=\"210.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">área 200 cm²</text><text x=\"120.0\" y=\"230.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">p = 1 000 Pa</text><rect x=\"250.0\" y=\"130.0\" width=\"120.0\" height=\"60.0\" rx=\"0\" stroke=\"#E0663F\" stroke-width=\"1.5\" fill=\"#E0663F\" fill-opacity=\"0.12\"/><line x1=\"310.0\" y1=\"96.0\" x2=\"310.0\" y2=\"126.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#a7e5k)\"/><text x=\"316.0\" y=\"108.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\">20 N</text><text x=\"310.0\" y=\"210.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">área 100 cm²</text><text x=\"310.0\" y=\"230.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">p = 2 000 Pa</text><rect x=\"470.0\" y=\"70.0\" width=\"60.0\" height=\"120.0\" rx=\"0\" stroke=\"#E0663F\" stroke-width=\"1.5\" fill=\"#E0663F\" fill-opacity=\"0.12\"/><line x1=\"500.0\" y1=\"36.0\" x2=\"500.0\" y2=\"66.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#a7e5k)\"/><text x=\"506.0\" y=\"48.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\">20 N</text><text x=\"500.0\" y=\"210.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">área 50 cm²</text><text x=\"500.0\" y=\"230.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">p = 4 000 Pa</text><text x=\"320.0\" y=\"262.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">mesma força, área menor → pressão maior</text></svg>",
+     "leg": "O mesmo tijolo de 20 N faz pressões diferentes no chão conforme a face apoiada."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 1, Moderna, capítulo sobre introdução à hidrostática: densidade e pressão"
+    },
+    {
+     "tipo": "livro",
+     "t": "Gaspar, A. Compreendendo a Física, vol. 1, Ática, capítulo sobre fluidos: densidade e pressão"
+    },
+    {
+     "tipo": "livro",
+     "t": "Hewitt, P. G. Física Conceitual, Bookman, capítulo sobre líquidos: densidade e pressão"
+    }
+   ],
+   "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo de introdução à hidrostática (densidade e pressão).",
+   "video": "",
+   "id": 128
+  },
+  {
+   "t": "Teorema de Stevin e pressão atmosférica",
+   "tema": "Hidrostática",
+   "min": 22,
+   "intro": "Quem já mergulhou no fundo da piscina sentiu o ouvido apertar. A pressão cresce com a profundidade de um jeito simples e previsível, e o ar em cima de nós também pesa.",
+   "secoes": [
+    {
+     "h": "O peso da coluna de líquido",
+     "p": [
+      "Imagine uma coluna de água em pé, de área \\(A\\) e altura \\(h\\), dentro de uma piscina. O fundo dessa coluna sustenta o peso de toda a água que está em cima. A massa dessa água é \\(m=d\\,V=d\\,A\\,h\\), e o peso é \\(d\\,A\\,h\\,g\\). Dividindo pela área, a pressão causada pela água é \\(p=d\\,g\\,h\\). A área some: só importam a densidade do líquido, a gravidade e a profundidade.",
+      "Essa é a <b>pressão hidrostática</b>. Na água, com \\(d=1000\\,\\mathrm{kg/m^3}\\) e \\(g=10\\,\\mathrm{m/s^2}\\), cada metro de profundidade soma \\(10^4\\,\\mathrm{Pa}\\). A cada \\(10\\,\\mathrm{m}\\) de água, soma \\(10^5\\,\\mathrm{Pa}\\), praticamente uma atmosfera. Um mergulhador a \\(30\\,\\mathrm{m}\\) sente quatro atmosferas: uma do ar e três da água.",
+      "Na superfície já existe a pressão do ar. Então a pressão total (ou absoluta) num ponto a profundidade \\(h\\) é \\(p=p_{atm}+d\\,g\\,h\\). Esse resultado é o <b>teorema de Stevin</b>, em homenagem ao engenheiro flamengo Simon Stevin, do século XVI.",
+      "Por que a largura da coluna não importa? Se você dobrar a área, dobra a quantidade de água em cima e dobra o peso, mas esse peso também se espalha numa área duas vezes maior. As duas coisas se compensam, e a força por área continua a mesma. É esse cancelamento que faz a pressão depender só da profundidade."
+     ]
+    },
+    {
+     "h": "O que o teorema diz e o que ele não diz",
+     "p": [
+      "Uma consequência forte: <b>pontos na mesma profundidade de um mesmo líquido em repouso têm a mesma pressão</b>, qualquer que seja o formato do recipiente. Um copo fino e um balde largo, ambos com \\(30\\,\\mathrm{cm}\\) de água, têm a mesma pressão no fundo. Isso surpreende tanta gente que ganhou o nome de <b>paradoxo hidrostático</b>.",
+      "Daí vêm os <b>vasos comunicantes</b>: em tubos ligados pela base com um único líquido, o nível fica igual em todos, não importa a forma. O pedreiro usa uma mangueira transparente com água para marcar a mesma altura em paredes distantes. A caixa-d'água no alto da casa faz a água chegar às torneiras com pressão porque a torneira está vários metros abaixo do nível da caixa.",
+      "Com dois líquidos que não se misturam num tubo em U, como água e óleo, igualamos as pressões na altura da superfície de separação: \\(d_1h_1=d_2h_2\\). O líquido menos denso forma uma coluna mais alta. Esse é o princípio dos manômetros de tubo em U usados em laboratório."
+     ]
+    },
+    {
+     "h": "O ar também pesa: Torricelli",
+     "p": [
+      "Vivemos no fundo de um oceano de ar com dezenas de quilômetros de espessura. O peso dessa camada cria a <b>pressão atmosférica</b>, de cerca de \\(1{,}01\\times10^5\\,\\mathrm{Pa}\\) ao nível do mar. Não sentimos porque nosso corpo empurra de volta com a mesma pressão por dentro.",
+      "Em 1643, Evangelista Torricelli encheu de mercúrio um tubo de cerca de um metro, tampou, virou de cabeça para baixo numa bacia de mercúrio e destampou. O mercúrio desceu até parar numa coluna de \\(76\\,\\mathrm{cm}\\) acima do nível da bacia, deixando vácuo em cima. A pressão do ar na bacia sustentava a coluna. Por isso se diz que \\(1\\,\\mathrm{atm}=76\\,\\mathrm{cmHg}=760\\,\\mathrm{mmHg}\\).",
+      "Com água, que é \\(13{,}6\\) vezes menos densa, a coluna precisaria de \\(0{,}76\\cdot13{,}6\\approx10{,}3\\,\\mathrm{m}\\). É por isso que nenhuma bomba de sucção consegue puxar água de um poço com mais de uns \\(10\\,\\mathrm{m}\\) de profundidade: ela só reduz a pressão em cima, e quem empurra a água para cima é a atmosfera.",
+      "Subindo uma montanha, há menos ar em cima e a pressão cai. Em La Paz, a cerca de \\(3600\\,\\mathrm{m}\\), a pressão é uns \\(65\\%\\) da do nível do mar."
+     ]
+    },
+    {
+     "h": "Stevin no dia a dia",
+     "p": [
+      "Barragens são mais grossas embaixo do que em cima porque a pressão da água cresce com a profundidade. O canudinho funciona porque você reduz a pressão na boca e a atmosfera empurra o suco para cima. O medidor de pressão arterial mede em \\(\\mathrm{mmHg}\\) justamente por herança do tubo de Torricelli.",
+      "Uma observação sobre pressão <b>manométrica</b>: muitos medidores, como o calibrador de pneu, mostram só o que passa da atmosfera. Quando o calibrador marca \\(2\\,\\mathrm{atm}\\), a pressão absoluta dentro do pneu é cerca de \\(3\\,\\mathrm{atm}\\).",
+      "O ouvido dói no fundo da piscina porque a água empurra o tímpano por fora com pressão maior do que a do ar dentro do ouvido. Mergulhadores equalizam a pressão soprando com o nariz tampado, para mandar ar para dentro do ouvido médio. Em mergulhos profundos, a subida precisa ser lenta, porque gases dissolvidos no sangue sob alta pressão formam bolhas se a pressão cair de repente.",
+      "No hospital, a bolsa de soro fica pendurada acima do braço do paciente por um motivo de Stevin. Uma bolsa a \\(1\\,\\mathrm{m}\\) acima da veia cria cerca de \\(1000\\cdot10\\cdot1=10^4\\,\\mathrm{Pa}\\), o equivalente a uns \\(75\\,\\mathrm{mmHg}\\), mais que a pressão nas veias do braço. Por isso o soro entra sem bomba. Se a bolsa for baixada até a altura do braço, o soro para de descer."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[p=p_{atm}+d\\,g\\,h\\]",
+     "d": "teorema de Stevin: pressão absoluta a uma profundidade h num líquido de densidade d."
+    },
+    {
+     "f": "\\[\\Delta p=d\\,g\\,\\Delta h\\]",
+     "d": "diferença de pressão entre dois pontos do mesmo líquido separados por um desnível \\(\\Delta h\\)."
+    },
+    {
+     "f": "\\[d_1\\,h_1=d_2\\,h_2\\]",
+     "d": "tubo em U com dois líquidos imiscíveis: alturas medidas a partir da superfície de separação."
+    },
+    {
+     "f": "\\[1\\,\\mathrm{atm}=76\\,\\mathrm{cmHg}\\approx1{,}01\\times10^{5}\\,\\mathrm{Pa}\\]",
+     "d": "pressão atmosférica ao nível do mar, medida pela coluna de mercúrio de Torricelli."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Qual a pressão total sobre um mergulhador a \\(10\\,\\mathrm{m}\\) de profundidade num lago? Use \\(p_{atm}=1{,}0\\times10^5\\,\\mathrm{Pa}\\), \\(d=1000\\,\\mathrm{kg/m^3}\\) e \\(g=10\\,\\mathrm{m/s^2}\\).",
+     "r": "Passo 1: parte da água: \\(d\\,g\\,h=1000\\cdot10\\cdot10=1{,}0\\times10^5\\,\\mathrm{Pa}\\). Passo 2: soma com a atmosfera: \\(p=2{,}0\\times10^5\\,\\mathrm{Pa}\\), cerca de 2 atm."
+    },
+    {
+     "q": "A caixa-d'água de um prédio está \\(12\\,\\mathrm{m}\\) acima de uma torneira. Qual a diferença de pressão entre a superfície da caixa e a torneira fechada?",
+     "r": "Passo 1: \\(\\Delta p=d\\,g\\,\\Delta h\\). Passo 2: \\(\\Delta p=1000\\cdot10\\cdot12=1{,}2\\times10^5\\,\\mathrm{Pa}\\). A torneira está sob 1,2 atm a mais do que a superfície da caixa."
+    },
+    {
+     "q": "Num tubo em U com água, despeja-se óleo (\\(0{,}8\\,\\mathrm{g/cm^3}\\)) num dos ramos. A coluna de óleo fica com \\(10\\,\\mathrm{cm}\\) acima da superfície de separação. Quanto a água sobe no outro ramo, acima dessa mesma altura?",
+     "r": "Passo 1: na altura da separação, as pressões são iguais: \\(d_{óleo}h_{óleo}=d_{água}h_{água}\\). Passo 2: \\(0{,}8\\cdot10=1{,}0\\cdot h\\). Passo 3: \\(h=8\\,\\mathrm{cm}\\). O óleo, menos denso, precisa de coluna mais alta."
+    }
+   ],
+   "erros": [
+    "Achar que a pressão no fundo depende da quantidade de líquido ou da largura do recipiente. Só importam densidade, g e profundidade.",
+    "Esquecer a pressão atmosférica quando o problema pede pressão total (absoluta), ou somá-la quando pede só a pressão do líquido (hidrostática ou manométrica).",
+    "Medir h a partir do fundo. A profundidade é medida a partir da superfície livre do líquido, para baixo."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Qual a pressão causada só pela água a \\(5\\,\\mathrm{m}\\) de profundidade? (\\(g=10\\,\\mathrm{m/s^2}\\))",
+     "r": "\\(p=1000\\cdot10\\cdot5=5\\times10^4\\,\\mathrm{Pa}\\), meia atmosfera."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Se Torricelli tivesse usado água no lugar de mercúrio, qual seria a altura aproximada da coluna? Use \\(p_{atm}=1{,}0\\times10^5\\,\\mathrm{Pa}\\).",
+     "r": "\\(h=p_{atm}/(d\\,g)=10^5/(1000\\cdot10)=10\\,\\mathrm{m}\\). Com os valores mais exatos, cerca de \\(10{,}3\\,\\mathrm{m}\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Em que profundidade de um lago a pressão total vale \\(3{,}0\\times10^5\\,\\mathrm{Pa}\\)? Use \\(p_{atm}=1{,}0\\times10^5\\,\\mathrm{Pa}\\).",
+     "r": "A água precisa contribuir \\(2{,}0\\times10^5\\,\\mathrm{Pa}\\): \\(h=2\\times10^5/(1000\\cdot10)=20\\,\\mathrm{m}\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Três recipientes de formatos diferentes (um cônico, um cilíndrico e um que se alarga para cima) têm água até \\(30\\,\\mathrm{cm}\\). Compare a pressão hidrostática no fundo de cada um.",
+     "r": "É a mesma nos três: \\(p=1000\\cdot10\\cdot0{,}30=3000\\,\\mathrm{Pa}\\). A forma do recipiente não importa (paradoxo hidrostático)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) No alto de uma montanha, a pressão atmosférica é \\(70\\%\\) da pressão ao nível do mar. Qual seria a altura da coluna de mercúrio num barômetro de Torricelli lá em cima?",
+     "r": "Ao nível do mar, \\(76\\,\\mathrm{cm}\\). Lá em cima, \\(0{,}70\\cdot76=53{,}2\\,\\mathrm{cm}\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Num tubo em U com mercúrio (\\(13{,}6\\,\\mathrm{g/cm^3}\\)), coloca-se água num ramo até formar \\(27{,}2\\,\\mathrm{cm}\\) de coluna acima da superfície de separação. Qual o desnível entre essa superfície e o nível do mercúrio no outro ramo?",
+     "r": "\\(13{,}6\\cdot h=1{,}0\\cdot27{,}2\\Rightarrow h=2\\,\\mathrm{cm}\\)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Num líquido em repouso, a pressão hidrostática num ponto depende:",
+     "alts": [
+      "da forma do recipiente",
+      "da quantidade total de líquido",
+      "da área do fundo",
+      "da densidade do líquido e da profundidade do ponto",
+      "só da pressão atmosférica"
+     ],
+     "c": 3,
+     "com": "\\(p=d\\,g\\,h\\). Forma, área e volume total não entram; essa é a pegadinha do paradoxo hidrostático."
+    },
+    {
+     "q": "Na água, a cada 10 m de profundidade, a pressão aumenta aproximadamente:",
+     "alts": [
+      "1 atm",
+      "10 atm",
+      "0,1 atm",
+      "100 atm",
+      "nada, ela é constante"
+     ],
+     "c": 0,
+     "com": "\\(1000\\cdot10\\cdot10=10^5\\,\\mathrm{Pa}\\approx1\\,\\mathrm{atm}\\)."
+    },
+    {
+     "q": "No experimento de Torricelli ao nível do mar, a coluna de mercúrio fica com altura de cerca de:",
+     "alts": [
+      "\\(10\\,\\mathrm{m}\\)",
+      "\\(1\\,\\mathrm{m}\\)",
+      "\\(76\\,\\mathrm{cm}\\)",
+      "\\(13{,}6\\,\\mathrm{cm}\\)",
+      "\\(7{,}6\\,\\mathrm{cm}\\)"
+     ],
+     "c": 2,
+     "com": "76 cm de mercúrio equilibram a atmosfera. Os 10 m valem para uma coluna de água."
+    },
+    {
+     "q": "Num tubo em U com água, uma coluna de \\(20\\,\\mathrm{cm}\\) de óleo (\\(0{,}8\\,\\mathrm{g/cm^3}\\)) é equilibrada por uma coluna de água, acima da superfície de separação, de:",
+     "alts": [
+      "\\(20\\,\\mathrm{cm}\\)",
+      "\\(25\\,\\mathrm{cm}\\)",
+      "\\(8\\,\\mathrm{cm}\\)",
+      "\\(16\\,\\mathrm{cm}\\)",
+      "\\(12\\,\\mathrm{cm}\\)"
+     ],
+     "c": 3,
+     "com": "\\(0{,}8\\cdot20=1{,}0\\cdot h\\Rightarrow h=16\\,\\mathrm{cm}\\). Quem marca 25 inverteu a razão."
+    },
+    {
+     "q": "Ao beber por um canudinho, o suco sobe porque:",
+     "alts": [
+      "a boca puxa o líquido com uma força de sucção",
+      "a pressão atmosférica empurra o suco quando a pressão na boca diminui",
+      "o suco perde peso no canudo",
+      "a gravidade diminui dentro do canudo",
+      "a pressão na boca aumenta"
+     ],
+     "c": 1,
+     "com": "Não existe força de sucção puxando o líquido. Você reduz a pressão dentro da boca, e a atmosfera, maior, empurra o suco para cima."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Teorema de Stevin",
+     "v": "\\(p=p_{atm}+d\\,g\\,h\\)."
+    },
+    {
+     "f": "Pressão a cada 10 m de água",
+     "v": "Soma cerca de \\(10^5\\,\\mathrm{Pa}\\approx1\\,\\mathrm{atm}\\)."
+    },
+    {
+     "f": "1 atm em mercúrio",
+     "v": "\\(76\\,\\mathrm{cmHg}=760\\,\\mathrm{mmHg}\\)."
+    },
+    {
+     "f": "Tubo em U com dois líquidos",
+     "v": "\\(d_1h_1=d_2h_2\\), a partir da superfície de separação."
+    },
+    {
+     "f": "Paradoxo hidrostático",
+     "v": "A pressão no fundo não depende da forma do recipiente, só da altura do líquido."
+    }
+   ],
+   "figs": [
+    {
+     "s": 0,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 280\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"a7e6k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"a7e6p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"a7e6o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"a7e6b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"a7e6g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><line x1=\"90.0\" y1=\"240.0\" x2=\"528.0\" y2=\"240.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#a7e6k)\"/><line x1=\"90.0\" y1=\"240.0\" x2=\"90.0\" y2=\"32.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#a7e6k)\"/><line x1=\"90.0\" y1=\"237.0\" x2=\"90.0\" y2=\"243.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"90.0\" y=\"257.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">0</text><line x1=\"230.0\" y1=\"237.0\" x2=\"230.0\" y2=\"243.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"230.0\" y=\"257.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">10</text><line x1=\"370.0\" y1=\"237.0\" x2=\"370.0\" y2=\"243.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"370.0\" y=\"257.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">20</text><line x1=\"510.0\" y1=\"237.0\" x2=\"510.0\" y2=\"243.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"510.0\" y=\"257.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">30</text><line x1=\"87.0\" y1=\"192.5\" x2=\"93.0\" y2=\"192.5\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"83.0\" y=\"196.5\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">1</text><line x1=\"87.0\" y1=\"145.0\" x2=\"93.0\" y2=\"145.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"83.0\" y=\"149.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">2</text><line x1=\"87.0\" y1=\"97.5\" x2=\"93.0\" y2=\"97.5\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"83.0\" y=\"101.5\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">3</text><line x1=\"87.0\" y1=\"50.0\" x2=\"93.0\" y2=\"50.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"83.0\" y=\"54.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">4</text><text x=\"532.0\" y=\"244.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">h (m)</text><text x=\"96.0\" y=\"28.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">p (×10⁵ Pa)</text><path d=\"M90.0 192.5 L97.0 190.1 L104.0 187.8 L111.0 185.4 L118.0 183.0 L125.0 180.6 L132.0 178.2 L139.0 175.9 L146.0 173.5 L153.0 171.1 L160.0 168.8 L167.0 166.4 L174.0 164.0 L181.0 161.6 L188.0 159.2 L195.0 156.9 L202.0 154.5 L209.0 152.1 L216.0 149.8 L223.0 147.4 L230.0 145.0 L237.0 142.6 L244.0 140.2 L251.0 137.9 L258.0 135.5 L265.0 133.1 L272.0 130.8 L279.0 128.4 L286.0 126.0 L293.0 123.6 L300.0 121.2 L307.0 118.9 L314.0 116.5 L321.0 114.1 L328.0 111.8 L335.0 109.4 L342.0 107.0 L349.0 104.6 L356.0 102.2 L363.0 99.9 L370.0 97.5 L377.0 95.1 L384.0 92.8 L391.0 90.4 L398.0 88.0 L405.0 85.6 L412.0 83.2 L419.0 80.9 L426.0 78.5 L433.0 76.1 L440.0 73.8 L447.0 71.4 L454.0 69.0 L461.0 66.6 L468.0 64.2 L475.0 61.9 L482.0 59.5 L489.0 57.1 L496.0 54.7 L503.0 52.4 L510.0 50.0\" stroke=\"#8762F3\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"90.0\" cy=\"192.5\" r=\"3.5\" fill=\"#8762F3\"/><line x1=\"90.0\" y1=\"192.5\" x2=\"90.0\" y2=\"240.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><circle cx=\"230.0\" cy=\"145.0\" r=\"3.5\" fill=\"#8762F3\"/><line x1=\"230.0\" y1=\"145.0\" x2=\"230.0\" y2=\"240.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><circle cx=\"370.0\" cy=\"97.5\" r=\"3.5\" fill=\"#8762F3\"/><line x1=\"370.0\" y1=\"97.5\" x2=\"370.0\" y2=\"240.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><circle cx=\"510.0\" cy=\"50.0\" r=\"3.5\" fill=\"#8762F3\"/><line x1=\"510.0\" y1=\"50.0\" x2=\"510.0\" y2=\"240.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text x=\"100.0\" y=\"210.5\" font-size=\"12\" fill=\"#2E7FC4\" text-anchor=\"start\">p<tspan baseline-shift=\"sub\" font-size=\"9\">atm</tspan> na superfície</text><text x=\"118.0\" y=\"64.2\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">p = p<tspan baseline-shift=\"sub\" font-size=\"10\">atm</tspan> + ρgh</text><text x=\"118.0\" y=\"82.2\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\">+1 atm a cada 10 m de água</text></svg>",
+     "leg": "Na água, a pressão absoluta cresce em linha reta com a profundidade: 1 atm a mais a cada 10 m."
+    },
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"a7e7k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"a7e7p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"a7e7o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"a7e7b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"a7e7g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><path d=\"M220 40 L220 250 Q220 280 250 280 L400 280 Q430 280 430 250 L430 40\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M270 40 L270 240 L380 240 L380 40\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"220.0\" y=\"90.0\" width=\"50.0\" height=\"100.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0\" fill=\"#E0663F\" fill-opacity=\"0.15\"/><path d=\"M220 190 L220 250 Q220 280 250 280 L400 280 Q430 280 430 250 L430 110 L380 110 L380 240 L270 240 L270 190 Z\" stroke=\"#1B1726\" stroke-width=\"0\" fill=\"#2E7FC4\" fill-opacity=\"0.12\"/><line x1=\"190.0\" y1=\"190.0\" x2=\"460.0\" y2=\"190.0\" stroke=\"#8762F3\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><text x=\"466.0\" y=\"194.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">mesma pressão</text><line x1=\"206.0\" y1=\"190.0\" x2=\"206.0\" y2=\"90.0\" stroke=\"#1B1726\" stroke-width=\"1\" marker-end=\"url(#a7e7k)\" marker-start=\"url(#a7e7k)\"/><text x=\"200.0\" y=\"140.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">10 cm</text><line x1=\"444.0\" y1=\"190.0\" x2=\"444.0\" y2=\"110.0\" stroke=\"#1B1726\" stroke-width=\"1\" marker-end=\"url(#a7e7k)\" marker-start=\"url(#a7e7k)\"/><text x=\"450.0\" y=\"150.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">8 cm</text><text x=\"245.0\" y=\"80.0\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"middle\">óleo</text><text x=\"405.0\" y=\"100.0\" font-size=\"13\" fill=\"#2E7FC4\" text-anchor=\"middle\">água</text><text x=\"320.0\" y=\"294.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">0,8 · 10 = 1,0 · 8</text></svg>",
+     "leg": "Tubo em U: na altura da separação, a pressão é igual dos dois lados, então a coluna de óleo é mais alta."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 1, Moderna, capítulo sobre hidrostática: teorema de Stevin e pressão atmosférica"
+    },
+    {
+     "tipo": "livro",
+     "t": "Gaspar, A. Compreendendo a Física, vol. 1, Ática, capítulo sobre pressão nos líquidos e experiência de Torricelli"
+    },
+    {
+     "tipo": "livro",
+     "t": "Hewitt, P. G. Física Conceitual, Bookman, capítulo sobre pressão atmosférica"
+    }
+   ],
+   "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre o teorema de Stevin e a pressão atmosférica.",
+   "video": "",
+   "id": 129
+  },
+  {
+   "t": "Princípio de Pascal e prensa hidráulica",
+   "tema": "Hidrostática",
+   "min": 18,
+   "intro": "Com uma mão você levanta um carro no macaco hidráulico, e um pedal leve para um caminhão. O segredo é que um líquido transmite pressão por inteiro, e isso permite multiplicar forças.",
+   "secoes": [
+    {
+     "h": "Aperte num ponto, sente em todos",
+     "p": [
+      "Pegue uma bisnaga de pasta de dente fechada e aperte no meio. A pasta empurra a tampa, o fundo e as laterais. Num líquido preso num recipiente, qualquer aumento de pressão feito num ponto chega a todos os outros pontos. Esse é o <b>princípio de Pascal</b>, enunciado por Blaise Pascal no século XVII.",
+      "Em palavras mais precisas: um acréscimo de pressão aplicado a um líquido em equilíbrio é <b>transmitido integralmente</b> a todos os pontos do líquido e às paredes do recipiente. Se você aumenta a pressão em \\(2\\times10^4\\,\\mathrm{Pa}\\) num lugar, todos os pontos ganham esses mesmos \\(2\\times10^4\\,\\mathrm{Pa}\\).",
+      "Isso funciona bem porque os líquidos são praticamente <b>incompressíveis</b>: o volume quase não muda quando você aperta. Com um gás, parte do aperto vira compressão do próprio gás. É por isso que bolhas de ar no óleo de freio deixam o pedal mole, e o mecânico precisa sangrar o sistema.",
+      "Um exemplo com números: uma seringa cheia de água, com a ponta tampada, tem êmbolo de \\(2\\,\\mathrm{cm^2}\\). Se você empurra o êmbolo com \\(10\\,\\mathrm{N}\\), a pressão da água aumenta \\(10/(2\\times10^{-4})=5\\times10^4\\,\\mathrm{Pa}\\). Esse mesmo aumento aparece na ponta tampada, nas paredes da seringa e em qualquer outro ponto da água lá dentro."
+     ]
+    },
+    {
+     "h": "A prensa hidráulica",
+     "p": [
+      "Agora imagine dois cilindros ligados por baixo, cheios de óleo, cada um com um pistão. O pistão pequeno tem área \\(A_1\\) e o grande, área \\(A_2\\). Se você empurra o pequeno com força \\(F_1\\), cria um acréscimo de pressão \\(F_1/A_1\\). Pelo princípio de Pascal, esse acréscimo chega ao pistão grande, que recebe força \\(F_2=\\frac{F_1}{A_1}A_2\\).",
+      "Escrito de forma simétrica: \\(\\frac{F_1}{A_1}=\\frac{F_2}{A_2}\\). Se a área grande é 50 vezes maior, a força também sai 50 vezes maior. Com \\(A_1=10\\,\\mathrm{cm^2}\\) e \\(A_2=500\\,\\mathrm{cm^2}\\), empurrar com \\(100\\,\\mathrm{N}\\) gera \\(5000\\,\\mathrm{N}\\) no outro lado, o bastante para erguer uma massa de \\(500\\,\\mathrm{kg}\\).",
+      "Cuidado com pistões circulares: a área é \\(\\pi r^2\\). Se o raio do pistão grande é 10 vezes o do pequeno, a área é \\(10^2=100\\) vezes maior, e a força também. Muitas questões dão o diâmetro: a razão das áreas é o quadrado da razão dos diâmetros.",
+      "Note que as áreas podem ficar em \\(\\mathrm{cm^2}\\) na equação da prensa, desde que as duas estejam na mesma unidade, porque só a razão entre elas importa. Já para calcular a pressão em pascal, a área precisa estar em \\(\\mathrm{m^2}\\). Antes de fazer a conta, pergunte-se se o problema quer força ou pressão."
+     ]
+    },
+    {
+     "h": "Não existe almoço grátis",
+     "p": [
+      "Se a prensa multiplica a força, será que ela cria energia? Não. Quando o pistão pequeno desce uma distância \\(d_1\\), ele empurra um volume \\(A_1d_1\\) de óleo para o outro lado. Esse mesmo volume faz o pistão grande subir \\(d_2\\), com \\(A_1d_1=A_2d_2\\). Como \\(A_2\\) é maior, \\(d_2\\) é menor.",
+      "Multiplicando, o trabalho de entrada \\(F_1d_1\\) é igual ao trabalho de saída \\(F_2d_2\\). A prensa troca força por deslocamento: você empurra pouco, mas por um caminho longo, e o pistão grande empurra muito, mas por um caminho curto. Na prática, isso aparece como várias bombadas do macaco para o carro subir alguns centímetros.",
+      "Essa é a mesma lógica da alavanca da aula de torque. Máquinas simples não criam energia; elas só mudam a forma de aplicar a força. Em toda máquina real, ainda há perdas por atrito, então o trabalho de saída é um pouco menor que o de entrada.",
+      "Uma comparação ajuda a fixar: no exemplo do elevador de oficina, você empurra com a força de quem segura uma mochila, mas precisa empurrar ao longo de \\(10\\,\\mathrm{m}\\) somando todas as bombadas. O carro, de mais de uma tonelada, sobe só \\(10\\,\\mathrm{cm}\\). O produto força vezes distância é o mesmo dos dois lados."
+     ]
+    },
+    {
+     "h": "Onde está a prensa",
+     "p": [
+      "O <b>freio hidráulico</b> do carro: o pedal empurra um pistão pequeno (cilindro mestre), e o óleo leva a pressão até pistões maiores nas rodas, que apertam as pastilhas contra o disco. O <b>elevador</b> dos postos e oficinas e o <b>macaco hidráulico</b> funcionam com o mesmo princípio. Escavadeiras, guindastes, prensas industriais e a direção hidráulica também.",
+      "Na medicina, a seringa transmite a pressão do êmbolo ao líquido. Nas máquinas de cadeira de dentista e de cabeleireiro, uma pequena alavanca com pistão hidráulico levanta a cadeira com a pessoa sentada.",
+      "O freio hidráulico tem uma vantagem extra: como a pressão se transmite igual por todo o óleo, as quatro rodas recebem a mesma pressão ao mesmo tempo, mesmo com tubos de comprimentos diferentes. Isso dá uma frenagem equilibrada. Os pistões das rodas dianteiras costumam ser maiores, porque é na frente que o carro mais precisa de força ao frear.",
+      "A prensa também aparece na indústria: prensas hidráulicas moldam chapas de aço para portas de carro, compactam sucata e extraem óleo de sementes. Em todas, uma bomba pequena faz uma pressão alta no óleo, e um pistão de grande área transforma essa pressão em forças de toneladas."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[\\Delta p_{\\text{ponto 1}}=\\Delta p_{\\text{ponto 2}}\\]",
+     "d": "princípio de Pascal: o acréscimo de pressão é transmitido igual a todos os pontos do líquido."
+    },
+    {
+     "f": "\\[\\frac{F_1}{A_1}=\\frac{F_2}{A_2}\\]",
+     "d": "prensa hidráulica: a força sai multiplicada pela razão entre as áreas."
+    },
+    {
+     "f": "\\[A_1\\,d_1=A_2\\,d_2\\qquad F_1\\,d_1=F_2\\,d_2\\]",
+     "d": "o volume deslocado é o mesmo e o trabalho de entrada é igual ao de saída (sem perdas)."
+    },
+    {
+     "f": "\\[\\frac{A_2}{A_1}=\\left(\\frac{r_2}{r_1}\\right)^2\\]",
+     "d": "para pistões circulares, a razão das áreas é o quadrado da razão dos raios (ou diâmetros)."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Numa prensa, \\(A_1=10\\,\\mathrm{cm^2}\\) e \\(A_2=500\\,\\mathrm{cm^2}\\). Que força o pistão grande exerce quando o pequeno é empurrado com \\(100\\,\\mathrm{N}\\)?",
+     "r": "Passo 1: razão das áreas: \\(500/10=50\\). Passo 2: \\(F_2=100\\cdot50=5000\\,\\mathrm{N}\\). As áreas podem ficar em \\(\\mathrm{cm^2}\\), porque só a razão importa."
+    },
+    {
+     "q": "Um elevador hidráulico ergue um carro de \\(1200\\,\\mathrm{kg}\\). O pistão grande tem raio \\(30\\,\\mathrm{cm}\\) e o pequeno, \\(3\\,\\mathrm{cm}\\). Que força deve ser aplicada no pequeno? (\\(g=10\\,\\mathrm{m/s^2}\\))",
+     "r": "Passo 1: peso do carro \\(12\\,000\\,\\mathrm{N}\\). Passo 2: razão das áreas \\(=(30/3)^2=100\\). Passo 3: \\(F_1=12\\,000/100=120\\,\\mathrm{N}\\), o peso de uma massa de \\(12\\,\\mathrm{kg}\\)."
+    },
+    {
+     "q": "No elevador do exemplo anterior, quanto o pistão pequeno precisa descer, no total, para o carro subir \\(10\\,\\mathrm{cm}\\)? Confira os trabalhos.",
+     "r": "Passo 1: \\(A_1d_1=A_2d_2\\Rightarrow d_1=100\\cdot10\\,\\mathrm{cm}=1000\\,\\mathrm{cm}=10\\,\\mathrm{m}\\) (em várias bombadas). Passo 2: trabalho de entrada \\(120\\cdot10=1200\\,\\mathrm{J}\\). Passo 3: trabalho de saída \\(12\\,000\\cdot0{,}1=1200\\,\\mathrm{J}\\). Iguais, como manda a conservação da energia."
+    }
+   ],
+   "erros": [
+    "Usar a razão dos raios ou diâmetros direto como razão das forças. A força segue a razão das áreas, que é o quadrado da razão dos raios.",
+    "Achar que a prensa multiplica energia. Ela multiplica força e divide deslocamento; o trabalho se conserva.",
+    "Pensar que a pressão é maior no pistão grande. A pressão é a mesma nos dois (na mesma altura); a força é que muda com a área."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Numa prensa, \\(A_1=2\\,\\mathrm{cm^2}\\), \\(A_2=40\\,\\mathrm{cm^2}\\) e \\(F_1=30\\,\\mathrm{N}\\). Calcule \\(F_2\\).",
+     "r": "\\(F_2=30\\cdot40/2=600\\,\\mathrm{N}\\)."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Num recipiente fechado cheio de água, um êmbolo aumenta a pressão em \\(2\\times10^4\\,\\mathrm{Pa}\\). Qual o aumento de pressão num ponto da parede oposta?",
+     "r": "Pelo princípio de Pascal, o mesmo: \\(2\\times10^4\\,\\mathrm{Pa}\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Os pistões de uma prensa têm diâmetros de \\(4\\,\\mathrm{cm}\\) e \\(20\\,\\mathrm{cm}\\). Que força no pequeno equilibra \\(5000\\,\\mathrm{N}\\) no grande?",
+     "r": "Razão das áreas \\(=(20/4)^2=25\\). \\(F_1=5000/25=200\\,\\mathrm{N}\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Num macaco hidráulico, \\(A_2/A_1=50\\). Em cada bombada o pistão pequeno desce \\(20\\,\\mathrm{cm}\\). Quanto o carro sobe por bombada, e quantas bombadas são necessárias para subir \\(10\\,\\mathrm{cm}\\)?",
+     "r": "\\(d_2=20/50=0{,}4\\,\\mathrm{cm}\\) por bombada. Para \\(10\\,\\mathrm{cm}\\): \\(10/0{,}4=25\\) bombadas."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) No freio de um carro, o pedal funciona como alavanca e multiplica por 4 a força do pé. O motorista pisa com \\(100\\,\\mathrm{N}\\). O pistão do cilindro mestre tem \\(2\\,\\mathrm{cm^2}\\) e o pistão de cada roda, \\(8\\,\\mathrm{cm^2}\\). Calcule a pressão no óleo e a força em cada pistão da roda.",
+     "r": "Força no cilindro mestre: \\(4\\cdot100=400\\,\\mathrm{N}\\). Pressão: \\(400/(2\\times10^{-4})=2\\times10^6\\,\\mathrm{Pa}\\). Em cada roda: \\(F=2\\times10^6\\cdot8\\times10^{-4}=1600\\,\\mathrm{N}\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma pessoa consegue fazer no máximo \\(50\\,\\mathrm{N}\\) num pistão de \\(5\\,\\mathrm{cm^2}\\). Qual a área mínima do pistão grande para erguer uma caminhonete de \\(2000\\,\\mathrm{kg}\\)? (\\(g=10\\,\\mathrm{m/s^2}\\))",
+     "r": "\\(A_2=F_2A_1/F_1=20\\,000\\cdot5/50=2000\\,\\mathrm{cm^2}=0{,}2\\,\\mathrm{m^2}\\)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "O princípio de Pascal afirma que, num líquido em equilíbrio:",
+     "alts": [
+      "a pressão é a mesma em todos os pontos",
+      "um acréscimo de pressão é transmitido integralmente a todos os pontos",
+      "a força é a mesma em todos os pontos",
+      "a pressão só depende da área",
+      "o líquido sempre se comprime"
+     ],
+     "c": 1,
+     "com": "O que se transmite igual é o acréscimo de pressão. A pressão total ainda varia com a profundidade (Stevin), então a alternativa A é a pegadinha."
+    },
+    {
+     "q": "Numa prensa hidráulica, o diâmetro do pistão grande é o triplo do diâmetro do pequeno. A força no grande é:",
+     "alts": [
+      "igual à do pequeno",
+      "o triplo",
+      "seis vezes maior",
+      "nove vezes maior",
+      "um terço"
+     ],
+     "c": 3,
+     "com": "A área cresce com o quadrado do diâmetro: \\(3^2=9\\). Quem marca o triplo usou o diâmetro direto."
+    },
+    {
+     "q": "Uma prensa hidráulica multiplica a força por 20. Comparando com o pistão pequeno, o pistão grande:",
+     "alts": [
+      "se desloca 20 vezes menos",
+      "se desloca 20 vezes mais",
+      "se desloca igual",
+      "recebe 20 vezes mais energia",
+      "recebe pressão 20 vezes maior"
+     ],
+     "c": 0,
+     "com": "O volume deslocado é igual, então o pistão de área 20 vezes maior anda 20 vezes menos. O trabalho se conserva."
+    },
+    {
+     "q": "Numa prensa, \\(F_1=20\\,\\mathrm{N}\\), \\(A_1=4\\,\\mathrm{cm^2}\\) e \\(A_2=200\\,\\mathrm{cm^2}\\). A força no pistão grande é:",
+     "alts": [
+      "\\(400\\,\\mathrm{N}\\)",
+      "\\(100\\,\\mathrm{N}\\)",
+      "\\(5000\\,\\mathrm{N}\\)",
+      "\\(2000\\,\\mathrm{N}\\)",
+      "\\(1000\\,\\mathrm{N}\\)"
+     ],
+     "c": 4,
+     "com": "\\(F_2=20\\cdot200/4=1000\\,\\mathrm{N}\\)."
+    },
+    {
+     "q": "Bolhas de ar no óleo do freio deixam o pedal mole porque:",
+     "alts": [
+      "o ar é mais denso que o óleo",
+      "o ar aumenta a pressão transmitida",
+      "o ar é compressível e absorve parte do deslocamento do pedal",
+      "o ar esquenta o óleo",
+      "o ar reduz a área dos pistões"
+     ],
+     "c": 2,
+     "com": "O princípio de Pascal funciona bem com líquidos, quase incompressíveis. O ar se comprime, então parte do curso do pedal é gasta comprimindo as bolhas."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Princípio de Pascal",
+     "v": "Acréscimo de pressão num líquido é transmitido integralmente a todos os pontos."
+    },
+    {
+     "f": "Equação da prensa hidráulica",
+     "v": "\\(F_1/A_1=F_2/A_2\\)."
+    },
+    {
+     "f": "Deslocamentos na prensa",
+     "v": "\\(A_1d_1=A_2d_2\\): o pistão grande anda menos."
+    },
+    {
+     "f": "Raio 5 vezes maior: força quantas vezes maior?",
+     "v": "25 vezes (razão das áreas)."
+    },
+    {
+     "f": "Exemplos de prensa hidráulica",
+     "v": "Freio de carro, macaco hidráulico, elevador de oficina, escavadeira."
+    }
+   ],
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"a7e8k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"a7e8p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"a7e8o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"a7e8b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"a7e8g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><path d=\"M100 80 L100 250 L540 250 L540 60 M160 80 L160 210 L380 210 L380 60\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"100.0\" y=\"120.0\" width=\"60.0\" height=\"130.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0\" fill=\"#2E7FC4\" fill-opacity=\"0.12\"/><rect x=\"160.0\" y=\"210.0\" width=\"220.0\" height=\"40.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0\" fill=\"#2E7FC4\" fill-opacity=\"0.12\"/><rect x=\"380.0\" y=\"150.0\" width=\"160.0\" height=\"100.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0\" fill=\"#2E7FC4\" fill-opacity=\"0.12\"/><rect x=\"100.0\" y=\"108.0\" width=\"60.0\" height=\"12.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"1.2\" fill=\"#9A96A3\" fill-opacity=\"0.4\"/><rect x=\"380.0\" y=\"138.0\" width=\"160.0\" height=\"12.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"1.2\" fill=\"#9A96A3\" fill-opacity=\"0.4\"/><line x1=\"130.0\" y1=\"40.0\" x2=\"130.0\" y2=\"104.0\" stroke=\"#E0663F\" stroke-width=\"2.2\" marker-end=\"url(#a7e8o)\"/><text x=\"140.0\" y=\"52.0\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"start\">F₁ = 100 N</text><line x1=\"460.0\" y1=\"136.0\" x2=\"460.0\" y2=\"66.0\" stroke=\"#8762F3\" stroke-width=\"2.2\" marker-end=\"url(#a7e8p)\"/><text x=\"460.0\" y=\"56.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\">F₂ = 5 000 N</text><text x=\"130.0\" y=\"274.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">A₁ = 10 cm²</text><text x=\"460.0\" y=\"274.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">A₂ = 500 cm²</text><text x=\"270.0\" y=\"190.0\" font-size=\"13\" fill=\"#2E7FC4\" text-anchor=\"middle\">Δp igual em todo o líquido</text><text x=\"270.0\" y=\"210.0\" font-size=\"13\" fill=\"#2E7FC4\" text-anchor=\"middle\">p = 10⁵ Pa</text></svg>",
+     "leg": "O acréscimo de pressão é o mesmo nos dois pistões; com área 50 vezes maior, a força sai 50 vezes maior."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 1, Moderna, capítulo sobre princípio de Pascal e prensa hidráulica"
+    },
+    {
+     "tipo": "livro",
+     "t": "Gaspar, A. Compreendendo a Física, vol. 1, Ática, capítulo sobre princípio de Pascal"
+    },
+    {
+     "tipo": "livro",
+     "t": "GREF (IF-USP). Leituras de Física: Mecânica, leituras sobre máquinas hidráulicas"
+    }
+   ],
+   "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo de hidrostática, seção sobre o princípio de Pascal.",
+   "video": "",
+   "id": 130
+  },
+  {
+   "t": "Empuxo e princípio de Arquimedes",
+   "tema": "Empuxo",
+   "min": 22,
+   "intro": "Na piscina você consegue carregar um amigo no colo quase sem esforço, e um navio de milhares de toneladas de aço flutua. Tudo isso é empuxo, a força que os fluidos fazem para cima.",
+   "secoes": [
+    {
+     "h": "Por que as coisas ficam mais leves na água",
+     "p": [
+      "Dentro da piscina, levantar uma pessoa é fácil; fora d'água, é pesado. A massa dela não mudou, nem o peso. O que aparece é uma força nova, vertical e para cima, feita pela água: o <b>empuxo</b>.",
+      "De onde vem essa força? Da aula de Stevin: a pressão cresce com a profundidade. Num objeto mergulhado, a face de baixo está mais funda que a de cima, então a água empurra mais forte por baixo do que por cima. As pressões nas laterais se cancelam, mas a diferença entre baixo e cima sobra, apontando para cima. Essa sobra é o empuxo.",
+      "Uma consequência curiosa: se o objeto estiver totalmente submerso, levá-lo mais para o fundo não muda o empuxo. As duas faces ganham a mesma pressão extra, e a diferença entre elas continua igual.",
+      "Você pode sentir isso empurrando uma bola de praia para dentro da piscina. Quanto mais da bola você afunda, mais forte ela empurra de volta, porque o volume submerso aumenta. Quando ela está inteira debaixo d'água, o empurrão para de crescer. Se você soltar, a bola dispara para cima."
+     ]
+    },
+    {
+     "h": "O princípio de Arquimedes",
+     "p": [
+      "Conta a história que Arquimedes, no século III a.C., percebeu a ideia ao entrar numa banheira cheia e ver a água transbordar. O princípio que leva o nome dele diz: <b>todo corpo mergulhado num fluido recebe uma força vertical, para cima, igual ao peso do fluido que ele desloca</b>.",
+      "Em fórmula: \\(E=d_L\\,g\\,V_{sub}\\), onde \\(d_L\\) é a densidade do <b>líquido</b> (não do corpo) e \\(V_{sub}\\) é o volume do corpo que está abaixo da superfície. Uma pedra de \\(2\\,\\mathrm{L}\\) totalmente submersa desloca \\(2\\,\\mathrm{L}\\) de água, que pesam \\(20\\,\\mathrm{N}\\). Então o empuxo nela é \\(20\\,\\mathrm{N}\\), seja ela de granito, de ferro ou de chumbo.",
+      "Se você pendurar a pedra num dinamômetro, ele mostra o <b>peso aparente</b>: \\(P_{ap}=P-E\\). Uma pedra de \\(5\\,\\mathrm{kg}\\) (\\(50\\,\\mathrm{N}\\)) com \\(2\\,\\mathrm{L}\\) de volume marca \\(30\\,\\mathrm{N}\\) dentro d'água. Esse método é uma forma prática de medir o volume e a densidade de objetos de forma irregular.",
+      "Um detalhe importante: o empuxo não depende do material porque a água não sabe o que está ocupando aquele espaço. Imagine o lugar da pedra preenchido por água comum: essa porção de água ficaria parada, sustentada exatamente pela água em volta, com uma força igual ao próprio peso. Troque essa água pela pedra, e a água em volta continua empurrando do mesmo jeito. Só o peso do que está ali dentro é que muda."
+     ]
+    },
+    {
+     "h": "Afunda, flutua ou fica parado",
+     "p": [
+      "Para um corpo totalmente submerso, compare peso e empuxo. O peso é \\(d_C\\,g\\,V\\) e o empuxo máximo é \\(d_L\\,g\\,V\\). O volume e a gravidade aparecem nos dois, então tudo se resume a comparar densidades: <ul><li>se \\(d_C>d_L\\), o corpo afunda;</li><li>se \\(d_C=d_L\\), fica parado em qualquer profundidade;</li><li>se \\(d_C<d_L\\), sobe e flutua com parte para fora.</li></ul>",
+      "Quando flutua, o corpo afunda só o suficiente para o empuxo igualar o peso: \\(d_L\\,V_{sub}=d_C\\,V\\). Daí sai uma relação muito útil: a <b>fração submersa</b> é \\(\\frac{V_{sub}}{V}=\\frac{d_C}{d_L}\\). Madeira de \\(0{,}6\\,\\mathrm{g/cm^3}\\) na água fica \\(60\\%\\) submersa. Gelo (\\(0{,}92\\)) na água do mar (\\(1{,}03\\)) fica cerca de \\(89\\%\\) submerso: a famosa ponta do iceberg é só um décimo dele.",
+      "Um caso parado no meio da água é o do peixe ou do mergulhador com o lastro bem ajustado: a densidade média igual à da água faz peso e empuxo se cancelarem, e eles ficam suspensos sem esforço. Mergulhadores ajustam isso com cintos de chumbo e coletes que podem receber ar.",
+      "Atenção ao resolver: se o corpo flutua, o empuxo é igual ao peso, e não ao empuxo máximo. Uma rolha de \\(5\\,\\mathrm{g}\\) boiando recebe empuxo de \\(0{,}05\\,\\mathrm{N}\\), igual ao seu peso, mesmo que pudesse receber mais se fosse empurrada para baixo. Só quando o corpo está todo submerso é que se usa o volume total na fórmula."
+     ]
+    },
+    {
+     "h": "Navios, submarinos e balões",
+     "p": [
+      "Um navio de aço flutua porque é oco. A densidade que importa é a <b>média</b>: a massa total dividida pelo volume total do casco, que inclui muito ar. Quanto mais carga, mais o navio afunda, até o limite marcado no casco. Um submarino controla a flutuação enchendo tanques com água (para descer) ou expulsando a água com ar comprimido (para subir).",
+      "Os peixes têm a bexiga natatória, um saco de gás que ajusta a densidade média. No Mar Morto, a água é tão salgada (cerca de \\(1{,}24\\,\\mathrm{g/cm^3}\\)) que uma pessoa boia lendo jornal. O empuxo também acontece no ar: um balão de ar quente sobe porque o ar quente de dentro é menos denso que o ar frio de fora, e o empuxo do ar supera o peso do balão.",
+      "Na resolução de problemas, desenhe sempre as duas forças, peso e empuxo, e lembre que o volume no empuxo é só o submerso.",
+      "Em resumo, quase todo problema de empuxo cai num destes casos: corpo flutuando (empuxo igual ao peso), corpo totalmente submerso preso a um fio ou dinamômetro (peso aparente igual a peso menos empuxo) ou corpo afundando livremente (peso maior que o empuxo, e a diferença acelera o corpo para baixo)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[E=d_L\\,g\\,V_{sub}\\]",
+     "d": "princípio de Arquimedes: empuxo igual ao peso do líquido deslocado."
+    },
+    {
+     "f": "\\[P_{ap}=P-E\\]",
+     "d": "peso aparente de um corpo totalmente submerso (o que um dinamômetro mostra)."
+    },
+    {
+     "f": "\\[\\frac{V_{sub}}{V}=\\frac{d_C}{d_L}\\]",
+     "d": "fração submersa de um corpo que flutua em equilíbrio."
+    },
+    {
+     "f": "\\[d_C<d_L\\ \\text{flutua};\\quad d_C=d_L\\ \\text{fica em equilíbrio};\\quad d_C>d_L\\ \\text{afunda}\\]",
+     "d": "comparação de densidades para um corpo maciço solto no líquido."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Uma pedra de volume \\(2\\,\\mathrm{L}\\) está totalmente submersa em água. Qual o empuxo? (\\(g=10\\,\\mathrm{m/s^2}\\))",
+     "r": "Passo 1: \\(V=2\\,\\mathrm{L}=2\\times10^{-3}\\,\\mathrm{m^3}\\). Passo 2: \\(E=1000\\cdot10\\cdot2\\times10^{-3}=20\\,\\mathrm{N}\\)."
+    },
+    {
+     "q": "A pedra anterior tem massa \\(5\\,\\mathrm{kg}\\). Qual seu peso aparente na água e qual sua densidade?",
+     "r": "Passo 1: peso \\(P=50\\,\\mathrm{N}\\). Passo 2: \\(P_{ap}=50-20=30\\,\\mathrm{N}\\). Passo 3: densidade \\(=5\\,\\mathrm{kg}/2\\,\\mathrm{L}=2{,}5\\,\\mathrm{kg/L}=2{,}5\\,\\mathrm{g/cm^3}\\). Ela afunda, porque é mais densa que a água."
+    },
+    {
+     "q": "Que fração de um bloco de gelo (\\(0{,}92\\,\\mathrm{g/cm^3}\\)) fica submersa na água do mar (\\(1{,}03\\,\\mathrm{g/cm^3}\\))? E de um bloco de madeira de \\(0{,}6\\,\\mathrm{g/cm^3}\\) em água doce?",
+     "r": "Passo 1: gelo: \\(V_{sub}/V=0{,}92/1{,}03\\approx0{,}89\\), cerca de \\(89\\%\\) submerso e só \\(11\\%\\) para fora. Passo 2: madeira: \\(0{,}6/1{,}0=0{,}6\\), ou \\(60\\%\\) submerso."
+    }
+   ],
+   "erros": [
+    "Usar a densidade do corpo no lugar da do líquido na fórmula do empuxo. O empuxo depende do líquido e do volume submerso, não do material do corpo.",
+    "Usar o volume total do corpo quando ele flutua. Só a parte submersa desloca líquido.",
+    "Achar que o empuxo aumenta quando um corpo totalmente submerso desce mais fundo. Com o líquido incompressível, ele fica igual."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um corpo de \\(0{,}5\\,\\mathrm{m^3}\\) está totalmente imerso em água. Qual o empuxo? (\\(g=10\\,\\mathrm{m/s^2}\\))",
+     "r": "\\(E=1000\\cdot10\\cdot0{,}5=5000\\,\\mathrm{N}\\)."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um objeto maciço de densidade \\(0{,}7\\,\\mathrm{g/cm^3}\\) é colocado na água. Ele afunda ou flutua? Que fração fica submersa?",
+     "r": "Flutua, porque \\(0{,}7<1{,}0\\). Fração submersa \\(=0{,}7\\), isto é, \\(70\\%\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um dinamômetro marca \\(12\\,\\mathrm{N}\\) com uma peça pendurada no ar e \\(8\\,\\mathrm{N}\\) com a peça totalmente na água. Ache o empuxo, o volume e a densidade da peça. (\\(g=10\\,\\mathrm{m/s^2}\\))",
+     "r": "\\(E=12-8=4\\,\\mathrm{N}\\). \\(V=E/(d\\,g)=4/10^4=4\\times10^{-4}\\,\\mathrm{m^3}=400\\,\\mathrm{cm^3}\\). Massa \\(1{,}2\\,\\mathrm{kg}\\), densidade \\(1200/400=3\\,\\mathrm{g/cm^3}\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Um cubo de madeira de \\(20\\,\\mathrm{cm}\\) de aresta e densidade \\(0{,}6\\,\\mathrm{g/cm^3}\\) flutua na água. Quantos centímetros dele ficam abaixo da superfície?",
+     "r": "Fração submersa \\(0{,}6\\), então \\(0{,}6\\cdot20=12\\,\\mathrm{cm}\\) ficam submersos e \\(8\\,\\mathrm{cm}\\) para fora."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Um ourives suspeita de uma coroa de \\(1{,}0\\,\\mathrm{kg}\\). Pendurada num dinamômetro e mergulhada em água, ela marca \\(9{,}4\\,\\mathrm{N}\\). O ouro tem \\(19{,}3\\,\\mathrm{g/cm^3}\\). A coroa é de ouro puro? (\\(g=10\\,\\mathrm{m/s^2}\\))",
+     "r": "Peso \\(10\\,\\mathrm{N}\\), então \\(E=0{,}6\\,\\mathrm{N}\\) e \\(V=0{,}6/10^4=6\\times10^{-5}\\,\\mathrm{m^3}=60\\,\\mathrm{cm^3}\\). Densidade \\(=1000/60\\approx16{,}7\\,\\mathrm{g/cm^3}\\), menor que a do ouro: há outro metal misturado."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma balsa de madeira tem \\(2\\,\\mathrm{m^3}\\) e densidade \\(600\\,\\mathrm{kg/m^3}\\). Qual a maior carga, em kg, que ela pode levar em água doce sem afundar por completo? (\\(g=10\\,\\mathrm{m/s^2}\\))",
+     "r": "Empuxo máximo (balsa toda submersa): \\(1000\\cdot10\\cdot2=20\\,000\\,\\mathrm{N}\\). Peso da balsa: \\(600\\cdot2\\cdot10=12\\,000\\,\\mathrm{N}\\). Sobram \\(8000\\,\\mathrm{N}\\), ou seja, \\(800\\,\\mathrm{kg}\\) de carga."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "O empuxo sobre um corpo mergulhado depende:",
+     "alts": [
+      "da densidade do corpo e do seu volume total",
+      "só da massa do corpo",
+      "da densidade do líquido e do volume submerso",
+      "da profundidade em que o corpo está",
+      "da forma do recipiente"
+     ],
+     "c": 2,
+     "com": "\\(E=d_L\\,g\\,V_{sub}\\). A densidade do corpo decide se ele afunda ou flutua, mas não entra no cálculo do empuxo."
+    },
+    {
+     "q": "Um navio de aço flutua porque:",
+     "alts": [
+      "o aço é menos denso que a água",
+      "a densidade média do navio (aço + ar interno) é menor que a da água",
+      "o empuxo não depende do volume",
+      "a água do mar não tem peso",
+      "o motor empurra o navio para cima"
+     ],
+     "c": 1,
+     "com": "O aço afunda sozinho (\\(7{,}8\\,\\mathrm{g/cm^3}\\)). O casco oco faz o volume total ser grande e a densidade média ficar abaixo da da água."
+    },
+    {
+     "q": "Uma pedra totalmente submersa num lago é levada de 2 m para 8 m de profundidade. O empuxo sobre ela:",
+     "alts": [
+      "quadruplica",
+      "diminui",
+      "dobra",
+      "vira zero",
+      "permanece o mesmo"
+     ],
+     "c": 4,
+     "com": "O empuxo depende do volume submerso, que não muda. As pressões em cima e embaixo aumentam igualmente, e a diferença se mantém."
+    },
+    {
+     "q": "Um bloco de densidade \\(0{,}8\\,\\mathrm{g/cm^3}\\) flutua em água. A fração do volume que fica fora da água é:",
+     "alts": [
+      "\\(20\\%\\)",
+      "\\(80\\%\\)",
+      "\\(8\\%\\)",
+      "\\(50\\%\\)",
+      "\\(0\\%\\)"
+     ],
+     "c": 0,
+     "com": "Submersa: \\(0{,}8/1{,}0=80\\%\\). Para fora: \\(20\\%\\). A pegadinha é responder a fração submersa."
+    },
+    {
+     "q": "Um objeto pesa \\(10\\,\\mathrm{N}\\) no ar e \\(6\\,\\mathrm{N}\\) totalmente mergulhado na água. O empuxo vale:",
+     "alts": [
+      "\\(16\\,\\mathrm{N}\\)",
+      "\\(6\\,\\mathrm{N}\\)",
+      "\\(10\\,\\mathrm{N}\\)",
+      "\\(4\\,\\mathrm{N}\\)",
+      "\\(0{,}6\\,\\mathrm{N}\\)"
+     ],
+     "c": 3,
+     "com": "\\(E=P-P_{ap}=10-6=4\\,\\mathrm{N}\\)."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Princípio de Arquimedes",
+     "v": "Empuxo igual ao peso do fluido deslocado, vertical e para cima."
+    },
+    {
+     "f": "Fórmula do empuxo",
+     "v": "\\(E=d_L\\,g\\,V_{sub}\\)."
+    },
+    {
+     "f": "Peso aparente",
+     "v": "\\(P_{ap}=P-E\\)."
+    },
+    {
+     "f": "Fração submersa de quem flutua",
+     "v": "\\(V_{sub}/V=d_C/d_L\\)."
+    },
+    {
+     "f": "Origem do empuxo",
+     "v": "A pressão embaixo do corpo é maior que em cima (Stevin)."
+    }
+   ],
+   "figs": [
+    {
+     "s": 0,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 320\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"a7e9k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"a7e9p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"a7e9o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"a7e9b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"a7e9g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><rect x=\"40.0\" y=\"50.0\" width=\"330.0\" height=\"250.0\" rx=\"0\" stroke=\"#2E7FC4\" stroke-width=\"1.5\" fill=\"#2E7FC4\" fill-opacity=\"0.1\"/><line x1=\"40.0\" y1=\"50.0\" x2=\"370.0\" y2=\"50.0\" stroke=\"#2E7FC4\" stroke-width=\"1.5\"/><text x=\"50.0\" y=\"42.0\" font-size=\"12\" fill=\"#2E7FC4\" text-anchor=\"start\">superfície</text><rect x=\"150.0\" y=\"120.0\" width=\"100.0\" height=\"100.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#E0663F\" fill-opacity=\"0.12\"/><line x1=\"164.0\" y1=\"90.0\" x2=\"164.0\" y2=\"118.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#a7e9k)\"/><line x1=\"164.0\" y1=\"260.0\" x2=\"164.0\" y2=\"222.0\" stroke=\"#1B1726\" stroke-width=\"1.8\" marker-end=\"url(#a7e9k)\"/><line x1=\"188.0\" y1=\"90.0\" x2=\"188.0\" y2=\"118.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#a7e9k)\"/><line x1=\"188.0\" y1=\"260.0\" x2=\"188.0\" y2=\"222.0\" stroke=\"#1B1726\" stroke-width=\"1.8\" marker-end=\"url(#a7e9k)\"/><line x1=\"212.0\" y1=\"90.0\" x2=\"212.0\" y2=\"118.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#a7e9k)\"/><line x1=\"212.0\" y1=\"260.0\" x2=\"212.0\" y2=\"222.0\" stroke=\"#1B1726\" stroke-width=\"1.8\" marker-end=\"url(#a7e9k)\"/><line x1=\"236.0\" y1=\"90.0\" x2=\"236.0\" y2=\"118.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#a7e9k)\"/><line x1=\"236.0\" y1=\"260.0\" x2=\"236.0\" y2=\"222.0\" stroke=\"#1B1726\" stroke-width=\"1.8\" marker-end=\"url(#a7e9k)\"/><line x1=\"114.0\" y1=\"142.0\" x2=\"148.0\" y2=\"142.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" marker-end=\"url(#a7e9g)\"/><line x1=\"286.0\" y1=\"142.0\" x2=\"252.0\" y2=\"142.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" marker-end=\"url(#a7e9g)\"/><line x1=\"114.0\" y1=\"170.0\" x2=\"148.0\" y2=\"170.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" marker-end=\"url(#a7e9g)\"/><line x1=\"286.0\" y1=\"170.0\" x2=\"252.0\" y2=\"170.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" marker-end=\"url(#a7e9g)\"/><line x1=\"114.0\" y1=\"198.0\" x2=\"148.0\" y2=\"198.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" marker-end=\"url(#a7e9g)\"/><line x1=\"286.0\" y1=\"198.0\" x2=\"252.0\" y2=\"198.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" marker-end=\"url(#a7e9g)\"/><text x=\"200.0\" y=\"84.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">pressão menor</text><text x=\"200.0\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">pressão maior (mais fundo)</text><rect x=\"470.0\" y=\"135.0\" width=\"60.0\" height=\"60.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#E0663F\" fill-opacity=\"0.12\"/><line x1=\"500.0\" y1=\"165.0\" x2=\"500.0\" y2=\"65.0\" stroke=\"#8762F3\" stroke-width=\"2.2\" marker-end=\"url(#a7e9p)\"/><text x=\"508.0\" y=\"73.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">E (empuxo)</text><line x1=\"500.0\" y1=\"165.0\" x2=\"500.0\" y2=\"255.0\" stroke=\"#E0663F\" stroke-width=\"2.2\" marker-end=\"url(#a7e9o)\"/><text x=\"508.0\" y=\"251.0\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"start\">P (peso)</text><text x=\"500.0\" y=\"28.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">resultante das pressões</text><text x=\"500.0\" y=\"300.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\">E = ρ<tspan baseline-shift=\"sub\" font-size=\"10\">líq</tspan> · g · V<tspan baseline-shift=\"sub\" font-size=\"10\">sub</tspan></text></svg>",
+     "leg": "A água empurra mais forte por baixo do que por cima; a sobra é o empuxo, para cima."
+    },
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 275\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"a7e10k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"a7e10p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"a7e10o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"a7e10b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"a7e10g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><rect x=\"60.0\" y=\"120.0\" width=\"520.0\" height=\"120.0\" rx=\"0\" stroke=\"#2E7FC4\" stroke-width=\"1.5\" fill=\"#2E7FC4\" fill-opacity=\"0.1\"/><line x1=\"60.0\" y1=\"120.0\" x2=\"580.0\" y2=\"120.0\" stroke=\"#2E7FC4\" stroke-width=\"1.5\"/><rect x=\"110.0\" y=\"88.0\" width=\"80.0\" height=\"80.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#E0663F\" fill-opacity=\"0.12\"/><rect x=\"110.0\" y=\"120.0\" width=\"80.0\" height=\"48.0\" rx=\"0\" stroke=\"#8762F3\" stroke-width=\"0\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"150.0\" y=\"76.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">madeira 0,6 g/cm³</text><text x=\"150.0\" y=\"228.0\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"middle\">60% submerso</text><rect x=\"280.0\" y=\"113.6\" width=\"80.0\" height=\"80.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#E0663F\" fill-opacity=\"0.12\"/><rect x=\"280.0\" y=\"120.0\" width=\"80.0\" height=\"73.6\" rx=\"0\" stroke=\"#8762F3\" stroke-width=\"0\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"320.0\" y=\"101.6\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">gelo 0,92 g/cm³</text><text x=\"320.0\" y=\"228.0\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"middle\">92% submerso</text><rect x=\"450.0\" y=\"42.4\" width=\"80.0\" height=\"80.0\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#E0663F\" fill-opacity=\"0.12\"/><rect x=\"450.0\" y=\"120.0\" width=\"80.0\" height=\"2.4\" rx=\"0\" stroke=\"#8762F3\" stroke-width=\"0\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"490.0\" y=\"30.4\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">isopor 0,03 g/cm³</text><text x=\"490.0\" y=\"160.0\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"middle\">3% submerso</text><text x=\"320.0\" y=\"266.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">em água (1,0 g/cm³): fração submersa = ρ<tspan baseline-shift=\"sub\" font-size=\"10\">corpo</tspan> / ρ<tspan baseline-shift=\"sub\" font-size=\"10\">água</tspan></text></svg>",
+     "leg": "Quem flutua afunda a fração igual à razão entre as densidades: madeira 60%, gelo 92%, isopor 3%."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 1, Moderna, capítulo sobre empuxo e teorema de Arquimedes"
+    },
+    {
+     "tipo": "livro",
+     "t": "Gaspar, A. Compreendendo a Física, vol. 1, Ática, capítulo sobre empuxo e flutuação"
+    },
+    {
+     "tipo": "livro",
+     "t": "Hewitt, P. G. Física Conceitual, Bookman, capítulo sobre princípio de Arquimedes e flutuação"
+    }
+   ],
+   "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo de hidrostática, seção sobre o teorema de Arquimedes.",
+   "video": "",
+   "id": 131
+  }
+ ]
+}

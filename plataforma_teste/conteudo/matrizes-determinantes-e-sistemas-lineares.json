@@ -1,0 +1,1089 @@
+{
+ "slug": "matrizes-determinantes-e-sistemas-lineares",
+ "resumo": "Matrizes como tabelas que fazem contas, multiplicação e inversa, determinantes e sistemas lineares resolvidos por escalonamento e pela regra de Cramer, com discussão de casos, para a 2ª série do Ensino Médio.",
+ "aulas": [
+  {
+   "t": "Matrizes: tipos e operações",
+   "tema": "Matrizes",
+   "min": 18,
+   "intro": "Toda vez que você organiza números em linhas e colunas, como no boletim, na tabela do campeonato ou no estoque de uma loja, está montando uma matriz. Nesta aula você aprende a ler, nomear e fazer contas com essas tabelas.",
+   "secoes": [
+    {
+     "h": "Uma tabela que faz contas",
+     "p": [
+      "Imagine o boletim de três colegas, Ana, Bruno e Carla, com as notas dos quatro bimestres. Se você colocar cada aluno numa linha e cada bimestre numa coluna, ganha uma tabela com 3 linhas e 4 colunas. Em Matemática, essa tabela de números entre colchetes se chama <b>matriz</b>. O nome assusta, mas a ideia é a mesma de uma planilha: cada número tem um endereço.",
+      "Dizemos que uma matriz com \\(m\\) linhas e \\(n\\) colunas tem <b>ordem</b> \\(m \\times n\\) (lê-se \\\"m por n\\\"). Primeiro vem sempre o número de linhas, depois o de colunas. O boletim do exemplo é uma matriz \\(3 \\times 4\\) e tem \\(3 \\cdot 4 = 12\\) elementos. Costumamos dar nomes com letras maiúsculas, como \\(A\\), \\(B\\) e \\(M\\).",
+      "Cada elemento é indicado por uma letra minúscula com dois índices: \\(a_{ij}\\) é o número que está na linha \\(i\\) e na coluna \\(j\\). No boletim, \\(a_{23}\\) é a nota do Bruno (linha 2) no 3º bimestre (coluna 3). Uma dica para não trocar a ordem: pense em um prédio, onde você primeiro sobe até o andar (a linha) e depois anda até o apartamento (a coluna).",
+      "Às vezes a matriz vem descrita por uma regra, e não pela tabela pronta. Por exemplo, \\(A = (a_{ij})_{2\\times 3}\\) com \\(a_{ij} = 2i - j\\) quer dizer: para cada posição, troque \\(i\\) pelo número da linha e \\(j\\) pelo da coluna e faça a conta. Esse tipo de enunciado cai muito em prova, e o segredo é montar a matriz elemento por elemento, com calma."
+     ]
+    },
+    {
+     "h": "Os tipos que têm nome próprio",
+     "p": [
+      "Algumas matrizes aparecem tanto que ganharam nome. A <b>matriz linha</b> tem uma única linha (ordem \\(1 \\times n\\)), e a <b>matriz coluna</b> tem uma única coluna (ordem \\(m \\times 1\\)). A <b>matriz nula</b> tem todos os elementos iguais a zero. A <b>matriz quadrada</b> tem o mesmo número de linhas e colunas; uma matriz \\(3 \\times 3\\) é chamada de quadrada de ordem 3.",
+      "Na matriz quadrada aparecem duas diagonais. A <b>diagonal principal</b> é formada pelos elementos com \\(i = j\\) (\\(a_{11}, a_{22}, a_{33}, \\dots\\)), descendo da esquerda para a direita. A <b>diagonal secundária</b> desce da direita para a esquerda; numa matriz de ordem \\(n\\), seus elementos têm \\(i + j = n + 1\\).",
+      "Uma matriz quadrada é <b>diagonal</b> quando tudo fora da diagonal principal é zero. Se, além disso, a diagonal principal só tem 1, ela é a <b>matriz identidade</b>, indicada por \\(I_n\\). A identidade faz, nas matrizes, o papel que o número 1 faz na multiplicação comum, como você vai ver na próxima aula. Quando só os elementos de um lado da diagonal são zero, a matriz é <b>triangular</b>.",
+      "Por fim, a <b>transposta</b> de \\(A\\), indicada por \\(A^t\\), é obtida trocando linhas por colunas: a primeira linha de \\(A\\) vira a primeira coluna de \\(A^t\\), e assim por diante. Se \\(A\\) é \\(2 \\times 3\\), então \\(A^t\\) é \\(3 \\times 2\\). Uma matriz quadrada que é igual à própria transposta (\\(A = A^t\\)) se chama <b>simétrica</b>: ela fica espelhada em relação à diagonal principal."
+     ]
+    },
+    {
+     "h": "Igualdade, adição e subtração",
+     "p": [
+      "Duas matrizes são <b>iguais</b> quando têm a mesma ordem e os elementos de mesma posição são iguais. Isso é muito útil: uma igualdade entre matrizes \\(2 \\times 2\\) vira, na prática, quatro equações comuns. É assim que muitas questões escondem um sistema de equações dentro de uma matriz.",
+      "Para <b>somar</b> duas matrizes, elas precisam ter a mesma ordem. Aí basta somar os elementos que ocupam a mesma posição. Pense em duas lojas de uma rede: se \\(J\\) guarda as vendas de janeiro e \\(F\\) as de fevereiro, organizadas do mesmo jeito, então \\(J + F\\) é a tabela de vendas do bimestre, posição por posição. A <b>subtração</b> funciona igual: \\(F - J\\) mostra quanto cada item cresceu ou caiu de um mês para o outro.",
+      "A adição de matrizes herda as propriedades da adição de números: é comutativa (\\(A + B = B + A\\)), associativa e tem a matriz nula como elemento neutro. Toda matriz \\(A\\) tem uma <b>oposta</b> \\(-A\\), com todos os sinais trocados, e \\(A + (-A)\\) dá a matriz nula."
+     ]
+    },
+    {
+     "h": "Multiplicação por um número",
+     "p": [
+      "Multiplicar uma matriz por um número real \\(k\\) significa multiplicar <b>cada</b> elemento por \\(k\\). Se uma loja reajusta todos os preços de uma tabela em 10%, a nova tabela é \\(1{,}1 \\cdot P\\). Se você quer o dobro das quantidades de uma receita organizada em matriz, calcula \\(2R\\). Diferente da soma, aqui não há exigência de ordem: qualquer matriz pode ser multiplicada por qualquer número.",
+      "Com soma e multiplicação por número, dá para resolver <b>equações matriciais</b> como \\(2X + A = B\\). O caminho é igual ao de uma equação do 1º grau: passe \\(A\\) para o outro lado (\\(2X = B - A\\)) e divida por 2 (\\(X = \\tfrac{1}{2}(B - A)\\)). A única diferença é que cada passo é feito elemento a elemento.",
+      "Duas propriedades da transposta fecham a aula: \\((A + B)^t = A^t + B^t\\) e \\((kA)^t = k\\,A^t\\). Elas dizem que tanto faz transpor antes ou depois de somar ou de multiplicar por um número. Guarde também que transpor duas vezes volta ao começo: \\((A^t)^t = A\\)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[A = (a_{ij})_{m\\times n},\\quad 1 \\le i \\le m,\\ 1 \\le j \\le n\\]",
+     "d": "Uma matriz de ordem m × n tem m linhas e n colunas; a_ij fica na linha i e na coluna j."
+    },
+    {
+     "f": "\\[(A + B)_{ij} = a_{ij} + b_{ij}\\qquad (kA)_{ij} = k\\,a_{ij}\\]",
+     "d": "Soma (só para matrizes de mesma ordem) e multiplicação por número são feitas elemento a elemento."
+    },
+    {
+     "f": "\\[(A^t)_{ij} = a_{ji}\\]",
+     "d": "A transposta troca linhas por colunas: o que estava na linha i, coluna j, vai para a linha j, coluna i."
+    },
+    {
+     "f": "\\[I_3 = \\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{bmatrix}\\]",
+     "d": "Matriz identidade de ordem 3: 1 na diagonal principal e 0 no resto."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Construa a matriz \\(A = (a_{ij})_{2\\times 3}\\) em que \\(a_{ij} = 2i - j\\).",
+     "r": "Passo 1: a matriz tem 2 linhas e 3 colunas, logo 6 elementos. Passo 2: linha 1 (\\(i = 1\\)): \\(a_{11} = 2 - 1 = 1\\), \\(a_{12} = 2 - 2 = 0\\), \\(a_{13} = 2 - 3 = -1\\). Passo 3: linha 2 (\\(i = 2\\)): \\(a_{21} = 4 - 1 = 3\\), \\(a_{22} = 4 - 2 = 2\\), \\(a_{23} = 4 - 3 = 1\\). Resposta: \\(A = \\begin{bmatrix}1&0&-1\\\\3&2&1\\end{bmatrix}\\)."
+    },
+    {
+     "q": "Dadas \\(A = \\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}0&-1\\\\5&2\\end{bmatrix}\\), calcule \\(A + B\\) e \\(2A - B\\).",
+     "r": "Passo 1: as duas são \\(2 \\times 2\\), então as operações existem. Passo 2: \\(A + B = \\begin{bmatrix}1&1\\\\8&6\\end{bmatrix}\\), somando posição por posição. Passo 3: \\(2A = \\begin{bmatrix}2&4\\\\6&8\\end{bmatrix}\\). Passo 4: \\(2A - B = \\begin{bmatrix}2&5\\\\1&6\\end{bmatrix}\\), ou seja, \\(\\begin{bmatrix}2&5\\\\1&6\\end{bmatrix}\\). Cuidado com o sinal: \\(4 - (-1) = 5\\)."
+    },
+    {
+     "q": "Resolva a equação matricial \\(2X + A = B\\), com \\(A = \\begin{bmatrix}1&0\\\\2&3\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}5&4\\\\0&7\\end{bmatrix}\\).",
+     "r": "Passo 1: isole o termo com \\(X\\): \\(2X = B - A = \\begin{bmatrix}4&4\\\\-2&4\\end{bmatrix}\\). Passo 2: divida cada elemento por 2: \\(X = \\begin{bmatrix}2&2\\\\-1&2\\end{bmatrix}\\). Passo 3 (conferência): \\(2X + A = \\begin{bmatrix}4&4\\\\-2&4\\end{bmatrix} + \\begin{bmatrix}1&0\\\\2&3\\end{bmatrix} = \\begin{bmatrix}5&4\\\\0&7\\end{bmatrix} = B\\)."
+    }
+   ],
+   "erros": [
+    "Trocar linha por coluna no índice: \\(a_{32}\\) está na linha 3 e coluna 2, não o contrário. Lembre do prédio: primeiro o andar (linha), depois o apartamento (coluna).",
+    "Tentar somar matrizes de ordens diferentes, como uma \\(2 \\times 3\\) com uma \\(3 \\times 2\\). A soma só existe quando as ordens são iguais.",
+    "Achar que a transposta troca os sinais. Isso é a matriz oposta \\(-A\\); a transposta \\(A^t\\) só troca linhas por colunas e mantém os números."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Dada \\(M = \\begin{bmatrix}2&5&-1&0\\\\7&3&8&4\\\\1&6&9&2\\end{bmatrix}\\), diga a ordem de \\(M\\) e os valores de \\(a_{23}\\) e \\(a_{32}\\).",
+     "r": "\\(M\\) tem 3 linhas e 4 colunas: ordem \\(3 \\times 4\\). \\(a_{23}\\) (linha 2, coluna 3) \\(= 8\\); \\(a_{32}\\) (linha 3, coluna 2) \\(= 6\\)."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Construa \\(A = (a_{ij})_{3\\times 3}\\) com \\(a_{ij} = i + j\\) e calcule a soma dos elementos da diagonal principal.",
+     "r": "\\(A = \\begin{bmatrix}2&3&4\\\\3&4&5\\\\4&5&6\\end{bmatrix}\\). Diagonal principal: \\(2 + 4 + 6 = 12\\). Repare que \\(A\\) é simétrica, porque \\(i + j = j + i\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Sendo \\(A = \\begin{bmatrix}3&-1\\\\0&2\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}1&4\\\\-2&5\\end{bmatrix}\\), calcule \\(3A - 2B\\).",
+     "r": "\\(3A = \\begin{bmatrix}9&-3\\\\0&6\\end{bmatrix}\\) e \\(2B = \\begin{bmatrix}2&8\\\\-4&10\\end{bmatrix}\\). Logo \\(3A - 2B = \\begin{bmatrix}7&-11\\\\4&-4\\end{bmatrix}\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "(Estilo ENEM) Uma loja vende dois modelos de camiseta (linhas) nos tamanhos P, M e G (colunas). As vendas foram \\(J = \\begin{bmatrix}12&20&8\\\\15&10&5\\end{bmatrix}\\) em janeiro e \\(F = \\begin{bmatrix}10&25&6\\\\18&12&9\\end{bmatrix}\\) em fevereiro. Quantas camisetas do modelo 1, tamanho M, foram vendidas no bimestre? E quantas camisetas no total?",
+     "r": "\\(J + F = \\begin{bmatrix}22&45&14\\\\33&22&14\\end{bmatrix}\\). Modelo 1, tamanho M: \\(45\\). Total: \\(22 + 45 + 14 + 33 + 22 + 14 = 150\\) camisetas."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Determine \\(x\\), \\(y\\) e \\(z\\) para que \\(A = \\begin{bmatrix}1&x-1&4\\\\3&2&y+2\\\\z&7&0\\end{bmatrix}\\) seja simétrica.",
+     "r": "Simétrica exige \\(a_{ij} = a_{ji}\\). Então \\(a_{12} = a_{21}\\): \\(x - 1 = 3\\), \\(x = 4\\). \\(a_{13} = a_{31}\\): \\(z = 4\\). \\(a_{23} = a_{32}\\): \\(y + 2 = 7\\), \\(y = 5\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Encontre as matrizes \\(X\\) e \\(Y\\) tais que \\(X + Y = \\begin{bmatrix}4&6\\\\2&0\\end{bmatrix}\\) e \\(X - Y = \\begin{bmatrix}2&0\\\\4&-2\\end{bmatrix}\\).",
+     "r": "Somando as duas equações: \\(2X = \\begin{bmatrix}6&6\\\\6&-2\\end{bmatrix}\\), logo \\(X = \\begin{bmatrix}3&3\\\\3&-1\\end{bmatrix}\\). Então \\(Y = \\begin{bmatrix}4&6\\\\2&0\\end{bmatrix} - X = \\begin{bmatrix}1&3\\\\-1&1\\end{bmatrix}\\). Conferência: \\(X - Y = \\begin{bmatrix}2&0\\\\4&-2\\end{bmatrix}\\)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Na matriz \\(A = (a_{ij})_{2\\times 3}\\) com \\(a_{ij} = i \\cdot j\\), quanto vale \\(a_{23}\\)?",
+     "alts": [
+      "2",
+      "3",
+      "5",
+      "6",
+      "9"
+     ],
+     "c": 3,
+     "com": "\\(a_{23} = 2 \\cdot 3 = 6\\). Quem marca 5 somou os índices em vez de multiplicar; quem marca 9 pensou em \\(3 \\cdot 3\\)."
+    },
+    {
+     "q": "Quantos elementos tem uma matriz de ordem \\(4 \\times 5\\)?",
+     "alts": [
+      "9",
+      "20",
+      "4",
+      "5",
+      "45"
+     ],
+     "c": 1,
+     "com": "São 4 linhas com 5 elementos cada: \\(4 \\cdot 5 = 20\\). A pegadinha é somar \\(4 + 5 = 9\\)."
+    },
+    {
+     "q": "A transposta de \\(A = \\begin{bmatrix}1&2&3\\\\4&5&6\\end{bmatrix}\\) tem ordem:",
+     "alts": [
+      "\\(3 \\times 2\\)",
+      "\\(2 \\times 3\\)",
+      "\\(6 \\times 1\\)",
+      "\\(2 \\times 2\\)",
+      "\\(3 \\times 3\\)"
+     ],
+     "c": 0,
+     "com": "Transpor troca linhas por colunas: \\(A\\) é \\(2 \\times 3\\), então \\(A^t\\) é \\(3 \\times 2\\). Marcar \\(2 \\times 3\\) é esquecer que a ordem também se inverte."
+    },
+    {
+     "q": "Qual das matrizes abaixo é a matriz identidade de ordem 2?",
+     "alts": [
+      "\\(\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}0&0\\\\0&0\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}1&0\\\\1&1\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}\\)"
+     ],
+     "c": 4,
+     "com": "A identidade tem 1 na diagonal principal e 0 fora dela. A matriz com 1 na diagonal secundária parece, mas não é a identidade."
+    },
+    {
+     "q": "Se \\(A = \\begin{bmatrix}1&2\\\\0&3\\end{bmatrix}\\), então \\(A + A^t\\) é:",
+     "alts": [
+      "\\(\\begin{bmatrix}2&4\\\\0&6\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}1&2\\\\2&3\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}2&2\\\\2&6\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}2&2\\\\0&6\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}0&2\\\\-2&0\\end{bmatrix}\\)"
+     ],
+     "c": 2,
+     "com": "\\(A^t = \\begin{bmatrix}1&0\\\\2&3\\end{bmatrix}\\), e a soma dá \\(\\begin{bmatrix}2&2\\\\2&6\\end{bmatrix}\\). A alternativa \\(\\begin{bmatrix}2&4\\\\0&6\\end{bmatrix}\\) é \\(2A\\), de quem esqueceu de transpor."
+    }
+   ],
+   "cards": [
+    {
+     "f": "O que indica a ordem \\(m \\times n\\)?",
+     "v": "m linhas e n colunas, nessa ordem."
+    },
+    {
+     "f": "Onde fica \\(a_{ij}\\)?",
+     "v": "Na linha i e na coluna j."
+    },
+    {
+     "f": "Matriz identidade",
+     "v": "Quadrada, com 1 na diagonal principal e 0 no resto."
+    },
+    {
+     "f": "Quando dá para somar duas matrizes?",
+     "v": "Só quando têm a mesma ordem; soma-se elemento a elemento."
+    },
+    {
+     "f": "Matriz simétrica",
+     "v": "Quadrada com \\(A = A^t\\), ou seja, \\(a_{ij} = a_{ji}\\)."
+    }
+   ],
+   "figs": [
+    {
+     "s": 0,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mt1ak\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mt1ap\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mt1ao\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mt1ab\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mt1ag\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><rect x=\"250.0\" y=\"132.0\" width=\"248.0\" height=\"40.0\" rx=\"0\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><rect x=\"374.0\" y=\"92.0\" width=\"62.0\" height=\"120.0\" rx=\"0\" stroke=\"#E0663F\" stroke-width=\"1.2\" fill=\"#E0663F\" fill-opacity=\"0.12\"/><rect x=\"377.0\" y=\"135.0\" width=\"56.0\" height=\"34.0\" rx=\"4\" stroke=\"#8762F3\" stroke-width=\"2\" fill=\"none\"/><path d=\"M256.0 88.0 L246.0 88.0 L246.0 216.0 L256.0 216.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M492.0 88.0 L502.0 88.0 L502.0 216.0 L492.0 216.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"281.0\" y=\"117.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">7</text><text x=\"343.0\" y=\"117.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">8</text><text x=\"405.0\" y=\"117.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">6</text><text x=\"467.0\" y=\"117.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">9</text><text x=\"281.0\" y=\"157.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">5</text><text x=\"343.0\" y=\"157.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">6</text><text x=\"405.0\" y=\"157.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">8</text><text x=\"467.0\" y=\"157.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">7</text><text x=\"281.0\" y=\"197.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">9</text><text x=\"343.0\" y=\"197.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">9</text><text x=\"405.0\" y=\"197.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">7</text><text x=\"467.0\" y=\"197.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">8</text><text x=\"230.0\" y=\"117.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">Ana</text><text x=\"230.0\" y=\"157.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">Bruno</text><text x=\"230.0\" y=\"197.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">Carla</text><text x=\"281.0\" y=\"76.0\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"middle\">1º bim</text><text x=\"343.0\" y=\"76.0\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"middle\">2º bim</text><text x=\"405.0\" y=\"76.0\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"middle\">3º bim</text><text x=\"467.0\" y=\"76.0\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"middle\">4º bim</text><text x=\"32.0\" y=\"152.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">linha 2 (i = 2)</text><line x1=\"140.0\" y1=\"160.0\" x2=\"180.0\" y2=\"152.0\" stroke=\"#8762F3\" stroke-width=\"1.2\" marker-end=\"url(#mt1ap)\"/><text x=\"405.0\" y=\"250.0\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"middle\">coluna 3 (j = 3)</text><text x=\"522.0\" y=\"140.0\" font-size=\"15\" fill=\"#8762F3\" text-anchor=\"start\" font-weight=\"600\">a₂₃ = 8</text><text x=\"522.0\" y=\"162.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\">nota do Bruno</text><text x=\"522.0\" y=\"178.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\">no 3º bimestre</text><line x1=\"518.0\" y1=\"135.0\" x2=\"432.0\" y2=\"140.0\" stroke=\"#8762F3\" stroke-width=\"1.2\" marker-end=\"url(#mt1ap)\"/><text x=\"320.0\" y=\"285.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">matriz 3 × 4: 3 linhas (alunos) e 4 colunas (bimestres)</text></svg>",
+     "leg": "O boletim vira uma matriz 3 × 4: o elemento a₂₃ fica no cruzamento da linha 2 com a coluna 3."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 2, Saraiva, capítulo sobre matrizes (tipos, igualdade, adição e multiplicação por número)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 2, Ática, capítulo sobre matrizes (tipos, igualdade, adição e multiplicação por número)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, matrizes, determinantes, sistemas), Atual, capítulo sobre matrizes (tipos, igualdade, adição e multiplicação por número)"
+    }
+   ],
+   "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 2, capítulo sobre matrizes.",
+   "video": "",
+   "id": 160
+  },
+  {
+   "t": "Multiplicação de matrizes e matriz inversa",
+   "tema": "Matrizes",
+   "min": 22,
+   "intro": "A multiplicação de matrizes parece estranha à primeira vista, mas ela é exatamente a conta que você faz para fechar a comanda de uma lanchonete. E a matriz inversa é a ferramenta que desfaz essa conta, como numa mensagem codificada.",
+   "secoes": [
+    {
+     "h": "A ideia: linha vezes coluna",
+     "p": [
+      "Duas mesas fazem pedidos numa lanchonete. A mesa 1 pede 2 hambúrgueres, 1 suco e 3 porções de batata. A mesa 2 pede 1 hambúrguer, 2 sucos e 1 batata. Os preços são 18 reais, 8 reais e 10 reais. Para fechar a conta da mesa 1, você faz \\(2 \\cdot 18 + 1 \\cdot 8 + 3 \\cdot 10 = 74\\). Para a mesa 2, \\(1 \\cdot 18 + 2 \\cdot 8 + 1 \\cdot 10 = 44\\).",
+      "Repare no padrão: você pegou uma <b>linha</b> de quantidades, multiplicou cada número pelo preço correspondente da <b>coluna</b> de preços e somou tudo. É exatamente isso que a multiplicação de matrizes faz. Com a matriz de pedidos \\(P\\) (\\(2 \\times 3\\)) e a matriz de preços \\(Q\\) (\\(3 \\times 1\\)), o produto \\(PQ\\) é a matriz coluna com as duas contas.",
+      "Por isso a multiplicação de matrizes <b>não</b> é feita posição por posição, como a soma. Ela combina uma linha inteira da primeira com uma coluna inteira da segunda. Essa regra pode parecer complicada, mas é o que torna a multiplicação útil para tabelas de preços, notas com pesos e transformações de figuras no computador."
+     ]
+    },
+    {
+     "h": "Quando o produto existe e como calcular",
+     "p": [
+      "Para multiplicar \\(A\\) por \\(B\\), cada linha de \\(A\\) precisa ter o mesmo tamanho de cada coluna de \\(B\\). Ou seja: o <b>número de colunas de \\(A\\)</b> tem de ser igual ao <b>número de linhas de \\(B\\)</b>. Se \\(A\\) é \\(m \\times n\\) e \\(B\\) é \\(n \\times p\\), o produto existe e tem ordem \\(m \\times p\\): fica com as linhas de \\(A\\) e as colunas de \\(B\\).",
+      "Um truque visual: escreva as ordens lado a lado, \\((2 \\times \\mathbf{3}) \\cdot (\\mathbf{3} \\times 4)\\). Se os números \\\"de dentro\\\" são iguais, o produto existe; os números \\\"de fora\\\" dão a ordem do resultado, \\(2 \\times 4\\). Já \\((3 \\times 4) \\cdot (2 \\times 3)\\) não existe, porque 4 é diferente de 2.",
+      "Para achar o elemento \\(c_{ij}\\) do produto, use a linha \\(i\\) de \\(A\\) e a coluna \\(j\\) de \\(B\\): multiplique o primeiro pelo primeiro, o segundo pelo segundo, e assim por diante, e some. Faça isso para cada posição do resultado. Com prática, a mão vai sozinha: um dedo corre pela linha, o outro desce pela coluna."
+     ]
+    },
+    {
+     "h": "Propriedades e cuidados",
+     "p": [
+      "A propriedade mais importante é a que <b>falta</b>: em geral, \\(AB \\ne BA\\). A multiplicação de matrizes não é comutativa. Às vezes \\(AB\\) existe e \\(BA\\) nem existe; e mesmo quando as duas existem, costumam dar resultados diferentes. Por isso, em contas com matrizes, a ordem dos fatores importa, e você precisa dizer se está multiplicando pela esquerda ou pela direita.",
+      "Outras regras continuam valendo: a multiplicação é associativa, \\((AB)C = A(BC)\\), e distributiva, \\(A(B + C) = AB + AC\\). A matriz identidade é o elemento neutro: \\(AI = IA = A\\). Um cuidado extra é que \\(AB\\) pode dar a matriz nula sem que \\(A\\) ou \\(B\\) sejam nulas, coisa que não acontece com números comuns. Pela mesma razão, \\((A + B)^2\\) não é \\(A^2 + 2AB + B^2\\), mas \\(A^2 + AB + BA + B^2\\).",
+      "Na prática, essas regras servem para conferir contas e simplificar expressões. Se uma questão pede \\(A(B + C)\\), você pode calcular \\(AB\\) e \\(AC\\) e somar, ou somar \\(B + C\\) primeiro e multiplicar uma vez só, que dá menos trabalho. E sempre que aparecer \\(A^2\\), lembre que é \\(A \\cdot A\\), e não elevar cada elemento ao quadrado: esse é um dos erros mais comuns em prova."
+     ]
+    },
+    {
+     "h": "Matriz inversa: desfazendo a multiplicação",
+     "p": [
+      "Com números, dividir por 5 é o mesmo que multiplicar pelo inverso, \\(\\tfrac{1}{5}\\), porque \\(5 \\cdot \\tfrac{1}{5} = 1\\). Com matrizes, não existe divisão, mas existe algo parecido. A <b>inversa</b> de uma matriz quadrada \\(A\\) é a matriz \\(A^{-1}\\) tal que \\(A \\cdot A^{-1} = A^{-1} \\cdot A = I\\). Quando ela existe, dizemos que \\(A\\) é <b>invertível</b>.",
+      "Para achar a inversa de uma \\(2 \\times 2\\), você pode montar \\(A \\cdot X = I\\) com uma matriz de incógnitas e resolver os sistemas. Mas existe um atalho: troque de lugar os elementos da diagonal principal, troque o sinal dos elementos da diagonal secundária e divida tudo pelo número \\(ad - bc\\). Se \\(ad - bc = 0\\), a matriz não tem inversa. Esse número é o determinante, assunto da próxima aula.",
+      "Uma aplicação simples é a <b>criptografia</b>. Troque cada letra pelo número da sua posição no alfabeto (A = 1, B = 2, …) e agrupe a mensagem em pares. Multiplicando cada par por uma matriz-chave \\(C\\), a mensagem fica embaralhada. Quem recebe, e conhece a chave, multiplica pela inversa \\(C^{-1}\\) e recupera o texto original. A palavra OI, por exemplo, vira o par \\((15, 9)\\); com \\(C = \\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}\\), ela é enviada como \\((39, 24)\\).",
+      "Por fim, sempre confira uma inversa multiplicando: se \\(A \\cdot A^{-1}\\) não der a identidade, houve erro de sinal ou de troca de posição. Essa conferência leva menos de um minuto e salva muita questão de prova."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \\dots + a_{in}b_{nj}\\]",
+     "d": "Cada elemento do produto é a linha i de A combinada com a coluna j de B."
+    },
+    {
+     "f": "\\[A_{m\\times n}\\cdot B_{n\\times p} = C_{m\\times p}\\]",
+     "d": "O produto só existe se as colunas de A forem tantas quanto as linhas de B; o resultado tem as linhas de A e as colunas de B."
+    },
+    {
+     "f": "\\[A \\cdot A^{-1} = A^{-1} \\cdot A = I_n\\]",
+     "d": "Definição de matriz inversa: multiplicada por A, em qualquer ordem, dá a identidade."
+    },
+    {
+     "f": "\\[\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}^{-1} = \\frac{1}{ad - bc}\\begin{bmatrix}d&-b\\\\-c&a\\end{bmatrix},\\quad ad - bc \\ne 0\\]",
+     "d": "Atalho para a inversa de uma 2 × 2: troca a diagonal principal, muda o sinal da secundária e divide por ad − bc."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule a conta das duas mesas da lanchonete: \\(\\begin{bmatrix}2&1&3\\\\1&2&1\\end{bmatrix}\\cdot\\begin{bmatrix}18\\\\8\\\\10\\end{bmatrix}\\).",
+     "r": "Passo 1: ordens \\((2 \\times 3)\\cdot(3 \\times 1)\\); o produto existe e é \\(2 \\times 1\\). Passo 2: linha 1 com a coluna: \\(2 \\cdot 18 + 1 \\cdot 8 + 3 \\cdot 10 = 36 + 8 + 30 = 74\\). Passo 3: linha 2: \\(1 \\cdot 18 + 2 \\cdot 8 + 1 \\cdot 10 = 18 + 16 + 10 = 44\\). Resposta: \\(\\begin{bmatrix}74\\\\44\\end{bmatrix}\\), ou seja, 74 reais e 44 reais."
+    },
+    {
+     "q": "Com \\(A = \\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\), calcule \\(AB\\) e \\(BA\\).",
+     "r": "Passo 1: \\(AB\\): \\(c_{11} = 1\\cdot 0 + 2 \\cdot 1 = 2\\), \\(c_{12} = 1 \\cdot 1 + 2 \\cdot 0 = 1\\), \\(c_{21} = 3 \\cdot 0 + 4 \\cdot 1 = 4\\), \\(c_{22} = 3 \\cdot 1 + 4 \\cdot 0 = 3\\). Logo \\(AB = \\begin{bmatrix}2&1\\\\4&3\\end{bmatrix}\\). Passo 2: do mesmo jeito, \\(BA = \\begin{bmatrix}3&4\\\\1&2\\end{bmatrix}\\). Conclusão: \\(AB \\ne BA\\). Multiplicar por \\(B\\) à direita trocou as colunas de \\(A\\); à esquerda, trocou as linhas."
+    },
+    {
+     "q": "Encontre a inversa de \\(A = \\begin{bmatrix}2&1\\\\5&3\\end{bmatrix}\\) e confira.",
+     "r": "Passo 1: \\(ad - bc = 2 \\cdot 3 - 1 \\cdot 5 = 1 \\ne 0\\), então a inversa existe. Passo 2: troque a diagonal principal (2 e 3) e mude o sinal da secundária (1 e 5): \\(\\begin{bmatrix}3&-1\\\\-5&2\\end{bmatrix}\\). Passo 3: divida por 1: \\(A^{-1} = \\begin{bmatrix}3&-1\\\\-5&2\\end{bmatrix}\\). Passo 4 (conferência): \\(A \\cdot A^{-1} = \\begin{bmatrix}1&0\\\\0&1\\end{bmatrix} = I_2\\)."
+    }
+   ],
+   "erros": [
+    "Multiplicar posição por posição, como na soma. O produto é sempre linha da primeira com coluna da segunda.",
+    "Trocar a ordem dos fatores. Em geral \\(AB \\ne BA\\); numa equação, se você multiplica um lado por \\(A^{-1}\\) pela esquerda, o outro também tem de ser pela esquerda.",
+    "Na inversa \\(2 \\times 2\\), trocar o sinal da diagonal principal em vez da secundária, ou esquecer de dividir por \\(ad - bc\\). Confira sempre se \\(A \\cdot A^{-1} = I\\)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "\\(A\\) é \\(2 \\times 3\\) e \\(B\\) é \\(3 \\times 4\\). Qual é a ordem de \\(AB\\)? O produto \\(BA\\) existe?",
+     "r": "\\(AB\\) existe (3 = 3) e é \\(2 \\times 4\\). \\(BA\\) seria \\((3 \\times 4)\\cdot(2 \\times 3)\\): como \\(4 \\ne 2\\), não existe."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}\\cdot\\begin{bmatrix}3\\\\4\\end{bmatrix}\\).",
+     "r": "Linha 1: \\(1 \\cdot 3 + 2 \\cdot 4 = 11\\). Linha 2: \\(0 \\cdot 3 + 1 \\cdot 4 = 4\\). Resultado: \\(\\begin{bmatrix}11\\\\4\\end{bmatrix}\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Sendo \\(A = \\begin{bmatrix}1&-1\\\\2&0\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}3&1\\\\1&2\\end{bmatrix}\\), calcule \\(AB\\) e \\(BA\\).",
+     "r": "\\(AB = \\begin{bmatrix}2&-1\\\\6&2\\end{bmatrix} = \\begin{bmatrix}2&-1\\\\6&2\\end{bmatrix}\\). \\(BA = \\begin{bmatrix}5&-3\\\\5&-1\\end{bmatrix} = \\begin{bmatrix}5&-3\\\\5&-1\\end{bmatrix}\\). São diferentes."
+    },
+    {
+     "nivel": "médio",
+     "q": "Determine a inversa de \\(\\begin{bmatrix}4&3\\\\1&1\\end{bmatrix}\\).",
+     "r": "\\(ad - bc = 4 - 3 = 1\\). Inversa: \\(\\begin{bmatrix}1&-3\\\\-1&4\\end{bmatrix}\\). Conferência: \\(\\begin{bmatrix}4&3\\\\1&1\\end{bmatrix}\\begin{bmatrix}1&-3\\\\-1&4\\end{bmatrix} = \\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Numa brincadeira de criptografia, cada letra vira sua posição no alfabeto (A = 1, …, Z = 26) e cada par \\((x, y)\\) é enviado como \\(C\\begin{bmatrix}x\\\\y\\end{bmatrix}\\), com \\(C = \\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}\\). Você recebeu o par \\((39, 24)\\). Qual palavra de duas letras foi enviada?",
+     "r": "\\(C^{-1} = \\frac{1}{2 - 1}\\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix} = \\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix}\\). Então \\(\\begin{bmatrix}x\\\\y\\end{bmatrix} = C^{-1}\\begin{bmatrix}39\\\\24\\end{bmatrix} = \\begin{bmatrix}15\\\\9\\end{bmatrix} = \\begin{bmatrix}15\\\\9\\end{bmatrix}\\). Letras 15 e 9: <b>OI</b>."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Sendo \\(A = \\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}\\), calcule \\(A^2\\) e \\(A^3\\) e descubra \\(A^{10}\\).",
+     "r": "\\(A^2 = A \\cdot A = \\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}\\) e \\(A^3 = A^2 \\cdot A = \\begin{bmatrix}1&3\\\\0&1\\end{bmatrix}\\). A cada multiplicação, o elemento \\(a_{12}\\) aumenta 1. Logo \\(A^{10} = \\begin{bmatrix}1&10\\\\0&1\\end{bmatrix}\\)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Se \\(A\\) é \\(3 \\times 2\\) e \\(B\\) é \\(2 \\times 5\\), a ordem de \\(AB\\) é:",
+     "alts": [
+      "\\(2 \\times 2\\)",
+      "\\(3 \\times 5\\)",
+      "\\(5 \\times 3\\)",
+      "\\(3 \\times 2\\)",
+      "o produto não existe"
+     ],
+     "c": 1,
+     "com": "Os números de dentro (2 e 2) são iguais, então existe; os de fora dão a ordem: \\(3 \\times 5\\). \\(5 \\times 3\\) seria a ordem de \\(B^tA^t\\)."
+    },
+    {
+     "q": "O produto \\(\\begin{bmatrix}2&0\\\\0&3\\end{bmatrix}\\cdot\\begin{bmatrix}1\\\\1\\end{bmatrix}\\) é:",
+     "alts": [
+      "\\(\\begin{bmatrix}2&3\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}5\\\\0\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}2&0\\\\0&3\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}2\\\\3\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}3\\\\2\\end{bmatrix}\\)"
+     ],
+     "c": 3,
+     "com": "Linha 1: \\(2 \\cdot 1 + 0 \\cdot 1 = 2\\). Linha 2: \\(0 \\cdot 1 + 3 \\cdot 1 = 3\\). O resultado é uma coluna \\(2 \\times 1\\); a matriz linha \\(\\begin{bmatrix}2&3\\end{bmatrix}\\) tem a ordem errada."
+    },
+    {
+     "q": "Para matrizes quadradas \\(A\\), \\(B\\) e \\(C\\) de mesma ordem, qual afirmação é <b>sempre</b> verdadeira?",
+     "alts": [
+      "\\(AB = BA\\)",
+      "\\((A + B)^2 = A^2 + 2AB + B^2\\)",
+      "se \\(AB = 0\\), então \\(A = 0\\) ou \\(B = 0\\)",
+      "\\((AB)^{-1} = A^{-1}B^{-1}\\) sempre que existirem",
+      "\\((A + B)C = AC + BC\\)"
+     ],
+     "c": 4,
+     "com": "A distributiva vale sempre. As outras dependem de \\(AB = BA\\), o que em geral é falso; e \\(AB\\) pode ser nula com \\(A\\) e \\(B\\) não nulas. A inversa do produto é \\(B^{-1}A^{-1}\\), com a ordem trocada."
+    },
+    {
+     "q": "A inversa de \\(\\begin{bmatrix}3&1\\\\2&1\\end{bmatrix}\\) é:",
+     "alts": [
+      "\\(\\begin{bmatrix}1&-1\\\\-2&3\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}-3&1\\\\2&-1\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}1&2\\\\1&3\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}3&-1\\\\-2&1\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}\\frac{1}{3}&1\\\\\\frac{1}{2}&1\\end{bmatrix}\\)"
+     ],
+     "c": 0,
+     "com": "\\(ad - bc = 3 - 2 = 1\\); trocando a diagonal principal e o sinal da secundária: \\(\\begin{bmatrix}1&-1\\\\-2&3\\end{bmatrix}\\). Inverter cada número separadamente (última alternativa) não dá a inversa."
+    },
+    {
+     "q": "(Estilo ENEM) Numa papelaria, o caderno custa 20 reais e a caneta 3 reais. Ana compra 2 cadernos e 5 canetas; Bia, 1 caderno e 10 canetas. O produto \\(\\begin{bmatrix}2&5\\\\1&10\\end{bmatrix}\\cdot\\begin{bmatrix}20\\\\3\\end{bmatrix}\\) dá o gasto de cada uma. Quanto Bia gastou?",
+     "alts": [
+      "35 reais",
+      "55 reais",
+      "50 reais",
+      "230 reais",
+      "105 reais"
+     ],
+     "c": 2,
+     "com": "Linha de Bia: \\(1 \\cdot 20 + 10 \\cdot 3 = 50\\). 55 reais é o gasto da Ana (\\(40 + 15\\)); 105 reais é o total das duas."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Condição para existir \\(AB\\)",
+     "v": "Número de colunas de A igual ao número de linhas de B."
+    },
+    {
+     "f": "Ordem de \\(A_{m\\times n}B_{n\\times p}\\)",
+     "v": "\\(m \\times p\\)."
+    },
+    {
+     "f": "\\(AB = BA\\) sempre?",
+     "v": "Não. A multiplicação de matrizes, em geral, não é comutativa."
+    },
+    {
+     "f": "Definição de matriz inversa",
+     "v": "\\(A A^{-1} = A^{-1} A = I\\)."
+    },
+    {
+     "f": "Quando uma \\(2 \\times 2\\) não tem inversa?",
+     "v": "Quando \\(ad - bc = 0\\)."
+    }
+   ],
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 290\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mt2ak\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mt2ap\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mt2ao\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mt2ab\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mt2ag\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><rect x=\"40.0\" y=\"80.0\" width=\"132.0\" height=\"36.0\" rx=\"0\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><path d=\"M46.0 76.0 L36.0 76.0 L36.0 156.0 L46.0 156.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M166.0 76.0 L176.0 76.0 L176.0 156.0 L166.0 156.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"62.0\" y=\"103.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">1</text><text x=\"106.0\" y=\"103.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">2</text><text x=\"150.0\" y=\"103.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">3</text><text x=\"62.0\" y=\"139.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">4</text><text x=\"106.0\" y=\"139.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">5</text><text x=\"150.0\" y=\"139.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">6</text><text x=\"195.0\" y=\"125.0\" font-size=\"20\" fill=\"#2A2732\" text-anchor=\"middle\">×</text><rect x=\"269.0\" y=\"62.0\" width=\"44.0\" height=\"108.0\" rx=\"0\" stroke=\"#E0663F\" stroke-width=\"1.2\" fill=\"#E0663F\" fill-opacity=\"0.12\"/><path d=\"M231.0 58.0 L221.0 58.0 L221.0 174.0 L231.0 174.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M307.0 58.0 L317.0 58.0 L317.0 174.0 L307.0 174.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"247.0\" y=\"85.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">7</text><text x=\"291.0\" y=\"85.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">8</text><text x=\"247.0\" y=\"121.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">9</text><text x=\"291.0\" y=\"121.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">10</text><text x=\"247.0\" y=\"157.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">11</text><text x=\"291.0\" y=\"157.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">12</text><text x=\"345.0\" y=\"125.0\" font-size=\"20\" fill=\"#2A2732\" text-anchor=\"middle\">=</text><rect x=\"439.0\" y=\"83.0\" width=\"50.0\" height=\"30.0\" rx=\"4\" stroke=\"#8762F3\" stroke-width=\"2\" fill=\"none\"/><path d=\"M386.0 76.0 L376.0 76.0 L376.0 156.0 L386.0 156.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M486.0 76.0 L496.0 76.0 L496.0 156.0 L486.0 156.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"408.0\" y=\"103.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">58</text><text x=\"464.0\" y=\"103.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">64</text><text x=\"408.0\" y=\"139.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">139</text><text x=\"464.0\" y=\"139.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">154</text><text x=\"106.0\" y=\"64.0\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">A (2 × 3)</text><text x=\"269.0\" y=\"46.0\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">B (3 × 2)</text><text x=\"436.0\" y=\"64.0\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">C = AB (2 × 2)</text><text x=\"40.0\" y=\"200.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">linha 1 de A</text><text x=\"225.0\" y=\"200.0\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"start\">coluna 2 de B</text><text x=\"380.0\" y=\"200.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">elemento c₁₂</text><text x=\"320.0\" y=\"240.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">c₁₂ = 1·8 + 2·10 + 3·12 = 8 + 20 + 36 = 64</text><text x=\"320.0\" y=\"268.0\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">colunas de A (3) = linhas de B (3): o produto existe</text></svg>",
+     "leg": "Para achar c₁₂, a linha 1 de A percorre a coluna 2 de B: multiplique termo a termo e some."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 2, Saraiva, capítulo sobre multiplicação de matrizes e matriz inversa"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 2, Ática, capítulo sobre multiplicação de matrizes e matriz inversa"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, matrizes, determinantes, sistemas), Atual, capítulo sobre multiplicação de matrizes e matriz inversa"
+    }
+   ],
+   "le": "Dante, Matemática: contexto e aplicações, vol. 2, capítulo sobre matrizes (multiplicação e inversa).",
+   "video": "",
+   "id": 161
+  },
+  {
+   "t": "Determinantes",
+   "tema": "Determinantes",
+   "min": 20,
+   "intro": "O determinante é um único número calculado a partir de uma matriz quadrada. Ele diz se a matriz tem inversa, se um sistema tem solução única e até qual é a área de um triângulo no plano.",
+   "secoes": [
+    {
+     "h": "Um número que resume a matriz",
+     "p": [
+      "Na aula anterior, apareceu o número \\(ad - bc\\) na inversa de uma \\(2 \\times 2\\): se ele vale zero, a inversa não existe. Esse número tem nome: é o <b>determinante</b> da matriz, indicado por \\(\\det A\\) ou pela matriz entre barras verticais. Só matrizes quadradas têm determinante.",
+      "Para uma matriz de ordem 1, \\([a]\\), o determinante é o próprio \\(a\\). Para ordem 2, a regra é: produto da diagonal principal <b>menos</b> produto da diagonal secundária. Por exemplo, \\(\\det \\begin{bmatrix}3&-2\\\\4&5\\end{bmatrix} = 3 \\cdot 5 - (-2) \\cdot 4 = 15 + 8 = 23\\). Atenção ao sinal: subtrair um número negativo vira soma.",
+      "Existe também uma leitura geométrica: as colunas de uma \\(2 \\times 2\\) podem ser vistas como duas setas no plano, e o valor absoluto do determinante é a área do paralelogramo formado por elas. Quando o determinante é zero, as setas estão na mesma direção, o paralelogramo \\\"achata\\\" e a área some. Essa ideia de \\\"achatar\\\" explica por que determinante zero significa problema: perdeu-se informação."
+     ]
+    },
+    {
+     "h": "Ordem 3: a regra de Sarrus",
+     "p": [
+      "Para matrizes \\(3 \\times 3\\), o método mais usado no Ensino Médio é a <b>regra de Sarrus</b>. Copie a matriz e repita, à direita, as duas primeiras colunas. Aparecem então três diagonais descendo para a direita (paralelas à principal) e três descendo para a esquerda (paralelas à secundária), cada uma com três números.",
+      "Multiplique os três números de cada diagonal. Some os três produtos das diagonais que descem para a direita e subtraia a soma dos três produtos das que descem para a esquerda. O resultado é o determinante. Na matriz da figura, as diagonais \\\"positivas\\\" somam 34 e as \\\"negativas\\\" somam 12, então o determinante é 22.",
+      "Duas dicas evitam erros: escreva os seis produtos separadamente antes de somar e coloque parênteses em volta dos negativos. A regra de Sarrus só vale para ordem 3. Para ordem 4 ou maior, usa-se o <b>teorema de Laplace</b>, que abre o determinante pelos elementos de uma linha ou coluna, de preferência a que tem mais zeros, ou o escalonamento, que transforma a matriz em triangular.",
+      "Vale também conhecer a ideia de Laplace, porque ela aparece em algumas provas. Escolha uma linha; cada elemento dela é multiplicado pelo determinante \\(2 \\times 2\\) que sobra quando você risca a linha e a coluna desse elemento, com sinais alternados \\(+, -, +\\). Somando os três termos, o resultado é o mesmo de Sarrus. Se a linha escolhida tiver zeros, os termos correspondentes somem, e a conta encurta bastante."
+     ]
+    },
+    {
+     "h": "Propriedades que poupam contas",
+     "p": [
+      "Muitas questões ficam rápidas com as propriedades. O determinante é <b>zero</b> quando a matriz tem uma linha (ou coluna) só de zeros, duas linhas iguais ou duas linhas proporcionais. Se uma linha é a soma de outras duas, também dá zero. Antes de fazer Sarrus, vale olhar se a matriz cai num desses casos.",
+      "Outras propriedades: trocar duas linhas de lugar <b>troca o sinal</b> do determinante; multiplicar uma linha por \\(k\\) multiplica o determinante por \\(k\\); e a transposta tem o mesmo determinante, \\(\\det A^t = \\det A\\). Numa matriz triangular, o determinante é o produto dos elementos da diagonal principal, sem precisar de mais nada.",
+      "Duas propriedades caem muito em vestibular. A primeira é o <b>teorema de Binet</b>: \\(\\det(AB) = \\det A \\cdot \\det B\\). A segunda: multiplicar a matriz inteira de ordem \\(n\\) por \\(k\\) multiplica cada uma das \\(n\\) linhas por \\(k\\), então \\(\\det(kA) = k^n \\det A\\). Daí sai também que \\(\\det A^{-1} = \\tfrac{1}{\\det A}\\), porque \\(\\det A \\cdot \\det A^{-1} = \\det I = 1\\)."
+     ]
+    },
+    {
+     "h": "Para que serve na prática",
+     "p": [
+      "O uso principal é decidir se uma matriz é invertível: \\(A\\) tem inversa <b>se e somente se</b> \\(\\det A \\ne 0\\). Na próxima unidade, isso vira a regra para saber se um sistema linear tem uma única solução.",
+      "Na geometria analítica, o determinante calcula a <b>área de um triângulo</b> a partir das coordenadas dos vértices \\((x_1, y_1)\\), \\((x_2, y_2)\\) e \\((x_3, y_3)\\). Monte a matriz com cada ponto numa linha e uma coluna de 1 no fim; a área é metade do valor absoluto do determinante. Se o determinante der zero, os três pontos estão <b>alinhados</b>, porque o triângulo achatou. Um agrimensor pode usar essa conta para medir um terreno a partir das coordenadas dos cantos, sem precisar de régua no mapa.",
+      "Por fim, o determinante está escondido em muitos lugares da ciência e da tecnologia. Programas de computação gráfica o usam para saber se uma transformação espelha a imagem (determinante negativo) ou se a mantém na mesma orientação (positivo); se ele valer 2, as áreas da figura dobram. Na Física, ele aparece no cálculo do produto vetorial, que dá a força sobre um fio com corrente num campo magnético. Em todos esses casos, a pergunta é a mesma: quanto a matriz estica, encolhe ou achata o espaço."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[\\det\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix} = ad - bc\\]",
+     "d": "Ordem 2: diagonal principal menos diagonal secundária."
+    },
+    {
+     "f": "\\[\\det\\begin{bmatrix}a&b&c\\\\d&e&f\\\\g&h&i\\end{bmatrix} = aei + bfg + cdh - ceg - afh - bdi\\]",
+     "d": "Regra de Sarrus: três produtos positivos menos três produtos negativos."
+    },
+    {
+     "f": "\\[\\det(AB) = \\det A \\cdot \\det B,\\qquad \\det(kA) = k^n\\det A\\]",
+     "d": "Teorema de Binet e efeito de multiplicar uma matriz de ordem n por um número k."
+    },
+    {
+     "f": "\\[\\text{Área} = \\frac{|D|}{2},\\quad D = \\det\\begin{bmatrix}x_1&y_1&1\\\\x_2&y_2&1\\\\x_3&y_3&1\\end{bmatrix}\\]",
+     "d": "Área do triângulo pelos vértices; D = 0 significa pontos alinhados."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule \\(\\det \\begin{bmatrix}3&-2\\\\4&5\\end{bmatrix}\\).",
+     "r": "Passo 1: diagonal principal: \\(3 \\cdot 5 = 15\\). Passo 2: diagonal secundária: \\((-2) \\cdot 4 = -8\\). Passo 3: \\(15 - (-8) = 23\\)."
+    },
+    {
+     "q": "Calcule pela regra de Sarrus o determinante de \\(\\begin{bmatrix}1&2&3\\\\0&4&5\\\\1&0&6\\end{bmatrix}\\).",
+     "r": "Passo 1: repita as duas primeiras colunas à direita. Passo 2: diagonais para a direita: \\(1 \\cdot 4 \\cdot 6 + 2 \\cdot 5 \\cdot 1 + 3 \\cdot 0 \\cdot 0 = 24 + 10 + 0 = 34\\). Passo 3: diagonais para a esquerda: \\(3 \\cdot 4 \\cdot 1 + 1 \\cdot 5 \\cdot 0 + 2 \\cdot 0 \\cdot 6 = 12 + 0 + 0 = 12\\). Passo 4: \\(\\det = 34 - 12 = 22\\)."
+    },
+    {
+     "q": "Calcule a área do triângulo de vértices \\(A(1, 1)\\), \\(B(5, 2)\\) e \\(C(2, 6)\\).",
+     "r": "Passo 1: \\(D = \\det \\begin{bmatrix}1&1&1\\\\5&2&1\\\\2&6&1\\end{bmatrix}\\). Passo 2: positivos: \\(1\\cdot 2 \\cdot 1 + 1 \\cdot 1 \\cdot 2 + 1 \\cdot 5 \\cdot 6 = 2 + 2 + 30 = 34\\). Passo 3: negativos: \\(1 \\cdot 2 \\cdot 2 + 1 \\cdot 1 \\cdot 6 + 1 \\cdot 5 \\cdot 1 = 4 + 6 + 5 = 15\\). Passo 4: \\(D = 34 - 15 = 19\\). Área \\(= \\frac{19}{2} = 9{,}5\\) unidades de área."
+    }
+   ],
+   "erros": [
+    "Somar as duas diagonais na ordem 2 em vez de subtrair. A regra é \\(ad - bc\\), e o sinal de \\(bc\\) precisa ser tratado com cuidado quando há negativos.",
+    "Usar a regra de Sarrus em matrizes \\(4 \\times 4\\). Ela só funciona para ordem 3; acima disso, use Laplace ou escalonamento.",
+    "Achar que \\(\\det(2A) = 2\\det A\\). Para ordem \\(n\\), o correto é \\(2^n \\det A\\), porque cada uma das \\(n\\) linhas foi multiplicada por 2."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\det \\begin{bmatrix}7&2\\\\3&1\\end{bmatrix}\\).",
+     "r": "\\(7 \\cdot 1 - 2 \\cdot 3 = 7 - 6 = 1\\)."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\det \\begin{bmatrix}2&0&0\\\\5&3&0\\\\1&4&-1\\end{bmatrix}\\) sem usar Sarrus.",
+     "r": "A matriz é triangular (zeros acima da diagonal). O determinante é o produto da diagonal: \\(2 \\cdot 3 \\cdot (-1) = -6\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\det \\begin{bmatrix}2&1&-1\\\\3&0&2\\\\1&4&1\\end{bmatrix}\\).",
+     "r": "Positivos: \\(2 \\cdot 0 \\cdot 1 + 1 \\cdot 2 \\cdot 1 + (-1) \\cdot 3 \\cdot 4 = 0 + 2 - 12 = -10\\). Negativos: \\((-1) \\cdot 0 \\cdot 1 + 2 \\cdot 2 \\cdot 4 + 1 \\cdot 3 \\cdot 1 = 0 + 16 + 3 = 19\\). \\(\\det = -10 - 19 = -29\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Para quais valores de \\(x\\) temos \\(\\det \\begin{bmatrix}x&3\\\\2&x+1\\end{bmatrix} = 0\\)?",
+     "r": "\\(x(x + 1) - 6 = 0 \\Rightarrow x^2 + x - 6 = 0 \\Rightarrow (x + 3)(x - 2) = 0\\). Logo \\(x = 2\\) ou \\(x = -3\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "\\(A\\) é uma matriz \\(3 \\times 3\\) com \\(\\det A = 5\\). Calcule \\(\\det(2A)\\), \\(\\det(A^t)\\), \\(\\det(A^2)\\) e \\(\\det(A^{-1})\\).",
+     "r": "\\(\\det(2A) = 2^3 \\cdot 5 = 40\\). \\(\\det A^t = 5\\). \\(\\det(A^2) = 5 \\cdot 5 = 25\\) (Binet). \\(\\det A^{-1} = \\tfrac{1}{5} = 0{,}2\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Uma pessoa quer instalar três postes nos pontos \\((1, 2)\\), \\((3, 6)\\) e \\((k, 10)\\) de um mapa quadriculado, todos na mesma linha reta, para passar um único cabo. Qual deve ser \\(k\\)?",
+     "r": "Alinhados \\(\\Leftrightarrow D = 0\\). \\(D = \\det \\begin{bmatrix}1&2&1\\\\3&6&1\\\\k&10&1\\end{bmatrix} = 1(6 - 10) - 2(3 - k) + 1(30 - 6k) = 20 - 4k\\). \\(20 - 4k = 0 \\Rightarrow k = 5\\)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "O determinante de \\(\\begin{bmatrix}4&1\\\\2&3\\end{bmatrix}\\) é:",
+     "alts": [
+      "14",
+      "12",
+      "−10",
+      "2",
+      "10"
+     ],
+     "c": 4,
+     "com": "\\(4 \\cdot 3 - 1 \\cdot 2 = 12 - 2 = 10\\). Quem soma os produtos encontra 14; quem para no primeiro produto marca 12."
+    },
+    {
+     "q": "Uma matriz quadrada que tem duas linhas iguais tem determinante:",
+     "alts": [
+      "igual a 1",
+      "igual a 0",
+      "igual ao produto da diagonal",
+      "negativo",
+      "impossível de calcular"
+     ],
+     "c": 1,
+     "com": "Linhas iguais (ou proporcionais) sempre dão determinante zero. Trocar as duas linhas mudaria o sinal, mas a matriz continua a mesma, então o número só pode ser 0."
+    },
+    {
+     "q": "Se \\(A\\) é \\(2 \\times 2\\) e \\(\\det A = 3\\), então \\(\\det(3A)\\) vale:",
+     "alts": [
+      "9",
+      "6",
+      "27",
+      "81",
+      "3"
+     ],
+     "c": 2,
+     "com": "\\(\\det(3A) = 3^2 \\cdot 3 = 27\\). A pegadinha é responder 9 (\\(3 \\cdot 3\\)), esquecendo que cada uma das duas linhas foi multiplicada por 3."
+    },
+    {
+     "q": "O determinante de \\(\\begin{bmatrix}1&0&2\\\\2&1&0\\\\0&3&1\\end{bmatrix}\\) é:",
+     "alts": [
+      "13",
+      "11",
+      "−11",
+      "1",
+      "12"
+     ],
+     "c": 0,
+     "com": "Positivos: \\(1 \\cdot 1 \\cdot 1 + 0 + 2 \\cdot 2 \\cdot 3 = 13\\). Negativos: \\(2 \\cdot 1 \\cdot 0 + 1 \\cdot 0 \\cdot 3 + 0 \\cdot 2 \\cdot 1 = 0\\). \\(\\det = 13\\)."
+    },
+    {
+     "q": "Ao trocar de posição duas linhas de uma matriz quadrada, o determinante:",
+     "alts": [
+      "não muda",
+      "dobra",
+      "vira zero",
+      "troca de sinal",
+      "vira o inverso"
+     ],
+     "c": 3,
+     "com": "A troca de duas linhas (ou colunas) inverte o sinal do determinante. Isso é muito usado no escalonamento."
+    }
+   ],
+   "cards": [
+    {
+     "f": "\\(\\det\\) de uma \\(2 \\times 2\\)",
+     "v": "\\(ad - bc\\)."
+    },
+    {
+     "f": "Regra de Sarrus vale para que ordem?",
+     "v": "Apenas ordem 3."
+    },
+    {
+     "f": "Teorema de Binet",
+     "v": "\\(\\det(AB) = \\det A \\cdot \\det B\\)."
+    },
+    {
+     "f": "Quando \\(A\\) tem inversa?",
+     "v": "Se e somente se \\(\\det A \\ne 0\\)."
+    },
+    {
+     "f": "\\(\\det(kA)\\) para ordem \\(n\\)",
+     "v": "\\(k^n \\det A\\)."
+    }
+   ],
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 320\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mt3ak\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mt3ap\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mt3ao\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mt3ab\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mt3ag\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><path d=\"M156.0 66.0 L146.0 66.0 L146.0 200.0 L156.0 200.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M300.0 66.0 L310.0 66.0 L310.0 200.0 L300.0 200.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"176.0\" y=\"96.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\"></text><text x=\"228.0\" y=\"96.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\"></text><text x=\"280.0\" y=\"96.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\"></text><text x=\"176.0\" y=\"138.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\"></text><text x=\"228.0\" y=\"138.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\"></text><text x=\"280.0\" y=\"138.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\"></text><text x=\"176.0\" y=\"180.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\"></text><text x=\"228.0\" y=\"180.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\"></text><text x=\"280.0\" y=\"180.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\"></text><line x1=\"162.0\" y1=\"77.0\" x2=\"294.0\" y2=\"189.0\" stroke=\"#8762F3\" stroke-width=\"1.6\"/><line x1=\"214.0\" y1=\"77.0\" x2=\"360.0\" y2=\"189.0\" stroke=\"#8762F3\" stroke-width=\"1.6\"/><line x1=\"266.0\" y1=\"77.0\" x2=\"412.0\" y2=\"189.0\" stroke=\"#8762F3\" stroke-width=\"1.6\"/><line x1=\"294.0\" y1=\"77.0\" x2=\"162.0\" y2=\"189.0\" stroke=\"#E0663F\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><line x1=\"360.0\" y1=\"77.0\" x2=\"214.0\" y2=\"189.0\" stroke=\"#E0663F\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><line x1=\"412.0\" y1=\"77.0\" x2=\"266.0\" y2=\"189.0\" stroke=\"#E0663F\" stroke-width=\"1.6\" stroke-dasharray=\"5 3\"/><text x=\"176.0\" y=\"96.0\" font-size=\"16\" fill=\"#2A2732\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">1</text><text x=\"228.0\" y=\"96.0\" font-size=\"16\" fill=\"#2A2732\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">2</text><text x=\"280.0\" y=\"96.0\" font-size=\"16\" fill=\"#2A2732\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">3</text><text x=\"346.0\" y=\"96.0\" font-size=\"16\" fill=\"#9A96A3\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">1</text><text x=\"398.0\" y=\"96.0\" font-size=\"16\" fill=\"#9A96A3\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">2</text><text x=\"176.0\" y=\"138.0\" font-size=\"16\" fill=\"#2A2732\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">0</text><text x=\"228.0\" y=\"138.0\" font-size=\"16\" fill=\"#2A2732\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">4</text><text x=\"280.0\" y=\"138.0\" font-size=\"16\" fill=\"#2A2732\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">5</text><text x=\"346.0\" y=\"138.0\" font-size=\"16\" fill=\"#9A96A3\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">0</text><text x=\"398.0\" y=\"138.0\" font-size=\"16\" fill=\"#9A96A3\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">4</text><text x=\"176.0\" y=\"180.0\" font-size=\"16\" fill=\"#2A2732\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">1</text><text x=\"228.0\" y=\"180.0\" font-size=\"16\" fill=\"#2A2732\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">0</text><text x=\"280.0\" y=\"180.0\" font-size=\"16\" fill=\"#2A2732\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">6</text><text x=\"346.0\" y=\"180.0\" font-size=\"16\" fill=\"#9A96A3\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">1</text><text x=\"398.0\" y=\"180.0\" font-size=\"16\" fill=\"#9A96A3\" text-anchor=\"middle\" stroke=\"#ffffff\" stroke-width=\"6\" paint-order=\"stroke\" font-weight=\"600\">0</text><text x=\"372.0\" y=\"56.0\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"middle\">repete as 2 primeiras colunas</text><text x=\"40.0\" y=\"250.0\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"start\">+ (1·4·6 + 2·5·1 + 3·0·0) = 34</text><text x=\"350.0\" y=\"250.0\" font-size=\"14\" fill=\"#E0663F\" text-anchor=\"start\">− (3·4·1 + 1·5·0 + 2·0·6) = 12</text><text x=\"320.0\" y=\"292.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">det = 34 − 12 = 22</text></svg>",
+     "leg": "Regra de Sarrus: produtos das diagonais roxas somam, os das diagonais laranja tracejadas subtraem."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 2, Saraiva, capítulo sobre determinantes (regra de Sarrus, propriedades e teorema de Laplace)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 2, Ática, capítulo sobre determinantes (regra de Sarrus, propriedades e teorema de Laplace)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, matrizes, determinantes, sistemas), Atual, capítulo sobre determinantes (regra de Sarrus, propriedades e teorema de Laplace)"
+    }
+   ],
+   "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 2, capítulo sobre determinantes.",
+   "video": "",
+   "id": 162
+  },
+  {
+   "t": "Sistemas lineares e escalonamento",
+   "tema": "Sistemas lineares",
+   "min": 22,
+   "intro": "Quando um problema tem várias incógnitas ligadas por várias informações, você está diante de um sistema linear. O escalonamento é o método mais organizado para resolvê-lo, e funciona para qualquer tamanho de sistema.",
+   "secoes": [
+    {
+     "h": "Equações lineares e o que é solução",
+     "p": [
+      "Na cantina da escola, 2 sucos e 3 pastéis custam 27 reais, e 1 suco e 2 pastéis custam 16 reais. Chamando o preço do suco de \\(x\\) e o do pastel de \\(y\\), temos \\(2x + 3y = 27\\) e \\(x + 2y = 16\\). Cada uma é uma <b>equação linear</b>: as incógnitas aparecem só multiplicadas por números e somadas, sem quadrados, produtos entre elas ou raízes.",
+      "Um <b>sistema linear</b> é um conjunto de equações lineares que precisam valer ao mesmo tempo. Uma <b>solução</b> é uma lista de valores, um para cada incógnita, que satisfaz todas as equações. Aqui, \\(x = 6\\) e \\(y = 5\\) funcionam: \\(2 \\cdot 6 + 3 \\cdot 5 = 27\\) e \\(6 + 2 \\cdot 5 = 16\\). Escrevemos a solução como o par ordenado \\((6, 5)\\).",
+      "Com duas incógnitas, cada equação é uma reta no plano cartesiano, e a solução é o ponto onde as retas se cruzam, como mostra a figura. Com três incógnitas, cada equação é um plano no espaço. O desenho ajuda a entender, mas para resolver precisamos de um método algébrico que funcione sempre."
+     ]
+    },
+    {
+     "h": "O sistema escrito com matrizes",
+     "p": [
+      "Todo sistema linear pode ser escrito como \\(AX = B\\). A <b>matriz dos coeficientes</b> \\(A\\) guarda os números que multiplicam as incógnitas, a matriz coluna \\(X\\) guarda as incógnitas, e \\(B\\) guarda os termos independentes. Para o sistema da cantina, \\(A = \\begin{bmatrix}2&3\\\\1&2\\end{bmatrix}\\), \\(X = \\begin{bmatrix}x\\\\y\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}27\\\\16\\end{bmatrix}\\). Faça a multiplicação \\(AX\\) e você recupera as equações.",
+      "Para escalonar, usamos a <b>matriz completa</b> (ou aumentada): os coeficientes com a coluna dos termos independentes ao lado, separados por uma barra. Assim trabalhamos só com números, sem reescrever \\(x\\), \\(y\\) e \\(z\\) a cada passo. Quando uma incógnita não aparece numa equação, o coeficiente dela é zero, e esse zero precisa estar na matriz.",
+      "Escrever \\(AX = B\\) também mostra uma ligação com a aula de matrizes: se \\(A\\) for invertível, multiplicando os dois lados por \\(A^{-1}\\) pela esquerda, chegamos a \\(X = A^{-1}B\\). Para sistemas \\(2 \\times 2\\), esse caminho é rápido. Para sistemas maiores, calcular a inversa dá mais trabalho do que resolver o sistema direto, e é aí que entra o escalonamento, que você vai ver agora."
+     ]
+    },
+    {
+     "h": "Escalonamento passo a passo",
+     "p": [
+      "Escalonar é transformar o sistema num outro, com as <b>mesmas soluções</b>, em formato de escada: a primeira equação tem todas as incógnitas, a segunda já não tem \\(x\\), a terceira não tem \\(x\\) nem \\(y\\), e assim por diante. Para isso, valem três <b>operações elementares</b>: trocar duas equações de lugar; multiplicar uma equação inteira por um número diferente de zero; e somar a uma equação um múltiplo de outra.",
+      "Veja com o sistema \\(x + y + z = 6\\), \\(2x - y + z = 3\\), \\(x + 2y - z = 2\\). Primeiro, use a 1ª equação para zerar o \\(x\\) das outras: faça \\(L_2 \\leftarrow L_2 - 2L_1\\), que dá \\(-3y - z = -9\\), e \\(L_3 \\leftarrow L_3 - L_1\\), que dá \\(y - 2z = -4\\). Agora use essas duas para zerar o \\(y\\) da última: \\(L_3 \\leftarrow 3L_3 + L_2\\) dá \\(-7z = -21\\).",
+      "O sistema ficou em escada, e a última equação tem uma incógnita só: \\(z = 3\\). Volte subindo, substituindo: em \\(y - 2z = -4\\), \\(y = 2\\); em \\(x + y + z = 6\\), \\(x = 1\\). A solução é \\((1, 2, 3)\\). Essa \\\"volta\\\" se chama <b>retrossubstituição</b>.",
+      "Uma dica prática: escolha como \\\"pivô\\\" uma equação em que o coeficiente de \\(x\\) seja 1, trocando a ordem das linhas se precisar. Isso evita frações no meio do caminho."
+     ]
+    },
+    {
+     "h": "Conferindo e lendo o resultado",
+     "p": [
+      "Sempre confira a solução em <b>todas</b> as equações originais, não nas escalonadas: um erro de sinal no escalonamento passa despercebido se você conferir só no fim da escada. No exemplo, \\(2 \\cdot 1 - 2 + 3 = 3\\) e \\(1 + 4 - 3 = 2\\), tudo certo.",
+      "Às vezes, durante o escalonamento, uma equação inteira some e vira \\(0 = 0\\); outras vezes aparece algo absurdo como \\(0 = 5\\). No primeiro caso, o sistema tem infinitas soluções; no segundo, nenhuma. Esses casos são o assunto da próxima aula. Também é com escalonamento que se resolvem problemas maiores de verdade, como distribuir a produção de uma fábrica entre vários produtos ou calcular correntes numa rede elétrica, só que com computador fazendo as contas.",
+      "Para ganhar velocidade, treine a leitura do enunciado antes das contas. Dê nome claro às incógnitas (\\(x\\) = preço do suco, e não só \\(x\\)), escreva uma equação por informação do texto e confira se o número de informações independentes é igual ao de incógnitas. Muitas questões do ENEM escondem uma informação como \\\"o dobro de\\\" ou \\\"a soma dá\\\", que vira uma equação a mais. Montar bem o sistema é metade da questão; a outra metade é escalonar com calma."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[a_1x_1 + a_2x_2 + \\dots + a_nx_n = b\\]",
+     "d": "Equação linear: as incógnitas aparecem só multiplicadas por números e somadas."
+    },
+    {
+     "f": "\\[AX = B\\ \\ \\longleftrightarrow\\ \\ \\left[\\begin{array}{cc|c}a_{11}&a_{12}&b_1\\\\a_{21}&a_{22}&b_2\\end{array}\\right]\\]",
+     "d": "Forma matricial do sistema e a matriz completa usada no escalonamento."
+    },
+    {
+     "f": "\\[L_i \\leftarrow L_i + k\\,L_j\\]",
+     "d": "Operação elementar principal: somar a uma linha um múltiplo de outra, sem mudar as soluções."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva o sistema da cantina: \\(2x + 3y = 27\\) e \\(x + 2y = 16\\).",
+     "r": "Passo 1: troque a ordem para o pivô ter 1: \\(x + 2y = 16\\) e \\(2x + 3y = 27\\). Passo 2: \\(L_2 \\leftarrow L_2 - 2L_1\\): \\(3y - 4y = 27 - 32\\), ou seja, \\(-y = -5\\), \\(y = 5\\). Passo 3: \\(x = 16 - 2 \\cdot 5 = 6\\). Resposta: suco 6 reais e pastel 5 reais."
+    },
+    {
+     "q": "Escalone e resolva: \\(x + y + z = 6\\), \\(2x - y + z = 3\\), \\(x + 2y - z = 2\\).",
+     "r": "Passo 1: \\(L_2 - 2L_1\\): \\(-3y - z = -9\\). \\(L_3 - L_1\\): \\(y - 2z = -4\\). Passo 2: \\(3L_3 + L_2\\): \\(3y - 6z - 3y - z = -12 - 9\\), isto é, \\(-7z = -21\\), \\(z = 3\\). Passo 3: \\(y = -4 + 2 \\cdot 3 = 2\\). Passo 4: \\(x = 6 - 2 - 3 = 1\\). Solução: \\((1, 2, 3)\\), conferida nas três equações originais."
+    },
+    {
+     "q": "Uma caneta, um caderno e uma mochila custam juntos 115 reais. Duas canetas e um caderno custam 28 reais. A mochila custa 2 reais a mais que quatro cadernos. Quanto custa cada item?",
+     "r": "Passo 1: com \\(x\\) (caneta), \\(y\\) (caderno), \\(z\\) (mochila): \\(x + y + z = 115\\), \\(2x + y = 28\\), \\(-4y + z = 2\\). Passo 2: \\(L_2 - 2L_1\\): \\(-y - 2z = -202\\). Passo 3: da nova \\(L_2\\), isole \\(y = 202 - 2z\\) e substitua em \\(L_3\\): \\(-4(202 - 2z) + z = 2\\), \\(9z = 810\\), \\(z = 90\\). Passo 4: \\(y = 202 - 180 = 22\\) e \\(x = 115 - 22 - 90 = 3\\). Conferência: \\(2 \\cdot 3 + 22 = 28\\) e \\(4 \\cdot 22 + 2 = 90\\)."
+    }
+   ],
+   "erros": [
+    "Aplicar a operação só nos coeficientes e esquecer o termo independente. A linha inteira, inclusive o número depois da barra, entra na conta.",
+    "Errar o sinal ao subtrair linhas, como fazer \\(-1 - 2\\cdot 1 = 1\\). Escreva a conta de cada posição separadamente quando houver negativos.",
+    "Conferir a solução só na última equação escalonada. Confira sempre nas equações originais."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "O par \\((2, -1)\\) é solução do sistema \\(3x + 2y = 4\\), \\(x - y = 3\\)?",
+     "r": "\\(3 \\cdot 2 + 2 \\cdot (-1) = 4\\) e \\(2 - (-1) = 3\\). Satisfaz as duas: sim, é solução."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(x + y = 10\\) e \\(x - y = 4\\).",
+     "r": "Somando as equações: \\(2x = 14\\), \\(x = 7\\). Então \\(y = 3\\). Solução \\((7, 3)\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Escreva a matriz completa do sistema \\(2x - y + 3z = 1\\), \\(x + 4z = 0\\), \\(-x + 2y = 5\\).",
+     "r": "\\(\\left[\\begin{array}{ccc|c}2&-1&3&1\\\\1&0&4&0\\\\-1&2&0&5\\end{array}\\right]\\). Repare nos zeros: \\(y\\) não aparece na 2ª equação e \\(z\\) não aparece na 3ª."
+    },
+    {
+     "nivel": "médio",
+     "q": "Escalone e resolva: \\(x + 2y - z = 3\\), \\(2x + y + z = 6\\), \\(3x - y + 2z = 7\\).",
+     "r": "\\(L_2 - 2L_1\\): \\(-3y + 3z = 0\\), logo \\(y = z\\). \\(L_3 - 3L_1\\): \\(-7y + 5z = -2\\). Com \\(y = z\\): \\(-2z = -2\\), \\(z = 1\\), \\(y = 1\\). \\(x = 3 - 2 + 1 = 2\\). Solução \\((2, 1, 1)\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma escola comprou 50 ingressos para um museu: aluno (10 reais), professor (20 reais) e responsável (15 reais), gastando 600 reais. O número de responsáveis foi o dobro do de professores. Quantos ingressos de cada tipo foram comprados?",
+     "r": "\\(x + y + z = 50\\), \\(10x + 20y + 15z = 600\\), \\(z = 2y\\). Substituindo: \\(x + 3y = 50\\) e \\(10x + 50y = 600\\). Da 1ª, \\(x = 50 - 3y\\); então \\(500 - 30y + 50y = 600\\), \\(y = 5\\). Logo \\(z = 10\\) e \\(x = 35\\): 35 alunos, 5 professores e 10 responsáveis."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Determine \\(a\\), \\(b\\) e \\(c\\) para que o gráfico de \\(y = ax^2 + bx + c\\) passe por \\((0, 1)\\), \\((1, 2)\\) e \\((2, 5)\\).",
+     "r": "Substituindo: \\(c = 1\\); \\(a + b + c = 2\\); \\(4a + 2b + c = 5\\). Então \\(a + b = 1\\) e \\(4a + 2b = 4\\), ou seja, \\(2a + b = 2\\). Subtraindo: \\(a = 1\\), \\(b = 0\\). A função é \\(y = x^2 + 1\\)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A solução do sistema \\(x + y = 8\\), \\(2x - y = 1\\) é:",
+     "alts": [
+      "\\((5, 3)\\)",
+      "\\((4, 4)\\)",
+      "\\((3, 5)\\)",
+      "\\((2, 6)\\)",
+      "\\((1, 7)\\)"
+     ],
+     "c": 2,
+     "com": "Somando: \\(3x = 9\\), \\(x = 3\\); \\(y = 5\\). O par \\((5, 3)\\) satisfaz a 1ª equação, mas não a 2ª: \\(10 - 3 = 7 \\ne 1\\)."
+    },
+    {
+     "q": "Qual é a matriz dos coeficientes do sistema \\(x - 2y = 7\\), \\(3y + x = 0\\)?",
+     "alts": [
+      "\\(\\begin{bmatrix}1&-2\\\\3&1\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}1&-2\\\\1&3\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}1&2\\\\1&3\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}1&-2&7\\\\1&3&0\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}-2&1\\\\3&1\\end{bmatrix}\\)"
+     ],
+     "c": 1,
+     "com": "Na 2ª equação, reordene: \\(x + 3y = 0\\). As colunas seguem a ordem das incógnitas (\\(x\\), depois \\(y\\)). A matriz com a coluna \\(7, 0\\) é a completa, não a dos coeficientes."
+    },
+    {
+     "q": "Qual destas operações NÃO pode ser usada no escalonamento?",
+     "alts": [
+      "trocar duas equações de lugar",
+      "multiplicar uma equação por −3",
+      "somar a uma equação o dobro de outra",
+      "multiplicar uma equação por 0",
+      "dividir uma equação por 2"
+     ],
+     "c": 3,
+     "com": "Multiplicar por zero apaga a equação e muda o conjunto de soluções. As demais operações mantêm as soluções."
+    },
+    {
+     "q": "No sistema escalonado \\(x + y - z = 2\\), \\(y + 2z = 7\\), \\(3z = 9\\), o valor de \\(x\\) é:",
+     "alts": [
+      "2",
+      "3",
+      "1",
+      "6",
+      "4"
+     ],
+     "c": 4,
+     "com": "\\(z = 3\\); \\(y = 7 - 6 = 1\\); \\(x = 2 - 1 + 3 = 4\\). Quem marca 3 respondeu o valor de \\(z\\)."
+    },
+    {
+     "q": "(Estilo ENEM) Num sítio há galinhas e coelhos, num total de 25 animais e 70 patas. Quantos são os coelhos?",
+     "alts": [
+      "10",
+      "15",
+      "12",
+      "20",
+      "35"
+     ],
+     "c": 0,
+     "com": "\\(g + c = 25\\) e \\(2g + 4c = 70\\). Tirando o dobro da 1ª: \\(2c = 20\\), \\(c = 10\\). 15 é o número de galinhas."
+    }
+   ],
+   "cards": [
+    {
+     "f": "O que é solução de um sistema linear?",
+     "v": "Valores das incógnitas que satisfazem todas as equações ao mesmo tempo."
+    },
+    {
+     "f": "Interpretação de um sistema 2 × 2",
+     "v": "Duas retas; a solução é o ponto de encontro."
+    },
+    {
+     "f": "Matriz completa",
+     "v": "Coeficientes mais a coluna dos termos independentes."
+    },
+    {
+     "f": "As 3 operações elementares",
+     "v": "Trocar linhas; multiplicar por k ≠ 0; somar múltiplo de outra linha."
+    },
+    {
+     "f": "Retrossubstituição",
+     "v": "Resolver de baixo para cima, depois de escalonar."
+    }
+   ],
+   "figs": [
+    {
+     "s": 0,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 320\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mt4ak\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mt4ap\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mt4ao\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mt4ab\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mt4ag\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><line x1=\"148.6\" y1=\"30.0\" x2=\"148.6\" y2=\"280.0\" stroke=\"#9A96A3\" stroke-width=\"0.6\" stroke-dasharray=\"2 4\"/><line x1=\"217.1\" y1=\"30.0\" x2=\"217.1\" y2=\"280.0\" stroke=\"#9A96A3\" stroke-width=\"0.6\" stroke-dasharray=\"2 4\"/><line x1=\"285.7\" y1=\"30.0\" x2=\"285.7\" y2=\"280.0\" stroke=\"#9A96A3\" stroke-width=\"0.6\" stroke-dasharray=\"2 4\"/><line x1=\"354.3\" y1=\"30.0\" x2=\"354.3\" y2=\"280.0\" stroke=\"#9A96A3\" stroke-width=\"0.6\" stroke-dasharray=\"2 4\"/><line x1=\"422.9\" y1=\"30.0\" x2=\"422.9\" y2=\"280.0\" stroke=\"#9A96A3\" stroke-width=\"0.6\" stroke-dasharray=\"2 4\"/><line x1=\"491.4\" y1=\"30.0\" x2=\"491.4\" y2=\"280.0\" stroke=\"#9A96A3\" stroke-width=\"0.6\" stroke-dasharray=\"2 4\"/><line x1=\"80.0\" y1=\"230.0\" x2=\"560.0\" y2=\"230.0\" stroke=\"#9A96A3\" stroke-width=\"0.6\" stroke-dasharray=\"2 4\"/><line x1=\"80.0\" y1=\"180.0\" x2=\"560.0\" y2=\"180.0\" stroke=\"#9A96A3\" stroke-width=\"0.6\" stroke-dasharray=\"2 4\"/><line x1=\"80.0\" y1=\"130.0\" x2=\"560.0\" y2=\"130.0\" stroke=\"#9A96A3\" stroke-width=\"0.6\" stroke-dasharray=\"2 4\"/><line x1=\"80.0\" y1=\"80.0\" x2=\"560.0\" y2=\"80.0\" stroke=\"#9A96A3\" stroke-width=\"0.6\" stroke-dasharray=\"2 4\"/><line x1=\"80.0\" y1=\"30.0\" x2=\"560.0\" y2=\"30.0\" stroke=\"#9A96A3\" stroke-width=\"0.6\" stroke-dasharray=\"2 4\"/><line x1=\"72.0\" y1=\"280.0\" x2=\"574.0\" y2=\"280.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#mt4ak)\"/><line x1=\"80.0\" y1=\"288.0\" x2=\"80.0\" y2=\"16.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#mt4ak)\"/><line x1=\"148.6\" y1=\"277.0\" x2=\"148.6\" y2=\"283.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"148.6\" y=\"297.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">2</text><line x1=\"217.1\" y1=\"277.0\" x2=\"217.1\" y2=\"283.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"217.1\" y=\"297.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">4</text><line x1=\"285.7\" y1=\"277.0\" x2=\"285.7\" y2=\"283.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"285.7\" y=\"297.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">6</text><line x1=\"354.3\" y1=\"277.0\" x2=\"354.3\" y2=\"283.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"354.3\" y=\"297.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">8</text><line x1=\"422.9\" y1=\"277.0\" x2=\"422.9\" y2=\"283.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"422.9\" y=\"297.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">10</text><line x1=\"491.4\" y1=\"277.0\" x2=\"491.4\" y2=\"283.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"491.4\" y=\"297.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">12</text><line x1=\"77.0\" y1=\"230.0\" x2=\"83.0\" y2=\"230.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"73.0\" y=\"234.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">2</text><line x1=\"77.0\" y1=\"180.0\" x2=\"83.0\" y2=\"180.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"73.0\" y=\"184.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">4</text><line x1=\"77.0\" y1=\"130.0\" x2=\"83.0\" y2=\"130.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"73.0\" y=\"134.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">6</text><line x1=\"77.0\" y1=\"80.0\" x2=\"83.0\" y2=\"80.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"73.0\" y=\"84.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">8</text><line x1=\"77.0\" y1=\"30.0\" x2=\"83.0\" y2=\"30.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"73.0\" y=\"34.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">10</text><text x=\"576.0\" y=\"297.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\" font-style=\"italic\">x (sucos)</text><text x=\"88.0\" y=\"22.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">y (pastéis)</text><path d=\"M80.0 55.0 L81.9 55.9 L83.9 56.9 L85.8 57.8 L87.7 58.8 L89.6 59.7 L91.6 60.6 L93.5 61.6 L95.4 62.5 L97.4 63.4 L99.3 64.4 L101.2 65.3 L103.1 66.3 L105.1 67.2 L107.0 68.1 L108.9 69.1 L110.9 70.0 L112.8 70.9 L114.7 71.9 L116.6 72.8 L118.6 73.8 L120.5 74.7 L122.4 75.6 L124.4 76.6 L126.3 77.5 L128.2 78.4 L130.1 79.4 L132.1 80.3 L134.0 81.2 L135.9 82.2 L137.9 83.1 L139.8 84.1 L141.7 85.0 L143.6 85.9 L145.6 86.9 L147.5 87.8 L149.4 88.8 L151.4 89.7 L153.3 90.6 L155.2 91.6 L157.1 92.5 L159.1 93.4 L161.0 94.4 L162.9 95.3 L164.9 96.2 L166.8 97.2 L168.7 98.1 L170.6 99.1 L172.6 100.0 L174.5 100.9 L176.4 101.9 L178.4 102.8 L180.3 103.8 L182.2 104.7 L184.1 105.6 L186.1 106.6 L188.0 107.5 L189.9 108.4 L191.9 109.4 L193.8 110.3 L195.7 111.2 L197.6 112.2 L199.6 113.1 L201.5 114.1 L203.4 115.0 L205.4 115.9 L207.3 116.9 L209.2 117.8 L211.1 118.8 L213.1 119.7 L215.0 120.6 L216.9 121.6 L218.9 122.5 L220.8 123.4 L222.7 124.4 L224.6 125.3 L226.6 126.2 L228.5 127.2 L230.4 128.1 L232.4 129.1 L234.3 130.0 L236.2 130.9 L238.1 131.9 L240.1 132.8 L242.0 133.7 L243.9 134.7 L245.9 135.6 L247.8 136.6 L249.7 137.5 L251.6 138.4 L253.6 139.4 L255.5 140.3 L257.4 141.3 L259.4 142.2 L261.3 143.1 L263.2 144.1 L265.1 145.0 L267.1 145.9 L269.0 146.9 L270.9 147.8 L272.9 148.8 L274.8 149.7 L276.7 150.6 L278.6 151.6 L280.6 152.5 L282.5 153.4 L284.4 154.4 L286.4 155.3 L288.3 156.2 L290.2 157.2 L292.1 158.1 L294.1 159.1 L296.0 160.0 L297.9 160.9 L299.9 161.9 L301.8 162.8 L303.7 163.8 L305.6 164.7 L307.6 165.6 L309.5 166.6 L311.4 167.5 L313.4 168.4 L315.3 169.4 L317.2 170.3 L319.1 171.2 L321.1 172.2 L323.0 173.1 L324.9 174.1 L326.9 175.0 L328.8 175.9 L330.7 176.9 L332.6 177.8 L334.6 178.8 L336.5 179.7 L338.4 180.6 L340.4 181.6 L342.3 182.5 L344.2 183.4 L346.1 184.4 L348.1 185.3 L350.0 186.2 L351.9 187.2 L353.9 188.1 L355.8 189.1 L357.7 190.0 L359.6 190.9 L361.6 191.9 L363.5 192.8 L365.4 193.8 L367.4 194.7 L369.3 195.6 L371.2 196.6 L373.1 197.5 L375.1 198.4 L377.0 199.4 L378.9 200.3 L380.9 201.2 L382.8 202.2 L384.7 203.1 L386.6 204.1 L388.6 205.0 L390.5 205.9 L392.4 206.9 L394.4 207.8 L396.3 208.8 L398.2 209.7 L400.1 210.6 L402.1 211.6 L404.0 212.5 L405.9 213.4 L407.9 214.4 L409.8 215.3 L411.7 216.2 L413.6 217.2 L415.6 218.1 L417.5 219.1 L419.4 220.0 L421.4 220.9 L423.3 221.9 L425.2 222.8 L427.1 223.8 L429.1 224.7 L431.0 225.6 L432.9 226.6 L434.9 227.5 L436.8 228.4 L438.7 229.4 L440.6 230.3 L442.6 231.2 L444.5 232.2 L446.4 233.1 L448.4 234.1 L450.3 235.0 L452.2 235.9 L454.1 236.9 L456.1 237.8 L458.0 238.8 L459.9 239.7 L461.9 240.6 L463.8 241.6 L465.7 242.5 L467.6 243.4 L469.6 244.4 L471.5 245.3 L473.4 246.2 L475.4 247.2 L477.3 248.1 L479.2 249.1 L481.1 250.0 L483.1 250.9 L485.0 251.9 L486.9 252.8 L488.9 253.8 L490.8 254.7 L492.7 255.6 L494.6 256.6 L496.6 257.5 L498.5 258.4 L500.4 259.4 L502.4 260.3 L504.3 261.2 L506.2 262.2 L508.1 263.1 L510.1 264.1 L512.0 265.0 L513.9 265.9 L515.9 266.9 L517.8 267.8 L519.7 268.8 L521.6 269.7 L523.6 270.6 L525.5 271.6 L527.4 272.5 L529.4 273.4 L531.3 274.4 L533.2 275.3 L535.1 276.2 L537.1 277.2 L539.0 278.1 L540.9 279.1 L542.9 280.0\" stroke=\"#8762F3\" stroke-width=\"2\" fill=\"none\"/><path d=\"M80.0 80.0 L82.0 80.7 L84.0 81.5 L86.0 82.2 L88.0 82.9 L90.0 83.6 L92.0 84.4 L94.0 85.1 L96.0 85.8 L98.0 86.6 L100.0 87.3 L102.0 88.0 L104.0 88.8 L106.0 89.5 L108.0 90.2 L110.0 90.9 L112.0 91.7 L114.0 92.4 L116.0 93.1 L118.0 93.9 L120.0 94.6 L122.0 95.3 L124.0 96.0 L126.0 96.8 L128.0 97.5 L130.0 98.2 L132.0 99.0 L134.0 99.7 L136.0 100.4 L138.0 101.1 L140.0 101.9 L142.0 102.6 L144.0 103.3 L146.0 104.1 L148.0 104.8 L150.0 105.5 L152.0 106.2 L154.0 107.0 L156.0 107.7 L158.0 108.4 L160.0 109.2 L162.0 109.9 L164.0 110.6 L166.0 111.4 L168.0 112.1 L170.0 112.8 L172.0 113.5 L174.0 114.3 L176.0 115.0 L178.0 115.7 L180.0 116.5 L182.0 117.2 L184.0 117.9 L186.0 118.6 L188.0 119.4 L190.0 120.1 L192.0 120.8 L194.0 121.6 L196.0 122.3 L198.0 123.0 L200.0 123.8 L202.0 124.5 L204.0 125.2 L206.0 125.9 L208.0 126.7 L210.0 127.4 L212.0 128.1 L214.0 128.9 L216.0 129.6 L218.0 130.3 L220.0 131.0 L222.0 131.8 L224.0 132.5 L226.0 133.2 L228.0 134.0 L230.0 134.7 L232.0 135.4 L234.0 136.1 L236.0 136.9 L238.0 137.6 L240.0 138.3 L242.0 139.1 L244.0 139.8 L246.0 140.5 L248.0 141.3 L250.0 142.0 L252.0 142.7 L254.0 143.4 L256.0 144.2 L258.0 144.9 L260.0 145.6 L262.0 146.4 L264.0 147.1 L266.0 147.8 L268.0 148.5 L270.0 149.3 L272.0 150.0 L274.0 150.7 L276.0 151.5 L278.0 152.2 L280.0 152.9 L282.0 153.6 L284.0 154.4 L286.0 155.1 L288.0 155.8 L290.0 156.6 L292.0 157.3 L294.0 158.0 L296.0 158.8 L298.0 159.5 L300.0 160.2 L302.0 160.9 L304.0 161.7 L306.0 162.4 L308.0 163.1 L310.0 163.9 L312.0 164.6 L314.0 165.3 L316.0 166.0 L318.0 166.8 L320.0 167.5 L322.0 168.2 L324.0 169.0 L326.0 169.7 L328.0 170.4 L330.0 171.1 L332.0 171.9 L334.0 172.6 L336.0 173.3 L338.0 174.1 L340.0 174.8 L342.0 175.5 L344.0 176.2 L346.0 177.0 L348.0 177.7 L350.0 178.4 L352.0 179.2 L354.0 179.9 L356.0 180.6 L358.0 181.4 L360.0 182.1 L362.0 182.8 L364.0 183.5 L366.0 184.3 L368.0 185.0 L370.0 185.7 L372.0 186.5 L374.0 187.2 L376.0 187.9 L378.0 188.6 L380.0 189.4 L382.0 190.1 L384.0 190.8 L386.0 191.6 L388.0 192.3 L390.0 193.0 L392.0 193.8 L394.0 194.5 L396.0 195.2 L398.0 195.9 L400.0 196.7 L402.0 197.4 L404.0 198.1 L406.0 198.9 L408.0 199.6 L410.0 200.3 L412.0 201.0 L414.0 201.8 L416.0 202.5 L418.0 203.2 L420.0 204.0 L422.0 204.7 L424.0 205.4 L426.0 206.1 L428.0 206.9 L430.0 207.6 L432.0 208.3 L434.0 209.1 L436.0 209.8 L438.0 210.5 L440.0 211.2 L442.0 212.0 L444.0 212.7 L446.0 213.4 L448.0 214.2 L450.0 214.9 L452.0 215.6 L454.0 216.4 L456.0 217.1 L458.0 217.8 L460.0 218.5 L462.0 219.3 L464.0 220.0 L466.0 220.7 L468.0 221.5 L470.0 222.2 L472.0 222.9 L474.0 223.6 L476.0 224.4 L478.0 225.1 L480.0 225.8 L482.0 226.6 L484.0 227.3 L486.0 228.0 L488.0 228.8 L490.0 229.5 L492.0 230.2 L494.0 230.9 L496.0 231.7 L498.0 232.4 L500.0 233.1 L502.0 233.9 L504.0 234.6 L506.0 235.3 L508.0 236.0 L510.0 236.8 L512.0 237.5 L514.0 238.2 L516.0 239.0 L518.0 239.7 L520.0 240.4 L522.0 241.1 L524.0 241.9 L526.0 242.6 L528.0 243.3 L530.0 244.1 L532.0 244.8 L534.0 245.5 L536.0 246.2 L538.0 247.0 L540.0 247.7 L542.0 248.4 L544.0 249.2 L546.0 249.9 L548.0 250.6 L550.0 251.4 L552.0 252.1 L554.0 252.8 L556.0 253.5 L558.0 254.3 L560.0 255.0\" stroke=\"#2E7FC4\" stroke-width=\"2\" fill=\"none\"/><line x1=\"285.7\" y1=\"155.0\" x2=\"285.7\" y2=\"280.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line x1=\"285.7\" y1=\"155.0\" x2=\"80.0\" y2=\"155.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><circle cx=\"285.7\" cy=\"155.0\" r=\"5\" fill=\"#E0663F\"/><text x=\"295.7\" y=\"145.0\" font-size=\"14\" fill=\"#E0663F\" text-anchor=\"start\" font-weight=\"600\">(6, 5)</text><text x=\"134.9\" y=\"52.5\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">2x + 3y = 27</text><text x=\"429.7\" y=\"190.0\" font-size=\"13\" fill=\"#2E7FC4\" text-anchor=\"start\">x + 2y = 16</text></svg>",
+     "leg": "Cada equação do sistema da cantina é uma reta; a solução (6, 5) é o ponto onde elas se cruzam."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 2, Saraiva, capítulo sobre sistemas lineares e escalonamento"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 2, Ática, capítulo sobre sistemas lineares e escalonamento"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, matrizes, determinantes, sistemas), Atual, capítulo sobre sistemas lineares e escalonamento"
+    }
+   ],
+   "le": "Dante, Matemática: contexto e aplicações, vol. 2, capítulo sobre sistemas lineares (escalonamento).",
+   "video": "",
+   "id": 163
+  },
+  {
+   "t": "Regra de Cramer e discussão de sistemas",
+   "tema": "Sistemas lineares",
+   "min": 22,
+   "intro": "Nem todo sistema tem uma resposta única: alguns têm infinitas, outros nenhuma. Nesta aula você aprende a classificar um sistema, a usar a regra de Cramer quando a solução é única e a discutir sistemas com parâmetros.",
+   "secoes": [
+    {
+     "h": "Três finais possíveis",
+     "p": [
+      "Pense em duas retas no plano. Elas podem se cruzar num único ponto, ser paralelas e nunca se encontrar, ou ser a mesma reta desenhada duas vezes. Cada caso corresponde a um tipo de sistema \\(2 \\times 2\\), e essa classificação vale para sistemas de qualquer tamanho.",
+      "<ul><li><b>SPD</b> (sistema possível e determinado): exatamente uma solução, como as retas que se cruzam.</li><li><b>SPI</b> (possível e indeterminado): infinitas soluções, como as retas coincidentes.</li><li><b>SI</b> (impossível): nenhuma solução, como as retas paralelas distintas.</li></ul>",
+      "No escalonamento, os três casos aparecem assim: se a escada chega até a última incógnita com um número diferente de zero na frente, é SPD. Se alguma equação vira \\(0 = 0\\) e sobram menos equações que incógnitas, é SPI. Se aparece uma equação do tipo \\(0 = 5\\), uma afirmação falsa, é SI. Por exemplo, \\(x + y = 3\\) e \\(2x + 2y = 7\\): dobrando a 1ª, \\(2x + 2y = 6\\), que contradiz \\(2x + 2y = 7\\)."
+     ]
+    },
+    {
+     "h": "A regra de Cramer",
+     "p": [
+      "Quando o sistema tem o mesmo número de equações e incógnitas, dá para usar determinantes. Seja \\(D\\) o determinante da matriz dos coeficientes. Para cada incógnita, monte outro determinante trocando a coluna dela pela coluna dos termos independentes: \\(D_x\\), \\(D_y\\), \\(D_z\\). A <b>regra de Cramer</b> diz que, se \\(D \\ne 0\\), então \\(x = D_x/D\\), \\(y = D_y/D\\), e assim por diante.",
+      "Exemplo: \\(3x + 2y = 12\\) e \\(x - y = -1\\). Temos \\(D = 3 \\cdot (-1) - 2 \\cdot 1 = -5\\). Trocando a coluna de \\(x\\) por \\((12, -1)\\): \\(D_x = 12 \\cdot (-1) - 2 \\cdot (-1) = -10\\). Trocando a de \\(y\\): \\(D_y = 3 \\cdot (-1) - 12 \\cdot 1 = -15\\). Logo \\(x = 2\\) e \\(y = 3\\).",
+      "Cramer é ótimo para sistemas \\(2 \\times 2\\) e \\(3 \\times 3\\), principalmente quando a questão pede só uma das incógnitas: você calcula \\(D\\) e um único \\(D_x\\). Para sistemas grandes, porém, o número de contas explode, e o escalonamento fica bem mais rápido.",
+      "Repare que a regra só funciona porque \\(D\\) aparece no denominador. Quando \\(D = 0\\), as frações não existem, e isso é um aviso de que o sistema não tem solução única. Em sistemas \\(3 \\times 3\\), cada determinante pode ser calculado por Sarrus; para ganhar tempo, calcule \\(D\\) primeiro: se ele der zero, nem vale a pena montar \\(D_x\\), \\(D_y\\) e \\(D_z\\), e você já parte para o escalonamento."
+     ]
+    },
+    {
+     "h": "Discutindo um sistema com parâmetro",
+     "p": [
+      "Discutir um sistema é dizer, para cada valor de um parâmetro (uma letra como \\(k\\) ou \\(m\\)), se ele é SPD, SPI ou SI. O roteiro é: primeiro calcule \\(D\\). Onde \\(D \\ne 0\\), o sistema é SPD, sem mais conta. Onde \\(D = 0\\), Cramer não serve, e você precisa substituir o valor do parâmetro e escalonar para ver se é SPI ou SI.",
+      "Exemplo: \\(x + ky = 2\\) e \\(2x + 4y = m\\). Temos \\(D = 4 - 2k\\). Para \\(k \\ne 2\\), é SPD. Para \\(k = 2\\), o sistema fica \\(x + 2y = 2\\) e \\(2x + 4y = m\\). A 2ª equação é o dobro da 1ª só se \\(m = 4\\): aí as retas coincidem e é SPI. Se \\(m \\ne 4\\), as retas são paralelas e é SI.",
+      "Cuidado: em sistemas \\(3 \\times 3\\), ter \\(D = 0\\) e também \\(D_x = D_y = D_z = 0\\) não garante que o sistema seja SPI. Pode ser SI mesmo assim. Por isso, quando \\(D = 0\\), a decisão final sempre vem do escalonamento."
+     ]
+    },
+    {
+     "h": "Sistemas homogêneos",
+     "p": [
+      "Um sistema é <b>homogêneo</b> quando todos os termos independentes são zero. Ele nunca é impossível, porque zerar todas as incógnitas sempre funciona: essa é a <b>solução trivial</b>. A pergunta interessante é se existem outras soluções.",
+      "Para um homogêneo com o mesmo número de equações e incógnitas, a resposta vem do determinante. Se \\(D \\ne 0\\), ele é SPD e só tem a solução trivial. Se \\(D = 0\\), ele é SPI e tem infinitas soluções, incluindo não triviais. Esse fato aparece em Física e Química, por exemplo, no balanceamento de equações químicas, em que os coeficientes procurados formam um sistema homogêneo e queremos justamente uma solução diferente de zero.",
+      "Para escolher o método numa prova, uma regra prática ajuda. Se o sistema é \\(2 \\times 2\\) ou a questão pede uma única incógnita de um \\(3 \\times 3\\), Cramer costuma ser mais rápido. Se o sistema tem parâmetro, comece por \\(D\\) e só escalone nos valores que o zeram. Se tem mais equações que incógnitas, ou o contrário, Cramer nem se aplica, e o escalonamento resolve tudo. E qualquer que seja o caminho, substitua a resposta nas equações originais antes de marcar a alternativa."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[x = \\frac{D_x}{D},\\quad y = \\frac{D_y}{D},\\quad z = \\frac{D_z}{D}\\qquad (D \\ne 0)\\]",
+     "d": "Regra de Cramer: cada incógnita é o determinante com a coluna trocada dividido pelo determinante principal."
+    },
+    {
+     "f": "\\[D \\ne 0 \\iff \\text{SPD}\\]",
+     "d": "Num sistema n × n, determinante diferente de zero garante solução única."
+    },
+    {
+     "f": "\\[D = 0 \\Rightarrow \\text{SPI ou SI (decidir escalonando)}\\]",
+     "d": "Com determinante zero, o sistema não é SPD; só o escalonamento diz qual dos outros dois casos é."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva por Cramer: \\(3x + 2y = 12\\) e \\(x - y = -1\\).",
+     "r": "Passo 1: \\(D = \\det \\begin{bmatrix}3&2\\\\1&-1\\end{bmatrix} = -3 - 2 = -5\\). Passo 2: \\(D_x = \\det \\begin{bmatrix}12&2\\\\-1&-1\\end{bmatrix} = -12 + 2 = -10\\). Passo 3: \\(D_y = \\det \\begin{bmatrix}3&12\\\\1&-1\\end{bmatrix} = -3 - 12 = -15\\). Passo 4: \\(x = \\frac{-10}{-5} = 2\\) e \\(y = \\frac{-15}{-5} = 3\\). Conferência: \\(6 + 6 = 12\\) e \\(2 - 3 = -1\\)."
+    },
+    {
+     "q": "Resolva por Cramer: \\(x + y + z = 6\\), \\(x - y + z = 2\\), \\(2x + y - z = 1\\).",
+     "r": "Passo 1: \\(D = \\det \\begin{bmatrix}1&1&1\\\\1&-1&1\\\\2&1&-1\\end{bmatrix} = 6\\). Passo 2: \\(D_x = \\det \\begin{bmatrix}6&1&1\\\\2&-1&1\\\\1&1&-1\\end{bmatrix} = 6\\), \\(D_y = \\det \\begin{bmatrix}1&6&1\\\\1&2&1\\\\2&1&-1\\end{bmatrix} = 12\\), \\(D_z = \\det \\begin{bmatrix}1&1&6\\\\1&-1&2\\\\2&1&1\\end{bmatrix} = 18\\). Passo 3: \\(x = 1\\), \\(y = 2\\), \\(z = 3\\). Conferência: \\(1 - 2 + 3 = 2\\) e \\(2 + 2 - 3 = 1\\)."
+    },
+    {
+     "q": "Discuta o sistema \\(x + ky = 2\\), \\(2x + 4y = m\\) em função de \\(k\\) e \\(m\\).",
+     "r": "Passo 1: \\(D = 1 \\cdot 4 - k \\cdot 2 = 4 - 2k\\). Passo 2: \\(k \\ne 2 \\Rightarrow D \\ne 0 \\Rightarrow\\) SPD. Passo 3: \\(k = 2\\): \\(x + 2y = 2\\) e \\(2x + 4y = m\\). Faça \\(L_2 - 2L_1\\): \\(0 = m - 4\\). Passo 4: se \\(m = 4\\), fica \\(0 = 0\\): SPI. Se \\(m \\ne 4\\), fica uma contradição: SI."
+    }
+   ],
+   "erros": [
+    "Usar Cramer quando \\(D = 0\\). A divisão por zero não existe, e o sistema não é SPD; é preciso escalonar.",
+    "Ao montar \\(D_x\\), trocar a linha em vez da coluna. A coluna dos termos independentes entra no lugar da coluna da incógnita.",
+    "Concluir SPI só porque \\(D = D_x = D_y = D_z = 0\\) num \\(3 \\times 3\\). Isso pode acontecer num sistema impossível."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Resolva por Cramer: \\(2x + y = 5\\) e \\(x + 3y = 5\\).",
+     "r": "\\(D = 6 - 1 = 5\\). \\(D_x = 15 - 5 = 10\\), \\(D_y = 10 - 5 = 5\\). \\(x = 2\\), \\(y = 1\\)."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Classifique o sistema \\(x + y = 3\\) e \\(2x + 2y = 7\\).",
+     "r": "\\(D = 2 - 2 = 0\\), então não é SPD. Escalonando: \\(L_2 - 2L_1\\) dá \\(0 = 1\\), falso. Sistema impossível (SI): as retas são paralelas."
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva por Cramer: \\(5x - 2y = 1\\) e \\(3x + y = 5\\).",
+     "r": "\\(D = 5 + 6 = 11\\). \\(D_x = \\det \\begin{bmatrix}1&-2\\\\5&1\\end{bmatrix} = 1 + 10 = 11\\). \\(D_y = \\det \\begin{bmatrix}5&1\\\\3&5\\end{bmatrix} = 25 - 3 = 22\\). \\(x = 1\\), \\(y = 2\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Para que valores de \\(a\\) o sistema \\(ax + 2y = 1\\), \\(3x + y = 4\\) é SPD? E o que acontece se \\(a = 6\\)?",
+     "r": "\\(D = a - 6\\). SPD para \\(a \\ne 6\\). Com \\(a = 6\\): \\(6x + 2y = 1\\) e, dobrando a 2ª, \\(6x + 2y = 8\\). Contradição: SI."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Para que valor de \\(k\\) o sistema homogêneo \\(x + y + z = 0\\), \\(x + 2y + 3z = 0\\), \\(x + 3y + kz = 0\\) tem soluções além da trivial?",
+     "r": "Precisa de \\(D = 0\\). \\(D = \\det \\begin{bmatrix}1&1&1\\\\1&2&3\\\\1&3&k\\end{bmatrix} = 1(2k - 9) - 1(k - 3) + 1(3 - 2) = k - 5\\). Logo \\(k = 5\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma loja vende camiseta, bermuda e boné. Três clientes pagaram: 2 camisetas, 1 bermuda e 1 boné por 150 reais; 1 camiseta, 2 bermudas e 1 boné por 170 reais; 1 camiseta, 1 bermuda e 2 bonés por 140 reais. Qual o preço de cada peça?",
+     "r": "\\(D = \\det \\begin{bmatrix}2&1&1\\\\1&2&1\\\\1&1&2\\end{bmatrix} = 4 \\ne 0\\): SPD. Atalho: somando as três equações, \\(4(x + y + z) = 460\\), então \\(x + y + z = 115\\). Subtraindo isso de cada equação: \\(x = 35\\), \\(y = 55\\), \\(z = 25\\). Camiseta 35 reais, bermuda 55 reais, boné 25 reais."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um sistema linear \\(2 \\times 2\\) com \\(D \\ne 0\\) é:",
+     "alts": [
+      "impossível",
+      "possível e indeterminado",
+      "homogêneo",
+      "possível e determinado",
+      "impossível ou indeterminado"
+     ],
+     "c": 3,
+     "com": "Determinante diferente de zero garante solução única (SPD). As duas retas se cruzam num ponto."
+    },
+    {
+     "q": "O sistema \\(x + y = 2\\), \\(3x + 3y = 6\\) é:",
+     "alts": [
+      "SPD",
+      "SPI",
+      "SI",
+      "SPD com \\(x = y = 1\\) apenas",
+      "homogêneo"
+     ],
+     "c": 1,
+     "com": "A 2ª equação é o triplo da 1ª: as retas coincidem, e há infinitas soluções. \\((1, 1)\\) é só uma delas."
+    },
+    {
+     "q": "No sistema \\(2x + y = 7\\), \\(x - y = 2\\), os valores de \\(D\\) e \\(D_x\\) são:",
+     "alts": [
+      "\\(D = -3\\) e \\(D_x = -9\\)",
+      "\\(D = 3\\) e \\(D_x = 9\\)",
+      "\\(D = -1\\) e \\(D_x = -3\\)",
+      "\\(D = -3\\) e \\(D_x = -3\\)",
+      "\\(D = 1\\) e \\(D_x = 5\\)"
+     ],
+     "c": 0,
+     "com": "\\(D = 2 \\cdot (-1) - 1 \\cdot 1 = -3\\); \\(D_x = 7 \\cdot (-1) - 1 \\cdot 2 = -9\\). Então \\(x = 3\\) (e \\(D_y = -3\\), dando \\(y = 1\\), que é a pegadinha da 4ª alternativa)."
+    },
+    {
+     "q": "O sistema \\(kx + y = 1\\), \\(4x + ky = 2\\) é impossível para \\(k\\) igual a:",
+     "alts": [
+      "2",
+      "0",
+      "4",
+      "−4",
+      "−2"
+     ],
+     "c": 4,
+     "com": "\\(D = k^2 - 4 = 0\\) para \\(k = \\pm 2\\). Com \\(k = 2\\): \\(2x + y = 1\\) e \\(4x + 2y = 2\\) são a mesma reta (SPI). Com \\(k = -2\\): \\(-2x + y = 1\\) e \\(4x - 2y = 2\\); multiplicando a 1ª por \\(-2\\), \\(4x - 2y = -2\\), contradição (SI)."
+    },
+    {
+     "q": "Um sistema linear homogêneo é sempre:",
+     "alts": [
+      "impossível",
+      "possível",
+      "determinado",
+      "indeterminado",
+      "sem solução trivial"
+     ],
+     "c": 1,
+     "com": "A solução com todas as incógnitas zero sempre funciona, então ele é sempre possível. Se é determinado ou indeterminado depende do determinante."
+    }
+   ],
+   "cards": [
+    {
+     "f": "SPD, SPI e SI",
+     "v": "Uma solução; infinitas soluções; nenhuma solução."
+    },
+    {
+     "f": "Regra de Cramer",
+     "v": "\\(x = D_x/D\\), com \\(D \\ne 0\\)."
+    },
+    {
+     "f": "Como se monta \\(D_y\\)?",
+     "v": "Troca-se a coluna de y pela coluna dos termos independentes."
+    },
+    {
+     "f": "Se \\(D = 0\\), o que fazer?",
+     "v": "Escalonar para decidir entre SPI e SI."
+    },
+    {
+     "f": "Homogêneo com soluções não triviais",
+     "v": "Acontece quando \\(D = 0\\)."
+    }
+   ],
+   "figs": [
+    {
+     "s": 0,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mt5ak\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mt5ap\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mt5ao\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mt5ab\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mt5ag\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><line x1=\"40.0\" y1=\"206.4\" x2=\"196.0\" y2=\"206.4\" stroke=\"#1B1726\" stroke-width=\"1.1\" marker-end=\"url(#mt5ak)\"/><line x1=\"53.6\" y1=\"220.0\" x2=\"53.6\" y2=\"64.0\" stroke=\"#1B1726\" stroke-width=\"1.1\" marker-end=\"url(#mt5ak)\"/><path d=\"M40.0 110.9 L40.6 111.5 L41.2 112.2 L41.9 112.8 L42.5 113.4 L43.1 114.0 L43.8 114.7 L44.4 115.3 L45.0 115.9 L45.6 116.5 L46.2 117.2 L46.9 117.8 L47.5 118.4 L48.1 119.0 L48.8 119.7 L49.4 120.3 L50.0 120.9 L50.6 121.5 L51.2 122.2 L51.9 122.8 L52.5 123.4 L53.1 124.0 L53.8 124.7 L54.4 125.3 L55.0 125.9 L55.6 126.5 L56.2 127.2 L56.9 127.8 L57.5 128.4 L58.1 129.0 L58.8 129.7 L59.4 130.3 L60.0 130.9 L60.6 131.5 L61.2 132.2 L61.9 132.8 L62.5 133.4 L63.1 134.0 L63.8 134.7 L64.4 135.3 L65.0 135.9 L65.6 136.5 L66.2 137.2 L66.9 137.8 L67.5 138.4 L68.1 139.0 L68.8 139.7 L69.4 140.3 L70.0 140.9 L70.6 141.5 L71.2 142.2 L71.9 142.8 L72.5 143.4 L73.1 144.0 L73.8 144.7 L74.4 145.3 L75.0 145.9 L75.6 146.5 L76.2 147.2 L76.9 147.8 L77.5 148.4 L78.1 149.0 L78.8 149.7 L79.4 150.3 L80.0 150.9 L80.6 151.5 L81.2 152.2 L81.9 152.8 L82.5 153.4 L83.1 154.0 L83.8 154.7 L84.4 155.3 L85.0 155.9 L85.6 156.5 L86.2 157.2 L86.9 157.8 L87.5 158.4 L88.1 159.0 L88.8 159.7 L89.4 160.3 L90.0 160.9 L90.6 161.5 L91.2 162.2 L91.9 162.8 L92.5 163.4 L93.1 164.0 L93.8 164.7 L94.4 165.3 L95.0 165.9 L95.6 166.5 L96.2 167.2 L96.9 167.8 L97.5 168.4 L98.1 169.0 L98.8 169.7 L99.4 170.3 L100.0 170.9 L100.6 171.5 L101.2 172.2 L101.9 172.8 L102.5 173.4 L103.1 174.0 L103.8 174.7 L104.4 175.3 L105.0 175.9 L105.6 176.5 L106.2 177.2 L106.9 177.8 L107.5 178.4 L108.1 179.0 L108.8 179.7 L109.4 180.3 L110.0 180.9 L110.6 181.5 L111.2 182.2 L111.9 182.8 L112.5 183.4 L113.1 184.0 L113.8 184.7 L114.4 185.3 L115.0 185.9 L115.6 186.5 L116.2 187.2 L116.9 187.8 L117.5 188.4 L118.1 189.0 L118.8 189.7 L119.4 190.3 L120.0 190.9 L120.6 191.5 L121.2 192.2 L121.9 192.8 L122.5 193.4 L123.1 194.0 L123.8 194.7 L124.4 195.3 L125.0 195.9 L125.6 196.5 L126.3 197.2 L126.9 197.8 L127.5 198.4 L128.1 199.0 L128.8 199.7 L129.4 200.3 L130.0 200.9 L130.6 201.5 L131.2 202.2 L131.9 202.8 L132.5 203.4 L133.1 204.0 L133.8 204.7 L134.4 205.3 L135.0 205.9 L135.6 206.5 L136.2 207.2 L136.9 207.8 L137.5 208.4 L138.1 209.0 L138.8 209.7 L139.4 210.3 L140.0 210.9 L140.6 211.5 L141.2 212.2 L141.9 212.8 L142.5 213.4 L143.1 214.0 L143.8 214.7 L144.4 215.3 L145.0 215.9 L145.6 216.5 L146.2 217.2 L146.9 217.8 L147.5 218.4 L148.1 219.0 L148.8 219.7\" stroke=\"#8762F3\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M67.5 219.8 L68.1 219.1 L68.8 218.5 L69.4 217.9 L70.0 217.3 L70.6 216.6 L71.2 216.0 L71.9 215.4 L72.5 214.8 L73.1 214.1 L73.8 213.5 L74.4 212.9 L75.0 212.3 L75.6 211.6 L76.2 211.0 L76.9 210.4 L77.5 209.8 L78.1 209.1 L78.8 208.5 L79.4 207.9 L80.0 207.3 L80.6 206.6 L81.2 206.0 L81.9 205.4 L82.5 204.8 L83.1 204.1 L83.8 203.5 L84.4 202.9 L85.0 202.3 L85.6 201.6 L86.2 201.0 L86.9 200.4 L87.5 199.8 L88.1 199.1 L88.8 198.5 L89.4 197.9 L90.0 197.3 L90.6 196.6 L91.2 196.0 L91.9 195.4 L92.5 194.8 L93.1 194.1 L93.8 193.5 L94.4 192.9 L95.0 192.3 L95.6 191.6 L96.2 191.0 L96.9 190.4 L97.5 189.8 L98.1 189.1 L98.8 188.5 L99.4 187.9 L100.0 187.3 L100.6 186.6 L101.2 186.0 L101.9 185.4 L102.5 184.8 L103.1 184.1 L103.8 183.5 L104.4 182.9 L105.0 182.3 L105.6 181.6 L106.2 181.0 L106.9 180.4 L107.5 179.8 L108.1 179.1 L108.8 178.5 L109.4 177.9 L110.0 177.3 L110.6 176.6 L111.2 176.0 L111.9 175.4 L112.5 174.8 L113.1 174.1 L113.8 173.5 L114.4 172.9 L115.0 172.3 L115.6 171.6 L116.2 171.0 L116.9 170.4 L117.5 169.8 L118.1 169.1 L118.8 168.5 L119.4 167.9 L120.0 167.3 L120.6 166.6 L121.2 166.0 L121.9 165.4 L122.5 164.8 L123.1 164.1 L123.8 163.5 L124.4 162.9 L125.0 162.3 L125.6 161.6 L126.3 161.0 L126.9 160.4 L127.5 159.8 L128.1 159.1 L128.8 158.5 L129.4 157.9 L130.0 157.3 L130.6 156.6 L131.2 156.0 L131.9 155.4 L132.5 154.8 L133.1 154.1 L133.8 153.5 L134.4 152.9 L135.0 152.3 L135.6 151.6 L136.2 151.0 L136.9 150.4 L137.5 149.8 L138.1 149.1 L138.8 148.5 L139.4 147.9 L140.0 147.3 L140.6 146.6 L141.2 146.0 L141.9 145.4 L142.5 144.8 L143.1 144.1 L143.8 143.5 L144.4 142.9 L145.0 142.3 L145.6 141.6 L146.2 141.0 L146.9 140.4 L147.5 139.8 L148.1 139.1 L148.8 138.5 L149.4 137.9 L150.0 137.3 L150.6 136.6 L151.2 136.0 L151.9 135.4 L152.5 134.8 L153.1 134.1 L153.8 133.5 L154.4 132.9 L155.0 132.3 L155.6 131.6 L156.2 131.0 L156.9 130.4 L157.5 129.8 L158.1 129.1 L158.8 128.5 L159.4 127.9 L160.0 127.3 L160.6 126.6 L161.2 126.0 L161.9 125.4 L162.5 124.8 L163.1 124.1 L163.8 123.5 L164.4 122.9 L165.0 122.3 L165.6 121.6 L166.2 121.0 L166.9 120.4 L167.5 119.8 L168.1 119.1 L168.8 118.5 L169.4 117.9 L170.0 117.3 L170.6 116.6 L171.2 116.0 L171.9 115.4 L172.5 114.8 L173.1 114.1 L173.8 113.5 L174.4 112.9 L175.0 112.3 L175.6 111.6 L176.2 111.0 L176.9 110.4 L177.5 109.8 L178.1 109.1 L178.8 108.5 L179.4 107.9 L180.0 107.3 L180.6 106.6 L181.2 106.0 L181.9 105.4 L182.5 104.8 L183.1 104.1 L183.8 103.5 L184.4 102.9 L185.0 102.3 L185.6 101.6 L186.2 101.0 L186.9 100.4 L187.5 99.8 L188.1 99.1 L188.8 98.5 L189.4 97.9 L190.0 97.3\" stroke=\"#2E7FC4\" stroke-width=\"2.4\" fill=\"none\"/><circle cx=\"108.2\" cy=\"179.1\" r=\"4.5\" fill=\"#E0663F\"/><text x=\"124.2\" y=\"184.1\" font-size=\"12\" fill=\"#E0663F\" text-anchor=\"start\">(2, 1)</text><text x=\"115.0\" y=\"38.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">SPD: uma solução</text><text x=\"115.0\" y=\"252.0\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"middle\">retas concorrentes</text><line x1=\"250.0\" y1=\"206.4\" x2=\"406.0\" y2=\"206.4\" stroke=\"#1B1726\" stroke-width=\"1.1\" marker-end=\"url(#mt5ak)\"/><line x1=\"263.6\" y1=\"220.0\" x2=\"263.6\" y2=\"64.0\" stroke=\"#1B1726\" stroke-width=\"1.1\" marker-end=\"url(#mt5ak)\"/><path d=\"M250.0 110.9 L250.6 111.5 L251.2 112.2 L251.9 112.8 L252.5 113.4 L253.1 114.0 L253.8 114.7 L254.4 115.3 L255.0 115.9 L255.6 116.5 L256.2 117.2 L256.9 117.8 L257.5 118.4 L258.1 119.0 L258.8 119.7 L259.4 120.3 L260.0 120.9 L260.6 121.5 L261.2 122.2 L261.9 122.8 L262.5 123.4 L263.1 124.0 L263.8 124.7 L264.4 125.3 L265.0 125.9 L265.6 126.5 L266.2 127.2 L266.9 127.8 L267.5 128.4 L268.1 129.0 L268.8 129.7 L269.4 130.3 L270.0 130.9 L270.6 131.5 L271.2 132.2 L271.9 132.8 L272.5 133.4 L273.1 134.0 L273.8 134.7 L274.4 135.3 L275.0 135.9 L275.6 136.5 L276.2 137.2 L276.9 137.8 L277.5 138.4 L278.1 139.0 L278.8 139.7 L279.4 140.3 L280.0 140.9 L280.6 141.5 L281.2 142.2 L281.9 142.8 L282.5 143.4 L283.1 144.0 L283.8 144.7 L284.4 145.3 L285.0 145.9 L285.6 146.5 L286.2 147.2 L286.9 147.8 L287.5 148.4 L288.1 149.0 L288.8 149.7 L289.4 150.3 L290.0 150.9 L290.6 151.5 L291.2 152.2 L291.9 152.8 L292.5 153.4 L293.1 154.0 L293.8 154.7 L294.4 155.3 L295.0 155.9 L295.6 156.5 L296.2 157.2 L296.9 157.8 L297.5 158.4 L298.1 159.0 L298.8 159.7 L299.4 160.3 L300.0 160.9 L300.6 161.5 L301.2 162.2 L301.9 162.8 L302.5 163.4 L303.1 164.0 L303.8 164.7 L304.4 165.3 L305.0 165.9 L305.6 166.5 L306.2 167.2 L306.9 167.8 L307.5 168.4 L308.1 169.0 L308.8 169.7 L309.4 170.3 L310.0 170.9 L310.6 171.5 L311.2 172.2 L311.9 172.8 L312.5 173.4 L313.1 174.0 L313.8 174.7 L314.4 175.3 L315.0 175.9 L315.6 176.5 L316.2 177.2 L316.9 177.8 L317.5 178.4 L318.1 179.0 L318.8 179.7 L319.4 180.3 L320.0 180.9 L320.6 181.5 L321.2 182.2 L321.9 182.8 L322.5 183.4 L323.1 184.0 L323.8 184.7 L324.4 185.3 L325.0 185.9 L325.6 186.5 L326.2 187.2 L326.9 187.8 L327.5 188.4 L328.1 189.0 L328.8 189.7 L329.4 190.3 L330.0 190.9 L330.6 191.5 L331.2 192.2 L331.9 192.8 L332.5 193.4 L333.1 194.0 L333.8 194.7 L334.4 195.3 L335.0 195.9 L335.6 196.5 L336.2 197.2 L336.9 197.8 L337.5 198.4 L338.1 199.0 L338.8 199.7 L339.4 200.3 L340.0 200.9 L340.6 201.5 L341.2 202.2 L341.9 202.8 L342.5 203.4 L343.1 204.0 L343.8 204.7 L344.4 205.3 L345.0 205.9 L345.6 206.5 L346.2 207.2 L346.9 207.8 L347.5 208.4 L348.1 209.0 L348.8 209.7 L349.4 210.3 L350.0 210.9 L350.6 211.5 L351.2 212.2 L351.9 212.8 L352.5 213.4 L353.1 214.0 L353.8 214.7 L354.4 215.3 L355.0 215.9 L355.6 216.5 L356.2 217.2 L356.9 217.8 L357.5 218.4 L358.1 219.0 L358.8 219.7\" stroke=\"#8762F3\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M263.8 70.1 L264.4 70.7 L265.0 71.4 L265.6 72.0 L266.2 72.6 L266.9 73.2 L267.5 73.9 L268.1 74.5 L268.8 75.1 L269.4 75.7 L270.0 76.4 L270.6 77.0 L271.2 77.6 L271.9 78.2 L272.5 78.9 L273.1 79.5 L273.8 80.1 L274.4 80.7 L275.0 81.4 L275.6 82.0 L276.2 82.6 L276.9 83.2 L277.5 83.9 L278.1 84.5 L278.8 85.1 L279.4 85.7 L280.0 86.4 L280.6 87.0 L281.2 87.6 L281.9 88.2 L282.5 88.9 L283.1 89.5 L283.8 90.1 L284.4 90.7 L285.0 91.4 L285.6 92.0 L286.2 92.6 L286.9 93.2 L287.5 93.9 L288.1 94.5 L288.8 95.1 L289.4 95.7 L290.0 96.4 L290.6 97.0 L291.2 97.6 L291.9 98.2 L292.5 98.9 L293.1 99.5 L293.8 100.1 L294.4 100.7 L295.0 101.4 L295.6 102.0 L296.2 102.6 L296.9 103.2 L297.5 103.9 L298.1 104.5 L298.8 105.1 L299.4 105.7 L300.0 106.4 L300.6 107.0 L301.2 107.6 L301.9 108.2 L302.5 108.9 L303.1 109.5 L303.8 110.1 L304.4 110.7 L305.0 111.4 L305.6 112.0 L306.2 112.6 L306.9 113.2 L307.5 113.9 L308.1 114.5 L308.8 115.1 L309.4 115.7 L310.0 116.4 L310.6 117.0 L311.2 117.6 L311.9 118.2 L312.5 118.9 L313.1 119.5 L313.8 120.1 L314.4 120.7 L315.0 121.4 L315.6 122.0 L316.2 122.6 L316.9 123.2 L317.5 123.9 L318.1 124.5 L318.8 125.1 L319.4 125.7 L320.0 126.4 L320.6 127.0 L321.2 127.6 L321.9 128.2 L322.5 128.9 L323.1 129.5 L323.8 130.1 L324.4 130.7 L325.0 131.4 L325.6 132.0 L326.2 132.6 L326.9 133.2 L327.5 133.9 L328.1 134.5 L328.8 135.1 L329.4 135.7 L330.0 136.4 L330.6 137.0 L331.2 137.6 L331.9 138.2 L332.5 138.9 L333.1 139.5 L333.8 140.1 L334.4 140.7 L335.0 141.4 L335.6 142.0 L336.2 142.6 L336.9 143.2 L337.5 143.9 L338.1 144.5 L338.8 145.1 L339.4 145.7 L340.0 146.4 L340.6 147.0 L341.2 147.6 L341.9 148.2 L342.5 148.9 L343.1 149.5 L343.8 150.1 L344.4 150.7 L345.0 151.4 L345.6 152.0 L346.2 152.6 L346.9 153.2 L347.5 153.9 L348.1 154.5 L348.8 155.1 L349.4 155.7 L350.0 156.4 L350.6 157.0 L351.2 157.6 L351.9 158.2 L352.5 158.9 L353.1 159.5 L353.8 160.1 L354.4 160.7 L355.0 161.4 L355.6 162.0 L356.2 162.6 L356.9 163.2 L357.5 163.9 L358.1 164.5 L358.8 165.1 L359.4 165.7 L360.0 166.4 L360.6 167.0 L361.2 167.6 L361.9 168.2 L362.5 168.9 L363.1 169.5 L363.8 170.1 L364.4 170.7 L365.0 171.4 L365.6 172.0 L366.2 172.6 L366.9 173.2 L367.5 173.9 L368.1 174.5 L368.8 175.1 L369.4 175.7 L370.0 176.4 L370.6 177.0 L371.2 177.6 L371.9 178.2 L372.5 178.9 L373.1 179.5 L373.8 180.1 L374.4 180.7 L375.0 181.4 L375.6 182.0 L376.2 182.6 L376.9 183.2 L377.5 183.9 L378.1 184.5 L378.8 185.1 L379.4 185.7 L380.0 186.4 L380.6 187.0 L381.2 187.6 L381.9 188.2 L382.5 188.9 L383.1 189.5 L383.8 190.1 L384.4 190.7 L385.0 191.4 L385.6 192.0 L386.2 192.6 L386.9 193.2 L387.5 193.9 L388.1 194.5 L388.8 195.1 L389.4 195.7 L390.0 196.4 L390.6 197.0 L391.2 197.6 L391.9 198.2 L392.5 198.9 L393.1 199.5 L393.8 200.1 L394.4 200.7 L395.0 201.4 L395.6 202.0 L396.2 202.6 L396.9 203.2 L397.5 203.9 L398.1 204.5 L398.8 205.1 L399.4 205.7 L400.0 206.4\" stroke=\"#2E7FC4\" stroke-width=\"2.4\" fill=\"none\"/><text x=\"325.0\" y=\"38.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">SI: nenhuma solução</text><text x=\"325.0\" y=\"252.0\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"middle\">retas paralelas</text><line x1=\"460.0\" y1=\"206.4\" x2=\"616.0\" y2=\"206.4\" stroke=\"#1B1726\" stroke-width=\"1.1\" marker-end=\"url(#mt5ak)\"/><line x1=\"473.6\" y1=\"220.0\" x2=\"473.6\" y2=\"64.0\" stroke=\"#1B1726\" stroke-width=\"1.1\" marker-end=\"url(#mt5ak)\"/><path d=\"M460.0 110.9 L460.6 111.5 L461.2 112.2 L461.9 112.8 L462.5 113.4 L463.1 114.0 L463.8 114.7 L464.4 115.3 L465.0 115.9 L465.6 116.5 L466.2 117.2 L466.9 117.8 L467.5 118.4 L468.1 119.0 L468.8 119.7 L469.4 120.3 L470.0 120.9 L470.6 121.5 L471.2 122.2 L471.9 122.8 L472.5 123.4 L473.1 124.0 L473.8 124.7 L474.4 125.3 L475.0 125.9 L475.6 126.5 L476.2 127.2 L476.9 127.8 L477.5 128.4 L478.1 129.0 L478.8 129.7 L479.4 130.3 L480.0 130.9 L480.6 131.5 L481.2 132.2 L481.9 132.8 L482.5 133.4 L483.1 134.0 L483.8 134.7 L484.4 135.3 L485.0 135.9 L485.6 136.5 L486.2 137.2 L486.9 137.8 L487.5 138.4 L488.1 139.0 L488.8 139.7 L489.4 140.3 L490.0 140.9 L490.6 141.5 L491.2 142.2 L491.9 142.8 L492.5 143.4 L493.1 144.0 L493.8 144.7 L494.4 145.3 L495.0 145.9 L495.6 146.5 L496.2 147.2 L496.9 147.8 L497.5 148.4 L498.1 149.0 L498.8 149.7 L499.4 150.3 L500.0 150.9 L500.6 151.5 L501.2 152.2 L501.9 152.8 L502.5 153.4 L503.1 154.0 L503.8 154.7 L504.4 155.3 L505.0 155.9 L505.6 156.5 L506.2 157.2 L506.9 157.8 L507.5 158.4 L508.1 159.0 L508.8 159.7 L509.4 160.3 L510.0 160.9 L510.6 161.5 L511.2 162.2 L511.9 162.8 L512.5 163.4 L513.1 164.0 L513.8 164.7 L514.4 165.3 L515.0 165.9 L515.6 166.5 L516.2 167.2 L516.9 167.8 L517.5 168.4 L518.1 169.0 L518.8 169.7 L519.4 170.3 L520.0 170.9 L520.6 171.5 L521.2 172.2 L521.9 172.8 L522.5 173.4 L523.1 174.0 L523.8 174.7 L524.4 175.3 L525.0 175.9 L525.6 176.5 L526.2 177.2 L526.9 177.8 L527.5 178.4 L528.1 179.0 L528.8 179.7 L529.4 180.3 L530.0 180.9 L530.6 181.5 L531.2 182.2 L531.9 182.8 L532.5 183.4 L533.1 184.0 L533.8 184.7 L534.4 185.3 L535.0 185.9 L535.6 186.5 L536.2 187.2 L536.9 187.8 L537.5 188.4 L538.1 189.0 L538.8 189.7 L539.4 190.3 L540.0 190.9 L540.6 191.5 L541.2 192.2 L541.9 192.8 L542.5 193.4 L543.1 194.0 L543.8 194.7 L544.4 195.3 L545.0 195.9 L545.6 196.5 L546.2 197.2 L546.9 197.8 L547.5 198.4 L548.1 199.0 L548.8 199.7 L549.4 200.3 L550.0 200.9 L550.6 201.5 L551.2 202.2 L551.9 202.8 L552.5 203.4 L553.1 204.0 L553.8 204.7 L554.4 205.3 L555.0 205.9 L555.6 206.5 L556.2 207.2 L556.9 207.8 L557.5 208.4 L558.1 209.0 L558.8 209.7 L559.4 210.3 L560.0 210.9 L560.6 211.5 L561.2 212.2 L561.9 212.8 L562.5 213.4 L563.1 214.0 L563.8 214.7 L564.4 215.3 L565.0 215.9 L565.6 216.5 L566.2 217.2 L566.9 217.8 L567.5 218.4 L568.1 219.0 L568.8 219.7\" stroke=\"#8762F3\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M460.0 110.9 L460.6 111.5 L461.2 112.2 L461.9 112.8 L462.5 113.4 L463.1 114.0 L463.8 114.7 L464.4 115.3 L465.0 115.9 L465.6 116.5 L466.2 117.2 L466.9 117.8 L467.5 118.4 L468.1 119.0 L468.8 119.7 L469.4 120.3 L470.0 120.9 L470.6 121.5 L471.2 122.2 L471.9 122.8 L472.5 123.4 L473.1 124.0 L473.8 124.7 L474.4 125.3 L475.0 125.9 L475.6 126.5 L476.2 127.2 L476.9 127.8 L477.5 128.4 L478.1 129.0 L478.8 129.7 L479.4 130.3 L480.0 130.9 L480.6 131.5 L481.2 132.2 L481.9 132.8 L482.5 133.4 L483.1 134.0 L483.8 134.7 L484.4 135.3 L485.0 135.9 L485.6 136.5 L486.2 137.2 L486.9 137.8 L487.5 138.4 L488.1 139.0 L488.8 139.7 L489.4 140.3 L490.0 140.9 L490.6 141.5 L491.2 142.2 L491.9 142.8 L492.5 143.4 L493.1 144.0 L493.8 144.7 L494.4 145.3 L495.0 145.9 L495.6 146.5 L496.2 147.2 L496.9 147.8 L497.5 148.4 L498.1 149.0 L498.8 149.7 L499.4 150.3 L500.0 150.9 L500.6 151.5 L501.2 152.2 L501.9 152.8 L502.5 153.4 L503.1 154.0 L503.8 154.7 L504.4 155.3 L505.0 155.9 L505.6 156.5 L506.2 157.2 L506.9 157.8 L507.5 158.4 L508.1 159.0 L508.8 159.7 L509.4 160.3 L510.0 160.9 L510.6 161.5 L511.2 162.2 L511.9 162.8 L512.5 163.4 L513.1 164.0 L513.8 164.7 L514.4 165.3 L515.0 165.9 L515.6 166.5 L516.2 167.2 L516.9 167.8 L517.5 168.4 L518.1 169.0 L518.8 169.7 L519.4 170.3 L520.0 170.9 L520.6 171.5 L521.2 172.2 L521.9 172.8 L522.5 173.4 L523.1 174.0 L523.8 174.7 L524.4 175.3 L525.0 175.9 L525.6 176.5 L526.2 177.2 L526.9 177.8 L527.5 178.4 L528.1 179.0 L528.8 179.7 L529.4 180.3 L530.0 180.9 L530.6 181.5 L531.2 182.2 L531.9 182.8 L532.5 183.4 L533.1 184.0 L533.8 184.7 L534.4 185.3 L535.0 185.9 L535.6 186.5 L536.2 187.2 L536.9 187.8 L537.5 188.4 L538.1 189.0 L538.8 189.7 L539.4 190.3 L540.0 190.9 L540.6 191.5 L541.2 192.2 L541.9 192.8 L542.5 193.4 L543.1 194.0 L543.8 194.7 L544.4 195.3 L545.0 195.9 L545.6 196.5 L546.2 197.2 L546.9 197.8 L547.5 198.4 L548.1 199.0 L548.8 199.7 L549.4 200.3 L550.0 200.9 L550.6 201.5 L551.2 202.2 L551.9 202.8 L552.5 203.4 L553.1 204.0 L553.8 204.7 L554.4 205.3 L555.0 205.9 L555.6 206.5 L556.2 207.2 L556.9 207.8 L557.5 208.4 L558.1 209.0 L558.8 209.7 L559.4 210.3 L560.0 210.9 L560.6 211.5 L561.2 212.2 L561.9 212.8 L562.5 213.4 L563.1 214.0 L563.8 214.7 L564.4 215.3 L565.0 215.9 L565.6 216.5 L566.2 217.2 L566.9 217.8 L567.5 218.4 L568.1 219.0 L568.8 219.7\" stroke=\"#2E7FC4\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6 5\"/><text x=\"535.0\" y=\"38.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">SPI: infinitas soluções</text><text x=\"535.0\" y=\"252.0\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"middle\">retas coincidentes</text><text x=\"320.0\" y=\"285.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">D ≠ 0: SPD   |   D = 0: SPI ou SI (escalonar para decidir)</text></svg>",
+     "leg": "Os três tipos de sistema 2 × 2 vistos como pares de retas: concorrentes, paralelas e coincidentes."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 2, Saraiva, capítulo sobre discussão de sistemas lineares e regra de Cramer"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 2, Ática, capítulo sobre discussão de sistemas lineares e regra de Cramer"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, matrizes, determinantes, sistemas), Atual, capítulo sobre discussão de sistemas lineares e regra de Cramer"
+    }
+   ],
+   "le": "Iezzi e Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulo sobre sistemas lineares (regra de Cramer e discussão).",
+   "video": "",
+   "id": 164
+  }
+ ]
+}

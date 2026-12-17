@@ -469,3 +469,71 @@ CURSOS["observacao"]["livros"] += [
     ("Gravity: an introduction to Einstein's general relativity", "James B. Hartle", "Addison-Wesley", "Relatividade geral com a física primeiro e a matemática na medida."),
     ("A First Course in General Relativity", "Bernard Schutz", "Cambridge", "Introdução clássica, de tensores a ondas gravitacionais."),
 ]
+
+# ======================================================================================= 17/12 (V16): Escola e Faculdade
+# Pedido: "deixe claro que tem sessão pra quem está no Ensino Médio e fundamental e outra pra quem está na faculdade… aulas do básico
+# do fundamental até o final do Ensino Médio… exercícios fáceis de achar, em blocos (Multiplicação, Frações, Funções)… Matemática e
+# Física são as principais; Astronomia é uma segmentação extra."
+# As disciplinas novas entram NO FIM de cada curso (endereços /aula/<curso>/<n>/ das antigas não mudam); a ordem de exibição vem de
+# "ord". Cada aula nova tem "id" fixo (101 em diante) e "tema" no JSON (o bloco de exercícios).
+_ESCOLA = [  # (curso, título, série) na ordem de exibição
+    ("matematica", "Números naturais e as quatro operações", "6º ano"),
+    ("matematica", "Múltiplos, divisores e números primos", "6º ano"),
+    ("matematica", "Frações e números decimais", "6º e 7º ano"),
+    ("matematica", "Números inteiros, razão e proporção", "7º ano"),
+    ("matematica", "Álgebra: expressões e equações", "7º e 8º ano"),
+    ("matematica", "Geometria do Ensino Fundamental", "6º ao 9º ano"),
+    ("matematica", "Potências, raízes e equação do 2º grau", "8º e 9º ano"),
+    ("matematica", "Funções", "1ª série"),
+    ("matematica", "Exponencial e logaritmo", "1ª série"),
+    ("matematica", "Trigonometria", "1ª e 2ª série"),
+    ("matematica", "Matrizes, determinantes e sistemas lineares", "2ª série"),
+    ("matematica", "Geometria analítica", "3ª série"),
+    ("matematica", "Números complexos e polinômios", "3ª série"),
+    ("fisica", "Ciências: primeiros passos na física", "8º e 9º ano"),
+    ("fisica", "Cinemática", "1ª série"),
+    ("fisica", "Dinâmica: as leis de Newton", "1ª série"),
+    ("fisica", "Energia e quantidade de movimento", "1ª série"),
+    ("fisica", "Estática e hidrostática", "1ª série"),
+    ("fisica", "Termologia", "2ª série"),
+    ("fisica", "Óptica e ondas", "2ª série"),
+    ("fisica", "Eletricidade e magnetismo", "3ª série"),
+    ("fisica", "Física moderna no Ensino Médio", "3ª série"),
+]
+for _c, _t, _s in _ESCOLA: _ins(_c, None, _t, _s)
+for _m in CURSOS["matematica"]["modulos"]:
+    if _m["t"] == "Geometria plana e espacial": _m["nivel"] = "2ª série"
+    if _m["t"] == "Combinatória, probabilidade e sequências": _m["nivel"] = "2ª e 3ª série"
+    if _m["t"] == "Pré-cálculo": _m["nivel"] = "Ponte para a faculdade"
+for _m in CURSOS["fisica"]["modulos"]:
+    if _m["t"] == "Fundamentos de física": _m["nivel"] = "Revisão do Médio"
+# etapa e segmento de cada disciplina + ordem de exibição (o que não está listado é Faculdade, na ordem do curso)
+_ORDEM_ESCOLA = {
+    "matematica": [t for c, t, s in _ESCOLA if c == "matematica" and s.endswith("ano")] + ["Funções", "Exponencial e logaritmo", "Trigonometria", "Geometria plana e espacial",
+                   "Matrizes, determinantes e sistemas lineares", "Combinatória, probabilidade e sequências", "Geometria analítica", "Números complexos e polinômios"],
+    "fisica": ["Ciências: primeiros passos na física", "Cinemática", "Dinâmica: as leis de Newton", "Energia e quantidade de movimento", "Estática e hidrostática",
+               "Termologia", "Óptica e ondas", "Eletricidade e magnetismo", "Física moderna no Ensino Médio", "Fundamentos de física"],
+    "observacao": [],
+}
+for _c, _x in CURSOS.items():
+    _oe, _k = _ORDEM_ESCOLA[_c], 0
+    for _m in _x["modulos"]:
+        if _c == "observacao": _m["etapa"], _m["seg"] = "astronomia", "Astronomia"
+        elif _m["t"] in _oe: _m["etapa"], _m["seg"] = "escola", ("Fundamental" if _m["nivel"].endswith("ano") else "Médio")
+        else: _m["etapa"], _m["seg"] = "faculdade", "Graduação"
+    _fac = [m for m in _x["modulos"] if m["etapa"] != "escola"]
+    for _m in _x["modulos"]: _m["ord"] = _oe.index(_m["t"]) if _m["t"] in _oe else 100 + _fac.index(_m)
+# blocos de exercícios das disciplinas da Escola que já existiam (as novas trazem "tema" no JSON)
+TEMAS = {
+    "Ângulos, triângulos, Tales e Pitágoras": "Triângulos", "Semelhança e trigonometria no triângulo retângulo": "Trigonometria",
+    "Polígonos, áreas e circunferência": "Áreas e perímetros", "Prismas e cilindros": "Geometria espacial", "Pirâmides e cones": "Geometria espacial",
+    "Esfera e sólidos inscritos": "Geometria espacial", "Geometria analítica: ponto, reta e distâncias": "Geometria analítica",
+    "Circunferência e cônicas: elipse, hipérbole e parábola": "Cônicas",
+    "Progressões aritméticas e geométricas": "Progressões", "Princípio fundamental da contagem e permutações": "Análise combinatória",
+    "Arranjos, combinações e binômio de Newton": "Análise combinatória", "Probabilidade": "Probabilidade",
+    "Estatística básica: médias, mediana, moda, desvio padrão e gráficos": "Estatística", "Matemática financeira: porcentagem, juros simples e compostos": "Porcentagem",
+    "Indução matemática, somatórios e recorrências": "Progressões", "Probabilidade condicional, teorema de Bayes e distribuição binomial": "Probabilidade",
+    "Medidas, unidades e análise dimensional": "Grandezas e unidades", "Vetores": "Vetores", "Cinemática": "Cinemática", "Leis de Newton": "Leis de Newton",
+    "Trabalho e energia": "Trabalho e energia", "Hidrostática: pressão, Stevin, Pascal e Arquimedes": "Hidrostática",
+    "Termologia e calorimetria: escalas, calor e dilatação": "Calorimetria", "Eletricidade básica: carga, corrente, lei de Ohm e circuitos": "Eletrodinâmica",
+}

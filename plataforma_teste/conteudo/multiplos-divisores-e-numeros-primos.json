@@ -1,0 +1,1109 @@
+{
+ "slug": "multiplos-divisores-e-numeros-primos",
+ "resumo": "Múltiplos, divisores, critérios de divisibilidade, números primos, fatoração, MMC e MDC para o 6º ano, com problemas do dia a dia.",
+ "aulas": [
+  {
+   "t": "Múltiplos e divisores",
+   "tema": "Múltiplos e divisores",
+   "min": 16,
+   "intro": "Saber quando um número cabe certinho dentro de outro resolve muita coisa: dividir uma turma em grupos iguais, descobrir o horário do próximo ônibus, montar caixas sem sobrar nada. Essa é a ideia de múltiplos e divisores.",
+   "secoes": [
+    {
+     "h": "Múltiplos: a tabuada que não acaba",
+     "p": [
+      "Imagine um ônibus que sai do terminal a cada 15 minutos, começando no minuto 0. Ele sai nos minutos 0, 15, 30, 45, 60, 75… Esses números são os <b>múltiplos de 15</b>: o resultado de multiplicar 15 por 0, 1, 2, 3, 4 e assim por diante. Fazer a lista de múltiplos é recitar a tabuada sem nunca parar.",
+      "Em geral, os múltiplos de um número natural \\(n\\) são \\(n\\cdot 0,\\ n\\cdot 1,\\ n\\cdot 2,\\ n\\cdot 3,\\dots\\). Escrevemos \\(M(6)=\\{0, 6, 12, 18, 24, \\dots\\}\\). As reticências avisam que a lista é <b>infinita</b>: sempre dá para somar mais 6 e achar outro múltiplo. Repare também que o 0 está em todas as listas, porque \\(n\\cdot 0=0\\) para qualquer \\(n\\).",
+      "Um jeito rápido de testar se um número é múltiplo de outro é dividir e olhar o resto. O 84 é múltiplo de 7 porque \\(84=7\\cdot 12\\), e a divisão \\(84\\div 7\\) dá 12 com resto 0. Já o 50 não é múltiplo de 7: \\(50\\div 7\\) dá 7 e sobra 1. Resto zero quer dizer que o número cabe um número inteiro de vezes, sem sobrar nada.",
+      "Também dá para reconhecer múltiplos pela forma. Os múltiplos de 2 são os números pares; os de 10 terminam em 0; os de 5 terminam em 0 ou 5. Para os outros números, como 7 ou 13, não existe um desenho tão simples no último algarismo, e por isso a divisão continua sendo o teste mais seguro. Na próxima aula você vai ver atalhos para vários casos."
+     ]
+    },
+    {
+     "h": "Divisores: quem divide sem sobrar",
+     "p": [
+      "Agora pense em 12 bombons que você quer guardar em saquinhos, todos com a mesma quantidade e sem sobrar bombom. Dá para fazer 1 saquinho de 12, 2 de 6, 3 de 4, 4 de 3, 6 de 2 ou 12 de 1. Os números 1, 2, 3, 4, 6 e 12 são os <b>divisores de 12</b>: dividem o 12 com resto zero.",
+      "Diferente dos múltiplos, a lista de divisores é <b>finita</b>. Nenhum divisor de 12 é maior que o próprio 12, e todo número tem pelo menos dois divisores garantidos: o 1 e ele mesmo. Escrevemos \\(D(12)=\\{1, 2, 3, 4, 6, 12\\}\\).",
+      "Para achar todos os divisores sem esquecer nenhum, procure em <b>pares</b>. Comece pelo 1 e vá testando: \\(1\\cdot 12\\), \\(2\\cdot 6\\), \\(3\\cdot 4\\). Quando o próximo teste seria \\(4\\cdot 3\\), os pares começaram a se repetir, então você pode parar. Esse truque economiza muito tempo com números grandes: para achar os divisores de 100, basta testar de 1 até 10, porque \\(10\\cdot 10=100\\)."
+     ]
+    },
+    {
+     "h": "Duas frases que dizem a mesma coisa",
+     "p": [
+      "Múltiplo e divisor são a mesma relação olhada de lados opostos. Como \\(24=6\\cdot 4\\), dá para dizer que 24 é múltiplo de 6, ou que 6 é divisor de 24, ou ainda que 24 é <b>divisível</b> por 6. As três frases significam exatamente o mesmo: a divisão \\(24\\div 6\\) é exata.",
+      "Em matemática se usa um tracinho vertical para isso: \\(6\\mid 24\\) se lê “6 divide 24”. Cuidado para não confundir com a barra da fração. \\(6\\mid 24\\) é uma afirmação, verdadeira ou falsa, enquanto \\(24/6\\) é uma conta que dá 4. E \\(5\\nmid 24\\), com o tracinho cortado, quer dizer que 5 não divide 24.",
+      "Um caso especial: o zero é múltiplo de todo número, mas não é divisor de nenhum. Dividir por zero não faz sentido, porque não existe número que multiplicado por 0 dê, por exemplo, 7. Por isso, quando falamos de divisores, sempre pensamos em números a partir do 1.",
+      "Dessa relação sai uma regra muito usada: se um número é divisor de outro, ele também é divisor de todos os múltiplos desse outro. Como 3 divide 12, o 3 também divide 24, 36, 48 e qualquer múltiplo de 12. E se 4 divide dois números, divide também a soma deles: 4 divide 20 e 8, então divide \\(20+8=28\\). Essas regras ajudam a testar números grandes por pedaços."
+     ]
+    },
+    {
+     "h": "Contando múltiplos no dia a dia",
+     "p": [
+      "Muitas perguntas do cotidiano são perguntas sobre múltiplos. Quantas semanas completas cabem em 100 dias? Quantas caixas de 6 ovos dá para encher com 100 ovos? Nas duas, você quer saber quantos múltiplos de um número cabem até certo limite. Basta dividir e ficar só com a parte inteira: \\(100\\div 7\\) dá 14 e sobra 2, então há 14 múltiplos de 7 entre 1 e 100.",
+      "O calendário funciona assim. Os dias da semana se repetem a cada 7 dias, então, se hoje é segunda, daqui a 14, 21 ou 70 dias também será segunda, porque esses números são múltiplos de 7. Um ano comum tem 365 dias, e \\(365=7\\cdot 52+1\\): por isso o seu aniversário cai um dia da semana “para a frente” a cada ano comum.",
+      "Para contar múltiplos dentro de um intervalo, como entre 50 e 150, conte os múltiplos até o número maior e tire os que ficaram antes do começo. Até 150 há 21 múltiplos de 7 (\\(150\\div 7\\) dá 21 e sobra 3); até 49 há 7. Logo, de 50 a 150 há \\(21-7=14\\) múltiplos de 7. Esse raciocínio vai aparecer nos exercícios."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[b\\mid a \\iff a=b\\cdot k \\text{ para algum natural } k\\]",
+     "d": "“b divide a” quer dizer que a é b vezes algum número natural: a divisão de a por b tem resto zero."
+    },
+    {
+     "f": "\\[M(6)=\\{0,\\,6,\\,12,\\,18,\\,24,\\,\\dots\\}\\]",
+     "d": "Os múltiplos de um número formam uma lista infinita que começa no zero."
+    },
+    {
+     "f": "\\[D(12)=\\{1,\\,2,\\,3,\\,4,\\,6,\\,12\\}\\]",
+     "d": "Os divisores formam uma lista finita, sempre com o 1 e o próprio número."
+    },
+    {
+     "f": "\\[\\text{múltiplos de } b \\text{ de 1 a } N = \\text{parte inteira de } N\\div b\\]",
+     "d": "Para contar múltiplos até um limite, divida e despreze o resto."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Escreva os seis primeiros múltiplos de 8.",
+     "r": "Multiplique 8 por 0, 1, 2, 3, 4 e 5: \\(8\\cdot 0=0\\), \\(8\\cdot 1=8\\), \\(8\\cdot 2=16\\), \\(8\\cdot 3=24\\), \\(8\\cdot 4=32\\), \\(8\\cdot 5=40\\). Resposta: 0, 8, 16, 24, 32 e 40."
+    },
+    {
+     "q": "Encontre todos os divisores de 36.",
+     "r": "Procure em pares, começando pelo 1: \\(1\\cdot 36\\), \\(2\\cdot 18\\), \\(3\\cdot 12\\), \\(4\\cdot 9\\), \\(6\\cdot 6\\). O 5 não divide 36 (sobra 1). Depois do 6 os pares se repetiriam, então paramos. Em ordem: \\(D(36)=\\{1, 2, 3, 4, 6, 9, 12, 18, 36\\}\\). São 9 divisores; o 6 aparece uma vez só porque \\(6\\cdot 6=36\\)."
+    },
+    {
+     "q": "Um ônibus sai do terminal às 6h00 e depois a cada 25 minutos. Ele sai exatamente às 8h00? Em que horários ele sai entre 8h00 e 9h00?",
+     "r": "Passo 1: das 6h00 às 8h00 passam 120 minutos. Passo 2: \\(120\\div 25\\) dá 4 e sobra 20, então 120 não é múltiplo de 25 e o ônibus <b>não</b> sai às 8h00. Passo 3: entre 120 e 180 minutos, os múltiplos de 25 são 125, 150 e 175. Passo 4: somando a 6h00, os horários são 8h05, 8h30 e 8h55."
+    }
+   ],
+   "erros": [
+    "Achar que a lista de divisores é infinita, como a de múltiplos. Os divisores de um número nunca passam dele; os múltiplos nunca acabam.",
+    "Esquecer o 1 e o próprio número na lista de divisores. Todo número natural maior que zero tem pelo menos esses dois.",
+    "Confundir “6 é divisor de 24” com “24 é divisor de 6”. O divisor é o menor da relação (o que cabe dentro); o múltiplo é o maior."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "O número 45 é múltiplo de 9? Justifique.",
+     "r": "Sim, porque \\(45=9\\cdot 5\\), ou seja, \\(45\\div 9=5\\) com resto 0. Do mesmo jeito, 9 é divisor de 45."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Escreva todos os divisores de 20.",
+     "r": "Pares: \\(1\\cdot 20\\), \\(2\\cdot 10\\), \\(4\\cdot 5\\). O 3 não divide 20. \\(D(20)=\\{1, 2, 4, 5, 10, 20\\}\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Quantos múltiplos de 6 existem entre 1 e 100?",
+     "r": "\\(100\\div 6\\) dá 16 e sobra 4. Então são 16 múltiplos: 6, 12, …, 96 (\\(6\\cdot 16=96\\))."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma professora tem 24 alunos e quer formar grupos todos do mesmo tamanho, com mais de 2 e menos de 10 alunos cada, sem sobrar ninguém. Quais tamanhos de grupo são possíveis?",
+     "r": "O tamanho tem de ser divisor de 24: \\(D(24)=\\{1, 2, 3, 4, 6, 8, 12, 24\\}\\). Entre 3 e 9 ficam 3, 4, 6 e 8 alunos por grupo (8, 6, 4 ou 3 grupos)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Quantos múltiplos de 7 há de 50 até 150?",
+     "r": "Até 150: \\(150\\div 7\\) dá 21 (sobra 3). Até 49: \\(49\\div 7=7\\). De 50 a 150: \\(21-7=14\\) múltiplos (de 56 até 147)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Qual é o menor número de três algarismos que é múltiplo de 13? E quantos múltiplos de 13 têm três algarismos?",
+     "r": "\\(13\\cdot 7=91\\) ainda tem dois algarismos e \\(13\\cdot 8=104\\) tem três: o menor é 104. O maior é \\(13\\cdot 76=988\\), pois \\(13\\cdot 77=1001\\). De \\(13\\cdot 8\\) até \\(13\\cdot 76\\) são \\(76-8+1=69\\) múltiplos."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual destes números é divisor de 30?",
+     "alts": [
+      "4",
+      "7",
+      "6",
+      "8",
+      "9"
+     ],
+     "c": 2,
+     "com": "\\(30=6\\cdot 5\\), então 6 divide 30. Os outros deixam resto: \\(30\\div 4\\) sobra 2, \\(30\\div 7\\) sobra 2, \\(30\\div 8\\) sobra 6 e \\(30\\div 9\\) sobra 3."
+    },
+    {
+     "q": "Qual afirmação é verdadeira?",
+     "alts": [
+      "O zero é múltiplo de qualquer número natural.",
+      "O zero é divisor de qualquer número natural.",
+      "Todo número tem infinitos divisores.",
+      "O 1 não é divisor de 7.",
+      "Os múltiplos de 5 terminam sempre em 5."
+     ],
+     "c": 0,
+     "com": "Como \\(n\\cdot 0=0\\), o zero é múltiplo de todos. Ele não é divisor de ninguém, porque não se divide por zero. Pegadinha: os múltiplos de 5 terminam em 0 <b>ou</b> 5."
+    },
+    {
+     "q": "Quantos divisores tem o número 16?",
+     "alts": [
+      "3",
+      "4",
+      "8",
+      "5",
+      "6"
+     ],
+     "c": 3,
+     "com": "Pares: \\(1\\cdot 16\\), \\(2\\cdot 8\\), \\(4\\cdot 4\\). Divisores: 1, 2, 4, 8, 16, ou seja, 5. Quem conta o 4 duas vezes acaba marcando 6."
+    },
+    {
+     "q": "Uma feira acontece a cada 4 dias, sempre nos dias que são múltiplos de 4. Quantas vezes ela acontece num mês de 31 dias?",
+     "alts": [
+      "8",
+      "6",
+      "5",
+      "4",
+      "7"
+     ],
+     "c": 4,
+     "com": "Os múltiplos de 4 até 31 são 4, 8, 12, 16, 20, 24 e 28: 7 vezes. Dividir \\(31\\div 4\\) dá 7 e sobra 3; o 8 seria o dia 32, que não existe."
+    },
+    {
+     "q": "Se 3 é divisor de um número \\(n\\), então podemos afirmar que:",
+     "alts": [
+      "\\(n\\) é divisor de 3",
+      "\\(n\\) é múltiplo de 3",
+      "\\(n\\) é ímpar",
+      "\\(n\\) é menor que 3",
+      "\\(n\\) termina em 3"
+     ],
+     "c": 1,
+     "com": "“3 divide \\(n\\)” e “\\(n\\) é múltiplo de 3” são a mesma frase. O número pode ser par, como 6, e não precisa terminar em 3, como 12."
+    }
+   ],
+   "cards": [
+    {
+     "f": "O que é um múltiplo de 7?",
+     "v": "Um número da forma \\(7\\cdot k\\): 0, 7, 14, 21, …"
+    },
+    {
+     "f": "O que é um divisor de 20?",
+     "v": "Um número que divide 20 com resto zero: 1, 2, 4, 5, 10, 20."
+    },
+    {
+     "f": "A lista de múltiplos é finita ou infinita?",
+     "v": "Infinita. A de divisores é finita."
+    },
+    {
+     "f": "O que significa \\(4\\mid 28\\)?",
+     "v": "4 divide 28, porque \\(28=4\\cdot 7\\)."
+    },
+    {
+     "f": "Como contar múltiplos de 6 até 100?",
+     "v": "Divida \\(100\\div 6\\) e fique com a parte inteira: 16."
+    }
+   ],
+   "le": "Dante, Teláris Matemática 6º ano, capítulo sobre múltiplos e divisores.",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Teláris Matemática, 6º ano, Ática, capítulo sobre múltiplos e divisores"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 6º ano, Atual, capítulo sobre múltiplos e divisores"
+    }
+   ],
+   "figs": [
+    {
+     "s": 0,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 280\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mdA1k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mdA1p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mdA1o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mdA1b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mdA1g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><line x1=\"30\" y1=\"110\" x2=\"618\" y2=\"110\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#mdA1k)\"/><line x1=\"40\" y1=\"106\" x2=\"40\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"59\" y1=\"106\" x2=\"59\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"78\" y1=\"106\" x2=\"78\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"97\" y1=\"106\" x2=\"97\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"116\" y1=\"106\" x2=\"116\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"135\" y1=\"106\" x2=\"135\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"154\" y1=\"106\" x2=\"154\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"173\" y1=\"106\" x2=\"173\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"192\" y1=\"106\" x2=\"192\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"211\" y1=\"106\" x2=\"211\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"230\" y1=\"106\" x2=\"230\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"249\" y1=\"106\" x2=\"249\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"268\" y1=\"106\" x2=\"268\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"287\" y1=\"106\" x2=\"287\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"306\" y1=\"106\" x2=\"306\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"325\" y1=\"106\" x2=\"325\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"344\" y1=\"106\" x2=\"344\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"363\" y1=\"106\" x2=\"363\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"382\" y1=\"106\" x2=\"382\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"401\" y1=\"106\" x2=\"401\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"420\" y1=\"106\" x2=\"420\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"439\" y1=\"106\" x2=\"439\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"458\" y1=\"106\" x2=\"458\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"477\" y1=\"106\" x2=\"477\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"496\" y1=\"106\" x2=\"496\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"515\" y1=\"106\" x2=\"515\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"534\" y1=\"106\" x2=\"534\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"553\" y1=\"106\" x2=\"553\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"572\" y1=\"106\" x2=\"572\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"591\" y1=\"106\" x2=\"591\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"610\" y1=\"106\" x2=\"610\" y2=\"114\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"40\" y=\"130\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">0</text><circle cx=\"40\" cy=\"110\" r=\"4\" fill=\"#8762F3\"/><path d=\"M43 105 Q68.5 57 94 105\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"97\" y=\"130\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">3</text><circle cx=\"97\" cy=\"110\" r=\"4\" fill=\"#8762F3\"/><path d=\"M100 105 Q125.5 57 151 105\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"154\" y=\"130\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">6</text><circle cx=\"154\" cy=\"110\" r=\"4\" fill=\"#8762F3\"/><path d=\"M157 105 Q182.5 57 208 105\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"211\" y=\"130\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">9</text><circle cx=\"211\" cy=\"110\" r=\"4\" fill=\"#8762F3\"/><path d=\"M214 105 Q239.5 57 265 105\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"268\" y=\"130\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">12</text><circle cx=\"268\" cy=\"110\" r=\"4\" fill=\"#8762F3\"/><path d=\"M271 105 Q296.5 57 322 105\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"325\" y=\"130\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">15</text><circle cx=\"325\" cy=\"110\" r=\"4\" fill=\"#8762F3\"/><path d=\"M328 105 Q353.5 57 379 105\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"382\" y=\"130\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">18</text><circle cx=\"382\" cy=\"110\" r=\"4\" fill=\"#8762F3\"/><path d=\"M385 105 Q410.5 57 436 105\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"439\" y=\"130\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">21</text><circle cx=\"439\" cy=\"110\" r=\"4\" fill=\"#8762F3\"/><path d=\"M442 105 Q467.5 57 493 105\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"496\" y=\"130\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">24</text><circle cx=\"496\" cy=\"110\" r=\"4\" fill=\"#8762F3\"/><path d=\"M499 105 Q524.5 57 550 105\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"553\" y=\"130\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">27</text><circle cx=\"553\" cy=\"110\" r=\"4\" fill=\"#8762F3\"/><path d=\"M556 105 Q581.5 57 607 105\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"610\" y=\"130\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">30</text><circle cx=\"610\" cy=\"110\" r=\"4\" fill=\"#8762F3\"/><text x=\"30\" y=\"48\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\" font-weight=\"600\">saltos de 3</text><line x1=\"30\" y1=\"220\" x2=\"618\" y2=\"220\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#mdA1k)\"/><line x1=\"40\" y1=\"216\" x2=\"40\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"59\" y1=\"216\" x2=\"59\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"78\" y1=\"216\" x2=\"78\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"97\" y1=\"216\" x2=\"97\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"116\" y1=\"216\" x2=\"116\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"135\" y1=\"216\" x2=\"135\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"154\" y1=\"216\" x2=\"154\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"173\" y1=\"216\" x2=\"173\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"192\" y1=\"216\" x2=\"192\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"211\" y1=\"216\" x2=\"211\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"230\" y1=\"216\" x2=\"230\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"249\" y1=\"216\" x2=\"249\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"268\" y1=\"216\" x2=\"268\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"287\" y1=\"216\" x2=\"287\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"306\" y1=\"216\" x2=\"306\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"325\" y1=\"216\" x2=\"325\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"344\" y1=\"216\" x2=\"344\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"363\" y1=\"216\" x2=\"363\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"382\" y1=\"216\" x2=\"382\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"401\" y1=\"216\" x2=\"401\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"420\" y1=\"216\" x2=\"420\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"439\" y1=\"216\" x2=\"439\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"458\" y1=\"216\" x2=\"458\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"477\" y1=\"216\" x2=\"477\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"496\" y1=\"216\" x2=\"496\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"515\" y1=\"216\" x2=\"515\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"534\" y1=\"216\" x2=\"534\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"553\" y1=\"216\" x2=\"553\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"572\" y1=\"216\" x2=\"572\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"591\" y1=\"216\" x2=\"591\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"610\" y1=\"216\" x2=\"610\" y2=\"224\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"40\" y=\"240\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">0</text><circle cx=\"40\" cy=\"220\" r=\"4\" fill=\"#E0663F\"/><path d=\"M43 215 Q87.5 147 132 215\" stroke=\"#E0663F\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"135\" y=\"240\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">5</text><circle cx=\"135\" cy=\"220\" r=\"4\" fill=\"#E0663F\"/><path d=\"M138 215 Q182.5 147 227 215\" stroke=\"#E0663F\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"230\" y=\"240\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">10</text><circle cx=\"230\" cy=\"220\" r=\"4\" fill=\"#E0663F\"/><path d=\"M233 215 Q277.5 147 322 215\" stroke=\"#E0663F\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"325\" y=\"240\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">15</text><circle cx=\"325\" cy=\"220\" r=\"4\" fill=\"#E0663F\"/><path d=\"M328 215 Q372.5 147 417 215\" stroke=\"#E0663F\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"420\" y=\"240\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">20</text><circle cx=\"420\" cy=\"220\" r=\"4\" fill=\"#E0663F\"/><path d=\"M423 215 Q467.5 147 512 215\" stroke=\"#E0663F\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"515\" y=\"240\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">25</text><circle cx=\"515\" cy=\"220\" r=\"4\" fill=\"#E0663F\"/><path d=\"M518 215 Q562.5 147 607 215\" stroke=\"#E0663F\" stroke-width=\"1.3\" fill=\"none\"/><text x=\"610\" y=\"240\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">30</text><circle cx=\"610\" cy=\"220\" r=\"4\" fill=\"#E0663F\"/><text x=\"30\" y=\"148\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"start\" font-weight=\"600\">saltos de 5</text><line x1=\"325\" y1=\"135\" x2=\"325\" y2=\"210\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"610\" y1=\"135\" x2=\"610\" y2=\"210\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"333\" y=\"172\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">15 e 30: múltiplos de 3 e de 5</text></svg>",
+     "leg": "Saltos de 3 e de 5 na reta numérica: os múltiplos de cada número; os pontos 15 e 30 aparecem nas duas listas."
+    },
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 260\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mdA2k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mdA2p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mdA2o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mdA2b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mdA2g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><rect x=\"38\" y=\"148\" width=\"264\" height=\"22\" rx=\"0\" stroke=\"#8762F3\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><line x1=\"60\" y1=\"148\" x2=\"60\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"82\" y1=\"148\" x2=\"82\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"104\" y1=\"148\" x2=\"104\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"126\" y1=\"148\" x2=\"126\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"148\" y1=\"148\" x2=\"148\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"170\" y1=\"148\" x2=\"170\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"192\" y1=\"148\" x2=\"192\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"214\" y1=\"148\" x2=\"214\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"236\" y1=\"148\" x2=\"236\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"258\" y1=\"148\" x2=\"258\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"280\" y1=\"148\" x2=\"280\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><text x=\"170\" y=\"195\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">1 × 12</text><rect x=\"342\" y=\"126\" width=\"132\" height=\"44\" rx=\"0\" stroke=\"#8762F3\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><line x1=\"364\" y1=\"126\" x2=\"364\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"386\" y1=\"126\" x2=\"386\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"408\" y1=\"126\" x2=\"408\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"430\" y1=\"126\" x2=\"430\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"452\" y1=\"126\" x2=\"452\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"342\" y1=\"148\" x2=\"474\" y2=\"148\" stroke=\"#8762F3\" stroke-width=\"1\"/><text x=\"408\" y=\"195\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">2 × 6</text><rect x=\"514\" y=\"104\" width=\"88\" height=\"66\" rx=\"0\" stroke=\"#8762F3\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><line x1=\"536\" y1=\"104\" x2=\"536\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"558\" y1=\"104\" x2=\"558\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"580\" y1=\"104\" x2=\"580\" y2=\"170\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"514\" y1=\"148\" x2=\"602\" y2=\"148\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"514\" y1=\"126\" x2=\"602\" y2=\"126\" stroke=\"#8762F3\" stroke-width=\"1\"/><text x=\"558\" y=\"195\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">3 × 4</text><text x=\"320\" y=\"238\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">Divisores de 12: 1, 2, 3, 4, 6 e 12</text><text x=\"320\" y=\"40\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">Cada retângulo com 12 quadradinhos mostra um par de divisores</text></svg>",
+     "leg": "Os 12 quadradinhos só formam retângulos 1 × 12, 2 × 6 e 3 × 4: os lados são exatamente os divisores de 12."
+    }
+   ],
+   "id": 107
+  },
+  {
+   "t": "Critérios de divisibilidade",
+   "tema": "Múltiplos e divisores",
+   "min": 18,
+   "intro": "Dá para saber se um número é divisível por 2, 3, 5, 9 ou 10 sem fazer a conta, só olhando para os algarismos. Esses atalhos economizam tempo na hora de simplificar frações, dividir uma conta entre amigos ou fatorar números.",
+   "secoes": [
+    {
+     "h": "Olhando só o final: 2, 5, 10, 4 e 8",
+     "p": [
+      "Um número é divisível por <b>2</b> quando termina em 0, 2, 4, 6 ou 8, isto é, quando é par. É divisível por <b>5</b> quando termina em 0 ou 5, e por <b>10</b> quando termina em 0. Por exemplo, 3 270 é divisível pelos três, 785 só por 5, e 1 002 só por 2.",
+      "Por que basta olhar o último algarismo? Escreva 3 274 como \\(3270+4\\). A parte 3 270 termina em zero, então é um número de dezenas, e toda dezena é múltiplo de 2, de 5 e de 10. Sobra decidir só o algarismo das unidades: o 4 é divisível por 2, mas não por 5. Logo 3 274 é divisível por 2 e não por 5.",
+      "A mesma ideia vale para 4 e 8, mas olhando mais algarismos. Como 100 é múltiplo de 4, um número é divisível por <b>4</b> quando os dois últimos algarismos formam um múltiplo de 4: 1 316 é (16 é), 2 758 não é (58 não é). Como 1 000 é múltiplo de 8, para o <b>8</b> olhamos os três últimos: 2 376 é divisível por 8 porque \\(376=8\\cdot 47\\)."
+     ]
+    },
+    {
+     "h": "Somando os algarismos: 3 e 9",
+     "p": [
+      "Para 3 e 9 o final não ajuda: 13 não é múltiplo de 3, mas 33 é. Aqui o truque é somar os algarismos. Um número é divisível por <b>3</b> quando a soma dos seus algarismos é divisível por 3, e por <b>9</b> quando essa soma é divisível por 9. Em 2 457, a soma é \\(2+4+5+7=18\\), que é múltiplo de 9 (e de 3). Então 2 457 é divisível por 9 e por 3.",
+      "A explicação está em \\(10=9+1\\), \\(100=99+1\\) e \\(1000=999+1\\). Cada potência de 10 é “um múltiplo de 9, mais 1”. Ao abrir o número 2 457 casa por casa, os pedaços 999, 99 e 9 são sempre múltiplos de 9, e o que sobra é exatamente a soma dos algarismos. A figura mostra a conta inteira.",
+      "Se a soma ainda for grande, some de novo. Para 98 765 433, a soma é 45, e \\(4+5=9\\). Como 9 é múltiplo de 9, o número original também é. Esse “somar até ficar pequeno” é rápido e funciona sempre para 3 e 9.",
+      "Note que todo número divisível por 9 também é divisível por 3, porque \\(9=3\\cdot 3\\). O contrário não vale: 12 é divisível por 3, mas não por 9, já que a soma dos seus algarismos é 3. Por isso, se você já sabe que um número passa no teste do 9, nem precisa testar o 3."
+     ]
+    },
+    {
+     "h": "Juntando critérios: 6, 12, 15 e 11",
+     "p": [
+      "Um número é divisível por <b>6</b> quando é divisível por 2 <b>e</b> por 3 ao mesmo tempo. O 234 é par e tem soma 9, então é divisível por 6. O 345 tem soma 12, mas é ímpar, então não é. Do mesmo jeito, divisível por 15 é ser divisível por 3 e por 5, e por 12 é ser divisível por 3 e por 4.",
+      "Mas atenção: isso só funciona quando os dois números não têm fator em comum. Ser divisível por 2 e por 4 <b>não</b> garante ser divisível por 8. O 12 é divisível por 2 e por 4, e \\(12\\div 8\\) sobra 4. É que o 4 já contém o 2, então “divisível por 2 e por 4” é a mesma coisa que só “divisível por 4”.",
+      "Um critério curioso é o do <b>11</b>: some os algarismos das posições ímpares, some os das posições pares e subtraia. Se a diferença for 0 ou múltiplo de 11, o número é divisível por 11. Em 2 728, \\((2+2)-(7+8)=-11\\), então 2 728 é divisível por 11 (\\(2728=11\\cdot 248\\))."
+     ]
+    },
+    {
+     "h": "Onde esses atalhos aparecem",
+     "p": [
+      "Imagine uma conta de restaurante de 1 236 reais que vai ser dividida igualmente. Entre 4 pessoas, os dois últimos algarismos, 36, são múltiplo de 4: dá 309 reais para cada uma. Entre 6 pessoas, o número é par e a soma dos algarismos é 12: também dá certo, 206 reais para cada uma. Você sabe que a divisão vai ser exata antes de fazer a conta.",
+      "O calendário também usa critério de divisibilidade. Um ano é <b>bissexto</b>, com 29 de fevereiro, quando é divisível por 4. A exceção são os anos terminados em 00, que só são bissextos se forem divisíveis por 400. Assim, 2028 é bissexto, 2100 não é e 2000 foi.",
+      "Nas próximas aulas, os critérios vão ser a ferramenta principal para decompor números em fatores primos e para simplificar frações. Em vez de testar divisões ao acaso, você olha os algarismos e já sabe por onde começar.",
+      "Os critérios também servem para conferir contas. Se você multiplicou um número por 9 e o resultado não tem soma de algarismos múltipla de 9, errou em algum passo. Se dividiu um número ímpar por 2 e achou resultado inteiro, também. É um jeito rápido de pegar erros antes de entregar a prova, sem refazer tudo do começo."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[n \\text{ divisível por } 2,\\ 5,\\ 10 \\iff \\text{o último algarismo é divisível por } 2,\\ 5,\\ 10\\]",
+     "d": "Para 2, 5 e 10 basta olhar a casa das unidades."
+    },
+    {
+     "f": "\\[10=9+1,\\qquad 100=99+1,\\qquad 1000=999+1\\]",
+     "d": "É por isso que a soma dos algarismos decide a divisibilidade por 3 e por 9."
+    },
+    {
+     "f": "\\[n \\text{ divisível por } 6 \\iff n \\text{ divisível por } 2 \\text{ e por } 3\\]",
+     "d": "Critério combinado; só funciona quando os dois números não têm fator em comum."
+    },
+    {
+     "f": "\\[n \\text{ divisível por } 4 \\iff \\text{os dois últimos algarismos formam múltiplo de } 4\\]",
+     "d": "Porque 100 já é múltiplo de 4; para o 8 olhe os três últimos algarismos."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "O número 3 270 é divisível por 2, 3, 5, 9 e 10?",
+     "r": "Último algarismo 0: é divisível por 2, por 5 e por 10. Soma dos algarismos: \\(3+2+7+0=12\\). 12 é múltiplo de 3, mas não de 9. Resposta: divisível por 2, 3, 5 e 10; não por 9."
+    },
+    {
+     "q": "Que algarismos podem ocupar o lugar do ▢ em 4▢2 para que o número seja divisível por 3?",
+     "r": "A soma é \\(4+\\square+2=6+\\square\\). Ela precisa ser múltiplo de 3: \\(6+0=6\\), \\(6+3=9\\), \\(6+6=12\\), \\(6+9=15\\). Resposta: 0, 3, 6 ou 9 (números 402, 432, 462 e 492). Como todos terminam em 2, também são divisíveis por 6."
+    },
+    {
+     "q": "Uma conta de 1 236 reais vai ser dividida igualmente. Dá para dividir entre 4 pessoas sem centavos? E entre 6?",
+     "r": "Por 4: os dois últimos algarismos formam 36, que é \\(4\\cdot 9\\); então dá, e \\(1236\\div 4=309\\). Por 6: o número é par e a soma \\(1+2+3+6=12\\) é múltiplo de 3; então dá, e \\(1236\\div 6=206\\). Resposta: 309 reais por pessoa entre 4 e 206 reais entre 6."
+    }
+   ],
+   "erros": [
+    "Usar a soma dos algarismos para testar divisão por 2, 4 ou 5. A soma só serve para 3 e 9; para 2, 5 e 10 olhe o último algarismo.",
+    "Achar que divisível por 2 e por 4 significa divisível por 8. Combinar critérios só vale para números sem fator em comum, como 2 e 3 (dá 6) ou 3 e 4 (dá 12).",
+    "Achar que todo número terminado em 3, 6 ou 9 é divisível por 3. O 13 e o 16 mostram que não: o que importa é a soma de todos os algarismos."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "O número 7 425 é divisível por 2? Por 3? Por 5? Por 9?",
+     "r": "Termina em 5: não é divisível por 2, mas é por 5. Soma: \\(7+4+2+5=18\\): divisível por 3 e por 9."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Quais destes números são divisíveis por 2: 124, 350, 785 e 1 002?",
+     "r": "Os pares: 124, 350 e 1 002. O 785 termina em 5, é ímpar."
+    },
+    {
+     "nivel": "médio",
+     "q": "Qual algarismo completa 5▢8 para que o número seja divisível por 9?",
+     "r": "Soma: \\(5+\\square+8=13+\\square\\). O próximo múltiplo de 9 depois de 13 é 18, então ▢ = 5. O número é 558 \\(=9\\cdot 62\\). (27 exigiria ▢ = 14, impossível.)"
+    },
+    {
+     "nivel": "médio",
+     "q": "O número 2 376 é divisível por 4? Por 8? Por 6?",
+     "r": "Por 4: 76 \\(=4\\cdot 19\\), sim. Por 8: 376 \\(=8\\cdot 47\\), sim. Por 6: é par e a soma \\(2+3+7+6=18\\) é múltiplo de 3, sim."
+    },
+    {
+     "nivel": "difícil",
+     "q": "O número de quatro algarismos 7a4b é divisível por 9 e por 10. Quais são os algarismos a e b?",
+     "r": "Divisível por 10: b = 0. Soma: \\(7+a+4+0=11+a\\), que precisa ser múltiplo de 9. Com a entre 0 e 9, só \\(11+7=18\\) serve. Logo a = 7, b = 0, e o número é 7 740 \\(=9\\cdot 860\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um número é divisível por 2 e por 4. Isso garante que ele é divisível por 8? E se fosse divisível por 3 e por 4, seria garantido ser divisível por 12?",
+     "r": "Não garante o 8: o 12 é divisível por 2 e por 4, mas não por 8, porque o 4 já contém o 2. Já 3 e 4 não têm fator em comum, então divisível pelos dois significa divisível por \\(3\\cdot 4=12\\)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual destes números é divisível por 3?",
+     "alts": [
+      "512",
+      "1 024",
+      "245",
+      "723",
+      "1 000"
+     ],
+     "c": 3,
+     "com": "Somas: 512 → 8, 1 024 → 7, 245 → 11, 723 → 12, 1 000 → 1. Só 12 é múltiplo de 3. Terminar em 3 não é o critério: o que conta é a soma."
+    },
+    {
+     "q": "O número 54▢0 é divisível por 9 quando o algarismo ▢ vale:",
+     "alts": [
+      "0 ou 9",
+      "só 0",
+      "3, 6 ou 9",
+      "só 1",
+      "nenhum algarismo"
+     ],
+     "c": 0,
+     "com": "Soma: \\(5+4+\\square+0=9+\\square\\). Para ser múltiplo de 9, ▢ = 0 (soma 9) ou ▢ = 9 (soma 18). Quem pensa no critério do 3 marca “3, 6 ou 9”."
+    },
+    {
+     "q": "Qual destes números é divisível por 6?",
+     "alts": [
+      "124",
+      "345",
+      "412",
+      "525",
+      "234"
+     ],
+     "c": 4,
+     "com": "Precisa ser par e ter soma múltipla de 3. 234 é par e soma 9. 345 e 525 têm soma múltipla de 3, mas são ímpares; 124 e 412 são pares, mas somam 7."
+    },
+    {
+     "q": "Qual número é divisível por 4, mas NÃO é divisível por 8?",
+     "alts": [
+      "16",
+      "24",
+      "20",
+      "32",
+      "40"
+     ],
+     "c": 2,
+     "com": "\\(20=4\\cdot 5\\), mas \\(20\\div 8\\) sobra 4. Os outros são múltiplos de 8. Isso mostra que divisível por 4 não basta para o 8."
+    },
+    {
+     "q": "Qual destes anos é bissexto?",
+     "alts": [
+      "2026",
+      "2028",
+      "2030",
+      "2100",
+      "2031"
+     ],
+     "c": 1,
+     "com": "2028 é divisível por 4 (28 é múltiplo de 4). 2100 é a pegadinha: é divisível por 4, mas termina em 00 e não é divisível por 400, então não é bissexto."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Critério de divisibilidade por 3",
+     "v": "A soma dos algarismos é múltiplo de 3."
+    },
+    {
+     "f": "Critério de divisibilidade por 5",
+     "v": "Termina em 0 ou 5."
+    },
+    {
+     "f": "Critério de divisibilidade por 4",
+     "v": "Os dois últimos algarismos formam um múltiplo de 4."
+    },
+    {
+     "f": "Divisível por 6 é…",
+     "v": "Divisível por 2 e por 3 ao mesmo tempo."
+    },
+    {
+     "f": "Por que a soma dos algarismos funciona para o 9?",
+     "v": "Porque \\(10=9+1\\), \\(100=99+1\\), …: o resto é a soma dos algarismos."
+    }
+   ],
+   "le": "Iezzi, Dolce e Machado, Matemática e Realidade 6º ano, capítulo sobre critérios de divisibilidade.",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Teláris Matemática, 6º ano, Ática, capítulo sobre múltiplos, divisores e critérios de divisibilidade"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 6º ano, Atual, capítulo sobre múltiplos, divisores e critérios de divisibilidade"
+    }
+   ],
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 260\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mdB1k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mdB1p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mdB1o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mdB1b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mdB1g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><text x=\"40\" y=\"45\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"start\" font-weight=\"600\">2457 = 2·1000 + 4·100 + 5·10 + 7</text><text x=\"78\" y=\"85\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"start\">= 2·(999 + 1) + 4·(99 + 1) + 5·(9 + 1) + 7</text><text x=\"78\" y=\"125\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"start\">= (2·999 + 4·99 + 5·9) + (2 + 4 + 5 + 7)</text><rect x=\"91\" y=\"136\" width=\"130\" height=\"8\" rx=\"0\" stroke=\"#2E7FC4\" stroke-width=\"0\" fill=\"#2E7FC4\" fill-opacity=\"0.15\"/><rect x=\"231\" y=\"136\" width=\"110\" height=\"8\" rx=\"0\" stroke=\"#8762F3\" stroke-width=\"0\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><line x1=\"156\" y1=\"150\" x2=\"156\" y2=\"185\" stroke=\"#2E7FC4\" stroke-width=\"1.3\" marker-end=\"url(#mdB1b)\"/><line x1=\"286\" y1=\"150\" x2=\"390\" y2=\"185\" stroke=\"#8762F3\" stroke-width=\"1.3\" marker-end=\"url(#mdB1p)\"/><text x=\"156\" y=\"205\" font-size=\"14\" fill=\"#2E7FC4\" text-anchor=\"middle\" font-weight=\"600\">sempre múltiplo de 9</text><text x=\"156\" y=\"225\" font-size=\"13\" fill=\"#2E7FC4\" text-anchor=\"middle\">(999, 99 e 9 são múltiplos de 9)</text><text x=\"420\" y=\"205\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">soma dos algarismos = 18</text><text x=\"420\" y=\"225\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\">18 é múltiplo de 9 → 2457 também</text></svg>",
+     "leg": "Abrindo 2457 casa por casa: a parte azul é sempre múltipla de 9 e a parte roxa é a soma dos algarismos."
+    },
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 250\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mdB2k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mdB2p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mdB2o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mdB2b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mdB2g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><text x=\"90\" y=\"40\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">número</text><text x=\"190\" y=\"40\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">÷ 2</text><text x=\"252\" y=\"40\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">÷ 3</text><text x=\"314\" y=\"40\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">÷ 4</text><text x=\"376\" y=\"40\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">÷ 5</text><text x=\"438\" y=\"40\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">÷ 6</text><text x=\"500\" y=\"40\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">÷ 9</text><text x=\"562\" y=\"40\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">÷ 10</text><line x1=\"40\" y1=\"52\" x2=\"600\" y2=\"52\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"90\" y=\"85\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">120</text><circle cx=\"190\" cy=\"80\" r=\"13\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"190\" y=\"85\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">sim</text><circle cx=\"252\" cy=\"80\" r=\"13\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"252\" y=\"85\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">sim</text><circle cx=\"314\" cy=\"80\" r=\"13\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"314\" y=\"85\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">sim</text><circle cx=\"376\" cy=\"80\" r=\"13\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"376\" y=\"85\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">sim</text><circle cx=\"438\" cy=\"80\" r=\"13\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"438\" y=\"85\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">sim</text><text x=\"500\" y=\"85\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><circle cx=\"562\" cy=\"80\" r=\"13\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"562\" y=\"85\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">sim</text><text x=\"90\" y=\"125\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">2457</text><text x=\"190\" y=\"125\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><circle cx=\"252\" cy=\"120\" r=\"13\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"252\" y=\"125\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">sim</text><text x=\"314\" y=\"125\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><text x=\"376\" y=\"125\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><text x=\"438\" y=\"125\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><circle cx=\"500\" cy=\"120\" r=\"13\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"500\" y=\"125\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">sim</text><text x=\"562\" y=\"125\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><text x=\"90\" y=\"165\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">1316</text><circle cx=\"190\" cy=\"160\" r=\"13\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"190\" y=\"165\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">sim</text><text x=\"252\" y=\"165\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><circle cx=\"314\" cy=\"160\" r=\"13\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"314\" y=\"165\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">sim</text><text x=\"376\" y=\"165\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><text x=\"438\" y=\"165\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><text x=\"500\" y=\"165\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><text x=\"562\" y=\"165\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><text x=\"90\" y=\"205\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\">735</text><text x=\"190\" y=\"205\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><circle cx=\"252\" cy=\"200\" r=\"13\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"252\" y=\"205\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">sim</text><text x=\"314\" y=\"205\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><circle cx=\"376\" cy=\"200\" r=\"13\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"376\" y=\"205\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">sim</text><text x=\"438\" y=\"205\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><text x=\"500\" y=\"205\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><text x=\"562\" y=\"205\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">–</text><text x=\"320\" y=\"238\" font-size=\"12.5\" fill=\"#2A2732\" text-anchor=\"middle\">Teste rápido: último algarismo (2, 5, 10), dois últimos (4), soma dos algarismos (3, 9)</text></svg>",
+     "leg": "Quatro números testados pelos critérios: cada “sim” vem de olhar o final ou a soma dos algarismos, sem dividir."
+    }
+   ],
+   "id": 108
+  },
+  {
+   "t": "Números primos e fatoração",
+   "tema": "Números primos",
+   "min": 20,
+   "intro": "Os números primos são os blocos de montar de todos os outros: qualquer número natural maior que 1 é primo ou é um produto de primos. Saber decompor um número em primos é a chave para MMC, MDC, frações e até para a segurança das senhas na internet.",
+   "secoes": [
+    {
+     "h": "Os tijolos dos números",
+     "p": [
+      "Um número natural é <b>primo</b> quando tem exatamente dois divisores: o 1 e ele mesmo. O 7 é primo, porque só \\(1\\cdot 7\\) dá 7. Com 7 quadradinhos você só consegue montar um retângulo, uma fileira de 1 por 7. Já com 12 dá para montar 1 × 12, 2 × 6 e 3 × 4: o 12 é <b>composto</b>, tem mais de dois divisores.",
+      "Dois casos merecem atenção. O <b>1 não é primo</b>, porque tem um divisor só, ele mesmo. E o <b>2 é o único primo par</b>: todo outro número par é divisível por 2, então tem pelo menos três divisores (1, 2 e ele mesmo). Os primeiros primos são 2, 3, 5, 7, 11, 13, 17, 19, 23 e 29.",
+      "Os primos nunca acabam. Já na Grécia Antiga, Euclides mostrou que, por maior que seja a lista de primos que você conhece, sempre existe outro maior. Eles também ficam mais espaçados conforme os números crescem: há 15 primos de 1 a 50, mas só 10 de 51 a 100.",
+      "Alguns primos aparecem em pares separados por 2, como 11 e 13, 17 e 19, 29 e 31: são os chamados primos gêmeos. Ninguém sabe ainda se existem infinitos pares assim. É uma pergunta fácil de entender e que os matemáticos tentam responder há séculos, sinal de que os primos ainda guardam muitos mistérios."
+     ]
+    },
+    {
+     "h": "Como saber se um número é primo",
+     "p": [
+      "Para achar todos os primos até 50, use o <b>crivo de Eratóstenes</b>. Escreva os números de 1 a 50, risque o 1, mantenha o 2 e risque todos os outros múltiplos de 2. O próximo não riscado, o 3, é primo: risque os múltiplos dele. Repita com o 5 e com o 7. O que sobrar sem risco são os primos, como mostra a figura.",
+      "Para testar um número sozinho, tente dividi-lo pelos primos 2, 3, 5, 7, 11… em ordem, usando os critérios de divisibilidade. Você pode parar quando o primo, multiplicado por ele mesmo, passar do número. Para 97, basta testar 2, 3, 5 e 7, porque \\(11\\cdot 11=121\\) já é maior que 97. Nenhum deles divide 97, então 97 é primo.",
+      "Por que dá para parar ali? Se 97 fosse \\(a\\cdot b\\), um dos dois fatores teria de ser no máximo 9, porque \\(10\\cdot 10=100\\) já passa de 97. Então, se nenhum primo pequeno divide, nenhum número divide. Cuidado com números que parecem primos: \\(91=7\\cdot 13\\) e \\(51=3\\cdot 17\\) enganam muita gente.",
+      "Os critérios de divisibilidade tornam esse teste rápido. Para saber se 221 é primo, olhe: é ímpar, soma 5 (não divide por 3), não termina em 0 ou 5. Teste 7: sobra 4. Teste 11: \\((2+1)-2=1\\), não divide. Teste 13: \\(13\\cdot 17=221\\). Achamos um divisor, então 221 é composto, mesmo parecendo primo à primeira vista."
+     ]
+    },
+    {
+     "h": "Fatoração: o número escrito em primos",
+     "p": [
+      "<b>Fatorar</b> um número é escrevê-lo como produto de primos. O jeito mais usado é dividir sempre pelo menor primo possível, até chegar a 1. Para 360: \\(360\\div 2=180\\), \\(180\\div 2=90\\), \\(90\\div 2=45\\), \\(45\\div 3=15\\), \\(15\\div 3=5\\), \\(5\\div 5=1\\). Os divisores usados formam a fatoração: \\(360=2\\cdot 2\\cdot 2\\cdot 3\\cdot 3\\cdot 5=2^3\\cdot 3^2\\cdot 5\\).",
+      "Também dá para fazer uma <b>árvore de fatores</b>: quebre o número em dois pedaços, e cada pedaço composto em outros dois, até só restarem primos. Não importa por onde você começa: 360 pode virar \\(36\\cdot 10\\) ou \\(2\\cdot 180\\), e no fim sempre aparecem três 2, dois 3 e um 5.",
+      "Esse fato tem nome: <b>Teorema Fundamental da Aritmética</b>. Todo número natural maior que 1 se escreve como produto de primos de um único jeito, a menos da ordem dos fatores. É por isso que o 1 fica fora dos primos: se ele fosse primo, daria para enfiar quantos 1 quiséssemos na fatoração, e ela deixaria de ser única.",
+      "Uma dica prática: use os critérios de divisibilidade em cada passo. Se o número é par, divida por 2; se a soma dos algarismos é múltiplo de 3, divida por 3; se termina em 0 ou 5, divida por 5. Só quando nenhum critério funcionar é que você precisa testar 7, 11, 13 com a conta armada. Escrever as divisões numa coluna, com os primos à direita, ajuda a não se perder."
+     ]
+    },
+    {
+     "h": "O que a fatoração revela",
+     "p": [
+      "Com a fatoração dá para contar divisores sem listar um por um. Um divisor de \\(360=2^3\\cdot 3^2\\cdot 5\\) pode ter zero, um, dois ou três fatores 2 (4 opções), zero, um ou dois fatores 3 (3 opções) e zero ou um fator 5 (2 opções). Ao todo, \\(4\\cdot 3\\cdot 2=24\\) divisores. A regra é: some 1 a cada expoente e multiplique.",
+      "A fatoração também mostra se um número é quadrado perfeito: isso acontece quando todos os expoentes são pares. \\(144=2^4\\cdot 3^2\\) é quadrado de \\(2^2\\cdot 3=12\\). Já \\(72=2^3\\cdot 3^2\\) não é, porque o expoente do 2 é ímpar.",
+      "Fatorar números pequenos é fácil; fatorar números com centenas de algarismos é tão difícil que nem os computadores mais rápidos conseguem em tempo razoável. Essa dificuldade é usada para proteger compras e mensagens na internet: a segurança depende de um número enorme que é produto de dois primos gigantes, fácil de montar e quase impossível de desmontar."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[p \\text{ é primo} \\iff D(p)=\\{1,\\,p\\}\\]",
+     "d": "Primo tem exatamente dois divisores; o 1 não é primo e o 2 é o único primo par."
+    },
+    {
+     "f": "\\[360=2^3\\cdot 3^2\\cdot 5\\]",
+     "d": "Fatoração: todo número maior que 1 é produto de primos, de um único jeito."
+    },
+    {
+     "f": "\\[n=p^{a}\\cdot q^{b}\\cdot r^{c}\\ \\Rightarrow\\ \\text{número de divisores}=(a+1)(b+1)(c+1)\\]",
+     "d": "Para contar divisores, some 1 a cada expoente da fatoração e multiplique."
+    },
+    {
+     "f": "\\[\\text{para testar } n, \\text{ basta dividir pelos primos } p \\text{ com } p\\cdot p\\le n\\]",
+     "d": "Se nenhum desses primos divide n, então n é primo."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "O número 91 é primo?",
+     "r": "Testamos os primos com \\(p\\cdot p\\le 91\\): 2, 3, 5 e 7. 91 é ímpar (não divide por 2), a soma \\(9+1=10\\) não é múltiplo de 3, e não termina em 0 ou 5. Mas \\(91\\div 7=13\\), exato. Então \\(91=7\\cdot 13\\) é <b>composto</b>."
+    },
+    {
+     "q": "Fatore o número 84.",
+     "r": "Divida pelo menor primo possível: \\(84\\div 2=42\\), \\(42\\div 2=21\\), \\(21\\div 3=7\\), \\(7\\div 7=1\\). Fatores usados: 2, 2, 3, 7. Resposta: \\(84=2^2\\cdot 3\\cdot 7\\)."
+    },
+    {
+     "q": "Quantos divisores tem 72? Liste todos.",
+     "r": "Passo 1: \\(72\\div 2=36\\), \\(36\\div 2=18\\), \\(18\\div 2=9\\), \\(9\\div 3=3\\), \\(3\\div 3=1\\), logo \\(72=2^3\\cdot 3^2\\). Passo 2: \\((3+1)(2+1)=12\\) divisores. Passo 3 (conferência): 1, 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 72. São 12."
+    }
+   ],
+   "erros": [
+    "Dizer que o 1 é primo. Ele tem um divisor só; primo precisa de exatamente dois.",
+    "Deixar número composto na fatoração, como escrever \\(120=2\\cdot 3\\cdot 4\\cdot 5\\). O 4 não é primo: a fatoração correta é \\(2^3\\cdot 3\\cdot 5\\).",
+    "Achar que todo número ímpar é primo. 9, 15, 21, 51 e 91 são ímpares e compostos."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Quais são os números primos entre 20 e 40?",
+     "r": "23, 29, 31 e 37. Os outros ímpares são compostos: \\(21=3\\cdot 7\\), \\(25=5\\cdot 5\\), \\(27=3\\cdot 9\\), \\(33=3\\cdot 11\\), \\(35=5\\cdot 7\\), \\(39=3\\cdot 13\\)."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Fatore o número 60.",
+     "r": "\\(60\\div 2=30\\), \\(30\\div 2=15\\), \\(15\\div 3=5\\), \\(5\\div 5=1\\). Resposta: \\(60=2^2\\cdot 3\\cdot 5\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Fatore 180 e diga quantos divisores ele tem.",
+     "r": "\\(180=2^2\\cdot 3^2\\cdot 5\\). Número de divisores: \\((2+1)(2+1)(1+1)=18\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "O número 113 é primo? Quais primos você precisa testar?",
+     "r": "Como \\(11\\cdot 11=121\\gt 113\\), basta testar 2, 3, 5 e 7. É ímpar; soma 5 (não divide por 3); não termina em 0 ou 5; \\(113\\div 7\\) dá 16 e sobra 1. Logo 113 é primo."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Quantos divisores tem 360? Quantos deles são pares?",
+     "r": "\\(360=2^3\\cdot 3^2\\cdot 5\\): \\(4\\cdot 3\\cdot 2=24\\) divisores. Um divisor par precisa ter pelo menos um fator 2: 3 opções para o 2 (um, dois ou três), 3 para o 3 e 2 para o 5, total \\(3\\cdot 3\\cdot 2=18\\) divisores pares."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Qual é o menor número natural que tem exatamente 6 divisores?",
+     "r": "6 divisores vem de \\((5+1)\\), ou seja \\(p^5\\), ou de \\((2+1)(1+1)\\), ou seja \\(p^2\\cdot q\\). O menor \\(p^5\\) é \\(2^5=32\\); o menor \\(p^2\\cdot q\\) é \\(2^2\\cdot 3=12\\). Resposta: 12 (divisores 1, 2, 3, 4, 6, 12)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Qual destes números é primo?",
+     "alts": [
+      "21",
+      "27",
+      "29",
+      "33",
+      "39"
+     ],
+     "c": 2,
+     "com": "29 só é divisível por 1 e 29. Os outros são múltiplos de 3: \\(21=3\\cdot 7\\), \\(27=3\\cdot 9\\), \\(33=3\\cdot 11\\), \\(39=3\\cdot 13\\). Ser ímpar não basta."
+    },
+    {
+     "q": "Qual é a fatoração do número 120?",
+     "alts": [
+      "\\(2^2\\cdot 3\\cdot 5\\)",
+      "\\(2\\cdot 3\\cdot 4\\cdot 5\\)",
+      "\\(2^3\\cdot 3^2\\)",
+      "\\(2^4\\cdot 3\\cdot 5\\)",
+      "\\(2^3\\cdot 3\\cdot 5\\)"
+     ],
+     "c": 4,
+     "com": "\\(120=8\\cdot 15=2^3\\cdot 3\\cdot 5\\). A pegadinha é \\(2\\cdot 3\\cdot 4\\cdot 5\\): o produto dá 120, mas 4 não é primo, então não é fatoração em primos."
+    },
+    {
+     "q": "Sobre o número 1, é correto afirmar:",
+     "alts": [
+      "não é primo nem composto",
+      "é o menor primo",
+      "é composto",
+      "é primo e par",
+      "tem dois divisores"
+     ],
+     "c": 0,
+     "com": "O 1 tem um único divisor, ele mesmo. Não é primo (precisaria de dois) nem composto (precisaria de mais de dois). O menor primo é o 2."
+    },
+    {
+     "q": "Quantos divisores tem o número \\(2^2\\cdot 5^3\\)?",
+     "alts": [
+      "5",
+      "6",
+      "7",
+      "12",
+      "30"
+     ],
+     "c": 3,
+     "com": "Some 1 a cada expoente e multiplique: \\((2+1)(3+1)=12\\). Quem multiplica os expoentes sem somar 1 chega a 6."
+    },
+    {
+     "q": "Qual é a fatoração do número 143?",
+     "alts": [
+      "143 é primo",
+      "\\(11\\cdot 13\\)",
+      "\\(7\\cdot 21\\)",
+      "\\(3\\cdot 47\\)",
+      "\\(13\\cdot 13\\)"
+     ],
+     "c": 1,
+     "com": "Testando 2, 3, 5, 7 e 11 (pois \\(11\\cdot 11=121\\le 143\\)), o 11 divide: \\(143=11\\cdot 13\\). \\(7\\cdot 21=147\\), \\(3\\cdot 47=141\\) e \\(13\\cdot 13=169\\)."
+    }
+   ],
+   "cards": [
+    {
+     "f": "O que é um número primo?",
+     "v": "Um natural com exatamente dois divisores: 1 e ele mesmo."
+    },
+    {
+     "f": "Qual é o único primo par?",
+     "v": "O 2."
+    },
+    {
+     "f": "Fatoração de 360",
+     "v": "\\(2^3\\cdot 3^2\\cdot 5\\)"
+    },
+    {
+     "f": "Até onde testar para saber se 97 é primo?",
+     "v": "Até o primo 7, pois \\(11\\cdot 11=121\\gt 97\\)."
+    },
+    {
+     "f": "Como contar os divisores pela fatoração?",
+     "v": "Some 1 a cada expoente e multiplique."
+    }
+   ],
+   "le": "Dante, Teláris Matemática 6º ano, capítulo sobre números primos e fatoração.",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Teláris Matemática, 6º ano, Ática, capítulo sobre números primos e decomposição em fatores primos"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 6º ano, Atual, capítulo sobre números primos e decomposição em fatores primos"
+    }
+   ],
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 260\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mdC1k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mdC1p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mdC1o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mdC1b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mdC1g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><rect x=\"70\" y=\"25\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"95\" y=\"51\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">1</text><rect x=\"120\" y=\"25\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"145\" y=\"51\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">2</text><rect x=\"170\" y=\"25\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"195\" y=\"51\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">3</text><rect x=\"220\" y=\"25\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"245\" y=\"51\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">4</text><rect x=\"270\" y=\"25\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"295\" y=\"51\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">5</text><rect x=\"320\" y=\"25\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"345\" y=\"51\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">6</text><rect x=\"370\" y=\"25\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"395\" y=\"51\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">7</text><rect x=\"420\" y=\"25\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"445\" y=\"51\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">8</text><rect x=\"470\" y=\"25\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"495\" y=\"51\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">9</text><rect x=\"520\" y=\"25\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"545\" y=\"51\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">10</text><rect x=\"70\" y=\"65\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"95\" y=\"91\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">11</text><rect x=\"120\" y=\"65\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"145\" y=\"91\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">12</text><rect x=\"170\" y=\"65\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"195\" y=\"91\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">13</text><rect x=\"220\" y=\"65\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"245\" y=\"91\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">14</text><rect x=\"270\" y=\"65\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"295\" y=\"91\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">15</text><rect x=\"320\" y=\"65\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"345\" y=\"91\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">16</text><rect x=\"370\" y=\"65\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"395\" y=\"91\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">17</text><rect x=\"420\" y=\"65\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"445\" y=\"91\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">18</text><rect x=\"470\" y=\"65\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"495\" y=\"91\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">19</text><rect x=\"520\" y=\"65\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"545\" y=\"91\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">20</text><rect x=\"70\" y=\"105\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"95\" y=\"131\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">21</text><rect x=\"120\" y=\"105\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"145\" y=\"131\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">22</text><rect x=\"170\" y=\"105\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"195\" y=\"131\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">23</text><rect x=\"220\" y=\"105\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"245\" y=\"131\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">24</text><rect x=\"270\" y=\"105\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"295\" y=\"131\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">25</text><rect x=\"320\" y=\"105\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"345\" y=\"131\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">26</text><rect x=\"370\" y=\"105\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"395\" y=\"131\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">27</text><rect x=\"420\" y=\"105\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"445\" y=\"131\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">28</text><rect x=\"470\" y=\"105\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"495\" y=\"131\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">29</text><rect x=\"520\" y=\"105\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"545\" y=\"131\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">30</text><rect x=\"70\" y=\"145\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"95\" y=\"171\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">31</text><rect x=\"120\" y=\"145\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"145\" y=\"171\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">32</text><rect x=\"170\" y=\"145\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"195\" y=\"171\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">33</text><rect x=\"220\" y=\"145\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"245\" y=\"171\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">34</text><rect x=\"270\" y=\"145\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"295\" y=\"171\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">35</text><rect x=\"320\" y=\"145\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"345\" y=\"171\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">36</text><rect x=\"370\" y=\"145\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"395\" y=\"171\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">37</text><rect x=\"420\" y=\"145\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"445\" y=\"171\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">38</text><rect x=\"470\" y=\"145\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"495\" y=\"171\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">39</text><rect x=\"520\" y=\"145\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"545\" y=\"171\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">40</text><rect x=\"70\" y=\"185\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"95\" y=\"211\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">41</text><rect x=\"120\" y=\"185\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"145\" y=\"211\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">42</text><rect x=\"170\" y=\"185\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"195\" y=\"211\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">43</text><rect x=\"220\" y=\"185\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"245\" y=\"211\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">44</text><rect x=\"270\" y=\"185\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"295\" y=\"211\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">45</text><rect x=\"320\" y=\"185\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"345\" y=\"211\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">46</text><rect x=\"370\" y=\"185\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"395\" y=\"211\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">47</text><rect x=\"420\" y=\"185\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"445\" y=\"211\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">48</text><rect x=\"470\" y=\"185\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"495\" y=\"211\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">49</text><rect x=\"520\" y=\"185\" width=\"50\" height=\"40\" rx=\"0\" stroke=\"#1B1726\" stroke-width=\"0.8\" fill=\"none\"/><text x=\"545\" y=\"211\" font-size=\"14\" fill=\"#9A96A3\" text-anchor=\"middle\">50</text><circle cx=\"80\" cy=\"243\" r=\"5\" fill=\"#8762F3\"/><text x=\"92\" y=\"248\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">primos (15 entre 1 e 50)</text><text x=\"300\" y=\"248\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"start\">cinza: compostos (riscados); o 1 não é primo</text></svg>",
+     "leg": "Crivo de Eratóstenes de 1 a 50: depois de riscar os múltiplos de 2, 3, 5 e 7, sobram os 15 primos em roxo."
+    },
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 340\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mdC2k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mdC2p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mdC2o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mdC2b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mdC2g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><text x=\"220\" y=\"40\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">360</text><line x1=\"212\" y1=\"45\" x2=\"168\" y2=\"76\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><line x1=\"224\" y1=\"45\" x2=\"263\" y2=\"76\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><circle cx=\"160\" cy=\"90\" r=\"15\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"160\" y=\"95\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">2</text><text x=\"265\" y=\"95\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">180</text><line x1=\"257\" y1=\"100\" x2=\"213\" y2=\"131\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><line x1=\"269\" y1=\"100\" x2=\"308\" y2=\"131\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><circle cx=\"205\" cy=\"145\" r=\"15\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"205\" y=\"150\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">2</text><text x=\"310\" y=\"150\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">90</text><line x1=\"302\" y1=\"155\" x2=\"258\" y2=\"186\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><line x1=\"314\" y1=\"155\" x2=\"353\" y2=\"186\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><circle cx=\"250\" cy=\"200\" r=\"15\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"250\" y=\"205\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">2</text><text x=\"355\" y=\"205\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">45</text><line x1=\"347\" y1=\"210\" x2=\"303\" y2=\"241\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><line x1=\"359\" y1=\"210\" x2=\"398\" y2=\"241\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><circle cx=\"295\" cy=\"255\" r=\"15\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"295\" y=\"260\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">3</text><text x=\"400\" y=\"260\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">15</text><line x1=\"392\" y1=\"265\" x2=\"348\" y2=\"296\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><line x1=\"404\" y1=\"265\" x2=\"443\" y2=\"296\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><circle cx=\"340\" cy=\"310\" r=\"15\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"340\" y=\"315\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">3</text><circle cx=\"445\" cy=\"310\" r=\"15\" stroke=\"#8762F3\" stroke-width=\"1.3\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"445\" y=\"315\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">5</text><text x=\"500\" y=\"120\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">360 = 2·2·2·3·3·5</text><text x=\"500\" y=\"150\" font-size=\"15\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">= 2³ · 3² · 5</text><text x=\"500\" y=\"190\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">círculo = número primo</text><text x=\"500\" y=\"210\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">(a árvore para nele)</text></svg>",
+     "leg": "Árvore de fatores de 360: cada galho separa um primo (no círculo) até o último número também ser primo."
+    }
+   ],
+   "id": 109
+  },
+  {
+   "t": "MMC e MDC",
+   "tema": "MMC e MDC",
+   "min": 20,
+   "intro": "Quando duas coisas se repetem em ritmos diferentes, em que momento elas voltam a coincidir? E qual é o maior pedaço que cabe certinho em dois comprimentos diferentes? As respostas são o MMC e o MDC.",
+   "secoes": [
+    {
+     "h": "O MMC: o primeiro encontro dos múltiplos",
+     "p": [
+      "Uma pessoa toma um remédio a cada 6 horas e outro a cada 8 horas. Ela tomou os dois juntos à meia-noite. Quando vai tomar os dois juntos de novo? Os horários do primeiro remédio são múltiplos de 6 (0, 6, 12, 18, 24, 30…) e os do segundo são múltiplos de 8 (0, 8, 16, 24, 32…). O primeiro número que aparece nas duas listas, sem contar o zero, é 24. Ela toma os dois juntos depois de 24 horas.",
+      "Esse número é o <b>mínimo múltiplo comum</b>, o MMC: o menor número, maior que zero, que é múltiplo dos dois ao mesmo tempo. Escrevemos \\(\\operatorname{mmc}(6, 8)=24\\). Depois dele, os encontros se repetem nos múltiplos do MMC: 48, 72, 96…",
+      "O MMC é sempre maior ou igual ao maior dos números. Ele é igual ao maior quando um número já é múltiplo do outro: \\(\\operatorname{mmc}(4, 12)=12\\). E vale no máximo o produto dos dois: \\(\\operatorname{mmc}(6, 8)=24\\), que é menor que \\(6\\cdot 8=48\\), porque 6 e 8 têm o fator 2 em comum.",
+      "Com três números a ideia é a mesma. Se três alarmes tocam a cada 4, 6 e 10 minutos, eles voltam a tocar juntos no primeiro número que é múltiplo dos três. Os múltiplos de 10 são 10, 20, 30, 40, 50, 60…; o primeiro que também é múltiplo de 4 e de 6 é 60. Então \\(\\operatorname{mmc}(4, 6, 10)=60\\) minutos."
+     ]
+    },
+    {
+     "h": "O MDC: o maior divisor que os dois aceitam",
+     "p": [
+      "Agora o problema contrário. Você tem duas fitas, uma de 12 metros e outra de 18 metros, e quer cortar as duas em pedaços todos iguais, do maior tamanho possível, sem sobrar fita. O tamanho do pedaço tem de dividir 12 e também 18. Os divisores de 12 são 1, 2, 3, 4, 6, 12; os de 18 são 1, 2, 3, 6, 9, 18. Os comuns são 1, 2, 3 e 6, e o maior é 6.",
+      "Esse é o <b>máximo divisor comum</b>, o MDC: \\(\\operatorname{mdc}(12, 18)=6\\). Com pedaços de 6 metros, a fita de 12 vira 2 pedaços e a de 18 vira 3. O MDC é sempre menor ou igual ao menor dos números, porque nenhum divisor passa do número que ele divide.",
+      "Quando o MDC de dois números é 1, dizemos que eles são <b>primos entre si</b>: não têm nenhum fator em comum. É o caso de 8 e 15. Nenhum dos dois precisa ser primo para isso. E para números primos entre si o MMC é simplesmente o produto: \\(\\operatorname{mmc}(8, 15)=120\\).",
+      "Também existe MDC de três ou mais números: é o maior número que divide todos ao mesmo tempo. Para 12, 18 e 30, os divisores comuns são 1, 2, 3 e 6, então o MDC é 6. Se um dos números divide os outros, ele mesmo é o MDC: \\(\\operatorname{mdc}(5, 15, 40)=5\\)."
+     ]
+    },
+    {
+     "h": "O jeito rápido: pela fatoração",
+     "p": [
+      "Fazer listas funciona com números pequenos, mas fica cansativo com números maiores. Com a fatoração fica bem mais rápido. Fatore 60 e 72: \\(60=2^2\\cdot 3\\cdot 5\\) e \\(72=2^3\\cdot 3^2\\). Para o <b>MDC</b>, pegue só os primos que aparecem nos dois, com o <b>menor</b> expoente: \\(2^2\\cdot 3=12\\). Para o <b>MMC</b>, pegue todos os primos que aparecem, com o <b>maior</b> expoente: \\(2^3\\cdot 3^2\\cdot 5=360\\).",
+      "A figura ajuda a lembrar. Coloque os fatores de cada número num círculo, com os comuns na parte do meio. O MDC é o produto do meio; o MMC é o produto de tudo o que aparece, contando cada fator comum uma vez só.",
+      "Daí sai uma propriedade útil para dois números: \\(\\operatorname{mdc}(a,b)\\cdot\\operatorname{mmc}(a,b)=a\\cdot b\\). Confira: \\(12\\cdot 360=4320\\) e \\(60\\cdot 72=4320\\). Se você já achou um dos dois, a divisão dá o outro.",
+      "Atenção: essa propriedade vale para dois números, não para três. Para 2, 3 e 4, o MDC é 1 e o MMC é 12, mas o produto dos três é 24. Com três ou mais números, calcule cada um separadamente pela fatoração."
+     ]
+    },
+    {
+     "h": "Dispositivo prático e o algoritmo de Euclides",
+     "p": [
+      "Muitos livros usam a <b>fatoração simultânea</b>: escreva os números lado a lado e divida pelos primos 2, 3, 5… Cada primo divide os números que puder, e os outros descem iguais. O produto de todos os primos usados é o MMC. Os primos que dividiram todos os números ao mesmo tempo, multiplicados, dão o MDC.",
+      "Para o MDC existe ainda um método muito antigo e muito rápido, o <b>algoritmo de Euclides</b>. Divida o maior pelo menor, depois divida o divisor pelo resto, e repita até o resto dar zero. O último resto diferente de zero é o MDC. Para 84 e 36: \\(84=2\\cdot 36+12\\) e \\(36=3\\cdot 12+0\\). Logo \\(\\operatorname{mdc}(84, 36)=12\\).",
+      "O algoritmo funciona porque todo número que divide 84 e 36 também divide o resto 12, e vice-versa. Assim, trocar o par (84, 36) pelo par (36, 12) não muda o MDC, só deixa os números menores. É o mesmo método que computadores e calculadoras usam até hoje.",
+      "O método de Euclides brilha com números grandes, difíceis de fatorar. Para 391 e 299: \\(391=1\\cdot 299+92\\), \\(299=3\\cdot 92+23\\) e \\(92=4\\cdot 23+0\\). Em três divisões descobrimos que o MDC é 23, sem precisar saber que \\(391=17\\cdot 23\\) e \\(299=13\\cdot 23\\)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[\\operatorname{mmc}:\\ \\text{todos os primos, maior expoente}\\qquad \\operatorname{mdc}:\\ \\text{primos comuns, menor expoente}\\]",
+     "d": "Regra para calcular MMC e MDC a partir da fatoração."
+    },
+    {
+     "f": "\\[\\operatorname{mdc}(a,b)\\cdot\\operatorname{mmc}(a,b)=a\\cdot b\\]",
+     "d": "Para dois números, o produto do MDC pelo MMC é igual ao produto dos números."
+    },
+    {
+     "f": "\\[\\operatorname{mdc}(a,b)=1\\ \\Rightarrow\\ \\operatorname{mmc}(a,b)=a\\cdot b\\]",
+     "d": "Números primos entre si: o MMC é o próprio produto."
+    },
+    {
+     "f": "\\[\\operatorname{mdc}(a,b)=\\operatorname{mdc}(b,r),\\ \\ r=\\text{resto de } a\\div b\\]",
+     "d": "Algoritmo de Euclides: troque o par pelo divisor e o resto até o resto zerar."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule o MMC de 4 e 6 pela lista de múltiplos.",
+     "r": "Múltiplos de 4: 0, 4, 8, 12, 16, 20, 24… Múltiplos de 6: 0, 6, 12, 18, 24… O primeiro comum depois do zero é 12. Resposta: \\(\\operatorname{mmc}(4, 6)=12\\)."
+    },
+    {
+     "q": "Calcule o MDC de 24 e 36 de dois jeitos.",
+     "r": "Pelos divisores: \\(D(24)=\\{1,2,3,4,6,8,12,24\\}\\) e \\(D(36)=\\{1,2,3,4,6,9,12,18,36\\}\\); o maior comum é 12. Pela fatoração: \\(24=2^3\\cdot 3\\) e \\(36=2^2\\cdot 3^2\\); primos comuns com o menor expoente: \\(2^2\\cdot 3=12\\). Os dois jeitos dão \\(\\operatorname{mdc}(24, 36)=12\\)."
+    },
+    {
+     "q": "Calcule o MMC e o MDC de 60 e 72 e confira com a propriedade do produto.",
+     "r": "Passo 1: \\(60=2^2\\cdot 3\\cdot 5\\) e \\(72=2^3\\cdot 3^2\\). Passo 2: MDC = comuns com menor expoente = \\(2^2\\cdot 3=12\\). Passo 3: MMC = todos com maior expoente = \\(2^3\\cdot 3^2\\cdot 5=8\\cdot 9\\cdot 5=360\\). Passo 4: \\(12\\cdot 360=4320=60\\cdot 72\\). Confere."
+    }
+   ],
+   "erros": [
+    "Trocar as regras: usar o maior expoente no MDC ou o menor no MMC. Lembre que o MDC é pequeno (fica no meio, só comuns) e o MMC é grande (junta tudo).",
+    "Responder 0 como MMC. Zero é múltiplo de todos, mas o MMC é o menor múltiplo comum <b>maior que zero</b>.",
+    "Achar que o MMC é sempre o produto dos números. Só é quando eles são primos entre si; \\(\\operatorname{mmc}(6, 8)=24\\), não 48."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\operatorname{mmc}(3, 5)\\).",
+     "r": "3 e 5 são primos entre si, então o MMC é o produto: 15."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\operatorname{mdc}(18, 27)\\).",
+     "r": "\\(18=2\\cdot 3^2\\) e \\(27=3^3\\). Comum: \\(3^2=9\\). Logo \\(\\operatorname{mdc}(18, 27)=9\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\operatorname{mmc}(12, 18, 30)\\).",
+     "r": "\\(12=2^2\\cdot 3\\), \\(18=2\\cdot 3^2\\), \\(30=2\\cdot 3\\cdot 5\\). Todos os primos com o maior expoente: \\(2^2\\cdot 3^2\\cdot 5=180\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\operatorname{mdc}(84, 126)\\).",
+     "r": "\\(84=2^2\\cdot 3\\cdot 7\\) e \\(126=2\\cdot 3^2\\cdot 7\\). Comuns com menor expoente: \\(2\\cdot 3\\cdot 7=42\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Dois números têm MDC igual a 6 e produto igual a 432. Qual é o MMC deles? Dê um exemplo de par que funciona.",
+     "r": "Pela propriedade, \\(\\operatorname{mmc}=432\\div 6=72\\). Exemplo: 18 e 24, pois \\(18\\cdot 24=432\\), \\(\\operatorname{mdc}(18, 24)=6\\) e \\(\\operatorname{mmc}(18, 24)=72\\)."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Use o algoritmo de Euclides para calcular \\(\\operatorname{mdc}(1071, 462)\\).",
+     "r": "\\(1071=2\\cdot 462+147\\); \\(462=3\\cdot 147+21\\); \\(147=7\\cdot 21+0\\). O último resto não nulo é 21. Logo \\(\\operatorname{mdc}(1071, 462)=21\\)."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Quanto vale \\(\\operatorname{mmc}(8, 12)\\)?",
+     "alts": [
+      "4",
+      "24",
+      "48",
+      "96",
+      "20"
+     ],
+     "c": 1,
+     "com": "Múltiplos de 12: 12, 24…; 24 é o primeiro que também é múltiplo de 8. 96 é o produto \\(8\\cdot 12\\), que é comum, mas não é o menor. 4 é o MDC."
+    },
+    {
+     "q": "Quanto vale \\(\\operatorname{mdc}(40, 60)\\)?",
+     "alts": [
+      "10",
+      "5",
+      "120",
+      "20",
+      "2400"
+     ],
+     "c": 3,
+     "com": "\\(40=2^3\\cdot 5\\) e \\(60=2^2\\cdot 3\\cdot 5\\): comuns com menor expoente dão \\(2^2\\cdot 5=20\\). 10 e 5 também são divisores comuns, mas não o maior; 120 é o MMC."
+    },
+    {
+     "q": "Se \\(\\operatorname{mdc}(a, b)=1\\), então podemos afirmar que:",
+     "alts": [
+      "\\(a\\) e \\(b\\) são primos entre si",
+      "\\(a\\) e \\(b\\) são números primos",
+      "\\(a=b\\)",
+      "um dos dois é igual a 1",
+      "\\(\\operatorname{mmc}(a, b)=1\\)"
+     ],
+     "c": 0,
+     "com": "MDC 1 é a definição de primos entre si. Os números não precisam ser primos: \\(\\operatorname{mdc}(8, 15)=1\\), e nem 8 nem 15 são primos."
+    },
+    {
+     "q": "Qual é o MDC de \\(2^3\\cdot 3\\cdot 5^2\\) e \\(2^2\\cdot 3^2\\cdot 7\\)?",
+     "alts": [
+      "\\(2^3\\cdot 3^2\\cdot 5^2\\cdot 7\\)",
+      "\\(2\\cdot 3\\)",
+      "\\(3\\cdot 5\\cdot 7\\)",
+      "\\(2^3\\cdot 3^2\\)",
+      "\\(2^2\\cdot 3\\)"
+     ],
+     "c": 4,
+     "com": "Primos comuns: 2 e 3. Menores expoentes: \\(2^2\\) e \\(3^1\\). MDC \\(=2^2\\cdot 3=12\\). A primeira alternativa é o MMC; \\(2^3\\cdot 3^2\\) usa os maiores expoentes por engano."
+    },
+    {
+     "q": "O MDC de dois números é 15 e o MMC é 90. Um deles é 30. Qual é o outro?",
+     "alts": [
+      "30",
+      "60",
+      "45",
+      "90",
+      "15"
+     ],
+     "c": 2,
+     "com": "\\(\\operatorname{mdc}\\cdot\\operatorname{mmc}=a\\cdot b\\): \\(15\\cdot 90=1350=30\\cdot b\\), então \\(b=45\\). Conferindo: \\(\\operatorname{mdc}(30, 45)=15\\) e \\(\\operatorname{mmc}(30, 45)=90\\)."
+    }
+   ],
+   "cards": [
+    {
+     "f": "O que é o MMC?",
+     "v": "O menor múltiplo comum, maior que zero, de dois ou mais números."
+    },
+    {
+     "f": "O que é o MDC?",
+     "v": "O maior divisor comum de dois ou mais números."
+    },
+    {
+     "f": "MMC pela fatoração",
+     "v": "Todos os primos, com o maior expoente."
+    },
+    {
+     "f": "MDC pela fatoração",
+     "v": "Só os primos comuns, com o menor expoente."
+    },
+    {
+     "f": "O que são números primos entre si?",
+     "v": "Números com \\(\\operatorname{mdc}=1\\), como 8 e 15."
+    }
+   ],
+   "le": "Iezzi, Dolce e Machado, Matemática e Realidade 6º ano, capítulo sobre MMC e MDC.",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Teláris Matemática, 6º ano, Ática, capítulo sobre mínimo múltiplo comum e máximo divisor comum"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 6º ano, Atual, capítulo sobre mínimo múltiplo comum e máximo divisor comum"
+    }
+   ],
+   "figs": [
+    {
+     "s": 0,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 260\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mdD1k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mdD1p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mdD1o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mdD1b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mdD1g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><line x1=\"40\" y1=\"95\" x2=\"610\" y2=\"95\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#mdD1k)\"/><text x=\"40\" y=\"65\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\" font-weight=\"600\">múltiplos de 6</text><line x1=\"50\" y1=\"90\" x2=\"50\" y2=\"100\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"50\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"50\" y=\"117\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">0</text><line x1=\"116\" y1=\"90\" x2=\"116\" y2=\"100\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"116\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"116\" y=\"117\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">6</text><line x1=\"182\" y1=\"90\" x2=\"182\" y2=\"100\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"182\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"182\" y=\"117\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">12</text><line x1=\"248\" y1=\"90\" x2=\"248\" y2=\"100\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"248\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"248\" y=\"117\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">18</text><line x1=\"314\" y1=\"90\" x2=\"314\" y2=\"100\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"314\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"314\" y=\"117\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">24</text><line x1=\"380\" y1=\"90\" x2=\"380\" y2=\"100\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"380\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"380\" y=\"117\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">30</text><line x1=\"446\" y1=\"90\" x2=\"446\" y2=\"100\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"446\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"446\" y=\"117\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">36</text><line x1=\"512\" y1=\"90\" x2=\"512\" y2=\"100\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"512\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"512\" y=\"117\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">42</text><line x1=\"578\" y1=\"90\" x2=\"578\" y2=\"100\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"578\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"578\" y=\"117\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">48</text><line x1=\"40\" y1=\"185\" x2=\"610\" y2=\"185\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#mdD1k)\"/><text x=\"40\" y=\"155\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"start\" font-weight=\"600\">múltiplos de 8</text><line x1=\"50\" y1=\"180\" x2=\"50\" y2=\"190\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"50\" cy=\"185\" r=\"4.5\" fill=\"#E0663F\"/><text x=\"50\" y=\"207\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">0</text><line x1=\"138\" y1=\"180\" x2=\"138\" y2=\"190\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"138\" cy=\"185\" r=\"4.5\" fill=\"#E0663F\"/><text x=\"138\" y=\"207\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">8</text><line x1=\"226\" y1=\"180\" x2=\"226\" y2=\"190\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"226\" cy=\"185\" r=\"4.5\" fill=\"#E0663F\"/><text x=\"226\" y=\"207\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">16</text><line x1=\"314\" y1=\"180\" x2=\"314\" y2=\"190\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"314\" cy=\"185\" r=\"4.5\" fill=\"#E0663F\"/><text x=\"314\" y=\"207\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">24</text><line x1=\"402\" y1=\"180\" x2=\"402\" y2=\"190\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"402\" cy=\"185\" r=\"4.5\" fill=\"#E0663F\"/><text x=\"402\" y=\"207\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">32</text><line x1=\"490\" y1=\"180\" x2=\"490\" y2=\"190\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"490\" cy=\"185\" r=\"4.5\" fill=\"#E0663F\"/><text x=\"490\" y=\"207\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">40</text><line x1=\"578\" y1=\"180\" x2=\"578\" y2=\"190\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"578\" cy=\"185\" r=\"4.5\" fill=\"#E0663F\"/><text x=\"578\" y=\"207\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">48</text><line x1=\"314\" y1=\"103\" x2=\"314\" y2=\"160\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"578\" y1=\"103\" x2=\"578\" y2=\"160\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"314\" y=\"240\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">24 = mmc(6, 8)</text><text x=\"578\" y=\"240\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">48 = 2 · 24</text></svg>",
+     "leg": "Múltiplos de 6 e de 8 lado a lado: o primeiro encontro depois do zero é 24, o MMC; o próximo é 48."
+    },
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mdD2k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mdD2p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mdD2o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mdD2b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mdD2g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><circle cx=\"255\" cy=\"160\" r=\"112\" stroke=\"#8762F3\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.08\"/><circle cx=\"385\" cy=\"160\" r=\"112\" stroke=\"#2E7FC4\" stroke-width=\"1.5\" fill=\"#2E7FC4\" fill-opacity=\"0.08\"/><text x=\"190\" y=\"38\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">60 = 2² · 3 · 5</text><text x=\"450\" y=\"38\" font-size=\"14\" fill=\"#2E7FC4\" text-anchor=\"middle\" font-weight=\"600\">72 = 2³ · 3²</text><text x=\"195\" y=\"168\" font-size=\"18\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">5</text><text x=\"320\" y=\"130\" font-size=\"18\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">2</text><text x=\"320\" y=\"162\" font-size=\"18\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">2</text><text x=\"320\" y=\"194\" font-size=\"18\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">3</text><text x=\"440\" y=\"150\" font-size=\"18\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">2</text><text x=\"440\" y=\"185\" font-size=\"18\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">3</text><text x=\"190\" y=\"292\" font-size=\"13.5\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">meio (comuns): mdc = 2·2·3 = 12</text><text x=\"460\" y=\"292\" font-size=\"13.5\" fill=\"#2E7FC4\" text-anchor=\"middle\" font-weight=\"600\">tudo junto: mmc = 2³·3²·5 = 360</text></svg>",
+     "leg": "Fatores primos de 60 e 72: o meio (fatores comuns) dá o MDC; tudo o que aparece, contado uma vez, dá o MMC."
+    }
+   ],
+   "id": 110
+  },
+  {
+   "t": "Problemas com MMC e MDC",
+   "tema": "MMC e MDC",
+   "min": 22,
+   "intro": "Saber calcular MMC e MDC é metade do trabalho; a outra metade é perceber qual dos dois o problema pede. Nesta aula você aprende a reconhecer cada tipo de situação e a responder exatamente o que foi perguntado.",
+   "secoes": [
+    {
+     "h": "MMC ou MDC? Como reconhecer",
+     "p": [
+      "Problemas de <b>MMC</b> falam de coisas que se repetem em ritmos diferentes e perguntam quando elas voltam a acontecer juntas: ônibus que saem de tempos em tempos, remédios em horários diferentes, luzes que piscam, cometas que voltam. As palavras-chave são “ao mesmo tempo”, “juntos novamente”, “próxima vez”. A resposta é <b>maior ou igual</b> ao maior dos números dados.",
+      "Problemas de <b>MDC</b> falam de repartir ou cortar em partes iguais, do maior tamanho possível, sem sobrar nada: fitas, terrenos em lotes, doces em kits, alunos em grupos. As palavras-chave são “maior possível”, “partes iguais”, “sem sobrar”. A resposta é <b>menor ou igual</b> ao menor dos números dados.",
+      "Esse tamanho da resposta é um ótimo teste. Se o problema fala de duas fitas de 30 e 45 centímetros e você chegou a pedaços de 90 centímetros, alguma coisa deu errada: um pedaço não pode ser maior que a fita. Se dois ônibus passam a cada 12 e 18 minutos e você concluiu que eles se encontram a cada 6 minutos, também errou: em 6 minutos nenhum dos dois passou de novo."
+     ]
+    },
+    {
+     "h": "Problemas de encontro (MMC)",
+     "p": [
+      "Duas linhas de ônibus saem do mesmo ponto às 7h00. A linha A sai a cada 12 minutos e a linha B, a cada 18 minutos. Os horários de A são múltiplos de 12 e os de B, múltiplos de 18, contados a partir das 7h00. Elas voltam a sair juntas depois de \\(\\operatorname{mmc}(12, 18)=36\\) minutos, ou seja, às 7h36, e depois às 8h12, 8h48, de 36 em 36 minutos.",
+      "Com dias da semana acontece o mesmo. Se um time joga a cada 12 dias e hoje é domingo, quando ele joga de novo num domingo? Os jogos caem em múltiplos de 12 dias e os domingos em múltiplos de 7. O primeiro encontro é \\(\\operatorname{mmc}(7, 12)=84\\) dias, ou seja, 12 semanas depois.",
+      "Engrenagens seguem a mesma lógica. Uma engrenagem de 12 dentes gira encaixada numa de 20 dentes. Para as duas voltarem à posição de partida, o número de dentes que passou pelo ponto de contato tem de ser múltiplo de 12 e de 20. O menor é \\(\\operatorname{mmc}(12, 20)=60\\): a pequena dá \\(60\\div 12=5\\) voltas e a grande dá \\(60\\div 20=3\\) voltas.",
+      "Às vezes o problema pede um número que deixa sempre o mesmo resto. Qual é o menor número maior que 1 que, dividido por 4, por 5 e por 6, deixa resto 1? Se tirarmos 1 dele, o resultado é múltiplo de 4, 5 e 6 ao mesmo tempo. O menor é \\(\\operatorname{mmc}(4, 5, 6)=60\\). Então o número procurado é \\(60+1=61\\)."
+     ]
+    },
+    {
+     "h": "Problemas de repartir (MDC)",
+     "p": [
+      "Uma escola tem 48 bombons e 36 balas para montar kits iguais, com o maior número de kits possível e sem sobrar nada. O número de kits tem de dividir 48 e 36, e queremos o maior: \\(\\operatorname{mdc}(48, 36)=12\\) kits. Cada kit leva \\(48\\div 12=4\\) bombons e \\(36\\div 12=3\\) balas.",
+      "Um terreno retangular de 24 m por 40 m vai ser dividido em lotes quadrados iguais, do maior tamanho possível. O lado do quadrado precisa caber um número inteiro de vezes nos 24 m e nos 40 m: o maior lado é \\(\\operatorname{mdc}(24, 40)=8\\) m. Cabem \\(24\\div 8=3\\) quadrados numa direção e \\(40\\div 8=5\\) na outra, total de \\(3\\cdot 5=15\\) lotes.",
+      "Repare que esses dois problemas têm duas perguntas escondidas: o tamanho de cada parte e a quantidade de partes. No primeiro, o MDC já é a quantidade de kits; no segundo, o MDC é o tamanho do lado e a quantidade vem de uma divisão depois. Leia com calma para saber qual das duas o problema quer.",
+      "Às vezes a pergunta é sobre o número de pessoas que recebem os kits. Se 48 bombons e 36 balas vão para crianças, cada uma recebendo a mesma quantidade de cada doce, o maior número de crianças é o próprio MDC, 12. Se o enunciado fixasse 6 crianças, bastaria dividir: 8 bombons e 6 balas para cada uma."
+     ]
+    },
+    {
+     "h": "Um roteiro para não errar",
+     "p": [
+      "Antes de fazer qualquer conta, siga quatro passos. <ul><li>Identifique: o problema fala de repetição e encontro (MMC) ou de repartir em partes iguais (MDC)?</li><li>Calcule, de preferência pela fatoração.</li><li>Traduza: o número encontrado é um tempo, um tamanho ou uma quantidade? Converta para horário, conte as partes.</li><li>Confira: a resposta tem o tamanho esperado e satisfaz o enunciado?</li></ul>",
+      "Vale o cuidado com unidades e horários. Se três remédios são tomados juntos às 6h e se repetem a cada 4, 6 e 8 horas, o MMC é 24 horas, e a resposta não é “24”, e sim “às 6h do dia seguinte”. Se o MMC desse 90 minutos a partir das 7h40, a resposta seria 9h10.",
+      "Por fim, desconfie de respostas fáceis demais. Somar ou multiplicar os números do enunciado quase nunca é a resposta. O produto é um múltiplo comum, mas só é o menor quando os números são primos entre si. Fazer a conferência no fim, voltando ao enunciado, é o que separa uma resposta certa de um chute."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[\\text{repete e volta a coincidir}\\ \\Rightarrow\\ \\operatorname{mmc}\\]",
+     "d": "Encontros, horários, voltas: a resposta é maior ou igual ao maior número dado."
+    },
+    {
+     "f": "\\[\\text{divide em partes iguais, maior possível}\\ \\Rightarrow\\ \\operatorname{mdc}\\]",
+     "d": "Cortar, repartir, montar kits: a resposta é menor ou igual ao menor número dado."
+    },
+    {
+     "f": "\\[\\text{número de partes}=\\frac{\\text{total}}{\\text{tamanho de cada parte}}\\]",
+     "d": "Depois de achar o MDC (tamanho), divida para saber quantas partes saem."
+    },
+    {
+     "f": "\\[N=\\operatorname{mmc}(a,b,c)\\cdot k+r\\]",
+     "d": "Números que deixam o mesmo resto r na divisão por a, b e c; o menor deles, maior que r, usa k = 1."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Duas linhas de ônibus saem juntas às 7h00. A linha A sai a cada 12 minutos e a B, a cada 18 minutos. A que horas elas saem juntas de novo?",
+     "r": "Passo 1: repetição e encontro, então é MMC. Passo 2: \\(12=2^2\\cdot 3\\) e \\(18=2\\cdot 3^2\\), logo \\(\\operatorname{mmc}=2^2\\cdot 3^2=36\\). Passo 3: 7h00 + 36 min = <b>7h36</b>. Conferência: \\(36=3\\cdot 12=2\\cdot 18\\)."
+    },
+    {
+     "q": "Há 48 bombons e 36 balas para montar o maior número possível de kits iguais, sem sobrar nada. Quantos kits e o que vai em cada um?",
+     "r": "Passo 1: repartir em partes iguais, o maior possível: MDC. Passo 2: \\(48=2^4\\cdot 3\\) e \\(36=2^2\\cdot 3^2\\), logo \\(\\operatorname{mdc}=2^2\\cdot 3=12\\). Passo 3: 12 kits, cada um com \\(48\\div 12=4\\) bombons e \\(36\\div 12=3\\) balas."
+    },
+    {
+     "q": "Um terreno de 24 m por 40 m será dividido em lotes quadrados iguais, os maiores possíveis. Qual o lado de cada lote e quantos lotes serão?",
+     "r": "Passo 1: o lado tem de dividir 24 e 40 e ser o maior possível: MDC. Passo 2: \\(24=2^3\\cdot 3\\) e \\(40=2^3\\cdot 5\\), logo \\(\\operatorname{mdc}=2^3=8\\) m. Passo 3: \\(24\\div 8=3\\) e \\(40\\div 8=5\\). Passo 4: \\(3\\cdot 5=15\\) lotes de 8 m por 8 m."
+    }
+   ],
+   "erros": [
+    "Usar MDC em problema de encontro (ou MMC em problema de repartir). Teste pelo tamanho: encontro dá resposta maior que os números; repartir dá resposta menor.",
+    "Parar no número e não responder a pergunta: achar MDC = 8 e responder “8 lotes” quando 8 é o lado; ou achar MMC = 36 e não converter em horário.",
+    "Multiplicar os números do enunciado achando que é o MMC. \\(12\\cdot 18=216\\) é um múltiplo comum, mas o menor é 36."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Dois faróis piscam, um a cada 4 segundos e outro a cada 6 segundos. Eles acabaram de piscar juntos. Daqui a quantos segundos piscam juntos de novo?",
+     "r": "É encontro: \\(\\operatorname{mmc}(4, 6)=12\\). Daqui a 12 segundos."
+    },
+    {
+     "nivel": "fácil",
+     "q": "Duas fitas, de 30 cm e 45 cm, serão cortadas em pedaços iguais, do maior tamanho possível, sem sobrar. Qual o tamanho de cada pedaço e quantos pedaços saem?",
+     "r": "É repartir: \\(\\operatorname{mdc}(30, 45)=15\\) cm. Pedaços: \\(30\\div 15+45\\div 15=2+3=5\\)."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma pessoa toma três remédios: um a cada 4 horas, outro a cada 6 horas e outro a cada 8 horas. Tomou os três juntos às 6h. Quando vai tomá-los juntos de novo?",
+     "r": "\\(\\operatorname{mmc}(4, 6, 8)=2^3\\cdot 3=24\\) horas. Resposta: às 6h do dia seguinte."
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma engrenagem de 12 dentes está encaixada numa de 20 dentes. Quantas voltas cada uma dá até as duas voltarem à posição inicial?",
+     "r": "Dentes que passam: \\(\\operatorname{mmc}(12, 20)=60\\). A pequena dá \\(60\\div 12=5\\) voltas e a grande, \\(60\\div 20=3\\) voltas."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Uma escola tem entre 100 e 150 alunos. Quando eles se organizam em grupos de 6, de 8 ou de 9, sempre sobram 2 alunos. Quantos alunos tem a escola?",
+     "r": "Tirando os 2 que sobram, o número é múltiplo de 6, 8 e 9: múltiplo de \\(\\operatorname{mmc}(6, 8, 9)=2^3\\cdot 3^2=72\\). Múltiplos: 72, 144, 216… Somando 2: 74, 146, 218… Só 146 está entre 100 e 150. Conferência: 146 dividido por 6, 8 e 9 deixa resto 2."
+    },
+    {
+     "nivel": "difícil",
+     "q": "Um terreno retangular de 60 m por 84 m vai ser cercado por árvores plantadas com a mesma distância entre elas, a maior possível, com uma árvore em cada canto. Quantas árvores serão plantadas?",
+     "r": "A distância tem de dividir 60 e 84: \\(\\operatorname{mdc}(60, 84)=12\\) m. Perímetro: \\(2\\cdot(60+84)=288\\) m. Num contorno fechado, o número de árvores é igual ao número de espaços: \\(288\\div 12=24\\) árvores."
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Dois corredores dão voltas numa pista: um completa a volta em 6 minutos e o outro em 10 minutos. Eles largam juntos. Depois de quanto tempo passam juntos pela largada de novo?",
+     "alts": [
+      "16 min",
+      "60 min",
+      "2 min",
+      "4 min",
+      "30 min"
+     ],
+     "c": 4,
+     "com": "É encontro: \\(\\operatorname{mmc}(6, 10)=30\\) min. 60 é o produto (um múltiplo comum, mas não o primeiro); 2 é o MDC."
+    },
+    {
+     "q": "Com 18 cadernos e 24 canetas, quer-se montar o maior número possível de kits iguais, sem sobrar nada. Quantos kits?",
+     "alts": [
+      "3",
+      "6",
+      "72",
+      "12",
+      "42"
+     ],
+     "c": 1,
+     "com": "É repartir: \\(\\operatorname{mdc}(18, 24)=6\\) kits, cada um com 3 cadernos e 4 canetas. 72 é o MMC e 42 é a soma."
+    },
+    {
+     "q": "Qual destas situações se resolve com o MDC?",
+     "alts": [
+      "Saber quando dois alarmes vão tocar juntos de novo",
+      "Descobrir o próximo ano em que dois cometas aparecem juntos",
+      "Achar quando dois ônibus saem juntos outra vez",
+      "Cortar duas tábuas em pedaços iguais, os maiores possíveis",
+      "Descobrir quando três remédios serão tomados juntos"
+     ],
+     "c": 3,
+     "com": "Cortar em partes iguais e do maior tamanho é MDC. Todas as outras são de repetição e encontro, ou seja, MMC."
+    },
+    {
+     "q": "Um cometa A passa perto da Terra a cada 12 anos e um cometa B a cada 30 anos. Os dois passaram em 2020. Em que ano passarão juntos de novo?",
+     "alts": [
+      "2080",
+      "2042",
+      "2380",
+      "2140",
+      "2056"
+     ],
+     "c": 0,
+     "com": "\\(\\operatorname{mmc}(12, 30)=60\\) anos; \\(2020+60=2080\\). 2380 usa o produto \\(12\\cdot 30=360\\); 2042 soma \\(12+30\\)."
+    },
+    {
+     "q": "Uma placa de 120 cm por 90 cm será cortada em quadrados iguais, os maiores possíveis, sem sobras. Quantos quadrados serão obtidos?",
+     "alts": [
+      "30",
+      "4",
+      "12",
+      "7",
+      "10 800"
+     ],
+     "c": 2,
+     "com": "Lado: \\(\\operatorname{mdc}(120, 90)=30\\) cm. Quadrados: \\((120\\div 30)\\cdot(90\\div 30)=4\\cdot 3=12\\). A pegadinha é responder 30, que é o lado, não a quantidade."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Palavras-chave de MMC",
+     "v": "“Juntos de novo”, “ao mesmo tempo”, “próxima vez”."
+    },
+    {
+     "f": "Palavras-chave de MDC",
+     "v": "“Partes iguais”, “maior possível”, “sem sobrar”."
+    },
+    {
+     "f": "Teste de tamanho da resposta",
+     "v": "MMC ≥ maior número; MDC ≤ menor número."
+    },
+    {
+     "f": "Ônibus a cada 12 e 18 min saem juntos às 7h00. Próxima vez?",
+     "v": "7h36, pois \\(\\operatorname{mmc}(12, 18)=36\\)."
+    },
+    {
+     "f": "Depois do MDC, como achar a quantidade de partes?",
+     "v": "Divida cada total pelo MDC (e multiplique, se for área)."
+    }
+   ],
+   "le": "Dante, Teláris Matemática 6º ano, capítulo sobre MMC e MDC e resolução de problemas.",
+   "video": "",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Teláris Matemática, 6º ano, Ática, capítulo sobre MMC e MDC (problemas)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 6º ano, Atual, capítulo sobre MMC e MDC (problemas)"
+    }
+   ],
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 260\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mdE1k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mdE1p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mdE1o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mdE1b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mdE1g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><line x1=\"50\" y1=\"95\" x2=\"600\" y2=\"95\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#mdE1k)\"/><text x=\"50\" y=\"65\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\" font-weight=\"600\">linha A: a cada 12 min</text><circle cx=\"60\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"60\" y=\"117\" font-size=\"12.5\" fill=\"#2A2732\" text-anchor=\"middle\">7h00</text><circle cx=\"144\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"144\" y=\"117\" font-size=\"12.5\" fill=\"#2A2732\" text-anchor=\"middle\">7h12</text><circle cx=\"228\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"228\" y=\"117\" font-size=\"12.5\" fill=\"#2A2732\" text-anchor=\"middle\">7h24</text><circle cx=\"312\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"312\" y=\"117\" font-size=\"12.5\" fill=\"#2A2732\" text-anchor=\"middle\">7h36</text><circle cx=\"396\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"396\" y=\"117\" font-size=\"12.5\" fill=\"#2A2732\" text-anchor=\"middle\">7h48</text><circle cx=\"480\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"480\" y=\"117\" font-size=\"12.5\" fill=\"#2A2732\" text-anchor=\"middle\">8h00</text><circle cx=\"564\" cy=\"95\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"564\" y=\"117\" font-size=\"12.5\" fill=\"#2A2732\" text-anchor=\"middle\">8h12</text><line x1=\"50\" y1=\"185\" x2=\"600\" y2=\"185\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#mdE1k)\"/><text x=\"50\" y=\"155\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"start\" font-weight=\"600\">linha B: a cada 18 min</text><circle cx=\"60\" cy=\"185\" r=\"4.5\" fill=\"#E0663F\"/><text x=\"60\" y=\"207\" font-size=\"12.5\" fill=\"#2A2732\" text-anchor=\"middle\">7h00</text><circle cx=\"186\" cy=\"185\" r=\"4.5\" fill=\"#E0663F\"/><text x=\"186\" y=\"207\" font-size=\"12.5\" fill=\"#2A2732\" text-anchor=\"middle\">7h18</text><circle cx=\"312\" cy=\"185\" r=\"4.5\" fill=\"#E0663F\"/><text x=\"312\" y=\"207\" font-size=\"12.5\" fill=\"#2A2732\" text-anchor=\"middle\">7h36</text><circle cx=\"438\" cy=\"185\" r=\"4.5\" fill=\"#E0663F\"/><text x=\"438\" y=\"207\" font-size=\"12.5\" fill=\"#2A2732\" text-anchor=\"middle\">7h54</text><circle cx=\"564\" cy=\"185\" r=\"4.5\" fill=\"#E0663F\"/><text x=\"564\" y=\"207\" font-size=\"12.5\" fill=\"#2A2732\" text-anchor=\"middle\">8h12</text><line x1=\"312\" y1=\"122\" x2=\"312\" y2=\"172\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"564\" y1=\"122\" x2=\"564\" y2=\"172\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"312\" y=\"240\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">juntas de novo: 7h36 (36 = mmc(12, 18))</text></svg>",
+     "leg": "Partidas das linhas A e B a partir das 7h00: elas só coincidem de 36 em 36 minutos, às 7h36 e às 8h12."
+    },
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 270\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mdE2k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"mdE2p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"mdE2o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"mdE2b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"mdE2g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><rect x=\"190\" y=\"40\" width=\"280\" height=\"168\" rx=\"0\" stroke=\"#8762F3\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.1\"/><line x1=\"246\" y1=\"40\" x2=\"246\" y2=\"208\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"302\" y1=\"40\" x2=\"302\" y2=\"208\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"358\" y1=\"40\" x2=\"358\" y2=\"208\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"414\" y1=\"40\" x2=\"414\" y2=\"208\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"190\" y1=\"96\" x2=\"470\" y2=\"96\" stroke=\"#8762F3\" stroke-width=\"1\"/><line x1=\"190\" y1=\"152\" x2=\"470\" y2=\"152\" stroke=\"#8762F3\" stroke-width=\"1\"/><text x=\"330\" y=\"28\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">40 m</text><text x=\"178\" y=\"129\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"end\" font-weight=\"600\">24 m</text><line x1=\"190\" y1=\"222\" x2=\"246\" y2=\"222\" stroke=\"#E0663F\" stroke-width=\"1.3\" marker-end=\"url(#mdE2o)\" marker-start=\"url(#mdE2o)\"/><text x=\"218\" y=\"242\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"middle\" font-weight=\"600\">8 m</text><text x=\"490\" y=\"110\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"start\" font-weight=\"600\">mdc(24, 40) = 8</text><text x=\"490\" y=\"135\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"start\" font-weight=\"600\">5 × 3 = 15 quadrados</text><text x=\"330\" y=\"262\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">maior quadrado que cabe certinho nos dois lados</text></svg>",
+     "leg": "Terreno de 24 m × 40 m dividido em quadrados de 8 m, o MDC dos lados: 3 fileiras de 5 quadrados."
+    }
+   ],
+   "id": 111
+  }
+ ]
+}

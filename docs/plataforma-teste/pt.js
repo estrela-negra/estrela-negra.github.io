@@ -16,6 +16,15 @@
   // todas as disciplinas, na ordem dos cursos
   var DISC = [];
   ORD.forEach(function (c) { C[c].modulos.forEach(function (m, mi) { DISC.push({ c: c, mi: mi, m: m }); }); });
+  // 17/12 (V16): Escola (Fundamental e Médio) · Faculdade · Astronomia (extra). Matemática e Física são as áreas principais.
+  var ETAPAS = ["escola", "faculdade", "astronomia"], AREAS = ["matematica", "fisica", "observacao"];
+  var ETQ = { escola: { t: "Escola", s: "Ensino Fundamental e Médio", d: "Do 6º ano ao fim do Ensino Médio: contas, frações, equações, funções, física do ENEM." },
+    faculdade: { t: "Faculdade", s: "Graduação em exatas", d: "Pré-cálculo, cálculo, álgebra linear, Física I a IV e o ciclo básico de engenharia." },
+    astronomia: { t: "Astronomia", s: "Trilha extra", d: "Céu, órbitas, estrelas e cosmologia, para quem quer ir além." } };
+  var SEGS = { Fundamental: "Ensino Fundamental · 6º ao 9º ano", "Médio": "Ensino Médio · 1ª a 3ª série" };
+  function etapaDe(m) { return m.etapa || "faculdade"; }
+  DISC.sort(function (a, b) { return ETAPAS.indexOf(etapaDe(a.m)) - ETAPAS.indexOf(etapaDe(b.m)) || AREAS.indexOf(a.c) - AREAS.indexOf(b.c) || a.m.ord - b.m.ord; });
+  function irmasDe(c, mi) { var e = etapaDe(C[c].modulos[mi]); return DISC.filter(function (d) { return d.c === c && etapaDe(d.m) === e; }); }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
@@ -167,6 +176,29 @@
     return '<path class="' + cl + '" d="M' + x1 + " " + y1 + "L" + x2 + " " + y2 + "M" + p(.45) + "L" + x2 + " " + y2 + "L" + p(-.45) + '"/>';
   }
   var CAPA = {
+    // 17/12 (V16): capas das disciplinas da Escola
+    "numeros-naturais-e-as-quatro-operacoes": function () { return '<text class="kt" x="44" y="72">3</text><text class="kt" x="84" y="72">×</text><text class="kt" x="122" y="72">4</text><text class="kt" x="160" y="72">=</text><text class="kt k3t" x="192" y="72">12</text>' + '<path class="k1" d="M40 88H220"/>'; },
+    "multiplos-divisores-e-numeros-primos": function () { var s = "", pr = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]; for (var n = 1; n <= 30; n++) { var x = 36 + ((n - 1) % 10) * 19, y = 34 + Math.floor((n - 1) / 10) * 26; s += pr.indexOf(n) >= 0 ? '<circle class="k3" cx="' + x + '" cy="' + y + '" r="3.4"/>' : '<circle class="k4" cx="' + x + '" cy="' + y + '" r="1.1"/>'; } return s; },
+    "fracoes-e-numeros-decimais": function () { var s = "", r = 38, cx = 90, cy = 60; for (var k = 0; k < 8; k++) { var a = k * Math.PI / 4 - Math.PI / 2, b = a + Math.PI / 4; s += '<path class="' + (k < 3 ? "k5r" : "k1") + '" d="M' + cx + " " + cy + "L" + (cx + r * Math.cos(a)).toFixed(1) + " " + (cy + r * Math.sin(a)).toFixed(1) + "A" + r + " " + r + " 0 0 1 " + (cx + r * Math.cos(b)).toFixed(1) + " " + (cy + r * Math.sin(b)).toFixed(1) + 'Z"/>'; } return s + '<text class="kt" x="150" y="52">3</text><path class="k2" d="M146 60H172"/><text class="kt" x="150" y="86">8</text>'; },
+    "numeros-inteiros-razao-e-proporcao": function () { var s = '<path class="k1" d="M24 70H216"/>'; for (var k = -4; k <= 4; k++) s += '<path class="k1" d="M' + (120 + k * 22) + ' 64V76"/>'; return s + '<circle class="k3" cx="76" cy="70" r="4"/><circle class="k3" cx="164" cy="70" r="4"/><path class="k2" d="M76 58Q120 20 164 58"/><text class="kt sm" x="62" y="100">−2</text><text class="kt sm" x="156" y="100">+2</text>'; },
+    "algebra-expressoes-e-equacoes": function () { return '<path class="k1" d="M120 30V96M70 96H170"/><path class="k2" d="M50 44H190"/><path class="k1" d="M70 44L58 70H82ZM170 44L158 70H182Z"/><text class="kt sm" x="56" y="66">x</text><text class="kt sm" x="156" y="66">7</text>'; },
+    "geometria-do-ensino-fundamental": function () { return '<path class="k2" d="M60 96H180L60 30Z"/><path class="k1" d="M60 86H70V96"/><circle class="k1" cx="170" cy="46" r="22"/><path class="k1" d="M148 46H192"/>'; },
+    "potencias-raizes-e-equacao-do-2o-grau": function () { return '<path class="k1" d="M20 90H220M120 14V110"/><path class="k2" d="' + P(function (x) { return 90 - Math.pow((x - 120) / 30, 2) * 18 + 54; }, 40, 200, 80) + '"/><circle class="k3" cx="69" cy="90" r="3.5"/><circle class="k3" cx="171" cy="90" r="3.5"/>'; },
+    "funcoes": function () { return '<path class="k1" d="M20 96H220M40 14V110"/><path class="k1" d="' + P(function (x) { return 96 - (x - 40) * .4; }, 40, 220, 2) + '"/><path class="k2" d="' + P(function (x) { return 30 + Math.pow((x - 130) / 34, 2) * 14; }, 60, 200, 80) + '"/>'; },
+    "exponencial-e-logaritmo": function () { return '<path class="k1" d="M20 100H220M40 14V110"/><path class="k2" d="' + P(function (x) { return 100 - 4 * Math.exp((x - 40) / 50); }, 40, 205, 80) + '"/><path class="k1 tr" d="' + P(function (x) { return 100 - 22 * Math.log(1 + (x - 40) / 12); }, 41, 220, 80) + '"/>'; },
+    "trigonometria": function () { return '<circle class="k1" cx="70" cy="60" r="36"/><path class="k2" d="M70 60L95.5 34.5V60Z"/><path class="k1" d="M106 60H220"/><path class="k2" d="' + P(function (x) { return 60 - 30 * Math.sin((x - 106) / 18); }, 106, 220, 80) + '"/>'; },
+    "matrizes-determinantes-e-sistemas-lineares": function () { var s = '<path class="k1" d="M70 24H60V96H70M170 24H180V96H170"/>'; for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) s += '<circle class="' + (i === j ? "k3" : "k4") + '" cx="' + (90 + j * 30) + '" cy="' + (38 + i * 22) + '" r="' + (i === j ? 4 : 1.6) + '"/>'; return s; },
+    "geometria-analitica": function () { return '<path class="k1" d="M20 100H220M40 14V110"/><path class="k1" d="M40 100L200 20"/><circle class="k2" cx="150" cy="58" r="28"/><circle class="k3" cx="150" cy="58" r="3"/>'; },
+    "numeros-complexos-e-polinomios": function () { return '<path class="k1" d="M30 64H210M120 14V112"/>' + seta(120, 64, 176, 26, "k2") + '<path class="k1 tr" d="M176 26V64M176 26H120"/><path class="k1" d="M140 64A20 20 0 0 0 136.6 52.9"/><circle class="k3" cx="176" cy="26" r="3.5"/>'; },
+    "ciencias-primeiros-passos-na-fisica": function () { return '<circle class="k1" cx="120" cy="60" r="10"/><ellipse class="k1" cx="120" cy="60" rx="70" ry="22"/><ellipse class="k2" cx="120" cy="60" rx="70" ry="22" transform="rotate(60 120 60)"/><ellipse class="k1" cx="120" cy="60" rx="70" ry="22" transform="rotate(120 120 60)"/><circle class="k3" cx="120" cy="60" r="4"/>'; },
+    "cinematica": function () { var s = '<path class="k1" d="M20 96H220"/>'; for (var k = 0; k < 6; k++) { var x = 30 + k * k * 5.6; s += '<circle class="' + (k === 5 ? "k3" : "k4") + '" cx="' + x + '" cy="80" r="' + (k === 5 ? 6 : 2) + '"/>'; } return s + seta(176, 64, 214, 64, "k2"); },
+    "dinamica-as-leis-de-newton": function () { return '<path class="k1" d="M20 92H220"/><path class="k1" d="M96 52H144V92H96Z"/>' + seta(144, 72, 206, 72, "k2") + seta(96, 72, 50, 72, "k1") + seta(120, 92, 120, 112, "k1"); },
+    "energia-e-quantidade-de-movimento": function () { return '<path class="k1" d="M20 30Q40 100 120 100T220 30"/><circle class="k3" cx="44" cy="58" r="6"/>' + seta(140, 98, 186, 82, "k2"); },
+    "estatica-e-hidrostatica": function () { var s = '<path class="k1" d="M60 30V100H180V30"/><path class="k2" d="M60 52H180"/>'; for (var k = 0; k < 4; k++) s += '<circle class="k4" cx="' + (84 + k * 24) + '" cy="' + (66 + (k % 2) * 16) + '" r="1.6"/>'; return s + '<path class="k1" d="M100 44H140V64H100Z"/>' + seta(120, 64, 120, 34, "k2"); },
+    "termologia": function () { return '<path class="k1" d="M110 22A10 10 0 0 1 130 22V74A18 18 0 1 1 110 74Z"/><path class="k2" d="M120 40V84"/><circle class="k3" cx="120" cy="88" r="9"/><path class="k1" d="M140 34H150M140 50H150M140 66H150"/>'; },
+    "optica-e-ondas": function () { return '<path class="k1" d="M120 16V104"/><path class="k1" d="M20 60H220"/><path class="k2" d="M30 30L120 60L210 84"/><path class="k1" d="' + P(function (x) { return 30 - 6 * Math.sin((x - 30) / 6); }, 30, 110, 60) + '"/>'; },
+    "eletricidade-e-magnetismo": function () { return '<path class="k1" d="M50 30H190V90H50Z"/><path class="k2" d="M90 30L98 22L106 38L114 22L122 38L130 22L138 30"/><path class="k1" d="M44 54V66M56 50V70"/><circle class="k3" cx="190" cy="60" r="7"/>'; },
+    "fisica-moderna-no-ensino-medio": function () { return '<circle class="k3" cx="70" cy="60" r="7"/><circle class="k1" cx="70" cy="60" r="22"/><circle class="k1" cx="70" cy="60" r="38"/>' + '<path class="k2" d="' + P(function (x) { return 60 - 10 * Math.sin((x - 120) / 4); }, 120, 200, 120) + '"/>' + seta(200, 60, 220, 60, "k2"); },
     "fundamentos-de-fisica": function () { var s = ""; for (var i = 0; i < 9; i++) for (var j = 0; j < 4; j++) s += '<circle class="k4" cx="' + (40 + i * 20) + '" cy="' + (30 + j * 20) + '" r=".9"/>';
       return s + seta(60, 90, 170, 34, "k2") + seta(60, 90, 170, 90, "k1") + seta(170, 90, 170, 34, "k1") + '<path class="k1 tr" d="M160 90V80H170"/>'; },
     "mecanica-fisica-i": function () { var s = '<path class="k1" d="M20 100H220"/><path class="k1 tr" d="M30 100Q120 -40 210 100"/>';
@@ -228,11 +260,12 @@
     "galaxias-e-cosmologia": function () { var s = ""; for (var arm = 0; arm < 2; arm++) { var d = ""; for (var t = 0; t <= 9.4; t += .12) { var r = 4 * Math.exp(.3 * t), a = t + arm * Math.PI; d += (t ? "L" : "M") + (120 + r * Math.cos(a)).toFixed(1) + " " + (60 + .5 * r * Math.sin(a)).toFixed(1); } s += '<path class="' + (arm ? "k1" : "k2") + '" d="' + d + '"/>'; }
       return s + '<circle class="k3" cx="120" cy="60" r="5"/>'; }
   };
+  var ITENS_V13 = ["fundamentos-de-fisica", "geometria-plana-e-espacial", "combinatoria-probabilidade-e-sequencias"];  // 17/12: disciplinas da Escola com objeto ilustrado
   function capa(c, mi, larga) {
     var m = C[c].modulos[mi], h = 0; for (var i = 0; i < m.slug.length; i++) h = (h * 31 + m.slug.charCodeAt(i)) >>> 0;
     var ceu = ""; for (var k = 0; k < 22; k++) { h = (h * 1103515245 + 12345) >>> 0; var x = h % 240; h = (h * 1103515245 + 12345) >>> 0; ceu += '<circle class="k4" cx="' + x + '" cy="' + (h % 120) + '" r="' + (k % 5 ? .5 : .9) + '" opacity="' + (k % 3 ? .35 : .7) + '"/>'; }
     var desenho = (CAPA[m.slug] || CAPA["galaxias-e-cosmologia"])();
-    return '<div class="capa' + (larga ? " larga" : "") + '"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + ceu + desenho + '</svg><img class="capa-obj" src="' + R + "personagens/itens/" + m.slug + '.webp" alt="" loading="lazy" decoding="async"><span class="capa-n">' + esc(C[c].sigla) + " · " + ("0" + (mi + 1)).slice(-2) + "</span></div>";
+    return '<div class="capa' + (larga ? " larga" : "") + '"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + ceu + desenho + '</svg>' + (m.etapa === "escola" && ITENS_V13.indexOf(m.slug) < 0 ? "" : '<img class="capa-obj" src="' + R + "personagens/itens/" + m.slug + '.webp" alt="" loading="lazy" decoding="async">') + '<span class="capa-n">' + esc(C[c].sigla) + " · " + ("0" + (irmasDe(c, mi).map(function (d) { return d.mi; }).indexOf(mi) + 1)).slice(-2) + "</span></div>";
   }
   function capaCurso(c) {
     var p = C[c].pontos, f = ST ? feitas(c) : [], s = "", h = 7;
@@ -246,36 +279,58 @@
     var c = d.c, m = d.m, f = eu ? discFeitas(c, d.mi) : 0, pct = Math.round(100 * f / m.n), aulas = C[c].aulas.slice(m.ini - 1, m.ini - 1 + m.n);
     var q = norm([m.t, m.nivel, C[c].area, C[c].nome].concat(aulas.map(function (a) { return a[0]; })).join(" "));
     var min = aulas.reduce(function (s, a) { return s + a[1]; }, 0);
-    return '<a class="disc a-' + c + '" href="' + discUrl(c, d.mi) + '" data-q="' + esc(q) + '" data-c="' + c + '">' + capa(c, d.mi) + '<span class="niv">' + esc(m.nivel) + "</span>"
+    return '<a class="disc a-' + c + '" href="' + discUrl(c, d.mi) + '" data-q="' + esc(q) + '" data-c="' + c + '" data-e="' + etapaDe(m) + '">' + capa(c, d.mi) + '<span class="niv">' + esc(m.nivel) + "</span>"
       + "<b>" + esc(m.t) + '</b><small class="disc-m">' + pl(m.n, "aula") + " · " + dur(min) + '</small><span class="achou"></span>'
       + '<div class="disc-f"><div class="p"><i style="width:' + pct + '%"></i></div><span>' + (f === m.n ? "Concluída" : f ? f + "/" + m.n : "Começar →") + "</span></div></a>";
   }
-  function catalogo(titulo) {
-    var h = '<section class="cat" id="catalogo"><div class="cat-cab"><div><h2>' + titulo + '</h2><p>' + DISC.length + " disciplinas em " + ORD.length + ' áreas, do básico ao fim da graduação.</p></div>'
-      + '<label class="busca"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca" placeholder="Buscar disciplina ou aula" autocomplete="off"></label></div>'
-      + '<div class="filtros" role="tablist"><button class="on" data-filtro="">Todas <small>' + DISC.length + "</small></button>" + ORD.map(function (c) { return '<button data-filtro="' + c + '" class="a-' + c + '"><i class="dot"></i>' + esc(C[c].area) + " <small>" + C[c].modulos.length + "</small></button>"; }).join("") + "</div>";
-    ORD.forEach(function (c) {
-      h += '<div class="cat-area a-' + c + '" data-area="' + c + '"><h3><i class="dot"></i>' + esc(C[c].nome) + "<small>" + pl(C[c].modulos.length, "disciplina") + " · " + pl(C[c].aulas.length, "aula") + '</small></h3><div class="discs">'
-        + DISC.filter(function (d) { return d.c === c; }).map(cardDisc).join("") + "</div></div>";
+  function catalogo(titulo, e0) {
+    e0 = ETQ[e0] ? e0 : "escola";
+    var h = '<section class="cat v16" id="catalogo"><div class="cat-cab"><div><h2>' + titulo + '</h2><p>Escolha onde você está nos estudos. Dentro de cada etapa, as aulas estão separadas por Matemática e Física, na ordem em que a escola e a faculdade ensinam.</p></div>'
+      + '<label class="busca"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca" placeholder="Buscar assunto: fração, derivada, Newton…" autocomplete="off"></label></div>'
+      + '<div class="etapas" role="tablist">' + ETAPAS.map(function (e) {
+        var ds = DISC.filter(function (d) { return etapaDe(d.m) === e; }), na = ds.reduce(function (s_, d) { return s_ + d.m.n; }, 0);
+        return '<button class="et et-' + e + (e === e0 ? " on" : "") + '" data-etapa="' + e + '" role="tab"><span class="rot">' + esc(ETQ[e].s) + "</span><b>" + esc(ETQ[e].t) + "</b><small>" + esc(ETQ[e].d) + "</small><em>" + pl(ds.length, "disciplina") + " · " + pl(na, "aula") + "</em></button>";
+      }).join("") + "</div>"
+      + '<div class="filtros" role="tablist"><button class="on" data-filtro="">Matemática e Física</button><button data-filtro="matematica" class="a-matematica"><i class="dot"></i>Matemática</button><button data-filtro="fisica" class="a-fisica"><i class="dot"></i>Física</button></div>';
+    ETAPAS.forEach(function (e) {
+      h += '<div class="cat-etapa" data-etapa="' + e + '"' + (e === e0 ? "" : " hidden") + ">";
+      AREAS.forEach(function (c) {
+        var ds = DISC.filter(function (d) { return d.c === c && etapaDe(d.m) === e; }); if (!ds.length) return;
+        var na = ds.reduce(function (s_, d) { return s_ + d.m.n; }, 0);
+        h += '<div class="cat-area a-' + c + '" data-area="' + c + '"><h3><i class="dot"></i>' + esc(C[c].area) + (e === "escola" ? " na escola" : e === "faculdade" ? " na faculdade" : "") + "<small>" + pl(ds.length, "disciplina") + " · " + pl(na, "aula") + "</small></h3>";
+        if (e === "escola") ["Fundamental", "Médio"].forEach(function (sg) { var dd = ds.filter(function (d) { return d.m.seg === sg; }); if (dd.length) h += '<div class="cat-seg"><h4>' + esc(SEGS[sg]) + '</h4><div class="discs">' + dd.map(cardDisc).join("") + "</div></div>"; });
+        else h += '<div class="cat-seg"><div class="discs">' + ds.map(cardDisc).join("") + "</div></div>";
+        h += "</div>";
+      });
+      h += "</div>";
     });
-    return h + '<p class="vazio cat-nada" hidden>Nada encontrado. Tente outra palavra.</p></section>';
+    return h + '<p class="vazio cat-nada" hidden>Nada encontrado. Tente outra palavra.</p><a class="cat-ex" href="' + R + 'exercicios/"><span class="rot">Quer só treinar?</span><b>Exercícios por assunto</b><small>Blocos como Multiplicação, Frações, Funções, Leis de Newton… com resolução.</small><i>→</i></a></section>';
   }
   function filtra() {
     var inp = document.getElementById("pt-busca"); if (!inp) return;
-    var q = norm(inp.value.trim()), on = document.querySelector(".filtros .on"), fc = on ? on.getAttribute("data-filtro") : "", vis = 0;
-    document.querySelectorAll(".cat-area").forEach(function (sec) {
-      var n = 0, c = sec.getAttribute("data-area");
-      sec.querySelectorAll(".disc").forEach(function (el) {
-        var ok = (!fc || fc === c) && (!q || el.getAttribute("data-q").indexOf(q) >= 0), achou = el.querySelector(".achou");
-        el.hidden = !ok; if (ok) n++;
-        achou.textContent = "";
-        if (ok && q && norm(el.querySelector("b").textContent).indexOf(q) < 0) {
-          var d = DISC.filter(function (x) { return discUrl(x.c, x.mi) === el.getAttribute("href"); })[0];
-          var hit = d && C[d.c].aulas.slice(d.m.ini - 1, d.m.ini - 1 + d.m.n).filter(function (a) { return norm(a[0]).indexOf(q) >= 0; })[0];
-          if (hit) achou.textContent = "Aula: " + hit[0];
-        }
+    var q = norm(inp.value.trim()), on = document.querySelector(".filtros .on"), fc = on ? on.getAttribute("data-filtro") : "", eo = document.querySelector(".etapas .on"), et = eo ? eo.getAttribute("data-etapa") : "escola", vis = 0;
+    document.querySelector(".cat .filtros").hidden = !q && et === "astronomia";
+    document.querySelectorAll(".cat-etapa").forEach(function (ce) {
+      var e = ce.getAttribute("data-etapa"), ne = 0;
+      ce.querySelectorAll(".cat-area").forEach(function (sec) {
+        var n = 0, c = sec.getAttribute("data-area");
+        sec.querySelectorAll(".cat-seg").forEach(function (sg) {
+          var ns = 0;
+          sg.querySelectorAll(".disc").forEach(function (el) {
+            var ok = (q ? true : e === et) && (!fc || fc === c || c === "observacao") && (!q || el.getAttribute("data-q").indexOf(q) >= 0), achou = el.querySelector(".achou");
+            el.hidden = !ok; if (ok) ns++;
+            achou.textContent = "";
+            if (ok && q && norm(el.querySelector("b").textContent).indexOf(q) < 0) {
+              var d = DISC.filter(function (x) { return discUrl(x.c, x.mi) === el.getAttribute("href"); })[0];
+              var hit = d && C[d.c].aulas.slice(d.m.ini - 1, d.m.ini - 1 + d.m.n).filter(function (a) { return norm(a[0]).indexOf(q) >= 0; })[0];
+              if (hit) achou.textContent = "Aula: " + hit[0];
+            }
+          });
+          sg.hidden = !ns; n += ns;
+        });
+        sec.hidden = !n; ne += n;
       });
-      sec.hidden = !n; vis += n;
+      ce.hidden = !ne; ce.classList.toggle("busca-on", !!q); vis += ne;
     });
     document.querySelector(".cat-nada").hidden = vis > 0;
   }
@@ -416,10 +471,10 @@
       var ak = QS.get("aula");
       if (ak && b[ak]) return roda(b[ak].q.map(function (q) { return { k: ak, q: q }; }), "tutorado", "Questões · " + aulaNome(ak));
       var o = LS(), u = ultimaFeita(), tot = 0; for (var k in b) tot += b[k].q.length;
-      var h = '<div class="pt-topo"><div><h2>Banco de questões</h2><p>' + tot + " questões de múltipla escolha, com comentário. Monte um exame: escolha o modo, as disciplinas e quantas questões.</p></div></div>";
+      var h = '<div class="pt-topo"><div><h2>Simulados</h2><p>' + tot + ' questões de múltipla escolha, com comentário. Monte um simulado: escolha o modo, as disciplinas e quantas questões. Para treinar um assunto só, use <a href="' + R + 'exercicios/">Exercícios por assunto</a>.</p></div></div>';
       if (u && b[u]) h += '<a class="continua" href="?aula=' + u + '"><span class="cont-play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg></span><div><span class="rot">Continue no seu plano de questões</span><b>Questões de ' + esc(aulaNome(u)) + "</b><small>" + b[u].q.length + " questões · " + b[u].q.length * 2 + ' min</small></div><span class="seta">→</span></a>';
       h += '<div class="exame"><div><h3 class="sub">Configuração do exame</h3><div class="modos"><button class="modo on" data-modo="tutorado"><b>Tutorado</b><small>Você vê a resposta e o comentário logo após cada questão.</small></button><button class="modo" data-modo="simulado"><b>Simulado</b><small>Sem feedback durante o bloco; a correção sai no final, como na prova.</small></button></div>'
-        + '<h3 class="sub">Disciplinas <small><label><input type="checkbox" id="so-estudadas"' + (u ? " checked" : "") + "> só aulas que já estudei</label></small></h3><div class=\"chips\">" + DISC.map(function (d) { return '<button class="chip on a-' + d.c + '" data-disc="' + d.c + ":" + d.mi + '"><i class="dot"></i>' + esc(d.m.t) + "</button>"; }).join("") + "</div></div>"
+        + '<h3 class="sub">Disciplinas <small><label><input type="checkbox" id="so-estudadas"' + (u ? " checked" : "") + "> só aulas que já estudei</label></small></h3><div class=\"chips\">" + ETAPAS.map(function (e) { return '<div class="chips-g"><button class="chip-e" data-qe="' + e + '">' + esc(ETQ[e].t) + " <small>só esta</small></button>" + DISC.filter(function (d) { return etapaDe(d.m) === e; }).map(function (d) { return '<button class="chip on a-' + d.c + '" data-disc="' + d.c + ":" + d.mi + '"><i class="dot"></i>' + esc(d.m.t) + "</button>"; }).join("") + "</div>"; }).join("") + "</div></div>"
         + '<aside class="card seu-ex"><h3>Seu exame</h3><div class="qtd"><button data-qtd="-">−</button><b id="qtd">10</b><button data-qtd="+">+</button></div><small>questões</small><div class="qtd-r">' + [5, 10, 20, 40].map(function (n) { return '<button data-qn="' + n + '"' + (n === 10 ? ' class="on"' : "") + ">" + n + "</button>"; }).join("") + '</div><button class="bt" data-comecar>Começar exame</button></aside></div>';
       if (o.hist.length) h += '<section class="bloco"><div class="bloco-cab"><h3>Exames anteriores</h3></div>' + o.hist.slice(-6).reverse().map(function (x) { return '<div class="hist"><b>' + esc(x.t) + "</b><span>" + x.ok + "/" + x.n + " · " + Math.round(100 * x.ok / x.n) + "%</span><small>" + esc(x.d) + " · " + x.modo + "</small></div>"; }).join("") + "</section>";
       main.innerHTML = h;
@@ -652,30 +707,35 @@
 
   function disciplinas() {
     trilha([["Início", R], ["Disciplinas"]]);
-    main.innerHTML = catalogo("Disciplinas");
-    var f = QS.get("area"); if (f && C[f]) { var b = document.querySelector('[data-filtro="' + f + '"]'); if (b) b.click(); }
+    var f = QS.get("area"), e = QS.get("etapa") || (f === "observacao" ? "astronomia" : "");
+    main.innerHTML = catalogo("Aulas e disciplinas", e);
+    if (f && (f === "matematica" || f === "fisica")) { var b = document.querySelector('[data-filtro="' + f + '"]'); if (b) b.click(); }
+    filtra();
   }
   function livros(c) {
     return '<ul class="livros">' + C[c].livros.map(function (l) { return "<li><b>" + esc(l[0]) + "</b><span>" + esc(l[1]) + " · " + esc(l[2]) + "</span><small>" + esc(l[3]) + "</small></li>"; }).join("") + "</ul>";
   }
   function disciplina() {
     var c = AC, x = C[c], m = x && x.modulos[MI]; if (!m) return erro("Disciplina não encontrada");
-    trilha([["Início", R], ["Disciplinas", R + "disciplinas/"], [m.t]]);
+    var et = etapaDe(m), irm = irmasDe(c, MI), pos = irm.map(function (d) { return d.mi; }).indexOf(MI);
+    trilha([["Início", R], ["Aulas", R + "disciplinas/"], [ETQ[et].t, R + "disciplinas/?etapa=" + et], [et === "astronomia" ? "Astronomia" : x.area, R + "disciplinas/?etapa=" + et + "&area=" + c], [m.t]]);
     var f = discFeitas(c, MI), prox = 0;
     for (var i = m.ini; i < m.ini + m.n; i++) if (!feita(c, i)) { prox = i; break; }
     var lista = "";
     for (var j = m.ini; j < m.ini + m.n; j++) { var a = x.aulas[j - 1], ok = feita(c, j); lista += '<a class="tarefa' + (ok ? " feita" : "") + '" href="' + aulaUrl(c, j) + '"><span class="ok"></span><div><b>' + esc(a[0]) + "</b><small>Aula " + (j - m.ini + 1) + " de " + m.n + " · " + a[1] + " min" + (a[3] ? " · com vídeo" : "") + '</small></div><span class="tag t-aula">' + (ok ? "Feita" : "+" + LUZ_AULA) + "</span></a>"; }
-    var irmas = x.modulos.map(function (mm, k) { return '<a class="' + (k === MI ? "on" : "") + '" href="' + discUrl(c, k) + '"><span>' + (k + 1) + "</span>" + esc(mm.t) + "<i>" + discFeitas(c, k) + "/" + mm.n + "</i></a>"; }).join("");
-    main.innerHTML = '<div class="a-' + c + '">' + capa(c, MI, true) + '</div><div class="disc-cab a-' + c + '"><div><span class="rot"><i class="dot"></i>' + esc(x.area) + " · " + esc(m.nivel) + " · disciplina " + (MI + 1) + " de " + x.modulos.length + "</span><h2>" + esc(m.t) + "</h2><p>" + pl(m.n, "aula") + " · " + esc(x.prof) + " · " + f + " de " + m.n + ' feitas</p><div class="xp"><i style="width:' + Math.round(100 * f / m.n) + '%"></i></div></div>'
+    var irmas = irm.map(function (d, k) { return '<a class="' + (d.mi === MI ? "on" : "") + '" href="' + discUrl(c, d.mi) + '"><span>' + (k + 1) + "</span>" + esc(d.m.t) + "<i>" + discFeitas(c, d.mi) + "/" + d.m.n + "</i></a>"; }).join("");
+    main.innerHTML = '<div class="a-' + c + '">' + capa(c, MI, true) + '</div><div class="disc-cab a-' + c + '"><div><span class="rot"><i class="dot"></i>' + esc(ETQ[et].t) + " · " + esc(x.area) + " · " + esc(m.nivel) + " · disciplina " + (pos + 1) + " de " + irm.length + "</span><h2>" + esc(m.t) + "</h2><p>" + pl(m.n, "aula") + " · " + esc(x.prof) + " · " + f + " de " + m.n + ' feitas</p><div class="xp"><i style="width:' + Math.round(100 * f / m.n) + '%"></i></div></div>'
       + '<div class="pt-acoes"><a class="bt" href="' + aulaUrl(c, prox || m.ini) + '">' + (f === m.n ? "Rever a 1ª aula" : f ? "Continuar" : "Começar") + '</a>' + (f === m.n ? '<a class="bt lin" href="' + R + "certificado/?d=" + m.slug + '">Certificado</a>' : "") + '<a class="bt lin" href="' + discUrl(c, MI) + 'formulario/">Formulário e lista</a><a class="bt lin" href="#livros">Livros</a></div></div>'
       + '<div class="disc-corpo"><section class="card"><h3>Aulas <small>cada uma vale +' + LUZ_AULA + " de luz</small></h3>" + lista + "</section>"
-      + '<div><section class="card"><h3>' + esc(x.nome) + '</h3><nav class="irmas">' + irmas + '</nav></section><section class="card" id="livros"><h3>Livros indicados <small><a href="' + R + 'bibliografia/#b-' + c + '">ver toda a bibliografia</a></small></h3>' + livros(c) + "</section></div></div>";
+      + '<div><section class="card"><h3>' + esc(x.area) + " · " + esc(ETQ[et].t) + (et === "escola" ? " <small>Fundamental e Médio</small>" : "") + '</h3><nav class="irmas">' + irmas + '</nav></section><section class="card" id="livros"><h3>Livros indicados <small><a href="' + R + 'bibliografia/#b-' + c + '">ver toda a bibliografia</a></small></h3>' + livros(c) + "</section></div></div>";
   }
   function aula() {
     var x = C[AC], a = x && x.aulas[AI - 1];
     if (!a) return erro("Aula não encontrada");
     var m = x.modulos[a[2]], ok = feita(AC, AI), marca = B.getAttribute("data-marca") || "", n = AI - m.ini + 1;
-    trilha([["Início", R], ["Disciplinas", R + "disciplinas/"], [m.t, discUrl(AC, a[2])], ["Aula " + n]]);
+    var et = etapaDe(m), seq = []; irmasDe(AC, a[2]).forEach(function (d) { for (var q_ = d.m.ini; q_ < d.m.ini + d.m.n; q_++) seq.push(q_); });
+    var sp = seq.indexOf(AI), ia = seq[sp - 1], ip = seq[sp + 1];
+    trilha([["Início", R], ["Aulas", R + "disciplinas/"], [ETQ[et].t, R + "disciplinas/?etapa=" + et], [m.t, discUrl(AC, a[2])], ["Aula " + n]]);
     var h = '<div class="aula-cab"><span class="rot">' + esc(x.area) + " · " + esc(m.t) + " · aula " + n + " de " + m.n + "</span><h1>" + esc(a[0]) + "</h1><p>" + a[1] + " min · " + esc(m.nivel) + (ok ? ' · <b class="ok-t">✓ concluída</b>' : "") + "</p></div>";
     h += a[3] ? '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(a[3]) + '?rel=0" title="' + esc(a[0]) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
       : '<p class="v-breve" data-marca="' + esc(marca) + '"><span class="rot"><i class="dot"></i>Videoaula em gravação</span><span>Enquanto ela não chega, a aula completa está aqui embaixo: texto, exemplos resolvidos, exercícios e teste.</span></p>';
@@ -683,8 +743,8 @@
     var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
     extrasAula(); labNaAula(a[0]);
     main.insertAdjacentHTML("beforeend", '<div class="pt-acoes aula-acoes">' + (ok ? '<span class="bt feito">✓ Aula concluída · +' + LUZ_AULA + " de luz</span>" : '<button class="bt" data-concluir>Marcar como concluída · +' + LUZ_AULA + " de luz</button>") + "</div>"
-      + '<nav class="aula-nav" aria-label="Outras aulas">' + (AI > 1 ? '<a class="ant" href="' + aulaUrl(AC, AI - 1) + '"><small>← Anterior</small><b>' + esc(x.aulas[AI - 2][0]) + "</b></a>" : "<span></span>")
-      + (AI < x.aulas.length ? '<a class="prx" href="' + aulaUrl(AC, AI + 1) + '"><small>Próxima →</small><b>' + esc(x.aulas[AI][0]) + "</b></a>" : "") + "</nav>");
+      + '<nav class="aula-nav" aria-label="Outras aulas">' + (ia ? '<a class="ant" href="' + aulaUrl(AC, ia) + '"><small>← Anterior</small><b>' + esc(x.aulas[ia - 1][0]) + "</b></a>" : "<span></span>")
+      + (ip ? '<a class="prx" href="' + aulaUrl(AC, ip) + '"><small>Próxima →</small><b>' + esc(x.aulas[ip - 1][0]) + "</b></a>" : "") + "</nav>");
     sumario();
     var lista = "";
     for (var j = m.ini; j < m.ini + m.n; j++) lista += '<a class="' + (j === AI ? "on " : "") + (feita(AC, j) ? "feita" : "") + '" href="' + aulaUrl(AC, j) + '"><span class="ok"></span><span>' + esc(x.aulas[j - 1][0]) + "</span></a>";
@@ -868,7 +928,7 @@
 
   // 08/12 (noite): Questões e Flashcards vêm do banco com TeX cru; o KaTeX (só nessas páginas) desenha a matemática quando o conteúdo muda
   function katexVivo() {
-    if (["questoes", "flashcards", "inicio", "glossario"].indexOf(PG) < 0) return;
+    if (["questoes", "flashcards", "inicio", "glossario", "exercicios"].indexOf(PG) < 0) return;
     var k = R + "katex/";
     carrega(k + "katex.min.js").then(function () { return carrega(k + "auto-render.min.js"); }).then(function () {
       var op = { delimiters: [{ left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }], throwOnError: false, strict: "ignore",
@@ -880,9 +940,11 @@
   katexVivo();
 
   // ======================= 16/12/2026 · Home nova, aula guiada, desafio da semana, glossário, certificado e navegação no celular =======================
+  function pri(t) { var d = DISC.filter(function (x) { return x.m.t === t; })[0]; return d ? [d.c, d.m.ini] : [ORD[0], 1]; }  // 17/12: 1ª aula de uma disciplina pelo título
   var OBJ = {
-    vest: { t: "Vestibular e ENEM", d: "Física e matemática do ensino médio, com muita questão comentada.", ini: [["fisica", 1], ["matematica", 1]], tr: "medio" },
-    grad: { t: "Graduação em Exatas", d: "Cálculo, Física I a IV e o ciclo básico de engenharia.", ini: [["matematica", 21], ["fisica", 9]], tr: "engenharia" },
+    fund: { t: "Ensino Fundamental", d: "Do 6º ao 9º ano: as quatro operações, frações, equações, geometria e os primeiros passos na física.", ini: [pri("Números naturais e as quatro operações"), pri("Ciências: primeiros passos na física")], tr: "" },
+    vest: { t: "Ensino Médio, vestibular e ENEM", d: "Funções, trigonometria, geometria e toda a física do Ensino Médio, com muita questão comentada.", ini: [pri("Funções"), pri("Cinemática")], tr: "medio" },
+    grad: { t: "Graduação em Exatas", d: "Cálculo, Física I a IV e o ciclo básico de engenharia.", ini: [pri("Cálculo I"), pri("Mecânica · Física I")], tr: "engenharia" },
     astro: { t: "Astronomia por paixão", d: "Céu, órbitas, estrelas e cosmologia, com a matemática que precisar.", ini: [["observacao", 1], ["observacao", 9]], tr: "" }
   };
   function semana() { var d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5 + 3) / 7); }
@@ -934,10 +996,12 @@
     var and = emAndamento();
     if (and.length) h += '<section class="bloco"><div class="bloco-cab"><h3>Em andamento</h3><a href="' + R + 'disciplinas/">Todas as disciplinas →</a></div><div class="discs">' + and.slice(0, 3).map(cardDisc).join("") + "</div></section>";
     else if (pf && OBJ[pf.obj]) h += '<section class="bloco"><div class="bloco-cab"><h3>Sugestões para ' + esc(OBJ[pf.obj].t.toLowerCase()) + '</h3><a href="' + R + 'trilhas/">Ver trilhas →</a></div><div class="discs">' + OBJ[pf.obj].ini.map(function (x) { var mi = C[x[0]].aulas[x[1] - 1][2]; return cardDisc({ c: x[0], mi: mi, m: C[x[0]].modulos[mi] }); }).join("") + "</div></section>";
-    h += '<section class="bloco"><div class="bloco-cab"><h3>Explorar</h3><a href="' + R + 'disciplinas/">Catálogo completo →</a></div><div class="explora">'
-      + ORD.map(function (c) { var n_ = nFeitas(c), t_ = C[c].aulas.length; return '<a class="ex-a a-' + c + '" href="' + R + "disciplinas/?area=" + c + '">' + constelacao(c) + '<span class="rot"><i class="dot"></i>' + esc(C[c].area) + "</span><b>" + esc(C[c].nome) + "</b><small>" + pl(C[c].modulos.length, "disciplina") + " · " + n_ + "/" + t_ + " aulas</small></a>"; }).join("")
+    var exp = '<section class="bloco onde"><div class="bloco-cab"><h3>Onde você está nos estudos?</h3><a href="' + R + 'disciplinas/">Todas as aulas →</a></div><div class="explora">'
+      + ETAPAS.map(function (e) { var ds = DISC.filter(function (d) { return etapaDe(d.m) === e; }), t_ = 0, n_ = 0; ds.forEach(function (d) { t_ += d.m.n; n_ += discFeitas(d.c, d.mi); }); var cc = { escola: "matematica", faculdade: "fisica", astronomia: "observacao" }[e]; return '<a class="ex-a ex-e a-' + cc + '" href="' + R + "disciplinas/?etapa=" + e + '">' + constelacao(cc) + '<span class="rot"><i class="dot"></i>' + esc(ETQ[e].s) + "</span><b>" + esc(ETQ[e].t) + "</b><small>" + (e === "astronomia" ? "" : "Matemática e Física · ") + pl(ds.length, "disciplina") + " · " + n_ + "/" + t_ + " aulas</small></a>"; }).join("")
+      + '<a class="ex-t ex-x" href="' + R + 'exercicios/"><span class="rot">Treino por assunto</span><b>Exercícios</b><small>Multiplicação, Frações, Funções, Leis de Newton… com resolução</small></a>'
       + '<a class="ex-t" href="' + R + 'laboratorio/"><span class="rot">Laboratório</span><b>' + SIMS_EN.length + ' simuladores</b><small>derivada, campo elétrico, órbitas, corpo negro…</small></a>'
       + '<a class="ex-t" href="' + R + 'glossario/"><span class="rot">Consulta rápida</span><b>Fórmulas e conceitos</b><small>todos os cards num só lugar, com busca</small></a></div></section>';
+    h = h.replace('<div class="trio">', exp + '<div class="trio">');
     main.innerHTML = h;
     banco().then(function (b) {
       var u = ultimaFeita(), devidos = cardsDevidos(o, b), L = [], feitoMin = 0, hj = dia();
@@ -1179,12 +1243,100 @@
   // ---------- navegação de baixo no celular (as 4 páginas mais usadas + "Mais", que abre o menu inteiro)
   function navCelular() {
     if (document.getElementById("pt-bnav")) return;
-    var it = [["inicio", "", "Início"], ["disciplinas", "disciplinas/", "Estudar"], ["questoes", "questoes/", "Questões"], ["flashcards", "flashcards/", "Revisar"]];
-    var ic = { inicio: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", disciplinas: "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4", questoes: "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z", flashcards: "M3 7h13v13H3zM8 4h13v13", mais: "M4 7h16M4 12h16M4 17h16" };
-    var atual = { aula: "disciplinas", disciplina: "disciplinas", trilhas: "disciplinas", plano: "disciplinas" }[PG] || PG;
+    var it = [["inicio", "", "Início"], ["disciplinas", "disciplinas/", "Estudar"], ["exercicios", "exercicios/", "Exercícios"], ["flashcards", "flashcards/", "Revisar"]];
+    var ic = { inicio: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", disciplinas: "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4", questoes: "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z", exercicios: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 16.5h7M16.5 13v7", flashcards: "M3 7h13v13H3zM8 4h13v13", mais: "M4 7h16M4 12h16M4 17h16" };
+    var atual = { aula: "disciplinas", disciplina: "disciplinas", trilhas: "disciplinas", plano: "disciplinas", questoes: "exercicios" }[PG] || PG;
     var h = it.map(function (x) { return '<a href="' + R + x[1] + '" class="' + (atual === x[0] ? "on" : "") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ic[x[0]] + '"/></svg><span>' + x[2] + "</span></a>"; }).join("")
       + '<button data-mais><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ic.mais + '"/></svg><span>Mais</span></button>';
     document.body.insertAdjacentHTML("beforeend", '<nav class="pt-bnav pt" id="pt-bnav" aria-label="Atalhos">' + h + '</nav><div class="pt-gaveta pt" id="pt-gaveta" hidden><div class="pt-gaveta-in"><div class="pt-gaveta-cab"><b>Menu</b><button data-mais aria-label="Fechar">✕</button></div>' + (document.querySelector(".pt-nav") || { innerHTML: "" }).innerHTML + "</div></div>");
+  }
+
+  // ---------- 17/12 (V16) · Exercícios por assunto: blocos (Multiplicação, Frações, Funções, Leis de Newton…) por etapa e área
+  function slugT(t) { return norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  var BLOCOS = null, EXJ = null;
+  function blocos() {
+    if (BLOCOS) return BLOCOS;
+    var L = [], ix = {};
+    DISC.forEach(function (d) {
+      var e = etapaDe(d.m);
+      for (var i = d.m.ini; i < d.m.ini + d.m.n; i++) {
+        var a = C[d.c].aulas[i - 1], tm = a[5] || d.m.t, k = e + "." + d.c + "." + (e === "escola" ? slugT(d.m.seg) + "." : "") + slugT(tm), b = ix[k];
+        if (!b) { b = ix[k] = { k: k, e: e, c: d.c, t: tm, seg: d.m.seg, niv: [], aulas: [], ex: 0, q: 0 }; L.push(b); }
+        b.aulas.push(i); b.ex += a[6] || 0; b.q += a[7] || 0; if (b.niv.indexOf(d.m.nivel) < 0) b.niv.push(d.m.nivel);
+      }
+    });
+    return (BLOCOS = L);
+  }
+  function exJson() { return EXJ ? Promise.resolve(EXJ) : fetch(R + "exercicios.json?" + ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1]).then(function (r) { return r.json(); }).then(function (j) { EXJ = j; return j; }); }
+  function cardBloco(b) {
+    var f = b.aulas.filter(function (i) { return feita(b.c, i); }).length, q = norm([b.t].concat(b.aulas.map(function (i) { return C[b.c].aulas[i - 1][0]; })).join(" "));
+    return '<a class="bl a-' + b.c + '" href="?b=' + b.k + '" data-q="' + esc(q) + '" data-c="' + b.c + '" data-e="' + b.e + '"><span class="bl-n">' + esc(b.niv.join(" · ")) + "</span><b>" + esc(b.t) + "</b><small>" + pl(b.ex, "exercício") + " · " + pl(b.q, "questão", "questões") + "</small><span class=\"bl-a\">" + pl(b.aulas.length, "aula") + (f ? " · " + f + " feita" + (f > 1 ? "s" : "") : "") + "</span><i>→</i></a>";
+  }
+  function exercicios() {
+    var bk = QS.get("b"), B_ = blocos().filter(function (x) { return x.k === bk; })[0];
+    if (B_) return blocoEx(B_);
+    trilha([["Início", R], ["Estudo"], ["Exercícios"]]);
+    var e0 = QS.get("etapa"); e0 = ETQ[e0] ? e0 : "escola";
+    var h = '<section class="cat v16 exs"><div class="cat-cab"><div><h2>Exercícios por assunto</h2><p>Escolha um bloco e treine. Cada exercício tem a resolução escondida para você tentar antes; no fim do bloco, faça as questões de múltipla escolha.</p></div>'
+      + '<label class="busca"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="ex-busca" placeholder="Buscar: multiplicação, fração, atrito…" autocomplete="off"></label></div>'
+      + '<div class="etapas mini">' + ETAPAS.map(function (e) { var bs = blocos().filter(function (b) { return b.e === e; }); return '<button class="et et-' + e + (e === e0 ? " on" : "") + '" data-xe="' + e + '"><span class="rot">' + esc(ETQ[e].s) + "</span><b>" + esc(ETQ[e].t) + "</b><em>" + pl(bs.length, "bloco") + " · " + pl(bs.reduce(function (s_, b) { return s_ + b.ex; }, 0), "exercício") + "</em></button>"; }).join("") + "</div>"
+      + '<div class="filtros"><button class="on" data-xa="">Matemática e Física</button><button data-xa="matematica" class="a-matematica"><i class="dot"></i>Matemática</button><button data-xa="fisica" class="a-fisica"><i class="dot"></i>Física</button></div>';
+    ETAPAS.forEach(function (e) {
+      h += '<div class="cat-etapa" data-etapa="' + e + '">';
+      AREAS.forEach(function (c) {
+        var bs = blocos().filter(function (b) { return b.e === e && b.c === c; }); if (!bs.length) return;
+        h += '<div class="cat-area a-' + c + '" data-area="' + c + '"><h3><i class="dot"></i>' + esc(C[c].area) + "<small>" + pl(bs.length, "bloco") + "</small></h3>";
+        if (e === "escola") ["Fundamental", "Médio"].forEach(function (sg) { var bb = bs.filter(function (b) { return b.seg === sg; }); if (bb.length) h += '<div class="cat-seg"><h4>' + esc(SEGS[sg]) + '</h4><div class="bls">' + bb.map(cardBloco).join("") + "</div></div>"; });
+        else h += '<div class="cat-seg"><div class="bls">' + bs.map(cardBloco).join("") + "</div></div>";
+        h += "</div>";
+      });
+      h += "</div>";
+    });
+    main.innerHTML = h + '<p class="vazio cat-nada" hidden>Nenhum bloco com esse nome. Tente outra palavra.</p></section>';
+    var bu = document.getElementById("ex-busca"); bu.addEventListener("input", filtraEx);
+    var fa = QS.get("area"); if (fa) { var bf = document.querySelector('[data-xa="' + fa + '"]'); if (bf) bf.click(); }
+    filtraEx();
+  }
+  function filtraEx() {
+    var q = norm((document.getElementById("ex-busca") || {}).value || "").trim(), eo = document.querySelector("[data-xe].on"), et = eo ? eo.getAttribute("data-xe") : "escola", ao = document.querySelector("[data-xa].on"), fa = ao ? ao.getAttribute("data-xa") : "", vis = 0;
+    document.querySelector(".exs .filtros").hidden = !q && et === "astronomia";
+    document.querySelectorAll(".exs .cat-etapa").forEach(function (ce) {
+      var e = ce.getAttribute("data-etapa"), ne = 0;
+      ce.querySelectorAll(".cat-area").forEach(function (sec) {
+        var c = sec.getAttribute("data-area"), n = 0;
+        sec.querySelectorAll(".cat-seg").forEach(function (sg) {
+          var ns = 0;
+          sg.querySelectorAll(".bl").forEach(function (el) { var ok = (q ? true : e === et) && (!fa || fa === c || c === "observacao") && (!q || el.getAttribute("data-q").indexOf(q) >= 0); el.hidden = !ok; if (ok) ns++; });
+          sg.hidden = !ns; n += ns;
+        });
+        sec.hidden = !n; ne += n;
+      });
+      ce.hidden = !ne; ce.classList.toggle("busca-on", !!q); vis += ne;
+    });
+    document.querySelector(".exs .cat-nada").hidden = vis > 0;
+  }
+  function blocoEx(b) {
+    trilha([["Início", R], ["Exercícios", R + "exercicios/"], [ETQ[b.e].t, R + "exercicios/?etapa=" + b.e], [b.t]]);
+    main.innerHTML = '<p class="vazio">Carregando os exercícios…</p>';
+    exJson().then(function (X) {
+      var h = '<div class="pt-topo bl-topo a-' + b.c + '"><div><span class="rot"><i class="dot"></i>' + esc(ETQ[b.e].t) + " · " + esc(C[b.c].area) + " · " + esc(b.niv.join(" · ")) + "</span><h2>" + esc(b.t) + "</h2><p>" + pl(b.ex, "exercício") + " com resolução em " + pl(b.aulas.length, "aula") + ". Tente no papel antes de abrir a resposta.</p>"
+        + '<div class="pt-acoes">' + (b.q ? '<button class="bt" data-xq="' + b.k + '">Treinar com ' + pl(b.q, "questão", "questões") + "</button>" : "") + '<a class="bt lin" href="' + R + "exercicios/?etapa=" + b.e + '">Outros blocos</a></div></div></div>';
+      b.aulas.forEach(function (i) {
+        var a = C[b.c].aulas[i - 1], L = X[ka(b.c, i)] || [], ok = feita(b.c, i);
+        h += '<section class="card bl-aula"><div class="bl-aula-cab"><h3>' + esc(a[0]) + (ok ? ' <small class="ok-t">✓ aula concluída</small>' : "") + '</h3><a href="' + aulaUrl(b.c, i) + '">Abrir a aula →</a></div>'
+          + (L.length ? '<ol class="bl-ex">' + L.map(function (x) { return '<li class="exq"><span class="nv">' + esc(x.nivel || "") + "</span><p>" + x.q + "</p><details><summary>Ver resolução</summary><p>" + x.r + "</p></details></li>"; }).join("") + "</ol>" : '<p class="card-p">Esta aula ainda não tem lista de exercícios. Os exemplos resolvidos estão no texto da aula.</p>') + "</section>";
+      });
+      main.innerHTML = h;
+    }).catch(erro);
+  }
+  function treinaBloco(k) {
+    var b = blocos().filter(function (x) { return x.k === k; })[0]; if (!b) return;
+    banco().then(function (bb) {
+      var L = []; b.aulas.forEach(function (i) { var kk = ka(b.c, i); if (bb[kk]) bb[kk].q.forEach(function (q) { L.push({ k: kk, q: q }); }); });
+      if (!L.length) return toast("Este bloco ainda não tem questões");
+      for (var i = L.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = L[i]; L[i] = L[j]; L[j] = t; }
+      window.scrollTo(0, 0); roda(L.slice(0, 15), "tutorado", "Treino · " + b.t);
+    }).catch(erro);
   }
 
   function desenha() {
@@ -1192,7 +1344,7 @@
     var grid = document.querySelector(".pt-grid");
     if (!eu) { lado.innerHTML = ""; grid.classList.add("so"); trilha([["Entrar"]]); return gate(); }
     if (PG === "aula") grid.classList.remove("so");
-    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, trilhas: trilhas, desempenho: desempenho, questoes: questoes, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, laboratorio: laboratorio, conquistas: conquistas, glossario: glossario, certificado: certificado, formulario: formulario }[PG] || inicio)();
+    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, trilhas: trilhas, desempenho: desempenho, questoes: questoes, exercicios: exercicios, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, laboratorio: laboratorio, conquistas: conquistas, glossario: glossario, certificado: certificado, formulario: formulario }[PG] || inicio)();
     navCelular();
   }
 
@@ -1234,6 +1386,11 @@
     if (ev.target.closest("[data-mais]")) { var gv = document.getElementById("pt-gaveta"); gv.hidden = !gv.hidden; document.body.classList.toggle("sem-rolar", !gv.hidden); return; }
     if (ev.target.id === "pt-gaveta") { ev.target.hidden = true; document.body.classList.remove("sem-rolar"); return; }
     if (ev.target.closest("[data-foco]")) return foco(true);
+    if ((z = ev.target.closest("[data-qe]"))) { var qe = z.getAttribute("data-qe"); document.querySelectorAll(".chip[data-disc]").forEach(function (b) { var dd = b.getAttribute("data-disc").split(":"); b.classList.toggle("on", etapaDe(C[dd[0]].modulos[+dd[1]]) === qe); }); return; }
+    if ((z = ev.target.closest("[data-xe],[data-xa]"))) { var gx = z.parentNode; gx.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === z); }); return filtraEx(); }
+    if ((z = ev.target.closest("[data-xq]"))) return treinaBloco(z.getAttribute("data-xq"));
+    var eb = ev.target.closest(".etapas [data-etapa]");
+    if (eb) { document.querySelectorAll(".etapas [data-etapa]").forEach(function (b) { b.classList.toggle("on", b === eb); }); var bu = document.getElementById("pt-busca"); if (bu) bu.value = ""; history.replaceState(null, "", "?etapa=" + eb.getAttribute("data-etapa")); return filtra(); }
     var fb = ev.target.closest("[data-filtro]");
     if (fb) { document.querySelectorAll(".filtros [data-filtro]").forEach(function (b) { b.classList.toggle("on", b === fb); }); return filtra(); }
     var t = ev.target.closest("[data-entrar],[data-comprar],[data-concluir],[data-apagar],[data-sair]"); if (!t) return;

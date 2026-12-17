@@ -811,7 +811,7 @@
 
   // ---------- títulos de tela no estilo de jogo (ícone + rótulo pequeno + nome)
   function cabecalhos() {
-    var nomes = { inicio: ["Terminal", "Resumo"], formulario: ["Arquivo", "Formulário"], trilhas: ["Navegação", "Mapa estelar"], plano: ["Missões", "Plano de estudos"], ranking: ["Classificação", "Ranking"], conquistas: ["Registro", "Conquistas"], disciplinas: ["Banco de dados", "Disciplinas"], desempenho: ["Terminal", "Desempenho"], questoes: ["Treino", "Questões"], flashcards: ["Treino", "Flashcards"], laboratorio: ["Simulação", "Laboratório"], glossario: ["Banco de dados", "Fórmulas"], bibliografia: ["Banco de dados", "Bibliografia"] };
+    var nomes = { inicio: ["Terminal", "Resumo"], formulario: ["Arquivo", "Formulário"], trilhas: ["Navegação", "Mapa estelar"], plano: ["Missões", "Plano de estudos"], ranking: ["Classificação", "Ranking"], conquistas: ["Registro", "Conquistas"], disciplinas: ["Escola · Faculdade · Astronomia", "Aulas"], exercicios: ["Treino por assunto", "Exercícios"], desempenho: ["Terminal", "Desempenho"], questoes: ["Treino", "Simulados"], flashcards: ["Treino", "Flashcards"], laboratorio: ["Simulação", "Laboratório"], glossario: ["Banco de dados", "Fórmulas"], bibliografia: ["Banco de dados", "Bibliografia"] };
     var n = nomes[PG]; if (!n || document.querySelector(".j-tela")) return;
     var m = document.getElementById("pt"); if (!m) return;
     m.insertAdjacentHTML("beforebegin", '<div class="j-tela"><span class="j-logo"></span><div><small>' + n[0] + "</small><b>" + n[1] + "</b></div>" + (eu() ? '<button class="j-mini" data-jtroca title="Seu tripulante"><img src="' + IMG + eu().id + '_r.webp" alt=""></button>' : "") + "</div>");
@@ -954,7 +954,7 @@
   // relíquias novas desde a última visita
   function checaReliquias() {
     if (vip() || !D.feitas) return;
-    var j = J(), vis = j.relV || [], nov = Object.keys(MODS).filter(function (s) { return temRel(s) && vis.indexOf(s) < 0; });
+    var j = J(), vis = j.relV || [], nov = Object.keys(MODS).filter(function (s) { return RELIQ[s] && temRel(s) && vis.indexOf(s) < 0; });
     if (!nov.length) return;
     j.relV = vis.concat(nov); salvaJ(j);
     var lib = []; nov.forEach(function (s) { liberaQuem(s).forEach(function (k) { if (aberta(k) && lib.indexOf(k) < 0) lib.push(k); }); });
