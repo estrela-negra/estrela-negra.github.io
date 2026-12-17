@@ -635,6 +635,7 @@
     var c = falaDaTela(p); if (!c) return;
     var alvo = m.querySelector(".pt-topo, .pt-cab"), h1 = m.querySelector("h1");
     if (!alvo && h1) alvo = h1.nextElementSibling && h1.nextElementSibling.tagName === "P" ? h1.nextElementSibling : h1;
+    if (alvo && alvo.closest(".dl-ban,.aula-cab")) alvo = alvo.closest(".dl-ban,.aula-cab");  // 19/12: fala fora do banner escuro
     if (!alvo) return;
     var quem = '<p class="jb-q"><b>' + esc(p.n) + "</b> " + esc(p.t) + "</p>", h;
     if (c.v === "dialogo") h = '<aside class="jb jb-dialogo a-' + p.area + '"><span class="jb-ret"><img src="' + IMG + p.id + '_r.webp" alt=""></span><div class="jb-tx">' + quem + "<p>" + esc(c.f) + '</p></div><i class="jb-seta"></i></aside>';
@@ -828,7 +829,7 @@
 
   // ---------- títulos de tela no estilo de jogo (ícone + rótulo pequeno + nome)
   function cabecalhos() {
-    var nomes = { inicio: ["Terminal", "Resumo"], formulario: ["Arquivo", "Formulário"], trilhas: ["Caminhos prontos", "Trilhas"], plano: ["Missões", "Plano de estudos"], ranking: ["Classificação", "Ranking"], conquistas: ["Registro", "Conquistas"], disciplinas: ["Escola · Faculdade · Astronomia", "Aulas"], exercicios: ["Treino por assunto", "Exercícios"], desempenho: ["Terminal", "Desempenho"], questoes: ["Treino", "Simulados"], flashcards: ["Treino", "Flashcards"], laboratorio: ["Simulação", "Laboratório"], glossario: ["Banco de dados", "Fórmulas"], bibliografia: ["Banco de dados", "Bibliografia"] };
+    var nomes = { inicio: ["Terminal", "Resumo"], formulario: ["Arquivo", "Formulário"], trilhas: ["Caminhos prontos", "Trilhas"], plano: ["Missões", "Plano de estudos"], ranking: ["Classificação", "Ranking"], conquistas: ["Registro", "Conquistas"], disciplinas: ["Educação Básica · Graduação · Astronomia", "Aulas"], exercicios: ["Treino por assunto", "Exercícios"], desempenho: ["Terminal", "Desempenho"], questoes: ["Treino", "Simulados"], flashcards: ["Treino", "Flashcards"], laboratorio: ["Simulação", "Laboratório"], glossario: ["Banco de dados", "Fórmulas"], bibliografia: ["Banco de dados", "Bibliografia"] };
     var n = nomes[PG]; if (!n || document.querySelector(".j-tela")) return;
     var m = document.getElementById("pt"); if (!m) return;
     m.insertAdjacentHTML("beforebegin", '<div class="j-tela"><span class="j-logo"></span><div><small>' + n[0] + "</small><b>" + n[1] + "</b></div>" + (eu() ? '<button class="j-mini" data-jtroca title="Seu tripulante"><img src="' + IMG + eu().id + '_r.webp" alt=""></button>' : "") + "</div>");

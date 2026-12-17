@@ -18,8 +18,8 @@
   ORD.forEach(function (c) { C[c].modulos.forEach(function (m, mi) { DISC.push({ c: c, mi: mi, m: m }); }); });
   // 17/12 (V16): Escola (Fundamental e Médio) · Faculdade · Astronomia (extra). Matemática e Física são as áreas principais.
   var ETAPAS = ["escola", "faculdade", "astronomia"], AREAS = ["matematica", "fisica", "observacao"];
-  var ETQ = { escola: { t: "Escola", s: "Ensino Fundamental e Médio", d: "Do 6º ano ao fim do Ensino Médio: contas, frações, equações, funções, física do ENEM." },
-    faculdade: { t: "Faculdade", s: "Graduação em exatas", d: "Pré-cálculo, cálculo, álgebra linear, Física I a IV e o ciclo básico de engenharia." },
+  var ETQ = { escola: { t: "Educação Básica", s: "Ensino Fundamental e Médio", d: "Do 6º ano ao fim do Ensino Médio: contas, frações, equações, funções, física do ENEM." },
+    faculdade: { t: "Graduação", s: "Ciclo básico de exatas", d: "Pré-cálculo, cálculo, álgebra linear, Física I a IV e o ciclo básico de engenharia." },
     astronomia: { t: "Astronomia", s: "Trilha extra", d: "Céu, órbitas, estrelas e cosmologia, para quem quer ir além." } };
   var SEGS = { Fundamental: "Ensino Fundamental · 6º ao 9º ano", "Médio": "Ensino Médio · 1ª a 3ª série" };
   function etapaDe(m) { return m.etapa || "faculdade"; }
@@ -294,13 +294,92 @@
       + '<span class="dc2-c"><b>' + esc(m.t) + '</b><span class="dc2-m">' + esc(C[c].area) + " · " + esc(m.nivel) + '</span><span class="dc2-i">' + pl(m.n, "aula") + " · " + dur(min) + '</span><span class="achou"></span>'
       + '<span class="dc2-f"><span class="vbar"><i style="width:' + Math.round(100 * f / m.n) + '%"></i></span><em class="vpill">' + (st === "feita" ? "Rever" : st === "andando" ? "Continuar" : "Começar") + "</em></span></span></a>";
   }
+  // 19/12 (V22): ícones minimalistas por disciplina — traço fino na cor do texto + um detalhe roxo (k = traço roxo, f = preenchimento roxo)
+  var ICD = {
+    "numeros-naturais-e-as-quatro-operacoes": '<path d="M15 9v12M9 15h12M27 15h12M10 29l10 10M20 29L10 39"/><path class="k" d="M27 34h12"/><circle class="f" cx="33" cy="28.5" r="1.6"/><circle class="f" cx="33" cy="39.5" r="1.6"/>',
+    "multiplos-divisores-e-numeros-primos": '<circle cx="12" cy="12" r="2"/><circle cx="36" cy="12" r="2"/><circle cx="12" cy="24" r="2"/><circle cx="36" cy="36" r="2"/><circle cx="24" cy="36" r="2"/><circle class="f" cx="24" cy="12" r="2.6"/><circle class="f" cx="24" cy="24" r="2.6"/><circle class="f" cx="36" cy="24" r="2.6"/><circle class="f" cx="12" cy="36" r="2.6"/>',
+    "fracoes-e-numeros-decimais": '<circle cx="24" cy="24" r="15"/><path d="M24 9v30M9 24h15"/><path class="fk" d="M24 24V9a15 15 0 0 1 15 15z"/>',
+    "numeros-inteiros-razao-e-proporcao": '<path d="M6 28h36M38 24l4 4-4 4M12 25v6M18 25v6M30 25v6M36 25v6"/><circle class="f" cx="24" cy="28" r="3"/><path class="k" d="M24 20c-4-6-10-6-12 0"/>',
+    "algebra-expressoes-e-equacoes": '<path d="M24 10v28M14 38h20M10 16h28M10 16l-5 11h10zM38 16l-5 11h10z"/><circle class="f" cx="24" cy="10" r="2.2"/>',
+    "geometria-do-ensino-fundamental": '<path d="M8 38L22 12l14 26z"/><circle class="k" cx="34" cy="16" r="7"/>',
+    "potencias-raizes-e-equacao-do-2o-grau": '<path d="M6 30h36M24 8v34"/><path class="k" d="M11 10c4 26 22 26 26 0"/><circle class="f" cx="24" cy="29.5" r="2.4"/>',
+    "funcoes": '<path d="M8 8v32h32"/><path class="k" d="M12 34c8-2 10-18 16-20s8 4 10 6"/><circle class="f" cx="28" cy="14" r="2.4"/>',
+    "exponencial-e-logaritmo": '<path d="M8 8v32h32"/><path d="M12 22c6 0 10 2 14 6s8 8 12 8" stroke-dasharray="2 3"/><path class="k" d="M12 36c10 0 16-4 24-26"/>',
+    "trigonometria": '<circle cx="24" cy="24" r="15"/><path d="M24 24h15M24 24l11-10M35 14v10"/><path class="k" d="M31 24a7 7 0 0 0-2-4.8"/>',
+    "geometria-plana-e-espacial": '<path d="M10 16l14-7 14 7v16l-14 7-14-7zM10 16l14 7 14-7M24 23v16"/><path class="k" d="M24 23l14-7"/>',
+    "combinatoria-probabilidade-e-sequencias": '<rect x="9" y="9" width="30" height="30" rx="6"/><circle cx="17" cy="17" r="1.8"/><circle cx="31" cy="31" r="1.8"/><circle cx="31" cy="17" r="1.8"/><circle cx="17" cy="31" r="1.8"/><circle class="f" cx="24" cy="24" r="2.6"/>',
+    "matrizes-determinantes-e-sistemas-lineares": '<path d="M14 9H9v30h5M34 9h5v30h-5"/><circle cx="30" cy="17" r="1.8"/><circle cx="18" cy="31" r="1.8"/><circle class="f" cx="18" cy="17" r="2.6"/><circle class="f" cx="30" cy="31" r="2.6"/><path class="k" d="M18 17l12 14" stroke-dasharray="2 3"/>',
+    "numeros-complexos-e-polinomios": '<path d="M6 30h36M14 6v36"/><path class="k" d="M14 30L34 12"/><circle class="f" cx="34" cy="12" r="2.6"/><path d="M22 30a8 8 0 0 0-2-5.5"/>',
+    "pre-calculo": '<path d="M8 8v32h32"/><path d="M30 8v32" stroke-dasharray="2 3"/><path class="k" d="M12 36c8 0 14-4 15-24M33 8c1 18 4 22 7 22"/>',
+    "calculo-i": '<path d="M8 8v32h32"/><path d="M11 36c10-2 12-20 27-24"/><path class="k" d="M10 32L38 18"/><circle class="f" cx="22" cy="26" r="2.4"/>',
+    "calculo-ii-e-iii": '<path d="M8 8v32h32"/><path d="M11 30c8-16 18-18 27-8"/><path class="k" d="M18 40V19M24 40V15M30 40V16"/>',
+    "algebra-linear": '<path d="M10 38L30 32M10 38L16 16"/><path class="k" d="M10 38L36 10"/><path d="M16 16l20-6M30 32l6-22" stroke-dasharray="2 3"/><circle class="f" cx="36" cy="10" r="2.4"/>',
+    "geometria-analitica": '<path d="M6 36h36M12 6v36"/><circle cx="28" cy="20" r="10"/><circle class="f" cx="28" cy="20" r="2.4"/><path class="k" d="M28 20l7 7"/>',
+    "equacoes-diferenciais": '<path d="M9 12l4-2M21 12l4-2M33 12l4-2M9 24l4 0M33 24l4 2M9 36l4 2M21 36l4 2M33 36l4 3"/><path class="k" d="M8 32c8-2 12-12 18-14s10 2 14 6"/>',
+    "calculo-numerico": '<path d="M8 8v32h32"/><path d="M12 36v-4h7v-7h7v-6h7v-5h6"/><path class="k" d="M12 34c8-2 14-8 27-20"/>',
+    "probabilidade-e-estatistica": '<path d="M8 40h32M12 40v-8M18 40V22M24 40V14M30 40V22M36 40v-8"/><path class="k" d="M8 34c6 0 8-24 16-24s10 24 16 24"/>',
+    "metodos-matematicos": '<path d="M6 30h6V18h8v12h8V18h8v12h6"/><path class="k" d="M6 24c3-8 7-8 10 0s7 8 10 0 7-8 10 0 4 6 6 4"/>',
+    "ciencias-primeiros-passos-na-fisica": '<circle cx="21" cy="21" r="11"/><path d="M29 29l10 10"/><circle class="f" cx="21" cy="21" r="3"/>',
+    "fundamentos-de-fisica": '<circle cx="24" cy="27" r="13"/><path d="M20 9h8M24 9v5M35 15l2-2"/><path class="k" d="M24 27l6-6"/>',
+    "cinematica": '<path d="M6 40h36"/><path d="M8 38c6-22 22-28 30-6" stroke-dasharray="2 3.5"/><path class="k" d="M30 16l6 6M36 16v6h-6"/><circle class="f" cx="8" cy="38" r="2.4"/>',
+    "dinamica-as-leis-de-newton": '<path d="M6 36h36"/><rect x="12" y="22" width="14" height="14" rx="2"/><path class="k" d="M26 29h14M36 25l4 4-4 4"/>',
+    "energia-e-quantidade-de-movimento": '<path d="M10 8h28M24 8l-9 22"/><path d="M15 30a20 20 0 0 0 18 0" stroke-dasharray="2 3"/><circle class="f" cx="15" cy="31" r="4"/>',
+    "estatica-e-hidrostatica": '<path d="M10 14v24h28V14"/><path d="M10 26c4-2 6 2 10 0s6 2 10 0 6 2 8 0"/><rect class="k" x="19" y="19" width="10" height="10" rx="1.5"/>',
+    "termologia": '<path d="M20 30V10a4 4 0 0 1 8 0v20"/><circle cx="24" cy="34" r="6"/><circle class="f" cx="24" cy="34" r="3"/><path class="k" d="M24 31V17"/><path d="M32 14h4M32 20h4M32 26h4"/>',
+    "optica": '<path d="M24 8c4 6 4 26 0 32c-4-6-4-26 0-32z"/><path d="M6 16h18l14 10M6 32h18l14-6"/><circle class="f" cx="38" cy="26" r="2.4"/>',
+    "optica-e-ondas": '<path d="M14 38L26 12l12 26z"/><path d="M4 26l16-2"/><path class="k" d="M32 24l12-6M33 27l11 1"/>',
+    "eletricidade-e-magnetismo": '<path d="M14 10v14a10 10 0 0 0 20 0V10"/><path class="k" d="M14 10h6v6h-6zM28 10h6v6h-6z"/><path d="M8 36c4 4 28 4 32 0" stroke-dasharray="2 3"/>',
+    "fisica-moderna-no-ensino-medio": '<ellipse cx="24" cy="24" rx="17" ry="6.5"/><ellipse cx="24" cy="24" rx="17" ry="6.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="17" ry="6.5" transform="rotate(-60 24 24)"/><circle class="f" cx="24" cy="24" r="3"/>',
+    "mecanica-fisica-i": '<path d="M6 38h36L6 16z"/><rect x="14" y="17" width="10" height="10" rx="1.5" transform="rotate(31.4 19 22)"/><path class="k" d="M24 28l9 5.5M30 30l3 3.5-4 1"/>',
+    "oscilacoes-ondas-e-calor-fisica-ii": '<path d="M24 6v4l-6 3 12 3-12 3 12 3-12 3 6 3v2"/><rect class="k" x="17" y="30" width="14" height="10" rx="2"/>',
+    "eletromagnetismo-fisica-iii": '<path d="M24 6v36"/><ellipse cx="24" cy="24" rx="7" ry="3"/><ellipse cx="24" cy="24" rx="15" ry="6" stroke-dasharray="2 3"/><path class="k" d="M24 12V6M20 10l4-4 4 4"/>',
+    "fisica-moderna-fisica-iv": '<path d="M34 8v32"/><path class="k" d="M6 24c2-4 3-4 5 0s3 4 5 0 3-4 5 0 3 4 5 0"/><path d="M26 24h6M28 20l4 4-4 4M36 16l6-4M36 24h6"/>',
+    "circuitos-eletricos": '<path d="M10 14h10l2-4 3 8 3-8 2 4h8v20H10V22"/><path class="k" d="M6 22h8M8 27h4"/>',
+    "termodinamica": '<path d="M12 10v28h24V10"/><path d="M12 20h24M24 20V8"/><path class="k" d="M18 32c2-3-2-5 0-8M24 32c2-3-2-5 0-8M30 32c2-3-2-5 0-8"/>',
+    "mecanica-dos-fluidos": '<path d="M4 14c10 0 12 4 20 4s10-4 20-4M4 34c10 0 12-4 20-4s10 4 20 4"/><ellipse class="k" cx="24" cy="24" rx="8" ry="4"/>',
+    "fisica-experimental": '<path d="M19 8h10M21 8v12L11 38h26L27 20V8"/><path class="k" d="M15 31h18"/><circle class="f" cx="22" cy="35" r="1.4"/><circle class="f" cx="27" cy="34" r="1.4"/>',
+    "fisica-avancada-analitica-quantica-e-estatistica": '<path d="M6 10v28h36V10"/><path class="k" d="M6 30c4-14 8-14 12 0s8 14 12 0 8-14 12 0"/>',
+    "astronomia-de-posicao": '<circle cx="24" cy="24" r="16"/><ellipse cx="24" cy="24" rx="16" ry="5"/><path d="M24 8v32" stroke-dasharray="2 3"/><circle class="f" cx="32" cy="14" r="2.4"/>',
+    "mecanica-celeste": '<ellipse cx="24" cy="24" rx="17" ry="10"/><circle class="f" cx="18" cy="24" r="3.4"/><circle cx="39" cy="20" r="2.2"/>',
+    "radiacao-e-estrelas": '<path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l5 5M32 32l5 5M37 11l-5 5M16 32l-5 5"/><circle class="k" cx="24" cy="24" r="6"/><circle class="f" cx="24" cy="24" r="2.4"/>',
+    "galaxias-e-cosmologia": '<path d="M24 24c0-4 6-4 6 1s-6 9-11 6-6-13 2-16 18 2 18 12-10 18-20 14"/><circle class="f" cx="24" cy="24" r="2.6"/>',
+    "relatividade-geral-e-ondas-gravitacionais": '<path d="M4 14c10 0 14 10 20 10s10-10 20-10M4 22c10 0 14 10 20 10s10-10 20-10M12 8c0 10 6 14 12 22M36 8c0 10-6 14-12 22"/><circle class="f" cx="24" cy="22" r="4"/>'
+  };
+  function icoD(c, mi, w) {
+    var m = C[c].modulos[mi], d = ICD[m.slug] || ICD["radiacao-e-estrelas"];
+    return '<span class="icd icd-' + etapaDe(m) + '"' + (w ? ' style="--w:' + w + 'px"' : "") + '><svg viewBox="0 0 48 48" aria-hidden="true">' + d + "</svg></span>";
+  }
+  function linhaDisc(d) {  // 19/12 (V21): linha no estilo "Assuntos para revisar"
+    var c = d.c, m = d.m, f = eu ? discFeitas(c, d.mi) : 0, aulas = C[c].aulas.slice(m.ini - 1, m.ini - 1 + m.n);
+    var q = norm([m.t, m.nivel, C[c].area, C[c].nome].concat(aulas.map(function (a) { return a[0]; })).join(" "));
+    var min = aulas.reduce(function (s, a) { return s + a[1]; }, 0), st = f >= m.n ? "feita" : f ? "andando" : "nova";
+    return '<a class="disc dr a-' + c + " dr-" + st + '" href="' + discUrl(c, d.mi) + '" data-q="' + esc(q) + '" data-c="' + c + '" data-e="' + etapaDe(m) + '">' + icoD(c, d.mi, 56)
+      + '<span class="dr-t"><b>' + esc(m.t) + "</b><small>" + esc(m.nivel) + " · " + pl(m.n, "aula") + " · " + dur(min) + '</small><span class="achou"></span><span class="dr-p"><span class="vbar"><i style="width:' + Math.round(100 * f / m.n) + '%"></i></span><i>' + f + "/" + m.n + "</i></span></span>"
+      + '<em class="dr-b">' + (st === "feita" ? "Rever" : st === "andando" ? "Continuar" : "Começar") + "</em></a>";
+  }
+  function catBan(tipo, titulo) {  // banner escuro do catálogo de aulas e do de exercícios
+    var tot = 0, nf = 0, cont = "";
+    if (tipo === "aulas") {
+      DISC.forEach(function (d) { tot += d.m.n; if (eu) nf += discFeitas(d.c, d.mi); });
+      var u = eu && ultimaFeita(), uc = u && u.split("-")[0], ui = u && ki(u), nx = 0;
+      if (uc && C[uc]) for (var j = ui + 1; j <= C[uc].aulas.length; j++) if (!feita(uc, j)) { nx = j; break; }
+      if (nx) { var mm = C[uc].modulos[modDe(uc, nx)]; cont = '<a class="cb-cont" href="' + aulaUrl(uc, nx) + '"><p class="vk">Continue de onde parou</p><b>' + esc(C[uc].aulas[nx - 1][0]) + "</b><small>" + esc(mm.t) + " · aula " + (nx - mm.ini + 1) + " de " + mm.n + '</small><em class="vpill">Abrir a aula ' + ICV.seta + "</em></a>"; }
+      else cont = '<div class="cb-cont"><p class="vk">Como funciona</p><b>Uma aula por noite</b><small>Cada aula tem teoria, exemplos, exercícios e um teste rápido. Vale +' + LUZ_AULA + " de luz.</small></div>";
+    } else {
+      var bx = (LS().bex) || {}; blocos().forEach(function (b) { tot += b.ex; }); for (var k in bx) nf += Object.keys(bx[k]).length;
+      cont = '<div class="cb-cont"><p class="vk">Como funciona</p><b>Tente, confira, marque</b><small>Resolva no papel, abra a resolução e diga se acertou. No fim do bloco, treine com questões de múltipla escolha.</small></div>';
+    }
+    var pc = tot ? Math.round(100 * nf / tot) : 0;
+    return '<section class="dl-ban cat-ban"><div class="dl-ban-t"><p class="vk">' + (tipo === "aulas" ? "Educação Básica · Graduação · Astronomia" : "Treino por assunto") + "</p><h1>" + titulo + '</h1><p class="dl-ban-s">' + (tipo === "aulas" ? "Escolha a etapa e a matéria. As disciplinas seguem a ordem em que a escola e a graduação ensinam." : "Blocos curtos por assunto, com a resolução escondida para você tentar antes.") + "</p>"
+      + '<div class="dl-ban-p"><b>' + nf + "<small>/" + tot + "</small></b><span>" + (tipo === "aulas" ? "aulas feitas" : "exercícios resolvidos") + '</span><span class="vbar"><i style="width:' + pc + '%"></i></span></div>'
+      + '<label class="busca cb-busca"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="' + (tipo === "aulas" ? "pt-busca" : "ex-busca") + '" placeholder="' + (tipo === "aulas" ? "Buscar assunto: fração, derivada, Newton…" : "Buscar: multiplicação, fração, atrito…") + '" autocomplete="off"></label></div>' + cont + "</section>";
+  }
   function catalogo(titulo, e0) {
     e0 = ETQ[e0] ? e0 : "escola";
-    var h = '<section class="cat v16" id="catalogo"><div class="cat-cab"><div><h2>' + titulo + '</h2><p>Escolha onde você está nos estudos. Dentro de cada etapa, as aulas estão separadas por Matemática e Física, na ordem em que a escola e a faculdade ensinam.</p></div>'
-      + '<label class="busca"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca" placeholder="Buscar assunto: fração, derivada, Newton…" autocomplete="off"></label></div>'
-      + '<div class="etapas" role="tablist">' + ETAPAS.map(function (e) {
-        var ds = DISC.filter(function (d) { return etapaDe(d.m) === e; }), na = ds.reduce(function (s_, d) { return s_ + d.m.n; }, 0);
-        return '<button class="et et-' + e + (e === e0 ? " on" : "") + '" data-etapa="' + e + '" role="tab"><span class="rot">' + esc(ETQ[e].s) + "</span><b>" + esc(ETQ[e].t) + "</b><small>" + esc(ETQ[e].d) + "</small><em>" + pl(ds.length, "disciplina") + " · " + pl(na, "aula") + "</em></button>";
+    var h = '<section class="cat v16 cat2" id="catalogo">' + catBan("aulas", titulo)
+      + '<div class="etapas seg3" role="tablist">' + ETAPAS.map(function (e) {
+        var ds = DISC.filter(function (d) { return etapaDe(d.m) === e; }), na = ds.reduce(function (s_, d) { return s_ + d.m.n; }, 0), nf = eu ? ds.reduce(function (s_, d) { return s_ + discFeitas(d.c, d.mi); }, 0) : 0;
+        return '<button class="et et-' + e + (e === e0 ? " on" : "") + '" data-etapa="' + e + '" role="tab"><span class="seg3-t"><b>' + esc(ETQ[e].t) + "</b><small>" + esc(ETQ[e].s) + '</small></span><span class="seg3-n">' + pl(ds.length, "disciplina") + "<i>" + nf + "/" + na + " aulas</i></span></button>";
       }).join("") + "</div>"
       + '<div class="filtros" role="tablist"><button class="on" data-filtro="">Matemática e Física</button><button data-filtro="matematica" class="a-matematica"><i class="dot"></i>Matemática</button><button data-filtro="fisica" class="a-fisica"><i class="dot"></i>Física</button></div>';
     ETAPAS.forEach(function (e) {
@@ -308,9 +387,9 @@
       AREAS.forEach(function (c) {
         var ds = DISC.filter(function (d) { return d.c === c && etapaDe(d.m) === e; }); if (!ds.length) return;
         var na = ds.reduce(function (s_, d) { return s_ + d.m.n; }, 0);
-        h += '<div class="cat-area a-' + c + '" data-area="' + c + '"><h3><i class="dot"></i>' + esc(C[c].area) + (e === "escola" ? " na escola" : e === "faculdade" ? " na faculdade" : "") + "<small>" + pl(ds.length, "disciplina") + " · " + pl(na, "aula") + "</small></h3>";
-        if (e === "escola") ["Fundamental", "Médio"].forEach(function (sg) { var dd = ds.filter(function (d) { return d.m.seg === sg; }); if (dd.length) h += '<div class="cat-seg"><h4>' + esc(SEGS[sg]) + '</h4><div class="discs">' + dd.map(cardDisc).join("") + "</div></div>"; });
-        else h += '<div class="cat-seg"><div class="discs">' + ds.map(cardDisc).join("") + "</div></div>";
+        h += '<div class="cat-area a-' + c + '" data-area="' + c + '"><h3><i class="dot"></i>' + esc(C[c].area) + (e === "escola" ? " na Educação Básica" : e === "faculdade" ? " na Graduação" : "") + "<small>" + pl(ds.length, "disciplina") + " · " + pl(na, "aula") + "</small></h3>";
+        if (e === "escola") ["Fundamental", "Médio"].forEach(function (sg) { var dd = ds.filter(function (d) { return d.m.seg === sg; }); if (dd.length) h += '<div class="cat-seg dr-card"><header><h4>' + esc(SEGS[sg]) + "</h4><small>" + pl(dd.length, "disciplina") + '</small></header><div class="dr-l">' + dd.map(linhaDisc).join("") + "</div></div>"; });
+        else h += '<div class="cat-seg dr-card"><header><h4>Na ordem do curso</h4><small>' + pl(ds.length, "disciplina") + '</small></header><div class="dr-l">' + ds.map(linhaDisc).join("") + "</div></div>";
         h += "</div>";
       });
       h += "</div>";
@@ -763,7 +842,7 @@
     var pc = Math.round(100 * f / m.n), pa = prox ? x.aulas[prox - 1] : null;
     main.innerHTML = '<section class="dl-ban a-' + c + '"><div class="dl-ban-t"><p class="vk">' + esc(ETQ[et].t) + " · " + esc(x.area) + " · " + esc(m.nivel) + " · disciplina " + (pos + 1) + " de " + irm.length + "</p><h1>" + esc(m.t) + '</h1><p class="dl-ban-s">' + pl(m.n, "aula") + " · " + esc(x.prof) + '</p><div class="dl-ban-p"><b>' + f + "<small>/" + m.n + '</small></b><span>aulas feitas</span><span class="vbar"><i style="width:' + pc + '%"></i></span></div>'
       + '<div class="dl-ban-ac"><a class="vpill dl-go" href="' + aulaUrl(c, prox || m.ini) + '">' + (f === m.n ? "Rever a 1ª aula" : f ? "Continuar: aula " + (prox - m.ini + 1) : "Começar a 1ª aula") + " " + ICV.seta + '</a><a class="vpill lin" href="' + discUrl(c, MI) + 'formulario/">Formulário e lista</a>' + (f === m.n ? '<a class="vpill lin" href="' + R + "certificado/?d=" + m.slug + '">Certificado</a>' : "") + "</div></div>"
-      + '<div class="dl-ban-art">' + tile(c, MI, { w: 168, q: f === m.n ? "✓" : f + "/" + m.n }) + "</div></section>"
+      + '<div class="dl-ban-art">' + icoD(c, MI, 150) + "</div></section>"
       + '<div class="dl-cards"><section class="dl-k"><div class="vring"><b>' + pc + '<small>%</small></b></div><div><p class="vk">Seu progresso</p><h3>' + (f === m.n ? "Disciplina fechada" : f ? "No caminho" : "Ainda não começou") + "</h3><p>" + (f === m.n ? "Todas as aulas feitas. O certificado já está liberado." : f ? "Faltam " + pl(m.n - f, "aula") + ". Uma por noite fecha a disciplina em " + pl(m.n - f, "noite") + "." : "Cada aula leva uns " + Math.round(x.aulas.slice(m.ini - 1, m.ini - 1 + m.n).reduce(function (t, a) { return t + a[1]; }, 0) / m.n) + " min, com teoria, exemplos, exercícios e teste.") + "</p></div></section>"
       + (pa ? '<a class="dl-k dl-prox" href="' + aulaUrl(c, prox) + '"><div><p class="vk">Próxima aula</p><h3>' + esc(pa[0]) + "</h3><p>Aula " + (prox - m.ini + 1) + " · " + pa[1] + ' min · teoria, exemplos, exercícios e teste</p></div><em class="vpill">Abrir ' + ICV.seta + "</em></a>" : '<a class="dl-k dl-prox" href="' + R + "certificado/?d=" + m.slug + '"><div><p class="vk">Concluída</p><h3>Ver o certificado</h3><p>Imprima ou salve em PDF.</p></div><em class="vpill">Abrir ' + ICV.seta + "</em></a>")
       + '<section class="dl-k dl-fix"><p class="vk">Para fixar</p><a href="' + discUrl(c, MI) + 'formulario/">Formulário e lista <span>→</span></a><a href="' + R + "exercicios/?etapa=" + et + "&area=" + c + '">Exercícios por assunto <span>→</span></a><a href="' + R + 'flashcards/">Flashcards <span>→</span></a></section></div>'
@@ -1395,29 +1474,27 @@
     return (BLOCOS = L);
   }
   function exJson() { return EXJ ? Promise.resolve(EXJ) : fetch(R + "exercicios.json?" + ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1]).then(function (r) { return r.json(); }).then(function (j) { EXJ = j; return j; }); }
-  function cardBloco(b) {  // 18/12 (V18)
-    var f = b.aulas.filter(function (i) { return feita(b.c, i); }).length, q = norm([b.t].concat(b.aulas.map(function (i) { return C[b.c].aulas[i - 1][0]; })).join(" "));
-    return '<a class="bl bl2 a-' + b.c + '" href="?b=' + b.k + '" data-q="' + esc(q) + '" data-c="' + b.c + '" data-e="' + b.e + '">' + tile(b.c, modDe(b.c, b.aulas[0]), { w: 58, st: 0 })
-      + '<span class="bl2-t"><span class="bl2-n">' + esc(b.niv.join(" · ")) + "</span><b>" + esc(b.t) + "</b></span>"
-      + '<dl class="vst"><div><dt>Exercícios</dt><dd>' + b.ex + "</dd></div><div><dt>Questões</dt><dd>" + b.q + "</dd></div><div><dt>Aulas</dt><dd>" + (f ? f + "<small>/" + b.aulas.length + "</small>" : b.aulas.length) + "</dd></div></dl>"
-      + '<em class="vpill">Treinar ' + ICV.seta + "</em></a>";
+  function cardBloco(b) {  // 19/12 (V21): linha com progresso do bloco
+    var q = norm([b.t].concat(b.aulas.map(function (i) { return C[b.c].aulas[i - 1][0]; })).join(" ")), rs = ((LS().bex || {})[b.k]) || {}, n = Object.keys(rs).length, st = b.ex && n >= b.ex ? "feita" : n ? "andando" : "nova";
+    return '<a class="bl dr a-' + b.c + " dr-" + st + '" href="?b=' + b.k + '" data-q="' + esc(q) + '" data-c="' + b.c + '" data-e="' + b.e + '">' + icoD(b.c, modDe(b.c, b.aulas[0]), 56)
+      + '<span class="dr-t"><b>' + esc(b.t) + "</b><small>" + esc(b.niv.join(" · ")) + " · " + pl(b.ex, "exercício") + (b.q ? " · " + pl(b.q, "questão", "questões") : "") + '</small><span class="achou"></span><span class="dr-p"><span class="vbar"><i style="width:' + (b.ex ? Math.round(100 * n / b.ex) : 0) + '%"></i></span><i>' + n + "/" + b.ex + "</i></span></span>"
+      + '<em class="dr-b">' + (st === "feita" ? "Rever" : st === "andando" ? "Continuar" : "Treinar") + "</em></a>";
   }
   function exercicios() {
     var bk = QS.get("b"), B_ = blocos().filter(function (x) { return x.k === bk; })[0];
     if (B_) return blocoEx(B_);
     trilha([["Início", R], ["Estudo"], ["Exercícios"]]);
     var e0 = QS.get("etapa"); e0 = ETQ[e0] ? e0 : "escola";
-    var h = '<section class="cat v16 exs"><div class="cat-cab"><div><h2>Exercícios por assunto</h2><p>Escolha um bloco e treine. Cada exercício tem a resolução escondida para você tentar antes; no fim do bloco, faça as questões de múltipla escolha.</p></div>'
-      + '<label class="busca"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="ex-busca" placeholder="Buscar: multiplicação, fração, atrito…" autocomplete="off"></label></div>'
-      + '<div class="etapas mini">' + ETAPAS.map(function (e) { var bs = blocos().filter(function (b) { return b.e === e; }); return '<button class="et et-' + e + (e === e0 ? " on" : "") + '" data-xe="' + e + '"><span class="rot">' + esc(ETQ[e].s) + "</span><b>" + esc(ETQ[e].t) + "</b><em>" + pl(bs.length, "bloco") + " · " + pl(bs.reduce(function (s_, b) { return s_ + b.ex; }, 0), "exercício") + "</em></button>"; }).join("") + "</div>"
+    var h = '<section class="cat v16 exs cat2">' + catBan("ex", "Exercícios por assunto")
+      + '<div class="etapas mini seg3">' + ETAPAS.map(function (e) { var bs = blocos().filter(function (b) { return b.e === e; }); return '<button class="et et-' + e + (e === e0 ? " on" : "") + '" data-xe="' + e + '"><span class="seg3-t"><b>' + esc(ETQ[e].t) + "</b><small>" + esc(ETQ[e].s) + '</small></span><span class="seg3-n">' + pl(bs.length, "bloco") + "<i>" + pl(bs.reduce(function (s_, b) { return s_ + b.ex; }, 0), "exercício") + "</i></span></button>"; }).join("") + "</div>"
       + '<div class="filtros"><button class="on" data-xa="">Matemática e Física</button><button data-xa="matematica" class="a-matematica"><i class="dot"></i>Matemática</button><button data-xa="fisica" class="a-fisica"><i class="dot"></i>Física</button></div>';
     ETAPAS.forEach(function (e) {
       h += '<div class="cat-etapa" data-etapa="' + e + '">';
       AREAS.forEach(function (c) {
         var bs = blocos().filter(function (b) { return b.e === e && b.c === c; }); if (!bs.length) return;
         h += '<div class="cat-area a-' + c + '" data-area="' + c + '"><h3><i class="dot"></i>' + esc(C[c].area) + "<small>" + pl(bs.length, "bloco") + "</small></h3>";
-        if (e === "escola") ["Fundamental", "Médio"].forEach(function (sg) { var bb = bs.filter(function (b) { return b.seg === sg; }); if (bb.length) h += '<div class="cat-seg"><h4>' + esc(SEGS[sg]) + '</h4><div class="bls">' + bb.map(cardBloco).join("") + "</div></div>"; });
-        else h += '<div class="cat-seg"><div class="bls">' + bs.map(cardBloco).join("") + "</div></div>";
+        if (e === "escola") ["Fundamental", "Médio"].forEach(function (sg) { var bb = bs.filter(function (b) { return b.seg === sg; }); if (bb.length) h += '<div class="cat-seg dr-card"><header><h4>' + esc(SEGS[sg]) + "</h4><small>" + pl(bb.length, "bloco") + '</small></header><div class="dr-l">' + bb.map(cardBloco).join("") + "</div></div>"; });
+        else h += '<div class="cat-seg dr-card"><header><h4>Blocos por assunto</h4><small>' + pl(bs.length, "bloco") + '</small></header><div class="dr-l">' + bs.map(cardBloco).join("") + "</div></div>";
         h += "</div>";
       });
       h += "</div>";
@@ -1454,7 +1531,7 @@
       var h = '<section class="dl-ban bx-ban a-' + b.c + '"><div class="dl-ban-t"><p class="vk">Exercícios · ' + esc(ETQ[b.e].t) + " · " + esc(C[b.c].area) + " · " + esc(b.niv.join(" · ")) + "</p><h1>" + esc(b.t) + '</h1><p class="dl-ban-s">' + pl(tot, "exercício") + " em " + pl(b.aulas.length, "aula") + ". Resolva no papel, abra a resolução e diga como foi.</p>"
         + '<div class="dl-ban-p"><b id="bx-n">0<small>/' + tot + '</small></b><span>resolvidos</span><span class="vbar"><i id="bx-bar" style="width:0"></i></span></div>'
         + '<div class="dl-ban-ac">' + (b.q ? '<button class="vpill dl-go" data-xq="' + b.k + '">Treinar com ' + pl(Math.min(15, b.q), "questão", "questões") + " " + ICV.seta + "</button>" : "") + '<a class="vpill lin" href="' + R + "exercicios/?etapa=" + b.e + '">Outros blocos</a></div></div>'
-        + '<div class="dl-ban-art">' + tile(b.c, modDe(b.c, b.aulas[0]), { w: 150, st: 0 }) + "</div></section>";
+        + '<div class="dl-ban-art">' + icoD(b.c, modDe(b.c, b.aulas[0]), 150) + "</div></section>";
       var g = 0;
       b.aulas.forEach(function (i) {
         var a = C[b.c].aulas[i - 1], L = X[ka(b.c, i)] || [], ok = feita(b.c, i);

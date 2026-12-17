@@ -1268,6 +1268,11 @@ body.tema-escuro:not(.jogo) .fx-foco.on i{color:#1c0070}
 
 
 
+
+
+
+
+
 /* ===== V9: ajustes finos dos temas (depois do bloco gerado) ===== */
 /* botão de tema dentro da chave de layout */
 .j-modo-s{width:1px;align-self:stretch;margin:4px 4px;background:currentColor;opacity:.15}
@@ -2647,3 +2652,76 @@ body .pt .bx-l details>p{margin:14px 0 0;padding:16px 20px;border-left:3px solid
 @media (max-width:700px){.dl-ban{grid-template-columns:1fr;padding:26px 22px}.dl-ban-art{display:none}.dl-cards{grid-template-columns:1fr}.dl-fix{grid-column:auto}.dl-card{padding:20px 18px 8px}.dl-b{padding:8px 12px;font-size:10.5px}.bx-aula>header{flex-direction:column;align-items:flex-start}}
 body .pt .dl-ban .vk,body .pt .dl-k .vk,body .pt .dl-card .vk,body .pt .au-ph .vk{color:var(--w-k)}
 .dl-prox{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px}
+/* ===================== V21 (19/12): catálogo de aulas e de exercícios no padrão novo ===================== */
+.cat-ban{grid-template-columns:minmax(0,1fr) minmax(260px,340px);margin-bottom:16px}
+.cat-ban .cb-busca{display:flex;align-items:center;gap:10px;margin-top:24px;max-width:520px;padding:0 16px;height:50px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)!important;color:#B5B0C5}
+.cat-ban .cb-busca svg{width:18px;height:18px;flex:none}
+body .pt .cat-ban .cb-busca input{flex:1;min-width:0;background:none!important;border:0!important;outline:0;color:#F1EEE9!important;font:inherit;font-size:15px;padding:0!important;height:auto!important;box-shadow:none!important}
+.cat-ban .cb-busca input::placeholder{color:#8A8599}
+.cat-ban .cb-busca:focus-within{border-color:#B9A2FF!important;background:rgba(255,255,255,.12)}
+.cb-cont{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#F1EEE9;text-decoration:none}
+a.cb-cont:hover{border-color:#B9A2FF}
+body .pt .cb-cont b{font-size:20px;font-weight:400;line-height:1.25;color:#F1EEE9}
+body .pt .cb-cont small{font-size:13px;line-height:1.5;color:#B5B0C5!important}
+.cb-cont .vpill{align-self:flex-start;margin-top:12px;background:#F1EEE9;border-color:#F1EEE9;color:#16141C!important;padding:11px 18px;font-size:13.5px}
+/* etapas: barra segmentada */
+body .pt .seg3.seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;margin:0 0 16px;background:var(--w-pan);border:1px solid var(--w-fio);border-radius:var(--w-rd)}
+body .pt .seg3.seg3 .et{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:11px;min-width:0;transition:background .2s}
+body .pt .seg3.seg3 .et::before,body .pt .seg3.seg3 .et::after{content:none!important}
+body .pt .seg3.seg3 .et:hover{background:var(--w-cab)}
+.seg3-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+body .pt .seg3-t b{font-size:18px;font-weight:500;color:var(--w-tx);letter-spacing:-.01em}
+body .pt .seg3-t small{font-size:12px;color:var(--w-mu2)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg3-n{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12.5px;color:var(--w-mu);white-space:nowrap}.seg3-n i{font-style:normal;font-size:11.5px;color:var(--w-mu2)}
+body .pt .seg3.seg3 .et.on{background:var(--w-pill)}
+body .pt .seg3.seg3 .et.on b,body .pt .seg3.seg3 .et.on .seg3-n{color:var(--w-pillt)}
+body .pt .seg3.seg3 .et.on small,body .pt .seg3.seg3 .et.on .seg3-n i{color:var(--w-pillt)!important;opacity:.6}
+/* filtros */
+body .pt .cat2 .filtros{margin:0 0 26px}
+/* títulos de área */
+body .pt .cat2 .cat-area>h3{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;font-size:26px;font-weight:400;letter-spacing:-.015em;color:var(--w-tx)}
+body .pt .cat2 .cat-area>h3 small{font-size:13px;color:var(--w-mu2)}
+body .pt .cat2 .cat-area>h3 .dot{align-self:center}
+body .pt .cat2 .cat-area{display:flex;flex-direction:column;gap:16px}
+/* cartão com as linhas */
+.dr-card{padding:24px 28px 10px;background:var(--w-pan);border:1px solid var(--w-fio);border-radius:var(--w-rd)}
+.dr-card>header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--w-fio)}
+body .pt .dr-card>header h4{margin:0!important;padding:0!important;font-size:11.5px!important;font-weight:500;letter-spacing:.2em!important;text-transform:uppercase;color:var(--w-k)!important;border:0!important}
+body .pt .dr-card>header h4::before,body .pt .dr-card>header h4::after{content:none!important}
+body .pt .dr-card>header small{font-size:12.5px;color:var(--w-mu2)!important}
+.dr-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+body .pt .dr.dr{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--w-fio);min-width:0;color:var(--w-tx)}
+body .pt .dr.dr[hidden]{display:none}
+body .pt .dr.dr::before,body .pt .dr.dr::after{content:none!important}
+.dr .ji{flex:none;border-radius:12px}
+.dr-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+body .pt .dr-t b{font-size:15.5px;font-weight:500;line-height:1.3;color:var(--w-tx);transition:color .2s}
+body .pt .dr-t>small{font-size:12.5px;color:var(--w-mu2)!important}
+.dr-p{display:flex;align-items:center;gap:10px;margin-top:4px;max-width:220px}.dr-p .vbar{flex:1;height:3px}.dr-p i{font-style:normal;font-size:11.5px;color:var(--w-mu2)}
+body .pt .dr .achou:empty{display:none}
+.dr-b{flex:none;padding:10px 18px;border:1px solid var(--w-tx);border-radius:999px;font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-tx);transition:background .2s,color .2s,border-color .2s}
+body .pt .dr.dr:hover b{color:var(--w-k)}
+body .pt .dr.dr:hover .dr-b,body .pt .dr-andando .dr-b{background:var(--w-pill);border-color:var(--w-pill);color:var(--w-pillt)}
+body .pt .dr-feita .dr-b{border-color:#2E9E6B;color:#2E9E6B}
+body .pt .dr-feita .dr-p .vbar i{background:#2E9E6B}
+/* busca ativa: etapas aparecem juntas */
+body .pt .cat2 .cat-etapa{gap:34px}
+body .pt .cat2 .cat-ex{border-radius:var(--w-rd);clip-path:none}
+@media (max-width:1100px){.cat-ban{grid-template-columns:1fr}.dr-l{grid-template-columns:1fr}}
+@media (max-width:700px){body .pt .seg3.seg3{grid-template-columns:1fr}.seg3-t small{display:none}.dr-card{padding:18px 16px 6px}.dr .ji{--w:48px!important}.dr-b{padding:8px 12px;font-size:10px}.dr-p{display:none}body .pt .cat2 .cat-area>h3{font-size:22px}}
+body.jogo .pt .dr.dr,body .pt .dr.dr{background:none!important;border:0!important;border-bottom:1px solid var(--w-fio)!important;border-radius:0!important;box-shadow:none!important;color:var(--w-tx)!important}
+body .pt .seg3.seg3 .et b::after,body .pt .seg3.seg3 .et b::before{content:none!important}
+body .pt .cat2 .jb{margin:0 0 16px}
+body .pt .dl-ban + .jb-dialogo{background:var(--w-pan)!important;border:1px solid var(--w-fio)!important;border-radius:var(--w-rd);clip-path:none!important;box-shadow:none!important;margin:0 0 16px!important}
+body .pt .dl-ban + .jb-dialogo::before,body .pt .dl-ban + .jb-dialogo::after{content:none!important}
+body .pt .dl-ban + .jb-dialogo .jb-tx p{color:var(--w-mu)!important}body .pt .dl-ban + .jb-dialogo .jb-tx b{color:var(--w-tx)!important}
+body .pt .dl-ban + .jb-dialogo .jb-seta{display:none}
+/* V22: ícones minimalistas das disciplinas (traço fino + detalhe roxo, na paleta da plataforma) */
+.icd{--w:56px;width:var(--w);height:var(--w);flex:none;display:grid;place-items:center;border-radius:calc(var(--w)*.26);background:var(--w-at2);border:1px solid var(--w-fio);color:var(--w-tx);transition:background .2s,border-color .2s}
+.icd svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.icd .k{stroke:var(--w-k)}.icd .f{fill:var(--w-k);stroke:none}.icd .fk{fill:var(--w-k);fill-opacity:.25;stroke:var(--w-k)}
+body .pt .dr.dr:hover .icd{border-color:var(--w-k)}
+body .pt .dr-feita .icd{background:rgba(46,158,107,.1);border-color:rgba(46,158,107,.35)}
+.dl-ban .icd{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#F1EEE9;--w-k:#B9A2FF;box-shadow:0 30px 60px -30px rgba(135,98,243,.7)}
+.dl-ban .icd svg{stroke-width:1.2}
+.icd svg{width:66%;height:66%;stroke-width:1.9}.icd .k{stroke-width:2.3}.icd .fk{fill-opacity:.35}
