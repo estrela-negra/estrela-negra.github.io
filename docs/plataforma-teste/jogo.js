@@ -290,7 +290,7 @@
   }
   function novoRecurso(r) {
     var b = document.createElement("div"); b.className = "j-novo";
-    b.innerHTML = '<div class="j-novo-in"><p class="j-n1">Novo recurso disponível</p><div class="j-aneis"><i></i><i></i><i></i><span>✦</span></div><h3>Nível ' + r.lv + "</h3><p>" + esc(r.t) + ": <b>" + esc(r.s) + '</b></p></div><p class="j-fechar">Toque em qualquer lugar para fechar</p>';
+    b.innerHTML = '<div class="j-novo-in"><p class="j-n1">Novo recurso disponível</p><div class="j-aneis"><i></i><i></i><i></i><span class="j-md-up">' + medalha(r.lv) + '</span></div><h3>Nível ' + r.lv + '</h3><p class="j-md-n">Medalha ' + mdNome(r.lv) + "</p><p>" + esc(r.t) + ": <b>" + esc(r.s) + '</b></p></div><p class="j-fechar">Toque em qualquer lugar para fechar</p>';
     document.body.appendChild(b); setTimeout(function () { b.classList.add("on"); }, 30);
     b.addEventListener("click", function () { b.remove(); });
   }
@@ -597,10 +597,10 @@
     var st = [["Luz", fmt(D.luz)], ["Noites seguidas", D.noites], ["Fótons", fmt(poeira())]];
     var prox = RECOMP.filter(function (r) { return r.lv > lv; })[0];
     return '<section class="jf2 a-' + p.area + '">'
-      + '<div class="jf-palco" style="background-image:url(' + IMG + 'fundos/' + eq("fundo") + '.webp?v=11)"><i class="jf-chao"></i>' + figuraViva(p) + '<button class="jf-trocar" data-jtroca>' + IC.troca + 'Trocar tripulante</button></div>'
+      + '<div class="jf-palco" style="background-image:url(' + IMG + 'fundos/' + eq("fundo") + '.webp?v=11)"><i class="jf-chao"></i>' + figuraViva(p) + '<a class="jf-md" href="' + R + 'ranking/" aria-label="Medalha de ranking: ' + mdNome(lv) + '">' + medalha(lv) + '<span>' + mdNome(lv) + '</span></a><button class="jf-trocar" data-jtroca>' + IC.troca + 'Trocar tripulante</button></div>'
       + '<div class="jf2-pan"><p class="jf2-tag">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + "</p>"
       + '<h3>' + esc(p.n) + "</h3>" + '<p class="jf2-sub">' + esc(p.t) + "</p>"
-      + '<div class="jf2-lv"><span class="jf2-nv"><small>Nível</small><b>' + lv + '</b></span><div><p><b>' + esc(tituloEq(lv)) + "</b><span>" + xp + '/100 de luz</span></p><div class="j-bar"><i style="width:' + xp + '%"></i></div>'
+      + '<div class="jf2-lv"><span class="jf2-nv"><small>Nível</small><b>' + lv + '</b><small class="jf2-md">' + mdNome(lv) + '</small></span><div><p><b>' + esc(tituloEq(lv)) + "</b><span>" + xp + '/100 de luz</span></p><div class="j-bar"><i style="width:' + xp + '%"></i></div>'
       + (prox ? '<small class="jf2-prox">No nível ' + prox.lv + ": " + esc(prox.t + " · " + prox.s) + "</small>" : "") + "</div></div>"
       + '<dl class="jf2-st">' + st.map(function (s) { return "<div><dt>" + s[0] + "</dt><dd>" + s[1] + "</dd></div>"; }).join("") + "</dl>"
       + '<nav class="jf2-ac ac13"><button data-jmis>' + mini("m-acerto") + 'Missões</button><button data-jloja>' + mini("bau") + 'Loja</button><button data-jsinal>' + mini("pulsar") + 'Sinal</button><a href="' + R + 'plano/">' + mini("r-titulo") + 'Passe</a><a href="' + R + 'conquistas/">' + mini("t-semana") + 'Conquistas</a><a href="' + R + 'ranking/">' + mini("t-nivel") + 'Ranking</a><button data-jinv>' + mini("inventario") + "Inventário</button></nav>"
@@ -611,7 +611,7 @@
   function cartaoMenu(p) {
     var n = document.querySelector(".pt-nav"); if (!n || n.querySelector(".jm")) return;
     var lv = nivel(D.luz), xp = D.luz % 100;
-    n.insertAdjacentHTML("afterbegin", '<div class="jm a-' + p.area + '"><button class="jm-b" data-jtroca title="Trocar de tripulante">' + retrato(p, "jm-av") + '<span class="jm-t"><b>' + esc(p.n) + "</b><small>Nv. " + lv + " · " + esc(tituloEq(lv)) + '</small><i class="j-bar"><i style="width:' + xp + '%"></i></i></span></button><div class="jm-r"><span title="Fótons"><i class="j-po"></i>' + fmt(poeira()) + '</span><button data-jmis>Missões</button><button data-jloja>Loja</button><button data-jinv class="jm-inv" title="Inventário">' + mini("inventario") + '<span>Inventário</span></button><button data-jsinal class="jm-sinal"><i class="j-pu"></i>' + pulsares() + '</button></div></div>'); marcaMis();
+    n.insertAdjacentHTML("afterbegin", '<div class="jm a-' + p.area + '"><button class="jm-b" data-jtroca title="Trocar de tripulante">' + retrato(p, "jm-av") + '<span class="jm-md">' + medalha(lv) + '</span><span class="jm-t"><b>' + esc(p.n) + "</b><small>Nv. " + lv + " · " + esc(tituloEq(lv)) + '</small><i class="j-bar"><i style="width:' + xp + '%"></i></i></span></button><div class="jm-r"><span title="Fótons"><i class="j-po"></i>' + fmt(poeira()) + '</span><button data-jmis>Missões</button><button data-jloja>Loja</button><button data-jinv class="jm-inv" title="Inventário">' + mini("inventario") + '<span>Inventário</span></button><button data-jsinal class="jm-sinal"><i class="j-pu"></i>' + pulsares() + '</button></div></div>'); marcaMis();
   }
 
   // ---------- o tripulante em cada tela, em posições diferentes
@@ -632,11 +632,80 @@
   }
   // 19/12 (V23): cartão em que o tripulante resume a página (dados vêm do pt.js em window.PT_RESUMO)
   var JR_LADO = { disciplinas: "", disciplina: " jr-dir", aula: "", exercicios: " jr-dir", questoes: "", flashcards: " jr-dir" };
+  // ---------- V26: medalha de ranking (muda de metal a cada 5 níveis; ganha uma estrela a cada nível)
+  var MD_T = [["Bronze", "#f6d2ad", "#c9854f", "#6e3c1d"], ["Prata", "#ffffff", "#c7cbd6", "#727a8e"], ["Ouro", "#fff3c2", "#e3b14a", "#8a5c12"], ["Platina", "#f6f3ff", "#c2b9ec", "#665b9f"], ["Estelar", "#efe6ff", "#a184ff", "#4a28b4"]], MD_N = 0;
+  function mdTier(lv) { return Math.min(4, Math.floor((Math.max(1, lv) - 1) / 5)); }
+  function mdNome(lv) { var t = mdTier(lv), k = lv > 20 ? 5 : (lv - 1) % 5 + 1; return MD_T[t][0] + " " + ["I", "II", "III", "IV", "V"][k - 1]; }
+  function medalha(lv, cls) {
+    // 19/12 (V26b): emblema de astrolábio, sem fita. Rosa dos ventos facetada + aro com marcas + núcleo escuro com o número.
+    // Bronze: 4 pontas · Prata: +4 diagonais · Ouro: +órbita · Platina: +8 pontas finas · Estelar: brilho roxo e 2 órbitas.
+    lv = Math.max(1, lv || 1); var t = mdTier(lv), c = MD_T[t], k = lv > 20 ? 5 : (lv - 1) % 5 + 1, u = "md" + (++MD_N), C = 60, s = "";
+    var P = function (r, a) { return (C + r * Math.cos(a)).toFixed(2) + "," + (C + r * Math.sin(a)).toFixed(2); };
+    var ponta = function (a, R, w, op) { var T = P(R, a), L = P(30, a - w), D = P(30, a + w), M = C + "," + C; return '<polygon points="' + T + " " + L + " " + M + '" fill="' + c[1] + '" opacity="' + op + '"/><polygon points="' + T + " " + D + " " + M + '" fill="' + c[3] + '" opacity="' + op + '"/>'; };
+    s += '<defs><linearGradient id="' + u + 'm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[1] + '"/><stop offset=".5" stop-color="' + c[2] + '"/><stop offset="1" stop-color="' + c[3] + '"/></linearGradient>'
+      + '<radialGradient id="' + u + 'c" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="' + (t === 4 ? "#3b2479" : "#262033") + '"/><stop offset="1" stop-color="#0a0810"/></radialGradient>'
+      + '<radialGradient id="' + u + 'g"><stop offset="0" stop-color="' + c[2] + '" stop-opacity=".55"/><stop offset="1" stop-color="' + c[2] + '" stop-opacity="0"/></radialGradient>'
+      + '<linearGradient id="' + u + 'b" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+      + '<clipPath id="' + u + 'k"><circle cx="60" cy="60" r="31"/></clipPath></defs>';
+    if (t >= 3) s += '<circle cx="60" cy="60" r="58" fill="url(#' + u + 'g)"/>';
+    var Q = Math.PI / 4, i;
+    if (t >= 3) for (i = 0; i < 8; i++) s += ponta(i * Q + Q / 2 - Math.PI / 2, 47, .07, .55);      // pontas finas
+    if (t >= 1) for (i = 0; i < 4; i++) s += ponta(i * 2 * Q + Q - Math.PI / 2, 46, .2, 1);        // diagonais
+    for (i = 0; i < 4; i++) s += ponta(i * 2 * Q - Math.PI / 2, 57, .24, 1);                        // cardeais
+    if (t >= 2) s += '<g transform="rotate(-24 60 60)"><ellipse cx="60" cy="60" rx="54" ry="15" fill="none" stroke="url(#' + u + 'm)" stroke-width="1.3" opacity=".9"/><circle cx="' + (60 + 54 * Math.cos(2.5)).toFixed(1) + '" cy="' + (60 + 15 * Math.sin(2.5)).toFixed(1) + '" r="2.8" fill="' + c[1] + '"/></g>';
+    if (t >= 4) s += '<ellipse cx="60" cy="60" rx="52" ry="12" transform="rotate(32 60 60)" fill="none" stroke="url(#' + u + 'm)" stroke-width="1" opacity=".7"/>';
+    // aro com marcas de astrolábio
+    s += '<circle cx="60" cy="60" r="36" fill="url(#' + u + 'm)"/><circle cx="60" cy="60" r="36" fill="none" stroke="' + c[3] + '" stroke-width=".8" opacity=".6"/>';
+    var tk = ""; for (i = 0; i < 36; i++) { var a = i * Math.PI / 18, r1 = i % 3 ? 33.6 : 32.4; tk += "M" + P(35, a) + "L" + P(r1, a); } s += '<path d="' + tk + '" stroke="' + c[3] + '" stroke-width=".7" opacity=".7"/>';
+    // núcleo
+    s += '<circle cx="60" cy="60" r="31" fill="url(#' + u + 'c)"/><circle cx="60" cy="60" r="31" fill="none" stroke="' + c[1] + '" stroke-opacity=".35" stroke-width=".8"/>';
+    s += '<text x="60" y="' + (lv > 9 ? 66 : 67) + '" text-anchor="middle" font-family="Space Grotesk,system-ui,sans-serif" font-weight="600" font-size="' + (lv > 99 ? 17 : lv > 9 ? 21 : 24) + '" letter-spacing="-.5" fill="url(#' + u + 'm)">' + lv + "</text>";
+    // estrelas do nível, em linha sob o número
+    for (i = 0; i < k; i++) { var x = 60 + (i - (k - 1) / 2) * 7.6; s += '<path transform="translate(' + x.toFixed(1) + ' 78.5)" d="M0-3.4L.85-.85 3.4 0 .85.85 0 3.4-.85.85-3.4 0-.85-.85z" fill="' + c[1] + '"/>'; }
+    s += '<g clip-path="url(#' + u + 'k)"><rect class="md-br" x="0" y="20" width="26" height="80" fill="url(#' + u + 'b)" transform="skewX(-18)"/></g>';
+    return '<svg class="md ' + (cls || "") + " md-t" + t + '" viewBox="0 0 120 120" role="img" aria-label="Medalha nível ' + lv + " · " + mdNome(lv) + '"><title>Nível ' + lv + " · " + mdNome(lv) + "</title>" + s + "</svg>";
+  }
+  window.PT_MEDALHA = medalha;
+
+  // ---------- V26: a Lyra fala em cada página (voz escolhida pelo Bruno: Leda/anime). Uma vez por página por sessão; dá para silenciar.
+  var FALAS = {"disciplinas": "Aqui ficam todas as disciplinas! Escolhe uma e a gente começa pela primeira aula, no seu ritmo.", "disciplina": "Essa disciplina tem várias aulas em sequência. Vai uma de cada vez, que o conteúdo encaixa direitinho!", "aula": "Hora da aula! Lê com calma, faz os exemplos e depois testa nos exercícios. Eu tô aqui do seu lado!", "exercicios": "Exercícios! Resolve no papel, digita o resultado e aperta Conferir. Você tem duas tentativas, viu?", "questoes": "Simulado é treino de prova de verdade. Respira fundo, lê o enunciado inteiro... você consegue!", "desempenho": "Aqui você vê seus acertos e erros. Errar faz parte, tá? É assim que a gente descobre o que revisar.", "ranking": "O ranking da tripulação! Cada aula concluída te faz subir. E a sua medalha cresce junto!", "conquistas": "Suas conquistas! Cada uma conta um pedacinho da sua jornada. Tô muito orgulhosa de você!", "trilhas": "As trilhas montam o caminho certinho até o seu objetivo. É só seguir as estrelas!", "plano": "Vamos organizar a semana? Um plano de estudos bem feito vale mais que maratona de última hora.", "flashcards": "Flashcards! Vira o cartão, tenta lembrar antes... e repete amanhã. A memória adora repetição.", "laboratorio": "Chegamos ao laboratório! Mexe nos controles e vê a física acontecendo bem na sua frente.", "glossario": "Esqueceu uma fórmula? Tá tudo aqui, explicadinho, com o que cada letra significa.", "formulario": "O formulário junta as fórmulas da aula num lugar só. Ótimo pra revisar antes da prova!", "bibliografia": "Esses são os livros que a gente usa nas aulas. Quer se aprofundar? Começa por aqui!", "cursos": "Esses são os cursos completos da Monitoria. Dá uma olhada e escolhe o seu próximo desafio!", "certificado": "Você terminou! Esse certificado é todinho seu. Parabéns, tripulante!", "acesso": "Oi! Entra com a sua conta Google e vem estudar com a gente. Tem plano grátis pra começar!", "inicio": "Oiê! Eu sou a Lyra! Que bom ter você aqui na Monitoria Exatas! A gente vai estudar física, matemática e astronomia juntinhos, e eu vou estar do seu lado em cada aula. Bora começar?"}, BV_A = null, BV_T = 0;
+  function lyraMuda() { return localStorage.getItem("pt_lyra_mudo") === "1"; }
+  function bvFecha() { var c = document.querySelector(".bv"); clearTimeout(BV_T); if (BV_A) BV_A.pause(); if (c) { c.classList.remove("on"); setTimeout(function () { c.remove(); }, 450); } }
+  function bvToca(auto) {
+    var c = document.querySelector(".bv"); if (!c) return; clearTimeout(BV_T);
+    if (BV_A) { BV_A.pause(); BV_A = null; }
+    var a = BV_A = new Audio(IMG + "vozes/lyra_" + c.getAttribute("data-pg") + ".m4a"); a.volume = .9;
+    a.addEventListener("play", function () { c.classList.add("bv-fala"); c.classList.remove("bv-pede"); });
+    a.addEventListener("pause", function () { c.classList.remove("bv-fala"); });
+    a.addEventListener("ended", function () { c.classList.remove("bv-fala"); BV_T = setTimeout(bvFecha, 6000); });
+    var pr = a.play(); if (pr && pr.catch) pr.catch(function () { if (auto) c.classList.add("bv-pede"); });
+  }
+  function lyraFala(pg, forca) {
+    pg = FALAS[pg] ? pg : null; if (!pg || document.querySelector(".bv")) return;
+    var k = "pt_bv_" + pg; if (!forca && sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1");
+    var mudo = lyraMuda();
+    var h = '<aside class="bv a-observacao' + (mudo ? " bv-mudo" : "") + '" data-pg="' + pg + '" role="status" aria-label="A Lyra diz"><button type="button" class="bv-x" data-bvx aria-label="Fechar">×</button>'
+      + '<button type="button" class="bv-ret" data-bvplay aria-label="Ouvir a Lyra"><img src="' + IMG + 'lyra_r.webp" alt=""><i class="bv-on"></i><i class="bv-on"></i></button>'
+      + '<div class="bv-tx"><p class="bv-k"><b>Lyra</b> · Astrônoma da torre norte</p><p class="bv-f">' + esc(FALAS[pg]) + "</p>"
+      + '<div class="bv-ac"><button type="button" class="bv-play" data-bvplay><i></i><span>Ouvir a Lyra</span></button>'
+      + '<button type="button" class="bv-som" data-bvmudo aria-pressed="' + mudo + '">' + (mudo ? "Voz desligada" : "Silenciar a voz") + "</button></div></div></aside>";
+    document.body.insertAdjacentHTML("beforeend", h);
+    setTimeout(function () { var c = document.querySelector(".bv"); if (c) c.classList.add("on"); }, 40);
+    if (!mudo) setTimeout(function () { bvToca(true); }, 700); else BV_T = setTimeout(bvFecha, 9000);
+  }
+  window.PT_LYRA = function (pg) { lyraFala(pg || PG, true); };
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.closest("[data-bvplay]")) { var c0 = document.querySelector(".bv"); if (c0 && c0.classList.contains("bv-fala")) { BV_A.pause(); } else bvToca(false); return; }
+    var m = t.closest("[data-bvmudo]"); if (m) { var mu = !lyraMuda(); localStorage.setItem("pt_lyra_mudo", mu ? "1" : "0"); m.setAttribute("aria-pressed", mu); m.textContent = mu ? "Voz desligada" : "Silenciar a voz"; var c1 = m.closest(".bv"); c1.classList.toggle("bv-mudo", mu); if (mu && BV_A) BV_A.pause(); return; }
+    if (t.closest("[data-bvx]")) bvFecha();
+  });
+
   function cartaoResumo(p, o) {
     var min = localStorage.getItem("pt_jr_min") === "1";
     var semFig = PG === "aula";  // 19/12 (V25): na aula o tripulante já está no canto (dock); o resumo fica só texto, sem personagem repetido
-    return '<aside class="jr a-' + p.area + (JR_LADO[PG] || "") + (min ? " jr-min" : "") + (semFig ? " jr-sf" : "") + '" aria-label="Resumo de ' + esc(p.n) + '">' + (semFig ? "" : '<div class="jr-fig"><div class="jr-mov">' + figuraViva(p, "jr-f", "p-" + (o.pose || "fala")) + "</div></div>")
-      + '<div class="jr-tx"><p class="jr-k"><b>' + esc(p.n) + "</b> · " + esc(o.k || "Resumo da página") + '</p><p class="jr-t">' + esc(o.t) + "</p>"
+    return '<aside class="jr a-' + p.area + (JR_LADO[PG] || "") + (min ? " jr-min" : "") + (semFig ? " jr-sf" : "") + '" aria-label="Resumo de ' + esc(p.n) + '">' + (semFig ? "" : '<div class="jr-fig"><div class="jr-mov">' + figuraViva(p, "jr-f", "p-" + (o.pose || "fala")) + '</div><span class="jr-md">' + medalha(nivel(D.luz)) + '</span></div>')
+      + '<div class="jr-tx"><p class="jr-k">' + (semFig ? '<span class="jr-mdi">' + medalha(nivel(D.luz)) + "</span>" : "") + "<b>" + esc(p.n) + "</b> · " + esc(o.k || "Resumo da página") + '</p><p class="jr-t">' + esc(o.t) + "</p>"
       + '<ul class="jr-l">' + (o.itens || []).filter(Boolean).map(function (t, i) { return '<li style="--i:' + i + '">' + esc(t) + "</li>"; }).join("") + "</ul>" + (o.dica ? '<p class="jr-d">' + esc(o.dica) + "</p>" : "") + "</div>"
       + '<button type="button" class="jr-x" data-jrx aria-label="' + (min ? "Abrir o resumo" : "Recolher o resumo") + '"><i></i></button></aside>';
   }
@@ -907,6 +976,7 @@
     guardaPagina(); travas(); var trT = 0; new MutationObserver(function () { clearTimeout(trT); trT = setTimeout(travas, 80); }).observe(document.getElementById("pt") || B, { childList: true, subtree: true });
     setTimeout(checaReliquias, 2600); setTimeout(anima, 60);
     if (PG === "inicio") montaHome();
+    setTimeout(function () { lyraFala(PG, false); }, PG === "inicio" ? 1800 : 1200);
     if (PG === "plano") montaPlano();
     if (PG === "aula") espera(function () { return document.querySelector(".pa li"); }, montaAula, 120);
   }
