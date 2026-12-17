@@ -4,6 +4,7 @@
    Páginas (data-pg): inicio, disciplinas, disciplina, aula, bibliografia, conquistas. Os cursos chegam em window.PT_CURSOS (novas_i.py). */
 (function () {
   var B = document.body, PG = B.getAttribute("data-pg"), R = B.getAttribute("data-raiz");
+  var LOGO = window.PT_LOGO || { h: "", v: "", s: "" };  // 17/12: logo oficial da Astra (SVG embutido, cor herdada)
   var C = window.PT_CURSOS, ORD = Object.keys(C), LUZ_AULA = 40, LUZ_MAG = 200;
   var main = document.getElementById("pt"), barra = document.getElementById("pt-barra"), lado = document.getElementById("pt-lado"), trilhaEl = document.getElementById("pt-trilha");
   var auth, db, eu = null, ST = null;
@@ -118,7 +119,7 @@
     }, function () { return false; });
   }
   function aguarda() {
-    main.innerHTML = '<div class="pt-login pt-espera"><div><span class="rot">Astra Academy · acesso por convite</span><h2>Seu pedido está <em>em análise</em></h2>'
+    main.innerHTML = '<div class="pt-login pt-espera"><div><span class="pt-login-logo">' + LOGO.v + '</span><span class="rot">Astra Academy · acesso por convite</span><h2>Seu pedido está <em>em análise</em></h2>'
       + "<p>Recebemos seu pedido de acesso com a conta <b>" + esc(meuEmail()) + "</b>. Assim que a equipe liberar, é só voltar aqui: a plataforma abre sozinha.</p>"
       + '<div class="pt-esp-ac"><button class="bt" data-reconf>Já fui liberado, conferir de novo</button><button class="bt lin" data-sair>Entrar com outra conta</button></div>'
       + '<small>Dúvidas ou acesso para escolas: fale com a gente pelo Instagram @estrelanegra_p.</small><a class="pt-login-pl" href="' + R + 'acesso/#planos">Ver planos e valores →</a></div></div>';
@@ -126,7 +127,7 @@
   function adminPg() {
     trilha([["Administração"]]);
     if (!souAdm()) { main.innerHTML = '<div class="pt-msg"><h2>Área <em>restrita</em></h2><p>Só a administração da Astra Academy vê esta página.</p><a class="bt lin" href="' + R + '">Voltar ao início</a></div>'; return; }
-    main.innerHTML = '<section class="adm"><p class="vk">Astra Academy · administração</p><h1>Quem pode <em>entrar</em></h1><p class="adm-sub">Ninguém entra na plataforma sem estar liberado aqui. Quem tenta entrar aparece em <b>Pedidos</b>; você também pode liberar um e-mail antes de a pessoa tentar.</p>'
+    main.innerHTML = '<section class="adm"><p class="vk adm-marca">' + LOGO.s + 'Astra Academy · administração</p><h1>Quem pode <em>entrar</em></h1><p class="adm-sub">Ninguém entra na plataforma sem estar liberado aqui. Quem tenta entrar aparece em <b>Pedidos</b>; você também pode liberar um e-mail antes de a pessoa tentar.</p>'
       + '<form class="adm-add" data-admadd><input type="email" required placeholder="email@exemplo.com" aria-label="E-mail para liberar"><button class="bt">Liberar e-mail</button></form>'
       + '<div class="adm-abas" role="tablist"><button class="on" data-admaba="p">Pedidos <b data-admn="p">·</b></button><button data-admaba="l">Liberados <b data-admn="l">·</b></button></div><ul class="adm-l" data-adml></ul></section>';
     admCarrega("p");
@@ -218,7 +219,7 @@
   }
   function gate() {
     var na = DISC.length, nl = ORD.reduce(function (s, c) { return s + C[c].aulas.length; }, 0);
-    main.innerHTML = '<div class="pt-login"><div><span class="rot">Astra Academy · acesso por convite</span><h2>Entre para <em>estudar</em></h2>'
+    main.innerHTML = '<div class="pt-login"><div><span class="pt-login-logo">' + LOGO.v + '</span><span class="rot">Astra Academy · acesso por convite</span><h2>Entre para <em>estudar</em></h2>'
       + "<p>Física, matemática e astronomia do básico ao fim da graduação, com texto, exemplo resolvido e exercício em cada aula. Entre com a sua conta Google: o primeiro acesso passa pela liberação da equipe.</p>"
       + '<button class="bt bt-g" data-entrar><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg>Entrar com Google</button>'
       + '<small>Só usamos seu nome e foto para o ranking da turma. Dá para apagar tudo depois, em Conquistas.</small><a class="pt-login-pl" href="' + R + 'acesso/#planos">Ver planos e valores →</a></div>'
@@ -1509,7 +1510,7 @@
     if (f < d.m.n) { main.innerHTML = '<div class="pt-msg"><h2>Quase <em>lá</em></h2><p>Faltam ' + pl(d.m.n - f, "aula") + " de " + esc(d.m.t) + ' para liberar este certificado.</p><a class="bt" href="' + discUrl(d.c, d.mi) + '">Voltar à disciplina</a></div>'; return; }
     var datas = []; for (var i = d.m.ini; i < d.m.ini + d.m.n; i++) datas.push(ST.prog.aulas[ka(d.c, i)]); datas.sort();
     var dt = new Date(datas[datas.length - 1] + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" }), cod = (eu.uid.slice(0, 4) + "-" + d.m.slug.slice(0, 4) + "-" + datas[datas.length - 1].replace(/-/g, "")).toUpperCase();
-    main.innerHTML = '<div class="cert a-' + d.c + '"><div class="cert-in"><img src="' + B.getAttribute("data-site") + 'img/logo_simbolo.png" alt="" class="cert-logo"><span class="rot">Certificado de conclusão</span>'
+    main.innerHTML = '<div class="cert a-' + d.c + '"><div class="cert-in"><span class="cert-logo">' + LOGO.v + '</span><span class="rot">Certificado de conclusão</span>'
       + '<p class="cert-p">Certificamos que</p><h2>' + esc(eu.displayName || "Aluno") + "</h2><p class=\"cert-p\">concluiu a disciplina</p><h3>" + esc(d.m.t) + "</h3>"
       + '<p class="cert-d">' + esc(C[d.c].nome) + " · " + esc(d.m.nivel) + " · " + pl(d.m.n, "aula") + " · " + dur(min) + " de estudo</p>"
       + '<div class="cert-pe"><div><b>' + dt + '</b><small>data de conclusão</small></div><div class="cert-ceu">' + constDisc(d.c, d.mi) + '</div><div><b>' + cod + '</b><small>código</small></div></div>'
@@ -1841,7 +1842,7 @@
     var ok = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var li = function (L) { return "<ul>" + L.map(function (t) { return "<li>" + ok + "<span>" + t + "</span></li>"; }).join("") + "</ul>"; };
     var cta = eu ? '<a class="vpill ac-go" href="' + R + '">Ir para a plataforma ' + ICV.seta + "</a>" : '<button class="bt bt-g ac-g" data-entrar>' + GSVG + "Entrar com Google</button>";
-    var h = '<section class="ac-hero"><div class="ac-hero-t"><p class="vk">Astra Academy · Estrela Negra</p><h1>Física, matemática e astronomia, <em>do básico ao fim da graduação</em></h1>'
+    var h = '<section class="ac-hero"><div class="ac-hero-t"><span class="ac-logo">' + LOGO.h + '</span><p class="vk">Astra Academy · Estrela Negra</p><h1>Física, matemática e astronomia, <em>do básico ao fim da graduação</em></h1>'
       + "<p>Aulas curtas com texto, exemplo resolvido, exercício com correção na hora e teste rápido. Você entra com a sua conta Google, sem senha nova, e o progresso fica salvo em qualquer aparelho.</p>"
       + '<div class="ac-cta">' + cta + '<a class="vpill lin" href="#planos">Ver planos e valores</a></div>'
       + (eu ? '<p class="ac-eu">Você está conectado como <b>' + esc(eu.displayName || eu.email || "aluno") + "</b>.</p>" : '<p class="ac-eu">Só usamos seu nome e foto para o ranking da turma. Dá para apagar tudo depois.</p>') + "</div>"
@@ -1858,13 +1859,14 @@
     h += '<section class="ac-esc"><div class="ac-esc-t"><p class="vk">Escolas e cursinhos</p><h2>Assine para os seus alunos</h2><p>A escola compra as vagas e cada aluno entra com o Google da escola ou o próprio. O professor acompanha a turma num painel só.</p>'
       + li(["Painel do professor com turmas, progresso e assuntos fracos", "Listas e simulados montados a partir do banco de exercícios", "Relatório mensal por turma para a coordenação", "Acesso de professores incluso, sem custo extra"]) + "</div>"
       + '<div class="ac-esc-f"><table class="ac-tb"><thead><tr><th>Alunos</th><th>Por aluno / mês</th></tr></thead><tbody>'
-      + "<tr><td>30 a 199</td><td><b>R$ 11,90</b></td></tr><tr><td>200 a 999</td><td><b>R$ 9,90</b></td></tr><tr><td>1.000 ou mais, redes e prefeituras</td><td><b>sob consulta</b></td></tr></tbody></table>"
-      + '<p class="ac-tb-n">Plano anual, cobrado por boleto ou nota fiscal. Escolas públicas têm 40% de desconto.</p><button class="vpill" data-assinar="escola">Quero para a minha escola</button></div></section>';
+      + "<tr><td>50 a 149</td><td><b>R$ 19,90</b></td></tr><tr><td>150 a 499</td><td><b>R$ 16,90</b></td></tr><tr><td>500 a 999</td><td><b>R$ 14,90</b></td></tr><tr><td>1.000 ou mais, redes e prefeituras</td><td><b>sob consulta</b></td></tr></tbody></table>"
+      + '<p class="ac-tb-n">Contrato anual a partir de 50 alunos, cobrado por boleto com nota fiscal. Implantação de R$ 1.500 (turmas, painel e formação dos professores), isenta no pagamento anual à vista. Escolas públicas têm 30% de desconto.</p><button class="vpill" data-assinar="escola">Quero para a minha escola</button></div></section>';
     h += '<section class="ac-faq"><p class="vk">Dúvidas</p><h2>Perguntas frequentes</h2>' + [
       ["Por que entrar com o Google?", "É mais rápido e seguro: você não cria senha nova, e o seu progresso (aulas, exercícios, conquistas) fica salvo na sua conta e aparece em qualquer aparelho."],
       ["Já posso pagar?", "Ainda não. Por enquanto o acesso é por convite e sem cobrança. Quando os planos abrirem, quem já estuda aqui recebe o preço de lançamento."],
       ["Posso cancelar quando quiser?", "Sim. No mensal você cancela a qualquer momento; no anual, o acesso continua até o fim do período pago."],
       ["Como funciona o desconto de escola pública?", "Você envia o comprovante de matrícula (escola, universidade pública, ProUni ou Fies) uma vez por ano e paga metade do preço."],
+      ["Como funciona para escolas e cursinhos?", "A escola contrata as vagas por um ano, a partir de 50 alunos, e recebe o painel do professor com turmas, progresso e relatórios. Muitas escolas incluem a plataforma no material didático da mensalidade. Fale com a gente pelo botão Quero para a minha escola."],
       ["Os exercícios têm correção?", "Têm. Você digita a resposta, a plataforma confere na hora, mostra o gabarito e a resolução, e soma os acertos e erros no seu desempenho."]
     ].map(function (q) { return "<details><summary>" + q[0] + "</summary><p>" + q[1] + "</p></details>"; }).join("") + "</section>";
     main.innerHTML = h;

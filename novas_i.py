@@ -83,7 +83,7 @@ def _pt_marca(c, n):
     """Marcação do vídeo de cada aula, para casar com o arquivo gravado: FIS-M2-A05 = Física, disciplina 2, aula 5 do curso."""
     return "%s-M%d-A%02d" % (PT_CURSOS[c]["sigla"], PT_CURSOS[c]["aulas"][n - 1][2] + 1, n)
 
-_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "jogo.css", "jogo.js", "cursos.py"] + sorted("sims/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/sims/*.js")) + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")))).hexdigest()[:8]  # quebra o cache a cada mudança
+_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "jogo.css", "jogo.js", "cursos.py"] + sorted("sims/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/sims/*.js")) + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")) + sorted("marca/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/marca/*.svg")))).hexdigest()[:8]  # quebra o cache a cada mudança
 _PT_ICO = {  # ícones de traço (24 × 24)
     "inicio": "M4 11l8-7 8 7v9h-5v-6H9v6H4z", "ranking": "M8 21h8M12 17v4M6 4h12v4a6 6 0 0 1-12 0zM6 6H3a3 3 0 0 0 3 4M18 6h3a3 3 0 0 1-3 4",
     "conquistas": "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z", "plano": "M4 5h16v15H4zM4 9h16M9 3v4M15 3v4",
@@ -96,6 +96,18 @@ _PT_NAV = (("Início", (("inicio", "", "Resumo"), ("desempenho", "desempenho/", 
                        ("flashcards", "flashcards/", "Flashcards"), ("laboratorio", "laboratorio/", "Laboratório"), ("glossario", "glossario/", "Fórmulas e conceitos"), ("bibliografia", "bibliografia/", "Bibliografia"))),
            ("Loja", (("cursos", "cursos/", "Cursos"), ("acesso", "acesso/", "Planos e acesso"))))  # 19/12 (V25): página de login + planos
 
+# 17/12 (Bruno): logo oficial da Astra = ASTRA LOGO.ai (Desktop), extraído sem alterar o desenho para plataforma_teste/marca/.
+# No HTML vai embutido com fill="currentColor": herda a cor do texto e funciona no tema claro e no escuro.
+def _astra_svg(tipo, rot="Astra Academy"):
+    x = open(AQUI + "/plataforma_teste/marca/astra_%s_fundo_claro.svg" % tipo, encoding="utf-8").read().strip()
+    x = x.replace('fill="#17141F"', 'fill="currentColor"')
+    return x.replace("<svg ", '<svg class="astra-logo astra-%s" role="img" aria-label="%s" ' % (tipo, rot), 1)
+ASTRA_LOGO = {k: _astra_svg(t) for k, t in (("h", "horizontal"), ("v", "vertical"), ("s", "simbolo"))}
+def _astra_icone():
+    x = open(AQUI + "/plataforma_teste/marca/astra_simbolo_fundo_claro.svg", encoding="utf-8").read().strip()
+    x = x.replace('fill="#17141F"', 'class="f"')
+    return x.replace("<svg ", "<svg ", 1).replace(">", '><style>.f{fill:#17141F}@media (prefers-color-scheme:dark){.f{fill:#F2EFF8}}</style>', 1)
+
 def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     """Casca comum: menu do site (cabeca) + barra da plataforma no topo escuro (marca, abas, luz e avatar) + área branca + rodapé do site.
     Tira o que a deixaria encontrável ou contada (canonical, og, analytics, contador de leituras) e põe noindex."""
@@ -103,6 +115,7 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     h = re.sub(r'<link rel="canonical"[^>]*>|<meta property="og:[^>]*>|<meta name="twitter:[^>]*>|<script type="application/ld\+json">.*?</script>', "", h, flags=re.S)
     h = re.sub(r'<script[^>]*(analytics|visitas)\.js[^>]*></script>', "", h)
     h = re.sub(r'<meta name="description"[^>]*>', "", h)
+    h = re.sub(r'<link rel="icon"[^>]*>', '<link rel="icon" type="image/svg+xml" href="%smarca/astra_icone.svg">' % raiz, h)  # 17/12: favicon da Astra
     h = h.replace("</head>", '<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">'
                   '<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" rel="stylesheet">'
                   '<link rel="stylesheet" href="%skatex/katex.min.css"><link rel="stylesheet" href="%spt.css?v=%s"><link rel="stylesheet" href="%sjogo.css?v=%s"></head>' % (raiz, raiz, _PT_V, raiz, _PT_V), 1)
@@ -110,8 +123,8 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     nav = "".join('<span class="pt-nav-g">%s</span>' % g + "".join('<a class="%s" href="%s%s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>%s</a>' % ("on" if k == aba else "", raiz, u, _PT_ICO[k], n) for k, u, n in itens) for g, itens in _PT_NAV)
     nav += '<div class="pt-orion"><span class="rot">Monitor · em breve</span><b>Pergunte ao <span>Órion</span></b><p>Dúvida no exercício? O monitor explica o passo e encaminha ao professor.</p></div>'
     return "\n".join([h,
-        '<div class="w"><div class="pt-app"><a class="pt-marca" href="%s"><span>Estrela Negra</span><b>Astra <em>Academy</em></b></a>'
-        '<div id="pt-barra"></div></div></div></div>' % raiz,
+        '<div class="w"><div class="pt-app"><a class="pt-marca" href="%s" aria-label="Astra Academy, início">%s<span>Academy</span></a>'
+        '<div id="pt-barra"></div></div></div></div>' % (raiz, ASTRA_LOGO["h"]),
         '<div class="w pt"><div class="pt-app2"><nav class="pt-nav" aria-label="Plataforma">' + nav + '</nav><div class="pt-main"><div class="pt-topbar"><label class="busca-g"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca-g" placeholder="Buscar disciplinas e aulas…" autocomplete="off"><div class="busca-r" id="pt-busca-r" hidden></div></label></div><nav class="pt-trilha" id="pt-trilha" aria-label="Você está em"></nav><div class="pt-grid%s"><div id="pt"><div class="sk" aria-label="Carregando"><i></i><i></i><i></i></div></div><aside class="pt-lado" id="pt-lado"></aside></div>%s'
         '<p class="pt-nota">Astra Academy, a plataforma de exatas do Estrela Negra. Acesso por convite com a conta Google; os vídeos das aulas ainda serão gravados com os professores.</p></div></div></div>'
         % ("" if lado else " so", extra),
@@ -228,7 +241,9 @@ def plataforma_teste():
     shutil.copy(_KATEX + "katex.min.css", PT_DIR + "katex/katex.min.css")
     shutil.copy(_KATEX + "katex.min.js", PT_DIR + "katex/katex.min.js"); shutil.copy(_KATEX + "contrib/auto-render.min.js", PT_DIR + "katex/auto-render.min.js")
     for g in glob.glob(_KATEX + "fonts/*.woff2"): shutil.copy(g, PT_DIR + "katex/fonts/")
-    open(PT_DIR + "cursos.js", "w", encoding="utf-8").write("window.PT_CURSOS=%s;" % json.dumps(PT_CURSOS, ensure_ascii=False, separators=(",", ":")))  # 08/12: uma vez em cache, não repetido em cada página
+    open(PT_DIR + "cursos.js", "w", encoding="utf-8").write("window.PT_CURSOS=%s;window.PT_LOGO=%s;" % (json.dumps(PT_CURSOS, ensure_ascii=False, separators=(",", ":")), json.dumps(ASTRA_LOGO, ensure_ascii=False)))  # 08/12: uma vez em cache; 17/12: + logo
+    shutil.copytree(AQUI + "/plataforma_teste/marca", PT_DIR + "marca")  # 17/12: logo oficial (SVG)
+    open(PT_DIR + "marca/astra_icone.svg", "w", encoding="utf-8").write(_astra_icone())  # 17/12: favicon (claro/escuro)
     json.dump(_pt_biblio(), open(PT_DIR + "biblio.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     def grava(rel, html_):
         os.makedirs(PT_DIR + rel, exist_ok=True); open(PT_DIR + rel + "index.html", "w", encoding="utf-8").write(html_)
