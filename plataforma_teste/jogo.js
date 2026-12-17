@@ -152,7 +152,7 @@
   var VIPS = /^(m\.kuragah|bruno\.kh2)@gmail\.com$/i;
   function vip() { return !!(U && U.email && VIPS.test(U.email)); }
   function liberado(p) { if (!p || vip() || INICIAIS[p.id]) return true; var j = J(); return (j.tp || []).indexOf(p.id) >= 0 || j.p === p.id; }
-  function pulsares() { if (vip()) return 99; var j = J(); return Math.max(0, 2 + Math.max(0, nivel(D.luz) - 1) + ((j.mis || {}).semOk || 0) + ((j.dia || {}).pul || 0) - (j.pulG || 0)); }
+  function pulsares() { if (vip()) return 99; var j = J(); return Math.max(0, 2 + Math.max(0, nivel(D.luz) - 1) + ((j.mis || {}).semOk || 0) + ((j.dia || {}).pul || 0) + (j.pulC || 0) - (j.pulG || 0)); }
   var GARANTE = 4;
   var RECOMP = [
     { lv: 1, t: "Personagem", s: "Seu primeiro tripulante" }, { lv: 2, t: "Título", s: "Aprendiz de órbita" },
@@ -183,7 +183,7 @@
       var db = fb.firestore();
       return Promise.all([db.doc("progresso_teste/" + U.uid).get(), db.doc("alunos_teste/" + U.uid).get()]).then(function (r) {
         var p = r[0].exists ? r[0].data() : {}, a = r[1].exists ? r[1].data() : {};
-        D.luz = a.luz || 0; D.aulas = Object.keys(p.aulas || {}).length; D.dias = p.dias || [];
+        D.luz = a.luz || 0; D.feitas = p.aulas || {}; D.aulas = Object.keys(D.feitas).length; D.dias = p.dias || [];
         var n = 0, d = new Date(); function s(x) { return x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2); }
         if (D.dias.indexOf(s(d)) < 0) d.setDate(d.getDate() - 1);
         while (D.dias.indexOf(s(d)) >= 0) { n++; d.setDate(d.getDate() - 1); } D.noites = n;
@@ -307,7 +307,7 @@
   }
   function reqOk(i) { var r = i.req; if (!r) return true; return (!r.lv || nivel(D.luz) >= r.lv) && (!r.noites || (D.noites || 0) >= r.noites) && (!r.sem || ((J().mis || {}).semOk || 0) >= r.sem); }
   function reqTxt(i) { var r = i.req || {}; return r.lv ? "Nível " + r.lv : r.noites ? r.noites + " noites seguidas" : r.sem ? "1 semana completa de missões" : ""; }
-  function tem(i) { if (vip()) return true; var j = lj(); return i.p === 0 || (i.req ? reqOk(i) : j.loja.tem.indexOf(i.id) >= 0); }
+  function tem(i) { if (vip()) return true; var j = lj(); return i.p === 0 || (i.req && reqOk(i)) || j.loja.tem.indexOf(i.id) >= 0; }
   function eq(c) { var id = lj().loja.eq[c]; return id && LM[id] && tem(LM[id]) ? id : PAD[c]; }
   function tituloEq(lv) { var t = eq("tit"); return t !== "t-nivel" ? LM[t].n : titulo(lv); }
   var COMPOSE = { lyra: 1, aurora: 1, iris: 1, orion: 1, sirius: 1, atlas: 1, vega: 1, nova: 1, selene: 1, rigel: 1, altair: 1, deneb: 1, mira: 1, antares: 1, capella: 1, castor: 1, spica: 1, hadar: 1 };
@@ -358,21 +358,25 @@
   function diaria() {
     var j = J(), d = j.dia || {}, h = dstr(new Date()), on = new Date(); on.setDate(on.getDate() - 1);
     if (d.last === h || document.querySelector(".j-diaria, .j-sel, .j-faixa, .j-sinal")) return;
-    var seq = d.last === dstr(on) ? (d.seq % 7) + 1 : 1, p = eu();
+    var seq = d.last === dstr(on) ? (d.seq % 7) + 1 : 1, p = eu(), quebrou = d.last && d.last !== dstr(on) && d.seq && qtd("ampulheta") > 0;
+    function extra(n) { return n === 7 ? [["ampulheta", 1]] : [["poeira", n === 3 || n === 6 ? 2 : 1]]; }
     var b = document.createElement("div"); b.className = "j-diaria jd12";
     function card(v, k) {
       var n = k + 1, st = n < seq ? "pego" : n === seq ? "hoje" : "";
       return '<div class="jd-c jd13 ' + st + (n === 7 ? " grande" : "") + '"><span class="jd-dia">Dia ' + n + "</span>" + item(n === 7 ? "pulsar" : "foton", { r: n === 7 ? 5 : n > 4 ? 4 : 3, q: "×" + (n === 7 ? 1 : v) })
-        + (n === 7 ? '<small>+ ' + v + " fótons</small>" : "") + '<span class="jd-st">' + (n < seq ? "Recebido" : n === seq ? "Hoje" : "Aguardando") + "</span>" + (n < seq ? '<b class="jd-ok">✓</b>' : "") + "</div>";
+        + (n === 7 ? '<small>+ ' + v + " fótons</small>" : "") + '<span class="jd-extra">' + extra(n).map(function (q) { return mini(imgInv(q[0])) + "×" + q[1]; }).join("") + '</span><span class="jd-st">' + (n < seq ? "Recebido" : n === seq ? "Hoje" : "Aguardando") + "</span>" + (n < seq ? '<b class="jd-ok">✓</b>' : "") + "</div>";
     }
     b.innerHTML = '<div class="jd-in">' + (p ? '<div class="jd-fig a-' + p.area + '">' + figuraViva(p, "", "p-fala") + "</div>" : "")
-      + '<div class="jd-pan"><p class="jd-k"><i>i</i>Diário de bordo</p><h3>Sete noites na estação</h3><p class="jd-s">Entre todo dia para receber fótons. No sétimo dia chega um <b>Pulsar</b>, a moeda rara do Sinal. Faltou um dia, o diário volta ao começo.</p>'
+      + '<div class="jd-pan"><p class="jd-k"><i>i</i>Diário de bordo</p><h3>Sete noites na estação</h3><p class="jd-s">Entre todo dia para receber fótons e itens para o inventário. No sétimo dia chega um <b>Pulsar</b>, a moeda rara do Sinal. Faltou um dia, o diário volta ao começo.</p>'
       + '<div class="jd-grade">' + DIA.map(card).join("") + "</div>"
+      + (quebrou ? '<div class="jd-amp">' + mini("m-noites") + '<span>Você perdeu um dia. Usar 1 <b>Ampulheta estelar</b> e continuar do dia ' + ((d.seq % 7) + 1) + '?</span><button class="j-bt sec" data-jamp>Usar ampulheta</button></div>' : "")
       + '<button class="j-bt" data-jrec>' + (seq === 7 ? "Receber 1 Pulsar e " + DIA[6] + " fótons" : "Receber " + DIA[seq - 1] + " fótons") + "</button></div></div>";
     document.body.appendChild(b); setTimeout(function () { b.classList.add("on"); }, 30);
     b.addEventListener("click", function (e) {
+      if (e.target.closest("[data-jamp]")) { if (gasta("ampulheta", 1)) { var ja = J(); ja.dia.last = dstr(on); salvaJ(ja); b.remove(); diaria(); } return; }
       if (!e.target.closest("[data-jrec]") && e.target.closest(".jd-in")) return;
-      var j2 = J(), d2 = j2.dia || {}; j2.dia = { last: h, seq: seq, tot: (d2.tot || 0) + DIA[seq - 1], pul: (d2.pul || 0) + (seq === 7 ? 1 : 0) }; salvaJ(j2); b.remove(); atualizaAv();
+      var j2 = J(), d2 = j2.dia || {}; j2.dia = { last: h, seq: seq, tot: (d2.tot || 0) + DIA[seq - 1], pul: (d2.pul || 0) + (seq === 7 ? 1 : 0) }; salvaJ(j2); b.classList.add("sai"); setTimeout(function () { b.remove(); }, 300);
+      ganha([["foton", DIA[seq - 1]]].concat(seq === 7 ? [["pulsar", 1]] : []).concat(extra(seq)), "Diário de bordo · dia " + seq);
     });
   }
 
@@ -461,12 +465,12 @@
         + '<aside class="j-pan jl-pan"><p class="jf-tag">' + (it.c === "roupa" ? "Roupa do tripulante" : it.c === "fundo" ? "Cenário do tripulante" : "Seu avatar") + "</p>" + prev + "<h3>" + esc(p.n) + '</h3><p class="j-t">' + esc(it.c === "tit" ? (it.id === "t-nivel" ? titulo(lv) : it.n) : tituloEq(lv)) + "</p>"
         + '<p class="j-d">' + esc(it.n) + (it.ex ? " · exclusivo: não se compra, só se ganha." : it.req ? " · liberado por progresso." : it.p ? " · " + it.p + " fótons." : " · padrão.") + (it.c === "roupa" ? " Vale para todos os tripulantes." : "") + (it.d ? '<small class="jl-cr">' + esc(it.d) + "</small>" : "") + "</p>"
         + (tem(it) ? '<button class="j-bt" data-jeq' + (usa ? " disabled" : "") + ">" + (usa ? "Em uso" : "Usar") + "</button>"
-          : it.req ? '<button class="j-bt" disabled>Libera com: ' + reqTxt(it) + "</button>" : '<button class="j-bt" data-jcomp' + (po < it.p ? " disabled" : "") + ">" + (po < it.p ? "Faltam " + (it.p - po) + " fótons" : "Comprar por " + it.p + " fótons") + "</button>")
+          : it.req ? '<button class="j-bt" disabled>Libera com: ' + reqTxt(it) + "</button>" + (qtd("cartao") ? '<button class="j-bt jl-cartao" data-jcart>' + mini("cartao") + "Liberar agora com 1 Cartão de acesso</button>" : '<p class="j-prox">Ou use um Cartão de acesso do inventário.</p>') : '<button class="j-bt" data-jcomp' + (po < it.p ? " disabled" : "") + ">" + (po < it.p ? "Faltam " + (it.p - po) + " fótons" : "Comprar por " + it.p + " fótons") + "</button>")
         + '<p class="j-prox">Fótons se ganham estudando: aulas, questões, flashcards, noites seguidas e a recompensa diária.</p></aside></div>';
     }
     desenha(); document.body.appendChild(m); document.body.classList.add("j-trava");
     m.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-jab],[data-jit],[data-jeq],[data-jcomp],[data-jx],[data-jtp],[data-jtroc]"); if (!t || t.disabled) return;
+      var t = e.target.closest("[data-jab],[data-jit],[data-jeq],[data-jcomp],[data-jcart],[data-jx],[data-jtp],[data-jtroc]"); if (!t || t.disabled) return;
       var j = lj();
       if (t.hasAttribute("data-jab")) { aba = t.getAttribute("data-jab"); sel = aba === "trip" ? eu().id : eq(aba); }
       else if (t.hasAttribute("data-jtp")) sel = t.getAttribute("data-jtp");
@@ -474,6 +478,7 @@
       else if (t.hasAttribute("data-jit")) sel = t.getAttribute("data-jit");
       else if (t.hasAttribute("data-jcomp")) { var it = LM[sel]; if (poeira() >= it.p) { j.loja.tem.push(it.id); j.gasto = (j.gasto || 0) + it.p; j.loja.eq[it.c] = it.id; salvaJ(j); } }
       else if (t.hasAttribute("data-jeq")) { j.loja.eq[LM[sel].c] = sel; salvaJ(j); }
+      else if (t.hasAttribute("data-jcart")) { if (gasta("cartao", 1)) { j = lj(); j.loja.tem.push(sel); j.loja.eq[LM[sel].c] = sel; salvaJ(j); obtidos([{ img: TIMG[sel] || ({ mold: "r-moldura", tit: "r-titulo" })[LM[sel].c] || "r-personagem", r: 5, n: LM[sel].n }], "Item exclusivo liberado", "O Cartão de acesso abriu a porta."); } }
       else { m.remove(); document.body.classList.remove("j-trava"); atualizaAv(); return; }
       desenha();
     });
@@ -495,17 +500,17 @@
   }
   var MD = [
     { id: "d-login", t: "Receber a recompensa diária", meta: 1, a: 100, r: 10, f: function (s, b, j) { return j.dia && j.dia.last === dstr(new Date()) ? 1 : 0; } },
-    { id: "d-aula", t: "Concluir 1 aula", meta: 1, a: 200, r: 30, f: function (s, b) { return s.aulas - b.aulas; } },
+    { id: "d-aula", t: "Concluir 1 aula", meta: 1, a: 200, r: 30, it: [["poeira", 1]], f: function (s, b) { return s.aulas - b.aulas; } },
     { id: "d-q", t: "Responder 10 questões", meta: 10, a: 100, r: 20, f: function (s, b) { return s.q - b.q; } },
     { id: "d-ok", t: "Acertar 6 questões", meta: 6, a: 100, r: 20, f: function (s, b) { return s.ok - b.ok; } },
     { id: "d-cards", t: "Estudar 10 flashcards", meta: 10, a: 100, r: 15, f: function (s, b) { return s.cards - b.cards; } }
   ];
   var BAU = [[100, 10], [200, 15], [300, 20], [400, 25], [500, 60]];
   var MW = [
-    { id: "w-aulas", t: "Concluir 5 aulas", meta: 5, r: 80, f: function (s, b) { return s.aulas - b.aulas; } },
-    { id: "w-q", t: "Responder 50 questões", meta: 50, r: 60, f: function (s, b) { return s.q - b.q; } },
+    { id: "w-aulas", t: "Concluir 5 aulas", meta: 5, r: 80, it: [["frag", 1]], f: function (s, b) { return s.aulas - b.aulas; } },
+    { id: "w-q", t: "Responder 50 questões", meta: 50, r: 60, it: [["frag", 1]], f: function (s, b) { return s.q - b.q; } },
     { id: "w-prec", t: "Acertar 70% em pelo menos 30 questões", meta: 30, r: 80, f: function (s, b) { var q = s.q - b.q, ok = s.ok - b.ok; return q && ok / q >= 0.7 ? q : Math.min(q, 29); } },
-    { id: "w-noites", t: "Estudar em 3 dias diferentes", meta: 3, r: 60, f: function (s, b, j, m) { return (D.dias || []).filter(function (d) { return d >= m.w; }).length; } },
+    { id: "w-noites", t: "Estudar em 3 dias diferentes", meta: 3, r: 60, it: [["ampulheta", 1]], f: function (s, b, j, m) { return (D.dias || []).filter(function (d) { return d >= m.w; }).length; } },
     { id: "w-cards", t: "Estudar 40 flashcards", meta: 40, r: 50, f: function (s, b) { return s.cards - b.cards; } }
   ];
   var WBONUS = 150;
@@ -526,7 +531,7 @@
     function linha(i, sem) {
       var x = i.x, pc = Math.round(100 * i.v / x.meta);
       return '<li class="jmi' + (i.got ? " got" : i.ok ? " pronta" : "") + '">' + item(MIMG[x.id] || "m-aula", { r: sem ? 4 : 3, st: 0, cls: "jmi-ic" }) + '<div class="jmi-t"><b>' + esc(x.t) + '</b><span class="j-bar"><i style="width:' + pc + '%"></i></span><small>' + i.v + " / " + x.meta + "</small></div>"
-        + '<div class="jmi-r">' + (sem ? "" : '<span class="jmi-a">+' + x.a + "<em>atividade</em></span>") + '<span class="jmi-f"><i class="j-po"></i>' + x.r + "</span></div>"
+        + '<div class="jmi-r">' + (sem ? "" : '<span class="jmi-a">+' + x.a + "<em>atividade</em></span>") + '<span class="jmi-f"><i class="j-po"></i>' + x.r + "</span>" + (x.it || []).map(function (q) { return '<span class="jmi-f jmi-it" title="' + esc(INV[q[0]].n) + '">' + mini(imgInv(q[0])) + "×" + q[1] + "</span>"; }).join("") + "</div>"
         + (i.got ? '<span class="jmi-b feito">Recebido</span>' : i.ok ? '<button class="jmi-b" data-jmr="' + x.id + '">Receber</button>' : '<a class="jmi-b ir" href="' + R + (x.id.indexOf("cards") >= 0 ? "flashcards/" : x.id.indexOf("aula") >= 0 ? "trilhas/" : x.id === "d-login" ? "" : x.id === "w-noites" ? "trilhas/" : "questoes/") + '">Ir</a>') + "</li>";
     }
     function desenha() {
@@ -536,12 +541,12 @@
       var corpo;
       if (aba === "d") {
         corpo = '<div class="jm-cx"><div class="jm-atv"><div class="jm-atv-h"><p class="jf-tag">Atividade de hoje</p><b>' + e.atv + "<small>/500</small></b><span>Renova em " + falta() + '</span></div><div class="jm-trilho"><i style="width:' + Math.min(100, e.atv / 5) + '%"></i>'
-          + BAU.map(function (b) { var ok = e.atv >= b[0], got = mm.bau.indexOf(b[0]) >= 0; return '<button class="jm-bau' + (got ? " got" : ok ? " pronto" : "") + '" style="left:' + b[0] / 5 + '%" ' + (ok && !got ? 'data-jmb="' + b[0] + '"' : "disabled") + '><img class="jm-bau-img" src="' + ITM + 'bau.webp" alt="" loading="lazy"><small>' + b[0] + '</small><em><i class="j-po"></i>' + b[1] + "</em></button>"; }).join("")
+          + BAU.map(function (b) { var ok = e.atv >= b[0], got = mm.bau.indexOf(b[0]) >= 0; return '<button class="jm-bau' + (got ? " got" : ok ? " pronto" : "") + '" style="left:' + b[0] / 5 + '%" ' + (ok && !got ? 'data-jmb="' + b[0] + '"' : "disabled") + '><img class="jm-bau-img" src="' + ITM + 'bau.webp" alt="" loading="lazy"><small>' + b[0] + '</small><em><i class="j-po"></i>' + (b[0] === 500 ? mini("frag") : "") + b[1] + "</em></button>"; }).join("")
           + '</div></div><ul class="jm-lista">' + e.d.map(function (i) { return linha(i); }).join("") + "</ul></div>";
       } else {
         var tudo = e.w.every(function (i) { return i.got; });
         corpo = '<div class="jm-cx"><div class="jm-atv"><div class="jm-atv-h"><p class="jf-tag">Semana de ' + mm.w.split("-").reverse().slice(0, 2).join("/") + "</p><b>" + e.w.filter(function (i) { return i.got; }).length + "<small>/" + MW.length + '</small></b><span>Renova na segunda</span></div></div><ul class="jm-lista">' + e.w.map(function (i) { return linha(i, 1); }).join("")
-          + '<li class="jmi bonus' + (mm.wbonus ? " got" : tudo ? " pronta" : "") + '">' + item("t-semana", { r: 5, st: 0, cls: "jmi-ic" }) + '<div class="jmi-t"><b>Semana completa</b><small>Feche as 5 semanais: ' + WBONUS + ' fótons e o título exclusivo “Tripulante da semana”.</small></div><div class="jmi-r"><span class="jmi-f"><i class="j-po"></i>' + WBONUS + "</span></div>"
+          + '<li class="jmi bonus' + (mm.wbonus ? " got" : tudo ? " pronta" : "") + '">' + item("t-semana", { r: 5, st: 0, cls: "jmi-ic" }) + '<div class="jmi-t"><b>Semana completa</b><small>Feche as 5 semanais: ' + WBONUS + ' fótons, 1 Cartão de acesso e o título exclusivo “Tripulante da semana”.</small></div><div class="jmi-r"><span class="jmi-f"><i class="j-po"></i>' + WBONUS + '</span><span class="jmi-f jmi-it">' + mini("cartao") + "×1</span></div>"
           + (mm.wbonus ? '<span class="jmi-b feito">Recebido</span>' : tudo ? '<button class="jmi-b" data-jmw>Receber</button>' : '<span class="jmi-b feito">Bloqueado</span>') + "</li></ul></div>";
       }
       var fala = e.pend ? "Tem recompensa esperando por você. Pega antes que o dia vire!" : aba === "d" ? "Missão diária é treino curto: uma aula e dez questões já mudam o dia." : "As semanais pagam melhor. Três noites de estudo e a semana está garantida.";
@@ -552,9 +557,9 @@
       var t = ev.target.closest("[data-jma],[data-jmr],[data-jmb],[data-jmw],[data-jx]"); if (!t || t.disabled) return;
       var j = misJ(), mm = j.mis;
       if (t.hasAttribute("data-jma")) aba = t.getAttribute("data-jma");
-      else if (t.hasAttribute("data-jmr")) { var id = t.getAttribute("data-jmr"), x = MD.concat(MW).filter(function (y) { return y.id === id; })[0]; var lst = id[0] === "d" ? mm.got : mm.wgot; if (lst.indexOf(id) < 0) { lst.push(id); mm.tot += x.r; salvaJ(j); } }
-      else if (t.hasAttribute("data-jmb")) { var v = +t.getAttribute("data-jmb"); if (mm.bau.indexOf(v) < 0) { mm.bau.push(v); mm.tot += BAU.filter(function (b) { return b[0] === v; })[0][1]; salvaJ(j); } }
-      else if (t.hasAttribute("data-jmw")) { if (!mm.wbonus) { mm.wbonus = 1; mm.semOk = (mm.semOk || 0) + 1; mm.tot += WBONUS; salvaJ(j); } }
+      else if (t.hasAttribute("data-jmr")) { var id = t.getAttribute("data-jmr"), x = MD.concat(MW).filter(function (y) { return y.id === id; })[0]; var lst = id[0] === "d" ? mm.got : mm.wgot; if (lst.indexOf(id) < 0) { lst.push(id); mm.tot += x.r; salvaJ(j); ganha([["foton", x.r]].concat(x.it || []), "Missão cumprida"); } }
+      else if (t.hasAttribute("data-jmb")) { var v = +t.getAttribute("data-jmb"); if (mm.bau.indexOf(v) < 0) { var fb_ = BAU.filter(function (b) { return b[0] === v; })[0][1]; mm.bau.push(v); mm.tot += fb_; salvaJ(j); ganha([["foton", fb_]].concat(v === 500 ? [["frag", 1]] : []), "Baú de atividade aberto"); } }
+      else if (t.hasAttribute("data-jmw")) { if (!mm.wbonus) { mm.wbonus = 1; mm.semOk = (mm.semOk || 0) + 1; mm.tot += WBONUS; salvaJ(j); ganha([["foton", WBONUS], ["cartao", 1]], "Semana completa"); } }
       else { m.remove(); document.body.classList.remove("j-trava"); atualizaAv(); return; }
       desenha(); marcaMis();
     });
@@ -581,7 +586,7 @@
       + '<div class="jf2-lv"><span class="jf2-nv"><small>Nível</small><b>' + lv + '</b></span><div><p><b>' + esc(tituloEq(lv)) + "</b><span>" + xp + '/100 de luz</span></p><div class="j-bar"><i style="width:' + xp + '%"></i></div>'
       + (prox ? '<small class="jf2-prox">No nível ' + prox.lv + ": " + esc(prox.t + " · " + prox.s) + "</small>" : "") + "</div></div>"
       + '<dl class="jf2-st">' + st.map(function (s) { return "<div><dt>" + s[0] + "</dt><dd>" + s[1] + "</dd></div>"; }).join("") + "</dl>"
-      + '<nav class="jf2-ac ac13"><button data-jmis>' + mini("m-acerto") + 'Missões</button><button data-jloja>' + mini("bau") + 'Loja</button><button data-jsinal>' + mini("pulsar") + 'Sinal</button><a href="' + R + 'plano/">' + mini("r-titulo") + 'Passe</a><a href="' + R + 'conquistas/">' + mini("t-semana") + 'Conquistas</a><a href="' + R + 'ranking/">' + mini("t-nivel") + "Ranking</a></nav>"
+      + '<nav class="jf2-ac ac13"><button data-jmis>' + mini("m-acerto") + 'Missões</button><button data-jloja>' + mini("bau") + 'Loja</button><button data-jsinal>' + mini("pulsar") + 'Sinal</button><a href="' + R + 'plano/">' + mini("r-titulo") + 'Passe</a><a href="' + R + 'conquistas/">' + mini("t-semana") + 'Conquistas</a><a href="' + R + 'ranking/">' + mini("t-nivel") + 'Ranking</a><button data-jinv>' + mini("inventario") + "Inventário</button></nav>"
       + "</div></section>";
   }
 
@@ -589,7 +594,7 @@
   function cartaoMenu(p) {
     var n = document.querySelector(".pt-nav"); if (!n || n.querySelector(".jm")) return;
     var lv = nivel(D.luz), xp = D.luz % 100;
-    n.insertAdjacentHTML("afterbegin", '<div class="jm a-' + p.area + '"><button class="jm-b" data-jtroca title="Trocar de tripulante">' + retrato(p, "jm-av") + '<span class="jm-t"><b>' + esc(p.n) + "</b><small>Nv. " + lv + " · " + esc(tituloEq(lv)) + '</small><i class="j-bar"><i style="width:' + xp + '%"></i></i></span></button><div class="jm-r"><span title="Fótons"><i class="j-po"></i>' + fmt(poeira()) + '</span><button data-jmis>Missões</button><button data-jloja>Loja</button><button data-jsinal class="jm-sinal"><i class="j-pu"></i>' + pulsares() + '</button></div></div>'); marcaMis();
+    n.insertAdjacentHTML("afterbegin", '<div class="jm a-' + p.area + '"><button class="jm-b" data-jtroca title="Trocar de tripulante">' + retrato(p, "jm-av") + '<span class="jm-t"><b>' + esc(p.n) + "</b><small>Nv. " + lv + " · " + esc(tituloEq(lv)) + '</small><i class="j-bar"><i style="width:' + xp + '%"></i></i></span></button><div class="jm-r"><span title="Fótons"><i class="j-po"></i>' + fmt(poeira()) + '</span><button data-jmis>Missões</button><button data-jloja>Loja</button><button data-jinv class="jm-inv" title="Inventário">' + mini("inventario") + '<span>Inventário</span></button><button data-jsinal class="jm-sinal"><i class="j-pu"></i>' + pulsares() + '</button></div></div>'); marcaMis();
   }
 
   // ---------- o tripulante em cada tela, em posições diferentes
@@ -812,6 +817,7 @@
     m.insertAdjacentHTML("beforebegin", '<div class="j-tela"><span class="j-logo"></span><div><small>' + n[0] + "</small><b>" + n[1] + "</b></div>" + (eu() ? '<button class="j-mini" data-jtroca title="Seu tripulante"><img src="' + IMG + eu().id + '_r.webp" alt=""></button>' : "") + "</div>");
   }
 
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && n.classList && (n.classList.contains("j-sel") || n.classList.contains("j-diaria"))) setTimeout(function () { n.classList.add("j-vis"); }, 950); }); }); }).observe(document.body, { childList: true, subtree: true });
   function montaTudo() {
     cabecalhos();
     var p = eu(); if (!p) return;
@@ -825,9 +831,201 @@
     cartaoMenu(p); setTimeout(function () { cartaoMenu(p); }, 1500);
     setTimeout(diaria, 1400);
     espera(function () { var m = document.getElementById("pt"); return m && m.querySelector("h1, .pt-topo, .pt-cab") ? m : null; }, function () { setTimeout(function () { bannerTela(p); }, PG === "conquistas" || PG === "ranking" ? 700 : 0); }, 60);
+    guardaPagina(); travas(); var trT = 0; new MutationObserver(function () { clearTimeout(trT); trT = setTimeout(travas, 80); }).observe(document.getElementById("pt") || B, { childList: true, subtree: true });
+    setTimeout(checaReliquias, 2600);
     if (PG === "inicio") montaHome();
     if (PG === "plano") montaPlano();
     if (PG === "aula") espera(function () { return document.querySelector(".pa li"); }, montaAula, 120);
+  }
+  // ---------- V14: inventário, itens e relíquias (as disciplinas avançadas abrem com a relíquia da disciplina anterior)
+  var PC = window.PT_CURSOS || {}, MODS = {};
+  Object.keys(PC).forEach(function (c) { (PC[c].modulos || []).forEach(function (m, mi) { MODS[m.slug] = { c: c, mi: mi, m: m }; }); });
+  // pré-requisitos: cada disciplina pede a relíquia (aula final concluída) das disciplinas da lista
+  var PRE = {
+    "mecanica-fisica-i": ["fundamentos-de-fisica"], "oscilacoes-ondas-e-calor-fisica-ii": ["mecanica-fisica-i"], "eletromagnetismo-fisica-iii": ["oscilacoes-ondas-e-calor-fisica-ii"],
+    "optica": ["oscilacoes-ondas-e-calor-fisica-ii"], "fisica-experimental": ["fundamentos-de-fisica"], "circuitos-eletricos": ["eletromagnetismo-fisica-iii"],
+    "termodinamica": ["oscilacoes-ondas-e-calor-fisica-ii"], "mecanica-dos-fluidos": ["mecanica-fisica-i", "calculo-i"], "fisica-moderna-fisica-iv": ["eletromagnetismo-fisica-iii"],
+    "fisica-avancada-analitica-quantica-e-estatistica": ["fisica-moderna-fisica-iv", "equacoes-diferenciais"],
+    "calculo-i": ["pre-calculo"], "calculo-ii-e-iii": ["calculo-i"], "algebra-linear": ["pre-calculo"], "equacoes-diferenciais": ["calculo-ii-e-iii"],
+    "probabilidade-e-estatistica": ["combinatoria-probabilidade-e-sequencias", "calculo-i"], "calculo-numerico": ["calculo-i", "algebra-linear"], "metodos-matematicos": ["equacoes-diferenciais", "algebra-linear"],
+    "mecanica-celeste": ["astronomia-de-posicao", "mecanica-fisica-i"], "radiacao-e-estrelas": ["astronomia-de-posicao"], "galaxias-e-cosmologia": ["radiacao-e-estrelas"],
+    "relatividade-geral-e-ondas-gravitacionais": ["fisica-moderna-fisica-iv", "mecanica-celeste"]
+  };
+  // relíquia de cada disciplina: o objeto da capa
+  var RELIQ = {
+    "fundamentos-de-fisica": ["Dinamômetro de latão", "Mede força em newtons. Quem segura este aqui já sabe que unidade não é detalhe."],
+    "mecanica-fisica-i": ["Plano inclinado", "Rampa, polia e bloco: o laboratório inteiro das leis de Newton numa mesa."],
+    "oscilacoes-ondas-e-calor-fisica-ii": ["Diapasão ressonante", "Vibra numa frequência só. Bate nele e a onda aparece."],
+    "eletromagnetismo-fisica-iii": ["Ímã de ferradura", "As linhas de campo saem de um polo e voltam no outro. Dá para ver a limalha dançar."],
+    "optica": ["Prisma de quartzo", "Separa a luz branca em todas as cores, do jeito que Newton fez em 1666."],
+    "fisica-experimental": ["Paquímetro de precisão", "Décimo de milímetro, com incerteza e tudo. Medir bem é metade da física."],
+    "circuitos-eletricos": ["Válvula termiônica", "A avó do transistor. Brilha quando a corrente passa."],
+    "termodinamica": ["Máquina a pistão", "Calor vira trabalho, e sempre sobra um pouco de entropia."],
+    "mecanica-dos-fluidos": ["Tubo de Venturi", "Onde o tubo afina, a velocidade sobe e a pressão cai. Bernoulli explica."],
+    "fisica-moderna-fisica-iv": ["Modelo atômico", "Órbitas quantizadas em volta do núcleo: o átomo de Bohr na palma da mão."],
+    "fisica-avancada-analitica-quantica-e-estatistica": ["Orbital na esfera", "Uma nuvem de probabilidade presa no vidro. Onde está o elétron? Depende."],
+    "pre-calculo": ["Compasso de desenho", "Círculo perfeito, raio constante. Toda a trigonometria começa aqui."],
+    "geometria-plana-e-espacial": ["Dodecaedro de ametista", "Doze faces pentagonais, um dos cinco sólidos de Platão."],
+    "combinatoria-probabilidade-e-sequencias": ["Dados de cristal", "Um d20 e um d6. Quantas combinações? A combinatória responde."],
+    "calculo-i": ["Curva francesa", "A reta tangente encosta num ponto só: é a derivada desenhada."],
+    "calculo-ii-e-iii": ["Superfície de fios", "Uma sela feita de retas. Integral dupla nunca mais vai parecer abstrata."],
+    "algebra-linear": ["Cubo de vetores", "Três vetores, uma base. Todo o espaço cabe dentro deste cubo."],
+    "equacoes-diferenciais": ["Pêndulo duplo", "Determinístico e mesmo assim imprevisível. Bem-vindo ao caos."],
+    "probabilidade-e-estatistica": ["Tabuleiro de Galton", "Bolinhas caindo ao acaso formam a curva normal. Sempre."],
+    "calculo-numerico": ["Aritmômetro", "A calculadora de manivela. Erro de arredondamento incluso."],
+    "metodos-matematicos": ["Engrenagens de Fourier", "Qualquer onda vira soma de senos. As engrenagens fazem a conta."],
+    "astronomia-de-posicao": ["Astrolábio", "Mede a altura das estrelas e diz onde e quando você está."],
+    "mecanica-celeste": ["Planetário mecânico", "Os planetas girando nas órbitas de Kepler, com engrenagem."],
+    "radiacao-e-estrelas": ["Estrela no frasco", "Uma estrela miniatura. O espectro dela diz do que ela é feita."],
+    "galaxias-e-cosmologia": ["Galáxia na esfera", "Cem bilhões de estrelas num globo de vidro."],
+    "relatividade-geral-e-ondas-gravitacionais": ["Relógio curvado", "Perto da massa o tempo anda mais devagar. Este relógio sabe disso."]
+  };
+  var INV = {
+    poeira: { n: "Poeira estelar", r: 3, t: "Material", d: "Pó de estrela recolhido nas noites de estudo.", como: "Dias 1 a 6 do diário de bordo e a missão diária de concluir 1 aula.", usa: "Junte 10 para montar um Cartão de acesso." },
+    frag: { n: "Fragmento de pulsar", r: 4, t: "Material", d: "Um pedaço de anel com luz de estrela de nêutrons.", como: "Semanais de aulas e de questões e o baú de 500 de atividade.", usa: "Junte 5 para formar 1 Pulsar, a moeda do Sinal." },
+    ampulheta: { n: "Ampulheta estelar", r: 4, img: "m-noites", t: "Consumível", d: "A areia é feita de estrelas e corre ao contrário quando precisa.", como: "Dia 7 do diário de bordo e a semanal de estudar em 3 dias.", usa: "Faltou um dia? Ela segura a sequência do diário de bordo." },
+    cartao: { n: "Cartão de acesso", r: 5, t: "Chave", d: "Abre as portas reservadas da estação.", como: "Semana completa de missões ou 10 Poeiras estelares.", usa: "Libera na hora um item exclusivo da Loja: moldura, cenário ou título." }
+  };
+  function imgInv(id) { return (INV[id] && INV[id].img) || id; }
+  function qtd(id) { if (vip()) return 99; return (J().inv || {})[id] || 0; }
+  function pk(c, i) { var a = PC[c] && PC[c].aulas[i - 1]; return c + "-" + (a && a[4] || i); }
+  function feitaK(c, i) { return !!(D.feitas && D.feitas[pk(c, i)]); }
+  function aulaFinal(slug) { var x = MODS[slug]; return x ? x.m.ini + x.m.n - 1 : 0; }
+  function temRel(slug) { if (vip()) return true; var x = MODS[slug]; return !!x && feitaK(x.c, aulaFinal(slug)); }
+  function iniciada(slug) { var x = MODS[slug]; if (!x) return false; for (var i = x.m.ini; i < x.m.ini + x.m.n; i++) if (feitaK(x.c, i)) return true; return false; }
+  function aberta(slug) { if (vip() || !MODS[slug]) return true; return iniciada(slug) || (PRE[slug] || []).every(temRel); }
+  function prof(slug) { var p = PRE[slug] || []; return p.length ? 1 + Math.max.apply(null, p.map(prof)) : 0; }
+  function rRel(slug) { var d = prof(slug); return d >= 3 ? 5 : d >= 1 ? 4 : 3; }
+  function liberaQuem(slug) { return Object.keys(PRE).filter(function (k) { return PRE[k].indexOf(slug) >= 0; }); }
+  function nomeDisc(slug) { var x = MODS[slug]; return x ? x.m.t : slug; }
+  // ganhar itens: guarda no inventário e mostra a tela de itens obtidos
+  function ganha(lista, tit) {
+    var j = J(); j.inv = j.inv || {};
+    lista.forEach(function (x) { if (INV[x[0]]) j.inv[x[0]] = (j.inv[x[0]] || 0) + x[1]; });
+    salvaJ(j);
+    obtidos(lista.map(function (x) { return x[0] === "foton" ? { img: "foton", r: 3, q: x[1], n: "Fótons" } : x[0] === "pulsar" ? { img: "pulsar", r: 5, q: x[1], n: "Pulsar" } : { img: imgInv(x[0]), r: INV[x[0]].r, q: x[1], n: INV[x[0]].n }; }), tit);
+  }
+  function gasta(id, q) { if (vip()) return true; var j = J(); j.inv = j.inv || {}; if ((j.inv[id] || 0) < q) return false; j.inv[id] -= q; salvaJ(j); return true; }
+  // tela "Itens obtidos" (cartões entrando um a um, com raios girando atrás)
+  function obtidos(lista, tit, sub) {
+    if (!lista.length) return;
+    var o = document.createElement("div"); o.className = "j-obt";
+    o.innerHTML = '<div class="jo-raios"></div><div class="jo-in"><p class="jo-k">' + esc(tit || "Itens obtidos") + "</p>" + (sub ? '<p class="jo-s">' + esc(sub) + "</p>" : "")
+      + '<div class="jo-lista">' + lista.map(function (x, k) { return '<div class="jo-it" style="--k:' + k + '">' + item(x.img, { r: x.r, q: x.q != null ? "×" + x.q : null }) + "<b>" + esc(x.n) + "</b></div>"; }).join("") + "</div>"
+      + '<p class="jo-c">Toque para continuar</p></div>';
+    document.body.appendChild(o); requestAnimationFrame(function () { o.classList.add("on"); });
+    o.addEventListener("click", function () { o.classList.add("sai"); setTimeout(function () { o.remove(); }, 320); atualizaAv(); });
+  }
+  // relíquias novas desde a última visita
+  function checaReliquias() {
+    if (vip() || !D.feitas) return;
+    var j = J(), vis = j.relV || [], nov = Object.keys(MODS).filter(function (s) { return temRel(s) && vis.indexOf(s) < 0; });
+    if (!nov.length) return;
+    j.relV = vis.concat(nov); salvaJ(j);
+    var lib = []; nov.forEach(function (s) { liberaQuem(s).forEach(function (k) { if (aberta(k) && lib.indexOf(k) < 0) lib.push(k); }); });
+    obtidos(nov.map(function (s) { return { img: s, r: rRel(s), n: RELIQ[s][0] }; }), nov.length > 1 ? "Relíquias obtidas" : "Relíquia obtida",
+      lib.length ? "Disciplina liberada: " + lib.map(nomeDisc).join(", ") : "Guardada no inventário.");
+    travas();
+  }
+  // depois de concluir uma aula, relê o progresso e entrega a relíquia na hora
+  function releProgresso() {
+    var fb = window.firebase; if (!fb || !U) return;
+    fb.firestore().doc("progresso_teste/" + U.uid).get().then(function (r) { var p = r.exists ? r.data() : {}; D.feitas = p.aulas || {}; checaReliquias(); });
+  }
+  // ---------- disciplinas trancadas
+  function slugDoLink(h) {
+    var m = /\/disciplinas\/([a-z0-9-]+)\/?$/.exec(h || ""); if (m && MODS[m[1]]) return m[1];
+    m = /\/aula\/([a-z]+)\/(\d+)\/?$/.exec(h || ""); if (m && PC[m[1]]) { var a = PC[m[1]].aulas[+m[2] - 1]; if (a) return PC[m[1]].modulos[a[2]].slug; }
+    return null;
+  }
+  function travas() {
+    if (vip()) return;
+    [].forEach.call(document.querySelectorAll("a.disc"), function (a) {
+      var s = slugDoLink(a.getAttribute("href")); if (!s) return;
+      var tr = !aberta(s); a.classList.toggle("j-trancada", tr);
+      var t = a.querySelector(".j-tranca");
+      if (tr && !t) a.querySelector(".capa") && a.querySelector(".capa").insertAdjacentHTML("beforeend", '<span class="j-tranca">' + IC.cad + "<em>Requer</em>" + (PRE[s] || []).map(function (q) { return '<img class="' + (temRel(q) ? "ok" : "") + '" src="' + ITM + q + '.webp" alt="" title="' + esc(RELIQ[q][0]) + '">'; }).join("") + "</span>");
+      if (!tr && t) t.remove();
+    });
+  }
+  function telaTranca(s, fixa) {
+    var p = eu(), o = document.createElement("div"); o.className = "j-sel j-tr";
+    var req = PRE[s] || [];
+    o.innerHTML = '<div class="j-sel-in jtr-in">' + (fixa ? "" : '<button class="j-x" data-jx aria-label="Fechar"></button>')
+      + (p ? '<div class="jtr-fig">' + figuraViva(p, "", "p-fala") + "</div>" : "")
+      + '<div class="jtr-pan"><p class="jf-tag">' + IC.cad + " Disciplina trancada</p><h3>" + esc(nomeDisc(s)) + '</h3><p class="j-d">Para abrir, você precisa ' + (req.length > 1 ? "destas relíquias" : "desta relíquia") + ". Cada relíquia sai na aula final da disciplina anterior.</p>"
+      + '<div class="jtr-req">' + req.map(function (q) {
+        var ok = temRel(q), x = MODS[q], fin = aulaFinal(q), au = PC[x.c].aulas[fin - 1];
+        return '<div class="jtr-r' + (ok ? " ok" : "") + '">' + item(q, { r: rRel(q), st: 0, cls: ok ? "" : "sil-i" }) + '<div><b>' + esc(RELIQ[q][0]) + (ok ? ' <span class="jtr-ok">✓ no inventário</span>' : "") + "</b><small>" + (ok ? "Você já tem." : "Conclua a aula final de " + esc(x.m.t) + ": “" + esc(au ? au[0] : "") + "”") + "</small>"
+          + (ok ? "" : '<a class="jtr-ir" href="' + R + "aula/" + x.c + "/" + fin + '/">Ir para a aula final</a> <a class="jtr-ir sec" href="' + R + "disciplinas/" + q + '/">Ver disciplina</a>') + "</div></div>";
+      }).join("") + "</div>"
+      + (p ? '<p class="jtr-fala"><b>' + esc(p.n) + "</b> “Essa aqui depende da anterior. Fecha a outra primeiro que a gente chega com a base pronta.”</p>" : "")
+      + (fixa ? '<a class="j-bt" href="' + R + 'disciplinas/">Voltar para as disciplinas</a>' : '<button class="j-bt" data-jinv>Abrir o inventário</button>') + "</div></div>";
+    document.body.appendChild(o); document.body.classList.add("j-trava");
+    o.addEventListener("click", function (e) { if (e.target.closest("[data-jx]") || (!fixa && e.target === o)) { o.remove(); document.body.classList.remove("j-trava"); } });
+  }
+  function guardaPagina() {
+    if (vip()) return;
+    var s = null;
+    if (PG === "disciplina") s = slugDoLink(location.pathname);
+    else if (PG === "aula") { var c = B.getAttribute("data-curso"), i = +B.getAttribute("data-aula"); if (PC[c] && PC[c].aulas[i - 1]) s = PC[c].modulos[PC[c].aulas[i - 1][2]].slug; }
+    if (s && !aberta(s)) { B.classList.add("j-pg-trancada"); telaTranca(s, true); }
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href]"); if (!a || vip() || !D.feitas || e.target.closest(".j-tr")) return;
+    var s = slugDoLink(a.getAttribute("href")); if (s && !aberta(s)) { e.preventDefault(); e.stopPropagation(); telaTranca(s, false); }
+  }, true);
+  // ---------- inventário
+  function inventario(aba, sel) {
+    aba = aba || "tudo";
+    var m = document.createElement("div"); m.className = "j-sel j-inv";
+    function lista() {
+      var mats = Object.keys(INV).map(function (id) { return { id: id, img: imgInv(id), r: INV[id].r, q: qtd(id), n: INV[id].n, tem: qtd(id) > 0 }; });
+      var rel = Object.keys(RELIQ).map(function (s) { return { id: s, img: s, r: rRel(s), n: RELIQ[s][0], rel: 1, tem: temRel(s) }; })
+        .sort(function (a, b) { return (b.tem - a.tem) || (a.r - b.r); });
+      var moe = [{ id: "_foton", img: "foton", r: 3, q: poeira(), n: "Fótons", tem: 1 }, { id: "_pulsar", img: "pulsar", r: 5, q: pulsares(), n: "Pulsar", tem: 1 }];
+      return aba === "rel" ? rel : aba === "mat" ? moe.concat(mats) : moe.concat(mats.filter(function (x) { return x.tem; })).concat(rel.filter(function (x) { return x.tem; }));
+    }
+    function detalhe(x) {
+      if (!x) return '<p class="j-d">Seu inventário está vazio por enquanto. Estude, cumpra missões e entre todo dia: os itens chegam sozinhos.</p>';
+      var h = '<div class="jinv-big">' + item(x.img, { r: x.r, cls: x.tem ? "" : "sil-i" }) + "</div><h3>" + esc(x.tem || !x.rel ? x.n : "Relíquia desconhecida") + '</h3><p class="j-t">' + (x.rel ? "Relíquia · " + esc(nomeDisc(x.id)) : x.id[0] === "_" ? "Moeda" : esc(INV[x.id].t)) + " · " + new Array(x.r + 1).join("★") + "</p>";
+      if (x.rel) {
+        var lib = liberaQuem(x.id);
+        h += '<p class="j-d">' + (x.tem ? esc(RELIQ[x.id][1]) : "Conclua a aula final de " + esc(nomeDisc(x.id)) + " para receber esta relíquia.") + "</p>"
+          + (lib.length ? '<p class="jinv-k">Libera</p><ul class="jinv-lib">' + lib.map(function (k) { var falta = (PRE[k] || []).filter(function (q) { return !temRel(q); }).length; return '<li class="' + (aberta(k) ? "ok" : "") + '"><img src="' + ITM + k + '.webp" alt="">' + esc(nomeDisc(k)) + (aberta(k) ? " <em>aberta</em>" : falta > 1 || (falta === 1 && x.tem) ? " <em>falta outra relíquia</em>" : "") + "</li>"; }).join("") + "</ul>" : '<p class="jinv-k">Não tranca nada: é um troféu da disciplina.</p>');
+        if (!x.tem) h += '<a class="j-bt" href="' + R + "aula/" + MODS[x.id].c + "/" + aulaFinal(x.id) + '/">Ir para a aula final</a>';
+      } else if (x.id === "_foton") h += '<p class="j-d">A moeda da Loja. Vem das aulas, questões, flashcards, missões e do diário de bordo.</p><button class="j-bt" data-jloja>Abrir a Loja</button>';
+      else if (x.id === "_pulsar") h += '<p class="j-d">A moeda rara do Sinal. Vem do dia 7 do diário, de cada nível novo, da semana completa e dos fragmentos de pulsar.</p><button class="j-bt" data-jsinal>Abrir o Sinal</button>';
+      else {
+        var it = INV[x.id];
+        h += '<p class="j-d">' + esc(it.d) + '</p><p class="jinv-k">Como conseguir</p><p class="j-d">' + esc(it.como) + '</p><p class="jinv-k">Para que serve</p><p class="j-d">' + esc(it.usa) + "</p>";
+        if (x.id === "frag") h += '<button class="j-bt" data-jcraft="frag"' + (qtd("frag") < 5 ? " disabled" : "") + ">" + (qtd("frag") < 5 ? "Faltam " + (5 - qtd("frag")) + " fragmentos" : "Formar 1 Pulsar (5 fragmentos)") + "</button>";
+        if (x.id === "poeira") h += '<button class="j-bt" data-jcraft="poeira"' + (qtd("poeira") < 10 ? " disabled" : "") + ">" + (qtd("poeira") < 10 ? "Faltam " + (10 - qtd("poeira")) + " poeiras" : "Montar 1 Cartão de acesso (10 poeiras)") + "</button>";
+        if (x.id === "cartao") h += '<button class="j-bt" data-jloja="tit"' + (qtd("cartao") ? "" : " disabled") + ">Usar na Loja</button>";
+      }
+      return h;
+    }
+    function desenha() {
+      var L = lista(), cur = L.filter(function (x) { return x.id === sel; })[0] || L[0];
+      if (cur) sel = cur.id;
+      var nRel = Object.keys(RELIQ).filter(temRel).length;
+      m.innerHTML = '<div class="j-sel-in jinv-in"><header class="j-cab"><span class="j-logo"></span><div><small>Estação Estrela Negra</small><b>Inventário</b></div><span class="j-idx jl-saldo"><i class="j-pu"></i>' + pulsares() + ' <em>Pulsar</em></span><span class="j-idx jl-saldo"><i class="j-po"></i>' + fmt(poeira()) + ' <em>fótons</em></span><button class="j-x" data-jx aria-label="Fechar"></button></header>'
+        + '<nav class="j-fil">' + [["tudo", "Tudo"], ["mat", "Materiais"], ["rel", "Relíquias <small>" + nRel + "/" + Object.keys(RELIQ).length + "</small>"]].map(function (a) { return '<button data-jia="' + a[0] + '" class="' + (a[0] === aba ? "on" : "") + '">' + a[1] + "</button>"; }).join("") + "</nav>"
+        + '<div class="jinv-grade j13-st">' + L.map(function (x) { return '<button class="jinv-it' + (x.id === sel ? " on" : "") + (x.tem ? "" : " falta") + '" data-jis="' + x.id + '">' + item(x.img, { r: x.r, q: x.q != null ? fmt(x.q) : x.rel ? (x.tem ? "✓" : "?") : null, cls: x.tem ? "" : "sil-i" }) + "</button>"; }).join("") + "</div>"
+        + '<aside class="j-pan jinv-pan">' + detalhe(cur) + "</aside></div>";
+    }
+    desenha(); document.body.appendChild(m); document.body.classList.add("j-trava");
+    m.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-jia],[data-jis],[data-jcraft],[data-jx]"); if (!t || t.disabled) return;
+      if (t.hasAttribute("data-jia")) { aba = t.getAttribute("data-jia"); sel = null; }
+      else if (t.hasAttribute("data-jis")) sel = t.getAttribute("data-jis");
+      else if (t.hasAttribute("data-jcraft")) {
+        var k = t.getAttribute("data-jcraft");
+        if (k === "frag" && gasta("frag", 5)) { var j = J(); j.pulC = (j.pulC || 0) + 1; salvaJ(j); obtidos([{ img: "pulsar", r: 5, q: 1, n: "Pulsar" }], "Pulsar formado", "Cinco fragmentos viraram uma estrela inteira."); }
+        if (k === "poeira" && gasta("poeira", 10)) ganha([["cartao", 1]], "Cartão de acesso montado");
+      } else { m.remove(); document.body.classList.remove("j-trava"); atualizaAv(); return; }
+      desenha();
+    });
   }
   // insígnias: no modelo gamificado os emblemas SVG do pt.js viram as insígnias desenhadas (personagens/insignias)
   var INS = { "Primeira luz": "primeira-luz", "Três noites": "tres-noites", "Órbita completa": "orbita", "Maratona": "maratona", "Disciplina fechada": "disciplina", "Supernova": "supernova", "Explorador": "explorador", "Via Láctea": "via-lactea" };
@@ -841,7 +1039,7 @@
   }
   insignias(); var insT = 0; new MutationObserver(function () { if (document.querySelector(".emb > svg")) { clearTimeout(insT); insT = setTimeout(insignias, 40); } }).observe(B, { childList: true, subtree: true });
   if (PG === "trilhas") { var mpT = 0; new MutationObserver(function () { clearTimeout(mpT); mpT = setTimeout(mapaEstelar, 60); }).observe(document.body, { childList: true, subtree: true }); setTimeout(mapaEstelar, 300); }
-  document.addEventListener("click", function (e) { if (e.target.closest("[data-jtroca]")) { e.preventDefault(); selecao(true); } else if (e.target.closest("[data-jloja]")) { e.preventDefault(); loja(); } else if (e.target.closest("[data-jmis]")) { e.preventDefault(); missoes(); } else if (e.target.closest("[data-jsinal]")) { e.preventDefault(); [].forEach.call(document.querySelectorAll(".j-sel"), function (x) { x.remove(); }); sinal(); } else if (e.target.closest(".jf-fig") && eu()) selecao(true); });
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-jtroca]")) { e.preventDefault(); selecao(true); } else if (e.target.closest("[data-jloja]")) { e.preventDefault(); var lb = e.target.closest("[data-jloja]").getAttribute("data-jloja"); [].forEach.call(document.querySelectorAll(".j-sel"), function (x) { x.remove(); }); loja(lb || undefined); } else if (e.target.closest("[data-jinv]")) { e.preventDefault(); [].forEach.call(document.querySelectorAll(".j-sel"), function (x) { x.remove(); }); inventario(); } else if (e.target.closest("[data-concluir]")) { setTimeout(releProgresso, 2600); } else if (e.target.closest("[data-jmis]")) { e.preventDefault(); missoes(); } else if (e.target.closest("[data-jsinal]")) { e.preventDefault(); [].forEach.call(document.querySelectorAll(".j-sel"), function (x) { x.remove(); }); sinal(); } else if (e.target.closest(".jf-fig") && eu()) selecao(true); });
 
   // no site real o Firebase chega em partes (app, auth, firestore) e o pt.js inicia o app depois: espera tudo pronto
   espera(function () { var f = window.firebase; return f && f.auth && f.firestore && (window.PT_DEMO || (f.apps && f.apps.length)) ? f : null; }, function () {
