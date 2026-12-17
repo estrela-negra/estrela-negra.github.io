@@ -9,7 +9,7 @@
   // escolha de layout: "jogo" (gamificado, padrão) ou "classico" (o branco de antes). Fica no aparelho.
   var MODO = "jogo"; try { MODO = localStorage.getItem("pt_modo") === "classico" ? "classico" : "jogo"; } catch (e) {}
   // tema claro/escuro, guardado por layout (gamificado nasce escuro, clássico nasce claro)
-  var TEMA = MODO === "jogo" ? "escuro" : "claro"; try { var tg = localStorage.getItem("pt_tema_" + MODO); if (tg === "claro" || tg === "escuro") TEMA = tg; } catch (e) {}
+  var TEMA = "claro";  /* 17/12 (V17): a plataforma abre sempre no claro; o escuro fica no botão */ try { var tg = localStorage.getItem("pt_tema_" + MODO); if (tg === "claro" || tg === "escuro") TEMA = tg; } catch (e) {}
   function aplicaTema() { B.classList.toggle("tema-claro", TEMA === "claro"); B.classList.toggle("tema-escuro", TEMA === "escuro"); document.documentElement.classList.toggle("tema-escuro", TEMA === "escuro"); var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute("content", TEMA === "escuro" ? "#0A090E" : "#F3F1F8"); }
   aplicaTema();
   var SOL = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>', LUA = '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
@@ -27,6 +27,23 @@
   // o pt.js pode redesenhar a barra depois: recoloca a chave se ela sumir
   chaveModo(); var jmT = 0; new MutationObserver(function () { if (!document.querySelector(".j-modo")) { clearTimeout(jmT); jmT = setTimeout(chaveModo, 30); } }).observe(B, { childList: true, subtree: true });
   menusAula();
+  // 17/12 (V17): na primeira visita o aluno escolhe o layout (pode trocar depois no botão "Layout" do topo)
+  (function escolheModo() {
+    var ja = null; try { ja = localStorage.getItem("pt_modo_escolhido"); } catch (e) {}
+    if (ja) return;
+    var o = document.createElement("div"); o.className = "v-modo"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-labelledby", "v-modo-t");
+    o.innerHTML = '<div class="v-modo-in"><span class="v-modo-k">Bem-vindo à Monitoria Exatas</span><h2 id="v-modo-t">Como você prefere estudar?</h2><p>Escolha o visual da plataforma. As aulas, os exercícios e o seu progresso são os mesmos nos dois.</p>'
+      + '<div class="v-modo-ops"><button type="button" class="v-op" data-vmodo="jogo"><span class="v-op-fig v-op-jogo"><img src="' + R + 'personagens/aurora.webp" alt=""><i>✦ Nv. 1</i></span><b>Gamificado</b><small>Personagens, missões, itens, relíquias e um mapa de níveis. Para quem gosta de jogar enquanto aprende.</small><em>Escolher gamificado</em></button>'
+      + '<button type="button" class="v-op" data-vmodo="classico"><span class="v-op-fig v-op-cl"><i></i><i></i><i></i><i></i></span><b>Clássico</b><small>Visual limpo e direto, só com as aulas, os exercícios e o seu progresso. Sem distrações.</small><em>Escolher clássico</em></button></div>'
+      + '<p class="v-modo-nota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/></svg><span>Você pode trocar quando quiser no botão <b>Layout</b>, no topo da plataforma.</span></p></div>';
+    document.body.appendChild(o); document.body.classList.add("sem-rolar"); setTimeout(function () { o.classList.add("on"); }, 30);
+    o.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-vmodo]"); if (!b) return; var m = b.getAttribute("data-vmodo");
+      try { localStorage.setItem("pt_modo_escolhido", "1"); localStorage.setItem("pt_modo", m); } catch (x) {}
+      if (m !== MODO) return location.reload();
+      o.classList.remove("on"); document.body.classList.remove("sem-rolar"); setTimeout(function () { o.remove(); }, 300);
+    });
+  })();
   if (MODO === "classico") return;
   B.classList.add("jogo");
   var IMG = R + "personagens/";
@@ -604,7 +621,7 @@
       conquistas: { v: "destaque", k: "Registro de insígnias", big: nIns + "<small>/8</small>", f: nIns >= 8 ? "Todas as insígnias. Você fechou o registro!" : "A próxima insígnia está mais perto do que parece. Uma aula por noite já faz a diferença." },
       desempenho: { v: "destaque", k: "Precisão nas questões", big: (D.prec == null ? "—" : D.prec + "<small>%</small>"), f: "Os assuntos com menos de 60% de acerto são o nosso próximo alvo. Bora revisar juntos?" },
       ranking: { v: "esq", k: "Seu nível de tripulante", big: "Nv. " + nivel(D.luz) + "<small>" + fmt(D.luz) + " de luz</small>", f: "Cada aula concluída vale 40 de luz. Dá para subir umas posições ainda essa semana." },
-      trilhas: { v: "janela", k: "Navegação", f: "Cada estrela é uma disciplina. Siga as linhas: elas mostram o que vem antes de cada uma." },
+      trilhas: { v: "janela", k: "Caminhos prontos", f: "Escolha o seu caminho e siga etapa por etapa. Eu marco o que você já fez." },
       questoes: { v: "dialogo", f: "Errou? Ótimo. O comentário de cada questão é onde a gente mais aprende. Monta um exame aí embaixo." },
       flashcards: { v: "dialogo", f: D.cards ? D.cards + " cartões esperando revisão hoje. Revisar no dia certo é o truque para não esquecer." : "Revisar no dia certo é o truque para não esquecer. Cada aula concluída libera novos cartões." },
       laboratorio: { v: "dialogo", f: "Mexe nos parâmetros sem medo. Física se entende vendo acontecer." },
@@ -811,7 +828,7 @@
 
   // ---------- títulos de tela no estilo de jogo (ícone + rótulo pequeno + nome)
   function cabecalhos() {
-    var nomes = { inicio: ["Terminal", "Resumo"], formulario: ["Arquivo", "Formulário"], trilhas: ["Navegação", "Mapa estelar"], plano: ["Missões", "Plano de estudos"], ranking: ["Classificação", "Ranking"], conquistas: ["Registro", "Conquistas"], disciplinas: ["Escola · Faculdade · Astronomia", "Aulas"], exercicios: ["Treino por assunto", "Exercícios"], desempenho: ["Terminal", "Desempenho"], questoes: ["Treino", "Simulados"], flashcards: ["Treino", "Flashcards"], laboratorio: ["Simulação", "Laboratório"], glossario: ["Banco de dados", "Fórmulas"], bibliografia: ["Banco de dados", "Bibliografia"] };
+    var nomes = { inicio: ["Terminal", "Resumo"], formulario: ["Arquivo", "Formulário"], trilhas: ["Caminhos prontos", "Trilhas"], plano: ["Missões", "Plano de estudos"], ranking: ["Classificação", "Ranking"], conquistas: ["Registro", "Conquistas"], disciplinas: ["Escola · Faculdade · Astronomia", "Aulas"], exercicios: ["Treino por assunto", "Exercícios"], desempenho: ["Terminal", "Desempenho"], questoes: ["Treino", "Simulados"], flashcards: ["Treino", "Flashcards"], laboratorio: ["Simulação", "Laboratório"], glossario: ["Banco de dados", "Fórmulas"], bibliografia: ["Banco de dados", "Bibliografia"] };
     var n = nomes[PG]; if (!n || document.querySelector(".j-tela")) return;
     var m = document.getElementById("pt"); if (!m) return;
     m.insertAdjacentHTML("beforebegin", '<div class="j-tela"><span class="j-logo"></span><div><small>' + n[0] + "</small><b>" + n[1] + "</b></div>" + (eu() ? '<button class="j-mini" data-jtroca title="Seu tripulante"><img src="' + IMG + eu().id + '_r.webp" alt=""></button>' : "") + "</div>");
@@ -861,7 +878,7 @@
     j.lv = lv; salvaJ(j);
     // o seu avatar vira o retrato do tripulante (barra do topo, ranking)
     var troca = function () { [].forEach.call(document.querySelectorAll("#pt-barra .pt-av, .pt-eu .pt-av"), function (a) { if (!a.querySelector(".j-eu-av")) a.innerHTML = '<img class="j-eu-av" src="' + IMG + p.id + '_r.webp" alt="">'; });
-      [].forEach.call(document.querySelectorAll(".rank li, .rank > *, .pod"), function (r) { if (/\bVocê\b/.test(r.textContent)) { var a = r.querySelector(".pt-av"); if (a && !a.querySelector(".j-eu-av")) a.innerHTML = '<img class="j-eu-av" src="' + IMG + p.id + '_r.webp" alt="">'; } }); };
+      [].forEach.call(document.querySelectorAll(".rank li, .rank > *, .pod, .rk-lista li.eu, .rk-p.eu"), function (r) { if (/\bVocê\b/.test(r.textContent)) { var a = r.querySelector(".pt-av, .rk-av, .rk-a"); if (a && !a.querySelector(".j-eu-av")) { var md = a.querySelector(".rk-med"); a.innerHTML = '<img class="j-eu-av" src="' + IMG + p.id + '_r.webp" alt="">'; if (md) a.appendChild(md); } } }); };
     troca(); setTimeout(troca, 1500); setTimeout(troca, 4000);
     cartaoMenu(p); setTimeout(function () { cartaoMenu(p); }, 1500);
     setTimeout(diaria, 1400);
@@ -948,7 +965,7 @@
     o.innerHTML = '<div class="jo-raios"></div><div class="jo-in"><p class="jo-k">' + esc(tit || "Itens obtidos") + "</p>" + (sub ? '<p class="jo-s">' + esc(sub) + "</p>" : "")
       + '<div class="jo-lista">' + lista.map(function (x, k) { return '<div class="jo-it" style="--k:' + k + '">' + item(x.img, { r: x.r, q: x.q != null ? "×" + x.q : null }) + "<b>" + esc(x.n) + "</b></div>"; }).join("") + "</div>"
       + '<p class="jo-c">Toque para continuar</p></div>';
-    document.body.appendChild(o); requestAnimationFrame(function () { o.classList.add("on"); });
+    document.body.appendChild(o); setTimeout(function () { o.classList.add("on"); }, 30);
     o.addEventListener("click", function () { o.classList.add("sai"); setTimeout(function () { o.remove(); }, 320); atualizaAv(); });
   }
   // relíquias novas desde a última visita

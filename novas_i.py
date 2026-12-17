@@ -194,17 +194,27 @@ def _pt_biblio():
     return out
 
 def _pt_formulario(m, c, ini):
-    """16/12: formulário e lista de exercícios da disciplina, para revisar e imprimir na véspera da prova."""
-    f, x = [], []
+    """16/12: formulário e lista de exercícios da disciplina. 17/12 (V17): por aula, em cartões, com abas, índice, busca e filtro por nível."""
+    def nz(t): return unicodedata.normalize("NFKD", re.sub(r"<[^>]+>", " ", t).lower()).encode("ascii", "ignore").decode()
+    def nv(t):
+        t = nz(t)
+        return "facil" if t.startswith("facil") else "medio" if t.startswith("medio") else "dificil" if t.startswith("dificil") else "outro"
+    f, x, n_ex = [], [], 0
     for k, a in enumerate(m["aulas"]):
         n = ini + k
+        cab = '<header class="fo-ah"><span class="fo-num">Aula %02d</span><h3>%s</h3><a href="../../../aula/%s/%d/">Abrir a aula →</a></header>' % (k + 1, a["t"], c, n)
         if a.get("formulas"):
-            f.append('<section class="fo-a"><h3><span>%02d</span><a href="../../../aula/%s/%d/">%s</a></h3><ul>%s</ul></section>' % (k + 1, c, n, a["t"], "".join('<li>%s<small>%s</small></li>' % (('<div class="fx-f">%s</div>' if "katex" in q["f"] else '<span class="f">%s</span>') % q["f"], q.get("d", "")) for q in a["formulas"])))
-        for j, q in enumerate(a.get("exercicios", [])):
-            x.append('<li class="exq"><span class="nv">%s</span><p><b>%d.</b> %s <a class="fo-de" href="../../../aula/%s/%d/">aula %d</a></p><details><summary>Ver resposta</summary><p>%s</p></details></li>' % (e(q.get("nivel", "")), len(x) + 1, q["q"], c, n, k + 1, q["r"]))
-    return ('<template id="pt-materia"><article class="materia fo"><section id="formulario"><span class="rot">Parte 1</span><h2>Formulário</h2>%s</section>'
-            '<section id="lista" class="box exr"><span class="rot">Parte 2</span><h2>Lista de exercícios</h2><p class="fo-dica">Do fácil ao difícil, aula por aula. Tente cada um no papel antes de abrir a resposta.</p><ol class="fo-l">%s</ol></section>'
-            '<section class="fo-gab"><span class="rot">Gabarito</span><h2>Respostas</h2><ol>%s</ol></section></article></template>') % ("".join(f), "".join(x), "".join('<li>%s</li>' % q["r"] for a in m["aulas"] for q in a.get("exercicios", [])))
+            f.append('<section class="fo-a" id="f-%d" data-t="%s">%s<div class="fo-g">%s</div></section>' % (k + 1, e(nz(a["t"])), cab, "".join(
+                '<div class="fo-c" data-q="%s">%s<small>%s</small></div>' % (e(nz(q.get("d", ""))), ('<div class="fx-f">%s</div>' if "katex" in q["f"] else '<span class="f">%s</span>') % q["f"], q.get("d", "")) for q in a["formulas"])))
+        li = []
+        for q in a.get("exercicios", []):
+            n_ex += 1
+            li.append('<li class="exq" data-nv="%s"><span class="fo-xn">%d</span><div><span class="nv">%s</span><p>%s</p><details><summary>Ver resposta</summary><p>%s</p></details></div></li>' % (nv(q.get("nivel", "")), n_ex, e(q.get("nivel", "")), q["q"], q["r"]))
+        if li: x.append('<section class="fo-xa" id="x-%d">%s<ol class="fo-l">%s</ol></section>' % (k + 1, cab, "".join(li)))
+    return ('<template id="pt-materia"><div class="fo2"><aside class="fo-ind" id="fo-ind"></aside><article class="materia fo">'
+            '<section id="formulario" class="fo-sec"><h2 class="fo-imp">Formulário</h2>%s<p class="vazio fo-nada" hidden>Nenhuma fórmula com essa palavra.</p></section>'
+            '<section id="lista" class="fo-sec" hidden><h2 class="fo-imp">Lista de exercícios</h2>%s<p class="vazio fo-nada" hidden>Nenhum exercício nesse nível.</p></section>'
+            '<section class="fo-gab"><span class="rot">Gabarito</span><h2>Respostas</h2><ol>%s</ol></section></article></div></template>') % ("".join(f), "".join(x), "".join('<li>%s</li>' % q["r"] for a in m["aulas"] for q in a.get("exercicios", [])))
 
 def plataforma_teste():
     if os.path.isdir(PT_DIR): shutil.rmtree(PT_DIR)  # a pasta é só desta parte; limpa páginas de estruturas antigas
