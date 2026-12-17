@@ -30,6 +30,17 @@
   if (MODO === "classico") return;
   B.classList.add("jogo");
   var IMG = R + "personagens/";
+  // V13: itens ilustrados (objetos de exatas) em cartões de raridade: r3 violeta frio, r4 roxo, r5 ouro
+  var ITM = IMG + "itens/";
+  function item(id, o) {
+    o = o || {}; var r = o.r || 4;
+    return '<span class="ji r' + r + (o.cls ? " " + o.cls : "") + '"><span class="ji-art"><img src="' + ITM + id + '.webp" alt="" loading="lazy" decoding="async"></span>'
+      + (o.st === 0 ? "" : '<span class="ji-st">' + new Array(r + 1).join("★") + "</span>") + (o.q != null ? '<span class="ji-q">' + o.q + "</span>" : "") + "</span>";
+  }
+  function mini(id) { return '<img class="j-mini" src="' + ITM + id + '.webp" alt="" aria-hidden="true">'; }
+  var TIMG = { "t-nivel": "t-nivel", "t-pega": "t-pega", "t-calc": "t-calc", "t-carto": "t-carto", "t-noct": "t-noct", "t-semana": "t-semana" };
+  var MIMG = { "d-login": "m-diario", "d-aula": "m-aula", "d-q": "m-questoes", "d-ok": "m-acerto", "d-cards": "m-cards", "w-aulas": "m-livros", "w-q": "m-provas", "w-prec": "m-acerto", "w-noites": "m-noites", "w-cards": "m-caixa" };
+  var RIMG = { "Personagem": "r-personagem", "Título": "r-titulo", "Moldura": "r-moldura", "Fala nova": "r-fala" };
   var AREA = { fisica: "Física", matematica: "Matemática", observacao: "Astronomia" };
   var ICO = {
     fisica: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.6" class="ch"/></svg>',
@@ -351,8 +362,8 @@
     var b = document.createElement("div"); b.className = "j-diaria jd12";
     function card(v, k) {
       var n = k + 1, st = n < seq ? "pego" : n === seq ? "hoje" : "";
-      return '<div class="jd-c ' + st + (n === 7 ? " grande" : "") + '"><span class="jd-dia">Dia ' + n + '</span><span class="jd-ic">' + (n === 7 ? '<i class="j-pu g"></i>' : '<i class="j-po g"></i>') + '<em>' + (n === 7 ? "1" : v) + "</em></span>"
-        + '<span class="jd-est">✦✦✦✦✦</span><span class="jd-st">' + (n < seq ? "Recebido" : n === seq ? "Hoje" : "Aguardando") + "</span>" + (n === 7 ? '<small>+ ' + v + " fótons</small>" : "") + (n < seq ? '<b class="jd-ok">✓</b>' : "") + "</div>";
+      return '<div class="jd-c jd13 ' + st + (n === 7 ? " grande" : "") + '"><span class="jd-dia">Dia ' + n + "</span>" + item(n === 7 ? "pulsar" : "foton", { r: n === 7 ? 5 : n > 4 ? 4 : 3, q: "×" + (n === 7 ? 1 : v) })
+        + (n === 7 ? '<small>+ ' + v + " fótons</small>" : "") + '<span class="jd-st">' + (n < seq ? "Recebido" : n === seq ? "Hoje" : "Aguardando") + "</span>" + (n < seq ? '<b class="jd-ok">✓</b>' : "") + "</div>";
     }
     b.innerHTML = '<div class="jd-in">' + (p ? '<div class="jd-fig a-' + p.area + '">' + figuraViva(p, "", "p-fala") + "</div>" : "")
       + '<div class="jd-pan"><p class="jd-k"><i>i</i>Diário de bordo</p><h3>Sete noites na estação</h3><p class="jd-s">Entre todo dia para receber fótons. No sétimo dia chega um <b>Pulsar</b>, a moeda rara do Sinal. Faltou um dia, o diário volta ao começo.</p>'
@@ -421,7 +432,7 @@
     var m = document.createElement("div"); m.className = "j-sel j-loja"; var sel = aba === "trip" ? p.id : eq(aba);
     function cartao(i) {
       var lv = nivel(D.luz);
-      if (i.c === "tit") return '<span class="jl-tit">' + esc(i.id === "t-nivel" ? titulo(lv) : i.n) + "</span>";
+      if (i.c === "tit") return item(TIMG[i.id] || "t-nivel", { r: i.ex ? 5 : i.p ? 4 : 3, st: 0, cls: "jl-ji" }) + '<span class="jl-tit">' + esc(i.id === "t-nivel" ? titulo(lv) : i.n) + "</span>";
       if (i.c === "roupa" || i.c === "fundo") return '<span class="jl-pose" style="background-image:url(' + IMG + "fundos/" + (i.c === "fundo" ? i.id : eq("fundo")) + '.webp?v=11)"><img src="' + figura(p, "p-base", i.c === "roupa" ? i.id : null) + '" alt="" loading="lazy"></span>';
       return av(p, i.c === "mold" ? i.id : eq("mold"), i.c === "fundo" ? i.id : eq("fundo"));
     }
@@ -444,7 +455,7 @@
       m.innerHTML = '<div class="j-sel-in jl-in">' + cab(po) + navAbas()
         + '<div class="jl-grade' + (aba === "roupa" || aba === "fundo" ? " poses" : "") + '">' + LOJA.filter(function (i) { return i.c === aba; }).map(function (i) {
           var ok = tem(i), u = eq(i.c) === i.id;
-          return '<button class="jl-it ' + (i.id === sel ? "on " : "") + (ok ? "" : "lock") + (i.ex ? " ex" : "") + '" data-jit="' + i.id + '">' + cartao(i)
+          return '<button class="jl-it r' + (i.ex ? 5 : i.req || i.p >= 600 ? 4 : 3) + " " + (i.id === sel ? "on " : "") + (ok ? "" : "lock") + (i.ex ? " ex" : "") + '" data-jit="' + i.id + '">' + cartao(i)
             + "<b>" + esc(i.n) + "</b><small>" + (u ? "Em uso" : ok ? "Liberado" : i.req ? reqTxt(i) : '<i class="j-po"></i>' + i.p) + "</small></button>";
         }).join("") + "</div>"
         + '<aside class="j-pan jl-pan"><p class="jf-tag">' + (it.c === "roupa" ? "Roupa do tripulante" : it.c === "fundo" ? "Cenário do tripulante" : "Seu avatar") + "</p>" + prev + "<h3>" + esc(p.n) + '</h3><p class="j-t">' + esc(it.c === "tit" ? (it.id === "t-nivel" ? titulo(lv) : it.n) : tituloEq(lv)) + "</p>"
@@ -514,7 +525,7 @@
     var m = document.createElement("div"); m.className = "j-sel j-mis";
     function linha(i, sem) {
       var x = i.x, pc = Math.round(100 * i.v / x.meta);
-      return '<li class="jmi' + (i.got ? " got" : i.ok ? " pronta" : "") + '"><div class="jmi-t"><b>' + esc(x.t) + '</b><span class="j-bar"><i style="width:' + pc + '%"></i></span><small>' + i.v + " / " + x.meta + "</small></div>"
+      return '<li class="jmi' + (i.got ? " got" : i.ok ? " pronta" : "") + '">' + item(MIMG[x.id] || "m-aula", { r: sem ? 4 : 3, st: 0, cls: "jmi-ic" }) + '<div class="jmi-t"><b>' + esc(x.t) + '</b><span class="j-bar"><i style="width:' + pc + '%"></i></span><small>' + i.v + " / " + x.meta + "</small></div>"
         + '<div class="jmi-r">' + (sem ? "" : '<span class="jmi-a">+' + x.a + "<em>atividade</em></span>") + '<span class="jmi-f"><i class="j-po"></i>' + x.r + "</span></div>"
         + (i.got ? '<span class="jmi-b feito">Recebido</span>' : i.ok ? '<button class="jmi-b" data-jmr="' + x.id + '">Receber</button>' : '<a class="jmi-b ir" href="' + R + (x.id.indexOf("cards") >= 0 ? "flashcards/" : x.id.indexOf("aula") >= 0 ? "trilhas/" : x.id === "d-login" ? "" : x.id === "w-noites" ? "trilhas/" : "questoes/") + '">Ir</a>') + "</li>";
     }
@@ -525,12 +536,12 @@
       var corpo;
       if (aba === "d") {
         corpo = '<div class="jm-cx"><div class="jm-atv"><div class="jm-atv-h"><p class="jf-tag">Atividade de hoje</p><b>' + e.atv + "<small>/500</small></b><span>Renova em " + falta() + '</span></div><div class="jm-trilho"><i style="width:' + Math.min(100, e.atv / 5) + '%"></i>'
-          + BAU.map(function (b) { var ok = e.atv >= b[0], got = mm.bau.indexOf(b[0]) >= 0; return '<button class="jm-bau' + (got ? " got" : ok ? " pronto" : "") + '" style="left:' + b[0] / 5 + '%" ' + (ok && !got ? 'data-jmb="' + b[0] + '"' : "disabled") + '><span>◆</span><small>' + b[0] + '</small><em><i class="j-po"></i>' + b[1] + "</em></button>"; }).join("")
+          + BAU.map(function (b) { var ok = e.atv >= b[0], got = mm.bau.indexOf(b[0]) >= 0; return '<button class="jm-bau' + (got ? " got" : ok ? " pronto" : "") + '" style="left:' + b[0] / 5 + '%" ' + (ok && !got ? 'data-jmb="' + b[0] + '"' : "disabled") + '><img class="jm-bau-img" src="' + ITM + 'bau.webp" alt="" loading="lazy"><small>' + b[0] + '</small><em><i class="j-po"></i>' + b[1] + "</em></button>"; }).join("")
           + '</div></div><ul class="jm-lista">' + e.d.map(function (i) { return linha(i); }).join("") + "</ul></div>";
       } else {
         var tudo = e.w.every(function (i) { return i.got; });
         corpo = '<div class="jm-cx"><div class="jm-atv"><div class="jm-atv-h"><p class="jf-tag">Semana de ' + mm.w.split("-").reverse().slice(0, 2).join("/") + "</p><b>" + e.w.filter(function (i) { return i.got; }).length + "<small>/" + MW.length + '</small></b><span>Renova na segunda</span></div></div><ul class="jm-lista">' + e.w.map(function (i) { return linha(i, 1); }).join("")
-          + '<li class="jmi bonus' + (mm.wbonus ? " got" : tudo ? " pronta" : "") + '"><div class="jmi-t"><b>Semana completa</b><small>Feche as 5 semanais: ' + WBONUS + ' fótons e o título exclusivo “Tripulante da semana”.</small></div><div class="jmi-r"><span class="jmi-f"><i class="j-po"></i>' + WBONUS + "</span></div>"
+          + '<li class="jmi bonus' + (mm.wbonus ? " got" : tudo ? " pronta" : "") + '">' + item("t-semana", { r: 5, st: 0, cls: "jmi-ic" }) + '<div class="jmi-t"><b>Semana completa</b><small>Feche as 5 semanais: ' + WBONUS + ' fótons e o título exclusivo “Tripulante da semana”.</small></div><div class="jmi-r"><span class="jmi-f"><i class="j-po"></i>' + WBONUS + "</span></div>"
           + (mm.wbonus ? '<span class="jmi-b feito">Recebido</span>' : tudo ? '<button class="jmi-b" data-jmw>Receber</button>' : '<span class="jmi-b feito">Bloqueado</span>') + "</li></ul></div>";
       }
       var fala = e.pend ? "Tem recompensa esperando por você. Pega antes que o dia vire!" : aba === "d" ? "Missão diária é treino curto: uma aula e dez questões já mudam o dia." : "As semanais pagam melhor. Três noites de estudo e a semana está garantida.";
@@ -570,7 +581,7 @@
       + '<div class="jf2-lv"><span class="jf2-nv"><small>Nível</small><b>' + lv + '</b></span><div><p><b>' + esc(tituloEq(lv)) + "</b><span>" + xp + '/100 de luz</span></p><div class="j-bar"><i style="width:' + xp + '%"></i></div>'
       + (prox ? '<small class="jf2-prox">No nível ' + prox.lv + ": " + esc(prox.t + " · " + prox.s) + "</small>" : "") + "</div></div>"
       + '<dl class="jf2-st">' + st.map(function (s) { return "<div><dt>" + s[0] + "</dt><dd>" + s[1] + "</dd></div>"; }).join("") + "</dl>"
-      + '<nav class="jf2-ac"><button data-jmis>' + IC.mis + 'Missões</button><button data-jloja>' + IC.loja + 'Loja</button><button data-jsinal>' + IC.sinal + 'Sinal</button><a href="' + R + 'plano/">' + IC.passe + 'Passe</a><a href="' + R + 'conquistas/">' + IC.conq + 'Conquistas</a><a href="' + R + 'ranking/">' + IC.rank + "Ranking</a></nav>"
+      + '<nav class="jf2-ac ac13"><button data-jmis>' + mini("m-acerto") + 'Missões</button><button data-jloja>' + mini("bau") + 'Loja</button><button data-jsinal>' + mini("pulsar") + 'Sinal</button><a href="' + R + 'plano/">' + mini("r-titulo") + 'Passe</a><a href="' + R + 'conquistas/">' + mini("t-semana") + 'Conquistas</a><a href="' + R + 'ranking/">' + mini("t-nivel") + "Ranking</a></nav>"
       + "</div></section>";
   }
 
@@ -666,7 +677,7 @@
     return '<section class="j-passe' + (p ? ' com-fig' : '') + '">' + (p ? '<span class="j-passe-fig"><img src="' + figura(p) + '" alt=""></span>' : '') + '<header><div class="j-lvc"><b>' + lv + '</b></div><div class="j-pb"><p>Passe estelar · temporada de dezembro</p><div class="j-bar"><i style="width:' + xp + '%"></i></div><small>' + xp + "/100 de luz para o nível " + (lv + 1) + " · cada aula concluída vale 40 de luz</small></div></header>"
       + '<div class="j-trilho">' + RECOMP.map(function (r) {
         var ok = lv >= r.lv;
-        return '<div class="j-niv' + (ok ? " j-ganho" : "") + (r.lv === lv ? " j-atual" : "") + '"><span>Nv. ' + r.lv + '</span><div class="j-rec">' + (RICO[r.t] || RICO["Título"]) + '' + (ok ? '<em class="j-ok">✓</em>' : '<em class="j-cad"></em>') + "</div><b>" + esc(r.t) + "</b><small>" + esc(r.s) + "</small></div>";
+        return '<div class="j-niv' + (ok ? " j-ganho" : "") + (r.lv === lv ? " j-atual" : "") + '"><span>Nv. ' + r.lv + '</span><div class="j-rec j-rec13 r' + (r.lv >= 10 ? 5 : r.lv >= 5 ? 4 : 3) + '"><img class="j-rimg" src="' + ITM + (RIMG[r.t] || "r-titulo") + '.webp" alt="" loading="lazy">' + '' + (ok ? '<em class="j-ok">✓</em>' : '<em class="j-cad"></em>') + "</div><b>" + esc(r.t) + "</b><small>" + esc(r.s) + "</small></div>";
       }).join("") + "</div></section>";
   }
   function montaPlano() { espera(function () { var m = document.getElementById("pt"); return m && m.children.length ? m : null; }, function (m) { if (!document.querySelector(".j-passe")) m.insertAdjacentHTML("afterbegin", passe()); }); }
