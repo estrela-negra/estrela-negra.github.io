@@ -1275,6 +1275,7 @@ body.tema-escuro:not(.jogo) .fx-foco.on i{color:#1c0070}
 
 
 
+
 /* ===== V9: ajustes finos dos temas (depois do bloco gerado) ===== */
 /* botão de tema dentro da chave de layout */
 .j-modo-s{width:1px;align-self:stretch;margin:4px 4px;background:currentColor;opacity:.15}
@@ -2817,3 +2818,28 @@ body .pt .dr.dr.j-rev{opacity:0;transform:translateY(18px)}body .pt .dr.dr.j-rev
 .vring{animation:jr-txt .8s cubic-bezier(.2,.8,.2,1) .2s both}
 @media (prefers-reduced-motion:reduce){.jr,.jr *,.j-trip *,.au-p,.vbar i,.dl-ban::before,.dl-ban-art .icd,.dl-ban-art .icd svg *,.j-trip.pula::after{animation:none!important;transition:none!important}.dl-ban-art .icd svg *{stroke-dashoffset:0}}
 body .pt .seg3-t b{white-space:nowrap;font-size:clamp(15px,1.25vw,18px)}
+
+/* V24 (19/12): nada de figura espremida — a altura manda, a largura acompanha a proporção */
+.jf-fig>img,.jf-fig>img:first-child,.jr .jf-fig>img:first-child{max-width:none!important;width:auto!important;object-fit:contain}
+.jf-fig .jf-pisca{max-width:none!important}
+.jr-mov{display:flex;justify-content:center;width:260px;margin-left:-130px}
+/* V24: poses novas (pensa, aponta, comemora) com animação própria */
+@keyframes jv-pensa{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.1deg) translateY(-2px)}}
+@keyframes jv-aponta{0%,100%{transform:translateX(0)}45%{transform:translateX(3px) rotate(.6deg)}60%{transform:translateX(1px)}}
+@keyframes jv-festa{0%,100%{transform:translateY(0) scale(1)}12%{transform:translateY(-10px) scale(1.015)}24%{transform:translateY(0) scale(.99)}34%{transform:translateY(-5px)}44%{transform:translateY(0)}}
+.jf-palco .jf-fig.pensa,.jbk-palco .jf-fig.pensa,.jr .jf-fig.pensa{animation:jv-pensa 6.5s ease-in-out infinite;transform-origin:50% 100%}
+.jf-palco .jf-fig.aponta,.jbk-palco .jf-fig.aponta,.jr .jf-fig.aponta{animation:jv-aponta 4.2s ease-in-out infinite;transform-origin:50% 100%}
+.jf-palco .jf-fig.comemora,.jbk-palco .jf-fig.comemora,.jr .jf-fig.comemora{animation:jv-festa 2.8s cubic-bezier(.3,1.4,.5,1) infinite;transform-origin:50% 100%}
+@media (prefers-reduced-motion:reduce){.jf-fig.pensa,.jf-fig.aponta,.jf-fig.comemora{animation:none!important}}
+@keyframes jr-pensa-esp{0%,100%{transform:scaleX(-1) rotate(0)}50%{transform:scaleX(-1) rotate(-1.1deg) translateY(-2px)}}
+@keyframes jr-aponta-esp{0%,100%{transform:scaleX(-1) translateX(0)}45%{transform:scaleX(-1) translateX(3px)}}
+@keyframes jr-festa-esp{0%,100%{transform:scaleX(-1) translateY(0)}12%{transform:scaleX(-1) translateY(-12px)}24%{transform:scaleX(-1) translateY(0)}34%{transform:scaleX(-1) translateY(-6px)}44%{transform:scaleX(-1) translateY(0)}}
+.j-trip-fig[data-pose=pensa] .jf-fig{animation:jr-pensa-esp 6.5s ease-in-out infinite}
+.j-trip-fig[data-pose=aponta] .jf-fig{animation:jr-aponta-esp 4.2s ease-in-out infinite}
+.j-trip-fig[data-pose=comemora] .jf-fig{animation:jr-festa-esp 2.8s cubic-bezier(.3,1.4,.5,1) infinite}
+.jr.jr-dir .jf-fig.pensa,.jr.jr-dir .jf-fig.aponta,.jr.jr-dir .jf-fig.comemora{transform-origin:50% 100%}
+/* V24: abas de etapa sem sobrepor o contador */
+body .pt .seg3 .et{gap:12px}
+body .pt .seg3-t{min-width:0;flex:1 1 auto}
+body .pt .seg3-t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(16px,1.45vw,22px)!important}
+body .pt .seg3-n{flex:0 0 auto}

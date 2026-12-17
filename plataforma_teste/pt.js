@@ -826,7 +826,7 @@
     main.innerHTML = catalogo("Aulas e disciplinas", e);
     var rt = 0, rf = 0, por = ETAPAS.map(function (et) { var a = 0, b = 0; DISC.forEach(function (d) { if (etapaDe(d.m) !== et) return; b += d.m.n; a += eu ? discFeitas(d.c, d.mi) : 0; }); rt += b; rf += a; return ETQ[et].t + " " + a + "/" + b; });
     var ru = eu && ultimaFeita(), rc = ru && ru.split("-")[0], rx = 0; if (rc && C[rc]) for (var rj = ki(ru) + 1; rj <= C[rc].aulas.length; rj++) if (!feita(rc, rj)) { rx = rj; break; }
-    resumo({ k: "Resumo da página", pose: "fala", t: rf ? "Você já fez " + rf + " de " + rt + " aulas. Tá construindo uma base e tanto." : "São " + rt + " aulas, da Educação Básica até a Astronomia. Bora começar?", itens: (rx ? ["Próxima na sua fila: " + C[rc].aulas[rx - 1][0] + " (" + C[rc].modulos[modDe(rc, rx)].t + ")"] : ["Começa pela etapa em que você está agora: as disciplinas seguem a ordem do curso."]).concat([por.join(" · "), "Procurando um assunto? A busca acha aula por palavra (fração, derivada, Newton…)."]) });
+    resumo({ k: "Resumo da página", pose: "aponta", t: rf ? "Você já fez " + rf + " de " + rt + " aulas. Tá construindo uma base e tanto." : "São " + rt + " aulas, da Educação Básica até a Astronomia. Bora começar?", itens: (rx ? ["Próxima na sua fila: " + C[rc].aulas[rx - 1][0] + " (" + C[rc].modulos[modDe(rc, rx)].t + ")"] : ["Começa pela etapa em que você está agora: as disciplinas seguem a ordem do curso."]).concat([por.join(" · "), "Procurando um assunto? A busca acha aula por palavra (fração, derivada, Newton…)."]) });
     if (f && (f === "matematica" || f === "fisica")) { var b = document.querySelector('[data-filtro="' + f + '"]'); if (b) b.click(); }
     filtra();
   }
@@ -852,7 +852,7 @@
       + '<div class="dl-corpo"><section class="dl-card"><header><h3>Aulas</h3><small>cada uma vale +' + LUZ_AULA + " de luz</small></header>" + lista + "</section>"
       + '<div class="dl-lado"><section class="dl-card"><header><h3>' + esc(x.area) + " · " + esc(ETQ[et].t) + "</h3></header>" + irmas + '</section><section class="dl-card" id="livros"><header><h3>Livros indicados</h3><small><a href="' + R + 'bibliografia/#b-' + c + '">ver todos</a></small></header>' + livros(c) + "</section></div></div>";
     var tmin = x.aulas.slice(m.ini - 1, m.ini - 1 + m.n).reduce(function (t, a) { return t + a[1]; }, 0);
-    resumo({ k: "Resumo da disciplina", pose: "estudo", t: f === m.n ? m.t + " está fechada. Que orgulho!" : f ? "Você fez " + f + " de " + m.n + " aulas de " + m.t + ". Falta pouco." : m.t + " tem " + pl(m.n, "aula") + ", uns " + dur(tmin) + " no total.", itens: ["O caminho: " + x.aulas.slice(m.ini - 1, m.ini + 2).map(function (a) { return a[0]; }).join(" → ") + (m.n > 3 ? " → …" : ""), pa ? "Próxima: " + pa[0] + " (" + pa[1] + " min)" : "Todas feitas: o certificado já está liberado.", "Cada aula tem teoria, fórmulas, exemplos, exercícios e teste, em passos."] });
+    resumo({ k: "Resumo da disciplina", pose: f === m.n ? "comemora" : "aponta", t: f === m.n ? m.t + " está fechada. Que orgulho!" : f ? "Você fez " + f + " de " + m.n + " aulas de " + m.t + ". Falta pouco." : m.t + " tem " + pl(m.n, "aula") + ", uns " + dur(tmin) + " no total.", itens: ["O caminho: " + x.aulas.slice(m.ini - 1, m.ini + 2).map(function (a) { return a[0]; }).join(" → ") + (m.n > 3 ? " → …" : ""), pa ? "Próxima: " + pa[0] + " (" + pa[1] + " min)" : "Todas feitas: o certificado já está liberado.", "Cada aula tem teoria, fórmulas, exemplos, exercícios e teste, em passos."] });
   }
   function aula() {
     var x = C[AC], a = x && x.aulas[AI - 1];
@@ -906,7 +906,7 @@
     var ac = main.querySelector(".aula-acoes"); if (ac) ac.hidden = true;
     var st = ((LS().aula || {})[aulaK()]) || {}, hp = (location.hash.match(/^#passo-(\d)/) || [])[1];
     var hs_ = [].map.call(mat.querySelectorAll(".au-teoria h2[id]"), function (h) { return h.textContent.trim(); }), mn_ = C[AC].aulas[AI - 1];
-    resumo({ k: "Resumo da aula", pose: "fala", t: "Nesta aula, " + pl(hs_.length || 1, "ideia central", "ideias centrais") + " em uns " + mn_[1] + " min.", itens: hs_.slice(0, 4).concat([L.map(function (p) { return auResumo(p[0], gr[p[0]]); }).slice(1).join(" · ")]), dica: "Use ← e → no teclado para trocar de passo." });
+    resumo({ k: "Resumo da aula", pose: "pensa", t: "Nesta aula, " + pl(hs_.length || 1, "ideia central", "ideias centrais") + " em uns " + mn_[1] + " min.", itens: hs_.slice(0, 4).concat([L.map(function (p) { return auResumo(p[0], gr[p[0]]); }).slice(1).join(" · ")]), dica: "Use ← e → no teclado para trocar de passo." });
     auMostra(hp ? Math.min(L.length - 1, +hp - 1) : Math.min(L.length - 1, st.passo || 0), true);
   }
   var AU_L = null;
@@ -914,10 +914,10 @@
   function resumo(o) { window.PT_RESUMO = o; try { document.dispatchEvent(new CustomEvent("pt:resumo", { detail: o })); } catch (e) {} }
   function auFala(k, sec) {
     var n = function (q) { return sec.querySelectorAll(q).length; }, h2 = sec.querySelector("h2[id]");
-    if (k === "teoria") return { pose: "estudo", txt: "São " + pl(n("h2[id]"), "seção", "seções") + (h2 ? '. Começa por "' + h2.textContent.trim() + '"' : "") + " e não pula as figuras: elas explicam muito." };
-    if (k === "formulas") return { pose: "fala", txt: pl(n(".box.fx li"), "fórmula") + " para guardar. Para cada uma, fala em voz alta o que cada letra significa e a unidade." };
+    if (k === "teoria") return { pose: "pensa", txt: "São " + pl(n("h2[id]"), "seção", "seções") + (h2 ? '. Começa por "' + h2.textContent.trim() + '"' : "") + " e não pula as figuras: elas explicam muito." };
+    if (k === "formulas") return { pose: "aponta", txt: pl(n(".box.fx li"), "fórmula") + " para guardar. Para cada uma, fala em voz alta o que cada letra significa e a unidade." };
     if (k === "exemplos") return { pose: "estudo", txt: pl(n(".box.ex"), "exemplo resolvido", "exemplos resolvidos") + ". Tenta no papel primeiro e só depois abre a resolução." };
-    if (k === "exercicios") { var st = ((LS().aula || {})[aulaK()]) || {}, d = Object.keys(st.ex || {}).length, t = n(".exq"); return { pose: "acao", txt: d >= t ? "Todos os exercícios marcados. Bora para o teste rápido?" : d + " de " + t + " feitos. Abre a resposta só depois de tentar e marca como foi, que eu guardo para a revisão." }; }
+    if (k === "exercicios") { var st = ((LS().aula || {})[aulaK()]) || {}, d = Object.keys(st.ex || {}).length, t = n(".exq"); return { pose: d >= t ? "comemora" : "acao", txt: d >= t ? "Todos os exercícios marcados. Bora para o teste rápido?" : d + " de " + t + " feitos. Abre a resposta só depois de tentar e marca como foi, que eu guardo para a revisão." }; }
     return { pose: "acao", txt: pl(n(".qz-i"), "questão", "questões") + " com correção na hora. Fechando o teste, a aula vale +" + LUZ_AULA + " de luz." };
   }
   function auResumo(k, els) {
@@ -1571,7 +1571,7 @@
       main.querySelectorAll(".bx-l details").forEach(function (dt) { dt.addEventListener("toggle", function () { if (dt.open) dt.parentNode.querySelector(".auto").hidden = false; }); });
       bxConta(b, tot);
       var ac_ = 0, er_ = 0; for (var q_ in rs) { if (rs[q_] === 1) ac_++; else er_++; }
-      resumo({ k: "Resumo do bloco", pose: er_ ? "estudo" : "acao", t: ac_ + er_ ? "Você acertou " + ac_ + " e travou em " + er_ + " de " + tot + "." : b.t + ": " + pl(tot, "exercício") + " em " + pl(b.aulas.length, "aula") + ".", itens: [er_ ? "Volta nos que travou: o filtro \"Só os que errei\" deixa só eles na tela." : "Resolve no papel antes de abrir a resolução.", "Travou de vez? \"Rever a teoria\" abre a aula daquele exercício.", b.q ? "Depois, treina com " + pl(Math.min(15, b.q), "questão", "questões") + " de múltipla escolha." : "Marca como foi em cada um para o contador andar."] });
+      resumo({ k: "Resumo do bloco", pose: er_ ? "pensa" : ac_ && ac_ === tot ? "comemora" : "acao", t: ac_ + er_ ? "Você acertou " + ac_ + " e travou em " + er_ + " de " + tot + "." : b.t + ": " + pl(tot, "exercício") + " em " + pl(b.aulas.length, "aula") + ".", itens: [er_ ? "Volta nos que travou: o filtro \"Só os que errei\" deixa só eles na tela." : "Resolve no papel antes de abrir a resolução.", "Travou de vez? \"Rever a teoria\" abre a aula daquele exercício.", b.q ? "Depois, treina com " + pl(Math.min(15, b.q), "questão", "questões") + " de múltipla escolha." : "Marca como foi em cada um para o contador andar."] });
       if (er_) main.querySelector(".bx-ban .dl-ban-ac").insertAdjacentHTML("beforeend", '<button class="vpill lin" data-bxerr>Só os que errei</button>');
       main.onclick = function (ev) {
         var fe = ev.target.closest("[data-bxerr]"); if (fe) { var on_ = fe.classList.toggle("on"); fe.textContent = on_ ? "Mostrar todos" : "Só os que errei"; main.querySelectorAll(".bx-l .exq").forEach(function (li) { li.hidden = on_ && !li.classList.contains("errou"); }); main.querySelectorAll(".bx-aula").forEach(function (sc) { sc.hidden = on_ && !sc.querySelector(".exq.errou"); }); return; }

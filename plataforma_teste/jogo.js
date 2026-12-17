@@ -349,7 +349,7 @@
   }
   function temPose(p, pose) { return !!(pose && pose !== "p-base" && (pose === "p-fala" || COMPOSE[p.id])); }
   // V12: a roupa (loja) vale em todas as páginas; sem roupa, cada página tem a sua pose
-  var POSEPG = { inicio: "p-base", disciplinas: "p-fala", disciplina: "p-estudo", flashcards: "p-estudo", bibliografia: "p-estudo", trilhas: "p-fala", conquistas: "p-acao", ranking: "p-acao", plano: "p-acao", aula: "p-fala", exercicios: "p-acao", questoes: "p-acao", desempenho: "p-estudo", laboratorio: "p-acao", glossario: "p-estudo", formulario: "p-estudo", certificado: "p-acao" };
+  var POSEPG = { inicio: "p-base", disciplinas: "p-fala", disciplina: "p-estudo", flashcards: "p-estudo", bibliografia: "p-estudo", trilhas: "p-aponta", conquistas: "p-comemora", ranking: "p-comemora", plano: "p-aponta", aula: "p-fala", exercicios: "p-acao", questoes: "p-acao", desempenho: "p-pensa", laboratorio: "p-acao", glossario: "p-pensa", formulario: "p-estudo", certificado: "p-comemora" };
   function poseAqui() { return POSEPG[PG] || "p-base"; }
   function chaveFig(p, pose, roupa) { var r = roupa || eq("roupa"); if (r !== "r-base") return p.id + "_" + r.slice(2); return temPose(p, pose) ? p.id + "_" + pose.slice(2) : p.id; }
   function pasta(chv) { return /_(campo|polar)$/.test(chv) ? "roupas/" : chv.indexOf("_") > 0 ? "poses/" : ""; }
@@ -833,7 +833,7 @@
     document.addEventListener("pt:passo", function (e) { passo(e.detail); });
     if (window.PT_PASSO) passo(window.PT_PASSO);
     var nvP = document.getElementById("au-passos"), oks = nvP ? nvP.querySelectorAll(".ok").length : 0;
-    if (nvP) new MutationObserver(function () { var n = nvP.querySelectorAll(".ok").length; if (n > oks) { dock.classList.remove("pula"); void dock.offsetWidth; dock.classList.add("pula"); poseDock("acao"); } oks = n; }).observe(nvP, { attributes: true, subtree: true, attributeFilter: ["class"] });
+    if (nvP) new MutationObserver(function () { var n = nvP.querySelectorAll(".ok").length; if (n > oks) { dock.classList.remove("pula"); void dock.offsetWidth; dock.classList.add("pula"); poseDock("comemora"); clearTimeout(poseDock.t); poseDock.t = setTimeout(function () { if (window.PT_PASSO) poseDock(window.PT_PASSO.pose); }, 3200); } oks = n; }).observe(nvP, { attributes: true, subtree: true, attributeFilter: ["class"] });
     // reações ao progresso
     var ja = {};
     setInterval(function () {
