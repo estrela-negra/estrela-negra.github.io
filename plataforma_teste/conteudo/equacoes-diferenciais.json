@@ -97,17 +97,32 @@
     {
      "nivel": "fácil",
      "q": "Resolva \\(dy/dx = 3y\\) com \\(y(0) = 2\\).",
-     "r": "Separando: \\(dy/y = 3\\,dx \\to \\ln |y| = 3x + c \\to y = Ce^{3x}\\). Com \\(y(0) = 2\\), \\(C = 2\\). Resposta: \\(y = 2e^{3x}\\)."
+     "r": "Separando: \\(dy/y = 3\\,dx \\to \\ln |y| = 3x + c \\to y = Ce^{3x}\\). Com \\(y(0) = 2\\), \\(C = 2\\). Resposta: \\(y = 2e^{3x}\\).",
+     "gab": {
+      "t": "expr",
+      "v": "2*exp(3*x)",
+      "var": "x",
+      "dica": "y(x)"
+     }
     },
     {
      "nivel": "médio",
      "q": "Resolva \\(y' + 2y = 6\\), com \\(y(0) = 0\\).",
-     "r": "\\(\\mu = e^{2x}\\), \\((e^{2x}y)' = 6e^{2x} \\to e^{2x}y = 3e^{2x} + C \\to y = 3 + Ce^{-2x}\\). Com \\(y(0) = 0\\), \\(C = -3\\). Resposta: \\(y = 3(1 - e^{-2x})\\), que tende ao equilíbrio \\(y = 3\\)."
+     "r": "\\(\\mu = e^{2x}\\), \\((e^{2x}y)' = 6e^{2x} \\to e^{2x}y = 3e^{2x} + C \\to y = 3 + Ce^{-2x}\\). Com \\(y(0) = 0\\), \\(C = -3\\). Resposta: \\(y = 3(1 - e^{-2x})\\), que tende ao equilíbrio \\(y = 3\\).",
+     "gab": {
+      "t": "expr",
+      "v": "3*(1-exp(-2*x))",
+      "var": "x",
+      "dica": "y(x)"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Mostre que \\((2xy + 3)\\,dx + (x^{2} - 1)\\,dy = 0\\) é exata e ache a solução geral.",
-     "r": "\\(M = 2xy + 3\\), \\(N = x^{2} - 1\\). \\(\\partial M/\\partial y = 2x = \\partial N/\\partial x\\), então é exata. Integrando \\(M\\) em \\(x\\): \\(F = x^{2}y + 3x + g(y)\\). \\(\\partial F/\\partial y = x^{2} + g' = x^{2} - 1\\), logo \\(g = -y\\). A solução é \\(x^{2}y - y + 3x = C\\), ou \\(y = (C - 3x)/(x^{2} - 1)\\)."
+     "r": "\\(M = 2xy + 3\\), \\(N = x^{2} - 1\\). \\(\\partial M/\\partial y = 2x = \\partial N/\\partial x\\), então é exata. Integrando \\(M\\) em \\(x\\): \\(F = x^{2}y + 3x + g(y)\\). \\(\\partial F/\\partial y = x^{2} + g' = x^{2} - 1\\), logo \\(g = -y\\). A solução é \\(x^{2}y - y + 3x = C\\), ou \\(y = (C - 3x)/(x^{2} - 1)\\).",
+     "gab": {
+      "t": "aberta"
+     }
     }
    ],
    "questoes": [
@@ -303,17 +318,35 @@
     {
      "nivel": "fácil",
      "q": "A equação \\((3x^{2} + y)\\,dx + (x + 4y^{3})\\,dy = 0\\) é exata? Resolva.",
-     "r": "\\(M_{y} = 1 = N_{x}\\): exata. \\(\\psi = x^{3} + xy + h(y)\\); \\(\\psi_{y} = x + h' = x + 4y^{3}\\), \\(h = y^{4}\\). Solução: \\(x^{3} + xy + y^{4} = C\\)."
+     "r": "\\(M_{y} = 1 = N_{x}\\): exata. \\(\\psi = x^{3} + xy + h(y)\\); \\(\\psi_{y} = x + h' = x + 4y^{3}\\), \\(h = y^{4}\\). Solução: \\(x^{3} + xy + y^{4} = C\\).",
+     "gab": {
+      "t": "aberta"
+     }
     },
     {
      "nivel": "médio",
      "q": "Sem resolver, ache o maior intervalo em que \\((x - 3)y' + (\\ln x)\\, y = 2x\\), \\(y(1) = 2\\), tem solução única.",
-     "r": "Na forma padrão, \\(y' + [\\ln x/(x - 3)] y = 2x/(x - 3)\\). \\(p\\) e \\(q\\) são contínuas para \\(x > 0\\) e \\(x \\neq 3\\). O intervalo que contém \\(x_{0} = 1\\) é \\(0 < x < 3\\)."
+     "r": "Na forma padrão, \\(y' + [\\ln x/(x - 3)] y = 2x/(x - 3)\\). \\(p\\) e \\(q\\) são contínuas para \\(x > 0\\) e \\(x \\neq 3\\). O intervalo que contém \\(x_{0} = 1\\) é \\(0 < x < 3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0,
+       3
+      ],
+      "u": "",
+      "dica": "limites do intervalo, separados por ;"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Resolva \\(y' = y^{2}\\), \\(y(0) = 2\\), e diga até onde a solução existe. Isso contradiz o teorema de existência?",
-     "r": "Separando: \\(-1/y = x + C\\); com \\(y(0) = 2, C = -1/2\\), então \\(y = 1/(1/2 - x) = 2/(1 - 2x)\\). Existe para \\(x < 1/2\\) e explode em \\(x = 1/2\\). Não contradiz: o teorema garante existência apenas num intervalo em torno de \\(x_{0}\\), e para não lineares esse intervalo depende do dado inicial (aqui, quanto maior \\(y_{0}\\), mais cedo a explosão: \\(x^{*} = 1/y_{0}\\))."
+     "r": "Separando: \\(-1/y = x + C\\); com \\(y(0) = 2, C = -1/2\\), então \\(y = 1/(1/2 - x) = 2/(1 - 2x)\\). Existe para \\(x < 1/2\\) e explode em \\(x = 1/2\\). Não contradiz: o teorema garante existência apenas num intervalo em torno de \\(x_{0}\\), e para não lineares esse intervalo depende do dado inicial (aqui, quanto maior \\(y_{0}\\), mais cedo a explosão: \\(x^{*} = 1/y_{0}\\)).",
+     "gab": {
+      "t": "expr",
+      "v": "2/(1-2*x)",
+      "var": "x",
+      "dica": "y(x)"
+     }
     }
    ],
    "questoes": [
@@ -506,17 +539,29 @@
     {
      "nivel": "fácil",
      "q": "Ache a solução geral de \\(y'' - 4y = 0\\).",
-     "r": "\\(r^{2} - 4 = 0 \\to r = \\pm 2\\). Resposta: \\(y = C_{1}e^{2x} + C_{2}e^{-2x}\\)."
+     "r": "\\(r^{2} - 4 = 0 \\to r = \\pm 2\\). Resposta: \\(y = C_{1}e^{2x} + C_{2}e^{-2x}\\).",
+     "gab": {
+      "t": "aberta"
+     }
     },
     {
      "nivel": "médio",
      "q": "Resolva \\(y'' + 4y' + 4y = 0\\) com \\(y(0) = 1\\) e \\(y'(0) = 0\\).",
-     "r": "\\(r^{2} + 4r + 4 = (r + 2)^{2} \\to\\) raiz dupla \\(r = -2\\), \\(y = (C_{1} + C_{2}x)e^{-2x}\\). \\(y(0) = 1\\) dá \\(C_{1} = 1\\). \\(y' = [C_{2} - 2(C_{1} + C_{2}x)]e^{-2x}\\); em 0: \\(C_{2} - 2 = 0 \\to C_{2} = 2\\). Resposta: \\(y = (1 + 2x)e^{-2x}\\)."
+     "r": "\\(r^{2} + 4r + 4 = (r + 2)^{2} \\to\\) raiz dupla \\(r = -2\\), \\(y = (C_{1} + C_{2}x)e^{-2x}\\). \\(y(0) = 1\\) dá \\(C_{1} = 1\\). \\(y' = [C_{2} - 2(C_{1} + C_{2}x)]e^{-2x}\\); em 0: \\(C_{2} - 2 = 0 \\to C_{2} = 2\\). Resposta: \\(y = (1 + 2x)e^{-2x}\\).",
+     "gab": {
+      "t": "expr",
+      "v": "(1+2*x)*exp(-2*x)",
+      "var": "x",
+      "dica": "y(x)"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Ache a solução geral de \\(y'' - y' - 2y = 4e^{2x}\\).",
-     "r": "Característica: \\(r^{2} - r - 2 = (r - 2)(r + 1) \\to r = 2, -1\\), então \\(y_{h} = C_{1}e^{2x} + C_{2}e^{-x}\\). Como \\(e^{2x}\\) é solução da homogênea, tente \\(y_{p} = Axe^{2x}\\). Então \\(y_{p}' = A(1 + 2x)e^{2x}\\), \\(y_{p}'' = A(4 + 4x)e^{2x}\\), e \\[y_{p}'' - y_{p}' - 2y_{p} = Ae^{2x}[(4 + 4x) - (1 + 2x) - 2x] = 3Ae^{2x}\\]. Igualando a \\(4e^{2x}\\): \\(A = 4/3\\). Resposta: \\(y = C_{1}e^{2x} + C_{2}e^{-x} + (4/3)xe^{2x}\\)."
+     "r": "Característica: \\(r^{2} - r - 2 = (r - 2)(r + 1) \\to r = 2, -1\\), então \\(y_{h} = C_{1}e^{2x} + C_{2}e^{-x}\\). Como \\(e^{2x}\\) é solução da homogênea, tente \\(y_{p} = Axe^{2x}\\). Então \\(y_{p}' = A(1 + 2x)e^{2x}\\), \\(y_{p}'' = A(4 + 4x)e^{2x}\\), e \\[y_{p}'' - y_{p}' - 2y_{p} = Ae^{2x}[(4 + 4x) - (1 + 2x) - 2x] = 3Ae^{2x}\\]. Igualando a \\(4e^{2x}\\): \\(A = 4/3\\). Resposta: \\(y = C_{1}e^{2x} + C_{2}e^{-x} + (4/3)xe^{2x}\\).",
+     "gab": {
+      "t": "aberta"
+     }
     }
    ],
    "questoes": [
@@ -708,17 +753,33 @@
     {
      "nivel": "fácil",
      "q": "Qual a forma de \\(y_{p}\\) para \\(y'' + 4y = 3 \\cos 2x\\)? Ache-a.",
-     "r": "Raízes \\(\\pm 2i\\): \\(\\cos 2x\\) resolve a homogênea, chute \\(x(A \\cos 2x + B \\operatorname{sen} 2x)\\). Com \\(y = Cx \\operatorname{sen} 2x\\): \\(y'' = C(4 \\cos 2x - 4x \\operatorname{sen} 2x)\\), e \\(y'' + 4y = 4C \\cos 2x = 3 \\cos 2x\\), \\(C = 3/4\\) (e \\(A = 0\\)). \\(y_{p} = (3/4)x \\operatorname{sen} 2x\\)."
+     "r": "Raízes \\(\\pm 2i\\): \\(\\cos 2x\\) resolve a homogênea, chute \\(x(A \\cos 2x + B \\operatorname{sen} 2x)\\). Com \\(y = Cx \\operatorname{sen} 2x\\): \\(y'' = C(4 \\cos 2x - 4x \\operatorname{sen} 2x)\\), e \\(y'' + 4y = 4C \\cos 2x = 3 \\cos 2x\\), \\(C = 3/4\\) (e \\(A = 0\\)). \\(y_{p} = (3/4)x \\operatorname{sen} 2x\\).",
+     "gab": {
+      "t": "expr",
+      "v": "3/4*x*sin(2*x)",
+      "var": "x",
+      "dica": "y_p(x)"
+     }
     },
     {
      "nivel": "médio",
      "q": "Calcule o Wronskiano de \\(e^{x}\\) e \\(xe^{x}\\) e diga se formam conjunto fundamental.",
-     "r": "\\[W = e^{x}(e^{x} + xe^{x}) - e^{x} \\cdot xe^{x} = e^{2x} \\neq 0\\]. Sim: são as soluções de \\(y'' - 2y' + y = 0\\) (raiz dupla \\(r = 1\\))."
+     "r": "\\[W = e^{x}(e^{x} + xe^{x}) - e^{x} \\cdot xe^{x} = e^{2x} \\neq 0\\]. Sim: são as soluções de \\(y'' - 2y' + y = 0\\) (raiz dupla \\(r = 1\\)).",
+     "gab": {
+      "t": "txt",
+      "v": [
+       "sim"
+      ],
+      "dica": "sim ou não"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Resolva por variação de parâmetros \\(y'' - 2y' + y = e^{x}/x\\), \\(x > 0\\).",
-     "r": "\\(y_{1} = e^{x}\\), \\(y_{2} = xe^{x}\\), \\(W = e^{2x}\\). \\(u_{1}' = -xe^{x}(e^{x}/x)/e^{2x} = -1\\), \\(u_{1} = -x\\). \\(u_{2}' = e^{x}(e^{x}/x)/e^{2x} = 1/x\\), \\(u_{2} = \\ln x\\). \\(y_{p} = -xe^{x} + xe^{x} \\ln x\\); o termo \\(-xe^{x}\\) é homogêneo e pode ser absorvido. \\(y = C_{1}e^{x} + C_{2}xe^{x} + xe^{x} \\ln x\\)."
+     "r": "\\(y_{1} = e^{x}\\), \\(y_{2} = xe^{x}\\), \\(W = e^{2x}\\). \\(u_{1}' = -xe^{x}(e^{x}/x)/e^{2x} = -1\\), \\(u_{1} = -x\\). \\(u_{2}' = e^{x}(e^{x}/x)/e^{2x} = 1/x\\), \\(u_{2} = \\ln x\\). \\(y_{p} = -xe^{x} + xe^{x} \\ln x\\); o termo \\(-xe^{x}\\) é homogêneo e pode ser absorvido. \\(y = C_{1}e^{x} + C_{2}xe^{x} + xe^{x} \\ln x\\).",
+     "gab": {
+      "t": "aberta"
+     }
     }
    ],
    "questoes": [
@@ -911,17 +972,45 @@
     {
      "nivel": "fácil",
      "q": "Uma massa de \\(0{,}5\\,\\mathrm{kg}\\) está presa a uma mola de \\(200\\,\\mathrm{N/m}\\). Qual a frequência natural em rad/s e em Hz?",
-     "r": "\\(\\omega_{0} = \\sqrt{k/m} = \\sqrt{400} = 20\\,\\mathrm{rad/s}\\) e \\(f = \\omega_{0}/2\\pi \\approx 3{,}18\\,\\mathrm{Hz}\\)."
+     "r": "\\(\\omega_{0} = \\sqrt{k/m} = \\sqrt{400} = 20\\,\\mathrm{rad/s}\\) e \\(f = \\omega_{0}/2\\pi \\approx 3{,}18\\,\\mathrm{Hz}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       20,
+       3.183099
+      ],
+      "u": "rad/s; Hz",
+      "dica": "omega e f, separados por ;"
+     }
     },
     {
      "nivel": "médio",
      "q": "Um oscilador tem \\(m = 2\\,\\mathrm{kg}\\), \\(k = 50\\,\\mathrm{N/m}\\) e \\(b = 2\\,\\mathrm{N\\cdot s/m}\\), com força \\(F_{0} = 10\\,\\mathrm{N}\\) em \\(\\omega = \\omega_{0}\\). Ache \\(Q\\) e a amplitude, e compare com o deslocamento estático.",
-     "r": "\\(\\omega_{0} = \\sqrt{50/2} = 5\\,\\mathrm{rad/s}\\) e \\(\\gamma = 2/(2\\cdot 2) = 0{,}5\\,\\mathrm{s^{-1}}\\), então \\(Q = \\omega_{0}/2\\gamma = 5\\). Em \\(\\omega = \\omega_{0}\\), \\(A = (F_{0}/m)/(2\\gamma\\omega_{0}) = 5/(2\\cdot 0{,}5\\cdot 5) = 1{,}0\\,\\mathrm{m}\\). O deslocamento estático é \\(F_{0}/k = 0{,}2\\,\\mathrm{m}\\), então \\(A/(F_{0}/k) = 5 = Q\\), como previsto."
+     "r": "\\(\\omega_{0} = \\sqrt{50/2} = 5\\,\\mathrm{rad/s}\\) e \\(\\gamma = 2/(2\\cdot 2) = 0{,}5\\,\\mathrm{s^{-1}}\\), então \\(Q = \\omega_{0}/2\\gamma = 5\\). Em \\(\\omega = \\omega_{0}\\), \\(A = (F_{0}/m)/(2\\gamma\\omega_{0}) = 5/(2\\cdot 0{,}5\\cdot 5) = 1{,}0\\,\\mathrm{m}\\). O deslocamento estático é \\(F_{0}/k = 0{,}2\\,\\mathrm{m}\\), então \\(A/(F_{0}/k) = 5 = Q\\), como previsto.",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       1.0,
+       0.2
+      ],
+      "u": "; m; m",
+      "dica": "Q, A e F0/k, separados por ;"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Resolva \\(x'' + x = \\cos (0{,}9t)\\) com \\(x(0) = x'(0) = 0\\). Qual a amplitude máxima e o período dos batimentos (intervalo entre máximos da envoltória)?",
-     "r": "Aqui \\(\\omega_{0} = 1\\), \\(\\omega = 0{,}9\\) e \\(F = 1\\). \\[x = \\frac{\\cos 0{,}9t - \\cos t}{1 - 0{,}81} = \\frac{2}{0{,}19}\\, \\operatorname{sen}(0{,}95t)\\, \\operatorname{sen}(0{,}05t).\\] A amplitude máxima (o pico da envoltória) é \\(2/0{,}19 \\approx 10{,}5\\). A envoltória é \\(|\\operatorname{sen} (0{,}05t)|\\), com máximos a cada \\(\\pi/0{,}05 \\approx 62{,}8\\,\\mathrm{s}\\); esse é o período dos batimentos, \\(2\\pi/(\\omega_{0} - \\omega)\\)."
+     "r": "Aqui \\(\\omega_{0} = 1\\), \\(\\omega = 0{,}9\\) e \\(F = 1\\). \\[x = \\frac{\\cos 0{,}9t - \\cos t}{1 - 0{,}81} = \\frac{2}{0{,}19}\\, \\operatorname{sen}(0{,}95t)\\, \\operatorname{sen}(0{,}05t).\\] A amplitude máxima (o pico da envoltória) é \\(2/0{,}19 \\approx 10{,}5\\). A envoltória é \\(|\\operatorname{sen} (0{,}05t)|\\), com máximos a cada \\(\\pi/0{,}05 \\approx 62{,}8\\,\\mathrm{s}\\); esse é o período dos batimentos, \\(2\\pi/(\\omega_{0} - \\omega)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       10.526316,
+       62.831853
+      ],
+      "u": "; s",
+      "dica": "amplitude máxima e período (s)"
+     }
     }
    ],
    "questoes": [
@@ -1111,17 +1200,39 @@
     {
      "nivel": "fácil",
      "q": "Qual o raio de convergência de \\(\\sum x^{n}/2^{n}\\)?",
-     "r": "\\(a_{n}/a_{n+1} = 2^{n+1}/2^{n} = 2\\), então \\(R = 2\\) (é a série geométrica de razão \\(x/2\\))."
+     "r": "\\(a_{n}/a_{n+1} = 2^{n+1}/2^{n} = 2\\), então \\(R = 2\\) (é a série geométrica de razão \\(x/2\\)).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2
+      ],
+      "u": "",
+      "dica": "raio R"
+     }
     },
     {
      "nivel": "médio",
      "q": "Que raio de convergência mínimo o teorema garante para soluções em série de \\((x^{2} - 2x + 5)y'' + y = 0\\) em torno de \\(x_{0} = 0\\)?",
-     "r": "\\(x^{2} - 2x + 5 = 0\\) dá \\(x = 1 \\pm 2i\\). Distância de 0 até \\(1 + 2i\\): \\(\\sqrt{1 + 4} = \\sqrt{5} \\approx 2{,}24\\). \\(R \\ge \\sqrt{5}\\)."
+     "r": "\\(x^{2} - 2x + 5 = 0\\) dá \\(x = 1 \\pm 2i\\). Distância de 0 até \\(1 + 2i\\): \\(\\sqrt{1 + 4} = \\sqrt{5} \\approx 2{,}24\\). \\(R \\ge \\sqrt{5}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.236068
+      ],
+      "u": "",
+      "dica": "R mínimo"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Na equação \\(y'' - 2xy' + \\lambda y = 0\\), mostre que há solução polinomial para \\(\\lambda = 4\\) e ache-a.",
-     "r": "Substituindo, \\(a_{n+2} = (2n - \\lambda)a_{n}/[(n + 2)(n + 1)]\\). Com \\(\\lambda = 4\\): \\(a_{2} = -4a_{0}/2 = -2a_{0}\\), \\(a_{4} = (4 - 4)a_{2}/12 = 0\\), e a série par termina. Com \\(a_{1} = 0\\): \\(y = a_{0}(1 - 2x^{2})\\), proporcional ao polinômio de Hermite \\(H_{2} = 4x^{2} - 2\\)."
+     "r": "Substituindo, \\(a_{n+2} = (2n - \\lambda)a_{n}/[(n + 2)(n + 1)]\\). Com \\(\\lambda = 4\\): \\(a_{2} = -4a_{0}/2 = -2a_{0}\\), \\(a_{4} = (4 - 4)a_{2}/12 = 0\\), e a série par termina. Com \\(a_{1} = 0\\): \\(y = a_{0}(1 - 2x^{2})\\), proporcional ao polinômio de Hermite \\(H_{2} = 4x^{2} - 2\\).",
+     "gab": {
+      "t": "expr",
+      "v": "1-2*x^2",
+      "var": "x",
+      "dica": "polinômio y(x) com a0=1"
+     }
     }
    ],
    "questoes": [
@@ -1314,17 +1425,41 @@
     {
      "nivel": "fácil",
      "q": "Resolva \\(x' = \\begin{pmatrix} 2 & 0 \\\\ 0 & -3 \\end{pmatrix} x\\) e classifique a origem.",
-     "r": "A matriz é diagonal, e as equações desacoplam: \\(x_{1}' = 2x_{1}\\), \\(x_{2}' = -3x_{2}\\). Resposta: \\(x = c_{1}(1, 0)e^{2t} + c_{2}(0, 1)e^{-3t}\\). Autovalores de sinais opostos: sela, instável."
+     "r": "A matriz é diagonal, e as equações desacoplam: \\(x_{1}' = 2x_{1}\\), \\(x_{2}' = -3x_{2}\\). Resposta: \\(x = c_{1}(1, 0)e^{2t} + c_{2}(0, 1)e^{-3t}\\). Autovalores de sinais opostos: sela, instável.",
+     "gab": {
+      "t": "txt",
+      "v": [
+       "sela",
+       "sela instavel"
+      ],
+      "dica": "classificação"
+     }
     },
     {
      "nivel": "médio",
      "q": "Classifique a origem para \\(A = \\begin{pmatrix} -1 & 2 \\\\ -2 & -1 \\end{pmatrix}\\) usando traço e determinante, e confirme com os autovalores.",
-     "r": "\\(\\tau = -2\\) e \\(\\Delta = (-1)(-1) - (2)(-2) = 5\\). \\(\\lambda^{2} + 2\\lambda + 5 = 0 \\to \\lambda = -1 \\pm 2i\\). Parte real negativa e parte imaginária não nula: espiral estável. As soluções oscilam com frequência 2 e decaem como \\(e^{-t}\\)."
+     "r": "\\(\\tau = -2\\) e \\(\\Delta = (-1)(-1) - (2)(-2) = 5\\). \\(\\lambda^{2} + 2\\lambda + 5 = 0 \\to \\lambda = -1 \\pm 2i\\). Parte real negativa e parte imaginária não nula: espiral estável. As soluções oscilam com frequência 2 e decaem como \\(e^{-t}\\).",
+     "gab": {
+      "t": "txt",
+      "v": [
+       "espiral estavel",
+       "foco estavel"
+      ],
+      "dica": "classificação"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Para \\(A = \\begin{pmatrix} 3 & -2 \\\\ 2 & -1 \\end{pmatrix}\\), mostre que há um único autovetor e escreva a solução geral. Classifique a origem.",
-     "r": "\\(\\det(A - \\lambda I) = (3 - \\lambda)(-1 - \\lambda) + 4 = (\\lambda - 1)^{2}\\), autovalor duplo \\(\\lambda = 1\\). \\((A - I)v = 0\\) dá \\(2a - 2b = 0\\), só \\(v = (1, 1)\\) (uma reta). Para a segunda solução, resolva \\((A - I)w = v\\): \\(2a - 2b = 1\\), escolha \\(w = (1/2, 0)\\). A solução geral é \\(x = c_{1}(1, 1)e^{t} + c_{2}[(1, 1)t + (1/2, 0)]e^{t}\\). Como \\(\\lambda = 1 > 0\\), é um nó impróprio instável."
+     "r": "\\(\\det(A - \\lambda I) = (3 - \\lambda)(-1 - \\lambda) + 4 = (\\lambda - 1)^{2}\\), autovalor duplo \\(\\lambda = 1\\). \\((A - I)v = 0\\) dá \\(2a - 2b = 0\\), só \\(v = (1, 1)\\) (uma reta). Para a segunda solução, resolva \\((A - I)w = v\\): \\(2a - 2b = 1\\), escolha \\(w = (1/2, 0)\\). A solução geral é \\(x = c_{1}(1, 1)e^{t} + c_{2}[(1, 1)t + (1/2, 0)]e^{t}\\). Como \\(\\lambda = 1 > 0\\), é um nó impróprio instável.",
+     "gab": {
+      "t": "txt",
+      "v": [
+       "no improprio instavel",
+       "no improprio"
+      ],
+      "dica": "classificação"
+     }
     }
    ],
    "questoes": [
@@ -1512,17 +1647,35 @@
     {
      "nivel": "fácil",
      "q": "Ache \\(\\mathcal{L}\\{3t^{2} + 5\\}\\).",
-     "r": "Pela linearidade e \\(\\mathcal{L}\\{t^{2}\\} = 2/s^{3}\\), \\(\\mathcal{L}\\{1\\} = 1/s\\): \\(3\\cdot 2/s^{3} + 5/s = 6/s^{3} + 5/s\\)."
+     "r": "Pela linearidade e \\(\\mathcal{L}\\{t^{2}\\} = 2/s^{3}\\), \\(\\mathcal{L}\\{1\\} = 1/s\\): \\(3\\cdot 2/s^{3} + 5/s = 6/s^{3} + 5/s\\).",
+     "gab": {
+      "t": "expr",
+      "v": "6/s^3+5/s",
+      "var": "s",
+      "dica": "F(s)"
+     }
     },
     {
      "nivel": "médio",
      "q": "Ache a transformada inversa de \\((2s + 1)/(s^{2} + 4)\\).",
-     "r": "Separando: \\(2s/(s^{2} + 4) + 1/(s^{2} + 4)\\). O primeiro termo é \\(2 \\cos 2t\\). O segundo é \\((1/2)\\cdot 2/(s^{2} + 4)\\), cuja inversa é \\((1/2) \\operatorname{sen} 2t\\). Resposta: \\(2 \\cos 2t + (1/2) \\operatorname{sen} 2t\\)."
+     "r": "Separando: \\(2s/(s^{2} + 4) + 1/(s^{2} + 4)\\). O primeiro termo é \\(2 \\cos 2t\\). O segundo é \\((1/2)\\cdot 2/(s^{2} + 4)\\), cuja inversa é \\((1/2) \\operatorname{sen} 2t\\). Resposta: \\(2 \\cos 2t + (1/2) \\operatorname{sen} 2t\\).",
+     "gab": {
+      "t": "expr",
+      "v": "2*cos(2*t)+1/2*sin(2*t)",
+      "var": "t",
+      "dica": "f(t)"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Resolva \\(y'' + 4y = \\operatorname{sen} 2t\\) com \\(y(0) = y'(0) = 0\\) (força na frequência natural). Descreva o comportamento.",
-     "r": "\\((s^{2} + 4)Y = 2/(s^{2} + 4)\\), então \\(Y = 2/(s^{2} + 4)^{2}\\). Da tabela, \\[\\mathcal{L}\\{\\operatorname{sen} \\omega t - \\omega t \\cos \\omega t\\} = \\frac{2\\omega^{3}}{(s^{2} + \\omega^{2})^{2}},\\] que com \\(\\omega = 2\\) dá \\(16/(s^{2} + 4)^{2}\\). Logo \\(Y = (1/8)\\cdot 16/(s^{2} + 4)^{2}\\), e \\(y = (\\operatorname{sen} 2t - 2t \\cos 2t)/8\\). O termo \\(-(t/4) \\cos 2t\\) cresce linearmente: é ressonância, com amplitude que aumenta sem limite."
+     "r": "\\((s^{2} + 4)Y = 2/(s^{2} + 4)\\), então \\(Y = 2/(s^{2} + 4)^{2}\\). Da tabela, \\[\\mathcal{L}\\{\\operatorname{sen} \\omega t - \\omega t \\cos \\omega t\\} = \\frac{2\\omega^{3}}{(s^{2} + \\omega^{2})^{2}},\\] que com \\(\\omega = 2\\) dá \\(16/(s^{2} + 4)^{2}\\). Logo \\(Y = (1/8)\\cdot 16/(s^{2} + 4)^{2}\\), e \\(y = (\\operatorname{sen} 2t - 2t \\cos 2t)/8\\). O termo \\(-(t/4) \\cos 2t\\) cresce linearmente: é ressonância, com amplitude que aumenta sem limite.",
+     "gab": {
+      "t": "expr",
+      "v": "(sin(2*t)-2*t*cos(2*t))/8",
+      "var": "t",
+      "dica": "y(t)"
+     }
     }
    ],
    "questoes": [

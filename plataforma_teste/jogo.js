@@ -634,7 +634,8 @@
   var JR_LADO = { disciplinas: "", disciplina: " jr-dir", aula: "", exercicios: " jr-dir", questoes: "", flashcards: " jr-dir" };
   function cartaoResumo(p, o) {
     var min = localStorage.getItem("pt_jr_min") === "1";
-    return '<aside class="jr a-' + p.area + (JR_LADO[PG] || "") + (min ? " jr-min" : "") + '" aria-label="Resumo de ' + esc(p.n) + '"><div class="jr-fig"><div class="jr-mov">' + figuraViva(p, "jr-f", "p-" + (o.pose || "fala")) + "</div></div>"
+    var semFig = PG === "aula";  // 19/12 (V25): na aula o tripulante já está no canto (dock); o resumo fica só texto, sem personagem repetido
+    return '<aside class="jr a-' + p.area + (JR_LADO[PG] || "") + (min ? " jr-min" : "") + (semFig ? " jr-sf" : "") + '" aria-label="Resumo de ' + esc(p.n) + '">' + (semFig ? "" : '<div class="jr-fig"><div class="jr-mov">' + figuraViva(p, "jr-f", "p-" + (o.pose || "fala")) + "</div></div>")
       + '<div class="jr-tx"><p class="jr-k"><b>' + esc(p.n) + "</b> · " + esc(o.k || "Resumo da página") + '</p><p class="jr-t">' + esc(o.t) + "</p>"
       + '<ul class="jr-l">' + (o.itens || []).filter(Boolean).map(function (t, i) { return '<li style="--i:' + i + '">' + esc(t) + "</li>"; }).join("") + "</ul>" + (o.dica ? '<p class="jr-d">' + esc(o.dica) + "</p>" : "") + "</div>"
       + '<button type="button" class="jr-x" data-jrx aria-label="' + (min ? "Abrir o resumo" : "Recolher o resumo") + '"><i></i></button></aside>';

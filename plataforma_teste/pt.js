@@ -164,7 +164,7 @@
     main.innerHTML = '<div class="pt-login"><div><span class="rot">Monitoria Exatas · versão de teste</span><h2>Entre para <em>estudar</em></h2>'
       + "<p>Física, matemática e astronomia do básico ao fim da graduação, com texto, exemplo resolvido e exercício em cada aula. Acesso gratuito com a sua conta Google.</p>"
       + '<button class="bt bt-g" data-entrar><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg>Entrar com Google</button>'
-      + '<small>Só usamos seu nome e foto para o ranking da turma. Dá para apagar tudo depois, em Conquistas.</small></div>'
+      + '<small>Só usamos seu nome e foto para o ranking da turma. Dá para apagar tudo depois, em Conquistas.</small><a class="pt-login-pl" href="' + R + 'acesso/#planos">Ver planos e valores →</a></div>'
       + '<ul class="pt-login-n"><li><b>' + ORD.length + "</b>áreas</li><li><b>" + na + "</b>disciplinas</li><li><b>" + nl + '</b>aulas</li><li><b>8</b>medalhas</li></ul></div>';
   }
 
@@ -806,15 +806,40 @@
   }
 
   // ---------- Meu desempenho (acertos por disciplina e por aula)
+  // 19/12 (V25): painel de exercícios: acertos x erros (rosca), por disciplina (barras empilhadas) e últimos 14 dias
+  function exPainel() {
+    var o = LS(), R_ = {}, k;
+    for (k in (o.exr || {})) R_[k] = o.exr[k].s;
+    for (k in (o.aula || {})) { var ex = o.aula[k].ex || {}; for (var j in ex) if (R_[k + "-" + j] === undefined) R_[k + "-" + j] = ex[j]; }
+    var ac = 0, er = 0, pd = {};
+    for (k in R_) { var ak = k.replace(/-\d+$/, ""), c = ak.split("-")[0], i = ki(ak); if (!C[c] || !C[c].aulas[i - 1]) continue; var mi = modDe(c, i), key = c + ":" + mi, d = pd[key] = pd[key] || { c: c, mi: mi, a: 0, e: 0 }; if (R_[k]) { ac++; d.a++; } else { er++; d.e++; } }
+    var tot = ac + er, tx = tot ? Math.round(100 * ac / tot) : 0;
+    var h = '<section class="card exp"><div class="exp-cab"><div><p class="vk">Exercícios</p><h3>Acertos e erros</h3><p class="card-p">Cada resposta conferida nas aulas e nos blocos de exercícios entra aqui. Errou? Refaça pela aula: o registro fica com a última tentativa.</p></div>'
+      + '<a class="vpill lin" href="' + R + 'exercicios/">Treinar exercícios</a></div>';
+    if (!tot) return h + '<p class="vazio">Ainda nenhum exercício conferido. Abra uma aula, vá até Exercícios, digite a resposta e aperte Conferir.</p></section>';
+    var C0 = 2 * Math.PI * 52, fa = C0 * ac / tot;
+    h += '<div class="exp-g"><figure class="exp-ros"><svg viewBox="0 0 132 132" role="img" aria-label="' + ac + ' acertos e ' + er + ' erros"><circle cx="66" cy="66" r="52" class="exp-tr"/>'
+      + '<circle cx="66" cy="66" r="52" class="exp-er" stroke-dasharray="' + C0.toFixed(1) + '"/>'
+      + '<circle cx="66" cy="66" r="52" class="exp-ac" stroke-dasharray="' + fa.toFixed(1) + " " + C0.toFixed(1) + '" style="--c0:' + C0.toFixed(1) + '"/></svg>'
+      + '<figcaption><b>' + tx + '<small>%</small></b><span>de acerto</span></figcaption></figure>'
+      + '<ul class="exp-leg"><li><i class="ac"></i><b>' + ac + '</b><span>acertos</span></li><li><i class="er"></i><b>' + er + '</b><span>erros ou travou</span></li><li><i></i><b>' + tot + '</b><span>exercícios conferidos</span></li></ul>';
+    var dias = [], hoje = new Date(), mx = 1;
+    for (var n = 13; n >= 0; n--) { var dt = new Date(hoje); dt.setDate(hoje.getDate() - n); var ds = dt.getFullYear() + "-" + ("0" + (dt.getMonth() + 1)).slice(-2) + "-" + ("0" + dt.getDate()).slice(-2), v = (o.exd || {})[ds] || [0, 0]; mx = Math.max(mx, v[0] + v[1]); dias.push({ d: dt, v: v }); }
+    h += '<div class="exp-dias"><p class="vk">Últimos 14 dias</p><div class="exp-bars">' + dias.map(function (x, i) { var a = x.v[0], e = x.v[1]; return '<span title="' + x.d.getDate() + "/" + (x.d.getMonth() + 1) + ": " + a + " certos, " + e + ' errados" style="--i:' + i + '"><i class="e" style="height:' + (100 * e / mx) + '%"></i><i class="a" style="height:' + (100 * a / mx) + '%"></i><small>' + (i % 2 ? "" : x.d.getDate()) + "</small></span>"; }).join("") + "</div></div></div>";
+    var L = Object.keys(pd).map(function (k) { return pd[k]; }).sort(function (a, b) { return (b.a + b.e) - (a.a + a.e); });
+    h += '<div class="exp-disc"><p class="vk">Por disciplina</p>' + L.slice(0, 10).map(function (d) { var t = d.a + d.e; return '<a class="exp-l" href="' + discUrl(d.c, d.mi) + '"><span class="exp-n">' + esc(C[d.c].modulos[d.mi].t) + '</span><span class="exp-b"><i class="a" style="width:' + (100 * d.a / t) + '%"></i><i class="e" style="width:' + (100 * d.e / t) + '%"></i></span><span class="exp-q"><b>' + d.a + "</b> / " + t + "</span></a>"; }).join("") + "</div>";
+    return h + "</section>";
+  }
   function desempenho() {
     trilha([["Início", R], ["Meu desempenho"]]);
     var o = LS(), tq = 0, tok = 0, por = {}, fracas = [];
     for (var k in o.resp) { var r = o.resp[k], p = k.split("-"), c = p[0], i = ki(k); if (!C[c] || !C[c].aulas[i - 1]) continue; tq += r[0]; tok += r[1]; var mi = C[c].aulas[i - 1][2], key = c + ":" + mi; var d = por[key] = por[key] || { c: c, mi: mi, n: 0, ok: 0 }; d.n += r[0]; d.ok += r[1]; if (r[0] >= 2 && r[1] / r[0] < .6) fracas.push({ k: k, r: r }); }
     var pct = tq ? Math.round(100 * tok / tq) : 0;
-    var h = '<div class="pt-topo"><div><h2>Meu desempenho</h2><p>Suas questões, aulas e revisões. Use a lista de assuntos fracos para decidir o que estudar de novo.</p></div></div>'
+    var h = '<div class="pt-topo"><div><h2>Meu desempenho</h2><p>Seus exercícios, questões e revisões. Use os gráficos e a lista de assuntos fracos para decidir o que estudar de novo.</p></div></div>'
       + '<div class="nums"><div class="num"><span class="rot">Aulas concluídas</span><b>' + total() + "</b><small>de " + ORD.reduce(function (s, c) { return s + C[c].aulas.length; }, 0) + '</small></div><div class="num"><span class="rot">Questões resolvidas</span><b>' + tq + "</b><small>" + o.dia.q + ' hoje</small></div><div class="num"><span class="rot">Taxa de acerto</span><b>' + (tq ? pct + "%" : "–") + "</b><small>" + tok + ' certas</small></div><div class="num"><span class="rot">Cards no baralho</span><b>' + Object.keys(o.cards).length + "</b><small>" + o.dia.cards + ' revisados hoje</small></div><div class="num"><span class="rot">Noites seguidas</span><b>' + noites() + "</b><small>estudando</small></div></div>";
+    h += exPainel();
     var L = Object.keys(por).map(function (k) { return por[k]; });
-    h += '<section class="card dz"><h3>Acerto por disciplina</h3>' + (L.length ? L.map(function (d) { var p = Math.round(100 * d.ok / d.n); return '<a class="dz-l a-' + d.c + '" href="' + discUrl(d.c, d.mi) + '"><span><i class="dot"></i>' + esc(C[d.c].modulos[d.mi].t) + '</span><span class="dz-b"><i style="width:' + p + '%"></i></span><span class="dz-n"><b>' + p + "%</b><small>" + d.ok + " certas · " + (d.n - d.ok) + " erradas</small></span></a>"; }).join("") : '<p class="vazio">Ainda sem questões respondidas. Faça o teste rápido no fim de uma aula ou monte um exame em Questões.</p>') + "</section>";
+    h += '<section class="card dz"><h3>Acerto nas questões por disciplina</h3>' + (L.length ? L.map(function (d) { var p = Math.round(100 * d.ok / d.n); return '<a class="dz-l a-' + d.c + '" href="' + discUrl(d.c, d.mi) + '"><span><i class="dot"></i>' + esc(C[d.c].modulos[d.mi].t) + '</span><span class="dz-b"><i style="width:' + p + '%"></i></span><span class="dz-n"><b>' + p + "%</b><small>" + d.ok + " certas · " + (d.n - d.ok) + " erradas</small></span></a>"; }).join("") : '<p class="vazio">Ainda sem questões respondidas. Faça o teste rápido no fim de uma aula ou monte um exame em Questões.</p>') + "</section>";
     h += '<div class="painel"><div class="c6"><section class="card"><h3>Assuntos para revisar</h3>' + (fracas.length ? fracas.slice(0, 8).map(function (x) { return '<a class="tarefa" href="' + R + "questoes/?aula=" + x.k + '"><span class="ok"></span><b>' + esc(aulaNome(x.k)) + "<small>" + x.r[1] + " de " + x.r[0] + " certas</small></b><span class=\"tag\">Refazer</span></a>"; }).join("") : '<p class="card-p">Nenhum assunto abaixo de 60% de acerto. Quando houver, ele aparece aqui com um atalho para refazer as questões.</p>') + "</section></div>"
       + '<div class="c6"><section class="card"><h3>Evolução nos exames</h3>' + (o.hist.length ? '<div class="evo">' + o.hist.slice(-12).map(function (x) { var p = Math.round(100 * x.ok / x.n); return '<span title="' + esc(x.t + " · " + x.d) + '"><i style="height:' + Math.max(4, p) + '%"></i><small>' + p + "%</small></span>"; }).join("") + "</div>" : '<p class="card-p">Seus exames aparecem aqui, do mais antigo ao mais recente.</p>') + "</section></div></div>";
     main.innerHTML = h;
@@ -863,7 +888,7 @@
     trilha([["Início", R], ["Aulas", R + "disciplinas/"], [ETQ[et].t, R + "disciplinas/?etapa=" + et], [m.t, discUrl(AC, a[2])], ["Aula " + n]]);
     var h = '<div class="aula-cab"><span class="rot">' + esc(x.area) + " · " + esc(m.t) + " · aula " + n + " de " + m.n + "</span><h1>" + esc(a[0]) + "</h1><p>" + a[1] + " min · " + esc(m.nivel) + (ok ? ' · <b class="ok-t">✓ concluída</b>' : "") + "</p></div>";
     h += a[3] ? '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(a[3]) + '?rel=0" title="' + esc(a[0]) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
-      : '<p class="v-breve" data-marca="' + esc(marca) + '"><span class="rot"><i class="dot"></i>Videoaula em gravação</span><span>Enquanto ela não chega, a aula completa está aqui embaixo: texto, exemplos resolvidos, exercícios e teste.</span></p>';
+      : "";  // 19/12 (V25): o aviso "Videoaula em gravação" virou um selo na faixa da aula (menos caixas antes do conteúdo)
     main.innerHTML = h;
     var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
     extrasAula(); labNaAula(a[0]);
@@ -882,7 +907,7 @@
   }
 
   // 19/12 (V20): a aula vira um caminho em passos (Teoria → Fórmulas → Exemplos → Exercícios → Teste), um de cada vez
-  var PASSOS = [["teoria", "Teoria", "Leia com calma. As figuras e o laboratório mostram a ideia acontecendo."], ["formulas", "Fórmulas", "O resumo do que usar e as pegadinhas que mais derrubam."], ["exemplos", "Exemplos", "Tente resolver no papel antes de abrir a resolução."], ["exercicios", "Exercícios", "Resolva, confira a resposta e diga como foi. Eu guardo para a revisão."], ["teste", "Teste rápido", "Múltipla escolha com correção na hora. Feche aqui e conclua a aula."]];
+  var PASSOS = [["teoria", "Teoria", "Leia com calma. As figuras e o laboratório mostram a ideia acontecendo."], ["formulas", "Fórmulas", "O resumo do que usar e as pegadinhas que mais derrubam."], ["exemplos", "Exemplos", "Tente resolver no papel antes de abrir a resolução."], ["exercicios", "Exercícios", "Resolva no papel, digite o resultado e aperte Conferir. São duas tentativas antes de mostrar o gabarito."], ["teste", "Teste rápido", "Múltipla escolha com correção na hora. Feche aqui e conclua a aula."]];
   function etapasAula() {
     var mat = main.querySelector(".materia"); if (!mat || mat.dataset.et) return; mat.dataset.et = 1; window.PT_RESUMO = null;
     var gr = {}; PASSOS.forEach(function (p) { gr[p[0]] = []; });
@@ -917,7 +942,7 @@
     if (k === "teoria") return { pose: "pensa", txt: "São " + pl(n("h2[id]"), "seção", "seções") + (h2 ? '. Começa por "' + h2.textContent.trim() + '"' : "") + " e não pula as figuras: elas explicam muito." };
     if (k === "formulas") return { pose: "aponta", txt: pl(n(".box.fx li"), "fórmula") + " para guardar. Para cada uma, fala em voz alta o que cada letra significa e a unidade." };
     if (k === "exemplos") return { pose: "estudo", txt: pl(n(".box.ex"), "exemplo resolvido", "exemplos resolvidos") + ". Tenta no papel primeiro e só depois abre a resolução." };
-    if (k === "exercicios") { var st = ((LS().aula || {})[aulaK()]) || {}, d = Object.keys(st.ex || {}).length, t = n(".exq"); return { pose: d >= t ? "comemora" : "acao", txt: d >= t ? "Todos os exercícios marcados. Bora para o teste rápido?" : d + " de " + t + " feitos. Abre a resposta só depois de tentar e marca como foi, que eu guardo para a revisão." }; }
+    if (k === "exercicios") { var st = ((LS().aula || {})[aulaK()]) || {}, d = Object.keys(st.ex || {}).length, t = n(".exq"); return { pose: d >= t ? "comemora" : "acao", txt: d >= t ? "Todos os exercícios conferidos. Bora para o teste rápido?" : d + " de " + t + " conferidos. Resolve no papel, digita só o resultado e aperta Conferir: eu corrijo na hora." }; }
     return { pose: "acao", txt: pl(n(".qz-i"), "questão", "questões") + " com correção na hora. Fechando o teste, a aula vale +" + LUZ_AULA + " de luz." };
   }
   function auResumo(k, els) {
@@ -1090,24 +1115,25 @@
     if (location.hash) setTimeout(function () { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }, 30);
   }
   // 08/12: bibliografia integrada: livros com as aulas que os citam + materiais abertos (links conferidos), com busca
-  function bibliografia() {
+  function bibliografia() {  // 19/12 (V25): só os livros-texto, por área (abas), com as aulas que usam cada um; os links abertos e artigos ficam nas Referências de cada aula
     trilha([["Início", R], ["Bibliografia"]]);
-    main.innerHTML = '<div class="pt-topo"><div><h2>Bibliografia</h2><p>Livros-texto de cada área e materiais abertos citados nas aulas. Cada item mostra em que aulas aparece; toque numa aula para ir direto a ela.</p></div></div><div class="sk"><i></i><i></i><i></i></div>';
+    main.innerHTML = '<div class="pt-topo"><div><h2>Bibliografia</h2><p>Os livros-texto que sustentam as aulas, separados por área. Abra um livro para ver em que aulas ele aparece.</p></div></div><div class="sk"><i></i><i></i><i></i></div>';
     fetch(R + "biblio.json?" + ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1]).then(function (r) { return r.json(); }).then(function (BB) {
       var nL = 0, nA = 0; ORD.forEach(function (c) { nL += C[c].livros.length; nA += (BB[c] ? BB[c].abertos.length : 0); });
-      var chips = function (c, L) { return L && L.length ? '<div class="cit"><span>Citado em ' + pl(L.length, "aula") + "</span>" + (function () { var ch = function (n) { var a = C[c].aulas[n - 1]; return a ? '<a href="' + aulaUrl(c, n) + '" title="' + esc(a[0]) + '">' + esc(a[0]) + "</a>" : ""; }; return L.slice(0, 6).map(ch).join("") + (L.length > 6 ? '<details class="cit-mais"><summary>+ ' + (L.length - 6) + " aulas</summary>" + L.slice(6).map(ch).join("") + "</details>" : ""); })() + "</div>" : '<div class="cit"><span>Leitura complementar</span></div>'; };
-      var h = '<div class="bib-bar"><label class="bib-q"><input type="search" id="bib-q" placeholder="Filtrar por autor, título ou assunto…" autocomplete="off"></label><div class="filtros">'
-        + ORD.map(function (c) { return '<a href="#b-' + c + '" class="a-' + c + '"><i class="dot"></i>' + esc(C[c].area) + "</a>"; }).join("") + '</div><small class="bib-n">' + nL + " livros · " + nA + " materiais abertos</small></div>";
+      var ini = (location.hash.match(/^#b-(\w+)/) || [])[1]; if (ORD.indexOf(ini) < 0) ini = ORD[0];
+      var aulasDe = function (c, L) { if (!L || !L.length) return '<span class="bb-u bb-u0">Leitura complementar</span>'; return '<details class="bb-u"><summary>Usado em ' + pl(L.length, "aula") + "</summary><ol>" + L.map(function (n) { var a = C[c].aulas[n - 1]; return a ? '<li><a href="' + aulaUrl(c, n) + '">' + esc(a[0]) + "<small>" + esc(C[c].modulos[modDe(c, n)].t) + "</small></a></li>" : ""; }).join("") + "</ol></details>"; };
+      var h = '<div class="bb-bar"><div class="bb-abas" role="tablist">' + ORD.map(function (c) { return '<button role="tab" class="a-' + c + (c === ini ? " on" : "") + '" data-bba="' + c + '"><span>' + esc(C[c].area) + "</span><small>" + C[c].livros.length + "</small></button>"; }).join("") + '</div>'
+        + '<label class="busca bb-q"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="bib-q" placeholder="Buscar autor, título ou assunto" autocomplete="off"></label></div>';
       h += ORD.map(function (c) {
-        var B_ = BB[c] || { livros: [], abertos: [] };
-        var liv = C[c].livros.map(function (l, k) { return '<li class="bib-i" data-bq="' + esc(norm(l.join(" "))) + '"><div><b>' + esc(l[0]) + "</b><span>" + esc(l[1]) + " · " + esc(l[2]) + "</span><small>" + esc(l[3]) + "</small></div>" + chips(c, B_.livros[k]) + "</li>"; }).join("");
-        var ab = B_.abertos.map(function (o) { return '<li class="bib-i" data-bq="' + esc(norm(o.t)) + '"><div><span class="rt rt-' + esc(o.tp) + '">' + ({ aberto: "Aberto", artigo: "Artigo", dados: "Dados" }[o.tp] || "Aberto") + '</span><a class="bib-l" href="' + esc(o.u) + '" target="_blank" rel="noopener">' + o.t + ' <span aria-hidden="true">↗</span></a></div>' + chips(c, o.a) + "</li>"; }).join("");
-        return '<section class="card biblio a-' + c + '" id="b-' + c + '"><h3><i class="dot"></i>' + esc(C[c].nome) + "<small>" + pl(C[c].livros.length, "livro") + (B_.abertos.length ? " · " + pl(B_.abertos.length, "material aberto", "materiais abertos") : "") + '</small></h3><h4 class="bib-h">Livros-texto</h4><ul class="bib">' + liv + "</ul>"
-          + (ab ? '<h4 class="bib-h">Materiais abertos e fontes primárias</h4><ul class="bib">' + ab + "</ul>" : "") + "</section>";
+        var B_ = BB[c] || { livros: [] };
+        var liv = C[c].livros.map(function (l, k) { var L = B_.livros[k] || []; return { l: l, L: L }; }).sort(function (a, b) { return b.L.length - a.L.length; });
+        return '<section class="bb-area a-' + c + '" id="b-' + c + '" data-bbs="' + c + '"' + (c === ini ? "" : " hidden") + '><p class="vk">' + esc(C[c].nome) + " · " + pl(liv.length, "livro") + '</p><ul class="bb-l">' + liv.map(function (x, n) { var l = x.l; return '<li class="bib-i bb-i" data-bq="' + esc(norm(l.join(" "))) + '" style="--i:' + n + '"><span class="bb-n">' + ("0" + (n + 1)).slice(-2) + '</span><div class="bb-t"><b>' + esc(l[0]) + "</b><span>" + esc(l[1]) + " · " + esc(l[2]) + "</span>" + (l[3] ? "<small>" + esc(l[3]) + "</small>" : "") + "</div>" + aulasDe(c, x.L) + "</li>"; }).join("") + "</ul></section>";
       }).join("");
+      h += '<p class="bb-nota"><b>E os artigos, dados e materiais abertos?</b> Eles estão dentro de cada aula, no fim da Teoria, em Referências, junto do assunto em que são usados (' + nA + " links ao todo).</p>";
       main.innerHTML = main.innerHTML.replace(/<div class="sk">[\s\S]*$/, "") + h;
-      document.getElementById("bib-q").addEventListener("input", function () { var q = norm(this.value.trim()); document.querySelectorAll(".bib-i").forEach(function (li) { li.hidden = q && li.getAttribute("data-bq").indexOf(q) < 0 && norm(li.textContent).indexOf(q) < 0; }); });
-      if (location.hash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+      main.addEventListener("click", function (e) { var b = e.target.closest("[data-bba]"); if (!b) return; var c = b.getAttribute("data-bba"); main.querySelectorAll("[data-bba]").forEach(function (x) { x.classList.toggle("on", x === b); }); main.querySelectorAll("[data-bbs]").forEach(function (x) { x.hidden = x.getAttribute("data-bbs") !== c; }); history.replaceState(null, "", "#b-" + c); });
+      document.getElementById("bib-q").addEventListener("input", function () { var q = norm(this.value.trim()); main.querySelectorAll("[data-bbs]").forEach(function (sx) { if (q) sx.hidden = false; else sx.hidden = !main.querySelector('[data-bba="' + sx.getAttribute("data-bbs") + '"].on'); }); document.querySelectorAll(".bib-i").forEach(function (li) { li.hidden = q && li.getAttribute("data-bq").indexOf(q) < 0 && norm(li.textContent).indexOf(q) < 0; }); });
+      resumo({ k: "Resumo da página", pose: "aponta", t: "São " + nL + " livros-texto nas três áreas.", itens: ["Os mais usados aparecem primeiro em cada área.", "Abra \"Usado em\" para pular direto para a aula.", "Links abertos e artigos ficam nas Referências de cada aula."] });
     }).catch(function () { main.insertAdjacentHTML("beforeend", '<section class="card biblio">' + ORD.map(function (c) { return "<h3>" + esc(C[c].nome) + "</h3>" + livros(c); }).join("") + "</section>"); });
   }
   function conquistas() {
@@ -1274,14 +1300,12 @@
     // tempo de leitura e o que tem na aula
     var pal = (mat.textContent || "").split(/\s+/).length, nex = mat.querySelectorAll(".exq").length, nexm = mat.querySelectorAll(".box.ex").length, nq = (window.PT_D && window.PT_D.q.length) || 0;
     var cab = main.querySelector(".aula-cab");
-    if (cab) cab.insertAdjacentHTML("beforeend", '<ul class="aula-tem"><li>' + Math.max(5, Math.round(pal / 180)) + " min de leitura</li>" + (nexm ? "<li>" + pl(nexm, "exemplo resolvido", "exemplos resolvidos") + "</li>" : "") + (nex ? "<li>" + pl(nex, "exercício") + "</li>" : "") + (nq ? "<li>teste com " + pl(nq, "questão", "questões") + "</li>" : "") + (main.querySelector(".sm,.lab-ph") || document.querySelector("#laboratorio") ? "<li>simulador</li>" : "") + "</ul>");
+    if (cab) cab.insertAdjacentHTML("beforeend", '<ul class="aula-tem"><li>' + Math.max(5, Math.round(pal / 180)) + " min de leitura</li>" + (nexm ? "<li>" + pl(nexm, "exemplo resolvido", "exemplos resolvidos") + "</li>" : "") + (nex ? "<li>" + pl(nex, "exercício") + "</li>" : "") + (nq ? "<li>teste com " + pl(nq, "questão", "questões") + "</li>" : "") + (main.querySelector(".sm,.lab-ph") || document.querySelector("#laboratorio") ? "<li>simulador</li>" : "") + (main.querySelector(".video") ? "" : '<li class="aula-tem-v" title="Enquanto ela não chega, a aula completa está aqui: texto, exemplos, exercícios e teste.">videoaula em gravação</li>') + "</ul>");
     // exercícios: depois de ver a resposta, o aluno diz se acertou
-    mat.querySelectorAll(".exq").forEach(function (q, i) {
-      var r = (st.ex || {})[i];
-      if (r === 1) q.classList.add("fez"); else if (r === 0) q.classList.add("errou");
-      q.insertAdjacentHTML("beforeend", '<div class="auto" data-ex="' + i + '"' + (r == null ? " hidden" : "") + '><span>Como foi?</span><button data-exr="1" class="' + (r === 1 ? "on" : "") + '">Acertei</button><button data-exr="0" class="' + (r === 0 ? "on no" : "") + '">Errei ou travei</button></div>');
-      var dt = q.querySelector("details"); if (dt) dt.addEventListener("toggle", function () { if (dt.open) q.querySelector(".auto").hidden = false; });
-    });
+    // 19/12 (V25): campo de resposta com correção automática (o gabarito vem no data-gab de cada exercício)
+    mat.querySelectorAll(".exq").forEach(function (q, i) { q.setAttribute("data-exi", i); });
+    exMonta(mat, function (q) { var r = (st.ex || {})[+q.getAttribute("data-exi")]; return r == null ? null : { s: r }; });
+    mat.addEventListener("pt:ex", function (e) { var i = e.target.getAttribute("data-exi"); if (i != null) salvaAula(function (s_) { s_.ex = s_.ex || {}; s_.ex[i] = e.detail.s; }); });
     // teste rápido: recupera respostas já dadas e mostra a nota
     if (st.qz && window.PT_D) Object.keys(st.qz).forEach(function (qi) { marcaQuiz(+qi, st.qz[qi], true); });
     notaQuiz();
@@ -1393,6 +1417,7 @@
     var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
     document.getElementById("fo-nf").textContent = document.querySelectorAll(".fo-c").length;
     document.getElementById("fo-nx").textContent = document.querySelectorAll(".fo-l .exq").length;
+    exMonta(document.getElementById("lista") || main);
     document.getElementById("fo-troca").addEventListener("change", function () { location.href = this.value; });
     document.getElementById("fo-q").addEventListener("input", foFiltra);
     foAba(location.hash === "#lista" ? "lista" : "formulario");
@@ -1499,6 +1524,162 @@
     });
     return (BLOCOS = L);
   }
+  // ---------- 19/12 (V25): exercícios com campo de resposta e correção automática ----------
+  // gab: {t:"num", v:[..], u, dica} | {t:"expr", v:"3*x^2", var:"x", const} | {t:"txt", v:[..]} | {t:"aberta"}
+  var EXF = { sen: Math.sin, sin: Math.sin, cos: Math.cos, tg: Math.tan, tan: Math.tan, ln: Math.log, log: function (x) { return Math.log(x) / Math.LN10; }, exp: Math.exp, sqrt: Math.sqrt, raiz: Math.sqrt, abs: Math.abs, asin: Math.asin, arcsen: Math.asin, arcsin: Math.asin, acos: Math.acos, arccos: Math.acos, atan: Math.atan, arctg: Math.atan, arctan: Math.atan, senh: Math.sinh, sinh: Math.sinh, cosh: Math.cosh, tgh: Math.tanh, tanh: Math.tanh, cbrt: Math.cbrt };
+  function exCompila(s, vr) {  // expressão de calculadora → função f(x); lança erro se não entender
+    s = String(s).trim().replace(/[×·⋅∙]/g, "*").replace(/÷/g, "/").replace(/[−–—]/g, "-").replace(/√/g, "sqrt").replace(/π/g, "pi").replace(/²/g, "^2").replace(/³/g, "^3").replace(/\*\*/g, "^").replace(/(\d),(\d)/g, "$1.$2").replace(/\s+/g, " ");
+    var T = [], i = 0, m;
+    while (i < s.length) {
+      var r = s.slice(i);
+      if ((m = r.match(/^\s+/))) { i += m[0].length; continue; }
+      if ((m = r.match(/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i))) { T.push({ n: +m[0] }); i += m[0].length; continue; }
+      if ((m = r.match(/^[a-zA-Zα-ωΑ-Ω_]+/))) {
+        var w = m[0], wl = w.toLowerCase(), pos = 0;  // separa "2xpi" ou "sen2x" em pedaços conhecidos
+        while (pos < wl.length) {
+          var ok = null, nomes = Object.keys(EXF).concat(["pi", "e", vr || "x"]).sort(function (a, b) { return b.length - a.length; });
+          for (var k = 0; k < nomes.length; k++) if (wl.substr(pos, nomes[k].length) === nomes[k].toLowerCase() && nomes[k]) { ok = nomes[k]; break; }
+          if (!ok) throw new Error("?" + w);
+          T.push({ id: ok }); pos += ok.length;
+        }
+        i += w.length; continue;
+      }
+      if ("+-*/^()!%".indexOf(r[0]) >= 0) { T.push({ o: r[0] }); i++; continue; }
+      throw new Error("?" + r[0]);
+    }
+    var p = 0;
+    function olha() { return T[p]; }
+    function eh(o) { return T[p] && T[p].o === o; }
+    function bin(o, A, B) { return o === "+" ? function (x) { return A(x) + B(x); } : o === "-" ? function (x) { return A(x) - B(x); } : o === "*" ? function (x) { return A(x) * B(x); } : o === "/" ? function (x) { return A(x) / B(x); } : function (x) { return Math.pow(A(x), B(x)); }; }
+    function soma() { var a = mult(); while (eh("+") || eh("-")) { var o = T[p++].o; a = bin(o, a, mult()); } return a; }
+    function comecaFator() { var t = olha(); return t && (t.n !== undefined || t.id || t.o === "("); }
+    function mult() { var a = unario(); for (;;) { if (eh("*") || eh("/")) { var o = T[p++].o; a = bin(o, a, unario()); } else if (comecaFator()) a = bin("*", a, pot()); else return a; } }
+    function neg(a) { return function (x) { return -a(x); }; }
+    function unario() { if (eh("-")) { p++; return neg(unario()); } if (eh("+")) { p++; return unario(); } return pot(); }
+    function pot() { var a = posfixo(); if (eh("^")) { p++; return bin("^", a, unario()); } return a; }
+    function pct(A) { return function (x) { return A(x) / 100; }; }
+    function fat(A) { return function (x) { var n = Math.round(A(x)), f = 1; for (var j = 2; j <= n; j++) f *= j; return f; }; }
+    function posfixo() { var a = prim(); for (;;) { if (eh("%")) { p++; a = pct(a); } else if (eh("!")) { p++; a = fat(a); } else return a; } }
+    function prim() {
+      var t = T[p++]; if (!t) throw new Error("fim");
+      if (t.n !== undefined) { var v = t.n; return function () { return v; }; }
+      if (t.o === "(") { var a = soma(); if (!eh(")")) throw new Error(")"); p++; return a; }
+      if (t.id) {
+        if (t.id === "pi") return function () { return Math.PI; };
+        if (t.id === "e") return function () { return Math.E; };
+        if (EXF[t.id]) return fun(EXF[t.id], eh("(") ? prim() : pot());
+        return function (x) { return x; };
+      }
+      throw new Error("?");
+    }
+    function fun(f, A) { return function (x) { return f(A(x)); }; }
+    var F = soma(); if (p < T.length) throw new Error("sobra");
+    return F;
+  }
+  function exPartes(s) {  // "x = 7; y = 3" / "7 e 3" / "7\n3"
+    s = String(s || "").trim(); if (!s) return [];
+    var L = s.split(/;|\n|\s+e\s+|\s+ou\s+|,\s+|\s+and\s+/);
+    if (L.length === 1 && (s.match(/=/g) || []).length > 1) L = s.split(/,\s*(?=[a-zA-Zα-ω]\w*\s*=)/);
+    return L.map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  function exNum(raw, u) {  // texto de um valor → número (aceita expressão, unidade no fim, vírgula decimal, ×10^)
+    var s = raw.replace(/^[^=<>≤≥]*[=<>≤≥]+/, "").trim();
+    if (u) String(u).split(/\s*;\s*/).forEach(function (uu) { if (uu) s = s.replace(new RegExp("\\s*" + uu.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&") + "\\s*$"), ""); });
+    s = s.replace(/°|º|graus?/gi, "").replace(/(\d)\s*x\s*10\s*\^/gi, "$1*10^").replace(/%\s*$/, "").trim();
+    var tenta = [s, s.replace(/\s*[a-zA-Zµμ°Ω\/][\w\/²³·]*\s*$/, "")];
+    for (var t = 0; t < tenta.length; t++) { try { var v = exCompila(tenta[t], "§")(1); if (isFinite(v)) return v; } catch (e) {} }
+    var m = s.replace(/(\d)\.(\d{3})(?!\d)/g, "$1$2").match(/-?\d+(?:[.,]\d+)?(?:\s*[eE]\s*[+-]?\d+)?/);
+    return m ? +m[0].replace(",", ".").replace(/\s/g, "") : NaN;
+  }
+  function exSig(raw) { raw = String(raw).replace(/\s*[x×*·]\s*10\s*\^\s*[+-]?\d+/i, "").replace(/e[+-]?\d+/i, ""); var m = String(raw).replace(/^[^=]*=/, "").match(/-?(\d+)(?:[.,](\d+))?/); if (!m || /[a-z(]/i.test(raw.replace(/e[+-]?\d/i, "").replace(/[a-zA-Zµμ°Ω\/]+\s*$/, ""))) return 0; var d = (m[1] + (m[2] || "")).replace(/^0+/, ""); return d.length; }
+  function exPerto(a, b, raw) {
+    if (!isFinite(a)) return false;
+    if (b === 0) return Math.abs(a) < 1e-3;
+    if (Math.abs(a - b) <= 0.02 * Math.abs(b)) return true;
+    var sg = exSig(raw || ""); if (sg >= 2) { var r = Number(b.toPrecision(sg)); return Math.abs(a - r) <= 1e-9 * Math.max(1, Math.abs(r)); }
+    return false;
+  }
+  function exConfere(g, txt) {
+    if (!g || g.t === "aberta") return null;
+    if (g.t === "txt") {
+      var u = norm(txt).replace(/[^a-z0-9+\-:, ]/g, " ").replace(/\s+/g, " ").trim(); if (!u) return null;
+      return g.v.some(function (a) { var n = norm(a).replace(/[^a-z0-9+\-:, ]/g, " ").replace(/\s+/g, " ").trim(); return u === n || (new RegExp("(^| )" + n.replace(/[+\-]/g, "\\$&") + "( |$)").test(u) && (/nao/.test(n) || !/(^| )nao( |$)/.test(u))); });
+    }
+    if (g.t === "expr") {
+      var fu, fg; try { fu = exCompila(txt.replace(/^[^=]*=/, ""), g["var"] || "x"); fg = exCompila(g.v, g["var"] || "x"); } catch (e) { return null; }
+      var P = [0.37, 0.81, 1.23, 1.71, 2.29, 2.83], d0 = null, n = 0;
+      for (var k = 0; k < P.length; k++) { var a = fu(P[k]), b = fg(P[k]); if (!isFinite(a) || !isFinite(b)) continue; var df = a - b; if (g["const"]) { if (d0 === null) { d0 = df; continue; } df -= d0; } if (Math.abs(df) > 2e-3 * Math.max(1, Math.abs(b))) return false; n++; }
+      return n >= 3;
+    }
+    var L = exPartes(txt), V = g.v.slice(); if (!L.length) return null;
+    if (L.length !== V.length) return false;
+    var usado = {};
+    return V.every(function (b) { for (var j = 0; j < L.length; j++) if (!usado[j] && exPerto(exNum(L[j], g.u), b, L[j])) { usado[j] = 1; return true; } return false; });
+  }
+  function exFmt(x) { if (x === 0) return "0"; var a = Math.abs(x); if (a >= 1e6 || a < 1e-3) { var ex = Math.floor(Math.log10(a)), m = x / Math.pow(10, ex); return String(+m.toFixed(3)).replace(".", ",") + " × 10^" + ex; } return String(+x.toPrecision(4)).replace(".", ","); }
+  function exGabTxt(g) {
+    if (!g || g.t === "aberta") return "";
+    if (g.t === "num") { var U = String(g.u || "").split(/\s*;\s*/); return U.length > 1 ? g.v.map(function (x, i) { return exFmt(x) + (U[i] ? (/^[°%]/.test(U[i]) ? "" : " ") + U[i] : ""); }).join(" ; ") : g.v.map(exFmt).join(" ; ") + (g.u ? (/^[°%]/.test(g.u) ? "" : " ") + g.u : ""); }
+    if (g.t === "expr") return g.v.replace(/\*/g, "·").replace(/\^2(?!\d)/g, "²").replace(/\^3(?!\d)/g, "³") + (g["const"] ? " + C" : "");
+    return g.v[0];
+  }
+  function exLS() { var o = LS(); o.exr = o.exr || {}; o.exd = o.exd || {}; return o; }
+  function exEstado(k) { return (LS().exr || {})[k]; }
+  function exMarca(k, s, n) {  // s: 1 acertou, 0 errou/travou
+    var o = exLS(), at = o.exr[k], d = dia();
+    if (!at || at.s !== s) { var x = o.exd[d] = o.exd[d] || [0, 0]; x[s ? 0 : 1]++; if (at) { var y = o.exd[at.d] || null; if (y && y[at.s ? 0 : 1] > 0) y[at.s ? 0 : 1]--; } }
+    o.exr[k] = { s: s, n: n || 1, d: d }; salvaLS(o); return o;
+  }
+  // HTML do exercício (usado na aula e no bloco)
+  function exCorpo(g, r, est) {
+    var dica = g && g.dica ? g.dica : g && g.t === "expr" ? "expressão em " + (g["var"] || "x") : g && g.t === "txt" ? "resposta curta" : "";
+    var fb = est ? (est.s ? '<div class="exa-fb exa-ok" role="status"><b>✓ Certo!</b> <span>Resposta: ' + esc(exGabTxt(g)) + "</span></div>" : '<div class="exa-fb exa-no" role="status"><b>Não foi dessa vez.</b> <span>' + (g && g.t !== "aberta" ? "Resposta: " + esc(exGabTxt(g)) : "Compare com a resolução abaixo.") + "</span></div>") : '<div class="exa-fb" role="status" hidden></div>';
+    var form = !g || g.t === "aberta"
+      ? '<div class="exa exa-ab"><p class="exa-l">Resolva no papel, abra a resolução e diga como foi.</p><div class="auto"' + (est ? "" : " hidden") + '><span>Como foi?</span><button type="button" data-exab="1" class="' + (est && est.s ? "on" : "") + '">Acertei</button><button type="button" data-exab="0" class="' + (est && !est.s ? "on no" : "") + '">Errei ou travei</button></div></div>'
+      : '<form class="exa" data-exf autocomplete="off"><label class="exa-l">Sua resposta</label><div class="exa-in"><input name="r" type="text" spellcheck="false" placeholder="' + esc(dica) + '"' + (est ? " disabled" : "") + ">" + (g.u ? '<span class="exa-u">' + esc(g.u) + "</span>" : "") + '</div><button class="vpill exa-b"' + (est ? " hidden" : "") + '>Conferir</button><button type="button" class="vpill lin exa-de"' + (est ? "" : " hidden") + ' data-exde>Refazer</button></form>';
+    return form + fb + '<details class="exa-res"' + (est && !est.s ? " open" : "") + '><summary>Ver a resolução</summary><p>' + r + "</p></details>";
+  }
+  function exResultado(li, s, g, n) {
+    li.classList.toggle("fez", !!s); li.classList.toggle("errou", !s); li.classList.remove("tenta");
+    var fb = li.querySelector(".exa-fb"); fb.hidden = false; fb.className = "exa-fb " + (s ? "exa-ok" : "exa-no");
+    fb.innerHTML = s ? "<b>✓ Certo!</b> <span>" + (n > 1 ? "Na segunda tentativa. " : "") + "Resposta: " + esc(exGabTxt(g)) + "</span>" : "<b>Não foi dessa vez.</b> <span>" + (g && g.t !== "aberta" ? "A resposta é " + esc(exGabTxt(g)) + ". Veja a resolução e refaça depois." : "Compare com a resolução e refaça depois.") + "</span>";
+    var inp = li.querySelector(".exa input"); if (inp) inp.disabled = true;
+    var b = li.querySelector(".exa-b"); if (b) b.hidden = true; var de = li.querySelector("[data-exde]"); if (de) de.hidden = false;
+    if (!s) { var dt = li.querySelector(".exa-res"); if (dt) dt.open = true; }
+  }
+  // um só ouvinte para todos os exercícios da página: <li class="exq" data-exk="chave" data-gab='{...}'>
+  function exGab(li) { try { return JSON.parse(li.getAttribute("data-gab") || "null"); } catch (e) { return null; } }
+  document.addEventListener("submit", function (ev) {
+    var f = ev.target.closest("[data-exf]"); if (!f) return; ev.preventDefault();
+    var li = f.closest(".exq"), g = exGab(li), k = li.getAttribute("data-exk"), v = f.r.value, r = exConfere(g, v);
+    var fb = li.querySelector(".exa-fb");
+    if (r === null) { fb.hidden = false; fb.className = "exa-fb exa-aviso"; fb.innerHTML = "<span>" + (v.trim() ? "Não entendi essa resposta. " : "Digite a sua resposta. ") + esc(g && g.dica ? "Formato: " + g.dica + "." : "") + (g && g.t === "num" ? " Pode usar vírgula, fração (3/4), potência (2^5), √ e π." : "") + "</span>"; return; }
+    var tent = +(li.getAttribute("data-tent") || 0) + 1; li.setAttribute("data-tent", tent);
+    if (!r && tent < 2) { li.classList.add("tenta"); fb.hidden = false; fb.className = "exa-fb exa-tenta"; fb.innerHTML = "<b>Ainda não.</b> <span>Confere as contas e as unidades e tenta de novo. Você tem mais uma tentativa antes de ver a resposta.</span>"; f.r.select(); return; }
+    exMarca(k, r ? 1 : 0, tent); exResultado(li, r ? 1 : 0, g, tent);
+    li.dispatchEvent(new CustomEvent("pt:ex", { bubbles: true, detail: { k: k, s: r ? 1 : 0 } }));
+  });
+  document.addEventListener("click", function (ev) {
+    var z = ev.target.closest("[data-exde]");
+    if (z) { var li = z.closest(".exq"), inp = li.querySelector(".exa input"); li.classList.remove("fez", "errou", "tenta"); li.setAttribute("data-tent", 0); inp.disabled = false; inp.value = ""; inp.focus(); li.querySelector(".exa-b").hidden = false; z.hidden = true; var fb = li.querySelector(".exa-fb"); fb.hidden = true; var dt = li.querySelector(".exa-res"); if (dt) dt.open = false; return; }
+    z = ev.target.closest("[data-exab]");
+    if (z) { var l2 = z.closest(".exq"), s = +z.getAttribute("data-exab"), k2 = l2.getAttribute("data-exk"); l2.querySelectorAll("[data-exab]").forEach(function (b) { b.classList.toggle("on", b === z); b.classList.toggle("no", b === z && !s); }); l2.classList.toggle("fez", !!s); l2.classList.toggle("errou", !s); exMarca(k2, s, 1); l2.dispatchEvent(new CustomEvent("pt:ex", { bubbles: true, detail: { k: k2, s: s } })); }
+  });
+  document.addEventListener("toggle", function (ev) {
+    var dt = ev.target; if (!dt.classList || !dt.classList.contains("exa-res") || !dt.open) return;
+    var li = dt.closest(".exq"); if (!li) return;
+    var ab = li.querySelector(".exa-ab .auto"); if (ab) { ab.hidden = false; return; }
+    var k = li.getAttribute("data-exk"); if (!exEstado(k) && !li.classList.contains("fez")) { var g = exGab(li); exMarca(k, 0, +(li.getAttribute("data-tent") || 0)); exResultado(li, 0, g, 0); li.querySelector(".exa-fb").innerHTML = "<b>Abriu a resolução antes de acertar.</b> <span>Conta como travei" + (g && g.t !== "aberta" ? ". Resposta: " + esc(exGabTxt(g)) : "") + ". Refaz depois sem olhar.</span>"; li.dispatchEvent(new CustomEvent("pt:ex", { bubbles: true, detail: { k: k, s: 0 } })); }
+  }, true);
+  function exMonta(root, legado) {  // troca o "Ver resposta" estático pelo campo de resposta com correção
+    (root || document).querySelectorAll(".exq[data-gab]").forEach(function (q, i) {
+      if (q.getAttribute("data-exm")) return; q.setAttribute("data-exm", 1);
+      var dt = q.querySelector(":scope > details, :scope > div > details"); if (!dt) return;
+      var pr = dt.querySelector("p"), r = pr ? pr.innerHTML : "", g = exGab(q), k = q.getAttribute("data-exk"), est = exEstado(k) || (legado ? legado(q, i) : null), host = dt.parentNode;
+      dt.remove(); host.insertAdjacentHTML("beforeend", exCorpo(g, r, est));
+      if (est) q.classList.add(est.s ? "fez" : "errou");
+    });
+  }
   function exJson() { return EXJ ? Promise.resolve(EXJ) : fetch(R + "exercicios.json?" + ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1]).then(function (r) { return r.json(); }).then(function (j) { EXJ = j; return j; }); }
   function cardBloco(b) {  // 19/12 (V21): linha com progresso do bloco
     var q = norm([b.t].concat(b.aulas.map(function (i) { return C[b.c].aulas[i - 1][0]; })).join(" ")), rs = ((LS().bex || {})[b.k]) || {}, n = Object.keys(rs).length, st = b.ex && n >= b.ex ? "feita" : n ? "andando" : "nova";
@@ -1556,22 +1737,22 @@
     exJson().then(function (X) {
       var o = LS(), rs = (o.bex || {})[b.k] || {}, tot = 0, n = 0;
       b.aulas.forEach(function (i) { tot += (X[ka(b.c, i)] || []).length; });
-      var h = '<section class="dl-ban bx-ban a-' + b.c + '"><div class="dl-ban-t"><p class="vk">Exercícios · ' + esc(ETQ[b.e].t) + " · " + esc(C[b.c].area) + " · " + esc(b.niv.join(" · ")) + "</p><h1>" + esc(b.t) + '</h1><p class="dl-ban-s">' + pl(tot, "exercício") + " em " + pl(b.aulas.length, "aula") + ". Resolva no papel, abra a resolução e diga como foi.</p>"
+      var h = '<section class="dl-ban bx-ban a-' + b.c + '"><div class="dl-ban-t"><p class="vk">Exercícios · ' + esc(ETQ[b.e].t) + " · " + esc(C[b.c].area) + " · " + esc(b.niv.join(" · ")) + "</p><h1>" + esc(b.t) + '</h1><p class="dl-ban-s">' + pl(tot, "exercício") + " em " + pl(b.aulas.length, "aula") + ". Resolva no papel, digite a resposta e confira na hora.</p>"
         + '<div class="dl-ban-p"><b id="bx-n">0<small>/' + tot + '</small></b><span>resolvidos</span><span class="vbar"><i id="bx-bar" style="width:0"></i></span></div>'
         + '<div class="dl-ban-ac">' + (b.q ? '<button class="vpill dl-go" data-xq="' + b.k + '">Treinar com ' + pl(Math.min(15, b.q), "questão", "questões") + " " + ICV.seta + "</button>" : "") + '<a class="vpill lin" href="' + R + "exercicios/?etapa=" + b.e + '">Outros blocos</a></div></div>'
         + '<div class="dl-ban-art">' + icoD(b.c, modDe(b.c, b.aulas[0]), 150) + "</div></section>";
-      var g = 0;
+      var g = 0, ac0 = 0, er0 = 0;
       b.aulas.forEach(function (i) {
         var a = C[b.c].aulas[i - 1], L = X[ka(b.c, i)] || [], ok = feita(b.c, i);
         h += '<section class="dl-card bx-aula"><header><div><p class="vk">Aula ' + (i - modIni(b.c, i) + 1) + (ok ? " · concluída" : "") + "</p><h3>" + esc(a[0]) + '</h3></div><a class="vpill lin" href="' + aulaUrl(b.c, i) + '">Rever a teoria</a></header>'
-          + (L.length ? '<ol class="au-exercicios bx-l">' + L.map(function (x) { var id = g++, r = rs[id]; return '<li class="exq' + (r === 1 ? " fez" : r === 0 ? " errou" : "") + '" data-bx="' + id + '"><span class="nv">' + esc(x.nivel || "") + "</span><p>" + x.q + "</p><details><summary>Ver a resolução</summary><p>" + x.r + '</p></details><div class="auto"' + (r == null ? " hidden" : "") + '><span>Como foi?</span><button data-bxr="1" class="' + (r === 1 ? "on" : "") + '">Acertei</button><button data-bxr="0" class="' + (r === 0 ? "on no" : "") + '">Errei ou travei</button></div></li>'; }).join("") + "</ol>"
+          + (L.length ? '<ol class="au-exercicios bx-l">' + L.map(function (x, j) { var id = g++, kk = ka(b.c, i) + "-" + j, est = exEstado(kk) || (rs[id] != null ? { s: rs[id] } : null); if (est) { if (est.s) ac0++; else er0++; } return '<li class="exq' + (est ? (est.s ? " fez" : " errou") : "") + '" data-bx="' + id + '" data-exk="' + kk + '" data-gab="' + esc(JSON.stringify(x.gab || { t: "aberta" })) + '" data-exm="1"><span class="nv">' + esc(x.nivel || "") + "</span><p>" + x.q + "</p>" + exCorpo(x.gab || { t: "aberta" }, x.r, est) + "</li>"; }).join("") + "</ol>"
             : '<p class="card-p">Esta aula ainda não tem lista de exercícios. Os exemplos resolvidos estão no texto da aula.</p>') + "</section>";
       });
       main.innerHTML = h;
-      main.querySelectorAll(".bx-l details").forEach(function (dt) { dt.addEventListener("toggle", function () { if (dt.open) dt.parentNode.querySelector(".auto").hidden = false; }); });
+      main.addEventListener("pt:ex", function (e) { var id = e.target.getAttribute("data-bx"); if (id == null) return; var oo = LS(); oo.bex = oo.bex || {}; oo.bex[b.k] = oo.bex[b.k] || {}; oo.bex[b.k][id] = e.detail.s; salvaLS(oo); bxConta(b, tot); if (!e.detail.s && !main.querySelector("[data-bxerr]")) main.querySelector(".bx-ban .dl-ban-ac").insertAdjacentHTML("beforeend", '<button class="vpill lin" data-bxerr>Só os que errei</button>'); });
       bxConta(b, tot);
-      var ac_ = 0, er_ = 0; for (var q_ in rs) { if (rs[q_] === 1) ac_++; else er_++; }
-      resumo({ k: "Resumo do bloco", pose: er_ ? "pensa" : ac_ && ac_ === tot ? "comemora" : "acao", t: ac_ + er_ ? "Você acertou " + ac_ + " e travou em " + er_ + " de " + tot + "." : b.t + ": " + pl(tot, "exercício") + " em " + pl(b.aulas.length, "aula") + ".", itens: [er_ ? "Volta nos que travou: o filtro \"Só os que errei\" deixa só eles na tela." : "Resolve no papel antes de abrir a resolução.", "Travou de vez? \"Rever a teoria\" abre a aula daquele exercício.", b.q ? "Depois, treina com " + pl(Math.min(15, b.q), "questão", "questões") + " de múltipla escolha." : "Marca como foi em cada um para o contador andar."] });
+      var ac_ = ac0, er_ = er0;
+      resumo({ k: "Resumo do bloco", pose: er_ ? "pensa" : ac_ && ac_ === tot ? "comemora" : "acao", t: ac_ + er_ ? "Você acertou " + ac_ + " e travou em " + er_ + " de " + tot + "." : b.t + ": " + pl(tot, "exercício") + " em " + pl(b.aulas.length, "aula") + ".", itens: [er_ ? "Volta nos que travou: o filtro \"Só os que errei\" deixa só eles na tela." : "Resolve no papel, digita a resposta e confere: você tem duas tentativas antes de ver o gabarito.", "Travou de vez? \"Rever a teoria\" abre a aula daquele exercício.", b.q ? "Depois, treina com " + pl(Math.min(15, b.q), "questão", "questões") + " de múltipla escolha." : "Cada resposta conferida entra no gráfico de acertos em Meu desempenho."] });
       if (er_) main.querySelector(".bx-ban .dl-ban-ac").insertAdjacentHTML("beforeend", '<button class="vpill lin" data-bxerr>Só os que errei</button>');
       main.onclick = function (ev) {
         var fe = ev.target.closest("[data-bxerr]"); if (fe) { var on_ = fe.classList.toggle("on"); fe.textContent = on_ ? "Mostrar todos" : "Só os que errei"; main.querySelectorAll(".bx-l .exq").forEach(function (li) { li.hidden = on_ && !li.classList.contains("errou"); }); main.querySelectorAll(".bx-aula").forEach(function (sc) { sc.hidden = on_ && !sc.querySelector(".exq.errou"); }); return; }
@@ -1584,7 +1765,7 @@
     }).catch(erro);
   }
   function modIni(c, i) { return C[c].modulos[modDe(c, i)].ini; }
-  function bxConta(b, tot) { var rs = (LS().bex || {})[b.k] || {}, n = Object.keys(rs).length, el = document.getElementById("bx-n"); if (el) el.innerHTML = n + "<small>/" + tot + "</small>"; var br = document.getElementById("bx-bar"); if (br) br.style.width = (tot ? Math.round(100 * n / tot) : 0) + "%"; }
+  function bxConta(b, tot) { var rs = (LS().bex || {})[b.k] || {}, n = main.querySelector(".bx-l") ? main.querySelectorAll(".bx-l .exq.fez, .bx-l .exq.errou").length : Object.keys(rs).length, el = document.getElementById("bx-n"); if (el) el.innerHTML = n + "<small>/" + tot + "</small>"; var br = document.getElementById("bx-bar"); if (br) br.style.width = (tot ? Math.round(100 * n / tot) : 0) + "%"; }
   function treinaBloco(k) {
     var b = blocos().filter(function (x) { return x.k === k; })[0]; if (!b) return;
     banco().then(function (bb) {
@@ -1595,9 +1776,55 @@
     }).catch(erro);
   }
 
+  // ---------- 19/12 (V25): página de acesso: login com Google + planos e valores (preços de lançamento; pagamento ainda não ativo)
+  var GSVG = '<svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg>';
+  function acesso() {
+    trilha([["Início", R], ["Entrar e planos"]]);
+    var na = DISC.length, nl = ORD.reduce(function (s, c) { return s + C[c].aulas.length; }, 0), nex = 1386;
+    var ok = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var li = function (L) { return "<ul>" + L.map(function (t) { return "<li>" + ok + "<span>" + t + "</span></li>"; }).join("") + "</ul>"; };
+    var cta = eu ? '<a class="vpill ac-go" href="' + R + '">Ir para a plataforma ' + ICV.seta + "</a>" : '<button class="bt bt-g ac-g" data-entrar>' + GSVG + "Entrar com Google</button>";
+    var h = '<section class="ac-hero"><div class="ac-hero-t"><p class="vk">Monitoria Exatas · Estrela Negra</p><h1>Física, matemática e astronomia, <em>do básico ao fim da graduação</em></h1>'
+      + "<p>Aulas curtas com texto, exemplo resolvido, exercício com correção na hora e teste rápido. Você entra com a sua conta Google, sem senha nova, e o progresso fica salvo em qualquer aparelho.</p>"
+      + '<div class="ac-cta">' + cta + '<a class="vpill lin" href="#planos">Ver planos e valores</a></div>'
+      + (eu ? '<p class="ac-eu">Você está conectado como <b>' + esc(eu.displayName || eu.email || "aluno") + "</b>.</p>" : '<p class="ac-eu">Só usamos seu nome e foto para o ranking da turma. Dá para apagar tudo depois.</p>') + "</div>"
+      + '<ul class="ac-n"><li><b>' + na + "</b><span>disciplinas</span></li><li><b>" + nl + "</b><span>aulas</span></li><li><b>" + nex.toLocaleString("pt-BR") + '</b><span>exercícios com correção</span></li><li><b>3</b><span>áreas</span></li></ul></section>';
+    h += '<section class="ac-planos" id="planos"><div class="ac-cab"><div><p class="vk">Planos</p><h2>Escolha como estudar</h2><p>Preços de lançamento. Na versão de teste está tudo liberado de graça; a cobrança só começa quando a plataforma sair do teste.</p></div>'
+      + '<div class="ac-per" role="radiogroup" aria-label="Período"><button role="radio" aria-checked="false" data-acp="m">Mensal</button><button role="radio" aria-checked="true" class="on" data-acp="a">Anual <small>−33%</small></button></div></div>';
+    h += '<div class="ac-g">'
+      + '<article class="ac-p"><p class="ac-k">Grátis</p><p class="ac-v"><b>R$ 0</b></p><p class="ac-s">Para conhecer a plataforma.</p>' + li(["A 1ª aula de cada disciplina", "Exercícios com correção nessas aulas", "Ranking e conquistas", "Flashcards do dia"]) + (eu ? '<a class="vpill lin" href="' + R + '">Continuar grátis</a>' : '<button class="vpill lin" data-entrar>Começar grátis</button>') + "</article>"
+      + '<article class="ac-p ac-dest"><span class="ac-tag">Mais escolhido</span><p class="ac-k">Estudante</p><p class="ac-v" data-acv="24,90|16,58"><b>R$ <span>16,58</span></b><small>/mês</small></p><p class="ac-s" data-acs="cobrado por mês, cancele quando quiser|R$ 199 por ano, à vista ou em até 12×">R$ 199 por ano, à vista ou em até 12×</p>'
+      + li(["Todas as " + nl + " aulas e disciplinas", "Todos os exercícios, com gráfico de desempenho", "Simulados, trilhas e plano de estudos", "Laboratório com simuladores", "Certificado por disciplina"]) + '<button class="vpill" data-assinar="estudante">Assinar</button></article>'
+      + '<article class="ac-p"><p class="ac-k">Estudante de escola pública</p><p class="ac-v" data-acv="12,45|8,25"><b>R$ <span>8,25</span></b><small>/mês</small></p><p class="ac-s" data-acs="metade do preço, cobrado por mês|R$ 99 por ano, metade do preço">R$ 99 por ano, metade do preço</p>'
+      + li(["Tudo do plano Estudante", "Para quem estuda em escola ou universidade pública, ou tem ProUni ou Fies", "Comprovante de matrícula uma vez por ano"]) + '<button class="vpill lin" data-assinar="publica">Pedir o desconto</button></article>'
+      + "</div></section>";
+    h += '<section class="ac-esc"><div class="ac-esc-t"><p class="vk">Escolas e cursinhos</p><h2>Assine para os seus alunos</h2><p>A escola compra as vagas e cada aluno entra com o Google da escola ou o próprio. O professor acompanha a turma num painel só.</p>'
+      + li(["Painel do professor com turmas, progresso e assuntos fracos", "Listas e simulados montados a partir do banco de exercícios", "Relatório mensal por turma para a coordenação", "Acesso de professores incluso, sem custo extra"]) + "</div>"
+      + '<div class="ac-esc-f"><table class="ac-tb"><thead><tr><th>Alunos</th><th>Por aluno / mês</th></tr></thead><tbody>'
+      + "<tr><td>30 a 199</td><td><b>R$ 7,90</b></td></tr><tr><td>200 a 999</td><td><b>R$ 5,90</b></td></tr><tr><td>1.000 ou mais, redes e prefeituras</td><td><b>sob consulta</b></td></tr></tbody></table>"
+      + '<p class="ac-tb-n">Plano anual, cobrado por boleto ou nota fiscal. Escolas públicas têm 40% de desconto.</p><button class="vpill" data-assinar="escola">Quero para a minha escola</button></div></section>';
+    h += '<section class="ac-faq"><p class="vk">Dúvidas</p><h2>Perguntas frequentes</h2>' + [
+      ["Por que entrar com o Google?", "É mais rápido e seguro: você não cria senha nova, e o seu progresso (aulas, exercícios, conquistas) fica salvo na sua conta e aparece em qualquer aparelho."],
+      ["Já posso pagar?", "Ainda não. Na versão de teste tudo está liberado de graça. Quando a cobrança começar, quem já estuda aqui recebe o preço de lançamento."],
+      ["Posso cancelar quando quiser?", "Sim. No mensal você cancela a qualquer momento; no anual, o acesso continua até o fim do período pago."],
+      ["Como funciona o desconto de escola pública?", "Você envia o comprovante de matrícula (escola, universidade pública, ProUni ou Fies) uma vez por ano e paga metade do preço."],
+      ["Os exercícios têm correção?", "Têm. Você digita a resposta, a plataforma confere na hora, mostra o gabarito e a resolução, e soma os acertos e erros no seu desempenho."]
+    ].map(function (q) { return "<details><summary>" + q[0] + "</summary><p>" + q[1] + "</p></details>"; }).join("") + "</section>";
+    main.innerHTML = h;
+    main.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-acp]");
+      if (b) { var an = b.getAttribute("data-acp") === "a"; main.querySelectorAll("[data-acp]").forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); });
+        main.querySelectorAll("[data-acv]").forEach(function (v) { v.querySelector("span").textContent = v.getAttribute("data-acv").split("|")[an ? 1 : 0]; });
+        main.querySelectorAll("[data-acs]").forEach(function (v) { v.textContent = v.getAttribute("data-acs").split("|")[an ? 1 : 0]; }); return; }
+      b = e.target.closest("[data-assinar]");
+      if (b) toast(b.getAttribute("data-assinar") === "escola" ? "Anotado! O contato com escolas abre junto com a cobrança. Por enquanto a turma pode usar tudo de graça." : "A cobrança ainda não está ativa: na versão de teste está tudo liberado.");
+    });
+    // sem cartão de resumo aqui: a página já é uma vitrine
+  }
   function desenha() {
     desenhaBarra();
     var grid = document.querySelector(".pt-grid");
+    if (PG === "acesso") { lado.innerHTML = ""; grid.classList.add("so"); acesso(); navCelular(); return; }
     if (!eu) { lado.innerHTML = ""; grid.classList.add("so"); trilha([["Entrar"]]); return gate(); }
     if (PG === "aula") grid.classList.remove("so");
     ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, trilhas: trilhas, desempenho: desempenho, questoes: questoes, exercicios: exercicios, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, laboratorio: laboratorio, conquistas: conquistas, glossario: glossario, certificado: certificado, formulario: formulario }[PG] || inicio)();

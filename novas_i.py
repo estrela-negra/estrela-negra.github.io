@@ -47,12 +47,14 @@ def _pt_tex_tudo():
     print("plataforma-teste: %d fórmulas TeX renderizadas com KaTeX" % len(pend))
 import copy
 _PT_EX = {}
+_PT_AK = {}
 _PT_CRU = {}  # questões e cards com o TeX cru: o banco.json fica leve e o KaTeX desenha no navegador (Questões e Flashcards)
 for _c, _x in PT_PLANO.items():
     _n = 0
     for _m in _x["modulos"]:
         for _a in _m["aulas"]:
             if "id" not in _a: _n += 1  # 16/12: aula nova inserida no meio tem "id" fixo no JSON; as demais mantêm a numeração antiga (chave estável do progresso)
+            _PT_AK[id(_a)] = "%s-%d" % (_c, _a.get("id", _n))  # 19/12 (V25): chave estável da aula para os exercícios corrigidos
             if _a.get("exercicios"): _PT_EX["%s-%d" % (_c, _a.get("id", _n))] = copy.deepcopy(_a["exercicios"])  # 17/12: página Exercícios (blocos por tema)
             if _a.get("questoes") or _a.get("cards"): _PT_CRU["%s-%d" % (_c, _a.get("id", _n))] = copy.deepcopy({"q": _a.get("questoes", []), "cards": _a.get("cards", [])})
 _pt_tex_tudo()
@@ -87,11 +89,11 @@ _PT_ICO = {  # ícones de traço (24 × 24)
     "disciplinas": "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4", "questoes": "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z",
     "flashcards": "M3 7h13v13H3zM8 4h13v13", "exercicios": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 16.5h7M16.5 13v7", "laboratorio": "M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10", "bibliografia": "M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.8-1 3.2 15.4-3.8.9z", "cursos": "M3 7h18l-2 13H5zM8 7a4 4 0 0 1 8 0",
     "trilhas": "M5 18l5-7 4 4 5-9M5 18h.01M10 11h.01M14 15h.01M19 6h.01", "desempenho": "M4 20V10M10 20V4M16 20v-7M22 20H2",
-    "glossario": "M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM18 20h2V8M8 9h6M8 13h4"}  # 16/12: Fórmulas e conceitos
+    "glossario": "M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM18 20h2V8M8 9h6M8 13h4", "acesso": "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"}  # 16/12: Fórmulas e conceitos
 _PT_NAV = (("Início", (("inicio", "", "Resumo"), ("desempenho", "desempenho/", "Meu desempenho"), ("ranking", "ranking/", "Ranking"), ("conquistas", "conquistas/", "Conquistas"))),
            ("Estudo", (("disciplinas", "disciplinas/", "Aulas e disciplinas"), ("exercicios", "exercicios/", "Exercícios"), ("questoes", "questoes/", "Simulados"), ("trilhas", "trilhas/", "Trilhas"), ("plano", "plano/", "Plano de estudos"),
                        ("flashcards", "flashcards/", "Flashcards"), ("laboratorio", "laboratorio/", "Laboratório"), ("glossario", "glossario/", "Fórmulas e conceitos"), ("bibliografia", "bibliografia/", "Bibliografia"))),
-           ("Loja", (("cursos", "cursos/", "Cursos"),)))
+           ("Loja", (("cursos", "cursos/", "Cursos"), ("acesso", "acesso/", "Planos e acesso"))))  # 19/12 (V25): página de login + planos
 
 def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     """Casca comum: menu do site (cabeca) + barra da plataforma no topo escuro (marca, abas, luz e avatar) + área branca + rodapé do site.
@@ -140,7 +142,7 @@ def _pt_materia(a):
     if a.get("erros"):
         h.append('<div class="box er"><span class="rot">Erros comuns</span><ul>%s</ul></div>' % "".join("<li>%s</li>" % x for x in a["erros"]))
     if a.get("exercicios"):
-        h.append('<div class="box exr"><span class="rot">Exercícios</span>%s</div>' % "".join('<div class="exq"><span class="nv">%s</span><p>%s</p><details><summary>Ver resposta</summary><p>%s</p></details></div>' % (e(x.get("nivel", "")), x["q"], x["r"]) for x in a["exercicios"]))
+        h.append('<div class="box exr"><span class="rot">Exercícios</span>%s</div>' % "".join('<div class="exq" data-exk="%s-%d" data-gab="%s"><span class="nv">%s</span><p>%s</p><details><summary>Ver resposta</summary><p>%s</p></details></div>' % (_PT_AK.get(id(a), ""), j, e(json.dumps(x.get("gab") or {"t": "aberta"}, ensure_ascii=False)), e(x.get("nivel", "")), x["q"], x["r"]) for j, x in enumerate(a["exercicios"])))
     h.append('<div id="pt-quiz"></div><div id="pt-cards"></div>')
     h.append(_pt_refs(a) + '</article></template>')
     h.append('<script type="application/json" id="pt-dados">%s</script>' % json.dumps({"q": a.get("questoes", []), "cards": a.get("cards", [])}, ensure_ascii=False).replace("</", "<\\/"))
@@ -155,7 +157,7 @@ def _pt_refs(a):
         if r.get("url"): t = '<a href="%s" target="_blank" rel="noopener">%s<span class="ext" aria-hidden="true">↗</span></a>' % (e(r["url"]), t)
         li.append('<li><span class="rt rt-%s">%s</span><span>%s</span></li>' % (e(r.get("tipo", "livro")), _PT_TIPO.get(r.get("tipo"), "Livro"), t))
     return ('<section class="box refs" id="referencias"><span class="rot">Referências</span>' + ('<p class="le-p"><b>Leitura principal.</b> %s</p>' % e(a["le"]) if a.get("le") else "")
-            + ('<ol>%s</ol>' % "".join(li) if li else "") + '<a class="refs-b" href="../../../bibliografia/">Ver toda a bibliografia →</a></section>')
+            + ('<ol>%s</ol>' % "".join(li) if li else "") + '<a class="refs-b" href="../../../bibliografia/">Livros-texto de todas as áreas →</a></section>')
 
 def _pt_plano_md():
     L = ["# Plano de aulas · Monitoria Exatas do Estrela Negra (versão de teste)", "",
@@ -207,9 +209,9 @@ def _pt_formulario(m, c, ini):
             f.append('<section class="fo-a" id="f-%d" data-t="%s">%s<div class="fo-g">%s</div></section>' % (k + 1, e(nz(a["t"])), cab, "".join(
                 '<div class="fo-c" data-q="%s">%s<small>%s</small></div>' % (e(nz(q.get("d", ""))), ('<div class="fx-f">%s</div>' if "katex" in q["f"] else '<span class="f">%s</span>') % q["f"], q.get("d", "")) for q in a["formulas"])))
         li = []
-        for q in a.get("exercicios", []):
+        for j, q in enumerate(a.get("exercicios", [])):
             n_ex += 1
-            li.append('<li class="exq" data-nv="%s"><span class="fo-xn">%d</span><div><span class="nv">%s</span><p>%s</p><details><summary>Ver resposta</summary><p>%s</p></details></div></li>' % (nv(q.get("nivel", "")), n_ex, e(q.get("nivel", "")), q["q"], q["r"]))
+            li.append('<li class="exq" data-nv="%s" data-exk="%s-%d" data-gab="%s"><span class="fo-xn">%d</span><div><span class="nv">%s</span><p>%s</p><details><summary>Ver resposta</summary><p>%s</p></details></div></li>' % (nv(q.get("nivel", "")), _PT_AK.get(id(a), ""), j, e(json.dumps(q.get("gab") or {"t": "aberta"}, ensure_ascii=False)), n_ex, e(q.get("nivel", "")), q["q"], q["r"]))
         if li: x.append('<section class="fo-xa" id="x-%d">%s<ol class="fo-l">%s</ol></section>' % (k + 1, cab, "".join(li)))
     return ('<template id="pt-materia"><div class="fo2"><aside class="fo-ind" id="fo-ind"></aside><article class="materia fo">'
             '<section id="formulario" class="fo-sec"><h2 class="fo-imp">Formulário</h2>%s<p class="vazio fo-nada" hidden>Nenhuma fórmula com essa palavra.</p></section>'
@@ -232,6 +234,7 @@ def plataforma_teste():
     grava("", _pt_pagina("inicio", "", "../", "Início", "inicio"))
     grava("disciplinas/", _pt_pagina("disciplinas", "../", "../../", "Aulas e disciplinas", "disciplinas"))
     grava("cursos/", _pt_pagina("cursos", "../", "../../", "Cursos", "cursos"))
+    grava("acesso/", _pt_pagina("acesso", "../", "../../", "Entrar e planos", "acesso"))  # 19/12 (V25): login com Google + planos e valores
     grava("plano/", _pt_pagina("plano", "../", "../../", "Plano de estudos", "plano"))
     grava("questoes/", _pt_pagina("questoes", "../", "../../", "Simulados", "questoes"))
     grava("flashcards/", _pt_pagina("flashcards", "../", "../../", "Flashcards", "flashcards"))

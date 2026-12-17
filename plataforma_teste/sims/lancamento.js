@@ -38,14 +38,15 @@
     }
     function dpi(c, h) { var r = window.devicePixelRatio || 1, w = c.clientWidth; c.width = w * r; c.height = h * r; c.style.height = h + "px"; c.getContext("2d").setTransform(r, 0, 0, r, 0, 0); return { w: w, h: h }; }
     function desenha(ate) {
+      if (cv.clientWidth < 120) { clearTimeout(desenha.t); desenha.t = setTimeout(function () { desenha(ate); }, 400); return; }  // 19/12: canvas escondido (passo fechado) = largura 0 e escala negativa, que travava a grade; espera aparecer
       var S = dpi(cv, Math.max(260, Math.min(420, cv.clientWidth * 0.52))), E = escala(), m = { l: 44, r: 16, t: 16, b: 32 };
       var W = S.w - m.l - m.r, H = S.h - m.t - m.b, u = Math.min(W / E.mx, H / E.my), X = function (x) { return m.l + x * u; }, Y = function (y) { return S.h - m.b - y * u; };
       cx.clearRect(0, 0, S.w, S.h);
       // grade
       var passo = [1, 2, 5, 10, 20, 50, 100, 200, 500].filter(function (p) { return p * u > 46; })[0] || 1000;
       cx.font = "11px 'Space Grotesk',sans-serif"; cx.fillStyle = "#6E6A78"; cx.strokeStyle = "rgba(255,255,255,.06)"; cx.lineWidth = 1;
-      for (var gxv = 0; X(gxv) < S.w - m.r; gxv += passo) { cx.beginPath(); cx.moveTo(X(gxv), Y(0)); cx.lineTo(X(gxv), m.t); cx.stroke(); cx.fillText(gxv + "", X(gxv) - 4, S.h - 12); }
-      for (var gyv = passo; Y(gyv) > m.t; gyv += passo) { cx.beginPath(); cx.moveTo(m.l, Y(gyv)); cx.lineTo(S.w - m.r, Y(gyv)); cx.stroke(); cx.fillText(gyv + "", 10, Y(gyv) + 4); }
+      for (var gxv = 0, gn = 0; X(gxv) < S.w - m.r && gn++ < 200; gxv += passo) { cx.beginPath(); cx.moveTo(X(gxv), Y(0)); cx.lineTo(X(gxv), m.t); cx.stroke(); cx.fillText(gxv + "", X(gxv) - 4, S.h - 12); }
+      for (var gyv = passo, gm = 0; Y(gyv) > m.t && gm++ < 200; gyv += passo) { cx.beginPath(); cx.moveTo(m.l, Y(gyv)); cx.lineTo(S.w - m.r, Y(gyv)); cx.stroke(); cx.fillText(gyv + "", 10, Y(gyv) + 4); }
       cx.strokeStyle = "rgba(255,255,255,.35)"; cx.beginPath(); cx.moveTo(m.l, Y(0)); cx.lineTo(S.w - m.r, Y(0)); cx.stroke();
       cx.fillText("m", S.w - m.r - 10, Y(0) - 6);
       // plataforma de lançamento

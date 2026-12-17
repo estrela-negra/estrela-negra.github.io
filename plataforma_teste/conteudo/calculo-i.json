@@ -87,17 +87,37 @@
     {
      "nivel": "fácil",
      "q": "Calcule \\(\\lim_{x\\to3}\\frac{x^2-9}{x-3}\\).",
-     "r": "Fatorando, \\(\\frac{(x-3)(x+3)}{x-3}=x+3\\). O limite é \\(3+3=6\\)."
+     "r": "Fatorando, \\(\\frac{(x-3)(x+3)}{x-3}=x+3\\). O limite é \\(3+3=6\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6.0
+      ],
+      "u": "",
+      "dica": "limite"
+     }
     },
     {
      "nivel": "médio",
      "q": "Calcule \\(\\lim_{x\\to\\infty}\\frac{3x^2-x}{2x^2+5}\\) e \\(\\lim_{x\\to0}\\frac{\\operatorname{sen}(5x)}{2x}\\).",
-     "r": "O primeiro: divida tudo por \\(x^2\\), fica \\(\\frac{3-1/x}{2+5/x^2}\\to\\frac32\\). O segundo: \\(\\frac{\\operatorname{sen}(5x)}{2x}=\\frac52\\cdot\\frac{\\operatorname{sen}(5x)}{5x}\\to\\frac52\\cdot1=\\frac52\\)."
+     "r": "O primeiro: divida tudo por \\(x^2\\), fica \\(\\frac{3-1/x}{2+5/x^2}\\to\\frac32\\). O segundo: \\(\\frac{\\operatorname{sen}(5x)}{2x}=\\frac52\\cdot\\frac{\\operatorname{sen}(5x)}{5x}\\to\\frac52\\cdot1=\\frac52\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.5,
+       2.5
+      ],
+      "u": "",
+      "dica": "os dois limites, separados por ;"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Mostre que \\(f(x)=x^3+x-1\\) tem uma raiz em \\((0,1)\\) e, com dois passos de bisseção, localize-a num intervalo de comprimento \\(1/4\\).",
-     "r": "\\(f\\) é polinômio, logo contínua. \\(f(0)=-1\\lt0\\) e \\(f(1)=1\\gt0\\), então pelo TVI há raiz em \\((0,1)\\). Passo 1: ponto médio \\(0{,}5\\): \\(f(0{,}5)=0{,}125+0{,}5-1=-0{,}375\\lt0\\), a raiz está em \\((0{,}5;\\ 1)\\). Passo 2: ponto médio \\(0{,}75\\): \\(f(0{,}75)=0{,}4219+0{,}75-1=0{,}1719\\gt0\\), a raiz está em \\((0{,}5;\\ 0{,}75)\\), de comprimento \\(0{,}25\\)."
+     "r": "\\(f\\) é polinômio, logo contínua. \\(f(0)=-1\\lt0\\) e \\(f(1)=1\\gt0\\), então pelo TVI há raiz em \\((0,1)\\). Passo 1: ponto médio \\(0{,}5\\): \\(f(0{,}5)=0{,}125+0{,}5-1=-0{,}375\\lt0\\), a raiz está em \\((0{,}5;\\ 1)\\). Passo 2: ponto médio \\(0{,}75\\): \\(f(0{,}75)=0{,}4219+0{,}75-1=0{,}1719\\gt0\\), a raiz está em \\((0{,}5;\\ 0{,}75)\\), de comprimento \\(0{,}25\\).",
+     "gab": {
+      "t": "aberta"
+     }
     }
    ],
    "questoes": [
@@ -295,17 +315,41 @@
     {
      "nivel": "fácil",
      "q": "Derive \\(f(x)=4x^3-2x+7\\).",
-     "r": "\\(f'(x)=12x^2-2\\)."
+     "r": "\\(f'(x)=12x^2-2\\).",
+     "gab": {
+      "t": "expr",
+      "v": "12*x^2 - 2",
+      "var": "x",
+      "dica": "f'(x) em função de x"
+     }
     },
     {
      "nivel": "médio",
      "q": "Derive \\(y=\\frac{\\operatorname{sen}(x^2)}{x}\\).",
-     "r": "Quociente com \\(u=\\operatorname{sen}(x^2)\\) e \\(v=x\\). Pela cadeia, \\(u'=2x\\cos(x^2)\\) e \\(v'=1\\). Então \\(y'=\\frac{2x\\cos(x^2)\\cdot x-\\operatorname{sen}(x^2)}{x^2}=\\frac{2x^2\\cos(x^2)-\\operatorname{sen}(x^2)}{x^2}\\)."
+     "r": "Quociente com \\(u=\\operatorname{sen}(x^2)\\) e \\(v=x\\). Pela cadeia, \\(u'=2x\\cos(x^2)\\) e \\(v'=1\\). Então \\(y'=\\frac{2x\\cos(x^2)\\cdot x-\\operatorname{sen}(x^2)}{x^2}=\\frac{2x^2\\cos(x^2)-\\operatorname{sen}(x^2)}{x^2}\\).",
+     "gab": {
+      "t": "expr",
+      "v": "(2*x^2*cos(x^2) - sin(x^2))/x^2",
+      "var": "x",
+      "dica": "y'(x) em função de x"
+     }
     },
     {
      "nivel": "difícil",
      "q": "A posição de uma partícula é \\(s(t)=t^3-6t^2+9t\\). Determine quando ela para, onde está nesses instantes e qual a aceleração neles.",
-     "r": "\\(v(t)=3t^2-12t+9=3(t-1)(t-3)=0\\) em \\(t=1\\,\\mathrm{s}\\) e \\(t=3\\,\\mathrm{s}\\). Posições: \\(s(1)=1-6+9=4\\,\\mathrm{m}\\) e \\(s(3)=27-54+27=0\\,\\mathrm{m}\\). Aceleração: \\(a(t)=6t-12\\), então \\(a(1)=-6\\,\\mathrm{m/s^2}\\) e \\(a(3)=+6\\,\\mathrm{m/s^2}\\)."
+     "r": "\\(v(t)=3t^2-12t+9=3(t-1)(t-3)=0\\) em \\(t=1\\,\\mathrm{s}\\) e \\(t=3\\,\\mathrm{s}\\). Posições: \\(s(1)=1-6+9=4\\,\\mathrm{m}\\) e \\(s(3)=27-54+27=0\\,\\mathrm{m}\\). Aceleração: \\(a(t)=6t-12\\), então \\(a(1)=-6\\,\\mathrm{m/s^2}\\) e \\(a(3)=+6\\,\\mathrm{m/s^2}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.0,
+       3.0,
+       4.0,
+       -6.0,
+       6.0
+      ],
+      "u": "",
+      "dica": "t1;t2 (s); s(t1) (m); a(t1);a(t2)"
+     }
     }
    ],
    "questoes": [
@@ -503,17 +547,43 @@
     {
      "nivel": "fácil",
      "q": "Encontre o ponto crítico de \\(f(x)=x^2-6x+1\\) e classifique-o.",
-     "r": "\\(f'(x)=2x-6=0\\Rightarrow x=3\\). \\(f''=2\\gt0\\), então é um mínimo local, com \\(f(3)=9-18+1=-8\\)."
+     "r": "\\(f'(x)=2x-6=0\\Rightarrow x=3\\). \\(f''=2\\gt0\\), então é um mínimo local, com \\(f(3)=9-18+1=-8\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.0
+      ],
+      "u": "",
+      "dica": "x do ponto crítico"
+     }
     },
     {
      "nivel": "médio",
      "q": "Encontre e classifique os pontos críticos de \\(f(x)=x^3-3x\\).",
-     "r": "\\(f'(x)=3x^2-3=0\\Rightarrow x=\\pm1\\). \\(f''(x)=6x\\). Em \\(x=-1\\), \\(f''=-6\\lt0\\): máximo local com \\(f(-1)=2\\). Em \\(x=1\\), \\(f''=6\\gt0\\): mínimo local com \\(f(1)=-2\\)."
+     "r": "\\(f'(x)=3x^2-3=0\\Rightarrow x=\\pm1\\). \\(f''(x)=6x\\). Em \\(x=-1\\), \\(f''=-6\\lt0\\): máximo local com \\(f(-1)=2\\). Em \\(x=1\\), \\(f''=6\\gt0\\): mínimo local com \\(f(1)=-2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1.0,
+       1.0
+      ],
+      "u": "",
+      "dica": "os dois x críticos, separados por ;"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Qual a lata cilíndrica de 1 litro (\\(1\\,000\\,\\mathrm{cm^3}\\)) de menor área total? Dê \\(r\\) e \\(h\\).",
-     "r": "\\(V=\\pi r^2h=1\\,000\\Rightarrow h=\\frac{1\\,000}{\\pi r^2}\\). \\(A=2\\pi r^2+2\\pi rh=2\\pi r^2+\\frac{2\\,000}{r}\\). \\(A'=4\\pi r-\\frac{2\\,000}{r^2}=0\\Rightarrow r^3=\\frac{500}{\\pi}\\approx159{,}2\\Rightarrow r\\approx5{,}42\\,\\mathrm{cm}\\). Então \\(h=\\frac{1\\,000}{\\pi r^2}\\approx10{,}84\\,\\mathrm{cm}=2r\\). \\(A''=4\\pi+\\frac{4\\,000}{r^3}\\gt0\\), então é mínimo."
+     "r": "\\(V=\\pi r^2h=1\\,000\\Rightarrow h=\\frac{1\\,000}{\\pi r^2}\\). \\(A=2\\pi r^2+2\\pi rh=2\\pi r^2+\\frac{2\\,000}{r}\\). \\(A'=4\\pi r-\\frac{2\\,000}{r^2}=0\\Rightarrow r^3=\\frac{500}{\\pi}\\approx159{,}2\\Rightarrow r\\approx5{,}42\\,\\mathrm{cm}\\). Então \\(h=\\frac{1\\,000}{\\pi r^2}\\approx10{,}84\\,\\mathrm{cm}=2r\\). \\(A''=4\\pi+\\frac{4\\,000}{r^3}\\gt0\\), então é mínimo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       5.41926070139289,
+       10.838521402785782
+      ],
+      "u": "cm",
+      "dica": "r e h, separados por ;"
+     }
     }
    ],
    "questoes": [
@@ -716,17 +786,36 @@
     {
      "nivel": "fácil",
      "q": "Calcule \\(\\lim_{x\\to0}\\frac{\\operatorname{sen}(3x)}{x}\\).",
-     "r": "\\(0/0\\). L'Hôpital: \\(\\lim\\frac{3\\cos(3x)}{1}=3\\)."
+     "r": "\\(0/0\\). L'Hôpital: \\(\\lim\\frac{3\\cos(3x)}{1}=3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.0
+      ],
+      "u": "",
+      "dica": "limite"
+     }
     },
     {
      "nivel": "médio",
      "q": "Calcule \\(\\lim_{x\\to\\infty}\\frac{\\ln x}{\\sqrt x}\\).",
-     "r": "\\(\\infty/\\infty\\). L'Hôpital: \\(\\frac{1/x}{1/(2\\sqrt x)}=\\frac{2}{\\sqrt x}\\to0\\). O logaritmo perde para qualquer potência positiva."
+     "r": "\\(\\infty/\\infty\\). L'Hôpital: \\(\\frac{1/x}{1/(2\\sqrt x)}=\\frac{2}{\\sqrt x}\\to0\\). O logaritmo perde para qualquer potência positiva.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.0
+      ],
+      "u": "",
+      "dica": "limite"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Esboce \\(f(x)=x^3-3x^2\\): extremos, inflexão e raízes.",
-     "r": "\\(f'=3x(x-2)\\): máximo local em \\((0,0)\\), mínimo local em \\((2,-4)\\). \\(f''=6x-6\\): inflexão em \\((1,-2)\\). Raízes: \\(x=0\\) (dupla, o gráfico tangencia o eixo) e \\(x=3\\). \\(f\\to+\\infty\\) quando \\(x\\to+\\infty\\) e \\(f\\to-\\infty\\) quando \\(x\\to-\\infty\\)."
+     "r": "\\(f'=3x(x-2)\\): máximo local em \\((0,0)\\), mínimo local em \\((2,-4)\\). \\(f''=6x-6\\): inflexão em \\((1,-2)\\). Raízes: \\(x=0\\) (dupla, o gráfico tangencia o eixo) e \\(x=3\\). \\(f\\to+\\infty\\) quando \\(x\\to+\\infty\\) e \\(f\\to-\\infty\\) quando \\(x\\to-\\infty\\).",
+     "gab": {
+      "t": "aberta"
+     }
     }
    ],
    "questoes": [
@@ -929,17 +1018,38 @@
     {
      "nivel": "fácil",
      "q": "Calcule \\(\\int(4x^3+2)\\,dx\\).",
-     "r": "\\(\\int4x^3\\,dx=x^4\\) e \\(\\int2\\,dx=2x\\). Resposta: \\(x^4+2x+C\\)."
+     "r": "\\(\\int4x^3\\,dx=x^4\\) e \\(\\int2\\,dx=2x\\). Resposta: \\(x^4+2x+C\\).",
+     "gab": {
+      "t": "expr",
+      "v": "x^4 + 2*x",
+      "var": "x",
+      "dica": "primitiva em x",
+      "const": true
+     }
     },
     {
      "nivel": "médio",
      "q": "Calcule \\(\\int_0^1 2x\\,e^{x^2}dx\\).",
-     "r": "Faça \\(u=x^2\\), \\(du=2x\\,dx\\); os limites ficam \\(u\\) de 0 a 1. A integral vira \\(\\int_0^1e^u\\,du=e-1\\approx1{,}718\\)."
+     "r": "Faça \\(u=x^2\\), \\(du=2x\\,dx\\); os limites ficam \\(u\\) de 0 a 1. A integral vira \\(\\int_0^1e^u\\,du=e-1\\approx1{,}718\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.718281828459045
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Seja \\(F(x)=\\int_1^{x^2}\\ln t\\,dt\\), com \\(x\\gt0\\). Calcule \\(F'(x)\\).",
-     "r": "Pelo TFC e pela regra da cadeia: \\(F'(x)=\\ln(x^2)\\cdot(x^2)'=2\\ln x\\cdot2x=4x\\ln x\\)."
+     "r": "Pelo TFC e pela regra da cadeia: \\(F'(x)=\\ln(x^2)\\cdot(x^2)'=2\\ln x\\cdot2x=4x\\ln x\\).",
+     "gab": {
+      "t": "expr",
+      "v": "4*x*ln(x)",
+      "var": "x",
+      "dica": "F'(x) em função de x"
+     }
     }
    ],
    "questoes": [
@@ -1143,17 +1253,39 @@
     {
      "nivel": "fácil",
      "q": "Calcule \\(\\int\\cos(3x)\\,dx\\).",
-     "r": "Faça \\(u=3x\\), \\(du=3\\,dx\\). Então \\(\\int\\cos(3x)\\,dx=\\frac13\\int\\cos u\\,du=\\frac{\\operatorname{sen}(3x)}{3}+C\\)."
+     "r": "Faça \\(u=3x\\), \\(du=3\\,dx\\). Então \\(\\int\\cos(3x)\\,dx=\\frac13\\int\\cos u\\,du=\\frac{\\operatorname{sen}(3x)}{3}+C\\).",
+     "gab": {
+      "t": "expr",
+      "v": "sin(3*x)/3",
+      "var": "x",
+      "dica": "primitiva em x",
+      "const": true
+     }
     },
     {
      "nivel": "médio",
      "q": "Calcule \\(\\int_0^1x\\,e^x\\,dx\\).",
-     "r": "Por partes: \\(u=x\\), \\(dv=e^x\\,dx\\), \\(du=dx\\), \\(v=e^x\\). \\(\\int x\\,e^x\\,dx=x\\,e^x-e^x\\). Avaliando de 0 a 1: \\((e-e)-(0-1)=1\\)."
+     "r": "Por partes: \\(u=x\\), \\(dv=e^x\\,dx\\), \\(du=dx\\), \\(v=e^x\\). \\(\\int x\\,e^x\\,dx=x\\,e^x-e^x\\). Avaliando de 0 a 1: \\((e-e)-(0-1)=1\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.0
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Calcule \\(\\int e^x\\cos x\\,dx\\).",
-     "r": "Chame \\(I=\\int e^x\\cos x\\,dx\\). Partes com \\(u=\\cos x\\) e \\(dv=e^x\\,dx\\): \\(I=e^x\\cos x+\\int e^x\\operatorname{sen} x\\,dx\\). Partes de novo, com \\(u=\\operatorname{sen} x\\): \\(\\int e^x\\operatorname{sen} x\\,dx=e^x\\operatorname{sen} x-I\\). Logo \\(I=e^x\\cos x+e^x\\operatorname{sen} x-I\\), então \\(2I=e^x(\\operatorname{sen} x+\\cos x)\\) e \\(I=\\frac{e^x(\\operatorname{sen} x+\\cos x)}{2}+C\\)."
+     "r": "Chame \\(I=\\int e^x\\cos x\\,dx\\). Partes com \\(u=\\cos x\\) e \\(dv=e^x\\,dx\\): \\(I=e^x\\cos x+\\int e^x\\operatorname{sen} x\\,dx\\). Partes de novo, com \\(u=\\operatorname{sen} x\\): \\(\\int e^x\\operatorname{sen} x\\,dx=e^x\\operatorname{sen} x-I\\). Logo \\(I=e^x\\cos x+e^x\\operatorname{sen} x-I\\), então \\(2I=e^x(\\operatorname{sen} x+\\cos x)\\) e \\(I=\\frac{e^x(\\operatorname{sen} x+\\cos x)}{2}+C\\).",
+     "gab": {
+      "t": "expr",
+      "v": "exp(x)*(sin(x)+cos(x))/2",
+      "var": "x",
+      "dica": "primitiva em x",
+      "const": true
+     }
     }
    ],
    "questoes": [
@@ -1345,17 +1477,41 @@
     {
      "nivel": "fácil",
      "q": "Gire a região sob \\(y=\\sqrt x\\), \\(0\\le x\\le4\\), em torno do eixo \\(x\\). Qual o volume?",
-     "r": "Discos: \\(V=\\pi\\int_0^4(\\sqrt x)^2\\,dx=\\pi\\int_0^4x\\,dx=8\\pi\\approx25{,}1\\)."
+     "r": "Discos: \\(V=\\pi\\int_0^4(\\sqrt x)^2\\,dx=\\pi\\int_0^4x\\,dx=8\\pi\\approx25{,}1\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       25.132741228718345
+      ],
+      "u": "",
+      "dica": "volume"
+     }
     },
     {
      "nivel": "médio",
      "q": "Calcule o comprimento de \\(y=\\frac23x^{3/2}\\) de \\(x=0\\) a \\(x=3\\).",
-     "r": "\\(f'=\\sqrt x\\), \\(1+(f')^2=1+x\\). \\(L=\\int_0^3\\sqrt{1+x}\\,dx=\\frac23\\big[(1+x)^{3/2}\\big]_0^3=\\frac23(8-1)=\\frac{14}{3}\\approx4{,}67\\)."
+     "r": "\\(f'=\\sqrt x\\), \\(1+(f')^2=1+x\\). \\(L=\\int_0^3\\sqrt{1+x}\\,dx=\\frac23\\big[(1+x)^{3/2}\\big]_0^3=\\frac23(8-1)=\\frac{14}{3}\\approx4{,}67\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4.666666666666667
+      ],
+      "u": "",
+      "dica": "comprimento"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Uma força de 40 N mantém uma mola esticada 10 cm além do comprimento natural. Qual o trabalho para esticá-la de 10 cm para 20 cm além do natural?",
-     "r": "\\(k=\\frac{40}{0{,}10}=400\\,\\mathrm{N/m}\\). \\(W=\\int_{0{,}1}^{0{,}2}400x\\,dx=200\\,(0{,}2^2-0{,}1^2)=200\\,(0{,}04-0{,}01)=6\\,\\mathrm{J}\\). Note que é mais que o trabalho de 0 a 10 cm (2 J): a mola resiste mais quanto mais esticada."
+     "r": "\\(k=\\frac{40}{0{,}10}=400\\,\\mathrm{N/m}\\). \\(W=\\int_{0{,}1}^{0{,}2}400x\\,dx=200\\,(0{,}2^2-0{,}1^2)=200\\,(0{,}04-0{,}01)=6\\,\\mathrm{J}\\). Note que é mais que o trabalho de 0 a 10 cm (2 J): a mola resiste mais quanto mais esticada.",
+     "gab": {
+      "t": "num",
+      "v": [
+       6.0
+      ],
+      "u": "J",
+      "dica": "trabalho em J"
+     }
     }
    ],
    "questoes": [
@@ -1557,17 +1713,42 @@
     {
      "nivel": "fácil",
      "q": "Calcule \\(\\int_1^\\infty\\frac{dx}{x^3}\\).",
-     "r": "\\(\\lim_{b\\to\\infty}\\left[-\\frac{1}{2x^2}\\right]_1^b=0+\\frac12=\\frac12\\). Confere com \\(\\frac{1}{p-1}\\) para \\(p=3\\)."
+     "r": "\\(\\lim_{b\\to\\infty}\\left[-\\frac{1}{2x^2}\\right]_1^b=0+\\frac12=\\frac12\\). Confere com \\(\\frac{1}{p-1}\\) para \\(p=3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.5
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
     },
     {
      "nivel": "médio",
      "q": "Calcule \\(\\int_0^1\\ln x\\,dx\\).",
-     "r": "Imprópria em 0. Por partes, \\(\\int\\ln x\\,dx=x\\ln x-x\\). \\(\\int_t^1=(0-1)-(t\\ln t-t)\\to-1\\), pois \\(t\\ln t\\to0\\) (L'Hôpital). Resposta: \\(-1\\)."
+     "r": "Imprópria em 0. Por partes, \\(\\int\\ln x\\,dx=x\\ln x-x\\). \\(\\int_t^1=(0-1)-(t\\ln t-t)\\to-1\\), pois \\(t\\ln t\\to0\\) (L'Hôpital). Resposta: \\(-1\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1.0
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
     },
     {
      "nivel": "difícil",
      "q": "Decida se \\(\\int_1^\\infty\\frac{dx}{x\\sqrt{x+1}}\\) converge.",
-     "r": "Para \\(x\\) grande, \\(x\\sqrt{x+1}\\approx x^{3/2}\\). Comparação no limite com \\(g=x^{-3/2}\\): \\(f/g=\\frac{\\sqrt x}{\\sqrt{x+1}}\\to1\\), finito e positivo. Como \\(\\int_1^\\infty x^{-3/2}dx\\) converge (\\(p=3/2\\gt1\\)), a integral converge."
+     "r": "Para \\(x\\) grande, \\(x\\sqrt{x+1}\\approx x^{3/2}\\). Comparação no limite com \\(g=x^{-3/2}\\): \\(f/g=\\frac{\\sqrt x}{\\sqrt{x+1}}\\to1\\), finito e positivo. Como \\(\\int_1^\\infty x^{-3/2}dx\\) converge (\\(p=3/2\\gt1\\)), a integral converge.",
+     "gab": {
+      "t": "txt",
+      "v": [
+       "converge",
+       "sim",
+       "converge."
+      ],
+      "dica": "converge ou diverge"
+     }
     }
    ],
    "questoes": [
