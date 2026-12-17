@@ -757,13 +757,18 @@
     trilha([["Início", R], ["Aulas", R + "disciplinas/"], [ETQ[et].t, R + "disciplinas/?etapa=" + et], [et === "astronomia" ? "Astronomia" : x.area, R + "disciplinas/?etapa=" + et + "&area=" + c], [m.t]]);
     var f = discFeitas(c, MI), prox = 0;
     for (var i = m.ini; i < m.ini + m.n; i++) if (!feita(c, i)) { prox = i; break; }
-    var lista = "";
-    for (var j = m.ini; j < m.ini + m.n; j++) { var a = x.aulas[j - 1], ok = feita(c, j); lista += '<a class="tarefa' + (ok ? " feita" : "") + '" href="' + aulaUrl(c, j) + '"><span class="ok"></span><div><b>' + esc(a[0]) + "</b><small>Aula " + (j - m.ini + 1) + " de " + m.n + " · " + a[1] + " min" + (a[3] ? " · com vídeo" : "") + '</small></div><span class="tag t-aula">' + (ok ? "Feita" : "+" + LUZ_AULA) + "</span></a>"; }
-    var irmas = irm.map(function (d, k) { return '<a class="' + (d.mi === MI ? "on" : "") + '" href="' + discUrl(c, d.mi) + '"><span>' + (k + 1) + "</span>" + esc(d.m.t) + "<i>" + discFeitas(c, d.mi) + "/" + d.m.n + "</i></a>"; }).join("");
-    main.innerHTML = '<div class="a-' + c + '">' + capa(c, MI, true) + '</div><div class="disc-cab a-' + c + '"><div><span class="rot"><i class="dot"></i>' + esc(ETQ[et].t) + " · " + esc(x.area) + " · " + esc(m.nivel) + " · disciplina " + (pos + 1) + " de " + irm.length + "</span><h2>" + esc(m.t) + "</h2><p>" + pl(m.n, "aula") + " · " + esc(x.prof) + " · " + f + " de " + m.n + ' feitas</p><div class="xp"><i style="width:' + Math.round(100 * f / m.n) + '%"></i></div></div>'
-      + '<div class="pt-acoes"><a class="bt" href="' + aulaUrl(c, prox || m.ini) + '">' + (f === m.n ? "Rever a 1ª aula" : f ? "Continuar" : "Começar") + '</a>' + (f === m.n ? '<a class="bt lin" href="' + R + "certificado/?d=" + m.slug + '">Certificado</a>' : "") + '<a class="bt lin" href="' + discUrl(c, MI) + 'formulario/">Formulário e lista</a><a class="bt lin" href="#livros">Livros</a></div></div>'
-      + '<div class="disc-corpo"><section class="card"><h3>Aulas <small>cada uma vale +' + LUZ_AULA + " de luz</small></h3>" + lista + "</section>"
-      + '<div><section class="card"><h3>' + esc(x.area) + " · " + esc(ETQ[et].t) + (et === "escola" ? " <small>Fundamental e Médio</small>" : "") + '</h3><nav class="irmas">' + irmas + '</nav></section><section class="card" id="livros"><h3>Livros indicados <small><a href="' + R + 'bibliografia/#b-' + c + '">ver toda a bibliografia</a></small></h3>' + livros(c) + "</section></div></div>";
+    var lista = "";  // 19/12 (V20): linhas no estilo "Assuntos para revisar": círculo, título e pílula de contorno
+    for (var j = m.ini; j < m.ini + m.n; j++) { var a = x.aulas[j - 1], ok = feita(c, j), st_ = ((LS().aula || {})[ka(c, j)]) || {}, emc = !ok && (st_.passo || st_.lido); lista += '<a class="dl-a' + (ok ? " feita" : "") + (j === prox ? " prox" : "") + '" href="' + aulaUrl(c, j) + '"><span class="dl-c">' + (ok ? "" : j - m.ini + 1) + '</span><span class="dl-t"><b>' + esc(a[0]) + "</b><small>Aula " + (j - m.ini + 1) + " · " + a[1] + " min" + (a[3] ? " · com vídeo" : "") + (ok ? " · feita" : emc ? " · em andamento" : "") + '</small></span><em class="dl-b">' + (ok ? "Rever" : emc ? "Continuar" : j === prox ? "Começar" : "Abrir") + "</em></a>"; }
+    var irmas = irm.map(function (d, k) { var fd = discFeitas(c, d.mi); return '<a class="dl-i' + (d.mi === MI ? " on" : "") + (fd === d.m.n ? " feita" : "") + '" href="' + discUrl(c, d.mi) + '"><span class="dl-c">' + (fd === d.m.n ? "" : k + 1) + '</span><span class="dl-t"><b>' + esc(d.m.t) + "</b><small>" + fd + " de " + d.m.n + " aulas</small></span></a>"; }).join("");
+    var pc = Math.round(100 * f / m.n), pa = prox ? x.aulas[prox - 1] : null;
+    main.innerHTML = '<section class="dl-ban a-' + c + '"><div class="dl-ban-t"><p class="vk">' + esc(ETQ[et].t) + " · " + esc(x.area) + " · " + esc(m.nivel) + " · disciplina " + (pos + 1) + " de " + irm.length + "</p><h1>" + esc(m.t) + '</h1><p class="dl-ban-s">' + pl(m.n, "aula") + " · " + esc(x.prof) + '</p><div class="dl-ban-p"><b>' + f + "<small>/" + m.n + '</small></b><span>aulas feitas</span><span class="vbar"><i style="width:' + pc + '%"></i></span></div>'
+      + '<div class="dl-ban-ac"><a class="vpill dl-go" href="' + aulaUrl(c, prox || m.ini) + '">' + (f === m.n ? "Rever a 1ª aula" : f ? "Continuar: aula " + (prox - m.ini + 1) : "Começar a 1ª aula") + " " + ICV.seta + '</a><a class="vpill lin" href="' + discUrl(c, MI) + 'formulario/">Formulário e lista</a>' + (f === m.n ? '<a class="vpill lin" href="' + R + "certificado/?d=" + m.slug + '">Certificado</a>' : "") + "</div></div>"
+      + '<div class="dl-ban-art">' + tile(c, MI, { w: 168, q: f === m.n ? "✓" : f + "/" + m.n }) + "</div></section>"
+      + '<div class="dl-cards"><section class="dl-k"><div class="vring"><b>' + pc + '<small>%</small></b></div><div><p class="vk">Seu progresso</p><h3>' + (f === m.n ? "Disciplina fechada" : f ? "No caminho" : "Ainda não começou") + "</h3><p>" + (f === m.n ? "Todas as aulas feitas. O certificado já está liberado." : f ? "Faltam " + pl(m.n - f, "aula") + ". Uma por noite fecha a disciplina em " + pl(m.n - f, "noite") + "." : "Cada aula leva uns " + Math.round(x.aulas.slice(m.ini - 1, m.ini - 1 + m.n).reduce(function (t, a) { return t + a[1]; }, 0) / m.n) + " min, com teoria, exemplos, exercícios e teste.") + "</p></div></section>"
+      + (pa ? '<a class="dl-k dl-prox" href="' + aulaUrl(c, prox) + '"><div><p class="vk">Próxima aula</p><h3>' + esc(pa[0]) + "</h3><p>Aula " + (prox - m.ini + 1) + " · " + pa[1] + ' min · teoria, exemplos, exercícios e teste</p></div><em class="vpill">Abrir ' + ICV.seta + "</em></a>" : '<a class="dl-k dl-prox" href="' + R + "certificado/?d=" + m.slug + '"><div><p class="vk">Concluída</p><h3>Ver o certificado</h3><p>Imprima ou salve em PDF.</p></div><em class="vpill">Abrir ' + ICV.seta + "</em></a>")
+      + '<section class="dl-k dl-fix"><p class="vk">Para fixar</p><a href="' + discUrl(c, MI) + 'formulario/">Formulário e lista <span>→</span></a><a href="' + R + "exercicios/?etapa=" + et + "&area=" + c + '">Exercícios por assunto <span>→</span></a><a href="' + R + 'flashcards/">Flashcards <span>→</span></a></section></div>'
+      + '<div class="dl-corpo"><section class="dl-card"><header><h3>Aulas</h3><small>cada uma vale +' + LUZ_AULA + " de luz</small></header>" + lista + "</section>"
+      + '<div class="dl-lado"><section class="dl-card"><header><h3>' + esc(x.area) + " · " + esc(ETQ[et].t) + "</h3></header>" + irmas + '</section><section class="dl-card" id="livros"><header><h3>Livros indicados</h3><small><a href="' + R + 'bibliografia/#b-' + c + '">ver todos</a></small></header>' + livros(c) + "</section></div></div>";
   }
   function aula() {
     var x = C[AC], a = x && x.aulas[AI - 1];
@@ -789,8 +794,69 @@
       + '<div class="lado-links"><a href="' + discUrl(AC, a[2]) + 'formulario/">Formulário e lista da disciplina <span>→</span></a><a href="' + R + 'glossario/">Fórmulas e conceitos <span>→</span></a><a href="' + R + 'disciplinas/">Todas as disciplinas <span>→</span></a><a href="' + discUrl(AC, a[2]) + '#livros">Livros desta área <span>→</span></a><a href="' + R + 'bibliografia/#b-' + AC + '">Bibliografia completa <span>→</span></a></div>';
     sumario();
     var fx = document.getElementById("pt-fixa"); if (fx) fx.remove();
-    aulaExtras();
+    aulaExtras(); etapasAula();
   }
+
+  // 19/12 (V20): a aula vira um caminho em passos (Teoria → Fórmulas → Exemplos → Exercícios → Teste), um de cada vez
+  var PASSOS = [["teoria", "Teoria", "Leia com calma. As figuras e o laboratório mostram a ideia acontecendo."], ["formulas", "Fórmulas", "O resumo do que usar e as pegadinhas que mais derrubam."], ["exemplos", "Exemplos", "Tente resolver no papel antes de abrir a resolução."], ["exercicios", "Exercícios", "Resolva, confira a resposta e diga como foi. Eu guardo para a revisão."], ["teste", "Teste rápido", "Múltipla escolha com correção na hora. Feche aqui e conclua a aula."]];
+  function etapasAula() {
+    var mat = main.querySelector(".materia"); if (!mat || mat.dataset.et) return; mat.dataset.et = 1;
+    var gr = {}; PASSOS.forEach(function (p) { gr[p[0]] = []; });
+    [].slice.call(mat.children).forEach(function (el) {
+      var k = el.matches(".box.fx,.box.er") ? "formulas" : el.matches(".box.ex") ? "exemplos" : el.matches(".box.exr") ? "exercicios" : el.matches("#pt-quiz,#pt-cards") ? "teste" : "teoria";
+      if (k === "teste" && !el.children.length) return; gr[k].push(el);
+    });
+    var L = PASSOS.filter(function (p) { return gr[p[0]].length; }); if (L.length < 2) return;
+    AU_L = L;
+    var nav = '<nav class="au-passos" id="au-passos" aria-label="Passos da aula">' + L.map(function (p, i) { return '<button data-passo="' + i + '"><em>' + (i + 1) + "</em><span><b>" + p[1] + "</b><small>" + auResumo(p[0], gr[p[0]]) + "</small></span></button>"; }).join("") + "</nav>";
+    mat.insertAdjacentHTML("beforebegin", nav);
+    L.forEach(function (p, i) {
+      var sec = document.createElement("section"); sec.className = "au-p au-" + p[0]; sec.setAttribute("data-p", i); sec.hidden = true;
+      sec.innerHTML = '<header class="au-ph"><p class="vk">Passo ' + (i + 1) + " de " + L.length + "</p><h2>" + p[1] + "</h2><p>" + p[2] + "</p></header>";
+      gr[p[0]].forEach(function (el) { sec.appendChild(el); });
+      var nx = L[i + 1], pv = L[i - 1];
+      sec.insertAdjacentHTML("beforeend", '<footer class="au-pf">' + (pv ? '<button class="vpill lin" data-passo="' + (i - 1) + '">← ' + pv[1] + "</button>" : "<span></span>")
+        + (nx ? '<button class="vpill" data-passo="' + (i + 1) + '">Próximo passo: ' + nx[1] + " " + ICV.seta + "</button>" : feita(AC, AI) ? '<span class="vpill lin">✓ Aula concluída</span>' : '<button class="vpill" data-concluir>Concluir a aula · +' + LUZ_AULA + " de luz</button>") + "</footer>");
+      mat.appendChild(sec);
+    });
+    var ac = main.querySelector(".aula-acoes"); if (ac) ac.hidden = true;
+    var st = ((LS().aula || {})[aulaK()]) || {}, hp = (location.hash.match(/^#passo-(\d)/) || [])[1];
+    auMostra(hp ? Math.min(L.length - 1, +hp - 1) : Math.min(L.length - 1, st.passo || 0), true);
+  }
+  var AU_L = null;
+  function auResumo(k, els) {
+    var n = 0; els.forEach(function (el) { n += k === "teoria" ? (el.tagName === "H2" ? 1 : 0) : k === "exemplos" ? 1 : k === "exercicios" ? el.querySelectorAll(".exq").length : k === "teste" ? el.querySelectorAll(".qz-i").length : k === "formulas" ? el.querySelectorAll("li").length : 0; });
+    return k === "teoria" ? (n ? pl(n, "seção", "seções") : "leitura") : k === "exemplos" ? pl(n, "resolvido", "resolvidos") : k === "exercicios" ? pl(n, "exercício") : k === "teste" ? pl(n, "questão", "questões") : pl(n, "item", "itens");
+  }
+  function auFeito(k) {
+    var st = ((LS().aula || {})[aulaK()]) || {}, mat = main.querySelector(".materia");
+    if (k === "exercicios") return Object.keys(st.ex || {}).length >= mat.querySelectorAll(".exq").length;
+    if (k === "teste") return window.PT_D && Object.keys(st.qz || {}).length >= window.PT_D.q.length;
+    return (st.pv || {})[k] || (k === "teoria" && (st.lido || 0) >= .9);
+  }
+  function auMostra(i, ini) {
+    if (!AU_L) return; var k = AU_L[i][0];
+    document.querySelectorAll(".au-p").forEach(function (s) { s.hidden = +s.getAttribute("data-p") !== i; });
+    var atual = AU_L[document.querySelector("#au-passos button.on") ? +document.querySelector("#au-passos button.on").getAttribute("data-passo") : -1];
+    if (!ini && atual) salvaAula(function (s) { s.pv = s.pv || {}; s.pv[atual[0]] = 1; if (atual[0] === "teoria") s.lido = 1; });
+    salvaAula(function (s) { s.passo = i; });
+    document.querySelectorAll("#au-passos button").forEach(function (b) { var j = +b.getAttribute("data-passo"); b.classList.toggle("on", j === i); b.classList.toggle("ok", auFeito(AU_L[j][0])); });
+    history.replaceState(null, "", location.pathname + location.search + "#passo-" + (i + 1));
+    auToc(i);
+    if (!ini) { var nv = document.getElementById("au-passos"); scrollTo({ top: nv.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); }
+    var sm = document.querySelector('.au-p[data-p="' + i + '"]'); if (sm) montaSims(sm);
+  }
+  function auToc(i) {
+    var toc = document.getElementById("pt-toc"); if (!toc || !AU_L) return;
+    toc.innerHTML = '<span class="rot">Nesta aula</span><ol class="au-toc">' + AU_L.map(function (p, j) {
+      var sub = ""; if (j === i && p[0] === "teoria") sub = '<ul>' + [].map.call(document.querySelectorAll('.au-p[data-p="' + j + '"] h2[id]'), function (h) { return '<li><a href="#' + h.id + '" data-au-ir="' + h.id + '">' + esc(h.textContent) + "</a></li>"; }).join("") + "</ul>";
+      return '<li class="' + (j === i ? "on " : "") + (auFeito(p[0]) ? "ok" : "") + '"><button data-passo="' + j + '"><em>' + (j + 1) + "</em>" + p[1] + "</button>" + sub + "</li>";
+    }).join("") + "</ol>";
+  }
+  document.addEventListener("click", function (ev) {
+    var z = ev.target.closest("[data-passo]"); if (z && AU_L) { ev.preventDefault(); return auMostra(+z.getAttribute("data-passo")); }
+    z = ev.target.closest("[data-au-ir]"); if (z) { ev.preventDefault(); var el = document.getElementById(z.getAttribute("data-au-ir")); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); }
+  });
 
   // 10/12: Laboratório virtual. Simuladores próprios (identidade Estrela Negra) + PhET (CC BY 4.0, Universidade do Colorado), carregados só no clique.
   var SIMS_EN = [{ id: "lancamento", t: "Lançamento oblíquo", d: "Ângulo, velocidade, altura e arrasto do ar em quatro gravidades, com trajetória e gráficos em tempo real.", k: /lan[cç]amento|proj[ée]til|cinem[áa]tica|movimento (em duas|bidimensional|no plano)|queda livre/i },
@@ -1096,7 +1162,7 @@
     var bt = document.querySelector(".pt-fixa [data-concluir]"), pronto = lido >= 80 && (!nq || qz >= nq);
     if (bt) bt.classList.toggle("pulsa", pronto && !ok);
   }
-  function salvaAula(fn) { var o = LS(); o.aula = o.aula || {}; var k = aulaK(), st = o.aula[k] = o.aula[k] || {}; fn(st); salvaLS(o); progressoAula(); }
+  function salvaAula(fn) { var o = LS(); o.aula = o.aula || {}; var k = aulaK(), st = o.aula[k] = o.aula[k] || {}; fn(st); salvaLS(o); progressoAula(); if (AU_L) document.querySelectorAll("#au-passos button").forEach(function (b) { b.classList.toggle("ok", auFeito(AU_L[+b.getAttribute("data-passo")][0])); }); }
   function aulaExtras() {
     var mat = main.querySelector(".materia"); if (!mat) return;
     var o = LS(), st = ((o.aula || {})[aulaK()]) || {};
@@ -1107,6 +1173,7 @@
     // exercícios: depois de ver a resposta, o aluno diz se acertou
     mat.querySelectorAll(".exq").forEach(function (q, i) {
       var r = (st.ex || {})[i];
+      if (r === 1) q.classList.add("fez"); else if (r === 0) q.classList.add("errou");
       q.insertAdjacentHTML("beforeend", '<div class="auto" data-ex="' + i + '"' + (r == null ? " hidden" : "") + '><span>Como foi?</span><button data-exr="1" class="' + (r === 1 ? "on" : "") + '">Acertei</button><button data-exr="0" class="' + (r === 0 ? "on no" : "") + '">Errei ou travei</button></div>');
       var dt = q.querySelector("details"); if (dt) dt.addEventListener("toggle", function () { if (dt.open) q.querySelector(".auto").hidden = false; });
     });
@@ -1378,20 +1445,37 @@
     });
     document.querySelector(".exs .cat-nada").hidden = vis > 0;
   }
-  function blocoEx(b) {
+  function blocoEx(b) {  // 19/12 (V20): bloco de exercícios com progresso, numeração e "como foi?" em cada um
     trilha([["Início", R], ["Exercícios", R + "exercicios/"], [ETQ[b.e].t, R + "exercicios/?etapa=" + b.e], [b.t]]);
     main.innerHTML = '<p class="vazio">Carregando os exercícios…</p>';
     exJson().then(function (X) {
-      var h = '<div class="pt-topo bl-topo a-' + b.c + '"><div><span class="rot"><i class="dot"></i>' + esc(ETQ[b.e].t) + " · " + esc(C[b.c].area) + " · " + esc(b.niv.join(" · ")) + "</span><h2>" + esc(b.t) + "</h2><p>" + pl(b.ex, "exercício") + " com resolução em " + pl(b.aulas.length, "aula") + ". Tente no papel antes de abrir a resposta.</p>"
-        + '<div class="pt-acoes">' + (b.q ? '<button class="bt" data-xq="' + b.k + '">Treinar com ' + pl(b.q, "questão", "questões") + "</button>" : "") + '<a class="bt lin" href="' + R + "exercicios/?etapa=" + b.e + '">Outros blocos</a></div></div></div>';
+      var o = LS(), rs = (o.bex || {})[b.k] || {}, tot = 0, n = 0;
+      b.aulas.forEach(function (i) { tot += (X[ka(b.c, i)] || []).length; });
+      var h = '<section class="dl-ban bx-ban a-' + b.c + '"><div class="dl-ban-t"><p class="vk">Exercícios · ' + esc(ETQ[b.e].t) + " · " + esc(C[b.c].area) + " · " + esc(b.niv.join(" · ")) + "</p><h1>" + esc(b.t) + '</h1><p class="dl-ban-s">' + pl(tot, "exercício") + " em " + pl(b.aulas.length, "aula") + ". Resolva no papel, abra a resolução e diga como foi.</p>"
+        + '<div class="dl-ban-p"><b id="bx-n">0<small>/' + tot + '</small></b><span>resolvidos</span><span class="vbar"><i id="bx-bar" style="width:0"></i></span></div>'
+        + '<div class="dl-ban-ac">' + (b.q ? '<button class="vpill dl-go" data-xq="' + b.k + '">Treinar com ' + pl(Math.min(15, b.q), "questão", "questões") + " " + ICV.seta + "</button>" : "") + '<a class="vpill lin" href="' + R + "exercicios/?etapa=" + b.e + '">Outros blocos</a></div></div>'
+        + '<div class="dl-ban-art">' + tile(b.c, modDe(b.c, b.aulas[0]), { w: 150, st: 0 }) + "</div></section>";
+      var g = 0;
       b.aulas.forEach(function (i) {
         var a = C[b.c].aulas[i - 1], L = X[ka(b.c, i)] || [], ok = feita(b.c, i);
-        h += '<section class="card bl-aula"><div class="bl-aula-cab"><h3>' + esc(a[0]) + (ok ? ' <small class="ok-t">✓ aula concluída</small>' : "") + '</h3><a href="' + aulaUrl(b.c, i) + '">Abrir a aula →</a></div>'
-          + (L.length ? '<ol class="bl-ex">' + L.map(function (x) { return '<li class="exq"><span class="nv">' + esc(x.nivel || "") + "</span><p>" + x.q + "</p><details><summary>Ver resolução</summary><p>" + x.r + "</p></details></li>"; }).join("") + "</ol>" : '<p class="card-p">Esta aula ainda não tem lista de exercícios. Os exemplos resolvidos estão no texto da aula.</p>') + "</section>";
+        h += '<section class="dl-card bx-aula"><header><div><p class="vk">Aula ' + (i - modIni(b.c, i) + 1) + (ok ? " · concluída" : "") + "</p><h3>" + esc(a[0]) + '</h3></div><a class="vpill lin" href="' + aulaUrl(b.c, i) + '">Rever a teoria</a></header>'
+          + (L.length ? '<ol class="au-exercicios bx-l">' + L.map(function (x) { var id = g++, r = rs[id]; return '<li class="exq' + (r === 1 ? " fez" : r === 0 ? " errou" : "") + '" data-bx="' + id + '"><span class="nv">' + esc(x.nivel || "") + "</span><p>" + x.q + "</p><details><summary>Ver a resolução</summary><p>" + x.r + '</p></details><div class="auto"' + (r == null ? " hidden" : "") + '><span>Como foi?</span><button data-bxr="1" class="' + (r === 1 ? "on" : "") + '">Acertei</button><button data-bxr="0" class="' + (r === 0 ? "on no" : "") + '">Errei ou travei</button></div></li>'; }).join("") + "</ol>"
+            : '<p class="card-p">Esta aula ainda não tem lista de exercícios. Os exemplos resolvidos estão no texto da aula.</p>') + "</section>";
       });
       main.innerHTML = h;
+      main.querySelectorAll(".bx-l details").forEach(function (dt) { dt.addEventListener("toggle", function () { if (dt.open) dt.parentNode.querySelector(".auto").hidden = false; }); });
+      bxConta(b, tot);
+      main.onclick = function (ev) {
+        var z = ev.target.closest("[data-bxr]"); if (!z) return;
+        var li = z.closest("[data-bx]"), id = li.getAttribute("data-bx"), v = +z.getAttribute("data-bxr"), oo = LS();
+        oo.bex = oo.bex || {}; oo.bex[b.k] = oo.bex[b.k] || {}; oo.bex[b.k][id] = v; salvaLS(oo);
+        li.querySelectorAll("[data-bxr]").forEach(function (x) { x.classList.toggle("on", x === z); x.classList.toggle("no", x === z && !v); });
+        li.classList.toggle("fez", !!v); li.classList.toggle("errou", !v); bxConta(b, tot);
+      };
     }).catch(erro);
   }
+  function modIni(c, i) { return C[c].modulos[modDe(c, i)].ini; }
+  function bxConta(b, tot) { var rs = (LS().bex || {})[b.k] || {}, n = Object.keys(rs).length, el = document.getElementById("bx-n"); if (el) el.innerHTML = n + "<small>/" + tot + "</small>"; var br = document.getElementById("bx-bar"); if (br) br.style.width = (tot ? Math.round(100 * n / tot) : 0) + "%"; }
   function treinaBloco(k) {
     var b = blocos().filter(function (x) { return x.k === k; })[0]; if (!b) return;
     banco().then(function (bb) {
@@ -1442,7 +1526,7 @@
     if (ev.target.closest("[data-ob-abre]")) return onboarding(true);
     if (ev.target.closest("[data-fecha]") || ev.target.classList.contains("pt-modal")) return fechaModal();
     if ((z = ev.target.closest("[data-dz]"))) return respondeDesafio(+z.getAttribute("data-dz"));
-    if ((z = ev.target.closest("[data-exr]"))) { var bx = z.closest("[data-ex]"), ei = +bx.getAttribute("data-ex"), ev_ = +z.getAttribute("data-exr"); bx.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === z); b.classList.toggle("no", b === z && !ev_); }); return salvaAula(function (s_) { s_.ex = s_.ex || {}; s_.ex[ei] = ev_; }); }
+    if ((z = ev.target.closest("[data-exr]"))) { var bx = z.closest("[data-ex]"), ei = +bx.getAttribute("data-ex"), ev_ = +z.getAttribute("data-exr"); bx.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === z); b.classList.toggle("no", b === z && !ev_); }); var eq_ = bx.closest(".exq"); if (eq_) { eq_.classList.toggle("fez", !!ev_); eq_.classList.toggle("errou", !ev_); } return salvaAula(function (s_) { s_.ex = s_.ex || {}; s_.ex[ei] = ev_; }); }
     if (ev.target.closest("[data-qz-refaz]")) { salvaAula(function (s_) { s_.qz = {}; }); var dq = document.getElementById("pt-dados"); if (dq) { extrasAula(); notaQuiz(); } return; }
     if ((z = ev.target.closest("[data-abre-sim]"))) return abreSim(z.getAttribute("data-abre-sim"));
     if (ev.target.closest("[data-fecha-sim]")) { document.getElementById("sim-v").innerHTML = ""; document.querySelectorAll(".sim-c.on").forEach(function (c) { c.classList.remove("on"); }); history.replaceState(null, "", location.pathname); return; }
