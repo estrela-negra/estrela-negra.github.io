@@ -32,9 +32,9 @@
     var ja = null; try { ja = localStorage.getItem("pt_modo_escolhido"); } catch (e) {}
     if (ja) return;
     var o = document.createElement("div"); o.className = "v-modo"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-labelledby", "v-modo-t");
-    o.innerHTML = '<div class="v-modo-in"><span class="v-modo-k">Bem-vindo à Monitoria Exatas</span><h2 id="v-modo-t">Como você prefere estudar?</h2><p>Escolha o visual da plataforma. As aulas, os exercícios e o seu progresso são os mesmos nos dois.</p>'
-      + '<div class="v-modo-ops"><button type="button" class="v-op" data-vmodo="jogo"><span class="v-op-fig v-op-jogo"><img src="' + R + 'personagens/aurora.webp" alt=""><i>✦ Nv. 1</i></span><b>Gamificado</b><small>Personagens, missões, itens, relíquias e um mapa de níveis. Para quem gosta de jogar enquanto aprende.</small><em>Escolher gamificado</em></button>'
-      + '<button type="button" class="v-op" data-vmodo="classico"><span class="v-op-fig v-op-cl"><i></i><i></i><i></i><i></i></span><b>Clássico</b><small>Visual limpo e direto, só com as aulas, os exercícios e o seu progresso. Sem distrações.</small><em>Escolher clássico</em></button></div>'
+    o.innerHTML = '<div class="v-modo-in vp"><p class="vk">Bem-vindo à Monitoria Exatas</p><h2 id="v-modo-t">Como você prefere estudar?</h2><p>Escolha o visual da plataforma. As aulas, os exercícios e o seu progresso são os mesmos nos dois.</p>'
+      + '<div class="v-modo-ops"><button type="button" class="v-op" data-vmodo="jogo"><span class="v-op-fig v-op-jogo" style="background-image:url(' + R + 'personagens/fundos/f-nebulosa.webp)"><img src="' + R + 'personagens/aurora.webp" alt=""><i>Nv. 1</i></span><b>Gamificado</b><small>Personagens, missões, itens, relíquias e um mapa de níveis. Para quem gosta de jogar enquanto aprende.</small><em class="vpill">Escolher gamificado</em></button>'
+      + '<button type="button" class="v-op" data-vmodo="classico"><span class="v-op-fig v-op-cl"><i></i><i></i><i></i><i></i></span><b>Clássico</b><small>Visual limpo e direto, só com as aulas, os exercícios e o seu progresso. Sem distrações.</small><em class="vpill lin">Escolher clássico</em></button></div>'
       + '<p class="v-modo-nota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/></svg><span>Você pode trocar quando quiser no botão <b>Layout</b>, no topo da plataforma.</span></p></div>';
     document.body.appendChild(o); document.body.classList.add("sem-rolar"); setTimeout(function () { o.classList.add("on"); }, 30);
     o.addEventListener("click", function (e) {
@@ -878,7 +878,7 @@
     j.lv = lv; salvaJ(j);
     // o seu avatar vira o retrato do tripulante (barra do topo, ranking)
     var troca = function () { [].forEach.call(document.querySelectorAll("#pt-barra .pt-av, .pt-eu .pt-av"), function (a) { if (!a.querySelector(".j-eu-av")) a.innerHTML = '<img class="j-eu-av" src="' + IMG + p.id + '_r.webp" alt="">'; });
-      [].forEach.call(document.querySelectorAll(".rank li, .rank > *, .pod, .rk-lista li.eu, .rk-p.eu"), function (r) { if (/\bVocê\b/.test(r.textContent)) { var a = r.querySelector(".pt-av, .rk-av, .rk-a"); if (a && !a.querySelector(".j-eu-av")) { var md = a.querySelector(".rk-med"); a.innerHTML = '<img class="j-eu-av" src="' + IMG + p.id + '_r.webp" alt="">'; if (md) a.appendChild(md); } } }); };
+      [].forEach.call(document.querySelectorAll(".rank li, .rank > *, .pod, .rk2-lista li.eu, .rk2-p.eu"), function (r) { if (/(^|\s)Você(\s|$)/.test(r.textContent) || r.classList.contains("eu")) { var a = r.querySelector(".pt-av, .rk2-av, .rk2-a"); if (a && !a.querySelector(".j-eu-av")) { var md = a.querySelector(".rk-med"); a.innerHTML = '<img class="j-eu-av" src="' + IMG + p.id + '_r.webp" alt="">'; if (md) a.appendChild(md); } } }); };
     troca(); setTimeout(troca, 1500); setTimeout(troca, 4000);
     cartaoMenu(p); setTimeout(function () { cartaoMenu(p); }, 1500);
     setTimeout(diaria, 1400);

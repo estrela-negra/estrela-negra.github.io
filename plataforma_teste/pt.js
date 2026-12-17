@@ -275,17 +275,24 @@
     p.forEach(function (q, i) { s += '<circle class="' + (f[i] ? "k3 brilha" : "k4") + '" cx="' + X(q) + '" cy="' + Y(q) + '" r="' + (q[2] * (f[i] ? 1.3 : .9)).toFixed(1) + '"/>'; });
     return '<div class="capa capa-curso a-' + c + '"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + s + '</svg><img class="capa-obj" src="' + R + "personagens/itens/" + ({ fisica: "fisica-moderna-fisica-iv", matematica: "pre-calculo", observacao: "a-observacao" }[c] || "a-observacao") + '.webp" alt="" loading="lazy" decoding="async"><span class="capa-sig">' + esc(C[c].sigla) + "</span></div>";
   }
-  var ICV = { aula: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>', tempo: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-    ex: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg>', q: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/></svg>',
-    seta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>', ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>' };
-  function cardDisc(d) {  // 17/12 (V17): cartão novo
-    var c = d.c, m = d.m, f = eu ? discFeitas(c, d.mi) : 0, pct = Math.round(100 * f / m.n), aulas = C[c].aulas.slice(m.ini - 1, m.ini - 1 + m.n);
+  // 18/12 (V18): tile de item, o mesmo do Inventário e do Passe (Escola = azul, Faculdade = roxo, Astronomia = dourado)
+  var RAR = { escola: 3, faculdade: 4, astronomia: 5 };
+  function modDe(c, i) { var ms = C[c].modulos; for (var k = 0; k < ms.length; k++) if (i >= ms[k].ini && i < ms[k].ini + ms[k].n) return k; return 0; }
+  function tile(c, mi, o) {
+    o = o || {}; var m = C[c].modulos[mi], r = RAR[etapaDe(m)] || 4, art;
+    if (m.etapa === "escola" && ITENS_V13.indexOf(m.slug) < 0) art = '<svg class="ji-svg" viewBox="28 4 184 112" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + (CAPA[m.slug] || CAPA["galaxias-e-cosmologia"])() + "</svg>";
+    else art = '<img src="' + R + "personagens/itens/" + m.slug + '.webp" alt="" loading="lazy" decoding="async">';
+    return '<span class="ji r' + r + (o.cls ? " " + o.cls : "") + '"' + (o.w ? ' style="--w:' + o.w + 'px"' : "") + '><span class="ji-art">' + art + "</span>" + (o.st === 0 ? "" : '<span class="ji-st">' + new Array(r + 1).join("★") + "</span>") + (o.q != null ? '<span class="ji-q">' + o.q + "</span>" : "") + "</span>";
+  }
+  var ICV = { seta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>', ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>' };
+  function cardDisc(d) {
+    var c = d.c, m = d.m, f = eu ? discFeitas(c, d.mi) : 0, aulas = C[c].aulas.slice(m.ini - 1, m.ini - 1 + m.n);
     var q = norm([m.t, m.nivel, C[c].area, C[c].nome].concat(aulas.map(function (a) { return a[0]; })).join(" "));
-    var min = aulas.reduce(function (s, a) { return s + a[1]; }, 0), st = f === m.n ? "feita" : f ? "andando" : "nova";
-    return '<a class="disc dc a-' + c + " dc-" + st + '" href="' + discUrl(c, d.mi) + '" data-q="' + esc(q) + '" data-c="' + c + '" data-e="' + etapaDe(m) + '">' + capa(c, d.mi)
-      + '<div class="dc-c"><span class="dc-k"><i class="dot"></i>' + esc(C[c].area) + '<span class="niv">' + esc(m.nivel) + "</span></span>"
-      + "<b>" + esc(m.t) + '</b><span class="dc-m">' + ICV.aula + pl(m.n, "aula") + "<i></i>" + ICV.tempo + dur(min) + '</span><span class="achou"></span>'
-      + '<div class="dc-f"><span class="dc-p"><i style="width:' + pct + '%"></i></span><em>' + (st === "feita" ? ICV.ok + "Concluída" : st === "andando" ? f + " de " + m.n + " · continuar" : "Começar") + "</em></div></div></a>";
+    var min = aulas.reduce(function (s, a) { return s + a[1]; }, 0), st = f >= m.n ? "feita" : f ? "andando" : "nova";
+    return '<a class="disc dc2 a-' + c + " dc-" + st + '" href="' + discUrl(c, d.mi) + '" data-q="' + esc(q) + '" data-c="' + c + '" data-e="' + etapaDe(m) + '">'
+      + tile(c, d.mi, { w: 96, q: st === "feita" ? "✓" : f + "/" + m.n })
+      + '<span class="dc2-c"><b>' + esc(m.t) + '</b><span class="dc2-m">' + esc(C[c].area) + " · " + esc(m.nivel) + '</span><span class="dc2-i">' + pl(m.n, "aula") + " · " + dur(min) + '</span><span class="achou"></span>'
+      + '<span class="dc2-f"><span class="vbar"><i style="width:' + Math.round(100 * f / m.n) + '%"></i></span><em class="vpill">' + (st === "feita" ? "Rever" : st === "andando" ? "Continuar" : "Começar") + "</em></span></span></a>";
   }
   function catalogo(titulo, e0) {
     e0 = ETQ[e0] ? e0 : "escola";
@@ -555,7 +562,7 @@
   }
 
   // ---------- Ranking
-  function rankingPg() {  // 17/12 (V17): pódio, sua posição e lista com barra de luz
+  function rankingPg() {  // 18/12 (V18): ficha "Sua posição" + pódio em tiles (ouro, roxo, azul) + tabela no estilo do Passe
     trilha([["Início", R], ["Ranking"]]);
     main.innerHTML = '<div class="pt-topo"><div><h2>Ranking</h2><p>A turma de teste, pela luz acumulada: aula concluída vale ' + LUZ_AULA + ", questão certa vale 5 e revisão de flashcards vale 10.</p></div></div><div id=\"rk\"><p class=\"vazio\">Carregando…</p></div>";
     db.collection("alunos_teste").orderBy("luz", "desc").limit(100).get().then(function (q) {
@@ -563,14 +570,15 @@
       var pos = 0; L.forEach(function (x, i) { if (x.id === eu.uid) pos = i + 1; });
       var topo = L.length ? L[0].luz || 1 : 1, nm = function (x) { return x.id === eu.uid ? "Você" : esc(x.nome || "Aluno"); };
       var acima = pos > 1 ? L[pos - 2] : null, falta = acima ? acima.luz - L[pos - 1].luz + 1 : 0;
-      var ordem = [1, 0, 2].filter(function (k) { return L[k]; });
-      var pod = ordem.map(function (k) { var x = L[k]; return '<div class="rk-p rk-p' + (k + 1) + (x.id === eu.uid ? " eu" : "") + '"><span class="rk-av">' + avatar(x.foto, x.nome) + '<i class="rk-med">' + (k + 1) + "</i></span><b>" + nm(x) + "</b><small>" + fmt(x.luz) + ' de luz</small><span class="rk-base"><em>' + (k + 1) + "º</em></span></div>"; }).join("");
-      var h = '<div class="rk-topo"><section class="rk-eu"><span class="tr-op-k">Sua posição</span><div class="rk-eu-n"><b>' + (pos ? pos + "º" : "–") + "</b><span>de " + L.length + "</span></div>"
-        + "<p>" + (pos === 1 ? "Você lidera a turma. Continue estudando para manter o primeiro lugar." : acima ? "Faltam <b>" + fmt(falta) + " de luz</b> para passar " + esc((acima.nome || "o próximo").replace(/\.$/, "")) + ". Uma aula concluída vale " + LUZ_AULA + "." : "Conclua uma aula para entrar no ranking.") + "</p>"
-        + '<div class="rk-eu-l"><span><b>' + fmt(luz()) + "</b> de luz</span>" + (pos ? "<span>Top <b>" + Math.max(1, Math.round(100 * pos / L.length)) + "%</b> da turma</span>" : "") + '</div><a class="bt lin" href="' + R + 'disciplinas/">Estudar agora</a></section>'
-        + '<section class="rk-pod">' + pod + "</section></div>";
-      h += '<section class="rk-lista"><div class="rk-cab"><span>#</span><span>Aluno</span><span>Luz</span></div><ol>' + L.map(function (x, i) {
-        return '<li class="' + (x.id === eu.uid ? "eu" : "") + (i < 3 ? " top" : "") + '"><span class="rk-pos">' + (i + 1) + '</span><span class="rk-a">' + avatar(x.foto, x.nome) + "</span><span class=\"rk-nm\">" + nm(x) + '</span><span class="rk-bar"><i style="width:' + Math.max(2, Math.round(100 * x.luz / topo)) + '%"></i></span><span class="rk-pts">' + fmt(x.luz) + "</span></li>";
+      var RR = [5, 4, 3], pod = [1, 0, 2].filter(function (k) { return L[k]; }).map(function (k) {
+        var x = L[k]; return '<div class="rk2-p rk2-p' + (k + 1) + (x.id === eu.uid ? " eu" : "") + '"><span class="ji r' + RR[k] + '"><span class="ji-art"><span class="rk2-av">' + avatar(x.foto, x.nome) + '</span></span><span class="ji-st">' + new Array(RR[k] + 1).join("★") + '</span><span class="ji-q">' + (k + 1) + "º</span></span><b>" + nm(x) + "</b><small>" + fmt(x.luz) + " de luz</small></div>";
+      }).join("");
+      var h = '<div class="rk2-topo"><section class="vp rk2-eu"><p class="vk">Sua posição</p><p class="vbig">' + (pos || "–") + "<small>/" + L.length + "</small></p>"
+        + '<p class="rk2-tx">' + (pos === 1 ? "Você lidera a turma. Continue estudando para manter o primeiro lugar." : acima ? "Faltam <b>" + fmt(falta) + " de luz</b> para passar " + esc((acima.nome || "o próximo").replace(/\.$/, "")) + ". Uma aula concluída vale " + LUZ_AULA + "." : "Conclua uma aula para entrar no ranking.") + "</p>"
+        + '<dl class="vst"><div><dt>Luz</dt><dd>' + fmt(luz()) + "</dd></div><div><dt>Top da turma</dt><dd>" + (pos ? Math.max(1, Math.round(100 * pos / L.length)) + "%" : "–") + "</dd></div><div><dt>Faltam</dt><dd>" + (acima ? fmt(falta) : "0") + '</dd></div></dl><a class="vpill" href="' + R + 'disciplinas/">Estudar agora</a></section>'
+        + '<section class="vp noite rk2-pod"><p class="vk">Pódio da semana</p><div class="rk2-pods">' + pod + "</div></section></div>";
+      h += '<section class="vp rk2-lista"><div class="rk2-cab"><span>Pos.</span><span>Tripulante</span><span>Luz acumulada</span><span></span></div><ol>' + L.map(function (x, i) {
+        return '<li class="' + (x.id === eu.uid ? "eu" : "") + '"><span class="rk2-pos">' + ("0" + (i + 1)).slice(-2) + '</span><span class="rk2-a">' + avatar(x.foto, x.nome) + '</span><span class="rk2-nm">' + nm(x) + '</span><span class="vbar"><i style="width:' + Math.max(2, Math.round(100 * x.luz / topo)) + '%"></i></span><span class="rk2-pts">' + fmt(x.luz) + "</span></li>";
       }).join("") + "</ol></section>";
       document.getElementById("rk").innerHTML = h;
     }).catch(function (e) { document.getElementById("rk").innerHTML = '<p class="vazio">Ranking indisponível: ' + esc(e.message) + "</p>"; });
@@ -635,26 +643,27 @@
     T.fases.forEach(function (fz) { fz[2].forEach(function (sl) { var d = trDisc(sl); if (!d || vistos[sl]) return; vistos[sl] = 1; var ff = discFeitas(d.c, d.mi); n++; a += d.m.n; af += ff; if (ff >= d.m.n) f++; else if (!prox) prox = d; }); });
     return { n: n, f: f, a: a, af: af, p: a ? af / a : 0, prox: prox };
   }
-  function anelP(p, tam) { var r = (tam || 56) / 2 - 5, L = 2 * Math.PI * r, c = (tam || 56) / 2; return '<svg class="tr-anel" viewBox="0 0 ' + (tam || 56) + " " + (tam || 56) + '" aria-hidden="true"><circle cx="' + c + '" cy="' + c + '" r="' + r + '" class="tr-anel-f"/><circle cx="' + c + '" cy="' + c + '" r="' + r + '" class="tr-anel-v" stroke-dasharray="' + L.toFixed(1) + '" stroke-dashoffset="' + (L * (1 - p)).toFixed(1) + '" transform="rotate(-90 ' + c + " " + c + ')"/></svg>'; }
-  function trilhas() {
+  function trilhas() {  // 18/12 (V18): no formato do Passe estelar (anel, barra fina, colunas por etapa com tiles)
     trilha([["Início", R], ["Estudo"], ["Trilhas"]]);
     var pf = LS().perfil, padrao = pf ? ({ fund: "fundamental", vest: "medio", grad: "engenharia", astro: "astronomia" })[pf.obj] : "";
     var q = QS.get("t") || padrao, T = TRILHAS.filter(function (x) { return x.id === q; })[0] || TRILHAS[0], RS = trResumo(T);
-    var h = '<div class="pt-topo"><div><h2>Trilhas</h2><p>Caminhos prontos, na ordem certa. Escolha o seu e siga etapa por etapa: cada etapa mostra o que estudar e quanto você já fez.</p></div></div>'
-      + '<nav class="tr-ops" aria-label="Escolha a trilha">' + TRILHAS.map(function (x) { var r = trResumo(x); return '<a href="?t=' + x.id + '" class="tr-op' + (x === T ? " on" : "") + '"><span class="tr-op-k">' + esc(x.s) + "</span><b>" + esc(x.t) + "</b><small>" + pl(r.n, "disciplina") + " · " + pl(r.a, "aula") + '</small><span class="tr-op-p"><i style="width:' + Math.round(100 * r.p) + '%"></i></span></a>'; }).join("") + "</nav>";
-    var pu = RS.prox ? (function () { var d = RS.prox, i0 = d.m.ini; for (var i = d.m.ini; i < d.m.ini + d.m.n; i++) if (!feita(d.c, i)) { i0 = i; break; } return aulaUrl(d.c, i0); })() : "";
-    h += '<section class="tr-ban"><div class="tr-ban-t"><span class="tr-op-k">Trilha · ' + esc(T.s) + "</span><h3>" + esc(T.t) + "</h3><p>" + esc(T.d) + "</p>"
-      + (RS.prox ? '<a class="bt" href="' + pu + '">' + (RS.af ? "Continuar" : "Começar") + ": " + esc(RS.prox.m.t) + " " + ICV.seta + "</a>" : '<span class="bt feito">' + ICV.ok + " Trilha concluída</span>") + "</div>"
-      + '<div class="tr-ban-n"><div class="tr-ban-anel">' + anelP(RS.p, 120) + "<b>" + Math.round(100 * RS.p) + "%</b></div><ul><li><b>" + RS.f + "/" + RS.n + "</b>disciplinas</li><li><b>" + RS.af + "/" + RS.a + "</b>aulas</li><li><b>" + T.fases.length + "</b>etapas</li></ul></div></section>";
-    h += '<ol class="tr-tl">' + T.fases.map(function (fz, k) {
+    var pu = "", atual = -1;
+    if (RS.prox) { var d0 = RS.prox; pu = aulaUrl(d0.c, d0.m.ini); for (var i = d0.m.ini; i < d0.m.ini + d0.m.n; i++) if (!feita(d0.c, i)) { pu = aulaUrl(d0.c, i); break; } }
+    var fases = T.fases.map(function (fz, k) {
       var ds = fz[2].map(trDisc).filter(Boolean), na = 0, nf = 0; ds.forEach(function (d) { na += d.m.n; nf += discFeitas(d.c, d.mi); });
-      var st = na && nf >= na ? "feita" : nf ? "andando" : "nova";
-      return '<li class="tr-f tr-' + st + '"><span class="tr-no">' + (st === "feita" ? ICV.ok : k + 1) + '</span><div class="tr-f-c"><div class="tr-f-cab"><h4>' + esc(fz[0]) + "</h4><small>" + esc(fz[1]) + '</small><span class="tr-f-n">' + nf + "/" + na + ' aulas</span></div><div class="tr-ds">'
-        + ds.map(function (d) {
-          var ff = discFeitas(d.c, d.mi), p = ff / d.m.n, s2 = ff >= d.m.n ? "feita" : ff ? "andando" : "nova";
-          return '<a class="tr-d a-' + d.c + " tr-" + s2 + '" href="' + discUrl(d.c, d.mi) + '">' + capa(d.c, d.mi) + '<span class="tr-d-c"><span class="dc-k"><i class="dot"></i>' + esc(C[d.c].area) + "</span><b>" + esc(d.m.t) + '</b><span class="tr-d-p"><span class="dc-p"><i style="width:' + Math.round(100 * p) + '%"></i></span><em>' + (s2 === "feita" ? ICV.ok + "Concluída" : ff + "/" + d.m.n) + "</em></span></span></a>";
-        }).join("") + "</div></div></li>";
-    }).join("") + "</ol>";
+      if (atual < 0 && nf < na) atual = k; return { fz: fz, ds: ds, na: na, nf: nf };
+    });
+    var h = '<div class="pt-topo"><div><h2>Trilhas</h2><p>Caminhos prontos, na ordem certa. Escolha o seu e siga etapa por etapa, como num passe: cada coluna é uma etapa, cada item é uma disciplina.</p></div></div>'
+      + '<nav class="tr2-ops" aria-label="Escolha a trilha">' + TRILHAS.map(function (x) { var r = trResumo(x); return '<a href="?t=' + x.id + '" class="vchip' + (x === T ? " on" : "") + '">' + esc(x.t) + "<small>" + Math.round(100 * r.p) + "%</small></a>"; }).join("") + "</nav>";
+    h += '<section class="vp tr2"><header class="tr2-cab"><div class="vring"><b>' + Math.round(100 * RS.p) + '<small>%</small></b></div><div class="tr2-pb"><p class="vk">Trilha · ' + esc(T.s) + "</p><h3>" + esc(T.t) + '</h3><div class="vbar"><i style="width:' + Math.round(100 * RS.p) + '%"></i></div><small>' + RS.af + "/" + RS.a + " aulas · " + RS.f + "/" + RS.n + " disciplinas · " + esc(T.d) + "</small></div>"
+      + (RS.prox ? '<a class="vpill" href="' + pu + '">' + (RS.af ? "Continuar" : "Começar") + ": " + esc(RS.prox.m.t) + " " + ICV.seta + "</a>" : '<span class="vpill">' + ICV.ok + " Trilha concluída</span>") + "</header>"
+      + '<div class="tr2-tab" style="--n:' + fases.length + '">' + fases.map(function (F, k) {
+        var st = F.na && F.nf >= F.na ? "feita" : k === atual ? "atual" : "";
+        return '<div class="tr2-col' + (st ? " " + st : "") + '"><div class="tr2-h"><em>' + (st === "feita" ? ICV.ok : k + 1) + "</em><b>" + esc(F.fz[0]) + "</b><small>" + esc(F.fz[1]) + '</small><span class="vbar"><i style="width:' + (F.na ? Math.round(100 * F.nf / F.na) : 0) + '%"></i></span><small class="tr2-n">' + F.nf + "/" + F.na + ' aulas</small></div><div class="tr2-its">'  + F.ds.map(function (d) {
+          var ff = discFeitas(d.c, d.mi), ok = ff >= d.m.n;
+          return '<a class="tr2-it' + (ok ? " ok" : "") + '" href="' + discUrl(d.c, d.mi) + '">' + tile(d.c, d.mi, { w: 92, q: ok ? "✓" : ff + "/" + d.m.n, cls: ok || ff ? "" : "apag" }) + "<b>" + esc(d.m.t) + "</b><small>" + esc(C[d.c].area) + "</small></a>";
+        }).join("") + "</div></div>";
+      }).join("") + "</div></section>";
     main.innerHTML = h;
   }
 
@@ -1145,11 +1154,11 @@
     var c = B.getAttribute("data-curso"), mi = +B.getAttribute("data-mod"), m = C[c].modulos[mi], x = C[c], et = etapaDe(m);
     trilha([["Início", R], ["Aulas", R + "disciplinas/"], [ETQ[et].t, R + "disciplinas/?etapa=" + et], [m.t, discUrl(c, mi)], ["Formulário e lista"]]);
     var outros = ETAPAS.map(function (e) { return '<optgroup label="' + esc(ETQ[e].t) + '">' + DISC.filter(function (d) { return etapaDe(d.m) === e; }).map(function (d) { return '<option value="' + discUrl(d.c, d.mi) + 'formulario/"' + (d.c === c && d.mi === mi ? " selected" : "") + ">" + esc(C[d.c].area + " · " + d.m.t) + "</option>"; }).join("") + "</optgroup>"; }).join("");
-    main.innerHTML = '<div class="fo-topo2 a-' + c + '"><div class="fo-t"><span class="dc-k"><i class="dot"></i>' + esc(ETQ[et].t) + " · " + esc(x.area) + " · " + esc(m.nivel) + "</span><h2>" + esc(m.t) + '</h2><p>As fórmulas de cada aula e a lista de exercícios com resposta. Imprima ou salve em PDF para revisar longe da tela.</p></div>'
+    main.innerHTML = '<div class="vp fo-topo2 a-' + c + '">' + tile(c, mi, { w: 104 }) + '<div class="fo-t"><p class="vk">Formulário e lista · ' + esc(ETQ[et].t) + '</p><span class="dc2-m">' + esc(x.area) + " · " + esc(m.nivel) + "</span><h2>" + esc(m.t) + '</h2><p>As fórmulas de cada aula e a lista de exercícios com resposta. Imprima ou salve em PDF para revisar longe da tela.</p></div>'
       + '<div class="fo-ac"><label class="fo-troca"><span>Outra disciplina</span><select id="fo-troca">' + outros + '</select></label><button class="bt lin" onclick="window.print()">Imprimir ou PDF</button></div></div>'
-      + '<div class="fo-bar"><div class="fo-abas" role="tablist"><button class="on" data-fot="formulario" role="tab">Formulário <small id="fo-nf"></small></button><button data-fot="lista" role="tab">Lista de exercícios <small id="fo-nx"></small></button></div>'
+      + '<div class="fo-bar"><div class="fo-abas" role="tablist"><button class="vchip on" data-fot="formulario" role="tab">Formulário <small id="fo-nf"></small></button><button class="vchip" data-fot="lista" role="tab">Lista de exercícios <small id="fo-nx"></small></button></div>'
       + '<label class="busca fo-busca" data-para="formulario"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="fo-q" placeholder="Filtrar fórmulas: derivada, área, velocidade…" autocomplete="off"></label>'
-      + '<div class="fo-nvs" data-para="lista" hidden><button class="on" data-fonv="">Todos</button><button data-fonv="facil">Fácil</button><button data-fonv="medio">Médio</button><button data-fonv="dificil">Difícil</button></div></div>';
+      + '<div class="fo-nvs" data-para="lista" hidden><button class="vchip on" data-fonv="">Todos</button><button class="vchip" data-fonv="facil">Fácil</button><button class="vchip" data-fonv="medio">Médio</button><button class="vchip" data-fonv="dificil">Difícil</button></div></div>';
     var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
     document.getElementById("fo-nf").textContent = document.querySelectorAll(".fo-c").length;
     document.getElementById("fo-nx").textContent = document.querySelectorAll(".fo-l .exq").length;
@@ -1162,7 +1171,7 @@
     document.querySelectorAll(".fo-sec").forEach(function (sx) { sx.hidden = sx.id !== t; });
     document.querySelectorAll(".fo-bar [data-para]").forEach(function (el) { el.hidden = el.getAttribute("data-para") !== t; });
     var pre = t === "lista" ? "x-" : "f-", ind = document.getElementById("fo-ind");
-    if (ind) ind.innerHTML = '<span class="tr-op-k">Aulas</span><nav>' + [].map.call(document.querySelectorAll("#" + t + " > section"), function (sx) { var n = sx.querySelectorAll(t === "lista" ? ".exq" : ".fo-c").length; return '<a href="#' + sx.id + '" data-fo-ir="' + sx.id + '"><span>' + esc(sx.querySelector(".fo-num").textContent.replace("Aula ", "")) + "</span>" + esc(sx.querySelector("h3").textContent) + "<i>" + n + "</i></a>"; }).join("") + "</nav>";
+    if (ind) ind.innerHTML = '<p class="vk">Aulas</p><nav>' + [].map.call(document.querySelectorAll("#" + t + " > section"), function (sx) { var n = sx.querySelectorAll(t === "lista" ? ".exq" : ".fo-c").length; return '<a href="#' + sx.id + '" data-fo-ir="' + sx.id + '"><span>' + esc(sx.querySelector(".fo-num").textContent.replace("Aula ", "")) + "</span>" + esc(sx.querySelector("h3").textContent) + "<i>" + n + "</i></a>"; }).join("") + "</nav>";
     history.replaceState(null, "", t === "lista" ? "#lista" : location.pathname + location.search);
   }
   function foFiltra() {
@@ -1260,11 +1269,12 @@
     return (BLOCOS = L);
   }
   function exJson() { return EXJ ? Promise.resolve(EXJ) : fetch(R + "exercicios.json?" + ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1]).then(function (r) { return r.json(); }).then(function (j) { EXJ = j; return j; }); }
-  function cardBloco(b) {  // 17/12 (V17): cartão novo
+  function cardBloco(b) {  // 18/12 (V18)
     var f = b.aulas.filter(function (i) { return feita(b.c, i); }).length, q = norm([b.t].concat(b.aulas.map(function (i) { return C[b.c].aulas[i - 1][0]; })).join(" "));
-    return '<a class="bl a-' + b.c + '" href="?b=' + b.k + '" data-q="' + esc(q) + '" data-c="' + b.c + '" data-e="' + b.e + '"><span class="bl-n"><i class="dot"></i>' + esc(b.niv.join(" · ")) + "</span><b>" + esc(b.t) + "</b>"
-      + '<span class="bl-s"><span>' + ICV.ex + "<b>" + b.ex + "</b> exercícios</span><span>" + ICV.q + "<b>" + b.q + "</b> questões</span></span>"
-      + '<span class="bl-a">' + ICV.aula + pl(b.aulas.length, "aula") + (f ? ' · <span class="bl-ok">' + f + " feita" + (f > 1 ? "s" : "") + "</span>" : "") + '<i class="bl-go">' + ICV.seta + "</i></span></a>";
+    return '<a class="bl bl2 a-' + b.c + '" href="?b=' + b.k + '" data-q="' + esc(q) + '" data-c="' + b.c + '" data-e="' + b.e + '">' + tile(b.c, modDe(b.c, b.aulas[0]), { w: 58, st: 0 })
+      + '<span class="bl2-t"><span class="bl2-n">' + esc(b.niv.join(" · ")) + "</span><b>" + esc(b.t) + "</b></span>"
+      + '<dl class="vst"><div><dt>Exercícios</dt><dd>' + b.ex + "</dd></div><div><dt>Questões</dt><dd>" + b.q + "</dd></div><div><dt>Aulas</dt><dd>" + (f ? f + "<small>/" + b.aulas.length + "</small>" : b.aulas.length) + "</dd></div></dl>"
+      + '<em class="vpill">Treinar ' + ICV.seta + "</em></a>";
   }
   function exercicios() {
     var bk = QS.get("b"), B_ = blocos().filter(function (x) { return x.k === bk; })[0];
