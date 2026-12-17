@@ -667,39 +667,92 @@
   }
   window.PT_MEDALHA = medalha;
 
-  // ---------- V26: a Lyra fala em cada página (voz escolhida pelo Bruno: Leda/anime). Uma vez por página por sessão; dá para silenciar.
-  var FALAS = {"disciplinas": "Aqui ficam todas as disciplinas! Escolhe uma e a gente começa pela primeira aula, no seu ritmo.", "disciplina": "Essa disciplina tem várias aulas em sequência. Vai uma de cada vez, que o conteúdo encaixa direitinho!", "aula": "Hora da aula! Lê com calma, faz os exemplos e depois testa nos exercícios. Eu tô aqui do seu lado!", "exercicios": "Exercícios! Resolve no papel, digita o resultado e aperta Conferir. Você tem duas tentativas, viu?", "questoes": "Simulado é treino de prova de verdade. Respira fundo, lê o enunciado inteiro... você consegue!", "desempenho": "Aqui você vê seus acertos e erros. Errar faz parte, tá? É assim que a gente descobre o que revisar.", "ranking": "O ranking da tripulação! Cada aula concluída te faz subir. E a sua medalha cresce junto!", "conquistas": "Suas conquistas! Cada uma conta um pedacinho da sua jornada. Tô muito orgulhosa de você!", "trilhas": "As trilhas montam o caminho certinho até o seu objetivo. É só seguir as estrelas!", "plano": "Vamos organizar a semana? Um plano de estudos bem feito vale mais que maratona de última hora.", "flashcards": "Flashcards! Vira o cartão, tenta lembrar antes... e repete amanhã. A memória adora repetição.", "laboratorio": "Chegamos ao laboratório! Mexe nos controles e vê a física acontecendo bem na sua frente.", "glossario": "Esqueceu uma fórmula? Tá tudo aqui, explicadinho, com o que cada letra significa.", "formulario": "O formulário junta as fórmulas da aula num lugar só. Ótimo pra revisar antes da prova!", "bibliografia": "Esses são os livros que a gente usa nas aulas. Quer se aprofundar? Começa por aqui!", "cursos": "Esses são os cursos completos da Monitoria. Dá uma olhada e escolhe o seu próximo desafio!", "certificado": "Você terminou! Esse certificado é todinho seu. Parabéns, tripulante!", "acesso": "Oi! Entra com a sua conta Google e vem estudar com a gente. Tem plano grátis pra começar!", "inicio": "Oiê! Eu sou a Lyra! Que bom ter você aqui na Monitoria Exatas! A gente vai estudar física, matemática e astronomia juntinhos, e eu vou estar do seu lado em cada aula. Bora começar?"}, BV_A = null, BV_T = 0;
+  // ---------- V26/V27: a Lyra fica no cantinho. Fala sozinha na 1ª vez que a página abre; ao clicar nela, comenta a página (alterna fala e comentário).
+  var FALAS = {"disciplinas": "Aqui ficam todas as disciplinas! Escolhe uma e a gente começa pela primeira aula, no seu ritmo.", "disciplina": "Essa disciplina tem várias aulas em sequência. Vai uma de cada vez, que o conteúdo encaixa direitinho!", "aula": "Hora da aula! Lê com calma, faz os exemplos e depois testa nos exercícios. Eu tô aqui do seu lado!", "exercicios": "Exercícios! Resolve no papel, digita o resultado e aperta Conferir. Você tem duas tentativas, viu?", "questoes": "Simulado é treino de prova de verdade. Respira fundo, lê o enunciado inteiro... você consegue!", "desempenho": "Aqui você vê seus acertos e erros. Errar faz parte, tá? É assim que a gente descobre o que revisar.", "ranking": "O ranking da tripulação! Cada aula concluída te faz subir. E a sua medalha cresce junto!", "conquistas": "Suas conquistas! Cada uma conta um pedacinho da sua jornada. Tô muito orgulhosa de você!", "trilhas": "As trilhas montam o caminho certinho até o seu objetivo. É só seguir as estrelas!", "plano": "Vamos organizar a semana? Um plano de estudos bem feito vale mais que maratona de última hora.", "flashcards": "Flashcards! Vira o cartão, tenta lembrar antes... e repete amanhã. A memória adora repetição.", "laboratorio": "Chegamos ao laboratório! Mexe nos controles e vê a física acontecendo bem na sua frente.", "glossario": "Esqueceu uma fórmula? Tá tudo aqui, explicadinho, com o que cada letra significa.", "formulario": "O formulário junta as fórmulas da aula num lugar só. Ótimo pra revisar antes da prova!", "bibliografia": "Esses são os livros que a gente usa nas aulas. Quer se aprofundar? Começa por aqui!", "cursos": "Esses são os cursos completos da Monitoria. Dá uma olhada e escolhe o seu próximo desafio!", "certificado": "Você terminou! Esse certificado é todinho seu. Parabéns, tripulante!", "acesso": "Oi! Entra com a sua conta Google e vem estudar com a gente. Tem plano grátis pra começar!", "inicio": "Oiê! Eu sou a Lyra! Que bom ter você aqui na Monitoria Exatas! A gente vai estudar física, matemática e astronomia juntinhos, e eu vou estar do seu lado em cada aula. Bora começar?"}, COMENT = {"inicio": "Dica da Lyra: uma aula por dia já faz a sua medalha crescer rapidinho. Constância vale mais que pressa!", "disciplinas": "Se tá começando, vai de Matemática básica. É a base de tudo, até da física das estrelas!", "disciplina": "Repara na barrinha de progresso: cada aula concluída acende mais um pedacinho. Bonito, né?", "aula": "Travou em alguma parte? Abre o exemplo resolvido antes de desistir. Às vezes falta só ver alguém fazendo uma vez.", "exercicios": "Errou? Tudo bem! Olha a resolução, entende onde escorregou e tenta o próximo. É assim que a gente aprende de verdade.", "questoes": "Truque de prova: lê as alternativas antes de calcular. Às vezes dá pra eliminar metade só pela unidade!", "desempenho": "O gráfico mostra onde você tá mandando bem e onde vale revisar. Começa pela disciplina com mais erros, tá?", "ranking": "Psiu... uma aula concluída vale quarenta de luz. Dá pra passar umas posições ainda essa semana!", "conquistas": "Tem conquista escondida por aí! Estudar à noite, acertar em sequência... vai descobrindo!", "trilhas": "Cada trilha junta as disciplinas na ordem certa. Escolhe uma e deixa que eu te guio!", "plano": "Coloca horários curtinhos e realistas. Vinte minutos todo dia rendem mais que cinco horas no domingo!", "flashcards": "Se lembrou fácil, marca que lembrou. Se demorou, marca de novo. O sistema traz o cartão de volta na hora certa!", "laboratorio": "Experimenta mudar um controle de cada vez. É assim que os cientistas descobrem o que causa o quê!", "glossario": "Toda fórmula conta uma história. Lê o que cada letra significa e ela deixa de ser decoreba!", "formulario": "Salva esse formulário. Revisar as fórmulas antes de dormir ajuda a memória a fixar!", "bibliografia": "Os livros ligados a mais aulas são os mais usados. Começa por eles se quiser se aprofundar!", "cursos": "Terminou um curso, ganhou certificado! E cada aula ainda conta luz pro seu ranking.", "certificado": "Pode baixar e compartilhar, viu? Mostra pra todo mundo o que você conquistou!", "acesso": "Escola pública paga metade! E quem assina o plano anual economiza bastante. Vem com a gente!"}, BV_A = null, BV_T = 0, LY_N = 0;
   function lyraMuda() { return localStorage.getItem("pt_lyra_mudo") === "1"; }
-  function bvFecha() { var c = document.querySelector(".bv"); clearTimeout(BV_T); if (BV_A) BV_A.pause(); if (c) { c.classList.remove("on"); setTimeout(function () { c.remove(); }, 450); } }
-  function bvToca(auto) {
-    var c = document.querySelector(".bv"); if (!c) return; clearTimeout(BV_T);
-    if (BV_A) { BV_A.pause(); BV_A = null; }
-    var a = BV_A = new Audio(IMG + "vozes/lyra_" + c.getAttribute("data-pg") + ".m4a"); a.volume = .9;
-    a.addEventListener("play", function () { c.classList.add("bv-fala"); c.classList.remove("bv-pede"); });
-    a.addEventListener("pause", function () { c.classList.remove("bv-fala"); });
-    a.addEventListener("ended", function () { c.classList.remove("bv-fala"); BV_T = setTimeout(bvFecha, 6000); });
-    var pr = a.play(); if (pr && pr.catch) pr.catch(function () { if (auto) c.classList.add("bv-pede"); });
+  function lyPg() { return FALAS[PG] ? PG : null; }
+  function bvFecha() { var c = document.querySelector(".bv"); clearTimeout(BV_T); if (BV_A) BV_A.pause(); if (c) { c.classList.remove("on"); setTimeout(function () { if (!c.classList.contains("on")) c.remove(); }, 450); } }
+  function lyDock() {
+    if (document.querySelector(".ly") || !lyPg()) return;
+    document.body.insertAdjacentHTML("beforeend", '<button type="button" class="ly" data-ly aria-label="Falar com a Lyra" title="Clique para a Lyra comentar esta página"><span class="ly-av"><img src="' + IMG + 'lyra_r.webp" alt=""></span><i class="ly-on"></i><i class="ly-on"></i><span class="ly-dica">?</span></button>');
+    setTimeout(function () { var d = document.querySelector(".ly"); if (d) d.classList.add("in"); }, 60);
+  }
+  function lyEstado(falando) { var d = document.querySelector(".ly"); if (d) d.classList.toggle("ly-fala", falando); var c = document.querySelector(".bv"); if (c) c.classList.toggle("bv-fala", falando); }
+  function bvToca(arq, auto) {
+    clearTimeout(BV_T); if (BV_A) { BV_A.pause(); BV_A = null; }
+    var c = document.querySelector(".bv"); if (!c) return;
+    if (lyraMuda()) { BV_T = setTimeout(bvFecha, 9000); return; }
+    var a = BV_A = new Audio(IMG + "vozes/" + arq); a.volume = .9;
+    a.addEventListener("play", function () { lyEstado(true); c.classList.remove("bv-pede"); });
+    a.addEventListener("pause", function () { lyEstado(false); });
+    a.addEventListener("ended", function () { lyEstado(false); BV_T = setTimeout(bvFecha, 5000); });
+    var pr = a.play(); if (pr && pr.catch) pr.catch(function () { lyEstado(false); if (auto) c.classList.add("bv-pede"); BV_T = setTimeout(bvFecha, 12000); });
+  }
+  function lyDiz(tipo, auto) {
+    var pg = lyPg(); if (!pg) return; var tx = tipo === "c" ? COMENT[pg] : FALAS[pg], arq = "lyra_" + (tipo === "c" ? "c_" : "") + pg + ".m4a"; if (!tx) return;
+    var old = document.querySelector(".bv"); if (old) old.remove();
+    var mudo = lyraMuda();
+    document.body.insertAdjacentHTML("beforeend", '<aside class="bv' + (mudo ? " bv-mudo" : "") + '" role="status" aria-live="polite"><button type="button" class="bv-x" data-bvx aria-label="Fechar">×</button>'
+      + '<p class="bv-k"><b>Lyra</b> · ' + (tipo === "c" ? "comentário" : "Astrônoma da torre norte") + '</p><p class="bv-f">' + esc(tx) + "</p>"
+      + '<div class="bv-ac"><button type="button" class="bv-play" data-bvplay data-arq="' + arq + '"><i></i><span>Ouvir de novo</span></button>'
+      + '<button type="button" class="bv-som" data-bvmudo aria-pressed="' + mudo + '">' + (mudo ? "Ligar a voz" : "Silenciar a voz") + "</button></div></aside>");
+    setTimeout(function () { var c = document.querySelector(".bv"); if (c) c.classList.add("on"); }, 30);
+    bvToca(arq, auto);
   }
   function lyraFala(pg, forca) {
-    pg = FALAS[pg] ? pg : null; if (!pg || document.querySelector(".bv")) return;
-    var k = "pt_bv_" + pg; if (!forca && sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1");
-    var mudo = lyraMuda();
-    var h = '<aside class="bv a-observacao' + (mudo ? " bv-mudo" : "") + '" data-pg="' + pg + '" role="status" aria-label="A Lyra diz"><button type="button" class="bv-x" data-bvx aria-label="Fechar">×</button>'
-      + '<button type="button" class="bv-ret" data-bvplay aria-label="Ouvir a Lyra"><img src="' + IMG + 'lyra_r.webp" alt=""><i class="bv-on"></i><i class="bv-on"></i></button>'
-      + '<div class="bv-tx"><p class="bv-k"><b>Lyra</b> · Astrônoma da torre norte</p><p class="bv-f">' + esc(FALAS[pg]) + "</p>"
-      + '<div class="bv-ac"><button type="button" class="bv-play" data-bvplay><i></i><span>Ouvir a Lyra</span></button>'
-      + '<button type="button" class="bv-som" data-bvmudo aria-pressed="' + mudo + '">' + (mudo ? "Voz desligada" : "Silenciar a voz") + "</button></div></div></aside>";
-    document.body.insertAdjacentHTML("beforeend", h);
-    setTimeout(function () { var c = document.querySelector(".bv"); if (c) c.classList.add("on"); }, 40);
-    if (!mudo) setTimeout(function () { bvToca(true); }, 700); else BV_T = setTimeout(bvFecha, 9000);
+    lyDock(); if (!lyPg()) return;
+    var k = "pt_bv_" + PG; if (!forca && sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1");
+    setTimeout(function () { lyDiz("f", true); }, 500);
   }
-  window.PT_LYRA = function (pg) { lyraFala(pg || PG, true); };
+  window.PT_LYRA = function () { lyraFala(PG, true); };
   document.addEventListener("click", function (e) {
     var t = e.target;
-    if (t.closest("[data-bvplay]")) { var c0 = document.querySelector(".bv"); if (c0 && c0.classList.contains("bv-fala")) { BV_A.pause(); } else bvToca(false); return; }
-    var m = t.closest("[data-bvmudo]"); if (m) { var mu = !lyraMuda(); localStorage.setItem("pt_lyra_mudo", mu ? "1" : "0"); m.setAttribute("aria-pressed", mu); m.textContent = mu ? "Voz desligada" : "Silenciar a voz"; var c1 = m.closest(".bv"); c1.classList.toggle("bv-mudo", mu); if (mu && BV_A) BV_A.pause(); return; }
+    if (t.closest("[data-ly]")) { var c0 = document.querySelector(".bv"); if (c0 && c0.classList.contains("bv-fala")) { BV_A.pause(); bvFecha(); return; } LY_N++; lyDiz(LY_N % 2 ? "c" : "f", false); var dc = document.querySelector(".ly-dica"); if (dc) dc.remove(); return; }
+    var pl = t.closest("[data-bvplay]"); if (pl) { var c1 = document.querySelector(".bv"); if (c1 && c1.classList.contains("bv-fala")) BV_A.pause(); else bvToca(pl.getAttribute("data-arq"), false); return; }
+    var m = t.closest("[data-bvmudo]"); if (m) { var mu = !lyraMuda(); localStorage.setItem("pt_lyra_mudo", mu ? "1" : "0"); m.setAttribute("aria-pressed", mu); m.textContent = mu ? "Ligar a voz" : "Silenciar a voz"; var c2 = m.closest(".bv"); c2.classList.toggle("bv-mudo", mu); if (mu && BV_A) BV_A.pause(); return; }
     if (t.closest("[data-bvx]")) bvFecha();
   });
+
+  // ---------- V27: música ambiente bem baixinha, com botão de mudo fixo no canto. Continua do ponto onde parou ao trocar de página.
+  var MUS = { el: null, vol: .08, alvo: .08, t: 0 }, TRILHAS = [["Voyager", "trilha_2.m4a"]];
+  function musMuda() { return localStorage.getItem("pt_musica_mudo") === "1"; }
+  function musN() { var n = +localStorage.getItem("pt_trilha") || 1; return n >= 1 && n <= TRILHAS.length ? n : 1; }
+  function musFade(v) { MUS.alvo = v; clearInterval(MUS.t); var a = MUS.el; if (!a) return; MUS.t = setInterval(function () { var d = MUS.alvo - a.volume; if (Math.abs(d) < .004) { a.volume = MUS.alvo; clearInterval(MUS.t); if (MUS.alvo === 0) a.pause(); return; } a.volume = Math.max(0, Math.min(1, a.volume + d * .12)); }, 50); }
+  function musBotao() {
+    var b = document.querySelector(".mus"); if (!b) return; var on = !musMuda() && MUS.el && !MUS.el.paused;
+    b.classList.toggle("mus-on", on); b.classList.toggle("mus-off", musMuda());
+    var t = b.querySelector("[data-mus]"); t.setAttribute("aria-pressed", String(!musMuda())); t.setAttribute("aria-label", musMuda() ? "Ligar a música" : "Silenciar a música"); t.title = musMuda() ? "Música desligada" : "Música: " + TRILHAS[musN() - 1][0];
+  }
+  function musToca() {
+    if (musMuda()) return;
+    if (!MUS.el) {
+      var n = musN(), a = MUS.el = new Audio(IMG + "musica/" + TRILHAS[n - 1][1]); a.loop = true; a.volume = 0; a.preload = "auto";
+      var pos = +sessionStorage.getItem("pt_mus_t_" + n) || 0; a.addEventListener("loadedmetadata", function () { if (pos && pos < a.duration) a.currentTime = pos; });
+      a.addEventListener("play", musBotao); a.addEventListener("pause", musBotao);
+    }
+    var p = MUS.el.play(); if (p && p.then) p.then(function () { musFade(document.querySelector(".ly.ly-fala") ? .025 : MUS.vol); }, function () {}); else musFade(MUS.vol);
+  }
+  function musTroca(n) { localStorage.setItem("pt_trilha", n); if (MUS.el) { MUS.el.pause(); MUS.el = null; } musToca(); musBotao(); [].forEach.call(document.querySelectorAll("[data-mustr]"), function (x) { x.classList.toggle("on", +x.getAttribute("data-mustr") === n); }); }
+  function musMonta() {
+    if (document.querySelector(".mus")) return;
+    document.body.insertAdjacentHTML("beforeend", '<div class="mus"><button type="button" class="mus-b" data-mus><span class="mus-ic"><i></i><i></i><i></i><i></i></span><span class="mus-x"></span></button>'
+      + "</div>");
+    musBotao(); musToca();
+    var primeira = function () { document.removeEventListener("pointerdown", primeira, true); document.removeEventListener("keydown", primeira, true); if (!MUS.el || MUS.el.paused) musToca(); };
+    document.addEventListener("pointerdown", primeira, true); document.addEventListener("keydown", primeira, true);
+    setInterval(function () { if (MUS.el && !MUS.el.paused) sessionStorage.setItem("pt_mus_t_" + musN(), MUS.el.currentTime.toFixed(1)); }, 2000);
+    window.addEventListener("pagehide", function () { if (MUS.el) sessionStorage.setItem("pt_mus_t_" + musN(), MUS.el.currentTime.toFixed(1)); });
+    // abaixa a música enquanto a Lyra fala
+    new MutationObserver(function () { if (!MUS.el || MUS.el.paused) return; musFade(document.querySelector(".ly.ly-fala") ? .025 : MUS.vol); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true });
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target, pop = document.querySelector(".mus-pop");
+    if (t.closest("[data-mus]")) { var mu = !musMuda(); localStorage.setItem("pt_musica_mudo", mu ? "1" : "0"); if (mu) musFade(0); else musToca(); musBotao(); return; }
+    if (t.closest("[data-musmenu]")) { if (pop) pop.hidden = !pop.hidden; return; }
+    var tr = t.closest("[data-mustr]"); if (tr) { localStorage.setItem("pt_musica_mudo", "0"); musTroca(+tr.getAttribute("data-mustr")); if (pop) pop.hidden = true; return; }
+    if (pop && !pop.hidden && !t.closest(".mus")) pop.hidden = true;
+  });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(musMonta, 600); }); else setTimeout(musMonta, 600);
 
   function cartaoResumo(p, o) {
     var min = localStorage.getItem("pt_jr_min") === "1";
