@@ -349,7 +349,7 @@
   }
   function temPose(p, pose) { return !!(pose && pose !== "p-base" && (pose === "p-fala" || COMPOSE[p.id])); }
   // V12: a roupa (loja) vale em todas as páginas; sem roupa, cada página tem a sua pose
-  var POSEPG = { inicio: "p-base", disciplinas: "p-fala", disciplina: "p-estudo", flashcards: "p-estudo", bibliografia: "p-estudo", trilhas: "p-fala", conquistas: "p-acao", ranking: "p-acao", plano: "p-acao", aula: "p-fala" };
+  var POSEPG = { inicio: "p-base", disciplinas: "p-fala", disciplina: "p-estudo", flashcards: "p-estudo", bibliografia: "p-estudo", trilhas: "p-fala", conquistas: "p-acao", ranking: "p-acao", plano: "p-acao", aula: "p-fala", exercicios: "p-acao", questoes: "p-acao", desempenho: "p-estudo", laboratorio: "p-acao", glossario: "p-estudo", formulario: "p-estudo", certificado: "p-acao" };
   function poseAqui() { return POSEPG[PG] || "p-base"; }
   function chaveFig(p, pose, roupa) { var r = roupa || eq("roupa"); if (r !== "r-base") return p.id + "_" + r.slice(2); return temPose(p, pose) ? p.id + "_" + pose.slice(2) : p.id; }
   function pasta(chv) { return /_(campo|polar)$/.test(chv) ? "roupas/" : chv.indexOf("_") > 0 ? "poses/" : ""; }
@@ -630,17 +630,29 @@
       bibliografia: { v: "dialogo", f: "Todos os livros que sustentam as aulas. Fonte boa é metade do caminho." }
     }[PG];
   }
+  // 19/12 (V23): cartão em que o tripulante resume a página (dados vêm do pt.js em window.PT_RESUMO)
+  var JR_LADO = { disciplinas: "", disciplina: " jr-dir", aula: "", exercicios: " jr-dir", questoes: "", flashcards: " jr-dir" };
+  function cartaoResumo(p, o) {
+    var min = localStorage.getItem("pt_jr_min") === "1";
+    return '<aside class="jr a-' + p.area + (JR_LADO[PG] || "") + (min ? " jr-min" : "") + '" aria-label="Resumo de ' + esc(p.n) + '"><div class="jr-fig"><div class="jr-mov">' + figuraViva(p, "jr-f", "p-" + (o.pose || "fala")) + "</div></div>"
+      + '<div class="jr-tx"><p class="jr-k"><b>' + esc(p.n) + "</b> · " + esc(o.k || "Resumo da página") + '</p><p class="jr-t">' + esc(o.t) + "</p>"
+      + '<ul class="jr-l">' + (o.itens || []).filter(Boolean).map(function (t, i) { return '<li style="--i:' + i + '">' + esc(t) + "</li>"; }).join("") + "</ul>" + (o.dica ? '<p class="jr-d">' + esc(o.dica) + "</p>" : "") + "</div>"
+      + '<button type="button" class="jr-x" data-jrx aria-label="' + (min ? "Abrir o resumo" : "Recolher o resumo") + '"><i></i></button></aside>';
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-jrx]"); if (!b) return; var a = b.closest(".jr"), mn = a.classList.toggle("jr-min"); localStorage.setItem("pt_jr_min", mn ? "1" : "0"); b.setAttribute("aria-label", mn ? "Abrir o resumo" : "Recolher o resumo"); });
+  document.addEventListener("pt:resumo", function (e) { var p = eu(), v = document.querySelector(".jr"); if (p && v && e.detail) v.outerHTML = cartaoResumo(p, e.detail); });
   function bannerTela(p) {
-    var m = document.getElementById("pt"); if (!m || document.querySelector(".jb")) return;
-    var c = falaDaTela(p); if (!c) return;
+    var m = document.getElementById("pt"); if (!m || document.querySelector(".jb, .jr")) return;
+    var c = falaDaTela(p), rs = window.PT_RESUMO; if (!c && !rs) return;
     var alvo = m.querySelector(".pt-topo, .pt-cab"), h1 = m.querySelector("h1");
     if (!alvo && h1) alvo = h1.nextElementSibling && h1.nextElementSibling.tagName === "P" ? h1.nextElementSibling : h1;
     if (alvo && alvo.closest(".dl-ban,.aula-cab")) alvo = alvo.closest(".dl-ban,.aula-cab");  // 19/12: fala fora do banner escuro
     if (!alvo) return;
-    var quem = '<p class="jb-q"><b>' + esc(p.n) + "</b> " + esc(p.t) + "</p>", h;
+    var quem = '<p class="jb-q"><b>' + esc(p.n) + "</b> " + esc(p.t) + "</p>", h; c = c || { v: "dialogo", f: "" };
     if (c.v === "dialogo") h = '<aside class="jb jb-dialogo a-' + p.area + '"><span class="jb-ret"><img src="' + IMG + p.id + '_r.webp" alt=""></span><div class="jb-tx">' + quem + "<p>" + esc(c.f) + '</p></div><i class="jb-seta"></i></aside>';
     else if (c.v === "janela") h = '<aside class="jb jb-janela a-' + p.area + '"><div class="jb-tx"><p class="jb-k">' + c.k + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-vig"><i></i><img src="' + IMG + p.id + '_r.webp" alt=""></span></aside>';
     else h = '<aside class="jb jb-' + c.v + " a-" + p.area + '" style="--jx-f:url(' + absIMG() + "fundos/" + FAREA[p.area][0] + '.webp?v=11)"><div class="jb-tx"><p class="jb-k">' + c.k + '</p><p class="jb-big">' + c.big + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-fig"><img src="' + figura(p) + '" alt=""></span></aside>';
+    if (rs) h = cartaoResumo(p, rs);
     alvo.insertAdjacentHTML("afterend", h);
   }
 
@@ -774,7 +786,7 @@
     if (cxX) D2.push({ k: "Exercícios", h: esc("Tenta o fácil sem abrir a resposta. Travou? Volta no exemplo resolvido: ele usa a mesma ideia. Depois marca se acertou, que eu guardo para a sua revisão."), alvo: cxX });
     if (cxQ) D2.push({ k: "Teste rápido", h: esc("Lê todas as alternativas antes de marcar. A pegadinha costuma estar na que parece óbvia. " + p.f[0]), alvo: cxQ });
     var dock = document.createElement("div"); dock.className = "j-trip a-" + p.area;
-    dock.innerHTML = '<button type="button" class="j-trip-b" data-jdk aria-label="Dicas de ' + esc(p.n) + '"><span class="j-trip-fig">' + figuraViva(p, "", "p-fala") + '</span><span class="j-trip-t"><b>' + esc(p.n) + '</b><em>Dicas · <span class="j-dn">' + D2.length + '</span></em></span><i class="j-nova"></i></button>';
+    dock.innerHTML = '<button type="button" class="j-trip-b" data-jdk aria-label="Dicas de ' + esc(p.n) + '"><span class="j-trip-fig" data-pose="fala">' + figuraViva(p, "", "p-fala") + '</span><span class="j-trip-t"><b>' + esc(p.n) + '</b><em>Dicas · <span class="j-dn">' + D2.length + '</span></em></span><i class="j-nova"></i></button>';
     var pop = document.createElement("div"); pop.className = "j-pop a-" + p.area; document.body.appendChild(pop);
     var pan = document.createElement("div"); pan.className = "j-dicas a-" + p.area; document.body.appendChild(pan);
     document.body.appendChild(dock);
@@ -792,10 +804,10 @@
       pan.classList.add("on"); posiciona(pan);
     }
     function fecha() { pan.classList.remove("on"); }
-    function avisa(i, txt) {
+    function avisa(i, txt, tag) {
       if (pan.classList.contains("on")) return;
       var agora = Date.now(); if (agora - ultPop < 9000) return; ultPop = agora;
-      pop.innerHTML = '<p class="jf-tag">' + esc(txt ? "Tripulante" : "Nova dica") + '</p><p>' + (txt ? esc(txt) : esc(D2[i].k)) + "</p>" + (txt ? "" : "<small>Toque para ler</small>");
+      pop.innerHTML = '<p class="jf-tag">' + esc(txt ? (tag || "Tripulante") : "Nova dica") + '</p><p>' + (txt ? esc(txt) : esc(D2[i].k)) + "</p>" + (txt ? "" : "<small>Toque para ler</small>");
       pop.setAttribute("data-i", txt ? "" : i); dock.classList.add("tem"); pop.classList.add("on"); posiciona(pop);
       clearTimeout(tPop); tPop = setTimeout(function () { pop.classList.remove("on"); }, 6500);
     }
@@ -814,7 +826,14 @@
       var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (!en.isIntersecting) return; D2.forEach(function (d, i) { if (d.alvo === en.target && !vistos[i] && i > 0) { avisa(i); } }); }); }, { rootMargin: "0px 0px -45% 0px" });
       D2.forEach(function (d, i) { if (d.alvo && i > 0) io.observe(d.alvo); });
     }
-    setTimeout(function () { avisa(0); }, 900);
+    setTimeout(function () { if (!window.PT_PASSO) avisa(0); }, 900);
+    // V23: a cada passo o tripulante troca de pose e comenta; passo concluído = pulinho
+    function poseDock(ps) { var f = dock.querySelector(".j-trip-fig"); if (!f || f.getAttribute("data-pose") === ps) return; f.setAttribute("data-pose", ps); f.classList.add("troca"); setTimeout(function () { f.innerHTML = figuraViva(p, "", "p-" + ps); f.classList.remove("troca"); }, 260); }
+    function passo(d) { if (!d) return; poseDock(d.pose); ultPop = 0; setTimeout(function () { avisa(0, d.txt, d.k); }, d.ini ? 1100 : 380); }
+    document.addEventListener("pt:passo", function (e) { passo(e.detail); });
+    if (window.PT_PASSO) passo(window.PT_PASSO);
+    var nvP = document.getElementById("au-passos"), oks = nvP ? nvP.querySelectorAll(".ok").length : 0;
+    if (nvP) new MutationObserver(function () { var n = nvP.querySelectorAll(".ok").length; if (n > oks) { dock.classList.remove("pula"); void dock.offsetWidth; dock.classList.add("pula"); poseDock("acao"); } oks = n; }).observe(nvP, { attributes: true, subtree: true, attributeFilter: ["class"] });
     // reações ao progresso
     var ja = {};
     setInterval(function () {
@@ -849,7 +868,7 @@
     });
     // blocos abaixo da dobra entram ao rolar
     var fila = [], vis = {};
-    document.querySelectorAll("#pt .pt-main section, #pt .pt-main h2, #pt .discs > *, #pt .cons > *, #pt .lab-grade > *, #pt .sims-g > *, #pt .cds-l > *, #pt .emb, #pt .fig, #pt .pt-lado > *, #pt .tri-l > *, #pt .loja > *").forEach(function (el) {
+    document.querySelectorAll("#pt .dr, #pt .dl-k, #pt .dl-card, #pt .dr-card > header, #pt .cat-area > h3, #pt .bx-aula, #pt .exq, #pt .pt-main section, #pt .pt-main h2, #pt .discs > *, #pt .cons > *, #pt .lab-grade > *, #pt .sims-g > *, #pt .cds-l > *, #pt .emb, #pt .fig, #pt .pt-lado > *, #pt .tri-l > *, #pt .loja > *").forEach(function (el) {
       if (el.classList.contains("j-rev") || el.closest(".j-rev")) return;
       var r = el.getBoundingClientRect(); if (r.top < innerHeight * .92 || r.height === 0) return;
       var pai = el.parentElement, n = vis[pai.className] = (vis[pai.className] || 0) + 1;

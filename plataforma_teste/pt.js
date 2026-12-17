@@ -824,6 +824,9 @@
     trilha([["Início", R], ["Disciplinas"]]);
     var f = QS.get("area"), e = QS.get("etapa") || (f === "observacao" ? "astronomia" : "");
     main.innerHTML = catalogo("Aulas e disciplinas", e);
+    var rt = 0, rf = 0, por = ETAPAS.map(function (et) { var a = 0, b = 0; DISC.forEach(function (d) { if (etapaDe(d.m) !== et) return; b += d.m.n; a += eu ? discFeitas(d.c, d.mi) : 0; }); rt += b; rf += a; return ETQ[et].t + " " + a + "/" + b; });
+    var ru = eu && ultimaFeita(), rc = ru && ru.split("-")[0], rx = 0; if (rc && C[rc]) for (var rj = ki(ru) + 1; rj <= C[rc].aulas.length; rj++) if (!feita(rc, rj)) { rx = rj; break; }
+    resumo({ k: "Resumo da página", pose: "fala", t: rf ? "Você já fez " + rf + " de " + rt + " aulas. Tá construindo uma base e tanto." : "São " + rt + " aulas, da Educação Básica até a Astronomia. Bora começar?", itens: (rx ? ["Próxima na sua fila: " + C[rc].aulas[rx - 1][0] + " (" + C[rc].modulos[modDe(rc, rx)].t + ")"] : ["Começa pela etapa em que você está agora: as disciplinas seguem a ordem do curso."]).concat([por.join(" · "), "Procurando um assunto? A busca acha aula por palavra (fração, derivada, Newton…)."]) });
     if (f && (f === "matematica" || f === "fisica")) { var b = document.querySelector('[data-filtro="' + f + '"]'); if (b) b.click(); }
     filtra();
   }
@@ -848,6 +851,8 @@
       + '<section class="dl-k dl-fix"><p class="vk">Para fixar</p><a href="' + discUrl(c, MI) + 'formulario/">Formulário e lista <span>→</span></a><a href="' + R + "exercicios/?etapa=" + et + "&area=" + c + '">Exercícios por assunto <span>→</span></a><a href="' + R + 'flashcards/">Flashcards <span>→</span></a></section></div>'
       + '<div class="dl-corpo"><section class="dl-card"><header><h3>Aulas</h3><small>cada uma vale +' + LUZ_AULA + " de luz</small></header>" + lista + "</section>"
       + '<div class="dl-lado"><section class="dl-card"><header><h3>' + esc(x.area) + " · " + esc(ETQ[et].t) + "</h3></header>" + irmas + '</section><section class="dl-card" id="livros"><header><h3>Livros indicados</h3><small><a href="' + R + 'bibliografia/#b-' + c + '">ver todos</a></small></header>' + livros(c) + "</section></div></div>";
+    var tmin = x.aulas.slice(m.ini - 1, m.ini - 1 + m.n).reduce(function (t, a) { return t + a[1]; }, 0);
+    resumo({ k: "Resumo da disciplina", pose: "estudo", t: f === m.n ? m.t + " está fechada. Que orgulho!" : f ? "Você fez " + f + " de " + m.n + " aulas de " + m.t + ". Falta pouco." : m.t + " tem " + pl(m.n, "aula") + ", uns " + dur(tmin) + " no total.", itens: ["O caminho: " + x.aulas.slice(m.ini - 1, m.ini + 2).map(function (a) { return a[0]; }).join(" → ") + (m.n > 3 ? " → …" : ""), pa ? "Próxima: " + pa[0] + " (" + pa[1] + " min)" : "Todas feitas: o certificado já está liberado.", "Cada aula tem teoria, fórmulas, exemplos, exercícios e teste, em passos."] });
   }
   function aula() {
     var x = C[AC], a = x && x.aulas[AI - 1];
@@ -879,7 +884,7 @@
   // 19/12 (V20): a aula vira um caminho em passos (Teoria → Fórmulas → Exemplos → Exercícios → Teste), um de cada vez
   var PASSOS = [["teoria", "Teoria", "Leia com calma. As figuras e o laboratório mostram a ideia acontecendo."], ["formulas", "Fórmulas", "O resumo do que usar e as pegadinhas que mais derrubam."], ["exemplos", "Exemplos", "Tente resolver no papel antes de abrir a resolução."], ["exercicios", "Exercícios", "Resolva, confira a resposta e diga como foi. Eu guardo para a revisão."], ["teste", "Teste rápido", "Múltipla escolha com correção na hora. Feche aqui e conclua a aula."]];
   function etapasAula() {
-    var mat = main.querySelector(".materia"); if (!mat || mat.dataset.et) return; mat.dataset.et = 1;
+    var mat = main.querySelector(".materia"); if (!mat || mat.dataset.et) return; mat.dataset.et = 1; window.PT_RESUMO = null;
     var gr = {}; PASSOS.forEach(function (p) { gr[p[0]] = []; });
     [].slice.call(mat.children).forEach(function (el) {
       var k = el.matches(".box.fx,.box.er") ? "formulas" : el.matches(".box.ex") ? "exemplos" : el.matches(".box.exr") ? "exercicios" : el.matches("#pt-quiz,#pt-cards") ? "teste" : "teoria";
@@ -900,9 +905,21 @@
     });
     var ac = main.querySelector(".aula-acoes"); if (ac) ac.hidden = true;
     var st = ((LS().aula || {})[aulaK()]) || {}, hp = (location.hash.match(/^#passo-(\d)/) || [])[1];
+    var hs_ = [].map.call(mat.querySelectorAll(".au-teoria h2[id]"), function (h) { return h.textContent.trim(); }), mn_ = C[AC].aulas[AI - 1];
+    resumo({ k: "Resumo da aula", pose: "fala", t: "Nesta aula, " + pl(hs_.length || 1, "ideia central", "ideias centrais") + " em uns " + mn_[1] + " min.", itens: hs_.slice(0, 4).concat([L.map(function (p) { return auResumo(p[0], gr[p[0]]); }).slice(1).join(" · ")]), dica: "Use ← e → no teclado para trocar de passo." });
     auMostra(hp ? Math.min(L.length - 1, +hp - 1) : Math.min(L.length - 1, st.passo || 0), true);
   }
   var AU_L = null;
+  // 19/12 (V23): o tripulante resume a página (jogo.js desenha o cartão) e comenta cada passo da aula
+  function resumo(o) { window.PT_RESUMO = o; try { document.dispatchEvent(new CustomEvent("pt:resumo", { detail: o })); } catch (e) {} }
+  function auFala(k, sec) {
+    var n = function (q) { return sec.querySelectorAll(q).length; }, h2 = sec.querySelector("h2[id]");
+    if (k === "teoria") return { pose: "estudo", txt: "São " + pl(n("h2[id]"), "seção", "seções") + (h2 ? '. Começa por "' + h2.textContent.trim() + '"' : "") + " e não pula as figuras: elas explicam muito." };
+    if (k === "formulas") return { pose: "fala", txt: pl(n(".box.fx li"), "fórmula") + " para guardar. Para cada uma, fala em voz alta o que cada letra significa e a unidade." };
+    if (k === "exemplos") return { pose: "estudo", txt: pl(n(".box.ex"), "exemplo resolvido", "exemplos resolvidos") + ". Tenta no papel primeiro e só depois abre a resolução." };
+    if (k === "exercicios") { var st = ((LS().aula || {})[aulaK()]) || {}, d = Object.keys(st.ex || {}).length, t = n(".exq"); return { pose: "acao", txt: d >= t ? "Todos os exercícios marcados. Bora para o teste rápido?" : d + " de " + t + " feitos. Abre a resposta só depois de tentar e marca como foi, que eu guardo para a revisão." }; }
+    return { pose: "acao", txt: pl(n(".qz-i"), "questão", "questões") + " com correção na hora. Fechando o teste, a aula vale +" + LUZ_AULA + " de luz." };
+  }
   function auResumo(k, els) {
     var n = 0; els.forEach(function (el) { n += k === "teoria" ? (el.tagName === "H2" ? 1 : 0) : k === "exemplos" ? 1 : k === "exercicios" ? el.querySelectorAll(".exq").length : k === "teste" ? el.querySelectorAll(".qz-i").length : k === "formulas" ? el.querySelectorAll("li").length : 0; });
     return k === "teoria" ? (n ? pl(n, "seção", "seções") : "leitura") : k === "exemplos" ? pl(n, "resolvido", "resolvidos") : k === "exercicios" ? pl(n, "exercício") : k === "teste" ? pl(n, "questão", "questões") : pl(n, "item", "itens");
@@ -921,10 +938,19 @@
     salvaAula(function (s) { s.passo = i; });
     document.querySelectorAll("#au-passos button").forEach(function (b) { var j = +b.getAttribute("data-passo"); b.classList.toggle("on", j === i); b.classList.toggle("ok", auFeito(AU_L[j][0])); });
     history.replaceState(null, "", location.pathname + location.search + "#passo-" + (i + 1));
-    auToc(i);
+    auToc(i); auProg();
+    var bo = document.querySelector("#au-passos button.on"), nvv = document.getElementById("au-passos"); if (bo && nvv && nvv.scrollWidth > nvv.clientWidth) nvv.scrollTo({ left: bo.offsetLeft - nvv.clientWidth / 2 + bo.clientWidth / 2, behavior: ini ? "auto" : "smooth" });
+    var sx = document.querySelector('.au-p[data-p="' + i + '"]'); if (sx) { var fl = auFala(k, sx); fl.k = AU_L[i][1]; fl.i = i; fl.ini = !!ini; window.PT_PASSO = fl; try { document.dispatchEvent(new CustomEvent("pt:passo", { detail: fl })); } catch (e) {} }
     if (!ini) { var nv = document.getElementById("au-passos"); scrollTo({ top: nv.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); }
     var sm = document.querySelector('.au-p[data-p="' + i + '"]'); if (sm) montaSims(sm);
   }
+  function auProg() { var nv = document.getElementById("au-passos"); if (!nv || !AU_L) return; var d = AU_L.filter(function (p) { return auFeito(p[0]); }).length; nv.style.setProperty("--au", (100 * d / AU_L.length) + "%"); }
+  document.addEventListener("keydown", function (ev) {
+    if (!AU_L || ev.target.closest("input,textarea,select,[contenteditable]") || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    var on = document.querySelector("#au-passos button.on"), i = on ? +on.getAttribute("data-passo") : 0;
+    if (ev.key === "ArrowRight" && i < AU_L.length - 1) { ev.preventDefault(); auMostra(i + 1); } else if (ev.key === "ArrowLeft" && i > 0) { ev.preventDefault(); auMostra(i - 1); }
+    else { var lk = ev.key === "ArrowRight" ? document.querySelector(".aula-nav .prx") : ev.key === "ArrowLeft" ? document.querySelector(".aula-nav .ant") : null; if (lk) location.href = lk.href; }
+  });
   function auToc(i) {
     var toc = document.getElementById("pt-toc"); if (!toc || !AU_L) return;
     toc.innerHTML = '<span class="rot">Nesta aula</span><ol class="au-toc">' + AU_L.map(function (p, j) {
@@ -1044,7 +1070,7 @@
       });
     }, { passive: true });
     document.addEventListener("keydown", function (ev) {
-      if (ev.target.closest("input,textarea,select") || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      if (AU_L || ev.target.closest("input,textarea,select") || ev.metaKey || ev.ctrlKey || ev.altKey) return;
       var a = ev.key === "ArrowLeft" ? document.querySelector(".aula-nav .ant") : ev.key === "ArrowRight" ? document.querySelector(".aula-nav .prx") : null;
       if (a) location.href = a.href;
     });
@@ -1241,7 +1267,7 @@
     var bt = document.querySelector(".pt-fixa [data-concluir]"), pronto = lido >= 80 && (!nq || qz >= nq);
     if (bt) bt.classList.toggle("pulsa", pronto && !ok);
   }
-  function salvaAula(fn) { var o = LS(); o.aula = o.aula || {}; var k = aulaK(), st = o.aula[k] = o.aula[k] || {}; fn(st); salvaLS(o); progressoAula(); if (AU_L) document.querySelectorAll("#au-passos button").forEach(function (b) { b.classList.toggle("ok", auFeito(AU_L[+b.getAttribute("data-passo")][0])); }); }
+  function salvaAula(fn) { var o = LS(); o.aula = o.aula || {}; var k = aulaK(), st = o.aula[k] = o.aula[k] || {}; fn(st); salvaLS(o); progressoAula(); if (AU_L) document.querySelectorAll("#au-passos button").forEach(function (b) { b.classList.toggle("ok", auFeito(AU_L[+b.getAttribute("data-passo")][0])); }); auProg(); }
   function aulaExtras() {
     var mat = main.querySelector(".materia"); if (!mat) return;
     var o = LS(), st = ((o.aula || {})[aulaK()]) || {};
@@ -1500,6 +1526,8 @@
       h += "</div>";
     });
     main.innerHTML = h + '<p class="vazio cat-nada" hidden>Nenhum bloco com esse nome. Tente outra palavra.</p></section>';
+    var bx_ = LS().bex || {}, nres = 0, emc_ = null; for (var kb in bx_) nres += Object.keys(bx_[kb]).length; blocos().some(function (b) { var n_ = Object.keys(bx_[b.k] || {}).length; if (n_ && n_ < b.ex) { emc_ = b; return true; } });
+    resumo({ k: "Resumo da página", pose: "acao", t: nres ? "Você já resolveu " + nres + " exercícios. Mão na massa é o que fixa." : blocos().length + " blocos de exercícios, um por assunto. Escolhe um e treina.", itens: [emc_ ? "Em andamento: " + emc_.t + " (" + Object.keys(bx_[emc_.k]).length + " de " + emc_.ex + ")" : "Cada exercício tem a resolução escondida para você tentar antes.", "Depois de abrir a resolução, marca se acertou: o contador do bloco anda.", "No fim do bloco, treina com questões de múltipla escolha."] });
     var bu = document.getElementById("ex-busca"); bu.addEventListener("input", filtraEx);
     var fa = QS.get("area"); if (fa) { var bf = document.querySelector('[data-xa="' + fa + '"]'); if (bf) bf.click(); }
     filtraEx();
@@ -1542,7 +1570,11 @@
       main.innerHTML = h;
       main.querySelectorAll(".bx-l details").forEach(function (dt) { dt.addEventListener("toggle", function () { if (dt.open) dt.parentNode.querySelector(".auto").hidden = false; }); });
       bxConta(b, tot);
+      var ac_ = 0, er_ = 0; for (var q_ in rs) { if (rs[q_] === 1) ac_++; else er_++; }
+      resumo({ k: "Resumo do bloco", pose: er_ ? "estudo" : "acao", t: ac_ + er_ ? "Você acertou " + ac_ + " e travou em " + er_ + " de " + tot + "." : b.t + ": " + pl(tot, "exercício") + " em " + pl(b.aulas.length, "aula") + ".", itens: [er_ ? "Volta nos que travou: o filtro \"Só os que errei\" deixa só eles na tela." : "Resolve no papel antes de abrir a resolução.", "Travou de vez? \"Rever a teoria\" abre a aula daquele exercício.", b.q ? "Depois, treina com " + pl(Math.min(15, b.q), "questão", "questões") + " de múltipla escolha." : "Marca como foi em cada um para o contador andar."] });
+      if (er_) main.querySelector(".bx-ban .dl-ban-ac").insertAdjacentHTML("beforeend", '<button class="vpill lin" data-bxerr>Só os que errei</button>');
       main.onclick = function (ev) {
+        var fe = ev.target.closest("[data-bxerr]"); if (fe) { var on_ = fe.classList.toggle("on"); fe.textContent = on_ ? "Mostrar todos" : "Só os que errei"; main.querySelectorAll(".bx-l .exq").forEach(function (li) { li.hidden = on_ && !li.classList.contains("errou"); }); main.querySelectorAll(".bx-aula").forEach(function (sc) { sc.hidden = on_ && !sc.querySelector(".exq.errou"); }); return; }
         var z = ev.target.closest("[data-bxr]"); if (!z) return;
         var li = z.closest("[data-bx]"), id = li.getAttribute("data-bx"), v = +z.getAttribute("data-bxr"), oo = LS();
         oo.bex = oo.bex || {}; oo.bex[b.k] = oo.bex[b.k] || {}; oo.bex[b.k][id] = v; salvaLS(oo);

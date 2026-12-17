@@ -1273,6 +1273,8 @@ body.tema-escuro:not(.jogo) .fx-foco.on i{color:#1c0070}
 
 
 
+
+
 /* ===== V9: ajustes finos dos temas (depois do bloco gerado) ===== */
 /* botão de tema dentro da chave de layout */
 .j-modo-s{width:1px;align-self:stretch;margin:4px 4px;background:currentColor;opacity:.15}
@@ -2725,3 +2727,93 @@ body .pt .dr-feita .icd{background:rgba(46,158,107,.1);border-color:rgba(46,158,
 .dl-ban .icd{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#F1EEE9;--w-k:#B9A2FF;box-shadow:0 30px 60px -30px rgba(135,98,243,.7)}
 .dl-ban .icd svg{stroke-width:1.2}
 .icd svg{width:66%;height:66%;stroke-width:1.9}.icd .k{stroke-width:2.3}.icd .fk{fill-opacity:.35}
+/* ===================== V23 (19/12): tripulante resume as páginas + animações refinadas ===================== */
+/* cartão de resumo: o tripulante sai por cima do cartão */
+.jr{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:0 26px;align-items:center;margin:52px 0 18px;padding:26px 28px 26px 0;background:var(--w-pan);border:1px solid var(--w-fio);border-radius:var(--w-rd);color:var(--w-tx);animation:jr-entra .8s cubic-bezier(.2,.8,.2,1) both}
+.jr.jr-dir{grid-template-columns:auto minmax(0,1fr) 190px;padding:26px 0 26px 28px}.jr.jr-dir .jr-fig{order:3}.jr.jr-dir .jr-x{order:0;align-self:start}.jr.jr-dir .jr-tx{order:1}
+.jr-fig{position:relative;align-self:stretch;margin:-58px 0 -26px;overflow:hidden;border-radius:0 0 0 var(--w-rd);min-height:200px}
+.jr.jr-dir .jr-fig{border-radius:0 0 var(--w-rd) 0}
+.jr-fig::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:46%;background:radial-gradient(50% 60% at 50% 100%,var(--w-at2),transparent 70%);z-index:0;pointer-events:none}
+.jr-mov{position:absolute;left:50%;top:0;width:200px;margin-left:-100px;z-index:1;animation:jr-sobe 1s cubic-bezier(.2,.8,.2,1) .15s both}
+.jr .jf-fig{position:relative!important;display:block;height:400px!important;width:auto!important;margin:0!important;transform-origin:50% 100%;cursor:default}
+.jr .jf-fig>img:first-child{display:block;height:100%;width:auto;margin:0 auto;filter:drop-shadow(0 14px 22px rgba(22,20,28,.25))}
+.jr .jf-fig .jf-pisca{position:absolute;height:auto;max-width:none;opacity:0;pointer-events:none;animation:j-pisca 5.2s infinite;animation-delay:var(--d,0s);filter:none}
+.jr .jf-fig.fala,.jr .jf-fig.p-base{animation:jv-gesto 5.5s ease-in-out infinite}
+.jr .jf-fig.estudo{animation:jv-balanca 7s ease-in-out infinite}
+.jr .jf-fig.acao{animation:jv-pulinho 4.6s ease-in-out infinite}
+.jr .jf-fig.campo,.jr .jf-fig.polar{animation:jv-respira 5s ease-in-out infinite}
+.jr.jr-dir .jr-mov{transform:scaleX(-1)}
+.jr-fig:hover .jr-mov{animation:jr-oi .7s cubic-bezier(.3,1.6,.5,1) both}
+.jr-tx{min-width:0;padding:0}
+.jr-k{margin:0 0 8px!important;font-size:11px!important;letter-spacing:.18em;text-transform:uppercase;color:var(--w-k)!important}
+.jr-k b{font-weight:500;color:var(--w-tx)}
+body .pt .jr-t{margin:0 0 12px!important;font-size:21px!important;line-height:1.3;font-weight:400;letter-spacing:-.01em;color:var(--w-tx)!important;animation:jr-txt .7s cubic-bezier(.2,.8,.2,1) .25s both}
+.jr-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+body .pt .jr-l li{position:relative;padding-left:20px;font-size:14px;line-height:1.5;color:var(--w-mu)!important;animation:jr-txt .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.4s + var(--i) * .09s)}
+.jr-l li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;background:var(--w-k);transform:rotate(45deg)}
+body .pt .jr-d{margin:12px 0 0!important;font-size:12.5px;color:var(--w-mu2)!important}
+.jr-x{all:unset;box-sizing:border-box;cursor:pointer;align-self:start;width:32px;height:32px;margin-right:-8px;border-radius:50%;display:grid;place-items:center;color:var(--w-mu);transition:background .2s}
+.jr.jr-dir .jr-x{margin:0 0 0 -8px}
+.jr-x:hover{background:var(--w-cab)}.jr-x i{width:12px;height:1.5px;background:currentColor;position:relative}
+.jr-min .jr-x i::after{content:"";position:absolute;inset:0;background:currentColor;transform:rotate(90deg)}
+.jr.jr-min{margin-top:30px;padding-top:16px;padding-bottom:16px}.jr-min .jr-l,.jr-min .jr-d{display:none}.jr-min .jr-fig{margin:-34px 0 -16px;min-height:90px}.jr-min .jr-mov{width:130px;margin-left:-65px}.jr-min .jf-fig{height:260px!important}
+body .pt .jr-min .jr-t{margin:0!important;font-size:16px!important}
+.dl-ban + .jr,.aula-cab + .jr{margin-top:62px}
+@keyframes jr-entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes jr-sobe{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.jr.jr-dir .jr-mov{animation-name:jr-sobe-esp}
+@keyframes jr-sobe-esp{from{opacity:0;transform:scaleX(-1) translateY(60px)}to{opacity:1;transform:scaleX(-1)}}
+@keyframes jr-oi{0%{transform:translateY(0)}40%{transform:translateY(-10px) rotate(-2deg)}100%{transform:none}}
+.jr.jr-dir .jr-fig:hover .jr-mov{animation-name:jr-oi-esp}
+@keyframes jr-oi-esp{0%{transform:scaleX(-1)}40%{transform:scaleX(-1) translateY(-10px) rotate(-2deg)}100%{transform:scaleX(-1)}}
+@keyframes jr-txt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:700px){.jr,.jr.jr-dir{grid-template-columns:110px minmax(0,1fr) auto;gap:0 14px;padding:18px 14px 18px 0;margin-top:44px}.jr.jr-dir .jr-fig{order:0}.jr.jr-dir .jr-tx{order:1}.jr.jr-dir .jr-x{order:2;margin:0 -4px 0 0}.jr.jr-dir .jr-mov{transform:none;animation-name:jr-sobe}.jr-fig{margin:-44px 0 -18px;min-height:150px}.jr-mov{width:130px;margin-left:-65px}.jr .jf-fig{height:280px!important}body .pt .jr-t{font-size:17px!important}body .pt .jr-l li{font-size:13px}.jr-l li:nth-child(n+3){display:none}}
+/* tripulante das aulas: troca de pose com fade, respira e dá pulinho quando um passo fecha */
+.j-trip-fig{transition:opacity .26s ease,transform .26s ease}
+.j-trip-fig.troca{opacity:0;transform:translateY(10px)}
+.j-trip-fig .jf-fig{animation:jr-resp-esp 5s ease-in-out infinite}
+.j-trip-fig[data-pose=acao] .jf-fig{animation:jr-pulo-esp 4.6s ease-in-out infinite}
+.j-trip-fig[data-pose=estudo] .jf-fig{animation:jr-balanca-esp 7s ease-in-out infinite}
+@keyframes jr-resp-esp{0%,100%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-4px) scale(1.012)}}
+@keyframes jr-balanca-esp{0%,100%{transform:scaleX(-1) rotate(-1deg)}50%{transform:scaleX(-1) rotate(1deg) translateY(-4px)}}
+@keyframes jr-pulo-esp{0%,62%,100%{transform:scaleX(-1) translateY(0)}70%{transform:scaleX(-1) translateY(2px) scale(1.02,.97)}80%{transform:scaleX(-1) translateY(-14px)}90%{transform:scaleX(-1) translateY(0)}}
+.j-trip.pula .j-trip-b{animation:jr-festa .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes jr-festa{0%{transform:none}30%{transform:translateY(-22px) rotate(-3deg)}60%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}
+.j-trip.pula::after{content:"✦  ✦  ✦";position:absolute;left:50%;top:10px;transform:translateX(-50%);font-size:14px;letter-spacing:6px;color:#B9A2FF;pointer-events:none;animation:jr-estrelas 1.3s ease-out forwards}
+@keyframes jr-estrelas{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-50px) scale(1.2)}}
+/* aula: barra de progresso dos passos, troca de passo animada */
+.au-passos::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#2E9E6B var(--au,0%),transparent var(--au,0%));transition:background .6s}
+.au-passos{position:sticky}
+body .pt .au-p:not([hidden]){animation:au-in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes au-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.au-passos button{transition:background .25s,transform .2s}.au-passos button:active{transform:scale(.97)}
+.au-passos button.ok em{animation:au-ok .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes au-ok{0%{transform:scale(.6)}100%{transform:none}}
+body .pt .au-exercicios .exq.fez::before,body .pt .au-exercicios .exq.errou::before{animation:au-ok .45s cubic-bezier(.3,1.6,.5,1)}
+body .pt .au-p details[open]>p,body .pt .au-p details[open]>div,body .pt .bx-l details[open]>p{animation:au-in .4s cubic-bezier(.2,.8,.2,1) both}
+body .pt .au-teste .alt{transition:border-color .15s,background .2s,transform .15s}body .pt .au-teste .alt:active:not([disabled]){transform:scale(.99)}
+body .pt .au-teste .alt.certa b,body .pt .au-teste .alt.errada b{animation:au-ok .45s cubic-bezier(.3,1.6,.5,1)}
+body .pt .au-teste .com{animation:au-in .4s cubic-bezier(.2,.8,.2,1) both}
+/* site todo: barras enchem, pílulas respondem, banners respiram, linhas entram em cascata */
+.vbar i{animation:vb-enche 1.2s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes vb-enche{from{width:0}}
+.vpill,.dr-b,.dl-b,.vchip{transition:background .2s,color .2s,border-color .2s,transform .15s,box-shadow .25s}
+.vpill:hover{box-shadow:0 8px 20px -12px rgba(91,63,208,.6)}
+.vpill:active,.dr-b:active,.vchip:active{transform:scale(.97)}
+.dl-ban::before{animation:jr-brilho 16s ease-in-out infinite alternate}
+@keyframes jr-brilho{from{transform:translate(0,0)}to{transform:translate(-6%,4%)}}
+.dl-ban-art .icd{animation:jr-flutua 7s ease-in-out infinite}
+@keyframes jr-flutua{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.dl-ban-art .icd svg *{stroke-dasharray:200;stroke-dashoffset:200;animation:jr-traco 1.6s cubic-bezier(.4,0,.2,1) .3s forwards}
+.dl-ban-art .icd svg .f{stroke-dasharray:none;animation:jr-txt .6s 1.2s both}
+@keyframes jr-traco{to{stroke-dashoffset:0}}
+body .pt .dr.dr{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+body .pt .dr.dr:hover{transform:translateX(4px)}
+body .pt .dr.dr:hover .icd{transform:rotate(-4deg) scale(1.05)}
+.icd{transition:transform .3s cubic-bezier(.3,1.4,.5,1),background .2s,border-color .2s}
+body .pt .dr.dr.j-rev{opacity:0;transform:translateY(18px)}body .pt .dr.dr.j-rev.j-rev-on{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.2,.8,.2,1) var(--rd,0s),transform .6s cubic-bezier(.2,.8,.2,1) var(--rd,0s)}
+.dl-k,.dl-card,.dr-card{transition:box-shadow .3s,border-color .3s}
+.dl-k:hover,.dr-card:hover{box-shadow:0 18px 40px -30px rgba(22,20,28,.5)}
+.vring{animation:jr-txt .8s cubic-bezier(.2,.8,.2,1) .2s both}
+@media (prefers-reduced-motion:reduce){.jr,.jr *,.j-trip *,.au-p,.vbar i,.dl-ban::before,.dl-ban-art .icd,.dl-ban-art .icd svg *,.j-trip.pula::after{animation:none!important;transition:none!important}.dl-ban-art .icd svg *{stroke-dashoffset:0}}
+body .pt .seg3-t b{white-space:nowrap;font-size:clamp(15px,1.25vw,18px)}
