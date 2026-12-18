@@ -683,34 +683,12 @@
   function mdTier(lv) { return Math.min(4, Math.floor((Math.max(1, lv) - 1) / 5)); }
   function mdNome(lv) { var t = mdTier(lv), k = lv > 20 ? 5 : (lv - 1) % 5 + 1; return MD_T[t][0] + " " + ["I", "II", "III", "IV", "V"][k - 1]; }
   function medalha(lv, cls) {
-    // 19/12 (V26b): emblema de astrolábio, sem fita. Rosa dos ventos facetada + aro com marcas + núcleo escuro com o número.
-    // Bronze: 4 pontas · Prata: +4 diagonais · Ouro: +órbita · Platina: +8 pontas finas · Estelar: brilho roxo e 2 órbitas.
-    lv = Math.max(1, lv || 1); var t = mdTier(lv), c = MD_T[t], k = lv > 20 ? 5 : (lv - 1) % 5 + 1, u = "md" + (++MD_N), C = 60, s = "";
-    var P = function (r, a) { return (C + r * Math.cos(a)).toFixed(2) + "," + (C + r * Math.sin(a)).toFixed(2); };
-    var ponta = function (a, R, w, op) { var T = P(R, a), L = P(30, a - w), D = P(30, a + w), M = C + "," + C; return '<polygon points="' + T + " " + L + " " + M + '" fill="' + c[1] + '" opacity="' + op + '"/><polygon points="' + T + " " + D + " " + M + '" fill="' + c[3] + '" opacity="' + op + '"/>'; };
-    s += '<defs><linearGradient id="' + u + 'm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[1] + '"/><stop offset=".5" stop-color="' + c[2] + '"/><stop offset="1" stop-color="' + c[3] + '"/></linearGradient>'
-      + '<radialGradient id="' + u + 'c" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="' + (t === 4 ? "#3b2479" : "#262033") + '"/><stop offset="1" stop-color="#0a0810"/></radialGradient>'
-      + '<radialGradient id="' + u + 'g"><stop offset="0" stop-color="' + c[2] + '" stop-opacity=".55"/><stop offset="1" stop-color="' + c[2] + '" stop-opacity="0"/></radialGradient>'
-      + '<linearGradient id="' + u + 'b" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
-      + '<clipPath id="' + u + 'k"><circle cx="60" cy="60" r="31"/></clipPath></defs>';
-    if (t >= 3) s += '<circle cx="60" cy="60" r="58" fill="url(#' + u + 'g)"/>';
-    var Q = Math.PI / 4, i;
-    if (t >= 3) for (i = 0; i < 8; i++) s += ponta(i * Q + Q / 2 - Math.PI / 2, 47, .07, .55);      // pontas finas
-    if (t >= 1) for (i = 0; i < 4; i++) s += ponta(i * 2 * Q + Q - Math.PI / 2, 46, .2, 1);        // diagonais
-    for (i = 0; i < 4; i++) s += ponta(i * 2 * Q - Math.PI / 2, 57, .24, 1);                        // cardeais
-    if (t >= 2) s += '<g transform="rotate(-24 60 60)"><ellipse cx="60" cy="60" rx="54" ry="15" fill="none" stroke="url(#' + u + 'm)" stroke-width="1.3" opacity=".9"/><circle cx="' + (60 + 54 * Math.cos(2.5)).toFixed(1) + '" cy="' + (60 + 15 * Math.sin(2.5)).toFixed(1) + '" r="2.8" fill="' + c[1] + '"/></g>';
-    if (t >= 4) s += '<ellipse cx="60" cy="60" rx="52" ry="12" transform="rotate(32 60 60)" fill="none" stroke="url(#' + u + 'm)" stroke-width="1" opacity=".7"/>';
-    // aro com marcas de astrolábio
-    s += '<circle cx="60" cy="60" r="36" fill="url(#' + u + 'm)"/><circle cx="60" cy="60" r="36" fill="none" stroke="' + c[3] + '" stroke-width=".8" opacity=".6"/>';
-    var tk = ""; for (i = 0; i < 36; i++) { var a = i * Math.PI / 18, r1 = i % 3 ? 33.6 : 32.4; tk += "M" + P(35, a) + "L" + P(r1, a); } s += '<path d="' + tk + '" stroke="' + c[3] + '" stroke-width=".7" opacity=".7"/>';
-    // núcleo
-    s += '<circle cx="60" cy="60" r="31" fill="url(#' + u + 'c)"/><circle cx="60" cy="60" r="31" fill="none" stroke="' + c[1] + '" stroke-opacity=".35" stroke-width=".8"/>';
-    s += '<text x="60" y="' + (lv > 9 ? 66 : 67) + '" text-anchor="middle" font-family="Space Grotesk,system-ui,sans-serif" font-weight="600" font-size="' + (lv > 99 ? 17 : lv > 9 ? 21 : 24) + '" letter-spacing="-.5" fill="url(#' + u + 'm)">' + lv + "</text>";
-    // estrelas do nível, em linha sob o número
-    for (i = 0; i < k; i++) { var x = 60 + (i - (k - 1) / 2) * 7.6; s += '<path transform="translate(' + x.toFixed(1) + ' 78.5)" d="M0-3.4L.85-.85 3.4 0 .85.85 0 3.4-.85.85-3.4 0-.85-.85z" fill="' + c[1] + '"/>'; }
-    s += '<g clip-path="url(#' + u + 'k)"><rect class="md-br" x="0" y="20" width="26" height="80" fill="url(#' + u + 'b)" transform="skewX(-18)"/></g>';
-    return '<svg class="md ' + (cls || "") + " md-t" + t + '" viewBox="0 0 120 120" role="img" aria-label="Medalha nível ' + lv + " · " + mdNome(lv) + '"><title>Nível ' + lv + " · " + mdNome(lv) + "</title>" + s + "</svg>";
+    // 18/12: medalhas na identidade das insígnias (gema roxa facetada + aro de metal). O número e as estrelas ficam por cima, em HTML.
+    lv = Math.max(1, lv || 1); var t = mdTier(lv), k = lv > 20 ? 5 : (lv - 1) % 5 + 1, est = "";
+    for (var i = 0; i < k; i++) est += "<i></i>";
+    return '<span class="md md-img ' + (cls || "") + " md-t" + t + '" role="img" aria-label="Medalha nível ' + lv + " · " + mdNome(lv) + '" title="Nível ' + lv + " · " + mdNome(lv) + '"><img src="' + IMG + "medalhas/md-" + ["bronze", "prata", "ouro", "platina", "estelar"][t] + '.webp" alt="" loading="lazy"><b' + (lv > 99 ? ' class="md-3"' : lv > 9 ? ' class="md-2"' : "") + ">" + lv + '</b><span class="md-st">' + est + "</span></span>";
   }
+
   window.PT_MEDALHA = medalha;
 
   // ---------- V26/V27: a Lyra fica no cantinho. Fala sozinha na 1ª vez que a página abre; ao clicar nela, comenta a página (alterna fala e comentário).
@@ -1339,4 +1317,10 @@
     B.classList.toggle("fl-some", d > 0 && y > 160);
     clearTimeout(t); t = setTimeout(function () { B.classList.remove("fl-some"); }, 1100);
   }, { passive: true });
+})();
+
+/* menu lateral: abre já mostrando o item ativo */
+(function () {
+  function foca() { var n = document.querySelector(".pt-nav"), a = n && n.querySelector("a.on"); if (!n || !a || n.scrollHeight <= n.clientHeight) return; var y = a.offsetTop - n.clientHeight / 2 + a.offsetHeight / 2; if (y > 0) n.scrollTop = y; }
+  if (document.readyState === "complete") setTimeout(foca, 300); else addEventListener("load", function () { setTimeout(foca, 300); });
 })();

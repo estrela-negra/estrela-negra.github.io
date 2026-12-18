@@ -1312,6 +1312,7 @@ body.tema-escuro:not(.jogo) .astro-venda-p{color:var(--v-mu,#938ea7)}
 
 
 
+
 /* ===== V9: ajustes finos dos temas (depois do bloco gerado) ===== */
 /* botão de tema dentro da chave de layout */
 .j-modo-s{width:1px;align-self:stretch;margin:4px 4px;background:currentColor;opacity:.15}
@@ -3181,7 +3182,7 @@ body.tema-escuro .bv-som{color:#a59cc0}body.tema-escuro .bv.bv-mudo .bv-play{col
 .jf-md{position:absolute;left:18px;top:16px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;width:116px;text-decoration:none;filter:drop-shadow(0 10px 18px rgba(8,4,22,.45));animation:md-fl 7s cubic-bezier(.45,0,.55,1) infinite;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .jf-md:hover{transform:translateY(-4px)}
 .jf-md .md{width:100%;height:auto}
-.jf-md span{font:600 10px "Space Grotesk",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(12,9,22,.55);backdrop-filter:blur(6px);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.jf-md > span:not(.md){font:600 10px "Space Grotesk",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(12,9,22,.55);backdrop-filter:blur(6px);padding:4px 10px;border-radius:999px;white-space:nowrap}
 .jf2-md{display:none!important}
 @media (max-width:600px){.jf-md{width:84px;left:10px;top:10px}}
 
@@ -3472,3 +3473,199 @@ body.jogo .au-passos{box-shadow:0 -28px 0 0 var(--v-bg,#fff),0 12px 26px -20px r
   .j-diaria [data-jrec]{position:sticky;bottom:10px;z-index:2;box-shadow:0 -14px 30px 6px rgba(11,9,20,.85)}
 }
 body.jogo .jmi-b{border-radius:999px!important}
+
+/* ================= Medalhas de nível na identidade das insígnias (18/12) ================= */
+.md-img{position:relative;display:block;width:100%;aspect-ratio:1;container-type:inline-size;filter:none!important}
+.md-img img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(30,14,80,.28))}
+.md-img > b{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:5cqw;font:600 30cqw/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em;color:#fff;text-shadow:0 1px 0 rgba(255,255,255,.25),0 2px 6px rgba(28,8,80,.65)}
+.md-img > b.md-2{font-size:25cqw}
+.md-img > b.md-3{font-size:19cqw}
+.md-img .md-st{position:absolute;left:0;right:0;top:63cqw;display:flex;justify-content:center;gap:1.6cqw}
+.md-img .md-st i{width:5.4cqw;height:5.4cqw;background:#F4EEFF;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 2px rgba(185,162,255,.9))}
+.md-img::after{content:"";position:absolute;inset:24%;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%) -120% 0/250% 100% no-repeat;animation:md-luz 6s var(--ez,ease) infinite;pointer-events:none}
+@keyframes md-luz{0%,70%{background-position:-120% 0}100%{background-position:220% 0}}
+@container (max-width:56px){.md-img .md-st,.md-img::after{display:none}.md-img > b{font-size:40cqw;padding-bottom:0}.md-img > b.md-2{font-size:34cqw}}
+.md-t4 img{filter:drop-shadow(0 0 10px rgba(135,98,243,.55))}
+/* no cartão do menu a medalha sai de cima do rosto e vira um selo no canto do retrato */
+.jm-md{left:auto!important;top:auto!important;width:24px!important;filter:none!important}
+.jm-b .jm-md{left:39px!important;top:44px!important;width:25px!important}
+.md-img > img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;transform:none!important}
+.md-img > img{z-index:0!important}.md-img > b,.md-img .md-st{z-index:1}.md-img::after{z-index:2}
+/* abas de etapa (Educação Básica / Graduação): nada de título cortado */
+body.jogo .seg3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}
+body.jogo .seg3 .et{flex-wrap:wrap!important;row-gap:4px;align-items:flex-start!important}
+body.jogo .seg3 .et .seg3-t{flex:1 1 100%!important;min-width:0}
+body.jogo .seg3 .et :is(b,small,span,em){white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+/* título repetido no topo das telas */
+body:has(.pt-topo h1) .j-tela{display:none!important}
+/* caixa de feedback (Certa!/Errada): a regra genérica .ok espremia a caixa */
+.com.ok,.com.no{width:auto!important;height:auto!important;display:block!important;place-items:normal!important;flex:initial!important;border:0!important;border-left:3px solid var(--v-ok,#12885A)!important;border-radius:12px!important}
+.com.no{border-left-color:#7F70B5!important}
+
+/* ================= Gráficos e exercícios no estilo "dashboard" (ref. Behance, cores Astra · 18/12) ================= */
+body.jogo{--g-grad:linear-gradient(90deg,#E4DAFB 0%,#B9A2FF 38%,#6B46E5 100%);--g-tick:repeating-linear-gradient(90deg,#DCD5EC 0 2px,transparent 2px 6px);--g-card:#FFFFFF;--g-fio:#ECE8F5;--g-sf:#F7F5FC;--g-tx:#16141C;--g-mu:#6E6880;--g-k:#5B3FD0}
+body.jogo.tema-escuro{--g-grad:linear-gradient(90deg,#2E2548 0%,#5B3FD0 45%,#B9A2FF 100%);--g-tick:repeating-linear-gradient(90deg,#3A3350 0 2px,transparent 2px 6px);--g-card:#1B1726;--g-fio:#2A2536;--g-sf:#221D30;--g-tx:#F3F1F8;--g-mu:#A39DB5;--g-k:#B9A2FF}
+
+/* rótulo com pontinho (eyebrow) */
+body.jogo .pt :is(.exp,.dz,.painel .card) .vk,body.jogo .pt .num .rot{display:inline-flex;align-items:center;gap:8px;font:600 10.5px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--g-mu)}
+body.jogo .pt :is(.exp,.dz,.painel .card) .vk::before,body.jogo .pt .num .rot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--g-k);box-shadow:0 0 0 3px color-mix(in srgb,var(--g-k) 18%,transparent);flex:none}
+
+/* cartões: branco, raio generoso, fio quase invisível */
+body.jogo .pt :is(.card.exp,.card.dz,.painel .card){background:var(--g-card)!important;border:1px solid var(--g-fio)!important;border-radius:24px!important;box-shadow:0 1px 2px rgba(22,20,28,.04),0 12px 32px -24px rgba(40,24,110,.18)!important;padding:28px 30px!important}
+body.jogo .pt :is(.card.exp,.card.dz,.painel .card) h3{font:500 20px/1.2 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em;color:var(--g-tx);margin:6px 0 4px}
+
+/* números grandes e finos com unidade pequena */
+body.jogo .pt .nums{gap:12px!important;background:none!important;border:0!important;box-shadow:none!important}
+body.jogo .pt .nums .num{background:var(--g-card)!important;border:1px solid var(--g-fio)!important;border-radius:20px!important;padding:20px 22px!important;box-shadow:0 1px 2px rgba(22,20,28,.04)!important}
+body.jogo .pt .nums .num b{font:300 46px/1 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:-.04em!important;color:var(--g-tx)!important;margin:14px 0 6px!important;display:block}
+body.jogo .pt .nums .num b em{font-style:normal;font-size:.42em;font-weight:400;color:var(--g-mu);letter-spacing:0;margin-left:2px}
+body.jogo .pt .nums .num small{font-size:12px;color:var(--g-mu)}
+
+/* rosca: traço fino com degradê, ponta arredondada */
+body.jogo .pt .exp-ros{width:168px;height:168px}
+body.jogo .pt .exp-ros circle{stroke-width:9!important}
+body.jogo .pt .exp-ros .exp-tr{stroke:var(--g-sf)!important}
+body.jogo .pt .exp-ros .exp-er{stroke:transparent!important}
+body.jogo .pt .exp-ros .exp-ac{stroke:url(#expgr)!important;stroke-linecap:round}
+body.jogo .pt .exp-ros figcaption b{font:300 44px/1 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:-.04em!important;color:var(--g-tx)!important}
+body.jogo .pt .exp-ros figcaption small{font-size:15px;color:var(--g-mu)}
+body.jogo .pt .exp-ros figcaption span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g-mu)}
+body.jogo .pt .exp-leg{gap:10px}
+body.jogo .pt .exp-leg li{grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 16px;border-radius:16px;background:var(--g-sf);align-items:center}
+body.jogo .pt .exp-leg li i{grid-row:span 2;width:8px;height:28px;border-radius:8px}
+body.jogo .pt .exp-leg li i.ac{background:linear-gradient(180deg,#B9A2FF,#5B3FD0)}
+body.jogo .pt .exp-leg li i.er{background:var(--g-tick);background-size:6px 100%;background-color:transparent;box-shadow:inset 0 0 0 1px #DCD5EC}
+body.jogo .pt .exp-leg b{font:300 26px/1 "Space Grotesk",system-ui,sans-serif!important;text-align:left!important;color:var(--g-tx)!important;letter-spacing:-.03em}
+body.jogo .pt .exp-leg span{font-size:12px;color:var(--g-mu)}
+
+/* linha do tempo de 14 dias em "código de barras" */
+body.jogo .pt .exp-bars{gap:0!important;height:132px!important;padding:0 4px;border-radius:16px;background:var(--g-sf)}
+body.jogo .pt .exp-bars span{align-items:center;padding:14px 0 22px!important}
+body.jogo .pt .exp-bars span::before{display:none}
+body.jogo .pt .exp-bars i{width:6px!important;border-radius:6px!important}
+body.jogo .pt .exp-bars i.a{background:linear-gradient(180deg,#8762F3,#4A2FB0)!important}
+body.jogo .pt .exp-bars i.e{background:#CFC5EE!important;opacity:1!important;margin-top:3px}
+body.jogo .pt .exp-bars span.z::after{content:"";position:absolute;bottom:22px;left:50%;width:2px;height:12px;margin-left:-1px;border-radius:2px;background:#DCD5EC}
+body.jogo .pt .exp-bars span.hj{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--g-k) 10%,transparent));border-radius:12px}
+body.jogo .pt .exp-bars span.hj small{color:var(--g-k);font-weight:600}
+body.jogo .pt .exp-bars span.hj small:empty::before{content:"hoje"}
+body.jogo .pt .exp-bars small{bottom:4px!important;font-size:10px!important}
+
+/* barras por disciplina: degradê que termina em tracinhos */
+body.jogo .pt :is(.exp-b,.dz-b){height:10px!important;border-radius:10px!important;background:var(--g-tick)!important;overflow:hidden}
+body.jogo .pt .exp-b i.a,body.jogo .pt .dz-b i{background:var(--g-grad)!important;border-radius:10px!important;box-shadow:2px 0 0 0 var(--g-card)}
+body.jogo .pt .exp-b i.e{background:transparent!important}
+body.jogo .pt .exp-l{padding:14px 0!important;border-color:var(--g-fio)!important}
+body.jogo .pt .exp-q{font-size:12px;color:var(--g-mu);text-align:right}
+body.jogo .pt .exp-q b{font:400 18px/1 "Space Grotesk",system-ui,sans-serif;color:var(--g-tx)}
+body.jogo .pt .dz-l{padding:16px 0!important;border-bottom:1px solid var(--g-fio);grid-template-columns:minmax(160px,1fr) minmax(160px,1.3fr) 120px!important;gap:20px!important}
+body.jogo .pt .dz-l:last-child{border-bottom:0}
+body.jogo .pt .dz-n b{font:300 26px/1 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:-.03em;color:var(--g-tx)!important}
+body.jogo .pt .dz-n small{font-size:11px;color:var(--g-mu)}
+
+/* assuntos para revisar: linhas limpas e pílula */
+body.jogo .pt .painel .tarefa{padding:14px 0!important;border-color:var(--g-fio)!important}
+body.jogo .pt .painel .tarefa .tag{font:500 12px/1 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;padding:9px 16px!important;border-radius:999px!important;border:1px solid var(--g-fio)!important;background:var(--g-card)!important;color:var(--g-tx)!important;transition:background .25s var(--ez),color .25s var(--ez),border-color .25s var(--ez)}
+body.jogo .pt .painel .tarefa:hover .tag{background:var(--g-tx)!important;color:var(--g-card)!important;border-color:var(--g-tx)!important}
+body.jogo .pt .painel .tarefa .ok{border-color:#DCD5EC!important;background:conic-gradient(var(--g-k) calc(var(--p,0) * 1%),transparent 0)}
+/* evolução nos exames: mesma linguagem de barras */
+body.jogo .pt .evo{min-height:150px;align-items:end;gap:10px!important;padding:14px;border-radius:16px;background:var(--g-sf)}
+body.jogo .pt .evo i{width:8px!important;margin:0 auto;border-radius:8px!important;background:linear-gradient(180deg,#8762F3,#4A2FB0)!important}
+body.jogo .pt .evo small{font:400 11px/1 "Space Grotesk",system-ui,sans-serif;color:var(--g-mu)}
+
+/* ---------- exercícios ---------- */
+body.jogo .pt .exq .nv{font:500 11px/1 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;padding:6px 11px 6px 9px!important;border-radius:999px!important;display:inline-flex!important;align-items:center;gap:6px;background:#EEF7F2!important;color:#1E7A52!important;border:0!important}
+body.jogo .pt .exq .nv::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+body.jogo .pt .exq .nv.medio{background:#F1ECFE!important;color:#5B3FD0!important}
+body.jogo .pt .exq .nv.dificil{background:#16141C!important;color:#E4DAFB!important}
+body.jogo.tema-escuro .pt .exq .nv{background:#163126!important;color:#7FD3AB!important}
+body.jogo.tema-escuro .pt .exq .nv.medio{background:#2A2148!important;color:#CDBDFF!important}
+body.jogo.tema-escuro .pt .exq .nv.dificil{background:#F3F1F8!important;color:#16141C!important}
+body.jogo .pt .exq>p{background:none!important;padding:0!important;font-size:16px;line-height:1.6;color:var(--g-tx)}
+body.jogo .pt .exa-l{font:600 10.5px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:.16em;color:var(--g-mu)}
+body.jogo .pt .exa-in{border-radius:16px!important;border:1px solid var(--g-fio)!important;background:var(--g-sf)!important;transition:border-color .25s var(--ez),box-shadow .25s var(--ez),background .25s var(--ez)}
+body.jogo .pt .exa-in:focus-within{background:var(--g-card)!important;border-color:#B9A2FF!important;box-shadow:0 0 0 4px rgba(135,98,243,.14)!important}
+body.jogo .pt .exa-in input{background:transparent!important;border:0!important;font-size:16px}
+body.jogo .pt .exa-u{border:0!important;background:none!important;color:var(--g-mu);font-weight:500}
+body.jogo .pt .exa-fb{border-radius:16px!important;border:0!important;padding:14px 18px 14px 50px!important;position:relative;font-size:14px}
+body.jogo .pt .exa-fb::before{content:"";position:absolute;left:16px;top:14px;width:22px;height:22px;border-radius:50%;background:currentColor;-webkit-mask:var(--ic) center/14px no-repeat,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+body.jogo .pt .exa-fb.exa-ok{background:#EEF7F2!important;color:#1E7A52!important;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+body.jogo .pt .exa-fb:is(.exa-no,.exa-tenta){background:#F3F0FB!important;color:#5B3FD0!important;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 4v5M8 12v.2' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+body.jogo.tema-escuro .pt .exa-fb.exa-ok{background:#163126!important;color:#7FD3AB!important}
+body.jogo.tema-escuro .pt .exa-fb:is(.exa-no,.exa-tenta){background:#2A2148!important;color:#CDBDFF!important}
+body.jogo .pt .exa-fb b{color:inherit!important}
+body.jogo .pt .exa-fb :is(p,span,small){color:var(--g-tx);opacity:.8}
+body.jogo .pt .exa-res summary{border-radius:999px!important;border:1px solid var(--g-fio)!important;background:var(--g-card)!important;padding:9px 16px!important;font-size:13px}
+body.jogo .pt .exa-res[open] summary{background:var(--g-sf)!important}
+body.jogo .pt .exa-res>p,body.jogo .pt .exa-res>div{border:0!important;border-radius:16px!important;background:var(--g-sf)!important;padding:16px 20px!important}
+
+/* alternativas (desafio, teste da aula, treino) */
+body.jogo .pt .alts{gap:10px!important}
+body.jogo .pt .alt{border-radius:16px!important;border:1px solid var(--g-fio)!important;background:var(--g-card)!important;padding:14px 18px!important;box-shadow:none!important;transition:border-color .25s var(--ez),background .25s var(--ez),box-shadow .25s var(--ez)!important}
+body.jogo .pt .alt b{width:30px!important;height:30px!important;border-radius:50%!important;background:var(--g-sf)!important;color:var(--g-tx)!important;border:0!important;font:500 13px/30px "Space Grotesk",system-ui,sans-serif!important;text-align:center;flex:none}
+body.jogo .pt .alt:not([disabled]):hover{border-color:#B9A2FF!important;box-shadow:0 0 0 4px rgba(135,98,243,.10)!important}
+body.jogo .pt .alt:not([disabled]):hover b{background:var(--g-tx)!important;color:var(--g-card)!important}
+body.jogo .pt .alt.marcada{border-color:var(--g-k)!important;background:color-mix(in srgb,var(--g-k) 6%,var(--g-card))!important}
+body.jogo .pt .alt.marcada b{background:var(--g-k)!important;color:#fff!important}
+body.jogo .pt .alt.certa{border-color:#8FD1B1!important;background:#EEF7F2!important}
+body.jogo .pt .alt.certa b{background:#1E7A52!important;color:#fff!important}
+body.jogo .pt .alt.errada{border-color:#CFC5EE!important;background:#F3F0FB!important}
+body.jogo .pt .alt.errada b{background:#7F70B5!important;color:#fff!important}
+body.jogo.tema-escuro .pt .alt.certa{border-color:#2F6B50!important;background:#163126!important}
+body.jogo.tema-escuro .pt .alt.errada{border-color:#4F4570!important;background:#2A2148!important}
+body.jogo .pt .alt[disabled]:not(.certa):not(.errada){opacity:.55}
+/* painel de comentário depois de responder */
+body.jogo .pt .com.ok,body.jogo .pt .com.no{padding:16px 20px 16px 54px!important;position:relative;border:0!important;border-radius:16px!important;background:#EEF7F2!important}
+body.jogo .pt .com.no{background:#F3F0FB!important}
+body.jogo .pt .com.ok::before,body.jogo .pt .com.no::before{content:"✓";position:absolute;left:18px;top:15px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 system-ui;background:#1E7A52;color:#fff}
+body.jogo .pt .com.no::before{content:"!";background:#7F70B5}
+body.jogo .pt .com.ok>b{color:#1E7A52}
+body.jogo .pt .com.no>b{color:#5B3FD0}
+body.jogo.tema-escuro .pt .com.ok{background:#163126!important}
+body.jogo.tema-escuro .pt .com.no{background:#2A2148!important}
+body.jogo.tema-escuro .pt .com.ok>b{color:#7FD3AB}
+body.jogo.tema-escuro .pt .com.no>b{color:#CDBDFF}
+body.jogo .pt .com p{margin:6px 0 0;color:var(--g-tx)}
+@media (max-width:640px){
+  body.jogo .pt .dz-l{grid-template-columns:1fr auto!important;gap:10px 16px!important}
+  body.jogo .pt .dz-l .dz-b{grid-column:1/-1;grid-row:2}
+  body.jogo .pt :is(.card.exp,.card.dz,.painel .card){padding:22px 18px!important;border-radius:20px!important}
+  body.jogo .pt .nums .num b{font-size:38px!important}
+}
+body.jogo .pt .nums{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important}
+body.jogo .pt .nums>.num{grid-column:span 2!important;min-width:0}
+body.jogo .pt .nums>.num:nth-child(n+4){grid-column:span 3!important}
+body.jogo .pt .nums .num .rot{letter-spacing:.1em;white-space:nowrap}
+body.jogo .pt .exp-g{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:28px 36px!important;align-items:center}
+body.jogo .pt .exp-leg{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body.jogo .pt .exp-leg li{grid-template-columns:8px 1fr!important;padding:14px 16px!important}
+body.jogo .pt .exp-dias{grid-column:1/-1!important;width:auto!important;max-width:none!important}
+@media (max-width:640px){
+  body.jogo .pt .nums>.num,body.jogo .pt .nums>.num:nth-child(n+4){grid-column:span 3!important}
+  body.jogo .pt .nums>.num:first-child{grid-column:1/-1!important}
+  body.jogo .pt .exp-g{grid-template-columns:1fr!important;justify-items:center}
+  body.jogo .pt .exp-leg{width:100%;grid-template-columns:1fr!important}
+  body.jogo .pt .exp-dias{width:100%!important}
+}
+body.jogo .pt .alt:is(.certa,.errada){opacity:1!important;color:var(--g-tx)!important}body.jogo .pt .alt[disabled]:not(.certa):not(.errada){opacity:.5!important}
+/* Sequência: a classe .f (fórmula) vazava a fonte KaTeX nos dias; dias no mesmo estilo dos gráficos */
+body .pt .semana>div{font:500 11px/1 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:.08em!important;color:var(--g-mu,#6E6880)!important;background:none!important;padding:0!important;white-space:nowrap!important}
+body .pt .semana>div.h{color:var(--g-k,#5B3FD0)!important;font-weight:600!important}
+body.jogo .pt .semana>div i{border-radius:10px!important}
+body.jogo .pt .semana>div.f i{background:linear-gradient(180deg,#8762F3,#4A2FB0)!important;border:0!important}
+body.jogo .pt .semana>div:not(.f):not(.h) i{background:var(--g-tick)!important;border:0!important;box-shadow:inset 0 0 0 1px var(--g-fio)}
+body.jogo .pt .seq-n b{font:300 46px/1 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:-.04em}
+/* missões de hoje: pontos alinhados ao título */
+body.jogo .pt .missao{align-items:flex-start!important}
+body.jogo .pt .missao .pts{margin-top:2px;font:500 12px/1 "Space Grotesk",system-ui,sans-serif;padding:7px 12px;border-radius:999px;background:var(--g-sf);color:var(--g-k)}
+body.jogo .pt .missao .bar{height:8px!important;border-radius:8px!important;background:var(--g-tick)!important;overflow:hidden}
+body.jogo .pt .missao .bar i{background:var(--g-grad)!important;border-radius:8px!important}
+@media (max-width:640px){
+  body.jogo .pt .nums .num .rot{white-space:normal!important;letter-spacing:.06em!important;font-size:10px!important;line-height:1.3!important;align-items:flex-start}
+  body.jogo .pt .nums .num .rot::before{margin-top:3px}
+  body.jogo .pt .exp-leg{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+  body.jogo .pt .exp-leg li{padding:12px!important;grid-template-columns:1fr!important}
+  body.jogo .pt .exp-leg li i{grid-row:auto;width:22px;height:6px}
+  body.jogo .pt .exp-leg span{font-size:11px;line-height:1.3}
+}
+body.jogo.tema-escuro .pt .exp-bars span.z::after{background:#3A3350}body.jogo.tema-escuro .pt .exp-leg li i.er{box-shadow:inset 0 0 0 1px #3A3350}body.jogo.tema-escuro .pt .exp-bars i.e{background:#4F4570!important}
