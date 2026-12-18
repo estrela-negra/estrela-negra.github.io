@@ -131,3 +131,17 @@ Componentes do Brinque (`w` e `cfg`). O alvo nunca pode ser igual ao valor inici
 - `dados` {n: 1|2|3, meta?}: rolar dados e comparar frequência com probabilidade.
 
 Se nenhum componente servir para uma aula, use 1 componente próximo (ex.: `reta`, `grafico`, `estima` no relâmpago) e capriche nos checks. Não invente componente novo.
+
+## Treino interativo (campo `treino`, estilo Duolingo, desde 18/12/2026)
+
+Lista de 7 a 10 itens por aula da Escola, gravada por `missoes/treino_<slug>.py` (modelo: `missoes/treino_fracoes-e-numeros-decimais.py`). O aluno faz um item por tela: monta, toca, arrasta, digita; aperta Verificar; vê a faixa verde/laranja com `com`; o que errou volta no fim. Confira com `python3 missoes/valida.py --treino <slug>`.
+
+Regras: pelo menos 5 tipos diferentes e pelo menos 5 itens de manipular (montar, lacuna, numero, reta, widget, pares, ordem). Comece fácil e suba a dificuldade. Enunciado curto (uma frase, cabe no celular). Frações, contas e unidades em TeX `\( \)`. `com` explica em 1–2 frases o porquê (aparece acertando ou errando). Use figuras SVG simples quando ajudarem (cores #8762F3 roxo, #E0663F laranja, #2E7FC4 azul, contorno `currentColor`, viewBox pequeno, sem texto longo dentro).
+
+Tipos (além de `escolha`, `vf`, `numero`, `ordem`, `pares` das missões):
+- `escolha` pode ter SVG nas alternativas (ex.: "qual barra mostra 3/4?", "qual gráfico é de uma função crescente?"). Campo `svg` opcional no enunciado em qualquer tipo.
+- `numero` {q, r, tol?, un?, fracao?: true para liberar a tecla "/"} → teclado na tela, aceita "3/4", vírgula e negativo.
+- `montar` {q, tiles[], r[]} → o aluno toca as peças na ordem para montar uma expressão, uma fração, uma conta, uma unidade ou uma frase curta. `r` é a sequência certa de peças (strings iguais às das tiles); `ou` opcional = lista de outras sequências aceitas (ex.: comutativa). Tiles = peças de r + pelo menos 2 distratores plausíveis. Peças curtas: "3", "x", "+", "=", "\\(\\frac{1}{2}\\)", "m/s", "km".
+- `lacuna` {q, txt com "[]" nas lacunas, tiles[], r[] (uma peça por lacuna, na ordem)} → ex.: "2x + 3 = 11 → 2x = [] → x = []". O txt pode ter TeX entre as lacunas (cada pedaço de TeX completo entre \( \); não corte uma fórmula no meio com []).
+- `reta` {q, min, max, passo, marcas, r, tol?, ini?, rotulos?} → arrastar o ponto até r (r múltiplo do passo, até 80 passos; nunca igual a ini, que por padrão é min).
+- `widget` {q, w, cfg, resp, com} → um componente do Brinque com alvo (mesmas regras da seção Missões); `resp` diz em texto curto o que era para fazer ("2 fatias de 6").

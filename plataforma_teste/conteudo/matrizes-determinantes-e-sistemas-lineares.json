@@ -443,7 +443,116 @@
       "com": "Valem 3, 4, 5 e 6."
      }
     ]
-   }
+   },
+   "treino": [
+    {
+     "tipo": "vf",
+     "q": "A transposta de uma matriz troca os sinais dos elementos.",
+     "v": false,
+     "com": "Quem troca os sinais é a oposta \\(-A\\). A transposta \\(A^t\\) só troca linhas por colunas."
+    },
+    {
+     "tipo": "pares",
+     "q": "Em \\(M = \\begin{bmatrix}4&7&1\\\\0&-2&5\\end{bmatrix}\\), ligue cada posição ao elemento.",
+     "pares": [
+      [
+       "\\(m_{12}\\)",
+       "7"
+      ],
+      [
+       "\\(m_{21}\\)",
+       "0"
+      ],
+      [
+       "\\(m_{23}\\)",
+       "5"
+      ],
+      [
+       "\\(m_{22}\\)",
+       "\\(-2\\)"
+      ]
+     ],
+     "com": "Primeiro índice é a linha (o andar), segundo é a coluna (o apartamento)."
+    },
+    {
+     "tipo": "numero",
+     "q": "Qual é a soma de todos os elementos da identidade \\(I_4\\)?",
+     "r": 4,
+     "com": "\\(I_4\\) tem 1 nos quatro lugares da diagonal principal e 0 no resto: \\(1 + 1 + 1 + 1 = 4\\)."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Construa \\(A = (a_{ij})_{2\\times 2}\\) com \\(a_{ij} = i - 2j\\).",
+     "txt": "\\(a_{11} =\\) [] , \\(a_{12} =\\) [] , \\(a_{21} =\\) [] , \\(a_{22} =\\) []",
+     "tiles": [
+      "-1",
+      "-3",
+      "0",
+      "-2",
+      "1",
+      "3"
+     ],
+     "r": [
+      "-1",
+      "-3",
+      "0",
+      "-2"
+     ],
+     "com": "Troque \\(i\\) pela linha e \\(j\\) pela coluna: \\(1 - 2 = -1\\), \\(1 - 4 = -3\\), \\(2 - 2 = 0\\), \\(2 - 4 = -2\\)."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte a 1ª linha de \\(A^t\\), sendo \\(A = \\begin{bmatrix}1&2\\\\3&4\\\\5&6\\end{bmatrix}\\).",
+     "tiles": [
+      "1",
+      "3",
+      "5",
+      "2",
+      "4",
+      "6"
+     ],
+     "r": [
+      "1",
+      "3",
+      "5"
+     ],
+     "com": "A 1ª coluna de \\(A\\) vira a 1ª linha de \\(A^t\\): 1, 3, 5."
+    },
+    {
+     "tipo": "escolha",
+     "q": "Quanto dá \\(2\\begin{bmatrix}1&-1\\\\0&3\\end{bmatrix} - \\begin{bmatrix}2&1\\\\4&0\\end{bmatrix}\\)?",
+     "alts": [
+      "\\(\\begin{bmatrix}0&-1\\\\-4&6\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}0&-3\\\\-4&6\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}4&-1\\\\4&6\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}0&-3\\\\4&6\\end{bmatrix}\\)"
+     ],
+     "c": 1,
+     "com": "Dobre cada elemento da 1ª e depois subtraia posição por posição: \\(2\\cdot(-1) - 1 = -3\\) e \\(0 - 4 = -4\\)."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Ordene os passos para resolver \\(2X + A = B\\).",
+     "itens": [
+      "Passar \\(A\\) para o outro lado: \\(2X = B - A\\)",
+      "Calcular \\(B - A\\) posição por posição",
+      "Dividir cada elemento por 2",
+      "Conferir substituindo \\(X\\)"
+     ],
+     "com": "É o mesmo caminho de uma equação do 1º grau, só que feito elemento por elemento."
+    },
+    {
+     "tipo": "reta",
+     "q": "\\(2X - A = B\\), com \\(A = \\begin{bmatrix}4&0\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}2&-6\\end{bmatrix}\\). Leve o ponto até o 2º elemento de \\(X\\).",
+     "min": -5,
+     "max": 5,
+     "passo": 1,
+     "marcas": 1,
+     "ini": 0,
+     "r": -3,
+     "com": "\\(2X = A + B = \\begin{bmatrix}6&-6\\end{bmatrix}\\), então \\(X = \\begin{bmatrix}3&-3\\end{bmatrix}\\)."
+    }
+   ]
   },
   {
    "t": "Multiplicação de matrizes e matriz inversa",
@@ -881,7 +990,112 @@
       "com": "Os números de fora dão a ordem do produto."
      }
     ]
-   }
+   },
+   "treino": [
+    {
+     "tipo": "vf",
+     "q": "Para multiplicar duas matrizes, basta multiplicar posição por posição.",
+     "v": false,
+     "com": "O produto é linha da primeira com coluna da segunda: multiplica um a um e soma."
+    },
+    {
+     "tipo": "escolha",
+     "q": "Qual destes produtos existe?",
+     "alts": [
+      "\\(A_{2\\times 3}\\cdot B_{2\\times 3}\\)",
+      "\\(A_{3\\times 2}\\cdot B_{2\\times 4}\\)",
+      "\\(A_{1\\times 3}\\cdot B_{1\\times 3}\\)",
+      "\\(A_{2\\times 2}\\cdot B_{3\\times 2}\\)"
+     ],
+     "c": 1,
+     "com": "Os números “de dentro” precisam ser iguais: \\((3\\times\\mathbf{2})\\cdot(\\mathbf{2}\\times 4)\\). O resultado é \\(3\\times 4\\)."
+    },
+    {
+     "tipo": "numero",
+     "q": "\\(\\begin{bmatrix}1&3&2\\end{bmatrix}\\cdot\\begin{bmatrix}5\\\\4\\\\10\\end{bmatrix} = ?\\)",
+     "r": 37,
+     "com": "\\(1\\cdot 5 + 3\\cdot 4 + 2\\cdot 10 = 5 + 12 + 20 = 37\\)."
+    },
+    {
+     "tipo": "reta",
+     "q": "Leve o ponto até \\(\\begin{bmatrix}1&-2\\end{bmatrix}\\cdot\\begin{bmatrix}3\\\\4\\end{bmatrix}\\).",
+     "min": -8,
+     "max": 8,
+     "passo": 1,
+     "marcas": 1,
+     "ini": 0,
+     "r": -5,
+     "com": "\\(1\\cdot 3 + (-2)\\cdot 4 = 3 - 8 = -5\\)."
+    },
+    {
+     "tipo": "numero",
+     "q": "\\(A\\) é \\(3\\times 2\\) e \\(B\\) é \\(2\\times 5\\). Quantos elementos tem \\(AB\\)?",
+     "r": 15,
+     "com": "\\(AB\\) tem a ordem dos números “de fora”: \\(3\\times 5\\), ou seja, 15 elementos."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Calcule \\(\\begin{bmatrix}2&1\\\\0&3\\end{bmatrix}\\cdot\\begin{bmatrix}1&4\\\\2&-1\\end{bmatrix}\\).",
+     "txt": "\\(c_{11} =\\) [] , \\(c_{12} =\\) [] , \\(c_{21} =\\) [] , \\(c_{22} =\\) []",
+     "tiles": [
+      "4",
+      "7",
+      "6",
+      "-3",
+      "2",
+      "3"
+     ],
+     "r": [
+      "4",
+      "7",
+      "6",
+      "-3"
+     ],
+     "com": "\\(c_{11} = 2 + 2\\), \\(c_{12} = 8 - 1\\), \\(c_{21} = 0 + 6\\), \\(c_{22} = 0 - 3\\). Linha \\(i\\) com coluna \\(j\\)."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue cada expressão ao que ela é igual.",
+     "pares": [
+      [
+       "\\(AI\\)",
+       "\\(A\\)"
+      ],
+      [
+       "\\(A\\cdot A^{-1}\\)",
+       "\\(I\\)"
+      ],
+      [
+       "\\((AB)C\\)",
+       "\\(A(BC)\\)"
+      ],
+      [
+       "\\(A(B + C)\\)",
+       "\\(AB + AC\\)"
+      ]
+     ],
+     "com": "Identidade é neutra, a inversa desfaz, e valem associativa e distributiva. Só a comutativa falta."
+    },
+    {
+     "tipo": "montar",
+     "q": "\\(A = \\begin{bmatrix}3&1\\\\5&2\\end{bmatrix}\\) tem \\(ad - bc = 1\\). Monte \\(A^{-1}\\) lendo linha por linha.",
+     "tiles": [
+      "2",
+      "-1",
+      "-5",
+      "3",
+      "1",
+      "5"
+     ],
+     "r": [
+      "2",
+      "-1",
+      "-5",
+      "3"
+     ],
+     "com": "Troque a diagonal principal (3 e 2), mude o sinal da secundária e divida por 1: \\(\\begin{bmatrix}2&-1\\\\-5&3\\end{bmatrix}\\)."
+    }
+   ]
   },
   {
    "t": "Determinantes",
@@ -1304,7 +1518,98 @@
       "com": "\\(\\frac{1}{2}|6 \\cdot 4 - 0 \\cdot 0| = 12\\)."
      }
     ]
-   }
+   },
+   "treino": [
+    {
+     "tipo": "montar",
+     "q": "Monte \\(\\det\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}\\).",
+     "tiles": [
+      "\\(ad\\)",
+      "−",
+      "\\(bc\\)",
+      "+",
+      "\\(ac\\)",
+      "\\(bd\\)"
+     ],
+     "r": [
+      "\\(ad\\)",
+      "−",
+      "\\(bc\\)"
+     ],
+     "com": "Produto da diagonal principal menos produto da diagonal secundária."
+    },
+    {
+     "tipo": "vf",
+     "q": "Para uma matriz \\(2\\times 2\\), \\(\\det(2A) = 2\\det A\\).",
+     "v": false,
+     "com": "Cada uma das 2 linhas foi multiplicada por 2: \\(\\det(2A) = 2^2\\det A = 4\\det A\\)."
+    },
+    {
+     "tipo": "numero",
+     "q": "\\(\\det\\begin{bmatrix}-1&3\\\\2&4\\end{bmatrix} = ?\\)",
+     "r": -10,
+     "com": "\\((-1)\\cdot 4 - 3\\cdot 2 = -4 - 6 = -10\\)."
+    },
+    {
+     "tipo": "escolha",
+     "q": "Qual destas matrizes tem inversa?",
+     "alts": [
+      "\\(\\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}0&0\\\\3&5\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}3&1\\\\1&3\\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix}2&2\\\\5&5\\end{bmatrix}\\)"
+     ],
+     "c": 2,
+     "com": "Tem inversa quem tem \\(\\det \\ne 0\\): \\(9 - 1 = 8\\). As outras têm linha proporcional, linha de zeros ou colunas iguais."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Ordene os passos da regra de Sarrus.",
+     "itens": [
+      "Repetir as duas primeiras colunas à direita",
+      "Multiplicar as diagonais que descem para a direita e somar",
+      "Multiplicar as que descem para a esquerda e somar",
+      "Subtrair a segunda soma da primeira"
+     ],
+     "com": "Seis produtos: três somam, três subtraem. Só vale para ordem 3."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Sarrus em \\(\\begin{bmatrix}2&1&0\\\\1&3&1\\\\0&2&1\\end{bmatrix}\\).",
+     "txt": "Diagonais para a direita: [] ; para a esquerda: [] ; \\(\\det =\\) []",
+     "tiles": [
+      "6",
+      "5",
+      "1",
+      "11",
+      "-1",
+      "4"
+     ],
+     "r": [
+      "6",
+      "5",
+      "1"
+     ],
+     "com": "Direita: \\(2\\cdot 3\\cdot 1 + 1\\cdot 1\\cdot 0 + 0\\cdot 1\\cdot 2 = 6\\). Esquerda: \\(0 + 2\\cdot 1\\cdot 2 + 1\\cdot 1\\cdot 1 = 5\\). \\(6 - 5 = 1\\)."
+    },
+    {
+     "tipo": "reta",
+     "q": "Leve o ponto até a área do triângulo de vértices \\((1, 1)\\), \\((5, 1)\\) e \\((1, 4)\\).",
+     "min": 0,
+     "max": 12,
+     "passo": 1,
+     "marcas": 1,
+     "r": 6,
+     "com": "Com a matriz das coordenadas, \\(D = 12\\) e a área é \\(\\frac{|D|}{2} = 6\\). Confira: base 4, altura 3."
+    },
+    {
+     "tipo": "numero",
+     "q": "\\(\\det A = 4\\). Quanto vale \\(\\det(A^{-1})\\)?",
+     "r": 0.25,
+     "fracao": true,
+     "com": "Por Binet, \\(\\det A\\cdot\\det A^{-1} = \\det I = 1\\). Então \\(\\det A^{-1} = \\frac{1}{4}\\)."
+    }
+   ]
   },
   {
    "t": "Sistemas lineares e escalonamento",
@@ -1702,7 +2007,127 @@
       "com": "Da 2ª, \\(y = 3x - 3\\). Na 1ª: \\(7x - 6 = 8\\), \\(x = 2\\) e \\(y = 3\\)."
      }
     ]
-   }
+   },
+   "treino": [
+    {
+     "tipo": "vf",
+     "q": "Ao fazer \\(L_2 \\leftarrow L_2 - 2L_1\\), o termo independente também entra na conta.",
+     "v": true,
+     "com": "A linha inteira muda, inclusive o número depois do igual (ou da barra)."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue cada caso ao que ele representa.",
+     "pares": [
+      [
+       "equação com 2 incógnitas",
+       "uma reta"
+      ],
+      [
+       "equação com 3 incógnitas",
+       "um plano"
+      ],
+      [
+       "solução única de um sistema 2 × 2",
+       "ponto onde as retas se cruzam"
+      ]
+     ],
+     "com": "Resolver o sistema é achar o que está em todas as retas (ou planos) ao mesmo tempo."
+    },
+    {
+     "tipo": "montar",
+     "q": "\\(x\\) = preço do caderno, \\(y\\) = preço da caneta. Monte: 3 cadernos e 2 canetas custam R$ 31.",
+     "tiles": [
+      "\\(3x\\)",
+      "+",
+      "\\(2y\\)",
+      "=",
+      "31",
+      "\\(2x\\)",
+      "\\(3y\\)"
+     ],
+     "r": [
+      "\\(3x\\)",
+      "+",
+      "\\(2y\\)",
+      "=",
+      "31"
+     ],
+     "ou": [
+      [
+       "\\(2y\\)",
+       "+",
+       "\\(3x\\)",
+       "=",
+       "31"
+      ]
+     ],
+     "com": "Cada quantidade multiplica o preço do seu item: \\(3x + 2y = 31\\)."
+    },
+    {
+     "tipo": "widget",
+     "w": "plano",
+     "cfg": {
+      "pontos": [
+       [
+        3,
+        1
+       ]
+      ]
+     },
+     "q": "Marque o ponto onde as retas \\(x + y = 4\\) e \\(x - y = 2\\) se cruzam.",
+     "resp": "o ponto (3, 1)",
+     "com": "Somando as equações, \\(2x = 6\\), \\(x = 3\\); daí \\(y = 1\\). O cruzamento é a solução."
+    },
+    {
+     "tipo": "numero",
+     "q": "Sistema em escada: \\(x + y + z = 7\\), \\(y - z = 1\\), \\(2z = 6\\). Quanto vale \\(y\\)?",
+     "r": 4,
+     "com": "De baixo para cima: \\(z = 3\\), depois \\(y = 1 + 3 = 4\\)."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Escalone \\(x + 2y = 5\\) e \\(3x + y = 5\\).",
+     "txt": "\\(L_2 - 3L_1\\): [] \\(y =\\) [] ; então \\(y =\\) [] e \\(x =\\) []",
+     "tiles": [
+      "-5",
+      "-10",
+      "2",
+      "1",
+      "5",
+      "-2"
+     ],
+     "r": [
+      "-5",
+      "-10",
+      "2",
+      "1"
+     ],
+     "com": "\\(1 - 6 = -5\\) e \\(5 - 15 = -10\\): \\(y = 2\\). Na 1ª, \\(x = 5 - 4 = 1\\)."
+    },
+    {
+     "tipo": "escolha",
+     "q": "No escalonamento, uma equação virou \\(0 = 0\\) e nada ficou absurdo. O sistema…",
+     "alts": [
+      "tem infinitas soluções",
+      "não tem solução",
+      "tem uma única solução",
+      "tem x = 0"
+     ],
+     "c": 0,
+     "com": "\\(0 = 0\\) quer dizer que uma equação repetia as outras: sobra liberdade e há infinitas soluções."
+    },
+    {
+     "tipo": "reta",
+     "q": "2 sucos e 1 pastel custam R$ 13; 1 suco e 3 pastéis, R$ 19. Leve o ponto até o preço do pastel.",
+     "min": 0,
+     "max": 10,
+     "passo": 1,
+     "marcas": 1,
+     "r": 5,
+     "com": "\\(2x + y = 13\\) e \\(x + 3y = 19\\). Da 2ª, \\(x = 19 - 3y\\); na 1ª, \\(38 - 5y = 13\\), \\(y = 5\\) (e o suco é 4)."
+    }
+   ]
   },
   {
    "t": "Regra de Cramer e discussão de sistemas",
@@ -2109,7 +2534,113 @@
       "com": "\\(x = \\frac{D_x}{D} = \\frac{-10}{-4} = 2{,}5\\)."
      }
     ]
-   }
+   },
+   "treino": [
+    {
+     "tipo": "montar",
+     "q": "Monte a regra de Cramer para \\(x\\).",
+     "tiles": [
+      "\\(x\\)",
+      "\\(=\\)",
+      "\\(\\frac{D_x}{D}\\)",
+      "\\(\\frac{D}{D_x}\\)",
+      "\\(D_x\\cdot D\\)"
+     ],
+     "r": [
+      "\\(x\\)",
+      "\\(=\\)",
+      "\\(\\frac{D_x}{D}\\)"
+     ],
+     "com": "O \\(D\\) dos coeficientes fica sempre embaixo. Por isso a regra não funciona com \\(D = 0\\)."
+    },
+    {
+     "tipo": "pares",
+     "q": "Num sistema \\(2\\times 2\\), ligue o que aconteceu à classificação.",
+     "pares": [
+      [
+       "\\(D \\ne 0\\)",
+       "SPD"
+      ],
+      [
+       "\\(D = 0\\) e escalonando sai \\(0 = 5\\)",
+       "SI"
+      ],
+      [
+       "\\(D = 0\\) e escalonando sai \\(0 = 0\\)",
+       "SPI"
+      ]
+     ],
+     "com": "\\(D \\ne 0\\) garante solução única. Com \\(D = 0\\), o escalonamento decide entre nenhuma e infinitas."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Cramer em \\(2x + 3y = 8\\) e \\(x - y = -1\\).",
+     "txt": "\\(D =\\) [] , \\(D_x =\\) [] , então \\(x =\\) []",
+     "tiles": [
+      "-5",
+      "-5",
+      "1",
+      "5",
+      "-1",
+      "-10"
+     ],
+     "r": [
+      "-5",
+      "-5",
+      "1"
+     ],
+     "com": "\\(D = 2\\cdot(-1) - 3\\cdot 1 = -5\\). Em \\(D_x\\), a coluna do \\(x\\) vira (8, −1): \\(-8 + 3 = -5\\). \\(x = 1\\)."
+    },
+    {
+     "tipo": "numero",
+     "q": "Por Cramer, em \\(x + 2y = 7\\) e \\(3x - y = 7\\), quanto vale \\(y\\)?",
+     "r": 2,
+     "com": "\\(D = -1 - 6 = -7\\) e \\(D_y = 1\\cdot 7 - 7\\cdot 3 = -14\\). \\(y = \\frac{-14}{-7} = 2\\)."
+    },
+    {
+     "tipo": "vf",
+     "q": "Num sistema \\(3\\times 3\\), se \\(D = D_x = D_y = D_z = 0\\), ele é com certeza SPI.",
+     "v": false,
+     "com": "Pode ser SI mesmo assim. Com \\(D = 0\\), escalone para decidir."
+    },
+    {
+     "tipo": "reta",
+     "q": "Em \\(kx + 2y = 1\\) e \\(3x + 6y = 4\\), leve o ponto até o \\(k\\) que zera o determinante.",
+     "min": -5,
+     "max": 5,
+     "passo": 1,
+     "marcas": 1,
+     "ini": 0,
+     "r": 1,
+     "com": "\\(D = 6k - 2\\cdot 3 = 6k - 6\\). Zera com \\(k = 1\\): aí as retas ficam paralelas."
+    },
+    {
+     "tipo": "escolha",
+     "q": "\\(x + 2y = 2\\) e \\(2x + 4y = 4\\). O sistema é…",
+     "alts": [
+      "SPD",
+      "SPI",
+      "SI"
+     ],
+     "c": 1,
+     "com": "A 2ª é a 1ª vezes 2: \\(L_2 - 2L_1\\) dá \\(0 = 0\\). É a mesma reta, com infinitas soluções."
+    },
+    {
+     "tipo": "widget",
+     "w": "plano",
+     "cfg": {
+      "pontos": [
+       [
+        2,
+        -1
+       ]
+      ]
+     },
+     "q": "Resolva \\(x + y = 1\\) e \\(x - y = 3\\) por Cramer e marque a solução.",
+     "resp": "o ponto (2, −1)",
+     "com": "\\(D = -2\\), \\(D_x = -4\\), \\(D_y = 2\\). Então \\(x = 2\\) e \\(y = -1\\)."
+    }
+   ]
   }
  ]
 }

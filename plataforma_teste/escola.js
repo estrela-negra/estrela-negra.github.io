@@ -534,4 +534,180 @@
     }
     prox();
   };
+
+  /* ================= TREINO (estilo Duolingo, 18/12) =================
+     Uma questão por tela, barra de progresso, Verificar → faixa verde/laranja com a explicação → Continuar.
+     Errou? A questão volta no fim da fila. Sequência de acertos, XP e tela final com precisão e tempo.
+     Tipos: escolha (alts podem ter SVG) · vf · numero (teclado na tela) · montar (peças em ordem) · lacuna (preencher [] com peças)
+            pares · ordem · reta (ponto na reta numérica) · widget (um componente do Brinque com alvo)                                     */
+  var BASE = (function () { var sc = document.querySelector('script[src*="escola.js"]'); return sc ? sc.getAttribute("src").replace(/escola\.js.*$/, "") : "/astra/"; })();
+  var KOP = { delimiters: [{ left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }], throwOnError: false, strict: "ignore",
+    macros: { "\\sen": "\\operatorname{sen}", "\\tg": "\\operatorname{tg}", "\\cotg": "\\operatorname{cotg}", "\\cossec": "\\operatorname{cossec}", "\\arcsen": "\\operatorname{arcsen}", "\\arctg": "\\operatorname{arctg}" } };
+  function js(u) { return new Promise(function (ok, no) { var e = document.createElement("script"); e.src = u; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
+  var KX = null;
+  M.tex = function (el) {
+    if (!KX) KX = (window.renderMathInElement ? Promise.resolve() : (window.katex ? Promise.resolve() : js(BASE + "katex/katex.min.js")).then(function () { return js(BASE + "katex/auto-render.min.js"); }))
+      .then(function () { if (!document.querySelector('link[href*="katex.min.css"]')) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "katex/katex.min.css"; document.head.appendChild(l); } });
+    return KX.then(function () { try { renderMathInElement(el, KOP); } catch (e) {} }).catch(function () {});
+  };
+  // sons curtos e discretos (dá para desligar no alto-falante do treino; a escolha fica salva)
+  var AC = null, MUDO = localStorage.getItem("astra_tr_mudo") === "1";
+  function som(ok) {
+    if (MUDO) return; try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var t = AC.currentTime, nts = ok ? [660, 990] : [300, 220];
+      nts.forEach(function (f, i) { var o = AC.createOscillator(), g = AC.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + i * .09); g.gain.exponentialRampToValueAtTime(.08, t + i * .09 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i * .09 + .22); o.connect(g); g.connect(AC.destination); o.start(t + i * .09); o.stop(t + i * .09 + .25); });
+    } catch (e) {}
+  }
+  var ROT = { escolha: "Escolha a resposta", vf: "Verdadeiro ou falso?", numero: "Digite a resposta", montar: "Toque nas peças para montar", lacuna: "Complete as lacunas", pares: "Toque nos pares", ordem: "Coloque na ordem", reta: "Arraste o ponto até o lugar certo", widget: "Mexa e resolva" };
+  function tipoDe(it) { return it.tipo || (it.w ? "widget" : it.tiles && it.txt ? "lacuna" : it.tiles ? "montar" : it.alts ? "escolha" : it.pares ? "pares" : it.itens ? "ordem" : it.v != null ? "vf" : "numero"); }
+  function tile(t, i, extra) { return '<button type="button" class="dz-tl" data-t="' + i + '"' + (extra || "") + ">" + t + "</button>"; }
+
+  // cada tipo devolve { pronto(), confere() → [ok, "resposta certa"], trava() }; chama mudou() quando a resposta muda e auto(ok) quando se corrige sozinho
+  M.duo = function (el, it, mudou, auto) {
+    var t = tipoDe(it), R_ = { pronto: function () { return false; }, confere: function () { return [false, ""]; }, trava: function () {} };
+    var q = '<div class="dz-q">' + (it.svg ? '<div class="dz-fig">' + it.svg + "</div>" : "") + "<p>" + (it.q || "") + "</p></div>";
+    if (t === "escolha" || t === "vf") {
+      var alts = t === "vf" ? ["Verdadeiro", "Falso"] : it.alts, cert = t === "vf" ? (it.v ? 0 : 1) : it.c, sel = null, img = alts.some(function (a) { return /<svg/.test(a); });
+      el.innerHTML = q + '<div class="dz-alts' + (img ? " img" : "") + (t === "vf" ? " vf" : "") + '">' + alts.map(function (a, j) { return '<button type="button" data-j="' + j + '"><i>' + (j + 1) + "</i><span>" + a + "</span></button>"; }).join("") + "</div>";
+      el.querySelector(".dz-alts").onclick = function (e) { var b = e.target.closest("[data-j]"); if (!b || b.disabled) return; sel = +b.getAttribute("data-j"); el.querySelectorAll("[data-j]").forEach(function (x) { x.classList.toggle("on", x === b); }); mudou(); };
+      R_.tecla = function (k) { var b = el.querySelector('[data-j="' + (k - 1) + '"]'); if (b) b.click(); };
+      R_.pronto = function () { return sel != null; };
+      R_.confere = function () { var ok = sel === cert; el.querySelectorAll("[data-j]").forEach(function (x, k) { x.disabled = true; if (k === cert) x.classList.add("cert"); else if (k === sel) x.classList.add("err"); }); return [ok, alts[cert]]; };
+    } else if (t === "numero") {
+      var v = "";
+      el.innerHTML = q + '<div class="dz-visor"><span class="dz-val"></span>' + (it.un ? "<small>" + it.un + "</small>" : "") + '<button type="button" data-k="⌫" class="dz-apaga" aria-label="Apagar">⌫</button></div><div class="dz-tec' + (it.fracao ? " fr" : "") + '">' + ["7", "8", "9", "4", "5", "6", "1", "2", "3", "−", "0", ","].concat(it.fracao ? ["/"] : []).map(function (k) { return '<button type="button" data-k="' + k + '">' + k + "</button>"; }).join("") + '</div>';
+      el.querySelector(".dz-apaga").onclick = function () { put("⌫"); };
+      var vis = el.querySelector(".dz-val"), put = function (k) { if (k === "⌫") v = v.slice(0, -1); else if (k === "−") v = v[0] === "−" ? v.slice(1) : "−" + v; else if (v.length < 10 && !(k === "," && /[,\/]/.test(v))) v += k; vis.textContent = v; vis.classList.toggle("vz", !v); mudou(); };
+      vis.classList.add("vz"); el.querySelector(".dz-tec").onclick = function (e) { var b = e.target.closest("[data-k]"); if (b && !b.disabled) put(b.getAttribute("data-k")); };
+      R_.tecla = function (k) { if (/^[0-9]$/.test(k)) put(k); else if (k === "," || k === ".") put(","); else if (k === "-") put("−"); else if (k === "/" && it.fracao) put("/"); else if (k === "Backspace") put("⌫"); };
+      R_.numerico = true;
+      R_.pronto = function () { return v !== "" && v !== "−"; };
+      R_.confere = function () { el.querySelectorAll("[data-k]").forEach(function (b) { b.disabled = true; }); var n = num(v.replace("−", "-")); var rt = it.rtxt || fmt(it.r, 4);
+        if (!it.rtxt && it.fracao && Math.abs(it.r - Math.round(it.r)) > 1e-9) for (var dd = 2; dd <= 200; dd++) { var nn = Math.round(it.r * dd); if (Math.abs(nn / dd - it.r) < 1e-9) { rt = (nn < 0 ? "−" : "") + Math.abs(nn) + "/" + dd; break; } }
+        return [!isNaN(n) && perto(n, it.r, it.tol), rt + (it.un ? " " + it.un : "")]; };
+    } else if (t === "montar" || t === "lacuna") {
+      var pool = mistura(it.tiles.map(function (x, i) { return [x, i]; })), usado = [], resp = [];
+      if (t === "montar") el.innerHTML = q + '<div class="dz-linha"></div><div class="dz-banco"></div>';
+      else {
+        var partes = it.txt.split("[]"), ng = partes.length - 1; resp = new Array(ng).fill(null);
+        el.innerHTML = q + '<div class="dz-frase">' + partes.map(function (p, i) { return "<span>" + p + "</span>" + (i < ng ? '<button type="button" class="dz-gap" data-g="' + i + '"></button>' : ""); }).join("") + '</div><div class="dz-banco"></div>';
+      }
+      var banco = el.querySelector(".dz-banco"), linha = el.querySelector(".dz-linha");
+      var des = function () {
+        banco.innerHTML = pool.map(function (x) { return tile(x[0], x[1], usado.indexOf(x[1]) >= 0 ? " disabled" : ""); }).join("");
+        if (t === "montar") linha.innerHTML = resp.map(function (i, k) { return tile(it.tiles[i], i, ' data-pos="' + k + '"'); }).join("") || '<span class="dz-dica">toque nas peças abaixo</span>';
+        else el.querySelectorAll(".dz-gap").forEach(function (g, k) { g.innerHTML = resp[k] == null ? "" : it.tiles[resp[k]]; g.classList.toggle("on", resp[k] != null); });
+        M.tex(el); mudou();
+      };
+      banco.onclick = function (e) { var b = e.target.closest("[data-t]"); if (!b || b.disabled) return; var i = +b.getAttribute("data-t");
+        if (t === "montar") resp.push(i); else { var g = resp.indexOf(null); if (g < 0) return; resp[g] = i; } usado.push(i); des(); };
+      el.addEventListener("click", function (e) {
+        var b = e.target.closest(".dz-linha [data-pos], .dz-gap.on"); if (!b || b.disabled) return;
+        var i = t === "montar" ? resp.splice(+b.getAttribute("data-pos"), 1)[0] : resp[+b.getAttribute("data-g")]; if (t === "lacuna") resp[+b.getAttribute("data-g")] = null;
+        usado.splice(usado.indexOf(i), 1); des();
+      });
+      des();
+      var txt = function (L) { return L.map(function (i) { return it.tiles[i]; }); };
+      R_.pronto = function () { return t === "montar" ? resp.length > 0 : resp.indexOf(null) < 0; };
+      R_.confere = function () {
+        el.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+        var dado = txt(resp), certos = [it.r].concat(it.ou || []), ok = certos.some(function (c) { return c.length === dado.length && c.every(function (x, k) { return String(x) === String(dado[k]); }); });
+        return [ok, (t === "montar" ? it.r.join(" ") : it.r.join(" · "))];
+      };
+    } else if (t === "pares") {
+      var box = document.createElement("div"); el.innerHTML = ""; el.appendChild(box);
+      M.item(box, it, function (ok) { auto(ok); });
+    } else if (t === "ordem") {
+      var pool2 = mistura(it.itens.map(function (x, i) { return [x, i]; })), pos = [];
+      el.innerHTML = q + '<ol class="dz-ord"></ol><div class="dz-banco"></div>';
+      var des2 = function () {
+        el.querySelector(".dz-ord").innerHTML = pos.map(function (k, n) { return '<li><button type="button" class="dz-tl" data-pos="' + n + '">' + it.itens[k] + "</button></li>"; }).join("") + (pos.length < it.itens.length ? '<li class="vz">próximo</li>' : "");
+        el.querySelector(".dz-banco").innerHTML = pool2.map(function (x) { return tile(x[0], x[1], pos.indexOf(x[1]) >= 0 ? " disabled" : ""); }).join(""); M.tex(el); mudou();
+      };
+      el.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || b.disabled) return; if (b.hasAttribute("data-pos")) pos.splice(+b.getAttribute("data-pos"), 1); else if (b.hasAttribute("data-t")) pos.push(+b.getAttribute("data-t")); else return; des2(); });
+      des2();
+      R_.pronto = function () { return pos.length === it.itens.length; };
+      R_.confere = function () { el.querySelectorAll("button").forEach(function (b) { b.disabled = true; }); return [pos.every(function (k, i) { return k === i; }), it.itens.join(" → ")]; };
+    } else if (t === "reta") {
+      var mn = it.min, mx = it.max, ps = it.passo || 1, cs = (String(ps).split(".")[1] || "").length, val = it.ini != null ? it.ini : mn, mex = false;
+      el.innerHTML = q + '<div class="dz-reta"></div>';
+      var rr = el.querySelector(".dz-reta"), X = function (x) { return 40 + 560 * (x - mn) / (mx - mn); };
+      var des3 = function (fim) {
+        var s = '<line x1="30" y1="90" x2="610" y2="90" class="mx-ax"/>', ma = it.marcas || ps, st = ps;
+        for (var x = mn; x <= mx + 1e-9; x = +(x + st).toFixed(6)) { var g = Math.abs(x / ma - Math.round(x / ma)) < 1e-6; s += '<line x1="' + X(x) + '" y1="' + (g ? 80 : 85) + '" x2="' + X(x) + '" y2="' + (g ? 100 : 95) + '" class="mx-ax"/>' + (g ? tx(X(x), 124, it.rotulos && it.rotulos[fmt(x, cs)] || fmt(x, cs)) : ""); }
+        if (fim != null) s += '<circle cx="' + X(it.r) + '" cy="90" r="10" fill="none" stroke="#2E9E6B" stroke-width="3"/>';
+        s += '<g class="dz-pt"><circle cx="' + X(val) + '" cy="90" r="13" fill="' + ROXO + '"/>' + (mex ? tx(X(val), 62, fmt(val, cs), { c: "mx-tb" }) : "") + "</g>";
+        rr.innerHTML = svg("0 0 640 140", s);
+      };
+      var arr = function (e) { var sv = rr.querySelector("svg"), r = sv.getBoundingClientRect(), x = (e.clientX - r.left) * 640 / r.width; val = Math.max(mn, Math.min(mx, mn + Math.round(((x - 40) / 560 * (mx - mn)) / ps) * ps)); val = +val.toFixed(6); mex = true; des3(); mudou(); };
+      var drag = false; rr.addEventListener("pointerdown", function (e) { if (rr.dataset.trava) return; drag = true; rr.setPointerCapture(e.pointerId); arr(e); });
+      rr.addEventListener("pointermove", function (e) { if (drag) arr(e); }); rr.addEventListener("pointerup", function () { drag = false; });
+      R_.tecla = function (k) { if (rr.dataset.trava) return; if (k === "ArrowRight") { val = Math.min(mx, +(val + ps).toFixed(6)); mex = true; } else if (k === "ArrowLeft") { val = Math.max(mn, +(val - ps).toFixed(6)); mex = true; } else return; des3(); mudou(); };
+      des3();
+      R_.pronto = function () { return mex; };
+      R_.confere = function () { rr.dataset.trava = 1; des3(1); return [perto(val, it.r, it.tol != null ? it.tol : ps / 2), fmt(it.r, cs)]; };
+    } else if (t === "widget") {
+      var feito = false, mexeu = false; el.innerHTML = q + '<div class="mx-w dz-w"><div class="mx-wb"></div></div>';
+      var wb = el.querySelector(".mx-wb"); ["pointerdown", "input"].forEach(function (ev) { wb.addEventListener(ev, function () { mexeu = true; setTimeout(mudou, 0); }, true); });
+      try { W[it.w](wb, it.cfg || {}, function () { if (mexeu) { feito = true; mudou(); } }); } catch (e) { wb.textContent = "Componente indisponível."; }
+      R_.pronto = function () { return mexeu; };
+      R_.confere = function () { wb.style.pointerEvents = "none"; return [feito, it.resp || ""]; };
+    }
+    M.tex(el);
+    return R_;
+  };
+
+  var ICO_FOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5.2.2 1.8 1 3 2.2 3.2C11 8.5 11 5 12 2z"/></svg>';
+  var ICO_SOM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg>';
+  /* M.treino(itens, { titulo, fim(res), meta }) abre o treino em tela cheia */
+  M.treino = function (L, op) {
+    op = op || {}; if (!L || !L.length) return;
+    var fila = L.map(function (x, i) { return i; }), total = L.length, feitos = 0, acertos = 0, errosIt = {}, seq = 0, maxSeq = 0, t0 = Date.now(), cur = null, estado = "resp", aberto = document.activeElement;
+    var d = document.createElement("div"); d.className = "dz" + (MUDO ? " mudo" : ""); d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", op.titulo || "Treino");
+    d.innerHTML = '<header class="dz-top"><button type="button" class="dz-x" aria-label="Sair do treino">✕</button><div class="dz-bar"><i></i></div><span class="dz-fogo">' + ICO_FOGO + '<b>0</b></span><button type="button" class="dz-som" aria-label="Som">' + ICO_SOM + "</button></header>"
+      + '<main class="dz-corpo"><p class="dz-tipo"></p><div class="dz-it"></div></main>'
+      + '<footer class="dz-pe"><div class="dz-pe-in"><div class="dz-fb" aria-live="polite"></div><div class="dz-bts"><button type="button" class="dz-pula">Pular</button><button type="button" class="dz-bt" disabled>Verificar</button></div></div></footer>';
+    var cs = getComputedStyle(document.body); ["--v-pg", "--v-bg", "--v-bg2", "--v-bd", "--v-bd2", "--v-tx", "--v-mu", "--v-mu2"].forEach(function (v) { d.style.setProperty(v, cs.getPropertyValue(v)); });
+    if (document.body.classList.contains("tema-escuro")) d.classList.add("dz-escuro");
+    document.documentElement.appendChild(d); document.documentElement.classList.add("dz-aberto");
+    var bt = d.querySelector(".dz-bt"), pe = d.querySelector(".dz-pe"), fb = d.querySelector(".dz-fb"), corpo = d.querySelector(".dz-it");
+    function barra() { d.querySelector(".dz-bar i").style.width = (100 * feitos / total) + "%"; var f = d.querySelector(".dz-fogo"); f.querySelector("b").textContent = seq; f.classList.toggle("on", seq >= 2); }
+    function mostra() {
+      if (!fila.length) return final();
+      var it = L[fila[0]]; estado = "resp"; pe.className = "dz-pe"; fb.innerHTML = ""; bt.textContent = "Verificar"; bt.disabled = true; d.querySelector(".dz-pula").hidden = false;
+      d.querySelector(".dz-tipo").textContent = (errosIt[fila[0]] ? "De novo · " : "") + (it.rot || ROT[tipoDe(it)] || "");
+      corpo.classList.remove("dz-entra"); void corpo.offsetWidth; corpo.classList.add("dz-entra");
+      cur = null; cur = M.duo(corpo, it, function () { if (estado === "resp" && cur) bt.disabled = !cur.pronto(); }, function (ok) { if (estado === "resp") resolve(ok, ""); });
+      barra();
+    }
+    function resolve(ok, certo) {
+      var i = fila.shift(), it = L[i]; estado = "fb"; d.querySelector(".dz-pula").hidden = true;
+      if (ok) { acertos++; seq++; maxSeq = Math.max(maxSeq, seq); feitos++; }
+      else { seq = 0; errosIt[i] = (errosIt[i] || 0) + 1; if (errosIt[i] < 2) fila.push(i); else feitos++; }
+      som(ok); pe.className = "dz-pe " + (ok ? "ok" : "no");
+      var elog = ["Mandou bem!", "Isso aí!", "Perfeito!", "Exato!"], fogo = ok && seq >= 3 ? " · " + seq + " seguidas" : "";
+      fb.innerHTML = "<b>" + (ok ? elog[Math.floor(Math.random() * elog.length)] + fogo : "Resposta certa:") + "</b>" + (!ok && certo ? '<span class="dz-certo">' + certo + "</span>" : "") + (it.com ? "<p>" + it.com + "</p>" : "") + (!ok && errosIt[i] < 2 ? '<small>Ela volta no fim do treino.</small>' : "");
+      M.tex(fb); bt.textContent = "Continuar"; bt.disabled = false; bt.focus({ preventScroll: true }); barra();
+      if (op.registra) op.registra(it, ok);
+    }
+    function final() {
+      estado = "fim"; var seg = Math.round((Date.now() - t0) / 1000), tent = acertos + Object.keys(errosIt).reduce(function (s_, k) { return s_ + errosIt[k]; }, 0), prec = Math.round(100 * acertos / Math.max(1, tent)), xp = acertos * 10 + (maxSeq >= 5 ? 10 : 0) + (prec === 100 ? 10 : 0);
+      d.querySelector(".dz-bar i").style.width = "100%"; pe.className = "dz-pe fim"; fb.innerHTML = ""; d.querySelector(".dz-pula").hidden = true;
+      d.querySelector(".dz-tipo").textContent = ""; corpo.innerHTML = '<div class="dz-final"><div class="dz-trofeu">' + ICO_FOGO + '</div><h2>' + (prec >= 90 ? "Treino perfeito!" : prec >= 70 ? "Treino completo!" : "Treino feito. Bora de novo?") + "</h2><p>" + (op.titulo ? op.titulo : "") + '</p><div class="dz-stats"><div><span>XP</span><b>' + xp + '</b></div><div><span>Precisão</span><b>' + prec + '%</b></div><div><span>Tempo</span><b>' + Math.floor(seg / 60) + ":" + ("0" + seg % 60).slice(-2) + '</b></div><div><span>Melhor sequência</span><b>' + maxSeq + "</b></div></div></div>";
+      bt.textContent = "Continuar"; bt.disabled = false; bt.focus({ preventScroll: true });
+      if (op.fim) op.fim({ xp: xp, prec: prec, seg: seg, acertos: acertos, total: total, seq: maxSeq });
+    }
+    function sai() { d.remove(); document.documentElement.classList.remove("dz-aberto"); document.removeEventListener("keydown", tecla, true); if (aberto && aberto.focus) aberto.focus({ preventScroll: true }); if (op.saiu) op.saiu(); }
+    bt.onclick = function () { if (estado === "resp") { if (!cur.pronto()) return; var r = cur.confere(); resolve(r[0], r[1]); } else if (estado === "fb") mostra(); else sai(); };
+    d.querySelector(".dz-pula").onclick = function () { if (estado !== "resp") return; var r = cur.confere(); resolve(false, r[1]); };
+    d.querySelector(".dz-x").onclick = function () { if (estado === "fim" || feitos === 0 || confirm("Sair do treino? O progresso deste treino se perde.")) sai(); };
+    d.querySelector(".dz-som").onclick = function () { MUDO = !MUDO; localStorage.setItem("astra_tr_mudo", MUDO ? "1" : "0"); d.classList.toggle("mudo", MUDO); };
+    function tecla(e) {
+      if (e.key === "Escape") { e.preventDefault(); d.querySelector(".dz-x").click(); return; }
+      if (e.key === "Enter") { e.preventDefault(); if (!bt.disabled) bt.click(); return; }
+      if (estado === "resp" && cur && cur.tecla) { var k = cur.numerico ? e.key : /^[1-6]$/.test(e.key) ? +e.key : e.key; if (cur.numerico || typeof k === "number" || /^Arrow/.test(e.key)) { e.preventDefault(); cur.tecla(k); } }
+    }
+    document.addEventListener("keydown", tecla, true);
+    mostra();
+  };
 })();

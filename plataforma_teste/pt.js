@@ -1011,6 +1011,7 @@
     var hs_ = [].map.call(mat.querySelectorAll(".au-teoria h2[id]"), function (h) { return h.textContent.trim(); }), mn_ = C[AC].aulas[AI - 1];
     resumo({ k: "Resumo da aula", pose: "pensa", t: "Nesta aula, " + pl(hs_.length || 1, "ideia central", "ideias centrais") + " em uns " + mn_[1] + " min.", itens: hs_.slice(0, 4).concat([L.map(function (p) { return auResumo(p[0], gr[p[0]]); }).slice(1).join(" · ")]), dica: "Use ← e → no teclado para trocar de passo." });
     if (MX) window.EN_MISSAO.depois(main);
+    treinoNaAula(main);
     auMostra(hp ? Math.min(L.length - 1, +hp - 1) : Math.min(L.length - 1, st.passo || 0), true);
   }
   var AU_L = null;
@@ -1794,6 +1795,11 @@
       h += "</div>";
     });
     main.innerHTML = h + '<p class="vazio cat-nada" hidden>Nenhum bloco com esse nome. Tente outra palavra.</p></section>';
+    treinoRevisao().then(function (rv) {
+      if (!rv.L.length || document.getElementById("tr-rev")) return; var ban = main.querySelector(".cat-ban, .dl-ban"); if (!ban) return;
+      ban.insertAdjacentHTML("afterend", trCard("tr-rev", "Revisão do dia", pl(rv.L.length, "exercício") + " interativos " + (rv.n === 1 ? "da aula" : "das " + rv.n + " aulas") + " que você já estudou. Os que você errou antes aparecem primeiro.", "Revisar agora"));
+      document.querySelector("[data-tr=tr-rev]").onclick = function () { EN_MISSAO.treino(rv.L, { titulo: "Revisão do dia", registra: trRegistra, fim: function (r) { trGuarda("revisao", r); }, saiu: function () { var c = document.getElementById("tr-rev"); if (c) c.remove(); } }); };
+    });
     var bx_ = LS().bex || {}, nres = 0, emc_ = null; for (var kb in bx_) nres += Object.keys(bx_[kb]).length; blocos().some(function (b) { var n_ = Object.keys(bx_[b.k] || {}).length; if (n_ && n_ < b.ex) { emc_ = b; return true; } });
     resumo({ k: "Resumo da página", pose: "acao", t: nres ? "Você já resolveu " + nres + " exercícios. Mão na massa é o que fixa." : blocos().length + " blocos de exercícios, um por assunto. Escolhe um e treina.", itens: [emc_ ? "Em andamento: " + emc_.t + " (" + Object.keys(bx_[emc_.k]).length + " de " + emc_.ex + ")" : "Cada exercício tem a resolução escondida para você tentar antes.", "Depois de abrir a resolução, marca se acertou: o contador do bloco anda.", "No fim do bloco, treina com questões de múltipla escolha."] });
     var bu = document.getElementById("ex-busca"); bu.addEventListener("input", filtraEx);
@@ -1821,12 +1827,12 @@
   function blocoEx(b) {  // 19/12 (V20): bloco de exercícios com progresso, numeração e "como foi?" em cada um
     trilha([["Início", R], ["Exercícios", R + "exercicios/"], [ETQ[b.e].t, R + "exercicios/?etapa=" + b.e], [b.t]]);
     main.innerHTML = '<p class="vazio">Carregando os exercícios…</p>';
-    exJson().then(function (X) {
-      var o = LS(), rs = (o.bex || {})[b.k] || {}, tot = 0, n = 0;
+    Promise.all([exJson(), trJson()]).then(function (XX) {
+      var X = XX[0], o = LS(), rs = (o.bex || {})[b.k] || {}, tot = 0, n = 0;
       b.aulas.forEach(function (i) { tot += (X[ka(b.c, i)] || []).length; });
       var h = '<section class="dl-ban bx-ban a-' + b.c + '"><div class="dl-ban-t"><p class="vk">Exercícios · ' + esc(ETQ[b.e].t) + " · " + esc(C[b.c].area) + " · " + esc(b.niv.join(" · ")) + "</p><h1>" + esc(b.t) + '</h1><p class="dl-ban-s">' + pl(tot, "exercício") + " em " + pl(b.aulas.length, "aula") + ". Resolva no papel, digite a resposta e confira na hora.</p>"
         + '<div class="dl-ban-p"><b id="bx-n">0<small>/' + tot + '</small></b><span>resolvidos</span><span class="vbar"><i id="bx-bar" style="width:0"></i></span></div>'
-        + '<div class="dl-ban-ac">' + (b.q ? '<button class="vpill dl-go" data-xq="' + b.k + '">Treinar com ' + pl(Math.min(15, b.q), "questão", "questões") + " " + ICV.seta + "</button>" : "") + '<a class="vpill lin" href="' + R + "exercicios/?etapa=" + b.e + '">Outros blocos</a></div></div>'
+        + '<div class="dl-ban-ac">' + (b.aulas.some(function (i) { return TRJ && TRJ[ka(b.c, i)]; }) ? '<button class="vpill dl-go tr-go" data-trbl="' + b.k + '">' + TR_SVG.replace("<svg", '<svg class="tr-mini"') + " Treino interativo</button>" : "") + (b.q ? '<button class="vpill dl-go" data-xq="' + b.k + '">Treinar com ' + pl(Math.min(15, b.q), "questão", "questões") + " " + ICV.seta + "</button>" : "") + '<a class="vpill lin" href="' + R + "exercicios/?etapa=" + b.e + '">Outros blocos</a></div></div>'
         + '<div class="dl-ban-art">' + icoD(b.c, modDe(b.c, b.aulas[0]), 150) + "</div></section>";
       var g = 0, ac0 = 0, er0 = 0;
       b.aulas.forEach(function (i) {
@@ -1853,6 +1859,37 @@
   }
   function modIni(c, i) { return C[c].modulos[modDe(c, i)].ini; }
   function bxConta(b, tot) { var rs = (LS().bex || {})[b.k] || {}, n = main.querySelector(".bx-l") ? main.querySelectorAll(".bx-l .exq.fez, .bx-l .exq.errou").length : Object.keys(rs).length, el = document.getElementById("bx-n"); if (el) el.innerHTML = n + "<small>/" + tot + "</small>"; var br = document.getElementById("bx-bar"); if (br) br.style.width = (tot ? Math.round(100 * n / tot) : 0) + "%"; }
+  // 18/12 · TREINO interativo (estilo Duolingo, motor em escola.js): itens "treino" de cada aula da Educação Básica, num treino.json só
+  var TRJ = null;
+  function trJson() { return TRJ ? Promise.resolve(TRJ) : fetch(R + "treino.json?" + ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1]).then(function (r) { return r.json(); }).then(function (j) { TRJ = j; return j; }).catch(function () { return {}; }); }
+  var TR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>';
+  function trItens(chaves, X) { var L = []; chaves.forEach(function (k) { (X[k] || []).forEach(function (it, j) { var c = JSON.parse(JSON.stringify(it)); c._k = k + ":" + j; L.push(c); }); }); return L; }
+  function trRegistra(it, ok) { var o = LS(); o.trErr = o.trErr || {}; if (ok) { if (o.trErr[it._k]) o.trErr[it._k] = Math.max(0, o.trErr[it._k] - 1); } else o.trErr[it._k] = (o.trErr[it._k] || 0) + 1; salvaLS(o); }
+  function trGuarda(k, r) { var o = LS(); o.trFeito = o.trFeito || {}; var a = o.trFeito[k] || {}; o.trFeito[k] = { n: (a.n || 0) + 1, prec: Math.max(a.prec || 0, r.prec), xp: (a.xp || 0) + r.xp, dia: dia() }; o.trXp = (o.trXp || 0) + r.xp; salvaLS(o); }
+  function trEmbaralha(L, n) { L = L.slice(); for (var i = L.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = L[i]; L[i] = L[j]; L[j] = t; } return n ? L.slice(0, n) : L; }
+  function trCard(id, tit, sub, bt, extra) { return '<div class="tr-card" id="' + id + '"><span class="tr-ic">' + TR_SVG + '</span><div class="tr-tx"><h3>' + tit + "</h3><p>" + sub + "</p>" + (extra || "") + '</div><button type="button" class="dz-bt" data-tr="' + id + '">' + bt + "</button></div>"; }
+  function treinoNaAula(main) {
+    var sec = main.querySelector(".au-exercicios") || main.querySelector(".au-teste"); if (!sec || !window.EN_MISSAO || !EN_MISSAO.treino) return;
+    var k = aulaK();
+    trJson().then(function (X) {
+      var L = X[k]; if (!L || !L.length || document.getElementById("tr-aula")) return;
+      var f = (LS().trFeito || {})[k], min = Math.max(2, Math.round(L.length * .4));
+      sec.querySelector(".au-ph").insertAdjacentHTML("afterend", trCard("tr-aula", "Treino rápido", pl(L.length, "exercício") + " interativos · uns " + min + " min · uma tela por vez, com resposta na hora", f ? "Treinar de novo" : "Começar", f ? '<span class="tr-feito">Feito ' + f.n + "× · melhor precisão " + f.prec + "%</span>" : ""));
+      document.getElementById("tr-aula").querySelector("[data-tr]").onclick = function () {
+        EN_MISSAO.treino(trItens([k], X), { titulo: C[AC].aulas[AI - 1][0], registra: trRegistra, fim: function (r) {
+          var prim = !(LS().trFeito || {})[k]; trGuarda(k, r); if (prim && r.prec >= 70) ganhaLuz(10).catch(function () {});
+          salvaAula(function (st) { st.pv = st.pv || {}; st.pv.treino = 1; });
+        }, saiu: function () { var c = document.getElementById("tr-aula"); if (c) c.remove(); treinoNaAula(main); } });
+      };
+    });
+  }
+  function treinoRevisao() {  // prática espaçada: mistura exercícios das aulas já estudadas, priorizando os que a pessoa errou
+    return trJson().then(function (X) {
+      var o = LS(), feitas = Object.keys(o.aula || {}).filter(function (k) { return X[k]; }), L = trItens(feitas, X), er = o.trErr || {};
+      L.forEach(function (it) { it._p = (er[it._k] || 0) * 3 + Math.random() * 2; }); L.sort(function (a, b) { return b._p - a._p; });
+      return { n: feitas.length, L: L.slice(0, 12) };
+    });
+  }
   function treinaBloco(k) {
     var b = blocos().filter(function (x) { return x.k === k; })[0]; if (!b) return;
     banco().then(function (bb) {
@@ -1968,6 +2005,7 @@
     if ((z = ev.target.closest("[data-qe]"))) { var qe = z.getAttribute("data-qe"); document.querySelectorAll(".chip[data-disc]").forEach(function (b) { var dd = b.getAttribute("data-disc").split(":"); b.classList.toggle("on", etapaDe(C[dd[0]].modulos[+dd[1]]) === qe); }); return; }
     if ((z = ev.target.closest("[data-xe],[data-xa]"))) { var gx = z.parentNode; gx.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === z); }); return filtraEx(); }
     if ((z = ev.target.closest("[data-xq]"))) return treinaBloco(z.getAttribute("data-xq"));
+    if ((z = ev.target.closest("[data-trbl]"))) { var bk_ = z.getAttribute("data-trbl"), bb_ = blocos().filter(function (x) { return x.k === bk_; })[0]; if (bb_) trJson().then(function (X) { EN_MISSAO.treino(trEmbaralha(trItens(bb_.aulas.map(function (i) { return ka(bb_.c, i); }), X), 15), { titulo: bb_.t, registra: trRegistra, fim: function (r) { trGuarda("bl:" + bk_, r); } }); }); return; }
     if ((z = ev.target.closest("[data-fot]"))) return foAba(z.getAttribute("data-fot"));
     if ((z = ev.target.closest("[data-fonv]"))) { document.querySelectorAll("[data-fonv]").forEach(function (b) { b.classList.toggle("on", b === z); }); return foFiltra(); }
     if ((z = ev.target.closest("[data-fo-ir]"))) { ev.preventDefault(); var al = document.getElementById(z.getAttribute("data-fo-ir")); if (al) window.scrollTo({ top: al.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); return; }

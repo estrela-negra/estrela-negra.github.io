@@ -48,6 +48,7 @@ def _pt_tex_tudo():
     print("plataforma-teste: %d fórmulas TeX renderizadas com KaTeX" % len(pend))
 import copy
 _PT_EX = {}
+_PT_TR = {}  # 18/12: treino interativo (estilo Duolingo) das aulas da Educação Básica, com TeX cru (o KaTeX desenha no navegador)
 _PT_AK = {}
 _PT_CRU = {}  # questões e cards com o TeX cru: o banco.json fica leve e o KaTeX desenha no navegador (Questões e Flashcards)
 for _c, _x in PT_PLANO.items():
@@ -56,6 +57,7 @@ for _c, _x in PT_PLANO.items():
         for _a in _m["aulas"]:
             if "id" not in _a: _n += 1  # 16/12: aula nova inserida no meio tem "id" fixo no JSON; as demais mantêm a numeração antiga (chave estável do progresso)
             _PT_AK[id(_a)] = "%s-%d" % (_c, _a.get("id", _n))  # 19/12 (V25): chave estável da aula para os exercícios corrigidos
+            if _a.get("treino"): _PT_TR["%s-%d" % (_c, _a.get("id", _n))] = copy.deepcopy(_a["treino"])
             if _a.get("exercicios"): _PT_EX["%s-%d" % (_c, _a.get("id", _n))] = copy.deepcopy(_a["exercicios"])  # 17/12: página Exercícios (blocos por tema)
             if _a.get("questoes") or _a.get("cards"): _PT_CRU["%s-%d" % (_c, _a.get("id", _n))] = copy.deepcopy({"q": _a.get("questoes", []), "cards": _a.get("cards", [])})
 _pt_tex_tudo()
@@ -261,6 +263,7 @@ def plataforma_teste():
     banco = _PT_CRU
     json.dump(banco, open(PT_DIR + "banco.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(_PT_EX, open(PT_DIR + "exercicios.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))  # 17/12
+    json.dump(_PT_TR, open(PT_DIR + "treino.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))  # 18/12
     grava("exercicios/", _pt_pagina("exercicios", "../", "../../", "Exercícios por assunto", "exercicios"))
     grava("bibliografia/", _pt_pagina("bibliografia", "../", "../../", "Bibliografia", "bibliografia"))
     shutil.copytree(AQUI + "/plataforma_teste/sims", PT_DIR + "sims")  # 10/12: simuladores próprios (Laboratório)
