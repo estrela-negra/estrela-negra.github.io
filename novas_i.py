@@ -121,18 +121,21 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     h = h.replace("</head>", '<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">'
                   '<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" rel="stylesheet">'
                   '<link rel="stylesheet" href="%skatex/katex.min.css"><link rel="stylesheet" href="%spt.css?v=%s"><link rel="stylesheet" href="%sjogo.css?v=%s"><link rel="stylesheet" href="%sescola.css?v=%s"></head>' % (raiz, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V), 1)
-    h = re.sub(r"(<body[^>]*>)", r'\1<div class="pt-faixa">Astra Academy · acesso por convite · entre com o Google</div>', h, count=1)
+    # 18/12 (Bruno): dentro da plataforma não há topo nem rodapé do Estrela Negra; o topo fixo é o da própria Astra
+    i0 = h.find('<div class="w"><nav class="nav"'); i1 = h.rfind("</nav></div>")
+    if i0 >= 0 and i1 > i0: h = h[:i0] + h[i1 + len("</nav></div>"):]
+    h = h.replace('<div class="topo">', '<div class="topo pt-topo">', 1)
     nav = "".join('<span class="pt-nav-g">%s</span>' % g + "".join('<a class="%s" href="%s%s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>%s</a>' % ("on" if k == aba else "", raiz, u, _PT_ICO[k], n) for k, u, n in itens) for g, itens in _PT_NAV)
     nav += '<div class="pt-orion"><span class="rot">Monitor · em breve</span><b>Pergunte ao <span>Órion</span></b><p>Dúvida no exercício? O monitor explica o passo e encaminha ao professor.</p></div>'
     return "\n".join([h,
         '<div class="w"><div class="pt-app"><a class="pt-marca" href="%s" aria-label="Astra Academy, início">%s<span>Academy</span></a>'
         '<div id="pt-barra"></div></div></div></div>' % (raiz, ASTRA_LOGO["h"]),
         '<div class="w pt"><div class="pt-app2"><nav class="pt-nav" aria-label="Plataforma">' + nav + '</nav><div class="pt-main"><div class="pt-topbar"><label class="busca-g"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca-g" placeholder="Buscar disciplinas e aulas…" autocomplete="off"><div class="busca-r" id="pt-busca-r" hidden></div></label></div><nav class="pt-trilha" id="pt-trilha" aria-label="Você está em"></nav><div class="pt-grid%s"><div id="pt"><div class="sk" aria-label="Carregando"><i></i><i></i><i></i></div></div><aside class="pt-lado" id="pt-lado"></aside></div>%s'
-        '<p class="pt-nota">Astra Academy, a plataforma de exatas do Estrela Negra. Acesso por convite com a conta Google; os vídeos das aulas ainda serão gravados com os professores.</p></div></div></div>'
+        '<p class="pt-nota">Astra Academy, plataforma de física, matemática e astronomia. Acesso por convite com a conta Google; os vídeos das aulas ainda serão gravados com os professores.</p></div></div></div>'
         % ("" if lado else " so", extra),
         '<script src="%scursos.js?v=%s"></script><script src="%sassets/firebase-config.js"></script><script src="%sescola.js?v=%s" defer></script><script src="%spt.js?v=%s" defer></script><script src="%sjogo.js?v=%s" defer></script>'
         % (raiz, _PT_V, site, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V),
-        rodape(site)]).replace("<body", '<body data-pg="%s" data-raiz="%s" data-site="%s"%s' % (pg, raiz, site, attrs), 1)
+        '<footer class="pt-rod"><div class="w"><a class="pt-rod-m" href="%s" aria-label="Astra Academy, início">%s</a><span>Astra Academy · acesso por convite</span><span>© 2026</span></div></footer></body></html>' % (raiz, ASTRA_LOGO["h"])]).replace("<body", '<body data-pg="%s" data-raiz="%s" data-site="%s"%s' % (pg, raiz, site, attrs), 1)
 
 def _pt_redir(para):
     return '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=%s"><a href="%s">Continuar</a>' % (para, para)

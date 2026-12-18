@@ -126,7 +126,7 @@
     E.forEach(function (e) { var a = P[e[0]], b = P[e[1]]; s += '<path class="l' + (a.p > 0 && b.p > 0 ? " on" : "") + '" d="M' + a.x.toFixed(1) + " " + a.y.toFixed(1) + "L" + b.x.toFixed(1) + " " + b.y.toFixed(1) + '"/>'; });
     P.forEach(function (q) {
       var r = 2.4 + 1.6 * Math.sqrt(q.m.n / 8), x = q.x.toFixed(1), y = q.y.toFixed(1), cl = q.p >= 1 ? " ok" : q.p > 0 ? " on" : "", R2 = r + 3.6, L = 2 * Math.PI * R2;
-      s += '<g class="st' + cl + '" data-cst="' + c + ":" + q.mi + '"><title>' + esc(q.m.t) + " · " + Math.round(q.p * q.m.n) + " de " + q.m.n + " aulas</title>";
+      s += '<g class="st' + cl + '" style="--i:' + q.mi + '" data-cst="' + c + ":" + q.mi + '"><title>' + esc(q.m.t) + " · " + Math.round(q.p * q.m.n) + " de " + q.m.n + " aulas</title>";
       if (q.p > 0) s += '<circle class="gl" cx="' + x + '" cy="' + y + '" r="' + (r * 3.2).toFixed(1) + '"/>';
       if (q.p > 0 && q.p < 1) s += '<circle class="an" cx="' + x + '" cy="' + y + '" r="' + R2.toFixed(1) + '" stroke-dasharray="' + (L * q.p).toFixed(1) + " " + L.toFixed(1) + '" transform="rotate(-90 ' + x + " " + y + ')"/>';
       if (q.p >= 1) s += '<path class="cz" d="M' + x + " " + (q.y - r * 2.6).toFixed(1) + "V" + (q.y + r * 2.6).toFixed(1) + "M" + (q.x - r * 2.6).toFixed(1) + " " + y + "H" + (q.x + r * 2.6).toFixed(1) + '"/>';
@@ -198,7 +198,7 @@
     for (i = 1; i < 8; i += 2) { var p = pt(i, R0); s += '<circle class="sk-p" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3"/>'; }
     s += '<path class="sk-cov" d="' + estrela(A.map(function (a) { return 100 * a.cov; }), .1) + '"/>';
     s += '<path class="sk-v" d="' + estrela(A.map(function (a) { return a.v; }), .14) + '"/>';
-    var rot = A.map(function (a, k) { var p = pt(k, k % 2 ? R0 + 30 : R0 + 36); return '<span class="sk-r' + (k % 2 ? "" : " pl") + '" role="button" tabindex="0" data-skp="' + k + '" style="left:' + (p[0] / 4) + "%;top:" + (p[1] / 4) + '%" title="' + esc(a.n) + ": " + a.v + '">' + esc(a.s) + "</span>"; }).join("");
+    var rot = A.map(function (a, k) { var p = pt(k, k % 2 ? R0 + 30 : R0 + 36); return '<span class="sk-r' + (k % 2 ? "" : " pl") + '" role="button" tabindex="0" data-skp="' + k + '" style="--k:' + k + ";left:" + (p[0] / 4) + "%;top:" + (p[1] / 4) + '%" title="' + esc(a.n) + ": " + a.v + '">' + esc(a.s) + "</span>"; }).join("");
     var ord = A.slice().sort(function (a, b) { return b.v - a.v; }), top = ord[0], fr = ord[ord.length - 1], tem = A.some(function (a) { return a.v > 0; });
     return '<section class="skm"><div class="skm-l"><p class="vk">Mapa de habilidades</p><h3>Onde você está mais forte</h3>'
       + '<div class="skm-sc gls"><span>Domínio geral</span><b>' + G + "</b></div>"
