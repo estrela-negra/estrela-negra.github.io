@@ -540,7 +540,7 @@
      Errou? A questão volta no fim da fila. Sequência de acertos, XP e tela final com precisão e tempo.
      Tipos: escolha (alts podem ter SVG) · vf · numero (teclado na tela) · montar (peças em ordem) · lacuna (preencher [] com peças)
             pares · ordem · reta (ponto na reta numérica) · widget (um componente do Brinque com alvo)                                     */
-  var BASE = (function () { var sc = document.querySelector('script[src*="escola.js"]'); return sc ? sc.getAttribute("src").replace(/escola\.js.*$/, "") : "/astra/"; })();
+  var BASE = (function () { var sc = document.querySelector('script[src*="escola.js"]'); return sc ? sc.src.replace(/escola\.js.*$/, "") : location.origin + "/astra/"; })();
   var KOP = { delimiters: [{ left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }], throwOnError: false, strict: "ignore",
     macros: { "\\sen": "\\operatorname{sen}", "\\tg": "\\operatorname{tg}", "\\cotg": "\\operatorname{cotg}", "\\cossec": "\\operatorname{cossec}", "\\arcsen": "\\operatorname{arcsen}", "\\arctg": "\\operatorname{arctg}" } };
   function js(u) { return new Promise(function (ok, no) { var e = document.createElement("script"); e.src = u; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }
@@ -559,13 +559,16 @@
     } catch (e) {}
   }
   var ROT = { escolha: "Escolha a resposta", vf: "Verdadeiro ou falso?", numero: "Digite a resposta", montar: "Toque nas peças para montar", lacuna: "Complete as lacunas", pares: "Toque nos pares", ordem: "Coloque na ordem", reta: "Arraste o ponto até o lugar certo", widget: "Mexa e resolva" };
+  var TI = { escolha: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>', numero: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h2M14 12h2M8 16h2M14 16h2"/>', montar: '<rect x="2.5" y="8" width="8" height="8" rx="2"/><rect x="13.5" y="8" width="8" height="8" rx="2"/>', reta: '<path d="M3 15h18M6 12.5v5M18 12.5v5"/><circle cx="13" cy="9" r="3"/>', widget: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/>', pares: '<path d="M9.5 14.5l5-5"/><path d="M11 6.5l1.6-1.6a3.5 3.5 0 0 1 5 5L16 11.5M13 17.5l-1.6 1.6a3.5 3.5 0 0 1-5-5L8 12.5"/>', ordem: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1M4 12h1M4 18h1"/>' };
+  TI.vf = TI.escolha; TI.lacuna = TI.montar;
+  function tipoIco(t) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (TI[t] || TI.escolha) + "</svg>"; }
   function tipoDe(it) { return it.tipo || (it.w ? "widget" : it.tiles && it.txt ? "lacuna" : it.tiles ? "montar" : it.alts ? "escolha" : it.pares ? "pares" : it.itens ? "ordem" : it.v != null ? "vf" : "numero"); }
   function tile(t, i, extra) { return '<button type="button" class="dz-tl" data-t="' + i + '"' + (extra || "") + ">" + t + "</button>"; }
 
   // cada tipo devolve { pronto(), confere() → [ok, "resposta certa"], trava() }; chama mudou() quando a resposta muda e auto(ok) quando se corrige sozinho
   M.duo = function (el, it, mudou, auto) {
     var t = tipoDe(it), R_ = { pronto: function () { return false; }, confere: function () { return [false, ""]; }, trava: function () {} };
-    var q = '<div class="dz-q">' + (it.svg ? '<div class="dz-fig">' + it.svg + "</div>" : "") + "<p>" + (it.q || "") + "</p></div>";
+    var q = '<div class="dz-q"><span class="dz-coach" aria-hidden="true"></span><div class="dz-bal"><p>' + (it.q || "") + "</p></div></div>" + (it.svg ? '<div class="dz-fig">' + it.svg + "</div>" : "");
     if (t === "escolha" || t === "vf") {
       var alts = t === "vf" ? ["Verdadeiro", "Falso"] : it.alts, cert = t === "vf" ? (it.v ? 0 : 1) : it.c, sel = null, img = alts.some(function (a) { return /<svg/.test(a); });
       el.innerHTML = q + '<div class="dz-alts' + (img ? " img" : "") + (t === "vf" ? " vf" : "") + '">' + alts.map(function (a, j) { return '<button type="button" data-j="' + j + '"><i>' + (j + 1) + "</i><span>" + a + "</span></button>"; }).join("") + "</div>";
@@ -594,7 +597,7 @@
       }
       var banco = el.querySelector(".dz-banco"), linha = el.querySelector(".dz-linha");
       var des = function () {
-        banco.innerHTML = pool.map(function (x) { return tile(x[0], x[1], usado.indexOf(x[1]) >= 0 ? " disabled" : ""); }).join("");
+        banco.innerHTML = pool.map(function (x) { return tile(x[0], x[1], usado.indexOf(x[1]) >= 0 ? " disabled data-us" : ""); }).join("");
         if (t === "montar") linha.innerHTML = resp.map(function (i, k) { return tile(it.tiles[i], i, ' data-pos="' + k + '"'); }).join("") || '<span class="dz-dica">toque nas peças abaixo</span>';
         else el.querySelectorAll(".dz-gap").forEach(function (g, k) { g.innerHTML = resp[k] == null ? "" : it.tiles[resp[k]]; g.classList.toggle("on", resp[k] != null); });
         M.tex(el); mudou();
@@ -615,14 +618,15 @@
         return [ok, (t === "montar" ? it.r.join(" ") : it.r.join(" · "))];
       };
     } else if (t === "pares") {
-      var box = document.createElement("div"); el.innerHTML = ""; el.appendChild(box);
-      M.item(box, it, function (ok) { auto(ok); });
+      el.innerHTML = q + '<div class="dz-par"></div>';
+      var box = el.querySelector(".dz-par"), it2 = {}; for (var kk in it) it2[kk] = it[kk]; it2.svg = null; it2.q = "";
+      M.item(box, it2, function (ok) { auto(ok); });
     } else if (t === "ordem") {
       var pool2 = mistura(it.itens.map(function (x, i) { return [x, i]; })), pos = [];
       el.innerHTML = q + '<ol class="dz-ord"></ol><div class="dz-banco"></div>';
       var des2 = function () {
         el.querySelector(".dz-ord").innerHTML = pos.map(function (k, n) { return '<li><button type="button" class="dz-tl" data-pos="' + n + '">' + it.itens[k] + "</button></li>"; }).join("") + (pos.length < it.itens.length ? '<li class="vz">próximo</li>' : "");
-        el.querySelector(".dz-banco").innerHTML = pool2.map(function (x) { return tile(x[0], x[1], pos.indexOf(x[1]) >= 0 ? " disabled" : ""); }).join(""); M.tex(el); mudou();
+        el.querySelector(".dz-banco").innerHTML = pool2.map(function (x) { return tile(x[0], x[1], pos.indexOf(x[1]) >= 0 ? " disabled data-us" : ""); }).join(""); M.tex(el); mudou();
       };
       el.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || b.disabled) return; if (b.hasAttribute("data-pos")) pos.splice(+b.getAttribute("data-pos"), 1); else if (b.hasAttribute("data-t")) pos.push(+b.getAttribute("data-t")); else return; des2(); });
       des2();
@@ -657,6 +661,8 @@
     return R_;
   };
 
+  var ICO_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>', ICO_NO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+  var ICO_EST = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
   var ICO_FOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5.2.2 1.8 1 3 2.2 3.2C11 8.5 11 5 12 2z"/></svg>';
   var ICO_SOM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg>';
   /* M.treino(itens, { titulo, fim(res), meta }) abre o treino em tela cheia */
@@ -669,14 +675,15 @@
       + '<footer class="dz-pe"><div class="dz-pe-in"><div class="dz-fb" aria-live="polite"></div><div class="dz-bts"><button type="button" class="dz-pula">Pular</button><button type="button" class="dz-bt" disabled>Verificar</button></div></div></footer>';
     var cs = getComputedStyle(document.body); ["--v-pg", "--v-bg", "--v-bg2", "--v-bd", "--v-bd2", "--v-tx", "--v-mu", "--v-mu2"].forEach(function (v) { d.style.setProperty(v, cs.getPropertyValue(v)); });
     if (document.body.classList.contains("tema-escuro")) d.classList.add("dz-escuro");
+    d.style.setProperty("--dz-coach", "url(" + BASE + "personagens/" + (op.coach || "lyra") + "_r.webp)");
     document.documentElement.appendChild(d); document.documentElement.classList.add("dz-aberto");
     var bt = d.querySelector(".dz-bt"), pe = d.querySelector(".dz-pe"), fb = d.querySelector(".dz-fb"), corpo = d.querySelector(".dz-it");
     function barra() { d.querySelector(".dz-bar i").style.width = (100 * feitos / total) + "%"; var f = d.querySelector(".dz-fogo"); f.querySelector("b").textContent = seq; f.classList.toggle("on", seq >= 2); }
     function mostra() {
       if (!fila.length) return final();
       var it = L[fila[0]]; estado = "resp"; pe.className = "dz-pe"; fb.innerHTML = ""; bt.textContent = "Verificar"; bt.disabled = true; d.querySelector(".dz-pula").hidden = false;
-      d.querySelector(".dz-tipo").textContent = (errosIt[fila[0]] ? "De novo · " : "") + (it.rot || ROT[tipoDe(it)] || "");
-      corpo.classList.remove("dz-entra"); void corpo.offsetWidth; corpo.classList.add("dz-entra");
+      d.querySelector(".dz-tipo").innerHTML = (errosIt[fila[0]] ? '<em class="dz-denovo">De novo</em>' : "") + "<span>" + tipoIco(tipoDe(it)) + (it.rot || ROT[tipoDe(it)] || "") + "</span>";
+      corpo.classList.remove("dz-entra", "dz-erro"); void corpo.offsetWidth; corpo.classList.add("dz-entra");
       cur = null; cur = M.duo(corpo, it, function () { if (estado === "resp" && cur) bt.disabled = !cur.pronto(); }, function (ok) { if (estado === "resp") resolve(ok, ""); });
       barra();
     }
@@ -684,22 +691,29 @@
       var i = fila.shift(), it = L[i]; estado = "fb"; d.querySelector(".dz-pula").hidden = true;
       if (ok) { acertos++; seq++; maxSeq = Math.max(maxSeq, seq); feitos++; }
       else { seq = 0; errosIt[i] = (errosIt[i] || 0) + 1; if (errosIt[i] < 2) fila.push(i); else feitos++; }
-      som(ok); pe.className = "dz-pe " + (ok ? "ok" : "no");
+      som(ok); pe.className = "dz-pe " + (ok ? "pe-ok" : "pe-no"); if (!ok) corpo.classList.add("dz-erro");
+      if (ok) { var xp = document.createElement("span"); xp.className = "dz-xp"; xp.textContent = "+10 XP"; d.querySelector(".dz-top").appendChild(xp); setTimeout(function () { xp.remove(); }, 1300); var fg = d.querySelector(".dz-fogo"); fg.classList.remove("pulsa"); void fg.offsetWidth; fg.classList.add("pulsa"); }
       var elog = ["Mandou bem!", "Isso aí!", "Perfeito!", "Exato!"], fogo = ok && seq >= 3 ? " · " + seq + " seguidas" : "";
-      fb.innerHTML = "<b>" + (ok ? elog[Math.floor(Math.random() * elog.length)] + fogo : "Resposta certa:") + "</b>" + (!ok && certo ? '<span class="dz-certo">' + certo + "</span>" : "") + (it.com ? "<p>" + it.com + "</p>" : "") + (!ok && errosIt[i] < 2 ? '<small>Ela volta no fim do treino.</small>' : "");
+      fb.innerHTML = '<span class="dz-fb-ic">' + (ok ? ICO_OK : ICO_NO) + '</span><div class="dz-fb-tx"><b>' + (ok ? elog[Math.floor(Math.random() * elog.length)] + fogo : certo ? "Resposta certa:" : "Não foi dessa vez") + "</b>" + (!ok && certo ? '<span class="dz-certo">' + certo + "</span>" : "") + (it.com ? "<p>" + it.com + "</p>" : "") + (!ok && errosIt[i] < 2 ? '<small>Essa volta no fim do treino.</small>' : "") + "</div>";
       M.tex(fb); bt.textContent = "Continuar"; bt.disabled = false; bt.focus({ preventScroll: true }); barra();
       if (op.registra) op.registra(it, ok);
     }
     function final() {
       estado = "fim"; var seg = Math.round((Date.now() - t0) / 1000), tent = acertos + Object.keys(errosIt).reduce(function (s_, k) { return s_ + errosIt[k]; }, 0), prec = Math.round(100 * acertos / Math.max(1, tent)), xp = acertos * 10 + (maxSeq >= 5 ? 10 : 0) + (prec === 100 ? 10 : 0);
-      d.querySelector(".dz-bar i").style.width = "100%"; pe.className = "dz-pe fim"; fb.innerHTML = ""; d.querySelector(".dz-pula").hidden = true;
-      d.querySelector(".dz-tipo").textContent = ""; corpo.innerHTML = '<div class="dz-final"><div class="dz-trofeu">' + ICO_FOGO + '</div><h2>' + (prec >= 90 ? "Treino perfeito!" : prec >= 70 ? "Treino completo!" : "Treino feito. Bora de novo?") + "</h2><p>" + (op.titulo ? op.titulo : "") + '</p><div class="dz-stats"><div><span>XP</span><b>' + xp + '</b></div><div><span>Precisão</span><b>' + prec + '%</b></div><div><span>Tempo</span><b>' + Math.floor(seg / 60) + ":" + ("0" + seg % 60).slice(-2) + '</b></div><div><span>Melhor sequência</span><b>' + maxSeq + "</b></div></div></div>";
+      d.querySelector(".dz-bar i").style.width = "100%"; pe.className = "dz-pe pe-fim"; fb.innerHTML = ""; d.querySelector(".dz-pula").hidden = true;
+      var nEst = prec >= 90 ? 3 : prec >= 70 ? 2 : 1, tm = Math.floor(seg / 60) + ":" + ("0" + seg % 60).slice(-2);
+      d.querySelector(".dz-tipo").innerHTML = ""; corpo.classList.remove("dz-erro");
+      corpo.innerHTML = '<div class="dz-final"><div class="dz-heroi"><span class="dz-av"></span><div class="dz-est">' + [0, 1, 2].map(function (k) { return '<i class="' + (k < nEst ? "on" : "") + '" style="--k:' + k + '">' + ICO_EST + "</i>"; }).join("") + "</div></div>"
+        + "<h2>" + (prec >= 90 ? "Treino perfeito!" : prec >= 70 ? "Treino completo!" : "Treino feito. Bora de novo?") + "</h2>" + (op.titulo ? '<p class="dz-fin-s">' + op.titulo + "</p>" : "")
+        + '<div class="dz-stats"><div><span>XP ganho</span><b data-n="' + xp + '">0</b></div><div><span>Precisão</span><b data-n="' + prec + '" data-suf="%">0%</b></div><div><span>Tempo</span><b>' + tm + '</b></div><div><span>Sequência</span><b data-n="' + maxSeq + '">0</b></div></div></div>';
+      var t1 = performance.now(); (function conta(t) { var f = Math.min(1, (t - t1) / 900), e = 1 - Math.pow(1 - f, 3); corpo.querySelectorAll("[data-n]").forEach(function (b) { b.textContent = Math.round(+b.getAttribute("data-n") * e) + (b.getAttribute("data-suf") || ""); }); if (f < 1) requestAnimationFrame(conta); })(t1);
+      var pl_ = d.querySelector(".dz-pula"); pl_.hidden = false; pl_.textContent = "Treinar de novo";
       bt.textContent = "Continuar"; bt.disabled = false; bt.focus({ preventScroll: true });
       if (op.fim) op.fim({ xp: xp, prec: prec, seg: seg, acertos: acertos, total: total, seq: maxSeq });
     }
-    function sai() { d.remove(); document.documentElement.classList.remove("dz-aberto"); document.removeEventListener("keydown", tecla, true); if (aberto && aberto.focus) aberto.focus({ preventScroll: true }); if (op.saiu) op.saiu(); }
+    function sai(semAviso) { d.remove(); document.documentElement.classList.remove("dz-aberto"); document.removeEventListener("keydown", tecla, true); if (aberto && aberto.focus) aberto.focus({ preventScroll: true }); if (op.saiu && !semAviso) op.saiu(); }
     bt.onclick = function () { if (estado === "resp") { if (!cur.pronto()) return; var r = cur.confere(); resolve(r[0], r[1]); } else if (estado === "fb") mostra(); else sai(); };
-    d.querySelector(".dz-pula").onclick = function () { if (estado !== "resp") return; var r = cur.confere(); resolve(false, r[1]); };
+    d.querySelector(".dz-pula").onclick = function () { if (estado === "fim") { sai(true); M.treino(L, op); return; } if (estado !== "resp") return; var r = cur.confere(); resolve(false, r[1]); };
     d.querySelector(".dz-x").onclick = function () { if (estado === "fim" || feitos === 0 || confirm("Sair do treino? O progresso deste treino se perde.")) sai(); };
     d.querySelector(".dz-som").onclick = function () { MUDO = !MUDO; localStorage.setItem("astra_tr_mudo", MUDO ? "1" : "0"); d.classList.toggle("mudo", MUDO); };
     function tecla(e) {

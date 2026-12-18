@@ -1797,7 +1797,9 @@
     main.innerHTML = h + '<p class="vazio cat-nada" hidden>Nenhum bloco com esse nome. Tente outra palavra.</p></section>';
     treinoRevisao().then(function (rv) {
       if (!rv.L.length || document.getElementById("tr-rev")) return; var ban = main.querySelector(".cat-ban, .dl-ban"); if (!ban) return;
-      ban.insertAdjacentHTML("afterend", trCard("tr-rev", "Revisão do dia", pl(rv.L.length, "exercício") + " interativos " + (rv.n === 1 ? "da aula" : "das " + rv.n + " aulas") + " que você já estudou. Os que você errou antes aparecem primeiro.", "Revisar agora"));
+      ban.insertAdjacentHTML("afterend", trCard("tr-rev", "Treino interativo", "Revisão do dia", "Exercícios " + (rv.n === 1 ? "da aula" : "das " + rv.n + " aulas") + " que você já estudou. Os que você errou antes aparecem primeiro.",
+        ["<span>" + pl(rv.L.length, "exercício") + "</span>", "<span>uns " + Math.max(2, Math.round(rv.L.length * .4)) + " min</span>"], "Revisar agora", rv.L));
+      if (window.EN_MISSAO && EN_MISSAO.tex) EN_MISSAO.tex(document.getElementById("tr-rev"));
       document.querySelector("[data-tr=tr-rev]").onclick = function () { EN_MISSAO.treino(rv.L, { titulo: "Revisão do dia", registra: trRegistra, fim: function (r) { trGuarda("revisao", r); }, saiu: function () { var c = document.getElementById("tr-rev"); if (c) c.remove(); } }); };
     });
     var bx_ = LS().bex || {}, nres = 0, emc_ = null; for (var kb in bx_) nres += Object.keys(bx_[kb]).length; blocos().some(function (b) { var n_ = Object.keys(bx_[b.k] || {}).length; if (n_ && n_ < b.ex) { emc_ = b; return true; } });
@@ -1867,14 +1869,22 @@
   function trRegistra(it, ok) { var o = LS(); o.trErr = o.trErr || {}; if (ok) { if (o.trErr[it._k]) o.trErr[it._k] = Math.max(0, o.trErr[it._k] - 1); } else o.trErr[it._k] = (o.trErr[it._k] || 0) + 1; salvaLS(o); }
   function trGuarda(k, r) { var o = LS(); o.trFeito = o.trFeito || {}; var a = o.trFeito[k] || {}; o.trFeito[k] = { n: (a.n || 0) + 1, prec: Math.max(a.prec || 0, r.prec), xp: (a.xp || 0) + r.xp, dia: dia() }; o.trXp = (o.trXp || 0) + r.xp; salvaLS(o); }
   function trEmbaralha(L, n) { L = L.slice(); for (var i = L.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = L[i]; L[i] = L[j]; L[j] = t; } return n ? L.slice(0, n) : L; }
-  function trCard(id, tit, sub, bt, extra) { return '<div class="tr-card" id="' + id + '"><span class="tr-ic">' + TR_SVG + '</span><div class="tr-tx"><h3>' + tit + "</h3><p>" + sub + "</p>" + (extra || "") + '</div><button type="button" class="dz-bt" data-tr="' + id + '">' + bt + "</button></div>"; }
+  function trArte(L) {  // três peças do próprio treino (de um "montar"), para o card mostrar o que vem pela frente
+    var m = (L || []).filter(function (x) { return x.tipo === "montar" && x.tiles && x.tiles.every(function (t) { return String(t).length < 14; }); })[0], p = m ? m.r.slice(0, 3) : [];
+    if (p.length < 3) p = ["\\(\\tfrac{3}{4}\\)", "+", "x"];
+    return '<div class="tr-arte" aria-hidden="true">' + p.map(function (t) { return "<span>" + t + "</span>"; }).join("") + "</div>";
+  }
+  function trCard(id, k, tit, sub, chips, bt, L) { return '<div class="tr-card" id="' + id + '">' + trArte(L) + '<div class="tr-tx"><p class="tr-k">' + k + "</p><h3>" + tit + "</h3><p>" + sub + '</p><div class="tr-chips">' + chips.join("") + '</div><button type="button" class="dz-bt" data-tr="' + id + '">' + bt + ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div></div>'; }
   function treinoNaAula(main) {
     var sec = main.querySelector(".au-exercicios") || main.querySelector(".au-teste"); if (!sec || !window.EN_MISSAO || !EN_MISSAO.treino) return;
     var k = aulaK();
     trJson().then(function (X) {
       var L = X[k]; if (!L || !L.length || document.getElementById("tr-aula")) return;
       var f = (LS().trFeito || {})[k], min = Math.max(2, Math.round(L.length * .4));
-      sec.querySelector(".au-ph").insertAdjacentHTML("afterend", trCard("tr-aula", "Treino rápido", pl(L.length, "exercício") + " interativos · uns " + min + " min · uma tela por vez, com resposta na hora", f ? "Treinar de novo" : "Começar", f ? '<span class="tr-feito">Feito ' + f.n + "× · melhor precisão " + f.prec + "%</span>" : ""));
+      var tps = {}; L.forEach(function (x) { tps[x.tipo] = 1; });
+      sec.querySelector(".au-ph").insertAdjacentHTML("afterend", trCard("tr-aula", "Treino interativo", "Treino rápido", "Monte, arraste e digite. Uma questão por tela, com a resposta na hora.",
+        ["<span>" + pl(L.length, "exercício") + "</span>", "<span>uns " + min + " min</span>", "<span>" + pl(Object.keys(tps).length, "tipo") + " de desafio</span>"].concat(f ? ['<span class="ok">✓ Feito ' + f.n + "× · melhor " + f.prec + "%</span>"] : []), f ? "Treinar de novo" : "Começar", L));
+      if (window.EN_MISSAO && EN_MISSAO.tex) EN_MISSAO.tex(document.getElementById("tr-aula"));
       document.getElementById("tr-aula").querySelector("[data-tr]").onclick = function () {
         EN_MISSAO.treino(trItens([k], X), { titulo: C[AC].aulas[AI - 1][0], registra: trRegistra, fim: function (r) {
           var prim = !(LS().trFeito || {})[k]; trGuarda(k, r); if (prim && r.prec >= 70) ganhaLuz(10).catch(function () {});
