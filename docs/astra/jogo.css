@@ -4210,3 +4210,12 @@ body.jogo .pt .au-p>footer.au-pf>span:empty{display:none}
 body.jogo .pt .au-p>footer.au-pf>.vpill:only-of-type:last-child{margin-left:auto}
 @media (max-width:700px){body.jogo .pt .aula-nav a.prx{text-align:left;align-items:flex-start}
   .fx-c .bt[data-concluir]{white-space:nowrap;padding-left:18px!important;padding-right:18px!important;font-size:14px!important}}
+
+/* V32 · 18/12 · sombra das personagens: a caixa de recorte (overflow+máscara) cortava asas e sombra num retângulo cinza.
+   A caixa ganha folga para cima e para os lados (só o pé continua com o degradê) e a sombra fica leve e arroxeada. */
+.j-trip-fig{padding:56px 72px 0!important;margin:-56px -72px 0!important;box-sizing:content-box}
+.j-trip-fig .jf-fig>img:first-child{filter:drop-shadow(0 8px 14px rgba(30,16,70,.22))!important}
+.j-trip-fig .jac.jac.jac,.jr .jac.jac.jac,.j-fala-fig .jac.jac.jac{filter:none!important}
+body.tema-escuro .j-trip-fig .jf-fig>img:first-child{filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))!important}
+.j-trip-fig{padding:56px 40px 0!important;margin:-56px -40px 0!important}
+.j-trip-fig .jac.jac.jac-comp{display:none!important} /* o bichinho voador cobria o texto do conteúdo; no cantinho fica só a personagem */
