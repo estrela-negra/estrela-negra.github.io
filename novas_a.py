@@ -19,7 +19,7 @@ def _secoes():
     s.append(("ceu/", "Céu", [("ceu/", "Céu de hoje"), ("fotos/", "Fotos do céu")] + ([("missoes/", "Missões e eventos")] if _PR("missoes") else []) + ([("equipamentos/", "Equipamentos")] if COM_LOJA else [])))
     if _PR("estudos"): s.append(("estudos/", "Estudos", [("estudos/", "Visão geral"), ("estudos/fisica/", "Física"), ("estudos/astronomia/", "Astronomia"), ("estudos/matematica/", "Matemática"), ("estudos/formulas/", "Formulário")] + ([("glossario/", "Glossário")] if _PR("glossario") else [])))
     if _PR("ferramentas"): s.append(("ferramentas/", "Ferramentas", []))
-    s.append(("astra/acesso/", "Plataforma", []))  # 19/12 (Bruno): aba para a tela de login e planos da Monitoria Exatas
+    s.append(("plataforma/", "Plataforma", []))  # 18/12 (Bruno): página pública da Astra Academy (novas_astra.py); o login segue em astra/acesso/
     s.append(("sobre/", "Sobre", [("sobre/", "O projeto")] + ([("fontes/", "Fontes")] if _PR("fontes") else []) + ([("repositorio/", "Repositório")] if _MENU("repositorio") else [])
               + ([("perguntas/", "Perguntas")] if _PR("perguntas") else []) + [("discussoes/", "Discussões"), ("contato/", "Contato")]))
     return s
