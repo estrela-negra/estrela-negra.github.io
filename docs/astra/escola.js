@@ -677,11 +677,11 @@
   /* M.treino(itens, { titulo, fim(res) → texto do prêmio, registra(it, ok), saiu() }) abre o treino em tela cheia */
   M.treino = function (L, op) {
     op = op || {}; if (!L || !L.length) return;
-    var fila = L.map(function (x, i) { return i; }), total = L.length, feitos = 0, acertos = 0, errosIt = {}, st = L.map(function () { return ""; }), seq = 0, maxSeq = 0, t0 = Date.now(), cur = null, estado = "resp", aberto = document.activeElement;
+    var fila = L.map(function (x, i) { return i; }), total = L.length, feitos = 0, acertos = 0, errosIt = {}, st = L.map(function () { return ""; }), seq = 0, maxSeq = 0, t0 = Date.now(), cur = null, estado = "resp", aberto = document.activeElement, rev = {}, FINO = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
     var d = document.createElement("div"); d.className = "dz" + (MUDO ? " mudo" : ""); d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", op.titulo || "Treino");
     d.innerHTML = '<header class="dz-top"><button type="button" class="dz-x" aria-label="Sair do treino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="dz-ceu"></div><span class="dz-cont"></span><span class="dz-cometa" title="Acertos seguidos">' + ICO_COMETA + '<b>0</b></span><button type="button" class="dz-som" aria-label="Som">' + ICO_SOM + "</button></header>"
       + '<main class="dz-corpo"><div class="dz-tipo"></div><div class="dz-it"></div></main>'
-      + '<footer class="dz-pe"><div class="dz-pe-in"><div class="dz-fb" aria-live="polite"></div><div class="dz-bts"><button type="button" class="dz-pula">Pular</button><button type="button" class="dz-bt" disabled>Verificar</button></div></div></footer>';
+      + '<footer class="dz-pe"><div class="dz-pe-in"><div class="dz-fb" aria-live="polite"></div><div class="dz-bts"><button type="button" class="dz-pula">Não sei</button><button type="button" class="dz-bt" disabled>Verificar</button></div></div></footer>';
     var cs = getComputedStyle(document.body); ["--v-pg", "--v-bg", "--v-bg2", "--v-bd", "--v-bd2", "--v-tx", "--v-mu", "--v-mu2", "--v-ok", "--v-er", "--v-ouro", "--w-pill", "--w-pillt", "--w-k", "--w-fio"].forEach(function (v) { var x = cs.getPropertyValue(v); if (x) d.style.setProperty(v, x); });
     if (document.body.classList.contains("tema-escuro")) d.classList.add("dz-escuro");
     d.style.setProperty("--dz-coach", "url(" + BASE + "personagens/" + (op.coach || "lyra") + "_r.webp)");
@@ -697,13 +697,15 @@
       var it = L[fila[0]]; estado = "resp"; pe.className = "dz-pe"; fb.innerHTML = ""; bt.textContent = "Verificar"; bt.disabled = true; d.querySelector(".dz-pula").hidden = false;
       d.querySelector(".dz-tipo").innerHTML = '<span class="dz-coach" aria-hidden="true"></span><span class="dz-tipo-tx"><b>Lyra</b><i></i>' + (it.rot || ROT[tipoDe(it)] || "") + "</span>" + (errosIt[fila[0]] ? '<em class="dz-denovo">revisão</em>' : "");
       corpo.classList.remove("dz-entra", "dz-erro"); void corpo.offsetWidth; corpo.classList.add("dz-entra");
-      cur = null; cur = M.duo(corpo, it, function () { if (estado === "resp" && cur) bt.disabled = !cur.pronto(); }, function (ok) { if (estado === "resp") resolve(ok, ""); });
+      corpo.scrollTop = 0; cur = null; cur = M.duo(corpo, it, function () { if (estado === "resp" && cur) bt.disabled = !cur.pronto(); }, function (ok) { if (estado === "resp") resolve(ok, ""); });
+      if (FINO) { var tp = tipoDe(it), nA = tp === "vf" ? 2 : (it.alts || []).length, k_ = cur && cur.numerico ? "Digite pelo teclado" : (tp === "escolha" || tp === "vf") && nA ? "<kbd>1</kbd>–<kbd>" + Math.min(nA, 6) + "</kbd> escolhe" : tp === "reta" ? "<kbd>←</kbd> <kbd>→</kbd> movem o ponto" : "";
+        fb.innerHTML = '<p class="dz-kbd">' + (k_ ? k_ + '<i></i>' : "") + "<kbd>Enter</kbd> verifica<i></i><kbd>Esc</kbd> sai</p>"; }
       barra();
     }
     function resolve(ok, certo) {
       var i = fila.shift(), it = L[i]; estado = "fb"; d.querySelector(".dz-pula").hidden = true;
       if (ok) { acertos++; seq++; maxSeq = Math.max(maxSeq, seq); feitos++; st[i] = errosIt[i] ? "ok2" : "ok"; }
-      else { seq = 0; errosIt[i] = (errosIt[i] || 0) + 1; if (errosIt[i] < 2) { fila.push(i); st[i] = "err"; } else { feitos++; st[i] = "no"; } }
+      else { if (!rev[i]) rev[i] = { q: it.q || "", certo: certo || "", com: it.com || "" }; seq = 0; errosIt[i] = (errosIt[i] || 0) + 1; if (errosIt[i] < 2) { fila.push(i); st[i] = "err"; } else { feitos++; st[i] = "no"; } }
       som(ok); pe.className = "dz-pe " + (ok ? "pe-ok" : "pe-no"); if (!ok) corpo.classList.add("dz-erro");
       if (ok) {
         var xp = document.createElement("span"); xp.className = "dz-xp"; xp.textContent = "+10 XP"; d.querySelector(".dz-top").appendChild(xp); setTimeout(function () { xp.remove(); }, 1300);
@@ -715,6 +717,7 @@
         + (ok ? "<b>" + elog[Math.floor(Math.random() * elog.length)] + "</b>" : certo ? '<b class="dz-certo">' + certo + "</b>" : "")
         + (it.com ? "<p>" + it.com + "</p>" : "") + (!ok && errosIt[i] < 2 ? '<small>Ela volta no fim do treino.</small>' : "") + "</div>";
       M.tex(fb); bt.textContent = "Continuar"; bt.disabled = false; bt.focus({ preventScroll: true }); barra();
+      if (!ok) { var alvo = corpo.querySelector(".cert"); if (alvo && alvo.scrollIntoView) setTimeout(function () { alvo.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 60); }
       if (op.registra) op.registra(it, ok);
     }
     function final() {
@@ -726,8 +729,10 @@
         + '<p class="dz-fin-k">Treino concluído · ' + nOk + " de " + total + " de primeira</p><h2>" + (prec >= 90 ? "Constelação completa." : prec >= 70 ? "Mandou muito bem." : "Feito. Bora de novo?") + '</h2><p class="dz-fin-s">' + (op.titulo || "") + "</p>"
         + '<dl class="dz-stats"><div><dt>XP</dt><dd data-n="' + xp + '">0</dd></div><div><dt>Precisão</dt><dd data-n="' + prec + '" data-suf="%">0%</dd></div><div><dt>Tempo</dt><dd>' + tm + '</dd></div><div><dt>Sequência</dt><dd data-n="' + maxSeq + '">0</dd></div></dl></div>';
       var t1 = performance.now(); (function conta(t) { var f = Math.min(1, (t - t1) / 900), e = 1 - Math.pow(1 - f, 3); corpo.querySelectorAll("[data-n]").forEach(function (b) { b.textContent = Math.round(+b.getAttribute("data-n") * e) + (b.getAttribute("data-suf") || ""); }); if (f < 1) requestAnimationFrame(conta); })(t1);
+      var ks_ = Object.keys(rev);
+      if (ks_.length) { corpo.querySelector(".dz-final").insertAdjacentHTML("beforeend", '<details class="dz-rev"><summary><span>Revisar o que errou</span><b>' + ks_.length + '</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol>' + ks_.map(function (k) { var r_ = rev[k]; return '<li><p class="dz-rev-q">' + r_.q + '</p>' + (r_.certo ? '<p class="dz-rev-r"><span>Resposta</span>' + r_.certo + "</p>" : "") + (r_.com ? '<p class="dz-rev-c">' + r_.com + "</p>" : "") + '<em class="' + (st[k] === "ok2" ? "ok" : "") + '">' + (st[k] === "ok2" ? "Acertou na segunda" : "Ficou para a próxima") + "</em></li>"; }).join("") + "</ol></details>"); M.tex(corpo.querySelector(".dz-rev")); }
       var pl_ = d.querySelector(".dz-pula"); pl_.hidden = false; pl_.textContent = "Treinar de novo";
-      bt.textContent = "Continuar"; bt.disabled = false; bt.focus({ preventScroll: true });
+      bt.textContent = "Concluir"; bt.disabled = false; bt.focus({ preventScroll: true });
       var premio = op.fim ? op.fim({ xp: xp, prec: prec, seg: seg, acertos: acertos, total: total, seq: maxSeq }) : "";
       if (premio) corpo.querySelector(".dz-fin-s").insertAdjacentHTML("afterend", '<p class="dz-premio">' + ICO_EST + premio + "</p>");
       if (prec >= 70) { var cf = ""; for (var c_ = 0; c_ < 26; c_++) cf += '<i style="--x:' + (Math.random() * 100).toFixed(1) + "%;--y:" + (Math.random() * 45).toFixed(1) + "%;--d:" + (Math.random() * 1.2).toFixed(2) + "s;--t:" + (1.1 + Math.random() * .9).toFixed(2) + "s;--s:" + (.5 + Math.random()).toFixed(2) + '"></i>'; corpo.querySelector(".dz-final").insertAdjacentHTML("afterbegin", '<div class="dz-brilho" aria-hidden="true">' + cf + "</div>"); }
@@ -735,10 +740,21 @@
     function sai(semAviso) { d.remove(); document.documentElement.classList.remove("dz-aberto"); document.removeEventListener("keydown", tecla, true); if (aberto && aberto.focus) aberto.focus({ preventScroll: true }); if (op.saiu && !semAviso) op.saiu(); }
     bt.onclick = function () { if (estado === "resp") { if (!cur.pronto()) return; var r = cur.confere(); resolve(r[0], r[1]); } else if (estado === "fb") mostra(); else sai(); };
     d.querySelector(".dz-pula").onclick = function () { if (estado === "fim") { sai(true); M.treino(L, op); return; } if (estado !== "resp") return; var r = cur.confere(); resolve(false, r[1]); };
-    d.querySelector(".dz-x").onclick = function () { if (estado === "fim" || feitos === 0 || confirm("Sair do treino? O progresso deste treino se perde.")) sai(); };
+    function fechaFolha() { var f_ = d.querySelector(".dz-sair"); if (f_) { f_.remove(); d.querySelector(".dz-x").focus({ preventScroll: true }); } }
+    function pedeSair() {
+      if (estado === "fim" || (feitos === 0 && !Object.keys(errosIt).length)) return sai();
+      if (d.querySelector(".dz-sair")) return;
+      var f_ = document.createElement("div"); f_.className = "dz-sair";
+      f_.innerHTML = '<div class="dz-sair-c" role="alertdialog" aria-modal="true" aria-labelledby="dz-sair-t"><p class="dz-sair-k">Pausa</p><h3 id="dz-sair-t">Sair do treino?</h3><p>' + (feitos ? "Você já fez " + feitos + " de " + total + ". " : "") + 'Se sair agora, este treino não conta.</p><div class="dz-sair-b"><button type="button" class="dz-sair-n">Continuar treinando</button><button type="button" class="dz-sair-s">Sair</button></div></div>';
+      d.appendChild(f_); f_.querySelector(".dz-sair-n").focus({ preventScroll: true });
+      f_.onclick = function (e) { if (e.target === f_ || e.target.closest(".dz-sair-n")) fechaFolha(); else if (e.target.closest(".dz-sair-s")) sai(); };
+    }
+    d.querySelector(".dz-x").onclick = pedeSair;
     d.querySelector(".dz-som").onclick = function () { MUDO = !MUDO; localStorage.setItem("astra_tr_mudo", MUDO ? "1" : "0"); d.classList.toggle("mudo", MUDO); };
     function tecla(e) {
-      if (e.key === "Escape") { e.preventDefault(); d.querySelector(".dz-x").click(); return; }
+      if (d.querySelector(".dz-sair")) { if (e.key === "Escape") { e.preventDefault(); fechaFolha(); } else if (e.key === "Tab") { var bs_ = d.querySelectorAll(".dz-sair button"); if (document.activeElement === bs_[1] && !e.shiftKey) { e.preventDefault(); bs_[0].focus(); } else if (document.activeElement === bs_[0] && e.shiftKey) { e.preventDefault(); bs_[1].focus(); } } return; }
+      if (e.target && e.target.tagName === "SUMMARY") return;
+      if (e.key === "Escape") { e.preventDefault(); pedeSair(); return; }
       if (e.key === "Enter") { e.preventDefault(); if (!bt.disabled) bt.click(); return; }
       if (estado === "resp" && cur && cur.tecla) { var k = cur.numerico ? e.key : /^[1-6]$/.test(e.key) ? +e.key : e.key; if (cur.numerico || typeof k === "number" || /^Arrow/.test(e.key)) { e.preventDefault(); cur.tecla(k); } }
     }
