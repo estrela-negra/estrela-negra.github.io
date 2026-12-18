@@ -1313,6 +1313,7 @@ body.tema-escuro:not(.jogo) .astro-venda-p{color:var(--v-mu,#938ea7)}
 
 
 
+
 /* ===== V9: ajustes finos dos temas (depois do bloco gerado) ===== */
 /* botão de tema dentro da chave de layout */
 .j-modo-s{width:1px;align-self:stretch;margin:4px 4px;background:currentColor;opacity:.15}
@@ -3669,3 +3670,88 @@ body.jogo .pt .missao .bar i{background:var(--g-grad)!important;border-radius:8p
   body.jogo .pt .exp-leg span{font-size:11px;line-height:1.3}
 }
 body.jogo.tema-escuro .pt .exp-bars span.z::after{background:#3A3350}body.jogo.tema-escuro .pt .exp-leg li i.er{box-shadow:inset 0 0 0 1px #3A3350}body.jogo.tema-escuro .pt .exp-bars i.e{background:#4F4570!important}
+
+/* ================= Linguagem "dashboard" no site todo (ref. Behance · Astra · 18/12) =================
+   Cartões brancos de raio generoso, fio quase invisível, sombra mínima; blocos internos em lavanda bem clara;
+   botões e filtros em pílula; rótulos com pontinho; barras em degradê que terminam em tracinhos. */
+body.jogo{--r-xl:26px;--r-l:20px;--r-m:16px;--g-sh:0 1px 2px rgba(22,20,28,.04),0 14px 34px -26px rgba(40,24,110,.22)}
+body.jogo.tema-claro{background:#F3F1F8}
+
+/* cartões e painéis */
+body.jogo .pt :is(section.card,section.vp,aside.vp,a.vp,.rk2-lista,.sq-hist,.fc2-ds,.fc2-hoje,.rk2-eu,.sq-p,.posicao,.ritmo,.rev-c,.aula-cab,.au-pf){border-radius:var(--r-xl)!important;border:1px solid var(--g-fio)!important;box-shadow:var(--g-sh)!important}
+body.jogo .pt :is(section.card,section.vp,aside.vp,a.vp,.rk2-lista,.sq-hist,.fc2-ds,.fc2-hoje,.rk2-eu,.sq-p,.posicao,.ritmo,.rev-c):not(.noite){background:var(--g-card)!important}
+body.jogo .pt :is(section.card,section.vp:not(.noite)){padding:28px 30px!important}
+body.jogo .pt :is(section.card,section.vp,aside.vp) > h3:first-child,body.jogo .pt :is(section.card,section.vp) > .cab h3{font:500 20px/1.25 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:-.01em!important;color:var(--g-tx)!important}
+
+/* painéis escuros (hero, banners, pódio, resultado): mesma curva, degradê grafite→índigo e brilho roxo no canto */
+body.jogo .pt :is(.hero2,.dl-ban,.vp.noite,.jf2 .jf-palco){border-radius:28px!important;border:0!important;background:radial-gradient(120% 90% at 100% 0%,rgba(107,70,229,.32),transparent 55%),linear-gradient(160deg,#1B1726 0%,#120F19 100%)!important;box-shadow:0 30px 60px -40px rgba(30,14,80,.55)!important}
+body.jogo .pt .jf2{border-radius:28px!important;overflow:hidden;border:1px solid var(--g-fio)!important;box-shadow:var(--g-sh)!important;background:var(--g-card)!important}
+body.jogo .pt .jf2 .jf-palco{border-radius:0!important;box-shadow:none!important}
+/* blocos internos */
+body.jogo .pt :is(.ex-a,.ex-t,.dia,.disc,.bl,li.eu,.rk2-lista li,.missao,.tarefa-c){border-radius:var(--r-l)!important}
+body.jogo .pt :is(.ex-a,.ex-t,.disc,.bl.dr){border:1px solid var(--g-fio)!important;background:var(--g-card)!important;box-shadow:0 1px 2px rgba(22,20,28,.03)!important;transition:border-color .3s var(--ez),box-shadow .3s var(--ez),transform .3s var(--ez)!important}
+body.jogo .pt :is(.ex-a,.ex-t,.disc,.bl.dr):hover{border-color:#CDBDFF!important;box-shadow:0 18px 36px -26px rgba(60,30,160,.35)!important;transform:translateY(-2px)}
+body.jogo .pt .dia{background:var(--g-sf)!important;border:0!important}
+body.jogo .pt .hero-prox{border-radius:var(--r-l)!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.10)!important;backdrop-filter:blur(8px)}
+body.jogo .pt li.eu{background:color-mix(in srgb,var(--g-k) 8%,var(--g-card))!important}
+
+/* lista de blocos de exercícios: cada item vira um cartão, com respiro entre eles */
+body.jogo .pt .exs .bl.dr{margin:0 0 10px!important;padding:16px 18px!important}
+body.jogo .pt .exs .bl.dr:last-child{margin-bottom:0!important}
+body.jogo .pt .exs section.card .bl.dr,body.jogo .pt .exs .vp .bl.dr{border-bottom:1px solid var(--g-fio)!important}
+
+/* botões e filtros em pílula */
+body.jogo .pt :is(.vpill,.hero-bt,.modo,.chip,.fc2-d,.ant,.prx,.dr-b,.et,.tag,.h2-meta,button.alt-b,.vz-bt,.sq-lk){border-radius:999px!important}
+body.jogo .pt :is(.modo,.chip):not(.on){background:var(--g-card)!important;border:1px solid var(--g-fio)!important;color:var(--g-tx)!important}
+body.jogo .pt :is(.modo,.chip).on{background:var(--g-tx)!important;border-color:var(--g-tx)!important;color:var(--g-card)!important}
+body.jogo .pt .et{padding:14px 20px!important}
+body.jogo .pt .et.on{background:var(--g-tx)!important;color:var(--g-card)!important}
+body.jogo .pt .dr-b{padding:10px 18px!important;font:500 13px/1 "Space Grotesk",system-ui,sans-serif!important}
+body.jogo .pt :is(.ant,.prx){padding:12px 20px!important;border:1px solid var(--g-fio)!important;background:var(--g-card)!important}
+
+/* rótulos (eyebrow) com pontinho em todo o site */
+body.jogo .pt .vk:not(:empty){display:inline-flex;align-items:center;gap:8px;font:600 10.5px/1.2 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase}
+body.jogo .pt .vk:not(:empty)::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 16%,transparent);flex:none}
+body.jogo .pt :is(.ex-a,.ex-t) .vk::before{display:none}
+
+/* barras de progresso: degradê que termina em tracinhos */
+body.jogo .pt :is(.vbar,.xp,.bar,.sq-bar,.rk2-bar){height:8px!important;border-radius:8px!important;background:var(--g-tick)!important;overflow:hidden;border:0!important}
+body.jogo .pt :is(.vbar,.xp,.bar,.sq-bar,.rk2-bar)>i{display:block;height:100%;border-radius:8px!important;background:var(--g-grad)!important;box-shadow:2px 0 0 var(--g-card)}
+body.jogo .pt :is(.hero2,.dl-ban,.vp.noite) :is(.vbar,.xp,.bar){background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 2px,transparent 2px 6px)!important}
+body.jogo .pt :is(.hero2,.dl-ban,.vp.noite) :is(.vbar,.xp,.bar)>i{background:linear-gradient(90deg,#4A2FB0,#8762F3 55%,#CDBDFF)!important;box-shadow:none}
+
+/* números de destaque finos */
+body.jogo .pt :is(.rev-c .rv-n,.rev-c b.n,.seq-n b,.rk2-eu b.n,.dl-ban-p>b,.h2-num b){font-weight:300!important;letter-spacing:-.04em!important}
+
+/* menu lateral e cartão do perfil */
+body.jogo .pt-nav a{border-radius:14px!important}
+body.jogo .pt-nav a.on{border-radius:14px!important}
+body.jogo .pt-nav a.on:before{display:none!important}
+body.jogo .pt :is(.hero2,.dl-ban,.vp.noite,section.card,section.vp,.aula-cab){clip-path:none!important}
+body.jogo .pt :is(.hero2,.dl-ban,.vp.noite,.aula-cab)::before{display:none!important}
+body.jogo .pt :is(.ex-a,.ex-t) svg{border-radius:14px!important}
+body.jogo .pt :is(.ex-a,.ex-t) .vk{letter-spacing:.1em!important}
+body.jogo .jm{border-radius:var(--r-l)!important;border:1px solid var(--g-fio)!important;background:var(--g-card)!important;box-shadow:var(--g-sh)!important;clip-path:none!important;overflow:hidden}
+body.jogo .jm :is(button,a):not(.jm-b){border-radius:999px!important}
+/* fim dos cantos chanfrados e das cantoneiras: tudo na mesma curva */
+body.jogo :is(.jf,.jb,.j-passe,.mapa,.jb-destaque,.jb-esq,.j-diaria-in,.j-pop,.j-dicas,.jd-pan,.pod,.vp,.cat-ex,.fo-a,.fo-xa,.aula-cab,.dl-ban,.hero2,.continua,.cert),body.jogo .cat.v16 .et{clip-path:none!important}
+body.jogo .vp::after{display:none!important}
+body.jogo :is(.jb,.jb-destaque,.jb-esq,.j-passe,.mapa,.cat-ex,.continua,.cert){border-radius:var(--r-xl)!important}
+body.jogo :is(.j-pop,.j-dicas,.j-diaria-in,.jd-pan){border-radius:24px!important}
+body.jogo .pod{border-radius:var(--r-l)!important}
+body.jogo :is(.fo-a,.fo-xa){border-radius:var(--r-m)!important}
+body.jogo .jb-ret{border-radius:var(--r-m)!important;clip-path:none!important;overflow:hidden}
+body.jogo .pt .modo{border-radius:var(--r-l)!important}
+body.jogo .pt .modo.on{background:color-mix(in srgb,var(--g-k) 7%,var(--g-card))!important;border-color:var(--g-k)!important;color:var(--g-tx)!important}
+body.jogo .pt .rk2-lista li{border-radius:0!important}
+body.jogo .pt .rk2-lista li.eu{border-radius:16px!important;border-color:transparent!important}
+body.jogo .pt .aula-cab::after{display:none!important}
+body.jogo .pt .aula-cab{border-radius:28px!important;border:0!important;background:radial-gradient(120% 90% at 100% 0%,rgba(107,70,229,.32),transparent 55%),linear-gradient(160deg,#1B1726 0%,#120F19 100%)!important}
+body.jogo .pt .aula-tem li{border-radius:999px!important;padding:8px 14px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important}
+body.jogo .pt .sq-p .modo,body.jogo .pt button.modo{border-radius:20px!important}
+body.jogo .pt .sq-modos{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;gap:10px!important}body.jogo .pt .sq-modos .modo{min-width:0!important}
+body.jogo :is(.jf,.jb,.j-passe,.mapa)::after,body.jogo .pt .dl-ban::after,body.jogo .cat.v16 .et::after{display:none!important}
+body.jogo .j-passe{border:1px solid var(--g-fio)!important;box-shadow:var(--g-sh)!important;background:var(--g-card)!important}
+body.jogo .j-passe :is(.jp-trilho,.jp-faixa,[class*="trilho"]){border-radius:var(--r-l)!important}
+body.jogo .pt select{border-radius:999px!important;padding:8px 32px 8px 14px!important;border:1px solid var(--g-fio)!important;background-color:var(--g-card)!important}body.jogo .pt :is(input[type=search],input[type=text]):not(.exa-in input){border-radius:999px}
+@media (max-width:640px){body.jogo .pt :is(section.card,section.vp:not(.noite)){padding:22px 20px!important;border-radius:22px!important}body.jogo .pt :is(.hero2,.dl-ban,.vp.noite,.aula-cab){border-radius:24px!important}}
