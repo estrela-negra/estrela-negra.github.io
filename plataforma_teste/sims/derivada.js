@@ -39,7 +39,7 @@
       reta(q, U.LARANJA, 2.2);
       // degrau Δx, Δy
       c.strokeStyle = "rgba(224,102,63,.6)"; c.lineWidth = 1.2; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(X(x0), Y(y0)); c.lineTo(X(x0 + h), Y(y0)); c.lineTo(X(x0 + h), Y(y1)); c.stroke(); c.setLineDash([]);
-      c.font = "12px 'Space Grotesk',sans-serif"; c.fillStyle = "#F2A68C"; c.fillText("h", X(x0 + h / 2) - 4, Y(y0) + (y1 > y0 ? 16 : -8)); c.fillText("Δy", X(x0 + h) + 6, Y((y0 + y1) / 2));
+      c.font = "12px 'Space Grotesk',sans-serif"; c.fillStyle = "#E8C26A"; c.fillText("h", X(x0 + h / 2) - 4, Y(y0) + (y1 > y0 ? 16 : -8)); c.fillText("Δy", X(x0 + h) + 6, Y((y0 + y1) / 2));
       [[x0, y0, "#fff"], [x0 + h, y1, U.LARANJA]].forEach(function (p) { c.beginPath(); c.arc(X(p[0]), Y(p[1]), 5, 0, 7); c.fillStyle = p[2]; c.fill(); });
       c.fillStyle = "#B9B4C4"; c.fillText(g.t, m + 6, m + 14);
       A.hud("fx", U.fmt(y0, 3)); A.hud("sec", U.fmt(q, 3)); A.hud("tg", isFinite(d) ? U.fmt(d, 3) : "não existe");

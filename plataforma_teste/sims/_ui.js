@@ -58,5 +58,5 @@
   };
   U.seta = function (c, x1, y1, x2, y2, cor, lw) { if (Math.hypot(x2 - x1, y2 - y1) < 3) return; var a = Math.atan2(y2 - y1, x2 - x1); c.strokeStyle = c.fillStyle = cor; c.lineWidth = lw || 1.6; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - 7 * Math.cos(a - .4), y2 - 7 * Math.sin(a - .4)); c.lineTo(x2 - 7 * Math.cos(a + .4), y2 - 7 * Math.sin(a + .4)); c.fill(); };
   U.fundo = function (c, S) { var g = c.createRadialGradient(S.w * .8, 0, 0, S.w * .8, 0, S.w); g.addColorStop(0, "#1C1826"); g.addColorStop(.7, "#0E0C13"); c.fillStyle = g; c.fillRect(0, 0, S.w, S.h); };
-  U.ROXO = "#8762F3"; U.LILAS = "#B9A2FF"; U.AZUL = "#2E7FC4"; U.LARANJA = "#E0663F"; U.VERDE = "#3FB58A"; U.CINZA = "#6E6A78";
+  U.ROXO = "#8762F3"; U.LILAS = "#B9A2FF"; U.AZUL = "#3D2A9E"; U.LARANJA = "#D99A1E"; U.VERDE = "#3FB58A"; U.CINZA = "#6E6A78";
 })();

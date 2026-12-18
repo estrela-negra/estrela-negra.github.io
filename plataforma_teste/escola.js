@@ -6,7 +6,7 @@
 (function () {
   if (window.EN_MISSAO) return;
   var M = window.EN_MISSAO = {}, W = M.W = {};
-  var ROXO = "#8762F3", LAR = "#E0663F", AZ = "#2E7FC4", VD = "#2E9E6B";
+  var ROXO = "#8762F3", LAR = "#D99A1E", AZ = "#3D2A9E", VD = "#2E9E6B";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(n, d) { if (!isFinite(n)) return "–"; var s = (+n).toFixed(d == null ? 2 : d); if (d == null || d > 0) s = s.replace(/\.?0+$/, ""); return s.replace(".", ","); }

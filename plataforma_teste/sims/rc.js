@@ -43,7 +43,7 @@
       var I = corrente(), Imax = p.E / (p.R * 1e3), L = caminho(S), seg = [], tot = 0;
       for (i = 0; i < L.length - 1; i++) { var d = Math.hypot(L[i + 1][0] - L[i][0], L[i + 1][1] - L[i][1]); seg.push(d); tot += d; }
       fase = (fase - dt * 90 * I / Imax + tot) % tot;
-      c.fillStyle = "#8FD3FF"; for (var k = 0; k < 26; k++) { var u = (fase + k * tot / 26) % tot, j = 0; while (u > seg[j]) { u -= seg[j]; j++; } var a = L[j], b = L[j + 1], f = u / seg[j];
+      c.fillStyle = "#CDBDFF"; for (var k = 0; k < 26; k++) { var u = (fase + k * tot / 26) % tot, j = 0; while (u > seg[j]) { u -= seg[j]; j++; } var a = L[j], b = L[j + 1], f = u / seg[j];
         var ex = a[0] + (b[0] - a[0]) * f, ey = a[1] + (b[1] - a[1]) * f; if (Math.abs(ey - my) < 10 && Math.abs(ex - r) < 4) continue; c.globalAlpha = Math.abs(I) > 1e-7 ? 0.9 : 0.25; c.beginPath(); c.arc(ex, ey, 2.4, 0, 7); c.fill(); }
       c.globalAlpha = 1;
       // medidor

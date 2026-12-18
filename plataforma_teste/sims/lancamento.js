@@ -66,7 +66,7 @@
         cx.beginPath(); cx.arc(X(p.x), Y(p.y), 6, 0, 7); cx.fillStyle = "#fff"; cx.shadowColor = "#B9A2FF"; cx.shadowBlur = 16; cx.fill(); cx.shadowBlur = 0;
         // vetores de velocidade (componentes)
         var ev = 0.9 * u * Math.min(1, 3 / Math.max(1, P.v0 / 10));
-        seta(X(p.x), Y(p.y), X(p.x) + p.vx * ev, Y(p.y), "#2E7FC4"); seta(X(p.x), Y(p.y), X(p.x), Y(p.y) - p.vy * ev, "#E0663F");
+        seta(X(p.x), Y(p.y), X(p.x) + p.vx * ev, Y(p.y), "#3D2A9E"); seta(X(p.x), Y(p.y), X(p.x), Y(p.y) - p.vy * ev, "#D99A1E");
         if (n >= cur.L.length) { var hi = cur.L.reduce(function (b, q) { return q.y > b.y ? q : b; }, cur.L[0]); cx.fillStyle = "#B9B4C4"; cx.fillText("H = " + fmt(cur.H, 1) + " m", X(hi.x) + 8, Y(hi.y) - 8); cx.fillText("R = " + fmt(cur.R, 1) + " m", X(cur.R) - 30, Y(0) - 10); }
         hud(p);
       }
@@ -79,11 +79,11 @@
       var S = dpi(gr, 150), m = { l: 34, r: 34, t: 14, b: 24 }; gx.clearRect(0, 0, S.w, S.h);
       gx.font = "11px 'Space Grotesk',sans-serif"; gx.fillStyle = "#6E6A78"; gx.strokeStyle = "#E6E2EE"; gx.lineWidth = 1;
       gx.beginPath(); gx.moveTo(m.l, m.t); gx.lineTo(m.l, S.h - m.b); gx.lineTo(S.w - m.r, S.h - m.b); gx.stroke();
-      gx.fillText("t (s)", S.w - m.r - 6, S.h - 6); gx.fillStyle = "#8762F3"; gx.fillText("y", 12, m.t + 8); gx.fillStyle = "#2E7FC4"; gx.fillText("|v|", S.w - 26, m.t + 8);
+      gx.fillText("t (s)", S.w - m.r - 6, S.h - 6); gx.fillStyle = "#8762F3"; gx.fillText("y", 12, m.t + 8); gx.fillStyle = "#3D2A9E"; gx.fillText("|v|", S.w - 26, m.t + 8);
       if (!cur) { gx.fillStyle = "#9C97A8"; gx.fillText("Lance para ver os gráficos de altura e velocidade.", m.l + 10, S.h / 2); return; }
       var L = cur.L, n = Math.min(ate == null ? L.length : ate, L.length), T = cur.T || 1, Hm = cur.H || 1, Vm = L.reduce(function (a, q) { return Math.max(a, Math.hypot(q.vx, q.vy)); }, 1);
       var X = function (t) { return m.l + (S.w - m.l - m.r) * t / T; }, Yy = function (y) { return S.h - m.b - (S.h - m.t - m.b) * y / Hm; }, Yv = function (v) { return S.h - m.b - (S.h - m.t - m.b) * v / Vm; };
-      [["#8762F3", function (q) { return Yy(q.y); }], ["#2E7FC4", function (q) { return Yv(Math.hypot(q.vx, q.vy)); }]].forEach(function (c) { gx.strokeStyle = c[0]; gx.lineWidth = 1.8; gx.beginPath(); for (var i = 0; i < n; i += 2) { var q = L[i]; i ? gx.lineTo(X(q.t), c[1](q)) : gx.moveTo(X(q.t), c[1](q)); } gx.stroke(); });
+      [["#8762F3", function (q) { return Yy(q.y); }], ["#3D2A9E", function (q) { return Yv(Math.hypot(q.vx, q.vy)); }]].forEach(function (c) { gx.strokeStyle = c[0]; gx.lineWidth = 1.8; gx.beginPath(); for (var i = 0; i < n; i += 2) { var q = L[i]; i ? gx.lineTo(X(q.t), c[1](q)) : gx.moveTo(X(q.t), c[1](q)); } gx.stroke(); });
       gx.fillStyle = "#6E6A78"; gx.fillText(fmt(T, 1), X(T) - 10, S.h - 6); gx.fillText(fmt(Hm, 0), 6, Yy(Hm) + 4); gx.fillText(fmt(Vm, 0), S.w - 28, Yv(Vm) + 14);
     }
     function resultados(r) { var o = { R: fmt(r.R, 1) + " m", H: fmt(r.H, 1) + " m", T: fmt(r.T, 2) + " s", R0: fmt(r.R0, 1) + " m" }; for (var k in o) el.querySelector('[data-r="' + k + '"]').textContent = o[k]; }

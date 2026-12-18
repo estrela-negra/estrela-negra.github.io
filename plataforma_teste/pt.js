@@ -509,23 +509,23 @@
     "M-42 -20A42 42 0 0 1 42 -20V20A42 42 0 0 1 -42 20Z"
   ];
   var ICO = {
-    foguete: '<path d="M0 -19C8 -11 9 -1 7 8H-7C-9 -1 -8 -11 0 -19Z" fill="#fff"/><circle cy="-5" r="3.4" fill="#2BA6DF"/><path d="M-7 1-13 11-7 9ZM7 1 13 11 7 9Z" fill="#F26A4B"/><path d="M-4 9 0 18 4 9Z" fill="#F5C54A"/>',
+    foguete: '<path d="M0 -19C8 -11 9 -1 7 8H-7C-9 -1 -8 -11 0 -19Z" fill="#fff"/><circle cy="-5" r="3.4" fill="#B9A2FF"/><path d="M-7 1-13 11-7 9ZM7 1 13 11 7 9Z" fill="#8762F3"/><path d="M-4 9 0 18 4 9Z" fill="#F5C54A"/>',
     lua: '<path d="M5 -16A16 16 0 1 0 16 8A13 13 0 1 1 5 -16Z" fill="#fff"/><circle cx="-6" cy="2" r="2.2" fill="#C9D8EE"/><circle cx="-1" cy="9" r="1.5" fill="#C9D8EE"/>',
     planeta: '<circle r="10" fill="#fff"/><path d="M-10 -1H10" stroke="#C9D8EE" stroke-width="2"/><ellipse rx="19" ry="5.5" fill="none" stroke="#F5C54A" stroke-width="2.4" transform="rotate(-18)"/>',
     cometa: '<path d="M2 -2-16 16M-1 -6-17 6M6 1-6 17" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".75"/><circle cx="7" cy="-7" r="7.5" fill="#fff"/><circle cx="7" cy="-7" r="3.4" fill="#F5C54A"/>',
     luneta: '<g transform="rotate(-28)"><rect x="-16" y="-5" width="27" height="10" rx="2" fill="#fff"/><rect x="11" y="-6.5" width="5" height="13" rx="1" fill="#F5C54A"/></g><path d="M-1 4-9 18M-1 4 7 18M-1 4V18" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
     supernova: '<path d="M0 -18 4.5 -5.5 17 -6 7.5 2.5 11.5 15 0 7.5-11.5 15-7.5 2.5-17 -6-4.5 -5.5Z" fill="#F5C54A" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>',
-    capacete: '<rect x="-9" y="12" width="18" height="6" rx="2" fill="#C9D8EE"/><circle r="15" fill="#fff"/><path d="M-11 -2A11 9 0 0 1 11 -2V3A11 8 0 0 1 -11 3Z" fill="#15325F"/><path d="M-6 -4Q-2 -7 3 -6" stroke="#2BA6DF" stroke-width="2" fill="none" stroke-linecap="round"/>',
+    capacete: '<rect x="-9" y="12" width="18" height="6" rx="2" fill="#C9D8EE"/><circle r="15" fill="#fff"/><path d="M-11 -2A11 9 0 0 1 11 -2V3A11 8 0 0 1 -11 3Z" fill="#1B1726"/><path d="M-6 -4Q-2 -7 3 -6" stroke="#B9A2FF" stroke-width="2" fill="none" stroke-linecap="round"/>',
     galaxia: '<path d="M0 0C0 -5 7 -6 9 -1S7 11 0 11-12 4-10 -4 1 -13 9 -9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle r="3" fill="#F5C54A"/>'
   };
   function estrela(x, y, r) { var s = ""; for (var k = 0; k < 10; k++) { var a = k * Math.PI / 5, rr = k % 2 ? r * .45 : r; s += (k ? "L" : "M") + (x + rr * Math.sin(a)).toFixed(1) + " " + (y - rr * Math.cos(a)).toFixed(1); } return '<path d="' + s + 'Z" fill="#F5C54A"/>'; }
   function emblema(x, i) {
     var d = FORMAS[i % 4], id = "em" + i + Math.random().toString(36).slice(2, 6), L = x.rot, fs = Math.min(13, 60 / (L.length * .52));
-    var faixas = i % 4 === 2 ? '<path d="M-70 40 40 -70M-55 55 55 -55" stroke="#F5C54A" stroke-width="9" opacity=".9"/><path d="M-62 48 48 -62" stroke="#F26A4B" stroke-width="7"/>' : "";
+    var faixas = i % 4 === 2 ? '<path d="M-70 40 40 -70M-55 55 55 -55" stroke="#F5C54A" stroke-width="9" opacity=".9"/><path d="M-62 48 48 -62" stroke="#8762F3" stroke-width="7"/>' : "";
     return '<svg viewBox="0 0 120 134" aria-hidden="true"><defs><clipPath id="' + id + '"><path d="' + d + '" transform="scale(.78)"/></clipPath></defs><g transform="translate(60 66)">'
-      + '<path d="' + d + '" fill="#F26A4B"/><path d="' + d + '" transform="scale(.89)" fill="#fff"/>'
-      + '<g clip-path="url(#' + id + ')"><rect x="-60" y="-66" width="120" height="134" fill="#2F5DA8"/>' + faixas
-      + '<rect x="-60" y="13" width="120" height="19" fill="#2BA6DF"/><rect x="-60" y="32" width="120" height="40" fill="#24508F"/>'
+      + '<path d="' + d + '" fill="#8762F3"/><path d="' + d + '" transform="scale(.89)" fill="#fff"/>'
+      + '<g clip-path="url(#' + id + ')"><rect x="-60" y="-66" width="120" height="134" fill="#4A2FB0"/>' + faixas
+      + '<rect x="-60" y="13" width="120" height="19" fill="#B9A2FF"/><rect x="-60" y="32" width="120" height="40" fill="#2A1C6B"/>'
       + estrela(-21, -27, 4) + estrela(0, -33, 5) + estrela(21, -27, 4) + estrela(-30, 42, 2.6) + estrela(30, 42, 2.6)
       + '<g transform="translate(0 -6) scale(.95)">' + ICO[x.ico] + "</g>"
       + '<text y="27.5" text-anchor="middle" font-family="Oswald,\'Space Grotesk\',sans-serif" font-weight="600" font-size="' + fs.toFixed(1) + '" letter-spacing=".6" fill="#fff">' + esc(L) + "</text></g></g></svg>";
