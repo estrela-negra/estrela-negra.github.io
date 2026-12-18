@@ -1073,9 +1073,9 @@
     main.innerHTML = h;
     var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
     extrasAula(); labNaAula(a[0]);
-    main.insertAdjacentHTML("beforeend", '<div class="pt-acoes aula-acoes">' + (ok ? '<span class="bt feito">✓ Conteúdo concluído · +' + LUZ_AULA + " de luz</span>" : '<button class="bt" data-concluir>Marcar como concluída · +' + LUZ_AULA + " de luz</button>") + "</div>"
+    main.insertAdjacentHTML("beforeend", '<div class="pt-acoes aula-acoes">' + (ok ? '<span class="bt feito">✓ Conteúdo concluído · +' + LUZ_AULA + " de luz</span>" : '<button class="bt" data-concluir>Marcar como concluído · +' + LUZ_AULA + " de luz</button>") + "</div>"
       + '<nav class="aula-nav" aria-label="Outros conteúdos">' + (ia ? '<a class="ant" href="' + aulaUrl(AC, ia) + '"><small>← Anterior</small><b>' + esc(x.aulas[ia - 1][0]) + "</b></a>" : "<span></span>")
-      + (ip ? '<a class="prx" href="' + aulaUrl(AC, ip) + '"><small>Próxima →</small><b>' + esc(x.aulas[ip - 1][0]) + "</b></a>" : "") + "</nav>");
+      + (ip ? '<a class="prx" href="' + aulaUrl(AC, ip) + '"><small>Próximo →</small><b>' + esc(x.aulas[ip - 1][0]) + "</b></a>" : "") + "</nav>");
     sumario();
     var lista = "";
     for (var j = m.ini; j < m.ini + m.n; j++) lista += '<a class="' + (j === AI ? "on " : "") + (feita(AC, j) ? "feita" : "") + '" href="' + aulaUrl(AC, j) + '"><span class="ok"></span><span>' + esc(x.aulas[j - 1][0]) + "</span></a>";

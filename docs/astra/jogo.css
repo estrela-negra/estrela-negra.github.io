@@ -4192,3 +4192,21 @@ body.tema-escuro .ax-bar #pt-barra .pt-av{box-shadow:0 0 0 1px rgba(255,255,255,
 /* trava: imagem em fade nunca fica invisível mais de 2,5 s (o retrato da Lyra na Bibliografia aparecia vazio) */
 @keyframes im-safe{to{opacity:1}}
 body.jogo img.im-ld{animation:im-safe .4s 2.5s forwards}
+
+/* V32 · 18/12 · rodapé do conteúdo: o bloco "Marcar como concluído" respeita o hidden (no passo a passo quem conclui é a barra de baixo) e anterior/próximo viram cartões limpos */
+.pt .aula-acoes[hidden]{display:none!important}
+body .pt .aula-acoes{background:none!important;border:0!important;border-top:1px solid var(--w-fio,rgba(22,20,28,.1))!important;border-radius:0!important;box-shadow:none!important;margin:48px 0 0!important;padding:24px 0 0!important;justify-content:flex-start}
+body .pt .aula-acoes .bt{margin:0}
+body[data-pg=aula] .pt .aula-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:none;margin:24px 0 0}
+body .pt .aula-nav a{border-radius:18px!important;padding:20px 24px!important;gap:8px!important;background:var(--w-pan,#fff)!important;border:1px solid var(--w-fio,rgba(22,20,28,.1))!important;box-shadow:none!important;min-height:0;justify-content:flex-start}
+body .pt .aula-nav a:hover{border-color:#8762F3!important;transform:translateY(-2px)}
+body .pt .aula-nav small{font:500 11px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:.14em;color:var(--w-mu,#5E596C)}
+body .pt .aula-nav b{font:500 16px/1.35 "Space Grotesk",system-ui,sans-serif;color:var(--w-tx,#16141C);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body .pt .aula-nav .prx{grid-column:2;text-align:right;align-items:flex-end}
+@media (max-width:700px){body .pt .aula-nav{grid-template-columns:minmax(0,1fr)!important;gap:10px}body .pt .aula-nav .prx{grid-column:1}}
+body.jogo .pt .aula-nav :is(a.ant,a.prx){border-radius:18px!important}
+body.jogo .pt .au-p>footer.au-pf{border:0!important;border-top:1px solid var(--w-fio,rgba(22,20,28,.1))!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:24px 0 0!important;margin-top:36px!important}
+body.jogo .pt .au-p>footer.au-pf>span:empty{display:none}
+body.jogo .pt .au-p>footer.au-pf>.vpill:only-of-type:last-child{margin-left:auto}
+@media (max-width:700px){body.jogo .pt .aula-nav a.prx{text-align:left;align-items:flex-start}
+  .fx-c .bt[data-concluir]{white-space:nowrap;padding-left:18px!important;padding-right:18px!important;font-size:14px!important}}
