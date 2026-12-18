@@ -678,7 +678,7 @@
   M.treino = function (L, op) {
     op = op || {}; if (!L || !L.length) return;
     var fila = L.map(function (x, i) { return i; }), total = L.length, feitos = 0, acertos = 0, errosIt = {}, st = L.map(function () { return ""; }), seq = 0, maxSeq = 0, t0 = Date.now(), cur = null, estado = "resp", aberto = document.activeElement, rev = {}, FINO = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
-    var d = document.createElement("div"); d.className = "dz" + (MUDO ? " mudo" : ""); d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", op.titulo || "Treino");
+    var d = document.createElement("div"); d.className = "dzt" + (MUDO ? " mudo" : ""); d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", op.titulo || "Treino");
     d.innerHTML = '<header class="dz-top"><button type="button" class="dz-x" aria-label="Sair do treino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="dz-ceu"></div><span class="dz-cont"></span><span class="dz-cometa" title="Acertos seguidos">' + ICO_COMETA + '<b>0</b></span><button type="button" class="dz-som" aria-label="Som">' + ICO_SOM + "</button></header>"
       + '<main class="dz-corpo"><div class="dz-tipo"></div><div class="dz-it"></div></main>'
       + '<footer class="dz-pe"><div class="dz-pe-in"><div class="dz-fb" aria-live="polite"></div><div class="dz-bts"><button type="button" class="dz-pula">Não sei</button><button type="button" class="dz-bt" disabled>Verificar</button></div></div></footer>';

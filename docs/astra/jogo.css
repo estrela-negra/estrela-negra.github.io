@@ -1308,6 +1308,7 @@ body.tema-escuro:not(.jogo) .astro-venda-p{color:var(--v-mu,#938ea7)}
 
 
 
+
 /* ===== V9: ajustes finos dos temas (depois do bloco gerado) ===== */
 /* botão de tema dentro da chave de layout */
 .j-modo-s{width:1px;align-self:stretch;margin:4px 4px;background:currentColor;opacity:.15}
@@ -3362,3 +3363,12 @@ html{scroll-behavior:smooth}
   /* faixa de aviso do topo mais discreta no celular */
   .pt-faixa{font-size:10px;letter-spacing:.12em;padding:6px 12px}
 }
+/* lista de tarefas/assuntos: rótulo de apoio embaixo do título, nunca colado */
+.tarefa b small{display:block;margin-top:3px;font-size:12.5px;font-weight:400;letter-spacing:.01em;color:var(--v-mu,#5C576F)}
+@media (max-width:600px){.tarefa{gap:12px!important}.tarefa .tag{flex:none;padding:7px 11px!important;font-size:10.5px!important;letter-spacing:.08em!important;min-width:0!important}.tarefa b{min-width:0;flex:1 1 auto}}
+/* Ritmo de hoje: título alinhado à esquerda; a barra só aparece (embaixo) quando há progresso */
+.rit{grid-template-columns:minmax(0,1fr) auto!important;row-gap:8px!important}
+.rit-t{grid-column:1;grid-row:1}
+.rit .tp{grid-column:2;grid-row:1}
+.rit-b{grid-column:1/-1;grid-row:2;max-width:none}
+.rit-b:has(i[style^="width:0%"]),.rit-b:has(i[style^="width: 0%"]){display:none}
