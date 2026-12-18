@@ -568,10 +568,10 @@
   // cada tipo devolve { pronto(), confere() → [ok, "resposta certa"], trava() }; chama mudou() quando a resposta muda e auto(ok) quando se corrige sozinho
   M.duo = function (el, it, mudou, auto) {
     var t = tipoDe(it), R_ = { pronto: function () { return false; }, confere: function () { return [false, ""]; }, trava: function () {} };
-    var q = '<div class="dz-q"><span class="dz-coach" aria-hidden="true"></span><div class="dz-bal"><p>' + (it.q || "") + "</p></div></div>" + (it.svg ? '<div class="dz-fig">' + it.svg + "</div>" : "");
+    var q = '<h2 class="dz-q">' + (it.q || "") + "</h2>" + (it.svg ? '<div class="dz-fig">' + it.svg + "</div>" : "");
     if (t === "escolha" || t === "vf") {
       var alts = t === "vf" ? ["Verdadeiro", "Falso"] : it.alts, cert = t === "vf" ? (it.v ? 0 : 1) : it.c, sel = null, img = alts.some(function (a) { return /<svg/.test(a); });
-      el.innerHTML = q + '<div class="dz-alts' + (img ? " img" : "") + (t === "vf" ? " vf" : "") + '">' + alts.map(function (a, j) { return '<button type="button" data-j="' + j + '"><i>' + (j + 1) + "</i><span>" + a + "</span></button>"; }).join("") + "</div>";
+      el.innerHTML = q + '<div class="dz-alts' + (img ? " img" : "") + (t === "vf" ? " vf" : "") + '">' + alts.map(function (a, j) { return '<button type="button" data-j="' + j + '"><i>' + "ABCDEF"[j] + "</i><span>" + a + "</span></button>"; }).join("") + "</div>";
       el.querySelector(".dz-alts").onclick = function (e) { var b = e.target.closest("[data-j]"); if (!b || b.disabled) return; sel = +b.getAttribute("data-j"); el.querySelectorAll("[data-j]").forEach(function (x) { x.classList.toggle("on", x === b); }); mudou(); };
       R_.tecla = function (k) { var b = el.querySelector('[data-j="' + (k - 1) + '"]'); if (b) b.click(); };
       R_.pronto = function () { return sel != null; };
@@ -634,7 +634,7 @@
       R_.confere = function () { el.querySelectorAll("button").forEach(function (b) { b.disabled = true; }); return [pos.every(function (k, i) { return k === i; }), it.itens.join(" → ")]; };
     } else if (t === "reta") {
       var mn = it.min, mx = it.max, ps = it.passo || 1, cs = (String(ps).split(".")[1] || "").length, val = it.ini != null ? it.ini : mn, mex = false;
-      el.innerHTML = q + '<div class="dz-reta"></div>';
+      el.innerHTML = q + '<div class="dz-reta"></div><p class="dz-reta-dica">Arraste o ponto ou use as setas ← → do teclado</p>';
       var rr = el.querySelector(".dz-reta"), X = function (x) { return 40 + 560 * (x - mn) / (mx - mn); };
       var des3 = function (fim) {
         var s = '<line x1="30" y1="90" x2="610" y2="90" class="mx-ax"/>', ma = it.marcas || ps, st = ps;
@@ -661,55 +661,76 @@
     return R_;
   };
 
-  var ICO_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>', ICO_NO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
-  var ICO_EST = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
-  var ICO_FOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5.2.2 1.8 1 3 2.2 3.2C11 8.5 11 5 12 2z"/></svg>';
+  var ICO_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>', ICO_NO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 16.5v.5"/></svg>';
+  var ICO_EST = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.9 6.4 6.6.1-5.4 3.9 2.1 6.3L12 15.3l-5.2 3.9 2.1-6.3L3.5 9l6.6-.1z"/></svg>';
+  var ICO_COMETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.7 5.6 3.9 8.8 9.5 9.5-5.6.7-8.8 3.9-9.5 9.5-.7-5.6-3.9-8.8-9.5-9.5 5.6-.7 8.8-3.9 9.5-9.5z"/></svg>';
   var ICO_SOM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg>';
-  /* M.treino(itens, { titulo, fim(res), meta }) abre o treino em tela cheia */
+  // constelação: uma estrela por questão; acende quando a questão é resolvida
+  function ceu(st, atual, W, H, amp) {
+    var n = st.length, P = st.map(function (_, i) { return [n > 1 ? 10 + i * (W - 20) / (n - 1) : W / 2, H / 2 + Math.sin(i * 1.9 + .6) * amp]; }), s = "";
+    for (var i = 1; i < n; i++) { var on = /ok/.test(st[i - 1]) && /ok/.test(st[i]); s += '<line x1="' + P[i - 1][0].toFixed(1) + '" y1="' + P[i - 1][1].toFixed(1) + '" x2="' + P[i][0].toFixed(1) + '" y2="' + P[i][1].toFixed(1) + '" class="cl' + (on ? " on" : "") + '"/>'; }
+    P.forEach(function (p, i) { var c = st[i] || "", r = c === "ok" ? 5.2 : c === "ok2" ? 4.4 : 3.2;
+      if (i === atual) s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="9" class="cs-anel"/>';
+      s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + r + '" class="cs ' + (c || "vz") + (i === atual ? " at" : "") + '"/>'; });
+    return '<svg viewBox="-12 -12 ' + (W + 24) + " " + (H + 24) + '" aria-hidden="true">' + s + "</svg>";
+  }
+  /* M.treino(itens, { titulo, fim(res) → texto do prêmio, registra(it, ok), saiu() }) abre o treino em tela cheia */
   M.treino = function (L, op) {
     op = op || {}; if (!L || !L.length) return;
-    var fila = L.map(function (x, i) { return i; }), total = L.length, feitos = 0, acertos = 0, errosIt = {}, seq = 0, maxSeq = 0, t0 = Date.now(), cur = null, estado = "resp", aberto = document.activeElement;
+    var fila = L.map(function (x, i) { return i; }), total = L.length, feitos = 0, acertos = 0, errosIt = {}, st = L.map(function () { return ""; }), seq = 0, maxSeq = 0, t0 = Date.now(), cur = null, estado = "resp", aberto = document.activeElement;
     var d = document.createElement("div"); d.className = "dz" + (MUDO ? " mudo" : ""); d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", op.titulo || "Treino");
-    d.innerHTML = '<header class="dz-top"><button type="button" class="dz-x" aria-label="Sair do treino">✕</button><div class="dz-bar"><i></i></div><span class="dz-fogo">' + ICO_FOGO + '<b>0</b></span><button type="button" class="dz-som" aria-label="Som">' + ICO_SOM + "</button></header>"
-      + '<main class="dz-corpo"><p class="dz-tipo"></p><div class="dz-it"></div></main>'
+    d.innerHTML = '<header class="dz-top"><button type="button" class="dz-x" aria-label="Sair do treino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="dz-ceu"></div><span class="dz-cont"></span><span class="dz-cometa" title="Acertos seguidos">' + ICO_COMETA + '<b>0</b></span><button type="button" class="dz-som" aria-label="Som">' + ICO_SOM + "</button></header>"
+      + '<main class="dz-corpo"><div class="dz-tipo"></div><div class="dz-it"></div></main>'
       + '<footer class="dz-pe"><div class="dz-pe-in"><div class="dz-fb" aria-live="polite"></div><div class="dz-bts"><button type="button" class="dz-pula">Pular</button><button type="button" class="dz-bt" disabled>Verificar</button></div></div></footer>';
-    var cs = getComputedStyle(document.body); ["--v-pg", "--v-bg", "--v-bg2", "--v-bd", "--v-bd2", "--v-tx", "--v-mu", "--v-mu2"].forEach(function (v) { d.style.setProperty(v, cs.getPropertyValue(v)); });
+    var cs = getComputedStyle(document.body); ["--v-pg", "--v-bg", "--v-bg2", "--v-bd", "--v-bd2", "--v-tx", "--v-mu", "--v-mu2", "--v-ok", "--v-er", "--v-ouro", "--w-pill", "--w-pillt", "--w-k", "--w-fio"].forEach(function (v) { var x = cs.getPropertyValue(v); if (x) d.style.setProperty(v, x); });
     if (document.body.classList.contains("tema-escuro")) d.classList.add("dz-escuro");
     d.style.setProperty("--dz-coach", "url(" + BASE + "personagens/" + (op.coach || "lyra") + "_r.webp)");
     document.documentElement.appendChild(d); document.documentElement.classList.add("dz-aberto");
     var bt = d.querySelector(".dz-bt"), pe = d.querySelector(".dz-pe"), fb = d.querySelector(".dz-fb"), corpo = d.querySelector(".dz-it");
-    function barra() { d.querySelector(".dz-bar i").style.width = (100 * feitos / total) + "%"; var f = d.querySelector(".dz-fogo"); f.querySelector("b").textContent = seq; f.classList.toggle("on", seq >= 2); }
+    function barra() {
+      var cz = d.querySelector(".dz-ceu"); cz.innerHTML = ceu(st, estado === "resp" ? fila[0] : -1, Math.max(120, Math.round(cz.clientWidth || 600) - 24), 16, 5);
+      d.querySelector(".dz-cont").innerHTML = "<b>" + feitos + "</b>/" + total;
+      var f = d.querySelector(".dz-cometa"); f.querySelector("b").textContent = seq; f.classList.toggle("on", seq >= 2);
+    }
     function mostra() {
       if (!fila.length) return final();
       var it = L[fila[0]]; estado = "resp"; pe.className = "dz-pe"; fb.innerHTML = ""; bt.textContent = "Verificar"; bt.disabled = true; d.querySelector(".dz-pula").hidden = false;
-      d.querySelector(".dz-tipo").innerHTML = (errosIt[fila[0]] ? '<em class="dz-denovo">De novo</em>' : "") + "<span>" + tipoIco(tipoDe(it)) + (it.rot || ROT[tipoDe(it)] || "") + "</span>";
+      d.querySelector(".dz-tipo").innerHTML = '<span class="dz-coach" aria-hidden="true"></span><span class="dz-tipo-tx"><b>Lyra</b><i></i>' + (it.rot || ROT[tipoDe(it)] || "") + "</span>" + (errosIt[fila[0]] ? '<em class="dz-denovo">revisão</em>' : "");
       corpo.classList.remove("dz-entra", "dz-erro"); void corpo.offsetWidth; corpo.classList.add("dz-entra");
       cur = null; cur = M.duo(corpo, it, function () { if (estado === "resp" && cur) bt.disabled = !cur.pronto(); }, function (ok) { if (estado === "resp") resolve(ok, ""); });
       barra();
     }
     function resolve(ok, certo) {
       var i = fila.shift(), it = L[i]; estado = "fb"; d.querySelector(".dz-pula").hidden = true;
-      if (ok) { acertos++; seq++; maxSeq = Math.max(maxSeq, seq); feitos++; }
-      else { seq = 0; errosIt[i] = (errosIt[i] || 0) + 1; if (errosIt[i] < 2) fila.push(i); else feitos++; }
+      if (ok) { acertos++; seq++; maxSeq = Math.max(maxSeq, seq); feitos++; st[i] = errosIt[i] ? "ok2" : "ok"; }
+      else { seq = 0; errosIt[i] = (errosIt[i] || 0) + 1; if (errosIt[i] < 2) { fila.push(i); st[i] = "err"; } else { feitos++; st[i] = "no"; } }
       som(ok); pe.className = "dz-pe " + (ok ? "pe-ok" : "pe-no"); if (!ok) corpo.classList.add("dz-erro");
-      if (ok) { var xp = document.createElement("span"); xp.className = "dz-xp"; xp.textContent = "+10 XP"; d.querySelector(".dz-top").appendChild(xp); setTimeout(function () { xp.remove(); }, 1300); var fg = d.querySelector(".dz-fogo"); fg.classList.remove("pulsa"); void fg.offsetWidth; fg.classList.add("pulsa"); }
-      var elog = ["Mandou bem!", "Isso aí!", "Perfeito!", "Exato!"], fogo = ok && seq >= 3 ? " · " + seq + " seguidas" : "";
-      fb.innerHTML = '<span class="dz-fb-ic">' + (ok ? ICO_OK : ICO_NO) + '</span><div class="dz-fb-tx"><b>' + (ok ? elog[Math.floor(Math.random() * elog.length)] + fogo : certo ? "Resposta certa:" : "Não foi dessa vez") + "</b>" + (!ok && certo ? '<span class="dz-certo">' + certo + "</span>" : "") + (it.com ? "<p>" + it.com + "</p>" : "") + (!ok && errosIt[i] < 2 ? '<small>Essa volta no fim do treino.</small>' : "") + "</div>";
+      if (ok) {
+        var xp = document.createElement("span"); xp.className = "dz-xp"; xp.textContent = "+10 XP"; d.querySelector(".dz-top").appendChild(xp); setTimeout(function () { xp.remove(); }, 1300);
+        var fg = d.querySelector(".dz-cometa"); fg.classList.remove("pulsa"); void fg.offsetWidth; fg.classList.add("pulsa");
+        if (seq === 3 || seq === 5 || seq === 8 || (seq > 8 && seq % 5 === 0)) { var av = document.createElement("div"); av.className = "dz-seq"; av.innerHTML = ICO_COMETA + "<span><small>Em sequência</small><b>" + seq + " acertos seguidos</b></span>"; d.appendChild(av); setTimeout(function () { av.remove(); }, 2300); }
+      }
+      var elog = ["Mandou bem.", "Isso aí.", "Na mosca.", "Exato."];
+      fb.innerHTML = '<span class="dz-fb-ic">' + (ok ? ICO_OK : ICO_NO) + '</span><div class="dz-fb-tx"><p class="dz-fb-k">' + (ok ? "Correto" + (seq >= 3 ? " · " + seq + " seguidas" : "") : certo ? "A resposta era" : "Não foi dessa vez") + "</p>"
+        + (ok ? "<b>" + elog[Math.floor(Math.random() * elog.length)] + "</b>" : certo ? '<b class="dz-certo">' + certo + "</b>" : "")
+        + (it.com ? "<p>" + it.com + "</p>" : "") + (!ok && errosIt[i] < 2 ? '<small>Ela volta no fim do treino.</small>' : "") + "</div>";
       M.tex(fb); bt.textContent = "Continuar"; bt.disabled = false; bt.focus({ preventScroll: true }); barra();
       if (op.registra) op.registra(it, ok);
     }
     function final() {
       estado = "fim"; var seg = Math.round((Date.now() - t0) / 1000), tent = acertos + Object.keys(errosIt).reduce(function (s_, k) { return s_ + errosIt[k]; }, 0), prec = Math.round(100 * acertos / Math.max(1, tent)), xp = acertos * 10 + (maxSeq >= 5 ? 10 : 0) + (prec === 100 ? 10 : 0);
-      d.querySelector(".dz-bar i").style.width = "100%"; pe.className = "dz-pe pe-fim"; fb.innerHTML = ""; d.querySelector(".dz-pula").hidden = true;
-      var nEst = prec >= 90 ? 3 : prec >= 70 ? 2 : 1, tm = Math.floor(seg / 60) + ":" + ("0" + seg % 60).slice(-2);
+      barra(); pe.className = "dz-pe pe-fim"; fb.innerHTML = "";
+      var tm = Math.floor(seg / 60) + ":" + ("0" + seg % 60).slice(-2), nOk = st.filter(function (x) { return x === "ok"; }).length;
       d.querySelector(".dz-tipo").innerHTML = ""; corpo.classList.remove("dz-erro");
-      corpo.innerHTML = '<div class="dz-final"><div class="dz-heroi"><span class="dz-av"></span><div class="dz-est">' + [0, 1, 2].map(function (k) { return '<i class="' + (k < nEst ? "on" : "") + '" style="--k:' + k + '">' + ICO_EST + "</i>"; }).join("") + "</div></div>"
-        + "<h2>" + (prec >= 90 ? "Treino perfeito!" : prec >= 70 ? "Treino completo!" : "Treino feito. Bora de novo?") + "</h2>" + (op.titulo ? '<p class="dz-fin-s">' + op.titulo + "</p>" : "")
-        + '<div class="dz-stats"><div><span>XP ganho</span><b data-n="' + xp + '">0</b></div><div><span>Precisão</span><b data-n="' + prec + '" data-suf="%">0%</b></div><div><span>Tempo</span><b>' + tm + '</b></div><div><span>Sequência</span><b data-n="' + maxSeq + '">0</b></div></div></div>';
+      corpo.innerHTML = '<div class="dz-final"><div class="dz-fin-ceu">' + ceu(st, -1, 600, 150, 46) + '<span class="dz-av"></span></div>'
+        + '<p class="dz-fin-k">Treino concluído · ' + nOk + " de " + total + " de primeira</p><h2>" + (prec >= 90 ? "Constelação completa." : prec >= 70 ? "Mandou muito bem." : "Feito. Bora de novo?") + '</h2><p class="dz-fin-s">' + (op.titulo || "") + "</p>"
+        + '<dl class="dz-stats"><div><dt>XP</dt><dd data-n="' + xp + '">0</dd></div><div><dt>Precisão</dt><dd data-n="' + prec + '" data-suf="%">0%</dd></div><div><dt>Tempo</dt><dd>' + tm + '</dd></div><div><dt>Sequência</dt><dd data-n="' + maxSeq + '">0</dd></div></dl></div>';
       var t1 = performance.now(); (function conta(t) { var f = Math.min(1, (t - t1) / 900), e = 1 - Math.pow(1 - f, 3); corpo.querySelectorAll("[data-n]").forEach(function (b) { b.textContent = Math.round(+b.getAttribute("data-n") * e) + (b.getAttribute("data-suf") || ""); }); if (f < 1) requestAnimationFrame(conta); })(t1);
       var pl_ = d.querySelector(".dz-pula"); pl_.hidden = false; pl_.textContent = "Treinar de novo";
       bt.textContent = "Continuar"; bt.disabled = false; bt.focus({ preventScroll: true });
-      if (op.fim) op.fim({ xp: xp, prec: prec, seg: seg, acertos: acertos, total: total, seq: maxSeq });
+      var premio = op.fim ? op.fim({ xp: xp, prec: prec, seg: seg, acertos: acertos, total: total, seq: maxSeq }) : "";
+      if (premio) corpo.querySelector(".dz-fin-s").insertAdjacentHTML("afterend", '<p class="dz-premio">' + ICO_EST + premio + "</p>");
+      if (prec >= 70) { var cf = ""; for (var c_ = 0; c_ < 26; c_++) cf += '<i style="--x:' + (Math.random() * 100).toFixed(1) + "%;--y:" + (Math.random() * 45).toFixed(1) + "%;--d:" + (Math.random() * 1.2).toFixed(2) + "s;--t:" + (1.1 + Math.random() * .9).toFixed(2) + "s;--s:" + (.5 + Math.random()).toFixed(2) + '"></i>'; corpo.querySelector(".dz-final").insertAdjacentHTML("afterbegin", '<div class="dz-brilho" aria-hidden="true">' + cf + "</div>"); }
     }
     function sai(semAviso) { d.remove(); document.documentElement.classList.remove("dz-aberto"); document.removeEventListener("keydown", tecla, true); if (aberto && aberto.focus) aberto.focus({ preventScroll: true }); if (op.saiu && !semAviso) op.saiu(); }
     bt.onclick = function () { if (estado === "resp") { if (!cur.pronto()) return; var r = cur.confere(); resolve(r[0], r[1]); } else if (estado === "fb") mostra(); else sai(); };

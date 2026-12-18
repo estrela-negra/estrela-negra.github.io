@@ -1887,8 +1887,10 @@
       if (window.EN_MISSAO && EN_MISSAO.tex) EN_MISSAO.tex(document.getElementById("tr-aula"));
       document.getElementById("tr-aula").querySelector("[data-tr]").onclick = function () {
         EN_MISSAO.treino(trItens([k], X), { titulo: C[AC].aulas[AI - 1][0], registra: trRegistra, fim: function (r) {
-          var prim = !(LS().trFeito || {})[k]; trGuarda(k, r); if (prim && r.prec >= 70) ganhaLuz(10).catch(function () {});
+          trGuarda(k, r); var o_ = LS(), jaLuz = (o_.trLuz || {})[k], ganha = !jaLuz && r.prec >= 70;
+          if (ganha) { o_.trLuz = o_.trLuz || {}; o_.trLuz[k] = 1; salvaLS(o_); ganhaLuz(10).catch(function () {}); }
           salvaAula(function (st) { st.pv = st.pv || {}; st.pv.treino = 1; });
+          return ganha ? "+10 de luz pelo treino desta aula" : jaLuz ? "" : "Acerte 70% para ganhar +10 de luz";
         }, saiu: function () { var c = document.getElementById("tr-aula"); if (c) c.remove(); treinoNaAula(main); } });
       };
     });
