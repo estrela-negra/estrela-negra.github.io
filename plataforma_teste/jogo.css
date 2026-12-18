@@ -4027,28 +4027,28 @@ body.jogo .jr .jr-md{z-index:3}
 body.jogo .pt :is(.vp.noite,.hero2) .jf-fig{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 70%,rgba(0,0,0,.78) 80%,rgba(0,0,0,.36) 90%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 70%,rgba(0,0,0,.78) 80%,rgba(0,0,0,.36) 90%,transparent 100%)!important}
 
 /* V29 · topo fixo da própria Astra (sem menu, redes e busca do Estrela Negra) e rodapé da Astra */
-body.jogo .pt-topo,.pt-topo{position:sticky!important;top:0;z-index:60;overflow:visible!important;background:rgba(20,18,27,.94)!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.07);color:#F1EEE9}
-.pt-topo .pt-app{margin:0!important;border:0!important;padding:12px 0!important;min-height:64px;box-sizing:border-box;flex-wrap:nowrap!important}
-.pt-topo .pt-marca svg.astra-logo{height:28px;width:auto}
+body.jogo .ax-bar,.ax-bar{position:sticky!important;top:0;z-index:60;overflow:visible!important;background:rgba(20,18,27,.94)!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.07);color:#F1EEE9}
+.ax-bar .pt-app{margin:0!important;border:0!important;padding:12px 0!important;min-height:64px;box-sizing:border-box;flex-wrap:nowrap!important}
+.ax-bar .pt-marca svg.astra-logo{height:28px;width:auto}
 .pt-faixa{display:none!important}
 .pt-rod{margin-top:56px;padding:28px 0 36px;border-top:1px solid var(--w-fio,rgba(22,20,28,.1));color:var(--w-mu,#5E596C);font:400 12.5px/1.4 "Space Grotesk",system-ui,sans-serif}
 .pt-rod .w{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .pt-rod-m{color:var(--w-tx,#16141C);display:inline-flex}.pt-rod-m svg{height:22px;width:auto}
 .pt-rod span:last-child{margin-left:auto}
-@media (max-width:700px){.pt-rod{margin-bottom:76px}.pt-topo .pt-app{min-height:56px;padding:8px 0!important}.pt-topo .pt-marca svg.astra-logo{height:24px}}
-@media print{.pt-topo,.pt-rod{display:none!important}}
-.pt-topo>.w{max-width:1200px!important;margin:0 auto!important;padding:0 48px!important;box-sizing:border-box;width:100%}
-.pt-topo .pt-app{justify-content:space-between!important;gap:20px!important}
-.pt-topo #pt-barra{margin-left:auto}
-.pt-topo .pt-marca{color:#F1EEE9!important}
-body:has(.pt-topo) .en-lang{display:none!important}
+@media (max-width:700px){.pt-rod{margin-bottom:76px}.ax-bar .pt-app{min-height:56px;padding:8px 0!important}.ax-bar .pt-marca svg.astra-logo{height:24px}}
+@media print{.ax-bar,.pt-rod{display:none!important}}
+.ax-bar>.w{max-width:1200px!important;margin:0 auto!important;padding:0 48px!important;box-sizing:border-box;width:100%}
+.ax-bar .pt-app{justify-content:space-between!important;gap:20px!important}
+.ax-bar #pt-barra{margin-left:auto}
+.ax-bar .pt-marca{color:#F1EEE9!important}
+body:has(.ax-bar) .en-lang{display:none!important}
 body.jogo .pt-nav{top:84px!important}
 @media (min-width:701px){body.jogo .pt-nav{max-height:calc(100vh - 100px)!important}}
-@media (max-width:700px){.pt-topo>.w{padding:0 16px!important}}
+@media (max-width:700px){.ax-bar>.w{padding:0 16px!important}}
 /* o script do site (ux-fix) esconde o topo ao rolar; o topo da Astra fica sempre fixo */
-.ux-fix .pt-topo{padding-top:0!important}
-.ux-fix .pt-topo>.w:first-child{position:static!important;transform:none!important}
-.pt-topo>.w:first-child:before{display:none!important;content:none!important}
+.ux-fix .ax-bar{padding-top:0!important}
+.ux-fix .ax-bar>.w:first-child{position:static!important;transform:none!important}
+.ax-bar>.w:first-child:before{display:none!important;content:none!important}
 
 /* ================= V30 · movimento (18/12) =================
    Uma régua só: entra rápido e assenta devagar (--ez-in), 180 ms em toques, 420–900 ms em entradas.
@@ -4120,13 +4120,13 @@ body.jogo .j-sel .j-sel-in,body.jogo .pt-modal .pt-mcx{animation:v30-pop .42s va
 @media (prefers-reduced-motion:reduce){body.jogo .pt .vbar>i,body.jogo .skm-r *,body.jogo svg.cst *{animation:none!important;clip-path:none!important}}
 
 /* V31 · atalhos no topo fixo */
-.pt-topo .pt-atalhos{display:flex;align-items:center;gap:2px;margin:0 auto;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
-.pt-topo .pt-atalhos a{padding:8px 14px;border-radius:999px;color:rgba(241,238,233,.72);text-decoration:none;font:500 13px/1 "Space Grotesk",system-ui,sans-serif;white-space:nowrap;transition:background .25s var(--ez-in,ease),color .2s}
-.pt-topo .pt-atalhos a:hover{color:#fff;background:rgba(255,255,255,.08)}
-.pt-topo .pt-atalhos a.on{color:#16141C;background:#F1EEE9}
-.pt-topo #pt-barra{margin-left:0!important}
-@media (max-width:1100px){.pt-topo .pt-atalhos a:nth-child(n+5){display:none}}
-@media (max-width:860px){.pt-topo .pt-atalhos{display:none}}
+.ax-bar .pt-atalhos{display:flex;align-items:center;gap:2px;margin:0 auto;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.ax-bar .pt-atalhos a{padding:8px 14px;border-radius:999px;color:rgba(241,238,233,.72);text-decoration:none;font:500 13px/1 "Space Grotesk",system-ui,sans-serif;white-space:nowrap;transition:background .25s var(--ez-in,ease),color .2s}
+.ax-bar .pt-atalhos a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.ax-bar .pt-atalhos a.on{color:#16141C;background:#F1EEE9}
+.ax-bar #pt-barra{margin-left:0!important}
+@media (max-width:1100px){.ax-bar .pt-atalhos a:nth-child(n+5){display:none}}
+@media (max-width:860px){.ax-bar .pt-atalhos{display:none}}
 
 /* V31 · dificuldade: verde (fácil), âmbar (médio), coral (difícil) */
 body.jogo{--nv-f:#1E8A5A;--nv-m:#C7860F;--nv-d:#D2553F;--nv-fs:#E4F4EC;--nv-ms:#FBF0DA;--nv-ds:#FBE7E2}
@@ -4164,3 +4164,31 @@ body.jogo .pt .bx-nv .exq .ex-de{top:20px!important}
  body.jogo .pt .bx-nv .bx-l>li.exq{padding-left:0!important;padding-top:56px!important}
  body.jogo .pt .bx-nv .exq .ex-de{position:absolute!important;top:20px!important;right:0;margin:0!important}
 }
+
+/* ===================== V32 · 18/12 · barra superior minimalista (classe própria .ax-bar: .pt-topo é o cabeçalho das páginas) ===================== */
+body.jogo .ax-bar,.ax-bar{background:rgba(250,249,253,.8)!important;border-bottom:1px solid rgba(22,20,28,.07)!important;color:#16141C!important;box-shadow:none!important}
+.ax-bar .pt-app{min-height:60px!important;padding:0!important;gap:28px!important}
+.ax-bar .pt-marca{color:#16141C!important;opacity:1}
+.ax-bar .pt-marca svg.astra-logo{height:22px!important}
+.ax-bar .pt-atalhos{background:none!important;border:0!important;padding:0!important;gap:4px!important;margin:0 auto 0 8px!important}
+.ax-bar .pt-atalhos a{position:relative;padding:8px 12px!important;border-radius:8px!important;background:none!important;color:#6B6678!important;font:500 14px/1 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:-.005em;transition:color .2s}
+.ax-bar .pt-atalhos a:hover{color:#16141C!important;background:none!important}
+.ax-bar .pt-atalhos a.on{color:#16141C!important;background:none!important;font-weight:600!important}
+.ax-bar .pt-atalhos a.on:after{content:"";position:absolute;left:50%;bottom:-2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#8762F3}
+.ax-bar #pt-barra{display:flex;align-items:center;gap:14px}
+.ax-bar #pt-barra .pt-chip{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;color:#5E596C!important;font:500 13px/1 "Space Grotesk",system-ui,sans-serif!important;gap:5px}
+.ax-bar #pt-barra .pt-chip i{color:#8762F3!important;font-style:normal}
+.ax-bar #pt-barra .pt-eu .pt-av,.ax-bar #pt-barra .pt-av{width:32px!important;height:32px!important;box-shadow:0 0 0 1px rgba(22,20,28,.1)!important}
+body.jogo .pt-nav{top:80px!important}
+body.tema-escuro .ax-bar,body.jogo.tema-escuro .ax-bar{background:rgba(16,14,22,.8)!important;border-bottom-color:rgba(255,255,255,.06)!important;color:#F1EEE9!important}
+body.tema-escuro .ax-bar .pt-marca{color:#F1EEE9!important}
+body.tema-escuro .ax-bar .pt-atalhos a{color:rgba(241,238,233,.6)!important}
+body.tema-escuro .ax-bar .pt-atalhos a:hover,body.tema-escuro .ax-bar .pt-atalhos a.on{color:#F1EEE9!important}
+body.tema-escuro .ax-bar .pt-atalhos a.on:after{background:#A98BFF}
+body.tema-escuro .ax-bar #pt-barra .pt-chip{color:rgba(241,238,233,.72)!important}
+body.tema-escuro .ax-bar #pt-barra .pt-chip i{color:#A98BFF!important}
+body.tema-escuro .ax-bar #pt-barra .pt-av{box-shadow:0 0 0 1px rgba(255,255,255,.14)!important}
+@media (max-width:700px){.ax-bar .pt-app{min-height:54px!important}.ax-bar .pt-marca svg.astra-logo{height:20px!important}}
+/* trava: imagem em fade nunca fica invisível mais de 2,5 s (o retrato da Lyra na Bibliografia aparecia vazio) */
+@keyframes im-safe{to{opacity:1}}
+body.jogo img.im-ld{animation:im-safe .4s 2.5s forwards}

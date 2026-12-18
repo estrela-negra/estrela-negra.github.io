@@ -124,7 +124,7 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     # 18/12 (Bruno): dentro da plataforma não há topo nem rodapé do Estrela Negra; o topo fixo é o da própria Astra
     i0 = h.find('<div class="w"><nav class="nav"'); i1 = h.rfind("</nav></div>")
     if i0 >= 0 and i1 > i0: h = h[:i0] + h[i1 + len("</nav></div>"):]
-    h = h.replace('<div class="topo">', '<div class="topo pt-topo">', 1)
+    h = h.replace('<div class="topo pt-topo">', '<div class="topo">', 1).replace('<div class="topo">', '<div class="topo ax-bar">', 1)  # 18/12: .pt-topo é o cabeçalho das páginas; a barra é .ax-bar
     nav = "".join('<span class="pt-nav-g">%s</span>' % g + "".join('<a class="%s" href="%s%s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>%s</a>' % ("on" if k == aba else "", raiz, u, _PT_ICO[k], n) for k, u, n in itens) for g, itens in _PT_NAV)
     nav += '<div class="pt-orion"><span class="rot">Monitor · em breve</span><b>Pergunte ao <span>Órion</span></b><p>Dúvida no exercício? O monitor explica o passo e encaminha ao professor.</p></div>'
     return "\n".join([h,
