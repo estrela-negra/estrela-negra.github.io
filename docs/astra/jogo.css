@@ -1319,6 +1319,7 @@ body.tema-escuro:not(.jogo) .astro-venda-p{color:var(--v-mu,#938ea7)}
 
 
 
+
 /* ===== V9: ajustes finos dos temas (depois do bloco gerado) ===== */
 /* botão de tema dentro da chave de layout */
 .j-modo-s{width:1px;align-self:stretch;margin:4px 4px;background:currentColor;opacity:.15}
@@ -2863,7 +2864,7 @@ body .pt .dr.dr.j-rev{opacity:0;transform:translateY(18px)}body .pt .dr.dr.j-rev
 body .pt .seg3-t b{white-space:nowrap;font-size:clamp(15px,1.25vw,18px)}
 
 /* V24 (19/12): nada de figura espremida — a altura manda, a largura acompanha a proporção */
-.jf-fig>img,.jf-fig>img:first-child,.jr .jf-fig>img:first-child{max-width:none!important;width:auto!important;object-fit:contain}
+.jf-fig>img:not(.jf-pisca),.jr .jf-fig>img:first-child{max-width:none!important;width:auto!important;object-fit:contain}
 .jf-fig .jf-pisca{max-width:none!important}
 .jr-mov{display:flex;justify-content:center;width:260px;margin-left:-130px}
 /* V24: poses novas (pensa, aponta, comemora) com animação própria */
@@ -3968,3 +3969,53 @@ body.jogo .pt .seg3.seg3 .et.on,body.jogo .pt .seg3.seg3 .et.on :is(b,small,.seg
 body.jogo .pt .seg3.seg3 .et.on small{opacity:.72}
 body.jogo.tema-escuro .pt .seg3.seg3 .et.on{background:radial-gradient(120% 120% at 100% 0%,rgba(135,98,243,.55),transparent 60%),linear-gradient(160deg,#2A2340,#1A1626)!important;box-shadow:inset 0 0 0 1px rgba(185,162,255,.25)}
 @media (max-width:700px){body.jogo .jr:not(.jr-min) .jr-fig{margin:-18px 0!important;min-height:0}body.jogo .jr:not(.jr-min) .jr-mov{top:8px;width:170px;margin-left:-85px}.jr .jf-fig{height:400px!important}}
+
+/* V28 · piscar: o remendo dos olhos fica no tamanho/posição em % da figura (o width:auto acima o deixava no tamanho natural)
+   e "respira" junto com a imagem base, para não descolar do rosto */
+body.jogo .jf-fig{position:relative}
+body.jogo .jf-fig>img.jf-pisca{position:absolute!important;height:auto!important;max-width:none!important;filter:none!important;transform-origin:0 0}
+body.jogo .jf2 .jf-fig{animation:j15-respira 6s ease-in-out infinite;transform-origin:50% 100%}
+body.jogo .jf2 .jf-fig>img:not(.jf-pisca){animation:none!important}
+@media (prefers-reduced-motion:reduce){body.jogo .jf2 .jf-fig{animation:none!important}}
+
+/* V28 · Revisão do dia / treinos: a arte fica numa janela própria, recortada, e o texto numa área limpa */
+body.jogo .tr-card{display:grid!important;grid-template-columns:190px minmax(0,1fr);gap:32px!important;align-items:center;padding:24px 32px 24px 24px!important;isolation:isolate}
+body.jogo .tr-card .tr-arte{width:190px!important;height:150px!important;border-radius:18px;overflow:hidden;contain:paint;isolation:isolate;
+  background:radial-gradient(70% 70% at 50% 55%,rgba(135,98,243,.35),transparent 70%),rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+body.jogo .tr-card .tr-arte span{transition:transform .3s cubic-bezier(.2,.8,.2,1)!important;animation:none!important}
+body.jogo .tr-card .tr-arte span:nth-child(1){left:26px!important;top:22px!important}
+body.jogo .tr-card .tr-arte span:nth-child(2){left:70px!important;top:62px!important;box-shadow:0 0 22px rgba(135,98,243,.55)!important}
+body.jogo .tr-card .tr-arte span:nth-child(3){left:116px!important;top:18px!important}
+body.jogo .tr-card .tr-arte span:nth-child(n+4){display:none!important}
+body.jogo .tr-card .tr-tx{position:relative;z-index:2}
+body.jogo .tr-card .tr-tx>p:not(.tr-k){color:#CFCAD9!important}
+body.jogo .tr-card .tr-chips span{background:rgba(255,255,255,.05)!important;color:#E7E3EF}
+@media (max-width:560px){body.jogo .tr-card{grid-template-columns:1fr;padding:20px!important;gap:16px!important}body.jogo .tr-card .tr-arte{width:100%!important;height:120px!important}}
+
+/* V28 · linhas de disciplinas e blocos: cada linha é um cartão com respiro interno; ícone e botão não encostam na borda */
+body.jogo .pt .dr-l{row-gap:12px;column-gap:14px!important;padding:6px 0 2px}
+body.jogo .pt .dr-l .dr.dr{padding:18px 22px!important;gap:18px!important;border:1px solid var(--w-fio)!important;border-radius:20px!important;background:var(--gls,rgba(255,255,255,.6))!important;align-items:center}
+body.jogo .pt .dr-l .dr.dr:hover{border-color:color-mix(in srgb,var(--cc,#6B46E5) 40%,transparent)!important;box-shadow:0 14px 30px -20px rgba(var(--cc-rgb,107,70,229),.55)!important}
+body.jogo .pt .dr-l .dr.dr .icd{--w:52px;align-self:center}
+body.jogo .pt .dr-l .dr.dr .dr-t{min-width:0;flex:1}
+body.jogo .pt .dr-l .dr.dr .dr-b{flex:none;margin-left:6px}
+body.jogo .pt .dr-l .dr.dr .dr-p{max-width:300px}
+body.jogo .pt .dr-card>header{padding-bottom:16px!important;margin-bottom:4px!important;border-bottom:0!important}
+body.jogo.tema-escuro .pt .dr-l .dr.dr{background:rgba(255,255,255,.03)!important}
+@media (max-width:560px){body.jogo .pt .dr-l .dr.dr{padding:16px!important;gap:14px!important}}
+
+/* V28 · personagens sem degradê lavado: no Resumo o tripulante fica num retrato emoldurado (painel lilás com luz),
+   recortado pela própria moldura; nos balões e no palco o fade de baixo é longo e suave (curva, não linha reta) */
+body.jogo .jr:not(.jr-min) .jr-fig,body.jogo .jr.jr-dir:not(.jr-min) .jr-fig{-webkit-mask-image:none!important;mask-image:none!important;margin:-14px 0!important;border-radius:20px!important;overflow:hidden;
+  background:radial-gradient(80% 60% at 50% 30%,rgba(185,162,255,.55),transparent 70%),linear-gradient(170deg,#EFEAFE 0%,#DCD2FB 55%,#C9BBF6 100%);box-shadow:inset 0 0 0 1px rgba(107,70,229,.12)}
+body.jogo .jr.jr-dir:not(.jr-min){padding-right:14px!important}
+body.jogo .jr:not(.jr-dir):not(.jr-min){padding-left:14px!important}
+body.jogo .jr .jr-fig::after{display:none!important}
+body.jogo .jr .jr-fig::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(1px 1px at 18% 22%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 78% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 64% 38%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 30% 62%,#fff 50%,transparent 51%);opacity:.9}
+body.jogo .jr .jr-fig .jf-fig>img:first-child{filter:drop-shadow(0 10px 18px rgba(40,24,110,.28))!important}
+body.jogo.tema-escuro .jr:not(.jr-min) .jr-fig{background:radial-gradient(80% 60% at 50% 30%,rgba(135,98,243,.45),transparent 70%),linear-gradient(170deg,#241D3A,#16121F)}
+body.jogo .jr .jr-md{z-index:3}
+/* fades de baixo com curva suave */
+.j-trip-fig{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.82) 72%,rgba(0,0,0,.45) 84%,rgba(0,0,0,.14) 93%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.82) 72%,rgba(0,0,0,.45) 84%,rgba(0,0,0,.14) 93%,transparent 100%)!important}
+@media (max-width:700px){.j-fala-fig{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.8) 74%,rgba(0,0,0,.4) 86%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.8) 74%,rgba(0,0,0,.4) 86%,transparent 100%)!important}}
+body.jogo .pt :is(.vp.noite,.hero2) .jf-fig{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 70%,rgba(0,0,0,.78) 80%,rgba(0,0,0,.36) 90%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,#000 70%,rgba(0,0,0,.78) 80%,rgba(0,0,0,.36) 90%,transparent 100%)!important}
