@@ -1317,6 +1317,8 @@ body.tema-escuro:not(.jogo) .astro-venda-p{color:var(--v-mu,#938ea7)}
 
 
 
+
+
 /* ===== V9: ajustes finos dos temas (depois do bloco gerado) ===== */
 /* botão de tema dentro da chave de layout */
 .j-modo-s{width:1px;align-self:stretch;margin:4px 4px;background:currentColor;opacity:.15}
@@ -3849,3 +3851,120 @@ body.jogo .pt .skm .gls small{color:rgba(255,255,255,.7)!important}
 body.jogo .pt .cons-sec{margin-bottom:16px!important}
 @media print{html:has(>body.jogo){background:#fff!important}}
 body.jogo.tema-escuro .pt :is(.skm,.con2){box-shadow:0 0 0 1px rgba(255,255,255,.07),0 30px 60px -40px rgba(0,0,0,.8)}
+
+/* ================= V27 · cor por curso, numeração de módulos, abas de etapa, popups de vidro, personagens (18/12) =================
+   Física = azul petróleo · Matemática = azul claro · Astronomia = dourado. O roxo fica para a marca Astra (menu, botões, luz). */
+body.jogo .a-fisica{--ac:#0F6274;--acl:#7CC4CF;--v-ar:#0F6274;--v-ar-s:#E3F0F2;--w-k:#0F6274;--w-at2:#E3F0F2;--cc:#0F6274;--cc2:#2C8C9E;--cc3:#9FD3DB;--cc-s:#E3F0F2;--cc-rgb:15,98,116}
+body.jogo .a-matematica{--ac:#2F8FDA;--acl:#A9D6F7;--v-ar:#2F8FDA;--v-ar-s:#E6F2FC;--w-k:#2F8FDA;--w-at2:#E6F2FC;--cc:#2F8FDA;--cc2:#5DB0EE;--cc3:#BFE1FA;--cc-s:#E6F2FC;--cc-rgb:47,143,218}
+body.jogo .a-observacao{--ac:#B9820E;--acl:#EBC66E;--v-ar:#B9820E;--v-ar-s:#FBF2DE;--w-k:#B9820E;--w-at2:#FBF2DE;--cc:#B9820E;--cc2:#DDA93A;--cc3:#F2D48E;--cc-s:#FBF2DE;--cc-rgb:217,154,30}
+body.jogo.tema-escuro .a-fisica{--ac:#5BBACB;--acl:#5BBACB;--v-ar:#5BBACB;--v-ar-s:rgba(91,186,203,.14);--w-k:#5BBACB;--w-at2:rgba(91,186,203,.12);--cc:#5BBACB;--cc-s:rgba(91,186,203,.12)}
+body.jogo.tema-escuro .a-matematica{--ac:#8CCBF6;--acl:#8CCBF6;--v-ar:#8CCBF6;--v-ar-s:rgba(140,203,246,.14);--w-k:#8CCBF6;--w-at2:rgba(140,203,246,.12);--cc:#8CCBF6;--cc-s:rgba(140,203,246,.12)}
+body.jogo.tema-escuro .a-observacao{--ac:#E6B54F;--acl:#E6B54F;--v-ar:#E6B54F;--v-ar-s:rgba(230,181,79,.14);--w-k:#E6B54F;--w-at2:rgba(230,181,79,.12);--cc:#E6B54F;--cc-s:rgba(230,181,79,.12)}
+body.jogo .pt :is(.a-fisica,.a-matematica,.a-observacao) .dot,body.jogo .pt .filtros button:is(.a-fisica,.a-matematica,.a-observacao) .dot,.cat.v16 .filtros button:is(.a-matematica,.a-fisica) .dot{background:var(--cc)!important}
+body.jogo .pt :is(.a-fisica,.a-matematica,.a-observacao) :is(.vbar,.dr-p .vbar)>i,body.jogo .pt :is(.disc,.bl.dr):is(.a-fisica,.a-matematica,.a-observacao) .vbar>i{background:linear-gradient(90deg,var(--cc3),var(--cc2) 50%,var(--cc))!important}
+body.jogo .pt :is(.cat-area,.dl-card,.bx-aula):is(.a-fisica,.a-matematica,.a-observacao)>h3,body.jogo .pt .cat-area:is(.a-fisica,.a-matematica,.a-observacao) .cat-seg header h4{color:var(--cc)!important}
+/* painéis escuros do curso: brilho na cor do curso */
+body.jogo .pt :is(.dl-ban,.aula-cab):is(.a-fisica,.a-matematica,.a-observacao),body.jogo .pt .a-fisica .aula-cab,body.jogo .pt .a-matematica .aula-cab{background:radial-gradient(110% 90% at 100% 0%,rgba(var(--cc-rgb),.42),transparent 58%),linear-gradient(160deg,#1B1726 0%,#120F19 100%)!important}
+body.jogo .pt .dl-ban:is(.a-fisica,.a-matematica,.a-observacao) .vk{color:var(--cc3)!important}
+body.jogo .pt .dl-ban:is(.a-fisica,.a-matematica,.a-observacao){--w-k:var(--cc3)}
+body.jogo .pt .dl-ban:is(.a-fisica,.a-matematica,.a-observacao) .vbar>i{background:linear-gradient(90deg,var(--cc),var(--cc2) 55%,var(--cc3))!important}
+/* constelações e cartões "Onde você está" na cor do curso */
+.con2:is(.a-fisica,.a-matematica,.a-observacao){background:radial-gradient(90% 70% at 85% 0%,rgba(var(--cc-rgb),.55),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(var(--cc-rgb),.22),transparent 65%),linear-gradient(165deg,#181A24 0%,#0E0F15 100%)}
+.con2:is(.a-fisica,.a-matematica,.a-observacao) .l.on{stroke:var(--cc3)}
+.con2:is(.a-fisica,.a-matematica,.a-observacao) .st .gl{fill:var(--cc2)}
+.con2:is(.a-fisica,.a-matematica,.a-observacao) .st .an{stroke:var(--cc3)}
+body.jogo .pt .con2:is(.a-fisica,.a-matematica,.a-observacao) .vbar>i{background:linear-gradient(90deg,var(--cc),var(--cc2) 55%,var(--cc3))!important}
+.con2:is(.a-fisica,.a-matematica,.a-observacao) .con2-k{color:var(--cc3)}
+body.jogo .pt .ex-a:is(.a-fisica,.a-matematica,.a-observacao) svg.cst{background:radial-gradient(80% 90% at 90% 0%,rgba(var(--cc-rgb),.5),transparent 60%),linear-gradient(165deg,#181A24,#0E0F15)!important}
+.ex-a:is(.a-fisica,.a-matematica,.a-observacao) svg.cst :is(.an){stroke:var(--cc3)}.ex-a:is(.a-fisica,.a-matematica,.a-observacao) svg.cst .gl{fill:var(--cc2)}.ex-a:is(.a-fisica,.a-matematica,.a-observacao) svg.cst .l.on{stroke:var(--cc3)}
+
+/* ---- numeração de módulos ---- */
+.mcod{display:inline-flex;align-items:center;gap:6px;width:max-content;font:500 10.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--cc,#5B3FD0);background:var(--cc-s,#EEE9FD);padding:4px 8px;border-radius:999px;margin-bottom:6px}
+body.jogo.tema-escuro .mcod{background:var(--cc-s,rgba(135,98,243,.15))}
+.dr-t .mcod,.dc2-c .mcod{display:flex}
+body.jogo .pt .dl-a .dl-c,body.jogo .pt .dl-i .dl-c{font:500 11px/1 "JetBrains Mono",ui-monospace,monospace!important;letter-spacing:-.02em;min-width:40px;width:auto!important;padding:0 6px;border-radius:999px!important}
+body.jogo .pt .bx-l .exq[data-n]::before{content:attr(data-n)!important;width:auto!important;min-width:50px;height:30px!important;padding:0 10px;border-radius:999px!important;font:500 12px/1 "JetBrains Mono",ui-monospace,monospace!important;color:var(--cc,var(--w-k))!important;border-color:color-mix(in srgb,var(--cc,#6B46E5) 45%,transparent)!important;background:var(--cc-s,transparent)}
+body.jogo .pt .bx-l .exq.fez[data-n]::before{background:#1E7A52!important;color:#fff!important;border-color:#1E7A52!important}
+body.jogo .pt .bx-l{list-style:none!important;counter-reset:none}
+body.jogo .pt .bx-l>li::marker{content:none}
+
+/* ---- abas de etapa (Aulas e Exercícios): cartões numerados, a ativa em grafite ---- */
+body.jogo .pt .seg3.seg3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important;gap:10px!important;padding:8px!important;border-radius:24px!important;background:var(--gls,#fff)!important;border:1px solid var(--gls-b,#ECE8F5)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+body.jogo .pt .seg3.seg3 .et{display:flex!important;flex-direction:column;justify-content:space-between;align-items:stretch!important;gap:14px!important;padding:16px 18px 16px 18px!important;border-radius:18px!important;flex-wrap:nowrap!important;background:transparent!important;color:var(--g-tx)!important;min-height:96px}
+body.jogo .pt .seg3.seg3 .et:hover{background:color-mix(in srgb,var(--g-k,#6B46E5) 6%,transparent)!important}
+body.jogo .pt .seg3.seg3 .et.on{background:radial-gradient(120% 120% at 100% 0%,rgba(107,70,229,.45),transparent 60%),linear-gradient(160deg,#211C30,#141119)!important;box-shadow:0 18px 30px -22px rgba(40,24,110,.7)}
+body.jogo .pt .seg3-t{display:flex!important;flex-direction:column;gap:3px;min-width:0}
+.seg3-k{font:500 10.5px/1 "JetBrains Mono",ui-monospace,monospace;font-style:normal;letter-spacing:.1em;color:var(--g-mu,#8D8899);margin-bottom:8px}
+body.jogo .pt .seg3.seg3 .et.on .seg3-k{color:#CDBDFF}
+body.jogo .pt .seg3-t b{font:500 clamp(16px,1.35vw,20px)/1.15 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:-.01em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.jogo .pt .seg3-t small{font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.jogo .pt .seg3-n{display:flex!important;flex-direction:row;align-items:baseline;gap:10px;padding-top:12px!important;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent);font:500 12.5px/1.2 "Space Grotesk",system-ui,sans-serif;white-space:nowrap;padding:0!important}
+body.jogo .pt .seg3-n i{font-style:normal;font-size:11px;opacity:.7}
+@media (max-width:860px){body.jogo .pt .seg3.seg3{grid-template-columns:1fr!important}body.jogo .pt .seg3.seg3 .et{min-height:0}.seg3-k{margin-bottom:4px}}
+/* blocos de exercícios: cartões arredondados sem caixa dupla */
+body.jogo .pt .dr-card{border-radius:26px!important}
+body.jogo .pt .dr-l .bl.dr{border-radius:18px!important}
+body.jogo .pt .cat2 .cat-area>h3{display:flex;align-items:baseline;gap:10px;font:500 28px/1.1 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:-.02em!important}
+body.jogo .pt .cat2 .cat-area>h3 small{font:500 11px/1 "JetBrains Mono",ui-monospace,monospace!important;letter-spacing:.06em;text-transform:uppercase;color:var(--g-mu,#8D8899)!important}
+body.jogo .pt .cat2 .cat-area>h3 .dot{width:10px;height:10px;border-radius:50%;align-self:center}
+/* contador do banner escuro: sem vazar a borda */
+body.jogo .pt :is(.hero2,.dl-ban,.vp.noite) .dl-ban-p{padding:14px 18px 16px!important;display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:6px 14px}
+body.jogo .pt .dl-ban .dl-ban-p .vbar{grid-column:1/-1}
+
+/* ---- popups de vidro ---- */
+.gpop{position:fixed;z-index:9000;width:min(300px,calc(100vw - 24px));padding:20px 20px 18px;border-radius:22px;color:#16141C;
+  background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.8);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 30px 60px -24px rgba(30,20,80,.45),0 0 0 1px rgba(40,24,110,.06);
+  opacity:0;transform:translateY(6px) scale(.97);transform-origin:var(--sx,50%) 0;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.9,.3,1.2)}
+.gpop.cima{transform-origin:var(--sx,50%) 100%}
+.gpop.in{opacity:1;transform:none}
+.gpop::before{content:"";position:absolute;top:-6px;left:calc(var(--sx,50%) - 6px);width:12px;height:12px;background:inherit;border-left:1px solid rgba(255,255,255,.8);border-top:1px solid rgba(255,255,255,.8);transform:rotate(45deg);-webkit-backdrop-filter:inherit;backdrop-filter:inherit}
+.gpop.cima::before{top:auto;bottom:-6px;transform:rotate(225deg)}
+body.tema-escuro .gpop{color:#F1EEE9;background:rgba(28,24,40,.66);border-color:rgba(255,255,255,.12);box-shadow:0 30px 60px -24px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04)}
+body.tema-escuro .gpop::before{border-color:rgba(255,255,255,.12)}
+.gpop-x{position:absolute;right:10px;top:10px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(22,20,28,.06);color:inherit;font-size:18px;line-height:1;cursor:pointer}
+body.tema-escuro .gpop-x{background:rgba(255,255,255,.08)}
+.gpop-k{margin:0 30px 6px 0;font:500 10px/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--cc,#5B3FD0)}
+body.tema-escuro .gpop-k{color:var(--cc,#B9A2FF)}
+.gpop h4{margin:0 0 14px;font:500 18px/1.2 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em}
+.gpop-n{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.gpop-n b{font:300 42px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.04em}
+.gpop-n b small{font-size:16px;opacity:.5;margin-left:2px}
+.gpop-n span{font-size:11.5px;line-height:1.35;opacity:.7}
+.gpop-l{list-style:none;margin:0 0 14px;padding:0}
+.gpop-l li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid rgba(22,20,28,.08);font-size:13px}
+body.tema-escuro .gpop-l li{border-color:rgba(255,255,255,.08)}
+.gpop-l li span{opacity:.7}
+.gpop .vbar{display:block;margin:0 0 14px}
+.gpop .vpill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#16141C;color:#fff;text-decoration:none;font:500 13px/1 "Space Grotesk",system-ui,sans-serif}
+.gpop .vpill svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+body.tema-escuro .gpop .vpill{background:#F1EEE9;color:#16141C}
+.sk-r[data-skp]{cursor:pointer;transition:background .2s,transform .2s}.sk-r[data-skp]:hover{transform:translate(-50%,-50%) scale(1.06)}.sk-r[data-skp]:not(.pl):hover{color:#fff}
+.con2 .st,.ex-a svg.cst .st{cursor:pointer}
+.con2 .st:hover .s{filter:drop-shadow(0 0 4px #fff)}
+/* modais existentes viram vidro: fundo desfocado + painel translúcido */
+body.jogo .pt-modal{background:rgba(18,14,32,.38)!important;-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
+body.jogo.tema-claro .pt-modal .pt-mcx:not(.cel){background:rgba(255,255,255,.74)!important;border:1px solid rgba(255,255,255,.85)!important;-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);border-radius:28px!important;box-shadow:0 40px 80px -30px rgba(30,20,80,.5)!important}
+body.jogo .j-sel{-webkit-backdrop-filter:blur(10px) saturate(130%)!important;backdrop-filter:blur(10px) saturate(130%)!important;background:rgba(18,14,32,.42)!important}
+body.jogo.tema-claro .j-sel .j-sel-in{background:rgba(250,249,253,.78)!important;border:1px solid rgba(255,255,255,.85)!important;-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);border-radius:28px!important}
+body.jogo.tema-escuro .j-sel .j-sel-in,body.jogo.tema-escuro .pt-modal .pt-mcx:not(.cel){background:rgba(24,20,34,.72)!important;-webkit-backdrop-filter:blur(30px) saturate(150%);backdrop-filter:blur(30px) saturate(150%);border:1px solid rgba(255,255,255,.1)!important;border-radius:28px!important}
+
+/* ---- personagens: sem corte seco. A figura some num degradê suave na base do cartão,
+   e o corte fica na altura do quadril (nunca no joelho/tornozelo) ---- */
+/* resumo: a figura fica dentro do cartão (sem a janela retangular vazando por cima), presa às bordas arredondadas,
+   com fusão suave do lado do texto; corte no meio da coxa */
+body.jogo .jr:not(.jr-min) .jr-fig{margin:-26px 0!important;border-radius:0 0 0 var(--r-xl,26px)!important;min-height:300px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(270deg,transparent 0,#000 22%);mask-image:linear-gradient(270deg,transparent 0,#000 22%)}
+body.jogo .jr:not(.jr-min) .jr-fig{border-radius:var(--r-xl,26px) 0 0 var(--r-xl,26px)!important}
+body.jogo .jr.jr-dir:not(.jr-min) .jr-fig{border-radius:0 var(--r-xl,26px) var(--r-xl,26px) 0!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+body.jogo .jr:not(.jr-min) .jr-mov{top:18px}
+.jr .jf-fig{height:500px!important}
+.jr-fig::after{background:radial-gradient(60% 50% at 50% 40%,var(--w-at2),transparent 70%)!important;height:100%!important;left:0!important;right:0!important}
+body.jogo .jr.jr-min .jr-fig{margin:-16px 0!important;overflow:hidden;border-radius:var(--r-xl,26px) 0 0 var(--r-xl,26px)}
+body.jogo .pt :is(.vp.noite,.hero2) .jf-fig{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 80%,transparent 100%)}
+body.jogo .pt :is(.dl-ban,.aula-cab):is(.a-fisica,.a-matematica,.a-observacao) .icd{--w-k:var(--cc3)!important;box-shadow:0 30px 60px -30px rgba(var(--cc-rgb),.7)!important}
+body.jogo .pt .dl-ban:is(.a-fisica,.a-matematica,.a-observacao) h1::after{background:var(--cc2)!important}
+body.jogo .pt .seg3.seg3 .et.on,body.jogo .pt .seg3.seg3 .et.on :is(b,small,.seg3-n,.seg3-n i){color:#F1EEE9!important}
+body.jogo .pt .seg3.seg3 .et.on small{opacity:.72}
+body.jogo.tema-escuro .pt .seg3.seg3 .et.on{background:radial-gradient(120% 120% at 100% 0%,rgba(135,98,243,.55),transparent 60%),linear-gradient(160deg,#2A2340,#1A1626)!important;box-shadow:inset 0 0 0 1px rgba(185,162,255,.25)}
+@media (max-width:700px){body.jogo .jr:not(.jr-min) .jr-fig{margin:-18px 0!important;min-height:0}body.jogo .jr:not(.jr-min) .jr-mov{top:8px;width:170px;margin-left:-85px}.jr .jf-fig{height:400px!important}}
