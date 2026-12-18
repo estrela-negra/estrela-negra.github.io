@@ -5,7 +5,7 @@
   {
    "t": "Ponto, distância e ponto médio",
    "tema": "Geometria analítica",
-   "min": 18,
+   "min": 24,
    "intro": "Geometria analítica é a ideia de dar endereço a cada ponto do plano. Com dois números por ponto, distâncias e meios de caminho viram contas simples, as mesmas que o GPS do seu celular faz o tempo todo.",
    "secoes": [
     {
@@ -41,6 +41,23 @@
       "Exemplo rápido: \\(A(0, 0)\\), \\(B(4, 0)\\) e \\(C(2, 3)\\). Temos \\(AB = 4\\), \\(AC = \\sqrt{4 + 9} = \\sqrt{13}\\) e \\(BC = \\sqrt{4 + 9} = \\sqrt{13}\\). Dois lados iguais: isósceles. O teste de Pitágoras falha (\\(16 \\ne 13 + 13\\)), então não é retângulo.",
       "Esse é o espírito da geometria analítica: trocar régua e transferidor por contas. Uma dica que poupa erros é sempre esboçar os pontos num rascunho de plano cartesiano antes de calcular. O desenho mostra se a resposta faz sentido e evita sinais trocados."
      ]
+    },
+    {
+     "h": "Casos que a prova cobra: simetrias, bissetrizes e mediatriz",
+     "p": [
+      "Alguns pontos especiais aparecem tanto que vale reconhecê-los de cara. O simétrico de \\(P(a, b)\\) em relação ao eixo \\(x\\) é \\((a, -b)\\): troca só o sinal da ordenada, como um reflexo na água. Em relação ao eixo \\(y\\), é \\((-a, b)\\). Em relação à origem, trocam os dois sinais: \\((-a, -b)\\). Nos três casos, o ponto médio entre \\(P\\) e o seu simétrico cai sobre o eixo usado (ou na própria origem), e os dois ficam à mesma distância dele.",
+      "As bissetrizes dos quadrantes são as retas que cortam os quadrantes ao meio. A dos quadrantes ímpares (1º e 3º) reúne os pontos com \\(x = y\\), como \\((3, 3)\\) e \\((-2, -2)\\). A dos quadrantes pares (2º e 4º) reúne os pontos com \\(y = -x\\), como \\((-4, 4)\\). O simétrico de \\((a, b)\\) em relação à bissetriz dos ímpares é \\((b, a)\\): as coordenadas trocam de lugar. Uma questão do tipo “o ponto \\((2k - 1,\\ k + 3)\\) pertence à bissetriz dos quadrantes ímpares” se resolve igualando as coordenadas: \\(2k - 1 = k + 3\\), então \\(k = 4\\) e o ponto é \\((7, 7)\\).",
+      "Outro caso clássico é o ponto equidistante de dois pontos dados. Todos os pontos que estão à mesma distância de \\(A\\) e de \\(B\\) formam uma reta, a <b>mediatriz</b> de \\(AB\\): ela passa pelo ponto médio e é perpendicular ao segmento. Na prática, iguale os <b>quadrados</b> das distâncias, \\(PA^2 = PB^2\\): os termos \\(x^2\\) e \\(y^2\\) se cancelam e sobra uma equação do 1º grau, sem raiz nenhuma. É o que resolve problemas como “onde construir um posto de saúde à mesma distância de dois bairros”. Se o ponto tiver de estar à mesma distância de três pontos, ele é o <b>circuncentro</b> do triângulo, o centro da circunferência que passa pelos três vértices.",
+      "Por fim, a ideia do ponto médio se generaliza. Para dividir \\(AB\\) em três partes iguais, ande um terço da diferença em cada coordenada. Com \\(A(1, 2)\\) e \\(B(7, 11)\\), as diferenças são \\(\\Delta x = 6\\) e \\(\\Delta y = 9\\); um terço disso é \\((2, 3)\\). Somando a partir de \\(A\\), os pontos de divisão são \\((3, 5)\\) e \\((5, 8)\\). Confira: de \\((5, 8)\\) mais \\((2, 3)\\) chega-se a \\((7, 11)\\), que é \\(B\\)."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, ponto e distância costumam vir dentro de um contexto: um mapa quadriculado, a planta de um bairro, a localização de uma antena ou de um posto que deve ficar no meio do caminho entre duas cidades. A pergunta quase sempre exige converter a escala no fim. Na FUVEST, UNICAMP, UNESP e nas escolas militares, o assunto aparece mais como ferramenta: classificar um triângulo dado por coordenadas, achar um vértice a partir do ponto médio, calcular o baricentro ou o ponto equidistante de dois ou três pontos.",
+      "As pegadinhas mais comuns são somar \\(\\Delta x + \\Delta y\\) em vez de usar Pitágoras, perder o sinal ao subtrair coordenadas negativas, esquecer a raiz no fim (marcar 25 em vez de 5), trocar a ordem do par ordenado e esquecer de multiplicar pela escala do mapa. O hábito que evita quase todos esses erros é esboçar os pontos num plano cartesiano rápido antes de calcular: o desenho mostra o quadrante, o tamanho aproximado da resposta e se o ponto médio caiu mesmo entre os extremos.",
+      "<b>Resumo para revisar</b>: par ordenado \\((x, y)\\), abscissa primeiro e ordenada depois. Quadrantes contados no sentido anti-horário; ponto com coordenada nula fica num eixo. Distância: \\(d = \\sqrt{\\Delta x^2 + \\Delta y^2}\\). Ponto médio: média das coordenadas; para achar a outra ponta, \\(x_B = 2x_M - x_A\\). Baricentro: média das coordenadas dos três vértices. Simétrico em relação ao eixo \\(x\\): \\((a, -b)\\); ao eixo \\(y\\): \\((-a, b)\\); à origem: \\((-a, -b)\\); à bissetriz dos ímpares: \\((b, a)\\). Ponto equidistante de \\(A\\) e \\(B\\): iguale \\(PA^2 = PB^2\\)."
+     ]
     }
    ],
    "formulas": [
@@ -55,6 +72,14 @@
     {
      "f": "\\[G=\\left(\\frac{x_A+x_B+x_C}{3},\\ \\frac{y_A+y_B+y_C}{3}\\right)\\]",
      "d": "baricentro do triângulo: média das coordenadas dos três vértices"
+    },
+    {
+     "f": "\\[x_B=2x_M-x_A,\\qquad y_B=2y_M-y_A\\]",
+     "d": "extremidade \\(B\\) a partir do ponto médio \\(M\\) e da outra extremidade \\(A\\)"
+    },
+    {
+     "f": "\\[y=x\\qquad\\qquad y=-x\\]",
+     "d": "bissetriz dos quadrantes ímpares (1º e 3º) e bissetriz dos quadrantes pares (2º e 4º)"
     }
    ],
    "exemplos": [
@@ -74,7 +99,8 @@
    "erros": [
     "Somar as diferenças em vez de usar Pitágoras: a distância de \\((1,2)\\) a \\((4,6)\\) não é \\(3 + 4 = 7\\), é \\(\\sqrt{3^2 + 4^2} = 5\\).",
     "Errar o sinal ao subtrair coordenadas negativas: \\(x_B - x_A\\) com \\(x_A = -2\\) e \\(x_B = 6\\) dá \\(6 - (-2) = 8\\), não 4.",
-    "Trocar a ordem do par ordenado: \\((3, -1)\\) está no 4º quadrante, mas \\((-1, 3)\\) está no 2º."
+    "Trocar a ordem do par ordenado: \\((3, -1)\\) está no 4º quadrante, mas \\((-1, 3)\\) está no 2º.",
+    "Esquecer a escala do mapa: a fórmula devolve a distância em unidades da malha. Se cada quadradinho vale 100 m, multiplique o resultado por 100 no fim."
    ],
    "exercicios": [
     {
@@ -88,7 +114,7 @@
        4
       ],
       "u": "",
-      "dica": "quadrante de P e Q (R está num eixo)"
+      "dica": "quadrante de P e de Q; sep. por ;"
      }
     },
     {
@@ -157,6 +183,49 @@
       ],
       "u": "",
       "dica": "abscissa x de P"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual é o simétrico do ponto \\(P(3, -5)\\) em relação à origem?",
+     "r": "Em relação à origem, trocam os dois sinais: \\((-3, 5)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -3,
+       5
+      ],
+      "u": "",
+      "dica": "x e y do simétrico; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "O ponto \\(P(2k + 1,\\ k - 7)\\) pertence à bissetriz dos quadrantes pares. Determine \\(k\\) e as coordenadas de \\(P\\).",
+     "r": "Na bissetriz dos pares, \\(y = -x\\): \\(k - 7 = -(2k + 1)\\), então \\(3k = 6\\) e \\(k = 2\\). Logo \\(P(5, -5)\\); confira: \\(-5 = -5\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       5,
+       -5
+      ],
+      "u": "",
+      "dica": "k, x e y de P; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Num mapa com coordenadas em km, a cidade \\(A\\) fica na origem e a cidade \\(B\\) em \\((8, 4)\\). Uma rodovia passa exatamente sobre o eixo \\(y\\). A prefeitura quer construir, à beira dessa rodovia, um posto de saúde à mesma distância das duas cidades. Em que ponto da rodovia fica o posto e a que distância ele está de cada cidade?",
+     "r": "O posto é \\(P(0, y)\\). Igualando os quadrados das distâncias: \\(y^2 = 8^2 + (y - 4)^2\\), ou seja, \\(y^2 = 64 + y^2 - 8y + 16\\), então \\(8y = 80\\) e \\(y = 10\\). Posto em \\((0, 10)\\). Distância a \\(A\\): 10 km. Conferindo com \\(B\\): \\(\\sqrt{8^2 + 6^2} = 10\\,\\mathrm{km}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       10,
+       10
+      ],
+      "u": "",
+      "dica": "ordenada do posto (km) e distância a cada cidade (km); sep. por ;"
      }
     }
    ],
@@ -254,18 +323,22 @@
    "refs": [
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulo sobre ponto, distância entre dois pontos e ponto médio"
+     "t": "Iezzi, G. Fundamentos de Matemática Elementar, vol. 7 (Geometria Analítica), Atual, capítulo sobre o ponto: distância entre dois pontos e ponto médio"
     },
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 3, Ática, capítulo sobre ponto, distância entre dois pontos e ponto médio"
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulo sobre o ponto: distância entre dois pontos e ponto médio"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G. Fundamentos de Matemática Elementar, vol. 7 (Geometria Analítica), Atual, capítulo sobre ponto, distância entre dois pontos e ponto médio"
+     "t": "Dante, L. R. Matemática: contexto & aplicações, vol. 3, Ática, capítulo sobre o ponto: distância entre dois pontos e ponto médio"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 3, Moderna, capítulo sobre o ponto: distância entre dois pontos e ponto médio"
     }
    ],
-   "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 3, capítulo sobre o ponto (distância e ponto médio).",
+   "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 7 (Geometria Analítica), capítulo sobre o ponto (distância, ponto médio e baricentro).",
    "video": "",
    "id": 165,
    "missao": {
@@ -576,7 +649,7 @@
   {
    "t": "Equações da reta",
    "tema": "Geometria analítica",
-   "min": 20,
+   "min": 26,
    "intro": "Toda vez que uma grandeza cresce em ritmo constante, como o preço de uma corrida de táxi ou a conta de luz, o gráfico é uma reta. Aprender a escrever a equação dessa reta é aprender a prever valores.",
    "secoes": [
     {
@@ -601,7 +674,7 @@
      "p": [
       "Isolando \\(y\\), obtemos a forma reduzida \\(y = mx + n\\). Nela, \\(m\\) é a inclinação e \\(n\\), o coeficiente linear, é onde a reta corta o eixo \\(y\\) (basta fazer \\(x = 0\\)). Em \\(y = 2x + 1\\), a reta corta o eixo \\(y\\) em \\((0, 1)\\). Para achar onde corta o eixo \\(x\\), faça \\(y = 0\\): \\(2x + 1 = 0\\), logo \\(x = -\\frac{1}{2}\\).",
       "Passando tudo para um lado, temos a forma geral \\(ax + by + c = 0\\), com \\(a\\) e \\(b\\) não ambos nulos. Ela tem a vantagem de incluir as retas verticais, como \\(x - 3 = 0\\). Para voltar à reduzida, isole \\(y\\): de \\(3x + 2y - 6 = 0\\) vem \\(y = -\\frac{3}{2}x + 3\\). Assim, \\(m = -\\frac{a}{b}\\) e \\(n = -\\frac{c}{b}\\) quando \\(b \\ne 0\\).",
-      "Qual forma usar? A reduzida é ótima para ler inclinação e desenhar o gráfico. A geral é a preferida para calcular distâncias e para resolver sistemas, como você vai ver na próxima aula. Saber passar de uma para a outra é obrigatório.",
+      "Qual forma usar? A reduzida é ótima para ler inclinação e desenhar o gráfico. A geral é a preferida para calcular distâncias e para resolver sistemas, como você vai ver no próximo conteúdo. Saber passar de uma para a outra é obrigatório.",
       "Existe ainda a forma segmentária, \\(\\frac{x}{p} + \\frac{y}{q} = 1\\), em que \\(p\\) e \\(q\\) são os pontos onde a reta corta os eixos \\(x\\) e \\(y\\). Ela é útil quando o problema fala em “a reta corta os eixos em 4 e em 2”: basta escrever \\(\\frac{x}{4} + \\frac{y}{2} = 1\\), que, multiplicando tudo por 4, vira \\(x + 2y - 4 = 0\\). Você não precisa decorá-la, mas reconhecer ajuda a ganhar tempo."
      ]
     },
@@ -611,6 +684,23 @@
       "Uma corrida de táxi custa 5,00 reais de bandeirada mais 3,00 reais por quilômetro. O preço é \\(P = 3d + 5\\): uma reta com \\(m = 3\\) (o preço por km) e \\(n = 5\\) (o valor fixo). Qualquer situação com “valor fixo mais valor por unidade” é uma reta, e o ENEM adora esse tipo de questão.",
       "Também dá para fazer o caminho inverso: achar a reta a partir de dados. Se uma conta de luz de \\(100\\,\\mathrm{kWh}\\) custa 80 reais e uma de \\(250\\,\\mathrm{kWh}\\) custa 170 reais, e a relação é linear, a inclinação é \\(\\frac{170 - 80}{250 - 100} = 0{,}6\\) real por kWh. Com o ponto \\((100, 80)\\), sai \\(C = 0{,}6x + 20\\): a taxa fixa é de 20 reais.",
       "Por fim, a inclinação ajuda a decidir se três pontos estão alinhados: basta que a inclinação entre o primeiro e o segundo seja igual à inclinação entre o segundo e o terceiro. É um jeito rápido de verificar se três paradas de ônibus estão sobre a mesma avenida reta."
+     ]
+    },
+    {
+     "h": "Retas especiais e leitura de gráfico",
+     "p": [
+      "Algumas retas têm equação tão curta que confundem. A reta \\(y = 3\\) é horizontal: todos os seus pontos têm ordenada 3, qualquer que seja \\(x\\), e seu coeficiente angular é 0. A reta \\(x = -2\\) é vertical: todos os pontos têm abscissa \\(-2\\); ela não é gráfico de função e não tem \\(m\\). O próprio eixo \\(x\\) tem equação \\(y = 0\\), e o eixo \\(y\\), \\(x = 0\\). Uma reta que passa pela origem tem \\(n = 0\\), ou seja, \\(y = mx\\). As bissetrizes dos quadrantes são \\(y = x\\) e \\(y = -x\\).",
+      "Muitas questões dão só o desenho da reta. O caminho é sempre o mesmo: leia \\(n\\) onde ela corta o eixo \\(y\\), escolha um segundo ponto de coordenadas inteiras e calcule \\(m\\). Se a reta corta os eixos em \\((0, 4)\\) e \\((6, 0)\\), então \\(m = \\frac{0 - 4}{6 - 0} = -\\frac{2}{3}\\) e \\(y = -\\frac{2}{3}x + 4\\). Confira pela forma segmentária: \\(\\frac{x}{6} + \\frac{y}{4} = 1\\), multiplicada por 12, dá \\(2x + 3y - 12 = 0\\), a mesma reta.",
+      "Em problemas com contexto, dê nome às coisas antes de calcular. O coeficiente angular é sempre uma <b>taxa</b>: reais por quilômetro, litros por minuto, graus por hora; sua unidade é a unidade de \\(y\\) dividida pela de \\(x\\). O coeficiente linear é o <b>valor inicial</b>, quando \\(x = 0\\). Uma caixa-d'água com 1000 L que perde 25 L por minuto segue \\(V = 1000 - 25t\\): \\(m = -25\\,\\mathrm{L/min}\\) (negativo, porque esvazia) e \\(n = 1000\\,\\mathrm{L}\\). Ela fica vazia quando \\(V = 0\\), em \\(t = 40\\,\\mathrm{min}\\), que é justamente onde a reta corta o eixo horizontal.",
+      "Quando a questão compara duas situações lineares, como dois planos de celular ou duas locadoras, cada uma vira uma reta, e o ponto onde elas se cruzam é o empate. Antes dele, é mais barato o plano de menor valor fixo; depois, o de menor taxa. Para achar o empate, iguale as duas expressões e resolva: é o mesmo sistema que você vai usar no próximo conteúdo para achar o ponto de encontro de duas retas."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, a reta aparece muitas vezes disfarçada de função afim: tarifa de táxi, plano de celular, conta de água, crescimento de uma planta, com um gráfico para ler ou dois pontos para montar a relação. A pergunta típica é prever um valor ou comparar dois planos. FUVEST, UNICAMP, UNESP e as escolas militares cobram a equação a partir de dois pontos, a passagem entre as formas geral e reduzida, o ângulo de inclinação via \\(\\operatorname{tg}\\alpha\\) e o valor de um parâmetro para que três pontos fiquem alinhados.",
+      "As pegadinhas: inverter a fração de \\(m\\) (\\(\\Delta x/\\Delta y\\)), subtrair os pontos em ordens diferentes no numerador e no denominador, ler \\(n\\) como o ponto onde a reta corta o eixo \\(x\\), trocar o sinal ao isolar \\(y\\) na forma geral e esquecer que a reta vertical não tem coeficiente angular. O hábito que salva: depois de achar a equação, substitua os dois pontos dados nela. Se algum não satisfizer, há erro de conta.",
+      "<b>Resumo para revisar</b>: \\(m = \\Delta y/\\Delta x = \\operatorname{tg}\\alpha\\); \\(m \\gt 0\\) sobe, \\(m \\lt 0\\) desce, \\(m = 0\\) é horizontal e a vertical não tem \\(m\\). Equação fundamental: \\(y - y_0 = m(x - x_0)\\). Reduzida: \\(y = mx + n\\), com \\(n\\) no eixo \\(y\\). Geral: \\(ax + by + c = 0\\), com \\(m = -a/b\\). Segmentária: \\(x/p + y/q = 1\\). Em contexto, \\(m\\) é a taxa e \\(n\\) o valor inicial. Três pontos alinhados: mesma inclinação entre os pares."
      ]
     }
    ],
@@ -630,6 +720,10 @@
     {
      "f": "\\[ax+by+c=0,\\qquad m=-\\frac{a}{b}\\ (b\\ne 0)\\]",
      "d": "forma geral, que inclui retas verticais"
+    },
+    {
+     "f": "\\[\\frac{x}{p}+\\frac{y}{q}=1\\]",
+     "d": "forma segmentária: a reta corta os eixos em \\((p, 0)\\) e \\((0, q)\\)"
     }
    ],
    "exemplos": [
@@ -649,7 +743,8 @@
    "erros": [
     "Inverter a fração do coeficiente angular: \\(m\\) é \\(\\frac{\\Delta y}{\\Delta x}\\), não \\(\\frac{\\Delta x}{\\Delta y}\\).",
     "Misturar a ordem dos pontos: se em cima você fez \\(y_B - y_A\\), embaixo tem de ser \\(x_B - x_A\\), na mesma ordem.",
-    "Ler a forma geral como se fosse reduzida: em \\(2x - y + 5 = 0\\), a inclinação é \\(2\\), mas em \\(2x + 4y - 1 = 0\\) é \\(-\\frac{2}{4} = -\\frac{1}{2}\\), não \\(2\\)."
+    "Ler a forma geral como se fosse reduzida: em \\(2x - y + 5 = 0\\), a inclinação é \\(2\\), mas em \\(2x + 4y - 1 = 0\\) é \\(-\\frac{2}{4} = -\\frac{1}{2}\\), não \\(2\\).",
+    "Confundir \\(y = 3\\) (reta horizontal, \\(m = 0\\)) com \\(x = 3\\) (reta vertical, sem coeficiente angular)."
    ],
    "exercicios": [
     {
@@ -711,7 +806,7 @@
       "v": [
        128
       ],
-      "u": "R$",
+      "u": "reais",
       "dica": "valor da conta em reais"
      }
     },
@@ -726,6 +821,45 @@
       ],
       "u": "",
       "dica": "valor de k"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Na reta \\(y = 3x - 12\\), qual é o coeficiente linear e em que valor de \\(x\\) ela corta o eixo \\(x\\)?",
+     "r": "\\(n = -12\\). No eixo \\(x\\), \\(y = 0\\): \\(3x - 12 = 0\\), \\(x = 4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -12,
+       4
+      ],
+      "u": "",
+      "dica": "n e o x do corte no eixo x; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma reta corta o eixo \\(x\\) em \\((4, 0)\\) e o eixo \\(y\\) em \\((0, 6)\\). Escreva sua equação reduzida.",
+     "r": "\\(n = 6\\) e \\(m = \\frac{6 - 0}{0 - 4} = -\\frac{3}{2}\\). Logo \\(y = -\\frac{3}{2}x + 6\\). Conferindo com \\((4, 0)\\): \\(-6 + 6 = 0\\).",
+     "gab": {
+      "t": "expr",
+      "v": "-3/2*x+6",
+      "var": "x",
+      "dica": "y em função de x"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) O plano A de uma operadora cobra 30,00 reais fixos mais 0,50 real por minuto; o plano B cobra 50,00 reais fixos mais 0,25 real por minuto. Com quantos minutos os dois custam o mesmo e quanto custam? Acima disso, qual compensa?",
+     "r": "\\(A = 30 + 0{,}5t\\) e \\(B = 50 + 0{,}25t\\). Igualando: \\(0{,}25t = 20\\), \\(t = 80\\,\\mathrm{min}\\), com custo \\(30 + 40 = 70\\) reais. Acima de 80 min compensa o B, que tem a menor taxa (a reta menos inclinada).",
+     "gab": {
+      "t": "num",
+      "v": [
+       80,
+       70
+      ],
+      "u": "",
+      "dica": "minutos do empate e valor em reais; sep. por ;"
      }
     }
    ],
@@ -823,15 +957,19 @@
    "refs": [
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulo sobre equações da reta e coeficiente angular"
+     "t": "Iezzi, G. Fundamentos de Matemática Elementar, vol. 7 (Geometria Analítica), Atual, capítulo sobre o estudo da reta (coeficiente angular e equações)"
     },
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 3, Ática, capítulo sobre equações da reta e coeficiente angular"
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulo sobre o estudo da reta (coeficiente angular e equações)"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G. Fundamentos de Matemática Elementar, vol. 7 (Geometria Analítica), Atual, capítulo sobre equações da reta e coeficiente angular"
+     "t": "Dante, L. R. Matemática: contexto & aplicações, vol. 3, Ática, capítulo sobre o estudo da reta (coeficiente angular e equações)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 3, Moderna, capítulo sobre o estudo da reta (coeficiente angular e equações)"
     }
    ],
    "le": "Dante, Matemática: contexto e aplicações, vol. 3, capítulo sobre a reta (coeficiente angular e equações).",
@@ -1133,7 +1271,7 @@
   {
    "t": "Posições relativas e distância de ponto a reta",
    "tema": "Geometria analítica",
-   "min": 22,
+   "min": 28,
    "intro": "Duas ruas retas podem nunca se encontrar, cruzar em ângulo qualquer ou formar uma esquina perfeita. A geometria analítica decide isso só olhando as equações, e ainda mede a menor distância de um ponto até uma reta.",
    "secoes": [
     {
@@ -1170,6 +1308,23 @@
       "Outra aplicação clássica é a altura de um triângulo. A altura relativa a um lado é a distância do vértice oposto até a reta desse lado. Multiplicando pela base e dividindo por 2, você tem a área do triângulo sem precisar de régua.",
       "Em mapas, essa conta resolve problemas como “a que distância da linha de transmissão fica a escola?” ou “o farol alcança o barco que navega em linha reta?”. Quando a questão fala em menor distância até uma estrada, um rio ou um muro reto, pense logo em perpendicular."
      ]
+    },
+    {
+     "h": "Ângulo entre retas, área de triângulo e alinhamento",
+     "p": [
+      "Quando duas retas são concorrentes, mas não perpendiculares, a prova pode pedir o ângulo agudo \\(\\theta\\) entre elas. Ele sai das inclinações: \\(\\operatorname{tg}\\theta = \\left|\\frac{m_1 - m_2}{1 + m_1 m_2}\\right|\\). A fórmula é a tangente da diferença entre os ângulos que cada reta faz com o eixo \\(x\\); o módulo garante o ângulo agudo. Com \\(m_1 = 3\\) e \\(m_2 = \\frac{1}{2}\\): \\(\\operatorname{tg}\\theta = \\frac{3 - 0{,}5}{1 + 1{,}5} = 1\\), logo \\(\\theta = 45^\\circ\\). Se \\(m_1 m_2 = -1\\), o denominador zera: é o caso das perpendiculares, com \\(90^\\circ\\).",
+      "A área de um triângulo dado pelos vértices tem uma fórmula direta. Monte o determinante com as coordenadas e uma coluna de 1 e divida o módulo por 2: \\[S = \\frac{|D|}{2},\\qquad D = \\begin{vmatrix} x_A & y_A & 1\\\\ x_B & y_B & 1\\\\ x_C & y_C & 1 \\end{vmatrix}\\] Com \\(A(1, 1)\\), \\(B(5, 2)\\) e \\(C(2, 6)\\): \\(D = 1(2 - 6) + 5(6 - 1) + 2(1 - 2) = -4 + 25 - 2 = 19\\), e \\(S = 9{,}5\\). Dá para conferir pelo caminho da seção anterior: a reta \\(AB\\) é \\(x - 4y + 3 = 0\\), a altura relativa a ela é \\(\\frac{|2 - 24 + 3|}{\\sqrt{17}} = \\frac{19}{\\sqrt{17}}\\) e a base mede \\(\\sqrt{17}\\). Base vezes altura sobre 2 dá os mesmos 9,5.",
+      "Se \\(D = 0\\), o triângulo achatou: os três pontos estão <b>alinhados</b>. Essa condição de alinhamento por determinante equivale a ter a mesma inclinação entre os pares de pontos, e é a melhor saída quando um dos pares está na vertical (sem coeficiente angular) ou quando um ponto tem parâmetro, como \\((k, 2k)\\): basta impor \\(D = 0\\) e resolver. Para polígonos de mais lados, divida a figura em triângulos e some as áreas.",
+      "A mesma ideia dá a equação da reta por dois pontos: troque o terceiro ponto por \\((x, y)\\) e iguale o determinante a zero. Os pontos \\((x, y)\\) que zeram o determinante são exatamente os que estão alinhados com os dois dados, ou seja, os pontos da reta. Se você preferir o caminho de \\(m\\) e da equação fundamental, o resultado é o mesmo."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Posição relativa de retas aparece no ENEM quase sempre em contexto de mapa ou de planta: ruas paralelas, um cruzamento, a menor distância de uma casa até uma estrada, ou dois planos de tarifa cujas retas se cruzam. FUVEST, UNICAMP, UNESP e as escolas militares pedem a reta perpendicular por um ponto, o pé da perpendicular, a distância de ponto a reta, a distância entre paralelas, a área de um triângulo por coordenadas e o ângulo entre duas retas, muitas vezes tudo na mesma questão.",
+      "As pegadinhas: usar \\(\\frac{1}{m}\\) ou \\(-m\\) em vez de \\(-\\frac{1}{m}\\) na perpendicular; aplicar a fórmula da distância com a reta na forma reduzida; calcular a distância entre paralelas com \\(a\\) e \\(b\\) diferentes nas duas equações (é preciso igualá-los antes, multiplicando ou dividindo uma delas); esquecer o módulo ou a divisão por 2 na área. O hábito: antes de usar qualquer fórmula, passe todas as retas para a forma geral \\(ax + by + c = 0\\) e anote \\(a\\), \\(b\\) e \\(c\\) separados.",
+      "<b>Resumo para revisar</b>: mesma inclinação e \\(n\\) diferente, paralelas; mesma reta, coincidentes; inclinações diferentes, concorrentes. Perpendiculares: \\(m_1 m_2 = -1\\). Ponto de encontro: resolva o sistema. Distância de ponto a reta: \\(\\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}\\). Entre paralelas: \\(\\frac{|c_1 - c_2|}{\\sqrt{a^2 + b^2}}\\), com os mesmos \\(a\\) e \\(b\\). Ângulo agudo: \\(\\operatorname{tg}\\theta = \\left|\\frac{m_1 - m_2}{1 + m_1 m_2}\\right|\\). Área: \\(\\frac{|D|}{2}\\); \\(D = 0\\) indica pontos alinhados."
+     ]
     }
    ],
    "formulas": [
@@ -1184,6 +1339,14 @@
     {
      "f": "\\[d_{r,s}=\\frac{|c_1-c_2|}{\\sqrt{a^2+b^2}}\\]",
      "d": "distância entre as paralelas \\(ax + by + c_1 = 0\\) e \\(ax + by + c_2 = 0\\)"
+    },
+    {
+     "f": "\\[\\operatorname{tg}\\theta=\\left|\\frac{m_1-m_2}{1+m_1m_2}\\right|\\]",
+     "d": "ângulo agudo entre duas retas concorrentes não perpendiculares"
+    },
+    {
+     "f": "\\[S=\\frac{|D|}{2},\\qquad D=\\begin{vmatrix} x_A & y_A & 1\\\\ x_B & y_B & 1\\\\ x_C & y_C & 1\\end{vmatrix}\\]",
+     "d": "área do triângulo \\(ABC\\); \\(D = 0\\) quando os três pontos estão alinhados"
     }
    ],
    "exemplos": [
@@ -1203,7 +1366,8 @@
    "erros": [
     "Esquecer o sinal na condição de perpendicularismo: o inverso de \\(2\\) com sinal trocado é \\(-\\frac{1}{2}\\), não \\(\\frac{1}{2}\\) nem \\(-2\\).",
     "Usar a fórmula da distância com a reta na forma reduzida: \\(y = 2x + 1\\) precisa virar \\(2x - y + 1 = 0\\) antes.",
-    "Esquecer o módulo e dar distância negativa."
+    "Esquecer o módulo e dar distância negativa.",
+    "Calcular a distância entre \\(3x + 4y - 5 = 0\\) e \\(6x + 8y + 2 = 0\\) sem antes dividir a segunda por 2: a fórmula \\(\\frac{|c_1 - c_2|}{\\sqrt{a^2 + b^2}}\\) só vale com os mesmos \\(a\\) e \\(b\\) nas duas."
    ],
    "exercicios": [
     {
@@ -1283,6 +1447,46 @@
       ],
       "u": "",
       "dica": "distância entre as retas"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule a distância do ponto \\(P(2, 3)\\) à reta \\(4x - 3y + 6 = 0\\).",
+     "r": "\\(d = \\frac{|4 \\cdot 2 - 3 \\cdot 3 + 6|}{\\sqrt{16 + 9}} = \\frac{5}{5} = 1\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1
+      ],
+      "u": "",
+      "dica": "distância"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule a área do triângulo de vértices \\(A(0, 1)\\), \\(B(4, 3)\\) e \\(C(2, 6)\\).",
+     "r": "\\(D = 0(3 - 6) + 4(6 - 1) + 2(1 - 3) = 0 + 20 - 4 = 16\\). Área \\(= \\frac{|16|}{2} = 8\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       8
+      ],
+      "u": "",
+      "dica": "área"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Para que valores de \\(k\\) os pontos \\(A(1, 2)\\), \\(B(3, k)\\) e \\(C(k, 8)\\) estão alinhados?",
+     "r": "Impondo \\(D = 0\\): \\(1(k - 8) + 3(8 - 2) + k(2 - k) = 0\\), ou seja, \\(-k^2 + 3k + 10 = 0\\), \\(k^2 - 3k - 10 = 0\\), com raízes \\(k = 5\\) e \\(k = -2\\). Conferindo \\(k = 5\\): \\(A(1, 2)\\), \\(B(3, 5)\\), \\(C(5, 8)\\) têm inclinação \\(\\frac{3}{2}\\) entre os pares. Com \\(k = -2\\): \\(B(3, -2)\\) e \\(C(-2, 8)\\), inclinação \\(-2\\) entre os pares.",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       -2
+      ],
+      "u": "",
+      "dica": "os dois valores de k; sep. por ;"
      }
     }
    ],
@@ -1385,15 +1589,19 @@
    "refs": [
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulo sobre posições relativas de retas e distância de ponto a reta"
+     "t": "Iezzi, G. Fundamentos de Matemática Elementar, vol. 7 (Geometria Analítica), Atual, capítulo sobre o estudo da reta (posições relativas, distância de ponto a reta, ângulo entre retas e área de triângulo)"
     },
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 3, Ática, capítulo sobre posições relativas de retas e distância de ponto a reta"
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulo sobre o estudo da reta (posições relativas, distância de ponto a reta, ângulo entre retas e área de triângulo)"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G. Fundamentos de Matemática Elementar, vol. 7 (Geometria Analítica), Atual, capítulo sobre posições relativas de retas e distância de ponto a reta"
+     "t": "Dante, L. R. Matemática: contexto & aplicações, vol. 3, Ática, capítulo sobre o estudo da reta (posições relativas, distância de ponto a reta, ângulo entre retas e área de triângulo)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 3, Moderna, capítulo sobre o estudo da reta (posições relativas, distância de ponto a reta, ângulo entre retas e área de triângulo)"
     }
    ],
    "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 7, capítulos sobre posições relativas de retas e distância de ponto a reta.",
@@ -1643,7 +1851,7 @@
   {
    "t": "Circunferência",
    "tema": "Geometria analítica",
-   "min": 20,
+   "min": 26,
    "intro": "O alcance de uma antena de celular, a área molhada por um aspersor de jardim e o contorno de uma roda-gigante são circunferências. Com o centro e o raio, você escreve a equação e descobre quem está dentro ou fora.",
    "secoes": [
     {
@@ -1674,10 +1882,27 @@
     {
      "h": "Reta e circunferência",
      "p": [
-      "Uma reta pode cortar a circunferência em dois pontos (secante), tocar em um ponto só (tangente) ou passar longe (exterior). O teste mais rápido usa a aula anterior: calcule a distância do centro até a reta e compare com o raio. Distância menor que o raio, secante; igual, tangente; maior, exterior.",
+      "Uma reta pode cortar a circunferência em dois pontos (secante), tocar em um ponto só (tangente) ou passar longe (exterior). O teste mais rápido usa o conteúdo anterior: calcule a distância do centro até a reta e compare com o raio. Distância menor que o raio, secante; igual, tangente; maior, exterior.",
       "Exemplo: a circunferência \\(x^2 + y^2 = 4\\) tem centro na origem e raio 2. A reta \\(3x + 4y - 10 = 0\\) está a \\(\\frac{|-10|}{5} = 2\\) do centro, logo é tangente. Já a reta horizontal \\(y = 1\\) está a distância 1, menor que 2, e corta a circunferência em dois pontos, \\((\\pm\\sqrt{3}, 1)\\).",
       "A tangente tem uma propriedade bonita: ela é perpendicular ao raio no ponto de contato. É por isso que, numa curva de estrada circular, um carro que perde a aderência sai pela tangente, em linha reta, e não “para fora” na direção do raio.",
       "Se o problema pedir os pontos de encontro, e não só a posição, resolva o sistema entre a reta e a circunferência: isole uma variável na reta e substitua na circunferência. Cai numa equação do 2º grau, e o discriminante \\(\\Delta\\) conta a história: \\(\\Delta \\gt 0\\), dois pontos; \\(\\Delta = 0\\), um; \\(\\Delta \\lt 0\\), nenhum."
+     ]
+    },
+    {
+     "h": "Duas circunferências, regiões e reta tangente",
+     "p": [
+      "Duas circunferências de raios \\(r_1 \\ge r_2\\) se comparam pela distância \\(d\\) entre os centros. Se \\(d \\gt r_1 + r_2\\), são <b>exteriores</b>, sem ponto comum. Se \\(d = r_1 + r_2\\), são <b>tangentes externamente</b>: encostam por fora num ponto. Se \\(r_1 - r_2 \\lt d \\lt r_1 + r_2\\), são <b>secantes</b>, com dois pontos comuns. Se \\(d = r_1 - r_2\\), são <b>tangentes internamente</b>: uma dentro da outra, encostando por dentro. Se \\(d \\lt r_1 - r_2\\), uma é <b>interna</b> à outra, sem ponto comum; com \\(d = 0\\), são <b>concêntricas</b>.",
+      "Exemplo: \\(x^2 + y^2 = 9\\) (centro na origem, raio 3) e \\((x - 4)^2 + (y - 3)^2 = 4\\) (centro \\((4, 3)\\), raio 2). A distância entre os centros é \\(\\sqrt{16 + 9} = 5 = 3 + 2\\): tangentes externamente, como duas moedas encostadas na mesa. Se a segunda tivesse raio 1, a soma dos raios seria \\(4 \\lt 5\\) e elas ficariam separadas.",
+      "A equação descreve só a borda. A desigualdade \\((x - a)^2 + (y - b)^2 \\le r^2\\) descreve o <b>círculo</b> inteiro, borda e interior: é a área de cobertura da antena, a região molhada pelo aspersor. Com \\(\\gt\\), é a região de fora. As questões combinam isso com retas: os pontos com \\(x^2 + y^2 \\le 25\\) e \\(y \\ge 0\\) formam um semicírculo, de área \\(\\frac{25\\pi}{2}\\).",
+      "Para escrever a reta tangente num ponto \\(T\\) da circunferência, use que ela é perpendicular ao raio \\(CT\\): calcule a inclinação de \\(CT\\), tome o inverso com sinal trocado e use a equação fundamental. Em \\(x^2 + y^2 = 25\\), no ponto \\(T(3, 4)\\): \\(m_{CT} = \\frac{4}{3}\\), a tangente tem \\(m = -\\frac{3}{4}\\) e fica \\(y - 4 = -\\frac{3}{4}(x - 3)\\), ou \\(3x + 4y - 25 = 0\\). Conferindo: a distância da origem a essa reta é \\(\\frac{25}{5} = 5\\), igual ao raio."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "A circunferência aparece no ENEM em situações de alcance: antena de celular, sirene, irrigação circular, área de entrega, epicentro de terremoto. A pergunta costuma ser se um ponto está dentro ou fora, ou qual a área coberta. Na FUVEST, UNICAMP, UNESP e nas escolas militares, os pedidos típicos são centro e raio a partir da equação geral, a condição para a equação representar uma circunferência, a reta tangente num ponto, a posição relativa entre reta e circunferência ou entre duas circunferências e os pontos de interseção por sistema.",
+      "As pegadinhas: copiar o centro com o sinal que aparece na equação (em \\((x + 2)^2\\), a abscissa do centro é \\(-2\\)), dar \\(r^2\\) como raio, completar o quadrado de um lado só e aceitar como circunferência uma equação com coeficientes diferentes em \\(x^2\\) e \\(y^2\\), com termo em \\(xy\\) ou com \\(r^2\\) negativo. O hábito: assim que encontrar centro e raio, teste um ponto fácil, como \\((a + r, b)\\), na equação original. Se não der certo, revise o completamento de quadrados.",
+      "<b>Resumo para revisar</b>: reduzida \\((x - a)^2 + (y - b)^2 = r^2\\), centro \\((a, b)\\) com os sinais trocados em relação aos que aparecem nos parênteses. Geral \\(x^2 + y^2 + Dx + Ey + F = 0\\): centro \\(\\left(-\\frac{D}{2}, -\\frac{E}{2}\\right)\\) e \\(r^2 = a^2 + b^2 - F\\), que precisa ser positivo. Ponto: compare a distância ao centro com \\(r\\). Reta: compare \\(d_{C,s}\\) com \\(r\\). Duas circunferências: compare a distância entre os centros com \\(r_1 + r_2\\) e \\(r_1 - r_2\\). A tangente é perpendicular ao raio no ponto de contato."
      ]
     }
    ],
@@ -1693,6 +1918,10 @@
     {
      "f": "\\[d_{C,s}\\lt r:\\ \\text{secante};\\quad d_{C,s}=r:\\ \\text{tangente};\\quad d_{C,s}\\gt r:\\ \\text{exterior}\\]",
      "d": "posição de uma reta \\(s\\) comparando a distância do centro com o raio"
+    },
+    {
+     "f": "\\[d=r_1+r_2:\\ \\text{tangentes externas};\\qquad d=r_1-r_2:\\ \\text{tangentes internas}\\]",
+     "d": "posição de duas circunferências pela distância \\(d\\) entre os centros (\\(r_1 \\ge r_2\\)); entre esses valores, secantes"
     }
    ],
    "exemplos": [
@@ -1712,7 +1941,8 @@
    "erros": [
     "Errar o sinal do centro: em \\((x + 1)^2 + (y - 5)^2 = 16\\), o centro é \\((-1, 5)\\), não \\((1, -5)\\).",
     "Dar \\(r^2\\) como raio: em \\((x-1)^2 + y^2 = 16\\), o raio é 4, não 16.",
-    "Completar quadrados de um lado só: o que se soma à esquerda tem de ser somado também à direita."
+    "Completar quadrados de um lado só: o que se soma à esquerda tem de ser somado também à direita.",
+    "Comparar a distância entre os centros de duas circunferências só com a soma dos raios: se \\(d \\lt r_1 - r_2\\), uma está dentro da outra e também não há ponto comum."
    ],
    "exercicios": [
     {
@@ -1786,6 +2016,46 @@
      "r": "Centro = ponto médio: \\((4, 6)\\). Diâmetro: \\(\\sqrt{36 + 64} = 10\\), então \\(r = 5\\). Equação: \\((x - 4)^2 + (y - 6)^2 = 25\\).",
      "gab": {
       "t": "aberta"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma circunferência tem centro \\((3, -1)\\) e passa pelo ponto \\((7, 2)\\). Qual é o raio?",
+     "r": "O raio é a distância do centro ao ponto: \\(\\sqrt{4^2 + 3^2} = 5\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5
+      ],
+      "u": "",
+      "dica": "raio"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Qual é a posição relativa das circunferências \\(x^2 + y^2 = 16\\) e \\((x - 6)^2 + (y - 8)^2 = 36\\)?",
+     "r": "Centros \\((0, 0)\\) e \\((6, 8)\\), raios 4 e 6. Distância entre os centros: \\(\\sqrt{36 + 64} = 10 = 4 + 6\\). São tangentes externamente.",
+     "gab": {
+      "t": "txt",
+      "v": [
+       "tangentes externamente",
+       "tangentes externas",
+       "tangente externa",
+       "tangentes exteriormente",
+       "tangentes por fora"
+      ],
+      "dica": "posição relativa (ex.: secantes, tangentes internamente…)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Escreva, na forma reduzida, a equação da reta tangente à circunferência \\((x - 1)^2 + (y - 2)^2 = 25\\) no ponto \\(T(4, 6)\\).",
+     "r": "Primeiro confira que \\(T\\) está na curva: \\(9 + 16 = 25\\). O raio \\(CT\\) vai de \\((1, 2)\\) a \\((4, 6)\\): \\(m_{CT} = \\frac{4}{3}\\). A tangente é perpendicular: \\(m = -\\frac{3}{4}\\). Então \\(y - 6 = -\\frac{3}{4}(x - 4)\\), ou \\(y = -\\frac{3}{4}x + 9\\) (forma geral \\(3x + 4y - 36 = 0\\)). Conferindo: a distância do centro a ela é \\(\\frac{|3 + 8 - 36|}{5} = 5\\), o raio.",
+     "gab": {
+      "t": "expr",
+      "v": "-3/4*x+9",
+      "var": "x",
+      "dica": "y em função de x"
      }
     }
    ],
@@ -1888,15 +2158,19 @@
    "refs": [
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulo sobre circunferência"
+     "t": "Iezzi, G. Fundamentos de Matemática Elementar, vol. 7 (Geometria Analítica), Atual, capítulo sobre a circunferência"
     },
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 3, Ática, capítulo sobre circunferência"
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulo sobre a circunferência"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G. Fundamentos de Matemática Elementar, vol. 7 (Geometria Analítica), Atual, capítulo sobre circunferência"
+     "t": "Dante, L. R. Matemática: contexto & aplicações, vol. 3, Ática, capítulo sobre a circunferência"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 3, Moderna, capítulo sobre a circunferência"
     }
    ],
    "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 3, capítulo sobre a circunferência.",
@@ -2199,7 +2473,7 @@
   {
    "t": "Cônicas: elipse, hipérbole e parábola",
    "tema": "Cônicas",
-   "min": 24,
+   "min": 30,
    "intro": "A órbita da Terra é uma elipse, a antena parabólica tem esse nome por causa da parábola e alguns sistemas de navegação usam hipérboles. As três curvas nascem do mesmo cone e cabem em equações parecidas.",
    "secoes": [
     {
@@ -2235,6 +2509,23 @@
       "Sua propriedade mais famosa é a de reflexão: todo raio que chega paralelo ao eixo bate na parábola e é refletido direto para o foco. É por isso que a antena parabólica tem o receptor no foco, que fornos solares concentram calor num ponto e que faróis de carro, com a lâmpada no foco, mandam um feixe paralelo para frente.",
       "Exemplo de antena: um prato de 80 cm de diâmetro e 10 cm de profundidade. Com o vértice na origem, a borda passa por \\((40, 10)\\). Então \\(40^2 = 4p \\cdot 10\\), ou \\(1600 = 40p\\), e \\(p = 40\\,\\mathrm{cm}\\). O receptor deve ficar a 40 cm do fundo do prato, sobre o eixo."
      ]
+    },
+    {
+     "h": "Outras posições e como reconhecer cada cônica",
+     "p": [
+      "A parábola \\(x^2 = 4py\\) abre para cima quando \\(p \\gt 0\\) e para baixo quando \\(p \\lt 0\\). Trocando os papéis de \\(x\\) e \\(y\\), a parábola \\(y^2 = 4px\\) tem eixo horizontal: abre para a direita (\\(p \\gt 0\\)) ou para a esquerda (\\(p \\lt 0\\)), com foco \\((p, 0)\\) e diretriz \\(x = -p\\). Regra prática: a variável que <b>não</b> está ao quadrado indica o eixo de simetria e o lado para onde a curva abre. Em \\(y^2 = -8x\\), \\(4p = -8\\), \\(p = -2\\): foco \\((-2, 0)\\), diretriz \\(x = 2\\), abertura para a esquerda.",
+      "Se o centro (ou o vértice) sai da origem e vai para \\((h, k)\\), troque \\(x\\) por \\(x - h\\) e \\(y\\) por \\(y - k\\), como na circunferência. A elipse \\(\\frac{(x - 2)^2}{25} + \\frac{(y + 1)^2}{9} = 1\\) tem centro \\((2, -1)\\), \\(a = 5\\), \\(b = 3\\) e \\(c = 4\\); os focos ficam 4 unidades para cada lado do centro, na horizontal: \\((-2, -1)\\) e \\((6, -1)\\). Os valores de \\(a\\), \\(b\\), \\(c\\) e da excentricidade não mudam com a translação; só a posição muda.",
+      "Diante de uma equação, olhe os termos do 2º grau. Com \\(x^2\\) e \\(y^2\\) de <b>mesmo</b> coeficiente, é circunferência. Coeficientes <b>diferentes</b>, mas de mesmo sinal: elipse. Sinais <b>opostos</b>: hipérbole. Só uma das variáveis ao quadrado: parábola. Exemplo: em \\(4x^2 + 9y^2 = 36\\), divida tudo por 36 e chegue a \\(\\frac{x^2}{9} + \\frac{y^2}{4} = 1\\), uma elipse com \\(a = 3\\), \\(b = 2\\) e \\(c = \\sqrt{5}\\). Dividir pelo termo independente para chegar ao “igual a 1” é o primeiro passo em quase toda questão de elipse e hipérbole.",
+      "Um caso que aparece bastante é a <b>hipérbole equilátera</b>, com \\(a = b\\): as assíntotas ficam \\(y = \\pm x\\), perpendiculares entre si, e a excentricidade vale \\(\\sqrt{2}\\). Girada de \\(45^\\circ\\), ela vira o gráfico de \\(xy = k\\), a curva das grandezas inversamente proporcionais, como velocidade e tempo numa viagem de distância fixa, ou pressão e volume de um gás a temperatura constante."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "As cônicas aparecem menos no ENEM, e quase sempre pela parábola (função quadrática, antena parabólica, farol, trajetória de uma bola) ou pela elipse em contexto de astronomia, como órbitas de planetas e cometas. Na FUVEST, UNICAMP, UNESP e principalmente nas escolas militares, cai a parte algébrica: identificar a cônica pela equação, achar focos, eixos, excentricidade e assíntotas, foco e diretriz da parábola, às vezes com o centro fora da origem.",
+      "As pegadinhas: usar \\(a^2 = b^2 + c^2\\) na hipérbole (lá é \\(c^2 = a^2 + b^2\\)); supor que o número embaixo de \\(x^2\\) é sempre \\(a^2\\); dar \\(4p\\) como distância do vértice ao foco; montar as assíntotas com \\(b^2/a^2\\) em vez de \\(b/a\\); ler \\(a\\) e \\(b\\) antes de dividir a equação pelo termo independente. O hábito: antes de qualquer conta, deixe a equação na forma “igual a 1”, anote \\(a\\), \\(b\\) e \\(c\\) e diga em qual eixo estão os focos.",
+      "<b>Resumo para revisar</b>: elipse, \\(PF_1 + PF_2 = 2a\\), \\(\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1\\), \\(a^2 = b^2 + c^2\\), \\(0 \\lt e \\lt 1\\), focos no eixo do maior denominador. Hipérbole, \\(|PF_1 - PF_2| = 2a\\), \\(\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1\\), \\(c^2 = a^2 + b^2\\), \\(e \\gt 1\\), assíntotas \\(y = \\pm\\frac{b}{a}x\\). Parábola, distância ao foco igual à distância à diretriz: \\(x^2 = 4py\\) tem foco \\((0, p)\\) e diretriz \\(y = -p\\); \\(y^2 = 4px\\) abre para o lado. Centro em \\((h, k)\\): troque \\(x\\) por \\(x - h\\) e \\(y\\) por \\(y - k\\)."
+     ]
     }
    ],
    "formulas": [
@@ -2253,6 +2544,14 @@
     {
      "f": "\\[e=\\frac{c}{a}\\]",
      "d": "excentricidade: na elipse fica entre 0 e 1; na hipérbole é maior que 1"
+    },
+    {
+     "f": "\\[y^2=4px\\]",
+     "d": "parábola de eixo horizontal: foco \\((p, 0)\\) e diretriz \\(x = -p\\)"
+    },
+    {
+     "f": "\\[\\frac{(x-h)^2}{a^2}+\\frac{(y-k)^2}{b^2}=1\\]",
+     "d": "elipse com centro \\((h, k)\\) e eixo maior horizontal"
     }
    ],
    "exemplos": [
@@ -2272,7 +2571,8 @@
    "erros": [
     "Trocar as relações: na elipse \\(a^2 = b^2 + c^2\\) (o \\(a\\) é o maior); na hipérbole \\(c^2 = a^2 + b^2\\) (o \\(c\\) é o maior).",
     "Achar que o \\(a^2\\) da elipse é sempre o número embaixo de \\(x^2\\): em \\(\\frac{x^2}{9} + \\frac{y^2}{25} = 1\\), o eixo maior é vertical, com \\(a = 5\\), e os focos ficam no eixo \\(y\\).",
-    "Na parábola \\(x^2 = 4py\\), dar \\(4p\\) como distância ao foco: em \\(x^2 = 12y\\), o foco está em \\((0, 3)\\), não \\((0, 12)\\)."
+    "Na parábola \\(x^2 = 4py\\), dar \\(4p\\) como distância ao foco: em \\(x^2 = 12y\\), o foco está em \\((0, 3)\\), não \\((0, 12)\\).",
+    "Ler \\(a\\) e \\(b\\) de \\(4x^2 + 9y^2 = 36\\) direto dos coeficientes: primeiro divida por 36 para chegar a \\(\\frac{x^2}{9} + \\frac{y^2}{4} = 1\\); só então \\(a = 3\\) e \\(b = 2\\)."
    ],
    "exercicios": [
     {
@@ -2359,6 +2659,50 @@
       ],
       "u": "cm",
       "dica": "distância do foco ao fundo"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Dê o foco e a diretriz da parábola \\(y^2 = 8x\\).",
+     "r": "\\(4p = 8\\), \\(p = 2\\). Foco \\((2, 0)\\) e diretriz \\(x = -2\\); a parábola abre para a direita.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       -2
+      ],
+      "u": "",
+      "dica": "x do foco e x da diretriz; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Escreva \\(9x^2 + 25y^2 = 225\\) na forma reduzida e dê os focos e a excentricidade.",
+     "r": "Dividindo por 225: \\(\\frac{x^2}{25} + \\frac{y^2}{9} = 1\\). Então \\(a = 5\\), \\(b = 3\\), \\(c = \\sqrt{25 - 9} = 4\\). Focos \\((\\pm 4, 0)\\) e \\(e = \\frac{4}{5} = 0{,}8\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4,
+       -4,
+       0.8
+      ],
+      "u": "",
+      "dica": "abscissas dos dois focos e e; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Uma elipse tem centro \\((1, 2)\\), eixo maior horizontal de comprimento 10 e distância focal (distância entre os focos) igual a 8. Escreva sua equação e dê os focos.",
+     "r": "\\(2a = 10\\), \\(a = 5\\); \\(2c = 8\\), \\(c = 4\\); \\(b^2 = 25 - 16 = 9\\). Equação: \\(\\frac{(x - 1)^2}{25} + \\frac{(y - 2)^2}{9} = 1\\). Focos 4 unidades para cada lado do centro: \\((-3, 2)\\) e \\((5, 2)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       9,
+       -3,
+       5
+      ],
+      "u": "",
+      "dica": "b², x do foco da esquerda e x do foco da direita; sep. por ;"
      }
     }
    ],
@@ -2461,15 +2805,19 @@
    "refs": [
     {
      "tipo": "livro",
+     "t": "Iezzi, G. Fundamentos de Matemática Elementar, vol. 7 (Geometria Analítica), Atual, capítulo sobre cônicas (elipse, hipérbole e parábola)"
+    },
+    {
+     "tipo": "livro",
      "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulo sobre cônicas (elipse, hipérbole e parábola)"
     },
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 3, Ática, capítulo sobre cônicas (elipse, hipérbole e parábola)"
+     "t": "Dante, L. R. Matemática: contexto & aplicações, vol. 3, Ática, capítulo sobre cônicas (elipse, hipérbole e parábola)"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G. Fundamentos de Matemática Elementar, vol. 7 (Geometria Analítica), Atual, capítulo sobre cônicas (elipse, hipérbole e parábola)"
+     "t": "Paiva, M. Matemática, vol. 3, Moderna, capítulo sobre cônicas (elipse, hipérbole e parábola)"
     }
    ],
    "le": "Dante, Matemática: contexto e aplicações, vol. 3, capítulo sobre cônicas.",

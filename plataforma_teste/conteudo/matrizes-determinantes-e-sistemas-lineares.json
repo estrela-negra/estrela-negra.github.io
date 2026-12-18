@@ -6,7 +6,7 @@
    "t": "Matrizes: tipos e operações",
    "tema": "Matrizes",
    "min": 18,
-   "intro": "Toda vez que você organiza números em linhas e colunas, como no boletim, na tabela do campeonato ou no estoque de uma loja, está montando uma matriz. Nesta aula você aprende a ler, nomear e fazer contas com essas tabelas.",
+   "intro": "Toda vez que você organiza números em linhas e colunas, como no boletim, na tabela do campeonato ou no estoque de uma loja, está montando uma matriz. Neste conteúdo você aprende a ler, nomear e fazer contas com essas tabelas.",
    "secoes": [
     {
      "h": "Uma tabela que faz contas",
@@ -14,7 +14,8 @@
       "Imagine o boletim de três colegas, Ana, Bruno e Carla, com as notas dos quatro bimestres. Se você colocar cada aluno numa linha e cada bimestre numa coluna, ganha uma tabela com 3 linhas e 4 colunas. Em Matemática, essa tabela de números entre colchetes se chama <b>matriz</b>. O nome assusta, mas a ideia é a mesma de uma planilha: cada número tem um endereço.",
       "Dizemos que uma matriz com \\(m\\) linhas e \\(n\\) colunas tem <b>ordem</b> \\(m \\times n\\) (lê-se \\\"m por n\\\"). Primeiro vem sempre o número de linhas, depois o de colunas. O boletim do exemplo é uma matriz \\(3 \\times 4\\) e tem \\(3 \\cdot 4 = 12\\) elementos. Costumamos dar nomes com letras maiúsculas, como \\(A\\), \\(B\\) e \\(M\\).",
       "Cada elemento é indicado por uma letra minúscula com dois índices: \\(a_{ij}\\) é o número que está na linha \\(i\\) e na coluna \\(j\\). No boletim, \\(a_{23}\\) é a nota do Bruno (linha 2) no 3º bimestre (coluna 3). Uma dica para não trocar a ordem: pense em um prédio, onde você primeiro sobe até o andar (a linha) e depois anda até o apartamento (a coluna).",
-      "Às vezes a matriz vem descrita por uma regra, e não pela tabela pronta. Por exemplo, \\(A = (a_{ij})_{2\\times 3}\\) com \\(a_{ij} = 2i - j\\) quer dizer: para cada posição, troque \\(i\\) pelo número da linha e \\(j\\) pelo da coluna e faça a conta. Esse tipo de enunciado cai muito em prova, e o segredo é montar a matriz elemento por elemento, com calma."
+      "Às vezes a matriz vem descrita por uma regra, e não pela tabela pronta. Por exemplo, \\(A = (a_{ij})_{2\\times 3}\\) com \\(a_{ij} = 2i - j\\) quer dizer: para cada posição, troque \\(i\\) pelo número da linha e \\(j\\) pelo da coluna e faça a conta. Esse tipo de enunciado cai muito em prova, e o segredo é montar a matriz elemento por elemento, com calma.",
+      "Também é comum a regra vir por partes. Em \\(B = (b_{ij})_{3\\times 3}\\) com \\(b_{ij} = i + j\\) se \\(i \\ge j\\) e \\(b_{ij} = 0\\) se \\(i \\lt j\\), tudo acima da diagonal principal vale zero, e o resto sai da soma dos índices: a primeira linha fica \\(2, 0, 0\\), a segunda \\(3, 4, 0\\) e a terceira \\(4, 5, 6\\). Antes de calcular, descubra em quais posições vale cada caso. Numa matriz \\(3 \\times 3\\) há três posições com \\(i \\gt j\\) (\\(b_{21}\\), \\(b_{31}\\), \\(b_{32}\\)), três com \\(i = j\\) e três com \\(i \\lt j\\)."
      ]
     },
     {
@@ -22,14 +23,16 @@
      "p": [
       "Algumas matrizes aparecem tanto que ganharam nome. A <b>matriz linha</b> tem uma única linha (ordem \\(1 \\times n\\)), e a <b>matriz coluna</b> tem uma única coluna (ordem \\(m \\times 1\\)). A <b>matriz nula</b> tem todos os elementos iguais a zero. A <b>matriz quadrada</b> tem o mesmo número de linhas e colunas; uma matriz \\(3 \\times 3\\) é chamada de quadrada de ordem 3.",
       "Na matriz quadrada aparecem duas diagonais. A <b>diagonal principal</b> é formada pelos elementos com \\(i = j\\) (\\(a_{11}, a_{22}, a_{33}, \\dots\\)), descendo da esquerda para a direita. A <b>diagonal secundária</b> desce da direita para a esquerda; numa matriz de ordem \\(n\\), seus elementos têm \\(i + j = n + 1\\).",
-      "Uma matriz quadrada é <b>diagonal</b> quando tudo fora da diagonal principal é zero. Se, além disso, a diagonal principal só tem 1, ela é a <b>matriz identidade</b>, indicada por \\(I_n\\). A identidade faz, nas matrizes, o papel que o número 1 faz na multiplicação comum, como você vai ver na próxima aula. Quando só os elementos de um lado da diagonal são zero, a matriz é <b>triangular</b>.",
-      "Por fim, a <b>transposta</b> de \\(A\\), indicada por \\(A^t\\), é obtida trocando linhas por colunas: a primeira linha de \\(A\\) vira a primeira coluna de \\(A^t\\), e assim por diante. Se \\(A\\) é \\(2 \\times 3\\), então \\(A^t\\) é \\(3 \\times 2\\). Uma matriz quadrada que é igual à própria transposta (\\(A = A^t\\)) se chama <b>simétrica</b>: ela fica espelhada em relação à diagonal principal."
+      "Uma matriz quadrada é <b>diagonal</b> quando tudo fora da diagonal principal é zero. Se, além disso, a diagonal principal só tem 1, ela é a <b>matriz identidade</b>, indicada por \\(I_n\\). A identidade faz, nas matrizes, o papel que o número 1 faz na multiplicação comum, como você vai ver no próximo conteúdo. Quando só os elementos de um lado da diagonal são zero, a matriz é <b>triangular</b>.",
+      "Por fim, a <b>transposta</b> de \\(A\\), indicada por \\(A^t\\), é obtida trocando linhas por colunas: a primeira linha de \\(A\\) vira a primeira coluna de \\(A^t\\), e assim por diante. Se \\(A\\) é \\(2 \\times 3\\), então \\(A^t\\) é \\(3 \\times 2\\). Uma matriz quadrada que é igual à própria transposta (\\(A = A^t\\)) se chama <b>simétrica</b>: ela fica espelhada em relação à diagonal principal.",
+      "Duas definições completam a lista. O <b>traço</b> de uma matriz quadrada é a soma dos elementos da diagonal principal: em \\(\\begin{bmatrix}5&1\\\\2&-3\\end{bmatrix}\\), o traço é \\(5 + (-3) = 2\\). E uma matriz quadrada é <b>antissimétrica</b> quando \\(A^t = -A\\), isto é, \\(a_{ji} = -a_{ij}\\) em todas as posições. Na diagonal principal isso obriga \\(a_{ii} = -a_{ii}\\), e o único número igual ao próprio oposto é o zero: toda antissimétrica tem a diagonal principal nula. Um exemplo é \\(\\begin{bmatrix}0&4\\\\-4&0\\end{bmatrix}\\)."
      ]
     },
     {
      "h": "Igualdade, adição e subtração",
      "p": [
       "Duas matrizes são <b>iguais</b> quando têm a mesma ordem e os elementos de mesma posição são iguais. Isso é muito útil: uma igualdade entre matrizes \\(2 \\times 2\\) vira, na prática, quatro equações comuns. É assim que muitas questões escondem um sistema de equações dentro de uma matriz.",
+      "Veja um caso típico. Para que \\(\\begin{bmatrix}x + y&3\\\\2&x - y\\end{bmatrix} = \\begin{bmatrix}7&3\\\\2&1\\end{bmatrix}\\), as posições correspondentes dão \\(x + y = 7\\) e \\(x - y = 1\\); as outras duas, \\(3 = 3\\) e \\(2 = 2\\), já estão certas. Somando as equações, \\(2x = 8\\), então \\(x = 4\\) e \\(y = 3\\). Se alguma posição desse uma igualdade falsa, como \\(3 = 5\\), nenhum valor de \\(x\\) e \\(y\\) tornaria as matrizes iguais.",
       "Para <b>somar</b> duas matrizes, elas precisam ter a mesma ordem. Aí basta somar os elementos que ocupam a mesma posição. Pense em duas lojas de uma rede: se \\(J\\) guarda as vendas de janeiro e \\(F\\) as de fevereiro, organizadas do mesmo jeito, então \\(J + F\\) é a tabela de vendas do bimestre, posição por posição. A <b>subtração</b> funciona igual: \\(F - J\\) mostra quanto cada item cresceu ou caiu de um mês para o outro.",
       "A adição de matrizes herda as propriedades da adição de números: é comutativa (\\(A + B = B + A\\)), associativa e tem a matriz nula como elemento neutro. Toda matriz \\(A\\) tem uma <b>oposta</b> \\(-A\\), com todos os sinais trocados, e \\(A + (-A)\\) dá a matriz nula."
      ]
@@ -39,7 +42,16 @@
      "p": [
       "Multiplicar uma matriz por um número real \\(k\\) significa multiplicar <b>cada</b> elemento por \\(k\\). Se uma loja reajusta todos os preços de uma tabela em 10%, a nova tabela é \\(1{,}1 \\cdot P\\). Se você quer o dobro das quantidades de uma receita organizada em matriz, calcula \\(2R\\). Diferente da soma, aqui não há exigência de ordem: qualquer matriz pode ser multiplicada por qualquer número.",
       "Com soma e multiplicação por número, dá para resolver <b>equações matriciais</b> como \\(2X + A = B\\). O caminho é igual ao de uma equação do 1º grau: passe \\(A\\) para o outro lado (\\(2X = B - A\\)) e divida por 2 (\\(X = \\tfrac{1}{2}(B - A)\\)). A única diferença é que cada passo é feito elemento a elemento.",
-      "Duas propriedades da transposta fecham a aula: \\((A + B)^t = A^t + B^t\\) e \\((kA)^t = k\\,A^t\\). Elas dizem que tanto faz transpor antes ou depois de somar ou de multiplicar por um número. Guarde também que transpor duas vezes volta ao começo: \\((A^t)^t = A\\)."
+      "Duas propriedades da transposta fecham o conteúdo: \\((A + B)^t = A^t + B^t\\) e \\((kA)^t = k\\,A^t\\). Elas dizem que tanto faz transpor antes ou depois de somar ou de multiplicar por um número. Guarde também que transpor duas vezes volta ao começo: \\((A^t)^t = A\\).",
+      "Um resultado que aparece em vestibular junta tudo isso. Para qualquer matriz quadrada, \\(A + A^t\\) é simétrica e \\(A - A^t\\) é antissimétrica, porque transpor a primeira não muda nada e transpor a segunda troca o sinal. Daí sai que toda matriz quadrada é a soma de uma simétrica com uma antissimétrica: \\(A = \\tfrac{1}{2}(A + A^t) + \\tfrac{1}{2}(A - A^t)\\). Com \\(A = \\begin{bmatrix}1&4\\\\2&3\\end{bmatrix}\\), as duas partes são \\(\\begin{bmatrix}1&3\\\\3&3\\end{bmatrix}\\) e \\(\\begin{bmatrix}0&1\\\\-1&0\\end{bmatrix}\\), e a soma devolve \\(A\\)."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, a matriz quase sempre aparece como tabela com contexto (notas por bimestre, vendas por loja, distâncias entre cidades, horas trabalhadas por funcionário), e a pergunta exige localizar o elemento certo ou somar uma linha ou uma coluna. Nos vestibulares tradicionais (FUVEST, UNICAMP, UNESP) e nas escolas militares, o cálculo é mais direto: montar a matriz a partir de uma lei \\(a_{ij}\\), achar incógnitas por igualdade, resolver equações matriciais e usar as definições de transposta, simétrica e antissimétrica. Este conteúdo também é a base de multiplicação, determinantes e sistemas, que vêm a seguir.",
+      "As pegadinhas mais comuns: inverter linha e coluna no índice \\(a_{ij}\\) e na ordem \\(m \\times n\\); somar matrizes de ordens diferentes; esquecer que a transposta também troca a ordem (\\(2 \\times 3\\) vira \\(3 \\times 2\\)); confundir transposta com oposta; e, em \\(kA\\), multiplicar só uma linha. O hábito que evita quase tudo: antes de qualquer conta, escreva a ordem de cada matriz ao lado dela e, numa lei por partes, marque quais posições obedecem a cada caso.",
+      "<b>Resumo para revisar</b>: ordem \\(m \\times n\\) = linhas por colunas, com \\(m \\cdot n\\) elementos. \\(a_{ij}\\) está na linha \\(i\\) e na coluna \\(j\\). Diagonal principal: \\(i = j\\); secundária: \\(i + j = n + 1\\). Identidade: 1 na diagonal principal e 0 fora dela. Matrizes iguais: mesma ordem e mesmos elementos nas mesmas posições. Soma e subtração: só com a mesma ordem, posição a posição. \\(kA\\): todos os elementos vezes \\(k\\). Transposta: \\((A^t)_{ij} = a_{ji}\\). Simétrica: \\(A^t = A\\); antissimétrica: \\(A^t = -A\\), com diagonal nula. Traço: soma da diagonal principal."
      ]
     }
    ],
@@ -59,6 +71,10 @@
     {
      "f": "\\[I_3 = \\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{bmatrix}\\]",
      "d": "Matriz identidade de ordem 3: 1 na diagonal principal e 0 no resto."
+    },
+    {
+     "f": "\\[A \\text{ simétrica} \\iff A^t = A \\qquad A \\text{ antissimétrica} \\iff A^t = -A\\]",
+     "d": "Na antissimétrica, a diagonal principal é toda nula; \\(A + A^t\\) é sempre simétrica e \\(A - A^t\\), antissimétrica."
     }
    ],
    "exemplos": [
@@ -68,7 +84,7 @@
     },
     {
      "q": "Dadas \\(A = \\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}0&-1\\\\5&2\\end{bmatrix}\\), calcule \\(A + B\\) e \\(2A - B\\).",
-     "r": "Passo 1: as duas são \\(2 \\times 2\\), então as operações existem. Passo 2: \\(A + B = \\begin{bmatrix}1&1\\\\8&6\\end{bmatrix}\\), somando posição por posição. Passo 3: \\(2A = \\begin{bmatrix}2&4\\\\6&8\\end{bmatrix}\\). Passo 4: \\(2A - B = \\begin{bmatrix}2&5\\\\1&6\\end{bmatrix}\\), ou seja, \\(\\begin{bmatrix}2&5\\\\1&6\\end{bmatrix}\\). Cuidado com o sinal: \\(4 - (-1) = 5\\)."
+     "r": "Passo 1: as duas são \\(2 \\times 2\\), então as operações existem. Passo 2: \\(A + B = \\begin{bmatrix}1&1\\\\8&6\\end{bmatrix}\\), somando posição por posição. Passo 3: \\(2A = \\begin{bmatrix}2&4\\\\6&8\\end{bmatrix}\\). Passo 4: \\(2A - B = \\begin{bmatrix}2&5\\\\1&6\\end{bmatrix}\\). Cuidado com o sinal: \\(4 - (-1) = 5\\)."
     },
     {
      "q": "Resolva a equação matricial \\(2X + A = B\\), com \\(A = \\begin{bmatrix}1&0\\\\2&3\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}5&4\\\\0&7\\end{bmatrix}\\).",
@@ -78,7 +94,8 @@
    "erros": [
     "Trocar linha por coluna no índice: \\(a_{32}\\) está na linha 3 e coluna 2, não o contrário. Lembre do prédio: primeiro o andar (linha), depois o apartamento (coluna).",
     "Tentar somar matrizes de ordens diferentes, como uma \\(2 \\times 3\\) com uma \\(3 \\times 2\\). A soma só existe quando as ordens são iguais.",
-    "Achar que a transposta troca os sinais. Isso é a matriz oposta \\(-A\\); a transposta \\(A^t\\) só troca linhas por colunas e mantém os números."
+    "Achar que a transposta troca os sinais. Isso é a matriz oposta \\(-A\\); a transposta \\(A^t\\) só troca linhas por colunas e mantém os números.",
+    "Em \\(kA\\), multiplicar só uma linha ou só a diagonal. Na multiplicação por número, <b>todos</b> os elementos são multiplicados por \\(k\\). Multiplicar uma linha só é coisa de determinante, assunto de outro conteúdo."
    ],
    "exercicios": [
     {
@@ -174,6 +191,52 @@
       "u": "",
       "dica": "X e Y, elementos linha a linha; sep. por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Escreva a transposta de \\(A = \\begin{bmatrix}1&4\\\\-2&5\\\\0&3\\end{bmatrix}\\).",
+     "r": "\\(A\\) é \\(3 \\times 2\\), então \\(A^t\\) é \\(2 \\times 3\\): cada coluna de \\(A\\) vira uma linha. \\(A^t = \\begin{bmatrix}1&-2&0\\\\4&5&3\\end{bmatrix}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       -2,
+       0,
+       4,
+       5,
+       3
+      ],
+      "u": "",
+      "dica": "elementos de Aᵗ, linha a linha; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Determine \\(x\\) e \\(y\\) para que \\(\\begin{bmatrix}x + y&5\\\\0&2x - y\\end{bmatrix} = \\begin{bmatrix}8&5\\\\0&7\\end{bmatrix}\\).",
+     "r": "Igualando posição a posição: \\(x + y = 8\\) e \\(2x - y = 7\\). Somando: \\(3x = 15\\), \\(x = 5\\), e então \\(y = 3\\). Conferência: \\(2 \\cdot 5 - 3 = 7\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       3
+      ],
+      "u": "",
+      "dica": "x e y; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Seja \\(A = (a_{ij})_{3\\times 3}\\) com \\(a_{ij} = i^2 - j\\). Calcule a soma de todos os elementos de \\(A - A^t\\) e o traço de \\(A + A^t\\).",
+     "r": "\\(A = \\begin{bmatrix}0&-1&-2\\\\3&2&1\\\\8&7&6\\end{bmatrix}\\). A matriz \\(A - A^t\\) é antissimétrica: cada elemento \\(a_{ij} - a_{ji}\\) tem um par \\(a_{ji} - a_{ij}\\), que é o oposto, e a diagonal é zero. Logo a soma de todos os elementos é 0, sem precisar montar a matriz. O traço de \\(A + A^t\\) é o dobro do traço de \\(A\\), porque a transposta tem a mesma diagonal: \\(2(0 + 2 + 6) = 16\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0,
+       16
+      ],
+      "u": "",
+      "dica": "soma dos elementos de A − Aᵗ e traço de A + Aᵗ; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -258,6 +321,10 @@
     {
      "f": "Matriz simétrica",
      "v": "Quadrada com \\(A = A^t\\), ou seja, \\(a_{ij} = a_{ji}\\)."
+    },
+    {
+     "f": "Traço de uma matriz quadrada",
+     "v": "Soma dos elementos da diagonal principal."
     }
    ],
    "figs": [
@@ -270,18 +337,22 @@
    "refs": [
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 2, Saraiva, capítulo sobre matrizes (tipos, igualdade, adição e multiplicação por número)"
+     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, Matrizes, Determinantes e Sistemas), Atual, capítulo de matrizes (tipos, igualdade, adição, multiplicação por número e transposta)"
     },
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 2, Ática, capítulo sobre matrizes (tipos, igualdade, adição e multiplicação por número)"
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 2, Saraiva, capítulo de matrizes"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, matrizes, determinantes, sistemas), Atual, capítulo sobre matrizes (tipos, igualdade, adição e multiplicação por número)"
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 2, Ática, capítulo de matrizes"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, Moderna, capítulo de matrizes"
     }
    ],
-   "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 2, capítulo sobre matrizes.",
+   "le": "Iezzi e Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulo de matrizes.",
    "video": "",
    "id": 160,
    "missao": {
@@ -573,7 +644,8 @@
      "p": [
       "Para multiplicar \\(A\\) por \\(B\\), cada linha de \\(A\\) precisa ter o mesmo tamanho de cada coluna de \\(B\\). Ou seja: o <b>número de colunas de \\(A\\)</b> tem de ser igual ao <b>número de linhas de \\(B\\)</b>. Se \\(A\\) é \\(m \\times n\\) e \\(B\\) é \\(n \\times p\\), o produto existe e tem ordem \\(m \\times p\\): fica com as linhas de \\(A\\) e as colunas de \\(B\\).",
       "Um truque visual: escreva as ordens lado a lado, \\((2 \\times \\mathbf{3}) \\cdot (\\mathbf{3} \\times 4)\\). Se os números \\\"de dentro\\\" são iguais, o produto existe; os números \\\"de fora\\\" dão a ordem do resultado, \\(2 \\times 4\\). Já \\((3 \\times 4) \\cdot (2 \\times 3)\\) não existe, porque 4 é diferente de 2.",
-      "Para achar o elemento \\(c_{ij}\\) do produto, use a linha \\(i\\) de \\(A\\) e a coluna \\(j\\) de \\(B\\): multiplique o primeiro pelo primeiro, o segundo pelo segundo, e assim por diante, e some. Faça isso para cada posição do resultado. Com prática, a mão vai sozinha: um dedo corre pela linha, o outro desce pela coluna."
+      "Para achar o elemento \\(c_{ij}\\) do produto, use a linha \\(i\\) de \\(A\\) e a coluna \\(j\\) de \\(B\\): multiplique o primeiro pelo primeiro, o segundo pelo segundo, e assim por diante, e some. Faça isso para cada posição do resultado. Com prática, a mão vai sozinha: um dedo corre pela linha, o outro desce pela coluna.",
+      "Veja uma conta completa com \\(A = \\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}5&6\\\\7&8\\end{bmatrix}\\). Linha 1 com coluna 1: \\(1 \\cdot 5 + 2 \\cdot 7 = 19\\). Linha 1 com coluna 2: \\(1 \\cdot 6 + 2 \\cdot 8 = 22\\). Linha 2 com coluna 1: \\(3 \\cdot 5 + 4 \\cdot 7 = 43\\). Linha 2 com coluna 2: \\(3 \\cdot 6 + 4 \\cdot 8 = 50\\). Então \\(AB = \\begin{bmatrix}19&22\\\\43&50\\end{bmatrix}\\). Trabalhe sempre assim, uma posição de cada vez, escrevendo as parcelas antes de somar: é nesse ponto que os erros de sinal aparecem."
      ]
     },
     {
@@ -581,16 +653,26 @@
      "p": [
       "A propriedade mais importante é a que <b>falta</b>: em geral, \\(AB \\ne BA\\). A multiplicação de matrizes não é comutativa. Às vezes \\(AB\\) existe e \\(BA\\) nem existe; e mesmo quando as duas existem, costumam dar resultados diferentes. Por isso, em contas com matrizes, a ordem dos fatores importa, e você precisa dizer se está multiplicando pela esquerda ou pela direita.",
       "Outras regras continuam valendo: a multiplicação é associativa, \\((AB)C = A(BC)\\), e distributiva, \\(A(B + C) = AB + AC\\). A matriz identidade é o elemento neutro: \\(AI = IA = A\\). Um cuidado extra é que \\(AB\\) pode dar a matriz nula sem que \\(A\\) ou \\(B\\) sejam nulas, coisa que não acontece com números comuns. Pela mesma razão, \\((A + B)^2\\) não é \\(A^2 + 2AB + B^2\\), mas \\(A^2 + AB + BA + B^2\\).",
-      "Na prática, essas regras servem para conferir contas e simplificar expressões. Se uma questão pede \\(A(B + C)\\), você pode calcular \\(AB\\) e \\(AC\\) e somar, ou somar \\(B + C\\) primeiro e multiplicar uma vez só, que dá menos trabalho. E sempre que aparecer \\(A^2\\), lembre que é \\(A \\cdot A\\), e não elevar cada elemento ao quadrado: esse é um dos erros mais comuns em prova."
+      "Na prática, essas regras servem para conferir contas e simplificar expressões. Se uma questão pede \\(A(B + C)\\), você pode calcular \\(AB\\) e \\(AC\\) e somar, ou somar \\(B + C\\) primeiro e multiplicar uma vez só, que dá menos trabalho. E sempre que aparecer \\(A^2\\), lembre que é \\(A \\cdot A\\), e não elevar cada elemento ao quadrado: esse é um dos erros mais comuns em prova.",
+      "Dois resultados sobre a ordem dos fatores caem muito em prova. A transposta de um produto inverte a ordem: \\((AB)^t = B^tA^t\\). Com a inversa acontece o mesmo: \\((AB)^{-1} = B^{-1}A^{-1}\\). Pense em calçar meia e sapato: para desfazer, você tira primeiro o sapato, que foi o último a entrar. Já as potências \\(A^2, A^3, \\dots\\) só existem para matrizes quadradas, porque \\(A \\cdot A\\) exige que o número de colunas de \\(A\\) seja igual ao de linhas."
      ]
     },
     {
      "h": "Matriz inversa: desfazendo a multiplicação",
      "p": [
       "Com números, dividir por 5 é o mesmo que multiplicar pelo inverso, \\(\\tfrac{1}{5}\\), porque \\(5 \\cdot \\tfrac{1}{5} = 1\\). Com matrizes, não existe divisão, mas existe algo parecido. A <b>inversa</b> de uma matriz quadrada \\(A\\) é a matriz \\(A^{-1}\\) tal que \\(A \\cdot A^{-1} = A^{-1} \\cdot A = I\\). Quando ela existe, dizemos que \\(A\\) é <b>invertível</b>.",
-      "Para achar a inversa de uma \\(2 \\times 2\\), você pode montar \\(A \\cdot X = I\\) com uma matriz de incógnitas e resolver os sistemas. Mas existe um atalho: troque de lugar os elementos da diagonal principal, troque o sinal dos elementos da diagonal secundária e divida tudo pelo número \\(ad - bc\\). Se \\(ad - bc = 0\\), a matriz não tem inversa. Esse número é o determinante, assunto da próxima aula.",
+      "Para achar a inversa de uma \\(2 \\times 2\\), você pode montar \\(A \\cdot X = I\\) com uma matriz de incógnitas e resolver os sistemas. Mas existe um atalho: troque de lugar os elementos da diagonal principal, troque o sinal dos elementos da diagonal secundária e divida tudo pelo número \\(ad - bc\\). Se \\(ad - bc = 0\\), a matriz não tem inversa. Esse número é o determinante, assunto do próximo conteúdo.",
       "Uma aplicação simples é a <b>criptografia</b>. Troque cada letra pelo número da sua posição no alfabeto (A = 1, B = 2, …) e agrupe a mensagem em pares. Multiplicando cada par por uma matriz-chave \\(C\\), a mensagem fica embaralhada. Quem recebe, e conhece a chave, multiplica pela inversa \\(C^{-1}\\) e recupera o texto original. A palavra OI, por exemplo, vira o par \\((15, 9)\\); com \\(C = \\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}\\), ela é enviada como \\((39, 24)\\).",
+      "A inversa resolve <b>equações matriciais</b>. Se \\(AX = B\\) e \\(A\\) é invertível, multiplique os dois lados por \\(A^{-1}\\) <b>pela esquerda</b>: \\(A^{-1}AX = A^{-1}B\\) e, como \\(A^{-1}A = I\\), sobra \\(X = A^{-1}B\\). Se a equação fosse \\(XA = B\\), a multiplicação seria pela direita, e \\(X = BA^{-1}\\), que em geral é outra matriz. Exemplo: com \\(A = \\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}3\\\\2\\end{bmatrix}\\), temos \\(A^{-1} = \\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix}\\) e \\(X = A^{-1}B = \\begin{bmatrix}1\\\\1\\end{bmatrix}\\). Conferindo: \\(2 \\cdot 1 + 1 \\cdot 1 = 3\\) e \\(1 + 1 = 2\\).",
       "Por fim, sempre confira uma inversa multiplicando: se \\(A \\cdot A^{-1}\\) não der a identidade, houve erro de sinal ou de troca de posição. Essa conferência leva menos de um minuto e salva muita questão de prova."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, a multiplicação de matrizes aparece disfarçada de tabela: quantidades vezes preços, notas vezes pesos, produção vezes custo por item. Muitas vezes a pergunta é só qual elemento do produto responde ao problema, ou qual dos produtos (\\(AB\\) ou \\(BA\\)) faz sentido. Nos vestibulares tradicionais (FUVEST, UNICAMP, UNESP) e nas escolas militares, caem o cálculo de produtos e potências, a existência do produto pelas ordens, a inversa de uma \\(2 \\times 2\\), equações do tipo \\(AX = B\\) e problemas de criptografia com matriz-chave.",
+      "As pegadinhas: multiplicar posição por posição; supor que \\(AB = BA\\); calcular \\(A^2\\) elevando cada elemento ao quadrado; usar \\((A + B)^2 = A^2 + 2AB + B^2\\); escrever \\((AB)^{-1} = A^{-1}B^{-1}\\); e, numa equação, multiplicar um lado pela esquerda e o outro pela direita. O hábito que salva: escreva as ordens antes de começar, \\((m \\times n)(n \\times p)\\), e, no fim, confira a inversa fazendo \\(A \\cdot A^{-1} = I\\).",
+      "<b>Resumo para revisar</b>: \\(AB\\) existe se o número de colunas de \\(A\\) é igual ao de linhas de \\(B\\), e tem ordem \\(m \\times p\\). \\(c_{ij}\\) é a linha \\(i\\) de \\(A\\) com a coluna \\(j\\) de \\(B\\), termo a termo, somando. Em geral \\(AB \\ne BA\\). Valem a associativa, a distributiva e \\(AI = IA = A\\). \\((AB)^t = B^tA^t\\) e \\((AB)^{-1} = B^{-1}A^{-1}\\). Inversa: \\(AA^{-1} = A^{-1}A = I\\); na \\(2 \\times 2\\), troque a diagonal principal, mude o sinal da secundária e divida por \\(ad - bc\\), que precisa ser diferente de zero. \\(AX = B \\Rightarrow X = A^{-1}B\\)."
      ]
     }
    ],
@@ -610,6 +692,14 @@
     {
      "f": "\\[\\begin{bmatrix}a&b\\\\c&d\\end{bmatrix}^{-1} = \\frac{1}{ad - bc}\\begin{bmatrix}d&-b\\\\-c&a\\end{bmatrix},\\quad ad - bc \\ne 0\\]",
      "d": "Atalho para a inversa de uma 2 × 2: troca a diagonal principal, muda o sinal da secundária e divide por ad − bc."
+    },
+    {
+     "f": "\\[(AB)^t = B^tA^t \\qquad (AB)^{-1} = B^{-1}A^{-1}\\]",
+     "d": "No produto, a transposta e a inversa invertem a ordem dos fatores."
+    },
+    {
+     "f": "\\[AX = B \\;\\Rightarrow\\; X = A^{-1}B \\qquad XA = B \\;\\Rightarrow\\; X = BA^{-1}\\]",
+     "d": "Equação matricial: a inversa entra do mesmo lado em que A está."
     }
    ],
    "exemplos": [
@@ -629,7 +719,8 @@
    "erros": [
     "Multiplicar posição por posição, como na soma. O produto é sempre linha da primeira com coluna da segunda.",
     "Trocar a ordem dos fatores. Em geral \\(AB \\ne BA\\); numa equação, se você multiplica um lado por \\(A^{-1}\\) pela esquerda, o outro também tem de ser pela esquerda.",
-    "Na inversa \\(2 \\times 2\\), trocar o sinal da diagonal principal em vez da secundária, ou esquecer de dividir por \\(ad - bc\\). Confira sempre se \\(A \\cdot A^{-1} = I\\)."
+    "Na inversa \\(2 \\times 2\\), trocar o sinal da diagonal principal em vez da secundária, ou esquecer de dividir por \\(ad - bc\\). Confira sempre se \\(A \\cdot A^{-1} = I\\).",
+    "Calcular \\(A^2\\) elevando cada elemento ao quadrado. \\(A^2 = A \\cdot A\\), linha vezes coluna, e só existe para matriz quadrada."
    ],
    "exercicios": [
     {
@@ -663,7 +754,7 @@
     {
      "nivel": "médio",
      "q": "Sendo \\(A = \\begin{bmatrix}1&-1\\\\2&0\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}3&1\\\\1&2\\end{bmatrix}\\), calcule \\(AB\\) e \\(BA\\).",
-     "r": "\\(AB = \\begin{bmatrix}2&-1\\\\6&2\\end{bmatrix} = \\begin{bmatrix}2&-1\\\\6&2\\end{bmatrix}\\). \\(BA = \\begin{bmatrix}5&-3\\\\5&-1\\end{bmatrix} = \\begin{bmatrix}5&-3\\\\5&-1\\end{bmatrix}\\). São diferentes.",
+     "r": "\\(AB = \\begin{bmatrix}1 \\cdot 3 + (-1) \\cdot 1&1 \\cdot 1 + (-1) \\cdot 2\\\\2 \\cdot 3 + 0 \\cdot 1&2 \\cdot 1 + 0 \\cdot 2\\end{bmatrix} = \\begin{bmatrix}2&-1\\\\6&2\\end{bmatrix}\\). \\(BA = \\begin{bmatrix}3 + 2&-3 + 0\\\\1 + 4&-1 + 0\\end{bmatrix} = \\begin{bmatrix}5&-3\\\\5&-1\\end{bmatrix}\\). São diferentes: a ordem dos fatores importa.",
      "gab": {
       "t": "num",
       "v": [
@@ -699,7 +790,7 @@
     {
      "nivel": "difícil",
      "q": "(Estilo ENEM) Numa brincadeira de criptografia, cada letra vira sua posição no alfabeto (A = 1, …, Z = 26) e cada par \\((x, y)\\) é enviado como \\(C\\begin{bmatrix}x\\\\y\\end{bmatrix}\\), com \\(C = \\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}\\). Você recebeu o par \\((39, 24)\\). Qual palavra de duas letras foi enviada?",
-     "r": "\\(C^{-1} = \\frac{1}{2 - 1}\\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix} = \\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix}\\). Então \\(\\begin{bmatrix}x\\\\y\\end{bmatrix} = C^{-1}\\begin{bmatrix}39\\\\24\\end{bmatrix} = \\begin{bmatrix}15\\\\9\\end{bmatrix} = \\begin{bmatrix}15\\\\9\\end{bmatrix}\\). Letras 15 e 9: <b>OI</b>.",
+     "r": "\\(C^{-1} = \\frac{1}{2 - 1}\\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix} = \\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix}\\). Então \\(\\begin{bmatrix}x\\\\y\\end{bmatrix} = C^{-1}\\begin{bmatrix}39\\\\24\\end{bmatrix} = \\begin{bmatrix}15\\\\9\\end{bmatrix}\\). Letras 15 e 9: <b>OI</b>.",
      "gab": {
       "t": "num",
       "v": [
@@ -724,6 +815,51 @@
       ],
       "u": "",
       "dica": "elementos de A^10, linha a linha"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule o produto \\(\\begin{bmatrix}2&-1\\end{bmatrix}\\cdot\\begin{bmatrix}3\\\\4\\end{bmatrix}\\).",
+     "r": "Ordens \\((1 \\times 2)(2 \\times 1)\\): o resultado é \\(1 \\times 1\\). \\(2 \\cdot 3 + (-1) \\cdot 4 = 6 - 4 = 2\\). Resultado: \\(\\begin{bmatrix}2\\end{bmatrix}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2
+      ],
+      "u": "",
+      "dica": "o único elemento do produto"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Sendo \\(A = \\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}\\), calcule \\(A^2 - 2A + I\\).",
+     "r": "\\(A^2 = A \\cdot A = \\begin{bmatrix}1&4\\\\0&1\\end{bmatrix}\\) e \\(2A = \\begin{bmatrix}2&4\\\\0&2\\end{bmatrix}\\). Posição a posição: \\(1 - 2 + 1 = 0\\), \\(4 - 4 + 0 = 0\\), \\(0 - 0 + 0 = 0\\) e \\(1 - 2 + 1 = 0\\). O resultado é a matriz nula \\(\\begin{bmatrix}0&0\\\\0&0\\end{bmatrix}\\), mesmo com \\(A\\) não nula.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0,
+       0,
+       0,
+       0
+      ],
+      "u": "",
+      "dica": "elementos, linha a linha; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Sendo \\(A = \\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}3&1\\\\2&0\\end{bmatrix}\\), determine a matriz \\(X\\) tal que \\(AX = B\\).",
+     "r": "\\(\\det A = 2 - 1 = 1\\), então \\(A^{-1} = \\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix}\\). Multiplicando pela esquerda, \\(X = A^{-1}B\\). Linha 1: \\(3 - 2 = 1\\) e \\(1 - 0 = 1\\). Linha 2: \\(-3 + 4 = 1\\) e \\(-1 + 0 = -1\\). Então \\(X = \\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix}\\). Conferência: \\(AX = \\begin{bmatrix}3&1\\\\2&0\\end{bmatrix} = B\\). A pegadinha é calcular \\(BA^{-1} = \\begin{bmatrix}2&-1\\\\2&-2\\end{bmatrix}\\), que resolve \\(XA = B\\), e não \\(AX = B\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       1,
+       1,
+       -1
+      ],
+      "u": "",
+      "dica": "elementos de X, linha a linha; sep. por ;"
      }
     }
    ],
@@ -809,6 +945,10 @@
     {
      "f": "Quando uma \\(2 \\times 2\\) não tem inversa?",
      "v": "Quando \\(ad - bc = 0\\)."
+    },
+    {
+     "f": "\\((AB)^{-1}\\)",
+     "v": "\\(B^{-1}A^{-1}\\), com a ordem trocada."
     }
    ],
    "figs": [
@@ -821,18 +961,22 @@
    "refs": [
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 2, Saraiva, capítulo sobre multiplicação de matrizes e matriz inversa"
+     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, Matrizes, Determinantes e Sistemas), Atual, capítulo de matrizes (multiplicação e matriz inversa)"
     },
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 2, Ática, capítulo sobre multiplicação de matrizes e matriz inversa"
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 2, Saraiva, capítulo de matrizes (multiplicação e inversa)"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, matrizes, determinantes, sistemas), Atual, capítulo sobre multiplicação de matrizes e matriz inversa"
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 2, Ática, capítulo de matrizes (multiplicação e inversa)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, Moderna, capítulo de matrizes"
     }
    ],
-   "le": "Dante, Matemática: contexto e aplicações, vol. 2, capítulo sobre matrizes (multiplicação e inversa).",
+   "le": "Dante, Matemática: Contexto & Aplicações, vol. 2, capítulo de matrizes (multiplicação e inversa).",
    "video": "",
    "id": 161,
    "missao": {
@@ -1106,9 +1250,10 @@
     {
      "h": "Um número que resume a matriz",
      "p": [
-      "Na aula anterior, apareceu o número \\(ad - bc\\) na inversa de uma \\(2 \\times 2\\): se ele vale zero, a inversa não existe. Esse número tem nome: é o <b>determinante</b> da matriz, indicado por \\(\\det A\\) ou pela matriz entre barras verticais. Só matrizes quadradas têm determinante.",
+      "No conteúdo anterior, apareceu o número \\(ad - bc\\) na inversa de uma \\(2 \\times 2\\): se ele vale zero, a inversa não existe. Esse número tem nome: é o <b>determinante</b> da matriz, indicado por \\(\\det A\\) ou pela matriz entre barras verticais. Só matrizes quadradas têm determinante.",
       "Para uma matriz de ordem 1, \\([a]\\), o determinante é o próprio \\(a\\). Para ordem 2, a regra é: produto da diagonal principal <b>menos</b> produto da diagonal secundária. Por exemplo, \\(\\det \\begin{bmatrix}3&-2\\\\4&5\\end{bmatrix} = 3 \\cdot 5 - (-2) \\cdot 4 = 15 + 8 = 23\\). Atenção ao sinal: subtrair um número negativo vira soma.",
-      "Existe também uma leitura geométrica: as colunas de uma \\(2 \\times 2\\) podem ser vistas como duas setas no plano, e o valor absoluto do determinante é a área do paralelogramo formado por elas. Quando o determinante é zero, as setas estão na mesma direção, o paralelogramo \\\"achata\\\" e a área some. Essa ideia de \\\"achatar\\\" explica por que determinante zero significa problema: perdeu-se informação."
+      "Existe também uma leitura geométrica: as colunas de uma \\(2 \\times 2\\) podem ser vistas como duas setas no plano, e o valor absoluto do determinante é a área do paralelogramo formado por elas. Quando o determinante é zero, as setas estão na mesma direção, o paralelogramo \\\"achata\\\" e a área some. Essa ideia de \\\"achatar\\\" explica por que determinante zero significa problema: perdeu-se informação.",
+      "Muitas questões escondem a incógnita dentro da matriz. Se \\(\\det\\begin{bmatrix}x&2\\\\3&x\\end{bmatrix} = 10\\), a regra dá \\(x \\cdot x - 2 \\cdot 3 = 10\\), ou seja, \\(x^2 = 16\\), e \\(x = 4\\) ou \\(x = -4\\). O determinante virou uma equação comum; o cuidado é não perder a solução negativa."
      ]
     },
     {
@@ -1117,7 +1262,8 @@
       "Para matrizes \\(3 \\times 3\\), o método mais usado no Ensino Médio é a <b>regra de Sarrus</b>. Copie a matriz e repita, à direita, as duas primeiras colunas. Aparecem então três diagonais descendo para a direita (paralelas à principal) e três descendo para a esquerda (paralelas à secundária), cada uma com três números.",
       "Multiplique os três números de cada diagonal. Some os três produtos das diagonais que descem para a direita e subtraia a soma dos três produtos das que descem para a esquerda. O resultado é o determinante. Na matriz da figura, as diagonais \\\"positivas\\\" somam 34 e as \\\"negativas\\\" somam 12, então o determinante é 22.",
       "Duas dicas evitam erros: escreva os seis produtos separadamente antes de somar e coloque parênteses em volta dos negativos. A regra de Sarrus só vale para ordem 3. Para ordem 4 ou maior, usa-se o <b>teorema de Laplace</b>, que abre o determinante pelos elementos de uma linha ou coluna, de preferência a que tem mais zeros, ou o escalonamento, que transforma a matriz em triangular.",
-      "Vale também conhecer a ideia de Laplace, porque ela aparece em algumas provas. Escolha uma linha; cada elemento dela é multiplicado pelo determinante \\(2 \\times 2\\) que sobra quando você risca a linha e a coluna desse elemento, com sinais alternados \\(+, -, +\\). Somando os três termos, o resultado é o mesmo de Sarrus. Se a linha escolhida tiver zeros, os termos correspondentes somem, e a conta encurta bastante."
+      "Vale também conhecer a ideia de Laplace, porque ela aparece em algumas provas. Escolha uma linha; cada elemento dela é multiplicado pelo determinante \\(2 \\times 2\\) que sobra quando você risca a linha e a coluna desse elemento, com sinais alternados \\(+, -, +\\). Somando os três termos, o resultado é o mesmo de Sarrus. Se a linha escolhida tiver zeros, os termos correspondentes somem, e a conta encurta bastante.",
+      "Um exemplo mostra como Laplace economiza contas. Em \\(\\begin{bmatrix}2&0&1\\\\3&1&0\\\\1&4&2\\end{bmatrix}\\), abrindo pela primeira linha, o termo do zero some. O primeiro termo é \\(2 \\cdot \\det\\begin{bmatrix}1&0\\\\4&2\\end{bmatrix} = 2 \\cdot 2 = 4\\) e o terceiro é \\(1 \\cdot \\det\\begin{bmatrix}3&1\\\\1&4\\end{bmatrix} = 11\\), então o determinante é \\(4 + 11 = 15\\), o mesmo que Sarrus dá. O sinal de cada posição é \\((-1)^{i+j}\\): positivo quando a soma dos índices é par e negativo quando é ímpar, como num tabuleiro, \\(+, -, +\\) na primeira linha e \\(-, +, -\\) na segunda. O determinante menor multiplicado por esse sinal se chama <b>cofator</b>."
      ]
     },
     {
@@ -1125,15 +1271,24 @@
      "p": [
       "Muitas questões ficam rápidas com as propriedades. O determinante é <b>zero</b> quando a matriz tem uma linha (ou coluna) só de zeros, duas linhas iguais ou duas linhas proporcionais. Se uma linha é a soma de outras duas, também dá zero. Antes de fazer Sarrus, vale olhar se a matriz cai num desses casos.",
       "Outras propriedades: trocar duas linhas de lugar <b>troca o sinal</b> do determinante; multiplicar uma linha por \\(k\\) multiplica o determinante por \\(k\\); e a transposta tem o mesmo determinante, \\(\\det A^t = \\det A\\). Numa matriz triangular, o determinante é o produto dos elementos da diagonal principal, sem precisar de mais nada.",
-      "Duas propriedades caem muito em vestibular. A primeira é o <b>teorema de Binet</b>: \\(\\det(AB) = \\det A \\cdot \\det B\\). A segunda: multiplicar a matriz inteira de ordem \\(n\\) por \\(k\\) multiplica cada uma das \\(n\\) linhas por \\(k\\), então \\(\\det(kA) = k^n \\det A\\). Daí sai também que \\(\\det A^{-1} = \\tfrac{1}{\\det A}\\), porque \\(\\det A \\cdot \\det A^{-1} = \\det I = 1\\)."
+      "Duas propriedades caem muito em vestibular. A primeira é o <b>teorema de Binet</b>: \\(\\det(AB) = \\det A \\cdot \\det B\\). A segunda: multiplicar a matriz inteira de ordem \\(n\\) por \\(k\\) multiplica cada uma das \\(n\\) linhas por \\(k\\), então \\(\\det(kA) = k^n \\det A\\). Daí sai também que \\(\\det A^{-1} = \\tfrac{1}{\\det A}\\), porque \\(\\det A \\cdot \\det A^{-1} = \\det I = 1\\).",
+      "Uma propriedade que parece pequena é a base do escalonamento: somar a uma linha um múltiplo de outra <b>não muda</b> o determinante (teorema de Jacobi). Com ela, dá para zerar os elementos abaixo da diagonal e cair numa matriz triangular, o que funciona até em matrizes \\(4 \\times 4\\). Um exemplo com as propriedades juntas: se \\(A\\) é \\(3 \\times 3\\) e \\(\\det A = 2\\), então \\(\\det(3A) = 3^3 \\cdot 2 = 54\\), \\(\\det A^t = 2\\) e \\(\\det A^{-1} = \\tfrac{1}{2}\\)."
      ]
     },
     {
      "h": "Para que serve na prática",
      "p": [
-      "O uso principal é decidir se uma matriz é invertível: \\(A\\) tem inversa <b>se e somente se</b> \\(\\det A \\ne 0\\). Na próxima unidade, isso vira a regra para saber se um sistema linear tem uma única solução.",
+      "O uso principal é decidir se uma matriz é invertível: \\(A\\) tem inversa <b>se e somente se</b> \\(\\det A \\ne 0\\). Nos dois próximos conteúdos, isso vira a regra para saber se um sistema linear tem uma única solução.",
       "Na geometria analítica, o determinante calcula a <b>área de um triângulo</b> a partir das coordenadas dos vértices \\((x_1, y_1)\\), \\((x_2, y_2)\\) e \\((x_3, y_3)\\). Monte a matriz com cada ponto numa linha e uma coluna de 1 no fim; a área é metade do valor absoluto do determinante. Se o determinante der zero, os três pontos estão <b>alinhados</b>, porque o triângulo achatou. Um agrimensor pode usar essa conta para medir um terreno a partir das coordenadas dos cantos, sem precisar de régua no mapa.",
       "Por fim, o determinante está escondido em muitos lugares da ciência e da tecnologia. Programas de computação gráfica o usam para saber se uma transformação espelha a imagem (determinante negativo) ou se a mantém na mesma orientação (positivo); se ele valer 2, as áreas da figura dobram. Na Física, ele aparece no cálculo do produto vetorial, que dá a força sobre um fio com corrente num campo magnético. Em todos esses casos, a pergunta é a mesma: quanto a matriz estica, encolhe ou achata o espaço."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Determinante é dos tópicos deste bloco que mais aparecem nos vestibulares tradicionais (FUVEST, UNICAMP, UNESP) e nas escolas militares: cálculo direto em ordem 2 e 3, equações com a incógnita dentro da matriz, propriedades (Binet, \\(\\det(kA)\\), transposta, inversa) e a ligação com inversa e sistemas. No ENEM ele é raro como conta isolada; quando aparece, costuma vir pela geometria analítica, na área de um terreno dado por coordenadas ou na condição de alinhamento de três pontos.",
+      "Pegadinhas: somar as diagonais em vez de subtrair; errar o sinal de produtos com números negativos no Sarrus; usar Sarrus em \\(4 \\times 4\\); esquecer o sinal \\((-1)^{i+j}\\) no Laplace; responder \\(\\det(kA) = k\\det A\\); e esquecer o módulo e o \\(\\tfrac{1}{2}\\) na área do triângulo. Hábito: antes de fazer conta, olhe a matriz procurando linha de zeros, linhas iguais ou proporcionais e forma triangular. Se não houver atalho, escreva os seis produtos do Sarrus separados, com parênteses nos negativos.",
+      "<b>Resumo para revisar</b>: só matriz quadrada tem determinante. Ordem 2: \\(ad - bc\\). Ordem 3: Sarrus, três produtos para a direita menos três para a esquerda. Ordem 4 ou mais: Laplace (cofator \\((-1)^{i+j}D_{ij}\\)) ou escalonamento. Dá zero com linha nula, linhas iguais ou proporcionais. Trocar duas linhas troca o sinal; multiplicar uma linha por \\(k\\) multiplica o determinante por \\(k\\); somar a uma linha um múltiplo de outra não muda nada. Triangular: produto da diagonal. \\(\\det A^t = \\det A\\), \\(\\det(AB) = \\det A \\cdot \\det B\\), \\(\\det(kA) = k^n\\det A\\), \\(\\det A^{-1} = 1/\\det A\\). \\(A\\) é invertível se e só se \\(\\det A \\ne 0\\). Área do triângulo: \\(|D|/2\\); \\(D = 0\\) indica pontos alinhados."
      ]
     }
    ],
@@ -1153,6 +1308,14 @@
     {
      "f": "\\[\\text{Área} = \\frac{|D|}{2},\\quad D = \\det\\begin{bmatrix}x_1&y_1&1\\\\x_2&y_2&1\\\\x_3&y_3&1\\end{bmatrix}\\]",
      "d": "Área do triângulo pelos vértices; D = 0 significa pontos alinhados."
+    },
+    {
+     "f": "\\[\\det A = \\sum_{j=1}^{n} (-1)^{i+j}\\,a_{ij}\\,D_{ij}\\]",
+     "d": "Teorema de Laplace pela linha \\(i\\): \\(D_{ij}\\) é o determinante que sobra ao riscar a linha \\(i\\) e a coluna \\(j\\)."
+    },
+    {
+     "f": "\\[\\det A^t = \\det A \\qquad \\det A^{-1} = \\frac{1}{\\det A}\\]",
+     "d": "Transpor não muda o determinante; o da inversa é o inverso do número."
     }
    ],
    "exemplos": [
@@ -1172,7 +1335,8 @@
    "erros": [
     "Somar as duas diagonais na ordem 2 em vez de subtrair. A regra é \\(ad - bc\\), e o sinal de \\(bc\\) precisa ser tratado com cuidado quando há negativos.",
     "Usar a regra de Sarrus em matrizes \\(4 \\times 4\\). Ela só funciona para ordem 3; acima disso, use Laplace ou escalonamento.",
-    "Achar que \\(\\det(2A) = 2\\det A\\). Para ordem \\(n\\), o correto é \\(2^n \\det A\\), porque cada uma das \\(n\\) linhas foi multiplicada por 2."
+    "Achar que \\(\\det(2A) = 2\\det A\\). Para ordem \\(n\\), o correto é \\(2^n \\det A\\), porque cada uma das \\(n\\) linhas foi multiplicada por 2.",
+    "No teorema de Laplace, esquecer o sinal \\((-1)^{i+j}\\) de cada termo. Na primeira linha os sinais são \\(+, -, +\\); na segunda, \\(-, +, -\\)."
    ],
    "exercicios": [
     {
@@ -1255,6 +1419,47 @@
       ],
       "u": "",
       "dica": "valor de k"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\det \\begin{bmatrix}-3&5\\\\2&-4\\end{bmatrix}\\).",
+     "r": "\\((-3) \\cdot (-4) - 5 \\cdot 2 = 12 - 10 = 2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2
+      ],
+      "u": "",
+      "dica": "determinante"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva a equação \\(\\det \\begin{bmatrix}x&1&0\\\\0&x&1\\\\2&0&1\\end{bmatrix} = 11\\).",
+     "r": "Sarrus: para a direita, \\(x \\cdot x \\cdot 1 + 1 \\cdot 1 \\cdot 2 + 0 \\cdot 0 \\cdot 0 = x^2 + 2\\); para a esquerda, \\(0 \\cdot x \\cdot 2 + x \\cdot 1 \\cdot 0 + 1 \\cdot 0 \\cdot 1 = 0\\). Então \\(x^2 + 2 = 11\\), \\(x^2 = 9\\) e \\(x = 3\\) ou \\(x = -3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       -3
+      ],
+      "u": "",
+      "dica": "os dois valores de x; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) \\(A\\) e \\(B\\) são matrizes \\(3 \\times 3\\) com \\(\\det A = 2\\) e \\(\\det B = -3\\). Calcule \\(\\det(2AB^t)\\) e \\(\\det(A^{-1}B)\\).",
+     "r": "Binet e as propriedades: \\(\\det(2AB^t) = 2^3 \\cdot \\det A \\cdot \\det B^t = 8 \\cdot 2 \\cdot (-3) = -48\\). E \\(\\det(A^{-1}B) = \\tfrac{1}{\\det A} \\cdot \\det B = \\tfrac{-3}{2} = -1{,}5\\). A pegadinha é usar \\(2\\) em vez de \\(2^3\\): o fator multiplica as três linhas.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -48,
+       -1.5
+      ],
+      "u": "",
+      "dica": "det(2ABᵗ) e det(A⁻¹B); sep. por ;"
      }
     }
    ],
@@ -1340,6 +1545,10 @@
     {
      "f": "\\(\\det(kA)\\) para ordem \\(n\\)",
      "v": "\\(k^n \\det A\\)."
+    },
+    {
+     "f": "Somar a uma linha um múltiplo de outra",
+     "v": "Não muda o determinante (teorema de Jacobi)."
     }
    ],
    "figs": [
@@ -1352,18 +1561,22 @@
    "refs": [
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 2, Saraiva, capítulo sobre determinantes (regra de Sarrus, propriedades e teorema de Laplace)"
+     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, Matrizes, Determinantes e Sistemas), Atual, capítulo de determinantes (Sarrus, Laplace e propriedades)"
     },
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 2, Ática, capítulo sobre determinantes (regra de Sarrus, propriedades e teorema de Laplace)"
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 2, Saraiva, capítulo de determinantes"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, matrizes, determinantes, sistemas), Atual, capítulo sobre determinantes (regra de Sarrus, propriedades e teorema de Laplace)"
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 2, Ática, capítulo de determinantes"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, Moderna, capítulo de determinantes"
     }
    ],
-   "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 2, capítulo sobre determinantes.",
+   "le": "Iezzi e Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulo de determinantes.",
    "video": "",
    "id": 162,
    "missao": {
@@ -1622,7 +1835,8 @@
      "p": [
       "Na cantina da escola, 2 sucos e 3 pastéis custam 27 reais, e 1 suco e 2 pastéis custam 16 reais. Chamando o preço do suco de \\(x\\) e o do pastel de \\(y\\), temos \\(2x + 3y = 27\\) e \\(x + 2y = 16\\). Cada uma é uma <b>equação linear</b>: as incógnitas aparecem só multiplicadas por números e somadas, sem quadrados, produtos entre elas ou raízes.",
       "Um <b>sistema linear</b> é um conjunto de equações lineares que precisam valer ao mesmo tempo. Uma <b>solução</b> é uma lista de valores, um para cada incógnita, que satisfaz todas as equações. Aqui, \\(x = 6\\) e \\(y = 5\\) funcionam: \\(2 \\cdot 6 + 3 \\cdot 5 = 27\\) e \\(6 + 2 \\cdot 5 = 16\\). Escrevemos a solução como o par ordenado \\((6, 5)\\).",
-      "Com duas incógnitas, cada equação é uma reta no plano cartesiano, e a solução é o ponto onde as retas se cruzam, como mostra a figura. Com três incógnitas, cada equação é um plano no espaço. O desenho ajuda a entender, mas para resolver precisamos de um método algébrico que funcione sempre."
+      "Com duas incógnitas, cada equação é uma reta no plano cartesiano, e a solução é o ponto onde as retas se cruzam, como mostra a figura. Com três incógnitas, cada equação é um plano no espaço. O desenho ajuda a entender, mas para resolver precisamos de um método algébrico que funcione sempre.",
+      "Você já conhece dois métodos do Ensino Fundamental, e eles continuam valendo para sistemas pequenos. Na <b>substituição</b>, isole uma incógnita numa equação e leve para a outra: de \\(x + 2y = 16\\) vem \\(x = 16 - 2y\\), e \\(2x + 3y = 27\\) fica \\(2(16 - 2y) + 3y = 27\\), isto é, \\(32 - y = 27\\), e \\(y = 5\\). Na <b>adição</b>, multiplique as equações para que uma incógnita tenha coeficientes opostos e some. É exatamente essa ideia que o escalonamento organiza para qualquer número de equações."
      ]
     },
     {
@@ -1630,7 +1844,7 @@
      "p": [
       "Todo sistema linear pode ser escrito como \\(AX = B\\). A <b>matriz dos coeficientes</b> \\(A\\) guarda os números que multiplicam as incógnitas, a matriz coluna \\(X\\) guarda as incógnitas, e \\(B\\) guarda os termos independentes. Para o sistema da cantina, \\(A = \\begin{bmatrix}2&3\\\\1&2\\end{bmatrix}\\), \\(X = \\begin{bmatrix}x\\\\y\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}27\\\\16\\end{bmatrix}\\). Faça a multiplicação \\(AX\\) e você recupera as equações.",
       "Para escalonar, usamos a <b>matriz completa</b> (ou aumentada): os coeficientes com a coluna dos termos independentes ao lado, separados por uma barra. Assim trabalhamos só com números, sem reescrever \\(x\\), \\(y\\) e \\(z\\) a cada passo. Quando uma incógnita não aparece numa equação, o coeficiente dela é zero, e esse zero precisa estar na matriz.",
-      "Escrever \\(AX = B\\) também mostra uma ligação com a aula de matrizes: se \\(A\\) for invertível, multiplicando os dois lados por \\(A^{-1}\\) pela esquerda, chegamos a \\(X = A^{-1}B\\). Para sistemas \\(2 \\times 2\\), esse caminho é rápido. Para sistemas maiores, calcular a inversa dá mais trabalho do que resolver o sistema direto, e é aí que entra o escalonamento, que você vai ver agora."
+      "Escrever \\(AX = B\\) também mostra uma ligação com o conteúdo de matrizes: se \\(A\\) for invertível, multiplicando os dois lados por \\(A^{-1}\\) pela esquerda, chegamos a \\(X = A^{-1}B\\). Para sistemas \\(2 \\times 2\\), esse caminho é rápido. Para sistemas maiores, calcular a inversa dá mais trabalho do que resolver o sistema direto, e é aí que entra o escalonamento, que você vai ver agora."
      ]
     },
     {
@@ -1639,6 +1853,7 @@
       "Escalonar é transformar o sistema num outro, com as <b>mesmas soluções</b>, em formato de escada: a primeira equação tem todas as incógnitas, a segunda já não tem \\(x\\), a terceira não tem \\(x\\) nem \\(y\\), e assim por diante. Para isso, valem três <b>operações elementares</b>: trocar duas equações de lugar; multiplicar uma equação inteira por um número diferente de zero; e somar a uma equação um múltiplo de outra.",
       "Veja com o sistema \\(x + y + z = 6\\), \\(2x - y + z = 3\\), \\(x + 2y - z = 2\\). Primeiro, use a 1ª equação para zerar o \\(x\\) das outras: faça \\(L_2 \\leftarrow L_2 - 2L_1\\), que dá \\(-3y - z = -9\\), e \\(L_3 \\leftarrow L_3 - L_1\\), que dá \\(y - 2z = -4\\). Agora use essas duas para zerar o \\(y\\) da última: \\(L_3 \\leftarrow 3L_3 + L_2\\) dá \\(-7z = -21\\).",
       "O sistema ficou em escada, e a última equação tem uma incógnita só: \\(z = 3\\). Volte subindo, substituindo: em \\(y - 2z = -4\\), \\(y = 2\\); em \\(x + y + z = 6\\), \\(x = 1\\). A solução é \\((1, 2, 3)\\). Essa \\\"volta\\\" se chama <b>retrossubstituição</b>.",
+      "Às vezes o pivô some no meio do caminho. Se, depois de zerar o \\(x\\) das linhas de baixo, a segunda linha ficar sem \\(y\\) (coeficiente 0) e a terceira ainda tiver \\(y\\), basta trocar as duas de lugar e continuar. E se todos os números de uma linha forem divisíveis por um mesmo valor, divida antes de seguir: \\(2y - 4z = 6\\) vira \\(y - 2z = 3\\), e as contas ficam menores. Nada disso muda as soluções, porque são operações elementares. Dois sistemas com exatamente as mesmas soluções se chamam <b>equivalentes</b>.",
       "Uma dica prática: escolha como \\\"pivô\\\" uma equação em que o coeficiente de \\(x\\) seja 1, trocando a ordem das linhas se precisar. Isso evita frações no meio do caminho."
      ]
     },
@@ -1646,8 +1861,17 @@
      "h": "Conferindo e lendo o resultado",
      "p": [
       "Sempre confira a solução em <b>todas</b> as equações originais, não nas escalonadas: um erro de sinal no escalonamento passa despercebido se você conferir só no fim da escada. No exemplo, \\(2 \\cdot 1 - 2 + 3 = 3\\) e \\(1 + 4 - 3 = 2\\), tudo certo.",
-      "Às vezes, durante o escalonamento, uma equação inteira some e vira \\(0 = 0\\); outras vezes aparece algo absurdo como \\(0 = 5\\). No primeiro caso, o sistema tem infinitas soluções; no segundo, nenhuma. Esses casos são o assunto da próxima aula. Também é com escalonamento que se resolvem problemas maiores de verdade, como distribuir a produção de uma fábrica entre vários produtos ou calcular correntes numa rede elétrica, só que com computador fazendo as contas.",
-      "Para ganhar velocidade, treine a leitura do enunciado antes das contas. Dê nome claro às incógnitas (\\(x\\) = preço do suco, e não só \\(x\\)), escreva uma equação por informação do texto e confira se o número de informações independentes é igual ao de incógnitas. Muitas questões do ENEM escondem uma informação como \\\"o dobro de\\\" ou \\\"a soma dá\\\", que vira uma equação a mais. Montar bem o sistema é metade da questão; a outra metade é escalonar com calma."
+      "Às vezes, durante o escalonamento, uma equação inteira some e vira \\(0 = 0\\); outras vezes aparece algo absurdo como \\(0 = 5\\). No primeiro caso, o sistema tem infinitas soluções; no segundo, nenhuma. Esses casos são o assunto do próximo conteúdo. Também é com escalonamento que se resolvem problemas maiores de verdade, como distribuir a produção de uma fábrica entre vários produtos ou calcular correntes numa rede elétrica, só que com computador fazendo as contas.",
+      "Para ganhar velocidade, treine a leitura do enunciado antes das contas. Dê nome claro às incógnitas (\\(x\\) = preço do suco, e não só \\(x\\)), escreva uma equação por informação do texto e confira se o número de informações independentes é igual ao de incógnitas. Muitas questões do ENEM escondem uma informação como \\\"o dobro de\\\" ou \\\"a soma dá\\\", que vira uma equação a mais. Montar bem o sistema é metade da questão; a outra metade é escalonar com calma.",
+      "Veja um problema montado do zero. Um teatro vendeu 300 ingressos, entre inteiras de 40 reais e meias de 20 reais, e arrecadou 9000 reais. Com \\(x\\) inteiras e \\(y\\) meias: \\(x + y = 300\\) e \\(40x + 20y = 9000\\). Dividindo a segunda por 20, \\(2x + y = 450\\); subtraindo a primeira, \\(x = 150\\), e então \\(y = 150\\). Conferência no texto original: \\(150 \\cdot 40 + 150 \\cdot 20 = 6000 + 3000 = 9000\\) reais."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Sistemas lineares são a parte deste bloco que mais cai no ENEM, quase sempre como problema de texto: preços de produtos combinados, ingressos inteira e meia, misturas, idades, animais e patas, divisão de uma verba. A matemática é simples; o peso está em transformar o texto em equações. Nos vestibulares tradicionais (FUVEST, UNICAMP, UNESP) e nas escolas militares, aparecem também sistemas \\(3 \\times 3\\) para escalonar, a forma matricial \\(AX = B\\) e problemas em que é preciso achar os coeficientes de uma função a partir de pontos do gráfico.",
+      "Pegadinhas: montar a equação ao contrário (\\\"o pai tem 4 anos a mais que a mãe\\\" é \\(p = m + 4\\), e não \\(m = p + 4\\)); esquecer o termo independente ao operar linhas; errar o sinal ao subtrair; responder o valor da incógnita errada (a questão pede \\(x\\) e você marca \\(z\\)); e conferir só na equação escalonada. Hábito: escreva em palavras o que cada letra representa e, no fim, substitua a resposta nas equações originais e releia a pergunta.",
+      "<b>Resumo para revisar</b>: equação linear tem as incógnitas só multiplicadas por números e somadas. Solução é o que satisfaz todas as equações ao mesmo tempo. Forma matricial: \\(AX = B\\); matriz completa = coeficientes mais a coluna dos termos independentes. As operações elementares (trocar linhas, multiplicar por \\(k \\ne 0\\), somar a uma linha um múltiplo de outra) dão sistemas equivalentes. Escalonar é zerar abaixo do pivô até virar escada; depois vem a retrossubstituição. \\(0 = 0\\) indica infinitas soluções; \\(0 = c\\), com \\(c \\ne 0\\), nenhuma. Se \\(A\\) é invertível, \\(X = A^{-1}B\\)."
      ]
     }
    ],
@@ -1663,6 +1887,10 @@
     {
      "f": "\\[L_i \\leftarrow L_i + k\\,L_j\\]",
      "d": "Operação elementar principal: somar a uma linha um múltiplo de outra, sem mudar as soluções."
+    },
+    {
+     "f": "\\[AX = B,\\ \\det A \\ne 0 \\;\\Rightarrow\\; X = A^{-1}B\\]",
+     "d": "Com a matriz dos coeficientes invertível, a solução é única e sai da inversa."
     }
    ],
    "exemplos": [
@@ -1682,7 +1910,8 @@
    "erros": [
     "Aplicar a operação só nos coeficientes e esquecer o termo independente. A linha inteira, inclusive o número depois da barra, entra na conta.",
     "Errar o sinal ao subtrair linhas, como fazer \\(-1 - 2\\cdot 1 = 1\\). Escreva a conta de cada posição separadamente quando houver negativos.",
-    "Conferir a solução só na última equação escalonada. Confira sempre nas equações originais."
+    "Conferir a solução só na última equação escalonada. Confira sempre nas equações originais.",
+    "Montar a equação ao contrário: \\\"o pai tem 4 anos a mais que a mãe\\\" é \\(p = m + 4\\). Teste com números simples (mãe 30, pai 34) antes de seguir."
    ],
    "exercicios": [
     {
@@ -1715,10 +1944,26 @@
     },
     {
      "nivel": "médio",
-     "q": "Escreva a matriz completa do sistema \\(2x - y + 3z = 1\\), \\(x + 4z = 0\\), \\(-x + 2y = 5\\).",
+     "q": "Escreva a matriz completa do sistema \\(2x - y + 3z = 1\\), \\(x + 4z = 0\\), \\(-x + 2y = 5\\). Dê os 12 números, linha a linha.",
      "r": "\\(\\left[\\begin{array}{ccc|c}2&-1&3&1\\\\1&0&4&0\\\\-1&2&0&5\\end{array}\\right]\\). Repare nos zeros: \\(y\\) não aparece na 2ª equação e \\(z\\) não aparece na 3ª.",
      "gab": {
-      "t": "aberta"
+      "t": "num",
+      "v": [
+       2,
+       -1,
+       3,
+       1,
+       1,
+       0,
+       4,
+       0,
+       -1,
+       2,
+       0,
+       5
+      ],
+      "u": "",
+      "dica": "os 12 números da matriz completa, linha a linha; sep. por ;"
      }
     },
     {
@@ -1764,6 +2009,50 @@
       ],
       "u": "",
       "dica": "a, b e c; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Resolva o sistema já escalonado \\(x + 2y = 8\\) e \\(3y = 9\\).",
+     "r": "Da última: \\(y = 3\\). Na primeira: \\(x = 8 - 2 \\cdot 3 = 2\\). Solução \\((2, 3)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       3
+      ],
+      "u": "",
+      "dica": "x e y; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva: \\(x + y + z = 10\\), \\(x - y = 2\\) e \\(y - z = 1\\).",
+     "r": "Escreva tudo em função de \\(y\\): \\(x = y + 2\\) e \\(z = y - 1\\). Na primeira: \\((y + 2) + y + (y - 1) = 10\\), \\(3y = 9\\), \\(y = 3\\). Então \\(x = 5\\) e \\(z = 2\\). Conferência: \\(5 + 3 + 2 = 10\\), \\(5 - 3 = 2\\) e \\(3 - 2 = 1\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       3,
+       2
+      ],
+      "u": "",
+      "dica": "x, y e z; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) A soma das idades de um pai, de uma mãe e do filho deles é 90 anos. O pai tem 4 anos a mais que a mãe, e há 3 anos a idade da mãe era o triplo da idade do filho. Qual a idade de cada um hoje?",
+     "r": "Com \\(p\\), \\(m\\) e \\(f\\) as idades de hoje: \\(p + m + f = 90\\), \\(p = m + 4\\) e \\(m - 3 = 3(f - 3)\\), ou seja, \\(m = 3f - 6\\). Então \\(p = 3f - 2\\). Substituindo na soma: \\((3f - 2) + (3f - 6) + f = 90\\), \\(7f = 98\\), \\(f = 14\\). Logo \\(m = 36\\) e \\(p = 40\\). Conferência: \\(40 + 36 + 14 = 90\\) e, há 3 anos, \\(33 = 3 \\cdot 11\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       40,
+       36,
+       14
+      ],
+      "u": "anos",
+      "dica": "pai, mãe e filho; sep. por ;"
      }
     }
    ],
@@ -1849,6 +2138,10 @@
     {
      "f": "Retrossubstituição",
      "v": "Resolver de baixo para cima, depois de escalonar."
+    },
+    {
+     "f": "Sistemas equivalentes",
+     "v": "Têm exatamente as mesmas soluções; as operações elementares não mudam o conjunto solução."
     }
    ],
    "figs": [
@@ -1861,18 +2154,22 @@
    "refs": [
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 2, Saraiva, capítulo sobre sistemas lineares e escalonamento"
+     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, Matrizes, Determinantes e Sistemas), Atual, capítulo de sistemas lineares (escalonamento)"
     },
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 2, Ática, capítulo sobre sistemas lineares e escalonamento"
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 2, Saraiva, capítulo de sistemas lineares"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, matrizes, determinantes, sistemas), Atual, capítulo sobre sistemas lineares e escalonamento"
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 2, Ática, capítulo de sistemas lineares"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, Moderna, capítulo de sistemas lineares"
     }
    ],
-   "le": "Dante, Matemática: contexto e aplicações, vol. 2, capítulo sobre sistemas lineares (escalonamento).",
+   "le": "Dante, Matemática: Contexto & Aplicações, vol. 2, capítulo de sistemas lineares (escalonamento).",
    "video": "",
    "id": 163,
    "missao": {
@@ -2133,20 +2430,22 @@
    "t": "Regra de Cramer e discussão de sistemas",
    "tema": "Sistemas lineares",
    "min": 22,
-   "intro": "Nem todo sistema tem uma resposta única: alguns têm infinitas, outros nenhuma. Nesta aula você aprende a classificar um sistema, a usar a regra de Cramer quando a solução é única e a discutir sistemas com parâmetros.",
+   "intro": "Nem todo sistema tem uma resposta única: alguns têm infinitas, outros nenhuma. Neste conteúdo você aprende a classificar um sistema, a usar a regra de Cramer quando a solução é única e a discutir sistemas com parâmetros.",
    "secoes": [
     {
      "h": "Três finais possíveis",
      "p": [
       "Pense em duas retas no plano. Elas podem se cruzar num único ponto, ser paralelas e nunca se encontrar, ou ser a mesma reta desenhada duas vezes. Cada caso corresponde a um tipo de sistema \\(2 \\times 2\\), e essa classificação vale para sistemas de qualquer tamanho.",
       "<ul><li><b>SPD</b> (sistema possível e determinado): exatamente uma solução, como as retas que se cruzam.</li><li><b>SPI</b> (possível e indeterminado): infinitas soluções, como as retas coincidentes.</li><li><b>SI</b> (impossível): nenhuma solução, como as retas paralelas distintas.</li></ul>",
-      "No escalonamento, os três casos aparecem assim: se a escada chega até a última incógnita com um número diferente de zero na frente, é SPD. Se alguma equação vira \\(0 = 0\\) e sobram menos equações que incógnitas, é SPI. Se aparece uma equação do tipo \\(0 = 5\\), uma afirmação falsa, é SI. Por exemplo, \\(x + y = 3\\) e \\(2x + 2y = 7\\): dobrando a 1ª, \\(2x + 2y = 6\\), que contradiz \\(2x + 2y = 7\\)."
+      "No escalonamento, os três casos aparecem assim: se a escada chega até a última incógnita com um número diferente de zero na frente, é SPD. Se alguma equação vira \\(0 = 0\\) e sobram menos equações que incógnitas, é SPI. Se aparece uma equação do tipo \\(0 = 5\\), uma afirmação falsa, é SI. Por exemplo, \\(x + y = 3\\) e \\(2x + 2y = 7\\): dobrando a 1ª, \\(2x + 2y = 6\\), que contradiz \\(2x + 2y = 7\\).",
+      "Quando o sistema é SPI, não é verdade que qualquer valor serve: as soluções seguem uma regra. Em \\(x + y = 3\\) e \\(2x + 2y = 6\\), a segunda equação é o dobro da primeira, e sobra só \\(x + y = 3\\). Escolhendo \\(x = t\\), vem \\(y = 3 - t\\), e a <b>solução geral</b> é \\((t,\\ 3 - t)\\), com \\(t\\) real: \\((0, 3)\\), \\((1, 2)\\) e \\((-2, 5)\\) são algumas delas. A incógnita que pode assumir qualquer valor é a <b>variável livre</b>; o número de variáveis livres é o número de incógnitas menos o de equações que sobram depois de escalonar."
      ]
     },
     {
      "h": "A regra de Cramer",
      "p": [
       "Quando o sistema tem o mesmo número de equações e incógnitas, dá para usar determinantes. Seja \\(D\\) o determinante da matriz dos coeficientes. Para cada incógnita, monte outro determinante trocando a coluna dela pela coluna dos termos independentes: \\(D_x\\), \\(D_y\\), \\(D_z\\). A <b>regra de Cramer</b> diz que, se \\(D \\ne 0\\), então \\(x = D_x/D\\), \\(y = D_y/D\\), e assim por diante.",
+      "De onde vem a regra? Pegue \\(ax + by = e\\) e \\(cx + dy = f\\). Multiplique a primeira por \\(d\\), a segunda por \\(b\\) e subtraia: o \\(y\\) some e fica \\((ad - bc)x = ed - bf\\). O número que multiplica \\(x\\) é \\(D\\), e o da direita é exatamente \\(D_x = \\det\\begin{bmatrix}e&b\\\\f&d\\end{bmatrix}\\). Daí \\(x = D_x/D\\), desde que \\(D \\ne 0\\). Eliminando o \\(x\\) do mesmo jeito, chega-se a \\(y = D_y/D\\).",
       "Exemplo: \\(3x + 2y = 12\\) e \\(x - y = -1\\). Temos \\(D = 3 \\cdot (-1) - 2 \\cdot 1 = -5\\). Trocando a coluna de \\(x\\) por \\((12, -1)\\): \\(D_x = 12 \\cdot (-1) - 2 \\cdot (-1) = -10\\). Trocando a de \\(y\\): \\(D_y = 3 \\cdot (-1) - 12 \\cdot 1 = -15\\). Logo \\(x = 2\\) e \\(y = 3\\).",
       "Cramer é ótimo para sistemas \\(2 \\times 2\\) e \\(3 \\times 3\\), principalmente quando a questão pede só uma das incógnitas: você calcula \\(D\\) e um único \\(D_x\\). Para sistemas grandes, porém, o número de contas explode, e o escalonamento fica bem mais rápido.",
       "Repare que a regra só funciona porque \\(D\\) aparece no denominador. Quando \\(D = 0\\), as frações não existem, e isso é um aviso de que o sistema não tem solução única. Em sistemas \\(3 \\times 3\\), cada determinante pode ser calculado por Sarrus; para ganhar tempo, calcule \\(D\\) primeiro: se ele der zero, nem vale a pena montar \\(D_x\\), \\(D_y\\) e \\(D_z\\), e você já parte para o escalonamento."
@@ -2157,6 +2456,7 @@
      "p": [
       "Discutir um sistema é dizer, para cada valor de um parâmetro (uma letra como \\(k\\) ou \\(m\\)), se ele é SPD, SPI ou SI. O roteiro é: primeiro calcule \\(D\\). Onde \\(D \\ne 0\\), o sistema é SPD, sem mais conta. Onde \\(D = 0\\), Cramer não serve, e você precisa substituir o valor do parâmetro e escalonar para ver se é SPI ou SI.",
       "Exemplo: \\(x + ky = 2\\) e \\(2x + 4y = m\\). Temos \\(D = 4 - 2k\\). Para \\(k \\ne 2\\), é SPD. Para \\(k = 2\\), o sistema fica \\(x + 2y = 2\\) e \\(2x + 4y = m\\). A 2ª equação é o dobro da 1ª só se \\(m = 4\\): aí as retas coincidem e é SPI. Se \\(m \\ne 4\\), as retas são paralelas e é SI.",
+      "Em sistemas \\(3 \\times 3\\) o roteiro é o mesmo. Para \\(x + y + z = 1\\), \\(x + 2y + 3z = 2\\) e \\(x + 3y + kz = m\\), Sarrus dá \\(D = k - 5\\): para \\(k \\ne 5\\), o sistema é SPD. Com \\(k = 5\\), escalone: \\(L_2 - L_1\\) dá \\(y + 2z = 1\\) e \\(L_3 - L_1\\) dá \\(2y + 4z = m - 1\\). Fazendo \\(L_3 - 2L_2\\), sobra \\(0 = m - 3\\). Então \\(k = 5\\) e \\(m = 3\\) dão SPI; \\(k = 5\\) e \\(m \\ne 3\\) dão SI.",
       "Cuidado: em sistemas \\(3 \\times 3\\), ter \\(D = 0\\) e também \\(D_x = D_y = D_z = 0\\) não garante que o sistema seja SPI. Pode ser SI mesmo assim. Por isso, quando \\(D = 0\\), a decisão final sempre vem do escalonamento."
      ]
     },
@@ -2165,7 +2465,16 @@
      "p": [
       "Um sistema é <b>homogêneo</b> quando todos os termos independentes são zero. Ele nunca é impossível, porque zerar todas as incógnitas sempre funciona: essa é a <b>solução trivial</b>. A pergunta interessante é se existem outras soluções.",
       "Para um homogêneo com o mesmo número de equações e incógnitas, a resposta vem do determinante. Se \\(D \\ne 0\\), ele é SPD e só tem a solução trivial. Se \\(D = 0\\), ele é SPI e tem infinitas soluções, incluindo não triviais. Esse fato aparece em Física e Química, por exemplo, no balanceamento de equações químicas, em que os coeficientes procurados formam um sistema homogêneo e queremos justamente uma solução diferente de zero.",
+      "Exemplo: \\(x + 2y = 0\\) e \\(2x + 4y = 0\\) têm \\(D = 4 - 4 = 0\\), então há soluções além de \\((0, 0)\\). As duas equações dizem a mesma coisa, \\(x = -2y\\), e a solução geral é \\((-2t,\\ t)\\), com \\(t\\) real: \\((-2, 1)\\) e \\((4, -2)\\) são exemplos.",
       "Para escolher o método numa prova, uma regra prática ajuda. Se o sistema é \\(2 \\times 2\\) ou a questão pede uma única incógnita de um \\(3 \\times 3\\), Cramer costuma ser mais rápido. Se o sistema tem parâmetro, comece por \\(D\\) e só escalone nos valores que o zeram. Se tem mais equações que incógnitas, ou o contrário, Cramer nem se aplica, e o escalonamento resolve tudo. E qualquer que seja o caminho, substitua a resposta nas equações originais antes de marcar a alternativa."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Discussão de sistemas é assunto clássico dos vestibulares tradicionais (FUVEST, UNICAMP, UNESP) e, principalmente, das escolas militares: o enunciado traz um parâmetro e pergunta para quais valores o sistema tem solução única, infinitas ou nenhuma. Também caem a regra de Cramer para achar uma incógnita só, sistemas homogêneos com solução não trivial e a interpretação geométrica com retas (no \\(2 \\times 2\\)) e planos (no \\(3 \\times 3\\)). No ENEM, o mais comum é a interpretação: reconhecer, pelo contexto, que as informações são repetidas (infinitas soluções) ou contraditórias (nenhuma).",
+      "Pegadinhas: concluir SPI sempre que \\(D = 0\\), sem escalonar; trocar a linha em vez da coluna ao montar \\(D_x\\); dividir por \\(D\\) quando ele pode ser zero para algum valor do parâmetro; achar que um homogêneo pode ser impossível; e confundir SPI com \\\"qualquer par serve\\\". Hábito: calcule \\(D\\) primeiro, ache os valores do parâmetro que o zeram e só nesses valores substitua e escalone, anotando a conclusão de cada caso numa linha separada.",
+      "<b>Resumo para revisar</b>: SPD = uma solução; SPI = infinitas; SI = nenhuma. No escalonamento, \\(0 = 0\\) com menos equações que incógnitas indica SPI; \\(0 = c\\), com \\(c \\ne 0\\), indica SI. Cramer (sistema \\(n \\times n\\)): \\(x = D_x/D\\), com \\(D \\ne 0\\), e \\(D_x\\) troca a coluna de \\(x\\) pelos termos independentes. \\(D \\ne 0\\): SPD. \\(D = 0\\): SPI ou SI, decidido no escalonamento. Homogêneo é sempre possível: com \\(D \\ne 0\\), só a solução trivial; com \\(D = 0\\), infinitas. A solução de um SPI se escreve com variável livre, como \\((t,\\ 3 - t)\\)."
      ]
     }
    ],
@@ -2181,6 +2490,10 @@
     {
      "f": "\\[D = 0 \\Rightarrow \\text{SPI ou SI (decidir escalonando)}\\]",
      "d": "Com determinante zero, o sistema não é SPD; só o escalonamento diz qual dos outros dois casos é."
+    },
+    {
+     "f": "\\[\\begin{cases}ax + by = e\\\\cx + dy = f\\end{cases} \\;\\Rightarrow\\; x = \\frac{ed - bf}{ad - bc},\\quad y = \\frac{af - ce}{ad - bc}\\]",
+     "d": "Cramer escrito por extenso para o sistema \\(2 \\times 2\\), com \\(ad - bc \\ne 0\\)."
     }
    ],
    "exemplos": [
@@ -2200,7 +2513,8 @@
    "erros": [
     "Usar Cramer quando \\(D = 0\\). A divisão por zero não existe, e o sistema não é SPD; é preciso escalonar.",
     "Ao montar \\(D_x\\), trocar a linha em vez da coluna. A coluna dos termos independentes entra no lugar da coluna da incógnita.",
-    "Concluir SPI só porque \\(D = D_x = D_y = D_z = 0\\) num \\(3 \\times 3\\). Isso pode acontecer num sistema impossível."
+    "Concluir SPI só porque \\(D = D_x = D_y = D_z = 0\\) num \\(3 \\times 3\\). Isso pode acontecer num sistema impossível.",
+    "Achar que SPI quer dizer que qualquer valor serve. As infinitas soluções seguem uma regra, como \\((t,\\ 3 - t)\\): o par \\((1, 1)\\) não é solução de \\(x + y = 3\\)."
    ],
    "exercicios": [
     {
@@ -2282,8 +2596,48 @@
        55,
        25
       ],
-      "u": "R$",
+      "u": "reais",
       "dica": "camiseta, bermuda, boné; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule o determinante \\(D\\) do sistema \\(4x - y = 3\\) e \\(2x + 5y = 7\\). Ele é SPD?",
+     "r": "\\(D = 4 \\cdot 5 - (-1) \\cdot 2 = 20 + 2 = 22\\). Como \\(D \\ne 0\\), é SPD (a solução é \\(x = 1\\), \\(y = 1\\)).",
+     "gab": {
+      "t": "num",
+      "v": [
+       22
+      ],
+      "u": "",
+      "dica": "valor de D"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Use Cramer para achar só o valor de \\(y\\) no sistema \\(2x + 3y = 13\\) e \\(5x - y = 7\\).",
+     "r": "\\(D = 2 \\cdot (-1) - 3 \\cdot 5 = -17\\). \\(D_y = \\det\\begin{bmatrix}2&13\\\\5&7\\end{bmatrix} = 14 - 65 = -51\\). \\(y = \\frac{-51}{-17} = 3\\). Conferência: com \\(y = 3\\), a primeira dá \\(x = 2\\), e \\(5 \\cdot 2 - 3 = 7\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3
+      ],
+      "u": "",
+      "dica": "valor de y"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Considere o sistema \\(x + y + z = 2\\), \\(x + 2y + 3z = 5\\) e \\(2x + 3y + kz = m\\). Para qual valor de \\(k\\) ele deixa de ser SPD? Com esse \\(k\\), qual valor de \\(m\\) torna o sistema SPI?",
+     "r": "\\(D = \\det\\begin{bmatrix}1&1&1\\\\1&2&3\\\\2&3&k\\end{bmatrix} = (2k - 9) - (k - 6) + (3 - 4) = k - 4\\). Não é SPD só para \\(k = 4\\). Com \\(k = 4\\), escalone: \\(L_2 - L_1\\) dá \\(y + 2z = 3\\); \\(L_3 - 2L_1\\) dá \\(y + 2z = m - 4\\). Subtraindo, \\(0 = m - 7\\). Para \\(m = 7\\), sobra \\(0 = 0\\) e o sistema é SPI; para \\(m \\ne 7\\), é SI.",
+     "gab": {
+      "t": "num",
+      "v": [
+       4,
+       7
+      ],
+      "u": "",
+      "dica": "k e m; sep. por ;"
      }
     }
    ],
@@ -2369,6 +2723,10 @@
     {
      "f": "Homogêneo com soluções não triviais",
      "v": "Acontece quando \\(D = 0\\)."
+    },
+    {
+     "f": "Solução geral de \\(x + y = 3\\) (SPI)",
+     "v": "\\((t,\\ 3 - t)\\), com \\(t\\) real."
     }
    ],
    "figs": [
@@ -2381,18 +2739,22 @@
    "refs": [
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 2, Saraiva, capítulo sobre discussão de sistemas lineares e regra de Cramer"
+     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, Matrizes, Determinantes e Sistemas), Atual, capítulo de sistemas lineares (regra de Cramer e discussão)"
     },
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 2, Ática, capítulo sobre discussão de sistemas lineares e regra de Cramer"
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 2, Saraiva, capítulo de sistemas lineares (discussão)"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, matrizes, determinantes, sistemas), Atual, capítulo sobre discussão de sistemas lineares e regra de Cramer"
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 2, Ática, capítulo de sistemas lineares (regra de Cramer e discussão)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, Moderna, capítulo de sistemas lineares"
     }
    ],
-   "le": "Iezzi e Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulo sobre sistemas lineares (regra de Cramer e discussão).",
+   "le": "Iezzi e Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulo de sistemas lineares (Cramer e discussão).",
    "video": "",
    "id": 164,
    "missao": {

@@ -145,3 +145,22 @@ Tipos (além de `escolha`, `vf`, `numero`, `ordem`, `pares` das missões):
 - `lacuna` {q, txt com "[]" nas lacunas, tiles[], r[] (uma peça por lacuna, na ordem)} → ex.: "2x + 3 = 11 → 2x = [] → x = []". O txt pode ter TeX entre as lacunas (cada pedaço de TeX completo entre \( \); não corte uma fórmula no meio com []).
 - `reta` {q, min, max, passo, marcas, r, tol?, ini?, rotulos?} → arrastar o ponto até r (r múltiplo do passo, até 80 passos; nunca igual a ini, que por padrão é min).
 - `widget` {q, w, cfg, resp, com} → um componente do Brinque com alvo (mesmas regras da seção Missões); `resp` diz em texto curto o que era para fazer ("2 fatias de 6").
+
+## Padrão cursinho (desde 18/12/2026 · pedido do Bruno)
+A plataforma passa a servir também a quem faz **cursinho pré-vestibular**, além de Ensino Básico e graduação em Exatas. Na interface, "aula" virou **"Conteúdo de apoio"** (só texto visível; URLs `/aula/`, campos e chaves continuam iguais). Piloto pronto: `cinematica.json` (conteúdo novo id 154 "Vetores e composição de movimentos" + seção "Como cai na prova" no conteúdo 1).
+
+**Cada conteúdo (Escola e cursinho):**
+- 5 a 6 seções, ≈ 1100–1600 palavras: intuição com exemplo do dia a dia → definição → matemática passo a passo → casos que a prova cobra → **"Como cai na prova"** (penúltima ou última seção: em que tipo de questão aparece, as pegadinhas mais comuns, um hábito que evita erro) → parágrafo final **"<b>Resumo para revisar</b>: …"** com as fórmulas e regras em uma frase cada.
+- `exemplos`: 3, resolvidos em passos ("Passo 1: …"), com conferência no fim quando der.
+- `exercicios`: **9, sendo 3 fáceis, 3 médios e 3 difíceis**, todos com `gab` (correção automática). Fácil = aplicação direta, um passo. Médio = dois ou três passos. Difícil = nível de vestibular (contexto, interpretação, pegadinha), pode levar "(Estilo vestibular)" ou "(Estilo ENEM)". **Nunca** escrever "(FUVEST 2019)" etc. sem a questão ser a original, conferida na prova oficial publicada pela banca.
+- `questoes`: 5 de múltipla escolha, `com` explicando a certa e a pegadinha.
+- `erros`: 3 a 4. `cards`: 5. `figs`: pelo menos 1 SVG que explique de verdade.
+- Exercícios novos entram **sempre no fim da lista** (a chave do exercício resolvido é a posição). Não reordenar.
+- Conteúdo novo numa disciplina: **no fim da lista** de `aulas`, com `id` fixo maior que o maior do curso (em 18/12: Física 154, Matemática 174, Astronomia 40). Os scripts `missoes/<slug>.py` e `missoes/treino_<slug>.py` casam missões por posição e têm `assert len(...)`: ao acrescentar conteúdo, acrescente também a missão/treino dele no script (ou o script para com erro, o que é o esperado).
+
+**Referências (`refs` e `le`) — só o que se usa de verdade em escola, cursinho e faculdade:**
+- Ensino Médio / cursinho, Física: Ramalho, Ferraro e Soares, *Os Fundamentos da Física* (Moderna); Helou, Gualter e Newton, *Tópicos de Física* (Saraiva); Calçada e Sampaio, *Física Clássica* (Atual); Gaspar, *Compreendendo a Física* (Ática); Hewitt, *Física Conceitual* (Bookman).
+- Ensino Médio / cursinho, Matemática: Iezzi et al., *Fundamentos de Matemática Elementar* (Atual, 11 volumes); Iezzi et al., *Matemática: Ciência e Aplicações* (Saraiva); Paiva, *Matemática* (Moderna); Dante, *Matemática: Contexto & Aplicações* (Ática); Morgado et al., *Análise Combinatória e Probabilidade* (SBM).
+- Graduação: a lista "Livros do curso" acima (Halliday, Nussenzveig, Stewart, Guidorizzi etc.).
+- Provas: as provas e resoluções oficiais publicadas pelas bancas (INEP para o ENEM, Fuvest, Comvest/Unicamp, Vunesp) podem ser citadas como `{"tipo": "dados", "t": "INEP. Provas e gabaritos do ENEM", "url": "https://www.gov.br/inep/..."}` só com url conferida.
+- **Apostilas de sistemas de ensino (ETAPA, Anglo, Objetivo, Poliedro, Bernoulli, Farias Brito) são material próprio e pago: servem de régua de profundidade e de ordem dos tópicos, mas não se copia texto, exercício nem figura delas, e não se citam como referência.** Nada de blog, Wikipédia, Brasil Escola, Toda Matéria, Mundo Educação.

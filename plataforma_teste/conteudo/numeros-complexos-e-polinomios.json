@@ -6,7 +6,7 @@
    "t": "Números complexos na forma algébrica",
    "tema": "Números complexos",
    "min": 20,
-   "intro": "Na escola você aprendeu que não existe raiz quadrada de número negativo. Nesta aula a gente cria um número que resolve isso, o \\(i\\), e aprende a fazer contas com ele como se fosse uma letra da álgebra, com uma única regra nova.",
+   "intro": "Na escola você aprendeu que não existe raiz quadrada de número negativo. Neste conteúdo a gente cria um número que resolve isso, o \\(i\\), e aprende a fazer contas com ele como se fosse uma letra da álgebra, com uma única regra nova.",
    "secoes": [
     {
      "h": "Por que inventar um número novo?",
@@ -40,6 +40,23 @@
       "Isso resolve a divisão. Para calcular \\(\\frac{5 + i}{1 - i}\\), multiplique em cima e embaixo pelo conjugado do denominador, \\(1 + i\\). Embaixo fica \\(1^2 + 1^2 = 2\\), um número real. Em cima, \\((5 + i)(1 + i) = 5 + 5i + i + i^2 = 4 + 6i\\). Dividindo por 2, o resultado é \\(2 + 3i\\). Sempre dá para conferir: \\((2 + 3i)(1 - i)\\) tem que voltar a \\(5 + i\\).",
       "Com essas quatro operações, os complexos funcionam como os reais: valem comutativa, associativa e distributiva. A única regra nova é \\(i^2 = -1\\). Um bom exemplo de uso é a equação do 2º grau com discriminante negativo. Em \\(x^2 - 4x + 13 = 0\\), temos \\(\\Delta = 16 - 52 = -36\\) e \\(\\sqrt{-36} = 6i\\). Logo \\(x = \\frac{4 \\pm 6i}{2}\\), ou seja, \\(x = 2 + 3i\\) ou \\(x = 2 - 3i\\). Repare que as duas raízes são conjugadas: isso sempre acontece quando os coeficientes são reais."
      ]
+    },
+    {
+     "h": "Casos que a prova cobra",
+     "p": [
+      "<b>Equação com \\(z\\) e \\(\\bar{z}\\).</b> Quando a equação mistura o número e o conjugado, não tente isolar \\(z\\). Escreva \\(z = a + bi\\) e \\(\\bar{z} = a - bi\\), desenvolva e iguale parte real com parte real e imaginária com imaginária. Exemplo: \\(2z - \\bar{z} = 3 + 6i\\). O lado esquerdo vira \\(2a + 2bi - a + bi = a + 3bi\\). Então \\(a = 3\\) e \\(3b = 6\\), ou seja, \\(z = 3 + 2i\\). Conferência: \\(2(3 + 2i) - (3 - 2i) = 6 + 4i - 3 + 2i = 3 + 6i\\).",
+      "<b>Real ou imaginário puro depois de uma conta.</b> Perguntas como “para que \\(k\\) o número \\(\\frac{1 + ki}{1 - i}\\) é real?” pedem a conta inteira antes da condição. Multiplicando pelo conjugado do denominador: \\(\\frac{(1 + ki)(1 + i)}{2} = \\frac{(1 - k) + (1 + k)i}{2}\\). Para ser real, a parte imaginária zera: \\(k = -1\\) (e o número vale 1). Para ser imaginário puro, a parte real zera e a imaginária não: \\(k = 1\\), e o número vale \\(i\\).",
+      "<b>Somas de potências de \\(i\\).</b> Quatro potências seguidas sempre somam zero: \\(i^n + i^{n+1} + i^{n+2} + i^{n+3} = i^n(1 + i - 1 - i) = 0\\). Então, numa soma longa, risque os blocos de quatro e olhe só o que sobra. Em \\(1 + i + i^2 + \\dots + i^{2025}\\) há 2026 parcelas; \\(2026 = 4\\cdot 506 + 2\\), então sobram as duas últimas, \\(i^{2024} + i^{2025} = 1 + i\\), e esse é o valor da soma.",
+      "<b>Atalhos com o conjugado.</b> Valem \\(\\overline{z + w} = \\bar{z} + \\bar{w}\\) e \\(\\overline{z\\cdot w} = \\bar{z}\\cdot\\bar{w}\\). Além disso, \\(z + \\bar{z} = 2a\\) é sempre real e \\(z - \\bar{z} = 2bi\\) é imaginário puro (ou zero): para \\(z = 4 - 3i\\), dá 8 e \\(-6i\\). Por isso \\(z = \\bar{z}\\) acontece exatamente quando \\(z\\) é real. Outro atalho que economiza muito tempo: \\((1 + i)^2 = 2i\\) e \\((1 - i)^2 = -2i\\), então \\((1 + i)^{2n} = (2i)^n\\)."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, números complexos são raros. O assunto pesa nos vestibulares tradicionais (FUVEST, UNICAMP, UNESP) e, mais ainda, nas escolas militares (EsPCEx, AFA, EFOMM, Escola Naval, ITA e IME). As questões típicas pedem uma conta com conjugado, uma potência alta de \\(i\\), o valor de um parâmetro para o número ser real ou imaginário puro, ou uma equação com \\(z\\) e \\(\\bar{z}\\). Muitas vezes a forma algébrica é só o primeiro passo de uma questão sobre o plano de Argand-Gauss.",
+      "As pegadinhas mais comuns: trocar \\(i^2\\) por \\(+1\\), dizer que a parte imaginária de \\(4 - 7i\\) é \\(-7i\\), dividir parte por parte, esquecer de exigir \\(b \\ne 0\\) no imaginário puro e errar o resto da divisão do expoente por 4. O hábito que evita quase tudo: conferir no fim. Na divisão, multiplique o resultado pelo denominador e veja se volta ao numerador; numa equação, substitua o \\(z\\) encontrado.",
+      "<b>Resumo para revisar</b>: \\(i^2 = -1\\). \\(z = a + bi\\), com \\(\\mathrm{Re}(z) = a\\) e \\(\\mathrm{Im}(z) = b\\) (sem o \\(i\\)). Real: \\(b = 0\\); imaginário puro: \\(a = 0\\) e \\(b \\ne 0\\). Iguais: partes reais iguais e imaginárias iguais. Conjugado: \\(\\bar{z} = a - bi\\), e \\(z\\cdot\\bar{z} = a^2 + b^2\\). Dividir: multiplicar em cima e embaixo pelo conjugado do denominador. \\(i^n\\) depende do resto de \\(n\\) por 4, e quatro potências seguidas somam zero. \\((1 + i)^2 = 2i\\)."
+     ]
     }
    ],
    "formulas": [
@@ -58,6 +75,10 @@
     {
      "f": "\\[i^n=i^{\\,r},\\quad r=\\text{resto da divisão de } n \\text{ por } 4\\]",
      "d": "as potências de \\(i\\) se repetem de 4 em 4."
+    },
+    {
+     "f": "\\[z+\\bar{z}=2a,\\qquad z-\\bar{z}=2bi,\\qquad \\overline{z\\cdot w}=\\bar{z}\\cdot\\bar{w}\\]",
+     "d": "propriedades do conjugado que resolvem equações com \\(z\\) e \\(\\bar{z}\\)."
     }
    ],
    "exemplos": [
@@ -77,7 +98,8 @@
    "erros": [
     "Esquecer de trocar \\(i^2\\) por \\(-1\\) (ou trocar por \\(+1\\)). Em \\((1 + 2i)(3 - i)\\), o termo \\(-2i^2\\) vale \\(+2\\), e o resultado é \\(5 + 5i\\), não \\(1 + 5i\\).",
     "Dizer que a parte imaginária de \\(4 - 7i\\) é \\(-7i\\). A parte imaginária é o número real \\(-7\\); o \\(i\\) só indica onde ela está.",
-    "Dividir parte por parte: \\(\\frac{5 + i}{1 - i}\\) não é \\(\\frac{5}{1} + \\frac{i}{-i}\\). Sempre multiplique pelo conjugado do denominador."
+    "Dividir parte por parte: \\(\\frac{5 + i}{1 - i}\\) não é \\(\\frac{5}{1} + \\frac{i}{-i}\\). Sempre multiplique pelo conjugado do denominador.",
+    "Ao procurar um imaginário puro, impor só a parte real nula. Também é preciso parte imaginária diferente de zero: se as duas zeram, o número é 0, que é real."
    ],
    "exercicios": [
     {
@@ -89,7 +111,8 @@
       "v": [
        "-i",
        "−i",
-       "0-i"
+       "0-i",
+       "0 - i"
       ],
       "dica": "valor de i^27"
      }
@@ -128,7 +151,21 @@
        "2-3i,2+3i",
        "2-3i2+3i",
        "2-3i ou 2+3i",
-       "2-3i ; 2+3i"
+       "2-3i ; 2+3i",
+       "2 + 3i e 2 - 3i",
+       "2 + 3i, 2 - 3i",
+       "2 + 3i;2 - 3i",
+       "2 + 3i,2 - 3i",
+       "2 + 3i2 - 3i",
+       "2 + 3i ou 2 - 3i",
+       "2 + 3i ; 2 - 3i",
+       "2 - 3i e 2 + 3i",
+       "2 - 3i, 2 + 3i",
+       "2 - 3i;2 + 3i",
+       "2 - 3i,2 + 3i",
+       "2 - 3i2 + 3i",
+       "2 - 3i ou 2 + 3i",
+       "2 - 3i ; 2 + 3i"
       ],
       "dica": "as duas raízes"
      }
@@ -154,21 +191,65 @@
       "t": "txt",
       "v": [
        "32i",
-       "0+32i"
+       "0+32i",
+       "0 + 32i"
       ],
       "dica": "na forma a+bi"
      }
     },
     {
      "nivel": "difícil",
-     "q": "(Vestibular) Determine o número complexo \\(z\\) tal que \\(z + 2\\bar{z} = 9 - 2i\\).",
+     "q": "(Estilo vestibular) Determine o número complexo \\(z\\) tal que \\(z + 2\\bar{z} = 9 - 2i\\).",
      "r": "Escreva \\(z = a + bi\\), \\(\\bar{z} = a - bi\\). Então \\(a + bi + 2a - 2bi = 3a - bi\\). Igualando a \\(9 - 2i\\): \\(3a = 9\\) e \\(-b = -2\\). Logo \\(a = 3\\), \\(b = 2\\) e \\(z = 3 + 2i\\).",
      "gab": {
       "t": "txt",
       "v": [
-       "3+2i"
+       "3+2i",
+       "3 + 2i"
       ],
       "dica": "z na forma a+bi"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\((5 - 2i) + (-1 + 6i)\\) e dê as partes real e imaginária do resultado.",
+     "r": "Real com real: \\(5 + (-1) = 4\\). Imaginária com imaginária: \\(-2 + 6 = 4\\). Resultado: \\(4 + 4i\\), com \\(\\mathrm{Re} = 4\\) e \\(\\mathrm{Im} = 4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4,
+       4
+      ],
+      "u": "",
+      "dica": "parte real e parte imaginária; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Para que valor real de \\(k\\) o número \\(\\frac{2 + ki}{1 + i}\\) é real? Quanto ele vale nesse caso?",
+     "r": "Passo 1: multiplique pelo conjugado \\(1 - i\\): \\(\\frac{(2 + ki)(1 - i)}{2} = \\frac{2 - 2i + ki - ki^2}{2} = \\frac{(2 + k) + (k - 2)i}{2}\\). Passo 2: real exige parte imaginária nula: \\(k - 2 = 0\\), logo \\(k = 2\\). Passo 3: o número vale \\(\\frac{4}{2} = 2\\). Conferência: \\(2(1 + i) = 2 + 2i\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       2
+      ],
+      "u": "",
+      "dica": "k e o valor do número; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Sendo \\(S = i + i^2 + i^3 + \\dots + i^{50}\\) e \\(w = (1 + i)^6\\), escreva \\(S\\cdot w\\) na forma \\(a + bi\\).",
+     "r": "Passo 1: \\(S\\) tem 50 parcelas; \\(50 = 4\\cdot 12 + 2\\). Os 12 blocos de quatro somam zero e sobram \\(i^{49} + i^{50} = i - 1\\). Passo 2: \\(w = \\left[(1 + i)^2\\right]^3 = (2i)^3 = 8i^3 = -8i\\). Passo 3: \\((-1 + i)(-8i) = 8i - 8i^2 = 8 + 8i\\). Resposta: \\(8 + 8i\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       8,
+       8
+      ],
+      "u": "",
+      "dica": "a e b de a + bi; sep. por ;"
      }
     }
    ],
@@ -256,7 +337,7 @@
      "v": "Use o resto da divisão de \\(n\\) por 4: \\(i^0 = 1\\), \\(i^1 = i\\), \\(i^2 = -1\\), \\(i^3 = -i\\)."
     }
    ],
-   "le": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulo sobre números complexos (forma algébrica e operações).",
+   "le": "Iezzi et al., Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), capítulo sobre números complexos na forma algébrica.",
    "refs": [
     {
      "tipo": "livro",
@@ -269,6 +350,10 @@
     {
      "tipo": "livro",
      "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 3, Ática, capítulo sobre números complexos"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática: Paiva, vol. 3, Moderna, capítulo sobre números complexos"
     }
    ],
    "video": "",
@@ -377,7 +462,7 @@
       },
       "missao": "Cada complexo \\(a + bi\\) vira o ponto \\((a, b)\\). Marque \\(3 + 2i\\), \\(-1 + 4i\\), \\(-2 - 3i\\) e \\(4i\\).",
       "dica": "Parte real no eixo deitado, parte imaginária no eixo em pé. \\(4i\\) tem parte real 0.",
-      "fim": "É o plano de Argand-Gauss, que você vai explorar na próxima aula."
+      "fim": "É o plano de Argand-Gauss, que você vai explorar no próximo conteúdo."
      }
     ],
     "relampago": [
@@ -572,7 +657,7 @@
    "t": "Plano de Argand-Gauss e forma trigonométrica",
    "tema": "Números complexos",
    "min": 22,
-   "intro": "Todo número complexo pode ser desenhado como um ponto num plano. Quando você enxerga o número assim, ganha duas medidas novas, distância e ângulo, e a multiplicação vira um giro. É isso que esta aula mostra.",
+   "intro": "Todo número complexo pode ser desenhado como um ponto num plano. Quando você enxerga o número assim, ganha duas medidas novas, distância e ângulo, e a multiplicação vira um giro. É isso que este conteúdo mostra.",
    "secoes": [
     {
      "h": "Um número, um ponto",
@@ -603,9 +688,26 @@
     {
      "h": "Multiplicar é girar",
      "p": [
-      "A grande vantagem da forma trigonométrica aparece na multiplicação. Se \\(z_1 = \\rho_1(\\cos\\theta_1 + i\\operatorname{sen}\\theta_1)\\) e \\(z_2 = \\rho_2(\\cos\\theta_2 + i\\operatorname{sen}\\theta_2)\\), então o produto tem módulo \\(\\rho_1\\rho_2\\) e argumento \\(\\theta_1 + \\theta_2\\). Ou seja: <b>multiplicam-se os módulos e somam-se os argumentos</b>. Na divisão, divide-se os módulos e subtrai-se os argumentos.",
+      "A grande vantagem da forma trigonométrica aparece na multiplicação. Se \\(z_1 = \\rho_1(\\cos\\theta_1 + i\\operatorname{sen}\\theta_1)\\) e \\(z_2 = \\rho_2(\\cos\\theta_2 + i\\operatorname{sen}\\theta_2)\\), então o produto tem módulo \\(\\rho_1\\rho_2\\) e argumento \\(\\theta_1 + \\theta_2\\). Ou seja: <b>multiplicam-se os módulos e somam-se os argumentos</b>. Na divisão, dividem-se os módulos e subtraem-se os argumentos.",
       "O caso mais bonito é multiplicar por \\(i\\), que tem módulo 1 e argumento \\(90^\\circ\\). O módulo não muda e o ângulo aumenta \\(90^\\circ\\): multiplicar por \\(i\\) é girar a seta um quarto de volta no sentido anti-horário. Por isso \\(i^2 = -1\\): dois quartos de volta levam o 1 até o \\(-1\\). A figura mostra isso com \\(z = 2 + i\\).",
       "Repetindo o produto \\(n\\) vezes, chega-se à <b>fórmula de De Moivre</b>: \\(z^n = \\rho^n(\\cos n\\theta + i\\operatorname{sen} n\\theta)\\). Ela transforma uma potência enorme numa conta simples. Para \\((1 + i)^8\\): \\(\\rho = \\sqrt{2}\\) e \\(\\theta = 45^\\circ\\), então \\(\\rho^8 = 16\\) e \\(8\\cdot 45^\\circ = 360^\\circ\\), que é o mesmo que \\(0^\\circ\\). Resultado: \\(16(\\cos 0^\\circ + i\\operatorname{sen} 0^\\circ) = 16\\). Fazer isso com distributiva levaria muito mais tempo."
+     ]
+    },
+    {
+     "h": "Casos que a prova cobra",
+     "p": [
+      "<b>Distância entre dois complexos.</b> \\(|z - w|\\) é a distância entre os afixos de \\(z\\) e de \\(w\\), porque \\(z - w\\) é a seta que liga um ao outro. Para \\(z = 4 + 5i\\) e \\(w = 1 + i\\): \\(|z - w| = |3 + 4i| = 5\\). Daí saem os <b>lugares geométricos</b> que a prova adora: \\(|z - (2 + i)| = 3\\) é a circunferência de centro \\((2, 1)\\) e raio 3; \\(|z| \\le 2\\) é o disco de raio 2 centrado na origem; \\(|z - 1| = |z - i|\\) é a mediatriz do segmento entre \\((1, 0)\\) e \\((0, 1)\\), a reta \\(y = x\\).",
+      "<b>Quando a potência é real ou imaginária pura.</b> Por De Moivre, \\(z^n\\) é real quando \\(n\\theta\\) é múltiplo de \\(180^\\circ\\) (positivo se for múltiplo de \\(360^\\circ\\)) e é imaginário puro quando \\(n\\theta = 90^\\circ + k\\cdot 180^\\circ\\). Com \\(z = 1 + i\\sqrt{3}\\) (\\(\\theta = 60^\\circ\\)), o menor \\(n\\) com \\(z^n\\) real é 3, e \\(z^3 = 8(\\cos 180^\\circ + i\\operatorname{sen} 180^\\circ) = -8\\); real positivo só em \\(n = 6\\), com \\(z^6 = 64\\). Imaginário puro nunca: \\(60n = 90 + 180k\\) não tem solução inteira.",
+      "<b>Conjugado e inverso na forma trigonométrica.</b> O conjugado é o reflexo no eixo real: mesmo módulo e argumento \\(-\\theta\\) (ou \\(360^\\circ - \\theta\\)). O inverso \\(\\frac{1}{z}\\) tem módulo \\(\\frac{1}{\\rho}\\) e também argumento \\(-\\theta\\), porque \\(\\frac{1}{z} = \\frac{\\bar{z}}{|z|^2}\\). Assim, se \\(z = 2(\\cos 30^\\circ + i\\operatorname{sen} 30^\\circ)\\), então \\(\\frac{1}{z} = \\frac{1}{2}(\\cos 330^\\circ + i\\operatorname{sen} 330^\\circ)\\).",
+      "<b>Argumento em radianos.</b> Muitos vestibulares escrevem os ângulos em radianos: \\(\\frac{\\pi}{6} = 30^\\circ\\), \\(\\frac{\\pi}{4} = 45^\\circ\\), \\(\\frac{\\pi}{3} = 60^\\circ\\), \\(\\frac{\\pi}{2} = 90^\\circ\\), \\(\\pi = 180^\\circ\\). As regras são as mesmas. Por exemplo, \\(\\left[2\\left(\\cos\\frac{\\pi}{4} + i\\operatorname{sen}\\frac{\\pi}{4}\\right)\\right]^4 = 16(\\cos\\pi + i\\operatorname{sen}\\pi) = -16\\). Se o ângulo final passar de uma volta, tire múltiplos de \\(2\\pi\\) (ou de \\(360^\\circ\\)) antes de calcular seno e cosseno."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Na FUVEST, na UNICAMP e na UNESP, a forma trigonométrica aparece em potências altas por De Moivre, em rotações (multiplicar por \\(i\\) ou por um número de módulo 1) e em figuras no plano: vértices de quadrados e triângulos, distância entre afixos e regiões descritas por \\(|z - z_0| = r\\). Nas escolas militares (EsPCEx, AFA, EFOMM, ITA e IME) as contas são mais longas e o argumento costuma vir em radianos. No ENEM o tema é raro.",
+      "As pegadinhas mais comuns: escolher o argumento sem olhar o quadrante, multiplicar argumentos em vez de somar, esquecer de elevar o módulo na De Moivre, não reduzir ângulos maiores que \\(360^\\circ\\) e misturar graus com radianos. O hábito que evita erro: antes de qualquer conta, marque o ponto no plano. O desenho mostra o quadrante, dá uma ideia do tamanho do módulo e denuncia na hora um argumento impossível.",
+      "<b>Resumo para revisar</b>: \\(a + bi\\) é o ponto \\((a, b)\\). Módulo: \\(\\rho = \\sqrt{a^2 + b^2}\\). Argumento: \\(\\cos\\theta = \\frac{a}{\\rho}\\) e \\(\\operatorname{sen}\\theta = \\frac{b}{\\rho}\\), conferindo o quadrante. Forma trigonométrica: \\(z = \\rho(\\cos\\theta + i\\operatorname{sen}\\theta)\\). Produto: multiplica módulos e soma argumentos; quociente: divide módulos e subtrai argumentos. De Moivre: \\(z^n = \\rho^n(\\cos n\\theta + i\\operatorname{sen} n\\theta)\\). Multiplicar por \\(i\\) gira \\(90^\\circ\\). \\(|z - w|\\) é a distância entre os afixos."
      ]
     }
    ],
@@ -625,6 +727,10 @@
     {
      "f": "\\[z^n=\\rho^n\\,(\\cos n\\theta+i\\operatorname{sen} n\\theta)\\]",
      "d": "fórmula de De Moivre para potências."
+    },
+    {
+     "f": "\\[|z-w|=\\text{distância entre os afixos},\\qquad |z-z_0|=r\\ \\text{(circunferência)}\\]",
+     "d": "o módulo da diferença mede distância no plano; daí saem os lugares geométricos."
     }
    ],
    "exemplos": [
@@ -644,7 +750,8 @@
    "erros": [
     "Calcular o argumento só com \\(\\operatorname{tg}\\theta = b/a\\) e esquecer o quadrante. \\(-2 + 2i\\) e \\(2 - 2i\\) têm a mesma tangente, mas argumentos \\(135^\\circ\\) e \\(315^\\circ\\).",
     "Somar \\(a + b\\) para achar o módulo. O módulo é \\(\\sqrt{a^2 + b^2}\\): o de \\(6 - 8i\\) é 10, não 14 nem \\(-2\\).",
-    "Na multiplicação na forma trigonométrica, multiplicar os argumentos. O certo é multiplicar módulos e <b>somar</b> argumentos."
+    "Na multiplicação na forma trigonométrica, multiplicar os argumentos. O certo é multiplicar módulos e <b>somar</b> argumentos.",
+    "Esquecer de elevar o módulo na fórmula de De Moivre. \\([2(\\cos 30^\\circ + i\\operatorname{sen} 30^\\circ)]^3\\) tem módulo \\(2^3 = 8\\), não 2 nem \\(2\\cdot 3 = 6\\)."
    ],
    "exercicios": [
     {
@@ -719,7 +826,7 @@
     },
     {
      "nivel": "difícil",
-     "q": "(Vestibular) O ponto \\(A\\), afixo de \\(3 + i\\), é vértice de um quadrado centrado na origem. Ache os outros vértices e a área do quadrado.",
+     "q": "(Estilo vestibular) O ponto \\(A\\), afixo de \\(3 + i\\), é vértice de um quadrado centrado na origem. Ache os outros vértices e a área do quadrado.",
      "r": "Girar \\(90^\\circ\\) em torno da origem é multiplicar por \\(i\\): \\(i(3 + i) = -1 + 3i\\), depois \\(-3 - i\\) e \\(1 - 3i\\). O lado é a distância entre \\(3 + i\\) e \\(-1 + 3i\\): \\(\\sqrt{4^2 + 2^2} = \\sqrt{20}\\). Área \\(= (\\sqrt{20})^2 = 20\\).",
      "gab": {
       "t": "num",
@@ -728,6 +835,48 @@
       ],
       "u": "",
       "dica": "área do quadrado"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual é a distância entre os afixos de \\(z = 5 + 2i\\) e \\(w = 1 - i\\)?",
+     "r": "\\(z - w = 4 + 3i\\), e \\(|4 + 3i| = \\sqrt{16 + 9} = 5\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5
+      ],
+      "u": "",
+      "dica": "distância"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Escreva \\(z = 2 - 2i\\) na forma trigonométrica.",
+     "r": "Passo 1: \\(\\rho = \\sqrt{4 + 4} = 2\\sqrt{2}\\). Passo 2: \\(\\cos\\theta = \\frac{2}{2\\sqrt{2}} = \\frac{\\sqrt{2}}{2}\\) e \\(\\operatorname{sen}\\theta = -\\frac{\\sqrt{2}}{2}\\). Passo 3: cosseno positivo e seno negativo, 4º quadrante: \\(\\theta = 315^\\circ\\). Logo \\(z = 2\\sqrt{2}(\\cos 315^\\circ + i\\operatorname{sen} 315^\\circ)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.8284271247461903,
+       315
+      ],
+      "u": "",
+      "dica": "módulo e argumento em graus; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Seja \\(z = \\sqrt{3} + i\\). Qual o menor inteiro positivo \\(n\\) para o qual \\(z^n\\) é real? E o menor para o qual \\(z^n\\) é real e positivo? Quanto vale \\(z^n\\) neste último caso?",
+     "r": "Passo 1: \\(\\rho = 2\\) e \\(\\theta = 30^\\circ\\). Passo 2: \\(z^n\\) é real quando \\(30n\\) é múltiplo de \\(180^\\circ\\): o menor é \\(n = 6\\), com \\(z^6 = 64(\\cos 180^\\circ + i\\operatorname{sen} 180^\\circ) = -64\\), real mas negativo. Passo 3: real positivo exige \\(30n\\) múltiplo de \\(360^\\circ\\): \\(n = 12\\). Passo 4: \\(z^{12} = 2^{12}(\\cos 360^\\circ + i\\operatorname{sen} 360^\\circ) = 4096\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6,
+       12,
+       4096
+      ],
+      "u": "",
+      "dica": "n (real), n (real positivo) e o valor; sep. por ;"
      }
     }
    ],
@@ -815,7 +964,7 @@
      "v": "\\(z^n = \\rho^n(\\cos n\\theta + i\\operatorname{sen} n\\theta)\\)"
     }
    ],
-   "le": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulo sobre números complexos (plano de Argand-Gauss e forma trigonométrica).",
+   "le": "Iezzi et al., Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), capítulo sobre a forma trigonométrica e a fórmula de De Moivre.",
    "refs": [
     {
      "tipo": "livro",
@@ -827,7 +976,7 @@
     },
     {
      "tipo": "livro",
-     "t": "Lima, E. L. et al. A Matemática do Ensino Médio, vol. 3, SBM, capítulo sobre números complexos"
+     "t": "Paiva, M. Matemática: Paiva, vol. 3, Moderna, capítulo sobre números complexos (forma trigonométrica)"
     }
    ],
    "video": "",
@@ -1181,6 +1330,23 @@
       "Para multiplicar, aplique a distributiva termo a termo e depois junte os semelhantes: \\((x^2 - 3x + 2)(2x + 1) = 2x^3 + x^2 - 6x^2 - 3x + 4x + 2 = 2x^3 - 5x^2 + x + 2\\). No produto não há cancelamento do termo de maior grau: os graus se <b>somam</b>. Grau 2 vezes grau 1 dá grau 3.",
       "Um jeito rápido de conferir uma conta é testar um valor. Em \\(x = 1\\), o lado esquerdo vale \\((1 - 3 + 2)(3) = 0\\) e o direito vale \\(2 - 5 + 1 + 2 = 0\\). Se os valores fossem diferentes, haveria erro. Testar \\(x = 1\\) e \\(x = -1\\) leva segundos e pega quase todo erro de sinal."
      ]
+    },
+    {
+     "h": "Casos que a prova cobra",
+     "p": [
+      "<b>Discutir o grau quando há parâmetro.</b> Em \\(P(x) = (m^2 - 4)x^3 + (m - 2)x^2 + 3x - 1\\), o grau depende de \\(m\\). Se \\(m^2 - 4 \\ne 0\\), ou seja, \\(m \\ne \\pm 2\\), o grau é 3. Se \\(m = -2\\), o termo em \\(x^3\\) some, mas o de \\(x^2\\) vale \\(-4x^2\\): grau 2. Se \\(m = 2\\), somem os dois primeiros e sobra \\(3x - 1\\): grau 1. O roteiro é sempre o mesmo: zere o coeficiente de maior expoente e veja qual é o próximo que sobrevive.",
+      "<b>Polinômio identicamente nulo.</b> \\(P(x) \\equiv 0\\) quando todos os coeficientes são zero. Então \\((a - 1)x^2 + (b + 2)x + (c - 3) \\equiv 0\\) dá direto \\(a = 1\\), \\(b = -2\\) e \\(c = 3\\). Não confunda com \\(P(x) = 0\\) numa equação: lá se procura um valor de \\(x\\); aqui a igualdade vale para todo \\(x\\).",
+      "<b>Identidade com frações.</b> Questões pedem \\(A\\) e \\(B\\) tais que \\(\\frac{5x + 1}{(x - 1)(x + 2)} = \\frac{A}{x - 1} + \\frac{B}{x + 2}\\). Tirando o denominador, \\(5x + 1 \\equiv A(x + 2) + B(x - 1)\\). Como é uma identidade, vale para qualquer \\(x\\), então escolha valores que zeram um dos termos: \\(x = 1\\) dá \\(6 = 3A\\), \\(A = 2\\); \\(x = -2\\) dá \\(-9 = -3B\\), \\(B = 3\\). Comparar coeficientes chega ao mesmo resultado, só que mais devagar.",
+      "<b>Somas de coeficientes com sinal.</b> \\(P(1)\\) soma todos os coeficientes e \\(P(-1)\\) soma alternando sinais (os de expoente par entram com \\(+\\), os de ímpar com \\(-\\)). Então a soma dos coeficientes dos termos de grau par é \\(\\frac{P(1) + P(-1)}{2}\\) e a dos de grau ímpar é \\(\\frac{P(1) - P(-1)}{2}\\). Em \\((x + 2)^4 = x^4 + 8x^3 + 24x^2 + 32x + 16\\): \\(P(1) = 81\\) e \\(P(-1) = 1\\), logo os pares somam 41 (\\(1 + 24 + 16\\)) e os ímpares, 40 (\\(8 + 32\\)), sem desenvolver nada."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, polinômios aparecem como modelo de uma situação: o volume de uma caixa feita de uma folha, a área de um terreno com medidas em função de \\(x\\), a receita ou o lucro de uma empresa. A pergunta quase sempre é um valor numérico ou a comparação de dois valores. Na FUVEST, na UNICAMP, na UNESP e nas escolas militares, caem a identidade de polinômios (achar coeficientes), a discussão do grau com parâmetro e os truques com \\(P(0)\\), \\(P(1)\\) e \\(P(-1)\\), muitas vezes como primeiro passo de uma questão de divisão ou de equações.",
+      "As pegadinhas mais comuns: achar que a soma de dois polinômios de grau \\(n\\) tem grau \\(n\\), esquecer de trocar todos os sinais na subtração, confundir \\(P(0)\\) com a soma dos coeficientes e, na discussão do grau, esquecer que o coeficiente seguinte também pode zerar. O hábito que evita erro: depois de qualquer conta, teste \\(x = 1\\) e \\(x = -1\\) nos dois lados; se os valores não baterem, há um erro de sinal.",
+      "<b>Resumo para revisar</b>: grau é o maior expoente com coeficiente não nulo. \\(P(0)\\) é o termo independente; \\(P(1)\\) é a soma dos coeficientes; \\(P(-1)\\) é a soma alternada. Raiz: \\(P(a) = 0\\). Idênticos: mesmos coeficientes em cada potência; identicamente nulo: todos zero. Identidade vale para todo \\(x\\), então pode-se substituir valores convenientes. Soma: grau no máximo o maior. Produto: os graus se somam."
+     ]
     }
    ],
    "formulas": [
@@ -1195,6 +1361,10 @@
     {
      "f": "\\[\\operatorname{gr}(P\\cdot Q)=\\operatorname{gr}P+\\operatorname{gr}Q,\\qquad \\operatorname{gr}(P+Q)\\le\\max(\\operatorname{gr}P,\\operatorname{gr}Q)\\]",
      "d": "no produto os graus se somam; na soma o grau pode cair."
+    },
+    {
+     "f": "\\[\\text{pares}=\\frac{P(1)+P(-1)}{2},\\qquad \\text{ímpares}=\\frac{P(1)-P(-1)}{2}\\]",
+     "d": "soma dos coeficientes dos termos de grau par e de grau ímpar."
     }
    ],
    "exemplos": [
@@ -1214,7 +1384,8 @@
    "erros": [
     "Achar que a soma de dois polinômios de grau 2 tem sempre grau 2. Os termos de maior grau podem se cancelar: \\((3x^2 + x) + (-3x^2 + 1) = x + 1\\).",
     "Esquecer de distribuir o sinal na subtração: \\(P - Q\\) exige trocar o sinal de <b>todos</b> os termos de \\(Q\\).",
-    "Confundir \\(P(0)\\) com a soma dos coeficientes. \\(P(0)\\) é o termo independente; a soma dos coeficientes é \\(P(1)\\)."
+    "Confundir \\(P(0)\\) com a soma dos coeficientes. \\(P(0)\\) é o termo independente; a soma dos coeficientes é \\(P(1)\\).",
+    "Na discussão do grau com parâmetro, olhar só o coeficiente de maior expoente. Se ele zerar, o grau passa a ser o do próximo termo não nulo, e esse também pode depender do parâmetro."
    ],
    "exercicios": [
     {
@@ -1288,7 +1459,7 @@
     },
     {
      "nivel": "difícil",
-     "q": "(ENEM, adaptado) Uma folha de 20 cm × 30 cm vira uma caixa sem tampa cortando-se quadrados de lado \\(x\\) nos cantos. Escreva o volume como polinômio e calcule-o para \\(x = 5\\) cm.",
+     "q": "(Estilo ENEM) Uma folha de 20 cm × 30 cm vira uma caixa sem tampa cortando-se quadrados de lado \\(x\\) nos cantos. Escreva o volume como polinômio e calcule-o para \\(x = 5\\) cm.",
      "r": "\\(V(x) = x(20 - 2x)(30 - 2x) = 4x^3 - 100x^2 + 600x\\). Para \\(x = 5\\): \\(5\\cdot 10\\cdot 20 = 1000\\,\\mathrm{cm^3}\\) (no polinômio: \\(500 - 2500 + 3000 = 1000\\)).",
      "gab": {
       "t": "num",
@@ -1297,6 +1468,47 @@
       ],
       "u": "cm³",
       "dica": "volume para x = 5"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual é a soma dos coeficientes de \\(P(x) = (3x - 1)^4\\)?",
+     "r": "A soma dos coeficientes é \\(P(1) = (3 - 1)^4 = 2^4 = 16\\). Não precisa desenvolver.",
+     "gab": {
+      "t": "num",
+      "v": [
+       16
+      ],
+      "u": "",
+      "dica": "soma dos coeficientes"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Determine \\(A\\) e \\(B\\) tais que \\(\\frac{x + 7}{(x - 1)(x + 3)} = \\frac{A}{x - 1} + \\frac{B}{x + 3}\\) para todo \\(x\\) diferente de 1 e de \\(-3\\).",
+     "r": "Passo 1: tirando o denominador, \\(x + 7 \\equiv A(x + 3) + B(x - 1)\\). Passo 2: com \\(x = 1\\): \\(8 = 4A\\), \\(A = 2\\). Passo 3: com \\(x = -3\\): \\(4 = -4B\\), \\(B = -1\\). Conferência em \\(x = 0\\): \\(7 = 3A - B = 6 + 1\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       -1
+      ],
+      "u": "",
+      "dica": "A e B; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Considere \\(P(x) = (m^2 - 1)x^3 + (m + 1)x^2 + (m - 1)x + 4\\). Para que valor de \\(m\\) o grau de \\(P\\) é 2? E para que valor o grau é 1?",
+     "r": "Passo 1: grau menor que 3 exige \\(m^2 - 1 = 0\\): \\(m = 1\\) ou \\(m = -1\\). Passo 2: com \\(m = 1\\), sobra \\(2x^2 + 0x + 4\\): grau 2. Passo 3: com \\(m = -1\\), o termo em \\(x^2\\) também zera (\\(m + 1 = 0\\)) e sobra \\(-2x + 4\\): grau 1. Para qualquer outro \\(m\\), o grau é 3. Pegadinha: achar que os dois valores dão grau 2.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       -1
+      ],
+      "u": "",
+      "dica": "m para grau 2 ; m para grau 1"
      }
     }
    ],
@@ -1397,6 +1609,14 @@
     {
      "tipo": "livro",
      "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulo sobre polinômios"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), Atual, capítulo sobre polinômios (grau, valor numérico e identidade)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática: Paiva, vol. 3, Moderna, capítulo sobre polinômios"
     }
    ],
    "video": "",
@@ -1694,7 +1914,7 @@
    "t": "Divisão de polinômios e Briot-Ruffini",
    "tema": "Polinômios",
    "min": 22,
-   "intro": "Dividir polinômios é parecido com a divisão de números que você faz desde o fundamental: há quociente e resto. Nesta aula você aprende o método da chave, um atalho para achar o resto sem dividir e o dispositivo de Briot-Ruffini, que faz a divisão por \\(x - a\\) em poucos segundos.",
+   "intro": "Dividir polinômios é parecido com a divisão de números que você faz desde o fundamental: há quociente e resto. Neste conteúdo você aprende o método da chave, um atalho para achar o resto sem dividir e o dispositivo de Briot-Ruffini, que faz a divisão por \\(x - a\\) em poucos segundos.",
    "secoes": [
     {
      "h": "Dividir polinômios como se divide números",
@@ -1709,7 +1929,7 @@
      "p": [
       "Um caso muito comum é dividir por \\(x - a\\), que tem grau 1. Aí o resto tem grau 0: é um número \\(R\\). Escreva \\(P(x) = (x - a)Q(x) + R\\) e troque \\(x\\) por \\(a\\). O primeiro termo zera, porque \\(a - a = 0\\), e sobra \\(P(a) = R\\). Esse é o <b>teorema do resto</b>: o resto da divisão de \\(P(x)\\) por \\(x - a\\) é \\(P(a)\\).",
       "Isso economiza muito trabalho. O resto de \\(x^{50} - 3x + 1\\) por \\(x - 1\\) é \\(1 - 3 + 1 = -1\\), sem dividir nada. E por \\(x + 1\\)? Escreva \\(x + 1 = x - (-1)\\), então \\(a = -1\\) e o resto é \\((-1)^{50} + 3 + 1 = 5\\). Atenção ao sinal: dividir por \\(x + 2\\) significa \\(a = -2\\).",
-      "Como consequência, \\(P(a) = 0\\) exatamente quando a divisão por \\(x - a\\) é exata. Ou seja: <b>\\(a\\) é raiz de \\(P\\) se e só se \\(x - a\\) é fator de \\(P\\)</b>. Esse resultado, chamado teorema de D'Alembert, liga as raízes à fatoração e será o motor da próxima aula."
+      "Como consequência, \\(P(a) = 0\\) exatamente quando a divisão por \\(x - a\\) é exata. Ou seja: <b>\\(a\\) é raiz de \\(P\\) se e só se \\(x - a\\) é fator de \\(P\\)</b>. Esse resultado, chamado teorema de D'Alembert, liga as raízes à fatoração e será o motor do próximo conteúdo."
      ]
     },
     {
@@ -1727,6 +1947,23 @@
       "Esse é o roteiro de muitas questões de vestibular: o enunciado dá uma raiz (ou você descobre testando valores simples como \\(\\pm 1\\), \\(\\pm 2\\)), Ruffini reduz o grau, e o que sobra se resolve com as ferramentas do 2º grau. Com polinômios de grau 4, às vezes é preciso aplicar Ruffini duas vezes.",
       "Cuidado com os coeficientes nulos. Para dividir \\(2x^4 - x^3 + 3x - 4\\) por \\(x + 1\\), a linha de coeficientes é \\(2,\\ -1,\\ 0,\\ 3,\\ -4\\), com o 0 no lugar do \\(x^2\\). Com \\(a = -1\\), saem \\(2,\\ -3,\\ 3,\\ 0\\) e resto \\(-4\\). Esquecer o 0 desalinha tudo e dá uma resposta errada sem que você perceba."
      ]
+    },
+    {
+     "h": "Casos que a prova cobra",
+     "p": [
+      "<b>Divisão por \\(ax + b\\).</b> O teorema do resto continua valendo com a raiz do divisor: o resto da divisão por \\(2x - 1\\) é \\(P\\left(\\frac{1}{2}\\right)\\). No Ruffini, use \\(\\frac{1}{2}\\), mas lembre que o quociente que sai é o da divisão por \\(x - \\frac{1}{2}\\); para \\(2x - 1\\), divida esse quociente por 2. Com \\(P(x) = 2x^3 + x^2 - 4x + 3\\): Ruffini com \\(\\frac{1}{2}\\) dá \\(2,\\ 2,\\ -3\\) e resto \\(\\frac{3}{2}\\). Então \\(P(x) = (2x - 1)\\left(x^2 + x - \\frac{3}{2}\\right) + \\frac{3}{2}\\). O resto não muda; só o quociente.",
+      "<b>Resto por um divisor de grau 2 sem dividir.</b> Se o divisor tem grau 2 e raízes conhecidas, o resto é \\(R(x) = ax + b\\) e basta calcular \\(P\\) nessas raízes. Para o resto de \\(x^{10} + x^3\\) por \\(x^2 - 1\\): \\(P(1) = a + b = 2\\) e \\(P(-1) = -a + b = 0\\). Logo \\(a = b = 1\\) e \\(R(x) = x + 1\\). Dividir um polinômio de grau 10 levaria muito mais tempo.",
+      "<b>Divisibilidade pelo produto.</b> \\(P\\) é divisível por \\((x - a)(x - b)\\), com \\(a \\ne b\\), exatamente quando \\(P(a) = 0\\) e \\(P(b) = 0\\). Duas condições, duas incógnitas. Para \\(x^3 + mx + n\\) ser divisível por \\((x - 1)(x + 2)\\): \\(1 + m + n = 0\\) e \\(-8 - 2m + n = 0\\). Subtraindo, \\(9 + 3m = 0\\), então \\(m = -3\\) e \\(n = 2\\).",
+      "<b>Raiz dupla com Ruffini duas vezes.</b> O polinômio do caso anterior, \\(x^3 - 3x + 2\\), dividido por \\(x - 1\\) dá \\(x^2 + x - 2\\) e resto 0. Aplicando Ruffini de novo com 1 no quociente, o resto dá 0 outra vez e sobra \\(x + 2\\). Isso mostra que 1 é raiz dupla: \\(x^3 - 3x + 2 = (x - 1)^2(x + 2)\\). Esse teste é o jeito mais rápido de achar a multiplicidade de uma raiz."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Divisão de polinômios quase não aparece no ENEM. Nos vestibulares tradicionais (FUVEST, UNICAMP, UNESP) e nas escolas militares, ela é presença comum: achar o resto pelo teorema do resto, determinar parâmetros para que a divisão seja exata, fatorar um polinômio de grau 3 a partir de uma raiz dada e achar o resto da divisão por um polinômio de grau 2. É também a ferramenta que destrava as questões de equações algébricas.",
+      "As pegadinhas mais comuns: usar \\(a = 2\\) para dividir por \\(x + 2\\), pular o coeficiente nulo no Ruffini, esquecer que o quociente tem um grau a menos, achar que o resto da divisão por um polinômio de grau 2 é um número (ele pode ter grau 1) e, na divisão por \\(2x - 1\\), não dividir o quociente por 2. O hábito que evita erro: depois do Ruffini, confira o resto calculando \\(P(a)\\). Se os dois valores baterem, o resto e o \\(a\\) estão certos.",
+      "<b>Resumo para revisar</b>: \\(P = D\\cdot Q + R\\), com grau de \\(R\\) menor que o de \\(D\\). Grau do quociente = grau de \\(P\\) menos grau de \\(D\\). Resto da divisão por \\(x - a\\) é \\(P(a)\\); por \\(ax + b\\), é \\(P\\left(-\\frac{b}{a}\\right)\\). \\(a\\) é raiz se e só se \\(x - a\\) divide \\(P\\). Briot-Ruffini: escreva todos os coeficientes (0 no que faltar), baixe o primeiro, multiplique por \\(a\\) e some. Divisor de grau 2: resto \\(ax + b\\), achado pelos valores de \\(P\\) nas raízes do divisor."
+     ]
     }
    ],
    "formulas": [
@@ -1741,6 +1978,10 @@
     {
      "f": "\\[P(a)=0\\iff (x-a)\\ \\text{divide}\\ P(x)\\]",
      "d": "teorema de D'Alembert: raiz e fator de grau 1 são a mesma informação."
+    },
+    {
+     "f": "\\[\\text{resto de } P(x)\\div(ax+b)=P\\!\\left(-\\frac{b}{a}\\right)\\]",
+     "d": "teorema do resto para divisor de grau 1 qualquer."
     }
    ],
    "exemplos": [
@@ -1760,7 +2001,8 @@
    "erros": [
     "Usar \\(a = 2\\) para dividir por \\(x + 2\\). O divisor é \\(x - a\\), então \\(x + 2\\) corresponde a \\(a = -2\\).",
     "Pular coeficientes nulos no Briot-Ruffini. Se falta o termo em \\(x^2\\), escreva 0 no lugar dele.",
-    "Esquecer que o quociente tem um grau a menos: os números de baixo começam no grau \\(n - 1\\)."
+    "Esquecer que o quociente tem um grau a menos: os números de baixo começam no grau \\(n - 1\\).",
+    "Na divisão por \\(2x - 1\\), usar o quociente do Ruffini feito com \\(\\frac{1}{2}\\) sem dividi-lo por 2. O resto é o mesmo, mas o quociente certo é o do Ruffini dividido pelo coeficiente de \\(x\\)."
    ],
    "exercicios": [
     {
@@ -1813,7 +2055,7 @@
     },
     {
      "nivel": "difícil",
-     "q": "(Vestibular) Um polinômio \\(P\\) dá resto 3 na divisão por \\(x - 1\\) e resto 5 na divisão por \\(x - 2\\). Qual é o resto da divisão por \\((x - 1)(x - 2)\\)?",
+     "q": "(Estilo vestibular) Um polinômio \\(P\\) dá resto 3 na divisão por \\(x - 1\\) e resto 5 na divisão por \\(x - 2\\). Qual é o resto da divisão por \\((x - 1)(x - 2)\\)?",
      "r": "O divisor tem grau 2, então o resto é \\(R(x) = ax + b\\). De \\(P = (x - 1)(x - 2)Q + ax + b\\): \\(P(1) = a + b = 3\\) e \\(P(2) = 2a + b = 5\\). Logo \\(a = 2\\), \\(b = 1\\) e \\(R(x) = 2x + 1\\).",
      "gab": {
       "t": "expr",
@@ -1834,6 +2076,44 @@
       ],
       "u": "",
       "dica": "as duas outras raízes, separadas por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual é o resto da divisão de \\(P(x) = x^4 - 3x^2 + 2x - 5\\) por \\(x + 1\\)?",
+     "r": "Teorema do resto com \\(a = -1\\): \\(P(-1) = 1 - 3 - 2 - 5 = -9\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -9
+      ],
+      "u": "",
+      "dica": "resto"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Determine \\(m\\) e \\(n\\) para que \\(P(x) = x^3 + mx^2 + nx - 6\\) seja divisível por \\((x - 1)(x - 2)\\).",
+     "r": "Passo 1: \\(P(1) = 1 + m + n - 6 = 0\\), logo \\(m + n = 5\\). Passo 2: \\(P(2) = 8 + 4m + 2n - 6 = 0\\), logo \\(2m + n = -1\\). Passo 3: subtraindo, \\(m = -6\\) e \\(n = 11\\). Conferência: \\(x^3 - 6x^2 + 11x - 6 = (x - 1)(x - 2)(x - 3)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -6,
+       11
+      ],
+      "u": "",
+      "dica": "m e n; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Qual é o resto da divisão de \\(P(x) = x^{2025} + 2x + 1\\) por \\(x^2 - 1\\)?",
+     "r": "Passo 1: o divisor tem grau 2, então \\(R(x) = ax + b\\) e \\(P(x) = (x^2 - 1)Q(x) + ax + b\\). Passo 2: em \\(x = 1\\): \\(1 + 2 + 1 = a + b\\), ou seja, \\(a + b = 4\\). Passo 3: em \\(x = -1\\): \\(-1 - 2 + 1 = -a + b\\), ou seja, \\(-a + b = -2\\). Passo 4: \\(b = 1\\) e \\(a = 3\\). Resto: \\(R(x) = 3x + 1\\).",
+     "gab": {
+      "t": "expr",
+      "v": "3*x+1",
+      "var": "x",
+      "dica": "resto R(x)"
      }
     }
    ],
@@ -1934,6 +2214,10 @@
     {
      "tipo": "livro",
      "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulo sobre polinômios (divisão)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática: Paiva, vol. 3, Moderna, capítulo sobre polinômios (divisão)"
     }
    ],
    "video": "",
@@ -2220,7 +2504,7 @@
    "t": "Equações algébricas e relações de Girard",
    "tema": "Polinômios",
    "min": 24,
-   "intro": "Agora que você sabe dividir polinômios, dá para resolver equações de grau 3 ou mais. Nesta aula você vê quantas raízes uma equação tem, como achar raízes racionais e como as relações de Girard ligam as raízes aos coeficientes, muitas vezes sem resolver a equação.",
+   "intro": "Agora que você sabe dividir polinômios, dá para resolver equações de grau 3 ou mais. Neste conteúdo você vê quantas raízes uma equação tem, como achar raízes racionais e como as relações de Girard ligam as raízes aos coeficientes, muitas vezes sem resolver a equação.",
    "secoes": [
     {
      "h": "Quantas raízes tem uma equação?",
@@ -2254,6 +2538,23 @@
       "Outro uso comum é calcular expressões das raízes sem achá-las. Por exemplo, \\(\\frac{1}{r_1} + \\frac{1}{r_2} + \\frac{1}{r_3} = \\frac{r_1r_2 + r_1r_3 + r_2r_3}{r_1r_2r_3}\\), e \\(r_1^2 + r_2^2 + r_3^2 = (r_1 + r_2 + r_3)^2 - 2(r_1r_2 + r_1r_3 + r_2r_3)\\). Os dois lados direitos só usam as relações de Girard.",
       "Também dá para montar uma equação a partir das raízes. Quer uma equação de grau 3 com raízes 1, 2 e \\(-3\\) e coeficiente dominante 2? Escreva \\(2(x - 1)(x - 2)(x + 3)\\) e desenvolva: \\(2x^3 - 14x + 12 = 0\\). Confira por Girard: soma \\(0 = -\\frac{0}{2}\\) e produto \\(-6 = -\\frac{12}{2}\\)."
      ]
+    },
+    {
+     "h": "Casos que a prova cobra",
+     "p": [
+      "<b>Raízes em progressão geométrica.</b> Escreva-as como \\(\\frac{r}{q}\\), \\(r\\) e \\(rq\\). O produto delas é \\(r^3\\), e Girard dá o produto direto: \\(r^3 = -\\frac{d}{a}\\). Em \\(x^3 - 7x^2 + 14x - 8 = 0\\), o produto é 8, então \\(r = 2\\) é raiz. Ruffini com 2 deixa \\(x^2 - 5x + 4\\), de raízes 1 e 4. As raízes 1, 2 e 4 estão de fato em PG de razão 2. Compare com a PA: lá se usa a soma; na PG, o produto.",
+      "<b>Girard no 4º grau.</b> Para \\(ax^4 + bx^3 + cx^2 + dx + e = 0\\), os sinais continuam alternando: soma das raízes \\(-\\frac{b}{a}\\); soma dos produtos dois a dois \\(\\frac{c}{a}\\); soma dos produtos três a três \\(-\\frac{d}{a}\\); produto das quatro \\(\\frac{e}{a}\\). Em \\(x^4 - 10x^3 + 35x^2 - 50x + 24 = 0\\), cujas raízes são 1, 2, 3 e 4: soma 10, produto 24 e, por exemplo, produtos três a três \\(6 + 8 + 12 + 24 = 50\\).",
+      "<b>Raízes irracionais em pares.</b> Com coeficientes <b>racionais</b>, raízes do tipo \\(p + \\sqrt{q}\\) (com \\(\\sqrt{q}\\) irracional) vêm acompanhadas de \\(p - \\sqrt{q}\\), do mesmo jeito que as complexas vêm com o conjugado. Em \\(x^3 - 3x^2 + x + 1 = 0\\), as raízes são 1, \\(1 + \\sqrt{2}\\) e \\(1 - \\sqrt{2}\\). Girard confere: a soma é \\(1 + 2 = 3\\) e o produto é \\(1\\cdot(1 - 2) = -1 = -\\frac{1}{1}\\).",
+      "<b>Montar a equação com raízes complexas.</b> Se uma equação de grau 4 com coeficientes reais tem raízes \\(2i\\) e \\(1 - i\\), ela também tem \\(-2i\\) e \\(1 + i\\). Junte cada par conjugado num fator de grau 2 com coeficientes reais: \\((x - 2i)(x + 2i) = x^2 + 4\\) e \\((x - 1 + i)(x - 1 - i) = x^2 - 2x + 2\\). Multiplicando, \\(x^4 - 2x^3 + 6x^2 - 8x + 8 = 0\\). O atalho vale sempre: o par \\(a \\pm bi\\) dá o fator \\(x^2 - 2ax + (a^2 + b^2)\\)."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, equações de grau 3 ou mais são raras; quando aparecem, costumam vir já fatoradas ou com uma raiz fácil de enxergar. Na FUVEST, na UNICAMP, na UNESP e nas escolas militares, o assunto é frequente: resolver uma equação dada uma raiz ou uma condição (raízes em PA, em PG, opostas, inversas), usar Girard para calcular expressões das raízes sem achá-las, montar a equação a partir das raízes e usar as raízes conjugadas quando os coeficientes são reais.",
+      "As pegadinhas mais comuns: errar os sinais de Girard (menos, mais, menos, mais), esquecer de dividir pelo coeficiente dominante, contar uma raiz dupla uma vez só, aplicar a regra das conjugadas quando os coeficientes não são reais e esquecer que o teste das raízes racionais só dá candidatos. O hábito que evita erro: antes de usar Girard, escreva ao lado da equação os valores de \\(a\\), \\(b\\), \\(c\\) e \\(d\\) com os sinais; no fim, confira a soma ou o produto com as raízes encontradas.",
+      "<b>Resumo para revisar</b>: grau \\(n\\) significa \\(n\\) raízes complexas contando multiplicidade, e \\(P(x) = a_n(x - r_1)\\cdots(x - r_n)\\). Coeficientes reais: raízes não reais vêm com o conjugado; grau ímpar tem pelo menos uma raiz real. Raiz racional \\(\\frac{p}{q}\\): \\(p\\) divide o termo independente e \\(q\\) divide o coeficiente dominante. Girard no 3º grau: soma \\(-\\frac{b}{a}\\), produtos dois a dois \\(\\frac{c}{a}\\), produto \\(-\\frac{d}{a}\\). PA: use a soma; PG: use o produto. Par \\(a \\pm bi\\) dá o fator \\(x^2 - 2ax + a^2 + b^2\\)."
+     ]
     }
    ],
    "formulas": [
@@ -2272,6 +2573,10 @@
     {
      "f": "\\[\\frac{p}{q}\\ \\text{raiz} \\Rightarrow p \\mid a_0\\ \\text{ e }\\ q \\mid a_n\\]",
      "d": "teste das raízes racionais em equações de coeficientes inteiros."
+    },
+    {
+     "f": "\\[r^3=-\\frac{d}{a}\\ \\ \\text{(raízes em PG)},\\qquad (x-a-bi)(x-a+bi)=x^2-2ax+a^2+b^2\\]",
+     "d": "atalhos para raízes em PG e para juntar um par de raízes conjugadas."
     }
    ],
    "exemplos": [
@@ -2291,7 +2596,8 @@
    "erros": [
     "Trocar os sinais nas relações de Girard. No 3º grau: soma \\(= -b/a\\), soma dos produtos \\(= +c/a\\), produto \\(= -d/a\\).",
     "Contar uma raiz dupla uma vez só e concluir que \\\"faltou raiz\\\". Em \\((x - 1)^3(x + 2) = 0\\) há 4 raízes: 1 (três vezes) e \\(-2\\).",
-    "Achar que \\(3i\\) ser raiz garante \\(-3\\) como raiz. Com coeficientes reais, quem aparece é o conjugado \\(-3i\\)."
+    "Achar que \\(3i\\) ser raiz garante \\(-3\\) como raiz. Com coeficientes reais, quem aparece é o conjugado \\(-3i\\).",
+    "Aplicar a regra das raízes conjugadas a uma equação com coeficientes não reais. Em \\(x - i = 0\\), a única raiz é \\(i\\); \\(-i\\) não é raiz. A regra só vale com todos os coeficientes reais."
    ],
    "exercicios": [
     {
@@ -2341,7 +2647,21 @@
        "1,2-i",
        "12-i",
        "1 ou 2-i",
-       "1 ; 2-i"
+       "1 ; 2-i",
+       "2 - i e 1",
+       "2 - i, 1",
+       "2 - i;1",
+       "2 - i,1",
+       "2 - i1",
+       "2 - i ou 1",
+       "2 - i ; 1",
+       "1 e 2 - i",
+       "1, 2 - i",
+       "1;2 - i",
+       "1,2 - i",
+       "12 - i",
+       "1 ou 2 - i",
+       "1 ; 2 - i"
       ],
       "dica": "as duas outras raízes"
      }
@@ -2377,7 +2697,7 @@
     },
     {
      "nivel": "difícil",
-     "q": "(Vestibular) A equação \\(x^3 - 3x^2 - 4x + 12 = 0\\) tem duas raízes opostas. Resolva-a.",
+     "q": "(Estilo vestibular) A equação \\(x^3 - 3x^2 - 4x + 12 = 0\\) tem duas raízes opostas. Resolva-a.",
      "r": "Raízes \\(r\\), \\(-r\\) e \\(s\\). Soma: \\(r - r + s = 3\\), logo \\(s = 3\\). Ruffini com 1, \\(-3\\), \\(-4\\), 12 e \\(a = 3\\): 1; 0; \\(-4\\); 0. \\(x^2 - 4 = 0\\) dá \\(\\pm 2\\). Raízes: 3, 2, \\(-2\\).",
      "gab": {
       "t": "num",
@@ -2388,6 +2708,45 @@
       ],
       "u": "",
       "dica": "as três raízes, separadas por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual é a soma das raízes de \\(x^3 - 4x^2 + 7x - 12 = 0\\)?",
+     "r": "Girard: soma \\(= -\\frac{b}{a} = -\\frac{-4}{1} = 4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4
+      ],
+      "u": "",
+      "dica": "soma das raízes"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(x^3 - 13x^2 + 39x - 27 = 0\\), sabendo que as raízes estão em progressão geométrica.",
+     "r": "Passo 1: raízes \\(\\frac{r}{q}\\), \\(r\\), \\(rq\\), com produto \\(r^3 = -\\frac{-27}{1} = 27\\), logo \\(r = 3\\). Passo 2: Ruffini com 1, \\(-13\\), 39, \\(-27\\) e \\(a = 3\\): 1; \\(-10\\); 9; 0. Passo 3: \\(x^2 - 10x + 9 = 0\\) dá 1 e 9. Raízes: 1, 3 e 9 (PG de razão 3). Conferência: soma \\(13 = -\\frac{-13}{1}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       3,
+       9
+      ],
+      "u": "",
+      "dica": "as três raízes; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Uma equação \\(P(x) = 0\\) de grau 4, com coeficientes reais e coeficiente dominante 1, tem raízes \\(i\\) e \\(2 + i\\). Escreva \\(P(x)\\).",
+     "r": "Passo 1: coeficientes reais, então \\(-i\\) e \\(2 - i\\) também são raízes. Passo 2: \\((x - i)(x + i) = x^2 + 1\\) e \\((x - 2 - i)(x - 2 + i) = (x - 2)^2 + 1 = x^2 - 4x + 5\\). Passo 3: \\(P(x) = (x^2 + 1)(x^2 - 4x + 5) = x^4 - 4x^3 + 6x^2 - 4x + 5\\). Conferência por Girard: soma das raízes \\(= 4\\) e produto \\(= 1\\cdot 5 = 5\\).",
+     "gab": {
+      "t": "expr",
+      "v": "x^4-4*x^3+6*x^2-4*x+5",
+      "var": "x",
+      "dica": "polinômio P(x)"
      }
     }
    ],
@@ -2487,7 +2846,11 @@
     },
     {
      "tipo": "livro",
-     "t": "Lima, E. L. et al. A Matemática do Ensino Médio, vol. 3, SBM, capítulo sobre polinômios e equações algébricas"
+     "t": "Paiva, M. Matemática: Paiva, vol. 3, Moderna, capítulo sobre equações polinomiais"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 3, Ática, capítulo sobre equações polinomiais ou algébricas"
     }
    ],
    "video": "",
@@ -2751,6 +3114,647 @@
      "q": "Toda equação do 3º grau com coeficientes reais tem pelo menos uma raiz real.",
      "v": true,
      "com": "As raízes não reais vêm em pares de conjugados. Com 3 raízes, sobra pelo menos uma real."
+    }
+   ]
+  },
+  {
+   "t": "Potências e raízes de números complexos",
+   "tema": "Números complexos",
+   "min": 28,
+   "intro": "Calcular \\(z^{20}\\) ou resolver \\(z^3 = 8\\) nos complexos parece trabalho para uma tarde inteira, mas na forma trigonométrica vira conta de poucas linhas. Este conteúdo retoma a fórmula de De Moivre e mostra como achar todas as raízes de um número complexo, que no plano formam um polígono regular.",
+   "secoes": [
+    {
+     "h": "De volta a De Moivre: potência é giro repetido",
+     "p": [
+      "Você já viu que multiplicar dois complexos multiplica os módulos e soma os argumentos. Elevar \\(z\\) a \\(n\\) é multiplicar \\(z\\) por ele mesmo \\(n\\) vezes: o módulo vai sendo multiplicado por \\(\\rho\\) e o ângulo vai crescendo de \\(\\theta\\) em \\(\\theta\\). Pense num ponteiro que estica e gira um pouco a cada passo. Com \\(z = 1 + i\\) (\\(\\rho = \\sqrt{2}\\), \\(\\theta = 45^\\circ\\)): \\(z^2 = 2i\\) (módulo 2, \\(90^\\circ\\)), \\(z^4 = -4\\) (módulo 4, \\(180^\\circ\\)) e \\(z^8 = 16\\) (módulo 16, \\(360^\\circ\\), de volta ao eixo real positivo).",
+      "Isso é a <b>fórmula de De Moivre</b>: \\(z^n = \\rho^n(\\cos n\\theta + i\\operatorname{sen} n\\theta)\\). Para usá-la numa potência alta, siga quatro passos: (1) passe \\(z\\) para a forma trigonométrica; (2) calcule \\(\\rho^n\\) e \\(n\\theta\\); (3) tire de \\(n\\theta\\) quantas voltas inteiras de \\(360^\\circ\\) couberem; (4) volte para a forma algébrica. Exemplo: \\((\\sqrt{3} + i)^{10}\\). Aqui \\(\\rho = 2\\) e \\(\\theta = 30^\\circ\\), então \\(\\rho^{10} = 1024\\) e \\(10\\theta = 300^\\circ\\). Como \\(\\cos 300^\\circ = \\frac{1}{2}\\) e \\(\\operatorname{sen} 300^\\circ = -\\frac{\\sqrt{3}}{2}\\), o resultado é \\(512 - 512\\sqrt{3}\\,i\\).",
+      "Um caso especial merece atenção: se \\(|z| = 1\\), então \\(|z^n| = 1\\) para todo \\(n\\), e as potências só giram em cima da circunferência de raio 1, sem esticar nem encolher. É o que acontece com \\(i\\), que gira \\(90^\\circ\\) por vez e volta ao 1 depois de quatro passos, e com qualquer \\(\\cos\\theta + i\\operatorname{sen}\\theta\\). Se \\(|z| \\gt 1\\), os pontos se afastam da origem em espiral; se \\(|z| \\lt 1\\), se aproximam dela."
+     ]
+    },
+    {
+     "h": "Raízes n-ésimas: o caminho de volta",
+     "p": [
+      "Um número \\(w\\) é <b>raiz \\(n\\)-ésima</b> de \\(z\\) quando \\(w^n = z\\). Nos reais, \\(x^3 = 8\\) tem uma única solução, \\(x = 2\\). Nos complexos há mais, e a razão é o giro. Se \\(w\\) tem argumento \\(\\varphi\\), então \\(w^3\\) tem argumento \\(3\\varphi\\). Para \\(w^3\\) cair na direção do 8 (argumento \\(0^\\circ\\)), basta que \\(3\\varphi\\) seja \\(0^\\circ\\), \\(360^\\circ\\) ou \\(720^\\circ\\), porque todas essas direções são a mesma. Isso dá três ângulos diferentes para \\(\\varphi\\): \\(0^\\circ\\), \\(120^\\circ\\) e \\(240^\\circ\\).",
+      "Em geral, se \\(z = \\rho(\\cos\\theta + i\\operatorname{sen}\\theta)\\), suas \\(n\\) raízes \\(n\\)-ésimas são \\(w_k = \\sqrt[n]{\\rho}\\left[\\cos\\left(\\frac{\\theta + k\\cdot 360^\\circ}{n}\\right) + i\\operatorname{sen}\\left(\\frac{\\theta + k\\cdot 360^\\circ}{n}\\right)\\right]\\), com \\(k = 0, 1, \\dots, n - 1\\). Na prática: o módulo de todas é a raiz \\(n\\)-ésima real de \\(\\rho\\); o primeiro argumento é \\(\\frac{\\theta}{n}\\); os outros saem somando \\(\\frac{360^\\circ}{n}\\) de cada vez. Com \\(k = n\\) a lista recomeça, por isso são exatamente \\(n\\) raízes (para \\(z \\ne 0\\)).",
+      "Exemplo completo: as raízes cúbicas de 8. Módulo \\(\\sqrt[3]{8} = 2\\); argumento de 8 é \\(0^\\circ\\), então os argumentos são \\(0^\\circ\\), \\(120^\\circ\\) e \\(240^\\circ\\). As raízes são \\(2\\), \\(2(\\cos 120^\\circ + i\\operatorname{sen} 120^\\circ) = -1 + i\\sqrt{3}\\) e \\(-1 - i\\sqrt{3}\\). Conferência de uma delas por De Moivre: \\((-1 + i\\sqrt{3})^3\\) tem módulo \\(2^3 = 8\\) e argumento \\(360^\\circ\\), ou seja, vale 8."
+     ]
+    },
+    {
+     "h": "O polígono regular das raízes",
+     "p": [
+      "Todas as raízes \\(n\\)-ésimas de \\(z\\) têm o mesmo módulo, então ficam na mesma circunferência, de raio \\(\\sqrt[n]{\\rho}\\) e centro na origem. E duas raízes vizinhas sempre diferem de \\(\\frac{360^\\circ}{n}\\). Pontos igualmente espaçados numa circunferência são os vértices de um <b>polígono regular</b> (para \\(n \\ge 3\\)): três raízes formam um triângulo equilátero, quatro formam um quadrado, seis formam um hexágono regular.",
+      "A figura mostra as raízes de \\(z^6 = 64\\). O módulo é \\(\\sqrt[6]{64} = 2\\) e os argumentos vão de \\(60^\\circ\\) em \\(60^\\circ\\), começando em \\(0^\\circ\\): \\(2\\), \\(1 + i\\sqrt{3}\\), \\(-1 + i\\sqrt{3}\\), \\(-2\\), \\(-1 - i\\sqrt{3}\\) e \\(1 - i\\sqrt{3}\\). No hexágono regular o lado é igual ao raio, então o lado vale 2, o perímetro 12 e a área \\(6\\cdot\\frac{\\sqrt{3}}{4}\\cdot 2^2 = 6\\sqrt{3} \\approx 10{,}4\\).",
+      "Daí saem dois atalhos. Primeiro: conhecida uma raiz, as outras se obtêm girando-a de \\(\\frac{360^\\circ}{n}\\) em \\(\\frac{360^\\circ}{n}\\), o que é o mesmo que multiplicá-la por \\(\\cos\\frac{360^\\circ}{n} + i\\operatorname{sen}\\frac{360^\\circ}{n}\\). Segundo: a soma das \\(n\\) raízes (com \\(n \\ge 2\\)) é zero. Pela simetria, as setas se equilibram em volta do centro; pelas relações de Girard, a equação \\(z^n - c = 0\\) não tem termo em \\(z^{n-1}\\), então a soma das raízes é \\(-\\frac{0}{1} = 0\\)."
+     ]
+    },
+    {
+     "h": "Equações binômias e raízes da unidade",
+     "p": [
+      "Uma equação do tipo \\(az^n + b = 0\\) (com \\(a \\ne 0\\)) é chamada de <b>equação binômia</b>. Ela se resolve isolando \\(z^n = -\\frac{b}{a}\\) e tirando as raízes \\(n\\)-ésimas. Exemplo: \\(z^4 + 16 = 0\\), ou seja, \\(z^4 = -16 = 16(\\cos 180^\\circ + i\\operatorname{sen} 180^\\circ)\\). Módulo \\(\\sqrt[4]{16} = 2\\), argumentos \\(45^\\circ\\), \\(135^\\circ\\), \\(225^\\circ\\) e \\(315^\\circ\\). As quatro raízes são \\(\\pm\\sqrt{2} \\pm i\\sqrt{2}\\), vértices de um quadrado girado em relação aos eixos.",
+      "As soluções de \\(z^n = 1\\) são as <b>raízes \\(n\\)-ésimas da unidade</b>: \\(\\cos\\frac{k\\cdot 360^\\circ}{n} + i\\operatorname{sen}\\frac{k\\cdot 360^\\circ}{n}\\). Para \\(n = 4\\) elas são \\(1\\), \\(i\\), \\(-1\\) e \\(-i\\), justamente as potências de \\(i\\). Para \\(n = 3\\) são \\(1\\), \\(\\omega\\) e \\(\\omega^2\\), com \\(\\omega = -\\frac{1}{2} + \\frac{\\sqrt{3}}{2}i\\). Esse \\(\\omega\\) aparece muito em prova por causa de duas igualdades: \\(\\omega^3 = 1\\) e \\(1 + \\omega + \\omega^2 = 0\\). Além disso, \\(\\omega^2 = \\bar{\\omega}\\).",
+      "Dá para chegar a \\(\\omega\\) também por fatoração: \\(z^3 - 1 = (z - 1)(z^2 + z + 1)\\). O fator de grau 2 tem \\(\\Delta = 1 - 4 = -3\\), e Bhaskara dá \\(z = \\frac{-1 \\pm i\\sqrt{3}}{2}\\), exatamente \\(\\omega\\) e \\(\\bar{\\omega}\\). Os dois caminhos concordam. Fora da sala, as raízes da unidade são a base da transformada rápida de Fourier, o algoritmo que celulares e computadores usam para separar as frequências de um som ou comprimir imagens."
+     ]
+    },
+    {
+     "h": "Casos que a prova cobra",
+     "p": [
+      "<b>Raiz quadrada na forma algébrica.</b> Para achar as raízes quadradas de \\(3 + 4i\\) sem trigonometria, escreva \\((a + bi)^2 = 3 + 4i\\) e iguale as partes: \\(a^2 - b^2 = 3\\) e \\(2ab = 4\\). Testando números simples, \\(a = 2\\) e \\(b = 1\\) servem. As raízes são \\(2 + i\\) e \\(-(2 + i) = -2 - i\\): toda raiz quadrada vem com a oposta. Esse truque resolve equações do 2º grau com coeficientes complexos.",
+      "<b>Geometria do polígono.</b> As raízes de \\(z^n = c\\) ficam numa circunferência de raio \\(R = \\sqrt[n]{|c|}\\), e o lado do polígono é \\(\\ell = 2R\\operatorname{sen}\\frac{180^\\circ}{n}\\). Para as raízes cúbicas de 8 (\\(R = 2\\)), o triângulo equilátero tem lado \\(2\\cdot 2\\cdot\\operatorname{sen} 60^\\circ = 2\\sqrt{3}\\). A prova pode pedir lado, perímetro, área ou a distância entre duas raízes, que é o módulo da diferença entre elas.",
+      "<b>Expoentes negativos.</b> De Moivre vale também para \\(n\\) negativo: \\(z^{-n} = \\rho^{-n}[\\cos(-n\\theta) + i\\operatorname{sen}(-n\\theta)]\\). Exemplo: \\((1 + i)^{-4} = \\frac{1}{(1 + i)^4} = \\frac{1}{-4} = -\\frac{1}{4}\\). Pela fórmula: módulo \\((\\sqrt{2})^{-4} = \\frac{1}{4}\\) e argumento \\(-180^\\circ\\), o mesmo que \\(180^\\circ\\). Resultado: \\(-\\frac{1}{4}\\). Os dois caminhos batem."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, potências e raízes de complexos praticamente não aparecem. Nos vestibulares tradicionais (FUVEST, UNICAMP, UNESP), caem a potência alta por De Moivre, as raízes de uma equação binômia e a figura que elas formam no plano, com perguntas sobre área, perímetro ou o vértice seguinte. Nas escolas militares (EsPCEx, AFA, EFOMM, ITA e IME), são comuns as raízes da unidade, as contas com \\(\\omega\\) e as somas de potências que se anulam.",
+      "As pegadinhas mais comuns: achar uma raiz só (dividindo o argumento por \\(n\\)) e esquecer as outras; dividir o módulo por \\(n\\) em vez de tirar a raiz \\(n\\)-ésima; multiplicar o módulo pelo expoente em vez de elevá-lo; não reduzir \\(n\\theta\\) a menos de uma volta; e achar que \\(z^3 = 8\\) só tem a raiz 2. O hábito que evita erro: desenhe a circunferência e marque as \\(n\\) raízes igualmente espaçadas. Se você achou menos pontos que \\(n\\), está faltando raiz.",
+      "<b>Resumo para revisar</b>: De Moivre: \\(z^n = \\rho^n(\\cos n\\theta + i\\operatorname{sen} n\\theta)\\), também para \\(n\\) negativo. Raízes \\(n\\)-ésimas: módulo \\(\\sqrt[n]{\\rho}\\), argumentos \\(\\frac{\\theta + k\\cdot 360^\\circ}{n}\\), \\(k = 0, \\dots, n - 1\\); são exatamente \\(n\\). Elas formam um polígono regular inscrito na circunferência de raio \\(\\sqrt[n]{\\rho}\\), com lado \\(2R\\operatorname{sen}\\frac{180^\\circ}{n}\\). A soma das \\(n\\) raízes é zero. Equação binômia: isole \\(z^n\\). Raízes cúbicas da unidade: \\(1\\), \\(\\omega\\), \\(\\omega^2\\), com \\(\\omega^3 = 1\\), \\(1 + \\omega + \\omega^2 = 0\\) e \\(\\omega^2 = \\bar{\\omega}\\)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[z^n=\\rho^n\\,(\\cos n\\theta+i\\operatorname{sen} n\\theta)\\]",
+     "d": "fórmula de De Moivre: eleva o módulo e multiplica o argumento."
+    },
+    {
+     "f": "\\[w_k=\\sqrt[n]{\\rho}\\left[\\cos\\frac{\\theta+k\\cdot 360^\\circ}{n}+i\\operatorname{sen}\\frac{\\theta+k\\cdot 360^\\circ}{n}\\right],\\quad k=0,\\dots,n-1\\]",
+     "d": "as \\(n\\) raízes \\(n\\)-ésimas de \\(z = \\rho(\\cos\\theta + i\\operatorname{sen}\\theta)\\)."
+    },
+    {
+     "f": "\\[\\ell=2R\\operatorname{sen}\\frac{180^\\circ}{n},\\qquad w_0+w_1+\\dots+w_{n-1}=0\\]",
+     "d": "lado do polígono regular das raízes (raio \\(R = \\sqrt[n]{\\rho}\\)) e soma das raízes."
+    },
+    {
+     "f": "\\[\\omega=-\\frac{1}{2}+\\frac{\\sqrt{3}}{2}\\,i,\\qquad \\omega^3=1,\\qquad 1+\\omega+\\omega^2=0\\]",
+     "d": "raiz cúbica da unidade e as duas igualdades que mais caem."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Calcule \\((1 + i\\sqrt{3})^{10}\\) na forma algébrica.",
+     "r": "Passo 1: \\(\\rho = \\sqrt{1 + 3} = 2\\) e \\(\\theta = 60^\\circ\\). Passo 2: \\(\\rho^{10} = 1024\\) e \\(10\\theta = 600^\\circ\\). Passo 3: \\(600^\\circ - 360^\\circ = 240^\\circ\\). Passo 4: \\(1024(\\cos 240^\\circ + i\\operatorname{sen} 240^\\circ) = 1024\\left(-\\frac{1}{2} - \\frac{\\sqrt{3}}{2}i\\right) = -512 - 512\\sqrt{3}\\,i\\). Conferência do módulo: \\(\\sqrt{512^2 + 3\\cdot 512^2} = 512\\cdot 2 = 1024\\)."
+    },
+    {
+     "q": "Ache as raízes cúbicas de \\(8i\\).",
+     "r": "Passo 1: \\(8i\\) tem módulo 8 e argumento \\(90^\\circ\\). Passo 2: o módulo das raízes é \\(\\sqrt[3]{8} = 2\\). Passo 3: argumentos \\(\\frac{90^\\circ}{3} = 30^\\circ\\), depois \\(30^\\circ + 120^\\circ = 150^\\circ\\) e \\(270^\\circ\\). Passo 4: \\(2(\\cos 30^\\circ + i\\operatorname{sen} 30^\\circ) = \\sqrt{3} + i\\), \\(2(\\cos 150^\\circ + i\\operatorname{sen} 150^\\circ) = -\\sqrt{3} + i\\) e \\(2(\\cos 270^\\circ + i\\operatorname{sen} 270^\\circ) = -2i\\). Conferência: \\((-2i)^3 = -8i^3 = 8i\\)."
+    },
+    {
+     "q": "Os afixos das raízes de \\(z^6 = 64\\) são vértices de um polígono. Qual polígono, e quanto valem o lado, o perímetro e a área?",
+     "r": "Passo 1: módulo \\(\\sqrt[6]{64} = 2\\); as seis raízes ficam na circunferência de raio 2, separadas por \\(60^\\circ\\): hexágono regular. Passo 2: no hexágono regular o lado é igual ao raio, 2 (confira: \\(2\\cdot 2\\cdot\\operatorname{sen} 30^\\circ = 2\\)). Passo 3: perímetro \\(6\\cdot 2 = 12\\). Passo 4: o hexágono são seis triângulos equiláteros de lado 2, então a área é \\(6\\cdot\\frac{\\sqrt{3}}{4}\\cdot 4 = 6\\sqrt{3} \\approx 10{,}39\\)."
+    }
+   ],
+   "erros": [
+    "Achar que \\(z^3 = 8\\) só tem a raiz 2. Nos complexos são três raízes: \\(2\\), \\(-1 + i\\sqrt{3}\\) e \\(-1 - i\\sqrt{3}\\).",
+    "Dividir o argumento por \\(n\\) e parar aí. Essa é só a primeira raiz; as outras saem somando \\(\\frac{360^\\circ}{n}\\) até completar \\(n\\) raízes.",
+    "Dividir o módulo por \\(n\\) em vez de tirar a raiz \\(n\\)-ésima. As raízes de \\(z^4 = 16\\) têm módulo \\(\\sqrt[4]{16} = 2\\), não \\(16 \\div 4 = 4\\).",
+    "Na potência, multiplicar o módulo pelo expoente em vez de elevá-lo: \\((\\sqrt{3} + i)^{10}\\) tem módulo \\(2^{10} = 1024\\), não \\(2\\cdot 10 = 20\\)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\([2(\\cos 15^\\circ + i\\operatorname{sen} 15^\\circ)]^6\\).",
+     "r": "De Moivre: módulo \\(2^6 = 64\\) e argumento \\(6\\cdot 15^\\circ = 90^\\circ\\). Resultado: \\(64(\\cos 90^\\circ + i\\operatorname{sen} 90^\\circ) = 64i\\).",
+     "gab": {
+      "t": "txt",
+      "v": [
+       "64i",
+       "0+64i",
+       "0 + 64i",
+       "i64"
+      ],
+      "dica": "na forma a+bi"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Quantas raízes complexas distintas tem a equação \\(z^5 = 32\\), e qual é o módulo delas?",
+     "r": "Cinco raízes (uma para cada \\(k = 0, \\dots, 4\\)), todas com módulo \\(\\sqrt[5]{32} = 2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       2
+      ],
+      "u": "",
+      "dica": "quantidade e módulo; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Quais são os argumentos, em graus, das raízes quartas de 1?",
+     "r": "Módulo 1 e argumentos de \\(\\frac{360^\\circ}{4} = 90^\\circ\\) em \\(90^\\circ\\): \\(0^\\circ\\), \\(90^\\circ\\), \\(180^\\circ\\) e \\(270^\\circ\\). As raízes são \\(1\\), \\(i\\), \\(-1\\) e \\(-i\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0,
+       90,
+       180,
+       270
+      ],
+      "u": "",
+      "dica": "argumentos em graus; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\((1 - i)^8\\).",
+     "r": "Passo 1: \\(\\rho = \\sqrt{2}\\) e \\(\\theta = 315^\\circ\\). Passo 2: \\(\\rho^8 = 2^4 = 16\\) e \\(8\\cdot 315^\\circ = 2520^\\circ = 7\\cdot 360^\\circ\\), ou seja, \\(0^\\circ\\). Passo 3: \\((1 - i)^8 = 16\\). Conferência: \\((1 - i)^2 = -2i\\), e \\((-2i)^4 = 16\\,i^4 = 16\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       16
+      ],
+      "u": "",
+      "dica": "valor"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Ache as raízes quadradas de \\(-5 + 12i\\). Dê a parte real e a parte imaginária da raiz que tem parte real positiva.",
+     "r": "Passo 1: \\((a + bi)^2 = -5 + 12i\\) dá \\(a^2 - b^2 = -5\\) e \\(2ab = 12\\). Passo 2: \\(a = 2\\) e \\(b = 3\\) servem: \\(4 - 9 = -5\\) e \\(2\\cdot 2\\cdot 3 = 12\\). Passo 3: as raízes são \\(2 + 3i\\) e \\(-2 - 3i\\). A de parte real positiva é \\(2 + 3i\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       3
+      ],
+      "u": "",
+      "dica": "parte real e parte imaginária; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(z^3 = -27\\). Dê a raiz real e o valor absoluto da parte imaginária das outras duas.",
+     "r": "Passo 1: \\(-27\\) tem módulo 27 e argumento \\(180^\\circ\\). Passo 2: módulo das raízes \\(\\sqrt[3]{27} = 3\\); argumentos \\(60^\\circ\\), \\(180^\\circ\\) e \\(300^\\circ\\). Passo 3: as raízes são \\(\\frac{3}{2} + \\frac{3\\sqrt{3}}{2}i\\), \\(-3\\) e \\(\\frac{3}{2} - \\frac{3\\sqrt{3}}{2}i\\). Raiz real: \\(-3\\); parte imaginária das outras: \\(\\pm\\frac{3\\sqrt{3}}{2} \\approx \\pm 2{,}6\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -3,
+       2.598076211353316
+      ],
+      "u": "",
+      "dica": "raiz real ; |parte imaginária|"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Os afixos das raízes de \\(z^4 = -16\\) são vértices de um quadrado. Calcule a área e o perímetro desse quadrado.",
+     "r": "Passo 1: módulo \\(\\sqrt[4]{16} = 2\\); os vértices ficam na circunferência de raio 2, com argumentos \\(45^\\circ\\), \\(135^\\circ\\), \\(225^\\circ\\) e \\(315^\\circ\\). Passo 2: dois vértices vizinhos, \\(\\sqrt{2} + i\\sqrt{2}\\) e \\(-\\sqrt{2} + i\\sqrt{2}\\), distam \\(2\\sqrt{2}\\): esse é o lado. Passo 3: área \\((2\\sqrt{2})^2 = 8\\) e perímetro \\(4\\cdot 2\\sqrt{2} = 8\\sqrt{2} \\approx 11{,}3\\). Conferência: a diagonal é o diâmetro, 4, e \\(\\frac{4^2}{2} = 8\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       8,
+       11.313708498984761
+      ],
+      "u": "",
+      "dica": "área ; perímetro"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Sendo \\(\\omega = -\\frac{1}{2} + \\frac{\\sqrt{3}}{2}i\\), calcule \\(\\omega^{100} + \\omega^{101} + \\omega^{102}\\) e \\((1 + \\omega)^3\\).",
+     "r": "Passo 1: \\(\\omega\\) é raiz cúbica da unidade, então \\(\\omega^3 = 1\\) e \\(1 + \\omega + \\omega^2 = 0\\). Passo 2: \\(\\omega^{100} + \\omega^{101} + \\omega^{102} = \\omega^{100}(1 + \\omega + \\omega^2) = 0\\). Passo 3: de \\(1 + \\omega + \\omega^2 = 0\\) sai \\(1 + \\omega = -\\omega^2\\), então \\((1 + \\omega)^3 = -\\omega^6 = -(\\omega^3)^2 = -1\\). Conferência direta: \\(1 + \\omega = \\frac{1}{2} + \\frac{\\sqrt{3}}{2}i\\) tem argumento \\(60^\\circ\\), e o cubo tem argumento \\(180^\\circ\\): \\(-1\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0,
+       -1
+      ],
+      "u": "",
+      "dica": "a soma ; o cubo"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um hexágono regular está centrado na origem do plano de Argand-Gauss, e um de seus vértices é o afixo de \\(z = 1 + i\\sqrt{3}\\). Qual é o vértice seguinte, no sentido anti-horário, e qual é a área do hexágono?",
+     "r": "Passo 1: \\(z\\) tem módulo 2 e argumento \\(60^\\circ\\). Passo 2: no hexágono, vértices vizinhos diferem de \\(60^\\circ\\): o seguinte tem módulo 2 e argumento \\(120^\\circ\\), ou seja, \\(2(\\cos 120^\\circ + i\\operatorname{sen} 120^\\circ) = -1 + i\\sqrt{3}\\). Passo 3: lado igual ao raio, 2; área \\(6\\cdot\\frac{\\sqrt{3}}{4}\\cdot 2^2 = 6\\sqrt{3} \\approx 10{,}39\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1,
+       1.7320508075688772,
+       10.392304845413264
+      ],
+      "u": "",
+      "dica": "parte real e parte imaginária do vértice ; área"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Quantas raízes cúbicas complexas tem o número 8?",
+     "alts": [
+      "\\(1\\)",
+      "\\(2\\)",
+      "\\(3\\)",
+      "\\(6\\)",
+      "infinitas"
+     ],
+     "c": 2,
+     "com": "Todo complexo não nulo tem exatamente \\(n\\) raízes \\(n\\)-ésimas: 3 raízes cúbicas (\\(2\\) e \\(-1 \\pm i\\sqrt{3}\\)). Marcar 1 é pensar só nos reais."
+    },
+    {
+     "q": "O valor de \\((\\cos 10^\\circ + i\\operatorname{sen} 10^\\circ)^{36}\\) é:",
+     "alts": [
+      "\\(-1\\)",
+      "\\(1\\)",
+      "\\(i\\)",
+      "\\(36\\)",
+      "\\(-i\\)"
+     ],
+     "c": 1,
+     "com": "Módulo \\(1^{36} = 1\\) e argumento \\(36\\cdot 10^\\circ = 360^\\circ\\): o resultado é 1. A alternativa 36 multiplica o módulo pelo expoente."
+    },
+    {
+     "q": "No plano de Argand-Gauss, os afixos das raízes de \\(z^6 = 64\\) são vértices de:",
+     "alts": [
+      "um hexágono regular de lado 64",
+      "um triângulo equilátero de lado 2",
+      "um quadrado de lado 2",
+      "seis pontos sobre o eixo real",
+      "um hexágono regular de lado 2"
+     ],
+     "c": 4,
+     "com": "Módulo \\(\\sqrt[6]{64} = 2\\) e seis argumentos espaçados de \\(60^\\circ\\): hexágono regular inscrito na circunferência de raio 2, cujo lado é igual ao raio. O 64 é o número, não o raio."
+    },
+    {
+     "q": "A soma das cinco raízes quintas de 32 vale:",
+     "alts": [
+      "\\(10\\)",
+      "\\(2\\)",
+      "\\(32\\)",
+      "\\(0\\)",
+      "\\(5\\)"
+     ],
+     "c": 3,
+     "com": "As raízes formam um pentágono regular centrado na origem e se equilibram: soma 0. Por Girard, \\(z^5 - 32 = 0\\) não tem termo em \\(z^4\\). A pegadinha 10 soma cinco vezes o módulo 2."
+    },
+    {
+     "q": "Uma das raízes quartas de um número \\(z\\) é \\(1 + i\\). Então \\(z\\) vale:",
+     "alts": [
+      "\\(-4\\)",
+      "\\(4\\)",
+      "\\(4i\\)",
+      "\\(-4i\\)",
+      "\\(2i\\)"
+     ],
+     "c": 0,
+     "com": "\\(z = (1 + i)^4 = [(1 + i)^2]^2 = (2i)^2 = -4\\). A alternativa \\(2i\\) é só \\((1 + i)^2\\)."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Fórmula de De Moivre",
+     "v": "\\(z^n = \\rho^n(\\cos n\\theta + i\\operatorname{sen} n\\theta)\\)"
+    },
+    {
+     "f": "Quantas raízes \\(n\\)-ésimas tem um complexo não nulo?",
+     "v": "Exatamente \\(n\\), todas com módulo \\(\\sqrt[n]{\\rho}\\)."
+    },
+    {
+     "f": "Ângulo entre duas raízes n-ésimas vizinhas",
+     "v": "\\(\\frac{360^\\circ}{n}\\)"
+    },
+    {
+     "f": "Soma das \\(n\\) raízes de \\(z^n = c\\) (\\(n \\ge 2\\))",
+     "v": "Zero."
+    },
+    {
+     "f": "\\(\\omega = -\\frac{1}{2} + \\frac{\\sqrt{3}}{2}i\\)",
+     "v": "Raiz cúbica da unidade: \\(\\omega^3 = 1\\) e \\(1 + \\omega + \\omega^2 = 0\\)."
+    }
+   ],
+   "le": "Iezzi et al., Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), capítulo sobre números complexos (potenciação e radiciação na forma trigonométrica).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), Atual, capítulo sobre números complexos (forma trigonométrica, potenciação e radiciação)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulo sobre números complexos (potenciação e radiciação)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 3, Ática, capítulo sobre números complexos"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática: Paiva, vol. 3, Moderna, capítulo sobre números complexos (forma trigonométrica)"
+    }
+   ],
+   "video": "",
+   "id": 180,
+   "figs": [
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 330\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"h6k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"h6p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker></defs><line x1=\"140\" y1=\"165\" x2=\"530\" y2=\"165\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#h6k)\"/><line x1=\"330\" y1=\"320\" x2=\"330\" y2=\"5\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#h6k)\"/><text x=\"528\" y=\"185\" font-size=\"13\" fill=\"#2A2732\" font-style=\"italic\" text-anchor=\"end\">Re</text><text x=\"338\" y=\"15\" font-size=\"13\" fill=\"#2A2732\" font-style=\"italic\">Im</text><circle cx=\"330\" cy=\"165\" r=\"120\" fill=\"none\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><polygon points=\"450.0,165.0 390.0,61.1 270.0,61.1 210.0,165.0 270.0,268.9 390.0,268.9\" fill=\"#8762F3\" fill-opacity=\".08\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><line x1=\"330\" y1=\"165\" x2=\"390.0\" y2=\"61.1\" stroke=\"#3D2A9E\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><text x=\"352.0\" y=\"117.0\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"end\">raio 2</text><path d=\"M362.0 165.0 A32 32 0 0 0 346.0 137.3\" fill=\"none\" stroke=\"#D99A1E\" stroke-width=\"1.4\"/><text x=\"366\" y=\"155\" font-size=\"13\" fill=\"#B07A12\">60°</text><circle cx=\"450.0\" cy=\"165.0\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"460.0\" y=\"157.0\" font-size=\"14\" font-weight=\"600\" fill=\"#8762F3\" text-anchor=\"start\">2</text><circle cx=\"390.0\" cy=\"61.1\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"400.0\" y=\"53.1\" font-size=\"14\" font-weight=\"600\" fill=\"#8762F3\" text-anchor=\"start\">1 + i√3</text><circle cx=\"270.0\" cy=\"61.1\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"260.0\" y=\"53.1\" font-size=\"14\" font-weight=\"600\" fill=\"#8762F3\" text-anchor=\"end\">−1 + i√3</text><circle cx=\"210.0\" cy=\"165.0\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"200.0\" y=\"157.0\" font-size=\"14\" font-weight=\"600\" fill=\"#8762F3\" text-anchor=\"end\">−2</text><circle cx=\"270.0\" cy=\"268.9\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"260.0\" y=\"288.9\" font-size=\"14\" font-weight=\"600\" fill=\"#8762F3\" text-anchor=\"end\">−1 − i√3</text><circle cx=\"390.0\" cy=\"268.9\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"400.0\" y=\"288.9\" font-size=\"14\" font-weight=\"600\" fill=\"#8762F3\" text-anchor=\"start\">1 − i√3</text><text x=\"24\" y=\"40\" font-size=\"14\" font-weight=\"600\" fill=\"#1B1726\">z⁶ = 64</text><text x=\"24\" y=\"62\" font-size=\"13\" fill=\"#2A2732\">módulo das raízes: 2</text><text x=\"24\" y=\"82\" font-size=\"13\" fill=\"#2A2732\">ângulo entre vizinhas: 60°</text><text x=\"24\" y=\"102\" font-size=\"13\" fill=\"#2A2732\">lado do hexágono: 2</text><text x=\"616\" y=\"300\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">soma das seis raízes: 0</text></svg>",
+     "leg": "As seis raízes de \\(z^6 = 64\\) têm módulo 2 e ficam a cada \\(60^\\circ\\): são os vértices de um hexágono regular de lado 2 inscrito na circunferência de raio 2."
+    }
+   ],
+   "missao": {
+    "gancho": {
+     "h": "Três respostas para uma conta",
+     "p": "Todo mundo sabe que \\(2^3 = 8\\). Nos reais, 2 é o único número que, elevado ao cubo, dá 8. Nos complexos a história muda.",
+     "palpite": {
+      "q": "Quantos números complexos diferentes têm cubo igual a 8?",
+      "alts": [
+       "1",
+       "2",
+       "3",
+       "infinitos"
+      ],
+      "c": 2,
+      "rev": "Três: \\(2\\), \\(-1 + i\\sqrt{3}\\) e \\(-1 - i\\sqrt{3}\\). Todos têm módulo 2, e os argumentos 0°, 120° e 240°, triplicados, dão 0°, 360° e 720°, que apontam para o mesmo lado. No plano, os três formam um triângulo equilátero."
+     }
+    },
+    "sabia": "Abraham de Moivre, que dá nome à fórmula das potências, era um matemático francês que passou quase toda a vida adulta em Londres, onde também ficou conhecido pelos estudos de probabilidade.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Qual é o módulo de \\((1 + i)^6\\)?",
+      "r": 8,
+      "com": "\\(|1 + i| = \\sqrt{2}\\), e na potência o módulo é elevado: \\((\\sqrt{2})^6 = 2^3 = 8\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Qual é o módulo das raízes cúbicas de 27?",
+      "alts": [
+       "3",
+       "9",
+       "27",
+       "\\(\\sqrt{27}\\)"
+      ],
+      "c": 0,
+      "com": "Tira-se a raiz cúbica do módulo: \\(\\sqrt[3]{27} = 3\\). Todas as três raízes têm esse módulo."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "As raízes de \\(z^5 = 1\\) formam um pentágono regular. Quantos graus separam duas raízes vizinhas?",
+      "r": 72,
+      "un": "°",
+      "com": "Uma volta dividida em 5 partes iguais: \\(360^\\circ \\div 5 = 72^\\circ\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "\\(i\\) é uma das raízes quartas de 1.",
+      "v": true,
+      "com": "\\(i^4 = 1\\). As raízes quartas de 1 são \\(1\\), \\(i\\), \\(-1\\) e \\(-i\\): as próprias potências de \\(i\\)."
+     },
+     {
+      "apos": 4,
+      "tipo": "numero",
+      "q": "Quanto vale a soma das seis raízes sextas de 64?",
+      "r": 0,
+      "com": "Elas formam um hexágono regular centrado na origem e se equilibram: a soma é 0."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 120
+      },
+      "missao": "Gire a seta até a segunda raiz cúbica de 1 (a primeira é o próprio 1, em 0°).",
+      "dica": "As três raízes dividem a volta em partes iguais: \\(360^\\circ \\div 3\\).",
+      "fim": "120°: \\(\\omega = -\\frac{1}{2} + \\frac{\\sqrt{3}}{2}i\\). Triplicando o ângulo, dá 360° e volta ao 1."
+     },
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         2,
+         0
+        ],
+        [
+         0,
+         2
+        ],
+        [
+         -2,
+         0
+        ],
+        [
+         0,
+         -2
+        ]
+       ]
+      },
+      "missao": "Marque as quatro raízes de \\(z^4 = 16\\).",
+      "dica": "Módulo \\(\\sqrt[4]{16} = 2\\), uma raiz a cada 90°, começando em 0°.",
+      "fim": "\\(2\\), \\(2i\\), \\(-2\\) e \\(-2i\\): os vértices de um quadrado com centro na origem."
+     },
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 45
+      },
+      "missao": "Gire a seta até o argumento da raiz de \\(z^4 = -16\\) que fica no 1º quadrante.",
+      "dica": "\\(-16\\) tem argumento 180°. Divida por 4.",
+      "fim": "45°: a raiz é \\(2(\\cos 45^\\circ + i\\operatorname{sen} 45^\\circ) = \\sqrt{2} + i\\sqrt{2}\\). As outras estão em 135°, 225° e 315°."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Quantas raízes complexas tem \\(z^7 = 5\\)?",
+      "r": 7,
+      "com": "Todo complexo não nulo tem exatamente \\(n\\) raízes \\(n\\)-ésimas: 7."
+     },
+     {
+      "tipo": "escolha",
+      "q": "\\((\\cos 30^\\circ + i\\operatorname{sen} 30^\\circ)^6 =\\)",
+      "alts": [
+       "\\(-1\\)",
+       "\\(1\\)",
+       "\\(i\\)",
+       "\\(6\\)"
+      ],
+      "c": 0,
+      "com": "De Moivre: módulo 1 e argumento \\(6 \\cdot 30^\\circ = 180^\\circ\\), ou seja, \\(-1\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Todas as raízes de \\(z^n = c\\) têm o mesmo módulo.",
+      "v": true,
+      "com": "Todas têm módulo \\(\\sqrt[n]{|c|}\\): ficam na mesma circunferência."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada equação ao polígono que as raízes formam.",
+      "pares": [
+       [
+        "\\(z^3 = 8\\)",
+        "triângulo equilátero"
+       ],
+       [
+        "\\(z^4 = 1\\)",
+        "quadrado"
+       ],
+       [
+        "\\(z^6 = 64\\)",
+        "hexágono regular"
+       ]
+      ],
+      "com": "\\(n\\) raízes igualmente espaçadas numa circunferência formam um polígono regular de \\(n\\) lados."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual é o argumento, em graus, da raiz de \\(z^3 = i\\) que fica no 1º quadrante?",
+      "r": 30,
+      "un": "°",
+      "com": "\\(i\\) tem argumento 90°; dividindo por 3, 30°. As outras raízes estão em 150° e 270°."
+     },
+     {
+      "tipo": "estima",
+      "q": "Mais ou menos, quanto mede o lado do triângulo formado pelas raízes de \\(z^3 = 8\\)?",
+      "min": 0,
+      "max": 6,
+      "passo": 0.1,
+      "r": 3.5,
+      "tol": 0.2,
+      "com": "Raio 2 e lado \\(2 \\cdot 2 \\cdot \\operatorname{sen} 60^\\circ = 2\\sqrt{3} \\approx 3{,}46\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para achar as raízes \\(n\\)-ésimas de um complexo.",
+      "itens": [
+       "escrever o número na forma trigonométrica",
+       "tirar a raiz \\(n\\)-ésima do módulo",
+       "dividir o argumento por \\(n\\)",
+       "somar \\(\\frac{360^\\circ}{n}\\) para achar as outras"
+      ],
+      "com": "Módulo e argumento primeiro; depois a primeira raiz e o giro de \\(\\frac{360^\\circ}{n}\\) até completar \\(n\\) raízes."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "numero",
+     "q": "Quantas raízes complexas tem \\(z^4 = 81\\)?",
+     "r": 4,
+     "com": "Todo complexo não nulo tem exatamente \\(n\\) raízes \\(n\\)-ésimas. Aqui são 4: \\(3\\), \\(3i\\), \\(-3\\) e \\(-3i\\)."
+    },
+    {
+     "tipo": "numero",
+     "q": "Qual é o módulo de \\((\\sqrt{3} + i)^5\\)?",
+     "r": 32,
+     "com": "\\(|\\sqrt{3} + i| = 2\\), e na potência o módulo é elevado: \\(2^5 = 32\\)."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Use De Moivre em \\([2(\\cos 20^\\circ + i\\operatorname{sen} 20^\\circ)]^3\\).",
+     "txt": "Módulo [] e argumento [].",
+     "tiles": [
+      "8",
+      "6",
+      "60°",
+      "20°",
+      "23°",
+      "2"
+     ],
+     "r": [
+      "8",
+      "60°"
+     ],
+     "com": "Eleva o módulo (\\(2^3 = 8\\)) e multiplica o argumento (\\(3 \\cdot 20^\\circ = 60^\\circ\\))."
+    },
+    {
+     "tipo": "reta",
+     "q": "Leve o ponto até o argumento, em graus, da raiz quarta de 1 que vem depois do 1.",
+     "min": 0,
+     "max": 360,
+     "passo": 10,
+     "marcas": 90,
+     "r": 90,
+     "ini": 0,
+     "com": "As raízes quartas de 1 ficam a cada \\(360^\\circ \\div 4 = 90^\\circ\\): \\(1\\), \\(i\\), \\(-1\\) e \\(-i\\)."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue cada número às suas raízes quadradas.",
+     "pares": [
+      [
+       "\\(-1\\)",
+       "\\(\\pm i\\)"
+      ],
+      [
+       "\\(-4\\)",
+       "\\(\\pm 2i\\)"
+      ],
+      [
+       "\\(2i\\)",
+       "\\(\\pm(1 + i)\\)"
+      ]
+     ],
+     "com": "\\((2i)^2 = -4\\) e \\((1 + i)^2 = 1 + 2i - 1 = 2i\\). Toda raiz quadrada vem com a oposta."
+    },
+    {
+     "tipo": "escolha",
+     "q": "Qual figura mostra as raízes de \\(z^3 = 64\\)?",
+     "alts": [
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"figura\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"10\" x2=\"110\" y2=\"10\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"20\" y1=\"10\" x2=\"20\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"20\" x2=\"110\" y2=\"20\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"30\" y1=\"10\" x2=\"30\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"30\" x2=\"110\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"40\" x2=\"110\" y2=\"40\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"50\" x2=\"110\" y2=\"50\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"60\" y1=\"10\" x2=\"60\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"60\" x2=\"110\" y2=\"60\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"70\" x2=\"110\" y2=\"70\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"80\" x2=\"110\" y2=\"80\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"90\" x2=\"110\" y2=\"90\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"100\" x2=\"110\" y2=\"100\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"110\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"5\" y1=\"60\" x2=\"115\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"5\" x2=\"60\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"100.0\" cy=\"60.0\" r=\"4.5\" fill=\"#8762F3\"/><circle cx=\"40.0\" cy=\"25.4\" r=\"4.5\" fill=\"#8762F3\"/><circle cx=\"40.0\" cy=\"94.6\" r=\"4.5\" fill=\"#8762F3\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"figura\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"10\" x2=\"110\" y2=\"10\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"20\" y1=\"10\" x2=\"20\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"20\" x2=\"110\" y2=\"20\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"30\" y1=\"10\" x2=\"30\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"30\" x2=\"110\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"40\" x2=\"110\" y2=\"40\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"50\" x2=\"110\" y2=\"50\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"60\" y1=\"10\" x2=\"60\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"60\" x2=\"110\" y2=\"60\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"70\" x2=\"110\" y2=\"70\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"80\" x2=\"110\" y2=\"80\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"90\" x2=\"110\" y2=\"90\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"100\" x2=\"110\" y2=\"100\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"110\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"5\" y1=\"60\" x2=\"115\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"5\" x2=\"60\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"100.0\" cy=\"60.0\" r=\"4.5\" fill=\"#8762F3\"/><circle cx=\"60.0\" cy=\"20.0\" r=\"4.5\" fill=\"#8762F3\"/><circle cx=\"20.0\" cy=\"60.0\" r=\"4.5\" fill=\"#8762F3\"/><circle cx=\"60.0\" cy=\"100.0\" r=\"4.5\" fill=\"#8762F3\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"figura\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"10\" x2=\"110\" y2=\"10\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"20\" y1=\"10\" x2=\"20\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"20\" x2=\"110\" y2=\"20\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"30\" y1=\"10\" x2=\"30\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"30\" x2=\"110\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"40\" x2=\"110\" y2=\"40\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"50\" x2=\"110\" y2=\"50\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"60\" y1=\"10\" x2=\"60\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"60\" x2=\"110\" y2=\"60\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"70\" x2=\"110\" y2=\"70\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"80\" x2=\"110\" y2=\"80\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"90\" x2=\"110\" y2=\"90\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"100\" x2=\"110\" y2=\"100\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"110\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"5\" y1=\"60\" x2=\"115\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"5\" x2=\"60\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"60.0\" cy=\"20.0\" r=\"4.5\" fill=\"#8762F3\"/><circle cx=\"25.4\" cy=\"80.0\" r=\"4.5\" fill=\"#8762F3\"/><circle cx=\"94.6\" cy=\"80.0\" r=\"4.5\" fill=\"#8762F3\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"figura\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"10\" x2=\"110\" y2=\"10\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"20\" y1=\"10\" x2=\"20\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"20\" x2=\"110\" y2=\"20\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"30\" y1=\"10\" x2=\"30\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"30\" x2=\"110\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"40\" x2=\"110\" y2=\"40\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"50\" x2=\"110\" y2=\"50\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"60\" y1=\"10\" x2=\"60\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"60\" x2=\"110\" y2=\"60\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"70\" x2=\"110\" y2=\"70\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"80\" x2=\"110\" y2=\"80\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"90\" x2=\"110\" y2=\"90\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"100\" x2=\"110\" y2=\"100\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"110\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"5\" y1=\"60\" x2=\"115\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"5\" x2=\"60\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"100.0\" cy=\"60.0\" r=\"4.5\" fill=\"#8762F3\"/><circle cx=\"20.0\" cy=\"60.0\" r=\"4.5\" fill=\"#8762F3\"/><circle cx=\"60.0\" cy=\"60.0\" r=\"4.5\" fill=\"#8762F3\"/></svg>"
+     ],
+     "c": 0,
+     "com": "Módulo \\(\\sqrt[3]{64} = 4\\) e argumentos 0°, 120° e 240°: triângulo equilátero com um vértice no 4. O triângulo com vértice em \\(4i\\) seria de \\(z^3 = 64i\\)."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte \\(\\omega^2\\) para \\(\\omega = -\\frac{1}{2} + \\frac{\\sqrt{3}}{2}i\\).",
+     "tiles": [
+      "\\(-\\frac{1}{2}\\)",
+      "−",
+      "\\(\\frac{\\sqrt{3}}{2}i\\)",
+      "+",
+      "\\(\\frac{1}{2}\\)",
+      "\\(\\sqrt{3}i\\)"
+     ],
+     "r": [
+      "\\(-\\frac{1}{2}\\)",
+      "−",
+      "\\(\\frac{\\sqrt{3}}{2}i\\)"
+     ],
+     "com": "\\(\\omega\\) tem argumento 120°; \\(\\omega^2\\) tem 240°, que é o conjugado: \\(\\omega^2 = \\bar{\\omega} = -\\frac{1}{2} - \\frac{\\sqrt{3}}{2}i\\)."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Do menor para o maior argumento, ordene as raízes de \\(z^4 = -16\\).",
+     "itens": [
+      "\\(\\sqrt{2} + i\\sqrt{2}\\)",
+      "\\(-\\sqrt{2} + i\\sqrt{2}\\)",
+      "\\(-\\sqrt{2} - i\\sqrt{2}\\)",
+      "\\(\\sqrt{2} - i\\sqrt{2}\\)"
+     ],
+     "com": "Argumentos 45°, 135°, 225° e 315°: começam em \\(180^\\circ \\div 4\\) e sobem de 90° em 90°."
+    },
+    {
+     "tipo": "widget",
+     "w": "angulo",
+     "cfg": {
+      "trig": true,
+      "alvo": 60,
+      "ini": 0
+     },
+     "q": "Gire até a raiz de \\(z^6 = 1\\) que vem logo depois do 1.",
+     "resp": "60°",
+     "com": "Seis raízes dividem a volta em partes de 60°. Essa é \\(\\frac{1}{2} + \\frac{\\sqrt{3}}{2}i\\)."
+    },
+    {
+     "tipo": "vf",
+     "q": "A soma das três raízes cúbicas de 8 é 6.",
+     "v": false,
+     "com": "A soma é 0: \\(2 + (-1 + i\\sqrt{3}) + (-1 - i\\sqrt{3}) = 0\\). Somar três vezes o módulo 2 é a pegadinha."
     }
    ]
   }

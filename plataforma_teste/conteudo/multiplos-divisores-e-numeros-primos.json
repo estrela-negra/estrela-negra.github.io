@@ -14,7 +14,7 @@
       "Imagine um ônibus que sai do terminal a cada 15 minutos, começando no minuto 0. Ele sai nos minutos 0, 15, 30, 45, 60, 75… Esses números são os <b>múltiplos de 15</b>: o resultado de multiplicar 15 por 0, 1, 2, 3, 4 e assim por diante. Fazer a lista de múltiplos é recitar a tabuada sem nunca parar.",
       "Em geral, os múltiplos de um número natural \\(n\\) são \\(n\\cdot 0,\\ n\\cdot 1,\\ n\\cdot 2,\\ n\\cdot 3,\\dots\\). Escrevemos \\(M(6)=\\{0, 6, 12, 18, 24, \\dots\\}\\). As reticências avisam que a lista é <b>infinita</b>: sempre dá para somar mais 6 e achar outro múltiplo. Repare também que o 0 está em todas as listas, porque \\(n\\cdot 0=0\\) para qualquer \\(n\\).",
       "Um jeito rápido de testar se um número é múltiplo de outro é dividir e olhar o resto. O 84 é múltiplo de 7 porque \\(84=7\\cdot 12\\), e a divisão \\(84\\div 7\\) dá 12 com resto 0. Já o 50 não é múltiplo de 7: \\(50\\div 7\\) dá 7 e sobra 1. Resto zero quer dizer que o número cabe um número inteiro de vezes, sem sobrar nada.",
-      "Também dá para reconhecer múltiplos pela forma. Os múltiplos de 2 são os números pares; os de 10 terminam em 0; os de 5 terminam em 0 ou 5. Para os outros números, como 7 ou 13, não existe um desenho tão simples no último algarismo, e por isso a divisão continua sendo o teste mais seguro. Na próxima aula você vai ver atalhos para vários casos."
+      "Também dá para reconhecer múltiplos pela forma. Os múltiplos de 2 são os números pares; os de 10 terminam em 0; os de 5 terminam em 0 ou 5. Para os outros números, como 7 ou 13, não existe um desenho tão simples no último algarismo, e por isso a divisão continua sendo o teste mais seguro. No próximo conteúdo você vai ver atalhos para vários casos."
      ]
     },
     {
@@ -22,7 +22,8 @@
      "p": [
       "Agora pense em 12 bombons que você quer guardar em saquinhos, todos com a mesma quantidade e sem sobrar bombom. Dá para fazer 1 saquinho de 12, 2 de 6, 3 de 4, 4 de 3, 6 de 2 ou 12 de 1. Os números 1, 2, 3, 4, 6 e 12 são os <b>divisores de 12</b>: dividem o 12 com resto zero.",
       "Diferente dos múltiplos, a lista de divisores é <b>finita</b>. Nenhum divisor de 12 é maior que o próprio 12, e todo número tem pelo menos dois divisores garantidos: o 1 e ele mesmo. Escrevemos \\(D(12)=\\{1, 2, 3, 4, 6, 12\\}\\).",
-      "Para achar todos os divisores sem esquecer nenhum, procure em <b>pares</b>. Comece pelo 1 e vá testando: \\(1\\cdot 12\\), \\(2\\cdot 6\\), \\(3\\cdot 4\\). Quando o próximo teste seria \\(4\\cdot 3\\), os pares começaram a se repetir, então você pode parar. Esse truque economiza muito tempo com números grandes: para achar os divisores de 100, basta testar de 1 até 10, porque \\(10\\cdot 10=100\\)."
+      "Para achar todos os divisores sem esquecer nenhum, procure em <b>pares</b>. Comece pelo 1 e vá testando: \\(1\\cdot 12\\), \\(2\\cdot 6\\), \\(3\\cdot 4\\). Quando o próximo teste seria \\(4\\cdot 3\\), os pares começaram a se repetir, então você pode parar. Esse truque economiza muito tempo com números grandes: para achar os divisores de 100, basta testar de 1 até 10, porque \\(10\\cdot 10=100\\).",
+      "Repare num detalhe que cai em olimpíada. Quando o número é um quadrado perfeito, como 36 ou 100, um dos pares tem os dois fatores iguais (\\(6\\cdot 6\\) e \\(10\\cdot 10\\)). Esse divisor do meio entra na lista uma vez só, e por isso os quadrados perfeitos têm uma quantidade <b>ímpar</b> de divisores: 36 e 100 têm 9 cada um. Os outros números têm quantidade par, porque os divisores vêm sempre em duplas, como os 6 divisores de 12."
      ]
     },
     {
@@ -40,6 +41,22 @@
       "Muitas perguntas do cotidiano são perguntas sobre múltiplos. Quantas semanas completas cabem em 100 dias? Quantas caixas de 6 ovos dá para encher com 100 ovos? Nas duas, você quer saber quantos múltiplos de um número cabem até certo limite. Basta dividir e ficar só com a parte inteira: \\(100\\div 7\\) dá 14 e sobra 2, então há 14 múltiplos de 7 entre 1 e 100.",
       "O calendário funciona assim. Os dias da semana se repetem a cada 7 dias, então, se hoje é segunda, daqui a 14, 21 ou 70 dias também será segunda, porque esses números são múltiplos de 7. Um ano comum tem 365 dias, e \\(365=7\\cdot 52+1\\): por isso o seu aniversário cai um dia da semana “para a frente” a cada ano comum.",
       "Para contar múltiplos dentro de um intervalo, como entre 50 e 150, conte os múltiplos até o número maior e tire os que ficaram antes do começo. Até 150 há 21 múltiplos de 7 (\\(150\\div 7\\) dá 21 e sobra 3); até 49 há 7. Logo, de 50 a 150 há \\(21-7=14\\) múltiplos de 7. Esse raciocínio vai aparecer nos exercícios."
+     ]
+    },
+    {
+     "h": "Resto, ciclos e dias da semana",
+     "p": [
+      "Quando a divisão não é exata, o resto diz onde você parou. Toda divisão de números naturais pode ser escrita como \\(a=b\\cdot q+r\\), com o quociente \\(q\\) e o resto \\(r\\) menor que \\(b\\). Por exemplo, \\(100=7\\cdot 14+2\\). Se o resto é zero, \\(a\\) é múltiplo de \\(b\\); se não é, \\(a\\) fica \\(r\\) unidades depois do último múltiplo de \\(b\\).",
+      "Essa ideia resolve as perguntas de “que dia da semana vai ser”. Se hoje é quarta-feira, que dia será daqui a 100 dias? Como \\(100=7\\cdot 14+2\\), passam 14 semanas completas, que voltam para a quarta, e mais 2 dias: sexta-feira. O mesmo vale para qualquer padrão que se repete. Na sequência de cores azul, verde, amarelo, azul, verde, amarelo…, a 50ª cor é igual à 2ª, porque \\(50=3\\cdot 16+2\\). Resto 2 quer dizer a segunda cor do grupo: verde.",
+      "Cuidado com o resto zero. Numa sequência contada a partir da posição 1, resto zero quer dizer a <b>última</b> posição do grupo, não a primeira: a 30ª cor é amarelo, porque 30 é múltiplo de 3 e fecha um grupo completo. Já nos dias da semana, contando “daqui a tantos dias”, resto zero quer dizer o mesmo dia de hoje. Outro caso que sempre aparece é o de pares e ímpares: todo par tem a forma \\(2\\cdot k\\) e todo ímpar tem a forma \\(2\\cdot k+1\\), isto é, deixa resto 1 na divisão por 2. Somando dois ímpares, os dois restos 1 formam mais um 2, e o resultado é par, como \\(7+9=16\\)."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Na prova da escola, múltiplos e divisores aparecem em listas (“escreva os divisores de…”), em verdadeiro ou falso sobre o zero e o 1 e em problemas curtos de grupos e caixas. Na OBMEP e nos vestibulinhos de ETEC e de colégios técnicos, o assunto quase sempre vem dentro de uma situação: calendário, horários de ônibus, padrões de figuras que se repetem, ou contar quantos números de um intervalo são múltiplos de algum valor.",
+      "As pegadinhas mais comuns são quatro: esquecer o 0 na lista de múltiplos ou o 1 e o próprio número na de divisores; contar duas vezes o divisor do meio de um quadrado perfeito (o 6 de 36); errar a contagem num intervalo, por não tirar os múltiplos que ficam antes do começo; e, nos ciclos, achar que resto zero aponta para o primeiro elemento. Um hábito evita quase todos esses erros: depois da conta, escreva os primeiros e o último elemento da lista e confira com o enunciado.",
+      "<b>Resumo para revisar</b>: \\(a\\) é múltiplo de \\(b\\) quando \\(a=b\\cdot k\\), ou seja, quando \\(a\\div b\\) tem resto zero. “\\(b\\) divide \\(a\\)”, “\\(a\\) é múltiplo de \\(b\\)” e “\\(a\\) é divisível por \\(b\\)” dizem a mesma coisa, \\(b\\mid a\\). Os múltiplos formam uma lista infinita que começa no 0; os divisores, uma lista finita com o 1 e o próprio número. Ache os divisores em pares, até os pares começarem a se repetir. Para contar os múltiplos de \\(b\\) de 1 até \\(N\\), divida e fique com a parte inteira; num intervalo, tire os que ficaram antes. Em ciclos, use \\(a=b\\cdot q+r\\): o resto dá a posição no ciclo. O zero é múltiplo de todos e divisor de nenhum."
      ]
     }
    ],
@@ -59,16 +76,20 @@
     {
      "f": "\\[\\text{múltiplos de } b \\text{ de 1 a } N = \\text{parte inteira de } N\\div b\\]",
      "d": "Para contar múltiplos até um limite, divida e despreze o resto."
+    },
+    {
+     "f": "\\[a=b\\cdot q+r,\\qquad 0\\le r<b\\]",
+     "d": "Divisão com resto: \\(q\\) é o quociente e \\(r\\) o resto; \\(r=0\\) quer dizer que \\(a\\) é múltiplo de \\(b\\)."
     }
    ],
    "exemplos": [
     {
      "q": "Escreva os seis primeiros múltiplos de 8.",
-     "r": "Multiplique 8 por 0, 1, 2, 3, 4 e 5: \\(8\\cdot 0=0\\), \\(8\\cdot 1=8\\), \\(8\\cdot 2=16\\), \\(8\\cdot 3=24\\), \\(8\\cdot 4=32\\), \\(8\\cdot 5=40\\). Resposta: 0, 8, 16, 24, 32 e 40."
+     "r": "Passo 1: os múltiplos de 8 são os números \\(8\\cdot k\\), começando com \\(k=0\\). Passo 2: \\(8\\cdot 0=0\\), \\(8\\cdot 1=8\\), \\(8\\cdot 2=16\\), \\(8\\cdot 3=24\\), \\(8\\cdot 4=32\\), \\(8\\cdot 5=40\\). Resposta: 0, 8, 16, 24, 32 e 40. Conferência: cada número é o anterior mais 8."
     },
     {
      "q": "Encontre todos os divisores de 36.",
-     "r": "Procure em pares, começando pelo 1: \\(1\\cdot 36\\), \\(2\\cdot 18\\), \\(3\\cdot 12\\), \\(4\\cdot 9\\), \\(6\\cdot 6\\). O 5 não divide 36 (sobra 1). Depois do 6 os pares se repetiriam, então paramos. Em ordem: \\(D(36)=\\{1, 2, 3, 4, 6, 9, 12, 18, 36\\}\\). São 9 divisores; o 6 aparece uma vez só porque \\(6\\cdot 6=36\\)."
+     "r": "Passo 1: procure em pares, começando pelo 1: \\(1\\cdot 36\\), \\(2\\cdot 18\\), \\(3\\cdot 12\\), \\(4\\cdot 9\\), \\(6\\cdot 6\\). O 5 não divide 36 (sobra 1). Passo 2: depois do 6 os pares se repetiriam, então paramos. Passo 3: em ordem, \\(D(36)=\\{1, 2, 3, 4, 6, 9, 12, 18, 36\\}\\). São 9 divisores, uma quantidade ímpar, porque o 6 aparece uma vez só (\\(6\\cdot 6=36\\))."
     },
     {
      "q": "Um ônibus sai do terminal às 6h00 e depois a cada 25 minutos. Ele sai exatamente às 8h00? Em que horários ele sai entre 8h00 e 9h00?",
@@ -78,7 +99,8 @@
    "erros": [
     "Achar que a lista de divisores é infinita, como a de múltiplos. Os divisores de um número nunca passam dele; os múltiplos nunca acabam.",
     "Esquecer o 1 e o próprio número na lista de divisores. Todo número natural maior que zero tem pelo menos esses dois.",
-    "Confundir “6 é divisor de 24” com “24 é divisor de 6”. O divisor é o menor da relação (o que cabe dentro); o múltiplo é o maior."
+    "Confundir “6 é divisor de 24” com “24 é divisor de 6”. O divisor é o menor da relação (o que cabe dentro); o múltiplo é o maior.",
+    "Errar o resto zero nos ciclos. Numa sequência que se repete de 3 em 3, a posição 30 (resto 0) é a <b>última</b> do grupo; e daqui a 14 dias (resto 0 na divisão por 7) é o mesmo dia da semana de hoje."
    ],
    "exercicios": [
     {
@@ -166,6 +188,51 @@
       "u": "",
       "dica": "menor número e quantidade, com ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Quais destes números são múltiplos de 4: 18, 24, 30, 36 e 42?",
+     "r": "Divida cada um por 4 e veja o resto: \\(24=4\\cdot 6\\) e \\(36=4\\cdot 9\\) têm resto zero. 18, 30 e 42 deixam resto 2. Resposta: 24 e 36.",
+     "gab": {
+      "t": "num",
+      "v": [
+       24,
+       36
+      ],
+      "u": "",
+      "dica": "os múltiplos de 4; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Hoje é sábado. Que dia da semana será daqui a 45 dias?",
+     "r": "Passo 1: \\(45=7\\cdot 6+3\\). Passo 2: 6 semanas completas voltam para o sábado. Passo 3: faltam 3 dias: domingo, segunda, terça. Resposta: terça-feira.",
+     "gab": {
+      "t": "txt",
+      "v": [
+       "terça",
+       "terça-feira",
+       "terca",
+       "terca-feira",
+       "terça feira",
+       "terca feira"
+      ],
+      "dica": "dia da semana"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo OBMEP) Uma fileira de figuras segue sempre o mesmo padrão: círculo, quadrado, triângulo, estrela, círculo, quadrado, triângulo, estrela… Entre as 2 027 primeiras figuras, quantas são estrelas e quantas são triângulos?",
+     "r": "Passo 1: o padrão se repete de 4 em 4; as estrelas ficam nas posições múltiplas de 4. Passo 2: \\(2027=4\\cdot 506+3\\), então há 506 grupos completos (506 estrelas) e sobram 3 figuras: círculo, quadrado, triângulo. Passo 3: cada grupo completo tem 1 triângulo, e o pedaço que sobra tem mais um: \\(506+1=507\\) triângulos. Resposta: 506 estrelas e 507 triângulos.",
+     "gab": {
+      "t": "num",
+      "v": [
+       506,
+       507
+      ],
+      "u": "",
+      "dica": "estrelas e triângulos; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -250,6 +317,10 @@
     {
      "f": "Como contar múltiplos de 6 até 100?",
      "v": "Divida \\(100\\div 6\\) e fique com a parte inteira: 16."
+    },
+    {
+     "f": "Hoje é quarta. Que dia será daqui a 100 dias?",
+     "v": "Sexta, porque \\(100=7\\cdot 14+2\\): 14 semanas e mais 2 dias."
     }
    ],
    "le": "Dante, Teláris Matemática 6º ano, capítulo sobre múltiplos e divisores.",
@@ -261,7 +332,11 @@
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 6º ano, Atual, capítulo sobre múltiplos e divisores"
+     "t": "Bianchini, E. Matemática Bianchini, 6º ano, Moderna, capítulo sobre múltiplos e divisores"
+    },
+    {
+     "tipo": "livro",
+     "t": "Hefez, A. Iniciação à Aritmética, Programa de Iniciação Científica Jr. da OBMEP (PIC), IMPA, parte sobre divisibilidade e divisão com resto"
     }
    ],
    "figs": [
@@ -598,8 +673,24 @@
      "p": [
       "Imagine uma conta de restaurante de 1 236 reais que vai ser dividida igualmente. Entre 4 pessoas, os dois últimos algarismos, 36, são múltiplo de 4: dá 309 reais para cada uma. Entre 6 pessoas, o número é par e a soma dos algarismos é 12: também dá certo, 206 reais para cada uma. Você sabe que a divisão vai ser exata antes de fazer a conta.",
       "O calendário também usa critério de divisibilidade. Um ano é <b>bissexto</b>, com 29 de fevereiro, quando é divisível por 4. A exceção são os anos terminados em 00, que só são bissextos se forem divisíveis por 400. Assim, 2028 é bissexto, 2100 não é e 2000 foi.",
-      "Nas próximas aulas, os critérios vão ser a ferramenta principal para decompor números em fatores primos e para simplificar frações. Em vez de testar divisões ao acaso, você olha os algarismos e já sabe por onde começar.",
+      "Nos próximos conteúdos, os critérios vão ser a ferramenta principal para decompor números em fatores primos e para simplificar frações. Em vez de testar divisões ao acaso, você olha os algarismos e já sabe por onde começar.",
       "Os critérios também servem para conferir contas. Se você multiplicou um número por 9 e o resultado não tem soma de algarismos múltipla de 9, errou em algum passo. Se dividiu um número ímpar por 2 e achou resultado inteiro, também. É um jeito rápido de pegar erros antes de entregar a prova, sem refazer tudo do começo."
+     ]
+    },
+    {
+     "h": "Casos que a prova cobra: algarismo que falta e o resto",
+     "p": [
+      "O tipo de questão mais comum troca um algarismo por uma letra ou um quadradinho e pede o valor que torna o número divisível. A estratégia é sempre a mesma: escreva o que cada critério exige e teste os algarismos de 0 a 9. Em 3▢5 divisível por 15, o número já termina em 5 (passa no teste do 5), e a soma \\(3+\\square+5=8+\\square\\) precisa ser múltiplo de 3: o ▢ pode ser 1, 4 ou 7, dando 315, 345 e 375. Repare que há mais de uma resposta, e a questão costuma perguntar quantas são ou qual é a maior.",
+      "A soma dos algarismos dá mais do que “sim ou não”: ela dá o <b>resto</b> da divisão por 3 e por 9. O resto de 2 459 por 9 é o mesmo resto de \\(2+4+5+9=20\\) por 9, ou seja, 2. Confira: \\(2459=9\\cdot 273+2\\). Com o último algarismo acontece algo parecido para 2, 5 e 10: o resto de 3 274 por 5 é o resto de 4 por 5, que é 4. Isso permite achar restos de números enormes sem armar a conta.",
+      "Um terceiro caso é o dos números com algarismos repetidos. O 111 é divisível por 3 (soma 3), e 111 111 111 é divisível por 9 (soma 9). E todo número formado por um bloco de três algarismos escrito duas vezes, como 123 123, é divisível por 7, por 11 e por 13, porque \\(123123=123\\cdot 1001\\) e \\(1001=7\\cdot 11\\cdot 13\\). Curiosidades assim aparecem em olimpíadas, sempre pedindo que você explique o porquê."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Na escola, os critérios aparecem em tabelas do tipo “divisível por 2, 3, 5, 9, 10?” e em questões de completar o algarismo que falta. Na OBMEP e nos vestibulinhos de ETEC e de colégios técnicos, eles vêm dentro de problemas: dividir uma conta em partes iguais, descobrir uma senha a partir de pistas (“é par, divisível por 9 e começa com…”), anos bissextos e números com algarismos desconhecidos.",
+      "As pegadinhas: usar a soma dos algarismos para o 2, o 4 ou o 5; achar que terminar em 3 ou em 9 basta para o 3; combinar critérios de números com fator em comum (2 e 4 não dão 8); e esquecer que pode haver mais de um algarismo que serve. O hábito que evita erro: depois de achar o algarismo, monte o número inteiro e faça a divisão de verdade uma vez, para conferir.",
+      "<b>Resumo para revisar</b>: por 2, o último algarismo é par; por 5, termina em 0 ou 5; por 10, termina em 0. Por 4, os dois últimos algarismos formam múltiplo de 4; por 8, os três últimos formam múltiplo de 8. Por 3, a soma dos algarismos é múltiplo de 3; por 9, a soma é múltiplo de 9, e essa soma dá também o resto. Por 6, divisível por 2 e por 3; por 12, por 3 e por 4; por 15, por 3 e por 5; só combine números sem fator comum. Por 11, a diferença entre a soma dos algarismos de posição ímpar e a dos de posição par é 0 ou múltiplo de 11. Ano bissexto: divisível por 4, mas, se terminar em 00, precisa ser divisível por 400."
      ]
     }
    ],
@@ -619,26 +710,31 @@
     {
      "f": "\\[n \\text{ divisível por } 4 \\iff \\text{os dois últimos algarismos formam múltiplo de } 4\\]",
      "d": "Porque 100 já é múltiplo de 4; para o 8 olhe os três últimos algarismos."
+    },
+    {
+     "f": "\\[n \\text{ divisível por } 3 \\text{ (ou } 9) \\iff \\text{a soma dos algarismos é divisível por } 3 \\text{ (ou } 9)\\]",
+     "d": "Para 3 e 9 vale a soma de todos os algarismos, não o último; a soma também dá o resto."
     }
    ],
    "exemplos": [
     {
      "q": "O número 3 270 é divisível por 2, 3, 5, 9 e 10?",
-     "r": "Último algarismo 0: é divisível por 2, por 5 e por 10. Soma dos algarismos: \\(3+2+7+0=12\\). 12 é múltiplo de 3, mas não de 9. Resposta: divisível por 2, 3, 5 e 10; não por 9."
+     "r": "Passo 1: o último algarismo é 0, então 3 270 é divisível por 2, por 5 e por 10. Passo 2: a soma dos algarismos é \\(3+2+7+0=12\\), múltiplo de 3, mas não de 9. Resposta: divisível por 2, 3, 5 e 10; não por 9. Conferência: \\(3270\\div 3=1090\\), e \\(3270\\div 9\\) dá 363 e sobra 3."
     },
     {
      "q": "Que algarismos podem ocupar o lugar do ▢ em 4▢2 para que o número seja divisível por 3?",
-     "r": "A soma é \\(4+\\square+2=6+\\square\\). Ela precisa ser múltiplo de 3: \\(6+0=6\\), \\(6+3=9\\), \\(6+6=12\\), \\(6+9=15\\). Resposta: 0, 3, 6 ou 9 (números 402, 432, 462 e 492). Como todos terminam em 2, também são divisíveis por 6."
+     "r": "Passo 1: a soma é \\(4+\\square+2=6+\\square\\). Passo 2: ela precisa ser múltiplo de 3: \\(6+0=6\\), \\(6+3=9\\), \\(6+6=12\\), \\(6+9=15\\). Resposta: 0, 3, 6 ou 9 (números 402, 432, 462 e 492). Passo 3 (bônus): como todos terminam em 2, também são divisíveis por 6."
     },
     {
      "q": "Uma conta de 1 236 reais vai ser dividida igualmente. Dá para dividir entre 4 pessoas sem centavos? E entre 6?",
-     "r": "Por 4: os dois últimos algarismos formam 36, que é \\(4\\cdot 9\\); então dá, e \\(1236\\div 4=309\\). Por 6: o número é par e a soma \\(1+2+3+6=12\\) é múltiplo de 3; então dá, e \\(1236\\div 6=206\\). Resposta: 309 reais por pessoa entre 4 e 206 reais entre 6."
+     "r": "Passo 1: por 4, os dois últimos algarismos formam 36, que é \\(4\\cdot 9\\); então dá, e \\(1236\\div 4=309\\). Passo 2: por 6, o número é par e a soma \\(1+2+3+6=12\\) é múltiplo de 3; então dá, e \\(1236\\div 6=206\\). Resposta: 309 reais por pessoa entre 4 e 206 reais entre 6. Conferência: \\(309\\cdot 4=1236\\) e \\(206\\cdot 6=1236\\)."
     }
    ],
    "erros": [
     "Usar a soma dos algarismos para testar divisão por 2, 4 ou 5. A soma só serve para 3 e 9; para 2, 5 e 10 olhe o último algarismo.",
     "Achar que divisível por 2 e por 4 significa divisível por 8. Combinar critérios só vale para números sem fator em comum, como 2 e 3 (dá 6) ou 3 e 4 (dá 12).",
-    "Achar que todo número terminado em 3, 6 ou 9 é divisível por 3. O 13 e o 16 mostram que não: o que importa é a soma de todos os algarismos."
+    "Achar que todo número terminado em 3, 6 ou 9 é divisível por 3. O 13 e o 16 mostram que não: o que importa é a soma de todos os algarismos.",
+    "Parar no primeiro algarismo que serve. Em questões de completar, teste todos de 0 a 9: em 3▢5 divisível por 15, servem 1, 4 e 7."
    ],
    "exercicios": [
     {
@@ -719,6 +815,50 @@
      "r": "Não garante o 8: o 12 é divisível por 2 e por 4, mas não por 8, porque o 4 já contém o 2. Já 3 e 4 não têm fator em comum, então divisível pelos dois significa divisível por \\(3\\cdot 4=12\\).",
      "gab": {
       "t": "aberta"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Quais destes números são divisíveis por 9: 243, 512, 7 290 e 1 001?",
+     "r": "Some os algarismos: 243 → 9, 512 → 8, 7 290 → 18, 1 001 → 2. Só 9 e 18 são múltiplos de 9. Resposta: 243 e 7 290.",
+     "gab": {
+      "t": "num",
+      "v": [
+       243,
+       7290
+      ],
+      "u": "",
+      "dica": "os divisíveis por 9; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Quais algarismos podem ocupar o lugar do ▢ em 2▢16 para que o número seja divisível por 12?",
+     "r": "Passo 1: divisível por 12 é divisível por 3 e por 4 (sem fator comum). Passo 2: por 4, os dois últimos algarismos formam 16, que é \\(4\\cdot 4\\): sempre passa. Passo 3: por 3, a soma \\(2+\\square+1+6=9+\\square\\) precisa ser múltiplo de 3: ▢ = 0, 3, 6 ou 9. Resposta: 0, 3, 6 ou 9 (2 016, 2 316, 2 616 e 2 916).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0,
+       3,
+       6,
+       9
+      ],
+      "u": "",
+      "dica": "os algarismos possíveis; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo OBMEP) A senha do cadeado de Lia tem 4 algarismos, todos diferentes. Ela lembra que a senha começa com 8, que o algarismo das centenas é 3 e que o número é divisível por 5 e por 9. Quais são as senhas possíveis?",
+     "r": "Passo 1: a senha é 83ab. Divisível por 5: b = 0 ou b = 5. Passo 2: divisível por 9: a soma \\(8+3+a+b=11+a+b\\) é múltiplo de 9. Passo 3: com b = 0, \\(11+a\\) vale 18 só com a = 7: senha 8 370. Com b = 5, \\(16+a\\) vale 18 só com a = 2: senha 8 325. Passo 4: as duas têm algarismos diferentes. Resposta: 8 325 ou 8 370. Conferência: \\(8325=45\\cdot 185\\) e \\(8370=45\\cdot 186\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       8325,
+       8370
+      ],
+      "u": "",
+      "dica": "as senhas possíveis; sep. por ;"
      }
     }
    ],
@@ -804,9 +944,13 @@
     {
      "f": "Por que a soma dos algarismos funciona para o 9?",
      "v": "Porque \\(10=9+1\\), \\(100=99+1\\), …: o resto é a soma dos algarismos."
+    },
+    {
+     "f": "Resto de 2 459 por 9?",
+     "v": "2, porque a soma dos algarismos é 20 e \\(20=9\\cdot 2+2\\)."
     }
    ],
-   "le": "Iezzi, Dolce e Machado, Matemática e Realidade 6º ano, capítulo sobre critérios de divisibilidade.",
+   "le": "Bianchini, Matemática Bianchini 6º ano, capítulo sobre critérios de divisibilidade.",
    "video": "",
    "refs": [
     {
@@ -815,7 +959,11 @@
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 6º ano, Atual, capítulo sobre múltiplos, divisores e critérios de divisibilidade"
+     "t": "Bianchini, E. Matemática Bianchini, 6º ano, Moderna, capítulo sobre critérios de divisibilidade"
+    },
+    {
+     "tipo": "livro",
+     "t": "Hefez, A. Iniciação à Aritmética, Programa de Iniciação Científica Jr. da OBMEP (PIC), IMPA, parte sobre o sistema decimal e os critérios de divisibilidade"
     }
    ],
    "figs": [
@@ -1138,6 +1286,22 @@
       "A fatoração também mostra se um número é quadrado perfeito: isso acontece quando todos os expoentes são pares. \\(144=2^4\\cdot 3^2\\) é quadrado de \\(2^2\\cdot 3=12\\). Já \\(72=2^3\\cdot 3^2\\) não é, porque o expoente do 2 é ímpar.",
       "Fatorar números pequenos é fácil; fatorar números com centenas de algarismos é tão difícil que nem os computadores mais rápidos conseguem em tempo razoável. Essa dificuldade é usada para proteger compras e mensagens na internet: a segurança depende de um número enorme que é produto de dois primos gigantes, fácil de montar e quase impossível de desmontar."
      ]
+    },
+    {
+     "h": "Fatoração para fazer contas espertas",
+     "p": [
+      "Quantos zeros tem no final o número \\(2^5\\cdot 5^3\\)? Cada zero no final é um fator 10, e cada 10 é um par \\(2\\cdot 5\\). Com cinco fatores 2 e três fatores 5 dá para formar três pares: \\(2^5\\cdot 5^3=2^2\\cdot(2\\cdot 5)^3=4\\cdot 1000=4000\\), com três zeros. Quem manda é o fator que aparece menos vezes. No produto \\(1\\cdot 2\\cdot 3\\cdots 10\\), o fator 5 aparece só no 5 e no 10, então o resultado, 3 628 800, termina em dois zeros.",
+      "A fatoração também dá raízes quadradas exatas sem tentativa. Como um quadrado perfeito tem todos os expoentes pares, basta dividir cada expoente por 2: \\(576=2^6\\cdot 3^2\\), então \\(\\sqrt{576}=2^3\\cdot 3=24\\). E, se o número não é quadrado, a fatoração mostra o que falta. Em \\(72=2^3\\cdot 3^2\\), o 2 tem expoente ímpar; o menor número pelo qual se multiplica 72 para obter um quadrado perfeito é 2, e \\(72\\cdot 2=144=12^2\\).",
+      "Por fim, os números com exatamente <b>3 divisores</b> são os quadrados de primos, como \\(4=2^2\\), \\(9=3^2\\) e \\(25=5^2\\): os divisores de \\(p^2\\) são só 1, \\(p\\) e \\(p^2\\). Pela regra da contagem, \\(p^2\\) tem \\(2+1=3\\) divisores, e nenhum outro tipo de número chega a 3. Essa observação resolve questões de olimpíada como “quantos números de 1 a 100 têm exatamente 3 divisores?”: são 4, 9, 25 e 49, porque o próximo, \\(11^2=121\\), já passa de 100."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Na prova da escola caem perguntas diretas: quais são os primos de um intervalo, se um número é primo, fatorar um número e reconhecer a fatoração certa entre alternativas. Na OBMEP e nos vestibulinhos de ETEC e de colégios técnicos, a fatoração vira ferramenta: contar divisores, achar quantos zeros um produto tem no final, encontrar o menor número com certa propriedade ou descobrir números a partir de pistas como “é o produto de dois primos cuja soma é…”.",
+      "As pegadinhas clássicas: dizer que o 1 é primo; achar que todo ímpar é primo (51, 57 e 91 enganam muita gente); deixar um fator composto, como o 4 ou o 9, na fatoração; e, na contagem de divisores, multiplicar os expoentes sem somar 1. O hábito que evita erro: no fim da fatoração, multiplique os fatores de volta e veja se dá o número original.",
+      "<b>Resumo para revisar</b>: primo tem exatamente dois divisores, o 1 e ele mesmo; o 1 não é primo nem composto; o 2 é o único primo par. Para testar \\(n\\), divida pelos primos \\(p\\) com \\(p\\cdot p\\le n\\). Todo número maior que 1 tem uma única fatoração em primos (Teorema Fundamental da Aritmética). Se \\(n=p^a\\cdot q^b\\cdot r^c\\), o número de divisores é \\((a+1)(b+1)(c+1)\\). Quadrado perfeito tem todos os expoentes pares, e a raiz sai dividindo os expoentes por 2. Cada zero no final de um número é um par \\(2\\cdot 5\\). Os números com exatamente 3 divisores são os quadrados de primos."
+     ]
     }
    ],
    "formulas": [
@@ -1156,16 +1320,24 @@
     {
      "f": "\\[\\text{para testar } n, \\text{ basta dividir pelos primos } p \\text{ com } p\\cdot p\\le n\\]",
      "d": "Se nenhum desses primos divide n, então n é primo."
+    },
+    {
+     "f": "\\[\\sqrt{2^6\\cdot 3^2}=2^3\\cdot 3=24\\]",
+     "d": "Raiz quadrada exata pela fatoração: divida cada expoente por 2 (todos precisam ser pares)."
+    },
+    {
+     "f": "\\[2^5\\cdot 5^3=2^2\\cdot(2\\cdot 5)^3=4000\\]",
+     "d": "Cada zero no final é um par \\(2\\cdot 5\\); conta o fator que aparece menos vezes."
     }
    ],
    "exemplos": [
     {
      "q": "O número 91 é primo?",
-     "r": "Testamos os primos com \\(p\\cdot p\\le 91\\): 2, 3, 5 e 7. 91 é ímpar (não divide por 2), a soma \\(9+1=10\\) não é múltiplo de 3, e não termina em 0 ou 5. Mas \\(91\\div 7=13\\), exato. Então \\(91=7\\cdot 13\\) é <b>composto</b>."
+     "r": "Passo 1: testamos os primos com \\(p\\cdot p\\le 91\\): 2, 3, 5 e 7 (\\(11\\cdot 11=121\\) já passa). Passo 2: 91 é ímpar (não divide por 2), a soma \\(9+1=10\\) não é múltiplo de 3, e não termina em 0 ou 5. Passo 3: \\(91\\div 7=13\\), exato. Resposta: \\(91=7\\cdot 13\\) é <b>composto</b>."
     },
     {
      "q": "Fatore o número 84.",
-     "r": "Divida pelo menor primo possível: \\(84\\div 2=42\\), \\(42\\div 2=21\\), \\(21\\div 3=7\\), \\(7\\div 7=1\\). Fatores usados: 2, 2, 3, 7. Resposta: \\(84=2^2\\cdot 3\\cdot 7\\)."
+     "r": "Passo 1: divida sempre pelo menor primo possível: \\(84\\div 2=42\\), \\(42\\div 2=21\\), \\(21\\div 3=7\\), \\(7\\div 7=1\\). Passo 2: os fatores usados são 2, 2, 3 e 7. Resposta: \\(84=2^2\\cdot 3\\cdot 7\\). Conferência: \\(4\\cdot 3\\cdot 7=84\\)."
     },
     {
      "q": "Quantos divisores tem 72? Liste todos.",
@@ -1175,7 +1347,8 @@
    "erros": [
     "Dizer que o 1 é primo. Ele tem um divisor só; primo precisa de exatamente dois.",
     "Deixar número composto na fatoração, como escrever \\(120=2\\cdot 3\\cdot 4\\cdot 5\\). O 4 não é primo: a fatoração correta é \\(2^3\\cdot 3\\cdot 5\\).",
-    "Achar que todo número ímpar é primo. 9, 15, 21, 51 e 91 são ímpares e compostos."
+    "Achar que todo número ímpar é primo. 9, 15, 21, 51 e 91 são ímpares e compostos.",
+    "Na contagem de divisores, multiplicar os expoentes sem somar 1: \\(2^2\\cdot 5^3\\) tem \\((2+1)(3+1)=12\\) divisores, não \\(2\\cdot 3=6\\)."
    ],
    "exercicios": [
     {
@@ -1263,6 +1436,45 @@
       "u": "",
       "dica": "menor número"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual é o primeiro número primo depois de 47?",
+     "r": "Teste os seguintes: 48 é par, \\(49=7\\cdot 7\\), 50 é par, \\(51=3\\cdot 17\\), 52 é par. O 53 não é divisível por 2, 3, 5 nem 7 (e \\(11\\cdot 11=121\\gt 53\\)). Resposta: 53.",
+     "gab": {
+      "t": "num",
+      "v": [
+       53
+      ],
+      "u": "",
+      "dica": "o número primo"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Fatore 784 e use a fatoração para calcular \\(\\sqrt{784}\\).",
+     "r": "Passo 1: \\(784\\div 2=392\\), \\(392\\div 2=196\\), \\(196\\div 2=98\\), \\(98\\div 2=49\\), \\(49\\div 7=7\\), \\(7\\div 7=1\\). Logo \\(784=2^4\\cdot 7^2\\). Passo 2: os expoentes são pares; divida-os por 2: \\(\\sqrt{784}=2^2\\cdot 7=28\\). Conferência: \\(28\\cdot 28=784\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       28
+      ],
+      "u": "",
+      "dica": "a raiz quadrada"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo OBMEP) O produto \\(1\\cdot 2\\cdot 3\\cdot 4\\cdots 24\\cdot 25\\) de todos os números de 1 a 25 termina em quantos zeros?",
+     "r": "Passo 1: cada zero no final é um par \\(2\\cdot 5\\), e fatores 2 sobram (metade dos números é par). Então basta contar os fatores 5. Passo 2: os múltiplos de 5 até 25 são 5, 10, 15, 20 e 25, cada um com um fator 5. Passo 3: o \\(25=5\\cdot 5\\) tem um fator 5 a mais. Total: \\(5+1=6\\) fatores 5. Resposta: 6 zeros.",
+     "gab": {
+      "t": "num",
+      "v": [
+       6
+      ],
+      "u": "",
+      "dica": "quantidade de zeros"
+     }
     }
    ],
    "questoes": [
@@ -1347,6 +1559,10 @@
     {
      "f": "Como contar os divisores pela fatoração?",
      "v": "Some 1 a cada expoente e multiplique."
+    },
+    {
+     "f": "Quais números têm exatamente 3 divisores?",
+     "v": "Os quadrados de primos, como \\(4\\), \\(9\\), \\(25\\) e \\(49\\)."
     }
    ],
    "le": "Dante, Teláris Matemática 6º ano, capítulo sobre números primos e fatoração.",
@@ -1358,7 +1574,11 @@
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 6º ano, Atual, capítulo sobre números primos e decomposição em fatores primos"
+     "t": "Bianchini, E. Matemática Bianchini, 6º ano, Moderna, capítulo sobre números primos e decomposição em fatores primos"
+    },
+    {
+     "tipo": "livro",
+     "t": "Hefez, A. Iniciação à Aritmética, Programa de Iniciação Científica Jr. da OBMEP (PIC), IMPA, parte sobre números primos e o Teorema Fundamental da Aritmética"
     }
    ],
    "figs": [
@@ -1656,9 +1876,26 @@
      "h": "Dispositivo prático e o algoritmo de Euclides",
      "p": [
       "Muitos livros usam a <b>fatoração simultânea</b>: escreva os números lado a lado e divida pelos primos 2, 3, 5… Cada primo divide os números que puder, e os outros descem iguais. O produto de todos os primos usados é o MMC. Os primos que dividiram todos os números ao mesmo tempo, multiplicados, dão o MDC.",
+      "Veja com 12 e 18. Dividindo por 2, fica 6 e 9 (o 2 dividiu os dois). Dividindo de novo por 2, fica 3 e 9 (só o 6 foi dividido; o 9 desce igual). Dividindo por 3, fica 1 e 3 (dividiu os dois). Dividindo por 3 mais uma vez, fica 1 e 1. O MMC é o produto de todos os primos usados, \\(2\\cdot 2\\cdot 3\\cdot 3=36\\). Os primos que dividiram os dois ao mesmo tempo foram o primeiro 2 e o primeiro 3, então o MDC é \\(2\\cdot 3=6\\).",
       "Para o MDC existe ainda um método muito antigo e muito rápido, o <b>algoritmo de Euclides</b>. Divida o maior pelo menor, depois divida o divisor pelo resto, e repita até o resto dar zero. O último resto diferente de zero é o MDC. Para 84 e 36: \\(84=2\\cdot 36+12\\) e \\(36=3\\cdot 12+0\\). Logo \\(\\operatorname{mdc}(84, 36)=12\\).",
       "O algoritmo funciona porque todo número que divide 84 e 36 também divide o resto 12, e vice-versa. Assim, trocar o par (84, 36) pelo par (36, 12) não muda o MDC, só deixa os números menores. É o mesmo método que computadores e calculadoras usam até hoje.",
       "O método de Euclides brilha com números grandes, difíceis de fatorar. Para 391 e 299: \\(391=1\\cdot 299+92\\), \\(299=3\\cdot 92+23\\) e \\(92=4\\cdot 23+0\\). Em três divisões descobrimos que o MDC é 23, sem precisar saber que \\(391=17\\cdot 23\\) e \\(299=13\\cdot 23\\)."
+     ]
+    },
+    {
+     "h": "Casos que a prova cobra: frações, consecutivos e a diferença",
+     "p": [
+      "O lugar onde o MMC mais aparece na escola é a soma de frações. Para somar \\(\\frac{5}{6}+\\frac{3}{8}\\), as frações precisam do mesmo denominador, e o menor possível é \\(\\operatorname{mmc}(6, 8)=24\\): \\(\\frac{5}{6}=\\frac{20}{24}\\) e \\(\\frac{3}{8}=\\frac{9}{24}\\), então a soma é \\(\\frac{29}{24}\\). Dá para usar \\(6\\cdot 8=48\\) também, mas as contas ficam maiores e no fim você ainda precisa simplificar.",
+      "Já o MDC simplifica uma fração de uma vez só. Em \\(\\frac{84}{126}\\), como \\(\\operatorname{mdc}(84, 126)=42\\), basta dividir em cima e embaixo por 42: \\(\\frac{84}{126}=\\frac{2}{3}\\). Se você dividir por um divisor comum menor, como 2 ou 6, também chega lá, só que em mais passos. Uma fração está na <b>forma irredutível</b> quando o MDC entre o numerador e o denominador é 1.",
+      "Dois fatos rápidos que as olimpíadas adoram. Números consecutivos, como 14 e 15, são sempre primos entre si: um divisor comum dos dois dividiria também a diferença, que é 1. Por isso \\(\\operatorname{mmc}(14, 15)=210\\), o próprio produto. E, de modo geral, o MDC de dois números divide a diferença entre eles: \\(\\operatorname{mdc}(91, 98)\\) tem de dividir \\(98-91=7\\), então só pode ser 1 ou 7; como 7 divide os dois, o MDC é 7."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Na prova da escola, MMC e MDC caem como conta direta (pela lista, pela fatoração ou pelo dispositivo prático), na soma de frações e na simplificação. Na OBMEP e nos vestibulinhos de ETEC e de colégios técnicos, quase sempre vêm dentro de uma história, que é o assunto do próximo conteúdo, e às vezes com a propriedade \\(\\operatorname{mdc}\\cdot\\operatorname{mmc}=a\\cdot b\\) para descobrir um número que falta.",
+      "As pegadinhas: trocar o maior pelo menor expoente; responder o produto dos números como se fosse o MMC; achar que números primos entre si precisam ser primos; e usar a propriedade do produto com três números, onde ela não vale. O hábito que evita erro é conferir o tamanho: o MDC não pode passar do menor número e precisa dividir todos; o MMC não pode ser menor que o maior e precisa ser múltiplo de todos.",
+      "<b>Resumo para revisar</b>: o MMC é o menor múltiplo comum maior que zero; o MDC é o maior divisor comum. Pela fatoração, o MMC leva todos os primos com o maior expoente, e o MDC só os primos comuns com o menor expoente. Para dois números, \\(\\operatorname{mdc}(a,b)\\cdot\\operatorname{mmc}(a,b)=a\\cdot b\\). Primos entre si têm MDC 1 e MMC igual ao produto; números consecutivos são sempre primos entre si. No algoritmo de Euclides, troque \\((a,b)\\) por \\((b,r)\\) até o resto zerar; o último resto diferente de zero é o MDC. Para somar frações, use o MMC dos denominadores; para simplificar de uma vez, divida pelo MDC."
      ]
     }
    ],
@@ -1678,16 +1915,20 @@
     {
      "f": "\\[\\operatorname{mdc}(a,b)=\\operatorname{mdc}(b,r),\\ \\ r=\\text{resto de } a\\div b\\]",
      "d": "Algoritmo de Euclides: troque o par pelo divisor e o resto até o resto zerar."
+    },
+    {
+     "f": "\\[\\frac{5}{6}+\\frac{3}{8}=\\frac{20}{24}+\\frac{9}{24}=\\frac{29}{24}\\]",
+     "d": "Soma de frações usando o MMC dos denominadores, \\(\\operatorname{mmc}(6,8)=24\\)."
     }
    ],
    "exemplos": [
     {
      "q": "Calcule o MMC de 4 e 6 pela lista de múltiplos.",
-     "r": "Múltiplos de 4: 0, 4, 8, 12, 16, 20, 24… Múltiplos de 6: 0, 6, 12, 18, 24… O primeiro comum depois do zero é 12. Resposta: \\(\\operatorname{mmc}(4, 6)=12\\)."
+     "r": "Passo 1: múltiplos de 4: 0, 4, 8, 12, 16, 20, 24… Passo 2: múltiplos de 6: 0, 6, 12, 18, 24… Passo 3: o primeiro comum depois do zero é 12. Resposta: \\(\\operatorname{mmc}(4, 6)=12\\). Conferência: \\(12=4\\cdot 3=6\\cdot 2\\)."
     },
     {
      "q": "Calcule o MDC de 24 e 36 de dois jeitos.",
-     "r": "Pelos divisores: \\(D(24)=\\{1,2,3,4,6,8,12,24\\}\\) e \\(D(36)=\\{1,2,3,4,6,9,12,18,36\\}\\); o maior comum é 12. Pela fatoração: \\(24=2^3\\cdot 3\\) e \\(36=2^2\\cdot 3^2\\); primos comuns com o menor expoente: \\(2^2\\cdot 3=12\\). Os dois jeitos dão \\(\\operatorname{mdc}(24, 36)=12\\)."
+     "r": "Passo 1 (pelos divisores): \\(D(24)=\\{1,2,3,4,6,8,12,24\\}\\) e \\(D(36)=\\{1,2,3,4,6,9,12,18,36\\}\\); o maior comum é 12. Passo 2 (pela fatoração): \\(24=2^3\\cdot 3\\) e \\(36=2^2\\cdot 3^2\\); primos comuns com o menor expoente: \\(2^2\\cdot 3=12\\). Resposta: os dois jeitos dão \\(\\operatorname{mdc}(24, 36)=12\\)."
     },
     {
      "q": "Calcule o MMC e o MDC de 60 e 72 e confira com a propriedade do produto.",
@@ -1697,7 +1938,8 @@
    "erros": [
     "Trocar as regras: usar o maior expoente no MDC ou o menor no MMC. Lembre que o MDC é pequeno (fica no meio, só comuns) e o MMC é grande (junta tudo).",
     "Responder 0 como MMC. Zero é múltiplo de todos, mas o MMC é o menor múltiplo comum <b>maior que zero</b>.",
-    "Achar que o MMC é sempre o produto dos números. Só é quando eles são primos entre si; \\(\\operatorname{mmc}(6, 8)=24\\), não 48."
+    "Achar que o MMC é sempre o produto dos números. Só é quando eles são primos entre si; \\(\\operatorname{mmc}(6, 8)=24\\), não 48.",
+    "Usar \\(\\operatorname{mdc}\\cdot\\operatorname{mmc}=a\\cdot b\\) com três números. A propriedade só vale para dois: para 2, 3 e 4, \\(1\\cdot 12=12\\), mas o produto é 24."
    ],
    "exercicios": [
     {
@@ -1776,6 +2018,46 @@
       ],
       "u": "",
       "dica": "mdc"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\operatorname{mdc}(14, 21)\\).",
+     "r": "\\(14=2\\cdot 7\\) e \\(21=3\\cdot 7\\). O único primo comum é o 7. Logo \\(\\operatorname{mdc}(14, 21)=7\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       7
+      ],
+      "u": "",
+      "dica": "mdc"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\frac{3}{4}+\\frac{5}{6}\\) usando o MMC dos denominadores. Dê a resposta como fração irredutível.",
+     "r": "Passo 1: \\(\\operatorname{mmc}(4, 6)=12\\). Passo 2: \\(\\frac{3}{4}=\\frac{9}{12}\\) e \\(\\frac{5}{6}=\\frac{10}{12}\\). Passo 3: \\(\\frac{9}{12}+\\frac{10}{12}=\\frac{19}{12}\\). Como \\(\\operatorname{mdc}(19, 12)=1\\), a fração já é irredutível. Resposta: \\(\\frac{19}{12}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.5833333333333333
+      ],
+      "u": "",
+      "dica": "a fração, como 19/12"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo OBMEP) Dois números naturais têm MDC igual a 12 e MMC igual a 180. Nenhum deles é 12 nem 180. Quais são os dois números?",
+     "r": "Passo 1: os dois são múltiplos de 12: \\(a=12x\\) e \\(b=12y\\), com \\(x\\) e \\(y\\) primos entre si (senão o MDC seria maior que 12). Passo 2: \\(a\\cdot b=\\operatorname{mdc}\\cdot\\operatorname{mmc}=12\\cdot 180\\), então \\(144\\,xy=2160\\) e \\(xy=15\\). Passo 3: \\(15=1\\cdot 15\\) ou \\(3\\cdot 5\\). O primeiro dá 12 e 180, que o enunciado exclui; o segundo dá 36 e 60. Conferência: \\(\\operatorname{mdc}(36, 60)=12\\) e \\(\\operatorname{mmc}(36, 60)=180\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       36,
+       60
+      ],
+      "u": "",
+      "dica": "os dois números; sep. por ;"
      }
     }
    ],
@@ -1861,9 +2143,13 @@
     {
      "f": "O que são números primos entre si?",
      "v": "Números com \\(\\operatorname{mdc}=1\\), como 8 e 15."
+    },
+    {
+     "f": "Por que 14 e 15 são primos entre si?",
+     "v": "Números consecutivos sempre são: um divisor comum dividiria a diferença, que é 1."
     }
    ],
-   "le": "Iezzi, Dolce e Machado, Matemática e Realidade 6º ano, capítulo sobre MMC e MDC.",
+   "le": "Bianchini, Matemática Bianchini 6º ano, capítulo sobre MMC e MDC.",
    "video": "",
    "refs": [
     {
@@ -1872,7 +2158,11 @@
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 6º ano, Atual, capítulo sobre mínimo múltiplo comum e máximo divisor comum"
+     "t": "Bianchini, E. Matemática Bianchini, 6º ano, Moderna, capítulo sobre mínimo múltiplo comum e máximo divisor comum"
+    },
+    {
+     "tipo": "livro",
+     "t": "Hefez, A. Iniciação à Aritmética, Programa de Iniciação Científica Jr. da OBMEP (PIC), IMPA, parte sobre MDC, MMC e o algoritmo de Euclides"
     }
    ],
    "figs": [
@@ -2164,7 +2454,7 @@
    "t": "Problemas com MMC e MDC",
    "tema": "MMC e MDC",
    "min": 22,
-   "intro": "Saber calcular MMC e MDC é metade do trabalho; a outra metade é perceber qual dos dois o problema pede. Nesta aula você aprende a reconhecer cada tipo de situação e a responder exatamente o que foi perguntado.",
+   "intro": "Saber calcular MMC e MDC é metade do trabalho; a outra metade é perceber qual dos dois o problema pede. Neste conteúdo você aprende a reconhecer cada tipo de situação e a responder exatamente o que foi perguntado.",
    "secoes": [
     {
      "h": "MMC ou MDC? Como reconhecer",
@@ -2199,6 +2489,22 @@
       "Vale o cuidado com unidades e horários. Se três remédios são tomados juntos às 6h e se repetem a cada 4, 6 e 8 horas, o MMC é 24 horas, e a resposta não é “24”, e sim “às 6h do dia seguinte”. Se o MMC desse 90 minutos a partir das 7h40, a resposta seria 9h10.",
       "Por fim, desconfie de respostas fáceis demais. Somar ou multiplicar os números do enunciado quase nunca é a resposta. O produto é um múltiplo comum, mas só é o menor quando os números são primos entre si. Fazer a conferência no fim, voltando ao enunciado, é o que separa uma resposta certa de um chute."
      ]
+    },
+    {
+     "h": "Casos que a prova cobra: restos, postes e datas",
+     "p": [
+      "Uma variação do problema dos restos: o número deixa restos <b>diferentes</b>, mas sempre falta a mesma quantidade para completar o grupo. Dividindo um número por 4 sobram 3, por 5 sobram 4 e por 6 sobram 5. Em todos os casos falta 1 para fechar o grupo, então o número mais 1 é múltiplo de 4, de 5 e de 6. O menor é \\(\\operatorname{mmc}(4, 5, 6)-1=60-1=59\\). Confira: \\(59=4\\cdot 14+3=5\\cdot 11+4=6\\cdot 9+5\\).",
+      "Outra variação mistura MDC com contagem de postes ou de cortes. Num <b>contorno fechado</b>, como a cerca de um terreno, o número de postes é igual ao número de espaços. Numa <b>linha aberta</b>, como uma rua com poste nas duas pontas, há um poste a mais que espaços: numa rua de 120 m com postes a cada 15 m, são \\(120\\div 15+1=9\\) postes. E uma fita de 60 cm cortada em pedaços de 12 cm dá \\(60\\div 12=5\\) pedaços, com só 4 cortes.",
+      "Por fim, problemas de encontro com datas pedem atenção ao dia de partida. Se dois eventos acontecem juntos no dia 3 de um mês de 30 dias, um a cada 4 dias e outro a cada 6, eles voltam a coincidir a cada \\(\\operatorname{mmc}(4, 6)=12\\) dias: nos dias 15 e 27. Somar o MMC à data de partida, e não contar a partir do dia 1, é o que garante a resposta certa."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Esse é o formato preferido da OBMEP e dos vestibulinhos de ETEC e de colégios técnicos: uma situação curta (ônibus, remédios, luzes, kits, terrenos, cometas) e uma pergunta que exige decidir entre MMC e MDC e depois traduzir o número encontrado. Na prova da escola, os mesmos problemas aparecem com números menores e, muitas vezes, pedindo a justificativa por escrito.",
+      "As pegadinhas: confundir MMC com MDC; parar no número e não responder o que foi pedido (o lado em vez da quantidade de lotes, os minutos em vez do horário); errar a conta de postes em linha aberta ou fechada; e, nos problemas de resto, somar o resto quando era para pensar no que falta. O hábito que evita erro: antes de calcular, escreva numa linha o que a resposta é (um horário, um tamanho ou uma quantidade) e, no fim, confira com o enunciado.",
+      "<b>Resumo para revisar</b>: repete e volta a coincidir, use o MMC; reparte em partes iguais, as maiores possíveis, use o MDC. A resposta do MMC é maior ou igual ao maior número; a do MDC, menor ou igual ao menor. Depois do MDC, divida cada total por ele para contar as partes (e multiplique as contagens quando for área). Mesmo resto \\(r\\) na divisão por \\(a\\), \\(b\\) e \\(c\\): o número é \\(\\operatorname{mmc}(a,b,c)\\cdot k+r\\). Se falta sempre 1 para completar o grupo, o número é \\(\\operatorname{mmc}\\cdot k-1\\). Contorno fechado: postes = espaços; linha aberta: postes = espaços + 1. Some o MMC ao horário ou à data de partida."
+     ]
     }
    ],
    "formulas": [
@@ -2217,6 +2523,10 @@
     {
      "f": "\\[N=\\operatorname{mmc}(a,b,c)\\cdot k+r\\]",
      "d": "Números que deixam o mesmo resto r na divisão por a, b e c; o menor deles, maior que r, usa k = 1."
+    },
+    {
+     "f": "\\[\\text{linha aberta: postes}=\\frac{L}{d}+1\\qquad \\text{contorno fechado: postes}=\\frac{P}{d}\\]",
+     "d": "\\(L\\) é o comprimento da linha, \\(P\\) o perímetro e \\(d\\) a distância entre postes (em geral, o MDC)."
     }
    ],
    "exemplos": [
@@ -2236,7 +2546,8 @@
    "erros": [
     "Usar MDC em problema de encontro (ou MMC em problema de repartir). Teste pelo tamanho: encontro dá resposta maior que os números; repartir dá resposta menor.",
     "Parar no número e não responder a pergunta: achar MDC = 8 e responder “8 lotes” quando 8 é o lado; ou achar MMC = 36 e não converter em horário.",
-    "Multiplicar os números do enunciado achando que é o MMC. \\(12\\cdot 18=216\\) é um múltiplo comum, mas o menor é 36."
+    "Multiplicar os números do enunciado achando que é o MMC. \\(12\\cdot 18=216\\) é um múltiplo comum, mas o menor é 36.",
+    "Contar postes errado: num contorno fechado, postes = espaços; numa linha aberta com poste nas duas pontas, postes = espaços + 1."
    ],
    "exercicios": [
     {
@@ -2317,6 +2628,46 @@
       ],
       "u": "",
       "dica": "número de árvores"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma professora tem 20 lápis e 30 borrachas para repartir entre o maior número possível de alunos, todos recebendo a mesma quantidade de lápis e a mesma de borrachas, sem sobrar nada. Quantos alunos vão receber?",
+     "r": "É repartir em partes iguais, o maior possível: \\(\\operatorname{mdc}(20, 30)=10\\) alunos, cada um com 2 lápis e 3 borrachas.",
+     "gab": {
+      "t": "num",
+      "v": [
+       10
+      ],
+      "u": "",
+      "dica": "número de alunos"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Qual é o menor número maior que 2 que, dividido por 6, por 9 e por 15, deixa sempre resto 2?",
+     "r": "Passo 1: tirando o resto 2, o número fica múltiplo de 6, 9 e 15. Passo 2: \\(6=2\\cdot 3\\), \\(9=3^2\\), \\(15=3\\cdot 5\\), logo \\(\\operatorname{mmc}=2\\cdot 3^2\\cdot 5=90\\). Passo 3: o número é \\(90+2=92\\). Conferência: \\(92=6\\cdot 15+2=9\\cdot 10+2=15\\cdot 6+2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       92
+      ],
+      "u": "",
+      "dica": "o número"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo OBMEP) Rafa organiza as figurinhas dele em pilhas. Em pilhas de 5, sobram 4; em pilhas de 6, sobram 5; em pilhas de 8, sobram 7. Ele tem menos de 300 figurinhas. Quantas figurinhas ele pode ter? Dê todas as possibilidades.",
+     "r": "Passo 1: em todos os casos falta 1 figurinha para fechar mais uma pilha, então o número mais 1 é múltiplo de 5, 6 e 8. Passo 2: \\(\\operatorname{mmc}(5, 6, 8)=2^3\\cdot 3\\cdot 5=120\\). Passo 3: o número mais 1 vale 120 ou 240 (360 já passa de 300). Resposta: 119 ou 239 figurinhas. Conferência: \\(119=5\\cdot 23+4=6\\cdot 19+5=8\\cdot 14+7\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       119,
+       239
+      ],
+      "u": "",
+      "dica": "as quantidades possíveis; sep. por ;"
      }
     }
    ],
@@ -2402,6 +2753,10 @@
     {
      "f": "Depois do MDC, como achar a quantidade de partes?",
      "v": "Divida cada total pelo MDC (e multiplique, se for área)."
+    },
+    {
+     "f": "Rua de 120 m, poste a cada 15 m, um em cada ponta. Quantos postes?",
+     "v": "\\(120\\div 15+1=9\\): linha aberta tem um poste a mais que espaços."
     }
    ],
    "le": "Dante, Teláris Matemática 6º ano, capítulo sobre MMC e MDC e resolução de problemas.",
@@ -2409,11 +2764,15 @@
    "refs": [
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Teláris Matemática, 6º ano, Ática, capítulo sobre MMC e MDC (problemas)"
+     "t": "Dante, L. R. Teláris Matemática, 6º ano, Ática, capítulo sobre MMC e MDC (resolução de problemas)"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 6º ano, Atual, capítulo sobre MMC e MDC (problemas)"
+     "t": "Bianchini, E. Matemática Bianchini, 6º ano, Moderna, capítulo sobre MMC e MDC (resolução de problemas)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Hefez, A. Iniciação à Aritmética, Programa de Iniciação Científica Jr. da OBMEP (PIC), IMPA, parte sobre MDC, MMC e problemas de divisibilidade"
     }
    ],
    "figs": [

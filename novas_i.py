@@ -73,7 +73,7 @@ for _c, _x in PT_PLANO.items():
     for mi, m in enumerate(_x["modulos"]):
         for a in m["aulas"]:
             if "id" not in a: _id += 1
-            _aulas.append([a["t"], a["min"], mi, a.get("video", ""), a.get("id", _id), a.get("tema") or _ns["TEMAS"].get(a["t"]) or (m["t"] if m.get("etapa") != "escola" else a["t"]), len(a.get("exercicios", [])), len(a.get("questoes", []))])  # 17/12: tema (bloco de exercícios), nº de exercícios e de questões
+            _aulas.append([a["t"], a["min"], mi, a.get("video", ""), a.get("id", _id), a.get("tema") or _ns["TEMAS"].get(a["t"]) or (m["t"] if m.get("etapa") != "escola" else a["t"]), len(a.get("exercicios", [])), len(a.get("questoes", [])), [sum(1 for x in a.get("exercicios", []) if (x.get("nivel") or "").startswith(n)) for n in ("f", "m", "d")]])  # 17/12: tema (bloco de exercícios), nº de exercícios e de questões
         _mods.append({"t": m["t"], "nivel": m["nivel"], "n": len(m["aulas"]), "ini": _ini, "slug": slug(m["t"]), "resumo": m.get("resumo", ""), "etapa": m.get("etapa", "faculdade"), "seg": m.get("seg", ""), "ord": m.get("ord", 0)})
         _ini += len(m["aulas"])
     PT_CURSOS[_c] = {"nome": _x["nome"], "area": _x["area"], "prof": _x["prof"], "desc": _x["desc"], "sigla": _x["sigla"],
@@ -94,7 +94,7 @@ _PT_ICO = {  # ícones de traço (24 × 24)
     "trilhas": "M5 18l5-7 4 4 5-9M5 18h.01M10 11h.01M14 15h.01M19 6h.01", "desempenho": "M4 20V10M10 20V4M16 20v-7M22 20H2",
     "glossario": "M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM18 20h2V8M8 9h6M8 13h4", "acesso": "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"}  # 16/12: Fórmulas e conceitos
 _PT_NAV = (("Início", (("inicio", "", "Resumo"), ("desempenho", "desempenho/", "Meu desempenho"), ("ranking", "ranking/", "Ranking"), ("conquistas", "conquistas/", "Conquistas"))),
-           ("Estudo", (("disciplinas", "disciplinas/", "Aulas e disciplinas"), ("exercicios", "exercicios/", "Exercícios"), ("questoes", "questoes/", "Simulados"), ("trilhas", "trilhas/", "Trilhas"), ("plano", "plano/", "Plano de estudos"),
+           ("Estudo", (("disciplinas", "disciplinas/", "Conteúdos de apoio"), ("exercicios", "exercicios/", "Exercícios"), ("questoes", "questoes/", "Simulados"), ("trilhas", "trilhas/", "Trilhas"), ("plano", "plano/", "Plano de estudos"),
                        ("flashcards", "flashcards/", "Flashcards"), ("laboratorio", "laboratorio/", "Laboratório"), ("glossario", "glossario/", "Fórmulas e conceitos"), ("bibliografia", "bibliografia/", "Bibliografia"))),
            ("Loja", (("cursos", "cursos/", "Cursos"), ("acesso", "acesso/", "Planos e acesso"))))  # 19/12 (V25): página de login + planos
 
@@ -130,8 +130,8 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     return "\n".join([h,
         '<div class="w"><div class="pt-app"><a class="pt-marca" href="%s" aria-label="Astra Academy, início">%s<span>Academy</span></a>'
         '<div id="pt-barra"></div></div></div></div>' % (raiz, ASTRA_LOGO["h"]),
-        '<div class="w pt"><div class="pt-app2"><nav class="pt-nav" aria-label="Plataforma">' + nav + '</nav><div class="pt-main"><div class="pt-topbar"><label class="busca-g"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca-g" placeholder="Buscar disciplinas e aulas…" autocomplete="off"><div class="busca-r" id="pt-busca-r" hidden></div></label></div><nav class="pt-trilha" id="pt-trilha" aria-label="Você está em"></nav><div class="pt-grid%s"><div id="pt"><div class="sk" aria-label="Carregando"><i></i><i></i><i></i></div></div><aside class="pt-lado" id="pt-lado"></aside></div>%s'
-        '<p class="pt-nota">Astra Academy, plataforma de física, matemática e astronomia. Acesso por convite com a conta Google; os vídeos das aulas ainda serão gravados com os professores.</p></div></div></div>'
+        '<div class="w pt"><div class="pt-app2"><nav class="pt-nav" aria-label="Plataforma">' + nav + '</nav><div class="pt-main"><div class="pt-topbar"><label class="busca-g"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca-g" placeholder="Buscar disciplinas e conteúdos…" autocomplete="off"><div class="busca-r" id="pt-busca-r" hidden></div></label></div><nav class="pt-trilha" id="pt-trilha" aria-label="Você está em"></nav><div class="pt-grid%s"><div id="pt"><div class="sk" aria-label="Carregando"><i></i><i></i><i></i></div></div><aside class="pt-lado" id="pt-lado"></aside></div>%s'
+        '<p class="pt-nota">Astra Academy, plataforma de física, matemática e astronomia. Acesso por convite com a conta Google; os vídeos dos conteúdos ainda serão gravados com os professores.</p></div></div></div>'
         % ("" if lado else " so", extra),
         '<script src="%scursos.js?v=%s"></script><script src="%sassets/firebase-config.js"></script><script src="%sescola.js?v=%s" defer></script><script src="%spt.js?v=%s" defer></script><script src="%sjogo.js?v=%s" defer></script>'
         % (raiz, _PT_V, site, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V),
@@ -223,7 +223,7 @@ def _pt_formulario(m, c, ini):
     f, x, n_ex = [], [], 0
     for k, a in enumerate(m["aulas"]):
         n = ini + k
-        cab = '<header class="fo-ah"><span class="fo-num">Aula %02d</span><h3>%s</h3><a href="../../../aula/%s/%d/">Abrir a aula →</a></header>' % (k + 1, a["t"], c, n)
+        cab = '<header class="fo-ah"><span class="fo-num">Conteúdo %02d</span><h3>%s</h3><a href="../../../aula/%s/%d/">Abrir o conteúdo →</a></header>' % (k + 1, a["t"], c, n)
         if a.get("formulas"):
             f.append('<section class="fo-a" id="f-%d" data-t="%s">%s<div class="fo-g">%s</div></section>' % (k + 1, e(nz(a["t"])), cab, "".join(
                 '<div class="fo-c" data-q="%s">%s<small>%s</small></div>' % (e(nz(q.get("d", ""))), ('<div class="fx-f">%s</div>' if "katex" in q["f"] else '<span class="f">%s</span>') % q["f"], q.get("d", "")) for q in a["formulas"])))
@@ -253,7 +253,7 @@ def plataforma_teste():
     def grava(rel, html_):
         os.makedirs(PT_DIR + rel, exist_ok=True); open(PT_DIR + rel + "index.html", "w", encoding="utf-8").write(html_)
     grava("", _pt_pagina("inicio", "", "../", "Início", "inicio"))
-    grava("disciplinas/", _pt_pagina("disciplinas", "../", "../../", "Aulas e disciplinas", "disciplinas"))
+    grava("disciplinas/", _pt_pagina("disciplinas", "../", "../../", "Conteúdos de apoio", "disciplinas"))
     grava("cursos/", _pt_pagina("cursos", "../", "../../", "Cursos", "cursos"))
     grava("acesso/", _pt_pagina("acesso", "../", "../../", "Entrar e planos", "acesso"))  # 19/12 (V25): login com Google + planos e valores
     grava("admin/", _pt_pagina("admin", "../", "../../", "Administração", "admin"))  # 19/12 (V28): liberação de acesso (só os e-mails de administração)
@@ -287,7 +287,7 @@ def plataforma_teste():
                                                          attrs=' data-curso="%s" data-aula="%d" data-marca="%s"' % (c, n, _pt_marca(c, n))))
     # endereços antigos continuam valendo
     grava("aluno/", _pt_redir("../"))
-    grava("aula/", _pt_pagina("aula", "../", "../../", "Aula", "disciplinas"))  # ?c=&a= → o JS manda para a página da aula
+    grava("aula/", _pt_pagina("aula", "../", "../../", "Conteúdo de apoio", "disciplinas"))  # ?c=&a= → o JS manda para a página da aula
     open(AQUI + "/plataforma_teste/PLANO_DE_AULAS.md", "w", encoding="utf-8").write(_pt_plano_md())
     print("plataforma-teste: %d disciplinas, %d aulas + início, bibliografia e conquistas (login Google; noindex, fora do menu, do sitemap e da busca)" % (n_disc, n_aula))
 

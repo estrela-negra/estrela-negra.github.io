@@ -5,7 +5,7 @@
   {
    "t": "Potências e equações exponenciais",
    "tema": "Exponencial",
-   "min": 18,
+   "min": 25,
    "intro": "Quando a incógnita sobe para o expoente, as regras de potência viram ferramenta para resolver equações. É a porta de entrada para crescimento de populações, juros e decaimento.",
    "secoes": [
     {
@@ -14,7 +14,7 @@
       "Uma potência é uma multiplicação repetida: \\(2^5=2\\cdot2\\cdot2\\cdot2\\cdot2=32\\). O número de baixo é a <b>base</b> e o de cima é o <b>expoente</b>. Essa ideia aparece em muito lugar: a memória dos celulares costuma dobrar de uma geração para outra (32 GB, 64 GB, 128 GB), uma corrente em que cada pessoa repassa a mensagem para 3 amigos alcança \\(3^{10}=59\\,049\\) pessoas na décima rodada, e uma doença em que cada semana dobra o número de casos cresce como \\(2^n\\).",
       "As propriedades saem direto da definição. Multiplicar potências de mesma base soma os expoentes, porque você está juntando fatores: \\(2^3\\cdot2^4=2^7\\). Dividir subtrai: \\(5^6:5^2=5^4\\). Potência de potência multiplica os expoentes: \\((3^2)^4=3^8\\). E a potência de um produto se distribui: \\((2\\cdot5)^3=2^3\\cdot5^3=1000\\).",
       "Os expoentes «estranhos» também têm sentido. Para \\(a\\ne0\\), vale \\(a^0=1\\), porque \\(a^n:a^n=a^{n-n}=a^0\\) e todo número dividido por ele mesmo dá 1. Expoente negativo significa inverso: \\(2^{-3}=\\frac{1}{2^3}=\\frac18\\). Expoente fracionário significa raiz: \\(8^{1/3}=\\sqrt[3]{8}=2\\) e \\(9^{3/2}=(\\sqrt9)^3=27\\). Com essas combinações, as mesmas regras valem para qualquer expoente racional.",
-      "Cuidado com sinais e parênteses: \\((-2)^4=16\\), porque o sinal entra na multiplicação, mas \\(-2^4=-16\\), porque o expoente vale só para o 2. Treine também as potências de 10, que aparecem na notação científica: \\(10^3=1000\\), \\(10^{-2}=0{,}01\\) e \\(10^3\\cdot10^{-5}=10^{-2}\\). Saber de cabeça as primeiras potências de 2 (até \\(2^{10}=1024\\)), de 3 (até \\(3^5=243\\)) e de 5 (até \\(5^4=625\\)) acelera muito as equações desta aula."
+      "Cuidado com sinais e parênteses: \\((-2)^4=16\\), porque o sinal entra na multiplicação, mas \\(-2^4=-16\\), porque o expoente vale só para o 2. Treine também as potências de 10, que aparecem na notação científica: \\(10^3=1000\\), \\(10^{-2}=0{,}01\\) e \\(10^3\\cdot10^{-5}=10^{-2}\\). Saber de cabeça as primeiras potências de 2 (até \\(2^{10}=1024\\)), de 3 (até \\(3^5=243\\)) e de 5 (até \\(5^4=625\\)) acelera muito as equações deste conteúdo."
      ]
     },
     {
@@ -38,10 +38,26 @@
     {
      "h": "Quando as bases não combinam",
      "p": [
-      "Nem sempre dá para escrever os dois lados na mesma base. Em \\(2^x=10\\), não existe inteiro que resolva: \\(2^3=8\\) e \\(2^4=16\\), então x está entre 3 e 4, mais perto de 3. O valor exato, \\(x\\approx3{,}32\\), vai sair com o <b>logaritmo</b>, assunto das próximas aulas. O gráfico de \\(y=2^x\\) ajuda a ver isso: cada altura no eixo y corresponde a um único x.",
+      "Nem sempre dá para escrever os dois lados na mesma base. Em \\(2^x=10\\), não existe inteiro que resolva: \\(2^3=8\\) e \\(2^4=16\\), então x está entre 3 e 4, mais perto de 3. O valor exato, \\(x\\approx3{,}32\\), vai sair com o <b>logaritmo</b>, assunto dos próximos conteúdos. O gráfico de \\(y=2^x\\) ajuda a ver isso: cada altura no eixo y corresponde a um único x.",
       "Mesmo sem logaritmo, dá para estimar testando potências, e isso ajuda a julgar se uma resposta faz sentido. Se um perfil numa rede social dobra de seguidores toda semana a partir de 1, a pergunta «em quantas semanas passa de 1000?» se resolve assim: \\(2^9=512\\) e \\(2^{10}=1024\\), então são 10 semanas.",
       "Resumindo o roteiro: <ul><li>reescreva os números como potências de uma base comum;</li><li>use as propriedades para deixar uma única potência de cada lado, ou troque a variável se surgir uma equação do 2º grau;</li><li>iguale os expoentes e resolva;</li><li>confira na equação original e descarte o que for impossível.</li></ul>",
       "Por fim, desconfie de respostas fora do contexto. Se o problema fala de tempo decorrido, um x negativo provavelmente não faz sentido; se fala de quantidade de pessoas, a resposta precisa ser inteira. Interpretar o resultado faz parte da solução, e não é detalhe."
+     ]
+    },
+    {
+     "h": "Casos que a prova adora: expoente do 2º grau, mesmo expoente e sistemas",
+     "p": [
+      "Quando o expoente é um polinômio do 2º grau, o método é o mesmo; o que muda é o tipo da equação final. Em \\(2^{x^2-5x}=\\frac1{64}\\), escreva \\(\\frac1{64}=2^{-6}\\) e iguale os expoentes: \\(x^2-5x=-6\\), ou \\(x^2-5x+6=0\\), com raízes \\(x=2\\) e \\(x=3\\). Confira uma delas: com \\(x=2\\), o expoente vale \\(4-10=-6\\). Aqui não há raiz a descartar: a restrição \\(2^x\\gt0\\) só elimina valores quando a incógnita da equação do 2º grau é a própria potência, como na troca \\(y=2^x\\).",
+      "Outro caso frequente tem bases diferentes, mas o <b>mesmo expoente</b>. Aí você junta as bases, e não os expoentes: \\(a^x\\cdot b^x=(ab)^x\\). Em \\(2^x\\cdot5^x=1000\\), o lado esquerdo é \\(10^x\\), e \\(10^x=10^3\\) dá \\(x=3\\). Em \\(3^x=5^x\\), divida os dois lados por \\(5^x\\), que nunca é zero: \\(\\left(\\frac35\\right)^x=1=\\left(\\frac35\\right)^0\\), então \\(x=0\\). Vale em geral: se \\(a\\ne b\\), a igualdade \\(a^x=b^x\\) só acontece em \\(x=0\\), porque qualquer número positivo elevado a zero dá 1.",
+      "Por fim, os <b>sistemas exponenciais</b>. Cada equação vira uma equação nos expoentes, e o que sobra é um sistema do 1º grau. Em \\(2^{x+y}=32\\) e \\(3^{x-y}=3\\), escreva \\(32=2^5\\) e \\(3=3^1\\): fica \\(x+y=5\\) e \\(x-y=1\\). Somando, \\(2x=6\\), então \\(x=3\\) e \\(y=2\\). Confira: \\(2^5=32\\) e \\(3^1=3\\). Um cuidado que vale para todos os casos: antes de igualar expoentes, isole a potência. Em \\(5\\cdot2^x=40\\), divida por 5 e chegue a \\(2^x=8\\). Juntar o 5 com o 2 e escrever \\(10^x=40\\) é um erro clássico, porque o coeficiente multiplica a potência inteira, e não a base."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, equação exponencial quase nunca aparece «pura»: vem dentro de uma situação de crescimento ou decaimento, como bactérias que dobram a cada período, seguidores que triplicam por semana, um boato que se espalha ou um medicamento que cai pela metade. A conta final costuma ser igualar potências de 2, 3 ou 10. Nos vestibulares tradicionais (FUVEST, UNICAMP, UNESP) e nas provas de escolas militares, a técnica é cobrada diretamente: colocar em evidência, trocar a variável, resolver sistemas e discutir quantas soluções a equação tem.",
+      "As pegadinhas mais comuns: escrever \\(2^{x+1}=2^x+2\\) em vez de \\(2\\cdot2^x\\); juntar coeficiente com base (\\(3\\cdot2^x=6^x\\), que está errado); aceitar raiz negativa depois da troca \\(y=2^x\\); e responder o valor de y em vez do valor de x. Hábito que evita erro: ao terminar, substitua o valor achado na equação original e leia de novo o que a pergunta pede (o x, o tempo em minutos, a soma das soluções).",
+      "<b>Resumo para revisar</b>: com a mesma base, multiplicar soma expoentes, dividir subtrai e potência de potência multiplica. \\(a^0=1\\), \\(a^{-n}=\\frac1{a^n}\\) e \\(a^{p/q}=\\sqrt[q]{a^p}\\). Com \\(a\\gt0\\) e \\(a\\ne1\\), \\(a^m=a^n\\Leftrightarrow m=n\\). Soma de potências: coloque \\(a^x\\) em evidência. \\(a^{2x}=(a^x)^2\\): troque \\(y=a^x\\) e descarte \\(y\\le0\\). Mesmo expoente: \\(a^x\\cdot b^x=(ab)^x\\). Potência de base positiva nunca é zero nem negativa."
      ]
     }
    ],
@@ -57,6 +73,10 @@
     {
      "f": "\\[a^m=a^n\\ \\Leftrightarrow\\ m=n\\qquad(a\\gt0,\\ a\\ne1)\\]",
      "d": "Com a mesma base, potências iguais têm expoentes iguais: é a chave das equações exponenciais."
+    },
+    {
+     "f": "\\[a^x\\cdot b^x=(ab)^x,\\qquad a^x=b^x\\ (a\\ne b)\\ \\Leftrightarrow\\ x=0\\]",
+     "d": "Mesmo expoente: junte as bases. Bases diferentes só dão potências iguais em x = 0."
     }
    ],
    "exemplos": [
@@ -76,7 +96,8 @@
    "erros": [
     "Igualar expoentes com bases diferentes: em \\(2^x=3^4\\) não dá para concluir \\(x=4\\). Só iguale expoentes depois de deixar a <b>mesma base</b> dos dois lados.",
     "Achar que \\(2^{x+1}=2^x+2\\) ou que \\((2+3)^x=2^x+3^x\\). O certo é \\(2^{x+1}=2\\cdot2^x\\), e potência não se distribui sobre soma.",
-    "Aceitar uma raiz negativa depois da troca de variável. Se \\(y=2^x\\) deu \\(y=-3\\), essa raiz é descartada, porque \\(2^x\\gt0\\) sempre."
+    "Aceitar uma raiz negativa depois da troca de variável. Se \\(y=2^x\\) deu \\(y=-3\\), essa raiz é descartada, porque \\(2^x\\gt0\\) sempre.",
+    "Juntar coeficiente e base: \\(3\\cdot2^x\\) não é \\(6^x\\). Isole a potência primeiro (\\(3\\cdot2^x=24\\Rightarrow2^x=8\\)) e só depois iguale os expoentes."
    ],
    "exercicios": [
     {
@@ -156,6 +177,47 @@
       ],
       "u": "min",
       "dica": "tempo em minutos"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(10^x=0{,}001\\).",
+     "r": "\\(0{,}001=\\frac1{1000}=10^{-3}\\), logo \\(x=-3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -3
+      ],
+      "u": "",
+      "dica": "x"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(3^{x^2-2x}=27\\).",
+     "r": "\\(27=3^3\\), então \\(x^2-2x=3\\), ou \\(x^2-2x-3=0\\), com raízes \\(x=3\\) e \\(x=-1\\). Conferência com \\(x=-1\\): o expoente é \\(1+2=3\\), e \\(3^3=27\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1,
+       3
+      ],
+      "u": "",
+      "dica": "as duas soluções; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) O aplicativo A tem 1 000 usuários, e esse número quadruplica a cada mês. O aplicativo B tem 8 000 usuários, e o número dobra a cada mês. Depois de quantos meses os dois terão o mesmo número de usuários, e quantos serão?",
+     "r": "\\(1000\\cdot4^n=8000\\cdot2^n\\Rightarrow2^{2n}=8\\cdot2^n=2^{n+3}\\Rightarrow2n=n+3\\Rightarrow n=3\\) meses. Usuários: \\(1000\\cdot4^3=64\\,000\\). Conferência: \\(8000\\cdot2^3=64\\,000\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       64000
+      ],
+      "u": "",
+      "dica": "meses; usuários; sep. por ;"
      }
     }
    ],
@@ -241,6 +303,10 @@
     {
      "f": "\\(2^x=-4\\) tem solução real?",
      "v": "Não: \\(2^x\\gt0\\) para todo x."
+    },
+    {
+     "f": "\\(2^x\\cdot5^x=\\) ?",
+     "v": "\\(10^x\\): mesmo expoente, multiplica as bases."
     }
    ],
    "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 1, capítulo sobre função exponencial (potências e equações exponenciais).",
@@ -256,6 +322,10 @@
     {
      "tipo": "livro",
      "t": "Iezzi, G.; Dolce, O.; Murakami, C. Fundamentos de Matemática Elementar, vol. 2 (Logaritmos), Atual, capítulo sobre potências e raízes e equações exponenciais"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulo de função exponencial (potências e equações exponenciais)"
     }
    ],
    "video": "",
@@ -545,7 +615,7 @@
   {
    "t": "Função exponencial e crescimento",
    "tema": "Exponencial",
-   "min": 20,
+   "min": 26,
    "intro": "Algumas coisas crescem somando sempre o mesmo valor; outras crescem multiplicando sempre pelo mesmo fator. A segunda é a função exponencial, e ela explica de juros a epidemias.",
    "secoes": [
     {
@@ -582,6 +652,22 @@
       "Por exemplo, a tabela 300, 600, 1 200, 2 400 tem razão 2 em todos os passos, então \\(f(t)=300\\cdot2^t\\) e \\(f(6)=300\\cdot64=19\\,200\\). Já 300, 450, 600, 750 tem diferença constante 150: é linear. Em dados reais, as razões ficam só aproximadamente constantes, e o modelo exponencial é uma boa descrição enquanto o crescimento não esbarra em limites de espaço, comida ou dinheiro.",
       "Uma última dica de leitura: num gráfico, crescimento linear aparece como reta, e crescimento exponencial, como uma curva que fica cada vez mais inclinada. Se você marcar os pontos de uma tabela e eles formarem uma curva que «empina», teste as razões. Se forem parecidas, você encontrou o fator \\(a\\); com o valor inicial \\(k\\), já tem a lei da função e pode fazer previsões."
      ]
+    },
+    {
+     "h": "Gráficos deslocados, lei a partir de dois pontos e inequações com troca",
+     "p": [
+      "As provas gostam de mexer no gráfico básico. Em \\(g(x)=2^x+3\\), cada ponto de \\(2^x\\) sobe 3 unidades: a curva corta o eixo y em \\(g(0)=1+3=4\\), a assíntota passa a ser a reta \\(y=3\\) e a imagem vira \\(]3,+\\infty[\\). Em \\(h(x)=2^{x-1}\\), o gráfico anda 1 unidade para a direita e passa por \\((1,1)\\) no lugar de \\((0,1)\\). Em \\(-2^x\\), o gráfico é refletido no eixo x e a imagem vira \\(]-\\infty,0[\\). Para não errar, calcule sempre o valor em \\(x=0\\) e pense para onde a curva vai quando x fica muito negativo.",
+      "Outra tarefa comum é achar a lei \\(f(t)=k\\cdot a^t\\) a partir de dois pontos. Se \\(f(0)\\) é dado, ele já é o k. Se não, divida um valor pelo outro para eliminar k. Com \\(f(1)=6\\) e \\(f(3)=54\\): \\(\\frac{f(3)}{f(1)}=\\frac{k\\,a^3}{k\\,a}=a^2=9\\), então \\(a=3\\) (a base é positiva) e, de \\(k\\cdot3=6\\), \\(k=2\\). Confira: \\(f(3)=2\\cdot27=54\\). O quociente funciona porque, em toda exponencial, a razão entre dois valores só depende da distância entre os tempos.",
+      "Por último, inequações que escondem uma do 2º grau. Em \\(4^x-3\\cdot2^x+2\\lt0\\), troque \\(y=2^x\\): \\(y^2-3y+2\\lt0\\), que é negativa entre as raízes, \\(1\\lt y\\lt2\\). Voltando, \\(2^0\\lt2^x\\lt2^1\\), e como a base 2 é maior que 1, \\(0\\lt x\\lt1\\). Teste \\(x=0{,}5\\): \\(4^{0{,}5}-3\\cdot2^{0{,}5}+2\\approx2-4{,}24+2=-0{,}24\\), negativo, como esperado. Mais adiante você vai encontrar a base \\(e\\approx2{,}718\\), escrita \\(e^x\\): ela tem as mesmas propriedades de qualquer base maior que 1 e aparece em crescimento contínuo."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, função exponencial vem em gráficos e tabelas de situações reais: crescimento de população, propagação de um vírus, depreciação de um carro, queda da concentração de um remédio, valor de uma aplicação. As perguntas típicas são reconhecer qual gráfico representa a situação, calcular o valor depois de n períodos e decidir quando uma grandeza passa de um limite. Nos vestibulares (FUVEST, UNICAMP, UNESP) e nas escolas militares, aparecem também imagem e assíntota de funções deslocadas, inequações com base entre 0 e 1 e a determinação de k e a a partir de dois pontos.",
+      "Pegadinhas que mais derrubam: não inverter a desigualdade quando a base é menor que 1; somar porcentagens (dois aumentos de 10% não dão 20%, dão 21%); escrever «dobra a cada 3 horas» como \\(2^{3t}\\) em vez de \\(2^{t/3}\\); e dar \\(]0,+\\infty[\\) como imagem de \\(2^x+3\\). Hábito que evita erro: monte uma tabelinha com \\(t=0\\), 1 e 2 e confira se a lei que você escreveu reproduz os dados do enunciado.",
+      "<b>Resumo para revisar</b>: \\(f(x)=a^x\\) com \\(a\\gt0\\) e \\(a\\ne1\\) tem domínio \\(\\mathbb{R}\\), imagem \\(]0,+\\infty[\\) e passa por \\((0,1)\\). Base \\(a\\gt1\\): crescente; \\(0\\lt a\\lt1\\): decrescente. Inequação: base maior que 1 mantém o sentido, base entre 0 e 1 inverte. Modelo \\(f(t)=k\\cdot a^t\\): k é o valor inicial, \\(a=1+i\\) no crescimento e \\(a=1-i\\) no decrescimento. Dobra a cada T: \\(k\\cdot2^{t/T}\\). Tabela com razão constante é exponencial. \\(a^x+b\\) tem assíntota \\(y=b\\)."
+     ]
     }
    ],
    "formulas": [
@@ -600,12 +686,20 @@
     {
      "f": "\\[a\\gt1:\\ a^m\\lt a^n\\Leftrightarrow m\\lt n;\\qquad 0\\lt a\\lt1:\\ a^m\\lt a^n\\Leftrightarrow m\\gt n\\]",
      "d": "Base maior que 1 mantém o sentido da desigualdade; base entre 0 e 1 inverte."
+    },
+    {
+     "f": "\\[f(t)=k\\cdot2^{t/T}\\]",
+     "d": "Grandeza que dobra a cada intervalo T: o expoente conta quantos períodos de duplicação passaram."
+    },
+    {
+     "f": "\\[g(x)=a^x+b:\\qquad \\text{assíntota } y=b,\\qquad \\operatorname{Im}=\\,]b,+\\infty[\\]",
+     "d": "Somar b desloca o gráfico na vertical e leva junto a assíntota e a imagem."
     }
    ],
    "exemplos": [
     {
      "q": "Para \\(f(x)=3^x\\), calcule \\(f(2)\\), \\(f(0)\\) e \\(f(-1)\\).",
-     "r": "\\(f(2)=3^2=9\\); \\(f(0)=3^0=1\\); \\(f(-1)=3^{-1}=\\frac13\\)."
+     "r": "Passo 1: substitua cada valor de x na lei. Passo 2: \\(f(2)=3^2=9\\); \\(f(0)=3^0=1\\); \\(f(-1)=3^{-1}=\\frac13\\). Conferência: de um x para o seguinte, o valor é multiplicado por 3 (\\(\\frac13\\to1\\to3\\to9\\))."
     },
     {
      "q": "Uma cidade tem 20 000 habitantes e cresce 5% ao ano. Escreva a lei e calcule a população em 2 anos.",
@@ -619,7 +713,8 @@
    "erros": [
     "Tratar crescimento percentual como linear: crescer 10% ao ano por 3 anos não é crescer 30%, é multiplicar por \\(1{,}1^3=1{,}331\\), ou seja, 33,1%.",
     "Esquecer de inverter a desigualdade quando a base está entre 0 e 1: \\(\\left(\\frac12\\right)^x\\gt\\frac18\\) dá \\(x\\lt3\\), e não \\(x\\gt3\\).",
-    "Achar que \\(a^x\\) pode ser zero ou negativo. A imagem é \\(]0,+\\infty[\\); o gráfico se aproxima do eixo x, mas nunca o toca."
+    "Achar que \\(a^x\\) pode ser zero ou negativo. A imagem é \\(]0,+\\infty[\\); o gráfico se aproxima do eixo x, mas nunca o toca.",
+    "Dar \\(]0,+\\infty[\\) como imagem de \\(g(x)=2^x+3\\). O deslocamento leva a assíntota para \\(y=3\\), e a imagem vira \\(]3,+\\infty[\\)."
    ],
    "exercicios": [
     {
@@ -703,6 +798,46 @@
       ],
       "u": "",
       "dica": "ano"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para \\(f(x)=5\\cdot3^x\\), calcule \\(f(2)\\).",
+     "r": "\\(f(2)=5\\cdot3^2=5\\cdot9=45\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       45
+      ],
+      "u": "",
+      "dica": "f(2)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma função \\(f(t)=k\\cdot a^t\\) tem \\(f(2)=12\\) e \\(f(4)=48\\). Ache \\(k\\) e \\(f(5)\\).",
+     "r": "\\(\\frac{f(4)}{f(2)}=a^2=4\\Rightarrow a=2\\). De \\(k\\cdot2^2=12\\), \\(k=3\\). Então \\(f(5)=3\\cdot2^5=96\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       96
+      ],
+      "u": "",
+      "dica": "k e f(5); sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Um paciente toma 400 mg de um remédio, e a quantidade no sangue cai pela metade a cada 6 horas. Uma nova dose deve ser tomada quando restar menos de 50 mg. A partir de quantas horas isso acontece?",
+     "r": "\\(400\\cdot\\left(\\frac12\\right)^{t/6}\\lt50\\Rightarrow\\left(\\frac12\\right)^{t/6}\\lt\\frac18=\\left(\\frac12\\right)^3\\). A base é menor que 1, então o sentido inverte: \\(\\frac t6\\gt3\\Rightarrow t\\gt18\\). A partir de 18 horas.",
+     "gab": {
+      "t": "num",
+      "v": [
+       18
+      ],
+      "u": "h",
+      "dica": "horas"
      }
     }
    ],
@@ -788,6 +923,10 @@
     {
      "f": "\\(0\\lt a\\lt1\\) em inequação",
      "v": "Inverte o sentido da desigualdade."
+    },
+    {
+     "f": "Assíntota de \\(y=2^x+3\\)",
+     "v": "A reta \\(y=3\\); imagem \\(]3,+\\infty[\\)."
     }
    ],
    "le": "Dante, Matemática: contexto e aplicações, vol. 1, capítulo sobre função exponencial.",
@@ -802,7 +941,11 @@
     },
     {
      "tipo": "livro",
-     "t": "Lima, E. L. et al. A Matemática do Ensino Médio, vol. 1, SBM, capítulo sobre funções exponenciais e logarítmicas (caracterização da função exponencial)"
+     "t": "Iezzi, G.; Dolce, O.; Murakami, C. Fundamentos de Matemática Elementar, vol. 2 (Logaritmos), Atual, capítulo sobre função exponencial e inequações exponenciais"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulo de função exponencial"
     }
    ],
    "video": "",
@@ -1096,13 +1239,13 @@
   {
    "t": "Logaritmo: definição e propriedades",
    "tema": "Logaritmo",
-   "min": 20,
+   "min": 26,
    "intro": "O logaritmo responde à pergunta «a que expoente devo elevar a base para obter este número?». Com ele, multiplicações viram somas e equações com x no expoente passam a ter resposta.",
    "secoes": [
     {
      "h": "A pergunta que o logaritmo responde",
      "p": [
-      "Na aula de equações exponenciais, \\(2^x=8\\) tinha resposta fácil: \\(x=3\\). O logaritmo dá nome a essa resposta: \\(\\log_2 8=3\\), que se lê «logaritmo de 8 na base 2 é 3». Em geral, \\(\\log_a b=x\\) significa exatamente \\(a^x=b\\). O logaritmo <b>é um expoente</b>: o expoente que transforma a base no número.",
+      "No conteúdo de equações exponenciais, \\(2^x=8\\) tinha resposta fácil: \\(x=3\\). O logaritmo dá nome a essa resposta: \\(\\log_2 8=3\\), que se lê «logaritmo de 8 na base 2 é 3». Em geral, \\(\\log_a b=x\\) significa exatamente \\(a^x=b\\). O logaritmo <b>é um expoente</b>: o expoente que transforma a base no número.",
       "Alguns exemplos para treinar a leitura: \\(\\log_{10}1000=3\\) porque \\(10^3=1000\\); \\(\\log_3\\frac19=-2\\) porque \\(3^{-2}=\\frac19\\); \\(\\log_4 2=\\frac12\\) porque \\(4^{1/2}=\\sqrt4=2\\). Sempre que travar, reescreva na forma de potência e pergunte qual expoente serve.",
       "Duas bases têm nome próprio. O <b>logaritmo decimal</b>, de base 10, é escrito só \\(\\log x\\), sem a base: \\(\\log100=2\\). O <b>logaritmo natural</b> usa a base \\(e\\approx2{,}718\\) e é escrito \\(\\ln x\\). As calculadoras científicas têm as duas teclas, e a base \\(e\\) aparece com naturalidade em crescimento contínuo, que você vai ver mais adiante no curso.",
       "Uma boa forma de criar intuição é ver o logaritmo decimal como um «contador de zeros»: \\(\\log10=1\\), \\(\\log100=2\\), \\(\\log1\\,000\\,000=6\\). Para números entre essas potências, o logaritmo fica entre os inteiros: \\(\\log500\\) está entre 2 e 3, perto de 2,7. Para números entre 0 e 1, o logaritmo é negativo: \\(\\log0{,}001=-3\\). Em resumo, o logaritmo mede a <b>ordem de grandeza</b> de um número. É por isso que cientistas dizem que dois números «diferem por três ordens de grandeza» quando um é cerca de mil vezes o outro: a diferença entre seus logaritmos decimais é 3."
@@ -1123,7 +1266,7 @@
       "As propriedades do logaritmo são as propriedades das potências vistas «pelo lado do expoente». Se \\(a^m=b\\) e \\(a^n=c\\), então \\(bc=a^{m+n}\\), e por isso \\(\\log_a(bc)=\\log_a b+\\log_a c\\): <b>o logaritmo do produto é a soma dos logaritmos</b>. Do mesmo jeito, \\(\\log_a\\frac bc=\\log_a b-\\log_a c\\) e \\(\\log_a b^n=n\\cdot\\log_a b\\).",
       "Com poucos valores conhecidos, você calcula muitos outros. Usando \\(\\log2\\approx0{,}301\\) e \\(\\log3\\approx0{,}477\\): \\(\\log6=\\log2+\\log3\\approx0{,}778\\); \\(\\log12=2\\log2+\\log3\\approx1{,}079\\); \\(\\log1{,}5=\\log3-\\log2\\approx0{,}176\\); e \\(\\log5=\\log\\frac{10}2=1-\\log2\\approx0{,}699\\).",
       "Fique atento ao que <b>não</b> é propriedade: \\(\\log(b+c)\\) não se separa em soma, e \\((\\log b)^2\\) é diferente de \\(\\log b^2=2\\log b\\). Para conferir, teste com números: \\(\\log(10+10)=\\log20\\approx1{,}301\\), enquanto \\(\\log10+\\log10=2\\).",
-      "Mais uma propriedade útil, que vem da potência: \\(\\log_a\\sqrt[n]{b}=\\frac1n\\log_a b\\), porque raiz é expoente fracionário. Assim, \\(\\log\\sqrt{10}=\\frac12\\) e \\(\\log_2\\sqrt[3]{4}=\\frac13\\cdot2=\\frac23\\). Com produto, quociente, potência e raiz, você consegue «abrir» expressões como \\(\\log\\frac{x^2\\sqrt y}{z}=2\\log x+\\frac12\\log y-\\log z\\), o que facilita equações e simplificações. O caminho contrário, «fechar» vários logaritmos num só, é o que você vai usar para resolver equações logarítmicas na próxima aula."
+      "Mais uma propriedade útil, que vem da potência: \\(\\log_a\\sqrt[n]{b}=\\frac1n\\log_a b\\), porque raiz é expoente fracionário. Assim, \\(\\log\\sqrt{10}=\\frac12\\) e \\(\\log_2\\sqrt[3]{4}=\\frac13\\cdot2=\\frac23\\). Com produto, quociente, potência e raiz, você consegue «abrir» expressões como \\(\\log\\frac{x^2\\sqrt y}{z}=2\\log x+\\frac12\\log y-\\log z\\), o que facilita equações e simplificações. O caminho contrário, «fechar» vários logaritmos num só, é o que você vai usar para resolver equações logarítmicas no próximo conteúdo."
      ]
     },
     {
@@ -1133,6 +1276,22 @@
       "Uma aplicação que impressiona: contar algarismos de números gigantes. O número \\(2^{50}\\) tem logaritmo \\(50\\cdot\\log2\\approx50\\cdot0{,}30103\\approx15{,}05\\). Então \\(2^{50}\\approx10^{15{,}05}\\), um número entre \\(10^{15}\\) e \\(10^{16}\\), que tem <b>16 algarismos</b>. De fato, \\(2^{50}=1\\,125\\,899\\,906\\,842\\,624\\).",
       "O logaritmo também está por trás de escalas que você já conhece, como o pH de uma solução, o nível sonoro em decibéis e a magnitude de terremotos. Em todas elas, cada unidade a mais significa multiplicar uma grandeza por um mesmo fator, como mostra a régua da figura.",
       "Outra aplicação: comparar números que nem cabem na calculadora. Qual é maior, \\(2^{100}\\) ou \\(3^{60}\\)? Compare os logaritmos: \\(100\\cdot0{,}301=30{,}1\\) e \\(60\\cdot0{,}477\\approx28{,}6\\). Como o logaritmo decimal é crescente, \\(2^{100}\\) é o maior. A diferença de quase 1,5 entre os logaritmos indica que ele é cerca de 30 vezes maior que \\(3^{60}\\). Esse tipo de comparação aparece em segurança digital, quando se compara o número de senhas possíveis com tamanhos e alfabetos diferentes: uma senha de 10 dígitos tem \\(10^{10}\\) possibilidades, e uma de 8 letras minúsculas tem \\(26^8\\approx2\\cdot10^{11}\\), cerca de 20 vezes mais."
+     ]
+    },
+    {
+     "h": "Logaritmos que saem pela definição e logaritmos de decimais",
+     "p": [
+      "Muitos logaritmos «difíceis» saem pela definição quando a base e o logaritmando são potências do mesmo número. Para \\(\\log_8 32\\), escreva \\(8^x=32\\), ou \\(2^{3x}=2^5\\): \\(x=\\frac53\\). Para \\(\\log_{27}\\frac19\\): \\(3^{3x}=3^{-2}\\), então \\(x=-\\frac23\\). Para \\(\\log_{\\sqrt2}8\\): \\(2^{x/2}=2^3\\), então \\(x=6\\). A regra geral é \\(\\log_{a^m}a^n=\\frac nm\\): o expoente do logaritmando dividido pelo expoente da base.",
+      "Às vezes a incógnita está na base. Em \\(\\log_x81=4\\), a definição dá \\(x^4=81\\). Algebricamente, \\(x=3\\) ou \\(x=-3\\), mas a base precisa ser positiva e diferente de 1, então só \\(x=3\\) serve. Em \\(\\log_x8=\\frac32\\), fica \\(x^{3/2}=8\\); elevando os dois lados a \\(\\frac23\\), \\(x=8^{2/3}=4\\). Confira: \\(4^{3/2}=(\\sqrt4)^3=8\\).",
+      "Logaritmos de decimais também saem com \\(\\log2\\) e \\(\\log3\\): escreva o decimal como fração com potência de 10 no denominador. \\(\\log0{,}2=\\log\\frac2{10}=0{,}301-1=-0{,}699\\). \\(\\log0{,}08=\\log\\frac{8}{100}=3\\cdot0{,}301-2=-1{,}097\\). \\(\\log\\sqrt3=\\frac12\\cdot0{,}477\\approx0{,}239\\). Repare no sinal: todo número entre 0 e 1 tem logaritmo decimal negativo. Em geral, \\(\\log_a b\\) é positivo quando a e b estão do mesmo lado de 1 (os dois maiores ou os dois menores que 1) e negativo quando estão em lados opostos."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, logaritmo aparece principalmente em escalas: magnitude de terremotos, pH, decibéis, brilho de estrelas. A questão costuma dar a fórmula e uma tabela de logaritmos, e o trabalho é usar as propriedades para comparar dois valores ou descobrir quantas vezes uma grandeza é maior que outra. Outro clássico é contar os algarismos de números enormes. Nos vestibulares (FUVEST, UNICAMP, UNESP) e nas escolas militares, caem cálculo de expressões com \\(\\log2\\) e \\(\\log3\\) dados, condições de existência com x na base e no logaritmando e simplificações com as propriedades.",
+      "As pegadinhas: separar \\(\\log(b+c)\\) em soma; confundir \\((\\log b)^2\\) com \\(2\\log b\\); esquecer que a base não pode ser 1; aceitar base negativa; errar o sinal do logaritmo de um decimal. Hábito que evita erro: antes de usar a tabela, fatore o número em 2, 3 e 10 (\\(5=\\frac{10}2\\), \\(0{,}6=\\frac{2\\cdot3}{10}\\)) e escreva cada logaritmo separado antes de somar.",
+      "<b>Resumo para revisar</b>: \\(\\log_a b=x\\Leftrightarrow a^x=b\\), com \\(b\\gt0\\), \\(a\\gt0\\) e \\(a\\ne1\\). \\(\\log_a1=0\\), \\(\\log_a a=1\\) e \\(a^{\\log_a b}=b\\). Produto vira soma, quociente vira diferença, o expoente desce multiplicando e a raiz de índice n vira o fator \\(\\frac1n\\). \\(\\log_{a^m}a^n=\\frac nm\\). \\(\\log\\) sem base é base 10; \\(\\ln\\) é base e. Número cujo \\(\\log\\) fica entre n e n + 1 tem n + 1 algarismos. Não existe propriedade para \\(\\log(b+c)\\)."
      ]
     }
    ],
@@ -1152,12 +1311,16 @@
     {
      "f": "\\[\\log_a b^n=n\\cdot\\log_a b\\]",
      "d": "O expoente do logaritmando desce multiplicando."
+    },
+    {
+     "f": "\\[\\log_{a^m}b^n=\\frac nm\\log_a b\\]",
+     "d": "Expoente do logaritmando no numerador, expoente da base no denominador."
     }
    ],
    "exemplos": [
     {
      "q": "Calcule \\(\\log_2 32\\), \\(\\log_5\\frac1{25}\\) e \\(\\log_9 3\\).",
-     "r": "\\(2^5=32\\Rightarrow\\log_2 32=5\\). \\(5^{-2}=\\frac1{25}\\Rightarrow\\log_5\\frac1{25}=-2\\). \\(9^{1/2}=3\\Rightarrow\\log_9 3=\\frac12\\)."
+     "r": "Passo 1: \\(2^5=32\\Rightarrow\\log_2 32=5\\). Passo 2: \\(5^{-2}=\\frac1{25}\\Rightarrow\\log_5\\frac1{25}=-2\\). Passo 3: \\(9^{1/2}=\\sqrt9=3\\Rightarrow\\log_9 3=\\frac12\\). Em todos, a pergunta é «a base elevada a quanto dá o número?»."
     },
     {
      "q": "Dados \\(\\log2\\approx0{,}301\\) e \\(\\log3\\approx0{,}477\\), calcule \\(\\log18\\).",
@@ -1171,7 +1334,8 @@
    "erros": [
     "Separar logaritmo de soma: \\(\\log(b+c)\\ne\\log b+\\log c\\). A soma de logaritmos vem de um <b>produto</b>: \\(\\log b+\\log c=\\log(bc)\\).",
     "Calcular logaritmo de zero ou de negativo. \\(\\log_a b\\) só existe para \\(b\\gt0\\); \\(\\log(-100)\\) não é \\(-2\\), simplesmente não existe nos reais.",
-    "Confundir \\((\\log b)^n\\) com \\(\\log b^n\\). Só no segundo o expoente desce: \\(\\log10^3=3\\), mas \\((\\log10)^3=1\\)."
+    "Confundir \\((\\log b)^n\\) com \\(\\log b^n\\). Só no segundo o expoente desce: \\(\\log10^3=3\\), mas \\((\\log10)^3=1\\).",
+    "Aceitar base negativa: em \\(\\log_x81=4\\), a solução \\(x=-3\\) de \\(x^4=81\\) não serve, porque a base precisa ser positiva e diferente de 1."
    ],
    "exercicios": [
     {
@@ -1251,6 +1415,45 @@
       ],
       "u": "",
       "dica": "número de algarismos"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\log_2\\frac1{32}\\).",
+     "r": "\\(2^{-5}=\\frac1{32}\\), logo \\(\\log_2\\frac1{32}=-5\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -5
+      ],
+      "u": "",
+      "dica": "valor do log"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Com \\(\\log2\\approx0{,}301\\) e \\(\\log3\\approx0{,}477\\), calcule \\(\\log0{,}6\\).",
+     "r": "\\(0{,}6=\\frac{2\\cdot3}{10}\\): \\(\\log0{,}6=0{,}301+0{,}477-1=-0{,}222\\). Negativo, como todo logaritmo decimal de número entre 0 e 1.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -0.222
+      ],
+      "u": "",
+      "dica": "log 0,6"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Calcule \\(E=\\log_{\\sqrt3}9+\\log_{27}\\frac19-\\log_{0{,}25}16\\).",
+     "r": "\\(\\log_{\\sqrt3}9\\): \\(3^{x/2}=3^2\\Rightarrow x=4\\). \\(\\log_{27}\\frac19\\): \\(3^{3x}=3^{-2}\\Rightarrow x=-\\frac23\\). \\(\\log_{0{,}25}16\\): \\(4^{-x}=4^2\\Rightarrow x=-2\\). Então \\(E=4-\\frac23-(-2)=\\frac{16}3\\approx5{,}33\\). A pegadinha é o sinal do último termo: subtrair \\(-2\\) é somar 2.",
+     "gab": {
+      "t": "num",
+      "v": [
+       5.333333333333333
+      ],
+      "u": "",
+      "dica": "E (pode digitar 16/3)"
      }
     }
    ],
@@ -1336,6 +1539,10 @@
     {
      "f": "\\(\\log\\) sem base indicada e \\(\\ln\\)",
      "v": "Base 10 e base \\(e\\approx2{,}718\\)."
+    },
+    {
+     "f": "\\(\\log_8 32=\\) ?",
+     "v": "\\(\\frac53\\), porque \\(8^x=32\\) vira \\(2^{3x}=2^5\\)."
     }
    ],
    "le": "Iezzi, Dolce e Murakami, Fundamentos de Matemática Elementar, vol. 2, capítulo sobre logaritmos (definição e propriedades).",
@@ -1351,6 +1558,10 @@
     {
      "tipo": "livro",
      "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 1, Ática, capítulo sobre logaritmo e suas propriedades"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulo de logaritmos (definição e propriedades)"
     }
    ],
    "video": "",
@@ -1637,7 +1848,7 @@
   {
    "t": "Equações logarítmicas e mudança de base",
    "tema": "Logaritmo",
-   "min": 22,
+   "min": 28,
    "intro": "Com a definição e as propriedades em mãos, dá para resolver equações com x dentro do logaritmo e, com a mudança de base, achar o expoente de qualquer equação exponencial.",
    "secoes": [
     {
@@ -1675,6 +1886,22 @@
       "O mesmo vale para decaimento. Se um remédio perde 20% da quantidade a cada hora, quando restará metade? \\(0{,}8^t=0{,}5\\) dá \\(t=\\frac{\\log0{,}5}{\\log0{,}8}\\approx\\frac{-0{,}301}{-0{,}097}\\approx3{,}1\\) horas. Os dois logaritmos são negativos, porque 0,5 e 0,8 são menores que 1, e o quociente fica positivo, como se espera de um tempo. Compare com o exemplo da cidade, em que os dois logaritmos eram positivos: o sinal do logaritmo diz se o número é maior ou menor que 1.",
       "Tanto faz usar \\(\\log\\) ou \\(\\ln\\): \\(\\frac{\\ln1{,}5}{\\ln1{,}02}\\) dá o mesmo 20,5, porque a mudança de base garante que a razão não depende da base escolhida. Use a tecla que estiver à mão. Em provas sem calculadora, os valores de \\(\\log2\\), \\(\\log3\\) e \\(\\log7\\) costumam vir no enunciado, e o resto você monta com as propriedades."
      ]
+    },
+    {
+     "h": "Mais modelos de prova: x na base, bases diferentes e sistemas",
+     "p": [
+      "Quando a incógnita está na base, as condições aumentam: a base precisa ser positiva e diferente de 1, e o logaritmando, positivo. Em \\(\\log_x(2x+3)=2\\), a definição dá \\(x^2=2x+3\\), ou \\(x^2-2x-3=0\\), com raízes \\(x=3\\) e \\(x=-1\\). A raiz \\(-1\\) cai fora (base negativa), e fica \\(x=3\\). Confira: \\(\\log_3 9=2\\).",
+      "Com bases diferentes que são potências uma da outra, leve tudo para a menor base. Em \\(\\log_3x+\\log_9x=6\\), use \\(\\log_9x=\\frac12\\log_3x\\): fica \\(\\frac32\\log_3x=6\\), então \\(\\log_3x=4\\) e \\(x=81\\). Em sistemas, cada equação logarítmica vira uma equação comum. Em \\(\\log_2x+\\log_2y=5\\) e \\(x+y=12\\), a primeira dá \\(xy=2^5=32\\); então x e y são as raízes de \\(t^2-12t+32=0\\), isto é, 4 e 8. Os pares \\((4,8)\\) e \\((8,4)\\) têm x e y positivos, e os dois servem.",
+      "Por fim, potências de bases diferentes com x dos dois lados. Em \\(2^x=3^{x-1}\\), aplique log: \\(x\\log2=(x-1)\\log3\\). Isole x: \\(x(\\log3-\\log2)=\\log3\\), então \\(x=\\frac{\\log3}{\\log3-\\log2}\\approx\\frac{0{,}477}{0{,}176}\\approx2{,}71\\). Estime para conferir: \\(2^{2{,}71}\\) está entre \\(2^2=4\\) e \\(2^3=8\\), perto de 6,5, e \\(3^{1{,}71}\\) está entre 3 e 9, também perto de 6,5. Essa equação aparece disfarçada em problemas do tipo «quando a população A alcança a população B»."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, equação logarítmica aparece quase sempre como a última etapa de um problema de tempo: em quanto tempo uma aplicação dobra, quando uma população atinge certo valor, depois de quantas horas um remédio cai abaixo de uma dose. O enunciado traz os valores de \\(\\log2\\), \\(\\log3\\) ou \\(\\log1{,}02\\), e a resposta pede anos ou meses completos. Nos vestibulares (FUVEST, UNICAMP, UNESP) e nas escolas militares, caem equações com condição de existência, sistemas, mudança de base e equações com x na base.",
+      "As pegadinhas: a alternativa que traz a raiz falsa junto com a verdadeira; a mudança de base de cabeça para baixo; simplificar \\(\\frac{\\log8}{\\log2}\\) como \\(\\log4\\); e o arredondamento do tempo. Se a conta dá 20,5 anos, a grandeza passa do valor durante o 21º ano, e a resposta em anos completos é 21, não 20. Hábito que evita erro: escreva a condição de existência <b>antes</b> de resolver e faça uma estimativa com potências inteiras para saber em que faixa a resposta deve cair.",
+      "<b>Resumo para revisar</b>: \\(\\log_a f(x)=k\\Leftrightarrow f(x)=a^k\\). \\(\\log_a f(x)=\\log_a g(x)\\Leftrightarrow f(x)=g(x)\\), com os dois positivos. Some ou subtraia logaritmos para juntar tudo num só. \\((\\log x)^2\\) na equação: troque \\(y=\\log x\\). Mudança de base: \\(\\log_a b=\\frac{\\log b}{\\log a}\\). \\(\\log_{a^n}b=\\frac1n\\log_a b\\) e \\(\\log_a b\\cdot\\log_b a=1\\). \\(a^x=b\\Rightarrow x=\\frac{\\log b}{\\log a}\\). No fim, confira sempre a condição de existência."
+     ]
     }
    ],
    "formulas": [
@@ -1693,6 +1920,10 @@
     {
      "f": "\\[a^x=b\\ \\Rightarrow\\ x=\\frac{\\log b}{\\log a}\\]",
      "d": "Resolve equação exponencial com bases que não combinam."
+    },
+    {
+     "f": "\\[\\log_{a^n}b=\\frac1n\\log_a b\\]",
+     "d": "Leva logaritmos de bases como 4, 8 ou 9 para a base menor (2 ou 3)."
     }
    ],
    "exemplos": [
@@ -1712,7 +1943,8 @@
    "erros": [
     "Esquecer a condição de existência e aceitar raízes que deixam logaritmando negativo ou zero. Sempre teste as candidatas na equação original.",
     "Fazer a mudança de base de cabeça para baixo: \\(\\log_2 10\\) é \\(\\frac{\\log10}{\\log2}\\), e não \\(\\frac{\\log2}{\\log10}\\). A base vai para o <b>denominador</b>.",
-    "Simplificar \\(\\frac{\\log 8}{\\log 2}\\) como \\(\\log4\\). Razão de logaritmos não é logaritmo da razão: \\(\\frac{\\log8}{\\log2}=\\frac{3\\log2}{\\log2}=3\\)."
+    "Simplificar \\(\\frac{\\log 8}{\\log 2}\\) como \\(\\log4\\). Razão de logaritmos não é logaritmo da razão: \\(\\frac{\\log8}{\\log2}=\\frac{3\\log2}{\\log2}=3\\).",
+    "Arredondar o tempo para baixo: se \\(t\\approx20{,}5\\) anos, o valor só é ultrapassado durante o 21º ano; em «anos completos», a resposta é 21."
    ],
    "exercicios": [
     {
@@ -1791,6 +2023,45 @@
       ],
       "u": "",
       "dica": "x"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(\\log_x49=2\\).",
+     "r": "\\(x^2=49\\Rightarrow x=7\\). O valor \\(-7\\) não serve, porque a base precisa ser positiva e diferente de 1.",
+     "gab": {
+      "t": "num",
+      "v": [
+       7
+      ],
+      "u": "",
+      "dica": "x"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(\\log_3x+\\log_9x=3\\).",
+     "r": "Condição: \\(x\\gt0\\). Como \\(\\log_9x=\\frac12\\log_3x\\), fica \\(\\frac32\\log_3x=3\\Rightarrow\\log_3x=2\\Rightarrow x=9\\). Conferência: \\(\\log_39+\\log_99=2+1=3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       9
+      ],
+      "u": "",
+      "dica": "x"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma cultura A começa com 3 000 bactérias e dobra a cada hora; uma cultura B começa com 1 000 e triplica a cada hora. Use \\(\\log2\\approx0{,}301\\) e \\(\\log3\\approx0{,}477\\). Depois de quantas horas, aproximadamente, as duas terão o mesmo número de bactérias?",
+     "r": "\\(3000\\cdot2^t=1000\\cdot3^t\\Rightarrow3\\cdot2^t=3^t\\Rightarrow\\left(\\frac32\\right)^t=3\\). Aplicando log: \\(t(\\log3-\\log2)=\\log3\\Rightarrow t=\\frac{0{,}477}{0{,}176}\\approx2{,}71\\) horas, cerca de 2 h 43 min. Estimativa: em 2 h, A tem 12 000 e B tem 9 000; em 3 h, A tem 24 000 e B tem 27 000. O encontro fica mesmo entre 2 h e 3 h.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.71
+      ],
+      "u": "h",
+      "dica": "tempo em horas"
      }
     }
    ],
@@ -1876,6 +2147,10 @@
     {
      "f": "Como resolver \\(3^x=5\\)?",
      "v": "\\(x=\\frac{\\log5}{\\log3}\\approx1{,}465\\)."
+    },
+    {
+     "f": "\\(\\log_{a^n}b=\\) ?",
+     "v": "\\(\\frac1n\\log_a b\\)."
     }
    ],
    "le": "Iezzi, Dolce e Murakami, Fundamentos de Matemática Elementar, vol. 2, capítulos sobre equações logarítmicas e mudança de base.",
@@ -1891,6 +2166,10 @@
     {
      "tipo": "livro",
      "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 1, Ática, capítulo sobre equações logarítmicas"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulo de logaritmos (equações logarítmicas e mudança de base)"
     }
    ],
    "video": "",
@@ -2149,7 +2428,7 @@
   {
    "t": "Função logarítmica",
    "tema": "Logaritmo",
-   "min": 20,
+   "min": 26,
    "intro": "A função logarítmica desfaz a exponencial. Ela cresce devagar, só existe para x positivo e é ótima para descrever coisas que variam por muitas ordens de grandeza.",
    "secoes": [
     {
@@ -2185,7 +2464,23 @@
       "A monotonia resolve inequações, sem esquecer o domínio. Com base maior que 1, o sentido se mantém: \\(\\log_2 x\\gt3\\Leftrightarrow x\\gt8\\). Com base entre 0 e 1, o sentido inverte: \\(\\log_{1/2}x\\gt2\\Leftrightarrow0\\lt x\\lt\\frac14\\). O «\\(0\\lt\\)» vem da condição de existência.",
       "Um exemplo do dia a dia digital: para achar um nome numa lista telefônica ordenada, você abre no meio, descarta a metade errada e repete. Com n nomes, o número de passos é cerca de \\(\\log_2 n\\). Uma lista de 1 000 000 de nomes exige só uns 20 passos, porque \\(2^{20}=1\\,048\\,576\\). Programas de busca usam esse truque, chamado busca binária, e é a lentidão do logaritmo que os torna tão rápidos.",
       "Outro exemplo com tudo junto: \\(\\log_2(x-1)\\lt3\\). A condição é \\(x\\gt1\\); pela monotonia, \\(x-1\\lt8\\), ou \\(x\\lt9\\). A solução é a interseção: \\(1\\lt x\\lt9\\). Desenhar as duas condições numa reta e pegar a parte comum evita perder pedaços da resposta.",
-      "Essa lentidão aparece também em escalas da ciência, como o pH e os decibéis, que você verá na próxima aula: grandezas que variam de 1 a um trilhão viram números de 0 a 12. A função logarítmica funciona como uma lupa ao contrário, que encolhe o que é gigante e espalha o que é pequeno."
+      "Essa lentidão aparece também em escalas da ciência, como o pH e os decibéis, que você verá no próximo conteúdo: grandezas que variam de 1 a um trilhão viram números de 0 a 12. A função logarítmica funciona como uma lupa ao contrário, que encolhe o que é gigante e espalha o que é pequeno."
+     ]
+    },
+    {
+     "h": "Sinal, comparação, número de soluções e inversa",
+     "p": [
+      "Sem calculadora, dá para comparar logaritmos localizando cada um entre inteiros. \\(\\log_2 3\\) está entre 1 e 2, porque \\(2^1=2\\lt3\\lt4=2^2\\). Já \\(\\log_3 2\\) está entre 0 e 1, porque \\(3^0=1\\lt2\\lt3=3^1\\). Logo \\(\\log_2 3\\gt\\log_3 2\\). O sinal sai da posição em relação a 1: com base maior que 1, logaritmando maior que 1 dá logaritmo positivo; com base entre 0 e 1, o sinal se inverte, e \\(\\log_{1/2}3\\) é negativo.",
+      "A monotonia também conta soluções. Quantas soluções tem \\(\\log_2x=3-x\\)? O lado esquerdo é crescente e o direito é decrescente, então os gráficos se cruzam no máximo uma vez. Testando \\(x=2\\): \\(\\log_2 2=1\\) e \\(3-2=1\\). Achou a única solução. Esse argumento, uma função que só sobe contra outra que só desce, resolve equações que não têm solução algébrica direta e aparece com frequência nas questões discursivas da segunda fase.",
+      "Para achar a inversa de uma função com logaritmo, isole x passo a passo, desfazendo as operações na ordem contrária. Em \\(f(x)=\\log_2(x-1)+3\\): escreva \\(y=\\log_2(x-1)+3\\), tire o 3 (\\(y-3=\\log_2(x-1)\\)), volte para a potência (\\(x-1=2^{y-3}\\)) e some 1 (\\(x=2^{y-3}+1\\)). Logo \\(f^{-1}(x)=2^{x-3}+1\\). Confira com um ponto: \\(f(5)=\\log_2 4+3=5\\) e \\(f^{-1}(5)=2^2+1=5\\). O domínio de f, \\(]1,+\\infty[\\), vira a imagem da inversa, e a imagem de f, \\(\\mathbb{R}\\), vira o domínio."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, a função logarítmica aparece em gráficos de situações que crescem cada vez mais devagar (aprendizagem, tempo de busca, escalas de som e de terremotos) e em questões que pedem para reconhecer o gráfico certo ou ler um valor. Nos vestibulares (FUVEST, UNICAMP, UNESP) e nas escolas militares, os temas mais frequentes são domínio de funções com logaritmo de expressão do 2º grau ou com x na base, inequações logarítmicas, função inversa, esboço de gráfico deslocado e número de soluções de uma equação pelo cruzamento de gráficos.",
+      "As pegadinhas: esquecer o domínio na inequação; não inverter o sentido com base entre 0 e 1; trocar o ponto \\((1,0)\\) da logarítmica pelo \\((0,1)\\) da exponencial; tratar \\(\\log x^2\\) e \\(2\\log x\\) como se tivessem o mesmo domínio. Hábito que evita erro: desenhe uma reta numérica com a condição de existência e com a solução da desigualdade, e responda só a parte comum.",
+      "<b>Resumo para revisar</b>: \\(f(x)=\\log_a x\\) tem domínio \\(]0,+\\infty[\\) e imagem \\(\\mathbb{R}\\); é a inversa de \\(a^x\\), e os gráficos são simétricos em relação a \\(y=x\\). Passa por \\((1,0)\\) e \\((a,1)\\); a assíntota vertical é o eixo y. Base \\(a\\gt1\\): crescente, mantém o sentido; \\(0\\lt a\\lt1\\): decrescente, inverte. Domínio: logaritmando positivo, base positiva e diferente de 1. Inequação: interseção da condição de existência com a solução. \\(\\log_2(x-c)\\) desloca o gráfico c unidades para a direita; \\(\\log_2x+c\\) o sobe c unidades."
      ]
     }
    ],
@@ -2201,12 +2496,16 @@
     {
      "f": "\\[a\\gt1:\\ \\log_a x_1\\lt\\log_a x_2\\Leftrightarrow x_1\\lt x_2\\]",
      "d": "Base maior que 1: função crescente, a desigualdade mantém o sentido (com base entre 0 e 1, inverte)."
+    },
+    {
+     "f": "\\[\\log_a x\\gt0\\ \\Leftrightarrow\\ (a\\gt1\\ \\text{e}\\ x\\gt1)\\ \\text{ou}\\ (0\\lt a\\lt1\\ \\text{e}\\ 0\\lt x\\lt1)\\]",
+     "d": "O logaritmo é positivo quando base e logaritmando estão do mesmo lado de 1."
     }
    ],
    "exemplos": [
     {
      "q": "Para \\(f(x)=\\log_3 x\\), calcule \\(f(1)\\), \\(f(9)\\) e \\(f\\left(\\frac13\\right)\\).",
-     "r": "\\(f(1)=0\\) (\\(3^0=1\\)); \\(f(9)=2\\) (\\(3^2=9\\)); \\(f\\left(\\frac13\\right)=-1\\) (\\(3^{-1}=\\frac13\\))."
+     "r": "Passo 1: \\(f(1)=\\log_3 1=0\\), porque \\(3^0=1\\). Passo 2: \\(f(9)=2\\), porque \\(3^2=9\\). Passo 3: \\(f\\left(\\frac13\\right)=-1\\), porque \\(3^{-1}=\\frac13\\). Conferência: os pontos \\(\\left(\\frac13,-1\\right)\\), \\((1,0)\\) e \\((9,2)\\) são pontos de \\(y=3^x\\) com as coordenadas trocadas."
     },
     {
      "q": "Encontre o domínio de \\(f(x)=\\log_2(2x-6)\\).",
@@ -2220,7 +2519,8 @@
    "erros": [
     "Esquecer o domínio nas inequações: \\(\\log_{1/2}x\\gt2\\) não é só \\(x\\lt\\frac14\\); é \\(0\\lt x\\lt\\frac14\\), porque logaritmo de número negativo não existe.",
     "Achar que o gráfico de \\(\\log_a x\\) corta o eixo y. Ele nunca toca o eixo y (assíntota vertical) e corta o eixo x em \\((1,0)\\).",
-    "Confundir a inversa \\(\\log_a x\\) com o inverso \\(\\frac{1}{a^x}\\). A função inversa desfaz a operação; não é «1 sobre» a função."
+    "Confundir a inversa \\(\\log_a x\\) com o inverso \\(\\frac{1}{a^x}\\). A função inversa desfaz a operação; não é «1 sobre» a função.",
+    "Desfazer as operações na ordem errada ao achar a inversa: em \\(\\log_2(x-1)+3\\), primeiro tire o 3, depois volte para a potência e por último some 1."
    ],
    "exercicios": [
     {
@@ -2304,6 +2604,46 @@
       ],
       "u": "",
       "dica": "T (ms) com 8 opções; n, por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "O gráfico de \\(f(x)=\\log_3x\\) passa pelo ponto \\((k,4)\\). Quanto vale k?",
+     "r": "\\(\\log_3k=4\\Rightarrow k=3^4=81\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       81
+      ],
+      "u": "",
+      "dica": "k"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Para \\(f(x)=\\log_3(x+2)-1\\), ache a lei da inversa e calcule \\(f^{-1}(1)\\).",
+     "r": "\\(y+1=\\log_3(x+2)\\Rightarrow x+2=3^{y+1}\\Rightarrow f^{-1}(x)=3^{x+1}-2\\). Então \\(f^{-1}(1)=3^2-2=7\\). Conferência: \\(f(7)=\\log_39-1=1\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       7
+      ],
+      "u": "",
+      "dica": "valor de f^-1(1)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Resolva \\(\\log_{1/2}(x-1)\\ge\\log_{1/2}(5-x)\\).",
+     "r": "Condição: \\(x-1\\gt0\\) e \\(5-x\\gt0\\), ou \\(1\\lt x\\lt5\\). A base é menor que 1, então o sentido inverte: \\(x-1\\le5-x\\Rightarrow x\\le3\\). Interseção: \\(1\\lt x\\le3\\). Teste \\(x=2\\): \\(\\log_{1/2}1=0\\ge\\log_{1/2}3\\approx-1{,}58\\), verdadeiro.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       3
+      ],
+      "u": "",
+      "dica": "extremos do intervalo; sep. por ;"
      }
     }
    ],
@@ -2389,6 +2729,10 @@
     {
      "f": "Assíntota de \\(y=\\log_a x\\)",
      "v": "O eixo y (reta x = 0)."
+    },
+    {
+     "f": "Sinal de \\(\\log_{1/2}3\\)",
+     "v": "Negativo: base menor que 1 e logaritmando maior que 1."
     }
    ],
    "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 1, capítulo sobre função logarítmica.",
@@ -2403,7 +2747,7 @@
     },
     {
      "tipo": "livro",
-     "t": "Lima, E. L. et al. A Matemática do Ensino Médio, vol. 1, SBM, capítulo sobre funções exponenciais e logarítmicas (a função logarítmica como inversa)"
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulo de função logarítmica"
     }
    ],
    "video": "",
@@ -2691,7 +3035,7 @@
   {
    "t": "Aplicações: juros compostos, pH, decibéis e meia-vida",
    "tema": "Exponencial",
-   "min": 25,
+   "min": 30,
    "intro": "Dinheiro rendendo, acidez de um suco, volume de um fone e idade de um fóssil: quatro situações reais que se resolvem com exponencial e logaritmo.",
    "secoes": [
     {
@@ -2727,7 +3071,23 @@
       "Um material radioativo perde massa a uma taxa proporcional à quantidade presente. O tempo para metade dos núcleos se desintegrar é a <b>meia-vida</b> T, e ela não depende de quanto material há. A lei é \\(N(t)=N_0\\left(\\frac12\\right)^{t/T}\\). O iodo-131, usado em medicina, tem meia-vida de cerca de 8 dias: 80 g viram 40 g em 8 dias, 20 g em 16 e 10 g em 24 dias.",
       "O carbono-14 tem meia-vida de cerca de 5 730 anos e permite datar restos de seres vivos. Se um fóssil tem 25% do carbono-14 original, passaram duas meias-vidas, cerca de 11 460 anos. Para frações que não são potências de \\(\\frac12\\), use logaritmo: se resta 40%, \\(t=5730\\cdot\\frac{\\log0{,}4}{\\log0{,}5}\\approx5730\\cdot1{,}32\\approx7570\\) anos.",
       "A meia-vida também diz por quanto tempo um material continua perigoso. Depois de 10 meias-vidas resta \\(\\left(\\frac12\\right)^{10}=\\frac1{1024}\\), menos de 0,1% do original. Para o iodo-131, isso dá cerca de 80 dias; para o césio-137, com meia-vida de cerca de 30 anos, dá três séculos. Por isso o lixo radioativo de vida longa exige tanto cuidado.",
-      "Repare no padrão das quatro aplicações: quando a pergunta é «quanto vai ter?», use a exponencial; quando é «quanto tempo?» ou «qual o nível?», use o logaritmo. É a mesma dupla de funções inversas da aula anterior, agora trabalhando em problemas reais."
+      "Repare no padrão das quatro aplicações: quando a pergunta é «quanto vai ter?», use a exponencial; quando é «quanto tempo?» ou «qual o nível?», use o logaritmo. É a mesma dupla de funções inversas do conteúdo anterior, agora trabalhando em problemas reais."
+     ]
+    },
+    {
+     "h": "Outros modelos: terremotos, resfriamento e taxas equivalentes",
+     "p": [
+      "A magnitude de um terremoto na escala Richter também é logarítmica. Na forma simplificada, \\(M=\\log\\frac{A}{A_0}\\), em que A é a amplitude registrada no sismógrafo e \\(A_0\\) é uma amplitude de referência. Cada ponto a mais multiplica a amplitude por 10, então um tremor de magnitude 7 tem amplitude \\(10^{7-5}=100\\) vezes a de um de magnitude 5. A energia liberada cresce ainda mais rápido, cerca de \\(10^{1{,}5}\\approx32\\) vezes por ponto, o que dá uns \\(10^3=1000\\) vezes entre as magnitudes 5 e 7.",
+      "Muitas questões trazem o modelo pronto e pedem só para usá-lo. Um café a \\(80\\,^\\circ\\mathrm{C}\\) numa sala a \\(20\\,^\\circ\\mathrm{C}\\) pode ser descrito por \\(T(t)=20+60\\cdot\\left(\\frac12\\right)^{t/10}\\), com t em minutos: a diferença para a temperatura da sala cai pela metade a cada 10 minutos. Em quanto tempo o café chega a \\(35\\,^\\circ\\mathrm{C}\\)? \\(60\\cdot\\left(\\frac12\\right)^{t/10}=15\\), ou \\(\\left(\\frac12\\right)^{t/10}=\\frac14=\\left(\\frac12\\right)^2\\), então \\(t=20\\) minutos. O roteiro é sempre o mesmo: isolar a potência, escrever o outro lado na mesma base (ou aplicar logaritmo) e igualar.",
+      "Também cai a comparação de taxas. Juros de 2% ao mês equivalem a \\(1{,}02^{12}-1\\approx26{,}8\\%\\) ao ano, e não a 24%. Um preço que sobe 10% e depois cai 10% não volta ao original: \\(1{,}1\\cdot0{,}9=0{,}99\\), uma perda de 1%. E dois descontos sucessivos de 20% e de 10% equivalem a um desconto único de \\(1-0{,}8\\cdot0{,}9=0{,}28\\), ou seja, 28%, e não 30%. Em todos os casos, porcentagens sucessivas se <b>multiplicam</b> como fatores."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Este é o conteúdo da disciplina que mais aparece no ENEM, sempre com contexto: aplicação financeira ou dívida no cartão, pH de produtos, nível de ruído e perda auditiva, terremotos, datação por carbono-14, remédios e radioterapia. A questão costuma dar a fórmula e os logaritmos necessários. Nos vestibulares (FUVEST, UNICAMP, UNESP) e nas escolas militares, caem juros compostos com comparação de propostas, meia-vida e datação, diferenças de decibéis e problemas de tempo resolvidos com logaritmo.",
+      "As pegadinhas: usar juros simples onde são compostos; ler pH, decibéis e Richter como escalas lineares; misturar taxa mensal com prazo em anos; achar que duas meias-vidas zeram a amostra; e arredondar o tempo para baixo quando a pergunta é «a partir de quando». Hábito que evita erro: antes de calcular, escreva o modelo na forma \\(k\\cdot a^t\\), dizendo quem é k (valor inicial), quem é a (fator por período) e em que unidade está t.",
+      "<b>Resumo para revisar</b>: juros compostos \\(M=C(1+i)^t\\), com taxa e tempo na mesma unidade; juros simples \\(M=C(1+it)\\). \\(\\mathrm{pH}=-\\log[\\mathrm{H^+}]\\): 1 unidade a menos, 10 vezes mais ácido. \\(\\beta=10\\log\\frac{I}{I_0}\\): +10 dB, intensidade 10 vezes maior; +3 dB, o dobro. Richter: +1 ponto, amplitude 10 vezes maior. Meia-vida: \\(N=N_0\\left(\\frac12\\right)^{t/T}\\). Tempo para chegar a M: \\(t=\\frac{\\log(M/C)}{\\log(1+i)}\\). Porcentagens sucessivas se multiplicam."
      ]
     }
    ],
@@ -2747,6 +3107,14 @@
     {
      "f": "\\[N(t)=N_0\\left(\\tfrac12\\right)^{t/T}\\]",
      "d": "Decaimento com meia-vida T: a cada T, a quantidade cai pela metade."
+    },
+    {
+     "f": "\\[M=\\log\\frac{A}{A_0}\\]",
+     "d": "Magnitude Richter (forma simplificada): +1 ponto, amplitude 10 vezes maior."
+    },
+    {
+     "f": "\\[C(1+i)^t=M\\ \\Rightarrow\\ t=\\frac{\\log(M/C)}{\\log(1+i)}\\]",
+     "d": "Tempo para o capital C chegar ao montante M."
     }
    ],
    "exemplos": [
@@ -2766,7 +3134,8 @@
    "erros": [
     "Usar juros simples onde são compostos: 10% ao ano por 2 anos não dá 20%, dá \\(1{,}1^2-1=21\\%\\).",
     "Ler pH ou decibéis como escalas lineares: pH 4 não é «um pouco mais ácido» que pH 5, é 10 vezes; 90 dB não é 50% a mais que 60 dB, é 1 000 vezes a intensidade.",
-    "Achar que após duas meias-vidas a amostra acaba. Sobra um quarto; cada meia-vida corta pela metade o que <b>restou</b>, não o valor inicial."
+    "Achar que após duas meias-vidas a amostra acaba. Sobra um quarto; cada meia-vida corta pela metade o que <b>restou</b>, não o valor inicial.",
+    "Somar porcentagens sucessivas: subir 10% e depois cair 10% dá \\(1{,}1\\cdot0{,}9=0{,}99\\), uma perda de 1%, e não o preço original."
    ],
    "exercicios": [
     {
@@ -2845,6 +3214,46 @@
       ],
       "u": "anos",
       "dica": "anos completos"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma amostra de 200 g de um isótopo radioativo tem meia-vida de 10 anos. Quanto resta após 30 anos?",
+     "r": "\\(30/10=3\\) meias-vidas: \\(200\\cdot\\left(\\frac12\\right)^3=25\\) g.",
+     "gab": {
+      "t": "num",
+      "v": [
+       25
+      ],
+      "u": "g",
+      "dica": "massa em g"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A temperatura de um café, em °C, é \\(T(t)=20+60\\cdot\\left(\\frac12\\right)^{t/10}\\), com t em minutos. Em quanto tempo ele chega a \\(27{,}5\\,^\\circ\\mathrm{C}\\)?",
+     "r": "\\(60\\cdot\\left(\\frac12\\right)^{t/10}=7{,}5\\Rightarrow\\left(\\frac12\\right)^{t/10}=\\frac{7{,}5}{60}=\\frac18=\\left(\\frac12\\right)^3\\Rightarrow\\frac t{10}=3\\Rightarrow t=30\\) minutos.",
+     "gab": {
+      "t": "num",
+      "v": [
+       30
+      ],
+      "u": "min",
+      "dica": "tempo em minutos"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma aplicação rende 3% ao mês, em juros compostos. Use \\(\\log2\\approx0{,}301\\) e \\(\\log1{,}03\\approx0{,}0128\\). (a) Em quantos meses completos o capital passa a ser pelo menos o dobro do inicial? (b) Qual é a taxa anual equivalente, em porcentagem, com uma casa decimal?",
+     "r": "(a) \\(1{,}03^t\\ge2\\Rightarrow t\\ge\\frac{0{,}301}{0{,}0128}\\approx23{,}5\\): são 24 meses (\\(1{,}03^{23}\\approx1{,}97\\) e \\(1{,}03^{24}\\approx2{,}03\\)). (b) \\(1{,}03^{12}\\approx1{,}426\\), ou seja, cerca de \\(42{,}6\\%\\) ao ano, bem mais que \\(12\\cdot3\\%=36\\%\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       24,
+       42.6
+      ],
+      "u": "",
+      "dica": "meses; taxa anual em %; sep. por ;"
      }
     }
    ],
@@ -2930,6 +3339,10 @@
     {
      "f": "Restam 25% de um material radioativo: quantas meias-vidas?",
      "v": "Duas."
+    },
+    {
+     "f": "+1 ponto na escala Richter",
+     "v": "Amplitude 10 vezes maior (energia cerca de 32 vezes maior)."
     }
    ],
    "le": "Dante, Matemática: contexto e aplicações, vol. 1, capítulos sobre função exponencial e logarítmica (aplicações).",
@@ -2944,7 +3357,11 @@
     },
     {
      "tipo": "livro",
-     "t": "Lima, E. L. et al. A Matemática do Ensino Médio, vol. 1, SBM, capítulo sobre funções exponenciais e logarítmicas (aplicações)"
+     "t": "Iezzi, G.; Hazzan, S.; Degenszajn, D. Fundamentos de Matemática Elementar, vol. 11 (Matemática Comercial, Matemática Financeira, Estatística Descritiva), Atual, capítulo de juros compostos"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Murakami, C. Fundamentos de Matemática Elementar, vol. 2 (Logaritmos), Atual, capítulo sobre equações exponenciais e logarítmicas"
     }
    ],
    "video": "",

@@ -22,7 +22,8 @@
      "p": [
       "Multiplicar potências de mesma base é juntar as filas de fatores: \\(2^3\\cdot 2^4 = (2\\cdot2\\cdot2)\\cdot(2\\cdot2\\cdot2\\cdot2) = 2^7\\). Por isso, na multiplicação, <b>somamos os expoentes</b>. Na divisão acontece o contrário, os fatores se cancelam: \\(\\frac{5^6}{5^2} = 5^{4}\\), e <b>subtraímos os expoentes</b>.",
       "Potência de potência multiplica os expoentes: \\((3^2)^3 = 3^2\\cdot 3^2\\cdot 3^2 = 3^6\\). E a potência de um produto se distribui: \\((2\\cdot 5)^3 = 2^3\\cdot 5^3 = 8\\cdot 125 = 1000\\). Repare que tudo isso só vale com a <b>mesma base</b> (nas duas primeiras) ou com <b>multiplicação</b> dentro do parêntese (na última). Para soma não existe atalho: \\((2+3)^2 = 25\\), e não \\(4 + 9 = 13\\).",
-      "Agora, quanto vale \\(a^0\\)? Use a regra da divisão: \\(\\frac{7^3}{7^3} = 7^{3-3} = 7^0\\). Mas todo número dividido por ele mesmo dá 1. Então \\(7^0 = 1\\), e isso vale para qualquer base diferente de zero. Não é uma regra inventada: é a única escolha que mantém as propriedades funcionando."
+      "Agora, quanto vale \\(a^0\\)? Use a regra da divisão: \\(\\frac{7^3}{7^3} = 7^{3-3} = 7^0\\). Mas todo número dividido por ele mesmo dá 1. Então \\(7^0 = 1\\), e isso vale para qualquer base diferente de zero. Não é uma regra inventada: é a única escolha que mantém as propriedades funcionando.",
+      "Duas situações aparecem muito em prova. A primeira é a potência de uma fração: eleve o numerador e o denominador, \\(\\left(\\frac{2}{3}\\right)^3 = \\frac{2^3}{3^3} = \\frac{8}{27}\\). A segunda é quando as bases parecem diferentes, mas são potências do mesmo número. Em \\(4^3\\cdot 8\\), escreva tudo como potência de 2: \\(4^3 = (2^2)^3 = 2^6\\) e \\(8 = 2^3\\). Então \\(4^3\\cdot 8 = 2^{6+3} = 2^9 = 512\\). Trocar para a mesma base é o primeiro movimento sempre que aparecerem bases como 2, 4, 8, 16 ou 3, 9, 27, 81."
      ]
     },
     {
@@ -42,6 +43,23 @@
       "Contas ficam simples: multiplique os números da frente e some os expoentes. A luz do Sol leva uns \\(500\\) segundos para chegar até nós, então a distância é \\((3\\times10^{8})\\cdot(5\\times10^{2}) = 15\\times 10^{10}\\,\\mathrm{m}\\). Como 15 não está entre 1 e 10, ajustamos: \\(1{,}5\\times 10^{11}\\,\\mathrm{m}\\), cerca de 150 milhões de quilômetros.",
       "A régua da figura mostra a força da ideia: um átomo tem cerca de \\(10^{-10}\\,\\mathrm{m}\\), um glóbulo vermelho uns \\(7\\times10^{-6}\\,\\mathrm{m}\\), você mede perto de \\(1{,}7\\,\\mathrm{m}\\) e o diâmetro da Terra é cerca de \\(1{,}3\\times10^{7}\\,\\mathrm{m}\\). Cientistas, engenheiros e a calculadora do seu celular usam essa escrita o tempo todo (no celular ela aparece como “1.5E11”)."
      ]
+    },
+    {
+     "h": "Comparar, somar e estimar potências",
+     "p": [
+      "Quem é maior, \\(2^{30}\\) ou \\(3^{20}\\)? Calcular os dois dá trabalho, mas dá para comparar sem conta grande. Os expoentes 30 e 20 são múltiplos de 10, então reescreva: \\(2^{30} = (2^3)^{10} = 8^{10}\\) e \\(3^{20} = (3^2)^{10} = 9^{10}\\). Agora os expoentes são iguais, e com expoentes iguais (e bases positivas) vence a base maior. Logo \\(3^{20}\\) é maior. A ideia geral: deixe as potências com a mesma base ou com o mesmo expoente, e só então compare.",
+      "Outro clássico de olimpíada é o algarismo das unidades de uma potência enorme. Veja as potências de 2: \\(2, 4, 8, 16, 32, 64, 128, 256\\). Os últimos algarismos formam o ciclo 2, 4, 8, 6, que se repete de 4 em 4. Para saber como termina \\(2^{2026}\\), divida o expoente por 4: \\(2026 = 4\\cdot 506 + 2\\). Resto 2 aponta para o segundo termo do ciclo, então \\(2^{2026}\\) termina em 4. Com base 3, o ciclo é 3, 9, 7, 1; com base 5 ou 6, o último algarismo nunca muda.",
+      "Na soma e na subtração em notação científica não existe atalho de expoentes: primeiro deixe as duas parcelas com a mesma potência de 10. Em \\(3\\times10^{5} + 2\\times10^{4}\\), escreva \\(2\\times10^{4} = 0{,}2\\times10^{5}\\); aí a soma é \\((3 + 0{,}2)\\times10^{5} = 3{,}2\\times10^{5}\\). Conferindo por extenso: \\(300\\,000 + 20\\,000 = 320\\,000\\). Só na multiplicação e na divisão é que os expoentes se somam ou se subtraem.",
+      "Por fim, a <b>ordem de grandeza</b> é a potência de 10 mais próxima de um número, um jeito de estimar sem precisão. Escreva o número em notação científica, \\(a\\times10^{n}\\): se \\(a\\) for menor que \\(\\sqrt{10} \\approx 3{,}16\\), a ordem é \\(10^{n}\\); se for maior, é \\(10^{n+1}\\). A população do Brasil, cerca de \\(2\\times10^{8}\\) pessoas, tem ordem de grandeza \\(10^{8}\\). Já \\(7\\times10^{5}\\) fica mais perto de \\(10^{6}\\). Essa estimativa é ótima para conferir se uma resposta faz sentido."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Na prova da escola, potências aparecem em expressões para simplificar com as propriedades, em perguntas sobre expoente zero e negativo e em conversões para a notação científica. Na OBMEP, o assunto costuma vir disfarçado: comparar potências enormes sem calculadora, descobrir o último algarismo de \\(7^{100}\\), contar quantos algarismos tem um número como \\(2^{10}\\cdot 5^{12}\\). Nos vestibulinhos de ETEC e de colégios técnicos, a notação científica aparece com contexto de ciências: distâncias no espaço, tamanho de células e vírus, memória de celulares e computadores, quase sempre junto com uma conversão de unidade.",
+      "As pegadinhas se repetem: tratar \\(-3^2\\) como \\((-3)^2\\); multiplicar as bases em \\(2^3\\cdot 2^4\\); somar expoentes de bases diferentes, como se \\(2^3\\cdot 3^2\\) fosse \\(6^5\\); achar que \\(2^{-3}\\) é negativo; somar expoentes numa <i>soma</i> em notação científica; e deixar a resposta como \\(15\\times10^{10}\\), fora da forma \\(1 \\le a \\lt 10\\). Um hábito evita a maioria desses erros: antes de usar qualquer propriedade, pergunte “a base é a mesma? a conta é de multiplicar ou de dividir?”. No fim, faça uma estimativa rápida do tamanho da resposta.",
+      "<b>Resumo para revisar</b>: \\(a^n\\) é o \\(a\\) multiplicado por ele mesmo \\(n\\) vezes. Mesma base: multiplicando, somam-se os expoentes; dividindo, subtraem-se. Potência de potência multiplica os expoentes, e \\((a\\cdot b)^n = a^n\\cdot b^n\\). \\(a^0 = 1\\) e \\(a^{-n} = \\frac{1}{a^n}\\) (inverso, não negativo). Base negativa com expoente par dá positivo; com ímpar, negativo; e \\(-a^n\\) é diferente de \\((-a)^n\\). Notação científica: \\(a\\times10^{n}\\) com \\(1 \\le a \\lt 10\\). Para somar em notação científica, iguale antes os expoentes. Para comparar potências, iguale as bases ou os expoentes."
+     ]
     }
    ],
    "formulas": [
@@ -60,6 +78,10 @@
     {
      "f": "\\[N=a\\times 10^{n},\\quad 1\\le a\\lt 10,\\ n\\in\\mathbb{Z}\\]",
      "d": "notação científica: um número entre 1 e 10 vezes uma potência de 10."
+    },
+    {
+     "f": "\\[\\left(\\frac{a}{b}\\right)^n=\\frac{a^n}{b^n}\\qquad \\left(\\frac{a}{b}\\right)^{-n}=\\left(\\frac{b}{a}\\right)^{n}\\]",
+     "d": "potência de fração: eleva-se em cima e embaixo; expoente negativo vira a fração de cabeça para baixo."
     }
    ],
    "exemplos": [
@@ -79,7 +101,8 @@
    "erros": [
     "Confundir \\(-3^2\\) com \\((-3)^2\\). Sem parênteses, o expoente vale só para o 3: \\(-3^2 = -9\\). Com parênteses, \\((-3)^2 = 9\\).",
     "Multiplicar as bases: \\(2^3\\cdot 2^4 = 4^7\\) está errado. A base se mantém e os expoentes somam: \\(2^7 = 128\\).",
-    "Achar que expoente negativo dá número negativo: \\(2^{-3}\\) não é \\(-8\\), é \\(\\frac{1}{8} = 0{,}125\\)."
+    "Achar que expoente negativo dá número negativo: \\(2^{-3}\\) não é \\(-8\\), é \\(\\frac{1}{8} = 0{,}125\\).",
+    "Somar expoentes de bases diferentes: \\(2^3\\cdot 3^2\\) não é \\(6^5\\). Com bases diferentes, calcule cada potência: \\(8\\cdot 9 = 72\\)."
    ],
    "exercicios": [
     {
@@ -162,6 +185,46 @@
       ],
       "u": "",
       "dica": "resultado (ex.: 3e4)"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Escreva em notação científica: (a) \\(5\\,300\\,000\\); (b) \\(0{,}0008\\).",
+     "r": "(a) A vírgula anda 6 casas para a esquerda: \\(5{,}3\\times10^{6}\\). (b) Anda 4 casas para a direita: \\(8\\times10^{-4}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5300000,
+       0.0008
+      ],
+      "u": "",
+      "dica": "(a) e (b); ex.: 5,3e6 ; 8e-4"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule e dê a resposta em notação científica: \\(3\\times10^{5} + 4\\times10^{4}\\).",
+     "r": "Passo 1: iguale as potências de 10: \\(4\\times10^{4} = 0{,}4\\times10^{5}\\). Passo 2: some os números da frente: \\((3 + 0{,}4)\\times10^{5} = 3{,}4\\times10^{5}\\). Conferência: \\(300\\,000 + 40\\,000 = 340\\,000\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       340000
+      ],
+      "u": "",
+      "dica": "resultado (ex.: 3,4e5)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo OBMEP) Qual é o algarismo das unidades de \\(3^{2027}\\)?",
+     "r": "Passo 1: os últimos algarismos das potências de 3 são \\(3, 9, 7, 1\\) e depois se repetem, de 4 em 4. Passo 2: \\(2027 = 4\\cdot 506 + 3\\). Passo 3: resto 3 aponta para o terceiro termo do ciclo, o 7. Resposta: 7.",
+     "gab": {
+      "t": "num",
+      "v": [
+       7
+      ],
+      "u": "",
+      "dica": "o algarismo"
      }
     }
    ],
@@ -247,6 +310,10 @@
     {
      "f": "Regra da notação científica",
      "v": "\\(a\\times10^{n}\\) com \\(1 \\le a \\lt 10\\) e \\(n\\) inteiro."
+    },
+    {
+     "f": "Último algarismo das potências de 2",
+     "v": "Repete de 4 em 4: 2, 4, 8, 6. Divida o expoente por 4 e olhe o resto."
     }
    ],
    "figs": [
@@ -268,7 +335,15 @@
     },
     {
      "tipo": "livro",
+     "t": "Bianchini, E. Matemática Bianchini, 8º ano, Moderna, capítulo sobre potências e notação científica"
+    },
+    {
+     "tipo": "livro",
      "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 8º ano, Atual, capítulo sobre potenciação"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Murakami, C. Fundamentos de Matemática Elementar, vol. 2 (Logaritmos), Atual, capítulo de potências e raízes (para aprofundar)"
     }
    ],
    "le": "Dante, L. R. Teláris Matemática, 8º ano, Ática, capítulo sobre potências e notação científica.",
@@ -557,7 +632,8 @@
       "Um piso quadrado tem \\(25\\,\\mathrm{m^2}\\). Quanto mede o lado? Você procura um número que, multiplicado por ele mesmo, dá 25: é o 5. Escrevemos \\(\\sqrt{25} = 5\\) porque \\(5^2 = 25\\). A raiz quadrada responde à pergunta “que número ao quadrado dá isso?”.",
       "Existem outras raízes. A raiz cúbica pergunta “que número ao cubo dá isso?”: \\(\\sqrt[3]{8} = 2\\), pois \\(2^3 = 8\\). O número pequeno no “bico” do radical é o <b>índice</b>, e o número dentro é o <b>radicando</b>. Quando o índice é 2, ele nem é escrito.",
       "Dois cuidados. Primeiro: por convenção, \\(\\sqrt{25}\\) é só o <b>5</b>, o valor positivo, embora \\((-5)^2\\) também dê 25. Segundo: raiz de índice par de número negativo não existe nos números reais, porque nenhum número real ao quadrado dá negativo. Já com índice ímpar não há problema: \\(\\sqrt[3]{-8} = -2\\), pois \\((-2)^3 = -8\\).",
-      "As raízes também podem ser escritas como potências de expoente fracionário: \\(a^{\\frac{1}{2}} = \\sqrt{a}\\) e, em geral, \\(a^{\\frac{m}{n}} = \\sqrt[n]{a^m}\\). Por exemplo, \\(8^{\\frac{2}{3}} = \\sqrt[3]{8^2} = \\sqrt[3]{64} = 4\\). Um atalho: tire a raiz primeiro e eleve depois, \\((\\sqrt[3]{8})^2 = 2^2 = 4\\), com números menores."
+      "As raízes também podem ser escritas como potências de expoente fracionário: \\(a^{\\frac{1}{2}} = \\sqrt{a}\\) e, em geral, \\(a^{\\frac{m}{n}} = \\sqrt[n]{a^m}\\). Por exemplo, \\(8^{\\frac{2}{3}} = \\sqrt[3]{8^2} = \\sqrt[3]{64} = 4\\). Um atalho: tire a raiz primeiro e eleve depois, \\((\\sqrt[3]{8})^2 = 2^2 = 4\\), com números menores.",
+      "Quando o número não é um quadrado perfeito, dá para estimar a raiz sem calculadora. Como \\(49 \\lt 50 \\lt 64\\), temos \\(7 \\lt \\sqrt{50} \\lt 8\\), e bem mais perto de 7, porque 50 está colado no 49. De fato, \\(\\sqrt{50} \\approx 7{,}07\\). Esse cerco entre dois quadrados perfeitos resolve as questões que pedem para localizar uma raiz na reta numérica ou dizer entre quais inteiros ela está."
      ]
     },
     {
@@ -586,6 +662,23 @@
       "Na calculadora, \\(\\sqrt{2} \\approx 1{,}414\\) e \\(\\sqrt{3} \\approx 1{,}732\\). Esses números não terminam nem se repetem: são <b>irracionais</b>. Por isso, em prova, a resposta exata costuma ficar com o radical (\\(6\\sqrt{2}\\), por exemplo) e só no fim, se for pedido, você troca por um valor aproximado.",
       "Na física, a raiz aparece sempre que uma grandeza depende do quadrado de outra. Um objeto solto de uma altura \\(h\\) leva cerca de \\(t = \\sqrt{\\frac{h}{5}}\\) segundos para cair (desprezando o ar). De 20 m, \\(t = \\sqrt{4} = 2\\,\\mathrm{s}\\); de 80 m, \\(t = \\sqrt{16} = 4\\,\\mathrm{s}\\). Repare: quadruplicar a altura só dobra o tempo, efeito típico da raiz quadrada."
      ]
+    },
+    {
+     "h": "Raízes e produtos notáveis",
+     "p": [
+      "Quando a raiz aparece numa soma, os produtos notáveis entram em cena. O mais útil é a diferença de quadrados, \\((a + b)(a - b) = a^2 - b^2\\). Com raízes: \\((\\sqrt{5} + \\sqrt{2})(\\sqrt{5} - \\sqrt{2}) = (\\sqrt{5})^2 - (\\sqrt{2})^2 = 5 - 2 = 3\\). As raízes desaparecem. Os dois fatores, que só diferem no sinal do meio, são chamados de <b>conjugados</b>.",
+      "Já o quadrado de uma soma não se distribui. \\((\\sqrt{3} + 1)^2\\) não é \\(3 + 1\\): pelo produto notável, \\((\\sqrt{3} + 1)^2 = (\\sqrt{3})^2 + 2\\cdot\\sqrt{3}\\cdot 1 + 1^2 = 4 + 2\\sqrt{3}\\). Confira com valores aproximados: \\(\\sqrt{3} + 1 \\approx 2{,}732\\), cujo quadrado é cerca de \\(7{,}46\\), e \\(4 + 2\\cdot 1{,}732 \\approx 7{,}46\\). O termo do meio, \\(2\\sqrt{3}\\), é justamente o que quem “distribui o quadrado” esquece.",
+      "O conjugado também resolve a racionalização quando o denominador tem uma soma ou uma diferença. Em \\(\\frac{2}{\\sqrt{3} - 1}\\), multiplicar só por \\(\\sqrt{3}\\) não adianta. Multiplique em cima e embaixo por \\(\\sqrt{3} + 1\\): o denominador vira \\((\\sqrt{3})^2 - 1^2 = 2\\), e a fração fica \\(\\frac{2(\\sqrt{3} + 1)}{2} = \\sqrt{3} + 1\\). Na calculadora, os dois lados dão cerca de \\(2{,}732\\).",
+      "Um último cuidado: \\(\\sqrt{x^2}\\) nem sempre é \\(x\\). Se \\(x = -5\\), então \\(\\sqrt{(-5)^2} = \\sqrt{25} = 5\\), e não \\(-5\\), porque a raiz quadrada nunca dá negativo. O certo é \\(\\sqrt{x^2} = |x|\\), o módulo de \\(x\\). Esse detalhe derruba muita gente em questões de verdadeiro ou falso."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Na prova da escola, radicais aparecem em listas de simplificação, em somas de radicais semelhantes, em racionalização e na troca entre radical e potência de expoente fracionário. Na OBMEP, o forte é comparar números como \\(3\\sqrt{2}\\) e \\(2\\sqrt{3}\\), estimar raízes e simplificar expressões que ficam inteiras graças ao conjugado. Nos vestibulinhos de ETEC e de colégios técnicos, a raiz chega pela geometria: diagonal do quadrado, teorema de Pitágoras, lado de um quadrado de área dada, ou localizar \\(\\sqrt{20}\\) na reta numérica.",
+      "As pegadinhas campeãs: separar raiz de soma (\\(\\sqrt{9 + 16} \\ne 3 + 4\\)); somar radicandos (\\(\\sqrt{2} + \\sqrt{3} \\ne \\sqrt{5}\\)); esquecer o termo do meio em \\((\\sqrt{a} + \\sqrt{b})^2\\); colocar um fator para dentro da raiz sem elevá-lo ao quadrado; racionalizar multiplicando só o denominador; e achar que existe \\(\\sqrt{-4}\\) nos reais. O hábito que salva: quando bater a dúvida sobre uma propriedade, teste com números de raiz exata, como 9 e 16, ou use \\(\\sqrt{2} \\approx 1{,}41\\) e \\(\\sqrt{3} \\approx 1{,}73\\) para ver se os dois lados dão o mesmo valor.",
+      "<b>Resumo para revisar</b>: \\(\\sqrt[n]{a} = b\\) quer dizer \\(b^n = a\\); \\(\\sqrt{a}\\) é sempre o valor não negativo. Índice par de número negativo não existe nos reais; índice ímpar existe. \\(a^{\\frac{m}{n}} = \\sqrt[n]{a^m}\\). Raiz de produto e de quociente se separa; raiz de soma, não. Só se somam radicais semelhantes, muitas vezes depois de simplificar. Simplificar é tirar da raiz os quadrados perfeitos; para pôr um fator dentro, eleve-o ao quadrado. Racionalizar: \\(\\frac{k}{\\sqrt{a}} = \\frac{k\\sqrt{a}}{a}\\) e, com soma ou diferença no denominador, use o conjugado. \\(\\sqrt{x^2} = |x|\\)."
+     ]
     }
    ],
    "formulas": [
@@ -604,6 +697,14 @@
     {
      "f": "\\[\\frac{k}{\\sqrt{a}}=\\frac{k\\sqrt{a}}{a}\\]",
      "d": "racionalização: multiplique em cima e embaixo por √a para tirar a raiz do denominador."
+    },
+    {
+     "f": "\\[(\\sqrt{a}+\\sqrt{b})(\\sqrt{a}-\\sqrt{b})=a-b\\qquad \\frac{k}{\\sqrt{a}-\\sqrt{b}}=\\frac{k(\\sqrt{a}+\\sqrt{b})}{a-b}\\]",
+     "d": "conjugado: o produto elimina as raízes; é assim que se racionaliza um denominador com soma ou diferença."
+    },
+    {
+     "f": "\\[\\sqrt{x^2}=|x|\\]",
+     "d": "a raiz quadrada de um quadrado é o módulo: nunca dá negativo."
     }
    ],
    "exemplos": [
@@ -623,7 +724,8 @@
    "erros": [
     "Separar raiz de soma: \\(\\sqrt{9+16} = 3+4\\) está errado. O certo é \\(\\sqrt{25} = 5\\). Só produto e divisão se separam.",
     "Escrever \\(\\sqrt{-4} = -2\\). Nenhum número real ao quadrado dá \\(-4\\); a raiz quadrada de negativo não existe nos reais. Já \\(\\sqrt[3]{-8} = -2\\) está certo, porque o índice é ímpar.",
-    "Somar radicais diferentes: \\(2\\sqrt{3} + 3\\sqrt{2} = 5\\sqrt{5}\\) está errado. Só se somam radicais semelhantes (mesmo índice e mesmo radicando), às vezes depois de simplificar."
+    "Somar radicais diferentes: \\(2\\sqrt{3} + 3\\sqrt{2} = 5\\sqrt{5}\\) está errado. Só se somam radicais semelhantes (mesmo índice e mesmo radicando), às vezes depois de simplificar.",
+    "Pôr um fator dentro da raiz sem elevá-lo ao quadrado: \\(3\\sqrt{2}\\) é \\(\\sqrt{9\\cdot 2} = \\sqrt{18}\\), e não \\(\\sqrt{6}\\)."
    ],
    "exercicios": [
     {
@@ -710,6 +812,46 @@
       "u": "",
       "dica": "(√2+√8)² e 12/√6 racionalizado"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\sqrt{2}\\cdot\\sqrt{18}\\).",
+     "r": "Junte numa raiz só: \\(\\sqrt{2\\cdot 18} = \\sqrt{36} = 6\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6
+      ],
+      "u": "",
+      "dica": "valor"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\((\\sqrt{7} + \\sqrt{3})(\\sqrt{7} - \\sqrt{3}) + \\dfrac{\\sqrt{75}}{\\sqrt{3}}\\).",
+     "r": "Passo 1: o produto dos conjugados é \\(7 - 3 = 4\\). Passo 2: \\(\\frac{\\sqrt{75}}{\\sqrt{3}} = \\sqrt{25} = 5\\). Passo 3: \\(4 + 5 = 9\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       9
+      ],
+      "u": "",
+      "dica": "valor"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibulinho) A tela de um relógio é um quadrado com diagonal de 6 cm. Quanto mede o lado (na forma simplificada e aproximada) e qual é a área da tela?",
+     "r": "Passo 1: no quadrado, diagonal \\(= \\ell\\sqrt{2}\\), então \\(\\ell = \\frac{6}{\\sqrt{2}}\\). Passo 2: racionalize: \\(\\frac{6\\sqrt{2}}{2} = 3\\sqrt{2} \\approx 4{,}24\\,\\mathrm{cm}\\). Passo 3: área \\(= \\ell^2 = (3\\sqrt{2})^2 = 9\\cdot 2 = 18\\,\\mathrm{cm^2}\\). Conferência por Pitágoras: \\(\\ell^2 + \\ell^2 = 36\\), logo \\(\\ell^2 = 18\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4.242640687119286,
+       18
+      ],
+      "u": "",
+      "dica": "lado (cm) e área (cm²); sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -794,6 +936,10 @@
     {
      "f": "Diagonal de um quadrado de lado \\(\\ell\\)",
      "v": "\\(\\ell\\sqrt{2}\\)."
+    },
+    {
+     "f": "Conjugado de \\(\\sqrt{3} - 1\\)",
+     "v": "\\(\\sqrt{3} + 1\\): o produto dá \\(3 - 1 = 2\\), sem raiz."
     }
    ],
    "figs": [
@@ -810,7 +956,15 @@
     },
     {
      "tipo": "livro",
+     "t": "Bianchini, E. Matemática Bianchini, 9º ano, Moderna, capítulo sobre radicais"
+    },
+    {
+     "tipo": "livro",
      "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 9º ano, Atual, capítulo sobre radiciação"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Murakami, C. Fundamentos de Matemática Elementar, vol. 2 (Logaritmos), Atual, capítulo de potências e raízes (para aprofundar)"
     }
    ],
    "le": "Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre radicais.",
@@ -1142,6 +1296,23 @@
       "A figura mostra o porquê. Cada equação vira uma curva, a <b>parábola</b> \\(y = ax^2 + bx + c\\), e as raízes são os pontos onde ela toca o eixo \\(x\\). Com \\(\\Delta \\gt 0\\), a curva corta o eixo em dois pontos; com \\(\\Delta = 0\\), só encosta nele; com \\(\\Delta \\lt 0\\), passa inteira acima (ou abaixo) dele.",
       "Na prática, um roteiro seguro: (1) coloque na forma geral; (2) anote \\(a\\), \\(b\\) e \\(c\\) com os sinais; (3) calcule \\(\\Delta\\) e pare se for negativo; (4) aplique a fórmula; (5) confira uma raiz na equação original. Seguindo os passos, os erros de sinal quase desaparecem."
      ]
+    },
+    {
+     "h": "Completar o quadrado e raízes que não são inteiras",
+     "p": [
+      "De onde vem a fórmula? Do truque de <b>completar o quadrado</b>. Pegue \\(x^2 + 6x - 7 = 0\\) e passe o 7: \\(x^2 + 6x = 7\\). O lado esquerdo é quase \\((x + 3)^2 = x^2 + 6x + 9\\); falta o 9. Somando 9 dos dois lados, \\((x + 3)^2 = 16\\). Agora é como no caso incompleto: \\(x + 3 = 4\\) ou \\(x + 3 = -4\\), ou seja, \\(x = 1\\) ou \\(x = -7\\). O número que completa o quadrado é sempre a metade do coeficiente de \\(x\\), ao quadrado.",
+      "Fazendo o mesmo com letras em \\(ax^2 + bx + c = 0\\), chega-se à fórmula de Bhaskara. Divida tudo por \\(a\\), passe o termo independente e some \\(\\left(\\frac{b}{2a}\\right)^2\\) dos dois lados: \\[\\begin{aligned} x^2+\\frac{b}{a}x&=-\\frac{c}{a}\\\\ \\left(x+\\frac{b}{2a}\\right)^2&=\\frac{b^2-4ac}{4a^2}=\\frac{\\Delta}{4a^2}\\\\ x+\\frac{b}{2a}&=\\pm\\frac{\\sqrt{\\Delta}}{2a}\\end{aligned}\\] Isolando o \\(x\\), sai \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\). Repare que o \\(\\Delta\\) fica debaixo da raiz: é por isso que ele decide quantas soluções existem.",
+      "Nem sempre o \\(\\Delta\\) é um quadrado perfeito, e aí as raízes ficam com radical. Em \\(x^2 - 4x + 1 = 0\\), \\(\\Delta = 16 - 4 = 12\\) e \\(\\sqrt{12} = 2\\sqrt{3}\\). Então \\(x = \\frac{4 \\pm 2\\sqrt{3}}{2} = 2 \\pm \\sqrt{3}\\). Atenção à simplificação: os <b>dois</b> termos do numerador são divididos por 2. Escrever \\(2 \\pm 2\\sqrt{3}\\) é um erro clássico. Os valores aproximados das raízes são \\(3{,}73\\) e \\(0{,}27\\).",
+      "Se a equação tiver frações, multiplique tudo pelo MMC dos denominadores antes de começar. Em \\(\\frac{x^2}{4} - x = 3\\), multiplicando por 4: \\(x^2 - 4x = 12\\), ou \\(x^2 - 4x - 12 = 0\\), com \\(\\Delta = 16 + 48 = 64\\) e raízes \\(\\frac{4 \\pm 8}{2}\\), isto é, \\(6\\) e \\(-2\\). Trabalhar com coeficientes inteiros diminui muito a chance de erro."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Na prova da escola, a equação do 2º grau cai de três jeitos: resolver equações completas e incompletas, dizer quantas raízes reais existem olhando o \\(\\Delta\\), e achar o valor de um parâmetro (\\(k\\), \\(m\\)) para que a equação tenha raízes iguais ou não tenha raízes reais. Na OBMEP e nos vestibulinhos de ETEC e de colégios técnicos, ela quase sempre chega dentro de um problema: área de terreno, números consecutivos, idades, ou como passo de uma questão de geometria.",
+      "Os erros mais comuns são de sinal: escrever \\(-5^2\\) em vez de \\((-5)^2\\) no \\(\\Delta\\), esquecer que na fórmula vai \\(-b\\), e ler \\(a\\), \\(b\\), \\(c\\) antes de passar tudo para um lado só. Também aparecem: esquecer o \\(\\pm\\) em \\(x^2 = 9\\), dividir os dois lados por \\(x\\) e perder a raiz zero, e simplificar só metade do numerador. O hábito que resolve: escreva \\(a\\), \\(b\\) e \\(c\\) com o sinal, entre parênteses, antes de substituir, e no fim confira uma das raízes na equação original.",
+      "<b>Resumo para revisar</b>: forma geral \\(ax^2 + bx + c = 0\\), com \\(a \\ne 0\\) e tudo de um lado só. Incompleta com \\(b = 0\\): isole \\(x^2\\) e use \\(\\pm\\). Incompleta com \\(c = 0\\): coloque \\(x\\) em evidência; uma raiz é zero. Completa: \\(\\Delta = b^2 - 4ac\\) e \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\). \\(\\Delta \\gt 0\\): duas raízes reais; \\(\\Delta = 0\\): uma; \\(\\Delta \\lt 0\\): nenhuma real. Completar o quadrado: some a metade do coeficiente de \\(x\\), ao quadrado, aos dois lados (com \\(a = 1\\)). Com frações, multiplique pelo MMC antes. Confira sempre uma raiz."
+     ]
     }
    ],
    "formulas": [
@@ -1160,6 +1331,10 @@
     {
      "f": "\\[\\Delta\\gt 0:\\ \\text{duas raízes}\\qquad \\Delta=0:\\ \\text{uma raiz}\\qquad \\Delta\\lt 0:\\ \\text{nenhuma raiz real}\\]",
      "d": "como o sinal do discriminante decide o número de soluções."
+    },
+    {
+     "f": "\\[x^2+bx=\\left(x+\\frac{b}{2}\\right)^2-\\frac{b^2}{4}\\]",
+     "d": "completar o quadrado: a metade do coeficiente de \\(x\\), ao quadrado, é o que falta para formar um quadrado perfeito."
     }
    ],
    "exemplos": [
@@ -1179,7 +1354,8 @@
    "erros": [
     "Errar o sinal no \\(\\Delta\\) quando \\(b\\) é negativo: \\((-5)^2 = 25\\), e não \\(-25\\). Use parênteses ao substituir.",
     "Esquecer o \\(-b\\) da fórmula. Se \\(b = -5\\), então \\(-b = 5\\). Muita gente escreve \\(-5\\) e troca o sinal das duas raízes.",
-    "Dividir por \\(x\\) numa equação como \\(x^2 = 5x\\) e perder a raiz \\(x = 0\\). Fatore: \\(x(x - 5) = 0\\)."
+    "Dividir por \\(x\\) numa equação como \\(x^2 = 5x\\) e perder a raiz \\(x = 0\\). Fatore: \\(x(x - 5) = 0\\).",
+    "Simplificar só metade do numerador: \\(\\frac{4 \\pm 2\\sqrt{3}}{2}\\) é \\(2 \\pm \\sqrt{3}\\), e não \\(2 \\pm 2\\sqrt{3}\\). Os dois termos são divididos por 2."
    ],
    "exercicios": [
     {
@@ -1266,6 +1442,47 @@
       "u": "",
       "dica": "k e a raiz, separados por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule o discriminante \\(\\Delta\\) de \\(2x^2 - 3x - 5 = 0\\).",
+     "r": "\\(a = 2\\), \\(b = -3\\), \\(c = -5\\): \\(\\Delta = (-3)^2 - 4\\cdot 2\\cdot(-5) = 9 + 40 = 49\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       49
+      ],
+      "u": "",
+      "dica": "valor de Δ"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(x^2 - 2x - 1 = 0\\). Dê as raízes na forma exata e aproximada (duas casas).",
+     "r": "Passo 1: \\(\\Delta = 4 + 4 = 8\\) e \\(\\sqrt{8} = 2\\sqrt{2}\\). Passo 2: \\(x = \\frac{2 \\pm 2\\sqrt{2}}{2} = 1 \\pm \\sqrt{2}\\). Passo 3: \\(1 + \\sqrt{2} \\approx 2{,}41\\) e \\(1 - \\sqrt{2} \\approx -0{,}41\\). Conferência: a soma das raízes dá 2, que é \\(-\\frac{b}{a}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.414213562373095,
+       -0.41421356237309515
+      ],
+      "u": "",
+      "dica": "as duas raízes (aprox.); sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibulinho) A equação \\((m - 1)x^2 + 4x + 1 = 0\\), com \\(m \\ne 1\\), tem duas raízes reais iguais. Ache \\(m\\) e essa raiz.",
+     "r": "Passo 1: raízes iguais exigem \\(\\Delta = 0\\): \\(16 - 4(m - 1)\\cdot 1 = 0\\), logo \\(m - 1 = 4\\) e \\(m = 5\\). Passo 2: a raiz é \\(x = \\frac{-b}{2a} = \\frac{-4}{2\\cdot 4} = -\\frac{1}{2}\\). Conferência: com \\(m = 5\\), \\(4x^2 + 4x + 1 = (2x + 1)^2\\), que zera em \\(x = -\\frac{1}{2}\\). Por que \\(m \\ne 1\\)? Com \\(m = 1\\) a equação vira do 1º grau.",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       -0.5
+      ],
+      "u": "",
+      "dica": "m e a raiz; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -1350,6 +1567,10 @@
     {
      "f": "Como resolver \\(ax^2 + bx = 0\\)?",
      "v": "Coloque \\(x\\) em evidência: \\(x(ax + b) = 0\\), raízes \\(0\\) e \\(-\\frac{b}{a}\\)."
+    },
+    {
+     "f": "Quantas raízes tem \\(x^2 = 9\\)?",
+     "v": "Duas: \\(3\\) e \\(-3\\). Nunca esqueça o \\(\\pm\\)."
     }
    ],
    "figs": [
@@ -1366,7 +1587,15 @@
     },
     {
      "tipo": "livro",
+     "t": "Bianchini, E. Matemática Bianchini, 9º ano, Moderna, capítulo sobre equações do 2º grau"
+    },
+    {
+     "tipo": "livro",
      "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 9º ano, Atual, capítulo sobre equação do 2º grau"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulo de função quadrática, parte sobre zeros e fórmula de Bhaskara (para aprofundar)"
     }
    ],
    "le": "Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre equações do 2º grau.",
@@ -1698,6 +1927,23 @@
       "Esses atalhos também servem para conferir uma resolução. Achou as raízes por Bhaskara? Some e multiplique: se não bater com \\(-\\frac{b}{a}\\) e \\(\\frac{c}{a}\\), tem erro de conta. A figura mostra mais um detalhe: o eixo de simetria da parábola passa no meio das raízes, em \\(x = \\frac{S}{2}\\).",
       "Os vestibulares adoram esse tipo de pergunta porque ele testa se você entende a estrutura da equação, e não só a fórmula. Um exemplo: se as raízes de \\(x^2 - 3x + 1 = 0\\) são \\(r\\) e \\(s\\), quanto vale \\(r^2s + rs^2\\)? Coloque \\(rs\\) em evidência: \\(rs(r + s) = P\\cdot S = 1\\cdot3 = 3\\). Sem fórmula de Bhaskara, sem raiz quadrada, em uma linha."
      ]
+    },
+    {
+     "h": "Parâmetros e raízes com relação dada",
+     "p": [
+      "Muitas questões dão uma das raízes e pedem o resto. Se 2 é raiz de \\(x^2 - 7x + k = 0\\), não precisa substituir e resolver: a soma das raízes é 7, então a outra é \\(7 - 2 = 5\\). O produto dá o parâmetro: \\(k = 2\\cdot 5 = 10\\). Confira: \\(x^2 - 7x + 10 = 0\\) tem raízes 2 e 5.",
+      "Outras relações viram condições nos coeficientes. Raízes <b>simétricas</b> (opostas, como 3 e \\(-3\\)) têm soma zero, então \\(b = 0\\). Raízes <b>inversas</b> (como 2 e \\(\\frac{1}{2}\\)) têm produto 1, então \\(c = a\\). Uma raiz <b>nula</b> faz o produto ser zero, então \\(c = 0\\). Raízes de sinais contrários exigem \\(P \\lt 0\\), ou seja, \\(a\\) e \\(c\\) com sinais opostos. Em todos os casos, confira se \\(\\Delta \\ge 0\\): \\(x^2 + 4 = 0\\) tem \\(b = 0\\), mas não tem raízes reais.",
+      "Também dá para montar uma equação nova a partir das raízes de outra. Se \\(r\\) e \\(s\\) são as raízes de \\(x^2 - 5x + 6 = 0\\) (soma 5, produto 6), qual equação tem raízes \\(2r\\) e \\(2s\\)? A nova soma é \\(2r + 2s = 2\\cdot 5 = 10\\) e o novo produto é \\(2r\\cdot 2s = 4\\cdot 6 = 24\\). Resposta: \\(x^2 - 10x + 24 = 0\\), com raízes 4 e 6, o dobro de 2 e 3. Nada de calcular \\(r\\) e \\(s\\) antes.",
+      "Um último atalho: se \\(a + b + c = 0\\), então \\(x = 1\\) é raiz, porque \\(a\\cdot 1^2 + b\\cdot 1 + c = a + b + c\\). Aí a outra raiz sai do produto: \\(\\frac{c}{a}\\). Em \\(3x^2 - 7x + 4 = 0\\), \\(3 - 7 + 4 = 0\\), então as raízes são \\(1\\) e \\(\\frac{4}{3}\\). Esse teste leva dois segundos e resolve muitas equações de prova."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Na prova da escola, soma e produto aparecem em pedidos diretos (calcule \\(S\\) e \\(P\\)), em equações para resolver de cabeça e em “escreva uma equação cujas raízes são…”. Na OBMEP e nos vestibulinhos de ETEC e de colégios técnicos, o assunto vem como atalho: calcular \\(x_1^2 + x_2^2\\) ou \\(\\frac{1}{x_1} + \\frac{1}{x_2}\\) sem achar as raízes, ou descobrir um parâmetro sabendo que uma raiz é o dobro da outra, que as raízes são inversas ou que uma delas vale um número dado.",
+      "A pegadinha número um é o sinal: a soma é \\(-\\frac{b}{a}\\), não \\(\\frac{b}{a}\\). Depois vêm: esquecer de dividir por \\(a\\) quando \\(a \\ne 1\\); usar \\(S\\) e \\(P\\) numa equação com \\(\\Delta \\lt 0\\), como se existissem raízes reais; e confundir raízes simétricas (soma zero) com inversas (produto 1). O hábito que protege: logo no começo, escreva \\(S = \\ldots\\) e \\(P = \\ldots\\) com os sinais certos, e anote se \\(\\Delta\\) é positivo, zero ou negativo.",
+      "<b>Resumo para revisar</b>: \\(S = x_1 + x_2 = -\\frac{b}{a}\\) e \\(P = x_1\\cdot x_2 = \\frac{c}{a}\\). Com \\(a = 1\\), a equação é \\(x^2 - Sx + P = 0\\). Forma fatorada: \\(a(x - x_1)(x - x_2)\\). Produto negativo: raízes de sinais contrários; produto positivo: mesmo sinal, o da soma. \\(x_1^2 + x_2^2 = S^2 - 2P\\) e \\(\\frac{1}{x_1} + \\frac{1}{x_2} = \\frac{S}{P}\\). Simétricas: \\(b = 0\\); inversas: \\(c = a\\); uma raiz nula: \\(c = 0\\). Se \\(a + b + c = 0\\), uma raiz é 1. Confira \\(\\Delta \\ge 0\\) antes de falar em raízes reais."
+     ]
     }
    ],
    "formulas": [
@@ -1716,6 +1962,10 @@
     {
      "f": "\\[x_1^2+x_2^2=S^2-2P\\qquad \\frac{1}{x_1}+\\frac{1}{x_2}=\\frac{S}{P}\\]",
      "d": "combinações das raízes calculadas só com S e P."
+    },
+    {
+     "f": "\\[ax^2+bx+c=a(x-x_1)(x-x_2)\\]",
+     "d": "forma fatorada: cada raiz zera um dos parênteses."
     }
    ],
    "exemplos": [
@@ -1735,7 +1985,8 @@
    "erros": [
     "Esquecer o sinal da soma: \\(S = -\\frac{b}{a}\\), não \\(\\frac{b}{a}\\). Em \\(x^2 - 7x + 12 = 0\\), a soma é \\(+7\\).",
     "Usar \\(S\\) e \\(P\\) quando \\(a \\ne 1\\) sem dividir por \\(a\\). Em \\(2x^2 - 10x + 12 = 0\\), o produto é \\(6\\), não \\(12\\).",
-    "Aplicar os atalhos sem checar \\(\\Delta\\). Em \\(x^2 + x + 1 = 0\\), \\(\\Delta \\lt 0\\): não há raízes reais, mesmo que \\(S\\) e \\(P\\) “existam” como números."
+    "Aplicar os atalhos sem checar \\(\\Delta\\). Em \\(x^2 + x + 1 = 0\\), \\(\\Delta \\lt 0\\): não há raízes reais, mesmo que \\(S\\) e \\(P\\) “existam” como números.",
+    "Confundir raízes simétricas com inversas. Simétricas são opostas, como \\(3\\) e \\(-3\\) (soma zero, \\(b = 0\\)); inversas são como \\(2\\) e \\(\\frac{1}{2}\\) (produto 1, \\(c = a\\))."
    ],
    "exercicios": [
     {
@@ -1770,10 +2021,16 @@
     },
     {
      "nivel": "médio",
-     "q": "Escreva uma equação com coeficientes inteiros cujas raízes sejam \\(\\frac{1}{2}\\) e \\(3\\).",
-     "r": "\\(S = \\frac{7}{2}\\), \\(P = \\frac{3}{2}\\): \\(x^2 - \\frac{7}{2}x + \\frac{3}{2} = 0\\). Multiplicando por 2: \\(2x^2 - 7x + 3 = 0\\).",
+     "q": "Ache \\(b\\) e \\(c\\) para que a equação \\(2x^2 + bx + c = 0\\) tenha raízes \\(\\frac{1}{2}\\) e \\(3\\).",
+     "r": "\\(S = \\frac{1}{2} + 3 = \\frac{7}{2}\\) e \\(P = \\frac{1}{2}\\cdot 3 = \\frac{3}{2}\\). Com \\(a = 2\\): \\(-\\frac{b}{2} = \\frac{7}{2}\\), logo \\(b = -7\\); \\(\\frac{c}{2} = \\frac{3}{2}\\), logo \\(c = 3\\). A equação é \\(2x^2 - 7x + 3 = 0\\).",
      "gab": {
-      "t": "aberta"
+      "t": "num",
+      "v": [
+       -7,
+       3
+      ],
+      "u": "",
+      "dica": "b e c; sep. por ;"
      }
     },
     {
@@ -1817,6 +2074,48 @@
       ],
       "u": "",
       "dica": "x1²+x2² e |x1-x2|; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Sem resolver, dê a soma e o produto das raízes de \\(x^2 + 3x - 10 = 0\\).",
+     "r": "\\(S = -\\frac{3}{1} = -3\\) e \\(P = \\frac{-10}{1} = -10\\). (As raízes são 2 e \\(-5\\).)",
+     "gab": {
+      "t": "num",
+      "v": [
+       -3,
+       -10
+      ],
+      "u": "",
+      "dica": "S e P; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Sabendo que 3 é raiz de \\(x^2 - 8x + k = 0\\), ache a outra raiz e o valor de \\(k\\).",
+     "r": "Passo 1: a soma das raízes é 8, então a outra é \\(8 - 3 = 5\\). Passo 2: \\(k = P = 3\\cdot 5 = 15\\). Conferência: \\(9 - 24 + 15 = 0\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       15
+      ],
+      "u": "",
+      "dica": "a outra raiz e k; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Sendo \\(r\\) e \\(s\\) as raízes de \\(x^2 - 3x - 2 = 0\\), calcule \\(r^2 + s^2\\) e \\(r^3 + s^3\\).",
+     "r": "Passo 1: \\(S = 3\\) e \\(P = -2\\) (e \\(\\Delta = 17 \\gt 0\\)). Passo 2: \\(r^2 + s^2 = S^2 - 2P = 9 + 4 = 13\\). Passo 3: \\(r^3 + s^3 = (r + s)(r^2 - rs + s^2) = 3\\cdot(13 + 2) = 45\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       13,
+       45
+      ],
+      "u": "",
+      "dica": "r²+s² e r³+s³; sep. por ;"
      }
     }
    ],
@@ -1902,6 +2201,10 @@
     {
      "f": "\\(x_1^2 + x_2^2\\) em função de S e P",
      "v": "\\(S^2 - 2P\\)."
+    },
+    {
+     "f": "Se \\(a + b + c = 0\\)…",
+     "v": "\\(x = 1\\) é raiz, e a outra é \\(\\frac{c}{a}\\)."
     }
    ],
    "figs": [
@@ -1919,11 +2222,19 @@
    "refs": [
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre equações do 2º grau"
+     "t": "Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre equações do 2º grau (soma e produto das raízes)"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 9º ano, Atual, capítulo sobre equação do 2º grau"
+     "t": "Bianchini, E. Matemática Bianchini, 9º ano, Moderna, capítulo sobre equações do 2º grau"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 9º ano, Atual, capítulo sobre equação do 2º grau (relações entre coeficientes e raízes)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulo de função quadrática, parte sobre soma e produto das raízes (para aprofundar)"
     }
    ],
    "le": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 9º ano, Atual, capítulo sobre equação do 2º grau (relações entre coeficientes e raízes).",
@@ -2223,6 +2534,23 @@
       "E quando ela volta ao chão? Faça \\(h = 0\\): \\(20t - 5t^2 = 0\\), ou \\(5t(4 - t) = 0\\), com raízes \\(t = 0\\) (o chute) e \\(t = 4\\,\\mathrm{s}\\) (a queda). Pela simetria, o topo fica no meio, em \\(t = 2\\,\\mathrm{s}\\), a \\(h(2) = 40 - 20 = 20\\,\\mathrm{m}\\). Ler o que cada raiz significa é tão importante quanto calculá-la.",
       "Uma conta de conferência: a bola sobe por 2 segundos e desce por 2 segundos, e a altura máxima de 20 m é atingida exatamente no meio do voo. Com velocidade inicial de 30 m/s, a função vira \\(h(t) = 30t - 5t^2\\), o voo dura 6 s e o topo fica em 45 m. Mais velocidade, voo mais longo e topo mais alto, mas a forma da curva é sempre a mesma."
      ]
+    },
+    {
+     "h": "Apertos de mão, jogos e idades",
+     "p": [
+      "Um tipo de problema que a OBMEP adora: numa reunião, cada pessoa cumprimenta todas as outras uma vez, e houve 45 apertos de mão. Quantas pessoas havia? Com \\(n\\) pessoas, cada uma aperta \\(n - 1\\) mãos, o que daria \\(n(n - 1)\\). Mas assim cada aperto foi contado duas vezes (o de Ana com Bia e o de Bia com Ana), então o total é \\(\\frac{n(n - 1)}{2} = 45\\).",
+      "Multiplicando por 2: \\(n^2 - n - 90 = 0\\). \\(\\Delta = 1 + 360 = 361 = 19^2\\), e \\(n = \\frac{1 \\pm 19}{2}\\): \\(10\\) ou \\(-9\\). Eram 10 pessoas. A mesma conta serve para um campeonato em turno único (cada time enfrenta cada outro uma vez) e, sem dividir por 2, para turno e returno: com 8 times em turno e returno, são \\(8\\cdot 7 = 56\\) jogos. Para as diagonais de um polígono de \\(n\\) lados vale \\(\\frac{n(n - 3)}{2}\\): um octógono tem \\(\\frac{8\\cdot 5}{2} = 20\\) diagonais.",
+      "Problemas de idade pedem atenção ao tempo. “Daqui a 10 anos, a idade de Bia será o quadrado da idade que ela tinha há 2 anos.” Com idade atual \\(x\\): \\(x + 10 = (x - 2)^2\\). Desenvolvendo, \\(x + 10 = x^2 - 4x + 4\\), ou seja, \\(x^2 - 5x - 6 = 0\\), com raízes \\(6\\) e \\(-1\\). Idade negativa não serve, então Bia tem 6 anos. Confira: daqui a 10 anos terá 16, e há 2 anos tinha 4; \\(4^2 = 16\\).",
+      "Repare no padrão desses problemas: a equação dá duas raízes, e é o texto que decide. Número de pessoas não é negativo, idade no passado não pode ser negativa, tempo antes do lançamento não conta. Já em problemas com números inteiros, as duas raízes podem valer. Decidir é parte da resposta, e a correção da prova costuma cobrar essa justificativa."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Na prova da escola, os problemas mais comuns são os de tradução (“o quadrado de um número menos o triplo dele…”), de área de terrenos, molduras e pisos, de números consecutivos e de divisão de conta entre amigos. Na OBMEP, aparecem apertos de mão, jogos de campeonato, diagonais de polígonos e problemas de idade. Nos vestibulinhos de ETEC e de colégios técnicos, é comum a questão já dar a fórmula, como a altura de uma bola \\(h(t)\\), e pedir o instante em que algo acontece ou a medida de um terreno.",
+      "As pegadinhas: aceitar a raiz negativa como medida ou idade; esquecer que a moldura soma \\(2x\\) em cada medida; jogar fora uma raiz que serve (a bola que passa duas vezes pela mesma altura); contar duas vezes cada aperto de mão; ao tirar os denominadores, não multiplicar todos os termos; e responder \\(x\\) quando a pergunta era o perímetro, o lado maior ou o total. O hábito: antes de montar a equação, sublinhe o que é pedido; depois de resolver, volte ao texto e confira a resposta com os números do enunciado.",
+      "<b>Resumo para revisar</b>: leia até o fim, nomeie a incógnita, escreva as outras grandezas em função dela, monte a equação e confira no texto. Consecutivos: \\(n\\) e \\(n + 1\\); pares ou ímpares consecutivos: \\(n\\) e \\(n + 2\\). Área do retângulo: comprimento \\(\\times\\) largura; moldura de largura \\(x\\): cada medida cresce \\(2x\\). Apertos de mão ou jogos em turno único: \\(\\frac{n(n - 1)}{2}\\); turno e returno: \\(n(n - 1)\\); diagonais: \\(\\frac{n(n - 3)}{2}\\). Lançamento: \\(h(t) = v_0 t - 5t^2\\), com o topo no meio das raízes. Raiz que não faz sentido é descartada, com justificativa."
+     ]
     }
    ],
    "formulas": [
@@ -2237,6 +2565,10 @@
     {
      "f": "\\[h(t)=v_0\\,t-\\frac{g}{2}\\,t^2\\]",
      "d": "altura de um objeto lançado para cima do chão com velocidade v₀ (g ≈ 10 m/s²)."
+    },
+    {
+     "f": "\\[\\text{apertos de mão}=\\frac{n(n-1)}{2}\\qquad \\text{diagonais}=\\frac{n(n-3)}{2}\\]",
+     "d": "contagens que levam à equação do 2º grau: \\(n\\) pessoas (ou times) e polígono de \\(n\\) lados."
     }
    ],
    "exemplos": [
@@ -2256,7 +2588,8 @@
    "erros": [
     "Aceitar a raiz negativa como medida, idade ou quantidade de pessoas. Sempre volte ao texto e descarte o que não faz sentido.",
     "Traduzir errado: “5 a mais que a largura” é \\(x + 5\\), não \\(5x\\). E numa moldura de largura \\(x\\), cada medida cresce \\(2x\\), não \\(x\\).",
-    "Descartar uma raiz que serve. Na bola que passa por 15 m, os dois tempos são respostas: um na subida e outro na descida."
+    "Descartar uma raiz que serve. Na bola que passa por 15 m, os dois tempos são respostas: um na subida e outro na descida.",
+    "Responder o valor de x quando o problema pede outra grandeza (o perímetro, o lado maior, o número de jogos). Releia a pergunta antes de fechar."
    ],
    "exercicios": [
     {
@@ -2339,6 +2672,45 @@
       ],
       "u": "cm",
       "dica": "largura x em cm"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "O quadrado de um número positivo é igual a 6 vezes esse número. Que número é esse?",
+     "r": "\\(x^2 = 6x \\Rightarrow x(x - 6) = 0\\): \\(x = 0\\) ou \\(x = 6\\). Como é positivo, \\(x = 6\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6
+      ],
+      "u": "",
+      "dica": "o número"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Numa festa, cada pessoa cumprimentou todas as outras uma única vez, e houve 28 apertos de mão. Quantas pessoas estavam na festa?",
+     "r": "Passo 1: \\(\\frac{n(n - 1)}{2} = 28 \\Rightarrow n^2 - n - 56 = 0\\). Passo 2: \\(\\Delta = 1 + 224 = 225\\), \\(n = \\frac{1 \\pm 15}{2}\\): \\(8\\) ou \\(-7\\). Passo 3: eram 8 pessoas. Conferência: \\(\\frac{8\\cdot 7}{2} = 28\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       8
+      ],
+      "u": "",
+      "dica": "número de pessoas"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo OBMEP) Daqui a 6 anos, a idade de Caio será o quadrado da idade que ele tinha há 6 anos. Quantos anos Caio tem hoje?",
+     "r": "Passo 1: \\(x + 6 = (x - 6)^2 \\Rightarrow x + 6 = x^2 - 12x + 36 \\Rightarrow x^2 - 13x + 30 = 0\\). Passo 2: \\(\\Delta = 169 - 120 = 49\\), \\(x = \\frac{13 \\pm 7}{2}\\): \\(10\\) ou \\(3\\). Passo 3: com 3 anos hoje, há 6 anos ele teria \\(-3\\): não serve. Caio tem 10 anos. Conferência: daqui a 6 anos, 16; há 6 anos, 4; e \\(4^2 = 16\\). Aqui as duas raízes são positivas, e mesmo assim uma é descartada.",
+     "gab": {
+      "t": "num",
+      "v": [
+       10
+      ],
+      "u": "",
+      "dica": "idade de hoje"
      }
     }
    ],
@@ -2424,6 +2796,10 @@
     {
      "f": "Bola que passa duas vezes pela mesma altura",
      "v": "As duas raízes valem: uma na subida, outra na descida."
+    },
+    {
+     "f": "Apertos de mão entre n pessoas",
+     "v": "\\(\\frac{n(n - 1)}{2}\\): cada aperto envolve duas pessoas."
     }
    ],
    "figs": [
@@ -2441,7 +2817,11 @@
    "refs": [
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre equações do 2º grau"
+     "t": "Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre equações do 2º grau (resolução de problemas)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Bianchini, E. Matemática Bianchini, 9º ano, Moderna, capítulo sobre equações do 2º grau (problemas)"
     },
     {
      "tipo": "livro",
@@ -2773,6 +3153,23 @@
       "Para ler um gráfico, siga três passos: <ul><li>veja o que está em cada eixo e as unidades;</li><li>localize o ponto pedido, subindo ou descendo a partir do eixo;</li><li>compare valores fazendo diferenças.</li></ul> Das 6 h (14 °C) ao meio-dia (25 °C), a temperatura subiu \\(25 - 14 = 11\\) °C.",
       "Gráficos também ajudam a comparar planos. Um plano de celular cobra R$ 50 fixos; outro cobra R$ 20 mais R$ 1,50 por GB. Desenhando as duas funções, o ponto onde as linhas se cruzam mostra o consumo em que os preços empatam. Antes dele, um plano é mais barato; depois, o outro. Isso é pensar com funções."
      ]
+    },
+    {
+     "h": "Proporcionalidade, taxa de variação e zeros",
+     "p": [
+      "Um caso especial de função é a <b>proporcionalidade direta</b>, \\(y = kx\\). O preço do pão, \\(p(n) = 0{,}8n\\), é assim: dobrando a quantidade, dobra o preço; com zero pães, o preço é zero. O gráfico é uma reta que passa pela origem. O táxi não é proporcional, por causa da bandeirada: 4 km custam 15 reais, mas 8 km custam 25, e não 30.",
+      "Nas funções do tipo \\(f(x) = ax + b\\), o número \\(a\\) é a <b>taxa de variação</b>: quanto \\(y\\) muda para cada unidade de \\(x\\). Com dois pontos, calcule \\(a = \\frac{y_2 - y_1}{x_2 - x_1}\\). No táxi, com \\((2, 10)\\) e \\((4, 15)\\): \\(a = \\frac{15 - 10}{4 - 2} = 2{,}5\\) reais por km. Para achar \\(b\\), substitua um ponto: \\(10 = 2{,}5\\cdot 2 + b\\), logo \\(b = 5\\), a bandeirada. O \\(b\\) é o valor de \\(y\\) quando \\(x = 0\\), onde a reta corta o eixo vertical.",
+      "Outro ponto importante do gráfico é onde ele corta o eixo \\(x\\): são os <b>zeros</b> da função, os valores de \\(x\\) com \\(f(x) = 0\\). Para \\(f(x) = 2x - 6\\), resolva \\(2x - 6 = 0\\): o zero é \\(x = 3\\). Para \\(g(x) = x^2 - 4\\), resolva \\(x^2 - 4 = 0\\): os zeros são \\(2\\) e \\(-2\\), e o gráfico, uma curva chamada <b>parábola</b>, corta o eixo \\(x\\) nesses dois pontos. Achar zeros de funções do 2º grau é resolver equações do 2º grau: é a ponte entre este conteúdo e o resto da disciplina.",
+      "Por último, pense sempre em quais valores de \\(x\\) fazem sentido na situação, o <b>domínio</b>. No táxi, \\(x \\ge 0\\); no preço de pães, \\(x\\) é natural; na área de um quadrado, o lado é positivo. A fórmula aceita \\(x = -3\\), mas a situação não. Essa leitura evita respostas como “o terreno tem lado \\(-4\\)”."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Na prova da escola, noções de função aparecem como calcular \\(f(a)\\), completar tabelas, descobrir a lei de formação, marcar pontos e dizer o quadrante. Na OBMEP e nos vestibulinhos de ETEC e de colégios técnicos, o forte é a leitura de gráficos com dados reais (temperatura, consumo de água e de energia, velocidade, gasto de bateria) e a comparação de planos ou tarifas: qual compensa, a partir de quanto, onde as duas retas se cruzam. Muitas questões nem pedem fórmula, só leitura atenta dos eixos.",
+      "Pegadinhas frequentes: trocar \\(x\\) e \\(y\\) no par ordenado; achar que dobrar a entrada dobra a saída quando existe uma parte fixa; ler o gráfico sem olhar a escala e as unidades dos eixos; calcular \\(f(-3)\\) em \\(f(x) = x^2\\) sem parênteses e obter \\(-9\\); e ligar pontos de grandezas que só têm valores inteiros. O hábito: escreva ao lado do gráfico o que cada eixo representa, com a unidade, e teste a lei encontrada em pelo menos um ponto da tabela antes de usá-la.",
+      "<b>Resumo para revisar</b>: função associa a cada entrada \\(x\\) uma única saída \\(y = f(x)\\); \\(x\\) é a variável independente e \\(y\\), a dependente. A lei de formação dá todos os valores; calcular \\(f(a)\\) é trocar \\(x\\) por \\(a\\), com parênteses. Cada par \\((x, y)\\) é um ponto: primeiro a horizontal, depois a vertical. Saída que cresce sempre o mesmo tanto: gráfico em reta, \\(f(x) = ax + b\\), com \\(a = \\frac{y_2 - y_1}{x_2 - x_1}\\) e \\(b = f(0)\\). Proporcional: \\(y = kx\\), reta pela origem. Zeros: valores com \\(f(x) = 0\\), onde o gráfico corta o eixo \\(x\\)."
+     ]
     }
    ],
    "formulas": [
@@ -2787,6 +3184,14 @@
     {
      "f": "\\[A(\\ell)=\\ell^2\\]",
      "d": "área do quadrado em função do lado: uma função cujo gráfico é uma curva."
+    },
+    {
+     "f": "\\[f(x)=ax+b,\\qquad a=\\frac{y_2-y_1}{x_2-x_1},\\qquad b=f(0)\\]",
+     "d": "taxa de variação \\(a\\) (quanto \\(y\\) muda por unidade de \\(x\\)) e valor inicial \\(b\\)."
+    },
+    {
+     "f": "\\[y=kx\\]",
+     "d": "proporcionalidade direta: reta que passa pela origem; dobrou x, dobrou y."
     }
    ],
    "exemplos": [
@@ -2806,7 +3211,8 @@
    "erros": [
     "Trocar a ordem do par ordenado. Em \\((x, y)\\), o primeiro número é sempre a horizontal. O ponto \\((2, 5)\\) não é o mesmo que \\((5, 2)\\).",
     "Achar que toda tabela é uma reta. Calcule as diferenças entre valores seguidos: se não forem iguais (como 1, 4, 9, 16), a lei não é do tipo y = ax + b.",
-    "Ligar pontos quando a grandeza só tem valores inteiros, como número de pessoas ou de pães."
+    "Ligar pontos quando a grandeza só tem valores inteiros, como número de pessoas ou de pães.",
+    "Tratar como proporcional uma função com parte fixa: dobrar a distância não dobra o preço do táxi, por causa da bandeirada."
    ],
    "exercicios": [
     {
@@ -2894,6 +3300,47 @@
       "u": "",
       "dica": "fatores para lado dobrado e triplicado"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Se \\(g(x) = x^2 - 3\\), quanto vale \\(g(-2)\\)?",
+     "r": "Troque \\(x\\) por \\(-2\\), com parênteses: \\((-2)^2 - 3 = 4 - 3 = 1\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1
+      ],
+      "u": "",
+      "dica": "valor"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma reta \\(y = ax + b\\) passa pelos pontos \\((1, 4)\\) e \\((3, 10)\\). Ache \\(a\\) e \\(b\\).",
+     "r": "Passo 1: \\(a = \\frac{10 - 4}{3 - 1} = 3\\). Passo 2: substitua \\((1, 4)\\): \\(4 = 3\\cdot 1 + b\\), logo \\(b = 1\\). Conferência com \\((3, 10)\\): \\(3\\cdot 3 + 1 = 10\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       1
+      ],
+      "u": "",
+      "dica": "a e b; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibulinho) A loja A aluga bicicletas por 8 reais fixos mais 3 reais por hora; a loja B cobra 5 reais por hora, sem taxa fixa. Com quantas horas de aluguel os preços empatam? Num passeio de 8 horas, quantos reais se economiza escolhendo a loja mais barata?",
+     "r": "Passo 1: \\(A(t) = 8 + 3t\\) e \\(B(t) = 5t\\). Passo 2: empate em \\(8 + 3t = 5t\\), ou seja, \\(t = 4\\) h. Passo 3: com 8 h, \\(A = 8 + 24 = 32\\) e \\(B = 40\\); a loja A é mais barata e economiza \\(40 - 32 = 8\\) reais. Antes de 4 h, a B compensa; depois, a A.",
+     "gab": {
+      "t": "num",
+      "v": [
+       4,
+       8
+      ],
+      "u": "",
+      "dica": "horas do empate e economia (reais); sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -2978,6 +3425,10 @@
     {
      "f": "Em \\((x, y)\\), qual eixo vem primeiro?",
      "v": "O horizontal (x)."
+    },
+    {
+     "f": "Taxa de variação entre \\((x_1, y_1)\\) e \\((x_2, y_2)\\)",
+     "v": "\\(a = \\frac{y_2 - y_1}{x_2 - x_1}\\)."
     }
    ],
    "figs": [
@@ -2999,7 +3450,15 @@
     },
     {
      "tipo": "livro",
+     "t": "Bianchini, E. Matemática Bianchini, 9º ano, Moderna, capítulo sobre funções"
+    },
+    {
+     "tipo": "livro",
      "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 9º ano, Atual, capítulo sobre funções"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulos iniciais sobre relações e funções (para aprofundar)"
     }
    ],
    "le": "Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre noções de função.",
@@ -3281,6 +3740,636 @@
      "r": 10,
      "un": "GB",
      "com": "\\(20 + 1{,}5x = 35\\) → \\(1{,}5x = 15\\) → \\(x = 10\\)."
+    }
+   ]
+  },
+  {
+   "t": "Equações biquadradas, irracionais e fracionárias",
+   "id": 187,
+   "min": 25,
+   "tema": "Equação do 2º grau",
+   "intro": "Algumas equações parecem de outro tipo: têm \\(x^4\\), têm \\(x\\) dentro de uma raiz ou no denominador. Com uma troca de variável e dois ou três cuidados, todas viram a equação do 2º grau que você já sabe resolver.",
+   "secoes": [
+    {
+     "h": "A ideia: trocar a incógnita",
+     "p": [
+      "Olhe para \\(x^4 - 13x^2 + 36 = 0\\). Tem um \\(x\\) elevado à quarta, e a fórmula de Bhaskara é só para o 2º grau. Mas repare: \\(x^4 = (x^2)^2\\). Se você der um nome novo para \\(x^2\\), digamos \\(y\\), a equação vira \\(y^2 - 13y + 36 = 0\\), que é do 2º grau em \\(y\\). A equação difícil estava só disfarçada.",
+      "Essa é a estratégia de todo este conteúdo: procurar uma expressão que se repete, chamá-la de \\(y\\), resolver a equação em \\(y\\) e depois <b>voltar</b> para \\(x\\). O último passo é o mais esquecido. A pergunta é sobre \\(x\\), então achar \\(y = 4\\) e \\(y = 9\\) ainda não é a resposta.",
+      "Quem joga videogame conhece a ideia: diante de uma fase nova, você reconhece o padrão de uma fase antiga e usa o mesmo truque. Em matemática é igual. As três famílias mais cobradas são as equações <b>biquadradas</b> (com \\(x^4\\) e \\(x^2\\)), as <b>irracionais</b> (com \\(x\\) dentro de uma raiz) e as <b>fracionárias</b> (com \\(x\\) no denominador). Cada uma tem um cuidado próprio, e é esse cuidado que a prova cobra."
+     ]
+    },
+    {
+     "h": "Equações biquadradas",
+     "p": [
+      "Uma equação <b>biquadrada</b> tem a forma \\(ax^4 + bx^2 + c = 0\\), sem termos com \\(x^3\\) nem com \\(x\\). O roteiro tem três passos: (1) faça \\(y = x^2\\); (2) resolva \\(ay^2 + by + c = 0\\); (3) para cada \\(y\\) encontrado, resolva \\(x^2 = y\\). No exemplo de abertura, \\(y^2 - 13y + 36 = 0\\) tem \\(\\Delta = 169 - 144 = 25\\) e \\(y = \\frac{13 \\pm 5}{2}\\), isto é, \\(y = 9\\) ou \\(y = 4\\).",
+      "Voltando para \\(x\\): \\(x^2 = 9\\) dá \\(x = \\pm 3\\), e \\(x^2 = 4\\) dá \\(x = \\pm 2\\). São quatro raízes: \\(-3\\), \\(-2\\), \\(2\\) e \\(3\\). Confira uma: \\(3^4 - 13\\cdot 3^2 + 36 = 81 - 117 + 36 = 0\\). A figura mostra o gráfico de outra biquadrada, \\(f(x) = x^4 - 5x^2 + 4\\), cortando o eixo \\(x\\) em quatro pontos simétricos: se \\(x\\) é raiz, \\(-x\\) também é.",
+      "Nem sempre aparecem quatro raízes. Se um valor de \\(y\\) for negativo, ele não gera \\(x\\) real, porque nenhum número real ao quadrado é negativo. Em \\(x^4 - 3x^2 - 4 = 0\\), temos \\(y^2 - 3y - 4 = 0\\), com \\(y = 4\\) ou \\(y = -1\\). Só o 4 serve: \\(x = \\pm 2\\). E se \\(y = 0\\), sai uma raiz só, \\(x = 0\\). Por isso uma biquadrada pode ter 0, 1, 2, 3 ou 4 raízes reais. Em \\(x^4 - 9x^2 = 0\\), por exemplo, \\(x^2(x^2 - 9) = 0\\) dá três raízes: \\(0\\), \\(3\\) e \\(-3\\)."
+     ]
+    },
+    {
+     "h": "Equações irracionais: elevar ao quadrado e conferir",
+     "p": [
+      "Uma equação é <b>irracional</b> quando a incógnita aparece dentro de uma raiz, como \\(\\sqrt{x + 7} = x - 5\\). Para tirar a raiz, isole o radical num lado e eleve os dois lados ao quadrado: \\(x + 7 = (x - 5)^2 = x^2 - 10x + 25\\). Organizando, \\(x^2 - 11x + 18 = 0\\), com \\(\\Delta = 121 - 72 = 49\\) e raízes \\(x = \\frac{11 \\pm 7}{2}\\), isto é, \\(9\\) e \\(2\\).",
+      "Agora vem o passo obrigatório: <b>conferir na equação original</b>. Para \\(x = 9\\): \\(\\sqrt{16} = 4\\) e \\(9 - 5 = 4\\). Serve. Para \\(x = 2\\): \\(\\sqrt{9} = 3\\), mas \\(2 - 5 = -3\\). Não serve. A única solução é \\(x = 9\\). O 2 é uma <b>raiz estranha</b>: apareceu na conta, mas não resolve a equação.",
+      "De onde vem a raiz estranha? Elevar ao quadrado junta casos diferentes: \\(3 = -3\\) é falso, mas \\(3^2 = (-3)^2\\) é verdadeiro. Ao elevar, a equação passa a aceitar também as soluções de \\(\\sqrt{x + 7} = -(x - 5)\\), que não são as que queremos. Como a raiz quadrada nunca é negativa, o outro lado também precisa ser maior ou igual a zero. Um jeito rápido de descartar: aqui \\(x - 5 \\ge 0\\) exige \\(x \\ge 5\\), e o 2 já cai fora."
+     ]
+    },
+    {
+     "h": "Equações fracionárias: o denominador não pode zerar",
+     "p": [
+      "Quando o \\(x\\) aparece no denominador, a equação é <b>fracionária</b>. Antes de tudo, anote a <b>condição de existência</b>: nenhum denominador pode valer zero. Em \\(x + \\frac{6}{x} = 5\\), a condição é \\(x \\ne 0\\). Multiplicando tudo por \\(x\\): \\(x^2 + 6 = 5x\\), ou \\(x^2 - 5x + 6 = 0\\), com raízes \\(2\\) e \\(3\\). As duas respeitam a condição e servem: \\(2 + 3 = 5\\) e \\(3 + 2 = 5\\).",
+      "A condição de existência não é burocracia. Em \\(\\frac{x^2}{x - 3} = \\frac{9}{x - 3}\\), a condição é \\(x \\ne 3\\). Multiplicando por \\(x - 3\\), sobra \\(x^2 = 9\\), com \\(x = 3\\) ou \\(x = -3\\). Mas \\(x = 3\\) zera o denominador e é proibido. A única solução é \\(x = -3\\). Quem não anotou a condição no começo marca as duas e erra a questão.",
+      "Com dois denominadores diferentes, multiplique pelo produto (ou pelo MMC) deles. Um exemplo com contexto: dois números naturais diferem de 2, e a soma dos seus inversos é \\(\\frac{5}{12}\\). Com \\(x\\) e \\(x + 2\\): \\(\\frac{1}{x} + \\frac{1}{x + 2} = \\frac{5}{12}\\). Multiplicando por \\(12x(x + 2)\\): \\(12(x + 2) + 12x = 5x(x + 2)\\), que vira \\(5x^2 - 14x - 24 = 0\\). \\(\\Delta = 196 + 480 = 676 = 26^2\\) e \\(x = \\frac{14 \\pm 26}{10}\\): \\(4\\) ou \\(-1{,}2\\). Como são naturais, os números são 4 e 6. Confira: \\(\\frac{1}{4} + \\frac{1}{6} = \\frac{5}{12}\\)."
+     ]
+    },
+    {
+     "h": "Outras trocas de variável",
+     "p": [
+      "A troca de variável funciona com qualquer expressão que se repete. Em \\((x^2 - 2x)^2 - 11(x^2 - 2x) + 24 = 0\\), desenvolver tudo daria uma equação de 4º grau trabalhosa. Em vez disso, faça \\(y = x^2 - 2x\\): a equação vira \\(y^2 - 11y + 24 = 0\\), com \\(y = 3\\) ou \\(y = 8\\).",
+      "Volte para \\(x\\) em cada caso. \\(x^2 - 2x = 3\\) dá \\(x^2 - 2x - 3 = 0\\), com raízes \\(3\\) e \\(-1\\). \\(x^2 - 2x = 8\\) dá \\(x^2 - 2x - 8 = 0\\), com raízes \\(4\\) e \\(-2\\). São quatro soluções: \\(-2\\), \\(-1\\), \\(3\\) e \\(4\\). Duas equações do 2º grau resolveram uma do 4º.",
+      "A raiz também pode virar a nova variável. Em \\(x - 5\\sqrt{x} + 6 = 0\\), como \\(x = (\\sqrt{x})^2\\), faça \\(y = \\sqrt{x}\\), com \\(y \\ge 0\\): \\(y^2 - 5y + 6 = 0\\), com \\(y = 2\\) ou \\(y = 3\\). Então \\(x = 4\\) ou \\(x = 9\\). Confira: \\(4 - 10 + 6 = 0\\) e \\(9 - 15 + 6 = 0\\). Se aparecesse um \\(y\\) negativo, ele seria descartado, porque \\(\\sqrt{x}\\) não é negativo."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Na prova da escola do 9º ano, as biquadradas aparecem em listas de resolução (“resolva \\(x^4 - 10x^2 + 9 = 0\\)”) e em perguntas sobre quantas raízes reais existem. As irracionais e as fracionárias vêm em questões que testam justamente a conferência das raízes e a condição de existência. Na OBMEP e nos vestibulinhos de ETEC e de colégios técnicos, a troca de variável aparece em expressões que se repetem, e as fracionárias chegam com contexto: divisão de uma conta, velocidade e tempo, torneiras que enchem um tanque juntas.",
+      "As pegadinhas mais comuns: parar em \\(y\\) e esquecer de voltar para \\(x\\); esquecer o \\(\\pm\\) em \\(x^2 = 9\\); aceitar \\(y\\) negativo e escrever \\(x = \\pm\\sqrt{-1}\\); não conferir as raízes da equação irracional; e não excluir o valor que zera um denominador. O hábito que evita quase tudo: escreva a restrição antes de começar (\\(y \\ge 0\\), lado da raiz \\(\\ge 0\\), denominador \\(\\ne 0\\)) e, no fim, substitua cada candidato na equação original.",
+      "<b>Resumo para revisar</b>: biquadrada \\(ax^4 + bx^2 + c = 0\\): faça \\(y = x^2\\), resolva em \\(y\\), descarte \\(y\\) negativo e use \\(x = \\pm\\sqrt{y}\\); ela pode ter de 0 a 4 raízes reais. Irracional: isole o radical, eleve ao quadrado e confira todas as raízes na equação original, porque podem surgir raízes estranhas. Fracionária: anote a condição de existência (denominador \\(\\ne 0\\)), multiplique pelo MMC e descarte o que zera algum denominador. Expressão que se repete vira uma nova variável; no fim, volte sempre para \\(x\\)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[ax^4+bx^2+c=0\\ \\xrightarrow{\\ y=x^2\\ }\\ ay^2+by+c=0\\]",
+     "d": "biquadrada: troque \\(x^2\\) por \\(y\\) e resolva uma equação do 2º grau."
+    },
+    {
+     "f": "\\[x^2=y\\ \\Rightarrow\\ x=\\pm\\sqrt{y}\\qquad (y\\ge 0)\\]",
+     "d": "volta para \\(x\\): cada \\(y\\) positivo dá duas raízes; \\(y = 0\\) dá uma; \\(y\\) negativo, nenhuma real."
+    },
+    {
+     "f": "\\[\\sqrt{A}=B\\ \\Rightarrow\\ A=B^2,\\quad \\text{com } B\\ge 0\\]",
+     "d": "irracional: eleve ao quadrado e confira cada raiz na equação original."
+    },
+    {
+     "f": "\\[\\frac{P}{Q}=\\frac{R}{Q}\\ \\Rightarrow\\ P=R,\\quad \\text{com } Q\\ne 0\\]",
+     "d": "fracionária: o denominador nunca pode ser zero (condição de existência)."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva \\(x^4 - 10x^2 + 9 = 0\\).",
+     "r": "Passo 1: com \\(y = x^2\\), fica \\(y^2 - 10y + 9 = 0\\). Passo 2: \\(\\Delta = 100 - 36 = 64\\) e \\(y = \\frac{10 \\pm 8}{2}\\): \\(y = 9\\) ou \\(y = 1\\). Passo 3: \\(x^2 = 9 \\Rightarrow x = \\pm 3\\); \\(x^2 = 1 \\Rightarrow x = \\pm 1\\). Conferência com \\(x = 1\\): \\(1 - 10 + 9 = 0\\). Raízes: \\(-3\\), \\(-1\\), \\(1\\) e \\(3\\)."
+    },
+    {
+     "q": "Resolva \\(\\sqrt{2x + 3} = x\\).",
+     "r": "Passo 1: eleve os dois lados ao quadrado: \\(2x + 3 = x^2\\). Passo 2: \\(x^2 - 2x - 3 = 0\\), com raízes \\(3\\) e \\(-1\\). Passo 3: confira. \\(x = 3\\): \\(\\sqrt{9} = 3\\). Serve. \\(x = -1\\): \\(\\sqrt{1} = 1 \\ne -1\\). Não serve. Solução: \\(x = 3\\)."
+    },
+    {
+     "q": "Resolva \\(\\dfrac{x}{x - 1} + \\dfrac{2}{x} = 3\\).",
+     "r": "Passo 1: condição de existência: \\(x \\ne 0\\) e \\(x \\ne 1\\). Passo 2: multiplique tudo por \\(x(x - 1)\\): \\(x^2 + 2(x - 1) = 3x(x - 1)\\), ou \\(x^2 + 2x - 2 = 3x^2 - 3x\\). Passo 3: \\(2x^2 - 5x + 2 = 0\\), \\(\\Delta = 25 - 16 = 9\\), \\(x = \\frac{5 \\pm 3}{4}\\): \\(2\\) ou \\(\\frac{1}{2}\\). Passo 4: as duas respeitam a condição. Conferência com \\(x = 2\\): \\(\\frac{2}{1} + \\frac{2}{2} = 3\\)."
+    }
+   ],
+   "erros": [
+    "Parar em \\(y\\): em \\(x^4 - 13x^2 + 36 = 0\\), \\(y = 4\\) e \\(y = 9\\) não são a resposta. Volte para \\(x\\): \\(\\pm 2\\) e \\(\\pm 3\\).",
+    "Usar um \\(y\\) negativo: em \\(x^4 - 3x^2 - 4 = 0\\), \\(y = -1\\) daria \\(x^2 = -1\\), que não tem solução real. Só \\(y = 4\\) gera raízes: \\(x = \\pm 2\\).",
+    "Não conferir a equação irracional: em \\(\\sqrt{x + 7} = x - 5\\), o 2 sai da conta, mas \\(\\sqrt{9} = 3 \\ne -3\\). Só o 9 é solução.",
+    "Esquecer a condição de existência: em \\(\\frac{x^2}{x - 3} = \\frac{9}{x - 3}\\), o 3 zera o denominador. A única solução é \\(-3\\)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(x^4 = 16\\) nos números reais.",
+     "r": "\\(x^4 = (x^2)^2 = 16\\), então \\(x^2 = 4\\) (o \\(x^2 = -4\\) não tem solução real). Logo \\(x = \\pm 2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       -2
+      ],
+      "u": "",
+      "dica": "as raízes; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(\\sqrt{x + 1} = 3\\).",
+     "r": "Elevando ao quadrado: \\(x + 1 = 9\\), logo \\(x = 8\\). Conferência: \\(\\sqrt{9} = 3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       8
+      ],
+      "u": "",
+      "dica": "valor de x"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para qual valor de \\(x\\) a expressão \\(\\dfrac{5}{x - 4}\\) não existe?",
+     "r": "Quando o denominador zera: \\(x - 4 = 0\\), ou seja, \\(x = 4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4
+      ],
+      "u": "",
+      "dica": "valor de x"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(x^4 - 5x^2 + 4 = 0\\).",
+     "r": "Passo 1: \\(y = x^2\\) dá \\(y^2 - 5y + 4 = 0\\), com \\(y = 1\\) ou \\(y = 4\\). Passo 2: \\(x^2 = 1 \\Rightarrow x = \\pm 1\\); \\(x^2 = 4 \\Rightarrow x = \\pm 2\\). Raízes: \\(-2\\), \\(-1\\), \\(1\\) e \\(2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       -1,
+       2,
+       -2
+      ],
+      "u": "",
+      "dica": "as quatro raízes; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(\\sqrt{3x + 4} = x\\).",
+     "r": "Passo 1: \\(3x + 4 = x^2\\), ou \\(x^2 - 3x - 4 = 0\\), com raízes \\(4\\) e \\(-1\\). Passo 2: confira. \\(\\sqrt{16} = 4\\): serve. \\(\\sqrt{1} = 1 \\ne -1\\): não serve. Solução: \\(x = 4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4
+      ],
+      "u": "",
+      "dica": "a solução"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(x + \\dfrac{8}{x} = 6\\).",
+     "r": "Passo 1: condição \\(x \\ne 0\\). Passo 2: multiplique por \\(x\\): \\(x^2 - 6x + 8 = 0\\), com raízes \\(2\\) e \\(4\\). Passo 3: as duas servem: \\(2 + 4 = 6\\) e \\(4 + 2 = 6\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       4
+      ],
+      "u": "",
+      "dica": "as soluções; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Quantas e quais são as raízes reais de \\(x^4 - 7x^2 - 18 = 0\\)?",
+     "r": "Passo 1: \\(y = x^2\\): \\(y^2 - 7y - 18 = 0\\), \\(\\Delta = 49 + 72 = 121\\), \\(y = \\frac{7 \\pm 11}{2}\\): \\(9\\) ou \\(-2\\). Passo 2: \\(y = -2\\) não gera \\(x\\) real. Passo 3: \\(x^2 = 9\\) dá \\(x = \\pm 3\\). São duas raízes reais: \\(3\\) e \\(-3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       -3
+      ],
+      "u": "",
+      "dica": "as raízes reais; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo OBMEP) Resolva \\((x^2 + x)^2 - 8(x^2 + x) + 12 = 0\\).",
+     "r": "Passo 1: \\(y = x^2 + x\\) dá \\(y^2 - 8y + 12 = 0\\), com \\(y = 2\\) ou \\(y = 6\\). Passo 2: \\(x^2 + x - 2 = 0\\) tem raízes \\(1\\) e \\(-2\\); \\(x^2 + x - 6 = 0\\) tem raízes \\(2\\) e \\(-3\\). Passo 3: as quatro soluções são \\(-3\\), \\(-2\\), \\(1\\) e \\(2\\). Conferência com \\(x = 1\\): \\(4 - 16 + 12 = 0\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       -2,
+       2,
+       -3
+      ],
+      "u": "",
+      "dica": "as quatro soluções; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) A torneira A enche um tanque sozinha em \\(x\\) horas; a torneira B leva 3 horas a mais. Abertas juntas, enchem o tanque em 2 horas. Quanto tempo cada uma leva sozinha?",
+     "r": "Passo 1: em 1 hora, A enche \\(\\frac{1}{x}\\) do tanque e B enche \\(\\frac{1}{x + 3}\\); juntas, \\(\\frac{1}{2}\\). Passo 2: \\(\\frac{1}{x} + \\frac{1}{x + 3} = \\frac{1}{2}\\). Multiplicando por \\(2x(x + 3)\\): \\(2(x + 3) + 2x = x(x + 3)\\), ou \\(x^2 - x - 6 = 0\\), com raízes \\(3\\) e \\(-2\\). Passo 3: tempo não é negativo: A leva 3 h e B, 6 h. Conferência: \\(\\frac{1}{3} + \\frac{1}{6} = \\frac{1}{2}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       6
+      ],
+      "u": "h",
+      "dica": "tempo de A e de B (h); sep. por ;"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Quantas raízes reais tem a equação \\(x^4 - 13x^2 + 36 = 0\\)?",
+     "alts": [
+      "\\(2\\)",
+      "\\(0\\)",
+      "\\(3\\)",
+      "\\(4\\)",
+      "\\(1\\)"
+     ],
+     "c": 3,
+     "com": "Com \\(y = x^2\\): \\(y = 4\\) ou \\(y = 9\\), ambos positivos, e cada um dá duas raízes: \\(\\pm 2\\) e \\(\\pm 3\\). Quem para em \\(y\\) marca 2."
+    },
+    {
+     "q": "Resolvendo \\(\\sqrt{x + 2} = x\\), obtém-se:",
+     "alts": [
+      "\\(x = 2\\) ou \\(x = -1\\)",
+      "só \\(x = -1\\)",
+      "só \\(x = 2\\)",
+      "\\(x = 1\\) ou \\(x = -2\\)",
+      "nenhuma solução real"
+     ],
+     "c": 2,
+     "com": "Elevando: \\(x^2 - x - 2 = 0\\), raízes 2 e \\(-1\\). Conferindo: \\(\\sqrt{4} = 2\\) serve; \\(\\sqrt{1} = 1 \\ne -1\\) não serve. A pegadinha é marcar as duas raízes sem conferir."
+    },
+    {
+     "q": "A equação \\(\\dfrac{x^2}{x - 2} = \\dfrac{4}{x - 2}\\) tem como solução:",
+     "alts": [
+      "só \\(x = -2\\)",
+      "\\(x = 2\\) e \\(x = -2\\)",
+      "só \\(x = 2\\)",
+      "\\(x = 4\\)",
+      "não tem solução"
+     ],
+     "c": 0,
+     "com": "Cortando os denominadores, \\(x^2 = 4\\), com \\(x = \\pm 2\\). Mas \\(x = 2\\) zera o denominador e é proibido. Fica só \\(-2\\)."
+    },
+    {
+     "q": "As raízes reais de \\(x^4 - 3x^2 - 4 = 0\\) são:",
+     "alts": [
+      "\\(\\pm 1\\) e \\(\\pm 2\\)",
+      "\\(-1\\) e \\(4\\)",
+      "\\(\\pm 4\\)",
+      "não há raízes reais",
+      "\\(2\\) e \\(-2\\)"
+     ],
+     "c": 4,
+     "com": "Com \\(y = x^2\\): \\(y^2 - 3y - 4 = 0\\), \\(y = 4\\) ou \\(y = -1\\). O \\(-1\\) não gera \\(x\\) real; \\(x^2 = 4\\) dá \\(\\pm 2\\). \\(-1\\) e \\(4\\) são os valores de \\(y\\), não de \\(x\\)."
+    },
+    {
+     "q": "A soma das soluções de \\(x - 7\\sqrt{x} + 12 = 0\\) é:",
+     "alts": [
+      "\\(7\\)",
+      "\\(25\\)",
+      "\\(12\\)",
+      "\\(5\\)",
+      "\\(16\\)"
+     ],
+     "c": 1,
+     "com": "Com \\(y = \\sqrt{x}\\): \\(y^2 - 7y + 12 = 0\\), \\(y = 3\\) ou \\(y = 4\\), logo \\(x = 9\\) ou \\(x = 16\\), e a soma é 25. Quem soma os valores de \\(y\\) marca 7."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Biquadrada: que troca fazer?",
+     "v": "\\(y = x^2\\), porque \\(x^4 = y^2\\)."
+    },
+    {
+     "f": "E se der \\(y\\) negativo?",
+     "v": "Descarte: \\(x^2 = y \\lt 0\\) não tem solução real."
+    },
+    {
+     "f": "Quantas raízes reais pode ter uma biquadrada?",
+     "v": "De 0 a 4."
+    },
+    {
+     "f": "O que é raiz estranha?",
+     "v": "Um valor que surge ao elevar ao quadrado, mas não satisfaz a equação original."
+    },
+    {
+     "f": "Condição de existência numa equação fracionária",
+     "v": "Nenhum denominador pode valer zero."
+    }
+   ],
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"q7k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker></defs><line x1=\"40.0\" y1=\"178.0\" x2=\"385.0\" y2=\"178.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#q7k)\"/><line x1=\"210.0\" y1=\"250.0\" x2=\"210.0\" y2=\"20.0\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#q7k)\"/><line x1=\"86.0\" y1=\"175.0\" x2=\"86.0\" y2=\"181.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"78.0\" y=\"196.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">−2</text><line x1=\"148.0\" y1=\"175.0\" x2=\"148.0\" y2=\"181.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"156.0\" y=\"196.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">−1</text><line x1=\"272.0\" y1=\"175.0\" x2=\"272.0\" y2=\"181.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"264.0\" y=\"196.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">1</text><line x1=\"334.0\" y1=\"175.0\" x2=\"334.0\" y2=\"181.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"342.0\" y=\"196.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">2</text><line x1=\"207.0\" y1=\"130.0\" x2=\"213.0\" y2=\"130.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"202.0\" y=\"134.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">2</text><line x1=\"207.0\" y1=\"82.0\" x2=\"213.0\" y2=\"82.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"218.0\" y=\"74.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">4</text><text x=\"383.0\" y=\"168.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"end\">x</text><text x=\"220.0\" y=\"30.0\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"start\">f(x)</text><path d=\"M67.4 45.2 L68.6 57.2 L69.9 68.8 L71.1 79.9 L72.4 90.5 L73.6 100.6 L74.8 110.2 L76.1 119.4 L77.3 128.2 L78.6 136.5 L79.8 144.4 L81.0 151.9 L82.3 159.0 L83.5 165.7 L84.8 172.1 L86.0 178.0 L87.2 183.6 L88.5 188.8 L89.7 193.7 L91.0 198.2 L92.2 202.4 L93.4 206.3 L94.7 209.9 L95.9 213.2 L97.2 216.2 L98.4 218.9 L99.6 221.3 L100.9 223.4 L102.1 225.3 L103.4 227.0 L104.6 228.3 L105.8 229.5 L107.1 230.4 L108.3 231.1 L109.6 231.6 L110.8 231.9 L112.0 232.0 L113.3 231.9 L114.5 231.6 L115.8 231.1 L117.0 230.5 L118.2 229.7 L119.5 228.7 L120.7 227.6 L122.0 226.4 L123.2 225.0 L124.4 223.5 L125.7 221.8 L126.9 220.1 L128.2 218.2 L129.4 216.3 L130.6 214.2 L131.9 212.0 L133.1 209.8 L134.4 207.4 L135.6 205.0 L136.8 202.6 L138.1 200.0 L139.3 197.4 L140.6 194.8 L141.8 192.1 L143.0 189.3 L144.3 186.5 L145.5 183.7 L146.8 180.9 L148.0 178.0 L149.2 175.1 L150.5 172.2 L151.7 169.3 L153.0 166.4 L154.2 163.5 L155.4 160.5 L156.7 157.6 L157.9 154.7 L159.2 151.8 L160.4 149.0 L161.6 146.1 L162.9 143.3 L164.1 140.5 L165.4 137.8 L166.6 135.0 L167.8 132.4 L169.1 129.7 L170.3 127.1 L171.6 124.6 L172.8 122.1 L174.0 119.7 L175.3 117.3 L176.5 115.0 L177.8 112.7 L179.0 110.5 L180.2 108.4 L181.5 106.3 L182.7 104.3 L184.0 102.4 L185.2 100.6 L186.4 98.8 L187.7 97.1 L188.9 95.6 L190.2 94.0 L191.4 92.6 L192.6 91.3 L193.9 90.0 L195.1 88.8 L196.4 87.8 L197.6 86.8 L198.8 85.9 L200.1 85.1 L201.3 84.3 L202.6 83.7 L203.8 83.2 L205.0 82.8 L206.3 82.4 L207.5 82.2 L208.8 82.0 L210.0 82.0 L211.2 82.0 L212.5 82.2 L213.7 82.4 L215.0 82.8 L216.2 83.2 L217.4 83.7 L218.7 84.3 L219.9 85.1 L221.2 85.9 L222.4 86.8 L223.6 87.8 L224.9 88.8 L226.1 90.0 L227.4 91.3 L228.6 92.6 L229.8 94.0 L231.1 95.6 L232.3 97.1 L233.6 98.8 L234.8 100.6 L236.0 102.4 L237.3 104.3 L238.5 106.3 L239.8 108.4 L241.0 110.5 L242.2 112.7 L243.5 115.0 L244.7 117.3 L246.0 119.7 L247.2 122.1 L248.4 124.6 L249.7 127.1 L250.9 129.7 L252.2 132.4 L253.4 135.0 L254.6 137.8 L255.9 140.5 L257.1 143.3 L258.4 146.1 L259.6 149.0 L260.8 151.8 L262.1 154.7 L263.3 157.6 L264.6 160.5 L265.8 163.5 L267.0 166.4 L268.3 169.3 L269.5 172.2 L270.8 175.1 L272.0 178.0 L273.2 180.9 L274.5 183.7 L275.7 186.5 L277.0 189.3 L278.2 192.1 L279.4 194.8 L280.7 197.4 L281.9 200.0 L283.2 202.6 L284.4 205.0 L285.6 207.4 L286.9 209.8 L288.1 212.0 L289.4 214.2 L290.6 216.3 L291.8 218.2 L293.1 220.1 L294.3 221.8 L295.6 223.5 L296.8 225.0 L298.0 226.4 L299.3 227.6 L300.5 228.7 L301.8 229.7 L303.0 230.5 L304.2 231.1 L305.5 231.6 L306.7 231.9 L308.0 232.0 L309.2 231.9 L310.4 231.6 L311.7 231.1 L312.9 230.4 L314.2 229.5 L315.4 228.3 L316.6 227.0 L317.9 225.3 L319.1 223.4 L320.4 221.3 L321.6 218.9 L322.8 216.2 L324.1 213.2 L325.3 209.9 L326.6 206.3 L327.8 202.4 L329.0 198.2 L330.3 193.7 L331.5 188.8 L332.8 183.6 L334.0 178.0 L335.2 172.1 L336.5 165.7 L337.7 159.0 L339.0 151.9 L340.2 144.4 L341.4 136.5 L342.7 128.2 L343.9 119.4 L345.2 110.2 L346.4 100.6 L347.6 90.5 L348.9 79.9 L350.1 68.8 L351.4 57.2 L352.6 45.2\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\"/><circle cx=\"86.0\" cy=\"178.0\" r=\"4.5\" fill=\"#D99A1E\" stroke=\"#D99A1E\" stroke-width=\"1.5\"/><circle cx=\"148.0\" cy=\"178.0\" r=\"4.5\" fill=\"#D99A1E\" stroke=\"#D99A1E\" stroke-width=\"1.5\"/><circle cx=\"272.0\" cy=\"178.0\" r=\"4.5\" fill=\"#D99A1E\" stroke=\"#D99A1E\" stroke-width=\"1.5\"/><circle cx=\"334.0\" cy=\"178.0\" r=\"4.5\" fill=\"#D99A1E\" stroke=\"#D99A1E\" stroke-width=\"1.5\"/><text x=\"425.0\" y=\"40\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"start\">f(x) = x⁴ − 5x² + 4</text><text x=\"425.0\" y=\"72\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"start\">troca: y = x²</text><text x=\"425.0\" y=\"94\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"start\">y² − 5y + 4 = 0</text><text x=\"425.0\" y=\"116\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"start\">y = 1  ou  y = 4</text><text x=\"425.0\" y=\"148\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">volta para x:</text><text x=\"425.0\" y=\"170\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">x² = 1 → x = ±1</text><text x=\"425.0\" y=\"192\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">x² = 4 → x = ±2</text><text x=\"425.0\" y=\"230\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">4 raízes reais: os pontos</text><text x=\"425.0\" y=\"250\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">dourados no eixo x.</text></svg>",
+     "leg": "O gráfico de f(x) = x⁴ − 5x² + 4 corta o eixo x em −2, −1, 1 e 2: com y = x², a equação vira y² − 5y + 4 = 0, de raízes 1 e 4."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre equações do 2º grau"
+    },
+    {
+     "tipo": "livro",
+     "t": "Bianchini, E. Matemática Bianchini, 9º ano, Moderna, capítulo sobre equações do 2º grau"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 9º ano, Atual, capítulo sobre equação do 2º grau"
+    }
+   ],
+   "le": "Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre equações do 2º grau.",
+   "video": "",
+   "missao": {
+    "gancho": {
+     "h": "A equação de grau 4",
+     "p": "A equação \\(x^{4} - 13x^{2} + 36 = 0\\) tem x elevado à quarta. Parece que precisa de uma fórmula nova, mas não precisa: é uma equação do 2º grau disfarçada.",
+     "palpite": {
+      "q": "Quantos números reais resolvem essa equação?",
+      "alts": [
+       "Nenhum",
+       "Dois",
+       "Quatro",
+       "Treze"
+      ],
+      "c": 2,
+      "rev": "Com \\(y = x^{2}\\), ela vira \\(y^{2} - 13y + 36 = 0\\), com \\(y = 4\\) ou \\(y = 9\\). Voltando para x: \\(x = \\pm 2\\) ou \\(x = \\pm 3\\). São quatro raízes: −3, −2, 2 e 3."
+     }
+    },
+    "sabia": "Existem fórmulas gerais para equações de 3º e de 4º grau, publicadas por Girolamo Cardano em 1545. Para o 5º grau em diante, Niels Abel e Évariste Galois mostraram, no século XIX, que não existe fórmula geral com radicais.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Em \\(x^{4} - 13x^{2} + 36 = 0\\), que troca transforma a equação numa do 2º grau?",
+      "alts": [
+       "\\(y = x^{4}\\)",
+       "\\(y = x^{2}\\)",
+       "\\(y = 13x\\)",
+       "\\(y = x + 36\\)"
+      ],
+      "c": 1,
+      "com": "Como \\(x^{4} = (x^{2})^{2}\\), chamando \\(x^{2}\\) de y fica \\(y^{2} - 13y + 36 = 0\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Numa biquadrada, deu \\(y = x^{2} = 25\\). Qual é a raiz negativa?",
+      "r": -5,
+      "com": "\\(x^{2} = 25\\) dá \\(x = 5\\) ou \\(x = -5\\). Esquecer o \\(\\pm\\) é perder metade das raízes."
+     },
+     {
+      "apos": 2,
+      "tipo": "vf",
+      "q": "Em \\(\\sqrt{x + 7} = x - 5\\), o valor \\(x = 2\\) é solução.",
+      "v": false,
+      "com": "\\(\\sqrt{9} = 3\\), mas \\(2 - 5 = -3\\). O 2 aparece na conta, mas é uma raiz estranha."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Que valor de x é proibido em \\(\\frac{4}{x - 7} = 1\\)?",
+      "r": 7,
+      "com": "Com \\(x = 7\\), o denominador vale zero. Essa é a condição de existência."
+     },
+     {
+      "apos": 4,
+      "tipo": "escolha",
+      "q": "Em \\(x - 5\\sqrt{x} + 6 = 0\\), fazendo \\(y = \\sqrt{x}\\), a equação vira:",
+      "alts": [
+       "\\(y - 5y + 6 = 0\\)",
+       "\\(y^{2} - 5y + 6 = 0\\)",
+       "\\(y^{2} - 5\\sqrt{y} + 6 = 0\\)",
+       "\\(y^{4} - 5y + 6 = 0\\)"
+      ],
+      "c": 1,
+      "com": "Como \\(x = (\\sqrt{x})^{2} = y^{2}\\), fica \\(y^{2} - 5y + 6 = 0\\), com y = 2 ou 3, e então x = 4 ou 9."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": 1,
+        "b": -5,
+        "c": 4
+       },
+       "faixas": {
+        "a": [
+         -2,
+         2,
+         0.25
+        ],
+        "b": [
+         -6,
+         6,
+         0.5
+        ],
+        "c": [
+         -5,
+         5,
+         0.5
+        ]
+       },
+       "ini": {
+        "a": 1,
+        "b": 0,
+        "c": 0
+       },
+       "xr": [
+        -1,
+        6
+       ],
+       "yr": [
+        -3,
+        6
+       ]
+      },
+      "missao": "Monte a parábola da equação trocada de \\(x^{4} - 5x^{2} + 4 = 0\\): a = 1, b = −5, c = 4.",
+      "dica": "Com \\(y = x^{2}\\), a equação vira \\(y^{2} - 5y + 4 = 0\\).",
+      "fim": "A curva corta o eixo em 1 e 4: esses são os valores de \\(x^{2}\\). Voltando, \\(x = \\pm 1\\) e \\(x = \\pm 2\\)."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -5,
+       "max": 5,
+       "passo": 1,
+       "marcas": 1,
+       "alvo": -3,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até a única solução de \\(\\frac{x^{2}}{x - 3} = \\frac{9}{x - 3}\\).",
+      "dica": "\\(x^{2} = 9\\) dá 3 ou −3, mas um deles zera o denominador.",
+      "fim": "\\(x = 3\\) é proibido (denominador zero). Sobra \\(x = -3\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Qual é a raiz positiva de \\(x^{4} = 81\\)?",
+      "r": 3,
+      "com": "\\(x^{2} = 9\\) (o \\(-9\\) não serve), então \\(x = \\pm 3\\). A positiva é 3."
+     },
+     {
+      "tipo": "vf",
+      "q": "Uma equação biquadrada pode ter exatamente 3 raízes reais.",
+      "v": true,
+      "com": "Acontece quando um dos y é zero: \\(x^{4} - 9x^{2} = 0\\) tem raízes 0, 3 e −3."
+     },
+     {
+      "tipo": "escolha",
+      "q": "As soluções de \\(\\sqrt{x + 2} = x\\) são:",
+      "alts": [
+       "2 e −1",
+       "só 2",
+       "só −1",
+       "nenhuma"
+      ],
+      "c": 1,
+      "com": "Elevando: \\(x^{2} - x - 2 = 0\\), raízes 2 e −1. Conferindo, \\(\\sqrt{1} = 1 \\ne -1\\): só o 2 serve."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene o roteiro da equação irracional:",
+      "itens": [
+       "isolar a raiz",
+       "elevar os dois lados ao quadrado",
+       "resolver a equação do 2º grau",
+       "conferir na equação original"
+      ],
+      "com": "Conferir é obrigatório: elevar ao quadrado pode criar raízes estranhas."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada equação à troca que resolve.",
+      "pares": [
+       [
+        "\\(x^{4} - 5x^{2} + 4 = 0\\)",
+        "\\(y = x^{2}\\)"
+       ],
+       [
+        "\\(x - 5\\sqrt{x} + 6 = 0\\)",
+        "\\(y = \\sqrt{x}\\)"
+       ],
+       [
+        "\\((x^{2} + x)^{2} - 8(x^{2} + x) + 12 = 0\\)",
+        "\\(y = x^{2} + x\\)"
+       ]
+      ],
+      "com": "Procure a expressão que se repete e chame-a de y."
+     },
+     {
+      "tipo": "numero",
+      "q": "Resolva \\(x + \\frac{6}{x} = 5\\). Qual é a maior solução?",
+      "r": 3,
+      "com": "Multiplicando por x: \\(x^{2} - 5x + 6 = 0\\), com raízes 2 e 3. As duas servem; a maior é 3."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "escolha",
+     "q": "Qual destas equações é biquadrada?",
+     "alts": [
+      "\\(x^4 - 5x^2 + 4 = 0\\)",
+      "\\(x^3 - 5x + 4 = 0\\)",
+      "\\(x^4 - 5x^3 = 0\\)",
+      "\\(x^2 - 5x + 4 = 0\\)"
+     ],
+     "c": 0,
+     "com": "Biquadrada só tem \\(x^4\\), \\(x^2\\) e o termo sem x. A troca \\(y = x^2\\) a transforma numa do 2º grau."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Troque \\(y = x^2\\) em \\(x^4 - 10x^2 + 9 = 0\\).",
+     "txt": "\\(y^2 -\\) [] \\(y +\\) [] \\(= 0\\)",
+     "tiles": [
+      "10",
+      "9",
+      "4",
+      "1",
+      "100"
+     ],
+     "r": [
+      "10",
+      "9"
+     ],
+     "com": "\\(x^4\\) vira \\(y^2\\) e \\(x^2\\) vira \\(y\\): \\(y^2 - 10y + 9 = 0\\)."
+    },
+    {
+     "tipo": "numero",
+     "q": "Em \\(y^2 - 10y + 9 = 0\\), qual é a maior raiz y?",
+     "r": 9,
+     "com": "Soma 10 e produto 9: as raízes são 1 e 9."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte as soluções de \\(x^2 = 9\\).",
+     "tiles": [
+      "x",
+      "=",
+      "±",
+      "3",
+      "9",
+      "−",
+      "81"
+     ],
+     "r": [
+      "x",
+      "=",
+      "±",
+      "3"
+     ],
+     "com": "\\(3^2 = 9\\) e \\((-3)^2 = 9\\): por isso \\(x = \\pm 3\\)."
+    },
+    {
+     "tipo": "reta",
+     "q": "Leve o ponto até a solução de \\(\\sqrt{x + 1} = 3\\).",
+     "min": -5,
+     "max": 10,
+     "passo": 1,
+     "marcas": 1,
+     "ini": 0,
+     "r": 8,
+     "com": "Elevando ao quadrado: \\(x + 1 = 9\\), então \\(x = 8\\). Confira: \\(\\sqrt{9} = 3\\)."
+    },
+    {
+     "tipo": "vf",
+     "q": "Em \\(\\sqrt{2x + 3} = x\\), o valor \\(x = -1\\) é solução.",
+     "v": false,
+     "com": "\\(\\sqrt{2\\cdot(-1) + 3} = \\sqrt{1} = 1\\), e não \\(-1\\). É uma raiz estranha, que surgiu ao elevar ao quadrado."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue cada equação à troca de variável.",
+     "pares": [
+      [
+       "\\(x^4 - 5x^2 + 4 = 0\\)",
+       "\\(y = x^2\\)"
+      ],
+      [
+       "\\(x - 5\\sqrt{x} + 6 = 0\\)",
+       "\\(y = \\sqrt{x}\\)"
+      ],
+      [
+       "\\((x^2 - 2x)^2 - 11(x^2 - 2x) + 24 = 0\\)",
+       "\\(y = x^2 - 2x\\)"
+      ]
+     ],
+     "com": "A nova variável é sempre a expressão que se repete."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Ordene o roteiro da equação fracionária:",
+     "itens": [
+      "anotar o denominador ≠ 0",
+      "multiplicar pelo MMC",
+      "resolver a equação do 2º grau",
+      "descartar o que zera o denominador"
+     ],
+     "com": "A condição de existência vem antes da conta e decide quais raízes ficam."
+    },
+    {
+     "tipo": "numero",
+     "q": "Em \\(\\frac{x^2}{x - 3} = \\frac{9}{x - 3}\\), qual é a única solução?",
+     "r": -3,
+     "com": "\\(x^2 = 9\\) dá 3 ou \\(-3\\), mas \\(x = 3\\) zera o denominador. Sobra \\(-3\\)."
     }
    ]
   }

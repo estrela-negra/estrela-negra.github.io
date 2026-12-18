@@ -6,7 +6,7 @@
    "t": "Conceito de função, domínio e imagem",
    "tema": "Funções",
    "min": 18,
-   "intro": "Sempre que uma quantidade depende de outra, como o preço da corrida de aplicativo depende da distância, existe uma função por trás. Esta aula mostra o que faz uma relação ser função e como achar seu domínio e sua imagem.",
+   "intro": "Sempre que uma quantidade depende de outra, como o preço da corrida de aplicativo depende da distância, existe uma função por trás. Este conteúdo mostra o que faz uma relação ser função e como achar seu domínio e sua imagem.",
    "secoes": [
     {
      "h": "A ideia: uma entrada, uma saída",
@@ -23,7 +23,8 @@
       "O <b>domínio</b> \\(D(f)\\) é o conjunto de todas as entradas permitidas. O <b>contradomínio</b> é o conjunto \\(B\\) onde as saídas podem cair. A <b>imagem</b> \\(\\operatorname{Im}(f)\\) é o conjunto das saídas que realmente aparecem. A imagem sempre fica dentro do contradomínio, mas pode ser menor que ele.",
       "Veja a figura: \\(A = \\{1, 2, 3\\}\\), \\(B = \\{2, 4, 6, 8\\}\\) e \\(f(x) = 2x\\). As imagens são \\(f(1) = 2\\), \\(f(2) = 4\\) e \\(f(3) = 6\\). Então \\(\\operatorname{Im}(f) = \\{2, 4, 6\\}\\). O 8 está no contradomínio, mas ninguém chega nele. No diagrama da direita, o 2 manda flechas para dois lugares e o 3 não manda nenhuma: não é função.",
       "Quando a função é dada só pela fórmula, sem dizer o domínio, combinamos que o domínio é o <b>maior conjunto de números reais</b> em que a conta faz sentido. Na prática, você procura duas proibições: <ul><li>divisão por zero: o denominador não pode ser 0;</li><li>raiz quadrada (ou de índice par) de número negativo: o radicando tem que ser maior ou igual a 0.</li></ul>",
-      "Por exemplo, em \\(f(x) = \\frac{5}{x-3}\\) o denominador zera em \\(x = 3\\), logo \\(D(f) = \\mathbb{R}\\setminus\\{3\\}\\). Em \\(g(x) = \\sqrt{x-4}\\) precisamos de \\(x - 4 \\ge 0\\), ou seja, \\(x \\ge 4\\), logo \\(D(g) = [4, +\\infty)\\)."
+      "Por exemplo, em \\(f(x) = \\frac{5}{x-3}\\) o denominador zera em \\(x = 3\\), logo \\(D(f) = \\mathbb{R}\\setminus\\{3\\}\\). Em \\(g(x) = \\sqrt{x-4}\\) precisamos de \\(x - 4 \\ge 0\\), ou seja, \\(x \\ge 4\\), logo \\(D(g) = [4, +\\infty)\\).",
+      "Duas variações aparecem muito. Se a raiz está <b>no denominador</b>, as duas proibições se juntam: em \\(f(x) = \\frac{1}{\\sqrt{x-1}}\\), o radicando precisa ser maior ou igual a zero e o denominador não pode zerar, então sobra \\(x - 1 \\gt 0\\), ou seja, \\(x \\gt 1\\). Já a raiz de índice <b>ímpar</b> aceita número negativo: \\(\\sqrt[3]{-8} = -2\\). Por isso \\(h(x) = \\sqrt[3]{x-5}\\) tem domínio \\(\\mathbb{R}\\), sem restrição nenhuma."
      ]
     },
     {
@@ -31,7 +32,8 @@
      "p": [
       "Calcular \\(f(a)\\) é trocar o \\(x\\) por \\(a\\) em todo lugar da fórmula. Se \\(f(x) = x^2 - 3x + 1\\), então \\(f(2) = 4 - 6 + 1 = -1\\) e \\(f(-1) = 1 + 3 + 1 = 5\\). Cuidado com o sinal: \\((-1)^2 = 1\\), e o parêntese é obrigatório quando o número é negativo.",
       "O caminho inverso também aparece muito: “para qual \\(x\\) vale \\(f(x) = 7\\)?”. Aí você monta uma equação. Com \\(f(x) = 2x + 3\\), fazemos \\(2x + 3 = 7\\), logo \\(x = 2\\). Dizemos que 2 é a pré-imagem (ou o valor de \\(x\\)) cuja imagem é 7.",
-      "Também dá para trocar \\(x\\) por uma expressão inteira. Com \\(f(x) = 2x + 3\\), temos \\(f(a+1) = 2(a+1) + 3 = 2a + 5\\). Essa ideia de “substituir tudo” vai voltar na aula de função composta."
+      "Também dá para trocar \\(x\\) por uma expressão inteira. Com \\(f(x) = 2x + 3\\), temos \\(f(a+1) = 2(a+1) + 3 = 2a + 5\\). Essa ideia de “substituir tudo” vai voltar no conteúdo de função composta.",
+      "Um tipo de questão que mistura as duas ideias: “se \\(f(x) = 3x - 2\\), calcule \\(f(f(2))\\)”. Faça de dentro para fora: \\(f(2) = 4\\) e depois \\(f(4) = 10\\). Não existe atalho, e tentar fazer tudo de cabeça é onde o sinal se perde. Escreva cada passo numa linha."
      ]
     },
     {
@@ -39,7 +41,24 @@
      "p": [
       "Uma conta de luz típica tem uma parte fixa e uma parte que depende do consumo. Se a tarifa é R$ 0,80 por kWh e há uma taxa fixa de R$ 15,00, o valor é \\(C(x) = 15 + 0{,}8x\\), com \\(x\\) em kWh. O domínio faz sentido só para \\(x \\ge 0\\), porque não existe consumo negativo. Isso mostra que o contexto também restringe o domínio, não só a fórmula.",
       "Outro caso: a área de um quadrado em função do lado, \\(A(\\ell) = \\ell^2\\). Pela fórmula, qualquer real serviria, mas lado de quadrado tem que ser positivo. Então o domínio do problema é \\(\\ell \\gt 0\\) e a imagem também é \\((0, +\\infty)\\).",
-      "Resumindo o método para qualquer exercício: primeiro confirme que cada entrada tem uma só saída; depois ache o domínio olhando denominadores, raízes e o contexto; por fim, descubra a imagem vendo quais valores de \\(y\\) realmente aparecem, de preferência com a ajuda de um gráfico, que é o assunto da próxima aula."
+      "Resumindo o método para qualquer exercício: primeiro confirme que cada entrada tem uma só saída; depois ache o domínio olhando denominadores, raízes e o contexto; por fim, descubra a imagem vendo quais valores de \\(y\\) realmente aparecem, de preferência com a ajuda de um gráfico, que é o assunto do próximo conteúdo."
+     ]
+    },
+    {
+     "h": "Casos que a prova cobra: várias restrições, funções por partes e igualdade",
+     "p": [
+      "Quando a fórmula tem mais de uma restrição, o domínio é a <b>interseção</b> de todas elas: o \\(x\\) precisa passar em todos os testes ao mesmo tempo. Em \\(f(x) = \\sqrt{x+3} + \\frac{1}{x-2}\\), a raiz pede \\(x \\ge -3\\) e a fração pede \\(x \\ne 2\\). Juntando, \\(D(f) = [-3, 2) \\cup (2, +\\infty)\\). Um jeito seguro é desenhar cada condição numa reta, uma embaixo da outra, e ficar só com o trecho que sobrevive em todas.",
+      "Muitas funções do dia a dia são <b>definidas por partes</b>: a regra muda conforme a faixa de \\(x\\). Um estacionamento que cobra R$ 10,00 até 2 horas e R$ 4,00 por hora a mais segue \\(P(t) = 10\\) para \\(0 \\lt t \\le 2\\) e \\(P(t) = 10 + 4(t-2)\\) para \\(t \\gt 2\\). Para calcular, primeiro descubra em qual faixa o \\(x\\) cai, depois use a fórmula daquela faixa. Com \\(t = 5\\): \\(P(5) = 10 + 4 \\cdot 3 = 22\\) reais. Conta de água, imposto de renda e frete por peso funcionam do mesmo jeito.",
+      "Outra pergunta clássica: duas funções são iguais? Elas são iguais quando têm <b>o mesmo domínio</b>, o mesmo contradomínio e a mesma regra. Por isso \\(f(x) = x\\) e \\(g(x) = \\frac{x^2}{x}\\) <b>não</b> são iguais: a fórmula de \\(g\\) simplifica para \\(x\\), mas \\(g\\) não existe em \\(x = 0\\), e \\(f\\) existe. O gráfico de \\(g\\) é a reta \\(y = x\\) com um “furo” na origem.",
+      "Por fim, a prova também dá a relação como um conjunto de pares. Em \\(R = \\{(1, 2), (2, 5), (1, 7)\\}\\), o 1 aparece com duas saídas, 2 e 7: não é função. Já \\(S = \\{(1, 4), (2, 4), (3, 9)\\}\\) é função, porque cada primeiro elemento aparece uma vez só. A pergunta é sempre a mesma: alguma entrada tem duas saídas?"
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, função quase nunca aparece com esse nome: vem como uma tarifa, um plano, uma tabela de preços ou uma conta de consumo, e a questão pede para montar a lei ou calcular um valor. Nos vestibulares tradicionais (FUVEST, UNICAMP, UNESP) e nas escolas militares, aparecem também o domínio de expressões com raiz e fração, o cálculo de \\(f(f(x))\\) e funções definidas por partes.",
+      "As pegadinhas mais comuns são: esquecer uma das restrições do domínio (fica só com a raiz e esquece o denominador), deixar \\(\\ge\\) quando a raiz está no denominador (o certo é \\(\\gt\\)), confundir imagem com contradomínio e ignorar a restrição do contexto (quantidade de pães é natural; tempo e distância não são negativos). Hábito que evita erro: antes de resolver, liste todas as condições, uma por linha, e no fim teste um número da sua resposta na fórmula original.",
+      "<b>Resumo para revisar</b>: função = cada entrada tem exatamente uma saída. Domínio = entradas permitidas; contradomínio = onde as saídas podem cair; imagem = saídas que de fato aparecem. Denominador \\(\\ne 0\\); radicando de índice par \\(\\ge 0\\); raiz no denominador \\(\\gt 0\\); raiz de índice ímpar não restringe. Várias condições: interseção. Função por partes: ache a faixa, depois use a fórmula dela. Funções iguais: mesma regra e mesmo domínio."
      ]
     }
    ],
@@ -55,12 +74,20 @@
     {
      "f": "\\[f(x)=\\frac{p(x)}{q(x)}\\ \\Rightarrow\\ q(x)\\ne 0,\\qquad f(x)=\\sqrt{r(x)}\\ \\Rightarrow\\ r(x)\\ge 0\\]",
      "d": "as duas restrições que definem o domínio na maioria dos exercícios"
+    },
+    {
+     "f": "\\[f(x)=\\frac{1}{\\sqrt{r(x)}}\\ \\Rightarrow\\ r(x)\\gt 0\\]",
+     "d": "raiz no denominador: o radicando precisa ser estritamente positivo"
+    },
+    {
+     "f": "\\[f(x)=\\begin{cases}g(x),& x\\lt a\\\\ h(x),& x\\ge a\\end{cases}\\]",
+     "d": "função definida por partes: primeiro veja a faixa de \\(x\\), depois use a fórmula dela"
     }
    ],
    "exemplos": [
     {
      "q": "Dada \\(f(x) = 3x - 5\\), calcule \\(f(0)\\), \\(f(2)\\) e \\(f(-1)\\).",
-     "r": "Troque \\(x\\) pelo número. \\(f(0) = 3\\cdot 0 - 5 = -5\\). \\(f(2) = 6 - 5 = 1\\). \\(f(-1) = -3 - 5 = -8\\)."
+     "r": "Passo 1: troque \\(x\\) por 0: \\(f(0) = 3\\cdot 0 - 5 = -5\\). Passo 2: \\(f(2) = 3\\cdot 2 - 5 = 1\\). Passo 3: com negativo, use parênteses: \\(f(-1) = 3\\cdot(-1) - 5 = -8\\). Conferência: a função é crescente, e de fato \\(-8 \\lt -5 \\lt 1\\)."
     },
     {
      "q": "Determine o domínio de \\(f(x) = \\frac{x+1}{x^2-9}\\).",
@@ -74,7 +101,8 @@
    "erros": [
     "Achar que imagem e contradomínio são a mesma coisa. O contradomínio é onde as saídas <i>podem</i> cair; a imagem é onde elas <i>caem de fato</i>.",
     "Esquecer o parêntese ao substituir número negativo: \\(f(x) = x^2\\) com \\(x = -3\\) dá \\((-3)^2 = 9\\), não \\(-9\\).",
-    "Achar que não é função quando duas entradas têm a mesma saída. Isso é permitido; proibido é uma entrada ter duas saídas."
+    "Achar que não é função quando duas entradas têm a mesma saída. Isso é permitido; proibido é uma entrada ter duas saídas.",
+    "Deixar \\(\\ge\\) quando a raiz está no denominador. Em \\(\\frac{1}{\\sqrt{x-1}}\\), \\(x = 1\\) zera o denominador; o domínio é \\(x \\gt 1\\), não \\(x \\ge 1\\)."
    ],
    "exercicios": [
     {
@@ -157,6 +185,46 @@
       ],
       "u": "m³",
       "dica": "consumo em m³"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para \\(f(x) = 5x - 2\\), calcule \\(f(4)\\).",
+     "r": "\\(f(4) = 5\\cdot 4 - 2 = 18\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       18
+      ],
+      "u": "",
+      "dica": "valor de f(4)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Considere \\(f(x) = 3x + 1\\) para \\(x \\lt 2\\) e \\(f(x) = x^2 - 1\\) para \\(x \\ge 2\\). Calcule \\(f(1) + f(3)\\).",
+     "r": "\\(x = 1\\) está na primeira faixa: \\(f(1) = 4\\). \\(x = 3\\) está na segunda: \\(f(3) = 9 - 1 = 8\\). Soma: \\(12\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       12
+      ],
+      "u": "",
+      "dica": "valor da soma"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Um estacionamento cobra R$ 12,00 pelas duas primeiras horas e R$ 5,00 por hora adicional, só em horas inteiras. Quanto paga quem fica 5 horas? Quem tem R$ 40,00 pode ficar, no máximo, quantas horas?",
+     "r": "\\(P(t) = 12 + 5(t - 2)\\) para \\(t \\ge 2\\). \\(P(5) = 12 + 15 = 27\\) reais. Com R$ 40,00: \\(12 + 5k \\le 40 \\Rightarrow k \\le 5{,}6\\), então no máximo 5 horas adicionais, ou seja, 7 horas (que custam R$ 37,00; 8 horas custariam R$ 42,00).",
+     "gab": {
+      "t": "num",
+      "v": [
+       27,
+       7
+      ],
+      "u": "",
+      "dica": "valor (R$) e horas; sep. por ;"
      }
     }
    ],
@@ -244,19 +312,23 @@
      "v": "\\(x \\ge a\\)"
     }
    ],
-   "le": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, capítulo sobre noção de função.",
+   "le": "Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulos sobre relações e funções.",
    "refs": [
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, Saraiva, capítulo sobre noção de função, domínio e imagem"
+     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulos sobre relações e funções (domínio, imagem e funções definidas por partes)"
     },
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 1, Ática, capítulo sobre funções"
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 1, Saraiva, capítulo sobre noção de função, domínio e imagem"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulo sobre relações e funções"
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 1, Ática, capítulo sobre funções"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulo sobre noção de função"
     }
    ],
    "video": "",
@@ -551,7 +623,8 @@
       "O gráfico de uma função \\(f\\) é o conjunto de todos os pontos \\((x, f(x))\\) no plano cartesiano. O eixo horizontal guarda as entradas \\(x\\); o vertical, as saídas \\(y\\). Cada linha de uma tabela vira um ponto, e quando a função vale para todos os reais do intervalo, ligamos os pontos numa curva.",
       "Para construir um gráfico à mão: escolha alguns valores de \\(x\\), calcule \\(f(x)\\), marque os pontos e observe o formato. Com \\(f(x) = 2x - 1\\): \\(f(0) = -1\\), \\(f(1) = 1\\), \\(f(2) = 3\\). Os pontos \\((0, -1)\\), \\((1, 1)\\) e \\((2, 3)\\) ficam alinhados, e a reta que passa por eles é o gráfico.",
       "Existe um teste rápido para saber se um desenho é gráfico de função: o <b>teste da reta vertical</b>. Se alguma reta vertical corta o desenho em dois ou mais pontos, então um mesmo \\(x\\) teria duas saídas, e não é função. Um círculo, por exemplo, falha no teste.",
-      "Repare que o gráfico guarda toda a informação da função. Uma tabela mostra só alguns valores; o gráfico mostra o comportamento entre eles. Por isso, quando você tem só a fórmula, vale a pena calcular uns cinco ou seis pontos espalhados, inclusive com \\(x\\) negativo e \\(x = 0\\), antes de desenhar. Pontos de menos podem esconder uma curva ou uma virada."
+      "Repare que o gráfico guarda toda a informação da função. Uma tabela mostra só alguns valores; o gráfico mostra o comportamento entre eles. Por isso, quando você tem só a fórmula, vale a pena calcular uns cinco ou seis pontos espalhados, inclusive com \\(x\\) negativo e \\(x = 0\\), antes de desenhar. Pontos de menos podem esconder uma curva ou uma virada.",
+      "Nos gráficos de prova, repare também nas <b>bolinhas</b>. Bolinha cheia na ponta de um trecho quer dizer que aquele ponto pertence ao gráfico; bolinha vazia quer dizer que não pertence. Em funções por partes, é a bolinha que diz qual fórmula vale exatamente no ponto de troca."
      ]
     },
     {
@@ -578,6 +651,23 @@
       "Outra leitura comum é a <b>taxa média de variação</b>: quanto a função muda, em média, por unidade de \\(x\\). Entre 6h e 12h, a temperatura passou de 13 °C para 25 °C, ou seja, subiu \\(12\\) °C em \\(6\\) horas, uma taxa de \\(2\\) °C por hora. Essa ideia vai virar a inclinação da reta na função afim.",
       "Por fim, desconfie da escala. Um eixo vertical que começa em 10, e não em 0, exagera as diferenças. Antes de concluir “dobrou”, leia os números dos eixos. Ler gráfico bem é metade matemática, metade atenção."
      ]
+    },
+    {
+     "h": "Casos que a prova cobra: deslocamentos, simetrias e número de soluções",
+     "p": [
+      "Conhecendo o gráfico de \\(f\\), dá para desenhar várias funções parecidas sem fazer tabela. Somar uma constante <b>fora</b> sobe ou desce: \\(f(x) + 2\\) é o mesmo desenho 2 unidades acima. Mexer <b>dentro</b> desloca na horizontal, com o sinal “ao contrário”: \\(f(x - 3)\\) anda 3 unidades para a <b>direita</b>. Assim, \\(g(x) = (x - 3)^2 + 2\\) é a parábola \\(y = x^2\\) com o vértice levado de \\((0, 0)\\) para \\((3, 2)\\). Conferindo: \\(g(3) = 0 + 2 = 2\\).",
+      "Trocar o sinal também tem leitura geométrica. \\(-f(x)\\) espelha o gráfico no eixo \\(x\\) (o que estava em cima vai para baixo); \\(f(-x)\\) espelha no eixo \\(y\\) (esquerda vira direita). Quando o espelho no eixo \\(y\\) não muda nada, isto é, \\(f(-x) = f(x)\\) para todo \\(x\\), a função é <b>par</b>: é o caso de \\(x^2\\) e \\(|x|\\). Quando \\(f(-x) = -f(x)\\), a função é <b>ímpar</b> e o gráfico é simétrico em relação à origem: é o caso de \\(x\\), \\(x^3\\) e da função \\(\\tfrac{1}{4}(x^3 - 9x)\\) da figura, em que \\(f(1) = -2\\) e \\(f(-1) = 2\\).",
+      "O gráfico também conta quantas soluções uma equação tem. As soluções de \\(f(x) = k\\) são as abscissas dos pontos em que a reta horizontal \\(y = k\\) corta o gráfico. No gráfico da temperatura, a reta \\(y = 20\\) corta a curva duas vezes (uma subindo, de manhã, e outra descendo, à noite), então a temperatura foi exatamente 20 °C em dois momentos do dia. Já \\(y = 28\\) toca só no máximo, às 15h, e \\(y = 30\\) não corta nunca.",
+      "Quando a questão dá só alguns pontos e pede um valor no meio, a saída costuma ser supor variação linear entre eles (interpolação). Se às 9h fazia 18 °C e às 12h fazia 25 °C, a temperatura subiu \\(\\frac{7}{3} \\approx 2{,}3\\) °C por hora; às 10h, a estimativa é \\(18 + 2{,}3 \\approx 20{,}3\\) °C. É uma aproximação: a curva real pode não ser reta, e a questão precisa dizer que vale supor isso."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Gráfico é dos assuntos que mais aparecem no ENEM, quase sempre com dados reais: consumo de energia, nível de um reservatório, velocidade de um carro, população, preço ao longo dos meses. As perguntas pedem o intervalo em que algo cresceu, o ponto de máximo, a variação ou a taxa média entre dois instantes, ou qual gráfico representa uma situação descrita em texto. FUVEST, UNICAMP, UNESP e escolas militares cobram ainda deslocamentos de gráficos, funções pares e ímpares e o número de soluções de \\(f(x) = k\\).",
+      "As pegadinhas mais comuns: eixo vertical que não começa no zero (as barras parecem dobrar sem dobrar), responder o \\(y\\) quando a pergunta é “quando” (que pede o \\(x\\)), ler crescimento da direita para a esquerda, ignorar bolinha vazia e trocar o sentido do deslocamento em \\(f(x - 3)\\). Hábito que evita erro: antes de responder, marque no gráfico os pontos que a pergunta cita e escreva cada um como par \\((x, y)\\), com as unidades dos eixos.",
+      "<b>Resumo para revisar</b>: o gráfico é o conjunto dos pontos \\((x, f(x))\\). Teste da reta vertical: dois cortes, não é função. Zero = onde corta o eixo \\(x\\); \\(f(0)\\) = onde corta o eixo \\(y\\). Crescente: \\(x_1 \\lt x_2 \\Rightarrow f(x_1) \\lt f(x_2)\\), lendo da esquerda para a direita. Taxa média = \\(\\frac{f(b) - f(a)}{b - a}\\). \\(f(x) + k\\) sobe \\(k\\); \\(f(x - h)\\) anda \\(h\\) para a direita. Par: \\(f(-x) = f(x)\\); ímpar: \\(f(-x) = -f(x)\\). Soluções de \\(f(x) = k\\): cortes com a reta \\(y = k\\)."
+     ]
     }
    ],
    "formulas": [
@@ -592,12 +682,20 @@
     {
      "f": "\\[\\text{taxa média}=\\frac{f(b)-f(a)}{b-a}\\]",
      "d": "quanto a função varia, em média, por unidade de x entre a e b"
+    },
+    {
+     "f": "\\[y=f(x-h)+k\\]",
+     "d": "o gráfico de \\(f\\) deslocado \\(h\\) para a direita e \\(k\\) para cima"
+    },
+    {
+     "f": "\\[\\text{par: } f(-x)=f(x)\\qquad \\text{ímpar: } f(-x)=-f(x)\\]",
+     "d": "simetria em relação ao eixo \\(y\\) (par) e à origem (ímpar)"
     }
    ],
    "exemplos": [
     {
      "q": "Use a tabela de temperatura (0h: 16, 3h: 14, 6h: 13, 9h: 18, 12h: 25, 15h: 28, 18h: 23, 21h: 19, 24h: 17, em °C). Qual a variação entre 3h e 12h?",
-     "r": "Variação = final − inicial \\(= 25 - 14 = 11\\) °C. A temperatura subiu 11 °C."
+     "r": "Passo 1: leia os dois valores na tabela: \\(T(3) = 14\\) °C e \\(T(12) = 25\\) °C. Passo 2: variação = final − inicial \\(= 25 - 14 = 11\\) °C. Passo 3: o sinal positivo diz que a temperatura subiu. Conferência: no gráfico, o ponto das 12h está mais alto que o das 3h."
     },
     {
      "q": "Com os mesmos dados, ache a taxa média de variação entre 15h e 21h.",
@@ -611,7 +709,8 @@
    "erros": [
     "Ler o gráfico da direita para a esquerda. Crescente e decrescente são sempre decididos andando no sentido em que \\(x\\) aumenta.",
     "Confundir o valor de \\(y\\) com o de \\(x\\) ao responder “quando”: “quando foi o máximo” pede o \\(x\\) (15h); “qual o máximo” pede o \\(y\\) (28 °C).",
-    "Ignorar que o eixo vertical não começa em zero e concluir que uma grandeza dobrou ou triplicou só pela altura do desenho."
+    "Ignorar que o eixo vertical não começa em zero e concluir que uma grandeza dobrou ou triplicou só pela altura do desenho.",
+    "Trocar o sentido do deslocamento horizontal: \\(f(x - 3)\\) anda 3 unidades para a direita, não para a esquerda. Confira com um ponto: o que \\(f\\) fazia em \\(x = 0\\), \\(f(x - 3)\\) faz em \\(x = 3\\)."
    ],
    "exercicios": [
     {
@@ -688,6 +787,45 @@
       ],
       "u": "",
       "dica": "mês (número) e taxa em mil/mês, com ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Em que ponto o gráfico de \\(f(x) = 2x - 7\\) corta o eixo \\(y\\)? Dê a ordenada.",
+     "r": "No eixo \\(y\\), \\(x = 0\\): \\(f(0) = -7\\). O ponto é \\((0, -7)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -7
+      ],
+      "u": "",
+      "dica": "ordenada do ponto"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A função \\(f(x) = \\tfrac{1}{4}(x^3 - 9x)\\) é ímpar. Sabendo que \\(f(2) = -2{,}5\\), quanto vale \\(f(-2)\\)? Confira pela fórmula.",
+     "r": "Ímpar: \\(f(-2) = -f(2) = 2{,}5\\). Pela fórmula: \\(\\tfrac{1}{4}(-8 + 18) = \\tfrac{10}{4} = 2{,}5\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.5
+      ],
+      "u": "",
+      "dica": "valor de f(−2)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Use a tabela da temperatura (0h: 16, 3h: 14, 6h: 13, 9h: 18, 12h: 25, 15h: 28, 18h: 23, 21h: 19, 24h: 17, em °C) e suponha variação linear entre duas leituras seguidas. Um ventilador liga quando a temperatura sobe e passa de 20 °C e desliga quando ela volta a 20 °C. Por quantas horas, aproximadamente, ele fica ligado?",
+     "r": "Subida: de 18 para 25 °C entre 9h e 12h, \\(\\frac{7}{3}\\) °C por hora; faltam 2 °C, que levam \\(2 \\div \\frac{7}{3} = \\frac{6}{7} \\approx 0{,}86\\) h. Liga perto de 9,86 h. Descida: de 23 para 19 °C entre 18h e 21h, \\(\\frac{4}{3}\\) °C por hora; cair 3 °C leva \\(3 \\div \\frac{4}{3} = 2{,}25\\) h. Desliga às 20,25 h. Tempo ligado: \\(20{,}25 - 9{,}86 \\approx 10{,}4\\) horas (cerca de 10 h 24 min).",
+     "gab": {
+      "t": "num",
+      "v": [
+       10.39
+      ],
+      "u": "h",
+      "dica": "tempo em horas"
      }
     }
    ],
@@ -775,19 +913,23 @@
      "v": "Da menor à maior altura atingida (projeção no eixo y)."
     }
    ],
-   "le": "Dante, L. R. Matemática: contexto e aplicações, vol. 1, capítulo sobre gráficos de funções.",
+   "le": "Dante, Matemática: Contexto & Aplicações, vol. 1, capítulo sobre funções e seus gráficos.",
    "refs": [
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 1, Ática, capítulo sobre funções e seus gráficos"
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 1, Ática, capítulo sobre funções e seus gráficos"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, Saraiva, capítulo sobre função: gráfico, crescimento e sinal"
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 1, Saraiva, capítulo sobre função: gráfico, crescimento e sinal"
     },
     {
      "tipo": "livro",
-     "t": "Lima, E. L. et al. A Matemática do Ensino Médio, vol. 1, SBM, capítulo sobre funções"
+     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulo sobre funções (gráficos, funções pares e ímpares)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulo sobre gráficos de funções"
     }
    ],
    "video": "",
@@ -1109,7 +1251,8 @@
      "p": [
       "Como \\(a\\) é a mesma variação a cada passo, os pontos do gráfico sobem (ou descem) sempre na mesma proporção, e por isso ficam numa reta. Para desenhar, bastam dois pontos. O mais prático é usar \\(x = 0\\), que dá o ponto \\((0, b)\\) no eixo \\(y\\), e o zero da função.",
       "O <b>zero</b> (ou raiz) é o \\(x\\) em que \\(f(x) = 0\\): \\(ax + b = 0 \\Rightarrow x = -\\frac{b}{a}\\), para \\(a \\ne 0\\). Na figura, \\(f(x) = 2x + 1\\) corta o eixo \\(x\\) em \\(x = -\\tfrac{1}{2}\\) e o eixo \\(y\\) em \\(1\\). Já \\(g(x) = -x + 4\\) corta o eixo \\(x\\) em \\(4\\) e o eixo \\(y\\) em \\(4\\).",
-      "O número \\(a\\) se chama <b>taxa de variação</b> ou <b>coeficiente angular</b>. Dados dois pontos \\((x_1, y_1)\\) e \\((x_2, y_2)\\) da reta, \\(a = \\frac{y_2 - y_1}{x_2 - x_1}\\). O triângulo tracejado da figura mostra isso: andando 1 para a direita, \\(f\\) sobe 2, então \\(a = 2\\)."
+      "O número \\(a\\) se chama <b>taxa de variação</b> ou <b>coeficiente angular</b>. Dados dois pontos \\((x_1, y_1)\\) e \\((x_2, y_2)\\) da reta, \\(a = \\frac{y_2 - y_1}{x_2 - x_1}\\). O triângulo tracejado da figura mostra isso: andando 1 para a direita, \\(f\\) sobe 2, então \\(a = 2\\).",
+      "O coeficiente angular também tem leitura geométrica: \\(a = \\operatorname{tg}\\alpha\\), em que \\(\\alpha\\) é o ângulo que a reta faz com o eixo \\(x\\), medido no sentido anti-horário. Com \\(a = 1\\), a reta sobe a \\(45^\\circ\\); com \\(a = \\sqrt{3}\\), a \\(60^\\circ\\); com \\(a\\) negativo, o ângulo passa de \\(90^\\circ\\) e a reta desce."
      ]
     },
     {
@@ -1128,6 +1271,23 @@
       "Exemplo: um táxi cobra R$ 18,00 por 4 km e R$ 30,00 por 8 km. Então \\(a = \\frac{30 - 18}{8 - 4} = 3\\) reais por km. Usando \\((4, 18)\\): \\(18 = 3\\cdot 4 + b \\Rightarrow b = 6\\). A lei é \\(P(x) = 3x + 6\\): bandeirada de R$ 6,00 e R$ 3,00 por quilômetro. Conferindo: \\(P(8) = 24 + 6 = 30\\). Certo.",
       "Na física, a função afim aparece no movimento uniforme: \\(s(t) = s_0 + vt\\). A posição inicial \\(s_0\\) faz o papel de \\(b\\) e a velocidade \\(v\\), o de \\(a\\). Um ônibus que sai do km 20 a 60 km/h está em \\(s(2) = 20 + 120 = 140\\) km depois de 2 horas."
      ]
+    },
+    {
+     "h": "Casos que a prova cobra: proporção, leitura do gráfico e inequações",
+     "p": [
+      "Se a reta passa pela origem (\\(b = 0\\)), a função é <b>linear</b> e as grandezas são diretamente proporcionais: \\(\\frac{y}{x}\\) é constante e a regra de três funciona. Com \\(b \\ne 0\\), isso deixa de valer. Um táxi com bandeirada de R$ 6,00 e R$ 3,00 por km cobra R$ 18,00 por 4 km, mas R$ 30,00 por 8 km, e não R$ 36,00. Antes de usar regra de três numa questão, pergunte: zero de \\(x\\) dá zero de \\(y\\)?",
+      "Quando a questão dá o gráfico, leia dois pontos com coordenadas exatas (de preferência onde a reta cruza a malha) e aplique o roteiro. O ponto em que a reta corta o eixo \\(y\\) dá o \\(b\\) direto. Se o gráfico mostra um reservatório que tem 800 L em \\(t = 0\\) e 500 L em \\(t = 6\\) h, então \\(a = \\frac{500 - 800}{6} = -50\\) L/h e \\(V(t) = 800 - 50t\\); ele esvazia em \\(t = 16\\) h.",
+      "Comparar duas opções leva a uma <b>inequação do 1º grau</b>. Para saber quando o plano A (\\(30 + 0{,}5x\\)) fica mais barato que o B (\\(0{,}8x\\)), resolva \\(30 + 0{,}5x \\lt 0{,}8x\\): \\(30 \\lt 0{,}3x\\), logo \\(x \\gt 100\\) minutos. Resolve-se como equação, com uma regra a mais: multiplicar ou dividir por número <b>negativo</b> inverte o sinal da desigualdade. De \\(-2x \\gt 6\\) vem \\(x \\lt -3\\), e não \\(x \\gt -3\\).",
+      "Por fim, a função afim descreve qualquer crescimento ou queda <b>constante</b> por unidade de tempo: depreciação linear de um equipamento, conversão de escalas de temperatura (\\(F = 1{,}8C + 32\\)), alongamento de uma mola, posição no movimento uniforme. Se o enunciado diz “aumenta sempre a mesma quantidade por mês”, é afim; se diz “aumenta sempre a mesma <i>porcentagem</i>”, é exponencial, outro assunto."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, a função afim é campeã em questões de comparação: dois planos de celular, duas locadoras, duas formas de cobrança, e a pergunta é a partir de quanto uma opção fica melhor (o ponto em que as retas se cruzam). Também aparece em gráficos de reta para ler taxa e valor inicial, em depreciação e em conversão de unidades. FUVEST, UNICAMP, UNESP e escolas militares pedem a lei a partir de dois pontos, o estudo do sinal, o ponto de interseção e o coeficiente angular como inclinação.",
+      "As pegadinhas mais comuns: trocar \\(a\\) com \\(b\\), usar regra de três quando há taxa fixa, misturar unidades na taxa (preço por minuto com tempo em horas, R$ por 100 km com distância em km) e esquecer de inverter a desigualdade ao dividir por negativo. Hábito que evita erro: depois de achar a lei, confira com um segundo ponto do enunciado; se não bater, a lei está errada.",
+      "<b>Resumo para revisar</b>: \\(f(x) = ax + b\\); \\(b = f(0)\\) é onde a reta corta o eixo \\(y\\); \\(a\\) é a variação de \\(y\\) por unidade de \\(x\\). \\(a = \\frac{y_2 - y_1}{x_2 - x_1}\\) e \\(a = \\operatorname{tg}\\alpha\\). Zero: \\(x = -\\frac{b}{a}\\). \\(a \\gt 0\\) crescente, \\(a \\lt 0\\) decrescente; o sinal acompanha o de \\(a\\) depois do zero. Encontro de retas: \\(f(x) = g(x)\\); mesmo \\(a\\) e \\(b\\) diferente: paralelas. Só é proporcional se \\(b = 0\\). Dividiu por negativo, inverte a desigualdade."
+     ]
     }
    ],
    "formulas": [
@@ -1142,12 +1302,20 @@
     {
      "f": "\\[ax+b=0\\ \\Rightarrow\\ x=-\\frac{b}{a}\\quad(a\\ne 0)\\]",
      "d": "zero da função: onde a reta corta o eixo x"
+    },
+    {
+     "f": "\\[a=\\operatorname{tg}\\alpha\\]",
+     "d": "coeficiente angular como tangente do ângulo entre a reta e o eixo \\(x\\)"
+    },
+    {
+     "f": "\\[f(x)=g(x)\\ \\Rightarrow\\ \\text{ponto de encontro das retas}\\]",
+     "d": "onde duas opções custam o mesmo; antes e depois dele, uma é mais barata"
     }
    ],
    "exemplos": [
     {
      "q": "Ache o zero e diga se \\(f(x) = -3x + 12\\) é crescente ou decrescente.",
-     "r": "Zero: \\(-3x + 12 = 0 \\Rightarrow x = 4\\). Como \\(a = -3 \\lt 0\\), a função é decrescente."
+     "r": "Passo 1: o zero é o \\(x\\) com \\(f(x) = 0\\): \\(-3x + 12 = 0 \\Rightarrow x = 4\\). Passo 2: \\(a = -3 \\lt 0\\), então a função é decrescente. Conferência: \\(f(4) = -12 + 12 = 0\\), e \\(f(0) = 12 \\gt f(4)\\), como deve ser numa função decrescente."
     },
     {
      "q": "Ache a lei da função afim que passa por \\((1, 5)\\) e \\((3, 11)\\).",
@@ -1161,7 +1329,8 @@
    "erros": [
     "Trocar os papéis de \\(a\\) e \\(b\\): em \\(f(x) = 5 + 2x\\), o coeficiente angular é 2, não 5. Olhe quem multiplica o \\(x\\).",
     "Calcular a taxa com a ordem trocada só em cima: \\(\\frac{y_2 - y_1}{x_1 - x_2}\\) troca o sinal de \\(a\\). Use a mesma ordem no numerador e no denominador.",
-    "Achar que toda função afim é proporcional. Só a linear (\\(b = 0\\)) é: com taxa fixa, dobrar os km não dobra o preço."
+    "Achar que toda função afim é proporcional. Só a linear (\\(b = 0\\)) é: com taxa fixa, dobrar os km não dobra o preço.",
+    "Esquecer de inverter a desigualdade ao multiplicar ou dividir por negativo: \\(-2x \\gt 6\\) dá \\(x \\lt -3\\). Teste com \\(x = -4\\): \\(-2\\cdot(-4) = 8 \\gt 6\\). Certo."
    ],
    "exercicios": [
     {
@@ -1233,6 +1402,47 @@
       ],
       "u": "h",
       "dica": "tempo em horas"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Em \\(f(x) = -4x + 9\\), quanto vale \\(f(0)\\) e qual é a taxa de variação?",
+     "r": "\\(f(0) = b = 9\\). A taxa de variação é o \\(a\\): \\(-4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       9,
+       -4
+      ],
+      "u": "",
+      "dica": "f(0) e a taxa; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Qual é o menor número inteiro que satisfaz \\(5x - 3 \\gt 2x + 9\\)?",
+     "r": "\\(5x - 2x \\gt 9 + 3 \\Rightarrow 3x \\gt 12 \\Rightarrow x \\gt 4\\). O 4 não serve (desigualdade estrita); o menor inteiro é 5.",
+     "gab": {
+      "t": "num",
+      "v": [
+       5
+      ],
+      "u": "",
+      "dica": "o menor inteiro"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma máquina comprada por R$ 48.000,00 perde valor de forma linear e vale R$ 30.000,00 depois de 3 anos. Quanto ela vale depois de 5 anos? Em quantos anos ela passa a valer R$ 6.000,00?",
+     "r": "\\(a = \\frac{30\\,000 - 48\\,000}{3} = -6\\,000\\) por ano, e \\(V(t) = 48\\,000 - 6\\,000t\\). \\(V(5) = 18\\,000\\) reais. \\(48\\,000 - 6\\,000t = 6\\,000 \\Rightarrow t = 7\\) anos.",
+     "gab": {
+      "t": "num",
+      "v": [
+       18000,
+       7
+      ],
+      "u": "",
+      "dica": "valor em reais (sem ponto) e anos; sep. por ;"
      }
     }
    ],
@@ -1320,19 +1530,23 @@
      "v": "Afim com \\(b = 0\\): \\(y\\) proporcional a \\(x\\)."
     }
    ],
-   "le": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, capítulo sobre função afim.",
+   "le": "Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulo sobre função afim.",
    "refs": [
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, Saraiva, capítulo sobre função afim"
+     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulo sobre função afim (função polinomial do 1º grau) e inequações do 1º grau"
     },
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 1, Ática, capítulo sobre função afim"
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 1, Saraiva, capítulo sobre função afim"
     },
     {
      "tipo": "livro",
-     "t": "Lima, E. L. et al. A Matemática do Ensino Médio, vol. 1, SBM, capítulo sobre funções afins"
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 1, Ática, capítulo sobre função afim"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulo sobre função afim"
     }
    ],
    "video": "",
@@ -1639,7 +1853,8 @@
      "p": [
       "Como a parábola é simétrica, o \\(x\\) do vértice fica no meio das raízes: \\(x_V = \\frac{x_1 + x_2}{2}\\). Em geral, mesmo sem raízes, \\(x_V = -\\frac{b}{2a}\\). O \\(y\\) do vértice é \\(y_V = f(x_V)\\), ou direto \\(y_V = -\\frac{\\Delta}{4a}\\). No exemplo, \\(x_V = \\frac{4}{2} = 2\\) e \\(y_V = 4 - 8 + 3 = -1\\).",
       "Se \\(a \\gt 0\\), o vértice é ponto de <b>mínimo</b> e a imagem é \\([y_V, +\\infty)\\). Se \\(a \\lt 0\\), é ponto de <b>máximo</b> e a imagem é \\((-\\infty, y_V]\\). Para \\(f(x) = x^2 - 4x + 3\\), o valor mínimo é \\(-1\\), atingido em \\(x = 2\\), e \\(\\operatorname{Im}(f) = [-1, +\\infty)\\).",
-      "A função também muda de comportamento no vértice. Com \\(a \\gt 0\\), ela é decrescente para \\(x \\lt x_V\\) e crescente para \\(x \\gt x_V\\). Com \\(a \\lt 0\\), é o contrário."
+      "A função também muda de comportamento no vértice. Com \\(a \\gt 0\\), ela é decrescente para \\(x \\lt x_V\\) e crescente para \\(x \\gt x_V\\). Com \\(a \\lt 0\\), é o contrário.",
+      "Um atalho útil: a <b>forma canônica</b> \\(f(x) = a(x - x_V)^2 + y_V\\) mostra o vértice direto. Ela sai completando quadrado: \\(x^2 - 4x + 3 = (x^2 - 4x + 4) - 4 + 3 = (x - 2)^2 - 1\\). Como \\((x - 2)^2\\) nunca é negativo, o menor valor da função é \\(-1\\), em \\(x = 2\\). É o mesmo vértice da fórmula, agora com o porquê à vista."
      ]
     },
     {
@@ -1648,6 +1863,23 @@
       "A parte mais útil da função quadrática é achar o melhor valor de alguma coisa. Exemplo clássico: com 40 m de tela você quer cercar um terreno retangular de área máxima. Se um lado mede \\(x\\), o outro mede \\(20 - x\\), e a área é \\(A(x) = x(20 - x) = -x^2 + 20x\\). Como \\(a = -1 \\lt 0\\), há máximo em \\(x_V = -\\frac{20}{2\\cdot(-1)} = 10\\). O melhor é um quadrado \\(10 \\times 10\\), com 100 m².",
       "Na física, a altura de uma bola lançada para cima é \\(h(t) = h_0 + v_0 t - \\tfrac{g}{2}t^2\\). Com \\(h_0 = 0\\), \\(v_0 = 20\\) m/s e \\(g \\approx 10\\) m/s², temos \\(h(t) = 20t - 5t^2\\). A altura máxima ocorre em \\(t_V = \\frac{20}{10} = 2\\) s e vale \\(h(2) = 40 - 20 = 20\\) m. A bola volta ao chão em \\(t = 4\\) s, a outra raiz.",
       "O roteiro para otimizar é sempre: escreva a grandeza como função quadrática de uma variável, confira o sinal de \\(a\\) para saber se é máximo ou mínimo, e calcule o vértice. O \\(x_V\\) diz <i>quando</i> ou <i>quanto</i>; o \\(y_V\\) diz o <i>valor ótimo</i>."
+     ]
+    },
+    {
+     "h": "Casos que a prova cobra: soma e produto, lei pela parábola e parâmetros",
+     "p": [
+      "Sem resolver a equação, dá para saber a <b>soma</b> e o <b>produto</b> das raízes: \\(S = x_1 + x_2 = -\\frac{b}{a}\\) e \\(P = x_1 \\cdot x_2 = \\frac{c}{a}\\). Em \\(x^2 - 7x + 10 = 0\\), \\(S = 7\\) e \\(P = 10\\); os números que somam 7 e multiplicam 10 são 2 e 5. Para equações com \\(a = 1\\) e raízes inteiras, esse é o caminho mais rápido. E o \\(x_V\\) é a média das raízes: \\(\\frac{S}{2}\\).",
+      "Muitas questões dão a parábola desenhada e pedem a lei. Se o gráfico mostra as raízes, use a forma fatorada \\(f(x) = a(x - x_1)(x - x_2)\\) e ache \\(a\\) com mais um ponto. Uma parábola com raízes 1 e 5 que corta o eixo \\(y\\) em 10 tem \\(f(0) = a(0 - 1)(0 - 5) = 5a = 10\\), logo \\(a = 2\\) e \\(f(x) = 2(x - 1)(x - 5) = 2x^2 - 12x + 10\\). Se o gráfico mostra o vértice, use a forma canônica e um ponto.",
+      "Questões com <b>parâmetro</b> perguntam para que valores de uma letra a equação tem raízes. A chave é o \\(\\Delta\\). Em \\(x^2 - 6x + k = 0\\), \\(\\Delta = 36 - 4k\\). Duas raízes reais diferentes: \\(36 - 4k \\gt 0\\), ou seja, \\(k \\lt 9\\). Raiz dupla: \\(k = 9\\). Nenhuma raiz real: \\(k \\gt 9\\). Se o parâmetro estiver no \\(a\\), lembre que \\(a \\ne 0\\), senão nem é quadrática.",
+      "Encontrar onde uma reta corta uma parábola também cai numa equação do 2º grau. Para \\(y = x^2\\) e \\(y = x + 2\\), iguale: \\(x^2 - x - 2 = 0\\), com raízes \\(-1\\) e \\(2\\). Os pontos são \\((-1, 1)\\) e \\((2, 4)\\). O \\(\\Delta\\) dessa equação diz se a reta corta a parábola em dois pontos, encosta nela (reta tangente) ou passa longe."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, a função quadrática aparece sobretudo em <b>otimização</b>: lucro e receita em função do preço, área máxima de um cercado, altura máxima de um objeto lançado, e no formato de arcos, pontes e antenas parabólicas, em que a questão dá algumas medidas e pede outra. FUVEST, UNICAMP, UNESP e escolas militares cobram vértice, imagem, estudo do sinal, soma e produto das raízes, lei a partir do gráfico e equações com parâmetro (para que valores de \\(k\\)…).",
+      "As pegadinhas mais comuns: responder \\(x_V\\) quando a pergunta é o valor máximo (\\(y_V\\)) ou o contrário; errar o sinal de \\(b\\) no \\(\\Delta\\) e no \\(x_V\\); esquecer que a soma das raízes é \\(-\\frac{b}{a}\\) (com o sinal e dividido por \\(a\\)); achar que \\(\\Delta \\lt 0\\) significa função negativa; e esquecer a restrição do contexto (tempo e preço não são negativos). Hábito que evita erro: faça sempre um esboço com a concavidade, as raízes e o vértice antes de responder.",
+      "<b>Resumo para revisar</b>: \\(f(x) = ax^2 + bx + c\\), \\(a \\ne 0\\); \\(a \\gt 0\\) concavidade para cima, \\(a \\lt 0\\) para baixo; \\(c = f(0)\\). \\(\\Delta = b^2 - 4ac\\); raízes \\(\\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\); \\(\\Delta \\gt 0\\) duas, \\(\\Delta = 0\\) uma, \\(\\Delta \\lt 0\\) nenhuma real. \\(S = -\\frac{b}{a}\\), \\(P = \\frac{c}{a}\\). Vértice: \\(x_V = -\\frac{b}{2a}\\), \\(y_V = -\\frac{\\Delta}{4a}\\); mínimo se \\(a \\gt 0\\), máximo se \\(a \\lt 0\\). Forma fatorada \\(a(x - x_1)(x - x_2)\\) e canônica \\(a(x - x_V)^2 + y_V\\)."
      ]
     }
    ],
@@ -1658,17 +1890,25 @@
     },
     {
      "f": "\\[x=\\frac{-b\\pm\\sqrt{\\Delta}}{2a}\\]",
-     "d": "raízes (fórmula de Bhaskara), reais quando Δ ≥ 0"
+     "d": "raízes (fórmula de Bhaskara), reais quando \\(\\Delta \\ge 0\\)"
     },
     {
      "f": "\\[x_V=-\\frac{b}{2a},\\qquad y_V=-\\frac{\\Delta}{4a}\\]",
-     "d": "coordenadas do vértice: ponto de mínimo (a > 0) ou de máximo (a < 0)"
+     "d": "coordenadas do vértice: ponto de mínimo (\\(a \\gt 0\\)) ou de máximo (\\(a \\lt 0\\))"
+    },
+    {
+     "f": "\\[S=x_1+x_2=-\\frac{b}{a},\\qquad P=x_1\\,x_2=\\frac{c}{a}\\]",
+     "d": "soma e produto das raízes, sem resolver a equação"
+    },
+    {
+     "f": "\\[f(x)=a(x-x_1)(x-x_2)=a(x-x_V)^2+y_V\\]",
+     "d": "forma fatorada (mostra as raízes) e forma canônica (mostra o vértice)"
     }
    ],
    "exemplos": [
     {
      "q": "Ache as raízes de \\(f(x) = x^2 - 5x + 6\\).",
-     "r": "\\(\\Delta = 25 - 24 = 1\\). \\(x = \\frac{5 \\pm 1}{2}\\): \\(x_1 = 2\\) e \\(x_2 = 3\\)."
+     "r": "Passo 1: \\(a = 1\\), \\(b = -5\\), \\(c = 6\\), e \\(\\Delta = 25 - 24 = 1\\). Passo 2: \\(x = \\frac{5 \\pm 1}{2}\\), logo \\(x_1 = 2\\) e \\(x_2 = 3\\). Conferência por soma e produto: \\(2 + 3 = 5 = -\\frac{b}{a}\\) e \\(2 \\cdot 3 = 6 = \\frac{c}{a}\\)."
     },
     {
      "q": "Ache o vértice e a imagem de \\(f(x) = -2x^2 + 8x - 3\\).",
@@ -1682,7 +1922,8 @@
    "erros": [
     "Calcular \\(\\Delta\\) com o sinal errado de \\(b\\): em \\(x^2 - 4x + 3\\), \\(b = -4\\) e \\(b^2 = 16\\), não \\(-16\\).",
     "Responder o \\(x_V\\) quando a pergunta pede o valor máximo (o \\(y_V\\)), ou o contrário. Leia se o problema pergunta “quando” ou “quanto”.",
-    "Esquecer o \\(2a\\) inteiro no denominador da fórmula de Bhaskara, dividindo só o \\(\\sqrt{\\Delta}\\)."
+    "Esquecer o \\(2a\\) inteiro no denominador da fórmula de Bhaskara, dividindo só o \\(\\sqrt{\\Delta}\\).",
+    "Achar que \\(\\Delta \\lt 0\\) quer dizer função negativa. Quer dizer só que não há raiz real: a parábola fica inteira de um lado do eixo, e o sinal é o de \\(a\\). \\(x^2 + 1\\) tem \\(\\Delta \\lt 0\\) e é sempre positiva."
    ],
    "exercicios": [
     {
@@ -1765,6 +2006,45 @@
       ],
       "u": "",
       "dica": "altura máx. (m) e tempo (s), com ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule o discriminante \\(\\Delta\\) de \\(2x^2 - 3x - 5 = 0\\).",
+     "r": "\\(\\Delta = (-3)^2 - 4\\cdot 2\\cdot(-5) = 9 + 40 = 49\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       49
+      ],
+      "u": "",
+      "dica": "valor de Δ"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma parábola tem raízes 1 e 5 e corta o eixo \\(y\\) no ponto \\((0, 10)\\). Escreva a lei \\(f(x)\\).",
+     "r": "Forma fatorada: \\(f(x) = a(x - 1)(x - 5)\\). Em \\(x = 0\\): \\(5a = 10\\), logo \\(a = 2\\). \\(f(x) = 2x^2 - 12x + 10\\).",
+     "gab": {
+      "t": "expr",
+      "v": "2*x^2-12*x+10",
+      "var": "x",
+      "dica": "f(x) em função de x"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) O lucro mensal de uma fábrica é \\(L(x) = -x^2 + 40x - 300\\), em milhares de reais, com \\(x\\) em centenas de peças. Quantas centenas de peças dão o lucro máximo? Qual é esse lucro? A partir de quantas centenas o lucro deixa de ser negativo?",
+     "r": "\\(x_V = -\\frac{40}{2\\cdot(-1)} = 20\\) centenas. \\(L(20) = -400 + 800 - 300 = 100\\) mil reais. Raízes: \\(x^2 - 40x + 300 = 0\\), \\(\\Delta = 1600 - 1200 = 400\\), \\(x = \\frac{40 \\pm 20}{2}\\), ou seja, 10 e 30. O lucro é zero em 10 centenas e positivo entre 10 e 30.",
+     "gab": {
+      "t": "num",
+      "v": [
+       20,
+       100,
+       10
+      ],
+      "u": "",
+      "dica": "centenas, lucro (mil R$) e centenas; sep. por ;"
      }
     }
    ],
@@ -1852,19 +2132,23 @@
      "v": "Em \\((0, c)\\)."
     }
    ],
-   "le": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, capítulo sobre função quadrática.",
+   "le": "Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulo sobre função quadrática.",
    "refs": [
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, Saraiva, capítulo sobre função quadrática"
+     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulo sobre função quadrática"
     },
     {
      "tipo": "livro",
-     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 1, Ática, capítulo sobre função quadrática"
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 1, Saraiva, capítulo sobre função quadrática"
     },
     {
      "tipo": "livro",
-     "t": "Lima, E. L. et al. A Matemática do Ensino Médio, vol. 1, SBM, capítulo sobre funções quadráticas"
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 1, Ática, capítulo sobre função quadrática"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulo sobre função quadrática"
     }
    ],
    "video": "",
@@ -2179,7 +2463,8 @@
       "Para resolver \\(|x| = k\\) com \\(k \\gt 0\\), lembre que dois números estão a distância \\(k\\) do zero: \\(x = k\\) ou \\(x = -k\\). Se \\(k = 0\\), só \\(x = 0\\). Se \\(k \\lt 0\\), não há solução, porque módulo nunca é negativo.",
       "O mesmo vale com expressões: \\(|2x - 1| = 5\\) dá \\(2x - 1 = 5\\) ou \\(2x - 1 = -5\\), ou seja, \\(x = 3\\) ou \\(x = -2\\). Conferindo: \\(|6 - 1| = 5\\) e \\(|-4 - 1| = 5\\). Sempre confira, principalmente quando aparece \\(x\\) dos dois lados, como em \\(|x - 1| = 2x\\).",
       "Em \\(|x - 1| = 2x\\), o lado direito precisa ser \\(\\ge 0\\), então \\(x \\ge 0\\). Os casos são \\(x - 1 = 2x\\), que dá \\(x = -1\\) (descartado), e \\(x - 1 = -2x\\), que dá \\(x = \\tfrac{1}{3}\\). Conferindo: \\(|\\tfrac{1}{3} - 1| = \\tfrac{2}{3} = 2\\cdot\\tfrac{1}{3}\\). Só \\(x = \\tfrac{1}{3}\\) serve.",
-      "Quando há dois módulos, como \\(|x - 1| = |x + 3|\\), pense em distância: queremos os pontos igualmente distantes de 1 e de \\(-3\\). Esse ponto é o meio do caminho, \\(x = -1\\). Pela álgebra, \\(x - 1 = x + 3\\) é impossível e \\(x - 1 = -(x + 3)\\) dá \\(x = -1\\). As duas leituras concordam."
+      "Quando há dois módulos, como \\(|x - 1| = |x + 3|\\), pense em distância: queremos os pontos igualmente distantes de 1 e de \\(-3\\). Esse ponto é o meio do caminho, \\(x = -1\\). Pela álgebra, \\(x - 1 = x + 3\\) é impossível e \\(x - 1 = -(x + 3)\\) dá \\(x = -1\\). As duas leituras concordam.",
+      "Um truque que aparece em vestibular: como \\(|x|^2 = x^2\\), uma equação como \\(x^2 - 5|x| + 6 = 0\\) vira uma equação do 2º grau em \\(|x|\\). Chamando \\(y = |x|\\), fica \\(y^2 - 5y + 6 = 0\\), com \\(y = 2\\) ou \\(y = 3\\). Aí \\(|x| = 2\\) dá \\(\\pm 2\\) e \\(|x| = 3\\) dá \\(\\pm 3\\): quatro soluções. Se alguma raiz em \\(y\\) fosse negativa, seria descartada."
      ]
     },
     {
@@ -2188,6 +2473,23 @@
       "Pense em distância: \\(|x| \\lt k\\) significa “estar a menos de \\(k\\) do zero”, isto é, \\(-k \\lt x \\lt k\\). Já \\(|x| \\gt k\\) significa “estar longe”, isto é, \\(x \\lt -k\\) ou \\(x \\gt k\\). Guarde: <b>menor</b> vira intervalo entre; <b>maior</b> vira os dois lados de fora.",
       "Na fábrica, uma peça de 50 mm aceita erro de até 0,2 mm. As peças boas cumprem \\(|x - 50| \\le 0{,}2\\), ou seja, \\(49{,}8 \\le x \\le 50{,}2\\). A figura da reta mostra outro caso, \\(|x - 3| \\le 2\\): os pontos a no máximo 2 unidades do 3, de 1 a 5.",
       "Na física de laboratório, um resultado como \\(g = (9{,}8 \\pm 0{,}1)\\,\\mathrm{m/s^2}\\) diz exatamente isso: o valor verdadeiro satisfaz \\(|g - 9{,}8| \\le 0{,}1\\). O módulo é a linguagem natural da margem de erro."
+     ]
+    },
+    {
+     "h": "Casos que a prova cobra: centro e raio, soma de módulos e inequações compostas",
+     "p": [
+      "A leitura “distância” resolve muita coisa sem conta. \\(|x - c| \\le r\\) é o conjunto dos pontos a no máximo \\(r\\) do centro \\(c\\): o intervalo \\([c - r, c + r]\\). O caminho de volta também cai: o intervalo \\([3, 11]\\) tem centro \\(\\frac{3 + 11}{2} = 7\\) e raio \\(\\frac{11 - 3}{2} = 4\\), então é \\(|x - 7| \\le 4\\). Questões de tolerância (“entre 3 e 11”) costumam pedir exatamente essa tradução.",
+      "Inequações com expressão dentro do módulo seguem as mesmas regras. \\(|2x - 1| \\ge 3\\) é “maior”, então vira os dois lados de fora: \\(2x - 1 \\le -3\\) ou \\(2x - 1 \\ge 3\\), ou seja, \\(x \\le -1\\) ou \\(x \\ge 2\\). Teste um ponto do meio para conferir: com \\(x = 0\\), \\(|{-1}| = 1\\), que não é \\(\\ge 3\\). Certo, o meio fica fora.",
+      "Quando há <b>dois módulos somados</b>, divida a reta nos pontos em que cada um zera e resolva em cada trecho. Em \\(|x - 1| + |x - 3| = 4\\), os pontos de troca são 1 e 3. Para \\(x \\lt 1\\): \\((1 - x) + (3 - x) = 4\\) dá \\(x = 0\\), que está no trecho, serve. Entre 1 e 3: \\((x - 1) + (3 - x) = 2\\), nunca dá 4. Para \\(x \\gt 3\\): \\(2x - 4 = 4\\) dá \\(x = 4\\), serve. Solução: \\(\\{0, 4\\}\\). Em linguagem de distância: os pontos cuja soma das distâncias a 1 e a 3 vale 4.",
+      "O gráfico de \\(f(x) = |x - 1| + |x - 3|\\) ajuda a ver isso: ele desce até \\(x = 1\\), fica plano em altura 2 entre 1 e 3 e sobe depois de 3. O valor mínimo é 2, o que explica por que \\(f(x) = 1\\) não tem solução e \\(f(x) = 2\\) tem infinitas. Funções com módulo quase sempre têm gráfico formado por pedaços de reta, com “quinas” nos pontos em que algum módulo zera."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, o módulo aparece mais disfarçado: margem de erro de uma pesquisa, tolerância de fabricação, variação máxima de temperatura, distância entre posições numa reta. A questão descreve a faixa em palavras e pede o intervalo ou a condição. FUVEST, UNICAMP, UNESP e, principalmente, as escolas militares cobram equações e inequações modulares, gráficos com deslocamento e rebatimento, soma de módulos e o truque \\(|x|^2 = x^2\\).",
+      "As pegadinhas mais comuns: responder \\(x = \\pm 3\\) para \\(|x| = -3\\) (que não tem solução); esquecer de exigir o lado direito \\(\\ge 0\\) quando há \\(x\\) dos dois lados; inverter as regras de “menor” e “maior”; trocar o sentido do deslocamento em \\(|x - 2|\\); e escrever \\(\\sqrt{x^2} = x\\) em vez de \\(|x|\\). Hábito que evita erro: substitua cada solução encontrada na equação original, porque é ali que as soluções falsas aparecem.",
+      "<b>Resumo para revisar</b>: \\(|x| = x\\) se \\(x \\ge 0\\) e \\(-x\\) se \\(x \\lt 0\\); \\(|x|\\) é a distância até o zero e \\(|a - b|\\), a distância entre \\(a\\) e \\(b\\). \\(\\sqrt{x^2} = |x|\\) e \\(|x|^2 = x^2\\). \\(|x| = k\\): \\(x = \\pm k\\) se \\(k \\gt 0\\), nenhuma solução se \\(k \\lt 0\\). \\(|x| \\lt k\\): \\(-k \\lt x \\lt k\\) (entre); \\(|x| \\gt k\\): \\(x \\lt -k\\) ou \\(x \\gt k\\) (fora). \\(|x - c| \\le r\\): intervalo de centro \\(c\\) e raio \\(r\\). \\(|x - h| + k\\): V com bico em \\((h, k)\\). Com \\(x\\) dos dois lados ou dois módulos: divida em casos e confira."
      ]
     }
    ],
@@ -2203,16 +2505,24 @@
     {
      "f": "\\[|x|\\lt k\\Leftrightarrow -k\\lt x\\lt k,\\qquad |x|\\gt k\\Leftrightarrow x\\lt -k\\ \\text{ou}\\ x\\gt k\\]",
      "d": "inequações modulares: menor fica entre, maior fica fora"
+    },
+    {
+     "f": "\\[|x-c|\\le r\\ \\Leftrightarrow\\ c-r\\le x\\le c+r\\]",
+     "d": "intervalo de centro \\(c\\) e raio \\(r\\): a tradução das questões de tolerância"
+    },
+    {
+     "f": "\\[\\sqrt{x^2}=|x|,\\qquad |x|^2=x^2\\]",
+     "d": "a raiz quadrada de um quadrado devolve o módulo, não o próprio número"
     }
    ],
    "exemplos": [
     {
      "q": "Calcule \\(|-8| + |3 - 10| - |4|\\).",
-     "r": "\\(|-8| = 8\\), \\(|3 - 10| = |-7| = 7\\), \\(|4| = 4\\). Total: \\(8 + 7 - 4 = 11\\)."
+     "r": "Passo 1: calcule o que está dentro de cada módulo: \\(|-8|\\), \\(|3 - 10| = |-7|\\) e \\(|4|\\). Passo 2: tire os módulos: 8, 7 e 4. Passo 3: \\(8 + 7 - 4 = 11\\). Atenção: o sinal de menos antes de \\(|4|\\) fica, porque está fora do módulo."
     },
     {
      "q": "Resolva \\(|3x + 2| = 7\\).",
-     "r": "Caso 1: \\(3x + 2 = 7 \\Rightarrow x = \\tfrac{5}{3}\\). Caso 2: \\(3x + 2 = -7 \\Rightarrow x = -3\\). Conferindo: \\(|5 + 2| = 7\\) e \\(|-9 + 2| = 7\\). \\(S = \\{-3, \\tfrac{5}{3}\\}\\)."
+     "r": "Passo 1 (caso positivo): \\(3x + 2 = 7 \\Rightarrow x = \\tfrac{5}{3}\\). Passo 2 (caso negativo): \\(3x + 2 = -7 \\Rightarrow x = -3\\). Passo 3, conferência: \\(|5 + 2| = 7\\) e \\(|-9 + 2| = 7\\). \\(S = \\{-3, \\tfrac{5}{3}\\}\\)."
     },
     {
      "q": "Resolva \\(|x - 4| \\gt 3\\) e interprete.",
@@ -2222,7 +2532,8 @@
    "erros": [
     "Achar que \\(|-x| = -x\\) ou que o módulo “só tira o sinal de menos” de expressões: \\(|a - b|\\) não é \\(a + b\\). Em \\(|2 - 5| = 3\\), e não \\(7\\).",
     "Resolver \\(|x| = -3\\) e responder \\(x = \\pm 3\\). Módulo nunca é negativo: a equação não tem solução.",
-    "Inverter as regras das inequações: \\(|x| \\lt 2\\) é \\(-2 \\lt x \\lt 2\\) (entre), não “\\(x \\lt -2\\) ou \\(x \\gt 2\\)”."
+    "Inverter as regras das inequações: \\(|x| \\lt 2\\) é \\(-2 \\lt x \\lt 2\\) (entre), não “\\(x \\lt -2\\) ou \\(x \\gt 2\\)”.",
+    "Escrever \\(\\sqrt{x^2} = x\\). O certo é \\(|x|\\): com \\(x = -3\\), \\(\\sqrt{9} = 3\\), e não \\(-3\\)."
    ],
    "exercicios": [
     {
@@ -2308,6 +2619,47 @@
       ],
       "u": "°C",
       "dica": "extremos do intervalo, com ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual é a distância entre \\(-4\\) e \\(7\\) na reta numérica?",
+     "r": "\\(|-4 - 7| = |-11| = 11\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       11
+      ],
+      "u": "",
+      "dica": "distância"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(|2x - 1| \\ge 3\\).",
+     "r": "“Maior” vira fora: \\(2x - 1 \\le -3\\) ou \\(2x - 1 \\ge 3\\). Logo \\(x \\le -1\\) ou \\(x \\ge 2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1,
+       2
+      ],
+      "u": "",
+      "dica": "os dois extremos; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Quantas soluções reais tem \\(x^2 - 5|x| + 6 = 0\\) e qual é o produto delas?",
+     "r": "Com \\(y = |x|\\): \\(y^2 - 5y + 6 = 0\\), \\(y = 2\\) ou \\(y = 3\\) (as duas são \\(\\ge 0\\)). \\(|x| = 2\\) dá \\(\\pm 2\\); \\(|x| = 3\\) dá \\(\\pm 3\\). São 4 soluções, com produto \\((-2)(2)(-3)(3) = 36\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4,
+       36
+      ],
+      "u": "",
+      "dica": "quantidade e produto; sep. por ;"
      }
     }
    ],
@@ -2395,15 +2747,23 @@
      "v": "V com vértice em \\((h, k)\\)."
     }
    ],
-   "le": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, capítulo sobre função modular.",
+   "le": "Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulo sobre função modular.",
    "refs": [
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, Saraiva, capítulo sobre função modular"
+     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulo sobre função modular"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulo sobre função modular"
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 1, Saraiva, capítulo sobre função modular"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 1, Ática, capítulo sobre função modular"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulo sobre função modular"
     }
    ],
    "video": "",
@@ -2696,7 +3056,8 @@
      "p": [
       "Com funções quadráticas, o parêntese é essencial. Se \\(f(x) = x^2 + 1\\) e \\(g(x) = 3x - 2\\), então \\(f(g(x)) = (3x - 2)^2 + 1 = 9x^2 - 12x + 5\\), enquanto \\(g(f(x)) = 3(x^2 + 1) - 2 = 3x^2 + 1\\). Esquecer o parêntese em \\((3x - 2)^2\\) é o erro número um.",
       "Às vezes a pergunta vem ao contrário: “sabendo \\(f(x + 2) = 3x - 1\\), ache \\(f(x)\\)”. Chame \\(u = x + 2\\); então \\(x = u - 2\\) e \\(f(u) = 3(u - 2) - 1 = 3u - 7\\). Trocando o nome da variável, \\(f(x) = 3x - 7\\). Conferindo: \\(f(5) = 8\\) e, com \\(x = 3\\), \\(3\\cdot 3 - 1 = 8\\).",
-      "No dia a dia, composições aparecem em conversões em cadeia. Se 1 dólar vale R$ 5,00 e 1 euro vale 1,10 dólar, então converter reais em euros é fazer \\(D(r) = r/5\\) e depois \\(E(d) = d/1{,}1\\): \\(E(D(r)) = \\frac{r}{5{,}5}\\). Com R$ 110,00, você compra 20 euros."
+      "No dia a dia, composições aparecem em conversões em cadeia. Se 1 dólar vale R$ 5,00 e 1 euro vale 1,10 dólar, então converter reais em euros é fazer \\(D(r) = r/5\\) e depois \\(E(d) = d/1{,}1\\): \\(E(D(r)) = \\frac{r}{5{,}5}\\). Com R$ 110,00, você compra 20 euros.",
+      "O domínio da composta também pede cuidado: \\(f(g(x))\\) só existe se \\(x\\) estiver no domínio de \\(g\\) <b>e</b> se \\(g(x)\\) estiver no domínio de \\(f\\). Com \\(f(x) = \\sqrt{x}\\) e \\(g(x) = x - 4\\), \\(f(g(x)) = \\sqrt{x - 4}\\) exige \\(x \\ge 4\\), embora \\(g\\) aceite qualquer real."
      ]
     },
     {
@@ -2715,6 +3076,23 @@
       "O domínio e a imagem também trocam: o domínio de \\(f^{-1}\\) é a imagem de \\(f\\), e vice-versa. Para \\(f(x) = \\sqrt{x}\\), com domínio \\([0, +\\infty)\\), a inversa é \\(x^2\\) restrita a \\(x \\ge 0\\).",
       "Aplicação clássica: a temperatura em Fahrenheit é \\(F(C) = 1{,}8C + 32\\). A inversa responde “quanto é isso em Celsius?”: trocando e isolando, \\(C(F) = \\frac{F - 32}{1{,}8}\\). Para \\(98{,}6\\) °F, \\(C = \\frac{66{,}6}{1{,}8} = 37\\) °C, a temperatura normal do corpo. Na próxima disciplina, o logaritmo vai aparecer exatamente como a inversa da exponencial."
      ]
+    },
+    {
+     "h": "Casos que a prova cobra: injetora, sobrejetora, inversas racionais e equações com composta",
+     "p": [
+      "Para decidir se uma função tem inversa, a prova pede a classificação. <b>Injetora</b>: entradas diferentes dão saídas diferentes; no gráfico, nenhuma reta horizontal corta a curva duas vezes. <b>Sobrejetora</b>: a imagem é o contradomínio inteiro. <b>Bijetora</b>: as duas coisas, e só ela tem inversa. Toda função afim com \\(a \\ne 0\\), de \\(\\mathbb{R}\\) em \\(\\mathbb{R}\\), é bijetora. A quadrática \\(x^2\\), de \\(\\mathbb{R}\\) em \\(\\mathbb{R}\\), não é nem injetora nem sobrejetora (nenhum \\(x\\) dá \\(-1\\)).",
+      "A inversa de uma função racional sai pelo mesmo roteiro, com um passo de álgebra a mais. Para \\(f(x) = \\frac{2x + 1}{x - 3}\\), com \\(x \\ne 3\\): troque, \\(x = \\frac{2y + 1}{y - 3}\\); multiplique, \\(xy - 3x = 2y + 1\\); junte os termos com \\(y\\), \\(y(x - 2) = 3x + 1\\); isole, \\(f^{-1}(x) = \\frac{3x + 1}{x - 2}\\), com \\(x \\ne 2\\). Conferindo: \\(f(4) = \\frac{9}{1} = 9\\) e \\(f^{-1}(9) = \\frac{28}{7} = 4\\). Repare que o valor proibido da inversa, 2, é justamente o valor que \\(f\\) nunca atinge.",
+      "Outra pergunta frequente dá a composta e uma das funções e pede a outra. Se \\(f(x) = 2x + 1\\) e \\(f(g(x)) = 6x - 3\\), então \\(2g(x) + 1 = 6x - 3\\), e \\(g(x) = 3x - 2\\). Se a desconhecida for a de fora, use a substituição \\(u = g(x)\\), como foi feito com \\(f(x + 2)\\) mais acima. Em qualquer caso, confira com um número: \\(g(1) = 1\\) e \\(f(1) = 3 = 6 \\cdot 1 - 3\\).",
+      "Por fim, os pontos em que o gráfico de \\(f\\) encontra o de \\(f^{-1}\\): para funções crescentes, eles estão sobre a reta \\(y = x\\), então basta resolver \\(f(x) = x\\). Para \\(f(x) = 2x - 3\\), \\(2x - 3 = x\\) dá \\(x = 3\\): o ponto \\((3, 3)\\) está nos dois gráficos. Isso economiza a conta de achar a inversa só para intersectar."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, composição aparece em conversões em cadeia (moeda, unidades, escalas de temperatura) e em descontos e aumentos sucessivos, em que a ordem das operações muda o preço final; a inversa aparece quando a questão dá o resultado e pede a entrada. FUVEST, UNICAMP, UNESP e escolas militares cobram \\(f(g(x))\\) e \\(g(f(x))\\), achar uma função a partir da composta, \\(f(ax + b)\\) dado, a inversa e seu domínio, e a classificação em injetora, sobrejetora e bijetora.",
+      "As pegadinhas mais comuns: fazer a composição na ordem errada (em \\(f(g(x))\\) quem age primeiro é \\(g\\)); confundir \\(f^{-1}(x)\\) com \\(\\frac{1}{f(x)}\\); esquecer os parênteses ao substituir; esquecer que o domínio da inversa é a imagem da original; e dizer que \\(x^2\\) tem inversa \\(\\sqrt{x}\\) sem restringir o domínio. Hábito que evita erro: sempre confira com um número, calculando \\(f(f^{-1}(a))\\) e vendo se volta \\(a\\).",
+      "<b>Resumo para revisar</b>: \\((f \\circ g)(x) = f(g(x))\\): a de dentro age primeiro, e em geral \\(f \\circ g \\ne g \\circ f\\). Para achar a fórmula, troque o \\(x\\) de \\(f\\) pela expressão inteira de \\(g(x)\\), com parênteses. Dado \\(f(ax + b)\\), use \\(u = ax + b\\). Inversa: só para bijetora; troque \\(x\\) e \\(y\\) e isole \\(y\\). \\(f(a) = b \\Leftrightarrow f^{-1}(b) = a\\); \\(f(f^{-1}(x)) = x\\). Gráficos simétricos em relação à reta \\(y = x\\); domínio e imagem trocam de papel."
+     ]
     }
    ],
    "formulas": [
@@ -2729,12 +3107,16 @@
     {
      "f": "\\[f^{-1}\\big(f(x)\\big)=x,\\qquad f\\big(f^{-1}(x)\\big)=x\\]",
      "d": "composta com a inversa, a função vira a identidade"
+    },
+    {
+     "f": "\\[D(f^{-1})=\\operatorname{Im}(f),\\qquad \\operatorname{Im}(f^{-1})=D(f)\\]",
+     "d": "a inversa troca os papéis de domínio e imagem"
     }
    ],
    "exemplos": [
     {
      "q": "Com \\(f(x) = x + 5\\) e \\(g(x) = 3x\\), calcule \\(f(g(2))\\) e \\(g(f(2))\\).",
-     "r": "\\(g(2) = 6\\), \\(f(6) = 11\\). \\(f(2) = 7\\), \\(g(7) = 21\\). Ordens diferentes, resultados diferentes."
+     "r": "Passo 1: em \\(f(g(2))\\), a de dentro age primeiro: \\(g(2) = 6\\), depois \\(f(6) = 11\\). Passo 2: em \\(g(f(2))\\): \\(f(2) = 7\\), depois \\(g(7) = 21\\). Conferência pelas fórmulas: \\(f(g(x)) = 3x + 5\\) dá 11 em \\(x = 2\\), e \\(g(f(x)) = 3x + 15\\) dá 21. Ordens diferentes, resultados diferentes."
     },
     {
      "q": "Ache a inversa de \\(f(x) = \\frac{x + 4}{3}\\).",
@@ -2748,7 +3130,8 @@
    "erros": [
     "Confundir \\(f^{-1}(x)\\) com \\(\\frac{1}{f(x)}\\). O expoente \\(-1\\) aqui indica inversa, não inverso multiplicativo: para \\(f(x) = 2x + 1\\), \\(f^{-1}(x) = \\frac{x - 1}{2}\\), e não \\(\\frac{1}{2x + 1}\\).",
     "Fazer a composição na ordem errada: em \\(f(g(x))\\), quem age primeiro é \\(g\\), a de dentro.",
-    "Esquecer os parênteses ao substituir: \\(f(x) = x^2\\) com \\(g(x) = x + 1\\) dá \\((x + 1)^2 = x^2 + 2x + 1\\), não \\(x^2 + 1\\)."
+    "Esquecer os parênteses ao substituir: \\(f(x) = x^2\\) com \\(g(x) = x + 1\\) dá \\((x + 1)^2 = x^2 + 2x + 1\\), não \\(x^2 + 1\\).",
+    "Esquecer que o domínio da inversa é a imagem da original. Para \\(f(x) = \\frac{2x + 1}{x - 3}\\), o valor 2 nunca é atingido por \\(f\\), e por isso \\(f^{-1}(x) = \\frac{3x + 1}{x - 2}\\) exclui \\(x = 2\\)."
    ],
    "exercicios": [
     {
@@ -2818,6 +3201,44 @@
       ],
       "u": "°C",
       "dica": "temperatura em °C"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Com \\(f(x) = x + 3\\) e \\(g(x) = 2x\\), calcule \\(g(f(1))\\).",
+     "r": "\\(f(1) = 4\\) e \\(g(4) = 8\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       8
+      ],
+      "u": "",
+      "dica": "valor de g(f(1))"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Sabendo que \\(f(x) = 2x + 1\\) e \\(f(g(x)) = 6x - 3\\), ache \\(g(x)\\).",
+     "r": "\\(f(g(x)) = 2g(x) + 1 = 6x - 3\\), então \\(2g(x) = 6x - 4\\) e \\(g(x) = 3x - 2\\). Conferindo: \\(g(1) = 1\\), \\(f(1) = 3 = 6 - 3\\).",
+     "gab": {
+      "t": "expr",
+      "v": "3*x-2",
+      "var": "x",
+      "dica": "g(x) em função de x"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Seja \\(f(x) = \\frac{2x + 1}{x - 3}\\), com \\(x \\ne 3\\). Calcule \\(f^{-1}(9)\\) e diga qual número real fica fora do domínio de \\(f^{-1}\\).",
+     "r": "Inversa: \\(x = \\frac{2y + 1}{y - 3} \\Rightarrow xy - 3x = 2y + 1 \\Rightarrow y(x - 2) = 3x + 1 \\Rightarrow f^{-1}(x) = \\frac{3x + 1}{x - 2}\\). \\(f^{-1}(9) = \\frac{28}{7} = 4\\) (confira: \\(f(4) = 9\\)). Fica fora o \\(x = 2\\), valor que \\(f\\) nunca atinge.",
+     "gab": {
+      "t": "num",
+      "v": [
+       4,
+       2
+      ],
+      "u": "",
+      "dica": "f⁻¹(9) e o valor excluído; sep. por ;"
      }
     }
    ],
@@ -2905,19 +3326,23 @@
      "v": "Simétricos em relação à reta \\(y = x\\)."
     }
    ],
-   "le": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, capítulo sobre função composta e função inversa.",
+   "le": "Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulos sobre função composta e função inversa.",
    "refs": [
     {
      "tipo": "livro",
-     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, Saraiva, capítulo sobre função composta e função inversa"
+     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulos sobre função composta, funções injetora, sobrejetora e bijetora e função inversa"
     },
     {
      "tipo": "livro",
-     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulos sobre função composta e função inversa"
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 1, Saraiva, capítulo sobre função composta e função inversa"
     },
     {
      "tipo": "livro",
-     "t": "Lima, E. L. et al. A Matemática do Ensino Médio, vol. 1, SBM, capítulo sobre funções (composição e inversa)"
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 1, Ática, capítulo sobre função composta e função inversa"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulo sobre função composta e função inversa"
     }
    ],
    "video": "",
@@ -3192,6 +3617,632 @@
      "r": 77,
      "un": "°F",
      "com": "\\(1{,}8 \\cdot 25 = 45\\); \\(45 + 32 = 77\\) °F."
+    }
+   ]
+  },
+  {
+   "t": "Inequações do 2º grau, produto e quociente",
+   "tema": "Inequações",
+   "min": 30,
+   "intro": "Lucro positivo, bola acima da rede, plano mais barato: muitas perguntas não querem um número, querem uma faixa de valores. Este conteúdo ensina a resolver inequações do 2º grau, produto e quociente com o esboço da parábola e o quadro de sinais, do jeito que caem no vestibular.",
+   "secoes": [
+    {
+     "h": "Da equação à inequação: a resposta vira um intervalo",
+     "p": [
+      "Uma equação pergunta onde uma expressão <b>vale</b> zero. Uma inequação pergunta onde ela é <b>maior</b> ou <b>menor</b> que zero. A diferença parece pequena, mas muda a cara da resposta: em vez de alguns números soltos, você encontra faixas inteiras de valores. “Para que produções o lucro é positivo?”, “durante quanto tempo a bola fica acima de 15 m?”, “a partir de quantos minutos o plano A fica mais barato?”: todas são inequações.",
+      "Essas faixas se escrevem como <b>intervalos</b>. O colchete virado para dentro inclui a ponta, o parêntese exclui: \\([1, 3]\\) é \\(1 \\le x \\le 3\\), e \\((1, 3]\\) é \\(1 \\lt x \\le 3\\). Na reta, ponta incluída é bolinha cheia e ponta excluída é bolinha vazia. O infinito é sempre aberto. Quando a resposta tem duas faixas, elas se juntam com o símbolo de união: “\\(x \\le -2\\) ou \\(x \\gt 3\\)” é \\((-\\infty, -2] \\cup (3, +\\infty)\\).",
+      "A inequação do 1º grau você já resolve como uma equação, com uma regra a mais: multiplicar ou dividir por número negativo inverte o sinal da desigualdade. Em \\(-2x + 6 \\gt 0\\), vem \\(-2x \\gt -6\\) e, dividindo por \\(-2\\), \\(x \\lt 3\\). Pelo gráfico chega-se ao mesmo lugar: a reta \\(y = -2x + 6\\) é decrescente e zera em 3, então fica positiva antes do 3. Esse segundo jeito, olhar o sinal da função, é o que resolve todas as inequações deste conteúdo."
+     ]
+    },
+    {
+     "h": "Inequação do 2º grau: esboce a parábola e leia",
+     "p": [
+      "Para resolver \\(ax^2 + bx + c \\gt 0\\) (ou \\(\\lt\\), \\(\\ge\\), \\(\\le\\)), não é preciso desenhar a parábola com capricho. Bastam duas informações: as <b>raízes</b> e a <b>concavidade</b>. O roteiro tem três passos: deixe tudo de um lado, comparado com zero; ache as raízes e veja o sinal de \\(a\\); faça um esboço e leia os trechos em que a curva fica acima (positiva) ou abaixo (negativa) do eixo \\(x\\).",
+      "Veja \\(x^2 - 2x - 3 \\le 0\\), a parábola da figura. \\(\\Delta = 4 + 12 = 16\\) e as raízes são \\(-1\\) e \\(3\\). Como \\(a = 1 \\gt 0\\), a concavidade é para cima, e a curva só fica abaixo do eixo entre as raízes. Com o “igual”, as raízes entram: a solução é \\(-1 \\le x \\le 3\\), ou \\([-1, 3]\\). Se a pergunta fosse \\(x^2 - 2x - 3 \\gt 0\\), a resposta seria o lado de fora: \\(x \\lt -1\\) ou \\(x \\gt 3\\). Conferência rápida: \\(x = 0\\) dá \\(-3\\), negativo, e de fato 0 está entre as raízes.",
+      "Daí sai uma regra que vale para qualquer quadrática com duas raízes: <b>fora das raízes, o sinal é o mesmo de \\(a\\); entre elas, o contrário</b>. Em \\(-x^2 + 5x - 4 \\ge 0\\), as raízes são 1 e 4 e \\(a \\lt 0\\): fora delas a função é negativa e entre elas é positiva, então a solução é \\(1 \\le x \\le 4\\). Outro caminho é multiplicar tudo por \\(-1\\), lembrando de inverter o sinal: \\(x^2 - 5x + 4 \\le 0\\), que dá o mesmo intervalo.",
+      "Os casos sem duas raízes caem muito como pegadinha. Com \\(\\Delta = 0\\), como em \\((x - 2)^2\\), a parábola só encosta no eixo: \\((x - 2)^2 \\gt 0\\) vale para todo \\(x \\ne 2\\); \\((x - 2)^2 \\ge 0\\) vale para todo real; \\((x - 2)^2 \\lt 0\\) não tem solução; e \\((x - 2)^2 \\le 0\\) só vale em \\(x = 2\\). Com \\(\\Delta \\lt 0\\), a parábola nem encosta: \\(x^2 + x + 1\\) (\\(\\Delta = -3\\)) é sempre positiva, então \\(x^2 + x + 1 \\gt 0\\) vale para todo real e \\(x^2 + x + 1 \\lt 0\\) não tem solução."
+     ]
+    },
+    {
+     "h": "Inequação produto: o quadro de sinais",
+     "p": [
+      "Agora, \\((x - 1)(x + 2)(3 - x) \\ge 0\\). Multiplicar tudo daria um polinômio de grau 3, e Bhaskara não serve para ele. Só que não é preciso: o sinal de um produto depende apenas do sinal de cada fator. Um número par de fatores negativos dá produto positivo; um número ímpar dá produto negativo. Basta, então, saber onde cada fator é positivo ou negativo.",
+      "É o que organiza o <b>quadro de sinais</b>, da segunda figura. Passo 1: ache o zero de cada fator (aqui, 1, \\(-2\\) e 3) e coloque-os em ordem numa reta: \\(-2\\), 1, 3. Passo 2: em cada linha, faça o sinal de um fator; como cada um é uma função afim, ele tem o sinal de \\(a\\) depois do zero e o contrário antes. Repare que \\(3 - x\\) tem \\(a = -1\\): é positivo antes do 3 e negativo depois. Passo 3: multiplique os sinais coluna por coluna.",
+      "O resultado é: \\(+\\) antes de \\(-2\\), \\(-\\) entre \\(-2\\) e 1, \\(+\\) entre 1 e 3, \\(-\\) depois de 3. Como a pergunta é \\(\\ge 0\\), ficam os trechos positivos e os zeros: \\(x \\le -2\\) ou \\(1 \\le x \\le 3\\). Conferência: \\(x = 2\\) dá \\(1 \\cdot 4 \\cdot 1 = 4\\), positivo, e está na resposta; \\(x = 0\\) dá \\((-1) \\cdot 2 \\cdot 3 = -6\\), negativo, e está fora.",
+      "Um fator do 2º grau entra no quadro com o seu próprio estudo de sinal (o da parábola). E fatores que nunca mudam de sinal podem ser deixados de lado: \\(x^2 + 1\\) é sempre positivo e não altera nada. Já um quadrado como \\((x - 4)^2\\) nunca é negativo, mas zera em \\(x = 4\\): numa desigualdade estrita (\\(\\gt\\) ou \\(\\lt\\)), o 4 precisa sair da resposta."
+     ]
+    },
+    {
+     "h": "Inequação quociente: o denominador pede cuidado",
+     "p": [
+      "Num quociente, a regra de sinais é a mesma do produto (\\(+\\) dividido por \\(-\\) dá \\(-\\)), então o quadro funciona igual. A diferença está nos zeros do <b>denominador</b>: neles a expressão nem existe. Por isso eles <b>nunca</b> entram na resposta, nem quando a desigualdade tem o “igual”. No quadro, marque-os com bolinha vazia.",
+      "Em \\(\\frac{x - 3}{x + 1} \\le 0\\), o numerador zera em 3 e o denominador em \\(-1\\). Os sinais ficam: antes de \\(-1\\), \\(\\frac{-}{-} = +\\); entre \\(-1\\) e 3, \\(\\frac{-}{+} = -\\); depois de 3, \\(+\\). A solução é \\(-1 \\lt x \\le 3\\): o 3 entra (o quociente vale zero ali) e o \\(-1\\) sai (divisão por zero).",
+      "O erro clássico é “passar o denominador multiplicando”. Em \\(\\frac{2x - 1}{x - 2} \\ge 1\\), não dá para multiplicar por \\(x - 2\\), porque o sinal dele muda conforme \\(x\\), e isso decidiria se a desigualdade inverte ou não. O certo é levar tudo para um lado: \\(\\frac{2x - 1}{x - 2} - 1 \\ge 0\\), ou seja, \\(\\frac{(2x - 1) - (x - 2)}{x - 2} = \\frac{x + 1}{x - 2} \\ge 0\\). Pelo quadro, \\(x \\le -1\\) ou \\(x \\gt 2\\). Quem multiplica direto chega a \\(x \\ge -1\\), e o teste com \\(x = 0\\) desmente: \\(\\frac{-1}{-2} = 0{,}5\\), que não é \\(\\ge 1\\).",
+      "Esse tipo de conta volta no cálculo de domínio. Em \\(f(x) = \\sqrt{\\frac{x + 3}{2 - x}}\\), o radicando precisa ser \\(\\ge 0\\): pelo quadro, \\(-3 \\le x \\lt 2\\). O 2 sai porque zera o denominador; o \\(-3\\) entra porque raiz de zero existe."
+     ]
+    },
+    {
+     "h": "Sistemas de inequações e aplicações",
+     "p": [
+      "Quando duas condições precisam valer ao mesmo tempo, resolva cada uma e fique com a <b>interseção</b>, como no domínio de uma função. Em \\(x^2 - 4 \\ge 0\\) e \\(x - 5 \\lt 0\\): a primeira dá \\(x \\le -2\\) ou \\(x \\ge 2\\); a segunda, \\(x \\lt 5\\). Juntando, \\(x \\le -2\\) ou \\(2 \\le x \\lt 5\\). A inequação dupla \\(-1 \\lt 2x + 3 \\le 7\\) é um sistema escrito numa linha só: subtraia 3 e divida por 2 nas três partes, e vem \\(-2 \\lt x \\le 2\\).",
+      "Na física, uma bola lançada para cima com \\(h(t) = 20t - 5t^2\\) (metros e segundos) fica a 15 m ou mais quando \\(20t - 5t^2 \\ge 15\\). Passando tudo para um lado e dividindo por 5: \\(t^2 - 4t + 3 \\le 0\\), com raízes 1 e 3. A bola está acima dos 15 m de \\(t = 1\\) s até \\(t = 3\\) s, durante 2 segundos. Repare que a resposta da pergunta “por quanto tempo” é a <b>largura</b> do intervalo, e não uma das pontas.",
+      "Na economia, o lucro \\(L(x) = -x^2 + 40x - 300\\) (o mesmo do conteúdo de função quadrática) é positivo quando \\(x^2 - 40x + 300 \\lt 0\\), ou seja, entre as raízes 10 e 30. Produzir menos de 10 ou mais de 30 centenas de peças dá prejuízo. A inequação transforma a pergunta “vale a pena?” numa faixa de valores, que é o tipo de resposta que uma empresa usa para decidir."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, inequações aparecem quase sempre dentro de um contexto: faixa de produção com lucro, tempo em que um objeto fica acima de certa altura, intervalo de preços em que uma opção é vantajosa, valores de uma medida dentro de um limite. Nos vestibulares tradicionais (FUVEST, UNICAMP, UNESP) e, com muita frequência, nas escolas militares, caem inequações produto e quociente, domínio de funções com raiz de fração e sistemas, em geral pedindo o conjunto solução ou quantos inteiros ele contém.",
+      "As pegadinhas mais comuns: multiplicar pelo denominador; incluir na resposta o zero do denominador; esquecer de inverter a desigualdade ao multiplicar por negativo; ler o lado errado da parábola (entre × fora); tratar \\(\\Delta \\lt 0\\) como “sem solução” mesmo quando a pergunta é \\(\\gt 0\\) e \\(a \\gt 0\\); e, em contagem de inteiros, errar as pontas abertas e fechadas. Hábito que evita erro: depois de montar a resposta, teste um número de dentro e um de fora de cada intervalo na inequação original.",
+      "<b>Resumo para revisar</b>: inequação = onde a expressão é positiva ou negativa; a resposta é um intervalo ou uma união de intervalos. Dividiu ou multiplicou por negativo, inverte o sinal. 2º grau: ache raízes e concavidade; fora das raízes, sinal de \\(a\\); entre elas, o contrário. \\(\\Delta = 0\\): sinal de \\(a\\) em todo lugar, menos na raiz; \\(\\Delta \\lt 0\\): sinal de \\(a\\) em todo lugar. Produto e quociente: quadro de sinais com o zero de cada fator. Zero do denominador nunca entra. Nunca multiplique pelo denominador: passe tudo para um lado. Sistema: interseção das soluções."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[a\\gt 0:\\quad ax^2+bx+c\\lt 0\\ \\Leftrightarrow\\ x_1\\lt x\\lt x_2\\]",
+     "d": "com duas raízes \\(x_1 \\lt x_2\\): fora delas, sinal de \\(a\\); entre elas, o contrário"
+    },
+    {
+     "f": "\\[\\Delta\\lt 0\\ \\Rightarrow\\ ax^2+bx+c\\ \\text{tem o sinal de } a \\text{ para todo } x\\]",
+     "d": "sem raízes reais, a parábola não cruza o eixo"
+    },
+    {
+     "f": "\\[\\frac{p(x)}{q(x)}\\ge 0:\\quad q(x)\\ne 0\\ \\text{sempre}\\]",
+     "d": "quociente: quadro de sinais igual ao do produto, e o zero do denominador nunca entra"
+    },
+    {
+     "f": "\\[\\frac{p(x)}{q(x)}\\ge k\\ \\Rightarrow\\ \\frac{p(x)-k\\,q(x)}{q(x)}\\ge 0\\]",
+     "d": "passe tudo para um lado em vez de multiplicar pelo denominador"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva \\(x^2 - 2x - 3 \\le 0\\).",
+     "r": "Passo 1: raízes: \\(\\Delta = 4 + 12 = 16\\), \\(x = \\frac{2 \\pm 4}{2}\\), ou seja, \\(-1\\) e \\(3\\). Passo 2: \\(a = 1 \\gt 0\\), concavidade para cima: negativa entre as raízes. Passo 3: com o “igual”, as raízes entram: \\(S = [-1, 3]\\). Conferência: \\(x = 0\\) dá \\(-3 \\le 0\\) (dentro) e \\(x = 4\\) dá \\(5\\) (fora)."
+    },
+    {
+     "q": "Resolva \\((x - 1)(x + 2)(3 - x) \\ge 0\\).",
+     "r": "Passo 1: zeros dos fatores: 1, \\(-2\\) e 3; em ordem, \\(-2\\), 1, 3. Passo 2: sinais. \\(x + 2\\): \\(-\\) antes de \\(-2\\), \\(+\\) depois. \\(x - 1\\): \\(-\\) antes de 1, \\(+\\) depois. \\(3 - x\\): \\(+\\) antes de 3, \\(-\\) depois. Passo 3: produto por trecho: \\(+\\), \\(-\\), \\(+\\), \\(-\\). Passo 4: \\(\\ge 0\\) com os zeros: \\(S = (-\\infty, -2] \\cup [1, 3]\\). Conferência: \\(x = 2\\) dá \\(4\\) e \\(x = 0\\) dá \\(-6\\)."
+    },
+    {
+     "q": "Resolva \\(\\frac{2x - 1}{x - 2} \\ge 1\\).",
+     "r": "Passo 1: passe tudo para um lado: \\(\\frac{2x - 1 - (x - 2)}{x - 2} = \\frac{x + 1}{x - 2} \\ge 0\\). Passo 2: zeros: \\(-1\\) (numerador, pode entrar) e 2 (denominador, nunca entra). Passo 3: sinais: \\(+\\) antes de \\(-1\\), \\(-\\) entre \\(-1\\) e 2, \\(+\\) depois de 2. Passo 4: \\(S = (-\\infty, -1] \\cup (2, +\\infty)\\). Conferência: \\(x = 3\\) dá \\(5 \\ge 1\\); \\(x = 0\\) dá \\(0{,}5\\), que não é \\(\\ge 1\\); \\(x = -1\\) dá exatamente 1."
+    }
+   ],
+   "erros": [
+    "Multiplicar os dois lados pelo denominador. O sinal dele depende de \\(x\\); passe tudo para um lado e use o quadro de sinais.",
+    "Pôr na resposta o zero do denominador. Em \\(\\frac{x - 3}{x + 1} \\le 0\\), o \\(-1\\) fica fora mesmo com o “igual”, porque ali a expressão não existe.",
+    "Ler o lado errado da parábola: com \\(a \\gt 0\\), “menor que zero” é <b>entre</b> as raízes, não fora. Na dúvida, teste um número.",
+    "Dizer “não tem solução” sempre que \\(\\Delta \\lt 0\\). \\(x^2 + x + 1 \\gt 0\\) tem \\(\\Delta \\lt 0\\) e vale para todo real; só \\(x^2 + x + 1 \\lt 0\\) não tem solução."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(-3x + 12 \\gt 0\\).",
+     "r": "\\(-3x \\gt -12\\); dividindo por \\(-3\\), o sinal inverte: \\(x \\lt 4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4
+      ],
+      "u": "",
+      "dica": "o número que limita: x < ?"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(x^2 - 9 \\lt 0\\).",
+     "r": "Raízes \\(\\pm 3\\), \\(a \\gt 0\\): negativa entre as raízes. \\(-3 \\lt x \\lt 3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -3,
+       3
+      ],
+      "u": "",
+      "dica": "os extremos do intervalo; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para que valores reais de \\(x\\) vale \\(x^2 + 1 \\gt 0\\): todos ou nenhum?",
+     "r": "\\(x^2 \\ge 0\\), então \\(x^2 + 1 \\ge 1 \\gt 0\\) sempre (e \\(\\Delta = -4 \\lt 0\\) com \\(a \\gt 0\\)). Vale para todos os reais.",
+     "gab": {
+      "t": "txt",
+      "v": [
+       "todos",
+       "todo",
+       "qualquer"
+      ],
+      "dica": "todos ou nenhum"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(x^2 - 2x - 15 \\ge 0\\).",
+     "r": "\\(\\Delta = 4 + 60 = 64\\), raízes \\(\\frac{2 \\pm 8}{2}\\): \\(-3\\) e \\(5\\). \\(a \\gt 0\\): positiva fora. \\(x \\le -3\\) ou \\(x \\ge 5\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -3,
+       5
+      ],
+      "u": "",
+      "dica": "os dois extremos; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(\\frac{x - 4}{x + 2} \\le 0\\).",
+     "r": "Zeros: 4 (numerador) e \\(-2\\) (denominador). Sinais: \\(+\\), \\(-\\), \\(+\\). Solução: \\(-2 \\lt x \\le 4\\) (o \\(-2\\) não entra).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -2,
+       4
+      ],
+      "u": "",
+      "dica": "os extremos do intervalo; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Determine o domínio de \\(f(x) = \\sqrt{-x^2 + 6x - 5}\\).",
+     "r": "Precisa de \\(-x^2 + 6x - 5 \\ge 0\\), ou \\(x^2 - 6x + 5 \\le 0\\). Raízes 1 e 5: \\(1 \\le x \\le 5\\). \\(D(f) = [1, 5]\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       5
+      ],
+      "u": "",
+      "dica": "os extremos do domínio; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) O lucro mensal de uma cooperativa é \\(L(x) = -2x^2 + 120x - 1000\\), em milhares de reais, com \\(x\\) em toneladas produzidas. A meta é lucrar pelo menos R$ 600 mil. Entre quantas toneladas a produção deve ficar?",
+     "r": "\\(-2x^2 + 120x - 1000 \\ge 600 \\Rightarrow -2x^2 + 120x - 1600 \\ge 0 \\Rightarrow x^2 - 60x + 800 \\le 0\\) (dividindo por \\(-2\\), o sinal inverte). \\(\\Delta = 3600 - 3200 = 400\\), raízes \\(\\frac{60 \\pm 20}{2}\\): 20 e 40. Entre 20 e 40 toneladas.",
+     "gab": {
+      "t": "num",
+      "v": [
+       20,
+       40
+      ],
+      "u": "t",
+      "dica": "menor e maior produção; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Quantos números inteiros \\(x\\), com \\(-5 \\le x \\le 5\\), satisfazem \\(\\frac{x^2 - 4}{x - 1} \\le 0\\)?",
+     "r": "Zeros: \\(-2\\) e 2 (numerador) e 1 (denominador). Sinais: \\(-\\) antes de \\(-2\\); \\(+\\) entre \\(-2\\) e 1; \\(-\\) entre 1 e 2; \\(+\\) depois de 2. Solução: \\(x \\le -2\\) ou \\(1 \\lt x \\le 2\\). Inteiros de \\(-5\\) a 5: \\(-5, -4, -3, -2\\) e 2. São 5.",
+     "gab": {
+      "t": "num",
+      "v": [
+       5
+      ],
+      "u": "",
+      "dica": "quantidade de inteiros"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Qual é a soma dos números inteiros que pertencem ao domínio de \\(f(x) = \\sqrt{\\frac{x + 3}{2 - x}}\\)?",
+     "r": "Precisa de \\(\\frac{x + 3}{2 - x} \\ge 0\\), com \\(x \\ne 2\\). Zeros: \\(-3\\) (entra) e 2 (não entra). Quadro: \\(-\\) antes de \\(-3\\), \\(+\\) entre \\(-3\\) e 2, \\(-\\) depois. Domínio \\([-3, 2)\\). Inteiros: \\(-3, -2, -1, 0, 1\\); soma \\(-5\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -5
+      ],
+      "u": "",
+      "dica": "soma dos inteiros"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "O conjunto solução de \\(x^2 - 4 \\gt 0\\) é:",
+     "alts": [
+      "\\(-2 \\lt x \\lt 2\\)",
+      "\\(x \\lt -2\\) ou \\(x \\gt 2\\)",
+      "\\(x \\gt 2\\)",
+      "\\(x \\gt 4\\)",
+      "\\(\\mathbb{R}\\)"
+     ],
+     "c": 1,
+     "com": "Raízes \\(\\pm 2\\) e \\(a \\gt 0\\): positiva fora das raízes. \\(-2 \\lt x \\lt 2\\) é a região negativa; \\(x \\gt 2\\) esquece o lado esquerdo."
+    },
+    {
+     "q": "A inequação \\(x^2 - 6x + 9 \\gt 0\\) vale para:",
+     "alts": [
+      "nenhum \\(x\\)",
+      "todo \\(x\\) real",
+      "só \\(x = 3\\)",
+      "todo \\(x \\ne 3\\)",
+      "\\(x \\gt 3\\)"
+     ],
+     "c": 3,
+     "com": "\\(x^2 - 6x + 9 = (x - 3)^2\\), que é positivo em todo lugar, menos em \\(x = 3\\), onde vale zero. “Todo real” esquece que \\(0 \\gt 0\\) é falso."
+    },
+    {
+     "q": "A solução de \\(\\frac{x - 2}{x + 5} \\ge 0\\) é:",
+     "alts": [
+      "\\(x \\lt -5\\) ou \\(x \\ge 2\\)",
+      "\\(x \\le -5\\) ou \\(x \\ge 2\\)",
+      "\\(-5 \\lt x \\le 2\\)",
+      "\\(x \\ge 2\\)",
+      "\\(-5 \\le x \\le 2\\)"
+     ],
+     "c": 0,
+     "com": "Quadro: \\(+\\) antes de \\(-5\\), \\(-\\) entre \\(-5\\) e 2, \\(+\\) depois. O 2 entra (o quociente vale zero), o \\(-5\\) nunca entra (zera o denominador). A alternativa com \\(x \\le -5\\) é a pegadinha."
+    },
+    {
+     "q": "Quantos números inteiros satisfazem \\(x^2 - 7x + 10 \\lt 0\\)?",
+     "alts": [
+      "1",
+      "4",
+      "2",
+      "3",
+      "0"
+     ],
+     "c": 2,
+     "com": "Raízes 2 e 5, \\(a \\gt 0\\): negativa entre elas, \\(2 \\lt x \\lt 5\\). Os inteiros são 3 e 4. Quem conta 2, 3, 4 e 5 esqueceu que a desigualdade é estrita."
+    },
+    {
+     "q": "(Estilo ENEM) A altura de uma bola é \\(h(t) = 30t - 5t^2\\) (metros, segundos). Durante quanto tempo ela fica acima de 25 m?",
+     "alts": [
+      "\\(3\\,\\mathrm{s}\\)",
+      "\\(5\\,\\mathrm{s}\\)",
+      "\\(6\\,\\mathrm{s}\\)",
+      "\\(2\\,\\mathrm{s}\\)",
+      "\\(4\\,\\mathrm{s}\\)"
+     ],
+     "c": 4,
+     "com": "\\(30t - 5t^2 \\gt 25 \\Rightarrow t^2 - 6t + 5 \\lt 0 \\Rightarrow 1 \\lt t \\lt 5\\): 4 segundos. 5 s é o instante em que ela volta aos 25 m, e 6 s é o tempo total no ar."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Sinal de \\(ax^2 + bx + c\\) com duas raízes",
+     "v": "Fora das raízes: sinal de \\(a\\). Entre elas: o contrário."
+    },
+    {
+     "f": "\\(\\Delta \\lt 0\\) numa inequação do 2º grau",
+     "v": "A expressão tem o sinal de \\(a\\) para todo \\(x\\): ou vale sempre, ou nunca."
+    },
+    {
+     "f": "Zero do denominador na resposta?",
+     "v": "Nunca entra, nem com \\(\\ge\\) ou \\(\\le\\)."
+    },
+    {
+     "f": "Como resolver \\(\\frac{p}{q} \\ge k\\)?",
+     "v": "Passe tudo para um lado: \\(\\frac{p - kq}{q} \\ge 0\\). Não multiplique por \\(q\\)."
+    },
+    {
+     "f": "Multiplicou por negativo",
+     "v": "Inverta o sinal da desigualdade."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulos sobre inequações (inequações do 2º grau, inequações produto e quociente)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 1, Saraiva, capítulo sobre função quadrática (estudo do sinal e inequações)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 1, Ática, capítulo sobre função quadrática (inequações do 2º grau)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulo sobre inequações"
+    }
+   ],
+   "le": "Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulos sobre inequações.",
+   "video": "",
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 320\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"i175k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker></defs><rect x=\"200.0\" y=\"30.0\" width=\"240.0\" height=\"250.0\" fill=\"#D99A1E\" fill-opacity=\"0.12\"/><line x1=\"80.0\" y1=\"166.4\" x2=\"570.0\" y2=\"166.4\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#i175k)\"/><line x1=\"260.0\" y1=\"280.0\" x2=\"260.0\" y2=\"24.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#i175k)\"/><text x=\"572.0\" y=\"158.4\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">x</text><text x=\"268.0\" y=\"32.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">y</text><line x1=\"140.0\" y1=\"163.4\" x2=\"140.0\" y2=\"169.4\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"140.0\" y=\"183.4\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">−2</text><line x1=\"320.0\" y1=\"163.4\" x2=\"320.0\" y2=\"169.4\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"320.0\" y=\"183.4\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">1</text><line x1=\"380.0\" y1=\"163.4\" x2=\"380.0\" y2=\"169.4\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"380.0\" y=\"183.4\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">2</text><line x1=\"500.0\" y1=\"163.4\" x2=\"500.0\" y2=\"169.4\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"500.0\" y=\"183.4\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">4</text><path d=\"M146.0 66.1 L147.7 69.9 L149.5 73.7 L151.2 77.4 L153.0 81.1 L154.7 84.8 L156.4 88.4 L158.2 92.0 L159.9 95.5 L161.7 99.0 L163.4 102.5 L165.1 105.9 L166.9 109.3 L168.6 112.6 L170.4 115.9 L172.1 119.2 L173.8 122.4 L175.6 125.6 L177.3 128.8 L179.1 131.9 L180.8 134.9 L182.5 138.0 L184.3 141.0 L186.0 143.9 L187.8 146.9 L189.5 149.8 L191.2 152.6 L193.0 155.4 L194.7 158.2 L196.5 160.9 L198.2 163.6 L199.9 166.3 L201.7 168.9 L203.4 171.5 L205.2 174.0 L206.9 176.5 L208.6 179.0 L210.4 181.4 L212.1 183.8 L213.9 186.2 L215.6 188.5 L217.3 190.7 L219.1 193.0 L220.8 195.2 L222.6 197.3 L224.3 199.5 L226.0 201.5 L227.8 203.6 L229.5 205.6 L231.3 207.6 L233.0 209.5 L234.7 211.4 L236.5 213.2 L238.2 215.1 L240.0 216.8 L241.7 218.6 L243.4 220.3 L245.2 221.9 L246.9 223.6 L248.7 225.1 L250.4 226.7 L252.1 228.2 L253.9 229.7 L255.6 231.1 L257.4 232.5 L259.1 233.9 L260.8 235.2 L262.6 236.5 L264.3 237.7 L266.1 238.9 L267.8 240.1 L269.5 241.2 L271.3 242.3 L273.0 243.3 L274.8 244.4 L276.5 245.3 L278.2 246.3 L280.0 247.2 L281.7 248.0 L283.5 248.8 L285.2 249.6 L286.9 250.4 L288.7 251.1 L290.4 251.7 L292.2 252.4 L293.9 253.0 L295.6 253.5 L297.4 254.0 L299.1 254.5 L300.9 255.0 L302.6 255.4 L304.3 255.7 L306.1 256.0 L307.8 256.3 L309.6 256.6 L311.3 256.8 L313.0 257.0 L314.8 257.1 L316.5 257.2 L318.3 257.3 L320.0 257.3 L321.7 257.3 L323.5 257.2 L325.2 257.1 L327.0 257.0 L328.7 256.8 L330.4 256.6 L332.2 256.3 L333.9 256.0 L335.7 255.7 L337.4 255.4 L339.1 255.0 L340.9 254.5 L342.6 254.0 L344.4 253.5 L346.1 253.0 L347.8 252.4 L349.6 251.7 L351.3 251.1 L353.1 250.4 L354.8 249.6 L356.5 248.8 L358.3 248.0 L360.0 247.2 L361.8 246.3 L363.5 245.3 L365.2 244.4 L367.0 243.3 L368.7 242.3 L370.5 241.2 L372.2 240.1 L373.9 238.9 L375.7 237.7 L377.4 236.5 L379.2 235.2 L380.9 233.9 L382.6 232.5 L384.4 231.1 L386.1 229.7 L387.9 228.2 L389.6 226.7 L391.3 225.1 L393.1 223.6 L394.8 221.9 L396.6 220.3 L398.3 218.6 L400.0 216.8 L401.8 215.1 L403.5 213.2 L405.3 211.4 L407.0 209.5 L408.7 207.6 L410.5 205.6 L412.2 203.6 L414.0 201.5 L415.7 199.5 L417.4 197.3 L419.2 195.2 L420.9 193.0 L422.7 190.7 L424.4 188.5 L426.1 186.2 L427.9 183.8 L429.6 181.4 L431.4 179.0 L433.1 176.5 L434.8 174.0 L436.6 171.5 L438.3 168.9 L440.1 166.3 L441.8 163.6 L443.5 160.9 L445.3 158.2 L447.0 155.4 L448.8 152.6 L450.5 149.8 L452.2 146.9 L454.0 143.9 L455.7 141.0 L457.5 138.0 L459.2 134.9 L460.9 131.9 L462.7 128.8 L464.4 125.6 L466.2 122.4 L467.9 119.2 L469.6 115.9 L471.4 112.6 L473.1 109.3 L474.9 105.9 L476.6 102.5 L478.3 99.0 L480.1 95.5 L481.8 92.0 L483.6 88.4 L485.3 84.8 L487.0 81.1 L488.8 77.4 L490.5 73.7 L492.3 69.9 L494.0 66.1\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\"/><line x1=\"200.0\" y1=\"166.4\" x2=\"440.0\" y2=\"166.4\" stroke=\"#D99A1E\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"200.0\" cy=\"166.4\" r=\"5\" fill=\"#3D2A9E\"/><circle cx=\"440.0\" cy=\"166.4\" r=\"5\" fill=\"#3D2A9E\"/><text x=\"191.0\" y=\"185.4\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"end\">−1</text><text x=\"449.0\" y=\"185.4\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"start\">3</text><text x=\"116.0\" y=\"116.4\" font-size=\"22\" fill=\"#8762F3\" text-anchor=\"middle\">+</text><text x=\"524.0\" y=\"116.4\" font-size=\"22\" fill=\"#8762F3\" text-anchor=\"middle\">+</text><text x=\"320.0\" y=\"216.4\" font-size=\"22\" fill=\"#D99A1E\" text-anchor=\"middle\">−</text><text x=\"320.0\" y=\"270.4\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">vértice (1, −4)</text><circle cx=\"320.0\" cy=\"257.3\" r=\"3.5\" fill=\"#8762F3\"/><text x=\"506.0\" y=\"43.6\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"end\">f(x) = x² − 2x − 3</text><text x=\"500.0\" y=\"248.2\" font-size=\"13\" fill=\"#D99A1E\" text-anchor=\"middle\">f(x) ≤ 0 para −1 ≤ x ≤ 3</text></svg>",
+     "leg": "A parábola de x² − 2x − 3 fica abaixo do eixo só entre as raízes −1 e 3 (faixa dourada): é a solução de x² − 2x − 3 ≤ 0."
+    },
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 260\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"i175q\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker></defs><line x1=\"170\" y1=\"40\" x2=\"614\" y2=\"40\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#i175q)\"/><text x=\"616.0\" y=\"34.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">x</text><text x=\"277.5\" y=\"28.0\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"middle\">−2</text><line x1=\"277.5\" y1=\"44\" x2=\"277.5\" y2=\"236\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><text x=\"385.0\" y=\"28.0\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"middle\">1</text><line x1=\"385.0\" y1=\"44\" x2=\"385.0\" y2=\"236\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><text x=\"492.5\" y=\"28.0\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"middle\">3</text><line x1=\"492.5\" y1=\"44\" x2=\"492.5\" y2=\"236\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><text x=\"150.0\" y=\"83.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">x + 2</text><text x=\"223.8\" y=\"85.0\" font-size=\"20\" fill=\"#D99A1E\" text-anchor=\"middle\">−</text><text x=\"331.2\" y=\"85.0\" font-size=\"20\" fill=\"#8762F3\" text-anchor=\"middle\">+</text><text x=\"438.8\" y=\"85.0\" font-size=\"20\" fill=\"#8762F3\" text-anchor=\"middle\">+</text><text x=\"546.2\" y=\"85.0\" font-size=\"20\" fill=\"#8762F3\" text-anchor=\"middle\">+</text><text x=\"150.0\" y=\"129.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">x − 1</text><text x=\"223.8\" y=\"131.0\" font-size=\"20\" fill=\"#D99A1E\" text-anchor=\"middle\">−</text><text x=\"331.2\" y=\"131.0\" font-size=\"20\" fill=\"#D99A1E\" text-anchor=\"middle\">−</text><text x=\"438.8\" y=\"131.0\" font-size=\"20\" fill=\"#8762F3\" text-anchor=\"middle\">+</text><text x=\"546.2\" y=\"131.0\" font-size=\"20\" fill=\"#8762F3\" text-anchor=\"middle\">+</text><text x=\"150.0\" y=\"175.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">3 − x</text><text x=\"223.8\" y=\"177.0\" font-size=\"20\" fill=\"#8762F3\" text-anchor=\"middle\">+</text><text x=\"331.2\" y=\"177.0\" font-size=\"20\" fill=\"#8762F3\" text-anchor=\"middle\">+</text><text x=\"438.8\" y=\"177.0\" font-size=\"20\" fill=\"#8762F3\" text-anchor=\"middle\">+</text><text x=\"546.2\" y=\"177.0\" font-size=\"20\" fill=\"#D99A1E\" text-anchor=\"middle\">−</text><line x1=\"30\" y1=\"190\" x2=\"600\" y2=\"190\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"150.0\" y=\"221.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"end\" font-weight=\"600\">produto</text><text x=\"223.8\" y=\"223.0\" font-size=\"20\" fill=\"#8762F3\" text-anchor=\"middle\">+</text><text x=\"331.2\" y=\"223.0\" font-size=\"20\" fill=\"#8762F3\" text-anchor=\"middle\">−</text><text x=\"438.8\" y=\"223.0\" font-size=\"20\" fill=\"#8762F3\" text-anchor=\"middle\">+</text><text x=\"546.2\" y=\"223.0\" font-size=\"20\" fill=\"#8762F3\" text-anchor=\"middle\">−</text><text x=\"385.0\" y=\"252.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\">≥ 0 em x ≤ −2 ou 1 ≤ x ≤ 3</text></svg>",
+     "leg": "Quadro de sinais de (x + 2)(x − 1)(3 − x): o sinal de cada fator em cada trecho e, embaixo, o sinal do produto."
+    }
+   ],
+   "id": 175,
+   "missao": {
+    "gancho": {
+     "h": "Quanto tempo lá em cima?",
+     "p": "Um goleiro chuta a bola para o alto. A altura dela é \\(h(t) = 20t - 5t^2\\), em metros, com t em segundos. A rede de proteção atrás do gol tem 15 m de altura.",
+     "palpite": {
+      "q": "Durante quanto tempo a bola fica a 15 m ou mais?",
+      "alts": [
+       "1 s",
+       "2 s",
+       "3 s",
+       "4 s"
+      ],
+      "c": 1,
+      "rev": "\\(20t - 5t^2 \\ge 15\\) vira \\(t^2 - 4t + 3 \\le 0\\), com raízes 1 e 3. A bola está acima dos 15 m de \\(t = 1\\) s a \\(t = 3\\) s: 2 segundos. A resposta de “quanto tempo” é a largura do intervalo."
+     }
+    },
+    "sabia": "Os símbolos \\(\\lt\\) e \\(\\gt\\) apareceram num livro do matemático inglês Thomas Harriot, publicado em 1631, dez anos depois da morte dele.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Resolva \\(-2x + 8 \\gt 0\\). A resposta é \\(x \\lt\\) quanto?",
+      "r": 4,
+      "com": "\\(-2x \\gt -8\\); dividindo por \\(-2\\), o sinal inverte: \\(x \\lt 4\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Onde vale \\(x^2 - 4x + 3 \\lt 0\\)?",
+      "alts": [
+       "\\(1 \\lt x \\lt 3\\)",
+       "\\(x \\lt 1\\) ou \\(x \\gt 3\\)",
+       "\\(x \\gt 3\\)",
+       "para todo real"
+      ],
+      "c": 0,
+      "com": "Raízes 1 e 3 e \\(a \\gt 0\\): a parábola fica abaixo do eixo entre as raízes."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Qual é o sinal de \\((x + 2)(x - 1)(x - 3)\\) em \\(x = 0\\)?",
+      "alts": [
+       "positivo",
+       "negativo",
+       "zero"
+      ],
+      "c": 0,
+      "com": "\\(2 \\cdot (-1) \\cdot (-3) = 6\\). Dois fatores negativos: produto positivo."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "Em \\(\\frac{x - 3}{x + 1} \\ge 0\\), o \\(x = -1\\) entra na resposta.",
+      "v": false,
+      "com": "Em \\(x = -1\\) o denominador zera e a expressão nem existe. Zero do denominador nunca entra."
+     },
+     {
+      "apos": 4,
+      "tipo": "numero",
+      "q": "Com \\(h(t) = 20t - 5t^2\\), a bola fica a 15 m ou mais de \\(t = 1\\) s até \\(t = 3\\) s. Por quantos segundos?",
+      "r": 2,
+      "un": "s",
+      "com": "A largura do intervalo: \\(3 - 1 = 2\\) segundos."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": 1,
+        "b": -2,
+        "c": -3
+       }
+      },
+      "missao": "Ajuste a parábola até ela coincidir com \\(y = x^2 - 2x - 3\\).",
+      "dica": "c é onde ela corta o eixo y; as raízes são \\(-1\\) e 3.",
+      "fim": "Ela fica abaixo do eixo x só entre \\(-1\\) e 3: essa é a solução de \\(x^2 - 2x - 3 \\lt 0\\)."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -5,
+       "max": 5,
+       "passo": 1,
+       "marcas": 1,
+       "alvo": 3,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até o maior inteiro que satisfaz \\(x^2 - 2x - 3 \\le 0\\).",
+      "dica": "A solução é \\(-1 \\le x \\le 3\\).",
+      "fim": "O 3 entra porque a desigualdade tem o “igual”: ali a expressão vale zero."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "\\(x^2 - 16 \\le 0\\) vale para:",
+      "alts": [
+       "\\(-4 \\le x \\le 4\\)",
+       "\\(x \\le -4\\) ou \\(x \\ge 4\\)",
+       "\\(x \\le 4\\)",
+       "\\(x \\le 16\\)"
+      ],
+      "c": 0,
+      "com": "Raízes \\(\\pm 4\\), \\(a \\gt 0\\): negativa entre elas, e o “igual” inclui as pontas."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(x^2 + 2 \\gt 0\\) vale para todo número real.",
+      "v": true,
+      "com": "\\(x^2 \\ge 0\\), então \\(x^2 + 2 \\ge 2\\). Nunca chega a zero."
+     },
+     {
+      "tipo": "numero",
+      "q": "Quantos inteiros satisfazem \\(x^2 - 5x + 4 \\lt 0\\)?",
+      "r": 2,
+      "com": "Raízes 1 e 4; negativa entre elas, sem as pontas: 2 e 3."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue a inequação à solução.",
+      "pares": [
+       [
+        "\\(x^2 - 1 \\gt 0\\)",
+        "\\(x \\lt -1\\) ou \\(x \\gt 1\\)"
+       ],
+       [
+        "\\(x^2 - 1 \\lt 0\\)",
+        "\\(-1 \\lt x \\lt 1\\)"
+       ],
+       [
+        "\\((x - 1)^2 \\gt 0\\)",
+        "todo \\(x \\ne 1\\)"
+       ],
+       [
+        "\\((x - 1)^2 \\lt 0\\)",
+        "nenhum \\(x\\)"
+       ]
+      ],
+      "com": "Com \\(a \\gt 0\\): fora das raízes é positiva, entre elas é negativa. Um quadrado nunca é negativo."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos do quadro de sinais.",
+      "itens": [
+       "deixar tudo de um lado, comparado com zero",
+       "achar o zero de cada fator",
+       "fazer o sinal de cada fator em cada trecho",
+       "multiplicar os sinais coluna por coluna",
+       "escolher os trechos com o sinal pedido"
+      ],
+      "com": "E zero de denominador sempre com bolinha vazia."
+     },
+     {
+      "tipo": "estima",
+      "q": "A bola de \\(h(t) = 30t - 5t^2\\) fica acima de 25 m entre \\(t = 1\\) e \\(t = 5\\). Por quantos segundos?",
+      "min": 0,
+      "max": 10,
+      "passo": 0.5,
+      "r": 4,
+      "tol": 0.5,
+      "un": "s",
+      "com": "\\(5 - 1 = 4\\) segundos. O 6 seria o tempo total no ar."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "numero",
+     "q": "Qual é o maior inteiro que satisfaz \\(-3x + 12 \\gt 0\\)?",
+     "r": 3,
+     "com": "\\(-3x \\gt -12\\) dá \\(x \\lt 4\\) (dividiu por negativo, inverteu). O 4 não entra; o maior inteiro é 3."
+    },
+    {
+     "tipo": "escolha",
+     "q": "Em qual gráfico \\(f(x) \\lt 0\\) só entre \\(-1\\) e 3?",
+     "alts": [
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"gráfico\"><line x1=\"10\" y1=\"60.0\" x2=\"110\" y2=\"60.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><line x1=\"60.0\" y1=\"10\" x2=\"60.0\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><path d=\"M35.0 110.0L36.2 104.1L37.5 98.4L38.8 92.9L40.0 87.6L41.2 82.5L42.5 77.6L43.8 72.9L45.0 68.4L46.2 64.1L47.5 60.0L48.8 56.1L50.0 52.4L51.2 48.9L52.5 45.6L53.8 42.5L55.0 39.6L56.2 36.9L57.5 34.4L58.8 32.1L60.0 30.0L61.2 28.1L62.5 26.4L63.8 24.9L65.0 23.6L66.2 22.5L67.5 21.6L68.8 20.9L70.0 20.4L71.2 20.1L72.5 20.0L73.8 20.1L75.0 20.4L76.2 20.9L77.5 21.6L78.8 22.5L80.0 23.6L81.2 24.9L82.5 26.4L83.8 28.1L85.0 30.0L86.2 32.1L87.5 34.4L88.8 36.9L90.0 39.6L91.2 42.5L92.5 45.6L93.8 48.9L95.0 52.4L96.2 56.1L97.5 60.0L98.8 64.1L100.0 68.4L101.2 72.9L102.5 77.6L103.8 82.5L105.0 87.6L106.2 92.9L107.5 98.4L108.8 104.1L110.0 110.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"gráfico\"><line x1=\"10\" y1=\"60.0\" x2=\"110\" y2=\"60.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><line x1=\"60.0\" y1=\"10\" x2=\"60.0\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><path d=\"M10.0 10.0L11.3 15.9L12.5 21.6L13.7 27.1L15.0 32.4L16.2 37.5L17.5 42.4L18.8 47.1L20.0 51.6L21.2 55.9L22.5 60.0L23.8 63.9L25.0 67.6L26.2 71.1L27.5 74.4L28.8 77.5L30.0 80.4L31.3 83.1L32.5 85.6L33.8 87.9L35.0 90.0L36.2 91.9L37.5 93.6L38.8 95.1L40.0 96.4L41.2 97.5L42.5 98.4L43.8 99.1L45.0 99.6L46.2 99.9L47.5 100.0L48.8 99.9L50.0 99.6L51.2 99.1L52.5 98.4L53.8 97.5L55.0 96.4L56.2 95.1L57.5 93.6L58.8 91.9L60.0 90.0L61.2 87.9L62.5 85.6L63.8 83.1L65.0 80.4L66.2 77.5L67.5 74.4L68.8 71.1L70.0 67.6L71.2 63.9L72.5 60.0L73.8 55.9L75.0 51.6L76.2 47.1L77.5 42.4L78.8 37.5L80.0 32.4L81.2 27.1L82.5 21.6L83.8 15.9L85.0 10.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"gráfico\"><line x1=\"10\" y1=\"60.0\" x2=\"110\" y2=\"60.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><line x1=\"60.0\" y1=\"10\" x2=\"60.0\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><path d=\"M35.0 10.0L36.2 15.9L37.5 21.6L38.8 27.1L40.0 32.4L41.2 37.5L42.5 42.4L43.8 47.1L45.0 51.6L46.2 55.9L47.5 60.0L48.8 63.9L50.0 67.6L51.2 71.1L52.5 74.4L53.8 77.5L55.0 80.4L56.2 83.1L57.5 85.6L58.8 87.9L60.0 90.0L61.2 91.9L62.5 93.6L63.8 95.1L65.0 96.4L66.2 97.5L67.5 98.4L68.8 99.1L70.0 99.6L71.2 99.9L72.5 100.0L73.8 99.9L75.0 99.6L76.2 99.1L77.5 98.4L78.8 97.5L80.0 96.4L81.2 95.1L82.5 93.6L83.8 91.9L85.0 90.0L86.2 87.9L87.5 85.6L88.8 83.1L90.0 80.4L91.2 77.5L92.5 74.4L93.8 71.1L95.0 67.6L96.2 63.9L97.5 60.0L98.8 55.9L100.0 51.6L101.2 47.1L102.5 42.4L103.8 37.5L105.0 32.4L106.2 27.1L107.5 21.6L108.8 15.9L110.0 10.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"gráfico\"><line x1=\"10\" y1=\"60.0\" x2=\"110\" y2=\"60.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><line x1=\"60.0\" y1=\"10\" x2=\"60.0\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><path d=\"M35.0 10.0L36.2 13.9L37.5 17.6L38.8 21.1L40.0 24.4L41.2 27.5L42.5 30.4L43.8 33.1L45.0 35.6L46.2 37.9L47.5 40.0L48.8 41.9L50.0 43.6L51.2 45.1L52.5 46.4L53.8 47.5L55.0 48.4L56.2 49.1L57.5 49.6L58.8 49.9L60.0 50.0L61.2 49.9L62.5 49.6L63.8 49.1L65.0 48.4L66.2 47.5L67.5 46.4L68.8 45.1L70.0 43.6L71.2 41.9L72.5 40.0L73.8 37.9L75.0 35.6L76.2 33.1L77.5 30.4L78.8 27.5L80.0 24.4L81.2 21.1L82.5 17.6L83.8 13.9L85.0 10.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+     ],
+     "c": 2,
+     "com": "A parábola para cima com raízes \\(-1\\) e 3 fica abaixo do eixo só entre elas. A de concavidade para baixo é negativa do lado de fora."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Resolva \\(x^2 - 9 \\le 0\\).",
+     "txt": "\\(x^2 = 9\\) dá \\(x =\\) [] ou \\(x =\\) [] ; a solução é [] \\(\\le x \\le\\) []",
+     "tiles": [
+      "-3",
+      "3",
+      "-3",
+      "3",
+      "9",
+      "-9"
+     ],
+     "r": [
+      "-3",
+      "3",
+      "-3",
+      "3"
+     ],
+     "com": "Raízes \\(\\pm 3\\) e \\(a \\gt 0\\): negativa entre elas, e o “igual” inclui as pontas."
+    },
+    {
+     "tipo": "reta",
+     "q": "Leve o ponto até o menor inteiro que satisfaz \\(x^2 - 5x + 4 \\le 0\\).",
+     "min": -5,
+     "max": 5,
+     "passo": 1,
+     "marcas": 1,
+     "ini": 0,
+     "r": 1,
+     "com": "Raízes 1 e 4: a solução é \\(1 \\le x \\le 4\\). O menor inteiro é 1."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue cada inequação à sua solução.",
+     "pares": [
+      [
+       "\\(x^2 - 4 \\gt 0\\)",
+       "\\(x \\lt -2\\) ou \\(x \\gt 2\\)"
+      ],
+      [
+       "\\(x^2 - 4 \\lt 0\\)",
+       "\\(-2 \\lt x \\lt 2\\)"
+      ],
+      [
+       "\\(x^2 + 4 \\gt 0\\)",
+       "todo real"
+      ],
+      [
+       "\\(x^2 + 4 \\lt 0\\)",
+       "nenhum real"
+      ]
+     ],
+     "com": "Com \\(a \\gt 0\\): fora das raízes, positiva; entre elas, negativa. Sem raízes, sempre positiva."
+    },
+    {
+     "tipo": "vf",
+     "q": "Para resolver \\(\\frac{2x - 1}{x - 2} \\ge 1\\), posso multiplicar os dois lados por \\(x - 2\\).",
+     "v": false,
+     "com": "O sinal de \\(x - 2\\) muda com \\(x\\). Passe tudo para um lado: \\(\\frac{x + 1}{x - 2} \\ge 0\\)."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte a solução de \\(\\frac{x - 3}{x + 1} \\le 0\\).",
+     "tiles": [
+      "\\(-1\\)",
+      "\\(\\lt\\)",
+      "\\(x\\)",
+      "\\(\\le\\)",
+      "\\(3\\)",
+      "\\(\\ge\\)",
+      "\\(-3\\)"
+     ],
+     "r": [
+      "\\(-1\\)",
+      "\\(\\lt\\)",
+      "\\(x\\)",
+      "\\(\\le\\)",
+      "\\(3\\)"
+     ],
+     "com": "Negativo entre \\(-1\\) e 3. O 3 entra (o quociente vale zero); o \\(-1\\) não (zera o denominador)."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Ordene os passos do quadro de sinais.",
+     "itens": [
+      "deixar tudo de um lado, comparado com zero",
+      "achar o zero de cada fator",
+      "fazer o sinal de cada fator em cada trecho",
+      "multiplicar os sinais coluna por coluna"
+     ],
+     "com": "No fim, escolha os trechos com o sinal pedido, sem os zeros do denominador."
+    },
+    {
+     "tipo": "numero",
+     "q": "Quantos inteiros satisfazem \\(x^2 - 7x + 10 \\lt 0\\)?",
+     "r": 2,
+     "com": "Raízes 2 e 5; negativa entre elas, sem as pontas: só 3 e 4."
     }
    ]
   }

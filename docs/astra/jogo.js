@@ -32,9 +32,9 @@
     var ja = null; try { ja = localStorage.getItem("pt_modo_escolhido"); } catch (e) {}
     if (ja) return;
     var o = document.createElement("div"); o.className = "v-modo"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-labelledby", "v-modo-t");
-    o.innerHTML = '<div class="v-modo-in vp"><span class="v-modo-logo">' + ((window.PT_LOGO || {}).h || "") + '</span><p class="vk">Bem-vindo à Astra Academy</p><h2 id="v-modo-t">Como você prefere estudar?</h2><p>Escolha o visual da plataforma. As aulas, os exercícios e o seu progresso são os mesmos nos dois.</p>'
+    o.innerHTML = '<div class="v-modo-in vp"><span class="v-modo-logo">' + ((window.PT_LOGO || {}).h || "") + '</span><p class="vk">Bem-vindo à Astra Academy</p><h2 id="v-modo-t">Como você prefere estudar?</h2><p>Escolha o visual da plataforma. Os conteúdos, os exercícios e o seu progresso são os mesmos nos dois.</p>'
       + '<div class="v-modo-ops"><button type="button" class="v-op" data-vmodo="jogo"><span class="v-op-fig v-op-jogo" style="background-image:url(' + R + 'personagens/fundos/f-nebulosa.webp)"><img src="' + R + 'personagens/aurora.webp" alt=""><i>Nv. 1</i></span><b>Gamificado</b><small>Personagens, missões, itens, relíquias e um mapa de níveis. Para quem gosta de jogar enquanto aprende.</small><em class="vpill">Escolher gamificado</em></button>'
-      + '<button type="button" class="v-op" data-vmodo="classico"><span class="v-op-fig v-op-cl"><i></i><i></i><i></i><i></i></span><b>Clássico</b><small>Visual limpo e direto, só com as aulas, os exercícios e o seu progresso. Sem distrações.</small><em class="vpill lin">Escolher clássico</em></button></div>'
+      + '<button type="button" class="v-op" data-vmodo="classico"><span class="v-op-fig v-op-cl"><i></i><i></i><i></i><i></i></span><b>Clássico</b><small>Visual limpo e direto, só com os conteúdos, os exercícios e o seu progresso. Sem distrações.</small><em class="vpill lin">Escolher clássico</em></button></div>'
       + '<p class="v-modo-nota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/></svg><span>Você pode trocar quando quiser no botão <b>Layout</b>, no topo da plataforma.</span></p></div>';
     document.body.appendChild(o); document.body.classList.add("sem-rolar"); setTimeout(function () { o.classList.add("on"); }, 30);
     o.addEventListener("click", function (e) {
@@ -67,76 +67,76 @@
   var PERS = [
     { id: "lyra", n: "Lyra", area: "observacao", cam: "Céu", t: "Astrônoma da torre norte", e: 5,
       d: "Lê o céu como quem lê um mapa. Coordenadas, órbitas, luz das estrelas: com ela você não se perde no firmamento.",
-      h: "Especialista em astronomia de posição e radiação estelar. Nas aulas de Astronomia ela comenta o que dá para ver no céu de verdade.",
+      h: "Especialista em astronomia de posição e radiação estelar. Nos conteúdos de Astronomia ela comenta o que dá para ver no céu de verdade.",
       oi: "Oi! Eu sou a Lyra. Bora olhar para cima juntos?", f: ["Sabia que a luz que você vê de algumas estrelas saiu delas antes das pirâmides?", "Calma, coordenada celeste é só um GPS do céu."] },
     { id: "aurora", n: "Aurora", area: "fisica", cam: "Energia", t: "Engenheira de campos", e: 5,
       d: "Põe a mão na massa (e às vezes leva choque). Transforma qualquer fórmula de física num experimento que você consegue imaginar.",
-      h: "Especialista em eletromagnetismo e circuitos. Nas aulas de Física ela traz o exemplo prático, do chuveiro ao acelerador de partículas.",
+      h: "Especialista em eletromagnetismo e circuitos. Nos conteúdos de Física ela traz o exemplo prático, do chuveiro ao acelerador de partículas.",
       oi: "E aí! Aurora na área. Física é para sentir, não só decorar.", f: ["Desenha o diagrama de forças antes de qualquer conta. Sempre.", "Unidade errada é a pegadinha mais barata da prova. Confere aí."] },
     { id: "iris", n: "Íris", area: "matematica", cam: "Forma", t: "Geômetra do observatório", e: 5,
       d: "Enxerga padrão em tudo: na espiral da galáxia, na concha, no gráfico da sua função. Paciente, precisa e um pouco perfeccionista.",
-      h: "Especialista em geometria, álgebra e combinatória. Nas aulas de Matemática ela mostra o desenho por trás da conta.",
+      h: "Especialista em geometria, álgebra e combinatória. Nos conteúdos de Matemática ela mostra o desenho por trás da conta.",
       oi: "Olá, eu sou a Íris. Toda conta tem um desenho escondido. Vamos achar?", f: ["Se travou, desenha. Um esboço resolve metade do problema.", "Confere o caso mais simples primeiro: n = 1, x = 0."] },
     { id: "orion", n: "Órion", area: "fisica", cam: "Gravidade", t: "Guardião das órbitas", e: 5,
       d: "Confiante, competitivo e meio exibido. Domina gravitação e mecânica e adora transformar a matéria difícil num desafio.",
-      h: "Especialista em mecânica e gravitação. Nas aulas de Física e Mecânica celeste ele cobra o porquê de cada passo.",
+      h: "Especialista em mecânica e gravitação. Nos conteúdos de Física e Mecânica celeste ele cobra o porquê de cada passo.",
       oi: "Órion. Prazer. Vamos ver até onde a sua órbita vai.", f: ["Conservação de energia resolve mais problema do que você imagina.", "Antes da conta: qual é a ordem de grandeza da resposta?"] },
     { id: "sirius", n: "Sírius", area: "matematica", cam: "Infinito", t: "Prodígio do cálculo", e: 5,
       d: "Calmo, sério e rápido no raciocínio. Para ele, limite, derivada e integral são só jeitos diferentes de contar o infinito.",
-      h: "Especialista em cálculo e equações diferenciais. Nas aulas de Matemática ele aponta onde está a ideia central.",
+      h: "Especialista em cálculo e equações diferenciais. Nos conteúdos de Matemática ele aponta onde está a ideia central.",
       oi: "Sírius. Vamos com calma: o infinito não tem pressa.", f: ["Derivada é taxa de variação. Pensa no velocímetro.", "Integral é soma de pedacinhos. Muitos pedacinhos."] },
     { id: "atlas", n: "Atlas", area: "observacao", cam: "Cosmos", t: "Explorador do espaço profundo", e: 5,
       d: "Aventureiro e de bem com a vida. Viaja com a sonda Pi e quer entender o universo inteiro, do Big Bang às galáxias.",
-      h: "Especialista em galáxias e cosmologia. Nas aulas de Astronomia ele leva você até a borda do universo observável.",
+      h: "Especialista em galáxias e cosmologia. Nos conteúdos de Astronomia ele leva você até a borda do universo observável.",
       oi: "Fala! Eu sou o Atlas, e essa aqui é a Pi. Partiu universo?", f: ["A Pi calculou: você já está mais perto da próxima estrela.", "O universo tem 13,8 bilhões de anos. Dá tempo de aprender, relaxa."] }
 ,
     { id: "vega", n: "Vega", area: "fisica", cam: "Quantum", t: "Pesquisadora do laboratório quântico", e: 5,
       d: "Curiosa e debochada. Vive dizendo que o elétron não está em lugar nenhum até alguém olhar, e adora quando a intuição clássica quebra.",
-      h: "Especialista em física moderna e mecânica quântica. Nas aulas de Física ela explica fóton, átomo e incerteza sem mistério.",
+      h: "Especialista em física moderna e mecânica quântica. Nos conteúdos de Física ela explica fóton, átomo e incerteza sem mistério.",
       oi: "Oi, eu sou a Vega. Prometo que a quântica é estranha, não impossível.", f: ["Energia do fóton é h vezes f. Frequência maior, fóton mais energético.", "Na dúvida, confere a ordem de grandeza: átomo é 10⁻¹⁰ m."] },
     { id: "nova", n: "Nova", area: "observacao", cam: "Espectro", t: "Leitora da luz das estrelas", e: 5,
       d: "Serena e detalhista. Com um prisma na mão, descobre do que uma estrela é feita, a que temperatura está e se está se afastando.",
-      h: "Especialista em radiação e espectroscopia estelar. Nas aulas de Astronomia ela mostra o que a luz conta sobre cada estrela.",
+      h: "Especialista em radiação e espectroscopia estelar. Nos conteúdos de Astronomia ela mostra o que a luz conta sobre cada estrela.",
       oi: "Eu sou a Nova. Toda luz traz um recado. Vamos ler juntos?", f: ["Estrela azul é mais quente que estrela vermelha. Lei de Wien.", "Linha escura no espectro é impressão digital de um elemento."] },
     { id: "selene", n: "Selene", area: "matematica", cam: "Vetor", t: "Arquiteta das matrizes", e: 5,
       d: "Organizada e animada. Transforma qualquer bagunça em uma tabela, um vetor ou uma matriz, e acha isso muito divertido.",
-      h: "Especialista em álgebra linear. Nas aulas de Matemática ela mostra o que matriz, autovalor e base significam no desenho.",
+      h: "Especialista em álgebra linear. Nos conteúdos de Matemática ela mostra o que matriz, autovalor e base significam no desenho.",
       oi: "Selene! Me dá um sistema bagunçado que eu te devolvo uma matriz arrumada.", f: ["Matriz é uma transformação: pergunta o que ela faz com os vetores.", "Determinante zero quer dizer que algo foi achatado."] },
     { id: "rigel", n: "Rigel", area: "fisica", cam: "Onda", t: "Técnico de som e calor", e: 5,
       d: "Tranquilo, bem-humorado e sempre de fone. Ouve física em tudo: no violão, no micro-ondas, no trovão que chega depois do raio.",
-      h: "Especialista em oscilações, ondas e termodinâmica. Nas aulas de Física ele traduz frequência, ressonância e calor para o dia a dia.",
+      h: "Especialista em oscilações, ondas e termodinâmica. Nos conteúdos de Física ele traduz frequência, ressonância e calor para o dia a dia.",
       oi: "E aí, Rigel aqui. Escuta só: tudo que vibra é física.", f: ["v = λ·f vale para qualquer onda. Som, luz, corda de violão.", "Calor é energia em trânsito. Temperatura é outra coisa."] },
     { id: "altair", n: "Altair", area: "observacao", cam: "Órbita", t: "Navegador da mecânica celeste", e: 5,
       d: "Calmo e paciente, fala como quem já viu muitos eclipses. Calcula onde cada planeta vai estar daqui a cem anos com um orrery de bolso.",
-      h: "Especialista em mecânica celeste e leis de Kepler. Nas aulas de Astronomia ele mostra por que as órbitas são do jeito que são.",
+      h: "Especialista em mecânica celeste e leis de Kepler. Nos conteúdos de Astronomia ele mostra por que as órbitas são do jeito que são.",
       oi: "Altair. Sem pressa: os planetas também não têm.", f: ["Kepler 3: o quadrado do período é proporcional ao cubo do raio.", "Mais perto do Sol, o planeta anda mais rápido. Áreas iguais."] },
     { id: "deneb", n: "Deneb", area: "matematica", cam: "Equação", t: "Estrategista das equações diferenciais", e: 5,
       d: "Sério, exigente e direto. Vê o futuro de qualquer sistema desenhando campos de direção, e cobra rigor em cada passo.",
-      h: "Especialista em equações diferenciais e métodos matemáticos. Nas aulas de Matemática ele mostra como uma equação prevê o movimento.",
+      h: "Especialista em equações diferenciais e métodos matemáticos. Nos conteúdos de Matemática ele mostra como uma equação prevê o movimento.",
       oi: "Deneb. Uma equação diferencial é uma previsão. Vamos fazer a nossa.", f: ["Antes de resolver, classifica: ordem, linear ou não, homogênea ou não.", "Confere a solução derivando e substituindo de volta."] },
     { id: "mira", n: "Mira", area: "matematica", cam: "Acaso", t: "Apostadora da probabilidade", e: 5,
       d: "Sapeca e rápida no raciocínio. Anda com dois dados no bolso e transforma qualquer dúvida numa aposta que dá para calcular.",
-      h: "Especialista em combinatória, probabilidade e estatística. Nas aulas de Matemática ela mostra que o acaso tem regra.",
+      h: "Especialista em combinatória, probabilidade e estatística. Nos conteúdos de Matemática ela mostra que o acaso tem regra.",
       oi: "Oi, sou a Mira. Aposto que você acerta essa. E dá para calcular a chance.", f: ["Conta os casos favoráveis e divide pelos possíveis. Antes, confere se são igualmente prováveis.", "Evento E e evento F ao mesmo tempo? Só multiplica se forem independentes."] },
     { id: "antares", n: "Antares", area: "fisica", cam: "Calor", t: "Mestre da fornalha da estação", e: 5,
       d: "Calmo, forte e de poucas palavras. Cuida da fornalha que aquece a estação e mede tudo com um termômetro antigo que nunca erra.",
-      h: "Especialista em termodinâmica e calor. Nas aulas de Física ele explica energia, entropia e máquinas térmicas sem enrolação.",
+      h: "Especialista em termodinâmica e calor. Nos conteúdos de Física ele explica energia, entropia e máquinas térmicas sem enrolação.",
       oi: "Antares. Energia não some, só muda de lugar. Vamos acompanhar para onde ela vai.", f: ["Calor é energia em trânsito: só flui do mais quente para o mais frio.", "Temperatura nas fórmulas de gás é sempre em kelvin."] },
     { id: "capella", n: "Capella", area: "observacao", cam: "Tempo", t: "Guardiã do relógio relativístico", e: 5,
       d: "Elegante, precisa e com um humor seco. Carrega um relógio de bolso e adora lembrar que cada um mede o próprio tempo.",
-      h: "Especialista em relatividade e ondas gravitacionais. Nas aulas de Astronomia ela mostra como a gravidade curva o espaço e atrasa os relógios.",
-      oi: "Capella. Seu tempo e o meu não passam igual, mas a aula começa agora para os dois.", f: ["Relógio em movimento atrasa: o fator gama é sempre maior ou igual a 1.", "Perto de muita massa, o tempo passa mais devagar."] },
+      h: "Especialista em relatividade e ondas gravitacionais. Nos conteúdos de Astronomia ela mostra como a gravidade curva o espaço e atrasa os relógios.",
+      oi: "Capella. Seu tempo e o meu não passam igual, mas o conteúdo começa agora para os dois.", f: ["Relógio em movimento atrasa: o fator gama é sempre maior ou igual a 1.", "Perto de muita massa, o tempo passa mais devagar."] },
     { id: "castor", n: "Castor", area: "fisica", cam: "Circuito", t: "Remendão dos circuitos", e: 5,
       d: "O caçula agitado da manutenção. Vive com um multímetro na mão e já consertou metade da estação com fita isolante.",
-      h: "Especialista em circuitos elétricos. Nas aulas de Física ele mostra corrente, tensão e resistência na prática.",
+      h: "Especialista em circuitos elétricos. Nos conteúdos de Física ele mostra corrente, tensão e resistência na prática.",
       oi: "Fala! Castor aqui. Se não acender, a gente mede. Bora?", f: ["Em série a corrente é a mesma; em paralelo, a tensão é a mesma.", "Soma das correntes que chegam num nó é igual à soma das que saem."] },
     { id: "spica", n: "Spica", area: "matematica", cam: "Algoritmo", t: "Calculista dos cartões perfurados", e: 5,
       d: "Tímida e meticulosa. Programa à moda antiga, em cartões perfurados, e confere cada conta na régua de cálculo.",
-      h: "Especialista em cálculo numérico e métodos computacionais. Nas aulas de Matemática ela ensina a chegar perto da resposta passo a passo.",
+      h: "Especialista em cálculo numérico e métodos computacionais. Nos conteúdos de Matemática ela ensina a chegar perto da resposta passo a passo.",
       oi: "Oi… eu sou a Spica. A gente começa com um chute e vai melhorando. Tudo bem errar no início.", f: ["Método de Newton: o próximo palpite é x menos f(x) sobre f'(x).", "Sempre olha o erro: se ele não diminui, o método não está convergindo."] },
     { id: "hadar", n: "Hadar", area: "observacao", cam: "Sextante", t: "Velho navegador do céu e do mar", e: 5,
       d: "Contador de histórias e de estrelas. Atravessou oceanos guiado só pelo sextante e ainda prefere o céu a qualquer GPS.",
-      h: "Especialista em astronomia de posição e navegação. Nas aulas de Astronomia ele ensina a se localizar pelas estrelas.",
+      h: "Especialista em astronomia de posição e navegação. Nos conteúdos de Astronomia ele ensina a se localizar pelas estrelas.",
       oi: "Hadar, às ordens. Com uma estrela e um sextante, ninguém se perde. Vamos?", f: ["A altura da estrela Polar sobre o horizonte é a sua latitude no hemisfério norte.", "Coordenadas equatoriais: ascensão reta é a longitude do céu, declinação é a latitude."] }
   ];
   var HIST = {
@@ -528,7 +528,7 @@
         + '<p class="j-d">' + esc(it.n) + (it.ex ? " · exclusivo: não se compra, só se ganha." : it.req ? " · liberado por progresso." : it.p ? " · " + it.p + " fótons." : " · padrão.") + (it.c === "roupa" && !it.so ? " Vale para todos os tripulantes." : it.c === "acc" ? " Vale para todos os tripulantes; um acessório por encaixe." : "") + (it.d ? '<small class="jl-cr">' + esc(it.d) + "</small>" : "") + "</p>"
         + (tem(it) ? (it.c === "acc" ? '<button class="j-bt" ' + (usa ? "data-jtira>Tirar" : "data-jeq>Usar") + "</button>" : '<button class="j-bt" data-jeq' + (usa ? " disabled" : "") + ">" + (usa ? "Em uso" : "Usar") + "</button>")
           : it.req ? '<button class="j-bt" disabled>Libera com: ' + reqTxt(it) + "</button>" + (qtd("cartao") ? '<button class="j-bt jl-cartao" data-jcart>' + mini("cartao") + "Liberar agora com 1 Cartão de acesso</button>" : '<p class="j-prox">Ou use um Cartão de acesso do inventário.</p>') : '<button class="j-bt" data-jcomp' + (po < it.p ? " disabled" : "") + ">" + (po < it.p ? "Faltam " + (it.p - po) + " fótons" : "Comprar por " + it.p + " fótons") + "</button>")
-        + '<p class="j-prox">Fótons se ganham estudando: aulas, questões, flashcards, noites seguidas e a recompensa diária.</p></aside></div>';
+        + '<p class="j-prox">Fótons se ganham estudando: conteúdos, questões, flashcards, noites seguidas e a recompensa diária.</p></aside></div>';
     }
     desenha(); document.body.appendChild(m); document.body.classList.add("j-trava");
     m.addEventListener("click", function (e) {
@@ -563,14 +563,14 @@
   }
   var MD = [
     { id: "d-login", t: "Receber a recompensa diária", meta: 1, a: 100, r: 10, f: function (s, b, j) { return j.dia && j.dia.last === dstr(new Date()) ? 1 : 0; } },
-    { id: "d-aula", t: "Concluir 1 aula", meta: 1, a: 200, r: 30, it: [["poeira", 1]], f: function (s, b) { return s.aulas - b.aulas; } },
+    { id: "d-aula", t: "Concluir 1 conteúdo", meta: 1, a: 200, r: 30, it: [["poeira", 1]], f: function (s, b) { return s.aulas - b.aulas; } },
     { id: "d-q", t: "Responder 10 questões", meta: 10, a: 100, r: 20, f: function (s, b) { return s.q - b.q; } },
     { id: "d-ok", t: "Acertar 6 questões", meta: 6, a: 100, r: 20, f: function (s, b) { return s.ok - b.ok; } },
     { id: "d-cards", t: "Estudar 10 flashcards", meta: 10, a: 100, r: 15, f: function (s, b) { return s.cards - b.cards; } }
   ];
   var BAU = [[100, 10], [200, 15], [300, 20], [400, 25], [500, 60]];
   var MW = [
-    { id: "w-aulas", t: "Concluir 5 aulas", meta: 5, r: 80, it: [["frag", 1]], f: function (s, b) { return s.aulas - b.aulas; } },
+    { id: "w-aulas", t: "Concluir 5 conteúdos", meta: 5, r: 80, it: [["frag", 1]], f: function (s, b) { return s.aulas - b.aulas; } },
     { id: "w-q", t: "Responder 50 questões", meta: 50, r: 60, it: [["frag", 1]], f: function (s, b) { return s.q - b.q; } },
     { id: "w-prec", t: "Acertar 70% em pelo menos 30 questões", meta: 30, r: 80, f: function (s, b) { var q = s.q - b.q, ok = s.ok - b.ok; return q && ok / q >= 0.7 ? q : Math.min(q, 29); } },
     { id: "w-noites", t: "Estudar em 3 dias diferentes", meta: 3, r: 60, it: [["ampulheta", 1]], f: function (s, b, j, m) { return (D.dias || []).filter(function (d) { return d >= m.w; }).length; } },
@@ -612,7 +612,7 @@
           + '<li class="jmi bonus' + (mm.wbonus ? " got" : tudo ? " pronta" : "") + '">' + item("t-semana", { r: 5, st: 0, cls: "jmi-ic" }) + '<div class="jmi-t"><b>Semana completa</b><small>Feche as 5 semanais: ' + WBONUS + ' fótons, 1 Cartão de acesso e o título exclusivo “Tripulante da semana”.</small></div><div class="jmi-r"><span class="jmi-f"><i class="j-po"></i>' + WBONUS + '</span><span class="jmi-f jmi-it">' + mini("cartao") + "×1</span></div>"
           + (mm.wbonus ? '<span class="jmi-b feito">Recebido</span>' : tudo ? '<button class="jmi-b" data-jmw>Receber</button>' : '<span class="jmi-b feito">Bloqueado</span>') + "</li></ul></div>";
       }
-      var fala = e.pend ? "Tem recompensa esperando por você. Pega antes que o dia vire!" : aba === "d" ? "Missão diária é treino curto: uma aula e dez questões já mudam o dia." : "As semanais pagam melhor. Três noites de estudo e a semana está garantida.";
+      var fala = e.pend ? "Tem recompensa esperando por você. Pega antes que o dia vire!" : aba === "d" ? "Missão diária é treino curto: um conteúdo e dez questões já mudam o dia." : "As semanais pagam melhor. Três noites de estudo e a semana está garantida.";
       m.innerHTML = '<div class="j-sel-in jm-in">' + cab + corpo + '<aside class="j-pan jm-pan"><div class="jm-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=11)"><img src="' + figura(p) + '" alt=""></div><p class="jb-q"><b>' + esc(p.n) + "</b> " + esc(p.t) + '</p><p class="j-d">' + esc(fala) + '</p><p class="j-prox">Recebidos no total: <b>' + fmt(mm.tot) + " fótons</b></p></aside></div>";
     }
     desenha(); document.body.appendChild(m); document.body.classList.add("j-trava");
@@ -664,16 +664,16 @@
   function falaDaTela(p) {
     var nIns = document.querySelectorAll(".emb.ganha").length, txt = document.body.textContent, pos = (txt.match(/Sua posição\s*#(\d+)/) || [])[1];
     return {
-      conquistas: { v: "destaque", k: "Registro de insígnias", big: nIns + "<small>/8</small>", f: nIns >= 8 ? "Todas as insígnias. Você fechou o registro!" : "A próxima insígnia está mais perto do que parece. Uma aula por noite já faz a diferença." },
+      conquistas: { v: "destaque", k: "Registro de insígnias", big: nIns + "<small>/8</small>", f: nIns >= 8 ? "Todas as insígnias. Você fechou o registro!" : "A próxima insígnia está mais perto do que parece. Um conteúdo por noite já faz a diferença." },
       desempenho: { v: "destaque", k: "Precisão nas questões", big: (D.prec == null ? "—" : D.prec + "<small>%</small>"), f: "Os assuntos com menos de 60% de acerto são o nosso próximo alvo. Bora revisar juntos?" },
-      ranking: { v: "esq", k: "Seu nível de tripulante", big: "Nv. " + nivel(D.luz) + "<small>" + fmt(D.luz) + " de luz</small>", f: "Cada aula concluída vale 40 de luz. Dá para subir umas posições ainda essa semana." },
+      ranking: { v: "esq", k: "Seu nível de tripulante", big: "Nv. " + nivel(D.luz) + "<small>" + fmt(D.luz) + " de luz</small>", f: "Cada conteúdo concluído vale 40 de luz. Dá para subir umas posições ainda essa semana." },
       trilhas: { v: "janela", k: "Caminhos prontos", f: "Escolha o seu caminho e siga etapa por etapa. Eu marco o que você já fez." },
       questoes: { v: "dialogo", f: "Errou? Ótimo. O comentário de cada questão é onde a gente mais aprende. Monta um exame aí embaixo." },
-      flashcards: { v: "dialogo", f: D.cards ? D.cards + " cartões esperando revisão hoje. Revisar no dia certo é o truque para não esquecer." : "Revisar no dia certo é o truque para não esquecer. Cada aula concluída libera novos cartões." },
+      flashcards: { v: "dialogo", f: D.cards ? D.cards + " cartões esperando revisão hoje. Revisar no dia certo é o truque para não esquecer." : "Revisar no dia certo é o truque para não esquecer. Cada conteúdo concluído libera novos cartões." },
       laboratorio: { v: "dialogo", f: "Mexe nos parâmetros sem medo. Física se entende vendo acontecer." },
       disciplinas: { v: "dialogo", f: "Escolhe uma disciplina e eu vou junto. Começa pelo que está mais fresco na cabeça." },
       glossario: { v: "dialogo", f: "Esqueceu uma fórmula? Normal. Tá tudo aqui, com o significado de cada símbolo." },
-      bibliografia: { v: "dialogo", f: "Todos os livros que sustentam as aulas. Fonte boa é metade do caminho." }
+      bibliografia: { v: "dialogo", f: "Todos os livros que sustentam os conteúdos. Fonte boa é metade do caminho." }
     }[PG];
   }
   // 19/12 (V23): cartão em que o tripulante resume a página (dados vêm do pt.js em window.PT_RESUMO)
@@ -692,7 +692,7 @@
   window.PT_MEDALHA = medalha;
 
   // ---------- V26/V27: a Lyra fica no cantinho. Fala sozinha na 1ª vez que a página abre; ao clicar nela, comenta a página (alterna fala e comentário).
-  var FALAS = {"disciplinas": "Aqui ficam todas as disciplinas! Escolhe uma e a gente começa pela primeira aula, no seu ritmo.", "disciplina": "Essa disciplina tem várias aulas em sequência. Vai uma de cada vez, que o conteúdo encaixa direitinho!", "aula": "Hora da aula! Lê com calma, faz os exemplos e depois testa nos exercícios. Eu tô aqui do seu lado!", "exercicios": "Exercícios! Resolve no papel, digita o resultado e aperta Conferir. Você tem duas tentativas, viu?", "questoes": "Simulado é treino de prova de verdade. Respira fundo, lê o enunciado inteiro... você consegue!", "desempenho": "Aqui você vê seus acertos e erros. Errar faz parte, tá? É assim que a gente descobre o que revisar.", "ranking": "O ranking da tripulação! Cada aula concluída te faz subir. E a sua medalha cresce junto!", "conquistas": "Suas conquistas! Cada uma conta um pedacinho da sua jornada. Tô muito orgulhosa de você!", "trilhas": "As trilhas montam o caminho certinho até o seu objetivo. É só seguir as estrelas!", "plano": "Vamos organizar a semana? Um plano de estudos bem feito vale mais que maratona de última hora.", "flashcards": "Flashcards! Vira o cartão, tenta lembrar antes... e repete amanhã. A memória adora repetição.", "laboratorio": "Chegamos ao laboratório! Mexe nos controles e vê a física acontecendo bem na sua frente.", "glossario": "Esqueceu uma fórmula? Tá tudo aqui, explicadinho, com o que cada letra significa.", "formulario": "O formulário junta as fórmulas da aula num lugar só. Ótimo pra revisar antes da prova!", "bibliografia": "Esses são os livros que a gente usa nas aulas. Quer se aprofundar? Começa por aqui!", "cursos": "Esses são os cursos completos da Astra Academy. Dá uma olhada e escolhe o seu próximo desafio!", "certificado": "Você terminou! Esse certificado é todinho seu. Parabéns, tripulante!", "acesso": "Oi! Entra com a sua conta Google e vem estudar com a gente. Tem plano grátis pra começar!", "inicio": "Oiê! Eu sou a Lyra! Que bom ter você aqui na Astra Academy! A gente vai estudar física, matemática e astronomia juntinhos, e eu vou estar do seu lado em cada aula. Bora começar?"}, COMENT = {"inicio": "Dica da Lyra: uma aula por dia já faz a sua medalha crescer rapidinho. Constância vale mais que pressa!", "disciplinas": "Se tá começando, vai de Matemática básica. É a base de tudo, até da física das estrelas!", "disciplina": "Repara na barrinha de progresso: cada aula concluída acende mais um pedacinho. Bonito, né?", "aula": "Travou em alguma parte? Abre o exemplo resolvido antes de desistir. Às vezes falta só ver alguém fazendo uma vez.", "exercicios": "Errou? Tudo bem! Olha a resolução, entende onde escorregou e tenta o próximo. É assim que a gente aprende de verdade.", "questoes": "Truque de prova: lê as alternativas antes de calcular. Às vezes dá pra eliminar metade só pela unidade!", "desempenho": "O gráfico mostra onde você tá mandando bem e onde vale revisar. Começa pela disciplina com mais erros, tá?", "ranking": "Psiu... uma aula concluída vale quarenta de luz. Dá pra passar umas posições ainda essa semana!", "conquistas": "Tem conquista escondida por aí! Estudar à noite, acertar em sequência... vai descobrindo!", "trilhas": "Cada trilha junta as disciplinas na ordem certa. Escolhe uma e deixa que eu te guio!", "plano": "Coloca horários curtinhos e realistas. Vinte minutos todo dia rendem mais que cinco horas no domingo!", "flashcards": "Se lembrou fácil, marca que lembrou. Se demorou, marca de novo. O sistema traz o cartão de volta na hora certa!", "laboratorio": "Experimenta mudar um controle de cada vez. É assim que os cientistas descobrem o que causa o quê!", "glossario": "Toda fórmula conta uma história. Lê o que cada letra significa e ela deixa de ser decoreba!", "formulario": "Salva esse formulário. Revisar as fórmulas antes de dormir ajuda a memória a fixar!", "bibliografia": "Os livros ligados a mais aulas são os mais usados. Começa por eles se quiser se aprofundar!", "cursos": "Terminou um curso, ganhou certificado! E cada aula ainda conta luz pro seu ranking.", "certificado": "Pode baixar e compartilhar, viu? Mostra pra todo mundo o que você conquistou!", "acesso": "Escola pública paga metade! E quem assina o plano anual economiza bastante. Vem com a gente!"}, BV_A = null, BV_T = 0, LY_N = 0;
+  var FALAS = {"disciplinas": "Aqui ficam todas as disciplinas! Escolhe uma e a gente começa pelo primeiro conteúdo, no seu ritmo.", "disciplina": "Essa disciplina tem várias conteúdos em sequência. Vai uma de cada vez, que o conteúdo encaixa direitinho!", "aula": "Hora do conteúdo! Lê com calma, faz os exemplos e depois testa nos exercícios. Eu tô aqui do seu lado!", "exercicios": "Exercícios! Resolve no papel, digita o resultado e aperta Conferir. Você tem duas tentativas, viu?", "questoes": "Simulado é treino de prova de verdade. Respira fundo, lê o enunciado inteiro... você consegue!", "desempenho": "Aqui você vê seus acertos e erros. Errar faz parte, tá? É assim que a gente descobre o que revisar.", "ranking": "O ranking da tripulação! Cada conteúdo concluído te faz subir. E a sua medalha cresce junto!", "conquistas": "Suas conquistas! Cada uma conta um pedacinho da sua jornada. Tô muito orgulhosa de você!", "trilhas": "As trilhas montam o caminho certinho até o seu objetivo. É só seguir as estrelas!", "plano": "Vamos organizar a semana? Um plano de estudos bem feito vale mais que maratona de última hora.", "flashcards": "Flashcards! Vira o cartão, tenta lembrar antes... e repete amanhã. A memória adora repetição.", "laboratorio": "Chegamos ao laboratório! Mexe nos controles e vê a física acontecendo bem na sua frente.", "glossario": "Esqueceu uma fórmula? Tá tudo aqui, explicadinho, com o que cada letra significa.", "formulario": "O formulário junta as fórmulas do conteúdo num lugar só. Ótimo pra revisar antes da prova!", "bibliografia": "Esses são os livros que a gente usa nos conteúdos. Quer se aprofundar? Começa por aqui!", "cursos": "Esses são os cursos completos da Astra Academy. Dá uma olhada e escolhe o seu próximo desafio!", "certificado": "Você terminou! Esse certificado é todinho seu. Parabéns, tripulante!", "acesso": "Oi! Entra com a sua conta Google e vem estudar com a gente. Tem plano grátis pra começar!", "inicio": "Oiê! Eu sou a Lyra! Que bom ter você aqui na Astra Academy! A gente vai estudar física, matemática e astronomia juntinhos, e eu vou estar do seu lado em cada conteúdo. Bora começar?"}, COMENT = {"inicio": "Dica da Lyra: um conteúdo por dia já faz a sua medalha crescer rapidinho. Constância vale mais que pressa!", "disciplinas": "Se tá começando, vai de Matemática básica. É a base de tudo, até da física das estrelas!", "disciplina": "Repara na barrinha de progresso: cada conteúdo concluído acende mais um pedacinho. Bonito, né?", "aula": "Travou em alguma parte? Abre o exemplo resolvido antes de desistir. Às vezes falta só ver alguém fazendo uma vez.", "exercicios": "Errou? Tudo bem! Olha a resolução, entende onde escorregou e tenta o próximo. É assim que a gente aprende de verdade.", "questoes": "Truque de prova: lê as alternativas antes de calcular. Às vezes dá pra eliminar metade só pela unidade!", "desempenho": "O gráfico mostra onde você tá mandando bem e onde vale revisar. Começa pela disciplina com mais erros, tá?", "ranking": "Psiu... um conteúdo concluído vale quarenta de luz. Dá pra passar umas posições ainda essa semana!", "conquistas": "Tem conquista escondida por aí! Estudar à noite, acertar em sequência... vai descobrindo!", "trilhas": "Cada trilha junta as disciplinas na ordem certa. Escolhe uma e deixa que eu te guio!", "plano": "Coloca horários curtinhos e realistas. Vinte minutos todo dia rendem mais que cinco horas no domingo!", "flashcards": "Se lembrou fácil, marca que lembrou. Se demorou, marca de novo. O sistema traz o cartão de volta na hora certa!", "laboratorio": "Experimenta mudar um controle de cada vez. É assim que os cientistas descobrem o que causa o quê!", "glossario": "Toda fórmula conta uma história. Lê o que cada letra significa e ela deixa de ser decoreba!", "formulario": "Salva esse formulário. Revisar as fórmulas antes de dormir ajuda a memória a fixar!", "bibliografia": "Os livros ligados a mais conteúdos são os mais usados. Começa por eles se quiser se aprofundar!", "cursos": "Terminou um curso, ganhou certificado! E cada conteúdo ainda conta luz pro seu ranking.", "certificado": "Pode baixar e compartilhar, viu? Mostra pra todo mundo o que você conquistou!", "acesso": "Escola pública paga metade! E quem assina o plano anual economiza bastante. Vem com a gente!"}, BV_A = null, BV_T = 0, LY_N = 0;
   function lyraMuda() { return localStorage.getItem("pt_lyra_mudo") === "1"; }
   function lyPg() { return FALAS[PG] ? PG : null; }
   function bvFecha() { var c = document.querySelector(".bv"); clearTimeout(BV_T); if (BV_A) BV_A.pause(); if (c) { c.classList.remove("on"); setTimeout(function () { if (!c.classList.contains("on")) c.remove(); }, 450); } }
@@ -876,7 +876,7 @@
   function passe() {
     var lv = nivel(D.luz), xp = D.luz % 100;
     var p = eu();
-    return '<section class="j-passe' + (p ? ' com-fig' : '') + '">' + (p ? '<span class="j-passe-fig"><img src="' + figura(p) + '" alt=""></span>' : '') + '<header><div class="j-lvc"><b>' + lv + '</b></div><div class="j-pb"><p>Passe estelar · temporada de dezembro</p><div class="j-bar"><i style="width:' + xp + '%"></i></div><small>' + xp + "/100 de luz para o nível " + (lv + 1) + " · cada aula concluída vale 40 de luz</small></div></header>"
+    return '<section class="j-passe' + (p ? ' com-fig' : '') + '">' + (p ? '<span class="j-passe-fig"><img src="' + figura(p) + '" alt=""></span>' : '') + '<header><div class="j-lvc"><b>' + lv + '</b></div><div class="j-pb"><p>Passe estelar · temporada de dezembro</p><div class="j-bar"><i style="width:' + xp + '%"></i></div><small>' + xp + "/100 de luz para o nível " + (lv + 1) + " · cada conteúdo concluído vale 40 de luz</small></div></header>"
       + '<div class="j-trilho">' + RECOMP.map(function (r) {
         var ok = lv >= r.lv;
         return '<div class="j-niv' + (ok ? " j-ganho" : "") + (r.lv === lv ? " j-atual" : "") + '"><span>Nv. ' + r.lv + '</span><div class="j-rec j-rec13 r' + (r.lv >= 10 ? 5 : r.lv >= 5 ? 4 : 3) + '"><img class="j-rimg" src="' + ITM + (RIMG[r.t] || "r-titulo") + '.webp" alt="" loading="lazy">' + '' + (ok ? '<em class="j-ok">✓</em>' : '<em class="j-cad"></em>') + "</div><b>" + esc(r.t) + "</b><small>" + esc(r.s) + "</small></div>";
@@ -891,7 +891,7 @@
     var SV = function (d) { return '<svg viewBox="0 0 24 24">' + d + "</svg>"; };
     var ab = document.createElement("div"); ab.className = "j-abas";
     ab.innerHTML = '<button type="button" class="j-ab j-ab-nav" data-jab="nav" aria-expanded="false" title="Abrir o menu">' + SV('<path d="M4 7h16M4 12h16M4 17h10"/>') + "<span>Menu</span></button>"
-      + '<button type="button" class="j-ab j-ab-lado" data-jab="lado" title="Mostrar o progresso da aula">' + SV('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/>') + '<span>Progresso <em class="j-ab-pc"></em></span></button>'
+      + '<button type="button" class="j-ab j-ab-lado" data-jab="lado" title="Mostrar o progresso do conteúdo">' + SV('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/>') + '<span>Progresso <em class="j-ab-pc"></em></span></button>'
       + '<div class="j-veu" data-jab="fecha"></div>';
     B.appendChild(ab);
     function aplica() { B.classList.toggle("aula-lado-off", !lado); }
@@ -935,9 +935,9 @@
     var hs = [].slice.call(document.querySelectorAll(".materia h2")), cxE = caixa("Erros comuns"), cxF = caixa("Fórmulas-chave"), cxX = caixa("Exercícios");
     var erros = cxE ? [].slice.call(cxE.querySelectorAll("li")) : [], forms = cxF ? [].slice.call(cxF.querySelectorAll("li")) : [];
     var alts = document.querySelector(".alts"), cxQ = alts ? (alts.closest(".box") || alts.parentNode) : null;
-    var h1 = document.querySelector(".aula-cab h1, main h1"), nome = h1 ? h1.textContent.trim() : "essa aula";
+    var h1 = document.querySelector(".aula-cab h1, main h1"), nome = h1 ? h1.textContent.trim() : "esse conteúdo";
     var D2 = [];
-    D2.push({ k: "Começo da aula", h: esc(minha ? "Essa é comigo! " + nome + " é do meu Caminho, então vou comentando no caminho. Clica em mim quando quiser uma dica." : "Bora para " + nome + "? Não é bem a minha área, mas eu fico aqui do lado. Clica em mim quando quiser uma dica."), alvo: hs[0] || h1 });
+    D2.push({ k: "Começo do conteúdo", h: esc(minha ? "Essa é comigo! " + nome + " é do meu Caminho, então vou comentando no caminho. Clica em mim quando quiser uma dica." : "Bora para " + nome + "? Não é bem a minha área, mas eu fico aqui do lado. Clica em mim quando quiser uma dica."), alvo: hs[0] || h1 });
     // cada pegadinha vai para a seção que fala do mesmo assunto (palavras em comum); sem par claro, fica na caixa de erros
     function palavras(t) { var o = {}; (t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z]{5,}/g) || []).forEach(function (w) { o[w.slice(0, 6)] = 1; }); return o; }
     var secTx = hs.map(function (h) { var t = h.textContent + " " + h.textContent, n = h.nextElementSibling; while (n && n.tagName !== "H2" && !n.classList.contains("box")) { t += " " + n.textContent; n = n.nextElementSibling; } return palavras(t); });
@@ -967,7 +967,7 @@
     function abre(i) {
       cur = (i + D2.length) % D2.length; vistos[cur] = 1; dock.classList.remove("tem"); pop.classList.remove("on");
       var d = D2[cur];
-      pan.innerHTML = '<div class="j-dicas-c">' + retrato(p) + '<div><b>' + esc(p.n) + "</b><small>Dica " + (cur + 1) + " de " + D2.length + '</small></div><button class="j-dx" data-jdx aria-label="Fechar">×</button></div><p class="jf-tag">' + esc(d.k) + '</p><div class="j-dicas-t">' + d.h + '</div><div class="j-dicas-n"><button data-jdp aria-label="Anterior">‹</button>' + (d.alvo ? '<button data-jdir>Ir para a parte da aula</button>' : "<span></span>") + '<button data-jdn aria-label="Próxima">›</button></div>';
+      pan.innerHTML = '<div class="j-dicas-c">' + retrato(p) + '<div><b>' + esc(p.n) + "</b><small>Dica " + (cur + 1) + " de " + D2.length + '</small></div><button class="j-dx" data-jdx aria-label="Fechar">×</button></div><p class="jf-tag">' + esc(d.k) + '</p><div class="j-dicas-t">' + d.h + '</div><div class="j-dicas-n"><button data-jdp aria-label="Anterior">‹</button>' + (d.alvo ? '<button data-jdir>Ir para a parte do conteúdo</button>' : "<span></span>") + '<button data-jdn aria-label="Próxima">›</button></div>';
       pan.classList.add("on"); posiciona(pan);
     }
     function fecha() { pan.classList.remove("on"); }
@@ -1015,7 +1015,7 @@
 
   // ---------- títulos de tela no estilo de jogo (ícone + rótulo pequeno + nome)
   function cabecalhos() {
-    var nomes = { inicio: ["Terminal", "Resumo"], formulario: ["Arquivo", "Formulário"], trilhas: ["Caminhos prontos", "Trilhas"], plano: ["Missões", "Plano de estudos"], ranking: ["Classificação", "Ranking"], conquistas: ["Registro", "Conquistas"], disciplinas: [document.body.classList.contains("sem-astro") ? "Educação Básica · Graduação" : "Educação Básica · Graduação · Astronomia", "Aulas"], exercicios: ["Treino por assunto", "Exercícios"], desempenho: ["Terminal", "Desempenho"], questoes: ["Treino", "Simulados"], flashcards: ["Treino", "Flashcards"], laboratorio: ["Simulação", "Laboratório"], glossario: ["Banco de dados", "Fórmulas"], bibliografia: ["Banco de dados", "Bibliografia"] };
+    var nomes = { inicio: ["Terminal", "Resumo"], formulario: ["Arquivo", "Formulário"], trilhas: ["Caminhos prontos", "Trilhas"], plano: ["Missões", "Plano de estudos"], ranking: ["Classificação", "Ranking"], conquistas: ["Registro", "Conquistas"], disciplinas: [document.body.classList.contains("sem-astro") ? "Educação Básica · Graduação" : "Educação Básica · Graduação · Astronomia", "Conteúdos"], exercicios: ["Treino por assunto", "Exercícios"], desempenho: ["Terminal", "Desempenho"], questoes: ["Treino", "Simulados"], flashcards: ["Treino", "Flashcards"], laboratorio: ["Simulação", "Laboratório"], glossario: ["Banco de dados", "Fórmulas"], bibliografia: ["Banco de dados", "Bibliografia"] };
     var n = nomes[PG]; if (!n || document.querySelector(".j-tela")) return;
     var m = document.getElementById("pt"); if (!m) return;
     m.insertAdjacentHTML("beforebegin", '<div class="j-tela"><span class="j-logo"></span><div><small>' + n[0] + "</small><b>" + n[1] + "</b></div>" + (eu() ? '<button class="j-mini" data-jtroca title="Seu tripulante"><img src="' + IMG + eu().id + '_r.webp" alt=""></button>' : "") + "</div>");
@@ -1121,8 +1121,8 @@
     "relatividade-geral-e-ondas-gravitacionais": ["Relógio curvado", "Perto da massa o tempo anda mais devagar. Este relógio sabe disso."]
   };
   var INV = {
-    poeira: { n: "Poeira estelar", r: 3, t: "Material", d: "Pó de estrela recolhido nas noites de estudo.", como: "Dias 1 a 6 do diário de bordo e a missão diária de concluir 1 aula.", usa: "Junte 10 para montar um Cartão de acesso." },
-    frag: { n: "Fragmento de pulsar", r: 4, t: "Material", d: "Um pedaço de anel com luz de estrela de nêutrons.", como: "Semanais de aulas e de questões e o baú de 500 de atividade.", usa: "Junte 5 para formar 1 Pulsar, a moeda do Sinal." },
+    poeira: { n: "Poeira estelar", r: 3, t: "Material", d: "Pó de estrela recolhido nas noites de estudo.", como: "Dias 1 a 6 do diário de bordo e a missão diária de concluir 1 conteúdo.", usa: "Junte 10 para montar um Cartão de acesso." },
+    frag: { n: "Fragmento de pulsar", r: 4, t: "Material", d: "Um pedaço de anel com luz de estrela de nêutrons.", como: "Semanais de conteúdos e de questões e o baú de 500 de atividade.", usa: "Junte 5 para formar 1 Pulsar, a moeda do Sinal." },
     ampulheta: { n: "Ampulheta estelar", r: 4, img: "m-noites", t: "Consumível", d: "A areia é feita de estrelas e corre ao contrário quando precisa.", como: "Dia 7 do diário de bordo e a semanal de estudar em 3 dias.", usa: "Faltou um dia? Ela segura a sequência do diário de bordo." },
     cartao: { n: "Cartão de acesso", r: 5, t: "Chave", d: "Abre as portas reservadas da estação.", como: "Semana completa de missões ou 10 Poeiras estelares.", usa: "Libera na hora um item exclusivo da Loja: moldura, cenário ou título." }
   };
@@ -1193,11 +1193,11 @@
     var req = PRE[s] || [];
     o.innerHTML = '<div class="j-sel-in jtr-in">' + (fixa ? "" : '<button class="j-x" data-jx aria-label="Fechar"></button>')
       + (p ? '<div class="jtr-fig">' + figuraViva(p, "", "p-fala") + "</div>" : "")
-      + '<div class="jtr-pan"><p class="jf-tag">' + IC.cad + " Disciplina trancada</p><h3>" + esc(nomeDisc(s)) + '</h3><p class="j-d">Para abrir, você precisa ' + (req.length > 1 ? "destas relíquias" : "desta relíquia") + ". Cada relíquia sai na aula final da disciplina anterior.</p>"
+      + '<div class="jtr-pan"><p class="jf-tag">' + IC.cad + " Disciplina trancada</p><h3>" + esc(nomeDisc(s)) + '</h3><p class="j-d">Para abrir, você precisa ' + (req.length > 1 ? "destas relíquias" : "desta relíquia") + ". Cada relíquia sai no conteúdo final da disciplina anterior.</p>"
       + '<div class="jtr-req">' + req.map(function (q) {
         var ok = temRel(q), x = MODS[q], fin = aulaFinal(q), au = PC[x.c].aulas[fin - 1];
-        return '<div class="jtr-r' + (ok ? " ok" : "") + '">' + item(q, { r: rRel(q), st: 0, cls: ok ? "" : "sil-i" }) + '<div><b>' + esc(RELIQ[q][0]) + (ok ? ' <span class="jtr-ok">✓ no inventário</span>' : "") + "</b><small>" + (ok ? "Você já tem." : "Conclua a aula final de " + esc(x.m.t) + ": “" + esc(au ? au[0] : "") + "”") + "</small>"
-          + (ok ? "" : '<a class="jtr-ir" href="' + R + "aula/" + x.c + "/" + fin + '/">Ir para a aula final</a> <a class="jtr-ir sec" href="' + R + "disciplinas/" + q + '/">Ver disciplina</a>') + "</div></div>";
+        return '<div class="jtr-r' + (ok ? " ok" : "") + '">' + item(q, { r: rRel(q), st: 0, cls: ok ? "" : "sil-i" }) + '<div><b>' + esc(RELIQ[q][0]) + (ok ? ' <span class="jtr-ok">✓ no inventário</span>' : "") + "</b><small>" + (ok ? "Você já tem." : "Conclua o conteúdo final de " + esc(x.m.t) + ": “" + esc(au ? au[0] : "") + "”") + "</small>"
+          + (ok ? "" : '<a class="jtr-ir" href="' + R + "aula/" + x.c + "/" + fin + '/">Ir para o conteúdo final</a> <a class="jtr-ir sec" href="' + R + "disciplinas/" + q + '/">Ver disciplina</a>') + "</div></div>";
       }).join("") + "</div>"
       + (p ? '<p class="jtr-fala"><b>' + esc(p.n) + "</b> “Essa aqui depende da anterior. Fecha a outra primeiro que a gente chega com a base pronta.”</p>" : "")
       + (fixa ? '<a class="j-bt" href="' + R + 'disciplinas/">Voltar para as disciplinas</a>' : '<button class="j-bt" data-jinv>Abrir o inventário</button>') + "</div></div>";
@@ -1231,10 +1231,10 @@
       var h = '<div class="jinv-big">' + item(x.img, { r: x.r, cls: x.tem ? "" : "sil-i" }) + "</div><h3>" + esc(x.tem || !x.rel ? x.n : "Relíquia desconhecida") + '</h3><p class="j-t">' + (x.rel ? "Relíquia · " + esc(nomeDisc(x.id)) : x.id[0] === "_" ? "Moeda" : esc(INV[x.id].t)) + " · " + new Array(x.r + 1).join("★") + "</p>";
       if (x.rel) {
         var lib = liberaQuem(x.id);
-        h += '<p class="j-d">' + (x.tem ? esc(RELIQ[x.id][1]) : "Conclua a aula final de " + esc(nomeDisc(x.id)) + " para receber esta relíquia.") + "</p>"
+        h += '<p class="j-d">' + (x.tem ? esc(RELIQ[x.id][1]) : "Conclua o conteúdo final de " + esc(nomeDisc(x.id)) + " para receber esta relíquia.") + "</p>"
           + (lib.length ? '<p class="jinv-k">Libera</p><ul class="jinv-lib">' + lib.map(function (k) { var falta = (PRE[k] || []).filter(function (q) { return !temRel(q); }).length; return '<li class="' + (aberta(k) ? "ok" : "") + '"><img src="' + ITM + k + '.webp" alt="">' + esc(nomeDisc(k)) + (aberta(k) ? " <em>aberta</em>" : falta > 1 || (falta === 1 && x.tem) ? " <em>falta outra relíquia</em>" : "") + "</li>"; }).join("") + "</ul>" : '<p class="jinv-k">Não tranca nada: é um troféu da disciplina.</p>');
-        if (!x.tem) h += '<a class="j-bt" href="' + R + "aula/" + MODS[x.id].c + "/" + aulaFinal(x.id) + '/">Ir para a aula final</a>';
-      } else if (x.id === "_foton") h += '<p class="j-d">A moeda da Loja. Vem das aulas, questões, flashcards, missões e do diário de bordo.</p><button class="j-bt" data-jloja>Abrir a Loja</button>';
+        if (!x.tem) h += '<a class="j-bt" href="' + R + "aula/" + MODS[x.id].c + "/" + aulaFinal(x.id) + '/">Ir para o conteúdo final</a>';
+      } else if (x.id === "_foton") h += '<p class="j-d">A moeda da Loja. Vem dos conteúdos, questões, flashcards, missões e do diário de bordo.</p><button class="j-bt" data-jloja>Abrir a Loja</button>';
       else if (x.id === "_pulsar") h += '<p class="j-d">A moeda rara do Sinal. Vem do dia 7 do diário, de cada nível novo, da semana completa e dos fragmentos de pulsar.</p><button class="j-bt" data-jsinal>Abrir o Sinal</button>';
       else {
         var it = INV[x.id];

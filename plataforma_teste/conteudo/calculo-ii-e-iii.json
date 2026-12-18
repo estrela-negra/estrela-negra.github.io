@@ -490,7 +490,7 @@
      "p": [
       "A derivada parcial em relação a \\(x\\) congela \\(y\\) e deriva como se fosse uma variável só: \\(\\frac{\\partial f}{\\partial x}=\\lim_{h\\to0}\\frac{f(x+h,y)-f(x,y)}{h}\\). Geometricamente é a inclinação da curva obtida cortando a superfície com um plano \\(y=\\) constante. Na prática, trate as outras variáveis como constantes e use as regras que já conhece.",
       "Derivadas de segunda ordem formam a matriz hessiana. O teorema de Schwarz (ou Clairaut) garante que as mistas coincidem, \\(\\frac{\\partial^2f}{\\partial x\\,\\partial y}=\\frac{\\partial^2f}{\\partial y\\,\\partial x}\\), quando são contínuas. Isso poupa trabalho e aparece em toda a termodinâmica, nas relações de Maxwell.",
-      "Para fixar, tome \\(f=x^3y^2+y\\). Derivando em \\(x\\), \\(f_x=3x^2y^2\\) (o termo \\(y\\) é constante em relação a \\(x\\) e some); em \\(y\\), \\(f_y=2x^3y+1\\). A notação \\(f_{xy}\\) significa derivar primeiro em \\(x\\) e depois em \\(y\\). Numa função de \\(n\\) variáveis há \\(n\\) derivadas de primeira ordem e \\(n^2\\) de segunda, organizadas na hessiana, que reaparece na aula de otimização.",
+      "Para fixar, tome \\(f=x^3y^2+y\\). Derivando em \\(x\\), \\(f_x=3x^2y^2\\) (o termo \\(y\\) é constante em relação a \\(x\\) e some); em \\(y\\), \\(f_y=2x^3y+1\\). A notação \\(f_{xy}\\) significa derivar primeiro em \\(x\\) e depois em \\(y\\). Numa função de \\(n\\) variáveis há \\(n\\) derivadas de primeira ordem e \\(n^2\\) de segunda, organizadas na hessiana, que reaparece no conteúdo de otimização.",
       "As parciais, porém, não contam toda a história. A função \\(f=\\frac{xy}{x^2+y^2}\\), completada com \\(f(0,0)=0\\), é identicamente nula nos dois eixos, então \\(f_x(0,0)=f_y(0,0)=0\\), e mesmo assim ela não é contínua na origem, como vimos. Em várias variáveis, ter derivadas parciais não garante continuidade: as parciais olham só duas direções. A noção certa é a diferenciabilidade, a seguir.",
       "Em física, cada parcial responde a uma pergunta experimental diferente. Numa corda vibrando, \\(u(x,t)\\) é o deslocamento; \\(\\partial u/\\partial t\\) é a velocidade de um pedacinho da corda num ponto fixo, como num sensor parado, e \\(\\partial u/\\partial x\\) é a inclinação da corda num instante fixo, como numa foto. Para a onda \\(u=A\\sen(kx-\\omega t)\\), \\(u_t=-A\\omega\\cos(kx-\\omega t)\\) e \\(u_x=Ak\\cos(kx-\\omega t)\\): a razão entre elas é \\(-\\omega/k\\), a velocidade da onda com sinal trocado."
      ]
@@ -1387,7 +1387,7 @@
   {
    "t": "Integrais de linha, campos conservativos e integrais de superfície",
    "min": 30,
-   "intro": "Trabalho de uma força ao longo de um caminho, massa de um fio, fluxo de água por uma rede, fluxo de campo elétrico por uma esfera: todas são integrais sobre curvas e superfícies. Esta aula monta essas integrais e mostra quando o caminho não importa, o que prepara os teoremas de Green, Stokes e Gauss.",
+   "intro": "Trabalho de uma força ao longo de um caminho, massa de um fio, fluxo de água por uma rede, fluxo de campo elétrico por uma esfera: todas são integrais sobre curvas e superfícies. Este conteúdo monta essas integrais e mostra quando o caminho não importa, o que prepara os teoremas de Green, Stokes e Gauss.",
    "secoes": [
     {
      "h": "Integrais de linha: escalar e vetorial",
@@ -1424,7 +1424,7 @@
       "A força gravitacional \\(\\vec F=-\\frac{GMm}{r^2}\\hat r\\) é o gradiente de \\(\\phi=\\frac{GMm}{r}\\) (ou seja, \\(\\vec F=-\\nabla U\\) com \\(U=-\\frac{GMm}{r}\\)). Então o trabalho da gravidade entre os raios \\(r_1\\) e \\(r_2\\) é \\(GMm\\left(\\frac1{r_2}-\\frac1{r_1}\\right)\\), por qualquer caminho: espiral, linha reta ou órbita de transferência. É por isso que existe energia potencial gravitacional e que o atrito, que não é gradiente, a «dissipa».",
       "Uma conta de ordem de grandeza: levar 1 kg da superfície da Terra até a órbita geoestacionária (\\(r\\approx42\\,164\\,\\mathrm{km}\\)) custa, só em energia potencial, \\(GM\\left(\\frac1R-\\frac1r\\right)=3{,}986\\times10^{14}\\left(\\frac1{6{,}371\\times10^6}-\\frac1{4{,}2164\\times10^7}\\right)\\approx5{,}3\\times10^7\\,\\mathrm{J}\\), cerca de 53 MJ por quilograma. O caminho do foguete não entra na conta: só as pontas.",
       "Se \\(\\vec v\\) é o campo de velocidades de um fluido, o fluxo \\(\\iint\\vec v\\cdot\\vec n\\,dS\\) é a vazão volumétrica pela superfície, em \\(\\mathrm{m^3/s}\\). Água subindo com \\(\\vec v=(0,0,3)\\,\\mathrm{m/s}\\) por um disco horizontal de raio 0,5 m tem vazão \\(3\\cdot\\pi(0{,}5)^2=0{,}75\\pi\\approx2{,}36\\,\\mathrm{m^3/s}\\). Se o mesmo disco for inclinado de 60° em relação à horizontal, só a componente normal conta (\\(3\\cos60°\\)) e a vazão cai pela metade.",
-      "Para uma carga pontual \\(q\\) na origem, \\(\\vec E=\\frac{q}{4\\pi\\varepsilon_0r^2}\\hat r\\). Numa esfera de raio \\(R\\), \\(\\vec n=\\hat r\\), \\(\\vec E\\cdot\\vec n=\\frac{q}{4\\pi\\varepsilon_0R^2}\\) é constante e a área é \\(4\\pi R^2\\), então o fluxo é \\(q/\\varepsilon_0\\), independentemente do raio. Esse é o conteúdo da lei de Gauss, e o teorema da divergência, na próxima aula, mostra que vale para qualquer superfície fechada em torno da carga."
+      "Para uma carga pontual \\(q\\) na origem, \\(\\vec E=\\frac{q}{4\\pi\\varepsilon_0r^2}\\hat r\\). Numa esfera de raio \\(R\\), \\(\\vec n=\\hat r\\), \\(\\vec E\\cdot\\vec n=\\frac{q}{4\\pi\\varepsilon_0R^2}\\) é constante e a área é \\(4\\pi R^2\\), então o fluxo é \\(q/\\varepsilon_0\\), independentemente do raio. Esse é o conteúdo da lei de Gauss, e o teorema da divergência, no próximo conteúdo, mostra que vale para qualquer superfície fechada em torno da carga."
      ]
     }
    ],
@@ -1457,7 +1457,7 @@
     },
     {
      "q": "Calcule o fluxo de \\(\\vec F=(x,y,z)\\) para fora da esfera de raio \\(R\\) centrada na origem.",
-     "r": "Passo 1: na esfera, \\(\\vec n=\\frac{(x,y,z)}{R}\\). Passo 2: \\(\\vec F\\cdot\\vec n=\\frac{x^2+y^2+z^2}{R}=\\frac{R^2}{R}=R\\), constante. Passo 3: \\(\\Phi=R\\cdot4\\pi R^2=4\\pi R^3\\). Conferência com Gauss (próxima aula): \\(\\operatorname{div}\\vec F=3\\) e \\(3\\cdot\\frac43\\pi R^3=4\\pi R^3\\)."
+     "r": "Passo 1: na esfera, \\(\\vec n=\\frac{(x,y,z)}{R}\\). Passo 2: \\(\\vec F\\cdot\\vec n=\\frac{x^2+y^2+z^2}{R}=\\frac{R^2}{R}=R\\), constante. Passo 3: \\(\\Phi=R\\cdot4\\pi R^2=4\\pi R^3\\). Conferência com Gauss (próximo conteúdo): \\(\\operatorname{div}\\vec F=3\\) e \\(3\\cdot\\frac43\\pi R^3=4\\pi R^3\\)."
     }
    ],
    "erros": [
