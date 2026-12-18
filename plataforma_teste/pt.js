@@ -103,11 +103,73 @@
     pts.forEach(function (q, k) { s += '<circle class="s' + (feita(c, m.ini + k) ? " on" : "") + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + q[2].toFixed(1) + '"/>'; });
     return '<svg viewBox="0 0 200 92" aria-hidden="true">' + s + "</svg>";
   }
+  // 18/12 (V26): a constelação agora tem uma estrela por DISCIPLINA (não por aula), espalhadas em grade com sorteio fixo
+  // e ligadas pela árvore mínima (fica com cara de constelação de verdade, sem o emaranhado de 140 pontos).
+  // A estrela acende conforme as aulas feitas: anel de progresso, brilho e cruz quando a disciplina fecha.
   function constelacao(c) {
-    var p = C[c].pontos, f = feitas(c), s = "";
-    for (var i = 0; i < p.length - 1; i++) s += '<path class="l' + (f[i] && f[i + 1] ? " on" : "") + '" d="M' + p[i][0] + " " + p[i][1] + " " + p[i + 1][0] + " " + p[i + 1][1] + '"/>';
-    p.forEach(function (q, i) { s += '<circle class="s' + (f[i] ? " on" : "") + '" cx="' + q[0] + '" cy="' + q[1] + '" r="' + (q[2] || 3.4) + '"/>'; });
-    return '<svg viewBox="0 0 200 92" aria-hidden="true">' + s + "</svg>";
+    var ms = C[c].modulos, N = ms.length, W = 240, H = 176, sd = 0, s = "", i, j;
+    for (i = 0; i < c.length; i++) sd = (sd * 31 + c.charCodeAt(i)) % 233280;
+    function rnd() { sd = (sd * 9301 + 49297) % 233280; return sd / 233280; }
+    var cols = Math.max(3, Math.round(Math.sqrt(N * W / H))), rows = Math.ceil(N / cols), cw = (W - 44) / cols, rh = (H - 40) / rows, P = [];
+    for (i = 0; i < N; i++) { var cx = i % cols, cy = Math.floor(i / cols); P.push({ x: 22 + cw * (cx + .5) + (rnd() - .5) * cw * .62, y: 20 + rh * (cy + .5) + (rnd() - .5) * rh * .7, m: ms[i], mi: i, p: discFeitas(c, i) / ms[i].n }); }
+    var poe = [0], fora = P.map(function (_, k) { return k; }).slice(1), E = [];  // Prim
+    while (fora.length) { var bd = 1e9, ba = 0, bb = 0; poe.forEach(function (a) { fora.forEach(function (b) { var d = Math.hypot(P[a].x - P[b].x, P[a].y - P[b].y); if (d < bd) { bd = d; ba = a; bb = b; } }); }); E.push([ba, bb]); poe.push(bb); fora.splice(fora.indexOf(bb), 1); }
+    for (i = 0; i < 46; i++) s += '<circle class="pz" cx="' + (rnd() * W).toFixed(1) + '" cy="' + (rnd() * H).toFixed(1) + '" r="' + (.4 + rnd() * .7).toFixed(2) + '"/>';
+    E.forEach(function (e) { var a = P[e[0]], b = P[e[1]]; s += '<path class="l' + (a.p > 0 && b.p > 0 ? " on" : "") + '" d="M' + a.x.toFixed(1) + " " + a.y.toFixed(1) + "L" + b.x.toFixed(1) + " " + b.y.toFixed(1) + '"/>'; });
+    P.forEach(function (q) {
+      var r = 2.4 + 1.6 * Math.sqrt(q.m.n / 8), x = q.x.toFixed(1), y = q.y.toFixed(1), cl = q.p >= 1 ? " ok" : q.p > 0 ? " on" : "", R2 = r + 3.6, L = 2 * Math.PI * R2;
+      s += '<g class="st' + cl + '"><title>' + esc(q.m.t) + " · " + Math.round(q.p * q.m.n) + " de " + q.m.n + " aulas</title>";
+      if (q.p > 0) s += '<circle class="gl" cx="' + x + '" cy="' + y + '" r="' + (r * 3.2).toFixed(1) + '"/>';
+      if (q.p > 0 && q.p < 1) s += '<circle class="an" cx="' + x + '" cy="' + y + '" r="' + R2.toFixed(1) + '" stroke-dasharray="' + (L * q.p).toFixed(1) + " " + L.toFixed(1) + '" transform="rotate(-90 ' + x + " " + y + ')"/>';
+      if (q.p >= 1) s += '<path class="cz" d="M' + x + " " + (q.y - r * 2.6).toFixed(1) + "V" + (q.y + r * 2.6).toFixed(1) + "M" + (q.x - r * 2.6).toFixed(1) + " " + y + "H" + (q.x + r * 2.6).toFixed(1) + '"/>';
+      s += '<circle class="s" cx="' + x + '" cy="' + y + '" r="' + r.toFixed(1) + '"/></g>';
+    });
+    return '<svg class="cst" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + s + "</svg>";
+  }
+  // 18/12 (V26): mapa de habilidades. 8 áreas; cada uma soma acerto (exercícios + questões, com peso pelo volume) e aulas feitas.
+  var EIXOS = [["Números e álgebra", "Álgebra"], ["Geometria e trigonometria", "Geometria"], ["Cálculo e álgebra linear", "Cálculo"], ["Probabilidade e estatística", "Estatística"], ["Mecânica", "Mecânica"], ["Ondas, calor e óptica", "Ondas"], ["Eletromagnetismo", "Eletro"], ["Física moderna e astronomia", "Cosmos"]];
+  function eixoDe(c, t) {
+    if (c === "observacao" || /moderna|avançada/i.test(t)) return 7;
+    if (c === "matematica") return /Geometria|Trigonometria/.test(t) ? 1 : /Cálculo|Álgebra linear|diferenciais|Métodos mat/.test(t) ? 2 : /Combinatória|Probabilidade/.test(t) ? 3 : 0;
+    return /Eletro|Circuitos|Eletricidade/.test(t) ? 6 : /Oscila|Óptica|Termo/.test(t) ? 5 : 4;
+  }
+  function habilidades() {
+    var o = LS(), A = EIXOS.map(function (e, k) { return { k: k, n: e[0], s: e[1], tt: 0, fe: 0, q: 0, ok: 0 }; }), k, R_ = {};
+    ORD.forEach(function (c) { C[c].modulos.forEach(function (m, mi) { var a = A[eixoDe(c, m.t)]; a.tt += m.n; a.fe += discFeitas(c, mi); }); });
+    var eixoAula = function (ak) { var c = ak.split("-")[0], i = ki(ak); if (!C[c] || !C[c].aulas[i - 1]) return null; return A[eixoDe(c, C[c].modulos[modDe(c, i)].t)]; };
+    for (k in (o.exr || {})) R_[k] = o.exr[k].s;
+    for (k in (o.aula || {})) { var ex = o.aula[k].ex || {}; for (var j in ex) if (R_[k + "-" + j] === undefined) R_[k + "-" + j] = ex[j]; }
+    for (k in R_) { var a = eixoAula(k.replace(/-\d+$/, "")); if (a) { a.q++; if (R_[k]) a.ok++; } }
+    for (k in o.resp) { var b = eixoAula(k); if (b) { b.q += o.resp[k][0]; b.ok += o.resp[k][1]; } }
+    A.forEach(function (a) { var ac = (a.ok + 1) / (a.q + 2), conf = a.q / (a.q + 8), cov = a.tt ? a.fe / a.tt : 0; a.ac = a.q ? Math.round(100 * a.ok / a.q) : null; a.cov = cov; a.v = Math.round(100 * (.65 * ac * conf + .35 * Math.sqrt(cov))); });
+    return A;
+  }
+  function mapaSkills() {
+    var A = habilidades(), G = Math.round(A.reduce(function (t, a) { return t + a.v; }, 0) / A.length), cx = 200, R0 = 128, s = "", i;
+    var pt = function (k, r) { var an = (-90 + k * 45) * Math.PI / 180; return [cx + r * Math.cos(an), cx + r * Math.sin(an)]; };
+    var estrela = function (vals, piso) {
+      var d = "";
+      var esc_ = function (v) { return R0 * (piso + (1 - piso) * Math.sqrt(Math.max(0, Math.min(100, v)) / 100)); };  // escala de área: valores baixos ainda formam a estrela
+      for (var k = 0; k < 8; k++) { var r = esc_(vals[k]), p = pt(k, r), r2 = esc_(vals[(k + 1) % 8]), v = pt(k + .5, Math.min(r, r2) * .42 + R0 * .07), q = pt((k + 1) % 8, r2);
+        d += (k ? "" : "M" + p[0].toFixed(1) + " " + p[1].toFixed(1)) + "Q" + v[0].toFixed(1) + " " + v[1].toFixed(1) + " " + q[0].toFixed(1) + " " + q[1].toFixed(1); }
+      return d + "Z";
+    };
+    s += '<defs><radialGradient id="skf" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".7" stop-color="#CDBDFF" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".34"/></radialGradient></defs>';
+    [.34, .67, 1].forEach(function (f) { s += '<circle class="sk-o" cx="200" cy="200" r="' + (R0 * f).toFixed(1) + '"/>'; });
+    s += '<path class="sk-o" d="M200 ' + (200 - R0) + "V" + (200 + R0) + "M" + (200 - R0) + " 200H" + (200 + R0) + '"/>';
+    for (i = 1; i < 8; i += 2) { var p = pt(i, R0); s += '<circle class="sk-p" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3"/>'; }
+    s += '<path class="sk-cov" d="' + estrela(A.map(function (a) { return 100 * a.cov; }), .1) + '"/>';
+    s += '<path class="sk-v" d="' + estrela(A.map(function (a) { return a.v; }), .14) + '"/>';
+    var rot = A.map(function (a, k) { var p = pt(k, k % 2 ? R0 + 30 : R0 + 36); return '<span class="sk-r' + (k % 2 ? "" : " pl") + '" style="left:' + (p[0] / 4) + "%;top:" + (p[1] / 4) + '%" title="' + esc(a.n) + ": " + a.v + '">' + esc(a.s) + "</span>"; }).join("");
+    var ord = A.slice().sort(function (a, b) { return b.v - a.v; }), top = ord[0], fr = ord[ord.length - 1], tem = A.some(function (a) { return a.v > 0; });
+    return '<section class="skm"><div class="skm-l"><p class="vk">Mapa de habilidades</p><h3>Onde você está mais forte</h3>'
+      + '<div class="skm-sc gls"><span>Domínio geral</span><b>' + G + "</b></div>"
+      + '<ol class="skm-lista">' + ord.map(function (a, k) { return '<li style="--o:' + Math.max(.28, 1 - k * .1) + '"><b>' + a.v + "</b><span>" + esc(a.n) + "</span></li>"; }).join("") + "</ol></div>"
+      + '<div class="skm-g"><figure class="skm-r"><svg viewBox="0 0 400 400" role="img" aria-label="Mapa de habilidades: ' + A.map(function (a) { return a.n + " " + a.v; }).join(", ") + '">' + s + "</svg>" + rot + "</figure>"
+      + '<p class="skm-leg"><span><i class="v"></i>Domínio</span><span><i class="c"></i>Aulas feitas</span></p></div>'
+      + '<div class="skm-d"><div class="gls"><span>Ponto forte</span><b>' + (tem ? esc(top.n) : "–") + "</b><small>" + (tem ? (top.ac === null ? "pelas aulas feitas" : top.ac + "% de acerto · " + top.fe + " aulas") : "faça uma aula e responda os exercícios") + '</small></div>'
+      + '<div class="gls"><span>Para reforçar</span><b>' + (tem ? esc(fr.n) : "–") + "</b><small>" + (tem ? (fr.q ? fr.ac + "% de acerto em " + fr.q : "ainda sem exercícios nesta área") : "o mapa se desenha com o seu uso") + '</small></div>'
+      + '<p class="skm-n">O domínio de cada área junta o acerto nos exercícios e nas questões (pesa mais quando você responde mais) com as aulas feitas.</p></div></section>';
   }
 
   // ---------- Firebase
@@ -913,7 +975,7 @@
     var pct = tq ? Math.round(100 * tok / tq) : 0;
     var h = '<div class="pt-topo"><div><h2>Meu desempenho</h2><p>Seus exercícios, questões e revisões. Use os gráficos e a lista de assuntos fracos para decidir o que estudar de novo.</p></div></div>'
       + '<div class="nums"><div class="num"><span class="rot">Aulas concluídas</span><b>' + total() + "</b><small>de " + ORD.reduce(function (s, c) { return s + C[c].aulas.length; }, 0) + '</small></div><div class="num"><span class="rot">Questões resolvidas</span><b>' + tq + "</b><small>" + o.dia.q + ' hoje</small></div><div class="num"><span class="rot">Taxa de acerto</span><b>' + (tq ? pct + "%" : "–") + "</b><small>" + tok + ' certas</small></div><div class="num"><span class="rot">Cards no baralho</span><b>' + Object.keys(o.cards).length + "</b><small>" + o.dia.cards + ' revisados hoje</small></div><div class="num"><span class="rot">Noites seguidas</span><b>' + noites() + "</b><small>estudando</small></div></div>";
-    h += exPainel();
+    h += mapaSkills() + exPainel();
     var L = Object.keys(por).map(function (k) { return por[k]; });
     h += '<section class="card dz"><h3>Acerto nas questões por disciplina</h3>' + (L.length ? L.map(function (d) { var p = Math.round(100 * d.ok / d.n); return '<a class="dz-l a-' + d.c + '" href="' + discUrl(d.c, d.mi) + '"><span><i class="dot"></i>' + esc(C[d.c].modulos[d.mi].t) + '</span><span class="dz-b"><i style="width:' + p + '%"></i></span><span class="dz-n"><b>' + p + "%</b><small>" + d.ok + " certas · " + (d.n - d.ok) + " erradas</small></span></a>"; }).join("") : '<p class="vazio">Ainda sem questões respondidas. Faça o teste rápido no fim de uma aula ou monte um exame em Questões.</p>') + "</section>";
     h += '<div class="painel"><div class="c6"><section class="card"><h3>Assuntos para revisar</h3>' + (fracas.length ? fracas.slice(0, 8).map(function (x) { return '<a class="tarefa" href="' + R + "questoes/?aula=" + x.k + '"><span class="ok"></span><b>' + esc(aulaNome(x.k)) + "<small>" + x.r[1] + " de " + x.r[0] + " certas</small></b><span class=\"tag\">Refazer</span></a>"; }).join("") : '<p class="card-p">Nenhum assunto abaixo de 60% de acerto. Quando houver, ele aparece aqui com um atalho para refazer as questões.</p>') + "</section></div>"
@@ -1230,9 +1292,9 @@
     main.innerHTML = '<div class="pt-topo"><div><h2>Conquistas</h2><p>Cada aula concluída vale ' + LUZ_AULA + " de luz e acende uma estrela da constelação do curso.</p></div></div>"
       + '<div class="painel"><div class="c6">' + cardNivel() + '</div><div class="c3">' + cardSeq() + '</div><div class="c3">' + cardMissoes() + "</div></div>"
       + '<section class="card"><h3>Medalhas <small>' + med.filter(function (x) { return x.ok; }).length + " de " + med.length + '</small></h3><div class="embs">' + med.map(function (x, i) { return medalha(x, i); }).join("") + "</div></section>"
-      + '<div class="painel"><div class="c8"><section class="card"><h3>Constelações <small>uma estrela por aula</small></h3><div class="cons">'
-      + ORD.map(function (c) { var n_ = nFeitas(c), t_ = C[c].aulas.length; return '<a class="con" href="' + R + "disciplinas/?area=" + c + '">' + constelacao(c) + "<b>" + esc(C[c].nome) + "</b><small>" + n_ + " de " + t_ + ' estrelas</small><div class="p"><i style="width:' + Math.round(100 * n_ / t_) + '%"></i></div></a>'; }).join("")
-      + '</div></section></div><div class="c4"><section class="card" id="ranking"><h3>Ranking <small>alunos de teste</small></h3><div id="pt-rank"><p class="vazio">Carregando…</p></div></section>'
+      + '<section class="card cons-sec"><h3>Constelações <small>uma estrela por disciplina</small></h3><div class="cons2">'
+      + ORD.map(function (c) { var n_ = nFeitas(c), t_ = C[c].aulas.length; var dz = C[c].modulos.filter(function (m, mi) { return discFeitas(c, mi) === m.n; }).length; return '<a class="con2 a-' + c + '" href="' + R + "disciplinas/?area=" + c + '">' + constelacao(c) + '<div class="con2-i gls" title="' + esc(C[c].nome) + '"><span class="con2-k">' + "Constelação · " + pl(C[c].modulos.length, "estrela") + '</span><b>' + esc(C[c].area) + '</b><div class="con2-n"><b>' + n_ + "<small>/" + t_ + "</small></b>" + '<span>aulas<br>feitas</span></div><span class="vbar"><i style="width:' + Math.max(n_ ? 2 : 0, Math.round(100 * n_ / t_)) + '%"></i></span></div></a>'; }).join("")
+      + '</div></section><div class="painel"><div class="c6"><section class="card" id="ranking"><h3>Ranking <small>alunos de teste</small></h3><div id="pt-rank"><p class="vazio">Carregando…</p></div></section></div><div class="c6">'
       + '<section class="card"><h3>Certificados</h3><p class="card-p">' + (function () { var n_ = DISC.filter(function (d) { return discFeitas(d.c, d.mi) === d.m.n; }).length; return n_ ? pl(n_, "disciplina fechada", "disciplinas fechadas") + "." : "Feche uma disciplina para liberar o primeiro."; })() + '</p><a class="bt lin" href="' + R + 'certificado/">Ver certificados</a></section><section class="card"><h3>Objetivo e meta</h3><p class="card-p">' + (LS().perfil && OBJ[LS().perfil.obj] ? esc(OBJ[LS().perfil.obj].t) + " · " + LS().meta + " min por dia" : "Ainda não definido.") + '</p><button class="bt lin" data-ob-abre>Mudar</button></section><section class="card conta"><div class="pt-perfil"><span class="pt-av">' + avatar(eu.photoURL, eu.displayName) + "</span><span>" + esc(eu.displayName || "Aluno") + '</span></div><button class="pt-sair" data-sair>Sair da conta</button><button class="pt-sair" data-apagar>Apagar meus dados de teste</button></section></div></div>';
     ranking();
   }

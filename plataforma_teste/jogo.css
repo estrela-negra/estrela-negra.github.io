@@ -1314,6 +1314,9 @@ body.tema-escuro:not(.jogo) .astro-venda-p{color:var(--v-mu,#938ea7)}
 
 
 
+
+
+
 /* ===== V9: ajustes finos dos temas (depois do bloco gerado) ===== */
 /* botão de tema dentro da chave de layout */
 .j-modo-s{width:1px;align-self:stretch;margin:4px 4px;background:currentColor;opacity:.15}
@@ -3755,3 +3758,94 @@ body.jogo .j-passe{border:1px solid var(--g-fio)!important;box-shadow:var(--g-sh
 body.jogo .j-passe :is(.jp-trilho,.jp-faixa,[class*="trilho"]){border-radius:var(--r-l)!important}
 body.jogo .pt select{border-radius:999px!important;padding:8px 32px 8px 14px!important;border:1px solid var(--g-fio)!important;background-color:var(--g-card)!important}body.jogo .pt :is(input[type=search],input[type=text]):not(.exa-in input){border-radius:999px}
 @media (max-width:640px){body.jogo .pt :is(section.card,section.vp:not(.noite)){padding:22px 20px!important;border-radius:22px!important}body.jogo .pt :is(.hero2,.dl-ban,.vp.noite,.aula-cab){border-radius:24px!important}}
+
+/* ================= Vidro fosco, constelações e mapa de habilidades (ref. PAYROT + radar · 18/12) =================
+   Fundo da página com manchas de luz lilás bem suaves; cartões claros ficam translúcidos com desfoque (vidro fosco).
+   Constelação: uma estrela por disciplina, árvore mínima, faixa de vidro por cima. Mapa: estrela de 8 pontas em degradê. */
+body.jogo{--gls:rgba(255,255,255,.58);--gls-b:rgba(255,255,255,.75);--gls-f:blur(22px) saturate(150%)}
+body.jogo.tema-escuro{--gls:rgba(27,23,38,.58);--gls-b:rgba(255,255,255,.07)}
+html:has(>body.jogo.tema-claro){background:radial-gradient(36vmax 28vmax at 86% 8%,rgba(139,106,255,.30),transparent 70%),radial-gradient(30vmax 30vmax at 4% 48%,rgba(185,162,255,.40),transparent 70%),radial-gradient(42vmax 30vmax at 62% 100%,rgba(107,70,229,.22),transparent 70%),radial-gradient(22vmax 18vmax at 40% 30%,rgba(205,189,255,.28),transparent 70%),#F3F1F8;background-attachment:fixed}
+html:has(>body.jogo.tema-escuro){background:radial-gradient(38vmax 30vmax at 82% 6%,rgba(107,70,229,.24),transparent 70%),radial-gradient(34vmax 30vmax at 8% 52%,rgba(74,47,176,.22),transparent 70%),#0F0D15;background-attachment:fixed}
+html:has(>body.jogo) body.jogo{background:transparent!important}
+body.jogo .pt :is(section.card,section.vp:not(.noite),aside.vp:not(.noite),.rk2-lista,.sq-hist,.fc2-ds,.fc2-hoje,.sq-p,.posicao,.ritmo,.dl-k,.dl-card,.num,.jm){background:var(--gls)!important;border-color:var(--gls-b)!important;-webkit-backdrop-filter:var(--gls-f);backdrop-filter:var(--gls-f)}
+body.jogo .pt :is(.ex-t,.disc,.bl.dr){background:color-mix(in srgb,var(--g-card) 74%,transparent)!important;-webkit-backdrop-filter:var(--gls-f);backdrop-filter:var(--gls-f)}
+/* vidro sobre fundo escuro */
+body.jogo .pt .gls{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+body.jogo .pt :is(.hero2,.dl-ban,.vp.noite) :is(.hero-prox,.h2-num,.dl-ban-p){background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:18px!important}
+
+/* ---- Constelações (Conquistas) ---- */
+.cons2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.con2{container-type:inline-size}
+.con2{position:relative;display:block;height:318px;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;isolation:isolate;
+  background:radial-gradient(90% 70% at 85% 0%,rgba(135,98,243,.45),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(74,47,176,.35),transparent 65%),linear-gradient(165deg,#1E1830 0%,#100D18 100%);
+  box-shadow:0 24px 40px -30px rgba(40,24,110,.6);transition:transform .35s var(--ez,ease),box-shadow .35s}
+.con2:hover{transform:translateY(-3px);box-shadow:0 30px 50px -28px rgba(60,30,160,.65)}
+.con2 svg.cst{position:absolute;inset:4px 0 auto;width:100%;height:178px;display:block;background:none!important;border-radius:0!important;margin:0}
+.con2 .pz{fill:#fff;opacity:.28}
+.con2 .l{stroke:rgba(205,189,255,.22);stroke-width:.9;fill:none}
+.con2 .l.on{stroke:#B9A2FF;stroke-width:1.2;opacity:.9}
+.con2 .st .s{fill:#5A5370}
+.con2 .st.on .s,.con2 .st.ok .s{fill:#fff}
+.con2 .st .gl{fill:#8762F3;opacity:.28;filter:blur(3px)}
+.con2 .st.ok .gl{opacity:.5}
+.con2 .st .an{fill:none;stroke:#CDBDFF;stroke-width:1.2;stroke-linecap:round}
+.con2 .st .cz{stroke:#fff;stroke-width:.7;opacity:.75;stroke-linecap:round}
+.con2:hover .st.on .s,.con2:hover .st.ok .s{filter:drop-shadow(0 0 3px #CDBDFF)}
+.con2-i{position:absolute;left:8px;right:8px;bottom:8px;padding:13px 15px 15px;border-radius:18px!important}
+.con2-k{display:block;font:500 10px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.con2-i>b{display:block;font:500 20px/1.15 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em;margin:6px 0 10px;color:#fff}
+.con2-n{display:flex;align-items:flex-end;gap:10px;margin-bottom:10px}
+.con2-n>b{font:300 34px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.04em;color:#fff}
+.con2-n>b small{font-size:15px;font-weight:400;color:rgba(255,255,255,.55);letter-spacing:0;margin-left:2px}
+.con2-n>span{font-size:11px;line-height:1.3;color:rgba(255,255,255,.62)}
+body.jogo .pt .con2 .vbar{height:6px!important;background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 2px,transparent 2px 6px)!important}
+body.jogo .pt .con2 .vbar>i{background:linear-gradient(90deg,#4A2FB0,#8762F3 55%,#CDBDFF)!important;box-shadow:none}
+/* constelação também nos cartões "Onde você está" da home */
+body.jogo .pt .ex-a svg.cst{height:110px;background:radial-gradient(80% 90% at 90% 0%,rgba(135,98,243,.4),transparent 60%),linear-gradient(165deg,#1E1830,#100D18)!important}
+.ex-a svg.cst .pz{fill:#fff;opacity:.25}.ex-a svg.cst .l{stroke:rgba(205,189,255,.22);stroke-width:.9;fill:none}.ex-a svg.cst .l.on{stroke:#B9A2FF}
+.ex-a svg.cst .st .s{fill:#5A5370}.ex-a svg.cst .st:is(.on,.ok) .s{fill:#fff}.ex-a svg.cst .gl{fill:#8762F3;opacity:.3;filter:blur(3px)}
+.ex-a svg.cst .an{fill:none;stroke:#CDBDFF;stroke-width:1.2}.ex-a svg.cst .cz{stroke:#fff;stroke-width:.7;opacity:.7}
+
+/* ---- Mapa de habilidades (Meu desempenho) ---- */
+.skm{margin-top:16px!important;position:relative;display:grid;grid-template-columns:minmax(200px,.8fr) minmax(300px,1.35fr) minmax(200px,.8fr);gap:28px;align-items:center;margin:0 0 22px;padding:34px 36px;border-radius:28px;overflow:hidden;color:#fff;isolation:isolate;
+  background:radial-gradient(60% 55% at 50% 45%,rgba(135,98,243,.35),transparent 70%),linear-gradient(180deg,#120E22 0%,#1D1546 38%,#3A2A98 74%,#7B62EA 100%);box-shadow:0 30px 60px -40px rgba(40,24,110,.7)}
+.skm::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
+body.jogo .pt .skm .vk{color:#CDBDFF!important}
+body.jogo .pt .skm h3{font:500 26px/1.15 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:-.02em!important;margin:10px 0 22px!important;color:#fff!important}
+.skm-sc{display:inline-flex;flex-direction:column;align-items:center;padding:18px 26px 16px;margin-bottom:24px}
+.skm-sc span,.skm-d .gls>span{font:600 10px/1.2 "Space Grotesk",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.skm-sc b{font:600 56px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.04em;margin-top:6px}
+.skm-lista{list-style:none;margin:0;padding:0}
+.skm-lista li{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);opacity:var(--o)}
+.skm-lista b{font:300 22px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em;color:#CDBDFF}
+.skm-lista span{font:500 10px/1.25 "Space Grotesk",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.skm-r{position:relative;margin:0 auto;width:100%;max-width:430px;aspect-ratio:1}
+.skm-r svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.skm .sk-o{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1}
+.skm .sk-p{fill:rgba(255,255,255,.45)}
+.skm .sk-cov{fill:rgba(255,255,255,.12);stroke:rgba(255,255,255,.35);stroke-width:1;stroke-linejoin:round}
+.skm .sk-v{fill:url(#skf);stroke:#fff;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 0 18px rgba(205,189,255,.45));transform-origin:200px 200px;animation:sk-in .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sk-in{from{transform:scale(.4);opacity:0}}
+.sk-r{position:absolute;transform:translate(-50%,-50%);font:500 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.78);white-space:nowrap}
+.sk-r.pl{padding:9px 12px;border-radius:10px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body.jogo .pt .skm-leg{color:rgba(255,255,255,.75)!important}
+.skm-leg{display:flex;justify-content:center;gap:18px;margin:14px 0 0;font-size:11px;color:rgba(255,255,255,.72)}
+.skm-leg span{display:inline-flex;align-items:center;gap:7px}
+.skm-leg i{width:14px;height:8px;border-radius:3px;border:1px solid #fff;background:rgba(255,255,255,.55)}
+.skm-leg i.c{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
+.skm-d{display:grid;gap:12px;align-content:center}
+.skm-d .gls{padding:16px 18px;display:grid;gap:6px}
+.skm-d .gls b{font:500 18px/1.2 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.01em}
+.skm-d .gls small{font-size:12px;color:rgba(255,255,255,.66)}
+body.jogo .pt .skm-n{font-size:11.5px!important;line-height:1.5!important;color:rgba(255,255,255,.6)!important;margin:4px 2px 0!important}
+body.jogo .pt .skm .gls small{color:rgba(255,255,255,.7)!important}
+@media (max-width:1100px){.skm{grid-template-columns:1fr 1.3fr}.skm-d{grid-column:1/-1;grid-template-columns:1fr 1fr}.skm-n{grid-column:1/-1}}
+@media (max-width:620px){.cons2{grid-template-columns:1fr}}
+@media (max-width:720px){.skm{grid-template-columns:1fr;padding:26px 20px;gap:18px}.skm-d{grid-template-columns:1fr}.skm-l{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:start}.skm-l .vk,.skm-l h3{grid-column:1/-1}.skm-sc{padding:14px 16px}.skm-sc b{font-size:40px}.skm-lista li{padding:5px 0}.sk-r{font-size:9.5px}.sk-r.pl{padding:6px 8px}.skm-r{max-width:340px;margin:10px auto}.con2{height:270px}}
+@media (prefers-reduced-motion:reduce){.skm .sk-v{animation:none}}
+
+@container (max-width:230px){.con2-n>b{font-size:30px}.con2-k{letter-spacing:.08em}}
+
+body.jogo .pt .cons-sec{margin-bottom:16px!important}
+@media print{html:has(>body.jogo){background:#fff!important}}
+body.jogo.tema-escuro .pt :is(.skm,.con2){box-shadow:0 0 0 1px rgba(255,255,255,.07),0 30px 60px -40px rgba(0,0,0,.8)}
