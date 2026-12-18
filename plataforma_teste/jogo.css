@@ -1306,6 +1306,8 @@ body.tema-escuro:not(.jogo) .astro-venda-p{color:var(--v-mu,#938ea7)}
 
 
 
+
+
 /* ===== V9: ajustes finos dos temas (depois do bloco gerado) ===== */
 /* botão de tema dentro da chave de layout */
 .j-modo-s{width:1px;align-self:stretch;margin:4px 4px;background:currentColor;opacity:.15}
@@ -3322,3 +3324,41 @@ body.jogo.tema-claro .pt-nav a.on{background:#14121A!important;color:#fff!import
 body.jogo.tema-claro .pt-nav a.on:before{background:#8762F3;box-shadow:0 0 10px rgba(135,98,243,.8)}
 body.jogo.tema-claro .pt-nav a.on svg{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.16)!important}
 body.jogo.tema-claro .pt-nav a.on svg path{stroke:#fff!important}
+
+/* ================= Refino geral de UX (18/12) ================= */
+/* barra de modo + busca: nunca invade a coluna do perfil; quebra em 2 linhas se faltar espaço */
+.pt-topbar{flex-wrap:wrap;row-gap:10px;column-gap:12px;min-width:0}
+.pt-topbar .j-modo{flex:0 1 auto;min-width:0;max-width:100%}
+.pt-topbar .busca-g{flex:1 1 220px;min-width:200px;max-width:340px}
+@media (max-width:1280px){.j-modo-t,.j-modo .j-mx{display:none!important}}
+/* foco visível e consistente em toda a plataforma */
+.pt a:focus-visible,.pt button:focus-visible,.pt input:focus-visible,.pt select:focus-visible,.pt summary:focus-visible,
+.pt-nav a:focus-visible,.j-modo button:focus-visible,.ly:focus-visible,.mus button:focus-visible{outline:2px solid #8762F3!important;outline-offset:2px}
+/* rolagem suave e âncoras que não ficam escondidas sob o topo */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[id]{scroll-margin-top:84px}
+/* celular: nada flutuante em cima da barra de navegação inferior */
+@media (max-width:720px){
+  body:has(.pt-bnav) .ly{bottom:calc(82px + env(safe-area-inset-bottom))!important}
+  body:has(.pt-bnav) .mus{bottom:calc(87px + env(safe-area-inset-bottom))!important}
+  body:has(.pt-bnav) .bv{bottom:calc(148px + env(safe-area-inset-bottom))!important}
+  body:has(.pt-bnav) .j-trip{bottom:calc(70px + env(safe-area-inset-bottom))!important}
+  body:has(.pt-bnav) .ux-topo{bottom:calc(200px + env(safe-area-inset-bottom))!important}
+  body:has(.pt-bnav):has(.pt-fixa.on) .ux-topo{bottom:calc(220px + env(safe-area-inset-bottom))!important}
+  body:has(.pt-bnav):has(.pt-fixa.on) .j-trip,body:has(.pt-bnav):has(.pt-fixa.on) .ly,body:has(.pt-bnav):has(.pt-fixa.on) .mus{opacity:0;pointer-events:none;transition:opacity .2s}
+  /* avisos do tripulante: encaixados acima da personagem, sem cobrir o texto do meio da tela */
+  body:has(.pt-bnav) .j-pop,body:has(.pt-bnav) .j-dicas{left:12px!important;right:12px!important;width:auto!important;top:auto!important;bottom:calc(196px + env(safe-area-inset-bottom))!important;max-height:46vh;overflow:auto}
+  /* alvos de toque de pelo menos 40 px */
+  .j-modo button,.j-modo .j-tema{min-height:40px}
+  .pt-trilha a{display:inline-flex;align-items:center;min-height:36px}
+  .jf-trocar,.vz-bt,.sq-lk,.h2-meta{min-height:40px;display:inline-flex;align-items:center}
+  .h2-meta{white-space:nowrap}
+  .j-mini{min-width:40px;min-height:40px}
+  .pt-main a.lk,.pt-main .h2 a,.jr-x,.pt-sair{min-height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center}
+  .pt-main a.lk,.pt-main .h2 a{justify-content:flex-start}
+  .tr2-it{min-height:36px;display:inline-flex;align-items:center}
+  dd>a,.pt-main li>a{padding-block:6px}
+  /* faixa de aviso do topo mais discreta no celular */
+  .pt-faixa{font-size:10px;letter-spacing:.12em;padding:6px 12px}
+}
