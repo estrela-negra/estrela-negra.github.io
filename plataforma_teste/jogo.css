@@ -1018,7 +1018,7 @@ body.tema-escuro:not(.jogo) .pt-orion{background:#0f0a19}
 body.tema-escuro:not(.jogo) .busca-g{background:#0e0e0e}
 body.tema-escuro:not(.jogo) .busca-r{background:#0e0e0e}
 body.tema-escuro:not(.jogo) .busca-r a:hover{background:#130d1d}
-body.tema-escuro:not(.jogo) .tp-q i{background:#E4DFF2}
+body.tema-escuro:not(.jogo) .tp-q i{background:#2A2536}
 body.tema-escuro:not(.jogo) .tp-cards i{background:#2f0d96}
 body.tema-escuro:not(.jogo) .pt .bt.escuro{background:#141219;border-color:#dedbe5}
 body.tema-escuro:not(.jogo) .pt .bt.escuro:hover{background:#2A2732}
@@ -1208,6 +1208,7 @@ body.tema-escuro:not(.jogo) .curso-extra{background:rgba(56,14,181,.08);border:1
 body.tema-escuro:not(.jogo) .astro-venda{border:1px solid var(--v-bd,#1d162e);background:var(--v-bg,#0e0e0e)}
 body.tema-escuro:not(.jogo) .astro-venda-p{color:var(--v-mu,#938ea7)}
 /* TEMAS:FIM */
+
 
 
 
@@ -3383,3 +3384,91 @@ body.tema-escuro .pt .exp-leg i.er,body.tema-escuro .pt .exp-bars i.e,body.tema-
 body.tema-escuro .a-matematica{--ac:#E4DFF2;--acl:#E4DFF2}
 body.tema-escuro .tp-q i,body.tema-escuro .cat.v16 .filtros button.a-matematica .dot{background:#E4DFF2}
 body.tema-escuro .a-observacao{--ac:#B9A2FF}
+
+/* ================= Acabamento fino (18/12) ================= */
+:root{--ez:cubic-bezier(.22,.8,.24,1);--ez-s:cubic-bezier(.4,0,.2,1)}
+
+/* 1. blocos de jogo: lilás pesado vira superfície clara e limpa */
+body.jogo.tema-claro{--jcard:linear-gradient(180deg,#FFFFFF,#FAF9FD);--jcard-h:linear-gradient(180deg,#FFFFFF,#F3EFFC);--jfio:#E6E1F1;--jfio-h:#B9A2FF}
+body.jogo.tema-claro .dia{background:#F7F5FC!important;border-color:#ECE8F5!important}
+body.jogo .alt:hover{transform:none!important}
+body.jogo .alt{transition:background .2s var(--ez),border-color .2s var(--ez),box-shadow .2s var(--ez)!important}
+body.jogo.tema-claro .alt:hover{box-shadow:0 1px 0 rgba(27,23,38,.04),0 6px 18px -10px rgba(91,63,208,.35)!important}
+
+/* 2. botões: um só sistema (pílula, caixa normal, mesmo ritmo) */
+body.jogo .hero-bt{border-radius:999px!important;padding-inline:20px!important;letter-spacing:0!important}
+body.jogo .dr-b{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:500!important}
+body.jogo :is(.bt,.j-bt,.hero-bt,.dr-b,.ux-bt,.jf-trocar,.vz-bt){transition:background-color .18s var(--ez),color .18s var(--ez),border-color .18s var(--ez),box-shadow .22s var(--ez),transform .16s var(--ez),opacity .18s!important}
+body.jogo :is(.bt,.j-bt,.hero-bt):active{transform:scale(.97)!important}
+body.jogo :is(.bt,.j-bt,.hero-bt):focus-visible{outline:2px solid #8762F3;outline-offset:3px}
+body.jogo :is(button,.bt,.j-bt)[disabled]{opacity:.45;cursor:not-allowed}
+
+/* 3. grades sem buraco */
+body.jogo .explora{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+body.jogo .explora > .ex-a{grid-column:span 3!important}
+body.jogo .explora > .ex-t{grid-column:span 2!important}
+@media (max-width:700px){body.jogo .explora > .ex-a,body.jogo .explora > .ex-t{grid-column:1/-1!important}}
+body.jogo .discs:has(> :only-child){grid-template-columns:minmax(0,520px)!important}
+body:has(.dl-ban) .j-tela{display:none!important}
+
+/* 4. barra lateral fixa no computador, sem ficar atrás dos botões flutuantes */
+@media (min-width:901px) and (min-height:560px){
+  body.jogo .pt-nav{max-height:calc(100vh - 128px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:12px;mask-image:linear-gradient(180deg,#000 calc(100% - 28px),transparent)}
+  body.jogo .pt-nav::-webkit-scrollbar{display:none}
+}
+
+/* 5. pop-ups: fundo com desfoque, painel que sobe e assenta */
+.j-diaria{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .32s var(--ez)!important}
+.j-diaria .jd-in{transform:translateY(16px) scale(.985);transition:transform .5s var(--ez)}
+.j-diaria.on .jd-in{transform:none}
+.j-diaria.sai{opacity:0!important}
+.j-diaria.sai .jd-in{transform:translateY(8px) scale(.99);transition-duration:.25s}
+.j-pop,.j-dicas{transition:opacity .3s var(--ez),transform .4s var(--ez)!important}
+
+/* 6. carregamento: esqueleto com cara de página e entrada suave do conteúdo */
+.sk{gap:16px!important;padding:0!important}
+.sk i{border-radius:12px!important;background-size:200% 100%!important;animation:sk 1.6s var(--ez-s) infinite!important}
+.sk i:first-child{height:280px!important;width:100%!important}
+.sk i:nth-child(2){height:120px!important;width:100%!important}
+.sk i:nth-child(3){height:120px!important;width:100%!important}
+html:not(.pt-ok) #pt > :not(.sk){animation:pt-in .5s var(--ez) both}
+html:not(.pt-ok) #pt > :nth-child(2){animation-delay:.05s}
+html:not(.pt-ok) #pt > :nth-child(3){animation-delay:.1s}
+html:not(.pt-ok) #pt > :nth-child(n+4){animation-delay:.15s}
+@keyframes pt-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.jogo img.im-ld{opacity:0}
+body.jogo img.im-ok{opacity:1;transition:opacity .45s var(--ez)}
+
+/* 7. troca de página suave (navegadores que suportam) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:var(--ez-s)}
+
+/* 8. menos coisa piscando sem parar */
+body.jogo .ly-dica{animation-iteration-count:3!important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  @view-transition{navigation:none}
+}
+body.jogo .explora > .ex-t{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;gap:4px!important}
+body.jogo .explora > .ex-t :is(b,small,span){text-align:left!important}
+body.jogo .explora{margin-bottom:24px}
+body.jogo :is(.ex-a,.ex-t,.disc,.lab-card,.cd):hover{transform:translateY(-1px)!important}
+body.jogo.tema-claro .emb{background:#F7F5FC!important;border:1px solid #ECE8F5!important}
+body.jogo.tema-claro .emb.ganha{background:linear-gradient(180deg,#F1ECFE,#E4DAFB)!important;border-color:#CDBDFF!important}
+
+body.jogo.tema-claro .jmi-b{border-radius:999px!important}
+body.jogo.tema-claro :is(.jmi,.jm-atv){border-color:#E6E1F1!important}
+body.jogo .jm-atv-h{margin-bottom:28px!important}
+body.jogo .j-sel .j-cab{padding-right:64px!important}
+body.jogo .j-x{transition:transform .2s var(--ez),background-color .2s var(--ez)!important}
+body.jogo .j-x:hover{transform:rotate(90deg)}
+body.jogo .j-sel{animation:jsel-in .35s var(--ez) both}
+@keyframes jsel-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+body.jogo .au-passos{box-shadow:0 -28px 0 0 var(--v-bg,#fff),0 12px 26px -20px rgba(27,23,38,.45)!important}
+/* celular: botões flutuantes saem do caminho enquanto a pessoa rola para baixo */
+@media (max-width:900px){
+  body.jogo :is(.ly,.mus,.ux-topo){transition:transform .38s var(--ez),opacity .28s var(--ez)!important}
+  body.jogo.fl-some :is(.ly,.mus,.ux-topo){transform:translateY(130px)!important;opacity:0!important;pointer-events:none!important}
+  .j-diaria [data-jrec]{position:sticky;bottom:10px;z-index:2;box-shadow:0 -14px 30px 6px rgba(11,9,20,.85)}
+}
+body.jogo .jmi-b{border-radius:999px!important}

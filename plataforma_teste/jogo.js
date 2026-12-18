@@ -1312,3 +1312,31 @@
     }).catch(function (e) { console.warn("jogo:", e); });
   }, 400);
 })();
+
+/* Acabamento fino (18/12): imagens entram com fade e o conteúdo só anima na primeira montagem */
+(function () {
+  var H = document.documentElement;
+  function marca(img) {
+    if (img.dataset.imf || img.closest(".sk")) return; img.dataset.imf = 1;
+    if (img.complete && img.naturalWidth) return;
+    img.classList.add("im-ld");
+    var ok = function () { img.classList.remove("im-ld"); img.classList.add("im-ok"); };
+    img.addEventListener("load", ok, { once: true }); img.addEventListener("error", ok, { once: true });
+  }
+  function varre(r) { if (r.querySelectorAll) [].forEach.call(r.querySelectorAll("img"), marca); }
+  varre(document);
+  new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.tagName === "IMG") marca(n); else varre(n); } }); }); }).observe(document.body, { childList: true, subtree: true });
+  function assenta() { setTimeout(function () { H.classList.add("pt-ok"); }, 1400); }
+  if (document.readyState === "complete") assenta(); else addEventListener("load", assenta);
+})();
+
+/* celular: esconde os flutuantes ao rolar para baixo e mostra ao subir ou parar */
+(function () {
+  var y0 = scrollY, t = 0, B = document.body;
+  addEventListener("scroll", function () {
+    var y = scrollY, d = y - y0; y0 = y;
+    if (Math.abs(d) < 4) return;
+    B.classList.toggle("fl-some", d > 0 && y > 160);
+    clearTimeout(t); t = setTimeout(function () { B.classList.remove("fl-some"); }, 1100);
+  }, { passive: true });
+})();
