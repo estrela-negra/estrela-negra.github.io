@@ -267,7 +267,190 @@
    ],
    "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 3, capítulo sobre o ponto (distância e ponto médio).",
    "video": "",
-   "id": 165
+   "id": 165,
+   "missao": {
+    "gancho": {
+     "h": "O atalho pelo parque",
+     "p": "Você está numa esquina e quer chegar a um ponto 3 quadras a leste e 4 quadras ao norte. Pelas ruas, são 7 quadras. Mas no meio tem um parque, e dá para cortar em linha reta.",
+     "palpite": {
+      "q": "Cortando pelo parque em linha reta, quantas quadras você anda?",
+      "alts": [
+       "7 quadras, o mesmo caminho",
+       "5 quadras",
+       "6 quadras",
+       "3,5 quadras"
+      ],
+      "c": 1,
+      "rev": "O caminho pelas ruas forma os catetos 3 e 4 de um triângulo retângulo; o atalho é a hipotenusa. \\(d = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5\\). Somar 3 + 4 só vale para quem anda pelas ruas."
+     }
+    },
+    "sabia": "René Descartes publicou a ideia de localizar pontos com números em 1637, num apêndice chamado A Geometria. Por isso o plano leva o nome de cartesiano.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Em que quadrante fica o ponto \\((-3, 2)\\)?",
+      "alts": [
+       "1º quadrante",
+       "2º quadrante",
+       "3º quadrante",
+       "4º quadrante"
+      ],
+      "c": 1,
+      "com": "\\(x\\) negativo e \\(y\\) positivo: esquerda e para cima, 2º quadrante."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Qual é a distância entre \\(A(2, 1)\\) e \\(B(8, 9)\\)?",
+      "r": 10,
+      "com": "\\(\\Delta x = 6\\) e \\(\\Delta y = 8\\). \\(d = \\sqrt{36 + 64} = \\sqrt{100} = 10\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Qual é o ponto médio de \\(A(-2, 5)\\) e \\(B(4, -1)\\)?",
+      "alts": [
+       "\\((1, 2)\\)",
+       "\\((3, -3)\\)",
+       "\\((2, 4)\\)",
+       "\\((6, -6)\\)"
+      ],
+      "c": 0,
+      "com": "Média das coordenadas: \\(\\frac{-2 + 4}{2} = 1\\) e \\(\\frac{5 + (-1)}{2} = 2\\). O \\((3, -3)\\) vem de subtrair em vez de somar."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "O triângulo de vértices \\(A(1, 1)\\), \\(B(4, 1)\\) e \\(C(1, 5)\\) é retângulo.",
+      "v": true,
+      "com": "\\(AB = 3\\), \\(AC = 4\\) e \\(BC = \\sqrt{9 + 16} = 5\\). Como \\(9 + 16 = 25\\), passa no teste de Pitágoras."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         3,
+         4
+        ],
+        [
+         -2,
+         3
+        ],
+        [
+         -4,
+         -1
+        ],
+        [
+         2,
+         -3
+        ]
+       ]
+      },
+      "missao": "Marque os quatro pontos pedidos, um em cada quadrante.",
+      "dica": "Primeiro ande no \\(x\\) (deitado), depois suba ou desça no \\(y\\).",
+      "fim": "Os sinais de \\(x\\) e \\(y\\) dizem o quadrante: \\((+,+)\\), \\((-,+)\\), \\((-,-)\\) e \\((+,-)\\)."
+     },
+     {
+      "w": "triangulo",
+      "cfg": {
+       "alvo": {
+        "c": 5
+       }
+      },
+      "missao": "Monte o atalho do parque: ache catetos que deem hipotenusa 5.",
+      "dica": "Os catetos são as quadras para leste e para o norte.",
+      "fim": "Catetos 3 e 4, hipotenusa 5: é a fórmula da distância desenhada."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 40,
+       "passo": 1,
+       "marcas": 10,
+       "alvo": 20,
+       "ini": 0,
+       "un": " km"
+      },
+      "missao": "Um amigo está no km 10 e outro no km 30 da estrada. Leve o ponto até o encontro mais justo.",
+      "fim": "km 20: a média \\(\\frac{10 + 30}{2}\\). O ponto médio no plano faz isso com \\(x\\) e com \\(y\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Distância da origem até \\((5, 12)\\)?",
+      "r": 13,
+      "com": "\\(\\sqrt{25 + 144} = \\sqrt{169} = 13\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "A distância entre \\((1, 2)\\) e \\((4, 6)\\) é 7.",
+      "v": false,
+      "com": "7 é a soma \\(3 + 4\\). A distância é \\(\\sqrt{3^2 + 4^2} = 5\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "\\(M(2, 3)\\) é o ponto médio de \\(A(0, 1)\\) e \\(B\\). Quem é \\(B\\)?",
+      "alts": [
+       "\\((4, 5)\\)",
+       "\\((1, 2)\\)",
+       "\\((2, 2)\\)",
+       "\\((4, 4)\\)"
+      ],
+      "c": 0,
+      "com": "\\(\\frac{0 + x_B}{2} = 2\\) dá \\(x_B = 4\\); \\(\\frac{1 + y_B}{2} = 3\\) dá \\(y_B = 5\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para calcular a distância entre dois pontos.",
+      "itens": [
+       "calcular \\(\\Delta x\\) e \\(\\Delta y\\)",
+       "elevar cada um ao quadrado",
+       "somar os quadrados",
+       "tirar a raiz quadrada"
+      ],
+      "com": "É Pitágoras: catetos ao quadrado, soma, raiz."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada ponto ao seu quadrante.",
+      "pares": [
+       [
+        "\\((2, 5)\\)",
+        "1º"
+       ],
+       [
+        "\\((-1, 4)\\)",
+        "2º"
+       ],
+       [
+        "\\((-3, -2)\\)",
+        "3º"
+       ],
+       [
+        "\\((4, -6)\\)",
+        "4º"
+       ]
+      ],
+      "com": "Os quadrantes contam no sentido anti-horário a partir do canto de cima à direita."
+     },
+     {
+      "tipo": "estima",
+      "q": "Mais ou menos, qual é a distância entre \\((0, 0)\\) e \\((3, 3)\\)?",
+      "min": 0,
+      "max": 10,
+      "passo": 0.1,
+      "r": 4.24,
+      "tol": 0.3,
+      "com": "\\(\\sqrt{9 + 9} = \\sqrt{18} \\approx 4{,}24\\). Menos que \\(3 + 3 = 6\\), como todo atalho."
+     }
+    ]
+   }
   },
   {
    "t": "Equações da reta",
@@ -532,7 +715,177 @@
    ],
    "le": "Dante, Matemática: contexto e aplicações, vol. 3, capítulo sobre a reta (coeficiente angular e equações).",
    "video": "",
-   "id": 166
+   "id": 166,
+   "missao": {
+    "gancho": {
+     "h": "A corrida que não dobra",
+     "p": "Um táxi cobra R$ 5 de bandeirada mais R$ 3 por quilômetro. Uma corrida de 4 km saiu por R$ 17. Amanhã você vai andar o dobro: 8 km.",
+     "palpite": {
+      "q": "Quanto vai custar a corrida de 8 km?",
+      "alts": [
+       "R$ 34, o dobro",
+       "R$ 29",
+       "R$ 24",
+       "R$ 32"
+      ],
+      "c": 1,
+      "rev": "O preço é \\(P = 3d + 5\\). Com \\(d = 8\\): \\(P = 24 + 5 = 29\\). A bandeirada não dobra: a reta corta o eixo \\(y\\) em 5, não passa pela origem, e por isso dobrar a distância não dobra o preço."
+     }
+    },
+    "sabia": "As placas de estrada mostram a inclinação em porcentagem: uma subida de 10% sobe 10 m a cada 100 m na horizontal, ou seja, \\(m = 0{,}1\\).",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Qual é o coeficiente angular da reta que passa por \\(A(2, 1)\\) e \\(B(5, 10)\\)?",
+      "r": 3,
+      "com": "\\(m = \\frac{10 - 1}{5 - 2} = \\frac{9}{3} = 3\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Qual é a reta que passa por \\((2, 5)\\) com \\(m = -1\\)?",
+      "alts": [
+       "\\(y = -x + 7\\)",
+       "\\(y = -x + 3\\)",
+       "\\(y = x + 3\\)",
+       "\\(y = -x - 7\\)"
+      ],
+      "c": 0,
+      "com": "\\(y - 5 = -1(x - 2)\\), então \\(y = -x + 2 + 5 = -x + 7\\). Confira: \\(-2 + 7 = 5\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Na reta \\(2x + 4y - 8 = 0\\), qual é o coeficiente angular? (em decimal)",
+      "r": -0.5,
+      "tol": 0.001,
+      "com": "Isole \\(y\\): \\(4y = -2x + 8\\), então \\(y = -0{,}5x + 2\\). A inclinação não é o 2 da frente do \\(x\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Um plano de celular cobra R$ 20 fixos mais R$ 0,50 por GB extra. Quanto paga, em reais, quem usou 6 GB extras?",
+      "r": 23,
+      "tol": 0.001,
+      "com": "\\(P = 0{,}5 \\cdot 6 + 20 = 23\\). Valor fixo mais valor por unidade: uma reta."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 2,
+        "b": 1
+       }
+      },
+      "missao": "Ajuste a reta até ela cair em cima de \\(y = 2x + 1\\), a reta que passa por \\((1, 3)\\) e \\((3, 7)\\).",
+      "dica": "O \\(a\\) é a inclinação; o \\(b\\) é onde a reta corta o eixo \\(y\\).",
+      "fim": "Inclinação 2 e corte no eixo \\(y\\) em 1: os dois números da forma reduzida."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": -1.5,
+        "b": 3
+       }
+      },
+      "missao": "Agora a reta \\(3x + 2y - 6 = 0\\). Passe para a forma reduzida e acerte a curva.",
+      "dica": "Isolando \\(y\\): \\(y = -\\frac{3}{2}x + 3\\).",
+      "fim": "\\(m = -1{,}5\\): a reta desce. Ela corta o eixo \\(x\\) em 2 e o eixo \\(y\\) em 3."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 3,
+        "b": 5
+       },
+       "xr": [
+        0,
+        5
+       ],
+       "yr": [
+        0,
+        20
+       ]
+      },
+      "missao": "Desenhe o preço do táxi do gancho: \\(P = 3d + 5\\).",
+      "fim": "Com \\(d = 8\\) a reta chegaria a 29, não a 34: a bandeirada fica fixa."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Onde a reta \\(y = -2x + 4\\) corta o eixo \\(y\\)?",
+      "alts": [
+       "\\((0, 4)\\)",
+       "\\((4, 0)\\)",
+       "\\((0, -2)\\)",
+       "\\((2, 0)\\)"
+      ],
+      "c": 0,
+      "com": "Com \\(x = 0\\), \\(y = 4\\). O \\((2, 0)\\) é onde ela corta o eixo \\(x\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Em que valor de \\(x\\) a reta \\(y = 3x - 6\\) corta o eixo \\(x\\)?",
+      "r": 2,
+      "com": "Faça \\(y = 0\\): \\(3x = 6\\), \\(x = 2\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "A reta \\(y = -x + 5\\) é crescente.",
+      "v": false,
+      "com": "\\(m = -1\\) é negativo: a reta desce da esquerda para a direita."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada reta ao seu coeficiente angular.",
+      "pares": [
+       [
+        "\\(y = 4x - 1\\)",
+        "\\(4\\)"
+       ],
+       [
+        "\\(2x + y - 3 = 0\\)",
+        "\\(-2\\)"
+       ],
+       [
+        "\\(x - 2y + 6 = 0\\)",
+        "\\(\\frac{1}{2}\\)"
+       ],
+       [
+        "\\(y = 7\\)",
+        "\\(0\\)"
+       ]
+      ],
+      "com": "Isole \\(y\\) em cada uma. A reta \\(y = 7\\) é horizontal: inclinação zero."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para achar a reta que passa por dois pontos.",
+      "itens": [
+       "calcular \\(m = \\frac{\\Delta y}{\\Delta x}\\)",
+       "escolher um dos pontos",
+       "escrever \\(y - y_0 = m(x - x_0)\\)",
+       "isolar \\(y\\) e conferir com o outro ponto"
+      ],
+      "com": "Primeiro a inclinação, depois a equação fundamental."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual é o coeficiente angular da reta por \\((-1, 4)\\) e \\((3, -4)\\)?",
+      "r": -2,
+      "com": "\\(m = \\frac{-4 - 4}{3 - (-1)} = \\frac{-8}{4} = -2\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Posições relativas e distância de ponto a reta",
@@ -802,7 +1155,154 @@
    ],
    "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 7, capítulos sobre posições relativas de retas e distância de ponto a reta.",
    "video": "",
-   "id": 167
+   "id": 167,
+   "missao": {
+    "gancho": {
+     "h": "O caminho mais curto até a rodovia",
+     "p": "Sua casa fica na origem de um mapa em quilômetros. A rodovia é a reta \\(3x + 4y - 20 = 0\\). Você quer chegar a ela andando o mínimo possível, em linha reta.",
+     "palpite": {
+      "q": "Qual é o caminho mais curto?",
+      "alts": [
+       "Ir reto para o norte até a estrada",
+       "Ir reto para o leste até a estrada",
+       "Ir numa linha que forma ângulo reto com a estrada",
+       "Tanto faz: todos têm o mesmo tamanho"
+      ],
+      "c": 2,
+      "rev": "Para o norte você anda 5 km (a estrada cruza \\(x = 0\\) em \\(y = 5\\)); para o leste, cerca de 6,7 km. Na perpendicular: \\(d = \\frac{|3 \\cdot 0 + 4 \\cdot 0 - 20|}{\\sqrt{9 + 16}} = \\frac{20}{5} = 4\\) km."
+     }
+    },
+    "sabia": "Trilhos de trem são paralelos, mas ao longe parecem se encontrar. É a perspectiva, que os pintores do Renascimento estudaram com régua e ponto de fuga.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Como são as retas \\(y = 3x + 2\\) e \\(y = 3x - 5\\)?",
+      "alts": [
+       "Paralelas distintas",
+       "Concorrentes",
+       "Coincidentes",
+       "Perpendiculares"
+      ],
+      "c": 0,
+      "com": "Mesmo \\(m = 3\\) e coeficientes lineares diferentes: nunca se encontram."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Uma reta perpendicular a \\(y = 4x + 1\\) tem qual coeficiente angular? (em decimal)",
+      "r": -0.25,
+      "tol": 0.001,
+      "com": "Inverso com sinal trocado: \\(-\\frac{1}{4} = -0{,}25\\). Confira: \\(4 \\cdot (-0{,}25) = -1\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Qual é a distância de \\(P(2, 1)\\) até a reta \\(3x + 4y + 5 = 0\\)?",
+      "r": 3,
+      "com": "\\(\\frac{|3 \\cdot 2 + 4 \\cdot 1 + 5|}{\\sqrt{9 + 16}} = \\frac{15}{5} = 3\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Qual é a distância entre as paralelas \\(6x + 8y - 4 = 0\\) e \\(6x + 8y + 16 = 0\\)?",
+      "r": 2,
+      "com": "Mesmos \\(a\\) e \\(b\\): \\(\\frac{|-4 - 16|}{\\sqrt{36 + 64}} = \\frac{20}{10} = 2\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": -0.5,
+        "b": 4
+       }
+      },
+      "missao": "Desenhe a reta perpendicular a \\(y = 2x + 1\\) que passa por \\((2, 3)\\).",
+      "dica": "A inclinação é \\(-\\frac{1}{2}\\). Use \\(y - 3 = -\\frac{1}{2}(x - 2)\\).",
+      "fim": "\\(y = -0{,}5x + 4\\). Produto das inclinações: \\(2 \\cdot (-0{,}5) = -1\\)."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 2,
+        "b": -3
+       }
+      },
+      "missao": "Agora uma paralela a \\(y = 2x + 1\\) que corta o eixo \\(y\\) em \\(-3\\).",
+      "fim": "Mesmo \\(a\\), outro \\(b\\): as duas retas andam lado a lado sem nunca se tocar."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "vf",
+      "q": "As retas \\(y = 2x + 1\\) e \\(4x - 2y + 2 = 0\\) são coincidentes.",
+      "v": true,
+      "com": "Isolando \\(y\\) na segunda: \\(2y = 4x + 2\\), \\(y = 2x + 1\\). É a mesma reta."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Qual reta é perpendicular a \\(y = -3x + 1\\)?",
+      "alts": [
+       "\\(y = \\frac{1}{3}x + 2\\)",
+       "\\(y = 3x + 1\\)",
+       "\\(y = -\\frac{1}{3}x\\)",
+       "\\(y = -3x + 5\\)"
+      ],
+      "c": 0,
+      "com": "Precisa de \\(m = \\frac{1}{3}\\), porque \\(-3 \\cdot \\frac{1}{3} = -1\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "As retas \\(y = x + 1\\) e \\(y = -x + 5\\) se cruzam num ponto. Qual é o \\(y\\) desse ponto?",
+      "r": 3,
+      "com": "\\(x + 1 = -x + 5\\) dá \\(x = 2\\); então \\(y = 3\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Distância da origem até a reta \\(5x + 12y - 26 = 0\\)?",
+      "r": 2,
+      "com": "\\(\\frac{|-26|}{\\sqrt{25 + 144}} = \\frac{26}{13} = 2\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue as inclinações à posição das retas.",
+      "pares": [
+       [
+        "\\(m_1 = m_2 = 2\\), \\(n\\) diferentes",
+        "paralelas distintas"
+       ],
+       [
+        "\\(m_1 = 2\\) e \\(m_2 = -\\frac{1}{2}\\)",
+        "perpendiculares"
+       ],
+       [
+        "\\(m_1 = 2\\) e \\(m_2 = 3\\)",
+        "concorrentes sem ângulo reto"
+       ],
+       [
+        "mesmo \\(m\\) e mesmo \\(n\\)",
+        "coincidentes"
+       ]
+      ],
+      "com": "O coeficiente angular decide quase tudo; o \\(n\\) desempata as de mesma inclinação."
+     },
+     {
+      "tipo": "estima",
+      "q": "Mais ou menos, qual é a distância da origem até a reta \\(x + y - 4 = 0\\)?",
+      "min": 0,
+      "max": 6,
+      "passo": 0.1,
+      "r": 2.83,
+      "tol": 0.2,
+      "com": "\\(\\frac{4}{\\sqrt{2}} = 2\\sqrt{2} \\approx 2{,}83\\). Menos que 4, que é a distância ao longo dos eixos."
+     }
+    ]
+   }
   },
   {
    "t": "Circunferência",
@@ -1065,7 +1565,179 @@
    ],
    "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 3, capítulo sobre a circunferência.",
    "video": "",
-   "id": 168
+   "id": 168,
+   "missao": {
+    "gancho": {
+     "h": "Dentro ou fora do sinal",
+     "p": "Uma torre de celular fica na origem de um mapa em quilômetros e alcança 10 km. Sua casa fica 6 km a leste e 9 km ao norte da torre.",
+     "palpite": {
+      "q": "Sua casa pega o sinal?",
+      "alts": [
+       "Sim: 6 e 9 são menores que 10",
+       "Não: a casa está a mais de 10 km",
+       "Fica exatamente no limite"
+      ],
+      "c": 1,
+      "rev": "O que importa é a distância em linha reta: \\(\\sqrt{6^2 + 9^2} = \\sqrt{117} \\approx 10{,}8\\) km. Na equação \\(x^2 + y^2 = 100\\), o ponto dá \\(36 + 81 = 117 \\gt 100\\): está fora."
+     }
+    },
+    "sabia": "Arquimedes cercou a circunferência com polígonos de 96 lados e mostrou que \\(\\pi\\) fica entre \\(3\\frac{10}{71}\\) e \\(3\\frac{1}{7}\\).",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Centro e raio de \\((x + 1)^2 + (y - 5)^2 = 16\\)?",
+      "alts": [
+       "Centro \\((-1, 5)\\), raio 4",
+       "Centro \\((1, -5)\\), raio 4",
+       "Centro \\((-1, 5)\\), raio 16",
+       "Centro \\((1, -5)\\), raio 16"
+      ],
+      "c": 0,
+      "com": "O sinal dentro do parêntese é o contrário da coordenada; e o raio é \\(\\sqrt{16} = 4\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Qual é o raio de \\(x^2 + y^2 - 4x - 2y - 4 = 0\\)?",
+      "r": 3,
+      "com": "Completando: \\((x - 2)^2 + (y - 1)^2 = 4 + 4 + 1 = 9\\). Raio 3, centro \\((2, 1)\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Onde está o ponto \\((8, 3)\\) em relação a \\((x - 2)^2 + (y - 3)^2 = 25\\)?",
+      "alts": [
+       "Interior",
+       "Sobre a circunferência",
+       "Exterior"
+      ],
+      "c": 2,
+      "com": "\\((8 - 2)^2 + 0^2 = 36 \\gt 25\\): distância 6, maior que o raio 5."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "A reta \\(x + y - 6 = 0\\) e a circunferência \\(x^2 + y^2 = 9\\) são…",
+      "alts": [
+       "secantes",
+       "tangentes",
+       "exteriores (não se tocam)"
+      ],
+      "c": 2,
+      "com": "Distância do centro à reta: \\(\\frac{6}{\\sqrt{2}} \\approx 4{,}24\\), maior que o raio 3."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         5,
+         0
+        ],
+        [
+         3,
+         4
+        ],
+        [
+         0,
+         5
+        ],
+        [
+         -4,
+         3
+        ],
+        [
+         -3,
+         -4
+        ]
+       ]
+      },
+      "missao": "Marque cinco pontos da circunferência \\(x^2 + y^2 = 25\\).",
+      "dica": "Cada ponto tem \\(x^2 + y^2 = 25\\): por exemplo, \\(9 + 16\\).",
+      "fim": "Todos a 5 unidades da origem: é isso que define a circunferência."
+     },
+     {
+      "w": "triangulo",
+      "cfg": {
+       "alvo": {
+        "c": 13
+       }
+      },
+      "missao": "Uma casa fica 5 km a leste e 12 km ao norte da torre. Monte o triângulo e descubra a distância até a torre.",
+      "fim": "13 km: fora de um alcance de 10 km, igualzinho ao teste \\(25 + 144 = 169 \\gt 100\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Qual é o raio de \\(x^2 + y^2 = 49\\)?",
+      "r": 7,
+      "com": "\\(r^2 = 49\\), então \\(r = 7\\). Não é 49."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Qual é a circunferência de centro \\((3, -2)\\) e raio 4?",
+      "alts": [
+       "\\((x - 3)^2 + (y + 2)^2 = 16\\)",
+       "\\((x + 3)^2 + (y - 2)^2 = 16\\)",
+       "\\((x - 3)^2 + (y + 2)^2 = 4\\)",
+       "\\((x - 3)^2 + (y - 2)^2 = 16\\)"
+      ],
+      "c": 0,
+      "com": "Subtrai as coordenadas do centro e iguala a \\(r^2 = 16\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "O ponto \\((1, 1)\\) está sobre \\((x - 1)^2 + (y + 2)^2 = 9\\).",
+      "v": true,
+      "com": "\\(0 + 3^2 = 9\\). Confere."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para achar centro e raio a partir da equação geral.",
+      "itens": [
+       "agrupar os termos em \\(x\\) e em \\(y\\)",
+       "somar o que falta para formar quadrados perfeitos",
+       "somar o mesmo do outro lado",
+       "ler o centro e tirar a raiz de \\(r^2\\)"
+      ],
+      "com": "O que entra de um lado entra do outro."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue a distância \\(d\\) do centro à reta com a posição da reta.",
+      "pares": [
+       [
+        "\\(d \\lt r\\)",
+        "secante"
+       ],
+       [
+        "\\(d = r\\)",
+        "tangente"
+       ],
+       [
+        "\\(d \\gt r\\)",
+        "exterior"
+       ]
+      ],
+      "com": "Mesma ideia de ponto dentro ou fora, agora com a reta."
+     },
+     {
+      "tipo": "estima",
+      "q": "A que distância da origem fica a casa do gancho, em \\((6, 9)\\)?",
+      "min": 0,
+      "max": 15,
+      "passo": 0.1,
+      "r": 10.82,
+      "tol": 0.3,
+      "un": " km",
+      "com": "\\(\\sqrt{117} \\approx 10{,}8\\) km: um pouco além do alcance de 10 km."
+     }
+    ]
+   }
   },
   {
    "t": "Cônicas: elipse, hipérbole e parábola",
@@ -1345,7 +2017,185 @@
    ],
    "le": "Dante, Matemática: contexto e aplicações, vol. 3, capítulo sobre cônicas.",
    "video": "",
-   "id": 169
+   "id": 169,
+   "missao": {
+    "gancho": {
+     "h": "Verão longe do Sol",
+     "p": "A órbita da Terra é uma elipse, então às vezes estamos mais perto do Sol e às vezes mais longe. Muita gente acha que é isso que faz o verão e o inverno.",
+     "palpite": {
+      "q": "As estações do ano acontecem porque a distância ao Sol muda?",
+      "alts": [
+       "Sim: no verão a Terra está mais perto do Sol",
+       "Não: elas vêm da inclinação do eixo da Terra"
+      ],
+      "c": 1,
+      "rev": "A Terra fica mais perto do Sol no começo de janeiro (cerca de 147 milhões de km) e mais longe no começo de julho (cerca de 152 milhões). Em janeiro é verão no Brasil, mas inverno nos Estados Unidos. A elipse da Terra é quase um círculo; quem manda nas estações é a inclinação do eixo."
+     }
+    },
+    "sabia": "Johannes Kepler mostrou, em 1609, que a órbita de Marte é uma elipse com o Sol num dos focos. Depois isso valeu para todos os planetas.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "pares",
+      "q": "Ligue cada corte do cone à curva que ele forma.",
+      "pares": [
+       [
+        "perpendicular ao eixo",
+        "circunferência"
+       ],
+       [
+        "um pouco inclinado",
+        "elipse"
+       ],
+       [
+        "paralelo à lateral do cone",
+        "parábola"
+       ],
+       [
+        "cortando os dois cones",
+        "hipérbole"
+       ]
+      ],
+      "com": "Quanto mais inclinado o corte, mais aberta a curva."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Na elipse \\(\\frac{x^2}{169} + \\frac{y^2}{25} = 1\\), a que distância do centro ficam os focos?",
+      "r": 12,
+      "com": "\\(a = 13\\), \\(b = 5\\) e \\(c^2 = a^2 - b^2 = 144\\), então \\(c = 12\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Onde ficam os focos da hipérbole \\(\\frac{x^2}{9} - \\frac{y^2}{16} = 1\\)?",
+      "alts": [
+       "\\((\\pm 5, 0)\\)",
+       "\\((\\pm \\sqrt{7}, 0)\\)",
+       "\\((\\pm 3, 0)\\)",
+       "\\((0, \\pm 5)\\)"
+      ],
+      "c": 0,
+      "com": "Na hipérbole \\(c^2 = a^2 + b^2 = 25\\). O \\(\\sqrt{7}\\) sai de usar a conta da elipse."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Na parábola \\(x^2 = 12y\\), qual é a distância do vértice ao foco?",
+      "r": 3,
+      "com": "\\(4p = 12\\), então \\(p = 3\\). O foco é \\((0, 3)\\); 12 é \\(4p\\), não \\(p\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": 0.25,
+        "b": 0,
+        "c": 0
+       }
+      },
+      "missao": "Ajuste a curva até virar a parábola \\(x^2 = 4y\\).",
+      "dica": "Isole \\(y\\): \\(y = \\frac{x^2}{4}\\).",
+      "fim": "\\(4p = 4\\), então \\(p = 1\\): o foco fica em \\((0, 1)\\), onde a antena colocaria o receptor."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 1.5,
+        "b": 0
+       }
+      },
+      "missao": "Desenhe uma assíntota da hipérbole \\(\\frac{x^2}{4} - \\frac{y^2}{9} = 1\\).",
+      "dica": "As assíntotas são \\(y = \\pm\\frac{b}{a}x\\), com \\(a = 2\\) e \\(b = 3\\).",
+      "fim": "\\(y = 1{,}5x\\): os ramos da hipérbole chegam cada vez mais perto dessa reta, sem tocar."
+     },
+     {
+      "w": "triangulo",
+      "cfg": {
+       "alvo": {
+        "c": 5
+       }
+      },
+      "missao": "Na elipse, \\(b\\), \\(c\\) e \\(a\\) formam um triângulo retângulo com hipotenusa \\(a\\). Monte um com \\(a = 5\\).",
+      "fim": "Catetos 3 e 4: é a elipse \\(\\frac{x^2}{25} + \\frac{y^2}{9} = 1\\), com focos em \\((\\pm 4, 0)\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Qual elipse é a mais achatada?",
+      "alts": [
+       "\\(e = 0{,}1\\)",
+       "\\(e = 0{,}5\\)",
+       "\\(e = 0{,}9\\)"
+      ],
+      "c": 2,
+      "com": "Quanto mais perto de 1, mais achatada; perto de 0, quase um círculo."
+     },
+     {
+      "tipo": "vf",
+      "q": "Na hipérbole, \\(c\\) é o maior dos três números \\(a\\), \\(b\\) e \\(c\\).",
+      "v": true,
+      "com": "\\(c^2 = a^2 + b^2\\). Na elipse o maior é \\(a\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Quanto mede o eixo maior da elipse \\(\\frac{x^2}{25} + \\frac{y^2}{16} = 1\\)?",
+      "r": 10,
+      "com": "\\(a = 5\\) e o eixo maior é \\(2a = 10\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada equação à sua cônica.",
+      "pares": [
+       [
+        "\\(\\frac{x^2}{9} + \\frac{y^2}{4} = 1\\)",
+        "elipse"
+       ],
+       [
+        "\\(\\frac{x^2}{9} - \\frac{y^2}{4} = 1\\)",
+        "hipérbole"
+       ],
+       [
+        "\\(x^2 = 8y\\)",
+        "parábola"
+       ],
+       [
+        "\\(x^2 + y^2 = 9\\)",
+        "circunferência"
+       ]
+      ],
+      "com": "Soma: elipse. Diferença: hipérbole. Só um termo ao quadrado: parábola."
+     },
+     {
+      "tipo": "estima",
+      "q": "A excentricidade da órbita da Terra fica perto de quanto?",
+      "min": 0,
+      "max": 1,
+      "passo": 0.01,
+      "r": 0.017,
+      "tol": 0.03,
+      "com": "Cerca de 0,017: a órbita é quase um círculo."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Onde ficam os focos de \\(\\frac{x^2}{9} + \\frac{y^2}{25} = 1\\)?",
+      "alts": [
+       "\\((0, \\pm 4)\\)",
+       "\\((\\pm 4, 0)\\)",
+       "\\((\\pm 3, 0)\\)",
+       "\\((0, \\pm 5)\\)"
+      ],
+      "c": 0,
+      "com": "O maior denominador (25) está sob \\(y^2\\): eixo maior vertical. \\(c^2 = 25 - 9 = 16\\)."
+     }
+    ]
+   }
   }
  ]
 }

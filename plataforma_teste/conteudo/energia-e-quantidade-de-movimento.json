@@ -271,7 +271,165 @@
    ],
    "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre trabalho de uma força.",
    "video": "",
-   "id": 120
+   "id": 120,
+   "missao": {
+    "gancho": {
+     "h": "Cansaço não é trabalho",
+     "p": "Você segura uma mochila pesada parada no ar por cinco minutos e fica exausto. Seu amigo arrasta a mesma mochila por 1 metro no chão, sem esforço nenhum.",
+     "palpite": {
+      "q": "Para a física, quem realizou mais trabalho sobre a mochila?",
+      "alts": [
+       "Você, que segurou 5 minutos",
+       "Seu amigo, que arrastou 1 metro",
+       "Os dois realizaram o mesmo trabalho"
+      ],
+      "c": 1,
+      "rev": "Trabalho exige deslocamento: \\(\\tau = F \\cdot d \\cdot \\cos\\theta\\). Parada, a mochila tem \\(d = 0\\), então \\(\\tau = 0\\), por mais que o braço canse."
+     }
+    },
+    "sabia": "O joule homenageia James Prescott Joule, que mostrou no século XIX que trabalho mecânico pode virar calor, girando pás dentro da água.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "Segurar um saco de arroz parado no ar por 10 minutos realiza trabalho sobre ele.",
+      "v": false,
+      "com": "Sem deslocamento não há trabalho. O cansaço vem dos músculos, não do saco ganhar energia."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Você puxa uma caixa com 30 N por uma corda que faz 60° com o chão, ao longo de 8 m. Qual é o trabalho?",
+      "r": 120,
+      "un": "J",
+      "com": "\\(\\tau = 30 \\cdot 8 \\cdot \\cos 60^\\circ = 240 \\cdot 0{,}5 = 120\\,\\mathrm{J}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Um atrito de 15 N age sobre um skate ao longo de 4 m. O trabalho do atrito é:",
+      "alts": [
+       "+60 J",
+       "−60 J",
+       "zero",
+       "−15 J"
+      ],
+      "c": 1,
+      "com": "O atrito aponta contra o movimento (\\(\\cos 180^\\circ = -1\\)): \\(\\tau = -15 \\cdot 4 = -60\\,\\mathrm{J}\\). Ele tira energia."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Um livro de 3 kg cai de uma estante a 2 m do chão. Qual é o trabalho do peso na queda?",
+      "r": 60,
+      "un": "J",
+      "com": "Descendo, o trabalho do peso é positivo: \\(m\\,g\\,h = 3 \\cdot 10 \\cdot 2 = 60\\,\\mathrm{J}\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 60,
+       "max": 180,
+       "ini": 0
+      },
+      "missao": "Você puxa uma mala pela alça. Ache o ângulo em que só metade da força ajuda a andar (\\(\\cos\\theta = 0{,}5\\)).",
+      "dica": "Olhe o cosseno na leitura: a parte verde é a componente que trabalha.",
+      "fim": "Em 60°, \\(F\\cos\\theta\\) é metade de F: o trabalho cai pela metade."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 150,
+       "passo": 5,
+       "marcas": 50,
+       "alvo": 70,
+       "ini": 0,
+       "un": "J",
+       "leit": "Trabalho total: {v} J"
+      },
+      "missao": "Uma força de 20 N puxa um bloco por 5 m, e um atrito de 6 N age contra. Leve o ponto até o trabalho total.",
+      "dica": "Some os trabalhos com sinal: \\(+20 \\cdot 5\\) e \\(-6 \\cdot 5\\).",
+      "fim": "\\(100 - 30 = 70\\,\\mathrm{J}\\). O peso e a normal não entram: são perpendiculares ao movimento."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Uma força de 25 N empurra um carrinho por 8 m, no mesmo sentido do movimento. Qual é o trabalho?",
+      "r": 200,
+      "un": "J",
+      "com": "\\(\\tau = 25 \\cdot 8 = 200\\,\\mathrm{J}\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Uma caixa é arrastada no chão horizontal. O trabalho da normal sobre ela é:",
+      "alts": [
+       "positivo",
+       "negativo",
+       "nulo",
+       "depende da velocidade"
+      ],
+      "c": 2,
+      "com": "A normal é perpendicular ao deslocamento: \\(\\cos 90^\\circ = 0\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(1\\,\\mathrm{J} = 1\\,\\mathrm{N} \\cdot \\mathrm{m}\\).",
+      "v": true,
+      "com": "Um joule é o trabalho de 1 N ao longo de 1 m, na mesma direção."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada ângulo ao seu cosseno.",
+      "pares": [
+       [
+        "\\(0^\\circ\\)",
+        "1"
+       ],
+       [
+        "\\(60^\\circ\\)",
+        "0,5"
+       ],
+       [
+        "\\(90^\\circ\\)",
+        "0"
+       ],
+       [
+        "\\(180^\\circ\\)",
+        "−1"
+       ]
+      ],
+      "com": "Força a favor: cos 1. De lado: 0. Contra: −1."
+     },
+     {
+      "tipo": "estima",
+      "q": "No gráfico F × d, a força vale 10 N de 0 a 6 m e depois cai em linha reta até zero em 10 m. Qual é o trabalho total?",
+      "min": 0,
+      "max": 150,
+      "passo": 5,
+      "r": 80,
+      "tol": 5,
+      "un": "J",
+      "com": "Área: retângulo \\(10 \\cdot 6 = 60\\) mais triângulo \\(\\frac{4 \\cdot 10}{2} = 20\\). Total 80 J."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Subir 3 m por uma escada ou por uma rampa longa. O trabalho do peso é:",
+      "alts": [
+       "maior na escada",
+       "maior na rampa",
+       "igual nos dois caminhos",
+       "zero nos dois"
+      ],
+      "c": 2,
+      "com": "O trabalho do peso só depende da diferença de altura: \\(-m\\,g\\,h\\) nos dois casos."
+     }
+    ]
+   }
   },
   {
    "t": "Energia cinética e energia potencial",
@@ -538,7 +696,159 @@
    ],
    "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre energia e suas formas.",
    "video": "",
-   "id": 121
+   "id": 121,
+   "missao": {
+    "gancho": {
+     "h": "O dobro da velocidade",
+     "p": "Um carro anda a 36 km/h. Depois, o mesmo carro anda a 72 km/h. Os freios vão ter de dissipar a energia do movimento.",
+     "palpite": {
+      "q": "A 72 km/h, o carro tem quanta energia cinética a mais?",
+      "alts": [
+       "O dobro",
+       "O quádruplo",
+       "O triplo",
+       "A mesma"
+      ],
+      "c": 1,
+      "rev": "\\(E_c = \\frac{m\\,v^2}{2}\\): a velocidade entra ao quadrado. Dobrar v multiplica a energia por \\(2^2 = 4\\). É por isso que a velocidade pesa tanto no trânsito."
+     }
+    },
+    "sabia": "\"Cinética\" vem do grego kínesis, que quer dizer movimento. A mesma raiz aparece em \"cinema\", a arte das imagens em movimento.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Uma bola de 0,4 kg voa a 10 m/s. Qual é a energia cinética dela?",
+      "r": 20,
+      "un": "J",
+      "com": "\\(E_c = \\frac{0{,}4 \\cdot 10^2}{2} = 20\\,\\mathrm{J}\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Um carro com 200 kJ de energia cinética freia com força constante de 8000 N. Quantos metros ele anda até parar?",
+      "r": 25,
+      "un": "m",
+      "com": "O freio precisa fazer \\(-200\\,000\\,\\mathrm{J}\\): \\(d = 200\\,000 / 8000 = 25\\,\\mathrm{m}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Uma caixa de 5 kg está numa prateleira a 1,8 m do chão. Qual é a energia potencial em relação ao chão?",
+      "r": 90,
+      "un": "J",
+      "com": "\\(E_p = m\\,g\\,h = 5 \\cdot 10 \\cdot 1{,}8 = 90\\,\\mathrm{J}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Você comprime uma mola o dobro. A energia elástica guardada:",
+      "alts": [
+       "dobra",
+       "quadruplica",
+       "fica igual",
+       "cai à metade"
+      ],
+      "c": 1,
+      "com": "\\(E_{el} = \\frac{k\\,x^2}{2}\\): deformação ao quadrado."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": 1,
+        "b": 0,
+        "c": 0
+       },
+       "xr": [
+        0,
+        4
+       ],
+       "yr": [
+        0,
+        16
+       ]
+      },
+      "missao": "Para um corpo de 2 kg, \\(E_c = \\frac{2\\,v^2}{2}\\). Ajuste a parábola \\(y = a\\,x^2\\) (x é a velocidade) até cair na curva-alvo.",
+      "dica": "\\(\\frac{2\\,v^2}{2} = 1 \\cdot v^2\\). Deixe b e c em zero.",
+      "fim": "Repare: de 2 m/s para 4 m/s a energia vai de 4 J para 16 J. Dobro da velocidade, quádruplo da energia."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 8000,
+       "passo": 100,
+       "marcas": 1000,
+       "alvo": 5400,
+       "ini": 0,
+       "un": "J",
+       "leit": "Energia potencial: {v} J"
+      },
+      "missao": "Uma pessoa de 60 kg está no terceiro andar, a 9 m da rua. Leve o ponto até a energia potencial dela em relação à rua.",
+      "fim": "\\(60 \\cdot 10 \\cdot 9 = 5400\\,\\mathrm{J}\\). Em relação ao piso do andar, seria zero: o nível zero é escolha sua."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Uma bola tem 300 J de energia cinética. Se a velocidade dobrar, ela terá:",
+      "alts": [
+       "600 J",
+       "1200 J",
+       "900 J",
+       "150 J"
+      ],
+      "c": 1,
+      "com": "\\(2^2 = 4\\): \\(4 \\cdot 300 = 1200\\,\\mathrm{J}\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Uma mola de \\(k = 200\\,\\mathrm{N/m}\\) é esticada 0,1 m. Quanta energia ela guarda?",
+      "r": 1,
+      "un": "J",
+      "com": "\\(\\frac{200 \\cdot 0{,}1^2}{2} = \\frac{200 \\cdot 0{,}01}{2} = 1\\,\\mathrm{J}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "A energia cinética de um corpo pode ser negativa.",
+      "v": false,
+      "com": "Massa é positiva e \\(v^2\\) nunca é negativo."
+     },
+     {
+      "tipo": "numero",
+      "q": "Quanto é 72 km/h em m/s?",
+      "r": 20,
+      "un": "m/s",
+      "com": "Divida por 3,6: \\(72 / 3{,}6 = 20\\). Converta sempre antes de usar \\(E_c\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Um estilingue lança uma pedra para cima. Ordene as formas de energia que aparecem.",
+      "itens": [
+       "elástica, no elástico esticado",
+       "cinética, na pedra lançada",
+       "potencial gravitacional, no ponto mais alto",
+       "cinética de novo, na queda"
+      ],
+      "com": "A energia muda de forma o tempo todo: elástica, cinética, potencial, cinética."
+     },
+     {
+      "tipo": "estima",
+      "q": "Um carro de 1000 kg está a 30 m/s. Quanto vale a energia cinética, em kJ?",
+      "min": 0,
+      "max": 1000,
+      "passo": 10,
+      "r": 450,
+      "tol": 20,
+      "un": "kJ",
+      "com": "\\(\\frac{1000 \\cdot 900}{2} = 450\\,000\\,\\mathrm{J} = 450\\,\\mathrm{kJ}\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Conservação da energia mecânica",
@@ -804,7 +1114,145 @@
    ],
    "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre conservação da energia mecânica.",
    "video": "",
-   "id": 122
+   "id": 122,
+   "missao": {
+    "gancho": {
+     "h": "Tobogã ou rampa reta?",
+     "p": "Dois brinquedos de parque aquático começam na mesma altura e terminam na mesma piscina. Um é uma rampa reta; o outro, um tobogã cheio de curvas. Imagine os dois sem atrito.",
+     "palpite": {
+      "q": "Em qual deles você chega lá embaixo com mais velocidade?",
+      "alts": [
+       "Na rampa reta",
+       "No tobogã com curvas",
+       "Chega com a mesma velocidade"
+      ],
+      "c": 2,
+      "rev": "Sem atrito, a energia potencial vira cinética: \\(m\\,g\\,h = \\frac{m\\,v^2}{2}\\), então \\(v = \\sqrt{2\\,g\\,h}\\). Só o desnível importa, não o caminho nem a massa."
+     }
+    },
+    "sabia": "A usina de Itaipu, no rio Paraná, está entre as hidrelétricas que mais produzem energia no mundo: água que desce transforma energia potencial em eletricidade.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "Sem atrito, no ponto mais baixo de uma pista em U, a energia cinética do skatista é máxima.",
+      "v": true,
+      "com": "Lá a altura é mínima, então quase toda a energia está em movimento."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Uma pedra é solta do repouso a 45 m de altura. Sem resistência do ar, com que velocidade chega ao chão?",
+      "r": 30,
+      "un": "m/s",
+      "com": "\\(v = \\sqrt{2 \\cdot 10 \\cdot 45} = \\sqrt{900} = 30\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Um pêndulo é solto com a bolinha 0,2 m acima do ponto mais baixo. Qual é a velocidade dela lá embaixo?",
+      "r": 2,
+      "un": "m/s",
+      "com": "\\(v = \\sqrt{2 \\cdot 10 \\cdot 0{,}2} = \\sqrt{4} = 2\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Um skatista de 40 kg desce do repouso uma rampa de 5 m e chega embaixo a 6 m/s. Quanta energia foi dissipada?",
+      "r": 1280,
+      "un": "J",
+      "com": "Início: \\(40 \\cdot 10 \\cdot 5 = 2000\\,\\mathrm{J}\\). Fim: \\(\\frac{40 \\cdot 36}{2} = 720\\,\\mathrm{J}\\). Dissipada: 1280 J."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "queda",
+      "cfg": {
+       "alvo": {
+        "v": 20
+       }
+      },
+      "missao": "Ache a altura de onde a bola precisa cair para chegar ao chão a 20 m/s.",
+      "dica": "\\(h = \\frac{v^2}{2\\,g} = \\frac{400}{20}\\).",
+      "fim": "20 m. Veja as barras: a energia potencial (azul) vai virando cinética (laranja), e a soma não muda."
+     },
+     {
+      "w": "queda",
+      "cfg": {
+       "alvo": {
+        "v": 30
+       },
+       "hmax": 60
+      },
+      "missao": "Agora 30 m/s. Será que basta triplicar a altura?",
+      "dica": "A velocidade triplicou; \\(v^2\\) ficou 9 vezes maior.",
+      "fim": "45 m, nove vezes os 5 m que davam 10 m/s. A altura cresce com o quadrado da velocidade."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Uma bola de gude e uma bola de boliche descem a mesma rampa lisa, a partir do repouso. A velocidade final é:",
+      "alts": [
+       "maior na de boliche",
+       "maior na de gude",
+       "igual nas duas"
+      ],
+      "c": 2,
+      "com": "A massa cancela: \\(v = \\sqrt{2\\,g\\,h}\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Uma bola é lançada para cima a 20 m/s. Sem resistência do ar, que altura máxima ela atinge?",
+      "r": 20,
+      "un": "m",
+      "com": "\\(h = \\frac{v^2}{2\\,g} = \\frac{400}{20} = 20\\,\\mathrm{m}\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um carrinho de montanha-russa parte do repouso a 30 m e passa por um ponto a 10 m. Sem atrito, qual é a velocidade nesse ponto?",
+      "r": 20,
+      "un": "m/s",
+      "com": "Desceu 20 m: \\(v = \\sqrt{2 \\cdot 10 \\cdot 20} = 20\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Com atrito, a energia mecânica diminui porque some do universo.",
+      "v": false,
+      "com": "Ela não some: vira energia térmica e som. O que não se conserva é só a parte mecânica."
+     },
+     {
+      "tipo": "pares",
+      "q": "Skatista que parte parado do alto de uma pista em U, sem atrito. Ligue cada ponto à energia.",
+      "pares": [
+       [
+        "no alto, parado",
+        "só potencial"
+       ],
+       [
+        "no fundo da pista",
+        "cinética máxima"
+       ],
+       [
+        "na metade da altura",
+        "metade cinética, metade potencial"
+       ]
+      ],
+      "com": "A soma é sempre a mesma; só muda a divisão entre as duas."
+     },
+     {
+      "tipo": "estima",
+      "q": "Uma mola guarda 4 J e lança um bloco de 2 kg num piso liso. Com que velocidade ele sai?",
+      "min": 0,
+      "max": 10,
+      "passo": 0.5,
+      "r": 2,
+      "tol": 0.5,
+      "un": "m/s",
+      "com": "\\(\\frac{2\\,v^2}{2} = 4\\), então \\(v^2 = 4\\) e \\(v = 2\\,\\mathrm{m/s}\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Potência e rendimento",
@@ -1073,7 +1521,161 @@
    ],
    "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre potência e rendimento.",
    "video": "",
-   "id": 123
+   "id": 123,
+   "missao": {
+    "gancho": {
+     "h": "Correndo ou andando na escada",
+     "p": "Dois amigos de mesma massa sobem os mesmos 10 m de escada carregando caixas iguais. Um sobe correndo em 20 s; o outro, devagar, em 40 s.",
+     "palpite": {
+      "q": "Quem realizou mais trabalho contra o peso?",
+      "alts": [
+       "Quem subiu correndo",
+       "Quem subiu devagar",
+       "Os dois realizaram o mesmo trabalho"
+      ],
+      "c": 2,
+      "rev": "O trabalho é \\(m\\,g\\,h\\) para os dois. O que muda é a rapidez: quem sobe em 20 s desenvolve o dobro da potência, \\(P = \\frac{\\tau}{\\Delta t}\\)."
+     }
+    },
+    "sabia": "O watt homenageia James Watt, engenheiro escocês que aperfeiçoou a máquina a vapor no século XVIII.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Uma pessoa de 50 kg sobe 6 m de escada em 10 s. Qual é a potência média contra o peso?",
+      "r": 300,
+      "un": "W",
+      "com": "\\(\\tau = 50 \\cdot 10 \\cdot 6 = 3000\\,\\mathrm{J}\\); \\(P = 3000/10 = 300\\,\\mathrm{W}\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Um carro mantém 20 m/s com força de tração de 1500 N. Qual é a potência, em kW?",
+      "r": 30,
+      "un": "kW",
+      "com": "\\(P = F\\,v = 1500 \\cdot 20 = 30\\,000\\,\\mathrm{W} = 30\\,\\mathrm{kW}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Um secador de 1500 W fica ligado 20 minutos por dia, durante 30 dias. Quantos kWh ele consome?",
+      "r": 15,
+      "un": "kWh",
+      "com": "\\(1{,}5\\,\\mathrm{kW} \\cdot \\frac{1}{3}\\,\\mathrm{h} = 0{,}5\\,\\mathrm{kWh}\\) por dia; em 30 dias, 15 kWh."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Um motor recebe 1000 W e entrega 600 W de potência útil. Qual é o rendimento, em %?",
+      "r": 60,
+      "un": "%",
+      "com": "\\(\\eta = \\frac{600}{1000} = 0{,}6 = 60\\%\\). Os outros 400 W viram calor e ruído."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 50,
+       "passo": 0.5,
+       "marcas": 10,
+       "alvo": 27.5,
+       "ini": 0,
+       "un": "kWh",
+       "leit": "Consumo no mês: {v} kWh"
+      },
+      "missao": "Um chuveiro de 5500 W é usado 10 minutos por dia. Leve o ponto até o consumo em 30 dias.",
+      "dica": "10 min é \\(\\frac{1}{6}\\) de hora. Faça \\(5{,}5 \\cdot \\frac{1}{6} \\cdot 30\\).",
+      "fim": "27,5 kWh. Com 15 minutos seriam 41,25 kWh: a potência é a mesma, o tempo é que pesa na conta."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 2,
+        "b": 0
+       },
+       "xr": [
+        0,
+        5
+       ],
+       "yr": [
+        0,
+        10
+       ]
+      },
+      "missao": "Um aquecedor de 2 kW fica ligado por algumas horas. Ajuste a reta da energia consumida (y, em kWh) contra o tempo (x, em horas).",
+      "dica": "\\(E = P \\cdot \\Delta t\\). A inclinação é a potência.",
+      "fim": "\\(y = 2x\\): a cada hora, 2 kWh. A inclinação da reta energia × tempo é a potência."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "pares",
+      "q": "Ligue cada unidade à grandeza que ela mede.",
+      "pares": [
+       [
+        "W",
+        "potência"
+       ],
+       [
+        "kWh",
+        "energia"
+       ],
+       [
+        "N",
+        "força"
+       ]
+      ],
+      "com": "kW é potência; kWh é energia. A conta de luz cobra energia."
+     },
+     {
+      "tipo": "escolha",
+      "q": "1 kWh equivale a:",
+      "alts": [
+       "1000 J",
+       "3600 J",
+       "\\(3{,}6 \\times 10^{6}\\,\\mathrm{J}\\)",
+       "60 J"
+      ],
+      "c": 2,
+      "com": "\\(1000\\,\\mathrm{W} \\cdot 3600\\,\\mathrm{s} = 3{,}6 \\times 10^{6}\\,\\mathrm{J}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Um motor muito bom pode ter rendimento acima de 100%.",
+      "v": false,
+      "com": "Nenhuma máquina entrega mais energia útil do que recebe."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um guindaste ergue 200 kg com velocidade constante de 0,5 m/s. Qual é a potência útil?",
+      "r": 1000,
+      "un": "W",
+      "com": "Força igual ao peso, 2000 N: \\(P = 2000 \\cdot 0{,}5 = 1000\\,\\mathrm{W}\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um motor de 4000 W tem rendimento de 90%. Quantos watts ele dissipa?",
+      "r": 400,
+      "un": "W",
+      "com": "Útil: \\(0{,}9 \\cdot 4000 = 3600\\,\\mathrm{W}\\). Dissipada: \\(4000 - 3600 = 400\\,\\mathrm{W}\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Um carro tem motor de 100 cv. Quanto é isso em kW? (\\(1\\,\\mathrm{cv} \\approx 735{,}5\\,\\mathrm{W}\\))",
+      "min": 0,
+      "max": 150,
+      "passo": 1,
+      "r": 73.55,
+      "tol": 3,
+      "un": "kW",
+      "com": "\\(100 \\cdot 735{,}5 = 73\\,550\\,\\mathrm{W} \\approx 74\\,\\mathrm{kW}\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Impulso e quantidade de movimento",
@@ -1342,7 +1944,150 @@
    ],
    "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre impulso e quantidade de movimento.",
    "video": "",
-   "id": 124
+   "id": 124,
+   "missao": {
+    "gancho": {
+     "h": "Pular do muro",
+     "p": "Você pula de um muro de 1 metro. Pode cair com as pernas duras ou dobrando os joelhos na hora em que toca o chão.",
+     "palpite": {
+      "q": "O que muda ao dobrar os joelhos?",
+      "alts": [
+       "Nada: a velocidade de chegada é a mesma",
+       "A força no corpo fica menor",
+       "A força fica maior, porque você freia mais"
+      ],
+      "c": 1,
+      "rev": "Para parar, o chão precisa dar sempre o mesmo impulso, \\(F \\cdot \\Delta t = \\Delta Q\\). Dobrar os joelhos aumenta o tempo da parada, e a força média cai na mesma proporção."
+     }
+    },
+    "sabia": "Um airbag infla em poucas dezenas de milissegundos, mais rápido que um piscar de olhos.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Uma moto de 200 kg (com piloto) anda a 15 m/s. Qual é a quantidade de movimento?",
+      "r": 3000,
+      "un": "kg·m/s",
+      "com": "\\(Q = m\\,v = 200 \\cdot 15 = 3000\\,\\mathrm{kg \\cdot m/s}\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Uma força constante de 40 N age por 0,5 s. Qual é o impulso?",
+      "r": 20,
+      "un": "N·s",
+      "com": "\\(I = F \\cdot \\Delta t = 40 \\cdot 0{,}5 = 20\\,\\mathrm{N \\cdot s}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Uma bola de 0,5 kg parada é chutada e sai a 20 m/s. O contato dura 0,02 s. Qual é a força média do pé?",
+      "r": 500,
+      "un": "N",
+      "com": "\\(\\Delta Q = 0{,}5 \\cdot 20 = 10\\,\\mathrm{kg \\cdot m/s}\\); \\(F = 10 / 0{,}02 = 500\\,\\mathrm{N}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Uma bola de 0,2 kg chega a uma parede a 10 m/s e volta a 10 m/s. Quanto vale o módulo de \\(\\Delta Q\\), em kg·m/s?",
+      "alts": [
+       "0",
+       "2",
+       "4",
+       "20"
+      ],
+      "c": 2,
+      "com": "Com sinais: \\(0{,}2 \\cdot (-10) - 0{,}2 \\cdot 10 = -4\\). O módulo é 4, não zero."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 100,
+       "passo": 1,
+       "marcas": 10,
+       "alvo": 9,
+       "ini": 90,
+       "un": "kN",
+       "leit": "Força média: {v} kN"
+      },
+      "missao": "Um passageiro de 60 kg a 15 m/s precisa de 900 N·s para parar. Batendo no painel (0,01 s), a força é 90 kN. Leve o ponto até a força com airbag (0,1 s).",
+      "dica": "\\(F = \\frac{I}{\\Delta t} = \\frac{900}{0{,}1}\\).",
+      "fim": "9000 N, dez vezes menos. O impulso é o mesmo; o tempo maior é que salva."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 0.5,
+        "b": 0
+       }
+      },
+      "missao": "Uma bola tem 0,5 kg. Ajuste a reta \\(Q = m\\,v\\) (y é Q, x é a velocidade) até cair na reta-alvo.",
+      "dica": "A inclinação é a massa.",
+      "fim": "Para v negativa (outro sentido), Q também fica negativa: quantidade de movimento é vetor."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "vf",
+      "q": "O airbag diminui o impulso necessário para parar o passageiro.",
+      "v": false,
+      "com": "O impulso é \\(\\Delta Q\\), fixo. O airbag aumenta o tempo e diminui a força."
+     },
+     {
+      "tipo": "escolha",
+      "q": "A quantidade de movimento é uma grandeza:",
+      "alts": [
+       "escalar, sempre positiva",
+       "vetorial, com o sentido da velocidade",
+       "vetorial, com sentido oposto ao da velocidade",
+       "escalar, que depende de \\(v^2\\)"
+      ],
+      "c": 1,
+      "com": "\\(\\vec{Q} = m\\,\\vec{v}\\): mesma direção e sentido da velocidade."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um carro de 1000 kg freia de 20 m/s até parar em 5 s. Qual é a força média de frenagem?",
+      "r": 4000,
+      "un": "N",
+      "com": "\\(|\\Delta Q| = 20\\,000\\,\\mathrm{kg \\cdot m/s}\\); \\(F = 20\\,000 / 5 = 4000\\,\\mathrm{N}\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Num chute, a força sobe de 0 a 400 N e volta a 0, num gráfico triangular que dura 0,02 s ao todo. Qual é o impulso?",
+      "r": 4,
+      "un": "N·s",
+      "com": "Área do triângulo: \\(\\frac{0{,}02 \\cdot 400}{2} = 4\\,\\mathrm{N \\cdot s}\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior em quantidade de movimento:",
+      "itens": [
+       "bola de 0,4 kg a 25 m/s",
+       "pessoa de 70 kg a 3 m/s",
+       "moto de 200 kg a 15 m/s",
+       "carro de 1000 kg a 20 m/s"
+      ],
+      "com": "Q = 10 · 210 · 3000 · 20 000 kg·m/s."
+     },
+     {
+      "tipo": "estima",
+      "q": "Uma bola de 0,4 kg chega a uma parede a 15 m/s e volta a 10 m/s. O contato dura 0,05 s. Estime a força média da parede.",
+      "min": 0,
+      "max": 400,
+      "passo": 10,
+      "r": 200,
+      "tol": 10,
+      "un": "N",
+      "com": "\\(|\\Delta Q| = 0{,}4 \\cdot (15 + 10) = 10\\); \\(F = 10 / 0{,}05 = 200\\,\\mathrm{N}\\). No rebote, as velocidades se somam."
+     }
+    ]
+   }
   },
   {
    "t": "Colisões",
@@ -1606,7 +2351,166 @@
    ],
    "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre conservação da quantidade de movimento e choques.",
    "video": "",
-   "id": 125
+   "id": 125,
+   "missao": {
+    "gancho": {
+     "h": "O brinquedo das esferas",
+     "p": "No pêndulo de Newton, cinco esferas iguais ficam penduradas lado a lado. Você puxa duas de um lado e solta.",
+     "palpite": {
+      "q": "O que acontece do outro lado?",
+      "alts": [
+       "Sai uma esfera com o dobro da velocidade",
+       "Saem duas esferas com a mesma velocidade",
+       "Saem todas as esferas devagar"
+      ],
+      "c": 1,
+      "rev": "Uma esfera a \\(2v\\) conservaria Q, mas teria o dobro da energia cinética: impossível. Duas esferas a \\(v\\) conservam Q e energia ao mesmo tempo."
+     }
+    },
+    "sabia": "As regras das colisões foram apresentadas por Huygens, Wren e Wallis à Royal Society, em Londres, entre 1668 e 1669, antes dos Principia de Newton.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Dois patinadores parados, de 50 kg e 75 kg, se empurram. O de 75 kg sai a 2 m/s. Com que velocidade (em módulo) sai o outro?",
+      "r": 3,
+      "un": "m/s",
+      "com": "\\(0 = 75 \\cdot 2 + 50\\,v\\), então \\(v = -3\\,\\mathrm{m/s}\\): 3 m/s no sentido oposto."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Uma bola chega ao chão a 8 m/s e volta a 4 m/s. Qual é o coeficiente de restituição?",
+      "r": 0.5,
+      "tol": 0.001,
+      "com": "\\(e = \\frac{4}{8} = 0{,}5\\): colisão parcialmente elástica."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Um bloco de 3 kg a 6 m/s bate e gruda num bloco de 1 kg parado. Qual é a velocidade do conjunto?",
+      "r": 4.5,
+      "tol": 0.01,
+      "un": "m/s",
+      "com": "\\(3 \\cdot 6 = 4\\,v'\\), então \\(v' = 4{,}5\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Duas bolas de bilhar iguais colidem de frente, de forma elástica. A vem a 4 m/s e B está parada. Depois:",
+      "alts": [
+       "A para e B sai a 4 m/s",
+       "as duas seguem a 2 m/s",
+       "A volta a 4 m/s e B fica parada",
+       "B sai a 8 m/s"
+      ],
+      "c": 0,
+      "com": "Massas iguais em colisão elástica trocam de velocidade."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -5,
+       "max": 5,
+       "passo": 0.5,
+       "marcas": 1,
+       "alvo": -2.5,
+       "ini": 0,
+       "un": "m/s",
+       "leit": "Velocidade da espingarda: {v} m/s"
+      },
+      "missao": "Uma espingarda de 4 kg, parada, dispara uma bala de 0,02 kg a 500 m/s. Leve o ponto até a velocidade da espingarda (positivo é o sentido da bala).",
+      "dica": "\\(0 = 0{,}02 \\cdot 500 + 4\\,v\\).",
+      "fim": "\\(v = -2{,}5\\,\\mathrm{m/s}\\): ela recua. O sinal negativo é o \"coice\"."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -3,
+       "max": 3,
+       "passo": 0.1,
+       "marcas": 1,
+       "alvo": 1,
+       "ini": 0,
+       "un": "m/s",
+       "leit": "Velocidade do conjunto: {v} m/s"
+      },
+      "missao": "Um bloco de 4 kg a 3 m/s para a direita bate num de 2 kg a 3 m/s para a esquerda, e os dois grudam. Leve o ponto até a velocidade final (direita é positivo).",
+      "dica": "\\(4 \\cdot 3 + 2 \\cdot (-3) = 6\\,v'\\).",
+      "fim": "\\(v' = \\frac{6}{6} = 1\\,\\mathrm{m/s}\\) para a direita. Sem o sinal, você acharia 3 m/s."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Em toda colisão de um sistema isolado, sempre se conserva:",
+      "alts": [
+       "só a energia cinética",
+       "a quantidade de movimento",
+       "a quantidade de movimento e a energia cinética",
+       "nada"
+      ],
+      "c": 1,
+      "com": "Q se conserva sempre; a energia cinética, só na colisão elástica."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um carro de 1200 kg a 15 m/s bate num carro de 800 kg parado e os dois seguem juntos. Qual é a velocidade logo depois?",
+      "r": 9,
+      "un": "m/s",
+      "com": "\\(1200 \\cdot 15 = 2000\\,v'\\), então \\(v' = 9\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Na colisão perfeitamente inelástica, o coeficiente de restituição vale zero.",
+      "v": true,
+      "com": "Os corpos saem grudados: não há velocidade de afastamento."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada tipo de colisão ao coeficiente de restituição.",
+      "pares": [
+       [
+        "elástica",
+        "\\(e = 1\\)"
+       ],
+       [
+        "parcialmente elástica",
+        "\\(0 \\lt e \\lt 1\\)"
+       ],
+       [
+        "perfeitamente inelástica",
+        "\\(e = 0\\)"
+       ]
+      ],
+      "com": "Quanto menor e, mais energia cinética vira calor, som e deformação."
+     },
+     {
+      "tipo": "estima",
+      "q": "Um carro de 1000 kg a 20 m/s bate num carro igual parado, e os dois seguem grudados. Que porcentagem da energia cinética se perde?",
+      "min": 0,
+      "max": 100,
+      "passo": 5,
+      "r": 50,
+      "tol": 5,
+      "un": "%",
+      "com": "\\(v' = 10\\,\\mathrm{m/s}\\). Antes, 200 kJ; depois, \\(\\frac{2000 \\cdot 100}{2} = 100\\,\\mathrm{kJ}\\). Metade se perdeu."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene o método para resolver uma colisão.",
+      "itens": [
+       "escolher o sentido positivo",
+       "escrever \\(Q_{\\mathrm{antes}} = Q_{\\mathrm{depois}}\\) com sinais",
+       "se não grudam, usar o coeficiente de restituição",
+       "conferir se a energia não aumentou"
+      ],
+      "com": "Numa colisão comum, a energia cinética pode diminuir ou ficar igual, nunca aumentar."
+     }
+    ]
+   }
   }
  ]
 }

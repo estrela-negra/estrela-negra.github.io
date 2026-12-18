@@ -84,3 +84,50 @@ O Bruno pediu a escrita matemática "como fica no LaTeX". Toda matemática passa
 ## Revisão 16/12 · aulas inseridas e chave estável
 O progresso do aluno (Firestore `progresso_teste`, questões e cards) usa a chave `<curso>-<id>`. Por padrão o id é a posição antiga da aula no curso.
 **Toda aula nova inserida no meio de uma disciplina precisa de `"id"` fixo no JSON**, maior que o maior id já usado no curso (hoje: Física 88, Matemática 80, Astronomia 40). Sem isso, as chaves das aulas seguintes mudam e os alunos perdem o progresso. Aulas já existentes nunca ganham nem trocam `id`.
+
+## Missões da Educação Básica (campo `missao`, desde 18/12/2026)
+
+Só nas disciplinas da etapa Escola (Fundamental e Médio). O motor é `plataforma_teste/escola.js`; o conteúdo vai em `missao` dentro de cada aula do JSON e é gravado por um script `missoes/<slug>.py` (modelo: `missoes/fracoes-e-numeros-decimais.py`). Confira com `python3 missoes/valida.py <slug>` e com o checador de KaTeX.
+
+Princípios (Brilliant, CRA concreto → desenho → símbolo, prática espaçada): o aluno faz antes de ler tudo; blocos curtos; resposta na hora; errar não tira ponto, só explica. Linguagem de 11 a 17 anos, "você", frases curtas, situações do dia a dia brasileiro (feira, ônibus, futebol, celular, receita, mesada, skate, games em geral sem citar marca). Nada de "EP." nem de piadas forçadas. Matemática SEMPRE em TeX `\( \)`, nunca `$`. Números com vírgula decimal.
+
+```
+"missao": {
+  "gancho": {"h": "título curto e curioso", "p": "situação-problema de 1 a 3 frases",
+             "palpite": {"q": "pergunta", "alts": ["..",".."], "c": 1, "rev": "resposta explicada (aparece no fim, depois do Desafio)"}},
+  "sabia": "curiosidade verdadeira de 1 frase (história, natureza, tecnologia)",
+  "checks": [ {"apos": 0, ...item}, ... ],      // 2 a nºseções+1 itens; "apos" = índice da seção (0..n-1) depois da qual aparece
+  "brinque": [ {"w": "componente", "cfg": {...}, "missao": "objetivo em 1 frase", "dica": "opcional", "fim": "o que a pessoa acabou de ver"} ],  // 1 a 4
+  "relampago": [ ...5 a 8 itens, pelo menos 3 tipos diferentes ]
+}
+```
+
+Itens (`tipo`):
+- `escolha` {q, alts[2-5], c, com} · `vf` {q, v: true/false, com} · `numero` {q, r, tol?, un?, com} (aceita "3/4" e vírgula; 2 tentativas)
+- `ordem` {q, itens[3-5] JÁ na ordem certa (o motor embaralha), com} · `pares` {q, pares[[esq, dir]] 3-4 pares, lados direitos distintos, com}
+- `estima` {q, min, max, passo?, r, tol, un?, com} (régua deslizante: bom para ordem de grandeza)
+- `com` é a explicação curta do porquê (sempre). Erros comuns entram como alternativas erradas plausíveis.
+
+Componentes do Brinque (`w` e `cfg`). O alvo nunca pode ser igual ao valor inicial; a missão só conta depois que o aluno mexe.
+- `fracao` {forma: "barra"|"pizza", n, alvo:[num,den], exato?, ajustaN?, maxN?, pct?}: pintar partes.
+- `reta` {min, max, passo, marcas, alvo, ini?, un?}: levar um ponto até um número (inteiros, decimais, negativos).
+- `balanca` {a, b, c}: resolver a·x + b = c tirando pesos dos dois lados (a, b, c inteiros ≥ 0; (c−b)/a inteiro; c ≤ 12).
+- `grafico` {tipo: "linear"|"quad"|"exp"|"seno", alvo:{a,b[,c]}, ini?, faixas?:{a:[min,max,passo]}, xr?, yr?}: acertar a curva-alvo com sliders. Padrões: linear a∈[-4,4] passo .5, b∈[-5,5] .5; quad a∈[-2,2] .25, b∈[-4,4] .5, c∈[-5,5] .5; exp a∈[.5,4] .5, b∈[.5,3] .25; seno a∈[0,4] .5, b∈[.5,3] .5, c∈[-3,3] .5. O alvo precisa cair nos passos.
+- `retangulo` {alvo:{area?, perim?}, max?}: malha de quadradinhos (área × perímetro).
+- `arranjo` {prod, jeitos, max?}: linhas × colunas de bolinhas; achar `jeitos` fatorações diferentes de `prod`.
+- `crivo` {ate: 30..100}: crivo de Eratóstenes.
+- `receita` {base, alvo, ing:[[nome, qtd, un]], passo?}: escalar uma receita (proporção). qtd·alvo/base precisa cair no passo (padrão 0,5).
+- `angulo` {alvo?, trig?: true, max?, passo?}: ângulo no círculo; com trig mostra seno e cosseno. Alvo múltiplo do passo (padrão 5).
+- `triangulo` {alvo:{c}} ou {alvo:{a,b}}: Pitágoras com quadrados nos lados (catetos 1..12 inteiros).
+- `plano` {pontos:[[x,y],...], lim?: 5}: marcar pontos no plano cartesiano.
+- `potencias` {alvo: n}: escala 10^n m do núcleo atômico (−15) ao Universo (26).
+- `movimento` {alvo:{s, t}, vmax?, passo?}: escolher v para chegar em s metros em t segundos (s/t múltiplo do passo, padrão 5).
+- `forca` {alvo:{a}, mu?, Fmax?, passoF?, mmax?}: F, m e atrito (g = 10). F padrão 0–100 passo 2, m 1–20.
+- `queda` {alvo:{v}, hmax?}: altura h (inteira) com v = √(2·10·h) no chão. Ex.: v 10 → h 5; v 20 → h 20; v 30 → h 45.
+- `circuito` {alvo:{i}, Umax?, Rmax?}: U (1–24 V) e R (1–60 Ω), I = U/R.
+- `termometro` {alvo:{C|F|K}}: °C, °F e K lado a lado (C inteiro de −40 a 120).
+- `onda` {alvo:{lambda}, fmax?, passoF?, vmax?, v0?}: λ = v/f (f passo .5, v inteiro).
+- `lente` {f, alvo:{pi}, pmax?}: lente convergente, 1/f = 1/p + 1/p' (p inteiro).
+- `dados` {n: 1|2|3, meta?}: rolar dados e comparar frequência com probabilidade.
+
+Se nenhum componente servir para uma aula, use 1 componente próximo (ex.: `reta`, `grafico`, `estima` no relâmpago) e capriche nos checks. Não invente componente novo.

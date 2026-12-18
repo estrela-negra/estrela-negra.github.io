@@ -83,7 +83,7 @@ def _pt_marca(c, n):
     """Marcação do vídeo de cada aula, para casar com o arquivo gravado: FIS-M2-A05 = Física, disciplina 2, aula 5 do curso."""
     return "%s-M%d-A%02d" % (PT_CURSOS[c]["sigla"], PT_CURSOS[c]["aulas"][n - 1][2] + 1, n)
 
-_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "jogo.css", "jogo.js", "cursos.py"] + sorted("sims/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/sims/*.js")) + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")) + sorted("marca/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/marca/*.svg")))).hexdigest()[:8]  # quebra o cache a cada mudança
+_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "jogo.css", "jogo.js", "escola.css", "escola.js", "cursos.py"] + sorted("sims/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/sims/*.js")) + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")) + sorted("marca/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/marca/*.svg")))).hexdigest()[:8]  # quebra o cache a cada mudança
 _PT_ICO = {  # ícones de traço (24 × 24)
     "inicio": "M4 11l8-7 8 7v9h-5v-6H9v6H4z", "ranking": "M8 21h8M12 17v4M6 4h12v4a6 6 0 0 1-12 0zM6 6H3a3 3 0 0 0 3 4M18 6h3a3 3 0 0 1-3 4",
     "conquistas": "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z", "plano": "M4 5h16v15H4zM4 9h16M9 3v4M15 3v4",
@@ -118,7 +118,7 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     h = re.sub(r'<link rel="icon"[^>]*>', '<link rel="icon" type="image/svg+xml" href="%smarca/astra_icone.svg">' % raiz, h)  # 17/12: favicon da Astra
     h = h.replace("</head>", '<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">'
                   '<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" rel="stylesheet">'
-                  '<link rel="stylesheet" href="%skatex/katex.min.css"><link rel="stylesheet" href="%spt.css?v=%s"><link rel="stylesheet" href="%sjogo.css?v=%s"></head>' % (raiz, raiz, _PT_V, raiz, _PT_V), 1)
+                  '<link rel="stylesheet" href="%skatex/katex.min.css"><link rel="stylesheet" href="%spt.css?v=%s"><link rel="stylesheet" href="%sjogo.css?v=%s"><link rel="stylesheet" href="%sescola.css?v=%s"></head>' % (raiz, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V), 1)
     h = re.sub(r"(<body[^>]*>)", r'\1<div class="pt-faixa">Astra Academy · acesso por convite · entre com o Google</div>', h, count=1)
     nav = "".join('<span class="pt-nav-g">%s</span>' % g + "".join('<a class="%s" href="%s%s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>%s</a>' % ("on" if k == aba else "", raiz, u, _PT_ICO[k], n) for k, u, n in itens) for g, itens in _PT_NAV)
     nav += '<div class="pt-orion"><span class="rot">Monitor · em breve</span><b>Pergunte ao <span>Órion</span></b><p>Dúvida no exercício? O monitor explica o passo e encaminha ao professor.</p></div>'
@@ -128,8 +128,8 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
         '<div class="w pt"><div class="pt-app2"><nav class="pt-nav" aria-label="Plataforma">' + nav + '</nav><div class="pt-main"><div class="pt-topbar"><label class="busca-g"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca-g" placeholder="Buscar disciplinas e aulas…" autocomplete="off"><div class="busca-r" id="pt-busca-r" hidden></div></label></div><nav class="pt-trilha" id="pt-trilha" aria-label="Você está em"></nav><div class="pt-grid%s"><div id="pt"><div class="sk" aria-label="Carregando"><i></i><i></i><i></i></div></div><aside class="pt-lado" id="pt-lado"></aside></div>%s'
         '<p class="pt-nota">Astra Academy, a plataforma de exatas do Estrela Negra. Acesso por convite com a conta Google; os vídeos das aulas ainda serão gravados com os professores.</p></div></div></div>'
         % ("" if lado else " so", extra),
-        '<script src="%scursos.js?v=%s"></script><script src="%sassets/firebase-config.js"></script><script src="%spt.js?v=%s" defer></script><script src="%sjogo.js?v=%s" defer></script>'
-        % (raiz, _PT_V, site, raiz, _PT_V, raiz, _PT_V),
+        '<script src="%scursos.js?v=%s"></script><script src="%sassets/firebase-config.js"></script><script src="%sescola.js?v=%s" defer></script><script src="%spt.js?v=%s" defer></script><script src="%sjogo.js?v=%s" defer></script>'
+        % (raiz, _PT_V, site, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V),
         rodape(site)]).replace("<body", '<body data-pg="%s" data-raiz="%s" data-site="%s"%s' % (pg, raiz, site, attrs), 1)
 
 def _pt_redir(para):
@@ -159,7 +159,7 @@ def _pt_materia(a):
         h.append('<div class="box exr"><span class="rot">Exercícios</span>%s</div>' % "".join('<div class="exq" data-exk="%s-%d" data-gab="%s"><span class="nv">%s</span><p>%s</p><details><summary>Ver resposta</summary><p>%s</p></details></div>' % (_PT_AK.get(id(a), ""), j, e(json.dumps(x.get("gab") or {"t": "aberta"}, ensure_ascii=False)), e(x.get("nivel", "")), x["q"], x["r"]) for j, x in enumerate(a["exercicios"])))
     h.append('<div id="pt-quiz"></div><div id="pt-cards"></div>')
     h.append(_pt_refs(a) + '</article></template>')
-    h.append('<script type="application/json" id="pt-dados">%s</script>' % json.dumps({"q": a.get("questoes", []), "cards": a.get("cards", [])}, ensure_ascii=False).replace("</", "<\\/"))
+    h.append('<script type="application/json" id="pt-dados">%s</script>' % json.dumps(dict({"q": a.get("questoes", []), "cards": a.get("cards", [])}, **({"missao": a["missao"]} if a.get("missao") else {})), ensure_ascii=False).replace("</", "<\\/"))
     return "".join(h)
 
 _PT_TIPO = {"livro": "Livro", "aberto": "Aberto", "artigo": "Artigo", "dados": "Dados"}
@@ -235,7 +235,7 @@ def _pt_formulario(m, c, ini):
 def plataforma_teste():
     if os.path.isdir(PT_DIR): shutil.rmtree(PT_DIR)  # a pasta é só desta parte; limpa páginas de estruturas antigas
     os.makedirs(PT_DIR)
-    for f in ("pt.css", "pt.js", "jogo.css", "jogo.js"): shutil.copy(AQUI + "/plataforma_teste/" + f, PT_DIR + f)
+    for f in ("pt.css", "pt.js", "jogo.css", "jogo.js", "escola.css", "escola.js"): shutil.copy(AQUI + "/plataforma_teste/" + f, PT_DIR + f)
     shutil.copytree(AQUI + "/plataforma_teste/personagens", PT_DIR + "personagens")  # 16/12: camada de jogo (tripulantes) e chave gamificado/clássico
     os.makedirs(PT_DIR + "katex/fonts")  # KaTeX servido daqui (só woff2), sem depender de CDN
     shutil.copy(_KATEX + "katex.min.css", PT_DIR + "katex/katex.min.css")

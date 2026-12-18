@@ -25,6 +25,24 @@
   var SEGS = { Fundamental: "Ensino Fundamental · 6º ao 9º ano", "Médio": "Ensino Médio · 1ª a 3ª série" };
   function etapaDe(m) { return m.etapa || "faculdade"; }
   DISC.sort(function (a, b) { return ETAPAS.indexOf(etapaDe(a.m)) - ETAPAS.indexOf(etapaDe(b.m)) || AREAS.indexOf(a.c) - AREAS.indexOf(b.c) || a.m.ord - b.m.ord; });
+  // 18/12: Astronomia virou curso à parte (compra separada). Sem a matrícula "observacao", ela some de Disciplinas, Exercícios, Trilhas, busca e contagens;
+  // aparece só na Loja/Cursos e nos planos. ajustaAstro() roda no começo de cada desenho, depois de carregar as matrículas.
+  var DISC_TODAS = DISC.slice(), ETAPAS_TODAS = ETAPAS.slice(), TRILHAS_TODAS = null;
+  function temAstro() { return !!(ST && ST.mat && ST.mat.observacao); }
+  function ajustaAstro() {
+    var t = temAstro(); ETAPAS.length = 0; ETAPAS_TODAS.forEach(function (e) { if (e !== "astronomia" || t) ETAPAS.push(e); });
+    DISC.length = 0; DISC_TODAS.forEach(function (d) { if (d.c !== "observacao" || t) DISC.push(d); });
+    if (typeof TRILHAS !== "undefined" && TRILHAS) { if (!TRILHAS_TODAS) TRILHAS_TODAS = TRILHAS.slice(); TRILHAS.length = 0; TRILHAS_TODAS.forEach(function (x) { if (x.id !== "astronomia" || t) TRILHAS.push(x); }); }
+    BLOCOS = null; document.body.classList.toggle("sem-astro", !t);
+  }
+  function astroVenda() {  // página de quem abre uma aula ou disciplina de Astronomia sem ter comprado
+    var x = C.observacao, min = x.aulas.reduce(function (s_, a) { return s_ + a[1]; }, 0);
+    trilha([["Início", R], ["Cursos", R + "cursos/"], ["Astronomia e Astrofísica"]]);
+    main.innerHTML = '<section class="astro-venda">' + capaCurso("observacao") + '<div class="astro-venda-in"><p class="vk">Curso à parte</p><h2>Astronomia e Astrofísica</h2><p>' + esc(x.desc) + '</p>'
+      + '<ul class="inclui"><li><b>' + x.modulos.length + "</b>disciplinas</li><li><b>" + x.aulas.length + "</b>aulas</li><li><b>" + Math.round(min / 60) + " h</b>de conteúdo</li></ul>"
+      + '<p class="astro-venda-p">Não faz parte do plano Estudante: é um curso extra, para quem quer ir do céu a olho nu à cosmologia. Depois de comprar, ele entra nas suas disciplinas, trilhas e exercícios.</p>'
+      + '<div class="ac-cta"><a class="vpill" href="' + R + 'cursos/#c-observacao">Ver o curso na loja ' + ICV.seta + '</a><a class="vpill lin" href="' + R + 'disciplinas/">Voltar às disciplinas</a></div></div></section>';
+  }
   function irmasDe(c, mi) { var e = etapaDe(C[c].modulos[mi]); return DISC.filter(function (d) { return d.c === c && etapaDe(d.m) === e; }); }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -220,7 +238,7 @@
   function gate() {
     var na = DISC.length, nl = ORD.reduce(function (s, c) { return s + C[c].aulas.length; }, 0);
     main.innerHTML = '<div class="pt-login"><div><span class="pt-login-logo">' + LOGO.v + '</span><span class="rot">Astra Academy · acesso por convite</span><h2>Entre para <em>estudar</em></h2>'
-      + "<p>Física, matemática e astronomia do básico ao fim da graduação, com texto, exemplo resolvido e exercício em cada aula. Entre com a sua conta Google: o primeiro acesso passa pela liberação da equipe.</p>"
+      + "<p>Física e matemática do básico ao fim da graduação, e um curso de astronomia à parte, com texto, exemplo resolvido e exercício em cada aula. Entre com a sua conta Google: o primeiro acesso passa pela liberação da equipe.</p>"
       + '<button class="bt bt-g" data-entrar><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg>Entrar com Google</button>'
       + '<small>Só usamos seu nome e foto para o ranking da turma. Dá para apagar tudo depois, em Conquistas.</small><a class="pt-login-pl" href="' + R + 'acesso/#planos">Ver planos e valores →</a></div>'
       + '<ul class="pt-login-n"><li><b>' + ORD.length + "</b>áreas</li><li><b>" + na + "</b>disciplinas</li><li><b>" + nl + '</b>aulas</li><li><b>8</b>medalhas</li></ul></div>';
@@ -428,7 +446,7 @@
       cont = '<div class="cb-cont"><p class="vk">Como funciona</p><b>Tente, confira, marque</b><small>Resolva no papel, abra a resolução e diga se acertou. No fim do bloco, treine com questões de múltipla escolha.</small></div>';
     }
     var pc = tot ? Math.round(100 * nf / tot) : 0;
-    return '<section class="dl-ban cat-ban"><div class="dl-ban-t"><p class="vk">' + (tipo === "aulas" ? "Educação Básica · Graduação · Astronomia" : "Treino por assunto") + "</p><h1>" + titulo + '</h1><p class="dl-ban-s">' + (tipo === "aulas" ? "Escolha a etapa e a matéria. As disciplinas seguem a ordem em que a escola e a graduação ensinam." : "Blocos curtos por assunto, com a resolução escondida para você tentar antes.") + "</p>"
+    return '<section class="dl-ban cat-ban"><div class="dl-ban-t"><p class="vk">' + (tipo === "aulas" ? ETAPAS.map(function (e) { return ETQ[e].t; }).join(" · ") : "Treino por assunto") + "</p><h1>" + titulo + '</h1><p class="dl-ban-s">' + (tipo === "aulas" ? "Escolha a etapa e a matéria. As disciplinas seguem a ordem em que a escola e a graduação ensinam." : "Blocos curtos por assunto, com a resolução escondida para você tentar antes.") + "</p>"
       + '<div class="dl-ban-p"><b>' + nf + "<small>/" + tot + "</small></b><span>" + (tipo === "aulas" ? "aulas feitas" : "exercícios resolvidos") + '</span><span class="vbar"><i style="width:' + pc + '%"></i></span></div>'
       + '<label class="busca cb-busca"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="' + (tipo === "aulas" ? "pt-busca" : "ex-busca") + '" placeholder="' + (tipo === "aulas" ? "Buscar assunto: fração, derivada, Newton…" : "Buscar: multiplicação, fração, atrito…") + '" autocomplete="off"></label></div>' + cont + "</section>";
   }
@@ -965,17 +983,19 @@
   }
 
   // 19/12 (V20): a aula vira um caminho em passos (Teoria → Fórmulas → Exemplos → Exercícios → Teste), um de cada vez
-  var PASSOS = [["teoria", "Teoria", "Leia com calma. As figuras e o laboratório mostram a ideia acontecendo."], ["formulas", "Fórmulas", "O resumo do que usar e as pegadinhas que mais derrubam."], ["exemplos", "Exemplos", "Tente resolver no papel antes de abrir a resolução."], ["exercicios", "Exercícios", "Resolva no papel, digite o resultado e aperte Conferir. São duas tentativas antes de mostrar o gabarito."], ["teste", "Teste rápido", "Múltipla escolha com correção na hora. Feche aqui e conclua a aula."]];
+  var PASSOS = [["missao", "Missão", "Um desafio para começar e o seu palpite. No fim da aula você descobre se acertou."], ["teoria", "Teoria", "Leia com calma. As figuras e o laboratório mostram a ideia acontecendo."], ["brinque", "Brinque", "Mexa, arraste e teste: cada missão mostra a ideia da aula acontecendo."], ["formulas", "Fórmulas", "O resumo do que usar e as pegadinhas que mais derrubam."], ["exemplos", "Exemplos", "Tente resolver no papel antes de abrir a resolução."], ["exercicios", "Exercícios", "Resolva no papel, digite o resultado e aperte Conferir. São duas tentativas antes de mostrar o gabarito."], ["teste", "Teste rápido", "Múltipla escolha com correção na hora. Feche aqui e conclua a aula."]];
   function etapasAula() {
     var mat = main.querySelector(".materia"); if (!mat || mat.dataset.et) return; mat.dataset.et = 1; window.PT_RESUMO = null;
+    var MX = !!(window.EN_MISSAO && window.PT_D && window.PT_D.missao);  // 18/12: Educação Básica com missões (escola.js)
+    if (MX) window.EN_MISSAO.prepara(mat, window.PT_D.missao, { estado: function () { return ((LS().aula || {})[aulaK()]) || {}; }, salva: salvaAula, luz: function (n) { return ganhaLuz(n).catch(function () {}); }, toast: toast });
     var gr = {}; PASSOS.forEach(function (p) { gr[p[0]] = []; });
     [].slice.call(mat.children).forEach(function (el) {
-      var k = el.matches(".box.fx,.box.er") ? "formulas" : el.matches(".box.ex") ? "exemplos" : el.matches(".box.exr") ? "exercicios" : el.matches("#pt-quiz,#pt-cards") ? "teste" : "teoria";
+      var k = el.matches(".mx-gancho") ? "missao" : el.matches(".mx-brinque") ? "brinque" : el.matches(".mx-relampago") ? "teste" : el.matches(".box.fx,.box.er") ? "formulas" : el.matches(".box.ex") ? "exemplos" : el.matches(".box.exr") ? "exercicios" : el.matches("#pt-quiz,#pt-cards") ? "teste" : "teoria";
       if (k === "teste" && !el.children.length) return; gr[k].push(el);
     });
-    var L = PASSOS.filter(function (p) { return gr[p[0]].length; }); if (L.length < 2) return;
+    var L = PASSOS.filter(function (p) { return gr[p[0]].length; }).map(function (p) { return MX && p[0] === "teste" ? ["teste", "Desafio", "O desafio relâmpago com combo e, depois, o teste da aula."] : p; }); if (L.length < 2) return;
     AU_L = L;
-    var nav = '<nav class="au-passos" id="au-passos" aria-label="Passos da aula">' + L.map(function (p, i) { return '<button data-passo="' + i + '"><em>' + (i + 1) + "</em><span><b>" + p[1] + "</b><small>" + auResumo(p[0], gr[p[0]]) + "</small></span></button>"; }).join("") + "</nav>";
+    var nav = '<nav class="au-passos' + (L.length > 6 ? " au-muitos" : "") + '" id="au-passos" aria-label="Passos da aula">' + L.map(function (p, i) { return '<button data-passo="' + i + '"><em>' + (i + 1) + "</em><span><b>" + p[1] + "</b><small>" + auResumo(p[0], gr[p[0]]) + "</small></span></button>"; }).join("") + "</nav>";
     mat.insertAdjacentHTML("beforebegin", nav);
     L.forEach(function (p, i) {
       var sec = document.createElement("section"); sec.className = "au-p au-" + p[0]; sec.setAttribute("data-p", i); sec.hidden = true;
@@ -990,6 +1010,7 @@
     var st = ((LS().aula || {})[aulaK()]) || {}, hp = (location.hash.match(/^#passo-(\d)/) || [])[1];
     var hs_ = [].map.call(mat.querySelectorAll(".au-teoria h2[id]"), function (h) { return h.textContent.trim(); }), mn_ = C[AC].aulas[AI - 1];
     resumo({ k: "Resumo da aula", pose: "pensa", t: "Nesta aula, " + pl(hs_.length || 1, "ideia central", "ideias centrais") + " em uns " + mn_[1] + " min.", itens: hs_.slice(0, 4).concat([L.map(function (p) { return auResumo(p[0], gr[p[0]]); }).slice(1).join(" · ")]), dica: "Use ← e → no teclado para trocar de passo." });
+    if (MX) window.EN_MISSAO.depois(main);
     auMostra(hp ? Math.min(L.length - 1, +hp - 1) : Math.min(L.length - 1, st.passo || 0), true);
   }
   var AU_L = null;
@@ -997,6 +1018,9 @@
   function resumo(o) { window.PT_RESUMO = o; try { document.dispatchEvent(new CustomEvent("pt:resumo", { detail: o })); } catch (e) {} }
   function auFala(k, sec) {
     var n = function (q) { return sec.querySelectorAll(q).length; }, h2 = sec.querySelector("h2[id]");
+    if (k === "missao") return { pose: "aponta", txt: "Antes de estudar, chuta uma resposta. Errar o palpite faz parte: o cérebro presta mais atenção quando quer saber se acertou." };
+    if (k === "brinque") return { pose: "acao", txt: pl(n(".mx-w"), "missão", "missões") + " para mexer com as mãos. Vai testando sem medo: aqui não tem nota." };
+    if (k === "teste" && n(".mx-relampago")) return { pose: "comemora", txt: "Desafio relâmpago: uma pergunta de cada vez, com combo para acertos seguidos. Depois vem o teste da aula." };
     if (k === "teoria") return { pose: "pensa", txt: "São " + pl(n("h2[id]"), "seção", "seções") + (h2 ? '. Começa por "' + h2.textContent.trim() + '"' : "") + " e não pula as figuras: elas explicam muito." };
     if (k === "formulas") return { pose: "aponta", txt: pl(n(".box.fx li"), "fórmula") + " para guardar. Para cada uma, fala em voz alta o que cada letra significa e a unidade." };
     if (k === "exemplos") return { pose: "estudo", txt: pl(n(".box.ex"), "exemplo resolvido", "exemplos resolvidos") + ". Tenta no papel primeiro e só depois abre a resolução." };
@@ -1005,12 +1029,16 @@
   }
   function auResumo(k, els) {
     var n = 0; els.forEach(function (el) { n += k === "teoria" ? (el.tagName === "H2" ? 1 : 0) : k === "exemplos" ? 1 : k === "exercicios" ? el.querySelectorAll(".exq").length : k === "teste" ? el.querySelectorAll(".qz-i").length : k === "formulas" ? el.querySelectorAll("li").length : 0; });
+    if (k === "missao") return "palpite"; if (k === "brinque") { var nb = 0; els.forEach(function (el) { nb += el.querySelectorAll(".mx-w").length; }); return pl(nb, "missão", "missões"); }
+    if (k === "teste" && els.some(function (el) { return el.matches(".mx-relampago"); })) { var nq = 0; els.forEach(function (el) { nq += el.querySelectorAll(".qz-i").length; }); return "relâmpago" + (nq ? " + " + pl(nq, "questão", "questões") : ""); }
     return k === "teoria" ? (n ? pl(n, "seção", "seções") : "leitura") : k === "exemplos" ? pl(n, "resolvido", "resolvidos") : k === "exercicios" ? pl(n, "exercício") : k === "teste" ? pl(n, "questão", "questões") : pl(n, "item", "itens");
   }
   function auFeito(k) {
     var st = ((LS().aula || {})[aulaK()]) || {}, mat = main.querySelector(".materia");
     if (k === "exercicios") return Object.keys(st.ex || {}).length >= mat.querySelectorAll(".exq").length;
-    if (k === "teste") return window.PT_D && Object.keys(st.qz || {}).length >= window.PT_D.q.length;
+    if (k === "teste") return window.PT_D && (Object.keys(st.qz || {}).length >= window.PT_D.q.length || !!(st.mx && st.mx.rlFim));
+    if (k === "missao") return !!(st.mx && st.mx.pj != null) || !!(st.pv || {}).missao;
+    if (k === "brinque") return !!(window.PT_D && window.PT_D.missao && Object.keys((st.mx || {}).br || {}).length >= (window.PT_D.missao.brinque || []).length) || !!(st.pv || {}).brinque;
     return (st.pv || {})[k] || (k === "teoria" && (st.lido || 0) >= .9);
   }
   function auMostra(i, ini) {
@@ -1025,7 +1053,7 @@
     var bo = document.querySelector("#au-passos button.on"), nvv = document.getElementById("au-passos"); if (bo && nvv && nvv.scrollWidth > nvv.clientWidth) nvv.scrollTo({ left: bo.offsetLeft - nvv.clientWidth / 2 + bo.clientWidth / 2, behavior: ini ? "auto" : "smooth" });
     var sx = document.querySelector('.au-p[data-p="' + i + '"]'); if (sx) { var fl = auFala(k, sx); fl.k = AU_L[i][1]; fl.i = i; fl.ini = !!ini; window.PT_PASSO = fl; try { document.dispatchEvent(new CustomEvent("pt:passo", { detail: fl })); } catch (e) {} }
     if (!ini) { var nv = document.getElementById("au-passos"); scrollTo({ top: nv.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); }
-    var sm = document.querySelector('.au-p[data-p="' + i + '"]'); if (sm) montaSims(sm);
+    var sm = document.querySelector('.au-p[data-p="' + i + '"]'); if (sm) { montaSims(sm); if (window.EN_MISSAO) window.EN_MISSAO.monta(sm); }
   }
   function auProg() { var nv = document.getElementById("au-passos"); if (!nv || !AU_L) return; var d = AU_L.filter(function (p) { return auFeito(p[0]); }).length; nv.style.setProperty("--au", (100 * d / AU_L.length) + "%"); }
   document.addEventListener("keydown", function (ev) {
@@ -1164,10 +1192,11 @@
     main.innerHTML = '<div class="pt-topo"><div><h2>Cursos</h2><p>Cada curso reúne as disciplinas de uma área, do básico ao fim da graduação. Por enquanto a matrícula é liberada pela equipe: R$ 0, sem cartão.</p></div></div><div class="loja">'
       + ORD.map(function (c) {
         var x = C[c], tem = ST.mat[c], min = x.aulas.reduce(function (s, a) { return s + a[1]; }, 0);
-        return '<article class="curso a-' + c + '" id="c-' + c + '">' + capaCurso(c) + '<div class="curso-in"><span class="rot"><i class="dot"></i>' + esc(x.area) + "</span><h3>" + esc(x.nome) + "</h3><p>" + esc(x.desc) + "</p>"
+        return '<article class="curso a-' + c + '" id="c-' + c + '">' + capaCurso(c) + '<div class="curso-in"><span class="rot"><i class="dot"></i>' + esc(x.area) + (c === "observacao" ? " · curso à parte" : "") + "</span><h3>" + esc(x.nome) + "</h3><p>" + esc(x.desc) + "</p>"
           + '<ul class="inclui"><li><b>' + x.modulos.length + "</b>disciplinas</li><li><b>" + x.aulas.length + "</b>aulas</li><li><b>" + Math.round(min / 60) + " h</b>de conteúdo</li><li><b>" + x.livros.length + "</b>livros indicados</li></ul>"
           + '<ol class="curso-discs">' + x.modulos.map(function (m, mi) { return '<li><a href="' + discUrl(c, mi) + '">' + esc(m.t) + "</a><small>" + esc(m.nivel) + "</small></li>"; }).join("") + "</ol>"
-          + '<div class="preco"><div><b>R$ 0</b><small>acesso por convite · cobrança em breve</small></div>'
+          + (c === "observacao" ? '<p class="curso-extra"><b>Curso à parte.</b> Não vem no plano Estudante. Depois de comprado, entra nas suas disciplinas, trilhas e exercícios.</p>' : "")
+          + '<div class="preco"><div><b>' + (c === "observacao" ? "R$ 119/ano" : "R$ 0") + "</b><small>" + (c === "observacao" ? "ou R$ 14,90/mês · na fase de convite, a compra de teste sai por R$ 0" : "acesso por convite · cobrança em breve") + "</small></div>"
           + (tem ? '<span class="comprado">✓ Comprado</span><a class="bt lin" href="' + discUrl(c, 0) + '">Abrir o curso</a>' : '<button class="bt" data-comprar="' + c + '">Comprar (teste)</button>') + "</div></div></article>";
       }).join("") + "</div>";
     if (location.hash) setTimeout(function () { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }, 30);
@@ -1838,15 +1867,15 @@
   var GSVG = '<svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg>';
   function acesso() {
     trilha([["Início", R], ["Entrar e planos"]]);
-    var na = DISC.length, nl = ORD.reduce(function (s, c) { return s + C[c].aulas.length; }, 0), nex = 1386;
+    var na = DISC_TODAS.filter(function (d) { return d.c !== "observacao"; }).length, nl = ORD.reduce(function (s, c) { return s + (c === "observacao" ? 0 : C[c].aulas.length); }, 0), nex = 1386, nAst = C.observacao ? C.observacao.aulas.length : 0;
     var ok = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var li = function (L) { return "<ul>" + L.map(function (t) { return "<li>" + ok + "<span>" + t + "</span></li>"; }).join("") + "</ul>"; };
     var cta = eu ? '<a class="vpill ac-go" href="' + R + '">Ir para a plataforma ' + ICV.seta + "</a>" : '<button class="bt bt-g ac-g" data-entrar>' + GSVG + "Entrar com Google</button>";
-    var h = '<section class="ac-hero"><div class="ac-hero-t"><span class="ac-logo">' + LOGO.h + '</span><p class="vk">Astra Academy · Estrela Negra</p><h1>Física, matemática e astronomia, <em>do básico ao fim da graduação</em></h1>'
+    var h = '<section class="ac-hero"><div class="ac-hero-t"><span class="ac-logo">' + LOGO.h + '</span><p class="vk">Astra Academy · Estrela Negra</p><h1>Física e matemática, <em>do básico ao fim da graduação</em></h1>'
       + "<p>Aulas curtas com texto, exemplo resolvido, exercício com correção na hora e teste rápido. Você entra com a sua conta Google, sem senha nova, e o progresso fica salvo em qualquer aparelho.</p>"
       + '<div class="ac-cta">' + cta + '<a class="vpill lin" href="#planos">Ver planos e valores</a></div>'
       + (eu ? '<p class="ac-eu">Você está conectado como <b>' + esc(eu.displayName || eu.email || "aluno") + "</b>.</p>" : '<p class="ac-eu">Só usamos seu nome e foto para o ranking da turma. Dá para apagar tudo depois.</p>') + "</div>"
-      + '<ul class="ac-n"><li><b>' + na + "</b><span>disciplinas</span></li><li><b>" + nl + "</b><span>aulas</span></li><li><b>" + nex.toLocaleString("pt-BR") + '</b><span>exercícios com correção</span></li><li><b>3</b><span>áreas</span></li></ul></section>';
+      + '<ul class="ac-n"><li><b>' + na + "</b><span>disciplinas</span></li><li><b>" + nl + "</b><span>aulas</span></li><li><b>" + nex.toLocaleString("pt-BR") + '</b><span>exercícios com correção</span></li><li><b>+1</b><span>curso de astronomia à parte</span></li></ul></section>';
     h += '<section class="ac-planos" id="planos"><div class="ac-cab"><div><p class="vk">Planos</p><h2>Escolha como estudar</h2><p>Preços de lançamento. Por enquanto o acesso é por convite e sem cobrança; quando os planos abrirem, quem já estuda aqui garante o valor de lançamento.</p></div>'
       + '<div class="ac-per" role="radiogroup" aria-label="Período"><button role="radio" aria-checked="false" data-acp="m">Mensal</button><button role="radio" aria-checked="true" class="on" data-acp="a">Anual <small>−33%</small></button></div></div>';
     h += '<div class="ac-g">'
@@ -1855,7 +1884,10 @@
       + li(["Todas as " + nl + " aulas e disciplinas", "Todos os exercícios, com gráfico de desempenho", "Simulados, trilhas e plano de estudos", "Laboratório com simuladores", "Certificado por disciplina"]) + '<button class="vpill" data-assinar="estudante">Assinar</button></article>'
       + '<article class="ac-p"><p class="ac-k">Estudante de escola pública</p><p class="ac-v" data-acv="17,45|11,58"><b>R$ <span>11,58</span></b><small>/mês</small></p><p class="ac-s" data-acs="metade do preço, cobrado por mês|R$ 139 por ano, metade do preço">R$ 139 por ano, metade do preço</p>'
       + li(["Tudo do plano Estudante", "Para quem estuda em escola ou universidade pública, ou tem ProUni ou Fies", "Comprovante de matrícula uma vez por ano"]) + '<button class="vpill lin" data-assinar="publica">Pedir o desconto</button></article>'
-      + "</div></section>";
+      + "</div>"
+      + '<article class="ac-p ac-extra"><div><p class="ac-k">Curso à parte</p><h3>Astronomia e Astrofísica</h3><p class="ac-s">' + nAst + ' aulas do céu a olho nu à cosmologia: astronomia de posição, mecânica celeste, estrelas, galáxias e relatividade geral. Compra separada, para somar a qualquer plano.</p></div>'
+      + '<div class="ac-extra-v"><p class="ac-v" data-acv="14,90|9,92"><b>R$ <span>9,92</span></b><small>/mês</small></p><p class="ac-s" data-acs="cobrado por mês|R$ 119 por ano, à vista ou em até 12×">R$ 119 por ano, à vista ou em até 12×</p><a class="vpill lin" href="' + R + 'cursos/#c-observacao">Ver o curso</a></div></article>'
+      + "</section>";
     h += '<section class="ac-esc"><div class="ac-esc-t"><p class="vk">Escolas e cursinhos</p><h2>Assine para os seus alunos</h2><p>A escola compra as vagas e cada aluno entra com o Google da escola ou o próprio. O professor acompanha a turma num painel só.</p>'
       + li(["Painel do professor com turmas, progresso e assuntos fracos", "Listas e simulados montados a partir do banco de exercícios", "Relatório mensal por turma para a coordenação", "Acesso de professores incluso, sem custo extra"]) + "</div>"
       + '<div class="ac-esc-f"><table class="ac-tb"><thead><tr><th>Alunos</th><th>Por aluno / mês</th></tr></thead><tbody>'
@@ -1889,6 +1921,8 @@
     if (souAdm()) { var nv = document.querySelector(".pt-nav"); if (nv && !nv.querySelector(".pt-nav-adm")) { var o = nv.querySelector(".pt-orion"), h = '<span class="pt-nav-g">Administração</span><a class="pt-nav-adm' + (PG === "admin" ? " on" : "") + '" href="' + R + 'admin/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Liberar acessos</a>'; if (o) o.insertAdjacentHTML("beforebegin", h); else nv.insertAdjacentHTML("beforeend", h); } }
     if (PG === "admin") { grid.classList.add("so"); adminPg(); navCelular(); return; }
     if (PG === "aula") grid.classList.remove("so");
+    ajustaAstro();
+    if ((PG === "aula" || PG === "disciplina") && B.getAttribute("data-curso") === "observacao" && !temAstro()) { grid.classList.add("so"); lado.innerHTML = ""; astroVenda(); navCelular(); return; }
     ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, trilhas: trilhas, desempenho: desempenho, questoes: questoes, exercicios: exercicios, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, laboratorio: laboratorio, conquistas: conquistas, glossario: glossario, certificado: certificado, formulario: formulario }[PG] || inicio)();
     navCelular();
   }

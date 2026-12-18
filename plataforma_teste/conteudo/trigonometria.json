@@ -272,7 +272,161 @@
    ],
    "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 1, capítulo sobre trigonometria no triângulo retângulo.",
    "video": "",
-   "id": 154
+   "id": 154,
+   "missao": {
+    "gancho": {
+     "h": "A sombra do prédio",
+     "p": "No meio da tarde, um poste de 2 m faz uma sombra de 3 m. No mesmo instante, um prédio ao lado faz uma sombra de 30 m.",
+     "palpite": {
+      "q": "Qual é a altura do prédio?",
+      "alts": [
+       "20 m",
+       "45 m",
+       "29 m",
+       "Só dá para saber subindo nele"
+      ],
+      "c": 0,
+      "rev": "O Sol bate com o mesmo ângulo nos dois, então os triângulos são semelhantes: altura/sombra é \\(\\frac{2}{3}\\) nos dois. \\(\\frac{2}{3} \\cdot 30 = 20\\) m. Essa razão é a tangente do ângulo do Sol."
+     }
+    },
+    "sabia": "A palavra \"seno\" vem de um erro de tradução: um termo árabe para \"corda\" foi lido como \"dobra\" e virou \"sinus\" em latim.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "Num triângulo retângulo maior, com o mesmo ângulo agudo, a razão cateto oposto/hipotenusa muda.",
+      "v": false,
+      "com": "Os triângulos são semelhantes: todos os lados crescem na mesma proporção, e a razão fica igual."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Um triângulo retângulo tem catetos 3 e 4 e hipotenusa 5. Qual é o seno do ângulo oposto ao cateto 3? (decimal)",
+      "r": 0.6,
+      "tol": 0.001,
+      "com": "\\(\\operatorname{sen}\\theta = \\frac{\\text{oposto}}{\\text{hipotenusa}} = \\frac{3}{5} = 0{,}6\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "pares",
+      "q": "Ligue cada razão ao seu valor.",
+      "pares": [
+       [
+        "\\(\\operatorname{sen} 30^\\circ\\)",
+        "\\(\\frac{1}{2}\\)"
+       ],
+       [
+        "\\(\\cos 30^\\circ\\)",
+        "\\(\\frac{\\sqrt{3}}{2}\\)"
+       ],
+       [
+        "\\(\\operatorname{tg} 45^\\circ\\)",
+        "\\(1\\)"
+       ],
+       [
+        "\\(\\operatorname{tg} 60^\\circ\\)",
+        "\\(\\sqrt{3}\\)"
+       ]
+      ],
+      "com": "Vêm do triângulo equilátero de lado 2 e do quadrado de lado 1."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Você está a 20 m de um prédio e vê o topo sob um ângulo de 45° com o chão. Qual a altura do prédio, em metros? (ignore sua altura)",
+      "r": 20,
+      "com": "\\(\\operatorname{tg} 45^\\circ = \\frac{h}{20} = 1\\), então \\(h = 20\\) m."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "triangulo",
+      "cfg": {
+       "alvo": {
+        "c": 5
+       }
+      },
+      "missao": "Monte um triângulo retângulo com hipotenusa 5.",
+      "dica": "Tente catetos 3 e 4.",
+      "fim": "O famoso 3-4-5. Nele, o seno do ângulo oposto ao 3 é \\(\\frac{3}{5}\\) e o cosseno é \\(\\frac{4}{5}\\)."
+     },
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 60,
+       "ini": 0
+      },
+      "missao": "Gire até o ângulo cujo seno é cerca de 0,866 \\(\\left(\\frac{\\sqrt{3}}{2}\\right)\\).",
+      "dica": "É um dos notáveis.",
+      "fim": "\\(\\operatorname{sen} 60^\\circ = \\frac{\\sqrt{3}}{2} \\approx 0{,}866\\) e \\(\\cos 60^\\circ = 0{,}5\\)."
+     },
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 45,
+       "ini": 0
+      },
+      "missao": "Ache o ângulo agudo em que o seno e o cosseno são iguais.",
+      "fim": "Em 45° os dois catetos são iguais: seno = cosseno \\(\\approx 0{,}707\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Num triângulo retângulo, a hipotenusa é…",
+      "alts": [
+       "o menor lado",
+       "o lado oposto ao ângulo reto",
+       "qualquer um dos catetos"
+      ],
+      "c": 1,
+      "com": "É o maior lado, de frente para o ângulo de 90°."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\cos 60^\\circ = ?\\) (decimal)",
+      "r": 0.5,
+      "tol": 0.001,
+      "com": "\\(\\cos 60^\\circ = \\frac{1}{2}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(\\operatorname{tg}\\theta = \\frac{\\operatorname{sen}\\theta}{\\cos\\theta}\\)",
+      "v": true,
+      "com": "Dividindo seno por cosseno, a hipotenusa se cancela e sobra oposto/adjacente."
+     },
+     {
+      "tipo": "numero",
+      "q": "Uma escada de 6 m faz 30° com o chão. A que altura ela toca a parede, em metros?",
+      "r": 3,
+      "com": "\\(h = 6 \\cdot \\operatorname{sen} 30^\\circ = 6 \\cdot 0{,}5 = 3\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "\\(\\operatorname{sen} 30^\\circ\\)",
+       "\\(\\operatorname{sen} 45^\\circ\\)",
+       "\\(\\operatorname{sen} 60^\\circ\\)",
+       "\\(\\operatorname{tg} 60^\\circ\\)"
+      ],
+      "com": "0,5 · 0,707 · 0,866 · 1,732. A tangente pode passar de 1."
+     },
+     {
+      "tipo": "estima",
+      "q": "Uma rampa sobe 1 m a cada 12 m na horizontal. Quantos metros na horizontal ela precisa para subir 0,5 m?",
+      "min": 0,
+      "max": 15,
+      "passo": 0.5,
+      "r": 6,
+      "tol": 0.5,
+      "un": "m",
+      "com": "Metade da subida, metade da distância: \\(0{,}5 \\cdot 12 = 6\\) m."
+     }
+    ]
+   }
   },
   {
    "t": "Lei dos senos e lei dos cossenos",
@@ -537,7 +691,149 @@
    ],
    "le": "Dante, Matemática: contexto e aplicações, vol. 1, capítulo sobre trigonometria em triângulos quaisquer.",
    "video": "",
-   "id": 155
+   "id": 155,
+   "missao": {
+    "gancho": {
+     "h": "Amigos em caminhos diferentes",
+     "p": "Dois amigos saem da mesma praça. Um anda 3 km por uma rua; o outro, 5 km por outra. O ângulo entre as duas ruas é de 60°.",
+     "palpite": {
+      "q": "Qual a distância entre eles no fim?",
+      "alts": [
+       "8 km",
+       "2 km",
+       "Cerca de 4,4 km",
+       "Cerca de 5,8 km"
+      ],
+      "c": 2,
+      "rev": "Lei dos cossenos: \\(d^2 = 3^2 + 5^2 - 2 \\cdot 3 \\cdot 5 \\cdot \\cos 60^\\circ = 9 + 25 - 15 = 19\\), então \\(d \\approx 4{,}4\\) km. 5,8 km seria Pitágoras, que só vale com 90°."
+     }
+    },
+    "sabia": "No século XIX, a altura do Monte Everest foi calculada sem ninguém subir nele: só medindo ângulos de estações distantes, por triangulação.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Num triângulo qualquer, o maior lado fica de frente para…",
+      "alts": [
+       "o menor ângulo",
+       "o maior ângulo",
+       "o ângulo de 60°"
+      ],
+      "c": 1,
+      "com": "Maior ângulo, maior abertura, maior lado oposto. Ajuda a conferir contas."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Num triângulo, \\(A = 30^\\circ\\) e \\(a = 5\\). Quanto vale \\(2R\\), o diâmetro da circunferência circunscrita?",
+      "r": 10,
+      "com": "\\(\\frac{a}{\\operatorname{sen} A} = 2R\\): \\(\\frac{5}{0{,}5} = 10\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Dois lados medem 5 e 8, com 60° entre eles. Quanto mede o terceiro lado?",
+      "r": 7,
+      "com": "\\(a^2 = 25 + 64 - 2 \\cdot 5 \\cdot 8 \\cdot 0{,}5 = 49\\), então \\(a = 7\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Qual a área de um triângulo com lados 6 e 10 e ângulo de 30° entre eles?",
+      "r": 15,
+      "com": "\\(\\frac{1}{2} \\cdot 6 \\cdot 10 \\cdot \\operatorname{sen} 30^\\circ = 30 \\cdot 0{,}5 = 15\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 120
+      },
+      "missao": "Leve até o ângulo obtuso cujo cosseno é \\(-\\frac{1}{2}\\).",
+      "dica": "Passe de 90°: o cosseno fica negativo.",
+      "fim": "\\(\\cos 120^\\circ = -0{,}5\\). Na lei dos cossenos, o \\(-2bc\\cos A\\) vira \\(+bc\\): o lado oposto cresce."
+     },
+     {
+      "w": "triangulo",
+      "cfg": {
+       "alvo": {
+        "c": 13
+       }
+      },
+      "missao": "Com ângulo de 90°, a lei dos cossenos vira Pitágoras. Monte um triângulo retângulo de hipotenusa 13.",
+      "dica": "Um dos catetos é 5.",
+      "fim": "\\(5^2 + 12^2 = 169 = 13^2\\). O termo \\(-2bc\\cos 90^\\circ\\) é zero."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Você conhece dois lados e o ângulo entre eles. Qual lei usa para achar o terceiro lado?",
+      "alts": [
+       "lei dos senos",
+       "lei dos cossenos",
+       "só Pitágoras"
+      ],
+      "c": 1,
+      "com": "Lado, ângulo, lado: lei dos cossenos."
+     },
+     {
+      "tipo": "vf",
+      "q": "A lei dos senos só vale em triângulos retângulos.",
+      "v": false,
+      "com": "Vale em qualquer triângulo. É justamente para os que não têm ângulo reto."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um triângulo tem ângulos de 50° e 70°. Quanto mede o terceiro ângulo, em graus?",
+      "r": 60,
+      "com": "\\(180 - 50 - 70 = 60\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Num triângulo de lados 3, 5 e 7, quanto vale o cosseno do maior ângulo?",
+      "r": -0.5,
+      "tol": 0.001,
+      "com": "\\(\\cos C = \\frac{9 + 25 - 49}{2 \\cdot 3 \\cdot 5} = \\frac{-15}{30} = -0{,}5\\): o ângulo é 120°."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue o que você sabe à fórmula que resolve.",
+      "pares": [
+       [
+        "dois ângulos e um lado",
+        "\\(\\frac{a}{\\operatorname{sen} A} = \\frac{b}{\\operatorname{sen} B}\\)"
+       ],
+       [
+        "três lados, quero um ângulo",
+        "\\(\\cos A = \\frac{b^2 + c^2 - a^2}{2bc}\\)"
+       ],
+       [
+        "dois lados e o ângulo entre eles, quero o 3º lado",
+        "\\(a^2 = b^2 + c^2 - 2bc\\cos A\\)"
+       ],
+       [
+        "dois lados e o ângulo entre eles, quero a área",
+        "\\(\\frac{1}{2}bc\\operatorname{sen} A\\)"
+       ]
+      ],
+      "com": "Comece perguntando: o ângulo que eu tenho está entre os lados que eu tenho?"
+     },
+     {
+      "tipo": "estima",
+      "q": "Dois barcos saem do mesmo porto em rumos que formam 120°. Um anda 5 km e o outro 3 km. Qual a distância entre eles?",
+      "min": 0,
+      "max": 15,
+      "passo": 0.5,
+      "r": 7,
+      "tol": 0.5,
+      "un": "km",
+      "com": "\\(d^2 = 25 + 9 - 2 \\cdot 5 \\cdot 3 \\cdot (-0{,}5) = 49\\), \\(d = 7\\) km."
+     }
+    ]
+   }
   },
   {
    "t": "Ciclo trigonométrico e radianos",
@@ -813,7 +1109,156 @@
    ],
    "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 3 (Trigonometria), capítulos sobre arcos e a circunferência trigonométrica.",
    "video": "",
-   "id": 156
+   "id": 156,
+   "missao": {
+    "gancho": {
+     "h": "Uma volta do ponteiro",
+     "p": "Em 1 hora, o ponteiro dos minutos dá uma volta completa no relógio da parede.",
+     "palpite": {
+      "q": "Quanto mede essa volta em radianos?",
+      "alts": [
+       "360",
+       "\\(2\\pi \\approx 6{,}28\\)",
+       "60",
+       "1"
+      ],
+      "c": 1,
+      "rev": "Numa volta cabem \\(2\\pi\\) raios ao longo da circunferência, então uma volta é \\(2\\pi\\) rad. Se o ponteiro tem 10 cm, a ponta percorre \\(s = \\theta r = 2\\pi \\cdot 10 \\approx 62{,}8\\) cm."
+     }
+    },
+    "sabia": "Um radiano é o ângulo em que o arco tem o mesmo tamanho do raio: cerca de 57,3°, um pouco menos que um sexto de volta.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Em que quadrante está o ângulo de 200°?",
+      "alts": [
+       "I",
+       "II",
+       "III",
+       "IV"
+      ],
+      "c": 2,
+      "com": "O III quadrante vai de 180° a 270°."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Quantos graus tem \\(\\frac{\\pi}{4}\\) rad?",
+      "r": 45,
+      "com": "\\(\\pi\\) rad = 180°, então \\(\\frac{180}{4} = 45\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Em que quadrante o seno é positivo e o cosseno é negativo?",
+      "alts": [
+       "I",
+       "II",
+       "III",
+       "IV"
+      ],
+      "c": 1,
+      "com": "No II o ponto está em cima (seno +) e à esquerda (cosseno −)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "\\(\\operatorname{sen} 150^\\circ = ?\\) (decimal)",
+      "r": 0.5,
+      "tol": 0.001,
+      "com": "150° é o espelho de 30° no II quadrante, onde o seno é positivo: \\(\\operatorname{sen} 150^\\circ = \\operatorname{sen} 30^\\circ = 0{,}5\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 150
+      },
+      "missao": "O seno de 30° é 0,5. Ache o outro ângulo da primeira volta com seno 0,5.",
+      "dica": "Espelhe 30° no eixo vertical.",
+      "fim": "\\(180^\\circ - 30^\\circ = 150^\\circ\\): mesma altura, cosseno com sinal trocado."
+     },
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 270
+      },
+      "missao": "Leve até \\(\\frac{3\\pi}{2}\\) rad.",
+      "dica": "\\(\\pi\\) rad é meia volta.",
+      "fim": "\\(\\frac{3\\pi}{2}\\) rad = 270°: o ponto fica embaixo, com seno −1 e cosseno 0."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(\\frac{2\\pi}{3}\\) rad em graus:",
+      "r": 120,
+      "com": "\\(\\frac{2 \\cdot 180}{3} = 120\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(\\cos 400^\\circ = \\cos 40^\\circ\\)",
+      "v": true,
+      "com": "400° é uma volta (360°) mais 40°: ângulos côngruos."
+     },
+     {
+      "tipo": "escolha",
+      "q": "\\(\\cos 180^\\circ = ?\\)",
+      "alts": [
+       "0",
+       "1",
+       "−1",
+       "\\(\\frac{1}{2}\\)"
+      ],
+      "c": 2,
+      "com": "Em 180° o ponto é \\((-1, 0)\\): o cosseno é a abscissa."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene no sentido anti-horário, a partir de \\((1, 0)\\).",
+      "itens": [
+       "\\(\\frac{\\pi}{6}\\)",
+       "\\(\\frac{3\\pi}{4}\\)",
+       "\\(\\frac{7\\pi}{6}\\)",
+       "\\(\\frac{5\\pi}{3}\\)"
+      ],
+      "com": "Em graus: 30°, 135°, 210° e 300°."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um pneu de raio 0,3 m gira 10 rad. Quantos metros ele anda?",
+      "r": 3,
+      "com": "\\(s = \\theta r = 10 \\cdot 0{,}3 = 3\\) m."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue radianos e graus.",
+      "pares": [
+       [
+        "\\(\\frac{\\pi}{2}\\)",
+        "\\(90^\\circ\\)"
+       ],
+       [
+        "\\(\\pi\\)",
+        "\\(180^\\circ\\)"
+       ],
+       [
+        "\\(\\frac{3\\pi}{2}\\)",
+        "\\(270^\\circ\\)"
+       ],
+       [
+        "\\(2\\pi\\)",
+        "\\(360^\\circ\\)"
+       ]
+      ],
+      "com": "\\(\\pi\\) rad vale meia volta, 180°."
+     }
+    ]
+   }
   },
   {
    "t": "Funções seno, cosseno e tangente",
@@ -1093,7 +1538,183 @@
    ],
    "le": "Dante, Matemática: contexto e aplicações, vol. 2, capítulo sobre funções trigonométricas.",
    "video": "",
-   "id": 157
+   "id": 157,
+   "missao": {
+    "gancho": {
+     "h": "A roda gigante",
+     "p": "Uma roda gigante tem 20 m de diâmetro. O eixo central fica a 12 m do chão, e ela dá uma volta a cada 4 minutos.",
+     "palpite": {
+      "q": "Quais são a altura máxima e a mínima de uma cabine?",
+      "alts": [
+       "22 m e 2 m",
+       "32 m e 12 m",
+       "20 m e 0 m",
+       "12 m e 2 m"
+      ],
+      "c": 0,
+      "rev": "O raio é 10 m. A cabine oscila 10 m acima e 10 m abaixo do eixo: de 2 m a 22 m. A altura segue \\(h(t) = 12 + 10\\operatorname{sen}\\left(\\frac{\\pi t}{2}\\right)\\), com linha média 12 e amplitude 10."
+     }
+    },
+    "sabia": "O comprimento do dia ao longo do ano segue quase uma senoide. Perto da linha do Equador, a amplitude é tão pequena que o dia tem cerca de 12 horas o ano todo.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "A maré num porto tem um pico às 3h e o pico seguinte às 15h. Qual é o período, em horas?",
+      "r": 12,
+      "com": "Período é a distância entre dois picos seguidos: 15 − 3 = 12 h."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Qual é a imagem de \\(f(x) = \\cos x\\)?",
+      "alts": [
+       "\\(\\mathbb{R}\\)",
+       "\\([0, 1]\\)",
+       "\\([-1, 1]\\)",
+       "\\([-2\\pi, 2\\pi]\\)"
+      ],
+      "c": 2,
+      "com": "O cosseno é a abscissa de um ponto num círculo de raio 1."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Qual é a imagem de \\(f(x) = 3 + 2\\operatorname{sen} x\\)?",
+      "alts": [
+       "\\([1, 5]\\)",
+       "\\([-1, 1]\\)",
+       "\\([3, 5]\\)",
+       "\\([-2, 2]\\)"
+      ],
+      "c": 0,
+      "com": "\\(2\\operatorname{sen} x\\) vai de −2 a 2. Somando 3: de 1 a 5."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Qual é o período de \\(f(x) = \\operatorname{sen}(2x)\\)? Responda em múltiplos de \\(\\pi\\) (para \\(2\\pi\\), digite 2).",
+      "r": 1,
+      "com": "Período \\(= \\frac{2\\pi}{2} = \\pi\\). O 2 dentro faz a onda andar duas vezes mais rápido."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "A tangente existe em \\(x = \\frac{\\pi}{2}\\).",
+      "v": false,
+      "com": "\\(\\cos\\frac{\\pi}{2} = 0\\), e a tangente divide pelo cosseno. Ali há uma assíntota."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "seno",
+       "alvo": {
+        "a": 2,
+        "b": 1,
+        "c": 1
+       },
+       "ini": {
+        "a": 1,
+        "b": 0.5,
+        "c": 0
+       }
+      },
+      "missao": "Monte \\(y = 2\\operatorname{sen}(x) + 1\\): amplitude 2 e linha média 1.",
+      "dica": "a estica para cima e para baixo; c sobe a onda inteira; b muda o período.",
+      "fim": "A onda vai de \\(-1\\) a \\(3\\): imagem \\([1 - 2, 1 + 2]\\)."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "seno",
+       "alvo": {
+        "a": 1,
+        "b": 2,
+        "c": 0
+       },
+       "ini": {
+        "a": 1,
+        "b": 1,
+        "c": 0
+       }
+      },
+      "missao": "Parta de \\(y = \\operatorname{sen} x\\) e deixe o período pela metade.",
+      "fim": "\\(y = \\operatorname{sen}(2x)\\): período \\(\\frac{2\\pi}{2} = \\pi\\). Cabem duas ondas onde antes cabia uma."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Qual é o período da tangente?",
+      "alts": [
+       "\\(\\pi\\)",
+       "\\(2\\pi\\)",
+       "\\(\\frac{\\pi}{2}\\)"
+      ],
+      "c": 0,
+      "com": "Entre duas assíntotas seguidas ela já percorre todos os valores. O padrão se repete a cada \\(\\pi\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(\\cos(-x) = \\cos x\\)",
+      "v": true,
+      "com": "O cosseno é par: o gráfico é simétrico em relação ao eixo y."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual é o maior valor de \\(f(x) = 5 - 3\\cos x\\)?",
+      "r": 8,
+      "com": "O máximo acontece quando \\(\\cos x = -1\\): \\(5 + 3 = 8\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Em \\(f(x) = a + b\\operatorname{sen}(cx + d)\\), ligue cada letra ao seu papel.",
+      "pares": [
+       [
+        "\\(a\\)",
+        "linha média (sobe ou desce)"
+       ],
+       [
+        "\\(b\\)",
+        "amplitude"
+       ],
+       [
+        "\\(c\\)",
+        "muda o período"
+       ],
+       [
+        "\\(d\\)",
+        "desloca para os lados"
+       ]
+      ],
+      "com": "Período \\(= \\frac{2\\pi}{|c|}\\); imagem \\([a - |b|, a + |b|]\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "A maré segue \\(h(t) = 1{,}5 + 1{,}2\\cos\\left(\\frac{\\pi t}{6}\\right)\\), em metros. Qual a altura máxima?",
+      "min": 0,
+      "max": 5,
+      "passo": 0.1,
+      "r": 2.7,
+      "tol": 0.1,
+      "un": "m",
+      "com": "Linha média mais amplitude: \\(1{,}5 + 1{,}2 = 2{,}7\\) m."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene pelo valor do seno, do menor para o maior.",
+      "itens": [
+       "\\(\\frac{3\\pi}{2}\\)",
+       "\\(\\pi\\)",
+       "\\(\\frac{\\pi}{6}\\)",
+       "\\(\\frac{\\pi}{2}\\)"
+      ],
+      "com": "Senos: −1, 0, 0,5 e 1."
+     }
+    ]
+   }
   },
   {
    "t": "Identidades e fórmulas de adição",
@@ -1362,7 +1983,156 @@
    ],
    "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 3 (Trigonometria), capítulo sobre transformações (fórmulas de adição).",
    "video": "",
-   "id": 158
+   "id": 158,
+   "missao": {
+    "gancho": {
+     "h": "O chute mais longo",
+     "p": "Você chuta uma bola sempre com a mesma força. Só muda o ângulo com o chão. Ignore a resistência do ar.",
+     "palpite": {
+      "q": "Com que ângulo a bola vai mais longe?",
+      "alts": [
+       "30°",
+       "45°",
+       "60°",
+       "Quanto mais alto, mais longe"
+      ],
+      "c": 1,
+      "rev": "O alcance é \\(R = \\frac{v^2\\operatorname{sen} 2\\theta}{g}\\), que vem do arco duplo \\(2\\operatorname{sen}\\theta\\cos\\theta\\). O máximo é com \\(\\operatorname{sen} 2\\theta = 1\\): \\(2\\theta = 90^\\circ\\), \\(\\theta = 45^\\circ\\)."
+     }
+    },
+    "sabia": "No século II, o astrônomo Ptolomeu montou uma tabela de cordas que funcionava como uma tabela de senos, calculada com regras equivalentes às fórmulas de soma de arcos.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "\\(\\operatorname{sen} x = 0{,}8\\), com x no I quadrante. Quanto vale \\(\\cos x\\)?",
+      "r": 0.6,
+      "tol": 0.001,
+      "com": "\\(\\cos^2 x = 1 - 0{,}64 = 0{,}36\\), e no I quadrante o cosseno é positivo: 0,6."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "\\(\\frac{1 - \\operatorname{sen}^2 x}{\\cos x}\\) simplifica para…",
+      "alts": [
+       "\\(\\cos x\\)",
+       "\\(\\operatorname{sen} x\\)",
+       "\\(1\\)",
+       "\\(\\operatorname{tg} x\\)"
+      ],
+      "c": 0,
+      "com": "\\(1 - \\operatorname{sen}^2 x = \\cos^2 x\\), e \\(\\frac{\\cos^2 x}{\\cos x} = \\cos x\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "vf",
+      "q": "\\(\\operatorname{sen}(30^\\circ + 60^\\circ) = \\operatorname{sen} 30^\\circ + \\operatorname{sen} 60^\\circ\\)",
+      "v": false,
+      "com": "O lado esquerdo é \\(\\operatorname{sen} 90^\\circ = 1\\); o direito é \\(0{,}5 + 0{,}866 \\approx 1{,}37\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "\\(\\operatorname{sen} x = 0{,}6\\) e \\(\\cos x = 0{,}8\\). Quanto vale \\(\\operatorname{sen} 2x\\)?",
+      "r": 0.96,
+      "tol": 0.001,
+      "com": "\\(2 \\cdot 0{,}6 \\cdot 0{,}8 = 0{,}96\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "seno",
+       "alvo": {
+        "a": 1,
+        "b": 2,
+        "c": 0
+       },
+       "ini": {
+        "a": 2,
+        "b": 1,
+        "c": 0
+       }
+      },
+      "missao": "Use o arco duplo: monte a curva de \\(y = 2\\operatorname{sen}x\\cos x\\).",
+      "dica": "\\(2\\operatorname{sen}x\\cos x = \\operatorname{sen} 2x\\).",
+      "fim": "É \\(\\operatorname{sen}(2x)\\): amplitude 1 e período \\(\\pi\\). O alcance do chute segue essa curva."
+     },
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 75
+      },
+      "missao": "Leve até 75° e compare o seno com \\(\\frac{\\sqrt{6} + \\sqrt{2}}{4} \\approx 0{,}966\\).",
+      "fim": "\\(\\operatorname{sen}(45^\\circ + 30^\\circ) = \\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{3}}{2} + \\frac{\\sqrt{2}}{2}\\cdot\\frac{1}{2} \\approx 0{,}966\\): a fórmula confere."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(\\operatorname{sen}^2 37^\\circ + \\cos^2 37^\\circ = ?\\)",
+      "r": 1,
+      "com": "Relação fundamental: vale 1 para qualquer ângulo."
+     },
+     {
+      "tipo": "escolha",
+      "q": "\\(\\cos 2a\\) é igual a…",
+      "alts": [
+       "\\(2\\cos a\\)",
+       "\\(\\cos^2 a - \\operatorname{sen}^2 a\\)",
+       "\\(\\cos^2 a + \\operatorname{sen}^2 a\\)",
+       "\\(2\\operatorname{sen} a\\cos a\\)"
+      ],
+      "c": 1,
+      "com": "Faça \\(b = a\\) em \\(\\cos(a + b) = \\cos a\\cos b - \\operatorname{sen} a\\operatorname{sen} b\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(1 + \\operatorname{tg}^2 x = \\sec^2 x\\)",
+      "v": true,
+      "com": "Divida \\(\\operatorname{sen}^2 x + \\cos^2 x = 1\\) por \\(\\cos^2 x\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada razão à sua definição.",
+      "pares": [
+       [
+        "\\(\\sec x\\)",
+        "\\(\\frac{1}{\\cos x}\\)"
+       ],
+       [
+        "\\(\\operatorname{cossec} x\\)",
+        "\\(\\frac{1}{\\operatorname{sen} x}\\)"
+       ],
+       [
+        "\\(\\operatorname{cotg} x\\)",
+        "\\(\\frac{\\cos x}{\\operatorname{sen} x}\\)"
+       ]
+      ],
+      "com": "São os inversos de cosseno, seno e tangente."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\cos 75^\\circ \\approx ?\\) (duas casas)",
+      "r": 0.26,
+      "tol": 0.01,
+      "com": "\\(\\cos(45^\\circ + 30^\\circ) = \\frac{\\sqrt{6} - \\sqrt{2}}{4} \\approx 0{,}259\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Uma bola sai a 20 m/s com ângulo de 45° (g = 10 m/s²). Qual o alcance?",
+      "min": 0,
+      "max": 80,
+      "passo": 1,
+      "r": 40,
+      "tol": 2,
+      "un": "m",
+      "com": "\\(R = \\frac{20^2 \\cdot \\operatorname{sen} 90^\\circ}{10} = 40\\) m."
+     }
+    ]
+   }
   },
   {
    "t": "Equações trigonométricas",
@@ -1644,7 +2414,136 @@
    ],
    "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 3 (Trigonometria), capítulo sobre equações trigonométricas.",
    "video": "",
-   "id": 159
+   "id": 159,
+   "missao": {
+    "gancho": {
+     "h": "Quantas respostas?",
+     "p": "Numa equação comum, como \\(2x + 1 = 5\\), há uma resposta. Agora a pergunta é: que ângulos entre 0° e 360° têm seno igual a \\(\\frac{1}{2}\\)?",
+     "palpite": {
+      "q": "Quantos ângulos são?",
+      "alts": [
+       "Um só: 30°",
+       "Dois",
+       "Quatro",
+       "Infinitos"
+      ],
+      "c": 1,
+      "rev": "30° e 150°: os dois pontos do ciclo na altura \\(\\frac{1}{2}\\). Sem limitar o intervalo, seriam infinitos, somando voltas de 360°."
+     }
+    },
+    "sabia": "Na maior parte dos litorais há duas marés altas por dia, separadas por cerca de 12 horas e 25 minutos.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Quantas soluções tem \\(\\operatorname{sen} x = \\frac{1}{2}\\) em \\([0, 4\\pi)\\)?",
+      "r": 4,
+      "com": "Duas por volta, e o intervalo tem duas voltas: \\(\\frac{\\pi}{6}\\), \\(\\frac{5\\pi}{6}\\), \\(\\frac{13\\pi}{6}\\), \\(\\frac{17\\pi}{6}\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Resolva \\(\\operatorname{sen} x = -\\frac{\\sqrt{2}}{2}\\) em \\([0, 2\\pi)\\).",
+      "alts": [
+       "\\(\\frac{\\pi}{4}\\) e \\(\\frac{3\\pi}{4}\\)",
+       "\\(\\frac{5\\pi}{4}\\) e \\(\\frac{7\\pi}{4}\\)",
+       "\\(\\frac{3\\pi}{4}\\) e \\(\\frac{5\\pi}{4}\\)",
+       "sem solução"
+      ],
+      "c": 1,
+      "com": "Referência \\(\\frac{\\pi}{4}\\). Seno negativo: III e IV quadrantes."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Em \\(2\\cos^2 x - 3\\cos x + 1 = 0\\), \\(\\cos x\\) vale 1 ou quanto?",
+      "r": 0.5,
+      "tol": 0.001,
+      "com": "Com \\(y = \\cos x\\): \\(2y^2 - 3y + 1 = 0\\), raízes 1 e \\(\\frac{1}{2}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "A maré \\(h(t) = 1{,}5 + 1{,}2\\cos\\left(\\frac{\\pi t}{6}\\right)\\) marca 2,7 m quantas vezes num dia \\((0 \\le t < 24)\\)?",
+      "r": 2,
+      "com": "2,7 m é o máximo: \\(\\cos = 1\\) em \\(t = 0\\) e \\(t = 12\\). Duas vezes."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 300
+      },
+      "missao": "Ache o ângulo entre 180° e 360° com cosseno 0,5.",
+      "dica": "Cosseno positivo fica à direita: I ou IV quadrante.",
+      "fim": "\\(360^\\circ - 60^\\circ = 300^\\circ\\). Junto com 60°, são as duas soluções de \\(\\cos x = \\frac{1}{2}\\) na primeira volta."
+     },
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 210
+      },
+      "missao": "Ache o ângulo do III quadrante com seno \\(-\\frac{1}{2}\\).",
+      "fim": "\\(180^\\circ + 30^\\circ = 210^\\circ\\). A outra solução de \\(\\operatorname{sen} x = -\\frac{1}{2}\\) é 330°."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Resolva \\(\\operatorname{tg} x = 1\\) em \\([0, 2\\pi)\\).",
+      "alts": [
+       "só \\(\\frac{\\pi}{4}\\)",
+       "\\(\\frac{\\pi}{4}\\) e \\(\\frac{5\\pi}{4}\\)",
+       "\\(\\frac{\\pi}{4}\\) e \\(\\frac{3\\pi}{4}\\)"
+      ],
+      "c": 1,
+      "com": "A tangente repete a cada \\(\\pi\\): \\(\\frac{\\pi}{4} + \\pi = \\frac{5\\pi}{4}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(\\cos x = -1{,}5\\) não tem solução.",
+      "v": true,
+      "com": "O cosseno nunca fica abaixo de −1."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\operatorname{sen} 2x = 1\\), com \\(0^\\circ \\le x < 90^\\circ\\). Quanto vale x, em graus?",
+      "r": 45,
+      "com": "\\(2x = 90^\\circ\\), então \\(x = 45^\\circ\\). Resolva o ângulo inteiro primeiro, depois divida."
+     },
+     {
+      "tipo": "numero",
+      "q": "Quantas soluções tem \\(\\operatorname{sen} x = 0\\) em \\([0, 2\\pi]\\) (com as duas pontas)?",
+      "r": 3,
+      "com": "0, \\(\\pi\\) e \\(2\\pi\\). Intervalo fechado inclui o \\(2\\pi\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para resolver \\(2\\operatorname{sen} x - 1 = 0\\) em \\([0, 2\\pi)\\).",
+      "itens": [
+       "isole: \\(\\operatorname{sen} x = \\frac{1}{2}\\)",
+       "ângulo de referência: \\(\\frac{\\pi}{6}\\)",
+       "simétrico no II quadrante: \\(\\frac{5\\pi}{6}\\)",
+       "confira substituindo na equação"
+      ],
+      "com": "Isolar, achar a referência, usar a simetria, conferir."
+     },
+     {
+      "tipo": "estima",
+      "q": "\\(\\cos x = 0{,}5\\): qual é a solução no IV quadrante, em graus?",
+      "min": 0,
+      "max": 360,
+      "passo": 5,
+      "r": 300,
+      "tol": 5,
+      "un": "°",
+      "com": "\\(360^\\circ - 60^\\circ = 300^\\circ\\)."
+     }
+    ]
+   }
   }
  ]
 }

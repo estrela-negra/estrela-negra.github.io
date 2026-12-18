@@ -273,7 +273,165 @@
    ],
    "le": "Dante, L. R. Teláris Matemática, 8º ano, Ática, capítulo sobre potências e notação científica.",
    "video": "",
-   "id": 136
+   "id": 136,
+   "missao": {
+    "gancho": {
+     "h": "A folha que chega à Lua",
+     "p": "Uma folha de papel tem 0,1 mm de espessura. Cada vez que você dobra, a pilha fica com o dobro da espessura. A Lua está a cerca de 384 mil km.",
+     "palpite": {
+      "q": "Quantas dobras seriam precisas, em teoria, para a pilha passar da distância até a Lua?",
+      "alts": [
+       "Umas 42",
+       "Umas 1 000",
+       "Um milhão, pelo menos",
+       "Nunca chegaria"
+      ],
+      "c": 0,
+      "rev": "Depois de n dobras, a pilha mede \\(0{,}1 \\times 2^{n}\\) mm. Como \\(2^{42} \\approx 4{,}4 \\times 10^{12}\\), a pilha teria uns \\(4{,}4 \\times 10^{11}\\) mm, ou seja, 440 mil km. Com 41 dobras seriam só 220 mil km. Na prática, ninguém dobra uma folha comum mais que umas 7 ou 8 vezes, mas a conta mostra a força das potências."
+     }
+    },
+    "sabia": "A luz do Sol leva cerca de 8 minutos e 20 segundos para chegar até nós: \\(1{,}5 \\times 10^{11}\\) m divididos por \\(3 \\times 10^{8}\\) m/s dão 500 s.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "\\(3^{4}\\) = ?",
+      "r": 81,
+      "com": "\\(3 \\cdot 3 \\cdot 3 \\cdot 3 = 81\\). Não é \\(3 \\cdot 4 = 12\\): o expoente conta quantas vezes a base se repete."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "\\(2^{3} \\cdot 2^{5}\\) =",
+      "alts": [
+       "\\(2^{15}\\)",
+       "\\(2^{8}\\)",
+       "\\(4^{8}\\)",
+       "\\(4^{15}\\)"
+      ],
+      "c": 1,
+      "com": "Mesma base: mantém o 2 e soma os expoentes, 3 + 5 = 8."
+     },
+     {
+      "apos": 2,
+      "tipo": "vf",
+      "q": "\\(2^{-3}\\) é um número negativo.",
+      "v": false,
+      "com": "\\(2^{-3} = \\frac{1}{2^{3}} = \\frac{1}{8} = 0{,}125\\): positivo. O sinal do expoente indica inverso, não sinal do número."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "0,00045 em notação científica:",
+      "alts": [
+       "\\(45 \\times 10^{-5}\\)",
+       "\\(4{,}5 \\times 10^{-4}\\)",
+       "\\(4{,}5 \\times 10^{4}\\)",
+       "\\(0{,}45 \\times 10^{-3}\\)"
+      ],
+      "c": 1,
+      "com": "A vírgula anda 4 casas para a direita até 4,5; número pequeno, expoente negativo. \\(45 \\times 10^{-5}\\) vale o mesmo, mas não está na forma \\(1 \\le a \\lt 10\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "potencias",
+      "cfg": {
+       "alvo": 8
+      },
+      "missao": "Leve o expoente até a escala da distância Terra–Lua, cerca de \\(3{,}8 \\times 10^{8}\\) m.",
+      "dica": "Conte quantos zeros tem 380 000 000 depois do primeiro algarismo.",
+      "fim": "A Lua está a uns 384 mil km, \\(3{,}84 \\times 10^{8}\\) m: ordem de grandeza \\(10^{8}\\)."
+     },
+     {
+      "w": "potencias",
+      "cfg": {
+       "alvo": -7
+      },
+      "missao": "Agora desça até o tamanho de um vírus: \\(10^{-7}\\) m.",
+      "fim": "\\(10^{-7}\\) m é um décimo de milionésimo de metro. Expoente negativo é número pequeno, não negativo."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "exp",
+       "alvo": {
+        "a": 1,
+        "b": 2
+       }
+      },
+      "missao": "Faça a sua curva virar \\(y = 2^{x}\\).",
+      "dica": "a = 1 e b = 2.",
+      "fim": "Para a direita, cada passo dobra o valor. Para a esquerda, divide por 2: \\(2^{0} = 1\\), \\(2^{-1} = 0{,}5\\), \\(2^{-2} = 0{,}25\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(10^{3} \\cdot 10^{-5} = 10^{?}\\)",
+      "r": -2,
+      "com": "Soma os expoentes: 3 + (−5) = −2."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(5^{0} = 1\\)",
+      "v": true,
+      "com": "É o degrau da escada entre \\(5^{1} = 5\\) e \\(5^{-1} = \\frac{1}{5}\\): dividindo 5 por 5, dá 1."
+     },
+     {
+      "tipo": "escolha",
+      "q": "\\((-2)^{4}\\) =",
+      "alts": [
+       "−16",
+       "16",
+       "−8",
+       "8"
+      ],
+      "c": 1,
+      "com": "Quatro fatores negativos dão resultado positivo. Cuidado: sem parênteses, \\(-2^{4} = -16\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "\\(10^{-3}\\)",
+       "\\(2^{-1}\\)",
+       "\\(3^{0}\\)",
+       "\\(2^{3}\\)"
+      ],
+      "com": "0,001 · 0,5 · 1 · 8."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada medida à notação científica.",
+      "pares": [
+       [
+        "300 000 000 m/s",
+        "\\(3 \\times 10^{8}\\)"
+       ],
+       [
+        "0,000001 m",
+        "\\(1 \\times 10^{-6}\\)"
+       ],
+       [
+        "6 400 000 m",
+        "\\(6{,}4 \\times 10^{6}\\)"
+       ]
+      ],
+      "com": "Conte as casas que a vírgula anda até sobrar um único algarismo antes dela."
+     },
+     {
+      "tipo": "estima",
+      "q": "Quanto é \\(2^{10}\\), mais ou menos?",
+      "min": 0,
+      "max": 2000,
+      "passo": 10,
+      "r": 1024,
+      "tol": 50,
+      "com": "\\(2^{10} = 1024\\), quase mil. Por isso \\(2^{20}\\) é cerca de um milhão."
+     }
+    ]
+   }
   },
   {
    "t": "Radicais: propriedades e simplificação",
@@ -545,7 +703,175 @@
    ],
    "le": "Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre radicais.",
    "video": "",
-   "id": 137
+   "id": 137,
+   "missao": {
+    "gancho": {
+     "h": "O piso de 2 metros quadrados",
+     "p": "Você quer um piso quadrado com área de exatamente 2 m². Na loja, perguntam: quanto mede o lado?",
+     "palpite": {
+      "q": "Quanto mede o lado do piso?",
+      "alts": [
+       "1 m, a metade de 2",
+       "Cerca de 1,41 m",
+       "2 m",
+       "4 m"
+      ],
+      "c": 1,
+      "rev": "O lado é \\(\\sqrt{2} \\approx 1{,}41\\) m, porque \\(1{,}41^{2} \\approx 1{,}99\\). Com lado 1 m, a área seria só 1 m². A raiz quadrada responde: que número ao quadrado dá 2?"
+     }
+    },
+    "sabia": "\\(\\sqrt{2}\\) é irracional: suas casas decimais nunca terminam nem se repetem em ciclo. Isso já era demonstrado na Grécia antiga.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "\\(\\sqrt[3]{64}\\) = ?",
+      "r": 4,
+      "com": "\\(4^{3} = 4 \\cdot 4 \\cdot 4 = 64\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "vf",
+      "q": "\\(\\sqrt{9 + 16} = \\sqrt{9} + \\sqrt{16}\\)",
+      "v": false,
+      "com": "\\(\\sqrt{25} = 5\\), mas 3 + 4 = 7. A raiz se distribui no produto, nunca na soma."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "\\(\\sqrt{50}\\) simplificada:",
+      "alts": [
+       "\\(25\\sqrt{2}\\)",
+       "\\(5\\sqrt{2}\\)",
+       "\\(2\\sqrt{5}\\)",
+       "\\(10\\sqrt{5}\\)"
+      ],
+      "c": 1,
+      "com": "50 = 25 · 2. O 25 é quadrado perfeito e sai da raiz como 5."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Racionalize \\(\\frac{10}{\\sqrt{5}}\\):",
+      "alts": [
+       "\\(2\\sqrt{5}\\)",
+       "\\(\\frac{\\sqrt{5}}{2}\\)",
+       "\\(10\\sqrt{5}\\)",
+       "2"
+      ],
+      "c": 0,
+      "com": "\\(\\frac{10\\sqrt{5}}{\\sqrt{5} \\cdot \\sqrt{5}} = \\frac{10\\sqrt{5}}{5} = 2\\sqrt{5}\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "triangulo",
+      "cfg": {
+       "alvo": {
+        "a": 1,
+        "b": 1
+       }
+      },
+      "missao": "Monte um triângulo retângulo com os dois catetos iguais a 1 e veja a hipotenusa.",
+      "fim": "\\(c^{2} = 1 + 1 = 2\\), então \\(c = \\sqrt{2} \\approx 1{,}414\\): é a diagonal de um quadrado de lado 1."
+     },
+     {
+      "w": "triangulo",
+      "cfg": {
+       "alvo": {
+        "a": 2,
+        "b": 2
+       }
+      },
+      "missao": "Agora catetos 2 e 2. Quanto deu a hipotenusa?",
+      "fim": "\\(c = \\sqrt{8} = \\sqrt{4 \\cdot 2} = 2\\sqrt{2} \\approx 2{,}83\\): o dobro da anterior. Simplificar raiz é isso."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 5,
+       "passo": 0.01,
+       "marcas": 1,
+       "alvo": 3.16,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até \\(\\sqrt{10}\\), com duas casas decimais.",
+      "dica": "\\(3^{2} = 9\\) e \\(4^{2} = 16\\): fica logo depois do 3.",
+      "fim": "\\(\\sqrt{10} \\approx 3{,}16\\), porque \\(3{,}16^{2} \\approx 9{,}99\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(\\sqrt{144}\\) = ?",
+      "r": 12,
+      "com": "\\(12^{2} = 144\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "\\(\\sqrt{2} \\cdot \\sqrt{8}\\) =",
+      "alts": [
+       "\\(\\sqrt{10}\\)",
+       "4",
+       "16",
+       "\\(2\\sqrt{2}\\)"
+      ],
+      "c": 1,
+      "com": "Junte numa raiz só: \\(\\sqrt{16} = 4\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(\\sqrt{-9}\\) não é um número real.",
+      "v": true,
+      "com": "Nenhum número real elevado ao quadrado dá negativo."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "\\(\\sqrt{5}\\)",
+       "\\(\\sqrt{8}\\)",
+       "3",
+       "\\(2\\sqrt{3}\\)"
+      ],
+      "com": "Compare os quadrados: 5 · 8 · 9 · 12."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada raiz à forma simplificada.",
+      "pares": [
+       [
+        "\\(\\sqrt{12}\\)",
+        "\\(2\\sqrt{3}\\)"
+       ],
+       [
+        "\\(\\sqrt{18}\\)",
+        "\\(3\\sqrt{2}\\)"
+       ],
+       [
+        "\\(\\sqrt{20}\\)",
+        "\\(2\\sqrt{5}\\)"
+       ],
+       [
+        "\\(\\sqrt{75}\\)",
+        "\\(5\\sqrt{3}\\)"
+       ]
+      ],
+      "com": "Procure o maior quadrado perfeito que divide: 4, 9, 4 e 25."
+     },
+     {
+      "tipo": "estima",
+      "q": "Onde fica \\(\\sqrt{30}\\)?",
+      "min": 0,
+      "max": 10,
+      "passo": 0.1,
+      "r": 5.48,
+      "tol": 0.3,
+      "com": "\\(5^{2} = 25\\) e \\(6^{2} = 36\\): entre 5 e 6, um pouco antes da metade (≈ 5,48)."
+     }
+    ]
+   }
   },
   {
    "t": "Equação do 2º grau e fórmula de Bhaskara",
@@ -815,7 +1141,163 @@
    ],
    "le": "Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre equações do 2º grau.",
    "video": "",
-   "id": 138
+   "id": 138,
+   "missao": {
+    "gancho": {
+     "h": "Um número, duas respostas",
+     "p": "Pensei num número e elevei ao quadrado. Deu 9. Você consegue dizer em que número eu pensei?",
+     "palpite": {
+      "q": "Em que número eu pensei?",
+      "alts": [
+       "Só no 3",
+       "No 3 ou no −3",
+       "Só no −3",
+       "No 4,5"
+      ],
+      "c": 1,
+      "rev": "\\(x^{2} = 9\\) tem duas soluções: \\(3^{2} = 9\\) e \\((-3)^{2} = 9\\). Equações do 2º grau podem ter duas raízes, uma ou nenhuma, e quem avisa é o \\(\\Delta\\)."
+     }
+    },
+    "sabia": "Só no Brasil a fórmula leva o nome de Bhaskara, matemático indiano do século XII. Em outros países ela é chamada simplesmente de fórmula quadrática.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Escreva \\(2x^{2} - 7 = 3x\\) na forma \\(ax^{2} + bx + c = 0\\). Quem são a, b e c?",
+      "alts": [
+       "a = 2, b = −3, c = −7",
+       "a = 2, b = 3, c = −7",
+       "a = 2, b = −7, c = 3",
+       "a = 2, b = −3, c = 7"
+      ],
+      "c": 0,
+      "com": "Passe o 3x para a esquerda: \\(2x^{2} - 3x - 7 = 0\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Soluções de \\(x^{2} - 5x = 0\\):",
+      "alts": [
+       "só x = 5",
+       "x = 0 ou x = 5",
+       "x = ±5",
+       "x = −5"
+      ],
+      "c": 1,
+      "com": "\\(x(x - 5) = 0\\): um dos fatores é zero. Dividir tudo por x faria você perder a raiz 0."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Qual é a maior raiz de \\(x^{2} - 6x + 8 = 0\\)?",
+      "r": 4,
+      "com": "\\(\\Delta = 36 - 32 = 4\\); \\(x = \\frac{6 \\pm 2}{2}\\): 4 ou 2."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Quantas raízes reais tem \\(x^{2} + 2x + 5 = 0\\)?",
+      "alts": [
+       "duas",
+       "uma",
+       "nenhuma"
+      ],
+      "c": 2,
+      "com": "\\(\\Delta = 4 - 20 = -16 \\lt 0\\): a parábola não toca o eixo x."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": 1,
+        "b": -4,
+        "c": 3
+       }
+      },
+      "missao": "Encaixe a sua parábola em \\(y = x^{2} - 4x + 3\\) e veja onde ela corta o eixo x.",
+      "dica": "a = 1, b = −4, c = 3.",
+      "fim": "Ela corta o eixo x em 1 e em 3, as raízes de \\(x^{2} - 4x + 3 = 0\\). Aqui \\(\\Delta = 4 \\gt 0\\): dois cortes."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": 1,
+        "b": 2,
+        "c": 1
+       }
+      },
+      "missao": "Agora uma com \\(\\Delta = 0\\): \\(y = x^{2} + 2x + 1\\).",
+      "fim": "A parábola só encosta no eixo x em −1: raiz dupla, porque \\(x^{2} + 2x + 1 = (x + 1)^{2}\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Quanto vale \\(\\Delta\\) em \\(x^{2} - 4x + 4 = 0\\)?",
+      "r": 0,
+      "com": "\\(16 - 16 = 0\\): uma raiz só, x = 2."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Raízes de \\(x^{2} - 16 = 0\\):",
+      "alts": [
+       "x = 4",
+       "x = ±4",
+       "x = ±8",
+       "x = 16"
+      ],
+      "c": 1,
+      "com": "\\(x^{2} = 16\\): 4 e −4. Não esqueça o negativo."
+     },
+     {
+      "tipo": "vf",
+      "q": "As raízes de \\(3x^{2} - 12 = 0\\) são 2 e −2.",
+      "v": true,
+      "com": "\\(3x^{2} = 12\\), \\(x^{2} = 4\\), \\(x = \\pm 2\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos de Bhaskara:",
+      "itens": [
+       "identificar a, b e c",
+       "calcular \\(\\Delta = b^{2} - 4ac\\)",
+       "tirar \\(\\sqrt{\\Delta}\\)",
+       "calcular \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\)"
+      ],
+      "com": "Primeiro os coeficientes, depois o discriminante, por fim a fórmula."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual é a menor raiz de \\(x^{2} + x - 12 = 0\\)?",
+      "r": -4,
+      "com": "\\(\\Delta = 1 + 48 = 49\\); \\(x = \\frac{-1 \\pm 7}{2}\\): 3 ou −4."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue o \\(\\Delta\\) ao que ele avisa.",
+      "pares": [
+       [
+        "\\(\\Delta = 25\\)",
+        "duas raízes reais diferentes"
+       ],
+       [
+        "\\(\\Delta = 0\\)",
+        "uma raiz (dupla)"
+       ],
+       [
+        "\\(\\Delta = -9\\)",
+        "nenhuma raiz real"
+       ]
+      ],
+      "com": "Positivo: dois cortes no eixo x. Zero: um toque. Negativo: nenhum."
+     }
+    ]
+   }
   },
   {
    "t": "Soma e produto das raízes",
@@ -1086,7 +1568,151 @@
    ],
    "le": "Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 9º ano, Atual, capítulo sobre equação do 2º grau (relações entre coeficientes e raízes).",
    "video": "",
-   "id": 139
+   "id": 139,
+   "missao": {
+    "gancho": {
+     "h": "Dois números misteriosos",
+     "p": "Dois números somam 10. Multiplicados, dão 21. Dá para descobrir quais são sem fórmula nenhuma?",
+     "palpite": {
+      "q": "Quais são os dois números?",
+      "alts": [
+       "5 e 5",
+       "3 e 7",
+       "2 e 8",
+       "1 e 9"
+      ],
+      "c": 1,
+      "rev": "3 + 7 = 10 e 3 · 7 = 21. Eles são as raízes de \\(x^{2} - 10x + 21 = 0\\). O 5 e 5 soma 10, mas o produto dá 25."
+     }
+    },
+    "sabia": "As relações entre coeficientes e raízes levam o nome de François Viète, matemático francês do século XVI, um dos primeiros a usar letras para representar números nas equações.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Em \\(2x^{2} - 8x + 6 = 0\\), a soma e o produto das raízes são:",
+      "alts": [
+       "S = 4 e P = 3",
+       "S = −4 e P = 3",
+       "S = 8 e P = 6",
+       "S = 4 e P = 6"
+      ],
+      "c": 0,
+      "com": "\\(S = -\\frac{b}{a} = \\frac{8}{2} = 4\\) e \\(P = \\frac{c}{a} = \\frac{6}{2} = 3\\). Não esqueça de dividir por a."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Resolva de cabeça \\(x^{2} - 9x + 20 = 0\\). Qual é a maior raiz?",
+      "r": 5,
+      "com": "Soma 9 e produto 20: 4 e 5."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Qual equação tem raízes 2 e −3?",
+      "alts": [
+       "\\(x^{2} - x - 6 = 0\\)",
+       "\\(x^{2} + x - 6 = 0\\)",
+       "\\(x^{2} + x + 6 = 0\\)",
+       "\\(x^{2} - 5x + 6 = 0\\)"
+      ],
+      "c": 1,
+      "com": "S = −1 e P = −6, então \\(x^{2} - (-1)x + (-6) = x^{2} + x - 6\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Em \\(x^{2} - 6x + 4 = 0\\), quanto vale \\(x_1^{2} + x_2^{2}\\)?",
+      "r": 28,
+      "com": "\\(S^{2} - 2P = 36 - 8 = 28\\), sem achar as raízes."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "arranjo",
+      "cfg": {
+       "prod": 12,
+       "jeitos": 3,
+       "max": 12
+      },
+      "missao": "Ache os 3 jeitos de formar 12 como linhas × colunas.",
+      "dica": "1 × 12 já vale. Faltam dois.",
+      "fim": "Os pares de produto 12 são 1 e 12, 2 e 6, 3 e 4. Para \\(x^{2} - 7x + 12 = 0\\), o par que soma 7 é 3 e 4."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": 1,
+        "b": -1,
+        "c": -2
+       }
+      },
+      "missao": "Monte a parábola \\(y = x^{2} - x - 2\\): raízes com soma 1 e produto −2.",
+      "fim": "Ela corta o eixo x em −1 e 2: soma 1, produto −2. Com a = 1, o c é o produto e o b é a soma com o sinal trocado."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Soma das raízes de \\(x^{2} - 11x + 30 = 0\\)?",
+      "r": 11,
+      "com": "\\(S = -\\frac{b}{a} = 11\\). As raízes são 5 e 6."
+     },
+     {
+      "tipo": "numero",
+      "q": "Produto das raízes de \\(3x^{2} + 5x - 12 = 0\\)?",
+      "r": -4,
+      "com": "\\(P = \\frac{c}{a} = \\frac{-12}{3} = -4\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "As raízes de \\(x^{2} + 7x + 10 = 0\\) são 2 e 5.",
+      "v": false,
+      "com": "A soma é −7, então as raízes são −2 e −5. Produto positivo e soma negativa: as duas negativas."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Raízes de \\(x^{2} - x - 12 = 0\\):",
+      "alts": [
+       "4 e −3",
+       "−4 e 3",
+       "6 e −2",
+       "3 e 4"
+      ],
+      "c": 0,
+      "com": "Soma 1 e produto −12: sinais contrários, o maior é positivo."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue a equação às raízes.",
+      "pares": [
+       [
+        "\\(x^{2} - 5x + 6 = 0\\)",
+        "2 e 3"
+       ],
+       [
+        "\\(x^{2} + 5x + 6 = 0\\)",
+        "−2 e −3"
+       ],
+       [
+        "\\(x^{2} - x - 6 = 0\\)",
+        "3 e −2"
+       ]
+      ],
+      "com": "Em cada uma, procure soma = −b e produto = c."
+     },
+     {
+      "tipo": "numero",
+      "q": "Em \\(x^{2} - 5x + 2 = 0\\), quanto vale \\(\\frac{1}{x_1} + \\frac{1}{x_2}\\)? (decimal)",
+      "r": 2.5,
+      "tol": 0.001,
+      "com": "\\(\\frac{S}{P} = \\frac{5}{2} = 2{,}5\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Problemas com equação do 2º grau",
@@ -1354,7 +1980,173 @@
    ],
    "le": "Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre equações do 2º grau (problemas).",
    "video": "",
-   "id": 140
+   "id": 140,
+   "missao": {
+    "gancho": {
+     "h": "Quanto tempo a bola fica no ar",
+     "p": "Você chuta uma bola para cima a 20 m/s. A altura dela é \\(h = 20t - 5t^{2}\\) metros, com t em segundos.",
+     "palpite": {
+      "q": "Depois de quanto tempo ela volta ao chão?",
+      "alts": [
+       "2 segundos",
+       "4 segundos",
+       "10 segundos",
+       "20 segundos"
+      ],
+      "c": 1,
+      "rev": "No chão, \\(20t - 5t^{2} = 0\\), ou \\(5t(4 - t) = 0\\): t = 0 (o chute) ou t = 4 s. Em 2 s ela está só no ponto mais alto, a 20 m."
+     }
+    },
+    "sabia": "Problemas que hoje viram equação do 2º grau já eram resolvidos na Babilônia há quase 4 mil anos, em tabletes de argila, com as regras escritas em palavras.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "“O quadrado de um número, menos o triplo dele, é 10.” Qual equação traduz isso?",
+      "alts": [
+       "\\(x^{2} - 3x = 10\\)",
+       "\\((x - 3)^{2} = 10\\)",
+       "\\(2x - 3x = 10\\)",
+       "\\(x^{2} - 3 = 10\\)"
+      ],
+      "c": 0,
+      "com": "O quadrado do número é \\(x^{2}\\); o triplo é 3x."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Um terreno retangular tem comprimento 4 m maior que a largura e área de 60 m². Quanto mede a largura (m)?",
+      "r": 6,
+      "com": "\\(x(x + 4) = 60\\): \\(x^{2} + 4x - 60 = 0\\), raízes 6 e −10. Largura 6 m, comprimento 10 m."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Dois inteiros positivos consecutivos têm produto 56. Qual é o menor?",
+      "r": 7,
+      "com": "\\(n(n + 1) = 56\\): \\(n^{2} + n - 56 = 0\\), n = 7 (e 7 · 8 = 56)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Com \\(h(t) = 20t - 5t^{2}\\), em que instante (s) a bola chega a 20 m de altura?",
+      "r": 2,
+      "com": "\\(5t^{2} - 20t + 20 = 0\\), ou \\(t^{2} - 4t + 4 = 0\\): \\(\\Delta = 0\\), t = 2. Ela passa por 20 m uma vez só, no topo."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "retangulo",
+      "cfg": {
+       "alvo": {
+        "area": 24,
+        "perim": 20
+       },
+       "max": 10
+      },
+      "missao": "Monte um retângulo com área 24 e perímetro 20.",
+      "dica": "Largura + altura = 10 e largura × altura = 24.",
+      "fim": "4 por 6. Os lados são as raízes de \\(x^{2} - 10x + 24 = 0\\): soma 10, produto 24."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": -5,
+        "b": 20,
+        "c": 0
+       },
+       "faixas": {
+        "a": [
+         -10,
+         0,
+         1
+        ],
+        "b": [
+         0,
+         30,
+         2
+        ],
+        "c": [
+         -5,
+         5,
+         0.5
+        ]
+       },
+       "ini": {
+        "a": -1,
+        "b": 10
+       },
+       "xr": [
+        0,
+        5
+       ],
+       "yr": [
+        0,
+        25
+       ]
+      },
+      "missao": "Desenhe a trajetória da bola: \\(h = 20t - 5t^{2}\\) (a = −5, b = 20, c = 0).",
+      "fim": "A curva sai do chão em t = 0, chega a 20 m em t = 2 s e volta ao chão em t = 4 s."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "“A soma de um número com o seu quadrado é 12.” O número pode ser:",
+      "alts": [
+       "3 ou −4",
+       "4 ou −3",
+       "só 3",
+       "6 ou −2"
+      ],
+      "c": 0,
+      "com": "\\(x^{2} + x - 12 = 0\\): soma −1 e produto −12, raízes 3 e −4."
+     },
+     {
+      "tipo": "numero",
+      "q": "O lado de um quadrado aumentou 3 cm e a área passou a 64 cm². Qual era o lado (cm)?",
+      "r": 5,
+      "com": "\\((x + 3)^{2} = 64\\): x + 3 = 8, x = 5. A raiz −11 não serve."
+     },
+     {
+      "tipo": "vf",
+      "q": "Num problema de medida, uma raiz negativa da equação deve ser descartada.",
+      "v": true,
+      "com": "Comprimento, área e tempo depois do chute não podem ser negativos. Sempre confira a resposta no texto."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene o roteiro para resolver um problema:",
+      "itens": [
+       "descobrir o que é pedido",
+       "dar nome à incógnita",
+       "montar a equação",
+       "resolver",
+       "conferir no texto"
+      ],
+      "com": "Traduzir vem antes de calcular; conferir é o que separa a resposta certa da raiz que não serve."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um grupo ia dividir R$ 120 igualmente. Duas pessoas desistiram e cada uma das outras pagou R$ 5 a mais. Quantas pessoas havia no início?",
+      "r": 8,
+      "com": "\\(\\frac{120}{n - 2} - \\frac{120}{n} = 5\\) dá \\(n^{2} - 2n - 48 = 0\\), n = 8. Confira: 120 ÷ 8 = 15 e 120 ÷ 6 = 20."
+     },
+     {
+      "tipo": "estima",
+      "q": "Com \\(h = 20t - 5t^{2}\\), qual a altura máxima da bola (m)?",
+      "min": 0,
+      "max": 40,
+      "passo": 1,
+      "r": 20,
+      "tol": 2,
+      "un": "m",
+      "com": "O topo fica no meio das raízes 0 e 4: t = 2 s e h = 40 − 20 = 20 m."
+     }
+    ]
+   }
   },
   {
    "t": "Noções de função: tabelas e gráficos",
@@ -1626,7 +2418,167 @@
    ],
    "le": "Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre noções de função.",
    "video": "",
-   "id": 141
+   "id": 141,
+   "missao": {
+    "gancho": {
+     "h": "O dobro da corrida, o dobro do preço?",
+     "p": "O táxi da sua cidade cobra uma bandeirada fixa mais um valor por quilômetro. Uma corrida de 2 km custou R$ 10 e uma de 4 km custou R$ 15.",
+     "palpite": {
+      "q": "Quanto custa uma corrida de 8 km?",
+      "alts": [
+       "R$ 30, o dobro de 4 km",
+       "R$ 25",
+       "R$ 20",
+       "R$ 35"
+      ],
+      "c": 1,
+      "rev": "Cada 2 km a mais somam R$ 5: são R$ 2,50 por km e R$ 5 de bandeirada. Então \\(f(8) = 5 + 2{,}5 \\cdot 8 = 25\\). Dobrar a distância não dobra o preço, porque a bandeirada não muda."
+     }
+    },
+    "sabia": "A notação \\(f(x)\\) foi popularizada pelo matemático suíço Leonhard Euler, no século XVIII.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "No táxi, qual é a variável dependente?",
+      "alts": [
+       "a distância",
+       "o preço",
+       "a bandeirada",
+       "a velocidade"
+      ],
+      "c": 1,
+      "com": "Você escolhe a distância; o preço depende dela."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Se \\(f(x) = 3x - 4\\), quanto vale \\(f(5)\\)?",
+      "r": 11,
+      "com": "Troque x por 5: 15 − 4 = 11."
+     },
+     {
+      "apos": 2,
+      "tipo": "vf",
+      "q": "Os pontos (2, 10) e (10, 2) são o mesmo ponto.",
+      "v": false,
+      "com": "A ordem importa: primeiro x (horizontal), depois y (vertical)."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Num gráfico, a temperatura cresce das 6 h às 15 h e depois cai. Às 15 h ela é:",
+      "alts": [
+       "a mínima do dia",
+       "a máxima do dia",
+       "zero",
+       "igual à das 6 h"
+      ],
+      "c": 1,
+      "com": "Onde o gráfico para de subir e começa a descer fica o ponto mais alto."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         5
+        ]
+       ],
+       "lim": 5
+      },
+      "missao": "Marque os pontos de \\(y = 2x + 1\\) para x = 0, 1 e 2.",
+      "dica": "Para x = 1: y = 2 · 1 + 1 = 3.",
+      "fim": "Os três ficam alinhados: a saída cresce sempre 2 a cada passo de x."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 2,
+        "b": 1
+       }
+      },
+      "missao": "Ajuste a reta para passar pelos mesmos pontos: \\(y = 2x + 1\\).",
+      "fim": "a é quanto y sobe a cada passo de x; b é onde a reta corta o eixo y."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Se \\(f(x) = x^{2} - 1\\), quanto vale \\(f(-3)\\)?",
+      "r": 8,
+      "com": "\\((-3)^{2} - 1 = 9 - 1 = 8\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Um pacote de internet custa R$ 2 por dia. O gasto y em x dias é:",
+      "alts": [
+       "\\(y = 2 + x\\)",
+       "\\(y = 2x\\)",
+       "\\(y = x^{2}\\)",
+       "\\(y = \\frac{x}{2}\\)"
+      ],
+      "c": 1,
+      "com": "Cada dia soma R$ 2: em x dias, 2x."
+     },
+     {
+      "tipo": "vf",
+      "q": "Numa função, cada valor de x tem um único valor de y.",
+      "v": true,
+      "com": "Uma corrida de 4 km não pode ter dois preços diferentes: é isso que faz o preço ser função da distância."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue a tabela à lei de formação.",
+      "pares": [
+       [
+        "x = 1, 2, 3 → y = 3, 6, 9",
+        "\\(y = 3x\\)"
+       ],
+       [
+        "x = 1, 2, 3 → y = 4, 5, 6",
+        "\\(y = x + 3\\)"
+       ],
+       [
+        "x = 1, 2, 3 → y = 1, 4, 9",
+        "\\(y = x^{2}\\)"
+       ]
+      ],
+      "com": "Teste cada lei com x = 2."
+     },
+     {
+      "tipo": "numero",
+      "q": "Com \\(f(x) = 5 + 2{,}5x\\), quantos km dá para andar de táxi com R$ 40?",
+      "r": 14,
+      "un": "km",
+      "com": "\\(5 + 2{,}5x = 40\\): \\(2{,}5x = 35\\), x = 14."
+     },
+     {
+      "tipo": "estima",
+      "q": "Um celular gasta 12% de bateria por hora de vídeo. Começando em 100%, em quantas horas chega a 40%?",
+      "min": 0,
+      "max": 10,
+      "passo": 0.5,
+      "r": 5,
+      "tol": 0.5,
+      "un": "h",
+      "com": "\\(100 - 12x = 40\\): x = 5 horas."
+     }
+    ]
+   }
   }
  ]
 }

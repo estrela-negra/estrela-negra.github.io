@@ -273,7 +273,145 @@
      "leg": "O fator γ fica perto de 1 até cerca de metade da velocidade da luz e dispara quando v se aproxima de c."
     }
    ],
-   "id": 150
+   "id": 150,
+   "missao": {
+    "gancho": {
+     "h": "O farol da nave",
+     "p": "Uma nave passa pela Terra a metade da velocidade da luz e acende o farol para a frente. Um astronauta parado numa estação espacial mede a velocidade da luz desse farol.",
+     "palpite": {
+      "q": "Que velocidade ele mede?",
+      "alts": [
+       "\\(1{,}5c\\): a da nave mais a da luz",
+       "\\(c\\), exatamente a velocidade da luz",
+       "\\(0{,}5c\\)"
+      ],
+      "c": 1,
+      "rev": "Esse é o segundo postulado de Einstein: a velocidade da luz no vácuo é a mesma para todos os observadores. Somar velocidades funciona para trens e bolas, mas não para a luz. Para isso dar certo, tempo e espaço é que precisam mudar."
+     }
+    },
+    "sabia": "Sem as correções da relatividade, os relógios dos satélites de GPS se desajustariam e a localização do seu celular erraria vários quilômetros por dia.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "Com motores potentes o bastante, uma nave poderia chegar à velocidade da luz.",
+      "v": false,
+      "com": "Nenhum corpo com massa alcança \\(c\\). Ela é o limite de velocidade do Universo."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Qual o fator de Lorentz \\(\\gamma\\) para uma nave a \\(0{,}6c\\)?",
+      "r": 1.25,
+      "tol": 0.01,
+      "com": "\\(\\gamma = \\frac{1}{\\sqrt{1 - 0{,}36}} = \\frac{1}{0{,}8} = 1{,}25\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Uma nave mede 100 m parada. Passando a \\(0{,}6c\\), quanto ela mede para quem a vê passar?",
+      "r": 80,
+      "un": "m",
+      "com": "\\(L = \\frac{L_0}{\\gamma} = \\frac{100}{1{,}25} = 80\\,\\mathrm{m}\\), só na direção do movimento."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Quanta energia de repouso há em 1 grama de matéria? (\\(c = 3 \\times 10^{8}\\,\\mathrm{m/s}\\))",
+      "alts": [
+       "\\(3 \\times 10^{5}\\,\\mathrm{J}\\)",
+       "\\(9 \\times 10^{13}\\,\\mathrm{J}\\)",
+       "\\(9 \\times 10^{16}\\,\\mathrm{J}\\)",
+       "\\(3 \\times 10^{8}\\,\\mathrm{J}\\)"
+      ],
+      "c": 1,
+      "com": "\\(E = 10^{-3} \\times (3 \\times 10^{8})^2 = 9 \\times 10^{13}\\,\\mathrm{J}\\). Cuidado: a massa vai em quilogramas."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 12,
+       "passo": 0.5,
+       "marcas": 1,
+       "alvo": 10,
+       "ini": 6,
+       "un": " anos"
+      },
+      "missao": "Uma astronauta viaja 6 anos, no relógio dela, a \\(0{,}8c\\) (\\(\\gamma = \\frac{5}{3}\\)). Leve o ponto até quanto tempo passou na Terra.",
+      "dica": "\\(\\Delta t = \\gamma\\,\\Delta t_0\\).",
+      "fim": "\\(6 \\times \\frac{5}{3} = 10\\) anos. Ela volta 4 anos mais jovem que a irmã gêmea que ficou."
+     },
+     {
+      "w": "potencias",
+      "cfg": {
+       "alvo": 8
+      },
+      "missao": "Em 1 segundo a luz anda \\(3 \\times 10^{8}\\,\\mathrm{m}\\). Leve a escala até essa ordem de grandeza.",
+      "dica": "O expoente é 8.",
+      "fim": "É a ordem da distância Terra–Lua. Nenhuma nave nossa chega perto disso: a sonda mais rápida já feita anda menos de 0,1% de \\(c\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Quanto vale \\(\\gamma\\) a \\(0{,}8c\\), aproximadamente?",
+      "alts": [
+       "0,6",
+       "1,25",
+       "1,67",
+       "0,8"
+      ],
+      "c": 2,
+      "com": "\\(\\frac{1}{\\sqrt{1 - 0{,}64}} = \\frac{1}{0{,}6} \\approx 1{,}67\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "A contração do comprimento também acontece nas direções perpendiculares ao movimento.",
+      "v": false,
+      "com": "Só na direção do movimento. A altura e a largura da nave não mudam."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um múon vive \\(2{,}2\\,\\mu\\mathrm{s}\\) em repouso. Com \\(\\gamma = 10\\), quanto tempo ele vive para quem está no solo, em \\(\\mu\\mathrm{s}\\)?",
+      "r": 22,
+      "un": "μs",
+      "com": "\\(10 \\times 2{,}2 = 22\\,\\mu\\mathrm{s}\\): tempo de sobra para chegar ao chão."
+     },
+     {
+      "tipo": "escolha",
+      "q": "O tempo próprio é o medido…",
+      "alts": [
+       "por um relógio que acompanha o evento",
+       "por quem vê o evento passar",
+       "pelo relógio mais rápido",
+       "no referencial da Terra, sempre"
+      ],
+      "c": 0,
+      "com": "Ele é sempre o menor dos tempos medidos: \\(\\Delta t = \\gamma\\,\\Delta t_0\\) com \\(\\gamma \\geq 1\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene do menor para o maior fator \\(\\gamma\\).",
+      "itens": [
+       "nave parada",
+       "\\(0{,}6c\\)",
+       "\\(0{,}8c\\)",
+       "\\(0{,}99c\\)"
+      ],
+      "com": "1 · 1,25 · cerca de 1,67 · cerca de 7,1. Perto de \\(c\\), \\(\\gamma\\) dispara."
+     },
+     {
+      "tipo": "numero",
+      "q": "Quanta energia de repouso há em 2 kg de massa? Responda em unidades de \\(10^{17}\\,\\mathrm{J}\\).",
+      "r": 1.8,
+      "tol": 0.01,
+      "com": "\\(2 \\times 9 \\times 10^{16} = 1{,}8 \\times 10^{17}\\,\\mathrm{J}\\)."
+     }
+    ]
+   }
   },
   {
    "t": "O fóton e o efeito fotoelétrico",
@@ -543,7 +681,158 @@
      "leg": "Cada metal dá uma reta de mesma inclinação h; a reta corta o eixo na frequência de corte, abaixo da qual nenhum elétron é emitido."
     }
    ],
-   "id": 151
+   "id": 151,
+   "missao": {
+    "gancho": {
+     "h": "Luz forte, mas inútil",
+     "p": "Num laboratório, um holofote vermelho fortíssimo ilumina uma placa de metal e não arranca nenhum elétron. Uma lanterninha violeta, bem fraca, arranca elétrons na hora.",
+     "palpite": {
+      "q": "Por que a luz fraca venceu?",
+      "alts": [
+       "A luz vermelha é mais lenta",
+       "Cada fóton violeta tem mais energia, porque a frequência é maior",
+       "A luz violeta é, na verdade, mais intensa",
+       "O metal só reage a luz fraca"
+      ],
+      "c": 1,
+      "rev": "A luz chega em pacotes, os fótons, cada um com \\(E = h\\,f\\). Um elétron absorve um fóton por vez. Se a energia de cada fóton não paga a função trabalho do metal, não adianta mandar trilhões deles: é como tentar pular um muro de 2 m com muitos pulos de 1 m."
+     }
+    },
+    "sabia": "Einstein ganhou o Nobel de Física de 1921 pela explicação do efeito fotoelétrico, e não pela relatividade.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "Pela teoria clássica de onda, uma luz mais intensa deveria arrancar elétrons com mais energia.",
+      "v": true,
+      "com": "Era o que se esperava. Os experimentos mostraram outra coisa: a energia depende da frequência."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Qual a energia de um fóton de \\(5 \\times 10^{14}\\,\\mathrm{Hz}\\), em eV? (\\(h = 6{,}63 \\times 10^{-34}\\,\\mathrm{J\\cdot s}\\), \\(1\\,\\mathrm{eV} = 1{,}6 \\times 10^{-19}\\,\\mathrm{J}\\))",
+      "r": 2.07,
+      "tol": 0.05,
+      "un": "eV",
+      "com": "\\(E = 6{,}63 \\times 10^{-34} \\cdot 5 \\times 10^{14} \\approx 3{,}3 \\times 10^{-19}\\,\\mathrm{J} \\approx 2{,}07\\,\\mathrm{eV}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Um fóton de 4 eV atinge o sódio (\\(\\varphi = 2{,}28\\,\\mathrm{eV}\\)). Qual a energia cinética máxima do elétron, em eV?",
+      "r": 1.72,
+      "tol": 0.01,
+      "un": "eV",
+      "com": "\\(E_{c,\\text{máx}} = h\\,f - \\varphi = 4 - 2{,}28 = 1{,}72\\,\\mathrm{eV}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "No experimento da fenda dupla, que forma franjas de interferência, a luz se comporta como…",
+      "alts": [
+       "partícula",
+       "onda",
+       "nenhum dos dois"
+      ],
+      "c": 1,
+      "com": "Interferência é coisa de onda. No efeito fotoelétrico, ela age como partícula: é a dualidade."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 3,
+       "passo": 0.02,
+       "marcas": 0.5,
+       "alvo": 0.72,
+       "ini": 3,
+       "un": " eV"
+      },
+      "missao": "Um fóton de 3 eV atinge o sódio (\\(\\varphi = 2{,}28\\,\\mathrm{eV}\\)). O ponto começa na energia do fóton: leve-o até a energia que sobra para o elétron.",
+      "dica": "Tire a \"taxa de saída\", a função trabalho.",
+      "fim": "\\(3 - 2{,}28 = 0{,}72\\,\\mathrm{eV}\\) de energia cinética máxima."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 1,
+        "b": -2
+       }
+      },
+      "missao": "No eixo x, a energia do fóton (eV); no y, a energia do elétron. Ajuste a reta para um metal de função trabalho 2 eV.",
+      "dica": "\\(E_c = E_{\\text{fóton}} - \\varphi\\): inclinação 1 e o corte do eixo y em \\(-\\varphi\\).",
+      "fim": "A reta só fica positiva depois de 2 eV: abaixo disso, nenhum elétron sai. Trocando o metal, a reta só desliza; a inclinação é a mesma."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Qual a energia de um fóton de \\(10^{15}\\,\\mathrm{Hz}\\)? Responda em unidades de \\(10^{-19}\\,\\mathrm{J}\\). (\\(h = 6{,}6 \\times 10^{-34}\\,\\mathrm{J\\cdot s}\\))",
+      "r": 6.6,
+      "tol": 0.05,
+      "com": "\\(6{,}6 \\times 10^{-34} \\times 10^{15} = 6{,}6 \\times 10^{-19}\\,\\mathrm{J}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Aumentar a intensidade de uma luz que já arranca elétrons arranca mais elétrons, mas não mais rápidos.",
+      "v": true,
+      "com": "Mais fótons, mais elétrons. A energia de cada um continua \\(h\\,f - \\varphi\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "A função trabalho do zinco é cerca de 4,3 eV. Um fóton de 3 eV…",
+      "alts": [
+       "arranca um elétron devagar",
+       "não arranca nenhum elétron",
+       "arranca dois elétrons"
+      ],
+      "c": 1,
+      "com": "3 eV não paga os 4,3 eV de saída, por mais fótons que cheguem."
+     },
+     {
+      "tipo": "escolha",
+      "q": "No gráfico de \\(E_{c,\\text{máx}}\\) contra a frequência, a inclinação da reta vale…",
+      "alts": [
+       "a função trabalho",
+       "a constante de Planck \\(h\\)",
+       "a velocidade da luz",
+       "a carga do elétron"
+      ],
+      "c": 1,
+      "com": "\\(E_c = h\\,f - \\varphi\\): \\(h\\) multiplica \\(f\\). Millikan mediu isso em 1916."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada item ao que ele mostra ou usa.",
+      "pares": [
+       [
+        "Porta automática",
+        "célula fotoelétrica"
+       ],
+       [
+        "Fenda dupla",
+        "comportamento de onda"
+       ],
+       [
+        "Efeito fotoelétrico",
+        "comportamento de partícula"
+       ]
+      ],
+      "com": "Luz e matéria mostram as duas caras, dependendo do experimento."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um fóton de 5 eV atinge um metal de \\(\\varphi = 3\\,\\mathrm{eV}\\). Qual a energia cinética máxima do elétron, em eV?",
+      "r": 2,
+      "un": "eV",
+      "com": "\\(5 - 3 = 2\\,\\mathrm{eV}\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Modelos atômicos e espectros",
@@ -801,7 +1090,161 @@
      "leg": "Espectro de emissão do hidrogênio no visível: só quatro linhas, nas posições previstas pelos saltos entre níveis."
     }
    ],
-   "id": 152
+   "id": 152,
+   "missao": {
+    "gancho": {
+     "h": "O átomo do tamanho de um bairro",
+     "p": "O átomo é cerca de 100 mil vezes maior que o seu núcleo. Imagine o núcleo ampliado até ficar do tamanho de uma bolinha de gude de 1 cm.",
+     "palpite": {
+      "q": "Nessa escala, qual seria o tamanho do átomo inteiro?",
+      "alts": [
+       "10 cm, uma bola de tênis",
+       "10 m, uma sala grande",
+       "1 km, um bairro",
+       "100 km, uma região inteira"
+      ],
+      "c": 2,
+      "rev": "\\(1\\,\\mathrm{cm} \\times 100\\,000 = 100\\,000\\,\\mathrm{cm} = 1\\,\\mathrm{km}\\). O átomo é quase todo espaço vazio, com uma bolinha no centro e elétrons espalhados ao redor. Foi isso que Rutherford descobriu."
+     }
+    },
+    "sabia": "O hélio foi descoberto em 1868 nas linhas do espectro do Sol, quase 30 anos antes de ser encontrado na Terra.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Como ficou conhecido o modelo atômico de Thomson?",
+      "alts": [
+       "Bola de bilhar",
+       "Pudim de passas",
+       "Sistema planetário",
+       "Nuvem de elétrons"
+      ],
+      "c": 1,
+      "com": "Uma massa positiva com elétrons espalhados por dentro, como passas num pudim."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "No experimento de Rutherford, a maioria das partículas alfa atravessou a folha de ouro sem desviar. O que isso mostra?",
+      "alts": [
+       "Que o ouro é transparente",
+       "Que o átomo é quase todo espaço vazio",
+       "Que as alfas não têm carga",
+       "Que o modelo de Thomson estava certo"
+      ],
+      "c": 1,
+      "com": "As poucas que voltaram mostram que a carga positiva está concentrada num núcleo minúsculo."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "No hidrogênio, \\(E_1 = -13{,}6\\,\\mathrm{eV}\\) e \\(E_2 = -3{,}40\\,\\mathrm{eV}\\). Qual a energia do fóton emitido no salto de \\(n = 2\\) para \\(n = 1\\), em eV?",
+      "r": 10.2,
+      "tol": 0.01,
+      "un": "eV",
+      "com": "\\(-3{,}40 - (-13{,}6) = 10{,}2\\,\\mathrm{eV}\\), um fóton ultravioleta."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "Um gás frio atravessado por luz branca absorve exatamente as cores que ele emitiria se estivesse quente.",
+      "v": true,
+      "com": "Por isso as linhas escuras do espectro do Sol revelam que elementos existem lá."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "potencias",
+      "cfg": {
+       "alvo": -10
+      },
+      "missao": "Leve a escala até o tamanho de um átomo.",
+      "dica": "Um décimo de bilionésimo de metro.",
+      "fim": "\\(10^{-10}\\,\\mathrm{m}\\). Agora desça até o núcleo."
+     },
+     {
+      "w": "potencias",
+      "cfg": {
+       "alvo": -15
+      },
+      "missao": "Agora leve a escala até o tamanho do núcleo atômico.",
+      "dica": "Cinco ordens de grandeza abaixo do átomo.",
+      "fim": "\\(10^{-15}\\,\\mathrm{m}\\): \\(10^{5}\\) vezes menor que o átomo, e com quase toda a massa dele."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -14,
+       "max": 0,
+       "passo": 0.1,
+       "marcas": 2,
+       "alvo": -3.4,
+       "ini": -13.6,
+       "un": " eV"
+      },
+      "missao": "O ponto está no estado fundamental do hidrogênio. Leve-o até o nível \\(n = 2\\), usando \\(E_n = -\\frac{13{,}6}{n^2}\\).",
+      "dica": "\\(\\frac{13{,}6}{4}\\), com sinal negativo.",
+      "fim": "\\(-3{,}4\\,\\mathrm{eV}\\). Para subir até aqui o elétron precisa absorver 10,2 eV, nem mais, nem menos."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "ordem",
+      "q": "Ordene os modelos atômicos do mais antigo para o mais recente.",
+      "itens": [
+       "Dalton",
+       "Thomson",
+       "Rutherford",
+       "Bohr"
+      ],
+      "com": "Esfera maciça, pudim de passas, núcleo com elétrons em volta, níveis de energia."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Quanta energia é preciso dar ao elétron do hidrogênio, no estado fundamental, para arrancá-lo do átomo?",
+      "alts": [
+       "1,51 eV",
+       "3,40 eV",
+       "10,2 eV",
+       "13,6 eV"
+      ],
+      "c": 3,
+      "com": "Do nível \\(-13{,}6\\,\\mathrm{eV}\\) até zero, que é o elétron livre."
+     },
+     {
+      "tipo": "numero",
+      "q": "Use \\(E_n = -\\frac{13{,}6}{n^2}\\). Qual a energia do nível \\(n = 3\\), em eV?",
+      "r": -1.51,
+      "tol": 0.01,
+      "un": "eV",
+      "com": "\\(-\\frac{13{,}6}{9} \\approx -1{,}51\\,\\mathrm{eV}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Cada elemento químico tem o seu próprio conjunto de linhas espectrais.",
+      "v": true,
+      "com": "É a impressão digital dos elementos."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Qual era o problema sério do modelo planetário de Rutherford?",
+      "alts": [
+       "O núcleo seria grande demais",
+       "O elétron girando deveria emitir radiação e cair no núcleo",
+       "Ele não tinha elétrons",
+       "Ele não explicava a massa do átomo"
+      ],
+      "c": 1,
+      "com": "Bohr resolveu com órbitas permitidas, em que o elétron não emite."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um átomo tem \\(10^{-10}\\,\\mathrm{m}\\) e seu núcleo \\(10^{-15}\\,\\mathrm{m}\\). Quantas vezes o átomo é maior?",
+      "r": 100000,
+      "com": "\\(\\frac{10^{-10}}{10^{-15}} = 10^{5} = 100\\,000\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Radioatividade e energia nuclear",
@@ -1076,7 +1519,173 @@
      "leg": "A cada meia-vida sobra metade do que havia: 50%, 25%, 12,5%, 6,25%. A curva nunca chega exatamente a zero."
     }
    ],
-   "id": 153
+   "id": 153,
+   "missao": {
+    "gancho": {
+     "h": "Quantos anos tem esse osso?",
+     "p": "Um osso encontrado numa escavação tem só um quarto do carbono-14 que tinha quando o animal estava vivo. A meia-vida do carbono-14 é de 5 730 anos.",
+     "palpite": {
+      "q": "Qual a idade aproximada do osso?",
+      "alts": [
+       "Cerca de 2 865 anos",
+       "Cerca de 11 460 anos",
+       "Cerca de 22 920 anos",
+       "Cerca de 5 730 anos"
+      ],
+      "c": 1,
+      "rev": "Um quarto é metade da metade: duas meias-vidas. \\(2 \\times 5\\,730 = 11\\,460\\) anos. O erro comum é pensar em 4 meias-vidas por causa do \"quarto\", mas depois de 4 sobraria \\(\\frac{1}{16}\\)."
+     }
+    },
+    "sabia": "Muitos detectores de fumaça usam uma quantidade minúscula de amerício-241, que emite partículas alfa e deixa o ar do sensor levemente condutor.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "O urânio-235 tem \\(Z = 92\\). Quantos nêutrons ele tem?",
+      "r": 143,
+      "com": "\\(N = A - Z = 235 - 92 = 143\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "pares",
+      "q": "Ligue cada radiação ao que a barra.",
+      "pares": [
+       [
+        "Alfa",
+        "uma folha de papel"
+       ],
+       [
+        "Beta",
+        "alguns milímetros de alumínio"
+       ],
+       [
+        "Gama",
+        "chumbo grosso ou concreto"
+       ]
+      ],
+      "com": "A alfa é a menos penetrante; a gama, a mais."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "O iodo-131 tem meia-vida de 8 dias. De 80 g, quantos gramas sobram depois de 24 dias?",
+      "r": 10,
+      "un": "g",
+      "com": "24 dias são 3 meias-vidas: \\(80 \\to 40 \\to 20 \\to 10\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Que processo produz a energia do Sol?",
+      "alts": [
+       "Fissão de urânio",
+       "Fusão de hidrogênio em hélio",
+       "Queima de gás",
+       "Decaimento alfa"
+      ],
+      "c": 1,
+      "com": "No centro do Sol, a cerca de 15 milhões de kelvins, núcleos leves se juntam."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "fracao",
+      "cfg": {
+       "forma": "barra",
+       "n": 8,
+       "alvo": [
+        1,
+        8
+       ],
+       "exato": true
+      },
+      "missao": "A barra é uma amostra radioativa. Pinte o que ainda não decaiu depois de 3 meias-vidas.",
+      "dica": "Metade, depois metade da metade, depois metade de novo.",
+      "fim": "\\(\\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{8}\\), ou 12,5%."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "exp",
+       "alvo": {
+        "a": 4,
+        "b": 0.5
+       }
+      },
+      "missao": "Uma amostra começa com 4 g e perde metade a cada meia-vida (eixo x). Ajuste a curva tracejada.",
+      "dica": "\\(a\\) é a massa inicial; \\(b\\) é o que sobra a cada passo.",
+      "fim": "\\(m = 4 \\cdot 0{,}5^{x}\\): a curva nunca chega a zero, só fica cada vez mais perto."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "O rádio-226 (\\(Z = 88\\)) emite uma partícula alfa. Qual o número de massa do núcleo que sobra?",
+      "r": 222,
+      "com": "Alfa leva 4 núcleons: \\(226 - 4 = 222\\). É o radônio, com \\(Z = 86\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Na emissão beta, o número atômico \\(Z\\)…",
+      "alts": [
+       "diminui 2",
+       "aumenta 1",
+       "não muda",
+       "diminui 1"
+      ],
+      "c": 1,
+      "com": "Um nêutron vira próton: \\(Z\\) sobe 1 e \\(A\\) fica igual."
+     },
+     {
+      "tipo": "vf",
+      "q": "A meia-vida do césio-137 é 30 anos, então depois de 60 anos não sobra césio nenhum.",
+      "v": false,
+      "com": "Sobra um quarto. A cada meia-vida, só metade do que restava decai."
+     },
+     {
+      "tipo": "numero",
+      "q": "Uma amostra de 200 g tem meia-vida de 5 dias. Quantos gramas sobram depois de 15 dias?",
+      "r": 25,
+      "un": "g",
+      "com": "3 meias-vidas: \\(200 \\to 100 \\to 50 \\to 25\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada isótopo à sua meia-vida.",
+      "pares": [
+       [
+        "Iodo-131",
+        "8 dias"
+       ],
+       [
+        "Césio-137",
+        "30 anos"
+       ],
+       [
+        "Carbono-14",
+        "5 730 anos"
+       ],
+       [
+        "Urânio-238",
+        "4,5 bilhões de anos"
+       ]
+      ],
+      "com": "As meias-vidas variam de frações de segundo a bilhões de anos."
+     },
+     {
+      "tipo": "escolha",
+      "q": "As usinas de Angra dos Reis geram energia por…",
+      "alts": [
+       "fusão nuclear",
+       "fissão nuclear",
+       "decaimento gama",
+       "queima de carvão"
+      ],
+      "c": 1,
+      "com": "O urânio-235 absorve um nêutron e se parte, numa reação em cadeia controlada."
+     }
+    ]
+   }
   }
  ]
 }

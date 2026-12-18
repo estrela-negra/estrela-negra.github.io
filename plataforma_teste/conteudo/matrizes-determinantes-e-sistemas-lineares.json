@@ -283,7 +283,167 @@
    ],
    "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 2, capítulo sobre matrizes.",
    "video": "",
-   "id": 160
+   "id": 160,
+   "missao": {
+    "gancho": {
+     "h": "O boletim em forma de tabela",
+     "p": "As notas de 3 colegas nos 4 bimestres cabem numa tabela: cada aluno numa linha, cada bimestre numa coluna.",
+     "palpite": {
+      "q": "Quantos números a tabela guarda, e qual é a ordem dela?",
+      "alts": [
+       "7 números, ordem \\(3 \\times 4\\)",
+       "12 números, ordem \\(3 \\times 4\\)",
+       "12 números, ordem \\(4 \\times 3\\)",
+       "34 números"
+      ],
+      "c": 1,
+      "rev": "São \\(3 \\cdot 4 = 12\\) notas. A ordem diz primeiro as linhas, depois as colunas: \\(3 \\times 4\\). Trocar a ordem é o erro mais comum."
+     }
+    },
+    "sabia": "O nome \"matriz\" para essas tabelas de números foi criado pelo matemático inglês James Sylvester, em 1850.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "\\(A = (a_{ij})_{2 \\times 3}\\) com \\(a_{ij} = i + 3j\\). Quanto vale \\(a_{21}\\)?",
+      "r": 5,
+      "com": "Linha \\(i = 2\\), coluna \\(j = 1\\): \\(2 + 3 \\cdot 1 = 5\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Se A tem ordem \\(2 \\times 5\\), qual é a ordem de \\(A^t\\)?",
+      "alts": [
+       "\\(2 \\times 5\\)",
+       "\\(5 \\times 2\\)",
+       "\\(5 \\times 5\\)",
+       "\\(2 \\times 2\\)"
+      ],
+      "c": 1,
+      "com": "A transposta troca linhas por colunas."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Em \\(\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix} + \\begin{bmatrix}5&0\\\\-1&2\\end{bmatrix}\\), qual é o elemento da linha 2, coluna 1?",
+      "r": 2,
+      "com": "Soma posição por posição: \\(3 + (-1) = 2\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "\\(2X + A = B\\), com \\(A = \\begin{bmatrix}2&4\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}8&6\\end{bmatrix}\\). Qual é o primeiro elemento de X?",
+      "r": 3,
+      "com": "\\(X = \\frac{B - A}{2} = \\frac{1}{2}\\begin{bmatrix}6&2\\end{bmatrix} = \\begin{bmatrix}3&1\\end{bmatrix}\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "arranjo",
+      "cfg": {
+       "prod": 12,
+       "jeitos": 3,
+       "max": 12
+      },
+      "missao": "Uma matriz tem 12 elementos. Ache 3 ordens diferentes que ela pode ter (sem contar a mesma virada).",
+      "dica": "Linhas vezes colunas precisa dar 12.",
+      "fim": "\\(1 \\times 12\\), \\(2 \\times 6\\) e \\(3 \\times 4\\) (e as viradas, que são as transpostas)."
+     },
+     {
+      "w": "receita",
+      "cfg": {
+       "base": 2,
+       "alvo": 6,
+       "ing": [
+        [
+         "farinha",
+         2,
+         "xícaras"
+        ],
+        [
+         "ovos",
+         3,
+         "un"
+        ],
+        [
+         "leite",
+         1,
+         "xícara"
+        ]
+       ]
+      },
+      "missao": "Uma receita para 2 pessoas vira uma matriz de ingredientes. Ajuste para 6 pessoas.",
+      "dica": "Tudo é multiplicado pelo mesmo número.",
+      "fim": "Isso é \\(3 \\cdot A\\): multiplicar a matriz por um número multiplica cada elemento."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Quantos elementos tem uma matriz \\(4 \\times 5\\)?",
+      "r": 20,
+      "com": "\\(4 \\cdot 5 = 20\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Para somar duas matrizes, elas precisam ter a mesma ordem.",
+      "v": true,
+      "com": "Cada elemento precisa de um par na mesma posição."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Na matriz quadrada, a diagonal principal é formada pelos elementos com…",
+      "alts": [
+       "\\(i = j\\)",
+       "\\(i + j = n + 1\\)",
+       "\\(i > j\\)",
+       "\\(j = 1\\)"
+      ],
+      "c": 0,
+      "com": "\\(a_{11}, a_{22}, a_{33}\\)… descendo da esquerda para a direita. \\(i + j = n + 1\\) é a secundária."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue a descrição ao nome da matriz.",
+      "pares": [
+       [
+        "só zeros fora da diagonal principal",
+        "diagonal"
+       ],
+       [
+        "1 na diagonal principal e 0 fora",
+        "identidade"
+       ],
+       [
+        "todos os elementos iguais a 0",
+        "nula"
+       ],
+       [
+        "uma linha só",
+        "matriz linha"
+       ]
+      ],
+      "com": "A identidade é um caso especial de diagonal."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(3 \\cdot \\begin{bmatrix}2&-1\\end{bmatrix}\\): qual é o segundo elemento?",
+      "r": -3,
+      "com": "\\(3 \\cdot (-1) = -3\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Com \\(a_{ij} = 2i + j\\) numa matriz \\(2 \\times 2\\), ordene do menor para o maior.",
+      "itens": [
+       "\\(a_{11}\\)",
+       "\\(a_{12}\\)",
+       "\\(a_{21}\\)",
+       "\\(a_{22}\\)"
+      ],
+      "com": "Valem 3, 4, 5 e 6."
+     }
+    ]
+   }
   },
   {
    "t": "Multiplicação de matrizes e matriz inversa",
@@ -565,7 +725,163 @@
    ],
    "le": "Dante, Matemática: contexto e aplicações, vol. 2, capítulo sobre matrizes (multiplicação e inversa).",
    "video": "",
-   "id": 161
+   "id": 161,
+   "missao": {
+    "gancho": {
+     "h": "Linha vezes coluna",
+     "p": "Na feira, Ana compra 2 kg de banana e 1 kg de maçã. A banana custa R$ 5 o kg e a maçã, R$ 8. Escreva as quantidades como a linha \\(\\begin{bmatrix}2&1\\end{bmatrix}\\) e os preços como a coluna \\(\\begin{bmatrix}5\\\\8\\end{bmatrix}\\).",
+     "palpite": {
+      "q": "Quanto dá o produto da linha pela coluna?",
+      "alts": [
+       "\\(\\begin{bmatrix}10&8\\end{bmatrix}\\), cada número vezes o seu",
+       "18, a conta da Ana",
+       "16, a soma de tudo"
+      ],
+      "c": 1,
+      "rev": "Linha vezes coluna: multiplica o primeiro pelo primeiro, o segundo pelo segundo, e soma. \\(2 \\cdot 5 + 1 \\cdot 8 = 18\\). É exatamente a conta do caixa."
+     }
+    },
+    "sabia": "Em 1858, o matemático inglês Arthur Cayley publicou a definição de multiplicação de matrizes que usamos até hoje.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "\\(\\begin{bmatrix}3&2\\end{bmatrix} \\cdot \\begin{bmatrix}4\\\\5\\end{bmatrix} = ?\\)",
+      "r": 22,
+      "com": "\\(3 \\cdot 4 + 2 \\cdot 5 = 12 + 10 = 22\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "A é \\(2 \\times 3\\) e B é \\(3 \\times 4\\). Qual é a ordem de AB?",
+      "alts": [
+       "\\(2 \\times 4\\)",
+       "\\(3 \\times 3\\)",
+       "\\(4 \\times 2\\)",
+       "não existe"
+      ],
+      "c": 0,
+      "com": "Os de dentro (3 e 3) são iguais: existe. Os de fora dão a ordem: \\(2 \\times 4\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "vf",
+      "q": "Para quaisquer matrizes quadradas A e B de mesma ordem, \\(AB = BA\\).",
+      "v": false,
+      "com": "A multiplicação de matrizes, em geral, não é comutativa."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "\\(A = \\begin{bmatrix}2&1\\\\5&3\\end{bmatrix}\\) tem \\(ad - bc = 1\\). Qual é o elemento da linha 1, coluna 2 de \\(A^{-1}\\)?",
+      "r": -1,
+      "com": "\\(A^{-1} = \\begin{bmatrix}3&-1\\\\-5&2\\end{bmatrix}\\): troca a com d, troca o sinal de b e c, divide por 1."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         -1,
+         2
+        ],
+        [
+         0,
+         3
+        ],
+        [
+         -3,
+         1
+        ]
+       ]
+      },
+      "missao": "A matriz \\(\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}\\) gira pontos 90°: \\((x, y)\\) vira \\((-y, x)\\). Marque as imagens de \\((2, 1)\\), \\((3, 0)\\) e \\((1, 3)\\).",
+      "dica": "Multiplique a matriz pela coluna \\(\\begin{bmatrix}x\\\\y\\end{bmatrix}\\).",
+      "fim": "Cada ponto girou 90° em torno da origem, no sentido anti-horário. Jogos e apps de imagem fazem isso o tempo todo."
+     },
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         2,
+         -3
+        ],
+        [
+         4,
+         -1
+        ]
+       ]
+      },
+      "missao": "Agora \\(\\begin{bmatrix}1&0\\\\0&-1\\end{bmatrix}\\): marque as imagens de \\((2, 3)\\) e \\((4, 1)\\).",
+      "fim": "Essa matriz espelha no eixo x: o y troca de sinal."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix} \\cdot \\begin{bmatrix}1\\\\1\\end{bmatrix}\\): qual é o primeiro elemento?",
+      "r": 3,
+      "com": "Linha 1 vezes a coluna: \\(1 + 2 = 3\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "A e B são \\(3 \\times 2\\). O produto AB…",
+      "alts": [
+       "existe e é \\(3 \\times 2\\)",
+       "existe e é \\(2 \\times 2\\)",
+       "não existe",
+       "existe e é \\(3 \\times 3\\)"
+      ],
+      "c": 2,
+      "com": "\\((3 \\times 2)(3 \\times 2)\\): os de dentro são 2 e 3, diferentes."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(AI = IA = A\\), sendo I a identidade de mesma ordem.",
+      "v": true,
+      "com": "A identidade faz na matriz o que o 1 faz nos números."
+     },
+     {
+      "tipo": "numero",
+      "q": "Quanto vale \\(ad - bc\\) para \\(\\begin{bmatrix}4&3\\\\2&2\\end{bmatrix}\\)?",
+      "r": 2,
+      "com": "\\(4 \\cdot 2 - 3 \\cdot 2 = 2\\). Diferente de zero: a inversa existe."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para achar a inversa de uma \\(2 \\times 2\\).",
+      "itens": [
+       "calcule \\(ad - bc\\) e veja se não é zero",
+       "monte \\(\\begin{bmatrix}d&-b\\\\-c&a\\end{bmatrix}\\)",
+       "divida cada elemento por \\(ad - bc\\)",
+       "confira: \\(A \\cdot A^{-1} = I\\)"
+      ],
+      "com": "Se \\(ad - bc = 0\\), pare: não há inversa."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue o produto à ordem do resultado.",
+      "pares": [
+       [
+        "\\((2 \\times 3)\\cdot(3 \\times 1)\\)",
+        "\\(2 \\times 1\\)"
+       ],
+       [
+        "\\((1 \\times 3)\\cdot(3 \\times 1)\\)",
+        "\\(1 \\times 1\\)"
+       ],
+       [
+        "\\((3 \\times 1)\\cdot(1 \\times 3)\\)",
+        "\\(3 \\times 3\\)"
+       ]
+      ],
+      "com": "Os números de fora dão a ordem do produto."
+     }
+    ]
+   }
   },
   {
    "t": "Determinantes",
@@ -835,7 +1151,160 @@
    ],
    "le": "Iezzi et al., Matemática: ciência e aplicações, vol. 2, capítulo sobre determinantes.",
    "video": "",
-   "id": 162
+   "id": 162,
+   "missao": {
+    "gancho": {
+     "h": "Uma área num número só",
+     "p": "Duas setas saem da origem: uma até \\((3, 0)\\) e outra até \\((1, 2)\\). Elas formam um paralelogramo.",
+     "palpite": {
+      "q": "Qual é a área desse paralelogramo?",
+      "alts": [
+       "5",
+       "6",
+       "3",
+       "7"
+      ],
+      "c": 1,
+      "rev": "Coloque as setas como colunas: \\(\\det\\begin{bmatrix}3&1\\\\0&2\\end{bmatrix} = 3 \\cdot 2 - 1 \\cdot 0 = 6\\). Base 3, altura 2. O 3 seria só a metade: a área do triângulo."
+     }
+    },
+    "sabia": "Os determinantes surgiram antes das matrizes: o japonês Seki Takakazu e o alemão Leibniz usaram a ideia no fim do século XVII para resolver sistemas.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Calcule \\(\\det\\begin{bmatrix}5&2\\\\3&4\\end{bmatrix}\\).",
+      "r": 14,
+      "com": "Diagonal principal menos secundária: \\(20 - 6 = 14\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Pela regra de Sarrus, calcule \\(\\det\\begin{bmatrix}1&2&0\\\\0&1&3\\\\2&0&1\\end{bmatrix}\\).",
+      "r": 13,
+      "com": "Descendo para a direita: \\(1 + 12 + 0 = 13\\). Descendo para a esquerda: \\(0 + 0 + 0 = 0\\). \\(13 - 0 = 13\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "A é \\(3 \\times 3\\) e \\(\\det A = 5\\). Quanto vale \\(\\det(2A)\\)?",
+      "alts": [
+       "10",
+       "40",
+       "20",
+       "80"
+      ],
+      "c": 1,
+      "com": "Cada uma das 3 linhas é multiplicada por 2: \\(2^3 \\cdot 5 = 40\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "Uma matriz com determinante 0 tem inversa.",
+      "v": false,
+      "com": "A tem inversa se e somente se \\(\\det A \\ne 0\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "retangulo",
+      "cfg": {
+       "alvo": {
+        "area": 12,
+        "perim": 14
+       }
+      },
+      "missao": "A matriz \\(\\begin{bmatrix}4&0\\\\0&3\\end{bmatrix}\\) estica o quadradinho 4 vezes na largura e 3 na altura. Monte o retângulo que ela forma.",
+      "dica": "Largura 4, altura 3.",
+      "fim": "Área 12 = \\(\\det = 4 \\cdot 3 - 0 \\cdot 0\\). O determinante diz quanto a área é multiplicada."
+     },
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         0,
+         0
+        ],
+        [
+         4,
+         0
+        ],
+        [
+         0,
+         3
+        ]
+       ]
+      },
+      "missao": "Marque os vértices \\((0, 0)\\), \\((4, 0)\\) e \\((0, 3)\\) de um triângulo.",
+      "fim": "Pelo determinante: área \\(= \\frac{1}{2}|4 \\cdot 3 - 0 \\cdot 0| = 6\\). Confere com base × altura ÷ 2."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(\\det\\begin{bmatrix}2&-1\\\\3&4\\end{bmatrix} = ?\\)",
+      "r": 11,
+      "com": "\\(8 - (-3) = 11\\). Cuidado com o sinal."
+     },
+     {
+      "tipo": "vf",
+      "q": "Trocar duas linhas de lugar troca o sinal do determinante.",
+      "v": true,
+      "com": "O valor absoluto continua; só o sinal inverte."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Qual matriz tem determinante 0, sem fazer conta?",
+      "alts": [
+       "\\(\\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}\\)",
+       "\\(\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}\\)",
+       "\\(\\begin{bmatrix}2&0\\\\0&2\\end{bmatrix}\\)"
+      ],
+      "c": 0,
+      "com": "A 2ª linha é o dobro da 1ª: linhas proporcionais dão det 0."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\det A = 3\\) e \\(\\det B = 4\\). Quanto vale \\(\\det(AB)\\)?",
+      "r": 12,
+      "com": "Teorema de Binet: \\(\\det(AB) = \\det A \\cdot \\det B\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue a operação ao efeito no determinante.",
+      "pares": [
+       [
+        "uma linha só de zeros",
+        "det = 0"
+       ],
+       [
+        "trocar duas linhas",
+        "det troca de sinal"
+       ],
+       [
+        "multiplicar uma linha por k",
+        "det fica multiplicado por k"
+       ],
+       [
+        "transpor",
+        "det não muda"
+       ]
+      ],
+      "com": "Essas propriedades poupam muita conta."
+     },
+     {
+      "tipo": "estima",
+      "q": "Qual a área do triângulo de vértices \\((0, 0)\\), \\((6, 0)\\) e \\((0, 4)\\)?",
+      "min": 0,
+      "max": 30,
+      "passo": 1,
+      "r": 12,
+      "tol": 1,
+      "com": "\\(\\frac{1}{2}|6 \\cdot 4 - 0 \\cdot 0| = 12\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Sistemas lineares e escalonamento",
@@ -1100,7 +1569,140 @@
    ],
    "le": "Dante, Matemática: contexto e aplicações, vol. 2, capítulo sobre sistemas lineares (escalonamento).",
    "video": "",
-   "id": 163
+   "id": 163,
+   "missao": {
+    "gancho": {
+     "h": "Coxinha e suco",
+     "p": "Na lanchonete, 1 coxinha e 1 suco custam R$ 13. Duas coxinhas e 1 suco custam R$ 20.",
+     "palpite": {
+      "q": "Quanto custa a coxinha?",
+      "alts": [
+       "R$ 6,50",
+       "R$ 7",
+       "R$ 10",
+       "Não dá para saber"
+      ],
+      "c": 1,
+      "rev": "Subtraia uma equação da outra: a diferença é uma coxinha, e custa \\(20 - 13 = 7\\). O suco sai por 6. Eliminar uma incógnita é a ideia do escalonamento."
+     }
+    },
+    "sabia": "Um livro chinês de cerca de 2 000 anos, Os Nove Capítulos da Arte Matemática, já resolvia sistemas com um método igual ao escalonamento.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "\\((2, 1)\\) é solução do sistema \\(x + y = 3\\) e \\(x - y = 1\\).",
+      "v": true,
+      "com": "\\(2 + 1 = 3\\) e \\(2 - 1 = 1\\): serve nas duas ao mesmo tempo."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Qual é a matriz dos coeficientes de \\(2x + 3y = 7\\) e \\(x - y = 1\\)?",
+      "alts": [
+       "\\(\\begin{bmatrix}2&3\\\\1&-1\\end{bmatrix}\\)",
+       "\\(\\begin{bmatrix}2&3\\\\1&1\\end{bmatrix}\\)",
+       "\\(\\begin{bmatrix}7\\\\1\\end{bmatrix}\\)",
+       "\\(\\begin{bmatrix}2&1\\\\3&-1\\end{bmatrix}\\)"
+      ],
+      "c": 0,
+      "com": "Cada linha é uma equação; cada coluna, uma incógnita. O \\(-y\\) tem coeficiente \\(-1\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Sistema escalonado: \\(x + y + z = 6\\), \\(y + z = 5\\), \\(z = 2\\). Quanto vale x?",
+      "r": 1,
+      "com": "De baixo para cima: \\(z = 2\\), \\(y = 3\\), \\(x = 6 - 3 - 2 = 1\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "No escalonamento apareceu a equação \\(0 = 5\\). O sistema…",
+      "alts": [
+       "tem uma solução",
+       "tem infinitas soluções",
+       "não tem solução"
+      ],
+      "c": 2,
+      "com": "Nenhum valor faz 0 virar 5: o sistema é impossível."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "balanca",
+      "cfg": {
+       "a": 3,
+       "b": 2,
+       "c": 11
+      },
+      "missao": "Depois de escalonar, a última equação ficou \\(3z + 2 = 11\\). Resolva na balança.",
+      "dica": "Tire os pesos soltos dos dois lados antes de dividir.",
+      "fim": "\\(z = 3\\). Agora é só subir substituindo nas outras equações."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": -1,
+        "b": 5
+       }
+      },
+      "missao": "A equação \\(x + y = 5\\) é a reta \\(y = -x + 5\\). Monte essa reta.",
+      "fim": "Ela cruza a reta \\(y = x - 1\\) em \\((3, 2)\\): a solução do sistema é o ponto de encontro."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(x + y = 10\\) e \\(x - y = 2\\). Quanto vale x?",
+      "r": 6,
+      "com": "Somando as equações: \\(2x = 12\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Com 3 incógnitas, cada equação linear representa…",
+      "alts": [
+       "uma reta",
+       "um plano no espaço",
+       "um ponto",
+       "uma parábola"
+      ],
+      "c": 1,
+      "com": "A solução do sistema é onde os planos se encontram."
+     },
+     {
+      "tipo": "vf",
+      "q": "Ao conferir a solução, use as equações originais, não as escalonadas.",
+      "v": true,
+      "com": "Um erro de sinal no escalonamento só aparece nas originais."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos do escalonamento de um sistema \\(3 \\times 3\\).",
+      "itens": [
+       "escolha como pivô uma equação com coeficiente 1 em x",
+       "zere o x das outras equações",
+       "zere o y da última equação",
+       "resolva de baixo para cima"
+      ],
+      "com": "Escada primeiro, substituição depois."
+     },
+     {
+      "tipo": "numero",
+      "q": "3 bolos e 2 cafés custam R$ 24; 1 bolo e 2 cafés custam R$ 12. Quanto custa o café, em reais?",
+      "r": 3,
+      "com": "Subtraindo: 2 bolos = 12, bolo = 6. Então \\(6 + 2c = 12\\), \\(c = 3\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(x + 2y = 8\\) e \\(3x - y = 3\\). Quanto vale y?",
+      "r": 3,
+      "com": "Da 2ª, \\(y = 3x - 3\\). Na 1ª: \\(7x - 6 = 8\\), \\(x = 2\\) e \\(y = 3\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Regra de Cramer e discussão de sistemas",
@@ -1367,7 +1969,147 @@
    ],
    "le": "Iezzi e Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulo sobre sistemas lineares (regra de Cramer e discussão).",
    "video": "",
-   "id": 164
+   "id": 164,
+   "missao": {
+    "gancho": {
+     "h": "Duas pistas iguais",
+     "p": "Numa loja, 2 camisetas e 4 bonés custam R$ 100. Um amigo conta que 1 camiseta e 2 bonés saem por R$ 50.",
+     "palpite": {
+      "q": "Com essas duas informações, dá para descobrir o preço da camiseta?",
+      "alts": [
+       "Sim, é só resolver o sistema",
+       "Não: há infinitas combinações de preço",
+       "Não: as informações se contradizem"
+      ],
+      "c": 1,
+      "rev": "A 2ª equação é a 1ª dividida por 2: é a mesma pista duas vezes. O determinante é \\(2 \\cdot 2 - 4 \\cdot 1 = 0\\), e o sistema é possível e indeterminado (SPI)."
+     }
+    },
+    "sabia": "O matemático suíço Gabriel Cramer publicou sua regra para resolver sistemas com determinantes em 1750.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "pares",
+      "q": "Ligue a posição das retas ao tipo de sistema.",
+      "pares": [
+       [
+        "retas concorrentes",
+        "SPD"
+       ],
+       [
+        "retas paralelas distintas",
+        "SI"
+       ],
+       [
+        "retas coincidentes",
+        "SPI"
+       ]
+      ],
+      "com": "Um ponto de encontro, nenhum, ou infinitos."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Use Cramer em \\(2x + y = 7\\) e \\(x - y = 2\\). Quanto vale x?",
+      "r": 3,
+      "com": "\\(D = -2 - 1 = -3\\) e \\(D_x = -7 - 2 = -9\\). \\(x = \\frac{-9}{-3} = 3\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Em \\(x + ky = 3\\) e \\(2x + 6y = 5\\), para que valor de k o determinante é zero?",
+      "r": 3,
+      "com": "\\(D = 6 - 2k = 0\\), então \\(k = 3\\). Para os outros valores, SPD."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "Um sistema homogêneo pode ser impossível.",
+      "v": false,
+      "com": "Zerar todas as incógnitas sempre funciona: a solução trivial existe sempre."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 2,
+        "b": -3
+       }
+      },
+      "missao": "Monte \\(y = 2x - 3\\), paralela a \\(y = 2x + 1\\).",
+      "dica": "Mesma inclinação, outro ponto de corte no eixo y.",
+      "fim": "Paralelas distintas nunca se cruzam: o sistema com essas duas retas é impossível (SI), com \\(D = 0\\)."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": -0.5,
+        "b": 2
+       }
+      },
+      "missao": "A equação \\(x + 2y = 4\\) vira \\(y = -0{,}5x + 2\\). Monte essa reta.",
+      "fim": "Com \\(2x + 4y = 8\\), que é a mesma reta, o sistema seria SPI: retas coincidentes."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Num sistema \\(2 \\times 2\\), \\(D \\ne 0\\) quer dizer…",
+      "alts": [
+       "SPD",
+       "SPI",
+       "SI",
+       "depende de \\(D_x\\)"
+      ],
+      "c": 0,
+      "com": "Com \\(D \\ne 0\\), Cramer dá uma única solução."
+     },
+     {
+      "tipo": "numero",
+      "q": "Por Cramer, resolva \\(x + y = 5\\) e \\(2x - y = 1\\). Quanto vale y?",
+      "r": 3,
+      "com": "\\(D = -1 - 2 = -3\\) e \\(D_y = 1 - 10 = -9\\). \\(y = 3\\) (e \\(x = 2\\))."
+     },
+     {
+      "tipo": "vf",
+      "q": "Se \\(D = 0\\), o sistema com certeza não tem solução.",
+      "v": false,
+      "com": "Pode ser SI ou SPI. É preciso escalonar para saber."
+     },
+     {
+      "tipo": "numero",
+      "q": "O sistema homogêneo \\(x + 2y = 0\\) e \\(3x + ky = 0\\) tem infinitas soluções para qual k?",
+      "r": 6,
+      "com": "\\(D = k - 6 = 0\\). Homogêneo com \\(D = 0\\) é SPI."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene o roteiro para discutir um sistema com parâmetro.",
+      "itens": [
+       "calcule D",
+       "ache os valores do parâmetro que zeram D",
+       "para os demais valores, o sistema é SPD",
+       "nos valores com \\(D = 0\\), escalone para separar SPI de SI"
+      ],
+      "com": "D separa o caso fácil (SPD) dos casos que pedem escalonamento."
+     },
+     {
+      "tipo": "estima",
+      "q": "Num sistema, \\(D = -4\\) e \\(D_x = -10\\). Quanto vale x?",
+      "min": -5,
+      "max": 5,
+      "passo": 0.5,
+      "r": 2.5,
+      "tol": 0.25,
+      "com": "\\(x = \\frac{D_x}{D} = \\frac{-10}{-4} = 2{,}5\\)."
+     }
+    ]
+   }
   }
  ]
 }

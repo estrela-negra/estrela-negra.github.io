@@ -254,7 +254,166 @@
    ],
    "le": "Dante, Teláris Matemática 7º ano, capítulo sobre expressões algébricas e valor numérico.",
    "video": "",
-   "id": 124
+   "id": 124,
+   "missao": {
+    "gancho": {
+     "h": "A conta da academia",
+     "p": "Uma academia cobra R$ 50 de matrícula, uma vez só, e R$ 80 por mês. Seu amigo calculou que 6 meses saem por R$ 780.",
+     "palpite": {
+      "q": "A conta do seu amigo está certa?",
+      "alts": [
+       "Sim: \\(6 \\cdot 130 = 780\\)",
+       "Não: são R$ 530",
+       "Não: são R$ 480"
+      ],
+      "c": 1,
+      "rev": "A matrícula entra uma vez só. Com \\(m\\) meses, o preço é \\(50 + 80m\\). Para \\(m = 6\\): \\(50 + 480 = 530\\). Seu amigo cobrou a matrícula seis vezes."
+     }
+    },
+    "sabia": "Usar letras para representar números de forma sistemática ficou popular com o francês François Viète, no fim do século XVI.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Como se escreve \"o dobro de um número mais 7\"?",
+      "alts": [
+       "\\(2 + x + 7\\)",
+       "\\(2x + 7\\)",
+       "\\(2(x + 7)\\)",
+       "\\(x^2 + 7\\)"
+      ],
+      "c": 1,
+      "com": "Primeiro o dobro (\\(2x\\)), depois soma 7. Já \\(2(x + 7)\\) é o dobro da soma."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Qual o valor de \\(3x^2 - x\\) para \\(x = -2\\)?",
+      "r": 14,
+      "com": "Com parênteses: \\(3 \\cdot (-2)^2 - (-2) = 12 + 2 = 14\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Simplifique \\(5a + 3b - 2a + b\\).",
+      "alts": [
+       "\\(7ab\\)",
+       "\\(3a + 4b\\)",
+       "\\(3a + 3b\\)",
+       "\\(7a + 4b\\)"
+      ],
+      "c": 1,
+      "com": "Junte só os semelhantes: \\(5a - 2a = 3a\\) e \\(3b + b = 4b\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Na fileira de quadrados de palitos, \\(n\\) quadrados usam \\(3n + 1\\) palitos. Quantos palitos para 20 quadrados?",
+      "r": 61,
+      "com": "\\(3 \\cdot 20 + 1 = 61\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 3,
+        "b": 1
+       },
+       "xr": [
+        0,
+        4
+       ],
+       "yr": [
+        0,
+        14
+       ]
+      },
+      "missao": "Ajuste a reta para ela mostrar os palitos: \\(y = 3n + 1\\).",
+      "dica": "O \\(a\\) é quantos palitos cada quadrado novo acrescenta; o \\(b\\) é o palito que sobra no começo.",
+      "fim": "Para cada quadrado a mais, a reta sobe 3. A expressão vira um desenho."
+     },
+     {
+      "w": "retangulo",
+      "cfg": {
+       "alvo": {
+        "area": 20,
+        "perim": 18
+       }
+      },
+      "missao": "Monte um retângulo com área \\(L \\cdot A = 20\\) e perímetro \\(2L + 2A = 18\\).",
+      "dica": "Teste larguras que dividem 20: 1, 2, 4, 5…",
+      "fim": "5 por 4: área \\(5 \\cdot 4 = 20\\) e perímetro \\(2 \\cdot 5 + 2 \\cdot 4 = 18\\). As duas expressões valem para qualquer retângulo."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Qual o valor de \\(2(a + b)\\) para \\(a = 3\\) e \\(b = -5\\)?",
+      "r": -4,
+      "com": "\\(2 \\cdot (3 - 5) = 2 \\cdot (-2) = -4\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(2x\\) e \\(2x^2\\) são termos semelhantes.",
+      "v": false,
+      "com": "A parte literal é diferente: \\(x\\) e \\(x^2\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Qual expressão dá o perímetro de um quadrado de lado \\(L\\)?",
+      "alts": [
+       "\\(L^2\\)",
+       "\\(4L\\)",
+       "\\(2L\\)",
+       "\\(L + 4\\)"
+      ],
+      "c": 1,
+      "com": "Quatro lados iguais: \\(L + L + L + L = 4L\\). O \\(L^2\\) é a área."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue a frase à expressão.",
+      "pares": [
+       [
+        "o triplo de \\(x\\)",
+        "\\(3x\\)"
+       ],
+       [
+        "o quadrado de \\(x\\)",
+        "\\(x^2\\)"
+       ],
+       [
+        "a metade de \\(x\\)",
+        "\\(\\frac{x}{2}\\)"
+       ],
+       [
+        "\\(x\\) menos 3",
+        "\\(x - 3\\)"
+       ]
+      ],
+      "com": "Triplo multiplica por 3; quadrado multiplica o número por ele mesmo."
+     },
+     {
+      "tipo": "numero",
+      "q": "Simplifique \\(4x - (x - 6)\\) e calcule o valor para \\(x = 2\\).",
+      "r": 12,
+      "com": "\\(4x - x + 6 = 3x + 6\\). Para \\(x = 2\\): 12. O sinal de menos antes do parêntese troca os dois sinais."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Para \\(x = 3\\), ordene do menor para o maior valor.",
+      "itens": [
+       "\\(x + 1\\)",
+       "\\(2x\\)",
+       "\\(x^2\\)"
+      ],
+      "com": "Os valores são 4, 6 e 9."
+     }
+    ]
+   }
   },
   {
    "t": "Equações do 1º grau",
@@ -523,7 +682,127 @@
    ],
    "le": "Iezzi, Dolce e Machado, Matemática e Realidade 7º ano, capítulo sobre equações do 1º grau.",
    "video": "",
-   "id": 125
+   "id": 125,
+   "missao": {
+    "gancho": {
+     "h": "O número pensado",
+     "p": "Uma amiga diz: pensei num número, multipliquei por 4, somei 3 e deu 23.",
+     "palpite": {
+      "q": "Qual número ela pensou?",
+      "alts": [
+       "5",
+       "6,5",
+       "20",
+       "80"
+      ],
+      "c": 0,
+      "rev": "\\(4x + 3 = 23\\). Tire 3 dos dois lados: \\(4x = 20\\). Divida por 4: \\(x = 5\\). Quem desfaz as contas na ordem errada, ou troca o menos pelo mais, cai no 6,5."
+     }
+    },
+    "sabia": "O sinal de igual foi inventado em 1557 pelo galês Robert Recorde. Ele escolheu dois traços paralelos porque nada pode ser mais igual que eles.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "\\(x = 4\\) é solução de \\(2x + 5 = 13\\).",
+      "v": true,
+      "com": "Substitua: \\(2 \\cdot 4 + 5 = 13\\). A igualdade vale."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Resolva \\(4x + 1 = 9\\).",
+      "r": 2,
+      "com": "Tire 1 dos dois lados: \\(4x = 8\\). Divida por 4: \\(x = 2\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Resolva \\(7x - 4 = 3x + 12\\).",
+      "r": 4,
+      "com": "Tire \\(3x\\): \\(4x - 4 = 12\\). Some 4: \\(4x = 16\\). \\(x = 4\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Resolva \\(\\frac{x}{2} + \\frac{x}{3} = 10\\).",
+      "r": 12,
+      "com": "Multiplique tudo pelo MMC, 6: \\(3x + 2x = 60\\), \\(x = 12\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "balanca",
+      "cfg": {
+       "a": 2,
+       "b": 3,
+       "c": 11
+      },
+      "missao": "Descubra o peso de cada caixa: \\(2x + 3 = 11\\).",
+      "dica": "Tire os pesos soltos dos dois lados ao mesmo tempo. Depois divida.",
+      "fim": "\\(2x = 8\\), então \\(x = 4\\). Tudo o que você fez, fez dos dois lados."
+     },
+     {
+      "w": "balanca",
+      "cfg": {
+       "a": 3,
+       "b": 3,
+       "c": 12
+      },
+      "missao": "Agora: \\(3x + 3 = 12\\). Tente trapacear tirando peso de um lado só e veja o que acontece.",
+      "fim": "\\(3x = 9\\) e \\(x = 3\\). Mexer em um lado só desequilibra: a igualdade deixa de valer."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Resolva \\(5x = 35\\).",
+      "r": 7,
+      "com": "Divida os dois lados por 5."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Em \\(3(x - 2) = 12\\), qual é o primeiro passo certo?",
+      "alts": [
+       "\\(3x - 2 = 12\\)",
+       "\\(3x - 6 = 12\\)",
+       "\\(x - 2 = 36\\)",
+       "\\(3x = 10\\)"
+      ],
+      "c": 1,
+      "com": "A distributiva multiplica os dois termos: \\(3 \\cdot x - 3 \\cdot 2\\). (Dividir os dois lados por 3 também daria certo: \\(x - 2 = 4\\).)"
+     },
+     {
+      "tipo": "vf",
+      "q": "Se \\(-2x = 8\\), então \\(x = 4\\).",
+      "v": false,
+      "com": "Divida por \\(-2\\): \\(x = -4\\). Confira: \\(-2 \\cdot (-4) = 8\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene a resolução de \\(2x + 6 = 14\\).",
+      "itens": [
+       "\\(2x + 6 = 14\\)",
+       "\\(2x = 8\\)",
+       "\\(x = 4\\)",
+       "conferir: \\(2 \\cdot 4 + 6 = 14\\)"
+      ],
+      "com": "Tire o 6, divida por 2 e confira."
+     },
+     {
+      "tipo": "numero",
+      "q": "Resolva \\(\\frac{x + 1}{4} = 3\\).",
+      "r": 11,
+      "com": "Multiplique por 4: \\(x + 1 = 12\\), \\(x = 11\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Resolva \\(2(x + 3) = x + 10\\).",
+      "r": 4,
+      "com": "\\(2x + 6 = x + 10\\), então \\(x = 4\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Problemas com equações do 1º grau",
@@ -786,7 +1065,138 @@
    ],
    "le": "Dante, Teláris Matemática 7º ano, capítulo sobre equações do 1º grau (resolução de problemas).",
    "video": "",
-   "id": 126
+   "id": 126,
+   "missao": {
+    "gancho": {
+     "h": "O caderno e a caneta",
+     "p": "Um caderno e uma caneta custam R$ 11 juntos. O caderno custa R$ 10 a mais que a caneta.",
+     "palpite": {
+      "q": "Quanto custa a caneta?",
+      "alts": [
+       "R$ 1",
+       "R$ 0,50",
+       "R$ 1,50",
+       "R$ 0,10"
+      ],
+      "c": 1,
+      "rev": "Com a caneta valendo \\(x\\), o caderno vale \\(x + 10\\): \\(x + (x + 10) = 11\\), \\(2x = 1\\), \\(x = 0{,}5\\). Se a caneta custasse R$ 1, o caderno custaria R$ 11 e o total seria R$ 12."
+     }
+    },
+    "sabia": "A palavra álgebra vem do árabe al-jabr, do título de um livro de al-Khwarizmi, do século IX, que ensinava a resolver equações.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "ordem",
+      "q": "Ordene o roteiro para resolver um problema.",
+      "itens": [
+       "entender o que está sendo perguntado",
+       "nomear a incógnita, com unidade",
+       "traduzir o texto em equação",
+       "resolver e conferir no enunciado"
+      ],
+      "com": "A conferência é feita no texto do problema, não só na equação."
+     },
+     {
+      "apos": 1,
+      "tipo": "pares",
+      "q": "Traduza cada frase.",
+      "pares": [
+       [
+        "o dobro de um número",
+        "\\(2x\\)"
+       ],
+       [
+        "um número aumentado de 5",
+        "\\(x + 5\\)"
+       ],
+       [
+        "a terça parte de um número",
+        "\\(\\frac{x}{3}\\)"
+       ],
+       [
+        "o par seguinte a um número par",
+        "\\(x + 2\\)"
+       ]
+      ],
+      "com": "De um par para o próximo, pulamos 2."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Uma mãe tem 4 vezes a idade do filho, e os dois juntos somam 45 anos. Qual a idade do filho?",
+      "r": 9,
+      "com": "\\(x + 4x = 45\\), \\(5x = 45\\), \\(x = 9\\). A mãe tem 36."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "A soma de dois números pares consecutivos é 54. Qual é o maior?",
+      "r": 28,
+      "com": "\\(x + (x + 2) = 54\\), \\(x = 26\\). A pergunta é o maior: \\(26 + 2 = 28\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "balanca",
+      "cfg": {
+       "a": 2,
+       "b": 1,
+       "c": 11
+      },
+      "missao": "Dois pacotes iguais de figurinhas mais 1 figurinha avulsa somam 11 figurinhas. Quantas vêm em cada pacote?",
+      "dica": "A equação é \\(2x + 1 = 11\\).",
+      "fim": "\\(x = 5\\) figurinhas por pacote. Confira: \\(2 \\cdot 5 + 1 = 11\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Um número somado com o seu triplo dá 48. Qual é o número?",
+      "r": 12,
+      "com": "\\(x + 3x = 48\\), \\(x = 12\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Ana tem \\(x\\) reais. Bia tem 5 reais a menos que o dobro de Ana. Quanto Bia tem?",
+      "alts": [
+       "\\(2x - 5\\)",
+       "\\(5 - 2x\\)",
+       "\\(2(x - 5)\\)",
+       "\\(x - 10\\)"
+      ],
+      "c": 0,
+      "com": "Primeiro o dobro, \\(2x\\); depois tira 5."
+     },
+     {
+      "tipo": "vf",
+      "q": "Em problemas de números consecutivos, o valor de \\(x\\) é sempre a resposta.",
+      "v": false,
+      "com": "Se \\(x\\) é o menor e a pergunta é o maior, a resposta é \\(x + 1\\) ou \\(x + 2\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "O perímetro de um retângulo é 30 cm, e o comprimento é o dobro da largura. Qual a largura, em cm?",
+      "r": 5,
+      "com": "\\(2(2x + x) = 30\\), \\(6x = 30\\), \\(x = 5\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um celular custa R$ 1 200: R$ 200 de entrada e 10 parcelas iguais. Qual o valor de cada parcela, em reais?",
+      "r": 100,
+      "com": "\\(200 + 10p = 1200\\), \\(p = 100\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Três números consecutivos somam 300. Qual é o do meio?",
+      "min": 0,
+      "max": 300,
+      "passo": 1,
+      "r": 100,
+      "tol": 2,
+      "com": "\\((x - 1) + x + (x + 1) = 3x = 300\\): o do meio é 100."
+     }
+    ]
+   }
   },
   {
    "t": "Inequações do 1º grau",
@@ -1049,7 +1459,163 @@
    ],
    "le": "Iezzi, Dolce e Machado, Matemática e Realidade 7º ano, capítulo sobre inequações do 1º grau.",
    "video": "",
-   "id": 127
+   "id": 127,
+   "missao": {
+    "gancho": {
+     "h": "A van lotada",
+     "p": "Uma van leva no máximo 700 kg. O motorista pesa 80 kg, e cada passageiro pesa, em média, 75 kg.",
+     "palpite": {
+      "q": "Quantos passageiros, no máximo, podem entrar?",
+      "alts": [
+       "8",
+       "9",
+       "8,27",
+       "10"
+      ],
+      "c": 0,
+      "rev": "\\(80 + 75p \\le 700\\), \\(75p \\le 620\\), \\(p \\le 8{,}27\\). Não existe 0,27 de passageiro, e arredondar para 9 passa do limite: \\(80 + 675 = 755\\) kg. O máximo é 8."
+     }
+    },
+    "sabia": "Os sinais \\(\\lt\\) e \\(\\gt\\) apareceram impressos pela primeira vez num livro do inglês Thomas Harriot, publicado em 1631.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "\"Pelo menos 6\" se escreve:",
+      "alts": [
+       "\\(x \\lt 6\\)",
+       "\\(x \\gt 6\\)",
+       "\\(x \\ge 6\\)",
+       "\\(x \\le 6\\)"
+      ],
+      "c": 2,
+      "com": "Pelo menos 6: o 6 vale, e qualquer valor acima também."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Resolva \\(-2x \\gt 8\\).",
+      "alts": [
+       "\\(x \\gt -4\\)",
+       "\\(x \\lt -4\\)",
+       "\\(x \\gt 4\\)",
+       "\\(x \\lt 4\\)"
+      ],
+      "c": 1,
+      "com": "Dividindo por número negativo, o sinal vira. Teste \\(x = -5\\): \\(10 \\gt 8\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "vf",
+      "q": "Para representar \\(x \\lt 3\\) na reta, a bolinha no 3 é fechada.",
+      "v": false,
+      "com": "O 3 não faz parte da solução: bolinha aberta."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Plano A: R$ 40 mais R$ 0,50 por minuto. Plano B: R$ 70 fixos. A partir de quantos minutos inteiros o B fica mais barato?",
+      "r": 61,
+      "com": "\\(40 + 0{,}5m \\gt 70\\) dá \\(m \\gt 60\\). Com 60 minutos empatam; com 61, o B ganha."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -5,
+       "max": 10,
+       "passo": 1,
+       "marcas": 1,
+       "alvo": 5,
+       "ini": -5
+      },
+      "missao": "Leve o ponto até o maior inteiro que satisfaz \\(2x + 3 \\lt 15\\).",
+      "dica": "Resolva: \\(2x \\lt 12\\). O 6 entra?",
+      "fim": "\\(x \\lt 6\\): o 6 fica de fora (bolinha aberta), então o maior inteiro é 5."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -5,
+       "max": 10,
+       "passo": 1,
+       "marcas": 1,
+       "alvo": 4,
+       "ini": -5
+      },
+      "missao": "Agora o menor inteiro que satisfaz \\(5 - x \\lt 2\\).",
+      "dica": "Tire 5: \\(-x \\lt -3\\). Ao multiplicar por \\(-1\\), o sinal vira.",
+      "fim": "\\(x \\gt 3\\): o menor inteiro é 4."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Qual número é solução de \\(x + 4 \\gt 10\\)?",
+      "alts": [
+       "4",
+       "6",
+       "7",
+       "\\(-10\\)"
+      ],
+      "c": 2,
+      "com": "A solução é \\(x \\gt 6\\). O 6 não entra: \\(6 + 4 = 10\\), que não é maior que 10."
+     },
+     {
+      "tipo": "vf",
+      "q": "Somar 5 dos dois lados de uma desigualdade não muda o sentido dela.",
+      "v": true,
+      "com": "Somar ou subtrair nunca vira o sinal. Só multiplicar ou dividir por negativo."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual é o maior inteiro que satisfaz \\(4x \\le 22\\)?",
+      "r": 5,
+      "com": "\\(x \\le 5{,}5\\): o maior inteiro é 5."
+     },
+     {
+      "tipo": "numero",
+      "q": "Você tirou 5 e 7 em duas provas. Qual a menor nota na terceira para a média ser pelo menos 6?",
+      "r": 6,
+      "com": "\\(\\frac{5 + 7 + n}{3} \\ge 6\\), \\(12 + n \\ge 18\\), \\(n \\ge 6\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene a resolução de \\(5 - 2x \\ge 11\\).",
+      "itens": [
+       "\\(5 - 2x \\ge 11\\)",
+       "\\(-2x \\ge 6\\)",
+       "dividir por \\(-2\\) e virar o sinal",
+       "\\(x \\le -3\\)"
+      ],
+      "com": "Teste \\(x = -4\\): \\(5 + 8 = 13 \\ge 11\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue a inequação ao desenho na reta.",
+      "pares": [
+       [
+        "\\(x \\gt 2\\)",
+        "bolinha aberta no 2, pinta à direita"
+       ],
+       [
+        "\\(x \\le 2\\)",
+        "bolinha fechada no 2, pinta à esquerda"
+       ],
+       [
+        "\\(x \\ge 2\\)",
+        "bolinha fechada no 2, pinta à direita"
+       ],
+       [
+        "\\(x \\lt 2\\)",
+        "bolinha aberta no 2, pinta à esquerda"
+       ]
+      ],
+      "com": "Com o igual (\\(\\le\\), \\(\\ge\\)), o 2 entra: bolinha fechada."
+     }
+    ]
+   }
   },
   {
    "t": "Sistemas de equações do 1º grau",
@@ -1315,7 +1881,165 @@
    ],
    "le": "Dante, Teláris Matemática 8º ano, capítulo sobre sistemas de equações do 1º grau.",
    "video": "",
-   "id": 128
+   "id": 128,
+   "missao": {
+    "gancho": {
+     "h": "Pastel e caldo de cana",
+     "p": "Na feira, 2 pastéis e 1 caldo de cana custam R$ 22. Um pastel e um caldo custam R$ 14.",
+     "palpite": {
+      "q": "Quanto custa um pastel?",
+      "alts": [
+       "R$ 7",
+       "R$ 8",
+       "R$ 11",
+       "R$ 6"
+      ],
+      "c": 1,
+      "rev": "A diferença entre os dois pedidos é exatamente 1 pastel: \\(22 - 14 = 8\\). Então o caldo custa \\(14 - 8 = 6\\). Isso é o método da adição: \\(2p + c = 22\\) menos \\(p + c = 14\\) dá \\(p = 8\\)."
+     }
+    },
+    "sabia": "Um livro chinês de cerca de 2 000 anos, os Nove Capítulos da Arte Matemática, já resolvia sistemas com várias incógnitas usando tabelas de números.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "A equação \\(x + y = 10\\), sozinha, tem uma única solução.",
+      "v": false,
+      "com": "Tem infinitas: 5 e 5, 3 e 7, 0 e 10… É preciso uma segunda informação."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "No sistema \\(y = 2x\\) e \\(x + y = 15\\), quanto vale \\(x\\)?",
+      "r": 5,
+      "com": "Substitua: \\(x + 2x = 15\\), \\(x = 5\\) (e \\(y = 10\\))."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Some as equações: \\(x + y = 20\\) e \\(x - y = 4\\). Quanto vale \\(x\\)?",
+      "r": 12,
+      "com": "\\(2x = 24\\), \\(x = 12\\) (e \\(y = 8\\))."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "As duas retas de um sistema são paralelas. Então o sistema…",
+      "alts": [
+       "tem uma única solução",
+       "não tem solução",
+       "tem duas soluções",
+       "tem a solução \\((0, 0)\\)"
+      ],
+      "c": 1,
+      "com": "A solução é o ponto de cruzamento. Paralelas nunca se cruzam."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         0,
+         5
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         3,
+         2
+        ]
+       ],
+       "lim": 5
+      },
+      "missao": "Marque três pontos de \\(x + y = 5\\): \\((0, 5)\\), \\((2, 3)\\) e \\((5, 0)\\). Depois marque \\((3, 2)\\).",
+      "dica": "Primeiro anda no \\(x\\), depois sobe no \\(y\\).",
+      "fim": "Os pontos de \\(x + y = 5\\) ficam alinhados. O \\((3, 2)\\) também está nessa reta, e é a solução do sistema com \\(x - y = 1\\)."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 1,
+        "b": -1
+       }
+      },
+      "missao": "Ajuste a reta \\(y = x - 1\\), que é a equação \\(x - y = 1\\).",
+      "dica": "Inclinação 1 e corta o eixo \\(y\\) no \\(-1\\).",
+      "fim": "Ela cruza a reta \\(x + y = 5\\) no ponto \\((3, 2)\\): a solução do sistema."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "No sistema \\(x + y = 9\\) e \\(x - y = 3\\), quanto vale \\(y\\)?",
+      "r": 3,
+      "com": "Somando: \\(2x = 12\\), \\(x = 6\\). Então \\(y = 3\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Num estacionamento há carros e motos: 20 veículos e 64 rodas. Quantos carros?",
+      "alts": [
+       "10",
+       "12",
+       "8",
+       "16"
+      ],
+      "c": 1,
+      "com": "\\(c + m = 20\\) e \\(4c + 2m = 64\\). Tirando o dobro da primeira: \\(2c = 24\\), \\(c = 12\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "O par \\((2, 3)\\) é solução de \\(x + y = 5\\) e \\(2x - y = 1\\).",
+      "v": true,
+      "com": "\\(2 + 3 = 5\\) e \\(4 - 3 = 1\\): vale nas duas."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene o método da substituição.",
+      "itens": [
+       "isolar uma incógnita numa equação",
+       "substituir na outra equação",
+       "resolver a equação de uma incógnita só",
+       "voltar e achar a outra incógnita"
+      ],
+      "com": "É melhor isolar a incógnita que tem coeficiente 1."
+     },
+     {
+      "tipo": "numero",
+      "q": "Inteira a R$ 30 e meia a R$ 15. Foram vendidos 10 ingressos por R$ 240. Quantas inteiras?",
+      "r": 6,
+      "com": "\\(i + m = 10\\) e \\(30i + 15m = 240\\). Tirando 15 vezes a primeira: \\(15i = 90\\), \\(i = 6\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada sistema à solução \\((x, y)\\).",
+      "pares": [
+       [
+        "\\(x + y = 7\\) e \\(x - y = 1\\)",
+        "\\((4, 3)\\)"
+       ],
+       [
+        "\\(x + y = 7\\) e \\(x - y = 3\\)",
+        "\\((5, 2)\\)"
+       ],
+       [
+        "\\(x + y = 7\\) e \\(x - y = 5\\)",
+        "\\((6, 1)\\)"
+       ]
+      ],
+      "com": "Somando as equações, \\(2x\\) é 7 mais a diferença."
+     }
+    ]
+   }
   },
   {
    "t": "Produtos notáveis e fatoração",
@@ -1574,7 +2298,158 @@
    ],
    "le": "Iezzi, Dolce e Machado, Matemática e Realidade 8º ano, capítulo sobre produtos notáveis e fatoração.",
    "video": "",
-   "id": 129
+   "id": 129,
+   "missao": {
+    "gancho": {
+     "h": "O quadrado que cresceu",
+     "p": "Um quadrado de 10 cm de lado ganha 3 cm em cada lado e vira um quadrado de 13 cm.",
+     "palpite": {
+      "q": "Quanto a área aumentou?",
+      "alts": [
+       "9 cm²",
+       "60 cm²",
+       "69 cm²",
+       "30 cm²"
+      ],
+      "c": 2,
+      "rev": "\\((10 + 3)^2 = 100 + 2 \\cdot 10 \\cdot 3 + 9 = 169\\). O aumento é 69: duas faixas de \\(10 \\times 3\\) e um quadradinho de \\(3 \\times 3\\). Quem pensa \\(a^2 + b^2\\) esquece as faixas e responde 9."
+     }
+    },
+    "sabia": "Dá para calcular \\(51^2\\) de cabeça: \\((50 + 1)^2 = 2500 + 100 + 1 = 2601\\).",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "\\((x + 5)^2\\) = ?",
+      "alts": [
+       "\\(x^2 + 25\\)",
+       "\\(x^2 + 10x + 25\\)",
+       "\\(x^2 + 5x + 25\\)",
+       "\\(2x + 10\\)"
+      ],
+      "c": 1,
+      "com": "Quadrado do primeiro, mais duas vezes o primeiro pelo segundo, mais o quadrado do segundo."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Calcule \\(102 \\cdot 98\\) usando \\((a + b)(a - b) = a^2 - b^2\\).",
+      "r": 9996,
+      "com": "\\((100 + 2)(100 - 2) = 10000 - 4 = 9996\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Fatore \\(x^2 - 49\\).",
+      "alts": [
+       "\\((x - 7)^2\\)",
+       "\\((x + 7)(x - 7)\\)",
+       "\\(x(x - 49)\\)",
+       "\\((x - 49)(x + 1)\\)"
+      ],
+      "c": 1,
+      "com": "Diferença de dois quadrados: \\(x^2 - 7^2\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "\\(\\frac{x + 3}{x}\\) simplifica para 3, cortando o \\(x\\).",
+      "v": false,
+      "com": "Só se cancelam fatores, nunca termos de uma soma. Teste \\(x = 1\\): \\(\\frac{4}{1} = 4\\), não 3."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "retangulo",
+      "cfg": {
+       "alvo": {
+        "area": 25,
+        "perim": 20
+       }
+      },
+      "missao": "Monte o quadrado \\((3 + 2)^2\\) na malha.",
+      "dica": "O lado é \\(3 + 2\\).",
+      "fim": "25 quadradinhos: \\(3^2 = 9\\), mais duas faixas de \\(3 \\cdot 2 = 6\\), mais \\(2^2 = 4\\). E \\(9 + 6 + 6 + 4 = 25\\), não \\(9 + 4 = 13\\)."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": 1,
+        "b": 2,
+        "c": 1
+       }
+      },
+      "missao": "Ajuste a parábola até ela coincidir com \\(y = (x + 1)^2\\).",
+      "dica": "Desenvolva antes: \\((x + 1)^2 = x^2 + 2x + 1\\).",
+      "fim": "\\(a = 1\\), \\(b = 2\\), \\(c = 1\\). O 2 do meio é o \\(2ab\\) que muita gente esquece."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Calcule \\(31^2\\) usando \\((30 + 1)^2\\).",
+      "r": 961,
+      "com": "\\(900 + 60 + 1 = 961\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue o produto notável ao resultado.",
+      "pares": [
+       [
+        "\\((a + b)^2\\)",
+        "\\(a^2 + 2ab + b^2\\)"
+       ],
+       [
+        "\\((a - b)^2\\)",
+        "\\(a^2 - 2ab + b^2\\)"
+       ],
+       [
+        "\\((a + b)(a - b)\\)",
+        "\\(a^2 - b^2\\)"
+       ]
+      ],
+      "com": "O termo do meio aparece nos quadrados e some no produto da soma pela diferença."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\((x - 3)^2 = x^2 - 9\\)",
+      "v": false,
+      "com": "\\((x - 3)^2 = x^2 - 6x + 9\\). Teste \\(x = 3\\): o lado esquerdo dá 0 e o direito também, mas com \\(x = 0\\) dá 9 contra \\(-9\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Fatore \\(4x^2 + 12x\\).",
+      "alts": [
+       "\\(4x(x + 3)\\)",
+       "\\(4(x^2 + 12x)\\)",
+       "\\(x(4x + 3)\\)",
+       "\\(2x(2x + 12)\\)"
+      ],
+      "c": 0,
+      "com": "O fator comum é \\(4x\\). Confira: \\(4x \\cdot x + 4x \\cdot 3\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Se \\(a + b = 7\\) e \\(ab = 10\\), quanto vale \\(a^2 + b^2\\)?",
+      "r": 29,
+      "com": "\\((a + b)^2 = a^2 + b^2 + 2ab\\): \\(49 = a^2 + b^2 + 20\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "\\(x^2 - 6x + 9\\) é igual a:",
+      "alts": [
+       "\\((x + 3)^2\\)",
+       "\\((x - 3)^2\\)",
+       "\\((x - 9)(x + 1)\\)",
+       "\\((x - 3)(x + 3)\\)"
+      ],
+      "c": 1,
+      "com": "Trinômio quadrado perfeito: \\(x^2 - 2 \\cdot 3 \\cdot x + 3^2\\)."
+     }
+    ]
+   }
   }
  ]
 }

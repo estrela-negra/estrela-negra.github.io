@@ -266,7 +266,148 @@
      "leg": "Resolver 2ˣ = 8 é achar o x em que a curva y = 2ˣ atinge a altura 8: x = 3."
     }
    ],
-   "id": 148
+   "id": 148,
+   "missao": {
+    "gancho": {
+     "h": "Uma folha até a Lua",
+     "p": "Uma folha de papel tem cerca de 0,1 mm de espessura. Cada dobra dobra a espessura. Imagine que desse para dobrá-la 42 vezes.",
+     "palpite": {
+      "q": "Que espessura teria a folha dobrada 42 vezes?",
+      "alts": [
+       "A altura de um prédio",
+       "A altura de uma montanha",
+       "Mais que a distância da Terra à Lua",
+       "A largura do Brasil"
+      ],
+      "c": 2,
+      "rev": "\\(0{,}1 \\text{ mm} \\cdot 2^{42} \\approx 4{,}4 \\cdot 10^{11}\\) mm, cerca de 440 mil km. A Lua está a uns 384 mil km. Dobrar 42 vezes é multiplicar por mais de 4 trilhões."
+     }
+    },
+    "sabia": "Uma lenda antiga conta que o inventor do xadrez pediu 1 grão de trigo na 1ª casa, 2 na 2ª, 4 na 3ª… Só a última casa teria \\(2^{63}\\) grãos, muito mais que todo o trigo colhido no mundo num ano.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Quanto vale \\(-3^2\\)?",
+      "alts": [
+       "9",
+       "−9",
+       "−6",
+       "6"
+      ],
+      "c": 1,
+      "com": "Sem parênteses, o expoente vale só para o 3: \\(-(3^2) = -9\\). Já \\((-3)^2 = 9\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Resolva \\(3^x = 81\\).",
+      "r": 4,
+      "com": "\\(81 = 3^4\\). Bases iguais, expoentes iguais: \\(x = 4\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Resolva \\(2^{x+1} + 2^x = 24\\).",
+      "r": 3,
+      "com": "\\(2^{x+1} = 2 \\cdot 2^x\\). Então \\(3 \\cdot 2^x = 24\\), \\(2^x = 8\\), \\(x = 3\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Em \\(3^x = 20\\), o x fica entre…",
+      "alts": [
+       "1 e 2",
+       "2 e 3",
+       "3 e 4",
+       "19 e 20"
+      ],
+      "c": 1,
+      "com": "\\(3^2 = 9\\) e \\(3^3 = 27\\). Como 20 está entre 9 e 27, x está entre 2 e 3."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "exp",
+       "alvo": {
+        "a": 1,
+        "b": 2
+       },
+       "ini": {
+        "a": 0.5,
+        "b": 1
+       }
+      },
+      "missao": "Monte a curva \\(y = 2^x\\).",
+      "dica": "a é o valor em \\(x = 0\\). b é o fator que multiplica a cada passo.",
+      "fim": "Passa por \\((0, 1)\\), \\((1, 2)\\), \\((2, 4)\\): cada passo dobra."
+     },
+     {
+      "w": "potencias",
+      "cfg": {
+       "alvo": 8
+      },
+      "missao": "A folha dobrada 42 vezes teria uns \\(4 \\cdot 10^{8}\\) metros. Leve o expoente até a distância Terra–Lua.",
+      "fim": "\\(10^8\\) m é a ordem de grandeza da distância até a Lua. 42 dobras chegam lá."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(2^{10} = ?\\)",
+      "r": 1024,
+      "com": "\\(2^5 = 32\\) e \\(32 \\cdot 32 = 1024\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(5^0 = 0\\)",
+      "v": false,
+      "com": "Qualquer base diferente de zero elevada a 0 dá 1."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Resolva \\(9^x = 27\\).",
+      "alts": [
+       "\\(x = 3\\)",
+       "\\(x = \\frac{3}{2}\\)",
+       "\\(x = \\frac{2}{3}\\)",
+       "\\(x = 18\\)"
+      ],
+      "c": 1,
+      "com": "\\(3^{2x} = 3^3\\), então \\(2x = 3\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "\\(2^{-1}\\)",
+       "\\(2^0\\)",
+       "\\(4^1\\)",
+       "\\(2^3\\)"
+      ],
+      "com": "Valem 0,5, 1, 4 e 8."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(9^x - 12 \\cdot 3^x + 27 = 0\\). Qual é a maior solução?",
+      "r": 2,
+      "com": "Com \\(y = 3^x\\): \\(y^2 - 12y + 27 = 0\\), \\(y = 3\\) ou \\(y = 9\\). Então \\(x = 1\\) ou \\(x = 2\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Um perfil começa com 100 seguidores e dobra todo mês. Em quantos meses passa de 10 000?",
+      "min": 0,
+      "max": 20,
+      "passo": 1,
+      "r": 7,
+      "tol": 0.5,
+      "un": "meses",
+      "com": "Precisa de \\(2^n > 100\\). \\(2^6 = 64\\), \\(2^7 = 128\\): 7 meses."
+     }
+    ]
+   }
   },
   {
    "t": "Função exponencial e crescimento",
@@ -544,7 +685,160 @@
      "leg": "Somar 300 contra dobrar, a partir de 300: no passo 5, 1 800 contra 9 600."
     }
    ],
-   "id": 149
+   "id": 149,
+   "missao": {
+    "gancho": {
+     "h": "A mesada que dobra",
+     "p": "Proposta A: R$ 100 por dia durante 30 dias. Proposta B: R$ 0,01 no 1º dia, R$ 0,02 no 2º, R$ 0,04 no 3º, sempre dobrando, por 30 dias.",
+     "palpite": {
+      "q": "Qual proposta paga mais no total?",
+      "alts": [
+       "A, de longe",
+       "B, de longe",
+       "Dão quase o mesmo"
+      ],
+      "c": 1,
+      "rev": "A paga R$ 3 000. Em B, só o 30º dia paga \\(0{,}01 \\cdot 2^{29} \\approx\\) R$ 5,4 milhões. O total passa de R$ 10 milhões. O exponencial começa devagar e depois dispara."
+     }
+    },
+    "sabia": "Em condições ideais de laboratório, algumas bactérias se dividem a cada 20 minutos: uma vira 2, depois 4, 8… crescimento exponencial puro.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Qual é a imagem de \\(f(x) = 3^x\\)?",
+      "alts": [
+       "\\(\\mathbb{R}\\)",
+       "\\(]0, +\\infty[\\)",
+       "\\([0, +\\infty[\\)",
+       "\\([1, +\\infty[\\)"
+      ],
+      "c": 1,
+      "com": "Potência de base positiva é sempre positiva, e nunca chega a zero."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "\\(\\left(\\frac{1}{2}\\right)^x > \\frac{1}{8}\\) vale para…",
+      "alts": [
+       "\\(x > 3\\)",
+       "\\(x < 3\\)",
+       "\\(x > -3\\)",
+       "\\(x < -3\\)"
+      ],
+      "c": 1,
+      "com": "\\(\\frac{1}{8} = \\left(\\frac{1}{2}\\right)^3\\). Base entre 0 e 1: a desigualdade inverte."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Uma cidade tem 10 000 habitantes e cresce 10% ao ano. Quantos habitantes terá em 2 anos?",
+      "r": 12100,
+      "com": "\\(10\\,000 \\cdot 1{,}1^2 = 12\\,100\\). O 2º ano rende 10% sobre 11 000, não sobre 10 000."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "A tabela 5, 15, 45, 135 (anos seguidos) mostra crescimento…",
+      "alts": [
+       "linear (soma 10)",
+       "exponencial (razão 3)",
+       "nem um nem outro"
+      ],
+      "c": 1,
+      "com": "As diferenças mudam (10, 30, 90), mas a razão é sempre 3."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "exp",
+       "alvo": {
+        "a": 2,
+        "b": 1.5
+       },
+       "ini": {
+        "a": 1,
+        "b": 2
+       }
+      },
+      "missao": "Monte \\(y = 2 \\cdot 1{,}5^x\\): começa em 2 e cresce 50% a cada passo.",
+      "dica": "a é o valor inicial; b é o fator de crescimento.",
+      "fim": "Crescer 50% é multiplicar por 1,5 a cada unidade de x."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "exp",
+       "alvo": {
+        "a": 1,
+        "b": 0.5
+       },
+       "ini": {
+        "a": 1,
+        "b": 2
+       }
+      },
+      "missao": "Agora faça a curva cair: \\(y = 0{,}5^x\\).",
+      "fim": "Base entre 0 e 1 dá função decrescente: cada passo corta pela metade."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(f(x) = 2^x\\). Quanto vale \\(f(5)\\)?",
+      "r": 32,
+      "com": "\\(2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 32\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "O gráfico de \\(f(x) = 5^x\\) passa pelo ponto \\((0, 1)\\).",
+      "v": true,
+      "com": "\\(5^0 = 1\\). Toda \\(a^x\\) passa por \\((0, 1)\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Algo que perde 20% ao ano é multiplicado, a cada ano, por…",
+      "alts": [
+       "0,2",
+       "0,8",
+       "1,2",
+       "−0,2"
+      ],
+      "c": 1,
+      "com": "Sobram 80%: fator \\(1 - 0{,}2 = 0{,}8\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "\\(\\left(\\frac{1}{2}\\right)^3\\)",
+       "\\(2^3\\)",
+       "\\(3^2\\)",
+       "\\(3^3\\)"
+      ],
+      "com": "Valem 0,125, 8, 9 e 27."
+     },
+     {
+      "tipo": "numero",
+      "q": "Uma mensagem chega a 3 pessoas, e a cada hora o número de pessoas que a receberam triplica. Quantas pessoas depois de 4 horas?",
+      "r": 243,
+      "com": "\\(3 \\cdot 3^4 = 3 \\cdot 81 = 243\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Um carro de R$ 80 mil perde 10% do valor por ano. Quanto vale depois de 3 anos?",
+      "min": 0,
+      "max": 80,
+      "passo": 1,
+      "r": 58.32,
+      "tol": 2,
+      "un": "mil reais",
+      "com": "\\(80 \\cdot 0{,}9^3 = 80 \\cdot 0{,}729 \\approx 58{,}3\\) mil reais."
+     }
+    ]
+   }
   },
   {
    "t": "Logaritmo: definição e propriedades",
@@ -814,7 +1108,152 @@
      "leg": "Na régua de cima o número multiplica por 10; na de baixo o logaritmo soma 1. O 2 cai em 0,301 e o 5 em 0,699."
     }
    ],
-   "id": 150
+   "id": 150,
+   "missao": {
+    "gancho": {
+     "h": "Quantos algarismos?",
+     "p": "O número \\(2^{100}\\) é enorme. Escrito por extenso, quantos algarismos ele tem?",
+     "palpite": {
+      "q": "Quantos algarismos tem \\(2^{100}\\)?",
+      "alts": [
+       "31",
+       "100",
+       "200",
+       "50"
+      ],
+      "c": 0,
+      "rev": "\\(\\log 2^{100} = 100 \\cdot \\log 2 \\approx 30{,}1\\). Então \\(2^{100} \\approx 10^{30{,}1}\\), um número com 31 algarismos. O logaritmo conta os zeros por você."
+     }
+    },
+    "sabia": "A régua de cálculo, usada por engenheiros até os anos 1970, multiplicava números somando comprimentos marcados em escala logarítmica.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "\\(\\log_3 81 = ?\\)",
+      "r": 4,
+      "com": "3 elevado a quanto dá 81? \\(3^4 = 81\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Qual destes não existe?",
+      "alts": [
+       "\\(\\log_2 1\\)",
+       "\\(\\log_5 0{,}2\\)",
+       "\\(\\log_3 (-9)\\)",
+       "\\(\\log 0{,}001\\)"
+      ],
+      "c": 2,
+      "com": "Potência de base positiva nunca dá negativo, então não existe logaritmo de número negativo."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Use \\(\\log 2 \\approx 0{,}301\\) e \\(\\log 3 \\approx 0{,}477\\). Quanto vale \\(\\log 12\\)?",
+      "r": 1.079,
+      "tol": 0.005,
+      "com": "\\(12 = 2^2 \\cdot 3\\): \\(2 \\cdot 0{,}301 + 0{,}477 = 1{,}079\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Um número N tem \\(\\log N \\approx 8{,}4\\). Quantos algarismos ele tem?",
+      "r": 9,
+      "com": "\\(10^8 \\le N < 10^9\\): está entre 100 milhões e 1 bilhão, com 9 algarismos."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "potencias",
+      "cfg": {
+       "alvo": 6
+      },
+      "missao": "O log decimal conta zeros. Leve o expoente até o número cujo log é 6.",
+      "fim": "\\(\\log 10^6 = 6\\): um milhão tem 6 zeros."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 4,
+       "passo": 0.1,
+       "marcas": 1,
+       "alvo": 2.7,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até um valor aproximado de \\(\\log 500\\).",
+      "dica": "\\(\\log 100 = 2\\) e \\(\\log 1000 = 3\\). E \\(\\log 500 = \\log 1000 - \\log 2\\).",
+      "fim": "\\(3 - 0{,}301 \\approx 2{,}7\\). 500 está no meio de 100 e 1000, mas o log não está no meio: ele cresce devagar."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(\\log_2 32 = ?\\)",
+      "r": 5,
+      "com": "\\(2^5 = 32\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(\\log(b + c) = \\log b + \\log c\\)",
+      "v": false,
+      "com": "A soma dos logs é o log do produto: \\(\\log b + \\log c = \\log(bc)\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "\\(\\log_4 2 = ?\\)",
+      "alts": [
+       "2",
+       "\\(\\frac{1}{2}\\)",
+       "\\(\\frac{1}{4}\\)",
+       "8"
+      ],
+      "c": 1,
+      "com": "\\(4^{1/2} = \\sqrt{4} = 2\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada expressão ao seu valor (base a permitida).",
+      "pares": [
+       [
+        "\\(\\log_a 1\\)",
+        "\\(0\\)"
+       ],
+       [
+        "\\(\\log_a a\\)",
+        "\\(1\\)"
+       ],
+       [
+        "\\(a^{\\log_a b}\\)",
+        "\\(b\\)"
+       ],
+       [
+        "\\(\\log_a a^n\\)",
+        "\\(n\\)"
+       ]
+      ],
+      "com": "Tudo sai da definição: \\(\\log_a b\\) é o expoente que leva a até b."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\log_5 \\frac{1}{25} = ?\\)",
+      "r": -2,
+      "com": "\\(5^{-2} = \\frac{1}{25}\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "\\(\\log_2 1\\)",
+       "\\(\\log 50\\)",
+       "\\(\\log_3 27\\)",
+       "\\(\\log_2 16\\)"
+      ],
+      "com": "Valem 0, cerca de 1,7, 3 e 4."
+     }
+    ]
+   }
   },
   {
    "t": "Equações logarítmicas e mudança de base",
@@ -1083,7 +1522,140 @@
      "leg": "Resolver log₂ x = 3 é achar onde a curva atinge a altura 3: em x = 8."
     }
    ],
-   "id": 151
+   "id": 151,
+   "missao": {
+    "gancho": {
+     "h": "O vídeo que viraliza",
+     "p": "Um vídeo tem 1 000 visualizações. A cada dia, o número de visualizações triplica.",
+     "palpite": {
+      "q": "Em quantos dias ele passa de 1 milhão?",
+      "alts": [
+       "Cerca de 333 dias",
+       "Cerca de 30 dias",
+       "7 dias",
+       "3 dias"
+      ],
+      "c": 2,
+      "rev": "Precisa de \\(3^t = 1000\\): \\(t = \\frac{\\log 1000}{\\log 3} \\approx \\frac{3}{0{,}477} \\approx 6{,}3\\). Em 6 dias são 729 mil; no 7º, passa de 2 milhões."
+     }
+    },
+    "sabia": "A constante \\(e \\approx 2{,}718\\), base do ln da calculadora, ganhou essa letra com o matemático Leonhard Euler, no século XVIII.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Resolva \\(\\log_2(3x - 1) = 3\\).",
+      "r": 3,
+      "com": "Pela definição, \\(3x - 1 = 2^3 = 8\\), então \\(x = 3\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Resolva \\(\\log_3 x + \\log_3(x - 8) = 2\\). Qual é a única solução válida?",
+      "r": 9,
+      "com": "\\(x(x - 8) = 9\\) dá \\(x = 9\\) ou \\(x = -1\\). Com −1 o logaritmando fica negativo: descarte."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Quanto vale \\(\\log_2 5 \\cdot \\log_5 8\\)?",
+      "r": 3,
+      "com": "Mudando de base, o 5 se cancela: \\(\\frac{\\log 5}{\\log 2} \\cdot \\frac{\\log 8}{\\log 5} = \\log_2 8 = 3\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Resolva \\(2^x = 12\\) com \\(\\log 2 \\approx 0{,}301\\) e \\(\\log 3 \\approx 0{,}477\\). Duas casas decimais.",
+      "r": 3.58,
+      "tol": 0.05,
+      "com": "\\(x = \\frac{\\log 12}{\\log 2} \\approx \\frac{1{,}079}{0{,}301} \\approx 3{,}58\\). Faz sentido: entre 3 (8) e 4 (16)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 5,
+       "passo": 0.1,
+       "marcas": 1,
+       "alvo": 3.3,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até a solução aproximada de \\(2^x = 10\\).",
+      "dica": "\\(2^3 = 8\\) e \\(2^4 = 16\\). E \\(x = \\frac{\\log 10}{\\log 2} = \\frac{1}{0{,}301}\\).",
+      "fim": "\\(x \\approx 3{,}32\\): pouco depois do 3, porque 10 está mais perto de 8 que de 16."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 5,
+       "passo": 0.1,
+       "marcas": 1,
+       "alvo": 2.1,
+       "ini": 0
+      },
+      "missao": "Agora \\(\\log_5 30\\), pela mudança de base.",
+      "dica": "\\(\\frac{\\log 30}{\\log 5} \\approx \\frac{1{,}477}{0{,}699}\\).",
+      "fim": "\\(\\approx 2{,}11\\). Confere: \\(5^2 = 25\\), um pouco menos que 30."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Resolva \\(\\log_5(x + 3) = 2\\).",
+      "r": 22,
+      "com": "\\(x + 3 = 25\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Em \\(\\log_2 x + \\log_2(x - 2) = 3\\), \\(x = -2\\) é solução.",
+      "v": false,
+      "com": "Com \\(x = -2\\) aparece \\(\\log_2(-2)\\), que não existe. Só \\(x = 4\\) serve."
+     },
+     {
+      "tipo": "escolha",
+      "q": "\\(\\log_2 10\\) é igual a…",
+      "alts": [
+       "\\(\\frac{\\log 2}{\\log 10}\\)",
+       "\\(\\frac{\\log 10}{\\log 2}\\)",
+       "\\(\\log 10 - \\log 2\\)",
+       "\\(\\log 5\\)"
+      ],
+      "c": 1,
+      "com": "Mudança de base: o logaritmando vai em cima, a base vai embaixo."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para resolver \\(3^x = 7\\).",
+      "itens": [
+       "aplique log dos dois lados",
+       "\\(x \\log 3 = \\log 7\\)",
+       "\\(x = \\frac{\\log 7}{\\log 3}\\)",
+       "\\(x \\approx 1{,}77\\)"
+      ],
+      "com": "O expoente desce multiplicando, e aí é só dividir."
+     },
+     {
+      "tipo": "numero",
+      "q": "Resolva \\(\\log_2 x - \\log_4 x = 1\\).",
+      "r": 4,
+      "com": "\\(\\log_4 x = \\frac{1}{2}\\log_2 x\\). Fica \\(\\frac{1}{2}\\log_2 x = 1\\), \\(\\log_2 x = 2\\), \\(x = 4\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Uma dívida cresce 10% ao mês. Em quantos meses ela dobra?",
+      "min": 0,
+      "max": 20,
+      "passo": 0.5,
+      "r": 7.27,
+      "tol": 0.6,
+      "un": "meses",
+      "com": "\\(1{,}1^t = 2\\): \\(t = \\frac{\\log 2}{\\log 1{,}1} \\approx 7{,}3\\) meses."
+     }
+    ]
+   }
   },
   {
    "t": "Função logarítmica",
@@ -1353,7 +1925,167 @@
      "leg": "Os gráficos de 2ˣ e log₂ x são espelhos na reta y = x: o ponto (2, 4) de um vira (4, 2) do outro."
     }
    ],
-   "id": 152
+   "id": 152,
+   "missao": {
+    "gancho": {
+     "h": "Um milhão de nomes",
+     "p": "Você procura um nome numa lista em ordem alfabética com 1 milhão de nomes. Abre sempre no meio, vê se o nome está antes ou depois e descarta a metade errada.",
+     "palpite": {
+      "q": "No máximo, quantas aberturas você precisa?",
+      "alts": [
+       "Cerca de 500 000",
+       "Cerca de 1 000",
+       "Cerca de 20",
+       "Cerca de 100"
+      ],
+      "c": 2,
+      "rev": "Cada abertura corta a lista pela metade. São \\(\\log_2 1\\,000\\,000 \\approx 20\\) aberturas, porque \\(2^{20} = 1\\,048\\,576\\). O logaritmo cresce devagar."
+     }
+    },
+    "sabia": "O brilho das estrelas na escala de magnitudes é logarítmico: 5 magnitudes de diferença significam 100 vezes mais brilho.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Se \\(2^5 = 32\\), qual ponto está no gráfico de \\(y = \\log_2 x\\)?",
+      "alts": [
+       "\\((5, 32)\\)",
+       "\\((32, 5)\\)",
+       "\\((2, 5)\\)",
+       "\\((5, 2)\\)"
+      ],
+      "c": 1,
+      "com": "A inversa troca x com y: \\(\\log_2 32 = 5\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "vf",
+      "q": "O gráfico de \\(y = \\log_2 x\\) corta o eixo y.",
+      "v": false,
+      "com": "O eixo y é assíntota: x nunca chega a 0, porque não existe \\(\\log_2 0\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "O domínio de \\(f(x) = \\log(2x - 8)\\) é \\(x >\\) quanto?",
+      "r": 4,
+      "com": "\\(2x - 8 > 0\\), então \\(x > 4\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Resolva \\(\\log_{1/2} x > 2\\).",
+      "alts": [
+       "\\(x > 4\\)",
+       "\\(x > \\frac{1}{4}\\)",
+       "\\(0 < x < \\frac{1}{4}\\)",
+       "\\(x < 4\\)"
+      ],
+      "c": 2,
+      "com": "\\(2 = \\log_{1/2}\\frac{1}{4}\\). Base entre 0 e 1 inverte: \\(x < \\frac{1}{4}\\). Com o domínio, \\(0 < x < \\frac{1}{4}\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         1
+        ],
+        [
+         4,
+         2
+        ]
+       ]
+      },
+      "missao": "Marque três pontos do gráfico de \\(y = \\log_2 x\\): para x = 1, 2 e 4.",
+      "dica": "\\(\\log_2 1 = 0\\), \\(\\log_2 2 = 1\\), \\(\\log_2 4 = 2\\).",
+      "fim": "Para o y subir 1, o x precisa dobrar. Por isso a curva fica cada vez mais deitada."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 20,
+       "passo": 1,
+       "marcas": 5,
+       "alvo": 10,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até \\(\\log_2 1024\\).",
+      "dica": "Quantas vezes você dobra o 1 até chegar a 1024?",
+      "fim": "\\(2^{10} = 1024\\). O x foi até mil e o log só chegou a 10."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Resolva \\(\\log_3 x = -1\\).",
+      "r": 0.3333,
+      "tol": 0.001,
+      "com": "\\(x = 3^{-1} = \\frac{1}{3}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(\\log x^2\\) e \\(2\\log x\\) têm o mesmo domínio.",
+      "v": false,
+      "com": "\\(\\log x^2\\) existe para todo \\(x \\ne 0\\); \\(2\\log x\\), só para \\(x > 0\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Qual destas funções é crescente?",
+      "alts": [
+       "\\(\\log_{0{,}5} x\\)",
+       "\\(\\log_3 x\\)",
+       "\\(\\log_{1/3} x\\)"
+      ],
+      "c": 1,
+      "com": "Base maior que 1: crescente. Base entre 0 e 1: decrescente."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada função ao que acontece com o gráfico de \\(\\log_2 x\\).",
+      "pares": [
+       [
+        "\\(\\log_2 x + 1\\)",
+        "sobe 1 unidade"
+       ],
+       [
+        "\\(\\log_2(x - 3)\\)",
+        "vai 3 unidades para a direita"
+       ],
+       [
+        "\\(-\\log_2 x\\)",
+        "espelha no eixo x"
+       ]
+      ],
+      "com": "Somar fora mexe na altura; mexer dentro desloca para os lados."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\log_2(x - 1) < 3\\). Qual é o maior inteiro que serve?",
+      "r": 8,
+      "com": "Domínio \\(x > 1\\) e \\(x - 1 < 8\\): \\(1 < x < 9\\). O maior inteiro é 8."
+     },
+     {
+      "tipo": "estima",
+      "q": "Para \\(\\log_2 x\\) chegar a 20, quanto x precisa valer, em milhões?",
+      "min": 0,
+      "max": 10,
+      "passo": 0.1,
+      "r": 1.05,
+      "tol": 0.2,
+      "un": "milhões",
+      "com": "\\(2^{20} = 1\\,048\\,576\\): pouco mais de 1 milhão."
+     }
+    ]
+   }
   },
   {
    "t": "Aplicações: juros compostos, pH, decibéis e meia-vida",
@@ -1627,7 +2359,157 @@
      "leg": "Decaimento do iodo-131: 100 g caem para 50, 25 e 12,5 g a cada 8 dias."
     }
    ],
-   "id": 153
+   "id": 153,
+   "missao": {
+    "gancho": {
+     "h": "Conversa ou show?",
+     "p": "Uma conversa tem cerca de 60 dB. Um show, cerca de 110 dB. O número não chega a ser o dobro.",
+     "palpite": {
+      "q": "Quantas vezes o som do show é mais intenso?",
+      "alts": [
+       "Quase 2 vezes",
+       "50 vezes",
+       "100 000 vezes"
+      ],
+      "c": 2,
+      "rev": "Cada 10 dB multiplica a intensidade por 10. São 50 dB de diferença: \\(10^5 = 100\\,000\\) vezes. A escala é logarítmica."
+     }
+    },
+    "sabia": "A escala de pH foi proposta em 1909 pelo químico dinamarquês Søren Sørensen.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "R$ 1 000 aplicados a 10% ao ano, juros compostos, por 2 anos. Qual o montante, em reais?",
+      "r": 1210,
+      "com": "\\(1000 \\cdot 1{,}1^2 = 1210\\). No simples daria 1 200."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Uma solução de pH 4 é quantas vezes mais ácida que uma de pH 6?",
+      "r": 100,
+      "com": "2 unidades de pH: \\(10^2 = 100\\) vezes mais íons \\(\\mathrm{H^+}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Se a intensidade de um som fica 1 000 vezes maior, quantos dB ele ganha?",
+      "r": 30,
+      "com": "\\(10 \\log 1000 = 10 \\cdot 3 = 30\\) dB."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Um material tem meia-vida de 8 dias. De 80 g, quantos gramas restam depois de 24 dias?",
+      "r": 10,
+      "com": "24 dias são 3 meias-vidas: \\(80 \\to 40 \\to 20 \\to 10\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "exp",
+       "alvo": {
+        "a": 4,
+        "b": 0.5
+       },
+       "ini": {
+        "a": 1,
+        "b": 2
+       }
+      },
+      "missao": "Monte o decaimento de 4 g de um material com meia-vida de 1 unidade de tempo: \\(m(t) = 4 \\cdot 0{,}5^t\\).",
+      "fim": "4, 2, 1, 0,5…: a massa cai pela metade a cada meia-vida, mas nunca chega a zero."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 14,
+       "passo": 1,
+       "marcas": 1,
+       "alvo": 4,
+       "ini": 7
+      },
+      "missao": "A água pura tem pH 7. Leve o ponto até o pH de uma solução 1 000 vezes mais ácida.",
+      "dica": "Cada unidade a menos é 10 vezes mais ácido.",
+      "fim": "\\(1000 = 10^3\\): três unidades abaixo, pH 4."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Uma solução tem \\([\\mathrm{H^+}] = 10^{-3}\\) mol/L. Qual é o pH?",
+      "alts": [
+       "−3",
+       "3",
+       "0,001",
+       "11"
+      ],
+      "c": 1,
+      "com": "\\(\\mathrm{pH} = -\\log 10^{-3} = 3\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Somar 10 dB dobra a intensidade do som.",
+      "v": false,
+      "com": "Somar 10 dB multiplica por 10. Quem dobra é somar cerca de 3 dB."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um fóssil tem 25% do carbono-14 original. Quantas meias-vidas se passaram?",
+      "r": 2,
+      "com": "\\(100\\% \\to 50\\% \\to 25\\%\\): duas meias-vidas."
+     },
+     {
+      "tipo": "estima",
+      "q": "R$ 1 000 a 1% ao mês, juros compostos. Em quantos meses o dinheiro dobra?",
+      "min": 0,
+      "max": 150,
+      "passo": 1,
+      "r": 70,
+      "tol": 5,
+      "un": "meses",
+      "com": "\\(t = \\frac{\\log 2}{\\log 1{,}01} \\approx 70\\) meses, quase 6 anos."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada aplicação à sua fórmula.",
+      "pares": [
+       [
+        "juros compostos",
+        "\\(M = C(1 + i)^t\\)"
+       ],
+       [
+        "pH",
+        "\\(-\\log[\\mathrm{H^+}]\\)"
+       ],
+       [
+        "decibéis",
+        "\\(10\\log\\frac{I}{I_0}\\)"
+       ],
+       [
+        "meia-vida",
+        "\\(m_0\\left(\\frac{1}{2}\\right)^{t/T}\\)"
+       ]
+      ],
+      "com": "\"Quanto vai ter?\" pede exponencial; \"qual o nível?\" pede logaritmo."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene da solução mais ácida para a mais básica.",
+      "itens": [
+       "\\([\\mathrm{H^+}] = 10^{-2}\\)",
+       "\\([\\mathrm{H^+}] = 10^{-5}\\)",
+       "\\([\\mathrm{H^+}] = 10^{-7}\\)",
+       "\\([\\mathrm{H^+}] = 10^{-12}\\)"
+      ],
+      "com": "pH 2, 5, 7 e 12. Mais \\(\\mathrm{H^+}\\), mais ácido."
+     }
+    ]
+   }
   }
  ]
 }

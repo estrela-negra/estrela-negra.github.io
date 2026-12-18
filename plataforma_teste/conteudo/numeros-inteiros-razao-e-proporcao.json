@@ -276,7 +276,160 @@
    ],
    "le": "Dante, Teláris Matemática 7º ano, capítulo sobre números inteiros (reta numérica e módulo).",
    "video": "",
-   "id": 118
+   "id": 118,
+   "missao": {
+    "gancho": {
+     "h": "O elevador do shopping",
+     "p": "Você entra no elevador no 3º andar e aperta para descer 5 andares. No painel, o térreo é o 0 e os subsolos aparecem com sinal de menos.",
+     "palpite": {
+      "q": "Em que andar o elevador para?",
+      "alts": [
+       "No 2º andar",
+       "No térreo",
+       "No subsolo 2, o \\(-2\\)"
+      ],
+      "c": 2,
+      "rev": "Descer 3 andares leva ao térreo (0). Faltam mais 2 para baixo: \\(3 - 5 = -2\\). Quem responde 2º andar fez \\(5 - 3\\), que é outra conta."
+     }
+    },
+    "sabia": "Matemáticos da Índia já usavam números negativos para representar dívidas no século VII, muito antes de eles serem aceitos na Europa.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Qual destas situações pede um número negativo?",
+      "alts": [
+       "Ter R$ 50 no bolso",
+       "Fazer 5 graus abaixo de zero",
+       "Subir 3 andares",
+       "Ganhar 2 pontos no jogo"
+      ],
+      "c": 1,
+      "com": "Abaixo de zero é o contrário de acima: \\(-5\\,^\\circ\\mathrm{C}\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "vf",
+      "q": "\\(-8\\) é maior que \\(-3\\).",
+      "v": false,
+      "com": "Na reta, \\(-8\\) fica mais à esquerda. Dever R$ 8 é pior que dever R$ 3."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Quanto é \\(|-7| + |3|\\)?",
+      "r": 10,
+      "com": "O módulo é a distância até o zero: \\(7 + 3 = 10\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "De manhã fazia \\(-4\\,^\\circ\\mathrm{C}\\) e à tarde \\(9\\,^\\circ\\mathrm{C}\\). Quantos graus a temperatura subiu?",
+      "r": 13,
+      "com": "Final menos inicial: \\(9 - (-4) = 13\\). São 4 graus até o zero e mais 9."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -5,
+       "max": 10,
+       "passo": 1,
+       "marcas": 1,
+       "alvo": -2,
+       "ini": 3
+      },
+      "missao": "O ponto está no 3º andar. Desça 5 andares.",
+      "fim": "\\(3 - 5 = -2\\): o subsolo 2."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -10,
+       "max": 10,
+       "passo": 1,
+       "marcas": 2,
+       "alvo": -7,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até o oposto de 7.",
+      "dica": "O oposto fica do outro lado do zero, à mesma distância.",
+      "fim": "7 e \\(-7\\) estão a 7 passos do zero: \\(|-7| = |7| = 7\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "\\(-9\\)",
+       "\\(-4\\)",
+       "0",
+       "2",
+       "5"
+      ],
+      "com": "Na reta, da esquerda para a direita."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Qual é o oposto de \\(-12\\)?",
+      "alts": [
+       "\\(-12\\)",
+       "12",
+       "0",
+       "\\(\\frac{1}{12}\\)"
+      ],
+      "c": 1,
+      "com": "Mesma distância do zero, lado contrário."
+     },
+     {
+      "tipo": "vf",
+      "q": "O módulo de um número nunca é negativo.",
+      "v": true,
+      "com": "Módulo é distância, e distância não é negativa."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual a distância entre \\(-3\\) e 5 na reta?",
+      "r": 8,
+      "com": "3 passos até o zero e mais 5: \\(5 - (-3) = 8\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Onde fica \\(-2{,}5\\) na reta?",
+      "min": -5,
+      "max": 5,
+      "passo": 0.5,
+      "r": -2.5,
+      "tol": 0.25,
+      "com": "No meio do caminho entre \\(-2\\) e \\(-3\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada pedido ao número.",
+      "pares": [
+       [
+        "\\(|-4|\\)",
+        "4"
+       ],
+       [
+        "oposto de 4",
+        "\\(-4\\)"
+       ],
+       [
+        "sucessor de \\(-4\\)",
+        "\\(-3\\)"
+       ],
+       [
+        "antecessor de \\(-4\\)",
+        "\\(-5\\)"
+       ]
+      ],
+      "com": "Sucessor é um passo à direita; antecessor, um passo à esquerda."
+     }
+    ]
+   }
   },
   {
    "t": "Operações com números inteiros e regras de sinais",
@@ -545,7 +698,157 @@
    ],
    "le": "Iezzi, Dolce e Machado, Matemática e Realidade 7º ano, capítulo sobre operações com números inteiros.",
    "video": "",
-   "id": 119
+   "id": 119,
+   "missao": {
+    "gancho": {
+     "h": "Tirar uma dívida",
+     "p": "Seu saldo está em \\(-\\)R$ 30. O banco descobre uma cobrança errada de R$ 20 e cancela essa dívida.",
+     "palpite": {
+      "q": "Qual é o novo saldo?",
+      "alts": [
+       "\\(-\\)R$ 50",
+       "\\(-\\)R$ 10",
+       "R$ 10",
+       "\\(-\\)R$ 30"
+      ],
+      "c": 1,
+      "rev": "Cancelar uma dívida é subtrair um negativo: \\(-30 - (-20) = -30 + 20 = -10\\). Você ficou R$ 20 mais rico, mas ainda deve R$ 10."
+     }
+    },
+    "sabia": "Na reta, multiplicar por \\(-1\\) é girar meia volta em torno do zero. Dois giros de meia volta voltam ao lugar: por isso \\((-1) \\cdot (-1) = 1\\).",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "\\((-15) + 8\\) = ?",
+      "r": -7,
+      "com": "Sinais diferentes: subtraia os módulos (\\(15 - 8 = 7\\)) e fique com o sinal do maior módulo."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "\\(-6 - (-10)\\) = ?",
+      "r": 4,
+      "com": "Subtrair é somar o oposto: \\(-6 + 10 = 4\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "\\((-3) \\cdot (-4) \\cdot (-2)\\) = ?",
+      "alts": [
+       "24",
+       "\\(-24\\)",
+       "\\(-9\\)",
+       "9"
+      ],
+      "c": 1,
+      "com": "Três fatores negativos (ímpar): resultado negativo. \\(3 \\cdot 4 \\cdot 2 = 24\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "\\(-3^2 = 9\\)",
+      "v": false,
+      "com": "Sem parênteses, o expoente vale só para o 3: \\(-3^2 = -9\\). Já \\((-3)^2 = 9\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -10,
+       "max": 10,
+       "passo": 1,
+       "marcas": 2,
+       "alvo": -7,
+       "ini": 5
+      },
+      "missao": "O ponto está no 5. Some \\(-12\\).",
+      "dica": "Somar negativo é andar para a esquerda.",
+      "fim": "\\(5 + (-12) = -7\\)."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -10,
+       "max": 10,
+       "passo": 1,
+       "marcas": 2,
+       "alvo": 5,
+       "ini": -4
+      },
+      "missao": "O ponto está no \\(-4\\). Calcule \\(-4 - (-9)\\).",
+      "dica": "Tirar \\(-9\\) é o mesmo que somar 9.",
+      "fim": "\\(-4 + 9 = 5\\): subtrair um negativo faz andar para a direita."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\((-48) \\div 6\\) = ?",
+      "r": -8,
+      "com": "Sinais diferentes na divisão: negativo."
+     },
+     {
+      "tipo": "escolha",
+      "q": "\\((-2)^3\\) = ?",
+      "alts": [
+       "8",
+       "\\(-8\\)",
+       "\\(-6\\)",
+       "6"
+      ],
+      "c": 1,
+      "com": "\\((-2)(-2)(-2)\\): três negativos, resultado negativo."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\((-1)^{100} = 1\\)",
+      "v": true,
+      "com": "Expoente par com base negativa dá positivo."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada conta ao resultado.",
+      "pares": [
+       [
+        "\\(-7 + 3\\)",
+        "\\(-4\\)"
+       ],
+       [
+        "\\(-7 - 3\\)",
+        "\\(-10\\)"
+       ],
+       [
+        "\\((-7) \\cdot 3\\)",
+        "\\(-21\\)"
+       ],
+       [
+        "\\(7 - (-3)\\)",
+        "10"
+       ]
+      ],
+      "com": "Na soma e na subtração, pense em andar na reta; na multiplicação, use a regra dos sinais."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "\\((-3)^3\\)",
+       "\\(-3^2\\)",
+       "\\(-3 + 5\\)",
+       "\\((-3)^2\\)"
+      ],
+      "com": "Os valores são \\(-27\\), \\(-9\\), 2 e 9."
+     },
+     {
+      "tipo": "numero",
+      "q": "Às 18h fazia 8 °C e a temperatura caiu 3 °C por hora durante 5 horas. Qual a temperatura final, em °C?",
+      "r": -7,
+      "com": "\\(8 + 5 \\cdot (-3) = 8 - 15 = -7\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Números racionais",
@@ -807,7 +1110,151 @@
    ],
    "le": "Dante, Teláris Matemática 7º ano, capítulo sobre números racionais (frações, decimais e reta numérica).",
    "video": "",
-   "id": 120
+   "id": 120,
+   "missao": {
+    "gancho": {
+     "h": "O número logo depois",
+     "p": "Nos inteiros, depois do 5 vem o 6, sem nada no meio. E com os números com vírgula?",
+     "palpite": {
+      "q": "Qual é o número racional logo depois de 0,5?",
+      "alts": [
+       "0,6",
+       "0,51",
+       "Não existe um \"logo depois\""
+      ],
+      "c": 2,
+      "rev": "Entre dois racionais diferentes sempre cabe outro, por exemplo a média dos dois. Entre 0,5 e 0,51 está 0,505; entre 0,5 e 0,505 está 0,5025, e assim para sempre."
+     }
+    },
+    "sabia": "\\(0{,}999\\ldots\\) é exatamente igual a 1: como \\(\\frac{1}{3} = 0{,}333\\ldots\\), três vezes isso dá \\(0{,}999\\ldots = \\frac{3}{3} = 1\\).",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "Todo número inteiro é racional.",
+      "v": true,
+      "com": "Basta escrever com denominador 1: \\(-3 = \\frac{-3}{1}\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Quanto é \\(\\frac{2}{9}\\) em decimal?",
+      "alts": [
+       "0,29",
+       "\\(0{,}222\\ldots\\)",
+       "0,2",
+       "0,9"
+      ],
+      "c": 1,
+      "com": "\\(2 \\div 9\\) repete o 2 para sempre: é uma dízima periódica."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Qual destes fica entre \\(\\frac{1}{3}\\) e \\(\\frac{1}{2}\\)?",
+      "alts": [
+       "\\(\\frac{1}{4}\\)",
+       "\\(\\frac{2}{5}\\)",
+       "\\(\\frac{3}{5}\\)",
+       "\\(\\frac{2}{3}\\)"
+      ],
+      "c": 1,
+      "com": "Em decimal: \\(0{,}333\\ldots \\lt 0{,}4 \\lt 0{,}5\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "\\(-\\frac{1}{2} + \\frac{3}{4}\\) = ? (em decimal)",
+      "r": 0.25,
+      "tol": 0.001,
+      "com": "\\(-\\frac{2}{4} + \\frac{3}{4} = \\frac{1}{4} = 0{,}25\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -2,
+       "max": 2,
+       "passo": 0.25,
+       "marcas": 1,
+       "alvo": -1.25,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até \\(-\\frac{5}{4}\\).",
+      "dica": "Cada tracinho é um quarto. Conte 5 para a esquerda.",
+      "fim": "\\(-\\frac{5}{4} = -1{,}25\\): passa um quarto do \\(-1\\)."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -1,
+       "max": 1,
+       "passo": 0.05,
+       "marcas": 0.5,
+       "alvo": -0.35,
+       "ini": 0.5
+      },
+      "missao": "Agora leve o ponto até a temperatura \\(-0{,}35\\,^\\circ\\mathrm{C}\\).",
+      "fim": "Entre \\(-0{,}3\\) e \\(-0{,}4\\), bem no meio."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Qual destes NÃO é racional?",
+      "alts": [
+       "\\(-\\frac{3}{7}\\)",
+       "0,25",
+       "\\(\\sqrt{2}\\)",
+       "\\(-5\\)"
+      ],
+      "c": 2,
+      "com": "\\(\\sqrt{2}\\) não pode ser escrito como fração de inteiros: o decimal dele não termina nem repete."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\left(-\\frac{2}{3}\\right) \\cdot \\frac{9}{4}\\) = ? (em decimal)",
+      "r": -1.5,
+      "tol": 0.001,
+      "com": "\\(-\\frac{18}{12} = -\\frac{3}{2} = -1{,}5\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Entre 0 e 1 existem infinitos números racionais.",
+      "v": true,
+      "com": "0,1; 0,01; 0,001… e sempre cabe mais um entre dois deles."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "\\(-\\frac{3}{2}\\)",
+       "\\(-1\\)",
+       "\\(-\\frac{1}{4}\\)",
+       "0,3",
+       "\\(\\frac{1}{2}\\)"
+      ],
+      "com": "Em decimal: \\(-1{,}5\\), \\(-1\\), \\(-0{,}25\\), 0,3 e 0,5."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\frac{3}{5} \\div \\left(-\\frac{3}{10}\\right)\\) = ?",
+      "r": -2,
+      "com": "Multiplique pelo inverso: \\(\\frac{3}{5} \\cdot \\left(-\\frac{10}{3}\\right) = -2\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Onde fica \\(\\frac{4}{3}\\) na reta?",
+      "min": 0,
+      "max": 2,
+      "passo": 0.01,
+      "r": 1.33,
+      "tol": 0.05,
+      "com": "\\(\\frac{4}{3} = 1{,}333\\ldots\\): um terço depois do 1."
+     }
+    ]
+   }
   },
   {
    "t": "Razão e proporção",
@@ -1076,7 +1523,171 @@
    ],
    "le": "Dante, Teláris Matemática 7º ano, capítulo sobre razão e proporção (escala, taxas e divisão proporcional).",
    "video": "",
-   "id": 121
+   "id": 121,
+   "missao": {
+    "gancho": {
+     "h": "Qual suco é mais forte?",
+     "p": "Na jarra A foram 2 copos de polpa e 3 de água. Na jarra B, 3 copos de polpa e 5 de água.",
+     "palpite": {
+      "q": "Qual jarra tem o sabor mais forte?",
+      "alts": [
+       "A jarra A",
+       "A jarra B, porque tem mais polpa",
+       "As duas têm o mesmo sabor"
+      ],
+      "c": 0,
+      "rev": "O sabor depende da razão, não da quantidade. Polpa por água: \\(\\frac{2}{3} \\approx 0{,}67\\) na A e \\(\\frac{3}{5} = 0{,}6\\) na B. A jarra A é mais concentrada."
+     }
+    },
+    "sabia": "Num mapa na escala 1 : 100 000, cada 1 cm no papel corresponde a 1 km de verdade.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Uma turma tem 10 meninas e 15 meninos. Qual é a razão entre meninas e meninos?",
+      "alts": [
+       "\\(\\frac{2}{3}\\)",
+       "\\(\\frac{3}{2}\\)",
+       "\\(\\frac{2}{5}\\)",
+       "\\(\\frac{10}{25}\\)"
+      ],
+      "c": 0,
+      "com": "\\(\\frac{10}{15} = \\frac{2}{3}\\). Já \\(\\frac{2}{5}\\) é a fração da turma que é de meninas."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Um carro rodou 420 km com 35 litros. Qual o consumo, em km/L?",
+      "r": 12,
+      "com": "\\(\\frac{420\\,\\mathrm{km}}{35\\,\\mathrm{L}} = 12\\,\\mathrm{km/L}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "\\(\\frac{3}{8} = \\frac{x}{40}\\). Quanto vale \\(x\\)?",
+      "r": 15,
+      "com": "Produto cruzado: \\(8x = 120\\), \\(x = 15\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "R$ 900 vão ser divididos entre Lia e Teo na razão 1 : 2. Quanto recebe o Teo, em reais?",
+      "r": 600,
+      "com": "São 3 partes de R$ 300. Teo fica com 2 partes."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "receita",
+      "cfg": {
+       "base": 4,
+       "alvo": 6,
+       "ing": [
+        [
+         "Farinha",
+         2,
+         "xíc."
+        ],
+        [
+         "Ovos",
+         4,
+         ""
+        ],
+        [
+         "Leite",
+         1,
+         "xíc."
+        ]
+       ]
+      },
+      "missao": "O bolo serve 4 pessoas. Ajuste a receita para 6.",
+      "dica": "Tudo é multiplicado por \\(\\frac{6}{4} = 1{,}5\\).",
+      "fim": "3 xícaras de farinha, 6 ovos e 1,5 xícara de leite: as razões entre os ingredientes não mudaram."
+     },
+     {
+      "w": "receita",
+      "cfg": {
+       "base": 2,
+       "alvo": 5,
+       "ing": [
+        [
+         "Polpa",
+         2,
+         "copos"
+        ],
+        [
+         "Água",
+         3,
+         "copos"
+        ]
+       ]
+      },
+      "missao": "A jarra A (2 de polpa, 3 de água) serve 2 pessoas. Faça para 5 sem mudar o sabor.",
+      "fim": "5 copos de polpa e 7,5 de água: \\(\\frac{2}{3} = \\frac{5}{7{,}5}\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "vf",
+      "q": "\\(\\frac{4}{6}\\) e \\(\\frac{6}{9}\\) formam uma proporção.",
+      "v": true,
+      "com": "Produto cruzado: \\(4 \\cdot 9 = 36\\) e \\(6 \\cdot 6 = 36\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Num mapa de escala 1 : 50 000, 4 cm no papel são quantos na realidade?",
+      "alts": [
+       "200 m",
+       "2 km",
+       "20 km",
+       "50 km"
+      ],
+      "c": 1,
+      "com": "\\(4 \\cdot 50000 = 200000\\) cm, que são 2 km."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um ônibus percorreu 180 km em 2,5 horas. Velocidade média, em km/h?",
+      "r": 72,
+      "com": "\\(180 \\div 2{,}5 = 72\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue as razões iguais.",
+      "pares": [
+       [
+        "2 : 3",
+        "4 : 6"
+       ],
+       [
+        "1 : 4",
+        "3 : 12"
+       ],
+       [
+        "5 : 2",
+        "10 : 4"
+       ]
+      ],
+      "com": "Em cada par, os dois termos foram multiplicados pelo mesmo número."
+     },
+     {
+      "tipo": "numero",
+      "q": "R$ 1 200 divididos na razão 1 : 2 : 3. Qual é a maior parte, em reais?",
+      "r": 600,
+      "com": "6 partes de R$ 200; a maior tem 3 partes."
+     },
+     {
+      "tipo": "estima",
+      "q": "Uma receita usa 3 ovos para 2 xícaras de farinha. Para 7 xícaras, quantos ovos?",
+      "min": 0,
+      "max": 20,
+      "passo": 0.5,
+      "r": 10.5,
+      "tol": 1,
+      "com": "1,5 ovo por xícara: \\(7 \\cdot 1{,}5 = 10{,}5\\). Na prática, uns 10 ou 11."
+     }
+    ]
+   }
   },
   {
    "t": "Regra de três simples e composta",
@@ -1345,7 +1956,154 @@
    ],
    "le": "Iezzi, Dolce e Machado, Matemática e Realidade 7º ano, capítulo sobre grandezas proporcionais e regra de três.",
    "video": "",
-   "id": 122
+   "id": 122,
+   "missao": {
+    "gancho": {
+     "h": "Mais pintores, menos dias",
+     "p": "Quatro pintores, no mesmo ritmo, pintam a escola em 6 dias. A diretora contratou 8 pintores.",
+     "palpite": {
+      "q": "Em quantos dias os 8 pintores terminam?",
+      "alts": [
+       "12 dias",
+       "3 dias",
+       "6 dias",
+       "2 dias"
+      ],
+      "c": 1,
+      "rev": "Dobrar os pintores divide o tempo por 2: grandezas inversas. São 3 dias. O 12 vem de montar a regra de três como se fosse direta."
+     }
+    },
+    "sabia": "A regra de três já aparecia em livros de matemática da Índia há mais de 1 300 anos, com um nome que quer dizer \"três quantidades\".",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "pares",
+      "q": "Ligue cada par de grandezas ao tipo de relação.",
+      "pares": [
+       [
+        "litros de gasolina e preço pago",
+        "diretamente proporcionais"
+       ],
+       [
+        "velocidade e tempo de viagem",
+        "inversamente proporcionais"
+       ],
+       [
+        "idade e altura de uma pessoa",
+        "não são proporcionais"
+       ]
+      ],
+      "com": "Uma pessoa de 20 anos não tem o dobro da altura de uma de 10."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "3 cadernos custam R$ 45. Quanto custam 7, em reais?",
+      "r": 105,
+      "com": "\\(\\frac{3}{7} = \\frac{45}{x}\\), \\(3x = 315\\), \\(x = 105\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "A 90 km/h uma viagem dura 2 horas. Quanto dura a 60 km/h, em horas?",
+      "r": 3,
+      "com": "Menos velocidade, mais tempo. Invertendo: \\(\\frac{90}{60} = \\frac{x}{2}\\), \\(x = 3\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "6 costureiras fazem 120 camisetas em 5 dias. Quantas camisetas 4 costureiras fazem em 9 dias?",
+      "r": 144,
+      "com": "Camisetas são diretas com as duas grandezas: \\(120 \\cdot \\frac{4}{6} \\cdot \\frac{9}{5} = 144\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "movimento",
+      "cfg": {
+       "alvo": {
+        "s": 60,
+        "t": 4
+       }
+      },
+      "missao": "Escolha a velocidade para o carrinho percorrer 60 m em 4 segundos.",
+      "dica": "Em cada segundo ele precisa andar \\(\\frac{60}{4}\\) metros.",
+      "fim": "15 m/s. Para fazer o mesmo trajeto em 8 s, bastaria a metade: velocidade e tempo são inversamente proporcionais."
+     },
+     {
+      "w": "receita",
+      "cfg": {
+       "base": 3,
+       "alvo": 7,
+       "ing": [
+        [
+         "Preço (R$)",
+         45,
+         "reais"
+        ]
+       ],
+       "passo": 5
+      },
+      "missao": "3 cadernos custam R$ 45. Ajuste o preço para 7 cadernos.",
+      "fim": "R$ 105: cada caderno custa R$ 15, e o preço cresce na mesma razão da quantidade."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Uma torneira enche um tanque em 6 h. Duas torneiras iguais, juntas, enchem em quanto tempo?",
+      "alts": [
+       "12 h",
+       "3 h",
+       "4 h",
+       "6 h"
+      ],
+      "c": 1,
+      "com": "O dobro de torneiras, metade do tempo: grandezas inversas."
+     },
+     {
+      "tipo": "numero",
+      "q": "5 kg de arroz custam R$ 28. Quanto custam 8 kg, em reais?",
+      "r": 44.8,
+      "tol": 0.01,
+      "com": "R$ 5,60 o quilo: \\(8 \\cdot 5{,}6 = 44{,}8\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Na regra de três inversa, dá para multiplicar cruzado direto, sem inverter nada.",
+      "v": false,
+      "com": "Antes, inverta uma das razões. Senão, a resposta sai ao contrário."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos da regra de três.",
+      "itens": [
+       "montar a tabela com as grandezas",
+       "ver se são diretas ou inversas",
+       "inverter uma razão, se forem inversas",
+       "multiplicar cruzado e resolver"
+      ],
+      "com": "Decidir se é direta ou inversa vem antes de qualquer conta."
+     },
+     {
+      "tipo": "numero",
+      "q": "12 operários fazem uma obra em 10 dias. Em quantos dias 15 operários fazem a mesma obra?",
+      "r": 8,
+      "com": "Inversa: \\(12 \\cdot 10 = 15 \\cdot x\\), \\(x = 8\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Um celular carrega 40% em 30 minutos. No mesmo ritmo, quanto tempo para ir de 0 a 100%?",
+      "min": 0,
+      "max": 150,
+      "passo": 5,
+      "r": 75,
+      "tol": 5,
+      "un": "min",
+      "com": "\\(\\frac{40}{30} = \\frac{100}{x}\\), \\(x = 75\\) minutos."
+     }
+    ]
+   }
   },
   {
    "t": "Porcentagem, acréscimos, descontos e juros simples",
@@ -1619,7 +2377,157 @@
    ],
    "le": "Dante, Teláris Matemática 7º ano, capítulo sobre porcentagem, acréscimos, descontos e juros simples.",
    "video": "",
-   "id": 123
+   "id": 123,
+   "missao": {
+    "gancho": {
+     "h": "Sobe 20, desce 20",
+     "p": "Um tênis de R$ 200 ficou 20% mais caro. Uma semana depois, a loja deu 20% de desconto sobre o novo preço.",
+     "palpite": {
+      "q": "Quanto custa o tênis agora?",
+      "alts": [
+       "R$ 200, voltou ao preço",
+       "R$ 192",
+       "R$ 196",
+       "R$ 160"
+      ],
+      "c": 1,
+      "rev": "\\(200 \\cdot 1{,}2 = 240\\). O desconto é sobre 240: \\(240 \\cdot 0{,}8 = 192\\). Os 20% de desconto valem R$ 48, mais que os R$ 40 do aumento."
+     }
+    },
+    "sabia": "Nos juros compostos, cada mês cobra juros também sobre os juros anteriores. É por isso que dívidas de cartão crescem tão depressa.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Quanto é 35% de 240?",
+      "r": 84,
+      "com": "\\(0{,}35 \\cdot 240 = 84\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Um produto de R$ 120 está com 15% de desconto. Quanto custa, em reais?",
+      "r": 102,
+      "com": "Fator de desconto: \\(1 - 0{,}15 = 0{,}85\\). \\(0{,}85 \\cdot 120 = 102\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "R$ 1 000 a juros simples de 2% ao mês, por 6 meses. Quanto de juros, em reais?",
+      "r": 120,
+      "com": "\\(J = C \\cdot i \\cdot t = 1000 \\cdot 0{,}02 \\cdot 6 = 120\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Um salário passou de R$ 1 500 para R$ 1 620. Qual foi o aumento percentual?",
+      "alts": [
+       "8%",
+       "12%",
+       "120%",
+       "7%"
+      ],
+      "c": 0,
+      "com": "Diferença dividida pelo valor inicial: \\(\\frac{120}{1500} = 0{,}08\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "fracao",
+      "cfg": {
+       "forma": "barra",
+       "n": 20,
+       "alvo": [
+        7,
+        20
+       ],
+       "exato": true,
+       "pct": true
+      },
+      "missao": "Pinte 35% da barra.",
+      "dica": "Cada parte vale 5%.",
+      "fim": "7 partes de 5%: \\(\\frac{7}{20} = 35\\%\\)."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 300,
+       "passo": 10,
+       "marcas": 50,
+       "alvo": 200,
+       "ini": 250
+      },
+      "missao": "Uma mochila custa R$ 250. Leve o ponto até o preço com 20% de desconto.",
+      "fim": "\\(0{,}8 \\cdot 250 = 200\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Qual é o fator de um aumento de 8%?",
+      "alts": [
+       "0,08",
+       "1,8",
+       "1,08",
+       "0,92"
+      ],
+      "c": 2,
+      "com": "100% + 8% = 108% = 1,08. O 0,92 é o fator de um desconto de 8%."
+     },
+     {
+      "tipo": "numero",
+      "q": "Uma calça de R$ 90 com 30% de desconto sai por quanto, em reais?",
+      "r": 63,
+      "com": "\\(0{,}7 \\cdot 90 = 63\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Dois descontos seguidos de 50% são o mesmo que um desconto de 100%.",
+      "v": false,
+      "com": "Metade da metade é um quarto: sobra 25% do preço. O desconto total é de 75%."
+     },
+     {
+      "tipo": "numero",
+      "q": "R$ 500 a juros simples de 3% ao mês, por 4 meses. Qual o montante, em reais?",
+      "r": 560,
+      "com": "Juros: \\(500 \\cdot 0{,}03 \\cdot 4 = 60\\). Montante: \\(500 + 60 = 560\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada porcentagem à taxa unitária.",
+      "pares": [
+       [
+        "10%",
+        "0,1"
+       ],
+       [
+        "25%",
+        "0,25"
+       ],
+       [
+        "150%",
+        "1,5"
+       ],
+       [
+        "5%",
+        "0,05"
+       ]
+      ],
+      "com": "Divida por 100: ande duas casas com a vírgula."
+     },
+     {
+      "tipo": "estima",
+      "q": "Quanto é 17% de 300, mais ou menos?",
+      "min": 0,
+      "max": 300,
+      "passo": 1,
+      "r": 51,
+      "tol": 5,
+      "com": "10% = 30, 5% = 15, 2% = 6: total 51."
+     }
+    ]
+   }
   }
  ]
 }

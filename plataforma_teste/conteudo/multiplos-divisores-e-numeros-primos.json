@@ -276,7 +276,159 @@
      "leg": "Os 12 quadradinhos só formam retângulos 1 × 12, 2 × 6 e 3 × 4: os lados são exatamente os divisores de 12."
     }
    ],
-   "id": 107
+   "id": 107,
+   "missao": {
+    "gancho": {
+     "h": "Bombons sem sobra",
+     "p": "Você tem 24 bombons e quer guardar todos em saquinhos com a mesma quantidade, sem sobrar nenhum. Quantos bombons pode pôr em cada saquinho?",
+     "palpite": {
+      "q": "De quantos jeitos dá para escolher o número de bombons por saquinho?",
+      "alts": [
+       "4 jeitos",
+       "6 jeitos",
+       "8 jeitos",
+       "12 jeitos"
+      ],
+      "c": 2,
+      "rev": "Os jeitos são os divisores de 24: 1, 2, 3, 4, 6, 8, 12 e 24. São 8. Quem esquece o 1 (um saquinho por bombom) e o 24 (todos num saquinho só) responde 6."
+     }
+    },
+    "sabia": "O zero é múltiplo de todo número natural: \\(0 = 7 \\cdot 0\\), \\(0 = 15 \\cdot 0\\), e assim por diante.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "O ônibus sai a cada 15 minutos, a partir do minuto 0. Em qual destes minutos ele NÃO sai?",
+      "alts": [
+       "45",
+       "75",
+       "100",
+       "120"
+      ],
+      "c": 2,
+      "com": "100 não está na tabuada do 15: \\(15 \\cdot 6 = 90\\) e \\(15 \\cdot 7 = 105\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Quantos divisores tem o 18?",
+      "r": 6,
+      "com": "1, 2, 3, 6, 9 e 18. Procure em pares: \\(1 \\cdot 18\\), \\(2 \\cdot 9\\), \\(3 \\cdot 6\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "vf",
+      "q": "Se 7 é divisor de 42, então 42 é múltiplo de 7.",
+      "v": true,
+      "com": "É a mesma relação vista dos dois lados: \\(42 = 7 \\cdot 6\\), então \\(7 \\mid 42\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Com 100 ovos, quantas caixas de 6 ovos ficam completas?",
+      "r": 16,
+      "com": "\\(100 \\div 6\\) dá 16 e sobram 4. Só contam as caixas cheias."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "arranjo",
+      "cfg": {
+       "prod": 12,
+       "jeitos": 3,
+       "max": 12
+      },
+      "missao": "Arrume 12 bolinhas em retângulos. Ache 3 formatos diferentes.",
+      "dica": "Troque o número de linhas: 1, 2, 3… Quando a conta fecha em 12, as bolinhas ficam roxas.",
+      "fim": "1 × 12, 2 × 6 e 3 × 4: cada lado do retângulo é um divisor de 12."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 105,
+       "passo": 5,
+       "marcas": 15,
+       "alvo": 75,
+       "ini": 0
+      },
+      "missao": "O ônibus sai a cada 15 minutos. Leve o ponto até a 5ª partida depois do minuto 0.",
+      "dica": "Pule de 15 em 15: 15, 30, 45…",
+      "fim": "\\(15 \\cdot 5 = 75\\): o minuto 75 é múltiplo de 15."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Quais são os quatro primeiros múltiplos não nulos de 8?",
+      "alts": [
+       "1, 2, 4, 8",
+       "8, 16, 24, 32",
+       "8, 18, 28, 38",
+       "0, 8, 16, 24"
+      ],
+      "c": 1,
+      "com": "\\(8 \\cdot 1\\), \\(8 \\cdot 2\\), \\(8 \\cdot 3\\), \\(8 \\cdot 4\\). A lista 1, 2, 4, 8 é a dos divisores."
+     },
+     {
+      "tipo": "vf",
+      "q": "A lista de divisores de um número natural é infinita.",
+      "v": false,
+      "com": "Os múltiplos não acabam; os divisores, sim. Nenhum divisor passa do próprio número."
+     },
+     {
+      "tipo": "numero",
+      "q": "Quantos múltiplos de 7 existem de 1 a 100?",
+      "r": 14,
+      "com": "\\(100 \\div 7\\) dá 14 e sobram 2: o último é \\(7 \\cdot 14 = 98\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada número à lista dos seus divisores.",
+      "pares": [
+       [
+        "9",
+        "1, 3, 9"
+       ],
+       [
+        "10",
+        "1, 2, 5, 10"
+       ],
+       [
+        "7",
+        "1, 7"
+       ],
+       [
+        "16",
+        "1, 2, 4, 8, 16"
+       ]
+      ],
+      "com": "Teste cada candidato: a divisão tem de dar resto zero."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Coloque em ordem crescente os divisores de 20 menores que 20.",
+      "itens": [
+       "1",
+       "2",
+       "4",
+       "5",
+       "10"
+      ],
+      "com": "\\(1 \\cdot 20\\), \\(2 \\cdot 10\\), \\(4 \\cdot 5\\): os pares mostram todos."
+     },
+     {
+      "tipo": "estima",
+      "q": "Quantos múltiplos de 3 há de 1 a 1 000, mais ou menos?",
+      "min": 0,
+      "max": 1000,
+      "passo": 10,
+      "r": 333,
+      "tol": 20,
+      "com": "\\(1000 \\div 3\\) dá 333 e sobra 1."
+     }
+    ]
+   }
   },
   {
    "t": "Critérios de divisibilidade",
@@ -546,7 +698,161 @@
      "leg": "Quatro números testados pelos critérios: cada “sim” vem de olhar o final ou a soma dos algarismos, sem dividir."
     }
    ],
-   "id": 108
+   "id": 108,
+   "missao": {
+    "gancho": {
+     "h": "Filas de três no pátio",
+     "p": "Uma escola tem 2 353 alunos e quer organizar todo mundo em grupos de 3, sem sobrar ninguém. A diretora olha o número e diz que vai dar certo.",
+     "palpite": {
+      "q": "Dá para formar grupos de 3 sem sobrar ninguém?",
+      "alts": [
+       "Sim, porque o número termina em 3",
+       "Não, porque a soma dos algarismos é 13",
+       "Sim, porque o número é ímpar"
+      ],
+      "c": 1,
+      "rev": "Para o 3, o final não importa: some os algarismos. \\(2 + 3 + 5 + 3 = 13\\), que não é múltiplo de 3. De fato, \\(2353 = 3 \\cdot 784 + 1\\): sobra 1 aluno."
+     }
+    },
+    "sabia": "O critério do 9 também mostra o resto: 2 353 tem soma 13, e 13 dividido por 9 deixa resto 4, o mesmo resto de 2 353 dividido por 9.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Qual destes números é divisível por 4?",
+      "alts": [
+       "1 018",
+       "2 314",
+       "3 716",
+       "5 102"
+      ],
+      "c": 2,
+      "com": "Olhe os dois últimos algarismos: 16 é múltiplo de 4; 18, 14 e 02 não são."
+     },
+     {
+      "apos": 1,
+      "tipo": "vf",
+      "q": "4 518 é divisível por 9.",
+      "v": true,
+      "com": "\\(4 + 5 + 1 + 8 = 18\\), que é múltiplo de 9."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "O 1 245 é divisível por 15?",
+      "alts": [
+       "Sim: termina em 5 e a soma dos algarismos, 12, é múltiplo de 3",
+       "Não: é ímpar",
+       "Não dá para saber sem fazer a conta"
+      ],
+      "c": 0,
+      "com": "15 = 3 · 5, e 3 e 5 não têm fator comum. De fato, \\(1245 \\div 15 = 83\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "vf",
+      "q": "Todo número divisível por 4 e por 6 é divisível por 24.",
+      "v": false,
+      "com": "O 12 é divisível por 4 e por 6, mas não por 24. Como 4 e 6 têm o fator 2 em comum, o critério combinado não vale."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Uma conta de R$ 1 236 vai ser dividida igualmente entre 3 pessoas. Quanto cada uma paga, em reais?",
+      "r": 412,
+      "com": "A soma dos algarismos é 12, então a divisão é exata: \\(1236 \\div 3 = 412\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "arranjo",
+      "cfg": {
+       "prod": 18,
+       "jeitos": 3,
+       "max": 18
+      },
+      "missao": "Organize 18 cadeiras em fileiras iguais. Ache 3 formatos diferentes.",
+      "dica": "18 é par (divide por 2) e tem soma 9 (divide por 3 e por 9).",
+      "fim": "1 × 18, 2 × 9 e 3 × 6. Os critérios dizem, sem conta, quais fileiras fecham."
+     },
+     {
+      "w": "crivo",
+      "cfg": {
+       "ate": 30
+      },
+      "missao": "Use os critérios do 2, do 3 e do 5 para riscar todos os números de 1 a 30 que não são primos.",
+      "dica": "Pares (menos o 2), soma múltipla de 3 (menos o 3), final 0 ou 5 (menos o 5). E o 1 também sai.",
+      "fim": "Sobraram 2, 3, 5, 7, 11, 13, 17, 19, 23 e 29. Até 30, os critérios do 2, 3 e 5 já bastam para achar todos os primos."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Qual destes é divisível por 3?",
+      "alts": [
+       "1 000",
+       "2 021",
+       "4 101",
+       "7 777"
+      ],
+      "c": 2,
+      "com": "Somas: 1, 5, 6 e 28. Só 6 é múltiplo de 3."
+     },
+     {
+      "tipo": "vf",
+      "q": "Todo número terminado em 0 é divisível por 2, por 5 e por 10.",
+      "v": true,
+      "com": "Terminar em 0 é ser múltiplo de 10, e \\(10 = 2 \\cdot 5\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "No número de três algarismos 5 _ 2, que algarismo vai no espaço para ele ser divisível por 9?",
+      "r": 2,
+      "com": "\\(5 + 2 = 7\\); falta 2 para chegar a 9. O número é 522."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada critério ao divisor.",
+      "pares": [
+       [
+        "termina em 0 ou 5",
+        "divisível por 5"
+       ],
+       [
+        "soma dos algarismos é múltiplo de 9",
+        "divisível por 9"
+       ],
+       [
+        "os dois últimos algarismos formam múltiplo de 4",
+        "divisível por 4"
+       ],
+       [
+        "é par e a soma é múltiplo de 3",
+        "divisível por 6"
+       ]
+      ],
+      "com": "Cada critério olha uma parte do número: o final, a soma ou os dois juntos."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Qual destes é divisível por 6?",
+      "alts": [
+       "124",
+       "135",
+       "222",
+       "316"
+      ],
+      "c": 2,
+      "com": "222 é par e tem soma 6. O 135 tem soma 9, mas é ímpar."
+     },
+     {
+      "tipo": "vf",
+      "q": "Se um número é divisível por 9, ele também é divisível por 3.",
+      "v": true,
+      "com": "\\(9 = 3 \\cdot 3\\): todo múltiplo de 9 é múltiplo de 3. O contrário não vale (o 12 é múltiplo de 3, não de 9)."
+     }
+    ]
+   }
   },
   {
    "t": "Números primos e fatoração",
@@ -823,7 +1129,143 @@
      "leg": "Árvore de fatores de 360: cada galho separa um primo (no círculo) até o último número também ser primo."
     }
    ],
-   "id": 109
+   "id": 109,
+   "missao": {
+    "gancho": {
+     "h": "As cigarras que contam em primos",
+     "p": "Algumas cigarras da América do Norte passam 13 ou 17 anos debaixo da terra e saem todas juntas. Imagine predadores que aparecem em ciclos de 2, 3, 4 ou 6 anos.",
+     "palpite": {
+      "q": "Qual ciclo faz a cigarra cruzar com esses predadores menos vezes?",
+      "alts": [
+       "12 anos",
+       "13 anos",
+       "16 anos"
+      ],
+      "c": 1,
+      "rev": "12 é múltiplo de 2, 3, 4 e 6: a cigarra encontraria todos os predadores sempre que saísse. 13 é primo: com um predador de ciclo 2, por exemplo, ela só coincide a cada \\(13 \\cdot 2 = 26\\) anos."
+     }
+    },
+    "sabia": "A segurança das compras pela internet usa números enormes que são o produto de dois primos gigantes: multiplicar é rápido, mas descobrir os fatores é dificílimo.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Qual destes números é primo?",
+      "alts": [
+       "1",
+       "21",
+       "29",
+       "51"
+      ],
+      "c": 2,
+      "com": "29 só tem os divisores 1 e 29. O 1 não é primo, \\(21 = 3 \\cdot 7\\) e \\(51 = 3 \\cdot 17\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "vf",
+      "q": "Para saber se 97 é primo, basta testar a divisão por 2, 3, 5 e 7.",
+      "v": true,
+      "com": "\\(10^2 = 100\\) já passa de 97. Se 97 tivesse um divisor maior que 10, o par dele seria menor que 10. Nenhum dos quatro divide: 97 é primo."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Qual é a fatoração de 84 em primos?",
+      "alts": [
+       "\\(2^2 \\cdot 3 \\cdot 7\\)",
+       "\\(4 \\cdot 21\\)",
+       "\\(2 \\cdot 3 \\cdot 14\\)",
+       "\\(2^3 \\cdot 3 \\cdot 7\\)"
+      ],
+      "c": 0,
+      "com": "84 → 42 → 21 → 7 → 1, dividindo por 2, 2, 3, 7. Os outros têm fator que não é primo (4, 21, 14) ou um 2 a mais."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Quantos divisores tem \\(72 = 2^3 \\cdot 3^2\\)?",
+      "r": 12,
+      "com": "Some 1 a cada expoente e multiplique: \\((3 + 1)(2 + 1) = 12\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "crivo",
+      "cfg": {
+       "ate": 50
+      },
+      "missao": "Faça o crivo de Eratóstenes até 50: risque tudo o que não é primo.",
+      "dica": "Risque o 1. Depois os múltiplos de 2, de 3, de 5 e de 7, sem riscar o próprio número.",
+      "fim": "Sobraram 15 primos até 50. Repare: depois do 7 não precisou de mais nada, porque \\(11^2 = 121\\) já passa de 50."
+     },
+     {
+      "w": "arranjo",
+      "cfg": {
+       "prod": 24,
+       "jeitos": 4,
+       "max": 24
+      },
+      "missao": "Um número composto forma vários retângulos. Ache os 4 formatos de 24 bolinhas.",
+      "dica": "Teste 1, 2, 3 e 4 linhas.",
+      "fim": "1 × 24, 2 × 12, 3 × 8 e 4 × 6. Com um primo, como 23, só existiria a fileira 1 × 23."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Quantos números primos há de 1 a 20?",
+      "r": 8,
+      "com": "2, 3, 5, 7, 11, 13, 17 e 19."
+     },
+     {
+      "tipo": "vf",
+      "q": "O 2 é o único número primo par.",
+      "v": true,
+      "com": "Todo outro par tem o 2 como divisor, além do 1 e dele mesmo."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Quanto vale \\(2^3 \\cdot 5^2\\)?",
+      "alts": [
+       "30",
+       "100",
+       "200",
+       "400"
+      ],
+      "c": 2,
+      "com": "\\(8 \\cdot 25 = 200\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para fatorar 90.",
+      "itens": [
+       "dividir por 2: dá 45",
+       "dividir por 3: dá 15",
+       "dividir por 3: dá 5",
+       "dividir por 5: dá 1",
+       "escrever \\(90 = 2 \\cdot 3^2 \\cdot 5\\)"
+      ],
+      "com": "Sempre pelo menor primo possível, até chegar a 1."
+     },
+     {
+      "tipo": "escolha",
+      "q": "O 1 é primo?",
+      "alts": [
+       "Sim, só se divide por 1 e por ele mesmo",
+       "Não, ele tem só um divisor",
+       "Sim, é o menor primo"
+      ],
+      "c": 1,
+      "com": "Primo tem exatamente dois divisores. O 1 tem um só. O menor primo é o 2."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual é o menor primo maior que 50?",
+      "r": 53,
+      "com": "51 = 3 · 17 e 52 é par. O 53 não é divisível por 2, 3, 5 nem 7."
+     }
+    ]
+   }
   },
   {
    "t": "MMC e MDC",
@@ -1093,7 +1535,160 @@
      "leg": "Fatores primos de 60 e 72: o meio (fatores comuns) dá o MDC; tudo o que aparece, contado uma vez, dá o MMC."
     }
    ],
-   "id": 110
+   "id": 110,
+   "missao": {
+    "gancho": {
+     "h": "Dois pisca-piscas",
+     "p": "Na árvore de Natal, uma luz pisca a cada 6 segundos e outra a cada 8 segundos. Agora elas piscaram juntas.",
+     "palpite": {
+      "q": "Daqui a quantos segundos elas piscam juntas de novo?",
+      "alts": [
+       "14 segundos",
+       "48 segundos",
+       "24 segundos",
+       "2 segundos"
+      ],
+      "c": 2,
+      "rev": "Múltiplos de 6: 6, 12, 18, 24… Múltiplos de 8: 8, 16, 24… O primeiro em comum é 24, o \\(\\operatorname{mmc}(6, 8)\\). Somar dá 14 (sem sentido), e multiplicar dá 48, que também é um encontro, mas não o primeiro."
+     }
+    },
+    "sabia": "O algoritmo de Euclides para o MDC tem cerca de 2 300 anos e é um dos algoritmos mais antigos ainda usados hoje, inclusive por computadores.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Qual é o MMC de 4 e 10?",
+      "r": 20,
+      "com": "Múltiplos de 10: 10, 20… O 20 é o primeiro que também é múltiplo de 4."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Qual é o MDC de 16 e 24?",
+      "r": 8,
+      "com": "Divisores comuns: 1, 2, 4 e 8. O maior é 8."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Com \\(60 = 2^2 \\cdot 3 \\cdot 5\\) e \\(72 = 2^3 \\cdot 3^2\\), quanto é o MMC?",
+      "alts": [
+       "\\(2^2 \\cdot 3 = 12\\)",
+       "\\(2^3 \\cdot 3^2 \\cdot 5 = 360\\)",
+       "\\(60 \\cdot 72 = 4320\\)",
+       "\\(2^5 \\cdot 3^3 \\cdot 5\\)"
+      ],
+      "c": 1,
+      "com": "MMC: todos os primos, com o maior expoente. O 12 é o MDC."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Use Euclides: \\(84 = 2 \\cdot 36 + 12\\) e \\(36 = 3 \\cdot 12 + 0\\). Qual é o \\(\\operatorname{mdc}(84, 36)\\)?",
+      "r": 12,
+      "com": "O último resto diferente de zero é o MDC: 12."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 48,
+       "passo": 2,
+       "marcas": 8,
+       "alvo": 24,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até o primeiro segundo em que os dois pisca-piscas (6 s e 8 s) acendem juntos de novo.",
+      "dica": "Teste os múltiplos de 8 marcados: algum deles também é múltiplo de 6?",
+      "fim": "24 é o primeiro múltiplo comum: \\(\\operatorname{mmc}(6, 8) = 24\\)."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 12,
+       "passo": 1,
+       "marcas": 1,
+       "alvo": 6,
+       "ini": 0
+      },
+      "missao": "Duas fitas de 12 m e 18 m vão ser cortadas em pedaços iguais, os maiores possíveis. Leve o ponto até o tamanho do pedaço.",
+      "fim": "6 m divide 12 e 18 e é o maior que faz isso: \\(\\operatorname{mdc}(12, 18) = 6\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(\\operatorname{mmc}(6, 9)\\) = ?",
+      "r": 18,
+      "com": "Múltiplos de 9: 9, 18… O 18 também é múltiplo de 6."
+     },
+     {
+      "tipo": "escolha",
+      "q": "\\(\\operatorname{mdc}(20, 30)\\) = ?",
+      "alts": [
+       "5",
+       "10",
+       "60",
+       "600"
+      ],
+      "c": 1,
+      "com": "\\(20 = 2^2 \\cdot 5\\) e \\(30 = 2 \\cdot 3 \\cdot 5\\): comuns com menor expoente, \\(2 \\cdot 5 = 10\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "O MMC de dois primos diferentes é o produto deles.",
+      "v": true,
+      "com": "Eles não têm fator em comum, então nada se repete: \\(\\operatorname{mmc}(5, 7) = 35\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada conta ao resultado.",
+      "pares": [
+       [
+        "\\(\\operatorname{mmc}(4, 6)\\)",
+        "12"
+       ],
+       [
+        "\\(\\operatorname{mdc}(4, 6)\\)",
+        "2"
+       ],
+       [
+        "\\(\\operatorname{mmc}(5, 7)\\)",
+        "35"
+       ],
+       [
+        "\\(\\operatorname{mdc}(9, 27)\\)",
+        "9"
+       ]
+      ],
+      "com": "Quando um número divide o outro, o MDC é o menor deles (9 divide 27)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene o algoritmo de Euclides para \\(\\operatorname{mdc}(48, 18)\\).",
+      "itens": [
+       "\\(48 = 2 \\cdot 18 + 12\\)",
+       "\\(18 = 1 \\cdot 12 + 6\\)",
+       "\\(12 = 2 \\cdot 6 + 0\\)",
+       "o MDC é 6"
+      ],
+      "com": "Divida, troque o divisor pelo resto e repita até o resto zerar."
+     },
+     {
+      "tipo": "estima",
+      "q": "Onde fica o \\(\\operatorname{mmc}(12, 15)\\)?",
+      "min": 0,
+      "max": 200,
+      "passo": 5,
+      "r": 60,
+      "tol": 5,
+      "com": "\\(12 = 2^2 \\cdot 3\\) e \\(15 = 3 \\cdot 5\\): \\(2^2 \\cdot 3 \\cdot 5 = 60\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Problemas com MMC e MDC",
@@ -1363,7 +1958,150 @@
      "leg": "Terreno de 24 m × 40 m dividido em quadrados de 8 m, o MDC dos lados: 3 fileiras de 5 quadrados."
     }
    ],
-   "id": 111
+   "id": 111,
+   "missao": {
+    "gancho": {
+     "h": "Pratinhos de festa",
+     "p": "Para a festa, você tem 40 brigadeiros e 32 beijinhos. Quer montar pratinhos iguais, o maior número possível, sem sobrar doce.",
+     "palpite": {
+      "q": "Quantos pratinhos dá para montar?",
+      "alts": [
+       "4 pratinhos",
+       "8 pratinhos",
+       "160 pratinhos",
+       "72 pratinhos"
+      ],
+      "c": 1,
+      "rev": "O número de pratinhos tem de dividir 40 e 32, e queremos o maior: \\(\\operatorname{mdc}(40, 32) = 8\\). Cada pratinho leva 5 brigadeiros e 4 beijinhos. O 160 é o MMC, que não serve para repartir."
+     }
+    },
+    "sabia": "O cometa Halley volta a cada 75 ou 76 anos. A última passagem perto do Sol foi em 1986, e a próxima será em 2061.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "\"Duas luzes piscam em ritmos diferentes. Quando vão piscar juntas de novo?\" Esse problema pede…",
+      "alts": [
+       "MMC",
+       "MDC",
+       "a soma dos dois tempos"
+      ],
+      "c": 0,
+      "com": "Repetição e encontro: MMC. A resposta é maior ou igual aos tempos dados."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "A linha A sai a cada 10 minutos e a linha B a cada 15. Saíram juntas às 8h00. Quando saem juntas de novo?",
+      "alts": [
+       "8h25",
+       "8h30",
+       "8h15",
+       "9h30"
+      ],
+      "c": 1,
+      "com": "\\(\\operatorname{mmc}(10, 15) = 30\\) minutos depois: 8h30."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Um terreno de 30 m por 42 m vai ser dividido em lotes quadrados iguais, os maiores possíveis. Quantos lotes?",
+      "r": 35,
+      "com": "Lado do lote: \\(\\operatorname{mdc}(30, 42) = 6\\) m. São \\(5 \\cdot 7 = 35\\) lotes. A pergunta era a quantidade, não o lado."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "Num problema de MDC, a resposta costuma ser maior que os números dados.",
+      "v": false,
+      "com": "O MDC divide os números, então é menor ou igual ao menor deles. Se deu maior, provavelmente você calculou o MMC."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 72,
+       "passo": 6,
+       "marcas": 12,
+       "alvo": 36,
+       "ini": 0
+      },
+      "missao": "Duas linhas de ônibus saem juntas às 7h00, uma a cada 12 minutos e outra a cada 18. Leve o ponto até os minutos depois das 7h00 em que saem juntas de novo.",
+      "fim": "\\(\\operatorname{mmc}(12, 18) = 36\\): às 7h36."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 20,
+       "passo": 1,
+       "marcas": 2,
+       "alvo": 6,
+       "ini": 0
+      },
+      "missao": "Com 18 laranjas e 30 maçãs, qual o maior número de cestas iguais sem sobrar fruta? Leve o ponto até a resposta.",
+      "dica": "O número de cestas divide 18 e também 30.",
+      "fim": "\\(\\operatorname{mdc}(18, 30) = 6\\) cestas, cada uma com 3 laranjas e 5 maçãs."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Um remédio é tomado a cada 8 h e outro a cada 12 h. Foram tomados juntos às 6h. Quando serão tomados juntos de novo?",
+      "alts": [
+       "às 14h",
+       "às 18h",
+       "às 20h",
+       "às 6h do dia seguinte"
+      ],
+      "c": 3,
+      "com": "\\(\\operatorname{mmc}(8, 12) = 24\\) horas depois."
+     },
+     {
+      "tipo": "numero",
+      "q": "Fitas de 45 cm e 60 cm serão cortadas em pedaços iguais, os maiores possíveis. Qual o tamanho de cada pedaço, em cm?",
+      "r": 15,
+      "com": "\\(\\operatorname{mdc}(45, 60) = 15\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "E quantos pedaços saem no total, das duas fitas?",
+      "r": 7,
+      "com": "\\(45 \\div 15 = 3\\) e \\(60 \\div 15 = 4\\): 7 pedaços."
+     },
+     {
+      "tipo": "vf",
+      "q": "Se a pergunta é \"quantos pedaços\", basta responder o MDC.",
+      "v": false,
+      "com": "O MDC é o tamanho do pedaço. A quantidade sai dividindo cada comprimento por ele."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene o roteiro para resolver um problema de MMC ou MDC.",
+      "itens": [
+       "identificar: encontro (MMC) ou repartir (MDC)",
+       "calcular, de preferência pela fatoração",
+       "traduzir o número em horário, tamanho ou quantidade",
+       "conferir se a resposta faz sentido"
+      ],
+      "com": "Identificar antes de calcular evita a troca de MMC por MDC."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Duas engrenagens têm 12 e 18 dentes. Marcas nos dentes que se tocam agora voltam a se encontrar depois de quantos dentes passarem?",
+      "alts": [
+       "6",
+       "30",
+       "36",
+       "216"
+      ],
+      "c": 2,
+      "com": "É um encontro de ritmos: \\(\\operatorname{mmc}(12, 18) = 36\\)."
+     }
+    ]
+   }
   }
  ]
 }

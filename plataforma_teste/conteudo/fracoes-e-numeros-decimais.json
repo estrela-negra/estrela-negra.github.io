@@ -263,7 +263,181 @@
      "leg": "Dividir 3 pizzas entre 4 amigos: cada um fica com um quarto de cada pizza, ou seja, 3/4 de pizza."
     }
    ],
-   "id": 112
+   "id": 112,
+   "missao": {
+    "gancho": {
+     "h": "A pizza mais justa da festa",
+     "p": "Três pizzas iguais para quatro amigos. Ninguém leva uma pizza inteira, ninguém pode sair com menos que os outros. Quanto cada um come?",
+     "palpite": {
+      "q": "Quanto de pizza cada amigo recebe?",
+      "alts": [
+       "Um terço de pizza",
+       "Três quartos de pizza",
+       "Meia pizza",
+       "Uma pizza e um quarto"
+      ],
+      "c": 1,
+      "rev": "Corte cada pizza em 4: são 12 pedaços, 3 para cada amigo. Cada pedaço é \\(\\frac{1}{4}\\), então cada um come \\(\\frac{3}{4}\\). Ou seja, \\(3 \\div 4 = \\frac{3}{4}\\)."
+     }
+    },
+    "sabia": "Os egípcios antigos escreviam quase todas as frações como soma de frações com numerador 1, como \\(\\frac{3}{4} = \\frac{1}{2} + \\frac{1}{4}\\).",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Uma barra de chocolate tem 10 quadradinhos iguais e você come 4. Que fração da barra você comeu?",
+      "alts": [
+       "\\(\\frac{4}{6}\\)",
+       "\\(\\frac{4}{10}\\)",
+       "\\(\\frac{10}{4}\\)",
+       "\\(\\frac{6}{10}\\)"
+      ],
+      "c": 1,
+      "com": "O denominador é o total de partes iguais (10); o numerador, quantas você pegou (4)."
+     },
+     {
+      "apos": 1,
+      "tipo": "pares",
+      "q": "Ligue cada fração ao tipo dela.",
+      "pares": [
+       [
+        "\\(\\frac{3}{8}\\)",
+        "própria"
+       ],
+       [
+        "\\(\\frac{9}{4}\\)",
+        "imprópria"
+       ],
+       [
+        "\\(\\frac{12}{4}\\)",
+        "aparente"
+       ]
+      ],
+      "com": "Própria: numerador menor. Imprópria: numerador maior. Aparente: dá um número inteiro (12 ÷ 4 = 3)."
+     },
+     {
+      "apos": 2,
+      "tipo": "vf",
+      "q": "\\(\\frac{0}{5} = 0\\), mas \\(\\frac{5}{0}\\) não existe.",
+      "v": true,
+      "com": "Zero em cima pode (repartir nada dá nada); zero embaixo não pode (não dá para dividir entre zero pessoas)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Numa sala há 12 meninas e 18 meninos. Que fração da turma é de meninas? Escreva simplificada, como 2/5.",
+      "r": 0.4,
+      "tol": 0.001,
+      "com": "O total é 30. \\(\\frac{12}{30} = \\frac{2}{5}\\). Cuidado: \\(\\frac{12}{18}\\) é a razão meninas para meninos, não a fração da turma."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "fracao",
+      "cfg": {
+       "forma": "pizza",
+       "n": 8,
+       "alvo": [
+        3,
+        8
+       ],
+       "exato": true
+      },
+      "missao": "Pinte \\(\\frac{3}{8}\\) da pizza.",
+      "dica": "A pizza já está cortada em 8 partes iguais. Quantas você precisa pintar?",
+      "fim": "Três de oito pedaços iguais: isso é \\(\\frac{3}{8}\\)."
+     },
+     {
+      "w": "fracao",
+      "cfg": {
+       "forma": "barra",
+       "n": 4,
+       "alvo": [
+        3,
+        4
+       ],
+       "exato": true
+      },
+      "missao": "Mostre quanto de pizza cada amigo da festa comeu: \\(\\frac{3}{4}\\) de uma barra.",
+      "fim": "Esse é o pedaço de cada amigo: \\(3 \\div 4\\)."
+     },
+     {
+      "w": "fracao",
+      "cfg": {
+       "forma": "barra",
+       "n": 3,
+       "alvo": [
+        5,
+        4
+       ],
+       "ajustaN": true,
+       "maxN": 8
+      },
+      "missao": "Desafio: dá para pintar \\(\\frac{5}{4}\\) numa barra só?",
+      "dica": "Tente com 4 partes. Você vai precisar de mais pedaços do que a barra tem.",
+      "fim": ""
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Quanto é \\(\\frac{3}{4}\\) de R$ 20?",
+      "alts": [
+       "R$ 5",
+       "R$ 12",
+       "R$ 15",
+       "R$ 16"
+      ],
+      "c": 2,
+      "com": "20 ÷ 4 = 5 por parte; 3 partes = 15."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(\\frac{7}{4}\\) é maior que 1.",
+      "v": true,
+      "com": "Sete quartos passam de quatro quartos, que é um inteiro: \\(\\frac{7}{4} = 1\\frac{3}{4}\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\frac{2}{5}\\) de uma turma de 30 alunos são quantos alunos?",
+      "r": 12,
+      "com": "30 ÷ 5 = 6; 6 × 2 = 12."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Coloque em ordem do menor para o maior.",
+      "itens": [
+       "\\(\\frac{1}{8}\\)",
+       "\\(\\frac{1}{4}\\)",
+       "\\(\\frac{1}{2}\\)",
+       "\\(\\frac{3}{2}\\)"
+      ],
+      "com": "Com o mesmo numerador, quanto maior o denominador, menor o pedaço."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Como se lê \\(\\frac{5}{12}\\)?",
+      "alts": [
+       "cinco doze",
+       "cinco doze avos",
+       "cinco duodécimos avos",
+       "doze quintos"
+      ],
+      "c": 1,
+      "com": "Denominador maior que 10 e diferente de 100, 1000: usa-se avos."
+     },
+     {
+      "tipo": "estima",
+      "q": "Onde fica \\(\\frac{3}{4}\\) entre 0 e 1?",
+      "min": 0,
+      "max": 1,
+      "passo": 0.05,
+      "r": 0.75,
+      "tol": 0.05,
+      "com": "\\(\\frac{3}{4} = 0{,}75\\): três quartos do caminho."
+     }
+    ]
+   }
   },
   {
    "t": "Frações equivalentes, simplificação e comparação",
@@ -523,7 +697,169 @@
      "leg": "Frações entre 0 e 1 marcadas na reta: a ordem da esquerda para a direita é a ordem de tamanho."
     }
    ],
-   "id": 113
+   "id": 113,
+   "missao": {
+    "gancho": {
+     "h": "Metade ou quatro oitavos?",
+     "p": "A Ana comeu metade de uma pizza. O Beto, que pediu uma pizza cortada em 8, comeu 4 pedaços. Quem comeu mais?",
+     "palpite": {
+      "q": "Quem comeu mais pizza?",
+      "alts": [
+       "A Ana",
+       "O Beto",
+       "Os dois comeram igual"
+      ],
+      "c": 2,
+      "rev": "\\(\\frac{1}{2}\\) e \\(\\frac{4}{8}\\) são frações equivalentes: multiplicar numerador e denominador por 4 não muda o tamanho do pedaço."
+     }
+    },
+    "sabia": "Simplificar é o caminho de volta: dividir em cima e embaixo pelo mesmo número. O máximo divisor comum (MDC) faz isso num passo só.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Qual fração é equivalente a \\(\\frac{2}{3}\\)?",
+      "alts": [
+       "\\(\\frac{4}{5}\\)",
+       "\\(\\frac{6}{9}\\)",
+       "\\(\\frac{3}{2}\\)",
+       "\\(\\frac{2}{6}\\)"
+      ],
+      "c": 1,
+      "com": "\\(\\frac{2 \\times 3}{3 \\times 3} = \\frac{6}{9}\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Simplifique \\(\\frac{18}{24}\\) ao máximo e digite como fração (ex.: 1/2).",
+      "r": 0.75,
+      "tol": 0.0001,
+      "com": "MDC(18, 24) = 6: \\(\\frac{18}{24} = \\frac{3}{4}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Qual é maior: \\(\\frac{3}{5}\\) ou \\(\\frac{5}{8}\\)?",
+      "alts": [
+       "\\(\\frac{3}{5}\\)",
+       "\\(\\frac{5}{8}\\)",
+       "São iguais"
+      ],
+      "c": 1,
+      "com": "Produto cruzado: 3 × 8 = 24 e 5 × 5 = 25. Como 25 > 24, \\(\\frac{5}{8}\\) é maior."
+     },
+     {
+      "apos": 3,
+      "tipo": "estima",
+      "q": "Marque \\(\\frac{5}{4}\\) na reta.",
+      "min": 0,
+      "max": 2,
+      "passo": 0.05,
+      "r": 1.25,
+      "tol": 0.05,
+      "com": "Passa um quarto do 1: 1,25."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "fracao",
+      "cfg": {
+       "forma": "barra",
+       "n": 2,
+       "alvo": [
+        1,
+        2
+       ],
+       "ajustaN": true,
+       "maxN": 12
+      },
+      "missao": "Pinte metade da barra. Depois aperte + partes e pinte metade de novo com outro número de partes.",
+      "dica": "Com 4 partes, metade são 2. Com 8 partes? Com 6?",
+      "fim": "Viu? O pedaço pintado não muda: \\(\\frac{1}{2} = \\frac{2}{4} = \\frac{3}{6} = \\frac{4}{8}\\)."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 2,
+       "passo": 0.125,
+       "marcas": 0.5,
+       "alvo": 0.625,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até \\(\\frac{5}{8}\\).",
+      "dica": "Cada tracinho é um oitavo (0,125). Conte cinco a partir do zero.",
+      "fim": "\\(\\frac{5}{8} = 0{,}625\\): pouco depois da metade."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "vf",
+      "q": "\\(\\frac{3}{9}\\) e \\(\\frac{1}{3}\\) são equivalentes.",
+      "v": true,
+      "com": "Divida 3 e 9 por 3."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Qual fração está na forma irredutível?",
+      "alts": [
+       "\\(\\frac{6}{8}\\)",
+       "\\(\\frac{10}{15}\\)",
+       "\\(\\frac{7}{9}\\)",
+       "\\(\\frac{4}{12}\\)"
+      ],
+      "c": 2,
+      "com": "7 e 9 não têm divisor comum além de 1."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "\\(\\frac{2}{5}\\)",
+       "\\(\\frac{1}{2}\\)",
+       "\\(\\frac{3}{5}\\)",
+       "\\(\\frac{2}{3}\\)"
+      ],
+      "com": "Em decimais: 0,4 · 0,5 · 0,6 · 0,666…"
+     },
+     {
+      "tipo": "numero",
+      "q": "Complete: \\(\\frac{3}{4} = \\frac{?}{20}\\).",
+      "r": 15,
+      "com": "4 × 5 = 20, então 3 × 5 = 15."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue as frações equivalentes.",
+      "pares": [
+       [
+        "\\(\\frac{1}{2}\\)",
+        "\\(\\frac{5}{10}\\)"
+       ],
+       [
+        "\\(\\frac{2}{3}\\)",
+        "\\(\\frac{8}{12}\\)"
+       ],
+       [
+        "\\(\\frac{3}{4}\\)",
+        "\\(\\frac{9}{12}\\)"
+       ]
+      ],
+      "com": "Em cada par, multiplicou-se em cima e embaixo pelo mesmo número."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Numa prova, Lia acertou 15 de 20 e Caio acertou 18 de 25. Quem foi melhor?",
+      "alts": [
+       "Lia",
+       "Caio",
+       "Empate"
+      ],
+      "c": 0,
+      "com": "\\(\\frac{15}{20} = 0{,}75\\) e \\(\\frac{18}{25} = 0{,}72\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Adição e subtração de frações",
@@ -785,7 +1121,142 @@
      "leg": "Metade e um terço viram 3 sextos e 2 sextos: com pedaços do mesmo tamanho, a soma é 5 sextos."
     }
    ],
-   "id": 114
+   "id": 114,
+   "missao": {
+    "gancho": {
+     "h": "A receita que pede pedaços diferentes",
+     "p": "Uma receita leva \\(\\frac{1}{2}\\) xícara de açúcar mais \\(\\frac{1}{3}\\) xícara de açúcar mascavo. Dá para medir tudo numa xícara só?",
+     "palpite": {
+      "q": "Quanto dá \\(\\frac{1}{2} + \\frac{1}{3}\\)?",
+      "alts": [
+       "\\(\\frac{2}{5}\\)",
+       "\\(\\frac{5}{6}\\)",
+       "\\(\\frac{1}{6}\\)",
+       "\\(\\frac{2}{6}\\)"
+      ],
+      "c": 1,
+      "rev": "Os pedaços precisam ter o mesmo tamanho: \\(\\frac{1}{2} = \\frac{3}{6}\\) e \\(\\frac{1}{3} = \\frac{2}{6}\\). Somando, \\(\\frac{5}{6}\\). O erro clássico \\(\\frac{2}{5}\\) dá menos que meia xícara, o que não faz sentido."
+     }
+    },
+    "sabia": "Somar numerador com numerador e denominador com denominador é o erro mais comum de frações no mundo todo. Teste com \\(\\frac{1}{2} + \\frac{1}{2}\\): daria \\(\\frac{2}{4}\\), metade, e não um inteiro.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "\\(\\frac{2}{7} + \\frac{3}{7} = \\frac{?}{7}\\)",
+      "r": 5,
+      "com": "Mesmo denominador: soma os pedaços, o tamanho do pedaço continua sétimo."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Para somar \\(\\frac{1}{4} + \\frac{1}{6}\\), qual denominador comum é o menor?",
+      "alts": [
+       "10",
+       "12",
+       "24",
+       "6"
+      ],
+      "c": 1,
+      "com": "MMC(4, 6) = 12. Com 24 também dá, só que com números maiores."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "\\(2\\frac{1}{2} - \\frac{3}{4}\\) = ? (digite em decimal)",
+      "r": 1.75,
+      "tol": 0.001,
+      "com": "\\(\\frac{5}{2} - \\frac{3}{4} = \\frac{10}{4} - \\frac{3}{4} = \\frac{7}{4} = 1{,}75\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "fracao",
+      "cfg": {
+       "forma": "barra",
+       "n": 6,
+       "alvo": [
+        5,
+        6
+       ],
+       "exato": true
+      },
+      "missao": "Pinte \\(\\frac{1}{2} + \\frac{1}{3}\\) na barra de sextos.",
+      "dica": "Meia barra são 3 sextos; um terço são 2 sextos.",
+      "fim": "3 sextos + 2 sextos = 5 sextos."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 2,
+       "passo": 0.25,
+       "marcas": 0.5,
+       "alvo": 1.25,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até \\(\\frac{3}{4} + \\frac{1}{2}\\).",
+      "fim": "\\(\\frac{3}{4} + \\frac{2}{4} = \\frac{5}{4} = 1{,}25\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "\\(\\frac{1}{2} + \\frac{1}{4}\\) =",
+      "alts": [
+       "\\(\\frac{2}{6}\\)",
+       "\\(\\frac{3}{4}\\)",
+       "\\(\\frac{1}{6}\\)",
+       "\\(\\frac{2}{4}\\)"
+      ],
+      "c": 1,
+      "com": "\\(\\frac{2}{4} + \\frac{1}{4}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(\\frac{1}{3} + \\frac{1}{3} + \\frac{1}{3} = 1\\)",
+      "v": true,
+      "com": "Três terços formam o inteiro."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\frac{5}{6} - \\frac{1}{3}\\) = ? (decimal)",
+      "r": 0.5,
+      "tol": 0.001,
+      "com": "\\(\\frac{5}{6} - \\frac{2}{6} = \\frac{3}{6} = \\frac{1}{2}\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Uma pizza: João comeu \\(\\frac{3}{8}\\) e Maria \\(\\frac{1}{4}\\). Quanto sobrou?",
+      "alts": [
+       "\\(\\frac{3}{8}\\)",
+       "\\(\\frac{5}{8}\\)",
+       "\\(\\frac{1}{2}\\)",
+       "\\(\\frac{4}{12}\\)"
+      ],
+      "c": 0,
+      "com": "Comeram \\(\\frac{3}{8} + \\frac{2}{8} = \\frac{5}{8}\\); sobram \\(\\frac{3}{8}\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos de \\(\\frac{2}{3} + \\frac{1}{4}\\):",
+      "itens": [
+       "achar o MMC: 12",
+       "\\(\\frac{8}{12} + \\frac{3}{12}\\)",
+       "somar numeradores: \\(\\frac{11}{12}\\)",
+       "conferir se dá para simplificar"
+      ],
+      "com": "Iguale os pedaços, some, simplifique."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(1\\frac{1}{2} + 2\\frac{1}{4}\\) = ? (decimal)",
+      "r": 3.75,
+      "tol": 0.001,
+      "com": "Inteiros: 3; frações: \\(\\frac{2}{4} + \\frac{1}{4} = \\frac{3}{4}\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Multiplicação e divisão de frações",
@@ -1051,7 +1522,145 @@
      "leg": "Em 3 pizzas cortadas em quartos cabem 12 pedaços de 1/4: dividir por 1/4 é multiplicar por 4."
     }
    ],
-   "id": 115
+   "id": 115,
+   "missao": {
+    "gancho": {
+     "h": "Metade da metade",
+     "p": "Sobrou meia pizza da festa. Você come metade do que sobrou. Que parte da pizza inteira você comeu?",
+     "palpite": {
+      "q": "Qual parte da pizza inteira você comeu?",
+      "alts": [
+       "\\(\\frac{1}{2}\\)",
+       "\\(\\frac{1}{4}\\)",
+       "\\(\\frac{2}{4}\\)",
+       "1"
+      ],
+      "c": 1,
+      "rev": "Metade de meia é \\(\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}\\). O \"de\" na fração vira multiplicação."
+     }
+    },
+    "sabia": "Dividir por \\(\\frac{1}{2}\\) dobra o número: quantas meias-xícaras cabem em 3 xícaras? Seis.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "\\(\\frac{2}{3} \\times \\frac{3}{5}\\) = ? (fração simplificada, ex.: 1/2)",
+      "r": 0.4,
+      "tol": 0.0001,
+      "com": "\\(\\frac{6}{15} = \\frac{2}{5}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Quantas garrafas de \\(\\frac{1}{4}\\) de litro enchem com 3 litros?",
+      "alts": [
+       "\\(\\frac{3}{4}\\)",
+       "7",
+       "12",
+       "4"
+      ],
+      "c": 2,
+      "com": "\\(3 \\div \\frac{1}{4} = 3 \\times 4 = 12\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "Multiplicar por uma fração menor que 1 sempre aumenta o número.",
+      "v": false,
+      "com": "Diminui: pegar \\(\\frac{1}{2}\\) de algo é ficar com menos."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "arranjo",
+      "cfg": {
+       "prod": 6,
+       "jeitos": 2,
+       "max": 6
+      },
+      "missao": "Uma barra 2 × 3 tem 6 quadradinhos. Ache dois arranjos diferentes de 6 (que não sejam o mesmo virado).",
+      "dica": "1 × 6 conta; 2 × 3 também.",
+      "fim": "Num retângulo de 3 colunas, pegar \\(\\frac{2}{3}\\) das colunas e \\(\\frac{1}{2}\\) das linhas dá \\(\\frac{2}{6}\\): é assim que a multiplicação de frações aparece numa área."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 4,
+       "passo": 0.25,
+       "marcas": 1,
+       "alvo": 2.5,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até \\(\\frac{5}{6} \\times 3\\).",
+      "fim": "\\(\\frac{15}{6} = 2{,}5\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "\\(\\frac{3}{4} \\times 8\\) =",
+      "alts": [
+       "\\(\\frac{3}{32}\\)",
+       "6",
+       "\\(\\frac{11}{4}\\)",
+       "24"
+      ],
+      "c": 1,
+      "com": "8 ÷ 4 × 3 = 6."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\frac{1}{2} \\div \\frac{1}{4}\\) = ?",
+      "r": 2,
+      "com": "Cabem dois quartos em uma metade."
+     },
+     {
+      "tipo": "vf",
+      "q": "Para dividir frações, multiplica-se a primeira pelo inverso da segunda.",
+      "v": true,
+      "com": "\\(\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Um tanque de 60 L está com \\(\\frac{2}{3}\\). Quantos litros tem?",
+      "alts": [
+       "20 L",
+       "30 L",
+       "40 L",
+       "90 L"
+      ],
+      "c": 2,
+      "com": "60 ÷ 3 × 2 = 40."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\frac{2}{5} \\times \\frac{5}{8}\\) = ? (decimal)",
+      "r": 0.25,
+      "tol": 0.001,
+      "com": "\\(\\frac{10}{40} = \\frac{1}{4}\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue a conta ao resultado.",
+      "pares": [
+       [
+        "\\(\\frac{1}{2} \\times \\frac{1}{3}\\)",
+        "\\(\\frac{1}{6}\\)"
+       ],
+       [
+        "\\(2 \\div \\frac{1}{3}\\)",
+        "6"
+       ],
+       [
+        "\\(\\frac{3}{4} \\div 3\\)",
+        "\\(\\frac{1}{4}\\)"
+       ]
+      ],
+      "com": "Dividir por um número é multiplicar pelo inverso dele."
+     }
+    ]
+   }
   },
   {
    "t": "Números decimais e suas operações",
@@ -1314,7 +1923,168 @@
      "leg": "A malha de 100 quadradinhos é um inteiro: 37 pintados são 37 centésimos, ou 3 décimos e 7 centésimos."
     }
    ],
-   "id": 116
+   "id": 116,
+   "missao": {
+    "gancho": {
+     "h": "O troco que não fecha",
+     "p": "Você compra um lanche de R$ 7,85 e um suco de R$ 4,30 e paga com uma nota de R$ 20. O caixa diz que o troco é R$ 8,85. Ele acertou?",
+     "palpite": {
+      "q": "O troco certo é…",
+      "alts": [
+       "R$ 8,85 (o caixa acertou)",
+       "R$ 7,85",
+       "R$ 8,15",
+       "R$ 7,95"
+      ],
+      "c": 1,
+      "rev": "R$ 7,85 + R$ 4,30 = R$ 12,15. Troco: R$ 20,00 − R$ 12,15 = R$ 7,85. Vírgula embaixo de vírgula resolve."
+     }
+    },
+    "sabia": "O sistema decimal tem esse nome porque cada casa vale 10 vezes a da direita: 1 real = 10 moedas de 10 centavos = 100 de 1 centavo.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "pares",
+      "q": "Ligue cada número ao valor do algarismo 7.",
+      "pares": [
+       [
+        "0,7",
+        "7 décimos"
+       ],
+       [
+        "0,07",
+        "7 centésimos"
+       ],
+       [
+        "0,007",
+        "7 milésimos"
+       ]
+      ],
+      "com": "Cada casa à direita da vírgula vale um décimo da anterior."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "3,5 + 0,75 = ?",
+      "r": 4.25,
+      "tol": 0.0001,
+      "com": "3,50 + 0,75 = 4,25."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "1,2 × 0,3 = ?",
+      "r": 0.36,
+      "tol": 0.0001,
+      "com": "12 × 3 = 36; uma casa + uma casa = duas casas: 0,36."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "4,5 ÷ 0,5 = ?",
+      "r": 9,
+      "com": "Multiplique os dois por 10: 45 ÷ 5 = 9."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 1,
+       "passo": 0.01,
+       "marcas": 0.1,
+       "alvo": 0.37,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até 0,37.",
+      "dica": "Três décimos e mais sete centésimos.",
+      "fim": "0,37 = 37 centésimos."
+     },
+     {
+      "w": "fracao",
+      "cfg": {
+       "forma": "barra",
+       "n": 10,
+       "alvo": [
+        7,
+        10
+       ],
+       "exato": true
+      },
+      "missao": "Pinte 0,7 da barra.",
+      "fim": "0,7 = 7 décimos = \\(\\frac{7}{10}\\)."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -1,
+       "max": 1,
+       "passo": 0.05,
+       "marcas": 0.5,
+       "alvo": -0.35,
+       "ini": 0
+      },
+      "missao": "Agora um negativo: leve o ponto até −0,35.",
+      "fim": "À esquerda do zero, sete passos de 0,05."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Qual é maior?",
+      "alts": [
+       "0,5",
+       "0,45",
+       "0,405",
+       "0,099"
+      ],
+      "c": 0,
+      "com": "Compare casa por casa: 0,50 > 0,45 > 0,405."
+     },
+     {
+      "tipo": "numero",
+      "q": "10 − 3,75 = ?",
+      "r": 6.25,
+      "tol": 0.0001,
+      "com": "10,00 − 3,75."
+     },
+     {
+      "tipo": "vf",
+      "q": "0,1 × 0,1 = 0,1",
+      "v": false,
+      "com": "Dá 0,01: um décimo de um décimo é um centésimo."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "0,08",
+       "0,1",
+       "0,25",
+       "0,3"
+      ],
+      "com": "Escreva todos com duas casas: 0,08 · 0,10 · 0,25 · 0,30."
+     },
+     {
+      "tipo": "numero",
+      "q": "Três cadernos de R$ 12,40. Total em reais?",
+      "r": 37.2,
+      "tol": 0.001,
+      "com": "12,40 × 3 = 37,20."
+     },
+     {
+      "tipo": "estima",
+      "q": "Quanto é 0,6 × 98, mais ou menos?",
+      "min": 0,
+      "max": 100,
+      "passo": 1,
+      "r": 58.8,
+      "tol": 4,
+      "com": "0,6 × 100 = 60; um pouco menos: 58,8."
+     }
+    ]
+   }
   },
   {
    "t": "Frações, decimais e porcentagens: conversões",
@@ -1586,7 +2356,165 @@
      "leg": "As três retas estão alinhadas: cada coluna é o mesmo número escrito como fração, como decimal e como porcentagem."
     }
    ],
-   "id": 117
+   "id": 117,
+   "missao": {
+    "gancho": {
+     "h": "Promoção ou pegadinha?",
+     "p": "Loja A: \"30% de desconto\". Loja B: \"leve 3, pague 2\". O produto custa o mesmo nas duas. Onde cada unidade sai mais barata?",
+     "palpite": {
+      "q": "Onde cada unidade sai mais barata?",
+      "alts": [
+       "Loja A (30% off)",
+       "Loja B (leve 3, pague 2)",
+       "Tanto faz"
+      ],
+      "c": 1,
+      "rev": "Pagar 2 e levar 3 é pagar \\(\\frac{2}{3}\\) do preço por unidade: um desconto de \\(\\frac{1}{3} \\approx 33{,}3\\%\\), maior que 30%."
+     }
+    },
+    "sabia": "\"Por cento\" quer dizer \"por cem\": 25% é \\(\\frac{25}{100}\\), que é \\(\\frac{1}{4}\\).",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "pares",
+      "q": "Ligue os valores iguais.",
+      "pares": [
+       [
+        "50%",
+        "\\(\\frac{1}{2}\\)"
+       ],
+       [
+        "25%",
+        "\\(\\frac{1}{4}\\)"
+       ],
+       [
+        "10%",
+        "\\(\\frac{1}{10}\\)"
+       ],
+       [
+        "75%",
+        "\\(\\frac{3}{4}\\)"
+       ]
+      ],
+      "com": "Porcentagem é fração com denominador 100."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "\\(\\frac{3}{8}\\) em porcentagem? (só o número)",
+      "r": 37.5,
+      "tol": 0.01,
+      "com": "3 ÷ 8 = 0,375 = 37,5%."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "0,6 em fração irredutível:",
+      "alts": [
+       "\\(\\frac{6}{100}\\)",
+       "\\(\\frac{3}{5}\\)",
+       "\\(\\frac{6}{10}\\)",
+       "\\(\\frac{2}{3}\\)"
+      ],
+      "c": 1,
+      "com": "\\(\\frac{6}{10} = \\frac{3}{5}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "15% de R$ 80 = ? (em reais)",
+      "r": 12,
+      "com": "10% = 8; 5% = 4; total 12."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "fracao",
+      "cfg": {
+       "forma": "barra",
+       "n": 20,
+       "alvo": [
+        3,
+        20
+       ],
+       "exato": true,
+       "pct": true
+      },
+      "missao": "Pinte 15% da barra (ela tem 20 partes).",
+      "dica": "Cada parte vale 5%.",
+      "fim": "3 de 20 = \\(\\frac{3}{20}\\) = 15%."
+     },
+     {
+      "w": "fracao",
+      "cfg": {
+       "forma": "pizza",
+       "n": 3,
+       "alvo": [
+        1,
+        3
+       ],
+       "exato": true,
+       "pct": true
+      },
+      "missao": "Mostre o desconto da loja B: pinte a unidade que sai de graça em cada 3.",
+      "fim": "Um terço de desconto é cerca de 33,3%: mais que os 30% da loja A."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "20% de 150 =",
+      "alts": [
+       "20",
+       "30",
+       "15",
+       "75"
+      ],
+      "c": 1,
+      "com": "10% de 150 = 15; dobro = 30."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\frac{1}{5}\\) em porcentagem?",
+      "r": 20,
+      "com": "1 ÷ 5 = 0,2 = 20%."
+     },
+     {
+      "tipo": "vf",
+      "q": "Um aumento de 10% seguido de um desconto de 10% volta ao preço inicial.",
+      "v": false,
+      "com": "100 → 110 → 99. O desconto é sobre um valor maior."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "\\(\\frac{1}{5}\\)",
+       "0,25",
+       "30%",
+       "\\(\\frac{1}{3}\\)"
+      ],
+      "com": "0,20 · 0,25 · 0,30 · 0,333…"
+     },
+     {
+      "tipo": "numero",
+      "q": "Uma camiseta de R$ 60 com 25% de desconto sai por quanto?",
+      "r": 45,
+      "com": "25% de 60 = 15; 60 − 15 = 45."
+     },
+     {
+      "tipo": "estima",
+      "q": "Numa sala, 12 de 40 alunos usam óculos. Que porcentagem é essa?",
+      "min": 0,
+      "max": 100,
+      "passo": 1,
+      "r": 30,
+      "tol": 3,
+      "un": "%",
+      "com": "\\(\\frac{12}{40} = \\frac{3}{10} = 30\\%\\)."
+     }
+    ]
+   }
   }
  ]
 }

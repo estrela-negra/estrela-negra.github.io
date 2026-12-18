@@ -230,7 +230,145 @@
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 230\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"pg30ak\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"pg30ap\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"pg30ao\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"pg30ab\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"pg30ag\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><line x1=\"60\" y1=\"140\" x2=\"580\" y2=\"140\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><rect x=\"60\" y=\"110\" width=\"260\" height=\"26\" stroke=\"#1B1726\" stroke-width=\"1\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"190\" y=\"128\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">1/2</text><rect x=\"320\" y=\"110\" width=\"130\" height=\"26\" stroke=\"#1B1726\" stroke-width=\"1\" fill=\"#2E7FC4\" fill-opacity=\"0.15\"/><text x=\"385\" y=\"128\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">1/4</text><rect x=\"450\" y=\"110\" width=\"65\" height=\"26\" stroke=\"#1B1726\" stroke-width=\"1\" fill=\"#E0663F\" fill-opacity=\"0.15\"/><text x=\"482.5\" y=\"128\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">1/8</text><rect x=\"515\" y=\"110\" width=\"32.5\" height=\"26\" stroke=\"#1B1726\" stroke-width=\"1\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"531.2\" y=\"128\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">1/16</text><rect x=\"547.5\" y=\"110\" width=\"16.2\" height=\"26\" stroke=\"#1B1726\" stroke-width=\"1\" fill=\"#2E7FC4\" fill-opacity=\"0.15\"/><rect x=\"563.8\" y=\"110\" width=\"8.1\" height=\"26\" stroke=\"#1B1726\" stroke-width=\"1\" fill=\"#E0663F\" fill-opacity=\"0.15\"/><rect x=\"571.9\" y=\"110\" width=\"4.1\" height=\"26\" stroke=\"#1B1726\" stroke-width=\"1\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><rect x=\"575.9\" y=\"110\" width=\"2\" height=\"26\" stroke=\"#1B1726\" stroke-width=\"1\" fill=\"#2E7FC4\" fill-opacity=\"0.15\"/><line x1=\"60\" y1=\"132\" x2=\"60\" y2=\"148\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><line x1=\"580\" y1=\"132\" x2=\"580\" y2=\"148\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><text x=\"60\" y=\"166\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">0</text><text x=\"580\" y=\"166\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">1 m</text><text x=\"320\" y=\"50\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">1/2 + 1/4 + 1/8 + … = (1/2)/(1 − 1/2) = 1</text><text x=\"320\" y=\"74\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"middle\">cada bloco é metade do que falta: infinitos termos, soma finita</text><text x=\"320\" y=\"200\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">S∞ = a₁/(1 − q), válida se |q| &lt; 1</text></svg>",
      "leg": "Zenão em escala: cada etapa cobre metade do que falta e a soma infinita \\(\\frac12+\\frac14+\\frac18+\\cdots\\) fecha exatamente \\(1\\,\\mathrm{m}\\)."
     }
-   ]
+   ],
+   "missao": {
+    "gancho": {
+     "h": "A mesada que dobra",
+     "p": "Proposta A: R$ 100 por dia durante 30 dias. Proposta B: 1 centavo no 1º dia, 2 no 2º, 4 no 3º, sempre dobrando, durante 30 dias.",
+     "palpite": {
+      "q": "Qual proposta paga mais no total?",
+      "alts": [
+       "A, de longe",
+       "B",
+       "Dá quase igual"
+      ],
+      "c": 1,
+      "rev": "A paga 30 · 100 = R$ 3 000. B é uma PG de razão 2: a soma é \\(2^{30} - 1\\) centavos, mais de R$ 10,7 milhões. Só o 30º dia, sozinho, paga \\(2^{29}\\) centavos, mais de R$ 5 milhões."
+     }
+    },
+    "sabia": "Conta uma história famosa que Gauss, ainda criança, somou de 1 a 100 em segundos juntando pares que dão 101: 50 · 101 = 5050.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "A sequência 3, 6, 12, 24, … é:",
+      "alts": [
+       "PA de razão 3",
+       "PG de razão 2",
+       "PA de razão 2",
+       "nem PA nem PG"
+      ],
+      "c": 1,
+      "com": "Cada termo é o anterior vezes 2. Na PA, a diferença seria sempre a mesma; aqui ela dobra."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Numa PA, \\(a_1 = 5\\) e r = 3. Quanto vale \\(a_{20}\\)?",
+      "r": 62,
+      "com": "19 passos de 3: \\(5 + 19 \\cdot 3 = 62\\). Não são 20 passos."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Numa PG, \\(a_1 = 2\\) e q = 3. Quanto vale \\(a_5\\)?",
+      "r": 162,
+      "com": "\\(2 \\cdot 3^{4} = 2 \\cdot 81 = 162\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Em queda livre a partir do repouso, as distâncias percorridas em segundos sucessivos seguem a razão:",
+      "alts": [
+       "1 : 2 : 3 : 4",
+       "1 : 3 : 5 : 7",
+       "1 : 2 : 4 : 8",
+       "1 : 4 : 9 : 16"
+      ],
+      "c": 1,
+      "com": "Os ímpares, uma PA de razão 2. O 1 : 4 : 9 : 16 é a distância total acumulada."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 3,
+        "b": 2
+       },
+       "yr": [
+        -6,
+        20
+       ]
+      },
+      "missao": "Os termos de uma PA ficam numa reta. Ajuste \\(y = 3x + 2\\), que dá 5, 8, 11, 14…",
+      "fim": "A razão da PA é a inclinação da reta: sobe 3 a cada passo."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "exp",
+       "alvo": {
+        "a": 1,
+        "b": 2
+       }
+      },
+      "missao": "Os termos de uma PG ficam numa exponencial. Ajuste \\(y = 2^{x}\\).",
+      "fim": "A razão da PG é a base: cada passo multiplica por 2. Por isso a PG passa qualquer PA de razão positiva, mais cedo ou mais tarde."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "1 + 2 + 3 + … + 100 = ?",
+      "r": 5050,
+      "com": "\\(\\frac{(1 + 100) \\cdot 100}{2} = 5050\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Numa PA, o termo do meio de três termos seguidos é a média aritmética dos vizinhos.",
+      "v": true,
+      "com": "Em 4, 7, 10: \\(\\frac{4 + 10}{2} = 7\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Razão da PG 81, 27, 9, 3, …:",
+      "alts": [
+       "−54",
+       "\\(\\frac{1}{3}\\)",
+       "3",
+       "−3"
+      ],
+      "c": 1,
+      "com": "Cada termo é um terço do anterior: \\(\\frac{27}{81} = \\frac{1}{3}\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Soma dos 10 primeiros termos da PA 2, 4, 6, …?",
+      "r": 110,
+      "com": "\\(a_{10} = 20\\); \\(\\frac{(2 + 20) \\cdot 10}{2} = 110\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene pelo 5º termo, do menor para o maior:",
+      "itens": [
+       "PA 1, 3, 5, …",
+       "PG 1, 2, 4, …",
+       "PA 10, 15, 20, …",
+       "PG 1, 3, 9, …"
+      ],
+      "com": "Os 5º termos são 9, 16, 30 e 81."
+     },
+     {
+      "tipo": "numero",
+      "q": "Soma infinita \\(1 + \\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\cdots\\) = ?",
+      "r": 2,
+      "com": "\\(S_{\\infty} = \\frac{1}{1 - \\frac{1}{2}} = 2\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Princípio fundamental da contagem e permutações",
@@ -456,7 +594,137 @@
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"pg32ak\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"pg32ap\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"pg32ao\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"pg32ab\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"pg32ag\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><line x1=\"120\" y1=\"260\" x2=\"120\" y2=\"20\" stroke=\"#9A96A3\" stroke-width=\"1\"/><line x1=\"200\" y1=\"260\" x2=\"200\" y2=\"20\" stroke=\"#9A96A3\" stroke-width=\"1\"/><line x1=\"280\" y1=\"260\" x2=\"280\" y2=\"20\" stroke=\"#9A96A3\" stroke-width=\"1\"/><line x1=\"360\" y1=\"260\" x2=\"360\" y2=\"20\" stroke=\"#9A96A3\" stroke-width=\"1\"/><line x1=\"440\" y1=\"260\" x2=\"440\" y2=\"20\" stroke=\"#9A96A3\" stroke-width=\"1\"/><line x1=\"120\" y1=\"260\" x2=\"440\" y2=\"260\" stroke=\"#9A96A3\" stroke-width=\"1\"/><line x1=\"120\" y1=\"180\" x2=\"440\" y2=\"180\" stroke=\"#9A96A3\" stroke-width=\"1\"/><line x1=\"120\" y1=\"100\" x2=\"440\" y2=\"100\" stroke=\"#9A96A3\" stroke-width=\"1\"/><line x1=\"120\" y1=\"20\" x2=\"440\" y2=\"20\" stroke=\"#9A96A3\" stroke-width=\"1\"/><path d=\"M120 260 L200 260 L280 260 L280 180 L360 180 L360 100 L360 20 L440 20\" stroke=\"#8762F3\" stroke-width=\"3\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"120\" cy=\"260\" r=\"5\" fill=\"#1B1726\"/><circle cx=\"440\" cy=\"20\" r=\"5\" fill=\"#1B1726\"/><text x=\"110\" y=\"278\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\" font-weight=\"600\">A</text><text x=\"450\" y=\"12\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-weight=\"600\">B</text><text x=\"280\" y=\"284\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">4 passos L (leste)</text><text x=\"106\" y=\"140\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">3 passos N</text><text x=\"470\" y=\"120\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">caminho: L L N L N N L</text><text x=\"470\" y=\"150\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"start\" font-weight=\"600\">7!/(4!·3!) = 35</text><text x=\"470\" y=\"172\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"start\">caminhos mínimos</text></svg>",
      "leg": "Cada caminho mínimo de \\(A\\) a \\(B\\) é um anagrama de LLLLNNN, como o destacado: são \\(\\frac{7!}{4!\\,3!}=35\\) caminhos."
     }
-   ]
+   ],
+   "missao": {
+    "gancho": {
+     "h": "A fila do lanche",
+     "p": "Cinco amigos chegam juntos na cantina e vão formar uma fila. Eles querem testar todas as ordens possíveis, uma por dia.",
+     "palpite": {
+      "q": "Quantas ordens diferentes existem?",
+      "alts": [
+       "5",
+       "15",
+       "25",
+       "120"
+      ],
+      "c": 3,
+      "rev": "5 escolhas para o 1º lugar, 4 para o 2º, 3, 2 e 1: \\(5! = 120\\). Seriam 120 dias de aula, mais da metade do ano letivo."
+     }
+    },
+    "sabia": "Um baralho de 52 cartas pode ser ordenado de \\(52!\\) jeitos, um número com 68 algarismos. É praticamente certo que um embaralhamento bem feito nunca aconteceu antes na história.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Há 3 sabores de sorvete, 2 tipos de casquinha e 2 coberturas. Quantas combinações de sorvete dá para montar?",
+      "r": 12,
+      "com": "PFC: 3 · 2 · 2 = 12. Somar (3 + 2 + 2) daria 7, que é só a quantidade de opções."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Com os algarismos 1, 2, 3, 4 e 5, quantos números pares de 3 algarismos distintos dá para formar?",
+      "r": 24,
+      "com": "Comece pela restrição: o último é 2 ou 4 (2 opções). Sobram 4 e depois 3: 2 · 4 · 3 = 24."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Quantos anagramas tem a palavra ARARA?",
+      "r": 10,
+      "com": "\\(\\frac{5!}{3! \\cdot 2!} = \\frac{120}{12} = 10\\): divide pelas trocas entre letras repetidas."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Numa grade, quantos caminhos mínimos levam 2 quarteirões a leste e 2 ao norte?",
+      "r": 6,
+      "com": "Anagramas de LLNN: \\(\\frac{4!}{2! \\cdot 2!} = 6\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "arranjo",
+      "cfg": {
+       "prod": 6,
+       "jeitos": 2,
+       "max": 6
+      },
+      "missao": "3 camisetas e 2 calças dão 6 looks. Forme o 6 como linhas × colunas de dois jeitos diferentes.",
+      "dica": "3 × 2 é um. Qual é o outro?",
+      "fim": "No 3 × 2, cada linha é uma camiseta e cada coluna uma calça: o PFC é a área do retângulo."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 150,
+       "passo": 1,
+       "marcas": 10,
+       "alvo": 120,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até \\(5!\\).",
+      "dica": "5 · 4 · 3 · 2 · 1.",
+      "fim": "\\(5! = 120\\). E \\(6! = 720\\) já sairia desta reta: o fatorial cresce rápido."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(4!\\) = ?",
+      "r": 24,
+      "com": "4 · 3 · 2 · 1 = 24."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Quantas senhas de 4 dígitos (0 a 9, podendo repetir) existem?",
+      "alts": [
+       "40",
+       "5 040",
+       "10 000",
+       "9 999"
+      ],
+      "c": 2,
+      "com": "\\(10^{4} = 10\\,000\\): de 0000 a 9999. O 5 040 seria sem repetir."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(0! = 1\\)",
+      "v": true,
+      "com": "É uma convenção: só existe um jeito de ordenar nada."
+     },
+     {
+      "tipo": "numero",
+      "q": "De quantos jeitos 5 pessoas podem sentar em volta de uma mesa redonda?",
+      "r": 24,
+      "com": "Permutação circular: \\((5 - 1)! = 24\\). Girar todo mundo não cria um jeito novo."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Quantos anagramas de BRASIL começam com B?",
+      "alts": [
+       "720",
+       "120",
+       "24",
+       "600"
+      ],
+      "c": 1,
+      "com": "B fixo; as outras 5 letras se permutam: \\(5! = 120\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "\\(3!\\)",
+       "\\(2^{4}\\)",
+       "\\(4!\\)",
+       "\\(5!\\)"
+      ],
+      "com": "6 · 16 · 24 · 120."
+     }
+    ]
+   }
   },
   {
    "t": "Arranjos, combinações e binômio de Newton",
@@ -685,7 +953,142 @@
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"pg34ak\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"pg34ap\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"pg34ao\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"pg34ab\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"pg34ag\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><line x1=\"84\" y1=\"250\" x2=\"560\" y2=\"250\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#pg34ak)\"/><line x1=\"110.3\" y1=\"256\" x2=\"110.3\" y2=\"30\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#pg34ak)\"/><line x1=\"164.4\" y1=\"247\" x2=\"164.4\" y2=\"253\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"164.4\" y=\"267\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">0</text><line x1=\"232.1\" y1=\"247\" x2=\"232.1\" y2=\"253\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"232.1\" y=\"267\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">1</text><line x1=\"299.7\" y1=\"247\" x2=\"299.7\" y2=\"253\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"299.7\" y=\"267\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">2</text><line x1=\"367.4\" y1=\"247\" x2=\"367.4\" y2=\"253\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"367.4\" y=\"267\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">3</text><line x1=\"435\" y1=\"247\" x2=\"435\" y2=\"253\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"435\" y=\"267\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">4</text><line x1=\"502.6\" y1=\"247\" x2=\"502.6\" y2=\"253\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"502.6\" y=\"267\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">5</text><line x1=\"107.3\" y1=\"191.7\" x2=\"113.3\" y2=\"191.7\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"103.3\" y=\"195.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">0,1</text><line x1=\"107.3\" y1=\"133.3\" x2=\"113.3\" y2=\"133.3\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"103.3\" y=\"137.3\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">0,2</text><line x1=\"107.3\" y1=\"75\" x2=\"113.3\" y2=\"75\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"103.3\" y=\"79\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">0,3</text><text x=\"564\" y=\"254\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">caras</text><text x=\"110.3\" y=\"25\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">P</text><rect x=\"142.8\" y=\"231.8\" width=\"43.3\" height=\"18.2\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"164.4\" y=\"223.8\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">1/32</text><rect x=\"210.4\" y=\"158.9\" width=\"43.3\" height=\"91.1\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"232.1\" y=\"150.9\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">5/32</text><rect x=\"278.1\" y=\"67.7\" width=\"43.3\" height=\"182.3\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"299.7\" y=\"59.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">10/32</text><rect x=\"345.7\" y=\"67.7\" width=\"43.3\" height=\"182.3\" stroke=\"#E0663F\" stroke-width=\"1.2\" fill=\"#E0663F\" fill-opacity=\"0.15\"/><text x=\"367.4\" y=\"59.7\" font-size=\"12\" fill=\"#E0663F\" text-anchor=\"middle\">10/32</text><rect x=\"413.4\" y=\"158.9\" width=\"43.3\" height=\"91.1\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"435\" y=\"150.9\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">5/32</text><rect x=\"481\" y=\"231.8\" width=\"43.3\" height=\"18.2\" stroke=\"#8762F3\" stroke-width=\"1.2\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"502.6\" y=\"223.8\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">1/32</text><text x=\"575\" y=\"60\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"end\">C(5,k)·(1/2)⁵</text></svg>",
      "leg": "Número de caras em 5 lançamentos de uma moeda: as alturas seguem a linha 5 de Pascal, \\(1,5,10,10,5,1\\), divididas por \\(2^5=32\\); 3 caras têm chance \\(\\frac{10}{32}\\)."
     }
-   ]
+   ],
+   "missao": {
+    "gancho": {
+     "h": "Quantos apertos de mão?",
+     "p": "Numa festa com 10 pessoas, todo mundo cumprimenta todo mundo com um aperto de mão, uma vez só.",
+     "palpite": {
+      "q": "Quantos apertos de mão acontecem?",
+      "alts": [
+       "100",
+       "90",
+       "45",
+       "10"
+      ],
+      "c": 2,
+      "rev": "Cada aperto junta 2 pessoas e a ordem não importa: \\(C_{10,2} = \\frac{10 \\cdot 9}{2} = 45\\). O 90 conta cada aperto duas vezes (Ana com Beto e Beto com Ana)."
+     }
+    },
+    "sabia": "A chance de acertar a Mega-Sena com um jogo simples de 6 números é de 1 em \\(C_{60,6} = 50\\,063\\,860\\).",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Escolher o capitão e o goleiro entre 11 jogadores é:",
+      "alts": [
+       "arranjo: a função de cada um importa",
+       "combinação: a ordem não importa"
+      ],
+      "c": 0,
+      "com": "Ana capitã e Beto goleiro é diferente de Beto capitão e Ana goleira."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "\\(C_{6,2}\\) = ?",
+      "r": 15,
+      "com": "\\(\\frac{6 \\cdot 5}{2 \\cdot 1} = 15\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "A linha 4 do triângulo de Pascal (coeficientes de \\((a + b)^{4}\\)) é:",
+      "alts": [
+       "1 4 6 4 1",
+       "1 3 3 1",
+       "1 4 4 1",
+       "1 5 10 10 5 1"
+      ],
+      "c": 0,
+      "com": "Cada número é a soma dos dois de cima: 1, 1+3, 3+3, 3+1, 1."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Apostar 9 números na Mega-Sena equivale a quantos jogos de 6 números?",
+      "r": 84,
+      "com": "\\(C_{9,6} = C_{9,3} = \\frac{9 \\cdot 8 \\cdot 7}{6} = 84\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 100,
+       "passo": 1,
+       "marcas": 10,
+       "alvo": 56,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até \\(C_{8,3}\\): o número de comissões de 3 pessoas entre 8.",
+      "dica": "\\(\\frac{8 \\cdot 7 \\cdot 6}{3 \\cdot 2 \\cdot 1}\\).",
+      "fim": "56 comissões. Com cargos (presidente, vice, secretário), seriam \\(56 \\cdot 3! = 336\\): é o \\(A_{8,3}\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(A_{5,2}\\) = ?",
+      "r": 20,
+      "com": "5 · 4 = 20."
+     },
+     {
+      "tipo": "numero",
+      "q": "Quantas comissões de 3 pessoas dá para formar com 5 pessoas?",
+      "r": 10,
+      "com": "\\(C_{5,3} = \\frac{5 \\cdot 4 \\cdot 3}{6} = 10\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(C_{10,3} = C_{10,7}\\)",
+      "v": true,
+      "com": "Escolher os 3 que entram é o mesmo que escolher os 7 que ficam de fora."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Coeficiente de \\(x^{2}\\) em \\((x + 1)^{4}\\):",
+      "alts": [
+       "4",
+       "6",
+       "8",
+       "1"
+      ],
+      "c": 1,
+      "com": "\\(C_{4,2} = 6\\), o número do meio da linha 1 4 6 4 1."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue a situação ao tipo de agrupamento.",
+      "pares": [
+       [
+        "pódio de uma corrida (1º, 2º, 3º)",
+        "arranjo"
+       ],
+       [
+        "trio de amigos para um trabalho",
+        "combinação"
+       ],
+       [
+        "fila com todos os alunos da sala",
+        "permutação"
+       ]
+      ],
+      "com": "Ordem importa: arranjo. Não importa: combinação. Todos em ordem: permutação."
+     },
+     {
+      "tipo": "estima",
+      "q": "Quanto é \\(1{,}01^{10}\\), mais ou menos?",
+      "min": 1,
+      "max": 1.3,
+      "passo": 0.01,
+      "r": 1.1,
+      "tol": 0.02,
+      "com": "Pelo binômio, \\(1 + 10 \\cdot 0{,}01 + 45 \\cdot 0{,}0001 + \\cdots \\approx 1{,}105\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Probabilidade",
@@ -914,7 +1317,145 @@
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 330\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"pg36ak\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"pg36ap\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"pg36ao\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"pg36ab\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"pg36ag\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><text x=\"70\" y=\"151\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">10 000</text><circle cx=\"70\" cy=\"165\" r=\"5\" fill=\"#1B1726\"/><line x1=\"70\" y1=\"165\" x2=\"250\" y2=\"80\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><circle cx=\"250\" cy=\"80\" r=\"4.5\" fill=\"#8762F3\"/><text x=\"250\" y=\"68\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\">100 doentes</text><line x1=\"250\" y1=\"80\" x2=\"450\" y2=\"46\" stroke=\"#E0663F\" stroke-width=\"1.5\"/><circle cx=\"450\" cy=\"46\" r=\"4\" fill=\"#E0663F\"/><text x=\"460\" y=\"51\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">teste +: 90</text><line x1=\"250\" y1=\"80\" x2=\"450\" y2=\"114\" stroke=\"#9A96A3\" stroke-width=\"1.5\"/><circle cx=\"450\" cy=\"114\" r=\"4\" fill=\"#9A96A3\"/><text x=\"460\" y=\"119\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">teste −: 10</text><line x1=\"70\" y1=\"165\" x2=\"250\" y2=\"250\" stroke=\"#2E7FC4\" stroke-width=\"1.5\"/><circle cx=\"250\" cy=\"250\" r=\"4.5\" fill=\"#2E7FC4\"/><text x=\"250\" y=\"274\" font-size=\"13\" fill=\"#2E7FC4\" text-anchor=\"middle\">9 900 sadios</text><line x1=\"250\" y1=\"250\" x2=\"450\" y2=\"216\" stroke=\"#E0663F\" stroke-width=\"1.5\"/><circle cx=\"450\" cy=\"216\" r=\"4\" fill=\"#E0663F\"/><text x=\"460\" y=\"221\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">teste +: 495</text><line x1=\"250\" y1=\"250\" x2=\"450\" y2=\"284\" stroke=\"#9A96A3\" stroke-width=\"1.5\"/><circle cx=\"450\" cy=\"284\" r=\"4\" fill=\"#9A96A3\"/><text x=\"460\" y=\"289\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">teste −: 9 405</text><text x=\"154\" y=\"120\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"end\">1%</text><text x=\"154\" y=\"222\" font-size=\"12\" fill=\"#2E7FC4\" text-anchor=\"end\">99%</text><text x=\"350\" y=\"52\" font-size=\"12\" fill=\"#E0663F\" text-anchor=\"middle\">90%</text><text x=\"350\" y=\"222\" font-size=\"12\" fill=\"#E0663F\" text-anchor=\"middle\">5%</text><text x=\"320\" y=\"320\" font-size=\"14\" fill=\"#E0663F\" text-anchor=\"middle\" font-weight=\"600\">P(doente | +) = 90/(90 + 495) = 90/585 ≈ 15,4%</text></svg>",
      "leg": "Com 10 000 pessoas, os 495 falsos positivos dos sadios superam os 90 positivos verdadeiros: só \\(\\frac{90}{585}\\approx 15{,}4\\%\\) dos positivos estão doentes."
     }
-   ]
+   ],
+   "missao": {
+    "gancho": {
+     "h": "O problema do aniversário",
+     "p": "Numa turma com 23 alunos, alguém aposta que pelo menos dois fazem aniversário no mesmo dia.",
+     "palpite": {
+      "q": "Qual é a chance de essa aposta dar certo?",
+      "alts": [
+       "Cerca de 6%",
+       "Cerca de 25%",
+       "Um pouco mais de 50%",
+       "Quase 100%"
+      ],
+      "c": 2,
+      "rev": "Use o complemento. A chance de todos terem datas diferentes é \\(\\frac{365}{365} \\cdot \\frac{364}{365} \\cdots \\frac{343}{365} \\approx 49{,}3\\%\\). Logo, a de haver repetição é cerca de 50,7%. O 6% (23 ÷ 365) esquece que são muitos pares de alunos: 253."
+     }
+    },
+    "sabia": "A teoria das probabilidades nasceu em 1654, em cartas entre Pascal e Fermat sobre como dividir o prêmio de um jogo interrompido no meio.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Probabilidade de sair um número maior que 4 num dado:",
+      "alts": [
+       "\\(\\frac{1}{3}\\)",
+       "\\(\\frac{1}{2}\\)",
+       "\\(\\frac{2}{3}\\)",
+       "\\(\\frac{1}{6}\\)"
+      ],
+      "c": 0,
+      "com": "Só 5 e 6: \\(\\frac{2}{6} = \\frac{1}{3}\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Chance de pelo menos uma cara em 3 lançamentos de uma moeda? (fração)",
+      "r": 0.875,
+      "tol": 0.001,
+      "com": "Nenhuma cara: \\(\\left(\\frac{1}{2}\\right)^{3} = \\frac{1}{8}\\). Pelo menos uma: \\(1 - \\frac{1}{8} = \\frac{7}{8}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Uma urna tem 4 bolas azuis e 2 vermelhas. Você tira 2, sem reposição. Chance de as duas serem vermelhas? (fração)",
+      "r": 0.06666666666666667,
+      "tol": 0.001,
+      "com": "\\(\\frac{2}{6} \\cdot \\frac{1}{5} = \\frac{2}{30} = \\frac{1}{15}\\). A segunda conta já sabe que uma vermelha saiu."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "No exemplo do exame (doença em 1%, sensibilidade 90%, 5% de falso positivo), quem testou positivo tem que chance de estar doente?",
+      "alts": [
+       "90%",
+       "cerca de 15%",
+       "1%",
+       "50%"
+      ],
+      "c": 1,
+      "com": "Dos 585 positivos em 10 000 pessoas, só 90 são doentes: \\(\\frac{90}{585} \\approx 15\\%\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "dados",
+      "cfg": {
+       "n": 2,
+       "meta": 100
+      },
+      "missao": "Role 2 dados pelo menos 100 vezes e descubra qual soma aparece mais.",
+      "dica": "Use o botão de rolar 10 ou 100 de uma vez.",
+      "fim": "A soma 7 é a campeã: 6 dos 36 resultados, \\(\\frac{1}{6}\\). As barras vão se aproximando dos traços teóricos conforme você rola mais."
+     },
+     {
+      "w": "dados",
+      "cfg": {
+       "n": 1,
+       "meta": 200
+      },
+      "missao": "Agora um dado só, 200 vezes. As faces empatam?",
+      "fim": "Cada face tende a \\(\\frac{1}{6}\\), mas nunca fica exatamente igual: probabilidade é o que acontece no longo prazo."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Num dado comum, qual a probabilidade de sair 7?",
+      "r": 0,
+      "com": "Evento impossível: probabilidade 0."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Dois dados: probabilidade de a soma ser 7?",
+      "alts": [
+       "\\(\\frac{1}{6}\\)",
+       "\\(\\frac{7}{36}\\)",
+       "\\(\\frac{1}{12}\\)",
+       "\\(\\frac{1}{11}\\)"
+      ],
+      "c": 0,
+      "com": "(1,6), (2,5), (3,4), (4,3), (5,2), (6,1): 6 de 36."
+     },
+     {
+      "tipo": "vf",
+      "q": "Se uma moeda deu cara 5 vezes seguidas, a próxima tem mais chance de dar coroa.",
+      "v": false,
+      "com": "A moeda não tem memória: continua \\(\\frac{1}{2}\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Você tira uma carta de um baralho de 52. Chance de ser de copas ou um rei? (fração)",
+      "r": 0.3076923076923077,
+      "tol": 0.001,
+      "com": "13 + 4 − 1 = 16 (o rei de copas só conta uma vez): \\(\\frac{16}{52} = \\frac{4}{13}\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Num dado, do menos para o mais provável:",
+      "itens": [
+       "sair 6",
+       "sair número par",
+       "sair número menor que 6",
+       "sair número de 1 a 6"
+      ],
+      "com": "\\(\\frac{1}{6}\\) · \\(\\frac{1}{2}\\) · \\(\\frac{5}{6}\\) · 1."
+     },
+     {
+      "tipo": "estima",
+      "q": "Chance de sair pelo menos um 6 em 4 lançamentos de um dado?",
+      "min": 0,
+      "max": 100,
+      "passo": 1,
+      "r": 51.8,
+      "tol": 4,
+      "un": "%",
+      "com": "\\(1 - \\left(\\frac{5}{6}\\right)^{4} \\approx 51{,}8\\%\\). Não é \\(4 \\cdot \\frac{1}{6} \\approx 67\\%\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Estatística básica: médias, mediana, moda, desvio padrão e gráficos",
@@ -1142,7 +1683,145 @@
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 260\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"pg38ak\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"pg38ap\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"pg38ao\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"pg38ab\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"pg38ag\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><line x1=\"140\" y1=\"90\" x2=\"560\" y2=\"90\" stroke=\"#9A96A3\" stroke-width=\"1\"/><line x1=\"140\" y1=\"87\" x2=\"140\" y2=\"93\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"140\" y=\"108\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">1</text><line x1=\"192.5\" y1=\"87\" x2=\"192.5\" y2=\"93\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"192.5\" y=\"108\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">2</text><line x1=\"245\" y1=\"87\" x2=\"245\" y2=\"93\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"245\" y=\"108\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">3</text><line x1=\"297.5\" y1=\"87\" x2=\"297.5\" y2=\"93\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"297.5\" y=\"108\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">4</text><line x1=\"350\" y1=\"87\" x2=\"350\" y2=\"93\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"350\" y=\"108\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">5</text><line x1=\"402.5\" y1=\"87\" x2=\"402.5\" y2=\"93\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"402.5\" y=\"108\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">6</text><line x1=\"455\" y1=\"87\" x2=\"455\" y2=\"93\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"455\" y=\"108\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">7</text><line x1=\"507.5\" y1=\"87\" x2=\"507.5\" y2=\"93\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"507.5\" y=\"108\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">8</text><line x1=\"560\" y1=\"87\" x2=\"560\" y2=\"93\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"560\" y=\"108\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">9</text><circle cx=\"350\" cy=\"82\" r=\"5\" fill=\"#8762F3\"/><circle cx=\"350\" cy=\"72\" r=\"5\" fill=\"#8762F3\"/><circle cx=\"350\" cy=\"62\" r=\"5\" fill=\"#8762F3\"/><circle cx=\"350\" cy=\"52\" r=\"5\" fill=\"#8762F3\"/><line x1=\"350\" y1=\"60\" x2=\"350\" y2=\"96\" stroke=\"#E0663F\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"126\" y=\"86\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"end\">A: σ = 0</text><line x1=\"140\" y1=\"200\" x2=\"560\" y2=\"200\" stroke=\"#9A96A3\" stroke-width=\"1\"/><line x1=\"140\" y1=\"197\" x2=\"140\" y2=\"203\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"140\" y=\"218\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">1</text><line x1=\"192.5\" y1=\"197\" x2=\"192.5\" y2=\"203\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"192.5\" y=\"218\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">2</text><line x1=\"245\" y1=\"197\" x2=\"245\" y2=\"203\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"245\" y=\"218\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">3</text><line x1=\"297.5\" y1=\"197\" x2=\"297.5\" y2=\"203\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"297.5\" y=\"218\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">4</text><line x1=\"350\" y1=\"197\" x2=\"350\" y2=\"203\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"350\" y=\"218\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">5</text><line x1=\"402.5\" y1=\"197\" x2=\"402.5\" y2=\"203\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"402.5\" y=\"218\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">6</text><line x1=\"455\" y1=\"197\" x2=\"455\" y2=\"203\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"455\" y=\"218\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">7</text><line x1=\"507.5\" y1=\"197\" x2=\"507.5\" y2=\"203\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"507.5\" y=\"218\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">8</text><line x1=\"560\" y1=\"197\" x2=\"560\" y2=\"203\" stroke=\"#9A96A3\" stroke-width=\"1\"/><text x=\"560\" y=\"218\" font-size=\"11\" fill=\"#9A96A3\" text-anchor=\"middle\">9</text><rect x=\"232.6\" y=\"178\" width=\"234.8\" height=\"44\" stroke=\"none\" fill=\"#2E7FC4\" fill-opacity=\"0.12\"/><circle cx=\"192.5\" cy=\"192\" r=\"5\" fill=\"#2E7FC4\"/><circle cx=\"297.5\" cy=\"192\" r=\"5\" fill=\"#2E7FC4\"/><circle cx=\"402.5\" cy=\"192\" r=\"5\" fill=\"#2E7FC4\"/><circle cx=\"507.5\" cy=\"192\" r=\"5\" fill=\"#2E7FC4\"/><line x1=\"350\" y1=\"170\" x2=\"350\" y2=\"206\" stroke=\"#E0663F\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"126\" y=\"196\" font-size=\"13\" fill=\"#2E7FC4\" text-anchor=\"end\">B: σ = √5 ≈ 2,24</text><text x=\"360\" y=\"30\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"middle\">mesma média (5), dispersões diferentes</text></svg>",
      "leg": "Os conjuntos \\(A=\\{5,5,5,5\\}\\) e \\(B=\\{2,4,6,8\\}\\) têm média 5, mas em \\(B\\) os dados se espalham: a faixa sombreada é \\(\\bar x\\pm\\sigma\\)."
     }
-   ]
+   ],
+   "missao": {
+    "gancho": {
+     "h": "O salário médio que engana",
+     "p": "Numa pequena empresa, 9 pessoas ganham R$ 2 000 por mês e o dono ganha R$ 52 000. O anúncio da vaga diz: salário médio de R$ 7 000.",
+     "palpite": {
+      "q": "Que número representa melhor o salário de quem trabalha lá?",
+      "alts": [
+       "A média, R$ 7 000",
+       "A mediana, R$ 2 000",
+       "O maior, R$ 52 000"
+      ],
+      "c": 1,
+      "rev": "A média é \\(\\frac{9 \\cdot 2000 + 52\\,000}{10} = 7000\\), mas 9 de 10 pessoas ganham R$ 2 000. Um valor extremo puxa a média; a mediana não se abala."
+     }
+    },
+    "sabia": "O termo desvio padrão foi criado pelo estatístico inglês Karl Pearson, no fim do século XIX.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "Duas turmas com a mesma média têm notas igualmente espalhadas.",
+      "v": false,
+      "com": "5, 5, 5, 5 e 2, 4, 6, 8 têm média 5, mas espalhamentos bem diferentes."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Qual é a mediana de 3, 9, 4, 7, 1?",
+      "r": 4,
+      "com": "Ordene primeiro: 1, 3, 4, 7, 9. O do meio é 4."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Qual é o desvio padrão de 2, 4, 6, 8? (média 5; decimal)",
+      "r": 2.23606797749979,
+      "tol": 0.01,
+      "com": "Desvios −3, −1, 1, 3; quadrados 9, 1, 1, 9; \\(\\sigma^{2} = \\frac{20}{4} = 5\\) e \\(\\sigma = \\sqrt{5} \\approx 2{,}24\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Num gráfico de setores, uma fatia de 30% ocupa quantos graus?",
+      "r": 108,
+      "un": "°",
+      "com": "\\(0{,}30 \\cdot 360^\\circ = 108^\\circ\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 15,
+       "passo": 0.5,
+       "marcas": 1,
+       "alvo": 5,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até a média de 2, 3, 3, 4 e 13.",
+      "dica": "Some tudo e divida por 5.",
+      "fim": "A média é 5, mas 4 dos 5 valores estão abaixo dela: o 13 puxou a média. Aqui a mediana (3) representa melhor."
+     },
+     {
+      "w": "dados",
+      "cfg": {
+       "n": 2,
+       "meta": 100
+      },
+      "missao": "Role 2 dados 100 vezes e olhe o gráfico das somas como um histograma.",
+      "fim": "A moda fica no 7 e o desenho é simétrico: média, mediana e moda caem no mesmo lugar."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Qual é a moda de 2, 5, 5, 7, 5, 9, 2?",
+      "r": 5,
+      "com": "O 5 aparece 3 vezes, mais que qualquer outro."
+     },
+     {
+      "tipo": "numero",
+      "q": "Prova com peso 2 e nota 6; trabalho com peso 1 e nota 9. Qual é a média ponderada?",
+      "r": 7,
+      "com": "\\(\\frac{2 \\cdot 6 + 1 \\cdot 9}{3} = \\frac{21}{3} = 7\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Qual medida é mais afetada por um valor extremo?",
+      "alts": [
+       "mediana",
+       "moda",
+       "média"
+      ],
+      "c": 2,
+      "com": "A média usa o valor de cada dado; a mediana só a posição."
+     },
+     {
+      "tipo": "vf",
+      "q": "A soma dos desvios em relação à média é sempre zero.",
+      "v": true,
+      "com": "Os positivos compensam os negativos. Por isso a variância eleva ao quadrado."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue o gráfico ao uso.",
+      "pares": [
+       [
+        "barras",
+        "comparar categorias"
+       ],
+       [
+        "linhas",
+        "evolução no tempo"
+       ],
+       [
+        "setores",
+        "partes de um todo"
+       ],
+       [
+        "histograma",
+        "classes numéricas contíguas"
+       ]
+      ],
+      "com": "Escolha o gráfico pela pergunta que ele precisa responder."
+     },
+     {
+      "tipo": "estima",
+      "q": "Média de 10, 20, 30, 40 e 150?",
+      "min": 0,
+      "max": 150,
+      "passo": 5,
+      "r": 50,
+      "tol": 5,
+      "com": "\\(\\frac{250}{5} = 50\\), acima de 4 dos 5 valores. A mediana é 30."
+     }
+    ]
+   }
   },
   {
    "t": "Matemática financeira: porcentagem, juros simples e compostos",
@@ -1372,7 +2051,147 @@
      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"pg40ak\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"pg40ap\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"pg40ao\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#E0663F\"/></marker><marker id=\"pg40ab\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2E7FC4\"/></marker><marker id=\"pg40ag\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#9A96A3\"/></marker></defs><line x1=\"84\" y1=\"250\" x2=\"560\" y2=\"250\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#pg40ak)\"/><line x1=\"90\" y1=\"256\" x2=\"90\" y2=\"30\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#pg40ak)\"/><line x1=\"164.2\" y1=\"247\" x2=\"164.2\" y2=\"253\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"164.2\" y=\"267\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">5</text><line x1=\"238.4\" y1=\"247\" x2=\"238.4\" y2=\"253\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"238.4\" y=\"267\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">10</text><line x1=\"312.6\" y1=\"247\" x2=\"312.6\" y2=\"253\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"312.6\" y=\"267\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">15</text><line x1=\"386.8\" y1=\"247\" x2=\"386.8\" y2=\"253\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"386.8\" y=\"267\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">20</text><line x1=\"461\" y1=\"247\" x2=\"461\" y2=\"253\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"461\" y=\"267\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">25</text><line x1=\"535.2\" y1=\"247\" x2=\"535.2\" y2=\"253\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"535.2\" y=\"267\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">30</text><line x1=\"87\" y1=\"202.3\" x2=\"93\" y2=\"202.3\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"83\" y=\"206.3\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">25</text><line x1=\"87\" y1=\"154.5\" x2=\"93\" y2=\"154.5\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"83\" y=\"158.5\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">50</text><line x1=\"87\" y1=\"106.8\" x2=\"93\" y2=\"106.8\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"83\" y=\"110.8\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">75</text><line x1=\"87\" y1=\"59.1\" x2=\"93\" y2=\"59.1\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"83\" y=\"63.1\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">100</text><text x=\"564\" y=\"254\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">t (anos)</text><text x=\"90\" y=\"25\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">poder de compra (%)</text><path d=\"M90.0 59.1 L91.5 60.0 L93.0 60.9 L94.5 61.9 L95.9 62.8 L97.4 63.7 L98.9 64.6 L100.4 65.5 L101.9 66.4 L103.4 67.3 L104.8 68.2 L106.3 69.1 L107.8 69.9 L109.3 70.8 L110.8 71.7 L112.3 72.6 L113.7 73.4 L115.2 74.3 L116.7 75.1 L118.2 76.0 L119.7 76.8 L121.2 77.7 L122.6 78.5 L124.1 79.4 L125.6 80.2 L127.1 81.0 L128.6 81.8 L130.1 82.7 L131.5 83.5 L133.0 84.3 L134.5 85.1 L136.0 85.9 L137.5 86.7 L139.0 87.5 L140.5 88.3 L141.9 89.1 L143.4 89.8 L144.9 90.6 L146.4 91.4 L147.9 92.2 L149.4 92.9 L150.8 93.7 L152.3 94.5 L153.8 95.2 L155.3 96.0 L156.8 96.7 L158.3 97.5 L159.7 98.2 L161.2 99.0 L162.7 99.7 L164.2 100.4 L165.7 101.1 L167.2 101.9 L168.6 102.6 L170.1 103.3 L171.6 104.0 L173.1 104.7 L174.6 105.4 L176.1 106.1 L177.5 106.8 L179.0 107.5 L180.5 108.2 L182.0 108.9 L183.5 109.6 L185.0 110.3 L186.5 111.0 L187.9 111.7 L189.4 112.3 L190.9 113.0 L192.4 113.7 L193.9 114.3 L195.4 115.0 L196.8 115.6 L198.3 116.3 L199.8 116.9 L201.3 117.6 L202.8 118.2 L204.3 118.9 L205.7 119.5 L207.2 120.2 L208.7 120.8 L210.2 121.4 L211.7 122.0 L213.2 122.7 L214.6 123.3 L216.1 123.9 L217.6 124.5 L219.1 125.1 L220.6 125.7 L222.1 126.3 L223.5 126.9 L225.0 127.5 L226.5 128.1 L228.0 128.7 L229.5 129.3 L231.0 129.9 L232.5 130.5 L233.9 131.1 L235.4 131.6 L236.9 132.2 L238.4 132.8 L239.9 133.4 L241.4 133.9 L242.8 134.5 L244.3 135.1 L245.8 135.6 L247.3 136.2 L248.8 136.7 L250.3 137.3 L251.7 137.8 L253.2 138.4 L254.7 138.9 L256.2 139.5 L257.7 140.0 L259.2 140.5 L260.6 141.1 L262.1 141.6 L263.6 142.1 L265.1 142.7 L266.6 143.2 L268.1 143.7 L269.5 144.2 L271.0 144.7 L272.5 145.2 L274.0 145.7 L275.5 146.3 L277.0 146.8 L278.5 147.3 L279.9 147.8 L281.4 148.3 L282.9 148.8 L284.4 149.2 L285.9 149.7 L287.4 150.2 L288.8 150.7 L290.3 151.2 L291.8 151.7 L293.3 152.2 L294.8 152.6 L296.3 153.1 L297.7 153.6 L299.2 154.0 L300.7 154.5 L302.2 155.0 L303.7 155.4 L305.2 155.9 L306.6 156.4 L308.1 156.8 L309.6 157.3 L311.1 157.7 L312.6 158.2 L314.1 158.6 L315.5 159.1 L317.0 159.5 L318.5 159.9 L320.0 160.4 L321.5 160.8 L323.0 161.3 L324.5 161.7 L325.9 162.1 L327.4 162.5 L328.9 163.0 L330.4 163.4 L331.9 163.8 L333.4 164.2 L334.8 164.7 L336.3 165.1 L337.8 165.5 L339.3 165.9 L340.8 166.3 L342.3 166.7 L343.7 167.1 L345.2 167.5 L346.7 167.9 L348.2 168.3 L349.7 168.7 L351.2 169.1 L352.6 169.5 L354.1 169.9 L355.6 170.3 L357.1 170.7 L358.6 171.1 L360.1 171.4 L361.5 171.8 L363.0 172.2 L364.5 172.6 L366.0 173.0 L367.5 173.3 L369.0 173.7 L370.5 174.1 L371.9 174.5 L373.4 174.8 L374.9 175.2 L376.4 175.5 L377.9 175.9 L379.4 176.3 L380.8 176.6 L382.3 177.0 L383.8 177.3 L385.3 177.7 L386.8 178.0 L388.3 178.4 L389.7 178.7 L391.2 179.1 L392.7 179.4 L394.2 179.8 L395.7 180.1 L397.2 180.5 L398.6 180.8 L400.1 181.1 L401.6 181.5 L403.1 181.8 L404.6 182.1 L406.1 182.5 L407.5 182.8 L409.0 183.1 L410.5 183.5 L412.0 183.8 L413.5 184.1 L415.0 184.4 L416.5 184.7 L417.9 185.1 L419.4 185.4 L420.9 185.7 L422.4 186.0 L423.9 186.3 L425.4 186.6 L426.8 186.9 L428.3 187.2 L429.8 187.5 L431.3 187.8 L432.8 188.1 L434.3 188.4 L435.7 188.7 L437.2 189.0 L438.7 189.3 L440.2 189.6 L441.7 189.9 L443.2 190.2 L444.6 190.5 L446.1 190.8 L447.6 191.1 L449.1 191.4 L450.6 191.7 L452.1 191.9 L453.5 192.2 L455.0 192.5 L456.5 192.8 L458.0 193.1 L459.5 193.3 L461.0 193.6 L462.5 193.9 L463.9 194.2 L465.4 194.4 L466.9 194.7 L468.4 195.0 L469.9 195.3 L471.4 195.5 L472.8 195.8 L474.3 196.0 L475.8 196.3 L477.3 196.6 L478.8 196.8 L480.3 197.1 L481.7 197.3 L483.2 197.6 L484.7 197.9 L486.2 198.1 L487.7 198.4 L489.2 198.6 L490.6 198.9 L492.1 199.1 L493.6 199.4 L495.1 199.6 L496.6 199.9 L498.1 200.1 L499.5 200.3 L501.0 200.6 L502.5 200.8 L504.0 201.1 L505.5 201.3 L507.0 201.5 L508.5 201.8 L509.9 202.0 L511.4 202.2 L512.9 202.5 L514.4 202.7 L515.9 202.9 L517.4 203.2 L518.8 203.4 L520.3 203.6 L521.8 203.8 L523.3 204.1 L524.8 204.3 L526.3 204.5 L527.7 204.7 L529.2 205.0 L530.7 205.2 L532.2 205.4 L533.7 205.6 L535.2 205.8\" stroke=\"#8762F3\" stroke-width=\"2\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"90\" y1=\"154.5\" x2=\"300.8\" y2=\"154.5\" stroke=\"#E0663F\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"300.8\" y1=\"154.5\" x2=\"300.8\" y2=\"250\" stroke=\"#E0663F\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><circle cx=\"300.8\" cy=\"154.5\" r=\"4.5\" fill=\"#E0663F\"/><text x=\"308.8\" y=\"124.5\" font-size=\"13\" fill=\"#E0663F\" text-anchor=\"start\">metade em ≈ 14,2 anos</text><text x=\"308.8\" y=\"144.5\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"start\">regra de 72: 72/5 ≈ 14,4</text><text x=\"535.2\" y=\"193.8\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"middle\">23%</text><text x=\"575\" y=\"70\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"end\">inflação de 5% ao ano</text></svg>",
      "leg": "Com inflação de 5% ao ano, \\(\\text{R\\$}\\,100\\) compram \\(\\frac{100}{1{,}05^t}\\) em valores de hoje: metade em \\(t=\\frac{\\ln 2}{\\ln 1{,}05}\\approx 14{,}2\\) anos."
     }
-   ]
+   ],
+   "missao": {
+    "gancho": {
+     "h": "Sobe 50%, desce 50%",
+     "p": "Um tênis custava R$ 200. A loja aumentou o preço em 50% e, um mês depois, anunciou 50% de desconto.",
+     "palpite": {
+      "q": "Quanto o tênis custa agora?",
+      "alts": [
+       "R$ 200, voltou ao preço",
+       "R$ 150",
+       "R$ 100",
+       "R$ 250"
+      ],
+      "c": 1,
+      "rev": "Pense em fatores: \\(200 \\cdot 1{,}5 \\cdot 0{,}5 = 200 \\cdot 0{,}75 = 150\\). O desconto de 50% é sobre R$ 300, não sobre R$ 200."
+     }
+    },
+    "sabia": "Pela regra dos 72, dividindo 72 pela taxa de juros compostos (em %), você estima em quantos períodos o dinheiro dobra: a 6% ao ano, em cerca de 12 anos.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Aumentar um preço em 20% é multiplicar por:",
+      "alts": [
+       "0,2",
+       "1,2",
+       "0,8",
+       "20"
+      ],
+      "c": 1,
+      "com": "100% + 20% = 120% = 1,2. Multiplicar por 0,8 seria um desconto de 20%."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "R$ 1 000 a juros simples de 2% ao mês, por 5 meses. Qual é o montante (R$)?",
+      "r": 1100,
+      "com": "J = 1000 · 0,02 · 5 = 100; M = 1100."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "R$ 1 000 a juros compostos de 10% ao ano, por 2 anos. Qual é o montante (R$)?",
+      "r": 1210,
+      "com": "\\(1000 \\cdot 1{,}1^{2} = 1210\\). Os juros do 2º ano rendem sobre 1100."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Os preços subiram 4% e o salário subiu 6%. O ganho real foi de:",
+      "alts": [
+       "exatamente 2%",
+       "cerca de 1,9%",
+       "10%",
+       "cerca de 2,1%"
+      ],
+      "c": 1,
+      "com": "\\(\\frac{1{,}06}{1{,}04} \\approx 1{,}019\\): divide os fatores, não subtrai as taxas."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 0.5,
+        "b": 1
+       }
+      },
+      "missao": "Juros simples de 50% por período sobre R$ 1: ajuste \\(y = 0{,}5x + 1\\).",
+      "fim": "Juros simples crescem em linha reta: sempre os mesmos R$ 0,50 por período."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "exp",
+       "alvo": {
+        "a": 1,
+        "b": 1.5
+       }
+      },
+      "missao": "Agora juros compostos de 50% sobre R$ 1: ajuste \\(y = 1 \\cdot 1{,}5^{x}\\).",
+      "fim": "A curva empata com a reta em x = 1 e depois dispara: juros sobre juros. Antes de 1 período, os simples rendem mais."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Desconto de 25% em R$ 80. Quanto você paga?",
+      "r": 60,
+      "com": "\\(80 \\cdot 0{,}75 = 60\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Dois aumentos seguidos de 10% equivalem a um aumento de 20%.",
+      "v": false,
+      "com": "\\(1{,}1 \\cdot 1{,}1 = 1{,}21\\): 21%."
+     },
+     {
+      "tipo": "numero",
+      "q": "R$ 500 a juros simples de 3% ao mês, por 4 meses. Quanto de juros (R$)?",
+      "r": 60,
+      "com": "500 · 0,03 · 4 = 60."
+     },
+     {
+      "tipo": "escolha",
+      "q": "1% ao mês em juros compostos equivale, ao ano, a:",
+      "alts": [
+       "12%",
+       "cerca de 12,7%",
+       "cerca de 11,4%",
+       "1%"
+      ],
+      "c": 1,
+      "com": "\\(1{,}01^{12} \\approx 1{,}127\\). Taxas compostas não se multiplicam pelo número de meses."
+     },
+     {
+      "tipo": "ordem",
+      "q": "R$ 1 000 por 2 anos: do menor para o maior montante.",
+      "itens": [
+       "juros simples de 5% ao ano",
+       "juros compostos de 5% ao ano",
+       "juros simples de 6% ao ano",
+       "juros compostos de 6% ao ano"
+      ],
+      "com": "1100 · 1102,50 · 1120 · 1123,60."
+     },
+     {
+      "tipo": "estima",
+      "q": "A 8% ao ano em juros compostos, em quantos anos o dinheiro dobra?",
+      "min": 0,
+      "max": 30,
+      "passo": 1,
+      "r": 9,
+      "tol": 1,
+      "un": "anos",
+      "com": "Regra dos 72: 72 ÷ 8 = 9. De fato, \\(1{,}08^{9} \\approx 2{,}00\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Indução matemática, somatórios e recorrências",
@@ -1602,7 +2421,137 @@
      "leg": "A razão entre termos vizinhos de Fibonacci oscila acima e abaixo de \\(\\varphi\\approx1{,}618\\) e se aproxima dele cada vez mais: em \\(n=12\\), \\(\\frac{233}{144}\\approx1{,}6181\\)."
     }
    ],
-   "id": 79
+   "id": 79,
+   "missao": {
+    "gancho": {
+     "h": "A torre que não acaba",
+     "p": "Na Torre de Hanói, você passa os discos de um pino para outro, um por vez, sem nunca pôr disco maior sobre menor. Com 3 discos, bastam 7 movimentos.",
+     "palpite": {
+      "q": "E com 10 discos, quantos movimentos no mínimo?",
+      "alts": [
+       "10",
+       "23",
+       "100",
+       "1023"
+      ],
+      "c": 3,
+      "rev": "Para mover n discos, você move \\(n - 1\\), passa o maior e move os \\(n - 1\\) de novo: \\(h_n = 2h_{n-1} + 1\\). Isso dá \\(h_n = 2^{n} - 1\\), e \\(2^{10} - 1 = 1023\\)."
+     }
+    },
+    "sabia": "A lenda da Torre de Hanói, com 64 discos, foi criada pelo matemático francês Édouard Lucas em 1883. A um movimento por segundo, levaria cerca de 585 bilhões de anos.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "Se uma fórmula vale para n = 1, 2, 3, …, 1000, ela está provada para todo n.",
+      "v": false,
+      "com": "Testar muitos casos não prova nada sobre os infinitos seguintes. É preciso garantir que cada dominó derruba o próximo."
+     },
+     {
+      "apos": 1,
+      "tipo": "ordem",
+      "q": "Ordene uma prova por indução:",
+      "itens": [
+       "verificar a base (n = 1)",
+       "supor que vale para n = k",
+       "mostrar que vale para n = k + 1",
+       "concluir que vale para todo n"
+      ],
+      "com": "O primeiro dominó cai; cada um derruba o seguinte; todos caem."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "\\(\\sum_{k=1}^{4} k^{2}\\) = ?",
+      "r": 30,
+      "com": "1 + 4 + 9 + 16 = 30."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Fibonacci: 1, 1, 2, 3, 5, 8, … Qual é o 10º termo?",
+      "r": 55,
+      "com": "13, 21, 34, 55: cada termo é a soma dos dois anteriores."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "retangulo",
+      "cfg": {
+       "alvo": {
+        "area": 16,
+        "perim": 16
+       }
+      },
+      "missao": "Monte o quadrado que representa a soma 1 + 3 + 5 + 7.",
+      "dica": "A soma dos 4 primeiros ímpares é \\(4^{2}\\).",
+      "fim": "4 × 4 = 16. Cada ímpar é uma camada em L em volta do quadrado anterior: é a prova por indução em forma de desenho."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 40,
+       "passo": 1,
+       "marcas": 5,
+       "alvo": 31,
+       "ini": 0
+      },
+      "missao": "Use \\(h_n = 2h_{n-1} + 1\\), começando em \\(h_1 = 1\\), e leve o ponto até \\(h_5\\).",
+      "dica": "1, 3, 7, …",
+      "fim": "1, 3, 7, 15, 31: sempre \\(2^{n} - 1\\). Com 5 discos, 31 movimentos."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "1 + 3 + 5 + … + 19 = ?",
+      "r": 100,
+      "com": "São os 10 primeiros ímpares: \\(10^{2} = 100\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\sum_{k=1}^{10} 3\\) = ?",
+      "r": 30,
+      "com": "Dez parcelas iguais a 3."
+     },
+     {
+      "tipo": "escolha",
+      "q": "\\(a_1 = 2\\) e \\(a_{n+1} = a_n + 5\\) definem:",
+      "alts": [
+       "uma PA de razão 5",
+       "uma PG de razão 5",
+       "uma PA de razão 2",
+       "a sequência de Fibonacci"
+      ],
+      "c": 0,
+      "com": "Somar sempre 5 é a recorrência da PA."
+     },
+     {
+      "tipo": "vf",
+      "q": "Em \\(\\sum_{k=1}^{n} k\\), trocar a letra k por i muda o resultado.",
+      "v": false,
+      "com": "O índice é uma variável muda: só marca a posição."
+     },
+     {
+      "tipo": "numero",
+      "q": "1 + 2 + … + 20 = ?",
+      "r": 210,
+      "com": "\\(\\frac{20 \\cdot 21}{2} = 210\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Numa prova por indução, a hipótese é usada:",
+      "alts": [
+       "na base",
+       "no passo de k para k + 1",
+       "só no final, para conferir"
+      ],
+      "c": 1,
+      "com": "Você parte do caso k, que supõe verdadeiro, para chegar ao k + 1."
+     }
+    ]
+   }
   },
   {
    "t": "Probabilidade condicional, teorema de Bayes e distribuição binomial",
@@ -1831,7 +2780,127 @@
      "leg": "Distribuição de acertos em 10 lances com \\(p=0{,}7\\): o pico fica em \\(k=7=n\\,p\\), e mais de 90% da probabilidade está entre 5 e 9 acertos."
     }
    ],
-   "id": 80
+   "id": 80,
+   "missao": {
+    "gancho": {
+     "h": "Pelo menos uma menina",
+     "p": "Uma família tem dois filhos. Você fica sabendo que pelo menos um deles é menina. Considere menino e menina igualmente prováveis.",
+     "palpite": {
+      "q": "Qual a chance de os dois serem meninas?",
+      "alts": [
+       "\\(\\frac{1}{2}\\)",
+       "\\(\\frac{1}{3}\\)",
+       "\\(\\frac{1}{4}\\)",
+       "\\(\\frac{2}{3}\\)"
+      ],
+      "c": 1,
+      "rev": "Os casos são MM, MH, HM e HH. A informação elimina HH e sobram três casos igualmente prováveis: MM é 1 deles, \\(\\frac{1}{3}\\). A informação encolheu o espaço amostral."
+     }
+    },
+    "sabia": "O teorema de Bayes foi publicado em 1763, depois da morte do reverendo Thomas Bayes, por seu amigo Richard Price.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Você lançou um dado e soube que saiu número par. Qual a chance de ter sido 6? (fração)",
+      "r": 0.3333333333333333,
+      "tol": 0.001,
+      "com": "O espaço encolhe para {2, 4, 6}: 1 caso em 3."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "A máquina A faz 60% das peças, com 2% de defeito; a B faz 40%, com 5% de defeito. Qual a probabilidade de uma peça ser defeituosa? (decimal)",
+      "r": 0.032,
+      "tol": 0.0005,
+      "com": "Probabilidade total: \\(0{,}6 \\cdot 0{,}02 + 0{,}4 \\cdot 0{,}05 = 0{,}012 + 0{,}020 = 0{,}032\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Com as mesmas máquinas (A: 60% das peças e 2% de defeito; B: 40% e 5%), apareceu uma peça defeituosa. Qual a chance (%) de ser da B?",
+      "r": 62.5,
+      "tol": 0.5,
+      "un": "%",
+      "com": "Bayes: \\(\\frac{0{,}020}{0{,}032} = 0{,}625\\). A B faz menos peças, mas erra mais."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Uma moeda honesta é lançada 4 vezes. Qual a probabilidade de exatamente 2 caras? (fração)",
+      "r": 0.375,
+      "tol": 0.001,
+      "com": "\\(\\binom{4}{2} \\cdot \\left(\\frac{1}{2}\\right)^{4} = \\frac{6}{16} = \\frac{3}{8}\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "dados",
+      "cfg": {
+       "n": 3,
+       "meta": 100
+      },
+      "missao": "Role 3 dados pelo menos 100 vezes. Quais somas aparecem mais?",
+      "fim": "10 e 11 são as campeãs, cada uma com \\(\\frac{27}{216} = 12{,}5\\%\\). As pontas (3 e 18) só têm um jeito cada: \\(\\frac{1}{216}\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "vf",
+      "q": "\\(P(A \\mid B)\\) e \\(P(B \\mid A)\\) são sempre iguais.",
+      "v": false,
+      "com": "A chance de um positivo ser doente é bem diferente da chance de um doente dar positivo."
+     },
+     {
+      "tipo": "numero",
+      "q": "Uma urna tem 3 bolas brancas e 2 pretas. Você tira 2, sem reposição. Chance de as duas serem brancas? (fração)",
+      "r": 0.3,
+      "tol": 0.001,
+      "com": "\\(\\frac{3}{5} \\cdot \\frac{2}{4} = \\frac{6}{20} = \\frac{3}{10}\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Numa árvore de probabilidades, ao longo de um mesmo caminho você:",
+      "alts": [
+       "soma",
+       "multiplica",
+       "subtrai",
+       "divide"
+      ],
+      "c": 1,
+      "com": "Multiplica no caminho, soma entre caminhos diferentes."
+     },
+     {
+      "tipo": "numero",
+      "q": "Quantas caras você espera, em média, em 10 lançamentos de uma moeda?",
+      "r": 5,
+      "com": "Valor esperado \\(n\\,p = 10 \\cdot \\frac{1}{2} = 5\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Probabilidade de exatamente um 6 em 3 lançamentos de um dado:",
+      "alts": [
+       "\\(\\frac{1}{6}\\)",
+       "\\(\\frac{25}{72}\\)",
+       "\\(\\frac{1}{2}\\)",
+       "\\(\\frac{5}{72}\\)"
+      ],
+      "c": 1,
+      "com": "\\(3 \\cdot \\frac{1}{6} \\cdot \\left(\\frac{5}{6}\\right)^{2} = \\frac{75}{216} = \\frac{25}{72}\\). O 3 conta em qual lançamento sai o 6."
+     },
+     {
+      "tipo": "estima",
+      "q": "Chutando 5 questões de 5 alternativas, qual a chance de acertar pelo menos uma?",
+      "min": 0,
+      "max": 100,
+      "passo": 1,
+      "r": 67,
+      "tol": 4,
+      "un": "%",
+      "com": "\\(1 - 0{,}8^{5} \\approx 1 - 0{,}33 = 67\\%\\)."
+     }
+    ]
+   }
   }
  ]
 }

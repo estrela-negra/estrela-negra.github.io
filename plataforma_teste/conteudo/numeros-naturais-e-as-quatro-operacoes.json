@@ -270,7 +270,156 @@
      "leg": "Na reta numérica, 2 738 450 está mais perto de 2 738 000 do que de 2 739 000; por isso o arredondamento para o milhar é 2 738 000."
     }
    ],
-   "id": 101
+   "id": 101,
+   "missao": {
+    "gancho": {
+     "h": "O ano escrito em romano",
+     "p": "Você escreve 3 888 com quatro algarismos. Os romanos não tinham zero nem valor posicional: cada símbolo valia sempre a mesma coisa.",
+     "palpite": {
+      "q": "Quantos símbolos romanos são necessários para escrever 3 888?",
+      "alts": [
+       "4",
+       "8",
+       "15",
+       "3"
+      ],
+      "c": 2,
+      "rev": "3 888 em romano é MMMDCCCLXXXVIII: 15 símbolos. No nosso sistema, o lugar do algarismo diz quanto ele vale, então quatro bastam. É isso que torna as contas grandes possíveis no papel."
+     }
+    },
+    "sabia": "O zero usado como algarismo nasceu na Índia; no século VII o matemático Brahmagupta já escrevia regras para fazer contas com ele.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Quantas dezenas há em 1 milhar?",
+      "r": 100,
+      "com": "1 milhar = 10 centenas = 100 dezenas = 1 000 unidades."
+     },
+     {
+      "apos": 1,
+      "tipo": "pares",
+      "q": "No número 47 352, ligue cada algarismo ao valor que ele tem ali.",
+      "pares": [
+       [
+        "4",
+        "40 000"
+       ],
+       [
+        "7",
+        "7 000"
+       ],
+       [
+        "3",
+        "300"
+       ],
+       [
+        "5",
+        "50"
+       ]
+      ],
+      "com": "O valor absoluto não muda; o valor posicional depende da casa."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Escreva com algarismos: dois milhões, trinta mil e cinco.",
+      "r": 2030005,
+      "com": "Classes: milhões 2, milhares 030, unidades 005: 2 030 005."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Arredonde 48 652 para o milhar mais próximo.",
+      "r": 49000,
+      "com": "A casa à direita do milhar é a centena, com 6. Como 6 ≥ 5, o milhar sobe: 49 000."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 2000,
+       "max": 4000,
+       "passo": 50,
+       "marcas": 500,
+       "alvo": 2750,
+       "ini": 2000
+      },
+      "missao": "Leve o ponto até 2 750. Ele fica mais perto de 2 000 ou de 3 000?",
+      "dica": "Entre 2 500 e 3 000, um pouco antes do meio.",
+      "fim": "2 750 arredondado para o milhar é 3 000: passou da metade do caminho."
+     },
+     {
+      "w": "potencias",
+      "cfg": {
+       "alvo": 6
+      },
+      "missao": "Um milhão de metros é 1 seguido de quantos zeros? Leve a escala até lá.",
+      "dica": "Conte os zeros de 1 000 000.",
+      "fim": "\\(10^{6}\\,\\mathrm{m}\\) = 1 000 km, a ordem de grandeza do tamanho do Brasil."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Qual o valor posicional do 6 em 465 213?",
+      "alts": [
+       "6",
+       "600",
+       "6 000",
+       "60 000"
+      ],
+      "c": 3,
+      "com": "Ele está na casa das dezenas de milhar."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual o sucessor de 99 999?",
+      "r": 100000,
+      "com": "Somando 1, todas as casas passam de 9 e mandam 1 para a esquerda: 100 000."
+     },
+     {
+      "tipo": "vf",
+      "q": "Como o zero não vale nada, ele pode ser tirado de 5 308 sem mudar o número.",
+      "v": false,
+      "com": "Sem o zero, vira 538. O zero guarda a casa vazia."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene do menor para o maior.",
+      "itens": [
+       "30 405",
+       "30 450",
+       "34 005",
+       "304 050"
+      ],
+      "com": "Primeiro conte os algarismos; depois compare casa por casa, da esquerda para a direita."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Quantas classes tem o número 12 345 678?",
+      "alts": [
+       "2",
+       "3",
+       "8",
+       "4"
+      ],
+      "c": 1,
+      "com": "Milhões (12), milhares (345) e unidades (678)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Marque 7 480 na régua de 0 a 10 000.",
+      "min": 0,
+      "max": 10000,
+      "passo": 100,
+      "r": 7480,
+      "tol": 300,
+      "com": "Um pouco antes da metade entre 7 000 e 8 000."
+     }
+    ]
+   }
   },
   {
    "t": "Adição e subtração: algoritmos e problemas",
@@ -536,7 +685,152 @@
      "leg": "Modelo de barras da ideia de comparar: a parte tracejada é a diferença 72 − 38 = 34."
     }
    ],
-   "id": 102
+   "id": 102,
+   "missao": {
+    "gancho": {
+     "h": "Quantas figurinhas faltam",
+     "p": "O álbum de figurinhas tem 670 figurinhas. Você já colou 389. Na hora de fazer a conta, muita gente se enrola com o empréstimo.",
+     "palpite": {
+      "q": "Quantas figurinhas faltam?",
+      "alts": [
+       "281",
+       "391",
+       "1 059",
+       "291"
+      ],
+      "c": 0,
+      "rev": "Faltam \\(670 - 389 = 281\\). Confira somando: \\(281 + 389 = 670\\). Quem marcou 291 esqueceu que a dezena emprestada saiu do 7 e virou 6. Quem marcou 1 059 somou em vez de subtrair."
+     }
+    },
+    "sabia": "Os sinais + e − apareceram impressos pela primeira vez num livro alemão de aritmética de 1489, de Johannes Widmann.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Pedro tem 45 anos e a filha dele, 17. Quantos anos ele tem a mais? Que ideia da subtração é essa?",
+      "alts": [
+       "Tirar",
+       "Comparar",
+       "Completar"
+      ],
+      "c": 1,
+      "com": "Ninguém perdeu nada: estamos comparando duas quantidades. \\(45 - 17 = 28\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Arme e calcule: \\(3\\,856 + 2\\,467\\).",
+      "r": 6323,
+      "com": "Unidades 13 (vai 1), dezenas 12 (vai 1), centenas 13 (vai 1), milhares 6: 6 323."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Arme e calcule: \\(4\\,002 - 1\\,357\\).",
+      "r": 2645,
+      "com": "Troque 1 milhar até chegar às unidades: 3 milhares, 9 centenas, 9 dezenas, 12 unidades. Resultado 2 645. Prova: \\(2\\,645 + 1\\,357 = 4\\,002\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "estima",
+      "q": "Sem armar a conta: \\(498 + 303\\) dá mais ou menos quanto?",
+      "min": 0,
+      "max": 2000,
+      "passo": 10,
+      "r": 801,
+      "tol": 30,
+      "com": "\\(500 + 300 = 800\\). A conta exata dá 801."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 300,
+       "max": 700,
+       "passo": 1,
+       "marcas": 50,
+       "alvo": 670,
+       "ini": 389
+      },
+      "missao": "O ponto está nas 389 figurinhas coladas. Leve-o até o álbum completo, 670, e veja quanto andou.",
+      "dica": "Ande até 400, depois até 600, depois até 670.",
+      "fim": "11 + 200 + 70 = 281. Completar também é subtrair."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 100,
+       "passo": 1,
+       "marcas": 10,
+       "alvo": 72,
+       "ini": 38
+      },
+      "missao": "Ana tem 38 figurinhas e Lucas, 72. Leve o ponto da Ana até o Lucas.",
+      "dica": "A distância entre os dois é a diferença.",
+      "fim": "Você andou 34 casas: \\(72 - 38 = 34\\). Comparar é medir a distância na reta."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(5\\,000 - 1\\,478\\) = ?",
+      "r": 3522,
+      "com": "Truque: \\(4\\,999 - 1\\,477 = 3\\,522\\), sem nenhum empréstimo."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Em \\(72 - 38 = 34\\), o 38 é o…",
+      "alts": [
+       "minuendo",
+       "subtraendo",
+       "resto",
+       "total"
+      ],
+      "c": 1,
+      "com": "Minuendo é o 72; diferença (ou resto), o 34."
+     },
+     {
+      "tipo": "vf",
+      "q": "A subtração é comutativa: \\(10 - 4 = 4 - 10\\).",
+      "v": false,
+      "com": "\\(10 - 4 = 6\\), mas \\(4 - 10\\) nem é um número natural."
+     },
+     {
+      "tipo": "numero",
+      "q": "Calcule de cabeça, agrupando: \\(26 + 59 + 74\\).",
+      "r": 159,
+      "com": "\\(26 + 74 = 100\\), mais 59 dá 159."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada número ao nome dele na conta.",
+      "pares": [
+       [
+        "Em \\(20 + 6 = 26\\), o 26",
+        "soma"
+       ],
+       [
+        "Em \\(72 - 38 = 34\\), o 72",
+        "minuendo"
+       ],
+       [
+        "Em \\(72 - 38 = 34\\), o 34",
+        "diferença"
+       ]
+      ],
+      "com": "Parcelas e soma na adição; minuendo, subtraendo e diferença na subtração."
+     },
+     {
+      "tipo": "numero",
+      "q": "Júlia tinha 1 200 reais. Gastou 350 numa cadeira e 480 numa estante. Quanto sobrou?",
+      "r": 370,
+      "un": "reais",
+      "com": "Gastos: \\(350 + 480 = 830\\). Sobra: \\(1\\,200 - 830 = 370\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Multiplicação: tabuada, algoritmo e propriedades",
@@ -801,7 +1095,133 @@
      "leg": "Disposição retangular: 4 fileiras de 6 e 6 fileiras de 4 têm o mesmo total, 24."
     }
    ],
-   "id": 103
+   "id": 103,
+   "missao": {
+    "gancho": {
+     "h": "Quantos jeitos de se vestir",
+     "p": "Você tem 4 camisetas e 3 bermudas, todas combinando entre si. Cada dia quer sair com uma combinação diferente.",
+     "palpite": {
+      "q": "Quantas combinações diferentes existem?",
+      "alts": [
+       "7",
+       "12",
+       "4",
+       "3"
+      ],
+      "c": 1,
+      "rev": "Para cada camiseta há 3 bermudas possíveis: \\(4 \\times 3 = 12\\). Somar (\\(4 + 3 = 7\\)) conta as peças, não as combinações."
+     }
+    },
+    "sabia": "O sinal × para a multiplicação foi usado pela primeira vez em 1631, num livro do matemático inglês William Oughtred.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Você tem 3 camisetas, 5 bermudas e 2 pares de tênis. Quantas combinações diferentes?",
+      "r": 30,
+      "com": "\\(3 \\times 5 \\times 2 = 30\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Use o truque da tabuada do 9: \\(9 \\times 7 = 10 \\times 7 - 7\\) = ?",
+      "r": 63,
+      "com": "\\(70 - 7 = 63\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Calcule de cabeça, trocando a ordem: \\(4 \\times 27 \\times 25\\).",
+      "r": 2700,
+      "com": "\\(4 \\times 25 = 100\\), depois \\(100 \\times 27 = 2\\,700\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Arme e calcule: \\(156 \\times 24\\).",
+      "r": 3744,
+      "com": "\\(156 \\times 4 = 624\\) e \\(156 \\times 20 = 3\\,120\\). Soma: 3 744. Estimativa: \\(150 \\times 25 = 3\\,750\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "arranjo",
+      "cfg": {
+       "prod": 24,
+       "jeitos": 4,
+       "max": 24
+      },
+      "missao": "Organize 24 bolinhas em retângulos. Ache os 4 jeitos diferentes.",
+      "dica": "Teste 1, 2, 3, 4… linhas e veja quais fecham certinho.",
+      "fim": "\\(1 \\times 24\\), \\(2 \\times 12\\), \\(3 \\times 8\\) e \\(4 \\times 6\\). Virar o retângulo não conta: é a comutativa."
+     },
+     {
+      "w": "retangulo",
+      "cfg": {
+       "alvo": {
+        "area": 42
+       },
+       "max": 10
+      },
+      "missao": "Monte um retângulo de 42 quadradinhos com no máximo 7 de altura.",
+      "dica": "Que número vezes 7 dá 42?",
+      "fim": "\\(6 \\times 7 = 42\\). Linhas vezes colunas: é a multiplicação como área."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(25 \\times 16\\) = ?",
+      "r": 400,
+      "com": "\\(25 \\times 4 = 100\\), e \\(16 = 4 \\times 4\\): \\(100 \\times 4 = 400\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Pela distributiva, \\(7 \\times 38\\) é igual a…",
+      "alts": [
+       "\\(7 \\times 30 + 8\\)",
+       "\\(7 \\times 30 + 7 \\times 8\\)",
+       "\\(7 + 30 \\times 8\\)",
+       "\\(70 \\times 38\\)"
+      ],
+      "c": 1,
+      "com": "O 7 multiplica cada parcela: \\(210 + 56 = 266\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Qualquer número vezes 0 dá o próprio número.",
+      "v": false,
+      "com": "Dá 0. Quem mantém o número é o 1."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(125 \\times 8\\) = ?",
+      "r": 1000,
+      "com": "Vale a pena decorar: \\(125 \\times 8 = 1\\,000\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene do menor para o maior produto.",
+      "itens": [
+       "\\(6 \\times 7\\)",
+       "\\(5 \\times 9\\)",
+       "\\(8 \\times 6\\)",
+       "\\(7 \\times 7\\)"
+      ],
+      "com": "42 · 45 · 48 · 49."
+     },
+     {
+      "tipo": "estima",
+      "q": "Mais ou menos, quanto dá \\(49 \\times 21\\)?",
+      "min": 0,
+      "max": 2000,
+      "passo": 10,
+      "r": 1029,
+      "tol": 80,
+      "com": "\\(50 \\times 20 = 1\\,000\\). A conta exata dá 1 029."
+     }
+    ]
+   }
   },
   {
    "t": "Divisão: algoritmo, resto e problemas",
@@ -1067,7 +1487,173 @@
      "leg": "Método da chave para 1 375 ÷ 12: cada algarismo baixado gera um algarismo do quociente 114; o resto 7 é menor que 12."
     }
    ],
-   "id": 104
+   "id": 104,
+   "missao": {
+    "gancho": {
+     "h": "A excursão da escola",
+     "p": "200 alunos vão a uma excursão. Cada ônibus leva 45 pessoas sentadas, e ninguém pode ficar para trás.",
+     "palpite": {
+      "q": "Quantos ônibus a escola precisa contratar?",
+      "alts": [
+       "4",
+       "5",
+       "4,4",
+       "44"
+      ],
+      "c": 1,
+      "rev": "\\(200 \\div 45\\) dá 4 e sobra 20. Mas esses 20 alunos também vão: precisam de mais um ônibus. A resposta é 5. Em problema de divisão, sempre releia a pergunta antes de responder."
+     }
+    },
+    "sabia": "O sinal ÷ apareceu num livro de álgebra publicado na Suíça em 1659, de Johann Rahn.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "30 balas vão em saquinhos de 5. Quantos saquinhos? Que ideia da divisão é essa?",
+      "alts": [
+       "Repartir em partes iguais",
+       "Medir quantas vezes cabe"
+      ],
+      "c": 1,
+      "com": "Você sabe o tamanho de cada grupo (5) e quer saber quantos grupos cabem: 6."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Numa divisão, o divisor é 7, o quociente é 12 e o resto é 5. Qual é o dividendo?",
+      "r": 89,
+      "com": "Dividendo = divisor × quociente + resto: \\(7 \\times 12 + 5 = 89\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "vf",
+      "q": "Numa divisão por 6, o resto pode ser 6.",
+      "v": false,
+      "com": "Se sobram 6, dá para formar mais um grupo. O resto vai de 0 a 5."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Arme a chave e calcule: \\(2\\,568 \\div 12\\).",
+      "r": 214,
+      "com": "25 ÷ 12 = 2 (sobra 1), 16 ÷ 12 = 1 (sobra 4), 48 ÷ 12 = 4. Prova: \\(12 \\times 214 = 2\\,568\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Com 250 reais, quantos ingressos de 30 reais dá para comprar?",
+      "r": 8,
+      "com": "\\(250 \\div 30\\) dá 8 e sobra 10, que não compra mais um ingresso."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "arranjo",
+      "cfg": {
+       "prod": 36,
+       "jeitos": 5,
+       "max": 36
+      },
+      "missao": "Arrume 36 bolinhas em fileiras iguais. Ache os 5 jeitos diferentes.",
+      "dica": "Cada jeito é uma divisão exata: 36 dividido pelo número de linhas.",
+      "fim": "\\(1 \\times 36\\), \\(2 \\times 18\\), \\(3 \\times 12\\), \\(4 \\times 9\\), \\(6 \\times 6\\). Os números das linhas são os divisores de 36."
+     },
+     {
+      "w": "receita",
+      "cfg": {
+       "base": 8,
+       "alvo": 2,
+       "ing": [
+        [
+         "Farinha",
+         4,
+         "xícaras"
+        ],
+        [
+         "Ovos",
+         4,
+         ""
+        ],
+        [
+         "Leite",
+         2,
+         "xícaras"
+        ]
+       ]
+      },
+      "missao": "A receita serve 8 pessoas. Ajuste para só 2.",
+      "dica": "2 é a quarta parte de 8: divida tudo por 4.",
+      "fim": "1 xícara de farinha, 1 ovo e meia xícara de leite. Dividir a receita é repartir em partes iguais."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(84 \\div 7\\) = ?",
+      "r": 12,
+      "com": "\\(7 \\times 12 = 84\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Quanto é \\(8 \\div 0\\)?",
+      "alts": [
+       "0",
+       "8",
+       "Não existe",
+       "1"
+      ],
+      "c": 2,
+      "com": "Nenhum número vezes 0 dá 8. Já \\(0 \\div 8 = 0\\) existe."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(0 \\div 9 = 0\\).",
+      "v": true,
+      "com": "Repartir nada entre 9 pessoas dá nada para cada uma."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual o resto de \\(100 \\div 7\\)?",
+      "r": 2,
+      "com": "\\(7 \\times 14 = 98\\); sobram 2."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Com 100 reais, quantas camisetas de 15 reais dá para comprar?",
+      "alts": [
+       "6",
+       "7",
+       "6,6",
+       "5"
+      ],
+      "c": 0,
+      "com": "\\(100 \\div 15\\) dá 6 e sobram 10 reais, que não compram a sétima."
+     },
+     {
+      "tipo": "pares",
+      "q": "Em \\(47 \\div 6\\) (dá 7 e sobra 5), ligue cada número ao seu nome.",
+      "pares": [
+       [
+        "47",
+        "dividendo"
+       ],
+       [
+        "6",
+        "divisor"
+       ],
+       [
+        "7",
+        "quociente"
+       ],
+       [
+        "5",
+        "resto"
+       ]
+      ],
+      "com": "Prova: \\(6 \\times 7 + 5 = 47\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Expressões numéricas e ordem das operações",
@@ -1329,7 +1915,146 @@
      "leg": "Mesmos números, resultados diferentes: sem parênteses dá 8; com parênteses dá 48."
     }
    ],
-   "id": 105
+   "id": 105,
+   "missao": {
+    "gancho": {
+     "h": "Duas calculadoras, dois resultados",
+     "p": "Você digita \\(20 - 4 \\times 3\\) numa calculadora simples de mercado e na calculadora científica do celular. Uma mostra 48; a outra, 8.",
+     "palpite": {
+      "q": "Qual resultado está certo?",
+      "alts": [
+       "48",
+       "8",
+       "Os dois",
+       "Nenhum"
+      ],
+      "c": 1,
+      "rev": "A multiplicação vem antes da subtração: \\(4 \\times 3 = 12\\) e \\(20 - 12 = 8\\). A calculadora simples faz as contas na ordem em que você digita e erra. Planilhas e a função científica seguem a regra."
+     }
+    },
+    "sabia": "O sinal de igual foi inventado em 1557 pelo galês Robert Recorde, que escolheu duas retas paralelas porque, segundo ele, nada é mais igual.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Quanto vale \\(15 + 5 \\times 2\\)?",
+      "alts": [
+       "40",
+       "25",
+       "30",
+       "20"
+      ],
+      "c": 1,
+      "com": "Multiplicação primeiro: \\(15 + 10 = 25\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "\\(36 \\div 4 \\times 3\\) = ?",
+      "r": 27,
+      "com": "Mesmo nível: da esquerda para a direita. \\(9 \\times 3 = 27\\). Quem multiplica antes acha 3."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "\\(40 - [(6 + 9) \\div 5 \\times 3]\\) = ?",
+      "r": 31,
+      "com": "Parênteses: 15. Colchetes: \\(15 \\div 5 = 3\\), \\(3 \\times 3 = 9\\). Fim: \\(40 - 9 = 31\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Você compra 4 sorvetes de 6 reais e paga com uma nota de 50. Qual expressão dá o troco?",
+      "alts": [
+       "\\((50 - 4) \\times 6\\)",
+       "\\(50 - 4 \\times 6\\)",
+       "\\(50 - 4 + 6\\)",
+       "\\(4 \\times 6 - 50\\)"
+      ],
+      "c": 1,
+      "com": "\\(50 - 24 = 26\\) reais. A multiplicação já é feita antes, sem precisar de parênteses."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 50,
+       "passo": 1,
+       "marcas": 5,
+       "alvo": 34,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até o valor de \\(2 + 3^2 \\times 4 - \\sqrt{16}\\).",
+      "dica": "Potência e raiz primeiro, depois a multiplicação, por fim da esquerda para a direita.",
+      "fim": "\\(2 + 9 \\times 4 - 4 = 2 + 36 - 4 = 34\\)."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 30,
+       "passo": 1,
+       "marcas": 5,
+       "alvo": 6,
+       "ini": 22
+      },
+      "missao": "3 cadernos de 12 reais e 2 canetas de 4, pagos com 50. O ponto está no troco errado, feito sem parênteses. Leve-o até o troco certo, \\(50 - (3 \\times 12 + 2 \\times 4)\\).",
+      "dica": "Primeiro o total gasto, depois tire dos 50.",
+      "fim": "\\(50 - 44 = 6\\) reais. Os parênteses mudam o significado da conta."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(8 + 2 \\times 5\\) = ?",
+      "r": 18,
+      "com": "\\(8 + 10 = 18\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\((8 + 2) \\times 5\\) = ?",
+      "r": 50,
+      "com": "Os parênteses vêm primeiro: \\(10 \\times 5 = 50\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Em \\(48 \\div 6 \\times 2\\), faz-se primeiro a multiplicação.",
+      "v": false,
+      "com": "Divisão e multiplicação têm o mesmo nível: vale a que aparece antes. \\(8 \\times 2 = 16\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para resolver \\(2 + 3^2 \\times (6 - 4)\\).",
+      "itens": [
+       "parênteses: \\(6 - 4 = 2\\)",
+       "potência: \\(3^2 = 9\\)",
+       "multiplicação: \\(9 \\times 2 = 18\\)",
+       "adição: \\(2 + 18 = 20\\)"
+      ],
+      "com": "Agrupamentos, potências, multiplicações e divisões, adições e subtrações."
+     },
+     {
+      "tipo": "escolha",
+      "q": "A expressão \\(3(4 + 1)\\) significa…",
+      "alts": [
+       "\\(34 + 1\\)",
+       "\\(3 \\times 4 + 1\\)",
+       "\\(3 \\times (4 + 1)\\)",
+       "\\(3 + 4 + 1\\)"
+      ],
+      "c": 2,
+      "com": "O vezes está escondido: \\(3 \\times 5 = 15\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\{20 - [3 \\times (2 + 4)]\\} \\div 2\\) = ?",
+      "r": 1,
+      "com": "Parênteses: 6. Colchetes: 18. Chaves: \\(20 - 18 = 2\\). Fim: \\(2 \\div 2 = 1\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Potenciação e raiz quadrada de números naturais",
@@ -1601,7 +2326,151 @@
      "leg": "Na reta, 50 fica entre os quadrados perfeitos 49 e 64; por isso √50 está entre 7 e 8, bem perto de 7."
     }
    ],
-   "id": 106
+   "id": 106,
+   "missao": {
+    "gancho": {
+     "h": "O centavo que dobra",
+     "p": "Proposta 1: você ganha 1 milhão de reais hoje. Proposta 2: ganha 1 centavo hoje, 2 amanhã, 4 depois, sempre dobrando, por 30 dias, e fica com o que receber no 30º dia.",
+     "palpite": {
+      "q": "Qual proposta paga mais?",
+      "alts": [
+       "O milhão de hoje",
+       "O centavo que dobra",
+       "Dá quase igual"
+      ],
+      "c": 1,
+      "rev": "No 30º dia, o centavo já dobrou 29 vezes: \\(2^{29}\\) centavos, mais de 536 milhões de centavos, ou seja, mais de 5 milhões de reais. Crescer multiplicando é muito mais rápido do que parece."
+     }
+    },
+    "sabia": "Há mais de 2 200 anos, Arquimedes escreveu um livro estimando quantos grãos de areia caberiam no Universo, e inventou um jeito de dar nome a números gigantes.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Quanto vale \\(3^4\\)?",
+      "alts": [
+       "12",
+       "7",
+       "81",
+       "64"
+      ],
+      "c": 2,
+      "com": "\\(3 \\times 3 \\times 3 \\times 3 = 81\\). O expoente conta os fatores; não é um fator."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "\\(2^3 \\times 2^4 = 2^{?}\\)",
+      "r": 7,
+      "com": "Mesma base: soma os expoentes. São 3 fatores 2 mais 4 fatores 2."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Você manda uma mensagem para 4 amigos; cada um manda para 4, e assim por diante. Quantas pessoas novas recebem na rodada 3?",
+      "r": 64,
+      "com": "\\(4^3 = 4 \\times 4 \\times 4 = 64\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Qual é \\(\\sqrt{196}\\)?",
+      "r": 14,
+      "com": "\\(14 \\times 14 = 196\\). Dica: termina em 6, então a raiz termina em 4 ou 6."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "retangulo",
+      "cfg": {
+       "alvo": {
+        "area": 36,
+        "perim": 24
+       }
+      },
+      "missao": "Monte um quadrado de área 36.",
+      "dica": "Quadrado tem largura igual à altura.",
+      "fim": "\\(6 \\times 6 = 6^2 = 36\\), então \\(\\sqrt{36} = 6\\). É por isso que o expoente 2 se lê \"ao quadrado\"."
+     },
+     {
+      "w": "arranjo",
+      "cfg": {
+       "prod": 49,
+       "jeitos": 2,
+       "max": 49
+      },
+      "missao": "Organize 49 bolinhas em retângulo. Ache, além da fileira única, o arranjo quadrado.",
+      "dica": "Que número vezes ele mesmo dá 49?",
+      "fim": "\\(7 \\times 7\\): 49 é um quadrado perfeito, e \\(\\sqrt{49} = 7\\)."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "exp",
+       "alvo": {
+        "a": 1,
+        "b": 2
+       }
+      },
+      "missao": "Ajuste a curva para \\(y = 2^x\\), a do centavo que dobra.",
+      "dica": "\\(a\\) é o valor inicial; \\(b\\) é quanto multiplica a cada passo.",
+      "fim": "Repare como a curva começa devagar e depois dispara: é o crescimento por potências."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Quanto vale \\(2^5\\)?",
+      "alts": [
+       "10",
+       "25",
+       "32",
+       "7"
+      ],
+      "c": 2,
+      "com": "\\(2 \\times 2 \\times 2 \\times 2 \\times 2 = 32\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(7^0 = 0\\).",
+      "v": false,
+      "com": "Todo número diferente de zero elevado a 0 vale 1."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(10^4\\) = ?",
+      "r": 10000,
+      "com": "O expoente diz quantos zeros vêm depois do 1."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene do menor para o maior.",
+      "itens": [
+       "\\(2^3\\)",
+       "\\(3^2\\)",
+       "\\(2^4\\)",
+       "\\(5^2\\)"
+      ],
+      "com": "8 · 9 · 16 · 25."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(\\sqrt{81}\\) = ?",
+      "r": 9,
+      "com": "\\(9 \\times 9 = 81\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Onde fica \\(\\sqrt{50}\\) na régua?",
+      "min": 0,
+      "max": 10,
+      "passo": 0.05,
+      "r": 7.07,
+      "tol": 0.2,
+      "com": "\\(7^2 = 49\\) e \\(8^2 = 64\\): bem pertinho do 7, cerca de 7,07."
+     }
+    ]
+   }
   }
  ]
 }

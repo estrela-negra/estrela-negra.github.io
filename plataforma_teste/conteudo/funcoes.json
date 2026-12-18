@@ -267,7 +267,165 @@
      "leg": "À esquerda, cada número de A manda uma única flecha: é função. À direita, o 2 manda duas e o 3 nenhuma: não é."
     }
    ],
-   "id": 142
+   "id": 142,
+   "missao": {
+    "gancho": {
+     "h": "Aniversário é função?",
+     "p": "Na sua turma, cada aluno tem uma data de aniversário. Agora pense ao contrário: para cada data do ano, quem faz aniversário nesse dia?",
+     "palpite": {
+      "q": "Qual das duas relações é uma função?",
+      "alts": [
+       "As duas",
+       "Só aluno → data de aniversário",
+       "Só data → aluno",
+       "Nenhuma"
+      ],
+      "c": 1,
+      "rev": "Cada aluno tem exatamente uma data: isso é função. Já uma data pode ter dois aniversariantes, ou nenhum. Uma entrada com duas saídas (ou sem saída) quebra a regra."
+     }
+    },
+    "sabia": "A notação \\(f(x)\\) foi introduzida pelo matemático suíço Leonhard Euler, no século XVIII.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Qual destas relações é uma função?",
+      "alts": [
+       "aluno → número de chamada na turma",
+       "pessoa → número de telefone",
+       "número → seus divisores",
+       "cidade → bairros"
+      ],
+      "c": 0,
+      "com": "Cada aluno tem um único número de chamada. Nas outras, uma entrada pode ter várias saídas."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Em \\(f(x) = \\frac{1}{x+2}\\), qual é o único número real fora do domínio?",
+      "r": -2,
+      "com": "Com \\(x = -2\\) o denominador vira zero, e não existe divisão por zero."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Se \\(f(x) = x^2 - 2x\\), quanto vale \\(f(-3)\\)?",
+      "r": 15,
+      "com": "\\((-3)^2 - 2\\cdot(-3) = 9 + 6 = 15\\). Use parênteses ao trocar x por um negativo."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Conta de luz: \\(C(x) = 0{,}8x + 15\\), com x em kWh. Quanto paga quem consumiu 150 kWh? (em reais)",
+      "r": 135,
+      "com": "\\(0{,}8 \\cdot 150 = 120\\); somando a taxa fixa, \\(120 + 15 = 135\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         2
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         3,
+         4
+        ]
+       ]
+      },
+      "missao": "Marque os pontos \\((x, f(x))\\) de \\(f(x) = x + 1\\) para x = 0, 1, 2 e 3.",
+      "dica": "Cada saída é a entrada mais 1.",
+      "fim": "Os pontos ficam alinhados: cada entrada tem um único ponto acima dela."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -5,
+       "max": 5,
+       "passo": 1,
+       "marcas": 1,
+       "alvo": 2,
+       "ini": 0
+      },
+      "missao": "Com \\(f(x) = 2x + 3\\), leve o ponto até o x que faz \\(f(x) = 7\\).",
+      "dica": "Monte \\(2x + 3 = 7\\).",
+      "fim": "\\(2x = 4\\), então \\(x = 2\\). Esse é o caminho inverso: da saída para a entrada."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "\\(f(x) = 3x - 1\\). Quanto vale \\(f(4)\\)?",
+      "alts": [
+       "11",
+       "12",
+       "13",
+       "7"
+      ],
+      "c": 0,
+      "com": "\\(3 \\cdot 4 - 1 = 11\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Num diagrama de flechas, se dois elementos de A apontam para o mesmo elemento de B, a relação não é função.",
+      "v": false,
+      "com": "Pode, sim. Botões diferentes podem dar a mesma lata. O que não pode é um elemento de A com duas flechas ou sem flecha."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(g(x) = \\sqrt{x - 6}\\). O domínio é \\(x \\ge\\) quanto?",
+      "r": 6,
+      "com": "Dentro da raiz quadrada não pode ser negativo: \\(x - 6 \\ge 0\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada função ao seu domínio.",
+      "pares": [
+       [
+        "\\(\\frac{1}{x}\\)",
+        "\\(\\mathbb{R}\\setminus\\{0\\}\\)"
+       ],
+       [
+        "\\(\\sqrt{x}\\)",
+        "\\(x \\ge 0\\)"
+       ],
+       [
+        "\\(x^2 + 1\\)",
+        "\\(\\mathbb{R}\\)"
+       ]
+      ],
+      "com": "Olhe denominadores e raízes. Se não há nenhum dos dois, vale qualquer real."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(f(x) = 2x + 3\\). Para qual x vale \\(f(x) = 11\\)?",
+      "r": 4,
+      "com": "\\(2x + 3 = 11\\), \\(2x = 8\\), \\(x = 4\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Uma corrida custa R$ 5 fixos mais R$ 2 por km. Quanto custa uma corrida de 12 km?",
+      "min": 0,
+      "max": 60,
+      "passo": 1,
+      "r": 29,
+      "tol": 2,
+      "un": "R$",
+      "com": "\\(C(12) = 5 + 2 \\cdot 12 = 29\\) reais."
+     }
+    ]
+   }
   },
   {
    "t": "Gráficos e leitura de gráficos",
@@ -533,7 +691,178 @@
      "leg": "Os zeros −3, 0 e 3 dividem o gráfico em trechos de sinal: roxo onde f é positiva, laranja onde é negativa entre 0 e 3."
     }
    ],
-   "id": 143
+   "id": 143,
+   "missao": {
+    "gancho": {
+     "h": "O gráfico que exagera",
+     "p": "Uma propaganda mostra as vendas subindo de 95 mil para 100 mil. No gráfico, a segunda barra parece ter o dobro da altura da primeira. O eixo vertical começa em 90.",
+     "palpite": {
+      "q": "Quanto as vendas cresceram de verdade?",
+      "alts": [
+       "Cerca de 100% (dobraram)",
+       "Cerca de 50%",
+       "Cerca de 5%",
+       "Não dá para saber"
+      ],
+      "c": 2,
+      "rev": "O aumento foi de 5 mil sobre 95 mil: \\(\\frac{5}{95} \\approx 5{,}3\\%\\). As barras parecem dobrar porque o eixo começa em 90, e não em 0. Leia sempre os números dos eixos."
+     }
+    },
+    "sabia": "O plano cartesiano leva o nome de René Descartes, que em 1637 publicou a ideia de descrever curvas com equações.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "Uma circunferência inteira desenhada no plano é gráfico de uma função de x.",
+      "v": false,
+      "com": "Uma reta vertical passando pelo meio corta a circunferência em dois pontos. Falhou no teste da reta vertical."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Os zeros de uma função aparecem no gráfico onde a curva…",
+      "alts": [
+       "toca o eixo x",
+       "toca o eixo y",
+       "é mais alta",
+       "muda de direção"
+      ],
+      "c": 0,
+      "com": "Zero é onde \\(f(x) = 0\\): a altura é zero, então o ponto está no eixo x."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "\\(f(x) = \\tfrac{1}{4}(x^3 - 9x)\\) tem zeros em −3, 0 e 3. Qual é o sinal de \\(f(1)\\)?",
+      "alts": [
+       "positivo",
+       "negativo",
+       "zero"
+      ],
+      "c": 1,
+      "com": "\\(f(1) = \\tfrac{1}{4}(1 - 9) = -2\\). Entre 0 e 3, a curva está abaixo do eixo x."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "A temperatura foi de 18 °C às 9h para 27 °C às 12h. Qual a taxa média de variação, em °C por hora?",
+      "r": 3,
+      "com": "Subiu 9 °C em 3 horas: \\(\\frac{27 - 18}{12 - 9} = 3\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         0,
+         -1
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         2,
+         3
+        ],
+        [
+         3,
+         5
+        ]
+       ]
+      },
+      "missao": "Construa o gráfico de \\(f(x) = 2x - 1\\): marque os pontos para x = 0, 1, 2 e 3.",
+      "dica": "\\(f(0) = -1\\), \\(f(1) = 1\\)… cada passo em x sobe 2 em y.",
+      "fim": "Tabela vira pontos, e os pontos mostram o formato: uma reta."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 2,
+        "b": -1
+       }
+      },
+      "missao": "Ajuste a reta para cair em cima da tracejada, que passa por \\((0, -1)\\) e \\((2, 3)\\).",
+      "dica": "b é onde a reta corta o eixo y. a é quanto ela sobe a cada passo em x.",
+      "fim": "É a mesma \\(f(x) = 2x - 1\\) dos pontos que você marcou."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "O ponto \\((3, -2)\\) está em que quadrante?",
+      "alts": [
+       "1º",
+       "2º",
+       "3º",
+       "4º"
+      ],
+      "c": 3,
+      "com": "x positivo e y negativo: embaixo, à direita."
+     },
+     {
+      "tipo": "vf",
+      "q": "Se \\(f(2) = 5\\), o ponto \\((5, 2)\\) está no gráfico de f.",
+      "v": false,
+      "com": "O ponto é \\((2, 5)\\): primeiro a entrada, depois a saída."
+     },
+     {
+      "tipo": "numero",
+      "q": "Em que x o gráfico de \\(f(x) = 2x - 1\\) corta o eixo x?",
+      "r": 0.5,
+      "tol": 0.001,
+      "com": "\\(2x - 1 = 0\\), então \\(x = 0{,}5\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Com \\(f(x) = x^2 - 1\\), ordene do menor para o maior valor.",
+      "itens": [
+       "\\(f(0)\\)",
+       "\\(f(-1)\\)",
+       "\\(f(2)\\)",
+       "\\(f(3)\\)"
+      ],
+      "com": "\\(f(0) = -1\\), \\(f(-1) = 0\\), \\(f(2) = 3\\), \\(f(3) = 8\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Uma loja vendeu 200 peças em janeiro e 260 em abril. Em média, quantas peças a mais por mês?",
+      "min": 0,
+      "max": 60,
+      "passo": 1,
+      "r": 20,
+      "tol": 2,
+      "com": "De janeiro a abril são 3 meses: \\(\\frac{260 - 200}{3} = 20\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue o desenho ao que ele mostra.",
+      "pares": [
+       [
+        "curva subindo",
+        "crescente"
+       ],
+       [
+        "curva descendo",
+        "decrescente"
+       ],
+       [
+        "curva na horizontal",
+        "constante"
+       ],
+       [
+        "curva tocando o eixo x",
+        "zero da função"
+       ]
+      ],
+      "com": "Lendo da esquerda para a direita, como um texto."
+     }
+    ]
+   }
   },
   {
    "t": "Função afim",
@@ -789,7 +1118,154 @@
      "leg": "f(x) = 2x + 1 sobe 2 a cada passo de 1 (triângulo laranja); g(x) = −x + 4 desce. As retas se cruzam em (1, 3)."
     }
    ],
-   "id": 144
+   "id": 144,
+   "missao": {
+    "gancho": {
+     "h": "Qual corrida sai mais barata?",
+     "p": "O aplicativo A cobra R$ 5 de taxa mais R$ 2 por km. O aplicativo B não tem taxa, mas cobra R$ 2,50 por km. Você vai andar 8 km.",
+     "palpite": {
+      "q": "Qual sai mais barato para 8 km?",
+      "alts": [
+       "A, porque o km é mais barato",
+       "B",
+       "Dão o mesmo preço"
+      ],
+      "c": 1,
+      "rev": "A: \\(5 + 2 \\cdot 8 = 21\\) reais. B: \\(2{,}5 \\cdot 8 = 20\\) reais. As retas se cruzam em 10 km; só acima disso o A compensa."
+     }
+    },
+    "sabia": "Converter Celsius em Fahrenheit é uma função afim: \\(F = 1{,}8C + 32\\). O 32 é a parte fixa, e o 1,8 é a taxa.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Um plano de celular cobra R$ 40 por mês mais R$ 0,25 por minuto. Qual é a lei?",
+      "alts": [
+       "\\(V(x) = 40x + 0{,}25\\)",
+       "\\(V(x) = 0{,}25x + 40\\)",
+       "\\(V(x) = 40{,}25x\\)",
+       "\\(V(x) = 0{,}25x\\)"
+      ],
+      "c": 1,
+      "com": "A parte fixa é o b (40). O que multiplica os minutos é o a (0,25)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Qual é o zero de \\(f(x) = 3x - 12\\)?",
+      "r": 4,
+      "com": "\\(3x - 12 = 0\\), então \\(x = 4\\). É onde a reta corta o eixo x."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Em que x as retas \\(f(x) = 2x + 1\\) e \\(g(x) = -x + 7\\) se encontram?",
+      "r": 2,
+      "com": "\\(2x + 1 = -x + 7\\), \\(3x = 6\\), \\(x = 2\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Um táxi cobra R$ 20 por 5 km e R$ 32 por 9 km. Quantos reais ele cobra por km?",
+      "r": 3,
+      "com": "\\(a = \\frac{32 - 20}{9 - 5} = 3\\). E a bandeirada: \\(20 = 3 \\cdot 5 + b\\), \\(b = 5\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": -1,
+        "b": 4
+       }
+      },
+      "missao": "Monte a reta \\(g(x) = -x + 4\\).",
+      "dica": "a negativo faz a reta descer. b diz onde ela corta o eixo y.",
+      "fim": "Decrescente, cortando o eixo y em 4 e o eixo x em 4."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 0.5,
+        "b": -2
+       }
+      },
+      "missao": "Agora uma reta que sobe devagar e tem zero em \\(x = 4\\): \\(y = 0{,}5x - 2\\).",
+      "fim": "Quanto menor o \\(|a|\\), mais deitada a reta. O zero é \\(-\\frac{b}{a} = 4\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "vf",
+      "q": "\\(f(x) = -3x + 2\\) é crescente.",
+      "v": false,
+      "com": "Com \\(a = -3 < 0\\), a reta desce."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Qual é o coeficiente angular da reta que passa por \\((1, 2)\\) e \\((3, 8)\\)?",
+      "alts": [
+       "3",
+       "6",
+       "2",
+       "\\(\\frac{1}{3}\\)"
+      ],
+      "c": 0,
+      "com": "\\(\\frac{8 - 2}{3 - 1} = \\frac{6}{2} = 3\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(f(x) = 5x - 3\\). Quanto vale \\(f(2)\\)?",
+      "r": 7,
+      "com": "\\(10 - 3 = 7\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada função ao seu tipo.",
+      "pares": [
+       [
+        "\\(f(x) = 4x\\)",
+        "linear (proporção direta)"
+       ],
+       [
+        "\\(f(x) = 7\\)",
+        "constante"
+       ],
+       [
+        "\\(f(x) = 2x + 3\\)",
+        "afim com parte fixa"
+       ]
+      ],
+      "com": "Linear: \\(b = 0\\). Constante: \\(a = 0\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Um carro está no km 40 e anda a 80 km/h. Em que km estará depois de 2,5 h?",
+      "min": 0,
+      "max": 400,
+      "passo": 10,
+      "r": 240,
+      "tol": 10,
+      "un": "km",
+      "com": "\\(s = 40 + 80 \\cdot 2{,}5 = 240\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene da reta menos inclinada para a mais inclinada.",
+      "itens": [
+       "\\(y = 0{,}5x\\)",
+       "\\(y = x + 3\\)",
+       "\\(y = 2x - 1\\)",
+       "\\(y = 4x\\)"
+      ],
+      "com": "Quem decide a inclinação é o a: 0,5, 1, 2 e 4. O b só sobe ou desce a reta."
+     }
+    ]
+   }
   },
   {
    "t": "Função quadrática",
@@ -1056,7 +1532,163 @@
      "leg": "A parábola de x² − 4x + 3 corta o eixo x em 1 e 3; o vértice (2, −1) fica no eixo de simetria, no meio das raízes."
     }
    ],
-   "id": 145
+   "id": 145,
+   "missao": {
+    "gancho": {
+     "h": "40 metros de tela",
+     "p": "Você tem 40 m de tela para cercar um canteiro retangular. Quer plantar o máximo possível.",
+     "palpite": {
+      "q": "Qual formato dá a maior área?",
+      "alts": [
+       "10 m × 10 m",
+       "15 m × 5 m",
+       "18 m × 2 m",
+       "Tanto faz: a tela é a mesma"
+      ],
+      "c": 0,
+      "rev": "Com lado x, o outro é \\(20 - x\\) e a área é \\(A(x) = x(20 - x)\\), uma parábola com concavidade para baixo. O vértice está em \\(x = 10\\): 100 m². O 15 × 5 dá só 75 m²."
+     }
+    },
+    "sabia": "Antenas parabólicas têm a forma de uma parábola girada: todo sinal que chega paralelo ao eixo é refletido para o mesmo ponto, o foco.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Em \\(f(x) = -2x^2 + 3x + 5\\), a parábola…",
+      "alts": [
+       "tem concavidade para cima",
+       "tem concavidade para baixo e corta o eixo y em 5",
+       "tem concavidade para baixo e corta o eixo y em 3",
+       "é uma reta"
+      ],
+      "c": 1,
+      "com": "\\(a = -2 < 0\\): boca para baixo. \\(f(0) = c = 5\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Qual é a maior raiz de \\(x^2 - 6x + 5 = 0\\)?",
+      "r": 5,
+      "com": "\\(\\Delta = 36 - 20 = 16\\). \\(x = \\frac{6 \\pm 4}{2}\\): 1 e 5."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Qual é o valor mínimo de \\(f(x) = x^2 - 8x + 3\\)?",
+      "r": -13,
+      "com": "\\(x_V = \\frac{8}{2} = 4\\) e \\(y_V = 16 - 32 + 3 = -13\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Uma bola sobe com \\(h(t) = 30t - 5t^2\\) (metros, segundos). Qual a altura máxima?",
+      "r": 45,
+      "com": "\\(t_V = \\frac{30}{10} = 3\\) s e \\(h(3) = 90 - 45 = 45\\) m."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": 1,
+        "b": -4,
+        "c": 3
+       }
+      },
+      "missao": "Monte \\(f(x) = x^2 - 4x + 3\\) e veja as raízes 1 e 3.",
+      "dica": "Comece pelo c (onde corta o eixo y). Depois ajuste a e b.",
+      "fim": "Vértice em \\(x = 2\\), bem no meio das raízes."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": -1,
+        "b": 2,
+        "c": 3
+       }
+      },
+      "missao": "Agora uma parábola de boca para baixo com vértice em \\((1, 4)\\): \\(y = -x^2 + 2x + 3\\).",
+      "fim": "\\(x_V = -\\frac{2}{2 \\cdot (-1)} = 1\\) e \\(y_V = 4\\): ponto de máximo."
+     },
+     {
+      "w": "retangulo",
+      "cfg": {
+       "alvo": {
+        "area": 25,
+        "perim": 20
+       }
+      },
+      "missao": "Com 20 unidades de cerca (perímetro 20), ache o retângulo de maior área.",
+      "dica": "Teste 6 × 4, 7 × 3… e um quadrado.",
+      "fim": "O quadrado 5 × 5 ganha: 25 quadradinhos. É o vértice da parábola \\(A(x) = x(10 - x)\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(f(x) = x^2 - 5x + 6\\). Quanto vale \\(f(0)\\)?",
+      "r": 6,
+      "com": "\\(f(0) = c = 6\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Se \\(\\Delta < 0\\), a parábola não corta o eixo x.",
+      "v": true,
+      "com": "Não há raiz real: a curva fica toda acima ou toda abaixo do eixo."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Quantas raízes reais tem \\(x^2 + 4x + 4 = 0\\)?",
+      "alts": [
+       "nenhuma",
+       "uma (dupla)",
+       "duas diferentes"
+      ],
+      "c": 1,
+      "com": "\\(\\Delta = 16 - 16 = 0\\): \\((x + 2)^2 = 0\\), só \\(x = -2\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue o discriminante ao que acontece.",
+      "pares": [
+       [
+        "\\(\\Delta > 0\\)",
+        "duas raízes reais diferentes"
+       ],
+       [
+        "\\(\\Delta = 0\\)",
+        "uma raiz real (dupla)"
+       ],
+       [
+        "\\(\\Delta < 0\\)",
+        "nenhuma raiz real"
+       ]
+      ],
+      "com": "A raiz de \\(\\Delta\\) vira o \\(\\pm\\) da fórmula."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual é a soma das raízes de \\(x^2 - 7x + 10 = 0\\)?",
+      "r": 7,
+      "com": "As raízes são 2 e 5. Atalho: a soma é \\(-\\frac{b}{a} = 7\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Um chute para cima segue \\(h(t) = 10t - 5t^2\\). Qual a altura máxima, em metros?",
+      "min": 0,
+      "max": 20,
+      "passo": 0.5,
+      "r": 5,
+      "tol": 0.5,
+      "un": "m",
+      "com": "\\(t_V = 1\\) s e \\(h(1) = 10 - 5 = 5\\) m."
+     }
+    ]
+   }
   },
   {
    "t": "Função modular",
@@ -1328,7 +1960,155 @@
      "leg": "|x − 3| ≤ 2 é o trecho da reta a no máximo 2 unidades do 3, de 1 a 5."
     }
    ],
-   "id": 146
+   "id": 146,
+   "missao": {
+    "gancho": {
+     "h": "A 5 km de você",
+     "p": "Você está no km 12 de uma estrada reta. Um amigo manda mensagem: \"estou a 5 km de você\".",
+     "palpite": {
+      "q": "Em que km ele pode estar?",
+      "alts": [
+       "No km 17",
+       "No km 7",
+       "No km 7 ou no km 17",
+       "No km −5"
+      ],
+      "c": 2,
+      "rev": "Distância não tem sentido de ida: \\(|x - 12| = 5\\) dá \\(x = 17\\) ou \\(x = 7\\). Equação modular costuma ter duas respostas."
+     }
+    },
+    "sabia": "O símbolo \\(|x|\\) para o valor absoluto foi proposto pelo matemático alemão Karl Weierstrass, no século XIX.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Qual a distância entre −3 e 5 na reta numérica?",
+      "r": 8,
+      "com": "\\(|-3 - 5| = |-8| = 8\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Onde fica o bico do V de \\(g(x) = |x + 1| - 2\\)?",
+      "alts": [
+       "\\((1, -2)\\)",
+       "\\((-1, -2)\\)",
+       "\\((-1, 2)\\)",
+       "\\((1, 2)\\)"
+      ],
+      "c": 1,
+      "com": "O \\(+1\\) dentro empurra para a esquerda; o \\(-2\\) fora desce."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Quais são as soluções de \\(|x - 3| = 4\\)?",
+      "alts": [
+       "só 7",
+       "7 e −1",
+       "7 e 1",
+       "−7 e 1"
+      ],
+      "c": 1,
+      "com": "\\(x - 3 = 4\\) dá 7; \\(x - 3 = -4\\) dá −1. Os dois estão a 4 do 3."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Uma peça de 20 mm aceita erro de até 0,5 mm. Quais medidas servem?",
+      "alts": [
+       "\\(19{,}5 \\le x \\le 20{,}5\\)",
+       "\\(x \\le 20{,}5\\)",
+       "\\(x \\ge 19{,}5\\)",
+       "\\(20 \\le x \\le 20{,}5\\)"
+      ],
+      "c": 0,
+      "com": "\\(|x - 20| \\le 0{,}5\\): no máximo 0,5 para cada lado."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -6,
+       "max": 6,
+       "passo": 1,
+       "marcas": 1,
+       "alvo": -1,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até o número que está a 3 unidades do 2, do lado esquerdo.",
+      "dica": "Ande 3 casas para a esquerda a partir do 2.",
+      "fim": "\\(|-1 - 2| = 3\\). O outro número a 3 do 2 é o 5."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 49,
+       "max": 51,
+       "passo": 0.1,
+       "marcas": 0.5,
+       "alvo": 50.2,
+       "ini": 50
+      },
+      "missao": "Peças boas cumprem \\(|x - 50| \\le 0{,}2\\). Leve o ponto até a maior medida aceita.",
+      "fim": "50,2 mm. A faixa boa vai de 49,8 a 50,2."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(|-7| \\cdot |2| = ?\\)",
+      "r": 14,
+      "com": "\\(7 \\cdot 2 = 14\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(|a + b| = |a| + |b|\\) para quaisquer números a e b.",
+      "v": false,
+      "com": "Teste: \\(|3 + (-5)| = 2\\), mas \\(|3| + |-5| = 8\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Quais são as soluções de \\(|2x - 1| = 5\\)?",
+      "alts": [
+       "\\(x = 3\\)",
+       "\\(x = 3\\) ou \\(x = -2\\)",
+       "\\(x = -2\\)",
+       "\\(x = 2\\) ou \\(x = -3\\)"
+      ],
+      "c": 1,
+      "com": "\\(2x - 1 = 5\\) dá 3; \\(2x - 1 = -5\\) dá −2."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "\\(|-1|\\)",
+       "\\(|3|\\)",
+       "\\(|-4|\\)",
+       "\\(|-6|\\)"
+      ],
+      "com": "Valem 1, 3, 4 e 6. O sinal some dentro do módulo."
+     },
+     {
+      "tipo": "numero",
+      "q": "Quantas soluções tem \\(|x| = -2\\)?",
+      "r": 0,
+      "com": "Distância nunca é negativa. Não há solução."
+     },
+     {
+      "tipo": "estima",
+      "q": "Qual ponto está à mesma distância de 1 e de −3? (é a solução de \\(|x - 1| = |x + 3|\\))",
+      "min": -5,
+      "max": 5,
+      "passo": 0.5,
+      "r": -1,
+      "tol": 0.5,
+      "com": "O meio do caminho: \\(\\frac{1 + (-3)}{2} = -1\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Função composta e função inversa",
@@ -1587,7 +2367,163 @@
      "leg": "f(x) = 2x + 1 e sua inversa são espelhos na reta y = x: o ponto (1, 3) de f vira (3, 1) na inversa."
     }
    ],
-   "id": 147
+   "id": 147,
+   "missao": {
+    "gancho": {
+     "h": "Desconto antes ou depois?",
+     "p": "Um tênis custa R$ 200. A loja dá 10% de desconto e você ainda tem um cupom de R$ 20. O caixa pergunta em que ordem aplicar.",
+     "palpite": {
+      "q": "Qual ordem sai mais barata?",
+      "alts": [
+       "Tanto faz, dá o mesmo",
+       "10% primeiro, cupom depois",
+       "Cupom primeiro, 10% depois"
+      ],
+      "c": 1,
+      "rev": "10% primeiro: \\(180 - 20 = 160\\). Cupom primeiro: \\(180 \\cdot 0{,}9 = 162\\). São duas funções compostas em ordens diferentes, e \\(f \\circ g \\ne g \\circ f\\)."
+     }
+    },
+    "sabia": "Ao nível do mar, a água congela a 32 °F e ferve a 212 °F: são 180 graus Fahrenheit para os mesmos 100 graus Celsius.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "\\(f(x) = 3x\\) e \\(g(x) = x - 2\\). Quanto vale \\(f(g(5))\\)?",
+      "r": 9,
+      "com": "A de dentro age primeiro: \\(g(5) = 3\\), depois \\(f(3) = 9\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "\\(f(x) = x^2\\) e \\(g(x) = x + 3\\). Quanto é \\(f(g(x))\\)?",
+      "alts": [
+       "\\(x^2 + 3\\)",
+       "\\((x + 3)^2\\)",
+       "\\(x^2 + 9\\)",
+       "\\(3x^2\\)"
+      ],
+      "c": 1,
+      "com": "Troque o x de f por \\((x + 3)\\), com parênteses. \\(x^2 + 3\\) é \\(g(f(x))\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "\\(f(x) = 3x - 6\\). Quanto vale \\(f^{-1}(9)\\)?",
+      "r": 5,
+      "com": "Procure o x com \\(3x - 6 = 9\\): \\(x = 5\\). Confira: \\(f(5) = 9\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "Os gráficos de f e de \\(f^{-1}\\) são simétricos em relação à reta \\(y = x\\).",
+      "v": true,
+      "com": "Cada ponto \\((a, b)\\) de f vira \\((b, a)\\) na inversa: um espelho na reta \\(y = x\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         0,
+         -1
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         4,
+         1
+        ]
+       ]
+      },
+      "missao": "\\(f(x) = 2x + 2\\) passa por \\((-1, 0)\\), \\((0, 2)\\) e \\((1, 4)\\). Marque os pontos correspondentes da inversa.",
+      "dica": "Troque x com y em cada ponto.",
+      "fim": "Os pontos trocados são da inversa \\(f^{-1}(x) = \\frac{x - 2}{2}\\)."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 0.5,
+        "b": -1
+       }
+      },
+      "missao": "Monte a reta da inversa: \\(f^{-1}(x) = 0{,}5x - 1\\).",
+      "fim": "É a mesma reta dos pontos que você marcou: espelho de \\(y = 2x + 2\\) na reta \\(y = x\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(f(x) = x + 4\\) e \\(g(x) = 2x\\). Quanto vale \\(g(f(1))\\)?",
+      "r": 10,
+      "com": "\\(f(1) = 5\\) e \\(g(5) = 10\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Toda função tem inversa.",
+      "v": false,
+      "com": "Precisa ser bijetora. \\(f(x) = x^2\\) em \\(\\mathbb{R}\\) leva 2 e −2 no mesmo 4: não dá para desfazer."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Qual é a inversa de \\(f(x) = \\frac{x}{2} + 1\\)?",
+      "alts": [
+       "\\(2x - 2\\)",
+       "\\(2x + 1\\)",
+       "\\(\\frac{x}{2} - 1\\)",
+       "\\(2x - 1\\)"
+      ],
+      "c": 0,
+      "com": "Troque: \\(x = \\frac{y}{2} + 1\\). Isole: \\(y = 2(x - 1) = 2x - 2\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para achar a inversa de \\(y = 4x - 1\\).",
+      "itens": [
+       "escreva \\(y = 4x - 1\\)",
+       "troque x e y: \\(x = 4y - 1\\)",
+       "isole y: \\(y = \\frac{x + 1}{4}\\)",
+       "confira: \\(f(f^{-1}(x)) = x\\)"
+      ],
+      "com": "Troca, isola, confere."
+     },
+     {
+      "tipo": "estima",
+      "q": "Quanto é 86 °F em Celsius? Use \\(C = \\frac{F - 32}{1{,}8}\\).",
+      "min": -10,
+      "max": 50,
+      "passo": 1,
+      "r": 30,
+      "tol": 2,
+      "un": "°C",
+      "com": "\\(\\frac{86 - 32}{1{,}8} = \\frac{54}{1{,}8} = 30\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada função à sua inversa.",
+      "pares": [
+       [
+        "\\(f(x) = x + 5\\)",
+        "\\(x - 5\\)"
+       ],
+       [
+        "\\(f(x) = 3x\\)",
+        "\\(\\frac{x}{3}\\)"
+       ],
+       [
+        "\\(f(x) = x^3\\)",
+        "\\(\\sqrt[3]{x}\\)"
+       ]
+      ],
+      "com": "A inversa faz a operação contrária: soma vira subtração, vezes vira dividir, cubo vira raiz cúbica."
+     }
+    ]
+   }
   }
  ]
 }

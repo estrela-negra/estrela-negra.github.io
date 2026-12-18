@@ -279,7 +279,174 @@
      "leg": "Multiplicar por i leva de uma posição para a seguinte; depois de quatro passos o ciclo volta a 1, por isso só importa o resto de n por 4."
     }
    ],
-   "id": 170
+   "id": 170,
+   "missao": {
+    "gancho": {
+     "h": "A raiz que não existia",
+     "p": "Na escola dizem que não existe raiz quadrada de número negativo. E se a gente inventar um número \\(i\\) com \\(i^2 = -1\\) e fizer contas com ele normalmente?",
+     "palpite": {
+      "q": "Quanto vale \\(i^4\\)?",
+      "alts": [
+       "\\(-1\\)",
+       "\\(1\\)",
+       "\\(-4\\)",
+       "\\(4i\\)"
+      ],
+      "c": 1,
+      "rev": "\\(i^4 = i^2 \\cdot i^2 = (-1) \\cdot (-1) = 1\\). Menos com menos dá mais: duas voltas de \\(i^2\\) cancelam o sinal. Por isso as potências de \\(i\\) se repetem de 4 em 4."
+     }
+    },
+    "sabia": "O nome \"imaginário\" vem de Descartes, que o usou em 1637. O símbolo \\(i\\) só foi adotado mais tarde, por Euler, no século XVIII.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "A equação \\(x^2 + 4 = 0\\) não tem solução real.",
+      "v": true,
+      "com": "\\(x^2 = -4\\) e nenhum real ao quadrado dá negativo. Nos complexos, \\(x = 2i\\) ou \\(x = -2i\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Qual é a parte imaginária de \\(z = 6 - 2i\\)?",
+      "alts": [
+       "\\(-2\\)",
+       "\\(-2i\\)",
+       "\\(6\\)",
+       "\\(2\\)"
+      ],
+      "c": 0,
+      "com": "A parte imaginária é o número real que acompanha o \\(i\\), com o sinal: \\(-2\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Quanto é \\((3 + i)(2 - 3i)\\)?",
+      "alts": [
+       "\\(9 - 7i\\)",
+       "\\(3 - 7i\\)",
+       "\\(6 - 3i\\)",
+       "\\(9 + 7i\\)"
+      ],
+      "c": 0,
+      "com": "\\(6 - 9i + 2i - 3i^2 = 6 - 7i + 3 = 9 - 7i\\). O \\(3 - 7i\\) aparece quando se troca \\(i^2\\) por \\(+1\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Qual é a parte real de \\(\\frac{3 + 4i}{1 + 2i}\\)? (em decimal)",
+      "r": 2.2,
+      "tol": 0.001,
+      "com": "Multiplique por \\(1 - 2i\\): \\(\\frac{(3 + 4i)(1 - 2i)}{1 + 4} = \\frac{11 - 2i}{5} = 2{,}2 - 0{,}4i\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "passo": 90,
+       "ini": 90,
+       "alvo": 270
+      },
+      "missao": "A seta começa em \\(i\\), apontando para cima. Multiplicar por \\(i\\) gira 90°. Gire até \\(i^3\\).",
+      "dica": "\\(i \\to i^2 \\to i^3\\): duas multiplicações, dois giros.",
+      "fim": "\\(i^3 = -i\\): a seta aponta para baixo. Mais um giro e você volta a \\(i^4 = 1\\)."
+     },
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         3,
+         2
+        ],
+        [
+         -1,
+         4
+        ],
+        [
+         -2,
+         -3
+        ],
+        [
+         0,
+         4
+        ]
+       ]
+      },
+      "missao": "Cada complexo \\(a + bi\\) vira o ponto \\((a, b)\\). Marque \\(3 + 2i\\), \\(-1 + 4i\\), \\(-2 - 3i\\) e \\(4i\\).",
+      "dica": "Parte real no eixo deitado, parte imaginária no eixo em pé. \\(4i\\) tem parte real 0.",
+      "fim": "É o plano de Argand-Gauss, que você vai explorar na próxima aula."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Quanto vale \\(i^{10}\\)?",
+      "r": -1,
+      "com": "10 dividido por 4 deixa resto 2, então \\(i^{10} = i^2 = -1\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "\\((5 - i) - (2 - 4i) =\\)",
+      "alts": [
+       "\\(3 + 3i\\)",
+       "\\(3 - 5i\\)",
+       "\\(7 - 5i\\)",
+       "\\(3 - 3i\\)"
+      ],
+      "c": 0,
+      "com": "Real: \\(5 - 2 = 3\\). Imaginária: \\(-1 - (-4) = 3\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Todo número real também é um número complexo.",
+      "v": true,
+      "com": "É o caso \\(b = 0\\): \\(5 = 5 + 0i\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Quanto é \\((2 + 3i)(2 - 3i)\\)?",
+      "r": 13,
+      "com": "Número vezes conjugado: \\(2^2 + 3^2 = 13\\), um real."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada potência ao seu valor.",
+      "pares": [
+       [
+        "\\(i^1\\)",
+        "\\(i\\)"
+       ],
+       [
+        "\\(i^2\\)",
+        "\\(-1\\)"
+       ],
+       [
+        "\\(i^3\\)",
+        "\\(-i\\)"
+       ],
+       [
+        "\\(i^4\\)",
+        "\\(1\\)"
+       ]
+      ],
+      "com": "O ciclo de 4 se repete para sempre."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para dividir dois complexos.",
+      "itens": [
+       "achar o conjugado do denominador",
+       "multiplicar em cima e embaixo por ele",
+       "trocar \\(i^2\\) por \\(-1\\)",
+       "separar a parte real e a parte imaginária"
+      ],
+      "com": "O conjugado deixa o denominador real."
+     }
+    ]
+   }
   },
   {
    "t": "Plano de Argand-Gauss e forma trigonométrica",
@@ -556,7 +723,195 @@
      "leg": "Cada multiplicação por i gira a seta 90° no sentido anti-horário sem mudar o comprimento: z, iz e i²z = −z."
     }
    ],
-   "id": 171
+   "id": 171,
+   "missao": {
+    "gancho": {
+     "h": "Multiplicar é virar a esquina",
+     "p": "No plano, o número \\(3 + 2i\\) é o ponto \\((3, 2)\\). Você multiplica esse número por \\(i\\). O ponto se mexe.",
+     "palpite": {
+      "q": "Para onde vai o ponto?",
+      "alts": [
+       "\\((3, -2)\\)",
+       "\\((-2, 3)\\)",
+       "\\((2, 3)\\)",
+       "\\((-3, -2)\\)"
+      ],
+      "c": 1,
+      "rev": "\\((3 + 2i) \\cdot i = 3i + 2i^2 = -2 + 3i\\), o ponto \\((-2, 3)\\). A seta girou 90° no sentido anti-horário e manteve o tamanho, porque \\(i\\) tem módulo 1 e argumento 90°."
+     }
+    },
+    "sabia": "Caspar Wessel, um agrimensor norueguês, publicou a ideia de desenhar complexos como pontos em 1799, alguns anos antes de Argand e de Gauss.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Qual é o afixo de \\(z = -4i\\)?",
+      "alts": [
+       "\\((0, -4)\\)",
+       "\\((-4, 0)\\)",
+       "\\((-4, -4)\\)",
+       "\\((4, 0)\\)"
+      ],
+      "c": 0,
+      "com": "Parte real 0 e parte imaginária \\(-4\\): o ponto fica no eixo imaginário, para baixo."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Qual é o módulo de \\(z = 5 + 12i\\)?",
+      "r": 13,
+      "com": "\\(\\sqrt{25 + 144} = \\sqrt{169} = 13\\). Não é \\(5 + 12 = 17\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Qual é o argumento de \\(z = -1 + i\\)?",
+      "alts": [
+       "45°",
+       "135°",
+       "225°",
+       "315°"
+      ],
+      "c": 1,
+      "com": "Real negativo, imaginária positiva: 2º quadrante. O ângulo de referência é 45°, então \\(\\theta = 180^\\circ - 45^\\circ = 135^\\circ\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Quanto é \\(2(\\cos 90^\\circ + i\\operatorname{sen} 90^\\circ)\\) na forma algébrica?",
+      "alts": [
+       "\\(2i\\)",
+       "\\(2\\)",
+       "\\(-2\\)",
+       "\\(2 + 2i\\)"
+      ],
+      "c": 0,
+      "com": "\\(\\cos 90^\\circ = 0\\) e \\(\\operatorname{sen} 90^\\circ = 1\\): sobra \\(2i\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "\\(z_1\\) tem módulo 2 e argumento 30°; \\(z_2\\) tem módulo 3 e argumento 60°. Qual é o argumento de \\(z_1 z_2\\), em graus?",
+      "r": 90,
+      "un": "°",
+      "com": "Somam-se os argumentos: \\(30^\\circ + 60^\\circ = 90^\\circ\\). O módulo é \\(2 \\cdot 3 = 6\\), então \\(z_1 z_2 = 6i\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         1,
+         2
+        ],
+        [
+         -2,
+         1
+        ],
+        [
+         -1,
+         -2
+        ],
+        [
+         2,
+         -1
+        ]
+       ]
+      },
+      "missao": "Marque \\(z = 1 + 2i\\) e depois \\(iz\\), \\(i^2 z\\) e \\(i^3 z\\).",
+      "dica": "Cada vez que multiplica por \\(i\\), \\((a, b)\\) vira \\((-b, a)\\).",
+      "fim": "Os quatro pontos formam um quadrado em volta da origem: quatro giros de 90°."
+     },
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 120
+      },
+      "missao": "Gire a seta até o argumento de \\(-1 + i\\sqrt{3}\\).",
+      "dica": "O módulo é 2. Então \\(\\cos\\theta = -0{,}5\\) e \\(\\operatorname{sen}\\theta \\approx 0{,}866\\).",
+      "fim": "120°: cosseno negativo e seno positivo, 2º quadrante. \\(-1 + i\\sqrt{3} = 2(\\cos 120^\\circ + i\\operatorname{sen} 120^\\circ)\\)."
+     },
+     {
+      "w": "triangulo",
+      "cfg": {
+       "alvo": {
+        "c": 13
+       }
+      },
+      "missao": "O módulo é uma hipotenusa. Monte o triângulo do afixo de \\(5 + 12i\\).",
+      "fim": "Catetos 5 e 12, hipotenusa 13: \\(|5 + 12i| = 13\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Qual é o módulo de \\(-3 + 4i\\)?",
+      "r": 5,
+      "com": "\\(\\sqrt{9 + 16} = 5\\). O sinal some ao elevar ao quadrado."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Em que quadrante fica o afixo de \\(-2 - 5i\\)?",
+      "alts": [
+       "1º",
+       "2º",
+       "3º",
+       "4º"
+      ],
+      "c": 2,
+      "com": "Real e imaginária negativas: 3º quadrante."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(-2 + 2i\\) e \\(2 - 2i\\) têm o mesmo argumento.",
+      "v": false,
+      "com": "Têm a mesma tangente, mas estão em quadrantes opostos: 135° e 315°."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada número ao seu argumento.",
+      "pares": [
+       [
+        "\\(1\\)",
+        "0°"
+       ],
+       [
+        "\\(i\\)",
+        "90°"
+       ],
+       [
+        "\\(-1\\)",
+        "180°"
+       ],
+       [
+        "\\(-i\\)",
+        "270°"
+       ]
+      ],
+      "com": "Os quatro ficam sobre os eixos, um a cada 90°."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(z_1\\) tem módulo 6 e \\(z_2\\) tem módulo 2. Qual é o módulo de \\(\\frac{z_1}{z_2}\\)?",
+      "r": 3,
+      "com": "Na divisão, dividem-se os módulos: \\(6 \\div 2 = 3\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Mais ou menos, qual é o argumento de \\(3 + 4i\\)?",
+      "min": 0,
+      "max": 90,
+      "passo": 1,
+      "r": 53.1,
+      "tol": 3,
+      "un": "°",
+      "com": "\\(\\cos\\theta = 0{,}6\\) e \\(\\operatorname{sen}\\theta = 0{,}8\\): \\(\\theta \\approx 53{,}1^\\circ\\), um pouco mais que 45°."
+     }
+    ]
+   }
   },
   {
    "t": "Polinômios e operações",
@@ -821,7 +1176,168 @@
      "leg": "As raízes reais são os pontos onde o gráfico cruza o eixo x; o ponto em que ele corta o eixo vertical é P(0), o termo independente."
     }
    ],
-   "id": 172
+   "id": 172,
+   "missao": {
+    "gancho": {
+     "h": "A caixa de papelão",
+     "p": "Você tem uma folha quadrada de 20 cm. Corta um quadrado de lado \\(x\\) em cada canto e dobra as abas: vira uma caixa sem tampa de volume \\(V(x) = x(20 - 2x)^2\\).",
+     "palpite": {
+      "q": "Qual corte dá a caixa de maior volume?",
+      "alts": [
+       "\\(x = 2\\) cm",
+       "\\(x = 5\\) cm",
+       "\\(x = 8\\) cm"
+      ],
+      "c": 0,
+      "rev": "Valor numérico: \\(V(2) = 2 \\cdot 16^2 = 512\\), \\(V(5) = 5 \\cdot 10^2 = 500\\) e \\(V(8) = 8 \\cdot 4^2 = 128\\), em cm³. O meio do caminho perde. O melhor corte de verdade fica perto de 3,3 cm, com uns 593 cm³."
+     }
+    },
+    "sabia": "A palavra polinômio junta o grego poli (muitos) com o latim nomen (nome, termo): uma expressão de muitos termos.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Qual destas expressões não é um polinômio?",
+      "alts": [
+       "\\(x^3 - 2x\\)",
+       "\\(5\\)",
+       "\\(\\sqrt{x} + 1\\)",
+       "\\(\\frac{x^2}{3}\\)"
+      ],
+      "c": 2,
+      "com": "\\(\\sqrt{x} = x^{\\frac{1}{2}}\\) tem expoente fracionário. Já \\(\\frac{x^2}{3}\\) é só \\(\\frac{1}{3}x^2\\): coeficiente fracionário pode."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Para \\(P(x) = x^3 - 2x^2 + 3\\), quanto vale \\(P(3)\\)?",
+      "r": 12,
+      "com": "\\(27 - 18 + 3 = 12\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "vf",
+      "q": "1 é raiz de \\(P(x) = x^4 - 3x^2 + 2\\).",
+      "v": true,
+      "com": "\\(P(1)\\) é a soma dos coeficientes: \\(1 - 3 + 2 = 0\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Se \\(ax^2 + 3x + (b + 1) \\equiv 5x^2 + cx - 4\\), quanto vale \\(b\\)?",
+      "r": -5,
+      "com": "Compare os termos independentes: \\(b + 1 = -4\\), então \\(b = -5\\). (E \\(a = 5\\), \\(c = 3\\).)"
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Quanto é \\((x + 2)(x^2 - x + 3)\\)?",
+      "alts": [
+       "\\(x^3 + x^2 + x + 6\\)",
+       "\\(x^3 - x^2 + 3x + 6\\)",
+       "\\(x^3 + x^2 + 5x + 6\\)",
+       "\\(x^3 + 3x^2 + x + 6\\)"
+      ],
+      "c": 0,
+      "com": "\\(x^3 - x^2 + 3x + 2x^2 - 2x + 6 = x^3 + x^2 + x + 6\\). Teste em \\(x = 1\\): \\(3 \\cdot 3 = 9\\) e \\(1 + 1 + 1 + 6 = 9\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": 1,
+        "b": -2,
+        "c": -3
+       }
+      },
+      "missao": "Monte o gráfico de \\(P(x) = x^2 - 2x - 3\\).",
+      "dica": "\\(a\\) é o coeficiente de \\(x^2\\), \\(b\\) o de \\(x\\) e \\(c\\) o termo independente.",
+      "fim": "A curva corta o eixo \\(x\\) em \\(-1\\) e 3: são as raízes, porque \\(P(-1) = 0\\) e \\(P(3) = 0\\). E corta o eixo \\(y\\) em \\(P(0) = -3\\)."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 4,
+        "b": 3
+       }
+      },
+      "missao": "Some \\(P(x) = 3x^2 - x + 4\\) com \\(Q(x) = -3x^2 + 5x - 1\\) e desenhe o resultado.",
+      "dica": "Junte os termos de mesmo grau. O que acontece com o \\(x^2\\)?",
+      "fim": "\\(P + Q = 4x + 3\\): os \\(x^2\\) se cancelaram e sobrou uma reta. Dois polinômios de grau 2 deram soma de grau 1."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Qual é o grau de \\((x^2 + 1)(x^3 - x)\\)?",
+      "alts": [
+       "5",
+       "6",
+       "3",
+       "2"
+      ],
+      "c": 0,
+      "com": "No produto os graus se somam: \\(2 + 3 = 5\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual é a soma dos coeficientes de \\(P(x) = (2x - 1)^5\\)?",
+      "r": 1,
+      "com": "Soma dos coeficientes é \\(P(1) = (2 - 1)^5 = 1\\). Nem precisa expandir."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(P(0)\\) é sempre a soma dos coeficientes.",
+      "v": false,
+      "com": "\\(P(0)\\) é o termo independente. A soma dos coeficientes é \\(P(1)\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual é o termo independente de \\((x - 2)(x + 3)(x - 1)\\)?",
+      "r": 6,
+      "com": "É o valor em \\(x = 0\\): \\((-2) \\cdot 3 \\cdot (-1) = 6\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada polinômio ao seu grau.",
+      "pares": [
+       [
+        "\\(4x^3 - x\\)",
+        "3"
+       ],
+       [
+        "\\(7\\)",
+        "0"
+       ],
+       [
+        "\\(x^5 + x^2\\)",
+        "5"
+       ],
+       [
+        "\\(0x^2 + 3x - 1\\)",
+        "1"
+       ]
+      ],
+      "com": "O grau é o maior expoente com coeficiente diferente de zero."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para multiplicar dois polinômios.",
+      "itens": [
+       "multiplicar cada termo do primeiro por cada termo do segundo",
+       "em cada produto, multiplicar coeficientes e somar expoentes",
+       "juntar os termos semelhantes",
+       "conferir testando \\(x = 1\\)"
+      ],
+      "com": "Distributiva, depois arrumação, depois conferência."
+     }
+    ]
+   }
   },
   {
    "t": "Divisão de polinômios e Briot-Ruffini",
@@ -1077,7 +1593,162 @@
      "leg": "Baixa o 2; cada número de baixo vezes 3, somado ao coeficiente de cima, dá o próximo. O último número é o resto."
     }
    ],
-   "id": 173
+   "id": 173,
+   "missao": {
+    "gancho": {
+     "h": "O resto sem fazer a conta",
+     "p": "Dividir \\(x^{100} + 1\\) por \\(x - 1\\) pelo método da chave levaria uma centena de passos. Mas o resto dá para achar em dez segundos.",
+     "palpite": {
+      "q": "Qual é o resto dessa divisão?",
+      "alts": [
+       "0",
+       "2",
+       "1",
+       "101"
+      ],
+      "c": 1,
+      "rev": "Pelo teorema do resto, o resto da divisão por \\(x - 1\\) é \\(P(1) = 1^{100} + 1 = 2\\). Toda potência de 1 vale 1."
+     }
+    },
+    "sabia": "O dispositivo de Briot-Ruffini é o mesmo cálculo do método de Horner, que os computadores usam até hoje para calcular polinômios com poucas multiplicações.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Dividindo um polinômio de grau 5 por um de grau 2, o quociente tem grau…",
+      "alts": [
+       "3",
+       "2",
+       "7",
+       "10"
+      ],
+      "c": 0,
+      "com": "Grau do quociente = \\(5 - 2 = 3\\). O resto tem grau menor que 2."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Qual é o resto de \\(x^3 - 4x + 7\\) dividido por \\(x - 2\\)?",
+      "r": 7,
+      "com": "Teorema do resto: \\(P(2) = 8 - 8 + 7 = 7\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Pelo Briot-Ruffini, qual é o quociente de \\(x^3 - 2x^2 - 5x + 6\\) por \\(x - 3\\)?",
+      "alts": [
+       "\\(x^2 + x - 2\\)",
+       "\\(x^2 - 5x + 10\\)",
+       "\\(x^2 + x + 2\\)",
+       "\\(x^3 + x - 2\\)"
+      ],
+      "c": 0,
+      "com": "Coeficientes 1, −2, −5, 6 com \\(a = 3\\): baixa 1; \\(1 \\cdot 3 - 2 = 1\\); \\(1 \\cdot 3 - 5 = -2\\); \\(-2 \\cdot 3 + 6 = 0\\). Quociente \\(x^2 + x - 2\\), resto 0."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Fatorando \\(x^3 - 2x^2 - 5x + 6 = (x - 3)(x^2 + x - 2)\\), qual é a menor raiz?",
+      "r": -2,
+      "com": "\\(x^2 + x - 2 = (x + 2)(x - 1)\\). As raízes são \\(-2\\), 1 e 3."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": 1,
+        "b": 1,
+        "c": -2
+       }
+      },
+      "missao": "Desenhe o quociente que o Ruffini deu: \\(x^2 + x - 2\\).",
+      "fim": "Corta o eixo \\(x\\) em \\(-2\\) e 1: as outras duas raízes de \\(x^3 - 2x^2 - 5x + 6\\)."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -10,
+       "max": 15,
+       "passo": 1,
+       "marcas": 5,
+       "alvo": 10,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até o resto de \\(x^3 - 4x + 7\\) dividido por \\(x + 1\\).",
+      "dica": "Dividir por \\(x + 1\\) é usar \\(a = -1\\). Calcule \\(P(-1)\\).",
+      "fim": "\\(P(-1) = -1 + 4 + 7 = 10\\). O sinal do \\(a\\) é o contrário do que aparece no divisor."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Para dividir por \\(x + 2\\) no Briot-Ruffini, que número vai à esquerda?",
+      "alts": [
+       "\\(-2\\)",
+       "\\(2\\)",
+       "\\(\\frac{1}{2}\\)",
+       "\\(0\\)"
+      ],
+      "c": 0,
+      "com": "O divisor é \\(x - a\\); \\(x + 2 = x - (-2)\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual é o resto de \\(2x^3 + x^2 - 5\\) dividido por \\(x - 1\\)?",
+      "r": -2,
+      "com": "\\(P(1) = 2 + 1 - 5 = -2\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Se \\(P(4) = 0\\), então \\(P(x)\\) é divisível por \\(x - 4\\).",
+      "v": true,
+      "com": "Teorema de D'Alembert: resto \\(P(4) = 0\\) significa divisão exata."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos do Briot-Ruffini.",
+      "itens": [
+       "escrever todos os coeficientes, com 0 nos graus que faltam",
+       "baixar o primeiro coeficiente",
+       "multiplicar por \\(a\\) e somar ao próximo coeficiente",
+       "ler o último número como resto"
+      ],
+      "com": "Pular o 0 de um grau que falta desalinha tudo."
+     },
+     {
+      "tipo": "numero",
+      "q": "Dividindo \\(x^3 - 8\\) por \\(x - 2\\), qual é o termo independente do quociente?",
+      "r": 4,
+      "com": "Coeficientes 1, 0, 0, −8 com \\(a = 2\\): 1, 2, 4 e resto 0. Quociente \\(x^2 + 2x + 4\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada divisor ao número \\(a\\) usado no Ruffini.",
+      "pares": [
+       [
+        "\\(x - 5\\)",
+        "\\(5\\)"
+       ],
+       [
+        "\\(x + 3\\)",
+        "\\(-3\\)"
+       ],
+       [
+        "\\(x\\)",
+        "\\(0\\)"
+       ],
+       [
+        "\\(x + \\frac{1}{2}\\)",
+        "\\(-\\frac{1}{2}\\)"
+       ]
+      ],
+      "com": "Escreva sempre como \\(x - a\\) e leia o \\(a\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Equações algébricas e relações de Girard",
@@ -1361,7 +2032,151 @@
      "leg": "A raiz dupla −1 só encosta no eixo e volta; a raiz simples 2 atravessa. Contando a repetição, são 3 raízes, o grau do polinômio."
     }
    ],
-   "id": 174
+   "id": 174,
+   "missao": {
+    "gancho": {
+     "h": "Três números secretos",
+     "p": "Três números somam 6. Os produtos deles dois a dois somam 11. E o produto dos três é 6.",
+     "palpite": {
+      "q": "Quais são os números?",
+      "alts": [
+       "1, 2 e 3",
+       "2, 2 e 2",
+       "0, 3 e 3",
+       "Não dá para descobrir sem mais pistas"
+      ],
+      "c": 0,
+      "rev": "Pelas relações de Girard, eles são as raízes de \\(x^3 - 6x^2 + 11x - 6 = 0\\), que são 1, 2 e 3. Confira: \\(1 + 2 + 3 = 6\\), \\(2 + 3 + 6 = 11\\) e \\(1 \\cdot 2 \\cdot 3 = 6\\). O trio 2, 2, 2 soma 6, mas dá 12 e 8."
+     }
+    },
+    "sabia": "O Teorema Fundamental da Álgebra foi o tema da tese de doutorado de Gauss, em 1799, quando ele tinha 22 anos.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Contando as repetidas, quantas raízes complexas tem \\(x^7 - x + 1 = 0\\)?",
+      "r": 7,
+      "com": "Grau 7, sete raízes em \\(\\mathbb{C}\\), contando multiplicidade."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Uma equação com coeficientes reais tem raiz \\(2 + 3i\\). Qual destas também é raiz com certeza?",
+      "alts": [
+       "\\(2 - 3i\\)",
+       "\\(-2 + 3i\\)",
+       "\\(-2 - 3i\\)",
+       "\\(3 + 2i\\)"
+      ],
+      "c": 0,
+      "com": "Com coeficientes reais, as raízes não reais vêm em pares conjugados."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Qual é a soma das raízes de \\(2x^3 - 8x^2 + x - 5 = 0\\)?",
+      "r": 4,
+      "com": "\\(-\\frac{b}{a} = -\\frac{-8}{2} = 4\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "As raízes de \\(x^3 - 12x^2 + 44x - 48 = 0\\) estão em PA. Qual é a raiz do meio?",
+      "r": 4,
+      "com": "Com \\(r - d\\), \\(r\\), \\(r + d\\): soma \\(3r = 12\\), \\(r = 4\\). As raízes são 2, 4 e 6."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": 1,
+        "b": -3,
+        "c": 2
+       }
+      },
+      "missao": "Monte \\(y = x^2 + bx + c\\) com raízes 1 e 2.",
+      "dica": "Girard: soma \\(= -b = 3\\) e produto \\(= c = 2\\).",
+      "fim": "\\(x^2 - 3x + 2 = (x - 1)(x - 2)\\): a curva corta o eixo \\(x\\) em 1 e 2."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -5,
+       "max": 5,
+       "passo": 0.5,
+       "marcas": 1,
+       "alvo": 2,
+       "ini": 0
+      },
+      "missao": "Sem resolver nada, leve o ponto até a soma das raízes de \\(3x^3 - 6x^2 + x - 1 = 0\\).",
+      "fim": "\\(-\\frac{-6}{3} = 2\\). Girard dá a soma mesmo sem você conhecer nenhuma raiz."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Qual é o produto das raízes de \\(2x^3 + 3x^2 - 8x + 10 = 0\\)?",
+      "r": -5,
+      "com": "\\(-\\frac{d}{a} = -\\frac{10}{2} = -5\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Uma equação de grau 4 com coeficientes reais pode ter exatamente uma raiz não real.",
+      "v": false,
+      "com": "As não reais vêm em pares conjugados: 0, 2 ou 4 delas."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Em \\(x^3 - x^2 - 4x + 4 = 0\\), qual destes números não pode ser raiz racional?",
+      "alts": [
+       "\\(\\frac{1}{3}\\)",
+       "\\(2\\)",
+       "\\(-4\\)",
+       "\\(1\\)"
+      ],
+      "c": 0,
+      "com": "\\(p\\) divide 4 e \\(q\\) divide 1: só servem \\(\\pm 1\\), \\(\\pm 2\\), \\(\\pm 4\\). (As raízes são 1, 2 e \\(-2\\).)"
+     },
+     {
+      "tipo": "pares",
+      "q": "Em \\(ax^3 + bx^2 + cx + d = 0\\), ligue cada relação de Girard à fórmula.",
+      "pares": [
+       [
+        "soma das raízes",
+        "\\(-\\frac{b}{a}\\)"
+       ],
+       [
+        "soma dos produtos dois a dois",
+        "\\(\\frac{c}{a}\\)"
+       ],
+       [
+        "produto das raízes",
+        "\\(-\\frac{d}{a}\\)"
+       ]
+      ],
+      "com": "Sinais alternados: menos, mais, menos."
+     },
+     {
+      "tipo": "numero",
+      "q": "Quantas raízes distintas tem \\((x - 1)^3(x + 2) = 0\\)?",
+      "r": 2,
+      "com": "São 4 raízes contando repetição, mas só 2 diferentes: 1 (tripla) e \\(-2\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Para \\(x^3 - 6x^2 + 11x - 6 = 0\\), quanto vale \\(\\frac{1}{r_1} + \\frac{1}{r_2} + \\frac{1}{r_3}\\)?",
+      "min": 0,
+      "max": 4,
+      "passo": 0.05,
+      "r": 1.83,
+      "tol": 0.1,
+      "com": "\\(\\frac{r_1r_2 + r_1r_3 + r_2r_3}{r_1r_2r_3} = \\frac{11}{6} \\approx 1{,}83\\). Confira com 1, 2, 3: \\(1 + 0{,}5 + 0{,}33\\)."
+     }
+    ]
+   }
   }
  ]
 }

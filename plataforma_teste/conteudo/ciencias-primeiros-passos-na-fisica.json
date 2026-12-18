@@ -269,7 +269,161 @@
      "leg": "Na escada das unidades de comprimento, cada degrau vale um fator 10: para a direita multiplica, para a esquerda divide."
     }
    ],
-   "id": 101
+   "id": 101,
+   "missao": {
+    "gancho": {
+     "h": "A sonda que se perdeu por causa de uma unidade",
+     "p": "Em 1999, a sonda Mars Climate Orbiter chegou a Marte depois de meses de viagem e sumiu. Os motores funcionavam e as contas tinham sido feitas. Alguma coisa entre as duas equipes deu errado.",
+     "palpite": {
+      "q": "O que derrubou a sonda?",
+      "alts": [
+       "Um defeito nos motores",
+       "Uma equipe usava unidades inglesas e a outra o SI",
+       "Um meteoro no caminho",
+       "O frio de Marte travou os computadores"
+      ],
+      "c": 1,
+      "rev": "Um programa entregava o empurrão dos motores em libra-força vezes segundo e o outro lia como newton vezes segundo. Uma libra-força vale cerca de 4,45 N. A sonda passou baixo demais na atmosfera de Marte. Número sem a unidade certa não serve."
+     }
+    },
+    "sabia": "O metro já foi definido como a décima milionésima parte da distância do polo Norte ao equador. Hoje ele é definido pela velocidade da luz.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Qual destes assuntos NÃO é estudado pela física?",
+      "alts": [
+       "O som de um violão",
+       "A luz de uma lâmpada",
+       "A concordância verbal de uma frase",
+       "O calor de uma panela"
+      ],
+      "c": 2,
+      "com": "Física estuda fenômenos da natureza com matéria e energia. Gramática é assunto da língua portuguesa."
+     },
+     {
+      "apos": 1,
+      "tipo": "pares",
+      "q": "Ligue cada grandeza à unidade dela no SI.",
+      "pares": [
+       [
+        "comprimento",
+        "metro (m)"
+       ],
+       [
+        "massa",
+        "quilograma (kg)"
+       ],
+       [
+        "tempo",
+        "segundo (s)"
+       ],
+       [
+        "temperatura",
+        "kelvin (K)"
+       ]
+      ],
+      "com": "São quatro das sete unidades de base do Sistema Internacional."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Um filme de 1,5 h dura quantos minutos?",
+      "r": 90,
+      "un": "min",
+      "com": "\\(1{,}5 \\times 60 = 90\\). Meia hora são 30 minutos, não 50."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Como fica \\(0{,}00025\\) em notação científica?",
+      "alts": [
+       "\\(2{,}5 \\times 10^{4}\\)",
+       "\\(2{,}5 \\times 10^{-4}\\)",
+       "\\(2{,}5 \\times 10^{-5}\\)",
+       "\\(2{,}5 \\times 10^{-3}\\)"
+      ],
+      "c": 1,
+      "com": "A vírgula anda 4 casas para a direita até ficar 2,5. Número pequeno, expoente negativo: \\(10^{-4}\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "potencias",
+      "cfg": {
+       "alvo": 8
+      },
+      "missao": "Leve a escala até a distância da Terra à Lua, uns \\(384\\,000\\,\\mathrm{km}\\).",
+      "dica": "Passe para metros: \\(384\\,000\\,000\\,\\mathrm{m} = 3{,}84 \\times 10^{8}\\,\\mathrm{m}\\).",
+      "fim": "A Lua está na casa dos \\(10^{8}\\) metros: um 1 seguido de oito zeros."
+     },
+     {
+      "w": "potencias",
+      "cfg": {
+       "alvo": -4
+      },
+      "missao": "Agora desça até a espessura de um fio de cabelo, cerca de 0,1 mm.",
+      "dica": "0,1 mm = 0,0001 m. Conte as casas depois da vírgula.",
+      "fim": "\\(0{,}0001\\,\\mathrm{m} = 10^{-4}\\,\\mathrm{m}\\). Expoente negativo é número pequeno."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Quantos segundos tem 1 hora?",
+      "r": 3600,
+      "un": "s",
+      "com": "60 minutos de 60 segundos: \\(60 \\times 60 = 3600\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "\\(1\\,\\mathrm{m^2}\\) é igual a \\(100\\,\\mathrm{cm^2}\\).",
+      "v": false,
+      "com": "Um quadrado de 1 m de lado tem 100 cm de cada lado: \\(100 \\times 100 = 10\\,000\\,\\mathrm{cm^2}\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Qual destas é uma grandeza física?",
+      "alts": [
+       "coragem",
+       "beleza",
+       "massa",
+       "simpatia"
+      ],
+      "c": 2,
+      "com": "Massa se mede com balança. As outras não têm instrumento que meça de forma objetiva."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "1 mm",
+       "1 cm",
+       "1 dm",
+       "1 m",
+       "1 km"
+      ],
+      "com": "Cada degrau da escada de unidades multiplica por 10; de m para km são 3 degraus."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(2{,}5\\,\\mathrm{km}\\) são quantos metros?",
+      "r": 2500,
+      "un": "m",
+      "com": "1 km = 1000 m, então \\(2{,}5 \\times 1000 = 2500\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "A distância da Terra ao Sol é de uns \\(150\\,000\\,000\\,\\mathrm{km}\\). Em metros, isso é perto de \\(10\\) elevado a quanto?",
+      "min": 0,
+      "max": 15,
+      "passo": 1,
+      "r": 11,
+      "tol": 0,
+      "com": "\\(1{,}5 \\times 10^{8}\\,\\mathrm{km} = 1{,}5 \\times 10^{11}\\,\\mathrm{m}\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Movimento e velocidade",
@@ -538,7 +692,155 @@
      "leg": "Duas retas no gráfico posição × tempo: a mais inclinada (A) é a mais rápida; o cruzamento é o instante e o lugar do encontro."
     }
    ],
-   "id": 102
+   "id": 102,
+   "missao": {
+    "gancho": {
+     "h": "Parado ou a 30 km por segundo?",
+     "p": "Sentado na cadeira, você não sente nada se mexer. Enquanto isso, a Terra dá a volta no Sol e leva você junto.",
+     "palpite": {
+      "q": "Quem está certo: quem diz \"você está parado\" ou quem diz \"você está a 30 km por segundo\"?",
+      "alts": [
+       "Só quem diz que você está parado",
+       "Só quem diz 30 km por segundo",
+       "Os dois, cada um em relação a um referencial diferente"
+      ],
+      "c": 2,
+      "rev": "Em relação à sala, você está em repouso. Em relação ao Sol, você viaja a cerca de 30 km/s com a Terra. Movimento sempre depende do referencial."
+     }
+    },
+    "sabia": "Em um ano, a Terra percorre cerca de 940 milhões de quilômetros em volta do Sol.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "Um passageiro sentado num ônibus em movimento está em repouso em relação ao motorista.",
+      "v": true,
+      "com": "A distância entre os dois não muda. Para quem está no ponto, porém, o passageiro se move."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Um atleta dá 3 voltas numa pista de 400 m e termina onde começou. Qual foi o deslocamento?",
+      "r": 0,
+      "un": "m",
+      "com": "A distância percorrida foi 1200 m, mas a chegada é o mesmo ponto da partida: deslocamento zero."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Uma família roda 120 km em 2 h, para 1 h para almoçar e roda mais 60 km em 1 h. Qual a velocidade média da viagem?",
+      "r": 45,
+      "un": "km/h",
+      "com": "São 180 km em 4 h no total (a parada conta): \\(180 \\div 4 = 45\\,\\mathrm{km/h}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Um ciclista parte do marco 60 m a 4 m/s, em movimento uniforme. Onde ele está em \\(t = 10\\,\\mathrm{s}\\)?",
+      "alts": [
+       "40 m",
+       "64 m",
+       "100 m",
+       "600 m"
+      ],
+      "c": 2,
+      "com": "\\(s = 60 + 4 \\times 10 = 100\\,\\mathrm{m}\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "movimento",
+      "cfg": {
+       "alvo": {
+        "s": 120,
+        "t": 4
+       }
+      },
+      "missao": "Escolha a velocidade para o carro chegar aos 120 m em exatamente 4 s.",
+      "dica": "Velocidade é distância dividida pelo tempo.",
+      "fim": "\\(v = \\frac{120}{4} = 30\\,\\mathrm{m/s}\\), o mesmo que 108 km/h."
+     },
+     {
+      "w": "movimento",
+      "cfg": {
+       "alvo": {
+        "s": 150,
+        "t": 10
+       }
+      },
+      "missao": "Agora um trajeto mais longo: 150 m em 10 s.",
+      "fim": "\\(v = 15\\,\\mathrm{m/s}\\): a cada segundo, 15 metros a mais."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Um carro a 72 km/h está a quantos m/s?",
+      "alts": [
+       "20 m/s",
+       "259,2 m/s",
+       "36 m/s",
+       "7,2 m/s"
+      ],
+      "c": 0,
+      "com": "De km/h para m/s divide por 3,6: \\(72 \\div 3{,}6 = 20\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Velocidade média de 80 km/h quer dizer que o velocímetro marcou 80 o tempo todo.",
+      "v": false,
+      "com": "É a média da viagem inteira: teve trechos mais rápidos, mais lentos e paradas."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um carro vai do km 40 ao km 100 em 1 h 30 min. Velocidade média?",
+      "r": 40,
+      "un": "km/h",
+      "com": "\\(\\Delta s = 60\\,\\mathrm{km}\\) em 1,5 h: \\(60 \\div 1{,}5 = 40\\,\\mathrm{km/h}\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do mais lento ao mais rápido:",
+      "itens": [
+       "1 m/s",
+       "10 km/h",
+       "5 m/s",
+       "30 km/h"
+      ],
+      "com": "Em km/h: 3,6 · 10 · 18 · 30."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada palavra ao significado.",
+      "pares": [
+       [
+        "referencial",
+        "de onde se observa o movimento"
+       ],
+       [
+        "deslocamento",
+        "posição final menos a inicial"
+       ],
+       [
+        "distância percorrida",
+        "todo o caminho feito"
+       ]
+      ],
+      "com": "Distância conta o caminho todo; deslocamento só compara chegada e partida."
+     },
+     {
+      "tipo": "estima",
+      "q": "Quantas horas leva uma viagem de 300 km com média de 75 km/h?",
+      "min": 0,
+      "max": 10,
+      "passo": 0.5,
+      "r": 4,
+      "tol": 0.5,
+      "un": "h",
+      "com": "\\(\\Delta t = \\frac{300}{75} = 4\\,\\mathrm{h}\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Forças e as leis de Newton",
@@ -801,7 +1103,151 @@
      "leg": "Diagrama de forças da caixa: peso e normal se anulam, e a resultante horizontal de 20 N dá a aceleração de 4 m/s²."
     }
    ],
-   "id": 103
+   "id": 103,
+   "missao": {
+    "gancho": {
+     "h": "O truque da toalha",
+     "p": "Num vídeo, alguém puxa a toalha de uma mesa posta com um tranco rápido. Os pratos e copos ficam no lugar.",
+     "palpite": {
+      "q": "Por que a louça não vai junto com a toalha?",
+      "alts": [
+       "Porque os pratos são pesados demais para se mexer",
+       "Por inércia: a força age por tão pouco tempo que a louça quase não ganha velocidade",
+       "Porque o ar segura os pratos",
+       "Porque a toalha lisa não faz força nenhuma"
+      ],
+      "c": 1,
+      "rev": "A toalha faz um pouco de força (o atrito), mas só por uma fração de segundo. Pela inércia, a louça tende a continuar parada e quase não sai do lugar. Puxando devagar, o atrito age por mais tempo e tudo vai junto."
+     }
+    },
+    "sabia": "Isaac Newton publicou as três leis do movimento em 1687, num livro conhecido como Principia.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Duas pessoas empurram uma caixa para o mesmo lado com 20 N e 15 N. Qual a força resultante?",
+      "r": 35,
+      "un": "N",
+      "com": "Mesma direção e mesmo sentido: as forças se somam, \\(20 + 15 = 35\\,\\mathrm{N}\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "O ônibus freia de repente e você vai para a frente. Por quê?",
+      "alts": [
+       "Uma força empurra você para a frente",
+       "Seu corpo tende a continuar no movimento que tinha",
+       "O banco empurra você",
+       "A gravidade aumenta na freada"
+      ],
+      "c": 1,
+      "com": "É a inércia: ninguém empurrou você para a frente; o ônibus é que parou e você continuou."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Uma caixa de 4 kg é puxada com 30 N e o atrito vale 6 N. Qual a aceleração?",
+      "r": 6,
+      "un": "m/s²",
+      "com": "Resultante: \\(30 - 6 = 24\\,\\mathrm{N}\\). \\(a = \\frac{24}{4} = 6\\,\\mathrm{m/s^2}\\). Use a resultante, não só a força aplicada."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "Ação e reação se anulam, porque têm o mesmo tamanho e sentidos opostos.",
+      "v": false,
+      "com": "Elas agem em corpos diferentes, então não se cancelam."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "forca",
+      "cfg": {
+       "alvo": {
+        "a": 3
+       }
+      },
+      "missao": "Sem atrito, escolha força e massa para o bloco acelerar 3 m/s².",
+      "dica": "Teste uma massa de 10 kg. Quanta força precisa?",
+      "fim": "\\(F = m\\,a\\): qualquer par em que a força vale 3 vezes a massa funciona, como 30 N e 10 kg."
+     },
+     {
+      "w": "forca",
+      "cfg": {
+       "mu": 0.2,
+       "alvo": {
+        "a": 4
+       }
+      },
+      "missao": "Agora com atrito (\\(\\mu = 0{,}2\\)): faça o bloco acelerar 4 m/s².",
+      "dica": "O atrito vale \\(0{,}2 \\times m \\times 10\\). Com 5 kg, são 10 N contra o movimento.",
+      "fim": "Com 5 kg, a força precisa ser 30 N: 10 N só para vencer o atrito e 20 N para acelerar."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Qual é o peso de uma pessoa de 60 kg? (\\(g = 10\\,\\mathrm{m/s^2}\\))",
+      "r": 600,
+      "un": "N",
+      "com": "\\(P = m\\,g = 60 \\times 10 = 600\\,\\mathrm{N}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Quilograma é unidade de peso.",
+      "v": false,
+      "com": "Quilograma mede massa. Peso é força e se mede em newtons."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Um foguete consegue subir no vácuo porque…",
+      "alts": [
+       "empurra o ar para baixo",
+       "os gases expelidos empurram o foguete para cima",
+       "não existe gravidade no espaço",
+       "o motor puxa a Lua"
+      ],
+      "c": 1,
+      "com": "Ação e reação: o foguete empurra os gases para baixo e os gases empurram o foguete para cima."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada situação à lei de Newton.",
+      "pares": [
+       [
+        "o cinto segura você na freada",
+        "1ª lei (inércia)"
+       ],
+       [
+        "carro cheio acelera menos",
+        "2ª lei (\\(F = m\\,a\\))"
+       ],
+       [
+        "o nadador empurra a água para trás",
+        "3ª lei (ação e reação)"
+       ]
+      ],
+      "com": "Inércia, força e massa, pares de forças."
+     },
+     {
+      "tipo": "numero",
+      "q": "Uma força de 50 N empurra um carrinho de 10 kg, sem atrito. Qual a aceleração?",
+      "r": 5,
+      "un": "m/s²",
+      "com": "\\(a = \\frac{50}{10} = 5\\,\\mathrm{m/s^2}\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para achar a aceleração de um corpo:",
+      "itens": [
+       "listar as forças que agem nele",
+       "achar a força resultante",
+       "dividir a resultante pela massa"
+      ],
+      "com": "Primeiro as forças, depois a resultante, por fim \\(a = F_R / m\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Energia e suas transformações",
@@ -1073,7 +1519,158 @@
      "leg": "Durante a queda, a barra azul (potencial) diminui e a laranja (cinética) cresce, mas a soma fica sempre em 50 J."
     }
    ],
-   "id": 104
+   "id": 104,
+   "missao": {
+    "gancho": {
+     "h": "Quem pesa mais na conta de luz?",
+     "p": "Um chuveiro de 5500 W fica ligado 15 minutos por dia. Uma lâmpada LED de 9 W fica acesa o dia inteiro, 24 horas. Os dois durante um mês.",
+     "palpite": {
+      "q": "Quem gasta mais energia no mês?",
+      "alts": [
+       "A lâmpada, que fica acesa o dia todo",
+       "O chuveiro",
+       "Gastam igual"
+      ],
+      "c": 1,
+      "rev": "Chuveiro: \\(5{,}5\\,\\mathrm{kW} \\times 0{,}25\\,\\mathrm{h} \\times 30 = 41{,}25\\,\\mathrm{kWh}\\). Lâmpada: \\(0{,}009\\,\\mathrm{kW} \\times 24\\,\\mathrm{h} \\times 30 \\approx 6{,}5\\,\\mathrm{kWh}\\). A potência do chuveiro é tão maior que pouco tempo já basta."
+     }
+    },
+    "sabia": "Nos anos 1840, James Joule mostrou que uma pá girando dentro de um recipiente com água esquenta a água: trabalho mecânico vira energia térmica.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "pares",
+      "q": "Ligue cada coisa à forma de energia que ela mais mostra.",
+      "pares": [
+       [
+        "comida",
+        "energia química"
+       ],
+       [
+        "bola rolando",
+        "energia cinética"
+       ],
+       [
+        "vaso na prateleira",
+        "energia potencial gravitacional"
+       ],
+       [
+        "lâmpada acesa",
+        "energia luminosa"
+       ]
+      ],
+      "com": "A mesma energia muda de forma: a comida vira movimento, o vaso que cai ganha velocidade."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Se um carro dobra a velocidade, a energia cinética dele…",
+      "alts": [
+       "dobra",
+       "fica 4 vezes maior",
+       "fica igual",
+       "cai pela metade"
+      ],
+      "c": 1,
+      "com": "Em \\(E_c = \\frac{m\\,v^2}{2}\\) a velocidade está ao quadrado: \\(2^2 = 4\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Uma bola cai de 20 m de altura, sem resistência do ar. Com que velocidade chega ao chão? (\\(g = 10\\,\\mathrm{m/s^2}\\))",
+      "r": 20,
+      "un": "m/s",
+      "com": "\\(v = \\sqrt{2\\,g\\,h} = \\sqrt{2 \\times 10 \\times 20} = \\sqrt{400} = 20\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Um secador de 2 kW é usado 15 minutos por dia durante 30 dias. Quantos kWh ele consome?",
+      "r": 15,
+      "un": "kWh",
+      "com": "\\(2 \\times 0{,}25 \\times 30 = 15\\,\\mathrm{kWh}\\). Lembre: 15 min = 0,25 h."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "queda",
+      "cfg": {
+       "alvo": {
+        "v": 20
+       }
+      },
+      "missao": "Escolha a altura para a bola chegar ao chão a 20 m/s.",
+      "dica": "Toda a energia potencial vira cinética: \\(v = \\sqrt{2\\,g\\,h}\\).",
+      "fim": "De 20 m, a bola chega a 20 m/s. De 5 m chegava a 10 m/s: para dobrar a velocidade, a altura teve de ficar 4 vezes maior."
+     },
+     {
+      "w": "queda",
+      "cfg": {
+       "alvo": {
+        "v": 30
+       }
+      },
+      "missao": "Agora faça a bola chegar a 30 m/s.",
+      "fim": "Foram 45 m: \\(\\sqrt{2 \\times 10 \\times 45} = \\sqrt{900} = 30\\,\\mathrm{m/s}\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Qual a energia potencial de um vaso de 2 kg a 3 m do chão? (\\(g = 10\\,\\mathrm{m/s^2}\\))",
+      "r": 60,
+      "un": "J",
+      "com": "\\(E_p = m\\,g\\,h = 2 \\times 10 \\times 3 = 60\\,\\mathrm{J}\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual a energia cinética de uma bola de 0,5 kg a 4 m/s?",
+      "r": 4,
+      "un": "J",
+      "com": "\\(E_c = \\frac{0{,}5 \\times 4^2}{2} = \\frac{0{,}5 \\times 16}{2} = 4\\,\\mathrm{J}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "Quando há atrito, a energia some.",
+      "v": false,
+      "com": "Ela vira calor e som, que normalmente não aproveitamos. O total se conserva."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Que unidade aparece na conta de luz?",
+      "alts": [
+       "watt (W)",
+       "quilowatt-hora (kWh)",
+       "newton (N)",
+       "volt (V)"
+      ],
+      "c": 1,
+      "com": "A conta cobra energia, e kWh é unidade de energia (potência vezes tempo)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Da menor para a maior potência:",
+      "itens": [
+       "9 W",
+       "0,1 kW",
+       "1200 W",
+       "5,5 kW"
+      ],
+      "com": "Em watts: 9 · 100 · 1200 · 5500."
+     },
+     {
+      "tipo": "estima",
+      "q": "Chuveiro de 5,5 kW, 15 min por dia, 30 dias, a R$ 0,80 o kWh. Quantos reais no mês?",
+      "min": 0,
+      "max": 100,
+      "passo": 1,
+      "r": 33,
+      "tol": 3,
+      "un": "reais",
+      "com": "\\(5{,}5 \\times 0{,}25 \\times 30 = 41{,}25\\,\\mathrm{kWh}\\); vezes 0,80 dá 33 reais."
+     }
+    ]
+   }
   },
   {
    "t": "Calor e temperatura",
@@ -1337,7 +1934,155 @@
      "leg": "Os mesmos três estados (gelo derretendo, corpo humano e água fervendo) lidos nas escalas Celsius, Fahrenheit e Kelvin."
     }
    ],
-   "id": 105
+   "id": 105,
+   "missao": {
+    "gancho": {
+     "h": "O piso frio e o tapete",
+     "p": "De manhã, você pisa descalço no piso de cerâmica e ele parece gelado. Um passo depois, no tapete do mesmo quarto, o pé nem sente frio.",
+     "palpite": {
+      "q": "No mesmo quarto, o piso e o tapete estão…",
+      "alts": [
+       "o piso mais frio que o tapete",
+       "os dois na mesma temperatura",
+       "o tapete mais frio que o piso"
+      ],
+      "c": 1,
+      "rev": "Depois de horas no quarto, os dois estão em equilíbrio térmico, na mesma temperatura. A cerâmica é boa condutora e tira calor do seu pé depressa; o tapete é isolante e tira devagar. O que você sente é o calor saindo do pé."
+     }
+    },
+    "sabia": "O zero absoluto, cerca de −273 °C, nunca foi atingido, mas laboratórios já resfriaram átomos a menos de um milionésimo de grau acima dele.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "Quando você segura um copo gelado, o frio passa do copo para a sua mão.",
+      "v": false,
+      "com": "Quem passa é o calor, sempre do mais quente para o mais frio: da mão para o copo."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Converta 25 °C para kelvin, usando \\(T_K = T_C + 273\\).",
+      "r": 298,
+      "un": "K",
+      "com": "\\(25 + 273 = 298\\,\\mathrm{K}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "pares",
+      "q": "Ligue cada situação ao jeito como o calor viaja.",
+      "pares": [
+       [
+        "o cabo da colher esquenta na panela",
+        "condução"
+       ],
+       [
+        "o ar quente sobe no quarto",
+        "convecção"
+       ],
+       [
+        "o calor do Sol chega à Terra",
+        "radiação"
+       ]
+      ],
+      "com": "Condução passa de partícula em partícula; convecção move a matéria; radiação atravessa até o vácuo."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Quantas calorias são precisas para aquecer 200 g de água de 20 °C a 70 °C? (\\(c = 1\\,\\mathrm{cal/(g \\cdot {}^\\circ C)}\\))",
+      "r": 10000,
+      "un": "cal",
+      "com": "\\(Q = m\\,c\\,\\Delta T = 200 \\times 1 \\times 50 = 10\\,000\\,\\mathrm{cal}\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "termometro",
+      "cfg": {
+       "alvo": {
+        "F": 98.6
+       }
+      },
+      "missao": "A temperatura normal do corpo é 98,6 °F. Ache quanto isso vale em Celsius.",
+      "dica": "Fica entre 35 °C e 40 °C.",
+      "fim": "37 °C = 98,6 °F. Por isso um termômetro com 100 °F não quer dizer água fervendo."
+     },
+     {
+      "w": "termometro",
+      "cfg": {
+       "alvo": {
+        "C": -40
+       }
+      },
+      "missao": "Existe uma temperatura em que Celsius e Fahrenheit marcam o mesmo número. Ache.",
+      "dica": "É bem frio. Desça tudo.",
+      "fim": "−40 °C = −40 °F. É o único ponto em que as duas escalas se encontram."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "A água ferve ao nível do mar a quantos graus Fahrenheit?",
+      "alts": [
+       "100 °F",
+       "180 °F",
+       "212 °F",
+       "373 °F"
+      ],
+      "c": 2,
+      "com": "Na escala Fahrenheit, o gelo derrete a 32 °F e a água ferve a 212 °F."
+     },
+     {
+      "tipo": "numero",
+      "q": "Converta 50 °F para Celsius.",
+      "r": 10,
+      "un": "°C",
+      "com": "\\(\\frac{T_C}{5} = \\frac{50 - 32}{9} = 2\\), então \\(T_C = 10\\,^\\circ\\mathrm{C}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "O cobertor esquenta porque produz calor.",
+      "v": false,
+      "com": "Ele é isolante: só dificulta a saída do calor do seu corpo."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do mais frio ao mais quente:",
+      "itens": [
+       "0 K",
+       "−40 °C",
+       "0 °C",
+       "50 °F",
+       "300 K"
+      ],
+      "com": "Em Celsius: −273 · −40 · 0 · 10 · 27."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Por que o congelador fica na parte de cima da geladeira?",
+      "alts": [
+       "O ar frio desce e resfria o resto",
+       "O ar frio sobe",
+       "Só para economizar espaço",
+       "Porque o motor fica embaixo"
+      ],
+      "c": 0,
+      "com": "É convecção: o ar frio é mais denso, desce e cria uma corrente que resfria tudo."
+     },
+     {
+      "tipo": "estima",
+      "q": "Quantas quilocalorias para aquecer 1 kg de água de 20 °C a 100 °C?",
+      "min": 0,
+      "max": 200,
+      "passo": 5,
+      "r": 80,
+      "tol": 5,
+      "un": "kcal",
+      "com": "\\(1000 \\times 1 \\times 80 = 80\\,000\\,\\mathrm{cal} = 80\\,\\mathrm{kcal}\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Luz e som",
@@ -1606,7 +2351,164 @@
      "leg": "Na reflexão os dois ângulos são iguais; na refração do ar para a água o raio se aproxima da normal (50° vira cerca de 35°)."
     }
    ],
-   "id": 106
+   "id": 106,
+   "missao": {
+    "gancho": {
+     "h": "Conte depois do relâmpago",
+     "p": "Numa tempestade, você vê o clarão do relâmpago e conta: um, dois, três. Só aí vem o trovão.",
+     "palpite": {
+      "q": "A que distância caiu o raio?",
+      "alts": [
+       "Uns 100 metros",
+       "Cerca de 1 km",
+       "Uns 10 km",
+       "Bem em cima de você, porque luz e som chegam juntos"
+      ],
+      "c": 1,
+      "rev": "A luz chega quase na hora. O som anda a uns 340 m/s: em 3 s, \\(340 \\times 3 \\approx 1000\\,\\mathrm{m}\\). Cada 3 segundos de espera equivalem a cerca de 1 km."
+     }
+    },
+    "sabia": "A luz do Sol leva cerca de 8 minutos e 20 segundos para chegar até a Terra.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Uma onda tem comprimento de 2 m e frequência de 5 Hz. Qual a velocidade dela? (\\(v = \\lambda\\,f\\))",
+      "r": 10,
+      "un": "m/s",
+      "com": "\\(v = 2 \\times 5 = 10\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "vf",
+      "q": "No espaço, uma explosão faria um barulho enorme.",
+      "v": false,
+      "com": "Som precisa de um meio material para vibrar. No vácuo, não se propaga."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Um raio de luz bate num espelho fazendo 30° com a normal. Com que ângulo ele volta?",
+      "alts": [
+       "30°",
+       "60°",
+       "90°",
+       "0°"
+      ],
+      "c": 0,
+      "com": "Na reflexão, o ângulo de saída é igual ao de chegada, ambos medidos a partir da normal."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Uma camiseta vermelha parece vermelha na luz branca porque…",
+      "alts": [
+       "ela produz luz vermelha",
+       "ela reflete o vermelho e absorve as outras cores",
+       "ela absorve só o vermelho",
+       "ela refrata a luz"
+      ],
+      "c": 1,
+      "com": "A cor que vemos é a que o objeto reflete."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "onda",
+      "cfg": {
+       "alvo": {
+        "lambda": 4
+       }
+      },
+      "missao": "Ajuste a frequência e a velocidade para a onda ter comprimento de 4 m.",
+      "dica": "\\(\\lambda = v / f\\). Com 8 m/s, que frequência dá 4 m?",
+      "fim": "Vários pares funcionam: 8 m/s com 2 Hz, 10 m/s com 2,5 Hz, 20 m/s com 5 Hz."
+     },
+     {
+      "w": "onda",
+      "cfg": {
+       "alvo": {
+        "lambda": 2.5
+       }
+      },
+      "missao": "Deixe a velocidade em 10 m/s e mexa só na frequência até \\(\\lambda = 2{,}5\\,\\mathrm{m}\\).",
+      "fim": "Com 4 Hz as cristas ficam mais juntas. No mesmo meio, frequência maior é comprimento de onda menor."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Você grita diante de um paredão e ouve o eco 2 s depois. A que distância está o paredão? (som a 340 m/s)",
+      "r": 340,
+      "un": "m",
+      "com": "Em 2 s o som anda 680 m, mas vai e volta: o paredão está na metade, 340 m."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Um som agudo tem…",
+      "alts": [
+       "frequência alta",
+       "frequência baixa",
+       "amplitude alta",
+       "amplitude baixa"
+      ],
+      "c": 0,
+      "com": "Grave ou agudo depende da frequência. Forte ou fraco depende da amplitude."
+     },
+     {
+      "tipo": "vf",
+      "q": "A luz atravessa o vácuo.",
+      "v": true,
+      "com": "É uma onda eletromagnética e não precisa de meio. É assim que a luz do Sol chega aqui."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada onda a um uso dela.",
+      "pares": [
+       [
+        "ondas de rádio",
+        "transmitir rádio"
+       ],
+       [
+        "micro-ondas",
+        "esquentar comida"
+       ],
+       [
+        "raios X",
+        "ver ossos"
+       ],
+       [
+        "ultravioleta",
+        "queimar a pele no sol"
+       ]
+      ],
+      "com": "Todas são ondas eletromagnéticas, como a luz, com frequências diferentes."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Da menor para a maior frequência, na luz visível:",
+      "itens": [
+       "vermelho",
+       "laranja",
+       "amarelo",
+       "verde",
+       "violeta"
+      ],
+      "com": "O vermelho tem a menor frequência; o violeta, a maior."
+     },
+     {
+      "tipo": "estima",
+      "q": "O ouvido humano escuta até mais ou menos quantos hertz?",
+      "min": 0,
+      "max": 50000,
+      "passo": 1000,
+      "r": 20000,
+      "tol": 2000,
+      "un": "Hz",
+      "com": "A faixa vai de cerca de 20 Hz a 20 000 Hz. Acima disso é ultrassom."
+     }
+    ]
+   }
   },
   {
    "t": "Eletricidade e magnetismo no dia a dia",
@@ -1872,7 +2774,157 @@
      "leg": "Circuito fechado: a bateria de 12 V empurra uma corrente de 3 A pela lâmpada de 4 Ω, que dissipa 36 W."
     }
    ],
-   "id": 107
+   "id": 107,
+   "missao": {
+    "gancho": {
+     "h": "O choquinho na maçaneta",
+     "p": "Num dia seco, você anda pelo carpete, encosta na maçaneta e leva um choquinho. A maçaneta não está ligada em nada.",
+     "palpite": {
+      "q": "De onde vem o choque?",
+      "alts": [
+       "A maçaneta tem eletricidade da tomada",
+       "Seu corpo acumulou carga pelo atrito e ela escapa de uma vez",
+       "Todo metal é eletrizado",
+       "O ar úmido carrega a maçaneta"
+      ],
+      "c": 1,
+      "rev": "Ao andar, o atrito transfere elétrons entre seus pés e o chão, e o seu corpo fica eletrizado. Ao chegar perto do metal, que é condutor, a carga pula de uma vez: é uma faísca. O raio da tempestade é o mesmo fenômeno, em escala gigante."
+     }
+    },
+    "sabia": "Um pássaro pousado num fio de alta tensão não leva choque porque seus dois pés estão no mesmo fio, praticamente na mesma tensão.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Um corpo neutro perde elétrons. Ele fica…",
+      "alts": [
+       "positivo",
+       "negativo",
+       "neutro",
+       "magnético"
+      ],
+      "c": 0,
+      "com": "Sobram mais prótons que elétrons: a carga total fica positiva."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Uma bateria de 12 V é ligada a uma resistência de 4 Ω. Qual a corrente? (\\(i = U / R\\))",
+      "r": 3,
+      "un": "A",
+      "com": "\\(i = \\frac{12}{4} = 3\\,\\mathrm{A}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Um chuveiro de 4400 W está ligado em 220 V. Qual a corrente?",
+      "r": 20,
+      "un": "A",
+      "com": "\\(P = U\\,i\\), então \\(i = \\frac{4400}{220} = 20\\,\\mathrm{A}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "Quebrando um ímã ao meio, você separa o polo norte do polo sul.",
+      "v": false,
+      "com": "Cada pedaço vira um ímã completo, com norte e sul."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "circuito",
+      "cfg": {
+       "alvo": {
+        "i": 2
+       }
+      },
+      "missao": "Ajuste a tensão e a resistência para passar uma corrente de 2 A.",
+      "dica": "Tente 12 V. Que resistência dá 2 A?",
+      "fim": "\\(i = U / R\\): 12 V com 6 Ω, ou 20 V com 10 Ω. Corrente maior, lâmpada mais forte."
+     },
+     {
+      "w": "circuito",
+      "cfg": {
+       "alvo": {
+        "i": 0.25
+       }
+      },
+      "missao": "Agora deixe a lâmpada fraquinha: corrente de 0,25 A.",
+      "fim": "Resistência alta segura a corrente: 6 V com 24 Ω dá 0,25 A."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "pares",
+      "q": "Ligue cada grandeza à unidade.",
+      "pares": [
+       [
+        "corrente",
+        "ampere (A)"
+       ],
+       [
+        "tensão",
+        "volt (V)"
+       ],
+       [
+        "resistência",
+        "ohm (Ω)"
+       ],
+       [
+        "potência",
+        "watt (W)"
+       ]
+      ],
+      "com": "Tensão empurra, corrente é o fluxo, resistência dificulta, potência é energia por segundo."
+     },
+     {
+      "tipo": "vf",
+      "q": "O disjuntor serve para economizar energia.",
+      "v": false,
+      "com": "Ele desliga quando a corrente passa do limite, para proteger os fios de superaquecer."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um aparelho de 1100 W ligado em 220 V puxa quanta corrente?",
+      "r": 5,
+      "un": "A",
+      "com": "\\(i = \\frac{1100}{220} = 5\\,\\mathrm{A}\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Dois polos de ímã iguais…",
+      "alts": [
+       "se atraem",
+       "se repelem",
+       "não fazem força um no outro"
+      ],
+      "c": 1,
+      "com": "Norte com norte, ou sul com sul, se repelem. Polos diferentes se atraem."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Da menor para a maior tensão:",
+      "itens": [
+       "pilha comum",
+       "bateria de carro",
+       "tomada de 127 V",
+       "tomada de 220 V"
+      ],
+      "com": "1,5 V · 12 V · 127 V · 220 V."
+     },
+     {
+      "tipo": "estima",
+      "q": "Uma pilha comum tem quantos volts?",
+      "min": 0,
+      "max": 12,
+      "passo": 0.5,
+      "r": 1.5,
+      "tol": 0.5,
+      "un": "V",
+      "com": "As pilhas comuns têm 1,5 V; a bateria do carro, 12 V."
+     }
+    ]
+   }
   }
  ]
 }

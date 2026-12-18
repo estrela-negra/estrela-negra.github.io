@@ -266,7 +266,148 @@
    ],
    "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulos de introdução à Cinemática e velocidade escalar média.",
    "video": "",
-   "id": 108
+   "id": 108,
+   "missao": {
+    "gancho": {
+     "h": "Metade devagar, metade rápido",
+     "p": "Você vai de bicicleta até a casa de um amigo. Na primeira metade do caminho, numa subida, faz 10 km/h. Na segunda metade, descendo, faz 30 km/h.",
+     "palpite": {
+      "q": "Qual foi a sua velocidade média no caminho todo?",
+      "alts": [
+       "20 km/h",
+       "15 km/h",
+       "40 km/h",
+       "25 km/h"
+      ],
+      "c": 1,
+      "rev": "Se cada metade tem 15 km, a subida leva 1,5 h e a descida, 0,5 h. São 30 km em 2 h: 15 km/h. Você passa mais tempo no trecho lento, então a média puxa para ele. A média simples, 20 km/h, engana."
+     }
+    },
+    "sabia": "O guepardo, o animal terrestre mais rápido, passa de 90 km/h, mas só aguenta esse ritmo por poucos segundos.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Você está sentado num trem a 80 km/h. Qual a sua velocidade em relação ao trem?",
+      "alts": [
+       "80 km/h",
+       "zero",
+       "160 km/h",
+       "depende do vento"
+      ],
+      "c": 1,
+      "com": "Em relação ao trem, sua posição não muda: você está em repouso. Em relação aos trilhos, está a 80 km/h."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Um carro sai do km 120 e para no km 75. Qual foi o deslocamento?",
+      "r": -45,
+      "un": "km",
+      "com": "\\(\\Delta s = 75 - 120 = -45\\,\\mathrm{km}\\). O sinal negativo indica que ele andou no sentido em que os marcos diminuem."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Converta 108 km/h para m/s.",
+      "r": 30,
+      "un": "m/s",
+      "com": "\\(108 \\div 3{,}6 = 30\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Uma viagem de 180 km: 1,5 h dirigindo, 30 min parado para lanchar e mais 1 h dirigindo. Qual a velocidade média?",
+      "r": 60,
+      "un": "km/h",
+      "com": "O tempo total é 3 h, parada incluída: \\(180 \\div 3 = 60\\,\\mathrm{km/h}\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -40,
+       "max": 40,
+       "passo": 5,
+       "marcas": 10,
+       "alvo": -15,
+       "ini": 20,
+       "un": " km"
+      },
+      "missao": "Um carro sai do km 20 e tem deslocamento de −35 km. Leve o ponto até onde ele chegou.",
+      "dica": "\\(s = s_0 + \\Delta s = 20 + (-35)\\).",
+      "fim": "Ele parou no km −15: do outro lado da origem. Posição negativa só quer dizer o lado em que os números diminuem."
+     },
+     {
+      "w": "movimento",
+      "cfg": {
+       "alvo": {
+        "s": 100,
+        "t": 4
+       }
+      },
+      "missao": "Escolha a velocidade para o carro cobrir 100 m em 4 s.",
+      "fim": "\\(v_m = \\frac{100}{4} = 25\\,\\mathrm{m/s}\\), que são 90 km/h."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "vf",
+      "q": "A velocidade média de uma viagem é a média das velocidades dos trechos.",
+      "v": false,
+      "com": "É sempre deslocamento total dividido por tempo total."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(15\\,\\mathrm{m/s}\\) são quantos km/h?",
+      "r": 54,
+      "un": "km/h",
+      "com": "\\(15 \\times 3{,}6 = 54\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Numa volta completa numa pista de 400 m, a distância percorrida e o deslocamento são:",
+      "alts": [
+       "400 m e 400 m",
+       "400 m e 0",
+       "0 e 400 m",
+       "0 e 0"
+      ],
+      "c": 1,
+      "com": "Distância conta o caminho; deslocamento compara chegada e partida, que coincidem."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do mais lento ao mais rápido:",
+      "itens": [
+       "10 m/s",
+       "40 km/h",
+       "15 m/s",
+       "60 km/h"
+      ],
+      "com": "Em km/h: 36 · 40 · 54 · 60."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um corredor percorre 1,2 km em 2 min. Velocidade média em m/s?",
+      "r": 10,
+      "un": "m/s",
+      "com": "1200 m em 120 s: \\(1200 \\div 120 = 10\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Uma caminhada de 6 km a 4 km/h leva quantas horas?",
+      "min": 0,
+      "max": 5,
+      "passo": 0.25,
+      "r": 1.5,
+      "tol": 0.25,
+      "un": "h",
+      "com": "\\(\\Delta t = \\frac{6}{4} = 1{,}5\\,\\mathrm{h}\\), ou 1 h 30 min."
+     }
+    ]
+   }
   },
   {
    "t": "Movimento uniforme",
@@ -532,7 +673,165 @@
    ],
    "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre movimento uniforme.",
    "video": "",
-   "id": 109
+   "id": 109,
+   "missao": {
+    "gancho": {
+     "h": "O trem e a ponte",
+     "p": "Um trem de 150 m anda a 20 m/s (72 km/h) e vai atravessar uma ponte de 250 m.",
+     "palpite": {
+      "q": "Quanto tempo vai da entrada da locomotiva até o último vagão sair da ponte?",
+      "alts": [
+       "12,5 s",
+       "20 s",
+       "7,5 s",
+       "400 s"
+      ],
+      "c": 1,
+      "rev": "Acompanhe a frente da locomotiva: ela precisa andar a ponte inteira e mais o comprimento do trem, \\(250 + 150 = 400\\,\\mathrm{m}\\). \\(400 \\div 20 = 20\\,\\mathrm{s}\\). Os 12,5 s esquecem o próprio trem."
+     }
+    },
+    "sabia": "A luz percorre cerca de 300 mil quilômetros por segundo: em 1 s, daria mais de 7 voltas na Terra.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "No movimento uniforme, a velocidade média é igual à velocidade em cada instante.",
+      "v": true,
+      "com": "Se a velocidade não muda, a média e a de cada instante coincidem."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "\\(s = 20 + 5t\\) (SI). Em que instante o corpo passa por 60 m?",
+      "r": 8,
+      "un": "s",
+      "com": "\\(60 = 20 + 5t\\), então \\(5t = 40\\) e \\(t = 8\\,\\mathrm{s}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "A parte de \\(s = 0\\) a 15 m/s. B parte de \\(s = 200\\,\\mathrm{m}\\) a 5 m/s, no sentido contrário. Em que instante se encontram?",
+      "r": 10,
+      "un": "s",
+      "com": "\\(15t = 200 - 5t\\), então \\(20t = 200\\) e \\(t = 10\\,\\mathrm{s}\\), em \\(s = 150\\,\\mathrm{m}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Um caminhão de 20 m atravessa um túnel de 180 m a 10 m/s. Quanto tempo leva, do momento em que entra até sair por inteiro?",
+      "r": 20,
+      "un": "s",
+      "com": "A frente anda \\(180 + 20 = 200\\,\\mathrm{m}\\): \\(200 \\div 10 = 20\\,\\mathrm{s}\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 3,
+        "b": 2
+       },
+       "xr": [
+        0,
+        5
+       ],
+       "yr": [
+        -5,
+        20
+       ]
+      },
+      "missao": "Monte o gráfico de \\(s = 2 + 3t\\): a é a velocidade e b é a posição inicial.",
+      "dica": "Em t = 0 a reta passa em 2; a cada segundo sobe 3.",
+      "fim": "No MU, o gráfico \\(s \\times t\\) é uma reta. Quanto mais inclinada, mais rápido."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": -2,
+        "b": 5
+       },
+       "xr": [
+        0,
+        5
+       ],
+       "yr": [
+        -5,
+        20
+       ]
+      },
+      "missao": "Agora um movimento retrógrado: \\(s = 5 - 2t\\).",
+      "fim": "Inclinação negativa: a posição diminui. Em t = 2,5 s o corpo passa pela origem."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Em \\(s = 50 - 4t\\) (SI), o movimento é…",
+      "alts": [
+       "progressivo",
+       "retrógrado",
+       "acelerado",
+       "parado"
+      ],
+      "c": 1,
+      "com": "Velocidade negativa: o corpo anda no sentido em que as posições diminuem."
+     },
+     {
+      "tipo": "numero",
+      "q": "A anda a 25 m/s e B, 100 m à frente, a 15 m/s, no mesmo sentido. Em quanto tempo A alcança B?",
+      "r": 10,
+      "un": "s",
+      "com": "A diferença diminui \\(25 - 15 = 10\\,\\mathrm{m}\\) por segundo: \\(100 \\div 10 = 10\\,\\mathrm{s}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "No MU, velocidade negativa significa que o corpo está freando.",
+      "v": false,
+      "com": "No MU a velocidade é constante. O sinal só indica o sentido."
+     },
+     {
+      "tipo": "numero",
+      "q": "\\(s = -10 + 2t\\) (SI). Qual a posição em \\(t = 15\\,\\mathrm{s}\\)?",
+      "r": 20,
+      "un": "m",
+      "com": "\\(s = -10 + 30 = 20\\,\\mathrm{m}\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Na função \\(s = s_0 + v\\,t\\), ligue cada letra ao significado.",
+      "pares": [
+       [
+        "\\(s_0\\)",
+        "posição no instante zero"
+       ],
+       [
+        "\\(v\\)",
+        "velocidade"
+       ],
+       [
+        "\\(t\\)",
+        "instante"
+       ]
+      ],
+      "com": "Com ela você acha onde o corpo está e quando ele passa por um ponto."
+     },
+     {
+      "tipo": "estima",
+      "q": "O som anda a 340 m/s. Quanto tempo leva para percorrer 1 km?",
+      "min": 0,
+      "max": 10,
+      "passo": 0.1,
+      "r": 2.9,
+      "tol": 0.2,
+      "un": "s",
+      "com": "\\(1000 \\div 340 \\approx 2{,}9\\,\\mathrm{s}\\). Por isso dá para estimar a distância de um raio contando os segundos."
+     }
+    ]
+   }
   },
   {
    "t": "Movimento uniformemente variado",
@@ -808,7 +1107,178 @@
    ],
    "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre movimento uniformemente variado.",
    "video": "",
-   "id": 110
+   "id": 110,
+   "missao": {
+    "gancho": {
+     "h": "Um segundo olhando o celular",
+     "p": "A 108 km/h (30 m/s), um motorista atento leva 1 s para reagir e pisar no freio. Outro, distraído com o celular, leva 2 s. O freio dos dois carros é igual.",
+     "palpite": {
+      "q": "Quantos metros a mais o carro do distraído anda até parar?",
+      "alts": [
+       "Nada, o freio é o mesmo",
+       "30 m",
+       "75 m",
+       "105 m"
+      ],
+      "c": 1,
+      "rev": "Durante a reação o carro segue a 30 m/s, sem frear: cada segundo a mais são 30 m a mais. A frenagem em si é igual nos dois casos. Total: 105 m para o atento e 135 m para o distraído."
+     }
+    },
+    "sabia": "Evangelista Torricelli, que dá nome à equação, trabalhou com Galileu nos últimos meses de vida dele e depois inventou o barômetro de mercúrio.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Um carro vai de 0 a 24 m/s em 8 s. Qual a aceleração?",
+      "r": 3,
+      "un": "m/s²",
+      "com": "\\(a = \\frac{\\Delta v}{\\Delta t} = \\frac{24}{8} = 3\\,\\mathrm{m/s^2}\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Em \\(s = 5 + 2t + 3t^2\\) (SI), a aceleração é:",
+      "alts": [
+       "3 m/s²",
+       "6 m/s²",
+       "2 m/s²",
+       "5 m/s²"
+      ],
+      "c": 1,
+      "com": "O termo é \\(\\frac{a}{2}\\,t^2\\). Se \\(\\frac{a}{2} = 3\\), então \\(a = 6\\,\\mathrm{m/s^2}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Um carro a 30 m/s freia com 5 m/s² até parar. Quantos metros anda?",
+      "r": 90,
+      "un": "m",
+      "com": "\\(0 = 30^2 - 2 \\cdot 5 \\cdot \\Delta s\\), então \\(\\Delta s = \\frac{900}{10} = 90\\,\\mathrm{m}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "A 20 m/s, com 1 s de reação e frenagem de 5 m/s², qual a distância total de parada?",
+      "r": 60,
+      "un": "m",
+      "com": "Reação: \\(20 \\times 1 = 20\\,\\mathrm{m}\\). Frenagem: \\(\\frac{400}{10} = 40\\,\\mathrm{m}\\). Total: 60 m."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": -2,
+        "b": 10
+       },
+       "faixas": {
+        "a": [
+         -4,
+         4,
+         0.5
+        ],
+        "b": [
+         0,
+         20,
+         1
+        ]
+       },
+       "xr": [
+        0,
+        6
+       ],
+       "yr": [
+        -2,
+        12
+       ]
+      },
+      "missao": "Monte o gráfico \\(v = 10 - 2t\\) de um carro freando (a é a aceleração, b é \\(v_0\\)).",
+      "dica": "Começa em 10 e cai 2 a cada segundo.",
+      "fim": "A reta toca o zero em t = 5 s: o carro parou. A área do triângulo, \\(\\frac{5 \\times 10}{2} = 25\\,\\mathrm{m}\\), é a distância da frenagem."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": 1,
+        "b": 0,
+        "c": 0
+       },
+       "xr": [
+        0,
+        5
+       ],
+       "yr": [
+        0,
+        25
+       ]
+      },
+      "missao": "Uma moto parte do repouso com 2 m/s². Monte a curva \\(s = t^2\\).",
+      "dica": "\\(s = \\frac{a\\,t^2}{2}\\) com a = 2 dá \\(1 \\cdot t^2\\).",
+      "fim": "No MUV, o gráfico \\(s \\times t\\) é uma parábola: em 1 s, 1 m; em 2 s, 4 m; em 5 s, 25 m."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(v = 10 + 2t\\) (SI). Qual a velocidade em \\(t = 8\\,\\mathrm{s}\\)?",
+      "r": 26,
+      "un": "m/s",
+      "com": "\\(v = 10 + 16 = 26\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "No MUV, a velocidade média num intervalo é a média entre a velocidade inicial e a final.",
+      "v": true,
+      "com": "Vale porque a velocidade varia de forma linear com o tempo."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Com o mesmo freio, dobrar a velocidade faz a distância de frenagem…",
+      "alts": [
+       "dobrar",
+       "quadruplicar",
+       "ficar igual",
+       "cair à metade"
+      ],
+      "c": 1,
+      "com": "Por Torricelli, \\(\\Delta s = \\frac{v_0^2}{2a}\\): depende do quadrado da velocidade."
+     },
+     {
+      "tipo": "numero",
+      "q": "Uma moto parte do repouso com 4 m/s². Quantos metros anda nos primeiros 5 s?",
+      "r": 50,
+      "un": "m",
+      "com": "\\(s = \\frac{4 \\times 5^2}{2} = 50\\,\\mathrm{m}\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene uma parada de emergência:",
+      "itens": [
+       "o obstáculo aparece",
+       "o motorista reage (carro ainda em MU)",
+       "o pé chega ao freio",
+       "frenagem (MUV retardado)",
+       "o carro para"
+      ],
+      "com": "O trecho de reação é uniforme; só depois começa a desaceleração."
+     },
+     {
+      "tipo": "estima",
+      "q": "A 72 km/h, freando com 5 m/s², quantos metros até parar (sem contar a reação)?",
+      "min": 0,
+      "max": 100,
+      "passo": 1,
+      "r": 40,
+      "tol": 3,
+      "un": "m",
+      "com": "72 km/h = 20 m/s: \\(\\frac{20^2}{2 \\times 5} = 40\\,\\mathrm{m}\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Gráficos do movimento",
@@ -1091,7 +1561,177 @@
    ],
    "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre gráficos do MU e do MUV.",
    "video": "",
-   "id": 111
+   "id": 111,
+   "missao": {
+    "gancho": {
+     "h": "Cruzou, alcançou?",
+     "p": "Um carro A passa a 12 m/s constantes por um carro B parado. No mesmo instante, B arranca com 2 m/s². No gráfico \\(v \\times t\\), as duas linhas se cruzam em t = 6 s.",
+     "palpite": {
+      "q": "Quando B alcança A?",
+      "alts": [
+       "Em 6 s, quando as linhas se cruzam",
+       "Em 12 s",
+       "Em 3 s",
+       "Nunca alcança"
+      ],
+      "c": 1,
+      "rev": "No cruzamento os dois têm a mesma velocidade, não a mesma posição. Igualando os deslocamentos (as áreas): \\(12t = t^2\\), então \\(t = 12\\,\\mathrm{s}\\), quando cada um andou 144 m. Em 6 s a distância entre eles é a maior."
+     }
+    },
+    "sabia": "O tacógrafo dos caminhões registra a velocidade ao longo da viagem inteira: na prática, ele grava um gráfico \\(v \\times t\\).",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "A reta de um gráfico \\(s \\times t\\) passa por (0 s, 10 m) e (4 s, 30 m). Qual a velocidade?",
+      "r": 5,
+      "un": "m/s",
+      "com": "Inclinação: \\(\\frac{30 - 10}{4 - 0} = 5\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "No \\(v \\times t\\), a velocidade sobe de 0 a 20 m/s em 4 s, em linha reta. Qual o deslocamento?",
+      "r": 40,
+      "un": "m",
+      "com": "Área do triângulo: \\(\\frac{4 \\times 20}{2} = 40\\,\\mathrm{m}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Uma aceleração de 3 m/s² age por 4 s sobre um corpo que estava a 2 m/s. Qual a velocidade final?",
+      "r": 14,
+      "un": "m/s",
+      "com": "A área do \\(a \\times t\\) é \\(3 \\times 4 = 12\\,\\mathrm{m/s}\\) de variação: \\(2 + 12 = 14\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "No gráfico \\(v \\times t\\), o ponto onde duas linhas se cruzam é o encontro dos móveis.",
+      "v": false,
+      "com": "Ali as velocidades são iguais. O encontro se acha igualando as áreas."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": -2,
+        "b": 4
+       },
+       "xr": [
+        0,
+        5
+       ],
+       "yr": [
+        -6,
+        6
+       ]
+      },
+      "missao": "Um corpo sai da posição 4 m e chega à origem em 2 s, em MU. Monte o gráfico \\(s \\times t\\).",
+      "dica": "b é a posição inicial; a é a inclinação, \\(\\frac{0 - 4}{2}\\).",
+      "fim": "\\(s = 4 - 2t\\): inclinação −2, velocidade de 2 m/s no sentido negativo."
+     },
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         0,
+         1
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         5
+        ]
+       ],
+       "lim": 5
+      },
+      "missao": "Uma tabela dá t = 0, 1, 2 s e s = 1, 3, 5 m. Marque os pontos (t, s).",
+      "dica": "O primeiro número é o tempo (eixo deitado).",
+      "fim": "Os pontos ficam alinhados: a cada segundo, 2 m a mais. É um MU com \\(v = 2\\,\\mathrm{m/s}\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Linha horizontal no gráfico \\(s \\times t\\) significa…",
+      "alts": [
+       "velocidade constante e diferente de zero",
+       "corpo parado",
+       "aceleração constante",
+       "queda livre"
+      ],
+      "c": 1,
+      "com": "A posição não muda com o tempo."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Linha horizontal no gráfico \\(v \\times t\\), acima do eixo, significa…",
+      "alts": [
+       "corpo parado",
+       "movimento uniforme",
+       "aceleração crescente",
+       "MUV"
+      ],
+      "c": 1,
+      "com": "A velocidade não muda: inclinação zero, aceleração zero."
+     },
+     {
+      "tipo": "vf",
+      "q": "No \\(v \\times t\\), a área abaixo do eixo do tempo conta como deslocamento negativo.",
+      "v": true,
+      "com": "Velocidade negativa: o corpo está voltando."
+     },
+     {
+      "tipo": "numero",
+      "q": "No \\(v \\times t\\), um retângulo de altura 8 m/s e base 5 s. Qual o deslocamento?",
+      "r": 40,
+      "un": "m",
+      "com": "\\(8 \\times 5 = 40\\,\\mathrm{m}\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada leitura de gráfico ao que ela dá.",
+      "pares": [
+       [
+        "inclinação do \\(s \\times t\\)",
+        "velocidade"
+       ],
+       [
+        "inclinação do \\(v \\times t\\)",
+        "aceleração"
+       ],
+       [
+        "área do \\(v \\times t\\)",
+        "deslocamento"
+       ],
+       [
+        "área do \\(a \\times t\\)",
+        "variação da velocidade"
+       ]
+      ],
+      "com": "Os três gráficos contam a mesma história."
+     },
+     {
+      "tipo": "estima",
+      "q": "No \\(v \\times t\\), um triângulo de base 6 s e altura 12 m/s. Qual o deslocamento?",
+      "min": 0,
+      "max": 80,
+      "passo": 1,
+      "r": 36,
+      "tol": 2,
+      "un": "m",
+      "com": "\\(\\frac{6 \\times 12}{2} = 36\\,\\mathrm{m}\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Queda livre e lançamento vertical",
@@ -1368,7 +2008,150 @@
    ],
    "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre movimento vertical no vácuo.",
    "video": "",
-   "id": 112
+   "id": 112,
+   "missao": {
+    "gancho": {
+     "h": "A bola de ferro e a bola de plástico",
+     "p": "Do segundo andar, você solta ao mesmo tempo uma bola de ferro e uma bola de plástico duro do mesmo tamanho. A de ferro é dez vezes mais pesada.",
+     "palpite": {
+      "q": "Qual chega primeiro ao chão?",
+      "alts": [
+       "A de ferro, bem antes",
+       "Chegam praticamente juntas",
+       "A de plástico"
+      ],
+      "c": 1,
+      "rev": "Sem a interferência do ar, todos os corpos caem com a mesma aceleração g. De poucos metros, o ar quase não atrapalha bolas pequenas e compactas. Em 1971, um astronauta soltou um martelo e uma pena na Lua, sem ar, e os dois chegaram juntos."
+     }
+    },
+    "sabia": "Na Lua, onde g é cerca de 1,6 m/s², uma bola lançada para cima sobe uns 6 vezes mais alto do que subiria na Terra com a mesma velocidade.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "Sem ar, uma bola de ferro cai mais rápido que uma de plástico do mesmo tamanho.",
+      "v": false,
+      "com": "A aceleração da gravidade é a mesma para todos os corpos."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Uma pedra é solta de 20 m. Quanto tempo leva para cair? (\\(g = 10\\,\\mathrm{m/s^2}\\))",
+      "r": 2,
+      "un": "s",
+      "com": "\\(20 = 5\\,t^2\\), então \\(t^2 = 4\\) e \\(t = 2\\,\\mathrm{s}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Uma bola é lançada para cima a 30 m/s. Qual a altura máxima?",
+      "r": 45,
+      "un": "m",
+      "com": "\\(H = \\frac{v_0^2}{2g} = \\frac{900}{20} = 45\\,\\mathrm{m}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "No ponto mais alto, a bola tem…",
+      "alts": [
+       "velocidade zero e aceleração zero",
+       "velocidade zero e aceleração g para baixo",
+       "velocidade g e aceleração zero",
+       "velocidade máxima"
+      ],
+      "c": 1,
+      "com": "Se a aceleração fosse zero lá em cima, a bola ficaria parada no ar."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "De uma sacada a 15 m do chão, uma bola é lançada para cima a 10 m/s. Em quanto tempo chega ao chão?",
+      "r": 3,
+      "un": "s",
+      "com": "Eixo para cima, chão em −15 m: \\(-15 = 10t - 5t^2\\), ou \\(t^2 - 2t - 3 = 0\\). A raiz positiva é \\(t = 3\\,\\mathrm{s}\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "queda",
+      "cfg": {
+       "alvo": {
+        "v": 20
+       }
+      },
+      "missao": "De que altura a pedra precisa cair para chegar ao chão a 20 m/s?",
+      "dica": "\\(v^2 = 2\\,g\\,h\\).",
+      "fim": "20 m: \\(400 = 20 \\times 20\\). Ela leva 2 s para cair."
+     },
+     {
+      "w": "queda",
+      "cfg": {
+       "alvo": {
+        "v": 40
+       },
+       "hmax": 80
+      },
+      "missao": "Agora faça a pedra chegar a 40 m/s, o dobro.",
+      "fim": "Precisou de 80 m, 4 vezes mais altura: a velocidade de chegada cresce com a raiz da altura."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Quantos metros um corpo cai nos primeiros 3 s, partindo do repouso? (\\(g = 10\\,\\mathrm{m/s^2}\\))",
+      "r": 45,
+      "un": "m",
+      "com": "\\(h = 5\\,t^2 = 5 \\times 9 = 45\\,\\mathrm{m}\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene o quanto o corpo cai em cada segundo, do 1º ao 4º:",
+      "itens": [
+       "5 m",
+       "15 m",
+       "25 m",
+       "35 m"
+      ],
+      "com": "Os ímpares vezes 5: a regra que Galileu encontrou."
+     },
+     {
+      "tipo": "vf",
+      "q": "Lançada para cima a 20 m/s, sem ar, a bola volta à mão também a 20 m/s.",
+      "v": true,
+      "com": "Sem ar, a subida e a descida são simétricas."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Quanto tempo sobe uma bola lançada para cima a 25 m/s?",
+      "alts": [
+       "2,5 s",
+       "5 s",
+       "25 s",
+       "1,25 s"
+      ],
+      "c": 0,
+      "com": "\\(t_s = \\frac{v_0}{g} = \\frac{25}{10} = 2{,}5\\,\\mathrm{s}\\). O voo inteiro dura 5 s."
+     },
+     {
+      "tipo": "numero",
+      "q": "Uma pedra cai durante 3 s. Com que velocidade chega, em km/h?",
+      "r": 108,
+      "un": "km/h",
+      "com": "\\(v = 10 \\times 3 = 30\\,\\mathrm{m/s}\\), e \\(30 \\times 3{,}6 = 108\\,\\mathrm{km/h}\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Do alto de um prédio de 80 m, quanto tempo uma pedra leva para cair?",
+      "min": 0,
+      "max": 10,
+      "passo": 0.5,
+      "r": 4,
+      "tol": 0.5,
+      "un": "s",
+      "com": "\\(80 = 5\\,t^2\\), então \\(t = 4\\,\\mathrm{s}\\)."
+     }
+    ]
+   }
   },
   {
    "t": "Lançamento oblíquo e movimento circular",
@@ -1649,7 +2432,158 @@
    ],
    "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulos sobre lançamentos e movimento circular uniforme.",
    "video": "",
-   "id": 113
+   "id": 113,
+   "missao": {
+    "gancho": {
+     "h": "O chute mais longo",
+     "p": "Num campo plano e sem vento, você chuta a bola sempre com a mesma força, só mudando o ângulo com o chão.",
+     "palpite": {
+      "q": "Com que ângulo a bola vai mais longe?",
+      "alts": [
+       "30°",
+       "45°",
+       "60°",
+       "Quase 90°, bem para cima"
+      ],
+      "c": 1,
+      "rev": "O alcance é \\(A = \\frac{v_0^2 \\operatorname{sen} 2\\theta}{g}\\), máximo quando \\(2\\theta = 90^\\circ\\). Ângulo baixo voa pouco tempo; ângulo alto anda pouco na horizontal. 30° e 60° dão o mesmo alcance. Na vida real, o ar muda um pouco essa conta."
+     }
+    },
+    "sabia": "No equador, um ponto da superfície da Terra gira a cerca de 1670 km/h, dando uma volta a cada dia.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Na beira de uma mesa, uma bola é solta e outra é empurrada para a frente no mesmo instante. Qual chega primeiro ao chão?",
+      "alts": [
+       "a solta",
+       "a empurrada",
+       "chegam juntas"
+      ],
+      "c": 2,
+      "com": "Na vertical, as duas partem do repouso e caem com g. O movimento horizontal não interfere."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Um projétil sai a 20 m/s, a 30° do chão. Qual a altura máxima? (\\(g = 10\\,\\mathrm{m/s^2}\\))",
+      "r": 5,
+      "un": "m",
+      "com": "\\(v_y = 20 \\times 0{,}5 = 10\\,\\mathrm{m/s}\\). \\(H = \\frac{10^2}{20} = 5\\,\\mathrm{m}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Uma roda-gigante de raio 20 m dá uma volta em 60 s. Qual a velocidade da cadeira? (use \\(\\pi = 3\\))",
+      "r": 2,
+      "un": "m/s",
+      "com": "\\(v = \\frac{2\\pi R}{T} = \\frac{2 \\times 3 \\times 20}{60} = 2\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Coroa de 12 cm de raio e catraca de 4 cm. Com 1 pedalada por segundo, quantas voltas por segundo a roda traseira dá?",
+      "r": 3,
+      "un": "voltas/s",
+      "com": "\\(\\omega_1 R_1 = \\omega_2 R_2\\): \\(1 \\times 12 = f \\times 4\\), \\(f = 3\\). A roda gira junto com a catraca."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 45
+      },
+      "missao": "Leve a velocidade de lançamento a 45° e compare as componentes.",
+      "fim": "A 45°, seno e cosseno são iguais (cerca de 0,707): metade da velocidade vai para subir e metade para avançar, e o alcance é máximo."
+     },
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 60
+      },
+      "missao": "Agora 60°: veja quanto sobra para a horizontal.",
+      "fim": "\\(\\cos 60^\\circ = 0{,}5\\): só metade da velocidade avança. A bola sobe mais e vai tão longe quanto a 30°."
+     },
+     {
+      "w": "movimento",
+      "cfg": {
+       "alvo": {
+        "s": 60,
+        "t": 4
+       }
+      },
+      "missao": "Na horizontal o projétil faz MU. Ache a \\(v_x\\) para ele avançar 60 m em 4 s de voo.",
+      "fim": "\\(v_x = 15\\,\\mathrm{m/s}\\), constante do começo ao fim do voo."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "vf",
+      "q": "No ponto mais alto de um lançamento oblíquo, a velocidade é zero.",
+      "v": false,
+      "com": "Só a componente vertical zera. A horizontal continua \\(v_0\\cos\\theta\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual o alcance de um lançamento a 30 m/s e 45°? (\\(g = 10\\,\\mathrm{m/s^2}\\), \\(A = \\frac{v_0^2 \\operatorname{sen} 2\\theta}{g}\\))",
+      "r": 90,
+      "un": "m",
+      "com": "\\(\\frac{900 \\times 1}{10} = 90\\,\\mathrm{m}\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "No MCU, a velocidade é sempre…",
+      "alts": [
+       "apontada para o centro",
+       "tangente à circunferência",
+       "zero",
+       "apontada para fora"
+      ],
+      "c": 1,
+      "com": "A velocidade é tangente; é a aceleração centrípeta que aponta para o centro."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um ventilador tem período de 0,5 s. Qual a frequência?",
+      "r": 2,
+      "un": "Hz",
+      "com": "\\(f = \\frac{1}{T} = \\frac{1}{0{,}5} = 2\\,\\mathrm{Hz}\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada grandeza do MCU ao significado.",
+      "pares": [
+       [
+        "período",
+        "tempo de uma volta"
+       ],
+       [
+        "frequência",
+        "voltas por segundo"
+       ],
+       [
+        "velocidade angular",
+        "radianos por segundo"
+       ]
+      ],
+      "com": "\\(f = 1/T\\) e \\(\\omega = 2\\pi/T\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Com a mesma \\(v_0\\), ordene os ângulos de lançamento do menor para o maior tempo de voo:",
+      "itens": [
+       "15°",
+       "30°",
+       "45°",
+       "75°"
+      ],
+      "com": "\\(T = \\frac{2 v_0 \\operatorname{sen}\\theta}{g}\\): quanto maior o ângulo, mais tempo no ar."
+     }
+    ]
+   }
   }
  ]
 }
