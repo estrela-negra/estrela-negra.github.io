@@ -597,6 +597,7 @@ h.append('<div class="w"><section class="secao c"><span class="rot">Instagram</s
 h.append(cta_eq(""))
 h.append(news_secao("", "home"))
 h.append('<section class="escuro"><div class="w"><div class="metodo"><span class="rot">Como a gente checa</span><h2 class="tit">Toda frase <span>tem fonte</span></h2><div class="passos"><div><i>01</i><b>Fonte primária</b>Agências espaciais, observatórios e artigos científicos, com link em cada episódio.</div><div><i>02</i><b>Revisão independente</b>Um segundo revisor confere o roteiro frase a frase antes da gravação.</div><div><i>03</i><b>Grau de certeza</b>Consenso, evidência forte, debate ou hipótese: cada vídeo diz qual é.</div></div></div></div></section>')
+exec(open(AQUI + "/novas_astra_popup.py", encoding="utf-8").read()); h.append(astra_popup(""))  # pop-up da Astra na home (21/12/2026)
 h.append(rodape("")); open(OUT + "index.html", "w", encoding="utf-8").write("\n".join(h))
 # ------------------------------------------------------------------ episódios
 os.makedirs(OUT + "episodios")
