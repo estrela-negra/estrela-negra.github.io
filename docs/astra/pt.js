@@ -86,6 +86,7 @@
   function hojeN() { var a = ST ? ST.prog.aulas : {}, h = dia(), n = 0; for (var k in a) if (a[k] === h) n++; return n; }
   function noites() {
     var set = {}; (ST ? ST.prog.dias : []).forEach(function (d) { set[d] = 1; });
+    try { ((JSON.parse(localStorage.getItem("pt_jogo_" + (eu ? eu.uid : "anon")) || "{}").esc || {}).dias || []).forEach(function (d) { set[d] = 1; }); } catch (e) {}  // V34: dias cobertos pelo escudo de sequência
     var i = set[dia()] ? 0 : 1, n = 0; while (set[dia(antes(i))]) { n++; i++; } return n;
   }
   function total() { return ORD.reduce(function (s, c) { return s + nFeitas(c); }, 0); }
@@ -699,6 +700,7 @@
     return garanteAluno().then(function () { return db.doc("alunos_teste/" + eu.uid).update({ luz: firebase.firestore.FieldValue.increment(n), nome: nomeCurto(eu), foto: eu.photoURL || "" }); })
       .then(function () { ST.aluno.luz = (ST.aluno.luz || 0) + n; desenhaBarra(); });
   }
+  window.PT_LUZ = ganhaLuz;  // V34: exercício certo também vale luz (liga semanal)
   function aulaNome(k) { var p = k.split("-"), c = p[0], i = ki(k); return C[c] && C[c].aulas[i - 1] ? C[c].aulas[i - 1][0] : k; }
   function ultimaFeita() { var u = null, ud = ""; for (var k in ST.prog.aulas) if (ST.prog.aulas[k] >= ud) { ud = ST.prog.aulas[k]; u = k; } return u; }
   var INTERV = [0, 1, 3, 7, 15, 30];
@@ -883,7 +885,7 @@
   // ---------- Ranking
   function rankingPg() {  // 18/12 (V18): ficha "Sua posição" + pódio em tiles (ouro, roxo, azul) + tabela no estilo do Passe
     trilha([["Início", R], ["Ranking"]]);
-    main.innerHTML = '<div class="pt-topo"><div><h2>Ranking</h2><p>A turma de teste, pela luz acumulada: conteúdo concluído vale ' + LUZ_AULA + ", questão certa vale 5 e revisão de flashcards vale 10.</p></div></div><div id=\"rk\"><p class=\"vazio\">Carregando…</p></div>";
+    main.innerHTML = '<div class="pt-topo"><div><h2>Ranking</h2><p>A turma de teste, pela luz acumulada: conteúdo concluído vale ' + LUZ_AULA + ", questão certa vale 5, exercício certo vale de 2 a 5 e revisão de flashcards vale 10.</p></div></div><div id=\"rk\"><p class=\"vazio\">Carregando…</p></div>";
     db.collection("alunos_teste").orderBy("luz", "desc").limit(100).get().then(function (q) {
       var L = []; q.forEach(function (d) { var x = d.data(); L.push({ id: d.id, nome: x.nome, foto: x.foto, luz: x.luz || 0 }); });
       var pos = 0; L.forEach(function (x, i) { if (x.id === eu.uid) pos = i + 1; });
@@ -900,6 +902,7 @@
         return '<li class="' + (x.id === eu.uid ? "eu" : "") + '"><span class="rk2-pos">' + ("0" + (i + 1)).slice(-2) + '</span><span class="rk2-a">' + avatar(x.foto, x.nome) + '</span><span class="rk2-nm">' + nm(x) + '</span><span class="vbar"><i style="width:' + Math.max(2, Math.round(100 * x.luz / topo)) + '%"></i></span><span class="rk2-pts">' + fmt(x.luz) + "</span></li>";
       }).join("") + "</ol></section>";
       document.getElementById("rk").innerHTML = h;
+      try { document.dispatchEvent(new CustomEvent("pt:ranking", { detail: { L: L, eu: eu.uid } })); } catch (e2) {}  // V34: ligas semanais (jogo.js)
     }).catch(function (e) { document.getElementById("rk").innerHTML = '<p class="vazio">Ranking indisponível: ' + esc(e.message) + "</p>"; });
   }
 
@@ -1911,6 +1914,14 @@
       if (window.EN_MISSAO && EN_MISSAO.tex) EN_MISSAO.tex(document.getElementById("tr-rev"));
       document.querySelector("[data-tr=tr-rev]").onclick = function () { EN_MISSAO.treino(rv.L, { titulo: "Revisão do dia", registra: trRegistra, fim: function (r) { trGuarda("revisao", r); }, saiu: function () { var c = document.getElementById("tr-rev"); if (c) c.remove(); } }); };
     });
+    (function () {  // V34: revanche — os exercícios que você errou, por bloco
+      var er = LS().exr || {}, tot = 0, B = [];
+      blocos().forEach(function (b) { var n = 0; b.aulas.forEach(function (i) { var pf = ka(b.c, i) + "-"; for (var k in er) if (!er[k].s && k.indexOf(pf) === 0 && /^\d+$/.test(k.slice(pf.length))) n++; }); if (n) { B.push([b, n]); tot += n; } });
+      var ban = main.querySelector(".cat-ban, .dl-ban"); if (!tot || !ban) return;
+      B.sort(function (x, y) { return y[1] - x[1]; });
+      ban.insertAdjacentHTML("afterend", '<section class="rvx"><div class="rvx-t"><p class="vk">Revanche</p><h3>' + pl(tot, "exercício") + " para acertar de novo</h3><p>Você travou neles antes. Acertar na revanche paga fótons e sobe as estrelas do bloco.</p></div><div class=\"rvx-l\">"
+        + B.slice(0, 6).map(function (x) { return '<a class="rvx-b a-' + x[0].c + '" href="?b=' + x[0].k + '&errei=1"><b>' + esc(x[0].t) + "</b><small>" + pl(x[1], "exercício") + "</small></a>"; }).join("") + "</div></section>");
+    })();
     var bx_ = LS().bex || {}, nres = 0, emc_ = null; for (var kb in bx_) nres += Object.keys(bx_[kb]).length; blocos().some(function (b) { var n_ = Object.keys(bx_[b.k] || {}).length; if (n_ && n_ < b.ex) { emc_ = b; return true; } });
     resumo({ k: "Resumo da página", pose: "acao", t: nres ? "Você já resolveu " + nres + " exercícios. Mão na massa é o que fixa." : blocos().length + " blocos de exercícios, um por assunto. Escolhe um e treina.", itens: [emc_ ? "Em andamento: " + emc_.t + " (" + Object.keys(bx_[emc_.k]).length + " de " + emc_.ex + ")" : "Cada exercício tem a resolução escondida para você tentar antes.", "Depois de abrir a resolução, marca se acertou: o contador do bloco anda.", "No fim do bloco, treina com questões de múltipla escolha."] });
     var bu = document.getElementById("ex-busca"); bu.addEventListener("input", filtraEx);
@@ -1969,6 +1980,7 @@
       var ac_ = ac0, er_ = er0;
       resumo({ k: "Resumo do bloco", pose: er_ ? "pensa" : ac_ && ac_ === tot ? "comemora" : "acao", t: ac_ + er_ ? "Você acertou " + ac_ + " e travou em " + er_ + " de " + tot + "." : b.t + ": " + pl(tot, "exercício") + " em " + pl(b.aulas.length, "conteúdo") + ".", itens: [er_ ? "Volta nos que travou: o filtro \"Só os que errei\" deixa só eles na tela." : "Resolve no papel, digita a resposta e confere: você tem duas tentativas antes de ver o gabarito.", "Travou de vez? \"Rever a teoria\" abre o conteúdo daquele exercício.", b.q ? "Depois, treina com " + pl(Math.min(15, b.q), "questão", "questões") + " de múltipla escolha." : "Cada resposta conferida entra no gráfico de acertos em Meu desempenho."] });
       if (er_) main.querySelector(".bx-ban .dl-ban-ac").insertAdjacentHTML("beforeend", '<button class="vpill lin" data-bxerr>Só os que errei</button>');
+      if (QS.get("errei") && er_) setTimeout(function () { var be = main.querySelector("[data-bxerr]"); if (be && !be.classList.contains("on")) be.click(); }, 60);  // V34: veio da revanche
       main.onclick = function (ev) {
         var nf = ev.target.closest("[data-nvf]"); if (nf) { var v_ = nf.getAttribute("data-nvf"); main.querySelectorAll("[data-nvf]").forEach(function (x) { x.classList.toggle("on", x === nf); }); main.querySelectorAll(".bx-nv").forEach(function (sc) { sc.hidden = v_ !== "" && sc.getAttribute("data-nv") !== v_; if (!sc.hidden) { sc.querySelectorAll(".j-rev").forEach(function (x) { x.classList.remove("j-rev", "j-rev-on"); }); sc.classList.remove("j-rev", "j-rev-on"); sc.classList.remove("nv-in"); void sc.offsetWidth; sc.classList.add("nv-in"); } }); return; }
         var fe = ev.target.closest("[data-bxerr]"); if (fe) { var on_ = fe.classList.toggle("on"); fe.textContent = on_ ? "Mostrar todos" : "Só os que errei"; main.querySelectorAll(".bx-l .exq").forEach(function (li) { li.hidden = on_ && !li.classList.contains("errou"); }); main.querySelectorAll(".bx-aula").forEach(function (sc) { sc.hidden = on_ && !sc.querySelector(".exq.errou"); }); return; }

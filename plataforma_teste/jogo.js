@@ -56,7 +56,7 @@
   }
   function mini(id) { return '<img class="j-mini" src="' + ITM + id + '.webp" alt="" aria-hidden="true">'; }
   var TIMG = { "t-nivel": "t-nivel", "t-pega": "t-pega", "t-calc": "t-calc", "t-carto": "t-carto", "t-noct": "t-noct", "t-semana": "t-semana" };
-  var MIMG = { "d-login": "m-diario", "d-aula": "m-aula", "d-q": "m-questoes", "d-ok": "m-acerto", "d-cards": "m-cards", "w-aulas": "m-livros", "w-q": "m-provas", "w-prec": "m-acerto", "w-noites": "m-noites", "w-cards": "m-caixa" };
+  var MIMG = { "d-login": "m-diario", "d-aula": "m-aula", "d-q": "m-questoes", "d-ok": "m-acerto", "d-cards": "m-cards", "d-ex": "m-questoes", "w-ex": "m-provas", "w-aulas": "m-livros", "w-q": "m-provas", "w-prec": "m-acerto", "w-noites": "m-noites", "w-cards": "m-caixa" };
   var RIMG = { "Personagem": "r-personagem", "Título": "r-titulo", "Moldura": "r-moldura", "Fala nova": "r-fala" };
   var AREA = { fisica: "Física", matematica: "Matemática", observacao: "Astronomia" };
   var ICO = {
@@ -202,8 +202,12 @@
         var p = r[0].exists ? r[0].data() : {}, a = r[1].exists ? r[1].data() : {};
         D.luz = a.luz || 0; D.feitas = p.aulas || {}; D.aulas = Object.keys(D.feitas).length; D.dias = p.dias || [];
         var n = 0, d = new Date(); function s(x) { return x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2); }
-        if (D.dias.indexOf(s(d)) < 0) d.setDate(d.getDate() - 1);
-        while (D.dias.indexOf(s(d)) >= 0) { n++; d.setDate(d.getDate() - 1); } D.noites = n;
+        // V34: escudo de sequência. Se ontem ficou em branco e havia sequência antes, um escudo cobre o dia.
+        var jE = J(), E = jE.esc = jE.esc || { n: 0, dias: [] }, on_ = new Date(), an_ = new Date(); on_.setDate(on_.getDate() - 1); an_.setDate(an_.getDate() - 2);
+        var tem_ = function (x) { return D.dias.indexOf(x) >= 0 || E.dias.indexOf(x) >= 0; };
+        if (E.n > 0 && !tem_(s(on_)) && tem_(s(an_))) { E.n--; E.dias.push(s(on_)); E.dias = E.dias.slice(-30); E.aviso = s(on_); salvaJ(jE); }
+        if (!tem_(s(d))) d.setDate(d.getDate() - 1);
+        while (tem_(s(d))) { n++; d.setDate(d.getDate() - 1); } D.noites = n;
         try { var o = JSON.parse(localStorage.getItem("pt_" + U.uid) || "{}"), q = 0, ok2 = 0; for (var k in (o.resp || {})) { q += o.resp[k][0]; ok2 += o.resp[k][1]; } D.prec = q ? Math.round(100 * ok2 / q) : null; D.cards = Object.keys(o.cards || {}).length; } catch (e) {}
       });
     });
@@ -549,8 +553,8 @@
 
   // ---------- missões: metas diárias e semanais (HSR "treino diário" + "semanais"), pagam fótons
   function stats() {
-    var s = { aulas: D.aulas || 0, q: 0, ok: 0, cards: D.cards || 0 };
-    try { var o = JSON.parse(localStorage.getItem("pt_" + (U ? U.uid : "demo")) || "{}"); for (var k in (o.resp || {})) { s.q += o.resp[k][0]; s.ok += o.resp[k][1]; } s.cards = Math.max(s.cards, Object.keys(o.cards || {}).length); } catch (e) {}
+    var s = { aulas: D.aulas || 0, q: 0, ok: 0, cards: D.cards || 0, ex: 0 };
+    try { var o = JSON.parse(localStorage.getItem("pt_" + (U ? U.uid : "demo")) || "{}"); for (var k in (o.resp || {})) { s.q += o.resp[k][0]; s.ok += o.resp[k][1]; } s.cards = Math.max(s.cards, Object.keys(o.cards || {}).length); s.ex = Object.keys(o.exr || {}).length; } catch (e) {}
     if (!U && window.PT_DEMO) { s.q = Math.max(s.q, D.q || 0); s.ok = Math.max(s.ok, D.ok || 0); }
     return s;
   }
@@ -559,6 +563,7 @@
     var j = J(), h = dstr(new Date()), w = segunda(new Date()), s = stats(), m = j.mis || {};
     if (m.d !== h) { m.d = h; m.b = s; m.got = []; m.bau = []; }
     if (m.w !== w) { m.w = w; m.wb = s; m.wgot = []; m.wbonus = 0; }
+    if (m.b && m.b.ex == null) m.b.ex = s.ex; if (m.wb && m.wb.ex == null) m.wb.ex = s.ex;  // V34: missões de exercícios
     m.tot = m.tot || 0; m.semOk = m.semOk || 0; j.mis = m; salvaJ(j); return j;
   }
   var MD = [
@@ -566,7 +571,8 @@
     { id: "d-aula", t: "Concluir 1 conteúdo", meta: 1, a: 200, r: 30, it: [["poeira", 1]], f: function (s, b) { return s.aulas - b.aulas; } },
     { id: "d-q", t: "Responder 10 questões", meta: 10, a: 100, r: 20, f: function (s, b) { return s.q - b.q; } },
     { id: "d-ok", t: "Acertar 6 questões", meta: 6, a: 100, r: 20, f: function (s, b) { return s.ok - b.ok; } },
-    { id: "d-cards", t: "Estudar 10 flashcards", meta: 10, a: 100, r: 15, f: function (s, b) { return s.cards - b.cards; } }
+    { id: "d-cards", t: "Estudar 10 flashcards", meta: 10, a: 100, r: 15, f: function (s, b) { return s.cards - b.cards; } },
+    { id: "d-ex", t: "Resolver 8 exercícios", meta: 8, a: 100, r: 25, f: function (s, b) { return (s.ex || 0) - (b.ex || 0); } }
   ];
   var BAU = [[100, 10], [200, 15], [300, 20], [400, 25], [500, 60]];
   var MW = [
@@ -574,9 +580,10 @@
     { id: "w-q", t: "Responder 50 questões", meta: 50, r: 60, it: [["frag", 1]], f: function (s, b) { return s.q - b.q; } },
     { id: "w-prec", t: "Acertar 70% em pelo menos 30 questões", meta: 30, r: 80, f: function (s, b) { var q = s.q - b.q, ok = s.ok - b.ok; return q && ok / q >= 0.7 ? q : Math.min(q, 29); } },
     { id: "w-noites", t: "Estudar em 3 dias diferentes", meta: 3, r: 60, it: [["ampulheta", 1]], f: function (s, b, j, m) { return (D.dias || []).filter(function (d) { return d >= m.w; }).length; } },
-    { id: "w-cards", t: "Estudar 40 flashcards", meta: 40, r: 50, f: function (s, b) { return s.cards - b.cards; } }
+    { id: "w-cards", t: "Estudar 40 flashcards", meta: 40, r: 50, f: function (s, b) { return s.cards - b.cards; } },
+    { id: "w-ex", t: "Resolver 40 exercícios", meta: 40, r: 70, it: [["poeira", 1]], f: function (s, b) { return (s.ex || 0) - (b.ex || 0); } }
   ];
-  var WBONUS = 150;
+  var WBONUS = 150, ESC_P = 150;
   function misEstado() {
     var j = misJ(), m = j.mis, s = stats();
     var d = MD.map(function (x) { var v = Math.max(0, x.f(s, m.b, j, m)); return { x: x, v: Math.min(v, x.meta), ok: v >= x.meta, got: m.got.indexOf(x.id) >= 0 }; });
@@ -595,7 +602,7 @@
       var x = i.x, pc = Math.round(100 * i.v / x.meta);
       return '<li class="jmi' + (i.got ? " got" : i.ok ? " pronta" : "") + '">' + item(MIMG[x.id] || "m-aula", { r: sem ? 4 : 3, st: 0, cls: "jmi-ic" }) + '<div class="jmi-t"><b>' + esc(x.t) + '</b><span class="j-bar"><i style="width:' + pc + '%"></i></span><small>' + i.v + " / " + x.meta + "</small></div>"
         + '<div class="jmi-r">' + (sem ? "" : '<span class="jmi-a">+' + x.a + "<em>atividade</em></span>") + '<span class="jmi-f"><i class="j-po"></i>' + x.r + "</span>" + (x.it || []).map(function (q) { return '<span class="jmi-f jmi-it" title="' + esc(INV[q[0]].n) + '">' + mini(imgInv(q[0])) + "×" + q[1] + "</span>"; }).join("") + "</div>"
-        + (i.got ? '<span class="jmi-b feito">Recebido</span>' : i.ok ? '<button class="jmi-b" data-jmr="' + x.id + '">Receber</button>' : '<a class="jmi-b ir" href="' + R + (x.id.indexOf("cards") >= 0 ? "flashcards/" : x.id.indexOf("aula") >= 0 ? "trilhas/" : x.id === "d-login" ? "" : x.id === "w-noites" ? "trilhas/" : "questoes/") + '">Ir</a>') + "</li>";
+        + (i.got ? '<span class="jmi-b feito">Recebido</span>' : i.ok ? '<button class="jmi-b" data-jmr="' + x.id + '">Receber</button>' : '<a class="jmi-b ir" href="' + R + (/-ex$/.test(x.id) ? "exercicios/" : x.id.indexOf("cards") >= 0 ? "flashcards/" : x.id.indexOf("aula") >= 0 ? "trilhas/" : x.id === "d-login" ? "" : x.id === "w-noites" ? "trilhas/" : "questoes/") + '">Ir</a>') + "</li>";
     }
     function desenha() {
       var e = misEstado(), mm = e.m;
@@ -603,13 +610,15 @@
         + '<nav class="j-fil"><button data-jma="d" class="' + (aba === "d" ? "on" : "") + '">Diárias</button><button data-jma="w" class="' + (aba === "w" ? "on" : "") + '">Semanais</button></nav>';
       var corpo;
       if (aba === "d") {
-        corpo = '<div class="jm-cx"><div class="jm-atv"><div class="jm-atv-h"><p class="jf-tag">Atividade de hoje</p><b>' + e.atv + "<small>/500</small></b><span>Renova em " + falta() + '</span></div><div class="jm-trilho"><i style="width:' + Math.min(100, e.atv / 5) + '%"></i>'
+        corpo = '<div class="jm-cx"><div class="jm-atv"><div class="jm-atv-h"><p class="jf-tag">Atividade de hoje</p><b>' + Math.min(500, e.atv) + "<small>/500</small></b><span>Renova em " + falta() + '</span></div><div class="jm-trilho"><i style="width:' + Math.min(100, e.atv / 5) + '%"></i>'
           + BAU.map(function (b) { var ok = e.atv >= b[0], got = mm.bau.indexOf(b[0]) >= 0; return '<button class="jm-bau' + (got ? " got" : ok ? " pronto" : "") + '" style="left:' + b[0] / 5 + '%" ' + (ok && !got ? 'data-jmb="' + b[0] + '"' : "disabled") + '><img class="jm-bau-img" src="' + ITM + 'bau.webp" alt="" loading="lazy"><small>' + b[0] + '</small><em><i class="j-po"></i>' + (b[0] === 500 ? mini("frag") : "") + b[1] + "</em></button>"; }).join("")
-          + '</div></div><ul class="jm-lista">' + e.d.map(function (i) { return linha(i); }).join("") + "</ul></div>";
+          + '</div></div><ul class="jm-lista">' + e.d.map(function (i) { return linha(i); }).join("") + "</ul>"
+          + (function () { var E = (J().esc || { n: 0 }), n = E.n || 0, po = poeira(); return '<div class="jm-esc"><span class="jm-esc-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.500v5.500c0 4.500-3 8-7 10-4-2-7-5.500-7-10V5.500z"/><path d="M9 12l2.200 2.200L15.200 10"/></svg></span><div class="jmi-t"><b>Escudo de sequência</b><small>Faltou um dia? O escudo cobre a falta e a sua sequência de noites continua. Você tem ' + n + " de 2.</small></div>"
+            + (n >= 2 ? '<span class="jmi-b feito">Estoque cheio</span>' : po >= ESC_P ? '<button class="jmi-b" data-jesc>Comprar · <i class="j-po"></i>' + ESC_P + "</button>" : '<span class="jmi-b feito"><i class="j-po"></i>' + ESC_P + "</span>") + "</div>"; })() + "</div>";
       } else {
         var tudo = e.w.every(function (i) { return i.got; });
         corpo = '<div class="jm-cx"><div class="jm-atv"><div class="jm-atv-h"><p class="jf-tag">Semana de ' + mm.w.split("-").reverse().slice(0, 2).join("/") + "</p><b>" + e.w.filter(function (i) { return i.got; }).length + "<small>/" + MW.length + '</small></b><span>Renova na segunda</span></div></div><ul class="jm-lista">' + e.w.map(function (i) { return linha(i, 1); }).join("")
-          + '<li class="jmi bonus' + (mm.wbonus ? " got" : tudo ? " pronta" : "") + '">' + item("t-semana", { r: 5, st: 0, cls: "jmi-ic" }) + '<div class="jmi-t"><b>Semana completa</b><small>Feche as 5 semanais: ' + WBONUS + ' fótons, 1 Cartão de acesso e o título exclusivo “Tripulante da semana”.</small></div><div class="jmi-r"><span class="jmi-f"><i class="j-po"></i>' + WBONUS + '</span><span class="jmi-f jmi-it">' + mini("cartao") + "×1</span></div>"
+          + '<li class="jmi bonus' + (mm.wbonus ? " got" : tudo ? " pronta" : "") + '">' + item("t-semana", { r: 5, st: 0, cls: "jmi-ic" }) + '<div class="jmi-t"><b>Semana completa</b><small>Feche as ' + MW.length + ' semanais: ' + WBONUS + ' fótons, 1 Cartão de acesso e o título exclusivo “Tripulante da semana”.</small></div><div class="jmi-r"><span class="jmi-f"><i class="j-po"></i>' + WBONUS + '</span><span class="jmi-f jmi-it">' + mini("cartao") + "×1</span></div>"
           + (mm.wbonus ? '<span class="jmi-b feito">Recebido</span>' : tudo ? '<button class="jmi-b" data-jmw>Receber</button>' : '<span class="jmi-b feito">Bloqueado</span>') + "</li></ul></div>";
       }
       var fala = e.pend ? "Tem recompensa esperando por você. Pega antes que o dia vire!" : aba === "d" ? "Missão diária é treino curto: um conteúdo e dez questões já mudam o dia." : "As semanais pagam melhor. Três noites de estudo e a semana está garantida.";
@@ -617,11 +626,12 @@
     }
     desenha(); document.body.appendChild(m); document.body.classList.add("j-trava");
     m.addEventListener("click", function (ev) {
-      var t = ev.target.closest("[data-jma],[data-jmr],[data-jmb],[data-jmw],[data-jx]"); if (!t || t.disabled) return;
+      var t = ev.target.closest("[data-jma],[data-jmr],[data-jmb],[data-jmw],[data-jesc],[data-jx]"); if (!t || t.disabled) return;
       var j = misJ(), mm = j.mis;
       if (t.hasAttribute("data-jma")) aba = t.getAttribute("data-jma");
       else if (t.hasAttribute("data-jmr")) { var id = t.getAttribute("data-jmr"), x = MD.concat(MW).filter(function (y) { return y.id === id; })[0]; var lst = id[0] === "d" ? mm.got : mm.wgot; if (lst.indexOf(id) < 0) { lst.push(id); mm.tot += x.r; salvaJ(j); ganha([["foton", x.r]].concat(x.it || []), "Missão cumprida"); } }
       else if (t.hasAttribute("data-jmb")) { var v = +t.getAttribute("data-jmb"); if (mm.bau.indexOf(v) < 0) { var fb_ = BAU.filter(function (b) { return b[0] === v; })[0][1]; mm.bau.push(v); mm.tot += fb_; salvaJ(j); ganha([["foton", fb_]].concat(v === 500 ? [["frag", 1]] : []), "Baú de atividade aberto"); } }
+      else if (t.hasAttribute("data-jesc")) { j.esc = j.esc || { n: 0, dias: [] }; if (j.esc.n < 2 && poeira() >= ESC_P) { j.esc.n++; j.gasto = (j.gasto || 0) + ESC_P; salvaJ(j); } }
       else if (t.hasAttribute("data-jmw")) { if (!mm.wbonus) { mm.wbonus = 1; mm.semOk = (mm.semOk || 0) + 1; mm.tot += WBONUS; salvaJ(j); ganha([["foton", WBONUS], ["cartao", 1]], "Semana completa"); } }
       else { m.remove(); document.body.classList.remove("j-trava"); atualizaAv(); return; }
       desenha(); marcaMis();
@@ -690,6 +700,7 @@
   }
 
   window.PT_MEDALHA = medalha;
+  window.PT_JG = { J: function () { return J(); }, salva: function (o) { salvaJ(o); }, fotons: function () { return poeira(); }, pronto: function () { return !!U; }, obtidos: function (l, t, sb) { obtidos(l, t, sb); } };  // V33: ponte para a camada de exercícios
 
   // ---------- V26/V27: a Lyra fica no cantinho. Fala sozinha na 1ª vez que a página abre; ao clicar nela, comenta a página (alterna fala e comentário).
   var FALAS = {"disciplinas": "Aqui ficam todas as disciplinas! Escolhe uma e a gente começa pelo primeiro conteúdo, no seu ritmo.", "disciplina": "Essa disciplina tem várias conteúdos em sequência. Vai uma de cada vez, que o conteúdo encaixa direitinho!", "aula": "Hora do conteúdo! Lê com calma, faz os exemplos e depois testa nos exercícios. Eu tô aqui do seu lado!", "exercicios": "Exercícios! Resolve no papel, digita o resultado e aperta Conferir. Você tem duas tentativas, viu?", "questoes": "Simulado é treino de prova de verdade. Respira fundo, lê o enunciado inteiro... você consegue!", "desempenho": "Aqui você vê seus acertos e erros. Errar faz parte, tá? É assim que a gente descobre o que revisar.", "ranking": "O ranking da tripulação! Cada conteúdo concluído te faz subir. E a sua medalha cresce junto!", "conquistas": "Suas conquistas! Cada uma conta um pedacinho da sua jornada. Tô muito orgulhosa de você!", "trilhas": "As trilhas montam o caminho certinho até o seu objetivo. É só seguir as estrelas!", "plano": "Vamos organizar a semana? Um plano de estudos bem feito vale mais que maratona de última hora.", "flashcards": "Flashcards! Vira o cartão, tenta lembrar antes... e repete amanhã. A memória adora repetição.", "laboratorio": "Chegamos ao laboratório! Mexe nos controles e vê a física acontecendo bem na sua frente.", "glossario": "Esqueceu uma fórmula? Tá tudo aqui, explicadinho, com o que cada letra significa.", "formulario": "O formulário junta as fórmulas do conteúdo num lugar só. Ótimo pra revisar antes da prova!", "bibliografia": "Esses são os livros que a gente usa nos conteúdos. Quer se aprofundar? Começa por aqui!", "cursos": "Esses são os cursos completos da Astra Academy. Dá uma olhada e escolhe o seu próximo desafio!", "certificado": "Você terminou! Esse certificado é todinho seu. Parabéns, tripulante!", "acesso": "Oi! Entra com a sua conta Google e vem estudar com a gente. Tem plano grátis pra começar!", "inicio": "Oiê! Eu sou a Lyra! Que bom ter você aqui na Astra Academy! A gente vai estudar física, matemática e astronomia juntinhos, e eu vou estar do seu lado em cada conteúdo. Bora começar?"}, COMENT = {"inicio": "Dica da Lyra: um conteúdo por dia já faz a sua medalha crescer rapidinho. Constância vale mais que pressa!", "disciplinas": "Se tá começando, vai de Matemática básica. É a base de tudo, até da física das estrelas!", "disciplina": "Repara na barrinha de progresso: cada conteúdo concluído acende mais um pedacinho. Bonito, né?", "aula": "Travou em alguma parte? Abre o exemplo resolvido antes de desistir. Às vezes falta só ver alguém fazendo uma vez.", "exercicios": "Errou? Tudo bem! Olha a resolução, entende onde escorregou e tenta o próximo. É assim que a gente aprende de verdade.", "questoes": "Truque de prova: lê as alternativas antes de calcular. Às vezes dá pra eliminar metade só pela unidade!", "desempenho": "O gráfico mostra onde você tá mandando bem e onde vale revisar. Começa pela disciplina com mais erros, tá?", "ranking": "Psiu... um conteúdo concluído vale quarenta de luz. Dá pra passar umas posições ainda essa semana!", "conquistas": "Tem conquista escondida por aí! Estudar à noite, acertar em sequência... vai descobrindo!", "trilhas": "Cada trilha junta as disciplinas na ordem certa. Escolhe uma e deixa que eu te guio!", "plano": "Coloca horários curtinhos e realistas. Vinte minutos todo dia rendem mais que cinco horas no domingo!", "flashcards": "Se lembrou fácil, marca que lembrou. Se demorou, marca de novo. O sistema traz o cartão de volta na hora certa!", "laboratorio": "Experimenta mudar um controle de cada vez. É assim que os cientistas descobrem o que causa o quê!", "glossario": "Toda fórmula conta uma história. Lê o que cada letra significa e ela deixa de ser decoreba!", "formulario": "Salva esse formulário. Revisar as fórmulas antes de dormir ajuda a memória a fixar!", "bibliografia": "Os livros ligados a mais conteúdos são os mais usados. Começa por eles se quiser se aprofundar!", "cursos": "Terminou um curso, ganhou certificado! E cada conteúdo ainda conta luz pro seu ranking.", "certificado": "Pode baixar e compartilhar, viu? Mostra pra todo mundo o que você conquistou!", "acesso": "Escola pública paga metade! E quem assina o plano anual economiza bastante. Vem com a gente!"}, BV_A = null, BV_T = 0, LY_N = 0;
@@ -1323,4 +1334,139 @@
 (function () {
   function foca() { var n = document.querySelector(".pt-nav"), a = n && n.querySelector("a.on"); if (!n || !a || n.scrollHeight <= n.clientHeight) return; var y = a.offsetTop - n.clientHeight / 2 + a.offsetHeight / 2; if (y > 0) n.scrollTop = y; }
   if (document.readyState === "complete") setTimeout(foca, 300); else addEventListener("load", function () { setTimeout(foca, 300); });
+})();
+
+
+/* ===================== V33 · 21/12 · exercícios que dão vontade de continuar =====================
+   Cada acerto vale fótons (mais nos difíceis), acertos seguidos viram combo, 10 exercícios fecham a meta do dia
+   e cada bloco tem 3 estrelas de maestria. Só o 1º acerto de cada exercício paga: refazer não rende de novo. */
+(function () {
+  var BASE = [4, 7, 12], META = 10, EST = [[0.4, 30], [0.75, 60], [1, 150]];
+  function G() { return window.PT_JG; }
+  function dia() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function est() { var j = G().J(), e = j.ex = j.ex || {}; e.pago = e.pago || {}; e.st = e.st || {}; e.combo = e.combo || 0; e.melhor = e.melhor || 0; if (!e.hoje || e.hoje.d !== dia()) { e.hoje = { d: dia(), n: 0, ok: 0, meta: 0 }; e.combo = 0; } return j; }
+  function mult(c) { return c >= 10 ? 3 : c >= 5 ? 2 : c >= 3 ? 1.5 : 1; }
+  function nivelDe(li) { var s = li.closest("[data-nv]"); if (s) return +s.getAttribute("data-nv") || 0; var t = ((li.querySelector(".nv") || {}).textContent || "").trim().charAt(0).toLowerCase(); return t === "d" ? 2 : t === "m" ? 1 : 0; }
+  var FL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.500 5 5.500 5 10a5 5 0 0 1-10 0c0-1.800.8-3.200 1.800-4.200.3 1.400 1 2.300 1.900 2.700C10.400 8.700 11 5.500 12 3z"/></svg>';
+  function hud() {
+    var h = document.querySelector(".vx-hud");
+    if (!h) { h = document.createElement("aside"); h.className = "vx-hud"; h.setAttribute("aria-live", "polite"); h.innerHTML = '<span class="vx-anel"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle class="vx-arc" cx="18" cy="18" r="15.5" pathLength="100"/></svg><b></b></span><span class="vx-tx"><b></b><small></small></span><span class="vx-combo">' + FL + "<i></i></span>"; document.body.appendChild(h); }
+    var e = est().ex, n = e.hoje.n, pc = Math.min(100, Math.round(100 * n / META));
+    h.querySelector(".vx-arc").style.strokeDasharray = pc + " 100"; h.querySelector(".vx-anel b").textContent = n;
+    h.querySelector(".vx-tx b").textContent = n >= META ? "Meta do dia batida" : "Meta do dia";
+    h.querySelector(".vx-tx small").textContent = n >= META ? n + " exercícios hoje" : n + " de " + META + " exercícios";
+    var c = h.querySelector(".vx-combo"); c.hidden = e.combo < 2; c.querySelector("i").textContent = "×" + e.combo; c.className = "vx-combo" + (e.combo >= 10 ? " c3" : e.combo >= 5 ? " c2" : e.combo >= 3 ? " c1" : "");
+    h.classList.toggle("ok", n >= META); visto(); return h;
+  }
+  // o anel só aparece enquanto há exercício na tela (não cobre a leitura da teoria)
+  function visto() {
+    var h = document.querySelector(".vx-hud"); if (!h) return; var L = document.querySelectorAll(".exq"), on = false, H = innerHeight;
+    for (var i = 0; i < L.length && !on; i++) { if (!L[i].offsetParent) continue; var r = L[i].getBoundingClientRect(); on = r.bottom > 80 && r.top < H - 80; }
+    h.classList.toggle("on", on);
+  }
+  var vt = 0; addEventListener("scroll", function () { if (vt) return; vt = setTimeout(function () { vt = 0; visto(); }, 160); }, { passive: true });
+  function voa(li, txt, cls) {
+    var fb = li.querySelector(".exa-fb") || li, r = fb.getBoundingClientRect(), el = document.createElement("span");
+    el.className = "vx-voa " + (cls || ""); el.innerHTML = txt; el.style.left = Math.min(innerWidth - 180, r.left + r.width - 150) + "px"; el.style.top = (r.top - 6) + "px";
+    document.body.appendChild(el); setTimeout(function () { el.remove(); }, 1700);
+  }
+  function aviso(t, sub) { var el = document.createElement("div"); el.className = "vx-aviso"; el.innerHTML = "<b>" + t + "</b>" + (sub ? "<small>" + sub + "</small>" : ""); document.body.appendChild(el); requestAnimationFrame(function () { el.classList.add("on"); }); setTimeout(function () { el.classList.remove("on"); setTimeout(function () { el.remove(); }, 500); }, 3200); }
+  // estrelas de maestria do bloco (página ?b=…)
+  function blocoK() { var m = /[?&]b=([^&]+)/.exec(location.search); return m ? decodeURIComponent(m[1]) : null; }
+  function estrelasDe(ok, tot) { var n = 0; EST.forEach(function (x) { if (tot && ok / tot >= x[0] - 1e-9) n++; }); return n; }
+  function stHtml(n) { var h = ""; for (var i = 0; i < 3; i++) h += '<i class="' + (i < n ? "on" : "") + '"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.85 5.9 6.45.9-4.700 4.550 1.150 6.450L12 17.550 6.250 20.600l1.150-6.450L2.700 9.600l6.450-.9z"/></svg></i>'; return h; }
+  function maestria(pagar) {
+    var k = blocoK(), ban = document.querySelector(".bx-ban .dl-ban-p"); if (!k || !ban) return;
+    var tot = document.querySelectorAll(".bx-l .exq").length, ok = document.querySelectorAll(".bx-l .exq.fez").length; if (!tot) return;
+    var n = estrelasDe(ok, tot), box = document.querySelector(".vx-st");
+    if (!box) { ban.insertAdjacentHTML("afterend", '<div class="vx-st"><span class="vx-st-e"></span><span class="vx-st-t"></span></div>'); box = document.querySelector(".vx-st"); }
+    var prox = EST[n], falta = prox ? Math.max(1, Math.ceil(prox[0] * tot - 1e-9) - ok) : 0;
+    box.querySelector(".vx-st-e").innerHTML = stHtml(n);
+    box.querySelector(".vx-st-t").innerHTML = n >= 3 ? "<b>Bloco dominado.</b> Todos os exercícios certos." : "<b>" + ok + " de " + tot + " certos.</b> " + (falta === 1 ? "Falta 1 acerto" : "Faltam " + falta + " acertos") + " para a " + (n + 1) + "ª estrela (+" + prox[1] + " fótons).";
+    document.querySelectorAll(".bx-nv").forEach(function (sc) { var L = sc.querySelectorAll(".exq"), F = sc.querySelectorAll(".exq.fez"); sc.classList.toggle("vx-limpo", L.length > 0 && L.length === F.length); });
+    var j = est(), tinha = j.ex.st[k] || 0;
+    if (n > tinha) {
+      j.ex.st[k] = n; var bonus = 0; for (var i = tinha; i < n; i++) bonus += EST[i][1];
+      if (pagar) { j.gFot = (j.gFot || 0) + bonus; G().salva(j); box.classList.remove("ganhou"); void box.offsetWidth; box.classList.add("ganhou"); G().obtidos([{ img: "foton", r: n >= 3 ? 5 : 4, q: bonus, n: "Fótons" }], n >= 3 ? "Bloco dominado" : n + "ª estrela do bloco", n >= 3 ? "Todos os exercícios certos. Três estrelas." : "Continue: a próxima estrela vale mais."); }
+      else G().salva(j);  // progresso antigo: registra as estrelas sem pagar de novo
+    }
+  }
+  function cartoes() {  // estrelas nos cartões do catálogo de exercícios
+    var st = est().ex.st; document.querySelectorAll("a.bl[href*='?b=']").forEach(function (a) { if (a.querySelector(".vx-mini")) return; var k = decodeURIComponent(a.getAttribute("href").split("?b=")[1] || ""), n = st[k] || 0; var alvo = a.querySelector(".dr-p"); if (alvo) alvo.insertAdjacentHTML("beforeend", '<span class="vx-mini" title="' + n + ' de 3 estrelas">' + stHtml(n) + "</span>"); });
+  }
+  function proximo(li) {  // botão para pular direto ao próximo exercício sem resposta
+    if (li.querySelector(".vx-prox")) return; var L = [].slice.call(document.querySelectorAll(".exq")), i = L.indexOf(li), nx = null;
+    for (var a = 1; a < L.length; a++) { var c = L[(i + a) % L.length]; if (!c.hidden && !c.classList.contains("fez") && !c.classList.contains("errou") && c.offsetParent) { nx = c; break; } }
+    if (!nx) return; var fb = li.querySelector(".exa-fb"); if (!fb) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "vx-prox"; b.innerHTML = 'Próximo exercício <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    b.onclick = function () { nx.scrollIntoView({ behavior: "smooth", block: "center" }); var inp = nx.querySelector(".exa input"); if (inp) setTimeout(function () { inp.focus({ preventScroll: true }); }, 450); };
+    fb.appendChild(b);
+  }
+  document.addEventListener("pt:ex", function (ev) {
+    if (!G() || !document.body.classList.contains("jogo")) return;
+    var li = ev.target, d = ev.detail || {}, k = d.k; if (!li || !li.classList || !k) return;
+    var j = est(), e = j.ex, lv = nivelDe(li), antes = e.pago[k];
+    if (antes == null) e.hoje.n++;
+    if (d.s) {
+      e.combo++; if (e.combo > e.melhor) e.melhor = e.combo;
+      if (antes !== 1) {
+        var v = Math.round(BASE[lv] * mult(e.combo) * (antes === 0 ? 0.5 : 1)); e.pago[k] = 1; e.hoje.ok++; j.gFot = (j.gFot || 0) + v; try { if (antes == null && window.PT_LUZ) window.PT_LUZ([2, 3, 5][lv]); } catch (eL) {}
+        voa(li, '<i class="j-po"></i>+' + v + " fótons" + (mult(e.combo) > 1 ? ' <em>combo ×' + e.combo + "</em>" : ""), mult(e.combo) > 1 ? "combo" : "");
+      }
+      if (e.combo === 3 || e.combo === 5 || e.combo === 10 || (e.combo > 10 && e.combo % 10 === 0)) aviso("Combo de " + e.combo + " acertos", "Cada acerto agora vale ×" + String(mult(e.combo)).replace(".", ",") + " fótons");
+    } else {
+      if (e.combo >= 3) aviso("Combo encerrado em " + e.combo, "Vê a resolução e começa outro.");
+      e.combo = 0; if (antes == null) e.pago[k] = 0;
+    }
+    var bateu = e.hoje.n >= META && !e.hoje.meta; if (bateu) { e.hoje.meta = 1; j.gFot = (j.gFot || 0) + 50; }
+    G().salva(j); var h = hud(); h.classList.remove("pulso"); void h.offsetWidth; h.classList.add("pulso");
+    if (bateu) setTimeout(function () { G().obtidos([{ img: "foton", r: 4, q: 50, n: "Fótons" }], "Meta do dia batida", META + " exercícios resolvidos hoje. Amanhã tem de novo."); }, 900);
+    setTimeout(function () { maestria(true); proximo(li); }, 60);
+  });
+  function monta() {
+    if (!G() || !document.body.classList.contains("jogo")) return false;
+    if (document.querySelector(".exq")) { hud(); maestria(false); }
+    cartoes(); return true;
+  }
+  var t0 = Date.now(), iv = setInterval(function () { monta(); if (Date.now() - t0 > 20000) clearInterval(iv); }, 700);
+})();
+
+/* ===================== V34 · 21/12 · ligas =====================
+   A luz acumulada põe cada aluno numa liga (Bronze → Estelar). O ranking mostra a sua liga, quanto falta para subir
+   e a disputa só entre quem está no mesmo patamar. Subir de liga paga fótons uma única vez. */
+(function () {
+  var LG = [["Bronze", 0, "#B98562", 0], ["Prata", 200, "#98A1B4", 100], ["Ouro", 800, "#D9A63A", 200], ["Platina", 2000, "#5FB3C6", 400], ["Estelar", 4000, "#8762F3", 800]];
+  function ligaDe(l) { var n = 0; LG.forEach(function (x, i) { if ((l || 0) >= x[1]) n = i; }); return n; }
+  function selo(i, cls) { return '<span class="lg-selo ' + (cls || "") + '" style="--lg:' + LG[i][2] + '" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 3l17 9.500v19L24 45 7 31.500v-19z"/><path class="lg-s" d="M24 13.500l3.100 6.600 7.100.9-5.200 5 1.300 7.100L24 29.700l-6.300 3.400 1.300-7.100-5.200-5 7.100-.9z"/></svg></span>'; }
+  function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function seg() { var x = new Date(); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2); }
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  window.PT_LIGA = { de: ligaDe, selo: selo, L: LG };
+  document.addEventListener("pt:ranking", function (ev) {  // espera o jogo saber quem é o aluno, senão o estado iria para a chave errada
+    var t = 0; (function vai() { if (window.PT_JG && window.PT_JG.pronto()) return desenha(ev); if (++t < 60) setTimeout(vai, 150); })();
+  });
+  function desenha(ev) {
+    var G = window.PT_JG, d = ev.detail || {}, L = d.L || [], rk = document.getElementById("rk"), lista = rk && rk.querySelector(".rk2-lista"); if (!G || !lista || rk.querySelector(".lg")) return;
+    var me = null; L.forEach(function (x) { if (x.id === d.eu) me = x; });
+    var luz = me ? me.luz : 0, n = ligaDe(luz), prox = LG[n + 1], mesma = L.filter(function (x) { return ligaDe(x.luz) === n; }), pos = me ? mesma.indexOf(me) + 1 : 0;
+    var j = G.J(), lg = j.liga = j.liga || {}, w = seg(), subiu = 0;
+    if (lg.w !== w) { lg.w = w; lg.base = luz; }
+    if (lg.max == null) lg.max = n; else if (n > lg.max) { for (var i = lg.max + 1; i <= n; i++) subiu += LG[i][3]; lg.max = n; j.gFot = (j.gFot || 0) + subiu; }
+    G.salva(j);
+    var sem = Math.max(0, luz - (lg.base || 0)), pc = prox ? Math.max(3, Math.min(100, Math.round(100 * (luz - LG[n][1]) / (prox[1] - LG[n][1])))) : 100;
+    var h = '<section class="vp lg"><div class="lg-eu">' + selo(n, "g") + '<div><p class="vk">Sua liga</p><h3>Liga ' + LG[n][0] + "</h3><p>"
+      + (pos ? pos + "º lugar entre " + (mesma.length === 1 ? "1 tripulante" : mesma.length + " tripulantes") + " desta liga. " : "Conclua um conteúdo para entrar na disputa. ")
+      + "Nesta semana você somou <b>" + fmt(sem) + " de luz</b>.</p></div></div>"
+      + '<div class="lg-prog"><span class="vbar"><i style="width:' + pc + '%"></i></span><small>' + (prox ? "Faltam <b>" + fmt(prox[1] - luz) + " de luz</b> para a Liga " + prox[0] + ", que paga " + prox[3] + " fótons na subida." : "Você está na liga mais alta da estação.") + "</small></div>"
+      + '<ol class="lg-trilho">' + LG.map(function (x, i) { return '<li class="' + (i === n ? "lg-on" : i < n ? "lg-ok" : "") + '">' + selo(i) + "<b>" + x[0] + "</b><small>" + (i ? fmt(x[1]) + " de luz" : "início") + "</small></li>"; }).join("") + "</ol></section>";
+    lista.insertAdjacentHTML("beforebegin", h);
+    var lis = lista.querySelectorAll("ol > li");
+    [].forEach.call(lis, function (li, i) { var x = L[i]; if (!x) return; var q = ligaDe(x.luz); li.setAttribute("data-lg", q); var nm = li.querySelector(".rk2-nm"); if (nm) nm.insertAdjacentHTML("beforeend", selo(q, "p")); });
+    var so = mesma.length >= 3;
+    lista.insertAdjacentHTML("afterbegin", '<nav class="lg-fil" aria-label="Filtro do ranking"><button type="button" data-lgf="1">Minha liga · ' + mesma.length + '</button><button type="button" data-lgf="0">Todas as ligas · ' + L.length + "</button></nav>");
+    function filtra(v) { [].forEach.call(lis, function (li) { li.hidden = v && +li.getAttribute("data-lg") !== n; }); [].forEach.call(lista.querySelectorAll("[data-lgf]"), function (b) { b.classList.toggle("on", (b.getAttribute("data-lgf") === "1") === !!v); }); }
+    lista.addEventListener("click", function (e) { var b = e.target.closest("[data-lgf]"); if (b) filtra(b.getAttribute("data-lgf") === "1"); });
+    filtra(so);
+    if (subiu) G.obtidos([{ img: "foton", r: n >= 4 ? 5 : 4, q: subiu, n: "Fótons" }], "Você subiu para a Liga " + LG[n][0], prox ? "A próxima é a Liga " + prox[0] + "." : "É a liga mais alta da estação.");
+  }
 })();
