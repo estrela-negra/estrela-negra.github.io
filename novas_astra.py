@@ -156,7 +156,7 @@ def pagina_astra():
              + '<div class="as-w"><div class="as-hero-t"><span class="as-logo">%s</span>' % _ax_svg("astra_horizontal", True)
              + vk("A plataforma de estudos do Estrela Negra") + '<h1>Aprenda exatas de um jeito <em>que finalmente faz sentido.</em></h1>'
              '<p class="as-sub">Matemática e física do 6º ano à faculdade, explicadas passo a passo, com exercícios que corrigem na hora e missões que dão vontade de voltar amanhã.</p>'
-             '<div class="as-cta">' + cta("gratis", "Começar grátis") + '<a class="as-pill lin" href="#planos">Ver planos</a></div>'
+             '<div class="as-cta">' + cta("gratis", "Começar grátis") + '<a class="as-pill lin" href="#planos">Ver planos</a><a class="as-pill as-aluno" href="../astra/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sou aluno</a></div>'
              '<p class="as-garante">%s Grátis para começar · planos a partir de R$ 11,58/mês</p></div></div></section>' % ok)
     h.append('<div class="as-barra"><div class="as-w"><ul>%s</ul></div></div>' % "".join('<li><b>%s</b><span>%s</span></li>' % (v, t) for v, t in (
         (N["aulas"], "aulas"), (_AX_FMT(N["ex"]), "exercícios corrigidos"), (_AX_FMT(N["q"]), "questões de simulado"), (N["disc"], "disciplinas"), ("6º ano", "até a faculdade"))))
@@ -330,6 +330,7 @@ AX_CSS = """
 .as-cena-foto{background:#E9E9EC}.as .as-cena-foto img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;filter:none}
 .as-hero-a{align-items:center!important}.as .as-hero-a img.as-hero-mk{width:112%;max-width:900px;height:auto;max-height:none;margin-right:-10%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
 @media(max-width:1000px){.as-split .as-cena-foto{height:auto!important;aspect-ratio:4/3}.as-hero-a{height:auto!important;padding:0 18px 40px}.as .as-hero-a img.as-hero-mk{width:100%;margin:0}}
+.as-hero .as-pill.as-aluno{background:rgba(185,162,255,.12);border-color:rgba(185,162,255,.35);color:#E2DAFF}.as-hero .as-pill.as-aluno:hover{background:rgba(185,162,255,.2);border-color:#B9A2FF;color:#fff;box-shadow:none}
 /* matérias */
 .as-mat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}.as-mat .as-cab{position:sticky;top:100px;margin:0}
 .as-abas{display:flex;flex-wrap:wrap;gap:6px;padding:5px;background:var(--pg);border-radius:999px;margin-bottom:20px;width:max-content;max-width:100%}
