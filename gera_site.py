@@ -592,12 +592,12 @@ if len(DADOS) > 3:
     tres = DADOS[1:4]
     h.append('<section class="cinza escuro"><div class="w"><span class="rot">Episódios</span><h2 class="tit c">Últimos <span>episódios</span></h2><a class="bt esc" href="episodios/">Ver todos</a><div class="trio">%s</div></div></section>' % "".join('<a class="ep" href="%s/"><img src="%s" alt="%s" loading="lazy"><p>%s</p><p class="s">%s · %d fontes</p></a>' % (x["sl"], x["img"], e(x["titulo"]), e(x["titulo"]), cat(x["titulo"]), len(x["fontes"])) for x in tres))
 h.append(podcast_home())
-h.append(estudos_home())
+exec(open(AQUI + "/novas_astra_popup.py", encoding="utf-8").read()); h.append(astra_home(""))  # 21/12/2026: seção da Astra no lugar de "Aprenda do começo" (/estudos/ virou a Astra)
 h.append('<div class="w"><section class="secao c"><span class="rot">Instagram</span><h2 class="tit c">Uma foto do céu <span>por dia</span></h2><p style="color:var(--mu);margin:16px 0 0">Imagens dos telescópios James Webb, Hubble e ESO, explicadas.</p><div class="fotos">%s</div><p style="margin-top:44px"><a class="bt" href="%s">Seguir @estrelanegra_p</a><a class="bt esc" style="margin-left:12px" href="fotos/">Ver as explicações</a></p></section></div>' % ("".join('<a href="fotos/"><img src="%s" alt="Foto de telescópio" loading="lazy"></a>' % x for x in IG[:5]), INSTA))
 h.append(cta_eq(""))
 h.append(news_secao("", "home"))
 h.append('<section class="escuro"><div class="w"><div class="metodo"><span class="rot">Como a gente checa</span><h2 class="tit">Toda frase <span>tem fonte</span></h2><div class="passos"><div><i>01</i><b>Fonte primária</b>Agências espaciais, observatórios e artigos científicos, com link em cada episódio.</div><div><i>02</i><b>Revisão independente</b>Um segundo revisor confere o roteiro frase a frase antes da gravação.</div><div><i>03</i><b>Grau de certeza</b>Consenso, evidência forte, debate ou hipótese: cada vídeo diz qual é.</div></div></div></div></section>')
-exec(open(AQUI + "/novas_astra_popup.py", encoding="utf-8").read()); h.append(astra_popup(""))  # pop-up da Astra na home (21/12/2026)
+h.append(astra_popup(""))  # pop-up da Astra na home (21/12/2026)
 h.append(rodape("")); open(OUT + "index.html", "w", encoding="utf-8").write("\n".join(h))
 # ------------------------------------------------------------------ episódios
 os.makedirs(OUT + "episodios")
@@ -859,6 +859,14 @@ open(OUT + "links/index.html", "w", encoding="utf-8").write("""<!doctype html><h
 <img class="av" src="../img/icone.png" alt="Estrela Negra"><h1>Estrela <span>Negra</span></h1><p class="bio">Astronomia com fonte: o que é certo, o que é debate e de onde vem cada número.</p>%s%s<small><a href="../">estrela-negra.github.io</a></small></main></body></html>""" % (URL, og_l, "".join('<a class="b%s" href="%s"><span>%s</span><b>%s</b></a>' % (" d" if dd else "", u, e(r), e(t)) for u, r, t, dd in btn), SOC))
 exec(open(AQUI + "/novas_b.py", encoding="utf-8").read())  # /ceu/, /ferramentas/, /glossario/, /perguntas/, /missoes/
 exec(open(AQUI + "/novas_c.py", encoding="utf-8").read())  # /estudos/ (01/12/2026)
+# 21/12/2026 (Bruno): "Retire a página de estudos no site. Ela virou a Astra." As páginas antigas viram redirecionamento para /plataforma/
+# (links e buscadores antigos não quebram), saem do sitemap e da busca do site.
+for _sub in ("", "fisica/", "astronomia/", "matematica/", "formulas/"):
+    if True:
+        os.makedirs(OUT + "estudos/" + _sub, exist_ok=True)
+        open(OUT + "estudos/" + _sub + "index.html", "w", encoding="utf-8").write('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Astra Academy</title><meta name="robots" content="noindex"><link rel="canonical" href="%splataforma/"><meta http-equiv="refresh" content="0;url=/plataforma/"><p><a href="/plataforma/">Os Estudos agora fazem parte da Astra Academy. Continuar</a></p></html>' % URL)
+NOVAS_URLS[:] = [u for u in NOVAS_URLS if "/estudos/" not in u]
+EST = []
 exec(open(AQUI + "/novas_e.py", encoding="utf-8").read())  # /fontes/ (02/12/2026)
 exec(open(AQUI + "/novas_f.py", encoding="utf-8").read())  # /repositorio/ (02/12/2026)
 podcast_pagina()

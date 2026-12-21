@@ -56,3 +56,44 @@ function esc(e){if(e.key==="Escape")fecha(7)}document.addEventListener("keydown"
 d.addEventListener("click",function(e){if(e.target.closest("[data-axp-x]"))fecha(7);else if(e.target.closest("[data-axp-ok]"))fecha(30)});
 var t=setTimeout(abre,5000);function rola(){if(scrollY>(document.body.scrollHeight-innerHeight)*.35)abre()}addEventListener("scroll",rola,{passive:true});
 function limpa(){clearTimeout(t);removeEventListener("scroll",rola)}})()"""
+
+# Seção da Astra na home (21/12/2026, Bruno): substitui o antigo bloco "Aprenda do começo" de /estudos/, que virou a Astra.
+def astra_home(raiz):
+    seta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    P = raiz + "astra/personagens/"
+    IT = [("Do 6º ano à faculdade", "Matemática e física em ordem de escola, do reforço ao ENEM e ao ciclo básico."),
+          ("Exercício corrigido na hora", "Teoria direta, exemplos resolvidos e simulados comentados."),
+          ("Modo gamificado", "Missões, XP, níveis, medalhas e um tripulante que estuda com você.")]
+    med = "".join('<img src="%smedalhas/md-%s.webp" alt="" loading="lazy">' % (P, m) for m in ("bronze", "prata", "ouro", "platina", "estelar"))
+    return ('<div class="w"><section class="axh"><div class="axh-t"><span class="axh-logo">%s</span><p class="axh-k"><span>Novo · a plataforma de estudos do Estrela Negra</span></p>'
+            '<h2>Exatas fazem sentido <em>quando alguém explica direito.</em></h2>'
+            '<ul class="axh-l">%s</ul>'
+            '<div class="axh-cta"><a class="axh-bt" href="%splataforma/">Conhecer a plataforma %s</a><a class="axh-ln" href="%splataforma/#planos">Ver planos</a></div>'
+            '<p class="axh-g">Grátis para começar</p></div>'
+            '<div class="axh-a"><img src="%slyra.webp" alt="Lyra, tripulante da Astra" width="689" height="1100" loading="lazy"><div class="axh-m">%s</div></div></section></div>'
+            % (_axp_logo(), "".join('<li><b>%s</b><span>%s</span></li>' % x for x in IT), raiz, seta, raiz, P, med)
+            + "<style>" + _AXH_CSS + "</style>")
+
+_AXH_CSS = """
+.axh{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:stretch;margin:24px 0;border-radius:28px;overflow:hidden;color:#F1EEE9;font-family:"Space Grotesk",system-ui,sans-serif;
+ background:radial-gradient(55% 75% at 78% 62%,rgba(122,92,240,.55),rgba(91,63,208,.14) 55%,rgba(18,16,25,0) 80%),#121019;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.axh-t{padding:72px 24px 72px 72px;display:flex;flex-direction:column;justify-content:center}
+.axh-logo svg{display:block;height:30px;width:auto}
+.axh-k{display:flex;align-items:center;gap:10px;margin:30px 0 14px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#B9A2FF}
+.axh-k:before{content:"";width:6px;height:6px;background:currentColor;transform:rotate(45deg);flex:none}
+.axh h2{margin:0;font:500 clamp(30px,3.6vw,48px)/1.06 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em;color:#F1EEE9;max-width:560px}.axh h2 em{font-style:normal;color:#B9A2FF}
+.axh-l{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:0;max-width:520px;border-top:1px solid rgba(255,255,255,.1)}
+.axh-l li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.axh-l b{font-weight:500;font-size:15.5px;color:#F1EEE9}.axh-l span{font-size:14px;line-height:1.5;color:#B5B0C5}
+.axh-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:34px}
+.axh-bt{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:15px 28px;border-radius:999px;background:#5B3FD0;color:#fff!important;font:500 15px/1 "Space Grotesk",system-ui,sans-serif;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.axh-bt svg{width:16px;height:16px}.axh-bt:hover{transform:translateY(-1px);box-shadow:0 24px 48px -18px rgba(135,98,243,.85)}
+.axh-ln{font-weight:500;font-size:15px;color:#F1EEE9!important;text-decoration:none;border-bottom:1px solid rgba(241,238,233,.4);padding-bottom:3px}.axh-ln:hover{border-color:#B9A2FF}
+.axh-g{margin:18px 0 0;font-size:13px;color:#8F89A3}
+.axh-a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:560px}
+.axh-a img{width:auto;height:92%;max-height:600px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
+.axh-m{position:absolute;bottom:36px;display:flex;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(18,16,25,.6);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px)}
+.axh-m img{width:40px;height:40px;filter:none}
+@media(max-width:900px){.axh{grid-template-columns:minmax(0,1fr)}.axh-t{padding:48px 24px 8px}.axh-a{min-height:0;height:420px}.axh-a img{height:100%}}
+@media(max-width:560px){.axh{border-radius:22px}.axh-t{padding:40px 20px 4px}.axh-l li{grid-template-columns:minmax(0,1fr);gap:4px}.axh-bt{flex:1 1 100%;justify-content:center}.axh-a{height:360px}.axh-m img{width:32px;height:32px}}
+"""

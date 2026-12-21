@@ -2,7 +2,7 @@
 # Executado por gera_site.py (exec) depois dos auxiliares: redefine o cabeçalho (menu novo) e o rodapé e cria os blocos
 # reaproveitados (céu de hoje, newsletter, quiz, glossário). As páginas em si ficam em novas_b.py.
 AE_JS = "https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"  # versão fixa
-PRONTAS = {"ceu", "ferramentas", "glossario", "estudos", "fontes"}  # páginas/blocos já publicados
+PRONTAS = {"ceu", "ferramentas", "glossario", "fontes"}  # "estudos" saiu em 21/12/2026: virou a Astra (/plataforma/)  # páginas/blocos já publicados
 if (json.load(open(AQUI + "/dados/repositorio.json", encoding="utf-8")).get("ativo") if os.path.exists(AQUI + "/dados/repositorio.json") else False) or "--repositorio" in sys.argv: PRONTAS.add("repositorio")  # novas_f.py
 _PR = lambda k: k in PRONTAS
 # chave para tirar o repositório do menu/rodapé (desligada a pedido do Bruno em 03/12/2026)
@@ -90,7 +90,7 @@ def tudo_home():
                  ("missoes", "missoes/", "Missões e eventos", "Lançamentos, eclipses e meteoros"), ("equip", "equipamentos/", "Equipamentos", "Binóculos e telescópios para começar")]),
          ("Ler e ouvir", "O que acontece no universo", [("noticias", "noticias/", "Notícias", "A astronomia do dia, com fonte"), ("jornal", "jornal/", "Jornal diário", "Todas as edições, dia a dia"),
                           ("materias", "materias/", "Matérias", "O tema de cada vídeo, aprofundado"), ("episodios", "episodios/", "Episódios", "Vídeos com transcrição e fontes"), ("podcast", "podcast/", "Podcast", "O resumo da semana em áudio")]),
-         ("Aprender", "Do começo ao avançado", [("cursos", "plataforma-teste/", "Cursos", "Matemática, física e engenharia, com exercícios"), ("estudos", "estudos/", "Estudos", "Física, astronomia e matemática do zero"),
+         ("Aprender", "Do começo ao avançado", [("cursos", "plataforma/", "Astra Academy", "Matemática e física do 6º ano à faculdade"),
                        ("ferram", "ferramentas/", "Ferramentas", "13 calculadoras: luz, Kepler, redshift"), ("glossario", "glossario/", "Glossário", "Os termos da astronomia, ilustrados")]),
          ("Pesquisar e participar", "Para ir mais fundo", [("fontes", "fontes/", "Fontes", "Os artigos e agências que a gente cita"), ("repo", "repositorio/", "Repositório", "Trabalhos acadêmicos em português"),
                                      ("discussoes", "discussoes/", "Discussões", "Pergunte e converse sobre astronomia"), ("contato", "contato/", "Contato", "Dúvidas, temas e parcerias")])]

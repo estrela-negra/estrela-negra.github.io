@@ -72,7 +72,7 @@ if _PR("ferramentas"):
             [("Referência rápida", ["constantes", "conversor"]), ("Gravitação e relatividade", ["kepler", "relatividade"]), ("Radiação e cosmologia", ["corpo-negro", "redshift"])]),
            ("curiosos", "Astronomia para todo mundo", "Brinque com <span style=\"color:var(--rx)\">o universo</span>", "Sem fórmula na frente: digite um número, role a tela e sinta as escalas.",
             [("Sistema Solar", ["escala", "peso", "idade"]), ("Luz, distância e tempo", ["luz", "viagem", "cosmico"])])]
-    chips = '<nav class="ft-chips">%s%s</nav>' % ("".join('<a href="#%s">%s <b>%d</b></a>' % (i, e(r), sum(len(ks) for _, ks in gs)) for i, r, _, _, gs in CAT), '<a href="../estudos/">Estudos: física, astronomia e matemática do começo</a>' if _PR("estudos") else "")
+    chips = '<nav class="ft-chips">%s%s</nav>' % ("".join('<a href="#%s">%s <b>%d</b></a>' % (i, e(r), sum(len(ks) for _, ks in gs)) for i, r, _, _, gs in CAT), '<a href="../plataforma/">Astra Academy: matemática e física do 6º ano à faculdade</a>' if _PR("estudos") else "")
     secs = "".join('<div class="ft-sec%s" id="%s"><span class="rot">%s</span><h2 class="tit2">%s</h2><p style="color:var(--mu);max-width:640px">%s</p>%s</div>' % (" prim" if n == 0 else "", i, e(r), h, e(p), "".join(_grp(e(gr), ks) for gr, ks in gs)) for n, (i, r, h, p, gs) in enumerate(CAT))
     assert sorted(k for _, _, _, _, gs in CAT for _, ks in gs for k in ks) == sorted(x[0] for x in FERR), "ferramenta fora do catálogo"
     pagina("ferramentas/", "Ferramentas · Estrela Negra", "Ferramentas de física e astronomia: constantes, conversor de unidades, Kepler, corpo negro, redshift e relatividade, além do Sistema Solar em escala e da viagem da luz.", og_f, "ferramentas/",
