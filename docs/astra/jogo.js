@@ -329,10 +329,36 @@
     { id: "a-rosa", c: "acc", s: "chao", n: "Rosa dos ventos", p: 350, d: "Uma rosa dos ventos de latão incrustada no chão da estação." },
     { id: "a-cristais", c: "acc", s: "chao", n: "Pedestal de ametista", p: 600, d: "Uma pedra escura cercada de cristais de ametista." },
     { id: "t-nivel", c: "tit", n: "Título do nível", p: 0 }, { id: "t-pega", c: "tit", n: "Caçador de pegadinhas", p: 250 }, { id: "t-calc", c: "tit", n: "Calculista de bordo", p: 250 },
-    { id: "t-carto", c: "tit", n: "Cartógrafo do céu", p: 250 }, { id: "t-noct", c: "tit", n: "Notívago", req: { noites: 7 }, ex: 1 }, { id: "t-semana", c: "tit", n: "Tripulante da semana", req: { sem: 1 }, ex: 1 }
+    { id: "t-carto", c: "tit", n: "Cartógrafo do céu", p: 250 }, { id: "t-noct", c: "tit", n: "Notívago", req: { noites: 7 }, ex: 1 }, { id: "t-semana", c: "tit", n: "Tripulante da semana", req: { sem: 1 }, ex: 1 },
+    // V35: títulos que só se ganham estudando (exercícios, estrelas de bloco, liga) e fechando coleções
+    { id: "t-combo", c: "tit", n: "Sequência perfeita", req: { combo: 10 }, ex: 1 }, { id: "t-estrelas", c: "tit", n: "Colecionador de estrelas", req: { st: 9 }, ex: 1 },
+    { id: "t-dominio", c: "tit", n: "Dono do bloco", req: { dom: 3 }, ex: 1 }, { id: "t-ouro", c: "tit", n: "Veterano da Liga Ouro", req: { liga: 2 }, ex: 1 },
+    { id: "t-c-obs", c: "tit", n: "Guardião do observatório", req: { col: "obs" }, ex: 1 }, { id: "t-c-sat", c: "tit", n: "Vizinho de Saturno", req: { col: "sat" }, ex: 1 },
+    { id: "t-c-lab", c: "tit", n: "Chefe do laboratório", req: { col: "lab" }, ex: 1 }, { id: "t-c-exp", c: "tit", n: "Líder de expedição", req: { col: "exp" }, ex: 1 },
+    { id: "t-c-bib", c: "tit", n: "Bibliotecário estelar", req: { col: "bib" }, ex: 1 }, { id: "t-c-via", c: "tit", n: "Navegador de longo curso", req: { col: "via" }, ex: 1 }
   ];
   var LM = {}; LOJA.forEach(function (i) { LM[i.id] = i; });
   var PAD = { roupa: "r-base", mold: "m-base", fundo: "f-conves", tit: "t-nivel" };
+  // V35: coleções. Juntar todas as peças de um tema paga fótons e libera um título exclusivo.
+  var COL = [
+    { id: "obs", n: "Observatório", d: "Tudo o que se usa numa noite de cúpula aberta.", r: 300, t: "t-c-obs", it: ["f-observatorio", "a-coruja", "a-coroa", "m-constelacao", "t-carto"] },
+    { id: "sat", n: "Sistema de Saturno", d: "Anéis por todos os lados.", r: 300, t: "t-c-sat", it: ["f-mirante", "a-aneis", "a-halo", "m-orbita"] },
+    { id: "lab", n: "Laboratório", d: "Consoles, medidas e precisão.", r: 300, t: "t-c-lab", it: ["f-laboratorio", "a-drone2", "a-relogio", "m-cristal", "t-calc"] },
+    { id: "exp", n: "Expedição", d: "Para observar longe da cidade.", r: 350, t: "t-c-exp", it: ["r-campo", "a-drone", "a-rosa", "f-jardim", "a-cristais"] },
+    { id: "bib", n: "Biblioteca", d: "Livros, mapas antigos e um gato dormindo.", r: 350, t: "t-c-bib", it: ["f-biblioteca", "a-livro", "a-gato", "m-astrolabio", "t-pega"] },
+    { id: "via", n: "Viagem longa", d: "O equipamento de quem vai mais longe.", r: 400, t: "t-c-via", it: ["r-polar", "f-ponte", "a-asas", "a-lua", "m-ouro"] }
+  ];
+  var CM = {}; COL.forEach(function (c) { CM[c.id] = c; });
+  function colN(c) { return c.it.filter(function (id) { return LM[id] && tem(LM[id]); }).length; }
+  function colDe(id) { for (var i = 0; i < COL.length; i++) if (COL[i].it.indexOf(id) >= 0) return COL[i]; return null; }
+  // oferta do dia: um item à venda com 30% de desconto, sorteado uma vez por dia entre os que o aluno ainda não tem
+  function oferta() {
+    var j = lj(), h = dstr(new Date());
+    if (!j.oferta || j.oferta.d !== h) { var L = LOJA.filter(function (i) { return i.p > 0 && !i.so && j.loja.tem.indexOf(i.id) < 0; }); var n = 0; for (var k = 0; k < h.length; k++) n = (n * 31 + h.charCodeAt(k)) % 9973; j.oferta = { d: h, id: L.length ? L[n % L.length].id : "" }; salvaJ(j); }
+    return j.oferta.id;
+  }
+  function preco(i) { return i.p && oferta() === i.id ? Math.round(i.p * 0.7 / 10) * 10 : i.p; }
+  function alvo() { var j = lj(), i = LM[j.alvo]; if (!i || !i.p || tem(i)) return null; var pr = preco(i), po = poeira(); return { id: i.id, n: i.n, p: pr, falta: Math.max(0, pr - po), pc: Math.min(100, Math.round(100 * po / pr)) }; }
   // V29: acessórios: um por encaixe (companheiro, cabeça, costas, chão); a chave de uso é "a-<encaixe>"
   var SLOT = { comp: "Companheiro", cab: "Cabeça", cos: "Costas", chao: "Chão" };
   function slotK(it) { return it.c === "acc" ? "a-" + it.s : it.c; }
@@ -346,8 +372,12 @@
     if (!j.v12) { var dv = 0; j.loja.tem = (j.loja.tem || []).filter(function (id) { var v = { "p-estudo": 350, "p-acao": 700 }[id]; if (v) { dv += v; return false; } return true; }); delete j.loja.eq.pose; j.gasto = (j.gasto || 0) - dv; j.v12 = 1; if (dv) j.devolvido = (j.devolvido || 0) + dv; salvaJ(j); }
     return j;
   }
-  function reqOk(i) { var r = i.req; if (!r) return true; return (!r.lv || nivel(D.luz) >= r.lv) && (!r.noites || (D.noites || 0) >= r.noites) && (!r.sem || ((J().mis || {}).semOk || 0) >= r.sem); }
-  function reqTxt(i) { var r = i.req || {}; return r.lv ? "Nível " + r.lv : r.noites ? r.noites + " noites seguidas" : r.sem ? "1 semana completa de missões" : ""; }
+  function reqOk(i) { var r = i.req; if (!r) return true; return (!r.lv || nivel(D.luz) >= r.lv) && (!r.noites || (D.noites || 0) >= r.noites) && (!r.sem || ((J().mis || {}).semOk || 0) >= r.sem) && reqV35(r); }
+  function reqV35(r) {
+    if (!r.combo && !r.st && !r.dom && r.liga == null && !r.col) return true; var j = J(), e = j.ex || {}, st = e.st || {}, tot = 0, dom = 0; for (var k in st) { tot += st[k]; if (st[k] >= 3) dom++; }
+    return (!r.combo || (e.melhor || 0) >= r.combo) && (!r.st || tot >= r.st) && (!r.dom || dom >= r.dom) && (r.liga == null || ((j.liga || {}).max || 0) >= r.liga) && (!r.col || (CM[r.col] && colN(CM[r.col]) === CM[r.col].it.length));
+  }
+  function reqTxt(i) { var r = i.req || {}; return r.lv ? "Nível " + r.lv : r.noites ? r.noites + " noites seguidas" : r.sem ? "1 semana completa de missões" : r.combo ? "Combo de " + r.combo + " acertos" : r.st ? r.st + " estrelas de bloco" : r.dom ? r.dom + " blocos dominados" : r.liga != null ? "Chegar à Liga Ouro" : r.col ? "Coleção " + CM[r.col].n + " completa" : ""; }
   function tem(i) { if (vip()) return true; var j = lj(); return i.p === 0 || (i.req && reqOk(i)) || j.loja.tem.indexOf(i.id) >= 0; }
   function eq(c) { var id = lj().loja.eq[c]; return id && LM[id] && tem(LM[id]) ? id : PAD[c]; }
   function tituloEq(lv) { var t = eq("tit"); return t !== "t-nivel" ? LM[t].n : titulo(lv); }
@@ -506,7 +536,7 @@
       if (i.c === "roupa" || i.c === "fundo") return '<span class="jl-pose" style="background-image:url(' + IMG + "fundos/" + (i.c === "fundo" ? i.id : eq("fundo")) + '.webp?v=11)"><img src="' + figura(p, "p-base", i.c === "roupa" ? i.id : null) + '" alt="" loading="lazy"></span>';
       return av(p, i.c === "mold" ? i.id : eq("mold"), i.c === "fundo" ? i.id : eq("fundo"));
     }
-    var abas = [["trip", "Tripulante"], ["roupa", "Roupas"], ["acc", "Acessórios"], ["mold", "Molduras"], ["fundo", "Cenários"], ["tit", "Títulos"]];
+    var abas = [["trip", "Tripulante"], ["col", "Coleções"], ["roupa", "Roupas"], ["acc", "Acessórios"], ["mold", "Molduras"], ["fundo", "Cenários"], ["tit", "Títulos"]];
     function navAbas() { return '<nav class="j-fil">' + abas.map(function (a) { return '<button data-jab="' + a[0] + '" class="' + (a[0] === aba ? "on" : "") + '">' + a[1] + "</button>"; }).join("") + "</nav>"; }
     function cab(po) { return '<header class="j-cab"><span class="j-logo"></span><div><small>Estação Estrela Negra</small><b>Loja e avatar</b></div><span class="j-idx jl-saldo"><i class="j-po"></i>' + fmt(po) + ' <em>fótons</em></span><button class="j-x" data-jx aria-label="Fechar"></button></header>'; }
     function desenhaTrip() {
@@ -517,32 +547,49 @@
         + (!liberado(q) ? '<button class="j-bt" data-jsinal>Resgatar no Sinal</button>' : q.id === atual.id ? '<button class="j-bt" disabled>Já está na sua equipe</button>' : '<button class="j-bt" data-jtroc="' + q.id + '">Levar ' + esc(q.n) + " para a equipe</button>")
         + '<p class="j-prox">Trocar é grátis e não perde nada: nível, fótons, molduras e cenários continuam seus.</p></aside></div>';
     }
+    function botIt(i) {
+      var ok = tem(i), u = usando(i), of = !ok && i.p && oferta() === i.id;
+      return '<button class="jl-it r' + (i.ex ? 5 : i.req || i.p >= 600 ? 4 : 3) + " " + (i.id === sel ? "on " : "") + (ok ? "" : "lock") + (i.ex ? " ex" : "") + (of ? " of" : "") + (lj().alvo === i.id && !ok ? " alvo" : "") + '" data-jit="' + i.id + '">' + cartao(i)
+        + "<b>" + esc(i.n) + "</b><small>" + (i.c === "acc" ? '<em class="jl-slot">' + SLOT[i.s] + "</em>" : "") + (u ? "Em uso" : ok ? "Liberado" : i.req ? reqTxt(i) : (of ? "<s>" + i.p + "</s> " : "") + '<i class="j-po"></i>' + preco(i)) + "</small></button>";
+    }
+    function desenhaCol() {
+      var j = lj(), pg = j.col || {}, feitas = 0, pend = 0;
+      var h = COL.map(function (c) {
+        var n = colN(c), T = c.it.length, ok = n === T, got = !!pg[c.id]; if (ok) feitas++; if (ok && !got) pend++;
+        return '<section class="jl-col' + (ok ? " ok" : "") + '"><header><div><h4>' + esc(c.n) + "</h4><p>" + esc(c.d) + '</p></div><div class="jl-col-r"><span class="j-bar"><i style="width:' + Math.round(100 * n / T) + '%"></i></span><small>' + n + " de " + T + " peças</small></div>"
+          + (got ? '<span class="jmi-b feito">Recebido</span>' : ok ? '<button class="jmi-b" data-jcol="' + c.id + '">Receber</button>' : '<span class="jl-col-p"><i class="j-po"></i>' + c.r + " + título</span>") + '</header><div class="jl-grade">'
+          + c.it.map(function (id) { return botIt(LM[id]); }).join("") + "</div></section>";
+      }).join("");
+      m.innerHTML = '<div class="j-sel-in jl-in">' + cab(poeira()) + navAbas() + '<div class="jl-cols">' + h + "</div>"
+        + '<aside class="j-pan jl-pan"><p class="jf-tag">Coleções</p><div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=11)"><img src="' + figura(p, "p-base") + '" alt=""></div><h3>' + feitas + " de " + COL.length + ' completas</h3><p class="j-d">Cada coleção junta peças de um mesmo tema: cenário, acessórios, moldura e título. Quem fecha o conjunto recebe fótons e um título exclusivo, que não se compra.</p>'
+        + (pend ? '<p class="j-prox"><b>' + pend + (pend === 1 ? " coleção pronta" : " coleções prontas") + "</b> para receber.</p>" : '<p class="j-prox">Toque numa peça para ver como ela fica e comprar.</p>') + "</aside></div>";
+    }
     function desenha() {
       if (aba === "trip") return desenhaTrip();
+      if (aba === "col") return desenhaCol();
       var it = LM[sel], lv = nivel(D.luz), po = poeira(), usa = usando(it);
       var prev = it.c === "acc" ? '<div class="jl-fig jl-acc" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=11)">' + figAcc(p, null, accCom(it)) + "</div>" : it.c === "roupa" || it.c === "fundo" ? '<div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + (it.c === "fundo" ? it.id : eq("fundo")) + '.webp?v=11)"><img src="' + figura(p, "p-base", it.c === "roupa" ? it.id : null) + '" alt=""></div>'
         : '<div class="jl-prev">' + av(p, it.c === "mold" ? it.id : eq("mold"), it.c === "fundo" ? it.id : eq("fundo"), "g") + "</div>";
       m.innerHTML = '<div class="j-sel-in jl-in">' + cab(po) + navAbas()
-        + '<div class="jl-grade' + (aba === "roupa" || aba === "fundo" || aba === "acc" ? " poses" : "") + '">' + LOJA.filter(function (i) { return i.c === aba && (!i.so || i.so[p.id]); }).map(function (i) {
-          var ok = tem(i), u = usando(i);
-          return '<button class="jl-it r' + (i.ex ? 5 : i.req || i.p >= 600 ? 4 : 3) + " " + (i.id === sel ? "on " : "") + (ok ? "" : "lock") + (i.ex ? " ex" : "") + '" data-jit="' + i.id + '">' + cartao(i)
-            + "<b>" + esc(i.n) + "</b><small>" + (i.c === "acc" ? '<em class="jl-slot">' + SLOT[i.s] + "</em>" : "") + (u ? "Em uso" : ok ? "Liberado" : i.req ? reqTxt(i) : '<i class="j-po"></i>' + i.p) + "</small></button>";
-        }).join("") + "</div>"
+        + '<div class="jl-grade' + (aba === "roupa" || aba === "fundo" || aba === "acc" ? " poses" : "") + '">' + LOJA.filter(function (i) { return i.c === aba && (!i.so || i.so[p.id]); }).map(botIt).join("") + "</div>"
         + '<aside class="j-pan jl-pan"><p class="jf-tag">' + (it.c === "acc" ? "Acessório · " + SLOT[it.s] : it.c === "roupa" ? "Roupa do tripulante" : it.c === "fundo" ? "Cenário do tripulante" : "Seu avatar") + "</p>" + prev + "<h3>" + esc(p.n) + '</h3><p class="j-t">' + esc(it.c === "tit" ? (it.id === "t-nivel" ? titulo(lv) : it.n) : tituloEq(lv)) + "</p>"
-        + '<p class="j-d">' + esc(it.n) + (it.ex ? " · exclusivo: não se compra, só se ganha." : it.req ? " · liberado por progresso." : it.p ? " · " + it.p + " fótons." : " · padrão.") + (it.c === "roupa" && !it.so ? " Vale para todos os tripulantes." : it.c === "acc" ? " Vale para todos os tripulantes; um acessório por encaixe." : "") + (it.d ? '<small class="jl-cr">' + esc(it.d) + "</small>" : "") + "</p>"
+        + '<p class="j-d">' + esc(it.n) + (it.ex ? " · exclusivo: não se compra, só se ganha." : it.req ? " · liberado por progresso." : it.p ? " · " + (oferta() === it.id && !tem(it) ? "oferta de hoje: " + preco(it) + " fótons (era " + it.p + ")." : it.p + " fótons.") : " · padrão.") + (it.c === "roupa" && !it.so ? " Vale para todos os tripulantes." : it.c === "acc" ? " Vale para todos os tripulantes; um acessório por encaixe." : "") + (it.d ? '<small class="jl-cr">' + esc(it.d) + "</small>" : "") + (colDe(it.id) ? '<small class="jl-cr jl-crc">Faz parte da coleção ' + esc(colDe(it.id).n) + " (" + colN(colDe(it.id)) + " de " + colDe(it.id).it.length + ").</small>" : "") + "</p>"
         + (tem(it) ? (it.c === "acc" ? '<button class="j-bt" ' + (usa ? "data-jtira>Tirar" : "data-jeq>Usar") + "</button>" : '<button class="j-bt" data-jeq' + (usa ? " disabled" : "") + ">" + (usa ? "Em uso" : "Usar") + "</button>")
-          : it.req ? '<button class="j-bt" disabled>Libera com: ' + reqTxt(it) + "</button>" + (qtd("cartao") ? '<button class="j-bt jl-cartao" data-jcart>' + mini("cartao") + "Liberar agora com 1 Cartão de acesso</button>" : '<p class="j-prox">Ou use um Cartão de acesso do inventário.</p>') : '<button class="j-bt" data-jcomp' + (po < it.p ? " disabled" : "") + ">" + (po < it.p ? "Faltam " + (it.p - po) + " fótons" : "Comprar por " + it.p + " fótons") + "</button>")
+          : it.req ? '<button class="j-bt" disabled>Libera com: ' + reqTxt(it) + "</button>" + (qtd("cartao") ? '<button class="j-bt jl-cartao" data-jcart>' + mini("cartao") + "Liberar agora com 1 Cartão de acesso</button>" : '<p class="j-prox">Ou use um Cartão de acesso do inventário.</p>') : '<button class="j-bt" data-jcomp' + (po < preco(it) ? " disabled" : "") + ">" + (po < preco(it) ? "Faltam " + (preco(it) - po) + " fótons" : "Comprar por " + preco(it) + " fótons") + "</button>"
+            + '<button class="j-bt jl-alvo' + (lj().alvo === it.id ? " on" : "") + '" data-jalvo>' + (lj().alvo === it.id ? "Este é o seu objetivo · tirar" : "Definir como meu objetivo") + "</button>")
         + '<p class="j-prox">Fótons se ganham estudando: conteúdos, questões, flashcards, noites seguidas e a recompensa diária.</p></aside></div>';
     }
     desenha(); document.body.appendChild(m); document.body.classList.add("j-trava");
     m.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-jab],[data-jit],[data-jeq],[data-jtira],[data-jcomp],[data-jcart],[data-jx],[data-jtp],[data-jtroc]"); if (!t || t.disabled) return;
+      var t = e.target.closest("[data-jab],[data-jit],[data-jeq],[data-jtira],[data-jcomp],[data-jcart],[data-jx],[data-jtp],[data-jtroc],[data-jcol],[data-jalvo]"); if (!t || t.disabled) return;
       var j = lj();
       if (t.hasAttribute("data-jab")) { aba = t.getAttribute("data-jab"); sel = aba === "trip" ? eu().id : selDe(aba); }
       else if (t.hasAttribute("data-jtp")) sel = t.getAttribute("data-jtp");
       else if (t.hasAttribute("data-jtroc")) { j.p = t.getAttribute("data-jtroc"); if (!j.lv) j.lv = nivel(D.luz); salvaJ(j); p = eu(); m.remove(); document.body.classList.remove("j-trava"); atualizaAv(); entrouNaEquipe(p); return; }
-      else if (t.hasAttribute("data-jit")) sel = t.getAttribute("data-jit");
-      else if (t.hasAttribute("data-jcomp")) { var it = LM[sel]; if (poeira() >= it.p) { j.loja.tem.push(it.id); j.gasto = (j.gasto || 0) + it.p; j.loja.eq[slotK(it)] = it.id; salvaJ(j); } }
+      else if (t.hasAttribute("data-jit")) { sel = t.getAttribute("data-jit"); if (aba === "col") aba = LM[sel].c; }
+      else if (t.hasAttribute("data-jalvo")) { if (j.alvo === sel) delete j.alvo; else j.alvo = sel; salvaJ(j); }
+      else if (t.hasAttribute("data-jcol")) { var cc = CM[t.getAttribute("data-jcol")]; j.col = j.col || {}; if (cc && !j.col[cc.id] && colN(cc) === cc.it.length) { j.col[cc.id] = 1; j.gFot = (j.gFot || 0) + cc.r; salvaJ(j); desenha(); obtidos([{ img: "foton", r: 5, q: cc.r, n: "Fótons" }, { img: "r-titulo", r: 5, n: LM[cc.t].n }], "Coleção " + cc.n + " completa", "O título exclusivo já está na aba Títulos."); return; } }
+      else if (t.hasAttribute("data-jcomp")) { var it = LM[sel], pr_ = preco(it); if (poeira() >= pr_) { j.loja.tem.push(it.id); j.gasto = (j.gasto || 0) + pr_; if (j.alvo === it.id) delete j.alvo; j.loja.eq[slotK(it)] = it.id; salvaJ(j); } }
       else if (t.hasAttribute("data-jeq")) { j.loja.eq[slotK(LM[sel])] = sel; salvaJ(j); }
       else if (t.hasAttribute("data-jtira")) { delete j.loja.eq[slotK(LM[sel])]; salvaJ(j); }
       else if (t.hasAttribute("data-jcart")) { if (gasta("cartao", 1)) { j = lj(); j.loja.tem.push(sel); j.loja.eq[LM[sel].c] = sel; salvaJ(j); obtidos([{ img: TIMG[sel] || ({ mold: "r-moldura", tit: "r-titulo" })[LM[sel].c] || "r-personagem", r: 5, n: LM[sel].n }], "Item exclusivo liberado", "O Cartão de acesso abriu a porta."); } }
@@ -700,7 +747,7 @@
   }
 
   window.PT_MEDALHA = medalha;
-  window.PT_JG = { J: function () { return J(); }, salva: function (o) { salvaJ(o); }, fotons: function () { return poeira(); }, pronto: function () { return !!U; }, obtidos: function (l, t, sb) { obtidos(l, t, sb); } };  // V33: ponte para a camada de exercícios
+  window.PT_JG = { J: function () { return J(); }, salva: function (o) { salvaJ(o); }, fotons: function () { return poeira(); }, pronto: function () { return !!U; }, alvo: function () { return alvo(); }, obtidos: function (l, t, sb) { obtidos(l, t, sb); } };  // V33: ponte para a camada de exercícios
 
   // ---------- V26/V27: a Lyra fica no cantinho. Fala sozinha na 1ª vez que a página abre; ao clicar nela, comenta a página (alterna fala e comentário).
   var FALAS = {"disciplinas": "Aqui ficam todas as disciplinas! Escolhe uma e a gente começa pelo primeiro conteúdo, no seu ritmo.", "disciplina": "Essa disciplina tem várias conteúdos em sequência. Vai uma de cada vez, que o conteúdo encaixa direitinho!", "aula": "Hora do conteúdo! Lê com calma, faz os exemplos e depois testa nos exercícios. Eu tô aqui do seu lado!", "exercicios": "Exercícios! Resolve no papel, digita o resultado e aperta Conferir. Você tem duas tentativas, viu?", "questoes": "Simulado é treino de prova de verdade. Respira fundo, lê o enunciado inteiro... você consegue!", "desempenho": "Aqui você vê seus acertos e erros. Errar faz parte, tá? É assim que a gente descobre o que revisar.", "ranking": "O ranking da tripulação! Cada conteúdo concluído te faz subir. E a sua medalha cresce junto!", "conquistas": "Suas conquistas! Cada uma conta um pedacinho da sua jornada. Tô muito orgulhosa de você!", "trilhas": "As trilhas montam o caminho certinho até o seu objetivo. É só seguir as estrelas!", "plano": "Vamos organizar a semana? Um plano de estudos bem feito vale mais que maratona de última hora.", "flashcards": "Flashcards! Vira o cartão, tenta lembrar antes... e repete amanhã. A memória adora repetição.", "laboratorio": "Chegamos ao laboratório! Mexe nos controles e vê a física acontecendo bem na sua frente.", "glossario": "Esqueceu uma fórmula? Tá tudo aqui, explicadinho, com o que cada letra significa.", "formulario": "O formulário junta as fórmulas do conteúdo num lugar só. Ótimo pra revisar antes da prova!", "bibliografia": "Esses são os livros que a gente usa nos conteúdos. Quer se aprofundar? Começa por aqui!", "cursos": "Esses são os cursos completos da Astra Academy. Dá uma olhada e escolhe o seu próximo desafio!", "certificado": "Você terminou! Esse certificado é todinho seu. Parabéns, tripulante!", "acesso": "Oi! Entra com a sua conta Google e vem estudar com a gente. Tem plano grátis pra começar!", "inicio": "Oiê! Eu sou a Lyra! Que bom ter você aqui na Astra Academy! A gente vai estudar física, matemática e astronomia juntinhos, e eu vou estar do seu lado em cada conteúdo. Bora começar?"}, COMENT = {"inicio": "Dica da Lyra: um conteúdo por dia já faz a sua medalha crescer rapidinho. Constância vale mais que pressa!", "disciplinas": "Se tá começando, vai de Matemática básica. É a base de tudo, até da física das estrelas!", "disciplina": "Repara na barrinha de progresso: cada conteúdo concluído acende mais um pedacinho. Bonito, né?", "aula": "Travou em alguma parte? Abre o exemplo resolvido antes de desistir. Às vezes falta só ver alguém fazendo uma vez.", "exercicios": "Errou? Tudo bem! Olha a resolução, entende onde escorregou e tenta o próximo. É assim que a gente aprende de verdade.", "questoes": "Truque de prova: lê as alternativas antes de calcular. Às vezes dá pra eliminar metade só pela unidade!", "desempenho": "O gráfico mostra onde você tá mandando bem e onde vale revisar. Começa pela disciplina com mais erros, tá?", "ranking": "Psiu... um conteúdo concluído vale quarenta de luz. Dá pra passar umas posições ainda essa semana!", "conquistas": "Tem conquista escondida por aí! Estudar à noite, acertar em sequência... vai descobrindo!", "trilhas": "Cada trilha junta as disciplinas na ordem certa. Escolhe uma e deixa que eu te guio!", "plano": "Coloca horários curtinhos e realistas. Vinte minutos todo dia rendem mais que cinco horas no domingo!", "flashcards": "Se lembrou fácil, marca que lembrou. Se demorou, marca de novo. O sistema traz o cartão de volta na hora certa!", "laboratorio": "Experimenta mudar um controle de cada vez. É assim que os cientistas descobrem o que causa o quê!", "glossario": "Toda fórmula conta uma história. Lê o que cada letra significa e ela deixa de ser decoreba!", "formulario": "Salva esse formulário. Revisar as fórmulas antes de dormir ajuda a memória a fixar!", "bibliografia": "Os livros ligados a mais conteúdos são os mais usados. Começa por eles se quiser se aprofundar!", "cursos": "Terminou um curso, ganhou certificado! E cada conteúdo ainda conta luz pro seu ranking.", "certificado": "Pode baixar e compartilhar, viu? Mostra pra todo mundo o que você conquistou!", "acesso": "Escola pública paga metade! E quem assina o plano anual economiza bastante. Vem com a gente!"}, BV_A = null, BV_T = 0, LY_N = 0;
@@ -1383,6 +1430,8 @@
     var prox = EST[n], falta = prox ? Math.max(1, Math.ceil(prox[0] * tot - 1e-9) - ok) : 0;
     box.querySelector(".vx-st-e").innerHTML = stHtml(n);
     box.querySelector(".vx-st-t").innerHTML = n >= 3 ? "<b>Bloco dominado.</b> Todos os exercícios certos." : "<b>" + ok + " de " + tot + " certos.</b> " + (falta === 1 ? "Falta 1 acerto" : "Faltam " + falta + " acertos") + " para a " + (n + 1) + "ª estrela (+" + prox[1] + " fótons).";
+    var al = G().alvo && G().alvo(), ab = document.querySelector(".vx-alvo");
+    if (al) { if (!ab) { box.insertAdjacentHTML("afterend", '<button type="button" class="vx-alvo" data-jloja></button>'); ab = document.querySelector(".vx-alvo"); } ab.innerHTML = '<span class="vx-alvo-t">' + (al.falta ? "Objetivo: <b>" + al.n + "</b> · faltam " + al.falta + " fótons" : "Você já pode comprar <b>" + al.n + "</b>. Abrir a loja") + '</span><span class="vx-alvo-b"><i style="width:' + al.pc + '%"></i></span>'; } else if (ab) ab.remove();
     document.querySelectorAll(".bx-nv").forEach(function (sc) { var L = sc.querySelectorAll(".exq"), F = sc.querySelectorAll(".exq.fez"); sc.classList.toggle("vx-limpo", L.length > 0 && L.length === F.length); });
     var j = est(), tinha = j.ex.st[k] || 0;
     if (n > tinha) {
