@@ -76,6 +76,9 @@ _AX_IC.update({
     "usr": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
     "mail": "M3 6h18v12H3zM3 7l9 6 9-6",
 })
+_AX_IC.update({"fam": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16.5 4.3a3.3 3.3 0 0 1 0 6.4M18 14.6a5.6 5.6 0 0 1 3.5 5.4",
+                "prof": "M3 4h18v12H3zM12 16v4M8 20h8M7 8.5h7M7 12h4",
+                "pred": "M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5M9 11h.01M15 11h.01"})
 _AX_EMAIL = "estrelanegra.p@gmail.com"
 _AX_PLANOS = [("gratis", "Grátis"), ("estudante-anual", "Estudante · anual (R$ 279/ano)"), ("estudante-mensal", "Estudante · mensal (R$ 34,90/mês)"),
               ("escola-publica-anual", "Escola pública · anual (R$ 139/ano)"), ("escola-publica-mensal", "Escola pública · mensal (R$ 17,45/mês)"),
@@ -140,7 +143,7 @@ def pagina_astra():
     ok = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     seta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     li = lambda L: "<ul>" + "".join("<li>%s<span>%s</span></li>" % (ok, t) for t in L) + "</ul>"
-    cta = lambda plano, rot, cls="as-pill": '<a class="%s" href="#assinar" data-axplano="%s">%s %s</a>' % (cls, plano, rot, seta)
+    cta = lambda plano, rot, cls="as-pill", pf="": '<a class="%s" href="#assinar" data-axplano="%s"%s>%s %s</a>' % (cls, plano, ' data-axperfil="%s"' % pf if pf else "", rot, seta)
     vk = lambda t: '<p class="as-vk"><span>%s</span></p>' % t
     ic = lambda k: '<span class="as-ic">%s</span>' % _ax_ic(k)
     cena = lambda tom, per="", extra="", cls="": '<div class="as-cena as-palco-%s %s">%s%s</div>' % (tom, cls, '<img src="%s%s.webp" alt="" loading="lazy">' % (P, per) if per else "", extra)
@@ -157,12 +160,29 @@ def pagina_astra():
              + vk("A plataforma de estudos do Estrela Negra") + '<h1>Aprenda exatas de um jeito <em>que finalmente faz sentido.</em></h1>'
              '<p class="as-sub">Matemática e física do 6º ano à faculdade, explicadas passo a passo, com exercícios que corrigem na hora e missões que dão vontade de voltar amanhã.</p>'
              '<div class="as-cta">' + cta("gratis", "Começar grátis") + '<a class="as-pill lin" href="#planos">Ver planos</a><a class="as-pill as-aluno" href="../astra/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sou aluno</a></div>'
-             '<p class="as-garante">%s Grátis para começar · planos a partir de R$ 11,58/mês</p></div></div></section>' % ok)
+             '<p class="as-garante">%s Grátis para começar · para estudantes, famílias e escolas</p></div></div></section>' % ok)
     h.append('<div class="as-barra"><div class="as-w"><ul>%s</ul></div></div>' % "".join('<li><b>%s</b><span>%s</span></li>' % (v, t) for v, t in (
         (N["aulas"], "aulas"), (_AX_FMT(N["ex"]), "exercícios corrigidos"), (_AX_FMT(N["q"]), "questões de simulado"), (N["disc"], "disciplinas"), ("6º ano", "até a faculdade"))))
     # imagens reais da plataforma (21/12, Bruno: mockups no topo, em "Como é estudar" e no gamificado); fonte em astra_lp/
     shutil.copytree(AQUI + "/astra_lp", OUT + "plataforma/img", dirs_exist_ok=True)
     foto = lambda n, alt: ('<div class="as-cena as-cena-foto"><img src="img/%s.webp" srcset="img/%s-m.webp 1000w, img/%s.webp 2000w" sizes="(max-width:1000px) 100vw, 50vw" alt="%s" loading="lazy" width="2000" height="1500"></div>' % (n, n, n, alt))
+    # 1c. para quem decide (21/12, Bruno: "atrativa para pais, professores e diretores de escola"); os recursos de escola são os do plano Escolas da própria plataforma (pt.js)
+    PUB = [("fam", "Pais e responsáveis", "Seu filho estuda sozinho. <em>Você acompanha de perto.</em>",
+            "A Astra explica, corrige e mostra o próximo passo. Sobra para a família a melhor parte: ver a evolução.",
+            ["Correção na hora: ele descobre onde errou sem depender de ninguém", "<b>Meu desempenho</b> mostra o acerto por assunto e o que revisar", "Missões diárias criam rotina de estudo, sem briga", "Certificado ao concluir cada disciplina"],
+            cta("estudante", "Quero para o meu filho", "as-link", "Mãe, pai ou responsável"), ""),
+           ("prof", "Professores", "Mais tempo para ensinar. <em>Menos para corrigir.</em>",
+            "A plataforma corrige os exercícios e mostra onde a turma travou, para a aula começar do ponto certo.",
+            ["Painel do professor com turmas, progresso e assuntos fracos", "Listas e simulados montados a partir de %s exercícios" % _AX_FMT(N["ex"]), "Conteúdo na ordem da escola, do 6º ano ao Ensino Médio", "Acesso de professores incluso, sem custo extra"],
+            cta("escolas", "Quero usar com a minha turma", "as-link", "Professor(a)"), ""),
+           ("pred", "Diretores e coordenadores", "Exatas mais fortes <em>na escola inteira.</em>",
+            "Uma plataforma só para matemática e física, que os alunos querem abrir e a coordenação consegue medir.",
+            ["Relatório mensal por turma para a coordenação", "Implantação com formação dos professores", "Contrato anual com nota fiscal, a partir de 50 alunos", "Pode entrar no material didático da mensalidade"],
+            cta("escolas", "Quero para a minha escola", "as-pill", "Escola ou cursinho"), " as-pub-d")]
+    h.append('<section class="as-bd as-branco" id="para-quem"><div class="as-w"><header class="as-cab">' + vk("Para quem é") + '<h2>Boa para quem estuda. <em>Melhor ainda para quem acompanha.</em></h2>'
+             '<p class="as-lead">O aluno ganha um jeito de estudar que prende. Pais, professores e escolas ganham clareza sobre o que ele aprendeu.</p></header>'
+             '<div class="as-pubs">%s</div></div></section>' % "".join(
+                 '<article class="as-pub%s">%s<p class="as-pk">%s</p><h3>%s</h3><p class="as-pub-p">%s</p>%s%s</article>' % (cls, ic(k), r, t, d, li(L), c) for k, r, t, d, L, c, cls in PUB))
     # 2. a plataforma: maquete + 4 recursos
     REC = [("lab", "Laboratório virtual", "Mexa nos simuladores de física e veja a fórmula ganhar vida."),
            ("sim", "Simulados comentados", "Questões no estilo das provas, com a resolução passo a passo."),
@@ -209,20 +229,25 @@ def pagina_astra():
     h.append('<section class="as-bd as-branco" id="materias"><div class="as-w as-mat"><header class="as-cab">' + vk("Matérias") + '<h2>Tudo o que você vai estudar</h2>'
              '<p class="as-lead">Matemática e física na ordem da escola, para reforçar a base, se preparar para o ENEM ou encarar o começo da faculdade. Astronomia e Astrofísica é um curso à parte.</p></header>'
              '<div><div class="as-abas" role="tablist" aria-label="Etapas">%s</div>%s</div></div></section>' % (abas, tabs))
-    # 6. planos
-    h.append('<section class="as-bd as-claro" id="planos"><div class="as-w"><div class="as-pl"><div class="as-pl-cab">' + vk("Planos") + '<h2>Comece grátis. <em>Assine quando fizer sentido.</em></h2>'
+    # 6. planos (21/12, Bruno: escola pública sai do destaque; o terceiro cartão é o plano para escolas em geral, com as faixas da própria plataforma)
+    FAIXAS = [("50 a 149 alunos", "R$ 19,90"), ("150 a 499 alunos", "R$ 16,90"), ("500 a 999 alunos", "R$ 14,90"), ("1.000 ou mais", "sob consulta")]
+    h.append('<section class="as-bd as-claro" id="planos"><div class="as-w"><div class="as-pl"><div class="as-pl-cab">' + vk("Planos") + '<h2>Um plano para estudar em casa. <em>Outro para a escola inteira.</em></h2>'
              '<div class="as-per" role="radiogroup" aria-label="Período de cobrança"><button type="button" role="radio" aria-checked="false" data-axp="m">Mensal</button><button type="button" role="radio" aria-checked="true" class="on" data-axp="a">Anual <small>−33%</small></button></div></div>'
              '<div class="as-planos">'
              '<article class="as-p"><p class="as-pk">Grátis</p><p class="as-pv"><b>R$ 0</b></p><p class="as-ps">Para conhecer, sem prazo.</p>' + li(["A 1ª aula de cada disciplina", "Exercícios corrigidos nessas aulas", "Flashcards do dia"]) + cta("gratis", "Começar grátis", "as-pill lin") + '</article>'
-             '<article class="as-p as-dest"><span class="as-tag">Mais escolhido</span><p class="as-pk">Estudante</p><p class="as-pv" data-axv="34,90|23,25"><b>R$ <span>23,25</span></b><small>/mês</small></p><p class="as-ps" data-axs="cobrado por mês, cancele quando quiser|R$ 279 por ano, em até 12×">R$ 279 por ano, em até 12×</p>'
-             + li(["Todas as %d aulas de matemática e física" % N["aulas"], "Todos os exercícios e simulados", "Laboratório, trilhas e plano de estudos", "Certificado por disciplina"]) + cta("estudante", "Assinar o Estudante") + '</article>'
-             '<article class="as-p"><p class="as-pk">Escola pública</p><p class="as-pv" data-axv="17,45|11,58"><b>R$ <span>11,58</span></b><small>/mês</small></p><p class="as-ps" data-axs="metade do preço, cobrado por mês|R$ 139 por ano, metade do preço">R$ 139 por ano, metade do preço</p>'
-             + li(["Tudo do plano Estudante", "Escola ou universidade pública, ProUni ou Fies", "Comprovante de matrícula uma vez por ano"]) + cta("escola-publica", "Pedir o desconto", "as-pill lin") + '</article></div>'
+             '<article class="as-p as-dest"><span class="as-tag">Para estudar em casa</span><p class="as-pk">Estudante</p><p class="as-pv" data-axv="34,90|23,25"><b>R$ <span>23,25</span></b><small>/mês</small></p><p class="as-ps" data-axs="cobrado por mês, cancele quando quiser|R$ 279 por ano, em até 12×">R$ 279 por ano, em até 12×</p>'
+             + li(["Todas as %d aulas de matemática e física" % N["aulas"], "Todos os exercícios e simulados", "Laboratório, trilhas e plano de estudos", "Modo gamificado completo", "Certificado por disciplina"]) + cta("estudante", "Assinar o Estudante") + '</article>'
+             '<article class="as-p as-p-esc"><span class="as-tag as-tag-l">Para a turma toda</span><p class="as-pk">Escolas e cursinhos</p><p class="as-pv"><small class="as-de">a partir de</small><b>R$ 14,90</b><small>/aluno por mês</small></p><p class="as-ps">Contrato anual, a partir de 50 alunos.</p>'
+             '<dl class="as-faixas">%s</dl>' % "".join("<div><dt>%s</dt><dd>%s</dd></div>" % f for f in FAIXAS)
+             + li(["Painel do professor com turmas e progresso", "Relatório mensal para a coordenação", "Acesso de professores incluso"]) + cta("escolas", "Quero para a minha escola", "as-pill lin", "Escola ou cursinho") + '</article></div>'
              '<div class="as-extras">'
              '<article class="as-x"><div><p class="as-pk">Curso à parte</p><h3>Astronomia e Astrofísica</h3><p class="as-ps">%d aulas para somar a qualquer plano. <span data-axs="R$ 14,90 por mês|R$ 9,92/mês no anual">R$ 9,92/mês no anual</span>.</p></div>%s</article>' % (_AX_AULAS_ASTRO, cta("astronomia", "Quero o curso", "as-link"))
-             + '<article class="as-x"><div><p class="as-pk">Escolas e cursinhos</p><h3>Assine para a sua turma</h3><p class="as-ps">A partir de 50 alunos, de R$ 14,90 a R$ 19,90 por aluno/mês.</p></div>%s</article></div></div></div></section>' % cta("escolas", "Falar com a gente", "as-link"))
+             + '<article class="as-x"><div><p class="as-pk">Desconto</p><h3>Estuda em escola pública? Pague a metade.</h3><p class="as-ps">Tudo do plano Estudante por <span data-axs="R$ 17,45 por mês|R$ 11,58/mês no anual">R$ 11,58/mês no anual</span>. Vale para escola ou universidade pública, ProUni e Fies.</p></div>%s</article></div>' % cta("escola-publica", "Pedir o desconto", "as-link")
+             + '<p class="as-pl-n">Escolas: cobrança por boleto com nota fiscal. Implantação de R$ 1.500 (turmas, painel e formação dos professores), isenta no pagamento anual à vista. Escolas públicas têm 30% de desconto.</p></div></div></section>')
     # 7. formulário (faixa roxa) + dúvidas
-    FAQ = [("Para quem é a Astra?", "Para quem está no 6º ano e quer reforço, para quem se prepara para o ENEM e para quem está começando uma faculdade de exatas. Professores e escolas também podem usar com as turmas."),
+    FAQ = [("Como funciona para escolas?", "A escola contrata as vagas por um ano, a partir de 50 alunos, e cada aluno entra com a conta Google da escola ou a própria. Os professores recebem o painel com turmas, progresso e relatórios, sem custo extra. Muitas escolas incluem a plataforma no material didático da mensalidade."),
+           ("Como os pais acompanham?", "A tela Meu desempenho mostra o acerto por assunto e o que vale revisar, e o progresso fica salvo na conta do aluno. Dá para acompanhar junto, em qualquer aparelho."),
+           ("Para quem é a Astra?", "Para quem está no 6º ano e quer reforço, para quem se prepara para o ENEM e para quem está começando uma faculdade de exatas. Professores e escolas também podem usar com as turmas."),
            ("Como eu assino?", "Preencha o formulário acima com o plano que você quer. A gente responde no seu e-mail com o passo a passo e libera o acesso."),
            ("Preciso pagar para começar?", "Não. O plano Grátis não tem prazo e já dá acesso à 1ª aula de cada disciplina."),
            ("Tem videoaula?", "As aulas já estão completas em texto, figuras, simuladores e exercícios. As videoaulas estão sendo gravadas e entram sem custo extra."),
@@ -237,7 +262,7 @@ def pagina_astra():
              'r.querySelectorAll("[data-axp]").forEach(function(x){x.classList.toggle("on",x===b);x.setAttribute("aria-checked",x===b)});'
              'r.querySelectorAll("[data-axv]").forEach(function(v){v.querySelector("span").textContent=v.getAttribute("data-axv").split("|")[an?1:0]});'
              'r.querySelectorAll("[data-axs]").forEach(function(v){v.textContent=v.getAttribute("data-axs").split("|")[an?1:0]});return}'
-             'var c=e.target.closest("[data-axplano]");if(c&&window.axPlano){var p=c.getAttribute("data-axplano");window.axPlano(/^(estudante|escola-publica|astronomia)$/.test(p)?p+(per==="a"?"-anual":"-mensal"):p)}'
+             'var c=e.target.closest("[data-axplano]");if(c&&c.getAttribute("data-axperfil")){var sp=document.querySelector("#assinar [name=perfil]");if(sp)sp.value=c.getAttribute("data-axperfil")}if(c&&window.axPlano){var p=c.getAttribute("data-axplano");window.axPlano(/^(estudante|escola-publica|astronomia)$/.test(p)?p+(per==="a"?"-anual":"-mensal"):p)}'
              'var t=e.target.closest("[data-axt]");if(t){var k=t.getAttribute("data-axt");document.querySelectorAll("[data-axt]").forEach(function(x){var on=x===t;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});'
              'document.querySelectorAll("[data-axp-t]").forEach(function(x){x.hidden=x.getAttribute("data-axp-t")!==k})}})})()</script>')
     h.append("<style>" + AX_CSS + "</style>")
@@ -331,6 +356,28 @@ AX_CSS = """
 .as-hero-a{align-items:center!important}.as .as-hero-a img.as-hero-mk{width:112%;max-width:900px;height:auto;max-height:none;margin-right:-10%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
 @media(max-width:1000px){.as-split .as-cena-foto{height:auto!important;aspect-ratio:4/3}.as-hero-a{height:auto!important;padding:0 18px 40px}.as .as-hero-a img.as-hero-mk{width:100%;margin:0}}
 .as-hero .as-pill.as-aluno{background:rgba(185,162,255,.12);border-color:rgba(185,162,255,.35);color:#E2DAFF}.as-hero .as-pill.as-aluno:hover{background:rgba(185,162,255,.2);border-color:#B9A2FF;color:#fff;box-shadow:none}
+/* públicos */
+.as-pubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.as-pub{display:flex;flex-direction:column;padding:34px 30px 30px;border-radius:var(--rd);background:var(--pg)}
+.as-pub .as-ic{width:48px;height:48px;border-radius:14px;margin-bottom:22px;background:#fff}.as-pub .as-ic svg{width:23px;height:23px}
+.as-pub h3{font-size:25px;line-height:1.14;margin:12px 0 12px}.as-pub h3 em{font-style:normal;color:var(--k)}
+.as-pub-p{margin:0;font-size:15px;line-height:1.6;color:var(--mu)}
+.as-pub ul{list-style:none;margin:22px 0 28px;padding:20px 0 0;border-top:1px solid var(--fio);flex:1}.as-pub li{display:flex;gap:10px;padding:6px 0;font-size:14.5px;line-height:1.45}.as-pub li b{font-weight:500}
+.as-pub .as-link{align-self:flex-start}.as-pub .as-pill{align-self:stretch}
+.as-pub-d{background:radial-gradient(120% 90% at 15% 0%,#7A5CF0 0%,#5B3FD0 45%,#3D2896 100%);color:#F1EEE9}
+.as-pub-d .as-pk,.as-pub-d h3{color:#fff}.as-pub-d h3 em{color:#DCD0FF}.as-pub-d .as-pub-p{color:#E2DAFF}.as-pub-d ul{border-top-color:rgba(255,255,255,.2)}.as-pub-d li{color:#F1EEE9}.as-pub-d li svg{color:#DCD0FF}
+.as-pub-d .as-ic{background:rgba(255,255,255,.16);color:#fff}.as-pub-d .as-pill{background:#fff;border-color:#fff;color:#3D2896}.as-pub-d .as-pill:hover{color:#3D2896;box-shadow:0 24px 48px -20px rgba(0,0,0,.5)}
+#para-quem{scroll-margin-top:70px}
+/* planos: escolas */
+.as-tag-l{background:#EDE9FA;color:var(--k)}
+.as-pv .as-de{display:block;margin:0 0 2px;font-size:12px;letter-spacing:.04em;color:var(--mu)}
+.as-faixas{margin:0 0 4px;padding:6px 14px;border-radius:12px;background:var(--pg)}
+.as-faixas div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:13.5px;border-bottom:1px solid var(--fio)}.as-faixas div:last-child{border-bottom:0}
+.as-faixas dt{color:var(--mu)}.as-faixas dd{margin:0;font-weight:500}
+.as-p-esc ul{border-top:0!important;padding-top:14px!important}
+.as-pl-n{margin:22px 4px 0;font-size:13px;line-height:1.55;color:var(--mu);max-width:820px}
+@media(max-width:1000px){.as-pubs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.as-p .as-tag{position:static;align-self:flex-start;margin:0 0 14px}.as-p-esc .as-pv{white-space:nowrap}.as-p-esc .as-pv b{font-size:38px}}
 /* matérias */
 .as-mat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}.as-mat .as-cab{position:sticky;top:100px;margin:0}
 .as-abas{display:flex;flex-wrap:wrap;gap:6px;padding:5px;background:var(--pg);border-radius:999px;margin-bottom:20px;width:max-content;max-width:100%}
