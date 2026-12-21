@@ -14,7 +14,7 @@ def astra_popup(raiz):
             '<div class="axp-a"><img src="%sastra/personagens/lyra.webp" alt="Lyra, tripulante da Astra" width="689" height="1100" loading="lazy"></div>'
             '<div class="axp-t"><span class="axp-logo">%s</span><p class="axp-k">Novo · Astra Academy</p>'
             '<h2 id="axp-t">Matemática e física <em>do 6º ano à faculdade.</em></h2>'
-            '<p class="axp-p">Conheça a Astra, a plataforma de estudos do Estrela Negra: aulas diretas, exercícios corrigidos na hora e um modo gamificado com missões, XP e níveis.</p>'
+            '<p class="axp-p">Conheça a Astra, a plataforma de estudos do Estrela Negra: matemática e física explicadas passo a passo, exercícios que corrigem na hora e missões que transformam o estudo em jogo.</p>'
             '<ul class="axp-l"><li>Grátis para começar</li><li>Do reforço escolar ao ENEM e à faculdade</li></ul>'
             '<div class="axp-cta"><a class="axp-bt" href="%splataforma/" data-axp-ok>Conhecer a plataforma %s</a><button type="button" class="axp-nao" data-axp-x>Agora não</button></div></div></div></div>'
             % (raiz, _axp_logo(), raiz, seta)
@@ -62,11 +62,11 @@ def astra_home(raiz):
     seta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     P = raiz + "astra/personagens/"
     IT = [("Do 6º ano à faculdade", "Matemática e física em ordem de escola, do reforço ao ENEM e ao ciclo básico."),
-          ("Exercício corrigido na hora", "Teoria direta, exemplos resolvidos e simulados comentados."),
-          ("Modo gamificado", "Missões, XP, níveis, medalhas e um tripulante que estuda com você.")]
+          ("Exercício corrigido na hora", "Você sabe na hora se acertou e vê o caminho certo quando erra."),
+          ("Estudar vira jogo", "Missões, XP, níveis, medalhas e um tripulante que estuda com você.")]
     med = "".join('<img src="%smedalhas/md-%s.webp" alt="" loading="lazy">' % (P, m) for m in ("bronze", "prata", "ouro", "platina", "estelar"))
     return ('<div class="w"><section class="axh"><div class="axh-t"><span class="axh-logo">%s</span><p class="axh-k"><span>Novo · a plataforma de estudos do Estrela Negra</span></p>'
-            '<h2>Exatas fazem sentido <em>quando alguém explica direito.</em></h2>'
+            '<h2>Aprenda exatas de um jeito <em>que finalmente faz sentido.</em></h2>'
             '<ul class="axh-l">%s</ul>'
             '<div class="axh-cta"><a class="axh-bt" href="%splataforma/">Conhecer a plataforma %s</a><a class="axh-ln" href="%splataforma/#planos">Ver planos</a></div>'
             '<p class="axh-g">Grátis para começar</p></div>'

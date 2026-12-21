@@ -154,35 +154,38 @@ def pagina_astra():
     # 1. herói
     h.append('<section class="as-hero"><div class="as-hero-a"><img src="%slyra.webp" alt="Lyra, tripulante da Astra" width="689" height="1100"></div>' % P
              + '<div class="as-w"><div class="as-hero-t"><span class="as-logo">%s</span>' % _ax_svg("astra_horizontal", True)
-             + vk("A plataforma de estudos do Estrela Negra") + '<h1>Exatas fazem sentido <em>quando alguém explica direito.</em></h1>'
-             '<p class="as-sub">Matemática e física do 6º ano à faculdade, com exercício corrigido na hora e um modo que transforma o estudo em jogo.</p>'
-             '<div class="as-cta">' + cta("gratis", "Quero começar") + '<a class="as-pill lin" href="#planos">Ver planos</a></div>'
+             + vk("A plataforma de estudos do Estrela Negra") + '<h1>Aprenda exatas de um jeito <em>que finalmente faz sentido.</em></h1>'
+             '<p class="as-sub">Matemática e física do 6º ano à faculdade, explicadas passo a passo, com exercícios que corrigem na hora e missões que dão vontade de voltar amanhã.</p>'
+             '<div class="as-cta">' + cta("gratis", "Começar grátis") + '<a class="as-pill lin" href="#planos">Ver planos</a></div>'
              '<p class="as-garante">%s Grátis para começar · planos a partir de R$ 11,58/mês</p></div></div></section>' % ok)
     h.append('<div class="as-barra"><div class="as-w"><ul>%s</ul></div></div>' % "".join('<li><b>%s</b><span>%s</span></li>' % (v, t) for v, t in (
         (N["aulas"], "aulas"), (_AX_FMT(N["ex"]), "exercícios corrigidos"), (_AX_FMT(N["q"]), "questões de simulado"), (N["disc"], "disciplinas"), ("6º ano", "até a faculdade"))))
     # 2. a plataforma: maquete + 4 recursos
-    app = ('<div class="as-app"><div class="as-app-top"><i></i><i></i><i></i><b>Frações · conteúdo 1</b></div><div class="as-app-c">'
-           '<div class="as-app-pass">%s</div><p class="as-app-k">Teoria · passo 2 de 7</p><h4>Fração como parte de um todo</h4>'
-           '<div class="as-app-f"><span>a</span><em></em><span>b</span><small>partes tomadas ÷ partes iguais do inteiro</small></div>'
-           '<div class="as-app-ex"><p>Uma barra tem 12 quadradinhos e você comeu 5. Que fração sobrou?</p><div><span>7/12</span><b>%s Correto</b></div></div>'
-           '<div class="as-app-rod"><span>Progresso</span><i><em style="width:34%%"></em></i><b>34%%</b></div></div></div>'
-           % ("".join('<i class="%s"></i>' % ("on" if k < 2 else "") for k in range(7)), ok))
-    REC = [("lab", "Laboratório virtual", "Simuladores de física para mexer e ver a fórmula acontecer."),
-           ("sim", "Simulados", "Questões comentadas, montadas em três passos."),
-           ("tri", "Trilhas prontas", "Do reforço do 6º ano ao ENEM e à faculdade."),
-           ("des", "Seu desempenho", "Acerto por assunto e o que revisar primeiro.")]
-    h.append(split("as-claro", cena("esc", "", app, "as-cena-vit"), vk("A plataforma") + '<h2>Um cursinho de exatas inteiro, <em>num lugar só.</em></h2>'
-             '<p>Cada conteúdo segue o mesmo caminho: um desafio, a teoria direta, exemplos resolvidos, exercícios corrigidos na hora e um teste rápido. Tudo com fonte citada.</p>'
+    fr = lambda n, d: '<span class="as-fr"><b>%s</b><i></i><b>%s</b></span>' % (n, d)
+    app = ('<div class="as-app"><div class="as-app-top"><span class="as-app-av"><img src="%slyra.webp" alt="" loading="lazy"></span><div><b>Frações</b><small>6º ano · exercício 3 de 9</small></div><span class="as-app-xp">240 XP</span></div>'
+           '<div class="as-app-c"><div class="as-app-pass">%s</div>'
+           '<p class="as-app-q">Uma barra de chocolate tem 12 pedaços iguais. Você comeu 5. Que fração da barra sobrou?</p>'
+           '<div class="as-app-barra">%s</div>'
+           '<div class="as-app-alt">%s</div>'
+           '<div class="as-app-fb"><span class="as-app-ok">%s</span><div><b>Isso! +10 XP</b><span>Sobraram 7 dos 12 pedaços iguais, ou seja, %s da barra.</span></div></div></div></div>'
+           % (P, "".join('<i class="%s"></i>' % ("on" if k < 3 else "") for k in range(9)), "".join('<i class="%s"></i>' % ("com" if k < 5 else "") for k in range(12)),
+              "".join('<span class="%s">%s</span>' % ("ok" if (n, d) == (7, 12) else "", fr(n, d)) for n, d in ((5, 12), (7, 12), (7, 5), (12, 7))), ok, "7/12"))
+    REC = [("lab", "Laboratório virtual", "Mexa nos simuladores de física e veja a fórmula ganhar vida."),
+           ("sim", "Simulados comentados", "Questões no estilo das provas, com a resolução passo a passo."),
+           ("tri", "Trilhas prontas", "Nada de decidir por onde começar: a trilha mostra o próximo passo."),
+           ("des", "Seu desempenho", "Veja onde você vai bem e o que vale revisar primeiro.")]
+    h.append(split("as-claro", cena("esc", "", app, "as-cena-vit"), vk("Como é estudar na Astra") + '<h2>Você aprende fazendo <em>e sabe na hora se acertou.</em></h2>'
+             '<p>Cada conteúdo começa com um desafio para você pensar, segue com a teoria explicada sem enrolação e termina com exercícios que mostram o erro e o caminho certo na mesma hora. Tudo com fonte citada, do jeito do canal.</p>'
              '<div class="as-rec">%s</div>' % "".join('<div>%s<div><h3>%s</h3><p>%s</p></div></div>' % (ic(k), t, d) for k, t, d in REC), id_="plataforma"))
     # 3. gamificado
-    JOGO = [("usr", "Um tripulante estuda com você", "São %d para escolher, com voz e personalidade." % len(_AX_PERS)),
-            ("ok", "Missões diárias e XP", "Cada conteúdo vale XP. Você sobe de nível e avança no mapa."),
-            ("tri", "Ranking e medalhas", "De bronze a estelar, conforme você estuda."),
-            ("fla", "Conquistas e loja", "Insígnias para desbloquear e itens para trocar.")]
+    JOGO = [("usr", "Escolha seu tripulante", "São %d companheiros de estudo, cada um com voz e personalidade." % len(_AX_PERS)),
+            ("ok", "Missões diárias", "Metas pequenas para manter o ritmo, com XP a cada conquista."),
+            ("tri", "Medalhas e ranking", "Suba de bronze a estelar e acompanhe a tripulação."),
+            ("fla", "Conquistas e loja", "Desbloqueie insígnias e troque por molduras, roupas e relíquias.")]
     MED = ["md-bronze", "md-prata", "md-ouro", "md-platina", "md-estelar"]
     h.append(split("as-escuro as-split-jogo", cena("esc", "aurora", '<div class="as-premios">%s</div>' % "".join('<img src="%smedalhas/%s.webp" alt="" loading="lazy">' % (P, m) for m in MED)),
              vk("Cursinho gamificado") + '<h2>Estudar exatas <em>pode ser um jogo.</em></h2>'
-             '<p>No modo gamificado, você cumpre missões, ganha XP, sobe de nível e coleciona conquistas enquanto aprende de verdade. Prefere sem jogo? O <b>modo clássico</b> tem os mesmos conteúdos, com a tela limpa.</p>'
+             '<p>Cada conteúdo que você termina vale XP. Você sobe de nível, cumpre missões, ganha medalhas e, quando percebe, já estudou a semana inteira. Prefere foco total? O <b>modo clássico</b> tem os mesmos conteúdos, sem o jogo.</p>'
              '<div class="as-rec as-rec-esc">%s</div>' % "".join('<div>%s<div><h3>%s</h3><p>%s</p></div></div>' % (ic(k), t, d) for k, t, d in JOGO), "d"))
     # 4. Educação Básica
     g = _ax_missao(); vit = ""
@@ -190,9 +193,9 @@ def pagina_astra():
         pa = g["palpite"]
         vit = ('<div class="as-vit"><p class="as-vit-k">Missão · Frações · 6º ano</p><h3>%s</h3><p>%s</p><p class="as-vit-q">%s</p><ul>%s</ul></div>'
                % (html.escape(_ax_tex(g["h"])), html.escape(_ax_tex(g["p"])), html.escape(_ax_tex(pa["q"])), "".join('<li class="%s">%s</li>' % ("ok" if k == pa["c"] else "", html.escape(_ax_tex(x))) for k, x in enumerate(pa["alts"]))))
-    h.append(split("as-claro", cena("esc", "", vit, "as-cena-vit"), vk("Novo · Ensino Fundamental e Médio") + '<h2>Não é só uma apostila. <em>É um cursinho.</em></h2>'
-             '<p>As %d disciplinas da Educação Básica foram reescritas do zero, no padrão dos melhores cursinhos. Cada conteúdo tem:</p>' % EB["disc"]
-             + li(["Missão para dar o palpite antes da teoria", "Teoria direta e a seção <b>Como cai na prova</b>", "3 exemplos resolvidos e 9 exercícios em 3 níveis", "Treino interativo: arrastar, ordenar e ligar pares"])
+    h.append(split("as-claro", cena("esc", "", vit, "as-cena-vit"), vk("Novo · Ensino Fundamental e Médio") + '<h2>Feito para quem quer aprender <em>de verdade.</em></h2>'
+             '<p>As %d disciplinas da Educação Básica foram reescritas do zero, no padrão dos melhores cursinhos. Em cada conteúdo, você:</p>' % EB["disc"]
+             + li(["Dá o seu palpite numa missão antes de ver a teoria", "Entende a matéria e descobre <b>como ela cai na prova</b>", "Acompanha 3 exemplos resolvidos e pratica com 9 exercícios em 3 níveis", "Fixa com treinos interativos: arrastar, ordenar e ligar pares"])
              + '<ul class="as-eb-n"><li><b>%d</b><span>conteúdos</span></li><li><b>%s</b><span>exercícios</span></li><li><b>%s</b><span>atividades de treino</span></li></ul>' % (EB["aulas"], _AX_FMT(EB["ex"]), _AX_FMT(EB["treino"]))))
     # 5. matérias: tabela por etapa, com abas
     AREA = {"matematica": "Matemática", "fisica": "Física", "observacao": "Astronomia"}
@@ -210,10 +213,10 @@ def pagina_astra():
         tabs += ('<div class="as-tab" data-axp-t="%s"%s><table><thead><tr><th>Disciplina</th><th>Área</th><th>Conteúdos</th></tr></thead><tbody>%s</tbody></table></div>'
                  % (e, "" if k == 0 else " hidden", "".join('<tr><td>%s</td><td><span class="as-ar as-ar-%s">%s</span></td><td>%d</td></tr>' % (html.escape(n), _ax_slug(a)[:3], a, q) for _, n, a, q in L)))
     h.append('<section class="as-bd as-branco" id="materias"><div class="as-w as-mat"><header class="as-cab">' + vk("Matérias") + '<h2>Tudo o que você vai estudar</h2>'
-             '<p class="as-lead">Matemática e física em ordem de escola, do 6º ano à faculdade. Astronomia e Astrofísica é um curso à parte.</p></header>'
+             '<p class="as-lead">Matemática e física na ordem da escola, para reforçar a base, se preparar para o ENEM ou encarar o começo da faculdade. Astronomia e Astrofísica é um curso à parte.</p></header>'
              '<div><div class="as-abas" role="tablist" aria-label="Etapas">%s</div>%s</div></div></section>' % (abas, tabs))
     # 6. planos
-    h.append('<section class="as-bd as-claro" id="planos"><div class="as-w"><div class="as-pl"><div class="as-pl-cab">' + vk("Planos") + '<h2>Comece grátis. Assine quando quiser.</h2>'
+    h.append('<section class="as-bd as-claro" id="planos"><div class="as-w"><div class="as-pl"><div class="as-pl-cab">' + vk("Planos") + '<h2>Comece grátis. <em>Assine quando fizer sentido.</em></h2>'
              '<div class="as-per" role="radiogroup" aria-label="Período de cobrança"><button type="button" role="radio" aria-checked="false" data-axp="m">Mensal</button><button type="button" role="radio" aria-checked="true" class="on" data-axp="a">Anual <small>−33%</small></button></div></div>'
              '<div class="as-planos">'
              '<article class="as-p"><p class="as-pk">Grátis</p><p class="as-pv"><b>R$ 0</b></p><p class="as-ps">Para conhecer, sem prazo.</p>' + li(["A 1ª aula de cada disciplina", "Exercícios corrigidos nessas aulas", "Flashcards do dia"]) + cta("gratis", "Começar grátis", "as-pill lin") + '</article>'
@@ -225,12 +228,13 @@ def pagina_astra():
              '<article class="as-x"><div><p class="as-pk">Curso à parte</p><h3>Astronomia e Astrofísica</h3><p class="as-ps">%d aulas para somar a qualquer plano. <span data-axs="R$ 14,90 por mês|R$ 9,92/mês no anual">R$ 9,92/mês no anual</span>.</p></div>%s</article>' % (_AX_AULAS_ASTRO, cta("astronomia", "Quero o curso", "as-link"))
              + '<article class="as-x"><div><p class="as-pk">Escolas e cursinhos</p><h3>Assine para a sua turma</h3><p class="as-ps">A partir de 50 alunos, de R$ 14,90 a R$ 19,90 por aluno/mês.</p></div>%s</article></div></div></div></section>' % cta("escolas", "Falar com a gente", "as-link"))
     # 7. formulário (faixa roxa) + dúvidas
-    FAQ = [("Como eu assino?", "Preencha o formulário acima com o plano escolhido. A gente responde no seu e-mail com o passo a passo e libera o acesso."),
+    FAQ = [("Para quem é a Astra?", "Para quem está no 6º ano e quer reforço, para quem se prepara para o ENEM e para quem está começando uma faculdade de exatas. Professores e escolas também podem usar com as turmas."),
+           ("Como eu assino?", "Preencha o formulário acima com o plano que você quer. A gente responde no seu e-mail com o passo a passo e libera o acesso."),
            ("Preciso pagar para começar?", "Não. O plano Grátis não tem prazo e já dá acesso à 1ª aula de cada disciplina."),
            ("Tem videoaula?", "As aulas já estão completas em texto, figuras, simuladores e exercícios. As videoaulas estão sendo gravadas e entram sem custo extra."),
            ("Funciona no celular?", "Funciona no navegador do celular, do tablet e do computador, sem instalar nada.")]
-    h.append('<section class="as-bd as-roxo" id="assinar"><div class="as-w as-form"><div class="as-form-t">' + vk("Quero assinar") + '<h2>Fale com a gente <em>e comece a estudar.</em></h2>'
-             '<p class="as-lead">Preencha os dados e escolha o plano. A gente responde por e-mail com o passo a passo e libera o seu acesso.</p>'
+    h.append('<section class="as-bd as-roxo" id="assinar"><div class="as-w as-form"><div class="as-form-t">' + vk("Quero assinar") + '<h2>Seu próximo passo <em>começa aqui.</em></h2>'
+             '<p class="as-lead">Conte quem você é e qual plano te interessa. A gente responde por e-mail com o passo a passo e libera o seu acesso, sem complicação.</p>'
              '<ol class="as-passos3"><li><b>1</b>Você preenche o formulário</li><li><b>2</b>A gente responde por e-mail</li><li><b>3</b>Seu acesso é liberado</li></ol></div>'
              '<div class="as-form-c">%s</div></div></section>' % _ax_form("Página da Astra (/plataforma/)"))
     h.append('<section class="as-bd as-branco as-faq-sec"><div class="as-w"><header class="as-cab">' + vk("Dúvidas") + '<h2>Perguntas frequentes</h2></header><div class="as-faq">%s</div></div></section></main>'
@@ -305,14 +309,20 @@ AX_CSS = """
 .as-eb-n{list-style:none;margin:28px 0 0;padding:26px 0 0;border-top:1px solid var(--fio);display:flex;gap:44px;flex-wrap:wrap}.as-eb-n b{display:block;font-size:32px;font-weight:500;letter-spacing:-.03em;line-height:1}.as-eb-n span{display:block;margin-top:6px;font-size:13.5px;color:var(--mu)}
 .as-app,.as-vit{position:relative;z-index:1;width:100%;max-width:460px;background:#fff;color:var(--tx);border-radius:18px;box-shadow:0 50px 90px -40px rgba(0,0,0,.8)}
 .as-app{overflow:hidden}
-.as-app-top{display:flex;align-items:center;gap:6px;padding:14px 18px;border-bottom:1px solid var(--fio)}.as-app-top i{width:9px;height:9px;border-radius:50%;background:#E3DEF2}.as-app-top b{margin-left:10px;font-size:13px;font-weight:500}
-.as-app-c{padding:24px 24px 22px}.as-app-pass{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.as-app-pass i{height:4px;border-radius:4px;background:#E3DEF2}.as-app-pass i.on{background:var(--k)}
-.as-app-k{margin:18px 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--k);font-weight:500}.as-app h4{font-size:20px;line-height:1.25;letter-spacing:-.02em}
-.as-app-f{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;margin:18px 0;padding:16px 18px;background:var(--pg);border-radius:12px}
-.as-app-f span{grid-column:1;text-align:center;font:italic 500 18px "Space Grotesk",serif}.as-app-f em{grid-column:1;height:1.5px;background:var(--tx);width:22px;margin:3px auto}.as-app-f small{grid-column:2;grid-row:1/4;font-size:13px;color:var(--mu)}
-.as-app-ex{border:1px solid var(--fio);border-radius:12px;padding:14px 16px}.as-app-ex p{margin:0 0 10px;font-size:13.5px;line-height:1.45}.as-app-ex div{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--k);border-radius:9px;padding:8px 12px}
-.as-app-ex span{font-weight:500}.as-app-ex b{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--k)}.as-app-ex svg{width:13px;height:13px}
-.as-app-rod{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:18px;font-size:12.5px;color:var(--mu)}.as-app-rod i{height:6px;border-radius:6px;background:#E3DEF2;overflow:hidden}.as-app-rod em{display:block;height:100%;background:var(--k)}.as-app-rod b{color:var(--tx);font-weight:500}
+.as-app-top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--fio)}
+.as-app-av{width:40px;height:40px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#8E73F5,#3D2896)}.as .as-app-av img{width:100%;height:auto;max-height:none;transform:scale(2.3) translateY(26%);filter:none}
+.as-app-top b{display:block;font-size:15px;font-weight:500}.as-app-top small{display:block;font-size:12px;color:var(--mu);margin-top:2px}
+.as-app-xp{padding:6px 11px;border-radius:999px;background:#EDE9FA;color:var(--k);font-size:12px;font-weight:600}
+.as-app-c{padding:20px 22px 22px}.as-app-pass{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}.as-app-pass i{height:4px;border-radius:4px;background:#E3DEF2}.as-app-pass i.on{background:var(--k)}
+.as-app-q{margin:18px 0 14px;font-size:15.5px;line-height:1.45;font-weight:500}
+.as-app-barra{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px;border-radius:12px;background:#4A2E1E}
+.as-app-barra i{height:26px;border-radius:5px;background:linear-gradient(180deg,#8B5A3C,#6E4329);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}.as-app-barra i.com{background:transparent;border:1.5px dashed rgba(255,255,255,.35);box-shadow:none}
+.as-app-alt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.as-app-alt>span{display:grid;place-items:center;padding:8px 0;border:1px solid var(--fio);border-radius:12px}.as-app-alt>span.ok{border-color:var(--k);background:#F3EFFE;box-shadow:0 0 0 3px rgba(91,63,208,.12)}
+.as-fr{display:inline-grid;justify-items:center;font-size:15px;font-weight:500;line-height:1.15}.as-fr i{width:18px;height:1.5px;background:currentColor;margin:2px 0}.as-app-alt .ok .as-fr{color:var(--k)}
+.as-app-fb{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:12px;background:#EEF8F1}
+.as-app-ok{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2F7A4B;color:#fff;flex:none}.as .as-app-ok svg{width:14px;height:14px;margin:0;color:#fff}
+.as-app-fb b{display:block;font-size:14px;font-weight:600;color:#2F7A4B}.as-app-fb span{display:block;font-size:13px;color:#3F5A48;margin-top:2px;line-height:1.4}
 .as-vit{padding:28px}.as-vit-k{margin:0 0 14px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--k)}
 .as-vit h3{font-size:21px;margin:0 0 10px}.as-vit>p{margin:0;color:var(--mu);font-size:14.5px;line-height:1.55}.as-vit .as-vit-q{margin:18px 0 10px;color:var(--tx);font-weight:500}
 .as-vit ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.as-vit li{padding:11px 15px;border:1px solid var(--fio);border-radius:12px;font-size:14px}.as-vit li.ok{border-color:var(--k);background:#F3EFFE;font-weight:500}
