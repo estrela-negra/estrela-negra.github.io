@@ -152,7 +152,7 @@ def pagina_astra():
     h = [cabeca("Astra Academy · matemática e física do 6º ano à faculdade", desc, URL + "plataforma/", OG.get("sobre", ""), "website", R, "plataforma/", ld)]
     h.append('</div><main class="as">')  # fecha o .topo do site
     # 1. herói
-    h.append('<section class="as-hero"><div class="as-hero-a"><img src="%slyra.webp" alt="Lyra, tripulante da Astra" width="689" height="1100"></div>' % P
+    h.append('<section class="as-hero"><div class="as-hero-a"><img class="as-hero-mk" src="img/mk-hero.webp" srcset="img/mk-hero-m.webp 900w, img/mk-hero.webp 1800w" sizes="(max-width:1000px) 100vw, 52vw" alt="Painel da Astra Academy num notebook, com a tripulante Lyra" width="1800" height="1498" fetchpriority="high"></div>' 
              + '<div class="as-w"><div class="as-hero-t"><span class="as-logo">%s</span>' % _ax_svg("astra_horizontal", True)
              + vk("A plataforma de estudos do Estrela Negra") + '<h1>Aprenda exatas de um jeito <em>que finalmente faz sentido.</em></h1>'
              '<p class="as-sub">Matemática e física do 6º ano à faculdade, explicadas passo a passo, com exercícios que corrigem na hora e missões que dão vontade de voltar amanhã.</p>'
@@ -160,32 +160,15 @@ def pagina_astra():
              '<p class="as-garante">%s Grátis para começar · planos a partir de R$ 11,58/mês</p></div></div></section>' % ok)
     h.append('<div class="as-barra"><div class="as-w"><ul>%s</ul></div></div>' % "".join('<li><b>%s</b><span>%s</span></li>' % (v, t) for v, t in (
         (N["aulas"], "aulas"), (_AX_FMT(N["ex"]), "exercícios corrigidos"), (_AX_FMT(N["q"]), "questões de simulado"), (N["disc"], "disciplinas"), ("6º ano", "até a faculdade"))))
-    # 1b. por dentro: mockups reais da plataforma (21/12, Bruno: "aplique imagens da plataforma na página que fala sobre ela"); fonte em astra_lp/
+    # imagens reais da plataforma (21/12, Bruno: mockups no topo, em "Como é estudar" e no gamificado); fonte em astra_lp/
     shutil.copytree(AQUI + "/astra_lp", OUT + "plataforma/img", dirs_exist_ok=True)
-    fig = lambda n, alt, cap, cls="": ('<figure class="as-mk %s"><img src="img/%s.webp" srcset="img/%s-m.webp 1000w, img/%s.webp 2000w" sizes="(max-width:900px) 100vw, %s" alt="%s" loading="lazy" width="2000" height="1500"><figcaption>%s</figcaption></figure>'
-                                       % (cls, n, n, n, "1200px" if cls else "600px", alt, cap))
-    h.append('<section class="as-bd as-branco as-dentro"><div class="as-w"><header class="as-cab">' + vk("Por dentro da Astra") + '<h2>Tudo o que você precisa <em>numa tela só.</em></h2>'
-             '<p class="as-lead">Conteúdos, exercícios, simulados, ranking e o seu progresso, sempre a um clique. E a sua tripulante te acompanhando em cada passo.</p></header>'
-             + fig("mk-conteudos", "Tela de disciplina da Astra Academy num notebook", "<b>Cada disciplina com começo, meio e fim.</b> Veja quantos conteúdos já fez, revise o formulário e libere o certificado.", "as-mk-g")
-             + '<div class="as-mk2">'
-             + fig("mk-painel", "Painel do aluno com a tripulante Lyra", "<b>Seu painel.</b> Nível, missões, fótons e a tripulante que você escolheu.")
-             + fig("mk-ranking", "Tela de ranking da Astra Academy", "<b>Ranking da tripulação.</b> Cada conteúdo vale luz para subir de nível e de posição.")
-             + '</div></div></section>')
+    foto = lambda n, alt: ('<div class="as-cena as-cena-foto"><img src="img/%s.webp" srcset="img/%s-m.webp 1000w, img/%s.webp 2000w" sizes="(max-width:1000px) 100vw, 50vw" alt="%s" loading="lazy" width="2000" height="1500"></div>' % (n, n, n, alt))
     # 2. a plataforma: maquete + 4 recursos
-    fr = lambda n, d: '<span class="as-fr"><b>%s</b><i></i><b>%s</b></span>' % (n, d)
-    app = ('<div class="as-app"><div class="as-app-top"><span class="as-app-av"><img src="%slyra.webp" alt="" loading="lazy"></span><div><b>Frações</b><small>6º ano · exercício 3 de 9</small></div><span class="as-app-xp">240 XP</span></div>'
-           '<div class="as-app-c"><div class="as-app-pass">%s</div>'
-           '<p class="as-app-q">Uma barra de chocolate tem 12 pedaços iguais. Você comeu 5. Que fração da barra sobrou?</p>'
-           '<div class="as-app-barra">%s</div>'
-           '<div class="as-app-alt">%s</div>'
-           '<div class="as-app-fb"><span class="as-app-ok">%s</span><div><b>Isso! +10 XP</b><span>Sobraram 7 dos 12 pedaços iguais, ou seja, %s da barra.</span></div></div></div></div>'
-           % (P, "".join('<i class="%s"></i>' % ("on" if k < 3 else "") for k in range(9)), "".join('<i class="%s"></i>' % ("com" if k < 5 else "") for k in range(12)),
-              "".join('<span class="%s">%s</span>' % ("ok" if (n, d) == (7, 12) else "", fr(n, d)) for n, d in ((5, 12), (7, 12), (7, 5), (12, 7))), ok, "7/12"))
     REC = [("lab", "Laboratório virtual", "Mexa nos simuladores de física e veja a fórmula ganhar vida."),
            ("sim", "Simulados comentados", "Questões no estilo das provas, com a resolução passo a passo."),
            ("tri", "Trilhas prontas", "Nada de decidir por onde começar: a trilha mostra o próximo passo."),
            ("des", "Seu desempenho", "Veja onde você vai bem e o que vale revisar primeiro.")]
-    h.append(split("as-claro", cena("esc", "", app, "as-cena-vit"), vk("Como é estudar na Astra") + '<h2>Você aprende fazendo <em>e sabe na hora se acertou.</em></h2>'
+    h.append(split("as-claro", foto("mk-conteudos", "Tela de disciplina da Astra Academy num notebook"), vk("Como é estudar na Astra") + '<h2>Você aprende fazendo <em>e sabe na hora se acertou.</em></h2>'
              '<p>Cada conteúdo começa com um desafio para você pensar, segue com a teoria explicada sem enrolação e termina com exercícios que mostram o erro e o caminho certo na mesma hora. Tudo com fonte citada, do jeito do canal.</p>'
              '<div class="as-rec">%s</div>' % "".join('<div>%s<div><h3>%s</h3><p>%s</p></div></div>' % (ic(k), t, d) for k, t, d in REC), id_="plataforma"))
     # 3. gamificado
@@ -194,7 +177,7 @@ def pagina_astra():
             ("tri", "Medalhas e ranking", "Suba de bronze a estelar e acompanhe a tripulação."),
             ("fla", "Conquistas e loja", "Desbloqueie insígnias e troque por molduras, roupas e relíquias.")]
     MED = ["md-bronze", "md-prata", "md-ouro", "md-platina", "md-estelar"]
-    h.append(split("as-escuro as-split-jogo", cena("esc", "aurora", '<div class="as-premios">%s</div>' % "".join('<img src="%smedalhas/%s.webp" alt="" loading="lazy">' % (P, m) for m in MED)),
+    h.append(split("as-escuro as-split-jogo", foto("mk-ranking", "Tela de ranking da Astra Academy num notebook"),
              vk("Cursinho gamificado") + '<h2>Estudar exatas <em>pode ser um jogo.</em></h2>'
              '<p>Cada conteúdo que você termina vale XP. Você sobe de nível, cumpre missões, ganha medalhas e, quando percebe, já estudou a semana inteira. Prefere foco total? O <b>modo clássico</b> tem os mesmos conteúdos, sem o jogo.</p>'
              '<div class="as-rec as-rec-esc">%s</div>' % "".join('<div>%s<div><h3>%s</h3><p>%s</p></div></div>' % (ic(k), t, d) for k, t, d in JOGO), "d"))
@@ -344,6 +327,9 @@ AX_CSS = """
 .as-mk figcaption{margin:16px 4px 0;font-size:15px;line-height:1.55;color:var(--mu);max-width:560px}.as-mk figcaption b{color:var(--tx);font-weight:500}
 .as-mk2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
 @media(max-width:900px){.as-mk2{grid-template-columns:minmax(0,1fr);gap:32px}.as-mk img{border-radius:16px}}
+.as-cena-foto{background:#E9E9EC}.as .as-cena-foto img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;filter:none}
+.as-hero-a{align-items:center!important}.as .as-hero-a img.as-hero-mk{width:112%;max-width:900px;height:auto;max-height:none;margin-right:-10%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
+@media(max-width:1000px){.as-split .as-cena-foto{height:auto!important;aspect-ratio:4/3}.as-hero-a{height:auto!important;padding:0 18px 40px}.as .as-hero-a img.as-hero-mk{width:100%;margin:0}}
 /* matérias */
 .as-mat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}.as-mat .as-cab{position:sticky;top:100px;margin:0}
 .as-abas{display:flex;flex-wrap:wrap;gap:6px;padding:5px;background:var(--pg);border-radius:999px;margin-bottom:20px;width:max-content;max-width:100%}
