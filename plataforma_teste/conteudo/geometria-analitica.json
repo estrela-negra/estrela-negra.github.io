@@ -3127,6 +3127,638 @@
      "com": "\\(e = \\frac{c}{a}\\) e na hipérbole \\(c > a\\), então \\(e > 1\\)."
     }
    ]
+  },
+  {
+   "t": "Área de polígonos, regiões do plano e posições relativas com a circunferência",
+   "tema": "Geometria analítica",
+   "min": 30,
+   "intro": "Com as coordenadas dos cantos de um terreno, você calcula a área sem medir altura nenhuma. Com inequações, você desenha a região onde um problema tem solução e acha o melhor ponto dela. E, na circunferência, a distância do centro resolve corda, tangente e posição relativa.",
+   "secoes": [
+    {
+     "h": "Área de triângulo: do terreno às coordenadas",
+     "p": [
+      "Um topógrafo mede um terreno andando pelos cantos com um GPS. Ele não estica trena nem procura altura: anota as coordenadas dos vértices e a área sai de uma conta. É essa a ideia aqui: usar ponto, reta, distância e circunferência, que você já conhece, para medir áreas, delimitar regiões e calcular cordas e tangentes.",
+      "Para o triângulo, você já viu que \\(S = \\frac{|D|}{2}\\), em que \\(D\\) é o determinante com as coordenadas e uma coluna de 1. Na prática, dá para calcular \\(D\\) sem montar a matriz: \\[D = x_A(y_B - y_C) + x_B(y_C - y_A) + x_C(y_A - y_B)\\] Cada \\(x\\) multiplica a diferença entre os \\(y\\) dos outros dois vértices, em ordem cíclica. Com \\(A(1, 1)\\), \\(B(7, 3)\\) e \\(C(3, 8)\\): \\(D = 1(3 - 8) + 7(8 - 1) + 3(1 - 3) = -5 + 49 - 6 = 38\\), e a área é 19.",
+      "O sinal de \\(D\\) depende do sentido em que você percorre os vértices: positivo no anti-horário, negativo no horário. Trocar dois vértices troca o sinal, mas não a área, e por isso a fórmula leva módulo. Quando um lado é horizontal ou vertical, confira com base vezes altura sobre 2.",
+      "Se \\(D = 0\\), não há triângulo: os três pontos estão <b>alinhados</b>. Com um parâmetro, isso vira equação. Para \\(A(1, 2)\\), \\(B(3, 6)\\) e \\(C(k, 10)\\): \\(D = 1(6 - 10) + 3(10 - 2) + k(2 - 6) = 20 - 4k\\), que zera em \\(k = 5\\). O problema inverso também cai: dada a área, ache o parâmetro. Como a área usa \\(|D|\\), quase sempre há <b>duas respostas</b>. Para \\(A(0, 0)\\), \\(B(4, 0)\\) e \\(C(1, k)\\) com área 6: \\(|4k| = 12\\), logo \\(k = 3\\) ou \\(k = -3\\)."
+     ]
+    },
+    {
+     "h": "Polígonos: a fórmula do cadarço",
+     "p": [
+      "A mesma conta se estende a qualquer polígono. Liste os vértices <b>na ordem em que aparecem no contorno</b>, \\(P_1, P_2, \\dots, P_n\\), e volte ao primeiro no fim. Então \\[S = \\frac{1}{2}\\left|\\sum \\left(x_i\\,y_{i+1} - x_{i+1}\\,y_i\\right)\\right|\\] Ela é conhecida como fórmula do cadarço, porque os produtos cruzados lembram o cadarço trançado de um tênis.",
+      "Veja no quadrilátero \\(A(1, 1)\\), \\(B(7, 2)\\), \\(C(6, 6)\\), \\(D(2, 5)\\). De \\(A\\) para \\(B\\): \\(1 \\cdot 2 - 7 \\cdot 1 = -5\\). De \\(B\\) para \\(C\\): \\(7 \\cdot 6 - 6 \\cdot 2 = 30\\). De \\(C\\) para \\(D\\): \\(6 \\cdot 5 - 2 \\cdot 6 = 18\\). De \\(D\\) de volta para \\(A\\): \\(2 \\cdot 1 - 1 \\cdot 5 = -3\\). A soma é 40 e a área é 20. Para conferir, corte pela diagonal \\(AC\\): o triângulo \\(ABC\\) tem área \\(12{,}5\\) e o \\(ACD\\) tem \\(7{,}5\\). Somando, 20.",
+      "Três cuidados. A ordem: se você pular de um vértice para o oposto, o contorno se cruza e a conta perde o sentido. O fechamento: não esqueça a parcela que volta ao primeiro ponto. A escala: se cada unidade do mapa vale 10 m, cada unidade de área vale \\(100\\,\\mathrm{m^2}\\), porque a área cresce com o quadrado da escala."
+     ]
+    },
+    {
+     "h": "Inequações no plano: semiplanos e regiões",
+     "p": [
+      "Uma reta divide o plano em dois <b>semiplanos</b>. A equação \\(ax + by + c = 0\\) é a fronteira; a inequação \\(ax + by + c \\le 0\\) (ou \\(\\ge 0\\)) é a fronteira mais um dos lados. No dia a dia, toda frase com “no máximo” ou “pelo menos” é uma inequação: gastar no máximo 80 reais, estudar pelo menos 2 horas.",
+      "Para saber qual é o lado, use um <b>ponto de teste</b> fora da reta. Em \\(x + 2y \\le 8\\), teste a origem: \\(0 \\le 8\\) é verdadeiro, então o semiplano é o lado que contém a origem. Com \\(y\\) isolado, a leitura é direta: \\(y \\le mx + n\\) é a parte de baixo da reta e \\(y \\ge mx + n\\), a de cima. Com \\(\\lt\\) ou \\(\\gt\\), a fronteira fica de fora e costuma ser desenhada tracejada.",
+      "Um <b>sistema de inequações</b> pede os pontos que obedecem a todas ao mesmo tempo: a interseção dos semiplanos. Tome \\(x \\ge 0\\), \\(y \\ge 0\\), \\(x + y \\le 6\\) e \\(x + 2y \\le 8\\). O resultado é um quadrilátero de vértices \\((0, 0)\\), \\((6, 0)\\), \\((4, 2)\\) e \\((0, 4)\\). O vértice \\((4, 2)\\) sai do sistema entre as duas fronteiras: subtraindo \\(x + y = 6\\) de \\(x + 2y = 8\\), vem \\(y = 2\\) e depois \\(x = 4\\).",
+      "Nem todo cruzamento de fronteiras é vértice da região. A reta \\(x + 2y = 8\\) corta o eixo \\(x\\) em \\((8, 0)\\), mas esse ponto não obedece a \\(x + y \\le 6\\). Teste cada candidato nas outras inequações. Com os vértices certos, a área sai pelo cadarço: \\(0 + 12 + 16 + 0 = 28\\), área 14."
+     ]
+    },
+    {
+     "h": "Otimização: o melhor ponto da região",
+     "p": [
+      "Uma confeitaria faz \\(x\\) bolos e \\(y\\) tortas por dia. Cada um ocupa o forno por 1 hora, e o forno funciona 6 horas: \\(x + y \\le 6\\). O bolo leva 1 kg de farinha e a torta leva 2 kg, com 8 kg disponíveis: \\(x + 2y \\le 8\\). O lucro é de 30 reais por bolo e 40 por torta, \\(L = 30x + 40y\\). Quantos de cada para lucrar o máximo? A região das produções possíveis é o quadrilátero da seção anterior.",
+      "O fato que resolve o problema: uma expressão do tipo \\(L = px + qy\\), numa região poligonal fechada, atinge o máximo e o mínimo <b>em um vértice</b>. A intuição está nas retas de nível. Os pontos com o mesmo lucro formam a reta \\(30x + 40y = L\\), e mudar \\(L\\) só desloca essa reta, sem girá-la. Empurre a reta no sentido em que \\(L\\) cresce: o último ponto da região que ela toca é um canto. Se ela for paralela a um lado, o máximo vale no lado inteiro.",
+      "Então basta testar os vértices: \\(L = 0\\) em \\((0, 0)\\), 180 em \\((6, 0)\\), 200 em \\((4, 2)\\) e 160 em \\((0, 4)\\). O máximo é 200 reais, com 4 bolos e 2 tortas. Fazer só tortas, o produto de maior lucro, rende 160: a farinha acaba antes de o forno ser aproveitado."
+     ]
+    },
+    {
+     "h": "Circunferência: posições, corda e tangente",
+     "p": [
+      "No conteúdo de circunferência, tudo se decidiu comparando uma distância com o raio. Use \\(\\lambda\\): \\((x - 2)^2 + (y - 1)^2 = 25\\), de centro \\(C(2, 1)\\) e raio 5, e a reta \\(s\\): \\(3x + 4y - 25 = 0\\). A distância de \\(C\\) a \\(s\\) é \\(d = \\frac{|6 + 4 - 25|}{5} = 3\\), menor que o raio: \\(s\\) é secante e determina uma corda \\(AB\\).",
+      "O comprimento da <b>corda</b> sai sem achar \\(A\\) e \\(B\\). A perpendicular traçada do centro até a corda cai no ponto médio dela, porque o triângulo \\(CAB\\) é isósceles. Forma-se um triângulo retângulo de hipotenusa \\(r\\) e catetos \\(d\\) e meia corda: \\[AB = 2\\sqrt{r^2 - d^2} = 2\\sqrt{25 - 9} = 8\\] Com \\(d = 0\\), a corda é o diâmetro.",
+      "A <b>tangente por um ponto da curva</b> é perpendicular ao raio. O ponto \\(T(5, 5)\\) está em \\(\\lambda\\), pois \\(9 + 16 = 25\\). O raio \\(CT\\) tem inclinação \\(\\frac{4}{3}\\), a tangente tem \\(-\\frac{3}{4}\\), e \\(y - 5 = -\\frac{3}{4}(x - 5)\\) vira \\(3x + 4y - 35 = 0\\). Um atalho dá a mesma reta: \\((x_0 - a)(x - a) + (y_0 - b)(y - b) = r^2\\), aqui \\(3(x - 2) + 4(y - 1) = 25\\). Confira: a distância de \\(C\\) a ela é \\(\\frac{|6 + 4 - 35|}{5} = 5\\), o raio. Se a tangente tem um parâmetro, como em \\(y = x + k\\), imponha \\(d = r\\) e resolva.",
+      "De um <b>ponto exterior</b> \\(P\\) saem duas tangentes, com segmentos de mesma medida até os pontos de contato. Como a tangente é perpendicular ao raio, \\(PT^2 = PC^2 - r^2\\). Para \\(P(7, 13)\\): \\(PC = 13\\) e \\(PT = \\sqrt{169 - 25} = 12\\). Com <b>outra circunferência</b>, compare a distância entre os centros com a soma e a diferença dos raios. Uma circunferência de centro \\((10, 7)\\) fica a 10 de \\(C\\): com raio 5, é tangente externa a \\(\\lambda\\) (\\(10 = 5 + 5\\)); com raio 7, secante (\\(2 \\lt 10 \\lt 12\\)); com raio 15, tangente interna (\\(15 - 5 = 10\\))."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, o assunto vem em contexto: área de terreno desenhado numa malha, região que atende a restrições de orçamento, tempo ou matéria-prima, e a melhor escolha dentro dela. Nos vestibulares, os pedidos típicos são área com parâmetro, condição de alinhamento, área da região de um sistema de inequações, máximo ou mínimo de uma expressão linear, comprimento de corda e reta tangente.",
+      "As pegadinhas: esquecer o módulo ou a divisão por 2 na área; dar um só valor do parâmetro quando há dois; listar os vértices fora de ordem; marcar o lado errado da reta por não testar um ponto; tomar como vértice um cruzamento que fica fora da região; dar a meia corda como resposta. O hábito que evita quase tudo: <b>esboce a figura</b> antes de calcular e confira com uma conta independente.",
+      "<b>Resumo para revisar</b>: área do triângulo \\(S = \\frac{|D|}{2}\\), com \\(D = x_A(y_B - y_C) + x_B(y_C - y_A) + x_C(y_A - y_B)\\); \\(D = 0\\) significa pontos alinhados. Polígono: cadarço, com os vértices na ordem do contorno. Inequação linear é um semiplano, escolhido com um ponto de teste; sistema é a interseção. Expressão linear em região poligonal: máximo e mínimo nos vértices. Corda: \\(2\\sqrt{r^2 - d^2}\\). Tangente num ponto da curva: perpendicular ao raio. Segmento tangente de ponto exterior: \\(\\sqrt{PC^2 - r^2}\\). Duas circunferências: distância entre os centros contra soma e diferença dos raios."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[S=\\frac{|D|}{2},\\qquad D=x_A(y_B-y_C)+x_B(y_C-y_A)+x_C(y_A-y_B)\\]",
+     "d": "área do triângulo \\(ABC\\) pelas coordenadas; se \\(D = 0\\), os três pontos estão alinhados"
+    },
+    {
+     "f": "\\[S=\\frac{1}{2}\\left|\\sum_{i=1}^{n}\\left(x_i\\,y_{i+1}-x_{i+1}\\,y_i\\right)\\right|,\\quad P_{n+1}=P_1\\]",
+     "d": "fórmula do cadarço: área de um polígono com os vértices na ordem do contorno"
+    },
+    {
+     "f": "\\[AB=2\\sqrt{r^2-d^2}\\]",
+     "d": "comprimento da corda que uma reta à distância \\(d\\) do centro determina numa circunferência de raio \\(r\\)"
+    },
+    {
+     "f": "\\[(x_0-a)(x-a)+(y_0-b)(y-b)=r^2\\]",
+     "d": "reta tangente no ponto \\(T(x_0, y_0)\\) da circunferência de centro \\((a, b)\\) e raio \\(r\\)"
+    },
+    {
+     "f": "\\[PT=\\sqrt{PC^2-r^2}\\]",
+     "d": "segmento tangente traçado de um ponto exterior \\(P\\) até o ponto de contato \\(T\\)"
+    }
+   ],
+   "figs": [
+    {
+     "s": 3,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 310\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"ga6ak\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker></defs><polygon points=\"70.0,270.0 274.0,270.0 206.0,202.0 70.0,134.0\" fill=\"#8762F3\" fill-opacity=\"0.13\" stroke=\"none\"/><line x1=\"53.0\" y1=\"270.0\" x2=\"386.2\" y2=\"270.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#ga6ak)\"/><line x1=\"70.0\" y1=\"287.0\" x2=\"70.0\" y2=\"21.8\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#ga6ak)\"/><line x1=\"104.0\" y1=\"267.0\" x2=\"104.0\" y2=\"273.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"138.0\" y1=\"267.0\" x2=\"138.0\" y2=\"273.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"172.0\" y1=\"267.0\" x2=\"172.0\" y2=\"273.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"206.0\" y1=\"267.0\" x2=\"206.0\" y2=\"273.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"240.0\" y1=\"267.0\" x2=\"240.0\" y2=\"273.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"274.0\" y1=\"267.0\" x2=\"274.0\" y2=\"273.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"308.0\" y1=\"267.0\" x2=\"308.0\" y2=\"273.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"342.0\" y1=\"267.0\" x2=\"342.0\" y2=\"273.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"67.0\" y1=\"236.0\" x2=\"73.0\" y2=\"236.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"67.0\" y1=\"202.0\" x2=\"73.0\" y2=\"202.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"67.0\" y1=\"168.0\" x2=\"73.0\" y2=\"168.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"67.0\" y1=\"134.0\" x2=\"73.0\" y2=\"134.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"67.0\" y1=\"100.0\" x2=\"73.0\" y2=\"100.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><line x1=\"67.0\" y1=\"66.0\" x2=\"73.0\" y2=\"66.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"386.2\" y=\"288.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\" font-style=\"italic\">x</text><text x=\"79.0\" y=\"27.8\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">y</text><line x1=\"70.0\" y1=\"66.0\" x2=\"274.0\" y2=\"270.0\" stroke=\"#8762F3\" stroke-width=\"1.8\"/><line x1=\"70.0\" y1=\"134.0\" x2=\"342.0\" y2=\"270.0\" stroke=\"#D99A1E\" stroke-width=\"1.8\"/><line x1=\"70.0\" y1=\"100.0\" x2=\"296.7\" y2=\"270.0\" stroke=\"#3D2A9E\" stroke-width=\"1.5\" stroke-dasharray=\"6 5\"/><circle cx=\"70.0\" cy=\"270.0\" r=\"3.5\" fill=\"#1B1726\"/><circle cx=\"274.0\" cy=\"270.0\" r=\"3.5\" fill=\"#1B1726\"/><circle cx=\"206.0\" cy=\"202.0\" r=\"4.5\" fill=\"#3D2A9E\"/><circle cx=\"70.0\" cy=\"134.0\" r=\"3.5\" fill=\"#1B1726\"/><text x=\"61.0\" y=\"288.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">O</text><text x=\"274.0\" y=\"289.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">(6, 0)</text><text x=\"342.0\" y=\"289.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">8</text><text x=\"61.0\" y=\"138.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">(0, 4)</text><text x=\"61.0\" y=\"70.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">6</text><text x=\"215.0\" y=\"194.0\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"start\" font-weight=\"600\">(4, 2)</text><text x=\"412.0\" y=\"44.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-weight=\"600\">Região viável (em lilás)</text><line x1=\"412.0\" y1=\"66.0\" x2=\"438.0\" y2=\"66.0\" stroke=\"#8762F3\" stroke-width=\"2\"/><text x=\"448.0\" y=\"70.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">x + y = 6 (forno)</text><line x1=\"412.0\" y1=\"90.0\" x2=\"438.0\" y2=\"90.0\" stroke=\"#D99A1E\" stroke-width=\"2\"/><text x=\"448.0\" y=\"94.0\" font-size=\"13\" fill=\"#D99A1E\" text-anchor=\"start\">x + 2y = 8 (farinha)</text><line x1=\"412.0\" y1=\"114.0\" x2=\"438.0\" y2=\"114.0\" stroke=\"#3D2A9E\" stroke-width=\"1.5\" stroke-dasharray=\"6 5\"/><text x=\"448.0\" y=\"118.0\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"start\">30x + 40y = 200</text><text x=\"412.0\" y=\"160.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-weight=\"600\">Lucro em cada vértice</text><text x=\"412.0\" y=\"184.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">(0, 0): 0</text><text x=\"412.0\" y=\"206.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">(6, 0): 180</text><text x=\"412.0\" y=\"228.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">(0, 4): 160</text><text x=\"412.0\" y=\"250.0\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"start\" font-weight=\"600\">(4, 2): 200, o máximo</text></svg>",
+     "leg": "A região viável da confeitaria: a reta de lucro 200 (tracejada) toca a região só no vértice (4, 2), que é o ponto de lucro máximo."
+    },
+    {
+     "s": 4,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 330\" font-family=\"Space Grotesk, sans-serif\"><circle cx=\"190.0\" cy=\"168.0\" r=\"110.0\" stroke=\"#8762F3\" stroke-width=\"2\" fill=\"#8762F3\" fill-opacity=\"0.06\"/><polygon points=\"190.0,168.0 229.6,115.2 300.0,168.0\" fill=\"#D99A1E\" fill-opacity=\"0.12\" stroke=\"none\"/><line x1=\"132.8\" y1=\"42.6\" x2=\"326.4\" y2=\"187.8\" stroke=\"#3D2A9E\" stroke-width=\"1.8\"/><line x1=\"176.8\" y1=\"20.6\" x2=\"335.2\" y2=\"139.4\" stroke=\"#D99A1E\" stroke-width=\"1.8\"/><line x1=\"190.0\" y1=\"168.0\" x2=\"300.0\" y2=\"168.0\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"190.0\" y1=\"168.0\" x2=\"229.6\" y2=\"115.2\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"229.6\" y1=\"115.2\" x2=\"256.0\" y2=\"80.0\" stroke=\"#9A96A3\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><path d=\"M236.8 120.6 L231.4 127.8 L224.2 122.4\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1\"/><circle cx=\"190.0\" cy=\"168.0\" r=\"3.5\" fill=\"#1B1726\"/><circle cx=\"300.0\" cy=\"168.0\" r=\"3.5\" fill=\"#3D2A9E\"/><circle cx=\"159.2\" cy=\"62.4\" r=\"3.5\" fill=\"#3D2A9E\"/><circle cx=\"229.6\" cy=\"115.2\" r=\"3.5\" fill=\"#1B1726\"/><circle cx=\"256.0\" cy=\"80.0\" r=\"3.5\" fill=\"#D99A1E\"/><text x=\"182.0\" y=\"186.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">C(2, 1)</text><text x=\"310.0\" y=\"160.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">A(7, 1)</text><text x=\"147.2\" y=\"78.4\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">B</text><text x=\"266.0\" y=\"72.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">T(5, 5)</text><text x=\"245.0\" y=\"185.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">r = 5</text><text x=\"199.8\" y=\"139.6\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">d = 3</text><text x=\"272.8\" y=\"133.6\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">4</text><text x=\"126.8\" y=\"46.6\" font-size=\"14\" fill=\"#3D2A9E\" text-anchor=\"end\" font-style=\"italic\">s</text><text x=\"188.8\" y=\"22.6\" font-size=\"14\" fill=\"#D99A1E\" text-anchor=\"start\" font-style=\"italic\">t</text><text x=\"392.0\" y=\"62.0\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"start\" font-weight=\"600\">Reta s: 3x + 4y − 25 = 0</text><text x=\"392.0\" y=\"84.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">distância de C a s: 3 &lt; r</text><text x=\"392.0\" y=\"106.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">secante, corda AB</text><text x=\"392.0\" y=\"128.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">AB = 2 · √(5² − 3²) = 8</text><text x=\"392.0\" y=\"178.0\" font-size=\"13\" fill=\"#D99A1E\" text-anchor=\"start\" font-weight=\"600\">Reta t: 3x + 4y − 35 = 0</text><text x=\"392.0\" y=\"200.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">distância de C a t: 5 = r</text><text x=\"392.0\" y=\"222.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">tangente no ponto T</text><text x=\"392.0\" y=\"244.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">perpendicular ao raio CT</text></svg>",
+     "leg": "A distância do centro à reta decide tudo: com d = 3, a reta s corta uma corda de comprimento 8; com d = 5, a reta t é tangente em T."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um terreno tem a forma do pentágono de vértices \\(A(0, 0)\\), \\(B(8, 0)\\), \\(C(10, 4)\\), \\(D(4, 8)\\) e \\(E(0, 6)\\), nessa ordem, num mapa em que cada unidade vale 10 m. Qual é a área do terreno, em metros quadrados?",
+     "r": "Passo 1: os vértices já estão na ordem do contorno; aplique o cadarço, fechando em \\(A\\). Passo 2: \\(A \\to B\\): \\(0 \\cdot 0 - 8 \\cdot 0 = 0\\). \\(B \\to C\\): \\(8 \\cdot 4 - 10 \\cdot 0 = 32\\). \\(C \\to D\\): \\(10 \\cdot 8 - 4 \\cdot 4 = 64\\). \\(D \\to E\\): \\(4 \\cdot 6 - 0 \\cdot 8 = 24\\). \\(E \\to A\\): \\(0 \\cdot 0 - 0 \\cdot 6 = 0\\). Passo 3: soma 120, área \\(\\frac{120}{2} = 60\\) unidades de área. Passo 4: escala. Cada unidade de área vale \\(10 \\times 10 = 100\\,\\mathrm{m^2}\\), então o terreno tem \\(6000\\,\\mathrm{m^2}\\). Conferência: o pentágono cabe no retângulo de 10 por 8 (área 80), e os três cantos que sobram são triângulos de áreas 4, 12 e 4; \\(80 - 20 = 60\\)."
+    },
+    {
+     "q": "Uma marcenaria faz \\(x\\) mesas e \\(y\\) estantes por semana. Cada mesa usa 2 chapas de madeira e 1 hora de pintura; cada estante usa 1 chapa e 3 horas de pintura. Há 10 chapas e 15 horas de pintura por semana. O lucro é de 40 reais por mesa e 30 por estante. Qual é o lucro máximo?",
+     "r": "Passo 1: restrições: \\(2x + y \\le 10\\) (chapas), \\(x + 3y \\le 15\\) (pintura), \\(x \\ge 0\\) e \\(y \\ge 0\\). Lucro: \\(L = 40x + 30y\\). Passo 2: vértices da região. Nos eixos: \\((0, 0)\\), \\((5, 0)\\) e \\((0, 5)\\). No cruzamento das fronteiras: de \\(2x + y = 10\\), \\(y = 10 - 2x\\); em \\(x + 3y = 15\\): \\(x + 30 - 6x = 15\\), \\(x = 3\\) e \\(y = 4\\). Passo 3: lucro em cada vértice: \\(0\\); \\(200\\); \\(150\\); e em \\((3, 4)\\), \\(120 + 120 = 240\\). Passo 4: o máximo é 240 reais, com 3 mesas e 4 estantes. Conferência: \\((3, 4)\\) usa \\(6 + 4 = 10\\) chapas e \\(3 + 12 = 15\\) horas, tudo o que há."
+    },
+    {
+     "q": "Considere a circunferência \\((x - 1)^2 + (y + 2)^2 = 100\\). (a) Qual é o comprimento da corda determinada pela reta \\(3x - 4y + 19 = 0\\)? (b) Qual é a equação da reta tangente no ponto \\(T(7, 6)\\)?",
+     "r": "Passo 1: centro \\(C(1, -2)\\) e raio 10. Passo 2: distância do centro à reta: \\(d = \\frac{|3 + 8 + 19|}{5} = 6\\). Como \\(6 \\lt 10\\), a reta é secante. Passo 3: corda \\(= 2\\sqrt{100 - 36} = 2 \\cdot 8 = 16\\). Passo 4: \\(T\\) está na curva, pois \\(6^2 + 8^2 = 100\\). O raio \\(CT\\) tem inclinação \\(\\frac{8}{6} = \\frac{4}{3}\\), então a tangente tem \\(-\\frac{3}{4}\\): \\(y - 6 = -\\frac{3}{4}(x - 7)\\), ou \\(3x + 4y - 45 = 0\\). Conferência: a distância de \\(C\\) a essa reta é \\(\\frac{|3 - 8 - 45|}{5} = 10\\), igual ao raio."
+    }
+   ],
+   "erros": [
+    "Esquecer o módulo ou a divisão por 2: a área é \\(\\frac{|D|}{2}\\), nunca \\(D\\) e nunca negativa. Com área dada e um parâmetro, \\(|D| = 2S\\) costuma dar dois valores.",
+    "Aplicar o cadarço com os vértices fora da ordem do contorno, ou esquecer a parcela que volta do último vértice para o primeiro.",
+    "Escolher o lado da inequação no olho. Teste um ponto: em \\(x - y \\ge 1\\), a origem dá \\(0 \\ge 1\\), falso, então a região é o lado que não contém a origem.",
+    "Dar a meia corda como resposta: \\(\\sqrt{r^2 - d^2}\\) é só a metade. A corda é \\(2\\sqrt{r^2 - d^2}\\)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Calcule a área do triângulo de vértices \\(A(0, 0)\\), \\(B(6, 0)\\) e \\(C(2, 5)\\).",
+     "r": "\\(D = 0(0 - 5) + 6(5 - 0) + 2(0 - 0) = 30\\), e \\(S = \\frac{30}{2} = 15\\). Conferindo: base 6 sobre o eixo \\(x\\) e altura 5.",
+     "gab": {
+      "t": "num",
+      "v": [
+       15
+      ],
+      "u": "",
+      "dica": "área"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para que valor de \\(k\\) os pontos \\(A(1, 1)\\), \\(B(3, 5)\\) e \\(C(k, 11)\\) estão alinhados?",
+     "r": "\\(D = 1(5 - 11) + 3(11 - 1) + k(1 - 5) = -6 + 30 - 4k = 24 - 4k\\). \\(D = 0\\) dá \\(k = 6\\). Conferindo: de \\(A\\) para \\(B\\) a inclinação é 2, e de \\(B\\) para \\((6, 11)\\) é \\(\\frac{6}{3} = 2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6
+      ],
+      "u": "",
+      "dica": "valor de k"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma reta passa a 4 cm do centro de uma circunferência de raio 5 cm. Qual é o comprimento da corda que ela determina?",
+     "r": "Corda \\(= 2\\sqrt{5^2 - 4^2} = 2\\sqrt{9} = 6\\) cm. O 3 é só a metade.",
+     "gab": {
+      "t": "num",
+      "v": [
+       6
+      ],
+      "u": "cm",
+      "dica": "comprimento da corda"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule a área do quadrilátero de vértices \\(A(-2, 1)\\), \\(B(3, -1)\\), \\(C(5, 4)\\) e \\(D(0, 6)\\), nessa ordem.",
+     "r": "Cadarço: \\((-2)(-1) - 3 \\cdot 1 = -1\\); \\(3 \\cdot 4 - 5 \\cdot (-1) = 17\\); \\(5 \\cdot 6 - 0 \\cdot 4 = 30\\); \\(0 \\cdot 1 - (-2) \\cdot 6 = 12\\). Soma 58, área \\(\\frac{58}{2} = 29\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       29
+      ],
+      "u": "",
+      "dica": "área"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Qual é a área da região do plano definida por \\(x \\ge 0\\), \\(y \\ge 0\\), \\(x \\le 3\\) e \\(x + y \\le 5\\)?",
+     "r": "Vértices: \\((0, 0)\\), \\((3, 0)\\), \\((3, 2)\\) (onde \\(x = 3\\) encontra \\(x + y = 5\\)) e \\((0, 5)\\). É um trapézio de bases 5 e 2 (verticais) e altura 3: \\(\\frac{(5 + 2) \\cdot 3}{2} = 10{,}5\\). Pelo cadarço: \\(0 + 6 + 15 + 0 = 21\\), metade \\(10{,}5\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       10.5
+      ],
+      "u": "",
+      "dica": "área"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Escreva, na forma reduzida, a equação da reta tangente à circunferência \\(x^2 + y^2 - 2x - 4y = 0\\) no ponto \\(T(3, 3)\\).",
+     "r": "Completando quadrados: \\((x - 1)^2 + (y - 2)^2 = 5\\), centro \\(C(1, 2)\\). \\(T\\) está na curva: \\(4 + 1 = 5\\). O raio \\(CT\\) tem inclinação \\(\\frac{3 - 2}{3 - 1} = \\frac{1}{2}\\), então a tangente tem \\(m = -2\\): \\(y - 3 = -2(x - 3)\\), ou \\(y = -2x + 9\\). Conferindo: a distância de \\(C\\) a \\(2x + y - 9 = 0\\) é \\(\\frac{|2 + 2 - 9|}{\\sqrt{5}} = \\sqrt{5}\\), o raio.",
+     "gab": {
+      "t": "expr",
+      "v": "-2*x+9",
+      "var": "x",
+      "dica": "y em função de x"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma cooperativa tem 10 hectares para plantar milho (\\(x\\) hectares) e feijão (\\(y\\) hectares). Cada hectare de milho exige 2 dias de trabalho e cada hectare de feijão exige 4 dias; há 28 dias disponíveis. O lucro é de 3 mil reais por hectare de milho e 5 mil por hectare de feijão. Quantos hectares de cada cultura dão o lucro máximo, e qual é esse lucro, em milhares de reais?",
+     "r": "Restrições: \\(x + y \\le 10\\), \\(2x + 4y \\le 28\\) (ou \\(x + 2y \\le 14\\)), \\(x \\ge 0\\), \\(y \\ge 0\\). Lucro \\(L = 3x + 5y\\). Vértices: \\((0, 0)\\), \\((10, 0)\\), \\((0, 7)\\) e o cruzamento de \\(x + y = 10\\) com \\(x + 2y = 14\\): \\(y = 4\\), \\(x = 6\\). Lucros: \\(0\\); \\(30\\); \\(35\\); e em \\((6, 4)\\), \\(18 + 20 = 38\\). Máximo: 6 ha de milho e 4 ha de feijão, 38 mil reais. Plantar só feijão, a cultura mais lucrativa, renderia 35 mil, porque os dias de trabalho acabam com 7 hectares.",
+     "gab": {
+      "t": "num",
+      "v": [
+       6,
+       4,
+       38
+      ],
+      "u": "",
+      "dica": "hectares de milho, hectares de feijão e lucro (mil reais); sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) O triângulo de vértices \\(A(1, 2)\\), \\(B(4, 6)\\) e \\(C(k, 2)\\) tem área 10. Quais são os valores possíveis de \\(k\\)?",
+     "r": "\\(D = 1(6 - 2) + 4(2 - 2) + k(2 - 6) = 4 - 4k\\). Área 10 pede \\(|4 - 4k| = 20\\): \\(4 - 4k = 20\\) dá \\(k = -4\\); \\(4 - 4k = -20\\) dá \\(k = 6\\). Conferindo pela geometria: \\(A\\) e \\(C\\) estão na reta \\(y = 2\\), a base mede \\(|k - 1| = 5\\) e a altura é \\(6 - 2 = 4\\); \\(\\frac{5 \\cdot 4}{2} = 10\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6,
+       -4
+      ],
+      "u": "",
+      "dica": "os dois valores de k; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) A reta \\(4x - 3y + 11 = 0\\) corta a circunferência \\(x^2 + y^2 - 10x - 4y - 140 = 0\\) nos pontos \\(A\\) e \\(B\\). Sendo \\(C\\) o centro da circunferência, calcule o comprimento da corda \\(AB\\) e a área do triângulo \\(ABC\\).",
+     "r": "Completando quadrados: \\((x - 5)^2 + (y - 2)^2 = 140 + 25 + 4 = 169\\), centro \\(C(5, 2)\\) e raio 13. Distância de \\(C\\) à reta: \\(d = \\frac{|20 - 6 + 11|}{5} = 5\\). Corda: \\(AB = 2\\sqrt{169 - 25} = 2 \\cdot 12 = 24\\). No triângulo \\(ABC\\), a base é a corda e a altura é a distância do centro à reta: \\(\\frac{24 \\cdot 5}{2} = 60\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       24,
+       60
+      ],
+      "u": "",
+      "dica": "comprimento da corda e área do triângulo; sep. por ;"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A área do triângulo de vértices \\(A(2, 1)\\), \\(B(6, 1)\\) e \\(C(3, 7)\\) é:",
+     "alts": [
+      "24",
+      "12",
+      "10",
+      "6",
+      "14"
+     ],
+     "c": 1,
+     "com": "\\(A\\) e \\(B\\) estão na reta \\(y = 1\\): base 4 e altura \\(7 - 1 = 6\\), área \\(\\frac{4 \\cdot 6}{2} = 12\\). Pela fórmula, \\(|D| = 24\\); quem esquece de dividir por 2 marca 24."
+    },
+    {
+     "q": "Os pontos \\((1, 2)\\), \\((3, 8)\\) e \\((k, -1)\\) estão alinhados quando \\(k\\) vale:",
+     "alts": [
+      "\\(-1\\)",
+      "\\(1\\)",
+      "\\(2\\)",
+      "\\(0\\)",
+      "\\(\\frac{1}{2}\\)"
+     ],
+     "c": 3,
+     "com": "\\(D = 1(8 + 1) + 3(-1 - 2) + k(2 - 8) = 9 - 9 - 6k = -6k\\), que zera em \\(k = 0\\). Outro caminho: a inclinação é 3 e a reta é \\(y = 3x - 1\\), que passa por \\((0, -1)\\)."
+    },
+    {
+     "q": "Qual dos pontos pertence à região definida por \\(x + y \\le 4\\) e \\(x - y \\ge 1\\)?",
+     "alts": [
+      "\\((1, 1)\\)",
+      "\\((3, 2)\\)",
+      "\\((3, 0)\\)",
+      "\\((0, 0)\\)",
+      "\\((2, 3)\\)"
+     ],
+     "c": 2,
+     "com": "\\((3, 0)\\): \\(3 \\le 4\\) e \\(3 \\ge 1\\), as duas valem. \\((1, 1)\\) e \\((0, 0)\\) falham em \\(x - y \\ge 1\\); \\((3, 2)\\) e \\((2, 3)\\) têm soma 5. A pegadinha é testar só uma das inequações."
+    },
+    {
+     "q": "(Estilo ENEM) Uma oficina produz \\(x\\) peças do tipo A e \\(y\\) do tipo B por dia, com \\(x \\ge 0\\), \\(y \\ge 0\\), \\(2x + y \\le 8\\) e \\(x + 3y \\le 9\\). O lucro, em centenas de reais, é \\(L = 2x + 3y\\). O lucro máximo é:",
+     "alts": [
+      "8",
+      "9",
+      "13",
+      "17",
+      "12"
+     ],
+     "c": 4,
+     "com": "Vértices: \\((0, 0)\\), \\((4, 0)\\), \\((3, 2)\\) e \\((0, 3)\\), com \\(L = 0\\), 8, 12 e 9. Máximo 12, em \\((3, 2)\\). O 17 vem de usar \\((4, 3)\\), o maior \\(x\\) com o maior \\(y\\), ponto que fica fora da região."
+    },
+    {
+     "q": "As circunferências \\(x^2 + y^2 = 4\\) e \\((x - 3)^2 + (y - 4)^2 = 49\\) são:",
+     "alts": [
+      "tangentes internamente",
+      "secantes",
+      "tangentes externamente",
+      "exteriores",
+      "concêntricas"
+     ],
+     "c": 0,
+     "com": "Centros \\((0, 0)\\) e \\((3, 4)\\), a distância 5; raios 2 e 7. Como \\(5 = 7 - 2\\), a menor encosta por dentro da maior. Quem compara só com a soma (\\(5 \\lt 9\\)) marca secantes."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Área do triângulo pelas coordenadas",
+     "v": "\\(S = \\frac{|D|}{2}\\), com \\(D = x_A(y_B - y_C) + x_B(y_C - y_A) + x_C(y_A - y_B)\\)."
+    },
+    {
+     "f": "Condição de alinhamento de três pontos",
+     "v": "\\(D = 0\\): o triângulo tem área zero."
+    },
+    {
+     "f": "Como saber qual lado da reta uma inequação representa?",
+     "v": "Teste um ponto fora da reta (a origem, se der). Se a inequação valer, é o lado dele."
+    },
+    {
+     "f": "Onde uma expressão linear atinge o máximo numa região poligonal?",
+     "v": "Em um vértice. Calcule o valor em cada vértice e compare."
+    },
+    {
+     "f": "Comprimento da corda",
+     "v": "\\(2\\sqrt{r^2 - d^2}\\), com \\(d\\) a distância do centro à reta."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. Fundamentos de Matemática Elementar, vol. 7 (Geometria Analítica), Atual, capítulos sobre a reta (área do triângulo, condição de alinhamento e inequações do 1º grau) e sobre a circunferência"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 3, Saraiva, capítulos sobre a reta e sobre a circunferência"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: contexto & aplicações, vol. 3, Ática, capítulos sobre a reta e sobre a circunferência"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 3, Moderna, capítulos sobre a reta e sobre a circunferência"
+    }
+   ],
+   "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 7, capítulos sobre a reta (área, alinhamento e inequações) e sobre a circunferência.",
+   "video": "",
+   "id": 194,
+   "missao": {
+    "gancho": {
+     "h": "Só do mais lucrativo?",
+     "p": "Uma confeitaria lucra R$ 30 por bolo e R$ 40 por torta. O forno aguenta 6 fornadas por dia, uma por doce. O bolo leva 1 kg de farinha, a torta leva 2 kg, e há 8 kg por dia.",
+     "palpite": {
+      "q": "Qual produção dá o maior lucro no dia?",
+      "alts": [
+       "Só tortas, que lucram mais por unidade",
+       "Só bolos, que gastam menos farinha",
+       "4 bolos e 2 tortas",
+       "3 bolos e 3 tortas"
+      ],
+      "c": 2,
+      "rev": "Só tortas: a farinha dá para 4, lucro \\(4 \\cdot 40 = 160\\). Só bolos: o forno dá para 6, lucro \\(6 \\cdot 30 = 180\\). Com 4 bolos e 2 tortas, usa-se o forno todo (6 fornadas) e a farinha toda (\\(4 + 4 = 8\\) kg): lucro \\(120 + 80 = 200\\). Já 3 bolos e 3 tortas pediriam 9 kg de farinha. O melhor ponto é um vértice da região das produções possíveis."
+     }
+    },
+    "sabia": "O método simplex, criado pelo matemático George Dantzig em 1947, resolve problemas de otimização linear com milhares de variáveis andando de vértice em vértice da região.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Qual é a área do triângulo de vértices \\(A(1, 1)\\), \\(B(5, 1)\\) e \\(C(2, 6)\\)?",
+      "r": 10,
+      "com": "\\(D = 1(1 - 6) + 5(6 - 1) + 2(1 - 1) = 20\\) e \\(S = \\frac{20}{2} = 10\\). Confere com base 4 e altura 5."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Qual é a área do paralelogramo de vértices \\((0, 0)\\), \\((5, 0)\\), \\((6, 3)\\) e \\((1, 3)\\), nessa ordem?",
+      "r": 15,
+      "com": "Cadarço: \\(0 + (5 \\cdot 3 - 6 \\cdot 0) + (6 \\cdot 3 - 1 \\cdot 3) + 0 = 30\\), metade 15. Confere com base 5 e altura 3."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Qual destes pontos obedece a \\(x + 2y \\le 8\\)?",
+      "alts": [
+       "\\((4, 3)\\)",
+       "\\((2, 3)\\)",
+       "\\((0, 5)\\)",
+       "\\((6, 2)\\)"
+      ],
+      "c": 1,
+      "com": "\\(2 + 6 = 8\\), e \\(8 \\le 8\\) vale: o ponto está na fronteira, que faz parte da região. Nos outros três a conta dá 10."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "Numa região poligonal fechada, o máximo de \\(L = 3x + 2y\\) acontece em algum vértice.",
+      "v": true,
+      "com": "As retas de nível são paralelas; o último ponto da região que elas tocam é um canto (ou um lado inteiro, que inclui vértices)."
+     },
+     {
+      "apos": 4,
+      "tipo": "numero",
+      "q": "Uma reta passa a 8 cm do centro de uma circunferência de raio 10 cm. Quanto mede a corda?",
+      "r": 12,
+      "un": " cm",
+      "com": "\\(2\\sqrt{10^2 - 8^2} = 2\\sqrt{36} = 12\\). O 6 é só a metade."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         0,
+         0
+        ],
+        [
+         3,
+         0
+        ],
+        [
+         3,
+         1
+        ],
+        [
+         0,
+         4
+        ]
+       ]
+      },
+      "missao": "Marque os quatro vértices da região \\(x \\ge 0\\), \\(y \\ge 0\\), \\(x \\le 3\\) e \\(x + y \\le 4\\).",
+      "dica": "Três vértices estão nos eixos. O quarto é onde \\(x = 3\\) encontra \\(x + y = 4\\).",
+      "fim": "Os vértices são \\((0, 0)\\), \\((3, 0)\\), \\((3, 1)\\) e \\((0, 4)\\). O ponto \\((4, 0)\\) fica de fora, porque não obedece a \\(x \\le 3\\)."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": -0.5,
+        "b": 4
+       }
+      },
+      "missao": "Desenhe a fronteira da farinha, \\(x + 2y = 8\\).",
+      "dica": "Isole \\(y\\): \\(y = -\\frac{1}{2}x + 4\\).",
+      "fim": "A região \\(x + 2y \\le 8\\) é tudo o que fica nessa reta ou abaixo dela: a origem dá \\(0 \\le 8\\)."
+     },
+     {
+      "w": "triangulo",
+      "cfg": {
+       "alvo": {
+        "c": 10
+       }
+      },
+      "missao": "Numa circunferência de raio 10, a distância do centro à reta e a meia corda são os catetos. Monte um triângulo com hipotenusa 10.",
+      "dica": "Procure dois catetos inteiros cujos quadrados somem 100.",
+      "fim": "Catetos 6 e 8: se a reta passa a 6 do centro, a meia corda mede 8 e a corda mede 16."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Para que valor de \\(k\\) os pontos \\((0, 0)\\), \\((2, 3)\\) e \\((6, k)\\) ficam alinhados?",
+      "r": 9,
+      "com": "A inclinação é \\(\\frac{3}{2}\\): em \\(x = 6\\), \\(y = 9\\). Pelo determinante, \\(D = 2k - 18 = 0\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "O ponto \\((3, 3)\\) pertence à região \\(x + y \\le 5\\).",
+      "v": false,
+      "com": "\\(3 + 3 = 6\\), que é maior que 5: o ponto fica do outro lado da reta."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Uma reta passa a 7 cm do centro de uma circunferência de raio 5 cm. Ela é:",
+      "alts": [
+       "secante",
+       "tangente",
+       "exterior"
+      ],
+      "c": 2,
+      "com": "\\(d = 7 \\gt r = 5\\): a reta não toca a circunferência, e não há corda."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para achar o lucro máximo numa região poligonal.",
+      "itens": [
+       "escrever as restrições como inequações",
+       "desenhar a região",
+       "achar os vértices",
+       "calcular o lucro em cada vértice",
+       "escolher o maior valor"
+      ],
+      "com": "O máximo de uma expressão linear está sempre num vértice; por isso basta testar os cantos."
+     },
+     {
+      "tipo": "pares",
+      "q": "Duas circunferências têm raios 5 e 3. Ligue a distância entre os centros à posição relativa.",
+      "pares": [
+       [
+        "\\(d = 10\\)",
+        "exteriores"
+       ],
+       [
+        "\\(d = 8\\)",
+        "tangentes externamente"
+       ],
+       [
+        "\\(d = 4\\)",
+        "secantes"
+       ],
+       [
+        "\\(d = 2\\)",
+        "tangentes internamente"
+       ]
+      ],
+      "com": "Compare \\(d\\) com a soma \\(5 + 3 = 8\\) e com a diferença \\(5 - 3 = 2\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Numa circunferência de raio 5, uma reta passa a 2 do centro. Mais ou menos, quanto mede a corda?",
+      "min": 0,
+      "max": 12,
+      "passo": 0.1,
+      "r": 9.17,
+      "tol": 0.3,
+      "com": "\\(2\\sqrt{25 - 4} = 2\\sqrt{21} \\approx 9{,}17\\). Perto do centro, a corda quase chega ao diâmetro, 10."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "lacuna",
+     "q": "Calcule a área do triângulo \\(A(1, 1)\\), \\(B(5, 1)\\), \\(C(1, 7)\\).",
+     "txt": "O determinante vale \\(D\\) = [] e a área é [].",
+     "tiles": [
+      "24",
+      "12",
+      "48",
+      "6",
+      "10"
+     ],
+     "r": [
+      "24",
+      "12"
+     ],
+     "com": "\\(D = 1(1 - 7) + 5(7 - 1) + 1(1 - 1) = 24\\) e \\(S = \\frac{24}{2} = 12\\). Confere: catetos 4 e 6."
+    },
+    {
+     "tipo": "escolha",
+     "q": "Qual figura mostra a região \\(y \\ge x\\)?",
+     "alts": [
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"figura\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"10\" x2=\"110\" y2=\"10\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"20\" y1=\"10\" x2=\"20\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"20\" x2=\"110\" y2=\"20\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"30\" y1=\"10\" x2=\"30\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"30\" x2=\"110\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"40\" x2=\"110\" y2=\"40\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"50\" x2=\"110\" y2=\"50\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"60\" y1=\"10\" x2=\"60\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"60\" x2=\"110\" y2=\"60\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"70\" x2=\"110\" y2=\"70\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"80\" x2=\"110\" y2=\"80\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"90\" x2=\"110\" y2=\"90\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"100\" x2=\"110\" y2=\"100\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"110\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"5\" y1=\"60\" x2=\"115\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"5\" x2=\"60\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polygon points=\"10,110 110,10 110,110\" fill=\"#8762F3\" fill-opacity=\".3\"/><path d=\"M5.0 115.0L115.0 5.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"figura\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"10\" x2=\"110\" y2=\"10\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"20\" y1=\"10\" x2=\"20\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"20\" x2=\"110\" y2=\"20\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"30\" y1=\"10\" x2=\"30\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"30\" x2=\"110\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"40\" x2=\"110\" y2=\"40\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"50\" x2=\"110\" y2=\"50\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"60\" y1=\"10\" x2=\"60\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"60\" x2=\"110\" y2=\"60\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"70\" x2=\"110\" y2=\"70\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"80\" x2=\"110\" y2=\"80\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"90\" x2=\"110\" y2=\"90\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"100\" x2=\"110\" y2=\"100\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"110\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"5\" y1=\"60\" x2=\"115\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"5\" x2=\"60\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polygon points=\"10,110 110,10 10,10\" fill=\"#8762F3\" fill-opacity=\".3\"/><path d=\"M5.0 115.0L115.0 5.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"figura\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"10\" x2=\"110\" y2=\"10\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"20\" y1=\"10\" x2=\"20\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"20\" x2=\"110\" y2=\"20\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"30\" y1=\"10\" x2=\"30\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"30\" x2=\"110\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"40\" x2=\"110\" y2=\"40\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"50\" x2=\"110\" y2=\"50\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"60\" y1=\"10\" x2=\"60\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"60\" x2=\"110\" y2=\"60\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"70\" x2=\"110\" y2=\"70\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"80\" x2=\"110\" y2=\"80\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"90\" x2=\"110\" y2=\"90\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"100\" x2=\"110\" y2=\"100\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"110\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"5\" y1=\"60\" x2=\"115\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"5\" x2=\"60\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polygon points=\"10,10 110,110 110,10\" fill=\"#8762F3\" fill-opacity=\".3\"/><path d=\"M5.0 5.0L115.0 115.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"figura\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"10\" x2=\"110\" y2=\"10\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"20\" y1=\"10\" x2=\"20\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"20\" x2=\"110\" y2=\"20\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"30\" y1=\"10\" x2=\"30\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"30\" x2=\"110\" y2=\"30\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"40\" x2=\"110\" y2=\"40\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"50\" x2=\"110\" y2=\"50\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"60\" y1=\"10\" x2=\"60\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"60\" x2=\"110\" y2=\"60\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"70\" x2=\"110\" y2=\"70\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"80\" x2=\"110\" y2=\"80\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"90\" x2=\"110\" y2=\"90\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"100\" x2=\"110\" y2=\"100\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"10\" y1=\"110\" x2=\"110\" y2=\"110\" stroke=\"currentColor\" stroke-opacity=\".15\"/><line x1=\"5\" y1=\"60\" x2=\"115\" y2=\"60\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"5\" x2=\"60\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polygon points=\"10,10 110,110 10,110\" fill=\"#8762F3\" fill-opacity=\".3\"/><path d=\"M5.0 5.0L115.0 115.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>"
+     ],
+     "c": 1,
+     "com": "A fronteira é a reta \\(y = x\\), que sobe passando pela origem. Teste \\((0, 3)\\): \\(3 \\ge 0\\) vale, então é o lado de cima."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte a inequação da região que fica na reta \\(y = 2x + 1\\) ou abaixo dela.",
+     "tiles": [
+      "\\(y\\)",
+      "≤",
+      "\\(2x + 1\\)",
+      "≥",
+      "=",
+      "\\(x\\)"
+     ],
+     "r": [
+      "\\(y\\)",
+      "≤",
+      "\\(2x + 1\\)"
+     ],
+     "ou": [
+      [
+       "\\(2x + 1\\)",
+       "≥",
+       "\\(y\\)"
+      ]
+     ],
+     "com": "Abaixo da reta, o \\(y\\) do ponto é menor que o \\(y\\) da reta: \\(y \\le 2x + 1\\). A origem serve de teste: \\(0 \\le 1\\)."
+    },
+    {
+     "tipo": "numero",
+     "q": "Qual é a área do quadrilátero de vértices \\((0, 0)\\), \\((6, 0)\\), \\((4, 4)\\) e \\((0, 2)\\), nessa ordem?",
+     "r": 16,
+     "com": "Cadarço: \\(0 + (6 \\cdot 4 - 4 \\cdot 0) + (4 \\cdot 2 - 0 \\cdot 4) + 0 = 32\\), e a metade é 16."
+    },
+    {
+     "tipo": "reta",
+     "q": "Leve o ponto até o \\(k\\) que alinha \\((1, 1)\\), \\((2, 3)\\) e \\((4, k)\\).",
+     "min": 0,
+     "max": 10,
+     "passo": 1,
+     "marcas": 5,
+     "r": 7,
+     "com": "De \\((1, 1)\\) para \\((2, 3)\\) a reta sobe 2 a cada 1 de avanço. De \\(x = 2\\) até \\(x = 4\\) ela sobe mais 4: \\(k = 7\\)."
+    },
+    {
+     "tipo": "pares",
+     "q": "O lucro é \\(L = 2x + 3y\\). Ligue cada vértice ao lucro.",
+     "pares": [
+      [
+       "\\((4, 0)\\)",
+       "8"
+      ],
+      [
+       "\\((3, 2)\\)",
+       "12"
+      ],
+      [
+       "\\((0, 3)\\)",
+       "9"
+      ]
+     ],
+     "com": "Substitua as coordenadas: \\(8 + 0\\), \\(6 + 6\\) e \\(0 + 9\\). O maior, 12, está no vértice \\((3, 2)\\)."
+    },
+    {
+     "tipo": "widget",
+     "w": "triangulo",
+     "cfg": {
+      "alvo": {
+       "c": 5
+      }
+     },
+     "q": "Raio 5 e reta a 3 do centro: monte o triângulo do raio, da distância e da meia corda.",
+     "resp": "catetos 3 e 4, hipotenusa 5",
+     "com": "A meia corda mede \\(\\sqrt{25 - 9} = 4\\), então a corda mede 8."
+    },
+    {
+     "tipo": "vf",
+     "q": "Se uma reta passa a 6 do centro de uma circunferência de raio 10, a corda mede 8.",
+     "v": false,
+     "com": "8 é a metade: \\(\\sqrt{100 - 36} = 8\\). A corda é o dobro, 16."
+    }
+   ]
   }
  ]
 }

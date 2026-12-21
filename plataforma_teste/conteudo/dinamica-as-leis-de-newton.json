@@ -4516,6 +4516,653 @@
      "com": "A deformação vem primeiro, e sempre em metros quando \\(k\\) está em N/m."
     }
    ]
+  },
+  {
+   "id": 162,
+   "t": "Leis de Kepler e movimento de satélites",
+   "tema": "Gravitação",
+   "min": 28,
+   "intro": "O GPS do celular, a antena parabólica e a previsão do tempo dependem de satélites que ficam anos em órbita sem motor ligado. As leis de Kepler e a gravitação de Newton explicam por que eles não caem, com que velocidade andam, quanto tempo levam por volta e quanta energia custa colocá-los lá.",
+   "secoes": [
+    {
+     "h": "O canhão de Newton: orbitar é cair sem chegar",
+     "p": [
+      "Chute uma bola na horizontal do alto de um morro. Ela cai um pouco à frente. Chute mais forte e ela cai mais longe. Newton imaginou um canhão no topo de uma montanha altíssima, atirando cada vez mais forte. Chega uma velocidade em que o chão, que é curvo, se afasta por baixo da bala no mesmo ritmo em que ela cai. A bala continua caindo, mas nunca chega ao solo. Ela entrou em <b>órbita</b>.",
+      "Dá para achar essa velocidade com o que você já sabe de força centrípeta. Numa órbita circular rente à superfície, a única força é o peso, e ele faz o papel de resultante centrípeta: \\(m\\,g=\\frac{m\\,v^2}{R}\\). Logo \\(v=\\sqrt{g\\,R}\\). Com \\(g=10\\,\\mathrm{m/s^2}\\) e \\(R=6{,}4\\times 10^{6}\\,\\mathrm{m}\\), sai \\(v=\\sqrt{6{,}4\\times 10^{7}}=8\\,000\\,\\mathrm{m/s}\\). São \\(8\\,\\mathrm{km/s}\\), quase \\(29\\,000\\,\\mathrm{km/h}\\).",
+      "Um satélite, então, não fica lá em cima porque escapou da gravidade. Ele fica porque anda de lado rápido o bastante. O foguete serve para duas coisas: subir acima da atmosfera, onde não há ar para frear, e principalmente dar essa velocidade horizontal. Depois disso o motor desliga e a gravidade faz o resto."
+     ]
+    },
+    {
+     "h": "As leis de Kepler como ferramenta de conta",
+     "p": [
+      "O conteúdo de gravitação universal já apresentou as três leis: órbitas elípticas com o Sol num dos focos, áreas iguais em tempos iguais e \\(\\frac{T^2}{r^3}\\) constante. Aqui o objetivo é usar cada uma para calcular. Elas valem para qualquer corpo que gira em torno de outro bem mais massivo: planetas e cometas em torno do Sol, a Lua e os satélites artificiais em torno da Terra, as luas de Júpiter em torno de Júpiter.",
+      "Da primeira lei, guarde a geometria da elipse. O eixo maior vai do ponto mais próximo ao ponto mais distante do astro central, então mede \\(r_{\\min}+r_{\\max}\\). A metade dele é o <b>semieixo maior</b>, \\(a=\\frac{r_{\\min}+r_{\\max}}{2}\\), que é o raio médio da órbita. É esse \\(a\\) que entra na terceira lei quando a órbita não é circular. Para corpos em torno da Terra, os nomes dos extremos mudam para <b>perigeu</b> (mais perto) e <b>apogeu</b> (mais longe).",
+      "Da segunda lei saem duas contas. A primeira: o tempo gasto num trecho é proporcional à área varrida. Se a área varrida num trecho é um quinto da área da elipse, o planeta gastou um quinto do período. A segunda vale só nos dois extremos da órbita, onde a velocidade é perpendicular à linha que liga os corpos: \\(v_p\\,r_p=v_a\\,r_a\\). Se no afélio o planeta está 3 vezes mais longe do Sol que no periélio, a velocidade lá é 3 vezes menor.",
+      "A terceira lei, \\(\\frac{T^2}{a^3}=\\text{constante}\\), compara corpos que giram em torno do <b>mesmo</b> astro. A constante do Sol serve para todos os planetas, a da Terra serve para a Lua e para todos os satélites artificiais, mas uma não serve no lugar da outra."
+     ]
+    },
+    {
+     "h": "De Newton a Kepler: a dedução para órbita circular",
+     "p": [
+      "Kepler descobriu a terceira lei olhando tabelas de observações. Newton mostrou de onde ela vem, e essa dedução é pedida em provas discursivas. Passo 1: num satélite de massa \\(m\\) em órbita circular de raio \\(r\\) em torno de um astro de massa \\(M\\), a gravidade é a resultante centrípeta, \\(\\frac{G\\,M\\,m}{r^2}=\\frac{m\\,v^2}{r}\\). Passo 2: a massa \\(m\\) cancela e sobra a <b>velocidade orbital</b>, \\(v=\\sqrt{\\frac{G\\,M}{r}}\\). Passo 3: em uma volta o satélite percorre \\(2\\pi r\\) no tempo \\(T\\), então \\(v=\\frac{2\\pi r}{T}\\).",
+      "Passo 4: iguale os quadrados das duas expressões de \\(v\\). Fica \\(\\frac{4\\pi^2 r^2}{T^2}=\\frac{G\\,M}{r}\\), e isolando o período: \\[T^2=\\frac{4\\pi^2}{G\\,M}\\,r^3\\qquad\\Rightarrow\\qquad \\frac{T^2}{r^3}=\\frac{4\\pi^2}{G\\,M}\\] A razão só depende da massa do astro central. É por isso que ela é a mesma para todos os planetas do Sol, e é assim que se mede a massa de um planeta: basta observar o raio e o período da órbita de uma de suas luas.",
+      "Duas consequências resolvem a maioria das questões. Primeira: \\(v\\) é proporcional a \\(\\frac{1}{\\sqrt r}\\). Raio 4 vezes maior, velocidade 2 vezes menor. Segunda: \\(T\\) é proporcional a \\(r^{3/2}\\), ou seja, a \\(r\\sqrt r\\). Raio 4 vezes maior, período \\(4\\cdot\\sqrt4=8\\) vezes maior. Nenhuma das duas depende da massa do satélite: um parafuso solto e uma estação de 400 toneladas, na mesma órbita, andam lado a lado.",
+      "Quando o enunciado dá \\(g\\) e o raio \\(R\\) do planeta em vez de \\(G\\) e \\(M\\), use \\(G\\,M=g\\,R^2\\), que vem de \\(g=\\frac{G\\,M}{R^2}\\). Num satélite a uma altura igual ao raio da Terra, \\(r=2R\\) e \\(v=\\sqrt{\\frac{g\\,R^2}{2R}}=\\sqrt{\\frac{g\\,R}{2}}\\approx 5{,}7\\,\\mathrm{km/s}\\). Repare que \\(r\\) é sempre a distância ao <b>centro</b>: \\(r=R+h\\)."
+     ]
+    },
+    {
+     "h": "Satélite geoestacionário e imponderabilidade",
+     "p": [
+      "Um satélite <b>geoestacionário</b> fica parado em relação ao chão. Para isso ele precisa de três coisas ao mesmo tempo: período igual ao da rotação da Terra (\\(24\\,\\mathrm{h}\\)), órbita no plano do equador e giro no mesmo sentido da Terra, de oeste para leste. Só o período não basta. Um satélite de \\(24\\,\\mathrm{h}\\) em órbita inclinada sobe e desce no céu ao longo do dia.",
+      "Como o período está fixado, a terceira lei fixa o raio. Com \\(G\\,M=4{,}0\\times 10^{14}\\,\\mathrm{m^3/s^2}\\) e \\(T=86\\,400\\,\\mathrm{s}\\), a conta \\(r^3=\\frac{G\\,M\\,T^2}{4\\pi^2}\\) dá \\(r\\approx 4{,}2\\times 10^{7}\\,\\mathrm{m}\\), isto é, \\(42\\,000\\,\\mathrm{km}\\) do centro, cerca de 6,6 raios terrestres, ou \\(36\\,000\\,\\mathrm{km}\\) de altura. Só existe essa órbita geoestacionária, e todos os satélites desse tipo dividem o mesmo anel sobre o equador, a uns \\(3{,}1\\,\\mathrm{km/s}\\).",
+      "E a <b>imponderabilidade</b>? Coloque uma balança sob os pés de um astronauta em órbita. As forças nele são a gravidade local, \\(m\\,g'\\), e a normal \\(N\\) da balança. A resultante tem de ser a centrípeta: \\(m\\,g'-N=\\frac{m\\,v^2}{r}\\). Mas a velocidade orbital é justamente a que faz \\(\\frac{v^2}{r}=g'\\). Sobra \\(N=0\\). A balança marca zero porque ela cai junto com o astronauta, não porque a gravidade sumiu. É a mesma situação do elevador em queda livre, só que durando meses."
+     ]
+    },
+    {
+     "h": "Velocidade de escape e energia em órbita",
+     "p": [
+      "Longe da superfície, a energia potencial gravitacional não é mais \\(m\\,g\\,h\\), porque \\(g\\) muda com a distância. A expressão geral é \\(E_p=-\\frac{G\\,M\\,m}{r}\\), com o zero colocado no infinito. O sinal negativo indica um corpo preso ao planeta: é preciso <b>fornecer</b> energia para afastá-lo.",
+      "Em órbita circular, use \\(v^2=\\frac{G\\,M}{r}\\) na energia cinética: \\(E_c=\\frac{m\\,v^2}{2}=\\frac{G\\,M\\,m}{2r}\\). A cinética vale metade do módulo da potencial. Somando, a energia mecânica é \\(E=E_c+E_p=-\\frac{G\\,M\\,m}{2r}\\). Ela é negativa e <b>aumenta</b> (fica menos negativa) quando o raio cresce. Órbita mais alta tem mais energia total, apesar de ter menos velocidade.",
+      "Daí sai um resultado que parece estranho e as provas adoram. Um satélite baixo que roça o ar rarefeito perde energia mecânica. Com \\(E\\) menor, o raio diminui, e com raio menor a velocidade \\(v=\\sqrt{G\\,M/r}\\) <b>aumenta</b>. O atrito faz o satélite andar mais rápido. Não há contradição: ao descer, ele perde energia potencial em dobro, metade vira energia cinética e metade vira calor.",
+      "A <b>velocidade de escape</b> é a menor velocidade de lançamento com que um corpo, sem motor e sem resistência do ar, se afasta para sempre. No limite ele chega ao infinito parado, com energia mecânica zero: \\(\\frac{m\\,v^2}{2}-\\frac{G\\,M\\,m}{R}=0\\). Então \\(v_e=\\sqrt{\\frac{2\\,G\\,M}{R}}=\\sqrt{2\\,g\\,R}\\). Compare com a órbita rasante, \\(\\sqrt{g\\,R}\\): a velocidade de escape é \\(\\sqrt2\\) vezes maior. Para a Terra, \\(\\sqrt{2\\cdot 10\\cdot 6{,}4\\times 10^{6}}\\approx 11{,}3\\,\\mathrm{km/s}\\). Ela não depende da massa do corpo lançado nem da direção do lançamento."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "O ENEM cobra o tema em contexto: satélites de comunicação e de GPS, lixo espacial, astronautas flutuando, sondas que deixam a Terra. Em geral a questão é conceitual ou de proporção. FUVEST, UNICAMP, UNESP e as escolas militares pedem a dedução de \\(v\\) e de \\(T\\), comparações com a terceira lei, o raio da órbita geoestacionária, velocidade de escape de outro planeta e a energia para mudar de órbita.",
+      "As pegadinhas se repetem: usar a altura \\(h\\) no lugar de \\(r=R+h\\); dizer que o satélite mais alto é mais rápido; comparar pela terceira lei corpos que giram em torno de astros diferentes; usar \\(m\\,g\\,h\\) com \\(g=10\\,\\mathrm{m/s^2}\\) para alturas de milhares de quilômetros; esquecer o sinal negativo da energia; e achar que a velocidade de escape depende da massa do foguete. Um hábito que evita erro: escreva primeiro \\(\\frac{G\\,M\\,m}{r^2}=\\frac{m\\,v^2}{r}\\), cancele o que cancela e só então pense em números. Quase sempre a resposta sai por proporção.",
+      "<b>Resumo para revisar</b>: órbita é queda livre com velocidade lateral. Leis de Kepler: elipse com o astro central num foco, e raio médio \\(a=\\frac{r_{\\min}+r_{\\max}}{2}\\); áreas iguais em tempos iguais, com \\(v_p\\,r_p=v_a\\,r_a\\) nos extremos; \\(\\frac{T^2}{a^3}\\) constante para o mesmo astro central. Órbita circular: \\(v=\\sqrt{\\frac{G\\,M}{r}}\\) e \\(T^2=\\frac{4\\pi^2}{G\\,M}\\,r^3\\), com \\(r=R+h\\) e \\(G\\,M=g\\,R^2\\); nada disso depende da massa do satélite. Geoestacionário: \\(T=24\\,\\mathrm{h}\\), sobre o equador, no sentido da rotação, a \\(36\\,000\\,\\mathrm{km}\\) de altura. Imponderabilidade: normal zero, gravidade presente. Escape: \\(v_e=\\sqrt{2\\,g\\,R}\\), que é \\(\\sqrt2\\) vezes a velocidade da órbita rasante. Energia em órbita circular: \\(E_c=\\frac{G\\,M\\,m}{2r}\\), \\(E_p=-\\frac{G\\,M\\,m}{r}\\), \\(E=-\\frac{G\\,M\\,m}{2r}\\)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[v=\\sqrt{\\frac{G\\,M}{r}}\\qquad r=R+h\\]",
+     "d": "Velocidade orbital em órbita circular de raio \\(r\\) (distância ao centro). Não depende da massa do satélite. Na órbita rasante, \\(v=\\sqrt{g\\,R}\\)."
+    },
+    {
+     "f": "\\[T^2=\\frac{4\\pi^2}{G\\,M}\\,r^3\\qquad \\frac{T_A^2}{r_A^3}=\\frac{T_B^2}{r_B^3}\\]",
+     "d": "Terceira lei de Kepler deduzida da gravitação: a razão só depende da massa do astro central."
+    },
+    {
+     "f": "\\[a=\\frac{r_{\\min}+r_{\\max}}{2}\\]",
+     "d": "Semieixo maior (raio médio) de uma órbita elíptica: é ele que entra na terceira lei."
+    },
+    {
+     "f": "\\[v_p\\,r_p=v_a\\,r_a\\]",
+     "d": "Consequência da lei das áreas nos dois extremos da órbita: mais perto, mais rápido."
+    },
+    {
+     "f": "\\[v_e=\\sqrt{\\frac{2\\,G\\,M}{R}}=\\sqrt{2\\,g\\,R}\\]",
+     "d": "Velocidade de escape a partir da superfície: \\(\\sqrt2\\) vezes a velocidade da órbita rasante."
+    },
+    {
+     "f": "\\[E_c=\\frac{G\\,M\\,m}{2r}\\qquad E_p=-\\frac{G\\,M\\,m}{r}\\qquad E=-\\frac{G\\,M\\,m}{2r}\\]",
+     "d": "Energias de um satélite em órbita circular: a mecânica é negativa e cresce com o raio."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um satélite gira em órbita circular rasante à Terra (despreze a altura e o ar). Com \\(g=10\\,\\mathrm{m/s^2}\\), \\(R=6{,}4\\times 10^{6}\\,\\mathrm{m}\\) e \\(\\pi\\approx 3{,}14\\), ache a velocidade e o período.",
+     "r": "Passo 1: o peso é a resultante centrípeta, \\(m\\,g=\\frac{m\\,v^2}{R}\\), então \\(v=\\sqrt{g\\,R}=\\sqrt{6{,}4\\times 10^{7}}=8\\,000\\,\\mathrm{m/s}\\). Passo 2: uma volta mede \\(2\\pi R=2\\cdot 3{,}14\\cdot 6{,}4\\times 10^{6}\\approx 4{,}02\\times 10^{7}\\,\\mathrm{m}\\). Passo 3: \\(T=\\frac{2\\pi R}{v}\\approx\\frac{4{,}02\\times 10^{7}}{8\\,000}\\approx 5\\,020\\,\\mathrm{s}\\), cerca de 84 minutos. Conferência: a Estação Espacial, um pouco mais alta, leva uns 92 minutos, coerente com raio maior, período maior."
+    },
+    {
+     "q": "Um satélite geoestacionário tem período de \\(24\\,\\mathrm{h}\\) e órbita de raio \\(42\\,000\\,\\mathrm{km}\\). Outro satélite gira em torno da Terra numa órbita circular de raio \\(10\\,500\\,\\mathrm{km}\\). Qual o período dele? Qual a razão entre as velocidades dos dois?",
+     "r": "Passo 1: os dois giram em torno da Terra, então vale \\(\\frac{T_1^2}{r_1^3}=\\frac{T_2^2}{r_2^3}\\). Passo 2: \\(\\frac{r_2}{r_1}=\\frac{10\\,500}{42\\,000}=\\frac14\\). Passo 3: \\(\\left(\\frac{T_2}{T_1}\\right)^2=\\left(\\frac14\\right)^3=\\frac{1}{64}\\), logo \\(\\frac{T_2}{T_1}=\\frac18\\) e \\(T_2=\\frac{24}{8}=3\\,\\mathrm{h}\\). Passo 4: \\(v\\) é proporcional a \\(\\frac{1}{\\sqrt r}\\); com raio 4 vezes menor, a velocidade é \\(\\sqrt4=2\\) vezes maior. Conferência por \\(v=\\frac{2\\pi r}{T}\\): o caminho é 4 vezes menor e o tempo 8 vezes menor, \\(\\frac{1/4}{1/8}=2\\). Bate."
+    },
+    {
+     "q": "Uma sonda de \\(1\\,000\\,\\mathrm{kg}\\) está na superfície da Terra (\\(g=10\\,\\mathrm{m/s^2}\\), \\(R=6{,}4\\times 10^{6}\\,\\mathrm{m}\\)). Desprezando o ar e a rotação da Terra, ache a velocidade de escape e a energia cinética mínima para ela escapar. Compare com a energia cinética da órbita rasante.",
+     "r": "Passo 1: \\(v_e=\\sqrt{2\\,g\\,R}=\\sqrt{2\\cdot 10\\cdot 6{,}4\\times 10^{6}}=\\sqrt{1{,}28\\times 10^{8}}\\approx 1{,}13\\times 10^{4}\\,\\mathrm{m/s}\\), ou \\(11{,}3\\,\\mathrm{km/s}\\). Passo 2: \\(E_c=\\frac{m\\,v_e^2}{2}=m\\,g\\,R=1\\,000\\cdot 10\\cdot 6{,}4\\times 10^{6}=6{,}4\\times 10^{10}\\,\\mathrm{J}\\). Passo 3: na órbita rasante \\(v^2=g\\,R\\), então \\(E_c=\\frac{m\\,g\\,R}{2}=3{,}2\\times 10^{10}\\,\\mathrm{J}\\). Conferência: escapar custa o dobro da energia cinética da órbita rasante, o que combina com \\(v_e=\\sqrt2\\,v\\), já que a energia vai com \\(v^2\\)."
+    }
+   ],
+   "erros": [
+    "Usar a altura no lugar do raio da órbita. Nas fórmulas, \\(r\\) é a distância ao centro do planeta: \\(r=R+h\\). Um satélite a \\(600\\,\\mathrm{km}\\) de altura tem \\(r=7\\,000\\,\\mathrm{km}\\), não 600.",
+    "Achar que o satélite mais alto é mais rápido. Como \\(v=\\sqrt{G\\,M/r}\\), quanto maior o raio, menor a velocidade e maior o período.",
+    "Dizer que o astronauta flutua porque não há gravidade. Em órbita baixa a gravidade ainda vale perto de 90% do valor no chão; o que vale zero é a normal, porque tudo cai junto.",
+    "Comparar pela terceira lei corpos que giram em torno de astros diferentes, ou tratar \\(T\\) como proporcional a \\(r\\). A razão \\(\\frac{T^2}{r^3}\\) é uma para o Sol e outra para a Terra, e o período cresce com \\(r^{3/2}\\)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um planeta gira em torno do Sol numa órbita de raio médio \\(9\\,\\mathrm{UA}\\). Sabendo que a Terra está a \\(1\\,\\mathrm{UA}\\) e leva 1 ano, qual o período desse planeta, em anos?",
+     "r": "\\(T^2=r^3=9^3=729\\), então \\(T=\\sqrt{729}=27\\) anos.",
+     "gab": {
+      "t": "num",
+      "v": [
+       27
+      ],
+      "u": "anos",
+      "dica": "período em anos"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um satélite descreve órbita circular de raio \\(1{,}6\\times 10^{7}\\,\\mathrm{m}\\) em torno da Terra. Com \\(G\\,M=4{,}0\\times 10^{14}\\,\\mathrm{m^3/s^2}\\), qual a velocidade orbital, em m/s?",
+     "r": "\\(v=\\sqrt{\\frac{G\\,M}{r}}=\\sqrt{\\frac{4{,}0\\times 10^{14}}{1{,}6\\times 10^{7}}}=\\sqrt{2{,}5\\times 10^{7}}=5\\,000\\,\\mathrm{m/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5000
+      ],
+      "u": "m/s",
+      "dica": "velocidade em m/s"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Considere para a Lua \\(g=1{,}6\\,\\mathrm{m/s^2}\\) e \\(R=1{,}8\\times 10^{6}\\,\\mathrm{m}\\). Qual a velocidade de escape na superfície lunar, em m/s?",
+     "r": "\\(v_e=\\sqrt{2\\,g\\,R}=\\sqrt{2\\cdot 1{,}6\\cdot 1{,}8\\times 10^{6}}=\\sqrt{5{,}76\\times 10^{6}}=2\\,400\\,\\mathrm{m/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2400
+      ],
+      "u": "m/s",
+      "dica": "velocidade em m/s"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um cometa passa a \\(0{,}5\\,\\mathrm{UA}\\) do Sol no periélio e chega a \\(7{,}5\\,\\mathrm{UA}\\) no afélio. Ache o semieixo maior da órbita, em UA, e o período, em anos.",
+     "r": "Passo 1: \\(a=\\frac{0{,}5+7{,}5}{2}=4\\,\\mathrm{UA}\\). Passo 2: em anos e UA, \\(T^2=a^3=64\\), então \\(T=8\\) anos.",
+     "gab": {
+      "t": "num",
+      "v": [
+       4,
+       8
+      ],
+      "u": "",
+      "dica": "semieixo maior (UA); período (anos); sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um planeta passa pelo periélio a \\(2{,}0\\times 10^{10}\\,\\mathrm{m}\\) da sua estrela, com velocidade de \\(60\\,\\mathrm{km/s}\\). No afélio ele está a \\(6{,}0\\times 10^{10}\\,\\mathrm{m}\\). Qual a velocidade no afélio, em km/s?",
+     "r": "Passo 1: nos extremos da órbita, \\(v_p\\,r_p=v_a\\,r_a\\). Passo 2: \\(v_a=\\frac{60\\cdot 2{,}0\\times 10^{10}}{6{,}0\\times 10^{10}}=20\\,\\mathrm{km/s}\\). Três vezes mais longe, três vezes mais lento.",
+     "gab": {
+      "t": "num",
+      "v": [
+       20
+      ],
+      "u": "km/s",
+      "dica": "velocidade em km/s"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um satélite de \\(500\\,\\mathrm{kg}\\) está em órbita circular de raio \\(8{,}0\\times 10^{6}\\,\\mathrm{m}\\) em torno da Terra (\\(G\\,M=4{,}0\\times 10^{14}\\,\\mathrm{m^3/s^2}\\)). Ache a energia cinética, a energia potencial gravitacional e a energia mecânica, em joules.",
+     "r": "Passo 1: \\(E_c=\\frac{G\\,M\\,m}{2r}=\\frac{4{,}0\\times 10^{14}\\cdot 500}{1{,}6\\times 10^{7}}=1{,}25\\times 10^{10}\\,\\mathrm{J}\\). Passo 2: \\(E_p=-\\frac{G\\,M\\,m}{r}=-2{,}5\\times 10^{10}\\,\\mathrm{J}\\). Passo 3: \\(E=E_c+E_p=-1{,}25\\times 10^{10}\\,\\mathrm{J}\\). A mecânica é o oposto da cinética.",
+     "gab": {
+      "t": "num",
+      "v": [
+       12500000000.0,
+       -25000000000.0,
+       -12500000000.0
+      ],
+      "u": "J",
+      "dica": "Ec; Ep; E (em J, com sinal); sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um planeta tem massa 8 vezes a da Terra e raio 2 vezes o da Terra. A velocidade de escape da Terra é \\(11{,}2\\,\\mathrm{km/s}\\). (a) Qual a velocidade de escape desse planeta, em km/s? (b) O período de um satélite em órbita rasante nesse planeta é quantas vezes o período da órbita rasante na Terra?",
+     "r": "(a) \\(v_e=\\sqrt{\\frac{2\\,G\\,M}{R}}\\) é proporcional a \\(\\sqrt{M/R}\\): \\(\\sqrt{8/2}=2\\), então \\(v_e=2\\cdot 11{,}2=22{,}4\\,\\mathrm{km/s}\\). (b) \\(T^2=\\frac{4\\pi^2 R^3}{G\\,M}\\), então \\(T\\) é proporcional a \\(\\sqrt{R^3/M}=\\sqrt{2^3/8}=1\\). O período é o mesmo: os dois planetas têm a mesma densidade, e o período da órbita rasante só depende dela.",
+     "gab": {
+      "t": "num",
+      "v": [
+       22.4,
+       1
+      ],
+      "u": "",
+      "dica": "velocidade de escape (km/s); razão entre os períodos; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) A Lua gira em torno da Terra a cerca de \\(384\\,000\\,\\mathrm{km}\\) do centro do planeta, com período próximo de 27 dias. Um satélite de TV precisa ter período de 1 dia para parecer parado no céu. Usando a terceira lei de Kepler, ache (a) quantas vezes o raio da órbita da Lua é maior que o do satélite; (b) o raio da órbita do satélite, em km; (c) a altura dele acima da superfície, em km, com \\(R=6\\,400\\,\\mathrm{km}\\).",
+     "r": "(a) \\(\\left(\\frac{r_L}{r_s}\\right)^3=\\left(\\frac{T_L}{T_s}\\right)^2=27^2=729\\), então \\(\\frac{r_L}{r_s}=\\sqrt[3]{729}=9\\). (b) \\(r_s=\\frac{384\\,000}{9}\\approx 42\\,700\\,\\mathrm{km}\\). (c) \\(h=r_s-R\\approx 42\\,700-6\\,400=36\\,300\\,\\mathrm{km}\\). O valor aceito é perto de \\(36\\,000\\,\\mathrm{km}\\); a diferença vem de arredondar o período da Lua para 27 dias.",
+     "gab": {
+      "t": "num",
+      "v": [
+       9,
+       42666.67,
+       36266.67
+      ],
+      "u": "",
+      "dica": "razão dos raios; raio (km); altura (km); sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um satélite de \\(200\\,\\mathrm{kg}\\) passa de uma órbita circular de raio \\(8{,}0\\times 10^{6}\\,\\mathrm{m}\\) para outra de raio \\(1{,}6\\times 10^{7}\\,\\mathrm{m}\\) em torno da Terra (\\(G\\,M=4{,}0\\times 10^{14}\\,\\mathrm{m^3/s^2}\\)). (a) Qual a energia mínima que os motores precisam fornecer, em joules? (b) Qual a variação da energia cinética do satélite, em joules?",
+     "r": "(a) \\(E=-\\frac{G\\,M\\,m}{2r}\\). Na órbita baixa, \\(E_1=-\\frac{4{,}0\\times 10^{14}\\cdot 200}{1{,}6\\times 10^{7}}=-5{,}0\\times 10^{9}\\,\\mathrm{J}\\); na alta, \\(E_2=-\\frac{8{,}0\\times 10^{16}}{3{,}2\\times 10^{7}}=-2{,}5\\times 10^{9}\\,\\mathrm{J}\\). Energia fornecida: \\(E_2-E_1=2{,}5\\times 10^{9}\\,\\mathrm{J}\\). (b) Em órbita circular \\(E_c=-E\\): passa de \\(5{,}0\\times 10^{9}\\) para \\(2{,}5\\times 10^{9}\\,\\mathrm{J}\\), variação de \\(-2{,}5\\times 10^{9}\\,\\mathrm{J}\\). O satélite recebe energia e termina mais lento (de cerca de \\(7{,}1\\) para \\(5{,}0\\,\\mathrm{km/s}\\)), porque a potencial sobe \\(5{,}0\\times 10^{9}\\,\\mathrm{J}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2500000000.0,
+       -2500000000.0
+      ],
+      "u": "J",
+      "dica": "energia fornecida; variação de Ec (com sinal); sep. por ;"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Dois satélites giram em órbitas circulares em torno do mesmo planeta. O raio da órbita de B é 9 vezes o da órbita de A. O período de B é quantas vezes o de A?",
+     "alts": [
+      "3",
+      "9",
+      "27",
+      "81",
+      "729"
+     ],
+     "c": 2,
+     "com": "\\(T^2\\) é proporcional a \\(r^3\\): \\(9^3=729\\) e \\(\\sqrt{729}=27\\). Quem para em 729 esqueceu a raiz; quem marca 9 tratou \\(T\\) como proporcional a \\(r\\)."
+    },
+    {
+     "q": "Um planeta em órbita elíptica gasta o mesmo tempo para ir de A até B, perto do periélio, e de C até D, perto do afélio. É correto afirmar que:",
+     "alts": [
+      "os arcos AB e CD têm o mesmo comprimento",
+      "a área varrida em CD é maior, porque o planeta está mais longe",
+      "a velocidade média é a mesma nos dois trechos",
+      "as áreas varridas são iguais e o arco AB é mais comprido",
+      "a área varrida em AB é maior, porque o planeta está mais rápido"
+     ],
+     "c": 3,
+     "com": "Lei das áreas: tempos iguais, áreas iguais. Perto do Sol a linha que liga os dois corpos é curta, então o planeta precisa percorrer um arco maior para varrer a mesma área. Igual é a área, não o arco nem a velocidade."
+    },
+    {
+     "q": "Para um satélite ser geoestacionário, ele precisa ter:",
+     "alts": [
+      "período de 24 h, em qualquer órbita",
+      "período de 24 h, órbita sobre o equador e giro no sentido da rotação da Terra",
+      "velocidade nula em relação ao centro da Terra",
+      "órbita que passa sobre os polos a cada 12 h",
+      "altura em que a gravidade da Terra é nula"
+     ],
+     "c": 1,
+     "com": "São três condições juntas: \\(T=24\\,\\mathrm{h}\\), plano do equador e mesmo sentido da rotação. Só o período não basta. E ele não está parado: anda a cerca de \\(3\\,\\mathrm{km/s}\\), junto com o chão abaixo dele."
+    },
+    {
+     "q": "A velocidade de um satélite em órbita rasante à Terra é de cerca de \\(8\\,\\mathrm{km/s}\\). A velocidade de escape, a partir da superfície, para um foguete de massa \\(m\\) e para outro de massa \\(2m\\) vale, respectivamente:",
+     "alts": [
+      "\\(8\\,\\mathrm{km/s}\\) e \\(16\\,\\mathrm{km/s}\\)",
+      "\\(11{,}3\\,\\mathrm{km/s}\\) e \\(22{,}6\\,\\mathrm{km/s}\\)",
+      "\\(16\\,\\mathrm{km/s}\\) e \\(16\\,\\mathrm{km/s}\\)",
+      "\\(11{,}3\\,\\mathrm{km/s}\\) e \\(16\\,\\mathrm{km/s}\\)",
+      "\\(11{,}3\\,\\mathrm{km/s}\\) e \\(11{,}3\\,\\mathrm{km/s}\\)"
+     ],
+     "c": 4,
+     "com": "\\(v_e=\\sqrt{2\\,g\\,R}=\\sqrt2\\cdot\\sqrt{g\\,R}\\approx 1{,}41\\cdot 8\\approx 11{,}3\\,\\mathrm{km/s}\\), e a massa do foguete cancela na conta. O foguete mais pesado precisa de mais energia, mas da mesma velocidade."
+    },
+    {
+     "q": "Um satélite em órbita circular baixa perde energia mecânica aos poucos, por atrito com o ar rarefeito. Enquanto isso acontece:",
+     "alts": [
+      "o raio da órbita diminui e a velocidade aumenta",
+      "o raio da órbita diminui e a velocidade diminui",
+      "o raio da órbita aumenta e a velocidade diminui",
+      "o raio não muda e a velocidade diminui",
+      "o raio da órbita aumenta e a velocidade aumenta"
+     ],
+     "c": 0,
+     "com": "\\(E=-\\frac{G\\,M\\,m}{2r}\\): energia menor significa raio menor. E \\(v=\\sqrt{G\\,M/r}\\) cresce quando \\(r\\) diminui. A pegadinha é pensar no atrito do dia a dia, que só freia: aqui a queda de energia potencial paga o calor e ainda sobra para aumentar a cinética."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Velocidade orbital em órbita circular",
+     "v": "\\(v=\\sqrt{\\frac{G\\,M}{r}}\\), com \\(r=R+h\\). Não depende da massa do satélite."
+    },
+    {
+     "f": "Terceira lei de Kepler, com a constante",
+     "v": "\\(\\frac{T^2}{r^3}=\\frac{4\\pi^2}{G\\,M}\\): só depende da massa do astro central."
+    },
+    {
+     "f": "As três condições do satélite geoestacionário",
+     "v": "\\(T=24\\,\\mathrm{h}\\), órbita sobre o equador, mesmo sentido da rotação da Terra (cerca de \\(36\\,000\\,\\mathrm{km}\\) de altura)."
+    },
+    {
+     "f": "Velocidade de escape",
+     "v": "\\(v_e=\\sqrt{2\\,g\\,R}\\), que é \\(\\sqrt2\\) vezes a velocidade da órbita rasante. Na Terra, cerca de \\(11\\,\\mathrm{km/s}\\)."
+    },
+    {
+     "f": "Energia mecânica em órbita circular",
+     "v": "\\(E=-\\frac{G\\,M\\,m}{2r}\\): negativa, e maior quanto maior o raio."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 1, Moderna, capítulo sobre gravitação universal (leis de Kepler, satélites em órbita circular e velocidade de escape)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Helou, R. D.; Gualter, J. B.; Newton, V. B. Tópicos de Física, vol. 1, Saraiva, parte de Dinâmica, capítulo sobre gravitação (leis de Kepler e satélites)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Hewitt, P. G. Física Conceitual, Bookman, capítulo sobre movimento de projéteis e de satélites"
+    },
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 2, LTC, capítulo sobre gravitação (leis de Kepler, satélites: órbitas e energia, velocidade de escape)"
+    }
+   ],
+   "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre gravitação universal (leis de Kepler e satélites).",
+   "video": "",
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 350\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"kp1a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"kp1p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"kp1t\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#2A2732\"/></marker></defs><path d=\"M180.0 160.0 L159.0 244.8 L155.4 241.1 L151.8 237.3 L148.5 233.5 L145.3 229.5 L142.3 225.5 L139.5 221.5 L136.8 217.3 L134.4 213.2 L132.1 208.9 L130.0 204.6 L128.1 200.3 L126.4 195.9 L124.9 191.5 L123.6 187.1 L122.5 182.6 L121.6 178.1 L120.9 173.6 L120.4 169.1 L120.1 164.5 L120.0 160.0 L120.1 155.5 L120.4 150.9 L120.9 146.4 L121.6 141.9 L122.5 137.4 L123.6 132.9 L124.9 128.5 L126.4 124.1 L128.1 119.7 L130.0 115.4 L132.1 111.1 L134.4 106.8 L136.8 102.7 L139.5 98.5 L142.3 94.5 L145.3 90.5 L148.5 86.5 L151.8 82.7 L155.4 78.9 L159.0 75.2 Z\" fill=\"#8762F3\" fill-opacity=\".15\" stroke=\"#8762F3\" stroke-width=\"1\"/><path d=\"M180.0 160.0 L518.3 141.5 L518.5 142.5 L518.6 143.4 L518.8 144.3 L518.9 145.2 L519.1 146.1 L519.2 147.1 L519.3 148.0 L519.4 148.9 L519.5 149.8 L519.6 150.8 L519.7 151.7 L519.7 152.6 L519.8 153.5 L519.8 154.4 L519.9 155.4 L519.9 156.3 L520.0 157.2 L520.0 158.1 L520.0 159.1 L520.0 160.0 L520.0 160.9 L520.0 161.9 L520.0 162.8 L519.9 163.7 L519.9 164.6 L519.8 165.6 L519.8 166.5 L519.7 167.4 L519.7 168.3 L519.6 169.2 L519.5 170.2 L519.4 171.1 L519.3 172.0 L519.2 172.9 L519.1 173.9 L518.9 174.8 L518.8 175.7 L518.6 176.6 L518.5 177.5 L518.3 178.5 Z\" fill=\"#8762F3\" fill-opacity=\".15\" stroke=\"#8762F3\" stroke-width=\"1\"/><ellipse cx=\"320\" cy=\"160\" rx=\"200\" ry=\"142.8\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><circle cx=\"180.0\" cy=\"160\" r=\"9\" fill=\"#D99A1E\"/><text x=\"194.0\" y=\"186\" font-size=\"13\" fill=\"#2A2732\">Sol (num dos focos)</text><circle cx=\"120\" cy=\"160\" r=\"5\" fill=\"#3D2A9E\"/><circle cx=\"520\" cy=\"160\" r=\"5\" fill=\"#3D2A9E\"/><line x1=\"120\" y1=\"160\" x2=\"120\" y2=\"92\" stroke=\"#8762F3\" stroke-width=\"2\" marker-end=\"url(#kp1p)\"/><line x1=\"520\" y1=\"160\" x2=\"520\" y2=\"186\" stroke=\"#8762F3\" stroke-width=\"2\" marker-end=\"url(#kp1p)\"/><text x=\"108\" y=\"156\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">periélio</text><text x=\"108\" y=\"174\" font-size=\"13\" font-weight=\"600\" fill=\"#8762F3\" text-anchor=\"end\">v máxima</text><text x=\"532\" y=\"156\" font-size=\"13\" fill=\"#2A2732\">afélio</text><text x=\"532\" y=\"174\" font-size=\"13\" font-weight=\"600\" fill=\"#8762F3\">v mínima</text><text x=\"152.0\" y=\"132\" font-size=\"14\" font-weight=\"600\" fill=\"#3D2A9E\" text-anchor=\"middle\">A₁</text><text x=\"430\" y=\"165\" font-size=\"14\" font-weight=\"600\" fill=\"#3D2A9E\" text-anchor=\"middle\">A₂</text><text x=\"340\" y=\"72\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">A₁ = A₂: áreas iguais em tempos iguais</text><line x1=\"122\" y1=\"322\" x2=\"518\" y2=\"322\" stroke=\"#2A2732\" stroke-width=\"1\" marker-start=\"url(#kp1t)\" marker-end=\"url(#kp1t)\"/><text x=\"320\" y=\"341\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">eixo maior = 2a (a é o raio médio da órbita)</text></svg>",
+     "leg": "Órbita elíptica com o Sol num dos focos. As duas regiões pintadas têm a mesma área e são varridas no mesmo tempo: perto do periélio o planeta percorre um arco longo, perto do afélio um arco curto. Por isso \\(v\\) é máxima no periélio e mínima no afélio."
+    },
+    {
+     "s": 3,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"kp2p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"kp2d\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#D99A1E\"/></marker></defs><circle cx=\"170\" cy=\"150\" r=\"118.7\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><circle cx=\"170\" cy=\"150\" r=\"19.1\" fill=\"none\" stroke=\"#D99A1E\" stroke-width=\"1.2\"/><circle cx=\"170\" cy=\"150\" r=\"18\" fill=\"#3D2A9E\" fill-opacity=\".15\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"246.3\" y1=\"59.1\" x2=\"216.7\" y2=\"94.3\" stroke=\"#D99A1E\" stroke-width=\"2\" marker-end=\"url(#kp2d)\"/><line x1=\"246.3\" y1=\"59.1\" x2=\"215.6\" y2=\"33.4\" stroke=\"#8762F3\" stroke-width=\"2\" marker-end=\"url(#kp2p)\"/><circle cx=\"246.3\" cy=\"59.1\" r=\"5\" fill=\"#3D2A9E\"/><text x=\"208\" y=\"27\" font-size=\"14\" font-weight=\"600\" fill=\"#8762F3\" text-anchor=\"end\">v</text><text x=\"197\" y=\"84\" font-size=\"14\" font-weight=\"600\" fill=\"#B07A12\" text-anchor=\"middle\">F</text><line x1=\"253.3\" y1=\"56.1\" x2=\"336\" y2=\"52\" stroke=\"#2A2732\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"342\" y=\"48\" font-size=\"13\" font-weight=\"600\" fill=\"#8762F3\">satélite geoestacionário</text><text x=\"342\" y=\"66\" font-size=\"13\" fill=\"#2A2732\">r ≈ 42 000 km (6,6 raios da Terra)</text><text x=\"342\" y=\"84\" font-size=\"13\" fill=\"#2A2732\">T = 24 h · v ≈ 3,1 km/s</text><line x1=\"188.7\" y1=\"146.2\" x2=\"336\" y2=\"146\" stroke=\"#2A2732\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"342\" y=\"142\" font-size=\"13\" font-weight=\"600\" fill=\"#B07A12\">órbita baixa (400 km de altura)</text><text x=\"342\" y=\"160\" font-size=\"13\" fill=\"#2A2732\">T ≈ 1,5 h · v ≈ 7,7 km/s</text><line x1=\"178.0\" y1=\"158.0\" x2=\"336\" y2=\"222\" stroke=\"#2A2732\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><text x=\"342\" y=\"218\" font-size=\"13\" font-weight=\"600\" fill=\"#3D2A9E\">Terra, R ≈ 6 400 km</text><text x=\"342\" y=\"236\" font-size=\"13\" fill=\"#2A2732\">a gravidade é a força centrípeta:</text><text x=\"342\" y=\"254\" font-size=\"13\" fill=\"#2A2732\">F aponta para o centro, v é tangente</text></svg>",
+     "leg": "Órbita baixa e órbita geoestacionária em escala com a Terra. A órbita baixa fica quase colada na superfície; a geoestacionária fica a 6,6 raios do centro. Quanto maior o raio, menor a velocidade e maior o período."
+    }
+   ],
+   "missao": {
+    "gancho": {
+     "h": "O atrito que acelera",
+     "p": "Um satélite em órbita baixa roça o restinho de ar que existe lá em cima. O atrito tira energia dele aos poucos, volta após volta.",
+     "palpite": {
+      "q": "O que acontece com a velocidade do satélite?",
+      "alts": [
+       "Diminui, e ele continua na mesma órbita",
+       "Diminui, e ele sobe para uma órbita mais alta",
+       "Aumenta, e ele desce para uma órbita mais baixa",
+       "Não muda, porque no espaço não há atrito"
+      ],
+      "c": 2,
+      "rev": "Aumenta. Com menos energia, o satélite desce para uma órbita de raio menor, e em órbita menor a velocidade é maior: \\(v = \\sqrt{\\frac{G\\,M}{r}}\\). A energia potencial que ele perde ao descer paga o calor do atrito e ainda sobra para aumentar a energia cinética."
+     }
+    },
+    "sabia": "O Sputnik 1, primeiro satélite artificial, foi lançado em 4 de outubro de 1957 e dava uma volta na Terra a cada 96 minutos, mais ou menos.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Num planeta com \\(g = 4\\,\\mathrm{m/s^2}\\) e raio \\(1{,}0 \\times 10^{6}\\,\\mathrm{m}\\), qual é a velocidade da órbita rasante, em m/s?",
+      "r": 2000,
+      "un": "m/s",
+      "com": "\\(v = \\sqrt{g\\,R} = \\sqrt{4 \\cdot 10^{6}} = 2000\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "No afélio, um cometa está 3 vezes mais longe do Sol do que no periélio. A velocidade dele no afélio é:",
+      "alts": [
+       "3 vezes maior",
+       "igual",
+       "3 vezes menor",
+       "9 vezes menor"
+      ],
+      "c": 2,
+      "com": "Nos extremos da órbita, \\(v_p\\,r_p = v_a\\,r_a\\). Distância 3 vezes maior, velocidade 3 vezes menor."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "O raio da órbita de um satélite fica 4 vezes maior. O período fica multiplicado por quanto?",
+      "r": 8,
+      "com": "\\(T^2 \\propto r^3\\): \\(4^3 = 64\\) e \\(\\sqrt{64} = 8\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "Todo satélite com período de 24 h é geoestacionário.",
+      "v": false,
+      "com": "Além do período, a órbita precisa estar sobre o equador e no sentido da rotação da Terra. Fora disso ele se move no céu ao longo do dia."
+     },
+     {
+      "apos": 4,
+      "tipo": "numero",
+      "q": "A velocidade da órbita rasante na Terra é 8 km/s. Qual é a velocidade de escape, em km/s? (use \\(\\sqrt{2} \\approx 1{,}41\\))",
+      "r": 11.3,
+      "tol": 0.1,
+      "un": "km/s",
+      "com": "\\(v_e = \\sqrt{2} \\cdot 8 \\approx 11{,}3\\,\\mathrm{km/s}\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "potencias",
+      "cfg": {
+       "alvo": 7
+      },
+      "missao": "O satélite geoestacionário fica a \\(4{,}2 \\times 10^{7}\\,\\mathrm{m}\\) do centro da Terra. Ache essa ordem de grandeza na escala.",
+      "fim": "\\(10^{7}\\,\\mathrm{m}\\): dezenas de milhares de quilômetros, 6,6 raios da Terra. A Lua está umas 9 vezes mais longe."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 24,
+       "passo": 1,
+       "marcas": 6,
+       "alvo": 3,
+       "ini": 24,
+       "un": "h",
+       "leit": "T = {v} h"
+      },
+      "missao": "O geoestacionário leva 24 h por volta. Leve o ponto até o período de um satélite com órbita de raio 4 vezes menor.",
+      "dica": "\\(T^2 \\propto r^3\\): raio dividido por 4, período dividido por \\(\\sqrt{4^3}\\).",
+      "fim": "\\(\\sqrt{64} = 8\\), então \\(T = \\frac{24}{8} = 3\\,\\mathrm{h}\\). Mais perto da Terra, volta mais curta e mais rápida."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Um planeta está a 9 UA do Sol. Quantos anos terrestres dura o ano dele?",
+      "r": 27,
+      "un": "anos",
+      "com": "\\(T^2 = r^3 = 729\\), então \\(T = 27\\) anos."
+     },
+     {
+      "tipo": "vf",
+      "q": "Na mesma órbita, um satélite de 2 toneladas e um de 200 kg têm a mesma velocidade.",
+      "v": true,
+      "com": "Em \\(\\frac{G\\,M\\,m}{r^2} = \\frac{m\\,v^2}{r}\\) a massa do satélite cancela: \\(v = \\sqrt{\\frac{G\\,M}{r}}\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "A energia mecânica de um satélite em órbita é negativa. Isso quer dizer que ele:",
+      "alts": [
+       "está parado",
+       "está preso ao planeta: precisa receber energia para escapar",
+       "não tem energia cinética",
+       "está caindo em direção ao solo"
+      ],
+      "c": 1,
+      "com": "O zero da energia potencial fica no infinito. Energia total negativa indica um corpo ligado ao planeta."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada lei de Kepler ao que ela diz.",
+      "pares": [
+       [
+        "lei das órbitas",
+        "elipse com o Sol num dos focos"
+       ],
+       [
+        "lei das áreas",
+        "mais rápido perto do Sol"
+       ],
+       [
+        "lei dos períodos",
+        "\\(\\frac{T^2}{r^3}\\) constante"
+       ]
+      ],
+      "com": "Órbitas, áreas e períodos, nessa ordem: primeira, segunda e terceira lei."
+     },
+     {
+      "tipo": "estima",
+      "q": "Quanto tempo leva uma volta na órbita rasante da Terra (8 km/s, volta de 40 000 km), em minutos?",
+      "min": 0,
+      "max": 200,
+      "passo": 2,
+      "r": 84,
+      "tol": 6,
+      "un": "min",
+      "com": "\\(\\frac{40\\,000}{8} = 5000\\,\\mathrm{s}\\), cerca de 84 minutos."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior período em torno da Terra:",
+      "itens": [
+       "Estação Espacial (cerca de 1,5 h)",
+       "satélite de GPS (cerca de 12 h)",
+       "satélite geoestacionário (24 h)",
+       "Lua (cerca de 27 dias)"
+      ],
+      "com": "Quanto maior o raio da órbita, maior o período: \\(T^2 \\propto r^3\\)."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "escolha",
+     "q": "Qual destas é a terceira lei de Kepler?",
+     "alts": [
+      "\\(\\frac{T^2}{r^3} = \\text{constante}\\)",
+      "\\(\\frac{T}{r} = \\text{constante}\\)",
+      "\\(T^2\\,r^3 = \\text{constante}\\)",
+      "\\(\\frac{T^3}{r^2} = \\text{constante}\\)"
+     ],
+     "c": 0,
+     "com": "Quadrado do período sobre cubo do raio médio: a mesma razão para todos os corpos que giram em torno do mesmo astro."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte a velocidade de um satélite em órbita circular.",
+     "tiles": [
+      "\\(v^2\\)",
+      "=",
+      "G",
+      "·",
+      "M",
+      "/",
+      "r",
+      "m",
+      "\\(r^2\\)"
+     ],
+     "r": [
+      "\\(v^2\\)",
+      "=",
+      "G",
+      "·",
+      "M",
+      "/",
+      "r"
+     ],
+     "com": "Da gravidade como centrípeta, \\(\\frac{G\\,M\\,m}{r^2} = \\frac{m\\,v^2}{r}\\), a massa do satélite cancela: \\(v^2 = \\frac{G\\,M}{r}\\).",
+     "ou": [
+      [
+       "\\(v^2\\)",
+       "=",
+       "M",
+       "·",
+       "G",
+       "/",
+       "r"
+      ],
+      [
+       "G",
+       "·",
+       "M",
+       "/",
+       "r",
+       "=",
+       "\\(v^2\\)"
+      ],
+      [
+       "M",
+       "·",
+       "G",
+       "/",
+       "r",
+       "=",
+       "\\(v^2\\)"
+      ]
+     ]
+    },
+    {
+     "tipo": "numero",
+     "q": "O raio da órbita de B é 9 vezes o de A, em torno do mesmo planeta. O período de B é quantas vezes o de A?",
+     "r": 27,
+     "com": "\\(T^2 \\propto r^3\\): \\(9^3 = 729\\) e \\(\\sqrt{729} = 27\\)."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "O raio de uma órbita circular fica 4 vezes maior:",
+     "txt": "a velocidade fica dividida por [] e o período fica multiplicado por []",
+     "tiles": [
+      "2",
+      "8",
+      "4",
+      "16",
+      "64"
+     ],
+     "r": [
+      "2",
+      "8"
+     ],
+     "com": "\\(v \\propto \\frac{1}{\\sqrt{r}}\\): \\(\\sqrt{4} = 2\\). \\(T \\propto r\\sqrt{r}\\): \\(4 \\cdot 2 = 8\\)."
+    },
+    {
+     "tipo": "reta",
+     "q": "Na Lua, \\(g = 1{,}6\\,\\mathrm{m/s^2}\\) e \\(R = 1{,}8 \\times 10^{6}\\,\\mathrm{m}\\). Leve o ponto até a velocidade de escape, em km/s.",
+     "min": 0,
+     "max": 5,
+     "passo": 0.1,
+     "marcas": 1,
+     "r": 2.4,
+     "com": "\\(v_e = \\sqrt{2\\,g\\,R} = \\sqrt{5{,}76 \\times 10^{6}} = 2400\\,\\mathrm{m/s} = 2{,}4\\,\\mathrm{km/s}\\)."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue cada situação à sua marca.",
+     "pares": [
+      [
+       "órbita rasante",
+       "\\(v = \\sqrt{g\\,R}\\)"
+      ],
+      [
+       "escape da superfície",
+       "\\(v = \\sqrt{2\\,g\\,R}\\)"
+      ],
+      [
+       "satélite geoestacionário",
+       "\\(T = 24\\,\\mathrm{h}\\)"
+      ],
+      [
+       "periélio",
+       "velocidade máxima na órbita"
+      ]
+     ],
+     "com": "A velocidade de escape é \\(\\sqrt{2}\\) vezes a da órbita rasante; o geoestacionário acompanha a rotação da Terra; perto do Sol o planeta anda mais rápido."
+    },
+    {
+     "tipo": "vf",
+     "q": "Dentro da Estação Espacial os objetos flutuam porque lá a gravidade é praticamente zero.",
+     "v": false,
+     "com": "A gravidade lá vale perto de 90% do valor no chão. Tudo flutua porque a estação e o que está dentro caem juntos: a normal é zero."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Ordene a dedução da terceira lei de Kepler para órbita circular.",
+     "itens": [
+      "gravidade = resultante centrípeta",
+      "\\(v^2 = \\frac{G\\,M}{r}\\)",
+      "trocar \\(v\\) por \\(\\frac{2\\pi r}{T}\\)",
+      "\\(T^2 = \\frac{4\\pi^2}{G\\,M}\\,r^3\\)"
+     ],
+     "com": "Primeiro a segunda lei de Newton na órbita, depois a ligação entre velocidade e período."
+    }
+   ]
   }
  ]
 }

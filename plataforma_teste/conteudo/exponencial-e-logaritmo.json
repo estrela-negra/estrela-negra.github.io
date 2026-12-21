@@ -3637,6 +3637,622 @@
      "com": "\\(\\beta = 10\\log\\frac{10^{-5}}{10^{-12}} = 10\\log 10^7 = 70\\) dB."
     }
    ]
+  },
+  {
+   "t": "Inequações exponenciais e logarítmicas",
+   "tema": "Logaritmo",
+   "min": 30,
+   "intro": "Equação pergunta «quando é igual?». Inequação pergunta «quando passa de?» ou «quando fica abaixo de?», que é a pergunta de quase todo problema real de juros, população e meia-vida. A técnica é a das equações, com dois cuidados novos: o sentido da desigualdade e a condição de existência.",
+   "secoes": [
+    {
+     "h": "Comparar potências: tudo depende da base",
+     "p": [
+      "Uma aplicação que rende 10% ao mês multiplica o saldo por 1,1 a cada mês. Quanto mais tempo, mais dinheiro: se \\(1{,}1^a\\gt1{,}1^b\\), é porque \\(a\\gt b\\). Já um remédio do qual o corpo elimina metade a cada hora tem a quantidade multiplicada por 0,5 a cada hora. Aqui, quanto mais tempo, menos remédio: se \\(0{,}5^a\\gt0{,}5^b\\), sobrou mais na situação a, então passou <b>menos</b> tempo, e \\(a\\lt b\\).",
+      "Essa é toda a ideia deste conteúdo. A função \\(a^x\\) é crescente quando \\(a\\gt1\\) e decrescente quando \\(0\\lt a\\lt1\\). Função crescente preserva a ordem: expoente maior, potência maior. Função decrescente troca a ordem: expoente maior, potência menor. Em símbolos: para \\(a\\gt1\\), \\(a^u\\gt a^v\\Leftrightarrow u\\gt v\\); para \\(0\\lt a\\lt1\\), \\(a^u\\gt a^v\\Leftrightarrow u\\lt v\\).",
+      "Confira com números. Na base 2, \\(2^3=8\\) e \\(2^5=32\\): a ordem dos expoentes e a das potências é a mesma. Na base \\(\\frac12\\), \\(\\left(\\frac12\\right)^3=\\frac18\\) e \\(\\left(\\frac12\\right)^5=\\frac1{32}\\): o expoente maior deu a potência menor. A figura mostra as duas curvas cortadas pela reta \\(y=4\\). A curva de \\(2^x\\) fica acima de 4 à direita de \\(x=2\\), e a de \\(\\left(\\frac12\\right)^x\\) fica acima de 4 à esquerda de \\(x=-2\\).",
+      "Com logaritmo vale a mesma regra, porque \\(\\log_a x\\) também é crescente para \\(a\\gt1\\) e decrescente para \\(0\\lt a\\lt1\\). A diferença é que o logaritmo só existe para número positivo, e isso acrescenta uma condição a mais em toda inequação logarítmica."
+     ]
+    },
+    {
+     "h": "Inequações exponenciais: mesma base e substituição",
+     "p": [
+      "O roteiro básico tem três passos: escrever os dois lados como potências da mesma base, comparar os expoentes (mantendo ou invertendo o sinal, conforme a base) e resolver a inequação que sobra. Exemplo: \\(2^{x+1}\\gt32\\). Como \\(32=2^5\\) e a base 2 é maior que 1, \\(x+1\\gt5\\), ou \\(x\\gt4\\).",
+      "Com base entre 0 e 1: \\(\\left(\\frac13\\right)^x\\ge\\frac1{27}\\). Como \\(\\frac1{27}=\\left(\\frac13\\right)^3\\) e a base é menor que 1, o sinal inverte: \\(x\\le3\\). Há um caminho que evita decorar a inversão: escreva tudo na base 3. Fica \\(3^{-x}\\ge3^{-3}\\), então \\(-x\\ge-3\\), e multiplicar por \\(-1\\) inverte o sinal do mesmo jeito: \\(x\\le3\\). Os dois caminhos dão a mesma resposta. Lembre que bases decimais são frações disfarçadas: \\(0{,}5=2^{-1}\\) e \\(0{,}25=2^{-2}\\).",
+      "Quando aparecem \\(4^x\\) e \\(2^x\\) na mesma inequação, use substituição. Em \\(4^x-5\\cdot2^x+4\\lt0\\), faça \\(y=2^x\\), lembrando que \\(4^x=(2^x)^2=y^2\\). Fica \\(y^2-5y+4\\lt0\\), ou \\((y-1)(y-4)\\lt0\\). A parábola é negativa entre as raízes: \\(1\\lt y\\lt4\\). Voltando para x: \\(2^0\\lt2^x\\lt2^2\\), e como a base é maior que 1, \\(0\\lt x\\lt2\\). Teste com \\(x=1\\): \\(4-10+4=-2\\), que é negativo. Confere.",
+      "Atenção na volta da substituição: \\(y=2^x\\) é sempre positivo. Em \\(4^x-2^x-12\\gt0\\), a inequação \\(y^2-y-12\\gt0\\), ou \\((y-4)(y+3)\\gt0\\), dá \\(y\\lt-3\\) ou \\(y\\gt4\\). A parte \\(y\\lt-3\\) é impossível, e sobra \\(2^x\\gt4\\), ou \\(x\\gt2\\). Pelo mesmo motivo, \\(2^x\\gt-5\\) vale para todo x real, e \\(2^x\\lt-5\\) não tem solução."
+     ]
+    },
+    {
+     "h": "Inequações logarítmicas: a condição de existência entra na conta",
+     "p": [
+      "Em inequação logarítmica, a resposta é sempre a interseção de duas coisas: a <b>condição de existência</b> (todo logaritmando positivo) e a desigualdade resolvida pela monotonia. Para \\(a\\gt1\\): \\(\\log_a u\\gt\\log_a v\\Leftrightarrow u\\gt v\\gt0\\). Para \\(0\\lt a\\lt1\\): \\(\\log_a u\\gt\\log_a v\\Leftrightarrow0\\lt u\\lt v\\).",
+      "Quando um dos lados é um número, transforme esse número em logaritmo da mesma base: \\(k=\\log_a a^k\\). Em \\(\\log_3(2x-1)\\le2\\), a condição é \\(2x-1\\gt0\\), ou \\(x\\gt\\frac12\\). Como \\(2=\\log_3 9\\) e a base é maior que 1, \\(2x-1\\le9\\), ou \\(x\\le5\\). Interseção: \\(\\frac12\\lt x\\le5\\). Quem esquece a condição responde só \\(x\\le5\\) e inclui, por exemplo, \\(x=0\\), que daria \\(\\log_3(-1)\\).",
+      "Com base entre 0 e 1: \\(\\log_{1/2}(x-1)\\gt-3\\). Condição: \\(x\\gt1\\). Como \\(-3=\\log_{1/2}8\\), porque \\(\\left(\\frac12\\right)^{-3}=8\\), e a base é menor que 1, o sinal inverte: \\(x-1\\lt8\\), ou \\(x\\lt9\\). Resposta: \\(1\\lt x\\lt9\\).",
+      "Se houver soma de logaritmos, escreva a condição de existência <b>antes</b> de juntá-los, olhando cada logaritmando separadamente. Em \\(\\log_2 x+\\log_2(x-2)\\lt3\\), as condições são \\(x\\gt0\\) e \\(x\\gt2\\), ou seja, \\(x\\gt2\\). Só depois junte: \\(\\log_2[x(x-2)]\\lt\\log_2 8\\), então \\(x^2-2x-8\\lt0\\), ou \\((x-4)(x+2)\\lt0\\), que dá \\(-2\\lt x\\lt4\\). Interseção: \\(2\\lt x\\lt4\\). O produto \\(x(x-2)\\) também é positivo para x negativo, mas ali os logaritmos originais não existem. A segunda figura mostra o método da reta numérica em outro exemplo.",
+      "Também existe substituição com logaritmo. Em \\((\\log_2 x)^2-3\\log_2 x+2\\le0\\), faça \\(y=\\log_2 x\\): \\((y-1)(y-2)\\le0\\) dá \\(1\\le y\\le2\\), ou \\(2\\le x\\le4\\), que já respeita \\(x\\gt0\\)."
+     ]
+    },
+    {
+     "h": "Domínio de funções com logaritmo e raiz",
+     "p": [
+      "Achar domínio é resolver inequações. As exigências são três: radicando de raiz quadrada maior ou igual a zero, logaritmando maior que zero e denominador diferente de zero. Quando há mais de uma exigência, o domínio é a interseção de todas.",
+      "Raiz por fora, logaritmo por dentro: \\(f(x)=\\sqrt{\\log_2(x-3)}\\). O logaritmo precisa existir, \\(x\\gt3\\), e o radicando não pode ser negativo: \\(\\log_2(x-3)\\ge0=\\log_2 1\\), então \\(x-3\\ge1\\), ou \\(x\\ge4\\). O domínio é \\(x\\ge4\\), que já garante \\(x\\gt3\\). Com base menor que 1 a resposta muda de cara: em \\(g(x)=\\sqrt{\\log_{1/2}x}\\), a condição \\(\\log_{1/2}x\\ge0\\) inverte e dá \\(x\\le1\\); com a existência, o domínio é \\(0\\lt x\\le1\\).",
+      "Logaritmo por fora, exponencial por dentro: \\(h(x)=\\log(8-2^x)\\) exige \\(2^x\\lt8\\), ou \\(x\\lt3\\). Raiz com exponencial: \\(\\sqrt{2^x-16}\\) exige \\(2^x\\ge16\\), ou \\(x\\ge4\\). E se a raiz está no denominador, como em \\(\\frac{1}{\\sqrt{\\log x}}\\), o radicando precisa ser estritamente positivo: \\(\\log x\\gt0\\), ou \\(x\\gt1\\).",
+      "Quando a função é uma soma, cada parcela traz a sua exigência. Em \\(\\sqrt{9-3^x}+\\log(x-1)\\), a raiz pede \\(3^x\\le9\\), ou \\(x\\le2\\), e o logaritmo pede \\(x\\gt1\\). O domínio é \\(1\\lt x\\le2\\). Repare nos detalhes da resposta: bolinha fechada onde a raiz pode valer zero, bolinha aberta onde o logaritmo deixaria de existir."
+     ]
+    },
+    {
+     "h": "A partir de quando: crescimento e decaimento",
+     "p": [
+      "Perguntas como «a partir de que mês a aplicação passa de R$ 3 000?», «em que ano a população passa de 300 mil?» ou «depois de quanto tempo resta menos de 10% do material?» são inequações exponenciais em que os dois lados não viram potências da mesma base. O roteiro: montar o modelo \\(k\\cdot a^t\\), isolar a potência e aplicar logaritmo decimal nos dois lados. Como a base 10 é maior que 1, aplicar \\(\\log\\) mantém o sentido.",
+      "Crescimento: R$ 2 000 aplicados a 2% ao mês passam de R$ 3 000 quando \\(2000\\cdot1{,}02^t\\gt3000\\), ou \\(1{,}02^t\\gt1{,}5\\). Aplicando log: \\(t\\cdot\\log1{,}02\\gt\\log1{,}5\\). Com \\(\\log1{,}5\\approx0{,}176\\) e \\(\\log1{,}02\\approx0{,}0086\\), \\(t\\gt20{,}5\\). Como os juros entram ao fim de cada mês, a resposta é 21 meses. Em pergunta de «a partir de quando», o arredondamento é <b>para cima</b>.",
+      "Decaimento: uma amostra radioativa com meia-vida de 5 anos fica abaixo de 10% da quantidade inicial quando \\(\\left(\\frac12\\right)^{t/5}\\lt0{,}1\\). Aplicando log: \\(\\frac t5\\cdot\\log\\frac12\\lt\\log0{,}1\\), ou \\(-0{,}301\\cdot\\frac t5\\lt-1\\). Agora vem o cuidado: \\(\\log\\frac12\\) é negativo, e dividir por número negativo inverte o sinal. Fica \\(\\frac t5\\gt\\frac{1}{0{,}301}\\approx3{,}32\\), então \\(t\\gt16{,}6\\) anos. Faz sentido: em decaimento, ficar abaixo de um valor acontece <b>depois</b> de certo tempo.",
+      "Uma conferência rápida, sem logaritmo: três meias-vidas deixam \\(\\frac18=12{,}5\\%\\) e quatro deixam \\(\\frac1{16}=6{,}25\\%\\). O instante procurado tem de estar entre 15 e 20 anos, e 16,6 está. Com população o teste é o mesmo. Uma cidade de 200 mil habitantes que cresce 5% ao ano passa de 300 mil quando \\(1{,}05^t\\gt1{,}5\\), ou \\(t\\gt\\frac{0{,}176}{0{,}0212}\\approx8{,}3\\): isso acontece durante o 9º ano. De fato, \\(1{,}05^8\\approx1{,}48\\) e \\(1{,}05^9\\approx1{,}55\\)."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, a inequação quase nunca aparece escrita: ela vem dentro de um contexto, com expressões como «no mínimo», «a partir de», «ultrapassa» e «fica abaixo de», em questões de juros, depreciação de bens, crescimento de populações e de bactérias, meia-vida de remédios e de materiais radioativos. A prova costuma fornecer os logaritmos necessários. Nos vestibulares (FUVEST, UNICAMP, UNESP) e nas escolas militares, caem inequações com substituição, inequações logarítmicas com base entre 0 e 1, domínio de funções que misturam raiz e logaritmo e perguntas do tipo «quantos números inteiros satisfazem».",
+      "As pegadinhas: não inverter o sentido com base entre 0 e 1; esquecer a condição de existência, ou escrevê-la só depois de juntar os logaritmos; aceitar valor negativo para \\(y=a^x\\) na substituição; esquecer que dividir por um logaritmo negativo, como \\(\\log0{,}5\\), inverte o sinal; arredondar o tempo para baixo; e errar a contagem de inteiros por não reparar se o extremo é aberto ou fechado. Hábito que evita erro: antes de qualquer conta, escreva ao lado a base e a palavra «mantém» ou «inverte», e termine testando um valor de dentro e um de fora da resposta na inequação original.",
+      "<b>Resumo para revisar</b>: base \\(a\\gt1\\) mantém o sentido da desigualdade; base \\(0\\lt a\\lt1\\) inverte. Exponencial: mesma base nos dois lados e compare os expoentes. Com \\(4^x\\) e \\(2^x\\) juntos: \\(y=2^x\\), com \\(y\\gt0\\). Logarítmica: condição de existência (logaritmandos positivos) feita antes, número virando \\(\\log_a a^k\\) e resposta igual à interseção. Domínio: radicando \\(\\ge0\\), logaritmando \\(\\gt0\\), tudo ao mesmo tempo. «A partir de quando»: isole a potência, aplique log, lembre que log de número entre 0 e 1 é negativo e arredonde para cima."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[a\\gt1:\\quad a^u\\gt a^v\\iff u\\gt v\\]",
+     "d": "Base maior que 1: a exponencial é crescente e o sentido da desigualdade se mantém."
+    },
+    {
+     "f": "\\[0\\lt a\\lt1:\\quad a^u\\gt a^v\\iff u\\lt v\\]",
+     "d": "Base entre 0 e 1: a exponencial é decrescente e o sentido inverte."
+    },
+    {
+     "f": "\\[a\\gt1:\\quad\\log_a u\\gt\\log_a v\\iff u\\gt v\\gt0\\]",
+     "d": "Logaritmo de base maior que 1: mantém o sentido, com logaritmandos positivos."
+    },
+    {
+     "f": "\\[0\\lt a\\lt1:\\quad\\log_a u\\gt\\log_a v\\iff0\\lt u\\lt v\\]",
+     "d": "Logaritmo de base entre 0 e 1: inverte o sentido, com logaritmandos positivos."
+    },
+    {
+     "f": "\\[k=\\log_a a^k\\]",
+     "d": "Transforma um número em logaritmo da base da inequação, para comparar logaritmandos."
+    },
+    {
+     "f": "\\[a\\gt1:\\quad a^t\\gt N\\iff t\\gt\\frac{\\log N}{\\log a}\\qquad(N\\gt0)\\]",
+     "d": "«A partir de quando» em crescimento. Em decaimento (0 < a < 1), a^t < N também dá t > log N / log a, porque log a é negativo."
+    }
+   ],
+   "figs": [
+    {
+     "s": 0,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 330\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"e7k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"e7p\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"e7o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#D99A1E\"/></marker><marker id=\"e7b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#3D2A9E\"/></marker></defs><line x1=\"60.0\" y1=\"280.0\" x2=\"592.0\" y2=\"280.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e7k)\"/><line x1=\"320.0\" y1=\"286.0\" x2=\"320.0\" y2=\"20.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e7k)\"/><text x=\"596.0\" y=\"272.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">x</text><text x=\"330.0\" y=\"26.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">y</text><line x1=\"66.0\" y1=\"280.0\" x2=\"210.0\" y2=\"280.0\" stroke=\"#D99A1E\" stroke-width=\"5\" stroke-opacity=\"0.55\" stroke-linecap=\"round\"/><line x1=\"430.0\" y1=\"280.0\" x2=\"574.0\" y2=\"280.0\" stroke=\"#8762F3\" stroke-width=\"5\" stroke-opacity=\"0.55\" stroke-linecap=\"round\"/><line x1=\"66.0\" y1=\"128.0\" x2=\"574.0\" y2=\"128.0\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><text x=\"574.0\" y=\"120.0\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"end\">y = 4</text><line x1=\"210.0\" y1=\"128.0\" x2=\"210.0\" y2=\"280.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><line x1=\"210.0\" y1=\"277.0\" x2=\"210.0\" y2=\"283.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"210.0\" y=\"298.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">−2</text><line x1=\"430.0\" y1=\"128.0\" x2=\"430.0\" y2=\"280.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><line x1=\"430.0\" y1=\"277.0\" x2=\"430.0\" y2=\"283.0\" stroke=\"#1B1726\" stroke-width=\"1\" /><text x=\"430.0\" y=\"298.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">2</text><path d=\"M67.0 278.4 L69.0 278.4 L71.0 278.4 L73.0 278.3 L75.0 278.3 L77.0 278.2 L79.0 278.2 L81.0 278.1 L83.0 278.1 L85.0 278.0 L87.0 278.0 L89.0 277.9 L91.0 277.9 L93.0 277.8 L95.0 277.8 L97.0 277.7 L99.0 277.7 L101.0 277.6 L103.0 277.5 L105.0 277.5 L107.0 277.4 L109.0 277.3 L111.0 277.3 L113.0 277.2 L115.0 277.1 L117.0 277.1 L119.0 277.0 L121.0 276.9 L123.0 276.8 L125.0 276.7 L127.0 276.7 L129.0 276.6 L131.0 276.5 L133.0 276.4 L135.0 276.3 L137.1 276.2 L139.1 276.1 L141.1 276.0 L143.1 275.9 L145.1 275.8 L147.1 275.7 L149.1 275.6 L151.1 275.5 L153.1 275.4 L155.1 275.2 L157.1 275.1 L159.1 275.0 L161.1 274.9 L163.1 274.7 L165.1 274.6 L167.1 274.5 L169.1 274.3 L171.1 274.2 L173.1 274.0 L175.1 273.9 L177.1 273.7 L179.1 273.6 L181.1 273.4 L183.1 273.2 L185.1 273.1 L187.1 272.9 L189.1 272.7 L191.1 272.5 L193.1 272.3 L195.1 272.1 L197.1 271.9 L199.1 271.7 L201.1 271.5 L203.1 271.3 L205.1 271.1 L207.1 270.8 L209.1 270.6 L211.1 270.4 L213.1 270.1 L215.1 269.9 L217.1 269.6 L219.1 269.3 L221.1 269.1 L223.1 268.8 L225.1 268.5 L227.1 268.2 L229.1 267.9 L231.1 267.6 L233.1 267.3 L235.1 267.0 L237.1 266.6 L239.1 266.3 L241.1 265.9 L243.1 265.6 L245.1 265.2 L247.1 264.8 L249.1 264.4 L251.1 264.0 L253.1 263.6 L255.1 263.2 L257.1 262.8 L259.1 262.4 L261.1 261.9 L263.1 261.4 L265.1 261.0 L267.1 260.5 L269.1 260.0 L271.1 259.5 L273.2 258.9 L275.2 258.4 L277.2 257.9 L279.2 257.3 L281.2 256.7 L283.2 256.1 L285.2 255.5 L287.2 254.9 L289.2 254.2 L291.2 253.6 L293.2 252.9 L295.2 252.2 L297.2 251.5 L299.2 250.8 L301.2 250.0 L303.2 249.3 L305.2 248.5 L307.2 247.7 L309.2 246.8 L311.2 246.0 L313.2 245.1 L315.2 244.2 L317.2 243.3 L319.2 242.4 L321.2 241.4 L323.2 240.4 L325.2 239.4 L327.2 238.4 L329.2 237.3 L331.2 236.2 L333.2 235.1 L335.2 234.0 L337.2 232.8 L339.2 231.6 L341.2 230.4 L343.2 229.1 L345.2 227.8 L347.2 226.5 L349.2 225.1 L351.2 223.7 L353.2 222.3 L355.2 220.8 L357.2 219.3 L359.2 217.7 L361.2 216.1 L363.2 214.5 L365.2 212.8 L367.2 211.1 L369.2 209.3 L371.2 207.5 L373.2 205.7 L375.2 203.8 L377.2 201.8 L379.2 199.8 L381.2 197.8 L383.2 195.7 L385.2 193.5 L387.2 191.3 L389.2 189.1 L391.2 186.7 L393.2 184.4 L395.2 181.9 L397.2 179.4 L399.2 176.8 L401.2 174.2 L403.2 171.5 L405.2 168.7 L407.2 165.9 L409.3 163.0 L411.3 160.0 L413.3 156.9 L415.3 153.8 L417.3 150.6 L419.3 147.2 L421.3 143.9 L423.3 140.4 L425.3 136.8 L427.3 133.2 L429.3 129.4 L431.3 125.6 L433.3 121.6 L435.3 117.6 L437.3 113.4 L439.3 109.2 L441.3 104.8 L443.3 100.3 L445.3 95.7 L447.3 91.0 L449.3 86.2 L451.3 81.2 L453.3 76.2 L455.3 71.0 L457.3 65.6 L459.3 60.1 L461.3 54.5 L463.3 48.8 L465.3 42.9 L467.3 36.8\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\"/><path d=\"M172.7 36.8 L174.7 42.9 L176.7 48.8 L178.7 54.5 L180.7 60.1 L182.7 65.6 L184.7 71.0 L186.7 76.2 L188.7 81.2 L190.7 86.2 L192.7 91.0 L194.7 95.7 L196.7 100.3 L198.7 104.8 L200.7 109.2 L202.7 113.4 L204.7 117.6 L206.7 121.6 L208.7 125.6 L210.7 129.4 L212.7 133.2 L214.7 136.8 L216.7 140.4 L218.7 143.9 L220.7 147.2 L222.7 150.6 L224.7 153.8 L226.7 156.9 L228.7 160.0 L230.7 163.0 L232.8 165.9 L234.8 168.7 L236.8 171.5 L238.8 174.2 L240.8 176.8 L242.8 179.4 L244.8 181.9 L246.8 184.4 L248.8 186.7 L250.8 189.1 L252.8 191.3 L254.8 193.5 L256.8 195.7 L258.8 197.8 L260.8 199.8 L262.8 201.8 L264.8 203.8 L266.8 205.7 L268.8 207.5 L270.8 209.3 L272.8 211.1 L274.8 212.8 L276.8 214.5 L278.8 216.1 L280.8 217.7 L282.8 219.3 L284.8 220.8 L286.8 222.3 L288.8 223.7 L290.8 225.1 L292.8 226.5 L294.8 227.8 L296.8 229.1 L298.8 230.4 L300.8 231.6 L302.8 232.8 L304.8 234.0 L306.8 235.1 L308.8 236.2 L310.8 237.3 L312.8 238.4 L314.8 239.4 L316.8 240.4 L318.8 241.4 L320.8 242.4 L322.8 243.3 L324.8 244.2 L326.8 245.1 L328.8 246.0 L330.8 246.8 L332.8 247.7 L334.8 248.5 L336.8 249.3 L338.8 250.0 L340.8 250.8 L342.8 251.5 L344.8 252.2 L346.8 252.9 L348.8 253.6 L350.8 254.2 L352.8 254.9 L354.8 255.5 L356.8 256.1 L358.8 256.7 L360.8 257.3 L362.8 257.9 L364.8 258.4 L366.8 258.9 L368.9 259.5 L370.9 260.0 L372.9 260.5 L374.9 261.0 L376.9 261.4 L378.9 261.9 L380.9 262.4 L382.9 262.8 L384.9 263.2 L386.9 263.6 L388.9 264.0 L390.9 264.4 L392.9 264.8 L394.9 265.2 L396.9 265.6 L398.9 265.9 L400.9 266.3 L402.9 266.6 L404.9 267.0 L406.9 267.3 L408.9 267.6 L410.9 267.9 L412.9 268.2 L414.9 268.5 L416.9 268.8 L418.9 269.1 L420.9 269.3 L422.9 269.6 L424.9 269.9 L426.9 270.1 L428.9 270.4 L430.9 270.6 L432.9 270.8 L434.9 271.1 L436.9 271.3 L438.9 271.5 L440.9 271.7 L442.9 271.9 L444.9 272.1 L446.9 272.3 L448.9 272.5 L450.9 272.7 L452.9 272.9 L454.9 273.1 L456.9 273.2 L458.9 273.4 L460.9 273.6 L462.9 273.7 L464.9 273.9 L466.9 274.0 L468.9 274.2 L470.9 274.3 L472.9 274.5 L474.9 274.6 L476.9 274.7 L478.9 274.9 L480.9 275.0 L482.9 275.1 L484.9 275.2 L486.9 275.4 L488.9 275.5 L490.9 275.6 L492.9 275.7 L494.9 275.8 L496.9 275.9 L498.9 276.0 L500.9 276.1 L502.9 276.2 L505.0 276.3 L507.0 276.4 L509.0 276.5 L511.0 276.6 L513.0 276.7 L515.0 276.7 L517.0 276.8 L519.0 276.9 L521.0 277.0 L523.0 277.1 L525.0 277.1 L527.0 277.2 L529.0 277.3 L531.0 277.3 L533.0 277.4 L535.0 277.5 L537.0 277.5 L539.0 277.6 L541.0 277.7 L543.0 277.7 L545.0 277.8 L547.0 277.8 L549.0 277.9 L551.0 277.9 L553.0 278.0 L555.0 278.0 L557.0 278.1 L559.0 278.1 L561.0 278.2 L563.0 278.2 L565.0 278.3 L567.0 278.3 L569.0 278.4 L571.0 278.4 L573.0 278.4\" fill=\"none\" stroke=\"#D99A1E\" stroke-width=\"2\"/><circle cx=\"430.0\" cy=\"128.0\" r=\"3.5\" fill=\"#8762F3\"/><circle cx=\"210.0\" cy=\"128.0\" r=\"3.5\" fill=\"#D99A1E\"/><text x=\"439.0\" y=\"147.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\">(2, 4)</text><text x=\"201.0\" y=\"147.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">(−2, 4)</text><text x=\"477.3\" y=\"44.0\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"start\">y = 2ˣ</text><text x=\"162.7\" y=\"44.0\" font-size=\"14\" fill=\"#D99A1E\" text-anchor=\"end\">y = (1/2)ˣ</text><text x=\"502.0\" y=\"318.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\">2ˣ &gt; 4 quando x &gt; 2</text><text x=\"138.0\" y=\"318.0\" font-size=\"13\" fill=\"#D99A1E\" text-anchor=\"middle\">(1/2)ˣ &gt; 4 quando x &lt; −2</text></svg>",
+     "leg": "A mesma reta y = 4 e duas respostas opostas: com base 2 a curva fica acima de 4 para x > 2; com base 1/2, para x < −2."
+    },
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 250\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"e7bk\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"e7bp\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"e7bo\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#D99A1E\"/></marker><marker id=\"e7bb\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#3D2A9E\"/></marker></defs><text x=\"20.0\" y=\"24.0\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"start\">log₂(x − 1) + log₂(x − 3) ≤ 3</text><line x1=\"240.0\" y1=\"44.0\" x2=\"240.0\" y2=\"210.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><line x1=\"440.0\" y1=\"44.0\" x2=\"440.0\" y2=\"210.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><line x1=\"540.0\" y1=\"44.0\" x2=\"540.0\" y2=\"210.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text x=\"20.0\" y=\"74.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">existência</text><line x1=\"150.0\" y1=\"70.0\" x2=\"605.0\" y2=\"70.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e7bk)\"/><line x1=\"440.0\" y1=\"70.0\" x2=\"592.0\" y2=\"70.0\" stroke=\"#D99A1E\" stroke-width=\"4\" stroke-opacity=\"0.6\"/><circle cx=\"440.0\" cy=\"70\" r=\"5\" fill=\"#FFFFFF\" stroke=\"#D99A1E\" stroke-width=\"1.8\"/><text x=\"505.0\" y=\"56.0\" font-size=\"13\" fill=\"#D99A1E\" text-anchor=\"middle\">x &gt; 3</text><text x=\"20.0\" y=\"139.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">desigualdade</text><line x1=\"150.0\" y1=\"135.0\" x2=\"605.0\" y2=\"135.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e7bk)\"/><line x1=\"240.0\" y1=\"135.0\" x2=\"540.0\" y2=\"135.0\" stroke=\"#3D2A9E\" stroke-width=\"4\" stroke-opacity=\"0.6\"/><circle cx=\"240.0\" cy=\"135\" r=\"5\" fill=\"#3D2A9E\" stroke=\"#3D2A9E\" stroke-width=\"1.8\"/><circle cx=\"540.0\" cy=\"135\" r=\"5\" fill=\"#3D2A9E\" stroke=\"#3D2A9E\" stroke-width=\"1.8\"/><text x=\"390.0\" y=\"121.0\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"middle\">−1 ≤ x ≤ 5</text><text x=\"20.0\" y=\"204.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">resposta</text><line x1=\"150.0\" y1=\"200.0\" x2=\"605.0\" y2=\"200.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#e7bk)\"/><line x1=\"440.0\" y1=\"200.0\" x2=\"540.0\" y2=\"200.0\" stroke=\"#8762F3\" stroke-width=\"5\" stroke-opacity=\"0.9\"/><circle cx=\"440.0\" cy=\"200\" r=\"5\" fill=\"#FFFFFF\" stroke=\"#8762F3\" stroke-width=\"1.8\"/><circle cx=\"540.0\" cy=\"200\" r=\"5\" fill=\"#8762F3\" stroke=\"#8762F3\" stroke-width=\"1.8\"/><text x=\"490.0\" y=\"186.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\">3 &lt; x ≤ 5</text><text x=\"240.0\" y=\"228.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">−1</text><text x=\"440.0\" y=\"228.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">3</text><text x=\"540.0\" y=\"228.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">5</text></svg>",
+     "leg": "Método da reta numérica: marque a condição de existência e a desigualdade e responda só o trecho comum."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Resolva \\(\\left(\\frac12\\right)^{x^2-3x}\\ge\\frac1{16}\\).",
+     "r": "Passo 1: mesma base. \\(\\frac1{16}=\\left(\\frac12\\right)^4\\), então \\(\\left(\\frac12\\right)^{x^2-3x}\\ge\\left(\\frac12\\right)^4\\). Passo 2: a base \\(\\frac12\\) está entre 0 e 1, o sinal inverte: \\(x^2-3x\\le4\\). Passo 3: \\(x^2-3x-4\\le0\\), ou \\((x-4)(x+1)\\le0\\), que vale entre as raízes: \\(-1\\le x\\le4\\). Conferência: em \\(x=1\\), \\(\\left(\\frac12\\right)^{-2}=4\\ge\\frac1{16}\\), verdadeiro; em \\(x=5\\), \\(\\left(\\frac12\\right)^{10}\\) é menor que \\(\\frac1{16}\\), fora da solução, como esperado."
+    },
+    {
+     "q": "Resolva \\(\\log_2(x-1)+\\log_2(x-3)\\le3\\).",
+     "r": "Passo 1: condição de existência, antes de juntar: \\(x-1\\gt0\\) e \\(x-3\\gt0\\), logo \\(x\\gt3\\). Passo 2: junte os logaritmos e escreva \\(3=\\log_2 8\\): \\(\\log_2[(x-1)(x-3)]\\le\\log_2 8\\). Passo 3: base 2, o sentido se mantém: \\((x-1)(x-3)\\le8\\), ou \\(x^2-4x-5\\le0\\), ou \\((x-5)(x+1)\\le0\\), que dá \\(-1\\le x\\le5\\). Passo 4: interseção com \\(x\\gt3\\): \\(3\\lt x\\le5\\). Conferência: em \\(x=5\\), \\(\\log_2 4+\\log_2 2=3\\), vale a igualdade; em \\(x=4\\), \\(\\log_2 3+\\log_2 1\\approx1{,}58\\le3\\)."
+    },
+    {
+     "q": "Uma pessoa toma 400 mg de um remédio, e o corpo elimina 20% da quantidade presente a cada hora. A partir de quantas horas completas restam menos de 50 mg? Use \\(\\log2\\approx0{,}301\\).",
+     "r": "Passo 1: modelo. Sobram 80% a cada hora: \\(Q(t)=400\\cdot0{,}8^t\\). Passo 2: inequação. \\(400\\cdot0{,}8^t\\lt50\\), ou \\(0{,}8^t\\lt0{,}125\\). Passo 3: logaritmos. \\(\\log0{,}125=\\log\\frac18=-3\\cdot0{,}301=-0{,}903\\) e \\(\\log0{,}8=\\log\\frac{8}{10}=0{,}903-1=-0{,}097\\). Passo 4: \\(t\\cdot(-0{,}097)\\lt-0{,}903\\). Dividindo por número negativo, o sinal inverte: \\(t\\gt\\frac{0{,}903}{0{,}097}\\approx9{,}3\\). Passo 5: horas completas, arredondando para cima: 10 horas. Conferência: \\(400\\cdot0{,}8^9\\approx53{,}7\\) mg e \\(400\\cdot0{,}8^{10}\\approx42{,}9\\) mg."
+    }
+   ],
+   "erros": [
+    "Manter o sentido com base entre 0 e 1: \\(\\left(\\frac12\\right)^x\\gt\\frac18\\) dá \\(x\\lt3\\), e não \\(x\\gt3\\). Na dúvida, teste um valor: \\(x=0\\) dá \\(1\\gt\\frac18\\), verdadeiro, e 0 é menor que 3.",
+    "Esquecer a condição de existência: \\(\\log_2(x-1)\\lt3\\) não é \\(x\\lt9\\), é \\(1\\lt x\\lt9\\). E em soma de logaritmos a condição vem de cada logaritmando, antes de juntar.",
+    "Aceitar \\(y\\) negativo depois da substituição \\(y=a^x\\). Uma potência de base positiva nunca é negativa nem zero: \\(2^x\\lt-3\\) não tem solução e \\(2^x\\gt-3\\) vale sempre.",
+    "Dividir por \\(\\log0{,}5\\) ou \\(\\log0{,}8\\) sem inverter o sinal. Logaritmo decimal de número entre 0 e 1 é negativo, e dividir uma inequação por número negativo troca o sentido."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(2^x\\gt32\\).",
+     "r": "\\(32=2^5\\) e a base 2 é maior que 1, então o sentido se mantém: \\(x\\gt5\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5
+      ],
+      "u": "",
+      "dica": "solução: x > ?"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(\\left(\\frac13\\right)^x\\ge\\frac1{27}\\).",
+     "r": "\\(\\frac1{27}=\\left(\\frac13\\right)^3\\). A base está entre 0 e 1, o sinal inverte: \\(x\\le3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3
+      ],
+      "u": "",
+      "dica": "solução: x ≤ ?"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(\\log_2 x\\lt4\\).",
+     "r": "Condição de existência: \\(x\\gt0\\). Como \\(4=\\log_2 16\\) e a base é maior que 1, \\(x\\lt16\\). Solução: \\(0\\lt x\\lt16\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0,
+       16
+      ],
+      "u": "",
+      "dica": "extremos do intervalo; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(9^x-12\\cdot3^x+27\\le0\\).",
+     "r": "Com \\(y=3^x\\): \\(y^2-12y+27\\le0\\), ou \\((y-3)(y-9)\\le0\\), então \\(3\\le y\\le9\\). Voltando: \\(3^1\\le3^x\\le3^2\\), e a base é maior que 1: \\(1\\le x\\le2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       2
+      ],
+      "u": "",
+      "dica": "extremos do intervalo; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(\\log_{1/3}(2x-1)\\gt-2\\).",
+     "r": "Condição: \\(2x-1\\gt0\\), ou \\(x\\gt\\frac12\\). Como \\(-2=\\log_{1/3}9\\) e a base está entre 0 e 1, o sinal inverte: \\(2x-1\\lt9\\), ou \\(x\\lt5\\). Solução: \\(\\frac12\\lt x\\lt5\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.5,
+       5
+      ],
+      "u": "",
+      "dica": "extremos do intervalo; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "O domínio de \\(f(x)=\\sqrt{\\log_2(x-3)}\\) é \\(x\\ge c\\). Quanto vale c?",
+     "r": "Existência do logaritmo: \\(x\\gt3\\). Radicando não negativo: \\(\\log_2(x-3)\\ge0=\\log_2 1\\), então \\(x-3\\ge1\\), ou \\(x\\ge4\\). A interseção é \\(x\\ge4\\): \\(c=4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4
+      ],
+      "u": "",
+      "dica": "c"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Quantos números inteiros satisfazem \\(\\log_{1/2}(x^2-5x+6)\\ge-1\\)?",
+     "r": "Condição: \\(x^2-5x+6\\gt0\\), ou \\((x-2)(x-3)\\gt0\\), que dá \\(x\\lt2\\) ou \\(x\\gt3\\). Como \\(-1=\\log_{1/2}2\\) e a base está entre 0 e 1, o sinal inverte: \\(x^2-5x+6\\le2\\), ou \\(x^2-5x+4\\le0\\), ou \\((x-1)(x-4)\\le0\\), que dá \\(1\\le x\\le4\\). Interseção: \\(1\\le x\\lt2\\) ou \\(3\\lt x\\le4\\). Os inteiros são 1 e 4: dois números. Quem esquece a condição conta também 2 e 3, que anulam o logaritmando.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2
+      ],
+      "u": "",
+      "dica": "quantidade de inteiros"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) O domínio de \\(f(x)=\\sqrt{4-2^x}+\\log(x+1)\\) é o intervalo \\(a\\lt x\\le b\\). Determine a e b.",
+     "r": "Raiz: \\(4-2^x\\ge0\\), ou \\(2^x\\le2^2\\), ou \\(x\\le2\\). Logaritmo: \\(x+1\\gt0\\), ou \\(x\\gt-1\\). Interseção: \\(-1\\lt x\\le2\\). Logo \\(a=-1\\) e \\(b=2\\) (o domínio tem três inteiros: 0, 1 e 2).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1,
+       2
+      ],
+      "u": "",
+      "dica": "a e b; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Um carro comprado por R$ 60 000 perde 10% do valor a cada ano. Depois de quantos anos completos, no mínimo, ele valerá menos de R$ 20 000? Use \\(\\log3\\approx0{,}477\\).",
+     "r": "Modelo: \\(V(t)=60\\,000\\cdot0{,}9^t\\). Inequação: \\(0{,}9^t\\lt\\frac13\\). Logaritmos: \\(\\log0{,}9=\\log\\frac{9}{10}=2\\cdot0{,}477-1=-0{,}046\\) e \\(\\log\\frac13=-0{,}477\\). Então \\(-0{,}046\\,t\\lt-0{,}477\\); dividindo por número negativo, \\(t\\gt\\frac{0{,}477}{0{,}046}\\approx10{,}4\\). São 11 anos. Conferência: \\(60\\,000\\cdot0{,}9^{10}\\approx20\\,921\\) e \\(60\\,000\\cdot0{,}9^{11}\\approx18\\,829\\) reais.",
+     "gab": {
+      "t": "num",
+      "v": [
+       11
+      ],
+      "u": "anos",
+      "dica": "anos completos"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "A solução de \\(0{,}5^x\\gt8\\) é:",
+     "alts": [
+      "\\(x\\gt3\\)",
+      "\\(x\\lt3\\)",
+      "\\(x\\gt-3\\)",
+      "\\(x\\lt-3\\)",
+      "\\(x\\lt\\frac13\\)"
+     ],
+     "c": 3,
+     "com": "\\(8=0{,}5^{-3}\\) e a base está entre 0 e 1, então o sinal inverte: \\(x\\lt-3\\). Quem não inverte marca \\(x\\gt-3\\); quem esquece o sinal do expoente marca \\(x\\gt3\\)."
+    },
+    {
+     "q": "A solução de \\(4^x-6\\cdot2^x+8\\lt0\\) é:",
+     "alts": [
+      "\\(2\\lt x\\lt4\\)",
+      "\\(1\\lt x\\lt2\\)",
+      "\\(x\\lt1\\) ou \\(x\\gt2\\)",
+      "\\(0\\lt x\\lt2\\)",
+      "\\(x\\gt2\\)"
+     ],
+     "c": 1,
+     "com": "Com \\(y=2^x\\): \\((y-2)(y-4)\\lt0\\) dá \\(2\\lt y\\lt4\\), ou \\(2^1\\lt2^x\\lt2^2\\), então \\(1\\lt x\\lt2\\). A alternativa \\(2\\lt x\\lt4\\) é a resposta em y, de quem esqueceu de voltar para x."
+    },
+    {
+     "q": "A solução de \\(\\log_3(x-2)\\le2\\) é:",
+     "alts": [
+      "\\(x\\le11\\)",
+      "\\(x\\le8\\)",
+      "\\(2\\lt x\\le11\\)",
+      "\\(2\\lt x\\le8\\)",
+      "\\(x\\ge11\\)"
+     ],
+     "c": 2,
+     "com": "Condição: \\(x\\gt2\\). Como \\(2=\\log_3 9\\), \\(x-2\\le9\\), ou \\(x\\le11\\). Interseção: \\(2\\lt x\\le11\\). A alternativa \\(x\\le11\\) esquece a condição de existência; as que têm 8 calculam \\(2\\cdot3\\) no lugar de \\(3^2\\)."
+    },
+    {
+     "q": "O domínio de \\(f(x)=\\sqrt{\\log_{1/2}x}\\) é:",
+     "alts": [
+      "\\(x\\ge1\\)",
+      "\\(x\\gt0\\)",
+      "\\(x\\le1\\)",
+      "\\(x\\ge\\frac12\\)",
+      "\\(0\\lt x\\le1\\)"
+     ],
+     "c": 4,
+     "com": "É preciso \\(x\\gt0\\) e \\(\\log_{1/2}x\\ge0=\\log_{1/2}1\\). A base está entre 0 e 1, o sinal inverte: \\(x\\le1\\). Domínio: \\(0\\lt x\\le1\\). Quem não inverte marca \\(x\\ge1\\); quem esquece a existência marca \\(x\\le1\\)."
+    },
+    {
+     "q": "Um material radioativo tem meia-vida de 5 anos. Considerando só anos inteiros, a partir de quantos anos resta menos de 10% da quantidade inicial? (Use \\(\\log2\\approx0{,}301\\).)",
+     "alts": [
+      "10 anos",
+      "15 anos",
+      "17 anos",
+      "20 anos",
+      "50 anos"
+     ],
+     "c": 2,
+     "com": "\\(\\left(\\frac12\\right)^{t/5}\\lt0{,}1\\Rightarrow\\frac t5\\gt\\frac{1}{0{,}301}\\approx3{,}32\\Rightarrow t\\gt16{,}6\\): a partir de 17 anos. Com 15 anos (3 meias-vidas) ainda restam 12,5%. A alternativa 50 anos vem da ideia errada de que cada meia-vida tira 10%."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Quando o sentido da desigualdade inverte?",
+     "v": "Quando a base (da potência ou do logaritmo) está entre 0 e 1. Com base maior que 1, o sentido se mantém."
+    },
+    {
+     "f": "Solução de \\(\\log_a f(x)\\lt k\\) com \\(a\\gt1\\)",
+     "v": "\\(0\\lt f(x)\\lt a^k\\): desigualdade e condição de existência juntas."
+    },
+    {
+     "f": "Substituição \\(y=2^x\\): que valores y pode ter?",
+     "v": "Só positivos. Descarta-se \\(y\\le0\\)."
+    },
+    {
+     "f": "Domínio de \\(\\sqrt{\\log_a f(x)}\\) com \\(a\\gt1\\)",
+     "v": "\\(\\log_a f(x)\\ge0\\), ou seja, \\(f(x)\\ge1\\)."
+    },
+    {
+     "f": "«A partir de quando»: como arredondar o tempo?",
+     "v": "Sempre para cima, até o próximo período inteiro."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Dolce, O.; Murakami, C. Fundamentos de Matemática Elementar, vol. 2 (Logaritmos), Atual, capítulos sobre função exponencial (inequações exponenciais) e sobre inequações exponenciais e logarítmicas"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: ciência e aplicações, vol. 1, Saraiva, capítulos sobre função exponencial e função logarítmica (inequações)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: contexto e aplicações, vol. 1, Ática, capítulos sobre função exponencial e função logarítmica (inequações e aplicações)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulos sobre função exponencial e função logarítmica (inequações)"
+    }
+   ],
+   "le": "Iezzi, Dolce e Murakami, Fundamentos de Matemática Elementar, vol. 2 (Logaritmos), capítulos sobre inequações exponenciais e logarítmicas.",
+   "video": "",
+   "id": 192,
+   "missao": {
+    "gancho": {
+     "h": "O mês em que a dívida dobra",
+     "p": "Uma dívida de R$ 1 000 no cartão cresce 10% ao mês, juros sobre juros, e ninguém paga nada.",
+     "palpite": {
+      "q": "Em qual mês a dívida passa de R$ 2 000 pela primeira vez?",
+      "alts": [
+       "No mês 5",
+       "No mês 8",
+       "No mês 11",
+       "No mês 20"
+      ],
+      "c": 1,
+      "rev": "\\(1{,}1^7 \\approx 1{,}95\\) e \\(1{,}1^8 \\approx 2{,}14\\): a dívida passa do dobro no mês 8. Com juros simples, só passaria no mês 11. Perguntar \"a partir de quando\" é resolver a inequação \\(1{,}1^t \\gt 2\\)."
+     }
+    },
+    "sabia": "Antes das calculadoras de bolso, engenheiros faziam contas com a régua de cálculo, que multiplica números somando comprimentos em escalas logarítmicas.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "Se \\(0{,}5^a \\gt 0{,}5^b\\), então \\(a \\gt b\\).",
+      "v": false,
+      "com": "Base entre 0 e 1: a função é decrescente e a ordem troca. \\(0{,}5^1 \\gt 0{,}5^2\\), mas \\(1 \\lt 2\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "A solução de \\(4^x - 5 \\cdot 2^x + 4 \\lt 0\\) é \\(0 \\lt x \\lt b\\). Quanto vale b?",
+      "r": 2,
+      "com": "Com \\(y = 2^x\\): \\((y - 1)(y - 4) \\lt 0\\), então \\(1 \\lt 2^x \\lt 4\\), ou \\(0 \\lt x \\lt 2\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Resolva \\(\\log_2(x - 3) \\lt 2\\).",
+      "alts": [
+       "\\(x \\lt 7\\)",
+       "\\(3 \\lt x \\lt 7\\)",
+       "\\(x \\gt 7\\)",
+       "\\(3 \\lt x \\lt 5\\)"
+      ],
+      "c": 1,
+      "com": "Existência: \\(x \\gt 3\\). Como \\(2 = \\log_2 4\\), \\(x - 3 \\lt 4\\), ou \\(x \\lt 7\\). A resposta é a interseção."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "O domínio de \\(f(x) = \\sqrt{\\log_3 x}\\) é \\(x \\ge\\) quanto?",
+      "r": 1,
+      "com": "\\(\\log_3 x \\ge 0 = \\log_3 1\\), e a base 3 mantém o sentido: \\(x \\ge 1\\)."
+     },
+     {
+      "apos": 4,
+      "tipo": "numero",
+      "q": "Uma colônia de bactérias dobra a cada hora. Qual é a primeira hora inteira em que ela fica mais de 1 000 vezes maior?",
+      "r": 10,
+      "un": "h",
+      "com": "\\(2^t \\gt 1000\\): \\(2^9 = 512\\) ainda não passa, \\(2^{10} = 1024\\) passa."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "exp",
+       "alvo": {
+        "a": 1,
+        "b": 0.5
+       },
+       "ini": {
+        "a": 1,
+        "b": 2
+       }
+      },
+      "missao": "Transforme \\(y = 2^x\\) em \\(y = 0{,}5^x\\) e veja de que lado a curva fica alta.",
+      "dica": "b é a base. Leve b para 0,5.",
+      "fim": "Com base 2 a curva sobe para a direita; com base 0,5, sobe para a esquerda. Por isso \\(0{,}5^x \\gt 4\\) dá \\(x \\lt -2\\): o sinal inverte."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 12,
+       "passo": 1,
+       "marcas": 1,
+       "alvo": 7,
+       "ini": 0
+      },
+      "missao": "Leve o ponto até o menor inteiro que resolve \\(2^x \\gt 100\\).",
+      "dica": "Vá dobrando: 2, 4, 8, 16…",
+      "fim": "\\(2^6 = 64\\) não passa de 100 e \\(2^7 = 128\\) passa. Em \"a partir de quando\", arredonde para cima."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "escolha",
+      "q": "Resolva \\(\\left(\\frac{1}{3}\\right)^x \\lt 9\\).",
+      "alts": [
+       "\\(x \\lt -2\\)",
+       "\\(x \\gt -2\\)",
+       "\\(x \\lt 2\\)",
+       "\\(x \\gt 2\\)"
+      ],
+      "c": 1,
+      "com": "\\(9 = \\left(\\frac{1}{3}\\right)^{-2}\\). Base entre 0 e 1 inverte: \\(x \\gt -2\\)."
+     },
+     {
+      "tipo": "vf",
+      "q": "A solução de \\(\\log_5 x \\lt 2\\) é \\(x \\lt 25\\).",
+      "v": false,
+      "com": "Falta a condição de existência. A solução é \\(0 \\lt x \\lt 25\\)."
+     },
+     {
+      "tipo": "numero",
+      "q": "Qual é o menor valor de x que resolve \\(3^x \\ge 243\\)?",
+      "r": 5,
+      "com": "\\(243 = 3^5\\) e a base 3 mantém o sentido: \\(x \\ge 5\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada inequação à sua solução.",
+      "pares": [
+       [
+        "\\(2^x \\gt 8\\)",
+        "\\(x \\gt 3\\)"
+       ],
+       [
+        "\\(\\left(\\frac{1}{2}\\right)^x \\gt 8\\)",
+        "\\(x \\lt -3\\)"
+       ],
+       [
+        "\\(\\log_2 x \\gt 3\\)",
+        "\\(x \\gt 8\\)"
+       ],
+       [
+        "\\(\\log_{1/2} x \\gt 3\\)",
+        "\\(0 \\lt x \\lt \\frac{1}{8}\\)"
+       ]
+      ],
+      "com": "Base 2 mantém o sentido, base \\(\\frac{1}{2}\\) inverte. No logaritmo, entra também \\(x \\gt 0\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para resolver uma inequação logarítmica.",
+      "itens": [
+       "Escrever a condição de existência",
+       "Deixar um logaritmo de mesma base em cada lado",
+       "Comparar os logaritmandos, invertendo se a base está entre 0 e 1",
+       "Fazer a interseção com a condição de existência"
+      ],
+      "com": "A condição de existência vem primeiro e volta no fim, na interseção."
+     },
+     {
+      "tipo": "estima",
+      "q": "Um material tem meia-vida de 10 anos. Depois de quantos anos resta menos de 1% dele?",
+      "min": 0,
+      "max": 100,
+      "passo": 1,
+      "r": 66,
+      "tol": 4,
+      "un": "anos",
+      "com": "\\(\\left(\\frac{1}{2}\\right)^{t/10} \\lt 0{,}01\\) dá \\(t \\gt 10 \\cdot \\log_2 100 \\approx 66{,}4\\) anos: entre 6 e 7 meias-vidas."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "vf",
+     "q": "Em \\(2^x \\gt 2^5\\), o sentido se mantém: \\(x \\gt 5\\).",
+     "v": true,
+     "com": "Base 2, maior que 1: a função é crescente e a ordem dos expoentes é a mesma das potências."
+    },
+    {
+     "tipo": "escolha",
+     "q": "Em qual destas funções a desigualdade inverte quando você compara os expoentes?",
+     "alts": [
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"gráfico\"><line x1=\"10\" y1=\"93.3\" x2=\"110\" y2=\"93.3\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><line x1=\"60.0\" y1=\"10\" x2=\"60.0\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><path d=\"M10.0 91.2L10.6 91.2L11.3 91.1L11.9 91.1L12.5 91.0L13.1 91.0L13.8 90.9L14.4 90.8L15.0 90.8L15.6 90.7L16.2 90.6L16.9 90.6L17.5 90.5L18.1 90.4L18.8 90.3L19.4 90.3L20.0 90.2L20.6 90.1L21.2 90.0L21.9 89.9L22.5 89.8L23.1 89.7L23.8 89.6L24.4 89.5L25.0 89.4L25.6 89.3L26.3 89.2L26.9 89.1L27.5 89.0L28.1 88.9L28.8 88.8L29.4 88.7L30.0 88.5L30.6 88.4L31.2 88.3L31.9 88.2L32.5 88.0L33.1 87.9L33.8 87.7L34.4 87.6L35.0 87.4L35.6 87.3L36.2 87.1L36.9 87.0L37.5 86.8L38.1 86.6L38.8 86.4L39.4 86.3L40.0 86.1L40.6 85.9L41.2 85.7L41.9 85.5L42.5 85.3L43.1 85.1L43.8 84.9L44.4 84.6L45.0 84.4L45.6 84.2L46.2 83.9L46.9 83.7L47.5 83.4L48.1 83.2L48.8 82.9L49.4 82.6L50.0 82.3L50.6 82.0L51.2 81.8L51.9 81.4L52.5 81.1L53.1 80.8L53.8 80.5L54.4 80.1L55.0 79.8L55.6 79.4L56.2 79.1L56.9 78.7L57.5 78.3L58.1 77.9L58.8 77.5L59.4 77.1L60.0 76.7L60.6 76.2L61.2 75.8L61.9 75.3L62.5 74.8L63.1 74.4L63.8 73.9L64.4 73.3L65.0 72.8L65.6 72.3L66.2 71.7L66.9 71.2L67.5 70.6L68.1 70.0L68.8 69.4L69.4 68.7L70.0 68.1L70.6 67.4L71.2 66.7L71.9 66.0L72.5 65.3L73.1 64.6L73.8 63.8L74.4 63.0L75.0 62.2L75.6 61.4L76.2 60.6L76.9 59.7L77.5 58.8L78.1 57.9L78.8 57.0L79.4 56.0L80.0 55.0L80.6 54.0L81.3 53.0L81.9 51.9L82.5 50.8L83.1 49.7L83.8 48.6L84.4 47.4L85.0 46.2L85.6 45.0L86.2 43.7L86.9 42.4L87.5 41.0L88.1 39.7L88.7 38.2L89.4 36.8L90.0 35.3L90.6 33.8L91.2 32.2L91.9 30.6L92.5 28.9L93.1 27.2L93.8 25.5L94.4 23.7L95.0 21.9L95.6 20.0L96.2 18.1L96.9 16.1L97.5 14.1L98.1 12.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"gráfico\"><line x1=\"10\" y1=\"93.3\" x2=\"110\" y2=\"93.3\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><line x1=\"60.0\" y1=\"10\" x2=\"60.0\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><path d=\"M21.9 12.0L22.5 14.1L23.1 16.1L23.8 18.1L24.4 20.0L25.0 21.9L25.6 23.7L26.3 25.5L26.9 27.2L27.5 28.9L28.1 30.6L28.8 32.2L29.4 33.8L30.0 35.3L30.6 36.8L31.2 38.2L31.9 39.7L32.5 41.0L33.1 42.4L33.8 43.7L34.4 45.0L35.0 46.2L35.6 47.4L36.2 48.6L36.9 49.7L37.5 50.8L38.1 51.9L38.8 53.0L39.4 54.0L40.0 55.0L40.6 56.0L41.2 57.0L41.9 57.9L42.5 58.8L43.1 59.7L43.8 60.6L44.4 61.4L45.0 62.2L45.6 63.0L46.2 63.8L46.9 64.6L47.5 65.3L48.1 66.0L48.8 66.7L49.4 67.4L50.0 68.1L50.6 68.7L51.2 69.4L51.9 70.0L52.5 70.6L53.1 71.2L53.8 71.7L54.4 72.3L55.0 72.8L55.6 73.3L56.2 73.9L56.9 74.4L57.5 74.8L58.1 75.3L58.8 75.8L59.4 76.2L60.0 76.7L60.6 77.1L61.2 77.5L61.9 77.9L62.5 78.3L63.1 78.7L63.8 79.1L64.4 79.4L65.0 79.8L65.6 80.1L66.2 80.5L66.9 80.8L67.5 81.1L68.1 81.4L68.8 81.8L69.4 82.0L70.0 82.3L70.6 82.6L71.2 82.9L71.9 83.2L72.5 83.4L73.1 83.7L73.8 83.9L74.4 84.2L75.0 84.4L75.6 84.6L76.2 84.9L76.9 85.1L77.5 85.3L78.1 85.5L78.8 85.7L79.4 85.9L80.0 86.1L80.6 86.3L81.3 86.4L81.9 86.6L82.5 86.8L83.1 87.0L83.8 87.1L84.4 87.3L85.0 87.4L85.6 87.6L86.2 87.7L86.9 87.9L87.5 88.0L88.1 88.2L88.7 88.3L89.4 88.4L90.0 88.5L90.6 88.7L91.2 88.8L91.9 88.9L92.5 89.0L93.1 89.1L93.8 89.2L94.4 89.3L95.0 89.4L95.6 89.5L96.2 89.6L96.9 89.7L97.5 89.8L98.1 89.9L98.8 90.0L99.4 90.1L100.0 90.2L100.6 90.3L101.2 90.3L101.9 90.4L102.5 90.5L103.1 90.6L103.8 90.6L104.4 90.7L105.0 90.8L105.6 90.8L106.2 90.9L106.9 91.0L107.5 91.0L108.1 91.1L108.8 91.1L109.4 91.2L110.0 91.2\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"gráfico\"><line x1=\"10\" y1=\"93.3\" x2=\"110\" y2=\"93.3\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><line x1=\"60.0\" y1=\"10\" x2=\"60.0\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><path d=\"M26.9 109.8L27.5 109.2L28.1 108.5L28.8 107.9L29.4 107.3L30.0 106.7L30.6 106.0L31.2 105.4L31.9 104.8L32.5 104.2L33.1 103.5L33.8 102.9L34.4 102.3L35.0 101.7L35.6 101.0L36.2 100.4L36.9 99.8L37.5 99.2L38.1 98.5L38.8 97.9L39.4 97.3L40.0 96.7L40.6 96.0L41.2 95.4L41.9 94.8L42.5 94.2L43.1 93.5L43.8 92.9L44.4 92.3L45.0 91.7L45.6 91.0L46.2 90.4L46.9 89.8L47.5 89.2L48.1 88.5L48.8 87.9L49.4 87.3L50.0 86.7L50.6 86.0L51.2 85.4L51.9 84.8L52.5 84.2L53.1 83.5L53.8 82.9L54.4 82.3L55.0 81.7L55.6 81.0L56.2 80.4L56.9 79.8L57.5 79.2L58.1 78.5L58.8 77.9L59.4 77.3L60.0 76.7L60.6 76.0L61.2 75.4L61.9 74.8L62.5 74.2L63.1 73.5L63.8 72.9L64.4 72.3L65.0 71.7L65.6 71.0L66.2 70.4L66.9 69.8L67.5 69.2L68.1 68.5L68.8 67.9L69.4 67.3L70.0 66.7L70.6 66.0L71.2 65.4L71.9 64.8L72.5 64.2L73.1 63.5L73.8 62.9L74.4 62.3L75.0 61.7L75.6 61.0L76.2 60.4L76.9 59.8L77.5 59.2L78.1 58.5L78.8 57.9L79.4 57.3L80.0 56.7L80.6 56.0L81.3 55.4L81.9 54.8L82.5 54.2L83.1 53.5L83.8 52.9L84.4 52.3L85.0 51.7L85.6 51.0L86.2 50.4L86.9 49.8L87.5 49.2L88.1 48.5L88.7 47.9L89.4 47.3L90.0 46.7L90.6 46.0L91.2 45.4L91.9 44.8L92.5 44.2L93.1 43.5L93.8 42.9L94.4 42.3L95.0 41.7L95.6 41.0L96.2 40.4L96.9 39.8L97.5 39.2L98.1 38.5L98.8 37.9L99.4 37.3L100.0 36.7L100.6 36.0L101.2 35.4L101.9 34.8L102.5 34.2L103.1 33.5L103.8 32.9L104.4 32.3L105.0 31.7L105.6 31.0L106.2 30.4L106.9 29.8L107.5 29.2L108.1 28.5L108.8 27.9L109.4 27.3L110.0 26.7\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+     ],
+     "c": 1,
+     "com": "A curva que desce é a de base entre 0 e 1. Função decrescente troca a ordem: expoente maior, potência menor."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte a solução de \\(\\left(\\frac{1}{2}\\right)^x \\gt \\frac{1}{8}\\).",
+     "tiles": [
+      "\\(x\\)",
+      "\\(\\lt\\)",
+      "\\(3\\)",
+      "\\(\\gt\\)",
+      "\\(-3\\)",
+      "\\(8\\)"
+     ],
+     "r": [
+      "\\(x\\)",
+      "\\(\\lt\\)",
+      "\\(3\\)"
+     ],
+     "com": "\\(\\frac{1}{8} = \\left(\\frac{1}{2}\\right)^3\\). Base entre 0 e 1 inverte o sinal: \\(x \\lt 3\\)."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Resolva \\(4^x - 5\\cdot 2^x + 4 \\lt 0\\) com \\(y = 2^x\\).",
+     "txt": "[] \\(\\lt y \\lt\\) [] , então [] \\(\\lt x \\lt\\) []",
+     "tiles": [
+      "1",
+      "4",
+      "0",
+      "2",
+      "5",
+      "-1"
+     ],
+     "r": [
+      "1",
+      "4",
+      "0",
+      "2"
+     ],
+     "com": "\\((y - 1)(y - 4) \\lt 0\\) vale entre as raízes: \\(1 \\lt y \\lt 4\\). Como \\(1 = 2^0\\) e \\(4 = 2^2\\), \\(0 \\lt x \\lt 2\\)."
+    },
+    {
+     "tipo": "numero",
+     "q": "Qual é o maior valor de \\(x\\) que resolve \\(\\log_3(x - 1) \\le 2\\)?",
+     "r": 10,
+     "com": "\\(2 = \\log_3 9\\) e a base 3 mantém o sentido: \\(x - 1 \\le 9\\), então \\(x \\le 10\\) (com \\(x \\gt 1\\))."
+    },
+    {
+     "tipo": "reta",
+     "q": "Leve o ponto até o menor número do domínio de \\(f(x) = \\sqrt{\\log_2(x - 3)}\\).",
+     "min": 0,
+     "max": 10,
+     "passo": 1,
+     "marcas": 1,
+     "r": 4,
+     "com": "O radicando não pode ser negativo: \\(\\log_2(x - 3) \\ge 0\\), então \\(x - 3 \\ge 1\\) e \\(x \\ge 4\\)."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue cada inequação à sua solução.",
+     "pares": [
+      [
+       "\\(3^x \\lt 9\\)",
+       "\\(x \\lt 2\\)"
+      ],
+      [
+       "\\(\\left(\\frac{1}{3}\\right)^x \\lt 9\\)",
+       "\\(x \\gt -2\\)"
+      ],
+      [
+       "\\(\\log_3 x \\lt 2\\)",
+       "\\(0 \\lt x \\lt 9\\)"
+      ],
+      [
+       "\\(\\log_{1/3} x \\lt 2\\)",
+       "\\(x \\gt \\frac{1}{9}\\)"
+      ]
+     ],
+     "com": "Base 3 mantém, base \\(\\frac{1}{3}\\) inverte. No logaritmo, some a condição \\(x \\gt 0\\)."
+    },
+    {
+     "tipo": "numero",
+     "q": "Uma cidade tem 500 casos de uma doença, e o número dobra a cada semana. Em qual semana inteira ele passa de 10 000 pela primeira vez?",
+     "r": 5,
+     "com": "\\(500\\cdot 2^t \\gt 10\\,000\\) dá \\(2^t \\gt 20\\). Como \\(2^4 = 16\\) e \\(2^5 = 32\\), é na semana 5."
+    }
+   ]
   }
  ]
 }

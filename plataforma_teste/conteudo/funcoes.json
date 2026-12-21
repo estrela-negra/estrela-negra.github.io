@@ -4245,6 +4245,636 @@
      "com": "Raízes 2 e 5; negativa entre elas, sem as pontas: só 3 e 4."
     }
    ]
+  },
+  {
+   "t": "Conjuntos, intervalos reais e diagramas de Venn",
+   "tema": "Conjuntos",
+   "min": 30,
+   "intro": "Domínio, imagem, solução de inequação, resultado de pesquisa: tudo isso é conjunto. Este conteúdo organiza a linguagem dos conjuntos, ensina a contar com o diagrama de Venn, do jeito que cai no ENEM, e termina nos intervalos reais, que são a base para escrever domínio e imagem de funções.",
+   "secoes": [
+    {
+     "h": "Conjunto: uma coleção sem ordem e sem repetição",
+     "p": [
+      "Pense no grupo da turma no celular. Cada pessoa está no grupo ou não está, ninguém aparece duas vezes e não existe primeiro nem último participante. Isso é um <b>conjunto</b>: uma coleção de objetos, chamados <b>elementos</b>, em que só importa quem está dentro. Por isso \\(\\{1, 2, 3\\}\\), \\(\\{3, 1, 2\\}\\) e \\(\\{1, 1, 2, 3\\}\\) são o mesmo conjunto.",
+      "Para dizer que um elemento está num conjunto, usa-se o símbolo de <b>pertinência</b>: \\(2 \\in \\{1, 2, 3\\}\\) e \\(5 \\notin \\{1, 2, 3\\}\\). Um conjunto pode ser descrito listando os elementos entre chaves ou dando a propriedade que eles cumprem: \\(\\{x \\in \\mathbb{N} \\mid x \\lt 5\\}\\) se lê “os naturais \\(x\\) tais que \\(x\\) é menor que 5” e é o conjunto \\(\\{0, 1, 2, 3, 4\\}\\).",
+      "Três conjuntos têm nome próprio. O <b>conjunto vazio</b>, \\(\\varnothing\\) ou \\(\\{\\ \\}\\), não tem elemento nenhum. O <b>unitário</b> tem um só. O <b>universo</b> \\(U\\) é o conjunto de tudo o que interessa no problema: todos os entrevistados de uma pesquisa, todos os números reais. Atenção: \\(\\{0\\}\\) não é vazio, pois tem o zero."
+     ]
+    },
+    {
+     "h": "Subconjuntos: quantos cabem dentro de um conjunto",
+     "p": [
+      "Se todo elemento de \\(A\\) também é elemento de \\(B\\), dizemos que \\(A\\) é <b>subconjunto</b> de \\(B\\), ou que \\(A\\) está contido em \\(B\\): \\(A \\subset B\\). Por exemplo, \\(\\{1, 3\\} \\subset \\{1, 2, 3\\}\\). O vazio é subconjunto de qualquer conjunto, e todo conjunto é subconjunto de si mesmo.",
+      "Aqui mora a primeira pegadinha de prova. O símbolo \\(\\in\\) liga <b>elemento</b> a conjunto. O símbolo \\(\\subset\\) liga <b>conjunto</b> a conjunto. Com \\(A = \\{1, 2, 3\\}\\), o certo é \\(2 \\in A\\) e \\(\\{2\\} \\subset A\\). Escrever \\(2 \\subset A\\) ou \\(\\{2\\} \\in A\\) está errado: as chaves mudam tudo.",
+      "Quantos subconjuntos um conjunto tem? Pense numa pizza com 3 ingredientes opcionais. Cada ingrediente entra ou não entra: são \\(2 \\cdot 2 \\cdot 2 = 8\\) pizzas possíveis, contando a que vai sem nada e a que vai com tudo. Do mesmo jeito, \\(\\{a, b, c\\}\\) tem 8 subconjuntos: \\(\\varnothing\\), \\(\\{a\\}\\), \\(\\{b\\}\\), \\(\\{c\\}\\), \\(\\{a, b\\}\\), \\(\\{a, c\\}\\), \\(\\{b, c\\}\\) e \\(\\{a, b, c\\}\\). Em geral, um conjunto com \\(n\\) elementos tem \\(2^n\\) subconjuntos. O conjunto de todos os subconjuntos de \\(A\\) se chama <b>conjunto das partes</b>, \\(P(A)\\)."
+     ]
+    },
+    {
+     "h": "União, interseção, diferença e complementar",
+     "p": [
+      "Tome \\(A = \\{1, 2, 3, 4, 5, 6\\}\\) e \\(B = \\{4, 5, 6, 7, 8\\}\\). A <b>união</b> \\(A \\cup B\\) junta quem está em \\(A\\) <b>ou</b> em \\(B\\): \\(\\{1, 2, 3, 4, 5, 6, 7, 8\\}\\). A <b>interseção</b> \\(A \\cap B\\) fica só com quem está em \\(A\\) <b>e</b> em \\(B\\): \\(\\{4, 5, 6\\}\\). Quando a interseção é vazia, os conjuntos são <b>disjuntos</b>.",
+      "A <b>diferença</b> \\(A - B\\) é o que está em \\(A\\) e não está em \\(B\\): \\(\\{1, 2, 3\\}\\). A ordem importa: \\(B - A = \\{7, 8\\}\\). O <b>complementar</b> de \\(A\\), escrito \\(A^c\\), é tudo o que está no universo e fora de \\(A\\). Com \\(U = \\{1, 2, \\dots, 10\\}\\), fica \\(A^c = \\{7, 8, 9, 10\\}\\) e \\((A \\cup B)^c = \\{9, 10\\}\\).",
+      "O enunciado vem em palavras, então treine a tradução para os símbolos. “Gosta de A ou de B” é união, e o “ou” da matemática inclui quem gosta dos dois. “Gosta de A e de B” é interseção. “Gosta apenas de A” é a diferença \\(A - B\\). “Não gosta de nenhum” é o complementar da união."
+     ]
+    },
+    {
+     "h": "Contando elementos com o diagrama de Venn",
+     "p": [
+      "Numa turma de 40 alunos, 25 jogam futebol e 18 jogam vôlei. Somando dá 43, mais do que a turma inteira. O motivo: quem joga os dois foi contado duas vezes. Se 8 jogam os dois, é preciso descontar uma dessas contagens. Escrevendo \\(n(A)\\) para o número de elementos de \\(A\\): \\[n(A \\cup B) = n(A) + n(B) - n(A \\cap B) = 25 + 18 - 8 = 35.\\] Então 35 alunos jogam pelo menos um dos esportes e \\(40 - 35 = 5\\) não jogam nenhum. No diagrama, as regiões ficam: 17 só futebol, 8 os dois, 10 só vôlei.",
+      "Com três conjuntos, a ideia é a mesma: soma os três, desconta as três interseções de dois e devolve a interseção tripla, que foi descontada uma vez a mais. \\[n(A \\cup B \\cup C) = n(A) + n(B) + n(C) - n(A \\cap B) - n(A \\cap C) - n(B \\cap C) + n(A \\cap B \\cap C).\\] Na prática, o diagrama de Venn é mais seguro que a fórmula. A regra de ouro é preencher <b>de dentro para fora</b>.",
+      "Veja a figura. Uma pesquisa com 200 assinantes mostrou que 90 usam o serviço \\(A\\), 80 o \\(B\\) e 70 o \\(C\\); 30 usam \\(A\\) e \\(B\\), 25 usam \\(A\\) e \\(C\\), 20 usam \\(B\\) e \\(C\\), e 10 usam os três. Primeiro o centro: 10. Depois as três regiões de “só dois”: \\(30 - 10 = 20\\), \\(25 - 10 = 15\\) e \\(20 - 10 = 10\\). Depois o que sobra em cada círculo: só \\(A\\) é \\(90 - 20 - 15 - 10 = 45\\), só \\(B\\) é \\(80 - 20 - 10 - 10 = 40\\), só \\(C\\) é \\(70 - 15 - 10 - 10 = 35\\). Somando as sete regiões, 175 usam algum serviço, e \\(200 - 175 = 25\\) não usam nenhum.",
+      "Com o diagrama preenchido, qualquer pergunta vira uma soma de regiões. “Apenas \\(A\\)”: 45. “Exatamente dois serviços”: \\(20 + 15 + 10 = 45\\). “Pelo menos dois”: \\(45 + 10 = 55\\). O erro clássico é tratar “30 usam \\(A\\) e \\(B\\)” como se fosse “30 usam só \\(A\\) e \\(B\\)”. Esses 30 incluem os 10 do centro."
+     ]
+    },
+    {
+     "h": "Conjuntos numéricos e intervalos reais",
+     "p": [
+      "Os números também se organizam em conjuntos, um dentro do outro. Os <b>naturais</b> \\(\\mathbb{N} = \\{0, 1, 2, 3, \\dots\\}\\) contam. Os <b>inteiros</b> \\(\\mathbb{Z}\\) acrescentam os negativos. Os <b>racionais</b> \\(\\mathbb{Q}\\) são os que podem ser escritos como fração de inteiros, com denominador diferente de zero. Na forma decimal, um racional ou termina, como \\(0{,}75 = \\frac{3}{4}\\), ou é uma <b>dízima periódica</b>, como \\(0{,}333\\ldots\\)",
+      "Toda dízima periódica volta a ser fração, a <b>fração geratriz</b>. Chame \\(x = 0{,}333\\ldots\\) Então \\(10x = 3{,}333\\ldots\\) e, subtraindo, \\(9x = 3\\), logo \\(x = \\frac{1}{3}\\). Se o período tem dois algarismos, multiplique por 100: com \\(x = 0{,}2727\\ldots\\), vem \\(100x - x = 27\\) e \\(x = \\frac{27}{99} = \\frac{3}{11}\\). Já os <b>irracionais</b> \\(\\mathbb{I}\\) têm decimal infinito e sem período, como \\(\\sqrt{2}\\) e \\(\\pi\\). Juntando racionais e irracionais, temos os <b>reais</b>: \\(\\mathbb{R} = \\mathbb{Q} \\cup \\mathbb{I}\\), com \\(\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}\\). Cuidado: nem toda raiz é irracional, pois \\(\\sqrt{9} = 3\\).",
+      "Entre dois reais quaisquer há infinitos outros, então não dá para listar os elementos de um pedaço da reta. Usa-se o <b>intervalo</b>. Colchete inclui a ponta, parêntese exclui: \\([a, b]\\) é \\(a \\le x \\le b\\) e \\((a, b)\\) é \\(a \\lt x \\lt b\\). Alguns livros escrevem o aberto com o colchete virado para fora, \\(]a, b[\\). O infinito nunca é incluído: \\([2, +\\infty)\\) é \\(x \\ge 2\\).",
+      "As operações com intervalos se fazem desenhando na reta, uma faixa embaixo da outra, como na figura. Com \\(A = [-2, 3)\\) e \\(B = (1, 5]\\): a interseção é o trecho coberto pelas duas, \\(A \\cap B = (1, 3)\\); a união é tudo o que alguma cobre, \\(A \\cup B = [-2, 5]\\); a diferença \\(A - B = [-2, 1]\\) inclui o 1, porque o 1 está em \\(A\\) e não está em \\(B\\).",
+      "É aqui que este conteúdo se liga ao de <b>domínio e imagem</b>. O domínio de uma função real é um subconjunto de \\(\\mathbb{R}\\), quase sempre escrito como intervalo, e cada restrição da fórmula gera um conjunto. O domínio é a <b>interseção</b> de todos eles. Em \\(f(x) = \\sqrt{x + 2} + \\sqrt{5 - x}\\), a primeira raiz pede \\(x \\ge -2\\), ou \\([-2, +\\infty)\\), e a segunda pede \\(x \\le 5\\), ou \\((-\\infty, 5]\\). Logo \\(D(f) = [-2, +\\infty) \\cap (-\\infty, 5] = [-2, 5]\\)."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM e nos vestibulares, conjuntos aparecem principalmente em <b>problemas de pesquisa</b>: um texto com vários totais (“60 leem o jornal A, 25 leem A e B…”) e uma pergunta do tipo “quantos leem apenas um?” ou “quantos não leem nenhum?”. Também caem questões diretas de símbolos (\\(\\in\\) ou \\(\\subset\\)), número de subconjuntos, classificação de números em racionais e irracionais e operações com intervalos.",
+      "As pegadinhas se repetem. Ler “gostam de A e B” como “gostam só de A e B”. Esquecer quem está fora de todos os círculos. Somar os totais sem descontar a interseção. Trocar bolinha cheia por vazia na ponta de um intervalo. Chamar toda dízima de irracional. O hábito que evita quase todas: desenhe. Venn do centro para fora na contagem, reta com as faixas nos intervalos. No fim, some todas as regiões e confira se o total bate com o enunciado.",
+      "<b>Resumo para revisar</b>: \\(\\in\\) liga elemento a conjunto e \\(\\subset\\) liga conjunto a conjunto. Um conjunto com \\(n\\) elementos tem \\(2^n\\) subconjuntos. União é “ou”, interseção é “e”, diferença \\(A - B\\) é “em \\(A\\) e fora de \\(B\\)”, complementar é “fora de \\(A\\)”. \\(n(A \\cup B) = n(A) + n(B) - n(A \\cap B)\\); com três conjuntos, soma os três, tira as interseções de dois e devolve a tripla. Venn se preenche do centro para fora. \\(\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}\\), e os irracionais são os reais que não são fração. Dízima periódica é racional. Em intervalo, colchete inclui, parêntese exclui e infinito é sempre aberto. Domínio de função é interseção das restrições."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[n\\big(P(A)\\big) = 2^{\\,n(A)}\\]",
+     "d": "número de subconjuntos de um conjunto com \\(n(A)\\) elementos (o vazio e o próprio conjunto entram na conta)"
+    },
+    {
+     "f": "\\[n(A \\cup B) = n(A) + n(B) - n(A \\cap B)\\]",
+     "d": "união de dois conjuntos: desconta quem foi contado duas vezes"
+    },
+    {
+     "f": "\\[\\begin{aligned} n(A \\cup B \\cup C) ={}& n(A) + n(B) + n(C) \\\\ &- n(A \\cap B) - n(A \\cap C) - n(B \\cap C) \\\\ &+ n(A \\cap B \\cap C) \\end{aligned}\\]",
+     "d": "união de três conjuntos: soma os três, tira as interseções de dois, devolve a tripla"
+    },
+    {
+     "f": "\\[A - B = \\{x \\mid x \\in A \\ \\text{e}\\ x \\notin B\\}, \\qquad A^c = U - A\\]",
+     "d": "diferença e complementar em relação ao universo \\(U\\)"
+    },
+    {
+     "f": "\\[\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}, \\qquad \\mathbb{R} = \\mathbb{Q} \\cup \\mathbb{I}, \\qquad \\mathbb{Q} \\cap \\mathbb{I} = \\varnothing\\]",
+     "d": "conjuntos numéricos: todo real é racional ou irracional, nunca os dois"
+    },
+    {
+     "f": "\\[[a, b) = \\{x \\in \\mathbb{R} \\mid a \\le x \\lt b\\}\\]",
+     "d": "intervalo: colchete inclui a ponta, parêntese exclui"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Dados \\(U = \\{1, 2, \\dots, 10\\}\\), \\(A = \\{1, 2, 3, 4, 5, 6\\}\\) e \\(B = \\{4, 5, 6, 7, 8\\}\\), determine \\(A \\cup B\\), \\(A \\cap B\\), \\(A - B\\), \\((A \\cup B)^c\\) e confira a fórmula de \\(n(A \\cup B)\\).",
+     "r": "Passo 1: união, quem está em pelo menos um: \\(A \\cup B = \\{1, 2, 3, 4, 5, 6, 7, 8\\}\\). Passo 2: interseção, quem está nos dois: \\(A \\cap B = \\{4, 5, 6\\}\\). Passo 3: diferença, quem está em \\(A\\) e fora de \\(B\\): \\(A - B = \\{1, 2, 3\\}\\). Passo 4: complementar da união, quem sobrou no universo: \\((A \\cup B)^c = \\{9, 10\\}\\). Conferência: \\(n(A) + n(B) - n(A \\cap B) = 6 + 5 - 3 = 8\\), que é mesmo o número de elementos de \\(A \\cup B\\)."
+    },
+    {
+     "q": "Numa pesquisa com 120 alunos sobre matérias preferidas, 65 citaram Matemática, 50 Física e 45 Química; 20 citaram Matemática e Física, 18 Matemática e Química, 15 Física e Química, e 8 citaram as três. Quantos citaram apenas Matemática? Quantos não citaram nenhuma das três?",
+     "r": "Passo 1: centro do diagrama: 8. Passo 2: regiões de só duas matérias: Matemática e Física, \\(20 - 8 = 12\\); Matemática e Química, \\(18 - 8 = 10\\); Física e Química, \\(15 - 8 = 7\\). Passo 3: o que sobra em cada círculo: só Matemática, \\(65 - 12 - 10 - 8 = 35\\); só Física, \\(50 - 12 - 7 - 8 = 23\\); só Química, \\(45 - 10 - 7 - 8 = 20\\). Passo 4: total de quem citou alguma: \\(35 + 23 + 20 + 12 + 10 + 7 + 8 = 115\\). Passo 5: nenhuma: \\(120 - 115 = 5\\). Resposta: 35 citaram apenas Matemática e 5 não citaram nenhuma. Conferência pela fórmula: \\(65 + 50 + 45 - 20 - 18 - 15 + 8 = 115\\)."
+    },
+    {
+     "q": "Sendo \\(C = (-1, 4]\\) e \\(D = [2, 7)\\), determine \\(C \\cap D\\), \\(C \\cup D\\) e \\(C - D\\). Depois, use interseção de intervalos para achar o domínio de \\(f(x) = \\frac{\\sqrt{4 - x}}{\\sqrt{x + 1}}\\).",
+     "r": "Passo 1: desenhe as duas faixas na reta, \\(C\\) de \\(-1\\) (vazia) a 4 (cheia) e \\(D\\) de 2 (cheia) a 7 (vazia). Passo 2: interseção, trecho coberto pelas duas: de 2 a 4, com as duas pontas, pois 2 e 4 estão nos dois conjuntos: \\(C \\cap D = [2, 4]\\). Passo 3: união, tudo o que alguma cobre: \\(C \\cup D = (-1, 7)\\). Passo 4: diferença, o que está em \\(C\\) e fora de \\(D\\): de \\(-1\\) até 2, sem o 2, que pertence a \\(D\\): \\(C - D = (-1, 2)\\). Passo 5: no domínio, o numerador pede \\(4 - x \\ge 0\\), ou seja, \\((-\\infty, 4]\\); a raiz no denominador pede \\(x + 1 \\gt 0\\), ou seja, \\((-1, +\\infty)\\). Passo 6: \\(D(f) = (-\\infty, 4] \\cap (-1, +\\infty) = (-1, 4]\\). Conferência: \\(x = 4\\) dá \\(f(4) = 0\\), que existe; \\(x = -1\\) zera o denominador, e fica fora."
+    }
+   ],
+   "erros": [
+    "Trocar \\(\\in\\) por \\(\\subset\\). Elemento <b>pertence</b>, conjunto <b>está contido</b>: com \\(A = \\{1, 2, 3\\}\\), escreve-se \\(2 \\in A\\) e \\(\\{2\\} \\subset A\\).",
+    "Somar \\(n(A) + n(B)\\) e esquecer de descontar a interseção. Quem está nos dois conjuntos foi contado duas vezes.",
+    "Ler “30 gostam de A e B” como “30 gostam só de A e B”. Esse número inclui quem gosta dos três; por isso o diagrama se preenche do centro para fora.",
+    "Achar que toda dízima ou toda raiz é irracional. \\(0{,}333\\ldots = \\frac{1}{3}\\) e \\(\\sqrt{9} = 3\\) são racionais. Irracional é decimal infinito <b>sem período</b>."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Dados \\(A = \\{1, 2, 3, 5, 8\\}\\) e \\(B = \\{2, 3, 4, 8, 9\\}\\), quantos elementos tem \\(A \\cup B\\)?",
+     "r": "\\(A \\cup B = \\{1, 2, 3, 4, 5, 8, 9\\}\\): 7 elementos. Pela fórmula: \\(5 + 5 - 3 = 7\\), pois \\(A \\cap B = \\{2, 3, 8\\}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       7
+      ],
+      "u": "",
+      "dica": "quantidade de elementos"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Quantos subconjuntos tem um conjunto com 5 elementos?",
+     "r": "\\(2^5 = 32\\). Cada elemento entra ou não entra no subconjunto.",
+     "gab": {
+      "t": "num",
+      "v": [
+       32
+      ],
+      "u": "",
+      "dica": "use 2 elevado a n"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Numa turma de 40 alunos, 25 gostam de Matemática, 20 gostam de Física e 10 gostam das duas. Quantos não gostam de nenhuma das duas?",
+     "r": "\\(n(M \\cup F) = 25 + 20 - 10 = 35\\). Fora dos dois conjuntos: \\(40 - 35 = 5\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5
+      ],
+      "u": "",
+      "dica": "total menos a união"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Escreva a dízima \\(0{,}363636\\ldots\\) como fração irredutível. Qual é a soma do numerador com o denominador?",
+     "r": "\\(x = 0{,}3636\\ldots\\) e \\(100x = 36{,}3636\\ldots\\) Subtraindo: \\(99x = 36\\), \\(x = \\frac{36}{99} = \\frac{4}{11}\\). Soma: \\(4 + 11 = 15\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       15
+      ],
+      "u": "",
+      "dica": "numerador + denominador"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Sendo \\(A = [-3, 4)\\) e \\(B = (1, 7]\\), quantos números inteiros pertencem a \\(A - B\\)?",
+     "r": "\\(A - B\\) é o que está em \\(A\\) e fora de \\(B\\): de \\(-3\\) até 1, com o 1, porque \\(1 \\notin B\\). \\(A - B = [-3, 1]\\). Inteiros: \\(-3, -2, -1, 0, 1\\). São 5.",
+     "gab": {
+      "t": "num",
+      "v": [
+       5
+      ],
+      "u": "",
+      "dica": "quantidade de inteiros"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Sabe-se que \\(n(A) = 18\\), \\(n(B) = 15\\) e \\(n(A \\cup B) = 26\\). Quantos elementos tem \\(A - B\\)?",
+     "r": "\\(26 = 18 + 15 - n(A \\cap B)\\), logo \\(n(A \\cap B) = 7\\). Os elementos só de \\(A\\): \\(n(A - B) = 18 - 7 = 11\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       11
+      ],
+      "u": "",
+      "dica": "n(A) menos a interseção"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma pesquisa com 300 moradores de um bairro perguntou quais aplicativos de transporte eles usam. Os resultados: 150 usam o aplicativo A, 120 o B e 100 o C; 50 usam A e B, 40 usam A e C, 30 usam B e C, e 20 usam os três. Quantos moradores usam exatamente um dos três aplicativos?",
+     "r": "Do centro para fora. Centro: 20. Só dois: A e B, \\(50 - 20 = 30\\); A e C, \\(40 - 20 = 20\\); B e C, \\(30 - 20 = 10\\). Só A: \\(150 - 30 - 20 - 20 = 80\\). Só B: \\(120 - 30 - 10 - 20 = 60\\). Só C: \\(100 - 20 - 10 - 20 = 50\\). Exatamente um: \\(80 + 60 + 50 = 190\\). Conferência: a união tem \\(190 + 60 + 20 = 270\\) moradores, e 30 não usam nenhum.",
+     "gab": {
+      "t": "num",
+      "v": [
+       190
+      ],
+      "u": "",
+      "dica": "só A + só B + só C"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Num clube, os 120 sócios praticam pelo menos um destes esportes: futebol, vôlei ou natação. Sabe-se que 70 praticam futebol, 55 vôlei e 45 natação; 25 praticam futebol e vôlei, 20 futebol e natação e 15 vôlei e natação. Quantos sócios praticam exatamente dois desses esportes?",
+     "r": "Seja \\(x\\) o número de sócios que praticam os três. Como todos praticam algum, a união tem 120: \\(120 = 70 + 55 + 45 - 25 - 20 - 15 + x = 110 + x\\), logo \\(x = 10\\). Regiões de só dois: \\(25 - 10 = 15\\), \\(20 - 10 = 10\\) e \\(15 - 10 = 5\\). Exatamente dois: \\(15 + 10 + 5 = 30\\). A pegadinha é responder \\(25 + 20 + 15 = 60\\), sem tirar o centro.",
+     "gab": {
+      "t": "num",
+      "v": [
+       30
+      ],
+      "u": "",
+      "dica": "ache primeiro quem pratica os três"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Considere \\(A = \\{x \\in \\mathbb{R} \\mid |x - 1| \\le 3\\}\\) e \\(B = \\{x \\in \\mathbb{R} \\mid x^2 - x - 6 \\gt 0\\}\\). Qual é a soma dos números inteiros que pertencem a \\(A - B\\)?",
+     "r": "\\(|x - 1| \\le 3\\) dá \\(-3 \\le x - 1 \\le 3\\), ou seja, \\(A = [-2, 4]\\). Em \\(B\\), as raízes de \\(x^2 - x - 6\\) são \\(-2\\) e 3, e a parábola é positiva fora delas: \\(B = (-\\infty, -2) \\cup (3, +\\infty)\\). Tirando de \\(A\\) o que está em \\(B\\), sobra \\(A - B = [-2, 3]\\) (o \\(-2\\) e o 3 não estão em \\(B\\), então ficam). Inteiros: \\(-2, -1, 0, 1, 2, 3\\). Soma: 3.",
+     "gab": {
+      "t": "num",
+      "v": [
+       3
+      ],
+      "u": "",
+      "dica": "soma dos inteiros"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Dado \\(A = \\{1, 2, 3\\}\\), qual afirmação é verdadeira?",
+     "alts": [
+      "\\(2 \\subset A\\)",
+      "\\(\\{2\\} \\in A\\)",
+      "\\(\\{2\\} \\subset A\\)",
+      "\\(\\varnothing \\in A\\)",
+      "\\(\\{1, 2\\} \\in A\\)"
+     ],
+     "c": 2,
+     "com": "\\(\\{2\\}\\) é um conjunto cujo único elemento, o 2, está em \\(A\\); logo \\(\\{2\\} \\subset A\\). O símbolo \\(\\in\\) vale para elementos (\\(2 \\in A\\)), e \\(A\\) não tem conjuntos como elementos. O vazio é subconjunto de \\(A\\), mas não é elemento dele."
+    },
+    {
+     "q": "O conjunto \\(A\\) tem 3 elementos a mais que o conjunto \\(B\\) e 224 subconjuntos a mais que \\(B\\). Quantos elementos tem \\(A\\)?",
+     "alts": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "10"
+     ],
+     "c": 3,
+     "com": "Se \\(B\\) tem \\(n\\) elementos, \\(2^{n+3} - 2^n = 224\\), ou \\(7 \\cdot 2^n = 224\\), logo \\(2^n = 32\\) e \\(n = 5\\). Então \\(A\\) tem \\(5 + 3 = 8\\) elementos. Quem marca 5 respondeu o número de elementos de \\(B\\)."
+    },
+    {
+     "q": "Qual dos números abaixo é irracional?",
+     "alts": [
+      "\\(0{,}333\\ldots\\)",
+      "\\(\\sqrt{8}\\)",
+      "\\(\\sqrt{16}\\)",
+      "\\(\\frac{22}{7}\\)",
+      "\\(-1{,}25\\)"
+     ],
+     "c": 1,
+     "com": "\\(\\sqrt{8} = 2\\sqrt{2}\\), e \\(\\sqrt{2}\\) não é fração de inteiros. A dízima \\(0{,}333\\ldots\\) é \\(\\frac{1}{3}\\); \\(\\sqrt{16} = 4\\); \\(\\frac{22}{7}\\) é uma fração (só se parece com \\(\\pi\\)); \\(-1{,}25 = -\\frac{5}{4}\\)."
+    },
+    {
+     "q": "Em uma pesquisa com 60 pessoas, 35 tomam café, 30 tomam chá e 8 não tomam nenhuma das duas bebidas. Quantas tomam as duas?",
+     "alts": [
+      "5",
+      "8",
+      "17",
+      "22",
+      "13"
+     ],
+     "c": 4,
+     "com": "Quem toma alguma: \\(60 - 8 = 52\\). Então \\(52 = 35 + 30 - x\\), e \\(x = 13\\). Quem esquece os 8 de fora faz \\(35 + 30 - 60 = 5\\)."
+    },
+    {
+     "q": "Sendo \\(A = (-\\infty, 2]\\) e \\(B = (-1, 5)\\), o conjunto \\(A \\cap B\\) é:",
+     "alts": [
+      "\\((-1, 2]\\)",
+      "\\([-1, 2]\\)",
+      "\\((-1, 2)\\)",
+      "\\((-\\infty, 5)\\)",
+      "\\((2, 5)\\)"
+     ],
+     "c": 0,
+     "com": "O trecho comum vai de \\(-1\\) a 2. O \\(-1\\) fica fora, porque não está em \\(B\\); o 2 entra, porque está nos dois. \\((-\\infty, 5)\\) é a união, e \\((2, 5)\\) é \\(B - A\\)."
+    }
+   ],
+   "cards": [
+    {
+     "f": "\\(\\in\\) ou \\(\\subset\\)?",
+     "v": "\\(\\in\\): elemento pertence a conjunto. \\(\\subset\\): conjunto está contido em conjunto. \\(2 \\in A\\), \\(\\{2\\} \\subset A\\)."
+    },
+    {
+     "f": "Número de subconjuntos de um conjunto com \\(n\\) elementos",
+     "v": "\\(2^n\\), contando o vazio e o próprio conjunto."
+    },
+    {
+     "f": "\\(n(A \\cup B)\\)",
+     "v": "\\(n(A) + n(B) - n(A \\cap B)\\)."
+    },
+    {
+     "f": "Como preencher um diagrama de Venn de três conjuntos?",
+     "v": "Do centro para fora: os três, depois só dois (tirando o centro), depois só um, por fim quem ficou fora."
+    },
+    {
+     "f": "Dízima periódica é racional ou irracional?",
+     "v": "Racional: tem fração geratriz, como \\(0{,}333\\ldots = \\frac{1}{3}\\). Irracional é decimal infinito sem período, como \\(\\sqrt{2}\\) e \\(\\pi\\)."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulos sobre conjuntos e conjuntos numéricos (operações, intervalos reais)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 1, Saraiva, capítulos sobre noções de conjuntos e conjuntos numéricos"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 1, Ática, capítulo sobre conjuntos numéricos (conjuntos, número de elementos da união, intervalos)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulos sobre conjuntos e conjuntos numéricos"
+    }
+   ],
+   "le": "Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulos sobre conjuntos e conjuntos numéricos.",
+   "video": "",
+   "figs": [
+    {
+     "s": 3,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 340\" font-family=\"Space Grotesk, sans-serif\"><rect x=\"110\" y=\"16\" width=\"420\" height=\"308\" rx=\"10\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><text x=\"124.0\" y=\"38.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">U = 200 assinantes</text><circle cx=\"270\" cy=\"140\" r=\"85\" fill=\"#8762F3\" fill-opacity=\"0.10\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><circle cx=\"370\" cy=\"140\" r=\"85\" fill=\"#D99A1E\" fill-opacity=\"0.10\" stroke=\"#D99A1E\" stroke-width=\"1.5\"/><circle cx=\"320\" cy=\"225\" r=\"85\" fill=\"#3D2A9E\" fill-opacity=\"0.10\" stroke=\"#3D2A9E\" stroke-width=\"1.5\"/><text x=\"196.0\" y=\"72.0\" font-size=\"16\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">A</text><text x=\"444.0\" y=\"72.0\" font-size=\"16\" fill=\"#D99A1E\" text-anchor=\"middle\" font-weight=\"600\">B</text><text x=\"396.0\" y=\"304.0\" font-size=\"16\" fill=\"#3D2A9E\" text-anchor=\"middle\" font-weight=\"600\">C</text><text x=\"225.0\" y=\"125.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">45</text><text x=\"415.0\" y=\"125.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">40</text><text x=\"320.0\" y=\"275.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">35</text><text x=\"320.0\" y=\"105.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">20</text><text x=\"270.0\" y=\"198.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">15</text><text x=\"370.0\" y=\"198.0\" font-size=\"15\" fill=\"#2A2732\" text-anchor=\"middle\">10</text><text x=\"320.0\" y=\"165.0\" font-size=\"17\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"700\">10</text><text x=\"516.0\" y=\"310.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">fora dos três: 25</text><text x=\"22.0\" y=\"120.0\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"start\">1º o centro</text><text x=\"22.0\" y=\"138.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\">2º só dois</text><text x=\"22.0\" y=\"156.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\">3º só um</text><text x=\"22.0\" y=\"174.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\">4º quem ficou</text><text x=\"22.0\" y=\"190.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\">fora</text></svg>",
+     "leg": "Diagrama de Venn da pesquisa com 200 assinantes: preencha do centro (10) para fora, descontando o que já foi contado. Somando as sete regiões dá 175; ficam 25 fora."
+    },
+    {
+     "s": 4,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"i193r\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker></defs><line x1=\"265.0\" y1=\"28\" x2=\"265.0\" y2=\"252\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"385.0\" y1=\"28\" x2=\"385.0\" y2=\"252\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"465.0\" y1=\"28\" x2=\"465.0\" y2=\"252\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"545.0\" y1=\"28\" x2=\"545.0\" y2=\"252\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><text x=\"20.0\" y=\"55.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">A = [−2, 3)</text><line x1=\"271.0\" y1=\"50\" x2=\"459.0\" y2=\"50\" stroke=\"#8762F3\" stroke-width=\"4\" stroke-linecap=\"butt\"/><circle cx=\"265.0\" cy=\"50\" r=\"6\" fill=\"#8762F3\" stroke=\"#8762F3\" stroke-width=\"2\"/><circle cx=\"465.0\" cy=\"50\" r=\"6\" fill=\"#FFFFFF\" stroke=\"#8762F3\" stroke-width=\"2\"/><text x=\"20.0\" y=\"105.0\" font-size=\"13\" fill=\"#D99A1E\" text-anchor=\"start\">B = (1, 5]</text><line x1=\"391.0\" y1=\"100\" x2=\"539.0\" y2=\"100\" stroke=\"#D99A1E\" stroke-width=\"4\" stroke-linecap=\"butt\"/><circle cx=\"385.0\" cy=\"100\" r=\"6\" fill=\"#FFFFFF\" stroke=\"#D99A1E\" stroke-width=\"2\"/><circle cx=\"545.0\" cy=\"100\" r=\"6\" fill=\"#D99A1E\" stroke=\"#D99A1E\" stroke-width=\"2\"/><text x=\"20.0\" y=\"155.0\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"start\">A ∩ B = (1, 3)</text><line x1=\"391.0\" y1=\"150\" x2=\"459.0\" y2=\"150\" stroke=\"#3D2A9E\" stroke-width=\"4\" stroke-linecap=\"butt\"/><circle cx=\"385.0\" cy=\"150\" r=\"6\" fill=\"#FFFFFF\" stroke=\"#3D2A9E\" stroke-width=\"2\"/><circle cx=\"465.0\" cy=\"150\" r=\"6\" fill=\"#FFFFFF\" stroke=\"#3D2A9E\" stroke-width=\"2\"/><text x=\"20.0\" y=\"205.0\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"start\">A ∪ B = [−2, 5]</text><line x1=\"271.0\" y1=\"200\" x2=\"539.0\" y2=\"200\" stroke=\"#3D2A9E\" stroke-width=\"4\" stroke-linecap=\"butt\"/><circle cx=\"265.0\" cy=\"200\" r=\"6\" fill=\"#3D2A9E\" stroke=\"#3D2A9E\" stroke-width=\"2\"/><circle cx=\"545.0\" cy=\"200\" r=\"6\" fill=\"#3D2A9E\" stroke=\"#3D2A9E\" stroke-width=\"2\"/><line x1=\"165\" y1=\"252\" x2=\"612\" y2=\"252\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#i193r)\"/><line x1=\"225.0\" y1=\"248\" x2=\"225.0\" y2=\"256\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"225.0\" y=\"274.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">−3</text><line x1=\"265.0\" y1=\"248\" x2=\"265.0\" y2=\"256\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"265.0\" y=\"274.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">−2</text><line x1=\"305.0\" y1=\"248\" x2=\"305.0\" y2=\"256\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"305.0\" y=\"274.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">−1</text><line x1=\"345.0\" y1=\"248\" x2=\"345.0\" y2=\"256\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"345.0\" y=\"274.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">0</text><line x1=\"385.0\" y1=\"248\" x2=\"385.0\" y2=\"256\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"385.0\" y=\"274.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">1</text><line x1=\"425.0\" y1=\"248\" x2=\"425.0\" y2=\"256\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"425.0\" y=\"274.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">2</text><line x1=\"465.0\" y1=\"248\" x2=\"465.0\" y2=\"256\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"465.0\" y=\"274.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">3</text><line x1=\"505.0\" y1=\"248\" x2=\"505.0\" y2=\"256\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"505.0\" y=\"274.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">4</text><line x1=\"545.0\" y1=\"248\" x2=\"545.0\" y2=\"256\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"545.0\" y=\"274.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">5</text><line x1=\"585.0\" y1=\"248\" x2=\"585.0\" y2=\"256\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"585.0\" y=\"274.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">6</text><text x=\"20.0\" y=\"257.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\">reta real</text><text x=\"320.0\" y=\"294.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">bolinha cheia: a ponta entra · bolinha vazia: a ponta fica fora</text></svg>",
+     "leg": "Operações com intervalos na reta: a interseção é o trecho coberto pelas duas faixas; a união é tudo o que pelo menos uma cobre."
+    }
+   ],
+   "id": 193,
+   "missao": {
+    "gancho": {
+     "h": "A conta que não fecha",
+     "p": "Uma lanchonete anotou 30 pedidos numa noite. Em 22 deles saiu batata e em 15 saiu refrigerante. Todo pedido tinha pelo menos um dos dois. Só que \\(22 + 15 = 37\\), mais do que os 30 pedidos.",
+     "palpite": {
+      "q": "Quantos pedidos tinham batata e refrigerante?",
+      "alts": [
+       "Nenhum",
+       "7",
+       "15",
+       "37"
+      ],
+      "c": 1,
+      "rev": "Os pedidos com os dois itens foram contados duas vezes. \\(n(A \\cup B) = n(A) + n(B) - n(A \\cap B)\\) dá \\(30 = 22 + 15 - x\\), então \\(x = 7\\). No diagrama: 15 só batata, 7 os dois, 8 só refrigerante."
+     }
+    },
+    "sabia": "O diagrama de Venn leva o nome do lógico inglês John Venn, que apresentou esses círculos em um artigo de 1880.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "\\(\\{1, 2, 3\\}\\) e \\(\\{3, 1, 2, 2\\}\\) são o mesmo conjunto.",
+      "v": true,
+      "com": "Em conjunto não importa a ordem nem a repetição. Os dois têm exatamente os elementos 1, 2 e 3."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Quantos subconjuntos tem \\(\\{a, b, c, d\\}\\)?",
+      "r": 16,
+      "com": "Cada um dos 4 elementos entra ou não entra: \\(2^4 = 16\\), contando o vazio e o próprio conjunto."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Com \\(A = \\{1, 2, 3, 4\\}\\) e \\(B = \\{3, 4, 5\\}\\), quanto é \\(A - B\\)?",
+      "alts": [
+       "\\(\\{1, 2\\}\\)",
+       "\\(\\{3, 4\\}\\)",
+       "\\(\\{5\\}\\)",
+       "\\(\\{1, 2, 5\\}\\)"
+      ],
+      "c": 0,
+      "com": "Fica o que está em \\(A\\) e fora de \\(B\\): 1 e 2. \\(\\{3, 4\\}\\) é a interseção e \\(\\{5\\}\\) é \\(B - A\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Numa turma de 40 alunos, 24 estudam inglês, 18 estudam espanhol e 6 estudam os dois. Quantos não estudam nenhum dos dois?",
+      "r": 4,
+      "com": "\\(24 + 18 - 6 = 36\\) estudam algum idioma. Sobram \\(40 - 36 = 4\\)."
+     },
+     {
+      "apos": 4,
+      "tipo": "escolha",
+      "q": "Quanto é \\([-1, 2] \\cap (0, 5)\\)?",
+      "alts": [
+       "\\((0, 2]\\)",
+       "\\([0, 2]\\)",
+       "\\([-1, 5)\\)",
+       "\\((0, 2)\\)"
+      ],
+      "c": 0,
+      "com": "O trecho comum vai de 0 a 2. O 0 não está em \\((0, 5)\\), fica fora; o 2 está nos dois, entra. \\([-1, 5)\\) é a união."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -5,
+       "max": 5,
+       "passo": 1,
+       "marcas": 1,
+       "alvo": 2,
+       "ini": 0
+      },
+      "missao": "Com \\(A = [-3, 2]\\) e \\(B = (-1, 5)\\), leve o ponto até o maior inteiro de \\(A \\cap B\\).",
+      "dica": "A interseção é \\((-1, 2]\\).",
+      "fim": "O 2 entra porque está nos dois intervalos: colchete em \\(A\\) e, em \\(B\\), ele fica antes do 5."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -5,
+       "max": 5,
+       "passo": 1,
+       "marcas": 1,
+       "alvo": 3,
+       "ini": 0
+      },
+      "missao": "Com \\(A = (-2, 3]\\) e \\(B = [-5, 2]\\), leve o ponto até o único inteiro de \\(A - B\\).",
+      "dica": "Tire de \\(A\\) tudo o que está em \\(B\\): sobra \\((2, 3]\\).",
+      "fim": "O 2 pertence a \\(B\\), então sai. Só o 3 está em \\(A\\) e fora de \\(B\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(n(A) = 12\\), \\(n(B) = 9\\) e \\(n(A \\cap B) = 4\\). Quanto vale \\(n(A \\cup B)\\)?",
+      "r": 17,
+      "com": "\\(12 + 9 - 4 = 17\\). A interseção foi contada duas vezes; desconte uma."
+     },
+     {
+      "tipo": "vf",
+      "q": "Todo número inteiro é racional.",
+      "v": true,
+      "com": "Todo inteiro é fração de denominador 1: \\(-3 = \\frac{-3}{1}\\). Por isso \\(\\mathbb{Z} \\subset \\mathbb{Q}\\)."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue o símbolo ao significado.",
+      "pares": [
+       [
+        "\\(A \\cup B\\)",
+        "está em A ou em B"
+       ],
+       [
+        "\\(A \\cap B\\)",
+        "está em A e em B"
+       ],
+       [
+        "\\(A - B\\)",
+        "está em A e fora de B"
+       ],
+       [
+        "\\(A^c\\)",
+        "está fora de A"
+       ]
+      ],
+      "com": "União é “ou”, interseção é “e”, diferença tira o que é de B, complementar é o que sobra no universo."
+     },
+     {
+      "tipo": "escolha",
+      "q": "A dízima \\(0{,}777\\ldots\\) é igual a:",
+      "alts": [
+       "\\(\\frac{7}{10}\\)",
+       "\\(\\frac{7}{9}\\)",
+       "\\(\\frac{77}{100}\\)",
+       "um número irracional"
+      ],
+      "c": 1,
+      "com": "\\(x = 0{,}777\\ldots\\), \\(10x - x = 7\\), \\(x = \\frac{7}{9}\\). Dízima periódica é sempre racional."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene o preenchimento de um diagrama de Venn com três conjuntos.",
+      "itens": [
+       "a região dos três conjuntos",
+       "as regiões de só dois conjuntos",
+       "as regiões de só um conjunto",
+       "quem ficou fora dos três"
+      ],
+      "com": "Do centro para fora, descontando em cada passo o que já foi colocado."
+     },
+     {
+      "tipo": "estima",
+      "q": "De 50 pessoas, 30 têm cachorro, 25 têm gato e 10 têm os dois. Quantas não têm nenhum dos dois?",
+      "min": 0,
+      "max": 20,
+      "passo": 1,
+      "r": 5,
+      "tol": 0.5,
+      "com": "\\(30 + 25 - 10 = 45\\) têm algum bicho. \\(50 - 45 = 5\\) não têm."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "vf",
+     "q": "O conjunto vazio é subconjunto de qualquer conjunto.",
+     "v": true,
+     "com": "Para não ser subconjunto, o vazio precisaria ter um elemento fora do outro conjunto. Ele não tem elemento nenhum."
+    },
+    {
+     "tipo": "numero",
+     "q": "Quantos subconjuntos tem \\(\\{1, 2, 3\\}\\)?",
+     "r": 8,
+     "com": "\\(2^3 = 8\\): cada elemento entra ou não entra. O vazio e o próprio conjunto contam."
+    },
+    {
+     "tipo": "escolha",
+     "q": "Em qual figura a parte pintada é \\(A \\cap B\\)?",
+     "alts": [
+      "<svg viewBox=\"0 0 120 100\" role=\"img\" aria-label=\"diagrama de Venn\"><path d=\"M60 21.73 A32 32 0 1 0 60 78.27 A32 32 0 0 1 60 21.73 Z\" fill=\"#8762F3\" fill-opacity=\".75\"/><path d=\"M60 21.73 A32 32 0 0 1 60 78.27 A32 32 0 0 1 60 21.73 Z\" fill=\"#8762F3\" fill-opacity=\".75\"/><path d=\"M60 21.73 A32 32 0 1 1 60 78.27 A32 32 0 0 0 60 21.73 Z\" fill=\"#8762F3\" fill-opacity=\".75\"/><circle cx=\"45\" cy=\"50\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"50\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"18\" y=\"16\" font-size=\"13\" fill=\"currentColor\" font-family=\"Space Grotesk, sans-serif\">A</text><text x=\"94\" y=\"16\" font-size=\"13\" fill=\"currentColor\" font-family=\"Space Grotesk, sans-serif\">B</text></svg>",
+      "<svg viewBox=\"0 0 120 100\" role=\"img\" aria-label=\"diagrama de Venn\"><path d=\"M60 21.73 A32 32 0 1 0 60 78.27 A32 32 0 0 1 60 21.73 Z\" fill=\"#8762F3\" fill-opacity=\".75\"/><circle cx=\"45\" cy=\"50\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"50\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"18\" y=\"16\" font-size=\"13\" fill=\"currentColor\" font-family=\"Space Grotesk, sans-serif\">A</text><text x=\"94\" y=\"16\" font-size=\"13\" fill=\"currentColor\" font-family=\"Space Grotesk, sans-serif\">B</text></svg>",
+      "<svg viewBox=\"0 0 120 100\" role=\"img\" aria-label=\"diagrama de Venn\"><path d=\"M60 21.73 A32 32 0 0 1 60 78.27 A32 32 0 0 1 60 21.73 Z\" fill=\"#8762F3\" fill-opacity=\".75\"/><circle cx=\"45\" cy=\"50\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"50\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"18\" y=\"16\" font-size=\"13\" fill=\"currentColor\" font-family=\"Space Grotesk, sans-serif\">A</text><text x=\"94\" y=\"16\" font-size=\"13\" fill=\"currentColor\" font-family=\"Space Grotesk, sans-serif\">B</text></svg>",
+      "<svg viewBox=\"0 0 120 100\" role=\"img\" aria-label=\"diagrama de Venn\"><path d=\"M60 21.73 A32 32 0 1 1 60 78.27 A32 32 0 0 0 60 21.73 Z\" fill=\"#8762F3\" fill-opacity=\".75\"/><circle cx=\"45\" cy=\"50\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"75\" cy=\"50\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"18\" y=\"16\" font-size=\"13\" fill=\"currentColor\" font-family=\"Space Grotesk, sans-serif\">A</text><text x=\"94\" y=\"16\" font-size=\"13\" fill=\"currentColor\" font-family=\"Space Grotesk, sans-serif\">B</text></svg>"
+     ],
+     "c": 2,
+     "com": "Interseção é só o que está nos dois círculos ao mesmo tempo: a região do meio."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "\\(A = \\{1, 2, 3, 4\\}\\) e \\(B = \\{3, 4, 5, 6\\}\\). Complete.",
+     "txt": "\\(n(A \\cap B) =\\) [] e \\(n(A \\cup B) =\\) []",
+     "tiles": [
+      "2",
+      "6",
+      "4",
+      "8"
+     ],
+     "r": [
+      "2",
+      "6"
+     ],
+     "com": "\\(A \\cap B = \\{3, 4\\}\\) tem 2 elementos. \\(A \\cup B = \\{1, 2, 3, 4, 5, 6\\}\\) tem 6, que é \\(4 + 4 - 2\\)."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue cada número ao menor conjunto numérico em que ele está.",
+     "pares": [
+      [
+       "\\(5\\)",
+       "naturais"
+      ],
+      [
+       "\\(-7\\)",
+       "inteiros"
+      ],
+      [
+       "\\(\\frac{3}{4}\\)",
+       "racionais"
+      ],
+      [
+       "\\(\\sqrt{2}\\)",
+       "irracionais"
+      ]
+     ],
+     "com": "5 conta objetos; \\(-7\\) precisa dos negativos; \\(\\frac{3}{4}\\) precisa das frações; \\(\\sqrt{2}\\) não é fração de inteiros."
+    },
+    {
+     "tipo": "numero",
+     "q": "De 50 pessoas, 28 leem o jornal A, 30 leem o B e 5 não leem nenhum. Quantas leem os dois?",
+     "r": 13,
+     "com": "Leem algum: \\(50 - 5 = 45\\). Então \\(28 + 30 - x = 45\\) e \\(x = 13\\)."
+    },
+    {
+     "tipo": "reta",
+     "q": "Leve o ponto até o menor inteiro de \\([-3, 2) \\cap (-1, 5]\\).",
+     "min": -5,
+     "max": 5,
+     "passo": 1,
+     "marcas": 1,
+     "ini": -5,
+     "r": 0,
+     "com": "A interseção é \\((-1, 2)\\). O \\(-1\\) fica fora, então o menor inteiro é 0."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte \\(A \\cap B\\) para \\(A = [-2, 3)\\) e \\(B = (1, 5]\\).",
+     "tiles": [
+      "(",
+      "[",
+      "1",
+      "−2",
+      ",",
+      "3",
+      "5",
+      ")",
+      "]"
+     ],
+     "r": [
+      "(",
+      "1",
+      ",",
+      "3",
+      ")"
+     ],
+     "com": "O trecho comum vai de 1 a 3. O 1 não está em \\(B\\) e o 3 não está em \\(A\\): as duas pontas ficam abertas."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Ordene o preenchimento de um diagrama de Venn com três conjuntos.",
+     "itens": [
+      "a região dos três conjuntos",
+      "as regiões de só dois conjuntos",
+      "as regiões de só um conjunto",
+      "quem ficou fora dos três"
+     ],
+     "com": "Do centro para fora, descontando o que já foi colocado."
+    },
+    {
+     "tipo": "numero",
+     "q": "Numa pesquisa, 50 usam A, 40 usam B e 30 usam C; 15 usam A e B, 10 usam A e C, 5 usam B e C, e 5 usam os três. Quantos usam pelo menos um?",
+     "r": 95,
+     "com": "\\(50 + 40 + 30 - 15 - 10 - 5 + 5 = 95\\). Soma os três, tira as interseções de dois, devolve a tripla."
+    }
+   ]
   }
  ]
 }

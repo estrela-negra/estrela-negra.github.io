@@ -4396,6 +4396,1258 @@
      "com": "Em \\(x = A\\operatorname{sen}(\\omega t)\\), \\(a\\) é a amplitude e \\(b\\) é a pulsação; \\(c\\) deslocaria o equilíbrio."
     }
    ]
+  },
+  {
+   "id": 165,
+   "t": "Acústica: cordas vibrantes, tubos sonoros e efeito Doppler",
+   "tema": "Som",
+   "min": 30,
+   "intro": "No conteúdo de som você viu que cordas e tubos só vibram em certas frequências e que a sirene muda de tom ao passar. Aqui a ideia é ir até a conta: de onde vêm os harmônicos, por que a corda grossa é grave, como um tubo com água mede a velocidade do som, o que significam 3 decibéis a mais e como tratar o Doppler quando fonte e observador se movem ao mesmo tempo.",
+   "secoes": [
+    {
+     "h": "Ondas estacionárias: a onda que não sai do lugar",
+     "p": [
+      "Prenda uma ponta de uma corda de pular num gancho e balance a outra no ritmo certo. Em vez de pulsos correndo, aparece um desenho parado: barrigas que sobem e descem, separadas por pontos que quase não se mexem. É uma <b>onda estacionária</b>. Ela nasce da superposição de duas ondas iguais que viajam em sentidos opostos: a que você manda e a que volta refletida da ponta presa.",
+      "Os pontos sempre parados são os <b>nós</b>: ali as duas ondas chegam sempre em oposição e se cancelam. Os pontos que vibram com amplitude máxima são os <b>ventres</b>: ali as ondas se reforçam, e a amplitude é o dobro da de cada onda, \\(2A\\). Todos os pontos entre dois nós vizinhos sobem e descem juntos, com a mesma frequência das ondas originais.",
+      "A geometria é fixa e vale decorar: dois nós vizinhos ficam a \\(\\frac{\\lambda}{2}\\) um do outro, dois ventres vizinhos também, e de um nó ao ventre mais próximo há \\(\\frac{\\lambda}{4}\\). Se numa corda os nós estão separados por \\(30\\,\\mathrm{cm}\\), o comprimento de onda é \\(60\\,\\mathrm{cm}\\). Outra diferença para a onda comum: a estacionária não transporta energia ao longo da corda. A energia fica presa entre os nós, passando de cinética a potencial e de volta."
+     ]
+    },
+    {
+     "h": "Cordas vibrantes e a velocidade na corda",
+     "p": [
+      "A velocidade de um pulso numa corda esticada depende só da corda e de quanto ela está esticada: \\[v=\\sqrt{\\frac{T}{\\mu}}\\] Aqui \\(T\\) é a <b>tração</b>, em newtons (não confunda com o período; no conteúdo de som ela apareceu como \\(F\\)), e \\(\\mu=\\frac{m}{L}\\) é a <b>densidade linear</b>, a massa de cada metro de corda, em \\(\\mathrm{kg/m}\\). Corda mais esticada, onda mais rápida; corda mais pesada, onda mais lenta. Uma corda de \\(2{,}5\\,\\mathrm{g}\\) e \\(0{,}50\\,\\mathrm{m}\\) tem \\(\\mu=\\frac{0{,}0025}{0{,}50}=0{,}005\\,\\mathrm{kg/m}\\); com tração de \\(50\\,\\mathrm{N}\\), \\(v=\\sqrt{\\frac{50}{0{,}005}}=\\sqrt{10\\,000}=100\\,\\mathrm{m/s}\\).",
+      "Com as duas pontas presas, as pontas são nós, e só cabem na corda padrões com um número inteiro de meios comprimentos de onda: \\(L=n\\frac{\\lambda_n}{2}\\), ou \\(\\lambda_n=\\frac{2L}{n}\\). O número \\(n\\) é o número de ventres (de barrigas) e dá a ordem do harmônico. Como \\(f=\\frac{v}{\\lambda}\\), \\[f_n=\\frac{n}{2L}\\sqrt{\\frac{T}{\\mu}}=n\\,f_1\\] Na corda do exemplo, \\(f_1=\\frac{100}{2\\cdot0{,}50}=100\\,\\mathrm{Hz}\\), \\(f_2=200\\,\\mathrm{Hz}\\) e \\(f_3=300\\,\\mathrm{Hz}\\).",
+      "A fórmula mostra os três jeitos de mudar a nota. Encurtar a parte que vibra, apertando um traste: \\(f\\propto\\frac{1}{L}\\), e metade do comprimento dá o dobro da frequência. Esticar mais, girando a tarraxa: \\(f\\propto\\sqrt{T}\\), e para dobrar a frequência é preciso quadruplicar a tração. Trocar por uma corda mais pesada: \\(f\\propto\\frac{1}{\\sqrt{\\mu}}\\), e por isso os bordões do violão são grossos. Atenção à raiz: aumentar a tração em 21% aumenta a frequência só em 10%, porque \\(\\sqrt{1{,}21}=1{,}1\\)."
+     ]
+    },
+    {
+     "h": "Tubos sonoros e ressonância",
+     "p": [
+      "Num tubo, quem forma a onda estacionária é o ar. Na extremidade <b>aberta</b> o ar vibra livremente: ali há um ventre. Na extremidade <b>fechada</b> o ar não tem para onde ir: ali há um nó. O resto é contar quantos pedaços de onda cabem. No <b>tubo aberto</b>, com ventre nas duas pontas, cabe um número inteiro de meias ondas, como na corda: \\(f_n=\\frac{n\\,v}{2L}\\), com todos os \\(n\\). No <b>tubo fechado</b>, com nó numa ponta e ventre na outra, o padrão mais simples é um quarto de onda, e cada padrão seguinte acrescenta meia onda: \\(L=\\frac{\\lambda}{4},\\ \\frac{3\\lambda}{4},\\ \\frac{5\\lambda}{4},\\ldots\\) Daí \\(f_n=\\frac{n\\,v}{4L}\\), só com \\(n\\) ímpar.",
+      "Duas consequências que a prova explora. Um tubo fechado tem a fundamental igual à metade da de um tubo aberto do mesmo comprimento. E nele não existe 2º harmônico: depois da fundamental vem o triplo dela, depois o quíntuplo. Nas duas fórmulas, \\(v\\) é a velocidade do som no ar de dentro do tubo, perto de \\(340\\,\\mathrm{m/s}\\), e não a velocidade de onda em corda nenhuma.",
+      "<b>Ressonância</b> é o que liga tudo isso. Todo sistema que oscila tem frequências naturais. Se você o excita numa delas, a amplitude cresce muito, porque cada empurrão chega na hora certa. A experiência clássica: um diapasão vibra sobre a boca de uma proveta com água, e você vai baixando o nível da água. O som reforça quando a coluna de ar mede \\(\\frac{\\lambda}{4}\\), depois \\(\\frac{3\\lambda}{4}\\), e assim por diante. A diferença entre dois comprimentos de ressonância seguidos é sempre \\(\\frac{\\lambda}{2}\\), o que permite medir a velocidade do som com uma régua. É também por ressonância que a caixa do violão reforça o som fraco das cordas."
+     ]
+    },
+    {
+     "h": "Batimento e nível sonoro em decibéis",
+     "p": [
+      "Toque juntas duas notas de frequências quase iguais, \\(440\\,\\mathrm{Hz}\\) e \\(444\\,\\mathrm{Hz}\\). Num instante as ondas chegam em fase e o som é forte; pouco depois chegam em oposição e o som quase some. Você ouve uma nota só, de frequência média (\\(442\\,\\mathrm{Hz}\\)), com o volume pulsando. São os <b>batimentos</b>, e o número de pulsos por segundo é \\(f_{bat}=|f_1-f_2|\\): aqui, 4 por segundo. O batimento diz a diferença, mas não diz qual das duas é a maior. Para descobrir, mude um pouco uma delas: se você estica a corda (a frequência dela sobe) e os batimentos ficam mais rápidos, ela já estava acima da referência.",
+      "Para a intensidade, a conta é com logaritmo. A <b>intensidade</b> \\(I\\) é a potência por área, em \\(\\mathrm{W/m^2}\\); para uma fonte pequena que emite igualmente em todas as direções, \\(I=\\frac{P}{4\\pi r^2}\\). O <b>nível sonoro</b> é \\(\\beta=10\\log\\frac{I}{I_0}\\), com \\(I_0=10^{-12}\\,\\mathrm{W/m^2}\\). Na prática, bastam três regras: multiplicar a intensidade por 10 soma \\(10\\,\\mathrm{dB}\\); multiplicar por 100 soma \\(20\\,\\mathrm{dB}\\); multiplicar por 2 soma cerca de \\(3\\,\\mathrm{dB}\\), porque \\(\\log 2\\approx0{,}3\\).",
+      "Decibéis não se somam como números comuns. Uma máquina que produz \\(80\\,\\mathrm{dB}\\) num ponto, junto com outra igual, dá \\(83\\,\\mathrm{dB}\\), e não 160; dez máquinas iguais dão \\(90\\,\\mathrm{dB}\\). Com a distância a lógica é a mesma: dobrar a distância até a fonte divide a intensidade por 4 e tira cerca de \\(6\\,\\mathrm{dB}\\); multiplicar a distância por 10 divide a intensidade por 100 e tira \\(20\\,\\mathrm{dB}\\). E o caminho de volta: \\(90\\,\\mathrm{dB}\\) são 9 fatores de 10 acima de \\(I_0\\), isto é, \\(I=10^{-12}\\cdot10^{9}=10^{-3}\\,\\mathrm{W/m^2}\\)."
+     ]
+    },
+    {
+     "h": "Efeito Doppler com fonte e observador em movimento",
+     "p": [
+      "Uma fonte parada emite frentes de onda igualmente espaçadas em todas as direções. Uma fonte em movimento corre atrás das próprias ondas: à frente dela as frentes ficam apertadas (\\(\\lambda\\) menor), atrás ficam espaçadas (\\(\\lambda\\) maior). Já o observador que se move não muda o comprimento de onda, mas cruza mais (ou menos) frentes por segundo. Os dois efeitos mudam a frequência percebida e entram em lugares diferentes da fórmula: \\[f'=f\\,\\frac{v\\pm v_O}{v\\mp v_F}\\] com \\(v\\) a velocidade do som, \\(v_O\\) a do observador e \\(v_F\\) a da fonte, todas medidas em relação ao ar.",
+      "Para os sinais, use uma regra só: <b>aproximar aumenta, afastar diminui</b>. Observador indo em direção à fonte: \\(+v_O\\) em cima, e o numerador cresce. Observador fugindo: \\(-v_O\\). Fonte indo em direção ao observador: \\(-v_F\\) embaixo, e o denominador diminui. Fonte fugindo: \\(+v_F\\). Exemplo: uma viatura com sirene de \\(640\\,\\mathrm{Hz}\\) vem a \\(20\\,\\mathrm{m/s}\\) e você pedala ao encontro dela a \\(10\\,\\mathrm{m/s}\\), com o som a \\(340\\,\\mathrm{m/s}\\): \\(f'=640\\cdot\\frac{340+10}{340-20}=640\\cdot\\frac{350}{320}=700\\,\\mathrm{Hz}\\).",
+      "Três casos que a prova gosta. Se fonte e observador andam no mesmo sentido com a mesma velocidade, a distância entre eles não muda e \\(f'=f\\): o motorista ouve a própria buzina sem alteração. Mover a fonte e mover o observador não são equivalentes: a \\(34\\,\\mathrm{m/s}\\), a fonte se aproximando dá \\(f\\cdot\\frac{340}{306}\\approx1{,}11f\\), e o observador se aproximando dá \\(f\\cdot\\frac{374}{340}=1{,}10f\\). E quando a fonte passa por você, a frequência ouvida cai do valor de aproximação para o de afastamento, ficando abaixo da emitida. O que muda é a altura do som, não a frequência com que a fonte vibra."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Nas questões de corda e de tubo, o enunciado quase sempre traz o desenho da onda estacionária ou uma frase como: a corda vibra com três ventres. O primeiro passo é tirar \\(\\lambda\\) do desenho, e só depois usar \\(v=\\lambda f\\). Com cordas, é comum pedirem o efeito de mudar a tração ou de trocar a corda, o que se resolve por proporção, sem números. Com tubos, o clássico é a proveta com água e o diapasão. Decibéis aparecem em textos sobre poluição sonora e saúde auditiva, e o Doppler, em sirenes, radares e exames de ultrassom.",
+      "As pegadinhas: contar nós em vez de ventres para achar \\(n\\); usar a velocidade da onda na corda para calcular o comprimento de onda do som no ar (a frequência é a mesma, a velocidade não); admitir harmônico par em tubo fechado; somar decibéis; esquecer a raiz em \\(v=\\sqrt{T/\\mu}\\); deixar a massa em gramas na densidade linear; e trocar os sinais do Doppler. O hábito que evita erro: desenhe o padrão, marque nós e ventres, escreva \\(L\\) em função de \\(\\lambda\\) e, no Doppler, confira no fim se a resposta ficou maior que \\(f\\) na aproximação e menor no afastamento.",
+      "<b>Resumo para revisar</b>: onda estacionária é a soma de duas ondas iguais em sentidos opostos; nós vizinhos distam \\(\\frac{\\lambda}{2}\\), e nó e ventre vizinhos, \\(\\frac{\\lambda}{4}\\). Na corda, \\(v=\\sqrt{\\frac{T}{\\mu}}\\) com \\(\\mu=\\frac{m}{L}\\), e \\(f_n=\\frac{n}{2L}\\sqrt{\\frac{T}{\\mu}}\\), com \\(n\\) igual ao número de ventres. Tubo aberto: \\(f_n=\\frac{nv}{2L}\\), todos os \\(n\\). Tubo fechado: \\(f_n=\\frac{nv}{4L}\\), só \\(n\\) ímpar. Ressonância: excitar na frequência natural faz a amplitude crescer. Batimento: \\(f_{bat}=|f_1-f_2|\\). Decibéis: \\(\\times10\\) na intensidade soma \\(10\\,\\mathrm{dB}\\), e \\(\\times2\\) soma \\(3\\,\\mathrm{dB}\\). Doppler: \\(f'=f\\,\\frac{v\\pm v_O}{v\\mp v_F}\\), com os sinais que fazem a aproximação aumentar a frequência."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[v=\\sqrt{\\frac{T}{\\mu}},\\qquad \\mu=\\frac{m}{L}\\]",
+     "d": "Velocidade da onda numa corda: \\(T\\) é a tração (N) e \\(\\mu\\) a densidade linear (kg/m)."
+    },
+    {
+     "f": "\\[\\lambda_n=\\frac{2L}{n},\\qquad f_n=\\frac{n}{2L}\\sqrt{\\frac{T}{\\mu}}=n\\,f_1\\]",
+     "d": "Corda presa nas duas pontas: \\(n\\) é o número de ventres."
+    },
+    {
+     "f": "\\[\\text{aberto: } f_n=\\frac{n\\,v}{2L}\\ (n=1,2,3,\\ldots)\\qquad \\text{fechado: } f_n=\\frac{n\\,v}{4L}\\ (n=1,3,5,\\ldots)\\]",
+     "d": "Tubos sonoros: \\(v\\) é a velocidade do som no ar."
+    },
+    {
+     "f": "\\[f_{bat}=|f_1-f_2|\\]",
+     "d": "Batimentos por segundo de dois sons de frequências próximas."
+    },
+    {
+     "f": "\\[\\beta=10\\log\\frac{I}{I_0},\\qquad I=\\frac{P}{4\\pi r^2}\\]",
+     "d": "Nível sonoro em dB, com \\(I_0=10^{-12}\\,\\mathrm{W/m^2}\\), e intensidade a uma distância \\(r\\) de uma fonte pontual."
+    },
+    {
+     "f": "\\[f'=f\\,\\frac{v\\pm v_O}{v\\mp v_F}\\]",
+     "d": "Efeito Doppler: sinais de cima na aproximação (a frequência ouvida aumenta)."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Uma corda de \\(0{,}50\\,\\mathrm{m}\\) e \\(2{,}0\\,\\mathrm{g}\\) está presa nas duas pontas e esticada com tração de \\(160\\,\\mathrm{N}\\). Calcule a velocidade das ondas na corda, a frequência fundamental e a frequência com que ela vibra formando 3 ventres.",
+     "r": "Passo 1: densidade linear em unidades do SI: \\(\\mu=\\frac{0{,}0020}{0{,}50}=0{,}004\\,\\mathrm{kg/m}\\). Passo 2: \\(v=\\sqrt{\\frac{T}{\\mu}}=\\sqrt{\\frac{160}{0{,}004}}=\\sqrt{40\\,000}=200\\,\\mathrm{m/s}\\). Passo 3: na fundamental, \\(\\lambda_1=2L=1{,}0\\,\\mathrm{m}\\) e \\(f_1=\\frac{200}{1{,}0}=200\\,\\mathrm{Hz}\\). Passo 4: três ventres é o 3º harmônico: \\(f_3=3\\cdot200=600\\,\\mathrm{Hz}\\). Conferência: com 3 ventres, \\(\\lambda_3=\\frac{2\\cdot0{,}50}{3}=\\frac{1}{3}\\,\\mathrm{m}\\) e \\(f=\\frac{200}{1/3}=600\\,\\mathrm{Hz}\\)."
+    },
+    {
+     "q": "Um diapasão de \\(425\\,\\mathrm{Hz}\\) vibra sobre a boca de uma proveta com água. Baixando o nível da água, o som reforça pela primeira vez quando a coluna de ar tem \\(20\\,\\mathrm{cm}\\) e pela segunda vez quando tem \\(60\\,\\mathrm{cm}\\). Qual a velocidade do som no ar da proveta?",
+     "r": "Passo 1: a proveta com água é um tubo fechado; as ressonâncias seguidas acontecem em \\(\\frac{\\lambda}{4}\\) e \\(\\frac{3\\lambda}{4}\\), e a diferença entre elas é \\(\\frac{\\lambda}{2}\\). Passo 2: \\(\\frac{\\lambda}{2}=0{,}60-0{,}20=0{,}40\\,\\mathrm{m}\\), então \\(\\lambda=0{,}80\\,\\mathrm{m}\\). Passo 3: \\(v=\\lambda f=0{,}80\\cdot425=340\\,\\mathrm{m/s}\\). Conferência: a primeira ressonância deveria ser em \\(\\frac{\\lambda}{4}=0{,}20\\,\\mathrm{m}\\), como foi medido."
+    },
+    {
+     "q": "Uma ambulância com sirene de \\(720\\,\\mathrm{Hz}\\) anda a \\(20\\,\\mathrm{m/s}\\) numa avenida. Um motociclista vem no sentido oposto a \\(10\\,\\mathrm{m/s}\\). Com o som a \\(340\\,\\mathrm{m/s}\\), que frequência o motociclista ouve antes de cruzar com a ambulância? E depois de cruzar?",
+     "r": "Passo 1: antes de cruzar, os dois se aproximam: \\(+v_O\\) em cima e \\(-v_F\\) embaixo. \\(f'=720\\cdot\\frac{340+10}{340-20}=720\\cdot\\frac{350}{320}=787{,}5\\,\\mathrm{Hz}\\). Passo 2: depois de cruzar, os dois se afastam: \\(-v_O\\) em cima e \\(+v_F\\) embaixo. \\(f'=720\\cdot\\frac{340-10}{340+20}=720\\cdot\\frac{330}{360}=660\\,\\mathrm{Hz}\\). Conferência: maior que \\(720\\,\\mathrm{Hz}\\) na aproximação e menor no afastamento, como tem de ser."
+    }
+   ],
+   "erros": [
+    "Deixar a massa da corda em gramas. Em \\(v=\\sqrt{T/\\mu}\\), a densidade linear tem de estar em \\(\\mathrm{kg/m}\\); e \\(T\\) aqui é tração, não período.",
+    "Contar nós em vez de ventres. O harmônico \\(n\\) de uma corda tem \\(n\\) ventres e \\(n+1\\) nós, contando as pontas.",
+    "Somar decibéis. Duas fontes iguais de \\(80\\,\\mathrm{dB}\\) dão \\(83\\,\\mathrm{dB}\\): dobrar a intensidade soma só \\(3\\,\\mathrm{dB}\\).",
+    "Pôr a velocidade da fonte no numerador do Doppler. A do observador vai em cima, a da fonte embaixo, e a aproximação sempre aumenta a frequência ouvida."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Uma corda com densidade linear de \\(0{,}01\\,\\mathrm{kg/m}\\) está esticada com tração de \\(100\\,\\mathrm{N}\\). Qual a velocidade das ondas nessa corda?",
+     "r": "\\(v=\\sqrt{\\frac{T}{\\mu}}=\\sqrt{\\frac{100}{0{,}01}}=\\sqrt{10\\,000}=100\\,\\mathrm{m/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       100
+      ],
+      "u": "m/s",
+      "dica": "velocidade em m/s"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Numa onda estacionária, dois nós vizinhos ficam a \\(0{,}25\\,\\mathrm{m}\\) um do outro, e a frequência é \\(200\\,\\mathrm{Hz}\\). Qual o comprimento de onda e a velocidade das ondas que formam a estacionária?",
+     "r": "Nós vizinhos distam \\(\\frac{\\lambda}{2}\\): \\(\\lambda=2\\cdot0{,}25=0{,}5\\,\\mathrm{m}\\). \\(v=\\lambda f=0{,}5\\cdot200=100\\,\\mathrm{m/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.5,
+       100
+      ],
+      "u": "",
+      "dica": "λ (m) ; v (m/s)"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Dois diapasões, de \\(256\\,\\mathrm{Hz}\\) e \\(260\\,\\mathrm{Hz}\\), vibram juntos. Quantos batimentos por segundo se ouvem?",
+     "r": "\\(f_{bat}=|260-256|=4\\,\\mathrm{Hz}\\): o volume pulsa 4 vezes por segundo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       4
+      ],
+      "u": "Hz",
+      "dica": "batimentos por segundo"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma corda de \\(0{,}60\\,\\mathrm{m}\\), presa nas duas pontas, vibra formando 3 ventres com frequência de \\(300\\,\\mathrm{Hz}\\). Qual o comprimento de onda, a velocidade das ondas na corda e a frequência fundamental?",
+     "r": "Três ventres: \\(L=3\\frac{\\lambda}{2}\\), então \\(\\lambda=\\frac{2\\cdot0{,}60}{3}=0{,}40\\,\\mathrm{m}\\). \\(v=\\lambda f=0{,}40\\cdot300=120\\,\\mathrm{m/s}\\). \\(f_1=\\frac{f_3}{3}=100\\,\\mathrm{Hz}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.4,
+       120,
+       100
+      ],
+      "u": "",
+      "dica": "λ (m) ; v (m/s) ; f1 (Hz)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um tubo fechado numa das pontas tem \\(0{,}25\\,\\mathrm{m}\\) de comprimento. Com o som a \\(340\\,\\mathrm{m/s}\\), qual a frequência fundamental? Qual a frequência do harmônico seguinte?",
+     "r": "\\(f_1=\\frac{v}{4L}=\\frac{340}{4\\cdot0{,}25}=340\\,\\mathrm{Hz}\\). Tubo fechado só tem harmônicos ímpares: o seguinte é o 3º, \\(3\\cdot340=1020\\,\\mathrm{Hz}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       340,
+       1020
+      ],
+      "u": "Hz",
+      "dica": "f1 ; harmônico seguinte"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma máquina produz, sozinha, um nível sonoro de \\(80\\,\\mathrm{dB}\\) no posto de um operário. Qual o nível com 10 máquinas iguais ligadas, todas à mesma distância? E com 100?",
+     "r": "Dez máquinas multiplicam a intensidade por 10: \\(80+10=90\\,\\mathrm{dB}\\). Cem máquinas multiplicam por 100: \\(80+20=100\\,\\mathrm{dB}\\). Os decibéis não se multiplicam nem se somam entre si.",
+     "gab": {
+      "t": "num",
+      "v": [
+       90,
+       100
+      ],
+      "u": "dB",
+      "dica": "10 máquinas ; 100 máquinas"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Uma corda de violão tem \\(0{,}60\\,\\mathrm{m}\\) de parte vibrante e está afinada em \\(440\\,\\mathrm{Hz}\\). (a) Se a tração aumentar 21%, qual a nova frequência fundamental? (b) Com a tração original, qual deve ser o comprimento da parte vibrante para a corda soar em \\(660\\,\\mathrm{Hz}\\)?",
+     "r": "(a) \\(f\\propto\\sqrt{T}\\): \\(f'=440\\cdot\\sqrt{1{,}21}=440\\cdot1{,}1=484\\,\\mathrm{Hz}\\). (b) Com a mesma tração a velocidade não muda, e \\(f\\propto\\frac{1}{L}\\): \\(L'=0{,}60\\cdot\\frac{440}{660}=0{,}40\\,\\mathrm{m}\\). É o que o dedo faz ao apertar a corda num traste.",
+     "gab": {
+      "t": "num",
+      "v": [
+       484,
+       0.4
+      ],
+      "u": "",
+      "dica": "f (Hz) ; L (m)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um trem apita a \\(600\\,\\mathrm{Hz}\\) e anda a \\(40\\,\\mathrm{m/s}\\) numa linha reta. Ao lado da linha, um ciclista pedala a \\(10\\,\\mathrm{m/s}\\) no mesmo sentido do trem, à frente dele. Com o som a \\(340\\,\\mathrm{m/s}\\) e sem vento, que frequência o ciclista ouve enquanto o trem se aproxima? E depois que o trem o ultrapassa?",
+     "r": "Antes: a fonte vai em direção ao observador (\\(-v_F\\) embaixo) e o observador foge da fonte (\\(-v_O\\) em cima): \\(f'=600\\cdot\\frac{340-10}{340-40}=600\\cdot\\frac{330}{300}=660\\,\\mathrm{Hz}\\). Depois: o trem foge (\\(+v_F\\)) e o ciclista vai atrás dele (\\(+v_O\\)): \\(f'=600\\cdot\\frac{340+10}{340+40}=600\\cdot\\frac{350}{380}\\approx552{,}6\\,\\mathrm{Hz}\\). Como o trem é mais rápido, a distância diminui antes e aumenta depois, e a frequência fica acima e depois abaixo de \\(600\\,\\mathrm{Hz}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       660,
+       552.6
+      ],
+      "u": "Hz",
+      "dica": "antes ; depois"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Num show ao ar livre, o nível sonoro medido a \\(2\\,\\mathrm{m}\\) de uma caixa de som é \\(100\\,\\mathrm{dB}\\). Trate a caixa como fonte pontual, sem reflexões. A que distância da caixa o nível cai para \\(80\\,\\mathrm{dB}\\)? E qual o nível a \\(4\\,\\mathrm{m}\\) dela? (use \\(\\log 2\\approx0{,}3\\))",
+     "r": "Cair \\(20\\,\\mathrm{dB}\\) é dividir a intensidade por 100. Como \\(I\\propto\\frac{1}{r^2}\\), a distância tem de ser 10 vezes maior: \\(20\\,\\mathrm{m}\\). A \\(4\\,\\mathrm{m}\\), o dobro da distância, a intensidade fica 4 vezes menor: perde \\(10\\log4=20\\log2\\approx6\\,\\mathrm{dB}\\), e o nível é \\(94\\,\\mathrm{dB}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       20,
+       94
+      ],
+      "u": "",
+      "dica": "distância (m) ; nível a 4 m (dB)"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um tubo fechado numa das extremidades tem frequência fundamental de \\(150\\,\\mathrm{Hz}\\). Qual das frequências abaixo ele <b>não</b> emite?",
+     "alts": [
+      "\\(150\\,\\mathrm{Hz}\\)",
+      "\\(450\\,\\mathrm{Hz}\\)",
+      "\\(750\\,\\mathrm{Hz}\\)",
+      "\\(300\\,\\mathrm{Hz}\\)",
+      "\\(1050\\,\\mathrm{Hz}\\)"
+     ],
+     "c": 3,
+     "com": "Tubo fechado só tem harmônicos ímpares: 150, 450, 750, 1050 Hz. O dobro da fundamental (300 Hz) existiria num tubo aberto ou numa corda, e é a pegadinha."
+    },
+    {
+     "q": "Para dobrar a frequência fundamental de uma corda de violão sem mudar o comprimento nem trocar a corda, a tração deve ser:",
+     "alts": [
+      "multiplicada por 4",
+      "dobrada",
+      "multiplicada por \\(\\sqrt{2}\\)",
+      "reduzida à metade",
+      "reduzida a um quarto"
+     ],
+     "c": 0,
+     "com": "\\(f\\propto\\sqrt{T}\\): para a raiz dobrar, a tração precisa quadruplicar. Dobrar a tração aumenta a frequência só em cerca de 41%."
+    },
+    {
+     "q": "Um carro de polícia com a sirene ligada persegue outro carro. Os dois andam em linha reta, no mesmo sentido e com a mesma velocidade, sem vento. O motorista do carro da frente ouve a sirene com frequência:",
+     "alts": [
+      "maior que a emitida, porque a sirene vem na direção dele",
+      "menor que a emitida, porque ele foge da sirene",
+      "igual à emitida, porque a distância entre os dois não muda",
+      "que aumenta com o tempo",
+      "nula, porque o som não o alcança"
+     ],
+     "c": 2,
+     "com": "Na fórmula, \\(f'=f\\,\\frac{v-v_O}{v-v_F}\\) com \\(v_O=v_F\\): os dois efeitos se cancelam e \\(f'=f\\). Só há efeito Doppler quando a distância entre fonte e observador varia."
+    },
+    {
+     "q": "O nível sonoro num ponto passa de \\(50\\,\\mathrm{dB}\\) para \\(80\\,\\mathrm{dB}\\). A intensidade do som nesse ponto foi multiplicada por:",
+     "alts": [
+      "1,6",
+      "3",
+      "30",
+      "300",
+      "1000"
+     ],
+     "c": 4,
+     "com": "Cada \\(10\\,\\mathrm{dB}\\) é um fator 10 na intensidade: \\(30\\,\\mathrm{dB}\\) são \\(10^3=1000\\). Responder 30 ou 1,6 é tratar a escala como se fosse linear."
+    },
+    {
+     "q": "Uma corda tocada junto com um diapasão de \\(440\\,\\mathrm{Hz}\\) produz 3 batimentos por segundo. Esticando um pouco mais a corda, os batimentos passam a 5 por segundo. A frequência inicial da corda era:",
+     "alts": [
+      "\\(437\\,\\mathrm{Hz}\\)",
+      "\\(443\\,\\mathrm{Hz}\\)",
+      "\\(435\\,\\mathrm{Hz}\\)",
+      "\\(445\\,\\mathrm{Hz}\\)",
+      "\\(440\\,\\mathrm{Hz}\\)"
+     ],
+     "c": 1,
+     "com": "Três batimentos: a corda estava em 437 ou 443 Hz. Esticar aumenta a frequência; se a diferença cresceu, ela já estava acima do diapasão: 443 Hz. Se estivesse em 437 Hz, os batimentos teriam ficado mais lentos."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Distância entre dois nós vizinhos de uma onda estacionária",
+     "v": "\\(\\frac{\\lambda}{2}\\). De um nó ao ventre mais próximo: \\(\\frac{\\lambda}{4}\\)."
+    },
+    {
+     "f": "Velocidade da onda numa corda",
+     "v": "\\(v=\\sqrt{T/\\mu}\\), com a tração em N e \\(\\mu=m/L\\) em kg/m."
+    },
+    {
+     "f": "Harmônicos de um tubo fechado",
+     "v": "\\(f_n=\\frac{nv}{4L}\\), só com \\(n\\) ímpar: \\(f_1\\), \\(3f_1\\), \\(5f_1\\)..."
+    },
+    {
+     "f": "Quanto valem +10 dB e +3 dB?",
+     "v": "Intensidade 10 vezes maior e, aproximadamente, 2 vezes maior."
+    },
+    {
+     "f": "Sinais no efeito Doppler",
+     "v": "\\(f'=f\\,\\frac{v\\pm v_O}{v\\mp v_F}\\): aproximar aumenta a frequência, afastar diminui."
+    }
+   ],
+   "figs": [
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs></defs><text x=\"160.0\" y=\"28.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">Tubo aberto: ventre nas duas pontas</text><text x=\"480.0\" y=\"28.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">Tubo fechado: nó na ponta fechada</text><line x1=\"50\" y1=\"62\" x2=\"270\" y2=\"62\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"110\" x2=\"270\" y2=\"110\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"86\" x2=\"270\" y2=\"86\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><path d=\"M50.0 67.0 L52.8 67.0 L55.5 67.1 L58.2 67.1 L61.0 67.2 L63.8 67.4 L66.5 67.5 L69.2 67.7 L72.0 67.9 L74.8 68.2 L77.5 68.4 L80.2 68.7 L83.0 69.1 L85.8 69.4 L88.5 69.8 L91.2 70.2 L94.0 70.6 L96.8 71.1 L99.5 71.6 L102.2 72.0 L105.0 72.6 L107.8 73.1 L110.5 73.7 L113.2 74.2 L116.0 74.8 L118.8 75.4 L121.5 76.1 L124.2 76.7 L127.0 77.4 L129.8 78.0 L132.5 78.7 L135.2 79.4 L138.0 80.1 L140.8 80.8 L143.5 81.6 L146.2 82.3 L149.0 83.0 L151.8 83.8 L154.5 84.5 L157.2 85.3 L160.0 86.0 L162.8 86.7 L165.5 87.5 L168.2 88.2 L171.0 89.0 L173.8 89.7 L176.5 90.4 L179.2 91.2 L182.0 91.9 L184.8 92.6 L187.5 93.3 L190.2 94.0 L193.0 94.6 L195.8 95.3 L198.5 95.9 L201.2 96.6 L204.0 97.2 L206.8 97.8 L209.5 98.3 L212.2 98.9 L215.0 99.4 L217.8 100.0 L220.5 100.4 L223.2 100.9 L226.0 101.4 L228.8 101.8 L231.5 102.2 L234.2 102.6 L237.0 102.9 L239.8 103.3 L242.5 103.6 L245.2 103.8 L248.0 104.1 L250.8 104.3 L253.5 104.5 L256.2 104.6 L259.0 104.8 L261.8 104.9 L264.5 104.9 L267.2 105.0 L270.0 105.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\"/><path d=\"M50.0 105.0 L52.8 105.0 L55.5 104.9 L58.2 104.9 L61.0 104.8 L63.8 104.6 L66.5 104.5 L69.2 104.3 L72.0 104.1 L74.8 103.8 L77.5 103.6 L80.2 103.3 L83.0 102.9 L85.8 102.6 L88.5 102.2 L91.2 101.8 L94.0 101.4 L96.8 100.9 L99.5 100.4 L102.2 100.0 L105.0 99.4 L107.8 98.9 L110.5 98.3 L113.2 97.8 L116.0 97.2 L118.8 96.6 L121.5 95.9 L124.2 95.3 L127.0 94.6 L129.8 94.0 L132.5 93.3 L135.2 92.6 L138.0 91.9 L140.8 91.2 L143.5 90.4 L146.2 89.7 L149.0 89.0 L151.8 88.2 L154.5 87.5 L157.2 86.7 L160.0 86.0 L162.8 85.3 L165.5 84.5 L168.2 83.8 L171.0 83.0 L173.8 82.3 L176.5 81.6 L179.2 80.8 L182.0 80.1 L184.8 79.4 L187.5 78.7 L190.2 78.0 L193.0 77.4 L195.8 76.7 L198.5 76.1 L201.2 75.4 L204.0 74.8 L206.8 74.2 L209.5 73.7 L212.2 73.1 L215.0 72.6 L217.8 72.0 L220.5 71.6 L223.2 71.1 L226.0 70.6 L228.8 70.2 L231.5 69.8 L234.2 69.4 L237.0 69.1 L239.8 68.7 L242.5 68.4 L245.2 68.2 L248.0 67.9 L250.8 67.7 L253.5 67.5 L256.2 67.4 L259.0 67.2 L261.8 67.1 L264.5 67.1 L267.2 67.0 L270.0 67.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\"/><circle cx=\"160.0\" cy=\"86\" r=\"4.5\" fill=\"#D99A1E\"/><text x=\"160.0\" y=\"132.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">1º harmônico: L = λ/2</text><line x1=\"50\" y1=\"172\" x2=\"270\" y2=\"172\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"220\" x2=\"270\" y2=\"220\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"196\" x2=\"270\" y2=\"196\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><path d=\"M50.0 177.0 L52.8 177.1 L55.5 177.2 L58.2 177.5 L61.0 177.9 L63.8 178.4 L66.5 179.1 L69.2 179.8 L72.0 180.6 L74.8 181.6 L77.5 182.6 L80.2 183.7 L83.0 184.8 L85.8 186.1 L88.5 187.4 L91.2 188.7 L94.0 190.1 L96.8 191.6 L99.5 193.0 L102.2 194.5 L105.0 196.0 L107.8 197.5 L110.5 199.0 L113.2 200.4 L116.0 201.9 L118.8 203.3 L121.5 204.6 L124.2 205.9 L127.0 207.2 L129.8 208.3 L132.5 209.4 L135.2 210.4 L138.0 211.4 L140.8 212.2 L143.5 212.9 L146.2 213.6 L149.0 214.1 L151.8 214.5 L154.5 214.8 L157.2 214.9 L160.0 215.0 L162.8 214.9 L165.5 214.8 L168.2 214.5 L171.0 214.1 L173.8 213.6 L176.5 212.9 L179.2 212.2 L182.0 211.4 L184.8 210.4 L187.5 209.4 L190.2 208.3 L193.0 207.2 L195.8 205.9 L198.5 204.6 L201.2 203.3 L204.0 201.9 L206.8 200.4 L209.5 199.0 L212.2 197.5 L215.0 196.0 L217.8 194.5 L220.5 193.0 L223.2 191.6 L226.0 190.1 L228.8 188.7 L231.5 187.4 L234.2 186.1 L237.0 184.8 L239.8 183.7 L242.5 182.6 L245.2 181.6 L248.0 180.6 L250.8 179.8 L253.5 179.1 L256.2 178.4 L259.0 177.9 L261.8 177.5 L264.5 177.2 L267.2 177.1 L270.0 177.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\"/><path d=\"M50.0 215.0 L52.8 214.9 L55.5 214.8 L58.2 214.5 L61.0 214.1 L63.8 213.6 L66.5 212.9 L69.2 212.2 L72.0 211.4 L74.8 210.4 L77.5 209.4 L80.2 208.3 L83.0 207.2 L85.8 205.9 L88.5 204.6 L91.2 203.3 L94.0 201.9 L96.8 200.4 L99.5 199.0 L102.2 197.5 L105.0 196.0 L107.8 194.5 L110.5 193.0 L113.2 191.6 L116.0 190.1 L118.8 188.7 L121.5 187.4 L124.2 186.1 L127.0 184.8 L129.8 183.7 L132.5 182.6 L135.2 181.6 L138.0 180.6 L140.8 179.8 L143.5 179.1 L146.2 178.4 L149.0 177.9 L151.8 177.5 L154.5 177.2 L157.2 177.1 L160.0 177.0 L162.8 177.1 L165.5 177.2 L168.2 177.5 L171.0 177.9 L173.8 178.4 L176.5 179.1 L179.2 179.8 L182.0 180.6 L184.8 181.6 L187.5 182.6 L190.2 183.7 L193.0 184.8 L195.8 186.1 L198.5 187.4 L201.2 188.7 L204.0 190.1 L206.8 191.6 L209.5 193.0 L212.2 194.5 L215.0 196.0 L217.8 197.5 L220.5 199.0 L223.2 200.4 L226.0 201.9 L228.8 203.3 L231.5 204.6 L234.2 205.9 L237.0 207.2 L239.8 208.3 L242.5 209.4 L245.2 210.4 L248.0 211.4 L250.8 212.2 L253.5 212.9 L256.2 213.6 L259.0 214.1 L261.8 214.5 L264.5 214.8 L267.2 214.9 L270.0 215.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\"/><circle cx=\"105.0\" cy=\"196\" r=\"4.5\" fill=\"#D99A1E\"/><circle cx=\"215.0\" cy=\"196\" r=\"4.5\" fill=\"#D99A1E\"/><text x=\"160.0\" y=\"242.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">2º harmônico: L = λ</text><line x1=\"370\" y1=\"62\" x2=\"590\" y2=\"62\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"370\" y1=\"110\" x2=\"590\" y2=\"110\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"370\" y1=\"62\" x2=\"370\" y2=\"110\" stroke=\"#1B1726\" stroke-width=\"4\"/><line x1=\"370\" y1=\"86\" x2=\"590\" y2=\"86\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><path d=\"M370.0 86.0 L372.8 85.6 L375.5 85.3 L378.2 84.9 L381.0 84.5 L383.8 84.1 L386.5 83.8 L389.2 83.4 L392.0 83.0 L394.8 82.7 L397.5 82.3 L400.2 81.9 L403.0 81.6 L405.8 81.2 L408.5 80.8 L411.2 80.5 L414.0 80.1 L416.8 79.8 L419.5 79.4 L422.2 79.1 L425.0 78.7 L427.8 78.4 L430.5 78.0 L433.2 77.7 L436.0 77.4 L438.8 77.0 L441.5 76.7 L444.2 76.4 L447.0 76.1 L449.8 75.8 L452.5 75.4 L455.2 75.1 L458.0 74.8 L460.8 74.5 L463.5 74.2 L466.2 73.9 L469.0 73.7 L471.8 73.4 L474.5 73.1 L477.2 72.8 L480.0 72.6 L482.8 72.3 L485.5 72.0 L488.2 71.8 L491.0 71.6 L493.8 71.3 L496.5 71.1 L499.2 70.9 L502.0 70.6 L504.8 70.4 L507.5 70.2 L510.2 70.0 L513.0 69.8 L515.8 69.6 L518.5 69.4 L521.2 69.2 L524.0 69.1 L526.8 68.9 L529.5 68.7 L532.2 68.6 L535.0 68.4 L537.8 68.3 L540.5 68.2 L543.2 68.0 L546.0 67.9 L548.8 67.8 L551.5 67.7 L554.2 67.6 L557.0 67.5 L559.8 67.4 L562.5 67.4 L565.2 67.3 L568.0 67.2 L570.8 67.2 L573.5 67.1 L576.2 67.1 L579.0 67.1 L581.8 67.0 L584.5 67.0 L587.2 67.0 L590.0 67.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\"/><path d=\"M370.0 86.0 L372.8 86.4 L375.5 86.7 L378.2 87.1 L381.0 87.5 L383.8 87.9 L386.5 88.2 L389.2 88.6 L392.0 89.0 L394.8 89.3 L397.5 89.7 L400.2 90.1 L403.0 90.4 L405.8 90.8 L408.5 91.2 L411.2 91.5 L414.0 91.9 L416.8 92.2 L419.5 92.6 L422.2 92.9 L425.0 93.3 L427.8 93.6 L430.5 94.0 L433.2 94.3 L436.0 94.6 L438.8 95.0 L441.5 95.3 L444.2 95.6 L447.0 95.9 L449.8 96.2 L452.5 96.6 L455.2 96.9 L458.0 97.2 L460.8 97.5 L463.5 97.8 L466.2 98.1 L469.0 98.3 L471.8 98.6 L474.5 98.9 L477.2 99.2 L480.0 99.4 L482.8 99.7 L485.5 100.0 L488.2 100.2 L491.0 100.4 L493.8 100.7 L496.5 100.9 L499.2 101.1 L502.0 101.4 L504.8 101.6 L507.5 101.8 L510.2 102.0 L513.0 102.2 L515.8 102.4 L518.5 102.6 L521.2 102.8 L524.0 102.9 L526.8 103.1 L529.5 103.3 L532.2 103.4 L535.0 103.6 L537.8 103.7 L540.5 103.8 L543.2 104.0 L546.0 104.1 L548.8 104.2 L551.5 104.3 L554.2 104.4 L557.0 104.5 L559.8 104.6 L562.5 104.6 L565.2 104.7 L568.0 104.8 L570.8 104.8 L573.5 104.9 L576.2 104.9 L579.0 104.9 L581.8 105.0 L584.5 105.0 L587.2 105.0 L590.0 105.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\"/><circle cx=\"370.0\" cy=\"86\" r=\"4.5\" fill=\"#D99A1E\"/><text x=\"480.0\" y=\"132.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">1º harmônico: L = λ/4</text><line x1=\"370\" y1=\"172\" x2=\"590\" y2=\"172\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"370\" y1=\"220\" x2=\"590\" y2=\"220\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"370\" y1=\"172\" x2=\"370\" y2=\"220\" stroke=\"#1B1726\" stroke-width=\"4\"/><line x1=\"370\" y1=\"196\" x2=\"590\" y2=\"196\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><path d=\"M370.0 196.0 L372.8 194.9 L375.5 193.8 L378.2 192.7 L381.0 191.6 L383.8 190.5 L386.5 189.4 L389.2 188.4 L392.0 187.4 L394.8 186.4 L397.5 185.4 L400.2 184.5 L403.0 183.7 L405.8 182.8 L408.5 182.0 L411.2 181.3 L414.0 180.6 L416.8 180.0 L419.5 179.4 L422.2 178.9 L425.0 178.4 L427.8 178.0 L430.5 177.7 L433.2 177.4 L436.0 177.2 L438.8 177.1 L441.5 177.0 L444.2 177.0 L447.0 177.1 L449.8 177.2 L452.5 177.4 L455.2 177.6 L458.0 177.9 L460.8 178.3 L463.5 178.7 L466.2 179.2 L469.0 179.8 L471.8 180.4 L474.5 181.1 L477.2 181.8 L480.0 182.6 L482.8 183.4 L485.5 184.2 L488.2 185.1 L491.0 186.1 L493.8 187.0 L496.5 188.0 L499.2 189.1 L502.0 190.1 L504.8 191.2 L507.5 192.3 L510.2 193.4 L513.0 194.5 L515.8 195.6 L518.5 196.7 L521.2 197.9 L524.0 199.0 L526.8 200.1 L529.5 201.2 L532.2 202.2 L535.0 203.3 L537.8 204.3 L540.5 205.3 L543.2 206.2 L546.0 207.2 L548.8 208.1 L551.5 208.9 L554.2 209.7 L557.0 210.4 L559.8 211.1 L562.5 211.8 L565.2 212.4 L568.0 212.9 L570.8 213.4 L573.5 213.8 L576.2 214.2 L579.0 214.5 L581.8 214.7 L584.5 214.9 L587.2 215.0 L590.0 215.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\"/><path d=\"M370.0 196.0 L372.8 197.1 L375.5 198.2 L378.2 199.3 L381.0 200.4 L383.8 201.5 L386.5 202.6 L389.2 203.6 L392.0 204.6 L394.8 205.6 L397.5 206.6 L400.2 207.5 L403.0 208.3 L405.8 209.2 L408.5 210.0 L411.2 210.7 L414.0 211.4 L416.8 212.0 L419.5 212.6 L422.2 213.1 L425.0 213.6 L427.8 214.0 L430.5 214.3 L433.2 214.6 L436.0 214.8 L438.8 214.9 L441.5 215.0 L444.2 215.0 L447.0 214.9 L449.8 214.8 L452.5 214.6 L455.2 214.4 L458.0 214.1 L460.8 213.7 L463.5 213.3 L466.2 212.8 L469.0 212.2 L471.8 211.6 L474.5 210.9 L477.2 210.2 L480.0 209.4 L482.8 208.6 L485.5 207.8 L488.2 206.9 L491.0 205.9 L493.8 205.0 L496.5 204.0 L499.2 202.9 L502.0 201.9 L504.8 200.8 L507.5 199.7 L510.2 198.6 L513.0 197.5 L515.8 196.4 L518.5 195.3 L521.2 194.1 L524.0 193.0 L526.8 191.9 L529.5 190.8 L532.2 189.8 L535.0 188.7 L537.8 187.7 L540.5 186.7 L543.2 185.8 L546.0 184.8 L548.8 183.9 L551.5 183.1 L554.2 182.3 L557.0 181.6 L559.8 180.9 L562.5 180.2 L565.2 179.6 L568.0 179.1 L570.8 178.6 L573.5 178.2 L576.2 177.8 L579.0 177.5 L581.8 177.3 L584.5 177.1 L587.2 177.0 L590.0 177.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\"/><circle cx=\"370.0\" cy=\"196\" r=\"4.5\" fill=\"#D99A1E\"/><circle cx=\"516.7\" cy=\"196\" r=\"4.5\" fill=\"#D99A1E\"/><text x=\"480.0\" y=\"242.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">3º harmônico: L = 3λ/4</text><circle cx=\"176\" cy=\"277\" r=\"4.5\" fill=\"#D99A1E\"/><text x=\"188.0\" y=\"282.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">nó: o ar não se desloca. Onde as curvas se afastam: ventre.</text></svg>",
+     "leg": "No tubo aberto cabem meias ondas inteiras; no fechado, um número ímpar de quartos de onda, e por isso só existem os harmônicos ímpares."
+    },
+    {
+     "s": 4,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"dpo\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#D99A1E\"/></marker></defs><text x=\"320.0\" y=\"22.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">A fonte anda para a direita e alcança as próprias ondas</text><circle cx=\"314\" cy=\"155\" r=\"40\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><circle cx=\"314\" cy=\"155\" r=\"2.5\" fill=\"#9A96A3\"/><circle cx=\"298\" cy=\"155\" r=\"80\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><circle cx=\"298\" cy=\"155\" r=\"2.5\" fill=\"#9A96A3\"/><circle cx=\"282\" cy=\"155\" r=\"120\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><circle cx=\"282\" cy=\"155\" r=\"2.5\" fill=\"#9A96A3\"/><circle cx=\"330\" cy=\"155\" r=\"5.5\" fill=\"#3D2A9E\"/><line x1=\"339\" y1=\"155\" x2=\"374\" y2=\"155\" stroke=\"#D99A1E\" stroke-width=\"2\" marker-end=\"url(#dpo)\"/><text x=\"322.0\" y=\"180.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">fonte</text><text x=\"24.0\" y=\"140.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">atrás:</text><text x=\"24.0\" y=\"158.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">ondas espaçadas,</text><text x=\"24.0\" y=\"176.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">som mais grave</text><text x=\"424.0\" y=\"140.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">à frente:</text><text x=\"424.0\" y=\"158.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">ondas apertadas,</text><text x=\"424.0\" y=\"176.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">som mais agudo</text></svg>",
+     "leg": "Cada círculo foi emitido quando a fonte estava num dos pontos cinza: à frente dela as frentes de onda se apertam e a frequência ouvida sobe; atrás, se espaçam e a frequência cai."
+    }
+   ],
+   "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulo sobre acústica (cordas vibrantes, tubos sonoros e efeito Doppler).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 2, Moderna, capítulo sobre acústica (cordas vibrantes, tubos sonoros, nível sonoro e efeito Doppler)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Helou, R. D.; Gualter, J. B.; Newton, V. B. Tópicos de Física, vol. 2, Saraiva, parte de Ondulatória, capítulo de acústica (ondas estacionárias, cordas, tubos e efeito Doppler)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Calçada, C. S.; Sampaio, J. L. Física Clássica, vol. 2, Atual, capítulo de acústica"
+    },
+    {
+     "tipo": "livro",
+     "t": "Hewitt, P. G. Física Conceitual, Bookman, capítulos sobre som e sobre sons musicais"
+    },
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 2, LTC, capítulos de ondas (ondas estacionárias em cordas, ondas sonoras, batimentos e efeito Doppler, para aprofundar)"
+    }
+   ],
+   "video": "",
+   "missao": {
+    "gancho": {
+     "h": "O tubo que muda de nota",
+     "p": "Você sopra de leve na boca de um tubo de ensaio vazio e ouve um apito. Depois enche o tubo de água até a metade e sopra de novo.",
+     "palpite": {
+      "q": "Com água até a metade, o som fica…",
+      "alts": [
+       "mais grave, porque o tubo ficou mais pesado",
+       "mais agudo, porque a coluna de ar ficou mais curta",
+       "igual, porque o tubo é o mesmo",
+       "mais fraco, mas com a mesma nota"
+      ],
+      "c": 1,
+      "rev": "Quem vibra é o ar, não o vidro nem a água. O tubo com água é um tubo fechado, com \\(f_1 = \\frac{v}{4L}\\): uma coluna de ar de 20 cm dá \\(\\frac{340}{0{,}8} = 425\\,\\mathrm{Hz}\\); com 10 cm, \\(\\frac{340}{0{,}4} = 850\\,\\mathrm{Hz}\\). Metade do comprimento, o dobro da frequência."
+     }
+    },
+    "sabia": "Afinadores de piano acertam as cordas de ouvido, escutando os batimentos: quando o som para de pulsar, as duas notas ficaram iguais.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Numa onda estacionária, dois nós vizinhos ficam a 0,3 m um do outro. Qual o comprimento de onda, em metros?",
+      "r": 0.6,
+      "un": "m",
+      "com": "Nós vizinhos distam \\(\\frac{\\lambda}{2}\\): \\(\\lambda = 2 \\cdot 0{,}3 = 0{,}6\\,\\mathrm{m}\\)."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "A tração de uma corda é multiplicada por 4. A velocidade das ondas nela…",
+      "alts": [
+       "dobra",
+       "quadruplica",
+       "fica igual",
+       "cai pela metade"
+      ],
+      "c": 0,
+      "com": "\\(v = \\sqrt{\\frac{T}{\\mu}}\\): tração 4 vezes maior, velocidade \\(\\sqrt{4} = 2\\) vezes maior."
+     },
+     {
+      "apos": 2,
+      "tipo": "vf",
+      "q": "Um tubo fechado com fundamental de 100 Hz também pode soar em 200 Hz.",
+      "v": false,
+      "com": "Tubo fechado só tem harmônicos ímpares: 100, 300, 500 Hz. O de 200 Hz não cabe nele."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Duas cordas, de 438 Hz e 442 Hz, soam juntas. Quantos batimentos por segundo você ouve?",
+      "r": 4,
+      "com": "\\(f_{bat} = |442 - 438| = 4\\) batimentos por segundo."
+     },
+     {
+      "apos": 4,
+      "tipo": "escolha",
+      "q": "Uma sirene está parada e você corre em direção a ela. O som que você ouve é…",
+      "alts": [
+       "mais grave que o emitido",
+       "igual ao emitido",
+       "mais agudo que o emitido"
+      ],
+      "c": 2,
+      "com": "Aproximação aumenta a frequência ouvida: você cruza mais frentes de onda por segundo."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "onda",
+      "cfg": {
+       "alvo": {
+        "lambda": 1
+       },
+       "fmax": 200,
+       "passoF": 1,
+       "vmax": 200,
+       "v0": 100
+      },
+      "missao": "Numa corda de 0,5 m, as ondas andam a 100 m/s. Na fundamental cabe meia onda na corda. Ache a frequência que dá esse comprimento de onda.",
+      "dica": "Meia onda em 0,5 m: \\(\\lambda = 1\\,\\mathrm{m}\\). Deixe a velocidade em 100 e use \\(f = \\frac{v}{\\lambda}\\).",
+      "fim": "\\(f_1 = \\frac{100}{1} = 100\\,\\mathrm{Hz}\\). Os outros harmônicos são 200, 300, 400 Hz…"
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 600,
+       "max": 800,
+       "passo": 10,
+       "marcas": 50,
+       "alvo": 700,
+       "ini": 640,
+       "un": " Hz"
+      },
+      "missao": "Uma sirene de 640 Hz vem a 20 m/s e você vai ao encontro dela a 10 m/s (som a 340 m/s). Leve o ponto até a frequência que você ouve.",
+      "dica": "\\(f' = 640 \\cdot \\frac{340 + 10}{340 - 20}\\).",
+      "fim": "\\(640 \\cdot \\frac{350}{320} = 700\\,\\mathrm{Hz}\\): os dois movimentos de aproximação puxam a frequência para cima."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "vf",
+      "q": "Numa onda estacionária, os nós são os pontos que não vibram.",
+      "v": true,
+      "com": "Nos nós as duas ondas sempre se cancelam. Os ventres são os pontos de vibração máxima."
+     },
+     {
+      "tipo": "numero",
+      "q": "Numa corda de 0,6 m presa nas pontas, as ondas andam a 120 m/s. Qual a frequência fundamental, em Hz?",
+      "r": 100,
+      "un": "Hz",
+      "com": "\\(f_1 = \\frac{v}{2L} = \\frac{120}{1{,}2} = 100\\,\\mathrm{Hz}\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Ligar uma segunda caixa de som igual à primeira, lado a lado, aumenta o nível sonoro em cerca de…",
+      "alts": [
+       "3 dB",
+       "10 dB",
+       "o dobro dos decibéis"
+      ],
+      "c": 0,
+      "com": "Dobrar a intensidade soma \\(10 \\log 2 \\approx 3\\,\\mathrm{dB}\\). Decibéis não dobram."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Som a 340 m/s. Ordene os tubos do som mais grave ao mais agudo (fundamental).",
+      "itens": [
+       "fechado de 1 m",
+       "aberto de 1 m",
+       "aberto de 0,5 m",
+       "aberto de 0,25 m"
+      ],
+      "com": "Fechado: \\(\\frac{340}{4} = 85\\,\\mathrm{Hz}\\). Abertos: \\(\\frac{340}{2L}\\) dá 170, 340 e 680 Hz."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um tubo fechado numa ponta tem 0,5 m. Com o som a 340 m/s, qual a frequência fundamental, em Hz?",
+      "r": 170,
+      "un": "Hz",
+      "com": "\\(f_1 = \\frac{v}{4L} = \\frac{340}{2} = 170\\,\\mathrm{Hz}\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Uma sirene de 680 Hz se aproxima a 34 m/s de alguém parado (som a 340 m/s). Que frequência a pessoa ouve?",
+      "min": 600,
+      "max": 900,
+      "passo": 5,
+      "r": 755,
+      "tol": 10,
+      "un": "Hz",
+      "com": "\\(f' = 680 \\cdot \\frac{340}{340 - 34} = 680 \\cdot \\frac{340}{306} \\approx 756\\,\\mathrm{Hz}\\)."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "vf",
+     "q": "Numa corda presa nas duas pontas, as pontas são ventres.",
+     "v": false,
+     "com": "Ponta presa não se mexe: é nó. Os ventres ficam entre os nós."
+    },
+    {
+     "tipo": "escolha",
+     "q": "Qual corda está vibrando no 3º harmônico?",
+     "alts": [
+      "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"corda vibrando com 2 ventres\"><line x1=\"8\" y1=\"40\" x2=\"112\" y2=\"40\" stroke=\"currentColor\" stroke-dasharray=\"3 3\" opacity=\".5\"/><polyline points=\"8.0,40.0 9.3,38.3 10.6,36.6 11.9,34.9 13.2,33.2 14.5,31.6 15.8,30.0 17.1,28.5 18.4,27.1 19.7,25.7 21.0,24.4 22.3,23.3 23.6,22.2 24.9,21.2 26.2,20.4 27.5,19.7 28.8,19.1 30.1,18.6 31.4,18.3 32.7,18.1 34.0,18.0 35.3,18.1 36.6,18.3 37.9,18.6 39.2,19.1 40.5,19.7 41.8,20.4 43.1,21.2 44.4,22.2 45.7,23.3 47.0,24.4 48.3,25.7 49.6,27.1 50.9,28.5 52.2,30.0 53.5,31.6 54.8,33.2 56.1,34.9 57.4,36.6 58.7,38.3 60.0,40.0 61.3,41.7 62.6,43.4 63.9,45.1 65.2,46.8 66.5,48.4 67.8,50.0 69.1,51.5 70.4,52.9 71.7,54.3 73.0,55.6 74.3,56.7 75.6,57.8 76.9,58.8 78.2,59.6 79.5,60.3 80.8,60.9 82.1,61.4 83.4,61.7 84.7,61.9 86.0,62.0 87.3,61.9 88.6,61.7 89.9,61.4 91.2,60.9 92.5,60.3 93.8,59.6 95.1,58.8 96.4,57.8 97.7,56.7 99.0,55.6 100.3,54.3 101.6,52.9 102.9,51.5 104.2,50.0 105.5,48.4 106.8,46.8 108.1,45.1 109.4,43.4 110.7,41.7 112.0,40.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\"/><polyline points=\"8.0,40.0 9.3,41.7 10.6,43.4 11.9,45.1 13.2,46.8 14.5,48.4 15.8,50.0 17.1,51.5 18.4,52.9 19.7,54.3 21.0,55.6 22.3,56.7 23.6,57.8 24.9,58.8 26.2,59.6 27.5,60.3 28.8,60.9 30.1,61.4 31.4,61.7 32.7,61.9 34.0,62.0 35.3,61.9 36.6,61.7 37.9,61.4 39.2,60.9 40.5,60.3 41.8,59.6 43.1,58.8 44.4,57.8 45.7,56.7 47.0,55.6 48.3,54.3 49.6,52.9 50.9,51.5 52.2,50.0 53.5,48.4 54.8,46.8 56.1,45.1 57.4,43.4 58.7,41.7 60.0,40.0 61.3,38.3 62.6,36.6 63.9,34.9 65.2,33.2 66.5,31.6 67.8,30.0 69.1,28.5 70.4,27.1 71.7,25.7 73.0,24.4 74.3,23.3 75.6,22.2 76.9,21.2 78.2,20.4 79.5,19.7 80.8,19.1 82.1,18.6 83.4,18.3 84.7,18.1 86.0,18.0 87.3,18.1 88.6,18.3 89.9,18.6 91.2,19.1 92.5,19.7 93.8,20.4 95.1,21.2 96.4,22.2 97.7,23.3 99.0,24.4 100.3,25.7 101.6,27.1 102.9,28.5 104.2,30.0 105.5,31.6 106.8,33.2 108.1,34.9 109.4,36.6 110.7,38.3 112.0,40.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\" opacity=\".45\"/><circle cx=\"8\" cy=\"40\" r=\"3.5\" fill=\"currentColor\"/><circle cx=\"112\" cy=\"40\" r=\"3.5\" fill=\"currentColor\"/></svg>",
+      "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"corda vibrando com 4 ventres\"><line x1=\"8\" y1=\"40\" x2=\"112\" y2=\"40\" stroke=\"currentColor\" stroke-dasharray=\"3 3\" opacity=\".5\"/><polyline points=\"8.0,40.0 9.3,36.6 10.6,33.2 11.9,30.0 13.2,27.1 14.5,24.4 15.8,22.2 17.1,20.4 18.4,19.1 19.7,18.3 21.0,18.0 22.3,18.3 23.6,19.1 24.9,20.4 26.2,22.2 27.5,24.4 28.8,27.1 30.1,30.0 31.4,33.2 32.7,36.6 34.0,40.0 35.3,43.4 36.6,46.8 37.9,50.0 39.2,52.9 40.5,55.6 41.8,57.8 43.1,59.6 44.4,60.9 45.7,61.7 47.0,62.0 48.3,61.7 49.6,60.9 50.9,59.6 52.2,57.8 53.5,55.6 54.8,52.9 56.1,50.0 57.4,46.8 58.7,43.4 60.0,40.0 61.3,36.6 62.6,33.2 63.9,30.0 65.2,27.1 66.5,24.4 67.8,22.2 69.1,20.4 70.4,19.1 71.7,18.3 73.0,18.0 74.3,18.3 75.6,19.1 76.9,20.4 78.2,22.2 79.5,24.4 80.8,27.1 82.1,30.0 83.4,33.2 84.7,36.6 86.0,40.0 87.3,43.4 88.6,46.8 89.9,50.0 91.2,52.9 92.5,55.6 93.8,57.8 95.1,59.6 96.4,60.9 97.7,61.7 99.0,62.0 100.3,61.7 101.6,60.9 102.9,59.6 104.2,57.8 105.5,55.6 106.8,52.9 108.1,50.0 109.4,46.8 110.7,43.4 112.0,40.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\"/><polyline points=\"8.0,40.0 9.3,43.4 10.6,46.8 11.9,50.0 13.2,52.9 14.5,55.6 15.8,57.8 17.1,59.6 18.4,60.9 19.7,61.7 21.0,62.0 22.3,61.7 23.6,60.9 24.9,59.6 26.2,57.8 27.5,55.6 28.8,52.9 30.1,50.0 31.4,46.8 32.7,43.4 34.0,40.0 35.3,36.6 36.6,33.2 37.9,30.0 39.2,27.1 40.5,24.4 41.8,22.2 43.1,20.4 44.4,19.1 45.7,18.3 47.0,18.0 48.3,18.3 49.6,19.1 50.9,20.4 52.2,22.2 53.5,24.4 54.8,27.1 56.1,30.0 57.4,33.2 58.7,36.6 60.0,40.0 61.3,43.4 62.6,46.8 63.9,50.0 65.2,52.9 66.5,55.6 67.8,57.8 69.1,59.6 70.4,60.9 71.7,61.7 73.0,62.0 74.3,61.7 75.6,60.9 76.9,59.6 78.2,57.8 79.5,55.6 80.8,52.9 82.1,50.0 83.4,46.8 84.7,43.4 86.0,40.0 87.3,36.6 88.6,33.2 89.9,30.0 91.2,27.1 92.5,24.4 93.8,22.2 95.1,20.4 96.4,19.1 97.7,18.3 99.0,18.0 100.3,18.3 101.6,19.1 102.9,20.4 104.2,22.2 105.5,24.4 106.8,27.1 108.1,30.0 109.4,33.2 110.7,36.6 112.0,40.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\" opacity=\".45\"/><circle cx=\"8\" cy=\"40\" r=\"3.5\" fill=\"currentColor\"/><circle cx=\"112\" cy=\"40\" r=\"3.5\" fill=\"currentColor\"/></svg>",
+      "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"corda vibrando com 3 ventres\"><line x1=\"8\" y1=\"40\" x2=\"112\" y2=\"40\" stroke=\"currentColor\" stroke-dasharray=\"3 3\" opacity=\".5\"/><polyline points=\"8.0,40.0 9.3,37.4 10.6,34.9 11.9,32.4 13.2,30.0 14.5,27.8 15.8,25.7 17.1,23.8 18.4,22.2 19.7,20.8 21.0,19.7 22.3,18.8 23.6,18.3 24.9,18.0 26.2,18.1 27.5,18.4 28.8,19.1 30.1,20.0 31.4,21.2 32.7,22.7 34.0,24.4 35.3,26.4 36.6,28.5 37.9,30.8 39.2,33.2 40.5,35.7 41.8,38.3 43.1,40.9 44.4,43.4 45.7,46.0 47.0,48.4 48.3,50.7 49.6,52.9 50.9,54.9 52.2,56.7 53.5,58.3 54.8,59.6 56.1,60.6 57.4,61.4 58.7,61.8 60.0,62.0 61.3,61.8 62.6,61.4 63.9,60.6 65.2,59.6 66.5,58.3 67.8,56.7 69.1,54.9 70.4,52.9 71.7,50.7 73.0,48.4 74.3,46.0 75.6,43.4 76.9,40.9 78.2,38.3 79.5,35.7 80.8,33.2 82.1,30.8 83.4,28.5 84.7,26.4 86.0,24.4 87.3,22.7 88.6,21.2 89.9,20.0 91.2,19.1 92.5,18.4 93.8,18.1 95.1,18.0 96.4,18.3 97.7,18.8 99.0,19.7 100.3,20.8 101.6,22.2 102.9,23.8 104.2,25.7 105.5,27.8 106.8,30.0 108.1,32.4 109.4,34.9 110.7,37.4 112.0,40.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\"/><polyline points=\"8.0,40.0 9.3,42.6 10.6,45.1 11.9,47.6 13.2,50.0 14.5,52.2 15.8,54.3 17.1,56.2 18.4,57.8 19.7,59.2 21.0,60.3 22.3,61.2 23.6,61.7 24.9,62.0 26.2,61.9 27.5,61.6 28.8,60.9 30.1,60.0 31.4,58.8 32.7,57.3 34.0,55.6 35.3,53.6 36.6,51.5 37.9,49.2 39.2,46.8 40.5,44.3 41.8,41.7 43.1,39.1 44.4,36.6 45.7,34.0 47.0,31.6 48.3,29.3 49.6,27.1 50.9,25.1 52.2,23.3 53.5,21.7 54.8,20.4 56.1,19.4 57.4,18.6 58.7,18.2 60.0,18.0 61.3,18.2 62.6,18.6 63.9,19.4 65.2,20.4 66.5,21.7 67.8,23.3 69.1,25.1 70.4,27.1 71.7,29.3 73.0,31.6 74.3,34.0 75.6,36.6 76.9,39.1 78.2,41.7 79.5,44.3 80.8,46.8 82.1,49.2 83.4,51.5 84.7,53.6 86.0,55.6 87.3,57.3 88.6,58.8 89.9,60.0 91.2,60.9 92.5,61.6 93.8,61.9 95.1,62.0 96.4,61.7 97.7,61.2 99.0,60.3 100.3,59.2 101.6,57.8 102.9,56.2 104.2,54.3 105.5,52.2 106.8,50.0 108.1,47.6 109.4,45.1 110.7,42.6 112.0,40.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\" opacity=\".45\"/><circle cx=\"8\" cy=\"40\" r=\"3.5\" fill=\"currentColor\"/><circle cx=\"112\" cy=\"40\" r=\"3.5\" fill=\"currentColor\"/></svg>",
+      "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"corda vibrando com 1 ventres\"><line x1=\"8\" y1=\"40\" x2=\"112\" y2=\"40\" stroke=\"currentColor\" stroke-dasharray=\"3 3\" opacity=\".5\"/><polyline points=\"8.0,40.0 9.3,39.1 10.6,38.3 11.9,37.4 13.2,36.6 14.5,35.7 15.8,34.9 17.1,34.0 18.4,33.2 19.7,32.4 21.0,31.6 22.3,30.8 23.6,30.0 24.9,29.3 26.2,28.5 27.5,27.8 28.8,27.1 30.1,26.4 31.4,25.7 32.7,25.1 34.0,24.4 35.3,23.8 36.6,23.3 37.9,22.7 39.2,22.2 40.5,21.7 41.8,21.2 43.1,20.8 44.4,20.4 45.7,20.0 47.0,19.7 48.3,19.4 49.6,19.1 50.9,18.8 52.2,18.6 53.5,18.4 54.8,18.3 56.1,18.2 57.4,18.1 58.7,18.0 60.0,18.0 61.3,18.0 62.6,18.1 63.9,18.2 65.2,18.3 66.5,18.4 67.8,18.6 69.1,18.8 70.4,19.1 71.7,19.4 73.0,19.7 74.3,20.0 75.6,20.4 76.9,20.8 78.2,21.2 79.5,21.7 80.8,22.2 82.1,22.7 83.4,23.3 84.7,23.8 86.0,24.4 87.3,25.1 88.6,25.7 89.9,26.4 91.2,27.1 92.5,27.8 93.8,28.5 95.1,29.3 96.4,30.0 97.7,30.8 99.0,31.6 100.3,32.4 101.6,33.2 102.9,34.0 104.2,34.9 105.5,35.7 106.8,36.6 108.1,37.4 109.4,38.3 110.7,39.1 112.0,40.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\"/><polyline points=\"8.0,40.0 9.3,40.9 10.6,41.7 11.9,42.6 13.2,43.4 14.5,44.3 15.8,45.1 17.1,46.0 18.4,46.8 19.7,47.6 21.0,48.4 22.3,49.2 23.6,50.0 24.9,50.7 26.2,51.5 27.5,52.2 28.8,52.9 30.1,53.6 31.4,54.3 32.7,54.9 34.0,55.6 35.3,56.2 36.6,56.7 37.9,57.3 39.2,57.8 40.5,58.3 41.8,58.8 43.1,59.2 44.4,59.6 45.7,60.0 47.0,60.3 48.3,60.6 49.6,60.9 50.9,61.2 52.2,61.4 53.5,61.6 54.8,61.7 56.1,61.8 57.4,61.9 58.7,62.0 60.0,62.0 61.3,62.0 62.6,61.9 63.9,61.8 65.2,61.7 66.5,61.6 67.8,61.4 69.1,61.2 70.4,60.9 71.7,60.6 73.0,60.3 74.3,60.0 75.6,59.6 76.9,59.2 78.2,58.8 79.5,58.3 80.8,57.8 82.1,57.3 83.4,56.7 84.7,56.2 86.0,55.6 87.3,54.9 88.6,54.3 89.9,53.6 91.2,52.9 92.5,52.2 93.8,51.5 95.1,50.7 96.4,50.0 97.7,49.2 99.0,48.4 100.3,47.6 101.6,46.8 102.9,46.0 104.2,45.1 105.5,44.3 106.8,43.4 108.1,42.6 109.4,41.7 110.7,40.9 112.0,40.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\" opacity=\".45\"/><circle cx=\"8\" cy=\"40\" r=\"3.5\" fill=\"currentColor\"/><circle cx=\"112\" cy=\"40\" r=\"3.5\" fill=\"currentColor\"/></svg>"
+     ],
+     "c": 2,
+     "com": "O 3º harmônico tem 3 ventres (três barrigas) e 4 nós, contando as pontas."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue cada sistema ao que acontece nas pontas.",
+     "pares": [
+      [
+       "Corda presa nas duas pontas",
+       "nó nas duas pontas"
+      ],
+      [
+       "Tubo aberto",
+       "ventre nas duas pontas"
+      ],
+      [
+       "Tubo fechado",
+       "nó numa ponta e ventre na outra"
+      ]
+     ],
+     "com": "Ponta presa e ponta fechada são nós; ponta aberta de tubo é ventre."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte a velocidade da onda numa corda (\\(T\\) é a tração).",
+     "tiles": [
+      "\\(v\\)",
+      "=",
+      "\\(\\sqrt{T/\\mu}\\)",
+      "\\(\\sqrt{\\mu/T}\\)",
+      "\\(T/\\mu\\)",
+      "\\(2L\\)"
+     ],
+     "r": [
+      "\\(v\\)",
+      "=",
+      "\\(\\sqrt{T/\\mu}\\)"
+     ],
+     "ou": [
+      [
+       "\\(\\sqrt{T/\\mu}\\)",
+       "=",
+       "\\(v\\)"
+      ]
+     ],
+     "com": "\\(v = \\sqrt{\\frac{T}{\\mu}}\\): mais tração, onda mais rápida; corda mais pesada, onda mais lenta. Sem a raiz, a unidade nem seria m/s."
+    },
+    {
+     "tipo": "numero",
+     "q": "Corda com \\(\\mu = 0{,}02\\,\\mathrm{kg/m}\\) e tração de 200 N. Qual a velocidade das ondas, em m/s?",
+     "r": 100,
+     "un": "m/s",
+     "com": "\\(v = \\sqrt{\\frac{200}{0{,}02}} = \\sqrt{10\\,000} = 100\\,\\mathrm{m/s}\\)."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Corda de 1 m presa nas pontas, com ondas a 200 m/s, vibrando na fundamental.",
+     "txt": "\\(\\lambda_1 = 2L =\\) [] m, e \\(f_1 = v / \\lambda_1 =\\) [] Hz.",
+     "tiles": [
+      "2",
+      "100",
+      "1",
+      "200",
+      "400"
+     ],
+     "r": [
+      "2",
+      "100"
+     ],
+     "com": "Na fundamental cabe meia onda na corda: \\(\\lambda_1 = 2\\,\\mathrm{m}\\) e \\(f_1 = \\frac{200}{2} = 100\\,\\mathrm{Hz}\\)."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Mesma corda e mesma tração: ordene do som mais grave ao mais agudo.",
+     "itens": [
+      "L = 0,8 m",
+      "L = 0,6 m",
+      "L = 0,4 m",
+      "L = 0,2 m"
+     ],
+     "com": "\\(f_1 = \\frac{v}{2L}\\): quanto mais curta a parte que vibra, mais agudo o som."
+    },
+    {
+     "tipo": "reta",
+     "q": "Uma corda um pouco mais grave que o diapasão de 440 Hz faz 4 batimentos por segundo com ele. Leve o ponto até a frequência da corda (Hz).",
+     "min": 430,
+     "max": 450,
+     "passo": 1,
+     "marcas": 5,
+     "r": 436,
+     "com": "\\(f_{bat} = |f_1 - f_2| = 4\\), e a corda está abaixo: \\(440 - 4 = 436\\,\\mathrm{Hz}\\)."
+    },
+    {
+     "tipo": "widget",
+     "w": "onda",
+     "cfg": {
+      "alvo": {
+       "lambda": 4
+      },
+      "fmax": 400,
+      "passoF": 1,
+      "vmax": 400,
+      "v0": 340
+     },
+     "q": "Tubo fechado de 1 m, som a 340 m/s. Na fundamental, \\(\\lambda = 4L\\). Ajuste a onda.",
+     "resp": "v = 340 m/s e f = 85 Hz",
+     "com": "No tubo fechado cabe um quarto de onda: \\(\\lambda = 4\\,\\mathrm{m}\\) e \\(f_1 = \\frac{340}{4} = 85\\,\\mathrm{Hz}\\)."
+    }
+   ]
+  },
+  {
+   "id": 166,
+   "t": "Interferência, difração e polarização da luz",
+   "tema": "Ondas",
+   "min": 30,
+   "intro": "A óptica geométrica trata a luz como raios e dá conta de espelhos e lentes. Mas raios não explicam as cores de uma bolha de sabão, o arco-íris na superfície de um CD nem os óculos que cortam reflexos. Esses fenômenos só fazem sentido se a luz for uma onda, e são eles que provam isso.",
+   "secoes": [
+    {
+     "h": "Huygens: cada ponto da frente de onda é uma fonte",
+     "p": [
+      "O som dobra a esquina: você ouve quem está atrás de um muro. A luz parece não fazer isso, e a sombra de um poste tem contorno nítido. Durante muito tempo esse foi um argumento contra a ideia de que a luz é onda. A resposta está no tamanho: a luz também contorna obstáculos, mas o comprimento de onda dela vai de cerca de \\(400\\,\\mathrm{nm}\\) (violeta) a \\(700\\,\\mathrm{nm}\\) (vermelho), umas cem vezes menor que a espessura de um fio de cabelo. O desvio só aparece em fendas e obstáculos muito pequenos.",
+      "A ferramenta para pensar nisso é o <b>princípio de Huygens</b>: cada ponto de uma frente de onda se comporta como uma pequena fonte de ondas secundárias, que se espalham com a mesma velocidade e a mesma frequência da onda original. A nova frente de onda é a superfície que tangencia todas essas ondinhas um instante depois. Numa frente larga e livre, as ondinhas vizinhas se combinam e a frente segue reta: é a propagação retilínea da óptica geométrica.",
+      "Quando a frente encontra uma fenda estreita, só os pontos de dentro da fenda continuam emitindo, e a onda sai abrindo em leque do outro lado. Esse espalhamento é a <b>difração</b>. O mesmo princípio explica a reflexão e a refração: na refração, as ondinhas andam mais devagar no segundo meio e a frente de onda gira. A frequência não muda; o comprimento de onda passa a \\(\\lambda=\\frac{\\lambda_0}{n}\\) num meio de índice de refração \\(n\\)."
+     ]
+    },
+    {
+     "h": "Interferência: quem manda é a diferença de caminho",
+     "p": [
+      "Quando duas ondas chegam ao mesmo ponto, os efeitos se somam. Para a soma ser estável, as fontes precisam ser <b>coerentes</b>: mesma frequência e uma relação de fase que não muda com o tempo. Duas lâmpadas comuns não são coerentes, e por isso duas lanternas não produzem faixas claras e escuras na parede. O truque é tirar as duas ondas de uma mesma fonte.",
+      "Com fontes coerentes e em fase, o resultado num ponto P depende só da <b>diferença de caminho</b> \\(\\Delta=|d_2-d_1|\\), a diferença entre as distâncias de P às duas fontes. Se \\(\\Delta\\) é um número inteiro de comprimentos de onda, crista chega com crista: \\[\\Delta=n\\lambda\\quad(n=0,1,2,\\ldots)\\ \\Rightarrow\\ \\text{interferência construtiva}\\] Se sobra meio comprimento de onda, crista chega com vale: \\[\\Delta=\\left(n+\\tfrac{1}{2}\\right)\\lambda\\ \\Rightarrow\\ \\text{interferência destrutiva}\\]",
+      "Exemplo: luz de \\(500\\,\\mathrm{nm}\\) chega a um ponto por dois caminhos que diferem de \\(1250\\,\\mathrm{nm}\\). Como \\(\\frac{1250}{500}=2{,}5\\), sobra meia onda e o ponto fica escuro. Se a diferença fosse de \\(1500\\,\\mathrm{nm}\\), três ondas inteiras, ficaria claro. Na interferência destrutiva a energia não desaparece: ela é redistribuída para as regiões claras.",
+      "É isso que colore a <b>bolha de sabão</b> e a mancha de óleo no asfalto molhado. A película é finíssima. Parte da luz reflete na face de fora, parte na face de dentro, e as duas partes se reencontram com uma diferença de caminho que depende da espessura. Para cada espessura, algumas cores saem reforçadas e outras canceladas. Como a espessura varia de um ponto a outro e muda enquanto o líquido escorre, as cores formam faixas que se movem."
+     ]
+    },
+    {
+     "h": "O experimento de Young",
+     "p": [
+      "No começo do século XIX, Thomas Young fez a luz de uma única fonte passar por duas fendas estreitas e muito próximas. Pela difração, cada fenda vira uma fonte de Huygens, e as duas são coerentes porque vêm da mesma frente de onda. Numa tela distante aparecem <b>franjas</b> claras e escuras alternadas. Partículas andando em linha reta não fariam isso: deixariam só duas manchas.",
+      "A conta: fendas separadas por \\(d\\) e tela a uma distância \\(L\\), muito maior que \\(d\\). Para um ponto da tela na direção \\(\\theta\\), a diferença de caminho é \\(\\Delta=d\\operatorname{sen}\\theta\\), e há franja clara quando \\(d\\operatorname{sen}\\theta=n\\lambda\\). Para ângulos pequenos, \\(\\operatorname{sen}\\theta\\approx\\operatorname{tg}\\theta=\\frac{y}{L}\\), em que \\(y\\) é a posição na tela medida a partir do centro. As franjas claras ficam em \\[y_n=n\\,\\frac{\\lambda L}{d}\\] e a distância entre duas franjas claras vizinhas, ou entre duas escuras vizinhas, é \\[\\Delta y=\\frac{\\lambda L}{d}\\]",
+      "Com \\(\\lambda=600\\,\\mathrm{nm}\\), \\(d=0{,}2\\,\\mathrm{mm}\\) e \\(L=2\\,\\mathrm{m}\\): \\(\\Delta y=\\frac{6\\cdot10^{-7}\\cdot2}{2\\cdot10^{-4}}=6\\cdot10^{-3}\\,\\mathrm{m}=6\\,\\mathrm{mm}\\). Um comprimento de onda invisível vira uma distância que se mede com régua, e foi assim que Young estimou o comprimento de onda da luz.",
+      "Da fórmula saem as perguntas de proporção. As franjas ficam mais largas com luz de \\(\\lambda\\) maior (o vermelho abre mais que o azul), com a tela mais longe ou com as fendas mais próximas. No centro (\\(n=0\\)) a diferença de caminho é zero para qualquer cor, e a franja central é sempre clara. Com luz branca, o centro é branco e as franjas laterais têm bordas coloridas, porque cada cor tem o seu \\(\\Delta y\\). Mergulhar o aparato na água encurta \\(\\lambda\\) e aperta as franjas."
+     ]
+    },
+    {
+     "h": "Difração e redes de difração",
+     "p": [
+      "A difração acontece sempre, mas só é <b>perceptível</b> quando a abertura ou o obstáculo tem tamanho comparável ao comprimento de onda. O som da voz tem \\(\\lambda\\) de dezenas de centímetros a alguns metros, parecido com portas e muros, e difrata muito. A luz, com \\(\\lambda\\) perto de meio micrômetro, precisa de fendas com frações de milímetro ou menores. Regra de proporção: quanto mais estreita a fenda em comparação com \\(\\lambda\\), mais a onda abre.",
+      "Numa fenda única, a luz que passa forma uma faixa central larga e brilhante, ladeada por faixas mais fracas. Estreitar a fenda alarga a faixa central, o contrário do que a óptica geométrica preveria. É a difração que limita a nitidez de microscópios e telescópios: mesmo com lentes perfeitas, um ponto nunca forma uma imagem exatamente pontual.",
+      "Uma <b>rede de difração</b> é uma placa com milhares de fendas paralelas e igualmente espaçadas. Se a rede tem \\(N\\) linhas por unidade de comprimento, a distância entre fendas vizinhas é \\(d=\\frac{1}{N}\\). A condição de máximo é a mesma da dupla fenda, \\[d\\operatorname{sen}\\theta=n\\lambda\\] mas com tantas fendas os máximos ficam finos e muito brilhantes. Uma rede de 500 linhas por milímetro tem \\(d=\\frac{1\\,\\mathrm{mm}}{500}=2000\\,\\mathrm{nm}\\); para luz de \\(500\\,\\mathrm{nm}\\), o máximo de 2ª ordem sai em \\(\\operatorname{sen}\\theta=\\frac{2\\cdot500}{2000}=0{,}5\\), isto é, em \\(\\theta=30^\\circ\\).",
+      "Como o ângulo depende de \\(\\lambda\\), a rede separa as cores. Nela o vermelho desvia mais que o violeta, o contrário do que acontece no prisma. As trilhas de um CD funcionam como uma rede de difração por reflexão, e daí vem o arco-íris na superfície do disco. Em astronomia, é com redes que se abre a luz das estrelas em espectros para descobrir de que elas são feitas."
+     ]
+    },
+    {
+     "h": "Polarização e a lei de Malus",
+     "p": [
+      "Balance uma corda para cima e para baixo: a vibração fica num plano vertical. Passe a corda por uma grade de barras verticais e a onda atravessa. Gire a grade de \\(90^\\circ\\) e a onda é barrada. Isso só acontece com ondas <b>transversais</b>, em que há várias direções de vibração possíveis, todas perpendiculares à propagação. Numa onda longitudinal, como o som, a vibração é na própria direção de propagação e não há o que selecionar.",
+      "A luz de uma lâmpada ou do Sol é <b>não polarizada</b> (luz natural): o campo elétrico vibra em todas as direções perpendiculares ao raio, misturadas ao acaso. Um <b>polarizador</b>, ou polaroide, deixa passar só a componente numa direção, a do seu eixo de transmissão. Da luz natural de intensidade \\(I_0\\) sai luz polarizada com metade da intensidade, \\(\\frac{I_0}{2}\\), qualquer que seja a orientação do polaroide.",
+      "Se a luz já polarizada, de intensidade \\(I_1\\), encontra um segundo polaroide cujo eixo faz um ângulo \\(\\theta\\) com a direção de polarização, passa \\[I=I_1\\cos^2\\theta\\] É a <b>lei de Malus</b>. Eixos paralelos (\\(\\theta=0\\)): passa tudo. A \\(45^\\circ\\): metade. A \\(60^\\circ\\): um quarto. Eixos cruzados (\\(90^\\circ\\)): não passa nada. A luz que sai fica polarizada na direção do eixo do último polaroide.",
+      "No dia a dia: a luz refletida em superfícies horizontais como água, vidro e asfalto sai parcialmente polarizada na horizontal, e óculos polarizados com eixo vertical cortam esse reflexo. Telas de cristal líquido têm polarizadores, e por isso escurecem quando vistas através de óculos polarizados girados. O ponto principal para a prova: se a luz pode ser polarizada, ela é uma onda transversal."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM esses temas aparecem de forma qualitativa: identificar o fenômeno por trás de uma situação e reconhecer que só ondas fazem aquilo. Cores em bolhas e em manchas de óleo são interferência. O arco-íris no CD é difração com interferência. Óculos e filtros de câmera que cortam reflexos são polarização. Os vestibulares de segunda fase cobram a conta de Young com \\(\\Delta y=\\frac{\\lambda L}{d}\\) e as proporções, e as provas mais pesadas pedem rede de difração e lei de Malus com dois ou três polaroides.",
+      "As pegadinhas: misturar unidades (passe \\(\\mathrm{nm}\\) e \\(\\mathrm{mm}\\) para metro antes de dividir); confundir \\(d\\), a distância entre as fendas, com \\(L\\), a distância até a tela; esquecer que a luz natural perde metade da intensidade no primeiro polaroide; usar \\(\\cos\\theta\\) em vez de \\(\\cos^2\\theta\\); achar que um terceiro polaroide colocado entre dois cruzados não muda nada; e dizer que o som pode ser polarizado. O hábito que evita erro: antes da conta, escreva a diferença de caminho em unidades de \\(\\lambda\\) e veja se deu inteiro (claro) ou inteiro mais meio (escuro).",
+      "<b>Resumo para revisar</b>: Huygens: cada ponto da frente de onda é fonte de ondas secundárias. Interferência com fontes em fase: \\(\\Delta=n\\lambda\\) é construtiva e \\(\\Delta=\\left(n+\\frac{1}{2}\\right)\\lambda\\) é destrutiva. Young: \\(\\Delta y=\\frac{\\lambda L}{d}\\), com franjas mais largas para \\(\\lambda\\) e \\(L\\) maiores e \\(d\\) menor. Difração: perceptível quando a abertura é comparável a \\(\\lambda\\). Rede: \\(d\\operatorname{sen}\\theta=n\\lambda\\), com \\(d=\\frac{1}{N}\\). Polarização: só ondas transversais; a luz natural perde metade no primeiro polaroide; lei de Malus: \\(I=I_1\\cos^2\\theta\\). Interferência e difração provam que a luz é onda; a polarização prova que essa onda é transversal."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[\\Delta=n\\lambda\\ \\text{(construtiva)}\\qquad \\Delta=\\left(n+\\tfrac{1}{2}\\right)\\lambda\\ \\text{(destrutiva)}\\]",
+     "d": "Diferença de caminho \\(\\Delta\\) para fontes coerentes em fase, com \\(n=0,1,2,\\ldots\\)"
+    },
+    {
+     "f": "\\[\\Delta y=\\frac{\\lambda L}{d},\\qquad y_n=n\\,\\frac{\\lambda L}{d}\\]",
+     "d": "Young: distância entre franjas vizinhas e posição da franja clara de ordem \\(n\\) (\\(d\\) entre as fendas, \\(L\\) até a tela)."
+    },
+    {
+     "f": "\\[d\\operatorname{sen}\\theta=n\\lambda,\\qquad d=\\frac{1}{N}\\]",
+     "d": "Máximos da dupla fenda e da rede de difração com \\(N\\) linhas por unidade de comprimento."
+    },
+    {
+     "f": "\\[I=I_1\\cos^2\\theta\\]",
+     "d": "Lei de Malus: luz polarizada de intensidade \\(I_1\\) atravessando um polaroide a um ângulo \\(\\theta\\)."
+    },
+    {
+     "f": "\\[I_1=\\frac{I_0}{2}\\qquad \\lambda=\\frac{\\lambda_0}{n}\\]",
+     "d": "Luz natural depois do primeiro polaroide; comprimento de onda num meio de índice \\(n\\)."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Num experimento de Young, luz de \\(600\\,\\mathrm{nm}\\) passa por duas fendas separadas por \\(0{,}2\\,\\mathrm{mm}\\) e chega a uma tela a \\(2\\,\\mathrm{m}\\). Qual a distância entre franjas claras vizinhas? A que distância do centro ficam a 3ª franja clara e a 1ª franja escura?",
+     "r": "Passo 1: tudo em metros: \\(\\lambda=6\\cdot10^{-7}\\,\\mathrm{m}\\) e \\(d=2\\cdot10^{-4}\\,\\mathrm{m}\\). Passo 2: \\(\\Delta y=\\frac{\\lambda L}{d}=\\frac{6\\cdot10^{-7}\\cdot2}{2\\cdot10^{-4}}=6\\cdot10^{-3}\\,\\mathrm{m}=6\\,\\mathrm{mm}\\). Passo 3: a 3ª franja clara está em \\(y_3=3\\cdot6=18\\,\\mathrm{mm}\\). Passo 4: a 1ª franja escura fica no meio do caminho entre a central e a 1ª clara: \\(\\frac{6}{2}=3\\,\\mathrm{mm}\\). Conferência: em \\(y=3\\,\\mathrm{mm}\\), \\(\\Delta=\\frac{d\\,y}{L}=\\frac{2\\cdot10^{-4}\\cdot3\\cdot10^{-3}}{2}=3\\cdot10^{-7}\\,\\mathrm{m}\\), que é meio comprimento de onda."
+    },
+    {
+     "q": "Duas fendas iluminadas pela mesma fonte emitem luz de \\(500\\,\\mathrm{nm}\\) em fase. O ponto A da tela está \\(1250\\,\\mathrm{nm}\\) mais longe de uma fenda que da outra; para o ponto B, a diferença é de \\(1500\\,\\mathrm{nm}\\). Cada ponto é claro ou escuro?",
+     "r": "Passo 1: escreva a diferença de caminho em comprimentos de onda. Para A: \\(\\frac{1250}{500}=2{,}5\\). Para B: \\(\\frac{1500}{500}=3\\). Passo 2: A tem inteiro mais meio, \\(\\left(2+\\frac{1}{2}\\right)\\lambda\\): interferência destrutiva, ponto escuro. Passo 3: B tem número inteiro, \\(3\\lambda\\): interferência construtiva, ponto claro (é a 3ª franja clara a partir do centro)."
+    },
+    {
+     "q": "Luz natural de intensidade \\(80\\,\\mathrm{W/m^2}\\) atravessa dois polaroides em sequência. O eixo do segundo faz \\(60^\\circ\\) com o do primeiro. Qual a intensidade depois de cada um? E se o ângulo fosse \\(30^\\circ\\)?",
+     "r": "Passo 1: o primeiro polaroide deixa passar metade da luz natural: \\(I_1=\\frac{80}{2}=40\\,\\mathrm{W/m^2}\\). Passo 2: lei de Malus no segundo: \\(I_2=40\\cdot\\cos^2 60^\\circ=40\\cdot0{,}25=10\\,\\mathrm{W/m^2}\\). Passo 3: com \\(30^\\circ\\), \\(\\cos^2 30^\\circ=0{,}75\\) e \\(I_2=40\\cdot0{,}75=30\\,\\mathrm{W/m^2}\\). Conferência: quanto mais alinhados os eixos, mais luz passa, e nunca mais que os \\(40\\,\\mathrm{W/m^2}\\) que chegaram ao segundo."
+    }
+   ],
+   "erros": [
+    "Misturar unidades em \\(\\Delta y=\\frac{\\lambda L}{d}\\). Passe \\(\\lambda\\) (nm) e \\(d\\) (mm) para metro antes de dividir.",
+    "Usar \\(\\cos\\theta\\) na lei de Malus. A intensidade vai com o quadrado: a \\(60^\\circ\\) passa um quarto, não metade.",
+    "Esquecer o primeiro polaroide. A luz natural perde metade da intensidade nele, qualquer que seja a orientação; a lei de Malus só vale para luz já polarizada.",
+    "Dizer que o som pode ser polarizado. Só ondas transversais se polarizam; o som no ar é longitudinal."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Num experimento de Young, \\(\\lambda=500\\,\\mathrm{nm}\\), a distância entre as fendas é \\(0{,}5\\,\\mathrm{mm}\\) e a tela está a \\(1\\,\\mathrm{m}\\). Qual a distância entre franjas claras vizinhas, em milímetros?",
+     "r": "\\(\\Delta y=\\frac{\\lambda L}{d}=\\frac{5\\cdot10^{-7}\\cdot1}{5\\cdot10^{-4}}=10^{-3}\\,\\mathrm{m}=1\\,\\mathrm{mm}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1
+      ],
+      "u": "mm",
+      "dica": "distância em mm"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Luz polarizada de intensidade \\(100\\,\\mathrm{W/m^2}\\) atravessa um polaroide cujo eixo faz \\(60^\\circ\\) com a direção de polarização. Qual a intensidade que sai?",
+     "r": "Lei de Malus: \\(I=100\\cdot\\cos^2 60^\\circ=100\\cdot0{,}25=25\\,\\mathrm{W/m^2}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       25
+      ],
+      "u": "W/m²",
+      "dica": "intensidade em W/m²"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Duas fontes coerentes e em fase emitem luz de \\(600\\,\\mathrm{nm}\\). Qual a menor diferença de caminho, diferente de zero, que dá interferência construtiva? E a menor que dá interferência destrutiva?",
+     "r": "Construtiva: \\(\\Delta=n\\lambda\\); a menor não nula é \\(\\lambda=600\\,\\mathrm{nm}\\). Destrutiva: \\(\\Delta=\\left(n+\\frac{1}{2}\\right)\\lambda\\); a menor é \\(\\frac{\\lambda}{2}=300\\,\\mathrm{nm}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       600,
+       300
+      ],
+      "u": "nm",
+      "dica": "construtiva ; destrutiva"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Com fendas separadas por \\(0{,}3\\,\\mathrm{mm}\\) e tela a \\(1{,}5\\,\\mathrm{m}\\), as franjas claras de um experimento de Young ficam a \\(2{,}5\\,\\mathrm{mm}\\) umas das outras. Qual o comprimento de onda da luz, em nanômetros?",
+     "r": "\\(\\lambda=\\frac{\\Delta y\\,d}{L}=\\frac{2{,}5\\cdot10^{-3}\\cdot3\\cdot10^{-4}}{1{,}5}=5\\cdot10^{-7}\\,\\mathrm{m}=500\\,\\mathrm{nm}\\), luz verde.",
+     "gab": {
+      "t": "num",
+      "v": [
+       500
+      ],
+      "u": "nm",
+      "dica": "λ em nm"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma rede de difração tem 500 linhas por milímetro e é iluminada perpendicularmente com luz de \\(500\\,\\mathrm{nm}\\). Qual a distância entre fendas vizinhas, em micrômetros? Em que ângulo sai o máximo de 2ª ordem?",
+     "r": "\\(d=\\frac{1\\,\\mathrm{mm}}{500}=0{,}002\\,\\mathrm{mm}=2\\,\\mathrm{\\mu m}=2000\\,\\mathrm{nm}\\). \\(d\\operatorname{sen}\\theta=2\\lambda\\Rightarrow\\operatorname{sen}\\theta=\\frac{2\\cdot500}{2000}=0{,}5\\), então \\(\\theta=30^\\circ\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       30
+      ],
+      "u": "",
+      "dica": "d (µm) ; θ (graus)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Luz natural de \\(200\\,\\mathrm{W/m^2}\\) atravessa dois polaroides cujos eixos fazem \\(30^\\circ\\) entre si. Qual a intensidade depois do primeiro? E depois do segundo?",
+     "r": "Depois do primeiro: \\(\\frac{200}{2}=100\\,\\mathrm{W/m^2}\\). Depois do segundo: \\(100\\cdot\\cos^2 30^\\circ=100\\cdot0{,}75=75\\,\\mathrm{W/m^2}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       100,
+       75
+      ],
+      "u": "W/m²",
+      "dica": "depois do 1º ; depois do 2º"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Num experimento de Young feito no ar, com luz de \\(600\\,\\mathrm{nm}\\), as franjas claras ficam a \\(3{,}0\\,\\mathrm{mm}\\) umas das outras. O aparato inteiro é mergulhado em água, de índice de refração \\(\\frac{4}{3}\\). Qual o comprimento de onda da luz na água, em nanômetros? Qual a nova distância entre as franjas, em milímetros?",
+     "r": "Na água a frequência é a mesma e a velocidade cai, então \\(\\lambda=\\frac{\\lambda_0}{n}=\\frac{600}{4/3}=450\\,\\mathrm{nm}\\). Como \\(\\Delta y\\propto\\lambda\\), com \\(L\\) e \\(d\\) iguais: \\(\\Delta y=\\frac{3{,}0}{4/3}=2{,}25\\,\\mathrm{mm}\\). As franjas ficam mais apertadas.",
+     "gab": {
+      "t": "num",
+      "v": [
+       450,
+       2.25
+      ],
+      "u": "",
+      "dica": "λ (nm) ; Δy (mm)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Luz natural de \\(160\\,\\mathrm{W/m^2}\\) incide em dois polaroides com eixos cruzados (\\(90^\\circ\\)). (a) Qual a intensidade que sai do conjunto? (b) Um terceiro polaroide é colocado entre os dois, com o eixo a \\(45^\\circ\\) do primeiro. Qual a intensidade que sai agora?",
+     "r": "(a) Depois do primeiro: \\(80\\,\\mathrm{W/m^2}\\). No segundo, \\(\\cos^2 90^\\circ=0\\): não sai nada. (b) Depois do primeiro: \\(80\\). No polaroide do meio: \\(80\\cdot\\cos^2 45^\\circ=40\\), agora polarizada a \\(45^\\circ\\). No último, o ângulo com a nova direção é \\(45^\\circ\\): \\(40\\cdot\\cos^2 45^\\circ=20\\,\\mathrm{W/m^2}\\). O polaroide do meio gira a direção de polarização e deixa parte da luz passar.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0,
+       20
+      ],
+      "u": "W/m²",
+      "dica": "(a) ; (b)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) As trilhas de um CD ficam a \\(1{,}6\\,\\mathrm{\\mu m}\\) umas das outras e fazem o disco funcionar como rede de difração. Um laser vermelho de \\(640\\,\\mathrm{nm}\\) incide perpendicularmente no disco. Qual o seno do ângulo do máximo de 1ª ordem? Qual a maior ordem de máximo que pode aparecer?",
+     "r": "\\(d=1600\\,\\mathrm{nm}\\). 1ª ordem: \\(\\operatorname{sen}\\theta=\\frac{\\lambda}{d}=\\frac{640}{1600}=0{,}4\\). Como o seno não passa de 1, \\(n\\le\\frac{d}{\\lambda}=\\frac{1600}{640}=2{,}5\\): a maior ordem é a 2ª, com \\(\\operatorname{sen}\\theta=0{,}8\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.4,
+       2
+      ],
+      "u": "",
+      "dica": "sen θ da 1ª ordem ; maior ordem"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Num experimento de Young, a luz vermelha é trocada por luz azul, sem mexer nas fendas nem na tela. As franjas de interferência:",
+     "alts": [
+      "ficam mais afastadas umas das outras",
+      "ficam mais próximas umas das outras",
+      "não mudam de posição",
+      "desaparecem",
+      "trocam de lugar: as claras viram escuras"
+     ],
+     "c": 1,
+     "com": "\\(\\Delta y=\\frac{\\lambda L}{d}\\): o azul tem \\(\\lambda\\) menor que o vermelho, e as franjas ficam mais juntas. A franja central continua clara, porque ali a diferença de caminho é zero para qualquer cor."
+    },
+    {
+     "q": "A luz pode ser polarizada e o som no ar não. Isso mostra que:",
+     "alts": [
+      "a luz é mais rápida que o som",
+      "a luz não precisa de meio para se propagar",
+      "a luz tem frequência maior que a do som",
+      "a luz é uma onda transversal, e o som no ar é longitudinal",
+      "a luz é formada por partículas"
+     ],
+     "c": 3,
+     "com": "Polarizar é selecionar uma direção de vibração perpendicular à propagação, o que só existe em ondas transversais. As alternativas A, B e C são verdadeiras, mas não têm relação com a polarização: é essa a pegadinha."
+    },
+    {
+     "q": "A difração de uma onda ao passar por uma fenda é mais acentuada quando:",
+     "alts": [
+      "a largura da fenda é comparável ao comprimento de onda ou menor que ele",
+      "a largura da fenda é muito maior que o comprimento de onda",
+      "a onda tem amplitude grande",
+      "a onda é longitudinal",
+      "a fenda está longe da fonte"
+     ],
+     "c": 0,
+     "com": "O que conta é a razão entre o comprimento de onda e o tamanho da abertura. Por isso o som, de comprimento de onda parecido com portas e janelas, contorna obstáculos, e a luz quase não."
+    },
+    {
+     "q": "Luz natural de intensidade \\(I_0\\) atravessa dois polaroides cujos eixos fazem \\(45^\\circ\\) entre si. A intensidade que sai do segundo é:",
+     "alts": [
+      "\\(I_0\\)",
+      "\\(\\frac{I_0}{2}\\)",
+      "\\(\\frac{I_0}{4}\\)",
+      "\\(\\frac{I_0}{8}\\)",
+      "zero"
+     ],
+     "c": 2,
+     "com": "O primeiro deixa passar \\(\\frac{I_0}{2}\\). No segundo, \\(\\cos^2 45^\\circ=\\frac{1}{2}\\): sai \\(\\frac{I_0}{4}\\). Quem esquece a perda no primeiro polaroide marca \\(\\frac{I_0}{2}\\)."
+    },
+    {
+     "q": "As faixas coloridas que aparecem numa bolha de sabão iluminada por luz branca se devem principalmente à:",
+     "alts": [
+      "dispersão da luz, como num prisma",
+      "polarização da luz pela película",
+      "absorção de algumas cores pelo sabão",
+      "difração da luz nas bordas da bolha",
+      "interferência entre a luz refletida nas duas faces da película"
+     ],
+     "c": 4,
+     "com": "As duas reflexões, na face de fora e na de dentro, se somam com uma diferença de caminho que depende da espessura: algumas cores se reforçam e outras se cancelam. O sabão é incolor, e não há prisma nenhum ali."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Princípio de Huygens",
+     "v": "Cada ponto de uma frente de onda funciona como fonte de ondas secundárias; a nova frente tangencia todas elas."
+    },
+    {
+     "f": "Condição de interferência construtiva e destrutiva (fontes em fase)",
+     "v": "Construtiva: \\(\\Delta=n\\lambda\\). Destrutiva: \\(\\Delta=\\left(n+\\frac{1}{2}\\right)\\lambda\\)."
+    },
+    {
+     "f": "Distância entre franjas no experimento de Young",
+     "v": "\\(\\Delta y=\\frac{\\lambda L}{d}\\): \\(d\\) entre as fendas, \\(L\\) até a tela."
+    },
+    {
+     "f": "Quando a difração é perceptível?",
+     "v": "Quando a abertura ou o obstáculo tem tamanho comparável ao comprimento de onda."
+    },
+    {
+     "f": "Lei de Malus",
+     "v": "\\(I=I_1\\cos^2\\theta\\). Luz natural perde metade no primeiro polaroide."
+    }
+   ],
+   "figs": [
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"ygk\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"ygo\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#D99A1E\"/></marker></defs><line x1=\"30\" y1=\"62\" x2=\"30\" y2=\"238\" stroke=\"#3D2A9E\" stroke-width=\"1.2\"/><line x1=\"52\" y1=\"62\" x2=\"52\" y2=\"238\" stroke=\"#3D2A9E\" stroke-width=\"1.2\"/><line x1=\"74\" y1=\"62\" x2=\"74\" y2=\"238\" stroke=\"#3D2A9E\" stroke-width=\"1.2\"/><line x1=\"96\" y1=\"62\" x2=\"96\" y2=\"238\" stroke=\"#3D2A9E\" stroke-width=\"1.2\"/><line x1=\"30\" y1=\"48\" x2=\"100\" y2=\"48\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#ygk)\"/><text x=\"63.0\" y=\"262.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">luz de um só λ</text><line x1=\"150\" y1=\"40\" x2=\"150\" y2=\"124\" stroke=\"#1B1726\" stroke-width=\"4\"/><line x1=\"150\" y1=\"136\" x2=\"150\" y2=\"164\" stroke=\"#1B1726\" stroke-width=\"4\"/><line x1=\"150\" y1=\"176\" x2=\"150\" y2=\"260\" stroke=\"#1B1726\" stroke-width=\"4\"/><text x=\"150.0\" y=\"28.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">fendas</text><text x=\"470.0\" y=\"28.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">tela</text><text x=\"532.0\" y=\"28.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">intensidade</text><line x1=\"138\" y1=\"131\" x2=\"138\" y2=\"169\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-start=\"url(#ygk)\" marker-end=\"url(#ygk)\"/><text x=\"129.0\" y=\"155.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">d</text><line x1=\"150\" y1=\"150\" x2=\"470\" y2=\"150\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"150\" y1=\"130\" x2=\"470\" y2=\"90\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"170\" x2=\"470\" y2=\"90\" stroke=\"#8762F3\" stroke-width=\"1.5\"/><line x1=\"470\" y1=\"40\" x2=\"470\" y2=\"260\" stroke=\"#1B1726\" stroke-width=\"2\"/><rect x=\"465\" y=\"82\" width=\"10\" height=\"16\" fill=\"#D99A1E\"/><rect x=\"465\" y=\"142\" width=\"10\" height=\"16\" fill=\"#D99A1E\"/><rect x=\"465\" y=\"202\" width=\"10\" height=\"16\" fill=\"#D99A1E\"/><text x=\"458.0\" y=\"84.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">P</text><text x=\"458.0\" y=\"168.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">O</text><path d=\"M521.0 45.0 L518.0 46.0 L515.0 47.0 L512.0 48.0 L509.2 49.0 L506.5 50.0 L504.0 51.0 L501.6 52.0 L499.4 53.0 L497.5 54.0 L495.9 55.0 L494.5 56.0 L493.4 57.0 L492.6 58.0 L492.2 59.0 L492.0 60.0 L492.2 61.0 L492.6 62.0 L493.4 63.0 L494.5 64.0 L495.9 65.0 L497.5 66.0 L499.4 67.0 L501.6 68.0 L504.0 69.0 L506.5 70.0 L509.2 71.0 L512.0 72.0 L515.0 73.0 L518.0 74.0 L521.0 75.0 L524.0 76.0 L527.0 77.0 L530.0 78.0 L532.8 79.0 L535.5 80.0 L538.0 81.0 L540.4 82.0 L542.6 83.0 L544.5 84.0 L546.1 85.0 L547.5 86.0 L548.6 87.0 L549.4 88.0 L549.8 89.0 L550.0 90.0 L549.8 91.0 L549.4 92.0 L548.6 93.0 L547.5 94.0 L546.1 95.0 L544.5 96.0 L542.6 97.0 L540.4 98.0 L538.0 99.0 L535.5 100.0 L532.8 101.0 L530.0 102.0 L527.0 103.0 L524.0 104.0 L521.0 105.0 L518.0 106.0 L515.0 107.0 L512.0 108.0 L509.2 109.0 L506.5 110.0 L504.0 111.0 L501.6 112.0 L499.4 113.0 L497.5 114.0 L495.9 115.0 L494.5 116.0 L493.4 117.0 L492.6 118.0 L492.2 119.0 L492.0 120.0 L492.2 121.0 L492.6 122.0 L493.4 123.0 L494.5 124.0 L495.9 125.0 L497.5 126.0 L499.4 127.0 L501.6 128.0 L504.0 129.0 L506.5 130.0 L509.2 131.0 L512.0 132.0 L515.0 133.0 L518.0 134.0 L521.0 135.0 L524.0 136.0 L527.0 137.0 L530.0 138.0 L532.8 139.0 L535.5 140.0 L538.0 141.0 L540.4 142.0 L542.6 143.0 L544.5 144.0 L546.1 145.0 L547.5 146.0 L548.6 147.0 L549.4 148.0 L549.8 149.0 L550.0 150.0 L549.8 151.0 L549.4 152.0 L548.6 153.0 L547.5 154.0 L546.1 155.0 L544.5 156.0 L542.6 157.0 L540.4 158.0 L538.0 159.0 L535.5 160.0 L532.8 161.0 L530.0 162.0 L527.0 163.0 L524.0 164.0 L521.0 165.0 L518.0 166.0 L515.0 167.0 L512.0 168.0 L509.2 169.0 L506.5 170.0 L504.0 171.0 L501.6 172.0 L499.4 173.0 L497.5 174.0 L495.9 175.0 L494.5 176.0 L493.4 177.0 L492.6 178.0 L492.2 179.0 L492.0 180.0 L492.2 181.0 L492.6 182.0 L493.4 183.0 L494.5 184.0 L495.9 185.0 L497.5 186.0 L499.4 187.0 L501.6 188.0 L504.0 189.0 L506.5 190.0 L509.2 191.0 L512.0 192.0 L515.0 193.0 L518.0 194.0 L521.0 195.0 L524.0 196.0 L527.0 197.0 L530.0 198.0 L532.8 199.0 L535.5 200.0 L538.0 201.0 L540.4 202.0 L542.6 203.0 L544.5 204.0 L546.1 205.0 L547.5 206.0 L548.6 207.0 L549.4 208.0 L549.8 209.0 L550.0 210.0 L549.8 211.0 L549.4 212.0 L548.6 213.0 L547.5 214.0 L546.1 215.0 L544.5 216.0 L542.6 217.0 L540.4 218.0 L538.0 219.0 L535.5 220.0 L532.8 221.0 L530.0 222.0 L527.0 223.0 L524.0 224.0 L521.0 225.0 L518.0 226.0 L515.0 227.0 L512.0 228.0 L509.2 229.0 L506.5 230.0 L504.0 231.0 L501.6 232.0 L499.4 233.0 L497.5 234.0 L495.9 235.0 L494.5 236.0 L493.4 237.0 L492.6 238.0 L492.2 239.0 L492.0 240.0 L492.2 241.0 L492.6 242.0 L493.4 243.0 L494.5 244.0 L495.9 245.0 L497.5 246.0 L499.4 247.0 L501.6 248.0 L504.0 249.0 L506.5 250.0 L509.2 251.0 L512.0 252.0 L515.0 253.0 L518.0 254.0 L521.0 255.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\"/><line x1=\"492\" y1=\"45\" x2=\"492\" y2=\"255\" stroke=\"#9A96A3\" stroke-width=\"1\"/><line x1=\"575\" y1=\"92\" x2=\"575\" y2=\"148\" stroke=\"#D99A1E\" stroke-width=\"1.5\" marker-start=\"url(#ygo)\" marker-end=\"url(#ygo)\"/><text x=\"584.0\" y=\"125.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">Δy</text><line x1=\"152\" y1=\"275\" x2=\"468\" y2=\"275\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-start=\"url(#ygk)\" marker-end=\"url(#ygk)\"/><text x=\"310.0\" y=\"293.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">L</text></svg>",
+     "leg": "Experimento de Young: os dois caminhos até P diferem de um comprimento de onda, e ali há franja clara; as franjas claras se repetem a cada Δy = λL/d."
+    },
+    {
+     "s": 4,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mlk\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker></defs><line x1=\"80\" y1=\"240\" x2=\"610\" y2=\"240\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#mlk)\"/><line x1=\"80\" y1=\"240\" x2=\"80\" y2=\"36\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#mlk)\"/><text x=\"70.0\" y=\"40.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">I / I₁</text><text x=\"70.0\" y=\"65.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">1</text><text x=\"70.0\" y=\"155.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">0,5</text><text x=\"70.0\" y=\"245.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">0</text><line x1=\"80\" y1=\"150.0\" x2=\"580\" y2=\"150.0\" stroke=\"#3D2A9E\" stroke-width=\"1\" stroke-dasharray=\"4 4\" opacity=\"0.6\"/><line x1=\"80.0\" y1=\"240\" x2=\"80.0\" y2=\"246\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><text x=\"80.0\" y=\"262.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">0°</text><line x1=\"205.0\" y1=\"240\" x2=\"205.0\" y2=\"246\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><text x=\"205.0\" y=\"262.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">45°</text><line x1=\"330.0\" y1=\"240\" x2=\"330.0\" y2=\"246\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><text x=\"330.0\" y=\"262.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">90°</text><line x1=\"455.0\" y1=\"240\" x2=\"455.0\" y2=\"246\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><text x=\"455.0\" y=\"262.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">135°</text><line x1=\"580.0\" y1=\"240\" x2=\"580.0\" y2=\"246\" stroke=\"#1B1726\" stroke-width=\"1.2\"/><text x=\"580.0\" y=\"262.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">180°</text><path d=\"M80.0 60.0 L82.8 60.1 L85.6 60.2 L88.3 60.5 L91.1 60.9 L93.9 61.4 L96.7 62.0 L99.4 62.7 L102.2 63.5 L105.0 64.4 L107.8 65.4 L110.6 66.6 L113.3 67.8 L116.1 69.1 L118.9 70.5 L121.7 72.1 L124.4 73.7 L127.2 75.4 L130.0 77.2 L132.8 79.1 L135.6 81.1 L138.3 83.1 L141.1 85.3 L143.9 87.5 L146.7 89.8 L149.4 92.1 L152.2 94.6 L155.0 97.1 L157.8 99.7 L160.6 102.3 L163.3 105.0 L166.1 107.7 L168.9 110.5 L171.7 113.4 L174.4 116.3 L177.2 119.2 L180.0 122.2 L182.8 125.2 L185.6 128.2 L188.3 131.3 L191.1 134.4 L193.9 137.5 L196.7 140.6 L199.4 143.7 L202.2 146.9 L205.0 150.0 L207.8 153.1 L210.6 156.3 L213.3 159.4 L216.1 162.5 L218.9 165.6 L221.7 168.7 L224.4 171.8 L227.2 174.8 L230.0 177.8 L232.8 180.8 L235.6 183.7 L238.3 186.6 L241.1 189.5 L243.9 192.3 L246.7 195.0 L249.4 197.7 L252.2 200.3 L255.0 202.9 L257.8 205.4 L260.6 207.9 L263.3 210.2 L266.1 212.5 L268.9 214.7 L271.7 216.9 L274.4 218.9 L277.2 220.9 L280.0 222.8 L282.8 224.6 L285.6 226.3 L288.3 227.9 L291.1 229.5 L293.9 230.9 L296.7 232.2 L299.4 233.4 L302.2 234.6 L305.0 235.6 L307.8 236.5 L310.6 237.3 L313.3 238.0 L316.1 238.6 L318.9 239.1 L321.7 239.5 L324.4 239.8 L327.2 239.9 L330.0 240.0 L332.8 239.9 L335.6 239.8 L338.3 239.5 L341.1 239.1 L343.9 238.6 L346.7 238.0 L349.4 237.3 L352.2 236.5 L355.0 235.6 L357.8 234.6 L360.6 233.4 L363.3 232.2 L366.1 230.9 L368.9 229.5 L371.7 227.9 L374.4 226.3 L377.2 224.6 L380.0 222.8 L382.8 220.9 L385.6 218.9 L388.3 216.9 L391.1 214.7 L393.9 212.5 L396.7 210.2 L399.4 207.9 L402.2 205.4 L405.0 202.9 L407.8 200.3 L410.6 197.7 L413.3 195.0 L416.1 192.3 L418.9 189.5 L421.7 186.6 L424.4 183.7 L427.2 180.8 L430.0 177.8 L432.8 174.8 L435.6 171.8 L438.3 168.7 L441.1 165.6 L443.9 162.5 L446.7 159.4 L449.4 156.3 L452.2 153.1 L455.0 150.0 L457.8 146.9 L460.6 143.7 L463.3 140.6 L466.1 137.5 L468.9 134.4 L471.7 131.3 L474.4 128.2 L477.2 125.2 L480.0 122.2 L482.8 119.2 L485.6 116.3 L488.3 113.4 L491.1 110.5 L493.9 107.7 L496.7 105.0 L499.4 102.3 L502.2 99.7 L505.0 97.1 L507.8 94.6 L510.6 92.1 L513.3 89.8 L516.1 87.5 L518.9 85.3 L521.7 83.1 L524.4 81.1 L527.2 79.1 L530.0 77.2 L532.8 75.4 L535.6 73.7 L538.3 72.1 L541.1 70.5 L543.9 69.1 L546.7 67.8 L549.4 66.6 L552.2 65.4 L555.0 64.4 L557.8 63.5 L560.6 62.7 L563.3 62.0 L566.1 61.4 L568.9 60.9 L571.7 60.5 L574.4 60.2 L577.2 60.1 L580.0 60.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\"/><circle cx=\"205.0\" cy=\"150.0\" r=\"5\" fill=\"#D99A1E\"/><circle cx=\"246.7\" cy=\"195.0\" r=\"5\" fill=\"#D99A1E\"/><circle cx=\"330.0\" cy=\"240.0\" r=\"5\" fill=\"#D99A1E\"/><text x=\"217.0\" y=\"144.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">45°: passa metade</text><text x=\"258.7\" y=\"191.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">60°: passa um quarto</text><text x=\"330.0\" y=\"282.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">90°: eixos cruzados, não passa nada</text><text x=\"606.0\" y=\"228.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">θ</text></svg>",
+     "leg": "Lei de Malus: fração da luz polarizada que atravessa um polaroide em função do ângulo entre o eixo dele e a direção de polarização."
+    }
+   ],
+   "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulos de ondas e de interferência de ondas (difração, polarização e experiência de Young).",
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 2, Moderna, capítulos de ondas e de interferência de ondas (princípio de Huygens, difração, polarização e experiência de Young)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Helou, R. D.; Gualter, J. B.; Newton, V. B. Tópicos de Física, vol. 2, Saraiva, parte de Ondulatória, capítulos de fenômenos ondulatórios (interferência, difração e polarização)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Hewitt, P. G. Física Conceitual, Bookman, capítulo sobre ondas luminosas (princípio de Huygens, difração, interferência em películas finas e polarização)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 4, LTC, capítulos de interferência e de difração, e a seção de polarização no capítulo de ondas eletromagnéticas (para aprofundar)"
+    }
+   ],
+   "video": "",
+   "missao": {
+    "gancho": {
+     "h": "De onde vêm as cores da bolha?",
+     "p": "Água com sabão é transparente, sem cor nenhuma. Mesmo assim, a bolha de sabão mostra faixas coloridas que escorrem e mudam o tempo todo.",
+     "palpite": {
+      "q": "De onde vêm essas cores?",
+      "alts": [
+       "De corantes do sabão",
+       "Da luz refletida nas duas faces da película, que se reforça ou se cancela",
+       "Do ar preso dentro da bolha",
+       "Do reflexo dos objetos coloridos em volta"
+      ],
+      "c": 1,
+      "rev": "É interferência. Parte da luz reflete na face de fora da película e parte na face de dentro. As duas partes se somam com uma diferença de caminho que depende da espessura: algumas cores saem reforçadas, outras canceladas. Como a espessura muda de ponto para ponto, as cores formam faixas."
+     }
+    },
+    "sabia": "As trilhas de um CD ficam a 1,6 micrômetro umas das outras e funcionam como uma rede de difração: é por isso que o disco mostra um arco-íris.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "vf",
+      "q": "Pelo princípio de Huygens, cada ponto de uma frente de onda funciona como fonte de novas ondas.",
+      "v": true,
+      "com": "A nova frente de onda é a superfície que tangencia todas essas ondas secundárias."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "Duas fontes em fase. Num ponto, a diferença de caminho é de \\(2{,}5\\lambda\\). A interferência ali é…",
+      "alts": [
+       "construtiva",
+       "destrutiva",
+       "nem uma nem outra"
+      ],
+      "c": 1,
+      "com": "Inteiro mais meio comprimento de onda: crista chega com vale, e as ondas se cancelam."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Young com \\(\\lambda = 500\\,\\mathrm{nm}\\), tela a 2 m e fendas a 1 mm uma da outra. Qual a distância entre franjas claras vizinhas, em milímetros?",
+      "r": 1,
+      "un": "mm",
+      "com": "\\(\\Delta y = \\frac{\\lambda L}{d} = \\frac{5 \\cdot 10^{-7} \\cdot 2}{10^{-3}} = 10^{-3}\\,\\mathrm{m} = 1\\,\\mathrm{mm}\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "A difração da luz numa fenda fica mais visível quando a fenda…",
+      "alts": [
+       "é bem larga",
+       "tem largura parecida com o comprimento de onda",
+       "está muito iluminada"
+      ],
+      "c": 1,
+      "com": "A onda abre mais quando a abertura é comparável a \\(\\lambda\\). Para a luz, isso pede fendas muito estreitas."
+     },
+     {
+      "apos": 4,
+      "tipo": "numero",
+      "q": "Luz polarizada de \\(80\\,\\mathrm{W/m^2}\\) passa por um polaroide a \\(60^\\circ\\) da direção de polarização. Quanto sai, em W/m²?",
+      "r": 20,
+      "un": "W/m²",
+      "com": "Lei de Malus: \\(80 \\cdot \\cos^2 60^\\circ = 80 \\cdot 0{,}25 = 20\\,\\mathrm{W/m^2}\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "angulo",
+      "cfg": {
+       "trig": true,
+       "alvo": 60,
+       "max": 90
+      },
+      "missao": "Pela lei de Malus, passa a fração \\(\\cos^2\\theta\\) da luz polarizada. Gire o polaroide até passar só um quarto da luz.",
+      "dica": "Um quarto é \\(0{,}5^2\\): procure o ângulo com cosseno 0,5.",
+      "fim": "\\(\\cos 60^\\circ = 0{,}5\\) e \\(0{,}5^2 = 0{,}25\\): a \\(60^\\circ\\) passa um quarto. A \\(90^\\circ\\) não passaria nada."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 10,
+       "passo": 0.5,
+       "marcas": 1,
+       "alvo": 3,
+       "ini": 0,
+       "un": " mm"
+      },
+      "missao": "Young com \\(\\lambda = 600\\,\\mathrm{nm}\\), tela a 2 m e fendas a 0,4 mm uma da outra. Leve o ponto até a distância entre as franjas.",
+      "dica": "\\(\\Delta y = \\frac{\\lambda L}{d}\\), com tudo em metros.",
+      "fim": "\\(\\frac{6 \\cdot 10^{-7} \\cdot 2}{4 \\cdot 10^{-4}} = 3 \\cdot 10^{-3}\\,\\mathrm{m} = 3\\,\\mathrm{mm}\\): dá para medir com régua algo que depende de um comprimento de onda invisível."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "vf",
+      "q": "O som no ar pode ser polarizado, como a luz.",
+      "v": false,
+      "com": "Só ondas transversais se polarizam. O som no ar é longitudinal."
+     },
+     {
+      "tipo": "escolha",
+      "q": "No experimento de Young, aproximar as duas fendas uma da outra deixa as franjas…",
+      "alts": [
+       "mais juntas",
+       "mais afastadas",
+       "do mesmo jeito"
+      ],
+      "c": 1,
+      "com": "\\(\\Delta y = \\frac{\\lambda L}{d}\\): \\(d\\) menor, franjas mais largas."
+     },
+     {
+      "tipo": "numero",
+      "q": "Luz natural de \\(100\\,\\mathrm{W/m^2}\\) atravessa um polaroide. Quanto sai, em W/m²?",
+      "r": 50,
+      "un": "W/m²",
+      "com": "A luz natural perde metade da intensidade no primeiro polaroide, em qualquer orientação."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada fenômeno a um exemplo.",
+      "pares": [
+       [
+        "Interferência",
+        "cores da bolha de sabão"
+       ],
+       [
+        "Difração",
+        "luz que abre em leque ao passar por uma fenda fina"
+       ],
+       [
+        "Polarização",
+        "óculos que cortam o reflexo do asfalto"
+       ]
+      ],
+      "com": "Os três só acontecem com ondas. A polarização, só com ondas transversais."
+     },
+     {
+      "tipo": "numero",
+      "q": "Num experimento de Young as franjas estão a 1,2 mm umas das outras. A tela é levada para o dobro da distância. Qual a nova separação, em mm?",
+      "r": 2.4,
+      "un": "mm",
+      "com": "\\(\\Delta y \\propto L\\): dobrar a distância até a tela dobra a separação das franjas."
+     },
+     {
+      "tipo": "estima",
+      "q": "Luz polarizada atravessa um polaroide a \\(45^\\circ\\) da direção de polarização. Que porcentagem da intensidade passa?",
+      "min": 0,
+      "max": 100,
+      "passo": 5,
+      "r": 50,
+      "tol": 5,
+      "un": "%",
+      "com": "\\(\\cos^2 45^\\circ = 0{,}5\\): passa metade."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "vf",
+     "q": "A luz pode ser polarizada porque é uma onda transversal.",
+     "v": true,
+     "com": "Polarizar é escolher uma direção de vibração perpendicular à propagação. Ondas longitudinais, como o som, não têm essa escolha."
+    },
+    {
+     "tipo": "pares",
+     "q": "Experimento de Young: ligue cada símbolo ao que ele mede.",
+     "pares": [
+      [
+       "\\(d\\)",
+       "distância entre as fendas"
+      ],
+      [
+       "\\(L\\)",
+       "distância das fendas à tela"
+      ],
+      [
+       "\\(\\Delta y\\)",
+       "distância entre franjas claras vizinhas"
+      ],
+      [
+       "\\(\\lambda\\)",
+       "comprimento de onda da luz"
+      ]
+     ],
+     "com": "\\(\\Delta y = \\frac{\\lambda L}{d}\\). Trocar \\(d\\) por \\(L\\) é o erro mais comum."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte a distância entre franjas no experimento de Young.",
+     "tiles": [
+      "\\(\\Delta y\\)",
+      "=",
+      "\\(\\lambda L\\)",
+      "/",
+      "\\(d\\)",
+      "\\(\\lambda d\\)",
+      "\\(L\\)"
+     ],
+     "r": [
+      "\\(\\Delta y\\)",
+      "=",
+      "\\(\\lambda L\\)",
+      "/",
+      "\\(d\\)"
+     ],
+     "com": "\\(\\Delta y = \\frac{\\lambda L}{d}\\): cresce com o comprimento de onda e com a distância até a tela, diminui com a distância entre as fendas."
+    },
+    {
+     "tipo": "numero",
+     "q": "Young com \\(\\lambda = 400\\,\\mathrm{nm}\\), tela a 1 m e fendas a 0,2 mm. Qual a distância entre franjas, em mm?",
+     "r": 2,
+     "un": "mm",
+     "com": "\\(\\Delta y = \\frac{4 \\cdot 10^{-7} \\cdot 1}{2 \\cdot 10^{-4}} = 2 \\cdot 10^{-3}\\,\\mathrm{m} = 2\\,\\mathrm{mm}\\)."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Luz natural de \\(120\\,\\mathrm{W/m^2}\\) atravessa dois polaroides com eixos a \\(60^\\circ\\).",
+     "txt": "Depois do primeiro sobram [] W/m². Depois do segundo, [] W/m².",
+     "tiles": [
+      "60",
+      "15",
+      "30",
+      "120",
+      "90"
+     ],
+     "r": [
+      "60",
+      "15"
+     ],
+     "com": "O primeiro corta metade: 60. No segundo, \\(60 \\cdot \\cos^2 60^\\circ = 60 \\cdot 0{,}25 = 15\\,\\mathrm{W/m^2}\\)."
+    },
+    {
+     "tipo": "escolha",
+     "q": "Fontes em fase, \\(\\lambda = 500\\,\\mathrm{nm}\\). Qual diferença de caminho dá um ponto escuro?",
+     "alts": [
+      "500 nm",
+      "750 nm",
+      "1000 nm",
+      "1500 nm"
+     ],
+     "c": 1,
+     "com": "\\(\\frac{750}{500} = 1{,}5\\): inteiro mais meio, interferência destrutiva. As outras dão 1, 2 e 3 ondas inteiras, pontos claros."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Mesmas fendas e mesma tela: ordene as cores da menor para a maior distância entre franjas.",
+     "itens": [
+      "violeta",
+      "verde",
+      "amarelo",
+      "vermelho"
+     ],
+     "com": "\\(\\Delta y \\propto \\lambda\\), e o comprimento de onda cresce do violeta para o vermelho."
+    },
+    {
+     "tipo": "reta",
+     "q": "Uma rede de difração tem 500 linhas por milímetro. Leve o ponto até a distância entre linhas vizinhas, em micrômetros.",
+     "min": 0,
+     "max": 5,
+     "passo": 0.5,
+     "marcas": 1,
+     "r": 2,
+     "com": "\\(d = \\frac{1\\,\\mathrm{mm}}{500} = 0{,}002\\,\\mathrm{mm} = 2\\,\\mathrm{\\mu m}\\)."
+    },
+    {
+     "tipo": "widget",
+     "w": "angulo",
+     "cfg": {
+      "trig": true,
+      "alvo": 90,
+      "max": 180
+     },
+     "q": "Passa a fração \\(\\cos^2\\theta\\) da luz polarizada. Gire o polaroide até não passar luz nenhuma.",
+     "resp": "90°: eixos cruzados",
+     "com": "\\(\\cos 90^\\circ = 0\\): com o eixo perpendicular à polarização, a lei de Malus dá intensidade zero."
+    }
+   ]
   }
  ]
 }

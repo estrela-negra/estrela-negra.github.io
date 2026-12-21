@@ -4379,6 +4379,659 @@
      "com": "O tempo depende só da velocidade que atravessa: \\(80 \\div 4 = 20\\,\\mathrm{s}\\). A correnteza não muda esse tempo, só arrasta: \\(3 \\times 20 = 60\\,\\mathrm{m}\\)."
     }
    ]
+  },
+  {
+   "id": 161,
+   "t": "Movimento circular uniforme e transmissão de movimento",
+   "tema": "Cinemática",
+   "min": 30,
+   "intro": "Ventilador, máquina de lavar, ponteiro de relógio, roda de bicicleta: boa parte das máquinas do dia a dia gira. Você já conheceu o movimento circular junto dos lançamentos. Aqui ele ganha um conteúdo só dele, com as ferramentas que o vestibular cobra: rpm e hertz, velocidade angular, função horária, encontros em pista circular e transmissão por correia, eixo e engrenagens.",
+   "secoes": [
+    {
+     "h": "Período e frequência: o ritmo de quem gira",
+     "p": [
+      "Um ventilador de teto, o tambor da máquina de lavar e o ponteiro dos segundos têm algo em comum: repetem a mesma volta, sempre no mesmo ritmo. Movimento que se repete assim é <b>periódico</b>. Para descrever o ritmo, você pode fazer duas perguntas. Quanto tempo dura uma volta? Quantas voltas cabem em um segundo?",
+      "A primeira resposta é o <b>período</b> \\(T\\), medido em segundos. A segunda é a <b>frequência</b> \\(f\\): o número de voltas \\(n\\) dividido pelo tempo gasto, \\(f = n/\\Delta t\\). Se uma volta leva \\(T\\), então \\(f = 1/T\\). A unidade é o hertz: 1 Hz é uma volta por segundo. Período grande quer dizer giro lento e frequência pequena. As duas grandezas dizem a mesma coisa de jeitos opostos.",
+      "Motores e máquinas costumam informar <b>rotações por minuto</b> (rpm). Como um minuto tem 60 s, a conversão é uma divisão: \\(f_{\\mathrm{Hz}} = f_{\\mathrm{rpm}}/60\\). Um motor a 900 rpm faz \\(900/60 = 15\\) voltas por segundo, ou 15 Hz, e cada volta dura \\(1/15 \\approx 0{,}067\\,\\mathrm{s}\\). Para voltar, multiplique por 60: 2 Hz são 120 rpm.",
+      "O cuidado aqui é com a unidade do período. O ponteiro dos minutos leva 1 h para dar a volta, mas na fórmula entra \\(T = 3600\\,\\mathrm{s}\\). O ponteiro das horas leva 12 h, e não 24 h."
+     ]
+    },
+    {
+     "h": "Velocidade angular e velocidade linear",
+     "p": [
+      "Duas crianças num carrossel, uma na borda e outra perto do centro, completam a volta juntas. Elas giram o mesmo ângulo no mesmo tempo, mas a da borda percorre um caminho bem maior. Por isso o movimento circular tem duas velocidades: uma conta o ângulo, a outra conta a distância.",
+      "O ângulo se mede em <b>radianos</b>: é o comprimento do arco dividido pelo raio, \\(\\Delta\\varphi = \\Delta s/R\\). Numa volta inteira o arco é \\(2\\pi R\\), então o ângulo é \\(2\\pi\\,\\mathrm{rad}\\). Meia-volta vale \\(\\pi\\,\\mathrm{rad}\\), ou 180°. A <b>velocidade angular</b> é o ângulo varrido por unidade de tempo, \\(\\omega = \\Delta\\varphi/\\Delta t\\), em rad/s. Em uma volta, o ângulo é \\(2\\pi\\) e o tempo é \\(T\\): \\(\\omega = 2\\pi/T = 2\\pi f\\).",
+      "A ligação com a velocidade comum, chamada aqui de <b>linear</b> ou escalar, sai em dois passos. Da definição de radiano, \\(\\Delta s = \\Delta\\varphi \\cdot R\\). Dividindo os dois lados por \\(\\Delta t\\), o lado esquerdo vira \\(v\\) e o direito vira \\(\\omega R\\). Logo \\(v = \\omega R\\). Um disco a 2 Hz, com \\(\\pi = 3\\), tem \\(\\omega = 2 \\cdot 3 \\cdot 2 = 12\\,\\mathrm{rad/s}\\). Um ponto a 10 cm do centro anda a \\(12 \\cdot 0{,}10 = 1{,}2\\,\\mathrm{m/s}\\). Um ponto a 20 cm anda a \\(2{,}4\\,\\mathrm{m/s}\\).",
+      "Daí a regra mais útil do conteúdo: todos os pontos de um mesmo corpo rígido que gira têm a <b>mesma</b> \\(\\omega\\), o mesmo período e a mesma frequência. A velocidade linear é que muda, e muda na proporção do raio. Dobrou a distância ao eixo, dobrou \\(v\\)."
+     ]
+    },
+    {
+     "h": "Aceleração centrípeta e função horária angular",
+     "p": [
+      "No MCU o módulo da velocidade não muda, mas a direção muda sem parar. Mudança de velocidade pede aceleração: é a <b>aceleração centrípeta</b>, que aponta para o centro e vale \\(a_c = v^2/R\\). Trocando \\(v\\) por \\(\\omega R\\), aparece uma segunda forma: \\(a_c = \\omega^2 R\\). Neste conteúdo ela entra só como grandeza do movimento. A força que a produz é assunto da Dinâmica.",
+      "Ter as duas formas evita uma confusão clássica. Afinal, \\(a_c\\) aumenta ou diminui com o raio? Depende do que fica igual. Para pontos com a <b>mesma velocidade linear</b>, como as bordas de duas polias ligadas por correia, use \\(v^2/R\\): raio maior, aceleração menor. Para pontos com a <b>mesma velocidade angular</b>, como dois pontos do mesmo disco, use \\(\\omega^2 R\\): raio maior, aceleração maior.",
+      "A posição no MCU também tem função horária. No movimento uniforme você escreveu \\(s = s_0 + vt\\). Dividindo tudo pelo raio, cada termo vira um ângulo: \\(\\varphi = \\varphi_0 + \\omega t\\). É a mesma reta, agora em radianos. Em \\(\\varphi = \\dfrac{\\pi}{3} + \\dfrac{\\pi}{6}t\\) (SI), o móvel parte do ângulo \\(\\pi/3\\,\\mathrm{rad}\\) e gira a \\(\\pi/6\\,\\mathrm{rad/s}\\). O período é \\(T = 2\\pi/\\omega = 12\\,\\mathrm{s}\\). Em \\(t = 4\\,\\mathrm{s}\\), \\(\\varphi = \\pi/3 + 2\\pi/3 = \\pi\\,\\mathrm{rad}\\): ele está do lado oposto à origem dos ângulos.",
+      "Para contar voltas, divida o ângulo girado por \\(2\\pi\\), ou faça direto \\(n = f \\cdot \\Delta t\\)."
+     ]
+    },
+    {
+     "h": "Encontros em pista circular",
+     "p": [
+      "Dois corredores numa pista circular formam o mesmo problema de encontro do movimento uniforme, com uma diferença: a pista fecha. Se partem juntos e no mesmo sentido, o mais rápido abre vantagem aos poucos. Eles voltam a ficar lado a lado quando essa vantagem completa <b>uma volta inteira</b>.",
+      "Em ângulos, a vantagem cresce no ritmo \\(\\omega_A - \\omega_B\\). O reencontro acontece quando \\((\\omega_A - \\omega_B)\\,t = 2\\pi\\). Trocando cada \\(\\omega\\) por \\(2\\pi/T\\) e cortando o \\(2\\pi\\), fica uma forma fácil de usar: \\(\\dfrac{1}{t} = \\dfrac{1}{T_A} - \\dfrac{1}{T_B}\\). Se o enunciado der velocidades lineares e o comprimento \\(C\\) da pista, o raciocínio é igual: \\((v_A - v_B)\\,t = C\\).",
+      "Em <b>sentidos opostos</b>, os dois se aproximam, e os ângulos percorridos se somam até fechar a volta: \\((\\omega_A + \\omega_B)\\,t = 2\\pi\\), ou \\(\\dfrac{1}{t} = \\dfrac{1}{T_A} + \\dfrac{1}{T_B}\\). Com períodos de 20 s e 25 s, o reencontro no mesmo sentido leva \\(1/(1/20 - 1/25) = 100\\,\\mathrm{s}\\): um deu 5 voltas e o outro, 4. Em sentidos opostos, bastam \\(100/9 \\approx 11{,}1\\,\\mathrm{s}\\).",
+      "Os ponteiros de um relógio são dois móveis no mesmo sentido, com períodos de 1 h e 12 h. E quando os móveis partem de pontos diferentes, o primeiro encontro não pede uma volta inteira de vantagem: basta tirar a diferença angular que existia na largada."
+     ]
+    },
+    {
+     "h": "Transmissão de movimento: correia, eixo e engrenagens",
+     "p": [
+      "Motor nenhum trabalha sozinho: a rotação passa de uma peça para outra até chegar onde é útil. Em qualquer sistema de transmissão, a pergunta que resolve é sempre a mesma: <b>o que essas duas peças têm de igual?</b>",
+      "<b>Correia ou corrente.</b> Se a correia não escorrega, cada pedaço dela anda junto com a borda das duas polias. As bordas têm a mesma velocidade linear: \\(\\omega_A R_A = \\omega_B R_B\\), ou \\(f_A R_A = f_B R_B\\). Frequência e raio são inversamente proporcionais, e a polia menor gira mais rápido. As duas giram no mesmo sentido.",
+      "<b>Engrenagens encostadas.</b> Os dentes em contato também têm a mesma velocidade. Como os dentes de um par têm o mesmo tamanho, o número de dentes \\(N\\) é proporcional ao raio, e a relação vira \\(f_A N_A = f_B N_B\\). A diferença é o sentido: uma gira no horário e a outra, no anti-horário.",
+      "<b>Mesmo eixo.</b> Peças presas ao mesmo eixo formam um corpo só: mesma \\(\\omega\\), mesma frequência. A velocidade da borda é proporcional ao raio.",
+      "A bicicleta junta os três casos em sequência. Pedal e coroa: mesmo eixo. Coroa e catraca: corrente. Catraca e roda traseira: mesmo eixo. Então \\(f_{\\text{roda}} = f_{\\text{pedal}} \\cdot \\dfrac{N_{\\text{coroa}}}{N_{\\text{catraca}}}\\) e a velocidade da bicicleta é \\(v = 2\\pi R_{\\text{roda}} f_{\\text{roda}}\\). A cada pedalada, a roda dá \\(N_{\\text{coroa}}/N_{\\text{catraca}}\\) voltas. Com 48 e 16 dentes, são 3 voltas. Se cada volta da roda avança 2,1 m, uma pedalada rende 6,3 m."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, o movimento circular aparece quase sempre dentro de um objeto: a bicicleta e suas marchas, engrenagens de relógios e máquinas, polias de motores, discos e toca-discos. A pergunta costuma ser de proporção: qual combinação dá mais velocidade, quantas voltas uma peça dá enquanto a outra dá uma, para que lado a última engrenagem gira. Nos vestibulares tradicionais entram também os encontros em pista circular, os ponteiros do relógio, a função horária angular e a comparação de acelerações centrípetas.",
+      "Três hábitos evitam a maior parte dos erros. Primeiro, antes de qualquer conta, escreva ao lado de cada par de peças o que é igual: <b>mesma \\(v\\)</b> (correia, corrente, engrenagens) ou <b>mesma \\(\\omega\\)</b> (eixo). Segundo, arrume as unidades: rpm para Hz, período em segundos, centímetros para metros, e confira se o enunciado deu raio ou diâmetro. Terceiro, em questão de comparação, use a proporção em vez de calcular tudo. Se a coroa tem 3 vezes mais dentes, a catraca gira 3 vezes mais rápido, e pronto. Use o valor de \\(\\pi\\) que o enunciado mandar.",
+      "<b>Resumo para revisar</b>: período \\(T\\) é o tempo de uma volta; frequência \\(f = 1/T\\), em Hz, e rpm dividido por 60 dá Hz. Velocidade angular \\(\\omega = 2\\pi/T = 2\\pi f\\), em rad/s. Velocidade linear \\(v = \\omega R\\). Aceleração centrípeta \\(a_c = v^2/R = \\omega^2 R\\), para o centro. Função horária \\(\\varphi = \\varphi_0 + \\omega t\\). Reencontro na pista: no mesmo sentido, o mais rápido ganha uma volta; em sentidos opostos, os ângulos somam uma volta. Correia, corrente e engrenagens: mesma \\(v\\), \\(f_A R_A = f_B R_B\\). Mesmo eixo: mesma \\(\\omega\\)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[f = \\frac{n}{\\Delta t} = \\frac{1}{T} \\qquad f_{\\mathrm{Hz}} = \\frac{f_{\\mathrm{rpm}}}{60}\\]",
+     "d": "Frequência (voltas por tempo), período e a conversão de rpm para hertz."
+    },
+    {
+     "f": "\\[\\omega = \\frac{\\Delta\\varphi}{\\Delta t} = \\frac{2\\pi}{T} = 2\\pi f \\qquad v = \\omega R\\]",
+     "d": "Velocidade angular, em rad/s, e a ligação com a velocidade linear de um ponto a uma distância \\(R\\) do eixo."
+    },
+    {
+     "f": "\\[a_c = \\frac{v^2}{R} = \\omega^2 R\\]",
+     "d": "Aceleração centrípeta: a primeira forma para comparar pontos de mesma \\(v\\), a segunda para pontos de mesma \\(\\omega\\)."
+    },
+    {
+     "f": "\\[\\varphi = \\varphi_0 + \\omega t\\]",
+     "d": "Função horária angular do MCU, com ângulos em radianos."
+    },
+    {
+     "f": "\\[\\frac{1}{t} = \\frac{1}{T_A} - \\frac{1}{T_B} \\;(\\text{mesmo sentido}) \\qquad \\frac{1}{t} = \\frac{1}{T_A} + \\frac{1}{T_B} \\;(\\text{sentidos opostos})\\]",
+     "d": "Tempo entre dois encontros seguidos em pista circular, com \\(T_A\\) o período do móvel mais rápido."
+    },
+    {
+     "f": "\\[f_A R_A = f_B R_B \\qquad f_A N_A = f_B N_B \\qquad f_{\\text{roda}} = f_{\\text{pedal}}\\,\\frac{N_{\\text{coroa}}}{N_{\\text{catraca}}}\\]",
+     "d": "Transmissão por correia ou corrente (raios), por engrenagens (número de dentes) e a relação da bicicleta."
+    }
+   ],
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"cn8ak\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker></defs><circle cx=\"190\" cy=\"160\" r=\"65\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><circle cx=\"190\" cy=\"160\" r=\"130\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><path d=\"M190 160 L320 160 A130 130 0 0 0 255.0 47.4 Z\" fill=\"#8762F3\" fill-opacity=\".1\"/><line x1=\"190\" y1=\"160\" x2=\"320\" y2=\"160\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"190\" y1=\"160\" x2=\"255.0\" y2=\"47.4\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><path d=\"M320 160 A130 130 0 0 0 255.0 47.4\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3.5\"/><path d=\"M255 160 A65 65 0 0 0 222.5 103.7\" fill=\"none\" stroke=\"#D99A1E\" stroke-width=\"3.5\"/><circle cx=\"190\" cy=\"160\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"255.0\" cy=\"47.4\" r=\"5\" fill=\"#8762F3\"/><circle cx=\"222.5\" cy=\"103.7\" r=\"5\" fill=\"#D99A1E\"/><text x=\"220\" y=\"150\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">Δφ</text><text x=\"222.5\" y=\"178\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">R</text><text x=\"287.5\" y=\"178\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">R</text><text x=\"267.0\" y=\"41.41669750802298\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"start\" font-weight=\"600\">A</text><text x=\"204.5\" y=\"93.7083487540115\" font-size=\"14\" fill=\"#B07A12\" text-anchor=\"end\" font-weight=\"600\">B</text><text x=\"390\" y=\"70\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"start\" font-weight=\"600\">No mesmo intervalo de tempo:</text><text x=\"390\" y=\"105\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">A e B varrem o mesmo ângulo Δφ</text><text x=\"390\" y=\"135\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">mesma velocidade angular ω</text><line x1=\"390\" y1=\"165\" x2=\"420\" y2=\"165\" stroke=\"#8762F3\" stroke-width=\"3.5\"/><text x=\"430\" y=\"170\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">arco de A: Δφ · 2R</text><line x1=\"390\" y1=\"195\" x2=\"420\" y2=\"195\" stroke=\"#D99A1E\" stroke-width=\"3.5\"/><text x=\"430\" y=\"200\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">arco de B: Δφ · R</text><text x=\"390\" y=\"240\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"start\" font-weight=\"600\">Dobro do raio, dobro de v</text></svg>",
+     "leg": "Dois pontos do mesmo disco varrem o mesmo ângulo no mesmo tempo, mas o arco de A (roxo), no dobro do raio, tem o dobro do comprimento do arco de B (dourado): mesma velocidade angular, velocidades lineares diferentes."
+    },
+    {
+     "s": 4,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"cn8bp\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"cn8bo\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#D99A1E\"/></marker><marker id=\"cn8bb\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#3D2A9E\"/></marker></defs><text x=\"205\" y=\"30\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">Correia ou corrente: mesma v na borda</text><circle cx=\"110\" cy=\"160\" r=\"70\" fill=\"#8762F3\" fill-opacity=\".08\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><circle cx=\"300\" cy=\"160\" r=\"30\" fill=\"#D99A1E\" fill-opacity=\".12\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"124.7\" y1=\"91.6\" x2=\"306.3\" y2=\"130.7\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"124.7\" y1=\"228.4\" x2=\"306.3\" y2=\"189.3\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><circle cx=\"110\" cy=\"160\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"300\" cy=\"160\" r=\"3\" fill=\"#1B1726\"/><text x=\"110\" y=\"182\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">A</text><text x=\"300\" y=\"180\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">B</text><line x1=\"180\" y1=\"91.5\" x2=\"250\" y2=\"106.5\" stroke=\"#8762F3\" stroke-width=\"2\" marker-end=\"url(#cn8bp)\"/><text x=\"215\" y=\"91.00724691270693\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">v</text><line x1=\"250\" y1=\"213.5\" x2=\"180\" y2=\"228.5\" stroke=\"#8762F3\" stroke-width=\"2\" marker-end=\"url(#cn8bp)\"/><text x=\"215\" y=\"238.99275308729307\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">v</text><text x=\"205\" y=\"262\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">fA · RA = fB · RB</text><text x=\"205\" y=\"284\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">a polia menor gira mais rápido</text><line x1=\"415\" y1=\"20\" x2=\"415\" y2=\"285\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 5\"/><text x=\"530\" y=\"30\" font-size=\"14\" fill=\"#2A2732\" text-anchor=\"middle\" font-weight=\"600\">Mesmo eixo: mesma ω</text><circle cx=\"530\" cy=\"165\" r=\"78\" fill=\"#3D2A9E\" fill-opacity=\".06\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><circle cx=\"530\" cy=\"165\" r=\"22\" fill=\"#D99A1E\" fill-opacity=\".15\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><circle cx=\"530\" cy=\"165\" r=\"3\" fill=\"#1B1726\"/><line x1=\"530\" y1=\"87\" x2=\"601\" y2=\"87\" stroke=\"#3D2A9E\" stroke-width=\"2\" marker-end=\"url(#cn8bb)\"/><text x=\"566\" y=\"78\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"middle\">v maior</text><line x1=\"530\" y1=\"143\" x2=\"550\" y2=\"143\" stroke=\"#D99A1E\" stroke-width=\"2\" marker-end=\"url(#cn8bo)\"/><text x=\"556\" y=\"136\" font-size=\"13\" fill=\"#B07A12\" text-anchor=\"start\">v menor</text><text x=\"530\" y=\"209\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">catraca e roda</text><text x=\"530\" y=\"262\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">f da catraca = f da roda</text><text x=\"530\" y=\"284\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">v = ω · R</text></svg>",
+     "leg": "Os dois acoplamentos. À esquerda, a correia obriga as bordas de A e B a terem a mesma velocidade, e a polia menor gira mais rápido. À direita, catraca e roda no mesmo eixo giram juntas, e a borda maior é a mais veloz."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Na centrifugação, o tambor de uma máquina de lavar gira a 1200 rpm. O raio do tambor é 25 cm. Calcule a frequência em hertz, o período, a velocidade angular, a velocidade de uma peça de roupa encostada na parede do tambor e a aceleração centrípeta dela. (use \\(\\pi = 3\\))",
+     "r": "Passo 1: rpm para Hz: \\(f = 1200/60 = 20\\,\\mathrm{Hz}\\). Passo 2: período: \\(T = 1/20 = 0{,}05\\,\\mathrm{s}\\). Passo 3: velocidade angular: \\(\\omega = 2\\pi f = 2 \\cdot 3 \\cdot 20 = 120\\,\\mathrm{rad/s}\\). Passo 4: raio em metros, \\(R = 0{,}25\\,\\mathrm{m}\\), e \\(v = \\omega R = 120 \\cdot 0{,}25 = 30\\,\\mathrm{m/s}\\). Passo 5: \\(a_c = \\omega^2 R = 120^2 \\cdot 0{,}25 = 3600\\,\\mathrm{m/s^2}\\). Conferência pela outra forma: \\(v^2/R = 900/0{,}25 = 3600\\,\\mathrm{m/s^2}\\). Bate. São 360 vezes o valor de \\(g\\), e é por isso que a água sai da roupa."
+    },
+    {
+     "q": "Dois atletas partem juntos do mesmo ponto de uma pista circular. A completa cada volta em 60 s e B, em 90 s. Depois de quanto tempo voltam a ficar lado a lado (a) correndo no mesmo sentido e (b) correndo em sentidos opostos?",
+     "r": "Passo 1: no mesmo sentido, A precisa ganhar uma volta sobre B: \\(\\dfrac{1}{t} = \\dfrac{1}{60} - \\dfrac{1}{90} = \\dfrac{3 - 2}{180} = \\dfrac{1}{180}\\), então \\(t = 180\\,\\mathrm{s}\\). Passo 2: conferência: em 180 s, A dá \\(180/60 = 3\\) voltas e B dá \\(180/90 = 2\\). A diferença é exatamente uma volta. Passo 3: em sentidos opostos, as voltas se somam: \\(\\dfrac{1}{t} = \\dfrac{1}{60} + \\dfrac{1}{90} = \\dfrac{5}{180}\\), então \\(t = 36\\,\\mathrm{s}\\). Passo 4: conferência: em 36 s, A percorre \\(36/60 = 0{,}6\\) de volta e B, \\(36/90 = 0{,}4\\). Somando, dá uma volta."
+    },
+    {
+     "q": "Uma bicicleta tem coroa de 48 dentes, catraca de 16 dentes e roda traseira de 35 cm de raio. O ciclista dá 60 pedaladas por minuto. (a) Qual a velocidade da bicicleta, em km/h? (b) E se ele trocar para uma catraca de 24 dentes, mantendo a pedalada? (use \\(\\pi = 3\\))",
+     "r": "Passo 1: pedal e coroa estão no mesmo eixo: \\(f_{\\text{coroa}} = 60/60 = 1\\,\\mathrm{Hz}\\). Passo 2: coroa e catraca ligadas por corrente, mesma \\(v\\): \\(f_{\\text{catraca}} = 1 \\cdot 48/16 = 3\\,\\mathrm{Hz}\\). Passo 3: catraca e roda no mesmo eixo: a roda também gira a 3 Hz. Passo 4: \\(v = 2\\pi R f = 2 \\cdot 3 \\cdot 0{,}35 \\cdot 3 = 6{,}3\\,\\mathrm{m/s}\\), ou \\(6{,}3 \\cdot 3{,}6 \\approx 22{,}7\\,\\mathrm{km/h}\\). Passo 5: com 24 dentes, \\(f = 48/24 = 2\\,\\mathrm{Hz}\\) e \\(v = 2 \\cdot 3 \\cdot 0{,}35 \\cdot 2 = 4{,}2\\,\\mathrm{m/s} \\approx 15{,}1\\,\\mathrm{km/h}\\). Catraca maior, roda mais lenta para a mesma pedalada: é a marcha de subida."
+    }
+   ],
+   "erros": [
+    "Usar rpm direto nas fórmulas. Antes de calcular \\(\\omega = 2\\pi f\\) ou \\(T = 1/f\\), divida por 60 para chegar em Hz. O mesmo vale para raio em centímetros e período em minutos ou horas.",
+    "Trocar o que é igual em cada acoplamento. Correia, corrente e engrenagens igualam a velocidade linear da borda, e não a frequência. Mesmo eixo iguala a frequência e a velocidade angular, e não a velocidade da borda.",
+    "Dizer que a aceleração centrípeta sempre diminui quando o raio aumenta. Isso só vale com a mesma \\(v\\) (\\(a_c = v^2/R\\)). Com a mesma \\(\\omega\\), ela aumenta com o raio (\\(a_c = \\omega^2 R\\)).",
+    "No reencontro em pista circular, igualar as posições como se a pista fosse reta e achar só \\(t = 0\\). No mesmo sentido, a condição é o mais rápido ganhar uma volta: \\((\\omega_A - \\omega_B)\\,t = 2\\pi\\)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "A hélice de um ventilador de teto dá 90 voltas em 3 minutos, em ritmo constante. Qual a frequência em rpm e em Hz?",
+     "r": "\\(f = 90/3 = 30\\,\\mathrm{rpm}\\). Em hertz: \\(30/60 = 0{,}5\\,\\mathrm{Hz}\\), uma volta a cada 2 s.",
+     "gab": {
+      "t": "num",
+      "v": [
+       30,
+       0.5
+      ],
+      "u": "",
+      "dica": "rpm e Hz; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma roda gira com velocidade angular de 20 rad/s. Para um ponto a 0,30 m do eixo, qual a velocidade linear e a aceleração centrípeta?",
+     "r": "\\(v = \\omega R = 20 \\cdot 0{,}30 = 6\\,\\mathrm{m/s}\\). \\(a_c = \\omega^2 R = 400 \\cdot 0{,}30 = 120\\,\\mathrm{m/s^2}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6,
+       120
+      ],
+      "u": "",
+      "dica": "v (m/s) e ac (m/s²); sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Duas polias estão ligadas por uma correia que não escorrega. A polia A tem raio de 20 cm e gira a 300 rpm. A polia B tem raio de 5 cm. Qual a frequência de B, em rpm?",
+     "r": "Mesma velocidade na borda: \\(f_A R_A = f_B R_B\\), então \\(300 \\cdot 20 = f_B \\cdot 5\\) e \\(f_B = 1200\\,\\mathrm{rpm}\\). O raio é 4 vezes menor, a frequência é 4 vezes maior.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1200
+      ],
+      "u": "rpm",
+      "dica": "frequência em rpm"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um móvel em MCU obedece à função horária \\(\\varphi = \\dfrac{\\pi}{2} + \\dfrac{\\pi}{4}t\\) (SI). Qual o período do movimento e em que instante ele passa por \\(\\varphi = 2\\pi\\,\\mathrm{rad}\\)?",
+     "r": "\\(\\omega = \\pi/4\\,\\mathrm{rad/s}\\), então \\(T = 2\\pi/\\omega = 8\\,\\mathrm{s}\\). Para \\(\\varphi = 2\\pi\\): \\(\\dfrac{\\pi}{2} + \\dfrac{\\pi}{4}t = 2\\pi\\), \\(\\dfrac{\\pi}{4}t = \\dfrac{3\\pi}{2}\\), \\(t = 6\\,\\mathrm{s}\\). Faz sentido: ele parte com um quarto de volta já andado e precisa de três quartos do período.",
+     "gab": {
+      "t": "num",
+      "v": [
+       8,
+       6
+      ],
+      "u": "s",
+      "dica": "período e instante (s); sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Dois ciclistas partem juntos, no mesmo sentido, numa pista circular de 400 m. Um mantém 10 m/s e o outro, 8 m/s. Depois de quanto tempo o mais rápido alcança o mais lento pela primeira vez? Quantas voltas o mais rápido completou até esse instante?",
+     "r": "O mais rápido precisa ganhar uma volta, 400 m, à razão de \\(10 - 8 = 2\\,\\mathrm{m/s}\\): \\(t = 400/2 = 200\\,\\mathrm{s}\\). Nesse tempo ele percorre \\(10 \\cdot 200 = 2000\\,\\mathrm{m}\\), ou \\(2000/400 = 5\\) voltas (o outro deu 4).",
+     "gab": {
+      "t": "num",
+      "v": [
+       200,
+       5
+      ],
+      "u": "",
+      "dica": "tempo (s) e voltas; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma engrenagem A, de 60 dentes, gira a 100 rpm e está encostada numa engrenagem B, de 20 dentes. No mesmo eixo de B há uma roda de 0,2 m de raio. Qual a frequência de B, em rpm, e a velocidade de um ponto da borda da roda? (use \\(\\pi = 3\\))",
+     "r": "Engrenagens: \\(f_A N_A = f_B N_B\\), então \\(100 \\cdot 60 = f_B \\cdot 20\\) e \\(f_B = 300\\,\\mathrm{rpm} = 5\\,\\mathrm{Hz}\\). A roda está no eixo de B e gira a 5 Hz: \\(v = 2\\pi R f = 2 \\cdot 3 \\cdot 0{,}2 \\cdot 5 = 6\\,\\mathrm{m/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       300,
+       6
+      ],
+      "u": "",
+      "dica": "fB (rpm) e v (m/s); sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma ciclista pedala em ritmo constante de 60 pedaladas por minuto. A coroa tem 44 dentes e a roda traseira tem 70 cm de diâmetro. Ela começa com a catraca de 11 dentes e, ao chegar numa subida, troca para a de 22 dentes sem mudar o ritmo das pernas. Qual a velocidade da bicicleta, em km/h, antes e depois da troca? (use \\(\\pi = 3\\))",
+     "r": "O raio da roda é 0,35 m (o enunciado deu o diâmetro). A coroa gira a \\(60/60 = 1\\,\\mathrm{Hz}\\). Antes: \\(f_{\\text{roda}} = 1 \\cdot 44/11 = 4\\,\\mathrm{Hz}\\) e \\(v = 2 \\cdot 3 \\cdot 0{,}35 \\cdot 4 = 8{,}4\\,\\mathrm{m/s} = 30{,}24\\,\\mathrm{km/h}\\). Depois: \\(f_{\\text{roda}} = 44/22 = 2\\,\\mathrm{Hz}\\) e \\(v = 4{,}2\\,\\mathrm{m/s} = 15{,}12\\,\\mathrm{km/h}\\). Dobrar os dentes da catraca corta a velocidade pela metade.",
+     "gab": {
+      "t": "num",
+      "v": [
+       30.24,
+       15.12
+      ],
+      "u": "km/h",
+      "dica": "antes e depois (km/h); sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Ao meio-dia, os ponteiros das horas e dos minutos de um relógio estão sobrepostos. Depois de quantos minutos eles voltam a se sobrepor pela primeira vez?",
+     "r": "São dois móveis no mesmo sentido, com períodos de 60 min (minutos) e 720 min (horas). O dos minutos precisa ganhar uma volta: \\(\\dfrac{1}{t} = \\dfrac{1}{60} - \\dfrac{1}{720} = \\dfrac{12 - 1}{720} = \\dfrac{11}{720}\\), então \\(t = \\dfrac{720}{11} \\approx 65{,}45\\,\\mathrm{min}\\). O encontro é por volta de 13 h 05 min 27 s, e não às 13 h 05 em ponto, porque o ponteiro das horas também andou.",
+     "gab": {
+      "t": "num",
+      "v": [
+       65.45
+      ],
+      "u": "min",
+      "dica": "tempo em minutos"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um redutor tem dois estágios. O motor gira a 1200 rpm uma polia de 5 cm de raio, ligada por correia a uma polia de 20 cm. No mesmo eixo desta há uma polia de 4 cm, ligada por uma segunda correia a uma polia de 12 cm, que move a máquina. Qual a frequência da última polia, em rpm, e a velocidade da segunda correia? (use \\(\\pi = 3\\))",
+     "r": "Primeiro estágio (correia, mesma \\(v\\)): \\(1200 \\cdot 5 = f_2 \\cdot 20\\), \\(f_2 = 300\\,\\mathrm{rpm}\\). A polia de 4 cm está no mesmo eixo: também 300 rpm, ou 5 Hz. Segundo estágio: \\(300 \\cdot 4 = f_4 \\cdot 12\\), \\(f_4 = 100\\,\\mathrm{rpm}\\). Velocidade da segunda correia, pela borda da polia de 4 cm: \\(v = 2\\pi R f = 2 \\cdot 3 \\cdot 0{,}04 \\cdot 5 = 1{,}2\\,\\mathrm{m/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       100,
+       1.2
+      ],
+      "u": "",
+      "dica": "frequência (rpm) e v (m/s); sep. por ;"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Num disco que gira em MCU, o ponto A está na borda e o ponto B está na metade do raio. Comparando os dois:",
+     "alts": [
+      "têm a mesma velocidade linear e a mesma velocidade angular",
+      "A tem o dobro da velocidade angular de B",
+      "têm a mesma velocidade angular, e a velocidade linear de A é o dobro da de B",
+      "têm a mesma velocidade linear, e a velocidade angular de B é o dobro da de A",
+      "B tem o dobro da velocidade linear de A"
+     ],
+     "c": 2,
+     "com": "Pontos do mesmo corpo rígido dão a volta juntos: mesma \\(\\omega\\). Como \\(v = \\omega R\\), o dobro do raio dá o dobro da velocidade linear. A pegadinha é achar que tudo é igual porque o disco é um só."
+    },
+    {
+     "q": "O motor de um liquidificador gira a 3000 rpm. Essa frequência corresponde a:",
+     "alts": [
+      "50 Hz",
+      "300 Hz",
+      "180 000 Hz",
+      "30 Hz",
+      "0,02 Hz"
+     ],
+     "c": 0,
+     "com": "\\(3000/60 = 50\\,\\mathrm{Hz}\\). Multiplicar por 60 (180 000) é a conversão ao contrário, e 0,02 é o período em segundos, não a frequência."
+    },
+    {
+     "q": "Uma engrenagem de 40 dentes gira a 30 rpm no sentido horário e está encostada numa engrenagem de 10 dentes. A engrenagem menor gira a:",
+     "alts": [
+      "7,5 rpm, no sentido horário",
+      "7,5 rpm, no sentido anti-horário",
+      "30 rpm, no sentido anti-horário",
+      "120 rpm, no sentido horário",
+      "120 rpm, no sentido anti-horário"
+     ],
+     "c": 4,
+     "com": "\\(f_A N_A = f_B N_B\\): \\(30 \\cdot 40 = f_B \\cdot 10\\), \\(f_B = 120\\,\\mathrm{rpm}\\). Engrenagens encostadas giram em sentidos opostos. A menor é sempre a mais rápida, então 7,5 rpm não pode ser."
+    },
+    {
+     "q": "Um carrinho faz uma curva circular em MCU. Se a velocidade dele dobrar e o raio da curva também dobrar, a aceleração centrípeta:",
+     "alts": [
+      "não muda",
+      "cai pela metade",
+      "dobra",
+      "quadruplica",
+      "fica 8 vezes maior"
+     ],
+     "c": 2,
+     "com": "\\(a_c = v^2/R\\). Dobrar \\(v\\) multiplica por 4, e dobrar \\(R\\) divide por 2: no total, \\(4/2 = 2\\). A velocidade pesa mais porque entra ao quadrado."
+    },
+    {
+     "q": "Mantendo o mesmo ritmo de pedaladas, um ciclista quer a maior velocidade possível num trecho plano. Ele deve escolher:",
+     "alts": [
+      "coroa menor e catraca maior",
+      "coroa maior e catraca maior",
+      "coroa menor e catraca menor",
+      "coroa maior e catraca menor",
+      "qualquer combinação, pois a velocidade só depende do ritmo das pedaladas"
+     ],
+     "c": 3,
+     "com": "\\(f_{\\text{roda}} = f_{\\text{pedal}} \\cdot N_{\\text{coroa}}/N_{\\text{catraca}}\\). A razão é máxima com a maior coroa e a menor catraca. A combinação oposta, coroa pequena e catraca grande, é a marcha leve de subida."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Como converter rpm em Hz?",
+     "v": "Divida por 60: \\(f_{\\mathrm{Hz}} = f_{\\mathrm{rpm}}/60\\). Ex.: 1200 rpm = 20 Hz."
+    },
+    {
+     "f": "Velocidade angular a partir do período e da frequência",
+     "v": "\\(\\omega = \\dfrac{2\\pi}{T} = 2\\pi f\\), em rad/s."
+    },
+    {
+     "f": "Ligação entre velocidade linear e angular",
+     "v": "\\(v = \\omega R\\). No mesmo corpo rígido, \\(\\omega\\) é igual e \\(v\\) cresce com o raio."
+    },
+    {
+     "f": "Correia, corrente ou engrenagens: o que é igual?",
+     "v": "A velocidade linear da borda: \\(f_A R_A = f_B R_B\\). A peça menor gira mais rápido."
+    },
+    {
+     "f": "Mesmo eixo: o que é igual?",
+     "v": "A velocidade angular e a frequência. A borda de maior raio é a mais veloz."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 1, Moderna, capítulo de movimentos circulares (MCU e transmissão de movimento circular)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Helou, R. D.; Gualter, J. B.; Newton, V. B. Tópicos de Física, vol. 1, Saraiva, parte de Cinemática, tópico de movimentos circulares"
+    },
+    {
+     "tipo": "livro",
+     "t": "Hewitt, P. G. Física Conceitual, Bookman, capítulo de movimento de rotação (rapidez tangencial e rapidez de rotação)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Halliday, D.; Resnick, R.; Walker, J. Fundamentos de Física, vol. 1, LTC, capítulo de movimento em duas e três dimensões (movimento circular uniforme) e capítulo de rotação (variáveis angulares)"
+    }
+   ],
+   "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo de movimentos circulares.",
+   "video": "",
+   "missao": {
+    "gancho": {
+     "h": "Quem anda mais no carrossel?",
+     "p": "Dois amigos sobem num carrossel que gira em ritmo constante. Ana senta num cavalo da borda, a 4 m do centro. Beto fica num banco a 2 m do centro. Os dois completam cada volta juntos.",
+     "palpite": {
+      "q": "Comparando a velocidade dos dois, em m/s:",
+      "alts": [
+       "é igual, porque dão a volta juntos",
+       "a de Ana é o dobro da de Beto",
+       "a de Beto é o dobro da de Ana",
+       "a de Ana é quatro vezes a de Beto"
+      ],
+      "c": 1,
+      "rev": "Os dois têm a mesma velocidade angular: giram o mesmo ângulo no mesmo tempo. Mas a volta de Ana mede \\(2\\pi \\cdot 4\\) metros e a de Beto, \\(2\\pi \\cdot 2\\). No mesmo tempo, Ana percorre o dobro: \\(v = \\omega R\\), dobro do raio, dobro da velocidade."
+     }
+    },
+    "sabia": "Um disco rígido comum de computador gira a 7200 rpm: são 120 voltas a cada segundo.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Um motor gira a 120 rpm. Qual a frequência em hertz?",
+      "r": 2,
+      "un": "Hz",
+      "com": "\\(120 \\div 60 = 2\\,\\mathrm{Hz}\\): duas voltas por segundo, meio segundo por volta."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Um disco gira com \\(\\omega = 4\\,\\mathrm{rad/s}\\). Qual a velocidade de um ponto a 0,5 m do centro?",
+      "r": 2,
+      "un": "m/s",
+      "com": "\\(v = \\omega R = 4 \\times 0{,}5 = 2\\,\\mathrm{m/s}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Um carro faz uma curva de raio 20 m a 10 m/s. Qual a aceleração centrípeta?",
+      "r": 5,
+      "un": "m/s²",
+      "com": "\\(a_c = \\frac{v^2}{R} = \\frac{100}{20} = 5\\,\\mathrm{m/s^2}\\), apontando para o centro da curva."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Numa pista circular, A dá a volta em 40 s e B em 60 s. Partem juntos, no mesmo sentido. Depois de quantos segundos A alcança B?",
+      "r": 120,
+      "un": "s",
+      "com": "\\(\\frac{1}{t} = \\frac{1}{40} - \\frac{1}{60} = \\frac{1}{120}\\). Em 120 s, A dá 3 voltas e B dá 2: uma volta de vantagem."
+     },
+     {
+      "apos": 4,
+      "tipo": "escolha",
+      "q": "Uma engrenagem de 30 dentes gira encostada numa de 10 dentes. A menor gira:",
+      "alts": [
+       "3 vezes mais devagar, no mesmo sentido",
+       "na mesma frequência, em sentido oposto",
+       "3 vezes mais rápido, em sentido oposto",
+       "3 vezes mais rápido, no mesmo sentido"
+      ],
+      "c": 2,
+      "com": "Os dentes em contato têm a mesma velocidade: \\(f_A N_A = f_B N_B\\). Um terço dos dentes, o triplo da frequência. E engrenagens encostadas invertem o sentido."
+     },
+     {
+      "apos": 5,
+      "tipo": "vf",
+      "q": "Duas rodas presas ao mesmo eixo têm a mesma velocidade na borda, mesmo com raios diferentes.",
+      "v": false,
+      "com": "No mesmo eixo, o que é igual é a frequência (e a velocidade angular). A borda da roda maior anda mais: \\(v = \\omega R\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "angulo",
+      "cfg": {
+       "alvo": 180,
+       "ini": 30
+      },
+      "missao": "Um ponto gira em MCU. Leve o raio até o ângulo de \\(\\pi\\) radianos.",
+      "dica": "Uma volta inteira são \\(2\\pi\\) rad, ou 360°.",
+      "fim": "\\(\\pi\\,\\mathrm{rad} = 180^\\circ\\): meia-volta. Um quarto de volta é \\(\\pi/2\\) e a volta inteira, \\(2\\pi\\)."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 2,
+        "b": 1
+       }
+      },
+      "missao": "Monte o gráfico da função horária angular \\(\\varphi = 1 + 2t\\) (ângulo em rad no eixo vertical, tempo no horizontal).",
+      "dica": "O número que multiplica \\(t\\) é a velocidade angular; o outro é o ângulo inicial.",
+      "fim": "É uma reta, como no MU: começa em \\(\\varphi_0 = 1\\,\\mathrm{rad}\\) e sobe \\(\\omega = 2\\,\\mathrm{rad}\\) a cada segundo."
+     },
+     {
+      "w": "movimento",
+      "cfg": {
+       "alvo": {
+        "s": 120,
+        "t": 8
+       }
+      },
+      "missao": "Uma volta da pista circular mede 120 m. Escolha a velocidade para completar a volta em um período de 8 s.",
+      "fim": "\\(v = \\frac{2\\pi R}{T}\\) é só comprimento da volta dividido pelo período: \\(120 \\div 8 = 15\\,\\mathrm{m/s}\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "vf",
+      "q": "Duas polias de raios diferentes, ligadas por correia, giram com a mesma frequência.",
+      "v": false,
+      "com": "A correia iguala a velocidade da borda, não a frequência. A polia menor dá mais voltas."
+     },
+     {
+      "tipo": "numero",
+      "q": "Uma hélice tem período de 0,25 s. Qual a frequência?",
+      "r": 4,
+      "un": "Hz",
+      "com": "\\(f = \\frac{1}{T} = \\frac{1}{0{,}25} = 4\\,\\mathrm{Hz}\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Quantos radianos tem uma volta completa?",
+      "alts": [
+       "\\(\\pi\\)",
+       "\\(2\\pi\\)",
+       "360",
+       "\\(\\pi/2\\)"
+      ],
+      "c": 1,
+      "com": "O arco de uma volta é \\(2\\pi R\\); dividido pelo raio, dá \\(2\\pi\\) rad. 360 é a volta em graus."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada acoplamento ao que ele garante.",
+      "pares": [
+       [
+        "correia ou corrente",
+        "mesma velocidade na borda, mesmo sentido de giro"
+       ],
+       [
+        "engrenagens encostadas",
+        "mesma velocidade na borda, sentidos de giro opostos"
+       ],
+       [
+        "mesmo eixo",
+        "mesma frequência e mesma velocidade angular"
+       ]
+      ],
+      "com": "Correia, corrente e engrenagens igualam \\(v\\); o eixo iguala \\(\\omega\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Quatro polias ligadas pela mesma correia. Da que gira mais devagar para a que gira mais rápido:",
+      "itens": [
+       "raio de 20 cm",
+       "raio de 10 cm",
+       "raio de 5 cm",
+       "raio de 2 cm"
+      ],
+      "com": "Com a mesma velocidade na borda, \\(f R\\) é constante: quanto menor o raio, maior a frequência."
+     },
+     {
+      "tipo": "estima",
+      "q": "Coroa de 40 dentes e catraca de 10 dentes. Com 1 pedalada por segundo, quantas voltas por segundo a roda traseira dá?",
+      "min": 0,
+      "max": 10,
+      "passo": 0.5,
+      "r": 4,
+      "tol": 0.5,
+      "un": "voltas/s",
+      "com": "\\(f_{\\text{roda}} = f_{\\text{pedal}} \\cdot \\frac{40}{10} = 4\\) voltas por segundo. A roda gira junto com a catraca."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "vf",
+     "q": "Quanto maior o período de um movimento circular, menor a frequência.",
+     "v": true,
+     "com": "\\(f = \\frac{1}{T}\\): se cada volta demora mais, cabem menos voltas em um segundo."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue cada grandeza à sua unidade no SI.",
+     "pares": [
+      [
+       "período",
+       "s"
+      ],
+      [
+       "frequência",
+       "Hz"
+      ],
+      [
+       "velocidade angular",
+       "rad/s"
+      ],
+      [
+       "aceleração centrípeta",
+       "m/s²"
+      ]
+     ],
+     "com": "Período é tempo de uma volta; frequência é voltas por segundo; a velocidade angular conta radianos por segundo."
+    },
+    {
+     "tipo": "numero",
+     "q": "Um motor gira a 300 rpm. Qual a frequência em Hz?",
+     "r": 5,
+     "un": "Hz",
+     "com": "\\(300 \\div 60 = 5\\,\\mathrm{Hz}\\). De rpm para Hz, divida por 60."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte a relação entre a velocidade linear e a angular.",
+     "tiles": [
+      "v",
+      "=",
+      "\\(\\omega\\)",
+      "×",
+      "R",
+      "÷",
+      "\\(R^2\\)",
+      "T"
+     ],
+     "r": [
+      "v",
+      "=",
+      "\\(\\omega\\)",
+      "×",
+      "R"
+     ],
+     "ou": [
+      [
+       "v",
+       "=",
+       "R",
+       "×",
+       "\\(\\omega\\)"
+      ]
+     ],
+     "com": "\\(v = \\omega R\\): no mesmo disco, \\(\\omega\\) é igual para todos os pontos e a velocidade cresce com o raio."
+    },
+    {
+     "tipo": "escolha",
+     "q": "O corpo gira em MCU. Qual seta pode ser a velocidade dele nesse ponto?",
+     "alts": [
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"movimento circular\"><circle cx=\"60\" cy=\"66\" r=\"40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"60\" cy=\"66\" r=\"3\" fill=\"currentColor\"/><circle cx=\"60\" cy=\"26\" r=\"7\" fill=\"#8762F3\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"60.0\" y2=\"54.0\" stroke=\"#D99A1E\" stroke-width=\"3\"/><polygon points=\"60.0,60.0 55.7,51.0 64.3,51.0\" fill=\"#D99A1E\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"movimento circular\"><circle cx=\"60\" cy=\"66\" r=\"40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"60\" cy=\"66\" r=\"3\" fill=\"currentColor\"/><circle cx=\"60\" cy=\"26\" r=\"7\" fill=\"#8762F3\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"60.0\" y2=\"10.0\" stroke=\"#D99A1E\" stroke-width=\"3\"/><polygon points=\"60.0,4.0 64.3,13.0 55.7,13.0\" fill=\"#D99A1E\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"movimento circular\"><circle cx=\"60\" cy=\"66\" r=\"40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"60\" cy=\"66\" r=\"3\" fill=\"currentColor\"/><circle cx=\"60\" cy=\"26\" r=\"7\" fill=\"#8762F3\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"90.0\" y2=\"26.0\" stroke=\"#D99A1E\" stroke-width=\"3\"/><polygon points=\"96.0,26.0 87.0,30.3 87.0,21.7\" fill=\"#D99A1E\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"movimento circular\"><circle cx=\"60\" cy=\"66\" r=\"40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"60\" cy=\"66\" r=\"3\" fill=\"currentColor\"/><circle cx=\"60\" cy=\"26\" r=\"7\" fill=\"#8762F3\"/><line x1=\"60.0\" y1=\"26.0\" x2=\"81.8\" y2=\"47.8\" stroke=\"#D99A1E\" stroke-width=\"3\"/><polygon points=\"86.0,52.0 76.6,48.7 82.7,42.6\" fill=\"#D99A1E\"/></svg>"
+     ],
+     "c": 2,
+     "com": "A velocidade é sempre tangente à circunferência, perpendicular ao raio. A seta para o centro é a da aceleração centrípeta."
+    },
+    {
+     "tipo": "reta",
+     "q": "A dá a volta na pista em 20 s e B, em 30 s. Partem juntos, no mesmo sentido. Leve o ponto ao instante do reencontro, em segundos.",
+     "min": 0,
+     "max": 120,
+     "passo": 10,
+     "marcas": 20,
+     "r": 60,
+     "com": "\\(\\frac{1}{t} = \\frac{1}{20} - \\frac{1}{30} = \\frac{1}{60}\\). Em 60 s, A dá 3 voltas e B dá 2."
+    },
+    {
+     "tipo": "numero",
+     "q": "Uma polia de 12 cm de raio gira a 50 rpm e move, por correia, uma polia de 4 cm. Qual a frequência da menor, em rpm?",
+     "r": 150,
+     "un": "rpm",
+     "com": "Mesma velocidade na borda: \\(50 \\times 12 = f \\times 4\\), então \\(f = 150\\,\\mathrm{rpm}\\). Um terço do raio, o triplo da frequência."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Coroa de 48 dentes, catraca de 12, uma pedalada por segundo. Cada volta da roda avança 1,8 m.",
+     "txt": "Voltas da roda por segundo: \\(48 \\div 12 =\\) []. Velocidade: \\(4 \\times 1{,}8 =\\) [] m/s",
+     "tiles": [
+      "4",
+      "7,2",
+      "36",
+      "0,25",
+      "5,8"
+     ],
+     "r": [
+      "4",
+      "7,2"
+     ],
+     "com": "A corrente faz a catraca girar 4 vezes a cada pedalada, e a roda gira junto com a catraca: \\(4 \\times 1{,}8 = 7{,}2\\,\\mathrm{m/s}\\), cerca de 26 km/h."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Da menor para a maior aceleração centrípeta:",
+     "itens": [
+      "10 m/s em curva de raio 50 m",
+      "10 m/s em curva de raio 25 m",
+      "20 m/s em curva de raio 50 m",
+      "20 m/s em curva de raio 20 m"
+     ],
+     "com": "\\(a_c = \\frac{v^2}{R}\\): 2, 4, 8 e 20 m/s². Dobrar a velocidade pesa mais do que reduzir o raio pela metade."
+    }
+   ]
   }
  ]
 }

@@ -4999,6 +4999,1298 @@
      "com": "\\(e = \\frac{c}{a} = \\frac{3}{5} = 0{,}6\\). Entre 0 (círculo) e 1."
     }
    ]
+  },
+  {
+   "id": 188,
+   "t": "Geometria de posição e poliedros",
+   "min": 28,
+   "intro": "Antes de calcular áreas e volumes, é preciso enxergar o espaço: como retas e planos se encontram, o que é uma projeção, o que conta como distância. Com isso e com a relação de Euler, você resolve as questões de vistas, planificações e contagem de faces, arestas e vértices que aparecem todo ano no ENEM.",
+   "secoes": [
+    {
+     "h": "Pontos, retas e planos: a sala como modelo",
+     "p": [
+      "Olhe para a sala onde você está. O piso, o teto e as paredes são pedaços de planos. O encontro de duas paredes é um pedaço de reta. O canto onde duas paredes encontram o piso é um ponto. Quase toda a geometria de posição cabe nessa sala, e é por isso que as provas gostam tanto do cubo e do paralelepípedo: eles são uma sala desenhada no papel.",
+      "Um plano fica determinado por <b>três pontos não colineares</b>. É a razão de um tripé nunca balançar e de uma mesa de quatro pés balançar às vezes: três pés sempre encontram um plano comum, e o quarto pode ficar fora dele.",
+      "Duas retas distintas no espaço podem estar em três situações. São <b>concorrentes</b> quando têm um único ponto comum. São <b>paralelas</b> quando estão num mesmo plano e não têm ponto comum. São <b>reversas</b> quando não existe plano que contenha as duas: elas não se cruzam e também não têm a mesma direção, como um viaduto e a avenida que passa por baixo dele. No cubo \\(ABCDEFGH\\) da figura (base \\(ABCD\\), com \\(E\\), \\(F\\), \\(G\\) e \\(H\\) acima de \\(A\\), \\(B\\), \\(C\\) e \\(D\\)), a reta \\(AB\\) é concorrente com \\(BF\\), paralela a \\(HG\\) e reversa a \\(CG\\). As reversas são a novidade do espaço: <i>não se encontrar</i> deixou de ser sinônimo de <i>ser paralela</i>."
+     ]
+    },
+    {
+     "h": "Reta e plano, plano e plano",
+     "p": [
+      "Uma reta e um plano também têm três posições. A reta está <b>contida</b> no plano quando todos os seus pontos estão nele, e para isso bastam dois pontos. É <b>secante</b> quando fura o plano em um único ponto. É <b>paralela</b> ao plano quando não tem ponto comum com ele. O critério prático: uma reta que não está contida no plano é paralela a ele se for paralela a alguma reta do plano. No cubo, a aresta \\(EF\\) é paralela ao plano da base porque é paralela a \\(AB\\).",
+      "Dois planos distintos são <b>paralelos</b> (piso e teto) ou <b>secantes</b> (duas paredes vizinhas). Quando são secantes, a interseção é sempre uma reta inteira, nunca um ponto só. Para garantir que dois planos são paralelos, basta que um deles contenha duas retas concorrentes, ambas paralelas ao outro.",
+      "Três afirmações falsas aparecem sempre nas provas. Primeira: <i>duas retas paralelas a um mesmo plano são paralelas entre si</i>. Não precisam ser: no teto você traça retas em qualquer direção, e todas são paralelas ao piso. Segunda: <i>retas contidas em planos paralelos são paralelas</i>. Podem ser reversas, como \\(AB\\) na base e \\(FG\\) na face de cima. Terceira: <i>dois planos perpendiculares a um terceiro são paralelos entre si</i>. Duas paredes vizinhas são perpendiculares ao piso e se cortam."
+     ]
+    },
+    {
+     "h": "Perpendicularidade, projeção ortogonal e distância",
+     "p": [
+      "Uma reta é <b>perpendicular a um plano</b> quando fura o plano e forma ângulo reto com todas as retas do plano que passam pelo ponto de encontro. É o caso de um poste em relação ao chão. Para garantir isso, basta que a reta seja perpendicular a <b>duas retas concorrentes</b> do plano. Uma só não basta: uma reta inclinada pode ser perpendicular a uma única reta do chão. Dois planos são perpendiculares quando um deles contém uma reta perpendicular ao outro, como parede e piso.",
+      "A <b>projeção ortogonal</b> de um ponto sobre um plano é o pé da perpendicular baixada do ponto ao plano. Pense na sombra de um objeto com o Sol a pino. A projeção de uma figura é o conjunto das projeções dos seus pontos. Um segmento de comprimento \\(\\ell\\) que forma um ângulo \\(\\theta\\) com o plano tem projeção de comprimento \\(\\ell\\cos\\theta\\). Se o segmento é paralelo ao plano, a projeção tem o tamanho real. Se é perpendicular, a projeção é um ponto. O <b>ângulo entre uma reta e um plano</b> é, por definição, o ângulo entre a reta e a sua projeção.",
+      "Toda <b>distância</b> no espaço é medida na perpendicular. A distância de um ponto a um plano é o comprimento do segmento perpendicular. A distância entre duas retas reversas é o comprimento do segmento perpendicular às duas ao mesmo tempo: no cubo de aresta \\(a\\), a distância entre \\(AB\\) e \\(CG\\) é a aresta \\(BC = a\\). Outro clássico: a diagonal \\(AG\\) do cubo tem como projeção sobre a base a diagonal \\(AC = a\\sqrt{2}\\), e o ângulo que ela faz com a base tem \\(\\operatorname{tg}\\theta = \\frac{a}{a\\sqrt{2}} = \\frac{\\sqrt{2}}{2}\\), ou seja, \\(\\theta \\approx 35{,}3^\\circ\\), qualquer que seja o tamanho do cubo."
+     ]
+    },
+    {
+     "h": "Poliedros convexos, relação de Euler e os cinco de Platão",
+     "p": [
+      "Um <b>poliedro</b> é um sólido limitado por polígonos planos, as faces. Os lados das faces são as arestas, e as pontas das arestas são os vértices. Ele é <b>convexo</b> quando fica inteiro de um mesmo lado do plano de cada uma das suas faces: não tem reentrâncias. Para todo poliedro convexo vale a relação de Euler, que você já usou nos prismas: \\(V - A + F = 2\\).",
+      "Quase sempre a prova dá as faces e pede o resto. A chave é que <b>cada aresta é lado de exatamente duas faces</b>. Somando os lados de todas as faces, cada aresta é contada duas vezes: \\(2A = 3F_3 + 4F_4 + 5F_5 + \\dots\\), em que \\(F_n\\) é o número de faces com \\(n\\) lados. A bola de futebol tradicional tem 12 pentágonos e 20 hexágonos: \\(2A = 12\\cdot 5 + 20\\cdot 6 = 180\\), logo \\(A = 90\\), e Euler dá \\(V = 2 + 90 - 32 = 60\\). A soma dos ângulos de todas as faces de um poliedro convexo é \\(S = (V - 2)\\cdot 360^\\circ\\).",
+      "Um <b>poliedro de Platão</b> é um poliedro convexo em que todas as faces têm o mesmo número \\(n\\) de lados e em todos os vértices chega o mesmo número \\(p\\) de arestas. Então \\(nF = 2A = pV\\). Só existem cinco tipos: <b>tetraedro</b> (4 faces triangulares, 6 arestas, 4 vértices), <b>hexaedro</b> ou cubo (6 faces quadrangulares, 12 arestas, 8 vértices), <b>octaedro</b> (8 faces triangulares, 12 arestas, 6 vértices), <b>dodecaedro</b> (12 faces pentagonais, 30 arestas, 20 vértices) e <b>icosaedro</b> (20 faces triangulares, 30 arestas, 12 vértices). O motivo de serem só cinco: em cada vértice chegam pelo menos três faces, e a soma dos ângulos em volta do vértice tem de ser menor que \\(360^\\circ\\). Com triângulos equiláteros (\\(60^\\circ\\)) cabem 3, 4 ou 5 por vértice. Com quadrados (\\(90^\\circ\\)) ou pentágonos regulares (\\(108^\\circ\\)), só 3. Três hexágonos regulares já somam \\(360^\\circ\\) e ficam achatados no plano. Quando as faces são polígonos regulares congruentes, o poliedro de Platão é chamado de <b>regular</b>."
+     ]
+    },
+    {
+     "h": "Planificações e vistas",
+     "p": [
+      "<b>Planificar</b> um poliedro é cortá-lo ao longo de algumas arestas e abri-lo sobre a mesa. O cubo tem 11 planificações diferentes, todas com seis quadrados, mas nem todo arranjo de seis quadrados fecha um cubo: uma fileira de seis ou um bloco \\(2\\times 3\\) não fecham. Para descobrir as faces opostas sem dobrar o papel, use a regra da fileira: em quadrados alinhados, são opostas as faces que pulam uma, a primeira e a terceira. Num dado comum, as faces opostas somam 7, e é assim que as questões de dado planificado se resolvem.",
+      "A planificação também resolve o problema do <b>menor caminho sobre a superfície</b>: abra as faces por onde o caminho passa e trace uma reta. Uma formiga que vai de um vértice ao vértice oposto de um cubo de aresta 1 andando pelas faces percorre, no mínimo, a diagonal de um retângulo \\(2\\times 1\\): \\(\\sqrt{2^2 + 1^2} = \\sqrt{5} \\approx 2{,}24\\), menos que os 3 de quem segue as arestas.",
+      "As <b>vistas</b> de um objeto são suas projeções ortogonais em três planos: a vista frontal, a superior e a lateral. Cada vista apaga uma dimensão. Um cilindro em pé é um círculo visto de cima e um retângulo visto de frente. O ENEM gosta de pedir a projeção de um <b>trajeto</b> sobre o chão. Quem sobe uma rampa reta deixa como projeção um segmento. Quem sobe uma escada caracol deixa uma circunferência, porque a altura some e só resta a volta em torno do eixo."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, o assunto aparece quase sempre com figura: vistas de uma pilha de cubos, planificação de embalagem ou de dado, projeção ortogonal de um trajeto e contagem de faces, arestas e vértices em pedras lapidadas e bolas. Os vestibulares tradicionais pedem para julgar afirmações sobre retas e planos, aplicar Euler em poliedros com faces de dois tipos, reconhecer os poliedros de Platão e calcular ângulos e distâncias no cubo.",
+      "As pegadinhas mais comuns: tratar retas que não se encontram como paralelas, esquecendo as reversas; esquecer de dividir por 2 na contagem das arestas; confundir o número de faces com o de vértices nos poliedros de Platão (o icosaedro tem 20 faces e 12 vértices, o dodecaedro tem 12 faces e 20 vértices); em projeção, desenhar o caminho em perspectiva em vez da sombra vista de cima. Um hábito que evita erro: para julgar uma afirmação geral, procure um contraexemplo na sala ou no cubo antes de aceitar. Em projeção, pergunte sempre qual dimensão some.",
+      "<b>Resumo para revisar</b>: duas retas podem ser concorrentes, paralelas ou reversas; reta e plano: contida, secante ou paralela; dois planos: paralelos ou secantes numa reta. Reta perpendicular a duas concorrentes de um plano é perpendicular ao plano. Projeção de um segmento: \\(\\ell\\cos\\theta\\). Distância se mede na perpendicular. Poliedro convexo: \\(V - A + F = 2\\) e \\(2A = 3F_3 + 4F_4 + \\dots\\); soma dos ângulos das faces: \\((V - 2)\\cdot 360^\\circ\\). Platão: tetraedro (4, 6, 4), cubo (6, 12, 8), octaedro (8, 12, 6), dodecaedro (12, 30, 20) e icosaedro (20, 30, 12), sempre na ordem faces, arestas, vértices. No dado, faces opostas somam 7."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[V-A+F=2\\]",
+     "d": "relação de Euler: vale para todo poliedro convexo"
+    },
+    {
+     "f": "\\[2A=3F_3+4F_4+5F_5+\\dots\\]",
+     "d": "cada aresta é lado de duas faces (\\(F_n\\) = número de faces com \\(n\\) lados)"
+    },
+    {
+     "f": "\\[nF=2A=pV\\]",
+     "d": "poliedro de Platão: faces com \\(n\\) lados e \\(p\\) arestas em cada vértice"
+    },
+    {
+     "f": "\\[S=(V-2)\\cdot 360^\\circ\\]",
+     "d": "soma dos ângulos de todas as faces de um poliedro convexo"
+    },
+    {
+     "f": "\\[\\ell'=\\ell\\cos\\theta\\]",
+     "d": "projeção ortogonal de um segmento que forma ângulo \\(\\theta\\) com o plano"
+    }
+   ],
+   "figs": [
+    {
+     "s": 0,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><line x1=\"80\" y1=\"250\" x2=\"150\" y2=\"200\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"150\" y1=\"200\" x2=\"310\" y2=\"200\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"150\" y1=\"200\" x2=\"150\" y2=\"40\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"80\" y1=\"250\" x2=\"80\" y2=\"90\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"90\" x2=\"240\" y2=\"90\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"90\" x2=\"150\" y2=\"40\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"240\" y1=\"90\" x2=\"310\" y2=\"40\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"240\" y1=\"250\" x2=\"310\" y2=\"200\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"250\" x2=\"240\" y2=\"250\" stroke=\"#8762F3\" stroke-width=\"3.5\"/><line x1=\"150\" y1=\"40\" x2=\"310\" y2=\"40\" stroke=\"#3D2A9E\" stroke-width=\"3.5\"/><line x1=\"240\" y1=\"250\" x2=\"240\" y2=\"90\" stroke=\"#D99A1E\" stroke-width=\"3.5\"/><line x1=\"310\" y1=\"200\" x2=\"310\" y2=\"40\" stroke=\"#1B1726\" stroke-width=\"3.5\"/><circle cx=\"80\" cy=\"250\" r=\"2.5\" fill=\"#1B1726\"/><text x=\"66\" y=\"266\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">A</text><circle cx=\"240\" cy=\"250\" r=\"2.5\" fill=\"#1B1726\"/><text x=\"244\" y=\"268\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">B</text><circle cx=\"310\" cy=\"200\" r=\"2.5\" fill=\"#1B1726\"/><text x=\"320\" y=\"206\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">C</text><circle cx=\"150\" cy=\"200\" r=\"2.5\" fill=\"#1B1726\"/><text x=\"134\" y=\"202\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">D</text><circle cx=\"80\" cy=\"90\" r=\"2.5\" fill=\"#1B1726\"/><text x=\"64\" y=\"92\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">E</text><circle cx=\"240\" cy=\"90\" r=\"2.5\" fill=\"#1B1726\"/><text x=\"225\" y=\"84\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">F</text><circle cx=\"310\" cy=\"40\" r=\"2.5\" fill=\"#1B1726\"/><text x=\"318\" y=\"36\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">G</text><circle cx=\"150\" cy=\"40\" r=\"2.5\" fill=\"#1B1726\"/><text x=\"144\" y=\"32\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">H</text><text x=\"160\" y=\"272\" font-size=\"14\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">r</text><line x1=\"380\" y1=\"65\" x2=\"406\" y2=\"65\" stroke=\"#8762F3\" stroke-width=\"3.5\"/><text x=\"416\" y=\"70\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">reta r (aresta AB)</text><line x1=\"380\" y1=\"117\" x2=\"406\" y2=\"117\" stroke=\"#3D2A9E\" stroke-width=\"3.5\"/><text x=\"416\" y=\"122\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">HG: paralela a r</text><text x=\"416\" y=\"139\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"start\">mesmo plano, sem ponto comum</text><line x1=\"380\" y1=\"169\" x2=\"406\" y2=\"169\" stroke=\"#D99A1E\" stroke-width=\"3.5\"/><text x=\"416\" y=\"174\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">BF: concorrente com r</text><text x=\"416\" y=\"191\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"start\">um ponto comum, B</text><line x1=\"380\" y1=\"221\" x2=\"406\" y2=\"221\" stroke=\"#1B1726\" stroke-width=\"3.5\"/><text x=\"416\" y=\"226\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">CG: reversa a r</text><text x=\"416\" y=\"243\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"start\">nenhum plano contém as duas</text><text x=\"380\" y=\"285\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"start\">distância entre r e CG: a aresta BC</text></svg>",
+     "leg": "No cubo, a reta \\(AB\\) tem uma paralela (\\(HG\\)), uma concorrente (\\(BF\\)) e uma reversa (\\(CG\\)). Reversas não se cruzam e não cabem num mesmo plano."
+    },
+    {
+     "s": 4,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 290\" font-family=\"Space Grotesk, sans-serif\"><rect x=\"111\" y=\"30\" width=\"48\" height=\"48\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.14\"/><text x=\"135.0\" y=\"60.0\" font-size=\"17\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">1</text><rect x=\"111\" y=\"78\" width=\"48\" height=\"48\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#D99A1E\" fill-opacity=\"0.14\"/><text x=\"135.0\" y=\"108.0\" font-size=\"17\" fill=\"#9A6B0C\" text-anchor=\"middle\" font-weight=\"600\">2</text><rect x=\"111\" y=\"126\" width=\"48\" height=\"48\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.14\"/><text x=\"135.0\" y=\"156.0\" font-size=\"17\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">6</text><rect x=\"111\" y=\"174\" width=\"48\" height=\"48\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#D99A1E\" fill-opacity=\"0.14\"/><text x=\"135.0\" y=\"204.0\" font-size=\"17\" fill=\"#9A6B0C\" text-anchor=\"middle\" font-weight=\"600\">5</text><rect x=\"63\" y=\"78\" width=\"48\" height=\"48\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#3D2A9E\" fill-opacity=\"0.14\"/><text x=\"87.0\" y=\"108.0\" font-size=\"17\" fill=\"#3D2A9E\" text-anchor=\"middle\" font-weight=\"600\">3</text><rect x=\"159\" y=\"78\" width=\"48\" height=\"48\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#3D2A9E\" fill-opacity=\"0.14\"/><text x=\"183.0\" y=\"108.0\" font-size=\"17\" fill=\"#3D2A9E\" text-anchor=\"middle\" font-weight=\"600\">4</text><text x=\"135\" y=\"250\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">planificação do dado</text><text x=\"135\" y=\"268\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"middle\">mesma cor = faces opostas</text><rect x=\"290\" y=\"150\" width=\"40\" height=\"40\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.10\"/><rect x=\"330\" y=\"150\" width=\"40\" height=\"40\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.10\"/><rect x=\"290\" y=\"110\" width=\"40\" height=\"40\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.10\"/><polygon points=\"290,110 330,110 348,97 308,97\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.04\"/><polygon points=\"330,150 370,150 388,137 348,137\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.04\"/><polygon points=\"370,150 388,137 388,177 370,190\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><polygon points=\"330,110 348,97 348,137 330,150\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><text x=\"339\" y=\"250\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">sólido</text><text x=\"339\" y=\"268\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"middle\">3 cubinhos</text><rect x=\"450\" y=\"82\" width=\"28\" height=\"28\" stroke=\"#3D2A9E\" stroke-width=\"1.5\" fill=\"#3D2A9E\" fill-opacity=\"0.12\"/><rect x=\"478\" y=\"82\" width=\"28\" height=\"28\" stroke=\"#3D2A9E\" stroke-width=\"1.5\" fill=\"#3D2A9E\" fill-opacity=\"0.12\"/><rect x=\"450\" y=\"54\" width=\"28\" height=\"28\" stroke=\"#3D2A9E\" stroke-width=\"1.5\" fill=\"#3D2A9E\" fill-opacity=\"0.12\"/><text x=\"478\" y=\"128\" font-size=\"12\" fill=\"#3D2A9E\" text-anchor=\"middle\">frontal</text><rect x=\"560\" y=\"82\" width=\"28\" height=\"28\" stroke=\"#D99A1E\" stroke-width=\"1.5\" fill=\"#D99A1E\" fill-opacity=\"0.12\"/><rect x=\"560\" y=\"54\" width=\"28\" height=\"28\" stroke=\"#D99A1E\" stroke-width=\"1.5\" fill=\"#D99A1E\" fill-opacity=\"0.12\"/><text x=\"574.0\" y=\"128\" font-size=\"12\" fill=\"#9A6B0C\" text-anchor=\"middle\">lateral</text><rect x=\"450\" y=\"180\" width=\"28\" height=\"28\" stroke=\"#8762F3\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><rect x=\"478\" y=\"180\" width=\"28\" height=\"28\" stroke=\"#8762F3\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><text x=\"478\" y=\"226\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"middle\">superior</text><text x=\"505\" y=\"268\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"middle\">cada vista apaga uma dimensão</text></svg>",
+     "leg": "À esquerda, o dado planificado: as faces opostas pulam uma na fileira e somam 7. À direita, um sólido de três cubinhos e suas vistas frontal, lateral e superior."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "No cubo \\(ABCDEFGH\\) de aresta 4 cm (base \\(ABCD\\), com \\(E\\), \\(F\\), \\(G\\), \\(H\\) acima de \\(A\\), \\(B\\), \\(C\\), \\(D\\)), classifique os pares de retas \\(AB\\) e \\(HG\\), \\(AB\\) e \\(CG\\). Depois calcule a distância entre \\(AB\\) e \\(CG\\), a projeção da diagonal \\(AG\\) sobre a base e o ângulo entre \\(AG\\) e a base.",
+     "r": "Passo 1: \\(AB\\) e \\(HG\\) têm a mesma direção e estão no plano \\(ABGH\\), então são paralelas. Passo 2: \\(AB\\) está na base e \\(CG\\) fura a base em \\(C\\), que não pertence a \\(AB\\); não há plano que contenha as duas, então são reversas. Passo 3: \\(BC\\) é perpendicular a \\(AB\\) e a \\(CG\\) ao mesmo tempo, logo a distância entre elas é \\(BC = 4\\,\\mathrm{cm}\\). Passo 4: \\(G\\) se projeta em \\(C\\), então a projeção de \\(AG\\) é \\(AC = 4\\sqrt{2} \\approx 5{,}66\\,\\mathrm{cm}\\). Passo 5: no triângulo retângulo \\(ACG\\), \\(\\operatorname{tg}\\theta = \\frac{CG}{AC} = \\frac{4}{4\\sqrt{2}} \\approx 0{,}707\\), e \\(\\theta \\approx 35{,}3^\\circ\\). Conferência: \\(AG = 4\\sqrt{3} \\approx 6{,}93\\) e \\(6{,}93\\cdot\\cos 35{,}3^\\circ \\approx 5{,}66\\). Bate."
+    },
+    {
+     "q": "Uma bola de futebol tradicional é costurada com 12 gomos pentagonais e 20 hexagonais. Tratando a bola como um poliedro convexo, quantas costuras (arestas) e quantos vértices ela tem?",
+     "r": "Passo 1: some os lados de todas as faces: \\(12\\cdot 5 + 20\\cdot 6 = 60 + 120 = 180\\). Passo 2: cada aresta foi contada duas vezes, então \\(A = 180/2 = 90\\). Passo 3: \\(F = 12 + 20 = 32\\), e por Euler \\(V = 2 + A - F = 2 + 90 - 32 = 60\\). Conferência: em cada vértice da bola chegam 3 arestas, e \\(3\\cdot 60 = 180 = 2A\\). Bate."
+    },
+    {
+     "q": "Um poliedro de Platão tem faces triangulares e, em cada vértice, chegam 5 arestas. Quantas faces, arestas e vértices ele tem?",
+     "r": "Passo 1: faces triangulares dão \\(3F = 2A\\), logo \\(F = \\frac{2A}{3}\\). Passo 2: 5 arestas por vértice dão \\(5V = 2A\\), logo \\(V = \\frac{2A}{5}\\). Passo 3: substitua em Euler: \\(\\frac{2A}{5} - A + \\frac{2A}{3} = 2\\). Multiplicando por 15: \\(6A - 15A + 10A = 30\\), então \\(A = 30\\). Passo 4: \\(F = 20\\) e \\(V = 12\\). É o icosaedro. Conferência: \\(12 - 30 + 20 = 2\\)."
+    }
+   ],
+   "erros": [
+    "Concluir que duas retas são paralelas só porque não se encontram. No espaço elas podem ser reversas. Paralelas precisam estar num mesmo plano.",
+    "Contar as arestas somando os lados das faces e esquecer de dividir por 2. Cada aresta pertence a duas faces: \\(2A = 3F_3 + 4F_4 + \\dots\\)",
+    "Achar que uma reta perpendicular a uma única reta do plano já é perpendicular ao plano. São necessárias duas retas concorrentes do plano.",
+    "Trocar faces e vértices do dodecaedro e do icosaedro. O nome conta as faces: dodecaedro tem 12 faces (e 20 vértices), icosaedro tem 20 faces (e 12 vértices)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Um poliedro convexo tem 10 vértices e 7 faces. Quantas arestas ele tem?",
+     "r": "Euler: \\(V - A + F = 2\\), então \\(10 - A + 7 = 2\\) e \\(A = 15\\). É o caso do prisma pentagonal.",
+     "gab": {
+      "t": "num",
+      "v": [
+       15
+      ],
+      "u": "arestas",
+      "dica": "número de arestas"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um poliedro convexo tem 8 faces, todas triangulares. Quantas arestas e quantos vértices ele tem?",
+     "r": "\\(2A = 8\\cdot 3 = 24\\), então \\(A = 12\\). Euler: \\(V = 2 + 12 - 8 = 6\\). É o octaedro.",
+     "gab": {
+      "t": "num",
+      "v": [
+       12,
+       6
+      ],
+      "u": "",
+      "dica": "arestas; vértices"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um segmento de 20 cm forma um ângulo de \\(60^\\circ\\) com um plano. Qual é o comprimento da sua projeção ortogonal sobre esse plano?",
+     "r": "\\(\\ell' = \\ell\\cos\\theta = 20\\cdot\\cos 60^\\circ = 20\\cdot 0{,}5 = 10\\,\\mathrm{cm}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       10
+      ],
+      "u": "cm",
+      "dica": "comprimento em cm"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um poliedro convexo tem 6 faces quadrangulares e 8 faces triangulares. Quantas arestas e quantos vértices ele tem?",
+     "r": "\\(2A = 6\\cdot 4 + 8\\cdot 3 = 48\\), então \\(A = 24\\). \\(F = 14\\), e Euler dá \\(V = 2 + 24 - 14 = 12\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       24,
+       12
+      ],
+      "u": "",
+      "dica": "arestas; vértices"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um poste vertical de 8 m está preso por um cabo de aço esticado que vai do topo do poste até um ponto do chão plano, a 6 m da base. Calcule o comprimento do cabo e o ângulo que ele forma com o chão.",
+     "r": "O poste é perpendicular ao chão, e a projeção do cabo sobre o chão mede 6 m. Cabo: \\(\\sqrt{8^2 + 6^2} = 10\\,\\mathrm{m}\\). Ângulo com o chão: \\(\\operatorname{tg}\\theta = \\frac{8}{6}\\), \\(\\theta \\approx 53{,}1^\\circ\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       10,
+       53.13010235415598
+      ],
+      "u": "",
+      "dica": "comprimento (m); ângulo (graus)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A soma dos ângulos de todas as faces de um poliedro convexo é \\(3600^\\circ\\), e ele tem 20 faces. Quantos vértices e quantas arestas ele tem?",
+     "r": "\\(S = (V - 2)\\cdot 360^\\circ = 3600^\\circ\\) dá \\(V - 2 = 10\\), então \\(V = 12\\). Euler: \\(A = V + F - 2 = 12 + 20 - 2 = 30\\). É o icosaedro.",
+     "gab": {
+      "t": "num",
+      "v": [
+       12,
+       30
+      ],
+      "u": "",
+      "dica": "vértices; arestas"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Sobre uma mesa, cubinhos iguais são empilhados em quatro pilhas encostadas, formando um quadrado \\(2\\times 2\\) visto de cima. No fundo, a pilha da esquerda tem 3 cubinhos e a da direita tem 1. Na frente, a pilha da esquerda tem 2 cubinhos e a da direita tem 1. Quantos quadradinhos aparecem na vista superior, na vista frontal e na vista lateral direita do conjunto?",
+     "r": "Vista superior: a altura some e aparecem as 4 pilhas, 4 quadradinhos. Vista frontal: a profundidade some, e em cada coluna vale a pilha mais alta. Coluna da esquerda: \\(\\max(3, 2) = 3\\); coluna da direita: \\(\\max(1, 1) = 1\\); total 4. Vista lateral direita: some a largura. Fileira da frente: \\(\\max(2, 1) = 2\\); fileira do fundo: \\(\\max(3, 1) = 3\\); total 5.",
+     "gab": {
+      "t": "num",
+      "v": [
+       4,
+       4,
+       5
+      ],
+      "u": "",
+      "dica": "superior; frontal; lateral"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um poliedro convexo tem apenas faces triangulares e quadrangulares, 20 arestas e 10 vértices. Quantas faces triangulares e quantas quadrangulares ele tem?",
+     "r": "Euler: \\(F = 2 + A - V = 2 + 20 - 10 = 12\\). Sejam \\(t\\) triângulos e \\(q\\) quadriláteros: \\(t + q = 12\\) e \\(3t + 4q = 2A = 40\\). Subtraindo 3 vezes a primeira da segunda: \\(q = 40 - 36 = 4\\), e \\(t = 8\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       8,
+       4
+      ],
+      "u": "",
+      "dica": "triangulares; quadrangulares"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um paralelepípedo reto-retângulo tem base de 3 cm por 4 cm e altura 12 cm. Calcule o comprimento da diagonal do sólido, o comprimento da projeção ortogonal dessa diagonal sobre a base e o ângulo que a diagonal forma com a base.",
+     "r": "A projeção da diagonal sobre a base é a diagonal da base: \\(\\sqrt{3^2 + 4^2} = 5\\,\\mathrm{cm}\\). Diagonal do sólido: \\(\\sqrt{5^2 + 12^2} = 13\\,\\mathrm{cm}\\). Ângulo com a base: \\(\\operatorname{tg}\\theta = \\frac{12}{5} = 2{,}4\\), \\(\\theta \\approx 67{,}4^\\circ\\). Conferência: \\(13\\cdot\\cos 67{,}4^\\circ \\approx 5\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       13,
+       5,
+       67.38013505195957
+      ],
+      "u": "",
+      "dica": "diagonal (cm); projeção (cm); ângulo (graus)"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Numa sala em forma de paralelepípedo, a reta \\(r\\) contém a aresta em que a parede da frente encontra o piso. A reta \\(s\\) contém a aresta vertical em que a parede do fundo encontra uma das paredes laterais. As retas \\(r\\) e \\(s\\) são:",
+     "alts": [
+      "paralelas",
+      "concorrentes",
+      "reversas",
+      "coincidentes",
+      "perpendiculares e concorrentes"
+     ],
+     "c": 2,
+     "com": "\\(r\\) é horizontal e está na frente; \\(s\\) é vertical e está no fundo. Não se encontram e não têm a mesma direção, logo nenhum plano contém as duas: são reversas. Quem marca paralelas esqueceu que paralelas precisam estar num mesmo plano."
+    },
+    {
+     "q": "Um poliedro convexo tem 9 vértices e 16 arestas. O número de faces é:",
+     "alts": [
+      "7",
+      "8",
+      "9",
+      "23",
+      "25"
+     ],
+     "c": 2,
+     "com": "\\(F = 2 + A - V = 2 + 16 - 9 = 9\\). É o caso da pirâmide de base octogonal. Quem troca o sinal e faz \\(V + A - 2\\) chega a 23."
+    },
+    {
+     "q": "Assinale a afirmação verdadeira.",
+     "alts": [
+      "Duas retas sem ponto comum são sempre paralelas.",
+      "Duas retas paralelas a um mesmo plano são paralelas entre si.",
+      "Três pontos quaisquer determinam um único plano.",
+      "Uma reta perpendicular a duas retas concorrentes de um plano é perpendicular a esse plano.",
+      "Dois planos perpendiculares a um terceiro são sempre paralelos entre si."
+     ],
+     "c": 3,
+     "com": "É o critério de perpendicularidade entre reta e plano. As outras falham em contraexemplos da sala: retas reversas não se encontram; no teto há retas em várias direções, todas paralelas ao piso; três pontos colineares estão em infinitos planos; duas paredes vizinhas são perpendiculares ao piso e se cortam."
+    },
+    {
+     "q": "(Estilo ENEM) Uma pessoa sobe uma escada caracol que dá voltas completas em torno de um poste vertical, sempre à mesma distância dele. A projeção ortogonal do trajeto dessa pessoa sobre o piso horizontal é:",
+     "alts": [
+      "um segmento de reta",
+      "uma circunferência",
+      "uma espiral",
+      "uma elipse",
+      "uma curva em forma de onda"
+     ],
+     "c": 1,
+     "com": "A projeção sobre o piso apaga a altura. Sobra só a volta em torno do poste, a uma distância constante dele: uma circunferência. A espiral apareceria se a distância ao poste mudasse durante a subida."
+    },
+    {
+     "q": "O poliedro de Platão que tem 12 faces pentagonais possui quantos vértices?",
+     "alts": [
+      "12",
+      "20",
+      "30",
+      "32",
+      "60"
+     ],
+     "c": 1,
+     "com": "\\(2A = 12\\cdot 5 = 60\\), então \\(A = 30\\). Euler: \\(V = 2 + 30 - 12 = 20\\). É o dodecaedro. O 30 é o número de arestas, e o 60 é a soma dos lados sem dividir por 2."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Retas reversas",
+     "v": "Não se encontram e não existe plano que contenha as duas. Só existem no espaço."
+    },
+    {
+     "f": "Relação de Euler",
+     "v": "\\(V - A + F = 2\\), para todo poliedro convexo."
+    },
+    {
+     "f": "Como contar arestas a partir das faces",
+     "v": "Some os lados de todas as faces e divida por 2: \\(2A = 3F_3 + 4F_4 + \\dots\\)"
+    },
+    {
+     "f": "Os cinco poliedros de Platão (faces)",
+     "v": "Tetraedro 4, cubo 6, octaedro 8, dodecaedro 12, icosaedro 20."
+    },
+    {
+     "f": "Projeção ortogonal de um segmento \\(\\ell\\) inclinado de \\(\\theta\\)",
+     "v": "\\(\\ell\\cos\\theta\\). Paralelo ao plano: tamanho real. Perpendicular: um ponto."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Dolce, O.; Pompeo, J. N. Fundamentos de Matemática Elementar, vol. 10: Geometria Espacial, Posição e Métrica, Atual, capítulos de paralelismo, perpendicularidade e aplicações (projeção ortogonal, distâncias e ângulo entre reta e plano)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dolce, O.; Pompeo, J. N. Fundamentos de Matemática Elementar, vol. 10: Geometria Espacial, Posição e Métrica, Atual, cap. \"Poliedros convexos\" (relação de Euler, poliedros de Platão e poliedros regulares)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Lima, E. L.; Carvalho, P. C. P.; Wagner, E.; Morgado, A. C. A Matemática do Ensino Médio, vol. 2, SBM (Coleção do Professor de Matemática), capítulos de geometria espacial: pontos, retas e planos, perpendicularismo e poliedros"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, Ática, volume de ensino médio, capítulos de geometria espacial de posição e de poliedros"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, Moderna, volume de ensino médio, capítulos de geometria de posição e de poliedros"
+    }
+   ],
+   "le": "Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 10 (Geometria Espacial), capítulos de paralelismo, perpendicularidade e poliedros convexos.",
+   "video": "",
+   "missao": {
+    "gancho": {
+     "h": "Quantas costuras tem uma bola?",
+     "p": "A bola de futebol tradicional é feita de 12 gomos pentagonais e 20 gomos hexagonais. Cada costura une exatamente dois gomos vizinhos.",
+     "palpite": {
+      "q": "Quantas costuras a bola tem?",
+      "alts": [
+       "32",
+       "60",
+       "90",
+       "180"
+      ],
+      "c": 2,
+      "rev": "Somando os lados dos gomos: \\(12\\cdot 5 + 20\\cdot 6 = 180\\). Cada costura é lado de dois gomos, então são \\(180/2 = 90\\). Os 32 são os gomos, e os 60 são os vértices, pela relação de Euler: \\(60 - 90 + 32 = 2\\)."
+     }
+    },
+    "sabia": "No diálogo Timeu, Platão associou quatro dos cinco poliedros regulares aos elementos fogo, terra, ar e água, e o dodecaedro ao Universo. Daí o nome poliedros de Platão.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Um viaduto reto passa por cima de uma avenida reta, em outra direção. As retas do viaduto e da avenida são:",
+      "alts": [
+       "paralelas",
+       "concorrentes",
+       "reversas",
+       "coincidentes"
+      ],
+      "c": 2,
+      "com": "Não se encontram e não têm a mesma direção: nenhum plano contém as duas. São reversas."
+     },
+     {
+      "apos": 1,
+      "tipo": "vf",
+      "q": "Dois planos distintos podem ter exatamente um ponto em comum.",
+      "v": false,
+      "com": "Se dois planos distintos se encontram, a interseção é uma reta inteira, como no encontro de duas paredes."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Um segmento de 10 cm forma 60° com um plano. Quanto mede a projeção ortogonal dele sobre o plano (cm)?",
+      "r": 5,
+      "com": "\\(10\\cdot\\cos 60^\\circ = 10\\cdot 0{,}5 = 5\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Um poliedro convexo tem 6 vértices e 12 arestas. Quantas faces ele tem?",
+      "r": 8,
+      "com": "Euler: \\(F = 2 + A - V = 2 + 12 - 6 = 8\\). É o octaedro."
+     },
+     {
+      "apos": 4,
+      "tipo": "escolha",
+      "q": "Uma lata cilíndrica está em pé sobre a mesa. Qual é a vista superior dela?",
+      "alts": [
+       "um retângulo",
+       "um círculo",
+       "uma elipse",
+       "um quadrado"
+      ],
+      "c": 1,
+      "com": "Vista de cima, a altura some e sobra a base: um círculo. O retângulo é a vista frontal."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "angulo",
+      "cfg": {
+       "alvo": 60,
+       "trig": true
+      },
+      "missao": "Incline o segmento até a projeção dele no chão (o cosseno) valer metade do comprimento.",
+      "dica": "Procure o ângulo de cosseno 0,5.",
+      "fim": "Com \\(60^\\circ\\), a projeção é \\(\\ell\\cos 60^\\circ = \\frac{\\ell}{2}\\). Com \\(0^\\circ\\) ela teria o tamanho real, e com \\(90^\\circ\\) viraria um ponto."
+     },
+     {
+      "w": "plano",
+      "cfg": {
+       "pontos": [
+        [
+         2,
+         3
+        ],
+        [
+         -1,
+         4
+        ],
+        [
+         0,
+         -2
+        ]
+       ],
+       "lim": 5
+      },
+      "missao": "Três drones estão em (2, 3) a 5 m de altura, em (−1, 4) a 2 m e em (0, −2) a 8 m. Marque a projeção ortogonal de cada um no chão.",
+      "dica": "A projeção no chão apaga a altura.",
+      "fim": "A vista superior guarda só as duas coordenadas do chão. As alturas 5, 2 e 8 não aparecem."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "O octaedro tem 8 faces triangulares. Quantas arestas ele tem?",
+      "r": 12,
+      "com": "\\(2A = 8\\cdot 3 = 24\\), então \\(A = 12\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Qual poliedro de Platão tem faces pentagonais?",
+      "alts": [
+       "icosaedro",
+       "dodecaedro",
+       "octaedro",
+       "tetraedro"
+      ],
+      "c": 1,
+      "com": "O dodecaedro tem 12 pentágonos. Tetraedro, octaedro e icosaedro têm faces triangulares."
+     },
+     {
+      "tipo": "vf",
+      "q": "Duas retas reversas estão sempre num mesmo plano.",
+      "v": false,
+      "com": "É o contrário: reversas são as retas que não cabem num mesmo plano."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue o poliedro de Platão ao número de faces.",
+      "pares": [
+       [
+        "tetraedro",
+        "4"
+       ],
+       [
+        "cubo",
+        "6"
+       ],
+       [
+        "octaedro",
+        "8"
+       ],
+       [
+        "icosaedro",
+        "20"
+       ]
+      ],
+      "com": "O nome grego já conta as faces: tetra 4, hexa 6, octa 8, dodeca 12, icosa 20."
+     },
+     {
+      "tipo": "numero",
+      "q": "O icosaedro tem 20 faces e 30 arestas. Quantos vértices?",
+      "r": 12,
+      "com": "\\(V = 2 + A - F = 2 + 30 - 20 = 12\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene do menor para o maior número de vértices.",
+      "itens": [
+       "tetraedro",
+       "octaedro",
+       "cubo",
+       "icosaedro",
+       "dodecaedro"
+      ],
+      "com": "4, 6, 8, 12 e 20 vértices. O octaedro tem mais faces que o cubo, mas menos vértices."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "escolha",
+     "q": "Qual destes arranjos de seis quadrados fecha um cubo?",
+     "alts": [
+      "<svg viewBox=\"0 0 120 84\" role=\"img\" aria-label=\"arranjo de quadrados\"><rect x=\"6\" y=\"6\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"24\" y=\"6\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"42\" y=\"6\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"60\" y=\"6\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"78\" y=\"6\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"96\" y=\"6\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+      "<svg viewBox=\"0 0 120 84\" role=\"img\" aria-label=\"arranjo de quadrados\"><rect x=\"6\" y=\"6\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"24\" y=\"6\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"42\" y=\"6\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"6\" y=\"24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"24\" y=\"24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"42\" y=\"24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+      "<svg viewBox=\"0 0 120 84\" role=\"img\" aria-label=\"arranjo de quadrados\"><rect x=\"6\" y=\"6\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"24\" y=\"6\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"42\" y=\"6\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"24\" y=\"24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"24\" y=\"42\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"24\" y=\"60\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
+      "<svg viewBox=\"0 0 120 84\" role=\"img\" aria-label=\"arranjo de quadrados\"><rect x=\"6\" y=\"6\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"24\" y=\"6\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"6\" y=\"24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"24\" y=\"24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"6\" y=\"42\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"24\" y=\"42\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>"
+     ],
+     "c": 2,
+     "com": "O arranjo em T fecha: a fileira de quatro dá a volta no cubo e as duas abas viram as tampas. A fileira de seis e os blocos 2 por 3 sobrepõem faces."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Conte os elementos do cubo.",
+     "txt": "Vértices: [], arestas: [], faces: []",
+     "tiles": [
+      "8",
+      "12",
+      "6",
+      "4",
+      "10"
+     ],
+     "r": [
+      "8",
+      "12",
+      "6"
+     ],
+     "com": "\\(8 - 12 + 6 = 2\\): a relação de Euler confere."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte a relação de Euler.",
+     "tiles": [
+      "V",
+      "−",
+      "A",
+      "+",
+      "F",
+      "=",
+      "2",
+      "0",
+      "×"
+     ],
+     "r": [
+      "V",
+      "−",
+      "A",
+      "+",
+      "F",
+      "=",
+      "2"
+     ],
+     "ou": [
+      [
+       "V",
+       "+",
+       "F",
+       "−",
+       "A",
+       "=",
+       "2"
+      ],
+      [
+       "F",
+       "−",
+       "A",
+       "+",
+       "V",
+       "=",
+       "2"
+      ],
+      [
+       "F",
+       "+",
+       "V",
+       "−",
+       "A",
+       "=",
+       "2"
+      ]
+     ],
+     "com": "\\(V - A + F = 2\\) para todo poliedro convexo. As arestas entram com sinal de menos."
+    },
+    {
+     "tipo": "numero",
+     "q": "Uma bola tem 12 gomos pentagonais e 20 hexagonais. Quantas arestas?",
+     "r": 90,
+     "com": "\\(2A = 12\\cdot 5 + 20\\cdot 6 = 180\\), então \\(A = 90\\). Não esqueça de dividir por 2."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue o poliedro de Platão às suas faces.",
+     "pares": [
+      [
+       "tetraedro",
+       "4 triângulos"
+      ],
+      [
+       "cubo",
+       "6 quadrados"
+      ],
+      [
+       "octaedro",
+       "8 triângulos"
+      ],
+      [
+       "dodecaedro",
+       "12 pentágonos"
+      ]
+     ],
+     "com": "O quinto é o icosaedro, com 20 triângulos."
+    },
+    {
+     "tipo": "vf",
+     "q": "No espaço, duas retas que não se encontram são sempre paralelas.",
+     "v": false,
+     "com": "Podem ser reversas: não se encontram e não cabem num mesmo plano, como um viaduto e a avenida embaixo."
+    },
+    {
+     "tipo": "widget",
+     "w": "angulo",
+     "cfg": {
+      "alvo": 60,
+      "trig": true
+     },
+     "q": "Incline o segmento até a projeção no chão (cosseno) valer metade do comprimento.",
+     "resp": "60°",
+     "com": "Projeção \\(= \\ell\\cos\\theta\\), e \\(\\cos 60^\\circ = 0{,}5\\)."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Do menor para o maior número de vértices:",
+     "itens": [
+      "tetraedro",
+      "octaedro",
+      "cubo",
+      "icosaedro",
+      "dodecaedro"
+     ],
+     "com": "4, 6, 8, 12 e 20 vértices."
+    },
+    {
+     "tipo": "numero",
+     "q": "Um poliedro convexo tem 10 vértices e 7 faces. Quantas arestas?",
+     "r": 15,
+     "com": "\\(A = V + F - 2 = 10 + 7 - 2 = 15\\)."
+    }
+   ]
+  },
+  {
+   "id": 189,
+   "t": "Troncos, sólidos de revolução e inscrição de sólidos",
+   "min": 28,
+   "intro": "Balde, copo descartável, vaso de planta e abajur não são cilindros nem cones: são troncos. Peças feitas no torno são sólidos de revolução. E os vestibulares gostam de encaixar um sólido dentro do outro. Este conteúdo junta as três ideias usando só o que você já sabe de prismas, cilindros, pirâmides, cones e esfera.",
+   "secoes": [
+    {
+     "h": "O balde é um cone sem a ponta",
+     "p": [
+      "Pegue um copo descartável e prolongue a parede dele para baixo, na imaginação. As linhas se encontram num ponto: o copo é um cone do qual alguém cortou a ponta. O mesmo vale para um balde, um vaso de planta ou um abajur. O sólido que sobra quando você corta um cone ou uma pirâmide por um plano <b>paralelo à base</b> e retira a ponta chama-se <b>tronco</b>.",
+      "A ideia que resolve tudo é que a ponta retirada é uma miniatura do sólido inteiro: os dois são <b>semelhantes</b>. Se o corte passa a uma distância \\(d\\) do vértice e a altura total é \\(H\\), a razão de semelhança é \\(k = \\frac{d}{H}\\). Toda medida de comprimento da ponta (raio, aresta da base, geratriz, apótema) é a medida correspondente do sólido inteiro multiplicada por \\(k\\). Toda área é multiplicada por \\(k^2\\), inclusive a área da secção em relação à área da base. Todo volume é multiplicado por \\(k^3\\).",
+      "Em números: uma pirâmide de altura 9 cm e base de \\(81\\,\\mathrm{cm^2}\\) é cortada a 3 cm do vértice. Então \\(k = \\frac{3}{9} = \\frac{1}{3}\\), a secção tem \\(81\\cdot\\frac{1}{9} = 9\\,\\mathrm{cm^2}\\), e a pirâmide de cima tem \\(\\frac{1}{27}\\) do volume total. Como o total é \\(\\frac{81\\cdot 9}{3} = 243\\,\\mathrm{cm^3}\\), a ponta tem \\(9\\,\\mathrm{cm^3}\\) e o tronco fica com \\(234\\,\\mathrm{cm^3}\\). Dois cuidados: \\(k\\) se mede sempre <b>a partir do vértice</b>, nunca a partir da base, e \\(k^3\\) é a fração da ponta, não a do tronco. A fração do tronco é \\(1 - k^3\\)."
+     ]
+    },
+    {
+     "h": "Volume e área do tronco",
+     "p": [
+      "Há dois caminhos para o volume. O primeiro é a <b>diferença</b>: \\(V_{\\text{tronco}} = V_{\\text{inteiro}} - V_{\\text{ponta}} = V_{\\text{inteiro}}\\,(1 - k^3)\\). Quando o problema dá só o tronco, com raios \\(R\\) e \\(r\\) e altura \\(h\\), reconstrua a ponta. No corte pelo eixo aparecem dois triângulos semelhantes: se \\(x\\) é a altura do cone retirado, \\(\\frac{x}{x + h} = \\frac{r}{R}\\), o que dá \\(x = \\frac{h\\,r}{R - r}\\). Para \\(R = 6\\), \\(r = 3\\) e \\(h = 4\\), sai \\(x = 4\\): o cone inteiro tinha altura 8.",
+      "O segundo caminho é a <b>fórmula direta</b>, que vale para qualquer tronco de bases paralelas com áreas \\(A_B\\) e \\(A_b\\): \\(V = \\frac{h}{3}\\left(A_B + \\sqrt{A_B\\,A_b} + A_b\\right)\\). No tronco de cone ela vira a expressão que você já conhece, \\(V = \\frac{\\pi h}{3}(R^2 + Rr + r^2)\\). No tronco de pirâmide de bases quadradas de lados \\(L\\) e \\(\\ell\\), vira \\(V = \\frac{h}{3}(L^2 + L\\ell + \\ell^2)\\). No exemplo anterior, a fórmula dá \\(\\frac{4\\pi}{3}(36 + 18 + 9) = 84\\pi\\). Pela diferença, o cone inteiro tem \\(\\frac{\\pi\\cdot 36\\cdot 8}{3} = 96\\pi\\), a ponta tem \\(\\frac{\\pi\\cdot 9\\cdot 4}{3} = 12\\pi\\), e sobram \\(84\\pi\\).",
+      "Para as áreas, o triângulo retângulo importante tem catetos \\(h\\) e \\(R - r\\). A hipotenusa é a <b>geratriz do tronco</b>: \\(g^2 = h^2 + (R - r)^2\\). A área lateral do tronco de cone é \\(A_l = \\pi (R + r)\\,g\\), e a total soma os dois círculos das bases. No tronco de pirâmide regular, as faces laterais são trapézios isósceles. A altura desses trapézios é o apótema do tronco, que no caso de bases quadradas vale \\(m^2 = h^2 + \\left(\\frac{L - \\ell}{2}\\right)^2\\)."
+     ]
+    },
+    {
+     "h": "Sólidos de revolução",
+     "p": [
+      "No torno de oleiro, o barro gira e a mão do artesão desenha o perfil do vaso. Um <b>sólido de revolução</b> nasce assim: uma figura plana dá uma volta completa em torno de uma reta do seu plano, o <b>eixo</b>. Cada ponto da figura descreve uma circunferência, e o raio dessa circunferência é a distância do ponto ao eixo. Um retângulo que gira em torno de um lado gera um cilindro: o lado que está no eixo é a altura, e o outro é o raio. Um triângulo retângulo que gira em torno de um cateto gera um cone: o cateto do eixo é a altura, o outro é o raio, e a hipotenusa é a geratriz. Um trapézio retângulo que gira em torno do lado perpendicular às bases gera um tronco de cone, e as bases do trapézio são os raios. Um semicírculo em torno do diâmetro gera uma esfera.",
+      "Trocar o eixo muda o sólido, e é aí que a prova cobra atenção. Tome o triângulo retângulo de lados 3, 4 e 5. Girando em torno do cateto 3, o raio é 4 e a altura é 3: \\(V = \\frac{\\pi\\cdot 16\\cdot 3}{3} = 16\\pi\\). Girando em torno do cateto 4, o raio é 3 e a altura é 4: \\(V = \\frac{\\pi\\cdot 9\\cdot 4}{3} = 12\\pi\\). O raio pesa mais porque entra ao quadrado. Girando em torno da hipotenusa, o resultado são <b>dois cones colados pela base</b>. O raio comum é a altura relativa à hipotenusa, \\(\\frac{3\\cdot 4}{5} = 2{,}4\\), e as alturas dos dois cones somam 5. O volume é \\(\\frac{\\pi\\cdot 2{,}4^2\\cdot 5}{3} = 9{,}6\\pi\\).",
+      "Muitos sólidos de revolução são composições. Um trapézio retângulo de bases 6 e 3 e altura 4, girando em torno da base maior, gera um cilindro de raio 4 e altura 3 colado a um cone de raio 4 e altura 3: \\(V = 48\\pi + 16\\pi = 64\\pi\\). O roteiro é sempre o mesmo: desenhe a figura e o seu espelho do outro lado do eixo, marque os raios como distâncias ao eixo, decomponha o sólido em cilindros, cones e troncos, e some ou subtraia os volumes."
+     ]
+    },
+    {
+     "h": "Esfera com cubo, cilindro e cone",
+     "p": [
+      "Nos problemas de inscrição, a regra que você viu no conteúdo de esfera continua valendo: desenhe a secção que passa pelo centro e pelos pontos de contato, e a relação entre as medidas aparece. No cubo de aresta \\(a\\), a esfera <b>inscrita</b> toca o centro das seis faces e tem raio \\(\\frac{a}{2}\\). A esfera <b>circunscrita</b> passa pelos oito vértices e tem raio \\(\\frac{a\\sqrt{3}}{2}\\). A razão entre os dois raios é \\(\\sqrt{3}\\). Então a razão entre as áreas das esferas é 3, e a razão entre os volumes é \\(3\\sqrt{3} \\approx 5{,}2\\).",
+      "Uma esfera só fica inscrita num cilindro, tocando as duas bases e toda a lateral, se a altura do cilindro for igual ao diâmetro: \\(h = 2r\\), com \\(R = r\\). É o cilindro equilátero. No sentido inverso, um cilindro inscrito numa esfera de raio \\(R\\) tem a secção pelo eixo igual a um retângulo \\(2r \\times h\\) com diagonal \\(2R\\): \\((2r)^2 + h^2 = (2R)^2\\). Numa esfera de raio 5, o cilindro inscrito de altura 8 tem \\(4r^2 = 100 - 64 = 36\\), logo \\(r = 3\\) e \\(V = \\pi\\cdot 9\\cdot 8 = 72\\pi\\).",
+      "Para a esfera inscrita num cone reto de raio \\(r\\), altura \\(h\\) e geratriz \\(g\\), a secção pelo eixo mostra um círculo inscrito num triângulo isósceles. O centro fica no eixo, a uma altura \\(\\rho\\) da base, e o raio que vai do centro ao ponto de tangência na geratriz forma, com o vértice, um triângulo retângulo semelhante ao triângulo de lados \\(r\\), \\(h\\) e \\(g\\): \\(\\frac{\\rho}{h - \\rho} = \\frac{r}{g}\\). Isolando, \\(\\rho = \\frac{r\\,h}{g + r}\\)."
+     ]
+    },
+    {
+     "h": "Cilindro equilátero e cone equilátero",
+     "p": [
+      "O <b>cilindro equilátero</b> tem como secção pelo eixo um quadrado: \\(h = 2r\\). Tudo sai das fórmulas que você já conhece, trocando \\(h\\) por \\(2r\\): área lateral \\(2\\pi r\\cdot 2r = 4\\pi r^2\\), área total \\(4\\pi r^2 + 2\\pi r^2 = 6\\pi r^2\\) e volume \\(\\pi r^2\\cdot 2r = 2\\pi r^3\\).",
+      "O <b>cone equilátero</b> tem como secção pelo eixo um triângulo equilátero de lado \\(2r\\). Então a geratriz é \\(g = 2r\\) e a altura é a do triângulo equilátero, \\(h = r\\sqrt{3}\\). Área lateral: \\(\\pi r g = 2\\pi r^2\\). Área total: \\(2\\pi r^2 + \\pi r^2 = 3\\pi r^2\\). Volume: \\(\\frac{\\pi r^2\\cdot r\\sqrt{3}}{3} = \\frac{\\pi r^3\\sqrt{3}}{3}\\). A planificação da lateral é um semicírculo, porque o ângulo do setor é \\(360^\\circ\\cdot\\frac{r}{g} = 180^\\circ\\).",
+      "Não vale a pena decorar essa tabela. Decore só as duas definições, \\(h = 2r\\) no cilindro e \\(g = 2r\\) no cone, e deduza o resto em duas linhas."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, o tronco aparece em baldes, copos, vasos e reservatórios, pedindo a capacidade em litros ou a fração ocupada pelo líquido. Os vestibulares tradicionais cobram a razão \\(k^3\\) em cortes paralelos à base, a rotação de triângulos e trapézios e a inscrição de esfera em cubo, cilindro e cone, muitas vezes pedindo só uma razão.",
+      "As pegadinhas mais comuns: medir \\(k\\) a partir da base em vez do vértice; responder \\(k^3\\) quando a pergunta é sobre o tronco; tratar o tronco como um cilindro com a média dos raios; trocar raio e altura ao girar a figura; usar a altura no lugar da geratriz na área lateral; esquecer que cilindro equilátero tem altura igual ao <i>diâmetro</i>, não ao raio. Um hábito que evita erro: antes de qualquer conta, desenhe a secção pelo eixo. Nela o tronco vira um trapézio, o cone vira um triângulo e a esfera vira um círculo: o problema passa a ser de geometria plana.",
+      "<b>Resumo para revisar</b>: corte paralelo à base a uma distância \\(d\\) do vértice: \\(k = \\frac{d}{H}\\), comprimentos vezes \\(k\\), áreas vezes \\(k^2\\), volumes vezes \\(k^3\\); tronco \\(= 1 - k^3\\) do total. Tronco qualquer: \\(V = \\frac{h}{3}(A_B + \\sqrt{A_B A_b} + A_b)\\). Tronco de cone: \\(g^2 = h^2 + (R - r)^2\\) e \\(A_l = \\pi(R + r)g\\). Revolução: retângulo gera cilindro, triângulo retângulo gera cone, trapézio retângulo gera tronco, semicírculo gera esfera; o raio é a distância ao eixo. Cubo: esfera inscrita \\(\\frac{a}{2}\\), circunscrita \\(\\frac{a\\sqrt{3}}{2}\\). Cilindro inscrito na esfera: \\((2r)^2 + h^2 = (2R)^2\\). Esfera inscrita no cone: \\(\\rho = \\frac{rh}{g + r}\\). Cilindro equilátero: \\(h = 2r\\), \\(V = 2\\pi r^3\\). Cone equilátero: \\(g = 2r\\), \\(h = r\\sqrt{3}\\), \\(V = \\frac{\\pi r^3\\sqrt{3}}{3}\\)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[k=\\frac{d}{H},\\qquad \\frac{A_{\\text{secção}}}{A_{\\text{base}}}=k^2,\\qquad \\frac{V_{\\text{ponta}}}{V_{\\text{inteiro}}}=k^3\\]",
+     "d": "corte paralelo à base a uma distância \\(d\\) do vértice; o tronco fica com \\(1-k^3\\) do volume"
+    },
+    {
+     "f": "\\[V=\\frac{h}{3}\\left(A_B+\\sqrt{A_B\\,A_b}+A_b\\right)\\]",
+     "d": "volume de qualquer tronco de bases paralelas de áreas \\(A_B\\) e \\(A_b\\) e altura \\(h\\)"
+    },
+    {
+     "f": "\\[g^2=h^2+(R-r)^2,\\qquad A_l=\\pi(R+r)\\,g\\]",
+     "d": "geratriz e área lateral do tronco de cone"
+    },
+    {
+     "f": "\\[(2r)^2+h^2=(2R)^2\\]",
+     "d": "cilindro de raio \\(r\\) e altura \\(h\\) inscrito na esfera de raio \\(R\\)"
+    },
+    {
+     "f": "\\[\\rho=\\frac{r\\,h}{g+r}\\]",
+     "d": "raio da esfera inscrita no cone reto de raio \\(r\\), altura \\(h\\) e geratriz \\(g\\)"
+    },
+    {
+     "f": "\\[h=2r,\\ V=2\\pi r^3\\qquad\\text{e}\\qquad g=2r,\\ h=r\\sqrt3,\\ V=\\frac{\\pi r^3\\sqrt3}{3}\\]",
+     "d": "cilindro equilátero (à esquerda) e cone equilátero (à direita)"
+    }
+   ],
+   "figs": [
+    {
+     "s": 0,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 320\" font-family=\"Space Grotesk, sans-serif\"><polygon points=\"190,30 146.66666666666666,116.7 233.33333333333334,116.7\" stroke=\"#D99A1E\" stroke-width=\"1.5\" fill=\"#D99A1E\" fill-opacity=\"0.15\"/><polygon points=\"146.7,116.7 233.3,116.7 320,290 60,290\" stroke=\"#1B1726\" stroke-width=\"1.5\" fill=\"#8762F3\" fill-opacity=\"0.12\"/><line x1=\"190\" y1=\"30\" x2=\"190\" y2=\"290\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"190\" y1=\"116.7\" x2=\"233.3\" y2=\"116.7\" stroke=\"#3D2A9E\" stroke-width=\"2.5\"/><line x1=\"190\" y1=\"290\" x2=\"320\" y2=\"290\" stroke=\"#8762F3\" stroke-width=\"2.5\"/><text x=\"182\" y=\"85.3\" font-size=\"13\" fill=\"#9A6B0C\" text-anchor=\"end\">4</text><text x=\"182\" y=\"208.3\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">h = 8</text><text x=\"243.3\" y=\"120.7\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"start\">r = 2</text><text x=\"255.0\" y=\"308\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\">R = 6</text><text x=\"190\" y=\"20\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">V</text><text x=\"252\" y=\"215\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\">tronco</text><text x=\"375\" y=\"70\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"start\">corte paralelo à base (secção pelo eixo)</text><text x=\"375\" y=\"104\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">k = 4/12 = 1/3</text><text x=\"375\" y=\"130\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"start\">raio: r = 6 · 1/3 = 2</text><text x=\"375\" y=\"156\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">área da secção: (1/3)² = 1/9 da base</text><text x=\"375\" y=\"182\" font-size=\"13\" fill=\"#9A6B0C\" text-anchor=\"start\">cone de cima: (1/3)³ = 1/27 do volume</text><text x=\"375\" y=\"208\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\" font-weight=\"600\">tronco: 26/27 do volume</text><text x=\"375\" y=\"246\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">144π − 16π/3 = 416π/3 cm³</text></svg>",
+     "leg": "Secção pelo eixo de um cone de raio 6 e altura 12 cortado a 4 do vértice: a ponta é semelhante ao cone inteiro com \\(k=\\frac13\\), e o tronco fica com \\(\\frac{26}{27}\\) do volume."
+    },
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><line x1=\"110\" y1=\"40\" x2=\"110\" y2=\"240\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M104 46 a14 5 0 1 0 12 -3\" fill=\"none\" stroke=\"#9A96A3\" stroke-width=\"1.2\"/><polygon points=\"110,70 172,70 172,210 110,210\" stroke=\"#8762F3\" stroke-width=\"2\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><line x1=\"48\" y1=\"70\" x2=\"48\" y2=\"210\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><ellipse cx=\"110\" cy=\"70\" rx=\"62\" ry=\"12.4\" stroke=\"#1B1726\" stroke-width=\"1.2\" fill=\"none\"/><ellipse cx=\"110\" cy=\"210\" rx=\"62\" ry=\"12.4\" stroke=\"#1B1726\" stroke-width=\"1.2\" fill=\"none\"/><text x=\"110\" y=\"268\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">retângulo</text><text x=\"110\" y=\"287\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">cilindro</text><line x1=\"320\" y1=\"40\" x2=\"320\" y2=\"240\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M314 46 a14 5 0 1 0 12 -3\" fill=\"none\" stroke=\"#9A96A3\" stroke-width=\"1.2\"/><polygon points=\"320,70 382,210 320,210\" stroke=\"#8762F3\" stroke-width=\"2\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><line x1=\"320\" y1=\"70\" x2=\"258\" y2=\"210\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><ellipse cx=\"320\" cy=\"210\" rx=\"62\" ry=\"12.4\" stroke=\"#1B1726\" stroke-width=\"1.2\" fill=\"none\"/><text x=\"320\" y=\"268\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">triângulo retângulo</text><text x=\"320\" y=\"287\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">cone</text><line x1=\"530\" y1=\"40\" x2=\"530\" y2=\"240\" stroke=\"#9A96A3\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><path d=\"M524 46 a14 5 0 1 0 12 -3\" fill=\"none\" stroke=\"#9A96A3\" stroke-width=\"1.2\"/><polygon points=\"530,70 558,70 592,210 530,210\" stroke=\"#8762F3\" stroke-width=\"2\" fill=\"#8762F3\" fill-opacity=\"0.15\"/><line x1=\"502\" y1=\"70\" x2=\"468\" y2=\"210\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><ellipse cx=\"530\" cy=\"70\" rx=\"28\" ry=\"5.6\" stroke=\"#1B1726\" stroke-width=\"1.2\" fill=\"none\"/><ellipse cx=\"530\" cy=\"210\" rx=\"62\" ry=\"12.4\" stroke=\"#1B1726\" stroke-width=\"1.2\" fill=\"none\"/><text x=\"530\" y=\"268\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">trapézio retângulo</text><text x=\"530\" y=\"287\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">tronco de cone</text></svg>",
+     "leg": "A figura roxa gira em torno do eixo tracejado. O lado que está no eixo vira a altura, e a distância de cada ponto ao eixo vira raio."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um cone reto de raio 6 cm e altura 12 cm é cortado por um plano paralelo à base, a 4 cm do vértice. Calcule o raio da secção e o volume do tronco.",
+     "r": "Passo 1: razão de semelhança entre a ponta e o cone inteiro: \\(k = \\frac{4}{12} = \\frac{1}{3}\\). Passo 2: raio da secção: \\(6\\cdot\\frac{1}{3} = 2\\,\\mathrm{cm}\\). Passo 3: volume do cone inteiro: \\(\\frac{\\pi\\cdot 36\\cdot 12}{3} = 144\\pi\\). Passo 4: a ponta tem \\(k^3 = \\frac{1}{27}\\) disso, \\(\\frac{16\\pi}{3}\\). Passo 5: tronco: \\(144\\pi - \\frac{16\\pi}{3} = \\frac{416\\pi}{3} \\approx 435{,}6\\,\\mathrm{cm^3}\\). Conferência pela fórmula direta, com \\(R = 6\\), \\(r = 2\\) e \\(h = 8\\): \\(\\frac{8\\pi}{3}(36 + 12 + 4) = \\frac{416\\pi}{3}\\). Bate."
+    },
+    {
+     "q": "Um trapézio retângulo tem bases de 6 cm e 3 cm e altura 4 cm. Ele gira uma volta completa em torno do lado perpendicular às bases. Calcule o volume e a área lateral do sólido gerado.",
+     "r": "Passo 1: o lado do eixo é a altura do sólido, \\(h = 4\\), e as bases do trapézio são os raios: \\(R = 6\\) e \\(r = 3\\). O sólido é um tronco de cone. Passo 2: \\(V = \\frac{4\\pi}{3}(36 + 18 + 9) = 84\\pi \\approx 263{,}9\\,\\mathrm{cm^3}\\). Passo 3: geratriz: \\(g = \\sqrt{4^2 + (6 - 3)^2} = 5\\,\\mathrm{cm}\\). Passo 4: \\(A_l = \\pi(6 + 3)\\cdot 5 = 45\\pi \\approx 141{,}4\\,\\mathrm{cm^2}\\)."
+    },
+    {
+     "q": "Uma esfera está inscrita num cone reto de raio 6 cm e altura 8 cm. Calcule o raio da esfera e a fração do volume do cone que ela ocupa.",
+     "r": "Passo 1: geratriz: \\(g = \\sqrt{6^2 + 8^2} = 10\\,\\mathrm{cm}\\). Passo 2: na secção pelo eixo, o centro da esfera fica a uma altura \\(\\rho\\) da base e a \\(8 - \\rho\\) do vértice. Por semelhança, \\(\\frac{\\rho}{8 - \\rho} = \\frac{6}{10}\\), então \\(10\\rho = 48 - 6\\rho\\) e \\(\\rho = 3\\,\\mathrm{cm}\\). Passo 3: \\(V_{\\text{esfera}} = \\frac{4\\pi\\cdot 27}{3} = 36\\pi\\) e \\(V_{\\text{cone}} = \\frac{\\pi\\cdot 36\\cdot 8}{3} = 96\\pi\\). Passo 4: fração \\(= \\frac{36}{96} = \\frac{3}{8} = 0{,}375\\). Conferência pela fórmula: \\(\\rho = \\frac{6\\cdot 8}{10 + 6} = 3\\)."
+    }
+   ],
+   "erros": [
+    "Medir a razão \\(k\\) a partir da base. A semelhança é entre a ponta e o sólido inteiro, então \\(k\\) é a distância do vértice ao corte dividida pela altura total.",
+    "Responder \\(k^3\\) quando a pergunta é sobre o tronco. A ponta tem \\(k^3\\) do volume, e o tronco tem \\(1 - k^3\\).",
+    "Calcular o tronco de cone como um cilindro com a média dos raios. O resultado fica menor que o correto. Use a fórmula do tronco ou a diferença entre dois cones.",
+    "Trocar raio e altura num sólido de revolução. O lado que fica sobre o eixo é a altura, e o raio é a distância ao eixo. No cilindro equilátero, a altura é igual ao diâmetro, não ao raio."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Uma pirâmide de volume \\(270\\,\\mathrm{cm^3}\\) é cortada por um plano paralelo à base que passa a um terço da altura, contado a partir do vértice. Calcule o volume da pirâmide menor e o volume do tronco.",
+     "r": "\\(k = \\frac{1}{3}\\), então a pirâmide menor tem \\(\\frac{1}{27}\\) do volume: \\(\\frac{270}{27} = 10\\,\\mathrm{cm^3}\\). Tronco: \\(270 - 10 = 260\\,\\mathrm{cm^3}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       10,
+       260
+      ],
+      "u": "",
+      "dica": "pirâmide menor (cm³); tronco (cm³)"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um retângulo de lados 3 cm e 5 cm gira uma volta completa em torno do lado de 5 cm. Qual é o volume do sólido gerado?",
+     "r": "É um cilindro de altura 5 e raio 3: \\(V = \\pi\\cdot 3^2\\cdot 5 = 45\\pi \\approx 141{,}4\\,\\mathrm{cm^3}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       141.3716694115407
+      ],
+      "u": "cm³",
+      "dica": "volume em cm³"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um cilindro equilátero tem raio 4 cm. Calcule a sua altura e o seu volume.",
+     "r": "\\(h = 2r = 8\\,\\mathrm{cm}\\). \\(V = \\pi\\cdot 16\\cdot 8 = 128\\pi \\approx 402{,}1\\,\\mathrm{cm^3}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       8,
+       402.1238596594935
+      ],
+      "u": "",
+      "dica": "altura (cm); volume (cm³)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um tronco de cone tem raios das bases 9 cm e 4 cm e altura 12 cm. Calcule a geratriz e o volume.",
+     "r": "\\(g = \\sqrt{12^2 + (9 - 4)^2} = \\sqrt{169} = 13\\,\\mathrm{cm}\\). \\(V = \\frac{12\\pi}{3}(81 + 36 + 16) = 4\\pi\\cdot 133 = 532\\pi \\approx 1671{,}3\\,\\mathrm{cm^3}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       13,
+       1671.32729170977
+      ],
+      "u": "",
+      "dica": "geratriz (cm); volume (cm³)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um triângulo retângulo de catetos 3 cm e 4 cm gira uma volta completa em torno da hipotenusa. Calcule o volume do sólido gerado.",
+     "r": "A hipotenusa mede 5 e a altura relativa a ela é \\(\\frac{3\\cdot 4}{5} = 2{,}4\\,\\mathrm{cm}\\), que é o raio comum de dois cones cujas alturas somam 5. \\(V = \\frac{\\pi\\cdot 2{,}4^2\\cdot 5}{3} = 9{,}6\\pi \\approx 30{,}2\\,\\mathrm{cm^3}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       30.159289474462014
+      ],
+      "u": "cm³",
+      "dica": "volume em cm³"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um tronco de pirâmide regular tem bases quadradas de lados 10 cm e 4 cm e altura 6 cm. Calcule o volume e a área lateral.",
+     "r": "\\(V = \\frac{6}{3}(100 + 40 + 16) = 312\\,\\mathrm{cm^3}\\). Apótema do tronco: \\(m = \\sqrt{6^2 + \\left(\\frac{10 - 4}{2}\\right)^2} = \\sqrt{45} \\approx 6{,}71\\,\\mathrm{cm}\\). Cada face lateral é um trapézio de área \\(\\frac{(10 + 4)\\cdot 6{,}71}{2} \\approx 46{,}96\\). As quatro: \\(28\\sqrt{45} \\approx 187{,}8\\,\\mathrm{cm^2}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       312,
+       187.82971010998233
+      ],
+      "u": "",
+      "dica": "volume (cm³); área lateral (cm²)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Um copo tem a forma de um tronco de cone com 12 cm de altura, raio do fundo 3 cm e raio da boca 5 cm. Ele recebe suco até a metade da altura. Usando \\(\\pi = 3\\), quantos mililitros de suco há no copo, e que porcentagem da capacidade do copo isso representa?",
+     "r": "O raio cresce de forma linear com a altura, então na metade ele vale \\(\\frac{3 + 5}{2} = 4\\,\\mathrm{cm}\\). Suco: tronco de raios 3 e 4 e altura 6: \\(\\frac{3\\cdot 6}{3}(9 + 12 + 16) = 6\\cdot 37 = 222\\,\\mathrm{cm^3} = 222\\,\\mathrm{mL}\\). Copo cheio: \\(\\frac{3\\cdot 12}{3}(9 + 15 + 25) = 12\\cdot 49 = 588\\,\\mathrm{mL}\\). Porcentagem: \\(\\frac{222}{588} \\approx 37{,}8\\%\\). Metade da altura não é metade do volume: a parte de cima é mais larga.",
+     "gab": {
+      "t": "num",
+      "v": [
+       222,
+       37.755102040816325
+      ],
+      "u": "",
+      "dica": "volume (mL); porcentagem (%)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um cilindro equilátero está inscrito numa esfera de raio 6 cm. Calcule o raio do cilindro, o volume do cilindro e a fração do volume da esfera que ele ocupa.",
+     "r": "Secção pelo eixo: quadrado de lado \\(2r\\) com diagonal \\(2R = 12\\). Então \\(2r\\sqrt{2} = 12\\) e \\(r = 3\\sqrt{2} \\approx 4{,}24\\,\\mathrm{cm}\\). \\(V_{\\text{cil}} = 2\\pi r^3 = 2\\pi\\cdot 54\\sqrt{2} = 108\\sqrt{2}\\,\\pi \\approx 479{,}8\\,\\mathrm{cm^3}\\). \\(V_{\\text{esfera}} = \\frac{4\\pi\\cdot 216}{3} = 288\\pi\\). Fração: \\(\\frac{108\\sqrt{2}}{288} = \\frac{3\\sqrt{2}}{8} \\approx 0{,}53\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4.242640687119286,
+       479.83135732110355,
+       0.5303300858899107
+      ],
+      "u": "",
+      "dica": "raio (cm); volume (cm³); fração"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um cone de altura 10 cm deve ser cortado por um plano paralelo à base de modo que as duas partes tenham o mesmo volume. A que distância do vértice o corte deve passar?",
+     "r": "A ponta deve ter metade do volume: \\(k^3 = \\frac{1}{2}\\), então \\(k = \\frac{1}{\\sqrt[3]{2}} \\approx 0{,}794\\). Distância: \\(d = 10k \\approx 7{,}94\\,\\mathrm{cm}\\). O corte fica bem abaixo da metade da altura, porque a parte perto da base é muito mais larga.",
+     "gab": {
+      "t": "num",
+      "v": [
+       7.937005259840997
+      ],
+      "u": "cm",
+      "dica": "distância em cm"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Uma pirâmide é cortada por um plano paralelo à base que passa pelo ponto médio da altura. A razão entre o volume do tronco obtido e o volume da pirâmide original é:",
+     "alts": [
+      "\\(\\frac{1}{8}\\)",
+      "\\(\\frac{1}{4}\\)",
+      "\\(\\frac{1}{2}\\)",
+      "\\(\\frac{3}{4}\\)",
+      "\\(\\frac{7}{8}\\)"
+     ],
+     "c": 4,
+     "com": "\\(k = \\frac{1}{2}\\), então a pirâmide de cima tem \\(\\frac{1}{8}\\) do volume e o tronco fica com \\(1 - \\frac{1}{8} = \\frac{7}{8}\\). Quem marca \\(\\frac{1}{8}\\) respondeu a fração da ponta, e quem marca \\(\\frac{1}{2}\\) esqueceu que volume vai com o cubo."
+    },
+    {
+     "q": "Um trapézio retângulo gira uma volta completa em torno do lado que é perpendicular às duas bases. O sólido gerado é:",
+     "alts": [
+      "um cilindro",
+      "um cone",
+      "um tronco de cone",
+      "uma esfera",
+      "um cilindro com um cone em cima"
+     ],
+     "c": 2,
+     "com": "As duas bases do trapézio são perpendiculares ao eixo e viram os raios dos dois círculos; o lado inclinado vira a geratriz. É um tronco de cone. O cilindro com um cone aparece quando o eixo é a base maior do trapézio."
+    },
+    {
+     "q": "Um cone equilátero tem raio da base \\(r\\). A área da sua superfície lateral é:",
+     "alts": [
+      "\\(\\pi r^2\\)",
+      "\\(2\\pi r^2\\)",
+      "\\(3\\pi r^2\\)",
+      "\\(4\\pi r^2\\)",
+      "\\(\\pi r^2\\sqrt{3}\\)"
+     ],
+     "c": 1,
+     "com": "No cone equilátero \\(g = 2r\\), então \\(A_l = \\pi r g = 2\\pi r^2\\). O \\(3\\pi r^2\\) é a área total, com a base incluída. O \\(\\pi r^2\\sqrt{3}\\) aparece para quem usa a altura \\(r\\sqrt{3}\\) no lugar da geratriz."
+    },
+    {
+     "q": "Num cubo, a razão entre o volume da esfera circunscrita e o volume da esfera inscrita é:",
+     "alts": [
+      "\\(\\sqrt{3}\\)",
+      "3",
+      "\\(3\\sqrt{3}\\)",
+      "9",
+      "27"
+     ],
+     "c": 2,
+     "com": "Os raios são \\(\\frac{a\\sqrt{3}}{2}\\) e \\(\\frac{a}{2}\\), com razão \\(\\sqrt{3}\\). Volumes vão com o cubo: \\((\\sqrt{3})^3 = 3\\sqrt{3}\\). O 3 é a razão entre as áreas, e \\(\\sqrt{3}\\) é a razão entre os raios."
+    },
+    {
+     "q": "(Estilo ENEM) Um vaso tem a forma de um tronco de cone com 30 cm de altura, raio do fundo 10 cm e raio da boca 20 cm. Usando \\(\\pi = 3\\), a capacidade do vaso é:",
+     "alts": [
+      "9 L",
+      "20,25 L",
+      "21 L",
+      "22,5 L",
+      "36 L"
+     ],
+     "c": 2,
+     "com": "\\(V = \\frac{3\\cdot 30}{3}(400 + 200 + 100) = 30\\cdot 700 = 21\\,000\\,\\mathrm{cm^3} = 21\\,\\mathrm{L}\\). Os 20,25 L saem do cilindro com a média dos raios (15 cm), o erro mais comum. Os 22,5 L são a média entre os cilindros de raio 10 e de raio 20."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Corte paralelo à base com razão \\(k\\) (a partir do vértice)",
+     "v": "Comprimentos \\(\\times k\\), áreas \\(\\times k^2\\), volumes \\(\\times k^3\\). O tronco fica com \\(1 - k^3\\)."
+    },
+    {
+     "f": "Volume do tronco de bases paralelas",
+     "v": "\\(V = \\frac{h}{3}(A_B + \\sqrt{A_B A_b} + A_b)\\). No cone: \\(\\frac{\\pi h}{3}(R^2 + Rr + r^2)\\)."
+    },
+    {
+     "f": "Geratriz e área lateral do tronco de cone",
+     "v": "\\(g^2 = h^2 + (R - r)^2\\) e \\(A_l = \\pi(R + r)g\\)."
+    },
+    {
+     "f": "Que sólido cada figura gera ao girar?",
+     "v": "Retângulo: cilindro. Triângulo retângulo (em torno de um cateto): cone. Trapézio retângulo: tronco de cone. Semicírculo: esfera."
+    },
+    {
+     "f": "Cilindro equilátero e cone equilátero",
+     "v": "Cilindro: \\(h = 2r\\), \\(V = 2\\pi r^3\\). Cone: \\(g = 2r\\), \\(h = r\\sqrt{3}\\), \\(A_l = 2\\pi r^2\\)."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Dolce, O.; Pompeo, J. N. Fundamentos de Matemática Elementar, vol. 10: Geometria Espacial, Posição e Métrica, Atual, cap. \"Sólidos semelhantes. Troncos\" (razão de áreas e de volumes, tronco de pirâmide e tronco de cone)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dolce, O.; Pompeo, J. N. Fundamentos de Matemática Elementar, vol. 10: Geometria Espacial, Posição e Métrica, Atual, caps. \"Inscrição e circunscrição de sólidos\" e \"Superfícies e sólidos de revolução\""
+    },
+    {
+     "tipo": "livro",
+     "t": "Lima, E. L.; Carvalho, P. C. P.; Wagner, E.; Morgado, A. C. A Matemática do Ensino Médio, vol. 2, SBM (Coleção do Professor de Matemática), capítulos de geometria espacial: volumes, semelhança e sólidos de revolução"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, Ática, volume de ensino médio, capítulo de geometria espacial (corpos redondos, troncos e sólidos inscritos)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, Moderna, volume de ensino médio, capítulo de geometria espacial métrica: troncos de pirâmide e de cone, sólidos de revolução"
+    }
+   ],
+   "le": "Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 10 (Geometria Espacial), capítulos de sólidos semelhantes e troncos, inscrição e circunscrição de sólidos e sólidos de revolução.",
+   "video": "",
+   "missao": {
+    "gancho": {
+     "h": "O mesmo triângulo, dois cones",
+     "p": "Um triângulo retângulo de catetos 3 cm e 4 cm gira uma volta completa. Primeiro em torno do cateto de 3 cm, depois em torno do cateto de 4 cm.",
+     "palpite": {
+      "q": "Os dois cones têm o mesmo volume?",
+      "alts": [
+       "Sim, o triângulo é o mesmo",
+       "Não, é maior girando em torno do cateto de 3 cm",
+       "Não, é maior girando em torno do cateto de 4 cm",
+       "Depende da velocidade do giro"
+      ],
+      "c": 1,
+      "rev": "Em torno do cateto 3, o raio é 4: \\(V = \\frac{\\pi\\cdot 16\\cdot 3}{3} = 16\\pi\\). Em torno do cateto 4, o raio é 3: \\(V = \\frac{\\pi\\cdot 9\\cdot 4}{3} = 12\\pi\\). O raio entra ao quadrado, então vale mais a pena ter o cateto maior como raio."
+     }
+    },
+    "sabia": "Vasos de cerâmica feitos no torno de oleiro são sólidos de revolução: o barro gira em torno de um eixo e o artesão desenha só o perfil.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Um cone é cortado por um plano paralelo à base, na metade da altura. A área da secção é que fração da área da base?",
+      "alts": [
+       "\\(\\frac{1}{2}\\)",
+       "\\(\\frac{1}{4}\\)",
+       "\\(\\frac{1}{8}\\)",
+       "\\(\\frac{3}{4}\\)"
+      ],
+      "c": 1,
+      "com": "\\(k = \\frac{1}{2}\\) e áreas vão com \\(k^2 = \\frac{1}{4}\\). O \\(\\frac{1}{8}\\) é a fração do volume da ponta."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Um tronco de cone tem raios 6 e 3 e altura 4. Quanto mede a geratriz?",
+      "r": 5,
+      "com": "\\(g^2 = 4^2 + (6 - 3)^2 = 25\\), então \\(g = 5\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Um retângulo gira uma volta completa em torno de um dos seus lados. O sólido gerado é:",
+      "alts": [
+       "um cone",
+       "um cilindro",
+       "uma esfera",
+       "um tronco de cone"
+      ],
+      "c": 1,
+      "com": "O lado do eixo vira a altura e o outro lado vira o raio: um cilindro."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "Uma esfera de raio 3 está inscrita num cilindro. Qual é a altura do cilindro?",
+      "r": 6,
+      "com": "A esfera toca as duas bases, então a altura é o diâmetro: 6. O cilindro é equilátero."
+     },
+     {
+      "apos": 4,
+      "tipo": "numero",
+      "q": "Um cone equilátero tem raio 5. Quanto mede a geratriz?",
+      "r": 10,
+      "com": "No cone equilátero, \\(g = 2r = 10\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "fracao",
+      "cfg": {
+       "forma": "barra",
+       "n": 8,
+       "alvo": [
+        7,
+        8
+       ],
+       "exato": true
+      },
+      "missao": "Uma pirâmide é cortada na metade da altura. Pinte a fração do volume que fica no tronco.",
+      "dica": "A ponta tem \\(\\left(\\frac{1}{2}\\right)^3\\) do volume.",
+      "fim": "A ponta fica com \\(\\frac{1}{8}\\) e o tronco com \\(\\frac{7}{8}\\). Metade da altura, mas quase todo o volume."
+     },
+     {
+      "w": "triangulo",
+      "cfg": {
+       "alvo": {
+        "c": 10
+       }
+      },
+      "missao": "Um tronco de cone tem altura 8 e raios 9 e 3. Monte o triângulo retângulo da geratriz e descubra quanto ela mede.",
+      "dica": "Os catetos são a altura e a diferença dos raios.",
+      "fim": "Catetos 8 e \\(9 - 3 = 6\\): \\(g = \\sqrt{64 + 36} = 10\\)."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Um cone de 54 cm³ é cortado paralelamente à base, a um terço da altura a partir do vértice. Qual é o volume do cone de cima (cm³)?",
+      "r": 2,
+      "com": "\\(k^3 = \\frac{1}{27}\\), e \\(\\frac{54}{27} = 2\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Um semicírculo gira uma volta completa em torno do seu diâmetro. O sólido gerado é:",
+      "alts": [
+       "um cilindro",
+       "um cone",
+       "uma esfera",
+       "um tronco de cone"
+      ],
+      "c": 2,
+      "com": "Todos os pontos do arco ficam à mesma distância do centro durante o giro: esfera."
+     },
+     {
+      "tipo": "vf",
+      "q": "No cilindro equilátero, a altura é igual ao raio da base.",
+      "v": false,
+      "com": "A altura é igual ao diâmetro: \\(h = 2r\\). A secção pelo eixo é um quadrado."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue a figura que gira ao sólido gerado.",
+      "pares": [
+       [
+        "retângulo",
+        "cilindro"
+       ],
+       [
+        "triângulo retângulo",
+        "cone"
+       ],
+       [
+        "trapézio retângulo",
+        "tronco de cone"
+       ],
+       [
+        "semicírculo",
+        "esfera"
+       ]
+      ],
+      "com": "O lado que fica no eixo é a altura. A distância ao eixo é o raio."
+     },
+     {
+      "tipo": "numero",
+      "q": "Um cone equilátero tem raio 3. Quanto mede a altura? (decimal)",
+      "r": 5.196,
+      "tol": 0.01,
+      "com": "\\(h = r\\sqrt{3} = 3\\sqrt{3} \\approx 5{,}2\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Volume de um tronco de cone pela diferença. Ponha os passos em ordem.",
+      "itens": [
+       "achar a altura do cone inteiro por semelhança",
+       "calcular o volume do cone inteiro",
+       "calcular o volume da ponta retirada",
+       "subtrair os dois volumes"
+      ],
+      "com": "O tronco é o cone inteiro menos a ponta: \\(V = V_{\\text{inteiro}} - V_{\\text{ponta}}\\)."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "escolha",
+     "q": "Qual figura, girando em torno do eixo tracejado, gera um tronco de cone?",
+     "alts": [
+      "<svg viewBox=\"0 0 120 90\" role=\"img\" aria-label=\"figura que gira em torno de um eixo\"><line x1=\"40\" y1=\"4\" x2=\"40\" y2=\"86\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><polygon points=\"40,18 85,18 85,72 40,72\" fill=\"#8762F3\" fill-opacity=\".15\" stroke=\"#8762F3\" stroke-width=\"2.5\"/></svg>",
+      "<svg viewBox=\"0 0 120 90\" role=\"img\" aria-label=\"figura que gira em torno de um eixo\"><line x1=\"40\" y1=\"4\" x2=\"40\" y2=\"86\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><polygon points=\"40,18 85,72 40,72\" fill=\"#8762F3\" fill-opacity=\".15\" stroke=\"#8762F3\" stroke-width=\"2.5\"/></svg>",
+      "<svg viewBox=\"0 0 120 90\" role=\"img\" aria-label=\"figura que gira em torno de um eixo\"><line x1=\"40\" y1=\"4\" x2=\"40\" y2=\"86\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><polygon points=\"40,18 62,18 85,72 40,72\" fill=\"#8762F3\" fill-opacity=\".15\" stroke=\"#8762F3\" stroke-width=\"2.5\"/></svg>",
+      "<svg viewBox=\"0 0 120 90\" role=\"img\" aria-label=\"figura que gira em torno de um eixo\"><line x1=\"40\" y1=\"4\" x2=\"40\" y2=\"86\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><path d=\"M40 15 A30 30 0 0 1 40 75 Z\" fill=\"#8762F3\" fill-opacity=\".15\" stroke=\"#8762F3\" stroke-width=\"2.5\"/></svg>"
+     ],
+     "c": 2,
+     "com": "O trapézio retângulo: as duas bases viram os raios dos dois círculos, e o lado inclinado vira a geratriz."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Dois sólidos semelhantes com razão \\(k = \\frac{1}{2}\\).",
+     "txt": "As áreas ficam × [] e os volumes × [].",
+     "tiles": [
+      "\\(\\frac{1}{4}\\)",
+      "\\(\\frac{1}{8}\\)",
+      "\\(\\frac{1}{2}\\)",
+      "\\(\\frac{1}{6}\\)"
+     ],
+     "r": [
+      "\\(\\frac{1}{4}\\)",
+      "\\(\\frac{1}{8}\\)"
+     ],
+     "com": "Áreas vão com \\(k^2\\) e volumes com \\(k^3\\)."
+    },
+    {
+     "tipo": "numero",
+     "q": "Tronco de cone de raios 8 e 2 e altura 8. Quanto mede a geratriz?",
+     "r": 10,
+     "com": "\\(g^2 = 8^2 + (8 - 2)^2 = 100\\), então \\(g = 10\\)."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte a relação que define o cone equilátero.",
+     "tiles": [
+      "g",
+      "=",
+      "2",
+      "r",
+      "h",
+      "3",
+      "π"
+     ],
+     "r": [
+      "g",
+      "=",
+      "2",
+      "r"
+     ],
+     "com": "A secção pelo eixo é um triângulo equilátero de lado \\(2r\\), então \\(g = 2r\\). No cilindro equilátero é \\(h = 2r\\)."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue o sólido à relação.",
+     "pares": [
+      [
+       "cilindro equilátero",
+       "\\(h = 2r\\)"
+      ],
+      [
+       "cone equilátero",
+       "\\(g = 2r\\)"
+      ],
+      [
+       "esfera inscrita no cubo",
+       "\\(2R = a\\)"
+      ],
+      [
+       "esfera circunscrita ao cubo",
+       "\\(2R = a\\sqrt{3}\\)"
+      ]
+     ],
+     "com": "A esfera inscrita toca as faces do cubo. A circunscrita passa pelos vértices, e o diâmetro é a diagonal do cubo."
+    },
+    {
+     "tipo": "vf",
+     "q": "Um cone cortado na metade da altura fica dividido em duas partes de mesmo volume.",
+     "v": false,
+     "com": "A ponta fica com \\(\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}\\) do volume e o tronco com \\(\\frac{7}{8}\\)."
+    },
+    {
+     "tipo": "widget",
+     "w": "fracao",
+     "cfg": {
+      "forma": "barra",
+      "n": 8,
+      "alvo": [
+       1,
+       8
+      ],
+      "exato": true
+     },
+     "q": "Cone cortado na metade da altura: pinte a fração do volume que fica na ponta.",
+     "resp": "1 parte de 8",
+     "com": "\\(k = \\frac{1}{2}\\) e \\(k^3 = \\frac{1}{8}\\)."
+    },
+    {
+     "tipo": "numero",
+     "q": "Tronco de cone de raios 2 e 1 e altura 3: o volume é \\(k\\pi\\). Quanto vale k?",
+     "r": 7,
+     "com": "\\(\\frac{3}{3}(2^2 + 2\\cdot 1 + 1^2) = 7\\)."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Mesmo raio r. Do menor para o maior volume:",
+     "itens": [
+      "cone equilátero",
+      "esfera",
+      "cilindro equilátero"
+     ],
+     "com": "Em unidades de \\(\\pi r^3\\): cone \\(\\frac{\\sqrt{3}}{3} \\approx 0{,}58\\), esfera \\(\\frac{4}{3}\\), cilindro 2."
+    }
+   ]
   }
  ]
 }
