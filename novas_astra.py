@@ -160,6 +160,17 @@ def pagina_astra():
              '<p class="as-garante">%s Grátis para começar · planos a partir de R$ 11,58/mês</p></div></div></section>' % ok)
     h.append('<div class="as-barra"><div class="as-w"><ul>%s</ul></div></div>' % "".join('<li><b>%s</b><span>%s</span></li>' % (v, t) for v, t in (
         (N["aulas"], "aulas"), (_AX_FMT(N["ex"]), "exercícios corrigidos"), (_AX_FMT(N["q"]), "questões de simulado"), (N["disc"], "disciplinas"), ("6º ano", "até a faculdade"))))
+    # 1b. por dentro: mockups reais da plataforma (21/12, Bruno: "aplique imagens da plataforma na página que fala sobre ela"); fonte em astra_lp/
+    shutil.copytree(AQUI + "/astra_lp", OUT + "plataforma/img", dirs_exist_ok=True)
+    fig = lambda n, alt, cap, cls="": ('<figure class="as-mk %s"><img src="img/%s.webp" srcset="img/%s-m.webp 1000w, img/%s.webp 2000w" sizes="(max-width:900px) 100vw, %s" alt="%s" loading="lazy" width="2000" height="1500"><figcaption>%s</figcaption></figure>'
+                                       % (cls, n, n, n, "1200px" if cls else "600px", alt, cap))
+    h.append('<section class="as-bd as-branco as-dentro"><div class="as-w"><header class="as-cab">' + vk("Por dentro da Astra") + '<h2>Tudo o que você precisa <em>numa tela só.</em></h2>'
+             '<p class="as-lead">Conteúdos, exercícios, simulados, ranking e o seu progresso, sempre a um clique. E a sua tripulante te acompanhando em cada passo.</p></header>'
+             + fig("mk-conteudos", "Tela de disciplina da Astra Academy num notebook", "<b>Cada disciplina com começo, meio e fim.</b> Veja quantos conteúdos já fez, revise o formulário e libere o certificado.", "as-mk-g")
+             + '<div class="as-mk2">'
+             + fig("mk-painel", "Painel do aluno com a tripulante Lyra", "<b>Seu painel.</b> Nível, missões, fótons e a tripulante que você escolheu.")
+             + fig("mk-ranking", "Tela de ranking da Astra Academy", "<b>Ranking da tripulação.</b> Cada conteúdo vale luz para subir de nível e de posição.")
+             + '</div></div></section>')
     # 2. a plataforma: maquete + 4 recursos
     fr = lambda n, d: '<span class="as-fr"><b>%s</b><i></i><b>%s</b></span>' % (n, d)
     app = ('<div class="as-app"><div class="as-app-top"><span class="as-app-av"><img src="%slyra.webp" alt="" loading="lazy"></span><div><b>Frações</b><small>6º ano · exercício 3 de 9</small></div><span class="as-app-xp">240 XP</span></div>'
@@ -328,6 +339,11 @@ AX_CSS = """
 .as-vit ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.as-vit li{padding:11px 15px;border:1px solid var(--fio);border-radius:12px;font-size:14px}.as-vit li.ok{border-color:var(--k);background:#F3EFFE;font-weight:500}
 .as-split-jogo .as-cena{flex-direction:column;justify-content:flex-end;align-items:center}.as-split-jogo .as-cena>img{height:80%}
 .as-premios{position:relative;z-index:2;display:flex;gap:10px;margin:-40px 0 44px;padding:12px 18px;border-radius:999px;background:rgba(18,16,25,.6);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px)}.as-premios img{width:46px;height:46px;filter:none}
+.as-dentro .as-cab{max-width:760px}
+.as-mk{margin:0}.as-mk img{display:block;width:100%;height:auto;border-radius:22px;background:#EEE}
+.as-mk figcaption{margin:16px 4px 0;font-size:15px;line-height:1.55;color:var(--mu);max-width:560px}.as-mk figcaption b{color:var(--tx);font-weight:500}
+.as-mk2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+@media(max-width:900px){.as-mk2{grid-template-columns:minmax(0,1fr);gap:32px}.as-mk img{border-radius:16px}}
 /* matérias */
 .as-mat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}.as-mat .as-cab{position:sticky;top:100px;margin:0}
 .as-abas{display:flex;flex-wrap:wrap;gap:6px;padding:5px;background:var(--pg);border-radius:999px;margin-bottom:20px;width:max-content;max-width:100%}
