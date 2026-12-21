@@ -86,7 +86,7 @@ def pagina_astra():
     vk = lambda t: '<p class="as-vk"><span>%s</span></p>' % t
     ic = lambda k: '<span class="as-ic">%s</span>' % _ax_ic(k)
     # metade com imagem: cena de fundo + tripulante (ou outro conteúdo) sangrando até a borda
-    cena = lambda fundo, per="", extra="", cls="": '<div class="as-cena %s" style="background-image:url(%s%s.webp)">%s%s</div>' % (cls, F, fundo, '<img src="%s%s.webp" alt="" loading="lazy">' % (P, per) if per else "", extra)
+    cena = lambda tom, per="", extra="", cls="": '<div class="as-cena as-palco-%s %s">%s%s</div>' % (tom, cls, '<img src="%s%s.webp" alt="" loading="lazy">' % (P, per) if per else "", extra)
     split = lambda cls, img, txt, lado="e": '<section class="as-split as-split-%s %s">%s<div class="as-split-t"><div>%s</div></div></section>' % (lado, cls, img, txt)
     N = _AX_N; EB = _ax_seg_stats(("Fundamental", "Médio")); REFS = _ax_conta("refs"); FIGS = _ax_conta("figs")
     desc = "Astra Academy, a plataforma de estudos do Estrela Negra: matemática e física do 6º ano à faculdade, com %d aulas curtas, %s exercícios com correção na hora, simulados e laboratório. Comece grátis." % (N["aulas"], _AX_FMT(N["ex"]))
@@ -95,23 +95,29 @@ def pagina_astra():
     h = [cabeca("Astra Academy · matemática e física do 6º ano à faculdade", desc, URL + "plataforma/", OG.get("sobre", ""), "website", R, "plataforma/", ld)]
     h.append('</div><main class="as">')  # fecha o .topo do site: daqui para baixo é a Astra
     # ---------- 1. herói de ponta a ponta + barra de recursos
-    h.append('<section class="as-hero"><div class="as-hero-a" style="background-image:url(%sf-conves.webp)"><img src="%slyra.webp" alt="Lyra, tripulante da Astra" width="689" height="1100"></div>' % (F, P)
+    h.append('<section class="as-hero"><div class="as-hero-a"><img src="%slyra.webp" alt="Lyra, tripulante da Astra" width="689" height="1100"></div>' % P
              + '<div class="as-w as-hero-w"><div class="as-hero-t"><span class="as-logo">%s</span>' % _ax_svg("astra_horizontal", True)
              + vk("A plataforma de estudos do Estrela Negra") + '<h1>Exatas fazem sentido <em>quando alguém explica direito.</em></h1>'
-             '<p class="as-sub">Matemática e física do 6º ano à faculdade, em aulas de 20 minutos com exercício corrigido na hora.</p>'
+             '<p class="as-sub">Matemática e física do 6º ano à faculdade, com aulas diretas, exercício corrigido na hora e um modo gamificado com missões, XP e níveis.</p>'
              '<div class="as-cta">' + cta("gratis", "Começar grátis") + '<a class="as-pill lin" href="#como">Ver como funciona</a></div>'
              '<p class="as-garante">%s Grátis para começar. Entra com o Google. Planos a partir de R$ 11,58/mês.</p></div></div></section>' % ok)
-    BARRA = [("rel", "Aulas de 20 minutos"), ("ok", "Correção na hora"), ("lab", "Laboratório virtual"), ("sim", "Simulados comentados"), ("fla", "Flashcards"), ("jog", "Modo gamificado")]
+    BARRA = [("tri", "Trilhas prontas"), ("ok", "Correção na hora"), ("lab", "Laboratório virtual"), ("sim", "Simulados comentados"), ("fla", "Flashcards"), ("jog", "Modo gamificado")]
     h.append('<div class="as-barra"><div class="as-w"><ul>%s</ul></div></div>' % "".join('<li>%s<span>%s</span></li>' % (_ax_ic(k), t) for k, t in BARRA))
-    # ---------- 2. a plataforma (imagem à esquerda)
-    h.append(split("as-claro", cena("f-biblioteca", "orion"), vk("A plataforma") + '<h2>Um cursinho inteiro de exatas, <em>no seu ritmo.</em></h2>'
+    # ---------- 2. a plataforma (maquete da aula à esquerda)
+    app = ('<div class="as-app"><div class="as-app-top"><i></i><i></i><i></i><b>Frações · conteúdo 1</b></div><div class="as-app-c">'
+           '<div class="as-app-pass">%s</div><p class="as-app-k">Teoria · passo 2 de 7</p><h4>Fração como parte de um todo</h4>'
+           '<div class="as-app-f"><span>a</span><em></em><span>b</span><small>partes tomadas ÷ partes iguais do inteiro</small></div>'
+           '<div class="as-app-ex"><p>Uma barra tem 12 quadradinhos e você comeu 5. Que fração sobrou?</p><div><span>7/12</span><b>%s Correto</b></div></div>'
+           '<div class="as-app-rod"><span>Progresso da disciplina</span><i><em style="width:34%%"></em></i><b>34%%</b></div></div></div>'
+           % ("".join('<i class="%s"></i>' % ("on" if k < 2 else "") for k in range(7)), ok))
+    h.append(split("as-claro", cena("esc", "", app, "as-cena-vit"), vk("A plataforma") + '<h2>Um cursinho inteiro de exatas, <em>no seu ritmo.</em></h2>'
              '<p>A Astra reúne, num lugar só, tudo o que um estudante de exatas precisa: aula curta e direta, exercício com correção na hora, simulado, laboratório e um plano de estudos que se ajusta ao seu tempo.</p>'
              '<p>São %d aulas de matemática e física, do 6º ano à faculdade, feitas pela mesma equipe do Estrela Negra, com %s exercícios e %s questões de simulado.</p>' % (N["aulas"], _AX_FMT(N["ex"]), _AX_FMT(N["q"]))
              + '<p class="as-forte">Você estuda o que precisa, quando pode, e vê o quanto evoluiu.</p>'))
     # ---------- 3. como funciona (faixa escura, 4 colunas com fio de destaque)
     COMO = [("usr", "Entre com o Google", "Sem formulário e sem senha nova. Em dez segundos você está dentro, no plano grátis."),
             ("map", "Escolha o que estudar", "Uma disciplina, uma trilha pronta para o ENEM ou o assunto da prova de sexta."),
-            ("rel", "Estude 20 minutos", "Missão, teoria, simulador, exemplos resolvidos, exercícios e um teste rápido."),
+            ("rel", "Estude no seu ritmo", "Missão, teoria, simulador, exemplos resolvidos, exercícios e um teste rápido."),
             ("des", "Acompanhe a evolução", "O painel mostra seu acerto por assunto e diz o que revisar primeiro.")]
     h.append('<section class="as-bd as-escuro" id="como"><div class="as-w"><header class="as-cab">' + vk("Como funciona") + '<h2>Do primeiro acesso à primeira nota boa.</h2>'
              '<p class="as-lead">Uma rotina simples, que cabe no seu dia: entrar, escolher e estudar um pouco todo dia.</p></header>'
@@ -131,27 +137,35 @@ def pagina_astra():
         pa = g["palpite"]
         vit = ('<div class="as-vit"><p class="as-vit-k">Missão · Frações · 6º ano</p><h3>%s</h3><p>%s</p><p class="as-vit-q">%s</p><ul>%s</ul><p class="as-vit-r"><b>Por quê?</b> %s</p></div>'
                % (html.escape(_ax_tex(g["h"])), html.escape(_ax_tex(g["p"])), html.escape(_ax_tex(pa["q"])), "".join('<li class="%s">%s</li>' % ("ok" if k == pa["c"] else "", html.escape(_ax_tex(x))) for k, x in enumerate(pa["alts"])), html.escape(_ax_tex(pa.get("rev", "")))))
-    h.append(split("as-claro as-split-eb", cena("f-jardim", "", vit, "as-cena-vit"), vk("Novo · Ensino Fundamental e Médio") + '<h2>Não é só uma apostila. <em>É um cursinho.</em></h2>'
+    h.append(split("as-claro as-split-eb", cena("esc", "", vit, "as-cena-vit"), vk("Novo · Ensino Fundamental e Médio") + '<h2>Não é só uma apostila. <em>É um cursinho.</em></h2>'
              '<p>As %d disciplinas da Educação Básica foram reescritas do zero, do 6º ano à 3ª série, no padrão dos melhores cursinhos. Cada conteúdo traz:</p>' % EB["disc"]
              + li(["<b>Missão</b>: um desafio do dia a dia para dar o palpite antes da teoria", "<b>Teoria direta</b> e a seção <b>Como cai na prova</b>",
                    "<b>3 exemplos resolvidos</b> passo a passo", "<b>9 exercícios com gabarito</b>: 3 fáceis, 3 médios e 3 difíceis", "<b>Treino interativo</b>: arrastar, ordenar, ligar pares e marcar na reta"])
              + '<ul class="as-eb-n"><li><b>%d</b><span>conteúdos</span></li><li><b>%s</b><span>exercícios</span></li><li><b>%s</b><span>atividades de treino</span></li></ul>' % (EB["aulas"], _AX_FMT(EB["ex"]), _AX_FMT(EB["treino"]))))
-    # ---------- 6. do seu jeito (faixa escura, texto + Aurora à direita)
-    TRIP = ["lyra", "aurora", "iris", "orion"]
-    h.append(split("as-escuro", cena("f-nebulosa", "aurora"), vk("Do seu jeito") + '<h2>Estude no modo clássico <em>ou jogando.</em></h2>'
-             '<p>No <b>modo clássico</b>, a tela fica limpa: só aula, exercício e progresso. No <b>modo gamificado</b>, você escolhe um tripulante que estuda com você, cumpre missões diárias, ganha XP e sobe de nível.</p>'
-             '<p>As aulas são as mesmas nos dois modos, e dá para trocar quando quiser.</p>'
-             '<div class="as-tri">%s<span class="as-tri-n">+%d tripulantes para escolher</span></div>' % ("".join('<span class="as-tr" title="%s · %s"><img src="%s%s_r.webp" alt="%s" loading="lazy"></span>' % (_AX_PERS[i][0], _AX_PERS[i][3], P, i, _AX_PERS[i][0]) for i in TRIP if i in _AX_PERS), max(0, len(_AX_PERS) - 4)), "d"))
+    # ---------- 6. cursinho gamificado (faixa escura: Aurora + recursos do jogo; depois medalhas e insígnias de verdade)
+    JOGO = [("usr", "Um tripulante estuda com você", "Escolha entre %d tripulantes. Cada um tem voz, personalidade e comenta o seu progresso." % len(_AX_PERS)),
+            ("ok", "Missões diárias", "Pequenos desafios todo dia, que contam como estudo de verdade."),
+            ("des", "XP e níveis", "Cada conteúdo concluído vale XP. Você sobe de nível e avança no mapa."),
+            ("tri", "Ranking da tripulação", "Medalhas de bronze a estelar conforme você estuda."),
+            ("jog", "Conquistas e insígnias", "Primeira luz, maratona, supernova: marcos que você desbloqueia."),
+            ("fla", "Loja de itens", "Troque o que ganhou por roupas, molduras e relíquias.")]
+    MED = ["md-bronze", "md-prata", "md-ouro", "md-platina", "md-estelar"]
+    INS = ["primeira-luz", "tres-noites", "maratona", "supernova"]
+    h.append(split("as-escuro as-split-jogo", cena("esc", "aurora", '<div class="as-premios">%s</div>' % "".join('<img src="%smedalhas/%s.webp" alt="" loading="lazy">' % (P, m) for m in MED)),
+             vk("Cursinho gamificado") + '<h2>Estudar exatas <em>pode ser um jogo.</em></h2>'
+             '<p>No modo gamificado, o cursinho vira uma jornada: você cumpre missões, ganha XP, sobe de nível e coleciona conquistas enquanto aprende matemática e física de verdade.</p>'
+             '<div class="as-jogo">%s</div>' % "".join('<div>%s<div><h3>%s</h3><p>%s</p></div></div>' % (ic(k), t, d) for k, t, d in JOGO)
+             + '<p class="as-mini2">Prefere sem jogo? No <b>modo clássico</b> a tela fica limpa, só aula, exercício e progresso. Os conteúdos são os mesmos e dá para trocar quando quiser.</p>', "d"))
     # ---------- 7. para quem é (imagem à esquerda) + as etapas
     def etapa(seg, tit, sub):
         L = _ax_etapa(seg); n = len(L)
-        return '<div class="as-et"><div class="as-et-c"><h3>%s</h3><span>%d disciplinas</span></div><p>%s</p><div class="as-chips">%s%s</div></div>' % (tit, n, sub, "".join("<span>%s</span>" % t for _, t, _ in L[:4]), '<span class="mais">+%d</span>' % (n - 4) if n > 4 else "")
-    h.append(split("as-claro", cena("f-observatorio", "atlas"), vk("Para quem é") + '<h2>Para quem estuda exatas, <em>do 6º ano à faculdade.</em></h2>'
-             '<p>Para quem precisa de reforço na escola, para quem vai prestar ENEM e vestibular e para quem está no ciclo básico de engenharia, física ou matemática.</p>'
-             + etapa("Fundamental", "Ensino Fundamental", "Do 6º ao 9º ano: a base que faz o resto fazer sentido.")
-             + etapa("Médio", "Ensino Médio e ENEM", "Tudo que cai no ENEM e nos vestibulares, por nível.")
-             + etapa("Graduação", "Faculdade", "Cálculo, álgebra linear, física básica e mais.")
-             + '<p class="as-forte">E ainda: o curso de Astronomia e Astrofísica, com %d aulas, para somar a qualquer plano.</p>' % _AX_AULAS_ASTRO))
+        return '<div class="as-et"><div class="as-et-c"><span>%s</span><b>%d disciplinas</b></div><h3>%s</h3><p>%s</p><div class="as-chips">%s%s</div></div>' % (["Etapa 1", "Etapa 2", "Etapa 3"][["Fundamental", "Médio", "Graduação"].index(seg)], n, tit, sub, "".join("<span>%s</span>" % t for _, t, _ in L[:6]), '<span class="mais">+%d</span>' % (n - 6) if n > 6 else "")
+    h.append('<section class="as-bd as-branco"><div class="as-w"><header class="as-cab as-cab-2"><div>' + vk("Para quem é") + '<h2>Para quem estuda exatas, <em>do 6º ano à faculdade.</em></h2></div>'
+             '<p class="as-lead">Reforço para acompanhar a escola, preparação para o ENEM e os vestibulares e o ciclo básico de engenharia, física e matemática.</p></header>'
+             '<div class="as-ets">' + etapa("Fundamental", "Ensino Fundamental", "Do 6º ao 9º ano: a base que faz o resto fazer sentido.")
+             + etapa("Médio", "Ensino Médio e ENEM", "Tudo que cai no ENEM e nos vestibulares, por nível de dificuldade.")
+             + etapa("Graduação", "Faculdade", "Cálculo, álgebra linear, física básica e mais.") + '</div>'
+             '<p class="as-nota">E ainda: o curso de <b>Astronomia e Astrofísica</b>, com %d aulas, para somar a qualquer plano.</p></div></section>' % _AX_AULAS_ASTRO)
     # ---------- 8. por que confiar (faixa roxa, 3 colunas)
     POR = [("fon", "Fonte em cada aula", "Cada aula cita de onde vem: livros didáticos, apostilas de cursinho, livros de graduação e agências como NASA e ESA. São %s referências." % _AX_FMT(REFS)),
            ("esc", "Feito por quem divulga ciência", "A Astra é da mesma equipe do Estrela Negra, canal de divulgação científica no YouTube, no TikTok e no Instagram."),
@@ -173,7 +187,7 @@ def pagina_astra():
              + '<p class="as-nota">Para assinar, o botão leva à nossa página de contato: você manda um e-mail com o plano e a gente libera o acesso.</p></div></div></section>')
     # ---------- 10. comece grátis (faixa escura, retrato à direita)
     CHIPS = ["Entra com o Google", "Sem cartão de crédito", "1ª aula de cada disciplina", "Exercícios corrigidos", "Flashcards do dia", "Modo clássico ou gamificado"]
-    h.append(split("as-escuro", cena("f-ponte", "iris"), vk("Sem barreira de entrada") + '<h2>Comece grátis, <em>hoje mesmo.</em></h2>'
+    h.append(split("as-escuro", cena("cl", "iris"), vk("Sem barreira de entrada") + '<h2>Comece grátis, <em>hoje mesmo.</em></h2>'
              '<p>O plano Grátis não tem prazo. Você entra com a sua conta Google e já pode estudar a primeira aula de cada disciplina, com exercícios corrigidos na hora.</p>'
              '<p>Quando quiser tudo, escolha um plano e a gente libera o acesso por e-mail.</p>'
              '<div class="as-chips as-chips-esc">%s</div><div class="as-cta">%s</div>' % ("".join("<span>%s %s</span>" % (ok, c) for c in CHIPS), cta("gratis", "Começar grátis")), "d"))
@@ -227,8 +241,8 @@ AX_CSS = """
 .as-escuro .as-ic{background:rgba(185,162,255,.12);color:var(--kl)}.as-roxo .as-ic{background:rgba(255,255,255,.14);color:#fff}
 /* herói de ponta a ponta */
 .as-hero{position:relative;background:var(--esc);min-height:min(820px,calc(100vh - 60px));display:flex;align-items:center;overflow:hidden;isolation:isolate}
-.as-hero-a{position:absolute;z-index:-1;top:0;right:0;bottom:0;width:52%;background:#0A090E center/cover;display:flex;align-items:flex-end;justify-content:center}
-.as-hero-a:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--esc),rgba(18,16,25,0) 35%),linear-gradient(0deg,rgba(18,16,25,.75),rgba(18,16,25,0) 30%)}
+.as-hero-a{position:absolute;z-index:-1;top:0;right:0;bottom:0;width:52%;background:radial-gradient(55% 55% at 55% 62%,rgba(122,92,240,.55),rgba(91,63,208,.14) 55%,rgba(18,16,25,0) 78%);display:flex;align-items:flex-end;justify-content:center}
+
 .as-hero-a img{position:relative;height:94%;width:auto;max-height:780px}
 .as-hero-w{width:100%}.as-hero-t{max-width:600px;padding:100px 0}
 .as-logo{display:block;margin:0 0 44px}.as-logo svg{display:block;height:30px;width:auto}
@@ -249,10 +263,10 @@ AX_CSS = """
 .as-escuro .as-split-t p{color:#B5B0C5}.as-escuro .as-split-t p b{color:#F1EEE9}
 .as-split-t .as-forte{color:var(--k);font-weight:500}.as-escuro .as-split-t .as-forte{color:var(--kl)}
 .as-split-t .as-cta{margin-top:34px}
-.as-cena{position:relative;background:#1B1924 center/cover;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
-.as-cena:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,16,25,.45),rgba(18,16,25,0) 35%);pointer-events:none}
+.as-cena{position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+
 .as-cena img{position:relative;z-index:1;height:92%;max-height:820px;width:auto}
-.as-cena-vit{align-items:center;padding:64px}.as-cena-vit:after{background:rgba(18,16,25,.25)}
+.as-cena-vit{align-items:center;padding:64px}
 .as-split ul:not(.as-eb-n){list-style:none;margin:20px 0 0;padding:0}.as-split ul:not(.as-eb-n) li{display:flex;gap:12px;padding:7px 0;font-size:16px;line-height:1.5;color:var(--mu)}.as-split li b{color:var(--tx);font-weight:500}
 .as-eb-n{list-style:none;margin:30px 0 0;padding:26px 0 0;border-top:1px solid var(--fio);display:flex;gap:44px;flex-wrap:wrap}.as-eb-n b{display:block;font-size:34px;font-weight:500;letter-spacing:-.03em;line-height:1}.as-eb-n span{display:block;margin-top:6px;font-size:13.5px;color:var(--mu)}
 .as-vit{position:relative;z-index:1;background:#fff;color:var(--tx);border-radius:var(--rd);padding:28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);width:100%;max-width:440px}
@@ -263,6 +277,28 @@ AX_CSS = """
 .as-vit li{padding:11px 15px;border:1px solid var(--fio);border-radius:12px;font-size:14px}
 .as-vit li.ok{border-color:var(--k);background:#F3EFFE;font-weight:500}
 .as-vit .as-vit-r{margin-top:14px;padding-top:14px;border-top:1px solid var(--fio);font-size:13.5px}.as-vit-r b{color:var(--tx);font-weight:500}
+.as-palco-esc{background:radial-gradient(60% 55% at 50% 62%,rgba(122,92,240,.6),rgba(91,63,208,.16) 52%,rgba(11,10,16,0) 78%),#0B0A10}
+.as-palco-cl{background:radial-gradient(55% 50% at 50% 60%,rgba(185,162,255,.55),rgba(185,162,255,.12) 55%,rgba(255,255,255,0) 80%),#fff}
+.as-palco-esc img,.as-palco-cl img,.as-hero-a img{filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.as-app{position:relative;z-index:1;width:100%;max-width:480px;background:#fff;color:var(--tx);border-radius:18px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(0,0,0,.8)}
+.as-app-top{display:flex;align-items:center;gap:6px;padding:14px 18px;border-bottom:1px solid var(--fio)}.as-app-top i{width:9px;height:9px;border-radius:50%;background:#E3DEF2}.as-app-top b{margin-left:10px;font-size:13px;font-weight:500}
+.as-app-c{padding:24px 24px 22px}.as-app-pass{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.as-app-pass i{height:4px;border-radius:4px;background:#E3DEF2}.as-app-pass i.on{background:var(--k)}
+.as-app-k{margin:18px 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--k);font-weight:500}.as-app h4{margin:0;font:500 20px/1.25 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.as-app-f{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:14px;align-items:center;margin:18px 0;padding:16px 18px;background:var(--pg);border-radius:12px}
+.as-app-f span{grid-column:1;text-align:center;font:500 18px "Space Grotesk",serif;font-style:italic}.as-app-f em{grid-column:1;height:1.5px;background:var(--tx);width:22px;margin:3px auto}.as-app-f small{grid-column:2;grid-row:1/4;font-size:13px;color:var(--mu)}
+.as-app-ex{border:1px solid var(--fio);border-radius:12px;padding:14px 16px}.as-app-ex p{margin:0 0 10px;font-size:13.5px;line-height:1.45}.as-app-ex div{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--k);border-radius:9px;padding:8px 12px}
+.as-app-ex span{font-weight:500}.as-app-ex b{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--k)}.as-app-ex svg{width:13px;height:13px}
+.as-app-rod{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:18px;font-size:12.5px;color:var(--mu)}.as-app-rod i{height:6px;border-radius:6px;background:#E3DEF2;overflow:hidden}.as-app-rod em{display:block;height:100%;background:var(--k)}.as-app-rod b{color:var(--tx);font-weight:500}
+.as-branco{background:#fff}.as-cab-2{max-width:none;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:end}.as-cab-2 .as-lead{margin:0}
+.as-ets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.as-jogo{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:30px}
+.as-jogo>div{display:flex;gap:14px;align-items:flex-start}.as-jogo .as-ic{width:40px;height:40px;border-radius:11px}.as-jogo .as-ic svg{width:19px;height:19px}
+.as-jogo h3{font-size:16px;margin:2px 0 5px;color:#F1EEE9}.as-split-t .as-jogo p{margin:0;font-size:14px;line-height:1.5;color:#B5B0C5}
+.as-split-t .as-mini2{margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
+.as-split-jogo .as-cena{flex-direction:column;justify-content:flex-end;align-items:center}.as-split-jogo .as-cena>img{height:80%}
+.as-premios{position:relative;z-index:2;display:flex;gap:10px;margin:-40px 0 44px;padding:12px 18px;border-radius:999px;background:rgba(18,16,25,.6);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px)}
+.as-premios img{width:46px;height:46px;filter:none}
+@media(max-width:640px){.as-jogo{grid-template-columns:minmax(0,1fr)}.as-premios img{width:36px;height:36px}}
 .as-tri{display:flex;align-items:center;margin-top:30px}
 .as-tr{display:block;width:58px;height:58px;border-radius:50%;overflow:hidden;background:#2E2547;box-shadow:0 0 0 3px var(--esc);margin-left:-12px}.as-tr:first-child{margin-left:0}
 .as-tr img{width:100%;height:100%;object-fit:cover}.as-tri-n{margin-left:16px;font-size:14px;color:#B5B0C5}
@@ -281,9 +317,9 @@ AX_CSS = """
 .as-vidro i{position:absolute;top:36px;right:32px;font-style:normal;font-size:12px;color:#DCD0FF;letter-spacing:.1em}
 .as-vidro h3{font-size:19px;margin:22px 0 10px}.as-vidro p{margin:0;color:#E2DAFF;font-size:15px;line-height:1.6}
 /* para quem é: etapas */
-.as-et{margin-top:18px;padding:20px 22px;background:#fff;border-radius:14px}
-.as-et-c{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.as-et h3{font-size:18px}.as-et-c span{font-size:12.5px;font-weight:500;color:var(--k);white-space:nowrap}
-.as-split-t .as-et>p{margin:6px 0 12px;font-size:14.5px}
+.as-et{padding:30px 28px 32px;background:var(--pg);border-radius:var(--rd);display:flex;flex-direction:column}
+.as-et-c{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:20px;margin-bottom:22px;border-bottom:1px solid var(--fio)}.as-et-c span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}.as-et-c b{font-size:12.5px;font-weight:500;color:var(--k)}.as-et h3{font-size:23px}
+.as-et>p{margin:10px 0 22px;font-size:15px;line-height:1.55;color:var(--mu);flex:1}.as-et .as-chips span{background:#fff}.as-et .as-chips .mais{background:var(--tx);color:#fff}.as-nota b{color:var(--tx);font-weight:500}
 .as-chips{display:flex;flex-wrap:wrap;gap:6px}.as-chips span{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--pg);font-size:12.5px;color:var(--tx)}.as-chips .mais{background:var(--tx);color:#fff}
 .as-chips-esc{margin-top:28px;gap:8px}.as-chips-esc span{background:transparent;border:1px solid rgba(255,255,255,.16);color:#E8E4F0;padding:8px 14px;font-size:13px}.as-chips-esc svg{width:13px;height:13px;color:var(--kl)}
 /* planos */
@@ -307,6 +343,7 @@ AX_CSS = """
 .as-x h3{font-size:19px;margin:8px 0 6px}.as-x .as-ps{margin:0}
 .as-nota{margin:22px 0 0;font-size:13px;color:var(--mu)}
 /* dúvidas */
+@media(max-width:1000px){.as-cab-2{grid-template-columns:minmax(0,1fr);gap:20px}.as-ets{grid-template-columns:minmax(0,1fr)}}
 .as-faq-sec .as-w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
 .as-faq details{border-bottom:1px solid var(--fio);padding:22px 4px}.as-faq details:first-child{border-top:1px solid var(--fio)}
 .as-faq summary{cursor:pointer;font-size:17px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:20px}
@@ -318,7 +355,7 @@ AX_CSS = """
 .as-fim .as-vk{justify-content:center}.as-fim h2{font-size:clamp(38px,5vw,68px);line-height:1.03;max-width:820px;margin:0 auto}
 .as-fim .as-lead{margin:24px auto 36px;font-size:18px}.as-fim .as-cta{justify-content:center}.as-mini{margin:22px 0 0;font-size:13px;color:#8F89A3}
 @media(max-width:1100px){.as-barra ul{grid-template-columns:repeat(3,minmax(0,1fr))}.as-barra li:nth-child(4){border-left:0;padding-left:0}.as-barra li:nth-child(n+4){border-top:1px solid rgba(255,255,255,.07)}}
-@media(max-width:1000px){.as-bd{padding:96px 0}.as-hero{min-height:0;flex-direction:column;align-items:stretch}.as-hero-a{position:relative;width:100%;height:440px;order:2}.as-hero-a:before{background:linear-gradient(180deg,var(--esc),rgba(18,16,25,0) 30%)}.as-hero-t{padding:64px 0 40px}
+@media(max-width:1000px){.as-bd{padding:96px 0}.as-hero{min-height:0;flex-direction:column;align-items:stretch}.as-hero-a{position:relative;width:100%;height:440px;order:2}.as-hero-t{padding:64px 0 40px}
  .as-split{grid-template-columns:minmax(0,1fr);min-height:0}.as-split .as-cena{order:0;height:460px}.as-split-t,.as-split-d .as-split-t{padding:72px 32px 88px}
  .as-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0}.as-col:nth-child(3){padding-left:0;border-left:0}.as-col:nth-child(3):before{left:0}.as-cols-3{grid-template-columns:minmax(0,1fr)}.as-cols-3 .as-col{padding-left:0!important;border-left:0!important}.as-cols-3 .as-col:before{left:0!important}
  .as-vidro{grid-template-columns:repeat(2,minmax(0,1fr))}.as-vidro>div{border-right:1px solid rgba(255,255,255,.12)!important;border-bottom:1px solid rgba(255,255,255,.12)!important}.as-vidro>div:nth-child(2n){border-right:0!important}.as-vidro>div:nth-child(n+5){border-bottom:0!important}
