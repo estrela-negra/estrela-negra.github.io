@@ -211,6 +211,16 @@ def pagina_astra():
              '<p>As %d disciplinas da Educação Básica foram reescritas do zero, no padrão dos melhores cursinhos. Em cada conteúdo, você:</p>' % EB["disc"]
              + li(["Dá o seu palpite numa missão antes de ver a teoria", "Entende a matéria e descobre <b>como ela cai na prova</b>", "Acompanha 3 exemplos resolvidos e pratica com 9 exercícios em 3 níveis", "Fixa com treinos interativos: arrastar, ordenar e ligar pares"])
              + '<ul class="as-eb-n"><li><b>%d</b><span>conteúdos</span></li><li><b>%s</b><span>exercícios</span></li><li><b>%s</b><span>atividades de treino</span></li></ul>' % (EB["aulas"], _AX_FMT(EB["ex"]), _AX_FMT(EB["treino"]))))
+    # 4b. graduação (21/12, Bruno: "uma parte destinada a alunos de graduação, fazendo ele se interessar em um suporte pra universidade")
+    GR = _ax_seg_stats(("Graduação",))
+    grl = lambda c: "".join('<li><span>%s</span><small>%s</small></li>' % (html.escape(m["t"]), html.escape(m.get("nivel") or "")) for m in sorted((m for m in _AXC[c]["modulos"] if m.get("seg") == "Graduação"), key=lambda m: m.get("ord", 999)))
+    h.append('<section class="as-bd as-escuro as-grad" id="graduacao"><div class="as-w as-grad-g"><div class="as-grad-t">' + vk("Para quem está na faculdade")
+             + '<h2>Cálculo e Física apertaram? <em>A Astra é o seu suporte na graduação.</em></h2>'
+             '<p>Do Pré-cálculo às Equações Diferenciais, da Física I à Física Moderna: as %d disciplinas do ciclo básico de exatas, explicadas passo a passo, do jeito que o professor não teve tempo de explicar.</p>' % GR["disc"]
+             + li(["<b>Pré-cálculo</b> para recuperar a base que ficou do Ensino Médio", "Exemplos resolvidos passo a passo, como numa monitoria", "Exercícios corrigidos na hora, para chegar na prova treinado", "Formulário e lista de cada disciplina, para revisar na véspera"])
+             + '<ul class="as-eb-n"><li><b>%d</b><span>disciplinas</span></li><li><b>%d</b><span>conteúdos</span></li><li><b>%s</b><span>exercícios</span></li></ul>' % (GR["disc"], GR["aulas"], _AX_FMT(GR["ex"]))
+             + '<div class="as-cta">' + cta("estudante", "Quero suporte na faculdade", "as-pill", "Estudante") + '</div></div>'
+             '<div class="as-grad-c"><div><p class="as-pk">Matemática</p><ul>%s</ul></div><div><p class="as-pk">Física</p><ul>%s</ul></div></div></div></section>' % (grl("matematica"), grl("fisica")))
     # 5. matérias: tabela por etapa, com abas
     AREA = {"matematica": "Matemática", "fisica": "Física", "observacao": "Astronomia"}
     def linhas(seg):
@@ -378,6 +388,21 @@ AX_CSS = """
 .as-pl-n{margin:22px 4px 0;font-size:13px;line-height:1.55;color:var(--mu);max-width:820px}
 @media(max-width:1000px){.as-pubs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.as-p .as-tag{position:static;align-self:flex-start;margin:0 0 14px}.as-p-esc .as-pv{white-space:nowrap}.as-p-esc .as-pv b{font-size:38px}}
+/* graduação */
+.as-grad-g{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:72px;align-items:center}
+.as-grad-t h2{font-size:clamp(32px,3.5vw,48px);line-height:1.06}
+.as-grad-t>p{font-size:16.5px;line-height:1.65;color:#B5B0C5;margin:20px 0 0;max-width:540px}
+.as-grad-t>ul:not(.as-eb-n){list-style:none;margin:18px 0 0;padding:0}.as-grad-t>ul:not(.as-eb-n) li{display:flex;gap:12px;padding:6px 0;font-size:16px;line-height:1.5;color:#B5B0C5}.as-grad-t li b{color:#F1EEE9;font-weight:500}.as-grad-t li svg{color:var(--kl)}
+.as-grad .as-eb-n{border-top-color:rgba(255,255,255,.1)}.as-grad .as-eb-n b{color:#F1EEE9}.as-grad .as-eb-n span{color:#8F89A3}
+.as-grad .as-cta{margin-top:32px}
+.as-grad-c{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:radial-gradient(90% 70% at 80% 0%,rgba(122,92,240,.35),rgba(18,16,25,0) 70%),#17141F;overflow:hidden}
+.as-grad-c>div{padding:30px 28px}.as-grad-c>div+div{border-left:1px solid rgba(255,255,255,.1)}
+.as-grad-c .as-pk{color:var(--kl);margin-bottom:14px}
+.as-grad-c ul{list-style:none;margin:0;padding:0}.as-grad-c li{display:block;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
+.as-grad-c li span{display:block;font-size:15px;line-height:1.35;color:#F1EEE9}.as-grad-c li small{display:block;margin-top:3px;font-size:12px;color:#8F89A3}
+#graduacao{scroll-margin-top:70px}
+@media(max-width:1000px){.as-grad-g{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:560px){.as-grad-c{grid-template-columns:minmax(0,1fr)}.as-grad-c>div{padding:24px 20px}.as-grad-c>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.1)}}
 /* matérias */
 .as-mat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}.as-mat .as-cab{position:sticky;top:100px;margin:0}
 .as-abas{display:flex;flex-wrap:wrap;gap:6px;padding:5px;background:var(--pg);border-radius:999px;margin-bottom:20px;width:max-content;max-width:100%}
