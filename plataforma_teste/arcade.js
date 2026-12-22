@@ -690,7 +690,7 @@
   function lista(main) {
     var P = prog(), tot = total(P), maxT = JOGOS.length * 30, prox = JOGOS.filter(function (j) { return !aberto(P, j); })[0];
     var h = '<div class="pt-cab ax-cab"><span class="rot">Estudo</span><h1>Arcade</h1><p>Jogos de matemática e física em fases. Cada fase vale até 3 estrelas; a cada 5 fases vem uma fase-chefe, que vale o dobro. Estrelas novas viram fótons para a loja e luz para o ranking, e abrem os próximos jogos.</p></div>'
-      + '<div class="ax-res"><div><small>Suas estrelas</small><b>' + tot + '<span> / ' + maxT + '</span></b><span class="ax-bar"><i style="width:' + Math.round(100 * tot / maxT) + '%"></i></span></div>'
+      + '<div class="ax-res"><div><small>Suas estrelas</small><b>' + tot + '<span> / ' + maxT + '</span></b><span class="ax-prog"><i style="width:' + Math.round(100 * tot / maxT) + '%"></i></span></div>'
       + '<div><small>Próximo jogo</small><b class="ax-px">' + (prox ? esc(prox.n) + "<span> com " + prox.req + " estrelas</span>" : "Todos abertos") + '</b></div><div><small>Fótons</small><b>' + fotons() + "</b></div></div>"
       + '<div class="ax-g">' + JOGOS.map(function (j, i) {
         var ab = aberto(P, j), st = estrelasDe(P, j.id), nf = Object.keys(P[j.id] || {}).filter(function (k) { return P[j.id][k] > 0; }).length;
