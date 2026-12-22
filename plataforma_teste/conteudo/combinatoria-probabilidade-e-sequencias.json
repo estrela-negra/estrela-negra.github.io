@@ -213,6 +213,47 @@
       "u": "",
       "dica": "os três números; sep. por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule a soma dos infinitos termos da PG \\(\\left(8,\\ 4,\\ 2,\\ 1,\\ \\tfrac12,\\ \\ldots\\right)\\).",
+     "r": "A razão é \\(q=\\tfrac12\\), com \\(|q|\\lt1\\), então a soma infinita existe: \\(S_\\infty=\\frac{a_1}{1-q}=\\frac{8}{1-\\frac12}=16\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       16
+      ],
+      "u": "",
+      "dica": "soma"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Inserem-se 5 números entre 4 e 40 de modo que os 7 números formem uma PA (interpolação aritmética). Qual é a razão dessa PA e qual é a soma dos 5 números inseridos?",
+     "r": "Passo 1: a PA tem 7 termos, com \\(a_1=4\\) e \\(a_7=40\\). De \\(a_7=a_1+6r\\): \\(40=4+6r\\Rightarrow r=6\\). Passo 2: os números inseridos são 10, 16, 22, 28 e 34. Passo 3: soma \\(=\\frac{(10+34)\\cdot5}{2}=110\\). Resposta: razão 6 e soma 110.",
+     "gab": {
+      "t": "num",
+      "v": [
+       6,
+       110
+      ],
+      "u": "",
+      "dica": "razão; soma dos 5 números; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Num laboratório de física, um pêndulo é solto e, por causa do atrito com o ar, o arco percorrido em cada oscilação mede 90% do arco da oscilação anterior. Na primeira oscilação o arco mede 40 cm. Qual a distância total que a ponta do pêndulo percorre até parar, em cm? Qual é a primeira oscilação em que o arco fica menor que 20 cm? Use \\(0{,}9^{6}\\approx0{,}531\\) e \\(0{,}9^{7}\\approx0{,}478\\).",
+     "r": "Passo 1: os arcos formam uma PG com \\(a_1=40\\) e \\(q=0{,}9\\). Como \\(|q|\\lt1\\), a distância total é a soma infinita: \\(S_\\infty=\\frac{40}{1-0{,}9}=400\\,\\mathrm{cm}\\). Passo 2: o arco da oscilação \\(n\\) é \\(a_n=40\\cdot0{,}9^{\\,n-1}\\). Queremos \\(40\\cdot0{,}9^{\\,n-1}\\lt20\\), isto é, \\(0{,}9^{\\,n-1}\\lt0{,}5\\). Passo 3: \\(0{,}9^{6}\\approx0{,}531\\) ainda é maior que 0,5 e \\(0{,}9^{7}\\approx0{,}478\\) já é menor, então \\(n-1=7\\) e \\(n=8\\). Resposta: 400 cm no total, e o arco fica abaixo de 20 cm na 8ª oscilação (cerca de 19,1 cm).",
+     "gab": {
+      "t": "num",
+      "v": [
+       400,
+       8
+      ],
+      "u": "cm;",
+      "dica": "distância total em cm; número da oscilação; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -797,6 +838,47 @@
       "u": "",
       "dica": "posição"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma prova tem 5 questões de múltipla escolha, cada uma com 4 alternativas. De quantas maneiras diferentes um aluno pode preencher o cartão de respostas, marcando uma alternativa em cada questão?",
+     "r": "São 5 decisões em sequência, cada uma com 4 opções, e a repetição é permitida. Pelo PFC: \\(4\\cdot4\\cdot4\\cdot4\\cdot4=4^{5}=1024\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1024
+      ],
+      "u": "",
+      "dica": "número de maneiras"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Quantos divisores positivos tem o número 360? Quantos deles são ímpares?",
+     "r": "Passo 1: fatore: \\(360=2^{3}\\cdot3^{2}\\cdot5\\). Passo 2: um divisor é da forma \\(2^{a}\\cdot3^{b}\\cdot5^{c}\\), com \\(a\\) de 0 a 3 (4 opções), \\(b\\) de 0 a 2 (3 opções) e \\(c\\) igual a 0 ou 1 (2 opções). Pelo PFC: \\(4\\cdot3\\cdot2=24\\) divisores. Passo 3: divisor ímpar não usa o fator 2 (\\(a=0\\), 1 opção): \\(1\\cdot3\\cdot2=6\\). Resposta: 24 divisores, dos quais 6 são ímpares.",
+     "gab": {
+      "t": "num",
+      "v": [
+       24,
+       6
+      ],
+      "u": "",
+      "dica": "total de divisores; divisores ímpares; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Quatro casais vão jantar numa mesa redonda de 8 lugares, e disposições que diferem só por rotação são consideradas iguais. (a) De quantas maneiras eles podem se sentar de modo que homens e mulheres fiquem alternados? (b) De quantas maneiras podem se sentar de modo que cada pessoa fique ao lado do seu par?",
+     "r": "(a) Passo 1: sente primeiro os 4 homens em lugares alternados. Em roda, isso é uma permutação circular: \\((4-1)!=3!=6\\). Passo 2: com os homens sentados, os 4 lugares que sobraram já são distinguíveis, e as mulheres ocupam esses lugares de \\(4!=24\\) maneiras. Total: \\(6\\cdot24=144\\). (b) Passo 1: trate cada casal como um bloco. São 4 blocos em roda: \\((4-1)!=6\\). Passo 2: dentro de cada bloco, as duas pessoas podem trocar de lugar: \\(2^{4}=16\\). Total: \\(6\\cdot16=96\\). Resposta: 144 e 96.",
+     "gab": {
+      "t": "num",
+      "v": [
+       144,
+       96
+      ],
+      "u": "",
+      "dica": "(a); (b); sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -1376,6 +1458,47 @@
       "u": "",
       "dica": "termo independente (com sinal)"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Quanto vale a soma de todos os números da linha 6 do triângulo de Pascal, isto é, \\(\\binom60+\\binom61+\\binom62+\\cdots+\\binom66\\)?",
+     "r": "A soma da linha \\(n\\) do triângulo de Pascal é \\(2^{n}\\) (basta fazer \\(a=b=1\\) no binômio de Newton). Para \\(n=6\\): \\(2^{6}=64\\). Conferindo: \\(1+6+15+20+15+6+1=64\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       64
+      ],
+      "u": "",
+      "dica": "soma"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um dodecágono convexo tem 12 vértices. Quantas diagonais ele tem? Quantos triângulos podem ser formados com vértices em 3 desses 12 pontos?",
+     "r": "Passo 1: cada par de vértices define um segmento: \\(C_{12,2}=\\frac{12\\cdot11}{2}=66\\). Desses, 12 são lados, então as diagonais são \\(66-12=54\\). Passo 2: num polígono convexo não há três vértices alinhados, então qualquer trio de vértices forma um triângulo: \\(C_{12,3}=\\frac{12\\cdot11\\cdot10}{3\\cdot2\\cdot1}=220\\). Resposta: 54 diagonais e 220 triângulos.",
+     "gab": {
+      "t": "num",
+      "v": [
+       54,
+       220
+      ],
+      "u": "",
+      "dica": "diagonais; triângulos; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Um torneio de futsal com 16 times pode ser organizado de dois jeitos. No formato copa, os times são divididos em 4 grupos de 4; em cada grupo, todos se enfrentam uma única vez; os 2 melhores de cada grupo seguem para o mata-mata (quartas de final, semifinais e final), em jogo único. No formato pontos corridos, cada time enfrenta todos os outros duas vezes (ida e volta). Quantos jogos tem o torneio em cada formato?",
+     "r": "Passo 1 (copa, fase de grupos): em cada grupo, cada jogo é um par de times, e a ordem não importa: \\(C_{4,2}=6\\) jogos. Em 4 grupos: \\(4\\cdot6=24\\). Passo 2 (mata-mata): passam 8 times. São 4 jogos nas quartas, 2 nas semifinais e 1 na final: \\(7\\) jogos. Total da copa: \\(24+7=31\\). Passo 3 (pontos corridos): em um turno são \\(C_{16,2}=120\\) jogos; com ida e volta, \\(2\\cdot120=240\\) (ou \\(A_{16,2}=16\\cdot15\\), porque o mando de campo diferencia os dois jogos). Resposta: 31 jogos na copa e 240 nos pontos corridos.",
+     "gab": {
+      "t": "num",
+      "v": [
+       31,
+       240
+      ],
+      "u": "",
+      "dica": "copa; pontos corridos; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -1946,6 +2069,46 @@
       ],
       "u": "%",
       "dica": "pelo menos um; exatamente um (em %); sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma caixa tem 20 fichas numeradas de 1 a 20. Sorteando uma ficha, qual a probabilidade de sair um número primo?",
+     "r": "Os primos de 1 a 20 são 2, 3, 5, 7, 11, 13, 17 e 19: 8 casos favoráveis em 20 possíveis (o 1 não é primo). \\(P=\\frac{8}{20}=40\\%\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       40
+      ],
+      "u": "%",
+      "dica": "probabilidade em %"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Numa turma de 40 alunos, 22 jogam futebol, 15 jogam vôlei e 7 jogam os dois. Sorteando um aluno, qual a probabilidade de ele não jogar nenhum dos dois esportes?",
+     "r": "Passo 1: alunos que jogam pelo menos um esporte: \\(22+15-7=30\\) (os 7 que jogam os dois foram contados duas vezes). Passo 2: não jogam nenhum: \\(40-30=10\\). Passo 3: \\(P=\\frac{10}{40}=25\\%\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       25
+      ],
+      "u": "%",
+      "dica": "probabilidade em %"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um isótopo usado em exames médicos tem meia-vida de 8 dias: a cada 8 dias, cada núcleo tem probabilidade \\(\\tfrac12\\) de decair, de forma independente dos outros núcleos. Acompanham-se 4 núcleos durante 16 dias. Qual a probabilidade de exatamente 1 deles ainda não ter decaído ao fim desse tempo? E de pelo menos 1 não ter decaído?",
+     "r": "Passo 1: 16 dias são 2 meias-vidas. Um núcleo sobrevive com probabilidade \\(\\left(\\tfrac12\\right)^{2}=\\tfrac14\\) e decai com probabilidade \\(\\tfrac34\\). Passo 2 (exatamente 1 sobrevivente em 4, lei binomial): \\(\\binom41\\cdot\\tfrac14\\cdot\\left(\\tfrac34\\right)^{3}=4\\cdot\\tfrac14\\cdot\\tfrac{27}{64}=\\tfrac{27}{64}\\approx42{,}2\\%\\). Passo 3 (pelo menos 1, pelo complementar): \\(1-\\left(\\tfrac34\\right)^{4}=1-\\tfrac{81}{256}=\\tfrac{175}{256}\\approx68{,}4\\%\\). Resposta: cerca de 42,2% e 68,4%.",
+     "gab": {
+      "t": "num",
+      "v": [
+       42.1875,
+       68.3594
+      ],
+      "u": "%",
+      "dica": "exatamente 1; pelo menos 1 (em %); sep. por ;"
      }
     }
    ],
@@ -2538,6 +2701,46 @@
       "u": "",
       "dica": "nova média; nova mediana; sep. por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Numa pesquisa sobre o meio de transporte usado para ir à escola, 15% dos alunos responderam \"bicicleta\". Num gráfico de setores, qual deve ser o ângulo central do setor \"bicicleta\"?",
+     "r": "O ângulo do setor é \\(360^\\circ\\) vezes a frequência relativa: \\(360^\\circ\\cdot0{,}15=54^\\circ\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       54
+      ],
+      "u": "°",
+      "dica": "ângulo em graus"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Numa turma, os 12 meninos tiveram média 6,0 numa prova e as 18 meninas tiveram média 7,0. Qual foi a média da turma inteira?",
+     "r": "Passo 1: a média da turma não é a média simples de 6,0 e 7,0, porque os grupos têm tamanhos diferentes. Recupere as somas: meninos \\(12\\cdot6{,}0=72\\); meninas \\(18\\cdot7{,}0=126\\). Passo 2: soma total \\(=72+126=198\\), para 30 alunos. Passo 3: média \\(=\\frac{198}{30}=6{,}6\\). Conferência: o resultado fica mais perto de 7,0, o grupo maior.",
+     "gab": {
+      "t": "num",
+      "v": [
+       6.6
+      ],
+      "u": "",
+      "dica": "média da turma"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Duas máquinas enchem pacotes de 500 g de café. Um fiscal pesou 5 pacotes de cada uma, em gramas. Máquina A: 498, 502, 500, 499, 501. Máquina B: 495, 505, 500, 497, 503. As duas têm a mesma média, mas a mais regular é a de menor desvio padrão. Calcule o desvio padrão de cada máquina (divida por \\(n\\)).",
+     "r": "Passo 1: as duas médias são 500 g. Passo 2 (máquina A): os desvios são \\(-2,\\ 2,\\ 0,\\ -1,\\ 1\\); os quadrados somam \\(4+4+0+1+1=10\\); variância \\(=\\frac{10}{5}=2\\); \\(\\sigma_A=\\sqrt2\\approx1{,}41\\,\\mathrm{g}\\). Passo 3 (máquina B): os desvios são \\(-5,\\ 5,\\ 0,\\ -3,\\ 3\\); os quadrados somam \\(25+25+0+9+9=68\\); variância \\(=\\frac{68}{5}=13{,}6\\); \\(\\sigma_B=\\sqrt{13{,}6}\\approx3{,}69\\,\\mathrm{g}\\). Resposta: \\(\\sigma_A\\approx1{,}41\\,\\mathrm{g}\\) e \\(\\sigma_B\\approx3{,}69\\,\\mathrm{g}\\). A máquina A é a mais regular, mesmo com a média igual.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.41421,
+       3.68782
+      ],
+      "u": "g",
+      "dica": "σ de A; σ de B (em g); sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -3128,6 +3331,45 @@
       "u": "%",
       "dica": "ganho real em %"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um salário de 2 400 reais recebe um reajuste de 7,5%. Qual é o novo salário?",
+     "r": "Aumentar 7,5% é multiplicar por \\(1{,}075\\): \\(2400\\cdot1{,}075=2580\\) reais.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2580
+      ],
+      "u": "reais",
+      "dica": "novo salário em reais"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um capital de 5 000 reais, aplicado a juros simples, transformou-se em 5 900 reais depois de 8 meses. Qual foi a taxa mensal de juros?",
+     "r": "Passo 1: juros \\(J=5900-5000=900\\) reais. Passo 2: em juros simples, \\(J=C\\cdot i\\cdot t\\), então \\(900=5000\\cdot i\\cdot8\\). Passo 3: \\(i=\\frac{900}{40\\,000}=0{,}0225=2{,}25\\%\\) ao mês.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.25
+      ],
+      "u": "%",
+      "dica": "taxa em % ao mês"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma geladeira custa 2 400 reais à vista. A loja anuncia também o plano \"2 vezes sem juros\": 1 240 reais no ato da compra e 1 240 reais depois de 30 dias. Qual é a taxa mensal de juros que está embutida nesse plano?",
+     "r": "Passo 1: quem escolhe o plano paga 1 240 reais no ato, então o valor que fica devendo (o valor realmente financiado) é \\(2400-1240=1160\\) reais. Passo 2: um mês depois, essa dívida de 1160 reais é quitada com 1 240 reais. Passo 3: \\(1+i=\\frac{1240}{1160}\\approx1{,}0690\\), logo \\(i\\approx6{,}9\\%\\) ao mês. A pegadinha é calcular os juros sobre os 2 400 reais (\\(\\tfrac{80}{2400}\\approx3{,}3\\%\\)): a entrada não foi financiada.",
+     "gab": {
+      "t": "num",
+      "v": [
+       6.89655
+      ],
+      "u": "%",
+      "dica": "taxa em % ao mês"
+     }
     }
    ],
    "questoes": [
@@ -3713,6 +3955,46 @@
       "u": "",
       "dica": "valor (pode ser fração)"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Na Torre de Hanói, o número mínimo de movimentos para transferir \\(n\\) discos é \\(H_n=2^{n}-1\\). Quantos movimentos são necessários, no mínimo, para 8 discos?",
+     "r": "\\(H_8=2^{8}-1=256-1=255\\) movimentos.",
+     "gab": {
+      "t": "num",
+      "v": [
+       255
+      ],
+      "u": "",
+      "dica": "número de movimentos"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma pessoa sobe uma escada de 10 degraus subindo 1 ou 2 degraus de cada vez. Seja \\(E_n\\) o número de maneiras de subir \\(n\\) degraus. Explique por que \\(E_n=E_{n-1}+E_{n-2}\\) e calcule \\(E_{10}\\).",
+     "r": "Passo 1: o último passo foi de 1 degrau (e antes disso a pessoa subiu \\(n-1\\) degraus, de \\(E_{n-1}\\) maneiras) ou de 2 degraus (antes, \\(n-2\\) degraus, de \\(E_{n-2}\\) maneiras). Daí \\(E_n=E_{n-1}+E_{n-2}\\), a recorrência de Fibonacci. Passo 2: \\(E_1=1\\) e \\(E_2=2\\) (1+1 ou 2). Passo 3: a sequência fica \\(1,\\ 2,\\ 3,\\ 5,\\ 8,\\ 13,\\ 21,\\ 34,\\ 55,\\ 89\\). Resposta: \\(E_{10}=89\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       89
+      ],
+      "u": "",
+      "dica": "valor de E10"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um artista monta esculturas cúbicas maciças com cubinhos de 1 cm de aresta: a primeira tem aresta 1 cm, a segunda 2 cm, a terceira 3 cm, e assim por diante. (a) Para montar as \\(n\\) primeiras esculturas ele gastou exatamente 2 025 cubinhos. Quanto vale \\(n\\)? (b) Quantos cubinhos são necessários para montar as 12 primeiras?",
+     "r": "Passo 1: a escultura de aresta \\(k\\) usa \\(k^{3}\\) cubinhos, então o total é \\(\\sum_{k=1}^{n}k^{3}=\\left[\\frac{n(n+1)}{2}\\right]^{2}\\). Passo 2 (a): \\(\\left[\\frac{n(n+1)}{2}\\right]^{2}=2025=45^{2}\\), logo \\(\\frac{n(n+1)}{2}=45\\) e \\(n(n+1)=90=9\\cdot10\\). Então \\(n=9\\). Passo 3 (b): \\(\\left[\\frac{12\\cdot13}{2}\\right]^{2}=78^{2}=6084\\). Resposta: \\(n=9\\) e 6084 cubinhos.",
+     "gab": {
+      "t": "num",
+      "v": [
+       9,
+       6084
+      ],
+      "u": "",
+      "dica": "n; cubinhos para 12 esculturas; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -4285,6 +4567,46 @@
       ],
       "u": "%",
       "dica": "probabilidade em %"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Numa escola, 40% dos alunos praticam algum esporte e, entre os que praticam esporte, 25% também tocam um instrumento. Sorteando um aluno da escola, qual a probabilidade de ele praticar esporte e tocar um instrumento?",
+     "r": "Regra do produto: \\(P(E\\cap I)=P(E)\\cdot P(I\\mid E)=0{,}40\\cdot0{,}25=0{,}10=10\\%\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       10
+      ],
+      "u": "%",
+      "dica": "probabilidade em %"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Numa prova de múltipla escolha com 5 alternativas por questão, um aluno sabe resolver 70% das questões e acerta todas elas. Nas outras, ele chuta uma alternativa ao acaso. Sorteando uma questão da prova, qual a probabilidade de ele acertá-la?",
+     "r": "Passo 1: monte a árvore. Ramo \"sabe\": \\(0{,}7\\cdot1=0{,}70\\). Ramo \"não sabe e acerta no chute\": \\(0{,}3\\cdot\\tfrac15=0{,}06\\). Passo 2 (probabilidade total): some os caminhos que terminam em acerto: \\(0{,}70+0{,}06=0{,}76=76\\%\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       76
+      ],
+      "u": "%",
+      "dica": "probabilidade em %"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Na caixa de entrada de uma pessoa, 30% das mensagens que chegam são spam. O filtro do aplicativo marca como spam 90% das mensagens que realmente são spam, mas também marca, por engano, 5% das mensagens legítimas. Qual a porcentagem das mensagens que chegam e são marcadas pelo filtro? Se uma mensagem foi marcada, qual a probabilidade de ela ser mesmo spam?",
+     "r": "Passo 1 (árvore): spam e marcada: \\(0{,}30\\cdot0{,}90=0{,}27\\). Legítima e marcada: \\(0{,}70\\cdot0{,}05=0{,}035\\). Passo 2 (probabilidade total): \\(P(\\text{marcada})=0{,}27+0{,}035=0{,}305=30{,}5\\%\\). Passo 3 (Bayes): \\(P(\\text{spam}\\mid\\text{marcada})=\\frac{0{,}27}{0{,}305}=\\frac{54}{61}\\approx88{,}5\\%\\). Conferência com 1 000 mensagens: 300 são spam e 270 delas são marcadas; das 700 legítimas, 35 são marcadas; \\(\\frac{270}{305}\\approx88{,}5\\%\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       30.5,
+       88.5246
+      ],
+      "u": "%",
+      "dica": "marcadas (%); spam dado que foi marcada (%); sep. por ;"
      }
     }
    ],

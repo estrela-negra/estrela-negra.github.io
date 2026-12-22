@@ -226,6 +226,46 @@
       "u": "",
       "dica": "valor (R$) e horas; sep. por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual é o único número real que fica fora do domínio de \\(f(x) = \\frac{x + 3}{2x - 10}\\)?",
+     "r": "O denominador não pode ser zero: \\(2x - 10 = 0 \\Rightarrow x = 5\\). Então \\(D(f) = \\mathbb{R} - \\{5\\}\\). O numerador não impõe restrição.",
+     "gab": {
+      "t": "num",
+      "v": [
+       5
+      ],
+      "u": "",
+      "dica": "valor excluído"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Quantos números inteiros pertencem ao domínio de \\(f(x) = \\sqrt{x - 1} + \\frac{1}{\\sqrt{7 - x}}\\)?",
+     "r": "Passo 1: a raiz do numerador pede \\(x - 1 \\ge 0\\), ou seja, \\(x \\ge 1\\). Passo 2: a raiz no denominador pede \\(7 - x \\gt 0\\) (não pode ser zero), ou seja, \\(x \\lt 7\\). Passo 3: as duas condições valem juntas: \\(1 \\le x \\lt 7\\). Os inteiros são 1, 2, 3, 4, 5 e 6: 6 números.",
+     "gab": {
+      "t": "num",
+      "v": [
+       6
+      ],
+      "u": "",
+      "dica": "quantidade de inteiros"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Numa cidade, a conta de luz é calculada por faixas: os primeiros 100 kWh do mês custam R$ 0,60 cada um, e cada kWh que passar de 100 custa R$ 0,90. Quanto paga uma casa que consumiu 160 kWh? Outra casa pagou R$ 141,00: quantos kWh ela consumiu?",
+     "r": "A função tem duas leis: \\(V(x) = 0{,}60x\\) para \\(x \\le 100\\) e \\(V(x) = 60 + 0{,}90(x - 100)\\) para \\(x \\gt 100\\). Passo 1: \\(V(160) = 60 + 0{,}90 \\cdot 60 = 60 + 54 = 114\\) reais. Pegadinha: fazer \\(160 \\cdot 0{,}90 = 144\\) cobra o preço maior de todos os kWh. Passo 2: como 141 passa de 60, a casa está na segunda faixa: \\(60 + 0{,}90(x - 100) = 141 \\Rightarrow x - 100 = 90 \\Rightarrow x = 190\\) kWh.",
+     "gab": {
+      "t": "num",
+      "v": [
+       114,
+       190
+      ],
+      "u": "",
+      "dica": "valor (R$) e kWh; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -826,6 +866,49 @@
       ],
       "u": "h",
       "dica": "tempo em horas"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "O gráfico de \\(f(x) = x^2\\) tem vértice na origem. Em que ponto fica o vértice do gráfico de \\(g(x) = f(x - 3) + 2\\)?",
+     "r": "Em \\(y = f(x - h) + k\\) o gráfico anda \\(h\\) para a direita e \\(k\\) para cima. Aqui \\(h = 3\\) e \\(k = 2\\): o vértice sai de \\((0, 0)\\) e vai para \\((3, 2)\\). Atenção ao sinal: \\(x - 3\\) desloca para a direita, não para a esquerda.",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       2
+      ],
+      "u": "",
+      "dica": "x e y do vértice; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "O gráfico de \\(f(x) = (x - 2)^2 - 1\\) é uma parábola com vértice em \\((2, -1)\\) e abertura para cima. Quantas soluções tem a equação \\(f(x) = k\\) para \\(k = -3\\), para \\(k = -1\\) e para \\(k = 3\\)?",
+     "r": "Resolver \\(f(x) = k\\) é contar em quantos pontos a reta horizontal \\(y = k\\) corta o gráfico. Passo 1: \\(y = -3\\) passa abaixo do vértice, não corta: 0 soluções. Passo 2: \\(y = -1\\) encosta só no vértice: 1 solução (\\(x = 2\\)). Passo 3: \\(y = 3\\) passa acima do vértice e corta os dois ramos: 2 soluções (\\((x-2)^2 = 4\\), \\(x = 0\\) ou \\(x = 4\\)).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0,
+       1,
+       2
+      ],
+      "u": "",
+      "dica": "três quantidades, na ordem; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) O volume de água de uma caixa-d'água foi registrado ao longo de um dia: 0h: 800 L; 6h: 800 L; 8h: 500 L; 12h: 500 L; 18h: 200 L; 20h: 1 000 L. Entre duas leituras seguidas o gráfico é um segmento de reta. Qual foi o maior ritmo de consumo, em litros por hora, e a que horas o volume chegou a 350 L pela primeira vez?",
+     "r": "Passo 1: taxa média em cada trecho. De 6h a 8h: \\(\\frac{500 - 800}{2} = -150\\,\\mathrm{L/h}\\). De 12h a 18h: \\(\\frac{200 - 500}{6} = -50\\,\\mathrm{L/h}\\). Nos trechos 0h a 6h e 8h a 12h o gráfico é horizontal (taxa zero), e de 18h a 20h a caixa enche (\\(+400\\,\\mathrm{L/h}\\)). O maior consumo é \\(150\\,\\mathrm{L/h}\\). Passo 2: 350 L fica entre 500 L e 200 L, no trecho que começa às 12h e desce \\(50\\,\\mathrm{L/h}\\): faltam \\(500 - 350 = 150\\) L, ou seja, \\(150 \\div 50 = 3\\) h. O volume chega a 350 L às 15h. (Ele passa por 350 L de novo depois das 18h, enchendo, mas a pergunta é a primeira vez.)",
+     "gab": {
+      "t": "num",
+      "v": [
+       150,
+       15
+      ],
+      "u": "",
+      "dica": "ritmo (L/h) e hora; sep. por ;"
      }
     }
    ],
@@ -1444,6 +1527,48 @@
       "u": "",
       "dica": "valor em reais (sem ponto) e anos; sep. por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "A reta de \\(f(x) = ax + 2\\) é crescente e forma um ângulo de \\(45^\\circ\\) com o eixo \\(x\\). Calcule \\(f(5)\\).",
+     "r": "O coeficiente angular é a tangente do ângulo: \\(a = \\operatorname{tg} 45^\\circ = 1\\). Então \\(f(x) = x + 2\\) e \\(f(5) = 5 + 2 = 7\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       7
+      ],
+      "u": "",
+      "dica": "valor de f(5)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "As retas de \\(f(x) = 2x + 1\\) e \\(g(x) = -x + 10\\) se cruzam em um ponto. Quais são as coordenadas desse ponto?",
+     "r": "Passo 1: no ponto de encontro as duas dão o mesmo \\(y\\): \\(2x + 1 = -x + 10 \\Rightarrow 3x = 9 \\Rightarrow x = 3\\). Passo 2: \\(y = f(3) = 2 \\cdot 3 + 1 = 7\\). Conferência: \\(g(3) = -3 + 10 = 7\\). O ponto é \\((3, 7)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       7
+      ],
+      "u": "",
+      "dica": "x e y do ponto; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Num sítio, a caixa A tem 1 800 L de água e é esvaziada a 20 L por minuto, enquanto a caixa B, que tem 300 L e capacidade para 2 400 L, é enchida a 30 L por minuto. As duas operações começam juntas. Depois de quantos minutos as caixas têm o mesmo volume, qual é esse volume e quantos litros ainda restam em A no instante em que B fica cheia?",
+     "r": "Leis: \\(A(t) = 1800 - 20t\\) e \\(B(t) = 300 + 30t\\), com \\(t\\) em minutos. Passo 1: \\(1800 - 20t = 300 + 30t \\Rightarrow 50t = 1500 \\Rightarrow t = 30\\) min. Passo 2: \\(A(30) = 1800 - 600 = 1200\\) L (confere: \\(B(30) = 300 + 900 = 1200\\)). Passo 3: B enche quando \\(300 + 30t = 2400 \\Rightarrow t = 70\\) min. Nesse instante \\(A(70) = 1800 - 1400 = 400\\) L.",
+     "gab": {
+      "t": "num",
+      "v": [
+       30,
+       1200,
+       400
+      ],
+      "u": "",
+      "dica": "minutos, litros e litros; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -2045,6 +2170,48 @@
       ],
       "u": "",
       "dica": "centenas, lucro (mil R$) e centenas; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Sem resolver a equação \\(2x^2 - 10x + 12 = 0\\), calcule a soma e o produto das raízes.",
+     "r": "Com \\(a = 2\\), \\(b = -10\\) e \\(c = 12\\): \\(S = -\\frac{b}{a} = \\frac{10}{2} = 5\\) e \\(P = \\frac{c}{a} = \\frac{12}{2} = 6\\). (As raízes são 2 e 3, que somam 5 e têm produto 6.)",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       6
+      ],
+      "u": "",
+      "dica": "soma e produto; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A função \\(f(x) = x^2 - 6x + m\\) tem valor mínimo igual a 4. Quanto vale \\(m\\)?",
+     "r": "Passo 1: o mínimo ocorre no vértice, \\(x_V = -\\frac{b}{2a} = \\frac{6}{2} = 3\\). Passo 2: \\(y_V = f(3) = 9 - 18 + m = m - 9\\). Passo 3: \\(m - 9 = 4 \\Rightarrow m = 13\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       13
+      ],
+      "u": "",
+      "dica": "valor de m"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Um criador tem 60 m de tela para fazer um cercado retangular encostado em um muro (o lado do muro não leva tela). O cercado terá ainda uma divisória de tela, perpendicular ao muro, separando-o em duas partes. Chamando de \\(x\\) a medida, em metros, de cada um dos três pedaços perpendiculares ao muro, quanto devem medir \\(x\\) e o lado paralelo ao muro para a área total ser a maior possível? Qual é essa área?",
+     "r": "Passo 1: a tela cobre três pedaços de medida \\(x\\) e um lado paralelo ao muro: \\(3x + y = 60 \\Rightarrow y = 60 - 3x\\). Passo 2: área \\(A(x) = x(60 - 3x) = -3x^2 + 60x\\), parábola com concavidade para baixo. Passo 3: \\(x_V = -\\frac{60}{2 \\cdot (-3)} = 10\\,\\mathrm{m}\\), então \\(y = 60 - 30 = 30\\,\\mathrm{m}\\). Passo 4: \\(A = 10 \\cdot 30 = 300\\,\\mathrm{m^2}\\). Pegadinha: esquecer a divisória e usar \\(2x + y = 60\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       10,
+       30,
+       300
+      ],
+      "u": "",
+      "dica": "x (m), lado paralelo (m) e área (m²); sep. por ;"
      }
     }
    ],
@@ -2661,6 +2828,47 @@
       "u": "",
       "dica": "quantidade e produto; sep. por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Quantas soluções reais tem a equação \\(|x - 4| = -2\\)?",
+     "r": "Módulo é distância, e distância nunca é negativa: \\(|x - 4| \\ge 0\\) para todo \\(x\\). Não existe \\(x\\) que dê \\(-2\\). A equação tem 0 soluções. Erro comum: abrir em \\(x - 4 = -2\\) ou \\(x - 4 = 2\\) sem olhar o sinal do lado direito.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0
+      ],
+      "u": "",
+      "dica": "número de soluções"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Quantos números inteiros satisfazem \\(1 \\le |x - 3| \\le 4\\)?",
+     "r": "Leia como distância: a distância de \\(x\\) até 3 fica entre 1 e 4. Passo 1: \\(|x - 3| \\le 4 \\Rightarrow -1 \\le x \\le 7\\). Passo 2: \\(|x - 3| \\ge 1 \\Rightarrow x \\le 2\\) ou \\(x \\ge 4\\). Passo 3: juntando, \\(-1 \\le x \\le 2\\) ou \\(4 \\le x \\le 7\\). Inteiros: \\(-1, 0, 1, 2, 4, 5, 6, 7\\), ou seja, 8 números (só o 3 fica de fora no meio).",
+     "gab": {
+      "t": "num",
+      "v": [
+       8
+      ],
+      "u": "",
+      "dica": "quantidade de inteiros"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma transportadora tem dois depósitos na mesma rodovia, um no km 20 e outro no km 50. Um caminhão parado no km \\(x\\) precisa ir a um depósito, voltar ao ponto onde estava e depois ir ao outro e voltar; por isso a empresa acompanha a soma das distâncias até os dois, \\(S(x) = |x - 20| + |x - 50|\\). Qual é o menor valor possível de \\(S\\), em km? Em quais quilômetros da rodovia o caminhão pode estar para que \\(S = 50\\)?",
+     "r": "Passo 1: entre os depósitos (\\(20 \\le x \\le 50\\)) as duas distâncias somam sempre o trecho inteiro: \\(S = (x - 20) + (50 - x) = 30\\). Fora desse trecho a soma é maior, então o mínimo é \\(30\\,\\mathrm{km}\\). Passo 2: para \\(S = 50\\) o caminhão está fora do trecho. Se \\(x \\lt 20\\): \\(S = (20 - x) + (50 - x) = 70 - 2x = 50 \\Rightarrow x = 10\\). Se \\(x \\gt 50\\): \\(S = (x - 20) + (x - 50) = 2x - 70 = 50 \\Rightarrow x = 60\\). Conferência: no km 10, \\(10 + 40 = 50\\); no km 60, \\(40 + 10 = 50\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       30,
+       10,
+       60
+      ],
+      "u": "",
+      "dica": "mínimo (km) e os dois km; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -3239,6 +3447,46 @@
       ],
       "u": "",
       "dica": "f⁻¹(9) e o valor excluído; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma função \\(f\\) tem inversa e satisfaz \\(f(2) = 7\\) e \\(f(5) = 11\\). Calcule \\(f^{-1}(7) + f^{-1}(11)\\).",
+     "r": "A inversa desfaz o caminho: \\(f(a) = b \\Leftrightarrow f^{-1}(b) = a\\). Então \\(f^{-1}(7) = 2\\) e \\(f^{-1}(11) = 5\\). Soma: \\(2 + 5 = 7\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       7
+      ],
+      "u": "",
+      "dica": "valor da soma"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Sendo \\(f(x) = 2x - 3\\), resolva a equação \\(f(f(x)) = 9\\).",
+     "r": "Passo 1: \\(f(f(x)) = 2(2x - 3) - 3 = 4x - 9\\). Passo 2: \\(4x - 9 = 9 \\Rightarrow 4x = 18 \\Rightarrow x = 4{,}5\\). Conferência: \\(f(4{,}5) = 6\\) e \\(f(6) = 9\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4.5
+      ],
+      "u": "",
+      "dica": "valor de x"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Numa pequena confecção, o custo diário para produzir \\(n\\) camisetas é \\(C(n) = 50 + 8n\\) reais, e em \\(t\\) horas de trabalho são produzidas \\(n(t) = 15t\\) camisetas. Qual é o custo de um dia com 6 horas de produção? Em quantas horas de produção o custo do dia chega a R$ 1.010,00?",
+     "r": "Passo 1: componha as funções para ter o custo direto em função do tempo: \\(C(n(t)) = 50 + 8 \\cdot 15t = 50 + 120t\\). Passo 2: \\(C(n(6)) = 50 + 720 = 770\\) reais. Passo 3: a segunda pergunta pede o caminho de volta (a inversa): \\(50 + 120t = 1010 \\Rightarrow 120t = 960 \\Rightarrow t = 8\\) horas. Conferência: em 8 h saem 120 camisetas e \\(50 + 8 \\cdot 120 = 1010\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       770,
+       8
+      ],
+      "u": "",
+      "dica": "custo (R$) e horas; sep. por ;"
      }
     }
    ],
@@ -3838,6 +4086,47 @@
       ],
       "u": "",
       "dica": "soma dos inteiros"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Quantos números reais satisfazem \\(x^2 + 4x + 4 \\le 0\\)?",
+     "r": "O trinômio é um quadrado perfeito: \\(x^2 + 4x + 4 = (x + 2)^2\\). Um quadrado nunca é negativo, então a única chance é ser zero: \\(x = -2\\). Só 1 número satisfaz. (É o caso \\(\\Delta = 0\\): a parábola encosta no eixo \\(x\\) e não desce abaixo dele.)",
+     "gab": {
+      "t": "num",
+      "v": [
+       1
+      ],
+      "u": "",
+      "dica": "quantidade de soluções"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Qual é a soma dos números inteiros que satisfazem, ao mesmo tempo, \\(x^2 - 4x - 5 \\lt 0\\) e \\(2x - 4 \\ge 0\\)?",
+     "r": "Passo 1: as raízes de \\(x^2 - 4x - 5\\) são \\(-1\\) e 5; com \\(a \\gt 0\\), o trinômio é negativo entre as raízes: \\(-1 \\lt x \\lt 5\\). Passo 2: \\(2x - 4 \\ge 0 \\Rightarrow x \\ge 2\\). Passo 3: interseção: \\(2 \\le x \\lt 5\\). Inteiros: 2, 3 e 4. Soma: 9.",
+     "gab": {
+      "t": "num",
+      "v": [
+       9
+      ],
+      "u": "",
+      "dica": "soma dos inteiros"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Um sinalizador de emergência é lançado de um barco e sua altura, em metros, \\(t\\) segundos depois do disparo, é \\(h(t) = -5t^2 + 40t\\). Do posto da guarda costeira ele só é visto quando está a 60 m de altura ou mais. Em que instante ele passa a ser visto, em que instante deixa de ser visto e por quantos segundos fica visível?",
+     "r": "Passo 1: condição \\(-5t^2 + 40t \\ge 60\\). Dividindo por \\(-5\\) (o sinal da desigualdade inverte): \\(t^2 - 8t + 12 \\le 0\\). Passo 2: raízes: \\(\\Delta = 64 - 48 = 16\\), \\(t = \\frac{8 \\pm 4}{2}\\), ou seja, \\(t = 2\\) e \\(t = 6\\). Passo 3: parábola com \\(a \\gt 0\\) é negativa ou nula entre as raízes: \\(2 \\le t \\le 6\\). O sinalizador é visto de \\(t = 2\\,\\mathrm{s}\\) até \\(t = 6\\,\\mathrm{s}\\), durante \\(4\\,\\mathrm{s}\\). Conferência: \\(h(2) = -20 + 80 = 60\\,\\mathrm{m}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       6,
+       4
+      ],
+      "u": "",
+      "dica": "início (s), fim (s) e duração (s); sep. por ;"
      }
     }
    ],
@@ -4466,6 +4755,46 @@
       ],
       "u": "",
       "dica": "soma dos inteiros"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "No universo \\(U = \\{1, 2, 3, \\dots, 12\\}\\), seja \\(A\\) o conjunto dos múltiplos de 3. Quantos elementos tem o complementar \\(A^c\\)?",
+     "r": "\\(A = \\{3, 6, 9, 12\\}\\) tem 4 elementos. O complementar reúne quem está em \\(U\\) e não está em \\(A\\): \\(n(A^c) = 12 - 4 = 8\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       8
+      ],
+      "u": "",
+      "dica": "quantidade de elementos"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma pizzaria oferece 7 ingredientes extras, e um deles é o milho. Cada escolha possível de extras é um subconjunto desse conjunto de 7 ingredientes. Quantos desses subconjuntos contêm o milho?",
+     "r": "Passo 1: fixe o milho dentro do subconjunto. Passo 2: sobram 6 ingredientes, e cada um pode entrar ou não: \\(2^6 = 64\\) maneiras. Então 64 subconjuntos contêm o milho. Repare que é a metade do total, \\(2^7 = 128\\): a outra metade é a dos subconjuntos sem milho.",
+     "gab": {
+      "t": "num",
+      "v": [
+       64
+      ],
+      "u": "",
+      "dica": "quantidade de subconjuntos"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Numa turma de 40 alunos, 28 foram aprovados em Matemática e 25 em Física. Não se sabe quantos foram reprovados nas duas. Qual é o menor e qual é o maior número possível de alunos aprovados nas duas disciplinas?",
+     "r": "Seja \\(k = n(M \\cap F)\\). Passo 1: \\(n(M \\cup F) = 28 + 25 - k = 53 - k\\), e a união não pode passar do total da turma: \\(53 - k \\le 40 \\Rightarrow k \\ge 13\\). Passo 2: a interseção cabe dentro do menor dos dois conjuntos: \\(k \\le 25\\). O mínimo é 13 (quando ninguém é reprovado nas duas) e o máximo é 25 (quando todo aprovado em Física também passou em Matemática; aí \\(40 - 28 = 12\\) alunos ficam fora dos dois).",
+     "gab": {
+      "t": "num",
+      "v": [
+       13,
+       25
+      ],
+      "u": "",
+      "dica": "mínimo e máximo; sep. por ;"
      }
     }
    ],

@@ -237,6 +237,48 @@
       "u": "",
       "dica": "soma dos elementos de A − Aᵗ e traço de A + Aᵗ; sep. por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Quantos elementos tem uma matriz de ordem \\(4\\times 6\\)? E quantos elementos há na diagonal principal de uma matriz quadrada de ordem 7?",
+     "r": "Uma matriz \\(m\\times n\\) tem \\(m\\cdot n\\) elementos: \\(4\\cdot 6 = 24\\). A diagonal principal de uma matriz quadrada de ordem \\(n\\) tem os elementos \\(a_{11}, a_{22}, \\dots, a_{nn}\\), ou seja, \\(n\\) elementos: 7.",
+     "gab": {
+      "t": "num",
+      "v": [
+       24,
+       7
+      ],
+      "u": "",
+      "dica": "elementos da 4×6; elementos da diagonal; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A matriz \\(A = (a_{ij})_{3\\times 3}\\) é definida por \\(a_{ij} = 2i\\) quando \\(i = j\\) e \\(a_{ij} = i - j\\) quando \\(i \\ne j\\). Calcule \\(a_{31}\\) e a soma de todos os elementos de \\(A\\).",
+     "r": "Passo 1: fora da diagonal vale \\(a_{ij} = i - j\\), então \\(a_{31} = 3 - 1 = 2\\). Passo 2: monte a matriz: \\(A = \\begin{bmatrix}2&-1&-2\\\\1&4&-1\\\\2&1&6\\end{bmatrix}\\). Passo 3: a diagonal soma \\(2 + 4 + 6 = 12\\); fora dela, cada \\(a_{ij} = i - j\\) se cancela com \\(a_{ji} = j - i\\), e a soma é 0. Total: \\(12\\). Resposta: \\(a_{31} = 2\\) e soma \\(12\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       12
+      ],
+      "u": "",
+      "dica": "a31; soma dos elementos; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma papelaria controla o estoque de cadernos (linha 1) e canetas (linha 2) nas lojas Centro (coluna 1) e Bairro (coluna 2). No início da semana o estoque era \\(E = \\begin{bmatrix}120&80\\\\300&250\\end{bmatrix}\\). Durante a semana as vendas foram \\(V = \\begin{bmatrix}45&30\\\\110&95\\end{bmatrix}\\). No sábado chegou uma reposição igual ao dobro das vendas da semana anterior, que tinham sido \\(S = \\begin{bmatrix}20&15\\\\50&40\\end{bmatrix}\\). Quantas canetas há na loja Bairro depois da reposição? Quantos itens há, ao todo, nas duas lojas?",
+     "r": "Passo 1: traduza o texto em conta de matrizes: estoque final \\(= E - V + 2S\\). Passo 2: \\(E - V = \\begin{bmatrix}75&50\\\\190&155\\end{bmatrix}\\). Passo 3: \\(2S = \\begin{bmatrix}40&30\\\\100&80\\end{bmatrix}\\). Passo 4: \\(E - V + 2S = \\begin{bmatrix}115&80\\\\290&235\\end{bmatrix}\\). Passo 5: o número de canetas na loja Bairro é o elemento da linha 2, coluna 2: 235. O total é a soma dos quatro elementos: \\(115 + 80 + 290 + 235 = 720\\). Resposta: 235 canetas e 720 itens.",
+     "gab": {
+      "t": "num",
+      "v": [
+       235,
+       720
+      ],
+      "u": "",
+      "dica": "canetas na loja Bairro; total de itens; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -861,6 +903,50 @@
       "u": "",
       "dica": "elementos de X, linha a linha; sep. por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para que valor de \\(x\\) a matriz \\(\\begin{bmatrix}x&6\\\\2&3\\end{bmatrix}\\) não tem inversa?",
+     "r": "Uma matriz \\(2\\times 2\\) não tem inversa quando \\(ad - bc = 0\\): \\(3x - 6\\cdot 2 = 0 \\Rightarrow 3x = 12 \\Rightarrow x = 4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4
+      ],
+      "u": "",
+      "dica": "valor de x"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Sendo \\(A = \\begin{bmatrix}1&0&2\\\\-1&3&1\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}3&1\\\\2&1\\\\1&0\\end{bmatrix}\\), calcule o produto \\(AB\\).",
+     "r": "Passo 1: \\(A\\) é \\(2\\times 3\\) e \\(B\\) é \\(3\\times 2\\); o produto existe e é \\(2\\times 2\\). Passo 2 (linha 1 de \\(A\\)): \\(1\\cdot 3 + 0\\cdot 2 + 2\\cdot 1 = 5\\) e \\(1\\cdot 1 + 0\\cdot 1 + 2\\cdot 0 = 1\\). Passo 3 (linha 2 de \\(A\\)): \\((-1)\\cdot 3 + 3\\cdot 2 + 1\\cdot 1 = 4\\) e \\((-1)\\cdot 1 + 3\\cdot 1 + 1\\cdot 0 = 2\\). Resposta: \\(AB = \\begin{bmatrix}5&1\\\\4&2\\end{bmatrix}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       1,
+       4,
+       2
+      ],
+      "u": "",
+      "dica": "elementos de AB, linha a linha; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma oficina monta dois modelos de bicicleta. A matriz \\(H = \\begin{bmatrix}3&1\\\\4&2\\end{bmatrix}\\) dá as horas de trabalho por bicicleta: as linhas são os modelos urbano e esportivo, e as colunas são as etapas de montagem e pintura. A hora de montagem custa 40 reais e a de pintura, 25 reais. Num mês, a oficina fez 10 bicicletas urbanas e 6 esportivas. Qual é o custo de mão de obra de uma bicicleta de cada modelo? Qual foi o custo total de mão de obra no mês?",
+     "r": "Passo 1: o custo por bicicleta é o produto de \\(H\\) pela coluna dos custos por hora: \\(\\begin{bmatrix}3&1\\\\4&2\\end{bmatrix}\\cdot\\begin{bmatrix}40\\\\25\\end{bmatrix} = \\begin{bmatrix}3\\cdot 40 + 1\\cdot 25\\\\4\\cdot 40 + 2\\cdot 25\\end{bmatrix} = \\begin{bmatrix}145\\\\210\\end{bmatrix}\\). Passo 2: o custo do mês é a linha das quantidades vezes essa coluna: \\(\\begin{bmatrix}10&6\\end{bmatrix}\\cdot\\begin{bmatrix}145\\\\210\\end{bmatrix} = 10\\cdot 145 + 6\\cdot 210 = 1450 + 1260 = 2710\\). Resposta: 145 reais (urbana), 210 reais (esportiva) e 2710 reais no mês.",
+     "gab": {
+      "t": "num",
+      "v": [
+       145,
+       210,
+       2710
+      ],
+      "u": "reais",
+      "dica": "urbana; esportiva; total do mês; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -1461,6 +1547,46 @@
       "u": "",
       "dica": "det(2ABᵗ) e det(A⁻¹B); sep. por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Sem fazer contas longas, diga quanto vale \\(\\det \\begin{bmatrix}1&2&3\\\\2&4&6\\\\5&-1&7\\end{bmatrix}\\).",
+     "r": "A linha 2 é o dobro da linha 1: \\((2, 4, 6) = 2\\cdot(1, 2, 3)\\). Com duas linhas proporcionais, o determinante é \\(0\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0
+      ],
+      "u": "",
+      "dica": "determinante"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "\\(A\\) é uma matriz \\(3\\times 3\\) com \\(\\det A = 7\\). A matriz \\(B\\) é obtida de \\(A\\) trocando de lugar as duas primeiras linhas e, depois, multiplicando a terceira linha por 3. Quanto vale \\(\\det B\\)?",
+     "r": "Passo 1: trocar duas linhas de lugar troca o sinal: o determinante passa a \\(-7\\). Passo 2: multiplicar uma linha por 3 multiplica o determinante por 3: \\(3\\cdot(-7) = -21\\). Resposta: \\(\\det B = -21\\). Atenção: só uma linha foi multiplicada por 3, então o fator é 3, e não \\(3^3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -21
+      ],
+      "u": "",
+      "dica": "det B"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Num mapa com coordenadas em metros, um terreno tem a forma do quadrilátero de vértices \\(A(0, 0)\\), \\(B(60, 10)\\), \\(C(70, 50)\\) e \\(D(10, 40)\\), nessa ordem. O dono vai cobrir todo o terreno com grama, que custa 12 reais por metro quadrado. Qual é a área do terreno e quanto ele vai gastar? Sugestão: divida o quadrilátero nos triângulos \\(ABC\\) e \\(ACD\\).",
+     "r": "Passo 1 (triângulo \\(ABC\\)): \\(D_1 = \\det\\begin{bmatrix}0&0&1\\\\60&10&1\\\\70&50&1\\end{bmatrix} = 60\\cdot 50 - 10\\cdot 70 = 2300\\). Área \\(= \\frac{|D_1|}{2} = 1150\\,\\mathrm{m^2}\\). Passo 2 (triângulo \\(ACD\\)): \\(D_2 = \\det\\begin{bmatrix}0&0&1\\\\70&50&1\\\\10&40&1\\end{bmatrix} = 70\\cdot 40 - 50\\cdot 10 = 2300\\). Área \\(= \\frac{|D_2|}{2} = 1150\\,\\mathrm{m^2}\\). Passo 3: área do terreno \\(= 1150 + 1150 = 2300\\,\\mathrm{m^2}\\). Passo 4: custo \\(= 12\\cdot 2300 = 27600\\) reais. Resposta: \\(2300\\,\\mathrm{m^2}\\) e 27600 reais.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2300,
+       27600
+      ],
+      "u": "m²;reais",
+      "dica": "área em m²; custo em reais; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -2054,6 +2180,49 @@
       "u": "anos",
       "dica": "pai, mãe e filho; sep. por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Na equação linear \\(2x + 3y = 12\\), qual é o valor de \\(y\\) quando \\(x = 3\\)?",
+     "r": "Substitua: \\(2\\cdot 3 + 3y = 12 \\Rightarrow 3y = 6 \\Rightarrow y = 2\\). O par \\((3, 2)\\) é uma das infinitas soluções dessa equação.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2
+      ],
+      "u": "",
+      "dica": "valor de y"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Escalone e resolva: \\(x + y + z = 6\\), \\(2x - y + 3z = 9\\), \\(-x + 2y + 2z = 9\\).",
+     "r": "Passo 1: \\(L_2 \\leftarrow L_2 - 2L_1\\): \\(-3y + z = -3\\). \\(L_3 \\leftarrow L_3 + L_1\\): \\(3y + 3z = 15\\). Passo 2: some as duas novas equações: \\(4z = 12 \\Rightarrow z = 3\\). Passo 3: de \\(3y + 3z = 15\\): \\(y = 2\\). Passo 4: na primeira equação, \\(x = 6 - 2 - 3 = 1\\). Conferência na segunda: \\(2 - 2 + 9 = 9\\). Resposta: \\((1, 2, 3)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       2,
+       3
+      ],
+      "u": "",
+      "dica": "x, y e z; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma marcenaria faz mesas, cadeiras e estantes. Cada mesa exige 2 h de corte, 1 h de montagem e 1 h de acabamento. Cada cadeira exige 1 h de corte, 1 h de montagem e 2 h de acabamento. Cada estante exige 3 h de corte, 2 h de montagem e 1 h de acabamento. Numa semana foram usadas exatamente 47 h de corte, 32 h de montagem e 35 h de acabamento. Quantas mesas, cadeiras e estantes foram feitas?",
+     "r": "Passo 1: sejam \\(m\\), \\(c\\) e \\(e\\) as quantidades. Uma equação por setor: corte \\(2m + c + 3e = 47\\); montagem \\(m + c + 2e = 32\\); acabamento \\(m + 2c + e = 35\\). Passo 2: corte menos montagem: \\(m + e = 15\\). Acabamento menos montagem: \\(c - e = 3\\). Passo 3: troque \\(m = 15 - e\\) e \\(c = e + 3\\) na equação da montagem: \\(15 - e + e + 3 + 2e = 32 \\Rightarrow 2e = 14 \\Rightarrow e = 7\\). Passo 4: \\(m = 8\\) e \\(c = 10\\). Conferência no corte: \\(16 + 10 + 21 = 47\\). Resposta: 8 mesas, 10 cadeiras e 7 estantes.",
+     "gab": {
+      "t": "num",
+      "v": [
+       8,
+       10,
+       7
+      ],
+      "u": "",
+      "dica": "mesas, cadeiras, estantes; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -2638,6 +2807,49 @@
       ],
       "u": "",
       "dica": "k e m; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Classifique o sistema \\(x - 2y = 4\\) e \\(3x - 6y = 12\\) em SPD, SPI ou SI.",
+     "r": "A segunda equação é a primeira multiplicada por 3, nos coeficientes e no termo independente. As duas dizem a mesma coisa, sobra uma equação para duas incógnitas e há infinitas soluções: o sistema é SPI (possível e indeterminado). No plano, são duas retas coincidentes.",
+     "gab": {
+      "t": "txt",
+      "v": [
+       "spi",
+       "possivel e indeterminado",
+       "sistema possivel e indeterminado",
+       "indeterminado"
+      ],
+      "dica": "SPD, SPI ou SI"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "No sistema \\(x + 2y + z = 8\\), \\(2x - y + 3z = 9\\) e \\(3x + y - z = 2\\), calcule o determinante \\(D\\) dos coeficientes e use a regra de Cramer para achar só o valor de \\(z\\).",
+     "r": "Passo 1: \\(D = \\det\\begin{bmatrix}1&2&1\\\\2&-1&3\\\\3&1&-1\\end{bmatrix} = 1\\cdot(1 - 3) - 2\\cdot(-2 - 9) + 1\\cdot(2 + 3) = -2 + 22 + 5 = 25\\). Passo 2: troque a coluna de \\(z\\) pelos termos independentes: \\(D_z = \\det\\begin{bmatrix}1&2&8\\\\2&-1&9\\\\3&1&2\\end{bmatrix} = 1\\cdot(-2 - 9) - 2\\cdot(4 - 27) + 8\\cdot(2 + 3) = -11 + 46 + 40 = 75\\). Passo 3: \\(z = \\frac{D_z}{D} = \\frac{75}{25} = 3\\). Resposta: \\(D = 25\\) e \\(z = 3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       25,
+       3
+      ],
+      "u": "",
+      "dica": "D; z; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Considere o sistema \\(kx + y = 1\\) e \\(x + ky = 1\\), em que \\(k\\) é um número real. (a) Para qual valor de \\(k\\) o sistema é impossível? (b) Quanto vale \\(x\\) na solução do sistema quando \\(k = 3\\)?",
+     "r": "Passo 1: \\(D = \\det\\begin{bmatrix}k&1\\\\1&k\\end{bmatrix} = k^2 - 1\\), que só se anula em \\(k = 1\\) e \\(k = -1\\). Fora desses valores o sistema é SPD. Passo 2 (\\(k = 1\\)): as duas equações viram \\(x + y = 1\\); é SPI. Passo 3 (\\(k = -1\\)): fica \\(-x + y = 1\\) e \\(x - y = 1\\); somando, \\(0 = 2\\), uma contradição; é SI. Passo 4 (\\(k = 3\\)): \\(D = 8\\) e \\(D_x = \\det\\begin{bmatrix}1&1\\\\1&3\\end{bmatrix} = 2\\), logo \\(x = \\frac{2}{8} = 0{,}25\\). Resposta: (a) \\(k = -1\\); (b) \\(x = 0{,}25\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1,
+       0.25
+      ],
+      "u": "",
+      "dica": "k; x (decimal ou fração); sep. por ;"
      }
     }
    ],

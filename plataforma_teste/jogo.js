@@ -657,6 +657,7 @@
   function stats() {
     var s = { aulas: D.aulas || 0, q: 0, ok: 0, cards: D.cards || 0, ex: 0 };
     try { var o = JSON.parse(localStorage.getItem("pt_" + (U ? U.uid : "demo")) || "{}"); for (var k in (o.resp || {})) { s.q += o.resp[k][0]; s.ok += o.resp[k][1]; } s.cards = Math.max(s.cards, Object.keys(o.cards || {}).length); s.ex = Object.keys(o.exr || {}).length; } catch (e) {}
+    try { var c_ = window.PT_CLASSE && window.PT_CLASSE(); s.cl = c_ ? c_.af : 0; s.clId = c_ ? c_.id : ""; } catch (e) { s.cl = 0; s.clId = ""; }  // V42: missão semanal da classe
     if (!U && window.PT_DEMO) { s.q = Math.max(s.q, D.q || 0); s.ok = Math.max(s.ok, D.ok || 0); }
     return s;
   }
@@ -666,6 +667,7 @@
     if (m.d !== h) { m.d = h; m.b = s; m.got = []; m.bau = []; }
     if (m.w !== w) { m.w = w; m.wb = s; m.wgot = []; m.wbonus = 0; }
     if (m.b && m.b.ex == null) m.b.ex = s.ex; if (m.wb && m.wb.ex == null) m.wb.ex = s.ex;  // V34: missões de exercícios
+    if (m.wb && (m.wb.cl == null || m.wb.clId !== s.clId)) { m.wb.cl = s.cl; m.wb.clId = s.clId; }  // trocou de classe no meio da semana: a contagem recomeça
     m.tot = m.tot || 0; m.semOk = m.semOk || 0; j.mis = m; salvaJ(j); return j;
   }
   var MD = [
@@ -683,7 +685,8 @@
     { id: "w-prec", t: "Acertar 70% em pelo menos 30 questões", meta: 30, r: 80, f: function (s, b) { var q = s.q - b.q, ok = s.ok - b.ok; return q && ok / q >= 0.7 ? q : Math.min(q, 29); } },
     { id: "w-noites", t: "Estudar em 3 dias diferentes", meta: 3, r: 60, it: [["ampulheta", 1]], f: function (s, b, j, m) { return (D.dias || []).filter(function (d) { return d >= m.w; }).length; } },
     { id: "w-cards", t: "Estudar 40 flashcards", meta: 40, r: 50, f: function (s, b) { return s.cards - b.cards; } },
-    { id: "w-ex", t: "Resolver 40 exercícios", meta: 40, r: 70, it: [["poeira", 1]], f: function (s, b) { return (s.ex || 0) - (b.ex || 0); } }
+    { id: "w-ex", t: "Resolver 40 exercícios", meta: 40, r: 70, it: [["poeira", 1]], f: function (s, b) { return (s.ex || 0) - (b.ex || 0); } },
+    { id: "w-aula-classe", get t() { var c = null; try { c = window.PT_CLASSE && window.PT_CLASSE(); } catch (e) {} return c ? "Avançar 3 conteúdos na classe " + c.nome : "Escolher uma classe nas Trilhas e avançar 3 conteúdos nela"; }, meta: 3, r: 100, it: [["frag", 1]], f: function (s, b) { return s.clId ? (s.cl || 0) - (b.cl || 0) : 0; } }
   ];
   var WBONUS = 150, ESC_P = 150;
   function misEstado() {

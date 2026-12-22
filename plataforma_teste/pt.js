@@ -1043,7 +1043,7 @@
   function clAtual() { var id = LS().classe; return id ? TRILHAS.filter(function (x) { return x.id === id && x.cl; })[0] || null : null; }
   function clInfo() {  // usado pelo painel inicial (jogo.js)
     var T = clAtual(); if (!T) return null; var r = trResumo(T), k = clPat(r.p), prox = PATENTES[k + 1];
-    return { id: T.id, nome: clNome(T), pat: clPatNome(k), k: k, p: r.p, url: R + "trilhas/?t=" + T.id, falta: prox ? Math.max(1, Math.ceil(prox[0] * r.a - r.af)) : 0, prox: prox ? clPatNome(k + 1) : "", ico: clIco(T) };
+    return { id: T.id, nome: clNome(T), pat: clPatNome(k), k: k, p: r.p, af: r.af, url: R + "trilhas/?t=" + T.id, falta: prox ? Math.max(1, Math.ceil(prox[0] * r.a - r.af)) : 0, prox: prox ? clPatNome(k + 1) : "", ico: clIco(T) };
   }
   window.PT_CLASSE = clInfo;
   function clCheca() {  // paga a patente nova da classe seguida (uma vez por patente)
@@ -1972,6 +1972,10 @@
     var sg = exSig(raw || ""); if (sg >= 2) { var r = Number(b.toPrecision(sg)); return Math.abs(a - r) <= 1e-9 * Math.max(1, Math.abs(r)); }
     return false;
   }
+  function exMilhar(raw, u, b) {  // V42: "2.300" ou "27.600,50" com ponto de milhar também vale (antes era lido como 2,3)
+    if (!/\d\.\d{3}(?!\d)/.test(raw)) return false; var t = String(raw).replace(/(\d)\.(?=\d{3}(?!\d))/g, "$1");
+    return exPerto(exNum(t, u), b, t);
+  }
   function exConfere(g, txt) {
     if (!g || g.t === "aberta") return null;
     if (g.t === "txt") {
@@ -1987,7 +1991,7 @@
     var L = exPartes(txt), V = g.v.slice(); if (!L.length) return null;
     if (L.length !== V.length) return false;
     var usado = {};
-    return V.every(function (b) { for (var j = 0; j < L.length; j++) if (!usado[j] && exPerto(exNum(L[j], g.u), b, L[j])) { usado[j] = 1; return true; } return false; });
+    return V.every(function (b) { for (var j = 0; j < L.length; j++) if (!usado[j] && (exPerto(exNum(L[j], g.u), b, L[j]) || exMilhar(L[j], g.u, b))) { usado[j] = 1; return true; } return false; });
   }
   function exFmt(x) { if (x === 0) return "0"; var a = Math.abs(x); if (a >= 1e6 || a < 1e-3) { var ex = Math.floor(Math.log10(a)), m = x / Math.pow(10, ex); return String(+m.toFixed(3)).replace(".", ",") + " × 10^" + ex; } return String(+x.toPrecision(4)).replace(".", ","); }
   function exGabTxt(g) {
