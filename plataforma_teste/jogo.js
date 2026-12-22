@@ -1404,8 +1404,16 @@
   document.addEventListener("click", function (e) { if (e.target.closest("[data-jtroca]")) { e.preventDefault(); selecao(true); } else if (e.target.closest("[data-jloja]")) { e.preventDefault(); var lb = e.target.closest("[data-jloja]").getAttribute("data-jloja"); [].forEach.call(document.querySelectorAll(".j-sel"), function (x) { x.remove(); }); loja(lb || undefined); } else if (e.target.closest("[data-jinv]")) { e.preventDefault(); [].forEach.call(document.querySelectorAll(".j-sel"), function (x) { x.remove(); }); inventario(); } else if (e.target.closest("[data-concluir]")) { setTimeout(releProgresso, 2600); } else if (e.target.closest("[data-jmis]")) { e.preventDefault(); missoes(); } else if (e.target.closest("[data-jsinal]")) { e.preventDefault(); [].forEach.call(document.querySelectorAll(".j-sel"), function (x) { x.remove(); }); sinal(); } else if (e.target.closest(".jf-fig") && eu()) selecao(true); });
 
   // no site real o Firebase chega em partes (app, auth, firestore) e o pt.js inicia o app depois: espera tudo pronto
+  // V45: com o retrato da última sessão (pt_snap, gravado pelo pt.js) a camada de jogo monta na hora, sem esperar o Firebase;
+  // os números de verdade chegam depois e ficam valendo nas próximas telas
+  var MONTOU = false, JSN = null; try { JSN = JSON.parse(localStorage.getItem("pt_snap") || "null"); } catch (e) {}
+  if (JSN && JSN.v === 1 && JSN.uid && document.documentElement.classList.contains("pt-cache")) {
+    try { var dj = JSON.parse(localStorage.getItem("pt_jsnap_" + JSN.uid) || "null"); if (dj) { U = { uid: JSN.uid, email: JSN.email, displayName: JSN.nome, photoURL: JSN.foto }; for (var kd in dj) D[kd] = dj[kd]; MONTOU = true; montaTudo(); } } catch (e) { console.warn("jogo retrato:", e); }
+  }
   espera(function () { var f = window.firebase; return f && f.auth && f.firestore && (window.PT_DEMO || (f.apps && f.apps.length)) ? f : null; }, function () {
     carregaDados().then(function () {
+      try { localStorage.setItem("pt_jsnap_" + U.uid, JSON.stringify(D)); } catch (e) {}
+      if (MONTOU) return; MONTOU = true;
       montaTudo();
       // primeira vez: escolher o tripulante (depois das boas-vindas do pt.js, se estiverem abertas)
       if (!eu() && PG === "inicio") espera(function () { return !document.querySelector(".modal, .ob, [class*=modal].on") ? document.body : null; }, function () { setTimeout(function () { if (!eu()) selecao(false); }, 400); }, 400);
@@ -1419,9 +1427,9 @@
   function marca(img) {
     if (img.dataset.imf || img.closest(".sk")) return; img.dataset.imf = 1;
     if (img.complete && img.naturalWidth) return;
-    img.classList.add("im-ld");
-    var ok = function () { img.classList.remove("im-ld"); img.classList.add("im-ok"); };
+    var feito = false, ok = function () { feito = true; if (img.classList.contains("im-ld")) { img.classList.remove("im-ld"); img.classList.add("im-ok"); } };
     img.addEventListener("load", ok, { once: true }); img.addEventListener("error", ok, { once: true });
+    setTimeout(function () { if (!feito && !(img.complete && img.naturalWidth)) img.classList.add("im-ld"); }, 90);  // V45
   }
   function varre(r) { if (r.querySelectorAll) [].forEach.call(r.querySelectorAll("img"), marca); }
   varre(document);

@@ -110,6 +110,9 @@ def _astra_icone():
     x = x.replace('fill="#17141F"', 'class="f"')
     return x.replace("<svg ", "<svg ", 1).replace(">", '><style>.f{fill:#17141F}@media (prefers-color-scheme:dark){.f{fill:#F2EFF8}}</style>', 1)
 
+_PT_CEDO = ('<script>(function(){try{var b=document.body,h=document.documentElement,m=localStorage.getItem("pt_modo")==="classico"?"classico":"jogo",'
+            't=localStorage.getItem("pt_tema_"+m)==="escuro"?"escuro":"claro";if(m==="jogo")b.classList.add("jogo");b.classList.add("tema-"+t);'
+            'if(t==="escuro")h.classList.add("tema-escuro");var s=JSON.parse(localStorage.getItem("pt_snap")||"null");if(s&&s.v===1)h.classList.add("pt-ok")}catch(e){}})()</script>')
 def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     """Casca comum: menu do site (cabeca) + barra da plataforma no topo escuro (marca, abas, luz e avatar) + área branca + rodapé do site.
     Tira o que a deixaria encontrável ou contada (canonical, og, analytics, contador de leituras) e põe noindex."""
@@ -127,15 +130,18 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     h = h.replace('<div class="topo pt-topo">', '<div class="topo">', 1).replace('<div class="topo">', '<div class="topo ax-bar">', 1)  # 18/12: .pt-topo é o cabeçalho das páginas; a barra é .ax-bar
     nav = "".join('<span class="pt-nav-g">%s</span>' % g + "".join('<a class="%s" href="%s%s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="%s"/></svg>%s</a>' % ("on" if k == aba else "", raiz, u, _PT_ICO[k], n) for k, u, n in itens) for g, itens in _PT_NAV)
     nav += '<div class="pt-orion"><span class="rot">Monitor · em breve</span><b>Pergunte ao <span>Órion</span></b><p>Dúvida no exercício? O monitor explica o passo e encaminha ao professor.</p></div>'
-    return "\n".join([h,
+    pagina = "\n".join([h,
         '<div class="w"><div class="pt-app"><a class="pt-marca" href="%s" aria-label="Astra Academy, início">%s<span>Academy</span></a>'
         '<div id="pt-barra"></div></div></div></div>' % (raiz, ASTRA_LOGO["h"]),
         '<div class="w pt"><div class="pt-app2"><nav class="pt-nav" aria-label="Plataforma">' + nav + '</nav><div class="pt-main"><div class="pt-topbar"><label class="busca-g"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca-g" placeholder="Buscar disciplinas e conteúdos…" autocomplete="off"><div class="busca-r" id="pt-busca-r" hidden></div></label></div><nav class="pt-trilha" id="pt-trilha" aria-label="Você está em"></nav><div class="pt-grid%s"><div id="pt"><div class="sk" aria-label="Carregando"><i></i><i></i><i></i></div></div><aside class="pt-lado" id="pt-lado"></aside></div>%s'
         '<p class="pt-nota">Astra Academy, plataforma de física, matemática e astronomia. Acesso por convite com a conta Google; os vídeos dos conteúdos ainda serão gravados com os professores.</p></div></div></div>'
         % ("" if lado else " so", extra),
-        '<script src="%scursos.js?v=%s"></script><script src="%sassets/firebase-config.js"></script><script src="%sescola.js?v=%s" defer></script><script src="%spt.js?v=%s" defer></script><script src="%sjogo.js?v=%s" defer></script>'
+        '<script src="%scursos.js?v=%s"></script><script src="%sassets/firebase-config.js"></script><script src="%sescola.js?v=%s" defer blocking="render"></script><script src="%spt.js?v=%s" defer blocking="render"></script><script src="%sjogo.js?v=%s" defer blocking="render"></script>'
         % (raiz, _PT_V, site, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V),
         '<footer class="pt-rod"><div class="w"><a class="pt-rod-m" href="%s" aria-label="Astra Academy, início">%s</a><span>Astra Academy · acesso por convite</span><span>© 2026</span></div></footer></body></html>' % (raiz, ASTRA_LOGO["h"])]).replace("<body", '<body data-pg="%s" data-raiz="%s" data-site="%s"%s' % (pg, raiz, site, attrs), 1)
+    # V45 (22/12): layout e tema aplicados antes do primeiro quadro (antes vinham do jogo.js, depois da página aparecer: piscava)
+    pagina = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + _PT_CEDO, pagina, count=1)
+    return pagina
 
 def _pt_redir(para):
     return '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=%s"><a href="%s">Continuar</a>' % (para, para)

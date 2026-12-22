@@ -8,6 +8,10 @@
   var C = window.PT_CURSOS, ORD = Object.keys(C), LUZ_AULA = 40, LUZ_MAG = 200;
   var main = document.getElementById("pt"), barra = document.getElementById("pt-barra"), lado = document.getElementById("pt-lado"), trilhaEl = document.getElementById("pt-trilha");
   var auth, db, eu = null, ST = null;
+  var DB_OK, DB_P = new Promise(function (r) { DB_OK = r; });
+  var SNAPK = "pt_snap", SNAP = null, SNAP_J = null, SNAP_FALHOU = false, VIVO = false, FILA = null;  // V45: retrato da última sessão
+  try { SNAP = JSON.parse(localStorage.getItem(SNAPK) || "null"); } catch (e) {}
+  var SNAP_ON = !!(SNAP && SNAP.v === 1 && SNAP.uid && SNAP.st && !window.PT_DEMO_SEM_CACHE && ["admin", "acesso"].indexOf(B ? B.getAttribute("data-pg") : "") < 0);
   var QS = new URLSearchParams(location.search), AC = B.getAttribute("data-curso") || QS.get("c"), AI = parseInt(B.getAttribute("data-aula") || QS.get("a") || "1", 10);
   var MI = B.hasAttribute("data-mod") ? parseInt(B.getAttribute("data-mod"), 10) : (C[AC] && C[AC].aulas[AI - 1] ? C[AC].aulas[AI - 1][2] : 0);
   function aulaUrl(c, i) { return R + "aula/" + c + "/" + i + "/"; }
@@ -217,11 +221,22 @@
     .then(inicia).catch(erro);
 
   function inicia() {
-    firebase.initializeApp(window.EN_FIREBASE); auth = firebase.auth(); db = firebase.firestore();
+    firebase.initializeApp(window.EN_FIREBASE); auth = firebase.auth(); db = firebase.firestore(); DB_OK(db);
     auth.onAuthStateChanged(function (u) {
-      eu = u; ST = null; LIB = null; window.PT_LIBERADO = null;
-      if (!u) return desenha();
-      checaAcesso().then(function (ok) { LIB = ok; window.PT_LIBERADO = ok; if (!ok) return desenha(); return carregaDados().then(desenha); }).catch(erro);
+      var cache = SNAP_ON && u && u.uid === SNAP.uid;  // V45: a página já está desenhada com o retrato salvo
+      if (SNAP_ON && !cache) { snapLimpa(); location.reload(); return; }  // trocou de conta ou saiu: recomeça sem o retrato
+      eu = u; if (!cache) { ST = null; LIB = null; } window.PT_LIBERADO = null;
+      if (!u) { snapLimpa(); return desenha(); }
+      checaAcesso().then(function (ok) {
+        window.PT_LIBERADO = ok; if (!ok) { snapLimpa(); if (cache) { location.reload(); return; } LIB = ok; return desenha(); }
+        var antes = cache ? SNAP_J : null, velho = ST;
+        return carregaDados().then(function () {
+          LIB = ok; var igual = cache && !SNAP_FALHOU && JSON.stringify(ST) === antes;
+          if (igual) ST = velho;  // mantém o mesmo objeto que a tela já usa
+          else desenha();
+          vivo();
+        });
+      }).catch(function (e) { vivo(); erro(e); });
     });
   }
   // ---------- 19/12 (V28): Astra Academy fechada. Só entra quem o administrador liberar (coleção acesso_astra, chave = e-mail).
@@ -1167,7 +1182,7 @@
   }
   var DES_T = 0, DES_OFF = false;
   function desSync() {
-    if (DES_OFF || !eu || !LIB || !ST || !ST.prog) return;
+    if (DES_OFF || !VIVO || !eu || !LIB || !ST || !ST.prog) return;
     var r; try { r = desResumo(); } catch (e) { return; }
     var h = JSON.stringify(r), o = LS(); if (o.desH === h) return;
     r.at = firebase.firestore.FieldValue.serverTimestamp();
@@ -1579,7 +1594,14 @@
         var x = C[c], tem = ST.mat[c], min = x.aulas.reduce(function (s, a) { return s + a[1]; }, 0);
         return '<article class="curso a-' + c + '" id="c-' + c + '">' + capaCurso(c) + '<div class="curso-in"><span class="rot"><i class="dot"></i>' + esc(x.area) + (c === "observacao" ? " · curso à parte" : "") + "</span><h3>" + esc(x.nome) + "</h3><p>" + esc(x.desc) + "</p>"
           + '<ul class="inclui"><li><b>' + x.modulos.length + "</b>disciplinas</li><li><b>" + x.aulas.length + "</b>conteúdos</li><li><b>" + Math.round(min / 60) + " h</b>de conteúdo</li><li><b>" + x.livros.length + "</b>livros indicados</li></ul>"
-          + '<ol class="curso-discs">' + x.modulos.map(function (m, mi) { return '<li><a href="' + discUrl(c, mi) + '">' + esc(m.t) + "</a><small>" + esc(m.nivel) + "</small></li>"; }).join("") + "</ol>"
+          + (function () {  // V45: disciplinas agrupadas por etapa, as primeiras à vista e o resto num "ver todas"
+            var g = {}; x.modulos.forEach(function (m, mi) { var e = etapaDe(m); (g[e] = g[e] || []).push([m, mi]); });
+            return '<div class="cu-et">' + ETAPAS.filter(function (e) { return g[e]; }).map(function (e) {
+              var L = g[e], li = function (q) { var f = discFeitas(c, q[1]), t = q[0].n || 1; return '<li><a href="' + discUrl(c, q[1]) + '"><span>' + esc(q[0].t) + "</span><small>" + esc(q[0].nivel) + "</small>" + (f ? '<i style="--p:' + Math.round(100 * f / t) + '%"></i>' : "") + "</a></li>"; };
+              return '<div class="cu-g"><p class="cu-gk">' + esc(ETQ[e].t) + " <b>" + L.length + '</b></p><ol class="curso-discs">' + L.slice(0, 6).map(li).join("") + "</ol>"
+                + (L.length > 6 ? '<details class="cu-mais"><summary>Ver as outras ' + (L.length - 6) + '</summary><ol class="curso-discs" start="7">' + L.slice(6).map(li).join("") + "</ol></details>" : "") + "</div>";
+            }).join("") + "</div>";
+          })()
           + (c === "observacao" ? '<p class="curso-extra"><b>Curso à parte.</b> Não vem no plano Estudante. Depois de comprado, entra nas suas disciplinas, trilhas e exercícios.</p>' : "")
           + '<div class="preco"><div><b>' + (c === "observacao" ? "R$ 119/ano" : "R$ 0") + "</b><small>" + (c === "observacao" ? "ou R$ 14,90/mês · na fase de convite, a compra de teste sai por R$ 0" : "acesso por convite · cobrança em breve") + "</small></div>"
           + (tem ? '<span class="comprado">✓ Comprado</span><a class="bt lin" href="' + discUrl(c, 0) + '">Abrir o curso</a>' : '<button class="bt" data-comprar="' + c + '">Comprar (teste)</button>') + "</div></div></article>";
@@ -2375,6 +2397,7 @@
     // sem cartão de resumo aqui: a página já é uma vitrine
   }
   function desenha() {
+    if (VIVO) setTimeout(snapGuarda, 0);
     desenhaBarra();
     var grid = document.querySelector(".pt-grid");
     if (PG === "acesso") { lado.innerHTML = ""; grid.classList.add("so"); acesso(); navCelular(); return; }
@@ -2467,4 +2490,43 @@
       n.scrollIntoView({ behavior: "smooth", block: "center" }); var inp = n.querySelector(".exa input:not([disabled])"); if (inp) setTimeout(function () { inp.focus({ preventScroll: true }); }, 350); else { n.setAttribute("tabindex", "-1"); n.focus({ preventScroll: true }); }
     } else if (k === "r" && at) { var dt = at.querySelector(".exa-res"); if (dt) { ev.preventDefault(); dt.open = !dt.open; } }
   });
+  // ---------- V45 (22/12): página "macia". Cada aba é uma página nova; antes ela esperava Firebase, login, acesso e dados
+  // (várias idas à rede) para desenhar, e o conteúdo entrava piscando. Agora desenha na hora com o último retrato salvo
+  // neste aparelho (só para a mesma conta já liberada) e confere em segundo plano: só redesenha se algo mudou.
+  // db provisório: grava a cadeia de chamadas (collection().orderBy().limit().get()) e repete no Firestore real quando ele chegar
+  function dbTarde(c) {
+    return new Proxy(function () {}, {
+      get: function (t, k) { if (k === "then") return undefined; return dbTarde(c.concat([[k]])); },
+      apply: function (t, th, a) {
+        var cc = c.slice(); cc[cc.length - 1] = [cc[cc.length - 1][0], a]; var ult = cc[cc.length - 1][0];
+        if (["get", "set", "update", "delete", "commit", "onSnapshot"].indexOf(ult) < 0) return dbTarde(cc);
+        return DB_P.then(function (real) { var o = real; cc.forEach(function (x) { o = x[1] ? o[x[0]].apply(o, x[1]) : o[x[0]]; }); return o; });
+      }
+    });
+  }
+  function snapLimpa() { try { localStorage.removeItem(SNAPK); } catch (e) {} }
+  function snapGuarda() {
+    if (!VIVO || !eu || !LIB || !ST || !eu.uid || ST.prog == null) return;
+    try { localStorage.setItem(SNAPK, JSON.stringify({ v: 1, uid: eu.uid, email: eu.email || "", nome: eu.displayName || "", foto: eu.photoURL || "", ver: eu.emailVerified !== false, st: ST })); } catch (e) {}
+  }
+  function vivo() {
+    if (VIVO) return; VIVO = true; snapGuarda();
+    if (FILA && document.contains(FILA)) { var f = FILA; FILA = null; setTimeout(function () { f.click(); }, 0); }
+  }
+  // enquanto o Firebase não chega, botões que gravam esperam (o clique é repetido assim que ele chegar)
+  document.addEventListener("click", function (ev) {
+    if (VIVO || !SNAP_ON) return;
+    var b = ev.target.closest && ev.target.closest("[data-concluir],[data-comprar],[data-apagar],[data-sair],[data-entrar],.alt[data-alt],[data-nota],[data-prox],.exa button,[data-reconf]");
+    if (!b) return; ev.preventDefault(); ev.stopImmediatePropagation(); FILA = b; b.classList.add("pt-espera-fb");
+  }, true);
+  addEventListener("pagehide", snapGuarda);
+  if (SNAP_ON) {
+    db = dbTarde([]);  // leituras feitas no desenho (ranking, pódio) esperam o Firestore de verdade
+    eu = { uid: SNAP.uid, email: SNAP.email, displayName: SNAP.nome, photoURL: SNAP.foto, emailVerified: SNAP.ver };
+    LIB = true; ST = SNAP.st; ST.prog = ST.prog || {}; ST.prog.aulas = ST.prog.aulas || {}; ST.prog.dias = ST.prog.dias || []; ST.mat = ST.mat || {};
+    SNAP_J = JSON.stringify(ST);
+    document.documentElement.classList.add("pt-ok", "pt-cache");  // sem animação de entrada: a página já nasce pronta
+    try { desenha(); } catch (e) { SNAP_FALHOU = true; console.warn("retrato:", e); }
+    setTimeout(function () { if (!VIVO) vivo(); }, 15000);  // sem rede: não deixa botão preso para sempre
+  }
 })();
