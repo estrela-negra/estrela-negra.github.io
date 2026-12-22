@@ -287,7 +287,7 @@
   var FAREA = { observacao: ["f-nebulosa", "Nebulosa de Órion · ESO/J. Emerson/VISTA"], fisica: ["f-eclipse", "Eclipse visto da Artemis II · NASA"], matematica: ["f-via", "Via Láctea · ESO/S. Brunier"] };
   function entrouNaEquipe(p) {
     setTimeout(function () { vozTrip(p.id, "oi", null); }, 500);
-    var b = document.createElement("div"); b.className = "j-faixa j-faixa2 a-" + p.area; b.style.setProperty("--jx-f", "url(" + absIMG() + "fundos/" + FAREA[p.area][0] + ".webp?v=11)");
+    var b = document.createElement("div"); b.className = "j-faixa j-faixa2 a-" + p.area; b.style.setProperty("--jx-f", "url(" + absIMG() + "fundos/" + FAREA[p.area][0] + ".webp?v=12)");
     b.innerHTML = '<div class="j-faixa-in"><div class="jx-tx"><p class="jx-k">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + '</p><b>' + esc(p.n) + '</b><span class="j-tag">Tripulante</span><p class="jx-e">entrou na sua equipe</p>'
       + '<div class="jx-cols"><div><h4>Quem é</h4><p>' + esc(HIST[p.id]) + '</p></div><div><h4>Como ajuda nos seus estudos</h4><p>' + esc(p.h) + "</p></div></div></div>"
       + '<div class="jx-arte"><img src="' + figura(p) + '" alt=""><small class="jx-cr">' + esc(FAREA[p.area][1]) + '</small></div></div><p class="j-fechar">Toque em qualquer lugar para fechar</p>';
@@ -315,6 +315,13 @@
     { id: "f-observatorio", c: "fundo", n: "Cúpula do observatório", p: 300, d: "O grande telescópio da estação apontado para o céu." }, { id: "f-laboratorio", c: "fundo", n: "Laboratório quântico", p: 450, d: "Orbitais e ondas de interferência pairando sobre os consoles." },
     { id: "f-jardim", c: "fundo", n: "Jardim de cristais", p: 450, d: "Ametistas gigantes numa lua, com um planeta de anéis no céu." }, { id: "f-ponte", c: "fundo", n: "Ponte de comando", p: 600, d: "A nave saltando: as estrelas viram riscos de luz." },
     { id: "f-mirante", c: "fundo", n: "Mirante de Saturno", p: 750, d: "A varanda da estação em órbita de Saturno." }, { id: "f-aurora-lua", c: "fundo", n: "Lago da aurora", req: { lv: 10 }, ex: 1, d: "Aurora refletida no gelo de uma lua distante." },
+    // V50 (22/12): cenários do Modo História, um por cristal recuperado
+    { id: "f-pl-abaco", c: "fundo", n: "Ilhas de Ábaco", req: { jor: "abaco" }, ex: 1, d: "O planeta dos Contáveis, com a torre do ábaco ao fundo e as casas de telhado dourado." },
+    { id: "f-pl-inercia", c: "fundo", n: "Vales de Inércia", req: { jor: "inercia" }, ex: 1, d: "Rampas, torres e o vulcão-fornalha do planeta em que nada para sem motivo." },
+    { id: "f-pl-parabola", c: "fundo", n: "Arcos de Parábola Prime", req: { jor: "parabola" }, ex: 1, d: "As cidades erguidas sobre gráficos, do cânion exponencial à ilha espiral." },
+    { id: "f-pl-limes", c: "fundo", n: "Terraços de Limes", req: { jor: "limes" }, ex: 1, d: "O planeta em que se chega cada vez mais perto: deltas, terraços e a cidadela dos vetores." },
+    { id: "f-pl-quanta", c: "fundo", n: "Gelo de Quanta", req: { jor: "quanta" }, ex: 1, d: "Catedrais de espelho e ondas congeladas onde nada tem lugar definido." },
+    { id: "f-pl-horizonte", c: "fundo", n: "Dunas de Horizonte", req: { jor: "horizonte" }, ex: 1, d: "O último planeta, em órbita de um buraco negro, com o jardim da galáxia ao centro." },
     { id: "a-drone", c: "acc", s: "comp", n: "Drone batedor", p: 450, d: "Uma esfera de aço com lente roxa que voa ao lado e registra tudo o que você estuda." },
     { id: "a-drone2", c: "acc", s: "comp", n: "Drone de pesquisa", p: 600, d: "O modelo de laboratório: casco roxo, hélices dobráveis e o símbolo do átomo." },
     { id: "a-livro", c: "acc", s: "comp", n: "Livro das órbitas", p: 500, d: "Um caderno de couro que flutua aberto nas elipses de Kepler." },
@@ -356,6 +363,9 @@
     { id: "m-ponto", c: "mold", n: "Pontilhado", p: 120 }, { id: "m-giz", c: "mold", n: "Traço de giz", p: 150 }, { id: "m-duplo", c: "mold", n: "Anel duplo", p: 200 },
     { id: "t-cafe", c: "tit", n: "Movido a café", p: 100 }, { id: "t-curioso", c: "tit", n: "Curiosidade em órbita", p: 120 }, { id: "t-rascunho", c: "tit", n: "Mestre do rascunho", p: 150 }, { id: "t-plantao", c: "tit", n: "Plantão de dúvidas", p: 150 },
     { id: "t-c-folga", c: "tit", n: "De folga na estação", req: { col: "folga" }, ex: 1 },
+    { id: "t-j-abaco", c: "tit", n: "Contador de Ábaco", req: { jor: "abaco" }, ex: 1 }, { id: "t-j-inercia", c: "tit", n: "Domador do g", req: { jor: "inercia" }, ex: 1 }, { id: "t-j-parabola", c: "tit", n: "Guardião do π", req: { jor: "parabola" }, ex: 1 },
+    { id: "t-j-limes", c: "tit", n: "No limite do e", req: { jor: "limes" }, ex: 1 }, { id: "t-j-quanta", c: "tit", n: "Em dois lugares ao mesmo tempo", req: { jor: "quanta" }, ex: 1 }, { id: "t-j-horizonte", c: "tit", n: "Quase tão rápido quanto c", req: { jor: "horizonte" }, ex: 1 },
+    { id: "t-j-10", c: "tit", n: "Tripulante de campanha", req: { jorf: 10 }, ex: 1 }, { id: "t-j-25", c: "tit", n: "Cartógrafo de continentes", req: { jorf: 25 }, ex: 1 }, { id: "t-c-hist", c: "tit", n: "Salvou o universo estudando", req: { col: "hist" }, ex: 1 },
     { id: "t-nivel", c: "tit", n: "Título do nível", p: 0 }, { id: "t-pega", c: "tit", n: "Caçador de pegadinhas", p: 250 }, { id: "t-calc", c: "tit", n: "Calculista de bordo", p: 250 },
     { id: "t-carto", c: "tit", n: "Cartógrafo do céu", p: 250 }, { id: "t-noct", c: "tit", n: "Notívago", req: { noites: 7 }, ex: 1 }, { id: "t-semana", c: "tit", n: "Tripulante da semana", req: { sem: 1 }, ex: 1 },
     // V35: títulos que só se ganham estudando (exercícios, estrelas de bloco, liga) e fechando coleções
@@ -373,6 +383,7 @@
   var PAD = { roupa: "r-base", mold: "m-base", fundo: "f-conves", tit: "t-nivel" };
   // V35: coleções. Juntar todas as peças de um tema paga fótons e libera um título exclusivo.
   var COL = [
+    { id: "hist", n: "Modo História", d: "Um cenário para cada cristal recuperado. Só se fecha vencendo os seis planetas.", r: 600, t: "t-c-hist", it: ["f-pl-abaco", "f-pl-inercia", "f-pl-parabola", "f-pl-limes", "f-pl-quanta", "f-pl-horizonte"] },
     { id: "folga", n: "Folga na estação", d: "As coisas simples de um dia sem prova. A coleção mais fácil de fechar.", r: 150, t: "t-c-folga", it: ["r-casual", "a-caneca", "a-aviao", "a-giz", "m-giz"] },
     { id: "obs", n: "Observatório", d: "Tudo o que se usa numa noite de cúpula aberta.", r: 300, t: "t-c-obs", it: ["f-observatorio", "a-coruja", "a-coroa", "m-constelacao", "t-carto"] },
     { id: "sat", n: "Sistema de Saturno", d: "Anéis por todos os lados.", r: 300, t: "t-c-sat", it: ["f-mirante", "a-aneis", "a-halo", "m-orbita"] },
@@ -405,13 +416,17 @@
     if (!j.v12) { var dv = 0; j.loja.tem = (j.loja.tem || []).filter(function (id) { var v = { "p-estudo": 350, "p-acao": 700 }[id]; if (v) { dv += v; return false; } return true; }); delete j.loja.eq.pose; j.gasto = (j.gasto || 0) - dv; j.v12 = 1; if (dv) j.devolvido = (j.devolvido || 0) + dv; salvaJ(j); }
     return j;
   }
-  function reqOk(i) { var r = i.req; if (!r) return true; return (!r.lv || nivel(D.luz) >= r.lv) && (!r.noites || (D.noites || 0) >= r.noites) && (!r.sem || ((J().mis || {}).semOk || 0) >= r.sem) && reqV35(r); }
+  function reqOk(i) { var r = i.req; if (!r) return true; return (!r.lv || nivel(D.luz) >= r.lv) && (!r.noites || (D.noites || 0) >= r.noites) && (!r.sem || ((J().mis || {}).semOk || 0) >= r.sem) && (!r.jor || !!jorEst()["fim:" + r.jor]) && (!r.jorf || jorFases() >= r.jorf) && reqV35(r); }
+  // V50: progresso do Modo História (cristais e fases vencidas) como condição de item
+  var JORN = { abaco: "Ábaco", inercia: "Inércia", parabola: "Parábola Prime", limes: "Limes", quanta: "Quanta", horizonte: "Horizonte" };
+  function jorEst() { var o = {}; try { o = JSON.parse(localStorage.getItem("pt_jor") || "{}") || {}; } catch (e) {} var j = J().jor || {}; for (var k in j) o[k] = o[k] || j[k]; return o; }
+  function jorFases() { var o = jorEst(), n = 0; for (var k in o) if (k.indexOf("fe:") === 0) n++; return n; }
   function reqV35(r) {
     if (r.vin) return vin(r.vin) >= VIN_N;
     if (!r.combo && !r.st && !r.dom && r.liga == null && !r.col) return true; var j = J(), e = j.ex || {}, st = e.st || {}, tot = 0, dom = 0; for (var k in st) { tot += st[k]; if (st[k] >= 3) dom++; }
     return (!r.combo || (e.melhor || 0) >= r.combo) && (!r.st || tot >= r.st) && (!r.dom || dom >= r.dom) && (r.liga == null || ((j.liga || {}).max || 0) >= r.liga) && (!r.col || (CM[r.col] && colN(CM[r.col]) === CM[r.col].it.length));
   }
-  function reqTxt(i) { var r = i.req || {}; return r.vin ? Math.min(vin(r.vin), VIN_N) + " de " + VIN_N + " acertos com " + PM[r.vin].n : r.lv ? "Nível " + r.lv : r.noites ? r.noites + " noites seguidas" : r.sem ? "1 semana completa de missões" : r.combo ? "Combo de " + r.combo + " acertos" : r.st ? r.st + " estrelas de bloco" : r.dom ? r.dom + " blocos dominados" : r.liga != null ? "Chegar à Liga Ouro" : r.col ? "Coleção " + CM[r.col].n + " completa" : ""; }
+  function reqTxt(i) { var r = i.req || {}; return r.jor ? "Recupere o cristal de " + JORN[r.jor] : r.jorf ? Math.min(jorFases(), r.jorf) + " de " + r.jorf + " fases do Modo História" : r.vin ? Math.min(vin(r.vin), VIN_N) + " de " + VIN_N + " acertos com " + PM[r.vin].n : r.lv ? "Nível " + r.lv : r.noites ? r.noites + " noites seguidas" : r.sem ? "1 semana completa de missões" : r.combo ? "Combo de " + r.combo + " acertos" : r.st ? r.st + " estrelas de bloco" : r.dom ? r.dom + " blocos dominados" : r.liga != null ? "Chegar à Liga Ouro" : r.col ? "Coleção " + CM[r.col].n + " completa" : ""; }
   function tem(i) { if (vip()) return true; var j = lj(); return i.p === 0 || (i.req && reqOk(i)) || j.loja.tem.indexOf(i.id) >= 0; }
   function eq(c) { var id = lj().loja.eq[c]; return id && LM[id] && tem(LM[id]) ? id : PAD[c]; }
   function tituloEq(lv) { var t = eq("tit"); return t !== "t-nivel" ? LM[t].n : titulo(lv); }
@@ -491,7 +506,7 @@
   var MOLDIMG = { "m-prata": 1, "m-violeta": 1, "m-orbita": 1, "m-cristal": 1, "m-constelacao": 1, "m-ouro": 1, "m-astrolabio": 1, "m-noite": 1 };
   function av(p, mold, fundo, cls) {
     var m = MOLDIMG[mold] ? '<img class="j-av-m j-av-png" src="' + IMG + "molduras/" + mold + '.webp" alt="" aria-hidden="true">' : '<svg class="j-av-m" viewBox="0 0 120 120" aria-hidden="true">' + (MOLD[mold] || MOLD["m-base"]) + "</svg>";
-    return '<span class="j-av2' + (mold === "m-cristal" ? " hex" : "") + (cls ? " " + cls : "") + '"><span class="j-av-in" style="background-image:url(' + IMG + "fundos/" + fundo + '.webp?v=11)"><img src="' + IMG + p.id + '_r.webp" alt=""></span>' + m + "</span>";
+    return '<span class="j-av2' + (mold === "m-cristal" ? " hex" : "") + (cls ? " " + cls : "") + '"><span class="j-av-in" style="background-image:url(' + IMG + "fundos/" + fundo + '.webp?v=12)"><img src="' + IMG + p.id + '_r.webp" alt=""></span>' + m + "</span>";
   }
   function retrato(p, cls) { return av(p, eq("mold"), eq("fundo"), cls); }
   function atualizaAv() { var p = eu(); if (!p) return; [].forEach.call(document.querySelectorAll(".jm, .jf, .jf2, .jb"), function (e) { e.remove(); }); montaTudo(); }
@@ -584,7 +599,7 @@
       var lv = nivel(D.luz);
       if (i.c === "tit") return item(TIMG[i.id] || "t-nivel", { r: i.ex ? 5 : i.p ? 4 : 3, st: 0, cls: "jl-ji" }) + '<span class="jl-tit">' + esc(i.id === "t-nivel" ? titulo(lv) : i.n) + "</span>";
       if (i.c === "acc") return '<span class="jl-pose jl-obj"><img src="' + IMG + "acess/" + i.id.slice(2) + '.webp" alt="" loading="lazy"></span>';
-      if (i.c === "roupa" || i.c === "fundo") return '<span class="jl-pose" style="background-image:url(' + IMG + "fundos/" + (i.c === "fundo" ? i.id : eq("fundo")) + '.webp?v=11)"><img src="' + figura(p, "p-base", i.c === "roupa" ? i.id : null) + '" alt="" loading="lazy"></span>';
+      if (i.c === "roupa" || i.c === "fundo") return '<span class="jl-pose" style="background-image:url(' + IMG + "fundos/" + (i.c === "fundo" ? i.id : eq("fundo")) + '.webp?v=12)"><img src="' + figura(p, "p-base", i.c === "roupa" ? i.id : null) + '" alt="" loading="lazy"></span>';
       return av(p, i.c === "mold" ? i.id : eq("mold"), i.c === "fundo" ? i.id : eq("fundo"));
     }
     var abas = [["trip", "Tripulante"], ["col", "Coleções"], ["roupa", "Roupas"], ["acc", "Acessórios"], ["lem", "Lembranças"], ["mold", "Molduras"], ["fundo", "Cenários"], ["tit", "Títulos"]];
@@ -594,7 +609,7 @@
       var q = PM[sel] || p, atual = eu(), lv = nivel(D.luz);
       m.innerHTML = '<div class="j-sel-in jl-in">' + cab(poeira()) + navAbas()
         + '<div class="jbk-grade jl-trip">' + PERS.map(function (x) { return cardB(x, x.id === sel, "data-jtp"); }).join("") + "</div>"
-        + '<aside class="j-pan jl-pan"><p class="jf-tag">Trocar de tripulante</p><div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=11)"><img' + (liberado(q) ? "" : ' class="sil"') + ' src="' + IMG + q.id + '.webp" alt=""></div><h3>' + (liberado(q) ? esc(q.n) : "Sinal desconhecido") + '</h3><p class="j-t">' + esc(AREA[q.area]) + " · Caminho do " + esc(q.cam) + '</p><p class="j-d">' + esc(q.h) + "</p>"
+        + '<aside class="j-pan jl-pan"><p class="jf-tag">Trocar de tripulante</p><div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=12)"><img' + (liberado(q) ? "" : ' class="sil"') + ' src="' + IMG + q.id + '.webp" alt=""></div><h3>' + (liberado(q) ? esc(q.n) : "Sinal desconhecido") + '</h3><p class="j-t">' + esc(AREA[q.area]) + " · Caminho do " + esc(q.cam) + '</p><p class="j-d">' + esc(q.h) + "</p>"
         + (!liberado(q) ? '<button class="j-bt" data-jsinal>Resgatar no Sinal</button>' : q.id === atual.id ? '<button class="j-bt" disabled>Já está na sua equipe</button>' : '<button class="j-bt" data-jtroc="' + q.id + '">Levar ' + esc(q.n) + " para a equipe</button>")
         + '<p class="j-prox">Trocar é grátis e não perde nada: nível, fótons, molduras e cenários continuam seus.</p></aside></div>';
     }
@@ -612,14 +627,14 @@
           + c.it.map(function (id) { return botIt(LM[id]); }).join("") + "</div></section>";
       }).join("");
       m.innerHTML = '<div class="j-sel-in jl-in">' + cab(poeira()) + navAbas() + '<div class="jl-cols">' + h + "</div>"
-        + '<aside class="j-pan jl-pan"><p class="jf-tag">Coleções</p><div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=11)"><img src="' + figura(p, "p-base") + '" alt=""></div><h3>' + feitas + " de " + COL.length + ' completas</h3><p class="j-d">Cada coleção junta peças de um mesmo tema: cenário, acessórios, moldura e título. Quem fecha o conjunto recebe fótons e um título exclusivo, que não se compra.</p>'
+        + '<aside class="j-pan jl-pan"><p class="jf-tag">Coleções</p><div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=12)"><img src="' + figura(p, "p-base") + '" alt=""></div><h3>' + feitas + " de " + COL.length + ' completas</h3><p class="j-d">Cada coleção junta peças de um mesmo tema: cenário, acessórios, moldura e título. Quem fecha o conjunto recebe fótons e um título exclusivo, que não se compra.</p>'
         + (pend ? '<p class="j-prox"><b>' + pend + (pend === 1 ? " coleção pronta" : " coleções prontas") + "</b> para receber.</p>" : '<p class="j-prox">Toque numa peça para ver como ela fica e comprar.</p>') + "</aside></div>";
     }
     function desenha() {
       if (aba === "trip") return desenhaTrip();
       if (aba === "col") return desenhaCol();
       var it = LM[sel], lv = nivel(D.luz), po = poeira(), usa = usando(it);
-      var prev = it.c === "acc" ? '<div class="jl-fig jl-acc" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=11)">' + figAcc(p, null, accCom(it)) + "</div>" : it.c === "roupa" || it.c === "fundo" ? '<div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + (it.c === "fundo" ? it.id : eq("fundo")) + '.webp?v=11)"><img src="' + figura(p, "p-base", it.c === "roupa" ? it.id : null) + '" alt=""></div>'
+      var prev = it.c === "acc" ? '<div class="jl-fig jl-acc" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=12)">' + figAcc(p, null, accCom(it)) + "</div>" : it.c === "roupa" || it.c === "fundo" ? '<div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + (it.c === "fundo" ? it.id : eq("fundo")) + '.webp?v=12)"><img src="' + figura(p, "p-base", it.c === "roupa" ? it.id : null) + '" alt=""></div>'
         : '<div class="jl-prev">' + av(p, it.c === "mold" ? it.id : eq("mold"), it.c === "fundo" ? it.id : eq("fundo"), "g") + "</div>";
       m.innerHTML = '<div class="j-sel-in jl-in">' + cab(po) + navAbas()
         + '<div class="jl-lista"><div class="jl-filtro">' + [["todos", "Tudo"], ["3", "Comum"], ["4", "Raro"], ["5", "Épico"], ["falta", "Só o que falta"]].map(function (f) { return '<button data-jfi="' + f[0] + '" class="' + (f[0] === filtro ? "on" : "") + (+f[0] ? " r" + f[0] : "") + '">' + f[1] + "</button>"; }).join("") + "</div>"
@@ -629,7 +644,7 @@
         + '<p class="j-d"><em class="jl-rar r' + rar(it) + '">' + RAR[rar(it)] + "</em> " + esc(it.n) + (it.lem ? " · lembrança: só se ganha estudando com " + esc(PM[it.lem].n) + " na equipe." : it.ex ? " · exclusivo: não se compra, só se ganha." : it.req ? " · liberado por progresso." : it.p ? " · " + (oferta() === it.id && !tem(it) ? "oferta de hoje: " + preco(it) + " fótons (era " + it.p + ")." : it.p + " fótons.") : " · padrão.") + (it.c === "roupa" && !it.so ? " Vale para todos os tripulantes." : it.c === "acc" ? " Vale para todos os tripulantes; um acessório por encaixe." : "") + (it.d ? '<small class="jl-cr">' + esc(it.d) + "</small>" : "") + (colDe(it.id) ? '<small class="jl-cr jl-crc">Faz parte da coleção ' + esc(colDe(it.id).n) + " (" + colN(colDe(it.id)) + " de " + colDe(it.id).it.length + ").</small>" : "") + "</p>"
         + (tem(it) ? (it.c === "acc" ? '<button class="j-bt" ' + (usa ? "data-jtira>Tirar" : "data-jeq>Usar") + "</button>" : '<button class="j-bt" data-jeq' + (usa ? " disabled" : "") + ">" + (usa ? "Em uso" : "Usar") + "</button>")
           : it.lem ? '<span class="j-bar jl-vin"><i style="width:' + Math.round(100 * Math.min(vin(it.lem), VIN_N) / VIN_N) + '%"></i></span><button class="j-bt" disabled>' + reqTxt(it) + "</button>" + (it.lem !== p.id && liberado(PM[it.lem]) ? '<button class="j-bt jl-alvo" data-jtroc="' + it.lem + '">Levar ' + esc(PM[it.lem].n) + " para a equipe</button>" : it.lem === p.id ? '<p class="j-prox">' + esc(p.n) + " já está na sua equipe: é só resolver exercícios.</p>" : '<p class="j-prox">Primeiro resgate ' + esc(PM[it.lem].n) + " no Sinal.</p>")
-          : it.req ? '<button class="j-bt" disabled>Libera com: ' + reqTxt(it) + "</button>" + (qtd("cartao") ? '<button class="j-bt jl-cartao" data-jcart>' + mini("cartao") + "Liberar agora com 1 Cartão de acesso</button>" : '<p class="j-prox">Ou use um Cartão de acesso do inventário.</p>') : '<button class="j-bt" data-jcomp' + (po < preco(it) ? " disabled" : "") + ">" + (po < preco(it) ? "Faltam " + (preco(it) - po) + " fótons" : "Comprar por " + preco(it) + " fótons") + "</button>"
+          : it.req ? (it.req.jor || it.req.jorf ? '<a class="j-bt jl-ir" href="' + R + "jornada/" + (it.req.jor ? "#" + it.req.jor : "") + '">Jogar o Modo História</a>' : "") + '<button class="j-bt" disabled>Libera com: ' + reqTxt(it) + "</button>" + (qtd("cartao") ? '<button class="j-bt jl-cartao" data-jcart>' + mini("cartao") + "Liberar agora com 1 Cartão de acesso</button>" : '<p class="j-prox">Ou use um Cartão de acesso do inventário.</p>') : '<button class="j-bt" data-jcomp' + (po < preco(it) ? " disabled" : "") + ">" + (po < preco(it) ? "Faltam " + (preco(it) - po) + " fótons" : "Comprar por " + preco(it) + " fótons") + "</button>"
             + '<button class="j-bt jl-alvo' + (lj().alvo === it.id ? " on" : "") + '" data-jalvo>' + (lj().alvo === it.id ? "Este é o seu objetivo · tirar" : "Definir como meu objetivo") + "</button>")
         + '<p class="j-prox">Fótons se ganham estudando: conteúdos, questões, flashcards, noites seguidas e a recompensa diária.</p></aside></div>';
     }
@@ -727,7 +742,7 @@
           + (mm.wbonus ? '<span class="jmi-b feito">Recebido</span>' : tudo ? '<button class="jmi-b" data-jmw>Receber</button>' : '<span class="jmi-b feito">Bloqueado</span>') + "</li></ul></div>";
       }
       var fala = e.pend ? "Tem recompensa esperando por você. Pega antes que o dia vire!" : aba === "d" ? "Missão diária é treino curto: um conteúdo e dez questões já mudam o dia." : "As semanais pagam melhor. Três noites de estudo e a semana está garantida.";
-      m.innerHTML = '<div class="j-sel-in jm-in">' + cab + corpo + '<aside class="j-pan jm-pan"><div class="jm-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=11)"><img src="' + figura(p) + '" alt=""></div><p class="jb-q"><b>' + esc(p.n) + "</b> " + esc(p.t) + '</p><p class="j-d">' + esc(fala) + '</p><p class="j-prox">Recebidos no total: <b>' + fmt(mm.tot) + " fótons</b></p></aside></div>";
+      m.innerHTML = '<div class="j-sel-in jm-in">' + cab + corpo + '<aside class="j-pan jm-pan"><div class="jm-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=12)"><img src="' + figura(p) + '" alt=""></div><p class="jb-q"><b>' + esc(p.n) + "</b> " + esc(p.t) + '</p><p class="j-d">' + esc(fala) + '</p><p class="j-prox">Recebidos no total: <b>' + fmt(mm.tot) + " fótons</b></p></aside></div>";
     }
     desenha(); document.body.appendChild(m); document.body.classList.add("j-trava");
     m.addEventListener("click", function (ev) {
@@ -758,7 +773,7 @@
     var st = [["Luz", fmt(D.luz)], ["Noites seguidas", D.noites], ["Fótons", fmt(poeira())]];
     var prox = RECOMP.filter(function (r) { return r.lv > lv; })[0];
     return '<section class="jf2 a-' + p.area + '">'
-      + '<div class="jf-palco" style="background-image:url(' + IMG + 'fundos/' + eq("fundo") + '.webp?v=11)"><i class="jf-chao"></i>' + figuraViva(p) + '<a class="jf-md" href="' + R + 'ranking/" aria-label="Medalha de ranking: ' + mdNome(lv) + '">' + medalha(lv) + '<span>' + mdNome(lv) + '</span></a><button class="jf-trocar" data-jtroca>' + IC.troca + 'Trocar tripulante</button>' + (function () { var c = null; try { c = window.PT_CLASSE && window.PT_CLASSE(); } catch (e) {} return c ? '<a class="jf-classe" href="' + c.url + '">' + c.ico + "<span><b>" + esc(c.nome) + "</b><small>" + esc(c.pat) + (c.prox ? " · faltam " + c.falta + " para " + esc(c.prox) : " · patente máxima") + '</small><i class="j-bar"><i style="width:' + Math.round(c.p * 100) + '%"></i></i></span></a>' : '<a class="jf-classe vazio" href="' + R + 'trilhas/#classe"><span><b>Escolher uma classe</b><small>Engenheiro, Físico, Professor, Cientista de dados…</small></span></a>'; })() + "</div>"
+      + '<div class="jf-palco" style="background-image:url(' + IMG + 'fundos/' + eq("fundo") + '.webp?v=12)"><i class="jf-chao"></i>' + figuraViva(p) + '<a class="jf-md" href="' + R + 'ranking/" aria-label="Medalha de ranking: ' + mdNome(lv) + '">' + medalha(lv) + '<span>' + mdNome(lv) + '</span></a><button class="jf-trocar" data-jtroca>' + IC.troca + 'Trocar tripulante</button>' + (function () { var c = null; try { c = window.PT_CLASSE && window.PT_CLASSE(); } catch (e) {} return c ? '<a class="jf-classe" href="' + c.url + '">' + c.ico + "<span><b>" + esc(c.nome) + "</b><small>" + esc(c.pat) + (c.prox ? " · faltam " + c.falta + " para " + esc(c.prox) : " · patente máxima") + '</small><i class="j-bar"><i style="width:' + Math.round(c.p * 100) + '%"></i></i></span></a>' : '<a class="jf-classe vazio" href="' + R + 'trilhas/#classe"><span><b>Escolher uma classe</b><small>Engenheiro, Físico, Professor, Cientista de dados…</small></span></a>'; })() + "</div>"
       + '<div class="jf2-pan"><p class="jf2-tag">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + "</p>"
       + '<h3>' + esc(p.n) + "</h3>" + '<p class="jf2-sub">' + esc(p.t) + "</p>" + '<div class="jf2-vz">' + btVoz(p.id, "oi", "Ouvir " + p.n) + "</div>"
       + '<div class="jf2-lv"><span class="jf2-nv"><small>Nível</small><b>' + lv + '</b><small class="jf2-md">' + mdNome(lv) + '</small></span><div><p><b>' + esc(tituloEq(lv)) + "</b><span>" + xp + '/100 de luz</span></p><div class="j-bar"><i style="width:' + xp + '%"></i></div>'
@@ -807,7 +822,7 @@
 
   window.PT_MEDALHA = medalha;
   window.PT_PERS = PERS;
-  window.PT_JG = { J: function () { return J(); }, salva: function (o) { salvaJ(o); }, fotons: function () { return poeira(); }, pronto: function () { return !!U; }, alvo: function () { return alvo(); }, obtidos: function (l, t, sb) { obtidos(l, t, sb); },
+  window.PT_JG = { ganha: function (l, t) { ganha(l, t); }, temItem: function (id) { return !!(LM[id] && tem(LM[id])); }, item: function (id) { return LM[id] || null; }, usa: function (id) { return eq(LM[id] ? LM[id].c : "") === id; }, J: function () { return J(); }, salva: function (o) { salvaJ(o); }, fotons: function () { return poeira(); }, pronto: function () { return !!U; }, alvo: function () { return alvo(); }, obtidos: function (l, t, sb) { obtidos(l, t, sb); },
     vinculo: function (j) {  // V43: acerto conta para a lembrança do tripulante atual (antes ficava fora do escopo e travava o acerto)
       var pv = eu(); if (!pv) return; j.vin = j.vin || {}; j.vin[pv.id] = (j.vin[pv.id] || 0) + 1; var it = LM["a-s-" + pv.id];
       if (j.vin[pv.id] === VIN_N && it) setTimeout(function () { obtidos([{ img: "r-personagem", r: 5, n: it.n }], "Lembrança de " + pv.n, "Você acertou " + VIN_N + " exercícios com " + pv.n + " na equipe. A lembrança está na loja, aba Lembranças."); }, 1200);
@@ -940,7 +955,7 @@
     var quem = '<p class="jb-q"><b>' + esc(p.n) + "</b> " + esc(p.t) + "</p>", h; c = c || { v: "dialogo", f: "" };
     if (c.v === "dialogo") h = '<aside class="jb jb-dialogo a-' + p.area + '"><span class="jb-ret"><img src="' + IMG + p.id + '_r.webp" alt=""></span><div class="jb-tx">' + quem + "<p>" + esc(c.f) + '</p></div><i class="jb-seta"></i></aside>';
     else if (c.v === "janela") h = '<aside class="jb jb-janela a-' + p.area + '"><div class="jb-tx"><p class="jb-k">' + c.k + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-vig"><i></i><img src="' + IMG + p.id + '_r.webp" alt=""></span></aside>';
-    else h = '<aside class="jb jb-' + c.v + " a-" + p.area + '" style="--jx-f:url(' + absIMG() + "fundos/" + FAREA[p.area][0] + '.webp?v=11)"><div class="jb-tx"><p class="jb-k">' + c.k + '</p><p class="jb-big">' + c.big + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-fig"><img src="' + figura(p) + '" alt=""></span></aside>';
+    else h = '<aside class="jb jb-' + c.v + " a-" + p.area + '" style="--jx-f:url(' + absIMG() + "fundos/" + FAREA[p.area][0] + '.webp?v=12)"><div class="jb-tx"><p class="jb-k">' + c.k + '</p><p class="jb-big">' + c.big + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-fig"><img src="' + figura(p) + '" alt=""></span></aside>';
     if (rs) h = cartaoResumo(p, rs);
     alvo.insertAdjacentHTML("afterend", h);
   }
