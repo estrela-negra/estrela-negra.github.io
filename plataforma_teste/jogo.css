@@ -3316,7 +3316,7 @@ blockquote .vz-bt{display:flex;margin-top:12px;font-style:normal;color:#E9E2FF;w
 .jac.jac.jac-cos,.jac.jac.jac-chao{z-index:-1}
 .jac.jac.jac-chao{transform:translate(-50%,-58%);filter:none}
 .jac.jac.jac-cab{transform:translate(-50%,-72%)}
-.jac.jac.jac-cab.a-lua{transform:translate(-50%,-50%);animation:jac-orbita 7s ease-in-out infinite}
+.jac.jac.jac-cab.a-lua,.jac.jac.jac-cab.jac-orb{transform:translate(-50%,-50%);animation:jac-orbita 7s ease-in-out infinite}
 .jac.jac.jac-comp{transform:translate(-5%,-50%);animation:jac-voa 4.4s ease-in-out infinite}
 .jac.jac.jac-comp.a-gato{animation-duration:6s}
 .jac.jac.jac-cos.a-relogio{animation:jac-gira 90s linear infinite}
@@ -4418,3 +4418,34 @@ body.pt-focado .j-trip,body.pt-focado .j-pop,body.pt-focado .j-dicas,body.pt-foc
 body.pt-focado .materia{font-size:1.04em}
 /* dica dos atalhos, só em telas com teclado */
 @media (hover:hover){.exr::after,.bx-lista::after{content:"Atalhos: Enter confere e avança · J e K trocam de exercício · R abre a resolução";display:block;margin-top:18px;font:500 11.5px "JetBrains Mono",ui-monospace,monospace;color:var(--w-mu2,#9A93B5)}}
+
+/* V41 · loja: raridade, filtros e lembranças */
+.jl-lista{display:grid;gap:12px;align-content:start;min-width:0}
+.jl-filtro{display:flex;flex-wrap:wrap;gap:6px}
+.jl-filtro button{padding:6px 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:transparent;color:#CFC8E6;font:500 12.5px/1 "Space Grotesk",system-ui,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.jl-filtro button:hover{border-color:rgba(201,181,255,.5)}
+.jl-filtro button.on{background:#C9B5FF;border-color:#C9B5FF;color:#120E1E}
+.jl-filtro button.r5.on{background:#E9C46A;border-color:#E9C46A}
+.jl-filtro button.r3.on{background:#CFD3E6;border-color:#CFD3E6}
+.jl-nota{margin:0;padding:10px 14px;border-left:2px solid #C9B5FF;background:rgba(135,98,243,.1);color:#D9D2EE;font-size:13px;line-height:1.5}
+.jl-vazio{grid-column:1/-1;margin:24px 0;color:#9C95B5;font-size:14px}
+.jl-it .jl-rar{font:600 9.5px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#AEB3CC}
+.jl-it.r4 .jl-rar{color:#B9A2FF}.jl-it.r5 .jl-rar{color:#E9C46A}
+.jl-it.r3{border-bottom:2px solid rgba(174,179,204,.45)!important}
+.jl-it.r4{border-bottom:2px solid rgba(135,98,243,.85)!important}
+.jl-it.r5{border-bottom:2px solid #E9C46A!important;background:linear-gradient(180deg,rgba(233,196,106,.07),rgba(255,255,255,.01) 55%)!important}
+.jl-it.r5.on{box-shadow:0 0 0 1px #E9C46A inset,0 10px 30px -12px rgba(233,196,106,.55)}
+.jl-it.ex:before{display:none}
+.j-d em.jl-rar{display:inline-block;margin-right:4px;padding:3px 8px;border-radius:999px;font:600 10px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal;vertical-align:1px;background:rgba(174,179,204,.18);color:#CFD3E6}
+.j-d em.jl-rar.r4{background:rgba(135,98,243,.25);color:#D6C8FF}.j-d em.jl-rar.r5{background:rgba(233,196,106,.2);color:#F0D48A}
+.jl-vin{display:block;margin:4px 0 10px}
+body.jogo.tema-claro .jl-filtro button{border-color:rgba(14,14,14,.2);color:#2a2440}
+body.jogo.tema-claro .jl-filtro button.on{background:#1a005f;border-color:#1a005f;color:#fff}
+body.jogo.tema-claro .jl-nota{background:rgba(26,0,95,.07);color:#2a2440;border-left-color:#1a005f}
+body.jogo.tema-claro .jl-it .jl-rar{color:#5b5870}body.jogo.tema-claro .jl-it.r4 .jl-rar{color:#3c14b4}body.jogo.tema-claro .jl-it.r5 .jl-rar{color:#8a6410}
+body.jogo.tema-claro .j-d em.jl-rar{background:rgba(14,14,14,.08);color:#3a3550}body.jogo.tema-claro .j-d em.jl-rar.r4{background:rgba(60,20,180,.12);color:#3c14b4}body.jogo.tema-claro .j-d em.jl-rar.r5{background:rgba(180,130,20,.16);color:#7a560a}
+.jl-pose.jl-obj{display:grid!important;place-items:center;aspect-ratio:1/1!important;height:auto!important;background:radial-gradient(circle at 50% 55%,rgba(135,98,243,.34),rgba(18,14,30,.96) 68%)!important}
+.jl-pose.jl-obj img{position:static!important;width:auto!important;height:auto!important;max-width:80%!important;max-height:74%!important;object-fit:contain!important;transform:none!important;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));transition:transform .25s}
+.jl-it:hover .jl-obj img{transform:translateY(-3px) scale(1.04)!important}
+.jl-it.lock .jl-obj img{filter:grayscale(.5) brightness(.75) drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.jl-it small{flex-wrap:wrap;justify-content:center;text-align:center}
