@@ -764,6 +764,7 @@
       + '<div class="jf2-lv"><span class="jf2-nv"><small>Nível</small><b>' + lv + '</b><small class="jf2-md">' + mdNome(lv) + '</small></span><div><p><b>' + esc(tituloEq(lv)) + "</b><span>" + xp + '/100 de luz</span></p><div class="j-bar"><i style="width:' + xp + '%"></i></div>'
       + (prox ? '<small class="jf2-prox">No nível ' + prox.lv + ": " + esc(prox.t + " · " + prox.s) + "</small>" : "") + "</div></div>"
       + '<dl class="jf2-st">' + st.map(function (s) { return "<div><dt>" + s[0] + "</dt><dd>" + s[1] + "</dd></div>"; }).join("") + "</dl>"
+      + '<a class="jf-jogar" href="' + R + 'jornada/"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i><span><small>Modo História<u> · O Arredondamento Universal</u></small><b>Jogar</b></span><em aria-hidden="true">▸</em></a>'
       + '<nav class="jf2-ac ac13"><button data-jmis>' + mini("m-acerto") + 'Missões</button><button data-jloja>' + mini("bau") + 'Loja</button><button data-jsinal>' + mini("pulsar") + 'Sinal</button><a href="' + R + 'plano/">' + mini("r-titulo") + 'Passe</a><a href="' + R + 'conquistas/">' + mini("t-semana") + 'Conquistas</a><a href="' + R + 'ranking/">' + mini("t-nivel") + 'Ranking</a><button data-jinv>' + mini("inventario") + "Inventário</button></nav>"
       + "</div></section>";
   }
@@ -805,6 +806,7 @@
   }
 
   window.PT_MEDALHA = medalha;
+  window.PT_PERS = PERS;
   window.PT_JG = { J: function () { return J(); }, salva: function (o) { salvaJ(o); }, fotons: function () { return poeira(); }, pronto: function () { return !!U; }, alvo: function () { return alvo(); }, obtidos: function (l, t, sb) { obtidos(l, t, sb); },
     vinculo: function (j) {  // V43: acerto conta para a lembrança do tripulante atual (antes ficava fora do escopo e travava o acerto)
       var pv = eu(); if (!pv) return; j.vin = j.vin || {}; j.vin[pv.id] = (j.vin[pv.id] || 0) + 1; var it = LM["a-s-" + pv.id];
@@ -978,11 +980,14 @@
       });
     });
   }
+  // 22/12: o pt.js redesenha o Início quando os dados reais chegam (depois do retrato da sessão) e levava o painel junto;
+  // agora um observador repõe o painel sempre que o herói existir sem ele
+  var HOME_OBS = null;
+  function poeHome() { var hero = document.querySelector("#pt .hero2"), p = eu(); if (!hero || !p || document.querySelector(".jf, .jf2")) return; hero.insertAdjacentHTML("beforebegin", painel(p)); }
   function montaHome() {
-    espera(function () { return document.querySelector("#pt .hero2"); }, function (hero) {
-      var p = eu(); if (!p || document.querySelector(".jf, .jf2")) return;
-      hero.insertAdjacentHTML("beforebegin", painel(p));
-    });
+    espera(function () { return document.querySelector("#pt .hero2"); }, poeHome);
+    var alvo = document.getElementById("pt"); if (HOME_OBS || !alvo || !window.MutationObserver) return;
+    var tH = 0; HOME_OBS = new MutationObserver(function () { clearTimeout(tH); tH = setTimeout(poeHome, 40); }); HOME_OBS.observe(alvo, { childList: true, subtree: true });
   }
 
   // ---------- passe estelar (Plano de estudos)

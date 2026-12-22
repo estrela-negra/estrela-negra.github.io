@@ -259,31 +259,48 @@
     return R + "personagens/poses/" + q + "_" + (pose || "fala") + ".webp";
   }
   function nomeDe(q) { if (NOME[q]) return NOME[q]; var P = window.PT_PERS; if (P) for (var i = 0; i < P.length; i++) if (P[i].id === q) return P[i].n; return q.charAt(0).toUpperCase() + q.slice(1); }
-  // ---------- Cena de diálogo (tela cheia, estilo visual novel)
+  var PAPEL = { pi: "Robô de bordo", ent: "Auditor-Chefe da Entropia", nar: "Verbete" };
+  function papelDe(q) { if (PAPEL[q]) return PAPEL[q]; var P = window.PT_PERS; if (P) for (var i = 0; i < P.length; i++) if (P[i].id === q) return P[i].t || ""; return ""; }
+  // ---------- Cena de diálogo (22/12, V49): personagem da cintura para cima no alto da tela, balão com rabicho, entrada própria do vilão
   function cena(falas, fundo, titulo, fim) {
     var ov = document.createElement("div"); ov.className = "jn"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", titulo || "Cena");
-    ov.innerHTML = '<div class="jn-bg" style="background-image:url(' + fundo + ')"></div><div class="jn-veu"></div>' + (titulo ? '<p class="jn-tit">' + esc(titulo) + "</p>" : "") + '<button class="jn-pula" type="button">Pular cena</button><div class="jn-esq"></div><div class="jn-dir"></div><div class="jn-cx"><p class="jn-nm"></p><p class="jn-tx"></p><span class="jn-seta">▸</span></div>';
+    ov.innerHTML = '<div class="jn-bg" style="background-image:url(' + fundo + ')"></div><div class="jn-luz" aria-hidden="true"></div><div class="jn-vil-fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>'
+      + '<div class="jn-ps jn-esq"></div><div class="jn-ps jn-dir"></div><div class="jn-veu"></div>'
+      + '<div class="jn-topo">' + (titulo ? '<p class="jn-tit"><span>Modo História</span>' + esc(titulo) + "</p>" : "<span></span>") + '<button class="jn-pula" type="button">Pular cena <svg viewBox="0 0 24 24"><path d="M6 5l7 7-7 7M13 5l7 7-7 7"/></svg></button></div>'
+      + (titulo ? '<div class="jn-ab" aria-hidden="true"><small>Modo História</small><b>' + esc(titulo) + "</b><i></i></div>" : "")
+      + '<div class="jn-intro" aria-hidden="true"><small>Auditoria da Entropia</small><b>Ludovico Entropius</b><em>Auditor-Chefe · 13,8 bilhões de anos de serviço</em></div>'
+      + '<div class="jn-cx"><div class="jn-cab"><span class="jn-rt"><img alt=""></span><span class="jn-id"><b class="jn-nm"></b><small class="jn-pp"></small></span></div><p class="jn-tx"></p><span class="jn-selo" aria-hidden="true">Arquive-se</span>'
+      + '<div class="jn-pe"><button class="jn-volta" type="button" aria-label="Fala anterior"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><span class="jn-pg">' + falas.map(function () { return "<i></i>"; }).join("") + '</span><span class="jn-dica">Continuar <i>▸</i></span></div></div>';
     document.body.appendChild(ov); document.documentElement.classList.add("jn-on");
-    var i = -1, tx = ov.querySelector(".jn-tx"), nm = ov.querySelector(".jn-nm"), cx = ov.querySelector(".jn-cx"), tm = null, cheio = true, alvo = "";
+    var i = -1, tx = ov.querySelector(".jn-tx"), nm = ov.querySelector(".jn-nm"), pp = ov.querySelector(".jn-pp"), rt = ov.querySelector(".jn-rt img"), segs = ov.querySelectorAll(".jn-pg i"), bv = ov.querySelector(".jn-volta"), cx = ov.querySelector(".jn-cx"), tm = null, cheio = true, alvo = "", viuVilao = false;
     var lado = { esq: ov.querySelector(".jn-esq"), dir: ov.querySelector(".jn-dir") }, ult = { esq: "", dir: "" };
     function poe(l, src, q) {
-      var el = lado[l]; if (ult[l] === src) { el.classList.add("on"); return; } ult[l] = src;
-      el.innerHTML = src ? '<img alt="" src="' + src + '" class="' + (q === "pi" ? "jn-pi" : q === "ent" ? "jn-ent" : "") + '">' : ""; el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
+      var el = lado[l]; el.classList.remove("off");
+      if (ult[l] === src) { el.classList.add("on"); return; } ult[l] = src;
+      el.className = "jn-ps jn-" + l + (q === "pi" ? " e-pi" : q === "ent" ? " e-ent" : "");
+      el.innerHTML = q === "pi" ? '<span class="jn-holo"><img alt="" src="' + src + '"></span>' : '<img alt="" src="' + src + '">';
+      void el.offsetWidth; el.classList.add("on");
     }
     function prox() {
-      if (!cheio) { clearInterval(tm); tx.textContent = alvo; cheio = true; return; }
+      if (!cheio) { clearInterval(tm); tx.textContent = alvo; cheio = true; cx.classList.add("jn-fim"); return; }
       i++; if (i >= falas.length) return sai();
-      var f = falas[i], q = f[0], l = q === "ent" || q === "pi" ? "dir" : "esq";
-      cx.className = "jn-cx" + (q === "nar" || q === "ent" || q === "pi" ? " q-" + q : "");
-      nm.textContent = nomeDe(q);
-      if (q !== "nar") { poe(l, retrato(q, f[1]), q); lado[l === "esq" ? "dir" : "esq"].classList.remove("on"); } else { lado.esq.classList.remove("on"); lado.dir.classList.remove("on"); }
+      var f = falas[i], q = f[0], l = q === "ent" || q === "pi" ? "dir" : "esq", tipo = q === "nar" || q === "ent" || q === "pi" ? q : "trip";
+      ov.className = "jn t-" + tipo + (i === 0 ? " abre" : "");
+      cx.className = "jn-cx q-" + tipo + " l-" + (q === "nar" ? "meio" : l); void cx.offsetWidth; cx.classList.add("entra");
+      nm.textContent = nomeDe(q); pp.textContent = papelDe(q);
+      rt.parentNode.hidden = q === "nar"; if (q !== "nar") rt.src = q === "pi" ? IMG + "pi.webp" : q === "ent" ? IMG + "entropius_r.webp" : R + "personagens/" + q + "_r.webp";
+      for (var s = 0; s < segs.length; s++) segs[s].className = s < i ? "jn-f" : s === i ? "jn-a" : "";
+      bv.disabled = i === 0;
+      if (q !== "nar") { poe(l, retrato(q, f[1]), q); lado[l === "esq" ? "dir" : "esq"].classList.add("off"); } else { lado.esq.classList.add("off"); lado.dir.classList.add("off"); }
+      if (q === "ent" && !viuVilao) { viuVilao = true; ov.classList.add("apresenta"); setTimeout(function () { ov.classList.remove("apresenta"); }, 2300); }
       alvo = f[2]; tx.textContent = ""; cheio = false; var k = 0, red = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (red) { tx.textContent = alvo; cheio = true; return; }
-      var t0 = performance.now(); clearInterval(tm); tm = setInterval(function () { k = Math.min(alvo.length, Math.floor((performance.now() - t0) / 18)); tx.textContent = alvo.slice(0, k); if (k >= alvo.length) { clearInterval(tm); cheio = true; } }, 30);
+      if (red) { tx.textContent = alvo; cheio = true; cx.classList.add("jn-fim"); return; }
+      var t0 = performance.now(); clearInterval(tm); tm = setInterval(function () { k = Math.min(alvo.length, Math.floor((performance.now() - t0) / 18)); tx.textContent = alvo.slice(0, k); if (k >= alvo.length) { clearInterval(tm); cheio = true; cx.classList.add("jn-fim"); } }, 30);
     }
-    function tecla(e) { if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); prox(); } else if (e.key === "Escape") sai(); }
+    function volta() { if (i <= 0) return; clearInterval(tm); cheio = true; i -= 2; prox(); }
+    function tecla(e) { if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); prox(); } else if (e.key === "ArrowLeft") { e.preventDefault(); volta(); } else if (e.key === "Escape") sai(); }
     function sai() { clearInterval(tm); document.removeEventListener("keydown", tecla); ov.classList.add("sai"); document.documentElement.classList.remove("jn-on"); setTimeout(function () { ov.remove(); }, 320); if (fim) { var f2 = fim; fim = null; f2(); } }
-    ov.addEventListener("click", function (e) { if (e.target.closest(".jn-pula")) return sai(); prox(); });
+    ov.addEventListener("click", function (e) { if (e.target.closest(".jn-pula")) return sai(); if (e.target.closest(".jn-volta")) return volta(); prox(); });
     document.addEventListener("keydown", tecla);
     prox();
   }
