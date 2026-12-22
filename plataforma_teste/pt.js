@@ -248,7 +248,7 @@
     if (!souAdm()) { main.innerHTML = '<div class="pt-msg"><h2>Área <em>restrita</em></h2><p>Só a administração da Astra Academy vê esta página.</p><a class="bt lin" href="' + R + '">Voltar ao início</a></div>'; return; }
     main.innerHTML = '<section class="adm"><p class="vk adm-marca">' + LOGO.s + 'Astra Academy · administração</p><h1>Quem pode <em>entrar</em></h1><p class="adm-sub">Ninguém entra na plataforma sem estar liberado aqui. Quem tenta entrar aparece em <b>Pedidos</b>; você também pode liberar um e-mail antes de a pessoa tentar.</p>'
       + '<form class="adm-add" data-admadd><input type="email" required placeholder="email@exemplo.com" aria-label="E-mail para liberar"><button class="bt">Liberar e-mail</button></form>'
-      + '<div class="adm-abas" role="tablist"><button class="on" data-admaba="p">Pedidos <b data-admn="p">·</b></button><button data-admaba="l">Liberados <b data-admn="l">·</b></button></div><ul class="adm-l" data-adml></ul></section>';
+      + '<div class="adm-abas" role="tablist"><button class="on" data-admaba="p">Pedidos <b data-admn="p">·</b></button><button data-admaba="l">Liberados <b data-admn="l">·</b></button><button data-admaba="d">Desempenho <b data-admn="d">·</b></button></div><ul class="adm-l" data-adml></ul><div class="adm-des" data-admdes hidden></div></section>';
     admCarrega("p");
   }
   var ADM_L = [], ADM_ABA = "p";
@@ -265,6 +265,8 @@
     var P = ADM_L.filter(function (x) { return !x.ok; }), L = ADM_L.filter(function (x) { return x.ok; }), V = ADM_ABA === "p" ? P : L;
     main.querySelector('[data-admn="p"]').textContent = P.length; main.querySelector('[data-admn="l"]').textContent = L.length;
     main.querySelectorAll("[data-admaba]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-admaba") === ADM_ABA); });
+    var bxD = main.querySelector("[data-admdes]"); l.hidden = ADM_ABA === "d"; if (bxD) bxD.hidden = ADM_ABA !== "d";
+    if (ADM_ABA === "d") { desAdm(); return; }
     var dt = function (t) { if (!t) return ""; var d = t.toDate ? t.toDate() : t.seconds ? new Date(t.seconds * 1000) : new Date(t); if (isNaN(d)) return ""; return d.toLocaleDateString("pt-BR") + " " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); };
     l.innerHTML = V.length ? V.map(function (x) {
       return '<li><span class="adm-av">' + (x.foto ? '<img src="' + esc(x.foto) + '" alt="" referrerpolicy="no-referrer">' : esc((x.nome || x.id).charAt(0).toUpperCase())) + '</span><div class="adm-q"><b>' + esc(x.nome || "Ainda não entrou") + "</b><small>" + esc(x.id) + (x.pedido ? " · pediu em " + dt(x.pedido) : "") + (x.liberado ? " · liberado em " + dt(x.liberado) : "") + "</small></div>"
@@ -276,6 +278,8 @@
     var t = e.target, b;
     if ((b = t.closest("[data-reconf]"))) { checaAcesso().then(function (ok) { LIB = ok; window.PT_LIBERADO = ok; if (ok) location.reload(); else toast("Ainda não foi liberado. Assim que for, a plataforma abre."); }); return; }
     if ((b = t.closest("[data-admaba]"))) { ADM_ABA = b.getAttribute("data-admaba"); admDesenha(); return; }
+    if ((b = t.closest("[data-descsv]"))) { desCsv(b.getAttribute("data-descsv")); return; }
+    if ((b = t.closest("[data-desord]"))) { DES_ORD = b.getAttribute("data-desord"); desAdmDesenha(); return; }
     if ((b = t.closest("[data-admok]"))) { admSet(b.getAttribute("data-admok"), true); return; }
     if ((b = t.closest("[data-admrev]"))) { if (confirm("Revogar o acesso de " + b.getAttribute("data-admrev") + "?")) admSet(b.getAttribute("data-admrev"), false); return; }
     if ((b = t.closest("[data-admdel]"))) { var em = b.getAttribute("data-admdel"); if (confirm("Recusar e apagar o pedido de " + em + "?")) db.doc("acesso_astra/" + em).delete().then(function () { toast("Pedido apagado: " + em); admCarrega(); }); }
@@ -692,7 +696,7 @@
   // ---------- estado de estudo no navegador (questões, flashcards, meta diária) · versão de teste
   function LSk() { return "pt_" + (eu ? eu.uid : "anon"); }
   function LS() { var o; try { o = JSON.parse(localStorage.getItem(LSk()) || "{}"); } catch (e) { o = {}; } o.resp = o.resp || {}; o.cards = o.cards || {}; o.hist = o.hist || []; o.meta = o.meta || 60; o.dia = o.dia || {}; if (o.dia.d !== dia()) o.dia = { d: dia(), q: 0, ok: 0, cards: 0 }; return o; }
-  function salvaLS(o) { try { localStorage.setItem(LSk(), JSON.stringify(o)); } catch (e) {} }
+  function salvaLS(o) { try { localStorage.setItem(LSk(), JSON.stringify(o)); } catch (e) {} try { desAgenda(); } catch (e) {} }
   var BANCO = null;
   function banco() { return BANCO ? Promise.resolve(BANCO) : fetch(R + "banco.json?" + ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1]).then(function (r) { return r.json(); }).then(function (b) { BANCO = b; return b; }); }
   function ganhaLuz(n) {
@@ -943,22 +947,169 @@
       ["2ª série", "Trigonometria, geometria, calor e ondas.", ["trigonometria", "geometria-plana-e-espacial", "matrizes-determinantes-e-sistemas-lineares", "combinatoria-probabilidade-e-sequencias", "termologia", "optica-e-ondas"]],
       ["3ª série", "Geometria analítica, eletricidade e física moderna.", ["geometria-analitica", "numeros-complexos-e-polinomios", "eletricidade-e-magnetismo", "fisica-moderna-no-ensino-medio"]],
       ["Revisão para a prova", "Toda a física do Médio em 8 conteúdos.", ["fundamentos-de-fisica"]]] },
-    { id: "engenharia", t: "Engenharia", s: "ciclo básico", d: "Os quatro primeiros semestres de qualquer engenharia: cálculo, álgebra, física com laboratório, estatística e métodos numéricos.", fases: [
+    { id: "engenharia", cl: ["Engenheiro", "Engenheira"], ic: "eng", lema: "Transforma conta em coisa que funciona.", t: "Engenharia", s: "ciclo básico", d: "Os quatro primeiros semestres de qualquer engenharia: cálculo, álgebra, física com laboratório, estatística e métodos numéricos.", fases: [
       ["Antes de começar", "A ponte entre o Médio e a faculdade.", ["pre-calculo"]],
       ["1º semestre", "Cálculo e mecânica.", ["calculo-i", "mecanica-fisica-i"]],
       ["2º semestre", "Mais cálculo, álgebra e laboratório.", ["calculo-ii-e-iii", "algebra-linear", "oscilacoes-ondas-e-calor-fisica-ii", "fisica-experimental"]],
       ["3º semestre", "Equações, estatística e eletromagnetismo.", ["equacoes-diferenciais", "probabilidade-e-estatistica", "eletromagnetismo-fisica-iii", "termodinamica"]],
       ["4º semestre e além", "As disciplinas de base da engenharia.", ["calculo-numerico", "circuitos-eletricos", "mecanica-dos-fluidos"]]] },
-    { id: "fisica", t: "Física", s: "bacharelado e licenciatura", d: "O caminho do curso de física, de Física I à mecânica quântica e à relatividade geral.", fases: [
+    { id: "fisica", cl: ["Físico", "Física"], ic: "fis", lema: "Pergunta por que o Universo funciona assim.", t: "Física", s: "bacharelado e licenciatura", d: "O caminho do curso de física, de Física I à mecânica quântica e à relatividade geral.", fases: [
       ["1º ano", "Cálculo, mecânica e medidas.", ["pre-calculo", "calculo-i", "mecanica-fisica-i", "fisica-experimental"]],
       ["2º ano", "Ondas, eletromagnetismo e óptica.", ["calculo-ii-e-iii", "algebra-linear", "oscilacoes-ondas-e-calor-fisica-ii", "eletromagnetismo-fisica-iii", "optica"]],
       ["3º ano", "Física moderna e as ferramentas matemáticas.", ["equacoes-diferenciais", "fisica-moderna-fisica-iv", "metodos-matematicos", "termodinamica"]],
       ["4º ano", "A física teórica.", ["fisica-avancada-analitica-quantica-e-estatistica", "relatividade-geral-e-ondas-gravitacionais"]]] },
-    { id: "astronomia", t: "Astronomia", s: "trilha extra", d: "Do céu a olho nu à cosmologia, com a matemática e a física que precisar.", fases: [
+    { id: "astronomia", cl: ["Astrônomo", "Astrônoma"], ic: "ast", lema: "Lê o céu com régua, relógio e luz.", t: "Astronomia", s: "trilha extra", d: "Do céu a olho nu à cosmologia, com a matemática e a física que precisar.", fases: [
       ["O céu", "Coordenadas, tempo e movimentos do céu.", ["astronomia-de-posicao"]],
       ["Órbitas e estrelas", "Gravitação e a luz das estrelas.", ["mecanica-celeste", "radiacao-e-estrelas"]],
       ["O Universo", "Galáxias, cosmologia e espaço-tempo curvo.", ["galaxias-e-cosmologia", "relatividade-geral-e-ondas-gravitacionais"]]] }
+  
+    ,{ id: "prof-mat", cl: ["Professor de Matemática", "Professora de Matemática"], ic: "pmat", lema: "Sabe o conteúdo de trás para frente para conseguir explicar.", t: "Docência em Matemática", s: "licenciatura", d: "A ordem de quem vai ensinar: domina toda a matemática da escola, do 6º ano à 3ª série, antes de subir para o cálculo e a álgebra da licenciatura.", fases: [
+      ["A base que você vai ensinar", "Números e operações, sem buracos.", ["numeros-naturais-e-as-quatro-operacoes", "multiplos-divisores-e-numeros-primos", "fracoes-e-numeros-decimais", "numeros-inteiros-razao-e-proporcao"]],
+      ["Álgebra e geometria do Fundamental", "Onde a maioria dos alunos trava.", ["algebra-expressoes-e-equacoes", "geometria-do-ensino-fundamental", "potencias-raizes-e-equacao-do-2o-grau"]],
+      ["Matemática do Médio", "Funções, trigonometria e contagem.", ["funcoes", "exponencial-e-logaritmo", "trigonometria", "geometria-plana-e-espacial", "combinatoria-probabilidade-e-sequencias"]],
+      ["Fim do Médio", "Analítica, matrizes e complexos.", ["geometria-analitica", "matrizes-determinantes-e-sistemas-lineares", "numeros-complexos-e-polinomios"]],
+      ["Licenciatura", "O que sustenta tudo o que veio antes.", ["pre-calculo", "calculo-i", "algebra-linear", "probabilidade-e-estatistica", "calculo-ii-e-iii"]]] }
+    ,{ id: "prof-fis", cl: ["Professor de Física", "Professora de Física"], ic: "pfis", lema: "Mostra a física acontecendo antes de escrever a fórmula.", t: "Docência em Física", s: "licenciatura", d: "Toda a física da escola na ordem em que se ensina, com a matemática que ela pede, e depois a física básica da licenciatura com laboratório.", fases: [
+      ["Primeiro contato", "A física do 9º ano e as ferramentas.", ["ciencias-primeiros-passos-na-fisica", "funcoes", "trigonometria"]],
+      ["Mecânica do Médio", "Movimento, força e energia.", ["cinematica", "dinamica-as-leis-de-newton", "energia-e-quantidade-de-movimento", "estatica-e-hidrostatica"]],
+      ["Calor, luz e eletricidade", "A 2ª e a 3ª série.", ["termologia", "optica-e-ondas", "eletricidade-e-magnetismo", "fisica-moderna-no-ensino-medio"]],
+      ["Física básica da licenciatura", "A mesma física, agora com cálculo.", ["pre-calculo", "calculo-i", "mecanica-fisica-i", "fisica-experimental", "oscilacoes-ondas-e-calor-fisica-ii"]],
+      ["Eletromagnetismo e física moderna", "Para responder as perguntas difíceis da sala.", ["eletromagnetismo-fisica-iii", "optica", "fisica-moderna-fisica-iv"]]] }
+    ,{ id: "dados", cl: ["Cientista de dados", "Cientista de dados"], ic: "dad", lema: "Tira conclusões de números sem se enganar.", t: "Ciência de dados", s: "estatística e modelos", d: "Funções, contagem e matrizes do Médio, depois cálculo, álgebra linear, probabilidade e métodos numéricos: a matemática por trás de modelos e de aprendizado de máquina.", fases: [
+      ["Leitura de dados", "Porcentagem, gráficos e crescimento.", ["numeros-inteiros-razao-e-proporcao", "funcoes", "exponencial-e-logaritmo"]],
+      ["Contagem e tabelas", "Probabilidade e matrizes.", ["combinatoria-probabilidade-e-sequencias", "matrizes-determinantes-e-sistemas-lineares"]],
+      ["Cálculo", "Taxas de variação e otimização.", ["pre-calculo", "calculo-i", "calculo-ii-e-iii"]],
+      ["O núcleo", "Vetores, incerteza e inferência.", ["algebra-linear", "probabilidade-e-estatistica"]],
+      ["Computação científica", "Quando a conta é feita pela máquina.", ["calculo-numerico", "equacoes-diferenciais", "fisica-experimental"]]] }
+    ,{ id: "computacao", cl: ["Programador", "Programadora"], ic: "comp", lema: "Quebra um problema grande em passos pequenos.", t: "Computação", s: "lógica e algoritmos", d: "A matemática discreta que a computação usa, da divisibilidade à combinatória, e a álgebra linear e os métodos numéricos por trás de gráficos, jogos e simulações.", fases: [
+      ["Números e divisibilidade", "A aritmética dos algoritmos.", ["numeros-naturais-e-as-quatro-operacoes", "multiplos-divisores-e-numeros-primos", "potencias-raizes-e-equacao-do-2o-grau"]],
+      ["Expressões e funções", "Entrada, regra e saída.", ["algebra-expressoes-e-equacoes", "funcoes", "exponencial-e-logaritmo"]],
+      ["Matemática discreta", "Contar casos e organizar dados.", ["combinatoria-probabilidade-e-sequencias", "matrizes-determinantes-e-sistemas-lineares", "geometria-analitica"]],
+      ["Gráficos e simulação", "Vetores, transformações e movimento.", ["trigonometria", "algebra-linear", "cinematica"]],
+      ["Computação numérica", "Erro, iteração e probabilidade.", ["pre-calculo", "calculo-i", "calculo-numerico", "probabilidade-e-estatistica"]]] }
+    ,{ id: "navegacao", cl: ["Navegador espacial", "Navegadora espacial"], ic: "nav", lema: "Calcula a rota antes de ligar o motor.", t: "Aeroespacial", s: "voo e órbitas", d: "Movimento, forças e energia, depois fluidos, calor e a mecânica com cálculo: o caminho de quem quer projetar aviões, foguetes e trajetórias.", fases: [
+      ["Movimento", "Trajetórias, vetores e ângulos.", ["trigonometria", "cinematica", "dinamica-as-leis-de-newton"]],
+      ["Energia e equilíbrio", "O que mantém algo voando ou parado.", ["energia-e-quantidade-de-movimento", "estatica-e-hidrostatica", "termologia"]],
+      ["Ferramentas", "O cálculo que a mecânica pede.", ["pre-calculo", "calculo-i", "mecanica-fisica-i"]],
+      ["Ar e calor", "Sustentação, arrasto e motores.", ["mecanica-dos-fluidos", "termodinamica", "calculo-ii-e-iii"]],
+      ["Órbitas", "Do lançamento à transferência.", ["equacoes-diferenciais", "mecanica-celeste", "astronomia-de-posicao"]]] }
+    ,{ id: "arquitetura", cl: ["Arquiteto", "Arquiteta"], ic: "arq", lema: "Enxerga a forma e sabe quanto ela aguenta.", t: "Arquitetura", s: "forma e estrutura", d: "Geometria do começo ao fim, trigonometria e a física do equilíbrio, da luz e do calor: o que está por trás de uma planta, de uma estrutura e do conforto de um prédio.", fases: [
+      ["Medidas e figuras", "Escala, área e volume.", ["fracoes-e-numeros-decimais", "numeros-inteiros-razao-e-proporcao", "geometria-do-ensino-fundamental"]],
+      ["Geometria", "Plana, espacial e ângulos.", ["geometria-plana-e-espacial", "trigonometria", "geometria-analitica"]],
+      ["Estruturas", "Forças em equilíbrio.", ["dinamica-as-leis-de-newton", "estatica-e-hidrostatica"]],
+      ["Luz e conforto", "Iluminação, calor e som.", ["optica-e-ondas", "termologia"]],
+      ["Cálculo para projeto", "Curvas, áreas e otimização.", ["pre-calculo", "calculo-i"]]] }
+    ,{ id: "financas", cl: ["Economista", "Economista"], ic: "fin", lema: "Sabe quanto vale o dinheiro no tempo.", t: "Economia e finanças", s: "juros, risco e modelos", d: "Porcentagem e proporção, juros com exponencial e logaritmo, progressões, e depois cálculo, estatística e álgebra linear para modelos econômicos.", fases: [
+      ["Dinheiro no dia a dia", "Fração, porcentagem e proporção.", ["fracoes-e-numeros-decimais", "numeros-inteiros-razao-e-proporcao", "algebra-expressoes-e-equacoes"]],
+      ["Crescimento", "Funções, juros compostos e logaritmo.", ["funcoes", "exponencial-e-logaritmo"]],
+      ["Sequências e risco", "PA, PG e probabilidade.", ["combinatoria-probabilidade-e-sequencias", "matrizes-determinantes-e-sistemas-lineares"]],
+      ["Cálculo", "Marginal, máximo e mínimo.", ["pre-calculo", "calculo-i", "calculo-ii-e-iii"]],
+      ["Modelos", "Estatística e sistemas.", ["probabilidade-e-estatistica", "algebra-linear", "equacoes-diferenciais"]]] }
+    ,{ id: "eletronica", cl: ["Inventor", "Inventora"], ic: "inv", lema: "Faz a corrente passar por onde precisa.", t: "Elétrica e eletrônica", s: "circuitos e sinais", d: "Eletricidade do Médio, trigonometria e números complexos, e depois circuitos, eletromagnetismo e as equações que descrevem sinais.", fases: [
+      ["Eletricidade básica", "Carga, corrente e resistência.", ["ciencias-primeiros-passos-na-fisica", "eletricidade-e-magnetismo"]],
+      ["Ondas e fasores", "A matemática da corrente alternada.", ["trigonometria", "numeros-complexos-e-polinomios", "optica-e-ondas"]],
+      ["Cálculo", "Derivada, integral e sistemas.", ["pre-calculo", "calculo-i", "algebra-linear"]],
+      ["Circuitos", "Malhas, transientes e medidas.", ["circuitos-eletricos", "equacoes-diferenciais", "fisica-experimental"]],
+      ["Campos e sinais", "Maxwell, Fourier e semicondutores.", ["eletromagnetismo-fisica-iii", "metodos-matematicos", "fisica-moderna-fisica-iv"]]] }
+    ,{ id: "medicina", cl: ["Médico", "Médica"], ic: "med", lema: "Usa a física para entender o corpo.", t: "Saúde", s: "exatas do vestibular de Medicina", d: "As exatas que mais pesam em Medicina e a física que explica o corpo e os exames: pressão e fluidos, calor, óptica do olho, ondas do ultrassom, eletricidade e radiação.", fases: [
+      ["Contas sem erro", "Proporção, porcentagem e funções.", ["numeros-inteiros-razao-e-proporcao", "funcoes", "exponencial-e-logaritmo"]],
+      ["Mecânica do corpo", "Forças, alavancas e pressão.", ["cinematica", "dinamica-as-leis-de-newton", "energia-e-quantidade-de-movimento", "estatica-e-hidrostatica"]],
+      ["Calor e ondas", "Temperatura, som, luz e visão.", ["termologia", "optica-e-ondas"]],
+      ["Eletricidade e radiação", "Do impulso nervoso ao raio X.", ["eletricidade-e-magnetismo", "fisica-moderna-no-ensino-medio"]],
+      ["Estatística e revisão", "Ler um estudo e fechar a prova.", ["combinatoria-probabilidade-e-sequencias", "geometria-plana-e-espacial", "fundamentos-de-fisica"]]] }
   ];
+  // V42 (22/12): classes. Cada trilha de carreira é uma classe que o tripulante segue; o avanço na trilha sobe a patente e paga fótons.
+  var CL_IC = {
+    eng: '<path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+    fis: '<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
+    ast: '<path d="M4 20l9-9M11 7l6 6M14 4l6 6-3 3-6-6zM4 20h6M7 20v-3"/>',
+    pmat: '<path d="M3 5h18v11H3zM8 21h8M12 16v5M7 12l3-4 3 3 4-5"/>',
+    pfis: '<path d="M3 5h18v11H3zM8 21h8M12 16v5M7 13c2-6 4-6 5 0s3 0 5-5"/>',
+    dad: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2M19 7l-3-3-6 6-4-2"/>',
+    comp: '<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',
+    nav: '<path d="M12 2c4 3 5 8 4 13H8C7 10 8 5 12 2zM8 15l-3 4h4M16 15l3 4h-4M12 19v3"/><circle cx="12" cy="9" r="1.6"/>',
+    arq: '<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M12 4v3"/>',
+    fin: '<path d="M3 20h18M5 16l4-5 4 3 6-8M15 6h4v4"/>',
+    inv: '<path d="M13 2L5 13h6l-1 9 9-12h-6z"/>',
+    med: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>'
+  };
+  var PATENTES = [[0, "Aprendiz", 0], [0.15, "Iniciado", 60], [0.35, "Praticante", 120], [0.6, "Especialista", 200], [0.85, "Mestre", 350], [1, "Lenda", 600]];
+  var FEM = { lyra: 1, aurora: 1, iris: 1, vega: 1, nova: 1, selene: 1, mira: 1, capella: 1, spica: 1 };
+  function clTrip() { try { return (window.PT_JG && window.PT_JG.J().p) || ""; } catch (e) { return ""; } }
+  function clNome(T) { return T.cl ? T.cl[FEM[clTrip()] ? 1 : 0] : T.t; }
+  function clPat(p) { var k = 0; for (var i = 0; i < PATENTES.length; i++) if (p >= PATENTES[i][0] - 1e-9) k = i; return k; }
+  function clPatNome(k) { var n = PATENTES[k][1]; return FEM[clTrip()] ? ({ Iniciado: "Iniciada" })[n] || n : n; }
+  function clIco(T, cls) { return '<span class="cl-ic' + (cls ? " " + cls : "") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + (CL_IC[T.ic] || "") + "</svg></span>"; }
+  function clAtual() { var id = LS().classe; return id ? TRILHAS.filter(function (x) { return x.id === id && x.cl; })[0] || null : null; }
+  function clInfo() {  // usado pelo painel inicial (jogo.js)
+    var T = clAtual(); if (!T) return null; var r = trResumo(T), k = clPat(r.p), prox = PATENTES[k + 1];
+    return { id: T.id, nome: clNome(T), pat: clPatNome(k), k: k, p: r.p, url: R + "trilhas/?t=" + T.id, falta: prox ? Math.max(1, Math.ceil(prox[0] * r.a - r.af)) : 0, prox: prox ? clPatNome(k + 1) : "", ico: clIco(T) };
+  }
+  window.PT_CLASSE = clInfo;
+  function clCheca() {  // paga a patente nova da classe seguida (uma vez por patente)
+    var T = clAtual(), G = window.PT_JG; if (!T || !G || !G.pronto()) return;
+    var o = LS(); o.clPat = o.clPat || {}; var tinha = o.clPat[T.id] || 0, k = clPat(trResumo(T).p); if (k <= tinha) return;
+    var ganho = 0; for (var i = tinha + 1; i <= k; i++) ganho += PATENTES[i][2];
+    o.clPat[T.id] = k; salvaLS(o);
+    try { var j = G.J(); j.gFot = (j.gFot || 0) + ganho; G.salva(j); G.obtidos([{ img: "foton", r: 5, q: ganho, n: "Fótons" }, { img: "r-titulo", r: 5, n: clNome(T) + " · " + clPatNome(k) }], "Nova patente: " + clPatNome(k), "Você avançou na classe " + clNome(T) + "."); } catch (e) {}
+  }
+  (function vai(n) { if (window.PT_JG && window.PT_JG.pronto() && typeof ST !== "undefined" && ST && ST.prog) { try { clCheca(); } catch (e) {} } else if (n < 40) setTimeout(function () { vai(n + 1); }, 500); })(0);
+  // ---------- V42 (22/12): registro de desempenho de todos os alunos (Firestore desempenho_teste/{uid}), lido e exportado só pela administração
+  function desResumo() {
+    var o = LS(), disc = {}, t = { aulas: 0, exOk: 0, exErr: 0, qTot: 0, qOk: 0 }, k;
+    function dd(c, i) { var a = C[c] && C[c].aulas[i - 1]; if (!a) return null; var key = c + ":" + a[2]; return disc[key] = disc[key] || [0, C[c].modulos[a[2]].n, 0, 0, 0, 0]; }
+    for (k in ST.prog.aulas || {}) { var p = k.split("-"), d0 = dd(p[0], ki(k)); if (d0) { d0[0]++; t.aulas++; } }
+    for (k in o.exr || {}) { var q = k.split("-"), d1 = dd(q[0], ki(q[0] + "-" + q[1])); if (!d1) continue; if (o.exr[k].s) { d1[2]++; t.exOk++; } else { d1[3]++; t.exErr++; } }
+    for (k in o.resp) { var r = o.resp[k], d2 = dd(k.split("-")[0], ki(k)); if (!d2) continue; d2[4] += r[0]; d2[5] += r[1]; t.qTot += r[0]; t.qOk += r[1]; }
+    var T = clAtual(), dias = (ST.prog.dias || []).slice().sort();
+    return { nome: String(eu.displayName || "Aluno").slice(0, 80), email: meuEmail().slice(0, 120), trip: clTrip().slice(0, 20), classe: T ? T.id : "", pat: T ? clPat(trResumo(T).p) : 0,
+      luz: (ST.aluno && ST.aluno.luz) || 0, aulas: t.aulas, exOk: t.exOk, exErr: t.exErr, qTot: t.qTot, qOk: t.qOk, cards: Object.keys(o.cards || {}).length, dias: dias.length, ult: dias.length ? String(dias[dias.length - 1]) : "", disc: disc };
+  }
+  var DES_T = 0, DES_OFF = false;
+  function desSync() {
+    if (DES_OFF || !eu || !LIB || !ST || !ST.prog) return;
+    var r; try { r = desResumo(); } catch (e) { return; }
+    var h = JSON.stringify(r), o = LS(); if (o.desH === h) return;
+    r.at = firebase.firestore.FieldValue.serverTimestamp();
+    db.doc("desempenho_teste/" + eu.uid).set(r).then(function () { var o2 = LS(); o2.desH = h; DES_OFF = true; salvaLS(o2); DES_OFF = false; }).catch(function () { DES_OFF = true; });  // sem a regra publicada, para de tentar nesta página
+  }
+  function desAgenda() { if (DES_OFF) return; clearTimeout(DES_T); DES_T = setTimeout(desSync, 5000); }
+  (function vai(n) { if (typeof ST !== "undefined" && ST && ST.prog && typeof LIB !== "undefined" && LIB) setTimeout(desSync, 2500); else if (n < 40) setTimeout(function () { vai(n + 1); }, 700); })(0);
+  var DES_L = null, DES_ORD = "pts";
+  function desPts(x) { return (x.aulas || 0) * 10 + (x.exOk || 0) * 3 + (x.qOk || 0) * 2; }
+  function desTaxa(x) { var n = (x.exOk || 0) + (x.exErr || 0) + (x.qTot || 0); return n ? ((x.exOk || 0) + (x.qOk || 0)) / n : 0; }
+  function desAdm() {
+    var bx = main.querySelector("[data-admdes]"); if (!bx) return; if (DES_L) return desAdmDesenha();
+    bx.innerHTML = '<p class="adm-vz">Lendo o desempenho dos alunos…</p>';
+    db.collection("desempenho_teste").get().then(function (q) { DES_L = []; q.forEach(function (d) { var x = d.data(); x.uid = d.id; DES_L.push(x); }); desAdmDesenha(); })
+      .catch(function (e) { bx.innerHTML = '<p class="adm-vz">Não deu para ler o desempenho: ' + esc(e.message || e) + '. Se a mensagem fala em permissão, falta publicar a regra <b>desempenho_teste</b> no Firestore.</p>'; });
+  }
+  function desData(t) { if (!t) return ""; var d = t.toDate ? t.toDate() : t.seconds ? new Date(t.seconds * 1000) : new Date(t); return isNaN(d) ? "" : d.toLocaleDateString("pt-BR"); }
+  function desClasse(x) { var T = TRILHAS_TODAS_CL().filter(function (y) { return y.id === x.classe; })[0]; return T ? T.cl[0] + " · " + PATENTES[Math.min(x.pat || 0, PATENTES.length - 1)][1] : ""; }
+  function TRILHAS_TODAS_CL() { return (TRILHAS_TODAS || TRILHAS).filter(function (y) { return y.cl; }); }
+  function desAdmDesenha() {
+    var bx = main.querySelector("[data-admdes]"), nb = main.querySelector('[data-admn="d"]'); if (!bx || !DES_L) return; if (nb) nb.textContent = DES_L.length;
+    var F = { pts: desPts, taxa: desTaxa, aulas: function (x) { return x.aulas || 0; }, ex: function (x) { return x.exOk || 0; }, dias: function (x) { return x.dias || 0; } }[DES_ORD] || desPts;
+    var L = DES_L.slice().sort(function (a, b) { return F(b) - F(a) || desPts(b) - desPts(a); });
+    var th = function (k, t) { return '<th><button data-desord="' + k + '" class="' + (DES_ORD === k ? "on" : "") + '">' + t + "</button></th>"; };
+    bx.innerHTML = '<div class="adm-des-top"><p>' + (L.length ? pl(L.length, "aluno") + " com registro. Clique no título de uma coluna para ordenar. Pontos = 10 por conteúdo concluído + 3 por exercício certo + 2 por questão certa." : "Nenhum registro ainda. Cada aluno aparece aqui na primeira vez que abre a plataforma depois desta versão.") + '</p><div><button class="bt" data-descsv="alunos">Baixar planilha (CSV)</button><button class="bt lin" data-descsv="disc">CSV por disciplina</button></div></div>'
+      + (L.length ? '<div class="adm-des-rol"><table class="adm-tb"><thead><tr><th>#</th><th>Aluno</th><th>Classe</th>' + th("pts", "Pontos") + th("aulas", "Conteúdos") + th("ex", "Exercícios") + "<th>Questões</th>" + th("taxa", "Acerto") + th("dias", "Dias") + "<th>Último dia</th></tr></thead><tbody>"
+        + L.map(function (x, i) { return "<tr><td>" + (i + 1) + "</td><td><b>" + esc(x.nome || "") + "</b><small>" + esc(x.email || "") + "</small></td><td>" + esc(desClasse(x)) + "</td><td><b>" + desPts(x) + "</b></td><td>" + (x.aulas || 0) + "</td><td>" + (x.exOk || 0) + " certos · " + (x.exErr || 0) + " travados</td><td>" + (x.qOk || 0) + "/" + (x.qTot || 0) + "</td><td>" + Math.round(100 * desTaxa(x)) + "%</td><td>" + (x.dias || 0) + "</td><td>" + esc(x.ult || "") + "</td></tr>"; }).join("") + "</tbody></table></div>" : "");
+  }
+  function desCsv(tipo) {
+    if (!DES_L || !DES_L.length) return toast("Ainda não há registros para exportar.");
+    var cel = function (v) { v = v == null ? "" : String(v); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }, linhas = [];
+    var L = DES_L.slice().sort(function (a, b) { return desPts(b) - desPts(a); });
+    if (tipo === "disc") {
+      linhas.push(["aluno", "email", "curso", "disciplina", "conteudos_concluidos", "conteudos_total", "exercicios_certos", "exercicios_travados", "questoes_respondidas", "questoes_certas"]);
+      L.forEach(function (x) { for (var k in x.disc || {}) { var p = k.split(":"), m = C[p[0]] && C[p[0]].modulos[+p[1]], v = x.disc[k]; linhas.push([x.nome, x.email, C[p[0]] ? C[p[0]].area : p[0], m ? m.t : k, v[0], v[1], v[2], v[3], v[4], v[5]]); } });
+    } else {
+      linhas.push(["posicao", "aluno", "email", "uid", "classe", "patente", "tripulante", "pontos", "conteudos_concluidos", "exercicios_certos", "exercicios_travados", "questoes_respondidas", "questoes_certas", "taxa_de_acerto_pct", "flashcards", "luz", "dias_de_estudo", "ultimo_dia", "atualizado_em"]);
+      L.forEach(function (x, i) { var T = TRILHAS_TODAS_CL().filter(function (y) { return y.id === x.classe; })[0]; linhas.push([i + 1, x.nome, x.email, x.uid, T ? T.cl[0] : "", T ? PATENTES[Math.min(x.pat || 0, 5)][1] : "", x.trip, desPts(x), x.aulas || 0, x.exOk || 0, x.exErr || 0, x.qTot || 0, x.qOk || 0, Math.round(100 * desTaxa(x)), x.cards || 0, x.luz || 0, x.dias || 0, x.ult, desData(x.at)]); });
+    }
+    var csv = "\ufeff" + linhas.map(function (r) { return r.map(cel).join(";"); }).join("\r\n"), a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "astra_desempenho_" + (tipo === "disc" ? "por_disciplina_" : "") + dia() + ".csv"; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
   function trDisc(sl) { var d = D(sl); return d ? { c: d.c, mi: d.mi, m: C[d.c].modulos[d.mi] } : null; }
   function trResumo(T) {
     var n = 0, f = 0, a = 0, af = 0, prox = null, vistos = {};
@@ -968,6 +1119,7 @@
   function trilhas() {  // 18/12 (V18): no formato do Passe estelar (anel, barra fina, colunas por etapa com tiles)
     trilha([["Início", R], ["Estudo"], ["Trilhas"]]);
     var pf = LS().perfil, padrao = pf ? ({ fund: "fundamental", vest: "medio", grad: "engenharia", astro: "astronomia" })[pf.obj] : "";
+    if (LS().classe) padrao = LS().classe;
     var q = QS.get("t") || padrao, T = TRILHAS.filter(function (x) { return x.id === q; })[0] || TRILHAS[0], RS = trResumo(T);
     var pu = "", atual = -1;
     if (RS.prox) { var d0 = RS.prox; pu = aulaUrl(d0.c, d0.m.ini); for (var i = d0.m.ini; i < d0.m.ini + d0.m.n; i++) if (!feita(d0.c, i)) { pu = aulaUrl(d0.c, i); break; } }
@@ -975,10 +1127,16 @@
       var ds = fz[2].map(trDisc).filter(Boolean), na = 0, nf = 0; ds.forEach(function (d) { na += d.m.n; nf += discFeitas(d.c, d.mi); });
       if (atual < 0 && nf < na) atual = k; return { fz: fz, ds: ds, na: na, nf: nf };
     });
-    var h = '<div class="pt-topo"><div><h2>Trilhas</h2><p>Caminhos prontos, na ordem certa. Escolha o seu e siga etapa por etapa, como num passe: cada coluna é uma etapa, cada item é uma disciplina.</p></div></div>'
-      + '<nav class="tr2-ops" aria-label="Escolha a trilha">' + TRILHAS.map(function (x) { var r = trResumo(x); return '<a href="?t=' + x.id + '" class="vchip' + (x === T ? " on" : "") + '">' + esc(x.t) + "<small>" + Math.round(100 * r.p) + "%</small></a>"; }).join("") + "</nav>";
-    h += '<section class="vp tr2"><header class="tr2-cab"><div class="vring"><b>' + Math.round(100 * RS.p) + '<small>%</small></b></div><div class="tr2-pb"><p class="vk">Trilha · ' + esc(T.s) + "</p><h3>" + esc(T.t) + '</h3><div class="vbar"><i style="width:' + Math.round(100 * RS.p) + '%"></i></div><small>' + RS.af + "/" + RS.a + " conteúdos · " + RS.f + "/" + RS.n + " disciplinas · " + esc(T.d) + "</small></div>"
+    var minha = LS().classe || "", kT = clPat(RS.p), proxP = PATENTES[kT + 1];
+    if (!trilhas.esp && !(window.PT_JG && window.PT_JG.pronto())) { trilhas.esp = 1; (function vai(n) { if (window.PT_JG && window.PT_JG.pronto()) { if (PG === "trilhas" && clTrip()) trilhas(); } else if (n < 40) setTimeout(function () { vai(n + 1); }, 300); })(0); }  // o gênero do nome da classe vem do tripulante, que carrega depois
+    var h = '<div class="pt-topo"><div><h2>Trilhas</h2><p>Caminhos prontos, na ordem certa.</p></div></div>'
+      + '<section class="cl-sec"><header class="cl-cab"><div><p class="vk">Etapas da escola</p></div></header><nav class="tr2-ops" aria-label="Etapas da escola">' + TRILHAS.filter(function (x) { return !x.cl; }).map(function (x) { var r = trResumo(x); return '<a href="?t=' + x.id + '" class="vchip' + (x === T ? " on" : "") + '">' + esc(x.t) + "<small>" + Math.round(100 * r.p) + "%</small></a>"; }).join("") + "</nav>"
+      + '<header class="cl-cab"><div><p class="vk">Classes</p><h3>Escolha a carreira que o seu tripulante vai seguir</h3><p>Cada classe é uma ordem de conteúdos que faz sentido para aquela carreira. Avançar na trilha sobe a patente, de Aprendiz a Lenda, e cada patente paga fótons.</p></div></header>'
+      + '<div class="cl-grade">' + TRILHAS.filter(function (x) { return x.cl; }).map(function (x) { var r = trResumo(x), k = clPat(r.p); return '<a href="?t=' + x.id + '#classe" class="cl-card' + (x === T ? " on" : "") + (x.id === minha ? " minha" : "") + '">' + clIco(x) + "<b>" + esc(clNome(x)) + "</b><small>" + esc(x.lema) + '</small><span class="vbar"><i style="width:' + Math.round(100 * r.p) + '%"></i></span><em>' + (x.id === minha ? "Sua classe · " : "") + clPatNome(k) + " · " + Math.round(100 * r.p) + "%</em></a>"; }).join("") + "</div></section>";
+    h += '<section class="vp tr2" id="classe"><header class="tr2-cab">' + (T.cl ? clIco(T, "g") : '<div class="vring"><b>' + Math.round(100 * RS.p) + '<small>%</small></b></div>') + '<div class="tr2-pb"><p class="vk">' + (T.cl ? "Classe · " + esc(T.t) + " · " + esc(T.s) : "Trilha · " + esc(T.s)) + "</p><h3>" + esc(T.cl ? clNome(T) : T.t) + '</h3><div class="vbar"><i style="width:' + Math.round(100 * RS.p) + '%"></i></div><small>' + RS.af + "/" + RS.a + " conteúdos · " + RS.f + "/" + RS.n + " disciplinas · " + esc(T.d) + "</small></div>"
       + (RS.prox ? '<a class="vpill" href="' + pu + '">' + (RS.af ? "Continuar" : "Começar") + ": " + esc(RS.prox.m.t) + " " + ICV.seta + "</a>" : '<span class="vpill">' + ICV.ok + " Trilha concluída</span>") + "</header>"
+      + (T.cl ? '<div class="cl-pat"><ol>' + PATENTES.map(function (P, i) { return '<li class="' + (i < kT ? "ok" : i === kT ? "aqui" : "") + '"><i></i><b>' + clPatNome(i) + "</b><small>" + (i ? Math.round(P[0] * 100) + "% · +" + P[2] + " fótons" : "início") + "</small></li>"; }).join("") + "</ol>"
+        + '<div class="cl-acao">' + (T.id === minha ? '<span class="cl-sua">' + ICV.ok + " Esta é a sua classe</span>" + (proxP ? "<small>Faltam " + Math.max(1, Math.ceil(proxP[0] * RS.a - RS.af)) + " conteúdos para " + clPatNome(kT + 1) + ".</small>" : "<small>Patente máxima.</small>") : '<button class="vpill cl-seguir" data-clseg="' + T.id + '">Seguir a classe ' + esc(clNome(T)) + "</button><small>" + (minha ? "Você pode trocar de classe quando quiser; o progresso em cada uma fica guardado." : "As patentes e os fótons de classe só contam depois que você escolhe uma.") + "</small>") + "</div></div>" : "")
       + "</section>";
     // V39 (21/12): mapa de fases. Cada disciplina é uma parada num caminho que serpenteia; no fim de cada etapa, um simulado.
     var no = 0, achou = false;
@@ -1002,6 +1160,7 @@
       sv.setAttribute("width", r0.width); sv.setAttribute("height", r0.height);
       sv.querySelector(".tr3-l").setAttribute("d", d(P.length - 1)); sv.querySelector(".tr3-lf").setAttribute("d", fim >= 0 ? d(Math.min(fim + 1, P.length - 1)) : "");
     }
+    var bs = main.querySelector("[data-clseg]"); if (bs) bs.addEventListener("click", function () { var o = LS(); o.classe = bs.getAttribute("data-clseg"); salvaLS(o); try { clCheca(); } catch (e) {} trilhas(); toast("Classe escolhida: " + clNome(T)); });
     linha(); setTimeout(linha, 400); setTimeout(linha, 1500); if (!trilhas.rs) { trilhas.rs = 1; addEventListener("resize", linha); }
     var aq = main.querySelector(".tr3-no.t3-aqui"); if (aq && !QS.get("t")) setTimeout(function () { var r = aq.getBoundingClientRect(); if (r.top > innerHeight * .8) scrollTo({ top: scrollY + r.top - innerHeight * .45, behavior: "smooth" }); }, 700);
   }

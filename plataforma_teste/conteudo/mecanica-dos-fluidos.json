@@ -120,6 +120,91 @@
       "u": "",
       "dica": "ΔV em L e ρ em kg/m³, com ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um tambor de \\(0{,}80\\,\\mathrm{m^3}\\) está cheio com \\(680\\,\\mathrm{kg}\\) de óleo. Calcule a massa específica, o peso específico \\((g=9{,}81\\,\\mathrm{m/s^2})\\) e a densidade relativa (água a \\(1000\\,\\mathrm{kg/m^3}\\)).",
+     "r": "\\(\\rho=m/V=680/0{,}80=850\\,\\mathrm{kg/m^3}\\). \\(\\gamma=\\rho g=850\\times9{,}81\\approx8338\\,\\mathrm{N/m^3}\\). \\(d=\\rho/\\rho_{\\text{água}}=0{,}85\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       850,
+       8338.5,
+       0.85
+      ],
+      "u": "kg/m³;N/m³;",
+      "dica": "ρ ; γ ; d (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Com \\(K=2{,}2\\,\\mathrm{GPa}\\) e \\(\\rho=998{,}2\\,\\mathrm{kg/m^3}\\), qual é a velocidade do som na água?",
+     "r": "\\(c=\\sqrt{K/\\rho}=\\sqrt{2{,}2\\times10^{9}/998{,}2}\\approx1485\\,\\mathrm{m/s}\\), mais de quatro vezes a do ar. É com essa velocidade que as ondas de pressão do golpe de aríete viajam num tubo rígido.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1484.6
+      ],
+      "u": "m/s",
+      "dica": "velocidade em m/s"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um reservatório de \\(0{,}50\\,\\mathrm{m^3}\\) contém ar a \\(300\\,\\mathrm{kPa}\\) (absoluta) e \\(40\\,^\\circ\\mathrm{C}\\). Com \\(R=287\\,\\mathrm{J/(kg\\cdot K)}\\), calcule a massa específica do ar e a massa armazenada.",
+     "r": "Gás ideal, com temperatura absoluta \\(T=313{,}15\\,\\mathrm{K}\\): \\(\\rho=p/(RT)=300\\,000/(287\\times313{,}15)\\approx3{,}34\\,\\mathrm{kg/m^3}\\), quase três vezes a do ar ambiente. Massa: \\(m=\\rho V\\approx1{,}67\\,\\mathrm{kg}\\). Usar a pressão manométrica ou a temperatura em Celsius são os dois erros clássicos aqui.",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.338,
+       1.669
+      ],
+      "u": "kg/m³;kg",
+      "dica": "ρ ; m (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um eixo de \\(60\\,\\mathrm{mm}\\) de diâmetro gira a \\(1500\\,\\mathrm{rpm}\\) dentro de um mancal de \\(80\\,\\mathrm{mm}\\) de comprimento, com folga radial de \\(0{,}10\\,\\mathrm{mm}\\) preenchida por óleo de \\(\\mu=0{,}12\\,\\mathrm{Pa\\cdot s}\\). Supondo perfil linear no filme, calcule o torque de atrito e a potência dissipada.",
+     "r": "\\(\\omega=1500\\times2\\pi/60=157{,}1\\,\\mathrm{rad/s}\\) e \\(U=\\omega R=4{,}71\\,\\mathrm{m/s}\\). Tensão no filme: \\(\\tau=\\mu U/h=0{,}12\\times4{,}71/10^{-4}\\approx5655\\,\\mathrm{Pa}\\). Área molhada: \\(\\pi DL=1{,}51\\times 10^{-2}\\,\\mathrm{m^2}\\), força \\(85{,}3\\,\\mathrm{N}\\). Torque: \\(T=FR\\approx2{,}56\\,\\mathrm{N\\cdot m}\\). Potência: \\(P=T\\omega\\approx402\\,\\mathrm{W}\\), que vira calor no óleo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.558,
+       401.8
+      ],
+      "u": "N·m;W",
+      "dica": "torque ; potência (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma película de óleo (\\(\\rho=880\\,\\mathrm{kg/m^3}\\), \\(\\mu=0{,}25\\,\\mathrm{Pa\\cdot s}\\)) de espessura \\(h=3{,}0\\,\\mathrm{mm}\\) desce em regime permanente por uma placa inclinada de \\(30^\\circ\\). O perfil de velocidade, com y medido a partir da placa, é \\(u(y)=\\dfrac{\\rho g\\operatorname{sen}\\theta}{\\mu}\\left(hy-\\dfrac{y^2}{2}\\right)\\). Calcule a tensão de cisalhamento na placa, a velocidade na superfície livre (em cm/s) e a vazão por metro de largura (em L/s).",
+     "r": "Derivando: \\(\\mathrm{d}u/\\mathrm{d}y=(\\rho g\\operatorname{sen}\\theta/\\mu)(h-y)\\), nula na superfície livre (o ar quase não cisalha o óleo). Na placa, \\(\\tau_w=\\mu\\,\\mathrm{d}u/\\mathrm{d}y|_{0}=\\rho g h\\operatorname{sen}\\theta=880\\times9{,}81\\times0{,}0030\\times0{,}5\\approx12{,}95\\,\\mathrm{Pa}\\): é o peso da película por área, projetado na placa. Na superfície, \\(u(h)=\\rho g\\operatorname{sen}\\theta\\,h^2/(2\\mu)\\approx0{,}0777\\,\\mathrm{m/s}=7{,}77\\,\\mathrm{cm/s}\\). Vazão por largura: \\[q=\\int_0^h u\\,\\mathrm{d}y=\\frac{\\rho g\\operatorname{sen}\\theta\\,h^3}{3\\mu}\\approx1{,}55\\times 10^{-4}\\,\\mathrm{m^2/s}\\] ou \\(0{,}155\\,\\mathrm{L/s}\\) por metro. A velocidade média é dois terços da de superfície.",
+     "gab": {
+      "t": "num",
+      "v": [
+       12.95,
+       7.77,
+       0.1554
+      ],
+      "u": "Pa;cm/s;L/s",
+      "dica": "τ ; u em cm/s ; q em L/s por metro (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um disco de raio \\(R=0{,}10\\,\\mathrm{m}\\) gira a \\(600\\,\\mathrm{rpm}\\) paralelo a uma base fixa, separado dela por um filme de óleo de \\(1{,}0\\,\\mathrm{mm}\\) e \\(\\mu=0{,}20\\,\\mathrm{Pa\\cdot s}\\). Supondo perfil linear no filme em cada raio, calcule por integração o torque viscoso sobre o disco e a potência dissipada.",
+     "r": "A velocidade do disco cresce com o raio, \\(U=\\omega r\\), então a tensão também: \\(\\tau(r)=\\mu\\omega r/h\\). Num anel de área \\(2\\pi r\\,\\mathrm{d}r\\), o torque é \\(\\mathrm{d}T=r\\,\\tau\\,2\\pi r\\,\\mathrm{d}r\\). \\[T=\\int_0^R\\frac{2\\pi\\mu\\omega}{h}\\,r^3\\,\\mathrm{d}r=\\frac{\\pi\\mu\\omega R^4}{2h}\\] Com \\(\\omega=600\\times2\\pi/60=62{,}83\\,\\mathrm{rad/s}\\): \\(T=\\pi\\times0{,}20\\times62{,}83\\times10^{-4}/(2\\times10^{-3})\\approx1{,}974\\,\\mathrm{N\\cdot m}\\). Potência: \\(P=T\\omega\\approx124\\,\\mathrm{W}\\). Usar \\(\\tau\\) da borda em toda a área dobraria o resultado.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.974,
+       124.03
+      ],
+      "u": "N·m;W",
+      "dica": "torque ; potência (sep. por ;)"
+     }
     }
    ],
    "questoes": [
@@ -350,6 +435,88 @@
       "u": "kN",
       "dica": "F_H e F_V em kN, com ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um manômetro na saída de uma bomba marca \\(400\\,\\mathrm{kPa}\\). Exprima essa pressão em metros de coluna de água (\\(\\rho=1000\\,\\mathrm{kg/m^3}\\), \\(g=9{,}81\\,\\mathrm{m/s^2}\\)).",
+     "r": "\\(h=p/(\\rho g)=400\\,000/(1000\\times9{,}81)\\approx40{,}8\\,\\mathrm{m.c.a.}\\) Regra de bolso: cada \\(10\\,\\mathrm{m}\\) de água valem perto de \\(100\\,\\mathrm{kPa}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       40.77
+      ],
+      "u": "m",
+      "dica": "altura em m"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Que altura de mercúrio (\\(\\rho=13\\,600\\,\\mathrm{kg/m^3}\\)) um barômetro marca quando a pressão atmosférica é \\(101{,}3\\,\\mathrm{kPa}\\)? Responda em mm.",
+     "r": "\\(h=p_{\\text{atm}}/(\\rho g)=101\\,300/(13\\,600\\times9{,}81)\\approx0{,}7593\\,\\mathrm{m}=759\\,\\mathrm{mm}\\). Com água, a coluna teria mais de \\(10\\,\\mathrm{m}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       759.3
+      ],
+      "u": "mm",
+      "dica": "altura em mm"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um tubo em U com mercúrio (\\(13\\,600\\,\\mathrm{kg/m^3}\\)) tem o ramo esquerdo ligado a uma tubulação de água (\\(1000\\,\\mathrm{kg/m^3}\\)) e o direito aberto à atmosfera. No ramo esquerdo, a interface água-mercúrio fica \\(0{,}30\\,\\mathrm{m}\\) abaixo do centro da tubulação. No ramo direito, o mercúrio sobe \\(0{,}25\\,\\mathrm{m}\\) acima do nível dessa interface. Qual é a pressão manométrica no centro da tubulação, em kPa?",
+     "r": "Parta do centro da tubulação e desça \\(0{,}30\\,\\mathrm{m}\\) de água até a interface: \\(p_A+\\rho_a g\\,(0{,}30)\\). No mesmo nível, dentro do mercúrio do ramo direito, a pressão é a da coluna de \\(0{,}25\\,\\mathrm{m}\\) de mercúrio sob a atmosfera: \\(\\rho_m g\\,(0{,}25)\\). Igualando: \\(p_A=13\\,600\\times9{,}81\\times0{,}25-1000\\times9{,}81\\times0{,}30=33354-2943\\approx30411\\,\\mathrm{Pa}\\approx30{,}4\\,\\mathrm{kPa}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       30.41
+      ],
+      "u": "kPa",
+      "dica": "pressão manométrica em kPa"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Modele a atmosfera como isotérmica a \\(15\\,^\\circ\\mathrm{C}\\) (\\(R=287\\,\\mathrm{J/(kg\\cdot K)}\\), \\(g=9{,}81\\,\\mathrm{m/s^2}\\)). Calcule a altura de escala e a pressão a \\(3000\\,\\mathrm{m}\\) de altitude, partindo de \\(101{,}3\\,\\mathrm{kPa}\\) ao nível do mar.",
+     "r": "De \\(\\mathrm{d}p/\\mathrm{d}z=-pg/(RT)\\) vem \\(p=p_0\\,e^{-z/H}\\), com \\(H=RT/g=287\\times288{,}15/9{,}81\\approx8430\\,\\mathrm{m}\\). Em \\(z=3000\\,\\mathrm{m}\\): \\(p=101{,}3\\,e^{-3000/8430}\\approx71{,}0\\,\\mathrm{kPa}\\), cerca de 70% da pressão ao nível do mar. Usar \\(\\rho\\) constante (\\(p_0-\\rho gz\\)) daria \\(65{,}2\\,\\mathrm{kPa}\\): o erro cresce com a altitude.",
+     "gab": {
+      "t": "num",
+      "v": [
+       8430.1,
+       70.97
+      ],
+      "u": "m;kPa",
+      "dica": "H em m ; p em kPa (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma comporta retangular de \\(2{,}0\\,\\mathrm{m}\\) de largura e \\(3{,}0\\,\\mathrm{m}\\) de comprimento está inclinada de \\(60^\\circ\\) em relação à horizontal e articulada na borda superior, que fica \\(1{,}0\\,\\mathrm{m}\\) abaixo da superfície da água (\\(\\rho=1000\\,\\mathrm{kg/m^3}\\), \\(g=9{,}81\\,\\mathrm{m/s^2}\\)). Desprezando o peso da comporta, calcule a força hidrostática (kN), a distância do centro de pressão à articulação, medida ao longo da comporta (m), e a força perpendicular que deve ser aplicada na borda inferior para mantê-la fechada (kN).",
+     "r": "Meça y ao longo do plano da comporta, a partir da superfície livre. Borda superior: \\(y=1{,}0/\\operatorname{sen}60^\\circ=1{,}1547\\,\\mathrm{m}\\). Centroide: \\(y_c=1{,}1547+1{,}5=2{,}6547\\,\\mathrm{m}\\), profundidade \\(h_c=y_c\\operatorname{sen}60^\\circ=2{,}299\\,\\mathrm{m}\\). Força: \\(F=\\rho g h_cA=1000\\times9{,}81\\times2{,}299\\times6{,}0\\approx135{,}3\\,\\mathrm{kN}\\). Centro de pressão, com \\(I_{xc}=bL^3/12=4{,}5\\,\\mathrm{m^4}\\): \\[y_{cp}=y_c+\\frac{I_{xc}}{y_cA}=2{,}6547+\\frac{4{,}5}{2{,}6547\\times6{,}0}=2{,}9372\\,\\mathrm{m}\\] ou \\(1{,}783\\,\\mathrm{m}\\) abaixo da articulação (o meio da comporta está a \\(1{,}5\\,\\mathrm{m}\\)). Momentos em relação à articulação: \\(P\\times3{,}0=F\\times1{,}783\\Rightarrow P\\approx80{,}4\\,\\mathrm{kN}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       135.3,
+       1.783,
+       80.4
+      ],
+      "u": "kN;m;kN",
+      "dica": "F ; distância ; força na borda (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um balão de ar quente tem volume de \\(2500\\,\\mathrm{m^3}\\), e a massa total do envelope, do cesto e da carga (sem contar o ar interno) é \\(600\\,\\mathrm{kg}\\). O ar externo está a \\(15\\,^\\circ\\mathrm{C}\\), com \\(\\rho=1{,}225\\,\\mathrm{kg/m^3}\\), e a pressão interna é igual à externa, porque a boca do balão é aberta. Calcule o empuxo (kN) e a temperatura do ar interno (°C) para o balão flutuar em equilíbrio \\((g=9{,}81\\,\\mathrm{m/s^2})\\).",
+     "r": "Empuxo: \\(E=\\rho_{\\text{ext}}gV=1{,}225\\times9{,}81\\times2500\\approx30{,}04\\,\\mathrm{kN}\\). Equilíbrio: o empuxo sustenta a carga e o ar quente de dentro, \\(\\rho_{\\text{ext}}V=m+\\rho_{\\text{int}}V\\), logo \\(\\rho_{\\text{int}}=1{,}225-600/2500=0{,}985\\,\\mathrm{kg/m^3}\\). Com a mesma pressão, o gás ideal dá \\(\\rho T\\) constante: \\(T_{\\text{int}}=288{,}15\\times1{,}225/0{,}985\\approx358{,}4\\,\\mathrm{K}=85{,}2\\,^\\circ\\mathrm{C}\\). A conta tem de ser feita em kelvin.",
+     "gab": {
+      "t": "num",
+      "v": [
+       30.04,
+       85.21
+      ],
+      "u": "kN;°C",
+      "dica": "empuxo em kN ; temperatura em °C (sep. por ;)"
+     }
     }
    ],
    "questoes": [
@@ -569,6 +736,88 @@
      "r": "Continuidade: \\(\\partial v/\\partial y=-\\partial u/\\partial x=-2x\\). Integrando em \\(y\\): \\(v=-2xy+f(x)\\). Com \\(v(x,0)=0\\) para todo \\(x\\), \\(f(x)=0\\) e \\(v=-2xy\\). Confira: \\(\\partial u/\\partial x+\\partial v/\\partial y=2x-2x=0\\).",
      "gab": {
       "t": "aberta"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Ar (\\(\\rho=1{,}2\\,\\mathrm{kg/m^3}\\)) escoa a \\(8{,}0\\,\\mathrm{m/s}\\) num duto retangular de \\(0{,}30\\,\\mathrm{m}\\times0{,}20\\,\\mathrm{m}\\). Qual é a vazão mássica?",
+     "r": "\\(\\dot m=\\rho AV=1{,}2\\times(0{,}30\\times0{,}20)\\times8{,}0=0{,}576\\,\\mathrm{kg/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.576
+      ],
+      "u": "kg/s",
+      "dica": "vazão mássica em kg/s"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Água escoa a \\(1{,}5\\,\\mathrm{m/s}\\) num tubo de \\(100\\,\\mathrm{mm}\\) de diâmetro que se reduz para \\(50\\,\\mathrm{mm}\\). Qual é a velocidade no trecho estreito?",
+     "r": "Incompressível: \\(A_1V_1=A_2V_2\\Rightarrow V_2=V_1(D_1/D_2)^2=1{,}5\\times2^2=6{,}0\\,\\mathrm{m/s}\\). Metade do diâmetro, quatro vezes a velocidade.",
+     "gab": {
+      "t": "num",
+      "v": [
+       6
+      ],
+      "u": "m/s",
+      "dica": "velocidade em m/s"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Ao longo do eixo de um bocal convergente em regime permanente, a velocidade varia como \\(V(x)=V_0\\,(1+2x/L)\\), com \\(V_0=2{,}0\\,\\mathrm{m/s}\\) e \\(L=0{,}50\\,\\mathrm{m}\\). Qual é a aceleração de uma partícula de fluido ao passar por \\(x=L/2\\)?",
+     "r": "Em regime permanente \\(\\partial V/\\partial t=0\\), mas sobra a parcela convectiva da derivada material: \\(a=V\\,\\mathrm{d}V/\\mathrm{d}x\\). Em \\(x=L/2\\): \\(V=2{,}0\\times2=4{,}0\\,\\mathrm{m/s}\\) e \\(\\mathrm{d}V/\\mathrm{d}x=2V_0/L=8{,}0\\,\\mathrm{s^{-1}}\\). Logo \\(a=4{,}0\\times8{,}0=32\\,\\mathrm{m/s^2}\\), mais de três vezes g, num escoamento em que nada muda com o tempo num ponto fixo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       32
+      ],
+      "u": "m/s²",
+      "dica": "aceleração em m/s²"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um escoamento plano incompressível tem função de corrente \\(\\psi=3x^2y-y^3\\) (SI). Calcule as componentes u e v da velocidade no ponto \\((2;\\,1)\\,\\mathrm{m}\\) e a vazão por unidade de profundidade que passa entre a origem e esse ponto.",
+     "r": "\\(u=\\partial\\psi/\\partial y=3x^2-3y^2\\) e \\(v=-\\partial\\psi/\\partial x=-6xy\\). Em \\((2;\\,1)\\): \\(u=12-3=9\\,\\mathrm{m/s}\\) e \\(v=-12\\,\\mathrm{m/s}\\) (rapidez \\(15\\,\\mathrm{m/s}\\)). A vazão entre duas linhas de corrente é a diferença de \\(\\psi\\): \\(q=\\psi(2,1)-\\psi(0,0)=12-1=11\\,\\mathrm{m^2/s}\\). A continuidade já está garantida: \\(\\partial u/\\partial x+\\partial v/\\partial y=6x-6x=0\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       9,
+       -12,
+       11
+      ],
+      "u": "m/s;m/s;m²/s",
+      "dica": "u ; v ; vazão (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Num tubo de \\(40\\,\\mathrm{mm}\\) de diâmetro, água escoa em regime laminar com perfil \\(u(r)=u_{\\max}\\,(1-r^2/R^2)\\) e \\(u_{\\max}=1{,}2\\,\\mathrm{m/s}\\). O tubo alimenta um chuveiro com 60 furos de \\(1{,}5\\,\\mathrm{mm}\\) de diâmetro. Calcule, integrando o perfil, a vazão (L/s) e a velocidade média de saída em cada furo (m/s).",
+     "r": "A vazão é a integral do perfil em anéis de área \\(2\\pi r\\,\\mathrm{d}r\\): \\[Q=\\int_0^R u_{\\max}\\left(1-\\frac{r^2}{R^2}\\right)2\\pi r\\,\\mathrm{d}r=2\\pi u_{\\max}\\left(\\frac{R^2}{2}-\\frac{R^2}{4}\\right)=\\frac{\\pi R^2u_{\\max}}{2}\\] ou seja, a velocidade média é metade da máxima, \\(0{,}60\\,\\mathrm{m/s}\\). Com \\(R=0{,}020\\,\\mathrm{m}\\): \\(Q=7{,}54\\times 10^{-4}\\,\\mathrm{m^3/s}=0{,}754\\,\\mathrm{L/s}\\). Área total dos furos: \\(60\\times\\pi(0{,}0015)^2/4=1{,}06\\times 10^{-4}\\,\\mathrm{m^2}\\). Velocidade de saída: \\(V=Q/A\\approx7{,}11\\,\\mathrm{m/s}\\). Usar \\(u_{\\max}\\) como velocidade média dobraria a vazão.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.754,
+       7.111
+      ],
+      "u": "L/s;m/s",
+      "dica": "Q em L/s ; V em m/s (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Na órbita da Terra (\\(r=1{,}496\\times10^{11}\\,\\mathrm{m}\\)), o vento solar tem cerca de 5,0 prótons por \\(\\mathrm{cm^3}\\) (massa do próton \\(1{,}673\\times10^{-27}\\,\\mathrm{kg}\\)) e velocidade de \\(400\\,\\mathrm{km/s}\\). Tratando o vento como esférico, permanente e de velocidade constante, calcule a taxa de perda de massa do Sol (em unidades de \\(10^{9}\\,\\mathrm{kg/s}\\)) e a densidade numérica do vento na órbita de Júpiter, a \\(5{,}2\\,\\mathrm{UA}\\) (em prótons por \\(\\mathrm{cm^3}\\)).",
+     "r": "Massa específica a \\(1\\,\\mathrm{UA}\\): \\(\\rho=5{,}0\\times10^{6}\\,\\mathrm{m^{-3}}\\times1{,}673\\times10^{-27}\\,\\mathrm{kg}=8{,}37\\times 10^{-21}\\,\\mathrm{kg/m^3}\\). Continuidade numa esfera de raio r: \\[\\dot m=4\\pi r^2\\rho V=4\\pi(1{,}496\\times10^{11})^2\\times8{,}37\\times 10^{-21}\\times4{,}0\\times10^{5}\\approx9{,}41\\times 10^{8}\\,\\mathrm{kg/s}\\] isto é, \\(0{,}941\\times10^{9}\\,\\mathrm{kg/s}\\). Parece muito, mas em um ano são \\(1{,}5\\times 10^{-14}\\) massas solares. Com \\(\\dot m\\) e V constantes, \\(\\rho\\propto1/r^2\\): em Júpiter, \\(n=5{,}0/5{,}2^2\\approx0{,}185\\,\\mathrm{cm^{-3}}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.941,
+       0.1849
+      ],
+      "u": "×10⁹ kg/s;cm⁻³",
+      "dica": "perda em 10^9 kg/s ; n em cm^-3 (sep. por ;)"
      }
     }
    ],
@@ -793,6 +1042,88 @@
       ],
       "u": "m",
       "dica": "z máximo em m"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual é a pressão dinâmica do ar (\\(\\rho=1{,}204\\,\\mathrm{kg/m^3}\\)) a \\(20\\,\\mathrm{m/s}\\)? É o quanto a pressão sobe num ponto de estagnação.",
+     "r": "\\(\\tfrac12\\rho V^2=0{,}5\\times1{,}204\\times20^2\\approx241\\,\\mathrm{Pa}\\), só 0,24% da pressão atmosférica. Por isso manômetros de Pitot para ar precisam ser sensíveis.",
+     "gab": {
+      "t": "num",
+      "v": [
+       240.8
+      ],
+      "u": "Pa",
+      "dica": "pressão dinâmica em Pa"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Água escoa a \\(3{,}0\\,\\mathrm{m/s}\\) numa tubulação. Qual é a carga cinética, em metros \\((g=9{,}81\\,\\mathrm{m/s^2})\\)?",
+     "r": "\\(V^2/(2g)=3{,}0^2/(2\\times9{,}81)\\approx0{,}459\\,\\mathrm{m}\\). É a distância entre a linha de energia e a linha piezométrica nesse trecho.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.4587
+      ],
+      "u": "m",
+      "dica": "carga cinética em m"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Água (\\(\\rho=1000\\,\\mathrm{kg/m^3}\\)) sobe por uma tubulação que se reduz de \\(100\\,\\mathrm{mm}\\) para \\(50\\,\\mathrm{mm}\\). Na seção larga, a velocidade é \\(2{,}0\\,\\mathrm{m/s}\\) e a pressão manométrica é \\(150\\,\\mathrm{kPa}\\). A seção estreita fica \\(3{,}0\\,\\mathrm{m}\\) acima. Sem perdas, calcule a velocidade e a pressão manométrica na seção estreita \\((g=9{,}81\\,\\mathrm{m/s^2})\\).",
+     "r": "Continuidade: \\(V_2=2{,}0\\times(100/50)^2=8{,}0\\,\\mathrm{m/s}\\). Bernoulli: \\[p_2=p_1+\\tfrac12\\rho(V_1^2-V_2^2)-\\rho g\\,\\Delta z=150\\,000+500\\times(4-64)-1000\\times9{,}81\\times3{,}0\\approx90570\\,\\mathrm{Pa}\\] isto é, \\(90{,}6\\,\\mathrm{kPa}\\). Dos \\(59{,}4\\,\\mathrm{kPa}\\) de queda, \\(30\\,\\mathrm{kPa}\\) aceleraram a água e \\(29{,}4\\,\\mathrm{kPa}\\) a levantaram.",
+     "gab": {
+      "t": "num",
+      "v": [
+       8,
+       90.57
+      ],
+      "u": "m/s;kPa",
+      "dica": "V2 em m/s ; p2 em kPa (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma placa de orifício de \\(40\\,\\mathrm{mm}\\) está instalada num tubo de \\(80\\,\\mathrm{mm}\\) que conduz água (\\(\\rho=998{,}2\\,\\mathrm{kg/m^3}\\)). O diferencial de pressão medido é \\(25\\,\\mathrm{kPa}\\) e o coeficiente de descarga é \\(C_d=0{,}61\\). Qual é a vazão, em L/s?",
+     "r": "\\(\\beta=40/80=0{,}5\\), \\(1-\\beta^4=0{,}9375\\) e \\(A_2=\\pi(0{,}040)^2/4=1{,}257\\times 10^{-3}\\,\\mathrm{m^2}\\). \\[Q=C_dA_2\\sqrt{\\frac{2\\,\\Delta p}{\\rho\\,(1-\\beta^4)}}=0{,}61\\times1{,}257\\times 10^{-3}\\times\\sqrt{\\frac{50\\,000}{998{,}2\\times0{,}9375}}\\] A raiz vale \\(7{,}31\\,\\mathrm{m/s}\\), e \\(Q\\approx5{,}60\\times 10^{-3}\\,\\mathrm{m^3/s}=5{,}60\\,\\mathrm{L/s}\\). O \\(C_d\\) baixo reflete a contração do jato depois do orifício; num Venturi ele ficaria perto de 0,98.",
+     "gab": {
+      "t": "num",
+      "v": [
+       5.603
+      ],
+      "u": "L/s",
+      "dica": "vazão em L/s"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) O jato vertical de um chafariz deve subir \\(12\\,\\mathrm{m}\\) acima do bocal, que tem \\(20\\,\\mathrm{mm}\\) de diâmetro de saída e é alimentado por um tubo de \\(50\\,\\mathrm{mm}\\). Desprezando perdas, a resistência do ar e o desnível entre o manômetro e a saída, calcule a pressão manométrica no tubo logo antes do bocal (kPa), a vazão (L/s) e o diâmetro do jato a \\(6{,}0\\,\\mathrm{m}\\) de altura (mm). Use \\(\\rho=998{,}2\\,\\mathrm{kg/m^3}\\) e \\(g=9{,}81\\,\\mathrm{m/s^2}\\).",
+     "r": "No jato livre a pressão é a atmosférica, e a carga cinética da saída vira altura: \\(V_s=\\sqrt{2g\\times12}=15{,}34\\,\\mathrm{m/s}\\). Vazão: \\(Q=V_s\\,\\pi(0{,}020)^2/4=4{,}82\\times 10^{-3}\\,\\mathrm{m^3/s}=4{,}82\\,\\mathrm{L/s}\\). No tubo, \\(V_t=V_s\\,(20/50)^2=2{,}455\\,\\mathrm{m/s}\\), e Bernoulli entre o tubo e a saída dá \\(p_t=\\tfrac12\\rho(V_s^2-V_t^2)\\approx114{,}5\\,\\mathrm{kPa}\\). A \\(6{,}0\\,\\mathrm{m}\\): \\(V=\\sqrt{V_s^2-2g\\times6{,}0}=10{,}85\\,\\mathrm{m/s}\\). A vazão é a mesma, então a área cresce: \\(d=20\\sqrt{V_s/V}=20\\sqrt{1{,}414}\\approx23{,}8\\,\\mathrm{mm}\\). O jato engrossa ao subir.",
+     "gab": {
+      "t": "num",
+      "v": [
+       114.5,
+       4.82,
+       23.78
+      ],
+      "u": "kPa;L/s;mm",
+      "dica": "p ; Q ; d (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Água a \\(20\\,^\\circ\\mathrm{C}\\) (\\(\\rho=998{,}2\\,\\mathrm{kg/m^3}\\), \\(p_v=2{,}34\\,\\mathrm{kPa}\\)) escoa num Venturi horizontal com entrada de \\(100\\,\\mathrm{mm}\\) e garganta de \\(40\\,\\mathrm{mm}\\). A pressão absoluta na entrada é mantida em \\(180\\,\\mathrm{kPa}\\). Sem perdas, qual é a velocidade na garganta no limiar da cavitação e a vazão máxima correspondente, em L/s?",
+     "r": "A cavitação começa quando a pressão absoluta na garganta cai até \\(p_v\\). Bernoulli com continuidade, \\(V_1=V_2\\beta^2\\) e \\(\\beta=0{,}4\\): \\[p_1-p_v=\\tfrac12\\rho V_2^2\\,(1-\\beta^4)\\Rightarrow V_2=\\sqrt{\\frac{2\\times(180\\,000-2340)}{998{,}2\\times0{,}9744}}\\approx19{,}11\\,\\mathrm{m/s}\\] Vazão: \\(Q=V_2\\,\\pi(0{,}040)^2/4\\approx2{,}40\\times 10^{-2}\\,\\mathrm{m^3/s}=24{,}0\\,\\mathrm{L/s}\\). A conta exige pressão absoluta: com a manométrica, a pressão de vapor seria negativa. Acima dessa vazão formam-se bolhas de vapor na garganta, que implodem no difusor.",
+     "gab": {
+      "t": "num",
+      "v": [
+       19.11,
+       24.02
+      ],
+      "u": "m/s;L/s",
+      "dica": "V na garganta ; Q em L/s (sep. por ;)"
      }
     }
    ],
@@ -1025,6 +1356,90 @@
       "u": "N",
       "dica": "força nos parafusos em N"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um motor de foguete expele \\(250\\,\\mathrm{kg/s}\\) de gases a \\(2800\\,\\mathrm{m/s}\\), com o bocal adaptado (pressão de saída igual à ambiente). Qual é o empuxo, em kN?",
+     "r": "Sem ar de entrada e sem termo de pressão: \\(F=\\dot mV_e=250\\times2800=700\\,000\\,\\mathrm{N}=700\\,\\mathrm{kN}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       700
+      ],
+      "u": "kN",
+      "dica": "empuxo em kN"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um óleo escoa em regime laminar num tubo, com \\(\\dot m=0{,}50\\,\\mathrm{kg/s}\\) e velocidade média de \\(0{,}80\\,\\mathrm{m/s}\\). Qual é o fluxo real de quantidade de movimento na seção, lembrando que no laminar \\(\\beta=4/3\\)?",
+     "r": "\\(\\beta\\,\\dot mV=\\tfrac43\\times0{,}50\\times0{,}80\\approx0{,}533\\,\\mathrm{N}\\), um terço a mais que o valor com perfil uniforme (\\(0{,}40\\,\\mathrm{N}\\)). O perfil parabólico concentra momento no centro do tubo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.5333
+      ],
+      "u": "N",
+      "dica": "fluxo de QM em N"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Numa turbina Pelton, um jato de \\(20\\,\\mathrm{kg/s}\\) a \\(40\\,\\mathrm{m/s}\\) atinge conchas que se movem a \\(15\\,\\mathrm{m/s}\\) e desviam a água de \\(165^\\circ\\), sem perda de velocidade relativa. Como a roda tem muitas conchas, toda a vazão do jato trabalha. Calcule a força tangencial na roda, a potência (kW) e a fração da potência do jato que é aproveitada (%).",
+     "r": "No referencial da concha, a água chega e sai com \\(W=V-U=25\\,\\mathrm{m/s}\\). Balanço de quantidade de movimento na direção do jato: \\(F=\\dot m\\,W\\,(1-\\cos\\theta)=20\\times25\\times(1-\\cos165^\\circ)=500\\times1{,}9659\\approx983\\,\\mathrm{N}\\). Potência: \\(P=FU\\approx14{,}74\\,\\mathrm{kW}\\). O jato traz \\(\\tfrac12\\dot mV^2=16{,}0\\,\\mathrm{kW}\\), então o aproveitamento é \\(92{,}2\\%\\). Com \\(U=V/2=20\\,\\mathrm{m/s}\\) chegaria a \\(98{,}3\\%\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       982.96,
+       14.74,
+       92.15
+      ],
+      "u": "N;kW;%",
+      "dica": "F ; P em kW ; fração em % (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "O rotor de uma bomba centrífuga gira a \\(1750\\,\\mathrm{rpm}\\) e bombeia \\(30\\,\\mathrm{L/s}\\) de água (\\(\\rho=998{,}2\\,\\mathrm{kg/m^3}\\)). A água entra sem componente tangencial e sai no raio \\(r_2=0{,}15\\,\\mathrm{m}\\) com velocidade tangencial de \\(18\\,\\mathrm{m/s}\\). Calcule o torque no eixo e a potência ideal (kW).",
+     "r": "Momento angular num VC que envolve o rotor: \\(T=\\dot m\\,(r_2V_{t2}-r_1V_{t1})\\), com \\(V_{t1}=0\\). \\(\\dot m=998{,}2\\times0{,}030=29{,}95\\,\\mathrm{kg/s}\\), então \\(T=29{,}95\\times0{,}15\\times18\\approx80{,}9\\,\\mathrm{N\\cdot m}\\). Com \\(\\omega=1750\\times2\\pi/60=183{,}3\\,\\mathrm{rad/s}\\): \\(P=T\\omega\\approx14{,}82\\,\\mathrm{kW}\\). Em carga, isso equivale a \\(P/(\\rho gQ)\\approx50{,}4\\,\\mathrm{m}\\) de coluna de água (ideal).",
+     "gab": {
+      "t": "num",
+      "v": [
+       80.85,
+       14.82
+      ],
+      "u": "N·m;kW",
+      "dica": "torque ; potência em kW (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma curva redutora de \\(180^\\circ\\), no plano horizontal, recebe \\(40\\,\\mathrm{L/s}\\) de água (\\(\\rho=998{,}2\\,\\mathrm{kg/m^3}\\)) por uma seção de \\(150\\,\\mathrm{mm}\\), a \\(250\\,\\mathrm{kPa}\\) manométricos, e a devolve no sentido oposto por uma seção de \\(75\\,\\mathrm{mm}\\). Sem perdas, calcule a pressão manométrica na saída (kPa) e o módulo da força que a água exerce sobre a curva (N).",
+     "r": "Velocidades: \\(V_1=0{,}040/1{,}767\\times 10^{-2}=2{,}264\\,\\mathrm{m/s}\\) e \\(V_2=0{,}040/4{,}418\\times 10^{-3}=9{,}054\\,\\mathrm{m/s}\\). Bernoulli: \\(p_2=p_1+\\tfrac12\\rho(V_1^2-V_2^2)\\approx211{,}6\\,\\mathrm{kPa}\\). VC em torno da água na curva, com x no sentido da entrada; a saída tem velocidade \\(-V_2\\), e as duas forças de pressão empurram o fluido em \\(+x\\): \\[R_x+p_1A_1+p_2A_2=\\dot m\\,(-V_2-V_1)\\] Com \\(\\dot m=39{,}93\\,\\mathrm{kg/s}\\), \\(p_1A_1=4418\\,\\mathrm{N}\\) e \\(p_2A_2=935\\,\\mathrm{N}\\): \\(R_x=-452-4418-935\\approx-5805\\,\\mathrm{N}\\). Essa é a força da curva sobre a água; a da água sobre a curva é \\(5805\\,\\mathrm{N}\\), no sentido da entrada. As pressões respondem por mais de 90% do total, e num retorno de \\(180^\\circ\\) todas as parcelas se somam.",
+     "gab": {
+      "t": "num",
+      "v": [
+       211.6,
+       5804.8
+      ],
+      "u": "kPa;N",
+      "dica": "p2 em kPa ; força em N (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um motor de foguete expele \\(120\\,\\mathrm{kg/s}\\) a \\(2600\\,\\mathrm{m/s}\\) por um bocal com área de saída de \\(0{,}50\\,\\mathrm{m^2}\\), onde a pressão dos gases é \\(70\\,\\mathrm{kPa}\\). Calcule o empuxo ao nível do mar (\\(p_a=101{,}3\\,\\mathrm{kPa}\\)) e no vácuo, em kN. Depois, usando a velocidade de exaustão efetiva no vácuo (empuxo dividido pela vazão mássica), calcule o \\(\\Delta v\\) de um estágio com razão de massas \\(m_0/m_f=4\\), em km/s.",
+     "r": "\\(F=\\dot mV_e+(p_e-p_a)A_e\\). Parcela de momento: \\(120\\times2600=312\\,\\mathrm{kN}\\). Nível do mar: \\((70-101{,}3)\\times0{,}50=-15{,}65\\,\\mathrm{kN}\\), então \\(F\\approx296{,}4\\,\\mathrm{kN}\\) (bocal superexpandido: a pressão ambiente maior que a de saída rouba empuxo). Vácuo: \\(312+70\\times0{,}50=347\\,\\mathrm{kN}\\). Velocidade efetiva: \\(c=F/\\dot m=347000/120\\approx2892\\,\\mathrm{m/s}\\). Tsiolkovsky: \\(\\Delta v=c\\ln4\\approx4{,}01\\,\\mathrm{km/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       296.4,
+       347,
+       4.009
+      ],
+      "u": "kN;kN;km/s",
+      "dica": "F mar ; F vácuo ; Δv (sep. por ;)"
+     }
     }
    ],
    "questoes": [
@@ -1244,6 +1659,88 @@
      "r": "\\(n=5\\), \\(k=3\\), 2 grupos. Com \\(\\rho\\), \\(\\omega\\), \\(D\\) repetidas: \\(C_Q=Q/(\\omega D^3)\\) e \\(C_P=P/(\\rho\\omega^3D^5)\\). Então \\(C_P=\\phi(C_Q)\\). Para \\(C_Q\\) fixo (pontos homólogos), \\(P\\propto\\rho\\omega^3D^5\\): dobrar a rotação multiplica a potência por 8. São as leis de afinidade de bombas.",
      "gab": {
       "t": "aberta"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Num canal, a água escoa a \\(3{,}0\\,\\mathrm{m/s}\\) com \\(0{,}50\\,\\mathrm{m}\\) de profundidade. Calcule o número de Froude, usando a profundidade como comprimento característico \\((g=9{,}81\\,\\mathrm{m/s^2})\\).",
+     "r": "\\(\\mathrm{Fr}=V/\\sqrt{gL}=3{,}0/\\sqrt{9{,}81\\times0{,}50}\\approx1{,}35\\). Como \\(\\mathrm{Fr}\\gt1\\), a água corre mais rápido que as ondas de superfície: uma perturbação não consegue subir a corrente.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.355
+      ],
+      "u": "",
+      "dica": "número de Froude"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "A potência P de um ventilador depende do diâmetro D, da rotação \\(\\omega\\), da vazão Q, da massa específica \\(\\rho\\) e da viscosidade \\(\\mu\\). Pelo teorema \\(\\Pi\\), quantos grupos adimensionais descrevem o problema?",
+     "r": "São \\(n=6\\) variáveis (P, D, \\(\\omega\\), Q, \\(\\rho\\), \\(\\mu\\)) e \\(k=3\\) dimensões primárias (M, L, T). Número de grupos: \\(n-k=3\\). Por exemplo, um coeficiente de potência, um coeficiente de vazão e um número de Reynolds.",
+     "gab": {
+      "t": "num",
+      "v": [
+       3
+      ],
+      "u": "",
+      "dica": "número de grupos (inteiro)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma válvula de \\(0{,}40\\,\\mathrm{m}\\) vai operar com óleo (\\(\\nu=4{,}0\\times10^{-5}\\,\\mathrm{m^2/s}\\), \\(\\rho=880\\,\\mathrm{kg/m^3}\\)) a \\(2{,}0\\,\\mathrm{m/s}\\). Um modelo em escala \\(1\\!:\\!4\\) é ensaiado com água (\\(\\nu=1{,}004\\times10^{-6}\\,\\mathrm{m^2/s}\\), \\(\\rho=998{,}2\\,\\mathrm{kg/m^3}\\)). Que velocidade o modelo precisa ter para igualar Reynolds? Se a queda de pressão medida no modelo for \\(150\\,\\mathrm{Pa}\\), qual será a do protótipo, em kPa?",
+     "r": "Reynolds igual: \\(V_mL_m/\\nu_m=V_pL_p/\\nu_p\\Rightarrow V_m=V_p\\,(L_p/L_m)(\\nu_m/\\nu_p)=2{,}0\\times4\\times(1{,}004\\times10^{-6}/4{,}0\\times10^{-5})\\approx0{,}201\\,\\mathrm{m/s}\\). Com Re igual, o número de Euler também é: \\(\\Delta p/(\\rho V^2)\\) coincide. \\[\\Delta p_p=\\Delta p_m\\,\\frac{\\rho_p}{\\rho_m}\\left(\\frac{V_p}{V_m}\\right)^2=150\\times\\frac{880}{998{,}2}\\times99{,}2\\approx13119\\,\\mathrm{Pa}\\approx13{,}1\\,\\mathrm{kPa}\\] A água, menos viscosa, permite ensaiar devagar um modelo menor.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.2008,
+       13.12
+      ],
+      "u": "m/s;kPa",
+      "dica": "V do modelo ; Δp em kPa (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "O vertedouro de uma barragem, projetado para \\(2000\\,\\mathrm{m^3/s}\\), é ensaiado em modelo \\(1\\!:\\!40\\) com semelhança de Froude. Que vazão deve passar no modelo (L/s)? Uma cheia que dura \\(1{,}0\\,\\mathrm{h}\\) no protótipo corresponde a quantos minutos no modelo?",
+     "r": "Com Fr igual, \\(V\\propto\\sqrt L\\). Vazão: \\(Q=VA\\propto L^{1/2}L^2=L^{5/2}\\), então \\(Q_m=2000/40^{2{,}5}=2000/10119\\approx0{,}1976\\,\\mathrm{m^3/s}=198\\,\\mathrm{L/s}\\). Tempo: \\(t=L/V\\propto L^{1/2}\\), então \\(t_m=60/\\sqrt{40}\\approx9{,}5\\,\\mathrm{min}\\). No modelo tudo acontece mais depressa.",
+     "gab": {
+      "t": "num",
+      "v": [
+       197.6,
+       9.487
+      ],
+      "u": "L/s;min",
+      "dica": "Q em L/s ; t em min (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) O raio R da onda de choque de uma explosão muito intensa depende apenas da energia liberada E, da massa específica do ar \\(\\rho\\) e do tempo t. Por análise dimensional, R é proporcional a \\(E^{a}\\rho^{b}t^{c}\\), com constante adimensional próxima de 1. Ache os expoentes e estime a energia de uma explosão cuja frente tinha \\(R=140\\,\\mathrm{m}\\) em \\(t=0{,}025\\,\\mathrm{s}\\), com \\(\\rho=1{,}2\\,\\mathrm{kg/m^3}\\). Responda em quilotons de TNT (\\(1\\,\\mathrm{kt}=4{,}184\\times10^{12}\\,\\mathrm{J}\\)).",
+     "r": "Dimensões: \\([E]=ML^2T^{-2}\\), \\([\\rho]=ML^{-3}\\), \\([t]=T\\). Impondo \\([R]=L\\): massa \\(a+b=0\\); comprimento \\(2a-3b=1\\); tempo \\(-2a+c=0\\). Solução: \\(a=1/5\\), \\(b=-1/5\\), \\(c=2/5\\). São 4 variáveis e 3 dimensões, logo um único grupo: \\(R^5\\rho/(Et^2)\\) é constante. \\[E\\approx\\frac{\\rho R^5}{t^2}=\\frac{1{,}2\\times140^5}{0{,}025^2}\\approx1{,}03\\times 10^{14}\\,\\mathrm{J}\\approx24{,}7\\,\\mathrm{kt}\\] Foi assim que G. I. Taylor estimou, a partir de fotos publicadas, a energia do primeiro teste nuclear. A mesma lei descreve a expansão de remanescentes de supernova.",
+     "gab": {
+      "t": "num",
+      "v": [
+       24.68
+      ],
+      "u": "kt",
+      "dica": "energia em kt"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um navio de \\(200\\,\\mathrm{m}\\) deve navegar a \\(12\\,\\mathrm{m/s}\\). Um modelo \\(1\\!:\\!50\\), com área molhada de \\(2{,}4\\,\\mathrm{m^2}\\), é rebocado com Froude igual na mesma água (\\(\\rho=998{,}2\\,\\mathrm{kg/m^3}\\), \\(\\nu=1{,}004\\times10^{-6}\\,\\mathrm{m^2/s}\\)) e apresenta resistência total de \\(16\\,\\mathrm{N}\\). Aplique a semelhança incompleta: estime o atrito por \\(C_f=0{,}074/\\mathrm{Re}_L^{1/5}\\) em cada escala e escale só a parcela de ondas. Calcule a resistência de ondas do modelo (N), a resistência total do navio (kN) e a potência de reboque (MW).",
+     "r": "Modelo: \\(L_m=4{,}0\\,\\mathrm{m}\\) e \\(V_m=12/\\sqrt{50}=1{,}697\\,\\mathrm{m/s}\\). \\(\\mathrm{Re}_m=6{,}76\\times 10^{6}\\), \\(C_f=0{,}00319\\) e atrito \\(C_f\\tfrac12\\rho V_m^2S_m\\approx10{,}99\\,\\mathrm{N}\\). Ondas no modelo: \\(16-10{,}99=5{,}01\\,\\mathrm{N}\\). Com Fr igual e mesma água, a força de ondas escala com \\(\\lambda^3\\): \\(5{,}01\\times50^3\\approx626\\,\\mathrm{kN}\\). Navio: \\(\\mathrm{Re}_p=2{,}39\\times 10^{9}\\), \\(C_f=0{,}000985\\), área molhada \\(2{,}4\\times50^2=6000\\,\\mathrm{m^2}\\) e atrito \\(\\approx425\\,\\mathrm{kN}\\). Total: \\(1051\\,\\mathrm{kN}\\). Potência: \\(FV\\approx12{,}6\\,\\mathrm{MW}\\). Escalar os \\(16\\,\\mathrm{N}\\) inteiros por \\(\\lambda^3\\) daria \\(2000\\,\\mathrm{kN}\\), quase o dobro: o modelo, com Re baixo, tem atrito proporcionalmente maior.",
+     "gab": {
+      "t": "num",
+      "v": [
+       5.009,
+       1051.04,
+       12.61
+      ],
+      "u": "N;kN;MW",
+      "dica": "ondas modelo ; total navio ; potência (sep. por ;)"
      }
     }
    ],
@@ -1471,6 +1968,88 @@
       ],
       "u": "L/s",
       "dica": "vazão em L/s"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Num tubo de \\(10\\,\\mathrm{mm}\\), o escoamento é laminar com \\(\\mathrm{Re}=1200\\). Estime o comprimento de entrada até o perfil ficar plenamente desenvolvido.",
+     "r": "No laminar, \\(L_e\\approx0{,}05\\,\\mathrm{Re}\\,D=0{,}05\\times1200\\times0{,}010=0{,}60\\,\\mathrm{m}\\), ou 60 diâmetros. Só depois desse trecho valem Hagen-Poiseuille e \\(f=64/\\mathrm{Re}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.6
+      ],
+      "u": "m",
+      "dica": "comprimento em m"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma linha em que a água escoa a \\(2{,}0\\,\\mathrm{m/s}\\) tem uma entrada de borda viva (\\(K=0{,}5\\)), dois cotovelos de \\(90^\\circ\\) (\\(K=0{,}9\\) cada), uma válvula globo aberta (\\(K=10\\)) e a saída para um reservatório (\\(K=1{,}0\\)). Qual é a soma das perdas localizadas, em metros \\((g=9{,}81\\,\\mathrm{m/s^2})\\)?",
+     "r": "\\(\\sum K=0{,}5+2\\times0{,}9+10+1{,}0=13{,}3\\). \\(h_m=\\sum K\\,V^2/(2g)=13{,}3\\times2{,}0^2/(2\\times9{,}81)\\approx2{,}71\\,\\mathrm{m}\\). A válvula globo sozinha responde por três quartos da perda.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.712
+      ],
+      "u": "m",
+      "dica": "perda em m"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Num viscosímetro capilar, um líquido de \\(\\rho=1050\\,\\mathrm{kg/m^3}\\) escoa por um tubo de \\(2{,}0\\,\\mathrm{mm}\\) de diâmetro e \\(0{,}50\\,\\mathrm{m}\\) de comprimento sob uma diferença de pressão de \\(4{,}0\\,\\mathrm{kPa}\\), e a vazão medida é \\(1{,}0\\,\\mathrm{mL/s}\\). Calcule a viscosidade (em mPa·s) e o número de Reynolds, para conferir a hipótese de escoamento laminar.",
+     "r": "Hagen-Poiseuille invertida: \\[\\mu=\\frac{\\pi R^4\\,\\Delta p}{8QL}=\\frac{\\pi\\,(1{,}0\\times10^{-3})^4\\times4000}{8\\times1{,}0\\times10^{-6}\\times0{,}50}\\approx3{,}14\\times 10^{-3}\\,\\mathrm{Pa\\cdot s}=3{,}14\\,\\mathrm{mPa\\cdot s}\\] cerca de três vezes a da água, valor típico do sangue em cisalhamento alto. Conferência: \\(V=Q/A=0{,}318\\,\\mathrm{m/s}\\) e \\(\\mathrm{Re}=\\rho VD/\\mu\\approx213\\), bem abaixo de 2300. A fórmula vale.",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.142,
+       212.8
+      ],
+      "u": "mPa·s;",
+      "dica": "μ em mPa·s ; Re (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Num tubo de \\(0{,}20\\,\\mathrm{m}\\) de diâmetro com escoamento turbulento, um Pitot no eixo mede \\(u_{\\max}=3{,}0\\,\\mathrm{m/s}\\). Admitindo o perfil de potência \\(u/u_{\\max}=(1-r/R)^{1/7}\\), para o qual a integração na seção dá \\(V/u_{\\max}=2n^2/[(n+1)(2n+1)]\\) com \\(n=7\\), calcule a velocidade média e a vazão (L/s).",
+     "r": "\\(V/u_{\\max}=2\\times49/(8\\times15)=98/120\\approx0{,}817\\), o \\(0{,}82\\) da aula. \\(V=0{,}817\\times3{,}0\\approx2{,}45\\,\\mathrm{m/s}\\). \\(Q=V\\,\\pi(0{,}20)^2/4\\approx0{,}0770\\,\\mathrm{m^3/s}=77\\,\\mathrm{L/s}\\). Num escoamento laminar, o mesmo Pitot indicaria só \\(V=0{,}5\\,u_{\\max}\\): o perfil turbulento é bem mais cheio.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.45,
+       76.97
+      ],
+      "u": "m/s;L/s",
+      "dica": "V em m/s ; Q em L/s (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma adutora de aço comercial (\\(\\varepsilon=0{,}045\\,\\mathrm{mm}\\)) com \\(300\\,\\mathrm{m}\\) deve conduzir \\(50\\,\\mathrm{L/s}\\) de água a \\(20\\,^\\circ\\mathrm{C}\\) (\\(\\nu=1{,}004\\times10^{-6}\\,\\mathrm{m^2/s}\\)) com perda de carga de no máximo \\(8{,}0\\,\\mathrm{m}\\). Qual é o diâmetro interno mínimo, em mm? (Problema do tipo 3; use Colebrook e \\(g=9{,}81\\,\\mathrm{m/s^2}\\).)",
+     "r": "Com \\(V=4Q/(\\pi D^2)\\) em Darcy-Weisbach: \\(h_f=8fLQ^2/(\\pi^2gD^5)\\), logo \\(D=\\left[8fLQ^2/(\\pi^2gh_f)\\right]^{1/5}\\). Como f depende de D, itera-se. Chute \\(f=0{,}020\\): \\(D=0{,}1730\\,\\mathrm{m}\\), \\(\\mathrm{Re}=4Q/(\\pi D\\nu)=3{,}67\\times 10^{5}\\), \\(\\varepsilon/D=2{,}6\\times 10^{-4}\\), Colebrook dá \\(f=0{,}0164\\). Segunda volta: \\(D=0{,}1662\\,\\mathrm{m}\\) e \\(f=0{,}0164\\). Converge em \\(f\\approx0{,}0164\\) e \\(D\\approx0{,}1663\\,\\mathrm{m}=166\\,\\mathrm{mm}\\), com \\(V=2{,}30\\,\\mathrm{m/s}\\). Na prática, escolhe-se o diâmetro comercial imediatamente acima. Como \\(D\\propto f^{1/5}\\), um erro de 10% em f muda D em só 2%: por isso a iteração fecha tão rápido.",
+     "gab": {
+      "t": "num",
+      "v": [
+       166.3
+      ],
+      "u": "mm",
+      "dica": "diâmetro em mm"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma vazão de \\(60\\,\\mathrm{L/s}\\) de água se divide em dois tubos em paralelo, ambos com \\(200\\,\\mathrm{m}\\): o tubo A tem \\(100\\,\\mathrm{mm}\\) e o B, \\(150\\,\\mathrm{mm}\\). Admita \\(f=0{,}020\\) nos dois (regime totalmente rugoso) e despreze perdas localizadas. Calcule a vazão em cada tubo (L/s) e a perda de carga entre os nós (m), com \\(g=9{,}81\\,\\mathrm{m/s^2}\\).",
+     "r": "Em paralelo, a perda de carga é a mesma nos dois ramos, e as vazões se somam. De \\(h_f=8fLQ^2/(\\pi^2gD^5)\\) com f e L iguais: \\(Q\\propto D^{5/2}\\). \\[\\frac{Q_A}{Q_B}=\\left(\\frac{100}{150}\\right)^{5/2}=0{,}3629\\] Com \\(Q_A+Q_B=60\\): \\(Q_A=60\\times0{,}3629/1{,}3629\\approx16{,}0\\,\\mathrm{L/s}\\) e \\(Q_B\\approx44{,}0\\,\\mathrm{L/s}\\). Perda pelo ramo A: \\(V_A=2{,}034\\,\\mathrm{m/s}\\) e \\(h_f=0{,}020\\times(200/0{,}100)\\times V_A^2/(2g)\\approx8{,}44\\,\\mathrm{m}\\). O ramo B confere: \\(V_B=2{,}491\\,\\mathrm{m/s}\\) dá \\(8{,}44\\,\\mathrm{m}\\). O tubo 50% mais largo leva quase três vezes mais água.",
+     "gab": {
+      "t": "num",
+      "v": [
+       15.98,
+       44.02,
+       8.435
+      ],
+      "u": "L/s;L/s;m",
+      "dica": "Q_A ; Q_B ; h_f (sep. por ;)"
      }
     }
    ],
@@ -1701,6 +2280,89 @@
       ],
       "u": "",
       "dica": "δ em m e arrasto em N, com ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Pela teoria de perfis finos, qual é o coeficiente de sustentação de um perfil simétrico a \\(4^\\circ\\) de ângulo de ataque?",
+     "r": "\\(C_L\\approx2\\pi\\alpha\\), com \\(\\alpha\\) em radianos: \\(4^\\circ=0{,}0698\\,\\mathrm{rad}\\) e \\(C_L\\approx2\\pi\\times0{,}0698\\approx0{,}44\\). Usar o ângulo em graus é o erro mais comum.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.4386
+      ],
+      "u": "",
+      "dica": "C_L"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Ar (\\(\\nu=1{,}5\\times10^{-5}\\,\\mathrm{m^2/s}\\)) escoa a \\(20\\,\\mathrm{m/s}\\) sobre uma placa plana lisa. A que distância do bordo de ataque a camada limite deixa de ser laminar, tomando \\(\\mathrm{Re}_x=5\\times10^{5}\\) como critério de transição?",
+     "r": "\\(x=\\mathrm{Re}_x\\,\\nu/U_\\infty=5\\times10^{5}\\times1{,}5\\times10^{-5}/20=0{,}375\\,\\mathrm{m}\\). Dobrar a velocidade traz a transição para a metade dessa distância.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.375
+      ],
+      "u": "m",
+      "dica": "distância em m"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um jato de \\(60\\,000\\,\\mathrm{kg}\\), com asa de \\(125\\,\\mathrm{m^2}\\), voa nivelado a \\(230\\,\\mathrm{m/s}\\) numa altitude em que \\(\\rho=0{,}38\\,\\mathrm{kg/m^3}\\) \\((g=9{,}81\\,\\mathrm{m/s^2})\\). Que coeficiente de sustentação a asa precisa ter? Pela estimativa de perfil fino, a que ângulo de ataque isso corresponde, em graus?",
+     "r": "Voo nivelado: sustentação igual ao peso. \\(C_L=2mg/(\\rho V^2A)=2\\times60\\,000\\times9{,}81/(0{,}38\\times230^2\\times125)\\approx0{,}468\\). Com \\(C_L\\approx2\\pi\\alpha\\): \\(\\alpha=0{,}468/(2\\pi)=0{,}0746\\,\\mathrm{rad}\\approx4{,}3^\\circ\\). É só uma estimativa: asas reais têm arqueamento, envergadura finita e efeitos de compressibilidade.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.4685,
+       4.272
+      ],
+      "u": ";°",
+      "dica": "C_L ; ângulo em graus (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma pedra de granizo esférica de \\(3{,}0\\,\\mathrm{cm}\\) de diâmetro (\\(\\rho=900\\,\\mathrm{kg/m^3}\\)) cai no ar (\\(\\rho=1{,}204\\,\\mathrm{kg/m^3}\\), \\(\\nu=1{,}5\\times10^{-5}\\,\\mathrm{m^2/s}\\)). Com \\(C_D=0{,}47\\) e desprezando o empuxo, estime a velocidade terminal e confira o número de Reynolds \\((g=9{,}81\\,\\mathrm{m/s^2})\\).",
+     "r": "Peso igual ao arrasto: \\(\\rho_s g\\,\\pi D^3/6=C_D\\,\\tfrac12\\rho V^2\\,\\pi D^2/4\\), logo \\[V=\\sqrt{\\frac{4gD\\rho_s}{3C_D\\rho}}=\\sqrt{\\frac{4\\times9{,}81\\times0{,}030\\times900}{3\\times0{,}47\\times1{,}204}}\\approx25{,}0\\,\\mathrm{m/s}\\] cerca de \\(90\\,\\mathrm{km/h}\\). \\(\\mathrm{Re}=VD/\\nu\\approx5{,}0\\times 10^{4}\\): muito acima do regime de Stokes e abaixo da crise do arrasto (\\(3\\times10^{5}\\)), faixa em que \\(C_D\\approx0{,}47\\) vale.",
+     "gab": {
+      "t": "num",
+      "v": [
+       24.98,
+       49963.6
+      ],
+      "u": "m/s;",
+      "dica": "V em m/s ; Re (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma placa lisa de \\(2{,}0\\,\\mathrm{m}\\) de comprimento e \\(1{,}0\\,\\mathrm{m}\\) de largura está alinhada com ar a \\(15\\,\\mathrm{m/s}\\) (\\(\\rho=1{,}204\\,\\mathrm{kg/m^3}\\), \\(\\nu=1{,}5\\times10^{-5}\\,\\mathrm{m^2/s}\\)). A camada limite é laminar até \\(\\mathrm{Re}_x=5\\times10^{5}\\) e turbulenta dali em diante. Calcule a posição da transição e o arrasto de atrito em uma face, admitindo que o trecho turbulento se comporta como se a camada turbulenta tivesse começado no bordo de ataque.",
+     "r": "Transição: \\(x_t=5\\times10^{5}\\times1{,}5\\times10^{-5}/15=0{,}50\\,\\mathrm{m}\\); \\(\\mathrm{Re}_L=15\\times2{,}0/1{,}5\\times10^{-5}=2{,}0\\times 10^{6}\\). Monte o arrasto por partes, com \\(q=\\tfrac12\\rho U_\\infty^2=135{,}4\\,\\mathrm{Pa}\\): turbulento na placa inteira, menos o turbulento do trecho inicial, mais o laminar desse trecho. Turbulento em L: \\(C_f=0{,}074/\\mathrm{Re}_L^{1/5}=0{,}00406\\), força \\(1{,}101\\,\\mathrm{N}\\). Trecho até \\(x_t\\): turbulento \\(0{,}074/(5\\times10^{5})^{1/5}=0{,}00536\\), força \\(0{,}363\\,\\mathrm{N}\\); laminar \\(1{,}328/\\sqrt{5\\times10^{5}}=0{,}00188\\), força \\(0{,}127\\,\\mathrm{N}\\). Total: \\(1{,}101-0{,}363+0{,}127\\approx0{,}865\\,\\mathrm{N}\\). Equivale a \\(C_f=0{,}074/\\mathrm{Re}_L^{1/5}-1743/\\mathrm{Re}_L=0{,}00319\\). O quarto laminar da placa corta o arrasto em cerca de \\(21\\%\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.5,
+       0.8651
+      ],
+      "u": "m;N",
+      "dica": "x da transição ; arrasto em N (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um planador de \\(400\\,\\mathrm{kg}\\) tem asa de \\(12\\,\\mathrm{m^2}\\) e \\(18\\,\\mathrm{m}\\) de envergadura, coeficiente de arrasto parasita \\(C_{D,0}=0{,}012\\) e fator de eficiência \\(e=0{,}90\\). Ele voa a \\(30\\,\\mathrm{m/s}\\) em ar de \\(\\rho=1{,}1\\,\\mathrm{kg/m^3}\\) \\((g=9{,}81\\,\\mathrm{m/s^2})\\). Tomando a sustentação igual ao peso (ângulo de planeio pequeno), calcule o coeficiente de sustentação, o arrasto total (N) e a razão de planeio L/D.",
+     "r": "Pressão dinâmica: \\(q=\\tfrac12\\rho V^2=495\\,\\mathrm{Pa}\\). \\(C_L=mg/(qA)=3924/(495\\times12)\\approx0{,}661\\). Alongamento: \\(\\mathrm{AR}=b^2/A=18^2/12=27\\). Arrasto induzido: \\(C_{D,i}=C_L^2/(\\pi e\\,\\mathrm{AR})=0{,}4364/76{,}34\\approx0{,}00572\\). Total: \\(C_D=0{,}012+0{,}00572=0{,}01772\\) e \\(F_D=C_D\\,qA\\approx105\\,\\mathrm{N}\\). Razão de planeio: \\(L/D=C_L/C_D\\approx37{,}3\\). O planador avança cerca de \\(37\\,\\mathrm{m}\\) para cada metro que desce, afundando a \\(V/(L/D)\\approx0{,}80\\,\\mathrm{m/s}\\). Qualquer térmica mais forte que isso o faz subir.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.6606,
+       105.2,
+       37.29
+      ],
+      "u": ";N;",
+      "dica": "C_L ; arrasto em N ; L/D (sep. por ;)"
      }
     }
    ],

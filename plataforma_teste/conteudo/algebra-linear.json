@@ -137,6 +137,90 @@
       "u": "",
       "dica": "a e b, separados por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule o produto \\(AB\\) para \\(A=\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}\\) e \\(B=\\begin{bmatrix}0&1\\\\-1&2\\end{bmatrix}\\).",
+     "r": "Linha de \\(A\\) vezes coluna de \\(B\\): \\((1\\cdot0+2\\cdot(-1),\\ 1\\cdot1+2\\cdot2)=(-2,\\,5)\\) e \\((3\\cdot0+4\\cdot(-1),\\ 3\\cdot1+4\\cdot2)=(-4,\\,11)\\). \\(AB=\\begin{bmatrix}-2&5\\\\-4&11\\end{bmatrix}\\). Trocando a ordem, \\(BA=\\begin{bmatrix}3&4\\\\5&6\\end{bmatrix}\\): o produto não comuta.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -2,
+       5,
+       -4,
+       11
+      ],
+      "u": "",
+      "dica": "entradas de AB, por linhas; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual é o posto de \\(A=\\begin{bmatrix}1&2&3\\\\2&4&6\\\\1&0&1\\end{bmatrix}\\)?",
+     "r": "\\(L_2=2L_1\\), então \\(L_2-2L_1\\) zera. \\(L_3-L_1=(0,-2,-2)\\) não é nula. Sobram 2 pivôs: posto 2.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2
+      ],
+      "u": "",
+      "dica": "posto"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Balanceie a combustão do propano, \\(\\mathrm{C_3H_8}+b\\,\\mathrm{O_2}\\to c\\,\\mathrm{CO_2}+d\\,\\mathrm{H_2O}\\), montando o sistema linear (um átomo por equação). Dê \\(b\\), \\(c\\) e \\(d\\).",
+     "r": "Carbono: \\(3=c\\). Hidrogênio: \\(8=2d\\Rightarrow d=4\\). Oxigênio: \\(2b=2c+d=6+4=10\\Rightarrow b=5\\). Reação: \\(\\mathrm{C_3H_8}+5\\,\\mathrm{O_2}\\to3\\,\\mathrm{CO_2}+4\\,\\mathrm{H_2O}\\). Fixar o coeficiente do propano em 1 é escolher o valor da variável livre do sistema homogêneo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       3,
+       4
+      ],
+      "u": "",
+      "dica": "b; c; d"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Escalonando \\([A\\,|\\,I]\\), ache a inversa de \\(A=\\begin{bmatrix}1&2&0\\\\0&1&3\\\\0&0&1\\end{bmatrix}\\). Qual é a entrada da linha 1, coluna 3 de \\(A^{-1}\\)?",
+     "r": "De baixo para cima: \\(L_2-3L_3\\) leva a linha 2 a \\((0,1,0\\,|\\,0,1,-3)\\). Depois \\(L_1-2L_2\\) leva a linha 1 a \\((1,0,0\\,|\\,1,-2,6)\\). Então \\(A^{-1}=\\begin{bmatrix}1&-2&6\\\\0&1&-3\\\\0&0&1\\end{bmatrix}\\), e a entrada pedida é 6. Teste: linha 1 de \\(A\\) vezes coluna 3 de \\(A^{-1}\\): \\(1\\cdot6+2\\cdot(-3)+0=0\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6
+      ],
+      "u": "",
+      "dica": "entrada (1,3) da inversa"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Considere o sistema \\(x+y-z=1\\), \\(2x+3y+kz=3\\), \\(x+ky+3z=2\\). Discuta o sistema em função de \\(k\\) e diga para qual valor de \\(k\\) ele é impossível.",
+     "r": "\\(L_2-2L_1\\): \\(y+(k+2)z=1\\). \\(L_3-L_1\\): \\((k-1)y+4z=1\\). Agora \\(L_3-(k-1)L_2\\): \\(\\left[4-(k-1)(k+2)\\right]z=1-(k-1)\\), isto é, \\[(2-k)(k+3)\\,z=2-k.\\] Se \\(k\\neq2\\) e \\(k\\neq-3\\): solução única, com \\(z=\\frac{1}{k+3}\\). Se \\(k=2\\): a linha vira \\(0=0\\), infinitas soluções. Se \\(k=-3\\): \\(0\\cdot z=5\\), impossível. Resposta: \\(k=-3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -3
+      ],
+      "u": "",
+      "dica": "valor de k"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Numa placa quadrada em regime estacionário, a temperatura de cada nó interior de uma malha é a média das temperaturas dos quatro vizinhos. A malha tem quatro nós interiores, dois em cima (\\(T_1\\), \\(T_2\\)) e dois embaixo (\\(T_3\\), \\(T_4\\)). A borda de cima está a \\(100\\) °C e as outras três a \\(0\\) °C. Monte o sistema e ache as temperaturas dos nós de cima e dos nós de baixo.",
+     "r": "Cada nó tem dois vizinhos interiores e dois de borda. Nó 1 (em cima, à esquerda): \\(4T_1=100+0+T_2+T_3\\). Nó 3 (embaixo, à esquerda): \\(4T_3=T_1+T_4+0+0\\). Pela simetria esquerda-direita, \\(T_2=T_1\\) e \\(T_4=T_3\\), e o sistema \\(4\\times4\\) se reduz a \\(3T_1-T_3=100\\) e \\(3T_3=T_1\\). Substituindo \\(T_1=3T_3\\): \\(8T_3=100\\), \\(T_3=12{,}5\\) °C e \\(T_1=37{,}5\\) °C. Então \\(T_1=T_2=37{,}5\\) °C e \\(T_3=T_4=12{,}5\\) °C.",
+     "gab": {
+      "t": "num",
+      "v": [
+       37.5,
+       12.5
+      ],
+      "u": "°C;°C",
+      "dica": "nós de cima; nós de baixo (°C)"
+     }
     }
    ],
    "questoes": [
@@ -363,6 +447,89 @@
       ],
       "u": "",
       "dica": "distância"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\mathbf{u}\\times\\mathbf{v}\\) para \\(\\mathbf{u}=(2,1,-1)\\) e \\(\\mathbf{v}=(1,3,2)\\).",
+     "r": "\\(\\mathbf{u}\\times\\mathbf{v}=(1\\cdot2-(-1)\\cdot3,\\ (-1)\\cdot1-2\\cdot2,\\ 2\\cdot3-1\\cdot1)=(5,-5,5)\\). Conferência: \\(\\mathbf{u}\\cdot(5,-5,5)=10-5-5=0\\) e \\(\\mathbf{v}\\cdot(5,-5,5)=5-15+10=0\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       -5,
+       5
+      ],
+      "u": "",
+      "dica": "componentes; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "O plano que passa por \\(P_0(1,2,3)\\) e tem normal \\(\\mathbf{n}=(2,-1,4)\\) tem equação \\(2x-y+4z=d\\). Quanto vale \\(d\\)?",
+     "r": "\\(\\mathbf{n}\\cdot(P-P_0)=0\\) dá \\(2x-y+4z=\\mathbf{n}\\cdot P_0=2\\cdot1-1\\cdot2+4\\cdot3=12\\). Logo \\(d=12\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       12
+      ],
+      "u": "",
+      "dica": "valor de d"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma força \\(\\mathbf{F}=(10,0,5)\\,\\mathrm{N}\\) é aplicada no ponto de posição \\(\\mathbf{r}=(0{,}3;\\ 0{,}4;\\ 0)\\,\\mathrm{m}\\) em relação a um eixo na origem. Calcule o módulo do torque \\(\\boldsymbol{\\tau}=\\mathbf{r}\\times\\mathbf{F}\\).",
+     "r": "\\(\\boldsymbol{\\tau}=(0{,}4\\cdot5-0\\cdot0,\\ 0\\cdot10-0{,}3\\cdot5,\\ 0{,}3\\cdot0-0{,}4\\cdot10)=(2;\\ -1{,}5;\\ -4)\\,\\mathrm{N\\,m}\\). Módulo: \\(\\sqrt{4+2{,}25+16}=\\sqrt{22{,}25}\\approx4{,}72\\,\\mathrm{N\\,m}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4.71699
+      ],
+      "u": "N·m",
+      "dica": "módulo do torque em N·m"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule a distância do ponto \\(P(1,2,3)\\) à reta \\(\\mathbf{r}(t)=(0,0,1)+t(1,1,0)\\).",
+     "r": "Com \\(P_0=(0,0,1)\\) e \\(\\mathbf{d}=(1,1,0)\\): \\(P-P_0=(1,2,2)\\) e \\((P-P_0)\\times\\mathbf{d}=(2\\cdot0-2\\cdot1,\\ 2\\cdot1-1\\cdot0,\\ 1\\cdot1-2\\cdot1)=(-2,2,-1)\\), de módulo 3. A distância é a altura do paralelogramo: \\(D=\\frac{|(P-P_0)\\times\\mathbf{d}|}{|\\mathbf{d}|}=\\frac{3}{\\sqrt2}\\approx2{,}121\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.12132
+      ],
+      "u": "",
+      "dica": "distância"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Ache o ponto do plano \\(2x-y+2z=9\\) mais próximo de \\(P(5,1,6)\\) e a distância de \\(P\\) ao plano.",
+     "r": "O ponto mais próximo é o pé da perpendicular: a reta por \\(P\\) na direção da normal, \\(\\mathbf{r}(t)=(5,1,6)+t(2,-1,2)\\), fura o plano quando \\(2(5+2t)-(1-t)+2(6+2t)=9\\), isto é, \\(21+9t=9\\), \\(t=-\\frac43\\). Ponto: \\(\\left(5-\\frac83,\\ 1+\\frac43,\\ 6-\\frac83\\right)=\\left(\\frac73,\\frac73,\\frac{10}{3}\\right)\\approx(2{,}333;\\ 2{,}333;\\ 3{,}333)\\). Distância: \\(|t|\\,|\\mathbf{n}|=\\frac43\\cdot3=4\\), que confere com a fórmula \\(\\frac{|10-1+12-9|}{3}=4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.33333,
+       2.33333,
+       3.33333,
+       4
+      ],
+      "u": "",
+      "dica": "x; y; z do ponto; distância"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Num certo instante, o satélite A tem posição \\(\\mathbf{r}_A=(7000,0,0)\\,\\mathrm{km}\\) e velocidade \\(\\mathbf{v}_A=(0;\\ 5{,}3;\\ 5{,}3)\\,\\mathrm{km/s}\\), e o satélite B tem \\(\\mathbf{r}_B=(0,8000,0)\\,\\mathrm{km}\\) e \\(\\mathbf{v}_B=(-6{,}1;\\ 0;\\ 3{,}5)\\,\\mathrm{km/s}\\). O plano de cada órbita é perpendicular a \\(\\mathbf{h}=\\mathbf{r}\\times\\mathbf{v}\\). Calcule o ângulo entre os dois planos orbitais.",
+     "r": "\\(\\mathbf{h}_A=(0\\cdot5{,}3-0\\cdot5{,}3,\\ 0\\cdot0-7000\\cdot5{,}3,\\ 7000\\cdot5{,}3-0)=(0;\\ -37\\,100;\\ 37\\,100)\\) e \\(\\mathbf{h}_B=(8000\\cdot3{,}5-0,\\ 0\\cdot(-6{,}1)-0\\cdot3{,}5,\\ 0-8000\\cdot(-6{,}1))=(28\\,000;\\ 0;\\ 48\\,800)\\), em \\(\\mathrm{km^2/s}\\). O ângulo entre os planos é o ângulo entre as normais: \\[\\cos\\theta=\\frac{\\mathbf{h}_A\\cdot\\mathbf{h}_B}{|\\mathbf{h}_A||\\mathbf{h}_B|}=\\frac{37\\,100\\cdot48\\,800}{52\\,467\\cdot56\\,262}\\approx0{,}613,\\] logo \\(\\theta\\approx52{,}2^\\circ\\). As inclinações em relação ao equador são \\(45^\\circ\\) e \\(29{,}8^\\circ\\), mas os planos também estão girados um em relação ao outro, por isso o ângulo não é a diferença das inclinações.",
+     "gab": {
+      "t": "num",
+      "v": [
+       52.17
+      ],
+      "u": "°",
+      "dica": "ângulo em graus"
      }
     }
    ],
@@ -592,6 +759,88 @@
       "u": "",
       "dica": "dimensão"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Ache as coordenadas de \\(\\mathbf{v}=(5,1)\\) na base \\(B=\\{(1,1),\\ (1,-1)\\}\\).",
+     "r": "\\(c_1(1,1)+c_2(1,-1)=(5,1)\\) dá \\(c_1+c_2=5\\) e \\(c_1-c_2=1\\). Somando: \\(c_1=3\\), e então \\(c_2=2\\). \\([\\mathbf{v}]_B=(3,2)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       2
+      ],
+      "u": "",
+      "dica": "c1 e c2; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual é a dimensão do subespaço de \\(\\mathbb{R}^4\\) gerado por \\((1,0,1,0)\\), \\((0,1,0,1)\\) e \\((1,1,1,1)\\)?",
+     "r": "O terceiro vetor é a soma dos dois primeiros, então é redundante. Os dois primeiros não são múltiplos um do outro (LI). Dimensão 2.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2
+      ],
+      "u": "",
+      "dica": "dimensão"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Para \\(A=\\begin{bmatrix}1&2&0&1\\\\2&4&1&3\\\\3&6&1&4\\end{bmatrix}\\), ache o posto e a nulidade, e dê uma base do núcleo.",
+     "r": "\\(L_2-2L_1=(0,0,1,1)\\) e \\(L_3-3L_1=(0,0,1,1)\\); depois \\(L_3-L_2\\) zera. Pivôs nas colunas 1 e 3: posto 2, nulidade \\(4-2=2\\). Variáveis livres \\(x_2=s\\) e \\(x_4=t\\): \\(x_3=-t\\) e \\(x_1=-2s-t\\). Base do núcleo: \\(\\{(-2,1,0,0),\\ (-1,0,-1,1)\\}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       2
+      ],
+      "u": "",
+      "dica": "posto e nulidade; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Em \\(\\mathbb{R}^4\\), sejam \\(U=\\{\\mathbf{x}: x_1+x_2+x_3+x_4=0\\}\\) e \\(W\\) o subespaço gerado por \\((1,-1,0,0)\\) e \\((1,1,1,1)\\). Calcule \\(\\dim(U\\cap W)\\) e \\(\\dim(U+W)\\).",
+     "r": "\\(\\dim U=4-1=3\\) e \\(\\dim W=2\\). Um vetor de \\(W\\) é \\(a(1,-1,0,0)+b(1,1,1,1)\\), e a soma das coordenadas é \\(4b\\). Ele está em \\(U\\) só se \\(b=0\\): \\(U\\cap W\\) é a reta gerada por \\((1,-1,0,0)\\), dimensão 1. Pela fórmula, \\(\\dim(U+W)=3+2-1=4\\), ou seja, \\(U+W=\\mathbb{R}^4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       4
+      ],
+      "u": "",
+      "dica": "dim da interseção e dim da soma; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Em \\(P_2\\), considere \\(p_1=1+kx\\), \\(p_2=x+kx^2\\) e \\(p_3=k+x^2\\). Para qual valor real de \\(k\\) esses polinômios NÃO formam uma base de \\(P_2\\)?",
+     "r": "Na base \\(\\{1,x,x^2\\}\\), as coordenadas são \\((1,k,0)\\), \\((0,1,k)\\) e \\((k,0,1)\\). Colocando-as nas colunas: \\[\\det\\begin{bmatrix}1&0&k\\\\k&1&0\\\\0&k&1\\end{bmatrix}=1\\cdot(1-0)-0+k\\cdot(k^2-0)=1+k^3.\\] São LD só quando \\(1+k^3=0\\), isto é, \\(k=-1\\) (única raiz real). De fato, com \\(k=-1\\): \\(p_1+p_2+p_3=(1-x)+(x-x^2)+(-1+x^2)=0\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1
+      ],
+      "u": "",
+      "dica": "valor de k"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Seja \\(W=\\{p\\in P_3:\\ p(1)=0\\ \\text{e}\\ p'(1)=0\\}\\). (a) Qual é a dimensão de \\(W\\)? (b) O único \\(p\\in W\\) com \\(p(0)=1\\) e \\(p(2)=3\\) vale quanto em \\(x=3\\)?",
+     "r": "(a) \\(P_3\\) tem dimensão 4, e as duas condições são equações lineares independentes nos coeficientes: \\(\\dim W=4-2=2\\). Uma base é \\(\\{(x-1)^2,\\ (x-1)^3\\}\\), pois raiz dupla em \\(x=1\\) é o mesmo que \\(p(1)=p'(1)=0\\). (b) \\(p=a(x-1)^2+b(x-1)^3\\). \\(p(0)=a-b=1\\) e \\(p(2)=a+b=3\\) dão \\(a=2\\), \\(b=1\\). Então \\(p(3)=2\\cdot4+1\\cdot8=16\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       16
+      ],
+      "u": "",
+      "dica": "dim W e p(3); sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -817,6 +1066,94 @@
       "u": "",
       "dica": "dim do núcleo e da imagem, por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Aplique a rotação anti-horária de \\(60^\\circ\\) ao vetor \\((2,0)\\).",
+     "r": "\\(R_{60^\\circ}=\\begin{bmatrix}\\frac12&-\\frac{\\sqrt3}{2}\\\\\\frac{\\sqrt3}{2}&\\frac12\\end{bmatrix}\\). \\(R(2,0)=2\\cdot\\left(\\frac12,\\frac{\\sqrt3}{2}\\right)=(1,\\sqrt3)\\approx(1;\\ 1{,}732)\\). O módulo continua 2.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       1.73205
+      ],
+      "u": "",
+      "dica": "componentes; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "A derivada \\(D:P_2\\to P_2\\) tem, na base \\(\\{1,x,x^2\\}\\), a matriz \\(\\begin{bmatrix}0&1&0\\\\0&0&2\\\\0&0&0\\end{bmatrix}\\). Use-a para achar as coordenadas de \\(D(3-x+2x^2)\\) nessa base.",
+     "r": "As coordenadas de \\(3-x+2x^2\\) são \\((3,-1,2)\\). Multiplicando: \\((0\\cdot3+1\\cdot(-1)+0,\\ 2\\cdot2,\\ 0)=(-1,4,0)\\), isto é, \\(-1+4x\\), que é a derivada.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1,
+       4,
+       0
+      ],
+      "u": "",
+      "dica": "coordenadas; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "\\(T:\\mathbb{R}^2\\to\\mathbb{R}^2\\) é linear, com \\(T(1,1)=(2,3)\\) e \\(T(1,-1)=(4,-1)\\). Calcule \\(T(5,1)\\).",
+     "r": "Escreva \\((5,1)\\) na base dada: \\(a(1,1)+b(1,-1)\\) com \\(a+b=5\\) e \\(a-b=1\\), logo \\(a=3\\), \\(b=2\\). Pela linearidade, \\(T(5,1)=3(2,3)+2(4,-1)=(14,7)\\). (A matriz de \\(T\\) na base canônica é \\(\\begin{bmatrix}3&-1\\\\1&2\\end{bmatrix}\\), e ela dá o mesmo resultado.)",
+     "gab": {
+      "t": "num",
+      "v": [
+       14,
+       7
+      ],
+      "u": "",
+      "dica": "componentes; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Ache a matriz \\(P\\) da projeção ortogonal sobre a reta \\(y=3x\\) e calcule \\(P(10,0)\\).",
+     "r": "A reta tem versor \\(\\mathbf{u}=\\frac{1}{\\sqrt{10}}(1,3)\\), e \\(P\\mathbf{x}=(\\mathbf{u}\\cdot\\mathbf{x})\\mathbf{u}\\). As colunas são as imagens de \\(\\mathbf{e}_1\\) e \\(\\mathbf{e}_2\\): \\(P=\\frac{1}{10}\\begin{bmatrix}1&3\\\\3&9\\end{bmatrix}\\). Então \\(P(10,0)=(1,3)\\), que está na reta. O erro \\((10,0)-(1,3)=(9,-3)\\) é perpendicular a \\((1,3)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       3
+      ],
+      "u": "",
+      "dica": "componentes de P(10,0); sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Na base canônica, \\(T\\) tem matriz \\(A=\\begin{bmatrix}1&2\\\\3&0\\end{bmatrix}\\). Ache a matriz de \\(T\\) na base \\(B'=\\{(1,1),\\ (1,2)\\}\\) e diga o que ela revela sobre \\(T\\).",
+     "r": "\\(P=\\begin{bmatrix}1&1\\\\1&2\\end{bmatrix}\\) (vetores de \\(B'\\) nas colunas), \\(\\det P=1\\) e \\(P^{-1}=\\begin{bmatrix}2&-1\\\\-1&1\\end{bmatrix}\\). \\(AP=\\begin{bmatrix}3&5\\\\3&3\\end{bmatrix}\\) e \\[[T]_{B'}=P^{-1}AP=\\begin{bmatrix}6-3&10-3\\\\-3+3&-5+3\\end{bmatrix}=\\begin{bmatrix}3&7\\\\0&-2\\end{bmatrix}.\\] A primeira coluna diz que \\(T(1,1)=3\\,(1,1)\\): o vetor \\((1,1)\\) é só esticado por 3. Conferência: traço \\(1\\) e determinante \\(-6\\), iguais aos de \\(A\\), como em toda mudança de base.",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       7,
+       0,
+       -2
+      ],
+      "u": "",
+      "dica": "entradas por linhas; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Seja \\(T:P_2\\to\\mathbb{R}^3\\) dada por \\(T(p)=(p(0),\\,p(1),\\,p(2))\\). Mostre que \\(T\\) é um isomorfismo e ache o polinômio \\(p=a+bx+cx^2\\) com \\(T(p)=(1,3,9)\\).",
+     "r": "Núcleo: \\(T(p)=\\mathbf{0}\\) significa um polinômio de grau \\(\\le2\\) com três raízes (0, 1 e 2), que só pode ser o nulo. Núcleo trivial, então \\(T\\) é injetora, e como \\(\\dim P_2=\\dim\\mathbb{R}^3=3\\), também é sobrejetora: isomorfismo. Para achar \\(p\\): \\(p(0)=a=1\\); \\(p(1)=a+b+c=3\\Rightarrow b+c=2\\); \\(p(2)=a+2b+4c=9\\Rightarrow b+2c=4\\). Subtraindo: \\(c=2\\), \\(b=0\\). \\(p=1+2x^2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       0,
+       2
+      ],
+      "u": "",
+      "dica": "a; b; c"
+     }
     }
    ],
    "questoes": [
@@ -1034,6 +1371,89 @@
      "r": "\\(a^{T}a=9\\), \\(P=\\frac19\\begin{bmatrix}1&2&2\\\\2&4&4\\\\2&4&4\\end{bmatrix}\\). \\(P^2=a(a^{T}a)a^{T}/81=9aa^{T}/81=P\\). \\(\\operatorname{tr}P=(1+4+4)/9=1\\), a dimensão do espaço sobre o qual se projeta.",
      "gab": {
       "t": "aberta"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para que valor de \\(k\\) os vetores \\((1,2,k)\\) e \\((3,-1,2)\\) são ortogonais?",
+     "r": "Produto interno nulo: \\(3-2+2k=0\\Rightarrow k=-\\frac12\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -0.5
+      ],
+      "u": "",
+      "dica": "valor de k"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Aplique um passo de Gram-Schmidt: com \\(u_1=v_1=(3,4)\\) e \\(v_2=(5,0)\\), calcule \\(u_2\\).",
+     "r": "\\(u_2=v_2-\\frac{\\langle v_2,u_1\\rangle}{\\langle u_1,u_1\\rangle}u_1=(5,0)-\\frac{15}{25}(3,4)=(5-1{,}8;\\ -2{,}4)=(3{,}2;\\ -2{,}4)\\). Conferência: \\(u_2\\cdot u_1=9{,}6-9{,}6=0\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.2,
+       -2.4
+      ],
+      "u": "",
+      "dica": "componentes de u2; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "No espaço das funções contínuas em \\([0,1]\\) com \\(\\langle f,g\\rangle=\\int_0^1f\\,g\\,dx\\), ache \\(a\\) para que \\(x-a\\) seja ortogonal à função constante 1 e calcule \\(\\|x-a\\|\\).",
+     "r": "\\(\\langle x-a,1\\rangle=\\int_0^1(x-a)\\,dx=\\frac12-a=0\\Rightarrow a=\\frac12\\). É Gram-Schmidt tirando de \\(x\\) a sua projeção em 1. Norma: \\(\\|x-\\tfrac12\\|^2=\\int_0^1\\left(x-\\tfrac12\\right)^2dx=\\left[\\frac{(x-1/2)^3}{3}\\right]_0^1=\\frac{1}{12}\\), logo \\(\\|x-\\tfrac12\\|=\\frac{1}{\\sqrt{12}}\\approx0{,}2887\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.5,
+       0.288675
+      ],
+      "u": "",
+      "dica": "a e a norma; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Quatro galáxias têm distâncias \\(d=10,\\ 20,\\ 30,\\ 40\\,\\mathrm{Mpc}\\) e velocidades de recessão \\(v=720,\\ 1380,\\ 2150,\\ 2790\\,\\mathrm{km/s}\\). Ajuste a lei de Hubble-Lemaître \\(v=H_0d\\) (reta pela origem) por mínimos quadrados e dê \\(H_0\\).",
+     "r": "O modelo tem uma só incógnita, e a matriz \\(A\\) é a coluna \\(d\\). A equação normal \\(A^{T}A\\,\\hat x=A^{T}b\\) vira \\(H_0=\\frac{d^{T}v}{d^{T}d}\\): é a projeção de \\(v\\) na direção de \\(d\\). \\(d^{T}v=7200+27\\,600+64\\,500+111\\,600=210\\,900\\) e \\(d^{T}d=100+400+900+1600=3000\\). \\(H_0=\\frac{210\\,900}{3000}=70{,}3\\,\\mathrm{km/s/Mpc}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       70.3
+      ],
+      "u": "km/s/Mpc",
+      "dica": "H0 em km/s/Mpc"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Ache a projeção ortogonal de \\(b=(3,1,5)\\) sobre o plano \\(W:\\ x-2y+2z=0\\), usando o complemento ortogonal \\(W^{\\perp}\\).",
+     "r": "\\(W^{\\perp}\\) é a reta gerada pela normal \\(n=(1,-2,2)\\). Todo \\(b\\) se escreve como \\(b=p+e\\), com \\(p\\in W\\) e \\(e\\in W^{\\perp}\\), então basta tirar de \\(b\\) a sua projeção em \\(n\\): \\[e=\\frac{n^{T}b}{n^{T}n}\\,n=\\frac{3-2+10}{9}(1,-2,2)=\\frac{11}{9}(1,-2,2),\\qquad p=b-e=\\left(\\frac{16}{9},\\frac{31}{9},\\frac{23}{9}\\right).\\] Em decimais, \\(p\\approx(1{,}778;\\ 3{,}444;\\ 2{,}556)\\). Conferência: \\(\\frac{16-62+46}{9}=0\\), então \\(p\\) está no plano. Projetar na reta e subtrair é muito mais barato que montar \\(A(A^{T}A)^{-1}A^{T}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.77778,
+       3.44444,
+       2.55556
+      ],
+      "u": "",
+      "dica": "componentes de p; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma amostra radioativa é contada a cada hora: em \\(t=0,\\ 1,\\ 2,\\ 3\\,\\mathrm{h}\\) registram-se \\(N=1000,\\ 610,\\ 370,\\ 220\\) contagens por minuto. O modelo \\(N=N_0e^{-\\lambda t}\\) fica linear tomando o logaritmo: \\(\\ln N=\\ln N_0-\\lambda t\\). Ajuste a reta por mínimos quadrados e dê \\(\\lambda\\) e a meia-vida \\(T_{1/2}=\\frac{\\ln2}{\\lambda}\\).",
+     "r": "Com \\(y=\\ln N\\): \\(y\\approx(6{,}908;\\ 6{,}413;\\ 5{,}914;\\ 5{,}394)\\). Modelo \\(y=c_0+c_1t\\), com \\(A\\) de colunas \\((1,1,1,1)\\) e \\((0,1,2,3)\\). Equações normais: \\[\\begin{bmatrix}4&6\\\\6&14\\end{bmatrix}\\begin{bmatrix}c_0\\\\c_1\\end{bmatrix}=\\begin{bmatrix}24{,}628\\\\34{,}421\\end{bmatrix}.\\] Resolvendo (determinante 20): \\(c_1\\approx-0{,}5042\\) e \\(c_0\\approx6{,}913\\). Então \\(\\lambda=-c_1\\approx0{,}5042\\,\\mathrm{h^{-1}}\\) e \\(T_{1/2}=\\frac{0{,}6931}{0{,}5042}\\approx1{,}37\\,\\mathrm{h}\\). O ajuste também dá \\(N_0=e^{c_0}\\approx1006\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.504234,
+       1.37465
+      ],
+      "u": "h⁻¹;h",
+      "dica": "λ (por hora) e meia-vida (h); sep. por ;"
      }
     }
    ],
@@ -1262,6 +1682,86 @@
       ],
       "u": "",
       "dica": "determinante"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Use um determinante para calcular a área do triângulo de vértices \\((1,1)\\), \\((4,2)\\) e \\((2,5)\\).",
+     "r": "Lados a partir de \\((1,1)\\): \\((3,1)\\) e \\((1,4)\\). O determinante \\(\\det\\begin{bmatrix}3&1\\\\1&4\\end{bmatrix}=12-1=11\\) é a área do paralelogramo; o triângulo é metade: \\(5{,}5\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5.5
+      ],
+      "u": "",
+      "dica": "área"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma matriz \\(3\\times3\\) \\(A\\) tem \\(\\det A=5\\). A matriz \\(B\\) é obtida de \\(A\\) trocando duas linhas e, depois, multiplicando uma linha por 3. Quanto vale \\(\\det B\\)?",
+     "r": "A troca muda o sinal: \\(-5\\). Multiplicar uma linha por 3 multiplica o determinante por 3: \\(\\det B=-15\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -15
+      ],
+      "u": "",
+      "dica": "det B"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "No sistema \\(2x+y-z=3\\), \\(x-y+2z=5\\), \\(3x+2y+z=10\\), use a regra de Cramer para achar \\(z\\).",
+     "r": "\\(\\det A=\\det\\begin{bmatrix}2&1&-1\\\\1&-1&2\\\\3&2&1\\end{bmatrix}=2(-1-4)-1(1-6)+(-1)(2+3)=-10+5-5=-10\\). Trocando a coluna 3 por \\(b\\): \\(\\det A_3=\\det\\begin{bmatrix}2&1&3\\\\1&-1&5\\\\3&2&10\\end{bmatrix}=2(-10-10)-1(10-15)+3(2+3)=-40+5+15=-20\\). \\(z=\\frac{-20}{-10}=2\\). (A solução completa é \\((2,1,2)\\).)",
+     "gab": {
+      "t": "num",
+      "v": [
+       2
+      ],
+      "u": "",
+      "dica": "valor de z"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\det\\begin{bmatrix}2&0&0&1\\\\1&3&0&0\\\\0&1&1&0\\\\0&0&2&1\\end{bmatrix}\\) expandindo pela primeira linha.",
+     "r": "A primeira linha só tem duas entradas não nulas: \\(\\det=2\\,C_{11}+1\\,C_{14}\\). \\(C_{11}=+\\det\\begin{bmatrix}3&0&0\\\\1&1&0\\\\0&2&1\\end{bmatrix}=3\\) (triangular). \\(C_{14}=(-1)^{1+4}\\det\\begin{bmatrix}1&3&0\\\\0&1&1\\\\0&0&2\\end{bmatrix}=-2\\) (triangular, com o sinal do cofator). \\(\\det=2\\cdot3+1\\cdot(-2)=4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4
+      ],
+      "u": "",
+      "dica": "determinante"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Para quais valores de \\(k\\) a matriz \\(A=\\begin{bmatrix}1&k&0\\\\k&1&k\\\\0&k&1\\end{bmatrix}\\) NÃO é invertível?",
+     "r": "Cofatores na primeira linha: \\(\\det A=1\\cdot(1-k^2)-k\\cdot(k-0)=1-2k^2\\). A matriz é singular quando \\(1-2k^2=0\\): \\(k=\\pm\\frac{1}{\\sqrt2}\\approx\\pm0{,}7071\\). Para qualquer outro \\(k\\), as colunas são LI e \\(A\\) tem inversa.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.707107,
+       -0.707107
+      ],
+      "u": "",
+      "dica": "os dois valores de k; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Dois blocos, de massas \\(m=1{,}0\\,\\mathrm{kg}\\) e \\(2m\\), estão presos entre duas paredes por três molas iguais de constante \\(k=100\\,\\mathrm{N/m}\\) (parede, mola, bloco, mola, bloco, mola, parede). As frequências dos modos normais vêm de \\(\\det(K-\\omega^2M)=0\\), com \\(K=\\begin{bmatrix}2k&-k\\\\-k&2k\\end{bmatrix}\\) e \\(M=\\begin{bmatrix}m&0\\\\0&2m\\end{bmatrix}\\). Calcule as duas frequências angulares.",
+     "r": "\\(\\det\\begin{bmatrix}2k-m\\omega^2&-k\\\\-k&2k-2m\\omega^2\\end{bmatrix}=0\\). Com \\(x=\\frac{m\\omega^2}{k}\\): \\((2-x)(2-2x)-1=0\\Rightarrow2x^2-6x+3=0\\), \\(x=\\frac{3\\pm\\sqrt3}{2}\\approx0{,}634\\) e \\(2{,}366\\). Como \\(\\frac km=100\\,\\mathrm{s^{-2}}\\): \\(\\omega^2\\approx63{,}4\\) e \\(236{,}6\\,\\mathrm{s^{-2}}\\), isto é, \\(\\omega_1\\approx7{,}96\\,\\mathrm{rad/s}\\) e \\(\\omega_2\\approx15{,}38\\,\\mathrm{rad/s}\\). Com massas iguais seriam \\(\\sqrt{k/m}=10\\) e \\(\\sqrt{3k/m}\\approx17{,}3\\,\\mathrm{rad/s}\\); a massa maior abaixa as duas.",
+     "gab": {
+      "t": "num",
+      "v": [
+       7.96225,
+       15.3819
+      ],
+      "u": "rad/s",
+      "dica": "as duas frequências em rad/s; sep. por ;"
      }
     }
    ],
@@ -1497,6 +1997,89 @@
       ],
       "dica": "sim ou não"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Verifique que \\(v=(1,2)\\) é autovetor de \\(A=\\begin{bmatrix}3&1\\\\2&4\\end{bmatrix}\\). Qual é o autovalor?",
+     "r": "\\(Av=(3\\cdot1+1\\cdot2,\\ 2\\cdot1+4\\cdot2)=(5,10)=5\\,(1,2)\\). Autovalor \\(\\lambda=5\\). O outro sai do traço: \\(7-5=2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5
+      ],
+      "u": "",
+      "dica": "autovalor"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma matriz \\(3\\times3\\) tem autovalores 1, 2 e \\(\\lambda_3\\), e traço 7. Ache \\(\\lambda_3\\) e o determinante.",
+     "r": "Soma dos autovalores \\(=\\) traço: \\(1+2+\\lambda_3=7\\Rightarrow\\lambda_3=4\\). Produto \\(=\\) determinante: \\(1\\cdot2\\cdot4=8\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4,
+       8
+      ],
+      "u": "",
+      "dica": "λ3 e det; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Ache os autovalores de \\(A=\\begin{bmatrix}2&0&0\\\\0&3&4\\\\0&4&-3\\end{bmatrix}\\).",
+     "r": "A matriz é em blocos: o bloco \\(1\\times1\\) dá \\(\\lambda=2\\). O bloco \\(\\begin{bmatrix}3&4\\\\4&-3\\end{bmatrix}\\) tem traço 0 e determinante \\(-9-16=-25\\): \\(\\lambda^2-25=0\\), \\(\\lambda=\\pm5\\). Autovalores: \\(2\\), \\(5\\) e \\(-5\\). Conferência: soma \\(2=\\operatorname{tr}A\\) e produto \\(-50=\\det A\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       5,
+       -5
+      ],
+      "u": "",
+      "dica": "os três autovalores; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Diagonalize \\(A=\\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}\\) e use \\(A^k=PD^kP^{-1}\\) para calcular \\(A^6\\). Quanto vale a entrada da linha 1, coluna 2 de \\(A^6\\)?",
+     "r": "Traço 4 e determinante 3: \\(\\lambda=3\\), com \\(v=(1,1)\\), e \\(\\lambda=1\\), com \\(v=(1,-1)\\). \\(P=\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix}\\), \\(P^{-1}=\\frac12\\begin{bmatrix}1&1\\\\1&-1\\end{bmatrix}\\) e \\(D^6=\\operatorname{diag}(729,\\,1)\\). \\[A^6=\\frac12\\begin{bmatrix}729+1&729-1\\\\729-1&729+1\\end{bmatrix}=\\begin{bmatrix}365&364\\\\364&365\\end{bmatrix}.\\] A entrada pedida é 364.",
+     "gab": {
+      "t": "num",
+      "v": [
+       364
+      ],
+      "u": "",
+      "dica": "entrada (1,2) de A^6"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Resolva o sistema \\(x'=Ax\\), com \\(A=\\begin{bmatrix}-2&1\\\\1&-2\\end{bmatrix}\\) e \\(x(0)=(3,1)\\), pela decomposição em autovetores. Dê \\(x_1\\) e \\(x_2\\) em \\(t=1\\) e diga se a origem é um equilíbrio estável.",
+     "r": "Traço \\(-4\\) e determinante 3: \\(\\lambda^2+4\\lambda+3=0\\), \\(\\lambda=-1\\) com \\(v=(1,1)\\) e \\(\\lambda=-3\\) com \\(v=(1,-1)\\). A solução geral é \\(x(t)=c_1e^{-t}(1,1)+c_2e^{-3t}(1,-1)\\). Em \\(t=0\\): \\(c_1+c_2=3\\) e \\(c_1-c_2=1\\), logo \\(c_1=2\\), \\(c_2=1\\). \\[x(t)=\\left(2e^{-t}+e^{-3t},\\ 2e^{-t}-e^{-3t}\\right).\\] Em \\(t=1\\): \\(x_1\\approx0{,}7855\\) e \\(x_2\\approx0{,}686\\). Os dois autovalores são negativos, então toda solução decai: equilíbrio estável. O modo \\(e^{-3t}\\) some primeiro e sobra o movimento ao longo de \\((1,1)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.785546,
+       0.685972
+      ],
+      "u": "",
+      "dica": "x1(1) e x2(1); sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma população de animais é dividida em jovens (\\(j\\)) e adultos (\\(a\\)). A cada ano, \\(\\begin{bmatrix}j\\\\a\\end{bmatrix}_{k+1}=\\begin{bmatrix}0&2\\\\0{,}5&0{,}5\\end{bmatrix}\\begin{bmatrix}j\\\\a\\end{bmatrix}_k\\): cada adulto gera 2 jovens, metade dos jovens vira adulta e metade dos adultos sobrevive. Depois de muitos anos, por qual fator a população é multiplicada a cada ano, e qual é a razão \\(j/a\\)?",
+     "r": "No longo prazo domina o autovalor de maior módulo. Traço \\(0{,}5\\) e determinante \\(-1\\): \\(\\lambda^2-0{,}5\\lambda-1=0\\), \\(\\lambda=\\frac{0{,}5\\pm\\sqrt{4{,}25}}{2}\\approx1{,}2808\\) e \\(-0{,}7808\\). O dominante é \\(\\lambda_1\\approx1{,}281\\): a população cresce cerca de 28% ao ano. O autovetor vem da primeira linha de \\((A-\\lambda_1I)v=0\\): \\(-\\lambda_1j+2a=0\\), logo \\(\\frac ja=\\frac{2}{\\lambda_1}\\approx1{,}562\\). A componente do outro autovalor, \\(|\\lambda_2|\\lt1\\), decai e some.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.28078,
+       1.56155
+      ],
+      "u": "",
+      "dica": "fator anual e razão j/a; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -1718,6 +2301,95 @@
       ],
       "u": "",
       "dica": "σ1 (e σ2 = 0)"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Escreva a matriz simétrica \\(A\\) da forma quadrática \\(Q(x,y)=3x^2-4xy+5y^2\\), isto é, tal que \\(Q=\\mathbf{x}^{T}A\\mathbf{x}\\).",
+     "r": "Os coeficientes dos quadrados vão na diagonal, e o do termo cruzado é dividido por 2 entre as duas posições fora da diagonal: \\(A=\\begin{bmatrix}3&-2\\\\-2&5\\end{bmatrix}\\). Conferência: \\(\\mathbf{x}^{T}A\\mathbf{x}=3x^2+2\\cdot(-2)xy+5y^2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       -2,
+       -2,
+       5
+      ],
+      "u": "",
+      "dica": "entradas por linhas; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule os valores singulares de \\(A=\\begin{bmatrix}0&3\\\\-2&0\\end{bmatrix}\\).",
+     "r": "\\(A^{T}A=\\begin{bmatrix}4&0\\\\0&9\\end{bmatrix}\\), com autovalores 9 e 4. Os valores singulares são as raízes: \\(\\sigma_1=3\\) e \\(\\sigma_2=2\\). (Os autovalores de \\(A\\) são complexos, \\(\\pm i\\sqrt6\\); os valores singulares são sempre reais e não negativos.)",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       2
+      ],
+      "u": "",
+      "dica": "σ1 e σ2; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A cônica \\(3x^2+2xy+3y^2=8\\) é uma elipse. Ache os comprimentos dos dois semieixos.",
+     "r": "\\(A=\\begin{bmatrix}3&1\\\\1&3\\end{bmatrix}\\): traço 6 e determinante 8, autovalores \\(\\lambda=4\\) (direção \\((1,1)\\)) e \\(\\lambda=2\\) (direção \\((1,-1)\\)). Nos eixos principais: \\(4x'^2+2y'^2=8\\), ou \\(\\frac{x'^2}{2}+\\frac{y'^2}{4}=1\\). Semieixos \\(\\sqrt{8/4}=\\sqrt2\\approx1{,}414\\) e \\(\\sqrt{8/2}=2\\). O eixo maior fica na direção do menor autovalor, \\((1,-1)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.41421,
+       2
+      ],
+      "u": "",
+      "dica": "os dois semieixos; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Classifique a quádrica \\(2xy+z^2=1\\).",
+     "r": "A matriz da forma é \\(\\begin{bmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{bmatrix}\\). O bloco \\(\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\) tem autovalores \\(1\\) e \\(-1\\), e o terceiro autovalor é 1. Nos eixos principais: \\(x'^2-y'^2+z'^2=1\\). Dois sinais positivos e um negativo, igualado a 1: hiperboloide de uma folha.",
+     "gab": {
+      "t": "txt",
+      "v": [
+       "hiperboloide de uma folha",
+       "hiperbolóide de uma folha",
+       "uma folha"
+      ],
+      "dica": "nome da superfície"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Para \\(A=\\begin{bmatrix}1&1\\\\0&1\\\\1&0\\end{bmatrix}\\), calcule os valores singulares, a melhor aproximação de posto 1, \\(A_1=\\sigma_1u_1v_1^{T}\\), e o erro \\(\\|A-A_1\\|_2\\).",
+     "r": "\\(A^{T}A=\\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}\\), autovalores 3 e 1: \\(\\sigma_1=\\sqrt3\\approx1{,}732\\) e \\(\\sigma_2=1\\). Para \\(\\lambda=3\\), \\(v_1=\\frac{1}{\\sqrt2}(1,1)\\), e \\(\\sigma_1u_1=Av_1=\\frac{1}{\\sqrt2}(2,1,1)\\). Então \\[A_1=(Av_1)v_1^{T}=\\frac12\\begin{bmatrix}2&2\\\\1&1\\\\1&1\\end{bmatrix}=\\begin{bmatrix}1&1\\\\0{,}5&0{,}5\\\\0{,}5&0{,}5\\end{bmatrix}.\\] Pelo teorema de Eckart-Young, o erro é o valor singular descartado: \\(\\|A-A_1\\|_2=\\sigma_2=1\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.73205,
+       1,
+       1
+      ],
+      "u": "",
+      "dica": "σ1; σ2; erro"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um corpo rígido tem tensor de inércia \\(I=\\begin{bmatrix}4&-1&0\\\\-1&4&0\\\\0&0&6\\end{bmatrix}\\,\\mathrm{kg\\,m^2}\\) num certo sistema de eixos. (a) Ache os momentos principais de inércia. (b) Calcule a energia cinética de rotação \\(T=\\frac12\\boldsymbol{\\omega}^{T}I\\boldsymbol{\\omega}\\) para \\(\\boldsymbol{\\omega}=(2,1,0)\\,\\mathrm{rad/s}\\).",
+     "r": "(a) O eixo \\(z\\) já é principal, com momento 6. No bloco \\(\\begin{bmatrix}4&-1\\\\-1&4\\end{bmatrix}\\): traço 8, determinante 15, \\(\\lambda=3\\) (eixo \\((1,1,0)\\)) e \\(\\lambda=5\\) (eixo \\((1,-1,0)\\)). Momentos principais: \\(3\\), \\(5\\) e \\(6\\,\\mathrm{kg\\,m^2}\\). (b) \\(I\\boldsymbol{\\omega}=(8-1,\\ -2+4,\\ 0)=(7,2,0)\\) e \\(T=\\frac12(2\\cdot7+1\\cdot2)=8\\,\\mathrm{J}\\). Pelos eixos principais dá o mesmo: as componentes de \\(\\boldsymbol{\\omega}\\) são \\(\\frac{3}{\\sqrt2}\\) e \\(\\frac{1}{\\sqrt2}\\), e \\(T=\\frac12\\left(3\\cdot\\frac92+5\\cdot\\frac12\\right)=8\\,\\mathrm{J}\\). Note que \\(\\mathbf{L}=(7,2,0)\\) não é paralelo a \\(\\boldsymbol{\\omega}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       5,
+       6,
+       8
+      ],
+      "u": "",
+      "dica": "três momentos (kg·m²); energia (J)"
      }
     }
    ],

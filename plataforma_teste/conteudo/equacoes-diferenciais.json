@@ -123,6 +123,84 @@
      "gab": {
       "t": "aberta"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma amostra de \\(40\\,\\mathrm{mg}\\) de um isótopo radioativo tem meia-vida de \\(8\\) dias. Quanto resta depois de \\(20\\) dias?",
+     "r": "São \\(20/8 = 2{,}5\\) meias-vidas, então \\(m = 40\\cdot(1/2)^{2{,}5} \\approx 7{,}07\\,\\mathrm{mg}\\). Pela EDO \\(m' = -km\\): \\(k = \\ln 2/8 \\approx 0{,}0866\\,\\mathrm{dia^{-1}}\\) e \\(m = 40e^{-20k}\\), o mesmo valor.",
+     "gab": {
+      "t": "num",
+      "v": [
+       7.07107
+      ],
+      "u": "mg",
+      "dica": "massa em mg"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Resolva \\(dy/dx = x/y\\) com \\(y(0) = 2\\).",
+     "r": "Separando: \\(y\\,dy = x\\,dx \\to y^{2}/2 = x^{2}/2 + c\\). Com \\(y(0) = 2\\), \\(y^{2} = x^{2} + 4\\). Como \\(y(0) > 0\\), vale o ramo positivo: \\(y = \\sqrt{x^{2} + 4}\\).",
+     "gab": {
+      "t": "expr",
+      "v": "sqrt(x^2+4)",
+      "var": "x",
+      "dica": "y(x)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(y' + 2xy = 2x\\) com \\(y(0) = 3\\).",
+     "r": "Fator integrante: \\(\\mu = e^{\\int 2x\\,dx} = e^{x^{2}}\\). Então \\((e^{x^{2}}y)' = 2xe^{x^{2}} \\to e^{x^{2}}y = e^{x^{2}} + C \\to y = 1 + Ce^{-x^{2}}\\). Com \\(y(0) = 3\\), \\(C = 2\\). Resposta: \\(y = 1 + 2e^{-x^{2}}\\), que tende a \\(1\\) quando \\(x\\) cresce.",
+     "gab": {
+      "t": "expr",
+      "v": "1+2*exp(-x^2)",
+      "var": "x",
+      "dica": "y(x)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um capacitor de \\(100\\,\\mathrm{\\mu F}\\), descarregado, é ligado em série com um resistor de \\(4{,}7\\,\\mathrm{k\\Omega}\\) a uma fonte de \\(12\\,\\mathrm{V}\\). A tensão no capacitor obedece \\(RC\\,V' + V = 12\\). Ache a constante de tempo e o instante em que \\(V\\) chega a \\(9\\,\\mathrm{V}\\).",
+     "r": "\\(\\tau = RC = 4{,}7\\times10^{3}\\cdot 100\\times10^{-6} = 0{,}47\\,\\mathrm{s}\\). A equação tem a forma \\(V' = -(V - 12)/\\tau\\), com solução \\(V = 12(1 - e^{-t/\\tau})\\). Para \\(V = 9\\): \\(e^{-t/\\tau} = 1/4\\), logo \\(t = \\tau\\ln 4 \\approx 0{,}652\\,\\mathrm{s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.47,
+       0.651558
+      ],
+      "u": "s",
+      "dica": "tau e t, em s; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um paraquedista de \\(80\\,\\mathrm{kg}\\) cai a partir do repouso com arrasto linear \\(F = -bv\\), \\(b = 16\\,\\mathrm{kg/s}\\), e \\(g = 9{,}8\\,\\mathrm{m/s^{2}}\\). Monte a EDO para \\(v(t)\\) e ache a velocidade terminal, a velocidade em \\(t = 5\\,\\mathrm{s}\\) e o instante em que \\(v\\) atinge 90% da terminal.",
+     "r": "Segunda lei: \\(mv' = mg - bv\\), ou \\(v' = -(b/m)(v - mg/b)\\), a forma \\(y' = -k(y - y_{\\infty})\\) com \\(k = b/m = 0{,}2\\,\\mathrm{s^{-1}}\\). Velocidade terminal: \\(v_{T} = mg/b = 49\\,\\mathrm{m/s}\\). Solução com \\(v(0) = 0\\): \\(v = v_{T}(1 - e^{-kt})\\). Em \\(t = 5\\,\\mathrm{s}\\): \\(v = 49(1 - e^{-1}) \\approx 30{,}97\\,\\mathrm{m/s}\\). Para 90%: \\(e^{-kt} = 0{,}1 \\to t = \\ln 10/k \\approx 11{,}51\\,\\mathrm{s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       49,
+       30.9739,
+       11.5129
+      ],
+      "u": "m/s;m/s;s",
+      "dica": "vT, v(5) e t; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um tanque tem \\(200\\,\\mathrm{L}\\) de água com \\(5\\,\\mathrm{kg}\\) de sal dissolvido. Entra salmoura com \\(0{,}1\\,\\mathrm{kg/L}\\) a \\(4\\,\\mathrm{L/min}\\), e a mistura, bem agitada, sai na mesma vazão. Ache a massa de sal após \\(30\\,\\mathrm{min}\\) e o instante em que ela chega a \\(15\\,\\mathrm{kg}\\).",
+     "r": "Balanço de sal: \\(Q' = 0{,}1\\cdot 4 - 4Q/200 = -\\tfrac{1}{50}(Q - 20)\\). É a mesma forma do resfriamento, com equilíbrio em \\(20\\,\\mathrm{kg}\\): \\(Q = 20 - 15e^{-t/50}\\). Em \\(t = 30\\): \\(Q = 20 - 15e^{-0{,}6} \\approx 11{,}77\\,\\mathrm{kg}\\). Para \\(Q = 15\\): \\(e^{-t/50} = 1/3 \\to t = 50\\ln 3 \\approx 54{,}93\\,\\mathrm{min}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       11.7678,
+       54.9306
+      ],
+      "u": "kg;min",
+      "dica": "Q(30) em kg e t em min; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -347,6 +425,80 @@
       "var": "x",
       "dica": "y(x)"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para que valor de \\(k\\) a equação \\((kxy + 2)\\,dx + (3x^{2} + y)\\,dy = 0\\) é exata?",
+     "r": "\\(M_{y} = kx\\) e \\(N_{x} = 6x\\). A equação é exata quando \\(M_{y} = N_{x}\\) para todo \\(x\\): \\(k = 6\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6
+      ],
+      "u": "",
+      "dica": "valor de k"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para \\(y' = x + y\\), \\(y(0) = 1\\), calcule a primeira iteração de Picard \\(\\varphi_{1}(x)\\) a partir de \\(\\varphi_{0}(x) = 1\\).",
+     "r": "\\(\\varphi_{1}(x) = 1 + \\int_{0}^{x} (t + \\varphi_{0})\\,dt = 1 + \\int_{0}^{x} (t + 1)\\,dt = 1 + x + x^{2}/2\\).",
+     "gab": {
+      "t": "expr",
+      "v": "1+x+x^2/2",
+      "var": "x",
+      "dica": "phi1(x)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\((2x + y)\\,dx + (x + 2y)\\,dy = 0\\) com \\(y(1) = 1\\). Quanto vale \\(y\\) em \\(x = 0\\) nessa solução?",
+     "r": "\\(M_{y} = 1 = N_{x}\\): exata. \\(\\psi = \\int M\\,dx = x^{2} + xy + h(y)\\); \\(\\psi_{y} = x + h' = x + 2y\\), então \\(h = y^{2}\\). Solução: \\(x^{2} + xy + y^{2} = C\\), e o ponto \\((1, 1)\\) dá \\(C = 3\\). Em \\(x = 0\\): \\(y^{2} = 3\\). O ramo que passa por \\((1, 1)\\) tem \\(y > 0\\), logo \\(y = \\sqrt{3} \\approx 1{,}732\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.73205
+      ],
+      "u": "",
+      "dica": "y(0)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A equação \\((3xy + y^{2})\\,dx + (x^{2} + xy)\\,dy = 0\\) não é exata. Ache um fator integrante que dependa só de \\(x\\) (para \\(x > 0\\)) e a solução geral.",
+     "r": "\\(M_{y} = 3x + 2y\\) e \\(N_{x} = 2x + y\\). \\((M_{y} - N_{x})/N = (x + y)/[x(x + y)] = 1/x\\), que só depende de \\(x\\): \\(\\mu = e^{\\int dx/x} = x\\). Multiplicando: \\((3x^{2}y + xy^{2})\\,dx + (x^{3} + x^{2}y)\\,dy = 0\\), agora exata (as duas parciais valem \\(3x^{2} + 2xy\\)). Integrando: \\(\\psi = x^{3}y + x^{2}y^{2}/2\\). Solução geral: \\(x^{3}y + x^{2}y^{2}/2 = C\\).",
+     "gab": {
+      "t": "expr",
+      "v": "x",
+      "var": "x",
+      "dica": "mu(x)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) O problema \\(y' = 3y^{2/3}\\), \\(y(0) = 0\\), tem a solução \\(y \\equiv 0\\). Ache outra solução por separação de variáveis, dê o valor dela em \\(x = 2\\) e explique por que o teorema de existência e unicidade não é violado.",
+     "r": "Para \\(y \\neq 0\\): \\(y^{-2/3}\\,dy = 3\\,dx \\to 3y^{1/3} = 3x + c \\to y = (x + c/3)^{3}\\). Com \\(y(0) = 0\\), \\(c = 0\\) e \\(y = x^{3}\\), que vale \\(8\\) em \\(x = 2\\). Duas soluções pelo mesmo ponto não contradizem o teorema: \\(\\partial f/\\partial y = 2y^{-1/3}\\) não é contínua em \\(y = 0\\), então a hipótese falha justamente no dado inicial e a unicidade não é garantida.",
+     "gab": {
+      "t": "num",
+      "v": [
+       8
+      ],
+      "u": "",
+      "dica": "y(2) da solução não nula"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Mostre que \\(2xy\\,dx + (3x^{2} + 4y)\\,dy = 0\\) admite um fator integrante que depende só de \\(y\\), resolva com \\(y(1) = 1\\) e ache o valor de \\(x > 0\\) em que a solução passa por \\(y = 1/2\\).",
+     "r": "\\(M_{y} = 2x\\), \\(N_{x} = 6x\\). \\((N_{x} - M_{y})/M = 4x/(2xy) = 2/y\\), só de \\(y\\): \\(\\mu = e^{\\int 2\\,dy/y} = y^{2}\\). Multiplicando: \\(2xy^{3}\\,dx + (3x^{2}y^{2} + 4y^{3})\\,dy = 0\\), exata (as duas parciais valem \\(6xy^{2}\\)). \\(\\psi = x^{2}y^{3} + y^{4} = C\\), e \\((1, 1)\\) dá \\(C = 2\\). Com \\(y = 1/2\\): \\(x^{2}/8 + 1/16 = 2 \\to x^{2} = 15{,}5 \\to x \\approx 3{,}937\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.937
+      ],
+      "u": "",
+      "dica": "valor de x"
+     }
     }
    ],
    "questoes": [
@@ -561,6 +713,79 @@
      "r": "Característica: \\(r^{2} - r - 2 = (r - 2)(r + 1) \\to r = 2, -1\\), então \\(y_{h} = C_{1}e^{2x} + C_{2}e^{-x}\\). Como \\(e^{2x}\\) é solução da homogênea, tente \\(y_{p} = Axe^{2x}\\). Então \\(y_{p}' = A(1 + 2x)e^{2x}\\), \\(y_{p}'' = A(4 + 4x)e^{2x}\\), e \\[y_{p}'' - y_{p}' - 2y_{p} = Ae^{2x}[(4 + 4x) - (1 + 2x) - 2x] = 3Ae^{2x}\\]. Igualando a \\(4e^{2x}\\): \\(A = 4/3\\). Resposta: \\(y = C_{1}e^{2x} + C_{2}e^{-x} + (4/3)xe^{2x}\\).",
      "gab": {
       "t": "aberta"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "As raízes da equação característica de \\(y'' + 2y' + 10y = 0\\) são \\(\\alpha \\pm i\\beta\\). Quanto valem \\(\\alpha\\) e \\(\\beta\\) (com \\(\\beta > 0\\))?",
+     "r": "\\(r = [-2 \\pm \\sqrt{4 - 40}]/2 = -1 \\pm 3i\\). Então \\(\\alpha = -1\\) e \\(\\beta = 3\\), e a solução geral é \\(y = e^{-x}(C_{1}\\cos 3x + C_{2}\\operatorname{sen} 3x)\\): oscila com frequência 3 e decai como \\(e^{-x}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1,
+       3
+      ],
+      "u": "",
+      "dica": "alfa e beta; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule o wronskiano de \\(y_{1} = e^{2x}\\) e \\(y_{2} = e^{-3x}\\).",
+     "r": "\\(W = y_{1}y_{2}' - y_{1}'y_{2} = e^{2x}(-3e^{-3x}) - 2e^{2x}e^{-3x} = -5e^{-x}\\). Nunca se anula: as duas formam um conjunto fundamental (de \\(y'' + y' - 6y = 0\\)).",
+     "gab": {
+      "t": "expr",
+      "v": "-5*exp(-x)",
+      "var": "x",
+      "dica": "W(x)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(y'' + 9y = 0\\) com \\(y(0) = 2\\) e \\(y'(0) = 3\\).",
+     "r": "\\(r^{2} + 9 = 0 \\to r = \\pm 3i\\), então \\(y = C_{1}\\cos 3x + C_{2}\\operatorname{sen} 3x\\). \\(y(0) = 2\\) dá \\(C_{1} = 2\\). \\(y'(0) = 3C_{2} = 3\\) dá \\(C_{2} = 1\\). Resposta: \\(y = 2\\cos 3x + \\operatorname{sen} 3x\\).",
+     "gab": {
+      "t": "expr",
+      "v": "2*cos(3*x)+sen(3*x)",
+      "var": "x",
+      "dica": "y(x)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Ache a solução particular polinomial de \\(y'' + 3y' + 2y = 4x\\) por coeficientes indeterminados.",
+     "r": "Chute completo de grau 1: \\(y_{p} = Ax + B\\), com \\(y_{p}' = A\\) e \\(y_{p}'' = 0\\). Substituindo: \\(3A + 2Ax + 2B = 4x\\). Termo em \\(x\\): \\(2A = 4 \\to A = 2\\). Termo constante: \\(3A + 2B = 0 \\to B = -3\\). Resposta: \\(y_{p} = 2x - 3\\). Chutar só \\(Ax\\) não funciona, porque \\(y'\\) gera um termo constante.",
+     "gab": {
+      "t": "expr",
+      "v": "2*x-3",
+      "var": "x",
+      "dica": "y_p(x)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um bloco de \\(0{,}5\\,\\mathrm{kg}\\) preso a uma mola de \\(50\\,\\mathrm{N/m}\\) oscila num fluido com \\(b = 2\\,\\mathrm{N\\cdot s/m}\\). Ache o valor de \\(b\\) que daria amortecimento crítico, a frequência angular da oscilação com o \\(b\\) dado e o tempo para a amplitude cair a 10% da inicial.",
+     "r": "Crítico: \\(b^{2} = 4mk \\to b_{c} = 2\\sqrt{0{,}5\\cdot 50} = 10\\,\\mathrm{N\\cdot s/m}\\). Como \\(2 < 10\\), o regime é subamortecido. Raízes de \\(0{,}5r^{2} + 2r + 50 = 0\\): \\(r = -2 \\pm i\\sqrt{100 - 4}\\), então a frequência é \\(\\sqrt{96} \\approx 9{,}798\\,\\mathrm{rad/s}\\) e a envoltória é \\(e^{-2t}\\). Para cair a 10%: \\(e^{-2t} = 0{,}1 \\to t = \\ln 10/2 \\approx 1{,}151\\,\\mathrm{s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       10,
+       9.79796,
+       1.15129
+      ],
+      "u": "N·s/m;rad/s;s",
+      "dica": "b crítico, omega e t; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Resolva \\(y'' - 3y' + 2y = 2e^{3x}\\) com \\(y(0) = 0\\) e \\(y'(0) = 0\\).",
+     "r": "Homogênea: \\(r^{2} - 3r + 2 = (r - 1)(r - 2)\\), \\(y_{h} = C_{1}e^{x} + C_{2}e^{2x}\\). Como \\(3\\) não é raiz, \\(y_{p} = Ae^{3x}\\): \\((9 - 9 + 2)A = 2 \\to A = 1\\). Geral: \\(y = C_{1}e^{x} + C_{2}e^{2x} + e^{3x}\\). Condições: \\(C_{1} + C_{2} + 1 = 0\\) e \\(C_{1} + 2C_{2} + 3 = 0\\), que dão \\(C_{2} = -2\\) e \\(C_{1} = 1\\). Resposta: \\(y = e^{x} - 2e^{2x} + e^{3x}\\). As condições iniciais se aplicam à solução completa, nunca só a \\(y_{h}\\).",
+     "gab": {
+      "t": "expr",
+      "v": "exp(x)-2*exp(2*x)+exp(3*x)",
+      "var": "x",
+      "dica": "y(x)"
      }
     }
    ],
@@ -779,6 +1004,77 @@
      "r": "\\(y_{1} = e^{x}\\), \\(y_{2} = xe^{x}\\), \\(W = e^{2x}\\). \\(u_{1}' = -xe^{x}(e^{x}/x)/e^{2x} = -1\\), \\(u_{1} = -x\\). \\(u_{2}' = e^{x}(e^{x}/x)/e^{2x} = 1/x\\), \\(u_{2} = \\ln x\\). \\(y_{p} = -xe^{x} + xe^{x} \\ln x\\); o termo \\(-xe^{x}\\) é homogêneo e pode ser absorvido. \\(y = C_{1}e^{x} + C_{2}xe^{x} + xe^{x} \\ln x\\).",
      "gab": {
       "t": "aberta"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Em \\(y'' - 4y' + 4y = e^{2x}\\), a solução particular tem a forma \\(y_{p} = Ax^{s}e^{2x}\\). Qual é o expoente \\(s\\)?",
+     "r": "A característica é \\((r - 2)^{2} = 0\\): \\(r = 2\\) é raiz dupla, e tanto \\(e^{2x}\\) quanto \\(xe^{2x}\\) já resolvem a homogênea. Pela regra de modificação, \\(s = 2\\). (Substituindo \\(y_{p} = Ax^{2}e^{2x}\\) sobra \\(2Ae^{2x} = e^{2x}\\), isto é, \\(A = 1/2\\).)",
+     "gab": {
+      "t": "num",
+      "v": [
+       2
+      ],
+      "u": "",
+      "dica": "expoente s"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um oscilador sem amortecimento, com \\(m = 2\\,\\mathrm{kg}\\) e \\(k = 200\\,\\mathrm{N/m}\\), é forçado por \\(8\\cos(\\omega_{0}t)\\,\\mathrm{N}\\), exatamente na frequência natural. A que taxa a amplitude cresce e quanto ela vale em \\(t = 5\\,\\mathrm{s}\\)?",
+     "r": "\\(\\omega_{0} = \\sqrt{200/2} = 10\\,\\mathrm{rad/s}\\). Na ressonância, \\(x_{p} = \\frac{F_{0}}{2m\\omega_{0}}\\,t\\operatorname{sen}\\omega_{0}t\\): a amplitude cresce \\(F_{0}/(2m\\omega_{0}) = 8/(2\\cdot 2\\cdot 10) = 0{,}2\\,\\mathrm{m/s}\\). Em \\(5\\,\\mathrm{s}\\): \\(0{,}2\\cdot 5 = 1{,}0\\,\\mathrm{m}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.2,
+       1
+      ],
+      "u": "m/s;m",
+      "dica": "taxa (m/s) e amplitude (m); sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Ache a solução particular de \\(y'' + y' - 2y = 10\\cos x\\) da forma \\(A\\cos x + B\\operatorname{sen} x\\).",
+     "r": "As raízes características são \\(1\\) e \\(-2\\), então \\(\\cos x\\) não resolve a homogênea e o chute é \\(y_{p} = A\\cos x + B\\operatorname{sen} x\\). Substituindo: \\((-3A + B)\\cos x + (-A - 3B)\\operatorname{sen} x = 10\\cos x\\). Sistema: \\(-3A + B = 10\\) e \\(-A - 3B = 0\\), que dá \\(A = -3\\), \\(B = 1\\). Resposta: \\(y_{p} = -3\\cos x + \\operatorname{sen} x\\). O seno aparece mesmo com a força sendo só cosseno, por causa do termo \\(y'\\).",
+     "gab": {
+      "t": "expr",
+      "v": "-3*cos(x)+sen(x)",
+      "var": "x",
+      "dica": "y_p(x)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Sabendo que \\(y_{1} = x\\) e \\(y_{2} = x^{2}\\) resolvem a homogênea de \\(x^{2}y'' - 2xy' + 2y = x^{3}\\) (\\(x > 0\\)), ache uma solução particular por variação de parâmetros.",
+     "r": "Primeiro a forma padrão: dividindo por \\(x^{2}\\), \\(y'' - (2/x)y' + (2/x^{2})y = x\\), então \\(g = x\\) (e não \\(x^{3}\\)). \\(W = x\\cdot 2x - 1\\cdot x^{2} = x^{2}\\). \\(u_{1}' = -y_{2}g/W = -x^{2}\\cdot x/x^{2} = -x \\to u_{1} = -x^{2}/2\\). \\(u_{2}' = y_{1}g/W = x\\cdot x/x^{2} = 1 \\to u_{2} = x\\). \\(y_{p} = u_{1}y_{1} + u_{2}y_{2} = -x^{3}/2 + x^{3} = x^{3}/2\\). Conferindo: \\(x^{2}(3x) - 2x(3x^{2}/2) + x^{3} = x^{3}\\).",
+     "gab": {
+      "t": "expr",
+      "v": "x^3/2",
+      "var": "x",
+      "dica": "y_p(x)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um oscilador em repouso, \\(y'' + y = g(t)\\) com \\(y(0) = y'(0) = 0\\), recebe uma força que cresce linearmente, \\(g(t) = t\\). Use a forma de Green com \\(y_{1} = \\cos t\\) e \\(y_{2} = \\operatorname{sen} t\\) para achar \\(y(t)\\).",
+     "r": "\\(W = \\cos^{2}t + \\operatorname{sen}^{2}t = 1\\). \\(G(t, s) = y_{1}(s)y_{2}(t) - y_{1}(t)y_{2}(s) = \\cos s\\operatorname{sen} t - \\cos t\\operatorname{sen} s = \\operatorname{sen}(t - s)\\). Integrando de \\(0\\) a \\(t\\) (o que já impõe repouso inicial): \\[y(t) = \\int_{0}^{t} \\operatorname{sen}(t - s)\\,s\\,ds = t - \\operatorname{sen} t\\] (por partes). Conferindo: \\(y'' + y = \\operatorname{sen} t + t - \\operatorname{sen} t = t\\), \\(y(0) = 0\\) e \\(y'(0) = 1 - \\cos 0 = 0\\). A resposta segue a força, \\(y \\approx t\\), com uma oscilação livre por cima.",
+     "gab": {
+      "t": "expr",
+      "v": "t-sen(t)",
+      "var": "t",
+      "dica": "y(t)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Ache uma solução particular de \\(y'' - 2y' + 2y = e^{x}\\cos x\\).",
+     "r": "Característica: \\(r^{2} - 2r + 2 = 0 \\to r = 1 \\pm i\\). Como \\(e^{x}\\cos x\\) já resolve a homogênea, a regra de modificação pede \\(s = 1\\): \\(y_{p} = xe^{x}(A\\cos x + B\\operatorname{sen} x)\\). Escreva \\(y_{p} = xu\\), com \\(u = e^{x}(A\\cos x + B\\operatorname{sen} x)\\) solução da homogênea. Então \\(y_{p}'' - 2y_{p}' + 2y_{p} = 2u' - 2u = 2e^{x}(B\\cos x - A\\operatorname{sen} x)\\). Igualando a \\(e^{x}\\cos x\\): \\(A = 0\\), \\(B = 1/2\\). Resposta: \\(y_{p} = \\tfrac{1}{2}xe^{x}\\operatorname{sen} x\\).",
+     "gab": {
+      "t": "expr",
+      "v": "x*exp(x)*sen(x)/2",
+      "var": "x",
+      "dica": "y_p(x)"
      }
     }
    ],
@@ -1011,6 +1307,86 @@
       "u": "; s",
       "dica": "amplitude máxima e período (s)"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um oscilador tem \\(m = 2\\,\\mathrm{kg}\\), \\(k = 72\\,\\mathrm{N/m}\\) e \\(b = 4\\,\\mathrm{N\\cdot s/m}\\). Calcule a taxa de amortecimento \\(\\gamma\\) e a frequência amortecida \\(\\omega_{d}\\).",
+     "r": "\\(\\omega_{0} = \\sqrt{72/2} = 6\\,\\mathrm{rad/s}\\) e \\(\\gamma = b/(2m) = 4/4 = 1\\,\\mathrm{s^{-1}}\\). Como \\(\\gamma < \\omega_{0}\\), é subamortecido, com \\(\\omega_{d} = \\sqrt{\\omega_{0}^{2} - \\gamma^{2}} = \\sqrt{35} \\approx 5{,}916\\,\\mathrm{rad/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       5.91608
+      ],
+      "u": "1/s;rad/s",
+      "dica": "gama e omega_d; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um oscilador forçado tem \\(\\omega_{0} = 10\\,\\mathrm{rad/s}\\) e \\(\\gamma = 3\\,\\mathrm{s^{-1}}\\). Em que frequência de forçamento a amplitude do regime estacionário é máxima?",
+     "r": "\\(\\omega_{r} = \\sqrt{\\omega_{0}^{2} - 2\\gamma^{2}} = \\sqrt{100 - 18} = \\sqrt{82} \\approx 9{,}055\\,\\mathrm{rad/s}\\). Com amortecimento forte, o pico fica visivelmente abaixo de \\(\\omega_{0}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       9.05539
+      ],
+      "u": "rad/s",
+      "dica": "omega_r em rad/s"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um oscilador com \\(m = 0{,}5\\,\\mathrm{kg}\\), \\(k = 50\\,\\mathrm{N/m}\\) e \\(b = 1\\,\\mathrm{N\\cdot s/m}\\) é forçado por \\(2\\cos(12t)\\,\\mathrm{N}\\), acima da ressonância. Ache a amplitude do regime estacionário e o atraso de fase \\(\\delta\\), em graus.",
+     "r": "\\(\\omega_{0}^{2} = 100\\,\\mathrm{s^{-2}}\\), \\(\\gamma = 1\\,\\mathrm{s^{-1}}\\), \\(F_{0}/m = 4\\,\\mathrm{m/s^{2}}\\). \\[A = \\frac{4}{\\sqrt{(100 - 144)^{2} + 4\\cdot 1\\cdot 144}} = \\frac{4}{\\sqrt{2512}} \\approx 0{,}0798\\,\\mathrm{m}.\\] Fase: \\(\\operatorname{tg}\\delta = 24/(100 - 144) = -0{,}545\\). O denominador é negativo, então \\(\\delta\\) está no segundo quadrante: \\(\\delta = 180^{\\circ} - 28{,}6^{\\circ} \\approx 151{,}4^{\\circ}\\). Acima da ressonância a resposta fica quase em oposição à força.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.0798087,
+       151.39
+      ],
+      "u": "m;°",
+      "dica": "A (m) e delta (graus); sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um circuito RLC em série tem \\(L = 10\\,\\mathrm{mH}\\), \\(C = 100\\,\\mathrm{nF}\\) e \\(R = 10\\,\\mathrm{\\Omega}\\). Usando a analogia \\(L \\leftrightarrow m\\), \\(R \\leftrightarrow b\\), \\(1/C \\leftrightarrow k\\), ache a frequência de ressonância em kHz e o fator de qualidade.",
+     "r": "\\(\\omega_{0} = 1/\\sqrt{LC} = 1/\\sqrt{10^{-2}\\cdot 10^{-7}} \\approx 3{,}162\\times10^{4}\\,\\mathrm{rad/s}\\), ou \\(f_{0} = \\omega_{0}/2\\pi \\approx 5{,}033\\,\\mathrm{kHz}\\). \\(\\gamma = R/(2L) = 500\\,\\mathrm{s^{-1}}\\) e \\(Q = \\omega_{0}/(2\\gamma) = \\omega_{0}L/R \\approx 31{,}6\\). Um \\(Q\\) dessa ordem já seleciona uma faixa estreita em torno de \\(f_{0}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5.03292,
+       31.6228
+      ],
+      "u": "kHz;",
+      "dica": "f0 em kHz e Q; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um motor de \\(50\\,\\mathrm{kg}\\) está apoiado em molas de rigidez total \\(2{,}0\\times10^{5}\\,\\mathrm{N/m}\\), com amortecimento \\(b = 500\\,\\mathrm{N\\cdot s/m}\\). Um desbalanceamento produz força vertical de amplitude \\(100\\,\\mathrm{N}\\) na rotação de \\(600\\,\\mathrm{rpm}\\). Ache a amplitude da vibração em regime, em mm, e quantas vezes ela supera o deslocamento estático \\(F_{0}/k\\).",
+     "r": "\\(\\omega = 600\\cdot 2\\pi/60 \\approx 62{,}83\\,\\mathrm{rad/s}\\); \\(\\omega_{0} = \\sqrt{2{,}0\\times10^{5}/50} \\approx 63{,}25\\,\\mathrm{rad/s}\\); \\(\\gamma = 500/100 = 5\\,\\mathrm{s^{-1}}\\). A máquina gira quase na frequência natural. \\[A = \\frac{100/50}{\\sqrt{(4000 - 3947{,}8)^{2} + 4\\cdot 25\\cdot 3947{,}8}} \\approx 3{,}17\\times10^{-3}\\,\\mathrm{m} = 3{,}17\\,\\mathrm{mm}.\\] Deslocamento estático: \\(F_{0}/k = 0{,}5\\,\\mathrm{mm}\\). Razão: \\(\\approx 6{,}34\\), próxima de \\(Q = \\omega_{0}/2\\gamma \\approx 6{,}32\\). Para reduzir a vibração, afaste \\(\\omega_{0}\\) da rotação (molas mais moles ou mais rígidas).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.17219,
+       6.34438
+      ],
+      "u": "mm;",
+      "dica": "A em mm e razão; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Resolva \\(x'' + 2x' + 5x = 10\\cos t\\) com \\(x(0) = 0\\) e \\(x'(0) = 0\\). Identifique o transiente e a amplitude do regime estacionário.",
+     "r": "Particular: \\(x_{p} = A\\cos t + B\\operatorname{sen} t\\) dá \\((4A + 2B)\\cos t + (4B - 2A)\\operatorname{sen} t = 10\\cos t\\), logo \\(A = 2\\), \\(B = 1\\). Homogênea: \\(r = -1 \\pm 2i\\), \\(x_{h} = e^{-t}(C_{1}\\cos 2t + C_{2}\\operatorname{sen} 2t)\\). \\(x(0) = 0\\): \\(C_{1} = -2\\). \\(x'(0) = -C_{1} + 2C_{2} + B = 0\\): \\(C_{2} = -3/2\\). \\[x = 2\\cos t + \\operatorname{sen} t - e^{-t}\\left(2\\cos 2t + \\tfrac{3}{2}\\operatorname{sen} 2t\\right).\\] O termo com \\(e^{-t}\\) é o transiente; o regime estacionário é \\(2\\cos t + \\operatorname{sen} t\\), de amplitude \\(\\sqrt{5} \\approx 2{,}236\\).",
+     "gab": {
+      "t": "expr",
+      "v": "2*cos(t)+sen(t)-exp(-t)*(2*cos(2*t)+1.5*sen(2*t))",
+      "var": "t",
+      "dica": "x(t)"
+     }
     }
    ],
    "questoes": [
@@ -1232,6 +1608,87 @@
       "v": "1-2*x^2",
       "var": "x",
       "dica": "polinômio y(x) com a0=1"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para \\(y'' + y = 0\\) a recorrência é \\(a_{n+2} = -a_{n}/[(n + 2)(n + 1)]\\). Com \\(a_{0} = 1\\) e \\(a_{1} = 0\\), quanto vale \\(a_{4}\\)?",
+     "r": "\\(a_{2} = -a_{0}/(2\\cdot 1) = -1/2\\) e \\(a_{4} = -a_{2}/(4\\cdot 3) = 1/24 \\approx 0{,}0417\\). É a série do cosseno, \\(1 - x^{2}/2! + x^{4}/4! - \\dots\\)",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.0416667
+      ],
+      "u": "",
+      "dica": "a4 (pode digitar 1/24)"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Ache os expoentes \\(r\\) das soluções \\(y = x^{r}\\) da equação de Euler \\(x^{2}y'' + 4xy' + 2y = 0\\).",
+     "r": "\\(r(r - 1) + 4r + 2 = r^{2} + 3r + 2 = (r + 1)(r + 2) = 0\\), então \\(r = -1\\) e \\(r = -2\\). Solução geral para \\(x > 0\\): \\(y = C_{1}/x + C_{2}/x^{2}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1,
+       -2
+      ],
+      "u": "",
+      "dica": "as duas raízes; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Na equação de Bessel de ordem \\(1/3\\), \\(x^{2}y'' + xy' + (x^{2} - 1/9)y = 0\\), verifique que \\(x = 0\\) é ponto singular regular e ache as raízes indiciais.",
+     "r": "Forma padrão: \\(p = 1/x\\) e \\(q = (x^{2} - 1/9)/x^{2}\\). \\(xp = 1\\) e \\(x^{2}q = x^{2} - 1/9\\) são analíticas em \\(0\\): singular regular. \\(p_{0} = 1\\), \\(q_{0} = -1/9\\). Indicial: \\(r(r - 1) + r - 1/9 = r^{2} - 1/9 = 0\\), então \\(r = \\pm 1/3\\). As soluções começam como \\(x^{1/3}\\) e \\(x^{-1/3}\\); a segunda diverge na origem.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.333333,
+       -0.333333
+      ],
+      "u": "",
+      "dica": "as duas raízes; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(y'' + xy' + y = 0\\) por série em torno de \\(x = 0\\), com \\(y(0) = 1\\) e \\(y'(0) = 0\\). Dê \\(a_{2}\\) e \\(a_{4}\\).",
+     "r": "Substituindo \\(y = \\sum a_{n}x^{n}\\): \\(\\sum (n + 2)(n + 1)a_{n+2}x^{n} + \\sum na_{n}x^{n} + \\sum a_{n}x^{n} = 0\\). Coeficiente de \\(x^{n}\\): \\((n + 2)(n + 1)a_{n+2} + (n + 1)a_{n} = 0\\), ou \\(a_{n+2} = -a_{n}/(n + 2)\\). Com \\(a_{0} = 1\\), \\(a_{1} = 0\\): \\(a_{2} = -1/2\\), \\(a_{4} = -a_{2}/4 = 1/8\\). A série \\(1 - x^{2}/2 + x^{4}/8 - \\dots\\) é a de \\(e^{-x^{2}/2}\\), que de fato resolve a equação.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -0.5,
+       0.125
+      ],
+      "u": "",
+      "dica": "a2 e a4; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) A equação de Legendre \\((1 - x^{2})y'' - 2xy' + \\ell(\\ell + 1)y = 0\\) aparece ao separar a equação de Laplace em coordenadas esféricas. Para \\(\\ell = 3\\), ache a recorrência dos coeficientes em torno de \\(x = 0\\) e a solução polinomial com \\(a_{0} = 0\\) e \\(a_{1} = 1\\).",
+     "r": "Coeficiente de \\(x^{n}\\): \\((n + 2)(n + 1)a_{n+2} - n(n - 1)a_{n} - 2na_{n} + \\ell(\\ell + 1)a_{n} = 0\\), logo \\[a_{n+2} = \\frac{n(n + 1) - \\ell(\\ell + 1)}{(n + 2)(n + 1)}\\,a_{n}.\\] Com \\(\\ell = 3\\): \\(a_{3} = (2 - 12)a_{1}/6 = -5/3\\) e \\(a_{5} = (12 - 12)a_{3}/20 = 0\\). A série ímpar termina: \\(y = x - \\tfrac{5}{3}x^{3}\\), proporcional ao polinômio de Legendre \\(P_{3} = (5x^{3} - 3x)/2\\). A outra solução (série par) não termina e diverge em \\(x = \\pm 1\\), que são os pontos singulares.",
+     "gab": {
+      "t": "expr",
+      "v": "x-5*x^3/3",
+      "var": "x",
+      "dica": "y(x)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Para \\(4xy'' + 2y' + y = 0\\), mostre que \\(x = 0\\) é singular regular e ache as raízes indiciais. Depois, para a raiz \\(r = 0\\) com \\(a_{0} = 1\\), calcule \\(a_{1}\\) e \\(a_{2}\\).",
+     "r": "Forma padrão: \\(p = 1/(2x)\\), \\(q = 1/(4x)\\). \\(xp = 1/2\\) e \\(x^{2}q = x/4\\) são analíticas: singular regular, com \\(p_{0} = 1/2\\) e \\(q_{0} = 0\\). Indicial: \\(r(r - 1) + r/2 = r(r - 1/2) = 0\\), então \\(r = 0\\) e \\(r = 1/2\\). Para \\(r = 0\\), o coeficiente de \\(x^{n}\\) dá \\(4(n + 1)na_{n+1} + 2(n + 1)a_{n+1} + a_{n} = 0\\), ou \\(a_{n+1} = -a_{n}/[(2n + 2)(2n + 1)]\\). Assim \\(a_{1} = -1/2\\) e \\(a_{2} = 1/24 \\approx 0{,}0417\\). A série \\(1 - x/2 + x^{2}/24 - \\dots\\) é \\(\\cos\\sqrt{x}\\); a outra solução, com \\(r = 1/2\\), é \\(\\operatorname{sen}\\sqrt{x}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.5,
+       -0.5,
+       0.0416667
+      ],
+      "u": "",
+      "dica": "maior raiz indicial, a1 e a2; sep. por ;"
      }
     }
    ],
@@ -1460,6 +1917,88 @@
       ],
       "dica": "classificação"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Ache os autovalores de \\(A = \\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix}\\) e diga o tipo do equilíbrio na origem de \\(\\mathbf{x}' = A\\mathbf{x}\\).",
+     "r": "\\(\\tau = 7\\) e \\(\\Delta = 12 - 2 = 10\\): \\(\\lambda^{2} - 7\\lambda + 10 = (\\lambda - 2)(\\lambda - 5) = 0\\), então \\(\\lambda = 2\\) e \\(\\lambda = 5\\). Reais e positivos: nó instável.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       5
+      ],
+      "u": "",
+      "dica": "os dois autovalores; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Escreva \\(x'' + 3x' + 2x = 0\\) como sistema com \\(u = x\\) e \\(v = x'\\) e classifique a origem pelo traço e pelo determinante.",
+     "r": "\\(u' = v\\) e \\(v' = -2u - 3v\\): \\(A = \\begin{pmatrix} 0 & 1 \\\\ -2 & -3 \\end{pmatrix}\\). \\(\\tau = -3\\), \\(\\Delta = 2\\) e \\(\\tau^{2} - 4\\Delta = 1 > 0\\): autovalores reais \\(-1\\) e \\(-2\\), ambos negativos. Nó estável, que é o oscilador superamortecido visto no plano de fase.",
+     "gab": {
+      "t": "txt",
+      "v": [
+       "no estavel",
+       "nó estável",
+       "no assintoticamente estavel"
+      ],
+      "dica": "classificação"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva \\(\\mathbf{x}' = \\begin{pmatrix} 1 & 1 \\\\ 4 & 1 \\end{pmatrix}\\mathbf{x}\\) com \\(\\mathbf{x}(0) = (2, 0)\\). Dê a primeira componente, \\(x_{1}(t)\\).",
+     "r": "\\(\\lambda^{2} - 2\\lambda - 3 = 0 \\to \\lambda = 3\\) e \\(\\lambda = -1\\). Autovetores: \\((A - 3I)v = 0\\) dá \\(v_{1} = (1, 2)\\); \\((A + I)v = 0\\) dá \\(v_{2} = (1, -2)\\). Condição inicial: \\(c_{1} + c_{2} = 2\\) e \\(2c_{1} - 2c_{2} = 0\\), logo \\(c_{1} = c_{2} = 1\\). \\(\\mathbf{x} = (1, 2)e^{3t} + (1, -2)e^{-t}\\), isto é, \\(x_{1} = e^{3t} + e^{-t}\\) e \\(x_{2} = 2e^{3t} - 2e^{-t}\\). Sinais opostos: a origem é uma sela.",
+     "gab": {
+      "t": "expr",
+      "v": "exp(3*t)+exp(-t)",
+      "var": "t",
+      "dica": "x1(t)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "O oscilador amortecido \\(x'' + 2x' + kx = 0\\) (\\(k > 0\\)) vira o sistema de matriz \\(\\begin{pmatrix} 0 & 1 \\\\ -k & -2 \\end{pmatrix}\\). Para que valor de \\(k\\) a origem deixa de ser nó e passa a ser espiral?",
+     "r": "\\(\\tau = -2\\) e \\(\\Delta = k\\). A fronteira entre nó e espiral é \\(\\tau^{2} = 4\\Delta\\): \\(4 = 4k\\), então \\(k = 1\\). Para \\(0 < k < 1\\), autovalores reais negativos (nó estável, superamortecido); para \\(k > 1\\), complexos com parte real \\(-1\\) (espiral estável, subamortecido). Em \\(k = 1\\) o amortecimento é crítico.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1
+      ],
+      "u": "",
+      "dica": "valor de k"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Duas espécies competem segundo \\(x' = x(3 - x - 2y)\\) e \\(y' = y(2 - x - y)\\). Ache o equilíbrio de coexistência (\\(x, y > 0\\)), calcule o determinante da jacobiana nesse ponto e classifique-o.",
+     "r": "Coexistência: \\(3 - x - 2y = 0\\) e \\(2 - x - y = 0\\). Subtraindo, \\(y = 1\\) e então \\(x = 1\\). Jacobiana: \\(J = \\begin{pmatrix} 3 - 2x - 2y & -2x \\\\ -y & 2 - x - 2y \\end{pmatrix}\\), que em \\((1, 1)\\) vale \\(\\begin{pmatrix} -1 & -2 \\\\ -1 & -1 \\end{pmatrix}\\). \\(\\Delta = 1 - 2 = -1 < 0\\): sela, instável. A coexistência não se sustenta: conforme a condição inicial, o sistema termina em \\((3, 0)\\) ou em \\((0, 2)\\), que são nós estáveis.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       1,
+       -1
+      ],
+      "u": "",
+      "dica": "x*, y* e det J; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Num modelo de Lotka-Volterra, \\(x' = 0{,}8x - 0{,}02xy\\) (presas) e \\(y' = -0{,}2y + 0{,}001xy\\) (predadores), com o tempo em anos. Ache o equilíbrio de coexistência e o período das pequenas oscilações em torno dele.",
+     "r": "Equilíbrio: \\(0{,}8 - 0{,}02y = 0 \\to y^{*} = 40\\) e \\(-0{,}2 + 0{,}001x = 0 \\to x^{*} = 200\\). Jacobiana nesse ponto: \\(J = \\begin{pmatrix} 0 & -0{,}02\\cdot 200 \\\\ 0{,}001\\cdot 40 & 0 \\end{pmatrix} = \\begin{pmatrix} 0 & -4 \\\\ 0{,}04 & 0 \\end{pmatrix}\\). \\(\\tau = 0\\), \\(\\Delta = 0{,}16\\): \\(\\lambda = \\pm 0{,}4i\\), centro na aproximação linear. Período: \\(T = 2\\pi/0{,}4 \\approx 15{,}71\\) anos. Repare que o período só depende de \\(\\sqrt{ac} = \\sqrt{0{,}8\\cdot 0{,}2}\\), e não dos coeficientes de interação.",
+     "gab": {
+      "t": "num",
+      "v": [
+       200,
+       40,
+       15.708
+      ],
+      "u": ";;anos",
+      "dica": "x*, y* e período em anos; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -1675,6 +2214,75 @@
       "v": "(sin(2*t)-2*t*cos(2*t))/8",
       "var": "t",
       "dica": "y(t)"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Ache \\(\\mathcal{L}\\{e^{-2t}\\cos 3t\\}\\).",
+     "r": "Da tabela, \\(\\mathcal{L}\\{\\cos 3t\\} = s/(s^{2} + 9)\\). Multiplicar por \\(e^{-2t}\\) desloca \\(s \\to s + 2\\): \\[F(s) = \\frac{s + 2}{(s + 2)^{2} + 9}.\\]",
+     "gab": {
+      "t": "expr",
+      "v": "(s+2)/((s+2)^2+9)",
+      "var": "s",
+      "dica": "F(s)"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Ache \\(\\mathcal{L}\\{u(t - 2)\\,(t - 2)\\}\\), uma rampa que começa em \\(t = 2\\).",
+     "r": "A função é \\(f(t) = t\\) atrasada de \\(2\\). \\(\\mathcal{L}\\{t\\} = 1/s^{2}\\), e o atraso multiplica por \\(e^{-2s}\\): \\(F(s) = e^{-2s}/s^{2}\\).",
+     "gab": {
+      "t": "expr",
+      "v": "exp(-2*s)/s^2",
+      "var": "s",
+      "dica": "F(s)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Ache a transformada inversa de \\(F(s) = \\dfrac{s + 5}{(s + 1)(s + 3)}\\).",
+     "r": "Frações parciais: \\(F = A/(s + 1) + B/(s + 3)\\). Tapando o fator \\((s + 1)\\) e fazendo \\(s = -1\\): \\(A = 4/2 = 2\\). Tapando \\((s + 3)\\) e fazendo \\(s = -3\\): \\(B = 2/(-2) = -1\\). Então \\(f(t) = 2e^{-t} - e^{-3t}\\). Conferência rápida: \\(f(0) = 1\\), e de fato \\(\\lim_{s\\to\\infty} sF(s) = 1\\).",
+     "gab": {
+      "t": "expr",
+      "v": "2*exp(-t)-exp(-3*t)",
+      "var": "t",
+      "dica": "f(t)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Resolva por Laplace \\(y'' + 2y' + 5y = 0\\) com \\(y(0) = 1\\) e \\(y'(0) = -1\\).",
+     "r": "Transformando: \\(s^{2}Y - s + 1 + 2(sY - 1) + 5Y = 0\\), ou \\((s^{2} + 2s + 5)Y = s + 1\\). Completando o quadrado: \\[Y = \\frac{s + 1}{(s + 1)^{2} + 4}.\\] É a transformada de \\(\\cos 2t\\) deslocada em \\(s\\): \\(y = e^{-t}\\cos 2t\\). Os polos \\(-1 \\pm 2i\\) já anunciavam decaimento \\(e^{-t}\\) com oscilação de frequência 2.",
+     "gab": {
+      "t": "expr",
+      "v": "exp(-t)*cos(2*t)",
+      "var": "t",
+      "dica": "y(t)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um bloco de \\(1\\,\\mathrm{kg}\\) em repouso, preso a uma mola de \\(10\\,\\mathrm{N/m}\\) e a um amortecedor de \\(2\\,\\mathrm{N\\cdot s/m}\\), leva uma martelada que transfere impulso de \\(6\\,\\mathrm{N\\cdot s}\\) em \\(t = 0\\): \\(y'' + 2y' + 10y = 6\\,\\delta(t)\\), com \\(y(0) = y'(0) = 0\\). Ache \\(y(t)\\) para \\(t > 0\\).",
+     "r": "\\(\\mathcal{L}\\{\\delta(t)\\} = 1\\), então \\((s^{2} + 2s + 10)Y = 6\\) e \\[Y = \\frac{6}{(s + 1)^{2} + 9} = 2\\cdot\\frac{3}{(s + 1)^{2} + 9}.\\] Pela tabela com deslocamento em \\(s\\): \\(y = 2e^{-t}\\operatorname{sen} 3t\\) (em metros). Leitura física: o impulso equivale a dar ao bloco a velocidade inicial \\(J/m = 6\\,\\mathrm{m/s}\\), e de fato \\(y'(0^{+}) = 2\\cdot 3 = 6\\).",
+     "gab": {
+      "t": "expr",
+      "v": "2*exp(-t)*sen(3*t)",
+      "var": "t",
+      "dica": "y(t)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um sistema tem função de transferência \\(H(s) = \\dfrac{1}{s^{2} + 3s + 2}\\). Ache a resposta ao impulso \\(h(t)\\), o instante em que ela é máxima e o valor desse máximo.",
+     "r": "\\(H = \\dfrac{1}{(s + 1)(s + 2)} = \\dfrac{1}{s + 1} - \\dfrac{1}{s + 2}\\), então \\(h(t) = e^{-t} - e^{-2t}\\). Máximo: \\(h' = -e^{-t} + 2e^{-2t} = 0 \\to e^{-t} = 1/2 \\to t = \\ln 2 \\approx 0{,}693\\). Valor: \\(h = 1/2 - 1/4 = 0{,}25\\). Polos reais negativos: a resposta sobe, passa pelo pico e decai sem oscilar.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.693147,
+       0.25
+      ],
+      "u": "",
+      "dica": "t do pico e h máximo; sep. por ;"
      }
     }
    ],

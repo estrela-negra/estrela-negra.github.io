@@ -118,6 +118,89 @@
       "u": "A",
       "dica": "corrente em A"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "A carga que atravessa a seção de um condutor é \\(q(t) = 5t^2 + 2t\\), com \\(q\\) em mC e \\(t\\) em s. Obtenha a corrente \\(i(t)\\), em mA.",
+     "r": "A corrente é a taxa de variação da carga: \\[ i(t) = \\frac{dq}{dt} = 10t + 2 \\ \\ (\\mathrm{mA}) \\] Em \\(t = 1\\,\\mathrm{s}\\), por exemplo, \\(i = 12\\,\\mathrm{mA}\\).",
+     "gab": {
+      "t": "expr",
+      "v": "10*t+2",
+      "var": "t",
+      "dica": "i(t) em mA, t em s"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um divisor de tensão é formado por \\(R_1 = 3\\,\\mathrm{k\\Omega}\\) em série com \\(R_2 = 9\\,\\mathrm{k\\Omega}\\), alimentado por \\(12\\,\\mathrm{V}\\). Qual a tensão sobre \\(R_2\\), sem carga ligada?",
+     "r": "\\[ v_2 = \\frac{R_2}{R_1 + R_2}\\,v = \\frac{9}{3 + 9} \\times 12 = 9{,}0\\,\\mathrm{V} \\] O resistor maior fica com a maior parte da tensão.",
+     "gab": {
+      "t": "num",
+      "v": [
+       9
+      ],
+      "u": "V",
+      "dica": "tensão em V"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma fonte de corrente de \\(6\\,\\mathrm{A}\\) alimenta dois resistores em paralelo, de \\(4\\,\\Omega\\) e \\(12\\,\\Omega\\). Calcule a corrente em cada resistor e a potência total fornecida pela fonte.",
+     "r": "Passo 1 (divisor de corrente): a corrente em cada ramo é proporcional à resistência do outro ramo. \\(i_{4} = \\dfrac{12}{4 + 12} \\times 6 = 4{,}5\\,\\mathrm{A}\\) e \\(i_{12} = \\dfrac{4}{4 + 12} \\times 6 = 1{,}5\\,\\mathrm{A}\\). Passo 2: \\(R_p = \\dfrac{4 \\times 12}{16} = 3{,}0\\,\\Omega\\), então a tensão comum é \\(v = R_p\\,i = 18\\,\\mathrm{V}\\). Passo 3: \\[ p = v\\,i = 18 \\times 6 = 108\\,\\mathrm{W} \\] Conferência: \\(4 \\times 4{,}5^2 + 12 \\times 1{,}5^2 = 108\\,\\mathrm{W}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4.5,
+       1.5,
+       108
+      ],
+      "u": "A;A;W",
+      "dica": "i no 4 Ω (A); i no 12 Ω (A); P (W), por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma bateria de \\(12\\,\\mathrm{V}\\) é recarregada com corrente constante de \\(2{,}5\\,\\mathrm{A}\\), que entra pelo terminal positivo, durante \\(4\\,\\mathrm{h}\\). Pela convenção passiva, qual a potência absorvida pela bateria, a energia recebida em Wh e a carga transferida em Ah?",
+     "r": "Passo 1: a corrente entra pelo terminal de potencial mais alto, então o elemento absorve potência: \\(p = v\\,i = 12 \\times 2{,}5 = 30\\,\\mathrm{W}\\). Passo 2: \\(w = p\\,t = 30 \\times 4 = 120\\,\\mathrm{Wh}\\). Passo 3: \\[ q = i\\,t = 2{,}5 \\times 4 = 10\\,\\mathrm{Ah} \\ (= 36\\,000\\,\\mathrm{C}) \\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       30,
+       120,
+       10
+      ],
+      "u": "W;Wh;Ah",
+      "dica": "P (W); energia (Wh); carga (Ah), por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma ponte de Wheatstone é alimentada por \\(10\\,\\mathrm{V}\\). O braço esquerdo tem \\(R_1 = 100\\,\\Omega\\) (em cima) em série com \\(R_2 = 200\\,\\Omega\\) (embaixo), com o ponto médio \\(a\\). O braço direito tem um sensor resistivo \\(R_3 = 150\\,\\Omega\\) (em cima) em série com \\(R_4 = 150\\,\\Omega\\) (embaixo), com o ponto médio \\(b\\). Calcule \\(v_{ab}\\) com o detector em aberto e o valor de \\(R_3\\) que equilibra a ponte.",
+     "r": "Passo 1: cada braço é um divisor de tensão. \\(v_a = \\dfrac{200}{100 + 200} \\times 10 \\approx 6{,}667\\,\\mathrm{V}\\) e \\(v_b = \\dfrac{150}{150 + 150} \\times 10 = 5{,}00\\,\\mathrm{V}\\). Passo 2: \\(v_{ab} = v_a - v_b \\approx 1{,}667\\,\\mathrm{V}\\). Passo 3: equilíbrio exige \\(v_a = v_b\\), isto é, \\(R_1/R_2 = R_3/R_4\\): \\[ R_3 = \\frac{R_1}{R_2}\\,R_4 = \\frac{100}{200} \\times 150 = 75\\,\\Omega \\] É assim que se mede uma resistência desconhecida (ou a deformação de um extensômetro) por comparação.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.667,
+       75
+      ],
+      "u": "V;Ω",
+      "dica": "vab (V) e R3 de equilíbrio (Ω), por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Duas lâmpadas incandescentes têm valores nominais \\(60\\,\\mathrm{W}/120\\,\\mathrm{V}\\) e \\(100\\,\\mathrm{W}/120\\,\\mathrm{V}\\). Alguém as liga em série numa rede de \\(240\\,\\mathrm{V}\\), esperando \\(120\\,\\mathrm{V}\\) em cada uma. Supondo resistências constantes, calcule a tensão na lâmpada de 60 W e a potência dissipada em cada lâmpada.",
+     "r": "Passo 1: resistências a partir dos nominais, \\(R = V^2/P\\): \\(R_{60} = 120^2/60 = 240\\,\\Omega\\) e \\(R_{100} = 120^2/100 = 144\\,\\Omega\\). Passo 2: em série, \\(i = 240/(240 + 144) = 0{,}625\\,\\mathrm{A}\\). Passo 3: \\(v_{60} = R_{60}\\,i = 150\\,\\mathrm{V}\\) (e \\(90\\,\\mathrm{V}\\) na outra): a divisão não é igual. Passo 4: \\[ p_{60} = R_{60}\\,i^2 \\approx 93{,}75\\,\\mathrm{W}, \\qquad p_{100} = R_{100}\\,i^2 \\approx 56{,}25\\,\\mathrm{W} \\] A lâmpada de 60 W trabalha bem acima do nominal e tende a queimar; a de 100 W brilha menos que o normal.",
+     "gab": {
+      "t": "num",
+      "v": [
+       150,
+       93.75,
+       56.25
+      ],
+      "u": "V;W;W",
+      "dica": "v na de 60 W (V); P60 (W); P100 (W), por ;"
+     }
     }
    ],
    "questoes": [
@@ -338,6 +421,90 @@
       ],
       "u": "V",
       "dica": "va e vb, separados por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Numa análise nodal encontrou-se \\(v_a = 4\\,\\mathrm{V}\\) e \\(v_b = 10\\,\\mathrm{V}\\). Entre os nós \\(a\\) e \\(b\\) há um resistor de \\(2\\,\\mathrm{k\\Omega}\\). Qual a corrente de \\(a\\) para \\(b\\), com sinal, em mA?",
+     "r": "\\[ i_{a\\to b} = \\frac{v_a - v_b}{R} = \\frac{4 - 10}{2\\,\\mathrm{k\\Omega}} = -3{,}0\\,\\mathrm{mA} \\] O sinal negativo diz que a corrente real vai de \\(b\\) para \\(a\\), do potencial maior para o menor.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -3
+      ],
+      "u": "mA",
+      "dica": "corrente em mA, com sinal"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma malha única contém uma fonte de \\(24\\,\\mathrm{V}\\), um resistor de \\(4\\,\\Omega\\), uma fonte de \\(6\\,\\mathrm{V}\\) ligada em oposição à primeira e um resistor de \\(5\\,\\Omega\\). Qual a corrente de malha?",
+     "r": "LKT percorrendo a malha no sentido da corrente imposta pela fonte maior: \\(24 - 4i - 6 - 5i = 0\\). \\[ i = \\frac{24 - 6}{4 + 5} = 2{,}0\\,\\mathrm{A} \\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       2
+      ],
+      "u": "A",
+      "dica": "corrente em A"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Num circuito de duas malhas, a malha 1 (esquerda) tem uma fonte de \\(12\\,\\mathrm{V}\\), \\(R_1 = 4\\,\\Omega\\) e o ramo comum \\(R_3 = 6\\,\\Omega\\). A malha 2 (direita) tem o ramo comum, \\(R_2 = 3\\,\\Omega\\) e, no ramo externo, uma fonte de corrente de \\(1\\,\\mathrm{A}\\) no mesmo sentido (horário) da corrente de malha \\(i_2\\). Ache \\(i_1\\) e a corrente que desce por \\(R_3\\).",
+     "r": "Passo 1: a fonte de corrente está num ramo que só pertence à malha 2, então ela fixa \\(i_2 = 1\\,\\mathrm{A}\\) e não se escreve LKT nessa malha. Passo 2 (malha 1): \\(12 = 4i_1 + 6(i_1 - i_2)\\), ou \\(10i_1 = 12 + 6 \\times 1\\), que dá \\(i_1 = 1{,}8\\,\\mathrm{A}\\). Passo 3: \\[ i_{R_3} = i_1 - i_2 = 0{,}80\\,\\mathrm{A} \\] Conferência: \\(4 \\times 1{,}8 + 6 \\times 0{,}80 = 12\\,\\mathrm{V}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.8,
+       0.8
+      ],
+      "u": "A",
+      "dica": "i1 e corrente em R3 (A), por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Num circuito com dois nós além da referência, uma fonte de \\(4\\,\\mathrm{A}\\) injeta corrente no nó 1, que se liga à referência por \\(2\\,\\Omega\\) e ao nó 2 por \\(4\\,\\Omega\\). O nó 2 liga-se à referência por \\(8\\,\\Omega\\) e uma fonte de \\(1\\,\\mathrm{A}\\) retira corrente dele (do nó 2 para a referência). Monte \\(\\mathbf{G}\\,\\mathbf{v} = \\mathbf{i}\\) e ache \\(v_1\\) e \\(v_2\\).",
+     "r": "Passo 1: \\(G_{11} = \\tfrac12 + \\tfrac14 = 0{,}75\\,\\mathrm{S}\\), \\(G_{22} = \\tfrac14 + \\tfrac18 = 0{,}375\\,\\mathrm{S}\\), \\(G_{12} = G_{21} = -0{,}25\\,\\mathrm{S}\\). Passo 2: \\[ \\begin{aligned} 0{,}75\\,v_1 - 0{,}25\\,v_2 &= 4 \\\\ -0{,}25\\,v_1 + 0{,}375\\,v_2 &= -1 \\end{aligned} \\] Passo 3: o determinante é \\(0{,}75 \\times 0{,}375 - 0{,}25^2 = 0{,}21875\\). Por Cramer, \\(v_1 = (4 \\times 0{,}375 - 0{,}25)/0{,}21875 \\approx 5{,}714\\,\\mathrm{V}\\) e \\(v_2 = (-0{,}75 + 1)/0{,}21875 \\approx 1{,}143\\,\\mathrm{V}\\). Conferência no nó 1: \\(5{,}714/2 + (5{,}714 - 1{,}143)/4 \\approx 4\\,\\mathrm{A}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5.714,
+       1.143
+      ],
+      "u": "V",
+      "dica": "v1 e v2 (V), por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Numa ponte desequilibrada, uma fonte de \\(12\\,\\mathrm{V}\\) liga o nó superior à referência (nó inferior). Do nó superior ao nó 1 há \\(2\\,\\Omega\\) e do nó superior ao nó 2 há \\(4\\,\\Omega\\). Do nó 1 à referência há \\(4\\,\\Omega\\) e do nó 2 à referência há \\(2\\,\\Omega\\). Entre os nós 1 e 2 há um resistor de \\(1\\,\\Omega\\). Por análise nodal, ache \\(v_1\\), \\(v_2\\) e a corrente no resistor de \\(1\\,\\Omega\\).",
+     "r": "Passo 1: o nó superior está preso em \\(12\\,\\mathrm{V}\\) pela fonte, então sobram duas incógnitas. Passo 2 (nó 1): \\(\\dfrac{v_1 - 12}{2} + \\dfrac{v_1}{4} + \\dfrac{v_1 - v_2}{1} = 0\\), ou \\(1{,}75\\,v_1 - v_2 = 6\\). Passo 3 (nó 2): \\(\\dfrac{v_2 - 12}{4} + \\dfrac{v_2}{2} + \\dfrac{v_2 - v_1}{1} = 0\\), ou \\(-v_1 + 1{,}75\\,v_2 = 3\\). Passo 4: substituindo \\(v_2 = 1{,}75\\,v_1 - 6\\) na segunda, \\(2{,}0625\\,v_1 = 13{,}5\\): \\[ v_1 \\approx 6{,}545\\,\\mathrm{V}, \\qquad v_2 \\approx 5{,}455\\,\\mathrm{V}, \\qquad i_{1\\to2} = \\frac{v_1 - v_2}{1} \\approx 1{,}091\\,\\mathrm{A} \\] Sem o resistor de \\(1\\,\\Omega\\) os divisores dariam 8 V e 4 V; a ligação entre os nós aproxima as duas tensões.",
+     "gab": {
+      "t": "num",
+      "v": [
+       6.545,
+       5.455,
+       1.091
+      ],
+      "u": "V;V;A",
+      "dica": "v1 (V); v2 (V); i no 1 Ω (A), por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) No sistema elétrico de um carro, o alternador é modelado por \\(14{,}4\\,\\mathrm{V}\\) em série com \\(0{,}05\\,\\Omega\\) e a bateria por \\(12{,}2\\,\\mathrm{V}\\) em série com \\(0{,}02\\,\\Omega\\). Os dois estão em paralelo com as cargas ligadas (faróis e ventilação), equivalentes a \\(0{,}5\\,\\Omega\\). Por análise nodal, ache a tensão do barramento, a corrente fornecida pelo alternador e o módulo da corrente na bateria. A bateria está carregando ou descarregando?",
+     "r": "Passo 1: um único nó desconhecido \\(v\\) (o barramento), com a referência no negativo comum. Passo 2: \\(\\dfrac{14{,}4 - v}{0{,}05} + \\dfrac{12{,}2 - v}{0{,}02} = \\dfrac{v}{0{,}5}\\), isto é, \\(288 - 20v + 610 - 50v = 2v\\), que dá \\(v = 898/72 \\approx 12{,}47\\,\\mathrm{V}\\). Passo 3: \\(i_{alt} = (14{,}4 - 12{,}47)/0{,}05 \\approx 38{,}56\\,\\mathrm{A}\\). Passo 4: \\[ i_{bat} = \\frac{12{,}2 - 12{,}47}{0{,}02} \\approx -13{,}61\\,\\mathrm{A} \\] O sinal negativo mostra corrente entrando no positivo da bateria: ela está carregando com cerca de \\(13{,}61\\,\\mathrm{A}\\). Conferência: carga \\(= 12{,}47/0{,}5 \\approx 24{,}94\\,\\mathrm{A} = 38{,}56 - 13{,}61\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       12.47,
+       38.56,
+       13.61
+      ],
+      "u": "V;A;A",
+      "dica": "v (V); i do alternador (A); |i| da bateria (A), por ;"
      }
     }
    ],
@@ -567,6 +734,93 @@
       "u": "",
       "dica": "Vth (V); Rth (Ω); IN (A), por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um circuito tem equivalente de Thévenin \\(V_{Th} = 12\\,\\mathrm{V}\\) e \\(R_{Th} = 8\\,\\Omega\\). Que carga resistiva recebe a máxima potência e quanto vale essa potência?",
+     "r": "A condição é \\(R_L = R_{Th} = 8\\,\\Omega\\). \\[ p_{max} = \\frac{V_{Th}^2}{4R_{Th}} = \\frac{12^2}{4 \\times 8} = 4{,}5\\,\\mathrm{W} \\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       8,
+       4.5
+      ],
+      "u": "Ω;W",
+      "dica": "RL (Ω) e Pmax (W), por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um divisor de tensão tem \\(15\\,\\mathrm{V}\\) aplicados sobre \\(R_1 = 10\\,\\mathrm{k\\Omega}\\) em série com \\(R_2 = 5\\,\\mathrm{k\\Omega}\\), e a saída é tomada sobre \\(R_2\\). Ache o equivalente de Thévenin visto pela saída.",
+     "r": "\\(V_{Th}\\) é a tensão em aberto: \\(V_{Th} = \\dfrac{5}{10 + 5} \\times 15 = 5{,}0\\,\\mathrm{V}\\). Zerando a fonte (curto), os dois resistores ficam em paralelo vistos da saída: \\[ R_{Th} = \\frac{10 \\times 5}{10 + 5} \\approx 3{,}33\\,\\mathrm{k\\Omega} \\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       3.333
+      ],
+      "u": "V;kΩ",
+      "dica": "Vth (V) e Rth (kΩ), por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um nó \\(x\\) está ligado à referência por \\(R = 4\\,\\Omega\\). Uma fonte de \\(10\\,\\mathrm{V}\\) chega a \\(x\\) através de \\(2\\,\\Omega\\) e uma fonte de \\(4\\,\\mathrm{V}\\) chega a \\(x\\) através de \\(4\\,\\Omega\\) (os negativos das duas fontes estão na referência). Por superposição, ache a contribuição de cada fonte para \\(v_x\\) e o valor total.",
+     "r": "Passo 1 (só a de 10 V, a de 4 V em curto): o resistor de \\(4\\,\\Omega\\) da outra fonte fica em paralelo com \\(R\\): \\(4 \\parallel 4 = 2\\,\\Omega\\). Divisor: \\(v' = \\dfrac{2}{2 + 2} \\times 10 = 5{,}0\\,\\mathrm{V}\\). Passo 2 (só a de 4 V, a de 10 V em curto): \\(2 \\parallel 4 \\approx 1{,}333\\,\\Omega\\). Divisor: \\(v'' = \\dfrac{1{,}333}{4 + 1{,}333} \\times 4 = 1{,}0\\,\\mathrm{V}\\). Passo 3: \\[ v_x = v' + v'' = 6{,}0\\,\\mathrm{V} \\] Conferência por análise nodal: \\((10/2 + 4/4)/(1/2 + 1/4 + 1/4) = 6{,}0\\,\\mathrm{V}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       1,
+       6
+      ],
+      "u": "V",
+      "dica": "parcela da fonte de 10 V; da de 4 V; total (V), por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma caixa-preta linear é ensaiada com duas cargas: com \\(1\\,\\mathrm{k\\Omega}\\) a tensão nos terminais é \\(6\\,\\mathrm{V}\\); com \\(3\\,\\mathrm{k\\Omega}\\), é \\(9\\,\\mathrm{V}\\). Ache o equivalente de Thévenin da caixa.",
+     "r": "Passo 1: cada medida é um divisor: \\(V_{Th}\\dfrac{1}{R_{Th} + 1} = 6\\) e \\(V_{Th}\\dfrac{3}{R_{Th} + 3} = 9\\) (resistências em \\(\\mathrm{k\\Omega}\\)). Passo 2: da primeira, \\(V_{Th} = 6(R_{Th} + 1)\\); da segunda, \\(V_{Th} = 3(R_{Th} + 3)\\). Passo 3: igualando, \\(6R_{Th} + 6 = 3R_{Th} + 9\\): \\[ R_{Th} = 1{,}0\\,\\mathrm{k\\Omega}, \\qquad V_{Th} = 12{,}0\\,\\mathrm{V} \\] Duas medidas com cargas conhecidas bastam, sem precisar de circuito aberto nem de curto.",
+     "gab": {
+      "t": "num",
+      "v": [
+       12,
+       1
+      ],
+      "u": "V;kΩ",
+      "dica": "Vth (V) e Rth (kΩ), por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma ponte é alimentada por \\(12\\,\\mathrm{V}\\). No braço esquerdo, \\(3\\,\\Omega\\) (em cima) e \\(6\\,\\Omega\\) (embaixo), com ponto médio \\(a\\). No braço direito, \\(12\\,\\Omega\\) (em cima) e \\(4\\,\\Omega\\) (embaixo), com ponto médio \\(b\\). Ache o equivalente de Thévenin entre \\(a\\) e \\(b\\) e a máxima potência que uma carga ligada entre esses pontos pode receber.",
+     "r": "Passo 1 (tensão em aberto): \\(v_a = \\dfrac{6}{3 + 6} \\times 12 = 8{,}0\\,\\mathrm{V}\\) e \\(v_b = \\dfrac{4}{12 + 4} \\times 12 = 3{,}0\\,\\mathrm{V}\\), então \\(V_{Th} = v_a - v_b = 5{,}0\\,\\mathrm{V}\\). Passo 2 (fonte em curto): os dois resistores de cada braço ficam em paralelo, e os dois paralelos em série entre \\(a\\) e \\(b\\): \\(R_{Th} = 3 \\parallel 6 + 12 \\parallel 4 = 2 + 3 = 5{,}0\\,\\Omega\\). Passo 3: com \\(R_L = R_{Th}\\), \\[ p_{max} = \\frac{V_{Th}^2}{4R_{Th}} = \\frac{5{,}0^2}{4 \\times 5{,}0} = 1{,}25\\,\\mathrm{W} \\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       5,
+       1.25
+      ],
+      "u": "V;Ω;W",
+      "dica": "Vth (V); Rth (Ω); Pmax (W), por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma fonte tem equivalente de Thévenin \\(V_{Th} = 24\\,\\mathrm{V}\\) e \\(R_{Th} = 6\\,\\Omega\\). Existem dois valores de carga resistiva que recebem exatamente \\(18\\,\\mathrm{W}\\). Ache os dois valores e o rendimento (potência na carga dividida pela potência gerada, em %) para o maior deles.",
+     "r": "Passo 1: \\(p_L = \\dfrac{V_{Th}^2 R_L}{(R_{Th} + R_L)^2} = 18\\) dá \\(576R_L = 18(6 + R_L)^2\\), ou \\(R_L^2 - 20R_L + 36 = 0\\). Passo 2: \\(R_L = \\dfrac{20 \\pm \\sqrt{400 - 144}}{2}\\), isto é, \\(R_L = 2{,}0\\,\\Omega\\) ou \\(R_L = 18\\,\\Omega\\). O produto das duas é \\(R_{Th}^2\\) e o máximo (\\(24\\,\\mathrm{W}\\)) fica entre elas, em \\(6\\,\\Omega\\). Passo 3: o rendimento é \\(R_L/(R_L + R_{Th})\\): \\[ \\eta_{18\\,\\Omega} = \\frac{18}{18 + 6} = 75\\,\\% \\] contra apenas \\(25\\,\\%\\) com \\(2{,}0\\,\\Omega\\). Mesma potência útil, perdas internas muito diferentes.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       18,
+       75
+      ],
+      "u": "Ω;Ω;%",
+      "dica": "RL menor (Ω); RL maior (Ω); rendimento do maior (%), por ;"
+     }
     }
    ],
    "questoes": [
@@ -779,6 +1033,88 @@
       "v": "9*(1-exp(-t/0.15))",
       "var": "t",
       "dica": "vC(t) em V, t em s"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "A tensão sobre um capacitor de \\(10\\,\\mu\\mathrm{F}\\) sobe em rampa, à taxa de \\(500\\,\\mathrm{V/s}\\). Qual a corrente no capacitor?",
+     "r": "\\[ i = C\\frac{dv}{dt} = 10 \\times 10^{-6} \\times 500 = 5{,}0\\,\\mathrm{mA} \\] constante enquanto durar a rampa.",
+     "gab": {
+      "t": "num",
+      "v": [
+       5
+      ],
+      "u": "mA",
+      "dica": "corrente em mA"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um indutor de \\(20\\,\\mathrm{mH}\\) conduz corrente constante de \\(3\\,\\mathrm{A}\\). Qual a energia armazenada e qual a tensão nos seus terminais?",
+     "r": "\\[ w_L = \\tfrac12 L i^2 = \\tfrac12 \\times 20 \\times 10^{-3} \\times 3^2 = 90\\,\\mathrm{mJ} \\] Como a corrente não varia, \\(v = L\\,di/dt = 0\\): em CC o indutor ideal se comporta como curto-circuito.",
+     "gab": {
+      "t": "num",
+      "v": [
+       90,
+       0
+      ],
+      "u": "mJ;V",
+      "dica": "energia (mJ) e tensão (V), por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A corrente num indutor de \\(0{,}2\\,\\mathrm{H}\\) é \\(i(t) = 5\\left(1 - e^{-10t}\\right)\\,\\mathrm{A}\\) para \\(t \\ge 0\\). Obtenha a tensão \\(v(t)\\) nos terminais do indutor, em volts.",
+     "r": "Passo 1: \\(\\dfrac{di}{dt} = 5 \\times 10\\,e^{-10t} = 50\\,e^{-10t}\\,\\mathrm{A/s}\\). Passo 2: \\[ v(t) = L\\frac{di}{dt} = 0{,}2 \\times 50\\,e^{-10t} = 10\\,e^{-10t}\\ \\ (\\mathrm{V}) \\] A tensão é máxima em \\(t = 0^+\\) (10 V), quando a corrente varia mais rápido, e vai a zero quando a corrente estabiliza em 5 A.",
+     "gab": {
+      "t": "expr",
+      "v": "10*exp(-10*t)",
+      "var": "t",
+      "dica": "v(t) em V, t em s"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um capacitor de \\(100\\,\\mu\\mathrm{F}\\), inicialmente com \\(2\\,\\mathrm{V}\\), é ligado em \\(t = 0\\) a uma fonte de \\(10\\,\\mathrm{V}\\) através de \\(5\\,\\mathrm{k\\Omega}\\). Ache \\(v_C(0{,}5\\,\\mathrm{s})\\) e o instante em que \\(v_C = 8\\,\\mathrm{V}\\).",
+     "r": "Passo 1: \\(\\tau = RC = 5 \\times 10^{3} \\times 100 \\times 10^{-6} = 0{,}50\\,\\mathrm{s}\\), \\(v_C(0^+) = 2\\,\\mathrm{V}\\), \\(v_C(\\infty) = 10\\,\\mathrm{V}\\). Passo 2 (método geral): \\(v_C(t) = 10 + (2 - 10)e^{-t/0{,}50} = 10 - 8e^{-2t}\\). Passo 3: \\(v_C(0{,}5) = 10 - 8e^{-1} \\approx 7{,}057\\,\\mathrm{V}\\). Passo 4: \\[ t = \\tau\\ln\\frac{2 - 10}{8 - 10} = 0{,}50\\,\\ln 4 \\approx 0{,}6931\\,\\mathrm{s} \\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       7.057,
+       0.6931
+      ],
+      "u": "V;s",
+      "dica": "vC(0,5 s) em V e t em s, por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) A bobina de um relé é modelada por \\(L = 80\\,\\mathrm{mH}\\) em série com \\(40\\,\\Omega\\) e está ligada a \\(12\\,\\mathrm{V}\\) há muito tempo. Em paralelo com a bobina há um resistor de proteção de \\(200\\,\\Omega\\). Em \\(t = 0\\) a chave que liga a fonte ao conjunto abre. Ache o módulo da tensão no resistor de \\(200\\,\\Omega\\) logo após a abertura, a constante de tempo da descarga e o instante em que a corrente na bobina cai a \\(10\\,\\mathrm{mA}\\).",
+     "r": "Passo 1 (antes): em regime CC o indutor é um curto, então \\(i_L(0^-) = 12/40 = 0{,}30\\,\\mathrm{A}\\). Passo 2 (continuidade): \\(i_L(0^+) = 0{,}30\\,\\mathrm{A}\\), e agora essa corrente só pode fechar pelo resistor de \\(200\\,\\Omega\\): \\(|v| = 200 \\times 0{,}30 = 60\\,\\mathrm{V}\\), cinco vezes a tensão da fonte. Passo 3: a resistência vista pelo indutor é \\(40 + 200 = 240\\,\\Omega\\): \\(\\tau = L/R = 0{,}080/240 \\approx 0{,}3333\\,\\mathrm{ms}\\). Passo 4: \\(i_L(t) = 0{,}30\\,e^{-t/\\tau}\\): \\[ t = \\tau\\ln\\frac{0{,}30}{0{,}010} = 0{,}3333 \\times \\ln 30 \\approx 1{,}134\\,\\mathrm{ms} \\] Sem o resistor (ou um diodo) a tensão subiria até abrir arco na chave.",
+     "gab": {
+      "t": "num",
+      "v": [
+       60,
+       0.3333,
+       1.134
+      ],
+      "u": "V;ms;ms",
+      "dica": "|v| inicial (V); τ (ms); t (ms), por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) A membrana de um neurônio é modelada por \\(R_m = 100\\,\\mathrm{M\\Omega}\\) em paralelo com \\(C_m = 100\\,\\mathrm{pF}\\), em repouso a \\(-70\\,\\mathrm{mV}\\). Em \\(t = 0\\) injeta-se um degrau de corrente de \\(0{,}2\\,\\mathrm{nA}\\). O neurônio dispara quando o potencial chega a \\(-55\\,\\mathrm{mV}\\). Calcule a constante de tempo da membrana, o tempo até o disparo e a menor corrente constante capaz de provocar o disparo.",
+     "r": "Passo 1: \\(\\tau = R_mC_m = 100 \\times 10^{6} \\times 100 \\times 10^{-12} = 10\\,\\mathrm{ms}\\). Passo 2: o degrau desloca o potencial, no regime final, de \\(\\Delta v(\\infty) = R_m I = 100\\,\\mathrm{M\\Omega} \\times 0{,}2\\,\\mathrm{nA} = 20\\,\\mathrm{mV}\\) (iria até \\(-50\\,\\mathrm{mV}\\)). Passo 3: o limiar exige \\(\\Delta v = 15\\,\\mathrm{mV}\\). Com \\(\\Delta v(t) = 20\\left(1 - e^{-t/\\tau}\\right)\\): \\[ t = \\tau\\ln\\frac{20}{20 - 15} = 10\\,\\ln 4 \\approx 13{,}86\\,\\mathrm{ms} \\] Passo 4: a menor corrente é a que tem o limiar como valor final: \\(I_{min} = 15\\,\\mathrm{mV}/100\\,\\mathrm{M\\Omega} = 0{,}15\\,\\mathrm{nA}\\) (com ela o disparo só ocorre depois de um tempo muito longo).",
+     "gab": {
+      "t": "num",
+      "v": [
+       10,
+       13.86,
+       0.15
+      ],
+      "u": "ms;ms;nA",
+      "dica": "τ (ms); t do disparo (ms); I mínima (nA), por ;"
      }
     }
    ],
@@ -1008,6 +1344,89 @@
       "var": "t",
       "dica": "vC(t) em V, t em s"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um RLC série tem \\(R = 40\\,\\Omega\\), \\(L = 20\\,\\mathrm{mH}\\) e \\(C = 5\\,\\mu\\mathrm{F}\\). Calcule \\(\\alpha\\), \\(\\omega_0\\) e o fator de amortecimento \\(\\zeta\\).",
+     "r": "\\(\\alpha = \\dfrac{R}{2L} = \\dfrac{40}{2 \\times 0{,}020} = 1000\\,\\mathrm{s^{-1}}\\). \\(\\omega_0 = \\dfrac{1}{\\sqrt{LC}} = \\dfrac{1}{\\sqrt{0{,}020 \\times 5 \\times 10^{-6}}} \\approx 3162\\,\\mathrm{rad/s}\\). \\[ \\zeta = \\frac{\\alpha}{\\omega_0} \\approx 0{,}3162 \\] Como \\(\\zeta < 1\\), a resposta é subamortecida.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1000,
+       3162.3,
+       0.3162
+      ],
+      "u": "",
+      "dica": "α (1/s); ω0 (rad/s); ζ, por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um RLC série tem \\(\\omega_0 = 10^4\\,\\mathrm{rad/s}\\), \\(L = 10\\,\\mathrm{mH}\\) e \\(R = 5\\,\\Omega\\). Calcule o fator de qualidade \\(Q\\) e o fator de amortecimento \\(\\zeta\\).",
+     "r": "\\[ Q = \\frac{\\omega_0 L}{R} = \\frac{10^4 \\times 0{,}010}{5} = 20, \\qquad \\zeta = \\frac{1}{2Q} = 0{,}025 \\] Amortecimento muito pequeno: o circuito oscila dezenas de ciclos antes de parar.",
+     "gab": {
+      "t": "num",
+      "v": [
+       20,
+       0.025
+      ],
+      "u": "",
+      "dica": "Q e ζ, por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Num RLC série com \\(L = 10\\,\\mathrm{mH}\\) e \\(C = 1\\,\\mu\\mathrm{F}\\), deseja-se que a tensão no capacitor, na resposta ao degrau, ultrapasse o valor final em exatamente 10%. Que \\(\\zeta\\) isso exige e que valor de \\(R\\) deve ser usado?",
+     "r": "Passo 1: de \\(M_p = e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}} = 0{,}10\\), isolando \\(\\zeta\\): \\(\\zeta = \\dfrac{-\\ln M_p}{\\sqrt{\\pi^2 + \\ln^2 M_p}} = \\dfrac{2{,}303}{\\sqrt{9{,}870 + 5{,}302}} \\approx 0{,}5912\\). Passo 2: no série, \\(\\zeta = \\dfrac{\\alpha}{\\omega_0} = \\dfrac{R}{2}\\sqrt{\\dfrac{C}{L}}\\). Passo 3: \\[ R = 2\\zeta\\sqrt{\\frac{L}{C}} = 2 \\times 0{,}5912 \\times \\sqrt{\\frac{0{,}010}{10^{-6}}} = 2 \\times 0{,}5912 \\times 100 \\approx 118{,}2\\,\\Omega \\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.5912,
+       118.2
+      ],
+      "u": "",
+      "dica": "ζ e R (Ω), por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um RLC paralelo tem \\(R = 200\\,\\Omega\\), \\(L = 50\\,\\mathrm{mH}\\) e \\(C = 0{,}2\\,\\mu\\mathrm{F}\\). Classifique a resposta natural e ache as raízes características \\(s_1\\) e \\(s_2\\).",
+     "r": "Passo 1: no paralelo, \\(\\alpha = \\dfrac{1}{2RC} = \\dfrac{1}{2 \\times 200 \\times 0{,}2 \\times 10^{-6}} = 1{,}2500 \\times 10^{4}\\,\\mathrm{s^{-1}}\\). Passo 2: \\(\\omega_0 = \\dfrac{1}{\\sqrt{LC}} = \\dfrac{1}{\\sqrt{0{,}050 \\times 0{,}2 \\times 10^{-6}}} = 1{,}0000 \\times 10^{4}\\,\\mathrm{rad/s}\\). Como \\(\\alpha > \\omega_0\\), é superamortecido. Passo 3: \\(\\sqrt{\\alpha^2 - \\omega_0^2} = 7500\\,\\mathrm{s^{-1}}\\): \\[ s_1 = -5000\\,\\mathrm{s^{-1}}, \\qquad s_2 = -2{,}0000 \\times 10^{4}\\,\\mathrm{s^{-1}} \\] Duas exponenciais reais, uma lenta (\\(\\tau = 0{,}2\\,\\mathrm{ms}\\)) e uma rápida (\\(\\tau = 0{,}05\\,\\mathrm{ms}\\)). Note que no paralelo um \\(R\\) pequeno é que amortece muito.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -5000,
+       -20000
+      ],
+      "u": "",
+      "dica": "s1 e s2 (1/s), com sinal, por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Num RLC série com \\(L = 1\\,\\mathrm{H}\\), \\(C = 0{,}25\\,\\mathrm{F}\\) e \\(R = 4\\,\\Omega\\), o capacitor começa com \\(6\\,\\mathrm{V}\\) e a corrente inicial é nula. Não há fonte. Identifique o regime e ache \\(v_C(t)\\) para \\(t \\ge 0\\).",
+     "r": "Passo 1: \\(\\alpha = R/(2L) = 2\\,\\mathrm{s^{-1}}\\) e \\(\\omega_0 = 1/\\sqrt{LC} = 2\\,\\mathrm{rad/s}\\). Como \\(\\alpha = \\omega_0\\), o regime é criticamente amortecido, com raiz dupla \\(s = -2\\). Passo 2: \\(v_C(t) = (A + Bt)e^{-2t}\\). Passo 3: \\(v_C(0) = 6\\) dá \\(A = 6\\). Passo 4: a corrente é \\(i = C\\,dv_C/dt\\), e \\(i(0) = 0\\) exige \\(dv_C/dt(0) = B - 2A = 0\\), logo \\(B = 12\\). \\[ v_C(t) = (6 + 12t)\\,e^{-2t}\\ \\ (\\mathrm{V}) \\] É o retorno mais rápido a zero sem oscilar nem trocar de sinal.",
+     "gab": {
+      "t": "expr",
+      "v": "(6+12*t)*exp(-2*t)",
+      "var": "t",
+      "dica": "vC(t) em V, t em s"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um capacitor de \\(20\\,\\mu\\mathrm{F}\\) carregado é descarregado sobre um indutor de \\(50\\,\\mathrm{mH}\\) em série com \\(20\\,\\Omega\\). Calcule a frequência angular amortecida \\(\\omega_d\\), o período das oscilações e a razão entre dois picos sucessivos de mesma polaridade da corrente.",
+     "r": "Passo 1: \\(\\alpha = \\dfrac{R}{2L} = \\dfrac{20}{2 \\times 0{,}050} = 200\\,\\mathrm{s^{-1}}\\) e \\(\\omega_0 = \\dfrac{1}{\\sqrt{0{,}050 \\times 20 \\times 10^{-6}}} = 1000\\,\\mathrm{rad/s}\\). Subamortecido, pois \\(\\alpha < \\omega_0\\). Passo 2: \\(\\omega_d = \\sqrt{\\omega_0^2 - \\alpha^2} = \\sqrt{1000^2 - 200^2} \\approx 979{,}8\\,\\mathrm{rad/s}\\). Passo 3: \\(T_d = 2\\pi/\\omega_d \\approx 6{,}413\\,\\mathrm{ms}\\). Passo 4: a envoltória é \\(e^{-\\alpha t}\\), então picos separados por um período guardam a razão \\[ e^{-\\alpha T_d} = e^{-200 \\times 6{,}413 \\times 10^{-3}} \\approx 0{,}2773 \\] Cada pico tem cerca de 28% do anterior: em três ou quatro ciclos a oscilação praticamente some (\\(t_s \\approx 4/\\alpha = 20\\,\\mathrm{ms}\\)).",
+     "gab": {
+      "t": "num",
+      "v": [
+       979.8,
+       6.413,
+       0.2773
+      ],
+      "u": "",
+      "dica": "ωd (rad/s); Td (ms); razão entre picos, por ;"
+     }
     }
    ],
    "questoes": [
@@ -1235,6 +1654,93 @@
       ],
       "u": "Ω",
       "dica": "parte real e imaginária de Zeq, por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma tensão é dada por \\(v(t) = 311\\cos(377t + 30^\\circ)\\,\\mathrm{V}\\). Qual o seu valor eficaz e a sua frequência em hertz?",
+     "r": "\\(V_{ef} = \\dfrac{V_m}{\\sqrt2} = \\dfrac{311}{1{,}414} \\approx 219{,}9\\,\\mathrm{V}\\). \\[ f = \\frac{\\omega}{2\\pi} = \\frac{377}{2\\pi} \\approx 60{,}0\\,\\mathrm{Hz} \\] É a rede de 220 V, 60 Hz.",
+     "gab": {
+      "t": "num",
+      "v": [
+       219.9,
+       60.001
+      ],
+      "u": "V;Hz",
+      "dica": "Vef (V) e f (Hz), por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um resistor de \\(8\\,\\Omega\\) está em série com uma reatância indutiva de \\(6\\,\\Omega\\). Escreva a impedância na forma polar: módulo e ângulo em graus.",
+     "r": "\\(\\mathbf{Z} = 8 + j6\\,\\Omega\\). \\[ |Z| = \\sqrt{8^2 + 6^2} = 10{,}0\\,\\Omega, \\qquad \\theta = \\operatorname{arctg}\\frac{6}{8} \\approx 36{,}87^\\circ \\] Ângulo positivo: impedância indutiva, a corrente atrasa a tensão.",
+     "gab": {
+      "t": "num",
+      "v": [
+       10,
+       36.87
+      ],
+      "u": "Ω;°",
+      "dica": "|Z| (Ω) e ângulo (graus), por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um RLC série com \\(R = 10\\,\\Omega\\), \\(L = 20\\,\\mathrm{mH}\\) e \\(C = 50\\,\\mu\\mathrm{F}\\) é alimentado por \\(v = 100\\cos(500t)\\,\\mathrm{V}\\). Ache a amplitude da corrente e de quantos graus ela está adiantada em relação à tensão.",
+     "r": "Passo 1: \\(X_L = \\omega L = 500 \\times 0{,}020 = 10\\,\\Omega\\) e \\(X_C = \\dfrac{1}{\\omega C} = \\dfrac{1}{500 \\times 50 \\times 10^{-6}} = 40\\,\\Omega\\). Passo 2: \\(\\mathbf{Z} = 10 + j(10 - 40) = 10 - j30\\,\\Omega = 31{,}62\\angle -71{,}57^\\circ\\,\\Omega\\). Passo 3: \\[ \\mathbf{I} = \\frac{100\\angle 0^\\circ}{31{,}62\\angle -71{,}57^\\circ} \\approx 3{,}162\\angle 71{,}57^\\circ\\,\\mathrm{A} \\] Circuito capacitivo: a corrente, de amplitude \\(3{,}162\\,\\mathrm{A}\\), adianta a tensão em \\(71{,}57^\\circ\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.162,
+       71.57
+      ],
+      "u": "A;°",
+      "dica": "amplitude (A) e avanço da corrente (graus), por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um resistor de \\(50\\,\\Omega\\) está em paralelo com um capacitor de \\(20\\,\\mu\\mathrm{F}\\), em \\(\\omega = 1000\\,\\mathrm{rad/s}\\). Calcule a admitância do conjunto e, a partir dela, a impedância equivalente na forma retangular.",
+     "r": "Passo 1: em paralelo somam-se admitâncias. \\(G = 1/50 = 0{,}02\\,\\mathrm{S}\\) e \\(B = \\omega C = 1000 \\times 20 \\times 10^{-6} = 0{,}02\\,\\mathrm{S}\\). Passo 2: \\(\\mathbf{Y} = 0{,}02 + j0{,}02\\,\\mathrm{S} = 28{,}28\\angle 45^\\circ\\,\\mathrm{mS}\\). Passo 3: \\[ \\mathbf{Z} = \\frac{1}{\\mathbf{Y}} = 35{,}36\\angle -45^\\circ\\,\\Omega = 25 - j25\\,\\Omega \\] Note que a parte real de \\(\\mathbf{Z}\\) não é \\(50\\,\\Omega\\): o equivalente série de um paralelo muda com a frequência.",
+     "gab": {
+      "t": "num",
+      "v": [
+       25,
+       -25
+      ],
+      "u": "Ω",
+      "dica": "parte real e parte imaginária de Z (Ω), por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Num circuito RC série com \\(R = 1\\,\\mathrm{k\\Omega}\\) e \\(C = 100\\,\\mathrm{nF}\\), a saída é a tensão no capacitor. Em que frequência a saída fica atrasada de exatamente \\(60^\\circ\\) em relação à entrada? Nessa frequência, qual a razão entre as amplitudes de saída e de entrada?",
+     "r": "Passo 1 (divisor fasorial): \\(\\dfrac{\\mathbf{V}_C}{\\mathbf{V}_i} = \\dfrac{1/(j\\omega C)}{R + 1/(j\\omega C)} = \\dfrac{1}{1 + j\\omega RC}\\), cuja fase é \\(-\\operatorname{arctg}(\\omega RC)\\). Passo 2: \\(\\operatorname{arctg}(\\omega RC) = 60^\\circ\\) exige \\(\\omega RC = \\sqrt3\\). Passo 3: \\(f = \\dfrac{\\sqrt3}{2\\pi RC} = \\dfrac{1{,}732}{2\\pi \\times 10^{3} \\times 100 \\times 10^{-9}} \\approx 2757\\,\\mathrm{Hz}\\). Passo 4: \\[ \\left|\\frac{\\mathbf{V}_C}{\\mathbf{V}_i}\\right| = \\frac{1}{\\sqrt{1 + 3}} = 0{,}50 \\] Atraso maior custa amplitude: um único RC nunca chega a \\(90^\\circ\\) com saída útil.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2756.6,
+       0.5
+      ],
+      "u": "",
+      "dica": "f (Hz) e razão de amplitudes, por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma fonte \\(v_s = 10\\cos(1000t)\\,\\mathrm{V}\\) alimenta, através de \\(R = 4\\,\\Omega\\), um nó ligado à referência por um indutor de \\(4\\,\\mathrm{mH}\\) e, em paralelo com ele, por um capacitor de \\(500\\,\\mu\\mathrm{F}\\). Ache o fasor da tensão do nó (amplitude e fase em graus) e a amplitude da corrente em cada um dos três elementos.",
+     "r": "Passo 1: \\(\\mathbf{Z}_L = j\\omega L = j4\\,\\Omega\\) e \\(\\mathbf{Z}_C = -j/(\\omega C) = -j2\\,\\Omega\\). Passo 2: o paralelo é \\(\\dfrac{(j4)(-j2)}{j4 - j2} = \\dfrac{8}{j2} = -j4\\,\\Omega\\) (capacitivo). Passo 3 (divisor): \\(\\mathbf{V} = 10\\,\\dfrac{-j4}{4 - j4} = 5 - j5 = 7{,}071\\angle -45^\\circ\\,\\mathrm{V}\\). Passo 4: \\[ |I_R| = \\frac{|10 - \\mathbf{V}|}{4} \\approx 1{,}768\\,\\mathrm{A}, \\quad |I_L| = \\frac{7{,}071}{4} \\approx 1{,}768\\,\\mathrm{A}, \\quad |I_C| = \\frac{7{,}071}{2} \\approx 3{,}536\\,\\mathrm{A} \\] A corrente no capacitor é o dobro da corrente da fonte. Não há contradição: \\(\\mathbf{I}_L\\) e \\(\\mathbf{I}_C\\) estão em oposição de fase, e a LKC vale para os fasores, não para as amplitudes.",
+     "gab": {
+      "t": "num",
+      "v": [
+       7.071,
+       -45,
+       1.768,
+       1.768,
+       3.536
+      ],
+      "u": "",
+      "dica": "|V| (V); fase (graus); |IR|; |IL|; |IC| (A), por ;"
      }
     }
    ],
@@ -1470,6 +1976,92 @@
       "u": "",
       "dica": "RL; XL (Ω); Pmax; P com 5 Ω, por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Numa carga, \\(v(t) = 170\\cos(\\omega t)\\,\\mathrm{V}\\) e \\(i(t) = 10\\cos(\\omega t - 45^\\circ)\\,\\mathrm{A}\\). Qual a potência média absorvida?",
+     "r": "Com valores de pico, \\(P = \\tfrac12 V_m I_m\\cos\\theta\\), em que \\(\\theta = \\theta_v - \\theta_i = 45^\\circ\\): \\[ P = \\tfrac12 \\times 170 \\times 10 \\times \\cos 45^\\circ \\approx 601{,}0\\,\\mathrm{W} \\] O fator \\(\\tfrac12\\) aparece porque os dados são amplitudes, não valores eficazes.",
+     "gab": {
+      "t": "num",
+      "v": [
+       601.04
+      ],
+      "u": "W",
+      "dica": "potência média em W"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma carga consome \\(2{,}4\\,\\mathrm{kW}\\) com fator de potência \\(0{,}8\\) numa rede de \\(240\\,\\mathrm{V}\\) eficazes. Calcule a potência aparente e a corrente eficaz.",
+     "r": "\\(|S| = \\dfrac{P}{\\mathrm{fp}} = \\dfrac{2400}{0{,}8} = 3000\\,\\mathrm{VA}\\). \\[ I_{ef} = \\frac{|S|}{V_{ef}} = \\frac{3000}{240} = 12{,}5\\,\\mathrm{A} \\] Com fp unitário bastariam 10 A para a mesma potência útil.",
+     "gab": {
+      "t": "num",
+      "v": [
+       3000,
+       12.5
+      ],
+      "u": "VA;A",
+      "dica": "|S| (VA) e I (A), por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma carga indutiva tem potência aparente de \\(10\\,\\mathrm{kVA}\\) com fp \\(0{,}6\\) atrasado. Calcule \\(P\\), \\(Q\\) e quantos kvar capacitivos devem ser ligados em paralelo para levar o fp a \\(0{,}9\\) atrasado.",
+     "r": "Passo 1: \\(P = |S|\\cos\\theta = 10 \\times 0{,}6 = 6{,}0\\,\\mathrm{kW}\\). Passo 2: \\(Q = |S|\\operatorname{sen}\\theta = 10 \\times 0{,}8 = 8{,}0\\,\\mathrm{kvar}\\). Passo 3: com fp \\(0{,}9\\), \\(\\operatorname{tg}\\theta_2 = \\operatorname{tg}(\\arccos 0{,}9) \\approx 0{,}4843\\), então a rede deve fornecer só \\(Q_2 = P\\operatorname{tg}\\theta_2 \\approx 2{,}906\\,\\mathrm{kvar}\\). Passo 4: \\[ Q_C = Q - Q_2 \\approx 5{,}094\\,\\mathrm{kvar} \\] O capacitor não altera \\(P\\); ele fornece localmente parte dos reativos que a carga pede.",
+     "gab": {
+      "t": "num",
+      "v": [
+       6,
+       8,
+       5.094
+      ],
+      "u": "kW;kvar;kvar",
+      "dica": "P (kW); Q (kvar); Qc (kvar), por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma carga de \\(5\\,\\mathrm{kW}\\) é alimentada em \\(220\\,\\mathrm{V}\\) eficazes (na carga) por uma linha de resistência total \\(0{,}4\\,\\Omega\\). Calcule a potência perdida na linha quando o fp da carga é \\(0{,}7\\) e quando é unitário.",
+     "r": "Passo 1: \\(I = \\dfrac{P}{V\\,\\mathrm{fp}}\\). Com fp \\(0{,}7\\): \\(I = \\dfrac{5000}{220 \\times 0{,}7} \\approx 32{,}47\\,\\mathrm{A}\\); com fp 1: \\(I = \\dfrac{5000}{220} \\approx 22{,}73\\,\\mathrm{A}\\). Passo 2: perdas \\(R\\,I^2\\): \\[ 0{,}4 \\times 32{,}47^2 \\approx 421{,}7\\,\\mathrm{W}, \\qquad 0{,}4 \\times 22{,}73^2 \\approx 206{,}6\\,\\mathrm{W} \\] A potência útil é a mesma, mas com fp \\(0{,}7\\) a linha perde cerca do dobro (\\(1/0{,}7^2 \\approx 2{,}04\\)). É por isso que a concessionária cobra pelo fp baixo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       421.7,
+       206.6
+      ],
+      "u": "W",
+      "dica": "perda com fp 0,7 e com fp 1 (W), por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Para caracterizar uma carga indutiva em \\(60\\,\\mathrm{Hz}\\), mede-se com voltímetro, amperímetro e wattímetro: \\(220\\,\\mathrm{V}\\) eficazes, \\(5\\,\\mathrm{A}\\) eficazes e \\(880\\,\\mathrm{W}\\). Determine o fator de potência, a resistência e a indutância do modelo série da carga.",
+     "r": "Passo 1: \\(|S| = V_{ef}I_{ef} = 220 \\times 5 = 1100\\,\\mathrm{VA}\\), então \\(\\mathrm{fp} = P/|S| = 880/1100 = 0{,}80\\). Passo 2: só a resistência consome potência média: \\(R = P/I_{ef}^2 = 880/25 = 35{,}2\\,\\Omega\\). Passo 3: \\(|Z| = V_{ef}/I_{ef} = 44\\,\\Omega\\), logo \\(X = \\sqrt{|Z|^2 - R^2} = \\sqrt{44^2 - 35{,}2^2} = 26{,}4\\,\\Omega\\). Passo 4: \\[ L = \\frac{X}{\\omega} = \\frac{26{,}4}{2\\pi \\times 60} \\approx 70{,}03\\,\\mathrm{mH} \\] Conferência: \\(Q = X I^2 = 26{,}4 \\times 25 = 660\\,\\mathrm{var}\\) e \\(\\sqrt{880^2 + 660^2} = 1100\\,\\mathrm{VA}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.8,
+       35.2,
+       70.03
+      ],
+      "u": "",
+      "dica": "fp; R (Ω); L (mH), por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um amplificador tem \\(\\mathbf{V}_{Th} = 20\\angle 0^\\circ\\,\\mathrm{V}\\) eficazes e \\(\\mathbf{Z}_{Th} = 6 + j8\\,\\Omega\\). Só há cargas puramente resistivas disponíveis. Que resistência recebe a maior potência média (obtenha a condição derivando \\(P(R_L)\\)) e quanto ela recebe? Compare com a potência que uma carga casada \\(\\mathbf{Z}_L = \\mathbf{Z}_{Th}^{*}\\) receberia.",
+     "r": "Passo 1: com carga \\(R_L\\), \\(P = \\dfrac{V_{Th}^2 R_L}{(R_{Th} + R_L)^2 + X_{Th}^2}\\). Passo 2: \\(dP/dR_L = 0\\) leva a \\(R_L^2 = R_{Th}^2 + X_{Th}^2\\), isto é, \\(R_L = |\\mathbf{Z}_{Th}| = \\sqrt{6^2 + 8^2} = 10\\,\\Omega\\). Passo 3: \\(I_{ef} = \\dfrac{20}{|16 + j8|} = \\dfrac{20}{17{,}89} \\approx 1{,}118\\,\\mathrm{A}\\) e \\(P = 10 \\times 1{,}118^2 = 12{,}5\\,\\mathrm{W}\\). Passo 4: com carga conjugada, \\[ P_{max} = \\frac{V_{Th}^2}{4R_{Th}} = \\frac{400}{24} \\approx 16{,}67\\,\\mathrm{W} \\] A restrição a carga resistiva custa 25% da potência, porque a reatância da fonte não é cancelada.",
+     "gab": {
+      "t": "num",
+      "v": [
+       10,
+       12.5,
+       16.67
+      ],
+      "u": "Ω;W;W",
+      "dica": "RL (Ω); P nessa carga (W); P com carga casada (W), por ;"
+     }
     }
    ],
    "questoes": [
@@ -1697,6 +2289,91 @@
       ],
       "u": "",
       "dica": "f0; Q; B; fc1; fc2 (Hz), por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Converta para decibéis os ganhos de tensão \\(|H| = 0{,}1\\) e \\(|H| = 50\\).",
+     "r": "\\[ 20\\log_{10}(0{,}1) = -20\\,\\mathrm{dB}, \\qquad 20\\log_{10}(50) \\approx 33{,}98\\,\\mathrm{dB} \\] Ganho menor que 1 é atenuação e aparece como dB negativo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -20,
+       33.98
+      ],
+      "u": "dB",
+      "dica": "os dois ganhos em dB, por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um passa-baixas RC de primeira ordem tem \\(f_c = 1\\,\\mathrm{kHz}\\). Qual o ganho, em dB, em \\(100\\,\\mathrm{kHz}\\)?",
+     "r": "Bem acima do corte o ganho cai \\(20\\,\\mathrm{dB}\\) por década, e \\(100\\,\\mathrm{kHz}\\) está duas décadas acima de \\(f_c\\): \\[ |H|_{\\mathrm{dB}} = -20\\log_{10}\\sqrt{1 + (f/f_c)^2} = -20\\log_{10}\\sqrt{1 + 100^2} \\approx -40{,}0\\,\\mathrm{dB} \\] ou seja, a amplitude cai 100 vezes.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -40.0004
+      ],
+      "u": "dB",
+      "dica": "ganho em dB (negativo)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um filtro ativo passa-baixas é montado com um amp-op na configuração inversora: \\(R_1 = 10\\,\\mathrm{k\\Omega}\\) na entrada e, na realimentação, \\(R_f = 47\\,\\mathrm{k\\Omega}\\) em paralelo com \\(C_f = 3{,}3\\,\\mathrm{nF}\\). Calcule o módulo do ganho em baixas frequências, em dB, e a frequência de corte.",
+     "r": "Passo 1: em baixas frequências o capacitor é um circuito aberto e sobra o inversor: \\(|H| = R_f/R_1 = 4{,}7\\), ou \\(20\\log_{10}(4{,}7) \\approx 13{,}44\\,\\mathrm{dB}\\). Passo 2: de \\(H = -\\dfrac{R_f}{R_1}\\cdot\\dfrac{1}{1 + j\\omega R_fC_f}\\), o corte ocorre em \\(\\omega R_fC_f = 1\\): \\[ f_c = \\frac{1}{2\\pi R_fC_f} = \\frac{1}{2\\pi \\times 47 \\times 10^{3} \\times 3{,}3 \\times 10^{-9}} \\approx 1026\\,\\mathrm{Hz} \\] Ao contrário do RC passivo, esse filtro amplifica na banda de passagem e não é carregado pelo estágio seguinte.",
+     "gab": {
+      "t": "num",
+      "v": [
+       13.44,
+       1026.1
+      ],
+      "u": "dB;Hz",
+      "dica": "ganho (dB) e fc (Hz), por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Dois estágios com amp-ops ideais estão em cascata: um inversor com \\(R_1 = 1\\,\\mathrm{k\\Omega}\\) e \\(R_f = 10\\,\\mathrm{k\\Omega}\\), seguido de um não inversor com \\(R_1 = 10\\,\\mathrm{k\\Omega}\\) e \\(R_f = 20\\,\\mathrm{k\\Omega}\\). Para uma entrada de \\(50\\,\\mathrm{mV}\\), ache a tensão de saída (com sinal) e o módulo do ganho total em dB.",
+     "r": "Passo 1: inversor: \\(-R_f/R_1 = -10\\). Passo 2: não inversor: \\(1 + R_f/R_1 = 1 + 20/10 = 3\\). Passo 3: a saída de um amp-op ideal não é carregada pelo estágio seguinte, então os ganhos se multiplicam: \\(H = -10 \\times 3 = -30\\). Passo 4: \\[ v_o = -30 \\times 0{,}050 = -1{,}5\\,\\mathrm{V}, \\qquad 20\\log_{10}(30) \\approx 29{,}54\\,\\mathrm{dB} \\] Em dB os ganhos se somam: \\(20 + 9{,}54\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1.5,
+       29.54
+      ],
+      "u": "V;dB",
+      "dica": "vo (V, com sinal) e ganho (dB), por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) O circuito de sintonia de um receptor AM é um RLC série com saída no resistor e usa uma bobina de \\(200\\,\\mathrm{\\mu H}\\). Deseja-se sintonizar uma emissora em \\(1000\\,\\mathrm{kHz}\\) com banda de passagem de \\(10\\,\\mathrm{kHz}\\). Calcule a capacitância necessária, o fator de qualidade e a resistência total do circuito.",
+     "r": "Passo 1: de \\(\\omega_0 = 1/\\sqrt{LC}\\), \\(C = \\dfrac{1}{\\omega_0^2 L} = \\dfrac{1}{(2\\pi \\times 10^{6})^2 \\times 200 \\times 10^{-6}} \\approx 126{,}7\\,\\mathrm{pF}\\). Passo 2: \\(Q = f_0/B = 1000/10 = 100\\). Passo 3: de \\(Q = \\omega_0 L/R\\), \\[ R = \\frac{\\omega_0 L}{Q} = \\frac{2\\pi \\times 10^{6} \\times 200 \\times 10^{-6}}{100} \\approx 12{,}57\\,\\Omega \\] Conferência: \\(B = R/(2\\pi L) \\approx 10\\,\\mathrm{kHz}\\). Uma resistência maior alargaria a banda e deixaria passar as emissoras vizinhas.",
+     "gab": {
+      "t": "num",
+      "v": [
+       126.7,
+       100,
+       12.57
+      ],
+      "u": "pF;;Ω",
+      "dica": "C (pF); Q; R (Ω), por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Dois passa-baixas RC idênticos, cada um com \\(f_c = 1\\,\\mathrm{kHz}\\), são ligados em cascata com um seguidor de tensão (buffer) ideal entre eles. Calcule o ganho do conjunto em \\(1\\,\\mathrm{kHz}\\), em dB, a frequência em que o conjunto atenua \\(3\\,\\mathrm{dB}\\) e o ganho em \\(10\\,\\mathrm{kHz}\\), em dB.",
+     "r": "Passo 1: o buffer impede que o segundo filtro carregue o primeiro, então \\(H = H_1^2\\) e \\(|H| = \\dfrac{1}{1 + (f/f_c)^2}\\). Passo 2: em \\(f = f_c\\), \\(|H| = 1/2\\): \\(-6{,}02\\,\\mathrm{dB}\\) (cada estágio contribui com \\(-3\\,\\mathrm{dB}\\)). Passo 3: para \\(-3\\,\\mathrm{dB}\\), \\(1 + (f/f_c)^2 = \\sqrt2\\): \\[ f = f_c\\sqrt{\\sqrt2 - 1} \\approx 643{,}6\\,\\mathrm{Hz} \\] Passo 4: em \\(10\\,\\mathrm{kHz}\\), \\(|H| = 1/101\\): \\(-40{,}09\\,\\mathrm{dB}\\), queda de \\(40\\,\\mathrm{dB}\\) por década. A cascata corta mais rápido, mas a frequência de \\(-3\\,\\mathrm{dB}\\) do conjunto fica abaixo da de cada estágio.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -6.021,
+       643.6,
+       -40.09
+      ],
+      "u": "dB;Hz;dB",
+      "dica": "ganho em 1 kHz (dB); f de −3 dB (Hz); ganho em 10 kHz (dB), por ;"
      }
     }
    ],

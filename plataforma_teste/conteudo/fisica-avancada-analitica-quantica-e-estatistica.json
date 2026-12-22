@@ -117,6 +117,85 @@
      "gab": {
       "t": "aberta"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um bloco de massa \\(m = 0{,}50\\,\\mathrm{kg}\\) preso a uma mola de constante \\(k = 8{,}0\\,\\mathrm{N/m}\\) tem \\(L = \\tfrac{1}{2}m\\dot{x}^{2} - \\tfrac{1}{2}kx^{2}\\). Aplique a equação de Euler-Lagrange e dê a frequência angular do movimento.",
+     "r": "\\(\\partial L/\\partial\\dot{x} = m\\dot{x}\\) e \\(\\partial L/\\partial x = -kx\\). Euler-Lagrange: \\(m\\ddot{x} + kx = 0\\), ou \\(\\ddot{x} = -(k/m)x\\). Logo \\(\\omega = \\sqrt{k/m} = \\sqrt{8{,}0/0{,}50} = 4{,}0\\,\\mathrm{rad/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4
+      ],
+      "u": "rad/s",
+      "dica": "ω em rad/s"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para um oscilador com \\(m = 2{,}0\\,\\mathrm{kg}\\) e \\(k = 6{,}0\\,\\mathrm{N/m}\\), a Hamiltoniana em unidades do SI é \\(H = p^{2}/4 + 3x^{2}\\). Use a equação de Hamilton para \\(\\dot{p}\\) e escreva \\(\\dot{p}\\) em função de \\(x\\).",
+     "r": "\\(\\dot{p} = -\\partial H/\\partial x = -6x\\) (em newtons, com \\(x\\) em metros). É a força da mola, \\(-kx\\), como esperado. A outra equação dá \\(\\dot{x} = \\partial H/\\partial p = p/2 = p/m\\).",
+     "gab": {
+      "t": "expr",
+      "v": "-6*x",
+      "var": "x",
+      "dica": "expressão em x"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um cilindro maciço de massa \\(M\\) e raio \\(R\\) rola sem deslizar por um plano inclinado de \\(30^{\\circ}\\). Use como coordenada a distância \\(s\\) percorrida ao longo do plano, escreva \\(L\\) com o vínculo de rolamento \\(\\dot{s} = R\\dot{\\varphi}\\) e calcule a aceleração (\\(g = 9{,}8\\,\\mathrm{m/s^{2}}\\)).",
+     "r": "Energia cinética: \\(T = \\tfrac{1}{2}M\\dot{s}^{2} + \\tfrac{1}{2}\\left(\\tfrac{1}{2}MR^{2}\\right)(\\dot{s}/R)^{2} = \\tfrac{3}{4}M\\dot{s}^{2}\\). Potencial: \\(V = -Mgs\\operatorname{sen}\\alpha\\). Então \\(L = \\tfrac{3}{4}M\\dot{s}^{2} + Mgs\\operatorname{sen}\\alpha\\) e Euler-Lagrange dá \\(\\tfrac{3}{2}M\\ddot{s} = Mg\\operatorname{sen}\\alpha\\). Logo \\(\\ddot{s} = \\tfrac{2}{3}g\\operatorname{sen}30^{\\circ} = 3{,}27\\,\\mathrm{m/s^{2}}\\). O vínculo entrou na Lagrangiana e a força de atrito nem precisou aparecer.",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.267
+      ],
+      "u": "m/s²",
+      "dica": "aceleração em m/s²"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um disco de \\(0{,}20\\,\\mathrm{kg}\\) gira sobre uma mesa sem atrito, preso a um fio que passa por um furo no centro da mesa. Inicialmente o raio é \\(0{,}40\\,\\mathrm{m}\\) e a velocidade é \\(2{,}0\\,\\mathrm{m/s}\\). O fio é puxado devagar até o raio cair para \\(0{,}10\\,\\mathrm{m}\\). Como \\(\\theta\\) é coordenada cíclica, use a conservação de \\(p_{\\theta}\\) para achar a nova velocidade angular e o trabalho feito por quem puxou o fio.",
+     "r": "\\(L = \\tfrac{1}{2}m(\\dot{r}^{2} + r^{2}\\dot{\\theta}^{2})\\) não depende de \\(\\theta\\), então \\(p_{\\theta} = mr^{2}\\dot{\\theta}\\) é constante. No início \\(\\dot{\\theta}_{0} = 2{,}0/0{,}40 = 5{,}0\\,\\mathrm{rad/s}\\) e \\(p_{\\theta} = 0{,}20\\cdot 0{,}40^{2}\\cdot 5{,}0 = 0{,}16\\,\\mathrm{kg\\,m^{2}/s}\\). No fim \\(\\dot{\\theta} = p_{\\theta}/(mr^{2}) = 80\\,\\mathrm{rad/s}\\). Energias cinéticas: \\(0{,}40\\,\\mathrm{J}\\) antes e \\(\\tfrac{1}{2}mr^{2}\\dot{\\theta}^{2} = 6{,}4\\,\\mathrm{J}\\) depois. Trabalho: \\(W = 6{,}0\\,\\mathrm{J}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       80,
+       6
+      ],
+      "u": "rad/s;J",
+      "dica": "ω final e trabalho; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma massa \\(m = 0{,}20\\,\\mathrm{kg}\\) desliza sem atrito sobre uma mesa horizontal, ligada por um fio ideal que atravessa um furo a uma massa \\(M = 0{,}30\\,\\mathrm{kg}\\) pendurada, que só se move na vertical. Com coordenadas \\(r\\) e \\(\\theta\\) da massa sobre a mesa: (a) escreva \\(L\\), elimine \\(\\theta\\) com \\(p_{\\theta} = \\ell\\) e ache a velocidade angular da órbita circular de raio \\(r_{0} = 0{,}25\\,\\mathrm{m}\\); (b) calcule a frequência angular das pequenas oscilações radiais em torno dessa órbita (\\(g = 9{,}8\\,\\mathrm{m/s^{2}}\\)).",
+     "r": "\\(L = \\tfrac{1}{2}(m+M)\\dot{r}^{2} + \\tfrac{1}{2}mr^{2}\\dot{\\theta}^{2} - Mgr\\) (a menos de constante). Com \\(\\ell = mr^{2}\\dot{\\theta}\\) constante, a equação radial é \\((m+M)\\ddot{r} = \\ell^{2}/(mr^{3}) - Mg\\), ou seja, movimento em \\(V_{\\mathrm{ef}} = \\ell^{2}/(2mr^{2}) + Mgr\\). (a) Órbita circular: \\(mr_{0}\\dot{\\theta}_{0}^{2} = Mg\\), então \\(\\dot{\\theta}_{0} = \\sqrt{Mg/(mr_{0})} = 7{,}67\\,\\mathrm{rad/s}\\). (b) \\(V_{\\mathrm{ef}}''(r_{0}) = 3\\ell^{2}/(mr_{0}^{4}) = 3Mg/r_{0}\\), e a massa efetiva é \\(m+M\\): \\(\\omega_{r} = \\sqrt{3Mg/[(m+M)r_{0}]} = 8{,}40\\,\\mathrm{rad/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       7.668,
+       8.4
+      ],
+      "u": "rad/s;rad/s",
+      "dica": "ω da órbita e ω radial; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um pêndulo de haste rígida e leve, com \\(m = 0{,}10\\,\\mathrm{kg}\\) e \\(\\ell = 0{,}50\\,\\mathrm{m}\\), tem \\(H = p_{\\theta}^{2}/(2m\\ell^{2}) - mg\\ell\\cos\\theta\\). No espaço de fase, a separatriz é a curva de energia \\(E = mg\\ell\\), que divide oscilação de rotação completa. Calcule, no ponto mais baixo (\\(\\theta = 0\\)), a velocidade angular e o momento \\(p_{\\theta}\\) sobre a separatriz (\\(g = 9{,}8\\,\\mathrm{m/s^{2}}\\)).",
+     "r": "Sobre a separatriz, \\(p_{\\theta}^{2}/(2m\\ell^{2}) - mg\\ell\\cos\\theta = mg\\ell\\). Em \\(\\theta = 0\\): \\(p_{\\theta}^{2} = 4m^{2}g\\ell^{3}\\), ou \\(p_{\\theta} = 2m\\ell\\sqrt{g\\ell}\\). Como \\(\\dot{\\theta} = \\partial H/\\partial p_{\\theta} = p_{\\theta}/(m\\ell^{2})\\), fica \\(\\dot{\\theta} = 2\\sqrt{g/\\ell} = 8{,}85\\,\\mathrm{rad/s}\\) e \\(p_{\\theta} = m\\ell^{2}\\dot{\\theta} = 0{,}221\\,\\mathrm{kg\\,m^{2}/s}\\). Acima desse valor o pêndulo dá a volta; abaixo, oscila.",
+     "gab": {
+      "t": "num",
+      "v": [
+       8.854,
+       0.2214
+      ],
+      "u": "rad/s;kg·m²/s",
+      "dica": "ω e pθ; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -342,6 +421,87 @@
       ],
       "u": "dias",
       "dica": "período em dias"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma partícula de \\(0{,}50\\,\\mathrm{kg}\\) se move no potencial \\(U(x) = 25\\,(x - 0{,}30)^{2}\\), com \\(U\\) em joules e \\(x\\) em metros. Qual a frequência angular das oscilações em torno do equilíbrio?",
+     "r": "O equilíbrio é \\(x_{0} = 0{,}30\\,\\mathrm{m}\\) e \\(U''(x_{0}) = 50\\,\\mathrm{N/m}\\). Então \\(\\omega = \\sqrt{U''(x_{0})/m} = \\sqrt{50/0{,}50} = 10\\,\\mathrm{rad/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       10
+      ],
+      "u": "rad/s",
+      "dica": "ω em rad/s"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um disco maciço de \\(2{,}0\\,\\mathrm{kg}\\) e raio \\(0{,}10\\,\\mathrm{m}\\) gira a \\(30\\,\\mathrm{rad/s}\\) em torno do eixo de simetria (um eixo principal). Calcule o momento angular e a energia cinética de rotação.",
+     "r": "\\(I_{3} = \\tfrac{1}{2}MR^{2} = 0{,}010\\,\\mathrm{kg\\,m^{2}}\\). Em torno de um eixo principal, \\(L = I_{3}\\omega = 0{,}30\\,\\mathrm{kg\\,m^{2}/s}\\), paralelo a \\(\\vec{\\omega}\\). Energia: \\(K = \\tfrac{1}{2}I_{3}\\omega^{2} = 4{,}5\\,\\mathrm{J}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.3,
+       4.5
+      ],
+      "u": "kg·m²/s;J",
+      "dica": "L e K; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Modele o \\(\\mathrm{CO_{2}}\\) como três massas em linha, \\(m\\), \\(M\\), \\(m\\), ligadas por duas molas iguais de constante \\(k\\) (\\(m = 16\\,\\mathrm{u}\\), \\(M = 12\\,\\mathrm{u}\\)). Os modos de estiramento são o simétrico (carbono parado, \\(\\omega_{s} = \\sqrt{k/m}\\)) e o antissimétrico. Obtenha \\(\\omega_{a}\\) e calcule a razão \\(\\omega_{a}/\\omega_{s}\\).",
+     "r": "No modo antissimétrico os oxigênios andam juntos (\\(x_{1} = x_{3} = x\\)) e o carbono no sentido oposto, com o centro de massa parado: \\(2mx + MX = 0\\), então \\(X = -2mx/M\\). Equação do oxigênio: \\(m\\ddot{x} = -k(x - X) = -k(1 + 2m/M)x\\). Logo \\(\\omega_{a} = \\sqrt{(k/m)(1 + 2m/M)}\\) e \\(\\omega_{a}/\\omega_{s} = \\sqrt{1 + 32/12} = 1{,}915\\). O mesmo sai de \\(\\det(K - \\omega^{2}M) = 0\\), que ainda dá a raiz \\(\\omega = 0\\) (translação).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.915
+      ],
+      "u": "",
+      "dica": "razão ωa/ωs"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Duas massas pontuais estão no plano \\(xy\\): \\(1{,}0\\,\\mathrm{kg}\\) em \\((1, 1)\\,\\mathrm{m}\\) e \\(2{,}0\\,\\mathrm{kg}\\) em \\((1, -1)\\,\\mathrm{m}\\). Monte o bloco \\(xy\\) do tensor de inércia em relação à origem e calcule os dois momentos principais desse bloco.",
+     "r": "\\(I_{xx} = \\sum my^{2} = 1 + 2 = 3\\), \\(I_{yy} = \\sum mx^{2} = 3\\), \\(I_{xy} = -\\sum mxy = -(1 - 2) = 1\\) (em \\(\\mathrm{kg\\,m^{2}}\\)). Autovalores de \\(\\begin{pmatrix}3 & 1\\\\ 1 & 3\\end{pmatrix}\\): \\((3 - I)^{2} - 1 = 0\\), então \\(I = 2\\) e \\(I = 4\\,\\mathrm{kg\\,m^{2}}\\), com eixos principais nas diagonais \\(y = -x\\) e \\(y = x\\). O terceiro momento é \\(I_{zz} = I_{xx} + I_{yy} = 6\\,\\mathrm{kg\\,m^{2}}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       4
+      ],
+      "u": "kg·m²",
+      "dica": "menor e maior; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma conta desliza sem atrito num aro de raio \\(R = 0{,}20\\,\\mathrm{m}\\) que gira a \\(\\Omega = 10\\,\\mathrm{rad/s}\\) em torno do diâmetro vertical. A equação de movimento é \\(\\ddot{\\theta} = \\operatorname{sen}\\theta\\,(\\Omega^{2}\\cos\\theta - g/R)\\), com \\(\\theta\\) medido a partir do ponto mais baixo. Calcule o ângulo de equilíbrio estável e a frequência angular das pequenas oscilações em torno dele (\\(g = 9{,}8\\,\\mathrm{m/s^{2}}\\)).",
+     "r": "Equilíbrio fora do eixo: \\(\\cos\\theta_{0} = g/(\\Omega^{2}R) = 0{,}49\\), então \\(\\theta_{0} = 60{,}7^{\\circ}\\). Escreva \\(\\theta = \\theta_{0} + \\eta\\) e linearize: a derivada do lado direito em \\(\\theta_{0}\\) é \\(\\cos\\theta_{0}(\\Omega^{2}\\cos\\theta_{0} - g/R) - \\Omega^{2}\\operatorname{sen}^{2}\\theta_{0} = -\\Omega^{2}\\operatorname{sen}^{2}\\theta_{0}\\). Então \\(\\ddot{\\eta} = -\\Omega^{2}\\operatorname{sen}^{2}\\theta_{0}\\,\\eta\\) e \\(\\omega = \\Omega\\operatorname{sen}\\theta_{0} = 8{,}72\\,\\mathrm{rad/s}\\). O sinal negativo confirma que o equilíbrio é estável.",
+     "gab": {
+      "t": "num",
+      "v": [
+       60.66,
+       8.717
+      ],
+      "u": "graus;rad/s",
+      "dica": "θ0 em graus e ω; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um cilindro maciço e homogêneo de raio \\(3{,}0\\,\\mathrm{cm}\\) e comprimento \\(12\\,\\mathrm{cm}\\) é lançado no espaço, livre de torques, girando com \\(\\omega_{3} = 50\\,\\mathrm{rad/s}\\) em torno do eixo de simetria e com uma pequena componente transversal de \\(\\vec{\\omega}\\). Pelas equações de Euler, essa componente gira no referencial do corpo com \\(\\Omega = \\omega_{3}(I_{3} - I_{1})/I_{1}\\). Calcule \\(|\\Omega|\\). Use \\(I_{3} = \\tfrac{1}{2}MR^{2}\\) e \\(I_{1} = \\tfrac{1}{12}M(3R^{2} + h^{2})\\).",
+     "r": "Por unidade de massa, em \\(\\mathrm{cm^{2}}\\): \\(I_{3}/M = 9{,}0/2 = 4{,}5\\) e \\(I_{1}/M = (27 + 144)/12 = 14{,}25\\). Então \\((I_{3} - I_{1})/I_{1} = -0{,}684\\) e \\(|\\Omega| = 34{,}2\\,\\mathrm{rad/s}\\). O sinal negativo (corpo alongado, \\(I_{3} < I_{1}\\)) indica que \\(\\vec{\\omega}\\) circula no sentido oposto ao da rotação, ao contrário do que ocorre na Terra, que é achatada.",
+     "gab": {
+      "t": "num",
+      "v": [
+       34.21
+      ],
+      "u": "rad/s",
+      "dica": "|Ω| em rad/s"
      }
     }
    ],
@@ -572,6 +732,86 @@
       "var": "L",
       "dica": "A em função de L"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma molécula vibra como oscilador harmônico com \\(\\omega = 4{,}0\\times 10^{14}\\,\\mathrm{rad/s}\\). Qual o comprimento de onda do fóton emitido na transição entre dois níveis vizinhos?",
+     "r": "Níveis vizinhos diferem de \\(\\hbar\\omega\\), então o fóton tem a mesma frequência angular da vibração: \\(\\lambda = 2\\pi c/\\omega = 4{,}71\\,\\mathrm{\\mu m}\\) (infravermelho).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4.709
+      ],
+      "u": "μm",
+      "dica": "λ em μm"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Estime a energia do estado fundamental de um próton (\\(m_{p} = 1{,}673\\times 10^{-27}\\,\\mathrm{kg}\\)) confinado num poço infinito de largura \\(L = 10\\,\\mathrm{fm}\\), o tamanho de um núcleo. Responda em MeV.",
+     "r": "\\(E_{1} = \\pi^{2}\\hbar^{2}/(2m_{p}L^{2}) = 3{,}28\\times 10^{-13}\\,\\mathrm{J} = 2{,}05\\,\\mathrm{MeV}\\). É a escala de MeV da física nuclear, contra a de eV dos átomos: o confinamento \\(10^{4}\\) vezes mais apertado pesa mais que a massa maior do próton.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.048
+      ],
+      "u": "MeV",
+      "dica": "E1 em MeV"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Para o estado fundamental do poço infinito em \\(0 \\le x \\le L\\), use \\(\\langle x^{2}\\rangle = L^{2}\\left(\\tfrac{1}{3} - \\tfrac{1}{2\\pi^{2}}\\right)\\) e calcule a incerteza \\(\\sigma_{x}\\) em unidades de \\(L\\).",
+     "r": "Por simetria, \\(\\langle x\\rangle = L/2\\). Então \\(\\sigma_{x}^{2} = \\langle x^{2}\\rangle - \\langle x\\rangle^{2} = L^{2}\\left(\\tfrac{1}{3} - \\tfrac{1}{2\\pi^{2}} - \\tfrac{1}{4}\\right) = L^{2}\\left(\\tfrac{1}{12} - \\tfrac{1}{2\\pi^{2}}\\right)\\), e \\(\\sigma_{x} = 0{,}1808\\,L\\). É menor que o valor de uma distribuição uniforme (\\(L/\\sqrt{12} = 0{,}289\\,L\\)) porque \\(|\\psi_{1}|^{2}\\) se concentra no centro.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.1808
+      ],
+      "u": "L",
+      "dica": "σx em unidades de L"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um elétron de energia \\(1{,}0\\,\\mathrm{eV}\\) encontra uma barreira retangular de altura \\(5{,}0\\,\\mathrm{eV}\\). Para barreira larga, \\(T \\approx e^{-2\\kappa a}\\), com \\(\\kappa = \\sqrt{2m(V_{0} - E)}/\\hbar\\). Calcule \\(\\kappa\\) em \\(\\mathrm{nm^{-1}}\\) e diga por que fator a transmissão cai quando a largura passa de \\(0{,}50\\,\\mathrm{nm}\\) para \\(0{,}60\\,\\mathrm{nm}\\).",
+     "r": "\\(V_{0} - E = 4{,}0\\,\\mathrm{eV} = 6{,}41\\times 10^{-19}\\,\\mathrm{J}\\). \\(\\kappa = \\sqrt{2\\cdot 9{,}109\\times 10^{-31}\\cdot 6{,}41\\times 10^{-19}}/\\hbar = 10{,}25\\,\\mathrm{nm^{-1}}\\). A razão entre as transmissões é \\(e^{2\\kappa\\,\\Delta a} = e^{2\\cdot 10{,}25\\cdot 0{,}10} = 7{,}76\\): só \\(0{,}1\\,\\mathrm{nm}\\) a mais reduz a corrente quase 8 vezes. É essa sensibilidade que dá a resolução do microscópio de tunelamento.",
+     "gab": {
+      "t": "num",
+      "v": [
+       10.25,
+       7.762
+      ],
+      "u": "nm⁻¹;",
+      "dica": "κ em nm⁻¹ e o fator; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) No estado fundamental do oscilador harmônico, \\(|\\psi_{0}|^{2} = (\\alpha/\\sqrt{\\pi})\\,e^{-\\alpha^{2}x^{2}}\\), com \\(\\alpha = \\sqrt{m\\omega/\\hbar}\\). Ache os pontos de retorno clássicos para a energia \\(E_{0} = \\hbar\\omega/2\\) e calcule a probabilidade de encontrar a partícula na região classicamente proibida. Dado: \\(\\operatorname{erf}(1) = 0{,}8427\\).",
+     "r": "Pontos de retorno: \\(\\tfrac{1}{2}m\\omega^{2}x_{0}^{2} = \\tfrac{1}{2}\\hbar\\omega\\), então \\(x_{0} = \\sqrt{\\hbar/(m\\omega)} = 1/\\alpha\\). Probabilidade fora: \\(P = 2\\int_{x_{0}}^{\\infty}|\\psi_{0}|^{2}\\,dx\\). Com \\(u = \\alpha x\\): \\(P = \\tfrac{2}{\\sqrt{\\pi}}\\int_{1}^{\\infty}e^{-u^{2}}du = 1 - \\operatorname{erf}(1) = 0{,}1573\\). Cerca de \\(16\\%\\) do tempo a partícula é encontrada onde a mecânica clássica proíbe, e o resultado não depende de \\(m\\) nem de \\(\\omega\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.1573
+      ],
+      "u": "",
+      "dica": "probabilidade (0 a 1)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um elétron num poço infinito de largura \\(L = 1{,}0\\,\\mathrm{nm}\\) é preparado em \\(\\Psi(x, 0) = [\\psi_{1}(x) + \\psi_{2}(x)]/\\sqrt{2}\\). O valor esperado da posição oscila: \\(\\langle x\\rangle(t) = L/2 - A\\cos[(E_{2} - E_{1})t/\\hbar]\\), com \\(A = |\\langle\\psi_{1}|x|\\psi_{2}\\rangle| = 16L/(9\\pi^{2})\\). Calcule o período da oscilação em femtossegundos e a amplitude \\(A\\) em nm.",
+     "r": "\\(E_{1} = \\pi^{2}\\hbar^{2}/(2m_{e}L^{2}) = 0{,}3760\\,\\mathrm{eV}\\) e \\(E_{2} - E_{1} = 3E_{1} = 1{,}128\\,\\mathrm{eV}\\). Período: \\(T = 2\\pi\\hbar/(E_{2} - E_{1}) = h/(3E_{1}) = 4{,}136\\times 10^{-15}\\,\\mathrm{eV\\,s}/1{,}128\\,\\mathrm{eV} = 3{,}67\\,\\mathrm{fs}\\). Amplitude: \\(A = 16L/(9\\pi^{2}) = 0{,}180\\,\\mathrm{nm}\\). Um estado estacionário sozinho não se mexe; a oscilação vem do termo cruzado entre os dois, que gira com a frequência de Bohr.",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.666,
+       0.1801
+      ],
+      "u": "fs;nm",
+      "dica": "T em fs e A em nm; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -793,6 +1033,86 @@
      "r": "\\([\\hat{H}, \\hat{p}] = 0\\), porque \\(\\hat{p}\\) comuta com \\(\\hat{p}^{2}\\); logo \\(d\\langle p\\rangle /dt = 0\\). Para \\(x\\): \\([\\hat{p}^{2}, \\hat{x}] = \\hat{p}[\\hat{p}, \\hat{x}] + [\\hat{p}, \\hat{x}]\\hat{p} = -2i\\hbar\\hat{p}\\), então \\([\\hat{H}, \\hat{x}] = -i\\hbar\\hat{p}/m\\). \\(d\\langle x\\rangle /dt = (i/\\hbar)(-i\\hbar\\langle p\\rangle /m) = \\langle p\\rangle /m\\). O centro do pacote se move como uma partícula clássica livre, enquanto a largura \\(\\sigma_{x}\\) cresce com o tempo.",
      "gab": {
       "t": "aberta"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um sistema está no estado \\(|\\psi\\rangle = A\\,(3|1\\rangle + 4i|2\\rangle)\\), com \\(|1\\rangle\\) e \\(|2\\rangle\\) ortonormais. Normalize e calcule a probabilidade de uma medida encontrar o sistema em \\(|2\\rangle\\).",
+     "r": "\\(\\langle\\psi|\\psi\\rangle = |A|^{2}(9 + 16) = 1\\), então \\(|A| = 1/5\\). \\(P(2) = |\\langle 2|\\psi\\rangle|^{2} = |4i/5|^{2} = 16/25 = 0{,}64\\). A fase \\(i\\) não altera a probabilidade.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.64
+      ],
+      "u": "",
+      "dica": "probabilidade (0 a 1)"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um spin \\(\\tfrac{1}{2}\\) está em \\(|\\psi\\rangle = \\tfrac{\\sqrt{3}}{2}|\\uparrow\\rangle + \\tfrac{1}{2}|\\downarrow\\rangle\\). Calcule \\(\\langle S_{z}\\rangle\\) em unidades de \\(\\hbar\\).",
+     "r": "\\(P(\\uparrow) = 3/4\\) e \\(P(\\downarrow) = 1/4\\). \\(\\langle S_{z}\\rangle = \\tfrac{3}{4}\\left(+\\tfrac{\\hbar}{2}\\right) + \\tfrac{1}{4}\\left(-\\tfrac{\\hbar}{2}\\right) = 0{,}25\\,\\hbar\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.25
+      ],
+      "u": "ħ",
+      "dica": "⟨Sz⟩ em unidades de ħ"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Numa base ortonormal de dois estados, um observável é representado por \\(\\hat{A} = \\begin{pmatrix} 2 & 1 - i\\\\ 1 + i & 3\\end{pmatrix}\\). Verifique que é hermitiano e calcule os resultados possíveis de uma medida de \\(A\\).",
+     "r": "\\(A_{12} = 1 - i\\) é o conjugado de \\(A_{21} = 1 + i\\) e a diagonal é real, então \\(\\hat{A}^{\\dagger} = \\hat{A}\\). Autovalores: \\((2 - \\lambda)(3 - \\lambda) - |1 - i|^{2} = \\lambda^{2} - 5\\lambda + 4 = 0\\), então \\(\\lambda = 1\\) e \\(\\lambda = 4\\). São reais, como tem de ser para um observável, e são os únicos resultados possíveis da medida.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       4
+      ],
+      "u": "",
+      "dica": "menor e maior; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um feixe de átomos com spin \\(\\tfrac{1}{2}\\) preparado em \\(|{+z}\\rangle\\) atravessa um aparelho de Stern-Gerlach orientado numa direção \\(\\hat{n}\\) a \\(60^{\\circ}\\) do eixo \\(z\\); só a saída \\(+\\hat{n}\\) segue adiante. Depois, um segundo aparelho mede \\(S_{z}\\). Que fração dos átomos iniciais sai em \\(|{-z}\\rangle\\)? Use \\(P = \\cos^{2}(\\theta/2)\\) para a projeção entre direções separadas por \\(\\theta\\).",
+     "r": "Primeiro aparelho: \\(P(+\\hat{n}) = \\cos^{2}30^{\\circ} = 0{,}75\\). O estado agora é \\(|{+\\hat{n}}\\rangle\\). Segundo aparelho: \\(P(-z) = \\operatorname{sen}^{2}30^{\\circ} = 0{,}25\\). Fração total: \\(0{,}75\\cdot 0{,}25 = 0{,}1875\\). Sem o aparelho do meio a fração seria zero: a medida intermediária criou a componente \\(|{-z}\\rangle\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.1875
+      ],
+      "u": "",
+      "dica": "fração (0 a 1)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um oscilador harmônico está em \\(|\\psi\\rangle = (|0\\rangle + |1\\rangle)/\\sqrt{2}\\). Escreva \\(\\hat{x} = x_{0}(\\hat{a} + \\hat{a}^{\\dagger})\\) e \\(\\hat{p} = ip_{0}(\\hat{a}^{\\dagger} - \\hat{a})\\), com \\(x_{0} = \\sqrt{\\hbar/2m\\omega}\\) e \\(p_{0} = \\sqrt{m\\omega\\hbar/2}\\), e calcule o produto \\(\\sigma_{x}\\sigma_{p}\\) nesse estado, em unidades de \\(\\hbar\\). A desigualdade de Heisenberg é respeitada?",
+     "r": "\\(\\langle \\hat{a}\\rangle = \\langle \\hat{a}^{\\dagger}\\rangle = \\tfrac{1}{2}\\), então \\(\\langle x\\rangle = x_{0}\\) e \\(\\langle p\\rangle = 0\\). Como \\(\\langle \\hat{a}^{2}\\rangle = 0\\) nesse estado, \\(\\langle x^{2}\\rangle = x_{0}^{2}\\langle 2\\hat{N} + 1\\rangle = 2x_{0}^{2}\\) e \\(\\langle p^{2}\\rangle = 2p_{0}^{2}\\) (\\(\\langle \\hat{N}\\rangle = \\tfrac{1}{2}\\)). Então \\(\\sigma_{x} = x_{0}\\), \\(\\sigma_{p} = \\sqrt{2}\\,p_{0}\\) e \\(\\sigma_{x}\\sigma_{p} = \\sqrt{2}\\,x_{0}p_{0} = \\sqrt{2}\\,\\hbar/2 = 0{,}7071\\,\\hbar\\). É maior que \\(\\hbar/2\\): só o estado fundamental (e os coerentes) saturam o limite.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.7071
+      ],
+      "u": "ħ",
+      "dica": "σxσp em unidades de ħ"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um elétron (\\(g = 2\\)) num campo \\(B = 0{,}50\\,\\mathrm{T}\\) ao longo de \\(z\\) tem \\(\\hat{H} = \\omega_{L}\\hat{S}_{z}\\), com \\(\\omega_{L} = g\\mu_{B}B/\\hbar\\). Ele parte de \\(|{+x}\\rangle\\). Pela equação de movimento dos valores esperados, \\(\\langle S_{x}\\rangle(t) = (\\hbar/2)\\cos\\omega_{L}t\\). Calcule \\(\\omega_{L}\\) e o primeiro instante em que \\(\\langle S_{x}\\rangle = -\\hbar/2\\), em picossegundos. Dados: \\(\\mu_{B} = 5{,}788\\times 10^{-5}\\,\\mathrm{eV/T}\\), \\(\\hbar = 6{,}582\\times 10^{-16}\\,\\mathrm{eV\\,s}\\).",
+     "r": "\\(\\omega_{L} = 2\\cdot 5{,}788\\times 10^{-5}\\cdot 0{,}50/6{,}582\\times 10^{-16} = 8{,}79\\times 10^{10}\\,\\mathrm{rad/s}\\). \\(\\langle S_{x}\\rangle = -\\hbar/2\\) quando \\(\\omega_{L}t = \\pi\\): \\(t = \\pi/\\omega_{L} = 35{,}7\\,\\mathrm{ps}\\). O spin precessiona em torno de \\(z\\) com a frequência de Larmor (\\(f = \\omega_{L}/2\\pi \\approx 14{,}0\\,\\mathrm{GHz}\\)), a base da ressonância de spin eletrônico.",
+     "gab": {
+      "t": "num",
+      "v": [
+       8.794,
+       35.72
+      ],
+      "u": "10^10 rad/s;ps",
+      "dica": "ωL em 10^10 rad/s e t em ps; sep. por ;"
      }
     }
    ],
@@ -1019,6 +1339,87 @@
       ],
       "u": "a0",
       "dica": "⟨r⟩ em unidades de a0"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule a energia e o comprimento de onda do fóton emitido quando o elétron do hidrogênio passa de \\(n = 3\\) para \\(n = 2\\) (use \\(hc = 1240\\,\\mathrm{eV\\,nm}\\)).",
+     "r": "\\(\\Delta E = 13{,}6\\left(\\tfrac{1}{4} - \\tfrac{1}{9}\\right) = 1{,}889\\,\\mathrm{eV}\\). \\(\\lambda = hc/\\Delta E = 1240/1{,}889 = 656{,}4\\,\\mathrm{nm}\\). É a linha vermelha \\(\\mathrm{H\\alpha}\\), a que dá a cor das nebulosas de emissão.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.889,
+       656.4
+      ],
+      "u": "eV;nm",
+      "dica": "ΔE em eV e λ em nm; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "No nível \\(n = 4\\) do hidrogênio, quantos orbitais (conjuntos \\(l, m\\)) existem e quantos estados contando o spin?",
+     "r": "Para cada \\(l\\) de 0 a 3 há \\(2l + 1\\) valores de \\(m\\): \\(1 + 3 + 5 + 7 = 16 = n^{2}\\) orbitais. Com dois estados de spin cada, \\(2n^{2} = 32\\) estados.",
+     "gab": {
+      "t": "num",
+      "v": [
+       16,
+       32
+      ],
+      "u": "",
+      "dica": "orbitais e estados; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Num experimento de Stern-Gerlach, átomos de prata (\\(m = 1{,}79\\times 10^{-25}\\,\\mathrm{kg}\\), momento magnético \\(\\mu_{z} = \\pm\\mu_{B}\\)) a \\(500\\,\\mathrm{m/s}\\) atravessam \\(0{,}10\\,\\mathrm{m}\\) de um ímã com gradiente \\(\\partial B/\\partial z = 1{,}0\\times 10^{3}\\,\\mathrm{T/m}\\). Calcule a separação entre os dois feixes na saída do ímã, em milímetros. Use \\(\\mu_{B} = 9{,}274\\times 10^{-24}\\,\\mathrm{J/T}\\).",
+     "r": "Força: \\(F = \\mu_{B}\\,\\partial B/\\partial z = 9{,}274\\times 10^{-21}\\,\\mathrm{N}\\), aceleração \\(a = F/m = 5{,}18\\times 10^{4}\\,\\mathrm{m/s^{2}}\\). Tempo no ímã: \\(t = 0{,}10/500 = 2{,}0\\times 10^{-4}\\,\\mathrm{s}\\). Desvio de cada feixe: \\(z = \\tfrac{1}{2}at^{2} = 1{,}04\\,\\mathrm{mm}\\). Um sobe e o outro desce: separação \\(2z = 2{,}07\\,\\mathrm{mm}\\). Dois feixes, e não uma mancha contínua, é a assinatura do spin \\(\\tfrac{1}{2}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.071
+      ],
+      "u": "mm",
+      "dica": "separação em mm"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "No estado \\(1s\\), \\(P(r) = (4/a_{0}^{3})\\,r^{2}e^{-2r/a_{0}}\\). Calcule a probabilidade de encontrar o elétron a uma distância menor que o raio de Bohr. Dado: \\(\\int_{0}^{x}u^{2}e^{-u}\\,du = 2 - e^{-x}(x^{2} + 2x + 2)\\).",
+     "r": "Com \\(u = 2r/a_{0}\\): \\(P(r < a_{0}) = \\tfrac{1}{2}\\int_{0}^{2}u^{2}e^{-u}\\,du = \\tfrac{1}{2}\\left[2 - e^{-2}(4 + 4 + 2)\\right] = 1 - 5e^{-2} = 0{,}3233\\). Mesmo com o máximo de \\(P(r)\\) em \\(a_{0}\\), em cerca de \\(68\\%\\) das medidas o elétron está além dele.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.3233
+      ],
+      "u": "",
+      "dica": "probabilidade (0 a 1)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) No estado \\(2p\\) do hidrogênio a parte radial é \\(R_{21}(r) \\propto r\\,e^{-r/2a_{0}}\\). Calcule, em unidades de \\(a_{0}\\), a distância mais provável e o valor médio \\(\\langle r\\rangle\\). Dado: \\(\\int_{0}^{\\infty}r^{n}e^{-r/a}\\,dr = n!\\,a^{n+1}\\).",
+     "r": "\\(P(r) = r^{2}|R_{21}|^{2} \\propto r^{4}e^{-r/a_{0}}\\). Máximo: \\(dP/dr = 0\\) dá \\(4r^{3} - r^{4}/a_{0} = 0\\), então \\(r = 4a_{0}\\) (o raio de Bohr da órbita \\(n = 2\\), \\(n^{2}a_{0}\\)). Média: \\(\\langle r\\rangle = \\int r^{5}e^{-r/a_{0}}dr \\big/ \\int r^{4}e^{-r/a_{0}}dr = 5!\\,a_{0}^{6}/(4!\\,a_{0}^{5}) = 5a_{0}\\). A média fica além do máximo por causa da cauda longa da distribuição.",
+     "gab": {
+      "t": "num",
+      "v": [
+       4,
+       5
+      ],
+      "u": "a0",
+      "dica": "mais provável e ⟨r⟩, em a0; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) As energias do hidrogênio são proporcionais à massa reduzida \\(\\mu = m_{e}/(1 + m_{e}/M)\\). No espectro de uma nuvem interestelar, a linha \\(\\mathrm{H\\alpha}\\) do hidrogênio comum aparece em \\(656{,}28\\,\\mathrm{nm}\\). De quanto a linha do deutério fica deslocada, e para que lado? Use \\(M_{p} = 1836{,}15\\,m_{e}\\) e \\(M_{D} = 3670{,}48\\,m_{e}\\).",
+     "r": "\\(\\lambda \\propto 1/\\mu\\), então \\(\\lambda_{D}/\\lambda_{H} = \\mu_{H}/\\mu_{D} = (1 + 1/3670{,}48)/(1 + 1/1836{,}15) = 0{,}999728\\). \\(\\Delta\\lambda = \\lambda_{H}(1 - \\mu_{H}/\\mu_{D}) = 0{,}179\\,\\mathrm{nm}\\), para o azul (o deutério tem \\(\\mu\\) maior, energias maiores, \\(\\lambda\\) menor). É pequeno, mas um espectrógrafo comum resolve; foi assim que o deutério foi descoberto, e a razão D/H medida em nuvens distantes testa a nucleossíntese primordial.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.1785
+      ],
+      "u": "nm",
+      "dica": "|Δλ| em nm"
      }
     }
    ],
@@ -1251,6 +1652,88 @@
       "u": "eV",
       "dica": "deslocamento em eV"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um nível atômico \\({}^{2}P_{3/2}\\) tem \\(g_{J} = 4/3\\). Num campo de \\(0{,}20\\,\\mathrm{T}\\) (Zeeman fraco), em quantos subníveis ele se abre e qual a separação entre subníveis vizinhos, em \\(\\mathrm{\\mu eV}\\)? Use \\(\\mu_{B} = 5{,}788\\times 10^{-5}\\,\\mathrm{eV/T}\\).",
+     "r": "\\(j = 3/2\\) tem \\(2j + 1 = 4\\) valores de \\(m_{j}\\): quatro subníveis. Vizinhos diferem de \\(\\Delta m_{j} = 1\\): \\(\\Delta E = g_{J}\\mu_{B}B = \\tfrac{4}{3}\\cdot 5{,}788\\times 10^{-5}\\cdot 0{,}20 = 15{,}44\\,\\mathrm{\\mu eV}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4,
+       15.44
+      ],
+      "u": ";μeV",
+      "dica": "nº de subníveis e ΔE em μeV; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um sistema tem só dois níveis não perturbados, o fundamental em \\(0\\) e o excitado em \\(2{,}0\\,\\mathrm{eV}\\). A perturbação tem elemento de matriz \\(\\langle 2|\\hat{H}'|1\\rangle = 0{,}15\\,\\mathrm{eV}\\) e elementos diagonais nulos. Calcule a correção de segunda ordem da energia do estado fundamental, em meV.",
+     "r": "\\(E_{1}^{2} = |\\langle 2|\\hat{H}'|1\\rangle|^{2}/(E_{1}^{0} - E_{2}^{0}) = 0{,}15^{2}/(0 - 2{,}0) = -11{,}25\\,\\mathrm{meV}\\). A correção de segunda ordem do estado fundamental é sempre negativa: os níveis se repelem.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -11.25
+      ],
+      "u": "meV",
+      "dica": "em meV, com sinal"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Num poço infinito de largura \\(a\\) (de \\(x = 0\\) a \\(x = a\\)) acrescenta-se uma impureza no centro, \\(\\hat{H}' = \\alpha\\,\\delta(x - a/2)\\). Calcule a correção de primeira ordem dos níveis \\(n = 1\\) e \\(n = 2\\), em unidades de \\(\\alpha/a\\).",
+     "r": "\\(E_{n}^{1} = \\langle n|\\hat{H}'|n\\rangle = \\alpha\\,|\\psi_{n}(a/2)|^{2} = (2\\alpha/a)\\operatorname{sen}^{2}(n\\pi/2)\\). Para \\(n = 1\\): \\(2\\alpha/a\\). Para \\(n = 2\\): zero, porque \\(\\psi_{2}\\) tem um nó exatamente onde está a impureza. Vale para todos: níveis ímpares sobem \\(2\\alpha/a\\), níveis pares não sentem a perturbação em primeira ordem.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       0
+      ],
+      "u": "α/a",
+      "dica": "n = 1 e n = 2; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Dois estados degenerados \\(|a\\rangle\\) e \\(|b\\rangle\\) sofrem uma perturbação cuja matriz no subespaço é \\(W = \\begin{pmatrix} 2 & 3\\\\ 3 & -6\\end{pmatrix}\\,\\mathrm{meV}\\). Calcule as correções de primeira ordem da energia.",
+     "r": "Na degenerescência, as correções são os autovalores de \\(W\\): \\((2 - E)(-6 - E) - 9 = E^{2} + 4E - 21 = 0\\), então \\(E^{1} = -7\\,\\mathrm{meV}\\) e \\(E^{1} = +3\\,\\mathrm{meV}\\). O nível se abre em dois, separados por \\(10\\,\\mathrm{meV}\\). Usar só a diagonal (\\(2\\) e \\(-6\\)) estaria errado: os estados corretos de ordem zero são as combinações que diagonalizam \\(W\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -7,
+       3
+      ],
+      "u": "meV",
+      "dica": "menor e maior, em meV; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) A vibração de uma molécula diatômica é um oscilador com \\(\\hbar\\omega = 0{,}300\\,\\mathrm{eV}\\) mais um termo anarmônico \\(\\hat{H}' = \\lambda x^{4}\\). Em primeira ordem, \\(E_{n}^{1} = 3\\lambda x_{0}^{4}\\,(2n^{2} + 2n + 1)\\), com \\(x_{0}^{2} = \\hbar/2m\\omega\\). Se \\(\\lambda x_{0}^{4} = 1{,}0\\,\\mathrm{meV}\\), calcule a correção do estado fundamental e a nova energia da transição \\(0 \\to 1\\), em meV.",
+     "r": "\\(E_{0}^{1} = 3\\lambda x_{0}^{4} = 3{,}0\\,\\mathrm{meV}\\) e \\(E_{1}^{1} = 3\\cdot 5\\cdot\\lambda x_{0}^{4} = 15\\,\\mathrm{meV}\\). A transição passa de \\(300\\,\\mathrm{meV}\\) para \\(300 + (15 - 3{,}0) = 312\\,\\mathrm{meV}\\). Como a correção cresce com \\(n^{2}\\), os níveis deixam de ser igualmente espaçados. Nas moléculas reais domina um termo cúbico, que só entra em segunda ordem e faz o espaçamento diminuir.",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       312
+      ],
+      "u": "meV",
+      "dica": "E0¹ e transição, em meV; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) O campo magnético de uma mancha solar é medido pelo efeito Zeeman na linha do ferro em \\(\\lambda = 630{,}25\\,\\mathrm{nm}\\), que tem fator de Landé efetivo \\(g = 2{,}5\\). Cada componente \\(\\sigma\\) se desloca de \\(\\Delta E = g\\mu_{B}B\\) em relação ao centro. Para \\(B = 0{,}25\\,\\mathrm{T}\\), calcule o deslocamento em comprimento de onda, em picômetros. Use \\(\\mu_{B} = 5{,}788\\times 10^{-5}\\,\\mathrm{eV/T}\\) e \\(hc = 1239{,}8\\,\\mathrm{eV\\,nm}\\).",
+     "r": "\\(\\Delta E = 2{,}5\\cdot 5{,}788\\times 10^{-5}\\cdot 0{,}25 = 3{,}62\\times 10^{-5}\\,\\mathrm{eV}\\). De \\(E = hc/\\lambda\\): \\(|\\Delta\\lambda| = \\lambda^{2}\\Delta E/(hc) = 630{,}25^{2}\\cdot 3{,}62\\times 10^{-5}/1239{,}8 = 0{,}0116\\,\\mathrm{nm} = 11{,}6\\,\\mathrm{pm}\\). É comparável à largura da linha, por isso o desdobramento só fica nítido em manchas, onde o campo é milhares de vezes o campo médio do Sol.",
+     "gab": {
+      "t": "num",
+      "v": [
+       11.59
+      ],
+      "u": "pm",
+      "dica": "Δλ em pm"
+     }
     }
    ],
    "questoes": [
@@ -1476,6 +1959,89 @@
       ],
       "u": "k",
       "dica": "C em unidades de k"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um sistema de 10 spins independentes, cada um para cima ou para baixo, está no macroestado com 5 para cima. Quantos microestados ele tem e qual a entropia em unidades de \\(k\\)?",
+     "r": "\\(\\Omega = \\binom{10}{5} = 252\\). \\(S = k\\ln\\Omega = 5{,}529\\,k\\). É o macroestado mais provável: os outros (4 ou 6 para cima, etc.) têm menos microestados.",
+     "gab": {
+      "t": "num",
+      "v": [
+       252,
+       5.529
+      ],
+      "u": ";k",
+      "dica": "Ω e S/k; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "A que temperatura a energia térmica \\(kT\\) vale \\(1{,}0\\,\\mathrm{eV}\\)? Use \\(k = 8{,}617\\times 10^{-5}\\,\\mathrm{eV/K}\\).",
+     "r": "\\(T = 1{,}0/8{,}617\\times 10^{-5} = 1{,}160\\times 10^{4}\\,\\mathrm{K}\\). Vale guardar: \\(1\\,\\mathrm{eV}\\) corresponde a cerca de \\(11\\,600\\,\\mathrm{K}\\), e a temperatura ambiente a \\(kT \\approx 1/40\\,\\mathrm{eV}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       11604.5
+      ],
+      "u": "K",
+      "dica": "T em K"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma molécula tem quantum de vibração \\(\\hbar\\omega = 0{,}20\\,\\mathrm{eV}\\). A \\(1000\\,\\mathrm{K}\\), calcule o número médio de quanta de vibração \\(\\langle n\\rangle = 1/(e^{\\hbar\\omega/kT} - 1)\\) e a fração de moléculas fora do estado fundamental. Use \\(k = 8{,}617\\times 10^{-5}\\,\\mathrm{eV/K}\\).",
+     "r": "\\(\\hbar\\omega/kT = 0{,}20/0{,}08617 = 2{,}321\\). \\(\\langle n\\rangle = 1/(e^{2{,}321} - 1) = 0{,}109\\). Para o oscilador, \\(Z = 1/(1 - e^{-x})\\) (medindo a energia a partir do ponto zero) e \\(P_{0} = 1/Z = 1 - e^{-x}\\), então a fração excitada é \\(e^{-x} = 0{,}0982\\). Mesmo a \\(1000\\,\\mathrm{K}\\) a vibração está quase congelada, e é por isso que ela pouco contribui para o calor específico dos gases em temperatura ambiente.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.1089,
+       0.09818
+      ],
+      "u": "",
+      "dica": "⟨n⟩ e fração excitada; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um átomo tem um estado fundamental não degenerado (energia 0) e um nível excitado triplamente degenerado de energia \\(\\varepsilon\\). Na temperatura em que \\(kT = \\varepsilon\\), calcule a função de partição e a energia média em unidades de \\(\\varepsilon\\).",
+     "r": "\\(Z = 1 + 3e^{-\\varepsilon/kT} = 1 + 3e^{-1} = 2{,}104\\). \\(\\langle E\\rangle = \\varepsilon\\cdot 3e^{-1}/Z = 0{,}5246\\,\\varepsilon\\). A degenerescência entra como peso: sem o fator 3, a probabilidade do nível excitado seria só \\(0{,}269\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.104,
+       0.5246
+      ],
+      "u": ";ε",
+      "dica": "Z e ⟨E⟩/ε; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Num sal paramagnético, cada íon tem um momento magnético \\(\\mu_{B}\\) com dois estados de energia \\(\\mp\\mu_{B}B\\). (a) Use o ensemble canônico para mostrar que a magnetização relativa é \\(M/(N\\mu_{B}) = \\tanh(\\mu_{B}B/kT)\\). (b) Calcule esse valor para \\(B = 5{,}0\\,\\mathrm{T}\\) a \\(2{,}0\\,\\mathrm{K}\\) e a \\(300\\,\\mathrm{K}\\). Dados: \\(\\mu_{B} = 5{,}788\\times 10^{-5}\\,\\mathrm{eV/T}\\), \\(k = 8{,}617\\times 10^{-5}\\,\\mathrm{eV/K}\\).",
+     "r": "(a) \\(Z_{1} = e^{x} + e^{-x}\\), com \\(x = \\mu_{B}B/kT\\). \\(\\langle\\mu\\rangle = \\mu_{B}(e^{x} - e^{-x})/Z_{1} = \\mu_{B}\\tanh x\\). (b) A \\(2{,}0\\,\\mathrm{K}\\): \\(x = 1{,}679\\), \\(\\tanh x = 0{,}9328\\), quase saturado. A \\(300\\,\\mathrm{K}\\): \\(x = 0{,}0112\\), \\(\\tanh x \\approx x = 0{,}0112\\), o regime linear da lei de Curie, \\(M \\propto B/T\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.9328,
+       0.01119
+      ],
+      "u": "",
+      "dica": "a 2,0 K e a 300 K; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) O tratamento clássico do gás ideal, \\(Z_{N} = Z_{1}^{N}/N!\\) com \\(Z_{1} = V/\\lambda_{T}^{3}\\), só vale se a distância média entre átomos for muito maior que o comprimento de onda térmico \\(\\lambda_{T} = h/\\sqrt{2\\pi mkT}\\). Para o hélio (\\(m = 6{,}646\\times 10^{-27}\\,\\mathrm{kg}\\)) a \\(300\\,\\mathrm{K}\\) e \\(1{,}013\\times 10^{5}\\,\\mathrm{Pa}\\), calcule \\(\\lambda_{T}\\) em picômetros e a razão entre a distância média \\(n^{-1/3}\\) e \\(\\lambda_{T}\\).",
+     "r": "\\(\\lambda_{T} = 6{,}626\\times 10^{-34}/\\sqrt{2\\pi\\cdot 6{,}646\\times 10^{-27}\\cdot 1{,}381\\times 10^{-23}\\cdot 300} = 50{,}4\\,\\mathrm{pm}\\). Densidade: \\(n = P/kT = 2{,}45\\times 10^{25}\\,\\mathrm{m^{-3}}\\), distância média \\(n^{-1/3} = 3{,}45\\,\\mathrm{nm}\\). Razão: \\(68{,}4\\). Como \\(n\\lambda_{T}^{3} = 3{,}1\\times 10^{-6} \\ll 1\\), as funções de onda não se sobrepõem e a estatística clássica vale. A razão cai para perto de 1 só a poucos kelvin e alta densidade, onde o hélio vira líquido quântico.",
+     "gab": {
+      "t": "num",
+      "v": [
+       50.38,
+       68.38
+      ],
+      "u": "pm;",
+      "dica": "λT em pm e a razão; sep. por ;"
      }
     }
    ],
@@ -1706,6 +2272,87 @@
       ],
       "u": "eV",
       "dica": "EF em eV"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Duas partículas ocupam três estados de uma partícula. Quantos estados do sistema existem se elas forem (a) distinguíveis, (b) bósons idênticos, (c) férmions idênticos (ignore o spin)?",
+     "r": "(a) Distinguíveis: \\(3\\times 3 = 9\\). (b) Bósons: 3 estados com as duas no mesmo nível mais \\(\\binom{3}{2} = 3\\) com níveis diferentes, total 6. (c) Férmions: só os \\(\\binom{3}{2} = 3\\) com níveis diferentes. A fração de estados com ocupação dupla é \\(1/3\\) para distinguíveis, \\(1/2\\) para bósons e zero para férmions.",
+     "gab": {
+      "t": "num",
+      "v": [
+       9,
+       6,
+       3
+      ],
+      "u": "",
+      "dica": "a; b; c, sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "A energia de Fermi do cobre é \\(7{,}04\\,\\mathrm{eV}\\). Qual a velocidade de Fermi dos elétrons de condução? Responda em \\(10^{6}\\,\\mathrm{m/s}\\).",
+     "r": "\\(v_{F} = \\sqrt{2E_{F}/m_{e}} = \\sqrt{2\\cdot 7{,}04\\cdot 1{,}602\\times 10^{-19}/9{,}109\\times 10^{-31}} = 1{,}57\\times 10^{6}\\,\\mathrm{m/s}\\), cerca de \\(0{,}5\\%\\) da velocidade da luz, mesmo a \\(T = 0\\). É consequência do princípio de exclusão, não da temperatura.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.574
+      ],
+      "u": "10^6 m/s",
+      "dica": "vF em 10^6 m/s"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma nuvem de átomos de \\({}^{87}\\mathrm{Rb}\\) (\\(m = 1{,}443\\times 10^{-25}\\,\\mathrm{kg}\\)) é aprisionada com densidade \\(n = 1{,}0\\times 10^{20}\\,\\mathrm{m^{-3}}\\). Use a fórmula do gás ideal uniforme para estimar a temperatura crítica da condensação de Bose-Einstein, em nanokelvin.",
+     "r": "\\(T_{c} = \\dfrac{2\\pi\\hbar^{2}}{mk}\\left(\\dfrac{n}{2{,}612}\\right)^{2/3}\\). \\(2\\pi\\hbar^{2}/(mk) = 3{,}51\\times 10^{-20}\\,\\mathrm{K\\,m^{2}}\\) e \\((n/2{,}612)^{2/3} = 1{,}14\\times 10^{13}\\,\\mathrm{m^{-2}}\\). \\(T_{c} = 398\\,\\mathrm{nK}\\). Por isso os condensados só apareceram com resfriamento a laser seguido de resfriamento evaporativo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       398.4
+      ],
+      "u": "nK",
+      "dica": "Tc em nK"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A \\(T = 0\\), a energia média por elétron de um gás de Fermi é \\(\\tfrac{3}{5}E_{F}\\) e a pressão é \\(P = \\tfrac{2}{5}nE_{F}\\). Calcule a pressão de degenerescência dos elétrons de condução do cobre (\\(n = 8{,}49\\times 10^{28}\\,\\mathrm{m^{-3}}\\)), em GPa.",
+     "r": "\\(E_{F} = (\\hbar^{2}/2m_{e})(3\\pi^{2}n)^{2/3} = 1{,}13\\times 10^{-18}\\,\\mathrm{J}\\) (\\(7{,}04\\,\\mathrm{eV}\\)). \\(P = \\tfrac{2}{5}\\cdot 8{,}49\\times 10^{28}\\cdot 1{,}13\\times 10^{-18} = 38{,}3\\,\\mathrm{GPa}\\), centenas de milhares de atmosferas. O metal não explode porque a atração dos íons compensa; numa anã branca é essa pressão que segura a gravidade.",
+     "gab": {
+      "t": "num",
+      "v": [
+       38.33
+      ],
+      "u": "GPa",
+      "dica": "P em GPa"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) No interior de uma anã branca de carbono a densidade é \\(\\rho = 1{,}0\\times 10^{9}\\,\\mathrm{kg/m^{3}}\\), com um elétron para cada duas unidades de massa atômica (\\(u = 1{,}661\\times 10^{-27}\\,\\mathrm{kg}\\)). Calcule a energia de Fermi não relativística dos elétrons, em keV, e o parâmetro \\(x = p_{F}/(m_{e}c)\\), que diz se a aproximação não relativística se sustenta.",
+     "r": "\\(n_{e} = \\rho/(2u) = 3{,}01\\times 10^{35}\\,\\mathrm{m^{-3}}\\). \\(p_{F} = \\hbar(3\\pi^{2}n_{e})^{1/3} = 2{,}19\\times 10^{-22}\\,\\mathrm{kg\\,m/s}\\). \\(E_{F} = p_{F}^{2}/2m_{e} = 164\\,\\mathrm{keV}\\), que corresponde a \\(T_{F} \\approx 1{,}9\\times 10^{9}\\,\\mathrm{K}\\): com o interior a \\(\\sim 10^{7}\\,\\mathrm{K}\\), o gás é completamente degenerado. \\(x = p_{F}/(m_{e}c) = 0{,}801\\): os elétrons já são moderadamente relativísticos, e a conta não relativística superestima \\(E_{F}\\). Aumentando a densidade, \\(x\\) cresce e a equação de estado amolece, o que leva ao limite de Chandrasekhar.",
+     "gab": {
+      "t": "num",
+      "v": [
+       163.8,
+       0.8007
+      ],
+      "u": "keV;",
+      "dica": "EF em keV e x; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Fótons são bósons com \\(\\mu = 0\\). Integrando a distribuição de Bose-Einstein sobre os modos, a densidade de fótons de um corpo negro é \\(n = \\dfrac{2\\zeta(3)}{\\pi^{2}}\\left(\\dfrac{kT}{\\hbar c}\\right)^{3}\\), com \\(\\zeta(3) = 1{,}202\\). Calcule o número de fótons por \\(\\mathrm{cm^{3}}\\) da radiação cósmica de fundo, \\(T = 2{,}725\\,\\mathrm{K}\\).",
+     "r": "\\(kT/(\\hbar c) = 1{,}381\\times 10^{-23}\\cdot 2{,}725/(1{,}0546\\times 10^{-34}\\cdot 2{,}998\\times 10^{8}) = 1{,}190\\times 10^{3}\\,\\mathrm{m^{-1}}\\). \\(n = (2\\cdot 1{,}202/\\pi^{2})\\cdot(1{,}190\\times 10^{3})^{3} = 4{,}11\\times 10^{8}\\,\\mathrm{m^{-3}} = 411\\,\\mathrm{cm^{-3}}\\). Há cerca de 400 fótons da radiação de fundo em cada centímetro cúbico do Universo, mais de um bilhão para cada bárion.",
+     "gab": {
+      "t": "num",
+      "v": [
+       410.5
+      ],
+      "u": "cm⁻³",
+      "dica": "fótons por cm³"
      }
     }
    ],

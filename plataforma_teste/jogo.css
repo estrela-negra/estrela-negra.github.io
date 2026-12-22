@@ -4449,3 +4449,50 @@ body.jogo.tema-claro .j-d em.jl-rar{background:rgba(14,14,14,.08);color:#3a3550}
 .jl-it:hover .jl-obj img{transform:translateY(-3px) scale(1.04)!important}
 .jl-it.lock .jl-obj img{filter:grayscale(.5) brightness(.75) drop-shadow(0 8px 14px rgba(0,0,0,.5))}
 .jl-it small{flex-wrap:wrap;justify-content:center;text-align:center}
+/* V42 · painel inicial: tripulante maior dentro do palco */
+@media (min-width:901px){body.jogo .jf2 .jf-palco{min-height:640px}body.jogo .jf2 .jf-fig{height:clamp(560px,74vh,720px);margin-bottom:6px}}
+@media (max-width:900px){body.jogo .jf2 .jf-palco{min-height:500px}body.jogo .jf2 .jf-fig{height:460px}}
+
+/* V42 · classes (trilhas de carreira) */
+.cl-sec{display:grid;gap:14px;margin:0 0 22px}
+.cl-cab{margin-top:10px}.cl-cab h3{margin:2px 0 4px;font:600 22px/1.2 "Space Grotesk",system-ui,sans-serif}.cl-cab p{margin:0;max-width:70ch;font-size:14px;line-height:1.5;opacity:.8}
+.cl-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.cl-card{position:relative;display:grid;gap:6px;align-content:start;padding:16px 16px 14px;border:1px solid rgba(135,98,243,.22);border-radius:18px;background:rgba(135,98,243,.05);color:inherit;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.cl-card:hover{transform:translateY(-3px);border-color:#8762F3;box-shadow:0 14px 30px -18px rgba(90,50,220,.6)}
+.cl-card.on{border-color:#8762F3;background:rgba(135,98,243,.12);box-shadow:0 0 0 1px #8762F3 inset}
+.cl-card.minha:after{content:"";position:absolute;top:12px;right:12px;width:10px;height:10px;border-radius:50%;background:#E9C46A;box-shadow:0 0 0 4px rgba(233,196,106,.25)}
+.cl-card b{font:600 15.5px/1.25 "Space Grotesk",system-ui,sans-serif}.cl-card small{font-size:12.5px;line-height:1.4;opacity:.75;min-height:35px}
+.cl-card em{font:500 11.5px/1 "Space Grotesk",system-ui,sans-serif;font-style:normal;letter-spacing:.04em;color:#8762F3}
+.cl-card .vbar{margin-top:4px}
+.cl-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#8762F3,#4B2CC0);color:#fff;flex:none}
+.cl-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cl-ic.g{width:72px;height:72px;border-radius:20px}.cl-ic.g svg{width:38px;height:38px}
+.cl-pat{display:grid;gap:14px;padding:18px 22px 20px;border-top:1px solid rgba(135,98,243,.18)}
+.cl-pat ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cl-pat li{position:relative;display:grid;gap:3px;padding-top:20px;font-size:12px;opacity:.55}
+.cl-pat li:before{content:"";position:absolute;top:6px;left:0;right:0;height:3px;border-radius:2px;background:rgba(135,98,243,.25)}
+.cl-pat li i{position:absolute;top:1px;left:0;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid rgba(135,98,243,.5)}
+.cl-pat li.ok,.cl-pat li.aqui{opacity:1}.cl-pat li.ok:before{background:#8762F3}.cl-pat li.ok i{background:#8762F3;border-color:#8762F3}
+.cl-pat li.aqui i{background:#E9C46A;border-color:#E9C46A;box-shadow:0 0 0 4px rgba(233,196,106,.3)}
+.cl-pat li b{font:600 13.5px/1.2 "Space Grotesk",system-ui,sans-serif}.cl-pat li small{opacity:.8}
+.cl-acao{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.cl-acao small{font-size:13px;opacity:.8}
+.cl-seguir{border:0;cursor:pointer;font:inherit}.cl-sua{display:inline-flex;align-items:center;gap:6px;font:600 14px/1 "Space Grotesk",system-ui,sans-serif;color:#8762F3}
+.cl-sua svg{width:16px;height:16px}
+@media (max-width:700px){.cl-pat ol{grid-template-columns:repeat(3,1fr);row-gap:14px}.cl-grade{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-card small{min-height:0}}
+body.jogo:has(.cl-sec) .pt-topo{display:none}
+.jf-classe{position:absolute;z-index:3;left:22px;bottom:20px;display:flex;align-items:center;gap:10px;max-width:calc(100% - 44px);padding:9px 14px 9px 9px;border-radius:16px;background:rgba(14,11,24,.72);border:1px solid rgba(201,181,255,.28);backdrop-filter:blur(8px);color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
+.jf-classe:hover{border-color:#C9B5FF;transform:translateY(-2px)}
+.jf-classe span{display:grid;gap:3px;min-width:0}.jf-classe b{font:600 14px/1.1 "Space Grotesk",system-ui,sans-serif}.jf-classe small{font-size:11.5px;color:#CFC6EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jf-classe .j-bar{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}.jf-classe .j-bar i{display:block;height:100%;background:#E9C46A}
+.jf-classe.vazio{padding:10px 14px;border-style:dashed}
+
+/* V42 · administração: desempenho dos alunos */
+.adm-des-top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:4px 0 14px}.adm-des-top p{margin:0;max-width:62ch;font-size:13.5px;line-height:1.5;color:#6b6480}.adm-des-top div{display:flex;gap:8px;flex-wrap:wrap}
+.adm-des-rol{overflow-x:auto;border:1px solid rgba(23,19,31,.1);border-radius:14px}
+.adm-tb{width:100%;border-collapse:collapse;font-size:13.5px;white-space:nowrap}
+.adm-tb th,.adm-tb td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(23,19,31,.07)}
+.adm-tb th{font:500 11.5px/1.2 "Space Grotesk",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6b6480;background:rgba(135,98,243,.05)}
+.adm-tb th button{all:unset;cursor:pointer}.adm-tb th button.on{color:#5b3fd0}.adm-tb th button.on:after{content:" ↓"}
+.adm-tb td small{display:block;color:#6b6480;font-size:12px}.adm-tb tbody tr:nth-child(-n+3) td:first-child{font-weight:700;color:#5b3fd0}
+.adm-tb tr:last-child td{border-bottom:0}
+.adm:has([data-admdes]:not([hidden])){max-width:1180px}

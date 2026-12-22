@@ -105,6 +105,85 @@
      "gab": {
       "t": "aberta"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Numa esfera de raio \\(R=2{,}0\\,\\mathrm m\\), um arco segue o paralelo de ângulo polar \\(\\theta=60^\\circ\\), de \\(\\varphi=0\\) até \\(\\varphi=\\pi/2\\). Use o fator de escala \\(h_\\varphi\\) para calcular o comprimento do arco.",
+     "r": "Com \\(r\\) e \\(\\theta\\) fixos, \\(d\\ell=h_\\varphi\\,d\\varphi=R\\operatorname{sen}\\theta\\,d\\varphi\\). Então \\(\\ell=R\\operatorname{sen}\\theta\\,\\Delta\\varphi=2{,}0\\cdot\\operatorname{sen}60^\\circ\\cdot\\frac{\\pi}{2}\\approx2{,}72\\,\\mathrm m\\). O raio do paralelo é \\(R\\operatorname{sen}\\theta\\), não \\(R\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.7207
+      ],
+      "u": "m",
+      "dica": "comprimento do arco"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\nabla^2f\\) para \\(f=r^2\\), usando a parte radial do laplaciano em coordenadas esféricas.",
+     "r": "\\(\\nabla^2f=\\frac{1}{r^2}\\frac{d}{dr}\\left(r^2\\cdot2r\\right)=\\frac{1}{r^2}\\cdot6r^2=6\\). Conferência em cartesianas: \\(f=x^2+y^2+z^2\\) dá \\(2+2+2=6\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6
+      ],
+      "u": "",
+      "dica": "valor do laplaciano"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma esfera de raio \\(R=2{,}0\\,\\mathrm m\\) tem densidade \\(\\rho(r)=\\rho_0\\left(1-\\frac rR\\right)\\), com \\(\\rho_0=3{,}0\\,\\mathrm{kg/m^3}\\). Calcule a massa total com o elemento de volume em esféricas.",
+     "r": "A parte angular dá \\(4\\pi\\): \\(M=4\\pi\\rho_0\\int_0^R\\left(r^2-\\frac{r^3}{R}\\right)dr=4\\pi\\rho_0\\left(\\frac{R^3}{3}-\\frac{R^3}{4}\\right)=\\frac{\\pi\\rho_0R^3}{3}\\). Com os números, \\(M=\\frac{\\pi\\cdot3{,}0\\cdot8{,}0}{3}=8\\pi\\approx25{,}1\\,\\mathrm{kg}\\), um quarto da massa da esfera uniforme de densidade \\(\\rho_0\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       25.1327
+      ],
+      "u": "kg",
+      "dica": "massa total"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Em coordenadas cilíndricas, \\(\\nabla\\cdot\\mathbf A=\\frac1\\rho\\frac{\\partial(\\rho A_\\rho)}{\\partial\\rho}+\\frac1\\rho\\frac{\\partial A_\\varphi}{\\partial\\varphi}+\\frac{\\partial A_z}{\\partial z}\\). Calcule o divergente de \\(\\mathbf A=\\rho^2\\hat\\rho+3z\\,\\hat z\\) no ponto \\(\\rho=2\\).",
+     "r": "\\(\\frac1\\rho\\frac{\\partial(\\rho\\cdot\\rho^2)}{\\partial\\rho}=\\frac{3\\rho^2}{\\rho}=3\\rho\\) e \\(\\frac{\\partial(3z)}{\\partial z}=3\\). Então \\(\\nabla\\cdot\\mathbf A=3\\rho+3\\), que vale \\(9\\) em \\(\\rho=2\\). Quem deriva só \\(A_\\rho\\) (sem o fator \\(\\rho\\) do \\(h_\\varphi\\)) acha \\(2\\rho+3=7\\), que está errado.",
+     "gab": {
+      "t": "num",
+      "v": [
+       9
+      ],
+      "u": "",
+      "dica": "divergente em ρ = 2"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Verifique o teorema de Stokes para \\(\\mathbf A=\\rho^2\\hat\\varphi\\) (cilíndricas) no disco de raio \\(R=3\\) do plano \\(z=0\\): calcule a circulação na borda e o fluxo do rotacional pelo disco. Qual é o valor comum?",
+     "r": "Circulação: na borda, \\(d\\boldsymbol\\ell=R\\,d\\varphi\\,\\hat\\varphi\\) e \\(\\mathbf A\\cdot d\\boldsymbol\\ell=R^2\\cdot R\\,d\\varphi\\), então \\(\\oint=2\\pi R^3\\). Rotacional: \\((\\nabla\\times\\mathbf A)_z=\\frac1\\rho\\frac{\\partial(\\rho A_\\varphi)}{\\partial\\rho}=\\frac{3\\rho^2}{\\rho}=3\\rho\\). Fluxo: \\(\\int_0^{2\\pi}\\!\\int_0^R3\\rho\\cdot\\rho\\,d\\rho\\,d\\varphi=2\\pi R^3\\). Os dois lados dão \\(2\\pi\\cdot27=54\\pi\\approx169{,}6\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       169.646
+      ],
+      "u": "",
+      "dica": "circulação = fluxo do rotacional"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um planeta esférico de raio \\(R\\) tem densidade \\(\\rho(r)=\\rho_c\\left(1-\\frac rR\\right)\\). Pela lei de Gauss da gravitação, \\(g(r)=\\frac{G\\,M(r)}{r^2}\\), em que \\(M(r)\\) é a massa dentro do raio \\(r\\). Em que fração \\(r/R\\) a gravidade é máxima, e quanto vale \\(g_{\\max}/g(R)\\)?",
+     "r": "\\(M(r)=4\\pi\\rho_c\\int_0^r\\left(s^2-\\frac{s^3}{R}\\right)ds=4\\pi\\rho_c\\left(\\frac{r^3}{3}-\\frac{r^4}{4R}\\right)\\), então \\(g(r)=4\\pi G\\rho_c\\left(\\frac r3-\\frac{r^2}{4R}\\right)\\). Derivando: \\(\\frac13-\\frac{r}{2R}=0\\Rightarrow r=\\frac{2R}{3}\\approx0{,}667R\\). Valores: \\(g\\left(\\frac{2R}{3}\\right)\\propto\\frac29-\\frac19=\\frac19\\) e \\(g(R)\\propto\\frac13-\\frac14=\\frac1{12}\\). Razão: \\(\\frac{12}{9}=\\frac43\\approx1{,}333\\). A gravidade é maior no interior do que na superfície porque as camadas externas são pouco densas.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.666667,
+       1.33333
+      ],
+      "u": "",
+      "dica": "r/R e g_max/g(R); sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -332,6 +411,84 @@
       ],
       "u": "",
       "dica": "V4 e V3, separados por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\int_0^\\infty t^3e^{-t}\\,dt\\) reconhecendo uma função gama.",
+     "r": "Comparando com \\(\\Gamma(x)=\\int_0^\\infty t^{x-1}e^{-t}dt\\), temos \\(x-1=3\\), isto é, \\(\\Gamma(4)=3!=6\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\int_{-\\infty}^{\\infty}\\cos x\\,\\delta(x-\\pi)\\,dx\\).",
+     "r": "Pela propriedade de filtragem, a integral é a função calculada em \\(x=\\pi\\): \\(\\cos\\pi=-1\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Use \\(\\int_0^\\infty x^ne^{-ax^2}dx=\\frac{\\Gamma\\left(\\frac{n+1}{2}\\right)}{2a^{(n+1)/2}}\\) para calcular \\(\\int_0^\\infty x^2e^{-2x^2}dx\\).",
+     "r": "Com \\(n=2\\) e \\(a=2\\): \\(\\frac{\\Gamma(3/2)}{2\\cdot2^{3/2}}\\). Como \\(\\Gamma(3/2)=\\frac12\\Gamma(1/2)=\\frac{\\sqrt\\pi}{2}\\), a integral é \\(\\frac{\\sqrt\\pi}{4\\cdot2^{3/2}}=\\frac{\\sqrt\\pi}{8\\sqrt2}\\approx0{,}1567\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.156664
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\int_1^7x\\,\\delta(\\operatorname{sen}x)\\,dx\\).",
+     "r": "Use \\(\\delta(g(x))=\\sum_i\\frac{\\delta(x-x_i)}{|g'(x_i)|}\\). As raízes de \\(\\operatorname{sen}x\\) dentro de \\([1,7]\\) são \\(x=\\pi\\) e \\(x=2\\pi\\) (a raiz \\(x=0\\) fica fora, e \\(3\\pi\\approx9{,}42\\) também). Em ambas, \\(|g'|=|\\cos x_i|=1\\). A integral é \\(\\pi+2\\pi=3\\pi\\approx9{,}425\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       9.42478
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Na distribuição de Maxwell-Boltzmann, a densidade de probabilidade do módulo da velocidade é proporcional a \\(v^2e^{-av^2}\\), com \\(a=\\frac{m}{2k_BT}\\). Use a fórmula das integrais gaussianas para obter \\(\\langle v^2\\rangle\\) e calcule a velocidade quadrática média \\(v_{\\mathrm{rms}}=\\sqrt{\\langle v^2\\rangle}\\) do \\(\\mathrm{N_2}\\) (\\(m=28{,}0\\,\\mathrm u\\)) a \\(300\\,\\mathrm K\\). Dados: \\(k_B=1{,}381\\times10^{-23}\\,\\mathrm{J/K}\\), \\(1\\,\\mathrm u=1{,}661\\times10^{-27}\\,\\mathrm{kg}\\).",
+     "r": "\\[\\langle v^2\\rangle=\\frac{\\int_0^\\infty v^4e^{-av^2}dv}{\\int_0^\\infty v^2e^{-av^2}dv}=\\frac{\\Gamma(5/2)/(2a^{5/2})}{\\Gamma(3/2)/(2a^{3/2})}=\\frac{3}{2a}=\\frac{3k_BT}{m},\\] porque \\(\\Gamma(5/2)=\\frac32\\Gamma(3/2)\\). Com \\(m=28{,}0\\cdot1{,}661\\times10^{-27}=4{,}65\\times10^{-26}\\,\\mathrm{kg}\\): \\(v_{\\mathrm{rms}}=\\sqrt{\\frac{3\\cdot1{,}381\\times10^{-23}\\cdot300}{4{,}65\\times10^{-26}}}\\approx517\\,\\mathrm{m/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       516.963
+      ],
+      "u": "m/s",
+      "dica": "v_rms em m/s"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Seja \\(f(x)=H(x)\\,e^{-2x}\\), em que \\(H\\) é o degrau de Heaviside. Derive \\(f\\) no sentido das distribuições e calcule \\(\\int_{-\\infty}^{\\infty}f'(x)\\cos x\\,dx\\).",
+     "r": "Pela regra do produto e \\(H'=\\delta\\): \\(f'=\\delta(x)e^{-2x}-2H(x)e^{-2x}=\\delta(x)-2H(x)e^{-2x}\\). Então a integral é \\(\\cos0-2\\int_0^\\infty e^{-2x}\\cos x\\,dx=1-2\\cdot\\frac{2}{2^2+1^2}=1-\\frac45=\\frac15=0{,}2\\). Conferência pela definição: \\(\\langle f',\\phi\\rangle=-\\langle f,\\phi'\\rangle=\\int_0^\\infty e^{-2x}\\operatorname{sen}x\\,dx=\\frac{1}{5}\\). Quem esquece o delta do salto acha \\(-0{,}8\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.2
+      ],
+      "u": "",
+      "dica": "valor da integral"
      }
     }
    ],
@@ -563,6 +720,89 @@
       "u": "",
       "dica": "soma de 1/n⁴"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "A função \\(f(x)=3+2\\cos x-5\\operatorname{sen}4x\\) já está escrita como série de Fourier de período \\(2\\pi\\). Leia os coeficientes \\(a_0\\), \\(a_1\\) e \\(b_4\\).",
+     "r": "O termo constante da série é \\(a_0/2\\), então \\(a_0/2=3\\Rightarrow a_0=6\\). O coeficiente de \\(\\cos x\\) é \\(a_1=2\\) e o de \\(\\operatorname{sen}4x\\) é \\(b_4=-5\\). Os demais são nulos.",
+     "gab": {
+      "t": "num",
+      "v": [
+       6,
+       2,
+       -5
+      ],
+      "u": "",
+      "dica": "a0, a1 e b4; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Na onda quadrada de amplitude 1 e período \\(2\\pi\\) (\\(f=-1\\) em \\(-\\pi<x<0\\) e \\(f=1\\) em \\(0<x<\\pi\\)), qual é a amplitude \\(b_3\\) do terceiro harmônico?",
+     "r": "Para \\(n\\) ímpar, \\(b_n=\\frac{4}{n\\pi}\\). Então \\(b_3=\\frac{4}{3\\pi}\\approx0{,}4244\\), um terço da amplitude do fundamental (\\(4/\\pi\\approx1{,}273\\)).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.424413
+      ],
+      "u": "",
+      "dica": "b3"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Para \\(f(x)=|x|\\) em \\((-\\pi,\\pi)\\), com período \\(2\\pi\\), calcule \\(a_1\\) e use a série em \\(x=0\\) para obter \\(S=\\sum_{k=1}^\\infty\\frac{1}{(2k-1)^2}\\).",
+     "r": "\\(f\\) é par: \\(b_n=0\\), \\(a_0=\\frac2\\pi\\int_0^\\pi x\\,dx=\\pi\\) e \\(a_n=\\frac2\\pi\\int_0^\\pi x\\cos nx\\,dx=\\frac{2[(-1)^n-1]}{\\pi n^2}\\), que vale \\(-\\frac{4}{\\pi n^2}\\) para \\(n\\) ímpar e \\(0\\) para \\(n\\) par. Logo \\(a_1=-\\frac4\\pi\\approx-1{,}2732\\). Em \\(x=0\\) a função é contínua: \\(0=\\frac\\pi2-\\frac4\\pi S\\), então \\(S=\\frac{\\pi^2}{8}\\approx1{,}2337\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1.27324,
+       1.2337
+      ],
+      "u": "",
+      "dica": "a1 e S; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A função \\(f(x)=e^x\\) em \\((-\\pi,\\pi)\\) é estendida com período \\(2\\pi\\). Para que valor a sua série de Fourier converge em \\(x=\\pi\\)?",
+     "r": "A extensão periódica tem um salto em \\(x=\\pi\\): o limite pela esquerda é \\(e^{\\pi}\\) e pela direita é \\(e^{-\\pi}\\). Pelo teorema de Dirichlet, a série converge para a média: \\(\\frac{e^{\\pi}+e^{-\\pi}}{2}=\\cosh\\pi\\approx11{,}59\\), e não para \\(e^\\pi\\approx23{,}14\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       11.592
+      ],
+      "u": "",
+      "dica": "valor da série em x = π"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um sinal de tensão é uma onda quadrada de amplitude \\(1\\,\\mathrm V\\) e passa por um filtro passa-baixa ideal. Use a identidade de Parseval para achar a porcentagem da potência média do sinal que sobra se o filtro deixar passar (a) só o harmônico fundamental; (b) os harmônicos \\(n=1\\), 3 e 5.",
+     "r": "Parseval: \\(\\frac1\\pi\\int_{-\\pi}^{\\pi}f^2dx=2=\\sum b_n^2\\), com \\(b_n=\\frac{4}{n\\pi}\\) para \\(n\\) ímpar. A fração da potência no harmônico \\(n\\) é \\(\\frac{b_n^2}{2}=\\frac{8}{\\pi^2n^2}\\). (a) \\(\\frac{8}{\\pi^2}\\approx81{,}1\\%\\). (b) \\(\\frac{8}{\\pi^2}\\left(1+\\frac19+\\frac1{25}\\right)\\approx93{,}3\\%\\). Três harmônicos já carregam quase toda a potência, embora a forma de onda ainda mostre as oscilações de Gibbs.",
+     "gab": {
+      "t": "num",
+      "v": [
+       81.0569,
+       93.3056
+      ],
+      "u": "%;%",
+      "dica": "(a) e (b) em %; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Para \\(f(x)=e^x\\) em \\((-\\pi,\\pi)\\), com período \\(2\\pi\\), ache os coeficientes da forma complexa \\(c_n=\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}f\\,e^{-inx}dx\\). Dê os valores de \\(c_0\\) e de \\(|c_1|\\).",
+     "r": "\\[c_n=\\frac{1}{2\\pi}\\left[\\frac{e^{(1-in)x}}{1-in}\\right]_{-\\pi}^{\\pi}=\\frac{e^{\\pi}e^{-in\\pi}-e^{-\\pi}e^{in\\pi}}{2\\pi(1-in)}=\\frac{(-1)^n\\operatorname{senh}\\pi}{\\pi(1-in)},\\] pois \\(e^{\\pm in\\pi}=(-1)^n\\). Então \\(c_0=\\frac{\\operatorname{senh}\\pi}{\\pi}\\approx3{,}676\\) (a média de \\(f\\)) e \\(|c_1|=\\frac{\\operatorname{senh}\\pi}{\\pi\\sqrt2}\\approx2{,}599\\), já que \\(|1-i|=\\sqrt2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.67608,
+       2.59938
+      ],
+      "u": "",
+      "dica": "c0 e |c1|; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -779,6 +1019,85 @@
      "r": "\\(b_n=\\frac2L\\int_0^Lx(L-x)\\operatorname{sen}\\frac{n\\pi x}{L}dx\\). Com a substituição \\(\\xi=\\pi x/L\\), a integral se reduz a \\[\\frac{L^3}{\\pi^3}\\int_0^\\pi\\xi(\\pi-\\xi)\\operatorname{sen} n\\xi\\,d\\xi=\\frac{L^3}{\\pi^3}\\cdot\\frac{2(1-(-1)^n)}{n^3}\\], e então \\(b_n=\\frac{4L^2(1-(-1)^n)}{\\pi^3n^3}\\), que vale \\(\\frac{8L^2}{\\pi^3n^3}\\) para \\(n\\) ímpar e 0 para \\(n\\) par. Resposta: \\[u=\\sum_{n\\text{ ímpar}}\\frac{8L^2}{\\pi^3n^3}\\,e^{-\\alpha(n\\pi/L)^2t}\\operatorname{sen}\\frac{n\\pi x}{L}.\\] Conferência: em \\(t=0\\) e \\(x=L/2\\), a soma dá \\(\\frac{8L^2}{\\pi^3}\\cdot\\frac{\\pi^3}{32}=\\frac{L^2}{4}\\), que é \\(f(L/2)\\).",
      "gab": {
       "t": "aberta"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Numa barra com os extremos a \\(0\\,^\\circ\\mathrm C\\), a amplitude do modo \\(n=1\\) da equação do calor leva \\(90\\,\\mathrm s\\) para cair a \\(1/e\\) do valor inicial. Quanto tempo leva o modo \\(n=3\\) para cair a \\(1/e\\)?",
+     "r": "O modo \\(n\\) decai como \\(e^{-\\alpha(n\\pi/L)^2t}\\), com tempo característico \\(\\tau_n=\\frac{L^2}{\\alpha n^2\\pi^2}\\propto\\frac{1}{n^2}\\). Então \\(\\tau_3=\\frac{\\tau_1}{9}=\\frac{90}{9}=10\\,\\mathrm s\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       10
+      ],
+      "u": "s",
+      "dica": "tempo em s"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para que valor de \\(\\alpha\\) a função \\(u(x,t)=e^{-6t}\\operatorname{sen}(3x)\\) é solução da equação do calor \\(u_t=\\alpha u_{xx}\\)?",
+     "r": "\\(u_t=-6u\\) e \\(u_{xx}=-9u\\). Substituindo: \\(-6u=-9\\alpha u\\Rightarrow\\alpha=\\frac69=\\frac23\\approx0{,}667\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.666667
+      ],
+      "u": "",
+      "dica": "valor de α"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma barra de \\(L=1{,}0\\,\\mathrm m\\) com \\(\\alpha=1{,}0\\times10^{-3}\\,\\mathrm{m^2/s}\\) tem os extremos a \\(0\\,^\\circ\\mathrm C\\) e temperatura inicial \\(u(x,0)=10\\operatorname{sen}(\\pi x)+4\\operatorname{sen}(3\\pi x)\\) (em \\(^\\circ\\mathrm C\\), \\(x\\) em metros). Qual é a temperatura no centro em \\(t=50\\,\\mathrm s\\)?",
+     "r": "A condição inicial já é uma soma de dois modos, então \\(u=10e^{-\\alpha\\pi^2t}\\operatorname{sen}(\\pi x)+4e^{-9\\alpha\\pi^2t}\\operatorname{sen}(3\\pi x)\\). Em \\(x=0{,}5\\): \\(\\operatorname{sen}(\\pi/2)=1\\) e \\(\\operatorname{sen}(3\\pi/2)=-1\\). Com \\(\\alpha\\pi^2t\\approx0{,}4935\\): \\(10e^{-0{,}4935}\\approx6{,}105\\) e \\(4e^{-4{,}441}\\approx0{,}047\\). Então \\(u\\approx6{,}105-0{,}047\\approx6{,}06\\,^\\circ\\mathrm C\\). O modo 3 quase sumiu.",
+     "gab": {
+      "t": "num",
+      "v": [
+       6.05786
+      ],
+      "u": "°C",
+      "dica": "temperatura no centro"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma barra de \\(L=0{,}50\\,\\mathrm m\\) com \\(\\alpha=2{,}0\\times10^{-5}\\,\\mathrm{m^2/s}\\) tem os dois extremos isolados (\\(u_x=0\\) nas pontas) e temperatura inicial \\(u(x,0)=30+12\\cos(2\\pi x/L)\\), em \\(^\\circ\\mathrm C\\). Depois de quanto tempo a amplitude da ondulação cai para \\(1{,}0\\,^\\circ\\mathrm C\\)?",
+     "r": "Com extremos isolados, as autofunções são \\(\\cos(n\\pi x/L)\\), incluindo a constante (\\(n=0\\)), que não decai. A condição inicial é o modo 0 mais o modo \\(n=2\\): \\(u=30+12e^{-\\alpha(2\\pi/L)^2t}\\cos(2\\pi x/L)\\). Queremos \\(12e^{-\\alpha(2\\pi/L)^2t}=1\\): \\(t=\\frac{\\ln12}{\\alpha(2\\pi/L)^2}=\\frac{2{,}485}{2{,}0\\times10^{-5}\\cdot157{,}9}\\approx787\\,\\mathrm s\\) (uns 13 minutos). A barra tende a \\(30\\,^\\circ\\mathrm C\\), a média inicial, porque não há perda de calor.",
+     "gab": {
+      "t": "num",
+      "v": [
+       786.793
+      ],
+      "u": "s",
+      "dica": "tempo em s"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma corda de violão de comprimento \\(L\\) é puxada no centro até a altura \\(h=5{,}0\\,\\mathrm{mm}\\), formando um triângulo, e solta do repouso. A solução é \\(u=\\sum b_n\\cos\\frac{n\\pi ct}{L}\\operatorname{sen}\\frac{n\\pi x}{L}\\). Calcule as amplitudes \\(b_1\\) e \\(b_3\\), em mm, e diga o que acontece com os modos pares.",
+     "r": "Forma inicial: \\(f=\\frac{2h}{L}x\\) para \\(x<\\frac L2\\) e \\(f=\\frac{2h}{L}(L-x)\\) para \\(x>\\frac L2\\). Como \\(f\\) é simétrica em torno do centro, \\(b_n=\\frac4L\\int_0^{L/2}\\frac{2h}{L}x\\operatorname{sen}\\frac{n\\pi x}{L}dx\\) para \\(n\\) ímpar, e \\(b_n=0\\) para \\(n\\) par (os modos pares têm nó no centro). Integrando por partes: \\[b_n=\\frac{8h}{n^2\\pi^2}\\operatorname{sen}\\frac{n\\pi}{2}.\\] Então \\(b_1=\\frac{8\\cdot5{,}0}{\\pi^2}\\approx4{,}053\\,\\mathrm{mm}\\) e \\(b_3=-\\frac{8\\cdot5{,}0}{9\\pi^2}\\approx-0{,}450\\,\\mathrm{mm}\\). As amplitudes caem com \\(1/n^2\\), mais rápido que as da onda quadrada, porque a forma inicial é contínua.",
+     "gab": {
+      "t": "num",
+      "v": [
+       4.05285,
+       -0.450316
+      ],
+      "u": "mm;mm",
+      "dica": "b1 e b3 em mm; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma placa quadrada de lado \\(a\\) em regime estacionário obedece a \\(u_{xx}+u_{yy}=0\\). Três lados ficam a \\(0\\,^\\circ\\mathrm C\\) e o lado \\(y=a\\) é mantido com \\(u(x,a)=100\\operatorname{sen}(\\pi x/a)\\,^\\circ\\mathrm C\\). Ache \\(u(x,y)\\) por separação de variáveis e calcule a temperatura no centro da placa.",
+     "r": "Com \\(u=X(x)Y(y)\\): \\(X''=-k^2X\\) com \\(X(0)=X(a)=0\\) dá \\(X=\\operatorname{sen}(n\\pi x/a)\\), e \\(Y''=k^2Y\\) com \\(Y(0)=0\\) dá \\(Y=\\operatorname{senh}(n\\pi y/a)\\). A condição em \\(y=a\\) só tem o modo \\(n=1\\): \\[u=100\\,\\operatorname{sen}\\frac{\\pi x}{a}\\,\\frac{\\operatorname{senh}(\\pi y/a)}{\\operatorname{senh}\\pi}.\\] No centro: \\(u=100\\cdot\\frac{\\operatorname{senh}(\\pi/2)}{\\operatorname{senh}\\pi}=\\frac{100}{2\\cosh(\\pi/2)}\\approx19{,}9\\,^\\circ\\mathrm C\\). Fica abaixo de \\(25\\,^\\circ\\mathrm C\\) (um quarto do máximo) porque a borda quente não está toda a \\(100\\,^\\circ\\mathrm C\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       19.9268
+      ],
+      "u": "°C",
+      "dica": "temperatura no centro"
      }
     }
    ],
@@ -1000,6 +1319,88 @@
       "v": "n*pi",
       "var": "n",
       "dica": "zeros x_n em função de n"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Use a relação de ortogonalidade para dar o valor de \\(\\int_{-1}^1[P_3(x)]^2dx\\).",
+     "r": "\\(\\int_{-1}^1P_n^2dx=\\frac{2}{2n+1}\\). Com \\(n=3\\): \\(\\frac27\\approx0{,}2857\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.285714
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Some os três primeiros termos da série \\(J_0(x)=\\sum_{k=0}^\\infty\\frac{(-1)^k}{(k!)^2}\\left(\\frac x2\\right)^{2k}\\) em \\(x=1\\).",
+     "r": "\\(J_0(1)\\approx1-\\frac14+\\frac{1}{64}=0{,}765625\\). O valor exato é \\(J_0(1)=0{,}7652\\): três termos já acertam três casas.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.765625
+      ],
+      "u": "",
+      "dica": "soma dos três termos"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Expanda \\(f(x)=x^3\\) em polinômios de Legendre, \\(x^3=c_1P_1(x)+c_3P_3(x)\\). Quanto valem \\(c_1\\) e \\(c_3\\)?",
+     "r": "Como \\(x^3\\) é ímpar e de grau 3, só entram \\(P_1\\) e \\(P_3\\). De \\(P_3=\\frac{5x^3-3x}{2}\\) vem \\(x^3=\\frac{2P_3+3x}{5}=\\frac25P_3+\\frac35P_1\\). Logo \\(c_1=0{,}6\\) e \\(c_3=0{,}4\\). Conferência pela fórmula \\(c_l=\\frac{2l+1}{2}\\int_{-1}^1fP_l\\,dx\\): \\(c_1=\\frac32\\cdot\\frac25=\\frac35\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.6,
+       0.4
+      ],
+      "u": "",
+      "dica": "c1 e c3; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A pele de um tambor tem raio \\(a=0{,}15\\,\\mathrm m\\), tensão \\(T=900\\,\\mathrm{N/m}\\) e densidade superficial \\(\\sigma=0{,}25\\,\\mathrm{kg/m^2}\\). Calcule as frequências dos modos \\((0,1)\\) e \\((1,1)\\). Dados: \\(j_{0,1}=2{,}405\\) e \\(j_{1,1}=3{,}832\\).",
+     "r": "\\(c=\\sqrt{T/\\sigma}=\\sqrt{3600}=60\\,\\mathrm{m/s}\\). \\(f_{mn}=\\frac{j_{m,n}c}{2\\pi a}\\): \\(f_{01}=\\frac{2{,}405\\cdot60}{2\\pi\\cdot0{,}15}\\approx153{,}1\\,\\mathrm{Hz}\\) e \\(f_{11}=\\frac{3{,}832\\cdot60}{2\\pi\\cdot0{,}15}\\approx243{,}9\\,\\mathrm{Hz}\\). A razão é \\(1{,}59\\), que não é um número inteiro: os modos do tambor não formam uma série harmônica.",
+     "gab": {
+      "t": "num",
+      "v": [
+       153.096,
+       243.934
+      ],
+      "u": "Hz;Hz",
+      "dica": "f01 e f11 em Hz; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) A superfície de uma esfera oca de raio \\(R\\), sem cargas no interior, é mantida no potencial \\(V(R,\\theta)=V_0\\cos^2\\theta\\), com \\(V_0=120\\,\\mathrm V\\). No interior, a solução da equação de Laplace com simetria azimutal é \\(V=\\sum_lA_lr^lP_l(\\cos\\theta)\\). Calcule o potencial em \\(r=R/2\\) sobre o eixo (\\(\\theta=0\\)) e no plano equatorial (\\(\\theta=90^\\circ\\)).",
+     "r": "Escreva a condição de contorno em Legendre: de \\(P_2=\\frac{3x^2-1}{2}\\), \\(\\cos^2\\theta=\\frac13P_0+\\frac23P_2\\). Cada \\(P_l\\) carrega o fator \\((r/R)^l\\): \\[V=V_0\\left[\\frac13+\\frac23\\left(\\frac rR\\right)^2P_2(\\cos\\theta)\\right].\\] Em \\(r=R/2\\): no eixo, \\(P_2(1)=1\\) e \\(V=120\\left(\\frac13+\\frac16\\right)=60\\,\\mathrm V\\); no equador, \\(P_2(0)=-\\frac12\\) e \\(V=120\\left(\\frac13-\\frac1{12}\\right)=30\\,\\mathrm V\\). No centro o potencial é \\(V_0/3=40\\,\\mathrm V\\), a média de \\(V\\) sobre a superfície.",
+     "gab": {
+      "t": "num",
+      "v": [
+       60,
+       30
+      ],
+      "u": "V;V",
+      "dica": "eixo e equador, em V; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Use a forma assintótica \\(J_0(x)\\approx\\sqrt{\\frac{2}{\\pi x}}\\cos\\left(x-\\frac\\pi4\\right)\\) para estimar o primeiro e o terceiro zeros positivos de \\(J_0\\). Compare com os valores tabelados \\(2{,}405\\) e \\(8{,}654\\).",
+     "r": "O cosseno zera quando \\(x-\\frac\\pi4=\\left(n-\\frac12\\right)\\pi\\), isto é, \\(x_n\\approx\\left(n-\\frac14\\right)\\pi\\). Para \\(n=1\\): \\(\\frac{3\\pi}{4}\\approx2{,}356\\), erro de \\(2{,}0\\%\\) em relação a \\(2{,}405\\). Para \\(n=3\\): \\(\\frac{11\\pi}{4}\\approx8{,}639\\), erro de \\(0{,}17\\%\\) em relação a \\(8{,}654\\). A aproximação melhora com \\(x\\) grande e mostra que os zeros ficam espaçados de \\(\\pi\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.35619,
+       8.63938
+      ],
+      "u": "",
+      "dica": "estimativas do 1º e do 3º zero; sep. por ;"
      }
     }
    ],
@@ -1227,6 +1628,84 @@
       ],
       "u": "",
       "dica": "estimativas: seno e parábola, separadas por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para \\(y''+\\lambda y=0\\) com \\(y(0)=y(2)=0\\), quanto vale o terceiro autovalor \\(\\lambda_3\\)?",
+     "r": "\\(\\lambda_n=\\left(\\frac{n\\pi}{L}\\right)^2\\) com \\(L=2\\): \\(\\lambda_3=\\left(\\frac{3\\pi}{2}\\right)^2=\\frac{9\\pi^2}{4}\\approx22{,}21\\). A autofunção é \\(\\operatorname{sen}(3\\pi x/2)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       22.2066
+      ],
+      "u": "",
+      "dica": "λ3"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Aplique a equação de Euler-Lagrange ao funcional \\(J=\\int(y'^2+4y)\\,dx\\). A extremal satisfaz \\(y''=\\text{constante}\\). Qual constante?",
+     "r": "\\(F=y'^2+4y\\): \\(\\frac{\\partial F}{\\partial y}=4\\) e \\(\\frac{\\partial F}{\\partial y'}=2y'\\). Euler-Lagrange: \\(4-\\frac{d}{dx}(2y')=0\\Rightarrow y''=2\\). As extremais são parábolas \\(y=x^2+Ax+B\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2
+      ],
+      "u": "",
+      "dica": "valor de y''"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "As autofunções de \\(y''+\\lambda y=0\\), \\(y(0)=y(1)=0\\), são \\(y_n=\\operatorname{sen}(n\\pi x)\\), com peso \\(w=1\\). Expanda \\(f(x)=x\\) nessa base e dê os coeficientes \\(c_1\\) e \\(c_2\\).",
+     "r": "\\(c_n=\\frac{\\int_0^1x\\operatorname{sen}(n\\pi x)\\,dx}{\\int_0^1\\operatorname{sen}^2(n\\pi x)\\,dx}\\). O denominador vale \\(\\frac12\\). Por partes, o numerador vale \\(\\frac{(-1)^{n+1}}{n\\pi}\\). Então \\(c_n=\\frac{2(-1)^{n+1}}{n\\pi}\\): \\(c_1=\\frac2\\pi\\approx0{,}6366\\) e \\(c_2=-\\frac1\\pi\\approx-0{,}3183\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.63662,
+       -0.31831
+      ],
+      "u": "",
+      "dica": "c1 e c2; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A equação de Laguerre, \\(xy''+(1-x)y'+\\lambda y=0\\), não está na forma de Sturm-Liouville. Multiplique-a por um fator \\(\\mu(x)\\) que a coloque na forma \\([p(x)y']'+\\lambda w(x)y=0\\) e identifique o peso \\(w(x)\\).",
+     "r": "Queremos \\(\\mu xy''+\\mu(1-x)y'=(py')'=py''+p'y'\\), isto é, \\(p=\\mu x\\) e \\(p'=\\mu(1-x)\\). Derivando \\(p\\): \\(\\mu'x+\\mu=\\mu-\\mu x\\Rightarrow\\mu'=-\\mu\\Rightarrow\\mu=e^{-x}\\). A equação vira \\([xe^{-x}y']'+\\lambda e^{-x}y=0\\), com \\(p=xe^{-x}\\) e peso \\(w(x)=e^{-x}\\). É por isso que os polinômios de Laguerre são ortogonais em \\([0,\\infty)\\) com peso \\(e^{-x}\\).",
+     "gab": {
+      "t": "expr",
+      "v": "exp(-x)",
+      "var": "x",
+      "dica": "peso w(x)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) O modo fundamental de uma membrana circular de raio 1, presa na borda, obedece a \\((ry')'+\\lambda ry=0\\) em \\([0,1]\\), com \\(y(1)=0\\) e \\(y\\) finita em \\(r=0\\). Estime \\(\\lambda_1\\) pelo quociente de Rayleigh com a função-teste \\(y=1-r^2\\) e dê o erro percentual em relação ao valor exato \\(\\lambda_1=j_{0,1}^2\\), com \\(j_{0,1}=2{,}405\\).",
+     "r": "Aqui \\(p=r\\), \\(q=0\\) e \\(w=r\\): \\(R[y]=\\frac{\\int_0^1ry'^2dr}{\\int_0^1ry^2dr}\\). Com \\(y=1-r^2\\), \\(y'=-2r\\): numerador \\(\\int_0^14r^3dr=1\\); denominador \\(\\int_0^1(r-2r^3+r^5)dr=\\frac12-\\frac12+\\frac16=\\frac16\\). Então \\(R=6\\). O exato é \\(2{,}405^2\\approx5{,}784\\), e a estimativa fica \\(3{,}7\\%\\) acima, como tem de ser (o quociente de Rayleigh nunca fica abaixo de \\(\\lambda_1\\)).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6,
+       3.73399
+      ],
+      "u": ";%",
+      "dica": "estimativa de λ1 e erro em %; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Ache a função \\(y(x)\\) que torna estacionário \\(J=\\int_0^1(y'^2+12xy)\\,dx\\) com \\(y(0)=0\\) e \\(y(1)=1\\), e calcule o valor de \\(J\\) nessa função. Compare com o valor de \\(J\\) na reta \\(y=x\\).",
+     "r": "\\(\\frac{\\partial F}{\\partial y}=12x\\) e \\(\\frac{\\partial F}{\\partial y'}=2y'\\). Euler-Lagrange: \\(12x-2y''=0\\Rightarrow y''=6x\\Rightarrow y=x^3+Ax+B\\). As condições dão \\(B=0\\) e \\(A=0\\): \\(y=x^3\\). Valor: \\(J=\\int_0^1(9x^4+12x^4)\\,dx=\\frac{21}{5}=4{,}2\\). Na reta \\(y=x\\): \\(J=\\int_0^1(1+12x^2)\\,dx=5\\), maior, como esperado para um mínimo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       4.2
+      ],
+      "u": "",
+      "dica": "valor de J na extremal"
      }
     }
    ],
@@ -1461,6 +1940,84 @@
       "u": "",
       "dica": "valor da integral"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule o resíduo de \\(f(z)=\\frac{e^{2z}}{z-1}\\) em \\(z=1\\).",
+     "r": "Polo simples: \\(\\operatorname{Res}=\\lim_{z\\to1}(z-1)f(z)=e^{2}\\approx7{,}389\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       7.38906
+      ],
+      "u": "",
+      "dica": "resíduo"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Pela fórmula integral de Cauchy, \\(\\oint_{|z|=1}\\frac{\\cos z}{z}\\,dz=c\\,i\\), com \\(c\\) real (sentido anti-horário). Quanto vale \\(c\\)?",
+     "r": "\\(\\oint\\frac{f(z)}{z-z_0}dz=2\\pi i\\,f(z_0)\\), com \\(f=\\cos z\\) e \\(z_0=0\\): a integral é \\(2\\pi i\\cos0=2\\pi i\\). Então \\(c=2\\pi\\approx6{,}283\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6.28319
+      ],
+      "u": "",
+      "dica": "valor de c"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A função \\(u(x,y)=x^2-y^2+2x\\) é a parte real de uma função analítica \\(f=u+iv\\) com \\(v(0,0)=0\\). Use Cauchy-Riemann para achar \\(v\\) e dê o valor de \\(v(1,2)\\).",
+     "r": "\\(v_y=u_x=2x+2\\Rightarrow v=2xy+2y+g(x)\\). \\(v_x=-u_y\\Rightarrow2y+g'(x)=2y\\Rightarrow g\\) é constante, e \\(v(0,0)=0\\) dá \\(g=0\\). Então \\(v=2xy+2y\\) e \\(v(1,2)=4+4=8\\). A função é \\(f=z^2+2z\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       8
+      ],
+      "u": "",
+      "dica": "v(1,2)"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\int_{-\\infty}^{\\infty}\\frac{dx}{(x^2+1)^2}\\) por resíduos.",
+     "r": "Feche pelo semiplano superior: o único polo ali é \\(z=i\\), de ordem 2. \\(\\operatorname{Res}=\\frac{d}{dz}\\left[\\frac{1}{(z+i)^2}\\right]_{z=i}=\\frac{-2}{(2i)^3}=\\frac{-2}{-8i}=\\frac{1}{4i}\\). A integral é \\(2\\pi i\\cdot\\frac{1}{4i}=\\frac\\pi2\\approx1{,}5708\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.5708
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Calcule \\(\\int_{-\\infty}^{\\infty}\\frac{x^2}{(x^2+1)(x^2+4)}\\,dx\\) pelo teorema dos resíduos.",
+     "r": "O integrando decai como \\(1/x^2\\), então vale fechar com o semicírculo superior. Polos simples em \\(z=i\\) e \\(z=2i\\). Em \\(z=i\\): \\(\\operatorname{Res}=\\frac{i^2}{2i\\,(i^2+4)}=\\frac{-1}{6i}\\). Em \\(z=2i\\): \\(\\operatorname{Res}=\\frac{(2i)^2}{((2i)^2+1)\\cdot4i}=\\frac{-4}{-12i}=\\frac{1}{3i}\\). Soma: \\(\\frac{1}{3i}-\\frac{1}{6i}=\\frac{1}{6i}\\). A integral é \\(2\\pi i\\cdot\\frac{1}{6i}=\\frac\\pi3\\approx1{,}0472\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.0472
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) A função \\(f(z)=z^3e^{1/z}\\) tem uma singularidade essencial em \\(z=0\\). Use a série de Laurent para achar o resíduo e calcule \\(\\oint_{|z|=1}f\\,dz=c\\,i\\) (sentido anti-horário). Quanto vale \\(c\\)?",
+     "r": "\\(e^{1/z}=\\sum_{n=0}^\\infty\\frac{1}{n!\\,z^n}\\), então \\(z^3e^{1/z}=z^3+z^2+\\frac z2+\\frac16+\\frac{1}{24z}+\\cdots\\) O coeficiente de \\(1/z\\) vem do termo \\(n=4\\): \\(\\operatorname{Res}=\\frac{1}{4!}=\\frac1{24}\\). A integral é \\(2\\pi i\\cdot\\frac1{24}=\\frac{\\pi i}{12}\\), e \\(c=\\frac{\\pi}{12}\\approx0{,}2618\\). As fórmulas de limite para polos não servem aqui: numa singularidade essencial, o resíduo sai da série.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.261799
+      ],
+      "u": "",
+      "dica": "valor de c"
+     }
     }
    ],
    "questoes": [
@@ -1675,6 +2232,83 @@
      "r": "\\(\\gamma=1\\,\\mathrm{s^{-1}}\\) e \\(\\omega_d=\\sqrt{5-1}=2\\,\\mathrm{rad/s}\\), então \\(G(t)=\\frac{e^{-t}\\operatorname{sen}2t}{2}\\). \\(x(t)=F_0\\int_0^tG(s)\\,ds\\). Como \\(\\int e^{-s}\\operatorname{sen}2s\\,ds=\\frac{e^{-s}(-\\operatorname{sen}2s-2\\cos2s)}{5}\\), vem \\[x=\\frac{F_0}{2}\\cdot\\frac{2-e^{-t}(\\operatorname{sen}2t+2\\cos2t)}{5}=\\frac{F_0}{5}\\left[1-e^{-t}\\left(\\cos2t+\\tfrac12\\operatorname{sen}2t\\right)\\right].\\] Para \\(t\\) grande, \\(x\\to F_0/5=F_0/k\\), o deslocamento estático, como esperado.",
      "gab": {
       "t": "aberta"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule a transformada de Fourier \\(F(k)=\\int f(x)e^{-ikx}dx\\) do pulso retangular \\(f(x)=1\\) para \\(|x|<1\\) e \\(f(x)=0\\) fora.",
+     "r": "\\(F(k)=\\int_{-1}^{1}e^{-ikx}dx=\\frac{e^{ik}-e^{-ik}}{ik}=\\frac{2\\operatorname{sen}k}{k}\\). É a função sinc: vale 2 em \\(k=0\\) (a área do pulso) e tem o primeiro zero em \\(k=\\pi\\).",
+     "gab": {
+      "t": "expr",
+      "v": "2*sen(k)/k",
+      "var": "k",
+      "dica": "F(k), em função de k"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "A transformada de \\(f(x)=e^{-x^2}\\) é \\(F(k)=\\sqrt\\pi\\,e^{-k^2/4}\\). Use a propriedade da derivada para dar o valor da transformada de \\(f''\\) em \\(k=2\\).",
+     "r": "\\(\\mathcal F\\{f''\\}=(ik)^2F(k)=-k^2F(k)\\). Em \\(k=2\\): \\(-4\\sqrt\\pi\\,e^{-1}\\approx-2{,}608\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -2.6082
+      ],
+      "u": "",
+      "dica": "valor em k = 2"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A transformada de \\(f(x)=e^{-a|x|}\\) é \\(F(k)=\\frac{2a}{a^2+k^2}\\). Use o teorema de Parseval para calcular \\(\\int_{-\\infty}^{\\infty}\\frac{dk}{(4+k^2)^2}\\).",
+     "r": "Lado de \\(x\\): \\(\\int|f|^2dx=2\\int_0^\\infty e^{-2ax}dx=\\frac1a\\). Lado de \\(k\\): \\(\\frac{1}{2\\pi}\\int\\frac{4a^2}{(a^2+k^2)^2}dk\\). Igualando: \\(\\int\\frac{dk}{(a^2+k^2)^2}=\\frac{\\pi}{2a^3}\\). Com \\(a=2\\): \\(\\frac{\\pi}{16}\\approx0{,}1963\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.19635
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "O campo elétrico de um pulso de laser tem envelope gaussiano \\(e^{-t^2/(2\\sigma_t^2)}\\) com \\(\\sigma_t=50\\,\\mathrm{fs}\\). Sabendo que a transformada de uma gaussiana de largura \\(\\sigma\\) é uma gaussiana de largura \\(1/\\sigma\\), ache a largura espectral \\(\\sigma_f=\\frac{\\sigma_\\omega}{2\\pi}\\), em THz.",
+     "r": "\\(\\sigma_\\omega=\\frac{1}{\\sigma_t}=\\frac{1}{50\\times10^{-15}\\,\\mathrm s}=2{,}0\\times10^{13}\\,\\mathrm{rad/s}\\). Em frequência: \\(\\sigma_f=\\frac{2{,}0\\times10^{13}}{2\\pi}\\approx3{,}18\\times10^{12}\\,\\mathrm{Hz}=3{,}18\\,\\mathrm{THz}\\). Pulso mais curto exige espectro mais largo: é a relação de incerteza tempo-frequência.",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.1831
+      ],
+      "u": "THz",
+      "dica": "largura em THz"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) A deflexão \\(u(x)\\) de uma corda esticada, presa em \\(x=0\\) e \\(x=1\\), obedece a \\(u''=f(x)\\), e a função de Green do problema é \\(G(x,x')=x(x'-1)\\) para \\(x<x'\\) e \\(G=x'(x-1)\\) para \\(x>x'\\). Use \\(G\\) para achar \\(u(x)\\) quando a carga cresce linearmente, \\(f(x)=x\\), e dê a deflexão no ponto médio.",
+     "r": "\\[u(x)=\\int_0^xx'(x-1)\\,x'\\,dx'+\\int_x^1x(x'-1)\\,x'\\,dx'=\\frac{(x-1)x^3}{3}+x\\left[\\left(\\frac13-\\frac12\\right)-\\left(\\frac{x^3}{3}-\\frac{x^2}{2}\\right)\\right]=\\frac{x^3-x}{6}.\\] Conferência: \\(u''=x\\) e \\(u(0)=u(1)=0\\). No ponto médio, \\(u(0{,}5)=\\frac{0{,}125-0{,}5}{6}=-0{,}0625\\). A deflexão máxima não fica no meio, e sim em \\(x=1/\\sqrt3\\approx0{,}577\\), deslocada para o lado mais carregado.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -0.0625
+      ],
+      "u": "",
+      "dica": "u(0,5)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um oscilador amortecido com \\(m=0{,}50\\,\\mathrm{kg}\\), \\(b=1{,}0\\,\\mathrm{N\\,s/m}\\) e \\(k=8{,}5\\,\\mathrm{N/m}\\) está em repouso e leva uma martelada de impulso \\(J=2{,}0\\,\\mathrm{N\\,s}\\) em \\(t=0\\), isto é, \\(F(t)=J\\,\\delta(t)\\). Use a função de Green \\(G(t)=\\frac{e^{-\\gamma t}\\operatorname{sen}(\\omega_dt)}{m\\omega_d}\\) para achar \\(x(t)\\), o instante do primeiro máximo e o deslocamento máximo.",
+     "r": "\\(\\gamma=\\frac{b}{2m}=1{,}0\\,\\mathrm{s^{-1}}\\) e \\(\\omega_d=\\sqrt{\\frac km-\\gamma^2}=\\sqrt{17-1}=4{,}0\\,\\mathrm{rad/s}\\). Com força impulsiva, \\(x(t)=\\int G(t-t')J\\delta(t')\\,dt'=J\\,G(t)=\\frac{2{,}0}{0{,}50\\cdot4{,}0}e^{-t}\\operatorname{sen}4t=e^{-t}\\operatorname{sen}4t\\) (em metros). Máximo: \\(\\dot x=0\\Rightarrow\\operatorname{tg}(4t)=4\\Rightarrow t=\\frac{\\operatorname{arctg}4}{4}\\approx0{,}331\\,\\mathrm s\\). Nesse instante, \\(x=e^{-0{,}331}\\operatorname{sen}(1{,}326)\\approx0{,}696\\,\\mathrm m\\). O máximo vem antes de um quarto de período (\\(0{,}393\\,\\mathrm s\\)) por causa do amortecimento.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.331454,
+       0.696445
+      ],
+      "u": "s;m",
+      "dica": "t em s e x em m; sep. por ;"
      }
     }
    ],

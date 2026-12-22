@@ -118,6 +118,86 @@
      "gab": {
       "t": "aberta"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\lim_{x\\to\\infty}\\left(1+\\frac1x\\right)^{3x}\\).",
+     "r": "Escreva \\(\\left(1+\\frac1x\\right)^{3x}=\\left[\\left(1+\\frac1x\\right)^{x}\\right]^{3}\\). O colchete tende a \\(e\\) (limite fundamental), então o limite é \\(e^3\\approx20{,}09\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       20.0855
+      ],
+      "u": "",
+      "dica": "valor do limite"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Seja \\(f(x)=x^2+1\\) para \\(x\\lt2\\) e \\(f(x)=3x+k\\) para \\(x\\ge2\\). Qual valor de \\(k\\) torna \\(f\\) contínua em \\(x=2\\)?",
+     "r": "Limite pela esquerda: \\(2^2+1=5\\). Limite pela direita (e valor da função): \\(3\\cdot2+k=6+k\\). Continuidade exige \\(6+k=5\\), logo \\(k=-1\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1
+      ],
+      "u": "",
+      "dica": "valor de k"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\lim_{x\\to0}\\frac{1-\\cos x}{x^2}\\) sem usar L'Hôpital.",
+     "r": "Multiplique em cima e embaixo por \\(1+\\cos x\\): o numerador vira \\(1-\\cos^2x=\\operatorname{sen}^2x\\). Então \\[\\frac{1-\\cos x}{x^2}=\\left(\\frac{\\operatorname{sen} x}{x}\\right)^2\\cdot\\frac{1}{1+\\cos x}\\to1^2\\cdot\\frac12=\\frac12.\\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.5
+      ],
+      "u": "",
+      "dica": "valor do limite"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\lim_{x\\to+\\infty}\\left(\\sqrt{x^2+6x}-x\\right)\\).",
+     "r": "É \\(\\infty-\\infty\\). Multiplique pelo conjugado: \\[\\sqrt{x^2+6x}-x=\\frac{(x^2+6x)-x^2}{\\sqrt{x^2+6x}+x}=\\frac{6x}{\\sqrt{x^2+6x}+x}.\\] Dividindo por \\(x\\gt0\\): \\(\\frac{6}{\\sqrt{1+6/x}+1}\\to\\frac{6}{2}=3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3
+      ],
+      "u": "",
+      "dica": "valor do limite"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Seja \\(f(x)=x^2\\) para \\(x\\lt1\\), \\(f(x)=ax+b\\) para \\(1\\le x\\le3\\) e \\(f(x)=12-x\\) para \\(x\\gt3\\). Determine \\(a\\) e \\(b\\) para que \\(f\\) seja contínua em toda a reta.",
+     "r": "Os trechos são polinômios, então só \\(x=1\\) e \\(x=3\\) podem dar problema. Em \\(x=1\\): \\(\\lim_{x\\to1^-}x^2=1\\), então \\(a+b=1\\). Em \\(x=3\\): \\(\\lim_{x\\to3^+}(12-x)=9\\), então \\(3a+b=9\\). Subtraindo, \\(2a=8\\), \\(a=4\\) e \\(b=1-4=-3\\). O trecho do meio é \\(4x-3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4,
+       -3
+      ],
+      "u": "",
+      "dica": "a e b; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) A equação \\(\\cos x=x\\) (com \\(x\\) em radianos) não tem solução por fórmula. Usando \\(f(x)=\\cos x-x\\) e o teorema do valor intermediário em \\([0,1]\\), aplique três passos de bisseção. Em que intervalo fica a raiz?",
+     "r": "\\(f\\) é contínua, \\(f(0)=1\\gt0\\) e \\(f(1)=\\cos1-1\\approx-0{,}460\\lt0\\): há raiz em \\((0,1)\\). Passo 1: \\(f(0{,}5)\\approx0{,}378\\gt0\\), raiz em \\((0{,}5;\\ 1)\\). Passo 2: \\(f(0{,}75)\\approx-0{,}018\\lt0\\), raiz em \\((0{,}5;\\ 0{,}75)\\). Passo 3: \\(f(0{,}625)\\approx0{,}186\\gt0\\), raiz em \\((0{,}625;\\ 0{,}75)\\), intervalo de comprimento \\(1/8\\). O valor da raiz é \\(x\\approx0{,}739\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.625,
+       0.75
+      ],
+      "u": "",
+      "dica": "extremos do intervalo; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -349,6 +429,83 @@
       ],
       "u": "",
       "dica": "t1;t2 (s); s(t1) (m); a(t1);a(t2)"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Derive \\(f(x)=x^3\\ln x\\).",
+     "r": "Regra do produto com \\(u=x^3\\) e \\(v=\\ln x\\): \\(f'=3x^2\\ln x+x^3\\cdot\\frac1x=3x^2\\ln x+x^2\\).",
+     "gab": {
+      "t": "expr",
+      "v": "3*x^2*ln(x)+x^2",
+      "var": "x",
+      "dica": "f'(x) em função de x"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Escreva a reta tangente a \\(y=2x^2-3x\\) no ponto de abscissa \\(x=2\\), na forma \\(y=mx+b\\).",
+     "r": "\\(y'=4x-3\\), então \\(m=y'(2)=5\\). O ponto é \\((2,\\ 2)\\), pois \\(y(2)=8-6=2\\). Reta: \\(y-2=5(x-2)\\), isto é, \\(y=5x-8\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5,
+       -8
+      ],
+      "u": "",
+      "dica": "m e b; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Derive \\(y=\\dfrac{x}{\\sqrt{x^2+1}}\\) e simplifique.",
+     "r": "Quociente com \\(u=x\\), \\(v=\\sqrt{x^2+1}\\), \\(v'=\\frac{x}{\\sqrt{x^2+1}}\\) (cadeia). \\[y'=\\frac{\\sqrt{x^2+1}-\\frac{x^2}{\\sqrt{x^2+1}}}{x^2+1}=\\frac{(x^2+1)-x^2}{(x^2+1)^{3/2}}=\\frac{1}{(x^2+1)^{3/2}}.\\]",
+     "gab": {
+      "t": "expr",
+      "v": "1/(x^2+1)^(3/2)",
+      "var": "x",
+      "dica": "y'(x) em função de x"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A curva \\(x^2+xy+y^2=7\\) passa pelo ponto \\((1,2)\\). Calcule \\(\\frac{dy}{dx}\\) nesse ponto por derivação implícita.",
+     "r": "Derivando em \\(x\\): \\(2x+y+x\\,y'+2y\\,y'=0\\), então \\(y'=-\\frac{2x+y}{x+2y}\\). Em \\((1,2)\\): \\(y'=-\\frac{2+2}{1+4}=-\\frac45=-0{,}8\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -0.8
+      ],
+      "u": "",
+      "dica": "dy/dx no ponto"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um bloco preso a uma mola, com atrito, tem posição \\(x(t)=0{,}2\\,e^{-0{,}5t}\\cos(4t)\\), em metros, com \\(t\\) em segundos. Calcule a velocidade em \\(t=0\\) e o primeiro instante \\(t\\gt0\\) em que o bloco para.",
+     "r": "Produto e cadeia: \\[v(t)=x'(t)=-0{,}2\\,e^{-0{,}5t}\\big[0{,}5\\cos(4t)+4\\operatorname{sen}(4t)\\big].\\] Em \\(t=0\\): \\(v(0)=-0{,}2\\cdot0{,}5=-0{,}1\\,\\mathrm{m/s}\\). O bloco para quando \\(0{,}5\\cos(4t)+4\\operatorname{sen}(4t)=0\\), isto é, \\(\\operatorname{tg}(4t)=-0{,}125\\). A primeira solução positiva é \\(4t=\\pi-\\operatorname{arctg}(0{,}125)\\approx3{,}017\\,\\mathrm{rad}\\), logo \\(t\\approx0{,}754\\,\\mathrm{s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -0.1,
+       0.754309
+      ],
+      "u": "m/s;s",
+      "dica": "v(0) em m/s e t em s; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Encontre as retas tangentes ao gráfico de \\(y=x^3-3x\\) que são paralelas à reta \\(y=9x+1\\). Dê os coeficientes lineares das duas retas.",
+     "r": "Paralela significa mesma inclinação: \\(y'=3x^2-3=9\\), então \\(x^2=4\\) e \\(x=\\pm2\\). Pontos: \\(y(2)=8-6=2\\) e \\(y(-2)=-8+6=-2\\). Retas: \\(y-2=9(x-2)\\), ou \\(y=9x-16\\), e \\(y+2=9(x+2)\\), ou \\(y=9x+16\\). Os coeficientes lineares são \\(-16\\) e \\(16\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -16,
+       16
+      ],
+      "u": "",
+      "dica": "os dois coeficientes lineares; sep. por ;"
      }
     }
    ],
@@ -584,6 +741,87 @@
       "u": "cm",
       "dica": "r e h, separados por ;"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Use a linearização de \\(f(x)=\\sqrt[3]{x}\\) em \\(a=8\\) para estimar \\(\\sqrt[3]{8{,}12}\\).",
+     "r": "\\(f(8)=2\\) e \\(f'(x)=\\frac{1}{3x^{2/3}}\\), então \\(f'(8)=\\frac{1}{12}\\). \\(L(8{,}12)=2+\\frac{0{,}12}{12}=2{,}01\\). O valor da calculadora é \\(2{,}00995\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.01
+      ],
+      "u": "",
+      "dica": "valor aproximado"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Encontre o ponto de inflexão de \\(f(x)=x^3-6x^2+5\\). Dê \\(x\\) e \\(f(x)\\).",
+     "r": "\\(f''(x)=6x-12\\), que se anula em \\(x=2\\) e muda de sinal ali (negativa antes, positiva depois). O ponto é \\((2,\\ f(2))=(2,\\ 8-24+5)=(2,\\ -11)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       -11
+      ],
+      "u": "",
+      "dica": "x e f(x); sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma escada de \\(5\\,\\mathrm{m}\\) está apoiada numa parede. O pé da escada é puxado para longe da parede a \\(0{,}5\\,\\mathrm{m/s}\\). Com que velocidade o topo desce no instante em que o pé está a \\(3\\,\\mathrm{m}\\) da parede?",
+     "r": "Com \\(x\\) a distância do pé e \\(y\\) a altura do topo, \\(x^2+y^2=25\\). Derivando no tempo: \\(2x\\,\\frac{dx}{dt}+2y\\,\\frac{dy}{dt}=0\\). Para \\(x=3\\), \\(y=4\\). Então \\(\\frac{dy}{dt}=-\\frac{x}{y}\\frac{dx}{dt}=-\\frac34\\cdot0{,}5=-0{,}375\\,\\mathrm{m/s}\\). O topo desce a \\(0{,}375\\,\\mathrm{m/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.375
+      ],
+      "u": "m/s",
+      "dica": "módulo da velocidade, em m/s"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Para \\(f(x)=x^3\\) no intervalo \\([0,3]\\), encontre o ponto \\(c\\) garantido pelo teorema do valor médio.",
+     "r": "A inclinação média é \\(\\frac{f(3)-f(0)}{3-0}=\\frac{27}{3}=9\\). O teorema pede \\(f'(c)=3c^2=9\\), então \\(c=\\sqrt3\\approx1{,}732\\), que está em \\((0,3)\\). A outra raiz, \\(-\\sqrt3\\), fica fora do intervalo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.73205
+      ],
+      "u": "",
+      "dica": "valor de c"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma bateria de força eletromotriz \\(\\varepsilon=12\\,\\mathrm{V}\\) e resistência interna \\(r=2\\,\\mathrm{\\Omega}\\) alimenta um resistor \\(R\\). A potência dissipada em \\(R\\) é \\(P(R)=\\dfrac{\\varepsilon^2R}{(R+r)^2}\\). Que valor de \\(R\\) maximiza \\(P\\), e quanto vale a potência máxima?",
+     "r": "Regra do quociente: \\[P'(R)=\\varepsilon^2\\,\\frac{(R+r)^2-2R(R+r)}{(R+r)^4}=\\varepsilon^2\\,\\frac{r-R}{(R+r)^3}.\\] \\(P'=0\\) em \\(R=r=2\\,\\mathrm{\\Omega}\\); \\(P'\\gt0\\) antes e \\(P'\\lt0\\) depois, então é máximo. \\(P_{\\max}=\\frac{\\varepsilon^2}{4r}=\\frac{144}{8}=18\\,\\mathrm{W}\\). É o resultado de máxima transferência de potência: a carga igual à resistência interna.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       18
+      ],
+      "u": "Ω;W",
+      "dica": "R em Ω e P em W; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma plataforma fica no mar, a \\(3\\,\\mathrm{km}\\) do ponto A da costa (reta). Uma estação fica na costa, a \\(8\\,\\mathrm{km}\\) de A. Um cabo sairá da plataforma em linha reta pelo mar até um ponto da costa a \\(x\\,\\mathrm{km}\\) de A e seguirá por terra até a estação. O trecho submarino custa 50 mil reais por km e o terrestre, 30 mil reais por km. Que \\(x\\) minimiza o custo, e qual é o custo mínimo?",
+     "r": "Custo em mil reais: \\(C(x)=50\\sqrt{9+x^2}+30\\,(8-x)\\), com \\(0\\le x\\le8\\). \\[C'(x)=\\frac{50x}{\\sqrt{9+x^2}}-30=0\\ \\Rightarrow\\ 5x=3\\sqrt{9+x^2}\\ \\Rightarrow\\ 25x^2=81+9x^2\\ \\Rightarrow\\ x=\\frac94=2{,}25\\,\\mathrm{km}.\\] Trecho submarino: \\(\\sqrt{9+2{,}25^2}=3{,}75\\,\\mathrm{km}\\). Custo: \\(50\\cdot3{,}75+30\\cdot5{,}75=360\\) mil reais. Nas pontas, \\(C(0)=390\\) e \\(C(8)\\approx427{,}2\\), ambos maiores: é o mínimo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.25,
+       360
+      ],
+      "u": "km;mil reais",
+      "dica": "x em km e custo em mil reais; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -815,6 +1053,90 @@
      "r": "\\(f'=3x(x-2)\\): máximo local em \\((0,0)\\), mínimo local em \\((2,-4)\\). \\(f''=6x-6\\): inflexão em \\((1,-2)\\). Raízes: \\(x=0\\) (dupla, o gráfico tangencia o eixo) e \\(x=3\\). \\(f\\to+\\infty\\) quando \\(x\\to+\\infty\\) e \\(f\\to-\\infty\\) quando \\(x\\to-\\infty\\).",
      "gab": {
       "t": "aberta"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Dê as assíntotas verticais e a assíntota horizontal de \\(f(x)=\\dfrac{2x^2+1}{x^2-9}\\).",
+     "r": "Verticais: o denominador zera em \\(x=-3\\) e \\(x=3\\), e o numerador não zera ali. Horizontal: os graus são iguais, então \\(y=\\frac21=2\\) quando \\(x\\to\\pm\\infty\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -3,
+       3,
+       2
+      ],
+      "u": "",
+      "dica": "x1; x2; y (sep. por ;)"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\lim_{x\\to0}\\dfrac{e^{2x}-1}{\\operatorname{sen}(3x)}\\).",
+     "r": "Forma \\(0/0\\). L'Hôpital: \\(\\lim\\frac{2e^{2x}}{3\\cos(3x)}=\\frac{2}{3}\\approx0{,}667\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.666667
+      ],
+      "u": "",
+      "dica": "valor do limite"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Encontre a assíntota oblíqua \\(y=mx+b\\) de \\(f(x)=\\sqrt{x^2+4x}\\) quando \\(x\\to+\\infty\\).",
+     "r": "\\(m=\\lim\\frac{\\sqrt{x^2+4x}}{x}=\\lim\\sqrt{1+\\frac4x}=1\\). \\(b=\\lim\\big(\\sqrt{x^2+4x}-x\\big)=\\lim\\frac{4x}{\\sqrt{x^2+4x}+x}=\\frac42=2\\) (conjugado). A assíntota é \\(y=x+2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       2
+      ],
+      "u": "",
+      "dica": "m e b; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\lim_{x\\to0}(\\cos x)^{1/x^2}\\).",
+     "r": "Forma \\(1^\\infty\\). Seja \\(L\\) o limite: \\(\\ln L=\\lim\\frac{\\ln(\\cos x)}{x^2}\\), que é \\(0/0\\). L'Hôpital: \\(\\lim\\frac{-\\operatorname{tg}x}{2x}=-\\frac12\\), pois \\(\\frac{\\operatorname{tg}x}{x}\\to1\\). Logo \\(L=e^{-1/2}\\approx0{,}6065\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.606531
+      ],
+      "u": "",
+      "dica": "valor do limite"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Para dois átomos de argônio, o potencial de Lennard-Jones \\(U(r)=4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12}-\\left(\\frac{\\sigma}{r}\\right)^{6}\\right]\\) tem \\(\\sigma=0{,}34\\,\\mathrm{nm}\\) e \\(\\varepsilon=0{,}0104\\,\\mathrm{eV}\\). Calcule a distância de equilíbrio (mínimo de \\(U\\)) e a distância do ponto de inflexão do gráfico, que é onde a força atrativa é máxima.",
+     "r": "\\(U'=4\\varepsilon\\left[-\\frac{12\\sigma^{12}}{r^{13}}+\\frac{6\\sigma^{6}}{r^{7}}\\right]=0\\) dá \\(r^6=2\\sigma^6\\): \\(r_{\\min}=2^{1/6}\\sigma\\approx1{,}122\\cdot0{,}34=0{,}382\\,\\mathrm{nm}\\), com \\(U=-\\varepsilon=-0{,}0104\\,\\mathrm{eV}\\). Segunda derivada: \\(U''=4\\varepsilon\\left[\\frac{156\\sigma^{12}}{r^{14}}-\\frac{42\\sigma^{6}}{r^{8}}\\right]=0\\) dá \\(r^6=\\frac{156}{42}\\sigma^6=\\frac{26}{7}\\sigma^6\\): \\(r_{\\text{inf}}=\\left(\\frac{26}{7}\\right)^{1/6}\\sigma\\approx1{,}244\\cdot0{,}34=0{,}423\\,\\mathrm{nm}\\). Como \\(F=-U'\\), o ponto em que \\(U''=0\\) é o extremo da força: além dele a atração enfraquece.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.381637,
+       0.423115
+      ],
+      "u": "nm",
+      "dica": "r de equilíbrio e r da inflexão, em nm; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Estude \\(f(x)=\\dfrac{\\ln x}{x}\\), \\(x\\gt0\\): ache o ponto de máximo, o valor máximo e a abscissa do ponto de inflexão. Diga também o que acontece quando \\(x\\to0^+\\) e \\(x\\to\\infty\\).",
+     "r": "\\(f'=\\frac{1-\\ln x}{x^2}\\): zero em \\(x=e\\), positiva antes e negativa depois, então máximo em \\(x=e\\approx2{,}718\\) com \\(f(e)=\\frac1e\\approx0{,}368\\). \\(f''=\\frac{2\\ln x-3}{x^3}\\): zero e com troca de sinal em \\(\\ln x=\\frac32\\), isto é, \\(x=e^{3/2}\\approx4{,}482\\). Quando \\(x\\to0^+\\), \\(f\\to-\\infty\\) (assíntota vertical \\(x=0\\)); quando \\(x\\to\\infty\\), \\(f\\to0\\) por L'Hôpital (assíntota horizontal \\(y=0\\)).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.71828,
+       0.367879,
+       4.48169
+      ],
+      "u": "",
+      "dica": "x do máximo; valor máximo; x da inflexão"
      }
     }
    ],
@@ -1049,6 +1371,85 @@
       "v": "4*x*ln(x)",
       "var": "x",
       "dica": "F'(x) em função de x"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule a soma de Riemann de \\(f(x)=x^2\\) em \\([0,2]\\) com \\(n=4\\) retângulos de mesma largura, usando o extremo direito de cada subintervalo.",
+     "r": "\\(\\Delta x=0{,}5\\) e os pontos são \\(0{,}5;\\ 1;\\ 1{,}5;\\ 2\\). Soma: \\(0{,}5\\,(0{,}25+1+2{,}25+4)=0{,}5\\cdot7{,}5=3{,}75\\). O valor exato da integral é \\(\\frac83\\approx2{,}67\\); a soma pela direita superestima porque \\(f\\) é crescente.",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.75
+      ],
+      "u": "",
+      "dica": "valor da soma"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\int\\left(6\\sqrt x-\\frac2x\\right)dx\\), para \\(x\\gt0\\).",
+     "r": "\\(\\int6x^{1/2}\\,dx=6\\cdot\\frac{x^{3/2}}{3/2}=4x^{3/2}\\) e \\(\\int\\frac2x\\,dx=2\\ln x\\). Resposta: \\(4x^{3/2}-2\\ln x+C\\).",
+     "gab": {
+      "t": "expr",
+      "v": "4*x^(3/2)-2*ln(x)",
+      "var": "x",
+      "dica": "primitiva em x",
+      "const": true
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule o valor médio de \\(f(x)=\\operatorname{sen}x\\) no intervalo \\([0,\\pi]\\).",
+     "r": "\\(\\int_0^\\pi\\operatorname{sen}x\\,dx=\\big[-\\cos x\\big]_0^\\pi=1+1=2\\). Valor médio: \\(\\frac{1}{\\pi-0}\\cdot2=\\frac{2}{\\pi}\\approx0{,}637\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.63662
+      ],
+      "u": "",
+      "dica": "valor médio"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\int_0^1\\frac{x}{x^2+1}\\,dx\\).",
+     "r": "Faça \\(u=x^2+1\\), \\(du=2x\\,dx\\); os limites viram \\(u=1\\) e \\(u=2\\). A integral é \\(\\frac12\\int_1^2\\frac{du}{u}=\\frac12\\ln2\\approx0{,}3466\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.346574
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma partícula se move numa reta com velocidade \\(v(t)=t^2-6t+8\\), em m/s, para \\(0\\le t\\le5\\,\\mathrm{s}\\). Calcule o deslocamento e a distância total percorrida nesse intervalo.",
+     "r": "\\(v=(t-2)(t-4)\\): positiva em \\([0,2)\\), negativa em \\((2,4)\\), positiva em \\((4,5]\\). Primitiva: \\(S(t)=\\frac{t^3}{3}-3t^2+8t\\), com \\(S(0)=0\\), \\(S(2)=\\frac{20}{3}\\), \\(S(4)=\\frac{16}{3}\\), \\(S(5)=\\frac{20}{3}\\). Deslocamento: \\(S(5)-S(0)=\\frac{20}{3}\\approx6{,}67\\,\\mathrm{m}\\). Distância: \\(\\frac{20}{3}+\\left|\\frac{16}{3}-\\frac{20}{3}\\right|+\\left(\\frac{20}{3}-\\frac{16}{3}\\right)=\\frac{20}{3}+\\frac43+\\frac43=\\frac{28}{3}\\approx9{,}33\\,\\mathrm{m}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6.66667,
+       9.33333
+      ],
+      "u": "m",
+      "dica": "deslocamento e distância, em m; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Seja \\(g(x)=\\int_0^x(t^3-4t)\\,dt\\), para \\(x\\ge0\\). Sem calcular a integral primeiro, encontre o ponto em que \\(g\\) é mínima. Depois calcule o valor mínimo.",
+     "r": "Pelo TFC, \\(g'(x)=x^3-4x=x(x-2)(x+2)\\). Para \\(x\\gt0\\): \\(g'\\lt0\\) em \\((0,2)\\) e \\(g'\\gt0\\) em \\((2,\\infty)\\), então \\(g\\) decresce até \\(x=2\\) e depois cresce: mínimo em \\(x=2\\). Valor: \\(g(2)=\\left[\\frac{t^4}{4}-2t^2\\right]_0^2=4-8=-4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       -4
+      ],
+      "u": "",
+      "dica": "x do mínimo e g(x); sep. por ;"
      }
     }
    ],
@@ -1286,6 +1687,82 @@
       "dica": "primitiva em x",
       "const": true
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\int x\\operatorname{sen}x\\,dx\\).",
+     "r": "Por partes: \\(u=x\\), \\(dv=\\operatorname{sen}x\\,dx\\), \\(du=dx\\), \\(v=-\\cos x\\). \\(\\int x\\operatorname{sen}x\\,dx=-x\\cos x+\\int\\cos x\\,dx=-x\\cos x+\\operatorname{sen}x+C\\).",
+     "gab": {
+      "t": "expr",
+      "v": "sen(x)-x*cos(x)",
+      "var": "x",
+      "dica": "primitiva em x",
+      "const": true
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\int\\frac{dx}{x^2+9}\\).",
+     "r": "É a forma \\(\\int\\frac{dx}{x^2+a^2}\\) com \\(a=3\\): \\(\\frac13\\operatorname{arctg}\\frac x3+C\\).",
+     "gab": {
+      "t": "expr",
+      "v": "arctg(x/3)/3",
+      "var": "x",
+      "dica": "primitiva em x (use arctg)",
+      "const": true
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\int_0^{\\pi/2}\\operatorname{sen}^2x\\,dx\\).",
+     "r": "Use \\(\\operatorname{sen}^2x=\\frac{1-\\cos2x}{2}\\): \\[\\int_0^{\\pi/2}\\frac{1-\\cos2x}{2}\\,dx=\\left[\\frac x2-\\frac{\\operatorname{sen}2x}{4}\\right]_0^{\\pi/2}=\\frac\\pi4-0=\\frac\\pi4\\approx0{,}7854.\\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.785398
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\int_2^3\\frac{dx}{x^2-1}\\).",
+     "r": "Frações parciais: \\(\\frac{1}{(x-1)(x+1)}=\\frac{1/2}{x-1}-\\frac{1/2}{x+1}\\). Primitiva: \\(\\frac12\\ln\\frac{x-1}{x+1}\\). Avaliando: \\(\\frac12\\left[\\ln\\frac24-\\ln\\frac13\\right]=\\frac12\\ln\\frac32\\approx0{,}2027\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.202733
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Calcule \\(\\int_1^e(\\ln x)^2\\,dx\\).",
+     "r": "Partes com \\(u=(\\ln x)^2\\), \\(dv=dx\\): \\(\\int(\\ln x)^2dx=x(\\ln x)^2-2\\int\\ln x\\,dx\\). Partes de novo: \\(\\int\\ln x\\,dx=x\\ln x-x\\). Primitiva: \\(x(\\ln x)^2-2x\\ln x+2x\\). Em \\(x=e\\): \\(e-2e+2e=e\\). Em \\(x=1\\): \\(0-0+2=2\\). Resultado: \\(e-2\\approx0{,}7183\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.718282
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Calcule \\(\\int_0^1\\frac{2}{(x+1)(x^2+1)}\\,dx\\).",
+     "r": "O fator \\(x^2+1\\) não tem raiz real: \\(\\frac{2}{(x+1)(x^2+1)}=\\frac{A}{x+1}+\\frac{Bx+C}{x^2+1}\\), com \\(2=A(x^2+1)+(Bx+C)(x+1)\\). \\(x=-1\\) dá \\(A=1\\); o coeficiente de \\(x^2\\) dá \\(A+B=0\\), \\(B=-1\\); o termo constante dá \\(A+C=2\\), \\(C=1\\). \\[\\int_0^1\\left[\\frac{1}{x+1}-\\frac{x}{x^2+1}+\\frac{1}{x^2+1}\\right]dx=\\left[\\ln(x+1)-\\tfrac12\\ln(x^2+1)+\\operatorname{arctg}x\\right]_0^1=\\tfrac12\\ln2+\\frac\\pi4\\approx1{,}1320.\\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.13197
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
     }
    ],
    "questoes": [
@@ -1511,6 +1988,84 @@
       ],
       "u": "J",
       "dica": "trabalho em J"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule a área entre \\(y=\\cos x\\) e \\(y=\\operatorname{sen}x\\) de \\(x=0\\) até o primeiro ponto em que as curvas se cruzam, \\(x=\\pi/4\\).",
+     "r": "Em \\([0,\\pi/4]\\) o cosseno está por cima. \\(A=\\int_0^{\\pi/4}(\\cos x-\\operatorname{sen}x)\\,dx=\\big[\\operatorname{sen}x+\\cos x\\big]_0^{\\pi/4}=\\sqrt2-1\\approx0{,}4142\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.414214
+      ],
+      "u": "",
+      "dica": "área"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um fio de \\(4\\,\\mathrm{m}\\) tem densidade linear \\(\\lambda(x)=0{,}5\\sqrt x\\,\\mathrm{kg/m}\\), com \\(x\\) medido a partir de uma das pontas. Qual a massa do fio?",
+     "r": "Cada pedaço \\(dx\\) tem massa \\(\\lambda\\,dx\\). \\(m=\\int_0^40{,}5\\,x^{1/2}\\,dx=\\left[\\frac{x^{3/2}}{3}\\right]_0^4=\\frac83\\approx2{,}67\\,\\mathrm{kg}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.66667
+      ],
+      "u": "kg",
+      "dica": "massa em kg"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A região sob \\(y=e^{-x^2}\\), com \\(0\\le x\\le1\\), gira em torno do eixo \\(y\\). Calcule o volume pelo método das cascas cilíndricas.",
+     "r": "\\(V=2\\pi\\int_0^1x\\,e^{-x^2}dx\\). Com \\(u=x^2\\), \\(du=2x\\,dx\\): \\(V=\\pi\\int_0^1e^{-u}du=\\pi\\left(1-\\frac1e\\right)\\approx1{,}986\\). Por discos em \\(y\\) a conta exigiria inverter a função; as cascas resolvem com uma substituição.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.98587
+      ],
+      "u": "",
+      "dica": "volume"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A região entre \\(y=x\\) e \\(y=x^2\\), com \\(0\\le x\\le1\\), gira em torno do eixo \\(x\\). Calcule o volume do sólido.",
+     "r": "Arruelas: raio externo \\(R=x\\) (a reta está por cima) e interno \\(r=x^2\\). \\(V=\\pi\\int_0^1(x^2-x^4)\\,dx=\\pi\\left(\\frac13-\\frac15\\right)=\\frac{2\\pi}{15}\\approx0{,}4189\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.418879
+      ],
+      "u": "",
+      "dica": "volume"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um tanque em forma de hemisfério (uma cuia) de raio \\(2\\,\\mathrm{m}\\), com a parte plana para cima, está cheio de água (\\(\\rho=1000\\,\\mathrm{kg/m^3}\\)). Calcule o trabalho para bombear toda a água até a borda. Use \\(g=9{,}8\\,\\mathrm{m/s^2}\\).",
+     "r": "Meça \\(y\\) para baixo a partir da borda. A camada na profundidade \\(y\\) é um disco de raio \\(\\sqrt{4-y^2}\\), com volume \\(\\pi(4-y^2)\\,dy\\), peso \\(\\rho g\\pi(4-y^2)\\,dy\\), e sobe \\(y\\). \\[W=\\rho g\\pi\\int_0^2(4y-y^3)\\,dy=\\rho g\\pi\\left[2y^2-\\frac{y^4}{4}\\right]_0^2=\\rho g\\pi\\,(8-4)=4\\pi\\rho g.\\] \\(W=4\\pi\\cdot1000\\cdot9{,}8\\approx1{,}232\\times10^{5}\\,\\mathrm{J}\\approx123{,}2\\,\\mathrm{kJ}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       123.15
+      ],
+      "u": "kJ",
+      "dica": "trabalho em kJ"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma sonda de \\(500\\,\\mathrm{kg}\\) é levada da superfície da Terra até a altitude de \\(1000\\,\\mathrm{km}\\). A força gravitacional é \\(F(r)=\\dfrac{GMm}{r^2}\\), com \\(GM=3{,}986\\times10^{14}\\,\\mathrm{m^3/s^2}\\) e raio da Terra \\(R=6{,}371\\times10^{6}\\,\\mathrm{m}\\). Calcule o trabalho contra a gravidade, em gigajoules.",
+     "r": "A força varia com a distância ao centro, então \\[W=\\int_R^{R+h}\\frac{GMm}{r^2}\\,dr=GMm\\left(\\frac1R-\\frac{1}{R+h}\\right).\\] Com \\(R+h=7{,}371\\times10^6\\,\\mathrm{m}\\): \\(W=3{,}986\\times10^{14}\\cdot500\\cdot\\left(\\frac{1}{6{,}371\\times10^6}-\\frac{1}{7{,}371\\times10^6}\\right)\\approx4{,}24\\times10^{9}\\,\\mathrm{J}=4{,}24\\,\\mathrm{GJ}\\). Se você usasse \\(mgh\\) com \\(g\\) constante, daria \\(4{,}90\\,\\mathrm{GJ}\\), cerca de \\(15\\%\\) a mais, porque a gravidade enfraquece com a altitude.",
+     "gab": {
+      "t": "num",
+      "v": [
+       4.24398
+      ],
+      "u": "GJ",
+      "dica": "trabalho em GJ"
      }
     }
    ],
@@ -1748,6 +2303,87 @@
        "converge."
       ],
       "dica": "converge ou diverge"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\int_0^\\infty e^{-x/3}\\,dx\\).",
+     "r": "\\(\\int_0^be^{-x/3}dx=\\big[-3e^{-x/3}\\big]_0^b=3-3e^{-b/3}\\). Quando \\(b\\to\\infty\\), \\(e^{-b/3}\\to0\\) e a integral vale \\(3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\int_0^1\\frac{dx}{\\sqrt x}\\).",
+     "r": "O integrando explode em \\(x=0\\) (tipo 2). \\(\\int_t^1x^{-1/2}dx=\\big[2\\sqrt x\\big]_t^1=2-2\\sqrt t\\to2\\) quando \\(t\\to0^+\\). Confere com \\(\\frac{1}{1-p}\\) para \\(p=\\frac12\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\int_0^\\infty\\frac{dx}{x^2+4}\\).",
+     "r": "Primitiva: \\(\\frac12\\operatorname{arctg}\\frac x2\\). \\(\\int_0^b=\\frac12\\operatorname{arctg}\\frac b2\\to\\frac12\\cdot\\frac\\pi2=\\frac\\pi4\\approx0{,}7854\\) quando \\(b\\to\\infty\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.785398
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Decida, sem calcular, se \\(\\int_1^\\infty\\frac{2+\\operatorname{sen}x}{x}\\,dx\\) converge ou diverge.",
+     "r": "Como \\(-1\\le\\operatorname{sen}x\\le1\\), vale \\(2+\\operatorname{sen}x\\ge1\\), então \\(\\frac{2+\\operatorname{sen}x}{x}\\ge\\frac1x\\gt0\\) para \\(x\\ge1\\). A integral \\(\\int_1^\\infty\\frac{dx}{x}\\) diverge (\\(p=1\\)). Pela comparação direta, a integral maior também diverge.",
+     "gab": {
+      "t": "txt",
+      "v": [
+       "diverge",
+       "não converge",
+       "nao converge"
+      ],
+      "dica": "converge ou diverge"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Para Marte, \\(GM=4{,}283\\times10^{13}\\,\\mathrm{m^3/s^2}\\) e \\(R=3{,}390\\times10^{6}\\,\\mathrm{m}\\). Calcule, com uma integral imprópria, a energia para levar \\(1\\,\\mathrm{kg}\\) da superfície ao infinito e, a partir dela, a velocidade de escape.",
+     "r": "\\(W=\\int_R^\\infty\\frac{GMm}{r^2}\\,dr=\\lim_{b\\to\\infty}GMm\\left(\\frac1R-\\frac1b\\right)=\\frac{GMm}{R}\\). Para \\(m=1\\,\\mathrm{kg}\\): \\(W=\\frac{4{,}283\\times10^{13}}{3{,}390\\times10^{6}}\\approx1{,}263\\times10^{7}\\,\\mathrm{J}=12{,}6\\,\\mathrm{MJ}\\). Igualando a \\(\\frac{mv^2}{2}\\): \\(v=\\sqrt{2W/m}\\approx5027\\,\\mathrm{m/s}\\approx5{,}03\\,\\mathrm{km/s}\\), menos da metade da velocidade de escape da Terra.",
+     "gab": {
+      "t": "num",
+      "v": [
+       12.6342,
+       5.02677
+      ],
+      "u": "MJ;km/s",
+      "dica": "energia em MJ e velocidade em km/s; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) O iodo-131, usado em medicina nuclear, tem meia-vida de \\(8{,}0\\) dias. A densidade de probabilidade do instante de decaimento de um núcleo é \\(f(t)=\\frac1\\tau e^{-t/\\tau}\\). Calcule a vida média \\(\\tau\\) e a fração dos núcleos que decai entre \\(t=5\\) dias e \\(t=20\\) dias.",
+     "r": "\\(t_{1/2}=\\tau\\ln2\\), então \\(\\tau=\\frac{8{,}0}{\\ln2}\\approx11{,}54\\) dias (é o valor de \\(\\int_0^\\infty t\\,f(t)\\,dt\\)). Fração entre 5 e 20 dias: \\[\\int_5^{20}\\frac1\\tau e^{-t/\\tau}dt=e^{-5/\\tau}-e^{-20/\\tau}\\approx0{,}6484-0{,}1768=0{,}4716.\\] Cerca de \\(47\\%\\) dos núcleos decaem nessa janela.",
+     "gab": {
+      "t": "num",
+      "v": [
+       11.5416,
+       0.471643
+      ],
+      "u": "",
+      "dica": "τ em dias e a fração (entre 0 e 1); sep. por ;"
      }
     }
    ],

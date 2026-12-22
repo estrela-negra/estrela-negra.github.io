@@ -124,6 +124,84 @@
       "u": "",
       "dica": "valor do limite"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\sum_{n=2}^{\\infty}5\\left(\\frac14\\right)^n\\). Repare no índice inicial.",
+     "r": "Geométrica de razão \\(r=\\frac14\\). O primeiro termo é o de \\(n=2\\): \\(a=5\\cdot\\frac1{16}=\\frac5{16}\\). Soma \\(=\\frac{a}{1-r}=\\frac{5/16}{3/4}=\\frac5{12}\\approx0{,}417\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.416667
+      ],
+      "u": "",
+      "dica": "valor da soma"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual é o coeficiente de \\(x^4\\) na série de Maclaurin de \\(\\cos(3x)\\)?",
+     "r": "\\(\\cos u=1-\\frac{u^2}{2!}+\\frac{u^4}{4!}-\\dots\\) Com \\(u=3x\\), o termo de grau 4 é \\(\\frac{(3x)^4}{24}=\\frac{81}{24}x^4\\). Coeficiente: \\(\\frac{27}{8}=3{,}375\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.375
+      ],
+      "u": "",
+      "dica": "coeficiente"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Ache o raio de convergência de \\(\\sum_{n=0}^{\\infty}\\frac{(n!)^2}{(2n)!}\\,x^n\\).",
+     "r": "Teste da razão: \\[\\left|\\frac{a_{n+1}}{a_n}\\right|=\\frac{(n+1)^2}{(2n+2)(2n+1)}\\,|x|\\to\\frac{|x|}{4}.\\] Converge se \\(\\frac{|x|}{4}\\lt1\\), isto é, \\(|x|\\lt4\\). Raio \\(R=4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4
+      ],
+      "u": "",
+      "dica": "raio R"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Pelo critério de Leibniz, quantos termos de \\(\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n^3}\\) é preciso somar, no mínimo, para garantir erro menor que \\(5\\times10^{-4}\\)?",
+     "r": "Na série alternada, o erro ao parar em \\(N\\) termos é menor que o primeiro termo omitido: \\(\\frac{1}{(N+1)^3}\\lt5\\times10^{-4}\\Rightarrow(N+1)^3\\gt2000\\). Como \\(12^3=1728\\) e \\(13^3=2197\\), \\(N+1=13\\) e \\(N=12\\). Conferindo: \\(S_{12}\\approx0{,}90129\\) e a soma vale \\(0{,}90154\\dots\\)",
+     "gab": {
+      "t": "num",
+      "v": [
+       12
+      ],
+      "u": "",
+      "dica": "número de termos"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) A energia cinética relativística é \\(K=(\\gamma-1)mc^2\\), com \\(\\gamma=(1-\\beta^2)^{-1/2}\\) e \\(\\beta=v/c\\). Expanda \\(\\gamma\\) até a ordem \\(\\beta^4\\) e determine a partir de que valor de \\(\\beta\\) a fórmula newtoniana \\(\\frac12mv^2\\) erra em 1% (use só o primeiro termo de correção).",
+     "r": "Série binomial: \\((1-u)^{-1/2}=1+\\frac u2+\\frac{3u^2}{8}+\\dots\\) Com \\(u=\\beta^2\\): \\[K\\approx mc^2\\left(\\frac{\\beta^2}{2}+\\frac{3\\beta^4}{8}\\right)=\\frac12mv^2\\left(1+\\frac34\\beta^2\\right).\\] O erro relativo da fórmula newtoniana é \\(\\frac34\\beta^2\\). Impondo \\(\\frac34\\beta^2=0{,}01\\): \\(\\beta=\\sqrt{0{,}04/3}\\approx0{,}1155\\), cerca de \\(3{,}46\\times10^7\\,\\mathrm{m/s}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.11547
+      ],
+      "u": "",
+      "dica": "β = v/c"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Derive termo a termo a série geométrica \\(\\frac{1}{1-x}=\\sum_{n=0}^{\\infty}x^n\\) para obter uma fórmula fechada de \\(\\sum_{n=1}^{\\infty}n\\,x^n\\) em \\(|x|\\lt1\\). Use-a para calcular \\(\\sum_{n=1}^{\\infty}\\frac{n}{3^n}\\).",
+     "r": "Derivando: \\(\\frac{1}{(1-x)^2}=\\sum_{n\\ge1}n\\,x^{n-1}\\). Multiplicando por \\(x\\): \\(\\sum_{n\\ge1}n\\,x^n=\\frac{x}{(1-x)^2}\\), válida em \\(|x|\\lt1\\) (a derivada tem o mesmo raio). Em \\(x=\\frac13\\): \\(\\frac{1/3}{(2/3)^2}=\\frac13\\cdot\\frac94=\\frac34=0{,}75\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.75
+      ],
+      "u": "",
+      "dica": "valor da soma"
+     }
     }
    ],
    "questoes": [
@@ -356,6 +434,84 @@
       "u": "",
       "dica": "área"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para a curva \\(x=t^2+1\\), \\(y=t^3-t\\), calcule \\(\\frac{dy}{dx}\\) em \\(t=2\\).",
+     "r": "\\(\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}=\\frac{3t^2-1}{2t}\\). Em \\(t=2\\): \\(\\frac{11}{4}=2{,}75\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.75
+      ],
+      "u": "",
+      "dica": "dy/dx"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "A curva \\(x=2t+1\\), \\(y=4t^2\\) é uma parábola. Elimine o parâmetro e escreva \\(y\\) em função de \\(x\\).",
+     "r": "De \\(x=2t+1\\) sai \\(t=\\frac{x-1}{2}\\). Substituindo: \\(y=4\\left(\\frac{x-1}{2}\\right)^2=(x-1)^2\\).",
+     "gab": {
+      "t": "expr",
+      "v": "(x-1)^2",
+      "var": "x"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule o comprimento da espiral \\(x=e^t\\cos t\\), \\(y=e^t\\operatorname{sen}t\\), para \\(0\\le t\\le\\pi\\).",
+     "r": "\\(x'=e^t(\\cos t-\\operatorname{sen}t)\\) e \\(y'=e^t(\\operatorname{sen}t+\\cos t)\\). Somando os quadrados, os termos cruzados cancelam: \\(x'^2+y'^2=2e^{2t}\\). Rapidez \\(=\\sqrt2\\,e^t\\) e \\[L=\\int_0^\\pi\\sqrt2\\,e^t\\,dt=\\sqrt2\\left(e^\\pi-1\\right)\\approx31{,}31.\\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       31.3117
+      ],
+      "u": "",
+      "dica": "comprimento"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um cometa periódico passa a \\(0{,}6\\) UA do Sol no periélio e chega a \\(35{,}4\\) UA no afélio. Ache o semieixo maior \\(a\\) e a excentricidade \\(e\\) da órbita.",
+     "r": "Em \\(r=\\frac{a(1-e^2)}{1+e\\cos\\theta}\\), o periélio (\\(\\theta=0\\)) dá \\(r_p=a(1-e)\\) e o afélio (\\(\\theta=\\pi\\)) dá \\(r_a=a(1+e)\\). Somando: \\(a=\\frac{r_p+r_a}{2}=18\\) UA. Subtraindo: \\(e=\\frac{r_a-r_p}{r_a+r_p}=\\frac{34{,}8}{36}\\approx0{,}967\\). Órbita muito alongada.",
+     "gab": {
+      "t": "num",
+      "v": [
+       18,
+       0.966667
+      ],
+      "u": "UA;",
+      "dica": "a em UA e a excentricidade; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Calcule a área da região que está dentro do círculo \\(r=2\\cos\\theta\\) e fora do círculo \\(r=1\\).",
+     "r": "Interseções: \\(2\\cos\\theta=1\\Rightarrow\\theta=\\pm\\frac\\pi3\\). Entre esses ângulos o círculo \\(r=2\\cos\\theta\\) é o de fora: \\[A=\\frac12\\int_{-\\pi/3}^{\\pi/3}\\left(4\\cos^2\\theta-1\\right)d\\theta=\\frac12\\int_{-\\pi/3}^{\\pi/3}\\left(1+2\\cos2\\theta\\right)d\\theta=\\frac12\\Big[\\theta+\\operatorname{sen}2\\theta\\Big]_{-\\pi/3}^{\\pi/3}.\\] Isso dá \\(\\frac12\\left(\\frac{2\\pi}{3}+\\sqrt3\\right)=\\frac\\pi3+\\frac{\\sqrt3}{2}\\approx1{,}913\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.91322
+      ],
+      "u": "",
+      "dica": "área"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um satélite está numa órbita de transferência em torno da Terra com perigeu a \\(7\\,000\\,\\mathrm{km}\\) e apogeu a \\(42\\,000\\,\\mathrm{km}\\) do centro do planeta. Use \\(GM=3{,}986\\times10^{14}\\,\\mathrm{m^3/s^2}\\) e a equação vis-viva, \\(v^2=GM\\left(\\frac2r-\\frac1a\\right)\\). Determine a excentricidade e as velocidades no perigeu e no apogeu.",
+     "r": "\\(a=\\frac{r_p+r_a}{2}=24\\,500\\,\\mathrm{km}\\) e \\(e=\\frac{r_a-r_p}{r_a+r_p}=\\frac{35}{49}\\approx0{,}714\\). No perigeu: \\(v_p=\\sqrt{3{,}986\\times10^{14}\\left(\\frac{2}{7{,}0\\times10^6}-\\frac{1}{2{,}45\\times10^7}\\right)}\\approx9{,}88\\,\\mathrm{km/s}\\). No apogeu, a mesma fórmula com \\(r=4{,}2\\times10^7\\,\\mathrm{m}\\) dá \\(v_a\\approx1{,}647\\,\\mathrm{km/s}\\). Conferência pela segunda lei de Kepler: \\(v_pr_p=v_ar_a\\), e de fato \\(v_p/v_a=6=r_a/r_p\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.714286,
+       9.8801,
+       1.64668
+      ],
+      "u": ";km/s;km/s",
+      "dica": "e; v no perigeu; v no apogeu (km/s)"
+     }
     }
    ],
    "questoes": [
@@ -580,6 +736,87 @@
       ],
       "u": "",
       "dica": "dy/dx"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para \\(f(x,y)=x^2y^3+\\ln(xy)\\), calcule \\(f_x(1,2)\\).",
+     "r": "Com \\(y\\) constante: \\(f_x=2xy^3+\\frac{1}{x}\\) (pois \\(\\ln(xy)=\\ln x+\\ln y\\)). Em \\((1,2)\\): \\(2\\cdot1\\cdot8+1=17\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       17
+      ],
+      "u": "",
+      "dica": "valor de f_x"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para \\(f(x,y)=e^{2x}\\cos y\\), calcule a derivada mista \\(f_{xy}\\) no ponto \\(\\left(0,\\frac\\pi2\\right)\\).",
+     "r": "\\(f_x=2e^{2x}\\cos y\\). Derivando em \\(y\\): \\(f_{xy}=-2e^{2x}\\operatorname{sen}y\\). No ponto: \\(-2\\cdot1\\cdot1=-2\\). Pela ordem inversa dá o mesmo (Schwarz): \\(f_y=-e^{2x}\\operatorname{sen}y\\), \\(f_{yx}=-2e^{2x}\\operatorname{sen}y\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -2
+      ],
+      "u": "",
+      "dica": "valor de f_xy"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Use o plano tangente de \\(f(x,y)=\\sqrt{x^2+y^2}\\) em \\((3,4)\\) para estimar \\(f(3{,}02;\\,3{,}97)\\).",
+     "r": "\\(f(3,4)=5\\), \\(f_x=\\frac{x}{\\sqrt{x^2+y^2}}=\\frac35\\) e \\(f_y=\\frac{y}{\\sqrt{x^2+y^2}}=\\frac45\\). Aproximação linear: \\(f\\approx5+0{,}6\\cdot(0{,}02)+0{,}8\\cdot(-0{,}03)=5+0{,}012-0{,}024=4{,}988\\). O valor exato é \\(4{,}98812\\dots\\), erro na quarta casa.",
+     "gab": {
+      "t": "num",
+      "v": [
+       4.988
+      ],
+      "u": "",
+      "dica": "valor estimado"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Seja \\(z=x^2-y^2\\), com \\(x=s\\cos t\\) e \\(y=s\\operatorname{sen}t\\). Pela regra da cadeia, calcule \\(\\frac{\\partial z}{\\partial s}\\) e \\(\\frac{\\partial z}{\\partial t}\\) em \\(s=2\\), \\(t=\\frac\\pi6\\).",
+     "r": "\\(z_x=2x\\), \\(z_y=-2y\\). Um termo por caminho da árvore: \\[\\frac{\\partial z}{\\partial s}=2x\\cos t-2y\\operatorname{sen}t=2s\\left(\\cos^2t-\\operatorname{sen}^2t\\right)=2s\\cos2t,\\] \\[\\frac{\\partial z}{\\partial t}=2x(-s\\operatorname{sen}t)-2y(s\\cos t)=-2s^2\\operatorname{sen}2t.\\] Em \\(s=2\\), \\(t=\\frac\\pi6\\): \\(\\frac{\\partial z}{\\partial s}=4\\cdot\\frac12=2\\) e \\(\\frac{\\partial z}{\\partial t}=-8\\cdot\\frac{\\sqrt3}{2}=-4\\sqrt3\\approx-6{,}928\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       -6.9282
+      ],
+      "u": "",
+      "dica": "∂z/∂s e ∂z/∂t; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) A potência dissipada num resistor é \\(P=\\frac{V^2}{R}\\). No laboratório mede-se \\(V=12{,}0\\pm0{,}1\\,\\mathrm{V}\\) e \\(R=8{,}0\\pm0{,}2\\,\\Omega\\), com erros independentes. Calcule \\(P\\) e a incerteza \\(\\sigma_P\\), somando em quadratura as contribuições das duas medidas.",
+     "r": "\\(P=\\frac{144}{8}=18\\,\\mathrm{W}\\). Diferencial logarítmica: \\(\\frac{dP}{P}=2\\frac{dV}{V}-\\frac{dR}{R}\\). Em quadratura: \\[\\frac{\\sigma_P}{P}=\\sqrt{\\left(2\\cdot\\frac{0{,}1}{12}\\right)^2+\\left(\\frac{0{,}2}{8}\\right)^2}=\\sqrt{0{,}0167^2+0{,}025^2}\\approx 0{,}03.\\] Então \\(\\sigma_P\\approx 0{,}03\\cdot18\\approx 0{,}54\\,\\mathrm{W}\\), ou seja, \\(P=18{,}0\\pm0{,}5\\,\\mathrm{W}\\). A resistência é a que mais pesa.",
+     "gab": {
+      "t": "num",
+      "v": [
+       18,
+       0.540833
+      ],
+      "u": "W;W",
+      "dica": "P e σ_P em W; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma corda de violão vibra como \\(u(x,t)=A\\operatorname{sen}(kx)\\cos(\\omega t)\\), com \\(k=2{,}5\\,\\mathrm{rad/m}\\). Sabendo que \\(u\\) satisfaz a equação de onda \\(\\frac{\\partial^2u}{\\partial t^2}=v^2\\frac{\\partial^2u}{\\partial x^2}\\) com \\(v=120\\,\\mathrm{m/s}\\), determine \\(\\omega\\) e a frequência \\(f\\) em hertz.",
+     "r": "\\(u_{tt}=-\\omega^2u\\) e \\(u_{xx}=-k^2u\\). Na equação: \\(-\\omega^2u=-v^2k^2u\\), logo \\(\\omega=kv=2{,}5\\cdot120=300\\,\\mathrm{rad/s}\\). Frequência: \\(f=\\frac{\\omega}{2\\pi}\\approx47{,}75\\,\\mathrm{Hz}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       300,
+       47.7465
+      ],
+      "u": "rad/s;Hz",
+      "dica": "ω (rad/s) e f (Hz); sep. por ;"
      }
     }
    ],
@@ -814,6 +1051,89 @@
       "u": "",
       "dica": "volume máximo"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual é a maior taxa de crescimento de \\(f(x,y)=x\\,e^{y}\\) no ponto \\((2,0)\\)?",
+     "r": "\\(\\nabla f=(e^y,\\,x\\,e^y)=(1,2)\\) no ponto. A maior taxa é o módulo do gradiente: \\(|\\nabla f|=\\sqrt{1+4}=\\sqrt5\\approx2{,}236\\), na direção de \\((1,2)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.23607
+      ],
+      "u": "",
+      "dica": "taxa máxima"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Ache o ponto crítico de \\(f(x,y)=x^2+y^2-4x+6y\\).",
+     "r": "\\(f_x=2x-4=0\\Rightarrow x=2\\) e \\(f_y=2y+6=0\\Rightarrow y=-3\\). Ponto crítico: \\((2,-3)\\). Como \\(D=2\\cdot2-0=4\\gt0\\) e \\(f_{xx}\\gt0\\), é mínimo, com \\(f=-13\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       -3
+      ],
+      "u": "",
+      "dica": "x e y; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A função \\(f(x,y)=x^3+y^2-6xy\\) tem dois pontos críticos. Classifique-os e dê o valor de \\(f\\) no mínimo local.",
+     "r": "\\(f_y=2y-6x=0\\Rightarrow y=3x\\). Em \\(f_x=3x^2-6y=0\\): \\(3x^2-18x=0\\), \\(x=0\\) ou \\(x=6\\). Pontos: \\((0,0)\\) e \\((6,18)\\). Hessiana: \\(f_{xx}=6x\\), \\(f_{yy}=2\\), \\(f_{xy}=-6\\), \\(D=12x-36\\). Em \\((0,0)\\), \\(D=-36\\lt0\\): sela. Em \\((6,18)\\), \\(D=36\\gt0\\) e \\(f_{xx}=36\\gt0\\): mínimo local, com \\(f=216+324-648=-108\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -108
+      ],
+      "u": "",
+      "dica": "valor de f no mínimo"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Numa região do plano, o potencial elétrico é \\(V(x,y)=3x^2y-y^3\\) (em volts, com \\(x\\) e \\(y\\) em metros). Calcule o campo \\(\\vec E=-\\nabla V\\) no ponto \\((1,2)\\) e o seu módulo.",
+     "r": "\\(\\nabla V=(6xy,\\ 3x^2-3y^2)=(12,\\,-9)\\) em \\((1,2)\\). Então \\(\\vec E=(-12,\\,9)\\,\\mathrm{V/m}\\) e \\(|\\vec E|=\\sqrt{144+81}=15\\,\\mathrm{V/m}\\). O campo aponta para onde o potencial cai mais depressa.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -12,
+       9,
+       15
+      ],
+      "u": "V/m",
+      "dica": "Ex; Ey; módulo (V/m)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) A resistência à flexão de uma viga de seção retangular é proporcional a \\(S=w\\,h^2\\) (largura \\(w\\), altura \\(h\\)). A viga será serrada de uma tora cilíndrica de \\(30\\,\\mathrm{cm}\\) de diâmetro, de modo que \\(w^2+h^2=900\\) (em cm). Use multiplicadores de Lagrange para achar as dimensões da viga mais resistente.",
+     "r": "\\(\\nabla S=\\lambda\\nabla g\\) com \\(g=w^2+h^2\\): \\(h^2=2\\lambda w\\) e \\(2wh=2\\lambda h\\). Da segunda, \\(\\lambda=w\\) (pois \\(h\\ne0\\)); na primeira, \\(h^2=2w^2\\). Na restrição: \\(3w^2=900\\), \\(w=\\sqrt{300}\\approx17{,}32\\,\\mathrm{cm}\\) e \\(h=w\\sqrt2\\approx24{,}49\\,\\mathrm{cm}\\). É máximo porque \\(S=0\\) nos extremos \\(w=0\\) e \\(w=30\\). A viga ótima é mais alta que larga, na razão \\(\\sqrt2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       17.3205,
+       24.4949
+      ],
+      "u": "cm;cm",
+      "dica": "w e h em cm; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) A temperatura numa chapa circular de raio \\(1\\,\\mathrm{m}\\), \\(x^2+y^2\\le1\\), é \\(T(x,y)=20+x^2+2y^2-x\\) (em °C). Determine a temperatura máxima e a mínima na chapa.",
+     "r": "Interior: \\(T_x=2x-1=0\\) e \\(T_y=4y=0\\) dão \\(\\left(\\frac12,0\\right)\\), com \\(T=20+\\frac14-\\frac12=19{,}75\\). Fronteira: \\(y^2=1-x^2\\), então \\(T=20+x^2+2(1-x^2)-x=22-x^2-x\\), com \\(-1\\le x\\le1\\). Derivando: \\(-2x-1=0\\Rightarrow x=-\\frac12\\), \\(T=22-\\frac14+\\frac12=22{,}25\\). Nas pontas, \\(T(1)=20\\) e \\(T(-1)=22\\). Comparando tudo: máximo \\(22{,}25\\) °C em \\(\\left(-\\frac12,\\pm\\frac{\\sqrt3}{2}\\right)\\) e mínimo \\(19{,}75\\) °C em \\(\\left(\\frac12,0\\right)\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       22.25,
+       19.75
+      ],
+      "u": "°C;°C",
+      "dica": "máxima e mínima em °C; sep. por ;"
+     }
     }
    ],
    "questoes": [
@@ -1046,6 +1366,85 @@
      "gab": {
       "t": "aberta"
      }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\int_0^1\\int_0^2(x+2y)\\,dy\\,dx\\).",
+     "r": "Por dentro: \\(\\int_0^2(x+2y)\\,dy=\\left[xy+y^2\\right]_0^2=2x+4\\). Por fora: \\(\\int_0^1(2x+4)\\,dx=1+4=5\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       5
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule \\(\\iint_D(x^2+y^2)\\,dA\\), com \\(D\\) o disco \\(x^2+y^2\\le4\\).",
+     "r": "Em polares, \\(x^2+y^2=r^2\\) e \\(dA=r\\,dr\\,d\\theta\\): \\(\\int_0^{2\\pi}\\int_0^2r^3\\,dr\\,d\\theta=2\\pi\\cdot\\frac{16}{4}=8\\pi\\approx25{,}13\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       25.1327
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\iint_D(x+y)\\,dA\\), em que \\(D\\) é a região entre a parábola \\(y=x^2\\) e a reta \\(y=2x\\).",
+     "r": "As curvas se cruzam em \\(x=0\\) e \\(x=2\\), e a reta fica por cima. \\[\\int_0^2\\int_{x^2}^{2x}(x+y)\\,dy\\,dx=\\int_0^2\\left[x(2x-x^2)+\\frac{4x^2-x^4}{2}\\right]dx=\\int_0^2\\left(4x^2-x^3-\\frac{x^4}{2}\\right)dx.\\] Resultado: \\(\\frac{32}{3}-4-\\frac{16}{5}=\\frac{52}{15}\\approx3{,}467\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3.46667
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma placa triangular de vértices \\((0,0)\\), \\((2,0)\\) e \\((0,2)\\) (em metros) tem densidade superficial \\(\\sigma(x,y)=x\\,\\mathrm{kg/m^2}\\). Ache as coordenadas do centro de massa.",
+     "r": "Região: \\(0\\le x\\le2\\), \\(0\\le y\\le2-x\\). Massa: \\(M=\\int_0^2x(2-x)\\,dx=4-\\frac83=\\frac43\\,\\mathrm{kg}\\). \\(\\iint x\\,\\sigma\\,dA=\\int_0^2x^2(2-x)\\,dx=\\frac{16}{3}-4=\\frac43\\), logo \\(\\bar x=1\\,\\mathrm{m}\\). \\(\\iint y\\,\\sigma\\,dA=\\int_0^2x\\,\\frac{(2-x)^2}{2}\\,dx=\\frac12\\left(8-\\frac{32}{3}+4\\right)=\\frac23\\), logo \\(\\bar y=\\frac{2/3}{4/3}=0{,}5\\,\\mathrm{m}\\). O centro de massa fica deslocado para o lado mais denso.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1,
+       0.5
+      ],
+      "u": "m",
+      "dica": "x e y do centro de massa, em m; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um disco galáctico tem densidade superficial \\(\\Sigma(r)=\\Sigma_0e^{-r/h}\\), em que \\(h\\) é o comprimento de escala. Que fração da massa total do disco está dentro do raio \\(r=2h\\)?",
+     "r": "Massa dentro de \\(R\\): \\(M(R)=2\\pi\\Sigma_0\\int_0^Rr\\,e^{-r/h}\\,dr\\). Por partes, \\(\\int_0^Rr\\,e^{-r/h}\\,dr=h^2\\left[1-\\left(1+\\frac Rh\\right)e^{-R/h}\\right]\\). Com \\(R\\to\\infty\\), \\(M_{\\text{total}}=2\\pi\\Sigma_0h^2\\). A fração é \\[\\frac{M(2h)}{M_{\\text{total}}}=1-3e^{-2}\\approx0{,}594.\\] Cerca de 59% da massa está dentro de dois comprimentos de escala.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.593994
+      ],
+      "u": "",
+      "dica": "fração entre 0 e 1"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma placa retangular homogênea de massa \\(2{,}0\\,\\mathrm{kg}\\) ocupa \\(0\\le x\\le0{,}30\\,\\mathrm{m}\\), \\(0\\le y\\le0{,}40\\,\\mathrm{m}\\). Calcule, por integral dupla, o momento de inércia em relação ao eixo perpendicular à placa que passa pelo vértice na origem.",
+     "r": "Densidade \\(\\sigma=\\frac{M}{ab}\\) e distância ao eixo \\(d^2=x^2+y^2\\): \\[I=\\sigma\\int_0^a\\int_0^b(x^2+y^2)\\,dy\\,dx=\\sigma\\left(\\frac{a^3b}{3}+\\frac{ab^3}{3}\\right)=\\frac{M(a^2+b^2)}{3}.\\] Com os números: \\(I=\\frac{2{,}0\\cdot(0{,}09+0{,}16)}{3}\\approx0{,}1667\\,\\mathrm{kg\\,m^2}\\). Confere com eixos paralelos: \\(\\frac{M(a^2+b^2)}{12}+M\\,\\frac{a^2+b^2}{4}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.166667
+      ],
+      "u": "kg·m²",
+      "dica": "I em kg·m²"
+     }
     }
    ],
    "questoes": [
@@ -1270,6 +1669,87 @@
      "r": "\\(M=\\int_0^R\\delta_0(1-\\rho/R)\\,4\\pi\\rho^2\\,d\\rho=4\\pi\\delta_0\\left(\\frac{R^3}{3}-\\frac{R^3}{4}\\right)=\\frac{\\pi\\delta_0R^3}{3}\\). Densidade média: \\(\\frac{M}{\\frac43\\pi R^3}=\\frac{\\delta_0}{4}\\).",
      "gab": {
       "t": "aberta"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Calcule o módulo do jacobiano \\(\\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right|\\) da transformação \\(x=2u+v\\), \\(y=u-3v\\).",
+     "r": "\\(J=x_uy_v-x_vy_u=2\\cdot(-3)-1\\cdot1=-7\\). Na integral entra o módulo: \\(|J|=7\\). Toda área no plano \\(uv\\) é multiplicada por 7.",
+     "gab": {
+      "t": "num",
+      "v": [
+       7
+      ],
+      "u": "",
+      "dica": "valor de |J|"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um ponto tem coordenadas esféricas \\((\\rho,\\varphi,\\theta)=\\left(2,\\frac\\pi3,\\frac\\pi2\\right)\\), com \\(\\varphi\\) medido a partir do eixo \\(z\\). Quais são as coordenadas cartesianas?",
+     "r": "\\(x=\\rho\\operatorname{sen}\\varphi\\cos\\theta=2\\cdot\\frac{\\sqrt3}{2}\\cdot0=0\\), \\(y=\\rho\\operatorname{sen}\\varphi\\operatorname{sen}\\theta=2\\cdot\\frac{\\sqrt3}{2}\\cdot1=\\sqrt3\\approx1{,}732\\) e \\(z=\\rho\\cos\\varphi=2\\cdot\\frac12=1\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       0,
+       1.73205,
+       1
+      ],
+      "u": "",
+      "dica": "x; y; z"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule o volume da parte da esfera \\(x^2+y^2+z^2\\le4\\) que fica dentro do cilindro \\(x^2+y^2\\le1\\).",
+     "r": "Em cilíndricas, \\(0\\le r\\le1\\) e \\(-\\sqrt{4-r^2}\\le z\\le\\sqrt{4-r^2}\\): \\[V=\\int_0^{2\\pi}\\int_0^12\\sqrt{4-r^2}\\,r\\,dr\\,d\\theta=4\\pi\\left[-\\frac13(4-r^2)^{3/2}\\right]_0^1=\\frac{4\\pi}{3}\\left(8-3\\sqrt3\\right)\\approx11{,}74.\\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       11.7447
+      ],
+      "u": "",
+      "dica": "volume"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\iint_R(2x-y)(x+y)^2\\,dA\\), em que \\(R\\) é o paralelogramo limitado pelas retas \\(y=2x\\), \\(y=2x-4\\), \\(y=-x\\) e \\(y=-x+3\\).",
+     "r": "As retas sugerem \\(u=2x-y\\) (de 0 a 4) e \\(v=x+y\\) (de 0 a 3). É mais fácil o jacobiano inverso: \\(\\frac{\\partial(u,v)}{\\partial(x,y)}=2\\cdot1-(-1)\\cdot1=3\\), logo \\(\\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right|=\\frac13\\). \\[\\iint_R=\\frac13\\int_0^4u\\,du\\int_0^3v^2\\,dv=\\frac13\\cdot8\\cdot9=24.\\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       24
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Um modelo de planeta de raio \\(R\\) tem duas camadas homogêneas: um núcleo de raio \\(R/2\\) e densidade \\(3\\delta\\), e um manto de densidade \\(\\delta\\). Calcule o fator \\(k=\\frac{I}{MR^2}\\) do momento de inércia em relação a um diâmetro. (Dica: uma esfera homogênea de densidade \\(\\delta\\) e raio \\(a\\) tem \\(M=\\frac43\\pi\\delta a^3\\) e \\(I=\\frac{8}{15}\\pi\\delta a^5\\).)",
+     "r": "O planeta é uma esfera de raio \\(R\\) e densidade \\(\\delta\\) mais uma esfera de raio \\(R/2\\) com o excesso de densidade \\(2\\delta\\). \\[M=\\frac43\\pi\\delta R^3\\left(1+\\frac28\\right)=\\frac43\\pi\\delta R^3\\cdot\\frac54,\\qquad I=\\frac{8}{15}\\pi\\delta R^5\\left(1+\\frac{2}{32}\\right)=\\frac{8}{15}\\pi\\delta R^5\\cdot\\frac{17}{16}.\\] Então \\(k=\\frac{\\frac{8}{15}\\cdot\\frac{17}{16}}{\\frac43\\cdot\\frac54}=\\frac{17}{50}=0{,}34\\). Menor que os \\(0{,}4\\) da esfera homogênea, porque a massa está mais concentrada no centro, e próximo dos \\(0{,}33\\) da Terra.",
+     "gab": {
+      "t": "num",
+      "v": [
+       0.34
+      ],
+      "u": "",
+      "dica": "k = I/(MR²)"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma semiesfera maciça, \\(x^2+y^2+z^2\\le4\\) com \\(z\\ge0\\) (em metros), tem densidade \\(\\delta=3z\\,\\mathrm{kg/m^3}\\). Calcule a massa e a altura \\(\\bar z\\) do centro de massa.",
+     "r": "Em esféricas, \\(z=\\rho\\cos\\varphi\\), \\(0\\le\\rho\\le2\\), \\(0\\le\\varphi\\le\\frac\\pi2\\). \\[M=\\int_0^{2\\pi}\\int_0^{\\pi/2}\\int_0^23\\rho\\cos\\varphi\\,\\rho^2\\operatorname{sen}\\varphi\\,d\\rho\\,d\\varphi\\,d\\theta=3\\cdot2\\pi\\cdot\\frac12\\cdot\\frac{2^4}{4}=12\\pi\\approx37{,}7\\,\\mathrm{kg}.\\] \\[\\iiint z\\,\\delta\\,dV=3\\cdot2\\pi\\int_0^{\\pi/2}\\cos^2\\varphi\\operatorname{sen}\\varphi\\,d\\varphi\\int_0^2\\rho^4\\,d\\rho=6\\pi\\cdot\\frac13\\cdot\\frac{32}{5}=\\frac{64\\pi}{5}.\\] Então \\(\\bar z=\\frac{64\\pi/5}{12\\pi}=\\frac{16}{15}\\approx1{,}067\\,\\mathrm{m}\\), acima dos \\(\\frac38R=0{,}75\\,\\mathrm{m}\\) do caso homogêneo, pois a densidade cresce com a altura.",
+     "gab": {
+      "t": "num",
+      "v": [
+       37.6991,
+       1.06667
+      ],
+      "u": "kg;m",
+      "dica": "massa (kg) e altura do CM (m); sep. por ;"
      }
     }
    ],
@@ -1503,6 +1983,84 @@
       ],
       "u": "",
       "dica": "área"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma força constante \\(\\vec F=(3,-2)\\,\\mathrm{N}\\) age sobre uma partícula que vai em linha reta de \\((1,1)\\) a \\((4,5)\\) (em metros). Qual é o trabalho?",
+     "r": "Com força constante e caminho reto, \\(W=\\vec F\\cdot\\Delta\\vec r\\). \\(\\Delta\\vec r=(3,4)\\), então \\(W=3\\cdot3+(-2)\\cdot4=1\\,\\mathrm{J}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1
+      ],
+      "u": "J",
+      "dica": "trabalho em J"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para que valor de \\(a\\) o campo \\(\\vec F=(2x+ay,\\ 3x+2y)\\) é conservativo em \\(\\mathbb{R}^2\\)?",
+     "r": "A condição é \\(\\frac{\\partial Q}{\\partial x}=\\frac{\\partial P}{\\partial y}\\): \\(3=a\\). Com \\(a=3\\), um potencial é \\(\\phi=x^2+3xy+y^2\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3
+      ],
+      "u": "",
+      "dica": "valor de a"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule \\(\\int_C\\vec F\\cdot d\\vec r\\) para \\(\\vec F=(-y,\\,x)\\) ao longo da parábola \\(y=x^2\\), de \\((0,0)\\) a \\((2,4)\\).",
+     "r": "Parametrize com \\(\\vec r(t)=(t,\\,t^2)\\), \\(0\\le t\\le2\\): \\(\\vec r\\,'=(1,\\,2t)\\) e \\(\\vec F=(-t^2,\\,t)\\). \\(\\vec F\\cdot\\vec r\\,'=-t^2+2t^2=t^2\\). \\(\\int_0^2t^2\\,dt=\\frac83\\approx2{,}667\\). O campo não é conservativo (\\(Q_x-P_y=2\\)), então o valor depende do caminho.",
+     "gab": {
+      "t": "num",
+      "v": [
+       2.66667
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Calcule o fluxo de \\(\\vec F=(x,\\,2y,\\,3z)\\) através da parte do plano \\(x+y+z=1\\) que fica no primeiro octante, com a normal apontando para cima.",
+     "r": "A superfície é o gráfico de \\(z=1-x-y\\) sobre o triângulo \\(D\\): \\(x\\ge0\\), \\(y\\ge0\\), \\(x+y\\le1\\). Para um gráfico com normal para cima, \\(\\vec n\\,dS=(-z_x,-z_y,1)\\,dA=(1,1,1)\\,dA\\). \\[\\Phi=\\iint_D\\left[x+2y+3(1-x-y)\\right]dA=\\iint_D(3-2x-y)\\,dA=3\\cdot\\frac12-2\\cdot\\frac16-\\frac16=1,\\] usando área de \\(D=\\frac12\\) e \\(\\iint_Dx\\,dA=\\iint_Dy\\,dA=\\frac16\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1
+      ],
+      "u": "",
+      "dica": "fluxo"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma cúpula tem a forma da semiesfera \\(x^2+y^2+z^2=100\\), \\(z\\ge0\\) (em metros). O revestimento é mais espesso no alto, com densidade superficial \\(\\sigma=5\\left(1+\\frac{z}{10}\\right)\\,\\mathrm{kg/m^2}\\). Calcule a massa do revestimento.",
+     "r": "Parametrize a esfera de raio \\(R=10\\) por \\((\\varphi,\\theta)\\): \\(dS=R^2\\operatorname{sen}\\varphi\\,d\\varphi\\,d\\theta\\) e \\(z=R\\cos\\varphi\\), com \\(0\\le\\varphi\\le\\frac\\pi2\\). \\[M=\\iint_S\\sigma\\,dS=5R^2\\int_0^{2\\pi}\\int_0^{\\pi/2}(1+\\cos\\varphi)\\operatorname{sen}\\varphi\\,d\\varphi\\,d\\theta=5\\cdot100\\cdot2\\pi\\left(1+\\frac12\\right)=1500\\pi.\\] \\(M\\approx4712\\,\\mathrm{kg}\\). Com densidade uniforme de \\(5\\,\\mathrm{kg/m^2}\\) seriam \\(1000\\pi\\approx3142\\,\\mathrm{kg}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       4712.39
+      ],
+      "u": "kg",
+      "dica": "massa em kg"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma partícula percorre duas voltas da hélice \\(\\vec r(t)=\\left(\\cos t,\\ \\operatorname{sen}t,\\ \\frac{t}{2\\pi}\\right)\\), \\(0\\le t\\le4\\pi\\), sob a força \\(\\vec F=(-y,\\,x,\\,z)\\) (unidades do SI). Calcule o trabalho de \\(\\vec F\\).",
+     "r": "\\(\\vec r\\,'=\\left(-\\operatorname{sen}t,\\ \\cos t,\\ \\frac{1}{2\\pi}\\right)\\) e, sobre a curva, \\(\\vec F=\\left(-\\operatorname{sen}t,\\ \\cos t,\\ \\frac{t}{2\\pi}\\right)\\). \\[\\vec F\\cdot\\vec r\\,'=\\operatorname{sen}^2t+\\cos^2t+\\frac{t}{4\\pi^2}=1+\\frac{t}{4\\pi^2}.\\] \\[W=\\int_0^{4\\pi}\\left(1+\\frac{t}{4\\pi^2}\\right)dt=4\\pi+\\frac{16\\pi^2}{8\\pi^2}=4\\pi+2\\approx14{,}57\\,\\mathrm{J}.\\] Leitura: a parte \\((0,0,z)\\) é conservativa (potencial \\(\\frac{z^2}{2}\\)) e contribui com \\(\\frac{2^2}{2}=2\\); a parte \\((-y,x,0)\\) gira com a partícula e contribui com \\(2\\pi\\) por volta.",
+     "gab": {
+      "t": "num",
+      "v": [
+       14.5664
+      ],
+      "u": "J",
+      "dica": "trabalho em J"
      }
     }
    ],
@@ -1739,6 +2297,84 @@
       ],
       "u": "",
       "dica": "trabalho"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para o campo plano \\(\\vec F=(x^2y,\\ xy^3)\\), calcule \\(\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\) (a componente \\(z\\) do rotacional) no ponto \\((1,2)\\).",
+     "r": "\\(Q_x=y^3\\) e \\(P_y=x^2\\). No ponto \\((1,2)\\): \\(8-1=7\\). Como não é zero, o campo não é conservativo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       7
+      ],
+      "u": "",
+      "dica": "valor"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Use o teorema de Gauss para calcular o fluxo de \\(\\vec F=(2x,\\,3y,\\,-z)\\) para fora da esfera \\(x^2+y^2+z^2=1\\).",
+     "r": "\\(\\nabla\\cdot\\vec F=2+3-1=4\\), constante. Fluxo \\(=4\\cdot\\text{volume}=4\\cdot\\frac43\\pi=\\frac{16\\pi}{3}\\approx16{,}76\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       16.7552
+      ],
+      "u": "",
+      "dica": "fluxo"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Use o teorema de Green para calcular \\(\\oint_Cxy\\,dx+(x^2+2x)\\,dy\\), em que \\(C\\) é o triângulo de vértices \\((0,0)\\), \\((2,0)\\) e \\((0,3)\\), percorrido no sentido anti-horário.",
+     "r": "\\(Q_x-P_y=(2x+2)-x=x+2\\). O triângulo tem área \\(3\\) e centroide com \\(\\bar x=\\frac23\\), então \\(\\iint_Dx\\,dA=\\bar x\\cdot\\text{área}=2\\). \\[\\oint_C=\\iint_D(x+2)\\,dA=2+2\\cdot3=8.\\] Pela borda dá o mesmo: só a hipotenusa contribui, pois nos catetos o integrando se anula.",
+     "gab": {
+      "t": "num",
+      "v": [
+       8
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "A astroide é a curva \\(x=\\cos^3t\\), \\(y=\\operatorname{sen}^3t\\), \\(0\\le t\\le2\\pi\\). Use a fórmula de área que vem de Green, \\(A=\\frac12\\oint x\\,dy-y\\,dx\\), para calcular a área que ela delimita.",
+     "r": "\\(dx=-3\\cos^2t\\operatorname{sen}t\\,dt\\) e \\(dy=3\\operatorname{sen}^2t\\cos t\\,dt\\). \\[x\\,dy-y\\,dx=3\\cos^4t\\operatorname{sen}^2t+3\\operatorname{sen}^4t\\cos^2t=3\\operatorname{sen}^2t\\cos^2t=\\frac34\\operatorname{sen}^22t.\\] \\[A=\\frac12\\int_0^{2\\pi}\\frac34\\operatorname{sen}^22t\\,dt=\\frac38\\cdot\\pi=\\frac{3\\pi}{8}\\approx1{,}178.\\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.1781
+      ],
+      "u": "",
+      "dica": "área"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Seja \\(C\\) a curva em que o plano \\(x+2y+z=4\\) corta o cilindro \\(x^2+y^2=4\\), orientada no sentido anti-horário quando vista de cima. Use o teorema de Stokes para calcular \\(\\oint_C\\vec F\\cdot d\\vec r\\), com \\(\\vec F=(2z,\\,3x,\\,y)\\).",
+     "r": "\\(\\nabla\\times\\vec F=\\left(\\frac{\\partial y}{\\partial y}-\\frac{\\partial(3x)}{\\partial z},\\ \\frac{\\partial(2z)}{\\partial z}-\\frac{\\partial y}{\\partial x},\\ \\frac{\\partial(3x)}{\\partial x}-\\frac{\\partial(2z)}{\\partial y}\\right)=(1,2,3)\\). Tome \\(S\\) como a parte do plano \\(z=4-x-2y\\) sobre o disco \\(D\\): \\(x^2+y^2\\le4\\). Normal para cima (compatível com o sentido anti-horário): \\(\\vec n\\,dS=(1,2,1)\\,dA\\). \\[\\oint_C\\vec F\\cdot d\\vec r=\\iint_D(1,2,3)\\cdot(1,2,1)\\,dA=8\\cdot\\pi\\cdot2^2=32\\pi\\approx100{,}5.\\]",
+     "gab": {
+      "t": "num",
+      "v": [
+       100.531
+      ],
+      "u": "",
+      "dica": "valor da integral"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo prova) Uma esfera isolante de raio \\(R=10\\,\\mathrm{cm}\\) tem densidade de carga \\(\\rho(r)=\\rho_0\\frac{r}{R}\\), com \\(\\rho_0=2{,}0\\,\\mathrm{\\mu C/m^3}\\). Use a lei de Gauss, \\(\\oiint\\vec E\\cdot\\vec n\\,dS=\\frac{Q_{\\text{int}}}{\\varepsilon_0}\\) com \\(\\varepsilon_0=8{,}854\\times10^{-12}\\,\\mathrm{F/m}\\), para achar o módulo do campo elétrico em \\(r=5\\,\\mathrm{cm}\\).",
+     "r": "Carga dentro do raio \\(r\\), somando cascas: \\(Q_{\\text{int}}=\\int_0^r\\rho_0\\frac{s}{R}\\,4\\pi s^2\\,ds=\\frac{\\pi\\rho_0r^4}{R}\\). Por simetria, \\(\\vec E\\) é radial e constante na esfera de raio \\(r\\): \\(E\\cdot4\\pi r^2=\\frac{\\pi\\rho_0r^4}{\\varepsilon_0R}\\), logo \\[E=\\frac{\\rho_0r^2}{4\\varepsilon_0R}=\\frac{2{,}0\\times10^{-6}\\cdot(0{,}05)^2}{4\\cdot8{,}854\\times10^{-12}\\cdot0{,}10}\\approx1412\\,\\mathrm{V/m}.\\] O campo cresce com \\(r^2\\) dentro da esfera, e não linearmente como no caso homogêneo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1411.79
+      ],
+      "u": "V/m",
+      "dica": "E em V/m"
      }
     }
    ],
