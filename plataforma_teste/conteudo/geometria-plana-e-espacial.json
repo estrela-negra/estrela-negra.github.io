@@ -6697,6 +6697,698 @@
      "com": "Em unidades de \\(\\pi r^3\\): cone \\(\\frac{\\sqrt{3}}{3} \\approx 0{,}58\\), esfera \\(\\frac{4}{3}\\), cilindro 2."
     }
    ]
+  },
+  {
+   "id": 198,
+   "t": "Ângulos na circunferência, tangentes e potência de ponto",
+   "min": 28,
+   "intro": "Por que um jogador que anda sobre certo arco do campo vê o gol sempre com a mesma abertura? Quanto mede a tangente traçada de um ponto até um círculo? As respostas saem de três ideias sobre a circunferência: o ângulo inscrito vale metade do central, a tangente é perpendicular ao raio, e o produto dos segmentos de qualquer reta que passa por um ponto é sempre o mesmo.",
+   "secoes": [
+    {
+     "h": "Do campo de futebol ao ângulo inscrito",
+     "p": [
+      "Um atacante corre pela lateral do campo em direção à linha de fundo. De cada ponto do caminho ele enxerga o gol sob um certo ângulo, formado pelas duas linhas que saem dos olhos dele e chegam às traves. De muito longe, esse ângulo é pequeno. Colado na linha de fundo, ele quase se fecha de novo. Existe, porém, uma curva sobre a qual o ângulo não muda: se o jogador andar por um arco de circunferência que passa pelas duas traves, verá o gol sempre com a mesma abertura. Este conteúdo explica por quê.",
+      "Antes, os nomes. <b>Corda</b> é o segmento que liga dois pontos da circunferência, e a maior corda é o diâmetro. <b>Arco</b> é o pedaço da circunferência entre dois pontos. O <b>ângulo central</b> tem o vértice no centro, e a medida de um arco, em graus, é por definição a do ângulo central que o enxerga. O <b>ângulo inscrito</b> tem o vértice sobre a circunferência e os dois lados sobre cordas.",
+      "A regra que organiza tudo: <b>o ângulo inscrito mede metade do ângulo central que enxerga o mesmo arco</b>. A prova cabe em três linhas. Tome o inscrito \\(A\\hat{V}B\\) com o lado \\(VB\\) passando pelo centro \\(O\\). O triângulo \\(AOV\\) é isósceles, porque \\(OA = OV = r\\), então os ângulos em \\(A\\) e em \\(V\\) são iguais a \\(\\alpha\\). O ângulo \\(A\\hat{O}B\\) é externo a esse triângulo e vale a soma dos dois internos não adjacentes: \\(2\\alpha\\). Quando nenhum lado passa pelo centro, trace o diâmetro por \\(V\\) e some ou subtraia dois ângulos do caso anterior."
+     ]
+    },
+    {
+     "h": "Central, inscrito e de segmento",
+     "p": [
+      "Três consequências saem de graça. Primeira: todos os ângulos inscritos que enxergam o mesmo arco são iguais, porque todos valem metade do mesmo central. Segunda: se o arco é uma semicircunferência, o central mede \\(180^\\circ\\) e o inscrito mede \\(90^\\circ\\). Por isso todo triângulo inscrito que tem um diâmetro como lado é retângulo, com o diâmetro na hipotenusa. Terceira: num triângulo inscrito qualquer, cada ângulo vale metade do arco oposto. Um arco de \\(80^\\circ\\) é visto do centro sob \\(80^\\circ\\) e de qualquer ponto do resto da circunferência sob \\(40^\\circ\\).",
+      "O <b>ângulo de segmento</b> tem o vértice na circunferência, um lado sobre uma corda e o outro sobre a reta tangente naquele ponto. Ele também mede metade do arco que fica entre os seus lados. Pense nele como o caso limite do inscrito: deslize um dos pontos ao longo da circunferência até encostar no vértice, e a corda vira tangente. Se uma corda determina um arco de \\(120^\\circ\\), ela faz \\(60^\\circ\\) com a tangente traçada em uma das suas extremidades, a mesma medida de um ângulo inscrito que enxerga esse arco.",
+      "Quando o vértice sai da circunferência, a conta muda um pouco. Se duas cordas se cruzam <i>dentro</i> do círculo, o ângulo entre elas é a <b>média</b> dos dois arcos que ele e o seu oposto pelo vértice enxergam. Se duas secantes partem de um ponto <i>fora</i>, o ângulo é a <b>metade da diferença</b> dos arcos. Com arcos de \\(100^\\circ\\) e \\(40^\\circ\\), o ângulo interior mede \\(70^\\circ\\) e o exterior mede \\(30^\\circ\\)."
+     ]
+    },
+    {
+     "h": "Arco capaz e quadrilátero inscritível",
+     "p": [
+      "Agora dá para responder à pergunta do atacante. Fixe um segmento \\(AB\\) e um ângulo \\(\\alpha\\). Os pontos de um mesmo lado de \\(AB\\) que enxergam o segmento sob o ângulo \\(\\alpha\\) formam um arco de circunferência com extremidades em \\(A\\) e \\(B\\), chamado <b>arco capaz</b> de \\(\\alpha\\) sobre \\(AB\\). Sobre ele o ângulo é sempre \\(\\alpha\\); dentro dele, é maior; fora, é menor. Como o central correspondente mede \\(2\\alpha\\), o raio sai de \\(AB = 2R\\operatorname{sen}\\alpha\\). O gol oficial tem 7,32 m de largura: quem vê o gol sob \\(30^\\circ\\) está sobre um arco de raio \\(R = \\frac{7{,}32}{2\\cdot 0{,}5} = 7{,}32\\,\\mathrm{m}\\). O arco capaz de \\(90^\\circ\\) é a semicircunferência de diâmetro \\(AB\\).",
+      "Um quadrilátero é <b>inscritível</b> quando os quatro vértices cabem numa mesma circunferência. Nesse caso, os ângulos \\(\\hat{A}\\) e \\(\\hat{C}\\) são inscritos e enxergam arcos que, juntos, completam a volta inteira. A soma deles é metade de \\(360^\\circ\\): \\(\\hat{A} + \\hat{C} = 180^\\circ\\), e do mesmo modo \\(\\hat{B} + \\hat{D} = 180^\\circ\\). A recíproca também vale, e é o teste que a prova pede: <b>ângulos opostos suplementares, quadrilátero inscritível</b>.",
+      "Pelo teste, todo retângulo e todo trapézio isósceles são inscritíveis. Um losango que não é quadrado e um paralelogramo que não é retângulo não são, porque seus ângulos opostos são iguais e diferentes de \\(90^\\circ\\). Outro atalho: num quadrilátero inscrito, cada ângulo externo é igual ao ângulo interno do vértice oposto, pois os dois são suplementos do mesmo ângulo."
+     ]
+    },
+    {
+     "h": "Retas tangentes e segmentos tangentes",
+     "p": [
+      "Uma reta e uma circunferência de raio \\(r\\) têm três posições possíveis, decididas pela distância \\(d\\) do centro à reta: exterior (\\(d > r\\), nenhum ponto comum), <b>tangente</b> (\\(d = r\\), um ponto) ou secante (\\(d < r\\), dois pontos). Na tangente, o ponto de contato é o ponto da reta mais próximo do centro, e a menor distância de um ponto a uma reta é sempre a perpendicular. Daí a propriedade mais usada do capítulo: <b>a tangente é perpendicular ao raio no ponto de tangência</b>.",
+      "De um ponto \\(P\\) fora do círculo saem duas tangentes, que tocam a circunferência em \\(A\\) e \\(B\\). Os triângulos \\(OAP\\) e \\(OBP\\) são retângulos, têm a hipotenusa \\(OP\\) em comum e um cateto igual ao raio. Logo são congruentes e \\(PA = PB\\): <b>os dois segmentos tangentes traçados do mesmo ponto têm a mesma medida</b>, e \\(OP\\) é bissetriz do ângulo entre eles. Por Pitágoras, \\(PA^2 = d^2 - r^2\\), em que \\(d = OP\\). Com \\(d = 25\\) e \\(r = 7\\), \\(PA = \\sqrt{625 - 49} = 24\\).",
+      "Essa igualdade resolve as figuras <b>circunscritas</b>. Num triângulo com um círculo inscrito, cada vértice emite dois segmentos tangentes iguais. Chamando-os de \\(x\\), \\(y\\) e \\(z\\), os lados são \\(x + y\\), \\(y + z\\) e \\(z + x\\), e um sistema simples dá cada pedaço: o segmento que sai de um vértice vale o semiperímetro menos o lado oposto. No triângulo retângulo de catetos \\(b\\) e \\(c\\) e hipotenusa \\(a\\), isso leva a \\(r = \\frac{b + c - a}{2}\\): no triângulo 5, 12, 13 o raio é 2. Quando duas circunferências de raios \\(R\\) e \\(r\\) se tocam por fora, o trecho da tangente comum entre os pontos de contato é cateto de um triângulo de hipotenusa \\(R + r\\) e outro cateto \\(R - r\\)."
+     ]
+    },
+    {
+     "h": "Potência de ponto: cordas, secantes e tangente",
+     "p": [
+      "Escolha um ponto \\(P\\) e trace por ele qualquer reta que corte a circunferência em \\(A\\) e \\(B\\). O produto \\(PA\\cdot PB\\) é sempre o mesmo, não importa a reta. Esse número é a <b>potência do ponto</b> \\(P\\). Com \\(P\\) dentro do círculo, a frase vira a relação das cordas: se \\(AB\\) e \\(CD\\) se cruzam em \\(P\\), então \\(PA\\cdot PB = PC\\cdot PD\\). A razão é uma semelhança. Os ângulos \\(P\\hat{A}C\\) e \\(P\\hat{D}B\\) são inscritos no mesmo arco \\(BC\\), e os ângulos em \\(P\\) são opostos pelo vértice. Os triângulos \\(PAC\\) e \\(PDB\\) são semelhantes, logo \\(\\frac{PA}{PD} = \\frac{PC}{PB}\\). Se uma corda é dividida em 2 e 6, a outra pode ser dividida em 3 e 4.",
+      "Com \\(P\\) fora do círculo, vale a mesma conta para duas secantes, \\(PA\\cdot PB = PC\\cdot PD\\), com um cuidado: as duas medidas partem <b>de \\(P\\)</b>. \\(PA\\) é a parte externa e \\(PB\\) é o segmento inteiro, parte externa mais corda. Quando uma das secantes gira até virar tangente, os pontos \\(C\\) e \\(D\\) se juntam em \\(T\\) e a relação fica \\(PT^2 = PA\\cdot PB\\). Se a parte externa mede 4 e a corda mede 5, então \\(PB = 9\\) e \\(PT = \\sqrt{4\\cdot 9} = 6\\).",
+      "Quanto vale a potência? Use a secante que passa pelo centro. Para \\(P\\) externo, a uma distância \\(d\\) do centro, ela dá \\((d - r)(d + r) = d^2 - r^2\\), o mesmo \\(PT^2\\) que Pitágoras forneceu na seção anterior. Para \\(P\\) interno, dá \\((r - d)(r + d) = r^2 - d^2\\). Num círculo de raio 5, um ponto a 3 do centro tem potência 16: toda corda que passa por ele é dividida em dois pedaços de produto 16, e a menor delas, perpendicular ao raio que passa por \\(P\\), mede \\(4 + 4 = 8\\)."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, o assunto aparece em contexto: campo de visão de câmera, fotógrafo ou jogador (arco capaz), peças e canos que se encostam (tangência), praças e canteiros com círculos inscritos. Os vestibulares tradicionais cobram a figura direta: achar um ângulo entre cordas, testar se um quadrilátero é inscritível, calcular um segmento com cordas, secantes e tangente.",
+      "As pegadinhas se repetem. Esquecer a metade e dar ao inscrito a medida do arco. Somar \\(180^\\circ\\) em ângulos vizinhos do quadrilátero inscrito, quando a regra vale para os opostos. Multiplicar a parte externa pela corda na secante, quando o certo é a parte externa pelo segmento inteiro. Colocar o segmento tangente como hipotenusa, quando a hipotenusa é a distância do ponto ao centro. Um hábito que evita erro: antes de qualquer conta, marque na figura o centro, os raios até os pontos de tangência com seus ângulos retos, e escreva ao lado de cada ângulo o arco que ele enxerga.",
+      "<b>Resumo para revisar</b>: ângulo central mede o arco; ângulo inscrito e ângulo de segmento medem metade do arco. Inscritos no mesmo arco são iguais; inscrito numa semicircunferência mede \\(90^\\circ\\). Vértice interior: média dos arcos; vértice exterior: metade da diferença. Arco capaz: pontos que veem \\(AB\\) sob o mesmo ângulo, com \\(AB = 2R\\operatorname{sen}\\alpha\\). Quadrilátero inscritível: ângulos opostos somam \\(180^\\circ\\). Tangente é perpendicular ao raio; segmentos tangentes do mesmo ponto são iguais, com \\(PT^2 = d^2 - r^2\\). Círculo inscrito no triângulo retângulo: \\(r = \\frac{b + c - a}{2}\\). Potência de ponto: \\(PA\\cdot PB = PC\\cdot PD\\) para cordas e secantes, medindo a partir de \\(P\\), e \\(PT^2 = PA\\cdot PB\\) para tangente e secante."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[A\\hat{V}B=\\frac{A\\hat{O}B}{2}=\\frac{\\overset{\\frown}{AB}}{2}\\]",
+     "d": "ângulo inscrito (e ângulo de segmento): metade do arco que ele enxerga, isto é, metade do central"
+    },
+    {
+     "f": "\\[\\hat{A}+\\hat{C}=\\hat{B}+\\hat{D}=180^\\circ\\]",
+     "d": "quadrilátero \\(ABCD\\) inscritível: ângulos opostos suplementares (vale a recíproca)"
+    },
+    {
+     "f": "\\[PA=PB,\\qquad PA^2=d^2-r^2\\]",
+     "d": "segmentos tangentes traçados de \\(P\\), a uma distância \\(d\\) do centro de um círculo de raio \\(r\\)"
+    },
+    {
+     "f": "\\[PA\\cdot PB=PC\\cdot PD\\]",
+     "d": "potência de ponto: duas cordas que se cruzam em \\(P\\) ou duas secantes que partem de \\(P\\)"
+    },
+    {
+     "f": "\\[PT^2=PA\\cdot PB\\]",
+     "d": "tangente \\(PT\\) e secante \\(PAB\\) traçadas do mesmo ponto externo \\(P\\)"
+    }
+   ],
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 320\" font-family=\"Space Grotesk, sans-serif\"><circle cx=\"160\" cy=\"150\" r=\"108\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><path d=\"M77.3 219.4 A108 108 0 0 0 242.7 219.4\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3\"/><line x1=\"160\" y1=\"150\" x2=\"77.3\" y2=\"219.4\" stroke=\"#D99A1E\" stroke-width=\"1.8\"/><line x1=\"160\" y1=\"150\" x2=\"242.7\" y2=\"219.4\" stroke=\"#D99A1E\" stroke-width=\"1.8\"/><line x1=\"132\" y1=\"45.7\" x2=\"77.3\" y2=\"219.4\" stroke=\"#3D2A9E\" stroke-width=\"1.8\"/><line x1=\"132\" y1=\"45.7\" x2=\"242.7\" y2=\"219.4\" stroke=\"#3D2A9E\" stroke-width=\"1.8\"/><line x1=\"248.5\" y1=\"88.1\" x2=\"77.3\" y2=\"219.4\" stroke=\"#9A96A3\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"248.5\" y1=\"88.1\" x2=\"242.7\" y2=\"219.4\" stroke=\"#9A96A3\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><path d=\"M143.1 164.1 A22 22 0 0 0 176.9 164.1\" fill=\"none\" stroke=\"#D99A1E\" stroke-width=\"2\"/><path d=\"M123 74.3 A30 30 0 0 0 148.2 71\" fill=\"none\" stroke=\"#3D2A9E\" stroke-width=\"2\"/><path d=\"M224.7 106.3 A30 30 0 0 0 247.2 118\" fill=\"none\" stroke=\"#9A96A3\" stroke-width=\"1.5\"/><circle cx=\"160\" cy=\"150\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"77.3\" cy=\"219.4\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"242.7\" cy=\"219.4\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"132\" cy=\"45.7\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"248.5\" cy=\"88.1\" r=\"3\" fill=\"#1B1726\"/><text x=\"174\" y=\"142\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">O</text><text x=\"65.3\" y=\"231.4\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">A</text><text x=\"254.7\" y=\"231.4\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">B</text><text x=\"126\" y=\"36.7\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">V</text><text x=\"259.5\" y=\"82.1\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">W</text><text x=\"160\" y=\"194.5\" font-size=\"13\" fill=\"#D99A1E\" text-anchor=\"middle\" font-weight=\"600\">100°</text><text x=\"138.3\" y=\"97.8\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"middle\" font-weight=\"600\">50°</text><text x=\"226.3\" y=\"135.1\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">50°</text><text x=\"160\" y=\"290\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\">arco AB = 100°</text><text x=\"160\" y=\"310\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">central 100°, inscritos 50°</text><circle cx=\"455\" cy=\"138\" r=\"96\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><path d=\"M455 234 A96 96 0 0 0 538.1 90\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3\"/><line x1=\"320\" y1=\"234\" x2=\"605\" y2=\"234\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"455\" y1=\"234\" x2=\"538.1\" y2=\"90\" stroke=\"#3D2A9E\" stroke-width=\"1.8\"/><line x1=\"362.3\" y1=\"113.2\" x2=\"455\" y2=\"234\" stroke=\"#9A96A3\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><line x1=\"362.3\" y1=\"113.2\" x2=\"538.1\" y2=\"90\" stroke=\"#9A96A3\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><path d=\"M483 234 A28 28 0 0 0 469 209.8\" fill=\"none\" stroke=\"#3D2A9E\" stroke-width=\"2\"/><path d=\"M380.5 137 A30 30 0 0 0 392 109.2\" fill=\"none\" stroke=\"#9A96A3\" stroke-width=\"1.5\"/><circle cx=\"455\" cy=\"234\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"538.1\" cy=\"90\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"362.3\" cy=\"113.2\" r=\"3\" fill=\"#1B1726\"/><text x=\"451\" y=\"252\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">T</text><text x=\"550.1\" y=\"86\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">B</text><text x=\"350.3\" y=\"115.2\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">C</text><text x=\"324\" y=\"226\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">t</text><text x=\"494.8\" y=\"215.5\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"middle\" font-weight=\"600\">60°</text><text x=\"408.5\" y=\"136.8\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"middle\">60°</text><text x=\"548.3\" y=\"202.3\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">120°</text><text x=\"455\" y=\"290\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">tangente t e corda TB</text><text x=\"455\" y=\"310\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"middle\">ângulo de segmento = 120° ÷ 2 = 60°</text></svg>",
+     "leg": "À esquerda, o central de \\(100^\\circ\\) e dois inscritos de \\(50^\\circ\\) no mesmo arco \\(AB\\). À direita, o ângulo entre a tangente e a corda vale metade do arco de \\(120^\\circ\\), igual ao inscrito em \\(C\\)."
+    },
+    {
+     "s": 4,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 320\" font-family=\"Space Grotesk, sans-serif\"><circle cx=\"165\" cy=\"148\" r=\"107.2\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"272.1\" y1=\"153.7\" x2=\"113.6\" y2=\"242.2\" stroke=\"#8762F3\" stroke-width=\"2\"/><line x1=\"215.8\" y1=\"242.5\" x2=\"248.6\" y2=\"80.8\" stroke=\"#D99A1E\" stroke-width=\"2\"/><circle cx=\"165\" cy=\"148\" r=\"2.5\" fill=\"#9A96A3\"/><circle cx=\"228.9\" cy=\"177.8\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"272.1\" cy=\"153.7\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"113.6\" cy=\"242.2\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"215.8\" cy=\"242.5\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"248.6\" cy=\"80.8\" r=\"3\" fill=\"#1B1726\"/><text x=\"285.1\" y=\"158.8\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">A</text><text x=\"107.4\" y=\"258.1\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">B</text><text x=\"221.9\" y=\"258.4\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">C</text><text x=\"258.7\" y=\"77.1\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">D</text><text x=\"217.9\" y=\"170.8\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\" font-style=\"italic\">P</text><text x=\"156\" y=\"152\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"end\" font-style=\"italic\">O</text><text x=\"244.6\" y=\"159.7\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">3</text><text x=\"176.6\" y=\"224.1\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">8</text><text x=\"233.1\" y=\"216.8\" font-size=\"13\" fill=\"#9A6B0C\" text-anchor=\"middle\" font-weight=\"600\">4</text><text x=\"249.5\" y=\"136\" font-size=\"13\" fill=\"#9A6B0C\" text-anchor=\"middle\" font-weight=\"600\">6</text><text x=\"165\" y=\"290\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">P dentro: PA · PB = PC · PD</text><text x=\"165\" y=\"310\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">3 · 8 = 4 · 6 = 24</text><circle cx=\"415\" cy=\"150\" r=\"80\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><line x1=\"415\" y1=\"150\" x2=\"459.4\" y2=\"83.4\" stroke=\"#9A96A3\" stroke-width=\"1.3\" stroke-dasharray=\"5 4\"/><path d=\"M466.9 88.4 L461.9 95.9 L454.4 90.9\" fill=\"none\" stroke=\"#9A96A3\" stroke-width=\"1.2\"/><line x1=\"559.2\" y1=\"150\" x2=\"397\" y2=\"227.9\" stroke=\"#8762F3\" stroke-width=\"2\"/><line x1=\"559.2\" y1=\"150\" x2=\"459.4\" y2=\"83.4\" stroke=\"#D99A1E\" stroke-width=\"2\"/><circle cx=\"415\" cy=\"150\" r=\"2.5\" fill=\"#9A96A3\"/><circle cx=\"559.2\" cy=\"150\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"487.1\" cy=\"184.6\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"397\" cy=\"227.9\" r=\"3\" fill=\"#1B1726\"/><circle cx=\"459.4\" cy=\"83.4\" r=\"3\" fill=\"#1B1726\"/><text x=\"569.2\" y=\"155\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\" font-style=\"italic\">P</text><text x=\"466.6\" y=\"77.1\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">T</text><text x=\"489.1\" y=\"203.6\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">A</text><text x=\"394\" y=\"245.1\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\" font-style=\"italic\">B</text><text x=\"407\" y=\"144\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"end\" font-style=\"italic\">O</text><text x=\"516\" y=\"111.2\" font-size=\"13\" fill=\"#9A6B0C\" text-anchor=\"middle\" font-weight=\"600\">6</text><text x=\"528.8\" y=\"183.5\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">4</text><text x=\"447.7\" y=\"222.5\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">5</text><text x=\"470\" y=\"290\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">P fora: PT² = PA · PB</text><text x=\"470\" y=\"310\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"middle\" font-weight=\"600\">6² = 4 · (4 + 5) = 36</text><line x1=\"318\" y1=\"30\" x2=\"318\" y2=\"262\" stroke=\"#D9D6E0\" stroke-width=\"1\"/></svg>",
+     "leg": "Potência de ponto com medidas reais: dentro do círculo, os produtos dos pedaços das cordas são iguais; fora, o quadrado da tangente é igual à parte externa vezes a secante inteira. O raio \\(OT\\) é perpendicular à tangente."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um triângulo \\(ABC\\) está inscrito numa circunferência. O arco \\(AB\\) que não contém \\(C\\) mede \\(110^\\circ\\), e o arco \\(BC\\) que não contém \\(A\\) mede \\(130^\\circ\\). Calcule os três ângulos do triângulo e o ângulo agudo que a reta tangente em \\(A\\) forma com a corda \\(AB\\).",
+     "r": "Passo 1: o arco que falta: \\(CA = 360^\\circ - 110^\\circ - 130^\\circ = 120^\\circ\\). Passo 2: cada ângulo do triângulo é inscrito e vale metade do arco oposto: \\(\\hat{C} = \\frac{110^\\circ}{2} = 55^\\circ\\), \\(\\hat{A} = \\frac{130^\\circ}{2} = 65^\\circ\\) e \\(\\hat{B} = \\frac{120^\\circ}{2} = 60^\\circ\\). Passo 3: conferência: \\(55^\\circ + 65^\\circ + 60^\\circ = 180^\\circ\\). Passo 4: a tangente em \\(A\\) e a corda \\(AB\\) formam um ângulo de segmento que compreende o arco \\(AB\\): \\(\\frac{110^\\circ}{2} = 55^\\circ\\). É o mesmo valor de \\(\\hat{C}\\), porque os dois enxergam o mesmo arco."
+    },
+    {
+     "q": "De um ponto \\(P\\), a 13 cm do centro \\(O\\) de uma circunferência de raio 5 cm, traçam-se os segmentos tangentes \\(PA\\) e \\(PB\\). Calcule \\(PA\\) e o comprimento da corda \\(AB\\).",
+     "r": "Passo 1: o raio \\(OA\\) é perpendicular à tangente, então o triângulo \\(OAP\\) é retângulo em \\(A\\), com hipotenusa \\(OP = 13\\). Passo 2: \\(PA = \\sqrt{13^2 - 5^2} = \\sqrt{144} = 12\\,\\mathrm{cm}\\), e \\(PB = 12\\,\\mathrm{cm}\\) também. Passo 3: por simetria, \\(OP\\) corta a corda \\(AB\\) ao meio e em ângulo reto. Então metade de \\(AB\\) é a altura do triângulo \\(OAP\\) relativa à hipotenusa: \\(h = \\frac{5\\cdot 12}{13} = \\frac{60}{13} \\approx 4{,}62\\,\\mathrm{cm}\\). Passo 4: \\(AB = \\frac{120}{13} \\approx 9{,}23\\,\\mathrm{cm}\\). Conferência: a corda é menor que o diâmetro, 10 cm, como tem de ser."
+    },
+    {
+     "q": "De um ponto externo \\(P\\) traça-se uma secante que corta uma circunferência de raio 9 cm nos pontos \\(A\\) e \\(B\\), com \\(PA = 8\\,\\mathrm{cm}\\) e \\(AB = 10\\,\\mathrm{cm}\\). Calcule o segmento tangente \\(PT\\) e a distância de \\(P\\) ao centro.",
+     "r": "Passo 1: meça tudo a partir de \\(P\\): \\(PB = PA + AB = 18\\,\\mathrm{cm}\\). Passo 2: \\(PT^2 = PA\\cdot PB = 8\\cdot 18 = 144\\), então \\(PT = 12\\,\\mathrm{cm}\\). Passo 3: a potência de um ponto externo é \\(d^2 - r^2\\): \\(d^2 - 81 = 144\\), \\(d^2 = 225\\) e \\(d = 15\\,\\mathrm{cm}\\). Conferência pela secante que passa pelo centro: \\((15 - 9)(15 + 9) = 6\\cdot 24 = 144\\). Bate."
+    }
+   ],
+   "erros": [
+    "Dar ao ângulo inscrito a medida do arco. Quem mede o arco é o ângulo central; o inscrito e o de segmento valem a metade.",
+    "Somar \\(180^\\circ\\) em ângulos vizinhos do quadrilátero inscrito. A regra vale para os ângulos <b>opostos</b>.",
+    "Na secante, multiplicar a parte externa pela corda (\\(PA\\cdot AB\\)). As duas medidas partem de \\(P\\): parte externa vezes o segmento inteiro, \\(PA\\cdot PB\\).",
+    "Montar Pitágoras com o segmento tangente na hipotenusa. O ângulo reto fica no ponto de tangência, então a hipotenusa é a distância do ponto ao centro: \\(d^2 = r^2 + PT^2\\)."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Numa circunferência de centro \\(O\\), o ângulo central \\(A\\hat{O}B\\) mede \\(124^\\circ\\). Quanto mede um ângulo inscrito que enxerga o mesmo arco \\(AB\\)?",
+     "r": "O inscrito vale metade do central: \\(\\frac{124^\\circ}{2} = 62^\\circ\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       62
+      ],
+      "u": "°",
+      "dica": "ângulo em graus"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um ponto \\(P\\) está a 17 cm do centro de uma circunferência de raio 8 cm. Quanto mede o segmento tangente traçado de \\(P\\) até a circunferência?",
+     "r": "O raio é perpendicular à tangente, então \\(PT^2 = 17^2 - 8^2 = 289 - 64 = 225\\) e \\(PT = 15\\,\\mathrm{cm}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       15
+      ],
+      "u": "cm",
+      "dica": "medida em cm"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Duas cordas \\(AB\\) e \\(CD\\) de uma circunferência se cruzam no ponto \\(P\\). Sabe-se que \\(PA = 3\\,\\mathrm{cm}\\), \\(PB = 10\\,\\mathrm{cm}\\) e \\(PC = 5\\,\\mathrm{cm}\\). Calcule \\(PD\\).",
+     "r": "\\(PA\\cdot PB = PC\\cdot PD\\): \\(3\\cdot 10 = 5\\cdot PD\\), então \\(PD = 6\\,\\mathrm{cm}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6
+      ],
+      "u": "cm",
+      "dica": "medida em cm"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "O quadrilátero \\(ABCD\\) está inscrito numa circunferência, com \\(\\hat{A} = 2x + 15^\\circ\\), \\(\\hat{B} = 2x - 10^\\circ\\) e \\(\\hat{C} = x + 30^\\circ\\). Calcule \\(x\\) e o ângulo \\(\\hat{D}\\).",
+     "r": "Opostos somam \\(180^\\circ\\): \\(\\hat{A} + \\hat{C} = 3x + 45^\\circ = 180^\\circ\\), então \\(x = 45^\\circ\\). Daí \\(\\hat{B} = 2\\cdot 45^\\circ - 10^\\circ = 80^\\circ\\) e \\(\\hat{D} = 180^\\circ - 80^\\circ = 100^\\circ\\). Conferência: \\(105^\\circ + 80^\\circ + 75^\\circ + 100^\\circ = 360^\\circ\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       45,
+       100
+      ],
+      "u": "",
+      "dica": "x (graus); ângulo D (graus); sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "De um ponto externo \\(P\\) traçam-se uma tangente \\(PT\\) e duas secantes a uma circunferência. A primeira secante corta a circunferência em \\(A\\) e \\(B\\), com \\(PA = 5\\,\\mathrm{cm}\\) e \\(AB = 15\\,\\mathrm{cm}\\). A segunda corta em \\(C\\) e \\(D\\), com \\(PC = 4\\,\\mathrm{cm}\\). Calcule \\(PT\\) e a corda \\(CD\\).",
+     "r": "\\(PB = 5 + 15 = 20\\), então a potência de \\(P\\) é \\(5\\cdot 20 = 100\\). Tangente: \\(PT^2 = 100\\), \\(PT = 10\\,\\mathrm{cm}\\). Segunda secante: \\(4\\cdot PD = 100\\), \\(PD = 25\\,\\mathrm{cm}\\) e \\(CD = 25 - 4 = 21\\,\\mathrm{cm}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       10,
+       21
+      ],
+      "u": "",
+      "dica": "PT (cm); CD (cm); sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Os vértices de um triângulo dividem a circunferência em que ele está inscrito em três arcos de medidas proporcionais a 3, 4 e 5. Calcule os três ângulos do triângulo.",
+     "r": "Os arcos medem \\(\\frac{3}{12}\\), \\(\\frac{4}{12}\\) e \\(\\frac{5}{12}\\) de \\(360^\\circ\\): \\(90^\\circ\\), \\(120^\\circ\\) e \\(150^\\circ\\). Cada ângulo é inscrito e vale metade do arco oposto: \\(45^\\circ\\), \\(60^\\circ\\) e \\(75^\\circ\\). Conferência: a soma é \\(180^\\circ\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       45,
+       60,
+       75
+      ],
+      "u": "",
+      "dica": "os três ângulos em graus; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Um fotógrafo quer que a fachada de um casarão, com 20 m de largura, ocupe exatamente a largura da foto. A lente que ele usa tem ângulo de abertura horizontal de \\(45^\\circ\\), então ele precisa ficar num ponto de onde enxerga a fachada sob \\(45^\\circ\\). Esses pontos formam um arco de circunferência que passa pelas duas extremidades da fachada. Calcule o raio desse arco e a maior distância possível entre o fotógrafo e a fachada.",
+     "r": "É o arco capaz de \\(45^\\circ\\) sobre a fachada. O ângulo central correspondente mede \\(90^\\circ\\), então a fachada é a hipotenusa de um triângulo retângulo isósceles de catetos \\(R\\): \\(R = \\frac{20}{\\sqrt{2}} = 10\\sqrt{2} \\approx 14{,}14\\,\\mathrm{m}\\). O centro fica a \\(R\\cos 45^\\circ = 10\\,\\mathrm{m}\\) da fachada, do lado do fotógrafo. O ponto mais distante do arco fica em frente ao meio da fachada, a \\(10 + 14{,}14 \\approx 24{,}14\\,\\mathrm{m}\\). Quem responde 20 m confundiu a largura da fachada com o raio.",
+     "gab": {
+      "t": "num",
+      "v": [
+       14.1421,
+       24.1421
+      ],
+      "u": "",
+      "dica": "raio (m); distância máxima (m); sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um triângulo \\(ABC\\) tem lados \\(AB = 13\\,\\mathrm{cm}\\), \\(BC = 14\\,\\mathrm{cm}\\) e \\(AC = 15\\,\\mathrm{cm}\\). O círculo inscrito toca o lado \\(BC\\) num ponto que o divide em dois segmentos. Calcule as medidas desses dois segmentos.",
+     "r": "Segmentos tangentes do mesmo vértice são iguais. Chame de \\(x\\), \\(y\\) e \\(z\\) os que saem de \\(A\\), \\(B\\) e \\(C\\): \\(x + y = 13\\), \\(y + z = 14\\) e \\(z + x = 15\\). Somando tudo, \\(x + y + z = 21\\). Então \\(y = 21 - 15 = 6\\) e \\(z = 21 - 13 = 8\\). O lado \\(BC\\) fica dividido em \\(6\\,\\mathrm{cm}\\) (a partir de \\(B\\)) e \\(8\\,\\mathrm{cm}\\) (a partir de \\(C\\)). Dividir o lado ao meio, 7 e 7, só valeria se \\(AB = AC\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       6,
+       8
+      ],
+      "u": "",
+      "dica": "os dois segmentos em cm; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Numa circunferência de raio 10 cm, a corda \\(AB\\) mede 16 cm. Um ponto \\(P\\) da corda está a 4 cm de \\(A\\). Calcule a distância de \\(P\\) ao centro da circunferência.",
+     "r": "\\(PA = 4\\) e \\(PB = 12\\), então a potência de \\(P\\) é \\(4\\cdot 12 = 48\\). Para um ponto interno, a potência vale \\(r^2 - d^2\\): \\(100 - d^2 = 48\\), \\(d^2 = 52\\) e \\(d = 2\\sqrt{13} \\approx 7{,}21\\,\\mathrm{cm}\\). Conferência por Pitágoras: o ponto médio \\(M\\) da corda está a \\(\\sqrt{10^2 - 8^2} = 6\\) do centro e a \\(8 - 4 = 4\\) de \\(P\\); \\(\\sqrt{6^2 + 4^2} = \\sqrt{52}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       7.2111
+      ],
+      "u": "cm",
+      "dica": "distância em cm"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "A reta \\(t\\) é tangente a uma circunferência no ponto \\(A\\). A corda \\(AB\\) determina um arco menor de \\(140^\\circ\\). Quanto mede o ângulo agudo entre \\(t\\) e a corda \\(AB\\)?",
+     "r": "É um ângulo de segmento: metade do arco compreendido entre a tangente e a corda. \\(\\frac{140^\\circ}{2} = 70^\\circ\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       70
+      ],
+      "u": "°",
+      "dica": "ângulo em graus"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "O segmento \\(AB\\) é um diâmetro de 26 cm de uma circunferência, e \\(C\\) é um ponto da circunferência tal que \\(AC = 10\\,\\mathrm{cm}\\). Calcule \\(BC\\) e a área do triângulo \\(ABC\\).",
+     "r": "O ângulo \\(A\\hat{C}B\\) é inscrito numa semicircunferência, então mede \\(90^\\circ\\) e \\(AB\\) é a hipotenusa. \\(BC = \\sqrt{26^2 - 10^2} = \\sqrt{576} = 24\\,\\mathrm{cm}\\). Área: \\(\\frac{10\\cdot 24}{2} = 120\\,\\mathrm{cm^2}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       24,
+       120
+      ],
+      "u": "",
+      "dica": "BC (cm); área (cm²); sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Dois canos, de raios 9 cm e 4 cm, estão deitados lado a lado sobre um piso plano, encostados um no outro. Vistos de frente, são duas circunferências tangentes entre si e tangentes à mesma reta, o piso. Qual é a distância entre os pontos em que os dois canos tocam o piso?",
+     "r": "Os raios até os pontos de contato com o piso são verticais, então os centros estão a 9 cm e a 4 cm do chão. Como os canos se encostam, a distância entre os centros é \\(9 + 4 = 13\\,\\mathrm{cm}\\). Trace por um centro uma paralela ao piso: aparece um triângulo retângulo de hipotenusa 13 e cateto vertical \\(9 - 4 = 5\\). O cateto horizontal é a distância pedida: \\(\\sqrt{13^2 - 5^2} = 12\\,\\mathrm{cm}\\). Quem responde 13 mediu de centro a centro, que é uma linha inclinada.",
+     "gab": {
+      "t": "num",
+      "v": [
+       12
+      ],
+      "u": "cm",
+      "dica": "distância em cm"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um ângulo inscrito de \\(35^\\circ\\) enxerga o arco \\(AB\\) de uma circunferência de centro \\(O\\). O ângulo central \\(A\\hat{O}B\\) mede:",
+     "alts": [
+      "\\(17{,}5^\\circ\\)",
+      "\\(35^\\circ\\)",
+      "\\(70^\\circ\\)",
+      "\\(105^\\circ\\)",
+      "\\(145^\\circ\\)"
+     ],
+     "c": 2,
+     "com": "O central é o dobro do inscrito no mesmo arco: \\(2\\cdot 35^\\circ = 70^\\circ\\). Quem marca \\(17{,}5^\\circ\\) dividiu em vez de multiplicar, e \\(35^\\circ\\) é a resposta de quem acha que os dois são iguais."
+    },
+    {
+     "q": "Num quadrilátero \\(ABCD\\) inscrito numa circunferência, os ângulos opostos \\(\\hat{A}\\) e \\(\\hat{C}\\) medem \\(3x + 10^\\circ\\) e \\(2x + 20^\\circ\\). A medida de \\(\\hat{A}\\) é:",
+     "alts": [
+      "\\(100^\\circ\\)",
+      "\\(80^\\circ\\)",
+      "\\(40^\\circ\\)",
+      "\\(90^\\circ\\)",
+      "\\(110^\\circ\\)"
+     ],
+     "c": 0,
+     "com": "Opostos somam \\(180^\\circ\\): \\(5x + 30^\\circ = 180^\\circ\\), \\(x = 30^\\circ\\) e \\(\\hat{A} = 100^\\circ\\). Os \\(80^\\circ\\) são o ângulo \\(\\hat{C}\\). Os \\(40^\\circ\\) aparecem para quem iguala os dois ângulos, como se opostos fossem iguais."
+    },
+    {
+     "q": "As cordas \\(AB\\) e \\(CD\\) de uma circunferência se cruzam em \\(P\\), com \\(PA = 6\\), \\(PB = 4\\) e \\(PC = 3\\). O comprimento da corda \\(CD\\) é:",
+     "alts": [
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+     ],
+     "c": 4,
+     "com": "\\(PA\\cdot PB = PC\\cdot PD\\): \\(24 = 3\\cdot PD\\), então \\(PD = 8\\) e \\(CD = 3 + 8 = 11\\). O 8 é só o pedaço \\(PD\\), e a pergunta é sobre a corda inteira. O 7 vem de somar em vez de multiplicar (\\(6 + 4 = 3 + 7\\))."
+    },
+    {
+     "q": "(Estilo vestibular) De um ponto externo \\(P\\) traçam-se uma tangente \\(PT = 8\\) e uma secante que passa pelo centro da circunferência. A parte externa dessa secante mede 4. O raio da circunferência é:",
+     "alts": [
+      "4",
+      "6",
+      "10",
+      "12",
+      "16"
+     ],
+     "c": 1,
+     "com": "Parte externa vezes segmento inteiro: \\(4\\cdot(4 + 2r) = 8^2 = 64\\), então \\(4 + 2r = 16\\) e \\(r = 6\\). O 12 é o diâmetro, o 16 é a secante inteira e o 10 é a distância de \\(P\\) ao centro. Conferência: \\(10^2 - 6^2 = 64\\)."
+    },
+    {
+     "q": "(Estilo ENEM) Um canteiro tem a forma de um triângulo retângulo com catetos de 6 m e 8 m. No centro dele será instalado um chafariz circular que encosta nos três lados do canteiro. O raio do chafariz é:",
+     "alts": [
+      "1 m",
+      "2,4 m",
+      "4 m",
+      "2 m",
+      "5 m"
+     ],
+     "c": 3,
+     "com": "A hipotenusa mede 10 m. Pelos segmentos tangentes, \\(r = \\frac{6 + 8 - 10}{2} = 2\\,\\mathrm{m}\\). Os 4 m são a conta sem dividir por 2. Os 5 m são o raio do círculo <i>circunscrito</i> (metade da hipotenusa), que passa pelos vértices em vez de tocar os lados."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Ângulo de segmento (tangente e corda)",
+     "v": "Mede metade do arco que fica entre a tangente e a corda, como um ângulo inscrito nesse arco."
+    },
+    {
+     "f": "Arco capaz de \\(90^\\circ\\) sobre o segmento \\(AB\\)",
+     "v": "A semicircunferência de diâmetro \\(AB\\): todo ângulo inscrito numa semicircunferência é reto."
+    },
+    {
+     "f": "Quando um quadrilátero é inscritível?",
+     "v": "Quando os ângulos opostos somam \\(180^\\circ\\). Retângulo e trapézio isósceles sempre são."
+    },
+    {
+     "f": "Tangentes traçadas de um ponto externo",
+     "v": "O raio é perpendicular à tangente e os dois segmentos tangentes são iguais: \\(PT^2 = d^2 - r^2\\)."
+    },
+    {
+     "f": "Potência de ponto",
+     "v": "\\(PA\\cdot PB = PC\\cdot PD\\) (cordas ou secantes, medindo a partir de \\(P\\)) e \\(PT^2 = PA\\cdot PB\\). Vale \\(|d^2 - r^2|\\)."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Dolce, O.; Pompeo, J. N. Fundamentos de Matemática Elementar, vol. 9: Geometria Plana, Atual, caps. \"Circunferência e círculo\" (posições relativas, tangentes, segmentos tangentes) e \"Ângulos na circunferência\" (central, inscrito, de segmento, arco capaz, quadrilátero inscritível)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dolce, O.; Pompeo, J. N. Fundamentos de Matemática Elementar, vol. 9: Geometria Plana, Atual, cap. \"Semelhança de triângulos e potência de ponto\""
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, Ática, volume de ensino médio, capítulo de geometria plana (circunferência: ângulos, tangência e relações métricas)"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Portal da OBMEP (IMPA). Módulo \"Elementos básicos de geometria plana, Parte 3\": círculos, arcos e ângulos inscritos (material teórico e videoaulas)",
+     "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=31"
+    },
+    {
+     "tipo": "aberto",
+     "t": "Portal da OBMEP (IMPA). Módulo \"Quadriláteros\": quadriláteros inscritíveis, arco capaz e quadriláteros circunscritíveis (teorema de Pitot)",
+     "url": "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=66"
+    }
+   ],
+   "le": "Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 9 (Geometria Plana), capítulos de circunferência e círculo, ângulos na circunferência e potência de ponto.",
+   "video": "",
+   "missao": {
+    "gancho": {
+     "h": "De onde o gol parece maior?",
+     "p": "Três jogadores estão parados em pontos diferentes de um mesmo arco de circunferência que passa pelas duas traves do gol. Um está perto da linha de fundo, outro de frente para o meio do gol e o terceiro num ponto intermediário.",
+     "palpite": {
+      "q": "Qual deles enxerga o gol sob o maior ângulo?",
+      "alts": [
+       "O que está perto da linha de fundo",
+       "O que está de frente para o meio do gol",
+       "Os três enxergam sob o mesmo ângulo",
+       "O que está no ponto intermediário"
+      ],
+      "c": 2,
+      "rev": "Os três ângulos são inscritos na mesma circunferência e enxergam o mesmo arco, o que vai de uma trave à outra. Todo ângulo inscrito vale metade do arco que enxerga, então os três são iguais. Esse arco se chama arco capaz."
+     }
+    },
+    "sabia": "O resultado de que todo ângulo inscrito numa semicircunferência é reto é atribuído a Tales de Mileto, que viveu por volta do século VI a.C.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Um ângulo central mede \\(80^\\circ\\). Um ângulo inscrito que enxerga o mesmo arco mede:",
+      "alts": [
+       "\\(160^\\circ\\)",
+       "\\(80^\\circ\\)",
+       "\\(40^\\circ\\)",
+       "\\(20^\\circ\\)"
+      ],
+      "c": 2,
+      "com": "O inscrito é metade do central: \\(\\frac{80^\\circ}{2} = 40^\\circ\\). Os \\(160^\\circ\\) são de quem dobrou em vez de dividir."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Uma corda determina um arco de \\(150^\\circ\\). Quanto mede o ângulo entre essa corda e a tangente traçada numa das suas pontas?",
+      "r": 75,
+      "un": "°",
+      "com": "Ângulo de segmento: metade do arco, \\(\\frac{150^\\circ}{2} = 75^\\circ\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Num quadrilátero inscrito, um ângulo mede \\(110^\\circ\\). Quanto mede o ângulo oposto a ele?",
+      "r": 70,
+      "un": "°",
+      "com": "Opostos somam \\(180^\\circ\\): \\(180 - 110 = 70\\)."
+     },
+     {
+      "apos": 3,
+      "tipo": "numero",
+      "q": "De um ponto P saem dois segmentos tangentes à mesma circunferência. Um deles mede 7 cm. Quanto mede o outro (cm)?",
+      "r": 7,
+      "com": "Segmentos tangentes traçados do mesmo ponto têm sempre a mesma medida."
+     },
+     {
+      "apos": 4,
+      "tipo": "numero",
+      "q": "Duas cordas se cruzam em P. Uma fica dividida em pedaços de 2 e 9. Na outra, um pedaço mede 3. Quanto mede o outro pedaço?",
+      "r": 6,
+      "com": "\\(2\\cdot 9 = 3\\cdot x\\), então \\(x = 6\\)."
+     },
+     {
+      "apos": 5,
+      "tipo": "vf",
+      "q": "Na relação das secantes, multiplica-se a parte externa pela corda que fica dentro do círculo.",
+      "v": false,
+      "com": "As duas medidas partem de P: parte externa vezes o segmento inteiro, \\(PA\\cdot PB\\)."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "angulo",
+      "cfg": {
+       "alvo": 70
+      },
+      "missao": "Um ângulo inscrito mede 35°. Abra o ângulo central que enxerga o mesmo arco.",
+      "dica": "O central é o dobro do inscrito.",
+      "fim": "\\(2\\cdot 35^\\circ = 70^\\circ\\). O central mede o arco inteiro, e o inscrito só metade dele."
+     },
+     {
+      "w": "triangulo",
+      "cfg": {
+       "alvo": {
+        "c": 15
+       }
+      },
+      "missao": "Um ponto está a 15 cm do centro de uma circunferência. Escolha um raio e um segmento tangente, inteiros, que fechem o triângulo retângulo com essa hipotenusa.",
+      "dica": "O raio e a tangente são os catetos. Procure \\(a^2 + b^2 = 225\\).",
+      "fim": "\\(9^2 + 12^2 = 81 + 144 = 225 = 15^2\\): raio 9 e tangente 12, ou o contrário. O ângulo reto fica no ponto de tangência."
+     },
+     {
+      "w": "arranjo",
+      "cfg": {
+       "prod": 24,
+       "jeitos": 3
+      },
+      "missao": "Um ponto dentro de um círculo tem potência 24. Ache 3 jeitos de uma corda que passa por ele ficar dividida em dois pedaços inteiros.",
+      "dica": "Os dois pedaços multiplicados têm de dar 24.",
+      "fim": "\\(2\\cdot 12\\), \\(3\\cdot 8\\) e \\(4\\cdot 6\\): cordas diferentes, pedaços diferentes, mas o produto é sempre a potência do ponto."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Quanto mede um ângulo inscrito numa semicircunferência?",
+      "r": 90,
+      "un": "°",
+      "com": "Ele enxerga um arco de \\(180^\\circ\\) e vale a metade."
+     },
+     {
+      "tipo": "escolha",
+      "q": "De um ponto externo P, uma secante tem parte externa 3 e segmento inteiro 12. O segmento tangente traçado de P mede:",
+      "alts": [
+       "36",
+       "9",
+       "6",
+       "4,5"
+      ],
+      "c": 2,
+      "com": "\\(PT^2 = 3\\cdot 12 = 36\\), então \\(PT = 6\\). O 36 é o quadrado, falta a raiz."
+     },
+     {
+      "tipo": "vf",
+      "q": "Todo retângulo pode ser inscrito numa circunferência.",
+      "v": true,
+      "com": "Os ângulos opostos somam \\(90^\\circ + 90^\\circ = 180^\\circ\\). As diagonais são diâmetros."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue o ângulo à sua medida.",
+      "pares": [
+       [
+        "ângulo central",
+        "igual ao arco"
+       ],
+       [
+        "ângulo inscrito",
+        "metade do arco"
+       ],
+       [
+        "inscrito na semicircunferência",
+        "90°"
+       ],
+       [
+        "opostos do quadrilátero inscrito",
+        "somam 180°"
+       ]
+      ],
+      "com": "O central mede o arco. O inscrito vale metade, e disso saem os outros dois."
+     },
+     {
+      "tipo": "numero",
+      "q": "Uma circunferência tem raio 3. Um ponto P está a 5 do centro. Quanto mede o segmento tangente traçado de P?",
+      "r": 4,
+      "com": "\\(PT^2 = 5^2 - 3^2 = 16\\), então \\(PT = 4\\)."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Do menor para o maior:",
+      "itens": [
+       "inscrito que enxerga um arco de 100°",
+       "inscrito numa semicircunferência",
+       "central que enxerga um arco de 100°",
+       "central que enxerga um arco de 150°"
+      ],
+      "com": "50°, 90°, 100° e 150°."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "escolha",
+     "q": "Em qual figura o ângulo roxo é um ângulo inscrito?",
+     "alts": [
+      "<svg viewBox=\"0 0 120 90\" role=\"img\" aria-label=\"circunferência com um ângulo\"><circle cx=\"60\" cy=\"45\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"45\" r=\"1.8\" fill=\"currentColor\"/><path d=\"M33.8 63.4 L60 45 L86.2 63.4\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"60\" cy=\"45\" r=\"3\" fill=\"#8762F3\"/></svg>",
+      "<svg viewBox=\"0 0 120 90\" role=\"img\" aria-label=\"circunferência com um ângulo\"><circle cx=\"60\" cy=\"45\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"45\" r=\"1.8\" fill=\"currentColor\"/><path d=\"M33.8 63.4 L54.4 13.5 L86.2 63.4\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"54.4\" cy=\"13.5\" r=\"3\" fill=\"#8762F3\"/></svg>",
+      "<svg viewBox=\"0 0 120 90\" role=\"img\" aria-label=\"circunferência com um ângulo\"><circle cx=\"60\" cy=\"45\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"45\" r=\"1.8\" fill=\"currentColor\"/><path d=\"M29.9 55.9 L60 3 L90.1 55.9\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"60\" cy=\"3\" r=\"3\" fill=\"#8762F3\"/></svg>",
+      "<svg viewBox=\"0 0 120 90\" role=\"img\" aria-label=\"circunferência com um ângulo\"><circle cx=\"60\" cy=\"45\" r=\"32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><circle cx=\"60\" cy=\"45\" r=\"1.8\" fill=\"currentColor\"/><path d=\"M33.8 63.4 L48 30 L86.2 63.4\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"30\" r=\"3\" fill=\"#8762F3\"/></svg>"
+     ],
+     "c": 1,
+     "com": "No ângulo inscrito o vértice fica sobre a circunferência e os lados são cordas. Com o vértice no centro, o ângulo é central."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Um arco mede \\(80^\\circ\\).",
+     "txt": "O ângulo central mede [] e o ângulo inscrito mede [].",
+     "tiles": [
+      "80°",
+      "40°",
+      "160°",
+      "20°"
+     ],
+     "r": [
+      "80°",
+      "40°"
+     ],
+     "com": "O central mede o próprio arco. O inscrito mede metade."
+    },
+    {
+     "tipo": "numero",
+     "q": "Quadrilátero inscrito com um ângulo de \\(95^\\circ\\). Quanto mede o ângulo oposto?",
+     "r": 85,
+     "un": "°",
+     "com": "Opostos somam \\(180^\\circ\\): \\(180 - 95 = 85\\)."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte a relação entre a tangente PT e a secante que passa por A e B.",
+     "tiles": [
+      "\\(PT^2\\)",
+      "=",
+      "PA",
+      "·",
+      "PB",
+      "AB",
+      "+",
+      "2"
+     ],
+     "r": [
+      "\\(PT^2\\)",
+      "=",
+      "PA",
+      "·",
+      "PB"
+     ],
+     "ou": [
+      [
+       "\\(PT^2\\)",
+       "=",
+       "PB",
+       "·",
+       "PA"
+      ],
+      [
+       "PA",
+       "·",
+       "PB",
+       "=",
+       "\\(PT^2\\)"
+      ],
+      [
+       "PB",
+       "·",
+       "PA",
+       "=",
+       "\\(PT^2\\)"
+      ]
+     ],
+     "com": "Parte externa (PA) vezes o segmento inteiro (PB). A corda AB sozinha não entra na conta."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue cada situação à propriedade.",
+     "pares": [
+      [
+       "tangente e raio no ponto de contato",
+       "formam 90°"
+      ],
+      [
+       "dois segmentos tangentes do mesmo ponto",
+       "têm a mesma medida"
+      ],
+      [
+       "ângulos opostos do quadrilátero inscrito",
+       "somam 180°"
+      ],
+      [
+       "inscrito e central no mesmo arco",
+       "um é metade do outro"
+      ]
+     ],
+     "com": "São as quatro propriedades que mais aparecem nas figuras de prova."
+    },
+    {
+     "tipo": "vf",
+     "q": "Ângulos inscritos que enxergam o mesmo arco têm a mesma medida.",
+     "v": true,
+     "com": "Todos valem metade do mesmo arco. É por isso que existe o arco capaz."
+    },
+    {
+     "tipo": "widget",
+     "w": "angulo",
+     "cfg": {
+      "alvo": 110
+     },
+     "q": "Um ângulo inscrito mede \\(55^\\circ\\). Abra o ângulo central do mesmo arco.",
+     "resp": "110°",
+     "com": "O central é o dobro do inscrito: \\(2\\cdot 55^\\circ = 110^\\circ\\)."
+    },
+    {
+     "tipo": "numero",
+     "q": "De um ponto P, uma secante tem parte externa 2 e corda 6. Quanto mede a tangente traçada de P?",
+     "r": 4,
+     "com": "O segmento inteiro mede \\(2 + 6 = 8\\). \\(PT^2 = 2\\cdot 8 = 16\\), então \\(PT = 4\\)."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Tangente e secante saindo de P. Ponha os passos em ordem.",
+     "itens": [
+      "medir a parte externa da secante, de P até a circunferência",
+      "somar a corda para obter o segmento inteiro",
+      "multiplicar a parte externa pelo segmento inteiro",
+      "tirar a raiz quadrada para achar a tangente"
+     ],
+     "com": "\\(PT^2 = PA\\cdot PB\\), com as duas medidas partindo de P."
+    }
+   ]
   }
  ]
 }

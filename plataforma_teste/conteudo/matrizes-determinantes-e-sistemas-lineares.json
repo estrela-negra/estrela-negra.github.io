@@ -3215,6 +3215,733 @@
      "com": "\\(D = -2\\), \\(D_x = -4\\), \\(D_y = 2\\). Então \\(x = 2\\) e \\(y = -1\\)."
     }
    ]
+  },
+  {
+   "t": "Sistemas lineares em problemas: modelagem e interpretação geométrica",
+   "tema": "Sistemas lineares",
+   "min": 26,
+   "intro": "Na prova, o sistema quase nunca vem pronto: ele está escondido em um texto sobre compras, misturas ou pontuação. Neste conteúdo você aprende a montar as equações a partir do enunciado e a enxergar o que elas significam: retas no plano, planos no espaço.",
+   "secoes": [
+    {
+     "h": "Do texto para as equações",
+     "p": [
+      "Você vai ao caixa eletrônico, saca 170 reais e recebe 11 notas, só de 10 e de 20 reais. Quantas de cada? Dá para chutar, mas existe um caminho que funciona sempre: transformar cada informação do texto em uma equação. Esse trabalho se chama <b>modelagem</b>, e na prova ele pesa mais que a conta.",
+      "<ol><li><b>Nomeie as incógnitas</b>, com unidade: \\(x\\) = número de notas de 10, \\(y\\) = número de notas de 20.</li><li><b>Uma equação para cada informação</b>, somando sempre coisas da mesma espécie: notas com notas, reais com reais.</li><li><b>Conte</b>: para ter resposta única, você precisa de tantas informações independentes quantas são as incógnitas.</li><li><b>Resolva</b> por substituição, adição ou escalonamento.</li><li><b>Volte ao texto</b>: confira os valores nas frases do enunciado e responda o que foi perguntado.</li></ol>",
+      "No saque, a frase \"11 notas\" vira \\(x + y = 11\\) e a frase \"170 reais\" vira \\(10x + 20y = 170\\). Da primeira, \\(x = 11 - y\\). Na segunda, \\(110 - 10y + 20y = 170\\), então \\(y = 6\\) e \\(x = 5\\). Conferindo no texto: \\(5 + 6 = 11\\) notas e \\(50 + 120 = 170\\) reais.",
+      "Algumas expressões se repetem nos enunciados e vale reconhecê-las de longe. \"Ao todo\" e \"juntos\" pedem uma soma. \"O dobro de\" vira \\(x = 2y\\). A mais traiçoeira é \"a mais que\": se Ana tem 5 reais a mais que Bia, então \\(a = b + 5\\). O 5 entra do lado de quem tem menos, para igualar."
+     ]
+    },
+    {
+     "h": "Misturas, preços e ligas: quantidade e teor",
+     "p": [
+      "Em todo problema de mistura, duas coisas se conservam: a <b>quantidade total</b> (litros, quilos, gramas) e a <b>quantidade do ingrediente</b> que interessa (polpa, sal, ouro ou o valor em reais). Cada uma delas dá uma equação. A quantidade de ingrediente é sempre o <b>teor</b> multiplicado pela quantidade: em 6 litros de suco com 20% de polpa há \\(0{,}20 \\cdot 6 = 1{,}2\\) litro de polpa.",
+      "Exemplo: uma lanchonete tem suco com 20% de polpa e suco com 50% de polpa e quer preparar 10 litros com 32% de polpa. Chame de \\(x\\) e \\(y\\) os litros de cada um. O volume dá \\(x + y = 10\\). A polpa dá \\(0{,}20x + 0{,}50y = 0{,}32 \\cdot 10 = 3{,}2\\). Trocando \\(x\\) por \\(10 - y\\): \\(2 - 0{,}2y + 0{,}5y = 3{,}2\\), então \\(0{,}3y = 1{,}2\\), \\(y = 4\\) e \\(x = 6\\). Faz sentido: 32% está mais perto de 20% que de 50%, então entra mais do suco fraco.",
+      "Preços e ligas têm a mesma estrutura. No preço, o \"teor\" é o valor por quilo: misturar \\(x\\) kg de café de 30 reais o quilo com \\(y\\) kg de café de 50 reais o quilo custa \\(30x + 50y\\) reais, que precisa ser igual ao preço da mistura vezes o total de quilos. Em uma liga, o teor é a fração de metal puro: o ouro 18 quilates das joias tem \\(\\frac{18}{24} = 75\\%\\) de ouro. O modelo geral, para quantidades \\(x\\) e \\(y\\) com teores \\(p_1\\) e \\(p_2\\) formando um total \\(Q\\) de teor \\(p\\), é \\[\\begin{cases}x + y = Q\\\\ p_1x + p_2y = pQ\\end{cases}\\]",
+      "Duas checagens evitam quase todos os erros. Primeira: o teor da mistura fica sempre <b>entre</b> os teores dos ingredientes. Se pedirem 60% de polpa a partir de sucos de 20% e 50%, o sistema até tem solução, mas com \\(x\\) negativo. Segunda: porcentagens não se somam nem se tira a média delas sem olhar as quantidades. O que se soma é a quantidade de ingrediente."
+     ]
+    },
+    {
+     "h": "Sistema 2 × 2: cada equação é uma reta",
+     "p": [
+      "Cada equação \\(ax + by = c\\) é uma reta no plano: o conjunto de todos os pares \\((x, y)\\) que a tornam verdadeira. Resolver o sistema é procurar os pontos que estão nas duas retas ao mesmo tempo. No problema do suco, a reta \\(x + y = 10\\) reúne todas as maneiras de completar 10 litros, e a reta \\(0{,}2x + 0{,}5y = 3{,}2\\) reúne todas as que levam 3,2 litros de polpa. Só o ponto \\((6, 4)\\) cumpre as duas condições.",
+      "Você já conhece as três posições possíveis: retas concorrentes (uma solução), paralelas distintas (nenhuma) e coincidentes (infinitas). O que a prova cobra agora é reconhecer a posição sem desenhar, comparando os coeficientes de \\(a_1x + b_1y = c_1\\) e \\(a_2x + b_2y = c_2\\): \\[\\frac{a_1}{a_2} \\ne \\frac{b_1}{b_2}\\ \\text{(concorrentes)}\\qquad \\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\ne \\frac{c_1}{c_2}\\ \\text{(paralelas)}\\qquad \\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}\\ \\text{(coincidentes)}\\] Em \\(2x - 3y = 4\\) e \\(6x - 9y = 12\\), as três razões valem \\(\\frac{1}{3}\\): é a mesma reta escrita duas vezes. Trocando o 12 por 10, a última razão muda e as retas ficam paralelas.",
+      "Em problema com contexto, quase nunca a reta inteira vale. Quantidades não são negativas e, quando contam objetos, precisam ser inteiras. Por isso um sistema pode ser possível e determinado na matemática e não ter resposta no problema. Se as 11 notas de 10 e 20 reais somassem 175 reais, a conta daria \\(y = 6{,}5\\), e não existe meia nota."
+     ]
+    },
+    {
+     "h": "Sistema 3 × 3: cada equação é um plano",
+     "p": [
+      "Com três incógnitas, cada equação \\(ax + by + cz = d\\) representa um <b>plano</b> no espaço. Olhe para o canto da sala onde você está: o chão e duas paredes são três planos que se encontram em um único ponto. Esse é o retrato de um sistema \\(3 \\times 3\\) possível e determinado.",
+      "Os outros casos também têm retrato:<ul><li><b>SPI</b>: os três planos passam por uma mesma reta, como as folhas de um livro aberto presas à lombada. Todos os pontos dessa reta são soluções. Também é SPI quando os três planos coincidem.</li><li><b>SI</b>: nenhum ponto está nos três planos. Acontece quando dois deles são paralelos, como o chão e o teto, não importa o que o terceiro faça. E acontece em um caso menos óbvio: os planos se cortam dois a dois em três retas paralelas, como as faces laterais de um prisma triangular.</li></ul>",
+      "Dois planos são paralelos quando os coeficientes de \\(x\\), \\(y\\) e \\(z\\) são proporcionais e o termo independente não acompanha. É o caso de \\(x + y + z = 1\\) e \\(2x + 2y + 2z = 5\\): para coincidir, o segundo teria de terminar em 2. Já o caso do prisma não aparece olhando os planos aos pares. Ele surge no escalonamento, quando a combinação de duas equações contradiz a terceira e sobra uma linha do tipo \\(0 = 1\\).",
+      "Uma consequência prática: duas equações com três incógnitas nunca dão resposta única, porque dois planos não paralelos se cortam em uma reta inteira. Em um problema com três incógnitas, procure três informações independentes."
+     ]
+    },
+    {
+     "h": "Sistemas homogêneos: tudo passa pela origem",
+     "p": [
+      "Em um sistema homogêneo, todos os termos independentes são zero. Zerar todas as incógnitas resolve qualquer equação desse tipo, e isso tem uma leitura geométrica direta: todas as retas, ou todos os planos, <b>passam pela origem</b>. Por isso um homogêneo nunca é impossível. A origem é um ponto comum garantido.",
+      "No \\(2 \\times 2\\), duas retas que passam pela origem só têm duas opções: cruzam-se apenas ali (\\(D \\ne 0\\), só a solução trivial) ou são a mesma reta (\\(D = 0\\), infinitas soluções). No \\(3 \\times 3\\), três planos pela origem têm em comum só a origem (\\(D \\ne 0\\)) ou pelo menos uma reta inteira que passa por ela (\\(D = 0\\)).",
+      "Em problemas, o homogêneo aparece quando o texto só informa <b>proporções</b>. Em uma receita de biscoito, a farinha é o dobro do açúcar, e farinha mais açúcar pesam o triplo da manteiga. Com \\(x\\), \\(y\\) e \\(z\\) em gramas: \\(x - 2y = 0\\) e \\(x + y - 3z = 0\\). A solução geral é \\((2t,\\ t,\\ t)\\): a receita fixa a proporção \\(2 : 1 : 1\\), mas não as quantidades. Todas as soluções são múltiplas umas das outras e formam uma reta pela origem. Basta uma informação com número, como \"800 g de massa ao todo\", para escolher um ponto dessa reta: \\(4t = 800\\), \\(t = 200\\), e a receita leva 400 g de farinha, 200 g de açúcar e 200 g de manteiga."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, sistema linear quase sempre vem em texto: compras com dois ou três itens, pontuação de campeonato, misturas e comparação de dois planos de serviço com custo fixo e custo variável. Nos vestibulares tradicionais aparecem misturas e ligas com porcentagem, problemas com três incógnitas, a posição de retas e planos a partir dos coeficientes e sistemas homogêneos com solução diferente da trivial.",
+      "Pegadinhas mais comuns: responder \\(x\\) quando a pergunta era a diferença, o total ou o preço de outro item; somar porcentagens; inverter o \"a mais que\"; misturar unidades (centavos com reais, gramas com quilos); e aceitar resposta negativa ou quebrada para algo que se conta. Hábito que evita erro: escreva em uma linha o que é cada incógnita, com unidade, e no fim confira os valores nas frases do enunciado, não nas equações que você mesmo montou.",
+      "<b>Resumo para revisar</b>: modelar é nomear as incógnitas e escrever uma equação por informação, somando grandezas de mesma espécie. Mistura: \\(x + y = Q\\) e \\(p_1x + p_2y = pQ\\); o teor final fica entre os teores iniciais. No \\(2 \\times 2\\), cada equação é uma reta: coeficientes não proporcionais, um ponto; proporcionais com termo independente diferente, paralelas; tudo proporcional, a mesma reta. No \\(3 \\times 3\\), cada equação é um plano: um ponto (SPD), uma reta ou um plano em comum (SPI), nenhum ponto comum (SI), incluindo paralelos e prisma. Homogêneo: tudo passa pela origem, nunca é SI, e \\(D = 0\\) dá infinitas soluções proporcionais."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[\\begin{cases}x + y = Q\\\\ p_1x + p_2y = pQ\\end{cases}\\]",
+     "d": "Modelo de mistura: a primeira equação soma as quantidades; a segunda soma o ingrediente (teor vezes quantidade)."
+    },
+    {
+     "f": "\\[x = Q\\cdot\\frac{p_2 - p}{p_2 - p_1},\\qquad y = Q\\cdot\\frac{p - p_1}{p_2 - p_1}\\]",
+     "d": "Solução do modelo de mistura: cada parte é proporcional à distância entre o teor do outro ingrediente e o teor desejado."
+    },
+    {
+     "f": "\\[\\frac{a_1}{a_2} \\ne \\frac{b_1}{b_2}:\\ \\text{um ponto}\\qquad \\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\ne \\frac{c_1}{c_2}:\\ \\text{nenhum}\\qquad \\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}:\\ \\text{infinitos}\\]",
+     "d": "Posição de duas retas pelos coeficientes: concorrentes, paralelas distintas ou coincidentes."
+    },
+    {
+     "f": "\\[ax + by + cz = d\\]",
+     "d": "Equação de um plano no espaço; um sistema \\(3 \\times 3\\) procura os pontos comuns a três planos."
+    },
+    {
+     "f": "\\[\\text{homogêneo } n \\times n:\\quad D \\ne 0 \\Rightarrow \\text{só } (0, \\dots, 0)\\qquad D = 0 \\Rightarrow \\text{infinitas soluções}\\]",
+     "d": "Todas as retas ou planos passam pela origem; com \\(D = 0\\) eles têm uma reta inteira (ou mais) em comum."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um ourives tem duas ligas de ouro: uma com 60% de ouro e outra com 85% de ouro. Quantos gramas de cada uma ele deve fundir para obter 50 g de uma liga com 75% de ouro (ouro 18 quilates)?",
+     "r": "Passo 1: incógnitas. \\(x\\) = gramas da liga de 60%, \\(y\\) = gramas da liga de 85%. Passo 2: massa total, \\(x + y = 50\\). Passo 3: massa de ouro, \\(0{,}60x + 0{,}85y = 0{,}75 \\cdot 50 = 37{,}5\\). Passo 4: da primeira, \\(x = 50 - y\\). Na segunda, \\(30 - 0{,}60y + 0{,}85y = 37{,}5\\), então \\(0{,}25y = 7{,}5\\) e \\(y = 30\\). Logo \\(x = 20\\). Passo 5: conferência no texto. Ouro: \\(0{,}60 \\cdot 20 + 0{,}85 \\cdot 30 = 12 + 25{,}5 = 37{,}5\\) g, que são 75% de 50 g. Resposta: 20 g da liga de 60% e 30 g da liga de 85%. Entra mais da liga rica porque 75% está mais perto de 85% que de 60%."
+    },
+    {
+     "q": "Em um campeonato de futebol, vitória vale 3 pontos, empate vale 1 e derrota não pontua. Um time jogou 38 partidas, somou 68 pontos e teve 10 vitórias a mais que derrotas. Quantas vitórias, empates e derrotas ele teve?",
+     "r": "Passo 1: \\(v\\), \\(e\\) e \\(d\\) são os números de vitórias, empates e derrotas. Passo 2: uma equação por informação. Partidas: \\(v + e + d = 38\\). Pontos: \\(3v + e = 68\\). Comparação: \\(v = d + 10\\). Passo 3: escreva tudo em função de \\(v\\). Da terceira, \\(d = v - 10\\); da segunda, \\(e = 68 - 3v\\). Passo 4: na primeira, \\(v + (68 - 3v) + (v - 10) = 38\\), isto é, \\(58 - v = 38\\) e \\(v = 20\\). Então \\(e = 68 - 60 = 8\\) e \\(d = 10\\). Passo 5: conferência no texto. \\(20 + 8 + 10 = 38\\) partidas; \\(3 \\cdot 20 + 8 = 68\\) pontos; \\(20 - 10 = 10\\) vitórias a mais. Geometricamente, são três planos que se encontram no ponto \\((20, 8, 10)\\)."
+    },
+    {
+     "q": "Interprete geometricamente o sistema \\(x + 2y + z = 7\\), \\(x - 2y + z = -1\\) e \\(x + z = 4\\). O que muda se a terceira equação for \\(x + z = 3\\)?",
+     "r": "Passo 1: procure planos paralelos. Os coeficientes \\((1, 2, 1)\\), \\((1, -2, 1)\\) e \\((1, 0, 1)\\) não são proporcionais dois a dois, então nenhum par de planos é paralelo. Passo 2: escalone. Somando as duas primeiras equações, \\(2x + 2z = 6\\), ou \\(x + z = 3\\). Passo 3: compare com a terceira, \\(x + z = 4\\). Subtraindo, sobra \\(0 = 1\\): o sistema é impossível. Como não há planos paralelos, eles se cortam dois a dois em três retas paralelas, formando um prisma triangular. Passo 4: com \\(x + z = 3\\) no lugar, a terceira equação apenas repete a soma das outras duas e vira \\(0 = 0\\). Subtraindo a segunda da primeira, \\(4y = 8\\), \\(y = 2\\). Fazendo \\(x = t\\), vem \\(z = 3 - t\\): solução geral \\((t,\\ 2,\\ 3 - t)\\), uma reta comum aos três planos, como a lombada de um livro. Conferência com \\(t = 1\\): o ponto \\((1, 2, 2)\\) dá \\(1 + 4 + 2 = 7\\), \\(1 - 4 + 2 = -1\\) e \\(1 + 2 = 3\\)."
+    }
+   ],
+   "erros": [
+    "Somar ou tirar a média das porcentagens em uma mistura. Misturar 1 litro a 20% com 3 litros a 60% não dá 40% nem 80%: some a quantidade de ingrediente (\\(0{,}2 + 1{,}8 = 2\\) litros em 4) e só então divida pelo total, o que dá 50%.",
+    "Inverter o \"a mais que\". Se Ana tem 5 reais a mais que Bia, a equação é \\(a = b + 5\\), e não \\(a + 5 = b\\). Teste com números: se Bia tem 10, Ana tem 15.",
+    "Achar que um sistema \\(3 \\times 3\\) só é impossível quando há planos paralelos. No caso do prisma nenhum par é paralelo, e mesmo assim o escalonamento termina em \\(0 = 1\\).",
+    "Parar na conta e não voltar ao texto: responder o valor de \\(x\\) quando a pergunta era o total ou a diferença, ou aceitar quantidade negativa ou fracionária para algo que se conta em unidades."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Em um estacionamento há carros e motos, em um total de 30 veículos e 96 rodas. Monte o sistema e descubra quantos são os carros e quantas são as motos.",
+     "r": "Com \\(c\\) carros e \\(m\\) motos: veículos, \\(c + m = 30\\); rodas, \\(4c + 2m = 96\\). Dividindo a segunda por 2, \\(2c + m = 48\\). Subtraindo a primeira, \\(c = 18\\) e \\(m = 12\\). Conferência: \\(72 + 24 = 96\\) rodas.",
+     "gab": {
+      "t": "num",
+      "v": [
+       18,
+       12
+      ],
+      "u": "",
+      "dica": "carros e motos; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Misturam-se 2 litros de suco com 30% de polpa e 3 litros de suco com 50% de polpa. Qual é a porcentagem de polpa da mistura?",
+     "r": "Polpa: \\(0{,}30 \\cdot 2 + 0{,}50 \\cdot 3 = 0{,}6 + 1{,}5 = 2{,}1\\) litros em \\(2 + 3 = 5\\) litros. Teor: \\(\\frac{2{,}1}{5} = 0{,}42 = 42\\%\\). A média simples, 40%, estaria errada porque os volumes são diferentes.",
+     "gab": {
+      "t": "num",
+      "v": [
+       42
+      ],
+      "u": "%",
+      "dica": "porcentagem de polpa"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Em que ponto as retas \\(2x + 3y = 12\\) e \\(x - y = 1\\) se cruzam?",
+     "r": "Da segunda, \\(x = y + 1\\). Na primeira, \\(2y + 2 + 3y = 12\\), então \\(y = 2\\) e \\(x = 3\\). As retas se cruzam em \\((3, 2)\\). Conferência: \\(6 + 6 = 12\\) e \\(3 - 2 = 1\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       2
+      ],
+      "u": "",
+      "dica": "x e y do ponto; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma torrefação mistura café de 28 reais o quilo com café de 40 reais o quilo para obter 60 kg de uma mistura que custa 33 reais o quilo. Quantos quilos de cada café ela usa?",
+     "r": "Com \\(x\\) kg do café de 28 e \\(y\\) kg do café de 40: \\(x + y = 60\\) e \\(28x + 40y = 33 \\cdot 60 = 1980\\). Trocando \\(x = 60 - y\\): \\(1680 + 12y = 1980\\), \\(y = 25\\) e \\(x = 35\\). Conferência: \\(28 \\cdot 35 + 40 \\cdot 25 = 980 + 1000 = 1980\\) reais.",
+     "gab": {
+      "t": "num",
+      "v": [
+       35,
+       25
+      ],
+      "u": "kg",
+      "dica": "kg do café de 28 e kg do café de 40; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Considere as retas \\(2x - 3y = 4\\) e \\(6x - 9y = m\\). (a) Para qual valor de \\(m\\) elas são coincidentes? (b) Quantas soluções tem o sistema quando \\(m = 10\\)?",
+     "r": "As razões dos coeficientes são \\(\\frac{2}{6} = \\frac{-3}{-9} = \\frac{1}{3}\\), então as retas são paralelas ou coincidentes para qualquer \\(m\\). (a) Coincidem quando \\(\\frac{4}{m} = \\frac{1}{3}\\), isto é, \\(m = 12\\). (b) Com \\(m = 10\\), a segunda reta é paralela à primeira e distinta dela: o sistema não tem solução, ou seja, 0 soluções.",
+     "gab": {
+      "t": "num",
+      "v": [
+       12,
+       0
+      ],
+      "u": "",
+      "dica": "m; número de soluções; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um caixa eletrônico entregou 20 notas, de 10, 20 e 50 reais, em um total de 440 reais. O número de notas de 10 foi o dobro do número de notas de 50. Quantas notas de cada valor foram entregues?",
+     "r": "Com \\(a\\), \\(b\\) e \\(c\\) notas de 10, 20 e 50: \\(a + b + c = 20\\), \\(10a + 20b + 50c = 440\\) e \\(a = 2c\\). Trocando \\(a\\): \\(b + 3c = 20\\) e \\(20b + 70c = 440\\), ou \\(2b + 7c = 44\\). De \\(b = 20 - 3c\\): \\(40 - 6c + 7c = 44\\), \\(c = 4\\). Então \\(a = 8\\) e \\(b = 8\\). Conferência: \\(80 + 160 + 200 = 440\\) reais em 20 notas.",
+     "gab": {
+      "t": "num",
+      "v": [
+       8,
+       8,
+       4
+      ],
+      "u": "",
+      "dica": "notas de 10, de 20 e de 50; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Para conservar azeitonas, uma cozinha industrial precisa de 600 g de salmoura com 10% de sal, em massa. No estoque há apenas duas salmouras prontas: uma com 5% de sal e outra com 20% de sal. Quantos gramas de cada uma devem ser misturados?",
+     "r": "Passo 1: \\(x\\) = gramas da salmoura de 5%, \\(y\\) = gramas da salmoura de 20%. Passo 2: massa, \\(x + y = 600\\); sal, \\(0{,}05x + 0{,}20y = 0{,}10 \\cdot 600 = 60\\). Passo 3: com \\(x = 600 - y\\), \\(30 - 0{,}05y + 0{,}20y = 60\\), então \\(0{,}15y = 30\\), \\(y = 200\\) e \\(x = 400\\). Conferência: \\(0{,}05 \\cdot 400 + 0{,}20 \\cdot 200 = 20 + 40 = 60\\) g de sal. A pegadinha é dividir meio a meio: 300 g de cada dariam 12,5% de sal.",
+     "gab": {
+      "t": "num",
+      "v": [
+       400,
+       200
+      ],
+      "u": "g",
+      "dica": "gramas da de 5% e gramas da de 20%; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Os planos \\(x + 2y - z = 0\\), \\(2x - y + 3z = 0\\) e \\(3x + y + kz = 0\\) passam pela origem. (a) Para qual valor de \\(k\\) eles têm uma reta inteira em comum? (b) Para esse \\(k\\), determine \\(x\\) e \\(y\\) no ponto dessa reta que tem \\(z = 3\\).",
+     "r": "Passo 1: o sistema é homogêneo; há soluções além da origem só se \\(D = 0\\). Por Sarrus, \\(D = (-k + 18 - 2) - (3 + 3 + 4k) = 10 - 5k\\). Passo 2: \\(D = 0\\) para \\(k = 2\\) (repare que, com \\(k = 2\\), a terceira equação é a soma das duas primeiras). Passo 3: use as duas primeiras equações. Da primeira, \\(z = x + 2y\\). Na segunda, \\(2x - y + 3x + 6y = 0\\), então \\(y = -x\\) e \\(z = -x\\). Solução geral: \\((t,\\ -t,\\ -t)\\). Passo 4: \\(z = 3\\) pede \\(t = -3\\): \\(x = -3\\) e \\(y = 3\\). Conferência na terceira: \\(-9 + 3 + 6 = 0\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2,
+       -3,
+       3
+      ],
+      "u": "",
+      "dica": "k; x; y; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) A academia A cobra 120 reais de matrícula e 80 reais por mês. A academia B não cobra matrícula e custa 100 reais por mês. Cada plano é uma reta que dá o gasto total em função do número de meses. Depois de quantos meses os gastos totais ficam iguais, e quanto cada pessoa terá pago até esse momento?",
+     "r": "Passo 1: com \\(m\\) meses e gasto \\(y\\) em reais, A é a reta \\(y = 120 + 80m\\) e B é a reta \\(y = 100m\\). Passo 2: o cruzamento vem de \\(120 + 80m = 100m\\), isto é, \\(m = 6\\). Passo 3: \\(y = 100 \\cdot 6 = 600\\) reais (em A, \\(120 + 480 = 600\\)). Antes de 6 meses, B sai mais barato; depois, A. A pegadinha é comparar só as mensalidades e concluir que A é sempre melhor.",
+     "gab": {
+      "t": "num",
+      "v": [
+       6,
+       600
+      ],
+      "u": "",
+      "dica": "meses; gasto em reais; sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual deve ser o valor de \\(d\\) para que o plano \\(x + 2y - z = d\\) passe pelo ponto \\((3, 1, 2)\\)?",
+     "r": "Um ponto pertence ao plano quando suas coordenadas satisfazem a equação: \\(d = 3 + 2 \\cdot 1 - 2 = 3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3
+      ],
+      "u": "",
+      "dica": "valor de d"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Os planos \\(x + y + z = 10\\) e \\(x - y + z = 4\\) se cortam em uma reta. Em todos os pontos dessa reta, \\(y\\) tem o mesmo valor e a soma \\(x + z\\) também. Determine esses dois valores.",
+     "r": "Subtraindo a segunda equação da primeira, \\(2y = 6\\), então \\(y = 3\\). Somando as duas, \\(2x + 2z = 14\\), então \\(x + z = 7\\). O sistema é possível e indeterminado: as soluções são \\((t,\\ 3,\\ 7 - t)\\), mas \\(y\\) e \\(x + z\\) ficam determinados.",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       7
+      ],
+      "u": "",
+      "dica": "y; x + z; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Uma fábrica de ração mistura milho (10% de proteína, 1 real o quilo), soja (40% de proteína, 3 reais o quilo) e farelo de trigo (20% de proteína, 2 reais o quilo). Ela quer 100 kg de ração com 22% de proteína, gastando exatamente 190 reais nos ingredientes. Quantos quilos de cada ingrediente deve usar? (Os valores são de um exemplo, não de tabela real.)",
+     "r": "Passo 1: \\(x\\), \\(y\\) e \\(z\\) são os quilos de milho, soja e farelo. Passo 2: massa, \\(x + y + z = 100\\); proteína, \\(0{,}1x + 0{,}4y + 0{,}2z = 22\\), ou \\(x + 4y + 2z = 220\\); custo, \\(x + 3y + 2z = 190\\). Passo 3: proteína menos custo dá \\(y = 30\\). Passo 4: sobram \\(x + z = 70\\) e \\(x + 2z = 100\\); subtraindo, \\(z = 30\\) e \\(x = 40\\). Conferência: proteína \\(4 + 12 + 6 = 22\\) kg; custo \\(40 + 90 + 60 = 190\\) reais. Resposta: 40 kg de milho, 30 kg de soja e 30 kg de farelo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       40,
+       30,
+       30
+      ],
+      "u": "kg",
+      "dica": "milho, soja e farelo; sep. por ;"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Em uma prova de 20 questões, cada acerto vale 5 pontos e cada erro desconta 2 pontos. Um aluno respondeu a todas e fez 65 pontos. Com \\(x\\) acertos e \\(y\\) erros, o sistema que modela a situação é:",
+     "alts": [
+      "\\(x + y = 65\\) e \\(5x - 2y = 20\\)",
+      "\\(x + y = 20\\) e \\(5x + 2y = 65\\)",
+      "\\(x + y = 20\\) e \\(5x - 2y = 65\\)",
+      "\\(x - y = 20\\) e \\(5x - 2y = 65\\)",
+      "\\(5x + 2y = 20\\) e \\(x - y = 65\\)"
+     ],
+     "c": 2,
+     "com": "A primeira equação conta questões (\\(x + y = 20\\)) e a segunda conta pontos (\\(5x - 2y = 65\\)); resolvendo, 15 acertos e 5 erros. A pegadinha é somar os 2 pontos de cada erro em vez de descontar, ou trocar os totais 20 e 65 de lugar."
+    },
+    {
+     "q": "Misturando 3 litros de tinta com 10% de pigmento e 1 litro de tinta com 50% de pigmento, o teor de pigmento da mistura é:",
+     "alts": [
+      "60%",
+      "30%",
+      "40%",
+      "20%",
+      "15%"
+     ],
+     "c": 3,
+     "com": "Pigmento: \\(0{,}10 \\cdot 3 + 0{,}50 \\cdot 1 = 0{,}8\\) litro em 4 litros, isto é, 20%. A média simples (30%) só valeria com volumes iguais, e somar as porcentagens (60%) nunca vale."
+    },
+    {
+     "q": "No plano cartesiano, o sistema \\(2x - y = 3\\) e \\(4x - 2y = 1\\) representa:",
+     "alts": [
+      "duas retas concorrentes, com uma solução",
+      "duas retas paralelas distintas, sem solução",
+      "duas retas coincidentes, com infinitas soluções",
+      "duas retas perpendiculares, com uma solução",
+      "duas retas que passam pela origem"
+     ],
+     "c": 1,
+     "com": "\\(\\frac{2}{4} = \\frac{-1}{-2} = \\frac{1}{2}\\), mas \\(\\frac{3}{1} \\ne \\frac{1}{2}\\): mesma inclinação e termos independentes que não acompanham, logo paralelas distintas. A pegadinha é ver os coeficientes proporcionais e marcar \"coincidentes\" sem conferir o termo independente."
+    },
+    {
+     "q": "Os planos \\(x + y + z = 2\\), \\(x + y + z = 5\\) e \\(x - y = 0\\) formam um sistema:",
+     "alts": [
+      "possível e determinado: os três se encontram em um ponto",
+      "possível e indeterminado: os três têm uma reta em comum",
+      "possível e indeterminado: os três coincidem",
+      "impossível: os três planos são paralelos",
+      "impossível: dois planos são paralelos distintos e o terceiro corta os dois"
+     ],
+     "c": 4,
+     "com": "Os dois primeiros têm os mesmos coeficientes e termos independentes diferentes: são paralelos distintos, e nenhum ponto está nos dois. O terceiro, \\(x - y = 0\\), não é paralelo a eles e corta cada um em uma reta, mas isso não cria ponto comum aos três. A pegadinha é dizer que os três são paralelos."
+    },
+    {
+     "q": "Sobre o sistema homogêneo \\(2x - y = 0\\) e \\(6x - 3y = 0\\), é correto afirmar que:",
+     "alts": [
+      "as duas equações são a mesma reta pela origem, e as soluções são os pares \\((t,\\ 2t)\\)",
+      "a única solução é \\((0, 0)\\)",
+      "o sistema é impossível, porque \\(D = 0\\)",
+      "as retas são paralelas distintas",
+      "qualquer par \\((x, y)\\) é solução"
+     ],
+     "c": 0,
+     "com": "A segunda equação é o triplo da primeira, e \\(D = -6 + 6 = 0\\): as duas são a reta \\(y = 2x\\), com soluções \\((t,\\ 2t)\\), como \\((1, 2)\\) e \\((-3, -6)\\). Homogêneo nunca é impossível, e infinitas soluções não quer dizer que qualquer par serve: \\((1, 1)\\) não é solução."
+    }
+   ],
+   "cards": [
+    {
+     "f": "As duas equações de um problema de mistura",
+     "v": "Quantidade total: \\(x + y = Q\\). Ingrediente: \\(p_1x + p_2y = pQ\\)."
+    },
+    {
+     "f": "\"Ana tem 5 a mais que Bia\" em equação",
+     "v": "\\(a = b + 5\\) (o 5 entra do lado de quem tem menos)."
+    },
+    {
+     "f": "1 litro a 40% misturado com 1 litro a 80% dá que teor?",
+     "v": "60%: \\(0{,}4 + 0{,}8 = 1{,}2\\) litro de ingrediente em 2 litros. A média simples só vale porque os volumes são iguais."
+    },
+    {
+     "f": "O que cada equação representa em um sistema \\(2 \\times 2\\) e em um \\(3 \\times 3\\)?",
+     "v": "Uma reta no plano; um plano no espaço. A solução é o que todos têm em comum."
+    },
+    {
+     "f": "Por que um sistema homogêneo nunca é impossível?",
+     "v": "Todas as retas ou planos passam pela origem, que é sempre solução. Com \\(D = 0\\) há infinitas soluções proporcionais."
+    }
+   ],
+   "figs": [
+    {
+     "s": 1,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 300\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"mt6ak\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker></defs><rect x=\"60\" y=\"124.0\" width=\"92\" height=\"102.0\" fill=\"#3D2A9E\" fill-opacity=\"0.06\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><rect x=\"60\" y=\"205.6\" width=\"92\" height=\"20.4\" fill=\"#8762F3\" fill-opacity=\"0.75\"/><rect x=\"60\" y=\"124.0\" width=\"92\" height=\"102.0\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><text x=\"106.0\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2A2732\" font-weight=\"600\">x = 6 litros</text><text x=\"106.0\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2A2732\">20% de polpa</text><text x=\"106.0\" y=\"246\" text-anchor=\"middle\" font-size=\"13\" fill=\"#8762F3\" font-weight=\"600\">1,2 L de polpa</text><rect x=\"232\" y=\"158.0\" width=\"92\" height=\"68.0\" fill=\"#3D2A9E\" fill-opacity=\"0.06\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><rect x=\"232\" y=\"192.0\" width=\"92\" height=\"34.0\" fill=\"#8762F3\" fill-opacity=\"0.75\"/><rect x=\"232\" y=\"158.0\" width=\"92\" height=\"68.0\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><text x=\"278.0\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2A2732\" font-weight=\"600\">y = 4 litros</text><text x=\"278.0\" y=\"150\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2A2732\">50% de polpa</text><text x=\"278.0\" y=\"246\" text-anchor=\"middle\" font-size=\"13\" fill=\"#8762F3\" font-weight=\"600\">2,0 L de polpa</text><rect x=\"470\" y=\"56.0\" width=\"92\" height=\"170.0\" fill=\"#3D2A9E\" fill-opacity=\"0.06\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><rect x=\"470\" y=\"171.6\" width=\"92\" height=\"54.4\" fill=\"#8762F3\" fill-opacity=\"0.75\"/><rect x=\"470\" y=\"56.0\" width=\"92\" height=\"170.0\" fill=\"none\" stroke=\"#1B1726\" stroke-width=\"1.5\"/><text x=\"516.0\" y=\"32\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2A2732\" font-weight=\"600\">10 litros</text><text x=\"516.0\" y=\"48\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2A2732\">32% de polpa</text><text x=\"516.0\" y=\"246\" text-anchor=\"middle\" font-size=\"13\" fill=\"#8762F3\" font-weight=\"600\">3,2 L de polpa</text><text x=\"192\" y=\"200\" text-anchor=\"middle\" font-size=\"22\" fill=\"#1B1726\">+</text><line x1=\"356\" y1=\"194\" x2=\"440\" y2=\"194\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#mt6ak)\"/><text x=\"398\" y=\"184\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2A2732\">mistura</text><text x=\"60\" y=\"282\" text-anchor=\"start\" font-size=\"14\" fill=\"#1B1726\">volume:  x + y = 10</text><text x=\"300\" y=\"282\" text-anchor=\"start\" font-size=\"14\" fill=\"#1B1726\">polpa:  0,20x + 0,50y = 3,2</text></svg>",
+     "leg": "As alturas estão em escala: 1,2 L de polpa de um suco mais 2,0 L do outro formam os 3,2 L de polpa dos 10 litros finais."
+    },
+    {
+     "s": 3,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 320\" font-family=\"Space Grotesk, sans-serif\"><polygon points=\"110,170 40,212 110,254 180,212\" fill=\"#D99A1E\" fill-opacity=\"0.13\" stroke=\"#1B1726\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><polygon points=\"110,170 40,212 40,114 110,72\" fill=\"#8762F3\" fill-opacity=\"0.13\" stroke=\"#1B1726\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><polygon points=\"110,170 180,212 180,114 110,72\" fill=\"#3D2A9E\" fill-opacity=\"0.13\" stroke=\"#1B1726\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><circle cx=\"110\" cy=\"170\" r=\"5\" fill=\"#8762F3\"/><text x=\"110\" y=\"34\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2A2732\" font-weight=\"600\">canto de sala</text><text x=\"110\" y=\"286\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2A2732\">um ponto em comum</text><text x=\"110\" y=\"304\" text-anchor=\"middle\" font-size=\"13\" fill=\"#8762F3\" font-weight=\"600\">SPD</text><polygon points=\"320,78 252,58 252,208 320,228\" fill=\"#8762F3\" fill-opacity=\"0.13\" stroke=\"#1B1726\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><polygon points=\"320,78 388,58 388,208 320,228\" fill=\"#3D2A9E\" fill-opacity=\"0.13\" stroke=\"#1B1726\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><polygon points=\"320,78 362,112 362,262 320,228\" fill=\"#D99A1E\" fill-opacity=\"0.13\" stroke=\"#1B1726\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><line x1=\"320\" y1=\"78\" x2=\"320\" y2=\"228\" stroke=\"#8762F3\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"320\" y=\"34\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2A2732\" font-weight=\"600\">folhas de um livro</text><text x=\"320\" y=\"286\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2A2732\">uma reta em comum</text><text x=\"320\" y=\"304\" text-anchor=\"middle\" font-size=\"13\" fill=\"#8762F3\" font-weight=\"600\">SPI</text><polygon points=\"448,256 528,256 614,172 534,172\" fill=\"#D99A1E\" fill-opacity=\"0.13\" stroke=\"#1B1726\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><polygon points=\"528,256 488,196 574,112 614,172\" fill=\"#3D2A9E\" fill-opacity=\"0.13\" stroke=\"#1B1726\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><polygon points=\"448,256 488,196 574,112 534,172\" fill=\"#8762F3\" fill-opacity=\"0.13\" stroke=\"#1B1726\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><line x1=\"448\" y1=\"256\" x2=\"534\" y2=\"172\" stroke=\"#D99A1E\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><line x1=\"528\" y1=\"256\" x2=\"614\" y2=\"172\" stroke=\"#D99A1E\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><line x1=\"488\" y1=\"196\" x2=\"574\" y2=\"112\" stroke=\"#D99A1E\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-dasharray=\"6 4\"/><text x=\"530\" y=\"34\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2A2732\" font-weight=\"600\">faces de um prisma</text><text x=\"530\" y=\"286\" text-anchor=\"middle\" font-size=\"13\" fill=\"#2A2732\">nenhum ponto nos três</text><text x=\"530\" y=\"304\" text-anchor=\"middle\" font-size=\"13\" fill=\"#8762F3\" font-weight=\"600\">SI</text></svg>",
+     "leg": "Três planos podem ter em comum um ponto (canto de sala), uma reta (lombada do livro) ou nada (as arestas tracejadas do prisma são paralelas e nunca se encontram)."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Hazzan, S. Fundamentos de Matemática Elementar, vol. 4 (Sequências, Matrizes, Determinantes e Sistemas), Atual, capítulo de sistemas lineares (sistemas homogêneos e discussão)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 2, Ática, capítulo de sistemas lineares (problemas e interpretação geométrica)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 2, Saraiva, capítulo de sistemas lineares"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Algebra and Trigonometry 2e, seção 11.1, Systems of Linear Equations: Two Variables (em inglês; modelagem com sistemas e retas)",
+     "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/11-1-systems-of-linear-equations-two-variables"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. Algebra and Trigonometry 2e, seção 11.2, Systems of Linear Equations: Three Variables (em inglês; sistemas 3 × 3 como interseção de planos)",
+     "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/11-2-systems-of-linear-equations-three-variables"
+    }
+   ],
+   "le": "Iezzi e Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulo de sistemas lineares (problemas, discussão e sistemas homogêneos).",
+   "video": "",
+   "id": 199,
+   "missao": {
+    "gancho": {
+     "h": "Suco forte, suco fraco",
+     "p": "Você mistura 1 litro de suco com 20% de polpa e 3 litros de suco com 60% de polpa.",
+     "palpite": {
+      "q": "Qual é o teor de polpa da mistura?",
+      "alts": [
+       "40%",
+       "50%",
+       "80%",
+       "60%"
+      ],
+      "c": 1,
+      "rev": "A polpa soma \\(0{,}2 + 1{,}8 = 2\\) litros em 4 litros: 50%. A média simples (40%) só valeria com volumes iguais, e somar as porcentagens (80%) nunca vale."
+     }
+    },
+    "sabia": "Ouro 24 quilates é ouro puro. O ouro 18 quilates das joias tem 18 partes de ouro em cada 24, ou seja, 75%.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Lia tem 5 figurinhas a mais que Rui. Com \\(x\\) = figurinhas de Lia e \\(y\\) = figurinhas de Rui, a equação é…",
+      "alts": [
+       "\\(x = y + 5\\)",
+       "\\(x + 5 = y\\)",
+       "\\(x + y = 5\\)",
+       "\\(x = 5y\\)"
+      ],
+      "c": 0,
+      "com": "Quem tem mais é Lia: some 5 ao lado de Rui para igualar. Teste: Rui 10, Lia 15."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Misturando 2 kg de café de 30 reais o quilo com 3 kg de café de 40 reais o quilo, quanto custa o quilo da mistura, em reais?",
+      "r": 36,
+      "com": "Valor total: \\(60 + 120 = 180\\) reais em 5 kg. \\(180 \\div 5 = 36\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "pares",
+      "q": "Ligue cada par de retas ao que elas têm em comum.",
+      "pares": [
+       [
+        "\\(x + y = 2\\) e \\(x - y = 0\\)",
+        "um ponto"
+       ],
+       [
+        "\\(x + y = 2\\) e \\(x + y = 5\\)",
+        "nenhum ponto"
+       ],
+       [
+        "\\(x + y = 2\\) e \\(3x + 3y = 6\\)",
+        "infinitos pontos"
+       ]
+      ],
+      "com": "Coeficientes não proporcionais: concorrentes. Proporcionais com outro termo independente: paralelas. Tudo proporcional: a mesma reta."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Três planos que se encontram como as folhas de um livro aberto têm em comum…",
+      "alts": [
+       "um ponto",
+       "uma reta",
+       "nada",
+       "um plano"
+      ],
+      "c": 1,
+      "com": "A lombada é uma reta que está nas três folhas: infinitas soluções (SPI)."
+     },
+     {
+      "apos": 4,
+      "tipo": "vf",
+      "q": "Em um sistema homogêneo, todas as retas (ou planos) passam pela origem.",
+      "v": true,
+      "com": "Com termos independentes iguais a zero, o ponto com todas as coordenadas nulas satisfaz cada equação."
+     },
+     {
+      "apos": 5,
+      "tipo": "numero",
+      "q": "Academia A: 60 reais de matrícula mais 50 reais por mês. Academia B: 70 reais por mês, sem matrícula. Depois de quantos meses o gasto total fica igual?",
+      "r": 3,
+      "com": "\\(60 + 50m = 70m\\), então \\(20m = 60\\) e \\(m = 3\\). As duas retas se cruzam em 3 meses, com 210 reais."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": -1.5,
+        "b": 3
+       }
+      },
+      "missao": "A equação \\(3x + 2y = 6\\) vira \\(y = -1{,}5x + 3\\). Monte essa reta.",
+      "dica": "Ela corta o eixo y em 3 e desce 1,5 a cada passo para a direita.",
+      "fim": "Ela cruza a reta \\(x - 2y = 2\\) no ponto \\((2, 0)\\): esse ponto é a solução do sistema formado pelas duas."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "linear",
+       "alvo": {
+        "a": 2,
+        "b": 0
+       }
+      },
+      "missao": "A equação homogênea \\(2x - y = 0\\) é a reta \\(y = 2x\\). Monte essa reta.",
+      "fim": "Ela passa pela origem, como toda reta de um sistema homogêneo. Com \\(6x - 3y = 0\\), que é a mesma reta, as soluções são os pares \\((t,\\ 2t)\\)."
+     },
+     {
+      "w": "receita",
+      "cfg": {
+       "base": 4,
+       "alvo": 6,
+       "ing": [
+        [
+         "Farinha",
+         2,
+         "xíc."
+        ],
+        [
+         "Açúcar",
+         1,
+         "xíc."
+        ],
+        [
+         "Manteiga",
+         1,
+         "xíc."
+        ]
+       ]
+      },
+      "missao": "O biscoito serve 4 pessoas na proporção 2 : 1 : 1. Ajuste a receita para 6 pessoas.",
+      "dica": "Tudo é multiplicado por \\(\\frac{6}{4} = 1{,}5\\).",
+      "fim": "3 de farinha, 1,5 de açúcar e 1,5 de manteiga: outra solução do mesmo sistema homogêneo, na mesma proporção."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "Em um estacionamento há 10 veículos, entre carros e motos, e 32 rodas. Quantos são os carros?",
+      "r": 6,
+      "com": "\\(c + m = 10\\) e \\(4c + 2m = 32\\). Dividindo a segunda por 2 e subtraindo a primeira, \\(c = 6\\)."
+     },
+     {
+      "tipo": "escolha",
+      "q": "Com \\(x\\) litros de suco a 20% de polpa e \\(y\\) litros a 50%, a equação que diz \"3,2 litros de polpa\" é…",
+      "alts": [
+       "\\(0{,}2x + 0{,}5y = 3{,}2\\)",
+       "\\(20x + 50y = 3{,}2\\)",
+       "\\(x + y = 3{,}2\\)",
+       "\\(0{,}7(x + y) = 3{,}2\\)"
+      ],
+      "c": 0,
+      "com": "Polpa é teor vezes quantidade, somada nos dois sucos."
+     },
+     {
+      "tipo": "vf",
+      "q": "Misturando um suco de 20% de polpa com um de 50%, dá para chegar a 60% de polpa.",
+      "v": false,
+      "com": "O teor da mistura fica sempre entre os teores dos ingredientes."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue a imagem dos três planos ao tipo de sistema.",
+      "pares": [
+       [
+        "canto de uma sala",
+        "SPD"
+       ],
+       [
+        "folhas de um livro aberto",
+        "SPI"
+       ],
+       [
+        "chão, teto e uma parede",
+        "SI"
+       ]
+      ],
+      "com": "Um ponto em comum, uma reta em comum, ou nenhum ponto comum aos três."
+     },
+     {
+      "tipo": "numero",
+      "q": "As retas \\(x + y = 7\\) e \\(x - y = 1\\) se cruzam em que valor de x?",
+      "r": 4,
+      "com": "Somando as equações, \\(2x = 8\\). O ponto é \\((4, 3)\\)."
+     },
+     {
+      "tipo": "estima",
+      "q": "Quantos por cento de ouro tem uma liga feita com 10 g de ouro puro e 30 g de outros metais?",
+      "min": 0,
+      "max": 100,
+      "passo": 5,
+      "r": 25,
+      "tol": 2.5,
+      "un": "%",
+      "com": "\\(\\frac{10}{40} = 25\\%\\). O total da liga é 40 g, não 30 g."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene o roteiro para resolver um problema com sistema.",
+      "itens": [
+       "nomeie as incógnitas, com unidade",
+       "escreva uma equação para cada informação",
+       "resolva o sistema",
+       "confira no texto e responda o que foi pedido"
+      ],
+      "com": "Modelar vem antes de calcular, e conferir no enunciado vem por último."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "montar",
+     "q": "\\(x\\) = notas de 10 reais, \\(y\\) = notas de 20 reais. Monte: o valor total é 170 reais.",
+     "tiles": [
+      "\\(10x\\)",
+      "+",
+      "\\(20y\\)",
+      "=",
+      "170",
+      "\\(20x\\)",
+      "\\(10y\\)",
+      "11"
+     ],
+     "r": [
+      "\\(10x\\)",
+      "+",
+      "\\(20y\\)",
+      "=",
+      "170"
+     ],
+     "ou": [
+      [
+       "\\(20y\\)",
+       "+",
+       "\\(10x\\)",
+       "=",
+       "170"
+      ]
+     ],
+     "com": "Cada nota multiplica o seu valor: \\(10x + 20y = 170\\). O 11 seria o total de notas, que vai em outra equação."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "\\(x\\) litros a 20% de polpa e \\(y\\) litros a 50% formam 10 litros a 32%.",
+     "txt": "volume: \\(x + y =\\) [] ; polpa: \\(0{,}2x + 0{,}5y =\\) []",
+     "tiles": [
+      "10",
+      "3,2",
+      "32",
+      "0,7",
+      "7"
+     ],
+     "r": [
+      "10",
+      "3,2"
+     ],
+     "com": "O volume soma 10 litros. A polpa é \\(0{,}32 \\cdot 10 = 3{,}2\\) litros, não 32."
+    },
+    {
+     "tipo": "numero",
+     "q": "Misturando 1 kg de castanha de 60 reais o quilo com 3 kg de amendoim de 20 reais o quilo, quanto custa o quilo da mistura, em reais?",
+     "r": 30,
+     "com": "Valor: \\(60 + 60 = 120\\) reais em 4 kg, ou seja, 30 reais o quilo. A média simples (40) ignora as quantidades."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue cada par de retas à posição.",
+     "pares": [
+      [
+       "\\(x + 2y = 4\\) e \\(2x + 4y = 8\\)",
+       "coincidentes"
+      ],
+      [
+       "\\(x + 2y = 4\\) e \\(x + 2y = 1\\)",
+       "paralelas distintas"
+      ],
+      [
+       "\\(x + 2y = 4\\) e \\(x - y = 1\\)",
+       "concorrentes"
+      ]
+     ],
+     "com": "Compare as razões dos coeficientes e, se forem iguais, a dos termos independentes."
+    },
+    {
+     "tipo": "widget",
+     "w": "plano",
+     "cfg": {
+      "pontos": [
+       [
+        2,
+        1
+       ]
+      ]
+     },
+     "q": "Marque o ponto onde as retas \\(x + y = 3\\) e \\(2x - y = 3\\) se cruzam.",
+     "resp": "o ponto (2, 1)",
+     "com": "Somando as equações, \\(3x = 6\\), \\(x = 2\\); daí \\(y = 1\\)."
+    },
+    {
+     "tipo": "escolha",
+     "q": "Os planos \\(x + y + z = 1\\) e \\(2x + 2y + 2z = 5\\) são…",
+     "alts": [
+      "paralelos distintos",
+      "coincidentes",
+      "concorrentes em uma reta"
+     ],
+     "c": 0,
+     "com": "Os coeficientes dobram, mas o termo independente não (seria 2). Nenhum ponto está nos dois."
+    },
+    {
+     "tipo": "vf",
+     "q": "As duas retas de um sistema homogêneo \\(2 \\times 2\\) podem ser paralelas distintas.",
+     "v": false,
+     "com": "As duas passam pela origem, então têm pelo menos esse ponto em comum."
+    },
+    {
+     "tipo": "reta",
+     "q": "No sistema homogêneo \\(x - 2y = 0\\) e \\(3x + ky = 0\\), leve o ponto até o \\(k\\) que dá infinitas soluções.",
+     "min": -10,
+     "max": 10,
+     "passo": 1,
+     "marcas": 2,
+     "ini": 0,
+     "r": -6,
+     "com": "\\(D = k + 6\\). Com \\(k = -6\\), a segunda equação é o triplo da primeira: a mesma reta pela origem."
+    }
+   ]
   }
  ]
 }

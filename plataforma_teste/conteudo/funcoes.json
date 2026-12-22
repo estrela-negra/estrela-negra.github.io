@@ -5204,6 +5204,698 @@
      "com": "\\(50 + 40 + 30 - 15 - 10 - 5 + 5 = 95\\). Soma os três, tira as interseções de dois, devolve a tripla."
     }
    ]
+  },
+  {
+   "t": "Funções definidas por partes e problemas de máximo e mínimo",
+   "tema": "Funções",
+   "min": 30,
+   "intro": "Conta de água, plano de celular e imposto de renda mudam de regra conforme a faixa: são funções definidas por partes. Já o melhor preço, a maior área e a altura máxima de um lançamento saem do vértice de uma parábola. Este conteúdo junta as duas ideias, do jeito que o ENEM e os vestibulares cobram.",
+   "secoes": [
+    {
+     "h": "Uma regra para cada faixa",
+     "p": [
+      "Um plano de celular cobra R$ 40,00 por mês com 10 GB de internet. Passou disso, cada GB extra custa R$ 3,00. Quem usa 6 GB paga 40 reais. Quem usa 10 GB também paga 40. Quem usa 14 GB paga \\(40 + 3 \\cdot 4 = 52\\) reais. Não existe uma fórmula única que sirva para todo mundo: até 10 GB a conta é constante, e depois de 10 GB ela cresce como uma função afim.",
+      "Esse é o desenho de uma <b>função definida por partes</b>: o domínio é dividido em faixas, e cada faixa tem a sua lei. Para o plano, com \\(x\\) em GB: \\[P(x) = \\begin{cases} 40, & 0 \\le x \\le 10 \\\\ 40 + 3(x - 10), & x \\gt 10 \\end{cases}\\] A chave se lê de cima para baixo, e a condição à direita diz quando cada linha vale. Conta de água, tarifa de energia, frete, estacionamento e imposto de renda têm essa mesma estrutura.",
+      "O detalhe que dá sentido ao \\(x - 10\\): na segunda faixa só se paga a mais pelo que <b>passou</b> do limite. Os 10 primeiros GB já estão pagos nos 40 reais. Quase todo erro neste assunto vem de esquecer isso."
+     ]
+    },
+    {
+     "h": "Como calcular, desenhar e conferir as emendas",
+     "p": [
+      "Calcular o valor de uma função por partes tem dois passos, sempre nesta ordem. Primeiro, descubra em qual faixa o \\(x\\) cai. Depois, use só a lei daquela faixa. Em \\[f(x) = \\begin{cases} 2x + 1, & x \\lt 1 \\\\ x^2 - 4, & 1 \\le x \\lt 4 \\\\ 20 - x, & x \\ge 4 \\end{cases}\\] temos \\(f(0) = 1\\) pela primeira linha, \\(f(1) = 1 - 4 = -3\\) pela segunda (o 1 pertence à faixa do meio, por causa do \\(\\le\\)) e \\(f(4) = 20 - 4 = 16\\) pela terceira.",
+      "O gráfico é montado em pedaços: desenhe cada lei só dentro da sua faixa. Na fronteira, <b>bolinha cheia</b> na ponta que pertence à faixa e <b>bolinha vazia</b> na que não pertence. Para saber se os pedaços se encontram, calcule as duas leis na fronteira. No plano de celular, \\(40\\) e \\(40 + 3(10 - 10) = 40\\) coincidem: o gráfico é uma linha sem interrupção, com uma “quina” em \\(x = 10\\). Já uma loja que cobra frete de R$ 15,00 em compras abaixo de R$ 200,00 e dá frete grátis a partir desse valor tem um <b>salto</b>: o frete cai de 15 para 0 de uma vez.",
+      "Você já conhece uma função por partes famosa, o módulo: \\(|x| = x\\) se \\(x \\ge 0\\) e \\(|x| = -x\\) se \\(x \\lt 0\\). O gráfico em V é a emenda de duas retas. Para resolver \\(f(x) = k\\) em uma função por partes, trabalhe faixa por faixa e, no fim, descarte as soluções que caírem fora da faixa em que foram calculadas."
+     ]
+    },
+    {
+     "h": "Imposto por faixas: a alíquota vale só para o pedaço",
+     "p": [
+      "Imposto progressivo é o caso que mais confunde. Considere uma tabela inventada para este exemplo: renda mensal até R$ 2.000,00 é isenta; a parte da renda entre R$ 2.000,00 e R$ 5.000,00 paga 10%; a parte acima de R$ 5.000,00 paga 20%. A palavra importante é <b>parte</b>. Quem ganha R$ 6.000,00 não paga 20% de 6.000. Paga zero sobre os primeiros 2.000, 10% sobre os 3.000 seguintes e 20% só sobre os 1.000 finais: \\(0 + 300 + 200 = 500\\) reais.",
+      "Em forma de função, com \\(x\\) a renda em reais: \\[I(x) = \\begin{cases} 0, & 0 \\le x \\le 2000 \\\\ 0{,}10\\,(x - 2000), & 2000 \\lt x \\le 5000 \\\\ 300 + 0{,}20\\,(x - 5000), & x \\gt 5000 \\end{cases}\\] O 300 da terceira linha é o imposto acumulado nas faixas anteriores, isto é, \\(I(5000)\\). A regra geral: imposto acumulado até o limite da faixa, mais a alíquota da faixa vezes o que passou do limite.",
+      "Abrindo a terceira linha, \\(300 + 0{,}20x - 1000 = 0{,}20x - 700\\). É daí que vem a “parcela a deduzir” que aparece em tabelas de imposto: aplica-se a alíquota sobre tudo e desconta-se um valor fixo, o que dá o mesmo resultado. Veja na figura que o gráfico não tem salto. Por isso ninguém passa a receber menos por “mudar de faixa”: quem vai de R$ 5.000,00 para R$ 5.100,00 paga só \\(0{,}20 \\cdot 100 = 20\\) reais a mais de imposto."
+     ]
+    },
+    {
+     "h": "Modelagem: da frase para a lei",
+     "p": [
+      "Modelar é traduzir o enunciado em uma função. O roteiro: escolha a variável e diga o que ela mede, escreva cada grandeza do problema em função dela, monte a grandeza pedida e anote o domínio, ou seja, os valores que fazem sentido. Dois modelos resolvem quase tudo no Ensino Médio.",
+      "A <b>função afim</b> aparece quando a taxa de variação é constante: valor fixo mais um tanto por unidade. Cada faixa do plano de celular e do imposto é afim. A <b>função quadrática</b> aparece quando duas grandezas afins são <b>multiplicadas</b>: receita é preço vezes quantidade, área é comprimento vezes largura. Também aparece no lançamento vertical, em que a altura é \\(h(t) = h_0 + v_0 t - 5t^2\\), com \\(g = 10\\ \\mathrm{m/s^2}\\).",
+      "Exemplo de receita. Um show vende 200 ingressos a R$ 20,00. Uma pesquisa indica que, a cada R$ 1,00 de aumento, 5 pessoas desistem. Seja \\(x\\) o aumento, em reais. O preço passa a ser \\(20 + x\\), o público passa a ser \\(200 - 5x\\), e a receita é \\[R(x) = (20 + x)(200 - 5x) = -5x^2 + 100x + 4000.\\] O domínio é \\(0 \\le x \\le 40\\), pois com \\(x = 40\\) ninguém mais vai. O produto de duas afins deu uma quadrática com \\(a \\lt 0\\): aumentar o preço ajuda até certo ponto e depois atrapalha."
+     ]
+    },
+    {
+     "h": "O vértice: máximo, mínimo e o cuidado com o domínio",
+     "p": [
+      "O ponto mais alto ou mais baixo da parábola é o vértice. Para \\(f(x) = ax^2 + bx + c\\): \\[x_V = -\\frac{b}{2a}, \\qquad y_V = f(x_V) = -\\frac{\\Delta}{4a}.\\] Se \\(a \\lt 0\\), a parábola abre para baixo e \\(y_V\\) é o <b>valor máximo</b>. Se \\(a \\gt 0\\), abre para cima e \\(y_V\\) é o <b>valor mínimo</b>. Como a parábola é simétrica, \\(x_V\\) também é a média das raízes, o caminho mais rápido quando a função está fatorada.",
+      "No show, as raízes de \\((20 + x)(200 - 5x)\\) são \\(-20\\) e \\(40\\), então \\(x_V = \\frac{-20 + 40}{2} = 10\\). O melhor preço é \\(20 + 10 = 30\\) reais, com \\(200 - 50 = 150\\) pessoas e receita \\(R(10) = 30 \\cdot 150 = 4500\\) reais, contra 4.000 do preço original. A pergunta define a resposta: o aumento é 10, o preço é 30, a receita máxima é 4.500.",
+      "No lançamento, uma bola arremessada para cima de uma laje a 15 m do chão, com velocidade de 10 m/s, segue \\(h(t) = -5t^2 + 10t + 15\\). A altura máxima ocorre em \\(t_V = -\\frac{10}{2 \\cdot (-5)} = 1\\ \\mathrm{s}\\) e vale \\(h(1) = 20\\ \\mathrm{m}\\). Ela chega ao chão quando \\(h(t) = 0\\), isto é, em \\(t = 3\\ \\mathrm{s}\\). Um exemplo de mínimo: se o custo por peça de uma oficina é \\(C(x) = x^2 - 8x + 20\\) reais ao produzir \\(x\\) centenas de peças, o menor custo é \\(C(4) = 4\\) reais.",
+      "O vértice só resolve o problema se estiver <b>dentro do domínio</b>. Se a casa de shows só permitir aumento de até R$ 6,00, o domínio vira \\(0 \\le x \\le 6\\). Nesse trecho a parábola ainda está subindo, e o máximo fica na ponta: \\(R(6) = 26 \\cdot 170 = 4420\\) reais, como mostra a figura. O mesmo cuidado vale quando a variável precisa ser inteira, como número de pessoas ou de peças: se \\(x_V\\) não for inteiro, compare os dois inteiros vizinhos."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "No ENEM, função por partes aparece em contas de água e de energia, tarifas de transporte, planos de telefonia e tabelas de imposto, quase sempre com a tabela pronta e uma pergunta de cálculo direto ou inverso (“quanto consumiu quem pagou tanto?”). Máximo e mínimo aparecem em receita com preço variável, área de cercados com quantidade fixa de tela e altura de objetos lançados. Os vestibulares gostam de juntar os dois assuntos: um preço que muda de regra a partir de certa quantidade.",
+      "As pegadinhas são poucas e se repetem. Aplicar a taxa da última faixa ao valor inteiro. Usar a lei errada bem na fronteira, por não olhar se o sinal é \\(\\lt\\) ou \\(\\le\\). Responder \\(x_V\\) quando a pergunta era o valor máximo, ou o aumento quando a pergunta era o preço. Aceitar um vértice que está fora do domínio. O hábito que protege: antes de calcular, escreva em uma linha o que é \\(x\\) e qual é a pergunta; depois de calcular, teste o resultado na frase original.",
+      "<b>Resumo para revisar</b>: em função por partes, primeiro ache a faixa do \\(x\\), depois use só a lei dela. Na fronteira, quem decide é o sinal \\(\\le\\) ou \\(\\lt\\). Em tarifa ou imposto por faixas, a taxa maior vale só para o que passou do limite: total = acumulado até o limite + taxa vezes o excedente. Taxa constante dá função afim; produto de duas afins dá função quadrática. Vértice: \\(x_V = -\\frac{b}{2a}\\), ou a média das raízes, e \\(y_V = f(x_V)\\). Com \\(a \\lt 0\\) o vértice dá o máximo; com \\(a \\gt 0\\), o mínimo. Se \\(x_V\\) cai fora do domínio, o máximo ou mínimo está em uma ponta do intervalo. Responda o que foi perguntado: o \\(x\\), o valor de \\(f\\) ou outra grandeza calculada a partir deles."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[f(x) = \\begin{cases} f_1(x), & \\text{se } x \\in I_1 \\\\ f_2(x), & \\text{se } x \\in I_2 \\end{cases}\\]",
+     "d": "função definida por partes: cada faixa \\(I_1, I_2, \\dots\\) do domínio tem a sua lei; ache a faixa antes de calcular"
+    },
+    {
+     "f": "\\[T(x) = T(L) + t \\cdot (x - L), \\quad x \\gt L\\]",
+     "d": "tarifa ou imposto por faixas: valor acumulado até o limite \\(L\\) mais a taxa \\(t\\) da faixa sobre o excedente"
+    },
+    {
+     "f": "\\[x_V = -\\frac{b}{2a} = \\frac{x_1 + x_2}{2}\\]",
+     "d": "abscissa do vértice de \\(ax^2 + bx + c\\): também é a média das raízes \\(x_1\\) e \\(x_2\\), quando elas existem"
+    },
+    {
+     "f": "\\[y_V = f(x_V) = -\\frac{\\Delta}{4a}\\]",
+     "d": "valor máximo (se \\(a \\lt 0\\)) ou mínimo (se \\(a \\gt 0\\)) da função quadrática"
+    },
+    {
+     "f": "\\[R(x) = (p_0 + x)(q_0 - kx)\\]",
+     "d": "modelo de receita: preço \\(p_0\\) com aumento \\(x\\), e quantidade \\(q_0\\) que cai \\(k\\) unidades a cada real de aumento"
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Numa cidade (valores de exemplo), a conta de água tem tarifa mínima de R$ 30,00 para consumo de até 10 m³. De 10 a 20 m³, cada m³ que passa de 10 custa R$ 4,00. Acima de 20 m³, cada m³ que passa de 20 custa R$ 7,00. Escreva a lei da conta, calcule o valor para 26 m³ e descubra o consumo de quem pagou R$ 98,00.",
+     "r": "Passo 1: primeira faixa, \\(C(x) = 30\\) para \\(0 \\le x \\le 10\\). Passo 2: segunda faixa, \\(C(x) = 30 + 4(x - 10)\\) para \\(10 \\lt x \\le 20\\); no fim dela, \\(C(20) = 30 + 40 = 70\\). Passo 3: terceira faixa, o acumulado mais o excedente: \\(C(x) = 70 + 7(x - 20)\\) para \\(x \\gt 20\\). Passo 4: 26 m³ cai na terceira faixa: \\(C(26) = 70 + 7 \\cdot 6 = 112\\) reais. Passo 5: no caminho inverso, primeiro ache a faixa. Como 98 é maior que 70, o consumo passou de 20 m³: \\(70 + 7(x - 20) = 98 \\Rightarrow x - 20 = 4 \\Rightarrow x = 24\\) m³. Conferência: \\(C(24) = 70 + 28 = 98\\)."
+    },
+    {
+     "q": "Uma loja de açaí vende 80 copos por dia a R$ 16,00. O dono estima que, a cada R$ 1,00 de desconto, vende 10 copos a mais por dia. Qual preço dá a maior receita diária, e de quanto ela é?",
+     "r": "Passo 1: variável. Seja \\(x\\) o desconto, em reais. Passo 2: preço \\(16 - x\\), quantidade \\(80 + 10x\\). Passo 3: receita \\(R(x) = (16 - x)(80 + 10x) = -10x^2 + 80x + 1280\\), com \\(0 \\le x \\le 16\\). Passo 4: as raízes são \\(16\\) e \\(-8\\); o vértice fica no meio: \\(x_V = \\frac{16 + (-8)}{2} = 4\\). Pela fórmula, \\(x_V = -\\frac{80}{2 \\cdot (-10)} = 4\\). Passo 5: o desconto é 4, então o preço é \\(16 - 4 = 12\\) reais, com \\(80 + 40 = 120\\) copos. Passo 6: receita máxima \\(12 \\cdot 120 = 1440\\) reais. Conferência: sem desconto a receita era \\(16 \\cdot 80 = 1280\\), menor. Atenção à pergunta: ela pede o preço (12), não o desconto (4)."
+    },
+    {
+     "q": "Com 36 m de tela, um sitiante vai fazer um galinheiro retangular encostado em um muro, de modo que o lado do muro não leva tela. (a) Quais dimensões dão a maior área? (b) E se o muro tiver só 12 m de comprimento?",
+     "r": "Passo 1: seja \\(x\\) cada lado perpendicular ao muro. O lado paralelo fica com \\(36 - 2x\\). Passo 2: área \\(A(x) = x(36 - 2x) = -2x^2 + 36x\\), com \\(0 \\lt x \\lt 18\\). Passo 3: raízes 0 e 18, logo \\(x_V = 9\\). O lado paralelo mede \\(36 - 18 = 18\\) m e a área máxima é \\(9 \\cdot 18 = 162\\) m². Passo 4, item (b): agora o lado paralelo não pode passar de 12 m: \\(36 - 2x \\le 12 \\Rightarrow x \\ge 12\\). O domínio vira \\(12 \\le x \\lt 18\\), e o vértice \\(x = 9\\) ficou de fora. Passo 5: à direita do vértice a parábola só desce, então o máximo está na ponta \\(x = 12\\): lado paralelo \\(36 - 24 = 12\\) m e área \\(12 \\cdot 12 = 144\\) m². Conferência: com \\(x = 13\\), a área seria \\(13 \\cdot 10 = 130\\), menor."
+    }
+   ],
+   "erros": [
+    "Aplicar a taxa da última faixa ao valor inteiro. Na tabela do exemplo, quem ganha R$ 6.000,00 paga \\(300 + 0{,}20 \\cdot 1000 = 500\\), e não \\(0{,}20 \\cdot 6000 = 1200\\). A taxa maior vale só para o que passou do limite.",
+    "Usar a lei da faixa vizinha bem na fronteira. Olhe o sinal: em “\\(x^2 - 4\\) se \\(1 \\le x \\lt 4\\)”, o 1 usa essa lei e o 4 já usa a seguinte.",
+    "Responder \\(x_V\\) quando a pergunta era o valor máximo ou mínimo (\\(y_V\\)), ou responder o aumento quando a pergunta era o preço final. Releia a pergunta antes de marcar.",
+    "Aceitar o vértice sem olhar o domínio. Se \\(x_V\\) está fora do intervalo permitido, o máximo ou mínimo fica em uma das pontas; se \\(x\\) precisa ser inteiro e \\(x_V\\) não é, compare os inteiros vizinhos."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Seja \\(f(x) = 3x - 2\\) para \\(x \\lt 2\\) e \\(f(x) = x^2\\) para \\(x \\ge 2\\). Calcule \\(f(-1)\\) e \\(f(2)\\).",
+     "r": "\\(-1 \\lt 2\\), então vale a primeira lei: \\(f(-1) = 3 \\cdot (-1) - 2 = -5\\). O 2 pertence à segunda faixa (\\(x \\ge 2\\)): \\(f(2) = 2^2 = 4\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -5,
+       4
+      ],
+      "u": "",
+      "dica": "f(−1) e f(2); sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Uma copiadora cobra R$ 0,50 por cópia nas 100 primeiras cópias de um pedido. A partir da 101ª, cada cópia custa R$ 0,30. Quanto custa um pedido de 140 cópias?",
+     "r": "As 100 primeiras: \\(100 \\cdot 0{,}50 = 50\\) reais. As 40 que passaram: \\(40 \\cdot 0{,}30 = 12\\) reais. Total: \\(50 + 12 = 62\\) reais. O preço menor vale só para as cópias além da 100ª.",
+     "gab": {
+      "t": "num",
+      "v": [
+       62
+      ],
+      "u": "",
+      "dica": "valor em reais"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Qual é o valor mínimo de \\(f(x) = x^2 - 8x + 19\\)?",
+     "r": "\\(a = 1 \\gt 0\\), então há mínimo no vértice. \\(x_V = -\\frac{-8}{2} = 4\\) e \\(f(4) = 16 - 32 + 19 = 3\\). O valor mínimo é 3 (o 4 é onde ele acontece).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3
+      ],
+      "u": "",
+      "dica": "valor mínimo de f"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Num país fictício, o imposto mensal sobre a renda funciona assim: até R$ 3.000,00, isento; a parte da renda entre R$ 3.000,00 e R$ 8.000,00 paga 10%; a parte acima de R$ 8.000,00 paga 30%. Quanto paga de imposto quem ganha R$ 10.000,00?",
+     "r": "Passo 1: faixa do meio inteira: \\(0{,}10 \\cdot (8000 - 3000) = 500\\). Passo 2: parte acima de 8.000: \\(0{,}30 \\cdot (10000 - 8000) = 600\\). Passo 3: total \\(500 + 600 = 1100\\) reais. Quem faz 30% de 10.000 encontra 3.000, que está errado.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1100
+      ],
+      "u": "",
+      "dica": "imposto em reais"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Uma bola é lançada para cima e sua altura, em metros, \\(t\\) segundos depois, é \\(h(t) = -5t^2 + 16t + 2\\). Em que instante ela atinge a altura máxima, e qual é essa altura?",
+     "r": "Passo 1: \\(t_V = -\\frac{16}{2 \\cdot (-5)} = 1{,}6\\) s. Passo 2: \\(h(1{,}6) = -5 \\cdot 2{,}56 + 16 \\cdot 1{,}6 + 2 = -12{,}8 + 25{,}6 + 2 = 14{,}8\\) m.",
+     "gab": {
+      "t": "num",
+      "v": [
+       1.6,
+       14.8
+      ],
+      "u": "",
+      "dica": "tempo (s) e altura (m); sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um táxi cobra R$ 6,00 de bandeirada, que já inclui os 2 primeiros quilômetros, e R$ 3,50 por quilômetro adicional. Uma corrida custou R$ 41,00. Quantos quilômetros ela teve?",
+     "r": "Como 41 é maior que 6, a corrida passou de 2 km e vale a lei \\(C(x) = 6 + 3{,}5(x - 2)\\). Então \\(3{,}5(x - 2) = 35 \\Rightarrow x - 2 = 10 \\Rightarrow x = 12\\) km. A pegadinha é dividir 35 por 3,5 e responder 10, esquecendo os 2 km já incluídos.",
+     "gab": {
+      "t": "num",
+      "v": [
+       12
+      ],
+      "u": "km",
+      "dica": "distância em km"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Um cinema de bairro vende, em média, 240 ingressos por sessão a R$ 30,00. Um levantamento indica que, a cada R$ 1,00 de aumento no ingresso, 4 pessoas deixam de ir. Qual deve ser o preço do ingresso para a receita por sessão ser a maior possível, e qual é essa receita?",
+     "r": "Passo 1: seja \\(x\\) o aumento. Preço \\(30 + x\\), público \\(240 - 4x\\). Passo 2: \\(R(x) = (30 + x)(240 - 4x)\\), com raízes \\(-30\\) e \\(60\\). Passo 3: \\(x_V = \\frac{-30 + 60}{2} = 15\\). Passo 4: preço \\(30 + 15 = 45\\) reais, público \\(240 - 60 = 180\\) pessoas, receita \\(45 \\cdot 180 = 8100\\) reais. A pegadinha é responder 15, que é o aumento, e não o preço.",
+     "gab": {
+      "t": "num",
+      "v": [
+       45,
+       8100
+      ],
+      "u": "",
+      "dica": "preço e receita, em reais; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Num país fictício, o imposto mensal sobre a renda é calculado por faixas: até R$ 2.000,00, isento; a parte da renda entre R$ 2.000,00 e R$ 6.000,00 paga 10%; a parte acima de R$ 6.000,00 paga 25%. Uma pessoa pagou R$ 1.150,00 de imposto em certo mês. Qual foi a renda dela?",
+     "r": "Passo 1: imposto de quem está no topo da segunda faixa: \\(0{,}10 \\cdot 4000 = 400\\). Como 1.150 é maior que 400, a renda passou de 6.000. Passo 2: \\(400 + 0{,}25(x - 6000) = 1150 \\Rightarrow x - 6000 = \\frac{750}{0{,}25} = 3000\\). Passo 3: \\(x = 9000\\) reais. Quem divide 1.150 por 0,25 encontra 4.600, uma renda que nem chegaria à terceira faixa.",
+     "gab": {
+      "t": "num",
+      "v": [
+       9000
+      ],
+      "u": "",
+      "dica": "renda em reais"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Um agricultor vai cercar um canteiro retangular aproveitando o canto formado por dois muros perpendiculares, de modo que só dois lados do canteiro precisam de tela. Ele vai usar exatamente 24 m de tela. Um dos muros tem apenas 9 m de comprimento, então o lado do canteiro encostado nele mede no máximo 9 m; o outro muro é bem mais longo. Qual é a maior área possível para o canteiro?",
+     "r": "Passo 1: os dois lados com tela somam 24 m; como o canteiro é retângulo, os lados encostados nos muros também medem \\(x\\) e \\(24 - x\\). Seja \\(x\\) o lado encostado no muro curto, com \\(0 \\lt x \\le 9\\). Passo 2: \\(A(x) = x(24 - x)\\), com vértice em \\(x = 12\\), fora do domínio. Passo 3: até \\(x = 12\\) a parábola sobe, então o máximo está na ponta \\(x = 9\\): \\(A(9) = 9 \\cdot 15 = 135\\) m². A pegadinha é responder \\(12 \\cdot 12 = 144\\) m², que exigiria 12 m encostados em um muro de 9 m.",
+     "gab": {
+      "t": "num",
+      "v": [
+       135
+      ],
+      "u": "m²",
+      "dica": "área em m²"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Para \\(f(x) = -x^2 + 6x\\), calcule o \\(x\\) do vértice e o valor máximo da função.",
+     "r": "\\(x_V = -\\frac{6}{2 \\cdot (-1)} = 3\\) (ou a média das raízes 0 e 6). O valor máximo é \\(f(3) = -9 + 18 = 9\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       3,
+       9
+      ],
+      "u": "",
+      "dica": "x do vértice e valor máximo; sep. por ;"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Seja \\(f(x) = x + 9\\) para \\(x \\lt 0\\) e \\(f(x) = x^2 - 4\\) para \\(x \\ge 0\\). Ache todos os valores de \\(x\\) com \\(f(x) = 5\\).",
+     "r": "Passo 1: na primeira faixa, \\(x + 9 = 5 \\Rightarrow x = -4\\), que é menor que 0: serve. Passo 2: na segunda faixa, \\(x^2 - 4 = 5 \\Rightarrow x = 3\\) ou \\(x = -3\\). Só o 3 está na faixa \\(x \\ge 0\\); o \\(-3\\) é descartado (na verdade \\(f(-3) = 6\\)). Resposta: \\(x = -4\\) e \\(x = 3\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       -4,
+       3
+      ],
+      "u": "",
+      "dica": "os dois valores; sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Uma empresa de turismo cobra R$ 80,00 por pessoa em passeios com grupos de até 30 pessoas. Para grupos maiores, cada pessoa além das 30 reduz em R$ 2,00 o preço pago por todos os participantes. O ônibus leva no máximo 45 pessoas. Com quantas pessoas a receita da empresa é máxima, e qual é essa receita?",
+     "r": "Passo 1: até 30 pessoas, \\(R(n) = 80n\\), que cresce até \\(R(30) = 2400\\). Passo 2: para \\(30 \\lt n \\le 45\\), o preço é \\(80 - 2(n - 30) = 140 - 2n\\), e \\(R(n) = n(140 - 2n)\\). Passo 3: raízes 0 e 70, vértice em \\(n = 35\\), que está dentro da faixa. Passo 4: preço \\(140 - 70 = 70\\) reais e \\(R(35) = 35 \\cdot 70 = 2450\\) reais, maior que 2.400. Resposta: 35 pessoas e R$ 2.450,00. Lotar o ônibus daria \\(45 \\cdot 50 = 2250\\), menos.",
+     "gab": {
+      "t": "num",
+      "v": [
+       35,
+       2450
+      ],
+      "u": "",
+      "dica": "pessoas e receita (R$); sep. por ;"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Considere \\(f(x) = 2x + 1\\) para \\(x \\lt 1\\), \\(f(x) = x^2 - 4\\) para \\(1 \\le x \\lt 4\\) e \\(f(x) = 20 - x\\) para \\(x \\ge 4\\). Quanto vale \\(f(0) + f(1) + f(4)\\)?",
+     "alts": [
+      "\\(10\\)",
+      "\\(20\\)",
+      "\\(14\\)",
+      "\\(18\\)",
+      "\\(4\\)"
+     ],
+     "c": 2,
+     "com": "\\(f(0) = 1\\) (primeira lei), \\(f(1) = 1 - 4 = -3\\) (o 1 já é da segunda faixa) e \\(f(4) = 20 - 4 = 16\\) (o 4 já é da terceira). Soma: \\(1 - 3 + 16 = 14\\). Quem usa \\(2x + 1\\) em \\(x = 1\\) chega a 20; quem usa \\(x^2 - 4\\) em \\(x = 4\\) chega a 10."
+    },
+    {
+     "q": "Um serviço de entregas por moto cobra R$ 8,00 para distâncias de até 3 km e R$ 2,00 por quilômetro que passar de 3 km. Quanto custa uma entrega de 7,5 km?",
+     "alts": [
+      "R$ 15,00",
+      "R$ 23,00",
+      "R$ 9,00",
+      "R$ 19,00",
+      "R$ 17,00"
+     ],
+     "c": 4,
+     "com": "Passaram \\(7{,}5 - 3 = 4{,}5\\) km. Valor: \\(8 + 2 \\cdot 4{,}5 = 17\\) reais. Quem cobra R$ 2,00 por todos os quilômetros além dos R$ 8,00 chega a 23; quem esquece a taxa fixa chega a 15."
+    },
+    {
+     "q": "(Estilo ENEM) Em certo país, o imposto mensal sobre a renda segue a tabela: até R$ 1.500,00, isento; a parte da renda entre R$ 1.500,00 e R$ 4.000,00 paga 10%; a parte acima de R$ 4.000,00 paga 25%. Quem ganha R$ 6.000,00 paga de imposto:",
+     "alts": [
+      "R$ 750,00",
+      "R$ 1.500,00",
+      "R$ 1.125,00",
+      "R$ 500,00",
+      "R$ 950,00"
+     ],
+     "c": 0,
+     "com": "Faixa do meio: \\(0{,}10 \\cdot 2500 = 250\\). Parte acima de 4.000: \\(0{,}25 \\cdot 2000 = 500\\). Total: 750. O erro mais comum é fazer 25% de 6.000, que dá 1.500, como se a alíquota maior valesse para a renda inteira. Quem responde 500 esqueceu a faixa do meio."
+    },
+    {
+     "q": "O valor máximo de \\(f(x) = -2x^2 + 12x - 10\\) é:",
+     "alts": [
+      "\\(3\\)",
+      "\\(8\\)",
+      "\\(5\\)",
+      "\\(-10\\)",
+      "\\(6\\)"
+     ],
+     "c": 1,
+     "com": "\\(x_V = -\\frac{12}{2 \\cdot (-2)} = 3\\) e \\(f(3) = -18 + 36 - 10 = 8\\). O 3 é o ponto onde o máximo acontece, não o valor máximo: essa é a pegadinha. As raízes são 1 e 5, e a média delas também dá 3."
+    },
+    {
+     "q": "(Estilo vestibular) O lucro diário de uma pequena fábrica, em reais, é \\(L(x) = -x^2 + 50x - 400\\), em que \\(x\\) é o número de peças produzidas no dia. A fábrica consegue produzir no máximo 20 peças por dia. O maior lucro diário possível é:",
+     "alts": [
+      "R$ 225,00",
+      "R$ 250,00",
+      "R$ 175,00",
+      "R$ 200,00",
+      "R$ 400,00"
+     ],
+     "c": 3,
+     "com": "O vértice está em \\(x_V = 25\\), fora do que a fábrica consegue produzir. Até 25 a parábola sobe, então o máximo no domínio \\(0 \\le x \\le 20\\) está na ponta: \\(L(20) = -400 + 1000 - 400 = 200\\). Os 225 reais seriam o lucro com 25 peças, que não é possível."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Como calcular o valor de uma função definida por partes?",
+     "v": "Primeiro ache em qual faixa o \\(x\\) cai (olhando \\(\\lt\\) e \\(\\le\\)); depois use só a lei daquela faixa."
+    },
+    {
+     "f": "Em imposto ou tarifa por faixas, sobre o que incide a taxa maior?",
+     "v": "Só sobre a parte que passou do limite da faixa. O resto continua pagando as taxas das faixas anteriores."
+    },
+    {
+     "f": "Duas formas de achar \\(x_V\\)",
+     "v": "\\(x_V = -\\frac{b}{2a}\\) ou a média das raízes. Em \\(f(x) = x(10 - x)\\), as raízes são 0 e 10, então \\(x_V = 5\\) e \\(f(5) = 25\\)."
+    },
+    {
+     "f": "Quando o vértice dá máximo e quando dá mínimo?",
+     "v": "\\(a \\lt 0\\): parábola para baixo, \\(y_V\\) é o máximo. \\(a \\gt 0\\): parábola para cima, \\(y_V\\) é o mínimo."
+    },
+    {
+     "f": "E se o vértice cair fora do domínio do problema?",
+     "v": "O máximo ou mínimo fica em uma das pontas do intervalo permitido. Calcule a função nas pontas e compare."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G.; Murakami, C. Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), Atual, capítulos sobre função afim, função quadrática (máximo e mínimo, vértice) e função modular (função definida por várias sentenças)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Iezzi, G. et al. Matemática: Ciência e Aplicações, vol. 1, Saraiva, capítulos sobre função afim e função quadrática (problemas de máximo e mínimo)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Dante, L. R. Matemática: Contexto & Aplicações, vol. 1, Ática, capítulos sobre função afim e função quadrática (vértice, valor máximo e valor mínimo)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Paiva, M. Matemática, vol. 1, Moderna, capítulos sobre funções definidas por mais de uma sentença e função quadrática"
+    }
+   ],
+   "le": "Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulos sobre função quadrática (máximos e mínimos) e sobre funções definidas por várias sentenças.",
+   "video": "",
+   "figs": [
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 330\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"i197a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker></defs><line x1=\"70.0\" y1=\"280.0\" x2=\"622.0\" y2=\"280.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#i197a)\"/><line x1=\"70.0\" y1=\"280.0\" x2=\"70.0\" y2=\"18.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#i197a)\"/><text x=\"80.0\" y=\"24.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">imposto (R$)</text><text x=\"622.0\" y=\"314.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">renda (R$)</text><line x1=\"202.5\" y1=\"276.0\" x2=\"202.5\" y2=\"284.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"202.5\" y=\"298.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">2.000</text><line x1=\"401.2\" y1=\"276.0\" x2=\"401.2\" y2=\"284.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"401.2\" y=\"298.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">5.000</text><line x1=\"600.0\" y1=\"276.0\" x2=\"600.0\" y2=\"284.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"600.0\" y=\"298.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">8.000</text><line x1=\"66.0\" y1=\"235.9\" x2=\"74.0\" y2=\"235.9\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"60.0\" y=\"239.9\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">300</text><line x1=\"66.0\" y1=\"147.6\" x2=\"74.0\" y2=\"147.6\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"60.0\" y=\"151.6\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">900</text><line x1=\"66.0\" y1=\"44.7\" x2=\"74.0\" y2=\"44.7\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"60.0\" y=\"48.7\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">1.600</text><line x1=\"401.2\" y1=\"235.9\" x2=\"401.2\" y2=\"132.9\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><line x1=\"401.2\" y1=\"132.9\" x2=\"600.0\" y2=\"44.7\" stroke=\"#9A96A3\" stroke-width=\"1.5\" stroke-dasharray=\"6 5\"/><circle cx=\"401.2\" cy=\"132.9\" r=\"4.5\" fill=\"#FFFFFF\" stroke=\"#9A96A3\" stroke-width=\"2\"/><text x=\"391.2\" y=\"136.9\" font-size=\"12\" fill=\"#9A96A3\" text-anchor=\"end\">(5.000, 1.000)</text><text x=\"481.4\" y=\"78.7\" font-size=\"13\" fill=\"#9A96A3\" text-anchor=\"end\">erro: 20% sobre a renda inteira</text><line x1=\"70.0\" y1=\"280.0\" x2=\"202.5\" y2=\"280.0\" stroke=\"#1B1726\" stroke-width=\"3\"/><line x1=\"202.5\" y1=\"280.0\" x2=\"401.2\" y2=\"235.9\" stroke=\"#D99A1E\" stroke-width=\"3\"/><line x1=\"401.2\" y1=\"235.9\" x2=\"600.0\" y2=\"147.6\" stroke=\"#8762F3\" stroke-width=\"3\"/><circle cx=\"202.5\" cy=\"280.0\" r=\"4.5\" fill=\"#1B1726\" stroke=\"#1B1726\" stroke-width=\"2\"/><circle cx=\"401.2\" cy=\"235.9\" r=\"4.5\" fill=\"#3D2A9E\" stroke=\"#3D2A9E\" stroke-width=\"2\"/><circle cx=\"600.0\" cy=\"147.6\" r=\"4.5\" fill=\"#8762F3\" stroke=\"#8762F3\" stroke-width=\"2\"/><text x=\"136.2\" y=\"270.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"middle\">isento</text><text x=\"285.9\" y=\"234.0\" font-size=\"13\" fill=\"#D99A1E\" text-anchor=\"end\">10% do que passa de 2.000</text><text x=\"413.2\" y=\"205.9\" font-size=\"12\" fill=\"#3D2A9E\" text-anchor=\"end\">(5.000, 300)</text><text x=\"600.0\" y=\"262.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"end\">20% do que passa de 5.000</text><text x=\"600.0\" y=\"135.6\" font-size=\"12\" fill=\"#8762F3\" text-anchor=\"end\">(8.000, 900)</text></svg>",
+     "leg": "Imposto por faixas do exemplo: cada trecho tem a sua inclinação (0, 10% e 20%) e os trechos se emendam sem salto. A linha tracejada é o erro de cobrar 20% sobre a renda inteira."
+    },
+    {
+     "s": 4,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 340\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"i197b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker></defs><rect x=\"80.0\" y=\"36\" width=\"75.0\" height=\"254\" fill=\"#D99A1E\" fill-opacity=\"0.12\"/><line x1=\"80.0\" y1=\"290.0\" x2=\"612.0\" y2=\"290.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#i197b)\"/><line x1=\"80.0\" y1=\"290.0\" x2=\"80.0\" y2=\"18.0\" stroke=\"#1B1726\" stroke-width=\"1.2\" marker-end=\"url(#i197b)\"/><text x=\"90.0\" y=\"24.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"start\">receita R (R$)</text><text x=\"612.0\" y=\"324.0\" font-size=\"13\" fill=\"#2A2732\" text-anchor=\"end\">aumento x (R$)</text><line x1=\"155.0\" y1=\"286.0\" x2=\"155.0\" y2=\"294.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"155.0\" y=\"308.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">6</text><line x1=\"205.0\" y1=\"286.0\" x2=\"205.0\" y2=\"294.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"205.0\" y=\"308.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">10</text><line x1=\"330.0\" y1=\"286.0\" x2=\"330.0\" y2=\"294.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"330.0\" y=\"308.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">20</text><line x1=\"580.0\" y1=\"286.0\" x2=\"580.0\" y2=\"294.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"580.0\" y=\"308.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">40</text><text x=\"80.0\" y=\"308.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"middle\">0</text><line x1=\"76.0\" y1=\"90.0\" x2=\"84.0\" y2=\"90.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"70.0\" y=\"94.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">4.000</text><line x1=\"76.0\" y1=\"65.0\" x2=\"84.0\" y2=\"65.0\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"70.0\" y=\"69.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">4.500</text><line x1=\"80.0\" y1=\"90.0\" x2=\"330.0\" y2=\"90.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><line x1=\"205.0\" y1=\"65.0\" x2=\"205.0\" y2=\"290.0\" stroke=\"#9A96A3\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><path d=\"M80.0 90.0 L86.2 87.6 L92.5 85.2 L98.8 83.1 L105.0 81.0 L111.2 79.1 L117.5 77.2 L123.8 75.6 L130.0 74.0 L136.2 72.6 L142.5 71.2 L148.8 70.1 L155.0 69.0 L161.2 68.1 L167.5 67.2 L173.8 66.6 L180.0 66.0 L186.2 65.6 L192.5 65.2 L198.8 65.1 L205.0 65.0 L211.2 65.1 L217.5 65.2 L223.8 65.6 L230.0 66.0 L236.2 66.6 L242.5 67.2 L248.8 68.1 L255.0 69.0 L261.2 70.1 L267.5 71.2 L273.8 72.6 L280.0 74.0 L286.2 75.6 L292.5 77.2 L298.8 79.1 L305.0 81.0 L311.2 83.1 L317.5 85.2 L323.8 87.6 L330.0 90.0 L336.2 92.6 L342.5 95.2 L348.8 98.1 L355.0 101.0 L361.2 104.1 L367.5 107.2 L373.8 110.6 L380.0 114.0 L386.2 117.6 L392.5 121.2 L398.8 125.1 L405.0 129.0 L411.2 133.1 L417.5 137.2 L423.8 141.6 L430.0 146.0 L436.2 150.6 L442.5 155.2 L448.8 160.1 L455.0 165.0 L461.2 170.1 L467.5 175.2 L473.8 180.6 L480.0 186.0 L486.2 191.6 L492.5 197.2 L498.8 203.1 L505.0 209.0 L511.2 215.1 L517.5 221.2 L523.8 227.6 L530.0 234.0 L536.2 240.6 L542.5 247.2 L548.8 254.1 L555.0 261.0 L561.2 268.1 L567.5 275.2 L573.8 282.6 L580.0 290.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2.5\"/><circle cx=\"80.0\" cy=\"90.0\" r=\"4.5\" fill=\"#3D2A9E\" stroke=\"#3D2A9E\" stroke-width=\"2\"/><circle cx=\"330.0\" cy=\"90.0\" r=\"4.5\" fill=\"#3D2A9E\" stroke=\"#3D2A9E\" stroke-width=\"2\"/><circle cx=\"580.0\" cy=\"290.0\" r=\"4.5\" fill=\"#3D2A9E\" stroke=\"#3D2A9E\" stroke-width=\"2\"/><circle cx=\"205.0\" cy=\"65.0\" r=\"5.5\" fill=\"#8762F3\" stroke=\"#8762F3\" stroke-width=\"2\"/><circle cx=\"155.0\" cy=\"69.0\" r=\"5.5\" fill=\"#D99A1E\" stroke=\"#D99A1E\" stroke-width=\"2\"/><text x=\"217.0\" y=\"48.0\" font-size=\"13\" fill=\"#8762F3\" text-anchor=\"start\">vértice (10, 4.500): receita máxima</text><text x=\"215.0\" y=\"112.0\" font-size=\"13\" fill=\"#3D2A9E\" text-anchor=\"start\">R(0) = R(20)</text><text x=\"215.0\" y=\"136.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"start\">eixo de simetria: x = 10</text><text x=\"117.5\" y=\"190.0\" font-size=\"13\" fill=\"#D99A1E\" text-anchor=\"middle\">x ≤ 6</text><text x=\"215.0\" y=\"190.0\" font-size=\"13\" fill=\"#D99A1E\" text-anchor=\"start\">com x ≤ 6, o máximo fica na ponta:</text><text x=\"215.0\" y=\"208.0\" font-size=\"13\" fill=\"#D99A1E\" text-anchor=\"start\">R(6) = 4.420</text><text x=\"536.0\" y=\"278.0\" font-size=\"12\" fill=\"#2A2732\" text-anchor=\"end\">ninguém vai</text></svg>",
+     "leg": "Receita do show, R(x) = (20 + x)(200 − 5x): o vértice fica no meio das raízes e de quaisquer dois pontos de mesma altura. Se o aumento for limitado a 6 reais (faixa dourada), o máximo passa para a ponta do intervalo."
+    }
+   ],
+   "id": 197,
+   "missao": {
+    "gancho": {
+     "h": "Aumento que diminui o salário?",
+     "p": "Num país fictício, o imposto é por faixas: até R$ 2.000 é isento, a parte da renda entre R$ 2.000 e R$ 5.000 paga 10% e a parte acima de R$ 5.000 paga 20%. Uma pessoa que ganha R$ 5.000 recebe a proposta de passar a ganhar R$ 5.100 e fica com medo de “mudar de faixa”.",
+     "palpite": {
+      "q": "Se ela aceitar, o que acontece com o dinheiro que sobra depois do imposto?",
+      "alts": [
+       "Diminui: os 20% passam a valer para a renda toda",
+       "Aumenta: os 20% só valem para os R$ 100 que passaram",
+       "Fica igual"
+      ],
+      "c": 1,
+      "rev": "Com R$ 5.000, o imposto é \\(0{,}10 \\cdot 3000 = 300\\) e sobram R$ 4.700. Com R$ 5.100, o imposto é \\(300 + 0{,}20 \\cdot 100 = 320\\) e sobram R$ 4.780. A alíquota maior vale só para o pedaço que passou do limite, então ganhar mais nunca faz sobrar menos."
+     }
+    },
+    "sabia": "No Brasil, o Imposto de Renda da pessoa física usa uma tabela progressiva: cada alíquota incide só sobre a parte da renda que cai dentro da sua faixa.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "numero",
+      "q": "Plano de celular: R$ 40 com 10 GB e R$ 3 por GB extra. Quanto paga quem usa 15 GB? (em reais)",
+      "r": 55,
+      "com": "Passaram 5 GB: \\(40 + 3 \\cdot 5 = 55\\). Os 10 primeiros já estão nos 40 reais."
+     },
+     {
+      "apos": 1,
+      "tipo": "escolha",
+      "q": "\\(f(x) = x + 1\\) se \\(x \\lt 3\\) e \\(f(x) = 10\\) se \\(x \\ge 3\\). Quanto vale \\(f(3)\\)?",
+      "alts": [
+       "4",
+       "10",
+       "14",
+       "não existe"
+      ],
+      "c": 1,
+      "com": "O 3 pertence à segunda faixa, por causa do \\(\\ge\\). Então \\(f(3) = 10\\). O 4 sairia da lei da outra faixa."
+     },
+     {
+      "apos": 2,
+      "tipo": "numero",
+      "q": "Na tabela do texto (isento até 2.000; 10% de 2.000 a 5.000; 20% acima), qual é o imposto de quem ganha R$ 7.000? (em reais)",
+      "r": 700,
+      "com": "\\(0{,}10 \\cdot 3000 + 0{,}20 \\cdot 2000 = 300 + 400 = 700\\). Fazer 20% de 7.000 daria 1.400, que está errado."
+     },
+     {
+      "apos": 3,
+      "tipo": "escolha",
+      "q": "Um barco de passeio leva 40 pessoas a R$ 30 cada. A cada R$ 1 de aumento, 1 pessoa desiste. Qual é a receita com aumento de \\(x\\) reais?",
+      "alts": [
+       "\\((30 + x)(40 + x)\\)",
+       "\\(30 \\cdot 40 + x\\)",
+       "\\((30 + x)(40 - x)\\)",
+       "\\((30 - x)(40 - x)\\)"
+      ],
+      "c": 2,
+      "com": "Preço novo \\(30 + x\\), público novo \\(40 - x\\). Receita é preço vezes quantidade."
+     },
+     {
+      "apos": 4,
+      "tipo": "numero",
+      "q": "\\(R(x) = -2x^2 + 24x\\). Para qual \\(x\\) a receita é máxima?",
+      "r": 6,
+      "com": "\\(x_V = -\\frac{24}{2 \\cdot (-2)} = 6\\). Também é a média das raízes 0 e 12."
+     },
+     {
+      "apos": 5,
+      "tipo": "vf",
+      "q": "Se o vértice da parábola cai fora do intervalo permitido para \\(x\\), o máximo do problema fica em uma das pontas do intervalo.",
+      "v": true,
+      "com": "Dentro do intervalo a parábola só sobe ou só desce, então o maior valor está em uma ponta."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 20,
+       "passo": 1,
+       "marcas": 5,
+       "alvo": 16,
+       "ini": 0,
+       "un": "GB"
+      },
+      "missao": "No plano de R$ 40 com 10 GB e R$ 3 por GB extra, leve o ponto até o consumo de quem pagou R$ 58.",
+      "dica": "58 é mais que 40, então passou de 10 GB: \\(40 + 3(x - 10) = 58\\).",
+      "fim": "\\(3(x - 10) = 18\\), então \\(x - 10 = 6\\) e \\(x = 16\\) GB. No caminho inverso, primeiro se descobre a faixa."
+     },
+     {
+      "w": "grafico",
+      "cfg": {
+       "tipo": "quad",
+       "alvo": {
+        "a": -1,
+        "b": 4,
+        "c": 0
+       }
+      },
+      "missao": "A altura de uma bola segue \\(h(t) = -t^2 + 4t\\). Ajuste a, b e c até a sua curva cobrir a curva-alvo.",
+      "dica": "Concavidade para baixo: a negativo. A bola sai do chão: c = 0.",
+      "fim": "O vértice fica em \\(t = 2\\), no meio das raízes 0 e 4, e a altura máxima é \\(h(2) = 4\\)."
+     },
+     {
+      "w": "retangulo",
+      "cfg": {
+       "alvo": {
+        "area": 36,
+        "perim": 24
+       }
+      },
+      "missao": "Com 24 unidades de cerca, monte o retângulo de maior área.",
+      "dica": "Largura mais altura dá 12. Teste 4 por 8, 5 por 7, 6 por 6.",
+      "fim": "A área é \\(x(12 - x)\\), uma parábola com vértice em \\(x = 6\\). O quadrado 6 por 6, com 36 quadradinhos, ganha de todos."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "numero",
+      "q": "\\(f(x) = 2x\\) se \\(x \\le 5\\) e \\(f(x) = x + 5\\) se \\(x \\gt 5\\). Quanto vale \\(f(5) + f(8)\\)?",
+      "r": 23,
+      "com": "\\(f(5) = 10\\) (o 5 é da primeira faixa) e \\(f(8) = 13\\). Soma 23."
+     },
+     {
+      "tipo": "vf",
+      "q": "Num imposto por faixas, quem entra na faixa de 20% paga 20% sobre a renda inteira.",
+      "v": false,
+      "com": "Os 20% valem só para a parte da renda que passou do limite da faixa. O resto continua com as taxas menores."
+     },
+     {
+      "tipo": "pares",
+      "q": "Ligue cada situação ao modelo.",
+      "pares": [
+       [
+        "valor fixo mais um tanto por unidade",
+        "função afim"
+       ],
+       [
+        "preço vezes quantidade, os dois mudando",
+        "função quadrática"
+       ],
+       [
+        "regra que muda a partir de um limite",
+        "função por partes"
+       ]
+      ],
+      "com": "Taxa constante dá afim. Produto de duas afins dá quadrática. Regra que muda com a faixa é função por partes."
+     },
+     {
+      "tipo": "escolha",
+      "q": "\\(f(x) = x^2 - 6x + 11\\) tem:",
+      "alts": [
+       "máximo igual a 3",
+       "mínimo igual a 2",
+       "mínimo igual a 3",
+       "máximo igual a 2"
+      ],
+      "c": 1,
+      "com": "\\(a \\gt 0\\): tem mínimo. \\(x_V = 3\\) e \\(f(3) = 9 - 18 + 11 = 2\\). O 3 é onde o mínimo acontece."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos de um problema de máximo.",
+      "itens": [
+       "escolher a variável e dizer o que ela mede",
+       "escrever a grandeza como função quadrática",
+       "calcular o \\(x\\) do vértice",
+       "conferir o domínio e responder o que foi pedido"
+      ],
+      "com": "Modelar, achar o vértice e só então conferir se ele serve e o que a pergunta quer."
+     },
+     {
+      "tipo": "estima",
+      "q": "Um foguete de brinquedo sobe com \\(h(t) = -5t^2 + 50t\\) (metros, segundos). Qual é a altura máxima?",
+      "min": 0,
+      "max": 200,
+      "passo": 5,
+      "r": 125,
+      "tol": 5,
+      "un": "m",
+      "com": "\\(t_V = \\frac{50}{10} = 5\\) s e \\(h(5) = -125 + 250 = 125\\) m."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "vf",
+     "q": "Para calcular \\(f(7)\\) numa função por partes, primeiro descubro em qual faixa o 7 cai.",
+     "v": true,
+     "com": "Cada faixa tem a sua lei. Só depois de achar a faixa você sabe qual conta fazer."
+    },
+    {
+     "tipo": "numero",
+     "q": "Uma lan house cobra R$ 6 pela primeira hora e R$ 4 por hora adicional. Quanto custa ficar 4 horas?",
+     "r": 18,
+     "un": "R$",
+     "com": "Primeira hora: 6. As 3 horas seguintes: \\(3 \\cdot 4 = 12\\). Total: 18 reais."
+    },
+    {
+     "tipo": "escolha",
+     "q": "Qual gráfico é de uma função por partes com salto?",
+     "alts": [
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"gráfico\"><line x1=\"10\" y1=\"60.0\" x2=\"110\" y2=\"60.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><line x1=\"60.0\" y1=\"10\" x2=\"60.0\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><path d=\"M10.0 72.5L11.3 71.9L12.5 71.2L13.7 70.6L15.0 70.0L16.2 69.4L17.5 68.8L18.8 68.1L20.0 67.5L21.2 66.9L22.5 66.2L23.8 65.6L25.0 65.0L26.2 64.4L27.5 63.8L28.8 63.1L30.0 62.5L31.3 61.9L32.5 61.2L33.8 60.6L35.0 60.0L36.2 59.4L37.5 58.8L38.8 58.1L40.0 57.5L41.2 56.9L42.5 56.2L43.8 55.6L45.0 55.0L46.2 54.4L47.5 53.8L48.8 53.1L50.0 52.5L51.2 51.9L52.5 51.2L53.8 50.6L55.0 50.0L56.2 49.4L57.5 48.7L58.8 48.1L60.0 47.5L61.2 46.9L62.5 46.3L63.8 45.6L65.0 45.0L66.2 44.4L67.5 43.8L68.8 43.1L70.0 42.5L71.2 41.9L72.5 41.2L73.8 40.6L75.0 40.0L76.2 39.4L77.5 38.8L78.8 38.1L80.0 37.5L81.2 36.9L82.5 36.2L83.8 35.6L85.0 35.0L86.2 34.4L87.5 33.8L88.8 33.1L90.0 32.5L91.2 31.9L92.5 31.2L93.8 30.6L95.0 30.0L96.2 29.4L97.5 28.8L98.8 28.1L100.0 27.5L101.2 26.9L102.5 26.2L103.8 25.6L105.0 25.0L106.2 24.4L107.5 23.8L108.8 23.1L110.0 22.5\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"gráfico\"><line x1=\"10\" y1=\"60.0\" x2=\"110\" y2=\"60.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><line x1=\"60.0\" y1=\"10\" x2=\"60.0\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><path d=\"M10.0 35.0L11.3 36.2L12.5 37.5L13.7 38.8L15.0 40.0L16.2 41.2L17.5 42.5L18.8 43.8L20.0 45.0L21.2 46.3L22.5 47.5L23.8 48.7L25.0 50.0L26.2 51.2L27.5 52.5L28.8 53.8L30.0 55.0L31.3 56.2L32.5 57.5L33.8 58.8L35.0 60.0L36.2 61.2L37.5 62.5L38.8 63.8L40.0 65.0L41.2 66.2L42.5 67.5L43.8 68.8L45.0 70.0L46.2 71.2L47.5 72.5L48.8 73.8L50.0 75.0L51.2 76.2L52.5 77.5L53.8 78.8L55.0 80.0L56.2 81.2L57.5 82.5L58.8 83.8L60.0 85.0L61.2 83.8L62.5 82.5L63.8 81.2L65.0 80.0L66.2 78.8L67.5 77.5L68.8 76.2L70.0 75.0L71.2 73.8L72.5 72.5L73.8 71.2L75.0 70.0L76.2 68.8L77.5 67.5L78.8 66.2L80.0 65.0L81.2 63.8L82.5 62.5L83.8 61.2L85.0 60.0L86.2 58.8L87.5 57.5L88.8 56.2L90.0 55.0L91.2 53.8L92.5 52.5L93.8 51.2L95.0 50.0L96.2 48.7L97.5 47.5L98.8 46.3L100.0 45.0L101.2 43.8L102.5 42.5L103.8 41.2L105.0 40.0L106.2 38.8L107.5 37.5L108.8 36.2L110.0 35.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"gráfico\"><line x1=\"10\" y1=\"60.0\" x2=\"110\" y2=\"60.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><line x1=\"60.0\" y1=\"10\" x2=\"60.0\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><path d=\"M10.0 60.0L60.0 35.0\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M60.0 97.5L110.0 72.5\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",
+      "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"gráfico\"><line x1=\"10\" y1=\"60.0\" x2=\"110\" y2=\"60.0\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><line x1=\"60.0\" y1=\"10\" x2=\"60.0\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1.5\" opacity=\".6\"/><path d=\"M13.7 108.1L15.0 103.5L16.2 99.1L17.5 94.8L18.8 90.6L20.0 86.5L21.2 82.6L22.5 78.8L23.8 75.1L25.0 71.5L26.2 68.1L27.5 64.8L28.8 61.6L30.0 58.5L31.3 55.6L32.5 52.8L33.8 50.1L35.0 47.5L36.2 45.1L37.5 42.7L38.8 40.6L40.0 38.5L41.2 36.6L42.5 34.8L43.8 33.1L45.0 31.5L46.2 30.1L47.5 28.8L48.8 27.6L50.0 26.5L51.2 25.6L52.5 24.8L53.8 24.1L55.0 23.5L56.2 23.1L57.5 22.8L58.8 22.6L60.0 22.5L61.2 22.6L62.5 22.8L63.8 23.1L65.0 23.5L66.2 24.1L67.5 24.8L68.8 25.6L70.0 26.5L71.2 27.6L72.5 28.8L73.8 30.1L75.0 31.5L76.2 33.1L77.5 34.8L78.8 36.6L80.0 38.5L81.2 40.6L82.5 42.7L83.8 45.1L85.0 47.5L86.2 50.1L87.5 52.8L88.8 55.6L90.0 58.5L91.2 61.6L92.5 64.7L93.8 68.1L95.0 71.5L96.2 75.1L97.5 78.8L98.8 82.6L100.0 86.5L101.2 90.6L102.5 94.8L103.8 99.1L105.0 103.5L106.2 108.1\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"
+     ],
+     "c": 2,
+     "com": "No salto, os dois pedaços não se encontram na fronteira. O V do módulo também é por partes, mas os pedaços se emendam."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Imposto por faixas: isento até 2.000; 10% de 2.000 a 5.000; 20% acima. Renda de R$ 8.000.",
+     "txt": "10% de 3.000 = [] ; 20% de 3.000 = [] ; total = []",
+     "tiles": [
+      "300",
+      "600",
+      "900",
+      "1600",
+      "800",
+      "1100"
+     ],
+     "r": [
+      "300",
+      "600",
+      "900"
+     ],
+     "com": "Cada alíquota vale só para o seu pedaço: 300 da faixa do meio mais 600 do que passou de 5.000."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue cada função ao seu valor máximo ou mínimo.",
+     "pares": [
+      [
+       "\\(-x^2 + 4x\\)",
+       "máximo \\(4\\)"
+      ],
+      [
+       "\\(x^2 - 4x\\)",
+       "mínimo \\(-4\\)"
+      ],
+      [
+       "\\(x^2 + 4\\)",
+       "mínimo \\(4\\)"
+      ],
+      [
+       "\\(-x^2 - 4\\)",
+       "máximo \\(-4\\)"
+      ]
+     ],
+     "com": "\\(a \\lt 0\\) dá máximo e \\(a \\gt 0\\) dá mínimo. Calcule a função no \\(x\\) do vértice."
+    },
+    {
+     "tipo": "reta",
+     "q": "\\(f(x) = x^2 - 6x + 5\\). Leve o ponto até o \\(x\\) do vértice.",
+     "min": -5,
+     "max": 5,
+     "passo": 1,
+     "marcas": 1,
+     "ini": 0,
+     "r": 3,
+     "com": "\\(x_V = -\\frac{-6}{2} = 3\\), que é a média das raízes 1 e 5."
+    },
+    {
+     "tipo": "montar",
+     "q": "Uma loja vende 20 peças a R$ 50. Cada R$ 1 de desconto vende 1 peça a mais. Monte a receita com desconto de \\(x\\) reais.",
+     "tiles": [
+      "R(x)",
+      "=",
+      "(50 − x)",
+      "·",
+      "(20 + x)",
+      "+",
+      "(50 + x)",
+      "(20 − x)"
+     ],
+     "r": [
+      "R(x)",
+      "=",
+      "(50 − x)",
+      "·",
+      "(20 + x)"
+     ],
+     "ou": [
+      [
+       "R(x)",
+       "=",
+       "(20 + x)",
+       "·",
+       "(50 − x)"
+      ]
+     ],
+     "com": "O preço cai para \\(50 - x\\) e a quantidade sobe para \\(20 + x\\). Receita é preço vezes quantidade."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Ordene os passos para calcular um imposto por faixas.",
+     "itens": [
+      "achar em que faixa a renda cai",
+      "calcular o imposto das faixas anteriores, cheias",
+      "aplicar a alíquota só ao que passou do limite",
+      "somar tudo"
+     ],
+     "com": "A alíquota da última faixa nunca se aplica à renda inteira."
+    },
+    {
+     "tipo": "numero",
+     "q": "\\(h(t) = -5t^2 + 20t + 1\\), em metros. Qual é a altura máxima?",
+     "r": 21,
+     "un": "m",
+     "com": "\\(t_V = \\frac{20}{10} = 2\\) s e \\(h(2) = -20 + 40 + 1 = 21\\) m."
+    }
+   ]
   }
  ]
 }

@@ -5073,6 +5073,707 @@
      "com": "O espelho reflete a radiação térmica. Condução e convecção são cortadas pelo vácuo entre as paredes."
     }
    ]
+  },
+  {
+   "t": "Diagramas P×V, trabalho de um gás e ciclos",
+   "tema": "Termodinâmica",
+   "min": 28,
+   "intro": "O diagrama \\(p\\times V\\) é o desenho que as provas mais usam em termodinâmica: nele, o trabalho vira área, a temperatura vira posição e um motor inteiro cabe numa figura fechada. Aqui você treina a leitura desse diagrama, etapa por etapa, até chegar ao rendimento de um ciclo.",
+   "secoes": [
+    {
+     "h": "Cada ponto é um estado, cada linha é um caminho",
+     "p": [
+      "Encha uma seringa de ar, tampe a ponta e aperte o êmbolo: o volume cai e a pressão sobe. Se você anotasse a pressão e o volume a cada instante e marcasse esses pares num gráfico, com o volume no eixo horizontal e a pressão no vertical, teria um <b>diagrama \\(p\\times V\\)</b>. Os engenheiros fazem isso desde as máquinas a vapor, porque o desenho mostra de uma vez o que o gás fez e quanta energia ele trocou.",
+      "Cada <b>ponto</b> do diagrama é um estado do gás. Com a quantidade de gás fixa, a equação de Clapeyron dá \\(T=\\frac{pV}{nR}\\): o produto \\(p\\cdot V\\) funciona como um termômetro. Os estados \\((3\\times10^5\\,\\mathrm{Pa};\\,2\\,\\mathrm{L})\\) e \\((1\\times10^5\\,\\mathrm{Pa};\\,6\\,\\mathrm{L})\\) têm o mesmo produto, \\(600\\,\\mathrm{J}\\), e por isso estão na mesma temperatura. As isotermas funcionam como as curvas de nível de um mapa: quanto mais longe da origem, mais quente.",
+      "Cada <b>linha</b> é uma transformação, e a seta diz o sentido. Diante de qualquer diagrama, faça três perguntas, nesta ordem: para onde foi o volume (isso dá o trabalho), para onde foi o produto \\(p\\cdot V\\) (isso dá a energia interna) e quanto sobra para o calor (isso sai da primeira lei, \\(Q=\\tau+\\Delta U\\)). O resto deste conteúdo é o treino dessas três leituras."
+     ]
+    },
+    {
+     "h": "Trabalho é área, e a área tem sinal",
+     "p": [
+      "Por que área? Corte a transformação em fatias bem estreitas de volume. Em cada fatia, a pressão quase não muda, e o trabalho é \\(p\\,\\Delta V\\): a altura vezes a largura de um retângulo fino. Somando as fatias, você obtém a área entre a curva e o eixo dos volumes. Atenção: é a área até o eixo, onde \\(p=0\\). Se o gráfico tiver o eixo vertical cortado, começando em outro valor, a parte escondida também conta.",
+      "O sinal vem do sentido. Caminho para a <b>direita</b> (o volume cresce): trabalho positivo, o gás empurra. Caminho para a <b>esquerda</b>: trabalho negativo, o gás é empurrado. Trecho vertical: trabalho zero. Exemplo: o gás vai de \\(2\\,\\mathrm{L}\\) a \\(4\\,\\mathrm{L}\\) sobre uma reta em que a pressão sobe de \\(1\\times10^5\\) para \\(4\\times10^5\\,\\mathrm{Pa}\\). A área é um trapézio: \\(\\tau=\\frac{(1+4)\\times10^5}{2}\\cdot2\\times10^{-3}=500\\,\\mathrm{J}\\). Se ele voltar pela mesma reta, o trabalho é \\(-500\\,\\mathrm{J}\\).",
+      "Cuide das unidades da área. Pascal vezes metro cúbico dá joule, e quilopascal vezes litro também. Já \\(1\\,\\mathrm{atm\\cdot L}\\) vale cerca de \\(101\\,\\mathrm{J}\\); com \\(1\\,\\mathrm{atm}=10^5\\,\\mathrm{Pa}\\), como as provas costumam mandar, fica \\(100\\,\\mathrm{J}\\). Em gráfico quadriculado, descubra quanto vale um quadradinho e conte: se cada um tem \\(0{,}5\\times10^5\\,\\mathrm{Pa}\\) de altura e \\(1\\,\\mathrm{L}\\) de largura, vale \\(50\\,\\mathrm{J}\\)."
+     ]
+    },
+    {
+     "h": "As quatro transformações no diagrama",
+     "p": [
+      "Cada transformação clássica tem um desenho próprio. Para um gás ideal monoatômico, vale a pena guardar o que cada desenho entrega: <ul><li><b>isobárica</b>: segmento horizontal. \\(\\tau=p\\,\\Delta V\\), \\(\\Delta U=\\frac{3}{2}\\,p\\,\\Delta V\\) e \\(Q=\\frac{5}{2}\\,p\\,\\Delta V\\);</li><li><b>isocórica</b>: segmento vertical. \\(\\tau=0\\) e \\(Q=\\Delta U=\\frac{3}{2}\\,V\\,\\Delta p\\);</li><li><b>isotérmica</b>: hipérbole, com \\(p\\cdot V\\) constante. \\(\\Delta U=0\\) e \\(Q=\\tau\\), a área sob a hipérbole, que vale \\(p_1V_1\\ln\\frac{V_2}{V_1}\\) (a prova fornece o logaritmo ou a própria área);</li><li><b>adiabática</b>: curva que cai mais depressa que a isoterma. \\(Q=0\\) e \\(\\tau=-\\Delta U=\\frac{3}{2}\\,(p_1V_1-p_2V_2)\\).</li></ul>",
+      "Por que a adiabática é mais inclinada? Numa expansão sem troca de calor, o gás paga o trabalho com a própria energia interna e esfria. A pressão cai por dois motivos ao mesmo tempo: o volume aumentou e a temperatura diminuiu. Por isso a adiabática vai cortando isotermas cada vez mais frias. Para o gás monoatômico, ela obedece a \\(p\\,V^{5/3}=\\text{constante}\\): se o volume fica 8 vezes maior, a pressão cai 32 vezes, e não 8, como cairia na isotérmica.",
+      "Daí sai uma comparação que a prova adora. Partindo do mesmo estado e chegando ao mesmo volume final, o trabalho na expansão segue a ordem isobárica, isotérmica, adiabática, do maior para o menor, porque é essa a ordem das áreas. Na compressão a partir do mesmo estado, a ordem das curvas se inverte: a adiabática fica por cima, e comprimir sem deixar o calor sair custa mais trabalho. É um dos motivos de os compressores industriais serem resfriados."
+     ]
+    },
+    {
+     "h": "Energia interna: só os extremos importam",
+     "p": [
+      "Juntando \\(U=\\frac{3}{2}\\,nRT\\) com Clapeyron, a energia interna do gás monoatômico pode ser lida direto no diagrama: \\(U=\\frac{3}{2}\\,p\\,V\\). No estado \\((2\\times10^5\\,\\mathrm{Pa};\\,3\\,\\mathrm{L})\\), o produto vale \\(600\\,\\mathrm{J}\\) e a energia interna, \\(900\\,\\mathrm{J}\\). A variação entre dois estados é \\(\\Delta U=\\frac{3}{2}\\,(p_2V_2-p_1V_1)\\), e nela só entram o ponto de partida e o de chegada. Por isso se diz que a energia interna é uma <b>função de estado</b>.",
+      "Trabalho e calor são diferentes: dependem do caminho. Leve o gás de \\((1\\times10^5\\,\\mathrm{Pa};\\,1\\,\\mathrm{L})\\) até \\((2\\times10^5\\,\\mathrm{Pa};\\,3\\,\\mathrm{L})\\). Em qualquer caminho, \\(\\Delta U=\\frac{3}{2}\\,(600-100)=750\\,\\mathrm{J}\\). Subindo a pressão primeiro e expandindo depois, a expansão acontece a \\(2\\times10^5\\,\\mathrm{Pa}\\): \\(\\tau=400\\,\\mathrm{J}\\) e \\(Q=1150\\,\\mathrm{J}\\). Expandindo primeiro, a \\(1\\times10^5\\,\\mathrm{Pa}\\), e só depois subindo a pressão: \\(\\tau=200\\,\\mathrm{J}\\) e \\(Q=950\\,\\mathrm{J}\\). Mesmos extremos, mesma variação de energia interna, trabalhos e calores diferentes.",
+      "Duas consequências. Primeira: não faz sentido perguntar quanto calor ou quanto trabalho um gás tem; ele tem energia interna, e calor e trabalho são as formas de ela entrar ou sair. Segunda: se o gás volta ao ponto de partida, \\(\\Delta U=0\\), qualquer que tenha sido o passeio. É isso que torna os ciclos tão fáceis de analisar."
+     ]
+    },
+    {
+     "h": "Ciclos: área interna, sentido e rendimento",
+     "p": [
+      "Num ciclo, o gás vai por um caminho e volta por outro. O trabalho total é a área sob a ida menos a área sob a volta, ou seja, a <b>área de dentro da figura</b>, seja ela retângulo, triângulo ou uma forma curva. Se a expansão acontece pela parte de cima, em pressão maior, o ciclo é percorrido no sentido <b>horário</b>, o trabalho total é positivo e o gás funciona como motor. No sentido <b>anti-horário</b>, a compressão é que acontece em pressão maior: o trabalho total é negativo, e o aparelho é um refrigerador ou uma bomba de calor.",
+      "Veja um ciclo horário retangular de gás monoatômico: A \\((1\\times10^5\\,\\mathrm{Pa};\\,2\\,\\mathrm{L})\\), B \\((3\\times10^5\\,\\mathrm{Pa};\\,2\\,\\mathrm{L})\\), C \\((3\\times10^5\\,\\mathrm{Pa};\\,6\\,\\mathrm{L})\\) e D \\((1\\times10^5\\,\\mathrm{Pa};\\,6\\,\\mathrm{L})\\). A área dá \\(\\tau=2\\times10^5\\cdot4\\times10^{-3}=800\\,\\mathrm{J}\\). Os calores, etapa por etapa: \\(Q_{AB}=+600\\,\\mathrm{J}\\), \\(Q_{BC}=+3000\\,\\mathrm{J}\\), \\(Q_{CD}=-1800\\,\\mathrm{J}\\) e \\(Q_{DA}=-1000\\,\\mathrm{J}\\). A soma é \\(800\\,\\mathrm{J}\\), igual ao trabalho, como tem de ser num ciclo. O <b>rendimento</b> compara o trabalho com o calor que o gás <b>recebeu</b>, e só entram as parcelas positivas: \\(\\eta=\\frac{800}{600+3000}\\approx22\\%\\).",
+      "Agora compare com Carnot. A menor temperatura do ciclo está em A e a maior em C, e a razão entre elas é a razão dos produtos \\(p\\cdot V\\): \\(\\frac{1800}{200}=9\\). Uma máquina de Carnot entre esses extremos teria \\(\\eta_C=1-\\frac{1}{9}\\approx89\\%\\). O ciclo retangular fica muito abaixo porque recebe e cede calor em temperaturas intermediárias. No diagrama, o ciclo de Carnot é formado por duas isotérmicas ligadas por duas adiabáticas: todo o calor entra na temperatura mais alta e sai na mais baixa. Nenhum ciclo supera o de Carnot que opera entre as suas temperaturas extremas."
+     ]
+    },
+    {
+     "h": "Como cai na prova",
+     "p": [
+      "Nos vestibulares tradicionais (FUVEST, UNICAMP, UNESP) e nas escolas militares, a questão típica dá um diagrama \\(p\\times V\\) com um ciclo ou um caminho em etapas e pede o trabalho em cada trecho, a variação de energia interna, o calor trocado, o ponto de maior temperatura ou o rendimento. No ENEM, o diagrama aparece ligado a motores, compressores e refrigeradores, e a pergunta costuma ser de interpretação: o que a área representa, em que sentido o ciclo é percorrido, por que o rendimento não chega ao de Carnot.",
+      "As pegadinhas: esquecer a potência de dez ou a unidade dos eixos (litro não é metro cúbico); calcular a área só até a base do desenho quando o eixo está cortado; dar sinal positivo a um trecho percorrido para a esquerda; dividir o trabalho pelo calor líquido em vez do calor recebido; achar que a variação de energia interna depende do caminho. O hábito que evita erro é montar uma tabela com uma linha por etapa e as colunas \\(\\tau\\), \\(\\Delta U\\) e \\(Q\\). Preencha primeiro o que o desenho dá de graça (zero na vertical, área na horizontal, \\(\\Delta U\\) pelos extremos) e feche cada linha com a primeira lei. No fim, a coluna de \\(\\Delta U\\) soma zero e as outras duas somam o mesmo valor.",
+      "<b>Resumo para revisar</b>: no diagrama \\(p\\times V\\), ponto é estado e o produto \\(p\\cdot V\\) mede a temperatura. Trabalho é a área sob a curva até o eixo: positivo para a direita, negativo para a esquerda, zero na vertical. Isobárica é horizontal, isocórica é vertical, isotérmica é hipérbole e adiabática cai mais depressa que a isotérmica. Gás monoatômico: \\(U=\\frac{3}{2}\\,p\\,V\\), e \\(\\Delta U\\) só depende dos extremos. Ciclo: \\(\\Delta U=0\\) e o trabalho é a área interna; horário é motor, anti-horário é refrigerador. Rendimento: \\(\\eta=\\frac{\\tau}{Q_{\\text{recebido}}}\\), sempre menor que o de Carnot entre as temperaturas extremas, \\(\\eta_C=1-\\frac{T_{\\min}}{T_{\\max}}\\)."
+     ]
+    }
+   ],
+   "formulas": [
+    {
+     "f": "\\[\\tau=\\text{área sob a curva no diagrama }p\\times V\\]",
+     "d": "positivo quando o volume aumenta, negativo quando diminui, zero em trecho vertical."
+    },
+    {
+     "f": "\\[U=\\frac{3}{2}\\,p\\,V\\qquad \\Delta U=\\frac{3}{2}\\,(p_2V_2-p_1V_1)\\]",
+     "d": "energia interna do gás ideal monoatômico lida no diagrama; só depende dos estados inicial e final."
+    },
+    {
+     "f": "\\[Q_{\\text{isobárica}}=\\frac{5}{2}\\,p\\,\\Delta V\\qquad Q_{\\text{isocórica}}=\\frac{3}{2}\\,V\\,\\Delta p\\]",
+     "d": "calor trocado pelo gás monoatômico nos trechos horizontal e vertical."
+    },
+    {
+     "f": "\\[\\tau_{\\text{adiabática}}=-\\Delta U=\\frac{3}{2}\\,(p_1V_1-p_2V_2)\\]",
+     "d": "na adiabática não há calor: o trabalho sai da energia interna (gás monoatômico)."
+    },
+    {
+     "f": "\\[\\tau_{\\text{ciclo}}=\\text{área interna}\\qquad \\eta=\\frac{\\tau_{\\text{ciclo}}}{Q_{\\text{recebido}}}<1-\\frac{T_{\\min}}{T_{\\max}}\\]",
+     "d": "trabalho e rendimento de um ciclo horário; o limite é o de Carnot entre as temperaturas extremas."
+    }
+   ],
+   "exemplos": [
+    {
+     "q": "Um gás ideal monoatômico vai do estado A \\((4\\times10^5\\,\\mathrm{Pa};\\,1\\,\\mathrm{L})\\) ao estado C \\((1\\times10^5\\,\\mathrm{Pa};\\,3\\,\\mathrm{L})\\) por dois caminhos. No caminho 1, expande-se a pressão constante até \\(3\\,\\mathrm{L}\\) e depois a pressão cai a volume constante. No caminho 2, a pressão cai primeiro e a expansão vem depois. Ache \\(\\tau\\), \\(\\Delta U\\) e \\(Q\\) em cada caminho.",
+     "r": "Passo 1: \\(\\Delta U\\) só depende dos extremos: \\(\\Delta U=\\frac{3}{2}\\,(p_CV_C-p_AV_A)=\\frac{3}{2}\\,(300-400)=-150\\,\\mathrm{J}\\), nos dois caminhos. Passo 2: caminho 1: a expansão acontece a \\(4\\times10^5\\,\\mathrm{Pa}\\): \\(\\tau_1=4\\times10^5\\cdot2\\times10^{-3}=800\\,\\mathrm{J}\\); o trecho vertical não tem trabalho. Passo 3: caminho 2: a expansão acontece a \\(1\\times10^5\\,\\mathrm{Pa}\\): \\(\\tau_2=1\\times10^5\\cdot2\\times10^{-3}=200\\,\\mathrm{J}\\). Passo 4: primeira lei: \\(Q_1=800-150=650\\,\\mathrm{J}\\) e \\(Q_2=200-150=50\\,\\mathrm{J}\\). Conferência: a diferença entre os calores, \\(600\\,\\mathrm{J}\\), é igual à diferença entre os trabalhos, que é a área do retângulo entre os dois caminhos."
+    },
+    {
+     "q": "Um gás ideal monoatômico a \\(1200\\,\\mathrm{K}\\) sofre uma expansão adiabática do estado A \\((3{,}2\\times10^6\\,\\mathrm{Pa};\\,1\\,\\mathrm{L})\\) ao estado B \\((1\\times10^5\\,\\mathrm{Pa};\\,8\\,\\mathrm{L})\\). Ache o trabalho realizado e a temperatura final. Compare com uma expansão isotérmica de A até o mesmo volume (\\(\\ln 8\\approx2{,}08\\)).",
+     "r": "Passo 1: produtos \\(p\\cdot V\\): em A, \\(3{,}2\\times10^6\\cdot1\\times10^{-3}=3200\\,\\mathrm{J}\\); em B, \\(1\\times10^5\\cdot8\\times10^{-3}=800\\,\\mathrm{J}\\). Passo 2: na adiabática, \\(Q=0\\) e \\(\\tau=-\\Delta U=\\frac{3}{2}\\,(3200-800)=3600\\,\\mathrm{J}\\). Passo 3: a temperatura acompanha o produto \\(p\\cdot V\\), que caiu 4 vezes: \\(T_B=\\frac{1200}{4}=300\\,\\mathrm{K}\\). Passo 4: na isotérmica, a pressão final seria \\(\\frac{3200}{8\\times10^{-3}}=4\\times10^5\\,\\mathrm{Pa}\\), quatro vezes maior que na adiabática, e o trabalho seria \\(3200\\cdot\\ln 8\\approx6654\\,\\mathrm{J}\\). A isotérmica fica por cima no diagrama e tem área maior, porque o gás recebe calor durante toda a expansão."
+    },
+    {
+     "q": "Um gás ideal monoatômico percorre o ciclo: A \\((4\\times10^5\\,\\mathrm{Pa};\\,1\\,\\mathrm{L})\\) até B \\((1\\times10^5\\,\\mathrm{Pa};\\,4\\,\\mathrm{L})\\) por uma isotérmica; B até C \\((1\\times10^5\\,\\mathrm{Pa};\\,1\\,\\mathrm{L})\\) a pressão constante; C até A a volume constante. Ache o trabalho do ciclo, o rendimento e compare com Carnot. Use \\(\\ln 4\\approx1{,}39\\).",
+     "r": "Passo 1: isotérmica AB: \\(\\Delta U=0\\) e \\(Q_{AB}=\\tau_{AB}=p_AV_A\\ln\\frac{V_B}{V_A}=400\\cdot1{,}39=556\\,\\mathrm{J}\\) (recebido). Passo 2: isobárica BC, para a esquerda: \\(\\tau_{BC}=1\\times10^5\\cdot(-3\\times10^{-3})=-300\\,\\mathrm{J}\\), \\(\\Delta U_{BC}=\\frac{3}{2}\\,(100-400)=-450\\,\\mathrm{J}\\), \\(Q_{BC}=-750\\,\\mathrm{J}\\) (cedido). Passo 3: isocórica CA: \\(\\tau=0\\) e \\(Q_{CA}=\\Delta U_{CA}=\\frac{3}{2}\\,(400-100)=+450\\,\\mathrm{J}\\) (recebido). Passo 4: trabalho do ciclo: \\(556-300=256\\,\\mathrm{J}\\). Conferência: \\(556-750+450=256\\,\\mathrm{J}\\). Passo 5: calor recebido: \\(556+450=1006\\,\\mathrm{J}\\); \\(\\eta=\\frac{256}{1006}\\approx25{,}4\\%\\). Passo 6: Carnot entre as temperaturas extremas (razão dos produtos \\(p\\cdot V\\): \\(\\frac{100}{400}\\)): \\(\\eta_C=1-\\frac{1}{4}=75\\%\\). O ciclo é possível e fica bem abaixo do limite."
+    }
+   ],
+   "erros": [
+    "Calcular a área só até a base da figura. O trabalho de uma transformação é a área até o eixo dos volumes (\\(p=0\\)); só no ciclo fechado é que vale a área interna.",
+    "Usar litro e atmosfera direto e chamar o resultado de joule. Converta: \\(1\\,\\mathrm{L}=10^{-3}\\,\\mathrm{m^3}\\) e \\(1\\,\\mathrm{atm}\\approx10^5\\,\\mathrm{Pa}\\), ou lembre que \\(1\\,\\mathrm{atm\\cdot L}\\approx100\\,\\mathrm{J}\\).",
+    "Calcular o rendimento de um ciclo dividindo o trabalho pelo calor líquido. O calor líquido é igual ao trabalho, e a conta daria sempre 100%. No denominador entra só o calor recebido, a soma das parcelas positivas.",
+    "Confundir isotérmica com adiabática no desenho. As duas são curvas que descem, mas a adiabática é mais inclinada e termina numa temperatura menor; na isotérmica o produto \\(p\\cdot V\\) não muda."
+   ],
+   "exercicios": [
+    {
+     "nivel": "fácil",
+     "q": "Num diagrama \\(p\\times V\\) quadriculado, cada quadradinho tem \\(0{,}5\\times10^5\\,\\mathrm{Pa}\\) de altura e \\(1\\,\\mathrm{L}\\) de largura. Quantos joules de trabalho cada quadradinho representa?",
+     "r": "Passo 1: converta o volume: \\(1\\,\\mathrm{L}=1\\times10^{-3}\\,\\mathrm{m^3}\\). Passo 2: área do quadradinho: \\(0{,}5\\times10^5\\cdot1\\times10^{-3}=50\\,\\mathrm{J}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       50
+      ],
+      "u": "J",
+      "dica": "trabalho em J"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um gás ideal está no estado A \\((2\\times10^5\\,\\mathrm{Pa};\\,3\\,\\mathrm{L})\\), a \\(300\\,\\mathrm{K}\\), e é levado ao estado B \\((3\\times10^5\\,\\mathrm{Pa};\\,4\\,\\mathrm{L})\\), sem perder nem ganhar gás. Qual a temperatura em B?",
+     "r": "Passo 1: a temperatura é proporcional ao produto \\(p\\cdot V\\): em A, \\(600\\,\\mathrm{J}\\); em B, \\(1200\\,\\mathrm{J}\\). Passo 2: o produto dobrou, então \\(T_B=2\\cdot300=600\\,\\mathrm{K}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       600
+      ],
+      "u": "K",
+      "dica": "temperatura em K"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "Um ciclo percorrido no sentido horário tem, no diagrama \\(p\\times V\\), a forma de um retângulo de lados \\(2\\,\\mathrm{atm}\\) e \\(2{,}5\\,\\mathrm{L}\\). Com \\(1\\,\\mathrm{atm}=10^5\\,\\mathrm{Pa}\\), qual o trabalho do gás em cada ciclo, em joules?",
+     "r": "Passo 1: a área interna é \\(2\\cdot2{,}5=5\\,\\mathrm{atm\\cdot L}\\). Passo 2: \\(1\\,\\mathrm{atm\\cdot L}=10^5\\cdot10^{-3}=100\\,\\mathrm{J}\\), então \\(\\tau=500\\,\\mathrm{J}\\), positivo porque o sentido é horário.",
+     "gab": {
+      "t": "num",
+      "v": [
+       500
+      ],
+      "u": "J",
+      "dica": "trabalho em J"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um gás passa por três etapas: expande-se de \\(2\\,\\mathrm{L}\\) a \\(7\\,\\mathrm{L}\\) à pressão constante de \\(3\\times10^5\\,\\mathrm{Pa}\\); depois a pressão cai para \\(1\\times10^5\\,\\mathrm{Pa}\\) a volume constante; por fim é comprimido de \\(7\\,\\mathrm{L}\\) para \\(4\\,\\mathrm{L}\\) a essa pressão. Qual o trabalho total realizado pelo gás?",
+     "r": "Passo 1: expansão: \\(3\\times10^5\\cdot5\\times10^{-3}=1500\\,\\mathrm{J}\\). Passo 2: trecho vertical: zero. Passo 3: compressão, para a esquerda: \\(1\\times10^5\\cdot(-3\\times10^{-3})=-300\\,\\mathrm{J}\\). Passo 4: total: \\(1500+0-300=1200\\,\\mathrm{J}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1200
+      ],
+      "u": "J",
+      "dica": "trabalho total em J"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um gás ideal monoatômico está num cilindro rígido de \\(5\\,\\mathrm{L}\\). Ao ser aquecido, sua pressão sobe de \\(1\\times10^5\\,\\mathrm{Pa}\\) para \\(3\\times10^5\\,\\mathrm{Pa}\\). Quanto calor ele recebeu?",
+     "r": "Passo 1: volume constante: \\(\\tau=0\\) e \\(Q=\\Delta U\\). Passo 2: \\(\\Delta U=\\frac{3}{2}\\,V\\,\\Delta p=\\frac{3}{2}\\cdot5\\times10^{-3}\\cdot2\\times10^5=1500\\,\\mathrm{J}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       1500
+      ],
+      "u": "J",
+      "dica": "calor em J"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um gás percorre um ciclo triangular no diagrama \\(p\\times V\\), nesta ordem: A \\((1\\times10^5\\,\\mathrm{Pa};\\,1\\,\\mathrm{L})\\), B \\((1\\times10^5\\,\\mathrm{Pa};\\,5\\,\\mathrm{L})\\), C \\((3\\times10^5\\,\\mathrm{Pa};\\,5\\,\\mathrm{L})\\) e de volta a A em linha reta. Qual o trabalho do gás no ciclo, com o sinal?",
+     "r": "Passo 1: área do triângulo: \\(\\frac{1}{2}\\cdot4\\times10^{-3}\\cdot2\\times10^5=400\\,\\mathrm{J}\\). Passo 2: sentido: a expansão AB acontece por baixo, na pressão menor, e a volta CA por cima. O ciclo é anti-horário, e a área sob a volta é maior que a sob a ida. Passo 3: \\(\\tau=-400\\,\\mathrm{J}\\): o gás recebe trabalho.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -400
+      ],
+      "u": "J",
+      "dica": "trabalho em J, com sinal"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um gás ideal monoatômico percorre, no sentido horário, um ciclo retangular no diagrama \\(p\\times V\\): a pressão alterna entre \\(1\\times10^5\\,\\mathrm{Pa}\\) e \\(2\\times10^5\\,\\mathrm{Pa}\\), e o volume, entre \\(2\\,\\mathrm{L}\\) e \\(5\\,\\mathrm{L}\\). Calcule (a) o trabalho por ciclo e (b) o rendimento do ciclo, em porcentagem.",
+     "r": "Passo 1: (a) área interna: \\(1\\times10^5\\cdot3\\times10^{-3}=300\\,\\mathrm{J}\\). Passo 2: o gás recebe calor no aquecimento isocórico e na expansão isobárica. Isocórica a \\(2\\,\\mathrm{L}\\): \\(Q=\\frac{3}{2}\\,(400-200)=300\\,\\mathrm{J}\\). Isobárica a \\(2\\times10^5\\,\\mathrm{Pa}\\): \\(Q=\\frac{5}{2}\\cdot2\\times10^5\\cdot3\\times10^{-3}=1500\\,\\mathrm{J}\\). Passo 3: calor recebido: \\(1800\\,\\mathrm{J}\\). Passo 4: (b) \\(\\eta=\\frac{300}{1800}\\approx16{,}7\\%\\). Para comparar: Carnot entre as temperaturas extremas daria \\(1-\\frac{200}{1000}=80\\%\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       300,
+       16.67
+      ],
+      "u": "",
+      "dica": "trabalho (J) e rendimento (%); sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um motor de ar quente é modelado por um gás ideal monoatômico que percorre quatro etapas: expansão isotérmica de \\(2\\,\\mathrm{L}\\) a \\(6\\,\\mathrm{L}\\), começando em \\(6\\times10^5\\,\\mathrm{Pa}\\); resfriamento a volume constante até \\(1\\times10^5\\,\\mathrm{Pa}\\); compressão isotérmica de volta a \\(2\\,\\mathrm{L}\\); aquecimento a volume constante até o estado inicial. Considere que todo o calor do aquecimento vem da fonte quente. Use \\(\\ln 3\\approx1{,}1\\). Calcule (a) o rendimento do ciclo e (b) o rendimento de Carnot entre as mesmas temperaturas, em porcentagem.",
+     "r": "Passo 1: produto \\(p\\cdot V\\): \\(1200\\,\\mathrm{J}\\) na isotérmica quente e \\(1\\times10^5\\cdot6\\times10^{-3}=600\\,\\mathrm{J}\\) na fria. Passo 2: isotérmica quente: \\(Q=\\tau=1200\\cdot1{,}1=1320\\,\\mathrm{J}\\) (recebido). Isotérmica fria: \\(\\tau=-600\\cdot1{,}1=-660\\,\\mathrm{J}\\). Passo 3: trabalho do ciclo: \\(1320-660=660\\,\\mathrm{J}\\) (as isocóricas não contam). Passo 4: aquecimento isocórico: \\(Q=\\frac{3}{2}\\,(1200-600)=900\\,\\mathrm{J}\\) (recebido). Passo 5: (a) \\(\\eta=\\frac{660}{1320+900}=\\frac{660}{2220}\\approx29{,}7\\%\\). Passo 6: (b) a razão das temperaturas é \\(\\frac{600}{1200}\\): \\(\\eta_C=1-\\frac{1}{2}=50\\%\\). O ciclo perde para Carnot por causa do calor gasto para reaquecer o gás a volume constante.",
+     "gab": {
+      "t": "num",
+      "v": [
+       29.72,
+       50
+      ],
+      "u": "%",
+      "dica": "rendimento do ciclo e de Carnot (%); sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo ENEM) Num laboratório didático, o diagrama \\(p\\times V\\) de um pequeno motor de demonstração é aproximado por um retângulo percorrido no sentido horário: a pressão do ar no cilindro varia entre \\(1\\times10^5\\,\\mathrm{Pa}\\) e \\(5\\times10^5\\,\\mathrm{Pa}\\), e o volume, entre \\(0{,}2\\,\\mathrm{L}\\) e \\(0{,}5\\,\\mathrm{L}\\). O motor completa \\(1500\\) ciclos por minuto. Qual o trabalho por ciclo, em joules, e a potência do motor, em quilowatts?",
+     "r": "Passo 1: área do retângulo: \\(4\\times10^5\\cdot0{,}3\\times10^{-3}=120\\,\\mathrm{J}\\) por ciclo. Passo 2: \\(1500\\) ciclos por minuto são \\(25\\) ciclos por segundo. Passo 3: \\(P=120\\cdot25=3000\\,\\mathrm{W}=3\\,\\mathrm{kW}\\). A pegadinha é o volume: \\(0{,}3\\,\\mathrm{L}\\) são \\(0{,}3\\times10^{-3}\\,\\mathrm{m^3}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       120,
+       3
+      ],
+      "u": "",
+      "dica": "trabalho (J) e potência (kW); sep. por ;"
+     }
+    },
+    {
+     "nivel": "fácil",
+     "q": "No diagrama \\(p\\times V\\), um gás vai do estado A, de volume \\(6\\,\\mathrm{L}\\), ao estado B, de volume \\(2\\,\\mathrm{L}\\), por um segmento horizontal na pressão de \\(2{,}5\\times10^5\\,\\mathrm{Pa}\\). Qual o trabalho do gás, com o sinal?",
+     "r": "Passo 1: \\(\\Delta V=2-6=-4\\,\\mathrm{L}=-4\\times10^{-3}\\,\\mathrm{m^3}\\). Passo 2: \\(\\tau=p\\,\\Delta V=2{,}5\\times10^5\\cdot(-4\\times10^{-3})=-1000\\,\\mathrm{J}\\). O caminho vai para a esquerda: é uma compressão, e o trabalho do gás é negativo.",
+     "gab": {
+      "t": "num",
+      "v": [
+       -1000
+      ],
+      "u": "J",
+      "dica": "trabalho em J, com sinal"
+     }
+    },
+    {
+     "nivel": "médio",
+     "q": "Um gás ideal monoatômico vai do estado A \\((1\\times10^5\\,\\mathrm{Pa};\\,2\\,\\mathrm{L})\\) ao estado C \\((3\\times10^5\\,\\mathrm{Pa};\\,5\\,\\mathrm{L})\\). No caminho 1, a pressão sobe primeiro, a volume constante, e depois o gás se expande a pressão constante. No caminho 2, a ordem é a contrária. Quanto calor o gás recebe em cada caminho?",
+     "r": "Passo 1: \\(\\Delta U=\\frac{3}{2}\\,(1500-200)=1950\\,\\mathrm{J}\\) nos dois caminhos. Passo 2: caminho 1: expansão a \\(3\\times10^5\\,\\mathrm{Pa}\\): \\(\\tau_1=3\\times10^5\\cdot3\\times10^{-3}=900\\,\\mathrm{J}\\); \\(Q_1=1950+900=2850\\,\\mathrm{J}\\). Passo 3: caminho 2: expansão a \\(1\\times10^5\\,\\mathrm{Pa}\\): \\(\\tau_2=300\\,\\mathrm{J}\\); \\(Q_2=1950+300=2250\\,\\mathrm{J}\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2850,
+       2250
+      ],
+      "u": "J",
+      "dica": "calor no caminho 1 e no caminho 2 (J); sep. por ;"
+     }
+    },
+    {
+     "nivel": "difícil",
+     "q": "(Estilo vestibular) Um gás ideal monoatômico percorre o ciclo: A \\((5\\times10^4\\,\\mathrm{Pa};\\,2\\,\\mathrm{L})\\) até B \\((1{,}6\\times10^6\\,\\mathrm{Pa};\\,2\\,\\mathrm{L})\\), a volume constante; B até C \\((5\\times10^4\\,\\mathrm{Pa};\\,16\\,\\mathrm{L})\\), por uma expansão adiabática; C até A, a pressão constante. Calcule (a) o trabalho do ciclo, em joules, e (b) o rendimento, em porcentagem.",
+     "r": "Passo 1: produtos \\(p\\cdot V\\): A, \\(100\\,\\mathrm{J}\\); B, \\(3200\\,\\mathrm{J}\\); C, \\(800\\,\\mathrm{J}\\). Passo 2: AB, isocórica: \\(\\tau=0\\) e \\(Q_{AB}=\\frac{3}{2}\\,(3200-100)=4650\\,\\mathrm{J}\\) (recebido). Passo 3: BC, adiabática: \\(Q=0\\) e \\(\\tau_{BC}=\\frac{3}{2}\\,(3200-800)=3600\\,\\mathrm{J}\\). Passo 4: CA, isobárica para a esquerda: \\(\\tau_{CA}=5\\times10^4\\cdot(-14\\times10^{-3})=-700\\,\\mathrm{J}\\) e \\(Q_{CA}=\\frac{5}{2}\\cdot(-700)=-1750\\,\\mathrm{J}\\) (cedido). Passo 5: (a) \\(\\tau=3600-700=2900\\,\\mathrm{J}\\). Conferência: \\(4650-1750=2900\\,\\mathrm{J}\\). Passo 6: (b) o único calor recebido é o de AB: \\(\\eta=\\frac{2900}{4650}\\approx62{,}4\\%\\).",
+     "gab": {
+      "t": "num",
+      "v": [
+       2900,
+       62.37
+      ],
+      "u": "",
+      "dica": "trabalho (J) e rendimento (%); sep. por ;"
+     }
+    }
+   ],
+   "questoes": [
+    {
+     "q": "Um gás ideal parte de um mesmo estado e se expande até o mesmo volume final por três processos diferentes: isobárico, isotérmico e adiabático. Em ordem decrescente de trabalho realizado, temos:",
+     "alts": [
+      "adiabático, isotérmico, isobárico",
+      "isotérmico, isobárico, adiabático",
+      "isobárico, adiabático, isotérmico",
+      "isobárico, isotérmico, adiabático",
+      "os três realizam o mesmo trabalho, pois os volumes inicial e final são iguais"
+     ],
+     "c": 3,
+     "com": "O trabalho é a área sob a curva. A isobárica é horizontal e fica por cima; a isotérmica desce como hipérbole; a adiabática desce mais depressa e fica por baixo. Pegadinha: achar que o trabalho só depende dos volumes inicial e final. Ele depende do caminho."
+    },
+    {
+     "q": "Um gás ideal monoatômico passa do estado \\((1\\times10^5\\,\\mathrm{Pa};\\,4\\,\\mathrm{L})\\) para o estado \\((3\\times10^5\\,\\mathrm{Pa};\\,2\\,\\mathrm{L})\\). A variação de sua energia interna é:",
+     "alts": [
+      "\\(300\\,\\mathrm{J}\\)",
+      "\\(200\\,\\mathrm{J}\\)",
+      "\\(-300\\,\\mathrm{J}\\)",
+      "zero, porque o volume diminuiu enquanto a pressão aumentou",
+      "impossível de calcular sem conhecer o caminho"
+     ],
+     "c": 0,
+     "com": "\\(\\Delta U=\\frac{3}{2}\\,(p_2V_2-p_1V_1)=\\frac{3}{2}\\,(600-400)=300\\,\\mathrm{J}\\). Pegadinhas: esquecer o fator \\(\\frac{3}{2}\\) (daria 200 J) e achar que é preciso conhecer o caminho. A energia interna é função de estado."
+    },
+    {
+     "q": "Um ciclo é percorrido no sentido anti-horário no diagrama \\(p\\times V\\). Em cada ciclo completo, o gás:",
+     "alts": [
+      "realiza trabalho positivo e recebe calor líquido",
+      "não troca trabalho, pois volta ao estado inicial",
+      "recebe trabalho e cede calor líquido ao ambiente",
+      "aumenta sua energia interna de um valor igual à área do ciclo",
+      "tem rendimento igual ao de Carnot"
+     ],
+     "c": 2,
+     "com": "No sentido anti-horário, a compressão ocorre em pressão maior que a expansão: o trabalho total é negativo. Como \\(\\Delta U=0\\) no ciclo, \\(Q=\\tau<0\\): o gás cede mais calor do que recebe. É o funcionamento de um refrigerador. Pegadinha: voltar ao estado inicial zera \\(\\Delta U\\), não o trabalho."
+    },
+    {
+     "q": "Num ciclo horário de área \\(400\\,\\mathrm{J}\\), os calores trocados nas quatro etapas são \\(+1500\\,\\mathrm{J}\\), \\(+500\\,\\mathrm{J}\\), \\(-1200\\,\\mathrm{J}\\) e \\(-400\\,\\mathrm{J}\\). O rendimento desse ciclo é:",
+     "alts": [
+      "\\(100\\%\\)",
+      "\\(80\\%\\)",
+      "\\(26{,}7\\%\\)",
+      "\\(25\\%\\)",
+      "\\(20\\%\\)"
+     ],
+     "c": 4,
+     "com": "O calor recebido é a soma das parcelas positivas: \\(1500+500=2000\\,\\mathrm{J}\\). \\(\\eta=\\frac{400}{2000}=20\\%\\). Pegadinhas: dividir pelo calor líquido (\\(400\\,\\mathrm{J}\\), daria 100%) ou só pela maior parcela (\\(1500\\,\\mathrm{J}\\), daria 26,7%)."
+    },
+    {
+     "q": "Num ciclo retangular de um gás ideal, a menor temperatura atingida é \\(300\\,\\mathrm{K}\\) e a maior, \\(1200\\,\\mathrm{K}\\). Sobre o rendimento desse ciclo, é correto afirmar que ele:",
+     "alts": [
+      "vale \\(75\\%\\), porque só depende das temperaturas extremas",
+      "é menor que \\(75\\%\\)",
+      "vale \\(25\\%\\)",
+      "pode passar de \\(75\\%\\) se o gás for monoatômico",
+      "vale \\(100\\%\\), porque num ciclo \\(\\Delta U=0\\)"
+     ],
+     "c": 1,
+     "com": "O limite é o de Carnot entre as temperaturas extremas: \\(1-\\frac{300}{1200}=75\\%\\). O ciclo retangular troca calor em temperaturas intermediárias e fica abaixo disso. Pegadinha: aplicar a fórmula de Carnot a um ciclo que não é o de Carnot. Ela dá o teto, não o valor."
+    }
+   ],
+   "cards": [
+    {
+     "f": "Trabalho no diagrama \\(p\\times V\\)",
+     "v": "Área sob a curva até o eixo dos volumes. Para a direita é positivo, para a esquerda é negativo, na vertical é zero."
+    },
+    {
+     "f": "Quanto vale \\(1\\,\\mathrm{atm\\cdot L}\\) em joules?",
+     "v": "Cerca de \\(100\\,\\mathrm{J}\\) (com \\(1\\,\\mathrm{atm}=10^5\\,\\mathrm{Pa}\\) e \\(1\\,\\mathrm{L}=10^{-3}\\,\\mathrm{m^3}\\))."
+    },
+    {
+     "f": "Energia interna do gás monoatômico, lida no diagrama",
+     "v": "\\(U=\\frac{3}{2}\\,p\\,V\\). A variação só depende dos estados inicial e final."
+    },
+    {
+     "f": "Ciclo horário ou anti-horário?",
+     "v": "Horário: trabalho positivo, motor. Anti-horário: trabalho negativo, refrigerador. Nos dois, o módulo do trabalho é a área interna."
+    },
+    {
+     "f": "Rendimento de um ciclo",
+     "v": "\\(\\eta=\\frac{\\tau_{\\text{ciclo}}}{Q_{\\text{recebido}}}\\), só com os calores positivos no denominador. Sempre menor que \\(1-\\frac{T_{\\min}}{T_{\\max}}\\)."
+    }
+   ],
+   "figs": [
+    {
+     "s": 2,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 340\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"pv1k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"pv1r\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker><marker id=\"pv1o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#D99A1E\"/></marker><marker id=\"pv1i\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#3D2A9E\"/></marker></defs><path d=\"M170.0 85.0 L175.0 100.6 L180.0 114.4 L185.0 126.6 L190.0 137.4 L195.0 147.1 L200.0 155.8 L205.0 163.7 L210.0 170.8 L215.0 177.3 L220.0 183.2 L225.0 188.7 L230.0 193.6 L235.0 198.2 L240.0 202.4 L245.0 206.3 L250.0 209.9 L255.0 213.3 L260.0 216.4 L265.0 219.3 L270.0 222.0 L275.0 224.5 L280.0 226.9 L285.0 229.2 L290.0 231.3 L295.0 233.2 L300.0 235.1 L305.0 236.9 L310.0 238.5 L315.0 240.1 L320.0 241.6 L325.0 243.0 L330.0 244.3 L335.0 245.6 L340.0 246.8 L345.0 247.9 L350.0 249.0 L355.0 250.1 L360.0 251.1 L365.0 252.0 L370.0 253.0 L375.0 253.8 L380.0 254.7 L385.0 255.5 L390.0 256.2 L395.0 257.0 L400.0 257.7 L405.0 258.3 L410.0 259.0 L415.0 259.6 L420.0 260.2 L425.0 260.8 L430.0 261.3 L435.0 261.9 L440.0 262.4 L445.0 262.9 L450.0 263.4 L455.0 263.9 L460.0 264.3 L465.0 264.7 L470.0 265.2 L470.0 285.0 L170.0 285.0 Z\" fill=\"#8762F3\" fill-opacity=\".12\"/><line x1=\"70\" y1=\"285\" x2=\"600\" y2=\"285\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#pv1k)\"/><line x1=\"70\" y1=\"285\" x2=\"70\" y2=\"22\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#pv1k)\"/><line x1=\"170\" y1=\"285\" x2=\"170\" y2=\"290\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"170\" y=\"306\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2A2732\">2</text><line x1=\"270\" y1=\"285\" x2=\"270\" y2=\"290\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"270\" y=\"306\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2A2732\">4</text><line x1=\"370\" y1=\"285\" x2=\"370\" y2=\"290\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"370\" y=\"306\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2A2732\">6</text><line x1=\"470\" y1=\"285\" x2=\"470\" y2=\"290\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"470\" y=\"306\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2A2732\">8</text><line x1=\"65\" y1=\"235\" x2=\"70\" y2=\"235\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"58\" y=\"240\" font-size=\"13\" text-anchor=\"end\" fill=\"#2A2732\">1</text><line x1=\"65\" y1=\"185\" x2=\"70\" y2=\"185\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"58\" y=\"190\" font-size=\"13\" text-anchor=\"end\" fill=\"#2A2732\">2</text><line x1=\"65\" y1=\"135\" x2=\"70\" y2=\"135\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"58\" y=\"140\" font-size=\"13\" text-anchor=\"end\" fill=\"#2A2732\">3</text><line x1=\"65\" y1=\"85\" x2=\"70\" y2=\"85\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"58\" y=\"90\" font-size=\"13\" text-anchor=\"end\" fill=\"#2A2732\">4</text><text x=\"600\" y=\"306\" font-size=\"13\" text-anchor=\"end\" fill=\"#2A2732\">V (L)</text><text x=\"82\" y=\"26\" font-size=\"13\" text-anchor=\"start\" fill=\"#2A2732\">p (×10⁵ Pa)</text><line x1=\"470\" y1=\"285\" x2=\"470\" y2=\"235\" stroke=\"#1B1726\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><line x1=\"170\" y1=\"85\" x2=\"170\" y2=\"37\" stroke=\"#1B1726\" stroke-width=\"2\" marker-end=\"url(#pv1k)\"/><line x1=\"170\" y1=\"85\" x2=\"470\" y2=\"85\" stroke=\"#3D2A9E\" stroke-width=\"2\" marker-end=\"url(#pv1i)\"/><path d=\"M170.0 85.0 L175.0 94.5 L180.0 103.2 L185.0 111.1 L190.0 118.3 L195.0 125.0 L200.0 131.2 L205.0 136.9 L210.0 142.1 L215.0 147.1 L220.0 151.7 L225.0 156.0 L230.0 160.0 L235.0 163.8 L240.0 167.4 L245.0 170.7 L250.0 173.9 L255.0 176.9 L260.0 179.7 L265.0 182.4 L270.0 185.0 L275.0 187.4 L280.0 189.8 L285.0 192.0 L290.0 194.1 L295.0 196.1 L300.0 198.0 L305.0 199.9 L310.0 201.7 L315.0 203.4 L320.0 205.0 L325.0 206.6 L330.0 208.1 L335.0 209.5 L340.0 210.9 L345.0 212.3 L350.0 213.6 L355.0 214.8 L360.0 216.0 L365.0 217.2 L370.0 218.3 L375.0 219.4 L380.0 220.5 L385.0 221.5 L390.0 222.5 L395.0 223.5 L400.0 224.4 L405.0 225.3 L410.0 226.2 L415.0 227.0 L420.0 227.9 L425.0 228.7 L430.0 229.4 L435.0 230.2 L440.0 230.9 L445.0 231.7 L450.0 232.4 L455.0 233.1 L460.0 233.7 L465.0 234.4 L470.0 235.0\" fill=\"none\" stroke=\"#D99A1E\" stroke-width=\"2\" marker-end=\"url(#pv1o)\"/><path d=\"M170.0 85.0 L175.0 100.6 L180.0 114.4 L185.0 126.6 L190.0 137.4 L195.0 147.1 L200.0 155.8 L205.0 163.7 L210.0 170.8 L215.0 177.3 L220.0 183.2 L225.0 188.7 L230.0 193.6 L235.0 198.2 L240.0 202.4 L245.0 206.3 L250.0 209.9 L255.0 213.3 L260.0 216.4 L265.0 219.3 L270.0 222.0 L275.0 224.5 L280.0 226.9 L285.0 229.2 L290.0 231.3 L295.0 233.2 L300.0 235.1 L305.0 236.9 L310.0 238.5 L315.0 240.1 L320.0 241.6 L325.0 243.0 L330.0 244.3 L335.0 245.6 L340.0 246.8 L345.0 247.9 L350.0 249.0 L355.0 250.1 L360.0 251.1 L365.0 252.0 L370.0 253.0 L375.0 253.8 L380.0 254.7 L385.0 255.5 L390.0 256.2 L395.0 257.0 L400.0 257.7 L405.0 258.3 L410.0 259.0 L415.0 259.6 L420.0 260.2 L425.0 260.8 L430.0 261.3 L435.0 261.9 L440.0 262.4 L445.0 262.9 L450.0 263.4 L455.0 263.9 L460.0 264.3 L465.0 264.7 L470.0 265.2\" fill=\"none\" stroke=\"#8762F3\" stroke-width=\"2\" marker-end=\"url(#pv1r)\"/><circle cx=\"170\" cy=\"85\" r=\"4\" fill=\"#1B1726\"/><text x=\"160\" y=\"90\" font-size=\"14\" text-anchor=\"end\" fill=\"#2A2732\" font-weight=\"600\">A</text><text x=\"180\" y=\"51\" font-size=\"13\" text-anchor=\"start\" fill=\"#2A2732\">isocórica: trabalho zero</text><text x=\"320\" y=\"75\" font-size=\"13\" text-anchor=\"middle\" fill=\"#3D2A9E\">isobárica: maior área</text><text x=\"480\" y=\"236\" font-size=\"13\" text-anchor=\"start\" fill=\"#B07A12\">isotérmica</text><text x=\"480\" y=\"274.1574868503975\" font-size=\"13\" text-anchor=\"start\" fill=\"#8762F3\">adiabática</text><text x=\"275.0\" y=\"269.0\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2A2732\">área sob a curva = trabalho</text></svg>",
+     "leg": "Quatro caminhos a partir do mesmo estado A: a isobárica tem a maior área, a isotérmica vem depois e a adiabática, mais inclinada, tem a menor (região pintada); na isocórica não há trabalho."
+    },
+    {
+     "s": 4,
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 345\" font-family=\"Space Grotesk, sans-serif\"><defs><marker id=\"pv2k\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#1B1726\"/></marker><marker id=\"pv2r\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 1 L9 5 L0 9 Z\" fill=\"#8762F3\"/></marker></defs><line x1=\"80\" y1=\"295\" x2=\"585\" y2=\"295\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#pv2k)\"/><line x1=\"80\" y1=\"295\" x2=\"80\" y2=\"30\" stroke=\"#1B1726\" stroke-width=\"1.5\" marker-end=\"url(#pv2k)\"/><line x1=\"200\" y1=\"295\" x2=\"200\" y2=\"300\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"200\" y=\"316\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2A2732\">2</text><line x1=\"440\" y1=\"295\" x2=\"440\" y2=\"300\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"440\" y=\"316\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2A2732\">6</text><line x1=\"75\" y1=\"235\" x2=\"80\" y2=\"235\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"68\" y=\"240\" font-size=\"13\" text-anchor=\"end\" fill=\"#2A2732\">1</text><line x1=\"75\" y1=\"115\" x2=\"80\" y2=\"115\" stroke=\"#1B1726\" stroke-width=\"1\"/><text x=\"68\" y=\"120\" font-size=\"13\" text-anchor=\"end\" fill=\"#2A2732\">3</text><text x=\"590\" y=\"316\" font-size=\"13\" text-anchor=\"end\" fill=\"#2A2732\">V (L)</text><text x=\"92\" y=\"34\" font-size=\"13\" text-anchor=\"start\" fill=\"#2A2732\">p (×10⁵ Pa)</text><path d=\"M116.0 95.0 L123.4 129.1 L130.8 153.3 L138.2 171.3 L145.6 185.2 L153.0 196.4 L160.4 205.4 L167.8 213.0 L175.2 219.4 L182.6 224.8 L190.0 229.5 L197.4 233.7 L204.8 237.3 L212.2 240.5 L219.6 243.4 L227.0 246.0 L234.4 248.4 L241.8 250.5 L249.2 252.4 L256.6 254.2 L264.0 255.9 L271.4 257.4 L278.8 258.8 L286.2 260.1 L293.6 261.3 L301.0 262.4 L308.4 263.5 L315.8 264.5 L323.2 265.4 L330.6 266.3 L338.0 267.1 L345.4 267.9 L352.8 268.6 L360.2 269.3 L367.6 270.0 L375.0 270.6 L382.4 271.2 L389.8 271.8 L397.2 272.3 L404.6 272.8 L412.0 273.3 L419.4 273.8 L426.8 274.2 L434.2 274.7 L441.6 275.1 L449.0 275.5 L456.4 275.9 L463.8 276.2 L471.2 276.6 L478.6 276.9 L486.0 277.3 L493.4 277.6 L500.8 277.9 L508.2 278.2 L515.6 278.5 L523.0 278.7 L530.4 279.0 L537.8 279.3 L545.2 279.5 L552.6 279.8 L560.0 280.0\" fill=\"none\" stroke=\"#D99A1E\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><text x=\"568\" y=\"284.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#B07A12\">T</text><path d=\"M170.0 55.0 L176.5 71.2 L183.0 85.3 L189.5 97.7 L196.0 108.8 L202.5 118.7 L209.0 127.6 L215.5 135.6 L222.0 142.9 L228.5 149.5 L235.0 155.6 L241.5 161.3 L248.0 166.4 L254.5 171.2 L261.0 175.7 L267.5 179.8 L274.0 183.7 L280.5 187.3 L287.0 190.7 L293.5 193.8 L300.0 196.8 L306.5 199.6 L313.0 202.3 L319.5 204.8 L326.0 207.2 L332.5 209.5 L339.0 211.6 L345.5 213.6 L352.0 215.6 L358.5 217.4 L365.0 219.2 L371.5 220.9 L378.0 222.5 L384.5 224.1 L391.0 225.5 L397.5 227.0 L404.0 228.3 L410.5 229.6 L417.0 230.9 L423.5 232.1 L430.0 233.3 L436.5 234.4 L443.0 235.5 L449.5 236.5 L456.0 237.6 L462.5 238.5 L469.0 239.5 L475.5 240.4 L482.0 241.3 L488.5 242.1 L495.0 243.0 L501.5 243.8 L508.0 244.5 L514.5 245.3 L521.0 246.0 L527.5 246.7 L534.0 247.4 L540.5 248.1 L547.0 248.7 L553.5 249.4 L560.0 250.0\" fill=\"none\" stroke=\"#D99A1E\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><text x=\"568\" y=\"254.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#B07A12\">3T</text><path d=\"M350.0 55.0 L353.5 58.1 L357.0 61.1 L360.5 64.0 L364.0 66.8 L367.5 69.6 L371.0 72.3 L374.5 75.0 L378.0 77.6 L381.5 80.1 L385.0 82.5 L388.5 85.0 L392.0 87.3 L395.5 89.6 L399.0 91.9 L402.5 94.1 L406.0 96.2 L409.5 98.3 L413.0 100.4 L416.5 102.4 L420.0 104.4 L423.5 106.4 L427.0 108.3 L430.5 110.1 L434.0 111.9 L437.5 113.7 L441.0 115.5 L444.5 117.2 L448.0 118.9 L451.5 120.6 L455.0 122.2 L458.5 123.8 L462.0 125.4 L465.5 126.9 L469.0 128.4 L472.5 129.9 L476.0 131.4 L479.5 132.8 L483.0 134.2 L486.5 135.6 L490.0 137.0 L493.5 138.3 L497.0 139.6 L500.5 140.9 L504.0 142.2 L507.5 143.4 L511.0 144.7 L514.5 145.9 L518.0 147.1 L521.5 148.2 L525.0 149.4 L528.5 150.5 L532.0 151.6 L535.5 152.7 L539.0 153.8 L542.5 154.9 L546.0 155.9 L549.5 157.0 L553.0 158.0 L556.5 159.0 L560.0 160.0\" fill=\"none\" stroke=\"#D99A1E\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><text x=\"568\" y=\"164.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#B07A12\">9T</text><rect x=\"200\" y=\"115\" width=\"240\" height=\"120\" fill=\"#8762F3\" fill-opacity=\".13\"/><line x1=\"200\" y1=\"235\" x2=\"200.0\" y2=\"167.8\" stroke=\"#8762F3\" stroke-width=\"2\" marker-end=\"url(#pv2r)\"/><line x1=\"200.0\" y1=\"175.0\" x2=\"200\" y2=\"115\" stroke=\"#8762F3\" stroke-width=\"2\"/><line x1=\"200\" y1=\"115\" x2=\"334.4\" y2=\"115.0\" stroke=\"#8762F3\" stroke-width=\"2\" marker-end=\"url(#pv2r)\"/><line x1=\"320.0\" y1=\"115.0\" x2=\"440\" y2=\"115\" stroke=\"#8762F3\" stroke-width=\"2\"/><line x1=\"440\" y1=\"115\" x2=\"440.0\" y2=\"182.2\" stroke=\"#8762F3\" stroke-width=\"2\" marker-end=\"url(#pv2r)\"/><line x1=\"440.0\" y1=\"175.0\" x2=\"440\" y2=\"235\" stroke=\"#8762F3\" stroke-width=\"2\"/><line x1=\"440\" y1=\"235\" x2=\"305.6\" y2=\"235.0\" stroke=\"#8762F3\" stroke-width=\"2\" marker-end=\"url(#pv2r)\"/><line x1=\"320.0\" y1=\"235.0\" x2=\"200\" y2=\"235\" stroke=\"#8762F3\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"235\" r=\"3.5\" fill=\"#1B1726\"/><circle cx=\"200\" cy=\"115\" r=\"3.5\" fill=\"#1B1726\"/><circle cx=\"440\" cy=\"115\" r=\"3.5\" fill=\"#1B1726\"/><circle cx=\"440\" cy=\"235\" r=\"3.5\" fill=\"#1B1726\"/><text x=\"191\" y=\"254\" font-size=\"14\" text-anchor=\"end\" fill=\"#2A2732\" font-weight=\"600\">A</text><text x=\"191\" y=\"107\" font-size=\"14\" text-anchor=\"end\" fill=\"#2A2732\" font-weight=\"600\">B</text><text x=\"449\" y=\"107\" font-size=\"14\" text-anchor=\"start\" fill=\"#2A2732\" font-weight=\"600\">C</text><text x=\"449\" y=\"254\" font-size=\"14\" text-anchor=\"start\" fill=\"#2A2732\" font-weight=\"600\">D</text><text x=\"332.0\" y=\"161\" font-size=\"13\" text-anchor=\"middle\" fill=\"#2A2732\">área = trabalho</text><text x=\"332.0\" y=\"181\" font-size=\"14\" text-anchor=\"middle\" fill=\"#8762F3\" font-weight=\"600\">800 J</text><text x=\"212\" y=\"204.0\" font-size=\"13\" text-anchor=\"start\" fill=\"#3D2A9E\">+600 J</text><text x=\"320\" y=\"103\" font-size=\"13\" text-anchor=\"middle\" fill=\"#3D2A9E\">recebe +3000 J</text><text x=\"452\" y=\"180\" font-size=\"13\" text-anchor=\"start\" fill=\"#3D2A9E\">−1800 J</text><text x=\"368.0\" y=\"255\" font-size=\"13\" text-anchor=\"middle\" fill=\"#3D2A9E\">cede −1000 J</text></svg>",
+     "leg": "Ciclo horário retangular de um gás monoatômico, com o calor trocado em cada etapa: a área interna é o trabalho (800 J) e o rendimento é 800/3600, cerca de 22%. As curvas tracejadas são isotermas: B e D estão na mesma temperatura, e C é o ponto mais quente."
+    }
+   ],
+   "refs": [
+    {
+     "tipo": "livro",
+     "t": "Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 2, Moderna, capítulo sobre as leis da termodinâmica (trabalho numa transformação gasosa e transformações cíclicas)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Helou, R. D.; Gualter, J. B.; Newton, V. B. Tópicos de Física, vol. 2, Saraiva, parte de Termologia, capítulo de termodinâmica (diagramas de trabalho e ciclos)"
+    },
+    {
+     "tipo": "livro",
+     "t": "Calçada, C. S.; Sampaio, J. L. Física Clássica, volume de Termologia, Atual, capítulo sobre termodinâmica"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 2, seção 3.2: Work, Heat, and Internal Energy",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/3-2-work-heat-and-internal-energy"
+    },
+    {
+     "tipo": "aberto",
+     "t": "OpenStax. University Physics, vol. 2, seção 4.5: The Carnot Cycle",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle"
+    }
+   ],
+   "le": "Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulo sobre as leis da termodinâmica (trabalho no diagrama e transformações cíclicas).",
+   "video": "",
+   "id": 173,
+   "missao": {
+    "gancho": {
+     "h": "Dois caminhos, mesmo destino",
+     "p": "Um gás sai do estado A e chega ao estado B, de volume maior e pressão menor. No caminho 1, ele se expande primeiro, ainda na pressão alta, e só depois a pressão cai. No caminho 2, a pressão cai primeiro e a expansão acontece na pressão baixa.",
+     "palpite": {
+      "q": "Em qual caminho o gás realiza mais trabalho?",
+      "alts": [
+       "no caminho 1",
+       "no caminho 2",
+       "é igual: começam e terminam nos mesmos estados"
+      ],
+      "c": 0,
+      "rev": "O trabalho é a área sob o caminho no diagrama \\(p \\times V\\). Expandir na pressão alta deixa uma área maior embaixo. O que é igual nos dois caminhos é a variação da energia interna, que só depende dos extremos."
+     }
+    },
+    "sabia": "O diagrama de pressão por volume nasceu nas oficinas de James Watt, no fim do século XVIII: um lápis ligado ao cilindro da máquina a vapor desenhava o ciclo no papel, e a área da figura media o trabalho.",
+    "checks": [
+     {
+      "apos": 0,
+      "tipo": "escolha",
+      "q": "Qual destes estados do mesmo gás está na maior temperatura?",
+      "alts": [
+       "\\(4 \\times 10^5\\,\\mathrm{Pa}\\) e 1 L",
+       "\\(2 \\times 10^5\\,\\mathrm{Pa}\\) e 3 L",
+       "\\(1 \\times 10^5\\,\\mathrm{Pa}\\) e 5 L",
+       "\\(3 \\times 10^5\\,\\mathrm{Pa}\\) e 1 L"
+      ],
+      "c": 1,
+      "com": "A temperatura acompanha o produto \\(p \\cdot V\\): 400, 600, 500 e 300 J. O maior produto é o do segundo estado, mesmo sem ter a maior pressão nem o maior volume."
+     },
+     {
+      "apos": 1,
+      "tipo": "numero",
+      "q": "Um gás se expande de 1 L a 4 L enquanto a pressão sobe em linha reta de \\(2 \\times 10^5\\) para \\(4 \\times 10^5\\,\\mathrm{Pa}\\). Qual é o trabalho, em J?",
+      "r": 900,
+      "un": "J",
+      "com": "Área do trapézio: \\(\\frac{(2 + 4) \\times 10^5}{2} \\cdot 3 \\times 10^{-3} = 900\\,\\mathrm{J}\\)."
+     },
+     {
+      "apos": 2,
+      "tipo": "escolha",
+      "q": "Uma isotérmica e uma adiabática passam pelo mesmo ponto do diagrama. Na expansão, qual das duas curvas fica por baixo?",
+      "alts": [
+       "a isotérmica",
+       "a adiabática",
+       "as duas coincidem",
+       "depende da quantidade de gás"
+      ],
+      "c": 1,
+      "com": "Na adiabática o gás esfria ao se expandir, e a pressão cai mais depressa. Por isso a área sob ela, e o trabalho, é menor."
+     },
+     {
+      "apos": 3,
+      "tipo": "vf",
+      "q": "A variação da energia interna de um gás ideal depende do caminho seguido no diagrama.",
+      "v": false,
+      "com": "A energia interna é função de estado: \\(\\Delta U\\) só depende do ponto inicial e do final. Quem depende do caminho são o trabalho e o calor."
+     },
+     {
+      "apos": 4,
+      "tipo": "numero",
+      "q": "Num ciclo horário, a área interna vale 500 J e o gás recebe 2500 J de calor nas etapas em que \\(Q\\) é positivo. Qual é o rendimento, em %?",
+      "r": 20,
+      "un": "%",
+      "com": "\\(\\eta = \\frac{500}{2500} = 20\\%\\). Os outros 2000 J são cedidos nas etapas em que \\(Q\\) é negativo."
+     }
+    ],
+    "brinque": [
+     {
+      "w": "reta",
+      "cfg": {
+       "min": 0,
+       "max": 1500,
+       "passo": 100,
+       "marcas": 500,
+       "alvo": 800,
+       "ini": 0,
+       "un": "J",
+       "leit": "τ = {v} J"
+      },
+      "missao": "Um ciclo retangular horário tem a pressão entre \\(1 \\times 10^5\\) e \\(5 \\times 10^5\\,\\mathrm{Pa}\\) e o volume entre 2 L e 4 L. Leve o ponto até o trabalho por ciclo.",
+      "dica": "É a área de dentro do retângulo: diferença de pressão vezes diferença de volume, com o volume em m³.",
+      "fim": "\\(\\tau = 4 \\times 10^5 \\cdot 2 \\times 10^{-3} = 800\\,\\mathrm{J}\\). No sentido anti-horário, seria \\(-800\\,\\mathrm{J}\\)."
+     },
+     {
+      "w": "reta",
+      "cfg": {
+       "min": -1500,
+       "max": 1500,
+       "passo": 100,
+       "marcas": 500,
+       "alvo": 900,
+       "ini": 0,
+       "un": "J",
+       "leit": "ΔU = {v} J"
+      },
+      "missao": "Um gás monoatômico vai do estado (\\(1 \\times 10^5\\,\\mathrm{Pa}\\); 2 L) ao estado (\\(2 \\times 10^5\\,\\mathrm{Pa}\\); 4 L). Leve o ponto até a variação da energia interna.",
+      "dica": "\\(\\Delta U = \\frac{3}{2}\\,(p_2V_2 - p_1V_1)\\).",
+      "fim": "\\(\\Delta U = \\frac{3}{2}\\,(800 - 200) = 900\\,\\mathrm{J}\\), por qualquer caminho entre esses dois estados."
+     }
+    ],
+    "relampago": [
+     {
+      "tipo": "pares",
+      "q": "Ligue cada transformação ao seu desenho no diagrama \\(p \\times V\\).",
+      "pares": [
+       [
+        "isobárica",
+        "segmento horizontal"
+       ],
+       [
+        "isocórica",
+        "segmento vertical"
+       ],
+       [
+        "isotérmica",
+        "hipérbole"
+       ],
+       [
+        "adiabática",
+        "curva mais inclinada que a hipérbole"
+       ]
+      ],
+      "com": "Horizontal: pressão constante. Vertical: volume constante. Hipérbole: \\(p \\cdot V\\) constante. A adiabática corta as isotermas."
+     },
+     {
+      "tipo": "vf",
+      "q": "Num ciclo percorrido no sentido anti-horário, o gás recebe trabalho.",
+      "v": true,
+      "com": "A compressão acontece em pressão maior que a expansão, e o trabalho total fica negativo. É o caso do refrigerador."
+     },
+     {
+      "tipo": "numero",
+      "q": "Num diagrama quadriculado, cada quadradinho tem \\(0{,}5 \\times 10^5\\,\\mathrm{Pa}\\) por 2 L. Um ciclo horário cobre 7 quadradinhos. Qual é o trabalho por ciclo, em J?",
+      "r": 700,
+      "un": "J",
+      "com": "Cada quadradinho vale \\(0{,}5 \\times 10^5 \\cdot 2 \\times 10^{-3} = 100\\,\\mathrm{J}\\). Sete deles: 700 J."
+     },
+     {
+      "tipo": "escolha",
+      "q": "No rendimento de um ciclo, o trabalho é dividido por:",
+      "alts": [
+       "o calor líquido do ciclo",
+       "o calor cedido à fonte fria",
+       "o calor recebido (só as parcelas positivas)",
+       "a variação da energia interna"
+      ],
+      "c": 2,
+      "com": "\\(\\eta = \\frac{\\tau}{Q_{\\text{recebido}}}\\). O calor líquido é igual ao próprio trabalho, e a conta daria sempre 100%."
+     },
+     {
+      "tipo": "estima",
+      "q": "Num ciclo, a menor temperatura é 200 K e a maior, 800 K. Qual é o teto para o rendimento?",
+      "min": 0,
+      "max": 100,
+      "passo": 1,
+      "r": 75,
+      "tol": 3,
+      "un": "%",
+      "com": "Carnot entre os extremos: \\(1 - \\frac{200}{800} = 75\\%\\). O ciclo real fica abaixo desse valor."
+     },
+     {
+      "tipo": "ordem",
+      "q": "Ordene os passos para achar o rendimento de um ciclo no diagrama.",
+      "itens": [
+       "calcular a área interna (trabalho)",
+       "achar o calor de cada etapa",
+       "somar só os calores positivos",
+       "dividir o trabalho por essa soma"
+      ],
+      "com": "Área primeiro, depois a tabela de calores. No denominador, só o calor recebido."
+     }
+    ]
+   },
+   "treino": [
+    {
+     "tipo": "vf",
+     "q": "No diagrama \\(p \\times V\\), um trecho vertical tem trabalho zero.",
+     "v": true,
+     "com": "Trecho vertical é volume constante. Sem variação de volume não há área sob o caminho, e \\(\\tau = 0\\)."
+    },
+    {
+     "tipo": "escolha",
+     "q": "Qual seta mostra uma compressão isobárica? (vertical: p; horizontal: V)",
+     "alts": [
+      "<svg viewBox=\"0 0 180 175\" role=\"img\" aria-label=\"seta horizontal para a esquerda\"><line x1=\"20\" y1=\"160\" x2=\"170\" y2=\"160\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"20\" y1=\"160\" x2=\"20\" y2=\"10\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"132.0\" y1=\"76.0\" x2=\"55.0\" y2=\"76.0\" stroke=\"#8762F3\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"48.0,76.0 57.9,71.2 57.9,80.8\" fill=\"#8762F3\"/></svg>",
+      "<svg viewBox=\"0 0 180 175\" role=\"img\" aria-label=\"seta horizontal para a direita\"><line x1=\"20\" y1=\"160\" x2=\"170\" y2=\"160\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"20\" y1=\"160\" x2=\"20\" y2=\"10\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"48.0\" y1=\"76.0\" x2=\"125.0\" y2=\"76.0\" stroke=\"#8762F3\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"132.0,76.0 122.1,80.8 122.1,71.2\" fill=\"#8762F3\"/></svg>",
+      "<svg viewBox=\"0 0 180 175\" role=\"img\" aria-label=\"seta vertical para cima\"><line x1=\"20\" y1=\"160\" x2=\"170\" y2=\"160\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"20\" y1=\"160\" x2=\"20\" y2=\"10\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"90.0\" y1=\"132.0\" x2=\"90.0\" y2=\"55.0\" stroke=\"#8762F3\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"90.0,48.0 94.8,57.9 85.2,57.9\" fill=\"#8762F3\"/></svg>",
+      "<svg viewBox=\"0 0 180 175\" role=\"img\" aria-label=\"seta vertical para baixo\"><line x1=\"20\" y1=\"160\" x2=\"170\" y2=\"160\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"20\" y1=\"160\" x2=\"20\" y2=\"10\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"90.0\" y1=\"48.0\" x2=\"90.0\" y2=\"125.0\" stroke=\"#8762F3\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"90.0,132.0 85.2,122.1 94.8,122.1\" fill=\"#8762F3\"/></svg>"
+     ],
+     "c": 0,
+     "com": "Isobárica é horizontal (pressão constante). Compressão é volume diminuindo: seta para a esquerda, trabalho negativo."
+    },
+    {
+     "tipo": "montar",
+     "q": "Monte a energia interna do gás monoatômico lida no diagrama.",
+     "tiles": [
+      "U",
+      "=",
+      "\\(\\frac{3}{2}\\)",
+      "·",
+      "p",
+      "·",
+      "V",
+      "\\(\\frac{5}{2}\\)",
+      "T",
+      "+"
+     ],
+     "r": [
+      "U",
+      "=",
+      "\\(\\frac{3}{2}\\)",
+      "·",
+      "p",
+      "·",
+      "V"
+     ],
+     "com": "\\(U = \\frac{3}{2}\\,nRT\\) e \\(pV = nRT\\) dão \\(U = \\frac{3}{2}\\,p\\,V\\). O fator \\(\\frac{5}{2}\\) aparece no calor da isobárica.",
+     "ou": [
+      [
+       "U",
+       "=",
+       "\\(\\frac{3}{2}\\)",
+       "·",
+       "V",
+       "·",
+       "p"
+      ],
+      [
+       "\\(\\frac{3}{2}\\)",
+       "·",
+       "p",
+       "·",
+       "V",
+       "=",
+       "U"
+      ],
+      [
+       "\\(\\frac{3}{2}\\)",
+       "·",
+       "V",
+       "·",
+       "p",
+       "=",
+       "U"
+      ]
+     ]
+    },
+    {
+     "tipo": "numero",
+     "q": "Um ciclo triangular horário tem base de 4 L e altura de \\(2 \\times 10^5\\,\\mathrm{Pa}\\). Qual o trabalho por ciclo?",
+     "r": 400,
+     "un": "J",
+     "com": "Área do triângulo: \\(\\frac{1}{2} \\cdot 4 \\times 10^{-3} \\cdot 2 \\times 10^5 = 400\\,\\mathrm{J}\\), positivo porque o sentido é horário."
+    },
+    {
+     "tipo": "lacuna",
+     "q": "Um gás monoatômico se expande de 1 L a 4 L, a \\(2 \\times 10^5\\,\\mathrm{Pa}\\) constantes.",
+     "txt": "\\(\\tau = \\) [] J, \\(\\Delta U = \\) [] J e \\(Q = \\) [] J",
+     "tiles": [
+      "600",
+      "900",
+      "1500",
+      "300",
+      "2100"
+     ],
+     "r": [
+      "600",
+      "900",
+      "1500"
+     ],
+     "com": "\\(\\tau = p\\,\\Delta V = 600\\,\\mathrm{J}\\); \\(\\Delta U = \\frac{3}{2} \\cdot 600 = 900\\,\\mathrm{J}\\); \\(Q = \\tau + \\Delta U = 1500\\,\\mathrm{J}\\), que é \\(\\frac{5}{2}\\,p\\,\\Delta V\\)."
+    },
+    {
+     "tipo": "reta",
+     "q": "Num ciclo, o gás recebe 2000 J de calor e cede 1500 J. Leve o ponto até o rendimento (em %).",
+     "min": 0,
+     "max": 100,
+     "passo": 5,
+     "marcas": 20,
+     "r": 25,
+     "com": "Trabalho do ciclo: \\(2000 - 1500 = 500\\,\\mathrm{J}\\). \\(\\eta = \\frac{500}{2000} = 25\\%\\): divide pelo calor recebido."
+    },
+    {
+     "tipo": "ordem",
+     "q": "Partindo do mesmo estado até o mesmo volume final, ordene as expansões do maior para o menor trabalho.",
+     "itens": [
+      "isobárica",
+      "isotérmica",
+      "adiabática"
+     ],
+     "com": "É a ordem das áreas: a isobárica fica por cima, a isotérmica no meio e a adiabática, que cai mais depressa, por baixo."
+    },
+    {
+     "tipo": "pares",
+     "q": "Ligue cada transformação do gás monoatômico ao calor trocado.",
+     "pares": [
+      [
+       "isobárica",
+       "\\(\\frac{5}{2}\\,p\\,\\Delta V\\)"
+      ],
+      [
+       "isocórica",
+       "\\(\\frac{3}{2}\\,V\\,\\Delta p\\)"
+      ],
+      [
+       "isotérmica",
+       "igual ao trabalho"
+      ],
+      [
+       "adiabática",
+       "zero"
+      ]
+     ],
+     "com": "Isobárica: trabalho mais energia interna. Isocórica: só energia interna. Isotérmica: \\(\\Delta U = 0\\). Adiabática: sem calor, por definição."
+    }
+   ]
   }
  ]
 }
