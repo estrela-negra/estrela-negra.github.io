@@ -1560,10 +1560,13 @@
   // ---------- Arcade (V46, 22/12): jogos com fases; o arcade.js só carrega na página do Arcade
   var ARC_TEMA = [["balanca", /equa[çc]|[áa]lgebra|inc[óo]gnita|1º grau|primeiro grau/i, "Isole o x numa balança que nunca sai do equilíbrio."], ["grafico", /cinem[áa]tica|movimento uniforme|velocidade|acelera|MRU|MRUV|gr[áa]fico/i, "Programe um carrinho para refazer gráficos de posição por tempo."],
     ["canhao", /lan[çc]amento|proj[ée]til|obl[íi]quo|queda livre|gravidade/i, "Acerte alvos com ângulo e velocidade, na Terra, na Lua e em Marte."], ["raio", /[óo]ptica|reflex|espelho|luz/i, "Leve o laser aos alvos com espelhos planos."],
-    ["alvo", /opera[çc]|express[õo]|n[úu]meros (naturais|inteiros)|potencia|m[úu]ltiplos|fra[çc]/i, "Chegue no número-alvo combinando + − × ÷."], ["equacao", /ordem das opera|express[õo]es num|aritm/i, "Descubra a conta secreta em 6 palpites."]];
+    ["alvo", /opera[çc]|express[õo]|n[úu]meros (naturais|inteiros)|potencia|m[úu]ltiplos|fra[çc]/i, "Chegue no número-alvo combinando + − × ÷."], ["equacao", /ordem das opera|express[õo]es num|aritm/i, "Descubra a conta secreta em 6 palpites."],
+    ["reta", /fra[çc][õo]es|decima|porcentag|raz[ãa]o e propor|reta num/i, "Estime onde fica cada fração na reta numérica."], ["funcao", /fun[çc][ãa]o|fun[çc][õo]es|par[áa]bola|quadr[áa]tica|afim|trigonom|seno/i, "Ajuste a função para o cometa passar pelas estrelas."],
+    ["vetores", /vetor|vetores|vetorial|for[çc]as|din[âa]mica|leis de newton/i, "Some vetores para levar a sonda ao planeta."], ["orbita", /gravita|[óo]rbita|kepler|sat[ée]lite|planeta/i, "Lance a sonda na velocidade certa para cada órbita."],
+    ["circuito", /eletri|el[ée]tric|resist|circuito|corrente|ohm/i, "Monte resistores em série e paralelo para a corrente pedida."], ["ondas", /onda|ondulat|som|fourier|harm[ôo]nic/i, "Some ondas simples até reproduzir a onda-alvo."]];
   function arcNaAula(t) {
     var js = ARC_TEMA.filter(function (x) { return x[1].test(t); }).slice(0, 2); if (!js.length) return;
-    var h = '<section class="arc-aula"><span class="rot">Arcade</span><h2>Treine jogando</h2><div class="arc-aula-g">' + js.map(function (x) { return '<a class="arc-aula-c" href="' + R + "arcade/#" + x[0] + '"><b>' + ({ balanca: "Balança", grafico: "Gráfico vivo", canhao: "Canhão", raio: "Raio", alvo: "Alvo", equacao: "Conta secreta" })[x[0]] + "</b><span>" + x[2] + "</span><em>10 fases →</em></a>"; }).join("") + "</div></section>";
+    var h = '<section class="arc-aula"><span class="rot">Arcade</span><h2>Treine jogando</h2><div class="arc-aula-g">' + js.map(function (x) { return '<a class="arc-aula-c" href="' + R + "arcade/#" + x[0] + '"><b>' + ({ balanca: "Balança", grafico: "Gráfico vivo", canhao: "Canhão", raio: "Raio", alvo: "Alvo", equacao: "Conta secreta", reta: "Reta numérica", funcao: "Cometa", vetores: "Vetores", orbita: "Órbita", circuito: "Circuito", ondas: "Ondas" })[x[0]] + "</b><span>" + x[2] + "</span><em>10 fases →</em></a>"; }).join("") + "</div></section>";
     var mat = main.querySelector(".materia"), ref = mat && mat.querySelector(".refs");
     if (ref) ref.insertAdjacentHTML("beforebegin", h); else main.insertAdjacentHTML("beforeend", h);
   }
@@ -1572,6 +1575,15 @@
     main.innerHTML = '<div class="sk"><i></i><i></i><i></i></div>';
     var v = ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1] || "", sc = document.createElement("script");
     sc.src = R + "arcade.js?" + v; sc.onload = function () { window.PT_ARCADE(main, R); }; sc.onerror = function () { main.innerHTML = '<p class="vazio">Não deu para abrir o Arcade agora. Recarregue a página.</p>'; };
+    document.head.appendChild(sc);
+  }
+  // 22/12 (V48): Jornada · mapa da galáxia com planetas (áreas) e continentes (disciplinas)
+  function jornada() {
+    trilha([["Início", R], ["Estudo"], ["Modo História"]]);
+    main.innerHTML = '<div class="sk"><i></i><i></i><i></i></div>';
+    var v = ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1] || "", sc = document.createElement("script");
+    var api = { C: C, feita: feita, ka: ka, aulaUrl: aulaUrl, exr: function () { return LS().exr || {}; } };
+    sc.src = R + "jornada.js?" + v; sc.onload = function () { window.PT_JORNADA(main, R, api); }; sc.onerror = function () { main.innerHTML = '<p class="vazio">Não deu para abrir o Modo História agora. Recarregue a página.</p>'; };
     document.head.appendChild(sc);
   }
   // 08/12: sumário da aula (com a seção atual acesa), barra de leitura e atalhos ← →
@@ -2425,7 +2437,7 @@
     if (PG === "aula") grid.classList.remove("so");
     ajustaAstro();
     if ((PG === "aula" || PG === "disciplina") && B.getAttribute("data-curso") === "observacao" && !temAstro()) { grid.classList.add("so"); lado.innerHTML = ""; astroVenda(); navCelular(); return; }
-    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, vestibulares: vestibulares, trilhas: trilhas, desempenho: desempenho, questoes: questoes, exercicios: exercicios, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, laboratorio: laboratorio, arcade: arcade, conquistas: conquistas, glossario: glossario, certificado: certificado, formulario: formulario }[PG] || inicio)();
+    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, vestibulares: vestibulares, trilhas: trilhas, desempenho: desempenho, questoes: questoes, exercicios: exercicios, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, laboratorio: laboratorio, arcade: arcade, jornada: jornada, conquistas: conquistas, glossario: glossario, certificado: certificado, formulario: formulario }[PG] || inicio)();
     navCelular();
   }
 

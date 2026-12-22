@@ -318,6 +318,341 @@
     }
   };
 
+
+  // =====================================================================
+  // V47 (22/12): mais seis jogos, a partir de referências com evidência
+  // =====================================================================
+  function agora() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  function anima(dur, cada, fim) { var t0 = agora(); (function f() { var p = Math.min(1, (agora() - t0) / dur); cada(p); if (p < 1) requestAnimationFrame(f); else if (fim) fim(); })(); }
+  function slider(k, rot, min, max, step, val, un) { return '<label class="ax-sl"><span>' + rot + ' <b data-o="' + k + '">' + fr(val) + (un || "") + '</b></span><input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '" data-k="' + k + '" data-un="' + (un || "") + '"></label>'; }
+  function leSl(box, P) { box.querySelectorAll("[data-k]").forEach(function (i) { var k = i.getAttribute("data-k"); P[k] = +i.value; var o = box.querySelector('[data-o="' + k + '"]'); if (o) o.textContent = fr(+i.value) + i.getAttribute("data-un"); }); return P; }
+
+  // ---------- 7. Reta numérica (frações, decimais, porcentagem) ----------
+  // Base: jogos de estimar frações na reta com retorno do erro (Siegler; Fazio e colegas; Braithwaite e Siegler, 2021)
+  var RET = [
+    { lo: 0, hi: 1, it: ["1/2", "1/4", "3/4", "1/3", "2/3", "1/5", "4/5", "1/10"] },
+    { lo: 0, hi: 1, it: ["3/8", "5/6", "2/5", "7/10", "1/6", "5/8", "3/5", "9/10"] },
+    { lo: 0, hi: 2, it: ["3/2", "5/4", "7/4", "4/3", "1/2", "9/5", "5/3", "11/8"] },
+    { lo: 0, hi: 1, it: ["0,25", "0,6", "75%", "0,125", "40%", "0,9", "5%", "0,35"] },
+    { lo: 0, hi: 2, it: ["7/4", "0,35", "120%", "2/3", "13/8", "0,05", "5/3", "180%"] },
+    { lo: -1, hi: 1, it: ["-1/2", "1/4", "-3/4", "2/3", "-1/3", "-0,2", "0,8", "-5/6"] },
+    { lo: 0, hi: 2, it: ["1/2+1/4", "1/3+1/3", "3/4+1/2", "2/5+1/2", "1/6+2/3", "5/8+3/4", "1/2+1/3", "7/10+4/5"] },
+    { lo: 0, hi: 1, it: ["1/2x1/2", "2/3x3/4", "1/3x3/5", "3/4x2/3", "1/2x4/5", "5/6x3/5", "1/4x2/3", "7/8x1/2"] },
+    { lo: 0, hi: 5, it: ["7/2", "9/4", "13/3", "11/5", "17/4", "5/2", "23/6", "3/8"] },
+    { lo: -2, hi: 2, it: ["-3/2", "5/4", "-0,75", "150%", "-7/4", "1/3+1/2", "-2/5", "19/10"] }];
+  function numV(t) {
+    t = t.replace(",", "."); var m;
+    if ((m = t.match(/^(-?\d+)\/(\d+)\+(\d+)\/(\d+)$/))) return m[1] / m[2] + m[3] / m[4];
+    if ((m = t.match(/^(\d+)\/(\d+)x(\d+)\/(\d+)$/))) return m[1] / m[2] * (m[3] / m[4]);
+    if ((m = t.match(/^(-?\d+)\/(\d+)$/))) return m[1] / m[2];
+    if ((m = t.match(/^(-?[\d.]+)%$/))) return m[1] / 100;
+    return +t;
+  }
+  function numH(t) {
+    var fq = function (a, b) { return '<span class="fq"><i>' + a + "</i><i>" + b + "</i></span>"; }, m, sg = t.charAt(0) === "-" ? "−" : "", u = t.replace(/^-/, "");
+    if ((m = u.match(/^(\d+)\/(\d+)\+(\d+)\/(\d+)$/))) return fq(m[1], m[2]) + " + " + fq(m[3], m[4]);
+    if ((m = u.match(/^(\d+)\/(\d+)x(\d+)\/(\d+)$/))) return fq(m[1], m[2]) + " de " + fq(m[3], m[4]);
+    if ((m = u.match(/^(\d+)\/(\d+)$/))) return sg + fq(m[1], m[2]);
+    return sg + u;
+  }
+  ARC.reta = function (box, f, fim) {
+    var F = RET[f], k = 0, erros = [], esp = false;
+    box.innerHTML = '<div class="an"><p class="an-q"><small>Onde fica</small><b></b><span class="an-c"></span></p><div class="an-r"><div class="an-l"></div></div><p class="an-msg">Toque na reta onde fica o número. Depois de cada toque aparece o lugar certo e o seu erro. A média dos 8 dá as estrelas: até 2,5% do tamanho da reta vale 3.</p></div>';
+    var L = box.querySelector(".an-l"), msg = box.querySelector(".an-msg");
+    function marcas() {
+      var h = "", n = F.hi - F.lo, passo = n <= 2 ? 0.5 : 1;
+      for (var v = F.lo; v <= F.hi + 1e-9; v += passo) { var big = Math.abs(v - Math.round(v)) < 1e-9; h += '<span class="an-t' + (big ? " big" : "") + '" style="left:' + (100 * (v - F.lo) / n) + '%"><em>' + (big ? String(Math.round(v)).replace("-", "−") : "") + "</em></span>"; }
+      return h;
+    }
+    function pede() { box.querySelector(".an-q small").textContent = "Onde fica"; box.querySelector(".an-q b").innerHTML = numH(F.it[k]); box.querySelector(".an-c").textContent = (k + 1) + " de 8"; L.innerHTML = marcas(); esp = false; }
+    L.onclick = function (e) {
+      if (esp || k >= 8) return; esp = true;
+      var r = L.getBoundingClientRect(), p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), v = numV(F.it[k]), pv = (v - F.lo) / (F.hi - F.lo), er = Math.abs(p - pv);
+      erros.push(er);
+      L.insertAdjacentHTML("beforeend", '<span class="an-pal" style="left:' + p * 100 + '%"></span><span class="an-ok" style="left:' + pv * 100 + '%"><em>' + numH(F.it[k]) + "</em></span>");
+      msg.innerHTML = (er < 0.025 ? "<b>Na mosca.</b> " : er < 0.06 ? "<b>Perto.</b> " : "Longe. ") + "Erro de " + fr(er * 100) + "% da reta. O valor é " + fr(v) + ".";
+      k++;
+      setTimeout(function () {
+        if (k < 8) { pede(); return; }
+        var m = erros.reduce(function (a, b) { return a + b; }, 0) / 8, e2 = m <= 0.025 ? 3 : m <= 0.05 ? 2 : m <= 0.09 ? 1 : 0;
+        box.querySelector(".an-q small").textContent = "Fim da rodada"; box.querySelector(".an-q b").textContent = ""; box.querySelector(".an-c").textContent = "";
+        msg.innerHTML = "Erro médio de <b>" + fr(m * 100) + "%</b> da reta." + (e2 ? "" : " Passa com até 9%: tente de novo.") + '<button class="an-de">Jogar de novo</button>';
+        msg.querySelector(".an-de").onclick = function () { k = 0; erros = []; pede(); msg.textContent = "Toque na reta onde fica o número."; };
+        fim(e2, "erro médio " + fr(m * 100) + "%");
+      }, 1300);
+    };
+    pede();
+  };
+
+  // ---------- 8. Cometa (funções: passe a curva pelas estrelas) ----------
+  // Base: atividades de "acertar os alvos com o gráfico" mexendo nos parâmetros da função (estilo das atividades Desmos de transformações)
+  var FUN = [
+    { t: "lin", s: { a: 1, b: 0 }, x: [-3, 0, 3] }, { t: "lin", s: { a: 2, b: -1 }, x: [-1, 0, 1, 2] }, { t: "lin", s: { a: -0.5, b: 2 }, x: [-4, 0, 4] },
+    { t: "quad", s: { a: 1, h: 0, k: -3 }, x: [-2, -1, 0, 1, 2] }, { t: "quad", s: { a: -0.5, h: 2, k: 3 }, x: [-1, 0, 2, 4] },
+    { t: "quad", s: { a: 2, h: -1, k: -2 }, x: [-2, -1.5, -1, 0] }, { t: "abs", s: { a: 1, h: 1, k: -1 }, x: [-2, 0, 1, 4] },
+    { t: "abs", s: { a: -2, h: -1, k: 3 }, x: [-2, -1, -0.5, 0] }, { t: "sen", s: { A: 2, B: 1, k: 0 }, x: [-Math.PI / 2, 0, Math.PI / 2, Math.PI] },
+    { t: "sen", s: { A: 1.5, B: 2, k: 1 }, x: [-Math.PI / 4, 0, Math.PI / 4, Math.PI / 2] }];
+  var FAM = {
+    lin: { f: function (p, x) { return p.a * x + p.b; }, sl: [["a", "a", -3, 3, 0.5, 0], ["b", "b", -4, 4, 0.5, 0]], ex: function (p) { return "y = " + fr(p.a) + "x " + (p.b < 0 ? "− " + fr(-p.b) : "+ " + fr(p.b)); } },
+    quad: { f: function (p, x) { return p.a * (x - p.h) * (x - p.h) + p.k; }, sl: [["a", "a", -2, 2, 0.25, 0.5], ["h", "h", -5, 5, 0.5, 0], ["k", "k", -4, 4, 0.5, 0]], ex: function (p) { return "y = " + fr(p.a) + "(x " + (p.h < 0 ? "+ " + fr(-p.h) : "− " + fr(p.h)) + ")² " + (p.k < 0 ? "− " + fr(-p.k) : "+ " + fr(p.k)); } },
+    abs: { f: function (p, x) { return p.a * Math.abs(x - p.h) + p.k; }, sl: [["a", "a", -3, 3, 0.5, 0.5], ["h", "h", -5, 5, 0.5, 0], ["k", "k", -4, 4, 0.5, 0]], ex: function (p) { return "y = " + fr(p.a) + "·|x " + (p.h < 0 ? "+ " + fr(-p.h) : "− " + fr(p.h)) + "| " + (p.k < 0 ? "− " + fr(-p.k) : "+ " + fr(p.k)); } },
+    sen: { f: function (p, x) { return p.A * Math.sin(p.B * x) + p.k; }, sl: [["A", "A", 0, 3, 0.5, 1], ["B", "B", 0.5, 3, 0.5, 0.5], ["k", "k", -3, 3, 0.5, 0]], ex: function (p) { return "y = " + fr(p.A) + "·sen(" + fr(p.B) + "x) " + (p.k < 0 ? "− " + fr(-p.k) : "+ " + fr(p.k)); } } };
+  ARC.funcao = function (box, f, fim) {
+    var F = FUN[f], Fm = FAM[F.t], P = {}, tiros = 0, ok = false;
+    var est = F.x.map(function (x) { return [x, Fm.f(F.s, x)]; });
+    box.innerHTML = '<div class="af"><svg class="af-svg" viewBox="0 0 640 430" role="img" aria-label="Plano cartesiano com estrelas"></svg><p class="af-ex"></p><div class="af-sl">' + Fm.sl.map(function (s) { return slider(s[0], s[1], s[2], s[3], s[4], s[5]); }).join("") + '</div><button class="ax-go">Lançar o cometa</button><p class="af-msg">O cometa corre pela sua curva da esquerda para a direita. Ajuste os parâmetros para ele passar por todas as estrelas. Acertar no 1º lançamento vale 3.</p></div>';
+    var svg = box.querySelector("svg"), msg = box.querySelector(".af-msg");
+    function X(x) { return 320 + x * 50; } function Y(y) { return 215 - y * 50; }
+    function caminho() { var d = ""; for (var x = -6.2; x <= 6.2; x += 0.05) { var y = Fm.f(P, x); if (y < -5 || y > 5) { d += ""; } d += (d ? "L" : "M") + X(x).toFixed(1) + " " + Y(Math.max(-4.6, Math.min(4.6, y))).toFixed(1); } return d; }
+    function desenha(px, pegas) {
+      var h = ""; for (var i = -6; i <= 6; i++) h += '<line class="gl" x1="' + X(i) + '" y1="15" x2="' + X(i) + '" y2="415"/>'; for (i = -4; i <= 4; i++) h += '<line class="gl" x1="20" y1="' + Y(i) + '" x2="620" y2="' + Y(i) + '"/>';
+      h += '<line class="gx0" x1="20" y1="' + Y(0) + '" x2="620" y2="' + Y(0) + '"/><line class="gx0" x1="' + X(0) + '" y1="15" x2="' + X(0) + '" y2="415"/>';
+      for (i = -6; i <= 6; i += 2) if (i) h += '<text class="gn" x="' + X(i) + '" y="' + (Y(0) + 16) + '">' + String(i).replace("-", "−") + "</text>"; for (i = -4; i <= 4; i += 2) if (i) h += '<text class="gn" x="' + (X(0) - 10) + '" y="' + (Y(i) + 4) + '">' + String(i).replace("-", "−") + "</text>";
+      h += '<path class="af-c" d="' + caminho() + '"/>';
+      est.forEach(function (e, j) { var on = pegas && pegas[j]; h += '<g class="af-e' + (on ? " on" : "") + '" transform="translate(' + X(e[0]).toFixed(1) + " " + Y(e[1]).toFixed(1) + ')"><path d="M0 -11 L3 -3.5 11 -3.5 4.5 1.5 7 9.5 0 4.5 -7 9.5 -4.5 1.5 -11 -3.5 -3 -3.5Z"/></g>'; });
+      if (px != null) h += '<circle class="af-cm" r="8" cx="' + X(px).toFixed(1) + '" cy="' + Y(Math.max(-4.6, Math.min(4.6, Fm.f(P, px)))).toFixed(1) + '"/>';
+      svg.innerHTML = h; box.querySelector(".af-ex").textContent = Fm.ex(P);
+    }
+    box.querySelectorAll("[data-k]").forEach(function (i) { i.oninput = function () { leSl(box, P); if (F.t !== "sen" && P.a === 0 && F.t !== "lin") P.a = 0.25; desenha(); }; });
+    leSl(box, P); desenha();
+    box.querySelector(".ax-go").onclick = function () {
+      if (ok) return; tiros++; var peg = est.map(function () { return false; });
+      anim(2000, function (p) { var x = -6.2 + 12.4 * p; est.forEach(function (e, j) { if (!peg[j] && x >= e[0] && Math.abs(Fm.f(P, e[0]) - e[1]) <= 0.25) peg[j] = true; }); desenha(x, peg); }, function () {
+        var n = peg.filter(Boolean).length;
+        if (n === est.length) { ok = true; msg.innerHTML = "<b>Todas as estrelas no " + tiros + "º lançamento.</b> " + Fm.ex(P); fim(tiros === 1 ? 3 : tiros <= 3 ? 2 : 1, Fm.ex(P)); }
+        else msg.innerHTML = "Pegou " + n + " de " + est.length + " estrelas. " + (F.t === "lin" ? "a muda a inclinação, b sobe e desce a reta." : F.t === "sen" ? "A é a altura da onda, B aperta a onda, k sobe e desce." : "a abre, fecha ou vira a curva; h anda para os lados; k sobe e desce.");
+      });
+    };
+    function anim(d, c, f2) { anima(d, c, f2); }
+  };
+
+  // ---------- 9. Vetores (soma de vetores ponta com cauda) ----------
+  var VET = [
+    { t: [5, 3], c: [[2, 1], [3, 2], [1, 4], [-1, 1]], o: [] },
+    { t: [6, 0], c: [[3, 3], [3, -3], [6, 2], [1, 2], [5, -1]], o: [[3, 0], [3, -1]] },
+    { t: [7, 4], c: [[4, 0], [3, 4], [0, 4], [5, 2], [2, 2]], o: [[3, 1], [4, 1], [3, 2]] },
+    { t: [8, 1], c: [[2, 3], [3, 0], [3, -2], [4, 4], [1, -4], [2, 0]], o: [[4, 0], [4, 1], [4, 2], [5, 0], [5, 1], [5, 2]] },
+    { t: [9, 6], c: [[1, 4], [3, 2], [5, 0], [2, -1], [4, 3], [-1, 2]], o: [[3, 1], [4, 1], [3, 2], [4, 2], [7, 4]] },
+    { t: [-4, 5], c: [[-2, 3], [3, 1], [-5, 0], [1, 2], [-3, 2], [2, -1]], o: [[-2, 1], [-2, 2], [-1, 2]] },
+    { t: [6, -3], c: [[4, 2], [2, -5], [-1, -2], [3, -1], [0, -3], [3, 0]], o: [[1, -2], [2, -2], [3, -2], [1, -1]] },
+    { t: [10, 2], c: [[3, 4], [4, -2], [3, 0], [-2, 3], [5, 1], [2, -3]], o: [[2, 0], [2, 1], [2, 2], [6, 2], [6, 3], [6, 1]] },
+    { t: [0, 6], c: [[4, 3], [-4, 3], [2, 2], [-3, 1], [1, 3], [0, 2]], o: [[-1, 1], [0, 1], [-1, 2], [0, 2], [0, 3], [-1, 3]] },
+    { t: [8, 6], c: [[2, 5], [5, -1], [-2, 3], [3, 3], [4, 0], [1, -2], [0, 4]], o: [[2, 2], [3, 2], [4, 2], [2, 3], [5, 4], [6, 4], [6, 5], [1, 0], [1, 1]] }];
+  function bate(a, b, O) {  // o segmento a→b passa por alguma casa de asteroide?
+    if (!O.length) return false; for (var s = 0; s <= 1.0001; s += 0.01) { var x = a[0] + (b[0] - a[0]) * s, y = a[1] + (b[1] - a[1]) * s;
+      for (var i = 0; i < O.length; i++) if (x > O[i][0] + 0.02 && x < O[i][0] + 0.98 && y > O[i][1] + 0.02 && y < O[i][1] + 0.98) return true; }
+    return false;
+  }
+  function vetMin(F) {
+    var best = 99, n = F.c.length;
+    (function r(pos, usado, k) {
+      if (pos[0] === F.t[0] && pos[1] === F.t[1] && k) { if (k < best) best = k; return; }
+      if (k >= best - 1 && !(k + 1 < best)) return;
+      for (var i = 0; i < n; i++) if (!(usado & (1 << i))) { var nx = [pos[0] + F.c[i][0], pos[1] + F.c[i][1]]; if (!bate(pos, nx, F.o)) r(nx, usado | (1 << i), k + 1); }
+    })([0, 0], 0, 0);
+    return best;
+  }
+  ARC.vetores = function (box, f, fim) {
+    var F = VET[f], cam = [[0, 0]], usa = [], min = vetMin(F), ok = false;
+    var xs = [0, F.t[0]].concat(F.c.map(function () { return 0; })), x0 = Math.min(-1, F.t[0] - 1, Math.min.apply(null, F.o.map(function (o) { return o[0]; }).concat([0])) - 1), x1 = Math.max(11, F.t[0] + 2), y0 = Math.min(-2, F.t[1] - 2), y1 = Math.max(7, F.t[1] + 2);
+    if (F.t[0] < 0) { x0 = F.t[0] - 2; x1 = 7; }
+    var U = 560 / (x1 - x0); if ((y1 - y0) * U > 380) U = 380 / (y1 - y0);
+    box.innerHTML = '<div class="av"><svg class="av-svg" viewBox="0 0 ' + Math.round((x1 - x0) * U + 40) + " " + Math.round((y1 - y0) * U + 40) + '"></svg><div class="av-pn"><p class="av-r"></p><div class="av-cs"></div><div class="aa-bt"><button data-un>Desfazer</button><button data-zr>Recomeçar</button></div></div><p class="av-msg">Leve a sonda da origem até o planeta somando vetores: cada cartão é um vetor e só pode ser usado uma vez. Não passe pelos asteroides. Usar o mínimo de cartões vale 3.</p></div>';
+    var svg = box.querySelector("svg"), msg = box.querySelector(".av-msg");
+    function X(x) { return 20 + (x - x0) * U; } function Y(y) { return 20 + (y1 - y) * U; }
+    function vt(v) { return "(" + String(v[0]).replace("-", "−") + ", " + String(v[1]).replace("-", "−") + ")"; }
+    function desenha() {
+      var h = "", i; for (i = Math.ceil(x0); i <= x1; i++) h += '<line class="gl' + (i === 0 ? " g0" : "") + '" x1="' + X(i) + '" y1="' + Y(y1) + '" x2="' + X(i) + '" y2="' + Y(y0) + '"/>';
+      for (i = Math.ceil(y0); i <= y1; i++) h += '<line class="gl' + (i === 0 ? " g0" : "") + '" x1="' + X(x0) + '" y1="' + Y(i) + '" x2="' + X(x1) + '" y2="' + Y(i) + '"/>';
+      F.o.forEach(function (o) { h += '<rect class="av-a" x="' + (X(o[0]) + 3) + '" y="' + (Y(o[1] + 1) + 3) + '" width="' + (U - 6) + '" height="' + (U - 6) + '" rx="' + U / 3 + '"/>'; });
+      h += '<circle class="av-p" cx="' + X(F.t[0]) + '" cy="' + Y(F.t[1]) + '" r="' + U * 0.42 + '"/><circle class="av-o" cx="' + X(0) + '" cy="' + Y(0) + '" r="5"/>';
+      for (i = 1; i < cam.length; i++) { var a = cam[i - 1], b = cam[i], ba = bate(a, b, F.o); h += '<line class="av-v' + (ba ? " x" : "") + '" x1="' + X(a[0]) + '" y1="' + Y(a[1]) + '" x2="' + X(b[0]) + '" y2="' + Y(b[1]) + '" marker-end="url(#av-m' + (ba ? "x" : "") + ')"/>'; }
+      if (cam.length > 2) { var u = cam[cam.length - 1]; h += '<line class="av-s" x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(u[0]) + '" y2="' + Y(u[1]) + '"/>'; }
+      var p = cam[cam.length - 1]; h += '<g class="av-n" transform="translate(' + X(p[0]) + " " + Y(p[1]) + ')"><circle r="7"/></g>';
+      svg.innerHTML = '<defs><marker id="av-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8762F3"/></marker><marker id="av-mx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d0475f"/></marker></defs>' + h;
+      box.querySelector(".av-cs").innerHTML = F.c.map(function (v, i) { return '<button class="av-c' + (usa.indexOf(i) >= 0 ? " us" : "") + '" data-c="' + i + '"' + (usa.indexOf(i) >= 0 ? " disabled" : "") + '><svg viewBox="-12 -12 24 24"><line x1="0" y1="0" x2="' + (v[0] / Math.hypot(v[0], v[1]) * 9).toFixed(1) + '" y2="' + (-v[1] / Math.hypot(v[0], v[1]) * 9).toFixed(1) + '"/></svg>' + vt(v) + "</button>"; }).join("");
+      box.querySelector(".av-r").innerHTML = "Soma até agora: <b>" + vt(p) + "</b> · falta: <b>" + vt([F.t[0] - p[0], F.t[1] - p[1]]) + "</b>";
+    }
+    box.querySelector(".av-cs").onclick = function (e) {
+      var b = e.target.closest("[data-c]"); if (!b || ok) return; var i = +b.getAttribute("data-c"), p = cam[cam.length - 1], nx = [p[0] + F.c[i][0], p[1] + F.c[i][1]];
+      if (cam.length > 1 && bate(cam[cam.length - 2], p, F.o)) { msg.textContent = "A sonda bateu num asteroide. Desfaça o último vetor."; return; }
+      cam.push(nx); usa.push(i); desenha();
+      if (bate(p, nx, F.o)) { msg.innerHTML = "<b>Bateu num asteroide.</b> Desfaça e tente outra ordem: a soma não muda com a ordem, o caminho muda."; return; }
+      if (nx[0] === F.t[0] && nx[1] === F.t[1]) { ok = true; var n = usa.length; msg.innerHTML = "<b>Chegou com " + n + " " + (n === 1 ? "vetor" : "vetores") + ".</b> A resultante é " + vt(F.t) + ": somam-se os x e somam-se os y."; fim(n <= min ? 3 : n <= min + 1 ? 2 : 1, n + " vetores"); }
+      else msg.textContent = "Vetor " + vt(F.c[i]) + " somado.";
+    };
+    box.querySelector("[data-un]").onclick = function () { if (usa.length && !ok) { cam.pop(); usa.pop(); desenha(); } };
+    box.querySelector("[data-zr]").onclick = function () { cam = [[0, 0]]; usa = []; ok = false; desenha(); };
+    desenha();
+  };
+
+  // ---------- 10. Órbita (gravitação: velocidade certa para cada órbita) ----------
+  var GM = 10000;
+  var ORB = [
+    { r0: 100, g: "circ", R: 100, d: "Entre em órbita circular a 100 km de altura do centro (o anel tracejado)." },
+    { r0: 100, g: "apo", R: 150, d: "Faça uma órbita elíptica cujo ponto mais distante toque o anel de 150." },
+    { r0: 70, g: "circ", R: 70, d: "Órbita circular mais baixa, no anel de 70. Mais perto, mais rápido." },
+    { r0: 100, g: "alvo", alvo: [-3, -177], d: "Encontre a estação do outro lado do planeta." },
+    { r0: 100, g: "apo", R: 220, d: "Fase-chefe: ponto mais distante no anel de 220." },
+    { r0: 100, g: "fuga", d: "Escape da gravidade do planeta: a sonda não pode voltar." },
+    { r0: 80, g: "alvo", alvo: [42, -86], d: "Alcance a estação embaixo, perto do planeta." },
+    { r0: 120, g: "circ", R: 120, d: "Órbita circular alta, no anel de 120." },
+    { r0: 100, g: "peri", R: 60, d: "Desça: ponto mais próximo no anel de 60, sem tocar o planeta." },
+    { r0: 90, g: "alvo", alvo: [-110, -153], d: "Fase-chefe: a estação está longe, quase do lado oposto." }];
+  function orbita(L, v, ang) {  // integra (Verlet); a sonda sai do alto, para a direita
+    var th = ang * Math.PI / 180, x = 0, y = L.r0, vx = v * Math.cos(th), vy = v * Math.sin(th), dt = 0.02, pts = [[x, y]], rmin = 1e9, rmax = 0, giro = 0, a0 = Math.atan2(y, x), aa = a0, res = null, perto = 1e9;
+    var ax = -GM * x / Math.pow(L.r0, 3), ay = -GM * y / Math.pow(L.r0, 3);
+    for (var t = 0; t < 400; t += dt) {
+      x += vx * dt + ax * dt * dt / 2; y += vy * dt + ay * dt * dt / 2; var r = Math.hypot(x, y), nax = -GM * x / (r * r * r), nay = -GM * y / (r * r * r);
+      vx += (ax + nax) / 2 * dt; vy += (ay + nay) / 2 * dt; ax = nax; ay = nay;
+      if (Math.round(t / dt) % 5 === 0) pts.push([x, y]);
+      rmin = Math.min(rmin, r); rmax = Math.max(rmax, r);
+      var an = Math.atan2(y, x), da = an - aa; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; giro += da; aa = an;
+      if (L.alvo) perto = Math.min(perto, Math.hypot(x - L.alvo[0], y - L.alvo[1]));
+      if (r < 30) { res = "bateu"; break; }
+      if (L.alvo && perto < 12) { res = "alvo"; break; }
+      if (r > 330) { res = "fora"; break; }
+      if (Math.abs(giro) > 2 * Math.PI * 1.02) { res = "volta"; break; }
+    }
+    pts.push([x, y]);
+    return { pts: pts, rmin: rmin, rmax: rmax, res: res || "tempo", perto: perto };
+  }
+  function orbOk(L, o) {
+    if (o.res === "bateu") return false;
+    if (L.g === "circ") return o.res === "volta" && o.rmax <= L.R * 1.06 && o.rmin >= L.R * 0.94;
+    if (L.g === "apo") return o.res === "volta" && Math.abs(o.rmax - L.R) <= L.R * 0.07;
+    if (L.g === "peri") return o.res === "volta" && Math.abs(o.rmin - L.R) <= L.R * 0.07;
+    if (L.g === "fuga") return o.res === "fora";
+    return o.res === "alvo";
+  }
+  ARC.orbita = function (box, f, fim) {
+    var L = ORB[f], tiros = 0, ok = false, ant = [], vc = Math.sqrt(GM / L.r0);
+    box.innerHTML = '<div class="ao"><svg class="ao-svg" viewBox="-245 -245 490 490" role="img" aria-label="Planeta e trajetória da sonda"></svg><div class="ao-ct">' + slider("v", "Velocidade", 4, 20, 0.1, 8, " km/s") + slider("ang", "Inclinação", -40, 40, 1, 0, "°") + '<button class="ax-go">Lançar</button></div><p class="ao-msg">' + esc(L.d) + " A sonda sai do ponto no alto, para a direita. Acertar no 1º lançamento vale 3.</p></div>";
+    var svg = box.querySelector("svg"), msg = box.querySelector(".ao-msg"), P = {};
+    function Y(y) { return -y; }
+    function fundo() {
+      var h = '<circle class="ao-pl" r="30"/><circle class="ao-at" r="36"/>';
+      if (L.R) h += '<circle class="ao-an" r="' + L.R + '"/>';
+      if (L.alvo) h += '<g class="ao-al" transform="translate(' + L.alvo[0] + " " + Y(L.alvo[1]) + ')"><circle r="12"/><path d="M-6 0h12M0 -6v12"/></g>';
+      if (L.g === "fuga") h += '<circle class="ao-an fuga" r="238"/>';
+      ant.forEach(function (p) { h += '<path class="ao-ant" d="' + p + '"/>'; });
+      return h;
+    }
+    function trilha(pts, k) { return pts.slice(0, k).map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + Y(p[1]).toFixed(1); }).join(""); }
+    function desenha(pts, k) {
+      var h = fundo(); if (pts) h += '<path class="ao-tr" d="' + trilha(pts, k) + '"/>';
+      var u = pts ? pts[Math.max(0, k - 1)] : [0, L.r0]; h += '<circle class="ao-sd" cx="' + u[0].toFixed(1) + '" cy="' + Y(u[1]).toFixed(1) + '" r="6"/>';
+      if (!pts) { var th = (P.ang || 0) * Math.PI / 180, s = (P.v || 8) * 4; h += '<line class="ao-vel" x1="0" y1="' + Y(L.r0) + '" x2="' + (Math.cos(th) * s).toFixed(1) + '" y2="' + Y(L.r0 + Math.sin(th) * s).toFixed(1) + '"/>'; }
+      svg.innerHTML = h;
+    }
+    box.querySelectorAll("[data-k]").forEach(function (i) { i.oninput = function () { leSl(box, P); desenha(); }; });
+    leSl(box, P); desenha();
+    box.querySelector(".ax-go").onclick = function () {
+      if (ok) return; tiros++; var o = orbita(L, P.v, P.ang), n = o.pts.length;
+      anima(Math.min(3200, 900 + n * 3), function (p) { desenha(o.pts, Math.max(2, Math.round(n * p))); }, function () {
+        ant.push(trilha(o.pts, n)); if (ant.length > 3) ant.shift();
+        if (orbOk(L, o)) { ok = true; msg.innerHTML = "<b>Missão cumprida no " + tiros + "º lançamento.</b> " + (L.g === "circ" ? "Na órbita circular, v = √(GM/r): " + fr(vc) + " km/s aqui." : L.g === "fuga" ? "Velocidade de escape: v = √(2GM/r) = " + fr(vc * Math.SQRT2) + " km/s." : "Quanto mais rápido no ponto mais baixo, mais longe vai o ponto mais alto."); fim(tiros === 1 ? 3 : tiros <= 3 ? 2 : 1, tiros + " lançamentos"); return; }
+        msg.innerHTML = o.res === "bateu" ? "A sonda caiu no planeta: faltou velocidade." : o.res === "fora" ? "A sonda escapou da gravidade: velocidade demais." : L.g === "circ" ? "A órbita variou de " + Math.round(o.rmin) + " a " + Math.round(o.rmax) + ". Para ficar no anel, a distância não pode mudar." : L.g === "apo" ? "O ponto mais distante ficou em " + Math.round(o.rmax) + "." : L.g === "peri" ? "O ponto mais próximo ficou em " + Math.round(o.rmin) + "." : "Passou a " + Math.round(o.perto) + " da estação.";
+      });
+    };
+  };
+
+  // ---------- 11. Circuito (resistores em série e em paralelo) ----------
+  // topo: lista em série; cada item é um encaixe (número) ou um paralelo {p: [[encaixes em série], ...]}
+  var CIR = [
+    { V: 12, I: 2, topo: [0, 1], c: [2, 3, 4, 7] },
+    { V: 12, I: 3, topo: [{ p: [[0], [1]] }], c: [6, 8, 12, 24] },
+    { V: 9, I: 1.5, topo: [0, { p: [[1], [2]] }], c: [2, 3, 4, 6] },
+    { V: 24, I: 4, topo: [{ p: [[0, 1], [2]] }], c: [3, 4, 8, 12] },
+    { V: 12, I: 2, topo: [0, { p: [[1], [2], [3]] }], c: [2, 5, 8, 12, 24] },
+    { V: 6, I: 0.5, topo: [0, 1, 2], c: [2, 3, 4, 5, 7] },
+    { V: 18, I: 6, topo: [{ p: [[0], [1], [2]] }], c: [4, 6, 9, 12, 18] },
+    { V: 10, I: 2, topo: [{ p: [[0, 1], [2, 3]] }], c: [1, 2, 3, 4, 6, 8] },
+    { V: 15, I: 1.5, topo: [0, { p: [[1], [2, 3]] }], c: [2, 4, 5, 6, 10, 12] },
+    { V: 20, I: 2.5, topo: [0, { p: [[1, 2], [3]] }, 4], c: [1, 2, 3, 4, 6, 12] }];
+  function nEnc(topo) { var n = 0; topo.forEach(function (it) { if (typeof it === "number") n++; else it.p.forEach(function (r) { n += r.length; }); }); return n; }
+  function reqDe(topo, R) {  // R[i] = ohms ou null (vazio). Série vazio = fio; ramo com vazio = aberto
+    var tot = 0;
+    for (var a = 0; a < topo.length; a++) { var it = topo[a];
+      if (typeof it === "number") { tot += R[it] || 0; continue; }
+      var g = 0, aberto = true; it.p.forEach(function (rm) { if (rm.some(function (i) { return R[i] == null; })) return; var s = rm.reduce(function (q, i) { return q + R[i]; }, 0); aberto = false; g += s === 0 ? Infinity : 1 / s; });
+      if (aberto) return Infinity; tot += g === Infinity ? 0 : 1 / g; }
+    return tot;
+  }
+  function cirSol(F) {  // existe combinação? (cada cartão uma vez; encaixes podem ficar vazios)
+    var n = nEnc(F.topo), R = [], achou = null;
+    (function r(i, us) { if (achou) return; if (i === n) { var q = reqDe(F.topo, R); if (R.every(function (x) { return x != null; }) && Math.abs(F.V / q - F.I) <= F.I * 0.01) achou = R.slice(); return; }
+      R[i] = null; for (var k = 0; k < F.c.length; k++) if (!(us & (1 << k))) { R[i] = F.c[k]; r(i + 1, us | (1 << k)); } R[i] = null; })(0, 0);
+    return achou;
+  }
+  ARC.circuito = function (box, f, fim) {
+    var F = CIR[f], n = nEnc(F.topo), R = [], card = [], sel = null, tent = 0, ok = false;
+    for (var i = 0; i < n; i++) { R.push(null); card.push(null); }
+    box.innerHTML = '<div class="ak"><svg class="ak-svg" role="img" aria-label="Circuito"></svg><div class="ak-cs"></div><div class="aa-bt"><button class="ax-go">Ligar</button><button data-zr>Tirar todos</button></div><p class="ak-msg">Bateria de ' + F.V + " V. Faça passar <b>" + fr(F.I) + " A</b> no amperímetro. Escolha um resistor e toque num encaixe; todos os encaixes precisam de um resistor. Toque num encaixe cheio para tirar. Acertar na 1ª ligação vale 3.</p></div>";
+    var svg = box.querySelector("svg"), msg = box.querySelector(".ak-msg");
+    function res(x, y, i) { var v = R[i]; return '<g class="ak-e' + (v != null ? " ch" : "") + (sel !== null ? " pode" : "") + '" data-e="' + i + '" transform="translate(' + x + " " + y + ')"><rect x="-34" y="-15" width="68" height="30" rx="8"/>' + (v != null ? '<path d="M-26 0l6-8 8 16 8-16 8 16 8-16 6 8"/><text y="-21">' + v + " Ω</text>" : '<text y="5" class="vz">vazio</text>') + "</g>"; }
+    function desenha(I) {
+      var x = 70, h = "", top = 60, maxH = top, fios = [];
+      F.topo.forEach(function (it) {
+        if (typeof it === "number") { fios.push([x, top, x + 30, top]); h += res(x + 64, top, it); fios.push([x + 98, top, x + 128, top]); x += 128; return; }
+        var nb = it.p.length, w = Math.max.apply(null, it.p.map(function (r) { return r.length; })) * 100 + 40;
+        fios.push([x, top, x + 20, top]); x += 20;
+        it.p.forEach(function (rm, b) { var y = top + b * 64; maxH = Math.max(maxH, y); fios.push([x, y, x + 20, y]); var xx = x + 20; rm.forEach(function (i) { h += res(xx + 34, y, i); fios.push([xx + 68, y, xx + 100 - (rm.length === 1 ? 0 : 0), y]); xx += 100; }); fios.push([xx, y, x + w, y]); });
+        fios.push([x, top, x, top + (nb - 1) * 64]); fios.push([x + w, top, x + w, top + (nb - 1) * 64]); x += w; fios.push([x, top, x + 20, top]); x += 20;
+      });
+      var W = x + 90, yb = maxH + 70;
+      fios.push([x, top, W - 40, top]); fios.push([W - 40, top, W - 40, yb]); fios.push([W - 40, yb, 40, yb]); fios.push([40, yb, 40, top]); fios.push([40, top, 70, top]);
+      var g = fios.map(function (l) { return '<line class="ak-f' + (I > 0 ? " on" : "") + '" x1="' + l[0] + '" y1="' + l[1] + '" x2="' + l[2] + '" y2="' + l[3] + '"/>'; }).join("");
+      g += '<g class="ak-b" transform="translate(' + (W / 2 - 30) + " " + yb + ')"><rect x="-6" y="-16" width="12" height="32" class="ak-bg"/><line x1="-6" y1="-16" x2="-6" y2="16"/><line x1="6" y1="-9" x2="6" y2="9"/><text y="34">' + F.V + ' V</text></g>';
+      g += '<g class="ak-a" transform="translate(' + (W / 2 + 50) + " " + yb + ')"><circle r="18"/><text y="5">' + (I == null ? "A" : I === 0 ? "0" : fr(Math.round(I * 100) / 100)) + "</text></g>";
+      svg.setAttribute("viewBox", "0 0 " + W + " " + (yb + 50)); svg.innerHTML = g + h;
+      box.querySelector(".ak-cs").innerHTML = F.c.map(function (v, k) { var us = card.indexOf(k) >= 0; return '<button class="ak-c' + (sel === k ? " on" : "") + (us ? " us" : "") + '" data-c="' + k + '"' + (us ? " disabled" : "") + ">" + v + " Ω</button>"; }).join("");
+    }
+    box.querySelector(".ak-cs").onclick = function (e) { var b = e.target.closest("[data-c]"); if (!b || ok) return; var k = +b.getAttribute("data-c"); sel = sel === k ? null : k; desenha(); };
+    svg.onclick = function (e) {
+      var g = e.target.closest("[data-e]"); if (!g || ok) return; var i = +g.getAttribute("data-e");
+      if (sel === null) { if (R[i] != null) { R[i] = null; card[i] = null; desenha(); } else msg.textContent = "Escolha antes um resistor embaixo."; return; }
+      R[i] = F.c[sel]; card[i] = sel; sel = null; desenha();
+    };
+    box.querySelector(".ax-go").onclick = function () {
+      if (ok) return; if (R.some(function (x) { return x == null; })) { msg.textContent = "Preencha todos os encaixes antes de ligar."; return; } tent++; var q = reqDe(F.topo, R), I = q === Infinity ? 0 : q === 0 ? Infinity : F.V / q;
+      if (I === Infinity) { msg.innerHTML = "<b>Curto-circuito:</b> sem resistência nenhuma a corrente dispara. Coloque resistores."; desenha(null); return; }
+      desenha(I);
+      if (Math.abs(I - F.I) <= F.I * 0.01) { ok = true; msg.innerHTML = "<b>" + fr(Math.round(I * 100) / 100) + " A na " + tent + "ª ligação.</b> Resistência equivalente " + fr(Math.round(q * 100) / 100) + " Ω, e I = V/R."; fim(tent === 1 ? 3 : tent <= 3 ? 2 : 1, tent + " ligações"); }
+      else msg.innerHTML = I === 0 ? "Circuito aberto: nenhum caminho completo para a corrente." : "Passou " + fr(Math.round(I * 100) / 100) + " A (resistência equivalente de " + fr(Math.round(q * 100) / 100) + " Ω). Para " + fr(F.I) + " A você precisa de " + fr(Math.round(F.V / F.I * 100) / 100) + " Ω.";
+    };
+    box.querySelector("[data-zr]").onclick = function () { for (var i = 0; i < n; i++) { R[i] = null; card[i] = null; } sel = null; desenha(); };
+    desenha();
+  };
+
+  // ---------- 12. Ondas (superposição: monte a onda somando senos) ----------
+  // Base: o "jogo das ondas" de construir formas somando senoides, citado nos simuladores PhET de Fourier
+  var OND = [
+    { c: [[2, 1, 0]], liv: { A: 1 } }, { c: [[1.5, 2, 0]], liv: { A: 1, f: 1 } }, { c: [[2, 1, 0], [1, 3, 0]], liv: { A: 1 } },
+    { c: [[1, 1, 0], [1.5, 2, 0]], liv: { A: 1, f: 1 } }, { c: [[2, 1, 0], [1, 3, 0], [0.5, 5, 0]], liv: { A: 1 } },
+    { c: [[1.5, 1, 0], [1, 2, 1]], liv: { A: 1, s: 1 } }, { c: [[1, 2, 1], [2, 3, 0]], liv: { A: 1, f: 1, s: 1 } },
+    { c: [[0.5, 1, 0], [1.5, 2, 1], [1, 4, 0]], liv: { A: 1, f: 1, s: 1 } }, { c: [[1, 5, 0], [1, 6, 0]], liv: { A: 1, f: 1 } },
+    { c: [[2, 1, 1], [0.5, 3, 0], [1, 4, 1]], liv: { A: 1, f: 1, s: 1 } }];
+  function onda(cs, x) { return cs.reduce(function (s, c) { return s + c[0] * Math.sin(c[1] * x) * (c[2] ? -1 : 1); }, 0); }
+  ARC.ondas = function (box, f, fim) {
+    var F = OND[f], n = F.c.length, P = {}, tent = 0, ok = false;
+    var sl = ""; for (var i = 0; i < n; i++) {
+      sl += '<div class="aw-c"><p>Onda ' + (i + 1) + "</p>" + slider("A" + i, "Amplitude", 0, 3, 0.5, i ? 0 : 1) + (F.liv.f ? slider("f" + i, "Frequência", 1, 6, 1, i + 1) : '<p class="aw-fx">Frequência ' + F.c[i][1] + "</p>")
+        + (F.liv.s ? '<label class="aw-s"><input type="checkbox" data-s="' + i + '"> Invertida</label>' : "") + "</div>"; }
+    box.innerHTML = '<div class="aw"><svg class="aw-svg" viewBox="0 0 640 260" role="img" aria-label="Onda-alvo e sua onda"></svg><div class="aw-cs">' + sl + '</div><button class="ax-go">Comparar</button><p class="aw-msg">Some ondas simples até a sua (roxa) cobrir a tracejada. ' + (F.liv.f ? "Frequência é quantas ondas cabem na tela. " : "") + (F.liv.s ? "Invertida começa descendo. " : "") + "A diferença média dá as estrelas.</p></div>";
+    var svg = box.querySelector("svg"), msg = box.querySelector(".aw-msg");
+    function meu() { var cs = []; for (var i = 0; i < n; i++) { var s = box.querySelector('[data-s="' + i + '"]'); cs.push([P["A" + i], F.liv.f ? P["f" + i] : F.c[i][1], s && s.checked ? 1 : 0]); } return cs; }
+    function cam(cs) { var d = ""; for (var k = 0; k <= 320; k++) { var x = k / 320 * 2 * Math.PI, y = onda(cs, x); d += (k ? "L" : "M") + (20 + k * 600 / 320).toFixed(1) + " " + (130 - Math.max(-4.2, Math.min(4.2, y)) * 26).toFixed(1); } return d; }
+    function desenha() { leSl(box, P); svg.innerHTML = '<line class="gl" x1="20" y1="130" x2="620" y2="130"/><line class="gl" x1="20" y1="26" x2="620" y2="26"/><line class="gl" x1="20" y1="234" x2="620" y2="234"/><path class="aw-al" d="' + cam(F.c) + '"/><path class="aw-me" d="' + cam(meu()) + '"/>'; }
+    box.querySelectorAll("input").forEach(function (i) { i.oninput = i.onchange = desenha; });
+    desenha();
+    box.querySelector(".ax-go").onclick = function () {
+      if (ok) return; tent++; var cs = meu(), e = 0; for (var k = 0; k < 200; k++) { var x = k / 200 * 2 * Math.PI; e += Math.abs(onda(cs, x) - onda(F.c, x)); } e /= 200;
+      if (e < 0.02) { ok = true; msg.innerHTML = "<b>Igual à onda-alvo na " + tent + "ª comparação.</b> Toda onda periódica pode ser montada somando senos: é a ideia da série de Fourier."; fim(tent === 1 ? 3 : tent <= 3 ? 2 : 1, tent + " comparações"); }
+      else msg.innerHTML = "Diferença média de " + fr(Math.round(e * 100) / 100) + ". " + (e < 0.4 ? "Está perto." : "Compare os picos: quantos são e qual a altura.");
+    };
+  };
+
   // ---------- catálogo ----------
   var JOGOS = [
     { id: "balanca", n: "Balança", area: "matematica", tema: "Equações do 1º grau", d: "O que você faz de um lado faz do outro. Isole o x no menor número de passos.", req: 0, custo: 0, fases: BAL.map(function (q) { return lin(q[0], q[1]) + " = " + lin(q[2], q[3]); }) },
@@ -325,14 +660,27 @@
     { id: "alvo", n: "Alvo", area: "matematica", tema: "Operações e expressões", d: "Combine os números com + − × ÷ até chegar no alvo. Usar todos vale mais.", req: 6, custo: 120, fases: ALV.map(function (q) { return q[0].join(" · ") + " → " + q[1]; }) },
     { id: "canhao", n: "Canhão", area: "fisica", tema: "Lançamento oblíquo", d: "Ângulo e velocidade para acertar o alvo, com a gravidade da Terra, da Lua, de Marte e de Júpiter.", req: 12, custo: 160, fases: CAN.map(function (q) { return q.m + " · " + q.d + " m" + (q.pw ? " · muro" : "") + (q.h0 ? " · penhasco" : ""); }) },
     { id: "equacao", n: "Conta secreta", area: "matematica", tema: "Ordem das operações", d: "Descubra a conta escondida em 6 palpites. Cada palpite tem que ser uma conta verdadeira.", req: 20, custo: 200, fases: EQS.map(function (q, i) { return "Conta " + (i + 1); }) },
-    { id: "raio", n: "Raio", area: "fisica", tema: "Óptica: reflexão", d: "Posicione espelhos para levar o laser até todos os alvos, com o mínimo de espelhos.", req: 30, custo: 240, fases: RAI.map(function (q) { return nAlvos(q.m) + (nAlvos(q.m) > 1 ? " alvos" : " alvo") + " · até " + q.n + " espelhos"; }) }];
+    { id: "raio", n: "Raio", area: "fisica", tema: "Óptica: reflexão", d: "Posicione espelhos para levar o laser até todos os alvos, com o mínimo de espelhos.", req: 30, custo: 240, fases: RAI.map(function (q) { return nAlvos(q.m) + (nAlvos(q.m) > 1 ? " alvos" : " alvo") + " · até " + q.n + " espelhos"; }) },
+    { id: "reta", n: "Reta numérica", area: "matematica", tema: "Frações, decimais e porcentagem", d: "Toque onde fica cada número na reta. Estimar o tamanho de frações é o que mais ajuda a entendê-las.", req: 0, custo: 0, fases: ["Frações de 0 a 1", "Frações mais difíceis", "Maiores que 1", "Decimais e porcentagem", "Tudo misturado", "Negativos", "Somas de frações", "Fração de fração", "De 0 a 5", "De −2 a 2"] },
+    { id: "funcao", n: "Cometa", area: "matematica", tema: "Funções e gráficos", d: "Mexa nos parâmetros da função para o cometa passar por todas as estrelas: retas, parábolas, módulo e seno.", req: 10, custo: 140, fases: FUN.map(function (q) { return { lin: "Reta", quad: "Parábola", abs: "Módulo", sen: "Seno" }[q.t] + " · " + q.x.length + " estrelas"; }) },
+    { id: "vetores", n: "Vetores", area: "fisica", tema: "Soma de vetores", d: "Some vetores ponta com cauda para levar a sonda ao planeta, desviando dos asteroides.", req: 16, custo: 160, fases: VET.map(function (q) { return "Planeta em (" + q.t.join(", ").replace(/-/g, "−") + ")" + (q.o.length ? " · asteroides" : ""); }) },
+    { id: "orbita", n: "Órbita", area: "fisica", tema: "Gravitação", d: "Escolha a velocidade de lançamento para entrar em órbita, alcançar estações ou escapar do planeta.", req: 25, custo: 200, fases: ORB.map(function (q) { return { circ: "Órbita circular", apo: "Elipse: ponto mais distante", peri: "Elipse: ponto mais próximo", alvo: "Encontro com a estação", fuga: "Velocidade de escape" }[q.g]; }) },
+    { id: "circuito", n: "Circuito", area: "fisica", tema: "Eletricidade", d: "Monte resistores em série e em paralelo para fazer passar a corrente pedida.", req: 35, custo: 220, fases: CIR.map(function (q) { return q.V + " V → " + fr(q.I) + " A"; }) },
+    { id: "ondas", n: "Ondas", area: "fisica", tema: "Superposição e Fourier", d: "Some ondas simples até reproduzir a onda-alvo: amplitude, frequência e fase.", req: 45, custo: 260, fases: OND.map(function (q) { return q.c.length + (q.c.length > 1 ? " ondas" : " onda"); }) }];
+  JOGOS.sort(function (a, b) { return a.req - b.req; });
   var ICO = {
     balanca: '<path d="M12 3v18M5 21h14M4 7h16M4 7l-3 7a3 3 0 0 0 6 0zM20 7l-3 7a3 3 0 0 0 6 0z"/>',
     grafico: '<path d="M3 3v18h18"/><path d="M6 16l4-5 4 3 6-8"/>',
     alvo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
     canhao: '<path d="M3 20c4-12 10-14 18-10"/><circle cx="21" cy="10" r="1.6"/><path d="M2 21h6"/>',
     equacao: '<rect x="3" y="5" width="4" height="14" rx="1"/><rect x="10" y="5" width="4" height="14" rx="1"/><rect x="17" y="5" width="4" height="14" rx="1"/>',
-    raio: '<path d="M2 18L10 10l4 8 8-12"/><path d="M8 4l4 4M18 14l3 3"/>' };
+    raio: '<path d="M2 18L10 10l4 8 8-12"/><path d="M8 4l4 4M18 14l3 3"/>',
+    reta: '<path d="M2 14h20M4 11v6M12 11v6M20 11v6"/><path d="M15 4v6"/><circle cx="15" cy="4" r="1.5"/>',
+    funcao: '<path d="M3 20C8 20 9 4 14 4s5 9 7 9"/><path d="M6 9l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7L3.5 11l1.7-.3z"/>',
+    vetores: '<path d="M4 20l6-8M10 12l9-5"/><path d="M16 5l3 2-2 3"/><path d="M4 20l15-13" stroke-dasharray="2 3"/>',
+    orbita: '<circle cx="12" cy="12" r="3.5"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-20 12 12)"/><circle cx="20.5" cy="8.6" r="1.4"/>',
+    circuito: '<path d="M3 12h4l1.5-3 3 6 3-6 1.5 3h5"/><path d="M3 12v7h18v-7"/>',
+    ondas: '<path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/><path d="M2 18c3-2 6-2 9 0s6 2 9 0" opacity=".6"/>' };
   function ico(id) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[id] + "</svg>"; }
   ARC.JOGOS = JOGOS;
 
@@ -372,6 +720,7 @@
       main.querySelectorAll(".ax-f").forEach(function (a, i) { var e = (P2[j.id] || {})[i] || 0; a.querySelector(".ax-st").outerHTML = estrelas(e); a.classList.toggle("feita", e > 0); if (faseAberta(P2, j, i) && a.classList.contains("fecha")) { a.classList.remove("fecha"); a.href = "#" + j.id + "/" + (i + 1); } });
       main.querySelector(".ax-tot").textContent = "★ " + estrelasDe(P2, j.id) + "/30";
       if (r) try { document.dispatchEvent(new CustomEvent("pt:arcade", { detail: { jogo: j.id, fase: f, est: est } })); } catch (e) {}
+      if (est === 3 && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { var cf = el("div", "ax-cf"); for (var q = 0; q < 26; q++) cf.innerHTML += '<i style="--x:' + (Math.random() * 100).toFixed(1) + "%;--d:" + (Math.random() * 0.5).toFixed(2) + "s;--r:" + Math.round(Math.random() * 360) + 'deg"></i>'; fimEl.appendChild(cf); setTimeout(function () { cf.remove(); }, 2600); }
     });
     var ag = fimEl.parentNode; ag.addEventListener("click", function (e) { if (e.target.closest("[data-again]")) { e.preventDefault(); jogo(main, j, f); } });
   }
@@ -391,5 +740,5 @@
     });
   };
   window.PT_ARCADE_JOGOS = JOGOS.map(function (j) { return { id: j.id, n: j.n, tema: j.tema, area: j.area }; });
-  window.PT_ARCADE_TESTE = { melhor: melhor, avalia: avalia, voo: voo, traca: traca, RAI: RAI, ALV: ALV, EQS: EQS, CAN: CAN, curva: curva, GRA: GRA };
+  window.PT_ARCADE_TESTE = { FUN: FUN, FAM: FAM, VET: VET, vetMin: vetMin, ORB: ORB, orbita: orbita, orbOk: orbOk, CIR: CIR, cirSol: cirSol, OND: OND, RET: RET, numV: numV, melhor: melhor, avalia: avalia, voo: voo, traca: traca, RAI: RAI, ALV: ALV, EQS: EQS, CAN: CAN, curva: curva, GRA: GRA };
 })();
