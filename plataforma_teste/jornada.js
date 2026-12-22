@@ -10,7 +10,7 @@
     ["lyra", "pensa", "Se ele arredondar as constantes, as estrelas param de brilhar do jeito certo. E as órbitas... desmancham."],
     ["ent", "", "Escondi os seis Cristais de Constante em seis planetas, para ninguém atrapalhar a papelada. Boa sorte. Ninguém lê o regulamento até o fim."],
     ["iris", "aponta", "Ele cometeu um erro: cada cristal só obedece a quem entende o número que ele guarda. Não dá para roubar compreensão."],
-    ["atlas", "comemora", "Então a gente aprende tudo. Planeta por planeta, continente por continente. Pi, abre o mapa!"],
+    ["atlas", "comemora", "Então a gente aprende tudo. Planeta por planeta, continente por continente. Pi, abre o mapa!"], ["nar", "", "Nota da Enciclopédia de Bordo: a capa deste volume traz, em letras grandes e simpáticas, o conselho \"Não entre em pânico\". É o melhor conselho do livro. Os outros 4 milhões de verbetes são detalhes."], ["hadar", "fala", "E todo mundo com a sua toalha. Navegante que sabe onde está a própria toalha sabe onde está o resto."],
     ["pi", "", "Abrindo o mapa. Aviso legal: esta tripulação não tem seguro contra arredondamento."]
   ];
   var PLANETAS = [
@@ -38,7 +38,7 @@
           ab: [["mira", "pensa", "Na Cidade da Balança tudo é proporcional: o salário, o tamanho das casas, até as fofocas."], ["spica", "fala", "Entropius espalhou números negativos pela cidade. Metade dos moradores acha que deve para a outra metade."], ["iris", "aponta", "Inteiros, razão e proporção. Regra de três salva vidas."]],
           fe: [["mira", "comemora", "Uma dívida de −3 somada a um crédito de +3 dá zero. Todo mundo quite, balança equilibrada."], ["nar", "", "Nota da Enciclopédia: na Cidade da Balança, porcentagem é considerada linguagem amorosa."]] },
         { c: "matematica", mi: 14, n: "Farol da Incógnita", x: 19.2, y: 29.3,
-          ab: [["spica", "estudo", "O farol só acende se alguém descobrir quanto vale x. Entropius escondeu o x dentro de uma equação e jogou a chave fora."], ["iris", "fala", "Expressões, equações do 1º grau, sistemas simples. O que você faz de um lado, faz do outro."], ["pi", "", "Sugiro x = 42. Nos livros que eu leio, sempre é 42."], ["iris", "pensa", "Não é, Pi."]],
+          ab: [["spica", "estudo", "O farol só acende se alguém descobrir quanto vale x. Entropius escondeu o x dentro de uma equação e jogou a chave fora."], ["iris", "fala", "Expressões, equações do 1º grau, sistemas simples. O que você faz de um lado, faz do outro."], ["pi", "", "Sugiro x = 42. É a resposta para a vida, o universo e tudo mais. Só nunca me disseram qual era a pergunta."], ["iris", "pensa", "Não é, Pi."]],
           fe: [["spica", "comemora", "O farol acendeu. A luz dele aponta exatamente para a solução."], ["pi", "", "x era 7. Ninguém me pede desculpas."]] },
         { c: "matematica", mi: 15, n: "Jardim Geométrico", x: 73.8, y: 37.4,
           ab: [["iris", "comemora", "Meu lugar favorito do planeta. Cada canteiro é um polígono, cada fonte é um círculo perfeito."], ["mira", "fala", "Era. Entropius trocou todos os ângulos por \"ângulos aproximados\". Os jardineiros estão andando em círculos. Literalmente."], ["iris", "aponta", "Ângulos, perímetros, áreas, Pitágoras. Vamos replantar com régua e compasso."]],
@@ -56,7 +56,7 @@
       fim: [["orion", "comemora", "Cristal do g recuperado. As maçãs voltaram a cair para baixo, numa taxa decente."],
         ["ent", "", "Interessante. Vocês insistem em medir tudo. Eu prefiro estimar: dá menos trabalho e mais formulários."],
         ["aurora", "pensa", "Ele não parece mau. Parece... cansado."],
-        ["pi", "", "Cansado ou não, ele carimbou a minha antena."]],
+        ["pi", "", "Cansado ou não, ele carimbou a minha antena."], ["nar", "", "Nota da Enciclopédia: a poesia dos auditores cósmicos é a terceira pior do universo. Entropius ameaçou recitar. A tripulação decolou em tempo recorde."]],
       cont: [
         { c: "fisica", mi: 11, n: "Penhasco da Gangorra", x: 20, y: 49.5,
           ab: [["rigel", "fala", "Primeira parada: o Penhasco da Gangorra. Os Rolantes construíram tudo aqui com alavancas, sombras e lupas."], ["aurora", "aponta", "Ciência de primeiros passos: observar, medir, perguntar. Sem isso, nada do resto funciona."], ["pi", "", "Eu observei que estou com medo. Isso conta como dado?"]],
@@ -102,7 +102,7 @@
       cont: [
         { c: "matematica", mi: 17, n: "Arcos das Funções", x: 20, y: 32,
           ab: [["selene", "aponta", "Os Arcos das Funções sustentam a capital. Cada arco é o gráfico de uma função: cada entrada, uma saída só."], ["iris", "fala", "Domínio, imagem, função afim e quadrática. Entropius trocou as leis dos arcos e eles começaram a se cruzar."], ["pi", "", "Um arco me deu duas saídas diferentes para a mesma entrada. Isso é permitido?"], ["iris", "aponta", "Se dá duas saídas para a mesma entrada, não é função. É crime matemático."]],
-          fe: [["selene", "comemora", "Arcos no lugar! O vértice da parábola central voltou para o ponto mais alto."], ["pi", "", "Agora eu entendo gráfico. Sou praticamente uma função crescente."]] },
+          fe: [["selene", "comemora", "Arcos no lugar! O vértice da parábola central voltou para o ponto mais alto."], ["pi", "", "Tenho um processador capaz de calcular a órbita de uma galáxia e me pedem para olhar um arco. Tudo bem. Agora eu entendo gráfico. Sou praticamente uma função crescente."]] },
         { c: "matematica", mi: 18, n: "Cânion Exponencial", x: 50.7, y: 29.5,
           ab: [["mira", "fala", "O Cânion Exponencial fica duas vezes mais fundo a cada passo. Quem cai lá dentro demora para voltar."], ["iris", "aponta", "Exponencial e logaritmo. O log é a pergunta: \"a que expoente eu elevo para chegar aqui?\""], ["pi", "", "Quanto tempo eu levaria para cair até o fundo? Resposta que eu quero: nenhum."]],
           fe: [["mira", "comemora", "Escada logarítmica instalada! Cada degrau agora vale uma potência de 10."], ["nar", "", "Nota da Enciclopédia: juros compostos também são exponenciais. Os parabolenses aprenderam isso da pior maneira."]] },
@@ -169,7 +169,7 @@
         ["aurora", "pensa", "Se h for zero, a energia deixa de vir em pacotes. E os átomos... deixam de ser estáveis."],
         ["ent", "", "Não é pessoal. O Arquivo exige um universo simples. Um universo sem quântica cabe em bem menos papel."],
         ["vega", "fala", "E não cabe nenhuma estrela, porque elas dependem da quântica para brilhar. Aposto que o Arquivo não leu essa parte."],
-        ["pi", "", "Probabilidade de eu estar em dois lugares agora: 50%. Probabilidade de os dois estarem com medo: 100%."]],
+        ["pi", "", "Probabilidade de eu estar em dois lugares agora: 50%. Probabilidade de os dois estarem com medo: 100%."], ["nar", "", "Nota da Enciclopédia: em Quanta, o altamente improvável acontece antes do café. Ontem uma baleia e um vaso de petúnias surgiram no céu ao mesmo tempo. Ninguém soube explicar. O vaso pareceu já esperar por isso."]],
       fim: [["vega", "comemora", "Cristal do h recuperado. Os átomos estão estáveis, e as estrelas podem continuar brilhando."],
         ["ent", "", "Vocês recuperaram cinco cristais... aprendendo. Não arredondando. Eu nunca tinha pensado nisso."],
         ["ent", "", "O Arquivo Central fica em Horizonte, perto do buraco negro. Ele não aceita súplicas. Só aceita compreensão."],
@@ -208,7 +208,7 @@
           fe: [["vega", "comemora", "Cristal do h recuperado: 6,626 × 10⁻³⁴ joule-segundo, exato por definição."], ["pi", "", "Achei que a ilha ia escolher um lugar. Ela escolheu a gente."]] }
       ] },
     { id: "horizonte", n: "Horizonte", sub: "Astronomia · Capítulo final", cr: "Cristal do c", cor: "#F2B94B", gx: 87, gy: 60,
-      intro: [["nar", "", "Nota da Enciclopédia: Horizonte orbita um buraco negro. Os moradores dizem que é o melhor lugar do universo para ver o pôr do sol. Infelizmente, ele nunca termina de se pôr."],
+      intro: [["nar", "", "Nota da Enciclopédia: Horizonte orbita um buraco negro. Os moradores dizem que é o melhor lugar do universo para ver o pôr do sol. Infelizmente, ele nunca termina de se pôr. Há um restaurante com vista para o fim de tudo; as reservas são feitas com alguns bilhões de anos de antecedência."],
         ["lyra", "fala", "Aqui está o Arquivo Central. E aqui está o último cristal: o da velocidade da luz."],
         ["ent", "", "Eu vou junto. Se o Arquivo vai julgar o universo, que me julgue também."],
         ["hadar", "pensa", "Um velho navegador reconhece um velho burocrata. Bem-vindo à tripulação, Ludovico. Temporariamente."],
@@ -218,7 +218,7 @@
         ["lyra", "comemora", "As seis constantes estão no lugar. As estrelas brilham do jeito certo."],
         ["ent", "", "E eu fui promovido: Auditor-Chefe da Curiosidade. Vou precisar de muitos formulários novos."],
         ["atlas", "comemora", "Tripulação... a gente salvou o universo estudando."],
-        ["pi", "", "Probabilidade de existir outro universo para salvar: grande. Probabilidade de eu querer ir junto: surpreendentemente grande."]],
+        ["pi", "", "Probabilidade de existir outro universo para salvar: grande. Probabilidade de eu querer ir junto: surpreendentemente grande."], ["nar", "", "Nota da Enciclopédia: o verbete sobre esta tripulação foi atualizado. Antes dizia \"inofensiva\". Agora diz \"praticamente inofensiva, e muito estudiosa\"."]],
       cont: [
         { c: "observacao", mi: 0, n: "Observatório do Sextante", x: 22, y: 34.2,
           ab: [["hadar", "fala", "O Observatório do Sextante. Navegantes de todo o sistema vêm aqui acertar a posição."], ["lyra", "aponta", "Astronomia de posição: esfera celeste, coordenadas, estações, fases da Lua. Entropius embaralhou as constelações."]],
@@ -233,7 +233,7 @@
           ab: [["atlas", "comemora", "O Jardim da Galáxia! Um braço espiral inteiro em miniatura."], ["nova", "fala", "Galáxias e cosmologia: Via Láctea, lei de Hubble, Big Bang, radiação cósmica de fundo. Entropius queria o universo parado."]],
           fe: [["atlas", "comemora", "O universo voltou a se expandir! As galáxias distantes se afastam, como Hubble mediu."], ["pi", "", "13,8 bilhões de anos de história, e a gente consertou numa tarde. Tá, em várias tardes."]] },
         { c: "observacao", mi: 4, n: "Torre do Tempo Torto", x: 74, y: 77.2,
-          ab: [["capella", "fala", "A Torre do Tempo Torto. Perto do buraco negro, os relógios andam mais devagar. É aqui que mora o Arquivo Central."], ["lyra", "pensa", "Relatividade geral e ondas gravitacionais: o espaço-tempo curvo. O último teste."], ["ent", "", "O Arquivo só aceita uma prova: que vocês entendem o universo. Inclusive a parte em que ele se curva."]],
+          ab: [["capella", "fala", "A Torre do Tempo Torto. Perto do buraco negro, os relógios andam mais devagar. É aqui que mora o Arquivo Central."], ["lyra", "pensa", "Relatividade geral e ondas gravitacionais: o espaço-tempo curvo. O último teste."], ["ent", "", "O Arquivo só aceita uma prova: que vocês entendem o universo. Inclusive a parte em que ele se curva."], ["pi", "", "Uma vez um computador levou sete milhões e meio de anos para dar uma resposta, e ninguém tinha entendido a pergunta. Sugiro a gente entender a pergunta primeiro."]],
           fe: [["capella", "comemora", "Cristal do c recuperado: 299 792 458 metros por segundo, exato por definição."], ["lyra", "comemora", "Todas as constantes estão no lugar. O universo continua complicado, e é por isso que ele é lindo."]] }
       ] }
   ];
@@ -246,7 +246,7 @@
     ["pi", "", "Consultei o gabarito do Barão para \"como religar uma máquina\". A resposta é \"letra C\". A máquina não tem letra C."],
     ["iris", "aponta", "Cada planeta tem uma Máquina-Mestra movida a manivela. E manivela só gira na mão de quem sabe fazer."],
     ["atlas", "comemora", "Então a gente pratica. Jogo por jogo, desafio por desafio, até a mão lembrar sozinha. Pi, liga o fliperama de bordo!"],
-    ["pi", "", "Ligando. Aviso legal: neste capítulo não basta ler. Vai ter que jogar."]
+    ["pi", "", "Ligando. Aviso legal: neste capítulo não basta ler. Vai ter que jogar."], ["hadar", "fala", "Toalhas a postos, pessoal. E ninguém entra em pânico: é só um vendedor de cartola."]
   ];
   var PLANETAS2 = [
     { id: "troco", cap: 2, mapa: 1, n: "Troco", sub: "Matemática · Cálculo na prática", cr: "Manivela da Conta", cor: "#F08A6B", gx: 14, gy: 50,
@@ -329,7 +329,7 @@
           fe: [["orion", "comemora", "Alvo atingido. A parábola passou por cima do muro com folga."], ["pi", "", "Errei o primeiro tiro por pouco. O segundo, por muito. Estou calibrando."]] },
         { j: "canhao", p: 1, n: "Campo dos Quatro Mundos", x: 64, y: 40,
           ab: [["altair", "fala", "No Campo dos Quatro Mundos a gravidade muda: Lua, Marte, Júpiter. O mesmo disparo vai mais longe onde a gravidade é menor."], ["orion", "pensa", "Na Lua, quase seis vezes mais longe. Em Júpiter, bem mais perto."]],
-          fe: [["altair", "comemora", "Acertamos nos quatro mundos."], ["pi", "", "Em Júpiter a bala mal saiu do canhão. Me senti assim numa segunda-feira."]] },
+          fe: [["altair", "comemora", "Acertamos nos quatro mundos."], ["pi", "", "Em Júpiter a bala mal saiu do canhão. Na Terra foi tranquilo: planeta praticamente inofensivo."]] },
         { j: "orbita", p: 0, n: "Rampa de Lançamento", x: 69, y: 66,
           ab: [["altair", "aponta", "Da Rampa de Lançamento você escolhe a velocidade para entrar em órbita. Devagar demais, cai. Rápido demais, vai embora."], ["orion", "fala", "Na velocidade certa, a órbita é um círculo. Um pouco acima, vira elipse."]],
           fe: [["altair", "comemora", "Órbita circular fechada. Volta completa sem gastar combustível."], ["pi", "", "Estou caindo em volta do planeta sem nunca chegar no chão. Disseram que isso é orbitar. Parece a minha lista de tarefas."]] },
@@ -344,7 +344,7 @@
         ["bar", "", "Último planeta, senhores. Tenho aqui o gabarito definitivo, edição de luxo, capa dura. Ninguém vai aprender isso tudo."],
         ["pi", "", "Probabilidade de a gente aprender isso tudo: já calculei esse tipo de coisa antes. Eu sempre erro para menos."]],
       fim: [["castor", "comemora", "Corrente passando, onda afinada, laser no alvo. Faísca acendeu, e com ela os outros três planetas."],
-        ["nar", "", "Nota da Enciclopédia: a Gabaritos S.A. faliu numa quinta-feira. Ninguém comprou mais resposta. Todo mundo queria fazer."],
+        ["nar", "", "Nota da Enciclopédia: a Gabaritos S.A. faliu numa quinta-feira. Ninguém comprou mais resposta. Todo mundo queria fazer."], ["pi", "", "Eu nunca consegui entender as quintas-feiras. Esta foi a primeira de que gostei."],
         ["bar", "", "Perdi a empresa e a cartola. Mas confesso: resolvi um circuito sozinho ontem. Foi... agradável. Não contem para ninguém."],
         ["atlas", "comemora", "Quatro manivelas girando! E dessa vez ninguém leu a resposta: a tripulação fez."],
         ["pi", "", "Fiquei com a cartola. Probabilidade de ela cair: 100%. Vou usar assim mesmo."]],
@@ -371,7 +371,7 @@
   ];
   PLANETAS = PLANETAS.concat(PLANETAS2);
   var CAPS = [
-    { id: 1, h: "", k: "Capítulo 1", n: "O Arredondamento Universal", d: "Seis planetas, seis cristais. Cada continente é uma fase, vencida com aulas lidas e exercícios feitos.", pl: "Seis planetas, seis cristais. Cada um reúne as fases de uma área de estudo.", prol: PROLOGO, pk: "prologo", como: "Cada fase pede as aulas lidas e os exercícios feitos." },
+    { id: 1, h: "", k: "Capítulo 1", n: "O Arredondamento Universal", d: "Seis planetas, seis cristais. Cada continente é uma fase, vencida com as aulas lidas e a maior parte dos exercícios.", pl: "Seis planetas, seis cristais. Cada um reúne as fases de uma área de estudo.", prol: PROLOGO, pk: "prologo", como: "Cada fase pede as aulas lidas e 60% dos exercícios. Com 80% são duas estrelas; com todos, três." },
     { id: 2, h: "c2", k: "Capítulo 2", n: "O Barão do Gabarito", d: "Quatro planetas, quatro manivelas. Aqui não basta ler: cada fase se vence jogando cinco desafios do Arcade.", pl: "Quatro planetas, quatro manivelas. Cada um reúne jogos do Arcade de um assunto.", prol: PROLOGO2, pk: "prologo2", como: "Cada fase pede cinco desafios vencidos num jogo do Arcade." }];
   function capDe(P) { return CAPS[(P.cap || 1) - 1]; }
   function plsDe(cap) { return PLANETAS.filter(function (P) { return (P.cap || 1) === cap; }); }
@@ -395,8 +395,11 @@
     var C = A.C, m = C[ct.c] && C[ct.c].modulos[ct.mi]; if (!m) return { ok: 0, p: 0, la: 0, na: 0, fe: 0, ne: 0, aulas: [] };
     var exr = A.exr(), la = 0, fe = 0, ne = 0, L = [];
     for (var i = m.ini; i < m.ini + m.n; i++) { var a = C[ct.c].aulas[i - 1], lida = A.feita(ct.c, i), n = a[6] || 0, f = 0; for (var j = 0; j < n; j++) if (exr[A.ka(ct.c, i) + "-" + j]) f++; if (lida) la++; fe += f; ne += n; L.push({ i: i, t: a[0], lida: lida, f: f, n: n }); }
-    var tot = m.n + ne, feito = la + fe;
-    return { ok: la === m.n && fe === ne, p: tot ? feito / tot : 0, la: la, na: m.n, fe: fe, ne: ne, aulas: L, t: m.t };
+    var tot = m.n + ne, feito = la + fe, min = Math.ceil(ne * 0.6), lidas = la === m.n, st = !lidas || fe < min ? 0 : fe === ne ? 3 : fe >= Math.ceil(ne * 0.8) ? 2 : 1, px = null;
+    // próximo passo da fase: primeiro o que falta ler; depois os exercícios, na ordem das aulas
+    for (var a1 = 0; a1 < L.length && !px; a1++) if (!L[a1].lida) px = { i: L[a1].i, t: L[a1].t, q: "ler" };
+    for (var a2 = 0; a2 < L.length && !px; a2++) if (L[a2].f < L[a2].n) px = { i: L[a2].i, t: L[a2].t, q: "exr" };
+    return { ok: st > 0, st: st, min: min, px: px, p: tot ? feito / tot : 0, la: la, na: m.n, fe: fe, ne: ne, aulas: L, t: m.t };
   }
   function planProg(P) { var s = 0, ok = 0, ps = P.cont.map(prog); ps.forEach(function (p) { s += p.p; if (p.ok) ok++; }); return { p: s / P.cont.length, ok: ok, n: P.cont.length, ps: ps }; }
   function retrato(q, pose) {
@@ -506,7 +509,7 @@
       + '<div class="jh-ac"><button class="jp-cta" type="button" data-cont><small>' + (atual < 0 ? "Planeta restaurado" : g.ps[prox].p > 0 || o["ab:" + P.id + ":" + prox] ? "Continuar" : "Próxima fase") + "</small><b>" + esc(P.cont[prox].n) + '</b><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button><span class="jh-ls"><button class="jh-ln" type="button" data-intro>Rever a chegada</button>' + (g.ok === g.n ? '<button class="jh-ln" type="button" data-fim>Rever o desfecho</button>' : "") + "</span></div></div></header>"
       + '<div class="jp-palco">' + '<div class="jp-rol"><div class="jp-mapa">' + cartaPl(P, g) + '<svg class="jp-rota" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" class="tr"/>' + P.cont.map(function (c, ci) { return ci && g.ps[ci - 1].ok ? '<line x1="' + P.cont[ci - 1].x + '" y1="' + P.cont[ci - 1].y + '" x2="' + c.x + '" y2="' + c.y + '" class="ok"/>' : ""; }).join("") + "</svg>" + nos + "</div></div>"
       + '<aside class="jp-pain" aria-live="polite"></aside></div><p class="jp-leg"><em>Toque numa fase do mapa para abrir</em><span><i class="at"></i>Atual</span><span><i class="ab"></i>Aberta</span><span><i class="ok"></i>Vencida</span><span><i class="fe"></i>Bloqueada</span></p></div>'
-      + trilha(P, g, o) + '<div class="jc-cab"><h2>Fases</h2><p>Na ordem. ' + capDe(P).como + "</p>" + '</div><ol class="jfs">' + P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe"; return '<li><button type="button" class="jf-c ' + cl + '" data-fi="' + ci + '"><span class="jf-n">' + (p.ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : cl === "fe" ? '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></svg>' : ci + 1) + '</span><span class="jf-t"><b>' + esc(c.n) + "</b><small>" + esc(p.t || "") + '</small></span><span class="jp-bar"><i style="width:' + (p.p * 100).toFixed(1) + '%"></i></span><i>' + (cl === "fe" ? "Bloqueada" : p.arc ? p.la + "/5 desafios · " + p.fe + "/15 estrelas" : p.la + "/" + p.na + " aulas · " + p.fe + "/" + p.ne + " exercícios") + "</i>" + '<u class="jf-rc">' + (p.ok ? "Vencida" : cl === "fe" ? "" : "+40 fótons" + (ci + 1 === Math.ceil(g.n / 2) ? " · baú" : ci + 1 === g.n ? " · cristal" : "")) + '</u><svg class="jf-sv" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></li>'; }).join("") + "</ol></section>";
+      + trilha(P, g, o) + '<div class="jc-cab"><h2>Fases</h2><p>Na ordem. ' + capDe(P).como + "</p>" + '</div><ol class="jfs">' + P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe"; return '<li><button type="button" class="jf-c ' + cl + '" data-fi="' + ci + '"><span class="jf-n">' + (p.ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : cl === "fe" ? '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></svg>' : ci + 1) + '</span><span class="jf-t"><b>' + esc(c.n) + "</b><small>" + esc(p.t || "") + '</small></span><span class="jp-bar"><i style="width:' + (p.p * 100).toFixed(1) + '%"></i></span><i>' + (cl === "fe" ? "Bloqueada" : p.arc ? p.la + "/5 desafios · " + p.fe + "/15 estrelas" : (p.st ? "★★★".slice(0, p.st) + " · " : "") + p.la + "/" + p.na + " aulas · " + p.fe + "/" + p.ne + " exercícios") + "</i>" + '<u class="jf-rc">' + (p.ok ? "Vencida" : cl === "fe" ? "" : "+40 fótons" + (ci + 1 === Math.ceil(g.n / 2) ? " · baú" : ci + 1 === g.n ? " · cristal" : "")) + '</u><svg class="jf-sv" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></li>'; }).join("") + "</ol></section>";
     var pain = main.querySelector(".jp-pain");
     function abrePainel(ci, rola) {
       main.querySelectorAll(".jp-no").forEach(function (x) { x.classList.toggle("sel", +x.getAttribute("data-ci") === ci); });
@@ -522,10 +525,24 @@
     // cenas pendentes: chegada, fases vencidas, desfecho do planeta
     var L = [], bg = IMG + "ponte.webp";
     if (!o["in:" + P.id]) L.push({ f: P.intro, bg: bg, t: P.n, dep: function () { marca("in:" + P.id); } });
-    P.cont.forEach(function (c, ci) { if (g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]) L.push({ f: c.fe, bg: bg, t: "Fase vencida · " + c.n, dep: function () { marca("fe:" + P.id + ":" + ci); premia(40, 20, "Fase vencida: " + c.n, (g.ps[ci].arc ? "Cinco desafios vencidos. A tripulação avança." : "Aulas lidas e exercícios feitos. A tripulação avança.")); } }); });
+    P.cont.forEach(function (c, ci) { if (g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]) L.push({ f: c.fe, bg: bg, t: "Fase vencida · " + c.n, dep: function () { marca("fe:" + P.id + ":" + ci); premia(40, 20, "Fase vencida: " + c.n, (g.ps[ci].arc ? "Cinco desafios vencidos. A tripulação avança." : "Aulas lidas e exercícios em dia. A tripulação avança.")); } }); });
     if (g.ok >= Math.ceil(g.n / 2) && !o["meio:" + P.id]) L.push({ f: [["pi", "", "Metade de " + P.n + " mapeada. Detectei um baú no caminho. Probabilidade de ser armadilha: 2%. Abrindo mesmo assim."]], bg: bg, t: "Baú do meio do caminho", dep: function () { marca("meio:" + P.id); entrega([["ampulheta", 1]], 100, 0, "Baú do meio do caminho · " + P.n); } });
     if (g.ok === g.n && !o["fim:" + P.id]) L.push({ f: P.fim, bg: IMG + "ponte.webp", t: P.cr + (P.cap === 2 ? " recuperada" : " recuperado"), dep: function () { marca("fim:" + P.id); entrega([["cartao", 1]], 150, 40, P.cr + (P.cap === 2 ? " recuperada · título liberado na Loja" : " recuperado · cenário e título liberados na Loja")); } });
     if (L.length) fila(L, function () { planeta(main, P, abre ? sel : null); });
+  }
+  function estrelas(n) { return '<span class="jp-es" aria-label="' + n + ' de 3 estrelas">' + [1, 2, 3].map(function (k) { return '<i class="' + (k <= n ? "on" : "") + '">★</i>'; }).join("") + "</span>"; }
+  function painelAula(P, ci, c, p, o, lib, jogo) {
+    var CK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', px = p.px, falta = Math.max(0, p.min - p.fe);
+    var dica = !lib ? "" : p.la < p.na ? "Faltam " + (p.na - p.la) + (p.na - p.la === 1 ? " aula" : " aulas") + " para ler" + (falta ? " e " + falta + (falta === 1 ? " exercício" : " exercícios") : "") + " para vencer a fase."
+      : falta ? "Aulas lidas. Faltam " + falta + (falta === 1 ? " exercício" : " exercícios") + " para vencer a fase."
+      : p.st === 3 ? "Fase completa, com as três estrelas." : "Fase vencida. Faça " + (p.st === 1 ? "80% dos exercícios para a segunda estrela." : "todos os exercícios para a terceira estrela.");
+    function url(x, q) { return A.aulaUrl(c.c, x) + (q === "exr" ? "#exercicios" : ""); }
+    return '<div class="jp-mt"><div><span>Aulas lidas</span><b>' + p.la + "/" + p.na + '</b><i class="jp-bar"><i style="width:' + (p.na ? p.la / p.na * 100 : 0) + '%"></i></i></div><div><span>Exercícios · mínimo ' + p.min + "</span><b>" + p.fe + "/" + p.ne + '</b><i class="jp-bar jp-bm" style="--m:' + (p.ne ? p.min / p.ne * 100 : 0) + '%"><i style="width:' + (p.ne ? p.fe / p.ne * 100 : 100) + '%"></i></i></div></div>'
+      + '<p class="jp-dc">' + estrelas(p.st) + "<span>" + dica + "</span></p>"
+      + '<div class="jp-bts">' + (lib && px ? '<a class="jg-bt" data-au href="' + url(px.i, px.q) + '"><small>' + (px.q === "ler" ? (p.la ? "Continuar · ler a aula" : "Começar · ler a aula") : "Continuar · fazer os exercícios") + "</small>" + esc(px.t) + "</a>" : "")
+      + '<button class="jg-bt lin" type="button" data-ab>' + (o["ab:" + P.id + ":" + ci] ? "Rever a cena da fase" : "Ver a cena da fase") + "</button>" + (jogo ? '<a class="jg-bt lin" href="' + R + "arcade/#" + jogo + '">Treinar: ' + JOGO_N[jogo] + "</a>" : "") + "</div>"
+      + '<p class="jp-lt">Aulas desta fase</p><ol class="jp-au jp-al">' + p.aulas.map(function (x, k) { var ok = x.lida && x.f === x.n, at = px && px.i === x.i;
+        return '<li class="' + (ok ? "jp-fez" : "") + (at ? " jp-vez" : "") + '"><a data-au href="' + url(x.i, x.lida && x.f < x.n ? "exr" : "") + '"><span class="jp-ck">' + (ok ? CK : k + 1) + '</span><span class="jp-at">' + esc(x.t) + '</span><span class="jp-st"><i class="' + (x.lida ? "on" : "") + '">' + (x.lida ? "Lida" : "Ler") + "</i>" + (x.n ? '<i class="' + (x.f === x.n ? "on" : x.f ? "mei" : "") + '">' + x.f + "/" + x.n + " exercícios</i>" : "") + "</span></a></li>"; }).join("") + "</ol></div>";
   }
   function painelArc(P, ci, c, p, o, lib) {
     var prox = p.niv[0].f, CK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; if (!p.ok) for (var i = 0; i < p.niv.length; i++) if (!p.niv[i].s) { prox = p.niv[i].f; break; }
@@ -542,10 +559,9 @@
     el.innerHTML = '<button class="jp-x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="jp-ct"><div class="jp-top"><img class="jp-gu" alt="" src="' + retrato(guia, "fala") + '"><div><p class="jg-k">Fase ' + (ci + 1) + " de " + P.cont.length + (p.ok ? " · vencida" : lib ? "" : " · bloqueada") + "</p><h2>" + esc(c.n) + '</h2><p class="jp-di">' + esc(p.t || "") + "</p></div></div>"
       + (lib ? "" : '<p class="jp-tr">Vença a fase anterior, <b>' + esc(P.cont[ci - 1].n) + "</b>, para liberar esta." + (p.arc ? "" : " As aulas continuam abertas em Conteúdos.") + "</p>")
       + '<p class="jp-rc"><i></i>' + (p.ok ? "Recompensa recebida: 40 fótons e 20 de luz" : "Recompensa: <b>40 fótons</b> e <b>20 de luz</b>" + (ci + 1 === Math.ceil(g.n / 2) ? " · abre o <b>baú do meio do caminho</b>" : ci + 1 === g.n ? " · recupera o <b>" + esc(P.cr) + "</b>" : "")) + "</p>"
-      + (p.arc ? painelArc(P, ci, c, p, o, lib) : ('<div class="jp-mt"><div><span>Aulas lidas</span><b>' + p.la + "/" + p.na + '</b><i class="jp-bar"><i style="width:' + (p.na ? p.la / p.na * 100 : 0) + '%"></i></i></div><div><span>Exercícios feitos</span><b>' + p.fe + "/" + p.ne + '</b><i class="jp-bar"><i style="width:' + (p.ne ? p.fe / p.ne * 100 : 100) + '%"></i></i></div></div>'
-      + '<div class="jp-bts"><button class="jg-bt" type="button" data-ab>' + (o["ab:" + P.id + ":" + ci] ? "Rever a cena da fase" : "Começar a fase") + "</button>" + (jogo ? '<a class="jg-bt lin" href="' + R + "arcade/#" + jogo + '">Treinar: ' + JOGO_N[jogo] + "</a>" : "") + "</div>"
-      + '<p class="jp-lt">Aulas desta fase</p><ol class="jp-au">' + p.aulas.map(function (x) { var ok = x.lida && x.f === x.n; return '<li class="' + (ok ? "jp-fez" : "") + '"><a href="' + A.aulaUrl(c.c, x.i) + '"><span class="jp-ck">' + (ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : "") + "</span><span class=\"jp-at\">" + esc(x.t) + "</span><small>" + (x.lida ? "lida" : "não lida") + (x.n ? " · " + x.f + "/" + x.n + " exercícios" : "") + "</small></a></li>"; }).join("") + "</ol></div>"));
+      + (p.arc ? painelArc(P, ci, c, p, o, lib) : painelAula(P, ci, c, p, o, lib, jogo));
     el.querySelector(".jp-x").onclick = function () { el.className = "jp-pain"; el.innerHTML = ""; main.querySelectorAll(".jp-no.sel").forEach(function (x) { x.classList.remove("sel"); }); };
+    el.querySelectorAll("[data-au]").forEach(function (x) { x.onclick = function () { try { sessionStorage.setItem("pt_camp", JSON.stringify({ c: c.c, pl: P.n, fase: c.n, k: ci + 1, n: P.cont.length, cor: P.cor, url: R + "jornada/#" + P.id + "/" + (ci + 1), aulas: p.aulas.map(function (y) { return y.i; }) })); } catch (e) {} }; });
     el.querySelectorAll("[data-arc]").forEach(function (x) { x.onclick = function () { abreJogo(c.j); }; });
     el.querySelector("[data-ab]").onclick = function () { cena(c.ab, IMG + "ponte.webp", c.n, function () { marca("ab:" + P.id + ":" + ci); painel(main, P, ci, planProg(P), aberto); }); };
   }

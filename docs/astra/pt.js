@@ -66,7 +66,7 @@
   function antes(n) { var d = new Date(); d.setDate(d.getDate() - n); return d; }
   function toast(t) { var el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(function () { el.classList.add("on"); }, 20); setTimeout(function () { el.classList.remove("on"); setTimeout(function () { el.remove(); }, 400); }, 2600); }
   function carrega(u) { return new Promise(function (ok, erro) { var s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = erro; document.head.appendChild(s); }); }
-  function erro(e) { console.error(e); main.innerHTML = '<div class="pt-msg"><h2>Algo <em>falhou</em></h2><p>' + esc(e && e.message || e) + '</p><a class="bt lin" href="' + R + '">Voltar ao início</a></div>'; }
+  function erro(e) { console.error(e); main.innerHTML = '<div class="pt-msg"><h2>Não entre em <em>pânico</em></h2><p>Algo falhou por aqui, e a toalha continua no lugar. ' + esc(e && e.message || e) + '</p><a class="bt lin" href="' + R + '">Voltar ao início</a></div>'; }
   function iniciais(n) { return (n || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(function (p) { return p[0]; }).join("").toUpperCase(); }
   function avatar(foto, nome) { return foto ? '<img src="' + esc(foto) + '" alt="" referrerpolicy="no-referrer">' : esc(iniciais(nome)); }
   function nomeCurto(u) { var p = (u.displayName || "Aluno").trim().split(/\s+/); return p[0] + (p.length > 1 ? " " + p[p.length - 1][0] + "." : ""); }
@@ -1354,6 +1354,13 @@
     var tmin = x.aulas.slice(m.ini - 1, m.ini - 1 + m.n).reduce(function (t, a) { return t + a[1]; }, 0);
     resumo({ k: "Resumo da disciplina", pose: f === m.n ? "comemora" : "aponta", t: f === m.n ? m.t + " está fechada. Que orgulho!" : f ? "Você fez " + f + " de " + m.n + " conteúdos de " + m.t + ". Falta pouco." : m.t + " tem " + pl(m.n, "conteúdo") + ", uns " + dur(tmin) + " no total.", itens: ["O caminho: " + x.aulas.slice(m.ini - 1, m.ini + 2).map(function (a) { return a[0]; }).join(" → ") + (m.n > 3 ? " → …" : ""), pa ? "Próxima: " + pa[0] + " (" + pa[1] + " min)" : "Todas feitas: o certificado já está liberado.", "Cada conteúdo tem teoria, fórmulas, exemplos, exercícios e teste, em passos."] });
   }
+  // 22/12 (V54): aula aberta pelo Modo História leva a faixa da fase (onde estou, o que falta, voltar ao mapa)
+  function campAula() {
+    var k; try { k = JSON.parse(sessionStorage.getItem("pt_camp") || "null"); } catch (e) {} if (!k || k.c !== AC || k.aulas.indexOf(AI) < 0) return "";
+    var ex = LS().exr || {}, pos = k.aulas.indexOf(AI), prox = null, pts = k.aulas.map(function (i) { var a = C[AC].aulas[i - 1], n = a[6] || 0, f = 0; for (var j = 0; j < n; j++) if (ex[ka(AC, i) + "-" + j]) f++; var ok = feita(AC, i) && f === n; if (!ok && i !== AI && !prox && k.aulas.indexOf(i) > pos) prox = i; return '<a class="' + (i === AI ? "on " : "") + (ok ? "ok" : feita(AC, i) ? "mei" : "") + '" href="' + aulaUrl(AC, i) + '" title="' + esc(a[0]) + '"></a>'; }).join("");
+    return '<aside class="au-camp" style="--c:' + esc(k.cor || "#8762F3") + '"><a class="au-cv" href="' + esc(k.url) + '"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Mapa</a><span class="au-ct"><small>Modo História · ' + esc(k.pl) + " · fase " + k.k + " de " + k.n + "</small><b>" + esc(k.fase) + '</b></span><span class="au-cp"><small>Aula ' + (pos + 1) + " de " + k.aulas.length + '</small><span class="au-cd">' + pts + "</span></span>"
+      + (prox ? '<a class="au-cx" href="' + aulaUrl(AC, prox) + '">Próxima da fase<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></a>' : '<a class="au-cx" href="' + esc(k.url) + '">Voltar à fase<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></a>') + "</aside>";
+  }
   function aula() {
     var x = C[AC], a = x && x.aulas[AI - 1];
     if (!a) return erro("Conteúdo não encontrada");
@@ -1364,7 +1371,7 @@
     var h = '<div class="aula-cab"><span class="rot">Conteúdo de apoio ' + aulaCod(AC, AI) + " · " + esc(x.area) + " · " + esc(m.t) + " · " + n + " de " + m.n + "</span><h1>" + esc(a[0]) + "</h1><p>" + a[1] + " min · " + esc(m.nivel) + (ok ? ' · <b class="ok-t">✓ concluída</b>' : "") + "</p></div>";
     h += a[3] ? '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(a[3]) + '?rel=0" title="' + esc(a[0]) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
       : "";  // 19/12 (V25): o aviso "Videoaula em gravação" virou um selo na faixa da aula (menos caixas antes do conteúdo)
-    main.innerHTML = h;
+    main.innerHTML = campAula() + h;
     var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
     extrasAula(); labNaAula(a[0]); arcNaAula(a[0] + " " + m.t);
     main.insertAdjacentHTML("beforeend", '<div class="pt-acoes aula-acoes">' + (ok ? '<span class="bt feito">✓ Conteúdo concluído · +' + LUZ_AULA + " de luz</span>" : '<button class="bt" data-concluir>Marcar como concluído · +' + LUZ_AULA + " de luz</button>") + "</div>"
@@ -1406,7 +1413,7 @@
       mat.appendChild(sec);
     });
     var ac = main.querySelector(".aula-acoes"); if (ac) ac.hidden = true;
-    var st = ((LS().aula || {})[aulaK()]) || {}, hp = (location.hash.match(/^#passo-(\d)/) || [])[1];
+    var st = ((LS().aula || {})[aulaK()]) || {}, hp = (location.hash.match(/^#passo-(\d)/) || [])[1]; if (location.hash === "#exercicios") AU_L.forEach(function (q_, qi) { if (q_[0] === "exercicios") hp = String(qi + 1); });
     var hs_ = [].map.call(mat.querySelectorAll(".au-teoria h2[id]"), function (h) { return h.textContent.trim(); }), mn_ = C[AC].aulas[AI - 1];
     resumo({ k: "Resumo do conteúdo", pose: "pensa", t: "Neste conteúdo, " + pl(hs_.length || 1, "ideia central", "ideias centrais") + " em uns " + mn_[1] + " min.", itens: hs_.slice(0, 4).concat([L.map(function (p) { return auResumo(p[0], gr[p[0]]); }).slice(1).join(" · ")]), dica: "Use ← e → no teclado para trocar de passo." });
     if (MX) window.EN_MISSAO.depois(main);
@@ -1583,7 +1590,7 @@
     main.innerHTML = '<div class="sk"><i></i><i></i><i></i></div>';
     var v = ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1] || "", sc = document.createElement("script");
     var api = { C: C, feita: feita, ka: ka, aulaUrl: aulaUrl, exr: function () { return LS().exr || {}; } };
-    sc.src = R + "jornada.js?" + v; sc.onload = function () { window.PT_JORNADA(main, R, api); }; sc.onerror = function () { main.innerHTML = '<p class="vazio">Não deu para abrir o Modo História agora. Recarregue a página.</p>'; };
+    sc.src = R + "jornada.js?" + v; sc.onload = function () { window.PT_JORNADA(main, R, api); }; sc.onerror = function () { main.innerHTML = '<p class="vazio">Não entre em pânico: não deu para abrir o Modo História agora. Recarregue a página.</p>'; };
     document.head.appendChild(sc);
   }
   // 08/12: sumário da aula (com a seção atual acesa), barra de leitura e atalhos ← →
