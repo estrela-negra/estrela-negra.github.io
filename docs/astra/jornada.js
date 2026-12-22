@@ -369,20 +369,150 @@
           fe: [["nova", "comemora", "Todos os alvos acesos. A Manivela da Luz é nossa!"], ["pi", "", "Probabilidade de o Barão tentar de novo: alta. Probabilidade de a gente saber fazer: agora, altíssima."]] }
       ] }
   ];
-  PLANETAS = PLANETAS.concat(PLANETAS2);
+  // ---------- Capítulo 3 · A Prova que Nunca Acaba (fases vencidas com flashcards, questões e simulados)
+  var PROLOGO3 = [
+    ["nar", "", "Nota da Enciclopédia de Bordo: existem três coisas infinitas. O universo, as casas decimais de π e a fila da Banca Examinadora Universal. Sobre o universo ainda há dúvida."],
+    ["atlas", "fala", "Tripulação, recebemos uma convocação oficial. Papel timbrado, três vias, letra miúda no verso."],
+    ["ban", "", "Atenção, galáxia. Aqui fala a Banca Examinadora Universal. Somos três e decidimos por unanimidade, depois de discordar bastante. Está aberta a Prova que Nunca Acaba."],
+    ["ban", "", "Planeta que não entregar a folha no prazo será reprovado e convertido em estacionamento de carteiras escolares. O prazo é ontem."],
+    ["pi", "", "Li o edital. São quatrocentas páginas. A página 399 diz \"não entre em pânico\". A página 400 explica por que você deveria."],
+    ["ent", "", "Conheço a Banca. Fui estagiário lá por dois milhões de anos. Eles não reprovam por maldade: reprovam por hábito."],
+    ["bar", "", "Eu vendia gabarito para essa prova! Nunca funcionou. As perguntas mudam toda vez que alguém decora a resposta."],
+    ["lyra", "pensa", "Então só passa quem lembra de verdade, pensa sob pressão e não trava com o relógio correndo."],
+    ["iris", "aponta", "Quatro planetas, quatro selos: Memória, Raciocínio, Tempo e Aprovação. Com os quatro, a Banca é obrigada a encerrar a prova."],
+    ["atlas", "comemora", "Então a gente revisa, resolve e simula. Toalhas na mochila, lápis apontado. Pi, abre o caderno!"],
+    ["pi", "", "Abrindo. Aviso legal: neste capítulo conta tudo o que você já fez em Revisar e em Simulados. A Banca não sabe disso. Não contem."]
+  ];
+  var PLANETAS3 = [
+    { id: "lembrete", cap: 3, mapa: 1, vb: "conquistado", n: "Lembrete", sub: "Revisão · Flashcards", cr: "Selo da Memória", cor: "#5CC8C8", gx: 15, gy: 50,
+      intro: [["nar", "", "Nota da Enciclopédia: em Lembrete, tudo o que alguém esquece vai parar numa gaveta. O planeta tem mais gavetas do que habitantes, e os habitantes vivem procurando as chaves."],
+        ["spica", "estudo", "A Banca passou por aqui e esvaziou a memória de todo mundo. Ninguém lembra a fórmula que estudou na semana passada."],
+        ["iris", "fala", "O remédio é revisão espaçada: rever o card um pouco antes de esquecer. Cada acerto empurra a próxima revisão para mais longe."],
+        ["pi", "", "Eu lembro de tudo. Só não lembro onde guardei."]],
+      fim: [["spica", "comemora", "Selo da Memória conquistado! As gavetas de Lembrete estão abertas e etiquetadas."],
+        ["ban", "", "Registramos, com desgosto unânime, que este planeta lembrou. Seguimos para o próximo item da pauta."],
+        ["pi", "", "Lembrei onde guardei a minha toalha. Estava comigo o tempo todo. Constrangedor."]],
+      cont: [
+        { m: "cv", v: 10, n: "Estante dos Rascunhos", x: 16, y: 48,
+          ab: [["spica", "aponta", "Na Estante dos Rascunhos ficam os primeiros cards. Dez já acordam a memória do planeta."], ["iris", "fala", "Vire o card, responda de cabeça e só depois confira. Olhar a resposta antes não conta como lembrar."]],
+          fe: [["spica", "comemora", "Dez cards vistos. A estante parou de ranger."], ["pi", "", "Acertei um card sobre mim mesmo. Fiquei orgulhoso e desconfiado."]] },
+        { m: "cv", v: 30, n: "Corredor das Gavetas", x: 37, y: 72,
+          ab: [["mira", "fala", "O Corredor das Gavetas é comprido. Trinta cards para chegar do outro lado."], ["spica", "estudo", "Marque com honestidade se foi fácil ou difícil. É isso que decide quando o card volta."]],
+          fe: [["mira", "comemora", "Trinta cards no baralho. Apostei que a gente chegava antes do almoço e ganhei."], ["pi", "", "Uma gaveta tinha um card escrito \"lembrar de revisar\". Achei profundo."]] },
+        { m: "cd", v: 5, n: "Sala do Eco", x: 49, y: 43,
+          ab: [["iris", "pensa", "Na Sala do Eco o card só fica quieto depois de acertado várias vezes, em dias diferentes. É o que chamamos de dominado."], ["hadar", "fala", "Cinco cards dominados abrem a porta. Não dá para apressar: memória boa leva dias."]],
+          fe: [["iris", "comemora", "Cinco cards dominados. O eco parou de repetir as mesmas perguntas."], ["pi", "", "O eco me respondeu certo antes de eu perguntar. Vou tratar como coincidência."]] },
+        { m: "cv", v: 60, n: "Biblioteca Esquecida", x: 74, y: 74,
+          ab: [["spica", "fala", "A Biblioteca Esquecida guarda sessenta cards de assuntos que o planeta jurava que sabia."], ["mira", "pensa", "Quanto mais aulas você conclui, mais cards entram no baralho. A biblioteca cresce junto com você."]],
+          fe: [["spica", "comemora", "Sessenta cards vistos. A biblioteca voltou a ter leitores."], ["nar", "", "Nota da Enciclopédia: esquecer é normal. A curva do esquecimento desce rápido no primeiro dia e devagar depois. Revisar é subir de volta antes de escorregar."]] },
+        { m: "cd", v: 20, n: "Cúpula da Lembrança", x: 84, y: 42,
+          ab: [["iris", "aponta", "O selo está na Cúpula da Lembrança. Vinte cards dominados, do tipo que você responde dormindo."], ["ban", "", "Informamos que dormir durante a prova é proibido pelo artigo 12. Sonhar com a resposta é permitido pelo artigo 13."]],
+          fe: [["iris", "comemora", "Vinte cards dominados! O Selo da Memória é nosso."], ["pi", "", "Dominei o card que pergunta quanto vale π. Respondi com o meu nome completo. Demorou."]] }
+      ] },
+    { id: "rascunho", cap: 3, mapa: 1, vb: "conquistado", n: "Rascunho", sub: "Questões comentadas · Raciocínio", cr: "Selo do Raciocínio", cor: "#B5D56A", gx: 37, gy: 64,
+      intro: [["nar", "", "Nota da Enciclopédia: Rascunho é um planeta feito de papel de rascunho. Chove borracha às terças. Os moradores resolvem tudo por escrito, inclusive o que vão jantar."],
+        ["sirius", "fala", "A Banca proibiu rascunho aqui. Disse que resposta boa já nasce pronta. O planeta parou de pensar."],
+        ["deneb", "pensa", "Resposta pronta foi o negócio do Barão, e a gente viu no que deu. Pensar deixa rastro, e o rastro é o rascunho."],
+        ["bar", "", "Sem ressentimentos. Hoje eu só vendo lápis."]],
+      fim: [["sirius", "comemora", "Selo do Raciocínio conquistado! Rascunho voltou a rabiscar."],
+        ["ban", "", "Constatamos raciocínio em quantidade acima do permitido. Dois de nós acharam admirável. O terceiro vai pensar no assunto, o que é irônico."],
+        ["pi", "", "Li um comentário de questão até o fim e entendi por que eu tinha errado. Foi a coisa mais adulta que eu já fiz."]],
+      cont: [
+        { m: "qr", v: 10, n: "Mesa do Primeiro Risco", x: 17, y: 48,
+          ab: [["sirius", "aponta", "Na Mesa do Primeiro Risco bastam dez questões respondidas. Use o modo tutorado: ele mostra o comentário logo depois de cada uma."], ["deneb", "fala", "Leia o comentário mesmo quando acertar. Às vezes a gente acerta pelo motivo errado."]],
+          fe: [["sirius", "comemora", "Dez questões respondidas. O primeiro risco no papel é sempre o mais difícil."], ["pi", "", "Acertei uma por eliminação. Eliminei as que pareciam antipáticas."]] },
+        { m: "qr", v: 30, n: "Ponte das Alternativas", x: 32, y: 66,
+          ab: [["deneb", "fala", "A Ponte das Alternativas tem cinco caminhos e só um chega do outro lado. Trinta questões para atravessar."], ["sirius", "pensa", "Antes de olhar as alternativas, tente prever a resposta. Assim elas não te empurram."]],
+          fe: [["deneb", "comemora", "Trinta questões. A ponte aguentou o peso das nossas dúvidas."], ["pi", "", "Caí da ponte na alternativa C. Mandem lembranças ao Barão."]] },
+        { m: "qa", v: 25, n: "Oficina do Erro", x: 49, y: 38,
+          ab: [["sirius", "fala", "Na Oficina do Erro a gente conserta o que errou. Aqui contam vinte e cinco questões acertadas."], ["spica", "estudo", "Refaça as erradas no fim de cada sessão. O erro que você entende hoje é o acerto de amanhã."]],
+          fe: [["spica", "comemora", "Vinte e cinco acertos. A oficina está sem serviço, e isso é ótimo."], ["nar", "", "Nota da Enciclopédia: errar numa questão comentada custa pouco e ensina muito. É a única loja da galáxia em que o defeito sai de graça."]] },
+        { m: "qr", v: 60, n: "Vale dos Enunciados", x: 68, y: 70,
+          ab: [["deneb", "aponta", "No Vale dos Enunciados os textos são longos de propósito. Sessenta questões respondidas para cruzar."], ["sirius", "fala", "Sublinhe o que o enunciado pede antes de fazer conta. Metade dos erros é responder outra pergunta."]],
+          fe: [["deneb", "comemora", "Sessenta questões. A gente aprendeu a ler o que está escrito, e não o que queria que estivesse."], ["pi", "", "Um enunciado tinha três parágrafos e a pergunta era \"quanto é 2 + 2\". Respeito a ousadia."]] },
+        { m: "qa", v: 50, n: "Torre da Justificativa", x: 86, y: 50,
+          ab: [["sirius", "pensa", "O selo está na Torre da Justificativa. Cinquenta questões acertadas, sabendo explicar o porquê."], ["ban", "", "Lembramos que \"porque sim\" não é justificativa. Usamos essa por séculos e fomos advertidos."]],
+          fe: [["sirius", "comemora", "Cinquenta acertos! O Selo do Raciocínio é nosso."], ["pi", "", "Justifiquei uma resposta com \"confia\". Não aceitaram. Justo."]] }
+      ] },
+    { id: "ponteiro", cap: 3, mapa: 1, vb: "conquistado", n: "Ponteiro", sub: "Simulados · Prova com tempo", cr: "Selo do Tempo", cor: "#E97B6B", gx: 60, gy: 46,
+      intro: [["nar", "", "Nota da Enciclopédia: Ponteiro é um planeta-relógio. Um dia ali dura exatamente o tempo de uma prova, e ninguém nunca perguntou qual prova."],
+        ["orion", "fala", "A Banca adiantou todos os relógios. Agora todo mundo entrega a folha em branco, de tanto olhar para o ponteiro."],
+        ["aurora", "acao", "Tempo se treina igual a força: com carga parecida com a do dia. Simulado é isso."],
+        ["pi", "", "Faltam cinco minutos. Sempre faltam cinco minutos neste planeta. É exaustivo."]],
+      fim: [["orion", "comemora", "Selo do Tempo conquistado! Os relógios de Ponteiro voltaram a andar na velocidade de sempre."],
+        ["ban", "", "Verificamos que o candidato terminou no prazo. Isso não acontecia desde a fundação da Banca. Não temos formulário para esse caso."],
+        ["ent", "", "Eu tenho. Formulário 42-B. Preencho com prazer."]],
+      cont: [
+        { m: "sm", v: 1, n: "Praça do Primeiro Sinal", x: 14, y: 51,
+          ab: [["orion", "aponta", "Na Praça do Primeiro Sinal toca o sino e a prova começa. Um simulado completo, do início ao fim, sem pausar."], ["aurora", "fala", "Não importa a nota do primeiro. Importa descobrir quanto tempo você gasta por questão."]],
+          fe: [["orion", "comemora", "Primeiro simulado entregue. Agora a gente tem um número para melhorar."], ["pi", "", "Terminei com dois minutos de sobra e usei os dois para me arrepender de uma resposta."]] },
+        { m: "sm", v: 2, n: "Escadaria dos Minutos", x: 36, y: 71,
+          ab: [["aurora", "fala", "Na Escadaria dos Minutos cada degrau é uma questão. Dois simulados concluídos para subir."], ["orion", "pensa", "Passe pelas fáceis primeiro. Questão difícil no começo rouba o tempo das que você sabia."]],
+          fe: [["aurora", "comemora", "Dois simulados. A escada ficou mais curta, ou a gente ficou mais rápida."], ["pi", "", "Pulei uma questão e voltei depois. Ela ainda estava lá. Achei que ia se resolver sozinha."]] },
+        { m: "sb", v: 1, n: "Relojoaria da Calma", x: 50, y: 42,
+          ab: [["aurora", "aponta", "Na Relojoaria da Calma só passa quem termina um simulado com pelo menos 70% de acerto."], ["rigel", "fala", "Respire antes de cada questão. Pressa dá a sensação de velocidade e tira ponto."]],
+          fe: [["rigel", "comemora", "Setenta por cento com o relógio correndo. Os relojoeiros aplaudiram em ritmo perfeito."], ["nar", "", "Nota da Enciclopédia: em Ponteiro, \"manter a calma\" é uma profissão regulamentada. Paga bem e exige estágio."]] },
+        { m: "sm", v: 4, n: "Estação do Último Trem", x: 67, y: 78,
+          ab: [["orion", "fala", "A Estação do Último Trem só abre para quem tem quatro simulados no histórico."], ["aurora", "pensa", "Depois de cada um, olhe quais assuntos derrubaram a nota. É ali que a próxima semana de estudo deve ir."]],
+          fe: [["orion", "comemora", "Quatro simulados. O trem saiu no horário, e a gente estava dentro."], ["pi", "", "Perdi o trem anterior por causa de uma questão de fração. Hoje eu e a fração nos respeitamos."]] },
+        { m: "sb", v: 3, n: "Torre do Meio-Dia", x: 87, y: 42,
+          ab: [["aurora", "aponta", "O selo está na Torre do Meio-Dia. Três simulados com 70% ou mais."], ["ban", "", "Avisamos que o tempo regulamentar se encerra em cinco minutos. Avisamos isso há novecentos anos e pretendemos continuar."]],
+          fe: [["aurora", "comemora", "Três simulados acima de 70%! O Selo do Tempo é nosso."], ["pi", "", "O ponteiro parou para me ver passar. Ou quebrou. Prefiro a primeira versão."]] }
+      ] },
+    { id: "gabinete", cap: 3, mapa: 1, vb: "conquistado", n: "Gabinete", sub: "Prova final · A Banca", cr: "Selo da Aprovação", cor: "#D8D4E8", gx: 80, gy: 62,
+      intro: [["nar", "", "Nota da Enciclopédia: Gabinete é a sede da Banca Examinadora Universal. O planeta inteiro é uma sala de espera. A recepção fica no polo norte e a senha chamada no momento é a de número 7."],
+        ["lyra", "fala", "É aqui que a prova termina. Ou não termina, que é o problema."],
+        ["ban", "", "Candidatos, sentem-se. A prova tem infinitas questões. Para ser aprovado, basta responder a todas."],
+        ["ent", "", "Há uma brecha. Regulamento, anexo 9, rodapé: a prova se encerra se o candidato demonstrar que não precisa mais dela."],
+        ["pi", "", "Probabilidade de a Banca ter lido o próprio rodapé: baixíssima. Gosto das nossas chances."]],
+      fim: [["nar", "", "Nota da Enciclopédia: a Prova que Nunca Acaba acabou numa sexta-feira, às 17h59. A Banca alegou que foi coincidência com o fim do expediente."],
+        ["ban", "", "Por unanimidade, e com um voto de protesto que retiramos em seguida, declaramos esta galáxia aprovada. Não haverá estacionamento."],
+        ["ban", "", "Confessamos uma coisa. Nunca soubemos as respostas. Só sabíamos fazer as perguntas. Podemos assistir às aulas?"],
+        ["lyra", "comemora", "Podem. Tem lugar na primeira fila, e ninguém aqui reprova por hábito."],
+        ["atlas", "comemora", "Quatro selos! Lembramos, pensamos, corremos contra o relógio e passamos. Tripulação aprovada."],
+        ["pi", "", "Guardei a folha de respostas de lembrança. Está em branco no verso. Vou desenhar uma baleia e um vaso de petúnias."]],
+      cont: [
+        { m: "qr", v: 100, n: "Sala de Espera Infinita", x: 21, y: 55,
+          ab: [["lyra", "aponta", "Na Sala de Espera Infinita a senha só anda para quem já respondeu cem questões."], ["hadar", "fala", "Cem parece muito. Em sessões de dez, são dez tardes. Navegação longa se faz por trechos."]],
+          fe: [["lyra", "comemora", "Cem questões respondidas. Chamaram a nossa senha."], ["pi", "", "Era a senha 8. Esperei por ela a vida inteira, que no meu caso são três capítulos."]] },
+        { m: "cd", v: 40, n: "Arquivo das Fórmulas", x: 44, y: 74,
+          ab: [["iris", "fala", "O Arquivo das Fórmulas confere a memória: quarenta cards dominados."], ["spica", "estudo", "Quem revisou um pouco todo dia chega aqui sem perceber. Quem deixou para a véspera chega suando."]],
+          fe: [["iris", "comemora", "Quarenta cards dominados. O arquivista carimbou sem levantar os olhos, o que aqui é elogio."], ["ent", "", "Reconheço esse carimbo. Fui eu que treinei o rapaz."]] },
+        { m: "sb", v: 5, n: "Plenário dos Três", x: 60, y: 40,
+          ab: [["orion", "aponta", "No Plenário dos Três a Banca assiste. São cinco simulados com 70% ou mais."], ["ban", "", "Observaremos em silêncio. Um de nós tosse. Outro vira páginas com força. É parte da avaliação."]],
+          fe: [["orion", "comemora", "Cinco simulados acima de 70%. A Banca parou de tossir."], ["pi", "", "O terceiro examinador cochilou. Marquei como voto a favor."]] },
+        { m: "qa", v: 100, n: "Mesa do Último Carimbo", x: 86, y: 50,
+          ab: [["lyra", "pensa", "A última mesa pede cem questões acertadas. É a prova de que a prova não é mais necessária."], ["atlas", "fala", "Então é só continuar fazendo o que a gente fez até aqui. Uma de cada vez."]],
+          fe: [["lyra", "comemora", "Cem acertos! O Selo da Aprovação é nosso."], ["ban", "", "O carimbo desceu. Fez um barulho que não ouvíamos há eras. Era o som de terminar."]] }
+      ] }
+  ];
+  PLANETAS = PLANETAS.concat(PLANETAS2).concat(PLANETAS3);
   var CAPS = [
     { id: 1, h: "", k: "Capítulo 1", n: "O Arredondamento Universal", d: "Seis planetas, seis cristais. Cada continente é uma fase, vencida com as aulas lidas e a maior parte dos exercícios.", pl: "Seis planetas, seis cristais. Cada um reúne as fases de uma área de estudo.", prol: PROLOGO, pk: "prologo", como: "Cada fase pede as aulas lidas e 60% dos exercícios. Com 80% são duas estrelas; com todos, três." },
-    { id: 2, h: "c2", k: "Capítulo 2", n: "O Barão do Gabarito", d: "Quatro planetas, quatro manivelas. Aqui não basta ler: cada fase se vence jogando cinco desafios do Arcade.", pl: "Quatro planetas, quatro manivelas. Cada um reúne jogos do Arcade de um assunto.", prol: PROLOGO2, pk: "prologo2", como: "Cada fase pede cinco desafios vencidos num jogo do Arcade." }];
+    { id: 2, h: "c2", k: "Capítulo 2", n: "O Barão do Gabarito", d: "Quatro planetas, quatro manivelas. Aqui não basta ler: cada fase se vence jogando cinco desafios do Arcade.", pl: "Quatro planetas, quatro manivelas. Cada um reúne jogos do Arcade de um assunto.", prol: PROLOGO2, pk: "prologo2", como: "Cada fase pede cinco desafios vencidos num jogo do Arcade." },
+    { id: 3, h: "c3", k: "Capítulo 3", n: "A Prova que Nunca Acaba", d: "Quatro planetas, quatro selos. Cada fase é uma meta de revisão, de questões ou de simulados, e conta tudo o que você já fez.", pl: "Quatro planetas, quatro selos: memória, raciocínio, tempo e a prova final.", prol: PROLOGO3, pk: "prologo3", como: "Cada fase é uma meta em Revisar ou em Simulados. O que você já fez conta." }];
+  // metas do Capítulo 3, lidas do que a plataforma já guarda (flashcards, questões e simulados)
+  var MET = { cv: { t: "Flashcards vistos", u: "cards vistos", ir: "flashcards/", bt: "Abrir os flashcards", d: "Cada card que você vira em Revisar conta. Entram no baralho os cards das aulas já concluídas." },
+    cd: { t: "Flashcards dominados", u: "cards dominados", ir: "flashcards/", bt: "Abrir os flashcards", d: "Um card fica dominado depois de acertado várias vezes, em dias diferentes. Não dá para fazer tudo numa tarde." },
+    qr: { t: "Questões respondidas", u: "questões respondidas", ir: "questoes/", bt: "Abrir as questões", d: "Conta cada questão diferente respondida em Simulados, no modo tutorado ou no modo simulado." },
+    qa: { t: "Questões acertadas", u: "questões acertadas", ir: "questoes/", bt: "Abrir as questões", d: "Conta cada questão diferente que você já acertou pelo menos uma vez em Simulados." },
+    sm: { t: "Simulados concluídos", u: "simulados", ir: "questoes/", bt: "Montar um simulado", d: "Conta cada sessão terminada no modo simulado, com o tempo marcado." },
+    sb: { t: "Simulados com 70% ou mais", u: "simulados com 70%+", ir: "questoes/", bt: "Montar um simulado", d: "Conta cada simulado terminado com pelo menos 70% de acerto. O histórico guarda os 30 mais recentes." } };
+  function metV(m) { var o = (A.ls && A.ls()) || {}, n = 0, k; if (m === "cv") return Object.keys(o.cards || {}).length;
+    if (m === "cd") { for (k in o.cards || {}) if (o.cards[k].b >= 4) n++; return n; }
+    if (m === "qr") return Object.keys(o.resp || {}).length; if (m === "qa") { for (k in o.resp || {}) if (o.resp[k][1] > 0) n++; return n; }
+    (o.hist || []).forEach(function (h) { if (h.modo === "simulado" && h.n && (m === "sm" || h.ok / h.n >= 0.7)) n++; }); return n; }
   function capDe(P) { return CAPS[(P.cap || 1) - 1]; }
   function plsDe(cap) { return PLANETAS.filter(function (P) { return (P.cap || 1) === cap; }); }
-  function rec(P) { return esc(P.cr) + (P.cap === 2 ? " recuperada" : " recuperado"); }
-  function mapaSrc(P) { return IMG + (P.cap === 2 && !P.mapa ? "galaxia.webp" : "mapa-" + P.id + ".webp"); }
+  function vb(P) { return " " + (P.vb || (P.cap === 2 ? "recuperada" : "recuperado")); }
+  function rec(P) { return esc(P.cr) + vb(P); }
+  function mapaSrc(P) { return IMG + (P.cap > 1 && !P.mapa ? "galaxia2.webp" : "mapa-" + P.id + ".webp"); }
   // progresso do Arcade (mesma fusão que o arcade.js faz: aparelho + conta)
   function arcP() { var a = {}, b = {}, o = {}; try { a = JSON.parse(localStorage.getItem("pt_arc") || "{}") || {}; } catch (e) {} var G = window.PT_JG; try { if (G && G.pronto()) b = G.J().arc || {}; } catch (e) {}
     [a, b].forEach(function (s) { for (var k in s) { if (k === "_abre") { o._abre = o._abre || {}; for (var q in s._abre) o._abre[q] = 1; continue; } o[k] = o[k] || {}; for (var f in s[k]) o[k][f] = Math.max(o[k][f] || 0, s[k][f]); } }); return o; }
   function abreJogo(id) { var P = arcP(); if (P._abre && P._abre[id]) return; P._abre = P._abre || {}; P._abre[id] = 1; try { localStorage.setItem("pt_arc", JSON.stringify(P)); } catch (e) {} var G = window.PT_JG; try { if (G && G.pronto()) { var j = G.J(); j.arc = P; G.salva(j); } } catch (e) {} }
   // ---------- Motor
-  var NOME = { pi: "Pi", ent: "Ludovico Entropius", nar: "Enciclopédia de Bordo", bar: "Barão do Gabarito", iris: "Íris", orion: "Órion", sirius: "Sírius" }, R, A, IMG;
+  var NOME = { pi: "Pi", ent: "Ludovico Entropius", nar: "Enciclopédia de Bordo", bar: "Barão do Gabarito", ban: "Banca Examinadora Universal", iris: "Íris", orion: "Órion", sirius: "Sírius" }, R, A, IMG;
   var ARC = [["reta", /fra[çc]|decima/i], ["balanca", /[áa]lgebra: exp|equa[çc][õo]es e|inteiros/i], ["equacao", /quatro opera|m[úu]ltiplos/i], ["funcao", /^fun[çc]|exponencial|pr[ée]-c[áa]lculo|trigonom/i], ["grafico", /cinem|c[áa]lculo i$/i], ["vetores", /din[âa]mica|mec[âa]nica ·|fundamentos de f|vetor/i], ["canhao", /energia e quant/i], ["orbita", /celeste|gravit|relatividade/i], ["circuito", /eletric|circuito|eletromag/i], ["ondas", /ondas|oscila|óptica$|optica$|m[ée]todos/i], ["raio", /[óo]ptica|radia[çc]/i], ["alvo", /pot[êe]ncias|combinat/i]];
   var JOGO_N = { reta: "Reta numérica", balanca: "Balança", equacao: "Conta secreta", funcao: "Cometa", grafico: "Gráfico vivo", vetores: "Vetores", canhao: "Canhão", orbita: "Órbita", circuito: "Circuito", ondas: "Ondas", raio: "Raio", alvo: "Alvo" };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -391,6 +521,7 @@
   function premia(fot, luz, titulo, sub) { var G = window.PT_JG; try { if (G && G.pronto()) { var j = G.J(); j.gFot = (j.gFot || 0) + fot; G.salva(j); G.obtidos([{ img: "foton", r: 5, q: fot, n: "Fótons" }], titulo, sub); } } catch (e) {} try { if (luz && window.PT_LUZ) window.PT_LUZ(luz); } catch (e) {} }
   // progresso de um continente: aulas lidas e exercícios feitos da disciplina
   function prog(ct) {
+    if (ct.m) { var val = metV(ct.m), M = MET[ct.m]; return { ok: val >= ct.v, p: Math.min(1, val / ct.v), la: Math.min(val, ct.v), na: ct.v, fe: 0, ne: 0, aulas: [], met: ct.m, val: val, t: M.t + " · meta " + ct.v }; }
     if (ct.j) { var oa = arcP()[ct.j] || {}, N = [], v = 0, es = 0; for (var q = ct.p * 5; q < ct.p * 5 + 5; q++) { var st = oa[q] || 0; if (st) v++; es += st; N.push({ f: q, s: st }); } return { ok: v === 5, p: v / 5, la: v, na: 5, fe: es, ne: 15, aulas: [], niv: N, arc: ct.j, t: JOGO_N[ct.j] + " · desafios " + (ct.p * 5 + 1) + " a " + (ct.p * 5 + 5) }; }
     var C = A.C, m = C[ct.c] && C[ct.c].modulos[ct.mi]; if (!m) return { ok: 0, p: 0, la: 0, na: 0, fe: 0, ne: 0, aulas: [] };
     var exr = A.exr(), la = 0, fe = 0, ne = 0, L = [];
@@ -407,10 +538,10 @@
     return R + "personagens/poses/" + q + "_" + (pose || "fala") + ".webp";
   }
   function nomeDe(q) { if (NOME[q]) return NOME[q]; var P = window.PT_PERS; if (P) for (var i = 0; i < P.length; i++) if (P[i].id === q) return P[i].n; return q.charAt(0).toUpperCase() + q.slice(1); }
-  var PAPEL = { pi: "Robô de bordo", ent: "Auditor-Chefe da Entropia", nar: "Verbete", bar: "Presidente da Gabaritos S.A." };
+  var PAPEL = { pi: "Robô de bordo", ent: "Auditor-Chefe da Entropia", nar: "Verbete", bar: "Presidente da Gabaritos S.A.", ban: "Três examinadores, um carimbo" };
   function papelDe(q) { if (PAPEL[q]) return PAPEL[q]; var P = window.PT_PERS; if (P) for (var i = 0; i < P.length; i++) if (P[i].id === q) return P[i].t || ""; return ""; }
   // ---------- V50: recompensas por planeta (ligadas à loja)
-  var REC = { abaco: ["f-pl-abaco", "t-j-abaco"], inercia: ["f-pl-inercia", "t-j-inercia"], parabola: ["f-pl-parabola", "t-j-parabola"], limes: ["f-pl-limes", "t-j-limes"], quanta: ["f-pl-quanta", "t-j-quanta"], horizonte: ["f-pl-horizonte", "t-j-horizonte"], troco: [null, "t-j-troco"], curvatura: [null, "t-j-curvatura"], impulso: [null, "t-j-impulso"], faisca: [null, "t-j-faisca"] };
+  var REC = { abaco: ["f-pl-abaco", "t-j-abaco"], inercia: ["f-pl-inercia", "t-j-inercia"], parabola: ["f-pl-parabola", "t-j-parabola"], limes: ["f-pl-limes", "t-j-limes"], quanta: ["f-pl-quanta", "t-j-quanta"], horizonte: ["f-pl-horizonte", "t-j-horizonte"], troco: [null, "t-j-troco"], curvatura: [null, "t-j-curvatura"], impulso: [null, "t-j-impulso"], faisca: [null, "t-j-faisca"], lembrete: [null, "t-j-lembrete"], rascunho: [null, "t-j-rascunho"], ponteiro: [null, "t-j-ponteiro"], gabinete: [null, "t-j-gabinete"] };
   function itemLoja(id) { var G = window.PT_JG; try { return (G && G.item && G.item(id)) || { n: "" }; } catch (e) { return { n: "" }; } }
   function soma(fot) { var G = window.PT_JG; try { if (G && G.pronto()) { var j = G.J(); j.gFot = (j.gFot || 0) + fot; G.salva(j); } } catch (e) {} }
   function entrega(lista, fot, luz, titulo) { var G = window.PT_JG; soma(fot); try { if (G && G.pronto() && G.ganha) G.ganha(lista.concat([["foton", fot]]), titulo); } catch (e) {} try { if (luz && window.PT_LUZ) window.PT_LUZ(luz); } catch (e) {} }
@@ -440,21 +571,21 @@
     function poe(l, src, q) {
       var el = lado[l]; el.classList.remove("off");
       if (ult[l] === src) { el.classList.add("on"); return; } ult[l] = src;
-      el.className = "jn-ps jn-" + l + (q === "pi" ? " e-pi" : q === "ent" || q === "bar" ? " e-ent" : "");
+      el.className = "jn-ps jn-" + l + (q === "pi" ? " e-pi" : q === "ent" || q === "bar" ? " e-ent" : q === "ban" ? " e-ban" : "");
       el.innerHTML = q === "pi" ? '<span class="jn-holo"><img alt="" src="' + src + '"></span>' : '<img alt="" src="' + src + '">';
       void el.offsetWidth; el.classList.add("on");
     }
     function prox() {
       if (!cheio) { clearInterval(tm); tx.textContent = alvo; cheio = true; cx.classList.add("jn-fim"); return; }
       i++; if (i >= falas.length) return sai();
-      var f = falas[i], q0 = f[0], q = q0, l = q === "ent" || q === "pi" || q === "bar" ? "dir" : "esq", tipo = q === "nar" || q === "ent" || q === "pi" || q === "bar" ? q : "trip";
+      var f = falas[i], q0 = f[0], q = q0 === "ban" ? "nar" : q0, l = q === "ent" || q === "pi" || q === "bar" ? "dir" : "esq", tipo = q === "nar" || q === "ent" || q === "pi" || q === "bar" ? q : "trip";
       ov.className = "jn t-" + tipo + (i === 0 ? " abre" : "");
       cx.className = "jn-cx q-" + tipo + " l-" + (q === "nar" ? "meio" : l); void cx.offsetWidth; cx.classList.add("entra");
-      nm.textContent = nomeDe(q0); pp.textContent = papelDe(q0);
-      rt.parentNode.hidden = q === "nar"; if (q !== "nar") rt.src = q === "pi" ? IMG + "pi.webp" : q === "ent" ? IMG + "entropius_r.webp" : q === "bar" ? IMG + "barao_r.webp" : R + "personagens/" + q + "_r.webp";
+      nm.textContent = nomeDe(q0); pp.textContent = papelDe(q0); cx.classList.toggle("q-ban", q0 === "ban");
+      rt.parentNode.hidden = q === "nar" && q0 !== "ban"; if (q0 === "ban") rt.src = IMG + "banca_r.webp"; else if (q !== "nar") rt.src = q === "pi" ? IMG + "pi.webp" : q === "ent" ? IMG + "entropius_r.webp" : q === "bar" ? IMG + "barao_r.webp" : R + "personagens/" + q + "_r.webp";
       for (var s = 0; s < segs.length; s++) segs[s].className = s < i ? "jn-f" : s === i ? "jn-a" : "";
       bv.disabled = i === 0;
-      if (q !== "nar") { poe(l, retrato(q, f[1]), q); lado[l === "esq" ? "dir" : "esq"].classList.add("off"); } else { lado.esq.classList.add("off"); lado.dir.classList.add("off"); }
+      if (q !== "nar") { poe(l, retrato(q, f[1]), q); lado[l === "esq" ? "dir" : "esq"].classList.add("off"); } else { lado.esq.classList.add("off"); if (q0 === "ban") poe("dir", IMG + "banca.webp", "ban"); else lado.dir.classList.add("off"); }
       if (q === "ent" && !viuVilao) { viuVilao = true; ov.classList.add("apresenta"); setTimeout(function () { ov.classList.remove("apresenta"); }, 2300); }
       alvo = f[2]; tx.textContent = ""; cheio = false; var k = 0, red = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (red) { tx.textContent = alvo; cheio = true; cx.classList.add("jn-fim"); return; }
@@ -471,8 +602,8 @@
   function fila(L, fim) { (function vai(k) { if (k >= L.length) { if (fim) fim(); return; } var c = L[k]; cena(c.f, c.bg, c.t, function () { if (c.dep) c.dep(); vai(k + 1); }); })(0); }
   // ---------- Ilustrações (22/12, estilo aprovado): planetas, galáxia e mapa de cada planeta
   function esfera(P, cl) { return '<img class="jv-es ' + (cl || "") + '" src="' + IMG + "pl-" + (P.es || P.id) + '.webp"' + (P.fil ? ' style="filter:' + P.fil + '"' : "") + ' alt="" decoding="async">'; }
-  function cartaGal(c) { return '<img class="jv-gal" src="' + IMG + (c === 2 ? "galaxia2" : "galaxia") + '.webp" alt="" decoding="async">'; }
-  function cartaPl(P, g) { return '<img class="jv-pl' + (P.cap === 2 && !P.mapa ? " prov" : "") + '" src="' + mapaSrc(P) + '" alt="" decoding="async"><span class="jv-veu"></span>'; }
+  function cartaGal(c) { return '<img class="jv-gal" src="' + IMG + (c === 3 ? "galaxia3" : c === 2 ? "galaxia2" : "galaxia") + '.webp" alt="" decoding="async">'; }
+  function cartaPl(P, g) { return '<img class="jv-pl' + (P.cap > 1 && !P.mapa ? " prov" : "") + '" src="' + mapaSrc(P) + '" alt="" decoding="async"><span class="jv-veu"></span>'; }
   // ---------- Galáxia
   function anel(p, cor) { var r = 46, c = 2 * Math.PI * r; return '<svg class="jg-anel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="' + r + '" class="t"/><circle cx="50" cy="50" r="' + r + '" class="v" style="stroke:' + cor + ';stroke-dasharray:' + (c * p).toFixed(1) + " " + c.toFixed(1) + '"/></svg>'; }
   function galaxia(main, cap) {
@@ -482,12 +613,12 @@
     var pct = Math.round(tot / PL.length * 100);
     PL.forEach(function (P, k) { var g = G[k], at = -1, r = REC[P.id] || []; for (var i = 0; i < g.n; i++) if (!g.ps[i].ok) { at = i; break; }
       if (!cta && at >= 0) cta = '<a class="jp-cta" href="#' + P.id + "/" + (at + 1) + '"><small>' + (tot > 0 ? "Continuar a história" : "Começar o capítulo") + "</small><b>" + esc(P.n) + " · " + esc(P.cont[at].n) + "</b>" + seta + "</a>";
-      caps += '<a class="jc-c' + (g.ok === g.n ? " feito" : "") + '" href="#' + P.id + '" style="--c:' + P.cor + '"><span class="jc-im"><img' + (P.cap === 2 && !P.mapa ? ' class="prov"' : "") + ' src="' + mapaSrc(P) + '" alt="" loading="lazy" decoding="async">' + esfera(P, "jc-pl") + '</span><span class="jc-tx"><small>Planeta ' + (k + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</small><b>" + esc(P.n) + "</b><em>" + (g.ok === g.n ? rec(P) : esc(P.cr)) + (r[0] ? " · cenário " + esc(itemLoja(r[0]).n) : r[1] ? " · título “" + esc(itemLoja(r[1]).n) + "”" : "") + '</em><span class="jc-pe"><span class="jp-bar"><i style="width:' + (g.p * 100).toFixed(1) + '%"></i></span><i>' + g.ok + " de " + g.n + " fases</i></span></span></a>"; });
+      caps += '<a class="jc-c' + (g.ok === g.n ? " feito" : "") + '" href="#' + P.id + '" style="--c:' + P.cor + '"><span class="jc-im"><img' + (P.cap > 1 && !P.mapa ? ' class="prov"' : "") + ' src="' + mapaSrc(P) + '" alt="" loading="lazy" decoding="async">' + esfera(P, "jc-pl") + '</span><span class="jc-tx"><small>Planeta ' + (k + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</small><b>" + esc(P.n) + "</b><em>" + (g.ok === g.n ? rec(P) : esc(P.cr)) + (r[0] ? " · cenário " + esc(itemLoja(r[0]).n) : r[1] ? " · título “" + esc(itemLoja(r[1]).n) + "”" : "") + '</em><span class="jc-pe"><span class="jp-bar"><i style="width:' + (g.p * 100).toFixed(1) + '%"></i></span><i>' + g.ok + " de " + g.n + " fases</i></span></span></a>"; });
     if (!cta) cta = '<a class="jp-cta" href="#' + PL[0].id + '"><small>Capítulo concluído</small><b>Rever os planetas</b>' + seta + "</a>";
     var tabs = '<nav class="jg-caps" aria-label="Capítulos do Modo História">' + CAPS.map(function (c) { var ok = 0, n = 0; plsDe(c.id).forEach(function (P) { var g = planProg(P); ok += g.ok; n += g.n; }); return '<a href="#' + c.h + '"' + (c === CP ? ' class="on" aria-current="page"' : "") + "><span><small>" + c.k + "</small><b>" + esc(c.n) + "</b></span><i>" + ok + "/" + n + " fases</i></a>"; }).join("") + "</nav>";
     main.innerHTML = '<section class="jg">' + tabs + '<div class="jg-tela">'
       + '<header class="jg-cab"><div class="jg-tx"><p class="jg-k">Modo História · ' + CP.k + "</p><h1>" + esc(CP.n) + '</h1><p class="jg-d">' + CP.d + "</p></div>"
-      + '<div class="jh-lado"><div class="jh-pg"><span><b>' + pct + "% do capítulo</b><em>" + okT + " de " + nT + ' fases</em></span><span class="jp-bar"><i style="width:' + pct + '%"></i></span></div><div class="jh-ac">' + cta + '<span class="jh-ls"><button class="jh-ln" type="button" data-prol>Rever o prólogo</button><a class="jh-ln" href="' + R + 'arcade/">' + (CP.id === 2 ? "Abrir o Arcade" : "Treinar no Arcade") + "</a></span></div></div></header>"
+      + '<div class="jh-lado"><div class="jh-pg"><span><b>' + pct + "% do capítulo</b><em>" + okT + " de " + nT + ' fases</em></span><span class="jp-bar"><i style="width:' + pct + '%"></i></span></div><div class="jh-ac">' + cta + '<span class="jh-ls"><button class="jh-ln" type="button" data-prol>Rever o prólogo</button><a class="jh-ln" href="' + R + (CP.id === 3 ? 'flashcards/">Abrir Revisar' : CP.id === 2 ? 'arcade/">Abrir o Arcade' : 'arcade/">Treinar no Arcade') + "</a></span></div></div></header>"
       + '<div class="jg-mapa c' + CP.id + '">' + cartaGal(CP.id) + pls + "</div></div>"
       + '<div class="jc-cab"><h2>Planetas do capítulo</h2><p>' + CP.pl + '</p></div><div class="jc">' + caps + "</div></section>";
     var tp = CP.id === 1 ? "Prólogo" : CP.k + " · Prólogo";
@@ -499,7 +630,7 @@
     var o = est(), g = planProg(P), k = PLANETAS.indexOf(P), atual = -1, abre = sel != null && sel >= 0 && sel < P.cont.length;
     for (var i = 0; i < P.cont.length; i++) if (!g.ps[i].ok) { atual = i; break; }
     var prox = atual < 0 ? P.cont.length - 1 : atual;
-    var aberto = function (ci) { return ci === 0 || g.ps[ci - 1].ok || g.ps[ci].ok || g.ps[ci].p > 0; };
+    var aberto = function (ci) { return ci === 0 || g.ps[ci - 1].ok || (!g.ps[ci].met && (g.ps[ci].ok || g.ps[ci].p > 0)); };
     var pts = P.cont.map(function (c) { return c.x + "," + c.y; }).join(" ");
     var nos = P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe";
       return '<button type="button" class="jp-no ' + cl + '" data-ci="' + ci + '" style="left:' + c.x + "%;top:" + c.y + '%"><span class="jp-md">' + (p.ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : cl === "fe" ? '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></svg>' : ci + 1) + '</span><span class="jp-nm">' + esc(c.n) + "</span></button>"; }).join("");
@@ -509,7 +640,7 @@
       + '<div class="jh-ac"><button class="jp-cta" type="button" data-cont><small>' + (atual < 0 ? "Planeta restaurado" : g.ps[prox].p > 0 || o["ab:" + P.id + ":" + prox] ? "Continuar" : "Próxima fase") + "</small><b>" + esc(P.cont[prox].n) + '</b><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button><span class="jh-ls"><button class="jh-ln" type="button" data-intro>Rever a chegada</button>' + (g.ok === g.n ? '<button class="jh-ln" type="button" data-fim>Rever o desfecho</button>' : "") + "</span></div></div></header>"
       + '<div class="jp-palco">' + '<div class="jp-rol"><div class="jp-mapa">' + cartaPl(P, g) + '<svg class="jp-rota" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" class="tr"/>' + P.cont.map(function (c, ci) { return ci && g.ps[ci - 1].ok ? '<line x1="' + P.cont[ci - 1].x + '" y1="' + P.cont[ci - 1].y + '" x2="' + c.x + '" y2="' + c.y + '" class="ok"/>' : ""; }).join("") + "</svg>" + nos + "</div></div>"
       + '<aside class="jp-pain" aria-live="polite"></aside></div><p class="jp-leg"><em>Toque numa fase do mapa para abrir</em><span><i class="at"></i>Atual</span><span><i class="ab"></i>Aberta</span><span><i class="ok"></i>Vencida</span><span><i class="fe"></i>Bloqueada</span></p></div>'
-      + trilha(P, g, o) + '<div class="jc-cab"><h2>Fases</h2><p>Na ordem. ' + capDe(P).como + "</p>" + '</div><ol class="jfs">' + P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe"; return '<li><button type="button" class="jf-c ' + cl + '" data-fi="' + ci + '"><span class="jf-n">' + (p.ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : cl === "fe" ? '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></svg>' : ci + 1) + '</span><span class="jf-t"><b>' + esc(c.n) + "</b><small>" + esc(p.t || "") + '</small></span><span class="jp-bar"><i style="width:' + (p.p * 100).toFixed(1) + '%"></i></span><i>' + (cl === "fe" ? "Bloqueada" : p.arc ? p.la + "/5 desafios · " + p.fe + "/15 estrelas" : (p.st ? "★★★".slice(0, p.st) + " · " : "") + p.la + "/" + p.na + " aulas · " + p.fe + "/" + p.ne + " exercícios") + "</i>" + '<u class="jf-rc">' + (p.ok ? "Vencida" : cl === "fe" ? "" : "+40 fótons" + (ci + 1 === Math.ceil(g.n / 2) ? " · baú" : ci + 1 === g.n ? " · cristal" : "")) + '</u><svg class="jf-sv" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></li>'; }).join("") + "</ol></section>";
+      + trilha(P, g, o) + '<div class="jc-cab"><h2>Fases</h2><p>Na ordem. ' + capDe(P).como + "</p>" + '</div><ol class="jfs">' + P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe"; return '<li><button type="button" class="jf-c ' + cl + '" data-fi="' + ci + '"><span class="jf-n">' + (p.ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : cl === "fe" ? '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></svg>' : ci + 1) + '</span><span class="jf-t"><b>' + esc(c.n) + "</b><small>" + esc(p.t || "") + '</small></span><span class="jp-bar"><i style="width:' + (p.p * 100).toFixed(1) + '%"></i></span><i>' + (cl === "fe" ? "Bloqueada" : p.met ? p.la + "/" + p.na + " " + MET[p.met].u : p.arc ? p.la + "/5 desafios · " + p.fe + "/15 estrelas" : (p.st ? "★★★".slice(0, p.st) + " · " : "") + p.la + "/" + p.na + " aulas · " + p.fe + "/" + p.ne + " exercícios") + "</i>" + '<u class="jf-rc">' + (p.ok ? "Vencida" : cl === "fe" ? "" : "+40 fótons" + (ci + 1 === Math.ceil(g.n / 2) ? " · baú" : ci + 1 === g.n ? " · cristal" : "")) + '</u><svg class="jf-sv" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></li>'; }).join("") + "</ol></section>";
     var pain = main.querySelector(".jp-pain");
     function abrePainel(ci, rola) {
       main.querySelectorAll(".jp-no").forEach(function (x) { x.classList.toggle("sel", +x.getAttribute("data-ci") === ci); });
@@ -525,9 +656,9 @@
     // cenas pendentes: chegada, fases vencidas, desfecho do planeta
     var L = [], bg = IMG + "ponte.webp";
     if (!o["in:" + P.id]) L.push({ f: P.intro, bg: bg, t: P.n, dep: function () { marca("in:" + P.id); } });
-    P.cont.forEach(function (c, ci) { if (g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]) L.push({ f: c.fe, bg: bg, t: "Fase vencida · " + c.n, dep: function () { marca("fe:" + P.id + ":" + ci); premia(40, 20, "Fase vencida: " + c.n, (g.ps[ci].arc ? "Cinco desafios vencidos. A tripulação avança." : "Aulas lidas e exercícios em dia. A tripulação avança.")); } }); });
+    P.cont.forEach(function (c, ci) { if (g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]) L.push({ f: c.fe, bg: bg, t: "Fase vencida · " + c.n, dep: function () { marca("fe:" + P.id + ":" + ci); premia(40, 20, "Fase vencida: " + c.n, (g.ps[ci].met ? "Meta batida. A tripulação avança." : g.ps[ci].arc ? "Cinco desafios vencidos. A tripulação avança." : "Aulas lidas e exercícios em dia. A tripulação avança.")); } }); });
     if (g.ok >= Math.ceil(g.n / 2) && !o["meio:" + P.id]) L.push({ f: [["pi", "", "Metade de " + P.n + " mapeada. Detectei um baú no caminho. Probabilidade de ser armadilha: 2%. Abrindo mesmo assim."]], bg: bg, t: "Baú do meio do caminho", dep: function () { marca("meio:" + P.id); entrega([["ampulheta", 1]], 100, 0, "Baú do meio do caminho · " + P.n); } });
-    if (g.ok === g.n && !o["fim:" + P.id]) L.push({ f: P.fim, bg: IMG + "ponte.webp", t: P.cr + (P.cap === 2 ? " recuperada" : " recuperado"), dep: function () { marca("fim:" + P.id); entrega([["cartao", 1]], 150, 40, P.cr + (P.cap === 2 ? " recuperada · título liberado na Loja" : " recuperado · cenário e título liberados na Loja")); } });
+    if (g.ok === g.n && !o["fim:" + P.id]) L.push({ f: P.fim, bg: IMG + "ponte.webp", t: P.cr + vb(P), dep: function () { marca("fim:" + P.id); entrega([["cartao", 1]], 150, 40, P.cr + vb(P) + (P.cap > 1 ? " · título liberado na Loja" : " · cenário e título liberados na Loja")); } });
     if (L.length) fila(L, function () { planeta(main, P, abre ? sel : null); });
   }
   function estrelas(n) { return '<span class="jp-es" aria-label="' + n + ' de 3 estrelas">' + [1, 2, 3].map(function (k) { return '<i class="' + (k <= n ? "on" : "") + '">★</i>'; }).join("") + "</span>"; }
@@ -544,6 +675,12 @@
       + '<p class="jp-lt">Aulas desta fase</p><ol class="jp-au jp-al">' + p.aulas.map(function (x, k) { var ok = x.lida && x.f === x.n, at = px && px.i === x.i;
         return '<li class="' + (ok ? "jp-fez" : "") + (at ? " jp-vez" : "") + '"><a data-au href="' + url(x.i, x.lida && x.f < x.n ? "exr" : "") + '"><span class="jp-ck">' + (ok ? CK : k + 1) + '</span><span class="jp-at">' + esc(x.t) + '</span><span class="jp-st"><i class="' + (x.lida ? "on" : "") + '">' + (x.lida ? "Lida" : "Ler") + "</i>" + (x.n ? '<i class="' + (x.f === x.n ? "on" : x.f ? "mei" : "") + '">' + x.f + "/" + x.n + " exercícios</i>" : "") + "</span></a></li>"; }).join("") + "</ol></div>";
   }
+  function painelMet(P, ci, c, p, o, lib) {
+    var M = MET[c.m], falta = Math.max(0, c.v - p.val);
+    return '<div class="jp-mt jp-m1"><div><span>' + M.t + "</span><b>" + p.la + "/" + c.v + '</b><i class="jp-bar"><i style="width:' + (p.p * 100).toFixed(0) + '%"></i></i></div></div>'
+      + '<p class="jp-dc"><span>' + (p.ok ? "Meta batida." : "Faltam " + falta + " " + M.u.replace(/^cards /, "cards ").replace(/s com/, "s com") + ".") + " " + M.d + "</span></p>"
+      + '<div class="jp-bts">' + (lib ? '<a class="jg-bt" href="' + R + M.ir + '">' + M.bt + "</a>" : "") + '<button class="jg-bt lin" type="button" data-ab>' + (o["ab:" + P.id + ":" + ci] ? "Rever a cena da fase" : "Ver a cena da fase") + "</button></div></div>";
+  }
   function painelArc(P, ci, c, p, o, lib) {
     var prox = p.niv[0].f, CK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; if (!p.ok) for (var i = 0; i < p.niv.length; i++) if (!p.niv[i].s) { prox = p.niv[i].f; break; }
     function url(f) { return R + "arcade/#" + c.j + "/" + (Math.min(f, prox) + 1); }
@@ -551,15 +688,40 @@
       + '<div class="jp-bts">' + (lib ? '<a class="jg-bt" data-arc href="' + url(prox) + '">' + (p.ok ? "Jogar de novo: " : p.la ? "Continuar: " : "Jogar: ") + JOGO_N[c.j] + "</a>" : "") + '<button class="jg-bt lin" type="button" data-ab>' + (o["ab:" + P.id + ":" + ci] ? "Rever a cena da fase" : "Ver a cena da fase") + "</button></div>"
       + '<p class="jp-lt">Desafios desta fase</p><ol class="jp-au">' + p.niv.map(function (x) { var t = '<span class="jp-ck">' + (x.s ? CK : "") + '</span><span class="jp-at">Desafio ' + (x.f + 1) + (x.f % 5 === 4 ? " · chefe" : "") + "</span><small>" + (x.s ? "★★★".slice(0, x.s) + "☆☆☆".slice(0, 3 - x.s) : "ainda não vencido") + "</small>"; return '<li class="' + (x.s ? "jp-fez" : "") + '">' + (lib ? '<a data-arc href="' + url(x.f) + '">' + t + "</a>" : '<a aria-disabled="true">' + t + "</a>") + "</li>"; }).join("") + "</ol></div>";
   }
+  // V56 (22/12): painel da fase como missão: objetivos em linguagem direta, um botão de próximo passo, lista recolhida
+  function missao(P, ci, c, p) {
+    var o = { objs: [], ac: null, nota: "", lista: "", lt: "" }, CK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    if (p.met) { var M = MET[c.m];
+      o.objs.push({ t: "Chegar a " + c.v + " " + M.u, a: p.la, b: c.v }); o.nota = M.d;
+      o.ac = { href: R + M.ir, k: p.ok ? "Meta batida · continuar treinando" : "Próximo passo", t: M.bt };
+    } else if (p.arc) { var prox = p.niv[0].f; if (!p.ok) for (var i = 0; i < p.niv.length; i++) if (!p.niv[i].s) { prox = p.niv[i].f; break; }
+      var u = function (f) { return R + "arcade/#" + c.j + "/" + (Math.min(f, prox) + 1); };
+      o.objs.push({ t: "Vencer os desafios " + (c.p * 5 + 1) + " a " + (c.p * 5 + 5) + " de " + JOGO_N[c.j], a: p.la, b: 5 }); o.nota = "Cada desafio vale até 3 estrelas. Você tem " + p.fe + " de 15 nesta fase.";
+      o.ac = { href: u(prox), k: p.ok ? "Fase vencida · jogar de novo" : "Próximo passo · desafio " + (prox + 1), t: "Jogar " + JOGO_N[c.j], at: "data-arc" };
+      o.lt = "Desafios desta fase (5)"; o.lista = p.niv.map(function (x) { return '<li class="' + (x.s ? "jp-fez" : "") + '"><a data-arc href="' + u(x.f) + '"><span class="jp-ck">' + (x.s ? CK : x.f + 1) + '</span><span class="jp-at">Desafio ' + (x.f + 1) + (x.f % 5 === 4 ? " · chefe" : "") + "</span><small>" + (x.s ? "★★★".slice(0, x.s) + "☆☆☆".slice(0, 3 - x.s) : "a vencer") + "</small></a></li>"; }).join("");
+    } else { var px = p.px, ur = function (x, q) { return A.aulaUrl(c.c, x) + (q === "exr" ? "#exercicios" : ""); };
+      o.objs.push({ t: "Ler as " + p.na + " aulas", a: p.la, b: p.na }); if (p.ne) o.objs.push({ t: "Fazer " + p.min + " exercícios", a: Math.min(p.fe, p.min), b: p.min });
+      o.nota = !p.ne ? "" : p.st === 3 ? "Três estrelas: todos os " + p.ne + " exercícios feitos." : p.st ? estrelas(p.st) + " Próxima estrela com " + (p.st === 1 ? Math.ceil(p.ne * 0.8) : p.ne) + " exercícios. Você fez " + p.fe + "." : "A fase tem " + p.ne + " exercícios. Fazer mais do que o mínimo vale estrelas extras.";
+      if (px) o.ac = { href: ur(px.i, px.q), k: (p.ok ? "Fase vencida · buscar mais estrelas" : "Próximo passo") + " · " + (px.q === "ler" ? "ler a aula" : "fazer os exercícios"), t: px.t, at: "data-au" };
+      o.lt = "Aulas desta fase (" + p.na + ")"; o.lista = p.aulas.map(function (x, k) { var ok = x.lida && x.f === x.n, at = px && px.i === x.i;
+        return '<li class="' + (ok ? "jp-fez" : "") + (at ? " jp-vez" : "") + '"><a data-au href="' + ur(x.i, x.lida && x.f < x.n ? "exr" : "") + '"><span class="jp-ck">' + (ok ? CK : k + 1) + '</span><span class="jp-at">' + esc(x.t) + "</span><small>" + (x.lida ? "lida" : "ler") + (x.n ? " · " + x.f + "/" + x.n : "") + "</small></a></li>"; }).join("");
+    }
+    return o;
+  }
   function painel(main, P, ci, g, aberto) {
-    var c = P.cont[ci], p = g.ps[ci], el = main.querySelector(".jp-pain"), o = est();
-    var guia = c.ab[0][0], jogo = null; for (var a = 0; a < ARC.length; a++) if (ARC[a][1].test(p.t || "")) { jogo = ARC[a][0]; break; }
-    var lib = aberto(ci);
+    var c = P.cont[ci], p = g.ps[ci], el = main.querySelector(".jp-pain"), o = est(), CK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', seta = '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
+    var guia = c.ab[0][0] === "nar" || c.ab[0][0] === "ban" ? c.ab[1][0] : c.ab[0][0], jogo = null; if (!p.arc && !p.met) for (var a = 0; a < ARC.length; a++) if (ARC[a][1].test(p.t || "")) { jogo = ARC[a][0]; break; }
+    var lib = aberto(ci), m = missao(P, ci, c, p), premio = "40 fótons e 20 de luz" + (ci + 1 === Math.ceil(g.n / 2) ? " + baú do meio do caminho" : ci + 1 === g.n ? " + " + esc(P.cr) : "");
     el.className = "jp-pain on" + (c.x > 56 ? " esq" : "");
-    el.innerHTML = '<button class="jp-x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="jp-ct"><div class="jp-top"><img class="jp-gu" alt="" src="' + retrato(guia, "fala") + '"><div><p class="jg-k">Fase ' + (ci + 1) + " de " + P.cont.length + (p.ok ? " · vencida" : lib ? "" : " · bloqueada") + "</p><h2>" + esc(c.n) + '</h2><p class="jp-di">' + esc(p.t || "") + "</p></div></div>"
-      + (lib ? "" : '<p class="jp-tr">Vença a fase anterior, <b>' + esc(P.cont[ci - 1].n) + "</b>, para liberar esta." + (p.arc ? "" : " As aulas continuam abertas em Conteúdos.") + "</p>")
-      + '<p class="jp-rc"><i></i>' + (p.ok ? "Recompensa recebida: 40 fótons e 20 de luz" : "Recompensa: <b>40 fótons</b> e <b>20 de luz</b>" + (ci + 1 === Math.ceil(g.n / 2) ? " · abre o <b>baú do meio do caminho</b>" : ci + 1 === g.n ? " · recupera o <b>" + esc(P.cr) + "</b>" : "")) + "</p>"
-      + (p.arc ? painelArc(P, ci, c, p, o, lib) : painelAula(P, ci, c, p, o, lib, jogo));
+    el.innerHTML = '<button class="jp-x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="jp-ct jp-mis">'
+      + '<div class="jp-top"><img class="jp-gu" alt="" src="' + retrato(guia, "fala") + '"><div><p class="jg-k">Fase ' + (ci + 1) + " de " + P.cont.length + "</p><h2>" + esc(c.n) + '</h2><p class="jp-di">' + esc((p.t || "").split(" · ")[0]) + "</p></div></div>"
+      + (p.ok ? '<p class="jm-sel ok">' + CK + "Fase vencida</p>" : lib ? "" : '<p class="jm-sel fe"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Bloqueada: vença antes <b>' + esc(P.cont[ci - 1].n) + "</b></p>")
+      + '<p class="jm-k">Para vencer a fase</p><ol class="jm-o">' + m.objs.map(function (x, k) { var ok = x.a >= x.b; return '<li class="' + (ok ? "ok" : "") + '"><span class="jm-n">' + (ok ? CK : k + 1) + '</span><span class="jm-t">' + x.t + "</span><b>" + x.a + "/" + x.b + '</b><i class="jp-bar"><i style="width:' + (x.b ? Math.min(100, x.a / x.b * 100) : 100).toFixed(0) + '%"></i></i></li>'; }).join("") + "</ol>"
+      + (m.nota ? '<p class="jm-nt">' + m.nota + "</p>" : "")
+      + (lib && m.ac ? '<a class="jm-ac" ' + (m.ac.at || "") + ' href="' + m.ac.href + '"><span><small>' + m.ac.k + "</small><b>" + esc(m.ac.t) + "</b></span>" + seta + "</a>" : "")
+      + '<p class="jm-rc"><i></i>' + (p.ok ? "Você recebeu " : "Ao vencer você ganha ") + premio + "</p>"
+      + (m.lista ? '<details class="jm-d"><summary>' + m.lt + seta + '</summary><ol class="jp-au">' + m.lista + "</ol></details>" : "")
+      + '<p class="jm-ls"><button type="button" data-ab>' + (o["ab:" + P.id + ":" + ci] ? "Rever a cena da fase" : "Ver a cena da fase") + "</button>" + (jogo ? '<a href="' + R + "arcade/#" + jogo + '">Treinar no Arcade: ' + JOGO_N[jogo] + "</a>" : "") + "</p></div>";
     el.querySelector(".jp-x").onclick = function () { el.className = "jp-pain"; el.innerHTML = ""; main.querySelectorAll(".jp-no.sel").forEach(function (x) { x.classList.remove("sel"); }); };
     el.querySelectorAll("[data-au]").forEach(function (x) { x.onclick = function () { try { sessionStorage.setItem("pt_camp", JSON.stringify({ c: c.c, pl: P.n, fase: c.n, k: ci + 1, n: P.cont.length, cor: P.cor, url: R + "jornada/#" + P.id + "/" + (ci + 1), aulas: p.aulas.map(function (y) { return y.i; }) })); } catch (e) {} }; });
     el.querySelectorAll("[data-arc]").forEach(function (x) { x.onclick = function () { abreJogo(c.j); }; });
@@ -569,7 +731,7 @@
     var h = location.hash.replace(/^#/, "").split("/"), P = null;
     for (var i = 0; i < PLANETAS.length; i++) if (PLANETAS[i].id === h[0]) P = PLANETAS[i];
     window.scrollTo(0, 0);
-    if (P) planeta(main, P, h[1] ? +h[1] - 1 : null); else galaxia(main, h[0] === "c2" ? 2 : 1);
+    if (P) planeta(main, P, h[1] ? +h[1] - 1 : null); else galaxia(main, h[0] === "c3" ? 3 : h[0] === "c2" ? 2 : 1);
   }
   window.PT_JORNADA = function (main, raiz, api) {
     R = raiz; A = api; IMG = R + "personagens/jornada/";

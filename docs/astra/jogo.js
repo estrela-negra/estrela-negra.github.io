@@ -366,6 +366,7 @@
     { id: "t-j-abaco", c: "tit", n: "Contador de Ábaco", req: { jor: "abaco" }, ex: 1 }, { id: "t-j-inercia", c: "tit", n: "Domador do g", req: { jor: "inercia" }, ex: 1 }, { id: "t-j-parabola", c: "tit", n: "Guardião do π", req: { jor: "parabola" }, ex: 1 },
     { id: "t-j-limes", c: "tit", n: "No limite do e", req: { jor: "limes" }, ex: 1 }, { id: "t-j-quanta", c: "tit", n: "Em dois lugares ao mesmo tempo", req: { jor: "quanta" }, ex: 1 }, { id: "t-j-horizonte", c: "tit", n: "Quase tão rápido quanto c", req: { jor: "horizonte" }, ex: 1 },
     { id: "t-j-troco", c: "tit", n: "Mão boa de conta", req: { jor: "troco" }, ex: 1 }, { id: "t-j-curvatura", c: "tit", n: "Leitor de curvas", req: { jor: "curvatura" }, ex: 1 }, { id: "t-j-impulso", c: "tit", n: "Artilheiro orbital", req: { jor: "impulso" }, ex: 1 }, { id: "t-j-faisca", c: "tit", n: "Acendedor de planetas", req: { jor: "faisca" }, ex: 1 },
+    { id: "t-j-lembrete", c: "tit", n: "Memória de elefante estelar", req: { jor: "lembrete" }, ex: 1 }, { id: "t-j-rascunho", c: "tit", n: "Pensa no rascunho", req: { jor: "rascunho" }, ex: 1 }, { id: "t-j-ponteiro", c: "tit", n: "Dono do relógio", req: { jor: "ponteiro" }, ex: 1 }, { id: "t-j-gabinete", c: "tit", n: "Aprovado pela Banca", req: { jor: "gabinete" }, ex: 1 },
     { id: "t-j-10", c: "tit", n: "Tripulante de campanha", req: { jorf: 10 }, ex: 1 }, { id: "t-j-25", c: "tit", n: "Cartógrafo de continentes", req: { jorf: 25 }, ex: 1 }, { id: "t-j-42", c: "tit", n: "Sabe onde está a toalha", req: { jorf: 42 }, ex: 1 }, { id: "t-c-hist", c: "tit", n: "Salvou o universo estudando", req: { col: "hist" }, ex: 1 },
     { id: "t-nivel", c: "tit", n: "Título do nível", p: 0 }, { id: "t-pega", c: "tit", n: "Caçador de pegadinhas", p: 250 }, { id: "t-calc", c: "tit", n: "Calculista de bordo", p: 250 },
     { id: "t-carto", c: "tit", n: "Cartógrafo do céu", p: 250 }, { id: "t-noct", c: "tit", n: "Notívago", req: { noites: 7 }, ex: 1 }, { id: "t-semana", c: "tit", n: "Tripulante da semana", req: { sem: 1 }, ex: 1 },
@@ -419,7 +420,7 @@
   }
   function reqOk(i) { var r = i.req; if (!r) return true; return (!r.lv || nivel(D.luz) >= r.lv) && (!r.noites || (D.noites || 0) >= r.noites) && (!r.sem || ((J().mis || {}).semOk || 0) >= r.sem) && (!r.jor || !!jorEst()["fim:" + r.jor]) && (!r.jorf || jorFases() >= r.jorf) && reqV35(r); }
   // V50: progresso do Modo História (cristais e fases vencidas) como condição de item
-  var JORN = { abaco: "Ábaco", inercia: "Inércia", parabola: "Parábola Prime", limes: "Limes", quanta: "Quanta", horizonte: "Horizonte", troco: "Troco", curvatura: "Curvatura", impulso: "Impulso", faisca: "Faísca" };
+  var JORN = { abaco: "Ábaco", inercia: "Inércia", parabola: "Parábola Prime", limes: "Limes", quanta: "Quanta", horizonte: "Horizonte", troco: "Troco", curvatura: "Curvatura", impulso: "Impulso", faisca: "Faísca", lembrete: "Lembrete", rascunho: "Rascunho", ponteiro: "Ponteiro", gabinete: "Gabinete" };
   function jorEst() { var o = {}; try { o = JSON.parse(localStorage.getItem("pt_jor") || "{}") || {}; } catch (e) {} var j = J().jor || {}; for (var k in j) o[k] = o[k] || j[k]; return o; }
   function jorFases() { var o = jorEst(), n = 0; for (var k in o) if (k.indexOf("fe:") === 0) n++; return n; }
   function reqV35(r) {
