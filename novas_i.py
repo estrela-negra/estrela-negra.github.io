@@ -85,17 +85,17 @@ def _pt_marca(c, n):
     """Marcação do vídeo de cada aula, para casar com o arquivo gravado: FIS-M2-A05 = Física, disciplina 2, aula 5 do curso."""
     return "%s-M%d-A%02d" % (PT_CURSOS[c]["sigla"], PT_CURSOS[c]["aulas"][n - 1][2] + 1, n)
 
-_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "jogo.css", "jogo.js", "escola.css", "escola.js", "cursos.py"] + sorted("sims/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/sims/*.js")) + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")) + sorted("marca/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/marca/*.svg")))).hexdigest()[:8]  # quebra o cache a cada mudança
+_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "jogo.css", "jogo.js", "escola.css", "escola.js", "arcade.js", "cursos.py"] + sorted("sims/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/sims/*.js")) + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")) + sorted("marca/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/marca/*.svg")))).hexdigest()[:8]  # quebra o cache a cada mudança
 _PT_ICO = {  # ícones de traço (24 × 24)
     "inicio": "M4 11l8-7 8 7v9h-5v-6H9v6H4z", "ranking": "M8 21h8M12 17v4M6 4h12v4a6 6 0 0 1-12 0zM6 6H3a3 3 0 0 0 3 4M18 6h3a3 3 0 0 1-3 4",
     "conquistas": "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z", "plano": "M4 5h16v15H4zM4 9h16M9 3v4M15 3v4", "vestibulares": "M3 9l9-5 9 5-9 5zM7 11.2V16c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.8M21 9v6",
     "disciplinas": "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4", "questoes": "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z",
-    "flashcards": "M3 7h13v13H3zM8 4h13v13", "exercicios": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 16.5h7M16.5 13v7", "laboratorio": "M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10", "bibliografia": "M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.8-1 3.2 15.4-3.8.9z", "cursos": "M3 7h18l-2 13H5zM8 7a4 4 0 0 1 8 0",
+    "flashcards": "M3 7h13v13H3zM8 4h13v13", "exercicios": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 16.5h7M16.5 13v7", "arcade": "M6 9h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 16h-4l-1 .6A4 4 0 0 1 2 14v-1a4 4 0 0 1 4-4zM7 11.5v3M5.5 13h3M16 12.5h.01M18 14.5h.01", "laboratorio": "M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10", "bibliografia": "M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.8-1 3.2 15.4-3.8.9z", "cursos": "M3 7h18l-2 13H5zM8 7a4 4 0 0 1 8 0",
     "trilhas": "M5 18l5-7 4 4 5-9M5 18h.01M10 11h.01M14 15h.01M19 6h.01", "desempenho": "M4 20V10M10 20V4M16 20v-7M22 20H2",
     "glossario": "M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM18 20h2V8M8 9h6M8 13h4", "acesso": "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"}  # 16/12: Fórmulas e conceitos
 _PT_NAV = (("Início", (("inicio", "", "Resumo"), ("desempenho", "desempenho/", "Meu desempenho"), ("ranking", "ranking/", "Ranking"), ("conquistas", "conquistas/", "Conquistas"))),
            ("Estudo", (("disciplinas", "disciplinas/", "Conteúdos de apoio"), ("exercicios", "exercicios/", "Exercícios"), ("questoes", "questoes/", "Simulados"), ("trilhas", "trilhas/", "Trilhas"), ("plano", "plano/", "Plano de estudos"), ("vestibulares", "vestibulares/", "Vestibulares"),
-                       ("flashcards", "flashcards/", "Flashcards"), ("laboratorio", "laboratorio/", "Laboratório"), ("glossario", "glossario/", "Fórmulas e conceitos"), ("bibliografia", "bibliografia/", "Bibliografia"))),
+                       ("flashcards", "flashcards/", "Flashcards"), ("laboratorio", "laboratorio/", "Laboratório"), ("arcade", "arcade/", "Arcade"), ("glossario", "glossario/", "Fórmulas e conceitos"), ("bibliografia", "bibliografia/", "Bibliografia"))),
            ("Loja", (("cursos", "cursos/", "Cursos"), ("acesso", "acesso/", "Planos e acesso"))))  # 19/12 (V25): página de login + planos
 
 # 17/12 (Bruno): logo oficial da Astra = ASTRA LOGO.ai (Desktop), extraído sem alterar o desenho para plataforma_teste/marca/.
@@ -246,7 +246,7 @@ def _pt_formulario(m, c, ini):
 def plataforma_teste():
     if os.path.isdir(PT_DIR): shutil.rmtree(PT_DIR)  # a pasta é só desta parte; limpa páginas de estruturas antigas
     os.makedirs(PT_DIR)
-    for f in ("pt.css", "pt.js", "jogo.css", "jogo.js", "escola.css", "escola.js"): shutil.copy(AQUI + "/plataforma_teste/" + f, PT_DIR + f)
+    for f in ("pt.css", "pt.js", "jogo.css", "jogo.js", "escola.css", "escola.js", "arcade.js"): shutil.copy(AQUI + "/plataforma_teste/" + f, PT_DIR + f)
     shutil.copytree(AQUI + "/plataforma_teste/personagens", PT_DIR + "personagens")  # 16/12: camada de jogo (tripulantes) e chave gamificado/clássico
     os.makedirs(PT_DIR + "katex/fonts")  # KaTeX servido daqui (só woff2), sem depender de CDN
     shutil.copy(_KATEX + "katex.min.css", PT_DIR + "katex/katex.min.css")
@@ -278,6 +278,7 @@ def plataforma_teste():
     grava("bibliografia/", _pt_pagina("bibliografia", "../", "../../", "Bibliografia", "bibliografia"))
     shutil.copytree(AQUI + "/plataforma_teste/sims", PT_DIR + "sims")  # 10/12: simuladores próprios (Laboratório)
     grava("laboratorio/", _pt_pagina("laboratorio", "../", "../../", "Laboratório", "laboratorio"))
+    grava("arcade/", _pt_pagina("arcade", "../", "../../", "Arcade", "arcade"))  # 22/12 (V46): jogos de matemática e física em fases
     grava("conquistas/", _pt_pagina("conquistas", "../", "../../", "Conquistas", "conquistas"))
     grava("glossario/", _pt_pagina("glossario", "../", "../../", "Fórmulas e conceitos", "glossario"))  # 16/12: glossário com os cards das aulas
     grava("certificado/", _pt_pagina("certificado", "../", "../../", "Certificado", "conquistas"))  # 16/12: certificado de disciplina (imprimir/PDF)

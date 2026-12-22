@@ -1366,7 +1366,7 @@
       : "";  // 19/12 (V25): o aviso "Videoaula em gravação" virou um selo na faixa da aula (menos caixas antes do conteúdo)
     main.innerHTML = h;
     var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
-    extrasAula(); labNaAula(a[0]);
+    extrasAula(); labNaAula(a[0]); arcNaAula(a[0] + " " + m.t);
     main.insertAdjacentHTML("beforeend", '<div class="pt-acoes aula-acoes">' + (ok ? '<span class="bt feito">✓ Conteúdo concluído · +' + LUZ_AULA + " de luz</span>" : '<button class="bt" data-concluir>Marcar como concluído · +' + LUZ_AULA + " de luz</button>") + "</div>"
       + '<nav class="aula-nav" aria-label="Outros conteúdos">' + (ia ? '<a class="ant" href="' + aulaUrl(AC, ia) + '"><small>← Anterior</small><b>' + esc(x.aulas[ia - 1][0]) + "</b></a>" : "<span></span>")
       + (ip ? '<a class="prx" href="' + aulaUrl(AC, ip) + '"><small>Próximo →</small><b>' + esc(x.aulas[ip - 1][0]) + "</b></a>" : "") + "</nav>");
@@ -1556,6 +1556,23 @@
     var mat = main.querySelector(".materia"), ref = mat && (mat.querySelector(".box.fx") || mat.querySelector(".box.ex") || mat.querySelector(".refs"));
     if (ref) ref.insertAdjacentHTML("beforebegin", h + "</section>"); else main.insertAdjacentHTML("beforeend", h + "</section>");
     montaSims(main);
+  }
+  // ---------- Arcade (V46, 22/12): jogos com fases; o arcade.js só carrega na página do Arcade
+  var ARC_TEMA = [["balanca", /equa[çc]|[áa]lgebra|inc[óo]gnita|1º grau|primeiro grau/i, "Isole o x numa balança que nunca sai do equilíbrio."], ["grafico", /cinem[áa]tica|movimento uniforme|velocidade|acelera|MRU|MRUV|gr[áa]fico/i, "Programe um carrinho para refazer gráficos de posição por tempo."],
+    ["canhao", /lan[çc]amento|proj[ée]til|obl[íi]quo|queda livre|gravidade/i, "Acerte alvos com ângulo e velocidade, na Terra, na Lua e em Marte."], ["raio", /[óo]ptica|reflex|espelho|luz/i, "Leve o laser aos alvos com espelhos planos."],
+    ["alvo", /opera[çc]|express[õo]|n[úu]meros (naturais|inteiros)|potencia|m[úu]ltiplos|fra[çc]/i, "Chegue no número-alvo combinando + − × ÷."], ["equacao", /ordem das opera|express[õo]es num|aritm/i, "Descubra a conta secreta em 6 palpites."]];
+  function arcNaAula(t) {
+    var js = ARC_TEMA.filter(function (x) { return x[1].test(t); }).slice(0, 2); if (!js.length) return;
+    var h = '<section class="arc-aula"><span class="rot">Arcade</span><h2>Treine jogando</h2><div class="arc-aula-g">' + js.map(function (x) { return '<a class="arc-aula-c" href="' + R + "arcade/#" + x[0] + '"><b>' + ({ balanca: "Balança", grafico: "Gráfico vivo", canhao: "Canhão", raio: "Raio", alvo: "Alvo", equacao: "Conta secreta" })[x[0]] + "</b><span>" + x[2] + "</span><em>10 fases →</em></a>"; }).join("") + "</div></section>";
+    var mat = main.querySelector(".materia"), ref = mat && mat.querySelector(".refs");
+    if (ref) ref.insertAdjacentHTML("beforebegin", h); else main.insertAdjacentHTML("beforeend", h);
+  }
+  function arcade() {
+    trilha([["Início", R], ["Estudo"], ["Arcade"]]);
+    main.innerHTML = '<div class="sk"><i></i><i></i><i></i></div>';
+    var v = ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1] || "", sc = document.createElement("script");
+    sc.src = R + "arcade.js?" + v; sc.onload = function () { window.PT_ARCADE(main, R); }; sc.onerror = function () { main.innerHTML = '<p class="vazio">Não deu para abrir o Arcade agora. Recarregue a página.</p>'; };
+    document.head.appendChild(sc);
   }
   // 08/12: sumário da aula (com a seção atual acesa), barra de leitura e atalhos ← →
   var TOC_OK = false;
@@ -2408,7 +2425,7 @@
     if (PG === "aula") grid.classList.remove("so");
     ajustaAstro();
     if ((PG === "aula" || PG === "disciplina") && B.getAttribute("data-curso") === "observacao" && !temAstro()) { grid.classList.add("so"); lado.innerHTML = ""; astroVenda(); navCelular(); return; }
-    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, vestibulares: vestibulares, trilhas: trilhas, desempenho: desempenho, questoes: questoes, exercicios: exercicios, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, laboratorio: laboratorio, conquistas: conquistas, glossario: glossario, certificado: certificado, formulario: formulario }[PG] || inicio)();
+    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, vestibulares: vestibulares, trilhas: trilhas, desempenho: desempenho, questoes: questoes, exercicios: exercicios, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, laboratorio: laboratorio, arcade: arcade, conquistas: conquistas, glossario: glossario, certificado: certificado, formulario: formulario }[PG] || inicio)();
     navCelular();
   }
 

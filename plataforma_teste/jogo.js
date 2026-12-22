@@ -1137,7 +1137,7 @@
 
   // ---------- títulos de tela no estilo de jogo (ícone + rótulo pequeno + nome)
   function cabecalhos() {
-    var nomes = { inicio: ["Terminal", "Resumo"], formulario: ["Arquivo", "Formulário"], trilhas: ["Caminhos prontos", "Trilhas"], plano: ["Missões", "Plano de estudos"], ranking: ["Classificação", "Ranking"], conquistas: ["Registro", "Conquistas"], disciplinas: [document.body.classList.contains("sem-astro") ? "Educação Básica · Graduação" : "Educação Básica · Graduação · Astronomia", "Conteúdos"], exercicios: ["Treino por assunto", "Exercícios"], desempenho: ["Terminal", "Desempenho"], questoes: ["Treino", "Simulados"], flashcards: ["Treino", "Flashcards"], laboratorio: ["Simulação", "Laboratório"], glossario: ["Banco de dados", "Fórmulas"], bibliografia: ["Banco de dados", "Bibliografia"] };
+    var nomes = { inicio: ["Terminal", "Resumo"], formulario: ["Arquivo", "Formulário"], arcade: ["Fliperama de bordo", "Arcade"], trilhas: ["Caminhos prontos", "Trilhas"], plano: ["Missões", "Plano de estudos"], ranking: ["Classificação", "Ranking"], conquistas: ["Registro", "Conquistas"], disciplinas: [document.body.classList.contains("sem-astro") ? "Educação Básica · Graduação" : "Educação Básica · Graduação · Astronomia", "Conteúdos"], exercicios: ["Treino por assunto", "Exercícios"], desempenho: ["Terminal", "Desempenho"], questoes: ["Treino", "Simulados"], flashcards: ["Treino", "Flashcards"], laboratorio: ["Simulação", "Laboratório"], glossario: ["Banco de dados", "Fórmulas"], bibliografia: ["Banco de dados", "Bibliografia"] };
     var n = nomes[PG]; if (!n || document.querySelector(".j-tela")) return;
     var m = document.getElementById("pt"); if (!m) return;
     m.insertAdjacentHTML("beforebegin", '<div class="j-tela"><span class="j-logo"></span><div><small>' + n[0] + "</small><b>" + n[1] + "</b></div>" + (eu() ? '<button class="j-mini" data-jtroca title="Seu tripulante"><img src="' + IMG + eu().id + '_r.webp" alt=""></button>' : "") + "</div>");
@@ -1255,7 +1255,8 @@
   function aulaFinal(slug) { var x = MODS[slug]; return x ? x.m.ini + x.m.n - 1 : 0; }
   function temRel(slug) { if (vip()) return true; var x = MODS[slug]; return !!x && feitaK(x.c, aulaFinal(slug)); }
   function iniciada(slug) { var x = MODS[slug]; if (!x) return false; for (var i = x.m.ini; i < x.m.ini + x.m.n; i++) if (feitaK(x.c, i)) return true; return false; }
-  function aberta(slug) { if (vip() || !MODS[slug]) return true; return iniciada(slug) || (PRE[slug] || []).every(temRel); }
+  function aberta(slug) { if (vip() || !MODS[slug]) return true; return iniciada(slug) || !!(J().abreD || {})[slug] || (PRE[slug] || []).every(temRel); }
+  function custoAbrir(s) { return (PRE[s] || []).filter(function (q) { return !temRel(q); }).length * 150; }  // V46: cada relíquia que falta = 150 fótons
   function prof(slug) { var p = PRE[slug] || []; return p.length ? 1 + Math.max.apply(null, p.map(prof)) : 0; }
   function rRel(slug) { var d = prof(slug); return d >= 3 ? 5 : d >= 1 ? 4 : 3; }
   function liberaQuem(slug) { return Object.keys(PRE).filter(function (k) { return PRE[k].indexOf(slug) >= 0; }); }
@@ -1322,9 +1323,11 @@
           + (ok ? "" : '<a class="jtr-ir" href="' + R + "aula/" + x.c + "/" + fin + '/">Ir para o conteúdo final</a> <a class="jtr-ir sec" href="' + R + "disciplinas/" + q + '/">Ver disciplina</a>') + "</div></div>";
       }).join("") + "</div>"
       + (p ? '<p class="jtr-fala"><b>' + esc(p.n) + "</b> “Essa aqui depende da anterior. Fecha a outra primeiro que a gente chega com a base pronta.”</p>" : "")
+      + '<div class="jtr-pago"><div><b>Ou abra agora com fótons</b><small>' + custoAbrir(s) + " fótons · você tem " + poeira() + ". Fótons saem de missões, do laço diário e das estrelas do Arcade.</small></div>" + '<button class="j-bt sec" data-jabre="' + s + '"' + (poeira() < custoAbrir(s) ? " disabled" : "") + ">Abrir por " + custoAbrir(s) + " fótons</button></div>"
       + (fixa ? '<a class="j-bt" href="' + R + 'disciplinas/">Voltar para as disciplinas</a>' : '<button class="j-bt" data-jinv>Abrir o inventário</button>') + "</div></div>";
     document.body.appendChild(o); document.body.classList.add("j-trava");
     o.addEventListener("click", function (e) { if (e.target.closest("[data-jx]") || (!fixa && e.target === o)) { o.remove(); document.body.classList.remove("j-trava"); } });
+    o.addEventListener("click", function (e) { var b = e.target.closest("[data-jabre]"); if (!b) return; var c = custoAbrir(s), j = J(); if (poeira() < c) return; j.gasto = (j.gasto || 0) + c; j.abreD = j.abreD || {}; j.abreD[s] = 1; salvaJ(j); o.remove(); document.body.classList.remove("j-trava"); travas(); obtidos([{ img: "foton", r: 3, q: null, n: c + " fótons usados" }], "Disciplina aberta", nomeDisc(s) + " está liberada. Bons estudos."); if (fixa) setTimeout(function () { location.reload(); }, 1600); });
   }
   function guardaPagina() {
     if (vip()) return;
