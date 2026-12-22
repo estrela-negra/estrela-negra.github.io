@@ -5161,8 +5161,80 @@ html body #pt .jf-jogar small,html body .jf-jogar small{font:600 10px "JetBrains
 @media (max-width:900px){.jf-jogar{height:76px;margin:20px 0 18px;padding:0 20px 0 12px;gap:12px}.jf-jogar i{width:52px;height:52px}.jf-jogar b{font-size:28px}html body .jf-jogar small{font-size:9px;letter-spacing:.1em}.jf-jogar small u{display:none}}
 @media (max-width:860px){.jn-cx{padding:16px 18px 12px}.jn-rt{width:40px;height:40px}.jn-nm{font-size:17px}html body .jn .jn-pp{display:block;font-size:9px}html body .jn .jn-tx{font-size:16.5px;min-height:6em}.jn-pg i{height:3px}.jn-dica{padding:0 12px}.jn-cx.q-ent .jn-selo{top:12px;right:12px;bottom:auto;width:58px;height:58px;font-size:7px;opacity:.55}.jn-cx:before{left:50%!important;right:auto!important;margin-left:-15px}}
 @media (prefers-reduced-motion:reduce){.jf-jogar,.jf-jogar:after,.jn-ab,.jn-ab b{animation:none!important}.jn-ab{display:none}}
-@container (max-width:900px){.jg .jg-tela .jg-d{display:none}}
-@container (max-width:700px){.jg-tela{aspect-ratio:auto;padding:22px 14px 20px;display:grid;grid-template-columns:1fr 1fr;gap:26px 8px}.jg-cab{position:relative;padding:0 4px;gap:14px}.jg .jg-tela h1{font-size:25px}.jg .jg-tela .jg-d{display:block;font-size:13.5px}.jg-rota{display:none}.jg-veu{background:rgba(7,5,14,.5)}
-.jg-pl{position:relative;left:auto!important;top:auto!important;width:auto;margin:0}.jg-cab,.jg-ac{grid-column:1/-1}.jg-img{width:50%}.jg-rot{margin-top:10px;white-space:normal}.jg-rot b{font-size:16px}.jg-rot em{font-size:11px}.jg-ac{position:relative;left:auto;bottom:auto;padding:0 4px}}
-@container (max-width:760px){.jp-tela{display:flex;flex-direction:column}.jp-hud{position:relative;order:-1;flex-wrap:wrap;padding:16px 14px 14px;gap:10px}.jp .jp-tit h1{font-size:24px}.jp-hud .jv-es{width:44px;height:44px}.jp-pg{width:100%}.jp-mapa{min-width:780px}.jp-nm{font-size:11px}.jv-veu{background:none}
-.jp-ac{position:relative;left:auto;bottom:auto;padding:14px}.jp-pain.on,.jp-pain.on.esq{position:relative;inset:auto;width:auto;margin:0 10px 12px;animation:none}}
+/* V51 (22/12): Modo História com faixa de cabeçalho sólida; o mapa fica limpo, só com os marcadores */
+.jg-tela,.jp-tela{display:flex;flex-direction:column;aspect-ratio:auto}
+html body #pt .jg-cab,html body #pt .jp-hud{position:relative;inset:auto;display:flex;align-items:center;justify-content:space-between;gap:36px;padding:26px 30px;background:#14121A;border-bottom:1px solid rgba(255,255,255,.08);pointer-events:auto}
+.jg-mapa{position:relative;aspect-ratio:16/9;overflow:hidden}.jp-palco{position:relative}
+.jv-veu{display:none}
+.jg-tx{flex:1;min-width:0}.jp-id{flex:1;min-width:0;display:flex;align-items:center;gap:14px}
+html body #pt .jg-tela h1,html body #pt .jp-tela .jp-tit h1{margin:0;font-size:clamp(24px,3cqw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.08}
+html body #pt .jg-tela .jg-k,html body #pt .jp-tela .jg-k{margin:0 0 6px;font:600 10.5px "JetBrains Mono",monospace;letter-spacing:.14em;color:#C9B5FF}
+html body #pt .jg-tela .jg-d{margin:10px 0 0;max-width:440px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.64)}
+.jh-lado{flex:none;width:min(340px,40%);display:flex;flex-direction:column;gap:14px}
+.jh-pg>span:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.jh-pg b{font-size:14px;font-weight:600;color:#fff}.jh-pg em{font:500 11px "JetBrains Mono",monospace;font-style:normal;color:rgba(255,255,255,.6);white-space:nowrap}
+.jh-pg .jp-bar{height:4px;margin-top:9px;background:rgba(255,255,255,.14)}
+.jh-ac{display:flex;flex-direction:column;gap:8px}
+html body #pt .jp-cta{display:grid;grid-template-columns:minmax(0,1fr) 20px;column-gap:14px;align-items:center;width:100%;min-height:56px;padding:8px 20px 9px 24px;border-radius:999px;border:0;background:#8762F3;color:#fff;text-decoration:none;box-shadow:none;transition:background .2s,transform .25s cubic-bezier(.2,.7,.3,1)}
+html body #pt .jp-cta:hover{background:#9877F5;transform:translateY(-1px)}
+html body #pt .jp-cta small{font:600 9.5px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.74)}
+html body #pt .jp-cta b{font-size:15px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jp-cta svg{stroke:#fff}
+.jh-ls{display:flex;justify-content:center;gap:22px}
+.jh-ln{background:none;border:0;padding:2px 0;cursor:pointer;font:500 12.5px "Space Grotesk",sans-serif;color:rgba(255,255,255,.66);text-decoration:underline;text-decoration-color:rgba(255,255,255,.24);text-underline-offset:4px;transition:color .2s}
+.jh-ln:hover{color:#fff;text-decoration-color:#fff}
+/* rótulo dos planetas: nome e fases, numa etiqueta só */
+html body #pt .jg-rot{margin-top:1.1cqw;gap:1px;padding:6px 13px 7px;border-radius:12px;background:rgba(20,18,26,.86);box-shadow:0 0 0 1px rgba(255,255,255,.1);text-shadow:none}
+.jg-rot b{margin:0;font-size:clamp(12.5px,1.4cqw,15px);font-weight:600;letter-spacing:0}.jg-rot i{margin:0;font:500 10px "JetBrains Mono",monospace;color:rgba(255,255,255,.62)}
+.jg-pl:hover .jg-rot{box-shadow:0 0 0 1px #8762F3}.jg-pl.feito .jg-rot{box-shadow:0 0 0 1px var(--jo)}
+/* marcadores do mapa: o nome só aparece na fase atual, na escolhida e ao passar o cursor */
+.jp-no{transform:translate(-50%,-50%);display:block}.jp-no:hover,.jp-no:focus-visible{z-index:4}.jp-no.at{z-index:2}.jp-no.sel{z-index:3}
+.jp-md{width:34px;height:34px;font-size:13px}
+.jp-no.fe .jp-md{width:24px;height:24px;border-width:1.5px;background:rgba(20,18,26,.8)}.jp-no.fe .jp-md svg{width:11px;height:11px}
+.jp-nm{position:absolute;left:50%;top:calc(100% + 7px);transform:translate(-50%,-3px);opacity:0;pointer-events:none;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;padding:5px 12px 6px;border-radius:999px;background:#14121A;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 8px 18px -8px rgba(9,6,20,.8);transition:opacity .2s,transform .2s}
+.jp-no.at .jp-nm,.jp-no.sel .jp-nm,.jp-no:hover .jp-nm,.jp-no:focus-visible .jp-nm{opacity:1;transform:translate(-50%,0)}
+.jp-no.fe .jp-nm{color:#fff}
+/* V52 (22/12): página do Modo História mais enxuta: recompensas numa faixa só, fases em lista */
+.pt-grid:has(#pt>.jg,#pt>.jp)>.j-tela{display:none}
+.jw{font-family:"Space Grotesk",sans-serif}
+html body #pt .jw-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1.5fr;border-radius:18px;background:var(--ax-pan,#fff);box-shadow:0 0 0 1px var(--ax-fio,rgba(22,20,28,.08));overflow:hidden}
+html body #pt .jw-p{display:flex;align-items:center;gap:14px;margin:0;padding:18px 20px;min-width:0;border-left:1px solid var(--ax-fio,rgba(22,20,28,.08))}html body #pt .jw-p:first-child{border-left:0}
+.jw-st{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 12px "JetBrains Mono",monospace;color:var(--ax-mu,rgba(22,20,28,.6));box-shadow:inset 0 0 0 1.5px var(--ax-fio,rgba(22,20,28,.16))}
+.jw-st svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.jw-p.at .jw-st{color:#8762F3;box-shadow:inset 0 0 0 1.5px #8762F3}.jw-p.ok .jw-st{background:#8762F3;color:#fff;box-shadow:none}
+.jw-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html body #pt .jw-tx small{font:600 10px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#8762F3}
+.jw-tx b{font-size:15.5px;font-weight:600;letter-spacing:-.01em;line-height:1.25;color:var(--ax-tx,#16141C)}.jw-tx em{font-style:normal;font-size:12.5px;line-height:1.4;color:var(--ax-mu,rgba(22,20,28,.62))}
+.jw-im{position:relative;flex:none;width:64px;height:80px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer;background:#14121A}
+.jw-im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s cubic-bezier(.2,.7,.3,1)}.jw-im:hover img{transform:scale(1.08)}
+.jw-im u{position:absolute;left:0;right:0;bottom:0;padding:12px 2px 5px;text-decoration:none;text-align:center;font:600 9.5px "Space Grotesk",sans-serif;color:#fff;background:linear-gradient(180deg,rgba(20,18,26,0),rgba(20,18,26,.9))}
+html body #pt .jfs{display:block;border-radius:18px;background:var(--ax-pan,#fff);box-shadow:0 0 0 1px var(--ax-fio,rgba(22,20,28,.08));overflow:hidden}
+html body #pt .jfs>li{margin:0;padding:0;border-top:1px solid var(--ax-fio,rgba(22,20,28,.08))}html body #pt .jfs>li:first-child{border-top:0}
+html body #pt .jf-c{display:grid;grid-template-columns:32px minmax(0,1fr) 230px 130px 18px;grid-template-rows:auto auto;column-gap:16px;row-gap:5px;align-items:center;width:100%;min-height:68px;padding:12px 20px;margin:0;border:0;border-radius:0;background:none;box-shadow:none;text-align:left;cursor:pointer;font-family:"Space Grotesk",sans-serif;color:var(--ax-tx,#16141C);opacity:1;transform:none;transition:background .2s}
+html body #pt .jf-c:hover{background:rgba(135,98,243,.07)}
+html body #pt .jf-c .jf-n{grid-row:1/3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 12.5px "JetBrains Mono",monospace;background:none;color:var(--ax-mu,rgba(22,20,28,.6));box-shadow:inset 0 0 0 1.5px var(--ax-fio,rgba(22,20,28,.16))}
+.jf-n svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html body #pt .jf-c.at .jf-n{background:#8762F3;color:#fff;box-shadow:none}html body #pt .jf-c.ok .jf-n{background:#E6C27A;color:#14121A;box-shadow:none}
+html body #pt .jf-c .jf-t{grid-row:1/3;min-width:0;display:flex;flex-direction:column;gap:1px}
+html body #pt .jf-t b{font-size:15px;font-weight:600;letter-spacing:-.01em}html body #pt .jf-t small{font-size:12.5px;color:var(--ax-mu,rgba(22,20,28,.62));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #pt .jf-c>i{grid-column:3;grid-row:1;margin:0;align-self:end;font:500 11px "JetBrains Mono",monospace;font-style:normal;color:var(--ax-mu,rgba(22,20,28,.62))}
+html body #pt .jf-c>.jp-bar{grid-column:3;grid-row:2;margin:0;align-self:start;height:4px;background:var(--ax-fio,rgba(22,20,28,.1))}
+html body #pt .jf-c>.jf-rc{grid-column:4;grid-row:1/3;margin:0;justify-self:end;white-space:nowrap;text-decoration:none;font:600 10.5px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#8762F3}
+.jf-sv{grid-column:5;grid-row:1/3;width:18px;height:18px;fill:none;stroke:var(--ax-mu,rgba(22,20,28,.4));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body #pt .jf-c.fe .jf-t b{color:var(--ax-mu,rgba(22,20,28,.6))}html body #pt .jf-c.fe>.jp-bar{visibility:hidden}html body #pt .jf-c.fe>i{grid-row:1/3;align-self:center}
+html body #pt .jf-c.ok>.jf-rc{color:var(--ax-mu,rgba(22,20,28,.6))}
+html body #pt .jc-cab{margin:36px 2px 14px}
+@container (max-width:860px){html body #pt .jw-g{grid-template-columns:1fr}html body #pt .jw-p{border-left:0;border-top:1px solid var(--ax-fio,rgba(22,20,28,.08))}html body #pt .jw-p:first-child{border-top:0}
+html body #pt .jf-c{grid-template-columns:32px minmax(0,1fr) 18px;column-gap:12px;padding:14px 16px}html body #pt .jf-c .jf-n,html body #pt .jf-c .jf-t{grid-row:1}html body #pt .jf-t small{white-space:normal}
+html body #pt .jf-c>i{grid-column:2;grid-row:2;align-self:center}html body #pt .jf-c.fe>i{grid-row:2}html body #pt .jf-c>.jp-bar{display:none}html body #pt .jf-c>.jf-rc{grid-column:2;grid-row:3;justify-self:start}html body #pt .jf-c>.jf-rc:empty{display:none}.jf-sv{grid-column:3;grid-row:1}}
+.jc-tx{padding:16px 18px 18px}.jc-tx b{font-size:20px}.jc-tx em{margin-top:2px;font-size:13px}
+.jc-pe{display:flex;align-items:center;gap:12px;margin-top:16px}html body #pt .jc-pe .jp-bar{flex:1;margin:0;height:4px}.jc-pe>i{flex:none;font:500 11px "JetBrains Mono",monospace;font-style:normal;color:var(--ax-mu,rgba(22,20,28,.62))}
+/* painel da fase: recompensa com respiro e botão principal em destaque */
+html body #pt .jp-rc{margin:0 0 12px}.jp-top{margin-bottom:18px}
+html body #pt .jp-bts{flex-direction:column;gap:8px}
+html body #pt .jp-bts .jg-bt{height:48px;justify-content:center;font-size:14px;background:#8762F3;border-color:#8762F3;color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body #pt .jp-bts .jg-bt:hover{background:#9877F5;border-color:#9877F5}
+html body #pt .jp-bts .jg-bt.lin{height:42px;background:transparent;border-color:rgba(255,255,255,.22);color:#fff;font-size:13px}html body #pt .jp-bts .jg-bt.lin:hover{background:rgba(255,255,255,.08)}
+@container (max-width:760px){html body #pt .jg-cab,html body #pt .jp-hud{flex-direction:column;align-items:stretch;gap:18px;padding:20px 16px}.jh-lado{width:100%}.jp-hud .jv-es{width:44px;height:44px}html body #pt .jg-tela .jg-d{font-size:13.5px}
+.jg-mapa{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:24px 8px;padding:26px 12px}.jg-mapa:after{content:"";position:absolute;inset:0;background:rgba(20,18,26,.55);pointer-events:none}
+.jg-pl{position:relative;z-index:1;left:auto!important;top:auto!important;width:auto;margin:0}.jg-img{width:48%}html body #pt .jg-rot{margin-top:12px}.jg-rot b{font-size:14.5px}
+.jp-mapa{min-width:780px}.jp-pain.on,.jp-pain.on.esq{position:relative;inset:auto;width:auto;margin:10px;animation:none}}
