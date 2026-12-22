@@ -237,8 +237,152 @@
           fe: [["capella", "comemora", "Cristal do c recuperado: 299 792 458 metros por segundo, exato por definição."], ["lyra", "comemora", "Todas as constantes estão no lugar. O universo continua complicado, e é por isso que ele é lindo."]] }
       ] }
   ];
+  // ---------- Capítulo 2: "O Barão do Gabarito" (22/12, V53). As fases são blocos de 5 desafios dos jogos do Arcade: { j: jogo, p: 0 ou 1 }
+  var PROLOGO2 = [
+    ["nar", "", "Nota da Enciclopédia de Bordo: saber a resposta e saber fazer são coisas diferentes. A galáxia inteira descobriu isso na mesma terça-feira, e foi uma terça-feira péssima."],
+    ["atlas", "fala", "Tripulação, chegaram quatro pedidos de socorro ao mesmo tempo. Todos dizem a mesma coisa: as máquinas pararam."],
+    ["bar", "", "Boa tarde, clientes! Aqui fala o Barão do Gabarito, presidente da Gabaritos S.A. Para que aprender, se eu vendo a resposta pronta? Letra C. De nada."],
+    ["spica", "estudo", "Ele espalhou folhas de respostas em quatro planetas. Todo mundo sabe o resultado e ninguém lembra como se chega nele."],
+    ["pi", "", "Consultei o gabarito do Barão para \"como religar uma máquina\". A resposta é \"letra C\". A máquina não tem letra C."],
+    ["iris", "aponta", "Cada planeta tem uma Máquina-Mestra movida a manivela. E manivela só gira na mão de quem sabe fazer."],
+    ["atlas", "comemora", "Então a gente pratica. Jogo por jogo, desafio por desafio, até a mão lembrar sozinha. Pi, liga o fliperama de bordo!"],
+    ["pi", "", "Ligando. Aviso legal: neste capítulo não basta ler. Vai ter que jogar."]
+  ];
+  var PLANETAS2 = [
+    { id: "troco", cap: 2, mapa: 1, n: "Troco", sub: "Matemática · Cálculo na prática", cr: "Manivela da Conta", cor: "#F08A6B", gx: 14, gy: 50,
+      intro: [["nar", "", "Nota da Enciclopédia: Troco é um planeta-feira. Tudo ali se compra, se vende e se pesa. Desde a visita do Barão, tudo ali se chuta."],
+        ["mira", "fala", "Os feirantes ganharam um gabarito com o preço de tudo. O problema é que os preços mudaram na quarta-feira."],
+        ["spica", "estudo", "A Máquina-Mestra daqui é uma registradora do tamanho de um prédio. A manivela travou porque ninguém confere mais a conta."],
+        ["pi", "", "Comprei um pastel e recebi de troco três bananas e um \"depois eu vejo\". Suspeito de arredondamento. De novo."],
+        ["mira", "comemora", "Quatro bancas, oito desafios. A gente treina até fazer a conta mais rápido do que o Barão vende a resposta."]],
+      fim: [["spica", "comemora", "A registradora voltou a girar. A manivela é pesada, e a tripulação inteira sabe onde segurar."],
+        ["bar", "", "Um planeta inteiro fazendo conta de cabeça? Isso é péssimo para os negócios. Vou precisar rever o meu plano de assinatura."],
+        ["mira", "fala", "O melhor é que ninguém decorou nada. Fizeram tantas vezes que virou costume."],
+        ["pi", "", "Recebi meu troco certo. Fiquei tão emocionado que conferi duas vezes."]],
+      cont: [
+        { j: "reta", p: 0, n: "Banca da Régua", x: 15, y: 50,
+          ab: [["mira", "aponta", "Na Banca da Régua tudo se vende por pedaço: meio queijo, três quartos de melancia, 40% de desconto."], ["spica", "fala", "É a Reta numérica: você marca onde cada fração, decimal e porcentagem fica. Estimar o tamanho é o que mais ajuda a entender."]],
+          fe: [["mira", "comemora", "Três quartos é maior que dois terços, e agora o feirante também sabe!"], ["pi", "", "Marquei 0,5 exatamente no meio. Foi o ponto alto da minha semana."]] },
+        { j: "reta", p: 1, n: "Cais dos Negativos", x: 19, y: 79,
+          ab: [["hadar", "fala", "No Cais dos Negativos a maré desce abaixo do zero. Quem não entende número negativo acaba com o barco no seco."], ["spica", "estudo", "Aqui a reta vai para os dois lados, e as frações começam a se somar. Mesma régua, mais cuidado."]],
+          fe: [["hadar", "comemora", "Maré em menos um e meio, barco amarrado no ponto certo."], ["pi", "", "Somei um terço com um sexto e deu um meio. Conferi na reta. A reta concordou."]] },
+        { j: "balanca", p: 0, n: "Armazém dos Pesos", x: 36, y: 40,
+          ab: [["spica", "aponta", "O Armazém dos Pesos tem uma balança de dois pratos. O que sai de um lado tem que sair do outro, senão ela entorta."], ["iris", "fala", "É a Balança: equações do 1º grau. Você isola o x fazendo a mesma coisa dos dois lados."]],
+          fe: [["spica", "comemora", "x sozinho num prato, o valor dele no outro. Equilíbrio."], ["pi", "", "Tirei 3 dos dois lados e ninguém reclamou. Isso nunca acontece em reunião."]] },
+        { j: "balanca", p: 1, n: "Ponte da Balança Grande", x: 58, y: 31,
+          ab: [["iris", "pensa", "Na Ponte da Balança Grande o x aparece nos dois pratos ao mesmo tempo. Primeiro junta os x de um lado, depois os números do outro."], ["pi", "", "E se eu juntar tudo do mesmo lado?"], ["iris", "fala", "Aí sobra zero do outro. Funciona, só dá mais trabalho."]],
+          fe: [["iris", "comemora", "Menor número de passos, balança no nível. A ponte está liberada."], ["pi", "", "Atravessei a ponte. Ela pesou a minha ansiedade e deu um número irracional."]] },
+        { j: "alvo", p: 0, n: "Praça do Alvo", x: 54, y: 51,
+          ab: [["mira", "comemora", "A Praça do Alvo! Você recebe uns números e precisa chegar num resultado usando mais, menos, vezes e dividido."], ["spica", "fala", "Usar todos os números vale mais. É treino puro de cálculo mental."]],
+          fe: [["mira", "comemora", "Na mosca! E sem sobrar nenhum número na mesa."], ["pi", "", "Cheguei no alvo por um caminho que ninguém entendeu. Inclusive eu."]] },
+        { j: "alvo", p: 1, n: "Torre dos Quatro Sinais", x: 79, y: 39,
+          ab: [["spica", "estudo", "Na Torre dos Quatro Sinais os alvos são maiores e os números, mais teimosos."], ["mira", "fala", "A dica é trabalhar de trás para frente: de qual conta o alvo poderia ter saído?"]],
+          fe: [["spica", "comemora", "Quatro sinais, um resultado. A torre acendeu."], ["pi", "", "Dividi antes de somar, de propósito. Estou ficando perigoso."]] },
+        { j: "equacao", p: 0, n: "Beco da Conta Secreta", x: 53, y: 79,
+          ab: [["mira", "pensa", "No Beco da Conta Secreta alguém escondeu uma conta inteira. Você tem seis palpites, e cada palpite precisa ser uma conta verdadeira."], ["iris", "fala", "As cores dizem o que está certo e o que está no lugar errado. Ordem das operações decide tudo."]],
+          fe: [["mira", "comemora", "Conta descoberta no quarto palpite. Eu apostava em cinco."], ["pi", "", "Meu primeiro palpite foi 1 + 1 = 2. Não ajudou, mas era verdade."]] },
+        { j: "equacao", p: 1, n: "Cofre do Mercado", x: 79, y: 67,
+          ab: [["spica", "aponta", "O Cofre do Mercado guarda a manivela. A senha é uma conta secreta das difíceis."], ["bar", "", "Eu tenho o gabarito desse cofre! Custa só todas as suas economias."], ["mira", "fala", "Guarde. A gente abre fazendo conta."]],
+          fe: [["spica", "comemora", "Cofre aberto. A Manivela da Conta está nas nossas mãos."], ["pi", "", "O Barão ofereceu um desconto de 110%. Fiz a conta: ele ia me pagar. Recusei por princípio."]] }
+      ] },
+    { id: "curvatura", cap: 2, mapa: 1, n: "Curvatura", sub: "Matemática e Física · Gráficos", cr: "Manivela das Curvas", cor: "#6FD0A0", gx: 34, gy: 66,
+      intro: [["nar", "", "Nota da Enciclopédia: em Curvatura, as estradas têm o formato de gráficos. É o único planeta onde se pede informação perguntando \"qual é a inclinação até a padaria?\"."],
+        ["sirius", "fala", "O Barão vendeu um gabarito com o desenho de cada estrada. Só que ninguém sabe mais por que a curva é assim."],
+        ["orion", "pensa", "A Máquina-Mestra daqui desenha as rotas dos cometas. Sem alguém que entenda de função, ela só faz rabisco."],
+        ["pi", "", "Pedi a rota mais curta e ela desenhou um coração. Achei simpático. Achei também preocupante."]],
+      fim: [["sirius", "comemora", "A máquina voltou a traçar retas, parábolas e senoides, cada uma com seus parâmetros."],
+        ["orion", "fala", "E os carrinhos da pista andam como o gráfico manda: inclinação é velocidade, curva é aceleração."],
+        ["bar", "", "Vocês leem gráfico por diversão? Que tipo de cliente é esse?"],
+        ["pi", "", "O tipo que não é cliente. Anotei essa frase, vou usar de novo."]],
+      cont: [
+        { j: "funcao", p: 0, n: "Planície do Cometa", x: 21, y: 58,
+          ab: [["sirius", "aponta", "Na Planície do Cometa você mexe nos parâmetros da função para o cometa passar por todas as estrelas."], ["iris", "fala", "Começa com retas, onde um parâmetro inclina e o outro sobe ou desce. Depois vêm as parábolas."]],
+          fe: [["sirius", "comemora", "Todas as estrelas na rota. Coeficiente angular e linear no ponto."], ["pi", "", "Aumentei a inclinação até o cometa sair da tela. Em minha defesa, era para ver o que acontecia."]] },
+        { j: "funcao", p: 1, n: "Serra do Seno", x: 40, y: 41,
+          ab: [["sirius", "pensa", "A Serra do Seno sobe e desce para sempre. Aqui o cometa segue parábolas, funções módulo e senoides."], ["rigel", "fala", "No seno, um parâmetro muda a altura da onda e outro muda de quanto em quanto ela se repete."]],
+          fe: [["rigel", "comemora", "Amplitude e período acertados. O cometa surfou a serra inteira."], ["pi", "", "A função módulo tem um bico no meio. Me identifiquei."]] },
+        { j: "grafico", p: 0, n: "Pista da Velocidade Constante", x: 58, y: 71,
+          ab: [["orion", "fala", "Na Pista da Velocidade Constante você programa um carrinho para refazer um gráfico de posição por tempo."], ["altair", "aponta", "Se a velocidade não muda, o gráfico é uma reta. Quanto mais inclinada, mais rápido o carrinho."]],
+          fe: [["orion", "comemora", "Reta sobre reta. O carrinho passou em cada ponto na hora marcada."], ["pi", "", "Programei velocidade zero e o gráfico ficou deitado. Tecnicamente, acertei um."]] },
+        { j: "grafico", p: 1, n: "Ladeira da Aceleração", x: 84, y: 57,
+          ab: [["altair", "pensa", "Na Ladeira da Aceleração a velocidade muda o tempo todo, e o gráfico de posição vira uma curva."], ["orion", "fala", "Aceleração constante desenha uma parábola. É a manivela que está no fim dessa ladeira."]],
+          fe: [["altair", "comemora", "Curva refeita! A Manivela das Curvas é nossa."], ["pi", "", "Desci a ladeira acelerando. Foi uma parábola e também um susto."]] }
+      ] },
+    { id: "impulso", cap: 2, mapa: 1, n: "Impulso", sub: "Física · Mecânica na prática", cr: "Manivela do Movimento", cor: "#F2B94B", gx: 54, gy: 46,
+      intro: [["nar", "", "Nota da Enciclopédia: Impulso é o planeta dos lançamentos. Foguetes, canhões de festa, sondas. Tudo ali sobe. Desde o Barão, nem tudo volta para onde devia."],
+        ["orion", "fala", "A base de lançamento seguia um gabarito: \"ângulo de sempre, força de sempre\". Aí mudaram o alvo de lugar."],
+        ["selene", "aponta", "A Máquina-Mestra calcula trajetórias. Para girar a manivela, alguém precisa entender de vetor, de lançamento e de órbita."],
+        ["pi", "", "Fui lançado por engano hoje cedo. Dei uma volta completa no planeta. Recomendo a vista, e só a vista."]],
+      fim: [["orion", "comemora", "Trajetórias calculadas de novo. A sonda de abastecimento entrou em órbita na primeira tentativa."],
+        ["selene", "fala", "Vetor somado ponta com cauda, ângulo escolhido, velocidade certa. Nenhuma dessas coisas vinha no gabarito."],
+        ["bar", "", "Está bem, está bem. Mas a resposta do último planeta é comprida demais para alguém aprender. Aposto a minha cartola."],
+        ["pi", "", "Aceito a aposta. Sempre quis uma cartola. Não tenho cabeça, mas dou um jeito."]],
+      cont: [
+        { j: "vetores", p: 0, n: "Porto dos Vetores", x: 13, y: 61,
+          ab: [["selene", "fala", "No Porto dos Vetores você leva a sonda até o planeta somando vetores, um depois do outro, ponta com cauda."], ["orion", "aponta", "A ordem da soma não muda o destino. Muda só o caminho."]],
+          fe: [["selene", "comemora", "Sonda no planeta. Resultante conferida."], ["pi", "", "Somei três vetores e voltei para onde estava. Chamam isso de resultante nula. Eu chamo de passeio."]] },
+        { j: "vetores", p: 1, n: "Cinturão dos Asteroides", x: 34, y: 35,
+          ab: [["selene", "pensa", "No Cinturão dos Asteroides o caminho importa. A soma é a mesma, mas tem pedra no meio."], ["pi", "", "Então eu troco a ordem dos vetores para desviar?"], ["selene", "fala", "Exatamente. Mesmo destino, outra rota."]],
+          fe: [["selene", "comemora", "Atravessamos sem um arranhão."], ["pi", "", "Um asteroide passou a dois pixels de mim. Vou contar que foram dois quilômetros."]] },
+        { j: "canhao", p: 0, n: "Bateria da Colina", x: 46, y: 51,
+          ab: [["orion", "fala", "Na Bateria da Colina você escolhe o ângulo e a velocidade do disparo para acertar o alvo, com a gravidade da Terra."], ["altair", "aponta", "Sem ar e em terreno plano, 45 graus dá o maior alcance. Com muro ou penhasco, a conta muda."]],
+          fe: [["orion", "comemora", "Alvo atingido. A parábola passou por cima do muro com folga."], ["pi", "", "Errei o primeiro tiro por pouco. O segundo, por muito. Estou calibrando."]] },
+        { j: "canhao", p: 1, n: "Campo dos Quatro Mundos", x: 64, y: 40,
+          ab: [["altair", "fala", "No Campo dos Quatro Mundos a gravidade muda: Lua, Marte, Júpiter. O mesmo disparo vai mais longe onde a gravidade é menor."], ["orion", "pensa", "Na Lua, quase seis vezes mais longe. Em Júpiter, bem mais perto."]],
+          fe: [["altair", "comemora", "Acertamos nos quatro mundos."], ["pi", "", "Em Júpiter a bala mal saiu do canhão. Me senti assim numa segunda-feira."]] },
+        { j: "orbita", p: 0, n: "Rampa de Lançamento", x: 69, y: 66,
+          ab: [["altair", "aponta", "Da Rampa de Lançamento você escolhe a velocidade para entrar em órbita. Devagar demais, cai. Rápido demais, vai embora."], ["orion", "fala", "Na velocidade certa, a órbita é um círculo. Um pouco acima, vira elipse."]],
+          fe: [["altair", "comemora", "Órbita circular fechada. Volta completa sem gastar combustível."], ["pi", "", "Estou caindo em volta do planeta sem nunca chegar no chão. Disseram que isso é orbitar. Parece a minha lista de tarefas."]] },
+        { j: "orbita", p: 1, n: "Estação da Elipse", x: 91, y: 58,
+          ab: [["orion", "pensa", "A manivela está na Estação da Elipse, lá no ponto mais distante da órbita."], ["altair", "fala", "Para chegar lá é preciso lançar mais rápido que o círculo e mais devagar que o escape. Nesse intervalo mora a elipse."]],
+          fe: [["orion", "comemora", "Encaixe perfeito na estação. A Manivela do Movimento é nossa!"], ["pi", "", "Passei da velocidade de escape num dos testes. Mandem lembranças, eu volto num cometa."]] }
+      ] },
+    { id: "faisca", cap: 2, mapa: 1, n: "Faísca", sub: "Física · Eletricidade, ondas e luz", cr: "Manivela da Luz", cor: "#8FA2FF", gx: 73, gy: 62,
+      intro: [["nar", "", "Nota da Enciclopédia: Faísca é o planeta que ilumina os outros três. Quando ele apaga, a galáxia inteira procura o interruptor."],
+        ["castor", "fala", "A usina seguia um gabarito de ligações. Queimou um resistor, e o gabarito não dizia o que fazer quando algo queima."],
+        ["rigel", "aponta", "A Máquina-Mestra daqui precisa de três coisas: corrente certa, onda certa e luz no lugar certo."],
+        ["bar", "", "Último planeta, senhores. Tenho aqui o gabarito definitivo, edição de luxo, capa dura. Ninguém vai aprender isso tudo."],
+        ["pi", "", "Probabilidade de a gente aprender isso tudo: já calculei esse tipo de coisa antes. Eu sempre erro para menos."]],
+      fim: [["castor", "comemora", "Corrente passando, onda afinada, laser no alvo. Faísca acendeu, e com ela os outros três planetas."],
+        ["nar", "", "Nota da Enciclopédia: a Gabaritos S.A. faliu numa quinta-feira. Ninguém comprou mais resposta. Todo mundo queria fazer."],
+        ["bar", "", "Perdi a empresa e a cartola. Mas confesso: resolvi um circuito sozinho ontem. Foi... agradável. Não contem para ninguém."],
+        ["atlas", "comemora", "Quatro manivelas girando! E dessa vez ninguém leu a resposta: a tripulação fez."],
+        ["pi", "", "Fiquei com a cartola. Probabilidade de ela cair: 100%. Vou usar assim mesmo."]],
+      cont: [
+        { j: "circuito", p: 0, n: "Oficina dos Resistores", x: 13, y: 60,
+          ab: [["castor", "fala", "Na Oficina dos Resistores você monta o circuito para passar exatamente a corrente pedida."], ["aurora", "aponta", "Corrente é tensão dividida por resistência. Em série, as resistências se somam e a corrente diminui."]],
+          fe: [["castor", "comemora", "Corrente no valor certo. Nem um ampere a mais."], ["pi", "", "Coloquei resistores até a corrente desistir. Depois tirei alguns. Ciência é isso."]] },
+        { j: "circuito", p: 1, n: "Usina em Paralelo", x: 27, y: 38,
+          ab: [["aurora", "fala", "Na Usina em Paralelo a corrente tem mais de um caminho. Em paralelo, a resistência total fica menor que a menor delas."], ["castor", "pensa", "Misturando série e paralelo dá para chegar em quase qualquer valor. É o quebra-cabeça da usina."]],
+          fe: [["aurora", "comemora", "Usina ligada! Série onde precisava segurar, paralelo onde precisava soltar."], ["pi", "", "A corrente se dividiu em dois caminhos e depois se juntou. Fiquei com inveja da organização."]] },
+        { j: "ondas", p: 0, n: "Praia das Ondas Simples", x: 44, y: 75,
+          ab: [["rigel", "fala", "Na Praia das Ondas Simples você reproduz a onda-alvo mexendo em três botões: amplitude, frequência e fase."], ["vega", "aponta", "Amplitude é a altura, frequência é quantas vezes ela se repete, fase é onde ela começa."]],
+          fe: [["rigel", "comemora", "Onda sobre onda, sem sobrar diferença."], ["pi", "", "Acertei a amplitude e a frequência e errei a fase. A onda era a mesma, só chegou atrasada. Como eu."]] },
+        { j: "ondas", p: 1, n: "Conservatório de Fourier", x: 52, y: 35,
+          ab: [["rigel", "pensa", "No Conservatório de Fourier a onda-alvo é esquisita, cheia de degraus. Ela é feita de várias ondas simples somadas."], ["vega", "fala", "É a ideia de Fourier: quase qualquer forma de onda pode ser montada somando senoides."]],
+          fe: [["vega", "comemora", "Três senoides somadas e a onda esquisita apareceu inteira."], ["pi", "", "Descobri que eu também sou uma soma de ondas simples. Algumas fora de fase."]] },
+        { j: "raio", p: 0, n: "Salão dos Espelhos", x: 68, y: 54,
+          ab: [["nova", "fala", "No Salão dos Espelhos você posiciona espelhos para levar o laser até os alvos."], ["vega", "aponta", "Na reflexão, o ângulo de saída é igual ao de chegada. Com isso dá para prever cada desvio."]],
+          fe: [["nova", "comemora", "Laser no alvo, usando menos espelhos que o permitido."], ["pi", "", "O laser passou por mim e eu refleti sobre a vida. Era para refletir o laser."]] },
+        { j: "raio", p: 1, n: "Farol do Laser", x: 84, y: 57,
+          ab: [["nova", "pensa", "O Farol do Laser guarda a última manivela. São vários alvos e poucos espelhos."], ["bar", "", "Eu tenho o gabarito desse também! Ah, não. Vendi a última cópia para mim mesmo."], ["nova", "fala", "Então fazemos do jeito de sempre: pensando."]],
+          fe: [["nova", "comemora", "Todos os alvos acesos. A Manivela da Luz é nossa!"], ["pi", "", "Probabilidade de o Barão tentar de novo: alta. Probabilidade de a gente saber fazer: agora, altíssima."]] }
+      ] }
+  ];
+  PLANETAS = PLANETAS.concat(PLANETAS2);
+  var CAPS = [
+    { id: 1, h: "", k: "Capítulo 1", n: "O Arredondamento Universal", d: "Seis planetas, seis cristais. Cada continente é uma fase, vencida com aulas lidas e exercícios feitos.", pl: "Seis planetas, seis cristais. Cada um reúne as fases de uma área de estudo.", prol: PROLOGO, pk: "prologo", como: "Cada fase pede as aulas lidas e os exercícios feitos." },
+    { id: 2, h: "c2", k: "Capítulo 2", n: "O Barão do Gabarito", d: "Quatro planetas, quatro manivelas. Aqui não basta ler: cada fase se vence jogando cinco desafios do Arcade.", pl: "Quatro planetas, quatro manivelas. Cada um reúne jogos do Arcade de um assunto.", prol: PROLOGO2, pk: "prologo2", como: "Cada fase pede cinco desafios vencidos num jogo do Arcade." }];
+  function capDe(P) { return CAPS[(P.cap || 1) - 1]; }
+  function plsDe(cap) { return PLANETAS.filter(function (P) { return (P.cap || 1) === cap; }); }
+  function rec(P) { return esc(P.cr) + (P.cap === 2 ? " recuperada" : " recuperado"); }
+  function mapaSrc(P) { return IMG + (P.cap === 2 && !P.mapa ? "galaxia.webp" : "mapa-" + P.id + ".webp"); }
+  // progresso do Arcade (mesma fusão que o arcade.js faz: aparelho + conta)
+  function arcP() { var a = {}, b = {}, o = {}; try { a = JSON.parse(localStorage.getItem("pt_arc") || "{}") || {}; } catch (e) {} var G = window.PT_JG; try { if (G && G.pronto()) b = G.J().arc || {}; } catch (e) {}
+    [a, b].forEach(function (s) { for (var k in s) { if (k === "_abre") { o._abre = o._abre || {}; for (var q in s._abre) o._abre[q] = 1; continue; } o[k] = o[k] || {}; for (var f in s[k]) o[k][f] = Math.max(o[k][f] || 0, s[k][f]); } }); return o; }
+  function abreJogo(id) { var P = arcP(); if (P._abre && P._abre[id]) return; P._abre = P._abre || {}; P._abre[id] = 1; try { localStorage.setItem("pt_arc", JSON.stringify(P)); } catch (e) {} var G = window.PT_JG; try { if (G && G.pronto()) { var j = G.J(); j.arc = P; G.salva(j); } } catch (e) {} }
   // ---------- Motor
-  var NOME = { pi: "Pi", ent: "Ludovico Entropius", nar: "Enciclopédia de Bordo", iris: "Íris", orion: "Órion", sirius: "Sírius" }, R, A, IMG;
+  var NOME = { pi: "Pi", ent: "Ludovico Entropius", nar: "Enciclopédia de Bordo", bar: "Barão do Gabarito", iris: "Íris", orion: "Órion", sirius: "Sírius" }, R, A, IMG;
   var ARC = [["reta", /fra[çc]|decima/i], ["balanca", /[áa]lgebra: exp|equa[çc][õo]es e|inteiros/i], ["equacao", /quatro opera|m[úu]ltiplos/i], ["funcao", /^fun[çc]|exponencial|pr[ée]-c[áa]lculo|trigonom/i], ["grafico", /cinem|c[áa]lculo i$/i], ["vetores", /din[âa]mica|mec[âa]nica ·|fundamentos de f|vetor/i], ["canhao", /energia e quant/i], ["orbita", /celeste|gravit|relatividade/i], ["circuito", /eletric|circuito|eletromag/i], ["ondas", /ondas|oscila|óptica$|optica$|m[ée]todos/i], ["raio", /[óo]ptica|radia[çc]/i], ["alvo", /pot[êe]ncias|combinat/i]];
   var JOGO_N = { reta: "Reta numérica", balanca: "Balança", equacao: "Conta secreta", funcao: "Cometa", grafico: "Gráfico vivo", vetores: "Vetores", canhao: "Canhão", orbita: "Órbita", circuito: "Circuito", ondas: "Ondas", raio: "Raio", alvo: "Alvo" };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -247,6 +391,7 @@
   function premia(fot, luz, titulo, sub) { var G = window.PT_JG; try { if (G && G.pronto()) { var j = G.J(); j.gFot = (j.gFot || 0) + fot; G.salva(j); G.obtidos([{ img: "foton", r: 5, q: fot, n: "Fótons" }], titulo, sub); } } catch (e) {} try { if (luz && window.PT_LUZ) window.PT_LUZ(luz); } catch (e) {} }
   // progresso de um continente: aulas lidas e exercícios feitos da disciplina
   function prog(ct) {
+    if (ct.j) { var oa = arcP()[ct.j] || {}, N = [], v = 0, es = 0; for (var q = ct.p * 5; q < ct.p * 5 + 5; q++) { var st = oa[q] || 0; if (st) v++; es += st; N.push({ f: q, s: st }); } return { ok: v === 5, p: v / 5, la: v, na: 5, fe: es, ne: 15, aulas: [], niv: N, arc: ct.j, t: JOGO_N[ct.j] + " · desafios " + (ct.p * 5 + 1) + " a " + (ct.p * 5 + 5) }; }
     var C = A.C, m = C[ct.c] && C[ct.c].modulos[ct.mi]; if (!m) return { ok: 0, p: 0, la: 0, na: 0, fe: 0, ne: 0, aulas: [] };
     var exr = A.exr(), la = 0, fe = 0, ne = 0, L = [];
     for (var i = m.ini; i < m.ini + m.n; i++) { var a = C[ct.c].aulas[i - 1], lida = A.feita(ct.c, i), n = a[6] || 0, f = 0; for (var j = 0; j < n; j++) if (exr[A.ka(ct.c, i) + "-" + j]) f++; if (lida) la++; fe += f; ne += n; L.push({ i: i, t: a[0], lida: lida, f: f, n: n }); }
@@ -255,14 +400,14 @@
   }
   function planProg(P) { var s = 0, ok = 0, ps = P.cont.map(prog); ps.forEach(function (p) { s += p.p; if (p.ok) ok++; }); return { p: s / P.cont.length, ok: ok, n: P.cont.length, ps: ps }; }
   function retrato(q, pose) {
-    if (q === "pi") return IMG + "pi.webp"; if (q === "ent") return IMG + "entropius.webp"; if (q === "nar") return "";
+    if (q === "pi") return IMG + "pi.webp"; if (q === "ent") return IMG + "entropius.webp"; if (q === "bar") return IMG + "barao.webp"; if (q === "nar") return "";
     return R + "personagens/poses/" + q + "_" + (pose || "fala") + ".webp";
   }
   function nomeDe(q) { if (NOME[q]) return NOME[q]; var P = window.PT_PERS; if (P) for (var i = 0; i < P.length; i++) if (P[i].id === q) return P[i].n; return q.charAt(0).toUpperCase() + q.slice(1); }
-  var PAPEL = { pi: "Robô de bordo", ent: "Auditor-Chefe da Entropia", nar: "Verbete" };
+  var PAPEL = { pi: "Robô de bordo", ent: "Auditor-Chefe da Entropia", nar: "Verbete", bar: "Presidente da Gabaritos S.A." };
   function papelDe(q) { if (PAPEL[q]) return PAPEL[q]; var P = window.PT_PERS; if (P) for (var i = 0; i < P.length; i++) if (P[i].id === q) return P[i].t || ""; return ""; }
   // ---------- V50: recompensas por planeta (ligadas à loja)
-  var REC = { abaco: ["f-pl-abaco", "t-j-abaco"], inercia: ["f-pl-inercia", "t-j-inercia"], parabola: ["f-pl-parabola", "t-j-parabola"], limes: ["f-pl-limes", "t-j-limes"], quanta: ["f-pl-quanta", "t-j-quanta"], horizonte: ["f-pl-horizonte", "t-j-horizonte"] };
+  var REC = { abaco: ["f-pl-abaco", "t-j-abaco"], inercia: ["f-pl-inercia", "t-j-inercia"], parabola: ["f-pl-parabola", "t-j-parabola"], limes: ["f-pl-limes", "t-j-limes"], quanta: ["f-pl-quanta", "t-j-quanta"], horizonte: ["f-pl-horizonte", "t-j-horizonte"], troco: [null, "t-j-troco"], curvatura: [null, "t-j-curvatura"], impulso: [null, "t-j-impulso"], faisca: [null, "t-j-faisca"] };
   function itemLoja(id) { var G = window.PT_JG; try { return (G && G.item && G.item(id)) || { n: "" }; } catch (e) { return { n: "" }; } }
   function soma(fot) { var G = window.PT_JG; try { if (G && G.pronto()) { var j = G.J(); j.gFot = (j.gFot || 0) + fot; G.salva(j); } } catch (e) {} }
   function entrega(lista, fot, luz, titulo) { var G = window.PT_JG; soma(fot); try { if (G && G.pronto() && G.ganha) G.ganha(lista.concat([["foton", fot]]), titulo); } catch (e) {} try { if (luz && window.PT_LUZ) window.PT_LUZ(luz); } catch (e) {} }
@@ -273,7 +418,7 @@
     return '<section class="jw" aria-label="Recompensas do planeta"><div class="jc-cab"><h2>Recompensas</h2><p>Vão para a sua conta e aparecem na Loja.</p></div><ol class="jw-g">'
       + passo(g.ok ? "at" : "", 1, "A cada fase", "40 fótons e 20 de luz", g.ok + " de " + g.n + " fases vencidas")
       + passo(okM ? "ok" : "", 2, "Com " + meio + " fases", "Baú do meio do caminho", "1 Ampulheta estelar e 100 fótons")
-      + '<li class="jw-p jw-cr ' + (fim ? "ok" : "") + '"><span class="jw-st">' + (fim ? ck : 3) + '</span><span class="jw-tx"><small>Com as ' + g.n + " fases · " + esc(P.cr) + "</small><b>Cenário " + esc(cen.n || "exclusivo") + "</b><em>Título “" + esc(tit.n || "exclusivo") + '”, 1 Cartão de acesso e 150 fótons</em></span><button type="button" class="jw-im" data-jloja="fundo" aria-label="' + (fim ? "Usar na Loja" : "Ver na Loja") + '"><img src="' + R + "personagens/fundos/" + r[0] + '.webp?v=12" alt="" loading="lazy" decoding="async"><u>' + (fim ? "Usar" : "Ver na Loja") + "</u></button></li>"
+      + '<li class="jw-p jw-cr ' + (fim ? "ok" : "") + '"><span class="jw-st">' + (fim ? ck : 3) + '</span><span class="jw-tx"><small>Com as ' + g.n + " fases · " + esc(P.cr) + "</small><b>" + (r[0] ? "Cenário " + esc(cen.n || "exclusivo") : "Título “" + esc(tit.n || "exclusivo") + "”") + "</b><em>" + (r[0] ? "Título “" + esc(tit.n || "exclusivo") + "”, " : "") + '1 Cartão de acesso e 150 fótons</em></span>' + (r[0] ? '<button type="button" class="jw-im" data-jloja="fundo" aria-label="' + (fim ? "Usar na Loja" : "Ver na Loja") + '"><img src="' + R + "personagens/fundos/" + r[0] + '.webp?v=12" alt="" loading="lazy" decoding="async"><u>' + (fim ? "Usar" : "Ver na Loja") + "</u></button>" : '<button type="button" class="jw-bt" data-jloja="tit">Ver títulos</button>') + "</li>"
       + "</ol></section>";
   }
   // ---------- Cena de diálogo (22/12, V49): personagem da cintura para cima no alto da tela, balão com rabicho, entrada própria do vilão
@@ -292,18 +437,18 @@
     function poe(l, src, q) {
       var el = lado[l]; el.classList.remove("off");
       if (ult[l] === src) { el.classList.add("on"); return; } ult[l] = src;
-      el.className = "jn-ps jn-" + l + (q === "pi" ? " e-pi" : q === "ent" ? " e-ent" : "");
+      el.className = "jn-ps jn-" + l + (q === "pi" ? " e-pi" : q === "ent" || q === "bar" ? " e-ent" : "");
       el.innerHTML = q === "pi" ? '<span class="jn-holo"><img alt="" src="' + src + '"></span>' : '<img alt="" src="' + src + '">';
       void el.offsetWidth; el.classList.add("on");
     }
     function prox() {
       if (!cheio) { clearInterval(tm); tx.textContent = alvo; cheio = true; cx.classList.add("jn-fim"); return; }
       i++; if (i >= falas.length) return sai();
-      var f = falas[i], q = f[0], l = q === "ent" || q === "pi" ? "dir" : "esq", tipo = q === "nar" || q === "ent" || q === "pi" ? q : "trip";
+      var f = falas[i], q0 = f[0], q = q0, l = q === "ent" || q === "pi" || q === "bar" ? "dir" : "esq", tipo = q === "nar" || q === "ent" || q === "pi" || q === "bar" ? q : "trip";
       ov.className = "jn t-" + tipo + (i === 0 ? " abre" : "");
       cx.className = "jn-cx q-" + tipo + " l-" + (q === "nar" ? "meio" : l); void cx.offsetWidth; cx.classList.add("entra");
-      nm.textContent = nomeDe(q); pp.textContent = papelDe(q);
-      rt.parentNode.hidden = q === "nar"; if (q !== "nar") rt.src = q === "pi" ? IMG + "pi.webp" : q === "ent" ? IMG + "entropius_r.webp" : R + "personagens/" + q + "_r.webp";
+      nm.textContent = nomeDe(q0); pp.textContent = papelDe(q0);
+      rt.parentNode.hidden = q === "nar"; if (q !== "nar") rt.src = q === "pi" ? IMG + "pi.webp" : q === "ent" ? IMG + "entropius_r.webp" : q === "bar" ? IMG + "barao_r.webp" : R + "personagens/" + q + "_r.webp";
       for (var s = 0; s < segs.length; s++) segs[s].className = s < i ? "jn-f" : s === i ? "jn-a" : "";
       bv.disabled = i === 0;
       if (q !== "nar") { poe(l, retrato(q, f[1]), q); lado[l === "esq" ? "dir" : "esq"].classList.add("off"); } else { lado.esq.classList.add("off"); lado.dir.classList.add("off"); }
@@ -322,26 +467,29 @@
   // fila de cenas (uma depois da outra)
   function fila(L, fim) { (function vai(k) { if (k >= L.length) { if (fim) fim(); return; } var c = L[k]; cena(c.f, c.bg, c.t, function () { if (c.dep) c.dep(); vai(k + 1); }); })(0); }
   // ---------- Ilustrações (22/12, estilo aprovado): planetas, galáxia e mapa de cada planeta
-  function esfera(P, cl) { return '<img class="jv-es ' + (cl || "") + '" src="' + IMG + "pl-" + P.id + '.webp" alt="" decoding="async">'; }
-  function cartaGal() { return '<img class="jv-gal" src="' + IMG + 'galaxia.webp" alt="" decoding="async">'; }
-  function cartaPl(P, g) { return '<img class="jv-pl" src="' + IMG + "mapa-" + P.id + '.webp" alt="" decoding="async"><span class="jv-veu"></span>'; }
+  function esfera(P, cl) { return '<img class="jv-es ' + (cl || "") + '" src="' + IMG + "pl-" + (P.es || P.id) + '.webp"' + (P.fil ? ' style="filter:' + P.fil + '"' : "") + ' alt="" decoding="async">'; }
+  function cartaGal(c) { return '<img class="jv-gal" src="' + IMG + (c === 2 ? "galaxia2" : "galaxia") + '.webp" alt="" decoding="async">'; }
+  function cartaPl(P, g) { return '<img class="jv-pl' + (P.cap === 2 && !P.mapa ? " prov" : "") + '" src="' + mapaSrc(P) + '" alt="" decoding="async"><span class="jv-veu"></span>'; }
   // ---------- Galáxia
   function anel(p, cor) { var r = 46, c = 2 * Math.PI * r; return '<svg class="jg-anel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="' + r + '" class="t"/><circle cx="50" cy="50" r="' + r + '" class="v" style="stroke:' + cor + ';stroke-dasharray:' + (c * p).toFixed(1) + " " + c.toFixed(1) + '"/></svg>'; }
-  function galaxia(main) {
-    var o = est(), tot = 0, okT = 0, nT = 0;
-    var pls = PLANETAS.map(function (P, k) { var g = planProg(P); tot += g.p; okT += g.ok; nT += g.n; var novo = P.cont.some(function (ct, ci) { return g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]; }) || (g.ok === g.n && !o["fim:" + P.id]);
-      return '<a class="jg-pl' + (g.ok === g.n ? " feito" : "") + '" href="#' + P.id + '" style="left:' + P.gx + "%;top:" + P.gy + "%;--c:" + P.cor + '"><span class="jg-img">' + anel(g.p, P.cor) + esfera(P, "g") + '</span><span class="jg-rot"><b>' + esc(P.n) + "</b><i>" + g.ok + "/" + g.n + " fases</i>" + (novo ? '<u>Nova cena</u>' : "") + "</span></a>"; }).join("");
-    var pct = Math.round(tot / PLANETAS.length * 100), cta = "", caps = "";
-    PLANETAS.forEach(function (P, k) { var g = planProg(P), at = -1; for (var i = 0; i < g.n; i++) if (!g.ps[i].ok) { at = i; break; }
-      if (!cta && at >= 0) cta = '<a class="jp-cta" href="#' + P.id + "/" + (at + 1) + '"><small>' + (tot > 0 ? "Continuar a história" : "Começar a história") + "</small><b>" + esc(P.n) + " · " + esc(P.cont[at].n) + '</b><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></a>';
-      caps += '<a class="jc-c' + (g.ok === g.n ? " feito" : "") + '" href="#' + P.id + '" style="--c:' + P.cor + '"><span class="jc-im"><img src="' + IMG + "mapa-" + P.id + '.webp" alt="" loading="lazy" decoding="async">' + esfera(P, "jc-pl") + '</span><span class="jc-tx"><small>Capítulo ' + (k + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</small><b>" + esc(P.n) + "</b><em>" + (g.ok === g.n ? esc(P.cr) + " recuperado · cenário liberado" : esc(P.cr) + " · cenário " + esc(itemLoja(REC[P.id][0]).n)) + '</em><span class="jc-pe"><span class="jp-bar"><i style="width:' + (g.p * 100).toFixed(1) + '%"></i></span><i>' + g.ok + " de " + g.n + " fases</i></span></span></a>"; });
-    main.innerHTML = '<section class="jg"><div class="jg-tela">'
-      + '<header class="jg-cab"><div class="jg-tx"><p class="jg-k">Modo História</p><h1>O Arredondamento Universal</h1><p class="jg-d">Seis planetas, seis cristais. Cada continente é uma fase, vencida com aulas lidas e exercícios feitos.</p></div>'
-      + '<div class="jh-lado"><div class="jh-pg"><span><b>' + pct + "% da campanha</b><em>" + okT + " de " + nT + ' fases</em></span><span class="jp-bar"><i style="width:' + pct + '%"></i></span></div><div class="jh-ac">' + cta + '<span class="jh-ls"><button class="jh-ln" type="button" data-prol>Rever o prólogo</button><a class="jh-ln" href="' + R + 'arcade/">Treinar no Arcade</a></span></div></div></header>'
-      + '<div class="jg-mapa">' + cartaGal() + pls + "</div></div>"
-      + '<div class="jc-cab"><h2>Capítulos</h2><p>Seis planetas, seis cristais. Cada um reúne as fases de uma área de estudo.</p></div><div class="jc">' + caps + '</div></section>';
-    main.querySelector("[data-prol]").onclick = function () { cena(PROLOGO, IMG + "ponte.webp", "Prólogo"); };
-    if (!o.prologo) cena(PROLOGO, IMG + "ponte.webp", "Prólogo", function () { marca("prologo"); });
+  function galaxia(main, cap) {
+    var CP = CAPS[(cap || 1) - 1], PL = plsDe(CP.id), G = PL.map(planProg), o = est(), tot = 0, okT = 0, nT = 0, cta = "", caps = "", seta = '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
+    var pls = PL.map(function (P, k) { var g = G[k]; tot += g.p; okT += g.ok; nT += g.n; var novo = P.cont.some(function (ct, ci) { return g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]; }) || (g.ok === g.n && !o["fim:" + P.id]);
+      return '<a class="jg-pl' + (g.ok === g.n ? " feito" : "") + '" href="#' + P.id + '" style="left:' + P.gx + "%;top:" + P.gy + "%;--c:" + P.cor + '"><span class="jg-img">' + anel(g.p, P.cor) + esfera(P, "g") + '</span><span class="jg-rot"><b>' + esc(P.n) + "</b><i>" + g.ok + "/" + g.n + " fases</i>" + (novo ? "<u>Nova cena</u>" : "") + "</span></a>"; }).join("");
+    var pct = Math.round(tot / PL.length * 100);
+    PL.forEach(function (P, k) { var g = G[k], at = -1, r = REC[P.id] || []; for (var i = 0; i < g.n; i++) if (!g.ps[i].ok) { at = i; break; }
+      if (!cta && at >= 0) cta = '<a class="jp-cta" href="#' + P.id + "/" + (at + 1) + '"><small>' + (tot > 0 ? "Continuar a história" : "Começar o capítulo") + "</small><b>" + esc(P.n) + " · " + esc(P.cont[at].n) + "</b>" + seta + "</a>";
+      caps += '<a class="jc-c' + (g.ok === g.n ? " feito" : "") + '" href="#' + P.id + '" style="--c:' + P.cor + '"><span class="jc-im"><img' + (P.cap === 2 && !P.mapa ? ' class="prov"' : "") + ' src="' + mapaSrc(P) + '" alt="" loading="lazy" decoding="async">' + esfera(P, "jc-pl") + '</span><span class="jc-tx"><small>Planeta ' + (k + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</small><b>" + esc(P.n) + "</b><em>" + (g.ok === g.n ? rec(P) : esc(P.cr)) + (r[0] ? " · cenário " + esc(itemLoja(r[0]).n) : r[1] ? " · título “" + esc(itemLoja(r[1]).n) + "”" : "") + '</em><span class="jc-pe"><span class="jp-bar"><i style="width:' + (g.p * 100).toFixed(1) + '%"></i></span><i>' + g.ok + " de " + g.n + " fases</i></span></span></a>"; });
+    if (!cta) cta = '<a class="jp-cta" href="#' + PL[0].id + '"><small>Capítulo concluído</small><b>Rever os planetas</b>' + seta + "</a>";
+    var tabs = '<nav class="jg-caps" aria-label="Capítulos do Modo História">' + CAPS.map(function (c) { var ok = 0, n = 0; plsDe(c.id).forEach(function (P) { var g = planProg(P); ok += g.ok; n += g.n; }); return '<a href="#' + c.h + '"' + (c === CP ? ' class="on" aria-current="page"' : "") + "><span><small>" + c.k + "</small><b>" + esc(c.n) + "</b></span><i>" + ok + "/" + n + " fases</i></a>"; }).join("") + "</nav>";
+    main.innerHTML = '<section class="jg">' + tabs + '<div class="jg-tela">'
+      + '<header class="jg-cab"><div class="jg-tx"><p class="jg-k">Modo História · ' + CP.k + "</p><h1>" + esc(CP.n) + '</h1><p class="jg-d">' + CP.d + "</p></div>"
+      + '<div class="jh-lado"><div class="jh-pg"><span><b>' + pct + "% do capítulo</b><em>" + okT + " de " + nT + ' fases</em></span><span class="jp-bar"><i style="width:' + pct + '%"></i></span></div><div class="jh-ac">' + cta + '<span class="jh-ls"><button class="jh-ln" type="button" data-prol>Rever o prólogo</button><a class="jh-ln" href="' + R + 'arcade/">' + (CP.id === 2 ? "Abrir o Arcade" : "Treinar no Arcade") + "</a></span></div></div></header>"
+      + '<div class="jg-mapa c' + CP.id + '">' + cartaGal(CP.id) + pls + "</div></div>"
+      + '<div class="jc-cab"><h2>Planetas do capítulo</h2><p>' + CP.pl + '</p></div><div class="jc">' + caps + "</div></section>";
+    var tp = CP.id === 1 ? "Prólogo" : CP.k + " · Prólogo";
+    main.querySelector("[data-prol]").onclick = function () { cena(CP.prol, IMG + "ponte.webp", tp); };
+    if (!o[CP.pk]) cena(CP.prol, IMG + "ponte.webp", tp, function () { marca(CP.pk); });
   }
   // ---------- Planeta (mapa de continentes em tela de jogo)
   function planeta(main, P, sel) {
@@ -353,12 +501,12 @@
     var nos = P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe";
       return '<button type="button" class="jp-no ' + cl + '" data-ci="' + ci + '" style="left:' + c.x + "%;top:" + c.y + '%"><span class="jp-md">' + (p.ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : cl === "fe" ? '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></svg>' : ci + 1) + '</span><span class="jp-nm">' + esc(c.n) + "</span></button>"; }).join("");
     main.innerHTML = '<section class="jp" style="--c:' + P.cor + '"><div class="jp-tela">'
-      + '<header class="jp-hud"><div class="jp-id"><a class="jp-vol" href="#" aria-label="Voltar para a galáxia"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></a>' + esfera(P, "cab") + '<div class="jp-tit"><p class="jg-k">Planeta ' + (k + 1) + " · " + esc(P.sub) + "</p><h1>" + esc(P.n) + "</h1></div></div>"
-      + '<div class="jh-lado"><div class="jh-pg"><span><b>' + esc(P.cr) + (g.ok === g.n ? " recuperado" : "") + "</b><em>" + g.ok + " de " + g.n + ' fases</em></span><span class="jp-bar"><i style="width:' + (g.p * 100).toFixed(1) + '%"></i></span></div>'
+      + '<header class="jp-hud"><div class="jp-id"><a class="jp-vol" href="#' + capDe(P).h + '" aria-label="Voltar para a galáxia"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></a>' + esfera(P, "cab") + '<div class="jp-tit"><p class="jg-k">' + capDe(P).k + " · Planeta " + (plsDe(P.cap || 1).indexOf(P) + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</p><h1>" + esc(P.n) + "</h1></div></div>"
+      + '<div class="jh-lado"><div class="jh-pg"><span><b>' + (g.ok === g.n ? rec(P) : esc(P.cr)) + "</b><em>" + g.ok + " de " + g.n + ' fases</em></span><span class="jp-bar"><i style="width:' + (g.p * 100).toFixed(1) + '%"></i></span></div>'
       + '<div class="jh-ac"><button class="jp-cta" type="button" data-cont><small>' + (atual < 0 ? "Planeta restaurado" : g.ps[prox].p > 0 || o["ab:" + P.id + ":" + prox] ? "Continuar" : "Próxima fase") + "</small><b>" + esc(P.cont[prox].n) + '</b><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button><span class="jh-ls"><button class="jh-ln" type="button" data-intro>Rever a chegada</button>' + (g.ok === g.n ? '<button class="jh-ln" type="button" data-fim>Rever o desfecho</button>' : "") + "</span></div></div></header>"
       + '<div class="jp-palco">' + '<div class="jp-rol"><div class="jp-mapa">' + cartaPl(P, g) + '<svg class="jp-rota" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" class="tr"/>' + P.cont.map(function (c, ci) { return ci && g.ps[ci - 1].ok ? '<line x1="' + P.cont[ci - 1].x + '" y1="' + P.cont[ci - 1].y + '" x2="' + c.x + '" y2="' + c.y + '" class="ok"/>' : ""; }).join("") + "</svg>" + nos + "</div></div>"
-      + '<aside class="jp-pain" aria-live="polite"></aside></div></div>'
-      + trilha(P, g, o) + '<div class="jc-cab"><h2>Fases</h2><p>Na ordem. Cada fase pede as aulas lidas e os exercícios feitos.</p></div><ol class="jfs">' + P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe"; return '<li><button type="button" class="jf-c ' + cl + '" data-fi="' + ci + '"><span class="jf-n">' + (p.ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : cl === "fe" ? '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></svg>' : ci + 1) + '</span><span class="jf-t"><b>' + esc(c.n) + "</b><small>" + esc(p.t || "") + '</small></span><span class="jp-bar"><i style="width:' + (p.p * 100).toFixed(1) + '%"></i></span><i>' + (cl === "fe" ? "Bloqueada" : p.la + "/" + p.na + " aulas · " + p.fe + "/" + p.ne + " exercícios") + "</i>" + '<u class="jf-rc">' + (p.ok ? "Vencida" : cl === "fe" ? "" : "+40 fótons" + (ci + 1 === Math.ceil(g.n / 2) ? " · baú" : ci + 1 === g.n ? " · cristal" : "")) + '</u><svg class="jf-sv" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></li>'; }).join("") + "</ol></section>";
+      + '<aside class="jp-pain" aria-live="polite"></aside></div><p class="jp-leg"><em>Toque numa fase do mapa para abrir</em><span><i class="at"></i>Atual</span><span><i class="ab"></i>Aberta</span><span><i class="ok"></i>Vencida</span><span><i class="fe"></i>Bloqueada</span></p></div>'
+      + trilha(P, g, o) + '<div class="jc-cab"><h2>Fases</h2><p>Na ordem. ' + capDe(P).como + "</p>" + '</div><ol class="jfs">' + P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe"; return '<li><button type="button" class="jf-c ' + cl + '" data-fi="' + ci + '"><span class="jf-n">' + (p.ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : cl === "fe" ? '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></svg>' : ci + 1) + '</span><span class="jf-t"><b>' + esc(c.n) + "</b><small>" + esc(p.t || "") + '</small></span><span class="jp-bar"><i style="width:' + (p.p * 100).toFixed(1) + '%"></i></span><i>' + (cl === "fe" ? "Bloqueada" : p.arc ? p.la + "/5 desafios · " + p.fe + "/15 estrelas" : p.la + "/" + p.na + " aulas · " + p.fe + "/" + p.ne + " exercícios") + "</i>" + '<u class="jf-rc">' + (p.ok ? "Vencida" : cl === "fe" ? "" : "+40 fótons" + (ci + 1 === Math.ceil(g.n / 2) ? " · baú" : ci + 1 === g.n ? " · cristal" : "")) + '</u><svg class="jf-sv" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></li>'; }).join("") + "</ol></section>";
     var pain = main.querySelector(".jp-pain");
     function abrePainel(ci, rola) {
       main.querySelectorAll(".jp-no").forEach(function (x) { x.classList.toggle("sel", +x.getAttribute("data-ci") === ci); });
@@ -374,10 +522,17 @@
     // cenas pendentes: chegada, fases vencidas, desfecho do planeta
     var L = [], bg = IMG + "ponte.webp";
     if (!o["in:" + P.id]) L.push({ f: P.intro, bg: bg, t: P.n, dep: function () { marca("in:" + P.id); } });
-    P.cont.forEach(function (c, ci) { if (g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]) L.push({ f: c.fe, bg: bg, t: "Fase vencida · " + c.n, dep: function () { marca("fe:" + P.id + ":" + ci); premia(40, 20, "Fase vencida: " + c.n, "Aulas lidas e exercícios feitos. A tripulação avança."); } }); });
+    P.cont.forEach(function (c, ci) { if (g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]) L.push({ f: c.fe, bg: bg, t: "Fase vencida · " + c.n, dep: function () { marca("fe:" + P.id + ":" + ci); premia(40, 20, "Fase vencida: " + c.n, (g.ps[ci].arc ? "Cinco desafios vencidos. A tripulação avança." : "Aulas lidas e exercícios feitos. A tripulação avança.")); } }); });
     if (g.ok >= Math.ceil(g.n / 2) && !o["meio:" + P.id]) L.push({ f: [["pi", "", "Metade de " + P.n + " mapeada. Detectei um baú no caminho. Probabilidade de ser armadilha: 2%. Abrindo mesmo assim."]], bg: bg, t: "Baú do meio do caminho", dep: function () { marca("meio:" + P.id); entrega([["ampulheta", 1]], 100, 0, "Baú do meio do caminho · " + P.n); } });
-    if (g.ok === g.n && !o["fim:" + P.id]) L.push({ f: P.fim, bg: IMG + "ponte.webp", t: P.cr + " recuperado", dep: function () { marca("fim:" + P.id); entrega([["cartao", 1]], 150, 40, P.cr + " recuperado · cenário e título liberados na Loja"); } });
+    if (g.ok === g.n && !o["fim:" + P.id]) L.push({ f: P.fim, bg: IMG + "ponte.webp", t: P.cr + (P.cap === 2 ? " recuperada" : " recuperado"), dep: function () { marca("fim:" + P.id); entrega([["cartao", 1]], 150, 40, P.cr + (P.cap === 2 ? " recuperada · título liberado na Loja" : " recuperado · cenário e título liberados na Loja")); } });
     if (L.length) fila(L, function () { planeta(main, P, abre ? sel : null); });
+  }
+  function painelArc(P, ci, c, p, o, lib) {
+    var prox = p.niv[0].f, CK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; if (!p.ok) for (var i = 0; i < p.niv.length; i++) if (!p.niv[i].s) { prox = p.niv[i].f; break; }
+    function url(f) { return R + "arcade/#" + c.j + "/" + (Math.min(f, prox) + 1); }
+    return '<div class="jp-mt"><div><span>Desafios vencidos</span><b>' + p.la + '/5</b><i class="jp-bar"><i style="width:' + p.la * 20 + '%"></i></i></div><div><span>Estrelas</span><b>' + p.fe + '/15</b><i class="jp-bar"><i style="width:' + (p.fe / 15 * 100).toFixed(0) + '%"></i></i></div></div>'
+      + '<div class="jp-bts">' + (lib ? '<a class="jg-bt" data-arc href="' + url(prox) + '">' + (p.ok ? "Jogar de novo: " : p.la ? "Continuar: " : "Jogar: ") + JOGO_N[c.j] + "</a>" : "") + '<button class="jg-bt lin" type="button" data-ab>' + (o["ab:" + P.id + ":" + ci] ? "Rever a cena da fase" : "Ver a cena da fase") + "</button></div>"
+      + '<p class="jp-lt">Desafios desta fase</p><ol class="jp-au">' + p.niv.map(function (x) { var t = '<span class="jp-ck">' + (x.s ? CK : "") + '</span><span class="jp-at">Desafio ' + (x.f + 1) + (x.f % 5 === 4 ? " · chefe" : "") + "</span><small>" + (x.s ? "★★★".slice(0, x.s) + "☆☆☆".slice(0, 3 - x.s) : "ainda não vencido") + "</small>"; return '<li class="' + (x.s ? "jp-fez" : "") + '">' + (lib ? '<a data-arc href="' + url(x.f) + '">' + t + "</a>" : '<a aria-disabled="true">' + t + "</a>") + "</li>"; }).join("") + "</ol></div>";
   }
   function painel(main, P, ci, g, aberto) {
     var c = P.cont[ci], p = g.ps[ci], el = main.querySelector(".jp-pain"), o = est();
@@ -385,19 +540,20 @@
     var lib = aberto(ci);
     el.className = "jp-pain on" + (c.x > 56 ? " esq" : "");
     el.innerHTML = '<button class="jp-x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="jp-ct"><div class="jp-top"><img class="jp-gu" alt="" src="' + retrato(guia, "fala") + '"><div><p class="jg-k">Fase ' + (ci + 1) + " de " + P.cont.length + (p.ok ? " · vencida" : lib ? "" : " · bloqueada") + "</p><h2>" + esc(c.n) + '</h2><p class="jp-di">' + esc(p.t || "") + "</p></div></div>"
-      + (lib ? "" : '<p class="jp-tr">Vença a fase anterior, <b>' + esc(P.cont[ci - 1].n) + "</b>, para liberar esta. As aulas continuam abertas em Conteúdos.</p>")
+      + (lib ? "" : '<p class="jp-tr">Vença a fase anterior, <b>' + esc(P.cont[ci - 1].n) + "</b>, para liberar esta." + (p.arc ? "" : " As aulas continuam abertas em Conteúdos.") + "</p>")
       + '<p class="jp-rc"><i></i>' + (p.ok ? "Recompensa recebida: 40 fótons e 20 de luz" : "Recompensa: <b>40 fótons</b> e <b>20 de luz</b>" + (ci + 1 === Math.ceil(g.n / 2) ? " · abre o <b>baú do meio do caminho</b>" : ci + 1 === g.n ? " · recupera o <b>" + esc(P.cr) + "</b>" : "")) + "</p>"
-      + '<div class="jp-mt"><div><span>Aulas lidas</span><b>' + p.la + "/" + p.na + '</b><i class="jp-bar"><i style="width:' + (p.na ? p.la / p.na * 100 : 0) + '%"></i></i></div><div><span>Exercícios feitos</span><b>' + p.fe + "/" + p.ne + '</b><i class="jp-bar"><i style="width:' + (p.ne ? p.fe / p.ne * 100 : 100) + '%"></i></i></div></div>'
+      + (p.arc ? painelArc(P, ci, c, p, o, lib) : ('<div class="jp-mt"><div><span>Aulas lidas</span><b>' + p.la + "/" + p.na + '</b><i class="jp-bar"><i style="width:' + (p.na ? p.la / p.na * 100 : 0) + '%"></i></i></div><div><span>Exercícios feitos</span><b>' + p.fe + "/" + p.ne + '</b><i class="jp-bar"><i style="width:' + (p.ne ? p.fe / p.ne * 100 : 100) + '%"></i></i></div></div>'
       + '<div class="jp-bts"><button class="jg-bt" type="button" data-ab>' + (o["ab:" + P.id + ":" + ci] ? "Rever a cena da fase" : "Começar a fase") + "</button>" + (jogo ? '<a class="jg-bt lin" href="' + R + "arcade/#" + jogo + '">Treinar: ' + JOGO_N[jogo] + "</a>" : "") + "</div>"
-      + '<p class="jp-lt">Aulas desta fase</p><ol class="jp-au">' + p.aulas.map(function (x) { var ok = x.lida && x.f === x.n; return '<li class="' + (ok ? "ok" : "") + '"><a href="' + A.aulaUrl(c.c, x.i) + '"><span class="jp-ck">' + (ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : "") + "</span><span class=\"jp-at\">" + esc(x.t) + "</span><small>" + (x.lida ? "lida" : "não lida") + (x.n ? " · " + x.f + "/" + x.n + " exercícios" : "") + "</small></a></li>"; }).join("") + "</ol></div>";
+      + '<p class="jp-lt">Aulas desta fase</p><ol class="jp-au">' + p.aulas.map(function (x) { var ok = x.lida && x.f === x.n; return '<li class="' + (ok ? "jp-fez" : "") + '"><a href="' + A.aulaUrl(c.c, x.i) + '"><span class="jp-ck">' + (ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : "") + "</span><span class=\"jp-at\">" + esc(x.t) + "</span><small>" + (x.lida ? "lida" : "não lida") + (x.n ? " · " + x.f + "/" + x.n + " exercícios" : "") + "</small></a></li>"; }).join("") + "</ol></div>"));
     el.querySelector(".jp-x").onclick = function () { el.className = "jp-pain"; el.innerHTML = ""; main.querySelectorAll(".jp-no.sel").forEach(function (x) { x.classList.remove("sel"); }); };
+    el.querySelectorAll("[data-arc]").forEach(function (x) { x.onclick = function () { abreJogo(c.j); }; });
     el.querySelector("[data-ab]").onclick = function () { cena(c.ab, IMG + "ponte.webp", c.n, function () { marca("ab:" + P.id + ":" + ci); painel(main, P, ci, planProg(P), aberto); }); };
   }
   function rota(main) {
     var h = location.hash.replace(/^#/, "").split("/"), P = null;
     for (var i = 0; i < PLANETAS.length; i++) if (PLANETAS[i].id === h[0]) P = PLANETAS[i];
     window.scrollTo(0, 0);
-    if (P) planeta(main, P, h[1] ? +h[1] - 1 : null); else galaxia(main);
+    if (P) planeta(main, P, h[1] ? +h[1] - 1 : null); else galaxia(main, h[0] === "c2" ? 2 : 1);
   }
   window.PT_JORNADA = function (main, raiz, api) {
     R = raiz; A = api; IMG = R + "personagens/jornada/";

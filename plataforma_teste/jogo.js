@@ -365,6 +365,7 @@
     { id: "t-c-folga", c: "tit", n: "De folga na estação", req: { col: "folga" }, ex: 1 },
     { id: "t-j-abaco", c: "tit", n: "Contador de Ábaco", req: { jor: "abaco" }, ex: 1 }, { id: "t-j-inercia", c: "tit", n: "Domador do g", req: { jor: "inercia" }, ex: 1 }, { id: "t-j-parabola", c: "tit", n: "Guardião do π", req: { jor: "parabola" }, ex: 1 },
     { id: "t-j-limes", c: "tit", n: "No limite do e", req: { jor: "limes" }, ex: 1 }, { id: "t-j-quanta", c: "tit", n: "Em dois lugares ao mesmo tempo", req: { jor: "quanta" }, ex: 1 }, { id: "t-j-horizonte", c: "tit", n: "Quase tão rápido quanto c", req: { jor: "horizonte" }, ex: 1 },
+    { id: "t-j-troco", c: "tit", n: "Mão boa de conta", req: { jor: "troco" }, ex: 1 }, { id: "t-j-curvatura", c: "tit", n: "Leitor de curvas", req: { jor: "curvatura" }, ex: 1 }, { id: "t-j-impulso", c: "tit", n: "Artilheiro orbital", req: { jor: "impulso" }, ex: 1 }, { id: "t-j-faisca", c: "tit", n: "Acendedor de planetas", req: { jor: "faisca" }, ex: 1 },
     { id: "t-j-10", c: "tit", n: "Tripulante de campanha", req: { jorf: 10 }, ex: 1 }, { id: "t-j-25", c: "tit", n: "Cartógrafo de continentes", req: { jorf: 25 }, ex: 1 }, { id: "t-c-hist", c: "tit", n: "Salvou o universo estudando", req: { col: "hist" }, ex: 1 },
     { id: "t-nivel", c: "tit", n: "Título do nível", p: 0 }, { id: "t-pega", c: "tit", n: "Caçador de pegadinhas", p: 250 }, { id: "t-calc", c: "tit", n: "Calculista de bordo", p: 250 },
     { id: "t-carto", c: "tit", n: "Cartógrafo do céu", p: 250 }, { id: "t-noct", c: "tit", n: "Notívago", req: { noites: 7 }, ex: 1 }, { id: "t-semana", c: "tit", n: "Tripulante da semana", req: { sem: 1 }, ex: 1 },
@@ -418,7 +419,7 @@
   }
   function reqOk(i) { var r = i.req; if (!r) return true; return (!r.lv || nivel(D.luz) >= r.lv) && (!r.noites || (D.noites || 0) >= r.noites) && (!r.sem || ((J().mis || {}).semOk || 0) >= r.sem) && (!r.jor || !!jorEst()["fim:" + r.jor]) && (!r.jorf || jorFases() >= r.jorf) && reqV35(r); }
   // V50: progresso do Modo História (cristais e fases vencidas) como condição de item
-  var JORN = { abaco: "Ábaco", inercia: "Inércia", parabola: "Parábola Prime", limes: "Limes", quanta: "Quanta", horizonte: "Horizonte" };
+  var JORN = { abaco: "Ábaco", inercia: "Inércia", parabola: "Parábola Prime", limes: "Limes", quanta: "Quanta", horizonte: "Horizonte", troco: "Troco", curvatura: "Curvatura", impulso: "Impulso", faisca: "Faísca" };
   function jorEst() { var o = {}; try { o = JSON.parse(localStorage.getItem("pt_jor") || "{}") || {}; } catch (e) {} var j = J().jor || {}; for (var k in j) o[k] = o[k] || j[k]; return o; }
   function jorFases() { var o = jorEst(), n = 0; for (var k in o) if (k.indexOf("fe:") === 0) n++; return n; }
   function reqV35(r) {
@@ -426,7 +427,7 @@
     if (!r.combo && !r.st && !r.dom && r.liga == null && !r.col) return true; var j = J(), e = j.ex || {}, st = e.st || {}, tot = 0, dom = 0; for (var k in st) { tot += st[k]; if (st[k] >= 3) dom++; }
     return (!r.combo || (e.melhor || 0) >= r.combo) && (!r.st || tot >= r.st) && (!r.dom || dom >= r.dom) && (r.liga == null || ((j.liga || {}).max || 0) >= r.liga) && (!r.col || (CM[r.col] && colN(CM[r.col]) === CM[r.col].it.length));
   }
-  function reqTxt(i) { var r = i.req || {}; return r.jor ? "Recupere o cristal de " + JORN[r.jor] : r.jorf ? Math.min(jorFases(), r.jorf) + " de " + r.jorf + " fases do Modo História" : r.vin ? Math.min(vin(r.vin), VIN_N) + " de " + VIN_N + " acertos com " + PM[r.vin].n : r.lv ? "Nível " + r.lv : r.noites ? r.noites + " noites seguidas" : r.sem ? "1 semana completa de missões" : r.combo ? "Combo de " + r.combo + " acertos" : r.st ? r.st + " estrelas de bloco" : r.dom ? r.dom + " blocos dominados" : r.liga != null ? "Chegar à Liga Ouro" : r.col ? "Coleção " + CM[r.col].n + " completa" : ""; }
+  function reqTxt(i) { var r = i.req || {}; return r.jor ? "Restaure o planeta " + JORN[r.jor] : r.jorf ? Math.min(jorFases(), r.jorf) + " de " + r.jorf + " fases do Modo História" : r.vin ? Math.min(vin(r.vin), VIN_N) + " de " + VIN_N + " acertos com " + PM[r.vin].n : r.lv ? "Nível " + r.lv : r.noites ? r.noites + " noites seguidas" : r.sem ? "1 semana completa de missões" : r.combo ? "Combo de " + r.combo + " acertos" : r.st ? r.st + " estrelas de bloco" : r.dom ? r.dom + " blocos dominados" : r.liga != null ? "Chegar à Liga Ouro" : r.col ? "Coleção " + CM[r.col].n + " completa" : ""; }
   function tem(i) { if (vip()) return true; var j = lj(); return i.p === 0 || (i.req && reqOk(i)) || j.loja.tem.indexOf(i.id) >= 0; }
   function eq(c) { var id = lj().loja.eq[c]; return id && LM[id] && tem(LM[id]) ? id : PAD[c]; }
   function tituloEq(lv) { var t = eq("tit"); return t !== "t-nivel" ? LM[t].n : titulo(lv); }

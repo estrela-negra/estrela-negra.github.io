@@ -4950,7 +4950,7 @@ body.tema-escuro .ax-go{background:#EDE7FF;color:#14121A}
 .jp-au a{display:grid;grid-template-columns:22px 1fr;column-gap:10px;padding:9px 10px;border-radius:12px;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.12);transition:border-color .2s,background .2s}
 .jp-au a:hover{border-color:#8762F3;background:rgba(135,98,243,.14)}
 .jp-ck{grid-row:span 2;align-self:center;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center}.jp-ck svg{width:11px;height:11px;stroke-width:3}
-.jp-au li.ok .jp-ck{background:var(--jo);border-color:var(--jo);color:#14121A}
+.jp-au li.jp-fez .jp-ck{background:var(--jo);border-color:var(--jo);color:#14121A}
 .jp-at{font-size:12.5px;font-weight:600;line-height:1.3}.jp-au small{font-size:10.5px;color:rgba(255,255,255,.6)}
 /* 22/12: chamada do Modo História no Início + grade "Onde você está" sem buraco quando há 3 etapas */
 .mh-ban{position:relative;display:flex;align-items:center;gap:24px;margin:28px 0 8px;padding:26px 30px;border-radius:22px;overflow:hidden;background:#14121A;color:#fff;text-decoration:none;font-family:"Space Grotesk",sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.08);transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s}
@@ -5228,10 +5228,59 @@ html body #pt .jf-c{grid-template-columns:32px minmax(0,1fr) 18px;column-gap:12p
 html body #pt .jf-c>i{grid-column:2;grid-row:2;align-self:center}html body #pt .jf-c.fe>i{grid-row:2}html body #pt .jf-c>.jp-bar{display:none}html body #pt .jf-c>.jf-rc{grid-column:2;grid-row:3;justify-self:start}html body #pt .jf-c>.jf-rc:empty{display:none}.jf-sv{grid-column:3;grid-row:1}}
 .jc-tx{padding:16px 18px 18px}.jc-tx b{font-size:20px}.jc-tx em{margin-top:2px;font-size:13px}
 .jc-pe{display:flex;align-items:center;gap:12px;margin-top:16px}html body #pt .jc-pe .jp-bar{flex:1;margin:0;height:4px}.jc-pe>i{flex:none;font:500 11px "JetBrains Mono",monospace;font-style:normal;color:var(--ax-mu,rgba(22,20,28,.62))}
+/* V53 (22/12): Modo História maior e mais direto: marcadores, botões e nomes legíveis; abas de capítulo; legenda */
+.jg-caps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px;font-family:"Space Grotesk",sans-serif}
+.jg-caps a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 20px;border-radius:16px;text-decoration:none;background:var(--ax-pan,#fff);color:var(--ax-tx,#16141C);box-shadow:0 0 0 1px var(--ax-fio,rgba(22,20,28,.1));transition:box-shadow .2s,background .2s}
+.jg-caps a:hover{box-shadow:0 0 0 1.5px #8762F3}.jg-caps span{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body #pt .jg-caps small{font:600 10.5px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#8762F3}
+.jg-caps b{font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jg-caps i{flex:none;font:500 12px "JetBrains Mono",monospace;font-style:normal;color:var(--ax-mu,rgba(22,20,28,.6))}
+.jg-caps a.on{background:#14121A;color:#fff;box-shadow:none}html body #pt .jg-caps a.on small{color:#C9B5FF}.jg-caps a.on i{color:rgba(255,255,255,.66)}
+html body #pt .jg-cab,html body #pt .jp-hud{padding:30px 34px;gap:40px}
+html body #pt .jg-tela h1,html body #pt .jp-tela .jp-tit h1{font-size:clamp(26px,3.4cqw,42px)}
+html body #pt .jg-tela .jg-k,html body #pt .jp-tela .jg-k{font-size:clamp(10.5px,1cqw,12.5px)}
+html body #pt .jg-tela .jg-d{font-size:clamp(14px,1.25cqw,16.5px);max-width:520px}
+.jp-vol{width:clamp(44px,4cqw,56px);height:clamp(44px,4cqw,56px)}.jp-vol svg{width:22px;height:22px}
+.jp-hud .jv-es{width:clamp(56px,5.4cqw,76px);height:clamp(56px,5.4cqw,76px)}
+.jh-lado{width:min(440px,42%);gap:16px}.jh-pg b{font-size:clamp(14px,1.3cqw,17px)}.jh-pg em{font-size:12.5px}.jh-pg .jp-bar{height:6px}
+html body #pt .jp-cta{min-height:clamp(60px,5.4cqw,72px);padding:10px 24px 11px 28px}
+html body #pt .jp-cta small{font-size:clamp(10px,.9cqw,11.5px)}html body #pt .jp-cta b{font-size:clamp(16px,1.5cqw,20px)}.jp-cta svg{width:24px;height:24px}
+.jh-ls{gap:10px}.jh-ln{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);text-decoration:none;font-size:13.5px;font-weight:600;color:#fff;transition:background .2s,box-shadow .2s}
+.jh-ln:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+/* planetas da galáxia */
+.jg-pl{width:13%;margin:-6.5% 0 0 -6.5%}
+html body #pt .jg-rot{padding:8px 16px 9px;border-radius:14px;margin-top:1.3cqw}.jg-rot b{font-size:clamp(14px,1.6cqw,21px)}.jg-rot i{font-size:clamp(10.5px,1cqw,13px)}
+
+/* marcadores do mapa */
+.jp-md{width:clamp(40px,4cqw,62px);height:clamp(40px,4cqw,62px);font-size:clamp(15px,1.6cqw,24px);border-width:3px;box-shadow:0 6px 16px -4px rgba(9,6,20,.75)}
+.jp-md svg{width:46%;height:46%}
+.jp-no.fe .jp-md{width:clamp(32px,3cqw,46px);height:clamp(32px,3cqw,46px);border-width:2px;background:rgba(20,18,26,.86)}.jp-no.fe .jp-md svg{width:44%;height:44%}
+.jp-no.ab .jp-md{background:#14121A}
+.jp-no.at .jp-md{box-shadow:0 0 0 6px rgba(135,98,243,.35),0 6px 16px -4px rgba(9,6,20,.75)}
+.jp-nm{opacity:1;transform:translate(-50%,0);top:calc(100% + 8px);font-size:clamp(11.5px,1.1cqw,15px);padding:.45em 1em .5em;background:rgba(20,18,26,.92)}
+.jp-no.fe .jp-nm{color:rgba(255,255,255,.74);background:rgba(20,18,26,.74);box-shadow:none}
+.jp-no.at .jp-nm{background:#8762F3;color:#fff;font-size:clamp(12.5px,1.25cqw,17px);box-shadow:0 8px 18px -8px rgba(9,6,20,.8)}
+.jp-no.at .jp-nm:before{content:"▸ "}
+.jp-no:hover .jp-nm{background:#14121A;color:#fff;box-shadow:0 0 0 1.5px #8762F3}.jp-no.at:hover .jp-nm{background:#9877F5}
+html body #pt .jp-leg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:0;padding:14px 34px;background:#14121A;border-top:1px solid rgba(255,255,255,.08);font:500 13px "Space Grotesk",sans-serif;color:rgba(255,255,255,.7)}
+html body #pt .jp-leg em{font-style:normal;margin-right:auto;color:#fff;font-weight:600}
+.jp-leg span{display:inline-flex;align-items:center;gap:8px}.jp-leg i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff;background:#14121A}
+.jp-leg i.at{background:#8762F3}.jp-leg i.ok{background:#E6C27A;box-shadow:none}.jp-leg i.fe{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+/* painel da fase */
+.jp-pain.on{width:min(460px,calc(100% - 32px))}.jp-ct{padding:24px 24px 26px}.jp-ct h2{font-size:24px}.jp-di{font-size:14px}
+.jp-x{width:40px;height:40px}.jp-x svg{width:16px;height:16px}
+html body #pt .jp-rc{font-size:14px;padding:11px 14px}.jp-mt span{font-size:12.5px}.jp-mt b{font-size:20px}
+.jp-at{font-size:14px}.jp-au small{font-size:12px}.jp-au a{padding:11px 12px}.jp-au a[aria-disabled]{opacity:.55;pointer-events:none}
+.jw-bt{flex:none;height:40px;padding:0 18px;border-radius:999px;border:0;background:#8762F3;color:#fff;font:600 13px "Space Grotesk",sans-serif;cursor:pointer}.jw-bt:hover{background:#9877F5}
+.jn-cx.q-bar{background:#FBEDE2;color:#2A1A22;border-radius:8px;box-shadow:0 0 0 1px #14121A,0 0 0 3px #F08A6B,0 30px 70px -20px rgba(4,3,10,.9)}
+.jn-cx.q-bar:before{box-shadow:-3px -3px 0 #F08A6B}.jn-cx.q-bar .jn-cab{background:#F08A6B;color:#2A1A22}html body .jn .q-bar .jn-pp{color:rgba(42,26,34,.72);border-left-color:rgba(42,26,34,.3)}
+.jn-cx.q-bar .jn-pe{border-top:1px dashed rgba(42,26,34,.3);color:rgba(42,26,34,.55)}.jn-cx.q-bar .jn-dica i{color:#C2553A}.jn-cx.q-bar .jn-rt{box-shadow:0 0 0 2px #F08A6B,0 0 0 5px rgba(240,138,107,.2)}
+.jn-holo img{width:78%}
+@container (max-width:900px){.jp-no.fe .jp-nm{opacity:0}.jp-no.fe:hover .jp-nm{opacity:1}}
+@container (max-width:760px){.jg-caps{grid-template-columns:1fr}.jg-caps a{padding:12px 16px}.jg-pl{width:auto;margin:0}html body #pt .jp-leg{padding:12px 16px;gap:6px 16px;font-size:12px}html body #pt .jp-leg em{flex:1 1 100%}.jh-ls{flex-wrap:wrap}}
 /* painel da fase: recompensa com respiro e botão principal em destaque */
 html body #pt .jp-rc{margin:0 0 12px}.jp-top{margin-bottom:18px}
 html body #pt .jp-bts{flex-direction:column;gap:8px}
-html body #pt .jp-bts .jg-bt{height:48px;justify-content:center;font-size:14px;background:#8762F3;border-color:#8762F3;color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body #pt .jp-bts .jg-bt{height:54px;font-size:15.5px!important;justify-content:center;font-size:14px;background:#8762F3;border-color:#8762F3;color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 html body #pt .jp-bts .jg-bt:hover{background:#9877F5;border-color:#9877F5}
 html body #pt .jp-bts .jg-bt.lin{height:42px;background:transparent;border-color:rgba(255,255,255,.22);color:#fff;font-size:13px}html body #pt .jp-bts .jg-bt.lin:hover{background:rgba(255,255,255,.08)}
 @container (max-width:760px){html body #pt .jg-cab,html body #pt .jp-hud{flex-direction:column;align-items:stretch;gap:18px;padding:20px 16px}.jh-lado{width:100%}.jp-hud .jv-es{width:44px;height:44px}html body #pt .jg-tela .jg-d{font-size:13.5px}
