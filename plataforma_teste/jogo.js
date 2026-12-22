@@ -1454,7 +1454,7 @@
     if (!nx) return; var fb = li.querySelector(".exa-fb"); if (!fb) return;
     var b = document.createElement("button"); b.type = "button"; b.className = "vx-prox"; b.innerHTML = 'Próximo exercício <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     b.onclick = function () { nx.scrollIntoView({ behavior: "smooth", block: "center" }); var inp = nx.querySelector(".exa input"); if (inp) setTimeout(function () { inp.focus({ preventScroll: true }); }, 450); };
-    fb.appendChild(b);
+    fb.appendChild(b); setTimeout(function () { try { if (li.classList.contains("fez") && (!document.activeElement || document.activeElement === document.body || li.contains(document.activeElement))) b.focus({ preventScroll: true }); } catch (e) {} }, 60);
   }
   document.addEventListener("pt:ex", function (ev) {
     if (!G() || !document.body.classList.contains("jogo")) return;

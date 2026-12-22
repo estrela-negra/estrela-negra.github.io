@@ -4371,3 +4371,50 @@ body .pt .vx-alvo b{color:#fff;font-weight:600}
 @keyframes vx-feliz{0%{transform:translateY(0) scale(1)}22%{transform:translateY(-16px) scale(1.08)}44%{transform:translateY(0) scale(.97)}62%{transform:translateY(-7px) scale(1.03)}100%{transform:translateY(0) scale(1)}}
 @keyframes vx-ops{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}60%{transform:rotate(5deg)}}
 @media (prefers-reduced-motion:reduce){.jf2 .jf-fig,.jb .jf-fig,.j-trip .j-trip-fig,.jf-fig .jac{translate:none}.ly.vx-feliz,.ly.vx-ops{animation:none}}
+
+/* ===================== V39 · 21/12 · trilhas como mapa de fases, modo foco e atalhos ===================== */
+body.jogo:has(.tr3) .pt-topo{display:none}
+.tr2{margin-bottom:18px}
+.tr3{position:relative;display:flex;flex-direction:column;gap:14px}
+.tr3-svg{position:absolute;left:0;top:0;pointer-events:none;z-index:1;overflow:visible}
+.tr3-svg path{fill:none;stroke-linecap:round}
+.tr3-l{stroke:var(--w-fio,#D9D3EC);stroke-width:5;stroke-dasharray:2 12}
+.tr3-lf{stroke:#8762F3;stroke-width:5}
+.tr3-f{display:grid;grid-template-columns:230px minmax(0,1fr);background:var(--w-bg,#fff);border:1px solid var(--w-fio,#E4DFF2);border-radius:22px;overflow:hidden}
+.tr3-f.t3-atual{border-color:#8762F3;box-shadow:0 14px 40px rgba(110,80,220,.12)}
+.tr3-h{display:grid;grid-template-columns:32px minmax(0,1fr);align-content:start;gap:4px 12px;padding:24px 20px;background:var(--w-cab,#F5F2FC);position:relative;z-index:2}
+.tr3-h em{grid-row:1/3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--w-k,#8762F3);font-style:normal;font:500 12px "JetBrains Mono",ui-monospace,monospace;color:var(--w-tx)}
+.tr3-h em svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tr3-h b{font-size:17px;font-weight:500;color:var(--w-tx)}.tr3-h small{grid-column:2;font-size:12.5px;line-height:1.4;color:var(--w-mu)}
+.tr3-h .vbar{grid-column:2;margin-top:10px}.tr3-h .tr3-n{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px}
+.tr3-f.t3-feita .tr3-h em{background:#C9962B;border-color:#C9962B;color:#fff}
+.tr3-f.t3-atual .tr3-h em{background:#16121F;border-color:#16121F;color:#fff}
+.tr3-nos{list-style:none;margin:0;padding:26px 20px 26px 8px;display:flex;flex-direction:column;gap:26px}
+.tr3-no{position:relative;z-index:2;margin-left:calc(var(--o) * 1%)}
+.tr3-no a{display:inline-flex;align-items:center;gap:16px;text-decoration:none;color:var(--w-tx);max-width:100%}
+.tr3-no .ji{flex:none;transition:transform .25s cubic-bezier(.2,.7,.2,1)}.tr3-no a:hover .ji,.tr3-no a:hover .tr3-ch{transform:translateY(-4px) scale(1.03)}
+.tr3-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tr3-tx b{font-size:15.5px;font-weight:500;line-height:1.25}.tr3-tx small{font-size:12.5px;color:var(--w-mu)}
+.tr3-tx em{align-self:flex-start;font-style:normal;font:500 10.5px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#8762F3;border-radius:99px;padding:3px 9px;margin-bottom:4px}
+.tr3-ir{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:8px;padding:8px 14px;border-radius:99px;background:#16121F;color:#fff;font-style:normal;font-size:13px}
+.tr3-ir svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tr3-no.t3-aqui .ji{box-shadow:0 0 0 4px var(--w-bg,#fff),0 0 0 6px #8762F3;border-radius:18px;animation:tr3-pulsa 2.4s ease-in-out infinite}
+@keyframes tr3-pulsa{0%,100%{box-shadow:0 0 0 4px var(--w-bg,#fff),0 0 0 6px #8762F3}50%{box-shadow:0 0 0 4px var(--w-bg,#fff),0 0 0 6px #8762F3,0 0 0 14px rgba(135,98,243,.16)}}
+.tr3-ch{flex:none;width:64px;height:64px;margin:0 10px;border-radius:50%;display:grid;place-items:center;background:var(--w-bg,#fff);border:2px dashed var(--w-mu2,#B8B0D0);color:var(--w-mu);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.tr3-ch svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tr3-no.t3-chefe.t3-ok .tr3-ch{border:2px solid #C9962B;color:#C9962B;background:#FFF8E8}
+body.tema-escuro .tr3-f{background:#17141F;border-color:#2B2740}body.tema-escuro .tr3-h{background:#1D1929}
+body.tema-escuro .tr3-ch{background:#17141F}body.tema-escuro .tr3-l{stroke:#3A3552}
+body.tema-escuro .tr3-ir,body.tema-escuro .tr3-f.t3-atual .tr3-h em{background:#8762F3}
+body.tema-escuro .tr3-no.t3-aqui .ji{box-shadow:0 0 0 4px #17141F,0 0 0 6px #8762F3;animation:none}
+@media (max-width:900px){.tr3-f{grid-template-columns:1fr}.tr3-nos{padding:22px 14px}.tr3-no{margin-left:calc(var(--o) * .55%)}.tr3-no .ji{transform-origin:left center}}
+@media (prefers-reduced-motion:reduce){.tr3-no.t3-aqui .ji{animation:none}}
+/* modo foco: enquanto o pomodoro roda, só o conteúdo fica na tela */
+body.pt-focado .pt-app2{display:block!important}
+body.pt-focado .pt-app2>:not(.pt-main){display:none!important}
+body.pt-focado .pt-main{max-width:820px;margin-inline:auto}
+body.pt-focado .pt-grid{display:block!important}
+body.pt-focado .j-trip,body.pt-focado .j-pop,body.pt-focado .j-dicas,body.pt-focado .ly,body.pt-focado .mus,body.pt-focado .pt-rod,body.pt-focado .ax-bar nav,body.pt-focado .j-diaria{display:none!important}
+body.pt-focado .materia{font-size:1.04em}
+/* dica dos atalhos, só em telas com teclado */
+@media (hover:hover){.exr::after,.bx-lista::after{content:"Atalhos: Enter confere e avança · J e K trocam de exercício · R abre a resolução";display:block;margin-top:18px;font:500 11.5px "JetBrains Mono",ui-monospace,monospace;color:var(--w-mu2,#9A93B5)}}

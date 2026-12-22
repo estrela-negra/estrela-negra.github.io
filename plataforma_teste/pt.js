@@ -979,14 +979,31 @@
       + '<nav class="tr2-ops" aria-label="Escolha a trilha">' + TRILHAS.map(function (x) { var r = trResumo(x); return '<a href="?t=' + x.id + '" class="vchip' + (x === T ? " on" : "") + '">' + esc(x.t) + "<small>" + Math.round(100 * r.p) + "%</small></a>"; }).join("") + "</nav>";
     h += '<section class="vp tr2"><header class="tr2-cab"><div class="vring"><b>' + Math.round(100 * RS.p) + '<small>%</small></b></div><div class="tr2-pb"><p class="vk">Trilha · ' + esc(T.s) + "</p><h3>" + esc(T.t) + '</h3><div class="vbar"><i style="width:' + Math.round(100 * RS.p) + '%"></i></div><small>' + RS.af + "/" + RS.a + " conteúdos · " + RS.f + "/" + RS.n + " disciplinas · " + esc(T.d) + "</small></div>"
       + (RS.prox ? '<a class="vpill" href="' + pu + '">' + (RS.af ? "Continuar" : "Começar") + ": " + esc(RS.prox.m.t) + " " + ICV.seta + "</a>" : '<span class="vpill">' + ICV.ok + " Trilha concluída</span>") + "</header>"
-      + '<div class="tr2-tab" style="--n:' + fases.length + '">' + fases.map(function (F, k) {
-        var st = F.na && F.nf >= F.na ? "feita" : k === atual ? "atual" : "";
-        return '<div class="tr2-col' + (st ? " " + st : "") + '"><div class="tr2-h"><em>' + (st === "feita" ? ICV.ok : k + 1) + "</em><b>" + esc(F.fz[0]) + "</b><small>" + esc(F.fz[1]) + '</small><span class="vbar"><i style="width:' + (F.na ? Math.round(100 * F.nf / F.na) : 0) + '%"></i></span><small class="tr2-n">' + F.nf + "/" + F.na + ' conteúdos</small></div><div class="tr2-its">'  + F.ds.map(function (d) {
-          var ff = discFeitas(d.c, d.mi), ok = ff >= d.m.n;
-          return '<a class="tr2-it' + (ok ? " ok" : "") + '" href="' + discUrl(d.c, d.mi) + '">' + tile(d.c, d.mi, { w: 92, q: ok ? "✓" : ff + "/" + d.m.n, cls: ok || ff ? "" : "apag" }) + "<b>" + esc(d.m.t) + "</b><small>" + esc(C[d.c].area) + "</small></a>";
-        }).join("") + "</div></div>";
-      }).join("") + "</div></section>";
+      + "</section>";
+    // V39 (21/12): mapa de fases. Cada disciplina é uma parada num caminho que serpenteia; no fim de cada etapa, um simulado.
+    var no = 0, achou = false;
+    h += '<section class="tr3" id="tr3"><svg class="tr3-svg" aria-hidden="true"><path class="tr3-l"/><path class="tr3-lf"/></svg>' + fases.map(function (F, k) {
+      var st = F.na && F.nf >= F.na ? "feita" : k === atual ? "atual" : "";
+      var nos = F.ds.map(function (d) {
+        var ff = discFeitas(d.c, d.mi), ok = ff >= d.m.n, aqui = !ok && !achou; if (aqui) achou = true;
+        var o = [6, 24, 38, 24][no++ % 4];
+        return '<li class="tr3-no' + (ok ? " t3-ok" : aqui ? " t3-aqui" : ff ? " t3-meio" : "") + '" style="--o:' + o + '"><a href="' + (aqui && pu ? pu : discUrl(d.c, d.mi)) + '">' + tile(d.c, d.mi, { w: 84, q: ok ? "✓" : ff + "/" + d.m.n, cls: ok || ff || aqui ? "" : "apag" })
+          + '<span class="tr3-tx">' + (aqui ? '<em>Você está aqui</em>' : "") + "<b>" + esc(d.m.t) + "</b><small>" + esc(C[d.c].area) + " · " + (ok ? "concluída" : ff + " de " + d.m.n + " conteúdos") + "</small>" + (aqui ? '<i class="tr3-ir">' + (ff ? "Continuar" : "Começar") + " " + ICV.seta + "</i>" : "") + "</span></a></li>";
+      }).join("");
+      var o2 = [6, 24, 38, 24][no++ % 4];
+      nos += '<li class="tr3-no t3-chefe' + (st === "feita" ? " t3-ok" : "") + '" style="--o:' + o2 + '"><a href="' + R + 'questoes/"><span class="tr3-ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4m0 1h11l-2.5 3.5L17 12H6"/></svg></span><span class="tr3-tx"><b>Simulado da etapa</b><small>' + (st === "feita" ? "Etapa concluída: teste o que ficou." : "Feche a etapa com questões de prova.") + "</small></span></a></li>";
+      return '<div class="tr3-f' + (st ? " t3-" + st : "") + '"><header class="tr3-h"><em>' + (st === "feita" ? ICV.ok : k + 1) + "</em><b>" + esc(F.fz[0]) + "</b><small>" + esc(F.fz[1]) + '</small><span class="vbar"><i style="width:' + (F.na ? Math.round(100 * F.nf / F.na) : 0) + '%"></i></span><small class="tr3-n">' + F.nf + "/" + F.na + ' conteúdos</small></header><ol class="tr3-nos">' + nos + "</ol></div>";
+    }).join("") + "</section>";
     main.innerHTML = h;
+    function linha() {
+      var bx = document.getElementById("tr3"); if (!bx) return; var r0 = bx.getBoundingClientRect(), sv = bx.querySelector("svg"), P = [], fim = -1;
+      [].forEach.call(bx.querySelectorAll(".tr3-no"), function (li, n) { var ic = li.querySelector(".ji, .tr3-ch"); if (!ic) return; var r = ic.getBoundingClientRect(); P.push([r.left - r0.left + r.width / 2, r.top - r0.top + r.height / 2]); if (li.classList.contains("t3-ok") && fim === P.length - 2) fim = P.length - 1; });
+      function d(n) { var t = ""; for (var q = 0; q <= n && q < P.length; q++) { var a = P[q]; if (!q) t = "M" + a[0].toFixed(1) + " " + a[1].toFixed(1); else { var b = P[q - 1], my = ((a[1] + b[1]) / 2).toFixed(1); t += " C" + b[0].toFixed(1) + " " + my + "," + a[0].toFixed(1) + " " + my + "," + a[0].toFixed(1) + " " + a[1].toFixed(1); } } return t; }
+      sv.setAttribute("width", r0.width); sv.setAttribute("height", r0.height);
+      sv.querySelector(".tr3-l").setAttribute("d", d(P.length - 1)); sv.querySelector(".tr3-lf").setAttribute("d", fim >= 0 ? d(Math.min(fim + 1, P.length - 1)) : "");
+    }
+    linha(); setTimeout(linha, 400); setTimeout(linha, 1500); if (!trilhas.rs) { trilhas.rs = 1; addEventListener("resize", linha); }
+    var aq = main.querySelector(".tr3-no.t3-aqui"); if (aq && !QS.get("t")) setTimeout(function () { var r = aq.getBoundingClientRect(); if (r.top > innerHeight * .8) scrollTo({ top: scrollY + r.top - innerHeight * .45, behavior: "smooth" }); }, 700);
   }
 
   // ---------- Meu desempenho (acertos por disciplina e por aula)
@@ -1584,17 +1601,17 @@
   function foco(alterna) {
     var b = document.querySelector("[data-foco]"); if (!b) return;
     var fim = +(localStorage.getItem("pt_foco") || 0);
-    if (alterna) { if (fim > Date.now()) { if (!confirm("Parar o foco agora?")) return; fim = 0; } else fim = Date.now() + 25 * 60000; localStorage.setItem("pt_foco", fim); }
+    if (alterna) { if (fim > Date.now()) { fim = 0; } else fim = Date.now() + 25 * 60000; localStorage.setItem("pt_foco", fim); }
     clearInterval(FOCO_T);
     function tic() {
       var r = fim - Date.now();
       if (r <= 0) {
-        b.classList.remove("on"); b.innerHTML = "<i>◷</i> Foco 25 min";
+        b.classList.remove("on"); b.innerHTML = "<i>◷</i> Foco 25 min"; document.body.classList.remove("pt-focado");
         if (fim) { localStorage.removeItem("pt_foco"); clearInterval(FOCO_T); fim = 0; toast("Pomodoro feito. Levanta, bebe água: 5 min de pausa."); document.title = document.title.replace(/^\(\d+:\d+\) /, ""); }
         return;
       }
       var mm = Math.floor(r / 60000), ss = Math.floor(r % 60000 / 1000), t = mm + ":" + (ss < 10 ? "0" : "") + ss;
-      b.classList.add("on"); b.innerHTML = "<i>◷</i> " + t;
+      b.classList.add("on"); b.innerHTML = "<i>◷</i> " + t + " · sair"; document.body.classList.add("pt-focado");
       document.title = "(" + t + ") " + document.title.replace(/^\(\d+:\d+\) /, "");
     }
     tic(); if (fim > Date.now()) FOCO_T = setInterval(tic, 1000);
@@ -2172,4 +2189,19 @@
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { fechaModal(); var gv = document.getElementById("pt-gaveta"); if (gv && !gv.hidden) { gv.hidden = true; document.body.classList.remove("sem-rolar"); } } });
   document.addEventListener("input", function (ev) { if (ev.target.id === "pt-busca") filtra(); if (ev.target.id === "pt-busca-g") buscaG(ev.target.value); });
   document.addEventListener("focusout", function (ev) { if (ev.target.id === "pt-busca-g") setTimeout(function () { document.getElementById("pt-busca-r").hidden = true; }, 200); });
+
+  // V39 (21/12): atalhos nos exercícios. J/K trocam de exercício, R abre a resolução; Enter confere (já era do formulário).
+  document.addEventListener("keydown", function (ev) {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var L = [].filter.call(document.querySelectorAll(".exq"), function (x) { return x.offsetParent; }); if (!L.length) return;
+    var t = ev.target, emCampo = t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName), noEx = t && t.closest && t.closest(".exq"), k = ev.key.toLowerCase();
+    if (emCampo && !(noEx && (ev.key === "ArrowDown" || ev.key === "ArrowUp"))) return;
+    var passo = k === "j" || ev.key === "ArrowDown" ? 1 : k === "k" || ev.key === "ArrowUp" ? -1 : 0;
+    var at = noEx || L.filter(function (x) { var r = x.getBoundingClientRect(); return r.bottom > innerHeight * .3; })[0] || L[0];
+    if (passo) {
+      if (!emCampo && ev.key.indexOf("Arrow") === 0) return;
+      var i = L.indexOf(at), n = noEx ? L[i + passo] : (passo > 0 ? at : L[i - 1]); if (!n) return; ev.preventDefault();
+      n.scrollIntoView({ behavior: "smooth", block: "center" }); var inp = n.querySelector(".exa input:not([disabled])"); if (inp) setTimeout(function () { inp.focus({ preventScroll: true }); }, 350); else { n.setAttribute("tabindex", "-1"); n.focus({ preventScroll: true }); }
+    } else if (k === "r" && at) { var dt = at.querySelector(".exa-res"); if (dt) { ev.preventDefault(); dt.open = !dt.open; } }
+  });
 })();
