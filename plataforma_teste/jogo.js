@@ -56,7 +56,7 @@
   }
   function mini(id) { return '<img class="j-mini" src="' + ITM + id + '.webp" alt="" aria-hidden="true">'; }
   var TIMG = { "t-nivel": "t-nivel", "t-pega": "t-pega", "t-calc": "t-calc", "t-carto": "t-carto", "t-noct": "t-noct", "t-semana": "t-semana" };
-  var MIMG = { "d-login": "m-diario", "d-aula": "m-aula", "d-q": "m-questoes", "d-ok": "m-acerto", "d-cards": "m-cards", "d-ex": "m-questoes", "w-ex": "m-provas", "w-aulas": "m-livros", "w-q": "m-provas", "w-prec": "m-acerto", "w-noites": "m-noites", "w-cards": "m-caixa" };
+  var MIMG = { "d-login": "m-diario", "d-aula": "m-aula", "d-q": "m-questoes", "d-ok": "m-acerto", "d-cards": "m-cards", "d-ex": "m-questoes", "w-ex": "m-provas", "w-aulas": "m-livros", "w-q": "m-provas", "w-prec": "m-acerto", "w-noites": "m-noites", "w-cards": "m-caixa", "d-arc": "m-acerto", "d-desafio": "m-diario", "w-arc": "m-provas" };
   var RIMG = { "Personagem": "r-personagem", "Título": "r-titulo", "Moldura": "r-moldura", "Fala nova": "r-fala" };
   var AREA = { fisica: "Física", matematica: "Matemática", observacao: "Astronomia" };
   var ICO = {
@@ -676,6 +676,8 @@
     try { var o = JSON.parse(localStorage.getItem("pt_" + (U ? U.uid : "demo")) || "{}"); for (var k in (o.resp || {})) { s.q += o.resp[k][0]; s.ok += o.resp[k][1]; } s.cards = Math.max(s.cards, Object.keys(o.cards || {}).length); s.ex = Object.keys(o.exr || {}).length; } catch (e) {}
     try { var c_ = window.PT_CLASSE && window.PT_CLASSE(); s.cl = c_ ? c_.af : 0; s.clId = c_ ? c_.id : ""; } catch (e) { s.cl = 0; s.clId = ""; }  // V42: missão semanal da classe
     if (!U && window.PT_DEMO) { s.q = Math.max(s.q, D.q || 0); s.ok = Math.max(s.ok, D.ok || 0); }
+    // V57 (23/12): o Arcade conta para as missões (estrelas somadas e desafio do dia)
+    s.arc = 0; try { var pa = JSON.parse(localStorage.getItem("pt_arc") || "{}"), ja = (J().arc) || {}; [pa, ja].forEach(function (o, n) { var t = 0; for (var g in o) if (g.charAt(0) !== "_") for (var f in o[g]) t += +o[g][f] || 0; s.arc = Math.max(s.arc, t); }); } catch (e) {}
     return s;
   }
   function segunda(d) { var x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return dstr(x); }
@@ -684,6 +686,7 @@
     if (m.d !== h) { m.d = h; m.b = s; m.got = []; m.bau = []; }
     if (m.w !== w) { m.w = w; m.wb = s; m.wgot = []; m.wbonus = 0; }
     if (m.b && m.b.ex == null) m.b.ex = s.ex; if (m.wb && m.wb.ex == null) m.wb.ex = s.ex;  // V34: missões de exercícios
+    if (m.b && m.b.arc == null) m.b.arc = s.arc; if (m.wb && m.wb.arc == null) m.wb.arc = s.arc;  // V57: missões do Arcade
     if (m.wb && (m.wb.cl == null || m.wb.clId !== s.clId)) { m.wb.cl = s.cl; m.wb.clId = s.clId; }  // trocou de classe no meio da semana: a contagem recomeça
     m.tot = m.tot || 0; m.semOk = m.semOk || 0; j.mis = m; salvaJ(j); return j;
   }
@@ -693,7 +696,9 @@
     { id: "d-q", t: "Responder 10 questões", meta: 10, a: 100, r: 20, f: function (s, b) { return s.q - b.q; } },
     { id: "d-ok", t: "Acertar 6 questões", meta: 6, a: 100, r: 20, f: function (s, b) { return s.ok - b.ok; } },
     { id: "d-cards", t: "Estudar 10 flashcards", meta: 10, a: 100, r: 15, f: function (s, b) { return s.cards - b.cards; } },
-    { id: "d-ex", t: "Resolver 8 exercícios", meta: 8, a: 100, r: 25, f: function (s, b) { return (s.ex || 0) - (b.ex || 0); } }
+    { id: "d-ex", t: "Resolver 8 exercícios", meta: 8, a: 100, r: 25, f: function (s, b) { return (s.ex || 0) - (b.ex || 0); } },
+    { id: "d-arc", t: "Ganhar 3 estrelas novas no Arcade", meta: 3, a: 100, r: 20, f: function (s, b) { return (s.arc || 0) - (b.arc || 0); } },
+    { id: "d-desafio", t: "Vencer o desafio do dia do Arcade", meta: 1, a: 100, r: 15, f: function () { try { var d = JSON.parse(localStorage.getItem("pt_arc_dia") || "{}"); return d.d === dstr(new Date()) && d.ok ? 1 : 0; } catch (e) { return 0; } } }
   ];
   var BAU = [[100, 10], [200, 15], [300, 20], [400, 25], [500, 60]];
   var MW = [
@@ -703,6 +708,7 @@
     { id: "w-noites", t: "Estudar em 3 dias diferentes", meta: 3, r: 60, it: [["ampulheta", 1]], f: function (s, b, j, m) { return (D.dias || []).filter(function (d) { return d >= m.w; }).length; } },
     { id: "w-cards", t: "Estudar 40 flashcards", meta: 40, r: 50, f: function (s, b) { return s.cards - b.cards; } },
     { id: "w-ex", t: "Resolver 40 exercícios", meta: 40, r: 70, it: [["poeira", 1]], f: function (s, b) { return (s.ex || 0) - (b.ex || 0); } },
+    { id: "w-arc", t: "Ganhar 15 estrelas novas no Arcade", meta: 15, r: 70, it: [["poeira", 1]], f: function (s, b) { return (s.arc || 0) - (b.arc || 0); } },
     { id: "w-aula-classe", get t() { var c = null; try { c = window.PT_CLASSE && window.PT_CLASSE(); } catch (e) {} return c ? "Avançar 3 conteúdos na classe " + c.nome : "Escolher uma classe nas Trilhas e avançar 3 conteúdos nela"; }, meta: 3, r: 100, it: [["frag", 1]], f: function (s, b) { return s.clId ? (s.cl || 0) - (b.cl || 0) : 0; } }
   ];
   var WBONUS = 150, ESC_P = 150;
@@ -824,7 +830,7 @@
 
   window.PT_MEDALHA = medalha;
   window.PT_PERS = PERS;
-  window.PT_JG = { ganha: function (l, t) { ganha(l, t); }, temItem: function (id) { return !!(LM[id] && tem(LM[id])); }, item: function (id) { return LM[id] || null; }, usa: function (id) { return eq(LM[id] ? LM[id].c : "") === id; }, J: function () { return J(); }, salva: function (o) { salvaJ(o); }, fotons: function () { return poeira(); }, pronto: function () { return !!U; }, alvo: function () { return alvo(); }, obtidos: function (l, t, sb) { obtidos(l, t, sb); },
+  window.PT_JG = { ganha: function (l, t) { ganha(l, t); }, temItem: function (id) { return !!(LM[id] && tem(LM[id])); }, item: function (id) { return LM[id] || null; }, usa: function (id) { return eq(LM[id] ? LM[id].c : "") === id; }, J: function () { return J(); }, salva: function (o) { salvaJ(o); }, fotons: function () { return poeira(); }, pronto: function () { return !!U; }, alvo: function () { return alvo(); }, mis: function () { try { var e = misEstado(); return { n: e.d.length, ok: e.d.filter(function (i) { return i.ok; }).length, pend: e.pend || 0 }; } catch (x) { return null; } }, obtidos: function (l, t, sb) { obtidos(l, t, sb); },
     vinculo: function (j) {  // V43: acerto conta para a lembrança do tripulante atual (antes ficava fora do escopo e travava o acerto)
       var pv = eu(); if (!pv) return; j.vin = j.vin || {}; j.vin[pv.id] = (j.vin[pv.id] || 0) + 1; var it = LM["a-s-" + pv.id];
       if (j.vin[pv.id] === VIN_N && it) setTimeout(function () { obtidos([{ img: "r-personagem", r: 5, n: it.n }], "Lembrança de " + pv.n, "Você acertou " + VIN_N + " exercícios com " + pv.n + " na equipe. A lembrança está na loja, aba Lembranças."); }, 1200);

@@ -615,6 +615,7 @@
       if (!cta && at >= 0) cta = '<a class="jp-cta" href="#' + P.id + "/" + (at + 1) + '"><small>' + (tot > 0 ? "Continuar a história" : "Começar o capítulo") + "</small><b>" + esc(P.n) + " · " + esc(P.cont[at].n) + "</b>" + seta + "</a>";
       caps += '<a class="jc-c' + (g.ok === g.n ? " feito" : "") + '" href="#' + P.id + '" style="--c:' + P.cor + '"><span class="jc-im"><img' + (P.cap > 1 && !P.mapa ? ' class="prov"' : "") + ' src="' + mapaSrc(P) + '" alt="" loading="lazy" decoding="async">' + esfera(P, "jc-pl") + '</span><span class="jc-tx"><small>Planeta ' + (k + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</small><b>" + esc(P.n) + "</b><em>" + (g.ok === g.n ? rec(P) : esc(P.cr)) + (r[0] ? " · cenário " + esc(itemLoja(r[0]).n) : r[1] ? " · título “" + esc(itemLoja(r[1]).n) + "”" : "") + '</em><span class="jc-pe"><span class="jp-bar"><i style="width:' + (g.p * 100).toFixed(1) + '%"></i></span><i>' + g.ok + " de " + g.n + " fases</i></span></span></a>"; });
     if (!cta) cta = '<a class="jp-cta" href="#' + PL[0].id + '"><small>Capítulo concluído</small><b>Rever os planetas</b>' + seta + "</a>";
+    try { var mm = cta.match(/<b>(.*?)<\/b>/); localStorage.setItem("pt_jor_prox", JSON.stringify({ t: mm ? mm[1] : "", cap: CP.id, h: CP.h || "", ok: okT, tot: nT })); } catch (e) {}
     var tabs = '<nav class="jg-caps" aria-label="Capítulos do Modo História">' + CAPS.map(function (c) { var ok = 0, n = 0; plsDe(c.id).forEach(function (P) { var g = planProg(P); ok += g.ok; n += g.n; }); return '<a href="#' + c.h + '"' + (c === CP ? ' class="on" aria-current="page"' : "") + "><span><small>" + c.k + "</small><b>" + esc(c.n) + "</b></span><i>" + ok + "/" + n + " fases</i></a>"; }).join("") + "</nav>";
     main.innerHTML = '<section class="jg">' + tabs + '<div class="jg-tela">'
       + '<header class="jg-cab"><div class="jg-tx"><p class="jg-k">Modo História · ' + CP.k + "</p><h1>" + esc(CP.n) + '</h1><p class="jg-d">' + CP.d + "</p></div>"
@@ -725,6 +726,8 @@
     el.querySelector(".jp-x").onclick = function () { el.className = "jp-pain"; el.innerHTML = ""; main.querySelectorAll(".jp-no.sel").forEach(function (x) { x.classList.remove("sel"); }); };
     el.querySelectorAll("[data-au]").forEach(function (x) { x.onclick = function () { try { sessionStorage.setItem("pt_camp", JSON.stringify({ c: c.c, pl: P.n, fase: c.n, k: ci + 1, n: P.cont.length, cor: P.cor, url: R + "jornada/#" + P.id + "/" + (ci + 1), aulas: p.aulas.map(function (y) { return y.i; }) })); } catch (e) {} }; });
     el.querySelectorAll("[data-arc]").forEach(function (x) { x.onclick = function () { abreJogo(c.j); }; });
+    // V57: quem sai da fase para jogar, revisar ou fazer simulado ganha um atalho de volta
+    el.querySelectorAll(".jm-ac,.jm-d a,.jm-ls a").forEach(function (x) { x.addEventListener("click", function () { try { sessionStorage.setItem("pt_volta", JSON.stringify({ url: R + "jornada/#" + P.id + "/" + (ci + 1), fase: c.n, pl: P.n, cor: P.cor, met: c.m || "", v: c.v || 0 })); } catch (e) {} }); });
     el.querySelector("[data-ab]").onclick = function () { cena(c.ab, IMG + "ponte.webp", c.n, function () { marca("ab:" + P.id + ":" + ci); painel(main, P, ci, planProg(P), aberto); }); };
   }
   function rota(main) {

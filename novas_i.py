@@ -85,7 +85,7 @@ def _pt_marca(c, n):
     """Marcação do vídeo de cada aula, para casar com o arquivo gravado: FIS-M2-A05 = Física, disciplina 2, aula 5 do curso."""
     return "%s-M%d-A%02d" % (PT_CURSOS[c]["sigla"], PT_CURSOS[c]["aulas"][n - 1][2] + 1, n)
 
-_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "jogo.css", "jogo.js", "escola.css", "escola.js", "arcade.js", "jornada.js", "cursos.py"] + sorted("sims/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/sims/*.js")) + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")) + sorted("marca/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/marca/*.svg")))).hexdigest()[:8]  # quebra o cache a cada mudança
+_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "jogo.css", "jogo.js", "escola.css", "escola.js", "arcade.js", "jornada.js", "app.css", "app.js", "sw.js", "cursos.py"] + sorted("sims/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/sims/*.js")) + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")) + sorted("marca/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/marca/*.svg")))).hexdigest()[:8]  # quebra o cache a cada mudança
 _PT_ICO = {  # ícones de traço (24 × 24)
     "inicio": "M4 11l8-7 8 7v9h-5v-6H9v6H4z", "ranking": "M8 21h8M12 17v4M6 4h12v4a6 6 0 0 1-12 0zM6 6H3a3 3 0 0 0 3 4M18 6h3a3 3 0 0 1-3 4",
     "conquistas": "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z", "plano": "M4 5h16v15H4zM4 9h16M9 3v4M15 3v4", "vestibulares": "M3 9l9-5 9 5-9 5zM7 11.2V16c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.8M21 9v6",
@@ -112,7 +112,9 @@ def _astra_icone():
 
 _PT_CEDO = ('<script>(function(){try{var b=document.body,h=document.documentElement,m=localStorage.getItem("pt_modo")==="classico"?"classico":"jogo",'
             't=localStorage.getItem("pt_tema_"+m)==="escuro"?"escuro":"claro";if(m==="jogo")b.classList.add("jogo");b.classList.add("tema-"+t);'
-            'if(t==="escuro")h.classList.add("tema-escuro");var s=JSON.parse(localStorage.getItem("pt_snap")||"null");if(s&&s.v===1)h.classList.add("pt-ok")}catch(e){}})()</script>')
+            'if(t==="escuro")h.classList.add("tema-escuro");var s=JSON.parse(localStorage.getItem("pt_snap")||"null");if(s&&s.v===1)h.classList.add("pt-ok");'
+            'if(/[?&]app=1/.test(location.search))sessionStorage.setItem("pt_app","1");'
+            'if(sessionStorage.getItem("pt_app")||(window.matchMedia&&matchMedia("(display-mode:standalone),(display-mode:fullscreen)").matches)||navigator.standalone)h.classList.add("app")}catch(e){}})()</script>')
 def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     """Casca comum: menu do site (cabeca) + barra da plataforma no topo escuro (marca, abas, luz e avatar) + área branca + rodapé do site.
     Tira o que a deixaria encontrável ou contada (canonical, og, analytics, contador de leituras) e põe noindex."""
@@ -123,7 +125,11 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
     h = re.sub(r'<link rel="icon"[^>]*>', '<link rel="icon" type="image/svg+xml" href="%smarca/astra_icone.svg">' % raiz, h)  # 17/12: favicon da Astra
     h = h.replace("</head>", '<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><meta name="robots" content="noindex,nofollow"><meta name="googlebot" content="noindex,nofollow">'
                   '<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" rel="stylesheet">'
-                  '<link rel="stylesheet" href="%skatex/katex.min.css"><link rel="stylesheet" href="%spt.css?v=%s"><link rel="stylesheet" href="%sjogo.css?v=%s"><link rel="stylesheet" href="%sescola.css?v=%s"></head>' % (raiz, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V), 1)
+                  '<link rel="stylesheet" href="%skatex/katex.min.css"><link rel="stylesheet" href="%spt.css?v=%s"><link rel="stylesheet" href="%sjogo.css?v=%s"><link rel="stylesheet" href="%sescola.css?v=%s"><link rel="stylesheet" href="%sapp.css?v=%s">'
+                  '<link rel="manifest" href="%smanifest.webmanifest"><meta name="theme-color" content="#14121A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">'
+                  '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Astra"><link rel="apple-touch-icon" href="%smarca/app-180.png"></head>' % (raiz, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V, raiz, raiz), 1)
+    # V57 (23/12): aplicativo instalável; a tela usa a área inteira do aparelho (entalhe incluído)
+    h = re.sub(r'<meta name="viewport"[^>]*>', '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">', h, count=1)
     # 18/12 (Bruno): dentro da plataforma não há topo nem rodapé do Estrela Negra; o topo fixo é o da própria Astra
     i0 = h.find('<div class="w"><nav class="nav"'); i1 = h.rfind("</nav></div>")
     if i0 >= 0 and i1 > i0: h = h[:i0] + h[i1 + len("</nav></div>"):]
@@ -136,8 +142,8 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
         '<div class="w pt"><div class="pt-app2"><nav class="pt-nav" aria-label="Plataforma">' + nav + '</nav><div class="pt-main"><div class="pt-topbar"><label class="busca-g"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca-g" placeholder="Buscar disciplinas e conteúdos…" autocomplete="off"><div class="busca-r" id="pt-busca-r" hidden></div></label></div><nav class="pt-trilha" id="pt-trilha" aria-label="Você está em"></nav><div class="pt-grid%s"><div id="pt"><div class="sk" aria-label="Carregando"><i></i><i></i><i></i></div></div><aside class="pt-lado" id="pt-lado"></aside></div>%s'
         '<p class="pt-nota">Astra Academy, plataforma de física, matemática e astronomia. Acesso por convite com a conta Google; os vídeos dos conteúdos ainda serão gravados com os professores.</p></div></div></div>'
         % ("" if lado else " so", extra),
-        '<script src="%scursos.js?v=%s"></script><script src="%sassets/firebase-config.js"></script><script src="%sescola.js?v=%s" defer blocking="render"></script><script src="%spt.js?v=%s" defer blocking="render"></script><script src="%sjogo.js?v=%s" defer blocking="render"></script>'
-        % (raiz, _PT_V, site, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V),
+        '<script src="%scursos.js?v=%s"></script><script src="%sassets/firebase-config.js"></script><script src="%sescola.js?v=%s" defer blocking="render"></script><script src="%spt.js?v=%s" defer blocking="render"></script><script src="%sjogo.js?v=%s" defer blocking="render"></script><script src="%sapp.js?v=%s" defer></script>'
+        % (raiz, _PT_V, site, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V),
         '<footer class="pt-rod"><div class="w"><a class="pt-rod-m" href="%s" aria-label="Astra Academy, início">%s</a><span>Astra Academy · acesso por convite</span><span>© 2026</span></div></footer></body></html>' % (raiz, ASTRA_LOGO["h"])]).replace("<body", '<body data-pg="%s" data-raiz="%s" data-site="%s"%s' % (pg, raiz, site, attrs), 1)
     # V45 (22/12): layout e tema aplicados antes do primeiro quadro (antes vinham do jogo.js, depois da página aparecer: piscava)
     pagina = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + _PT_CEDO, pagina, count=1)
@@ -246,7 +252,7 @@ def _pt_formulario(m, c, ini):
 def plataforma_teste():
     if os.path.isdir(PT_DIR): shutil.rmtree(PT_DIR)  # a pasta é só desta parte; limpa páginas de estruturas antigas
     os.makedirs(PT_DIR)
-    for f in ("pt.css", "pt.js", "jogo.css", "jogo.js", "escola.css", "escola.js", "arcade.js", "jornada.js"): shutil.copy(AQUI + "/plataforma_teste/" + f, PT_DIR + f)
+    for f in ("pt.css", "pt.js", "jogo.css", "jogo.js", "escola.css", "escola.js", "arcade.js", "jornada.js", "app.css", "app.js", "sw.js", "manifest.webmanifest"): shutil.copy(AQUI + "/plataforma_teste/" + f, PT_DIR + f)
     shutil.copytree(AQUI + "/plataforma_teste/personagens", PT_DIR + "personagens")  # 16/12: camada de jogo (tripulantes) e chave gamificado/clássico
     os.makedirs(PT_DIR + "katex/fonts")  # KaTeX servido daqui (só woff2), sem depender de CDN
     shutil.copy(_KATEX + "katex.min.css", PT_DIR + "katex/katex.min.css")

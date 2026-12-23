@@ -33,6 +33,26 @@
     try { if (window.PT_LUZ) window.PT_LUZ(nov * 5); } catch (e) {}
     return { nov: nov, fot: fot };
   }
+  // ---------- V57 (23/12): desafio do dia, último jogo e volta ao Modo História ----------
+  function hoje() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function ontem() { var d = new Date(); d.setDate(d.getDate() - 1); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function diaJ() { var o = {}; try { o = JSON.parse(localStorage.getItem("pt_arc_dia") || "{}"); } catch (e) {} var g = JG(); if (g) { var a = g.J().arcDia; if (a && (!o.d || a.d > o.d || (a.d === o.d && a.ok && !o.ok))) o = a; } return o; }
+  function desafio(P) {
+    var h = hoje(), n = 0; for (var i = 0; i < h.length; i++) n = (n * 31 + h.charCodeAt(i)) % 100003;
+    var ab = JOGOS.filter(function (j) { return aberto(P, j); }), j = ab[n % ab.length], fs = []; for (var f = 0; f < 10; f++) if (faseAberta(P, j, f)) fs.push(f);
+    var d = diaJ(), seq = d.d === h ? d.seq || 1 : d.d === ontem() && d.ok ? (d.seq || 0) + 1 : 1;
+    return { j: j, f: fs[Math.floor(n / 7) % fs.length], ok: d.d === h && !!d.ok, seq: seq, fot: Math.min(60, 20 + seq * 10), luz: 10 };
+  }
+  function premiaDia(j, f) {
+    var P = prog(), d = desafio(P); if (d.ok || d.j.id !== j.id || d.f !== f) return null;
+    var o = { d: hoje(), ok: 1, seq: d.seq }; try { localStorage.setItem("pt_arc_dia", JSON.stringify(o)); } catch (e) {}
+    var g = JG(); if (g) { var jj = g.J(); jj.gFot = (jj.gFot || 0) + d.fot; jj.arcDia = o; g.salva(jj); }
+    try { if (window.PT_LUZ) window.PT_LUZ(d.luz); } catch (e) {}
+    return d;
+  }
+  function ultimo(P) { try { var u = JSON.parse(localStorage.getItem("pt_arc_ult") || "null"), j = u && JOGOS.filter(function (x) { return x.id === u.id; })[0]; if (!j || !aberto(P, j)) return null; var o = P[j.id] || {}, f = 0; while (f < 9 && (o[f] || 0) > 0) f++; return { j: j, f: f, fim: (o[9] || 0) > 0 }; } catch (e) { return null; } }
+  function volta() { try { var v = JSON.parse(sessionStorage.getItem("pt_volta") || "null"); return v && v.url ? v : null; } catch (e) { return null; } }
+  window.PT_ARCADE_DIA = function () { try { var d = desafio(prog()); return { id: d.j.id, n: d.j.n, tema: d.j.tema, f: d.f, ok: d.ok, seq: d.seq, fot: d.fot, luz: d.luz }; } catch (e) { return null; } };
   function compra(j) {
     var g = JG(); if (!g) return false; if (g.fotons() < j.custo) return false;
     var jj = g.J(); jj.gasto = (jj.gasto || 0) + j.custo; var P = prog(); P._abre = P._abre || {}; P._abre[j.id] = 1; jj.arc = P; g.salva(jj); salva(P); return true;
@@ -689,9 +709,13 @@
   function estrelas(n, max) { var h = ""; for (var i = 0; i < (max || 3); i++) h += '<i class="' + (i < n ? "on" : "") + '"></i>'; return '<span class="ax-st">' + h + "</span>"; }
   function lista(main) {
     var P = prog(), tot = total(P), maxT = JOGOS.length * 30, prox = JOGOS.filter(function (j) { return !aberto(P, j); })[0];
-    var h = '<div class="pt-cab ax-cab"><span class="rot">Estudo</span><h1>Arcade</h1><p>Jogos de matemática e física em fases. Cada fase vale até 3 estrelas; a cada 5 fases vem uma fase-chefe, que vale o dobro. Estrelas novas viram fótons para a loja e luz para o ranking, e abrem os próximos jogos.</p></div>'
-      + '<div class="ax-res"><div><small>Suas estrelas</small><b>' + tot + '<span> / ' + maxT + '</span></b><span class="ax-prog"><i style="width:' + Math.round(100 * tot / maxT) + '%"></i></span></div>'
-      + '<div><small>Próximo jogo</small><b class="ax-px">' + (prox ? esc(prox.n) + "<span> com " + prox.req + " estrelas</span>" : "Todos abertos") + '</b></div><div><small>Fótons</small><b>' + fotons() + "</b></div></div>"
+    var dd = desafio(P), ul = ultimo(P), seta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
+    var h = '<div class="pt-cab ax-cab ax-cab2"><div><span class="rot">Fliperama de bordo</span><h1>Arcade</h1><p>Cada fase vale até 3 estrelas e a quinta de cada bloco é fase-chefe, que vale o dobro. Estrelas viram fótons e luz, e abrem os próximos jogos.</p></div>'
+      + '<dl class="ax-res2"><div><dt>Estrelas</dt><dd>' + tot + "<small>/" + maxT + '</small></dd></div><div><dt>Fótons</dt><dd>' + fotons() + '</dd></div><div><dt>Próximo jogo</dt><dd class="ax-px">' + (prox ? esc(prox.n) + "<small> com " + prox.req + " ★</small>" : "Todos abertos") + "</dd></div></dl></div>"
+      + '<div class="ax-dest">'
+      + '<a class="ax-dia a-' + dd.j.area + (dd.ok ? " feito" : "") + '" href="#' + dd.j.id + "/" + (dd.f + 1) + '"><span class="ax-dia-ic">' + ico(dd.j.id) + '</span><span class="ax-dia-tx"><small>Desafio do dia' + (dd.seq > 1 ? " · " + dd.seq + " dias seguidos" : "") + "</small><b>" + esc(dd.j.n) + " · fase " + (dd.f + 1) + "</b><i>" + (dd.ok ? "Vencido hoje. Amanhã tem outro, valendo mais." : "Vença hoje e ganhe +" + dd.fot + " fótons e +" + dd.luz + " de luz, além das estrelas.") + "</i></span>" + (dd.ok ? '<span class="ax-dia-ok">Feito</span>' : seta) + "</a>"
+      + (ul ? '<a class="ax-cont a-' + ul.j.area + '" href="#' + ul.j.id + (ul.fim ? "" : "/" + (ul.f + 1)) + '"><span class="ax-dia-ic">' + ico(ul.j.id) + '</span><span class="ax-dia-tx"><small>Continuar de onde parou</small><b>' + esc(ul.j.n) + (ul.fim ? "" : " · fase " + (ul.f + 1)) + "</b><i>" + (ul.fim ? "Todas as fases vencidas. Falta fechar as 3 estrelas." : esc(ul.j.fases[ul.f])) + "</i></span>" + seta + "</a>" : "")
+      + "</div>"
       + '<div class="ax-g">' + JOGOS.map(function (j, i) {
         var ab = aberto(P, j), st = estrelasDe(P, j.id), nf = Object.keys(P[j.id] || {}).filter(function (k) { return P[j.id][k] > 0; }).length;
         return '<article class="ax-j a-' + j.area + (ab ? "" : " fecha") + '" style="--i:' + i + '"><div class="ax-capa">' + ico(j.id) + '<span class="ax-tema">' + esc(j.tema) + "</span></div>"
@@ -706,17 +730,20 @@
     var o = P[j.id] || {}, f = fSel;
     if (f == null) { f = 0; while (f < 9 && (o[f] || 0) > 0) f++; }
     if (!faseAberta(P, j, f)) f = 0;
+    try { localStorage.setItem("pt_arc_ult", JSON.stringify({ id: j.id, f: f })); } catch (e) {}
+    var dD = desafio(P), ehDia = dD.j.id === j.id && dD.f === f && !dD.ok, vt = volta();
     main.innerHTML = '<div class="ax-top a-' + j.area + '"><a class="ax-volta" href="#">← Arcade</a><div class="ax-tt">' + ico(j.id) + '<div><small>' + esc(j.tema) + "</small><h1>" + esc(j.n) + '</h1></div></div><span class="ax-tot">★ ' + estrelasDe(P, j.id) + "/30</span></div>"
       + '<div class="ax-mapa a-' + j.area + '">' + j.fases.map(function (t, i) { var ab = faseAberta(P, j, i), e = o[i] || 0; return '<a class="ax-f' + (i === f ? " at" : "") + (ab ? "" : " fecha") + (chefe(i) ? " chefe" : "") + (e ? " feita" : "") + '"' + (ab ? ' href="#' + j.id + "/" + (i + 1) + '"' : "") + ' title="' + esc(t) + '"><b>' + (chefe(i) ? "★" : i + 1) + "</b>" + estrelas(e) + "</a>"; }).join("") + "</div>"
-      + '<section class="ax-palco a-' + j.area + '"><header><span class="ax-fn">' + (chefe(f) ? "Fase-chefe · " : "Fase ") + (f + 1) + " de 10</span><h2>" + esc(j.fases[f]) + '</h2><span class="ax-melhor">' + (o[f] ? "Seu melhor: " + estrelas(o[f]) : "Ainda sem estrelas") + '</span></header><div class="ax-box"></div><div class="ax-fim" hidden></div></section>';
+      + '<section class="ax-palco a-' + j.area + '"><header><span class="ax-fn">' + (chefe(f) ? "Fase-chefe · " : "Fase ") + (f + 1) + " de 10</span><h2>" + esc(j.fases[f]) + '</h2><span class="ax-melhor">' + (o[f] ? "Seu melhor: " + estrelas(o[f]) : "Ainda sem estrelas") + "</span>" + (ehDia ? '<span class="ax-selo-dia">Desafio do dia · +' + dD.fot + " fótons</span>" : "") + '</header><div class="ax-box"></div><div class="ax-fim" hidden></div></section>';
     var box = main.querySelector(".ax-box"), fimEl = main.querySelector(".ax-fim");
     ARC._tecla = null; ARC._resize = null;
     ARC[j.id](box, f, function (est, det) {
       if (!est) return;
-      var r = premia(j, f, est), P2 = prog(), prox = f < 9 && faseAberta(P2, j, f + 1);
+      var r = premia(j, f, est), bd = premiaDia(j, f), P2 = prog(), prox = f < 9 && faseAberta(P2, j, f + 1);
       fimEl.hidden = false;
-      fimEl.innerHTML = '<div class="ax-ok">' + estrelas(est) + "<div><b>" + (est === 3 ? "Fase perfeita" : "Fase concluída") + "</b><small>" + (r ? "+" + r.fot + " fótons · +" + r.nov * 5 + " de luz" : "Sem estrela nova desta vez: seu melhor continua " + (P2[j.id][f] || est) + ".") + "</small></div>"
-        + (est < 3 ? '<a class="ax-bt sec" href="#' + j.id + "/" + (f + 1) + '" data-again>Tentar 3 estrelas</a>' : "") + (prox ? '<a class="ax-bt" href="#' + j.id + "/" + (f + 2) + '">Próxima fase</a>' : f === 9 ? '<a class="ax-bt" href="#">Voltar ao Arcade</a>' : "") + "</div>";
+      fimEl.innerHTML = '<div class="ax-ok">' + estrelas(est) + "<div><b>" + (est === 3 ? "Fase perfeita" : "Fase concluída") + "</b><small>" + (r ? "+" + r.fot + " fótons · +" + r.nov * 5 + " de luz" : "Sem estrela nova desta vez: seu melhor continua " + (P2[j.id][f] || est) + ".") + "</small>" + (bd ? '<small class="ax-bd">Desafio do dia vencido: +' + bd.fot + " fótons e +" + bd.luz + " de luz" + (bd.seq > 1 ? " · " + bd.seq + " dias seguidos" : "") + "</small>" : "") + "</div>"
+        + (est < 3 ? '<a class="ax-bt sec" href="#' + j.id + "/" + (f + 1) + '" data-again>Tentar 3 estrelas</a>' : "") + (vt ? '<a class="ax-bt sec" href="' + esc(vt.url) + '">Voltar à fase da história</a>' : "") + (prox ? '<a class="ax-bt" href="#' + j.id + "/" + (f + 2) + '">Próxima fase</a>' : f === 9 ? '<a class="ax-bt" href="#">Voltar ao Arcade</a>' : "") + "</div>";
+      if (bd) try { document.dispatchEvent(new CustomEvent("pt:arcade", { detail: { jogo: j.id, fase: f, est: est, dia: 1 } })); } catch (e) {}
       main.querySelectorAll(".ax-f").forEach(function (a, i) { var e = (P2[j.id] || {})[i] || 0; a.querySelector(".ax-st").outerHTML = estrelas(e); a.classList.toggle("feita", e > 0); if (faseAberta(P2, j, i) && a.classList.contains("fecha")) { a.classList.remove("fecha"); a.href = "#" + j.id + "/" + (i + 1); } });
       main.querySelector(".ax-tot").textContent = "★ " + estrelasDe(P2, j.id) + "/30";
       if (r) try { document.dispatchEvent(new CustomEvent("pt:arcade", { detail: { jogo: j.id, fase: f, est: est } })); } catch (e) {}
