@@ -232,3 +232,20 @@ html body.tema-escuro #pt .ax-hj-t small,html body.tema-escuro #pt .ax-cont .ax-
   #pt .ax-box>.av>svg{grid-row:1/span 2}#pt .ax-box>.av>.av-msg{grid-column:2!important;margin:0!important}
   #pt .ax-box>.aa .aa-ops button{width:48px!important;height:48px!important}
 }
+
+/* ===== 23/12 (V65): aplicativo instalado. Nada flutuando por cima de menu, aba ou barra ===== */
+/* aviso de girar: embaixo, acima das abas, e some sozinho */
+html.app .ax-gira{top:auto!important;bottom:calc(86px + env(safe-area-inset-bottom))}
+/* música: sobe para a barra do topo, em pé e deitado, e deixa o rodapé livre */
+html.app:not(.ax-deitado) .mus{top:calc(6px + env(safe-area-inset-top))!important;bottom:auto!important;left:auto!important;right:150px!important;height:40px}
+/* Lyra: em pé fica sozinha no canto, acima das abas; deitado sai de trás do menu lateral e encolhe */
+html.app:not(.ax-deitado) .ly{bottom:calc(78px + env(safe-area-inset-bottom))!important;width:50px!important;height:50px!important}
+html.ax-deitado .ly{left:calc(72px + env(safe-area-inset-left))!important;bottom:10px!important;width:48px!important;height:48px!important}
+html.ax-deitado .bv{left:calc(72px + env(safe-area-inset-left))!important;bottom:66px!important;max-width:360px}
+/* tripulante da aula: deitado ocupava meia tela */
+html.ax-deitado .j-trip{transform:scale(.6);transform-origin:100% 100%}
+html.ax-deitado .j-pop,html.ax-deitado .j-dicas{max-width:300px}
+/* abas de baixo: área segura do aparelho e aba atual bem marcada */
+html.app .pt-bnav{padding-bottom:env(safe-area-inset-bottom)}
+html.app .pt-bnav a.on{color:#6B46E5;font-weight:600}html.app body.tema-escuro .pt-bnav a.on{color:#C9B5FF}
+html.app .pt-bnav button[data-mais]{opacity:1!important}

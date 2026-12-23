@@ -11,6 +11,7 @@
   function deitado() { return !!(mqD && mqD.matches); }
   function el(t, c, h) { var e = D.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   var ICO = {
+    livro: "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4",
     casa: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", mapa: "M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18",
     jogo: "M7 9h10a4 4 0 014 4v1a3 3 0 01-5.4 1.8L14.5 14h-5l-1.1 1.8A3 3 0 013 14v-1a4 4 0 014-4zM8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01",
     ex: "M4 5h7v7H4zM14 5h6M14 9h6M4 16h7M4 19h7M14 15l2 2 4-4", cards: "M7 7h12v12H7zM5 5h12", loja: "M5 8h14l-1 11H6zM9 8a3 3 0 016 0",
@@ -42,8 +43,8 @@
   }
 
   /* ---------- trilho lateral e menu (celular deitado) ---------- */
-  var ITENS = [["casa", "Início", ""], ["mapa", "História", "jornada/"], ["jogo", "Arcade", "arcade/"], ["ex", "Exercícios", "exercicios/"], ["cards", "Revisar", "flashcards/"]];
-  function ativo(u) { return u === "" ? PG === "inicio" || PG === "" || PG === "home" : PG.indexOf(u.replace("/", "")) === 0; }
+  var ITENS = [["casa", "Início", ""], ["livro", "Estudar", "disciplinas/"], ["mapa", "História", "jornada/"], ["jogo", "Arcade", "arcade/"], ["ex", "Exercícios", "exercicios/"]];  // V65: as mesmas abas em pé e deitado
+  function ativo(u) { var k = u.replace("/", ""), g = { aula: "disciplinas", disciplina: "disciplinas", trilhas: "disciplinas", plano: "disciplinas", vestibulares: "disciplinas", questoes: "exercicios", flashcards: "exercicios" }[PG] || PG; return u === "" ? PG === "inicio" || PG === "" || PG === "home" : g.indexOf(k) === 0; }
   function monta() {
     if (D.getElementById("ax-rail")) return;
     var r = el("nav", "ax-rail"); r.id = "ax-rail"; r.setAttribute("aria-label", "Aplicativo");
@@ -91,7 +92,7 @@
     var mqP = matchMedia("(orientation:portrait) and (max-width:600px)");
     var gira = function () {
       var g = D.querySelector(".ax-gira");
-      if (mqP.matches && !sessionStorage.getItem("pt_gira")) { if (!g) { g = B.appendChild(el("button", "ax-gira", '<i></i><span>Gire o celular para jogar deitado</span>')); g.type = "button"; g.onclick = function () { sessionStorage.setItem("pt_gira", "1"); g.remove(); }; } }
+      if (mqP.matches && !sessionStorage.getItem("pt_gira")) { if (!g) { g = B.appendChild(el("button", "ax-gira", '<i></i><span>Gire o celular para jogar deitado</span>')); g.type = "button"; g.onclick = function () { sessionStorage.setItem("pt_gira", "1"); g.remove(); }; setTimeout(function () { if (g.parentNode) g.onclick(); }, 6000); } }
       else if (g) g.remove();
     };
     gira(); (mqP.addEventListener ? mqP.addEventListener("change", gira) : mqP.addListener(gira));
