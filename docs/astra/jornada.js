@@ -564,7 +564,7 @@
     if (!o[CP.pk]) cena(CP.prol, IMG + "ponte.webp", tp, function () { marca(CP.pk); });
   }
   // ---------- Planeta (mapa de continentes em tela de jogo)
-  function planeta(main, P, sel) {
+  function planeta(main, P, sel, anim) {
     var o = est(), g = planProg(P), k = PLANETAS.indexOf(P), atual = -1, abre = sel != null && sel >= 0 && sel < P.cont.length;
     for (var i = 0; i < P.cont.length; i++) if (!g.ps[i].ok) { atual = i; break; }
     var prox = atual < 0 ? P.cont.length - 1 : atual;
@@ -576,7 +576,7 @@
       + '<header class="jp-hud"><div class="jp-id"><a class="jp-vol" href="#' + capDe(P).h + '" aria-label="Voltar para a galáxia"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></a>' + esfera(P, "cab") + '<div class="jp-tit"><p class="jg-k">' + capDe(P).k + " · Planeta " + (plsDe(P.cap || 1).indexOf(P) + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</p><h1>" + esc(P.n) + "</h1></div></div>"
       + '<div class="jh-lado"><div class="jh-pg"><span><b>' + (g.ok === g.n ? rec(P) : esc(P.cr)) + "</b><em>" + g.ok + " de " + g.n + ' fases</em></span><span class="jp-bar"><i style="width:' + (g.p * 100).toFixed(1) + '%"></i></span></div>'
       + '<div class="jh-ac"><button class="jp-cta" type="button" data-cont><small>' + (atual < 0 ? "Planeta restaurado" : g.ps[prox].p > 0 || o["ab:" + P.id + ":" + prox] ? "Continuar" : "Próxima fase") + "</small><b>" + esc(P.cont[prox].n) + '</b><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button><span class="jh-ls"><button class="jh-ln" type="button" data-intro>Rever a chegada</button>' + (g.ok === g.n ? '<button class="jh-ln" type="button" data-fim>Rever o desfecho</button>' : "") + "</span></div></div></header>"
-      + '<div class="jp-palco">' + '<div class="jp-rol"><div class="jp-mapa">' + cartaPl(P, g) + '<svg class="jp-rota" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" class="tr"/>' + P.cont.map(function (c, ci) { return ci && g.ps[ci - 1].ok ? '<line x1="' + P.cont[ci - 1].x + '" y1="' + P.cont[ci - 1].y + '" x2="' + c.x + '" y2="' + c.y + '" class="ok"/>' : ""; }).join("") + "</svg>" + nos + "</div></div>"
+      + '<div class="jp-palco">' + '<div class="jp-rol"><div class="jp-mapa">' + cartaPl(P, g) + '<svg class="jp-rota" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" class="tr"/>' + P.cont.map(function (c, ci) { return ci && g.ps[ci - 1].ok ? '<line data-l="' + ci + '" x1="' + P.cont[ci - 1].x + '" y1="' + P.cont[ci - 1].y + '" x2="' + c.x + '" y2="' + c.y + '" class="ok"/>' : ""; }).join("") + "</svg>" + nos + "</div></div>"
       + '<aside class="jp-pain" aria-live="polite"></aside></div><p class="jp-leg"><em>Toque numa fase do mapa para abrir</em><span><i class="at"></i>Atual</span><span><i class="ab"></i>Aberta</span><span><i class="ok"></i>Vencida</span><span><i class="fe"></i>Bloqueada</span></p></div>'
       + trilha(P, g, o) + '<div class="jc-cab"><h2>Fases</h2><p>Na ordem. ' + capDe(P).como + "</p>" + '</div><ol class="jfs">' + P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe"; return '<li><button type="button" class="jf-c ' + cl + '" data-fi="' + ci + '"><span class="jf-n">' + (p.ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : cl === "fe" ? '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></svg>' : ci + 1) + '</span><span class="jf-t"><b>' + esc(c.n) + "</b><small>" + esc(p.t || "") + '</small></span><span class="jp-bar"><i style="width:' + (p.p * 100).toFixed(1) + '%"></i></span><i>' + (cl === "fe" ? "Bloqueada" : p.met ? p.la + "/" + p.na + " " + MET[p.met].u : p.arc ? p.la + "/5 desafios · " + p.fe + "/15 estrelas" : (p.st ? "★★★".slice(0, p.st) + " · " : "") + p.la + "/" + p.na + " aulas · " + p.fe + "/" + p.ne + " exercícios") + "</i>" + '<u class="jf-rc">' + (p.ok ? "Vencida" : cl === "fe" ? "" : "+40 fótons" + (ci + 1 === Math.ceil(g.n / 2) ? " · baú" : ci + 1 === g.n ? " · cristal" : "")) + '</u><svg class="jf-sv" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></li>'; }).join("") + "</ol></section>";
     var pain = main.querySelector(".jp-pain");
@@ -591,13 +591,20 @@
     main.querySelector("[data-intro]").onclick = function () { cena(P.intro, IMG + "ponte.webp", P.n); };
     var bf = main.querySelector("[data-fim]"); if (bf) bf.onclick = function () { cena(P.fim, IMG + "ponte.webp", P.cr); };
     if (abre) abrePainel(sel, false);
+    // 23/12 (V61): de volta de uma fase vencida, o mapa mostra a conquista: o marcador vencido estoura, o caminho se desenha e a próxima fase acende
+    if (anim && anim.length) { var mp = main.querySelector(".jp-mapa"); anim.forEach(function (ci) {
+      var no = mp.querySelector('.jp-no[data-ci="' + ci + '"]'), ln = mp.querySelector('line[data-l="' + (ci + 1) + '"]'), nx = mp.querySelector('.jp-no[data-ci="' + (ci + 1) + '"]');
+      if (no) { no.classList.add("venceu"); no.insertAdjacentHTML("beforeend", '<span class="jp-fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>'); }
+      if (ln) ln.classList.add("nova"); if (nx && !nx.classList.contains("ok")) nx.classList.add("libera"); });
+      var fx1 = mp.querySelector(".jp-no.venceu"); if (fx1 && fx1.scrollIntoView) try { fx1.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {}
+      var av = document.createElement("p"); av.className = "jp-av"; av.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Fase vencida</b>' + (prox >= 0 && atual >= 0 ? "Próxima: " + esc(P.cont[prox].n) : esc(P.n) + " restaurado") + "</span>"; main.querySelector(".jp-palco").appendChild(av); setTimeout(function () { av.remove(); }, 4200); }
     // cenas pendentes: chegada, fases vencidas, desfecho do planeta
-    var L = [], bg = IMG + "ponte.webp";
+    var L = [], bg = IMG + "ponte.webp", ganhas = [];
     if (!o["in:" + P.id]) L.push({ f: P.intro, bg: bg, t: P.n, dep: function () { marca("in:" + P.id); } });
-    P.cont.forEach(function (c, ci) { if (g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]) L.push({ f: c.fe, bg: bg, t: "Fase vencida · " + c.n, dep: function () { marca("fe:" + P.id + ":" + ci); premia(40, 20, "Fase vencida: " + c.n, (g.ps[ci].met ? "Meta batida. A tripulação avança." : g.ps[ci].arc ? "Cinco desafios vencidos. A tripulação avança." : "Aulas lidas e exercícios em dia. A tripulação avança.")); } }); });
+    P.cont.forEach(function (c, ci) { if (g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]) L.push({ f: c.fe, bg: bg, t: "Fase vencida · " + c.n, dep: function () { ganhas.push(ci); marca("fe:" + P.id + ":" + ci); premia(40, 20, "Fase vencida: " + c.n, (g.ps[ci].met ? "Meta batida. A tripulação avança." : g.ps[ci].arc ? "Cinco desafios vencidos. A tripulação avança." : "Aulas lidas e exercícios em dia. A tripulação avança.")); } }); });
     if (g.ok >= Math.ceil(g.n / 2) && !o["meio:" + P.id]) L.push({ f: [["pi", "", "Metade de " + P.n + " mapeada. Detectei um baú no caminho. Probabilidade de ser armadilha: 2%. Abrindo mesmo assim."]], bg: bg, t: "Baú do meio do caminho", dep: function () { marca("meio:" + P.id); entrega([["ampulheta", 1]], 100, 0, "Baú do meio do caminho · " + P.n); } });
     if (g.ok === g.n && !o["fim:" + P.id]) L.push({ f: P.fim, bg: IMG + "ponte.webp", t: P.cr + vb(P), dep: function () { marca("fim:" + P.id); entrega([["cartao", 1]], 150, 40, P.cr + vb(P) + (P.cap > 1 ? " · título liberado na Loja" : " · cenário e título liberados na Loja")); } });
-    if (L.length) fila(L, function () { planeta(main, P, abre ? sel : null); });
+    if (L.length) fila(L, function () { if (ganhas.length) { var pr = -1, g2 = planProg(P); for (var q = 0; q < P.cont.length; q++) if (!g2.ps[q].ok) { pr = q; break; } planeta(main, P, pr >= 0 ? pr : null, ganhas); } else planeta(main, P, abre ? sel : null); });
   }
   function estrelas(n) { return '<span class="jp-es" aria-label="' + n + ' de 3 estrelas">' + [1, 2, 3].map(function (k) { return '<i class="' + (k <= n ? "on" : "") + '">★</i>'; }).join("") + "</span>"; }
   function painelAula(P, ci, c, p, o, lib, jogo) {
@@ -661,7 +668,7 @@
       + (m.lista ? '<details class="jm-d"><summary>' + m.lt + seta + '</summary><ol class="jp-au">' + m.lista + "</ol></details>" : "")
       + '<p class="jm-ls"><button type="button" data-ab>' + (o["ab:" + P.id + ":" + ci] ? "Rever a cena da fase" : "Ver a cena da fase") + "</button>" + (jogo ? '<a href="' + R + "arcade/#" + jogo + '">Treinar no Arcade: ' + JOGO_N[jogo] + "</a>" : "") + "</p></div>";
     el.querySelector(".jp-x").onclick = function () { el.className = "jp-pain"; el.innerHTML = ""; main.querySelectorAll(".jp-no.sel").forEach(function (x) { x.classList.remove("sel"); }); };
-    el.querySelectorAll("[data-au]").forEach(function (x) { x.onclick = function () { try { sessionStorage.setItem("pt_camp", JSON.stringify({ c: c.c, pl: P.n, fase: c.n, k: ci + 1, n: P.cont.length, cor: P.cor, url: R + "jornada/#" + P.id + "/" + (ci + 1), aulas: p.aulas.map(function (y) { return y.i; }) })); } catch (e) {} }; });
+    el.querySelectorAll("[data-au]").forEach(function (x) { x.onclick = function () { try { sessionStorage.setItem("pt_camp", JSON.stringify({ c: c.c, pl: P.n, fase: c.n, k: ci + 1, n: P.cont.length, cor: P.cor, url: R + "jornada/#" + P.id + "/" + (ci + 1), aulas: p.aulas.map(function (y) { return y.i; }), nec: p.nec || null, ja: p.ok ? 1 : 0, prem: premio })); } catch (e) {} }; });
     el.querySelectorAll("[data-arc]").forEach(function (x) { x.onclick = function () { abreJogo(c.j); }; });
     // V57: quem sai da fase para jogar, revisar ou fazer simulado ganha um atalho de volta
     el.querySelectorAll(".jm-ac,.jm-d a,.jm-ls a").forEach(function (x) { x.addEventListener("click", function () { try { sessionStorage.setItem("pt_volta", JSON.stringify({ url: R + "jornada/#" + P.id + "/" + (ci + 1), fase: c.n, pl: P.n, cor: P.cor, met: c.m || "", v: c.v || 0 })); } catch (e) {} }); });

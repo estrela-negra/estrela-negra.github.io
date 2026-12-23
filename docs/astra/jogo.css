@@ -5348,3 +5348,43 @@ html body .cz .cz-tx{min-height:calc(1.45em*4);line-height:1.45}.cz-rt{width:36p
 .cz-faixa{bottom:8%;padding:10px 14px}.cz-faixa b{font-size:22px}.cz-faixa em{display:none}.cz-emb b{font-size:16px}.cz-cx.q-ent .cz-selo{display:none}.cz-cx.q-ent .cz-cab{padding-right:0}}
 @media (prefers-reduced-motion:reduce){.cz-fx i,.cz-disco,.cz-disco:after,.cz-ab,.cz-ab b,.cz-cx.entra{animation:none!important}.cz-ab{display:none}}
 @media (min-width:860px) and (min-height:561px){html body .cz .cz-tx{min-height:calc(1.5em*3)}}
+
+/* ===== 23/12 (V61): fase concluída na aula (fv-), faixa viva da fase e conquista no mapa ===== */
+.au-cf{display:flex;align-items:center;gap:10px;margin-top:5px;min-width:0}.au-cf>i{flex:none;width:48px;height:6px;border-radius:6px;background:rgba(255,255,255,.16);overflow:hidden}.au-cf>i>i{display:block;height:100%;border-radius:6px;background:var(--c);transition:width .5s cubic-bezier(.2,.7,.3,1)}
+.au-cf em{font-style:normal;font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.78)}
+.au-camp.feita{box-shadow:inset 4px 0 0 #E6C27A,0 0 0 1px rgba(230,194,122,.5)}.au-camp.feita .au-cf>i>i{background:#E6C27A}.au-camp.feita .au-cf em{color:#E6C27A;font-weight:600}
+.au-camp a.au-cx.ouro{background:#E6C27A;color:#14121A}.au-camp a.au-cx.ouro:hover{background:#F0D294}
+.fv{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:24px;overflow:auto;background:radial-gradient(60% 50% at 50% 38%,color-mix(in srgb,var(--c) 38%,#14121A),#14121A 78%);color:#fff;font-family:"Space Grotesk",sans-serif;text-align:center;animation:fv-in .35s both}
+.fv.sai{animation:fv-out .3s both}@keyframes fv-in{from{opacity:0}}@keyframes fv-out{to{opacity:0}}
+.fv-in{display:flex;flex-direction:column;align-items:center;max-width:520px;width:100%}
+.fv-selo{position:relative;width:clamp(120px,24vmin,176px);aspect-ratio:1;display:grid;place-items:center;margin-bottom:clamp(18px,4vmin,34px)}
+.fv-di{position:relative;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#E6C27A;box-shadow:0 0 0 8px rgba(230,194,122,.16),0 0 80px rgba(230,194,122,.45);animation:fv-pop .6s .15s cubic-bezier(.2,1.5,.4,1) both}
+.fv-di svg{width:56%;height:56%;fill:none;stroke:#14121A;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:46;stroke-dashoffset:46;animation:fv-risca .45s .6s ease-out forwards}
+.fv-an{position:absolute;inset:0;border-radius:50%;border:2px solid #E6C27A;opacity:0;animation:fv-anel 1.4s .45s ease-out both}.fv-an.b{animation-delay:.75s;border-color:var(--c)}
+.fv-ra{position:absolute;inset:0}.fv-ra i{position:absolute;left:50%;top:50%;width:4px;height:16px;margin:-8px 0 0 -2px;border-radius:4px;background:#E6C27A;opacity:0;transform:rotate(var(--a)) translateY(-60px);animation:fv-raio .8s calc(.5s + var(--d)) ease-out both}.fv-ra i:nth-child(even){background:#C9B5FF;height:10px}
+@keyframes fv-pop{from{opacity:0;transform:scale(.3)}}@keyframes fv-risca{to{stroke-dashoffset:0}}@keyframes fv-anel{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.1)}}
+@keyframes fv-raio{0%{opacity:0;transform:rotate(var(--a)) translateY(-50px) scaleY(.3)}35%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(-150px) scaleY(1)}}
+html body .fv .fv-k{margin:0;font:600 11px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#C9B5FF;animation:fv-sobe .5s .7s both}
+html body .fv .fv-t{margin:10px 0 0;font-size:clamp(38px,8vw,68px);font-weight:500;letter-spacing:-.035em;line-height:1;color:#fff;animation:fv-sobe .55s .8s both}
+html body .fv .fv-n{margin:10px 0 0;font-size:clamp(17px,2.6vw,22px);color:rgba(255,255,255,.82);animation:fv-sobe .55s .9s both}
+html body .fv .fv-es{margin:16px 0 0;display:flex;gap:10px;font-size:30px;line-height:1}.fv-es i{font-style:normal;color:#E6C27A;animation:fv-est .5s cubic-bezier(.2,1.6,.4,1) both}.fv-es i:nth-child(1){animation-delay:1.05s}.fv-es i:nth-child(2){animation-delay:1.2s;font-size:38px;margin-top:-6px}.fv-es i:nth-child(3){animation-delay:1.35s}
+@keyframes fv-est{from{opacity:0;transform:scale(0) rotate(-40deg)}}@keyframes fv-sobe{from{opacity:0;transform:translateY(14px)}}
+html body .fv .fv-rc{margin:20px 0 0;display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:14.5px;color:#fff;animation:fv-sobe .5s 1.45s both}
+.fv-rc>i{flex:none;width:10px;height:10px;border-radius:50%;background:#E6C27A;box-shadow:0 0 12px #E6C27A}
+.fv-bt{position:relative;overflow:hidden;margin-top:26px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;width:min(340px,100%);padding:0 28px;border-radius:999px;background:#8762F3;color:#fff;text-decoration:none;font-size:18px;font-weight:600;box-shadow:0 18px 40px -16px #8762F3;animation:fv-sobe .5s 1.6s both;transition:transform .2s}
+.fv-bt:hover{transform:translateY(-2px)}.fv-bt span,.fv-bt svg{position:relative;z-index:1}.fv-bt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fv-bt>i{position:absolute;inset:0;background:rgba(255,255,255,.2);transform-origin:0 50%;transform:scaleX(0);animation:fv-conta linear forwards}@keyframes fv-conta{to{transform:scaleX(1)}}
+.fv-fi{margin-top:14px;min-height:44px;padding:0 18px;border:0;background:none;color:rgba(255,255,255,.7);font:500 14px "Space Grotesk",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.fv-fi:hover{color:#fff}
+@media (orientation:landscape) and (max-height:520px){.fv-selo{width:84px;margin-bottom:10px}html body .fv .fv-t{font-size:32px}html body .fv .fv-es{margin-top:8px;font-size:22px}html body .fv .fv-rc{margin-top:10px}.fv-bt{margin-top:12px;min-height:48px}.fv-fi{margin-top:4px}}
+/* mapa: conquista */
+.jp-fx{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}.jp-fx i{position:absolute;left:-2px;top:-7px;width:4px;height:14px;border-radius:4px;background:#E6C27A;opacity:0;animation:jp-raio .9s .25s ease-out both}
+.jp-fx i:nth-child(1){--a:0deg}.jp-fx i:nth-child(2){--a:45deg}.jp-fx i:nth-child(3){--a:90deg}.jp-fx i:nth-child(4){--a:135deg}.jp-fx i:nth-child(5){--a:180deg}.jp-fx i:nth-child(6){--a:225deg}.jp-fx i:nth-child(7){--a:270deg}.jp-fx i:nth-child(8){--a:315deg}
+@keyframes jp-raio{0%{opacity:0;transform:rotate(var(--a)) translateY(-18px) scaleY(.3)}30%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(-62px)}}
+.jp-no.venceu{z-index:5}.jp-no.venceu .jp-md{animation:jp-venceu .8s cubic-bezier(.2,1.5,.4,1) both}@keyframes jp-venceu{0%{transform:scale(.4)}60%{transform:scale(1.35);box-shadow:0 0 0 14px rgba(230,194,122,.35)}100%{transform:scale(1)}}
+.jp-rota line.nova{animation:jp-traco 1.3s .6s ease-out backwards}@keyframes jp-traco{0%{opacity:0;stroke-width:9}45%{opacity:1;stroke-width:6;stroke:#fff}100%{opacity:1}}
+.jp-no.libera .jp-md{animation:jp-libera .7s 1.5s cubic-bezier(.2,1.5,.4,1) backwards,jp-at 1.8s 2.2s infinite}@keyframes jp-libera{from{transform:scale(.3);opacity:.2}}
+.jp-av{position:absolute;left:50%;top:14px;z-index:6;margin:0;display:flex;align-items:center;gap:12px;padding:10px 20px 10px 12px;border-radius:999px;background:#14121A;color:#fff;box-shadow:0 0 0 1px rgba(230,194,122,.6),0 18px 40px -14px rgba(4,3,10,.8);font-family:"Space Grotesk",sans-serif;white-space:nowrap;pointer-events:none;animation:jp-av 4.2s cubic-bezier(.2,.7,.3,1) both}
+.jp-av svg{flex:none;width:34px;height:34px;padding:8px;border-radius:50%;background:#E6C27A;fill:none;stroke:#14121A;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.jp-av span{display:flex;flex-direction:column;text-align:left;font-size:13px;color:rgba(255,255,255,.78);line-height:1.25}.jp-av b{font-size:15px;color:#fff;font-weight:600}
+@keyframes jp-av{0%{opacity:0;transform:translate(-50%,-16px)}10%,86%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+@media (prefers-reduced-motion:reduce){.fv *,.jp-fx i,.jp-no.venceu .jp-md,.jp-no.libera .jp-md{animation-duration:.01s!important;animation-delay:0s!important}.fv-bt>i{animation-duration:7s!important}.jp-rota line.nova{animation:none}}

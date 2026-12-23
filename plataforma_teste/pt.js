@@ -331,7 +331,7 @@
         ST.prog.aulas[k] = h; if (ST.prog.dias.indexOf(h) < 0) ST.prog.dias.push(h); ST.aluno.luz = (ST.aluno.luz || 0) + LUZ_AULA;
         var novas = medalhas().filter(function (x) { return x.ok; });
         if (novas.length > antesMed) toast("Nova medalha: " + novas[novas.length - 1].nome + " ✦");
-        desenha(); if (PG === "aula") celebra(c, i); else toast("+" + LUZ_AULA + " de luz · uma estrela acendeu ✦");
+        desenha(); if (PG === "aula") celebra(c, i); else toast("+" + LUZ_AULA + " de luz · uma estrela acendeu ✦"); try { campChec(); } catch (e) {}
       });
     }).catch(function (e) { bt.disabled = false; erro(e); });
   }
@@ -1355,11 +1355,45 @@
     resumo({ k: "Resumo da disciplina", pose: f === m.n ? "comemora" : "aponta", t: f === m.n ? m.t + " está fechada. Que orgulho!" : f ? "Você fez " + f + " de " + m.n + " conteúdos de " + m.t + ". Falta pouco." : m.t + " tem " + pl(m.n, "conteúdo") + ", uns " + dur(tmin) + " no total.", itens: ["O caminho: " + x.aulas.slice(m.ini - 1, m.ini + 2).map(function (a) { return a[0]; }).join(" → ") + (m.n > 3 ? " → …" : ""), pa ? "Próxima: " + pa[0] + " (" + pa[1] + " min)" : "Todas feitas: o certificado já está liberado.", "Cada conteúdo tem teoria, fórmulas, exemplos, exercícios e teste, em passos."] });
   }
   // 22/12 (V54): aula aberta pelo Modo História leva a faixa da fase (onde estou, o que falta, voltar ao mapa)
+  // 23/12 (V61): a faixa acompanha a fase ao vivo; quando o que a fase pede fica completo, toca "Fase concluída" e volta para o mapa.
+  function campK() { var k; try { k = JSON.parse(sessionStorage.getItem("pt_camp") || "null"); } catch (e) {} return !k || PG !== "aula" || k.c !== AC || !k.aulas || k.aulas.indexOf(AI) < 0 ? null : k; }
+  function campEst(k) {
+    var ex = LS().exr || {}, F = [0, 0, 0], T = [0, 0, 0], lidas = 0;
+    k.aulas.forEach(function (i) { var a = C[AC].aulas[i - 1], n = a[6] || 0, nv = a[9] || (a[8] ? "f".repeat(a[8][0]) + "m".repeat(a[8][1]) + "d".repeat(a[8][2]) : ""); if (feita(AC, i)) lidas++;
+      for (var j = 0; j < n; j++) { var lv = Math.max(0, "fmd".indexOf(nv.charAt(j))); T[lv]++; if (ex[ka(AC, i) + "-" + j]) F[lv]++; } });
+    var nec = k.nec || T, fx = 0, tx = 0, zx = 0; for (var l = 0; l < 3; l++) { fx += Math.max(0, nec[l] - F[l]); tx += nec[l]; zx += Math.min(nec[l], F[l]); }
+    var fa = k.aulas.length - lidas, tot = tx + k.aulas.length;
+    return { fx: fx, fa: fa, ok: !fx && !fa, p: tot ? (zx + lidas) / tot : 1 };
+  }
   function campAula() {
-    var k; try { k = JSON.parse(sessionStorage.getItem("pt_camp") || "null"); } catch (e) {} if (!k || k.c !== AC || k.aulas.indexOf(AI) < 0) return "";
-    var ex = LS().exr || {}, pos = k.aulas.indexOf(AI), prox = null, pts = k.aulas.map(function (i) { var a = C[AC].aulas[i - 1], n = a[6] || 0, f = 0; for (var j = 0; j < n; j++) if (ex[ka(AC, i) + "-" + j]) f++; var ok = feita(AC, i) && f === n; if (!ok && i !== AI && !prox && k.aulas.indexOf(i) > pos) prox = i; return '<a class="' + (i === AI ? "on " : "") + (ok ? "ok" : feita(AC, i) ? "mei" : "") + '" href="' + aulaUrl(AC, i) + '" title="' + esc(a[0]) + '"></a>'; }).join("");
-    return '<aside class="au-camp" style="--c:' + esc(k.cor || "#8762F3") + '"><a class="au-cv" href="' + esc(k.url) + '"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Mapa</a><span class="au-ct"><small>Modo História · ' + esc(k.pl) + " · fase " + k.k + " de " + k.n + "</small><b>" + esc(k.fase) + '</b></span><span class="au-cp"><small>Aula ' + (pos + 1) + " de " + k.aulas.length + '</small><span class="au-cd">' + pts + "</span></span>"
-      + (prox ? '<a class="au-cx" href="' + aulaUrl(AC, prox) + '">Próxima da fase<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></a>' : '<a class="au-cx" href="' + esc(k.url) + '">Voltar à fase<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></a>') + "</aside>";
+    var k = campK(); if (!k) return "";
+    var ex = LS().exr || {}, pos = k.aulas.indexOf(AI), prox = null, e = campEst(k), SETA = '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', pts = k.aulas.map(function (i) { var a = C[AC].aulas[i - 1], n = a[6] || 0, f = 0; for (var j = 0; j < n; j++) if (ex[ka(AC, i) + "-" + j]) f++; var ok = feita(AC, i) && f === n; if (!ok && i !== AI && !prox && k.aulas.indexOf(i) > pos) prox = i; return '<a class="' + (i === AI ? "on " : "") + (ok ? "ok" : feita(AC, i) ? "mei" : "") + '" href="' + aulaUrl(AC, i) + '" title="' + esc(a[0]) + '"></a>'; }).join("");
+    var falta = e.ok ? "Fase concluída" : "Falta " + [e.fa ? "ler " + pl(e.fa, "aula") : "", e.fx ? pl(e.fx, "exercício") : ""].filter(Boolean).join(" e ");
+    return '<aside class="au-camp' + (e.ok ? " feita" : "") + '" style="--c:' + esc(k.cor || "#8762F3") + '"><a class="au-cv" href="' + esc(k.url) + '"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Mapa</a><span class="au-ct"><small>Modo História · ' + esc(k.pl) + " · fase " + k.k + " de " + k.n + "</small><b>" + esc(k.fase) + '</b><span class="au-cf"><i><i style="width:' + (e.p * 100).toFixed(0) + '%"></i></i><em>' + falta + '</em></span></span><span class="au-cp"><small>Aula ' + (pos + 1) + " de " + k.aulas.length + '</small><span class="au-cd">' + pts + "</span></span>"
+      + (e.ok ? '<a class="au-cx ouro" href="' + esc(k.url) + '">' + (k.ja ? "Voltar ao mapa" : "Receber no mapa") + SETA + "</a>" : prox ? '<a class="au-cx" href="' + aulaUrl(AC, prox) + '">Próxima da fase' + SETA + "</a>" : '<a class="au-cx" href="' + esc(k.url) + '">Voltar à fase' + SETA + "</a>") + "</aside>";
+  }
+  function campChec() {
+    var k = campK(); if (!k) return;
+    var as = document.querySelector(".au-camp"); if (as) { var t = document.createElement("div"); t.innerHTML = campAula(); if (t.firstChild) as.replaceWith(t.firstChild); }
+    if (!campEst(k).ok || k.ja || k.fez) return;
+    k.fez = 1; try { sessionStorage.setItem("pt_camp", JSON.stringify(k)); } catch (e) {}
+    setTimeout(function () { campFesta(k); }, 1100);
+  }
+  function campFesta(k) {
+    if (document.querySelector(".fv")) return;
+    var ov = document.createElement("div"), SEG = 7, tm = null, ray = ""; for (var r = 0; r < 12; r++) ray += '<i style="--a:' + r * 30 + "deg;--d:" + (r % 3) * 60 + 'ms"></i>';
+    ov.className = "fv"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Fase concluída"); ov.style.setProperty("--c", k.cor || "#8762F3");
+    ov.innerHTML = '<div class="fv-in"><div class="fv-selo" aria-hidden="true"><span class="fv-an"></span><span class="fv-an b"></span><span class="fv-ra">' + ray + '</span><span class="fv-di"><svg viewBox="0 0 48 48"><path d="M12 25l8.5 8.5L36 16"/></svg></span></div>'
+      + '<p class="fv-k">Modo História · ' + esc(k.pl) + " · fase " + k.k + " de " + k.n + '</p><h2 class="fv-t">Fase concluída</h2><p class="fv-n">' + esc(k.fase) + "</p>"
+      + '<p class="fv-es" aria-hidden="true"><i>★</i><i>★</i><i>★</i></p>'
+      + '<p class="fv-rc"><i></i>' + (k.prem ? k.prem + " esperando você no mapa" : "Sua recompensa espera no mapa") + "</p>"
+      + '<a class="fv-bt" href="' + esc(k.url) + '"><span>Voltar ao mapa</span><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg><i style="animation-duration:' + SEG + 's"></i></a><button class="fv-fi" type="button">Ficar nesta aula</button></div>';
+    document.body.appendChild(ov); document.documentElement.classList.add("jn-on");
+    function fecha() { clearTimeout(tm); document.removeEventListener("keydown", tec); document.documentElement.classList.remove("jn-on"); ov.classList.add("sai"); setTimeout(function () { ov.remove(); }, 300); }
+    function tec(ev) { if (ev.key === "Escape") fecha(); else if (ev.key === "Enter") location.href = k.url; }
+    ov.querySelector(".fv-fi").onclick = fecha; document.addEventListener("keydown", tec);
+    tm = setTimeout(function () { location.href = k.url; }, SEG * 1000);
+    try { ov.querySelector(".fv-bt").focus({ preventScroll: true }); } catch (e) {}
   }
   function aula() {
     var x = C[AC], a = x && x.aulas[AI - 1];
@@ -2166,7 +2200,7 @@
   function exMarca(k, s, n) {  // s: 1 acertou, 0 errou/travou
     var o = exLS(), at = o.exr[k], d = dia();
     if (!at || at.s !== s) { var x = o.exd[d] = o.exd[d] || [0, 0]; x[s ? 0 : 1]++; if (at) { var y = o.exd[at.d] || null; if (y && y[at.s ? 0 : 1] > 0) y[at.s ? 0 : 1]--; } }
-    o.exr[k] = { s: s, n: n || 1, d: d }; salvaLS(o); return o;
+    o.exr[k] = { s: s, n: n || 1, d: d }; salvaLS(o); try { campChec(); } catch (e) {} return o;
   }
   // HTML do exercício (usado na aula e no bloco)
   function exCorpo(g, r, est) {
