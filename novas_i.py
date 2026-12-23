@@ -94,8 +94,11 @@ _PT_ICO = {  # ícones de traço (24 × 24)
     "trilhas": "M5 18l5-7 4 4 5-9M5 18h.01M10 11h.01M14 15h.01M19 6h.01", "desempenho": "M4 20V10M10 20V4M16 20v-7M22 20H2",
     "glossario": "M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM18 20h2V8M8 9h6M8 13h4", "acesso": "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"}  # 16/12: Fórmulas e conceitos
 _PT_NAV = (("Início", (("inicio", "", "Resumo"), ("desempenho", "desempenho/", "Meu desempenho"), ("ranking", "ranking/", "Ranking"), ("conquistas", "conquistas/", "Conquistas"))),
-           ("Estudo", (("disciplinas", "disciplinas/", "Conteúdos de apoio"), ("exercicios", "exercicios/", "Exercícios"), ("questoes", "questoes/", "Simulados"), ("trilhas", "trilhas/", "Trilhas"), ("plano", "plano/", "Plano de estudos"), ("vestibulares", "vestibulares/", "Vestibulares"),
-                       ("flashcards", "flashcards/", "Flashcards"), ("laboratorio", "laboratorio/", "Laboratório"), ("jornada", "jornada/", "Modo História"), ("arcade", "arcade/", "Arcade"), ("glossario", "glossario/", "Fórmulas e conceitos"), ("bibliografia", "bibliografia/", "Bibliografia"))),
+           # 23/12 (V68): o grupo "Estudo" tinha 12 itens misturados; agora são quatro grupos pelo que o aluno vai fazer
+           ("Estudar", (("disciplinas", "disciplinas/", "Conteúdos de apoio"), ("trilhas", "trilhas/", "Trilhas"), ("plano", "plano/", "Plano de estudos"), ("vestibulares", "vestibulares/", "Vestibulares"))),
+           ("Praticar", (("exercicios", "exercicios/", "Exercícios"), ("questoes", "questoes/", "Simulados"), ("flashcards", "flashcards/", "Flashcards"), ("laboratorio", "laboratorio/", "Laboratório"))),
+           ("Jogar", (("jornada", "jornada/", "Modo História"), ("arcade", "arcade/", "Arcade"))),
+           ("Consulta", (("glossario", "glossario/", "Fórmulas e conceitos"), ("bibliografia", "bibliografia/", "Bibliografia"))),
            ("Loja", (("cursos", "cursos/", "Cursos"), ("acesso", "acesso/", "Planos e acesso"))))  # 19/12 (V25): página de login + planos
 
 # 17/12 (Bruno): logo oficial da Astra = ASTRA LOGO.ai (Desktop), extraído sem alterar o desenho para plataforma_teste/marca/.

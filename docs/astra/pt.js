@@ -808,7 +808,7 @@
     return t;
   }
   function vestibulares() {
-    trilha([["Início", R], ["Estudo"], ["Vestibulares"]]);
+    trilha([["Início", R], ["Estudar"], ["Vestibulares"]]);
     var v = vestCfg(), P = vestPlano(v), fdt = function (dt) { return dt.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }).replace(".", ""); };
     var abas = [["plano", "Meu plano"]].concat(VEST.map(function (x) { return [x.id, x.n]; }));
     var h = '<div class="pt-topo vs-topo"><div><h2>Vestibulares</h2><p>ENEM, Fuvest, Unicamp e Unesp: como é cada prova e um plano de Matemática e Física até o dia dela. As outras matérias ficam por sua conta; o plano reserva o lugar delas.</p></div></div>'
@@ -859,7 +859,7 @@
   function nQ(d, so) { var b = BANCO || {}, n = 0; for (var i = d.m.ini; i < d.m.ini + d.m.n; i++) { var k = ka(d.c, i); if (b[k] && (!so || feita(d.c, i))) n += b[k].q.length; } return n; }
   function etapaPadrao() { var pf = LS().perfil, e = pf ? ({ fund: "escola", vest: "escola", grad: "faculdade", astro: "astronomia" })[pf.obj] : ""; if (e) return e; var u = ultimaFeita(); if (u) { var c = u.split("-")[0], m = C[c] && C[c].modulos[modDe(c, ki(u))]; if (m) return etapaDe(m); } return "escola"; }
   function questoes() {
-    trilha([["Início", R], ["Estudo"], ["Simulados"]]);
+    trilha([["Início", R], ["Praticar"], ["Simulados"]]);
     main.innerHTML = '<p class="vazio">Carregando o banco…</p>';
     banco().then(function (b) {
       var ak = QS.get("aula");
@@ -940,7 +940,7 @@
   // ---------- Flashcards (19/12, V19): revisão do dia em destaque, como funciona em 3 passos, disciplinas por etapa
   var FC = null, FCE = "";
   function flashcards() {
-    trilha([["Início", R], ["Estudo"], ["Flashcards"]]);
+    trilha([["Início", R], ["Praticar"], ["Flashcards"]]);
     main.innerHTML = '<p class="vazio">Carregando os cards…</p>';
     banco().then(function (b) {
       var o = LS(), dev = cardsDevidos(o, b), tot = 0, vistos = Object.keys(o.cards).length, dom = 0; for (var k in b) tot += b[k].cards.length; for (var id in o.cards) if (o.cards[id].b >= 4) dom++;
@@ -1232,7 +1232,7 @@
     return { n: n, f: f, a: a, af: af, p: a ? af / a : 0, prox: prox };
   }
   function trilhas() {  // 18/12 (V18): no formato do Passe estelar (anel, barra fina, colunas por etapa com tiles)
-    trilha([["Início", R], ["Estudo"], ["Trilhas"]]);
+    trilha([["Início", R], ["Estudar"], ["Trilhas"]]);
     var pf = LS().perfil, padrao = pf ? ({ fund: "fundamental", vest: "medio", grad: "engenharia", astro: "astronomia" })[pf.obj] : "";
     if (LS().classe) padrao = LS().classe;
     var q = QS.get("t") || padrao, T = TRILHAS.filter(function (x) { return x.id === q; })[0] || TRILHAS[0], RS = trResumo(T);
@@ -1613,7 +1613,7 @@
     if (ref) ref.insertAdjacentHTML("beforebegin", h); else main.insertAdjacentHTML("beforeend", h);
   }
   function arcade() {
-    trilha([["Início", R], ["Estudo"], ["Arcade"]]);
+    trilha([["Início", R], ["Jogar"], ["Arcade"]]);
     main.innerHTML = '<div class="sk"><i></i><i></i><i></i></div>';
     var v = ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1] || "", sc = document.createElement("script");
     sc.src = R + "arcade.js?" + v; sc.onload = function () { window.PT_ARCADE(main, R); }; sc.onerror = function () { main.innerHTML = '<p class="vazio">Não deu para abrir o Arcade agora. Recarregue a página.</p>'; };
@@ -1621,7 +1621,7 @@
   }
   // 22/12 (V48): Jornada · mapa da galáxia com planetas (áreas) e continentes (disciplinas)
   function jornada() {
-    trilha([["Início", R], ["Estudo"], ["Modo História"]]);
+    trilha([["Início", R], ["Jogar"], ["Modo História"]]);
     main.innerHTML = '<div class="sk"><i></i><i></i><i></i></div>';
     var v = ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1] || "", sc = document.createElement("script");
     var api = { C: C, feita: feita, ka: ka, aulaUrl: aulaUrl, ls: function () { return LS(); }, exr: function () { return LS().exr || {}; } };
@@ -1786,11 +1786,11 @@
       + '<div class="h2-sem" title="Últimos 7 dias">' + sem + '</div><div class="h2-n"><div><b>' + n + "</b><small>" + (n === 1 ? "noite seguida" : "noites seguidas") + '</small></div><div><b>' + fmt(l) + '</b><small>de luz</small></div><div><b>' + magTxt(mg) + '</b><small>magnitude</small></div><div><b>' + fe + "<em>/" + tot + '</em></b><small>conteúdos</small></div></div>'
       + '<button class="h2-meta" data-ob-abre>' + (pf ? "Objetivo e meta diária" : "Definir objetivo e meta") + "</button></div></section>";
     // faixa de três cartões: revisão, desafio, missões
-    h += '<div class="trio"><section class="card rev-c" id="rev-c"><h3>Revisão de hoje</h3><div class="sk"><i></i></div></section>'
+    var T_ = '<section class="bloco sec-h"><div class="bloco-cab"><h3>Para hoje</h3><a href="' + R + 'plano/">Plano de estudos →</a></div><div class="trio"><section class="card rev-c" id="rev-c"><h3>Revisão de hoje</h3><div class="sk"><i></i></div></section>'
       + '<section class="card dz" id="dz"><h3>Desafio da semana <small>+20 de luz</small></h3><div class="sk"><i></i><i></i></div></section>'
-      + '<section class="card"><h3>Missões de hoje</h3><div id="mis"></div></section></div>';
-    h += '<div class="painel"><div class="c8"><section class="card ritmo"><div class="ritmo-cab"><h3>Ritmo de hoje</h3><span id="rit-meta"></span></div><div id="rit"><div class="sk"><i></i><i></i><i></i></div></div></section></div>'
-      + '<div class="c4"><section class="card posicao"><h3>Sua posição <small><a href="' + R + 'ranking/">Ranking ↗</a></small></h3><div id="pos"><div class="sk"><i></i></div></div><div class="mis-t">Medalhas</div><div class="embs mini">' + medalhas().map(function (x, i) { return medalha(x, i, true); }).join("") + '</div><a class="lk" href="' + R + 'conquistas/">Ver conquistas →</a></section></div></div>';
+      + '<section class="card"><h3>Missões de hoje</h3><div id="mis"></div></section></div></section>';
+    var P_ = '<section class="bloco sec-h"><div class="bloco-cab"><h3>Seu ritmo</h3><a href="' + R + 'desempenho/">Meu desempenho →</a></div><div class="painel"><div class="c8"><section class="card ritmo"><div class="ritmo-cab"><h3>Ritmo de hoje</h3><span id="rit-meta"></span></div><div id="rit"><div class="sk"><i></i><i></i><i></i></div></div></section></div>'
+      + '<div class="c4"><section class="card posicao"><h3>Sua posição <small><a href="' + R + 'ranking/">Ranking ↗</a></small></h3><div id="pos"><div class="sk"><i></i></div></div><div class="mis-t">Medalhas</div><div class="embs mini">' + medalhas().map(function (x, i) { return medalha(x, i, true); }).join("") + '</div><a class="lk" href="' + R + 'conquistas/">Ver conquistas →</a></section></div></div></section>';
     var and = emAndamento();
     if (and.length) h += '<section class="bloco"><div class="bloco-cab"><h3>Em andamento</h3><a href="' + R + 'disciplinas/">Todas as disciplinas →</a></div><div class="discs">' + and.slice(0, 3).map(cardDisc).join("") + "</div></section>";
     else if (pf && OBJ[pf.obj]) h += '<section class="bloco"><div class="bloco-cab"><h3>Sugestões para ' + esc(OBJ[pf.obj].t.toLowerCase()) + '</h3><a href="' + R + 'trilhas/">Ver trilhas →</a></div><div class="discs">' + OBJ[pf.obj].ini.map(function (x) { var mi = C[x[0]].aulas[x[1] - 1][2]; return cardDisc({ c: x[0], mi: mi, m: C[x[0]].modulos[mi] }); }).join("") + "</div></section>";
@@ -1799,7 +1799,7 @@
       + '<a class="ex-t ex-x" href="' + R + 'exercicios/"><span class="rot">Treino por assunto</span><b>Exercícios</b><small>Multiplicação, Frações, Funções, Leis de Newton… com resolução</small></a>'
       + '<a class="ex-t" href="' + R + 'laboratorio/"><span class="rot">Laboratório</span><b>' + SIMS_EN.length + ' simuladores</b><small>derivada, campo elétrico, órbitas, corpo negro…</small></a>'
       + '<a class="ex-t" href="' + R + 'glossario/"><span class="rot">Consulta rápida</span><b>Fórmulas e conceitos</b><small>todos os cards num só lugar, com busca</small></a></div></section>';
-    h = h.replace('<div class="trio">', exp + '<div class="trio">');
+    h += T_ + P_ + exp;  // V68: ordem da home = continuar, em andamento, para hoje, seu ritmo, explorar
     main.innerHTML = h;
     banco().then(function (b) {
       var u = ultimaFeita(), devidos = cardsDevidos(o, b), L = [], feitoMin = 0, hj = dia();
@@ -1926,7 +1926,7 @@
 
   // ---------- Fórmulas e conceitos (glossário montado com os flashcards das aulas)
   function glossario() {
-    trilha([["Início", R], ["Estudo"], ["Fórmulas e conceitos"]]);
+    trilha([["Início", R], ["Consulta"], ["Fórmulas e conceitos"]]);
     main.innerHTML = '<p class="vazio">Carregando…</p>';
     banco().then(function (b) {
       var L = [];
@@ -2031,7 +2031,7 @@
   // ---------- Laboratório (16/12): vitrine em cartões; um simulador aberto por vez, com link direto (?sim=)
   var SIM_AREA = { lancamento: "Física", oscilador: "Física", rc: "Física", fenda: "Física", campo: "Física", ondas: "Física", relogio: "Física", kepler: "Astronomia", corponegro: "Astronomia", derivada: "Matemática", riemann: "Matemática" };
   function laboratorio() {
-    trilha([["Início", R], ["Estudo"], ["Laboratório"]]);
+    trilha([["Início", R], ["Praticar"], ["Laboratório"]]);
     var areas = [], aberto = QS.get("sim");
     var h = '<div class="pt-cab"><span class="rot">Estudo</span><h1>Laboratório virtual</h1><p>Mexa nos parâmetros e veja a física e a matemática acontecerem. Os simuladores Estrela Negra são feitos aqui; os do PhET vêm da Universidade do Colorado. Dentro dos conteúdos, cada simulador aparece no conteúdo certo.</p></div>';
     h += '<h2 class="lab-sec">Simuladores Estrela Negra <small>' + SIMS_EN.length + '</small></h2><nav class="lab-f" id="lab-fe"><button class="on" data-fe="">Todos</button>' + ["Física", "Matemática", "Astronomia"].map(function (a) { return '<button data-fe="' + a + '">' + a + "</button>"; }).join("") + "</nav>"
@@ -2266,7 +2266,7 @@
   function exercicios() {
     var bk = QS.get("b"), B_ = blocos().filter(function (x) { return x.k === bk; })[0];
     if (B_) return blocoEx(B_);
-    trilha([["Início", R], ["Estudo"], ["Exercícios"]]);
+    trilha([["Início", R], ["Praticar"], ["Exercícios"]]);
     var e0 = QS.get("etapa"); e0 = ETQ[e0] ? e0 : "escola";
     var h = '<section class="cat v16 exs cat2">' + catBan("ex", "Exercícios por assunto")
       + '<div class="etapas mini seg3">' + ETAPAS.map(function (e) { var bs = blocos().filter(function (b) { return b.e === e; }); return '<button class="et et-' + e + (e === e0 ? " on" : "") + '" data-xe="' + e + '"><span class="seg3-t"><i class="seg3-k">' + d2(ETAPAS.indexOf(e) + 1) + '</i><b>' + esc(ETQ[e].t) + "</b><small>" + esc(ETQ[e].s) + '</small></span><span class="seg3-n">' + pl(bs.length, "bloco") + "<i>" + pl(bs.reduce(function (s_, b) { return s_ + b.ex; }, 0), "exercício") + "</i></span></button>"; }).join("") + "</div>"

@@ -5449,3 +5449,25 @@ body.jogo .pt-grid>.j-tela small{display:none}
 .jbk-arte button.on{background:#EDEAF5;color:#16141C}
 .jbk-arte button:hover:not(.on){background:rgba(255,255,255,.1)}
 @media (max-width:700px){.jbk-arte small{display:none}.jbk-arte button{padding:0 11px}}
+
+/* ===== 23/12 (V68): organização. Home em blocos com título, na ordem continuar > em andamento > para hoje > seu ritmo > explorar ===== */
+body.jogo #pt>.mh-ban{display:none!important}  /* no modo gamificado o botão JOGAR e o cartão "Hoje" já levam à história */
+#pt>.bloco.sec-h>.bloco-cab{margin-bottom:18px}
+#pt>.bloco.sec-h>.trio,#pt>.bloco.sec-h>.painel{margin-top:0!important;margin-bottom:0!important}
+/* menu lateral: seis grupos curtos, mais compactos, e folga no fim para o botão da Lyra não cobrir nada */
+@media (min-width:901px){
+  body.jogo nav.pt-nav a{padding-top:7px!important;padding-bottom:7px!important}
+  body.jogo nav.pt-nav .pt-nav-g{margin-top:14px!important;margin-bottom:4px!important}
+  body.jogo nav.pt-nav{padding-bottom:84px!important}
+}
+/* resumo da Lyra no topo das páginas: de banner alto (300 px de figura) para cartão compacto, retrato à esquerda e texto à direita */
+@media (min-width:901px){
+  #pt aside.jr:not(.jr-min):not(.jr-sf){display:grid!important;grid-template-columns:190px minmax(0,1fr)!important;align-items:stretch!important;gap:0!important;padding:0!important;margin:22px 0 10px!important;border-radius:20px!important;overflow:hidden!important;background:#fff!important;box-shadow:0 1px 0 rgba(23,20,31,.05),0 10px 30px -18px rgba(23,20,31,.25)!important}
+  body.tema-escuro #pt aside.jr:not(.jr-min):not(.jr-sf){background:#1A1722!important}
+  #pt aside.jr:not(.jr-min):not(.jr-sf)>.jr-fig{grid-column:1!important;grid-row:1!important;order:0!important;width:auto!important;height:100%!important;min-height:190px!important;max-height:230px!important;margin:0!important;border-radius:0!important;overflow:hidden!important}
+  #pt aside.jr:not(.jr-min):not(.jr-sf)>.jr-fig .jr-mov{margin:0!important;inset:8px auto auto -26px!important;transform:none!important;translate:none!important;width:242px!important;height:420px!important;animation:none!important}
+  #pt aside.jr:not(.jr-min):not(.jr-sf)>.jr-fig .jr-md{right:10px!important;bottom:10px!important;left:auto!important;top:auto!important;scale:.8}
+  #pt aside.jr:not(.jr-min):not(.jr-sf)>.jr-tx{grid-column:2!important;grid-row:1!important;order:0!important;padding:22px 56px 22px 28px!important;justify-content:center!important}
+  #pt aside.jr>.jr-x{position:absolute!important;top:12px!important;right:12px!important}
+  #pt aside.jr .vz-bt{width:max-content!important}
+}
