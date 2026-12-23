@@ -5388,3 +5388,19 @@ html body .fv .fv-rc{margin:20px 0 0;display:inline-flex;align-items:center;gap:
 .jp-av span{display:flex;flex-direction:column;text-align:left;font-size:13px;color:rgba(255,255,255,.78);line-height:1.25}.jp-av b{font-size:15px;color:#fff;font-weight:600}
 @keyframes jp-av{0%{opacity:0;transform:translate(-50%,-16px)}10%,86%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
 @media (prefers-reduced-motion:reduce){.fv *,.jp-fx i,.jp-no.venceu .jp-md,.jp-no.libera .jp-md{animation-duration:.01s!important;animation-delay:0s!important}.fv-bt>i{animation-duration:7s!important}.jp-rota line.nova{animation:none}}
+
+/* ===== 23/12 (V62): menu da fase, faixa da fase presa no topo da aula, menu da plataforma no tablet ===== */
+@media (min-width:701px) and (max-width:900px){body.jogo .pt-nav>.jm{display:none!important}body.jogo .pt-nav{align-items:center}}
+.jm-d .jp-au a{grid-template-columns:32px minmax(0,1fr) auto;padding:12px 14px;border-radius:14px;min-height:56px}
+.jp-au .jp-ck{width:32px;height:32px;font-size:13px}
+.jp-at{display:flex;flex-direction:column;gap:3px;min-width:0}.jp-at em{font-style:normal;font:600 10.5px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#C9B5FF}
+.jp-st{display:flex;gap:6px;align-items:center}.jp-st i{position:relative;overflow:hidden;font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.72)}
+.jp-st i.ok{background:rgba(230,194,122,.2);color:#E6C27A}.jp-st i.mei{color:#fff}.jp-st u{position:absolute;left:0;bottom:0;height:3px;background:#8762F3;border-radius:3px}.jp-st i.ok u{background:#E6C27A}
+@media (max-width:560px){.jm-d .jp-au a{grid-template-columns:32px minmax(0,1fr)}.jp-st{grid-column:2;margin-top:6px}}
+.jp-gu{object-fit:cover;object-position:50% 8%}
+/* faixa da fase: fica presa no topo enquanto a pessoa resolve os exercícios */
+.au-camp{position:sticky;top:80px;z-index:60;box-shadow:inset 4px 0 0 var(--c),0 14px 30px -18px rgba(9,6,20,.7)}
+.au-camp.bate .au-cf>i{animation:au-bate .6s cubic-bezier(.2,1.5,.4,1)}.au-camp.bate .au-cf em{animation:au-pisca .8s}
+@keyframes au-bate{40%{transform:scaleY(2.4);box-shadow:0 0 14px var(--c)}}@keyframes au-pisca{30%{color:#fff}}
+@media (max-width:760px){.au-camp{top:64px;flex-wrap:nowrap;gap:10px;padding:8px 10px}.au-camp .au-cp,.au-camp .au-ct small{display:none}.au-ct{flex:1 1 auto}.au-ct b{font-size:14px}.au-cf{margin-top:2px}.au-cf em{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.au-camp a.au-cv{font-size:0;gap:0;width:40px;height:40px;padding:0;justify-content:center}.au-camp a.au-cx{order:0;flex:none;font-size:0;gap:0;width:40px;height:40px;padding:0;justify-content:center}}

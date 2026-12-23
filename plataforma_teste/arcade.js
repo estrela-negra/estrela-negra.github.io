@@ -740,9 +740,12 @@
     ARC[j.id](box, f, function (est, det) {
       if (!est) return;
       var r = premia(j, f, est), bd = premiaDia(j, f), P2 = prog(), prox = f < 9 && faseAberta(P2, j, f + 1);
+      // 23/12 (V62): quinto desafio da fase da história vencido = fase concluída, com a volta ao mapa
+      var fech = false; if (vt && vt.j === j.id) { fech = true; for (var qv = vt.p * 5; qv < vt.p * 5 + 5; qv++) if (!((P2[j.id] || {})[qv] > 0)) fech = false; }
+      if (fech && !vt.ja && !vt.fez) { vt.fez = 1; try { sessionStorage.setItem("pt_volta", JSON.stringify(vt)); } catch (e) {} setTimeout(function () { if (window.PT_FASE_FESTA) window.PT_FASE_FESTA(vt); }, 1500); }
       fimEl.hidden = false;
       fimEl.innerHTML = '<div class="ax-ok">' + estrelas(est) + "<div><b>" + (est === 3 ? "Fase perfeita" : "Fase concluída") + "</b><small>" + (r ? "+" + r.fot + " fótons · +" + r.nov * 5 + " de luz" : "Sem estrela nova desta vez: seu melhor continua " + (P2[j.id][f] || est) + ".") + "</small>" + (bd ? '<small class="ax-bd">Desafio do dia vencido: +' + bd.fot + " fótons e +" + bd.luz + " de luz" + (bd.seq > 1 ? " · " + bd.seq + " dias seguidos" : "") + "</small>" : "") + "</div>"
-        + (est < 3 ? '<a class="ax-bt sec" href="#' + j.id + "/" + (f + 1) + '" data-again>Tentar 3 estrelas</a>' : "") + (vt ? '<a class="ax-bt sec" href="' + esc(vt.url) + '">Voltar à fase da história</a>' : "") + (prox ? '<a class="ax-bt" href="#' + j.id + "/" + (f + 2) + '">Próxima fase</a>' : f === 9 ? '<a class="ax-bt" href="#">Voltar ao Arcade</a>' : "") + "</div>";
+        + (est < 3 ? '<a class="ax-bt sec" href="#' + j.id + "/" + (f + 1) + '" data-again>Tentar 3 estrelas</a>' : "") + (vt && !fech ? '<a class="ax-bt sec" href="' + esc(vt.url) + '">Voltar à fase da história</a>' : "") + (fech ? '<a class="ax-bt" href="' + esc(vt.url) + '">Fase da história vencida · voltar ao mapa</a>' : prox ? '<a class="ax-bt" href="#' + j.id + "/" + (f + 2) + '">Próxima fase</a>' : f === 9 ? '<a class="ax-bt" href="#">Voltar ao Arcade</a>' : "") + "</div>";
       if (bd) try { document.dispatchEvent(new CustomEvent("pt:arcade", { detail: { jogo: j.id, fase: f, est: est, dia: 1 } })); } catch (e) {}
       main.querySelectorAll(".ax-f").forEach(function (a, i) { var e = (P2[j.id] || {})[i] || 0; a.querySelector(".ax-st").outerHTML = estrelas(e); a.classList.toggle("feita", e > 0); if (faseAberta(P2, j, i) && a.classList.contains("fecha")) { a.classList.remove("fecha"); a.href = "#" + j.id + "/" + (i + 1); } });
       main.querySelector(".ax-tot").textContent = "★ " + estrelasDe(P2, j.id) + "/30";

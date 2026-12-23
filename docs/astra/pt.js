@@ -1366,7 +1366,7 @@
     return { fx: fx, fa: fa, ok: !fx && !fa, p: tot ? (zx + lidas) / tot : 1 };
   }
   function campAula() {
-    var k = campK(); if (!k) return "";
+    var k = campK(); document.body.classList.toggle("tem-camp", !!k); if (!k) return "";
     var ex = LS().exr || {}, pos = k.aulas.indexOf(AI), prox = null, e = campEst(k), SETA = '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', pts = k.aulas.map(function (i) { var a = C[AC].aulas[i - 1], n = a[6] || 0, f = 0; for (var j = 0; j < n; j++) if (ex[ka(AC, i) + "-" + j]) f++; var ok = feita(AC, i) && f === n; if (!ok && i !== AI && !prox && k.aulas.indexOf(i) > pos) prox = i; return '<a class="' + (i === AI ? "on " : "") + (ok ? "ok" : feita(AC, i) ? "mei" : "") + '" href="' + aulaUrl(AC, i) + '" title="' + esc(a[0]) + '"></a>'; }).join("");
     var falta = e.ok ? "Fase concluída" : "Falta " + [e.fa ? "ler " + pl(e.fa, "aula") : "", e.fx ? pl(e.fx, "exercício") : ""].filter(Boolean).join(" e ");
     return '<aside class="au-camp' + (e.ok ? " feita" : "") + '" style="--c:' + esc(k.cor || "#8762F3") + '"><a class="au-cv" href="' + esc(k.url) + '"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Mapa</a><span class="au-ct"><small>Modo História · ' + esc(k.pl) + " · fase " + k.k + " de " + k.n + "</small><b>" + esc(k.fase) + '</b><span class="au-cf"><i><i style="width:' + (e.p * 100).toFixed(0) + '%"></i></i><em>' + falta + '</em></span></span><span class="au-cp"><small>Aula ' + (pos + 1) + " de " + k.aulas.length + '</small><span class="au-cd">' + pts + "</span></span>"
@@ -1374,11 +1374,12 @@
   }
   function campChec() {
     var k = campK(); if (!k) return;
-    var as = document.querySelector(".au-camp"); if (as) { var t = document.createElement("div"); t.innerHTML = campAula(); if (t.firstChild) as.replaceWith(t.firstChild); }
+    var as = document.querySelector(".au-camp"); if (as) { var t = document.createElement("div"); t.innerHTML = campAula(); if (t.firstChild) { t.firstChild.classList.add("bate"); as.replaceWith(t.firstChild); } }
     if (!campEst(k).ok || k.ja || k.fez) return;
     k.fez = 1; try { sessionStorage.setItem("pt_camp", JSON.stringify(k)); } catch (e) {}
     setTimeout(function () { campFesta(k); }, 1100);
   }
+  window.PT_FASE_FESTA = function (k) { campFesta(k); };
   function campFesta(k) {
     if (document.querySelector(".fv")) return;
     var ov = document.createElement("div"), SEG = 7, tm = null, ray = ""; for (var r = 0; r < 12; r++) ray += '<i style="--a:' + r * 30 + "deg;--d:" + (r % 3) * 60 + 'ms"></i>';

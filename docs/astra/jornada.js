@@ -649,13 +649,13 @@
       o.nota = !p.ne ? "" : p.st === 3 ? "Três estrelas: todos os " + p.ne + " exercícios feitos." : p.st ? estrelas(p.st) + " Próxima estrela: " + (p.st === 1 ? "todos os fáceis e médios" + (p.e2 ? " e " + p.e2 + " difíceis" : "") : "todos os " + p.ne + " exercícios") + ". Você fez " + p.fe + "." : "A fase tem " + p.ne + " exercícios, do fácil ao difícil. " + (p.nec[2] ? "O que passa do pedido vale estrelas extras." : p.nec[1] ? "Aqui os difíceis são opcionais e valem estrelas extras." : "Aqui só os fáceis são obrigatórios. Médios e difíceis valem estrelas extras.");
       if (px) o.ac = { href: ur(px.i, px.q), k: (p.ok ? "Fase vencida · buscar mais estrelas" : "Próximo passo") + " · " + (px.q === "ler" ? "ler a aula" : "fazer os exercícios" + (px.nv != null ? " " + NVN[px.nv] : "")), t: px.t, at: "data-au" };
       o.lt = "Aulas desta fase (" + p.na + ")"; o.lista = p.aulas.map(function (x, k) { var ok = x.lida && x.f === x.n, at = px && px.i === x.i;
-        return '<li class="' + (ok ? "jp-fez" : "") + (at ? " jp-vez" : "") + '"><a data-au href="' + ur(x.i, x.lida && x.f < x.n ? "exr" : "") + '"><span class="jp-ck">' + (ok ? CK : k + 1) + '</span><span class="jp-at">' + esc(x.t) + "</span><small>" + (x.lida ? "lida" : "ler") + (x.n ? " · " + x.f + "/" + x.n : "") + "</small></a></li>"; }).join("");
+        return '<li class="' + (ok ? "jp-fez" : "") + (at ? " jp-vez" : "") + '"><a data-au href="' + ur(x.i, x.lida && x.f < x.n ? "exr" : "") + '"><span class="jp-ck">' + (ok ? CK : k + 1) + '</span><span class="jp-at">' + esc(x.t) + (at ? "<em>" + (px.q === "ler" ? "Comece por aqui" : "Continue os exercícios") + "</em>" : "") + '</span><span class="jp-st"><i class="' + (x.lida ? "ok" : "") + '">' + (x.lida ? "Lida" : "Ler") + "</i>" + (x.n ? '<i class="' + (x.f === x.n ? "ok" : x.f ? "mei" : "") + '">' + x.f + "/" + x.n + ' exerc.<u style="width:' + (x.f / x.n * 100).toFixed(0) + '%"></u></i>' : "") + "</span></a></li>"; }).join("");
     }
     return o;
   }
   function painel(main, P, ci, g, aberto) {
     var c = P.cont[ci], p = g.ps[ci], el = main.querySelector(".jp-pain"), o = est(), CK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', seta = '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
-    var guia = c.ab[0][0] === "nar" || c.ab[0][0] === "ban" ? c.ab[1][0] : c.ab[0][0], jogo = null; if (!p.arc && !p.met) for (var a = 0; a < ARC.length; a++) if (ARC[a][1].test(p.t || "")) { jogo = ARC[a][0]; break; }
+    var guia = "lyra", jogo = null; for (var gq = 0; gq < c.ab.length; gq++) { var gk = c.ab[gq][0]; if (!LOCAIS[gk] && ["nar", "ban", "pi", "ent", "bar"].indexOf(gk) < 0) { guia = gk; break; } } if (!p.arc && !p.met) for (var a = 0; a < ARC.length; a++) if (ARC[a][1].test(p.t || "")) { jogo = ARC[a][0]; break; }
     var lib = aberto(ci), m = missao(P, ci, c, p), premio = "40 fótons e 20 de luz" + (ci + 1 === Math.ceil(g.n / 2) ? " + baú do meio do caminho" : ci + 1 === g.n ? " + " + esc(P.cr) : "");
     el.className = "jp-pain on" + (c.x > 56 ? " esq" : "");
     el.innerHTML = '<button class="jp-x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="jp-ct jp-mis">'
@@ -665,13 +665,13 @@
       + (m.nota ? '<p class="jm-nt">' + m.nota + "</p>" : "")
       + (lib && m.ac ? '<a class="jm-ac" ' + (m.ac.at || "") + ' href="' + m.ac.href + '"><span><small>' + m.ac.k + "</small><b>" + esc(m.ac.t) + "</b></span>" + seta + "</a>" : "")
       + '<p class="jm-rc"><i></i>' + (p.ok ? "Você recebeu " : "Ao vencer você ganha ") + premio + "</p>"
-      + (m.lista ? '<details class="jm-d"><summary>' + m.lt + seta + '</summary><ol class="jp-au">' + m.lista + "</ol></details>" : "")
+      + (m.lista ? '<details class="jm-d" open><summary>' + m.lt + seta + '</summary><ol class="jp-au">' + m.lista + "</ol></details>" : "")
       + '<p class="jm-ls"><button type="button" data-ab>' + (o["ab:" + P.id + ":" + ci] ? "Rever a cena da fase" : "Ver a cena da fase") + "</button>" + (jogo ? '<a href="' + R + "arcade/#" + jogo + '">Treinar no Arcade: ' + JOGO_N[jogo] + "</a>" : "") + "</p></div>";
     el.querySelector(".jp-x").onclick = function () { el.className = "jp-pain"; el.innerHTML = ""; main.querySelectorAll(".jp-no.sel").forEach(function (x) { x.classList.remove("sel"); }); };
     el.querySelectorAll("[data-au]").forEach(function (x) { x.onclick = function () { try { sessionStorage.setItem("pt_camp", JSON.stringify({ c: c.c, pl: P.n, fase: c.n, k: ci + 1, n: P.cont.length, cor: P.cor, url: R + "jornada/#" + P.id + "/" + (ci + 1), aulas: p.aulas.map(function (y) { return y.i; }), nec: p.nec || null, ja: p.ok ? 1 : 0, prem: premio })); } catch (e) {} }; });
     el.querySelectorAll("[data-arc]").forEach(function (x) { x.onclick = function () { abreJogo(c.j); }; });
     // V57: quem sai da fase para jogar, revisar ou fazer simulado ganha um atalho de volta
-    el.querySelectorAll(".jm-ac,.jm-d a,.jm-ls a").forEach(function (x) { x.addEventListener("click", function () { try { sessionStorage.setItem("pt_volta", JSON.stringify({ url: R + "jornada/#" + P.id + "/" + (ci + 1), fase: c.n, pl: P.n, cor: P.cor, met: c.m || "", v: c.v || 0 })); } catch (e) {} }); });
+    el.querySelectorAll(".jm-ac,.jm-d a,.jm-ls a").forEach(function (x) { x.addEventListener("click", function () { try { sessionStorage.setItem("pt_volta", JSON.stringify({ url: R + "jornada/#" + P.id + "/" + (ci + 1), fase: c.n, pl: P.n, cor: P.cor, met: c.m || "", v: c.v || 0, j: c.j || "", p: c.p || 0, k: ci + 1, n: P.cont.length, ja: p.ok ? 1 : 0, prem: premio })); } catch (e) {} }); });
     el.querySelector("[data-ab]").onclick = function () { cena(c.ab, IMG + "ponte.webp", c.n, function () { marca("ab:" + P.id + ":" + ci); painel(main, P, ci, planProg(P), aberto); }); };
   }
   function rota(main) {

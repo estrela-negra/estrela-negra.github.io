@@ -107,6 +107,9 @@
     var v = null; try { v = JSON.parse(sessionStorage.getItem("pt_volta") || "null"); } catch (e) {}
     if (PG === "jornada") { try { sessionStorage.removeItem("pt_volta"); } catch (e) {} return; }
     if (!v || !v.url || ["arcade", "flashcards", "questoes", "exercicios", "aula"].indexOf(PG) < 0) return;
+    if (PG === "aula" && B.classList.contains("tem-camp")) { var pv = D.querySelector(".ax-volta-h"); if (pv) pv.remove(); return; }  // a aula da fase já tem a faixa da fase
+    // 23/12 (V62): meta da fase batida fora do mapa = fase concluída, com a volta ao mapa
+    if (v.met && v.v && !v.ja && !v.fez && window.PT_FASE_FESTA) { var vm = metaV(v.met); if (vm != null && vm >= v.v) { v.fez = 1; try { sessionStorage.setItem("pt_volta", JSON.stringify(v)); } catch (e) {} window.PT_FASE_FESTA(v); } }
     var p = D.querySelector(".ax-volta-h") || B.appendChild(el("div", "ax-volta-h")), val = v.met ? metaV(v.met) : null;
     p.style.setProperty("--c", v.cor || "#8762F3");
     p.innerHTML = '<a href="' + v.url.replace(/"/g, "") + '">' + svg("volta") + "<span><small>Modo História · " + String(v.pl || "").replace(/</g, "") + "</small><b>Voltar à fase " + String(v.fase || "").replace(/</g, "") + "</b></span>" + (val != null && v.v ? "<em>" + Math.min(val, v.v) + "/" + v.v + "</em>" : "") + '</a><button type="button" aria-label="Dispensar">' + svg("x") + "</button>";
