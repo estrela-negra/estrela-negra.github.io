@@ -888,7 +888,7 @@
       var ds = DISC.filter(function (d) { return d.c === c && etapaDe(d.m) === SQ.e; }); if (!ds.length) return "";
       return '<div class="sq-area"><h4>' + esc(C[c].area) + '</h4><div class="sq-ds">' + ds.map(function (d) {
         var id = d.c + ":" + d.mi, n = nQ(d, so), on = SQ.sel[id];
-        return '<button class="chip sq-d' + (on ? " on" : "") + (n ? "" : " vaz") + '" data-disc="' + id + '"><span class="sq-ck"></span><span class="sq-dt"><b>' + esc(d.m.t) + "</b><small>" + esc(d.m.nivel) + " · " + (n ? n + " questões" : so ? "nenhuma conteúdo estudado" : "sem questões") + "</small></span></button>";
+        return '<button class="chip sq-d' + (on ? " on" : "") + (n ? "" : " vaz") + '" data-disc="' + id + '"><span class="sq-ck"></span><span class="sq-dt"><b>' + esc(d.m.t) + "</b><small>" + esc(d.m.nivel) + " · " + (n ? n + " questões" : so ? "nenhum conteúdo estudado" : "sem questões") + "</small></span></button>";
       }).join("") + "</div></div>";
     }).join("");
   }
@@ -1321,7 +1321,7 @@
   }
 
   function disciplinas() {
-    trilha([["Início", R], ["Disciplinas"]]);
+    trilha([["Início", R], ["Conteúdos"]]);
     var f = QS.get("area"), e = QS.get("etapa") || (f === "observacao" ? "astronomia" : "");
     main.innerHTML = catalogo("Conteúdos de apoio", e);
     var rt = 0, rf = 0, por = ETAPAS.map(function (et) { var a = 0, b = 0; DISC.forEach(function (d) { if (etapaDe(d.m) !== et) return; b += d.m.n; a += eu ? discFeitas(d.c, d.mi) : 0; }); rt += b; rf += a; return ETQ[et].t + " " + a + "/" + b; });
@@ -1398,7 +1398,7 @@
   }
   function aula() {
     var x = C[AC], a = x && x.aulas[AI - 1];
-    if (!a) return erro("Conteúdo não encontrada");
+    if (!a) return erro("Conteúdo não encontrado");
     var m = x.modulos[a[2]], ok = feita(AC, AI), marca = B.getAttribute("data-marca") || "", n = AI - m.ini + 1;
     var et = etapaDe(m), seq = []; irmasDe(AC, a[2]).forEach(function (d) { for (var q_ = d.m.ini; q_ < d.m.ini + d.m.n; q_++) seq.push(q_); });
     var sp = seq.indexOf(AI), ia = seq[sp - 1], ip = seq[sp + 1];
