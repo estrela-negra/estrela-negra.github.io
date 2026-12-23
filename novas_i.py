@@ -73,7 +73,7 @@ for _c, _x in PT_PLANO.items():
     for mi, m in enumerate(_x["modulos"]):
         for a in m["aulas"]:
             if "id" not in a: _id += 1
-            _aulas.append([a["t"], a["min"], mi, a.get("video", ""), a.get("id", _id), a.get("tema") or _ns["TEMAS"].get(a["t"]) or (m["t"] if m.get("etapa") != "escola" else a["t"]), len(a.get("exercicios", [])), len(a.get("questoes", [])), [sum(1 for x in a.get("exercicios", []) if (x.get("nivel") or "").startswith(n)) for n in ("f", "m", "d")]])  # 17/12: tema (bloco de exercícios), nº de exercícios e de questões
+            _aulas.append([a["t"], a["min"], mi, a.get("video", ""), a.get("id", _id), a.get("tema") or _ns["TEMAS"].get(a["t"]) or (m["t"] if m.get("etapa") != "escola" else a["t"]), len(a.get("exercicios", [])), len(a.get("questoes", [])), [sum(1 for x in a.get("exercicios", []) if (x.get("nivel") or "").startswith(n)) for n in ("f", "m", "d")], "".join(((x.get("nivel") or "f")[:1].lower() if (x.get("nivel") or "f")[:1].lower() in "fmd" else "f") for x in a.get("exercicios", []))])  # 17/12: tema (bloco de exercícios), nº de exercícios e de questões
         _mods.append({"t": m["t"], "nivel": m["nivel"], "n": len(m["aulas"]), "ini": _ini, "slug": slug(m["t"]), "resumo": m.get("resumo", ""), "etapa": m.get("etapa", "faculdade"), "seg": m.get("seg", ""), "ord": m.get("ord", 0)})
         _ini += len(m["aulas"])
     PT_CURSOS[_c] = {"nome": _x["nome"], "area": _x["area"], "prof": _x["prof"], "desc": _x["desc"], "sigla": _x["sigla"],
@@ -173,7 +173,7 @@ def _pt_materia(a):
     if a.get("erros"):
         h.append('<div class="box er"><span class="rot">Erros comuns</span><ul>%s</ul></div>' % "".join("<li>%s</li>" % x for x in a["erros"]))
     if a.get("exercicios"):
-        h.append('<div class="box exr"><span class="rot">Exercícios</span>%s</div>' % "".join('<div class="exq" data-exk="%s-%d" data-gab="%s"><span class="nv">%s</span><p>%s</p><details><summary>Ver resposta</summary><p>%s</p></details></div>' % (_PT_AK.get(id(a), ""), j, e(json.dumps(x.get("gab") or {"t": "aberta"}, ensure_ascii=False)), e(x.get("nivel", "")), x["q"], x["r"]) for j, x in enumerate(a["exercicios"])))
+        h.append('<div class="box exr"><span class="rot">Exercícios</span>%s</div>' % "".join('<div class="exq" data-exk="%s-%d" data-exi="%d" data-nv="%s" data-gab="%s"><span class="nv">%s</span><p>%s</p><details><summary>Ver resposta</summary><p>%s</p></details></div>' % (_PT_AK.get(id(a), ""), j, j, (x.get("nivel") or "f")[:1].lower(), e(json.dumps(x.get("gab") or {"t": "aberta"}, ensure_ascii=False)), e(x.get("nivel", "")), x["q"], x["r"]) for j, x in sorted(enumerate(a["exercicios"]), key=lambda t: ("fmd".find((t[1].get("nivel") or "f")[:1].lower()), t[0]))))  # 23/12 (V58): do fácil ao difícil; a chave continua sendo o índice original
     h.append('<div id="pt-quiz"></div><div id="pt-cards"></div>')
     h.append(_pt_refs(a) + '</article></template>')
     h.append('<script type="application/json" id="pt-dados">%s</script>' % json.dumps(dict({"q": a.get("questoes", []), "cards": a.get("cards", [])}, **({"missao": a["missao"]} if a.get("missao") else {})), ensure_ascii=False).replace("</", "<\\/"))

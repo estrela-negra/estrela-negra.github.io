@@ -1833,7 +1833,10 @@
     if (cab) cab.insertAdjacentHTML("beforeend", '<ul class="aula-tem"><li>' + Math.max(5, Math.round(pal / 180)) + " min de leitura</li>" + (nexm ? "<li>" + pl(nexm, "exemplo resolvido", "exemplos resolvidos") + "</li>" : "") + (nex ? "<li>" + pl(nex, "exercício") + "</li>" : "") + (nq ? "<li>teste com " + pl(nq, "questão", "questões") + "</li>" : "") + (main.querySelector(".sm,.lab-ph") || document.querySelector("#laboratorio") ? "<li>simulador</li>" : "") + (main.querySelector(".video") ? "" : '<li class="aula-tem-v" title="Enquanto ela não chega, o conteúdo completo está aqui: texto, exemplos, exercícios e teste.">videoaula em gravação</li>') + "</ul>");
     // exercícios: depois de ver a resposta, o aluno diz se acertou
     // 19/12 (V25): campo de resposta com correção automática (o gabarito vem no data-gab de cada exercício)
-    mat.querySelectorAll(".exq").forEach(function (q, i) { q.setAttribute("data-exi", i); });
+    mat.querySelectorAll(".exq").forEach(function (q, i) { if (q.getAttribute("data-exi") == null) q.setAttribute("data-exi", i); });
+    // 23/12 (V58): os exercícios vêm do fácil ao difícil; um divisor marca cada degrau
+    (function () { var ant = "", N = { f: ["Nível 1 de 3 · Fácil", "Um passo: aplicação direta do que você acabou de ler."], m: ["Nível 2 de 3 · Médio", "Dois ou três passos, juntando as ideias da aula."], d: ["Nível 3 de 3 · Difícil", "Vários passos e interpretação. Deixe para quando os anteriores saírem bem."] };
+      mat.querySelectorAll(".box.exr .exq[data-nv]").forEach(function (q) { var v = q.getAttribute("data-nv"); if (v !== ant && N[v]) q.insertAdjacentHTML("beforebegin", '<div class="exr-deg nv-' + v + '"><b>' + N[v][0] + "</b><span>" + N[v][1] + "</span></div>"); ant = v; }); })();
     exMonta(mat, function (q) { var r = (st.ex || {})[+q.getAttribute("data-exi")]; return r == null ? null : { s: r }; });
     mat.addEventListener("pt:ex", function (e) { var i = e.target.getAttribute("data-exi"); if (i != null) salvaAula(function (s_) { s_.ex = s_.ex || {}; s_.ex[i] = e.detail.s; }); });
     // teste rápido: recupera respostas já dadas e mostra a nota
