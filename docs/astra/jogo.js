@@ -17,7 +17,7 @@
   function chaveModo() {
     if (document.querySelector(".j-modo")) return;
     var el = document.createElement("div"); el.className = "j-modo"; el.setAttribute("role", "group"); el.setAttribute("aria-label", "Layout da plataforma");
-    el.innerHTML = '<span class="j-modo-t">Layout</span><button type="button" data-jmodo="jogo" aria-pressed="' + (MODO === "jogo") + '"><i>✦</i><span class="j-mx">Modelo </span>gamificado</button><button type="button" data-jmodo="classico" aria-pressed="' + (MODO === "classico") + '"><i>◻</i><span class="j-mx">Modelo </span>clássico</button><span class="j-modo-s"></span>' + botaoTema() + (MODO === "jogo" ? (function () { var t = ""; try { t = localStorage.getItem("pt_arte") === "traco" ? "traco" : ""; } catch (x) {} return '<span class="j-modo-s j-modo-s2"></span><span class="j-modo-t j-modo-ta">Personagens</span><button type="button" data-jarte="" aria-pressed="' + (!t) + '" title="Personagens em pintura">Pintura</button><button type="button" data-jarte="traco" aria-pressed="' + (!!t) + '" title="Personagens em traço">Traço</button>'; })() : "");
+    el.innerHTML = '<span class="j-modo-t">Layout</span><button type="button" data-jmodo="jogo" aria-pressed="' + (MODO === "jogo") + '"><i>✦</i><span class="j-mx">Modelo </span>gamificado</button><button type="button" data-jmodo="classico" aria-pressed="' + (MODO === "classico") + '"><i>◻</i><span class="j-mx">Modelo </span>clássico</button><span class="j-modo-s"></span>' + botaoTema() + (MODO === "jogo" ? (function () { var t = ""; try { t = localStorage.getItem("pt_arte") === "pintura" ? "" : "traco"; } catch (x) { t = "traco"; } return '<span class="j-modo-s j-modo-s2"></span><span class="j-modo-t j-modo-ta">Personagens</span><button type="button" data-jarte="traco" aria-pressed="' + (!!t) + '" title="Personagens em traço (padrão)">Traço</button><button type="button" data-jarte="" aria-pressed="' + (!t) + '" title="Personagens em pintura">Pintura</button>'; })() : "");
     var alvo = document.querySelector(".pt-topbar");
     if (alvo) alvo.insertBefore(el, alvo.firstChild); else { var pt = document.getElementById("pt") || document.querySelector(".pt-app2"); if (pt) pt.parentNode.insertBefore(el, pt); }
     el.addEventListener("click", function (e) {
@@ -48,7 +48,7 @@
   B.classList.add("jogo");
   var IMG = R + "personagens/";
   // V66: estilo da arte dos tripulantes, escolhido pelo aluno ("" = pintura, "traco" = traço)
-  var ARTE = (function () { try { return localStorage.getItem("pt_arte") === "traco" ? "traco" : ""; } catch (e) { return ""; } })();
+  var ARTE = (function () { try { return localStorage.getItem("pt_arte") === "pintura" ? "" : "traco"; } catch (e) { return "traco"; } })();
   window.PT_ARTE = ARTE;
   function RT(id) { return IMG + (ARTE ? "traco/" : "") + id + "_r.webp"; }
   function FB(id) { return IMG + (ARTE ? "traco/" : "") + id + ".webp"; }
@@ -617,7 +617,7 @@
       var q = PM[sel] || p, atual = eu(), lv = nivel(D.luz);
       m.innerHTML = '<div class="j-sel-in jl-in">' + cab(poeira()) + navAbas()
         + '<div class="jbk-grade jl-trip">' + PERS.map(function (x) { return cardB(x, x.id === sel, "data-jtp"); }).join("") + "</div>"
-        + '<aside class="j-pan jl-pan"><p class="jf-tag">Trocar de tripulante</p><div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=12)"><img' + (liberado(q) ? "" : ' class="sil"') + ' src="' + IMG + q.id + '.webp" alt=""></div><h3>' + (liberado(q) ? esc(q.n) : "Sinal desconhecido") + '</h3><p class="j-t">' + esc(AREA[q.area]) + " · Caminho do " + esc(q.cam) + '</p><p class="j-d">' + esc(q.h) + "</p>"
+        + '<aside class="j-pan jl-pan"><p class="jf-tag">Trocar de tripulante</p><div class="jl-fig" style="background-image:url(' + IMG + "fundos/" + eq("fundo") + '.webp?v=12)"><img' + (liberado(q) ? "" : ' class="sil"') + ' src="' + FB(q.id) + '" alt=""></div><h3>' + (liberado(q) ? esc(q.n) : "Sinal desconhecido") + '</h3><p class="j-t">' + esc(AREA[q.area]) + " · Caminho do " + esc(q.cam) + '</p><p class="j-d">' + esc(q.h) + "</p>"
         + (!liberado(q) ? '<button class="j-bt" data-jsinal>Resgatar no Sinal</button>' : q.id === atual.id ? '<button class="j-bt" disabled>Já está na sua equipe</button>' : '<button class="j-bt" data-jtroc="' + q.id + '">Levar ' + esc(q.n) + " para a equipe</button>")
         + '<p class="j-prox">Trocar é grátis e não perde nada: nível, fótons, molduras e cenários continuam seus.</p></aside></div>';
     }
@@ -1438,7 +1438,7 @@
   }
   insignias(); var insT = 0; new MutationObserver(function () { if (document.querySelector(".emb > svg")) { clearTimeout(insT); insT = setTimeout(insignias, 40); } }).observe(B, { childList: true, subtree: true });
   if (PG === "trilhas") { var mpT = 0; new MutationObserver(function () { clearTimeout(mpT); mpT = setTimeout(mapaEstelar, 60); }).observe(document.body, { childList: true, subtree: true }); setTimeout(mapaEstelar, 300); }
-  document.addEventListener("click", function (e) { var ja = e.target.closest("[data-jarte]"); if (ja) { var v = ja.getAttribute("data-jarte"); if (v !== ARTE) { try { v ? localStorage.setItem("pt_arte", v) : localStorage.removeItem("pt_arte"); } catch (x) {} location.reload(); } return; } });
+  document.addEventListener("click", function (e) { var ja = e.target.closest("[data-jarte]"); if (ja) { var v = ja.getAttribute("data-jarte"); if (v !== ARTE) { try { localStorage.setItem("pt_arte", v || "pintura"); } catch (x) {} location.reload(); } return; } });
   document.addEventListener("click", function (e) { if (e.target.closest("[data-jtroca]")) { e.preventDefault(); selecao(true); } else if (e.target.closest("[data-jloja]")) { e.preventDefault(); var lb = e.target.closest("[data-jloja]").getAttribute("data-jloja"); [].forEach.call(document.querySelectorAll(".j-sel"), function (x) { x.remove(); }); loja(lb || undefined); } else if (e.target.closest("[data-jinv]")) { e.preventDefault(); [].forEach.call(document.querySelectorAll(".j-sel"), function (x) { x.remove(); }); inventario(); } else if (e.target.closest("[data-concluir]")) { setTimeout(releProgresso, 2600); } else if (e.target.closest("[data-jmis]")) { e.preventDefault(); missoes(); } else if (e.target.closest("[data-jsinal]")) { e.preventDefault(); [].forEach.call(document.querySelectorAll(".j-sel"), function (x) { x.remove(); }); sinal(); } else if (e.target.closest(".jf-fig") && eu()) selecao(true); });
 
   // no site real o Firebase chega em partes (app, auth, firestore) e o pt.js inicia o app depois: espera tudo pronto
