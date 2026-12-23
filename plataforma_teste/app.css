@@ -249,3 +249,54 @@ html.ax-deitado .j-pop,html.ax-deitado .j-dicas{max-width:300px}
 html.app .pt-bnav{padding-bottom:env(safe-area-inset-bottom)}
 html.app .pt-bnav a.on{color:#6B46E5;font-weight:600}html.app body.tema-escuro .pt-bnav a.on{color:#C9B5FF}
 html.app .pt-bnav button[data-mais]{opacity:1!important}
+
+/* ===== 23/12 (V67): app deitado com a barra embaixo ==========================================
+   O trilho lateral vira barra de abas no rodapé. Luz, fótons, perfil, música e Lyra entram na
+   própria barra, à direita: nada mais flutua por cima do conteúdo. Mais respiro nas telas. */
+html.ax-deitado{--ax-rail:env(safe-area-inset-left);--ax-tab:calc(56px + env(safe-area-inset-bottom))}
+html.ax-deitado body{padding-left:env(safe-area-inset-left)!important;padding-bottom:var(--ax-tab)!important}
+html.ax-deitado .ax-rail{flex-direction:row!important;align-items:stretch;gap:4px;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;height:var(--ax-tab);
+  padding:5px calc(252px + env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))!important;
+  box-shadow:0 -1px 0 rgba(201,181,255,.16)!important}
+html.ax-deitado .ax-rail a,html.ax-deitado .ax-rail button{flex:1 1 0;max-width:108px;gap:3px;font-size:10.5px!important;border-radius:12px}
+html.ax-deitado .ax-rail .ax-r-m{flex:0 0 44px!important;max-width:44px}
+html.ax-deitado .ax-rail svg{width:22px;height:22px}
+/* grupo da direita, dentro da barra */
+html.ax-deitado body .topo.ax-bar{top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;right:calc(12px + env(safe-area-inset-right))!important;z-index:130!important}
+html.ax-deitado .topo.ax-bar #pt-barra{background:rgba(255,255,255,.07)!important;box-shadow:none!important}
+html.ax-deitado .mus{top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;right:calc(154px + env(safe-area-inset-right))!important;left:auto!important;height:36px!important;scale:1;z-index:130!important}
+html.ax-deitado .ly{left:auto!important;right:calc(204px + env(safe-area-inset-right))!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:40px!important;height:40px!important;z-index:130!important}
+/* nada mais reserva espaço no canto de cima */
+html.ax-deitado #pt .jg-caps{margin:0 0 8px!important}
+html.ax-deitado body #pt .jp-hud{padding-right:22px!important}
+/* alturas que contavam a tela inteira passam a descontar a barra */
+html.ax-deitado .jf2{height:calc(100dvh - 24px - var(--ax-tab))!important}
+html.ax-deitado #pt:has(>.ax-palco)>.ax-palco{min-height:calc(100dvh - 24px - var(--ax-tab))!important}
+html.ax-deitado #pt>.jg,html.ax-deitado #pt>.jp{--ax-h:calc((100dvh - 24px - var(--ax-tab)) / var(--ax-z,.78))}
+html.ax-deitado #pt .ax-box{--ax-ph:calc(100dvh - 112px - var(--ax-tab))}
+html.ax-deitado .ax-m-in{inset:0!important;padding:16px calc(22px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left))!important}
+html.ax-deitado .ax-volta-h{bottom:calc(var(--ax-tab) + 8px)!important;left:50%!important}
+html.ax-deitado .j-trip{bottom:calc(var(--ax-tab) + 6px)!important}
+html.ax-deitado .ax-gira{display:none!important}
+/* respiro */
+html.ax-deitado body #pt{padding-bottom:20px!important}
+/* aula deitada: a tripulante vira só a pílula "Dicas" no canto, e o balão abre colado nela, sem cobrir o título */
+html.ax-deitado .j-trip{transform:none!important;right:calc(12px + env(safe-area-inset-right))!important;bottom:calc(var(--ax-tab) + 10px)!important}
+html.ax-deitado .j-trip .j-trip-fig{display:none!important}
+html.ax-deitado .j-trip .j-trip-t{position:static!important;transform:none!important;min-height:36px;box-sizing:border-box}
+html.ax-deitado body .j-pop,html.ax-deitado body .j-dicas,html.ax-deitado body[data-pg=aula] .j-pop,html.ax-deitado body[data-pg=aula] .j-dicas{left:auto!important;right:calc(12px + env(safe-area-inset-right))!important;top:auto!important;bottom:calc(var(--ax-tab) + 56px)!important;width:min(340px,calc(100vw - 24px))!important;max-height:calc(100dvh - var(--ax-tab) - 72px)!important;overflow:auto;border-radius:16px}
+html.ax-deitado body[data-pg=aula] .j-pop:after{display:none!important}
+/* História deitada: escala pela altura que sobra acima da barra; a largura preenche a tela */
+html.ax-deitado #pt>.jg,html.ax-deitado #pt>.jp{width:var(--ax-w,980px)!important}
+html.ax-deitado #pt .jg-mapa{min-height:300px!important}
+html.ax-deitado #pt .jp-mapa{min-height:340px!important}
+html.ax-deitado body #pt .jg-cab,html.ax-deitado body #pt .jp-hud{min-height:60px!important;padding-top:8px!important;padding-bottom:8px!important}
+html.ax-deitado #pt .jg-caps>*{padding-top:8px!important;padding-bottom:8px!important}
+html.ax-deitado #pt .jg-mapa .jg-pl{zoom:.9;margin-top:-18px}
+html.ax-deitado #pt .jg-mapa .jg-rot i{display:none!important}
+/* telas deitadas estreitas: abas só com ícone maior e rótulo curto, grupo da direita mais junto */
+@media (orientation:landscape) and (max-height:540px) and (max-width:700px){
+  html.ax-deitado .ax-rail{padding-right:calc(236px + env(safe-area-inset-right))!important;gap:0}
+  html.ax-deitado .ax-rail .ax-r-m{display:none!important}
+  html.ax-deitado .ax-rail a,html.ax-deitado .ax-rail button{font-size:9.5px!important}
+}

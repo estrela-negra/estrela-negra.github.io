@@ -72,7 +72,12 @@
     m.onclick = function (e) { var b = e.target.closest("[data-a]"); if (e.target === m || (b && b.getAttribute("data-a") === "x")) return m.remove(); if (!b) return; if (b.getAttribute("data-a") === "inst") instalar(); else cheia(); };
   }
   /* História deitada: a tela usa o layout largo (980 px de referência) e é reduzida para caber */
-  function escala() { var pt = D.getElementById("pt"); if (!pt) return; var w = pt.clientWidth || (innerWidth - 80); H.style.setProperty("--ax-z", Math.min(1, w / 980).toFixed(4)); }
+  function escala() {  // V67: com a barra embaixo sobra menos altura; a escala passa a olhar a altura também e a largura preenche a tela
+    var pt = D.getElementById("pt"); if (!pt) return; var w = pt.clientWidth || (innerWidth - 24);
+    var z = Math.min(1, w / 980, Math.max(.7, (innerHeight - 80) / 470));
+    H.style.setProperty("--ax-z", z.toFixed(4)); H.style.setProperty("--ax-w", Math.round(w / z) + "px");
+  }
+  window.addEventListener("resize", function () { if (H.classList.contains("ax-deitado")) escala(); });
   function ajusta() { var d = deitado(); H.classList.toggle("ax-deitado", d); if (d) { monta(); escala(); } else { var m = D.getElementById("ax-menu"); if (m) m.remove(); } }
   ajusta(); if (mqD) (mqD.addEventListener ? mqD.addEventListener("change", ajusta) : mqD.addListener(ajusta));
   D.addEventListener("keydown", function (e) { if (e.key === "Escape") { var m = D.getElementById("ax-menu"); if (m) m.remove(); } });
