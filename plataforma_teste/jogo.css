@@ -5471,3 +5471,37 @@ body.jogo #pt>.mh-ban{display:none!important}  /* no modo gamificado o botão JO
   #pt aside.jr>.jr-x{position:absolute!important;top:12px!important;right:12px!important}
   #pt aside.jr .vz-bt{width:max-content!important}
 }
+/* V69 · Loja > Coleções: a regra genérica .ok (bolinha de 22 px do pt.css) pegava a coleção completa e esmagava o bloco */
+.jl-col.ok{width:auto!important;height:auto!important;display:block!important;place-items:normal!important;flex:0 0 auto!important;border-width:1px!important}
+.jl-col.ok::after{content:none!important}
+/* V69 · escolha do estilo dos personagens na barra do topo */
+.j-modo .j-modo-s2{display:inline-block;width:1px;height:18px;margin:0 6px;background:rgba(127,120,145,.35)}
+.j-modo .j-modo-ta{padding-left:4px}
+@media (max-width:1180px){.j-modo .j-modo-ta{display:none}}
+/* V69 · Loja: cartões e painéis arredondados, sombras leves, seleção em roxo, item bloqueado menos apagado */
+.jl-in .jl-it{border-radius:16px!important;overflow:hidden;padding:10px 10px 0!important;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.jl-in .jl-it .jl-pose{border-radius:10px!important;overflow:hidden}
+.jl-in .jl-it>small{margin:8px -10px 0!important;width:auto!important;align-self:stretch}
+.jl-in .jl-it.lock{opacity:1!important}
+.jl-in .jl-it.lock .jl-pose img{filter:grayscale(.35) brightness(.82)!important}
+.jl-in .jl-it:hover{transform:translateY(-3px)}
+.jl-in .jl-col{border-radius:20px!important;padding:22px 22px 20px!important}
+.jl-in .jl-pan{border-radius:20px!important;position:sticky;top:12px;align-self:start}
+.jl-in .jl-fig{border-radius:14px!important;overflow:hidden}
+.jl-in .j-fil button{padding:12px 16px!important;justify-content:flex-start;text-align:left}
+body.jogo.tema-claro .jl-in .jl-it{background:#fff!important;border-color:#E7E2F1!important;box-shadow:0 1px 0 rgba(23,20,31,.04)}
+body.jogo.tema-claro .jl-in .jl-it:hover{box-shadow:0 14px 28px -18px rgba(60,20,180,.45);border-color:#CFC3F2!important}
+body.jogo.tema-claro .jl-in .jl-it.on{border-color:#5B3AD6!important;box-shadow:0 0 0 2px #5B3AD6,0 14px 28px -18px rgba(60,20,180,.5)!important;outline:0!important}
+body.jogo.tema-claro .jl-in .jl-col{background:#fff!important;border-color:#E7E2F1!important;box-shadow:0 10px 30px -22px rgba(23,20,31,.3)}
+body.jogo.tema-claro .jl-in .jl-col.ok{border-color:#D9B45A!important;box-shadow:0 0 0 1px #D9B45A,0 10px 30px -22px rgba(140,100,16,.45)}
+body.jogo.tema-claro .jl-in .jl-pan{box-shadow:0 14px 36px -24px rgba(23,20,31,.35)}
+body.jogo.tema-claro .jl-in .j-fil button.on{background:#16141C!important;color:#fff!important}
+body.jogo.tema-claro .jl-in .j-fil button:not(.on):hover{background:rgba(14,14,14,.05)}
+@media (prefers-reduced-motion:reduce){.jl-in .jl-it{transition:none}.jl-in .jl-it:hover{transform:none}}
+/* V69 · tela larga: cabeçalho na mesma largura do conteúdo; fim do menu lateral some em degradê em vez de ficar sob os botões flutuantes */
+@media (min-width:901px){
+  body.jogo .topo.ax-bar>.w{max-width:1849px!important;margin-left:auto!important;margin-right:auto!important;width:calc(100% - 136px)!important}
+  body.jogo .topo.ax-bar>.w>.pt-app{padding-left:14px!important;padding-right:0!important;margin:0!important}
+  body.jogo nav.pt-nav{padding-bottom:130px!important;-webkit-mask-image:linear-gradient(#000 calc(100% - 124px),transparent calc(100% - 78px));mask-image:linear-gradient(#000 calc(100% - 124px),transparent calc(100% - 78px))}
+}
+@media (min-width:1181px){.j-modo .j-modo-t.j-modo-ta{display:inline-block!important}}

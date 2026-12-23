@@ -17,7 +17,7 @@
   function chaveModo() {
     if (document.querySelector(".j-modo")) return;
     var el = document.createElement("div"); el.className = "j-modo"; el.setAttribute("role", "group"); el.setAttribute("aria-label", "Layout da plataforma");
-    el.innerHTML = '<span class="j-modo-t">Layout</span><button type="button" data-jmodo="jogo" aria-pressed="' + (MODO === "jogo") + '"><i>✦</i><span class="j-mx">Modelo </span>gamificado</button><button type="button" data-jmodo="classico" aria-pressed="' + (MODO === "classico") + '"><i>◻</i><span class="j-mx">Modelo </span>clássico</button><span class="j-modo-s"></span>' + botaoTema();
+    el.innerHTML = '<span class="j-modo-t">Layout</span><button type="button" data-jmodo="jogo" aria-pressed="' + (MODO === "jogo") + '"><i>✦</i><span class="j-mx">Modelo </span>gamificado</button><button type="button" data-jmodo="classico" aria-pressed="' + (MODO === "classico") + '"><i>◻</i><span class="j-mx">Modelo </span>clássico</button><span class="j-modo-s"></span>' + botaoTema() + (MODO === "jogo" ? (function () { var t = ""; try { t = localStorage.getItem("pt_arte") === "traco" ? "traco" : ""; } catch (x) {} return '<span class="j-modo-s j-modo-s2"></span><span class="j-modo-t j-modo-ta">Personagens</span><button type="button" data-jarte="" aria-pressed="' + (!t) + '" title="Personagens em pintura">Pintura</button><button type="button" data-jarte="traco" aria-pressed="' + (!!t) + '" title="Personagens em traço">Traço</button>'; })() : "");
     var alvo = document.querySelector(".pt-topbar");
     if (alvo) alvo.insertBefore(el, alvo.firstChild); else { var pt = document.getElementById("pt") || document.querySelector(".pt-app2"); if (pt) pt.parentNode.insertBefore(el, pt); }
     el.addEventListener("click", function (e) {
