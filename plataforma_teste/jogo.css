@@ -5505,3 +5505,27 @@ body.jogo.tema-claro .jl-in .j-fil button:not(.on):hover{background:rgba(14,14,1
   body.jogo nav.pt-nav{padding-bottom:130px!important;-webkit-mask-image:linear-gradient(#000 calc(100% - 124px),transparent calc(100% - 78px));mask-image:linear-gradient(#000 calc(100% - 124px),transparent calc(100% - 78px))}
 }
 @media (min-width:1181px){.j-modo .j-modo-t.j-modo-ta{display:inline-block!important}}
+/* V70 · tela inicial e blocos comuns: títulos de bloco maiores, link em pílula, cartões brancos com contorno e sombra, "Para hoje" em duas colunas */
+#pt .bloco>.bloco-cab h3,#pt .ax-hoje>header h3,#pt .ax-hoje>header h2{font:600 22px/1.2 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:-.01em!important}
+#pt .bloco>.bloco-cab{align-items:flex-end!important;padding-bottom:16px!important;margin-bottom:20px!important}
+#pt .bloco>.bloco-cab>a{padding:7px 14px!important;border-radius:999px!important;font-size:13px!important;text-decoration:none!important;transition:background .15s ease}
+body.jogo.tema-claro #pt .bloco>.bloco-cab>a{background:#fff!important;border:1px solid #E3DEEE!important;color:#3C14B4!important}
+body.jogo.tema-claro #pt .bloco>.bloco-cab>a:hover{background:#F1ECFD!important}
+body.jogo.tema-claro #pt .trio>.card,body.jogo.tema-claro #pt .painel .c8>*,body.jogo.tema-claro #pt .painel .c4>*,body.jogo.tema-claro #pt .disc,body.jogo.tema-claro #pt .explora>a,body.jogo.tema-claro #pt .ax-hj-c:not(.h1){background:#fff!important;border:1px solid #E7E2F1!important;box-shadow:0 1px 0 rgba(23,20,31,.03),0 18px 40px -30px rgba(40,20,110,.35)!important}
+#pt .disc,#pt .explora>a,#pt .ax-hj-c{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+body.jogo.tema-claro #pt .disc:hover,body.jogo.tema-claro #pt .explora>a:hover,body.jogo.tema-claro #pt .ax-hj-c:not(.h1):hover{transform:translateY(-3px);border-color:#CFC3F2!important;box-shadow:0 22px 44px -28px rgba(60,20,180,.5)!important}
+@media (min-width:1101px){#pt .trio{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)!important;grid-template-rows:auto 1fr!important;align-items:stretch!important}#pt .trio>.rev-c{grid-column:1!important;grid-row:1!important}#pt .trio>.dz{grid-column:2!important;grid-row:1 / span 2!important}#pt .trio>.card:not(.rev-c):not(.dz){grid-column:1!important;grid-row:2!important}}
+@media (prefers-reduced-motion:reduce){#pt .disc,#pt .explora>a,#pt .ax-hj-c{transition:none}#pt .disc:hover,#pt .explora>a:hover,#pt .ax-hj-c:hover{transform:none!important}}
+/* V70 · mesmo acabamento de cartão (branco, contorno, sombra) em Desempenho, Ranking, Conquistas, Simulados, Flashcards, Trilhas e Plano */
+body.jogo.tema-claro #pt .card:not(.noite),body.jogo.tema-claro #pt section.vp:not(.noite),body.jogo.tema-claro #pt .nums>.num,body.jogo.tema-claro #pt .cat>.etapas{background-color:#fff!important;border:1px solid #E7E2F1!important;box-shadow:0 1px 0 rgba(23,20,31,.03),0 18px 40px -30px rgba(40,20,110,.35)!important}
+body.jogo.tema-claro #pt .dr-l>a.bl{background-color:#fff!important;border-color:#E7E2F1!important;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+body.jogo.tema-claro #pt .dr-l>a.bl:hover{transform:translateY(-2px);border-color:#CFC3F2!important;box-shadow:0 18px 36px -26px rgba(60,20,180,.5)}
+@media (prefers-reduced-motion:reduce){#pt .dr-l>a.bl{transition:none!important}#pt .dr-l>a.bl:hover{transform:none!important}}
+/* V70 · Arcade: cartão do jogo sobe ao passar o mouse */
+#pt .ax-g>.ax-j{transition:transform .18s ease,box-shadow .18s ease}
+body.jogo.tema-claro #pt .ax-g>.ax-j{border:1px solid #E7E2F1;box-shadow:0 18px 40px -30px rgba(40,20,110,.35)}
+#pt .ax-g>.ax-j:hover{transform:translateY(-4px);box-shadow:0 26px 48px -28px rgba(60,20,180,.55)}
+@media (prefers-reduced-motion:reduce){#pt .ax-g>.ax-j{transition:none}#pt .ax-g>.ax-j:hover{transform:none}}
+/* V70 · "Revisar agora" estava com texto quase branco sobre botão branco no tema claro */
+body.jogo.tema-claro #pt .rev-c a.bt{background:#16141C!important;border-color:#16141C!important;color:#fff!important}
+body.jogo.tema-claro #pt .rev-c a.bt:hover{background:#3C14B4!important;border-color:#3C14B4!important}
