@@ -5423,3 +5423,21 @@ body.jogo .gl-g dl a,body.jogo .gl-g dd a{display:inline-block;padding:5px 0}
 .jc-tx small,.sk-r{font-size:10.5px!important}
 /* páginas muito longas: o navegador só monta o que está perto da tela */
 .gl-g,.cat-area>*,.lab-card{content-visibility:auto;contain-intrinsic-size:auto 700px}.lab-card{contain-intrinsic-size:auto 160px}
+
+/* ===== 23/12 (V64): camada de calma. Menos efeito, mais leitura: fundo liso, rótulos sem espaçamento exagerado, sem brilhos nem halos ===== */
+html:has(>body.jogo.tema-claro){background:#F4F2F8!important}
+html:has(>body.jogo.tema-escuro){background:#0F0D15!important}
+/* rótulos pequenos: caixa-alta discreta, sem losango nem bolinha brilhante na frente */
+body.jogo .pt .rot,body.jogo .rot,body.jogo .pt .vk,.vk,body.jogo .pt-nav-g{letter-spacing:.08em!important}
+body.jogo .pt-nav-g{font-size:11px!important}
+.vk::before,body.jogo .pt :is(.exp,.dz,.painel .card) .vk::before,body.jogo .pt .num .rot::before,.cat.v16 .et .rot::before{display:none!important}
+/* navegação lateral um pouco maior e com mais respiro */
+body.jogo .pt-nav a{font-size:14.5px;padding-top:9px;padding-bottom:9px}
+/* alternador de layout: só o essencial */
+.j-modo .j-modo-t,.j-modo .j-mx{display:none!important}
+/* botão Jogar: continua grande e roxo, sem pulsar, sem faixa de brilho e sem halo */
+.jf-jogar{background:#7C56EE!important;animation:none!important;box-shadow:0 14px 28px -16px rgba(60,36,150,.75)!important;transition:transform .2s,background .2s}
+.jf-jogar::after{display:none!important}.jf-jogar:hover{background:#8762F3!important;transform:translateY(-2px)}
+/* cabeçalho "Terminal": repetia o título da página logo abaixo */
+body.jogo .pt-grid>.j-tela small{display:none}
+.j-mini{box-shadow:none!important}

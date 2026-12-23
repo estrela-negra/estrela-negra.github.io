@@ -1159,7 +1159,7 @@
       var qz = L.some(function (li) { return /Teste/i.test(li.textContent) && li.classList.contains("feito"); });
       var e = conc ? "c" : qz ? "q" : leit >= 100 ? "l100" : leit >= 50 ? "l50" : "";
       if (!e || ja[e]) return; ja[e] = 1; ultPop = 0;
-      avisa(0, { l50: "Metade do texto lido. Tá indo muito bem!", l100: "Texto fechado! Agora testa nos exercícios e no teste rápido.", q: "Teste feito. Errou alguma? Lê o comentário: erro também ensina.", c: "Mais uma estrela acesa ✦ Mandou bem demais!" }[e]);
+      avisa(0, { l50: "Metade do texto lido. Tá indo muito bem!", l100: "Texto fechado! Agora testa nos exercícios e no teste rápido.", q: "Teste feito. Errou alguma? Lê o comentário: erro também ensina.", c: "Mais uma estrela acesa. Mandou bem demais!" }[e]);
     }, 2000);
   }
 

@@ -330,8 +330,8 @@
       return b.commit().then(function () {
         ST.prog.aulas[k] = h; if (ST.prog.dias.indexOf(h) < 0) ST.prog.dias.push(h); ST.aluno.luz = (ST.aluno.luz || 0) + LUZ_AULA;
         var novas = medalhas().filter(function (x) { return x.ok; });
-        if (novas.length > antesMed) toast("Nova medalha: " + novas[novas.length - 1].nome + " ✦");
-        desenha(); if (PG === "aula") celebra(c, i); else toast("+" + LUZ_AULA + " de luz · uma estrela acendeu ✦"); try { campChec(); } catch (e) {}
+        if (novas.length > antesMed) toast("Nova medalha: " + novas[novas.length - 1].nome);
+        desenha(); if (PG === "aula") celebra(c, i); else toast("+" + LUZ_AULA + " de luz · uma estrela acendeu"); try { campChec(); } catch (e) {}
       });
     }).catch(function (e) { bt.disabled = false; erro(e); });
   }
@@ -1844,7 +1844,7 @@
   function respondeDesafio(j) {
     var D = window.PT_DZ, o = LS(); if (!D || (o.desafio && o.desafio.w === D.w)) return;
     o.desafio = { w: D.w, j: j }; o.dia.q++; if (j === D.q.c) o.dia.ok++; var r = o.resp[D.k] || [0, 0]; r[0]++; if (j === D.q.c) r[1]++; o.resp[D.k] = r; salvaLS(o);
-    if (j === D.q.c) ganhaLuz(20).then(function () { toast("Desafio certo · +20 de luz ✦"); }).catch(function () {});
+    if (j === D.q.c) ganhaLuz(20).then(function () { toast("Desafio certo · +20 de luz"); }).catch(function () {});
     banco().then(desafio);
   }
 
@@ -2512,7 +2512,7 @@
     // 16/12: boas-vindas, desafio, aula guiada, laboratório e menu do celular
     if ((z = ev.target.closest("[data-ob]"))) { document.querySelectorAll("[data-ob]").forEach(function (b) { b.classList.toggle("on", b === z); }); document.querySelector("[data-ob-ok]").disabled = false; return; }
     if ((z = ev.target.closest("[data-obm]"))) { document.querySelectorAll("[data-obm]").forEach(function (b) { b.classList.toggle("on", b === z); }); return; }
-    if (ev.target.closest("[data-ob-ok]")) { var oo = LS(), ob = document.querySelector("[data-ob].on"), om = document.querySelector("[data-obm].on"); oo.perfil = { obj: ob.getAttribute("data-ob"), d: dia() }; oo.meta = om ? +om.getAttribute("data-obm") : 30; salvaLS(oo); fechaModal(); toast("Pronto: plano ajustado ✦"); return desenha(); }
+    if (ev.target.closest("[data-ob-ok]")) { var oo = LS(), ob = document.querySelector("[data-ob].on"), om = document.querySelector("[data-obm].on"); oo.perfil = { obj: ob.getAttribute("data-ob"), d: dia() }; oo.meta = om ? +om.getAttribute("data-obm") : 30; salvaLS(oo); fechaModal(); toast("Pronto: plano ajustado"); return desenha(); }
     if (ev.target.closest("[data-ob-pula]")) { var op = LS(); op.pulouOb = 1; salvaLS(op); return fechaModal(); }
     if (ev.target.closest("[data-ob-abre]")) return onboarding(true);
     if (ev.target.closest("[data-fecha]") || ev.target.classList.contains("pt-modal")) return fechaModal();
