@@ -192,15 +192,20 @@ def pagina_astra():
              '<p>Cada conteúdo começa com um desafio para você pensar, segue com a teoria explicada sem enrolação e termina com exercícios que mostram o erro e o caminho certo na mesma hora. Tudo com fonte citada, do jeito do canal.</p>'
              '<div class="as-rec">%s</div>' % "".join('<div>%s<div><h3>%s</h3><p>%s</p></div></div>' % (ic(k), t, d) for k, t, d in REC), id_="plataforma"))
     # 3. gamificado
-    JOGO = [("usr", "Escolha seu tripulante", "São %d companheiros de estudo, cada um com voz e personalidade." % len(_AX_PERS)),
-            ("ok", "Missões diárias", "Metas pequenas para manter o ritmo, com XP a cada conquista."),
-            ("tri", "Medalhas e ranking", "Suba de bronze a estelar e acompanhe a tripulação."),
-            ("fla", "Conquistas e loja", "Desbloqueie insígnias e troque por molduras, roupas e relíquias.")]
+    JOGO = [("usr", "Escolha seu tripulante", "São %d companheiros de estudo, cada um com voz, personalidade e arte em dois estilos: traço ou pintura." % len(_AX_PERS)),
+            ("jog", "Modo História", "Uma aventura em capítulos, com mapa e fases: cada fase vencida é matéria aprendida."),
+            ("tri", "Missões, medalhas e ranking", "Metas diárias com XP, medalhas de bronze a estelar e a sua posição na tripulação."),
+            ("fla", "Arcade, loja e relíquias", "Minijogos para revisar, insígnias, molduras, roupas e relíquias para colecionar.")]
+    # 23/12 (Bruno: "atualize os mockups e personagens"): os 3 tripulantes da página no estilo traço, sem cenário
+    TRIP = [("lyra", "Astronomia"), ("aurora", "Física"), ("iris", "Matemática")]
+    trip_h = '<div class="as-trip">%s<p>e mais %d na tripulação</p></div>' % ("".join(
+        '<figure><img src="%spersonagens/traco/%s_r.webp" alt="%s, %s" loading="lazy" width="480" height="480"><figcaption><b>%s</b><span>%s</span></figcaption></figure>'
+        % (R + "astra/", k, _AX_PERS[k][0], _AX_PERS[k][3].lower() if k in _AX_PERS else "", _AX_PERS[k][0] if k in _AX_PERS else k.title(), a) for k, a in TRIP), max(len(_AX_PERS) - 3, 0))
     MED = ["md-bronze", "md-prata", "md-ouro", "md-platina", "md-estelar"]
     h.append(split("as-escuro as-split-jogo", foto("mk-ranking", "Tela de ranking da Astra Academy num notebook"),
              vk("Cursinho gamificado") + '<h2>Estudar exatas <em>pode ser um jogo.</em></h2>'
              '<p>Cada conteúdo que você termina vale XP. Você sobe de nível, cumpre missões, ganha medalhas e, quando percebe, já estudou a semana inteira. Prefere foco total? O <b>modo clássico</b> tem os mesmos conteúdos, sem o jogo.</p>'
-             '<div class="as-rec as-rec-esc">%s</div>' % "".join('<div>%s<div><h3>%s</h3><p>%s</p></div></div>' % (ic(k), t, d) for k, t, d in JOGO), "d"))
+             + trip_h + '<div class="as-rec as-rec-esc">%s</div>' % "".join('<div>%s<div><h3>%s</h3><p>%s</p></div></div>' % (ic(k), t, d) for k, t, d in JOGO), "d"))
     # 4. Educação Básica
     g = _ax_missao(); vit = ""
     if g:
@@ -333,6 +338,12 @@ AX_CSS = """
 .as-rec{display:grid;grid-template-columns:1fr 1fr;gap:24px 28px;margin-top:34px;padding-top:30px;border-top:1px solid var(--fio)}
 .as-rec>div{display:flex;gap:14px;align-items:flex-start}
 .as-rec h3{font-size:16px;margin:2px 0 5px}.as-split-t .as-rec p{margin:0;font-size:14px;line-height:1.5}
+.as-trip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 6px}
+.as-trip figure{margin:0;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.as-trip img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:radial-gradient(circle at 50% 30%,#4A3794,#1A1626);display:block}
+.as-trip figcaption{display:flex;flex-direction:column;line-height:1.15}.as-trip b{font-weight:500;color:#F1EEE9;font-size:14px}.as-trip span{font-size:11.5px;color:rgba(241,238,233,.55);letter-spacing:.04em}
+.as-trip p{margin:0;font-size:12.5px;color:rgba(241,238,233,.5)}
+@media(max-width:600px){.as-trip{gap:8px}.as-trip figure{padding:4px 12px 4px 4px}.as-trip img{width:38px;height:38px}.as-trip p{width:100%}}
 .as-rec-esc{border-top-color:rgba(255,255,255,.1)}.as-rec-esc h3{color:#F1EEE9}
 .as-split ul:not(.as-eb-n){list-style:none;margin:18px 0 0;padding:0}.as-split ul:not(.as-eb-n) li{display:flex;gap:12px;padding:6px 0;font-size:16px;line-height:1.5;color:var(--mu)}.as-split li b{color:var(--tx);font-weight:500}
 .as-eb-n{list-style:none;margin:28px 0 0;padding:26px 0 0;border-top:1px solid var(--fio);display:flex;gap:44px;flex-wrap:wrap}.as-eb-n b{display:block;font-size:32px;font-weight:500;letter-spacing:-.03em;line-height:1}.as-eb-n span{display:block;margin-top:6px;font-size:13.5px;color:var(--mu)}
