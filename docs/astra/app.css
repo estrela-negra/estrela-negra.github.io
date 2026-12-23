@@ -300,3 +300,103 @@ html.ax-deitado #pt .jg-mapa .jg-rot i{display:none!important}
   html.ax-deitado .ax-rail .ax-r-m{display:none!important}
   html.ax-deitado .ax-rail a,html.ax-deitado .ax-rail button{font-size:9.5px!important}
 }
+
+/* ===== 23/12 (V73): navegação de app também no tablet, ajustes dentro do "Mais", Início mais curto no celular =====
+   Até 900 px (celular e tablet em pé) a navegação é a barra de baixo; a faixa de links some.
+   A chave de layout/tema/personagens sai do topo e vai para o menu "Mais" > Aparência.
+   Música sobe para o cabeçalho e a Lyra encolhe: nada cobre o conteúdo. */
+.gv-ap{grid-column:1/-1;display:grid;gap:8px}
+.gv-l{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 6px 6px 14px;border-radius:14px;background:#F5F3FA;color:#16141C;font:500 14px "Space Grotesk",system-ui,sans-serif}
+.gv-seg{display:inline-flex;padding:3px;border-radius:999px;background:#E6E1F2}
+.gv-seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:#4B4658;font:500 13px "Space Grotesk",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.gv-seg button[aria-pressed=true]{background:#16141C;color:#fff}
+body.tema-escuro .gv-l{background:rgba(255,255,255,.06);color:#fff}
+body.tema-escuro .gv-seg{background:rgba(255,255,255,.08)}
+body.tema-escuro .gv-seg button{color:#CFC9DB}
+body.tema-escuro .gv-seg button[aria-pressed=true]{background:#EDEAF5;color:#16141C}
+body.sem-rolar .ax-conv,body.sem-rolar .ly,body.sem-rolar .mus,body.sem-rolar .ux-topo{display:none!important}
+
+@media (max-width:900px) and (orientation:portrait),(max-width:900px) and (min-height:541px){
+  /* navegação */
+  nav.pt-nav,.pt-orion{display:none!important}
+  .pt-bnav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom));margin:0}
+  .pt-bnav a,.pt-bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;background:none;border:0;border-radius:14px;color:var(--mu2);text-decoration:none;font:500 10.5px "Space Grotesk",system-ui,sans-serif;padding:4px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .pt-bnav svg{width:22px;height:22px}.pt-bnav svg path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .pt-bnav .on{color:#6B46E5;font-weight:600;background:rgba(135,98,243,.12)}
+  body.tema-escuro .pt-bnav .on{color:#E8DFFF;background:rgba(135,98,243,.22)}
+  .pt-bnav button[data-mais]{opacity:1!important}
+  body.sem-rolar{overflow:hidden}
+  /* menu "Mais": folha com blocos em duas colunas e a Aparência no fim */
+  html body .pt-gaveta:not([hidden]){display:block;position:fixed;inset:0;z-index:310;background:rgba(10,9,14,.56)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .pt-gaveta-in{position:absolute;left:0;right:0;bottom:0;max-width:680px;margin:0 auto;background:#fff;color:#16141C;border-radius:24px 24px 0 0;padding:0 16px calc(22px + env(safe-area-inset-bottom))!important;max-height:88dvh;overflow:auto;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;align-content:start}
+  .pt-gaveta-cab{grid-column:1/-1;position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;margin:0 -16px;padding:16px 16px 10px 20px!important;background:inherit;border-radius:24px 24px 0 0}
+  .pt-gaveta-cab b{font:600 18px "Space Grotesk",system-ui,sans-serif}
+  .pt-gaveta-cab button{width:40px;height:40px;border:0;border-radius:50%;background:rgba(135,98,243,.12)!important;color:inherit!important;font-size:15px!important;cursor:pointer}
+  html body .pt-gaveta .pt-nav-g{grid-column:1/-1;display:block!important;margin:10px 0 0!important;padding:0 4px!important;font:600 10.5px "JetBrains Mono",monospace!important;letter-spacing:.14em!important;text-transform:uppercase;color:#6A49D8!important}
+  html body .pt-gaveta .pt-nav-g:after{display:none!important}
+  html body .pt-gaveta a{display:flex!important;align-items:center;gap:10px;min-height:50px;margin:0!important;padding:0 12px!important;border:0!important;border-radius:14px!important;background:#F5F3FA!important;color:#16141C!important;text-decoration:none;font:500 14px/1.2 "Space Grotesk",system-ui,sans-serif}
+  html body .pt-gaveta a:before{display:none!important}
+  html body .pt-gaveta a svg{width:20px!important;height:20px!important;padding:0!important;border:0!important;background:none!important;flex:none}
+  html body .pt-gaveta a svg path{fill:none;stroke:#6A49D8!important;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  html body .pt-gaveta a.on{background:#16141C!important;color:#fff!important}
+  html body .pt-gaveta a.on svg path{stroke:#C9B5FF!important}
+  html body.tema-escuro .pt-gaveta-in{background:#17141F;color:#fff}
+  html body.tema-escuro .pt-gaveta .pt-nav-g{color:#C9B5FF!important}
+  html body.tema-escuro .pt-gaveta a{background:rgba(255,255,255,.06)!important;color:#fff!important}
+  html body.tema-escuro .pt-gaveta a svg path{stroke:#C9B5FF!important}
+  html body.tema-escuro .pt-gaveta a.on{background:#EDEAF5!important;color:#16141C!important}
+  html body.tema-escuro .pt-gaveta a.on svg path{stroke:#6A49D8!important}
+  /* topo: só a busca, na largura toda */
+  .pt-topbar .j-modo{display:none!important}
+  .pt-topbar .busca-g{flex:1 1 100%!important;width:100%!important;max-width:none!important;min-width:0!important}
+  /* flutuantes: música no cabeçalho, Lyra menor acima da barra */
+  html:not(.app) .mus{top:calc(7px + env(safe-area-inset-top))!important;bottom:auto!important;left:auto!important;right:160px!important;height:38px!important;z-index:200!important;box-shadow:none!important}
+  html:not(.app) .mus-pop{bottom:auto!important;top:48px!important;left:auto!important;right:0!important}
+  body:has(.pt-bnav) .ly{left:12px!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;width:50px!important;height:50px!important}
+  body:has(.pt-bnav) .bv{bottom:calc(138px + env(safe-area-inset-bottom))!important}
+  body:has(.pt-bnav) .ux-topo{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+  body:has(.pt-bnav):has(.pt-fixa.on) .ux-topo{bottom:calc(150px + env(safe-area-inset-bottom))!important}
+}
+/* tablet em pé: barra de baixo com itens maiores e centralizados; o que antes só valia até 720 px */
+@media (min-width:721px) and (max-width:900px) and (min-height:541px){
+  .pt-bnav{grid-template-columns:repeat(6,minmax(0,118px))!important;justify-content:center;padding-top:8px}
+  .pt-bnav a,.pt-bnav button{min-height:56px;font-size:12px;gap:4px}.pt-bnav svg{width:24px;height:24px}
+  body:has(.pt-bnav){padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  body:has(.pt-bnav) .j-trip{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+  .pt-fixa{bottom:calc(80px + env(safe-area-inset-bottom))}.toast{bottom:96px}
+  .pt-gaveta-in{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* Início: tripulante e painel lado a lado */
+  body.jogo .jf2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  html:not(.app) .mus{right:204px!important}
+  body.jogo .jf2 .jf-palco{min-height:520px!important}
+  body.jogo .jf2 .jf2-pan{padding:26px 24px!important;gap:16px!important}
+  #pt .trio{grid-template-columns:repeat(2,minmax(0,1fr))!important}#pt .trio>.dz{grid-row:span 2}
+}
+/* celular em pé: Início mais curto */
+@media (max-width:720px) and (orientation:portrait){
+  body.jogo .jf2 .jf-palco{min-height:400px!important}
+  body.jogo .jf2 .jf2-pan{padding:20px 18px 22px!important;gap:16px!important}
+  .jf2 .jf2-st dt{white-space:nowrap;font-size:10px!important;letter-spacing:.08em!important}
+  /* atalhos do painel: grade de ícones, quatro por linha */
+  .jf2 .jf2-ac{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important;margin-top:4px}
+  .jf2 .jf2-ac a,.jf2 .jf2-ac button{flex-direction:column;justify-content:center;gap:6px!important;min-height:82px;padding:8px 2px!important;border-radius:18px!important;font-size:11.5px!important;line-height:1.1;text-align:center;min-width:0}
+  /* o anel de ritmo repete o bloco "Seu ritmo" logo abaixo */
+  #pt .hero2 .h2-b{display:none!important}
+  /* "Para hoje": cartões lado a lado, arrastando */
+  #pt .trio{display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  #pt .trio::-webkit-scrollbar{display:none}
+  #pt .trio>*{flex:0 0 86%;min-width:0;scroll-snap-align:start}
+  /* etapas lado a lado */
+  #pt .explora{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #pt .explora>.ex-a{grid-column:span 1!important;padding:12px!important}#pt .explora>.ex-a svg{height:62px!important}
+  #pt .explora>.ex-t{grid-column:1/-1!important}
+}
+
+/* ===== 23/12 (V73b): palco do Início com o cenário equipado na loja e a tripulante da cintura para cima =====
+   Uma regra antiga pintava o palco com um degradê !important e escondia o cenário escolhido. */
+html body.jogo .pt .jf2 .jf-palco{background:linear-gradient(180deg,rgba(9,7,16,.28),rgba(9,7,16,0) 34%,rgba(9,7,16,.5)),var(--cen,none) center/cover no-repeat,linear-gradient(160deg,#1B1726,#120F19)!important}
+@media (orientation:portrait),(min-height:541px){
+  html:not(.ax-deitado) body.jogo .jf2 .jf-palco{container-type:size;align-items:flex-start!important;overflow:hidden}
+  html:not(.ax-deitado) body.jogo .jf2 .jf-palco .jf-fig{flex:none;height:min(176cqh,300cqw)!important;margin:6cqh 0 0!important}
+  html:not(.ax-deitado) body.jogo .jf2 .jf-palco .jf-chao{display:none!important}
+}

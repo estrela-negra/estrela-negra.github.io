@@ -2068,12 +2068,12 @@
   // ---------- navegação de baixo no celular (as 4 páginas mais usadas + "Mais", que abre o menu inteiro)
   function navCelular() {
     if (document.getElementById("pt-bnav")) return;
-    var it = [["inicio", "", "Início"], ["disciplinas", "disciplinas/", "Estudar"], ["jornada", "jornada/", "História"], ["arcade", "arcade/", "Arcade"], ["exercicios", "exercicios/", "Exercícios"]];  // V57: os jogos ficam a um toque
+    var it = [["inicio", "", "Início"], ["disciplinas", "disciplinas/", "Estudar"], ["jornada", "jornada/", "História"], ["arcade", "arcade/", "Arcade"], ["exercicios", "exercicios/", "Praticar"]];  // V57: os jogos ficam a um toque
     var ic = { inicio: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", disciplinas: "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4", questoes: "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z", exercicios: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 16.5h7M16.5 13v7", flashcards: "M3 7h13v13H3zM8 4h13v13", jornada: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z", arcade: "M7 8h10a5 5 0 0 1 0 10c-1.6 0-2.6-1-3.4-2h-3.2c-.8 1-1.8 2-3.4 2A5 5 0 0 1 7 8zM8 11.5v3M6.5 13h3M16 12h.01M18 14h.01", mais: "M4 7h16M4 12h16M4 17h16" };
     var atual = { aula: "disciplinas", disciplina: "disciplinas", trilhas: "disciplinas", plano: "disciplinas", vestibulares: "disciplinas", questoes: "exercicios", flashcards: "exercicios" }[PG] || PG;
     var h = it.map(function (x) { return '<a href="' + R + x[1] + '" class="' + (atual === x[0] ? "on" : "") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ic[x[0]] + '"/></svg><span>' + x[2] + "</span></a>"; }).join("")
       + '<button data-mais><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ic.mais + '"/></svg><span>Mais</span></button>';
-    document.body.insertAdjacentHTML("beforeend", '<nav class="pt-bnav pt" id="pt-bnav" aria-label="Atalhos">' + h + '</nav><div class="pt-gaveta pt" id="pt-gaveta" hidden><div class="pt-gaveta-in"><div class="pt-gaveta-cab"><b>Menu</b><button data-mais aria-label="Fechar">✕</button></div>' + (document.querySelector(".pt-nav") || { innerHTML: "" }).innerHTML + "</div></div>");
+    document.body.insertAdjacentHTML("beforeend", '<nav class="pt-bnav pt" id="pt-bnav" aria-label="Atalhos">' + h + '</nav><div class="pt-gaveta pt" id="pt-gaveta" hidden><div class="pt-gaveta-in"><div class="pt-gaveta-cab"><b>Menu</b><button data-mais aria-label="Fechar">✕</button></div>' + (document.querySelector(".pt-nav") || { innerHTML: "" }).innerHTML + '<div class="pt-nav-g">Aparência</div><div class="gv-ap" id="pt-gv-ap"></div>' + "</div></div>");
   }
 
   // ---------- 17/12 (V16) · Exercícios por assunto: blocos (Multiplicação, Frações, Funções, Leis de Newton…) por etapa e área
@@ -2521,7 +2521,7 @@
     if (ev.target.closest("[data-qz-refaz]")) { salvaAula(function (s_) { s_.qz = {}; }); var dq = document.getElementById("pt-dados"); if (dq) { extrasAula(); notaQuiz(); } return; }
     if ((z = ev.target.closest("[data-abre-sim]"))) return abreSim(z.getAttribute("data-abre-sim"));
     if (ev.target.closest("[data-fecha-sim]")) { document.getElementById("sim-v").innerHTML = ""; document.querySelectorAll(".sim-c.on").forEach(function (c) { c.classList.remove("on"); }); history.replaceState(null, "", location.pathname); return; }
-    if (ev.target.closest("[data-mais]")) { var gv = document.getElementById("pt-gaveta"); gv.hidden = !gv.hidden; document.body.classList.toggle("sem-rolar", !gv.hidden); return; }
+    if (ev.target.closest("[data-mais]") || ev.target.id === "pt-gaveta") { var gv = document.getElementById("pt-gaveta"); gv.hidden = !gv.hidden; document.body.classList.toggle("sem-rolar", !gv.hidden); return; }
     if (ev.target.id === "pt-gaveta") { ev.target.hidden = true; document.body.classList.remove("sem-rolar"); return; }
     if (ev.target.closest("[data-foco]")) return foco(true);
     if ((z = ev.target.closest("[data-qe]"))) { var qe = z.getAttribute("data-qe"); document.querySelectorAll(".chip[data-disc]").forEach(function (b) { var dd = b.getAttribute("data-disc").split(":"); b.classList.toggle("on", etapaDe(C[dd[0]].modulos[+dd[1]]) === qe); }); return; }

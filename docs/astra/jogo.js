@@ -24,8 +24,23 @@
       if (e.target.closest("[data-jtema]")) { TEMA = TEMA === "escuro" ? "claro" : "escuro"; try { localStorage.setItem("pt_tema_" + MODO, TEMA); } catch (x) {} aplicaTema(); var bt = el.querySelector("[data-jtema]"); bt.outerHTML = botaoTema(); return; }
       var b = e.target.closest("[data-jmodo]"); if (!b) return; var m = b.getAttribute("data-jmodo"); if (m === MODO) return; try { localStorage.setItem("pt_modo", m); } catch (x) {} location.reload(); });
   }
+  // V73 · no celular e no tablet os ajustes de aparência moram no menu "Mais", com rótulo, e a barra do topo fica só com a busca
+  function apGaveta() {
+    var g = document.getElementById("pt-gv-ap"); if (!g || g.firstChild) return;
+    var t = ""; try { t = localStorage.getItem("pt_arte") === "pintura" ? "" : "traco"; } catch (x) { t = "traco"; }
+    function bt(at, v, on, tx) { return '<button type="button" ' + at + '="' + v + '" aria-pressed="' + on + '">' + tx + "</button>"; }
+    function seg(r, bs) { return '<div class="gv-l"><span>' + r + '</span><div class="gv-seg" role="group" aria-label="' + r + '">' + bs + "</div></div>"; }
+    g.innerHTML = seg("Layout", bt("data-jmodo", "jogo", MODO === "jogo", "Gamificado") + bt("data-jmodo", "classico", MODO === "classico", "Clássico"))
+      + seg("Tema", bt("data-gtema", "claro", TEMA !== "escuro", "Claro") + bt("data-gtema", "escuro", TEMA === "escuro", "Escuro"))
+      + (MODO === "jogo" ? seg("Personagens", bt("data-jarte", "traco", !!t, "Traço") + bt("data-jarte", "", !t, "Pintura")) : "");
+    g.addEventListener("click", function (e) {
+      var gt = e.target.closest("[data-gtema]");
+      if (gt) { var v = gt.getAttribute("data-gtema"); if ((v === "escuro") !== (TEMA === "escuro")) { TEMA = v; try { localStorage.setItem("pt_tema_" + MODO, TEMA); } catch (x) {} aplicaTema(); [].forEach.call(g.querySelectorAll("[data-gtema]"), function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-gtema") === TEMA)); }); var b0 = document.querySelector(".j-modo [data-jtema]"); if (b0) b0.outerHTML = botaoTema(); } return; }
+      var m = e.target.closest("[data-jmodo]"); if (m) { var mv = m.getAttribute("data-jmodo"); if (mv !== MODO) { try { localStorage.setItem("pt_modo", mv); } catch (x) {} location.reload(); } }
+    });
+  }
   // o pt.js pode redesenhar a barra depois: recoloca a chave se ela sumir
-  chaveModo(); var jmT = 0; new MutationObserver(function () { if (!document.querySelector(".j-modo")) { clearTimeout(jmT); jmT = setTimeout(chaveModo, 30); } }).observe(B, { childList: true, subtree: true });
+  chaveModo(); apGaveta(); var jmT = 0; new MutationObserver(function () { apGaveta(); if (!document.querySelector(".j-modo")) { clearTimeout(jmT); jmT = setTimeout(chaveModo, 30); } }).observe(B, { childList: true, subtree: true });
   menusAula();
   // 17/12 (V17): na primeira visita o aluno escolhe o layout (pode trocar depois no botão "Layout" do topo)
   (function escolheModo() {
@@ -787,7 +802,7 @@
     var st = [["Luz", fmt(D.luz)], ["Noites seguidas", D.noites], ["Fótons", fmt(poeira())]];
     var prox = RECOMP.filter(function (r) { return r.lv > lv; })[0];
     return '<section class="jf2 a-' + p.area + '">'
-      + '<div class="jf-palco" style="background-image:url(' + IMG + 'fundos/' + eq("fundo") + '.webp?v=12)"><i class="jf-chao"></i>' + figuraViva(p) + '<a class="jf-md" href="' + R + 'ranking/" aria-label="Medalha de ranking: ' + mdNome(lv) + '">' + medalha(lv) + '<span>' + mdNome(lv) + '</span></a><button class="jf-trocar" data-jtroca>' + IC.troca + 'Trocar tripulante</button>' + (function () { var c = null; try { c = window.PT_CLASSE && window.PT_CLASSE(); } catch (e) {} return c ? '<a class="jf-classe" href="' + c.url + '">' + c.ico + "<span><b>" + esc(c.nome) + "</b><small>" + esc(c.pat) + (c.prox ? " · faltam " + c.falta + " para " + esc(c.prox) : " · patente máxima") + '</small><i class="j-bar"><i style="width:' + Math.round(c.p * 100) + '%"></i></i></span></a>' : '<a class="jf-classe vazio" href="' + R + 'trilhas/#classe"><span><b>Escolher uma classe</b><small>Engenheiro, Físico, Professor, Cientista de dados…</small></span></a>'; })() + "</div>"
+      + '<div class="jf-palco" data-cen="' + eq("fundo") + '" style="--cen:url(' + IMG + 'fundos/' + eq("fundo") + '.webp?v=12);background-image:url(' + IMG + 'fundos/' + eq("fundo") + '.webp?v=12)"><i class="jf-chao"></i>' + figuraViva(p) + '<a class="jf-md" href="' + R + 'ranking/" aria-label="Medalha de ranking: ' + mdNome(lv) + '">' + medalha(lv) + '<span>' + mdNome(lv) + '</span></a><button class="jf-trocar" data-jtroca>' + IC.troca + 'Trocar tripulante</button>' + (function () { var c = null; try { c = window.PT_CLASSE && window.PT_CLASSE(); } catch (e) {} return c ? '<a class="jf-classe" href="' + c.url + '">' + c.ico + "<span><b>" + esc(c.nome) + "</b><small>" + esc(c.pat) + (c.prox ? " · faltam " + c.falta + " para " + esc(c.prox) : " · patente máxima") + '</small><i class="j-bar"><i style="width:' + Math.round(c.p * 100) + '%"></i></i></span></a>' : '<a class="jf-classe vazio" href="' + R + 'trilhas/#classe"><span><b>Escolher uma classe</b><small>Engenheiro, Físico, Professor, Cientista de dados…</small></span></a>'; })() + "</div>"
       + '<div class="jf2-pan"><p class="jf2-tag">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + "</p>"
       + '<h3>' + esc(p.n) + "</h3>" + '<p class="jf2-sub">' + esc(p.t) + "</p>" + '<div class="jf2-vz">' + btVoz(p.id, "oi", "Ouvir " + p.n) + "</div>"
       + '<div class="jf2-lv"><span class="jf2-nv"><small>Nível</small><b>' + lv + '</b><small class="jf2-md">' + mdNome(lv) + '</small></span><div><p><b>' + esc(tituloEq(lv)) + "</b><span>" + xp + '/100 de luz</span></p><div class="j-bar"><i style="width:' + xp + '%"></i></div>'
