@@ -47,6 +47,11 @@
   if (MODO === "classico") return;
   B.classList.add("jogo");
   var IMG = R + "personagens/";
+  // V66: estilo da arte dos tripulantes, escolhido pelo aluno ("" = pintura, "traco" = traço)
+  var ARTE = (function () { try { return localStorage.getItem("pt_arte") === "traco" ? "traco" : ""; } catch (e) { return ""; } })();
+  window.PT_ARTE = ARTE;
+  function RT(id) { return IMG + (ARTE ? "traco/" : "") + id + "_r.webp"; }
+  function FB(id) { return IMG + (ARTE ? "traco/" : "") + id + ".webp"; }
   // V13: itens ilustrados (objetos de exatas) em cartões de raridade: r3 violeta frio, r4 roxo, r5 ouro
   var ITM = IMG + "itens/";
   function item(id, o) {
@@ -221,17 +226,17 @@
   function cardB(p, sel, attr) {
     var vs = vistos(), at = eu(), novo = vs.indexOf(p.id) < 0 && !(at && at.id === p.id);
     var lib = liberado(p);
-    return '<button class="jbk-c e' + p.e + " a-" + p.area + (sel ? " on" : "") + (lib ? "" : " bloq") + '" ' + (attr || "data-jp") + '="' + p.id + '"><img class="jbk-fig' + (lib ? "" : " sil") + '" src="' + IMG + p.id + '.webp" alt="" loading="lazy">'
+    return '<button class="jbk-c e' + p.e + " a-" + p.area + (sel ? " on" : "") + (lib ? "" : " bloq") + '" ' + (attr || "data-jp") + '="' + p.id + '"><img class="jbk-fig' + (lib ? "" : " sil") + '" src="' + FB(p.id) + '" alt="" loading="lazy">'
       + '<span class="jbk-ico">' + ICO[p.area] + "</span>" + (!lib ? '<span class="jbk-cad">' + IC.cad + "Sinal</span>" : novo ? '<span class="jbk-novo">Novo</span>' : "") + (at && at.id === p.id ? '<span class="jbk-eq">Na equipe</span>' : "")
       + '<span class="jbk-nm">' + (lib ? esc(p.n) : "? ? ?") + '</span><span class="jbk-est">' + new Array(p.e + 1).join("✦") + "</span></button>";
   }
   function cardP(p, sel) {
     return '<button class="j-card a-' + p.area + (sel ? " on" : "") + '" data-jp="' + p.id + '"><span class="j-ico">' + ICO[p.area] + '</span>'
-      + '<img src="' + IMG + p.id + '_r.webp" alt="" loading="lazy"><span class="j-nm">' + esc(p.n) + "</span>" + estrelas(p.e) + "</button>";
+      + '<img src="' + RT(p.id) + '" alt="" loading="lazy"><span class="j-nm">' + esc(p.n) + "</span>" + estrelas(p.e) + "</button>";
   }
   function detalhes(p) {
     var lv = nivel(D.luz);
-    return '<div class="j-det"><div class="j-fig"><i class="j-orb"></i><img src="' + IMG + p.id + '.webp" alt="' + esc(p.n) + '"></div>'
+    return '<div class="j-det"><div class="j-fig"><i class="j-orb"></i><img src="' + FB(p.id) + '" alt="' + esc(p.n) + '"></div>'
       + '<aside class="j-pan"><h3>' + esc(p.n) + '<span class="j-ico">' + ICO[p.area] + "</span></h3>"
       + '<div class="j-cam">' + ICO[p.area] + "Caminho do " + esc(p.cam) + " · " + AREA[p.area] + "</div>" + estrelas(p.e)
       + '<p class="j-t">' + esc(p.t) + '</p><p class="j-d">' + esc(p.d) + "</p>"
@@ -252,12 +257,13 @@
         + FIL.map(function (f) { var n = f[0] === "todos" ? PERS.length : PERS.filter(function (p) { return p.area === f[0]; }).length; return '<button data-jf="' + f[0] + '" class="' + (f[0] === filtro && !foco ? "on" : "") + '"><span class="jbk-fi">' + (ICO[f[0]] || TODOS) + "</span>" + f[1] + "<em>" + n + "</em></button>"; }).join("")
         + "</nav></aside>";
       var topo = '<div class="jbk-topo">' + (foco ? '<button class="jbk-volta" data-jv>' + '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Todos os tripulantes</button>' : "<span></span>")
+        + '<span class="jbk-arte" role="group" aria-label="Estilo da arte"><small>Arte</small><button type="button" data-jarte=""' + (ARTE ? "" : ' class="on" aria-pressed="true"') + '>Pintura</button><button type="button" data-jarte="traco"' + (ARTE ? ' class="on" aria-pressed="true"' : "") + '>Traço</button></span>'
         + '<button class="jbk-sinal" data-jsinal><i class="j-pu"></i>Sinal · ' + pulsares() + '</button><span class="jbk-idx">Tripulantes <em>' + conh + "/" + PERS.length + "</em></span>" + '<button class="j-x" data-jx aria-label="Fechar" title="Fechar (Esc)"></button>' + "</div>";
       var corpo = foco ? fichaB(foco) : '<div class="jbk-grade">' + L.map(function (p) { return cardB(p, atual && p.id === atual.id); }).join("") + "</div>";
       m.innerHTML = '<div class="jbk-in">' + lado + '<main class="jbk-main">' + topo + corpo + "</main></div>";
     }
     function fichaB(p) {
-      if (!liberado(p)) return '<div class="jbk-ficha a-' + p.area + ' bloq"><div class="jbk-palco"><i class="jf-chao"></i><span class="jf-fig"><img class="sil" src="' + IMG + p.id + '.webp" alt=""></span></div>'
+      if (!liberado(p)) return '<div class="jbk-ficha a-' + p.area + ' bloq"><div class="jbk-palco"><i class="jf-chao"></i><span class="jf-fig"><img class="sil" src="' + FB(p.id) + '" alt=""></span></div>'
         + '<div class="jbk-info"><p class="jf2-tag">' + esc(AREA[p.area]) + " · Caminho do " + esc(p.cam) + '</p><h3>Sinal desconhecido</h3><span class="jbk-est big">' + new Array(p.e + 1).join("✦") + "</span>"
         + '<p class="jf2-sub">Um tripulante ainda não chegou à estação.</p><p class="jbk-d">Ele aparece no Sinal da Estrela Negra. Cada sinal custa 1 Pulsar, e a cada ' + GARANTE + ' sinais um tripulante novo chega com certeza.</p>'
         + '<p class="jl-saldo2"><i class="j-pu"></i>' + pulsares() + " Pulsares</p>"
@@ -459,7 +465,7 @@
   PERS.forEach(function (x) { ACC_W["a-s-" + x.id] = 19; ACC_AR["a-s-" + x.id] = ACC_AR["a-s-" + x.id] || "1/1"; });
   var ORB = { "a-lua": 1, "a-estrela": 1 };
   function acessHtml(chv, acc) {
-    var a = ANC[chv]; if (!a || !acc) return "";
+    var a = ANC[chv]; if (ARTE || !a || !acc) return "";
     var h = "", R = a[8] || 0.5;
     function el(id, s, st) { return '<span class="jac jac-' + s + " " + id + '" aria-hidden="true" style="' + st + ";aspect-ratio:" + ACC_AR[id] + ";background-image:url(" + IMG + "acess/" + id.slice(2) + '.webp)"></span>'; }
     if (acc.cos) h += el(acc.cos, "cos", "left:" + a[0] + "%;top:" + (a[1] + 17) + "%;--w:" + (ACC_W[acc.cos] / R).toFixed(1) + "%");
@@ -474,7 +480,7 @@
   // figura simples (loja): imagem + acessórios, sem piscar
   function figAcc(p, roupa, acc) { var chv = chaveFig(p, "p-base", roupa); return '<span class="jac-w"><img src="' + IMG + pasta(chv) + chv + '.webp" alt="" loading="lazy">' + acessHtml(chv, acc) + "</span>"; }
   function figuraViva(p, cls, soBase) {
-    var pose = soBase === true ? "p-base" : soBase || poseAqui(), chv = chaveFig(p, pose, soBase === true ? "r-base" : null), v = VIVO[chv], h = '<span class="jf-fig pg-' + (PG || "x") + (chv.indexOf("_") < 0 ? " p-base" : " " + chv.slice(chv.indexOf("_") + 1)) + (cls ? " " + cls : "") + '" style="--d:' + ((p.id.charCodeAt(0) % 5) * 0.7).toFixed(1) + 's" title="Trocar de tripulante"><img src="' + IMG + pasta(chv) + chv + '.webp" alt="' + esc(p.n) + '">';
+    var pose = soBase === true ? "p-base" : soBase || poseAqui(), chv = chaveFig(p, pose, soBase === true ? "r-base" : null), v = ARTE ? null : VIVO[chv], h = '<span class="jf-fig pg-' + (PG || "x") + (chv.indexOf("_") < 0 ? " p-base" : " " + chv.slice(chv.indexOf("_") + 1)) + (cls ? " " + cls : "") + '" style="--d:' + ((p.id.charCodeAt(0) % 5) * 0.7).toFixed(1) + 's" title="Trocar de tripulante"><img src="' + IMG + pasta(chv) + chv + '.webp" alt="' + esc(p.n) + '">';
     if (soBase !== true) h += acessHtml(chv, eqAcc());
     if (v) {
       if (v.o) h += '<img class="jf-pisca" src="' + IMG + "piscar/" + chv + '.webp" alt="" aria-hidden="true" style="left:' + v.o[0] + "%;top:" + v.o[1] + "%;width:" + v.o[2] + '%">';
@@ -489,8 +495,8 @@
   // V12: a roupa (loja) vale em todas as páginas; sem roupa, cada página tem a sua pose
   var POSEPG = { inicio: "p-base", disciplinas: "p-fala", disciplina: "p-estudo", flashcards: "p-estudo", bibliografia: "p-estudo", trilhas: "p-aponta", conquistas: "p-comemora", ranking: "p-comemora", plano: "p-aponta", aula: "p-fala", exercicios: "p-acao", questoes: "p-acao", desempenho: "p-pensa", laboratorio: "p-acao", glossario: "p-pensa", formulario: "p-estudo", certificado: "p-comemora" };
   function poseAqui() { return POSEPG[PG] || "p-base"; }
-  function chaveFig(p, pose, roupa) { var r = roupa || eq("roupa"); if (r !== "r-base" && LM[r] && LM[r].so && !LM[r].so[p.id]) r = "r-base"; if (r !== "r-base") return p.id + "_" + r.slice(2); return temPose(p, pose) ? p.id + "_" + pose.slice(2) : p.id; }
-  function pasta(chv) { return /_(campo|polar|casual|classico)$/.test(chv) ? "roupas/" : chv.indexOf("_") > 0 ? "poses/" : ""; }
+  function chaveFig(p, pose, roupa) { if (ARTE) return p.id; var r = roupa || eq("roupa"); if (r !== "r-base" && LM[r] && LM[r].so && !LM[r].so[p.id]) r = "r-base"; if (r !== "r-base") return p.id + "_" + r.slice(2); return temPose(p, pose) ? p.id + "_" + pose.slice(2) : p.id; }
+  function pasta(chv) { if (ARTE) return "traco/"; return /_(campo|polar|casual|classico)$/.test(chv) ? "roupas/" : chv.indexOf("_") > 0 ? "poses/" : ""; }
   function figura(p, pose, roupa) { var c = chaveFig(p, pose || poseAqui(), roupa); return IMG + pasta(c) + c + ".webp"; }
   // molduras desenhadas em SVG (viewBox 120): anéis, marcas e ornamentos por cima do retrato redondo
   var MOLD = {
@@ -508,7 +514,7 @@
   var MOLDIMG = { "m-prata": 1, "m-violeta": 1, "m-orbita": 1, "m-cristal": 1, "m-constelacao": 1, "m-ouro": 1, "m-astrolabio": 1, "m-noite": 1 };
   function av(p, mold, fundo, cls) {
     var m = MOLDIMG[mold] ? '<img class="j-av-m j-av-png" src="' + IMG + "molduras/" + mold + '.webp" alt="" aria-hidden="true">' : '<svg class="j-av-m" viewBox="0 0 120 120" aria-hidden="true">' + (MOLD[mold] || MOLD["m-base"]) + "</svg>";
-    return '<span class="j-av2' + (mold === "m-cristal" ? " hex" : "") + (cls ? " " + cls : "") + '"><span class="j-av-in" style="background-image:url(' + IMG + "fundos/" + fundo + '.webp?v=12)"><img src="' + IMG + p.id + '_r.webp" alt=""></span>' + m + "</span>";
+    return '<span class="j-av2' + (mold === "m-cristal" ? " hex" : "") + (cls ? " " + cls : "") + '"><span class="j-av-in" style="background-image:url(' + IMG + "fundos/" + fundo + '.webp?v=12)"><img src="' + RT(p.id) + '" alt=""></span>' + m + "</span>";
   }
   function retrato(p, cls) { return av(p, eq("mold"), eq("fundo"), cls); }
   function atualizaAv() { var p = eu(); if (!p) return; [].forEach.call(document.querySelectorAll(".jm, .jf, .jf2, .jb"), function (e) { e.remove(); }); montaTudo(); }
@@ -547,8 +553,8 @@
       m.innerHTML = '<div class="js-in"><header class="js-cab"><span class="js-logo">' + IC.sinal + '</span><div><small>Estação Estrela Negra</small><b>Sinal</b></div><span class="js-saldo"><i class="j-pu"></i>' + pu + ' <em>Pulsares</em></span><span class="js-saldo"><i class="j-po"></i>' + fmt(poeira()) + ' <em>fótons</em></span><button class="j-x" data-jx aria-label="Fechar"></button></header>'
         + '<div class="js-ban"><div class="js-tx"><p class="js-k">Sinal permanente</p><h2>Sinal da<br><em>Estrela Negra</em></h2><p class="js-d">' + (L.length ? "Tripulantes que ainda não chegaram à estação respondem ao sinal. Cada sinal custa 1 Pulsar; a cada " + GARANTE + " sinais, um deles chega com certeza." : "Toda a tripulação já está na estação. Novos sinais chegam nas próximas temporadas.") + "</p>"
         + (L.length ? '<p class="js-gar"><b>' + falta + '</b> ' + (falta > 1 ? "sinais" : "sinal") + " para a garantia</p>" : "")
-        + '<div class="js-mini">' + PERS.filter(function (p) { return !INICIAIS[p.id]; }).map(function (p) { var lib = liberado(p); return '<span class="js-m' + (lib ? " lib" : "") + '" title="' + (lib ? esc(p.n) : "Desconhecido") + '"><img' + (lib ? "" : ' class="sil"') + ' src="' + IMG + p.id + '_r.webp" alt=""></span>'; }).join("") + "</div></div>"
-        + '<div class="js-palco">' + dest.map(function (p, i) { return '<img class="js-f sil f' + i + '" src="' + IMG + p.id + '.webp" alt="">'; }).join("") + '<i class="js-anel"></i></div></div>'
+        + '<div class="js-mini">' + PERS.filter(function (p) { return !INICIAIS[p.id]; }).map(function (p) { var lib = liberado(p); return '<span class="js-m' + (lib ? " lib" : "") + '" title="' + (lib ? esc(p.n) : "Desconhecido") + '"><img' + (lib ? "" : ' class="sil"') + ' src="' + RT(p.id) + '" alt=""></span>'; }).join("") + "</div></div>"
+        + '<div class="js-palco">' + dest.map(function (p, i) { return '<img class="js-f sil f' + i + '" src="' + FB(p.id) + '" alt="">'; }).join("") + '<i class="js-anel"></i></div></div>'
         + '<footer class="js-pe"><p class="js-como"><i class="j-pu"></i>Pulsares vêm do 7º dia do diário de bordo, de cada nível novo e de cada semana completa de missões.</p>'
         + '<button class="js-bt" data-jt="1"' + (!L.length || pu < 1 ? " disabled" : "") + '><b>Sinal ×1</b><span><i class="j-pu"></i>1</span></button>'
         + '<button class="js-bt dest" data-jt="' + GARANTE + '"' + (!L.length || pu < GARANTE ? " disabled" : "") + '><b>Sinal ×' + GARANTE + '</b><span><i class="j-pu"></i>' + GARANTE + "</span><small>garante 1 tripulante</small></button></footer></div>";
@@ -843,7 +849,7 @@
   function bvFecha() { var c = document.querySelector(".bv"); clearTimeout(BV_T); if (BV_A) BV_A.pause(); if (c) { c.classList.remove("on"); setTimeout(function () { if (!c.classList.contains("on")) c.remove(); }, 450); } }
   function lyDock() {
     if (document.querySelector(".ly") || !lyPg()) return;
-    document.body.insertAdjacentHTML("beforeend", '<button type="button" class="ly" data-ly aria-label="Falar com a Lyra" title="Clique para a Lyra comentar esta página"><span class="ly-av"><img src="' + IMG + 'lyra_r.webp" alt=""></span><i class="ly-on"></i><i class="ly-on"></i><span class="ly-dica">?</span></button>');
+    document.body.insertAdjacentHTML("beforeend", '<button type="button" class="ly" data-ly aria-label="Falar com a Lyra" title="Clique para a Lyra comentar esta página"><span class="ly-av"><img src="' + RT("lyra") + '" alt=""></span><i class="ly-on"></i><i class="ly-on"></i><span class="ly-dica">?</span></button>');
     setTimeout(function () { var d = document.querySelector(".ly"); if (d) d.classList.add("in"); }, 60);
   }
   function lyEstado(falando) { var d = document.querySelector(".ly"); if (d) d.classList.toggle("ly-fala", falando); var c = document.querySelector(".bv"); if (c) c.classList.toggle("bv-fala", falando); }
@@ -961,8 +967,8 @@
     if (alvo && alvo.closest(".dl-ban,.aula-cab")) alvo = alvo.closest(".dl-ban,.aula-cab");  // 19/12: fala fora do banner escuro
     if (!alvo) return;
     var quem = '<p class="jb-q"><b>' + esc(p.n) + "</b> " + esc(p.t) + "</p>", h; c = c || { v: "dialogo", f: "" };
-    if (c.v === "dialogo") h = '<aside class="jb jb-dialogo a-' + p.area + '"><span class="jb-ret"><img src="' + IMG + p.id + '_r.webp" alt=""></span><div class="jb-tx">' + quem + "<p>" + esc(c.f) + '</p></div><i class="jb-seta"></i></aside>';
-    else if (c.v === "janela") h = '<aside class="jb jb-janela a-' + p.area + '"><div class="jb-tx"><p class="jb-k">' + c.k + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-vig"><i></i><img src="' + IMG + p.id + '_r.webp" alt=""></span></aside>';
+    if (c.v === "dialogo") h = '<aside class="jb jb-dialogo a-' + p.area + '"><span class="jb-ret"><img src="' + RT(p.id) + '" alt=""></span><div class="jb-tx">' + quem + "<p>" + esc(c.f) + '</p></div><i class="jb-seta"></i></aside>';
+    else if (c.v === "janela") h = '<aside class="jb jb-janela a-' + p.area + '"><div class="jb-tx"><p class="jb-k">' + c.k + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-vig"><i></i><img src="' + RT(p.id) + '" alt=""></span></aside>';
     else h = '<aside class="jb jb-' + c.v + " a-" + p.area + '" style="--jx-f:url(' + absIMG() + "fundos/" + FAREA[p.area][0] + '.webp?v=12)"><div class="jb-tx"><p class="jb-k">' + c.k + '</p><p class="jb-big">' + c.big + "</p>" + quem + "<p>" + esc(c.f) + '</p></div><span class="jb-fig"><img src="' + figura(p) + '" alt=""></span></aside>';
     if (rs) h = cartaoResumo(p, rs);
     alvo.insertAdjacentHTML("afterend", h);
@@ -1168,7 +1174,7 @@
     var nomes = { inicio: ["Terminal", "Resumo"], formulario: ["Arquivo", "Formulário"], arcade: ["Fliperama de bordo", "Arcade"], jornada: ["Campanha principal", "Modo História"], trilhas: ["Caminhos prontos", "Trilhas"], plano: ["Missões", "Plano de estudos"], ranking: ["Classificação", "Ranking"], conquistas: ["Registro", "Conquistas"], disciplinas: [document.body.classList.contains("sem-astro") ? "Educação Básica · Graduação" : "Educação Básica · Graduação · Astronomia", "Conteúdos"], exercicios: ["Treino por assunto", "Exercícios"], desempenho: ["Terminal", "Desempenho"], questoes: ["Treino", "Simulados"], flashcards: ["Treino", "Flashcards"], laboratorio: ["Simulação", "Laboratório"], glossario: ["Banco de dados", "Fórmulas"], bibliografia: ["Banco de dados", "Bibliografia"] };
     var n = nomes[PG]; if (!n || document.querySelector(".j-tela")) return;
     var m = document.getElementById("pt"); if (!m) return;
-    m.insertAdjacentHTML("beforebegin", '<div class="j-tela"><span class="j-logo"></span><div><small>' + n[0] + "</small><b>" + n[1] + "</b></div>" + (eu() ? '<button class="j-mini" data-jtroca title="Seu tripulante"><img src="' + IMG + eu().id + '_r.webp" alt=""></button>' : "") + "</div>");
+    m.insertAdjacentHTML("beforebegin", '<div class="j-tela"><span class="j-logo"></span><div><small>' + n[0] + "</small><b>" + n[1] + "</b></div>" + (eu() ? '<button class="j-mini" data-jtroca title="Seu tripulante"><img src="' + RT(eu().id) + '" alt=""></button>' : "") + "</div>");
   }
 
   new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && n.classList && (n.classList.contains("j-sel") || n.classList.contains("j-diaria"))) setTimeout(function () { n.classList.add("j-vis"); }, 950); }); }); }).observe(document.body, { childList: true, subtree: true });
@@ -1214,8 +1220,8 @@
     if (j.lv && lv > j.lv) { var r = RECOMP.filter(function (x) { return x.lv > j.lv && x.lv <= lv; }).pop(); if (r) setTimeout(function () { novoRecurso(r); }, 900); }
     j.lv = lv; salvaJ(j);
     // o seu avatar vira o retrato do tripulante (barra do topo, ranking)
-    var troca = function () { [].forEach.call(document.querySelectorAll("#pt-barra .pt-av, .pt-eu .pt-av"), function (a) { if (!a.querySelector(".j-eu-av")) a.innerHTML = '<img class="j-eu-av" src="' + IMG + p.id + '_r.webp" alt="">'; });
-      [].forEach.call(document.querySelectorAll(".rank li, .rank > *, .pod, .rk2-lista li.eu, .rk2-p.eu"), function (r) { if (/(^|\s)Você(\s|$)/.test(r.textContent) || r.classList.contains("eu")) { var a = r.querySelector(".pt-av, .rk2-av, .rk2-a"); if (a && !a.querySelector(".j-eu-av")) { var md = a.querySelector(".rk-med"); a.innerHTML = '<img class="j-eu-av" src="' + IMG + p.id + '_r.webp" alt="">'; if (md) a.appendChild(md); } } }); };
+    var troca = function () { [].forEach.call(document.querySelectorAll("#pt-barra .pt-av, .pt-eu .pt-av"), function (a) { if (!a.querySelector(".j-eu-av")) a.innerHTML = '<img class="j-eu-av" src="' + RT(p.id) + '" alt="">'; });
+      [].forEach.call(document.querySelectorAll(".rank li, .rank > *, .pod, .rk2-lista li.eu, .rk2-p.eu"), function (r) { if (/(^|\s)Você(\s|$)/.test(r.textContent) || r.classList.contains("eu")) { var a = r.querySelector(".pt-av, .rk2-av, .rk2-a"); if (a && !a.querySelector(".j-eu-av")) { var md = a.querySelector(".rk-med"); a.innerHTML = '<img class="j-eu-av" src="' + RT(p.id) + '" alt="">'; if (md) a.appendChild(md); } } }); };
     troca(); setTimeout(troca, 1500); setTimeout(troca, 4000);
     cartaoMenu(p); setTimeout(function () { cartaoMenu(p); }, 1500);
     setTimeout(diaria, 1400);
@@ -1432,6 +1438,7 @@
   }
   insignias(); var insT = 0; new MutationObserver(function () { if (document.querySelector(".emb > svg")) { clearTimeout(insT); insT = setTimeout(insignias, 40); } }).observe(B, { childList: true, subtree: true });
   if (PG === "trilhas") { var mpT = 0; new MutationObserver(function () { clearTimeout(mpT); mpT = setTimeout(mapaEstelar, 60); }).observe(document.body, { childList: true, subtree: true }); setTimeout(mapaEstelar, 300); }
+  document.addEventListener("click", function (e) { var ja = e.target.closest("[data-jarte]"); if (ja) { var v = ja.getAttribute("data-jarte"); if (v !== ARTE) { try { v ? localStorage.setItem("pt_arte", v) : localStorage.removeItem("pt_arte"); } catch (x) {} location.reload(); } return; } });
   document.addEventListener("click", function (e) { if (e.target.closest("[data-jtroca]")) { e.preventDefault(); selecao(true); } else if (e.target.closest("[data-jloja]")) { e.preventDefault(); var lb = e.target.closest("[data-jloja]").getAttribute("data-jloja"); [].forEach.call(document.querySelectorAll(".j-sel"), function (x) { x.remove(); }); loja(lb || undefined); } else if (e.target.closest("[data-jinv]")) { e.preventDefault(); [].forEach.call(document.querySelectorAll(".j-sel"), function (x) { x.remove(); }); inventario(); } else if (e.target.closest("[data-concluir]")) { setTimeout(releProgresso, 2600); } else if (e.target.closest("[data-jmis]")) { e.preventDefault(); missoes(); } else if (e.target.closest("[data-jsinal]")) { e.preventDefault(); [].forEach.call(document.querySelectorAll(".j-sel"), function (x) { x.remove(); }); sinal(); } else if (e.target.closest(".jf-fig") && eu()) selecao(true); });
 
   // no site real o Firebase chega em partes (app, auth, firestore) e o pt.js inicia o app depois: espera tudo pronto

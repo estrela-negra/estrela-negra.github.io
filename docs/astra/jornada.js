@@ -450,7 +450,7 @@
   function planProg(P) { var s = 0, ok = 0, ps = P.cont.map(prog); ps.forEach(function (p) { s += p.p; if (p.ok) ok++; }); return { p: s / P.cont.length, ok: ok, n: P.cont.length, ps: ps }; }
   function retrato(q, pose) {
     if (q === "pi") return IMG + "pi.webp"; if (q === "ent") return IMG + "entropius.webp"; if (q === "bar") return IMG + "barao.webp"; if (q === "nar") return "";
-    return R + "personagens/poses/" + q + "_" + (pose || "fala") + ".webp";
+    return window.PT_ARTE ? R + "personagens/traco/" + q + ".webp" : R + "personagens/poses/" + q + "_" + (pose || "fala") + ".webp";
   }
   function nomeDe(q) { if (NOME[q]) return NOME[q]; var P = window.PT_PERS; if (P) for (var i = 0; i < P.length; i++) if (P[i].id === q) return P[i].n; return q.charAt(0).toUpperCase() + q.slice(1); }
   // 23/12 (V59): moradores dos planetas. Falam sem retrato, com nome e papel próprios. A 4ª posição de uma fala troca o nome exibido (o Pi arredondado para "3").
@@ -490,7 +490,7 @@
     var Q = function (x) { return ov.querySelector(x); }, i = -1, tv = Q(".cz-v"), tr = Q(".cz-r"), nm = Q(".cz-nm"), pp = Q(".cz-pp"), rt = Q(".cz-rt img"), segs = ov.querySelectorAll(".cz-pg i"), bv = Q(".cz-volta"), cx = Q(".cz-cx"), emb = Q(".cz-emb"), faixa = Q(".cz-faixa"), tm = null, cheio = true, alvo = "", visto = {};
     var lado = { esq: Q(".cz-esq"), dir: Q(".cz-dir") }, ult = { esq: "", dir: "" };
     function figura(q, pose) { return q === "ban" ? IMG + "banca.webp" : retrato(q, pose); }
-    function mini(q) { return q === "ban" ? IMG + "banca_r.webp" : q === "pi" ? IMG + "pi.webp" : q === "ent" ? IMG + "entropius_r.webp" : q === "bar" ? IMG + "barao_r.webp" : R + "personagens/" + q + "_r.webp"; }
+    function mini(q) { return q === "ban" ? IMG + "banca_r.webp" : q === "pi" ? IMG + "pi.webp" : q === "ent" ? IMG + "entropius_r.webp" : q === "bar" ? IMG + "barao_r.webp" : R + "personagens/" + (window.PT_ARTE ? "traco/" : "") + q + "_r.webp"; }
     function tipoDe(q) { return q === "nar" ? "nar" : q === "pi" ? "pi" : q === "ent" || q === "bar" || q === "ban" ? q : LOCAIS[q] ? "loc" : "trip"; }
     // carrega antes tudo o que a cena vai mostrar, para a personagem não "pipocar" na troca de fala
     (function () { var S = {}; falas.forEach(function (f) { var t = tipoDe(f[0]); if (t === "nar") return; if (t === "loc") { S[IMG + "pl-" + LOCAIS[f[0]][2] + ".webp"] = 1; return; } if (t !== "pi") S[figura(f[0], f[1])] = 1; S[mini(f[0])] = 1; }); Object.keys(S).forEach(function (u) { var im = new Image(); im.decoding = "async"; im.src = u; }); })();

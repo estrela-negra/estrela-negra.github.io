@@ -684,7 +684,7 @@
       + '<footer class="dz-pe"><div class="dz-pe-in"><div class="dz-fb" aria-live="polite"></div><div class="dz-bts"><button type="button" class="dz-pula">Não sei</button><button type="button" class="dz-bt" disabled>Verificar</button></div></div></footer>';
     var cs = getComputedStyle(document.body); ["--v-pg", "--v-bg", "--v-bg2", "--v-bd", "--v-bd2", "--v-tx", "--v-mu", "--v-mu2", "--v-ok", "--v-er", "--v-ouro", "--w-pill", "--w-pillt", "--w-k", "--w-fio"].forEach(function (v) { var x = cs.getPropertyValue(v); if (x) d.style.setProperty(v, x); });
     if (document.body.classList.contains("tema-escuro")) d.classList.add("dz-escuro");
-    d.style.setProperty("--dz-coach", "url(" + BASE + "personagens/" + (op.coach || "lyra") + "_r.webp)");
+    d.style.setProperty("--dz-coach", "url(" + BASE + "personagens/" + (window.PT_ARTE ? "traco/" : "") + (op.coach || "lyra") + "_r.webp)");
     document.documentElement.appendChild(d); document.documentElement.classList.add("dz-aberto");
     var bt = d.querySelector(".dz-bt"), pe = d.querySelector(".dz-pe"), fb = d.querySelector(".dz-fb"), corpo = d.querySelector(".dz-it");
     function barra() {
