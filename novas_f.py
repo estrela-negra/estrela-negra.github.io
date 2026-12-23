@@ -136,6 +136,39 @@ _REPO_CSS = """<style>
 .rp-orcid{display:inline-block;font-size:11px;color:#5B8A1F;margin-left:4px}
 @media(max-width:900px){.rp-areas{grid-template-columns:1fr 1fr}.rp-ficha{grid-template-columns:1fr}.rp-ficha .rp-lado{position:static}}
 @media(max-width:560px){.rp-areas{grid-template-columns:1fr}}
+
+/* layout da página /repositorio/ (09/12 → 23/12/2026: "mais fácil de entender e mais bonita") */
+.rpx{padding:28px 0 96px}
+.rpx-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:center}
+.rpx-top .nt-h{margin:10px 0 18px}.rpx-top .lead{color:var(--mu);font-size:17px;line-height:1.65;margin:0 0 26px;max-width:600px}
+.rpx-fatos{display:flex;flex-wrap:wrap;gap:10px;margin:0}.rpx-fatos span{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 14px;border-radius:999px;background:#F4F1FD;color:#4B3A8C}
+.rpx-fatos svg{width:16px;height:16px;color:#8762F3}
+.rpx-cta{background:#0F0D16;color:#fff;border-radius:26px;padding:34px 32px;position:relative;overflow:hidden}
+.rpx-cta:before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:1.5px solid rgba(135,98,243,.55);box-shadow:0 0 60px rgba(135,98,243,.35)}
+.rpx-cta .rot{color:#B9A6FF}.rpx-cta h2{font-size:28px;font-weight:300;margin:10px 0 10px;line-height:1.2;position:relative}.rpx-cta p{color:rgba(255,255,255,.7);font-size:14.5px;line-height:1.6;margin:0 0 22px;position:relative}
+.rpx-cta .bts{display:flex;flex-wrap:wrap;gap:10px;position:relative}.rpx-cta .bt.esc{color:#fff;border-color:rgba(255,255,255,.4)}
+.rpx-sec{margin-top:88px}.rpx-sec>.rot{display:block}.rpx-sec h2.tit2{margin:8px 0 30px}
+.rpx-passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:p}
+.rpx-passos li{position:relative;padding:0 22px 0 0}
+.rpx-passos li:after{content:"";position:absolute;top:27px;left:62px;right:12px;height:1.5px;background:linear-gradient(90deg,#CFC3FA,#EEE9FC)}.rpx-passos li:last-child:after{display:none}
+.rpx-ic{width:56px;height:56px;border-radius:18px;background:#F4F1FD;color:#8762F3;display:flex;align-items:center;justify-content:center;margin-bottom:18px;position:relative;z-index:1}
+.rpx-ic svg{width:30px;height:30px}
+.rpx-passos small{display:block;font:700 10.5px "Space Grotesk",sans-serif;letter-spacing:.2em;color:#8762F3;text-transform:uppercase}
+.rpx-passos b{display:block;font-size:17px;font-weight:600;margin:6px 0 6px}.rpx-passos p{margin:0;font-size:14px;line-height:1.55;color:var(--mu)}
+.rpx-areas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rpx-area{border:1px solid #ECE8F6;background:#FBFAFE;border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+.rpx-area .rpx-ic{margin:0 0 6px;background:#fff;border:1px solid #ECE8F6}.rpx-area b{font-size:17px;font-weight:600}.rpx-area p{margin:0;font-size:14px;line-height:1.55;color:var(--mu)}
+.rpx-area em{margin-top:auto;padding-top:8px;font-style:normal;font:700 10.5px "Space Grotesk",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8762F3}
+.rpx-nota{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;margin-top:28px;padding:20px 24px;border-radius:18px;background:#FFF8EC;border:1px solid #F3E1BD;font-size:14.5px;line-height:1.6}
+.rpx-nota svg{width:30px;height:30px;color:#B7791F}.rpx-nota p{margin:0}.rpx-nota a{color:#8762F3}
+.rpx-vazio{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;border:1.5px dashed #D8CEF8;border-radius:24px;padding:34px 36px;background:#FDFCFF}
+.rpx-vazio .rpx-ic{width:72px;height:72px;border-radius:22px;margin:0}.rpx-vazio .rpx-ic svg{width:38px;height:38px}
+.rpx-vazio b{display:block;font-size:20px;font-weight:500;margin-bottom:6px}.rpx-vazio p{margin:0;color:var(--mu);font-size:15px;line-height:1.6;max-width:560px}
+.rpx .rp-bar{margin-top:0;border-top:0;padding-top:0}
+@media(max-width:1000px){.rpx-top{grid-template-columns:1fr;gap:36px}.rpx-passos{grid-template-columns:1fr 1fr;gap:34px 0}.rpx-passos li:nth-child(2):after{display:none}.rpx-areas{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.rpx-sec{margin-top:64px}.rpx-passos{grid-template-columns:1fr;gap:0}.rpx-passos li{display:grid;grid-template-columns:56px 1fr;gap:0 16px;padding:0 0 26px}
+.rpx-passos li .rpx-ic{grid-row:span 3;margin:0}.rpx-passos li:after{top:62px;bottom:4px;left:27px;right:auto;width:1.5px;height:auto;background:#E4DCFB;display:block}.rpx-passos li:last-child:after{display:none}.rpx-passos li:nth-child(2):after{display:block}
+.rpx-areas{grid-template-columns:1fr}.rpx-vazio{grid-template-columns:1fr;text-align:left;padding:26px 22px}.rpx-cta{padding:28px 24px}.rpx-cta h2{font-size:24px}}
 </style>"""
 
 def _repo_escreve(rel, titulo, desc, og, corpo, raiz, meta=""):
@@ -160,25 +193,47 @@ if REPO_ON:
         return ('<li class="rp-i" data-c="%s" data-q="%s"><span class="rp-meta">%s · %s</span><h3><a href="%s/">%s</a></h3><p class="rp-aut">%s</p><p class="rp-res">%s</p></li>'
                 % (r["area"], e(q), e(nomes[r["area"]]), e(data_ext(r["data"], False) if re.match(r"\d{4}-\d\d-\d\d$", r["data"] or "") else r["data"]),
                    r["sl"], e(r["titulo"]), e(_repo_autores_txt(r)), e(corta(" ".join(r["resumo"]), 280))))
-    areas_h = "".join('<div class="rp-area"><i>%02d</i><b>%s</b><p>%s</p></div>' % (i + 1, n, d) for i, (_, n, d, _) in enumerate(REPO_AREAS))
+    _SV = lambda d: '<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%s</svg>' % d
+    _ICA = {"ensino": '<rect x="4" y="5" width="24" height="15" rx="2"/><path d="M16 20v4M11 29l5-5 5 5M9 15l4-4 3 3 6-6"/>',
+            "tcc": '<path d="M2 12l14-7 14 7-14 7z"/><path d="M8 15v6c4 3.5 12 3.5 16 0v-6M28 13v8"/><circle cx="28" cy="23" r="1.5"/>',
+            "didatico": '<rect x="7" y="5" width="18" height="24" rx="2.5"/><path d="M12 5V3.5h8V5M11 13h10M11 18h10M11 23h6"/>',
+            "traducao": '<path d="M3 7h12M9 4v3M5 7c1 5 4 8 8 10M13 7c-1 4-4 8-9 10"/><path d="M17 28l5-12 5 12M19 23.5h6"/>'}
+    _ICP = ['<path d="M16 21V5M10 11l6-6 6 6"/><path d="M5 19v6a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3v-6"/>',
+            '<path d="M16 3l11 4v8c0 7-4.5 11.5-11 14C9.5 26.5 5 22 5 15V7z"/><path d="M11 15.5l3.5 3.5 7-7"/>',
+            '<path d="M13 19a5 5 0 0 0 7.1 0l4-4a5 5 0 0 0-7.1-7.1l-1.3 1.3M19 13a5 5 0 0 0-7.1 0l-4 4a5 5 0 0 0 7.1 7.1l1.3-1.3"/>',
+            '<circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c3.5 3.5 5 7.5 5 12s-1.5 8.5-5 12c-3.5-3.5-5-7.5-5-12s1.5-8.5 5-12z"/>']
+    _conta = {k: sum(1 for r in REPO if r.get("area") == k) for k, _, _, _ in REPO_AREAS}
+    areas_h = "".join('<div class="rpx-area"><span class="rpx-ic">%s</span><b>%s</b><p>%s</p><em>%s</em></div>' % (_SV(_ICA[k]), n, d, ("%d trabalho%s" % (_conta[k], "s" if _conta[k] != 1 else "")) if _conta[k] else "Aberto a envios") for k, n, d, _ in REPO_AREAS)
+    passos_h = "".join('<li><span class="rpx-ic">%s</span><small>Passo %d</small><b>%s</b><p>%s</p></li>' % (_SV(_ICP[i]), i + 1, t, d) for i, (t, d) in enumerate([
+        ("Você envia", "Faz o depósito do PDF no Zenodo, dentro da comunidade Estrela Negra. É gratuito."),
+        ("A gente modera", "Conferimos escopo, formato e integridade, em geral em até 15 dias."),
+        ("Ganha um DOI", "O endereço permanente que você usa para citar o trabalho no currículo e no Lattes."),
+        ("Fica aberto", "Qualquer pessoa lê e baixa de graça, aqui no site e no Zenodo.")]))
     if REPO:
         bts = '<button class="on" data-f="">Todos</button>' + "".join('<button data-f="%s">%s</button>' % (k, n) for k, n, _, _ in REPO_AREAS if any(r["area"] == k for r in REPO))
         lista = ('<div class="rp-bar"><input id="rp-q" type="search" placeholder="Buscar por título, autor ou tema" aria-label="Buscar no repositório">%s</div><ul class="rp-l">%s</ul><p class="rp-vazio" id="rp-nada" style="display:none">Nenhum trabalho encontrado para essa busca.</p>'
                  % (bts, "".join(_item(r) for r in REPO)))
     else:
-        lista = ('<div class="rp-bar"></div><p class="rp-vazio">O repositório acabou de abrir e os primeiros trabalhos estão em moderação. '
-                 'Se você tem um TCC, uma sequência didática, um relato de ensino ou uma tradução comentada, '
-                 '<a href="submeter/" style="color:var(--rx)">envie o seu</a>: ele pode ser um dos primeiros daqui.</p>')
+        lista = ('<div class="rpx-vazio"><span class="rpx-ic"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a2 2 0 0 1 2-2h7l3 3h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M16 14v7M12.5 17.5h7"/></svg></span>'
+                 '<div><b>Os primeiros trabalhos estão em moderação</b><p>O repositório acabou de abrir. Se você tem um TCC, uma sequência didática, um relato de ensino ou uma tradução comentada, o seu pode ser um dos primeiros daqui.</p></div>'
+                 '<a class="bt" href="submeter/">Enviar o meu trabalho</a></div>')
     js = """<script>(function(){var q=document.getElementById('rp-q');if(!q)return;var bs=document.querySelectorAll('.rp-bar button'),cat='';
 function f(){var t=(q.value||'').toLowerCase().trim(),n=0;document.querySelectorAll('.rp-i').forEach(function(i){var m=(!cat||i.getAttribute('data-c')===cat)&&(!t||i.getAttribute('data-q').indexOf(t)>-1);i.style.display=m?'':'none';if(m)n++});
 document.getElementById('rp-nada').style.display=n?'none':'block'}
 q.addEventListener('input',f);bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');cat=b.getAttribute('data-f');f()}})})();</script>"""
-    corpo = ('</div>' + _REPO_CSS + '<div class="w"><section class="rp"><div class="rp-cab"><span class="rot">Repositório acadêmico</span><h1 class="nt-h">Trabalhos em <span>português</span></h1>'
-             '<p>Um lugar aberto para estudantes, professores e pesquisadores publicarem trabalhos sobre astronomia e física em português. '
-             'Cada trabalho fica guardado no Zenodo, o repositório do CERN, recebe um DOI (o endereço permanente usado em citações) e pode ser lido e baixado de graça.</p></div>'
-             '<p class="rp-aviso"><b>O que este repositório é, e o que não é.</b> Os trabalhos passam por uma moderação de escopo, formato e integridade, mas <b>não por revisão por pares</b>. '
-             'Ele não substitui uma revista científica: é uma vitrine com endereço permanente para trabalhos que muitas vezes ficariam na gaveta. Leia a <a href="politica/" style="color:var(--rx)">política</a>.</p>'
-             '<div class="rp-areas">%s</div><div class="rp-acoes"><a class="bt" href="submeter/">Como submeter</a><a class="bt esc" href="politica/">Política e critérios</a></div>%s</section></div>' % (areas_h, lista) + js)
+    _fatos = "".join('<span>%s%s</span>' % (_SV(d), t) for d, t in [('<path d="M6 16.5l6.5 6.5L26 9.5"/>', "DOI permanente"), ('<path d="M6 16.5l6.5 6.5L26 9.5"/>', "Grátis para publicar e ler"), ('<path d="M6 16.5l6.5 6.5L26 9.5"/>', "Guardado no Zenodo, do CERN")])
+    corpo = ('</div>' + _REPO_CSS + '<div class="w"><section class="rp rpx">'
+             '<div class="rpx-top"><div><span class="rot">Repositório acadêmico</span><h1 class="nt-h">Trabalhos em <span>português</span></h1>'
+             '<p class="lead">Um lugar aberto para estudantes, professores e pesquisadores publicarem trabalhos sobre astronomia e física em português, com endereço permanente para citar.</p>'
+             '<div class="rpx-fatos">%s</div></div>'
+             '<aside class="rpx-cta"><span class="rot">Tem um trabalho na gaveta?</span><h2>Publique o seu TCC, aula ou tradução</h2>'
+             '<p>Leva poucos minutos: você envia o PDF pelo Zenodo e a gente modera. Depois ele ganha DOI e aparece aqui.</p>'
+             '<div class="bts"><a class="bt" href="submeter/">Como submeter</a><a class="bt esc" href="politica/">Política e critérios</a></div></aside></div>'
+             '<div class="rpx-sec"><span class="rot">Como funciona</span><h2 class="tit2">Do envio ao <span style="color:var(--rx)">DOI</span></h2><ol class="rpx-passos">%s</ol></div>'
+             '<div class="rpx-sec"><span class="rot">O que você pode publicar</span><h2 class="tit2">Quatro <span style="color:var(--rx)">áreas</span></h2><div class="rpx-areas">%s</div>'
+             '<div class="rpx-nota">%s<p><b>Importante:</b> a moderação confere escopo, formato e integridade, mas <b>não é revisão por pares</b>. O repositório não substitui uma revista científica: é uma vitrine com endereço permanente para trabalhos que ficariam na gaveta. Leia a <a href="politica/">política</a>.</p></div></div>'
+             '<div class="rpx-sec" id="trabalhos"><span class="rot">Acervo</span><h2 class="tit2">Trabalhos <span style="color:var(--rx)">publicados</span></h2>%s</div>'
+             '</section></div>' % (_fatos, passos_h, areas_h, _SV('<circle cx="16" cy="16" r="12.5"/><path d="M16 10v8M16 22.5v.01"/>'), lista) + js)
     _repo_escreve("repositorio/", "Repositório acadêmico · Estrela Negra",
                   "Trabalhos em português sobre ensino e divulgação de astronomia e física, TCCs, material didático e traduções comentadas, com DOI pelo Zenodo.", og_r, corpo, "../")
 
