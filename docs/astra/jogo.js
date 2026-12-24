@@ -878,11 +878,12 @@
     a.addEventListener("ended", function () { lyEstado(false); BV_T = setTimeout(bvFecha, 5000); });
     var pr = a.play(); if (pr && pr.catch) pr.catch(function () { lyEstado(false); if (auto) c.classList.add("bv-pede"); BV_T = setTimeout(bvFecha, 12000); });
   }
+  function CEL() { return !!(window.matchMedia && matchMedia("(max-width:760px)").matches); }
   function lyDiz(tipo, auto) {
     var pg = lyPg(); if (!pg) return; var tx = tipo === "c" ? COMENT[pg] : FALAS[pg], arq = "lyra_" + (tipo === "c" ? "c_" : "") + pg + ".m4a"; if (!tx) return;
     var old = document.querySelector(".bv"); if (old) old.remove();
     var mudo = lyraMuda();
-    document.body.insertAdjacentHTML("beforeend", '<aside class="bv' + (mudo ? " bv-mudo" : "") + '" role="status" aria-live="polite"><button type="button" class="bv-x" data-bvx aria-label="Fechar">×</button>'
+    document.body.insertAdjacentHTML("beforeend", '<aside class="bv' + (mudo ? " bv-mudo" : "") + (auto && CEL() ? " bv-so-voz" : "") + '" role="status" aria-live="polite"><button type="button" class="bv-x" data-bvx aria-label="Fechar">×</button>'
       + '<p class="bv-k"><b>Lyra</b> · ' + (tipo === "c" ? "comentário" : "Astrônoma da torre norte") + '</p><p class="bv-f">' + esc(tx) + "</p>"
       + '<div class="bv-ac"><button type="button" class="bv-play" data-bvplay data-arq="' + arq + '"><i></i><span>Ouvir de novo</span></button>'
       + '<button type="button" class="bv-som" data-bvmudo aria-pressed="' + mudo + '">' + (mudo ? "Ligar as vozes" : "Silenciar as vozes") + "</button></div></aside>");
@@ -1122,7 +1123,7 @@
     if (cxX) D2.push({ k: "Exercícios", h: esc("Tenta o fácil sem abrir a resposta. Travou? Volta no exemplo resolvido: ele usa a mesma ideia. Depois marca se acertou, que eu guardo para a sua revisão."), alvo: cxX });
     if (cxQ) D2.push({ k: "Teste rápido", h: esc("Lê todas as alternativas antes de marcar. A pegadinha costuma estar na que parece óbvia. " + p.f[0]), alvo: cxQ });
     var dock = document.createElement("div"); dock.className = "j-trip a-" + p.area;
-    dock.innerHTML = '<button type="button" class="j-trip-b" data-jdk aria-label="Dicas de ' + esc(p.n) + '"><span class="j-trip-fig" data-pose="fala">' + figuraViva(p, "", "p-fala") + '</span><span class="j-trip-t"><b>' + esc(p.n) + '</b><em>Dicas · <span class="j-dn">' + D2.length + '</span></em></span><i class="j-nova"></i></button>';
+    dock.innerHTML = '<button type="button" class="j-trip-b" data-jdk aria-label="Dicas de ' + esc(p.n) + '"><span class="j-trip-av"><img src="' + RT(p.id) + '" alt=""></span><span class="j-trip-fig" data-pose="fala">' + figuraViva(p, "", "p-fala") + '</span><span class="j-trip-t"><b>' + esc(p.n) + '</b><em>Dicas · <span class="j-dn">' + D2.length + '</span></em></span><i class="j-nova"></i></button>';
     var pop = document.createElement("div"); pop.className = "j-pop a-" + p.area; document.body.appendChild(pop);
     var pan = document.createElement("div"); pan.className = "j-dicas a-" + p.area; document.body.appendChild(pan);
     document.body.appendChild(dock);
@@ -1142,6 +1143,7 @@
     function fecha() { pan.classList.remove("on"); }
     function avisa(i, txt, tag) {
       if (pan.classList.contains("on")) return;
+      if (CEL()) { if (!txt) dock.classList.add("tem"); return; }  // 24/12: no celular o balão atrapalhava a leitura; a dica abre ao tocar no avatar
       var agora = Date.now(); if (agora - ultPop < 9000) return; ultPop = agora;
       pop.innerHTML = '<p class="jf-tag">' + esc(txt ? (tag || "Tripulante") : "Nova dica") + '</p><p>' + (txt ? esc(txt) : esc(D2[i].k)) + "</p>" + (txt ? "" : "<small>Toque para ler</small>");
       pop.setAttribute("data-i", txt ? "" : i); dock.classList.add("tem"); pop.classList.add("on"); posiciona(pop);

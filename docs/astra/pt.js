@@ -1885,7 +1885,7 @@
     var x = C[AC], ok = feita(AC, AI);
     document.body.insertAdjacentHTML("beforeend", '<div class="pt-fixa pt" id="pt-fixa"><div class="w"><div class="pt-fixa-in">'
       + (AI > 1 ? '<a class="fx-n" href="' + aulaUrl(AC, AI - 1) + '" title="' + esc(x.aulas[AI - 2][0]) + '">← <span>Anterior</span></a>' : "<span></span>")
-      + '<span class="fx-c"><button class="fx-foco" data-foco title="Pomodoro: 25 min de estudo sem distração"></button>' + (ok ? '<span class="bt feito">✓ Concluída</span>' : '<button class="bt" data-concluir>Concluir conteúdo · +' + LUZ_AULA + "</button>") + "</span>"
+      + '<span class="fx-c"><button class="fx-foco" data-foco title="Pomodoro: 25 min de estudo sem distração"></button>' + (ok ? '<span class="bt feito">✓ Concluída</span>' : '<button class="bt" data-concluir>Concluir<span class="fx-lg"> conteúdo</span> · +' + LUZ_AULA + "</button>") + "</span>"
       + (AI < x.aulas.length ? '<a class="fx-n prx" href="' + aulaUrl(AC, AI + 1) + '" title="' + esc(x.aulas[AI][0]) + '"><span>Próxima</span> →</a>' : "<span></span>") + "</div></div></div>");
     foco();
     var ult = 0;
