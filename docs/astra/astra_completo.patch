@@ -1,0 +1,577 @@
+diff --git a/plataforma_teste/app.css b/plataforma_teste/app.css
+index 7f8479c..4881b5a 100644
+--- a/plataforma_teste/app.css
++++ b/plataforma_teste/app.css
+@@ -400,3 +400,206 @@ html body.jogo .pt .jf2 .jf-palco{background:linear-gradient(180deg,rgba(9,7,16,
+   html:not(.ax-deitado) body.jogo .jf2 .jf-palco .jf-fig{flex:none;height:min(176cqh,300cqw)!important;margin:6cqh 0 0!important}
+   html:not(.ax-deitado) body.jogo .jf2 .jf-palco .jf-chao{display:none!important}
+ }
++
++/* ===== 24/12 · celular sem sobreposição =====
++   Na aula, tudo o que flutuava (barra de concluir, Lyra, tripulante, faixa da fase, meta do dia, convite do app)
++   passa a ter lugar próprio: a faixa da fase encosta no cabeçalho e a barra de ações encosta na navegação de baixo,
++   com a Lyra e o tripulante dentro dela. O balão automático de dicas não abre: a dica aparece ao tocar no avatar. */
++@media (max-width:760px){
++  html{--mb-nav:calc(65px + env(safe-area-inset-bottom));--mb-bar:56px}
++  /* balões automáticos */
++  html body .j-pop{display:none!important}
++  html body .bv.bv-so-voz{display:none!important}
++  /* faixa do Modo História: tira de ponta a ponta, colada no cabeçalho */
++  html body .pt .au-camp{position:sticky!important;top:54px!important;z-index:59!important;margin:0 -18px 14px!important;padding:8px 12px!important;border-radius:0!important;gap:10px!important;flex-wrap:nowrap!important;box-shadow:inset 4px 0 0 var(--c),0 10px 18px -14px rgba(9,6,20,.55)!important}
++  /* barra de ações da aula: sempre visível, inteira, logo acima da navegação */
++  html body .pt-fixa{bottom:var(--mb-nav)!important;transform:none!important;z-index:69!important}
++  html body .pt-fixa .w{max-width:none!important;padding:0!important;margin:0!important}
++  html body .pt-fixa .pt-fixa-in{display:flex!important;align-items:center;gap:6px!important;box-sizing:border-box;min-height:var(--mb-bar);margin:0!important;padding:8px 58px!important;border-radius:0!important;border-width:1px 0 0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
++  html body.jogo.tema-claro .pt-fixa-in{background:#E6E3F1!important}
++  html body.jogo:not(.tema-claro) .pt-fixa-in{background:#0E0B18!important}
++  html body:not(.jogo):not(.tema-escuro) .pt-fixa-in{background:#fff!important}
++  html body.tema-escuro:not(.jogo) .pt-fixa-in{background:#0E0E0E!important}
++  html body .pt-fixa .pt-fixa-in>span:empty{display:none}
++  html body .pt-fixa .fx-n{flex:none;display:grid;place-items:center;width:34px;height:40px;border-radius:12px;font-size:16px;line-height:1}
++  html body .pt-fixa .fx-n span{display:none!important}
++  html body .pt-fixa .fx-c{flex:1 1 auto;min-width:0;display:flex!important;align-items:center;gap:6px!important}
++  html body .pt-fixa .fx-foco{flex:none;display:grid;place-items:center;min-width:40px;height:40px;padding:0 8px!important;border-radius:12px!important;font-size:0!important;line-height:1}
++  html body .pt-fixa .fx-foco i{margin:0;font-size:17px}
++  html body .pt-fixa .fx-foco.on{font-size:12px!important}
++  html body .pt-fixa .fx-foco.on i{display:none}
++  html body .pt-fixa .fx-c .bt{flex:1 1 auto;min-width:0;display:block!important;height:40px!important;min-height:0!important;line-height:40px!important;padding:0 10px!important;margin:0!important;font-size:13.5px!important;text-align:center;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
++  html body .pt-fixa .fx-lg{display:none}
++  body[data-pg=aula]:has(.pt-fixa){padding-bottom:calc(var(--mb-nav) + var(--mb-bar) + 16px)!important}
++  html body:not(:has(.ly)) .pt-fixa .pt-fixa-in{padding-left:12px!important}
++  html body:not(:has(.j-trip)) .pt-fixa .pt-fixa-in{padding-right:12px!important}
++  /* Lyra e tripulante: retratos redondos nas pontas da barra de ações */
++  html body[data-pg=aula]:has(.pt-fixa) .ly{left:9px!important;right:auto!important;bottom:calc(var(--mb-nav) + 8px)!important;width:40px!important;height:40px!important;z-index:72!important;transform:none!important;opacity:1!important;pointer-events:auto!important;animation:none!important;box-shadow:0 0 0 2px rgba(135,98,243,.55)!important}
++  html body[data-pg=aula]:has(.pt-fixa) .ly .ly-dica{width:16px;height:16px;right:-5px;top:-5px;font-size:10px}
++  html body[data-pg=aula] .j-trip{right:9px!important;left:auto!important;opacity:1!important;pointer-events:auto!important;bottom:calc(var(--mb-nav) + 8px)!important;width:40px;height:40px;z-index:72!important;transform:none!important}
++  html body[data-pg=aula] .j-trip .j-trip-b{display:block;width:40px;height:40px;animation:none!important}
++  html body[data-pg=aula] .j-trip .j-trip-fig,html body[data-pg=aula] .j-trip .j-trip-t{display:none!important}
++  html body[data-pg=aula] .j-trip .j-trip-av{display:block;width:40px;height:40px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#3a2b66,#120d22);box-shadow:0 0 0 2px rgba(135,98,243,.55)}
++  html body[data-pg=aula] .j-trip .j-trip-av img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
++  html body[data-pg=aula] .j-trip .j-nova{top:-3px!important;left:auto!important;right:-3px!important;width:10px;height:10px}
++  html body[data-pg=aula] .j-trip.pula::after{display:none}
++  /* o que o aluno abre de propósito (dicas, fala da Lyra) sobe acima da barra, sem cobrir os botões */
++  html body[data-pg=aula] .j-dicas{left:10px!important;right:10px!important;width:auto!important;top:auto!important;bottom:calc(var(--mb-nav) + var(--mb-bar) + 10px)!important;max-height:min(52vh,calc(100dvh - 240px))!important;overflow:auto;border-radius:16px!important}
++  html body[data-pg=aula] .j-dicas:after{display:none!important}
++  html body[data-pg=aula]:has(.pt-fixa) .bv{left:10px!important;right:10px!important;max-width:none!important;bottom:calc(var(--mb-nav) + var(--mb-bar) + 10px)!important}
++  html body[data-pg=aula]:has(.pt-fixa) .bv::after{display:none}
++  /* avisos passageiros: acima da barra de ações, nunca em cima dela */
++  html body[data-pg=aula]:has(.pt-fixa) .vx-hud{bottom:calc(var(--mb-nav) + var(--mb-bar) + 10px)!important}
++  
++  html body[data-pg=aula]:has(.pt-fixa) .toast{bottom:calc(var(--mb-nav) + var(--mb-bar) + 10px)!important}
++  html body[data-pg=aula]:has(.pt-fixa) .ux-topo{display:none!important}
++}
++.j-trip-av{display:none}
++/* 24/12: a classe solta ".ok" (bolinha de 22 px) vazava para o passo concluído do índice "Neste conteúdo" e empilhava os itens */
++html body .au-toc>li.ok{display:block;width:auto;height:auto;border:0;border-radius:0}
++/* ===== 24/12 · celular, fora da aula: nada flutua em cima do conteúdo ===== */
++@media (max-width:760px){
++  /* Lyra: do canto de baixo (cobria o texto) para o cabeçalho, ao lado da música */
++  html body:not([data-pg=aula]):has(.pt-bnav) .ly,html body[data-pg=aula]:not(:has(.pt-fixa)):has(.pt-bnav) .ly{left:auto!important;right:calc(216px + env(safe-area-inset-right))!important;top:calc(8px + env(safe-area-inset-top))!important;bottom:auto!important;width:38px!important;height:38px!important;z-index:200!important;transform:none!important;opacity:1!important;pointer-events:auto!important;animation:none!important;box-shadow:0 0 0 2px rgba(135,98,243,.55)!important}
++  html body:has(.pt-bnav) .ly .ly-dica{width:16px;height:16px;right:-5px;top:-5px;font-size:10px}
++  html body:not([data-pg=aula]):has(.pt-bnav) .bv,html body[data-pg=aula]:not(:has(.pt-fixa)):has(.pt-bnav) .bv{left:10px!important;right:10px!important;top:calc(62px + env(safe-area-inset-top))!important;bottom:auto!important;max-width:none!important;border-radius:18px!important}
++  html body:has(.pt-bnav) .bv::after{display:none}
++  /* a música fica no cabeçalho o tempo todo (antes sumia e voltava ao rolar) */
++  html body.jogo.fl-some:has(.pt-bnav) .mus{transform:none!important;opacity:1!important;pointer-events:auto!important}
++  /* voltar ao topo: some no celular (o cabeçalho e a barra de baixo já estão sempre à mão) */
++  html body:has(.pt-bnav) .ux-topo{display:none!important}
++  /* convite do aplicativo: tira inteira colada na navegação, com espaço reservado no fim da página */
++  html body:has(.pt-bnav) .ax-conv{left:0!important;right:0!important;bottom:var(--mb-nav)!important;border-radius:0!important;box-shadow:0 -1px 0 rgba(201,181,255,.3)!important;padding:10px 12px!important}
++  html body[data-pg=aula]:has(.pt-fixa) .ax-conv{bottom:calc(var(--mb-nav) + var(--mb-bar))!important}
++  html body:has(.pt-bnav):has(.ax-conv){padding-bottom:calc(var(--mb-nav) + 86px)!important}
++  html body[data-pg=aula]:has(.pt-fixa):has(.ax-conv){padding-bottom:calc(var(--mb-nav) + var(--mb-bar) + 90px)!important}
++  /* cartão com o tripulante saindo por cima: reserva a altura da figura para não cobrir o texto de antes */
++  html body .pt .jb.jb-esq,html body .pt .jb.jb-destaque{margin-top:76px!important}
++}
++/* 24/12: no modo gamificado a linha "Só dos conteúdos que já estudei / Marcar todas" (.sq-bar) era pintada como barra de progresso de 8 px e cortava o texto */
++html body.jogo .pt .sq-p .sq-bar{height:auto!important;background:none!important;overflow:visible!important;border-radius:0!important;border-top:1px solid var(--w-fio)!important;border-bottom:1px solid var(--w-fio)!important}
++@media (max-width:390px){
++  html body .pt-fixa .pt-fixa-in{gap:4px!important;padding-left:54px!important;padding-right:54px!important}
++  html body .pt-fixa .fx-n{width:28px}
++  html body .pt-fixa .fx-c{gap:4px!important}
++  html body .pt-fixa .fx-c .bt{padding:0 4px!important;font-size:13px!important}
++}
++/* ===== 24/12 · diálogos ===== */
++/* boas-vindas da monitoria no tema claro: o painel ficava branco translúcido com o texto branco por cima */
++html body.jogo.tema-claro .pt-modal.j-falamod .pt-mcx:not(.cel){background:rgba(18,14,30,.96)!important;border-color:rgba(201,181,255,.28)!important}
++@media (max-width:760px){
++  /* diário de bordo: o botão de receber ficava preso por cima dos cartões; agora vem antes deles, sempre visível ao abrir */
++  html body .j-diaria .jd-pan{display:flex;flex-direction:column}
++  html body .j-diaria .jd-pan .j-bt{position:static!important;order:1;margin:6px 0 16px!important}
++  html body .j-diaria .jd-pan .jd-grade{order:2}
++  /* título do prêmio: sem os fios laterais, que quebravam o texto em duas linhas tortas */
++  html body .j-obt .jo-k{font-size:22px;padding:0 16px;text-wrap:balance}
++  html body .j-obt .jo-k::before,html body .j-obt .jo-k::after{display:none}
++}
++/* ===== 24/12 · A fase acontece no mapa: cenário do planeta no fundo e a atividade num pop-up (pt.js, cenaMonta) ===== */
++html.cn-html,html.cn-html body{overflow:hidden!important;height:100%!important;background:#14111D!important;padding:0!important}
++html body.cena{--cn-w:min(780px,calc(100vw - 20px));--cn-card:#1A1725;--cn-tx:#F1EDF9;--cn-mu:#ABA3C2;--cn-fio:rgba(201,181,255,.16);--cn-bt:rgba(201,181,255,.12)}
++html body.cena.tema-claro,html body.cena:not(.jogo){--cn-card:#FCFBFF;--cn-tx:#181128;--cn-mu:#6A6180;--cn-fio:#E7E1F3;--cn-bt:#F0EBFB}
++html body.cena :is(.topo,.j-tela,.ax-rail,.ax-gira,.ux-pular,.pt-nav,.pt-lado,.pt-topbar,.pt-trilha,.pt-nota,.pt-rod,.pt-bnav,.pt-fixa,.ux-topo,.j-abas,.en-lang,.j-ceu,.pt-ler,.ax-volta-h,.ax-conv,.aula-cab,.jr,.aula-acoes,.aula-nav,.au-pf,.arc-aula,.tr-card,.refs,.vx-hud,.vx-st,.vx-alvo,.vx-prox,.ax-volta,.pt-orion,.j-vx-barra){display:none!important}
++html body.cena :is(#conteudo,.pt-app2,.pt-main){display:block!important;position:static!important;transform:none!important;filter:none!important;contain:none!important;margin:0!important;padding:0!important;max-width:none!important;width:auto!important;animation:none!important}
++.cn-bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#14111D;pointer-events:none}
++.cn-bg img{position:absolute;left:0;top:0;max-width:none!important;transform-origin:0 0;opacity:1!important}
++.cn-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,11,26,.72) 0,rgba(15,11,26,.12) 130px,rgba(15,11,26,.18) 60%,rgba(15,11,26,.55))}
++.cn-hud{position:fixed;z-index:60;left:0;right:0;top:0;height:74px;display:flex;align-items:center;gap:12px;padding:0 14px;color:#fff;font-family:"Space Grotesk",system-ui,sans-serif}
++.cn-hud svg,.cn-pe svg,.cn-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
++html body.cena .cn-hud .cn-map{flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px 0 12px;border-radius:999px;background:rgba(18,14,30,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#fff!important;text-decoration:none!important;font-size:14px;font-weight:600}
++html body.cena .cn-hud .cn-map:hover{background:#2A2342}
++.cn-ft{min-width:0;display:grid;gap:1px;padding:5px 16px;border-radius:16px;background:rgba(18,14,30,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);line-height:1.2}
++.cn-ft :is(small,b,em){line-height:1.2!important;margin:0!important}
++.cn-ft small{font-size:11.5px;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.cn-ft b{font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.cn-pg{display:flex;align-items:center;gap:8px;min-width:0}.cn-pg i{flex:none;width:72px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}.cn-pg u{display:block;height:100%;border-radius:9px;background:var(--c);transition:width .5s}
++.cn-pg em{font-style:normal;font-size:12px;color:rgba(255,255,255,.86);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cn-pg.ok u{background:#E6C27A}.cn-pg.ok em{color:#E6C27A}
++/* o pop-up */
++html body.cena .pt-grid{position:fixed!important;z-index:50;left:calc(50% - var(--cn-w)/2)!important;width:var(--cn-w)!important;top:auto!important;bottom:auto!important;transform:translateY(-100%);top:calc(var(--cn-o,0px) + var(--cn-h,100vh) - 10px)!important;height:auto!important;max-height:calc(var(--cn-h,100vh) - 90px)!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column;align-items:stretch!important;gap:0!important;border-radius:24px;overflow:hidden;background:var(--cn-card);color:var(--cn-tx);box-shadow:0 30px 80px -20px rgba(6,3,16,.75),0 0 0 1px rgba(201,181,255,.22)}
++html:not(.pt-cache) body.cena .pt-grid{animation:cn-sobe .4s cubic-bezier(.2,.8,.2,1)}
++@keyframes cn-sobe{from{opacity:0;margin-top:34px}}
++html body.cena #pt{flex:1 1 auto;min-height:0;width:auto!important;max-width:none!important;margin:0!important;padding:18px 26px 26px!important;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
++html body.cena #pt>*{animation:none!important}
++.cn-cab{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding:16px 18px 12px 26px;border-bottom:1px solid var(--cn-fio)}
++.cn-cab:empty,.cn-pe:empty{display:none}
++.cn-tt small{display:block;font-size:12.5px;color:var(--cn-mu)}
++html body.cena .cn-cab h1{margin:0!important;padding:0!important;font:500 21px/1.2 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:-.01em;color:var(--cn-tx)!important;text-wrap:balance}
++html body.cena .cn-cab h1::after{display:none!important}
++.cn-x{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--cn-bt);color:var(--cn-tx)!important}
++html body.cena .cn-cab .au-passos{grid-column:1/-1;position:static!important;display:flex!important;gap:6px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible!important;width:auto!important}
++html body.cena .cn-cab .au-passos::before,html body.cena .cn-cab .au-passos::after{display:none!important}
++html body.cena .cn-cab .au-passos button{flex:1 1 0;min-width:0;display:block!important;height:auto!important;min-height:0!important;padding:10px 0 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--cn-mu)!important;text-align:left;position:relative;overflow:hidden}
++html body.cena .cn-cab .au-passos button::before{content:"";position:absolute;display:block!important;left:0;right:0;top:0;width:auto;height:5px;border-radius:9px;background:var(--cn-fio);opacity:1;transform:none}
++html body.cena .cn-cab .au-passos button.ok::before{background:color-mix(in srgb,#8762F3 45%,var(--cn-card))}
++html body.cena .cn-cab .au-passos button.on::before{background:#8762F3}
++html body.cena .cn-cab .au-passos button::after{display:none!important}
++html body.cena .cn-cab .au-passos :is(em,small){display:none!important}
++html body.cena .cn-cab .au-passos b{display:block;font-size:12px!important;font-weight:500!important;line-height:1.3;color:inherit!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++html body.cena .cn-cab .au-passos button.on{color:var(--cn-tx)!important}html body.cena .cn-cab .au-passos button.on b{font-weight:600!important}
++html body.cena #pt .materia{margin:0!important;padding:0!important;max-width:none!important}
++html body.cena #pt .au-p{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
++html body.cena #pt :is(.au-ph .vk,.au-exercicios .au-ph,.au-exercicios .box.exr>.rot,.exr-deg){display:none!important}
++html body.cena #pt .au-ph{margin:0 0 16px!important;padding:0 0 14px!important}
++html body.cena #pt .box.exr{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
++html body.cena #pt .cn-off{display:none!important}
++html body.cena #pt .exq{margin:0!important;border:0!important;padding:0!important;background:none!important;box-shadow:none!important;opacity:1!important;transform:none!important}
++html body.cena #pt .exq>p,html body.cena #pt .exq>div>p{font-size:18px!important;line-height:1.55!important}
++.cn-pts{margin:0 0 18px;color:var(--cn-mu);font:500 13.5px/1.3 "Space Grotesk",system-ui,sans-serif}.cn-pts p{margin:0 0 4px!important;font-size:13.5px!important;color:inherit!important}.cn-pts b{color:var(--cn-tx);font-weight:600}.cn-pts em{font-style:normal;margin-left:6px}
++.cn-pts div{display:flex;gap:4px}.cn-pts button{flex:1 1 0;min-width:0;height:24px;padding:0;border:0;background:none;cursor:pointer;position:relative}
++.cn-pts button::before{content:"";position:absolute;left:0;right:0;top:8px;height:8px;border-radius:9px;background:var(--cn-fio);box-shadow:inset 0 0 0 1px var(--cn-fio)}
++.cn-pts button.op::before{background:none}.cn-pts button.ok::before{background:#3DA97C}.cn-pts button.no::before{background:#E0A33E}.cn-pts button.on::before{outline:2px solid #8762F3;outline-offset:2px}
++html body.cena #pt .au-teste:not(.cn-rl) .mx-relampago{display:none!important}
++.cn-pe{flex:none;display:flex;align-items:stretch;gap:10px;padding:10px 18px;min-height:52px;box-sizing:content-box;border-top:1px solid var(--cn-fio);font-family:"Space Grotesk",system-ui,sans-serif}
++.cn-b{flex:none;width:52px;display:grid;place-items:center;border:0;border-radius:16px;background:var(--cn-bt);color:var(--cn-tx)!important;cursor:pointer}
++html body.cena .cn-pe .cn-go{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 16px 6px 18px;border:0;border-radius:16px;background:#7A54EA;color:#fff!important;text-align:left;text-decoration:none!important;cursor:pointer;font-family:inherit}
++html body.cena .cn-pe .cn-go:hover{background:#6B45DB}.cn-go span{min-width:0;display:block}.cn-go small{display:block;font-size:12px;line-height:1.25;opacity:.86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cn-go b{display:block;font-size:15.5px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++html body.cena .cn-pe .cn-go :is(small,b){color:inherit!important}
++html body.cena #pt .exq::before{display:none!important}
++html body.cena .cn-pe .cn-go.lin{background:var(--cn-bt);color:var(--cn-tx)!important}
++html body.cena .cn-pe .cn-go.ouro{background:#E6C27A;color:#181128!important}
++.cn-mais{flex:none;border:0;border-radius:16px;padding:0 14px;background:var(--cn-bt);color:var(--cn-tx);font:600 13.5px "Space Grotesk",system-ui,sans-serif;cursor:pointer}
++.cena :is(.cn-map,.cn-x,.cn-b,.cn-go,.cn-mais,.cn-pts button):focus-visible{outline:3px solid #B79CFF;outline-offset:2px}
++/* música no topo; Lyra e tripulante nas pontas do rodapé do pop-up */
++html body.cena .mus{position:fixed!important;top:16px!important;right:14px!important;left:auto!important;bottom:auto!important;height:42px!important;scale:1!important;opacity:1!important;transform:none!important;pointer-events:auto!important;z-index:61!important}
++html body.cena.cena-aula:has(.ly) .cn-pe{padding-left:66px;padding-right:66px}
++html body.cena .ly,html body.cena .j-trip{opacity:1!important;pointer-events:auto!important;transform:none!important;visibility:visible!important}
++html body.cena[data-pg] .ly{position:fixed!important;z-index:70!important;left:calc(50% - var(--cn-w)/2 + 12px)!important;right:auto!important;bottom:auto!important;top:calc(var(--cn-o,0px) + var(--cn-h,100vh) - 68px)!important;width:44px!important;height:44px!important}
++html body.cena[data-pg]:not(.cena-aula) .ly{left:auto!important;right:70px!important;top:10px!important}
++html body.cena[data-pg] .j-trip{position:fixed!important;z-index:70!important;right:calc(50% - var(--cn-w)/2 + 12px)!important;left:auto!important;bottom:auto!important;top:calc(var(--cn-o,0px) + var(--cn-h,100vh) - 68px)!important;width:44px!important;height:44px!important}
++html body.cena .j-trip :is(.j-trip-fig,.j-trip-t){display:none!important}
++html body.cena .j-trip .j-trip-b{animation:none!important;width:44px;height:44px}
++html body.cena .j-trip .j-trip-av{display:block;width:44px;height:44px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#3a2b66,#120d22);box-shadow:0 0 0 2px rgba(135,98,243,.55)}
++html body.cena .j-trip .j-trip-av img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
++html body.cena .j-trip .j-nova{top:-2px;left:auto;right:-2px}
++html body.cena .j-pop,html body.cena .bv.bv-so-voz{display:none!important}
++html body.cena.cena-aula :is(.j-dicas,.bv){position:fixed!important;z-index:80!important;top:auto!important;left:calc(50% - var(--cn-w)/2 + 10px)!important;right:auto!important;width:calc(var(--cn-w) - 20px)!important;max-width:none!important;box-sizing:border-box;bottom:92px!important;max-height:60vh;overflow:auto}
++html body.cena:not(.cena-aula) .bv{position:fixed!important;z-index:80!important;top:66px!important;right:14px!important;left:auto!important;bottom:auto!important;width:min(360px,calc(100vw - 28px))!important;max-width:none!important;box-sizing:border-box}
++/* Arcade dentro da fase: só os desafios da fase, sem a moldura da página */
++html body.cena-arcade #pt :is(.ax-top .ax-tot,.ax-mapa){display:none!important}
++@media (max-width:760px){
++  .cn-hud{height:60px;gap:8px;padding:0 10px}
++  html body.cena .cn-hud .cn-map{width:44px;padding:0;justify-content:center}.cn-hud .cn-map span{display:none}
++  .cn-ft{flex:1 1 auto;margin-right:60px;padding:5px 12px}.cn-ft b{font-size:14px}.cn-ft small{display:none}.cn-pg i{width:46px}
++  html body.cena:not(.cena-aula) .cn-ft{margin-right:112px}html body.cena:not(.cena-aula) .cn-pg i{display:none}
++  html body.cena .mus{top:9px!important;right:10px!important}html body.cena[data-pg]:not(.cena-aula) .ly{top:8px!important;right:62px!important}
++  html body.cena .pt-grid{border-radius:22px;max-height:calc(var(--cn-h,100vh) - 158px)!important}
++  html.cn-tec body.cena .pt-grid{max-height:calc(var(--cn-h,100vh) - 20px)!important}
++  .cn-cab{padding:12px 12px 10px 18px;gap:8px}html body.cena .cn-cab h1{font-size:18px!important}
++  html body.cena #pt{padding:14px 18px 20px!important}
++  html body.cena .cn-cab .au-passos button:not(.on) b{visibility:hidden}html body.cena .cn-cab .au-passos button.on{overflow:visible}html body.cena .cn-cab .au-passos button.on b{overflow:visible}
++  html body.cena .cn-cab .au-passos button:nth-last-child(-n+2).on{text-align:right;direction:rtl}
++  .cn-pe{gap:8px;padding:8px 12px}html body.cena.cena-aula:has(.ly) .cn-pe{padding-left:62px;padding-right:62px}.cn-b{width:44px}html body.cena .cn-pe .cn-go{padding:6px 10px 6px 14px}.cn-go b{font-size:14.5px}.cn-mais{padding:0 10px}
++}
++@media (prefers-reduced-motion:reduce){html body.cena .pt-grid{animation:none!important}}
++/* celular deitado: pouca altura, então a faixa do topo e o cabeçalho encolhem */
++@media (max-height:480px) and (min-width:560px){
++  .cn-hud{height:52px}html body.cena .cn-hud .cn-map{height:38px}.cn-ft{padding:4px 14px}.cn-ft small{display:none}.cn-ft b{font-size:13.5px}
++  html body.cena .mus{top:6px!important;height:38px!important}html body.cena[data-pg]:not(.cena-aula) .ly{top:5px!important}
++  html body.cena .pt-grid{max-height:calc(var(--cn-h,100vh) - 62px)!important;border-radius:18px}
++  .cn-cab{padding:8px 12px 8px 20px;gap:6px 10px}html body.cena .cn-cab h1{font-size:16px!important}.cn-tt{display:flex;align-items:baseline;gap:10px;min-width:0}.cn-tt small{flex:none}html body.cena .cn-cab h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cn-x{width:38px;height:38px}
++  html body.cena .cn-cab .au-passos b{display:none!important}html body.cena .cn-cab .au-passos button{padding:8px 0 0!important}
++  .cn-pe{padding-top:6px;padding-bottom:6px;min-height:44px}
++  html body.cena.cena-aula[data-pg] :is(.ly,.j-trip){top:calc(var(--cn-o,0px) + var(--cn-h,100vh) - 60px)!important}
++  html body.cena #pt{padding-top:12px!important;padding-bottom:14px!important}.cn-pts{margin-bottom:10px}
++}
+diff --git a/plataforma_teste/app.js b/plataforma_teste/app.js
+index e166c37..7cd7142 100644
+--- a/plataforma_teste/app.js
++++ b/plataforma_teste/app.js
+@@ -109,9 +109,15 @@
+       if (m === "qr") return Object.keys(o.resp || {}).length; if (m === "qa") { for (x in o.resp || {}) if (o.resp[x][1] > 0) n++; return n; }
+       (o.hist || []).forEach(function (h) { if (h.modo === "simulado" && h.n && (m === "sm" || h.ok / h.n >= 0.7)) n++; }); return n; } catch (e) { return null; }
+   }
++  function metaCena(v) {  // dentro da fase: a meta aparece no topo do cenário e, quando bate, toca a comemoração
++    if (!v || !v.met) return; var n = metaV(v.met), h = D.querySelector(".cn-hud .cn-pg"); if (n == null || !h) return; var q = Math.min(n, v.v);
++    h.querySelector("u").style.width = Math.round(100 * q / v.v) + "%"; h.querySelector("em").textContent = q >= v.v ? "Meta batida" : q + " de " + v.v + (v.met === "cv" ? " cards vistos" : v.met === "cd" ? " cards dominados" : v.met === "qr" ? " questões" : v.met === "qa" ? " acertos" : " simulados");
++    if (q >= v.v && !v.ja && !v.fez && window.PT_FASE_FESTA) { v.fez = 1; try { sessionStorage.setItem("pt_volta", JSON.stringify(v)); } catch (e) {} window.PT_FASE_FESTA(v); }
++  }
+   function voltaH() {
+     var v = null; try { v = JSON.parse(sessionStorage.getItem("pt_volta") || "null"); } catch (e) {}
+     if (PG === "jornada") { try { sessionStorage.removeItem("pt_volta"); } catch (e) {} return; }
++    if (B.classList.contains("cena")) return void metaCena(v);
+     if (!v || !v.url || ["arcade", "flashcards", "questoes", "exercicios", "aula"].indexOf(PG) < 0) return;
+     if (PG === "aula" && B.classList.contains("tem-camp")) { var pv = D.querySelector(".ax-volta-h"); if (pv) pv.remove(); return; }  // a aula da fase já tem a faixa da fase
+     // 23/12 (V62): meta da fase batida fora do mapa = fase concluída, com a volta ao mapa
+@@ -121,7 +127,7 @@
+     p.innerHTML = '<a href="' + v.url.replace(/"/g, "") + '">' + svg("volta") + "<span><small>Modo História · " + String(v.pl || "").replace(/</g, "") + "</small><b>Voltar à fase " + String(v.fase || "").replace(/</g, "") + "</b></span>" + (val != null && v.v ? "<em>" + Math.min(val, v.v) + "/" + v.v + "</em>" : "") + '</a><button type="button" aria-label="Dispensar">' + svg("x") + "</button>";
+     p.querySelector("button").onclick = function () { try { sessionStorage.removeItem("pt_volta"); } catch (e) {} p.remove(); };
+   }
+-  setTimeout(voltaH, 600); setInterval(function () { if (D.querySelector(".ax-volta-h")) voltaH(); }, 5000);
++  setTimeout(voltaH, 600); setInterval(function () { if (D.querySelector(".ax-volta-h") || B.classList.contains("cena")) voltaH(); }, 3000);
+   /* ---------- Início: roteiro de hoje (história + desafio do Arcade + missões) ---------- */
+   function roteiro() {
+     if (PG !== "inicio") return; var hero = D.querySelector("#pt .jf2"); if (!hero) return false;
+@@ -130,7 +136,7 @@
+     var ck = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', st = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
+     var feitos = (dia && dia.ok ? 1 : 0) + (mis && mis.ok >= mis.n ? 1 : 0);
+     var h = '<header><div><h2>Roteiro de hoje</h2><p>Três paradas curtas. Cada uma rende fótons e luz, e o dia conta para a sua sequência.</p></div></header><div class="ax-hj">'
+-      + '<a class="ax-hj-c h1" href="' + R + "jornada/" + (px && px.h ? "#" + px.h : "") + '"><span class="ax-hj-n">1</span><span class="ax-hj-t"><small>Modo História' + (px ? " · capítulo " + px.cap : "") + "</small><b>" + (px && px.t ? px.t : "Começar a história") + "</b><i>" + (px ? px.ok + " de " + px.tot + " fases vencidas" : "Lyra e a tripulação esperam na ponte") + "</i></span>" + st + "</a>"
++      + '<a class="ax-hj-c h1" href="' + R + "jornada/" + '"><span class="ax-hj-n">1</span><span class="ax-hj-t"><small>Modo História' + (px ? " · capítulo " + px.cap : "") + "</small><b>" + (px && px.t ? px.t : "Começar a história") + "</b><i>" + (px ? px.ok + " de " + px.tot + " fases vencidas" : "Lyra e a tripulação esperam na ponte") + "</i></span>" + st + "</a>"
+       + (dia ? '<a class="ax-hj-c h2' + (dia.ok ? " ok" : "") + '" href="' + R + "arcade/#" + dia.id + "/" + (dia.f + 1) + '"><span class="ax-hj-n">' + (dia.ok ? ck : 2) + '</span><span class="ax-hj-t"><small>Desafio do Arcade' + (dia.seq > 1 ? " · " + dia.seq + " dias seguidos" : "") + "</small><b>" + dia.n + " · fase " + (dia.f + 1) + "</b><i>" + (dia.ok ? "Vencido hoje. Amanhã vale mais." : "+" + dia.fot + " fótons e +" + dia.luz + " de luz") + "</i></span>" + st + "</a>" : "")
+       + (mis ? '<button type="button" class="ax-hj-c h3' + (mis.ok >= mis.n ? " ok" : "") + '" data-jmis><span class="ax-hj-n">' + (mis.ok >= mis.n ? ck : 3) + '</span><span class="ax-hj-t"><small>Missões do dia</small><b>' + mis.ok + " de " + mis.n + " concluídas</b><i>" + (mis.pend ? mis.pend + (mis.pend > 1 ? " recompensas" : " recompensa") + " para receber" : "Cada missão paga fótons; todas juntas abrem o baú") + '</i><span class="ax-hj-b"><u style="width:' + Math.round(100 * mis.ok / mis.n) + '%"></u></span></span>' + st + "</button>" : "")
+       + "</div>";
+diff --git a/plataforma_teste/arcade.js b/plataforma_teste/arcade.js
+index d157200..13a6204 100644
+--- a/plataforma_teste/arcade.js
++++ b/plataforma_teste/arcade.js
+@@ -745,7 +745,7 @@
+       if (fech && !vt.ja && !vt.fez) { vt.fez = 1; try { sessionStorage.setItem("pt_volta", JSON.stringify(vt)); } catch (e) {} setTimeout(function () { if (window.PT_FASE_FESTA) window.PT_FASE_FESTA(vt); }, 1500); }
+       fimEl.hidden = false;
+       fimEl.innerHTML = '<div class="ax-ok">' + estrelas(est) + "<div><b>" + (est === 3 ? "Fase perfeita" : "Fase concluída") + "</b><small>" + (r ? "+" + r.fot + " fótons · +" + r.nov * 5 + " de luz" : "Sem estrela nova desta vez: seu melhor continua " + (P2[j.id][f] || est) + ".") + "</small>" + (bd ? '<small class="ax-bd">Desafio do dia vencido: +' + bd.fot + " fótons e +" + bd.luz + " de luz" + (bd.seq > 1 ? " · " + bd.seq + " dias seguidos" : "") + "</small>" : "") + "</div>"
+-        + (est < 3 ? '<a class="ax-bt sec" href="#' + j.id + "/" + (f + 1) + '" data-again>Tentar 3 estrelas</a>' : "") + (vt && !fech ? '<a class="ax-bt sec" href="' + esc(vt.url) + '">Voltar à fase da história</a>' : "") + (fech ? '<a class="ax-bt" href="' + esc(vt.url) + '">Fase da história vencida · voltar ao mapa</a>' : prox ? '<a class="ax-bt" href="#' + j.id + "/" + (f + 2) + '">Próxima fase</a>' : f === 9 ? '<a class="ax-bt" href="#">Voltar ao Arcade</a>' : "") + "</div>";
++        + (est < 3 ? '<a class="ax-bt sec" href="#' + j.id + "/" + (f + 1) + '" data-again>Tentar 3 estrelas</a>' : "") + (vt && !fech ? '<a class="ax-bt sec" href="' + esc(vt.url) + '">Voltar à fase da história</a>' : "") + (fech ? '<a class="ax-bt" href="' + esc(vt.url) + '">Fase da história vencida · voltar ao mapa</a>' : prox && !(window.PT_CENA && PT_CENA() && vt && vt.j === j.id && f + 1 >= vt.p * 5 + 5) ? '<a class="ax-bt" href="#' + j.id + "/" + (f + 2) + '">Próxima fase</a>' : f === 9 ? '<a class="ax-bt" href="#">Voltar ao Arcade</a>' : "") + "</div>";
+       if (bd) try { document.dispatchEvent(new CustomEvent("pt:arcade", { detail: { jogo: j.id, fase: f, est: est, dia: 1 } })); } catch (e) {}
+       main.querySelectorAll(".ax-f").forEach(function (a, i) { var e = (P2[j.id] || {})[i] || 0; a.querySelector(".ax-st").outerHTML = estrelas(e); a.classList.toggle("feita", e > 0); if (faseAberta(P2, j, i) && a.classList.contains("fecha")) { a.classList.remove("fecha"); a.href = "#" + j.id + "/" + (i + 1); } });
+       main.querySelector(".ax-tot").textContent = "★ " + estrelasDe(P2, j.id) + "/30";
+diff --git a/plataforma_teste/jogo.js b/plataforma_teste/jogo.js
+index 333e8ac..29aeb4d 100644
+--- a/plataforma_teste/jogo.js
++++ b/plataforma_teste/jogo.js
+@@ -878,11 +878,12 @@
+     a.addEventListener("ended", function () { lyEstado(false); BV_T = setTimeout(bvFecha, 5000); });
+     var pr = a.play(); if (pr && pr.catch) pr.catch(function () { lyEstado(false); if (auto) c.classList.add("bv-pede"); BV_T = setTimeout(bvFecha, 12000); });
+   }
++  function CEL() { return !!((window.PT_CENA && PT_CENA()) || window.matchMedia && matchMedia("(max-width:760px)").matches); }
+   function lyDiz(tipo, auto) {
+     var pg = lyPg(); if (!pg) return; var tx = tipo === "c" ? COMENT[pg] : FALAS[pg], arq = "lyra_" + (tipo === "c" ? "c_" : "") + pg + ".m4a"; if (!tx) return;
+     var old = document.querySelector(".bv"); if (old) old.remove();
+     var mudo = lyraMuda();
+-    document.body.insertAdjacentHTML("beforeend", '<aside class="bv' + (mudo ? " bv-mudo" : "") + '" role="status" aria-live="polite"><button type="button" class="bv-x" data-bvx aria-label="Fechar">×</button>'
++    document.body.insertAdjacentHTML("beforeend", '<aside class="bv' + (mudo ? " bv-mudo" : "") + (auto && CEL() ? " bv-so-voz" : "") + '" role="status" aria-live="polite"><button type="button" class="bv-x" data-bvx aria-label="Fechar">×</button>'
+       + '<p class="bv-k"><b>Lyra</b> · ' + (tipo === "c" ? "comentário" : "Astrônoma da torre norte") + '</p><p class="bv-f">' + esc(tx) + "</p>"
+       + '<div class="bv-ac"><button type="button" class="bv-play" data-bvplay data-arq="' + arq + '"><i></i><span>Ouvir de novo</span></button>'
+       + '<button type="button" class="bv-som" data-bvmudo aria-pressed="' + mudo + '">' + (mudo ? "Ligar as vozes" : "Silenciar as vozes") + "</button></div></aside>");
+@@ -897,7 +898,7 @@
+   window.PT_LYRA = function () { lyraFala(PG, true); };
+   document.addEventListener("click", function (e) {
+     var t = e.target;
+-    if (t.closest("[data-ly]")) { var c0 = document.querySelector(".bv"); if (c0 && c0.classList.contains("bv-fala")) { BV_A.pause(); bvFecha(); return; } LY_N++; lyDiz(LY_N % 2 ? "c" : "f", false); var dc = document.querySelector(".ly-dica"); if (dc) dc.remove(); return; }
++    if (t.closest("[data-ly]")) { var c0 = document.querySelector(".bv"); if (c0 && c0.classList.contains("bv-so-voz") && c0.classList.contains("bv-fala")) { c0.classList.remove("bv-so-voz"); return; } if (c0 && c0.classList.contains("bv-fala")) { BV_A.pause(); bvFecha(); return; } LY_N++; lyDiz(LY_N % 2 ? "c" : "f", false); var dc = document.querySelector(".ly-dica"); if (dc) dc.remove(); return; }
+     var pl = t.closest("[data-bvplay]"); if (pl) { var c1 = document.querySelector(".bv"); if (c1 && c1.classList.contains("bv-fala")) BV_A.pause(); else bvToca(pl.getAttribute("data-arq"), false); return; }
+     var m = t.closest("[data-bvmudo]"); if (m) { var mu = !lyraMuda(); localStorage.setItem("pt_lyra_mudo", mu ? "1" : "0"); m.setAttribute("aria-pressed", mu); m.textContent = mu ? "Ligar as vozes" : "Silenciar as vozes"; if (mu && typeof vozPara === "function") vozPara(); var c2 = m.closest(".bv"); c2.classList.toggle("bv-mudo", mu); if (mu && BV_A) BV_A.pause(); return; }
+     if (t.closest("[data-bvx]")) bvFecha();
+@@ -1122,7 +1123,7 @@
+     if (cxX) D2.push({ k: "Exercícios", h: esc("Tenta o fácil sem abrir a resposta. Travou? Volta no exemplo resolvido: ele usa a mesma ideia. Depois marca se acertou, que eu guardo para a sua revisão."), alvo: cxX });
+     if (cxQ) D2.push({ k: "Teste rápido", h: esc("Lê todas as alternativas antes de marcar. A pegadinha costuma estar na que parece óbvia. " + p.f[0]), alvo: cxQ });
+     var dock = document.createElement("div"); dock.className = "j-trip a-" + p.area;
+-    dock.innerHTML = '<button type="button" class="j-trip-b" data-jdk aria-label="Dicas de ' + esc(p.n) + '"><span class="j-trip-fig" data-pose="fala">' + figuraViva(p, "", "p-fala") + '</span><span class="j-trip-t"><b>' + esc(p.n) + '</b><em>Dicas · <span class="j-dn">' + D2.length + '</span></em></span><i class="j-nova"></i></button>';
++    dock.innerHTML = '<button type="button" class="j-trip-b" data-jdk aria-label="Dicas de ' + esc(p.n) + '"><span class="j-trip-av"><img src="' + RT(p.id) + '" alt=""></span><span class="j-trip-fig" data-pose="fala">' + figuraViva(p, "", "p-fala") + '</span><span class="j-trip-t"><b>' + esc(p.n) + '</b><em>Dicas · <span class="j-dn">' + D2.length + '</span></em></span><i class="j-nova"></i></button>';
+     var pop = document.createElement("div"); pop.className = "j-pop a-" + p.area; document.body.appendChild(pop);
+     var pan = document.createElement("div"); pan.className = "j-dicas a-" + p.area; document.body.appendChild(pan);
+     document.body.appendChild(dock);
+@@ -1142,6 +1143,7 @@
+     function fecha() { pan.classList.remove("on"); }
+     function avisa(i, txt, tag) {
+       if (pan.classList.contains("on")) return;
++      if (CEL()) { if (!txt) dock.classList.add("tem"); return; }  // 24/12: no celular o balão atrapalhava a leitura; a dica abre ao tocar no avatar
+       var agora = Date.now(); if (agora - ultPop < 9000) return; ultPop = agora;
+       pop.innerHTML = '<p class="jf-tag">' + esc(txt ? (tag || "Tripulante") : "Nova dica") + '</p><p>' + (txt ? esc(txt) : esc(D2[i].k)) + "</p>" + (txt ? "" : "<small>Toque para ler</small>");
+       pop.setAttribute("data-i", txt ? "" : i); dock.classList.add("tem"); pop.classList.add("on"); posiciona(pop);
+@@ -1154,7 +1156,7 @@
+       if (e.target.closest("[data-jdx]")) fecha();
+       else if (e.target.closest("[data-jdp]")) abre(cur - 1);
+       else if (e.target.closest("[data-jdn]")) abre(cur + 1);
+-      else if (e.target.closest("[data-jdir]")) { var a = D2[cur].alvo; if (a) { scrollTo({ top: a.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); } if (innerWidth <= 900) fecha(); }
++      else if (e.target.closest("[data-jdir]")) { var a = D2[cur].alvo; if (a && !(window.PT_CENA_VAI && PT_CENA_VAI(a))) { scrollTo({ top: a.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); } if (innerWidth <= 900) fecha(); }
+     });
+     addEventListener("scroll", function () { if (pan.classList.contains("on")) posiciona(pan); if (pop.classList.contains("on")) posiciona(pop); }, { passive: true });
+     addEventListener("keydown", function (e) { if (e.key === "Escape") fecha(); });
+@@ -1569,6 +1571,7 @@
+     var st = est().ex.st; document.querySelectorAll("a.bl[href*='?b=']").forEach(function (a) { if (a.querySelector(".vx-mini")) return; var k = decodeURIComponent(a.getAttribute("href").split("?b=")[1] || ""), n = st[k] || 0; var alvo = a.querySelector(".dr-p"); if (alvo) alvo.insertAdjacentHTML("beforeend", '<span class="vx-mini" title="' + n + ' de 3 estrelas">' + stHtml(n) + "</span>"); });
+   }
+   function proximo(li) {  // botão para pular direto ao próximo exercício sem resposta
++    if (window.PT_CENA && PT_CENA()) return;  // no pop-up da fase, o botão de seguir fica no rodapé
+     if (li.querySelector(".vx-prox")) return; var L = [].slice.call(document.querySelectorAll(".exq")), i = L.indexOf(li), nx = null;
+     for (var a = 1; a < L.length; a++) { var c = L[(i + a) % L.length]; if (!c.hidden && !c.classList.contains("fez") && !c.classList.contains("errou") && c.offsetParent) { nx = c; break; } }
+     if (!nx) return; var fb = li.querySelector(".exa-fb"); if (!fb) return;
+diff --git a/plataforma_teste/jornada.js b/plataforma_teste/jornada.js
+index ef9b3c1..9091b42 100644
+--- a/plataforma_teste/jornada.js
++++ b/plataforma_teste/jornada.js
+@@ -410,6 +410,7 @@
+   function plsDe(cap) { return PLANETAS.filter(function (P) { return (P.cap || 1) === cap; }); }
+   function vb(P) { return " " + (P.vb || (P.cap === 2 ? "recuperada" : "recuperado")); }
+   function rec(P) { return esc(P.cr) + vb(P); }
++  function abs(u) { try { return new URL(u, location.href).href; } catch (e) { return u; } }  // a aula mora em outra pasta: o endereço vai completo
+   function mapaSrc(P) { return IMG + (P.cap > 1 && !P.mapa ? "galaxia2.webp" : "mapa-" + P.id + ".webp"); }
+   // progresso do Arcade (mesma fusão que o arcade.js faz: aparelho + conta)
+   function arcP() { var a = {}, b = {}, o = {}; try { a = JSON.parse(localStorage.getItem("pt_arc") || "{}") || {}; } catch (e) {} var G = window.PT_JG; try { if (G && G.pronto()) b = G.J().arc || {}; } catch (e) {}
+@@ -552,7 +553,6 @@
+       if (!cta && at >= 0) cta = '<a class="jp-cta" href="#' + P.id + "/" + (at + 1) + '"><small>' + (tot > 0 ? "Continuar a história" : "Começar o capítulo") + "</small><b>" + esc(P.n) + " · " + esc(P.cont[at].n) + "</b>" + seta + "</a>";
+       caps += '<a class="jc-c' + (g.ok === g.n ? " feito" : "") + '" href="#' + P.id + '" style="--c:' + P.cor + '"><span class="jc-im"><img' + (P.cap > 1 && !P.mapa ? ' class="prov"' : "") + ' src="' + mapaSrc(P) + '" alt="" loading="lazy" decoding="async">' + esfera(P, "jc-pl") + '</span><span class="jc-tx"><small>Planeta ' + (k + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</small><b>" + esc(P.n) + "</b><em>" + (g.ok === g.n ? rec(P) : esc(P.cr)) + (r[0] ? " · cenário " + esc(itemLoja(r[0]).n) : r[1] ? " · título “" + esc(itemLoja(r[1]).n) + "”" : "") + '</em><span class="jc-pe"><span class="jp-bar"><i style="width:' + (g.p * 100).toFixed(1) + '%"></i></span><i>' + g.ok + " de " + g.n + " fases</i></span></span></a>"; });
+     if (!cta) cta = '<a class="jp-cta" href="#' + PL[0].id + '"><small>Capítulo concluído</small><b>Rever os planetas</b>' + seta + "</a>";
+-    try { var mm = cta.match(/<b>(.*?)<\/b>/); localStorage.setItem("pt_jor_prox", JSON.stringify({ t: mm ? mm[1] : "", cap: CP.id, h: CP.h || "", ok: okT, tot: nT })); } catch (e) {}
+     var tabs = '<nav class="jg-caps" aria-label="Capítulos do Modo História">' + CAPS.map(function (c) { var ok = 0, n = 0; plsDe(c.id).forEach(function (P) { var g = planProg(P); ok += g.ok; n += g.n; }); return '<a href="#' + c.h + '"' + (c === CP ? ' class="on" aria-current="page"' : "") + "><span><small>" + c.k + "</small><b>" + esc(c.n) + "</b></span><i>" + ok + "/" + n + " fases</i></a>"; }).join("") + "</nav>";
+     main.innerHTML = '<section class="jg">' + tabs + '<div class="jg-tela">'
+       + '<header class="jg-cab"><div class="jg-tx"><p class="jg-k">Modo História · ' + CP.k + "</p><h1>" + esc(CP.n) + '</h1><p class="jg-d">' + CP.d + "</p></div>"
+@@ -586,7 +586,11 @@
+       if (rola && window.matchMedia("(max-width:860px)").matches) pain.scrollIntoView({ behavior: "smooth", block: "nearest" });
+     }
+     main.querySelectorAll(".jp-no").forEach(function (b) { b.onclick = function () { abrePainel(+b.getAttribute("data-ci"), true); }; });
+-    main.querySelector("[data-cont]").onclick = function () { abrePainel(prox, true); };
++    main.querySelector("[data-cont]").onclick = function () {  // 24/12: continua direto na atividade; na primeira vez, passa antes pela cena da fase
++      abrePainel(prox, false); var vai = function () { var b = main.querySelector(".jp-pain .jm-ac"); if (b) b.click(); };
++      if (atual < 0) return abrePainel(prox, true); if (est()["ab:" + P.id + ":" + prox]) return vai();
++      cena(P.cont[prox].ab, IMG + "ponte.webp", P.cont[prox].n, function () { marca("ab:" + P.id + ":" + prox); vai(); });
++    };
+     main.querySelectorAll(".jf-c").forEach(function (b) { b.onclick = function () { abrePainel(+b.getAttribute("data-fi"), false); pain.scrollIntoView({ behavior: "smooth", block: "center" }); }; });
+     main.querySelector("[data-intro]").onclick = function () { cena(P.intro, IMG + "ponte.webp", P.n); };
+     var bf = main.querySelector("[data-fim]"); if (bf) bf.onclick = function () { cena(P.fim, IMG + "ponte.webp", P.cr); };
+@@ -668,13 +672,24 @@
+       + (m.lista ? '<details class="jm-d" open><summary>' + m.lt + seta + '</summary><ol class="jp-au">' + m.lista + "</ol></details>" : "")
+       + '<p class="jm-ls"><button type="button" data-ab>' + (o["ab:" + P.id + ":" + ci] ? "Rever a cena da fase" : "Ver a cena da fase") + "</button>" + (jogo ? '<a href="' + R + "arcade/#" + jogo + '">Treinar no Arcade: ' + JOGO_N[jogo] + "</a>" : "") + "</p></div>";
+     el.querySelector(".jp-x").onclick = function () { el.className = "jp-pain"; el.innerHTML = ""; main.querySelectorAll(".jp-no.sel").forEach(function (x) { x.classList.remove("sel"); }); };
+-    el.querySelectorAll("[data-au]").forEach(function (x) { x.onclick = function () { try { sessionStorage.setItem("pt_camp", JSON.stringify({ c: c.c, pl: P.n, fase: c.n, k: ci + 1, n: P.cont.length, cor: P.cor, url: R + "jornada/#" + P.id + "/" + (ci + 1), aulas: p.aulas.map(function (y) { return y.i; }), nec: p.nec || null, ja: p.ok ? 1 : 0, prem: premio })); } catch (e) {} }; });
++    el.querySelectorAll("[data-au]").forEach(function (x) { x.onclick = function () { try { sessionStorage.setItem("pt_camp", JSON.stringify({ c: c.c, pl: P.n, fase: c.n, k: ci + 1, n: P.cont.length, cor: P.cor, url: abs(R + "jornada/#" + P.id + "/" + (ci + 1)), aulas: p.aulas.map(function (y) { return y.i; }), nec: p.nec || null, ja: p.ok ? 1 : 0, prem: premio, bg: abs(mapaSrc(P)), x: c.x, y: c.y })); } catch (e) {} }; });
+     el.querySelectorAll("[data-arc]").forEach(function (x) { x.onclick = function () { abreJogo(c.j); }; });
+     // V57: quem sai da fase para jogar, revisar ou fazer simulado ganha um atalho de volta
+-    el.querySelectorAll(".jm-ac,.jm-d a,.jm-ls a").forEach(function (x) { x.addEventListener("click", function () { try { sessionStorage.setItem("pt_volta", JSON.stringify({ url: R + "jornada/#" + P.id + "/" + (ci + 1), fase: c.n, pl: P.n, cor: P.cor, met: c.m || "", v: c.v || 0, j: c.j || "", p: c.p || 0, k: ci + 1, n: P.cont.length, ja: p.ok ? 1 : 0, prem: premio })); } catch (e) {} }); });
++    el.querySelectorAll(".jm-ac,.jm-d a,.jm-ls a").forEach(function (x) { x.addEventListener("click", function () { try { localStorage.setItem("pt_jor_ult", P.id + "/" + (ci + 1)); if (x.closest(".jm-ls")) sessionStorage.removeItem("pt_cena"); else sessionStorage.setItem("pt_cena", "1"); sessionStorage.setItem("pt_volta", JSON.stringify({ url: abs(R + "jornada/#" + P.id + "/" + (ci + 1)), fase: c.n, pl: P.n, cor: P.cor, met: c.m || "", v: c.v || 0, j: c.j || "", p: c.p || 0, k: ci + 1, n: P.cont.length, ja: p.ok ? 1 : 0, prem: premio, bg: abs(mapaSrc(P)), x: c.x, y: c.y })); } catch (e) {} }); });
+     el.querySelector("[data-ab]").onclick = function () { cena(c.ab, IMG + "ponte.webp", c.n, function () { marca("ab:" + P.id + ":" + ci); painel(main, P, ci, planProg(P), aberto); }); };
+   }
+-  function rota(main) {
++  // 24/12: "continuar de onde parou": a última fase aberta que ainda não foi vencida; senão, a próxima do mesmo planeta; senão, a primeira que falta na história
++  function retoma() {
++    var u = []; try { u = (localStorage.getItem("pt_jor_ult") || "").split("/"); } catch (e) {}
++    var U = PLANETAS.filter(function (P) { return P.id === u[0]; })[0], L = PLANETAS.slice(), r = null;
++    if (U && u[1]) { var cu = U.cont[+u[1] - 1]; if (cu && !prog(cu).ok) return { P: U, i: +u[1] - 1 }; L = [U].concat(plsDe(U.cap || 1), L); }
++    L.some(function (P) { return P.cont.some(function (c, i) { if (prog(c).ok) return false; r = { P: P, i: i }; return true; }); });
++    return r;
++  }
++  function guardaProx() { try { var r = retoma(), P = r ? r.P : PLANETAS[0], ok = 0, n = 0; plsDe(P.cap || 1).forEach(function (q) { var g = planProg(q); ok += g.ok; n += g.n; }); localStorage.setItem("pt_jor_prox", JSON.stringify({ t: r ? P.n + " · " + P.cont[r.i].n : "Rever os planetas", cap: P.cap || 1, h: "", ok: ok, tot: n })); } catch (e) {} }
++  function rota(main, ini) {
++    guardaProx();
++    if (ini && !location.hash && est().prologo) { var rt = retoma(); if (rt) { history.replaceState(null, "", "#" + rt.P.id + "/" + (rt.i + 1)); } }
+     var h = location.hash.replace(/^#/, "").split("/"), P = null;
+     for (var i = 0; i < PLANETAS.length; i++) if (PLANETAS[i].id === h[0]) P = PLANETAS[i];
+     window.scrollTo(0, 0);
+@@ -682,7 +697,8 @@
+   }
+   window.PT_JORNADA = function (main, raiz, api) {
+     R = raiz; A = api; IMG = R + "personagens/jornada/";
+-    rota(main); window.addEventListener("hashchange", function () { rota(main); });
++    try { sessionStorage.removeItem("pt_cena"); } catch (e) {}
++    rota(main, true); window.addEventListener("hashchange", function () { rota(main); });
+   };
+   window.PT_JORNADA_TESTE = { PLANETAS: PLANETAS, PROLOGO: PROLOGO, prog: function (ct) { return prog(ct); }, cena: function (f, bg, t, fim) { return cena(f, bg || IMG + "ponte.webp", t, fim); } };
+ })();
+diff --git a/plataforma_teste/pt.js b/plataforma_teste/pt.js
+index 85867d9..bc5c105 100644
+--- a/plataforma_teste/pt.js
++++ b/plataforma_teste/pt.js
+@@ -1366,6 +1366,7 @@
+     return { fx: fx, fa: fa, ok: !fx && !fa, p: tot ? (zx + lidas) / tot : 1 };
+   }
+   function campAula() {
++    if (CENA) return "";
+     var k = campK(); document.body.classList.toggle("tem-camp", !!k); if (!k) return "";
+     var ex = LS().exr || {}, pos = k.aulas.indexOf(AI), prox = null, e = campEst(k), SETA = '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', pts = k.aulas.map(function (i) { var a = C[AC].aulas[i - 1], n = a[6] || 0, f = 0; for (var j = 0; j < n; j++) if (ex[ka(AC, i) + "-" + j]) f++; var ok = feita(AC, i) && f === n; if (!ok && i !== AI && !prox && k.aulas.indexOf(i) > pos) prox = i; return '<a class="' + (i === AI ? "on " : "") + (ok ? "ok" : feita(AC, i) ? "mei" : "") + '" href="' + aulaUrl(AC, i) + '" title="' + esc(a[0]) + '"></a>'; }).join("");
+     var falta = e.ok ? "Fase concluída" : "Falta " + [e.fa ? "ler " + pl(e.fa, "aula") : "", e.fx ? pl(e.fx, "exercício") : ""].filter(Boolean).join(" e ");
+@@ -1373,7 +1374,7 @@
+       + (e.ok ? '<a class="au-cx ouro" href="' + esc(k.url) + '">' + (k.ja ? "Voltar ao mapa" : "Receber no mapa") + SETA + "</a>" : prox ? '<a class="au-cx" href="' + aulaUrl(AC, prox) + '">Próxima da fase' + SETA + "</a>" : '<a class="au-cx" href="' + esc(k.url) + '">Voltar à fase' + SETA + "</a>") + "</aside>";
+   }
+   function campChec() {
+-    var k = campK(); if (!k) return;
++    var k = campK(); if (!k) return; if (CENA) setTimeout(cenaHud, 0);
+     var as = document.querySelector(".au-camp"); if (as) { var t = document.createElement("div"); t.innerHTML = campAula(); if (t.firstChild) { t.firstChild.classList.add("bate"); as.replaceWith(t.firstChild); } }
+     if (!campEst(k).ok || k.ja || k.fez) return;
+     k.fez = 1; try { sessionStorage.setItem("pt_camp", JSON.stringify(k)); } catch (e) {}
+@@ -1396,7 +1397,103 @@
+     tm = setTimeout(function () { location.href = k.url; }, SEG * 1000);
+     try { ov.querySelector(".fv-bt").focus({ preventScroll: true }); } catch (e) {}
+   }
++  // 24/12: a fase acontece dentro do mapa. Quem vem do Modo História não cai mais numa página em branco: o cenário do planeta fica no fundo
++  // e a aula, os exercícios (um de cada vez), o Arcade, os flashcards e os simulados da fase abrem num pop-up por cima dele.
++  var CENA = null, CN_I = {}, CN_SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', CN_VOLTA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>';
++  function cenaLe() {
++    var on = null, v = null; try { on = sessionStorage.getItem("pt_cena"); v = JSON.parse(sessionStorage.getItem("pt_volta") || "null"); } catch (e) {}
++    if (on) { if (PG === "aula") { var k = campK(); if (k && k.bg) return k; } else if (v && v.bg && ["arcade", "flashcards", "questoes"].indexOf(PG) >= 0 && (PG === "arcade" ? location.hash.indexOf("#" + v.j) === 0 && v.j : v.met)) return v; }
++    try { sessionStorage.removeItem("pt_cena"); } catch (e) {} return null;
++  }
++  function cenaFundo() {  // o mapa do planeta, aproximado no lugar da fase
++    var im = document.querySelector(".cn-bg img"); if (!im || !CENA) return; var W = innerWidth, H = innerHeight, g = W >= 1180, r = 1920 / 1080, w, h, x, y;
++    if (W <= 760) { h = Math.max(440, Math.min(560, H * .64)); w = Math.max(W, h * r); h = w / r; x = Math.min(0, Math.max(W - w, W * .5 - w * CENA.x / 100)); y = 196 - h * CENA.y / 100; }  // no celular a construção da fase aparece acima do pop-up
++    else { w = Math.max(W, H * r) * (g ? 1.65 : 1.25); h = w / r; x = Math.min(0, Math.max(W - w, W * (g ? (CENA.x > 60 ? .85 : .15) : .5) - w * CENA.x / 100)); y = Math.min(0, Math.max(H - h, H * .55 - h * CENA.y / 100)); }
++    im.style.cssText = "width:" + w + "px;height:" + h + "px;transform:translate(" + x + "px," + y + "px)";
++  }
++  function cenaAltura() { var v = window.visualViewport; document.documentElement.style.setProperty("--cn-h", (v ? v.height : innerHeight) + "px"); document.documentElement.style.setProperty("--cn-o", (v ? v.offsetTop : 0) + "px"); document.documentElement.classList.toggle("cn-tec", !!v && v.height < screen.height * .62 && innerWidth < 760); }
++  function cenaMonta() {
++    CENA = cenaLe(); if (!CENA) return;
++    document.documentElement.classList.add("cn-html"); document.body.classList.add("cena", "cena-" + PG); document.body.style.setProperty("--c", CENA.cor || "#8762F3");
++    var f = document.createElement("div"); f.className = "cn-bg"; f.setAttribute("aria-hidden", "true"); f.innerHTML = '<img src="' + esc(CENA.bg) + '" alt="">'; document.body.insertBefore(f, document.body.firstChild);
++    var h = document.createElement("header"); h.className = "cn-hud"; document.body.insertBefore(h, f.nextSibling);
++    var grid = document.querySelector(".pt-grid"); if (PG === "aula" && grid) { var c = document.createElement("div"), p = document.createElement("footer"); c.className = "cn-cab"; p.className = "cn-pe"; grid.insertBefore(c, grid.firstChild); grid.appendChild(p); }
++    cenaHud(); cenaFundo(); cenaAltura();
++    addEventListener("resize", function () { cenaFundo(); cenaAltura(); }); if (window.visualViewport) { visualViewport.addEventListener("resize", cenaAltura); visualViewport.addEventListener("scroll", cenaAltura); }
++    var rola0 = window.scrollTo; window.scrollTo = function (x, y) { var t = x && typeof x === "object" ? x.top : y; if (!t) main.scrollTop = 0; return rola0.apply(window, arguments); };  // quem rola é o pop-up: "voltar ao topo" vale para ele
++    if (PG === "arcade") addEventListener("hashchange", function () { if (location.hash.indexOf("#" + CENA.j) !== 0) location.href = CENA.url; else cenaHud(); });
++    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !document.querySelector(".pt-modal,.fv,.j-dicas.on,.trx,.j-vis")) location.href = CENA.url; });
++    document.addEventListener("pt:ex", function (ev) { setTimeout(function () { cenaPe(); cenaRola(ev.target.querySelector && ev.target.querySelector(".exa-fb")); }, 60); });
++  }
++  window.PT_CENA = function () { return CENA; };
++  function cenaRola(el) { if (!el || !CENA) return; var a = el.getBoundingClientRect(), b = main.getBoundingClientRect(); if (a.bottom > b.bottom - 10 || a.top < b.top) main.scrollBy({ top: a.bottom > b.bottom - 10 ? Math.min(a.bottom - b.bottom + 18, a.top - b.top - 12) : a.top - b.top - 14, behavior: "smooth" }); }
++  window.PT_CENA_VAI = function (el) { if (!CENA) return false; if (el) main.scrollTo({ top: main.scrollTop + el.getBoundingClientRect().top - main.getBoundingClientRect().top - 14, behavior: "smooth" }); return true; };
++  function cenaHud() {
++    var h = document.querySelector(".cn-hud"); if (!h || !CENA) return; var k = CENA, p = 0, t = "", ok = false;
++    if (PG === "aula" && eu && ST) { var e = campEst(k); p = e.p; ok = e.ok; t = e.ok ? "Fase concluída" : "Falta " + [e.fa ? "ler " + pl(e.fa, "aula") : "", e.fx ? pl(e.fx, "exercício") : ""].filter(Boolean).join(" e "); }
++    else if (k.j) { var o = {}, n = 0; try { o = (JSON.parse(localStorage.getItem("pt_arc") || "{}") || {})[k.j] || {}; } catch (x) {} for (var i = k.p * 5; i < k.p * 5 + 5; i++) if (o[i] > 0) n++; p = n / 5; ok = n === 5; t = n + " de 5 desafios vencidos"; }
++    else if (k.v) { t = "Meta da fase: " + k.v; }
++    h.innerHTML = '<a class="cn-map" href="' + esc(k.url) + '">' + CN_VOLTA + "<span>Mapa</span></a>" + '<div class="cn-ft"><small>' + esc(k.pl) + " · fase " + k.k + " de " + k.n + "</small><b>" + esc(k.fase) + '</b><span class="cn-pg' + (ok ? " ok" : "") + '"><i><u style="width:' + Math.round(p * 100) + '%"></u></i><em>' + t + "</em></span></div>";
++  }
++  // o que vem depois nesta fase: ler o que falta; depois, os exercícios que a fase pede
++  function cenaProx() {
++    var k = CENA, i; if (!k || !k.aulas) return null; var ps = k.aulas.indexOf(AI), L = k.aulas.slice(ps + 1).concat(k.aulas.slice(0, ps));
++    for (i = 0; i < k.aulas.length; i++) if (!feita(AC, k.aulas[i]) && k.aulas[i] !== AI) return { i: k.aulas[i], h: aulaUrl(AC, k.aulas[i]), k: "Próxima aula" };
++    for (i = 0; i < L.length; i++) if (cenaPede(L[i]).length) return { i: L[i], h: aulaUrl(AC, L[i]) + "#exercicios", k: "Exercícios que faltam" };
++    return null;
++  }
++  function cenaNv(i) { var a = C[AC].aulas[i - 1]; return a[9] || (a[8] ? "f".repeat(a[8][0]) + "m".repeat(a[8][1]) + "d".repeat(a[8][2]) : ""); }
++  function cenaPede(i) {  // índices dos exercícios da aula i que ainda contam para vencer a fase
++    var k = CENA, ex = LS().exr || {}, F = [0, 0, 0], r = []; if (!k || !k.nec) return r;
++    k.aulas.forEach(function (a) { var nv = cenaNv(a), n = C[AC].aulas[a - 1][6] || 0; for (var j = 0; j < n; j++) if (ex[ka(AC, a) + "-" + j]) F[Math.max(0, "fmd".indexOf(nv.charAt(j)))]++; });
++    var nv = cenaNv(i), n = C[AC].aulas[i - 1][6] || 0; for (var j = 0; j < n; j++) { var l = Math.max(0, "fmd".indexOf(nv.charAt(j))); if (!ex[ka(AC, i) + "-" + j] && F[l] < k.nec[l]) r.push(j); }
++    return r;
++  }
++  function cenaPasso() { var b = document.querySelector("#au-passos button.on"); return b ? +b.getAttribute("data-passo") : -1; }
++  function cenaFeito(el) { return el.classList.contains("fez") || el.classList.contains("errou") || el.classList.contains("r"); }
++  function cenaLista() { var i = cenaPasso(), k = AU_L && AU_L[i] && AU_L[i][0], sec = document.querySelector('.au-p[data-p="' + i + '"]'); return sec && (k === "exercicios" || k === "teste") ? { k: k, sec: sec, L: [].slice.call(sec.querySelectorAll(k === "teste" ? ".qz-i" : ".exq")) } : null; }
++  function cenaUm(n) {  // mostra um exercício por vez
++    var o = cenaLista(); if (!o || !o.L.length) return; CN_I[o.k] = Math.max(0, Math.min(o.L.length - 1, n));
++    main.scrollTop = 0; cenaPe();
++  }
++  function cenaAula() {  // depois de desenhar a aula: cabeçalho do pop-up, passos e rodapé
++    if (!CENA) return; var cab = document.querySelector(".cn-cab"), a = C[AC].aulas[AI - 1], nv = document.getElementById("au-passos"); if (!cab) return;
++    cab.innerHTML = '<div class="cn-tt"><small>Aula ' + (CENA.aulas.indexOf(AI) + 1) + " de " + CENA.aulas.length + "</small><h1>" + esc(a[0]) + '</h1></div><a class="cn-x" href="' + esc(CENA.url) + '" aria-label="Fechar e voltar ao mapa"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a>';
++    if (nv) cab.appendChild(nv);
++    var vd = main.querySelector(".video"), te = main.querySelector(".au-teoria .au-ph"); if (vd && te) te.insertAdjacentElement("afterend", vd);
++    main.querySelectorAll(".au-exercicios,.au-teste").forEach(function (s) { if (!s.querySelector(".cn-pts")) (s.querySelector(".au-ph") || s).insertAdjacentHTML("afterend", '<nav class="cn-pts" aria-label="Questões"></nav>'); });
++    CN_I = {}; cenaHud(); cenaPe();
++  }
++  function cenaPe() {
++    var pe = document.querySelector(".cn-pe"); if (!pe || !CENA || !AU_L) return;
++    var i = cenaPasso(); if (i < 0) return; var o = cenaLista(), nx = AU_L[i + 1], pv = AU_L[i - 1], volta = pv ? '<button type="button" class="cn-b" data-passo="' + (i - 1) + '" aria-label="Voltar: ' + pv[1] + '">' + CN_VOLTA + "</button>" : '<a class="cn-b" href="' + esc(CENA.url) + '" aria-label="Voltar ao mapa">' + CN_VOLTA + "</a>", ac = "", px, extra = "";
++    var fim = feita(AC, AI), pede = cenaPede(AI);
++    function bt(at, k, t, cl) { return "<" + (at.indexOf("href") === 0 ? "a" : 'button type="button"') + ' class="cn-go ' + (cl || "") + '" ' + at + "><span><small>" + k + "</small><b>" + t + "</b></span>" + CN_SETA + "</" + (at.indexOf("href") === 0 ? "a" : "button") + ">"; }
++    if (o && o.L.length) {
++      var n = CN_I[o.k]; if (n == null) { n = 0; for (var q = 0; q < o.L.length; q++) if (!cenaFeito(o.L[q])) { n = q; break; } CN_I[o.k] = n; }
++      var ex = o.k === "exercicios", rl = o.sec.querySelector(".mx-relampago");
++      o.L.forEach(function (el, j) { el.classList.toggle("cn-off", j !== n); });
++      var pt = o.sec.querySelector(".cn-pts"), P = {}; pede.forEach(function (j) { P[j] = 1; });
++      var opc = ex && !cenaFeito(o.L[n]) && !P[+o.L[n].getAttribute("data-exi")];
++      if (pt) pt.innerHTML = "<p><b>" + (ex ? "Exercício " : "Questão ") + (n + 1) + "</b> de " + o.L.length + (opc ? " <em>opcional · vale estrelas</em>" : "") + "</p><div>" + o.L.map(function (el, j) { return '<button type="button" data-cn-i="' + j + '" class="' + (j === n ? "on " : "") + (el.classList.contains("fez") || (el.classList.contains("r") && !el.querySelector(".errada")) ? "ok" : cenaFeito(el) ? "no" : ex && P[+el.getAttribute("data-exi")] ? "" : ex ? "op" : "") + '" aria-label="' + (j + 1) + '"></button>'; }).join("") + "</div>";
++      if (rl) o.sec.classList.toggle("cn-rl", n === 0);
++      var pr = -1, fz = cenaFeito(o.L[n]); for (var z = 1; z <= o.L.length; z++) { if (!fz && n + z >= o.L.length) break; var jj = (n + z) % o.L.length; if (jj !== n && !cenaFeito(o.L[jj]) && (!ex || !pede.length || P[+o.L[jj].getAttribute("data-exi")])) { pr = jj; break; } }
++      var segue = ex && !pede.length;  // o que a fase pede desta aula já está feito
++      if (n > 0) volta = '<button type="button" class="cn-b" data-cn-i="' + (n - 1) + '" aria-label="Anterior">' + CN_VOLTA + "</button>";
++      if (pr >= 0 && !segue) ac = bt('data-cn-i="' + pr + '"', cenaFeito(o.L[n]) ? "Continuar" : "Deixar para depois", (ex ? "Exercício " : "Questão ") + (pr + 1), cenaFeito(o.L[n]) ? "" : "lin");
++      else if (segue && pr >= 0) extra = '<button type="button" class="cn-mais" data-cn-i="' + pr + '">★ Mais um</button>';
++      else if (!fz && !segue && nx) ac = bt('data-passo="' + (i + 1) + '"', "Deixar para depois", nx[1], "lin");
++    }
++    if (!ac && fim && ((px = cenaProx()))) { if (!nx || (o && o.k === "exercicios")) ac = bt('href="' + px.h + '"', px.k, esc(C[AC].aulas[px.i - 1][0])); }
++    if (!ac && fim && !px && (!nx || (o && o.k === "exercicios")) && campEst(CENA).ok) ac = bt('href="' + esc(CENA.url) + '"', "Fase concluída", "Voltar ao mapa", "ouro");
++    if (!ac && !nx && fim && pede.length) { var ie = -1; AU_L.forEach(function (x, j) { if (x[0] === "exercicios") ie = j; }); if (ie >= 0) ac = bt('data-passo="' + ie + '"', "Falta para a fase", pl(pede.length, "exercício")); }
++    if (!ac) ac = nx ? bt('data-passo="' + (i + 1) + '"', "Próximo", nx[1]) : fim ? bt('href="' + esc(CENA.url) + '"', "Aula concluída", "Voltar ao mapa") : bt("data-concluir", "Terminei esta aula", "Concluir · +" + LUZ_AULA + " de luz");
++    var h = volta + extra + ac; if (pe._h !== h) { pe._h = h; pe.innerHTML = h; }
++  }
++  document.addEventListener("click", function (ev) { if (!CENA || !ev.target.closest) return; var z = ev.target.closest("[data-cn-i]"); if (z) { ev.preventDefault(); return cenaUm(+z.getAttribute("data-cn-i")); } });
++  addEventListener("pageshow", function (ev) { if (ev.persisted) { if (CENA) try { sessionStorage.setItem("pt_cena", "1"); } catch (e) {} else try { sessionStorage.removeItem("pt_cena"); } catch (e) {} } });
+   function aula() {
++    if (CENA) { var cc = document.querySelector(".cn-cab"); if (cc) cc.innerHTML = ""; }
+     var x = C[AC], a = x && x.aulas[AI - 1];
+     if (!a) return erro("Conteúdo não encontrado");
+     var m = x.modulos[a[2]], ok = feita(AC, AI), marca = B.getAttribute("data-marca") || "", n = AI - m.ini + 1;
+@@ -1420,7 +1517,7 @@
+       + '<div class="lado-links"><a href="' + discUrl(AC, a[2]) + 'formulario/">Formulário e lista da disciplina <span>→</span></a><a href="' + R + 'glossario/">Fórmulas e conceitos <span>→</span></a><a href="' + R + 'disciplinas/">Todas as disciplinas <span>→</span></a><a href="' + discUrl(AC, a[2]) + '#livros">Livros desta área <span>→</span></a><a href="' + R + 'bibliografia/#b-' + AC + '">Bibliografia completa <span>→</span></a></div>';
+     sumario();
+     var fx = document.getElementById("pt-fixa"); if (fx) fx.remove();
+-    aulaExtras(); etapasAula();
++    aulaExtras(); etapasAula(); cenaAula();
+   }
+ 
+   // 19/12 (V20): a aula vira um caminho em passos (Teoria → Fórmulas → Exemplos → Exercícios → Teste), um de cada vez
+@@ -1494,7 +1591,7 @@
+     auToc(i); auProg();
+     var bo = document.querySelector("#au-passos button.on"), nvv = document.getElementById("au-passos"); if (bo && nvv && nvv.scrollWidth > nvv.clientWidth) nvv.scrollTo({ left: bo.offsetLeft - nvv.clientWidth / 2 + bo.clientWidth / 2, behavior: ini ? "auto" : "smooth" });
+     var sx = document.querySelector('.au-p[data-p="' + i + '"]'); if (sx) { var fl = auFala(k, sx); fl.k = AU_L[i][1]; fl.i = i; fl.ini = !!ini; window.PT_PASSO = fl; try { document.dispatchEvent(new CustomEvent("pt:passo", { detail: fl })); } catch (e) {} }
+-    if (!ini) { var nv = document.getElementById("au-passos"); scrollTo({ top: nv.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); }
++    if (CENA) { main.scrollTop = 0; delete CN_I[k]; cenaPe(); } else if (!ini) { var nv = document.getElementById("au-passos"); scrollTo({ top: nv.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); }
+     var sm = document.querySelector('.au-p[data-p="' + i + '"]'); if (sm) { montaSims(sm); if (window.EN_MISSAO) window.EN_MISSAO.monta(sm); }
+   }
+   function auProg() { var nv = document.getElementById("au-passos"); if (!nv || !AU_L) return; var d = AU_L.filter(function (p) { return auFeito(p[0]); }).length; nv.style.setProperty("--au", (100 * d / AU_L.length) + "%"); }
+@@ -1858,7 +1955,7 @@
+     var bt = document.querySelector(".pt-fixa [data-concluir]"), pronto = lido >= 80 && (!nq || qz >= nq);
+     if (bt) bt.classList.toggle("pulsa", pronto && !ok);
+   }
+-  function salvaAula(fn) { var o = LS(); o.aula = o.aula || {}; var k = aulaK(), st = o.aula[k] = o.aula[k] || {}; fn(st); salvaLS(o); progressoAula(); if (AU_L) document.querySelectorAll("#au-passos button").forEach(function (b) { b.classList.toggle("ok", auFeito(AU_L[+b.getAttribute("data-passo")][0])); }); auProg(); }
++  function salvaAula(fn) { var o = LS(); o.aula = o.aula || {}; var k = aulaK(), st = o.aula[k] = o.aula[k] || {}; fn(st); salvaLS(o); progressoAula(); if (AU_L) document.querySelectorAll("#au-passos button").forEach(function (b) { b.classList.toggle("ok", auFeito(AU_L[+b.getAttribute("data-passo")][0])); }); auProg(); if (CENA) setTimeout(function () { cenaPe(); cenaHud(); }, 40); }
+   function aulaExtras() {
+     var mat = main.querySelector(".materia"); if (!mat) return;
+     var o = LS(), st = ((o.aula || {})[aulaK()]) || {};
+@@ -1885,7 +1982,7 @@
+     var x = C[AC], ok = feita(AC, AI);
+     document.body.insertAdjacentHTML("beforeend", '<div class="pt-fixa pt" id="pt-fixa"><div class="w"><div class="pt-fixa-in">'
+       + (AI > 1 ? '<a class="fx-n" href="' + aulaUrl(AC, AI - 1) + '" title="' + esc(x.aulas[AI - 2][0]) + '">← <span>Anterior</span></a>' : "<span></span>")
+-      + '<span class="fx-c"><button class="fx-foco" data-foco title="Pomodoro: 25 min de estudo sem distração"></button>' + (ok ? '<span class="bt feito">✓ Concluída</span>' : '<button class="bt" data-concluir>Concluir conteúdo · +' + LUZ_AULA + "</button>") + "</span>"
++      + '<span class="fx-c"><button class="fx-foco" data-foco title="Pomodoro: 25 min de estudo sem distração"></button>' + (ok ? '<span class="bt feito">✓ Concluída</span>' : '<button class="bt" data-concluir>Concluir<span class="fx-lg"> conteúdo</span> · +' + LUZ_AULA + "</button>") + "</span>"
+       + (AI < x.aulas.length ? '<a class="fx-n prx" href="' + aulaUrl(AC, AI + 1) + '" title="' + esc(x.aulas[AI][0]) + '"><span>Próxima</span> →</a>' : "<span></span>") + "</div></div></div>");
+     foco();
+     var ult = 0;
+@@ -1917,10 +2014,11 @@
+   function celebra(c, i) {
+     var x = C[c], a = x.aulas[i - 1], m = x.modulos[a[2]], f = discFeitas(c, a[2]), prox = x.aulas[i] ? { i: i + 1, t: x.aulas[i][0] } : null, fim = f === m.n;
+     var md = document.createElement("div"); md.className = "pt-modal pt";
++    var pxC = CENA && cenaProx(); if (CENA && campEst(CENA).ok) return;  // fase vencida tem a própria comemoração
+     md.innerHTML = '<div class="pt-mcx cel a-' + c + '" role="dialog" aria-modal="true"><div class="cel-ceu">' + constDisc(c, a[2]) + '</div><span class="rot">Conteúdo concluído · +' + LUZ_AULA + ' de luz</span><h2>' + (fim ? "Disciplina <em>fechada</em>." : "Mais uma estrela <em>acesa</em>.") + "</h2>"
+       + "<p>" + esc(m.t) + ": " + f + " de " + m.n + " conteúdos. " + (noites() > 1 ? "Você está há " + pl(noites(), "noite") + " seguidas estudando." : "Volte amanhã para começar uma sequência.") + "</p>"
+-      + '<div class="pt-acoes">' + (fim ? '<a class="bt" href="' + R + "certificado/?d=" + m.slug + '">Ver o certificado</a>' : prox ? '<a class="bt" href="' + aulaUrl(c, prox.i) + '">Próximo conteúdo →</a>' : "")
+-      + '<a class="bt lin" href="' + R + "questoes/?aula=" + ka(c, i) + '">Fazer questões</a><button class="bt lin" data-fecha>Ficar aqui</button></div></div>';
++      + '<div class="pt-acoes">' + (CENA ? (cenaPede(i).length ? '<button class="bt" data-fecha>Fazer os exercícios que faltam</button>' : pxC ? '<a class="bt" href="' + pxC.h + '">Continuar a fase →</a>' : "") + '<a class="bt lin" href="' + esc(CENA.url) + '">Voltar ao mapa</a></div></div>' : (fim ? '<a class="bt" href="' + R + "certificado/?d=" + m.slug + '">Ver o certificado</a>' : prox ? '<a class="bt" href="' + aulaUrl(c, prox.i) + '">Próximo conteúdo →</a>' : "")
++      + '<a class="bt lin" href="' + R + "questoes/?aula=" + ka(c, i) + '">Fazer questões</a><button class="bt lin" data-fecha>Ficar aqui</button></div></div>');
+     document.body.appendChild(md); setTimeout(function () { md.classList.add("on"); }, 20);
+   }
+ 
+@@ -2594,6 +2692,7 @@
+     if (!b) return; ev.preventDefault(); ev.stopImmediatePropagation(); FILA = b; b.classList.add("pt-espera-fb");
+   }, true);
+   addEventListener("pagehide", snapGuarda);
++  try { cenaMonta(); } catch (e) { CENA = null; document.documentElement.classList.remove("cn-html"); document.body.classList.remove("cena"); console.warn("cena:", e); }
+   if (SNAP_ON) {
+     db = dbTarde([]);  // leituras feitas no desenho (ranking, pódio) esperam o Firestore de verdade
+     eu = { uid: SNAP.uid, email: SNAP.email, displayName: SNAP.nome, photoURL: SNAP.foto, emailVerified: SNAP.ver };

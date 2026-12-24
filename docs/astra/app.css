@@ -496,3 +496,110 @@ html body.jogo.tema-claro .pt-modal.j-falamod .pt-mcx:not(.cel){background:rgba(
   html body .j-obt .jo-k{font-size:22px;padding:0 16px;text-wrap:balance}
   html body .j-obt .jo-k::before,html body .j-obt .jo-k::after{display:none}
 }
+/* ===== 24/12 · A fase acontece no mapa: cenário do planeta no fundo e a atividade num pop-up (pt.js, cenaMonta) ===== */
+html.cn-html,html.cn-html body{overflow:hidden!important;height:100%!important;background:#14111D!important;padding:0!important}
+html body.cena{--cn-w:min(780px,calc(100vw - 20px));--cn-card:#1A1725;--cn-tx:#F1EDF9;--cn-mu:#ABA3C2;--cn-fio:rgba(201,181,255,.16);--cn-bt:rgba(201,181,255,.12)}
+html body.cena.tema-claro,html body.cena:not(.jogo){--cn-card:#FCFBFF;--cn-tx:#181128;--cn-mu:#6A6180;--cn-fio:#E7E1F3;--cn-bt:#F0EBFB}
+html body.cena :is(.topo,.j-tela,.ax-rail,.ax-gira,.ux-pular,.pt-nav,.pt-lado,.pt-topbar,.pt-trilha,.pt-nota,.pt-rod,.pt-bnav,.pt-fixa,.ux-topo,.j-abas,.en-lang,.j-ceu,.pt-ler,.ax-volta-h,.ax-conv,.aula-cab,.jr,.aula-acoes,.aula-nav,.au-pf,.arc-aula,.tr-card,.refs,.vx-hud,.vx-st,.vx-alvo,.vx-prox,.ax-volta,.pt-orion,.j-vx-barra){display:none!important}
+html body.cena :is(#conteudo,.pt-app2,.pt-main){display:block!important;position:static!important;transform:none!important;filter:none!important;contain:none!important;margin:0!important;padding:0!important;max-width:none!important;width:auto!important;animation:none!important}
+.cn-bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#14111D;pointer-events:none}
+.cn-bg img{position:absolute;left:0;top:0;max-width:none!important;transform-origin:0 0;opacity:1!important}
+.cn-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,11,26,.72) 0,rgba(15,11,26,.12) 130px,rgba(15,11,26,.18) 60%,rgba(15,11,26,.55))}
+.cn-hud{position:fixed;z-index:60;left:0;right:0;top:0;height:74px;display:flex;align-items:center;gap:12px;padding:0 14px;color:#fff;font-family:"Space Grotesk",system-ui,sans-serif}
+.cn-hud svg,.cn-pe svg,.cn-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html body.cena .cn-hud .cn-map{flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px 0 12px;border-radius:999px;background:rgba(18,14,30,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#fff!important;text-decoration:none!important;font-size:14px;font-weight:600}
+html body.cena .cn-hud .cn-map:hover{background:#2A2342}
+.cn-ft{min-width:0;display:grid;gap:1px;padding:5px 16px;border-radius:16px;background:rgba(18,14,30,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);line-height:1.2}
+.cn-ft :is(small,b,em){line-height:1.2!important;margin:0!important}
+.cn-ft small{font-size:11.5px;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn-ft b{font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn-pg{display:flex;align-items:center;gap:8px;min-width:0}.cn-pg i{flex:none;width:72px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}.cn-pg u{display:block;height:100%;border-radius:9px;background:var(--c);transition:width .5s}
+.cn-pg em{font-style:normal;font-size:12px;color:rgba(255,255,255,.86);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cn-pg.ok u{background:#E6C27A}.cn-pg.ok em{color:#E6C27A}
+/* o pop-up */
+html body.cena .pt-grid{position:fixed!important;z-index:50;left:calc(50% - var(--cn-w)/2)!important;width:var(--cn-w)!important;top:auto!important;bottom:auto!important;transform:translateY(-100%);top:calc(var(--cn-o,0px) + var(--cn-h,100vh) - 10px)!important;height:auto!important;max-height:calc(var(--cn-h,100vh) - 90px)!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column;align-items:stretch!important;gap:0!important;border-radius:24px;overflow:hidden;background:var(--cn-card);color:var(--cn-tx);box-shadow:0 30px 80px -20px rgba(6,3,16,.75),0 0 0 1px rgba(201,181,255,.22)}
+html:not(.pt-cache) body.cena .pt-grid{animation:cn-sobe .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes cn-sobe{from{opacity:0;margin-top:34px}}
+html body.cena #pt{flex:1 1 auto;min-height:0;width:auto!important;max-width:none!important;margin:0!important;padding:18px 26px 26px!important;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html body.cena #pt>*{animation:none!important}
+.cn-cab{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding:16px 18px 12px 26px;border-bottom:1px solid var(--cn-fio)}
+.cn-cab:empty,.cn-pe:empty{display:none}
+.cn-tt small{display:block;font-size:12.5px;color:var(--cn-mu)}
+html body.cena .cn-cab h1{margin:0!important;padding:0!important;font:500 21px/1.2 "Space Grotesk",system-ui,sans-serif!important;letter-spacing:-.01em;color:var(--cn-tx)!important;text-wrap:balance}
+html body.cena .cn-cab h1::after{display:none!important}
+.cn-x{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--cn-bt);color:var(--cn-tx)!important}
+html body.cena .cn-cab .au-passos{grid-column:1/-1;position:static!important;display:flex!important;gap:6px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible!important;width:auto!important}
+html body.cena .cn-cab .au-passos::before,html body.cena .cn-cab .au-passos::after{display:none!important}
+html body.cena .cn-cab .au-passos button{flex:1 1 0;min-width:0;display:block!important;height:auto!important;min-height:0!important;padding:10px 0 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--cn-mu)!important;text-align:left;position:relative;overflow:hidden}
+html body.cena .cn-cab .au-passos button::before{content:"";position:absolute;display:block!important;left:0;right:0;top:0;width:auto;height:5px;border-radius:9px;background:var(--cn-fio);opacity:1;transform:none}
+html body.cena .cn-cab .au-passos button.ok::before{background:color-mix(in srgb,#8762F3 45%,var(--cn-card))}
+html body.cena .cn-cab .au-passos button.on::before{background:#8762F3}
+html body.cena .cn-cab .au-passos button::after{display:none!important}
+html body.cena .cn-cab .au-passos :is(em,small){display:none!important}
+html body.cena .cn-cab .au-passos b{display:block;font-size:12px!important;font-weight:500!important;line-height:1.3;color:inherit!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.cena .cn-cab .au-passos button.on{color:var(--cn-tx)!important}html body.cena .cn-cab .au-passos button.on b{font-weight:600!important}
+html body.cena #pt .materia{margin:0!important;padding:0!important;max-width:none!important}
+html body.cena #pt .au-p{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+html body.cena #pt :is(.au-ph .vk,.au-exercicios .au-ph,.au-exercicios .box.exr>.rot,.exr-deg){display:none!important}
+html body.cena #pt .au-ph{margin:0 0 16px!important;padding:0 0 14px!important}
+html body.cena #pt .box.exr{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html body.cena #pt .cn-off{display:none!important}
+html body.cena #pt .exq{margin:0!important;border:0!important;padding:0!important;background:none!important;box-shadow:none!important;opacity:1!important;transform:none!important}
+html body.cena #pt .exq>p,html body.cena #pt .exq>div>p{font-size:18px!important;line-height:1.55!important}
+.cn-pts{margin:0 0 18px;color:var(--cn-mu);font:500 13.5px/1.3 "Space Grotesk",system-ui,sans-serif}.cn-pts p{margin:0 0 4px!important;font-size:13.5px!important;color:inherit!important}.cn-pts b{color:var(--cn-tx);font-weight:600}.cn-pts em{font-style:normal;margin-left:6px}
+.cn-pts div{display:flex;gap:4px}.cn-pts button{flex:1 1 0;min-width:0;height:24px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.cn-pts button::before{content:"";position:absolute;left:0;right:0;top:8px;height:8px;border-radius:9px;background:var(--cn-fio);box-shadow:inset 0 0 0 1px var(--cn-fio)}
+.cn-pts button.op::before{background:none}.cn-pts button.ok::before{background:#3DA97C}.cn-pts button.no::before{background:#E0A33E}.cn-pts button.on::before{outline:2px solid #8762F3;outline-offset:2px}
+html body.cena #pt .au-teste:not(.cn-rl) .mx-relampago{display:none!important}
+.cn-pe{flex:none;display:flex;align-items:stretch;gap:10px;padding:10px 18px;min-height:52px;box-sizing:content-box;border-top:1px solid var(--cn-fio);font-family:"Space Grotesk",system-ui,sans-serif}
+.cn-b{flex:none;width:52px;display:grid;place-items:center;border:0;border-radius:16px;background:var(--cn-bt);color:var(--cn-tx)!important;cursor:pointer}
+html body.cena .cn-pe .cn-go{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 16px 6px 18px;border:0;border-radius:16px;background:#7A54EA;color:#fff!important;text-align:left;text-decoration:none!important;cursor:pointer;font-family:inherit}
+html body.cena .cn-pe .cn-go:hover{background:#6B45DB}.cn-go span{min-width:0;display:block}.cn-go small{display:block;font-size:12px;line-height:1.25;opacity:.86;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cn-go b{display:block;font-size:15.5px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.cena .cn-pe .cn-go :is(small,b){color:inherit!important}
+html body.cena #pt .exq::before{display:none!important}
+html body.cena .cn-pe .cn-go.lin{background:var(--cn-bt);color:var(--cn-tx)!important}
+html body.cena .cn-pe .cn-go.ouro{background:#E6C27A;color:#181128!important}
+.cn-mais{flex:none;border:0;border-radius:16px;padding:0 14px;background:var(--cn-bt);color:var(--cn-tx);font:600 13.5px "Space Grotesk",system-ui,sans-serif;cursor:pointer}
+.cena :is(.cn-map,.cn-x,.cn-b,.cn-go,.cn-mais,.cn-pts button):focus-visible{outline:3px solid #B79CFF;outline-offset:2px}
+/* música no topo; Lyra e tripulante nas pontas do rodapé do pop-up */
+html body.cena .mus{position:fixed!important;top:16px!important;right:14px!important;left:auto!important;bottom:auto!important;height:42px!important;scale:1!important;opacity:1!important;transform:none!important;pointer-events:auto!important;z-index:61!important}
+html body.cena.cena-aula:has(.ly) .cn-pe{padding-left:66px;padding-right:66px}
+html body.cena .ly,html body.cena .j-trip{opacity:1!important;pointer-events:auto!important;transform:none!important;visibility:visible!important}
+html body.cena[data-pg] .ly{position:fixed!important;z-index:70!important;left:calc(50% - var(--cn-w)/2 + 12px)!important;right:auto!important;bottom:auto!important;top:calc(var(--cn-o,0px) + var(--cn-h,100vh) - 68px)!important;width:44px!important;height:44px!important}
+html body.cena[data-pg]:not(.cena-aula) .ly{left:auto!important;right:70px!important;top:10px!important}
+html body.cena[data-pg] .j-trip{position:fixed!important;z-index:70!important;right:calc(50% - var(--cn-w)/2 + 12px)!important;left:auto!important;bottom:auto!important;top:calc(var(--cn-o,0px) + var(--cn-h,100vh) - 68px)!important;width:44px!important;height:44px!important}
+html body.cena .j-trip :is(.j-trip-fig,.j-trip-t){display:none!important}
+html body.cena .j-trip .j-trip-b{animation:none!important;width:44px;height:44px}
+html body.cena .j-trip .j-trip-av{display:block;width:44px;height:44px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#3a2b66,#120d22);box-shadow:0 0 0 2px rgba(135,98,243,.55)}
+html body.cena .j-trip .j-trip-av img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+html body.cena .j-trip .j-nova{top:-2px;left:auto;right:-2px}
+html body.cena .j-pop,html body.cena .bv.bv-so-voz{display:none!important}
+html body.cena.cena-aula :is(.j-dicas,.bv){position:fixed!important;z-index:80!important;top:auto!important;left:calc(50% - var(--cn-w)/2 + 10px)!important;right:auto!important;width:calc(var(--cn-w) - 20px)!important;max-width:none!important;box-sizing:border-box;bottom:92px!important;max-height:60vh;overflow:auto}
+html body.cena:not(.cena-aula) .bv{position:fixed!important;z-index:80!important;top:66px!important;right:14px!important;left:auto!important;bottom:auto!important;width:min(360px,calc(100vw - 28px))!important;max-width:none!important;box-sizing:border-box}
+/* Arcade dentro da fase: só os desafios da fase, sem a moldura da página */
+html body.cena-arcade #pt :is(.ax-top .ax-tot,.ax-mapa){display:none!important}
+@media (max-width:760px){
+  .cn-hud{height:60px;gap:8px;padding:0 10px}
+  html body.cena .cn-hud .cn-map{width:44px;padding:0;justify-content:center}.cn-hud .cn-map span{display:none}
+  .cn-ft{flex:1 1 auto;margin-right:60px;padding:5px 12px}.cn-ft b{font-size:14px}.cn-ft small{display:none}.cn-pg i{width:46px}
+  html body.cena:not(.cena-aula) .cn-ft{margin-right:112px}html body.cena:not(.cena-aula) .cn-pg i{display:none}
+  html body.cena .mus{top:9px!important;right:10px!important}html body.cena[data-pg]:not(.cena-aula) .ly{top:8px!important;right:62px!important}
+  html body.cena .pt-grid{border-radius:22px;max-height:calc(var(--cn-h,100vh) - 158px)!important}
+  html.cn-tec body.cena .pt-grid{max-height:calc(var(--cn-h,100vh) - 20px)!important}
+  .cn-cab{padding:12px 12px 10px 18px;gap:8px}html body.cena .cn-cab h1{font-size:18px!important}
+  html body.cena #pt{padding:14px 18px 20px!important}
+  html body.cena .cn-cab .au-passos button:not(.on) b{visibility:hidden}html body.cena .cn-cab .au-passos button.on{overflow:visible}html body.cena .cn-cab .au-passos button.on b{overflow:visible}
+  html body.cena .cn-cab .au-passos button:nth-last-child(-n+2).on{text-align:right;direction:rtl}
+  .cn-pe{gap:8px;padding:8px 12px}html body.cena.cena-aula:has(.ly) .cn-pe{padding-left:62px;padding-right:62px}.cn-b{width:44px}html body.cena .cn-pe .cn-go{padding:6px 10px 6px 14px}.cn-go b{font-size:14.5px}.cn-mais{padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){html body.cena .pt-grid{animation:none!important}}
+/* celular deitado: pouca altura, então a faixa do topo e o cabeçalho encolhem */
+@media (max-height:480px) and (min-width:560px){
+  .cn-hud{height:52px}html body.cena .cn-hud .cn-map{height:38px}.cn-ft{padding:4px 14px}.cn-ft small{display:none}.cn-ft b{font-size:13.5px}
+  html body.cena .mus{top:6px!important;height:38px!important}html body.cena[data-pg]:not(.cena-aula) .ly{top:5px!important}
+  html body.cena .pt-grid{max-height:calc(var(--cn-h,100vh) - 62px)!important;border-radius:18px}
+  .cn-cab{padding:8px 12px 8px 20px;gap:6px 10px}html body.cena .cn-cab h1{font-size:16px!important}.cn-tt{display:flex;align-items:baseline;gap:10px;min-width:0}.cn-tt small{flex:none}html body.cena .cn-cab h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cn-x{width:38px;height:38px}
+  html body.cena .cn-cab .au-passos b{display:none!important}html body.cena .cn-cab .au-passos button{padding:8px 0 0!important}
+  .cn-pe{padding-top:6px;padding-bottom:6px;min-height:44px}
+  html body.cena.cena-aula[data-pg] :is(.ly,.j-trip){top:calc(var(--cn-o,0px) + var(--cn-h,100vh) - 60px)!important}
+  html body.cena #pt{padding-top:12px!important;padding-bottom:14px!important}.cn-pts{margin-bottom:10px}
+}

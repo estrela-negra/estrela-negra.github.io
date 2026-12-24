@@ -109,9 +109,15 @@
       if (m === "qr") return Object.keys(o.resp || {}).length; if (m === "qa") { for (x in o.resp || {}) if (o.resp[x][1] > 0) n++; return n; }
       (o.hist || []).forEach(function (h) { if (h.modo === "simulado" && h.n && (m === "sm" || h.ok / h.n >= 0.7)) n++; }); return n; } catch (e) { return null; }
   }
+  function metaCena(v) {  // dentro da fase: a meta aparece no topo do cenário e, quando bate, toca a comemoração
+    if (!v || !v.met) return; var n = metaV(v.met), h = D.querySelector(".cn-hud .cn-pg"); if (n == null || !h) return; var q = Math.min(n, v.v);
+    h.querySelector("u").style.width = Math.round(100 * q / v.v) + "%"; h.querySelector("em").textContent = q >= v.v ? "Meta batida" : q + " de " + v.v + (v.met === "cv" ? " cards vistos" : v.met === "cd" ? " cards dominados" : v.met === "qr" ? " questões" : v.met === "qa" ? " acertos" : " simulados");
+    if (q >= v.v && !v.ja && !v.fez && window.PT_FASE_FESTA) { v.fez = 1; try { sessionStorage.setItem("pt_volta", JSON.stringify(v)); } catch (e) {} window.PT_FASE_FESTA(v); }
+  }
   function voltaH() {
     var v = null; try { v = JSON.parse(sessionStorage.getItem("pt_volta") || "null"); } catch (e) {}
     if (PG === "jornada") { try { sessionStorage.removeItem("pt_volta"); } catch (e) {} return; }
+    if (B.classList.contains("cena")) return void metaCena(v);
     if (!v || !v.url || ["arcade", "flashcards", "questoes", "exercicios", "aula"].indexOf(PG) < 0) return;
     if (PG === "aula" && B.classList.contains("tem-camp")) { var pv = D.querySelector(".ax-volta-h"); if (pv) pv.remove(); return; }  // a aula da fase já tem a faixa da fase
     // 23/12 (V62): meta da fase batida fora do mapa = fase concluída, com a volta ao mapa
@@ -121,7 +127,7 @@
     p.innerHTML = '<a href="' + v.url.replace(/"/g, "") + '">' + svg("volta") + "<span><small>Modo História · " + String(v.pl || "").replace(/</g, "") + "</small><b>Voltar à fase " + String(v.fase || "").replace(/</g, "") + "</b></span>" + (val != null && v.v ? "<em>" + Math.min(val, v.v) + "/" + v.v + "</em>" : "") + '</a><button type="button" aria-label="Dispensar">' + svg("x") + "</button>";
     p.querySelector("button").onclick = function () { try { sessionStorage.removeItem("pt_volta"); } catch (e) {} p.remove(); };
   }
-  setTimeout(voltaH, 600); setInterval(function () { if (D.querySelector(".ax-volta-h")) voltaH(); }, 5000);
+  setTimeout(voltaH, 600); setInterval(function () { if (D.querySelector(".ax-volta-h") || B.classList.contains("cena")) voltaH(); }, 3000);
   /* ---------- Início: roteiro de hoje (história + desafio do Arcade + missões) ---------- */
   function roteiro() {
     if (PG !== "inicio") return; var hero = D.querySelector("#pt .jf2"); if (!hero) return false;
@@ -130,7 +136,7 @@
     var ck = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', st = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
     var feitos = (dia && dia.ok ? 1 : 0) + (mis && mis.ok >= mis.n ? 1 : 0);
     var h = '<header><div><h2>Roteiro de hoje</h2><p>Três paradas curtas. Cada uma rende fótons e luz, e o dia conta para a sua sequência.</p></div></header><div class="ax-hj">'
-      + '<a class="ax-hj-c h1" href="' + R + "jornada/" + (px && px.h ? "#" + px.h : "") + '"><span class="ax-hj-n">1</span><span class="ax-hj-t"><small>Modo História' + (px ? " · capítulo " + px.cap : "") + "</small><b>" + (px && px.t ? px.t : "Começar a história") + "</b><i>" + (px ? px.ok + " de " + px.tot + " fases vencidas" : "Lyra e a tripulação esperam na ponte") + "</i></span>" + st + "</a>"
+      + '<a class="ax-hj-c h1" href="' + R + "jornada/" + '"><span class="ax-hj-n">1</span><span class="ax-hj-t"><small>Modo História' + (px ? " · capítulo " + px.cap : "") + "</small><b>" + (px && px.t ? px.t : "Começar a história") + "</b><i>" + (px ? px.ok + " de " + px.tot + " fases vencidas" : "Lyra e a tripulação esperam na ponte") + "</i></span>" + st + "</a>"
       + (dia ? '<a class="ax-hj-c h2' + (dia.ok ? " ok" : "") + '" href="' + R + "arcade/#" + dia.id + "/" + (dia.f + 1) + '"><span class="ax-hj-n">' + (dia.ok ? ck : 2) + '</span><span class="ax-hj-t"><small>Desafio do Arcade' + (dia.seq > 1 ? " · " + dia.seq + " dias seguidos" : "") + "</small><b>" + dia.n + " · fase " + (dia.f + 1) + "</b><i>" + (dia.ok ? "Vencido hoje. Amanhã vale mais." : "+" + dia.fot + " fótons e +" + dia.luz + " de luz") + "</i></span>" + st + "</a>" : "")
       + (mis ? '<button type="button" class="ax-hj-c h3' + (mis.ok >= mis.n ? " ok" : "") + '" data-jmis><span class="ax-hj-n">' + (mis.ok >= mis.n ? ck : 3) + '</span><span class="ax-hj-t"><small>Missões do dia</small><b>' + mis.ok + " de " + mis.n + " concluídas</b><i>" + (mis.pend ? mis.pend + (mis.pend > 1 ? " recompensas" : " recompensa") + " para receber" : "Cada missão paga fótons; todas juntas abrem o baú") + '</i><span class="ax-hj-b"><u style="width:' + Math.round(100 * mis.ok / mis.n) + '%"></u></span></span>' + st + "</button>" : "")
       + "</div>";
