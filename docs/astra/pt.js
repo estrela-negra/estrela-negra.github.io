@@ -1366,6 +1366,7 @@
     return { fx: fx, fa: fa, ok: !fx && !fa, p: tot ? (zx + lidas) / tot : 1 };
   }
   function campAula() {
+    if (CENA) return "";
     var k = campK(); document.body.classList.toggle("tem-camp", !!k); if (!k) return "";
     var ex = LS().exr || {}, pos = k.aulas.indexOf(AI), prox = null, e = campEst(k), SETA = '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', pts = k.aulas.map(function (i) { var a = C[AC].aulas[i - 1], n = a[6] || 0, f = 0; for (var j = 0; j < n; j++) if (ex[ka(AC, i) + "-" + j]) f++; var ok = feita(AC, i) && f === n; if (!ok && i !== AI && !prox && k.aulas.indexOf(i) > pos) prox = i; return '<a class="' + (i === AI ? "on " : "") + (ok ? "ok" : feita(AC, i) ? "mei" : "") + '" href="' + aulaUrl(AC, i) + '" title="' + esc(a[0]) + '"></a>'; }).join("");
     var falta = e.ok ? "Fase concluída" : "Falta " + [e.fa ? "ler " + pl(e.fa, "aula") : "", e.fx ? pl(e.fx, "exercício") : ""].filter(Boolean).join(" e ");
@@ -1373,7 +1374,7 @@
       + (e.ok ? '<a class="au-cx ouro" href="' + esc(k.url) + '">' + (k.ja ? "Voltar ao mapa" : "Receber no mapa") + SETA + "</a>" : prox ? '<a class="au-cx" href="' + aulaUrl(AC, prox) + '">Próxima da fase' + SETA + "</a>" : '<a class="au-cx" href="' + esc(k.url) + '">Voltar à fase' + SETA + "</a>") + "</aside>";
   }
   function campChec() {
-    var k = campK(); if (!k) return;
+    var k = campK(); if (!k) return; if (CENA) setTimeout(cenaHud, 0);
     var as = document.querySelector(".au-camp"); if (as) { var t = document.createElement("div"); t.innerHTML = campAula(); if (t.firstChild) { t.firstChild.classList.add("bate"); as.replaceWith(t.firstChild); } }
     if (!campEst(k).ok || k.ja || k.fez) return;
     k.fez = 1; try { sessionStorage.setItem("pt_camp", JSON.stringify(k)); } catch (e) {}
@@ -1396,7 +1397,103 @@
     tm = setTimeout(function () { location.href = k.url; }, SEG * 1000);
     try { ov.querySelector(".fv-bt").focus({ preventScroll: true }); } catch (e) {}
   }
+  // 24/12: a fase acontece dentro do mapa. Quem vem do Modo História não cai mais numa página em branco: o cenário do planeta fica no fundo
+  // e a aula, os exercícios (um de cada vez), o Arcade, os flashcards e os simulados da fase abrem num pop-up por cima dele.
+  var CENA = null, CN_I = {}, CN_SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', CN_VOLTA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>';
+  function cenaLe() {
+    var on = null, v = null; try { on = sessionStorage.getItem("pt_cena"); v = JSON.parse(sessionStorage.getItem("pt_volta") || "null"); } catch (e) {}
+    if (on) { if (PG === "aula") { var k = campK(); if (k && k.bg) return k; } else if (v && v.bg && ["arcade", "flashcards", "questoes"].indexOf(PG) >= 0 && (PG === "arcade" ? location.hash.indexOf("#" + v.j) === 0 && v.j : v.met)) return v; }
+    try { sessionStorage.removeItem("pt_cena"); } catch (e) {} return null;
+  }
+  function cenaFundo() {  // o mapa do planeta, aproximado no lugar da fase
+    var im = document.querySelector(".cn-bg img"); if (!im || !CENA) return; var W = innerWidth, H = innerHeight, g = W >= 1180, r = 1920 / 1080, w, h, x, y;
+    if (W <= 760) { h = Math.max(440, Math.min(560, H * .64)); w = Math.max(W, h * r); h = w / r; x = Math.min(0, Math.max(W - w, W * .5 - w * CENA.x / 100)); y = 196 - h * CENA.y / 100; }  // no celular a construção da fase aparece acima do pop-up
+    else { w = Math.max(W, H * r) * (g ? 1.65 : 1.25); h = w / r; x = Math.min(0, Math.max(W - w, W * (g ? (CENA.x > 60 ? .85 : .15) : .5) - w * CENA.x / 100)); y = Math.min(0, Math.max(H - h, H * .55 - h * CENA.y / 100)); }
+    im.style.cssText = "width:" + w + "px;height:" + h + "px;transform:translate(" + x + "px," + y + "px)";
+  }
+  function cenaAltura() { var v = window.visualViewport; document.documentElement.style.setProperty("--cn-h", (v ? v.height : innerHeight) + "px"); document.documentElement.style.setProperty("--cn-o", (v ? v.offsetTop : 0) + "px"); document.documentElement.classList.toggle("cn-tec", !!v && v.height < screen.height * .62 && innerWidth < 760); }
+  function cenaMonta() {
+    CENA = cenaLe(); if (!CENA) return;
+    document.documentElement.classList.add("cn-html"); document.body.classList.add("cena", "cena-" + PG); document.body.style.setProperty("--c", CENA.cor || "#8762F3");
+    var f = document.createElement("div"); f.className = "cn-bg"; f.setAttribute("aria-hidden", "true"); f.innerHTML = '<img src="' + esc(CENA.bg) + '" alt="">'; document.body.insertBefore(f, document.body.firstChild);
+    var h = document.createElement("header"); h.className = "cn-hud"; document.body.insertBefore(h, f.nextSibling);
+    var grid = document.querySelector(".pt-grid"); if (PG === "aula" && grid) { var c = document.createElement("div"), p = document.createElement("footer"); c.className = "cn-cab"; p.className = "cn-pe"; grid.insertBefore(c, grid.firstChild); grid.appendChild(p); }
+    cenaHud(); cenaFundo(); cenaAltura();
+    addEventListener("resize", function () { cenaFundo(); cenaAltura(); }); if (window.visualViewport) { visualViewport.addEventListener("resize", cenaAltura); visualViewport.addEventListener("scroll", cenaAltura); }
+    var rola0 = window.scrollTo; window.scrollTo = function (x, y) { var t = x && typeof x === "object" ? x.top : y; if (!t) main.scrollTop = 0; return rola0.apply(window, arguments); };  // quem rola é o pop-up: "voltar ao topo" vale para ele
+    if (PG === "arcade") addEventListener("hashchange", function () { if (location.hash.indexOf("#" + CENA.j) !== 0) location.href = CENA.url; else cenaHud(); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !document.querySelector(".pt-modal,.fv,.j-dicas.on,.trx,.j-vis")) location.href = CENA.url; });
+    document.addEventListener("pt:ex", function (ev) { setTimeout(function () { cenaPe(); cenaRola(ev.target.querySelector && ev.target.querySelector(".exa-fb")); }, 60); });
+  }
+  window.PT_CENA = function () { return CENA; };
+  function cenaRola(el) { if (!el || !CENA) return; var a = el.getBoundingClientRect(), b = main.getBoundingClientRect(); if (a.bottom > b.bottom - 10 || a.top < b.top) main.scrollBy({ top: a.bottom > b.bottom - 10 ? Math.min(a.bottom - b.bottom + 18, a.top - b.top - 12) : a.top - b.top - 14, behavior: "smooth" }); }
+  window.PT_CENA_VAI = function (el) { if (!CENA) return false; if (el) main.scrollTo({ top: main.scrollTop + el.getBoundingClientRect().top - main.getBoundingClientRect().top - 14, behavior: "smooth" }); return true; };
+  function cenaHud() {
+    var h = document.querySelector(".cn-hud"); if (!h || !CENA) return; var k = CENA, p = 0, t = "", ok = false;
+    if (PG === "aula" && eu && ST) { var e = campEst(k); p = e.p; ok = e.ok; t = e.ok ? "Fase concluída" : "Falta " + [e.fa ? "ler " + pl(e.fa, "aula") : "", e.fx ? pl(e.fx, "exercício") : ""].filter(Boolean).join(" e "); }
+    else if (k.j) { var o = {}, n = 0; try { o = (JSON.parse(localStorage.getItem("pt_arc") || "{}") || {})[k.j] || {}; } catch (x) {} for (var i = k.p * 5; i < k.p * 5 + 5; i++) if (o[i] > 0) n++; p = n / 5; ok = n === 5; t = n + " de 5 desafios vencidos"; }
+    else if (k.v) { t = "Meta da fase: " + k.v; }
+    h.innerHTML = '<a class="cn-map" href="' + esc(k.url) + '">' + CN_VOLTA + "<span>Mapa</span></a>" + '<div class="cn-ft"><small>' + esc(k.pl) + " · fase " + k.k + " de " + k.n + "</small><b>" + esc(k.fase) + '</b><span class="cn-pg' + (ok ? " ok" : "") + '"><i><u style="width:' + Math.round(p * 100) + '%"></u></i><em>' + t + "</em></span></div>";
+  }
+  // o que vem depois nesta fase: ler o que falta; depois, os exercícios que a fase pede
+  function cenaProx() {
+    var k = CENA, i; if (!k || !k.aulas) return null; var ps = k.aulas.indexOf(AI), L = k.aulas.slice(ps + 1).concat(k.aulas.slice(0, ps));
+    for (i = 0; i < k.aulas.length; i++) if (!feita(AC, k.aulas[i]) && k.aulas[i] !== AI) return { i: k.aulas[i], h: aulaUrl(AC, k.aulas[i]), k: "Próxima aula" };
+    for (i = 0; i < L.length; i++) if (cenaPede(L[i]).length) return { i: L[i], h: aulaUrl(AC, L[i]) + "#exercicios", k: "Exercícios que faltam" };
+    return null;
+  }
+  function cenaNv(i) { var a = C[AC].aulas[i - 1]; return a[9] || (a[8] ? "f".repeat(a[8][0]) + "m".repeat(a[8][1]) + "d".repeat(a[8][2]) : ""); }
+  function cenaPede(i) {  // índices dos exercícios da aula i que ainda contam para vencer a fase
+    var k = CENA, ex = LS().exr || {}, F = [0, 0, 0], r = []; if (!k || !k.nec) return r;
+    k.aulas.forEach(function (a) { var nv = cenaNv(a), n = C[AC].aulas[a - 1][6] || 0; for (var j = 0; j < n; j++) if (ex[ka(AC, a) + "-" + j]) F[Math.max(0, "fmd".indexOf(nv.charAt(j)))]++; });
+    var nv = cenaNv(i), n = C[AC].aulas[i - 1][6] || 0; for (var j = 0; j < n; j++) { var l = Math.max(0, "fmd".indexOf(nv.charAt(j))); if (!ex[ka(AC, i) + "-" + j] && F[l] < k.nec[l]) r.push(j); }
+    return r;
+  }
+  function cenaPasso() { var b = document.querySelector("#au-passos button.on"); return b ? +b.getAttribute("data-passo") : -1; }
+  function cenaFeito(el) { return el.classList.contains("fez") || el.classList.contains("errou") || el.classList.contains("r"); }
+  function cenaLista() { var i = cenaPasso(), k = AU_L && AU_L[i] && AU_L[i][0], sec = document.querySelector('.au-p[data-p="' + i + '"]'); return sec && (k === "exercicios" || k === "teste") ? { k: k, sec: sec, L: [].slice.call(sec.querySelectorAll(k === "teste" ? ".qz-i" : ".exq")) } : null; }
+  function cenaUm(n) {  // mostra um exercício por vez
+    var o = cenaLista(); if (!o || !o.L.length) return; CN_I[o.k] = Math.max(0, Math.min(o.L.length - 1, n));
+    main.scrollTop = 0; cenaPe();
+  }
+  function cenaAula() {  // depois de desenhar a aula: cabeçalho do pop-up, passos e rodapé
+    if (!CENA) return; var cab = document.querySelector(".cn-cab"), a = C[AC].aulas[AI - 1], nv = document.getElementById("au-passos"); if (!cab) return;
+    cab.innerHTML = '<div class="cn-tt"><small>Aula ' + (CENA.aulas.indexOf(AI) + 1) + " de " + CENA.aulas.length + "</small><h1>" + esc(a[0]) + '</h1></div><a class="cn-x" href="' + esc(CENA.url) + '" aria-label="Fechar e voltar ao mapa"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a>';
+    if (nv) cab.appendChild(nv);
+    var vd = main.querySelector(".video"), te = main.querySelector(".au-teoria .au-ph"); if (vd && te) te.insertAdjacentElement("afterend", vd);
+    main.querySelectorAll(".au-exercicios,.au-teste").forEach(function (s) { if (!s.querySelector(".cn-pts")) (s.querySelector(".au-ph") || s).insertAdjacentHTML("afterend", '<nav class="cn-pts" aria-label="Questões"></nav>'); });
+    CN_I = {}; cenaHud(); cenaPe();
+  }
+  function cenaPe() {
+    var pe = document.querySelector(".cn-pe"); if (!pe || !CENA || !AU_L) return;
+    var i = cenaPasso(); if (i < 0) return; var o = cenaLista(), nx = AU_L[i + 1], pv = AU_L[i - 1], volta = pv ? '<button type="button" class="cn-b" data-passo="' + (i - 1) + '" aria-label="Voltar: ' + pv[1] + '">' + CN_VOLTA + "</button>" : '<a class="cn-b" href="' + esc(CENA.url) + '" aria-label="Voltar ao mapa">' + CN_VOLTA + "</a>", ac = "", px, extra = "";
+    var fim = feita(AC, AI), pede = cenaPede(AI);
+    function bt(at, k, t, cl) { return "<" + (at.indexOf("href") === 0 ? "a" : 'button type="button"') + ' class="cn-go ' + (cl || "") + '" ' + at + "><span><small>" + k + "</small><b>" + t + "</b></span>" + CN_SETA + "</" + (at.indexOf("href") === 0 ? "a" : "button") + ">"; }
+    if (o && o.L.length) {
+      var n = CN_I[o.k]; if (n == null) { n = 0; for (var q = 0; q < o.L.length; q++) if (!cenaFeito(o.L[q])) { n = q; break; } CN_I[o.k] = n; }
+      var ex = o.k === "exercicios", rl = o.sec.querySelector(".mx-relampago");
+      o.L.forEach(function (el, j) { el.classList.toggle("cn-off", j !== n); });
+      var pt = o.sec.querySelector(".cn-pts"), P = {}; pede.forEach(function (j) { P[j] = 1; });
+      var opc = ex && !cenaFeito(o.L[n]) && !P[+o.L[n].getAttribute("data-exi")];
+      if (pt) pt.innerHTML = "<p><b>" + (ex ? "Exercício " : "Questão ") + (n + 1) + "</b> de " + o.L.length + (opc ? " <em>opcional · vale estrelas</em>" : "") + "</p><div>" + o.L.map(function (el, j) { return '<button type="button" data-cn-i="' + j + '" class="' + (j === n ? "on " : "") + (el.classList.contains("fez") || (el.classList.contains("r") && !el.querySelector(".errada")) ? "ok" : cenaFeito(el) ? "no" : ex && P[+el.getAttribute("data-exi")] ? "" : ex ? "op" : "") + '" aria-label="' + (j + 1) + '"></button>'; }).join("") + "</div>";
+      if (rl) o.sec.classList.toggle("cn-rl", n === 0);
+      var pr = -1, fz = cenaFeito(o.L[n]); for (var z = 1; z <= o.L.length; z++) { if (!fz && n + z >= o.L.length) break; var jj = (n + z) % o.L.length; if (jj !== n && !cenaFeito(o.L[jj]) && (!ex || !pede.length || P[+o.L[jj].getAttribute("data-exi")])) { pr = jj; break; } }
+      var segue = ex && !pede.length;  // o que a fase pede desta aula já está feito
+      if (n > 0) volta = '<button type="button" class="cn-b" data-cn-i="' + (n - 1) + '" aria-label="Anterior">' + CN_VOLTA + "</button>";
+      if (pr >= 0 && !segue) ac = bt('data-cn-i="' + pr + '"', cenaFeito(o.L[n]) ? "Continuar" : "Deixar para depois", (ex ? "Exercício " : "Questão ") + (pr + 1), cenaFeito(o.L[n]) ? "" : "lin");
+      else if (segue && pr >= 0) extra = '<button type="button" class="cn-mais" data-cn-i="' + pr + '">★ Mais um</button>';
+      else if (!fz && !segue && nx) ac = bt('data-passo="' + (i + 1) + '"', "Deixar para depois", nx[1], "lin");
+    }
+    if (!ac && fim && ((px = cenaProx()))) { if (!nx || (o && o.k === "exercicios")) ac = bt('href="' + px.h + '"', px.k, esc(C[AC].aulas[px.i - 1][0])); }
+    if (!ac && fim && !px && (!nx || (o && o.k === "exercicios")) && campEst(CENA).ok) ac = bt('href="' + esc(CENA.url) + '"', "Fase concluída", "Voltar ao mapa", "ouro");
+    if (!ac && !nx && fim && pede.length) { var ie = -1; AU_L.forEach(function (x, j) { if (x[0] === "exercicios") ie = j; }); if (ie >= 0) ac = bt('data-passo="' + ie + '"', "Falta para a fase", pl(pede.length, "exercício")); }
+    if (!ac) ac = nx ? bt('data-passo="' + (i + 1) + '"', "Próximo", nx[1]) : fim ? bt('href="' + esc(CENA.url) + '"', "Aula concluída", "Voltar ao mapa") : bt("data-concluir", "Terminei esta aula", "Concluir · +" + LUZ_AULA + " de luz");
+    var h = volta + extra + ac; if (pe._h !== h) { pe._h = h; pe.innerHTML = h; }
+  }
+  document.addEventListener("click", function (ev) { if (!CENA || !ev.target.closest) return; var z = ev.target.closest("[data-cn-i]"); if (z) { ev.preventDefault(); return cenaUm(+z.getAttribute("data-cn-i")); } });
+  addEventListener("pageshow", function (ev) { if (ev.persisted) { if (CENA) try { sessionStorage.setItem("pt_cena", "1"); } catch (e) {} else try { sessionStorage.removeItem("pt_cena"); } catch (e) {} } });
   function aula() {
+    if (CENA) { var cc = document.querySelector(".cn-cab"); if (cc) cc.innerHTML = ""; }
     var x = C[AC], a = x && x.aulas[AI - 1];
     if (!a) return erro("Conteúdo não encontrado");
     var m = x.modulos[a[2]], ok = feita(AC, AI), marca = B.getAttribute("data-marca") || "", n = AI - m.ini + 1;
@@ -1420,7 +1517,7 @@
       + '<div class="lado-links"><a href="' + discUrl(AC, a[2]) + 'formulario/">Formulário e lista da disciplina <span>→</span></a><a href="' + R + 'glossario/">Fórmulas e conceitos <span>→</span></a><a href="' + R + 'disciplinas/">Todas as disciplinas <span>→</span></a><a href="' + discUrl(AC, a[2]) + '#livros">Livros desta área <span>→</span></a><a href="' + R + 'bibliografia/#b-' + AC + '">Bibliografia completa <span>→</span></a></div>';
     sumario();
     var fx = document.getElementById("pt-fixa"); if (fx) fx.remove();
-    aulaExtras(); etapasAula();
+    aulaExtras(); etapasAula(); cenaAula();
   }
 
   // 19/12 (V20): a aula vira um caminho em passos (Teoria → Fórmulas → Exemplos → Exercícios → Teste), um de cada vez
@@ -1494,7 +1591,7 @@
     auToc(i); auProg();
     var bo = document.querySelector("#au-passos button.on"), nvv = document.getElementById("au-passos"); if (bo && nvv && nvv.scrollWidth > nvv.clientWidth) nvv.scrollTo({ left: bo.offsetLeft - nvv.clientWidth / 2 + bo.clientWidth / 2, behavior: ini ? "auto" : "smooth" });
     var sx = document.querySelector('.au-p[data-p="' + i + '"]'); if (sx) { var fl = auFala(k, sx); fl.k = AU_L[i][1]; fl.i = i; fl.ini = !!ini; window.PT_PASSO = fl; try { document.dispatchEvent(new CustomEvent("pt:passo", { detail: fl })); } catch (e) {} }
-    if (!ini) { var nv = document.getElementById("au-passos"); scrollTo({ top: nv.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); }
+    if (CENA) { main.scrollTop = 0; delete CN_I[k]; cenaPe(); } else if (!ini) { var nv = document.getElementById("au-passos"); scrollTo({ top: nv.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); }
     var sm = document.querySelector('.au-p[data-p="' + i + '"]'); if (sm) { montaSims(sm); if (window.EN_MISSAO) window.EN_MISSAO.monta(sm); }
   }
   function auProg() { var nv = document.getElementById("au-passos"); if (!nv || !AU_L) return; var d = AU_L.filter(function (p) { return auFeito(p[0]); }).length; nv.style.setProperty("--au", (100 * d / AU_L.length) + "%"); }
@@ -1858,7 +1955,7 @@
     var bt = document.querySelector(".pt-fixa [data-concluir]"), pronto = lido >= 80 && (!nq || qz >= nq);
     if (bt) bt.classList.toggle("pulsa", pronto && !ok);
   }
-  function salvaAula(fn) { var o = LS(); o.aula = o.aula || {}; var k = aulaK(), st = o.aula[k] = o.aula[k] || {}; fn(st); salvaLS(o); progressoAula(); if (AU_L) document.querySelectorAll("#au-passos button").forEach(function (b) { b.classList.toggle("ok", auFeito(AU_L[+b.getAttribute("data-passo")][0])); }); auProg(); }
+  function salvaAula(fn) { var o = LS(); o.aula = o.aula || {}; var k = aulaK(), st = o.aula[k] = o.aula[k] || {}; fn(st); salvaLS(o); progressoAula(); if (AU_L) document.querySelectorAll("#au-passos button").forEach(function (b) { b.classList.toggle("ok", auFeito(AU_L[+b.getAttribute("data-passo")][0])); }); auProg(); if (CENA) setTimeout(function () { cenaPe(); cenaHud(); }, 40); }
   function aulaExtras() {
     var mat = main.querySelector(".materia"); if (!mat) return;
     var o = LS(), st = ((o.aula || {})[aulaK()]) || {};
@@ -1917,10 +2014,11 @@
   function celebra(c, i) {
     var x = C[c], a = x.aulas[i - 1], m = x.modulos[a[2]], f = discFeitas(c, a[2]), prox = x.aulas[i] ? { i: i + 1, t: x.aulas[i][0] } : null, fim = f === m.n;
     var md = document.createElement("div"); md.className = "pt-modal pt";
+    var pxC = CENA && cenaProx(); if (CENA && campEst(CENA).ok) return;  // fase vencida tem a própria comemoração
     md.innerHTML = '<div class="pt-mcx cel a-' + c + '" role="dialog" aria-modal="true"><div class="cel-ceu">' + constDisc(c, a[2]) + '</div><span class="rot">Conteúdo concluído · +' + LUZ_AULA + ' de luz</span><h2>' + (fim ? "Disciplina <em>fechada</em>." : "Mais uma estrela <em>acesa</em>.") + "</h2>"
       + "<p>" + esc(m.t) + ": " + f + " de " + m.n + " conteúdos. " + (noites() > 1 ? "Você está há " + pl(noites(), "noite") + " seguidas estudando." : "Volte amanhã para começar uma sequência.") + "</p>"
-      + '<div class="pt-acoes">' + (fim ? '<a class="bt" href="' + R + "certificado/?d=" + m.slug + '">Ver o certificado</a>' : prox ? '<a class="bt" href="' + aulaUrl(c, prox.i) + '">Próximo conteúdo →</a>' : "")
-      + '<a class="bt lin" href="' + R + "questoes/?aula=" + ka(c, i) + '">Fazer questões</a><button class="bt lin" data-fecha>Ficar aqui</button></div></div>';
+      + '<div class="pt-acoes">' + (CENA ? (cenaPede(i).length ? '<button class="bt" data-fecha>Fazer os exercícios que faltam</button>' : pxC ? '<a class="bt" href="' + pxC.h + '">Continuar a fase →</a>' : "") + '<a class="bt lin" href="' + esc(CENA.url) + '">Voltar ao mapa</a></div></div>' : (fim ? '<a class="bt" href="' + R + "certificado/?d=" + m.slug + '">Ver o certificado</a>' : prox ? '<a class="bt" href="' + aulaUrl(c, prox.i) + '">Próximo conteúdo →</a>' : "")
+      + '<a class="bt lin" href="' + R + "questoes/?aula=" + ka(c, i) + '">Fazer questões</a><button class="bt lin" data-fecha>Ficar aqui</button></div></div>');
     document.body.appendChild(md); setTimeout(function () { md.classList.add("on"); }, 20);
   }
 
@@ -2594,6 +2692,7 @@
     if (!b) return; ev.preventDefault(); ev.stopImmediatePropagation(); FILA = b; b.classList.add("pt-espera-fb");
   }, true);
   addEventListener("pagehide", snapGuarda);
+  try { cenaMonta(); } catch (e) { CENA = null; document.documentElement.classList.remove("cn-html"); document.body.classList.remove("cena"); console.warn("cena:", e); }
   if (SNAP_ON) {
     db = dbTarde([]);  // leituras feitas no desenho (ranking, pódio) esperam o Firestore de verdade
     eu = { uid: SNAP.uid, email: SNAP.email, displayName: SNAP.nome, photoURL: SNAP.foto, emailVerified: SNAP.ver };
