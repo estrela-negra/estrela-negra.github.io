@@ -1,0 +1,935 @@
+{
+ "slug": "termodinamica",
+ "aulas": [
+  {
+   "t": "Sistemas, propriedades e estado",
+   "frase": "Antes de calcular, você desenha o que vai estudar, diz em que estado está e quais energias entram.",
+   "gancho": "Para controlar o dinheiro, você decide qual carteira olhar. Na termodinâmica é igual: primeiro escolha o que está dentro da conta.",
+   "palavras": [
+    [
+     "sistema",
+     "a parte que você escolhe estudar, separada por uma fronteira"
+    ],
+    [
+     "volume de controle",
+     "região por onde a matéria entra e sai"
+    ],
+    [
+     "propriedade",
+     "grandeza que depende só do estado atual, como pressão"
+    ],
+    [
+     "equilíbrio",
+     "situação em que nada tende a mudar sozinho"
+    ],
+    [
+     "energia interna",
+     "energia das moléculas em movimento e ligação"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Faça um desenho e passe um risco em volta do que interessa. Dentro é o <b>sistema</b>, fora é a <b>vizinhança</b>. Se nada de matéria atravessa o risco, como num gás preso em um pistão, o sistema é <b>fechado</b>. Se o fluido entra e sai, como numa turbina, você usa um <b>volume de controle</b>. A conta só registra o que atravessa a linha.",
+     "ex": [
+      "Panela tampada e vedada: a água não sai, mas o calor entra. Sistema fechado.",
+      "Cano por onde passa água: entra e sai massa. Volume de controle.",
+      "Garrafa térmica ideal: nem massa nem energia passam. Sistema isolado."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Sistema fechado",
+       "energia passa, matéria não"
+      ],
+      "b": [
+       "Volume de controle",
+       "energia e matéria passam"
+      ]
+     }
+    },
+    {
+     "s": "A sua altura numa montanha não depende da trilha que você fez. Pressão, temperatura e volume são assim: são <b>propriedades</b>. Já o cansaço depende do caminho, como o calor e o trabalho. Para uma substância simples, duas propriedades independentes definem o estado. Durante a fervura, pressão e temperatura andam juntas, e não bastam.",
+     "ex": [
+      "\\(V = 2\\,\\mathrm{m^3}\\) de um gás com \\(m = 0{,}5\\,\\mathrm{kg}\\).",
+      "Volume específico: \\(v = 2/0{,}5 = 4\\,\\mathrm{m^3/kg}\\).",
+      "Se dividir o gás ao meio, \\(V\\) e \\(m\\) caem pela metade, mas \\(v\\) continua \\(4\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Extensiva",
+       "depende do tamanho: massa, volume"
+      ],
+      "b": [
+       "Intensiva",
+       "não depende: pressão, temperatura"
+      ]
+     }
+    },
+    {
+     "s": "Quando o gás muda de um estado a outro, ele faz um <b>processo</b>. Se volta ao começo, fez um <b>ciclo</b>. O medidor de pneu marca só o que passa da pressão do ar de fora. Nas contas, use a pressão <b>absoluta</b>, que soma as duas. Para temperatura, use kelvin, porque o zero do grau Celsius foi escolhido arbitrariamente.",
+     "ex": [
+      "Manômetro marca \\(200\\,\\mathrm{kPa}\\) e a atmosfera é \\(100\\,\\mathrm{kPa}\\).",
+      "Pressão absoluta: \\(200 + 100 = 300\\,\\mathrm{kPa}\\).",
+      "Temperatura de \\(27\\,^\\circ\\mathrm{C}\\): \\(27 + 273{,}15 = 300{,}15\\,\\mathrm{K}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "manômetro",
+        200
+       ],
+       [
+        "atmosfera",
+        100
+       ],
+       [
+        "absoluta",
+        300
+       ]
+      ],
+      "un": "kPa"
+     }
+    },
+    {
+     "s": "Um carro em movimento tem energia de velocidade; no alto, energia de altura. Mas dentro dele as moléculas também se agitam: é a <b>energia interna</b>. Ela costuma ser muito maior que as outras. O calor passa por diferença de temperatura. O trabalho é o resto, como empurrar um pistão. A primeira lei é contabilidade dessas entradas e saídas.",
+     "ex": [
+      "\\(1\\,\\mathrm{kg}\\) a \\(100\\,\\mathrm{m/s}\\): \\(100^2/2 = 5000\\,\\mathrm{J}\\), ou \\(5\\,\\mathrm{kJ}\\).",
+      "Um sistema recebe \\(500\\,\\mathrm{kJ}\\) de calor e faz \\(100\\,\\mathrm{kJ}\\) de trabalho.",
+      "Ele guarda \\(500 - 100 = 400\\,\\mathrm{kJ}\\)."
+     ],
+     "v": {
+      "tipo": "balanca",
+      "esq": "calor que entrou",
+      "dir": "trabalho que saiu + energia guardada",
+      "leg": "nada se perde na conta"
+     }
+    }
+   ],
+   "resumo": [
+    "Desenhe a fronteira antes de qualquer conta.",
+    "Calor e trabalho não são propriedades: dependem do caminho.",
+    "Use pressão absoluta e temperatura em kelvin.",
+    "Variação de energia é calor que entra menos trabalho que sai."
+   ]
+  },
+  {
+   "t": "Substâncias puras, tabelas de vapor e gás ideal",
+   "frase": "Água que ferve precisa de tabelas; gases quentes e rarefeitos seguem a equação simples do gás ideal.",
+   "gancho": "A panela de pressão cozinha mais depressa. Você vai entender por que a água dentro dela ferve acima de 100 graus.",
+   "palavras": [
+    [
+     "substância pura",
+     "matéria com a mesma composição química em todo lugar"
+    ],
+    [
+     "saturação",
+     "condição em que líquido e vapor convivem"
+    ],
+    [
+     "título",
+     "fração da massa que já é vapor"
+    ],
+    [
+     "superaquecido",
+     "vapor mais quente que o necessário para ferver"
+    ],
+    [
+     "gás ideal",
+     "modelo em que as moléculas quase não se atraem"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Aqueça água numa seringa com peso sobre o êmbolo. Primeiro ela só esquenta. Ao chegar na temperatura de fervura, para de esquentar, e o calor vai todo para formar vapor. Esse é o estado de <b>saturação</b>, com líquido e vapor juntos. Depois da última gota, o vapor volta a esquentar: é o <b>superaquecido</b>.",
+     "ex": [
+      "Ao nível do mar a água ferve perto de \\(100\\,^\\circ\\mathrm{C}\\).",
+      "A \\(200\\,\\mathrm{kPa}\\), o dobro aproximado da pressão, ferve a \\(120{,}2\\,^\\circ\\mathrm{C}\\).",
+      "Por isso o alimento cozinha mais rápido na panela de pressão."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Líquido frio",
+       "Líquido pronto para ferver",
+       "Mistura de líquido e vapor",
+       "Vapor superaquecido"
+      ]
+     }
+    },
+    {
+     "s": "Desenhe os estados da água num gráfico. Os pontos onde começa e onde termina a fervura formam um morro, o <b>domo</b>. Subindo a pressão, os dois lados se aproximam até se encontrar no <b>ponto crítico</b>. Acima dele, não há uma fervura visível. Lá embaixo existe o <b>ponto triplo</b>, onde gelo, água e vapor convivem.",
+     "ex": [
+      "À esquerda do domo: só líquido.",
+      "Dentro do domo: líquido com vapor.",
+      "À direita do domo: só vapor.",
+      "Ponto crítico da água: cerca de \\(374\\,^\\circ\\mathrm{C}\\) e \\(22\\,\\mathrm{MPa}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Ponto",
+       "Temperatura",
+       "Pressão"
+      ],
+      "lin": [
+       [
+        "triplo",
+        "0,01 °C",
+        "0,61 kPa"
+       ],
+       [
+        "crítico",
+        "374 °C",
+        "22 MPa"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Num copo com água e vapor, quanto é vapor? Essa fração em massa é o <b>título</b> \\(x\\). Qualquer propriedade da mistura fica no meio do caminho entre a do líquido e a do vapor, na proporção do título. Quando a tabela não tem seu valor exato, você estima entre duas linhas, por <b>interpolação</b>.",
+     "ex": [
+      "Numa tabela inventada, \\(h_f = 400\\) e \\(h_{fg} = 2000\\,\\mathrm{kJ/kg}\\).",
+      "Com \\(x = 0{,}25\\): \\(h = 400 + 0{,}25 \\times 2000 = 900\\,\\mathrm{kJ/kg}\\).",
+      "Interpolação: entre \\(y = 1\\) e \\(y = 5\\), o meio do intervalo dá \\(3\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "y = y_f + x\\, y_{fg}",
+      "leg": [
+       "y_f: valor do líquido",
+       "y_fg: diferença entre vapor e líquido",
+       "x: título"
+      ]
+     }
+    },
+    {
+     "s": "Quando as moléculas estão muito afastadas, quase não se atraem. Aí vale a conta simples \\(Pv = RT\\): é o <b>gás ideal</b>. O número \\(Z = Pv/(RT)\\) mede o quanto o gás real se desvia; no ideal, \\(Z = 1\\). O ar da sala se comporta muito bem. O vapor de uma caldeira, perto de condensar, não.",
+     "ex": [
+      "Ar a \\(100\\,\\mathrm{kPa}\\) e \\(300\\,\\mathrm{K}\\), com \\(R = 0{,}287\\).",
+      "\\(v = 0{,}287 \\times 300/100 \\approx 0{,}861\\,\\mathrm{m^3/kg}\\).",
+      "Massa em \\(1\\,\\mathrm{m^3}\\): cerca de \\(1{,}16\\,\\mathrm{kg}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Use gás ideal",
+       "ar e gases quentes, longe de condensar"
+      ],
+      "b": [
+       "Use tabelas",
+       "água e refrigerantes perto de ferver"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Na mudança de fase, pressão e temperatura ficam presas uma à outra.",
+    "O título vai de 0, só líquido, a 1, só vapor.",
+    "Descubra a região antes de escolher a tabela.",
+    "Gás ideal vale longe da saturação."
+   ]
+  },
+  {
+   "t": "Primeira lei para sistemas fechados",
+   "frase": "O calor que entra em um sistema fechado vira energia guardada ou trabalho de empurrar o pistão.",
+   "gancho": "Uma seringa tampada esquenta quando você aperta o êmbolo depressa. Você deu trabalho ao ar, e ele guardou energia.",
+   "palavras": [
+    [
+     "trabalho de fronteira",
+     "trabalho feito quando a parede do sistema se move"
+    ],
+    [
+     "isobárico",
+     "processo com pressão constante"
+    ],
+    [
+     "politrópico",
+     "processo que segue a regra pressão vezes volume elevado a n"
+    ],
+    [
+     "entalpia",
+     "energia interna somada a pressão vezes volume"
+    ],
+    [
+     "calor específico",
+     "energia para esquentar 1 kg em 1 grau"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Empurrar um carrinho é força vezes distância. Num pistão, o gás faz a força e a tampa anda: o trabalho é pressão vezes mudança de volume. Se a pressão varia, você soma pedacinhos, o que equivale à <b>área</b> sob a curva no gráfico. Gás que se expande entrega trabalho. Gás comprimido recebe.",
+     "ex": [
+      "Pressão constante de \\(200\\,\\mathrm{kPa}\\), volume de \\(0{,}2\\) a \\(0{,}5\\,\\mathrm{m^3}\\).",
+      "\\(W = 200 \\times 0{,}3 = 60\\,\\mathrm{kJ}\\).",
+      "Tanque rígido: o volume não muda, então \\(W = 0\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0.2,
+        200
+       ],
+       [
+        0.3,
+        200
+       ],
+       [
+        0.4,
+        200
+       ],
+       [
+        0.5,
+        200
+       ]
+      ],
+      "x": "V (m³)",
+      "y": "P (kPa)"
+     }
+    },
+    {
+     "s": "A <b>primeira lei</b> é um extrato de banco. Calor que entra é depósito; trabalho feito é saque; o saldo é a energia interna. Quando a pressão é constante, há um atalho: juntar energia interna com o empurrão \\(PV\\) numa só grandeza, a <b>entalpia</b>. Antes de calcular, saiba em que estado o sistema começa e termina.",
+     "ex": [
+      "Entram \\(100\\,\\mathrm{kJ}\\) de calor e o gás faz \\(30\\,\\mathrm{kJ}\\) de trabalho.",
+      "A energia interna sobe \\(100 - 30 = 70\\,\\mathrm{kJ}\\).",
+      "Num ciclo, ela volta ao início, e o trabalho líquido é igual ao calor líquido."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Desenhe o sistema",
+       "Defina os dois estados",
+       "Calcule o trabalho",
+       "Ache as energias",
+       "Feche o balanço"
+      ]
+     }
+    },
+    {
+     "s": "Uma colher de metal esquenta mais fácil que a mesma massa de água. O <b>calor específico</b> diz quanta energia custa subir um grau. Para gases há dois: com volume fixo e com pressão fixa. O segundo é maior, porque parte da energia vira empurrão. No gás ideal, a energia interna só enxerga a temperatura.",
+     "ex": [
+      "\\(2\\,\\mathrm{kg}\\) de ar subindo \\(100\\,\\mathrm{K}\\), com \\(c_v = 0{,}718\\).",
+      "\\(\\Delta U = 2 \\times 0{,}718 \\times 100 = 143{,}6\\,\\mathrm{kJ}\\).",
+      "Com \\(c_p = 1{,}005\\): \\(\\Delta H = 201\\,\\mathrm{kJ}\\). A diferença é o empurrão."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Volume fixo",
+       "usa cv para a energia interna"
+      ],
+      "b": [
+       "Pressão fixa",
+       "usa cp para a entalpia"
+      ]
+     }
+    },
+    {
+     "s": "No motor diesel, o ar é apertado tão forte que esquenta a ponto de acender o combustível sozinho. Num tanque fechado, nada se move, então todo calor muda a energia interna. Num aquecimento de água, quase tudo vira energia interna e pouco vira trabalho. Sempre escreva o balanço com os sinais e interprete no final.",
+     "ex": [
+      "Questão: aquecem-se \\(2\\,\\mathrm{kg}\\) de água líquida em \\(30\\,\\mathrm{K}\\), num tanque rígido.",
+      "Trabalho: zero, pois o volume é fixo.",
+      "Calor: \\(Q = 2 \\times 4{,}18 \\times 30 = 250{,}8\\,\\mathrm{kJ}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Pistão móvel",
+       "há trabalho de fronteira"
+      ],
+      "b": [
+       "Tanque rígido",
+       "todo calor vira energia interna"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Trabalho é a área sob a curva no gráfico pressão por volume.",
+    "Calor menos trabalho é a variação de energia interna.",
+    "A pressão constante, o calor é a variação de entalpia.",
+    "No gás ideal, energia interna depende só da temperatura."
+   ]
+  },
+  {
+   "t": "Primeira lei para volumes de controle: bocais, turbinas e trocadores",
+   "frase": "Em equipamentos com escoamento, cada quilograma que entra ou sai carrega entalpia, velocidade e altura.",
+   "gancho": "Quando você aperta a ponta da mangueira, a água sai mais rápida. Turbinas, bocais e radiadores seguem a mesma contabilidade.",
+   "palavras": [
+    [
+     "vazão mássica",
+     "quantos quilogramas passam por segundo"
+    ],
+    [
+     "regime permanente",
+     "nada muda com o tempo em um ponto fixo"
+    ],
+    [
+     "trabalho de fluxo",
+     "esforço para empurrar o fluido para dentro ou para fora"
+    ],
+    [
+     "bocal",
+     "peça que acelera o fluido"
+    ],
+    [
+     "estrangulamento",
+     "queda de pressão numa passagem apertada, sem trabalho"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa catraca, se as pessoas não se acumulam, quem entra é quem sai. Com fluido é igual: a <b>vazão mássica</b> se conserva no <b>regime permanente</b>. Ela é densidade vezes velocidade vezes área. Na mangueira, apertar a saída reduz a área, então a velocidade sobe. Com gases, o volume muda porque a densidade muda.",
+     "ex": [
+      "Cano de \\(0{,}002\\,\\mathrm{m^2}\\) com água a \\(3\\,\\mathrm{m/s}\\).",
+      "\\(\\dot m = 1000 \\times 3 \\times 0{,}002 = 6\\,\\mathrm{kg/s}\\).",
+      "Se a área cair pela metade, a velocidade dobra para \\(6\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\dot m = \\rho V A",
+      "leg": [
+       "ρ: massa específica",
+       "V: velocidade",
+       "A: área da seção"
+      ]
+     }
+    },
+    {
+     "s": "Para entrar num ônibus lotado, você precisa empurrar. O fluido também: esse é o <b>trabalho de fluxo</b>. Juntando-o à energia interna, temos a <b>entalpia</b>. Por isso cada quilograma carrega entalpia, energia de velocidade e de altura. O balanço compara o que a massa levou para dentro e para fora, mais calor e trabalho de eixo.",
+     "ex": [
+      "Entra com \\(h = 3000\\,\\mathrm{kJ/kg}\\) e sai com \\(2600\\), sem calor.",
+      "Trabalho por quilograma: \\(3000 - 2600 = 400\\,\\mathrm{kJ/kg}\\).",
+      "Com \\(5\\,\\mathrm{kg/s}\\), a potência é \\(2000\\,\\mathrm{kW}\\)."
+     ],
+     "v": {
+      "tipo": "balanca",
+      "esq": "entalpia que entra",
+      "dir": "entalpia que sai + trabalho",
+      "leg": "sem calor e sem grande mudança de velocidade"
+     }
+    },
+    {
+     "s": "Cada máquina tem um jeito. O <b>bocal</b> troca entalpia por velocidade. A <b>turbina</b> gira um eixo e o fluido perde entalpia. O <b>compressor</b> faz o contrário. A <b>válvula</b> só derruba a pressão: a entalpia fica igual. No <b>trocador de calor</b>, um fluido quente cede energia a um frio sem se misturarem.",
+     "ex": [
+      "Misturam-se \\(4\\,\\mathrm{kg}\\) de água a \\(20\\,^\\circ\\mathrm{C}\\) e \\(2\\,\\mathrm{kg}\\) a \\(80\\,^\\circ\\mathrm{C}\\).",
+      "A temperatura final é uma média pesada pelas massas.",
+      "\\((4 \\times 20 + 2 \\times 80)/6 = 40\\,^\\circ\\mathrm{C}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Equipamento",
+       "Trabalho",
+       "O que muda"
+      ],
+      "lin": [
+       [
+        "bocal",
+        "nenhum",
+        "velocidade sobe"
+       ],
+       [
+        "turbina",
+        "sai",
+        "entalpia cai"
+       ],
+       [
+        "compressor",
+        "entra",
+        "pressão sobe"
+       ],
+       [
+        "válvula",
+        "nenhum",
+        "pressão cai"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "A usina devolve o vapor ao estado líquido num <b>condensador</b>, jogando muito calor num rio ou torre. Por isso usinas ficam perto de água. Encher um tanque é diferente: o estado dentro muda com o tempo, é um processo <b>transiente</b>. Aí você compara o começo com o fim, somando tudo que entrou.",
+     "ex": [
+      "Questão: um bocal adiabático esfria ar em \\(50\\,\\mathrm{K}\\), partindo quase parado.",
+      "\\(V = \\sqrt{2 \\times 1005 \\times 50}\\).",
+      "A saída fica perto de \\(317\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Cerque o equipamento",
+       "Conserve a massa",
+       "Escreva a energia",
+       "Corte termos pequenos"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Em regime permanente, o que entra de massa sai.",
+    "Use entalpia quando a massa atravessa a fronteira.",
+    "Turbina tira energia do fluido; compressor entrega.",
+    "Na válvula, a entalpia não muda."
+   ]
+  },
+  {
+   "t": "Segunda lei, ciclo de Carnot e eficiência",
+   "frase": "A segunda lei mostra que nenhuma máquina converte todo o calor em trabalho e fixa um teto.",
+   "gancho": "O motor do carro esquenta e joga calor pelo escapamento. Não é só desleixo: a natureza obriga alguma perda.",
+   "palavras": [
+    [
+     "máquina térmica",
+     "transforma parte do calor recebido em trabalho, em ciclos"
+    ],
+    [
+     "eficiência",
+     "fração do calor recebido que vira trabalho"
+    ],
+    [
+     "COP",
+     "calor movido dividido pelo trabalho gasto"
+    ],
+    [
+     "reversível",
+     "processo ideal que pode ser desfeito sem deixar marcas"
+    ],
+    [
+     "reservatório",
+     "fonte tão grande que sua temperatura não muda"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma roda d'água precisa que a água desça; o calor também precisa descer de quente para frio. A <b>máquina térmica</b> recebe \\(Q_H\\), tira trabalho e joga \\(Q_L\\) fora. Nunca tira tudo. A geladeira faz o inverso: gasta trabalho para empurrar calor do frio para o quente. Ela não esfria de graça.",
+     "ex": [
+      "Máquina recebe \\(1000\\,\\mathrm{J}\\) e rejeita \\(600\\,\\mathrm{J}\\): trabalho \\(400\\,\\mathrm{J}\\).",
+      "Eficiência: \\(400/1000 = 40\\%\\).",
+      "Geladeira tira \\(300\\,\\mathrm{J}\\) gastando \\(100\\,\\mathrm{J}\\): COP \\(= 3\\), entrega \\(400\\,\\mathrm{J}\\) fora."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "recebe",
+        1000
+       ],
+       [
+        "trabalho",
+        400
+       ],
+       [
+        "rejeita",
+        600
+       ]
+      ],
+      "un": "J"
+     }
+    },
+    {
+     "s": "Grave um ovo caindo e passe ao contrário: você percebe na hora. Processos reais têm uma direção. O ideal que poderia ser desfeito sem deixar marcas se chama <b>reversível</b>. Atrito, mistura e calor saltando uma grande diferença de temperatura são <b>irreversibilidades</b>. Elas fazem a máquina render menos.",
+     "ex": [
+      "Café quente esfria na mesa: o calor sai sozinho.",
+      "O contrário não acontece sozinho: a mesa não devolve o calor.",
+      "Para o calor passar quase sem perda, a diferença de temperatura teria de ser minúscula."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Reversível",
+       "ideal, sem perdas evitáveis"
+      ],
+      "b": [
+       "Irreversível",
+       "real, com atrito e saltos de temperatura"
+      ]
+     }
+    },
+    {
+     "s": "Carnot perguntou: qual é a melhor máquina possível entre um lugar quente e um frio? A resposta usa só processos ideais: aquece com temperatura fixa, expande sem calor, esfria com temperatura fixa e comprime sem calor. O rendimento máximo depende apenas das duas temperaturas, medidas em kelvin, e não da substância.",
+     "ex": [
+      "Quente a \\(1200\\,\\mathrm{K}\\) e frio a \\(300\\,\\mathrm{K}\\).",
+      "Teto: \\(1 - 300/1200 = 75\\%\\).",
+      "Geladeira ideal entre \\(280\\,\\mathrm{K}\\) e \\(300\\,\\mathrm{K}\\): \\(COP = 280/20 = 14\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Recebe calor quente",
+       "Expande sem calor",
+       "Rejeita calor frio",
+       "Comprime sem calor"
+      ]
+     }
+    },
+    {
+     "s": "A fórmula mostra o caminho: aquecer mais o lado quente ou esfriar o lado frio. O frio é o ambiente; o quente é limitado pelos metais. Comparando a máquina real com a ideal, você sabe quanto ainda dá para melhorar. Numa bomba de calor, o rendimento cai quando lá fora esfria muito.",
+     "ex": [
+      "Questão: máquina entre \\(600\\,\\mathrm{K}\\) e \\(300\\,\\mathrm{K}\\) rende \\(30\\%\\). Que fração do ideal é?",
+      "Ideal: \\(1 - 300/600 = 50\\%\\).",
+      "Eficiência de segunda lei: \\(30/50 = 60\\%\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "real",
+        30
+       ],
+       [
+        "Carnot",
+        50
+       ]
+      ],
+      "un": "%"
+     }
+    }
+   ],
+   "resumo": [
+    "Nenhuma máquina usa um só reservatório e converte todo calor.",
+    "O calor não passa sozinho do frio ao quente.",
+    "O teto de Carnot depende só das temperaturas em kelvin.",
+    "Bomba de calor com COP maior que 1 não cria energia."
+   ]
+  },
+  {
+   "t": "Entropia e processos isentrópicos",
+   "frase": "A entropia mede a degradação da energia; todo processo real gera mais dela no total.",
+   "gancho": "Seu quarto se bagunça fácil e não se arruma sozinho. A entropia dá um número para esse tipo de caminho sem volta.",
+   "palavras": [
+    [
+     "entropia",
+     "propriedade ligada ao calor dividido pela temperatura, que mede degradação"
+    ],
+    [
+     "entropia gerada",
+     "parcela criada pelas perdas, nunca negativa"
+    ],
+    [
+     "isentrópico",
+     "processo com entropia constante, adiabático e sem perdas"
+    ],
+    [
+     "eficiência isentrópica",
+     "compara o equipamento real com o ideal sem perdas"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Imagine dinheiro que perde poder de compra: ainda existe, mas vale menos. A energia também se degrada, e a <b>entropia</b> registra isso. Num processo ideal, sua variação é o calor dividido pela temperatura em kelvin. Em processos reais aparece uma sobra, a <b>entropia gerada</b>. Um corpo pode perder entropia, mas o total não.",
+     "ex": [
+      "Um reservatório a \\(600\\,\\mathrm{K}\\) cede \\(600\\,\\mathrm{kJ}\\): perde \\(1\\,\\mathrm{kJ/K}\\).",
+      "Um a \\(300\\,\\mathrm{K}\\) recebe: ganha \\(2\\,\\mathrm{kJ/K}\\).",
+      "Total: \\(2 - 1 = 1\\,\\mathrm{kJ/K}\\) gerado."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "quente perde",
+        1
+       ],
+       [
+        "frio ganha",
+        2
+       ],
+       [
+        "gerado",
+        1
+       ]
+      ],
+      "un": "kJ/K"
+     }
+    },
+    {
+     "s": "Como a entropia é uma propriedade, basta saber o começo e o fim. Para calculá-la, há duas relações que juntam energia interna, pressão e volume. No gás ideal, ela sobe quando a temperatura sobe e cai quando a pressão sobe. No gráfico temperatura por entropia, a área sob um processo ideal é o calor.",
+     "ex": [
+      "Água líquida de \\(300\\) a \\(600\\,\\mathrm{K}\\), \\(c = 4{,}18\\).",
+      "\\(\\Delta s = 4{,}18 \\ln 2\\).",
+      "Isso dá cerca de \\(2{,}90\\,\\mathrm{kJ/(kg \\cdot K)}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "No gráfico T por s",
+       "Aparece como"
+      ],
+      "lin": [
+       [
+        "isoterma",
+        "linha horizontal"
+       ],
+       [
+        "adiabático ideal",
+        "linha vertical"
+       ],
+       [
+        "ciclo de Carnot",
+        "retângulo"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "A máquina perfeita não perde calor nem tem atrito: sua entropia fica igual, é <b>isentrópica</b>. A real gera entropia. Para dar nota, compare as duas partindo do mesmo ponto e chegando à mesma pressão. A turbina real entrega menos que a ideal. O compressor real consome mais. Essa nota é a <b>eficiência isentrópica</b>.",
+     "ex": [
+      "Turbina: entra com \\(h = 1000\\), ideal sairia com \\(600\\), real sai com \\(650\\).",
+      "Nota: \\((1000 - 650)/(1000 - 600) = 87{,}5\\%\\).",
+      "Compressor: ideal \\(300\\) a \\(500\\), real até \\(550\\): \\(200/250 = 80\\%\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Turbina",
+       "real dividido pelo ideal"
+      ],
+      "b": [
+       "Compressor",
+       "ideal dividido pelo real"
+      ]
+     }
+    },
+    {
+     "s": "Para achar onde se perde, faça a conta da entropia: o que sai menos o que entra, descontando o calor trocado. A sobra é o que foi gerado. Se der negativa, o equipamento é impossível. Calor descendo um degrau grande de temperatura, mistura de quente com frio e válvulas são fontes comuns.",
+     "ex": [
+      "Questão: turbina adiabática com \\(s_1 = 7{,}0\\) e \\(s_2 = 7{,}3\\,\\mathrm{kJ/(kg \\cdot K)}\\).",
+      "Gerado: \\(7{,}3 - 7{,}0 = 0{,}3\\). Positivo, é possível.",
+      "Se fosse \\(s_2 = 6{,}8\\), violaria a segunda lei."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Geração positiva",
+       "processo real possível"
+      ],
+      "b": [
+       "Geração negativa",
+       "processo impossível"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A entropia total nunca diminui, mas a de um corpo pode.",
+    "Adiabático e reversível significa entropia constante.",
+    "Real entrega menos na turbina e gasta mais no compressor.",
+    "Calor passando por grande diferença de temperatura gera entropia."
+   ]
+  },
+  {
+   "t": "Ciclos de potência: Rankine, Otto, Diesel e Brayton",
+   "frase": "Usinas, carros e aviões seguem ciclos ideais; pressão e temperatura altas elevam o rendimento.",
+   "gancho": "O motor do carro, a turbina do avião e a usina a vapor repetem sempre os mesmos quatro passos: apertar, aquecer, expandir, esfriar.",
+   "palavras": [
+    [
+     "ciclo ideal",
+     "versão simplificada do motor, sem atrito nem perdas internas"
+    ],
+    [
+     "razão de compressão",
+     "volume antes dividido pelo volume depois de apertar"
+    ],
+    [
+     "razão de pressões",
+     "pressão depois dividida pela pressão antes"
+    ],
+    [
+     "trabalho líquido",
+     "o que a expansão dá menos o que a compressão gasta"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um motor real é complicado. Para entender o que importa, trocamos por uma versão limpa: o <b>ciclo ideal</b>, sem atrito. Nos motores, imaginamos só ar rodando, e a queima vira calor vindo de fora. O rendimento sobe quando o calor entra mais quente e sai mais frio, como ensinou Carnot.",
+     "ex": [
+      "Calor entra a uma média de \\(900\\,\\mathrm{K}\\) e sai a \\(300\\,\\mathrm{K}\\).",
+      "Rendimento ideal: \\(1 - 300/900 \\approx 67\\%\\).",
+      "Se a saída subir para \\(450\\,\\mathrm{K}\\), cai para \\(50\\%\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Motor real",
+       "ar entra, queima e sai"
+      ],
+      "b": [
+       "Ciclo ideal",
+       "mesmo ar, calor de fora, sem atrito"
+      ]
+     }
+    },
+    {
+     "s": "A usina a vapor tem quatro peças em roda. A <b>bomba</b> empurra água líquida, a <b>caldeira</b> ferve, a <b>turbina</b> gira com o vapor, o <b>condensador</b> volta tudo a líquido. O truque é bombear líquido, que quase não muda de volume e custa pouco. Ciclo chamado <b>Rankine</b>.",
+     "ex": [
+      "Turbina entrega \\(1000\\,\\mathrm{kJ/kg}\\) e a bomba gasta \\(10\\).",
+      "Trabalho líquido: \\(990\\,\\mathrm{kJ/kg}\\).",
+      "Com \\(3000\\,\\mathrm{kJ/kg}\\) de calor, rende \\(990/3000 = 33\\%\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Bomba",
+       "Caldeira",
+       "Turbina",
+       "Condensador"
+      ]
+     }
+    },
+    {
+     "s": "No motor a gasolina, o ar com combustível é apertado e uma faísca queima tudo quase num instante: ciclo <b>Otto</b>. No diesel, só o ar é apertado, muito forte, e o combustível entra depois: ciclo <b>Diesel</b>. Apertar mais rende mais. Mas na gasolina, apertar demais faz explodir antes da hora.",
+     "ex": [
+      "Otto com razão \\(r = 4\\) e \\(k = 1{,}4\\).",
+      "\\(1 - 1/4^{0{,}4} \\approx 42{,}6\\%\\).",
+      "Com \\(r = 9\\), sobe para cerca de \\(58{,}5\\%\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Otto",
+       "faísca; calor a volume constante"
+      ],
+      "b": [
+       "Diesel",
+       "ar muito apertado; calor a pressão constante"
+      ]
+     }
+    },
+    {
+     "s": "O avião a jato e a turbina a gás usam o ciclo <b>Brayton</b>: compressor, câmara de queima, turbina e saída. Apertar gás custa caro: grande parte do que a turbina produz volta para o compressor. Na usina, o escape ainda muito quente ferve água para um ciclo a vapor: é o <b>ciclo combinado</b>.",
+     "ex": [
+      "Questão: Brayton com \\(r_p = 6\\) e \\(k = 1{,}4\\). Qual o rendimento ideal?",
+      "Expoente: \\((k-1)/k = 0{,}4/1{,}4\\).",
+      "\\(1 - 1/6^{0{,}4/1{,}4} \\approx 40{,}1\\%\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Compressor",
+       "Câmara de queima",
+       "Turbina",
+       "Escape"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Rankine usa vapor e bombeia líquido, gastando pouco.",
+    "Otto aquece a volume fixo; diesel, a pressão fixa.",
+    "Brayton é a turbina a gás, com compressor caro.",
+    "Mais compressão ou mais temperatura tende a render mais."
+   ]
+  },
+  {
+   "t": "Refrigeração, bombas de calor e exergia",
+   "frase": "A geladeira move calor evaporando e condensando um fluido, e a exergia mede o trabalho ainda aproveitável.",
+   "gancho": "Passe álcool na mão: você sente frio enquanto ele evapora. A geladeira usa esse efeito sem parar.",
+   "palavras": [
+    [
+     "evaporador",
+     "onde o fluido ferve a baixa pressão e retira calor"
+    ],
+    [
+     "condensador",
+     "onde o fluido vira líquido e entrega calor"
+    ],
+    [
+     "válvula de expansão",
+     "passagem apertada que derruba a pressão e a temperatura"
+    ],
+    [
+     "exergia",
+     "máximo trabalho útil que se pode tirar em relação ao ambiente"
+    ],
+    [
+     "estado morto",
+     "igual ao ambiente, sem capacidade de gerar trabalho"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um fluido que ferve rouba calor do lugar. A geladeira faz ferver lá dentro, a baixa pressão, e depois o condensa atrás, a alta pressão, soltando o calor. O <b>compressor</b> sobe a pressão do vapor. A <b>válvula de expansão</b> a derruba. É o ciclo de Carnot ao contrário, adaptado para ser prático.",
+     "ex": [
+      "Dentro: o fluido evapora e pega calor.",
+      "Compressor: aperta o vapor e o esquenta.",
+      "Atrás da geladeira: condensa e solta calor.",
+      "Válvula: pressão cai e tudo recomeça."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Evaporar",
+       "Comprimir",
+       "Condensar",
+       "Expandir na válvula"
+      ]
+     }
+    },
+    {
+     "s": "A máquina real não é perfeita. O compressor gasta mais que o ideal, os canos perdem pressão e o fluido precisa sobrar um pouco quente. Cada falha gera entropia e reduz o <b>COP</b>. O fluido escolhido também importa: os antigos estragavam a camada de ozônio, e outros aquecem o planeta.",
+     "ex": [
+      "Valores por quilograma: \\(h_1 = 250\\), \\(h_2 = 290\\), \\(h_4 = h_3 = 100\\).",
+      "Frio retirado: \\(250 - 100 = 150\\,\\mathrm{kJ/kg}\\).",
+      "Trabalho: \\(40\\); COP \\(= 150/40 = 3{,}75\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "COP_R = \\frac{h_1 - h_4}{h_2 - h_1}",
+      "leg": [
+       "h₁: saída do evaporador",
+       "h₂: saída do compressor",
+       "h₄ = h₃: após a válvula"
+      ]
+     }
+    },
+    {
+     "s": "Vire a geladeira do avesso: fria para fora de casa e quente para dentro. É a <b>bomba de calor</b>, que aquece trazendo energia da rua. Para frios extremos, empilham-se dois ciclos. Há também sistemas que usam calor no lugar do compressor, e os aviões esfriam com o próprio ar comprimido.",
+     "ex": [
+      "Mesmo ciclo: calor entregue \\(= 290 - 100 = 190\\,\\mathrm{kJ/kg}\\).",
+      "\\(COP_{BC} = 190/40 = 4{,}75\\).",
+      "É o COP da geladeira, \\(3{,}75\\), mais \\(1\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Geladeira",
+       "o que interessa é o frio retirado"
+      ],
+      "b": [
+       "Bomba de calor",
+       "o que interessa é o calor entregue"
+      ]
+     }
+    },
+    {
+     "s": "Água morna e gás muito quente podem ter a mesma energia, mas não o mesmo valor. A <b>exergia</b> diz quanto trabalho ainda se tira, tendo o ambiente como piso. Perdas destroem exergia na proporção da entropia gerada. Na usina, a maior destruição está na caldeira, não no condensador.",
+     "ex": [
+      "Questão: \\(600\\,\\mathrm{kJ}\\) de calor a \\(600\\,\\mathrm{K}\\), ambiente a \\(300\\,\\mathrm{K}\\). Qual a exergia?",
+      "\\(X = 600 \\times (1 - 300/600) = 300\\,\\mathrm{kJ}\\).",
+      "Os outros \\(300\\) não podem virar trabalho."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "energia",
+        600
+       ],
+       [
+        "exergia",
+        300
+       ]
+      ],
+      "un": "kJ"
+     }
+    }
+   ],
+   "resumo": [
+    "Compressor, condensador, válvula e evaporador formam o ciclo.",
+    "Na válvula, a entalpia se mantém.",
+    "A bomba de calor tem COP igual ao da geladeira mais 1.",
+    "Energia se conserva, mas exergia se destrói."
+   ]
+  }
+ ]
+}

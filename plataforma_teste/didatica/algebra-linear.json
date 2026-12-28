@@ -1,0 +1,975 @@
+{
+ "slug": "algebra-linear",
+ "aulas": [
+  {
+   "t": "Sistemas lineares e matrizes",
+   "frase": "Um sistema linear junta várias equações, e matrizes permitem resolvê-lo de forma organizada.",
+   "gancho": "Na lanchonete, dois sucos e um pão custam 11, um suco e um pão custam 7. Dá para descobrir cada preço.",
+   "palavras": [
+    [
+     "sistema linear",
+     "várias equações de primeiro grau com as mesmas incógnitas"
+    ],
+    [
+     "matriz",
+     "tabela de números em linhas e colunas"
+    ],
+    [
+     "pivô",
+     "primeiro número diferente de zero de uma linha escalonada"
+    ],
+    [
+     "posto",
+     "quantidade de pivôs"
+    ],
+    [
+     "inversa",
+     "matriz que desfaz a ação de outra"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Duas ruas retas podem se cruzar uma vez, correr lado a lado sem se tocar, ou ser a mesma rua. Cada equação de duas incógnitas é uma reta. Resolver o <b>sistema</b> é achar onde todas se encontram. Também dá para pensar em misturar colunas até formar o resultado desejado.",
+     "ex": [
+      "Sistema: \\(2s+p=11\\) e \\(s+p=7\\).",
+      "Subtraindo: \\(s=4\\).",
+      "Então \\(p=3\\): um único ponto de encontro."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "retas",
+       "soluções"
+      ],
+      "lin": [
+       [
+        "se cruzam",
+        "uma"
+       ],
+       [
+        "paralelas",
+        "nenhuma"
+       ],
+       [
+        "a mesma",
+        "infinitas"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Para organizar um quarto, você faz uma coisa de cada vez sem jogar nada fora. A <b>eliminação de Gauss</b> mexe nas linhas sem mudar as respostas: trocar, multiplicar ou somar um múltiplo de outra. O objetivo é criar uma escada de zeros. Depois resolve-se de baixo para cima.",
+     "ex": [
+      "De \\(x+y=5\\) e \\(3x+y=9\\), faça a 2ª menos 3 vezes a 1ª.",
+      "Fica \\(-2y=-6\\), logo \\(y=3\\).",
+      "Voltando: \\(x=5-3=2\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Monte a matriz",
+       "Zere abaixo do pivô",
+       "Siga para a direita",
+       "Resolva de baixo para cima"
+      ]
+     }
+    },
+    {
+     "s": "Uma receita que usa outra receita é uma composição. <b>Multiplicar matrizes</b> é aplicar uma ação depois da outra, por isso a ordem importa: calçar a meia depois do sapato não funciona. A <b>inversa</b> desfaz a ação. Ela existe em matrizes \\(2\\times2\\) só quando \\(ad-bc\\) não é zero.",
+     "ex": [
+      "\\(A=\\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}\\): \\(ad-bc=2-1=1\\).",
+      "Inversa: \\(\\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix}\\).",
+      "Com \\(b=(11,7)\\), \\(A^{-1}b=(4,3)\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "AB",
+       "primeiro B, depois A"
+      ],
+      "b": [
+       "BA",
+       "primeiro A, depois B: costuma dar outro"
+      ]
+     }
+    },
+    {
+     "s": "Numa rede elétrica, o que entra num ponto tem de sair. Cada ponto e cada volta dão uma equação. Em química é parecido: átomos não somem numa reação. Contar cada elemento dá um sistema. A sobra de liberdade é escolher a quantidade, e costumamos usar os menores inteiros.",
+     "ex": [
+      "\\(a\\,\\mathrm{H_2}+b\\,\\mathrm{O_2}\\to c\\,\\mathrm{H_2O}\\).",
+      "Hidrogênio: \\(2a=2c\\); oxigênio: \\(2b=c\\).",
+      "Com \\(b=1\\): \\(c=2\\) e \\(a=2\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "átomo",
+       "antes",
+       "depois"
+      ],
+      "lin": [
+       [
+        "H",
+        "4",
+        "4"
+       ],
+       [
+        "O",
+        "2",
+        "2"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Há uma, nenhuma ou infinitas soluções.",
+    "Escalonar não muda as soluções.",
+    "A ordem no produto de matrizes importa.",
+    "Linha \\(0=c\\) com \\(c\\ne 0\\) significa sem solução."
+   ]
+  },
+  {
+   "t": "Vetores no espaço, retas e planos",
+   "frase": "Com produto escalar, vetorial e misto, você mede ângulos, áreas, volumes e distâncias no espaço.",
+   "gancho": "Para pendurar uma prateleira firme, importa a direção da força. Vetores guardam tamanho e direção juntos.",
+   "palavras": [
+    [
+     "vetor",
+     "seta com tamanho, direção e sentido"
+    ],
+    [
+     "produto escalar",
+     "número que mede o quanto dois vetores concordam"
+    ],
+    [
+     "produto vetorial",
+     "vetor perpendicular aos outros dois"
+    ],
+    [
+     "normal",
+     "vetor que sai reto de um plano"
+    ],
+    [
+     "reversas",
+     "retas que não se cruzam nem são paralelas"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Para ir da sua cadeira até a lâmpada, você anda para o lado, para a frente e para cima. Esses três números são um <b>vetor</b>. O <b>produto escalar</b> diz o quanto dois vetores apontam juntos. A <b>projeção</b> é a sombra de um sobre o outro, feita com luz perpendicular.",
+     "ex": [
+      "\\(u=(1,2,2)\\) tem tamanho \\(\\sqrt{1+4+4}=3\\).",
+      "Com \\(v=(2,1,-2)\\): \\(u\\cdot v=2+2-4=0\\).",
+      "São perpendiculares."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Escalar positivo",
+       "ângulo agudo"
+      ],
+      "b": [
+       "Escalar negativo",
+       "ângulo obtuso"
+      ]
+     }
+    },
+    {
+     "s": "Ao girar um parafuso, ele avança numa direção perpendicular ao giro da chave. O <b>produto vetorial</b> cria essa seta perpendicular, com tamanho igual à área do paralelogramo. Trocando a ordem, ela inverte. O <b>produto misto</b> mede o volume de uma caixa torta: se der zero, ela é achatada.",
+     "ex": [
+      "\\((2,0,0)\\times(0,3,0)=(0,0,6)\\).",
+      "A área do retângulo é \\(6\\).",
+      "Com \\((0,0,4)\\), o volume é \\(6\\cdot 4=24\\)."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "u",
+        "direita",
+        3
+       ],
+       [
+        "v",
+        "cima",
+        3
+       ],
+       [
+        "u x v (sai da tela)",
+        "ne",
+        2
+       ]
+      ],
+      "leg": "o resultado é perpendicular a u e v"
+     }
+    },
+    {
+     "s": "Um avião que voa reto precisa de um ponto de partida e uma direção: isso define uma <b>reta</b>. Um tampo de mesa precisa de um ponto e de uma seta em pé: isso define um <b>plano</b>. Os números na frente de \\(x\\), \\(y\\) e \\(z\\) já dizem essa seta, a <b>normal</b>.",
+     "ex": [
+      "Reta: \\((1,0,0)+t(1,1,1)\\).",
+      "No plano \\(x+y+z=7\\): \\(1+3t=7\\), então \\(t=2\\).",
+      "O encontro é \\((3,2,2)\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "objeto",
+       "o que define"
+      ],
+      "lin": [
+       [
+        "reta",
+        "ponto e vetor diretor"
+       ],
+       [
+        "plano",
+        "ponto e vetor normal"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "A menor distância de você até a parede é em linha reta, fazendo ângulo reto com ela. É o que a fórmula faz: pega o caminho até o plano e guarda só a parte na direção da normal. Para duas retas reversas, imagine uma caixa e divida o volume pela área da base.",
+     "ex": [
+      "Distância de \\((0,0,0)\\) a \\(2x+2y+z-9=0\\).",
+      "Numerador: \\(|-9|=9\\).",
+      "Normal: \\(\\sqrt{4+4+1}=3\\), logo \\(D=3\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache a normal",
+       "Substitua o ponto",
+       "Tire o módulo",
+       "Divida pelo tamanho da normal"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Escalar zero indica ângulo reto.",
+    "Vetorial mede área e muda de sinal se trocar a ordem.",
+    "A normal define o plano.",
+    "Distância é sempre pelo caminho perpendicular."
+   ]
+  },
+  {
+   "t": "Espaços vetoriais e bases",
+   "frase": "Espaço vetorial é qualquer conjunto em que se pode somar e multiplicar por números.",
+   "gancho": "Juntar duas músicas ou aumentar o volume de uma produz outra música. Muitas coisas se comportam como setas.",
+   "palavras": [
+    [
+     "subespaço",
+     "parte de um espaço que também é um espaço"
+    ],
+    [
+     "linearmente independente",
+     "nenhum vetor é mistura dos outros"
+    ],
+    [
+     "base",
+     "o menor conjunto que gera tudo"
+    ],
+    [
+     "dimensão",
+     "quantos vetores há numa base"
+    ],
+    [
+     "núcleo",
+     "os vetores que a matriz leva ao zero"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa receita, você soma ingredientes e dobra quantidades. Listas de números, polinômios e sons também aceitam isso: são <b>espaços vetoriais</b>. Um <b>subespaço</b> é uma parte fechada: somando ou esticando, você não sai dela. Por isso ela precisa passar pela origem, o zero.",
+     "ex": [
+      "A reta \\(y=2x\\): \\((1,2)+(3,6)=(4,8)\\), continua nela.",
+      "O dobro de \\((1,2)\\) é \\((2,4)\\), também nela.",
+      "Já \\(y=2x+1\\) não contém \\((0,0)\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Reta pela origem",
+       "é subespaço"
+      ],
+      "b": [
+       "Reta fora da origem",
+       "não é subespaço"
+      ]
+     }
+    },
+    {
+     "s": "Para chegar a qualquer ponto de um mapa bastam duas direções diferentes. Uma terceira seria repetida. Vetores sem repetição são <b>independentes</b>. Se eles alcançam tudo, formam uma <b>base</b>. Toda base tem o mesmo tamanho, a <b>dimensão</b>. Os números que você usa para montar um vetor são suas coordenadas.",
+     "ex": [
+      "Base \\((1,0)\\), \\((1,1)\\) para o vetor \\((5,3)\\).",
+      "O segundo dá a altura: usa 3 vezes, chegando a \\((3,3)\\).",
+      "Faltam 2 do primeiro: coordenadas \\((2,3)\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "conjunto",
+       "gera o plano?",
+       "independente?"
+      ],
+      "lin": [
+       [
+        "(1,0)",
+        "não",
+        "sim"
+       ],
+       [
+        "(1,0) e (0,1)",
+        "sim",
+        "sim"
+       ],
+       [
+        "(1,0), (0,1), (1,1)",
+        "sim",
+        "não"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Uma máquina pode juntar coisas diferentes num mesmo resultado. Numa matriz, o que ela zera forma o <b>núcleo</b>. O que ela consegue produzir é o <b>espaço-coluna</b>. O número de colunas se divide entre os dois: parte vira resultado, parte se perde. Isso é o <b>posto-nulidade</b>.",
+     "ex": [
+      "\\(A=[\\,1\\ \\ 1\\ \\ 1\\,]\\) soma três números: posto 1.",
+      "O núcleo é \\(x+y+z=0\\), um plano de dimensão 2.",
+      "Confira: \\(1+2=3\\) colunas."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "posto",
+        1
+       ],
+       [
+        "nulidade",
+        2
+       ],
+       [
+        "colunas",
+        3
+       ]
+      ],
+      "un": "dimensão"
+     }
+    },
+    {
+     "s": "Em muitos problemas, duas soluções podem ser somadas e continuam sendo solução. É a <b>superposição</b>, como ondas na água que se somam. Então poucas soluções básicas geram todas. Trocar de base é trocar o ponto de vista: o objeto é o mesmo, mas os números mudam.",
+     "ex": [
+      "Para \\(y''+y=0\\), a base é \\(\\cos t\\) e \\(\\sen t\\).",
+      "Com \\(y(0)=2\\) e \\(y'(0)=5\\): \\(y=2\\cos t+5\\sen t\\).",
+      "Em \\(t=0\\), o valor é 2, como pedido."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache soluções básicas",
+       "Misture com pesos",
+       "Ajuste pelas condições iniciais"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Subespaço precisa conter o zero.",
+    "Base é independente e gera tudo.",
+    "Posto mais nulidade é o número de colunas.",
+    "A base muda os números, não o vetor."
+   ]
+  },
+  {
+   "t": "Transformações lineares",
+   "frase": "Transformação linear é uma máquina que mantém a origem e preserva somas, e vira uma matriz.",
+   "gancho": "Girar ou ampliar uma foto no celular move cada ponto seguindo a mesma regra simples.",
+   "palavras": [
+    [
+     "transformação linear",
+     "regra que respeita somas e multiplicações por número"
+    ],
+    [
+     "imagem",
+     "tudo o que a transformação produz"
+    ],
+    [
+     "núcleo",
+     "o que ela leva ao zero"
+    ],
+    [
+     "isomorfismo",
+     "transformação que pode ser desfeita sem perder nada"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Imagine um papel quadriculado de borracha, preso no centro. Você pode esticar ou girar, desde que as linhas continuem retas e igualmente espaçadas. Isso é <b>linear</b>. Arrastar a folha inteira não é, pois move o centro. Somar e depois transformar dá o mesmo que transformar e depois somar.",
+     "ex": [
+      "\\(T(x,y)=(2x,3y)\\): \\(T(1,1)=(2,3)\\).",
+      "\\(T(2,2)=(4,6)\\), o dobro.",
+      "Já \\(S(x,y)=(x+1,y)\\) leva \\((0,0)\\) a \\((1,0)\\): não é linear."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Linear",
+       "origem fixa, grade regular"
+      ],
+      "b": [
+       "Não linear",
+       "entorta ou desloca a origem"
+      ]
+     }
+    },
+    {
+     "s": "Para saber o que a máquina faz com tudo, basta testar os vetores de um passo para o lado e um para cima. Os resultados são as <b>colunas</b> da matriz. Qualquer outro vetor é uma mistura desses passos, e a máquina preserva a mistura. Fazer duas transformações é multiplicar matrizes.",
+     "ex": [
+      "Giro de \\(90^\\circ\\): \\((1,0)\\) vai a \\((0,1)\\) e \\((0,1)\\) vai a \\((-1,0)\\).",
+      "Matriz: \\(\\begin{bmatrix}0&-1\\\\1&0\\end{bmatrix}\\).",
+      "Ela leva \\((2,3)\\) a \\((-3,2)\\)."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "Antes: (1,0)",
+        "direita",
+        3
+       ],
+       [
+        "Depois do giro",
+        "cima",
+        3
+       ]
+      ],
+      "leg": "giro de 90 graus"
+     }
+    },
+    {
+     "s": "A sombra de um objeto perde a altura: pontos diferentes dão a mesma sombra. O que vira zero é o <b>núcleo</b>. O que aparece no chão é a <b>imagem</b>. Somando as duas dimensões, sai a dimensão de partida. Se só o zero vira zero, nada se confunde e dá para voltar.",
+     "ex": [
+      "\\(P(x,y)=(x,0)\\): sombra no eixo.",
+      "\\(P(3,1)=P(3,7)=(3,0)\\).",
+      "Núcleo de dimensão 1 e imagem de dimensão 1: soma 2."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "núcleo",
+        1
+       ],
+       [
+        "imagem",
+        1
+       ],
+       [
+        "partida",
+        2
+       ]
+      ],
+      "un": "dimensão"
+     }
+    },
+    {
+     "s": "Jogos multiplicam matrizes para girar e aproximar objetos. Para também deslocar, usam um número 1 extra, um truque chamado <b>coordenadas homogêneas</b>. Astrônomos giram o sistema de coordenadas do céu. A derivada também é linear: derivar uma soma é somar as derivadas.",
+     "ex": [
+      "Escalar por 2 e depois girar \\(90^\\circ\\) o vetor \\((1,0)\\).",
+      "Escala: \\((2,0)\\).",
+      "Giro: \\((0,2)\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Objeto",
+       "Escala",
+       "Rotação",
+       "Projeção na tela"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A origem sempre fica no lugar.",
+    "As colunas mostram para onde vai a base.",
+    "Núcleo só com zero significa injetora.",
+    "Compor é multiplicar na ordem certa."
+   ]
+  },
+  {
+   "t": "Produto interno, ortogonalidade, Gram-Schmidt e mínimos quadrados",
+   "frase": "Produto interno define ângulos, projeções e o melhor ajuste quando os dados não se encaixam.",
+   "gancho": "Você mediu a mesma coisa várias vezes e os pontos não formam reta perfeita. Qual reta usar?",
+   "palavras": [
+    [
+     "produto interno",
+     "regra que mede concordância entre dois vetores"
+    ],
+    [
+     "ortogonal",
+     "que forma ângulo reto, sem nada em comum"
+    ],
+    [
+     "projeção",
+     "a sombra de um vetor sobre outro"
+    ],
+    [
+     "mínimos quadrados",
+     "ajuste que torna a soma dos erros ao quadrado a menor"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Duas pessoas empurrando um carro ajudam mais se empurram na mesma direção. O <b>produto interno</b> mede essa concordância e permite definir comprimento e ângulo. Se ele é zero, as direções são <b>ortogonais</b>. A mesma ideia vale para funções, trocando a soma por uma integral.",
+     "ex": [
+      "\\(u=(3,4)\\): \\(\\|u\\|=\\sqrt{9+16}=5\\).",
+      "Com \\(v=(-4,3)\\): \\(\\langle u,v\\rangle=-12+12=0\\).",
+      "Pitágoras: \\(\\|u+v\\|^2=50=25+25\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Setas",
+       "soma dos produtos"
+      ],
+      "b": [
+       "Funções",
+       "integral do produto"
+      ]
+     }
+    },
+    {
+     "s": "Ao meio-dia, a sombra de um galho no chão cai reta para baixo. A <b>projeção</b> é essa sombra: o ponto da reta mais perto do vetor. O que sobra, o erro, fica em ângulo reto com a reta. Para espaços maiores, como um plano, a ideia é a mesma.",
+     "ex": [
+      "Projete \\(b=(3,4)\\) em \\(a=(1,0)\\).",
+      "\\(p=(3/1)\\,a=(3,0)\\).",
+      "Erro \\((0,4)\\), e \\(a\\cdot(0,4)=0\\)."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "Vetor b",
+        "ne",
+        4
+       ],
+       [
+        "Sombra p",
+        "direita",
+        3
+       ],
+       [
+        "Erro",
+        "cima",
+        2
+       ]
+      ],
+      "leg": "b é a sombra mais o erro"
+     }
+    },
+    {
+     "s": "Se duas instruções de um mapa se sobrepõem, você tira a parte repetida de uma. <b>Gram-Schmidt</b> faz isso: de cada vetor, remove a sombra sobre os anteriores. O que sobra é perpendicular a todos. Depois ajusta cada um para tamanho 1. Guardar as contas dá \\(A=QR\\).",
+     "ex": [
+      "Comece com \\(v_1=(1,0)\\) e \\(v_2=(2,3)\\).",
+      "A sombra de \\(v_2\\) em \\(v_1\\) é \\((2,0)\\).",
+      "Sobra \\((0,3)\\), que normalizado é \\((0,1)\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Guarde o primeiro",
+       "Tire as sombras",
+       "Fique com a sobra",
+       "Divida pelo tamanho"
+      ]
+     }
+    },
+    {
+     "s": "Três amigos medem o mesmo valor e dizem números diferentes. Não há um que sirva a todos, então escolhemos o que erra menos ao quadrado. Com várias medições e uma reta, é igual. A resposta é a projeção dos dados no que o modelo consegue produzir: <b>mínimos quadrados</b>.",
+     "ex": [
+      "Medidas 4, 5 e 9 do mesmo valor \\(x\\).",
+      "A equação \\(A^TAx=A^Tb\\) vira \\(3x=18\\), logo \\(x=6\\).",
+      "Erros \\(-2,-1,3\\) somam zero."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        9
+       ]
+      ],
+      "x": "medida",
+      "y": "valor"
+     }
+    }
+   ],
+   "resumo": [
+    "Ortogonal quer dizer produto interno zero.",
+    "O erro da projeção é perpendicular.",
+    "Gram-Schmidt tira as partes repetidas.",
+    "O ajuste resolve \\(A^TAx=A^Tb\\)."
+   ]
+  },
+  {
+   "t": "Determinantes",
+   "frase": "O determinante diz quanto uma matriz multiplica áreas ou volumes e se ela pode ser desfeita.",
+   "gancho": "Ampliar uma foto em 2 vezes na largura e 3 na altura faz a área ficar 6 vezes maior.",
+   "palavras": [
+    [
+     "determinante",
+     "número que mede o fator de área ou volume com sinal"
+    ],
+    [
+     "cofator",
+     "determinante menor com um sinal"
+    ],
+    [
+     "singular",
+     "matriz sem inversa, de determinante zero"
+    ],
+    [
+     "regra de Cramer",
+     "solução de sistema como razão de determinantes"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Pegue um quadrado de lado 1 e deforme-o com a matriz. Vira um paralelogramo. O <b>determinante</b> é a área dele, com um sinal que indica espelhamento. Se o resultado for achatado numa linha, a área é zero e não dá para voltar, porque a informação se perdeu.",
+     "ex": [
+      "Colunas \\((2,0)\\) e \\((1,3)\\): \\(\\det=2\\cdot 3-1\\cdot 0=6\\).",
+      "Trocando as colunas: \\(-6\\).",
+      "Colunas \\((1,2)\\) e \\((2,4)\\): \\(4-4=0\\)."
+     ],
+     "v": {
+      "tipo": "grade",
+      "l": 2,
+      "c": 3,
+      "cheias": 6,
+      "leg": "área 2 por 3 = 6"
+     }
+    },
+    {
+     "s": "Empurrar as cartas de um baralho para o lado muda a forma, mas não o volume. Somar a uma linha um múltiplo de outra faz o mesmo: não muda o determinante. Trocar linhas inverte o sinal. Depois de zerar abaixo da diagonal, basta multiplicar os números da diagonal.",
+     "ex": [
+      "\\(\\begin{bmatrix}2&1\\\\4&5\\end{bmatrix}\\): faça \\(L_2-2L_1=(0,3)\\).",
+      "Diagonal: \\(2\\cdot 3=6\\).",
+      "Confira: \\(10-4=6\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "operação",
+       "efeito no det"
+      ],
+      "lin": [
+       [
+        "trocar linhas",
+        "muda o sinal"
+       ],
+       [
+        "linha vezes c",
+        "multiplica por c"
+       ],
+       [
+        "somar múltiplo",
+        "não muda"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Para calcular um determinante grande, você o quebra em menores, como dividir uma tarefa. Cada parte menor, com um sinal de tabuleiro, é um <b>cofator</b>. A <b>regra de Cramer</b> troca uma coluna pelos resultados e divide dois determinantes. É ótima em problemas pequenos.",
+     "ex": [
+      "Sistema \\(2x+y=5\\), \\(x+y=3\\): \\(\\det=2-1=1\\).",
+      "\\(x\\): troque a 1ª coluna, \\(5\\cdot 1-1\\cdot 3=2\\).",
+      "\\(y\\): \\(2\\cdot 3-5\\cdot 1=1\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Teoria e 2x2",
+       "Cramer e cofatores"
+      ],
+      "b": [
+       "Matrizes grandes",
+       "eliminação"
+      ]
+     }
+    },
+    {
+     "s": "Ao mudar de um mapa quadrado para um mapa de fatias, cada pedacinho muda de tamanho, e o determinante diz quanto. Em vibrações, ele se anula exatamente nas frequências naturais. Se o determinante de um problema é zero, há uma folga: algo pode se mexer livremente.",
+     "ex": [
+      "Triângulo com vértices \\((0,0)\\), \\((4,0)\\) e \\((0,3)\\).",
+      "\\(\\det=4\\cdot 3-0=12\\).",
+      "Área: \\(12/2=6\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "A = \\tfrac12 |\\det[P\\;Q]|",
+      "leg": [
+       "A: área do triângulo",
+       "P e Q: vértices",
+       "o terceiro vértice é a origem"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "\\(\\det=0\\) significa achatar, sem inversa.",
+    "Trocar linhas muda o sinal.",
+    "Determinante do produto é o produto.",
+    "Para matrizes grandes, escalone."
+   ]
+  },
+  {
+   "t": "Autovalores, autovetores e diagonalização",
+   "frase": "Autovetores são direções que a matriz só estica, e o fator de esticamento é o autovalor.",
+   "gancho": "Puxando uma camiseta só para os lados, algumas linhas continuam na mesma direção, apenas mais compridas.",
+   "palavras": [
+    [
+     "autovetor",
+     "vetor que mantém a direção ao ser transformado"
+    ],
+    [
+     "autovalor",
+     "fator pelo qual o autovetor é esticado"
+    ],
+    [
+     "traço",
+     "soma dos números da diagonal"
+    ],
+    [
+     "diagonalizar",
+     "escrever a matriz como esticamentos em eixos próprios"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Gire um globo: quase tudo muda de lugar, mas o eixo aponta para o mesmo lado. Uma direção que a transformação preserva, só esticando, é um <b>autovetor</b>. O fator é o <b>autovalor</b>. Se for negativo, inverte o sentido. Numa rotação de um quarto de volta no plano, nenhuma seta comum se mantém.",
+     "ex": [
+      "\\(A=\\begin{bmatrix}3&0\\\\0&2\\end{bmatrix}\\): \\(A(1,0)=(3,0)\\), autovalor 3.",
+      "\\(A(0,1)=(0,2)\\), autovalor 2.",
+      "\\(A(1,1)=(3,2)\\): mudou de direção."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "Eixo x, vezes 3",
+        "direita",
+        3
+       ],
+       [
+        "Eixo y, vezes 2",
+        "cima",
+        2
+       ]
+      ],
+      "leg": "os eixos não giram"
+     }
+    },
+    {
+     "s": "Para achar essas direções, pergunte quando a matriz menos \\(\\lambda\\) achata algo até zero. Isso ocorre quando seu determinante zera. Em \\(2\\times2\\), basta resolver uma equação do segundo grau. A soma das respostas é o traço. Para matrizes enormes, computadores multiplicam repetidamente até a direção se estabilizar.",
+     "ex": [
+      "\\(A=\\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}\\): \\(\\lambda^2-4\\lambda+3=0\\).",
+      "Raízes \\(1\\) e \\(3\\): soma 4, produto 3.",
+      "Para \\(3\\), o autovetor é \\((1,1)\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Monte A menos λI",
+       "Iguale o det a zero",
+       "Ache os λ",
+       "Ache os autovetores"
+      ]
+     }
+    },
+    {
+     "s": "Olhando um móvel pelo ângulo certo, um movimento complicado vira só esticar em cada eixo. <b>Diagonalizar</b> é mudar para a base de autovetores. Potências ficam fáceis: basta elevar cada fator. Nem toda matriz permite, pois podem faltar direções. Matrizes simétricas sempre permitem, com eixos perpendiculares.",
+     "ex": [
+      "Na matriz anterior, autovalores 3 e 1.",
+      "Então \\(A^4\\) tem autovalores \\(81\\) e \\(1\\).",
+      "Traço de \\(A^4\\): \\(82\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "λ = 3",
+        3
+       ],
+       [
+        "3²",
+        9
+       ],
+       [
+        "3³",
+        27
+       ],
+       [
+        "3⁴",
+        81
+       ]
+      ],
+      "un": "valor"
+     }
+    },
+    {
+     "s": "Duas cidades trocam moradores todo ano na mesma proporção. Depois de muito tempo, a divisão para de mudar: é o autovetor de autovalor 1. O mesmo aparece em vibrações, energia de átomos e buscadores da internet. O autovalor maior que 1 indica crescimento; menor que 1, sumiço.",
+     "ex": [
+      "A cada ano, 20% de A vão para B e 10% de B vão para A.",
+      "No equilíbrio, \\(0{,}2a=0{,}1b\\), então \\(b=2a\\).",
+      "A divisão é \\(1/3\\) em A e \\(2/3\\) em B."
+     ],
+     "v": {
+      "tipo": "barra",
+      "partes": 3,
+      "cheias": 1,
+      "leg": "A fica com 1 de 3 partes"
+     }
+    }
+   ],
+   "resumo": [
+    "\\(Av=\\lambda v\\) com \\(v\\) não nulo.",
+    "Soma é o traço, produto é o determinante.",
+    "Diagonalizar facilita potências.",
+    "O maior autovalor manda a longo prazo."
+   ]
+  },
+  {
+   "t": "Formas quadráticas, cônicas, quádricas e SVD",
+   "frase": "Matrizes simétricas revelam os eixos principais de uma curva, e a SVD faz isso para qualquer matriz.",
+   "gancho": "Uma elipse desenhada torta fica simples quando você gira o papel até alinhar seus eixos.",
+   "palavras": [
+    [
+     "forma quadrática",
+     "expressão só com termos de grau 2"
+    ],
+    [
+     "eixos principais",
+     "direções em que somem os termos cruzados"
+    ],
+    [
+     "positiva definida",
+     "sempre maior que zero, fora da origem"
+    ],
+    [
+     "valor singular",
+     "fator de esticamento da SVD"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma tigela pode ser redonda, alongada ou torta. A fórmula da sua altura tem só quadrados e produtos: é uma <b>forma quadrática</b>. Uma matriz simétrica a guarda. Girando os eixos pelos autovetores, o produto some e sobram quadrados. Se todos os autovalores são positivos, a tigela abre para cima.",
+     "ex": [
+      "\\(Q=2x^2+2xy+2y^2\\) usa \\(\\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}\\).",
+      "Autovalores 3 e 1.",
+      "Nos novos eixos, \\(Q=3x'^2+y'^2\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Autovalores positivos",
+       "tigela: sempre sobe"
+      ],
+      "b": [
+       "Sinais opostos",
+       "sela: sobe e desce"
+      ]
+     }
+    },
+    {
+     "s": "Cortando um pão, a fatia pode ser oval ou de outro formato. Depois de girar, o sinal de cada autovalor diz o tipo. Dois positivos dão <b>elipse</b>; sinais opostos, <b>hipérbole</b>. Com três variáveis, surgem superfícies como ovos, selas e antenas parabólicas.",
+     "ex": [
+      "\\(4x^2+9y^2=36\\): já sem termo cruzado.",
+      "Semieixos: \\(\\sqrt{36/4}=3\\) e \\(\\sqrt{36/9}=2\\).",
+      "Os dois sinais positivos: é uma elipse."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "autovalores (k positivo)",
+       "curva"
+      ],
+      "lin": [
+       [
+        "++",
+        "elipse"
+       ],
+       [
+        "+ −",
+        "hipérbole"
+       ],
+       [
+        "+ 0",
+        "retas paralelas"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Toda transformação pode ser vista como três passos: girar, esticar em eixos e girar de novo. Essa é a <b>SVD</b>. Os tamanhos dos esticamentos são os <b>valores singulares</b>. Vale para qualquer matriz, mesmo não quadrada. Guardando só os maiores, fica uma boa aproximação.",
+     "ex": [
+      "\\(A=\\begin{bmatrix}3&0\\\\0&-2\\end{bmatrix}\\): \\(A^TA\\) tem 9 e 4.",
+      "Valores singulares: \\(3\\) e \\(2\\), sem sinal negativo.",
+      "Ficando só com o 3, o erro é \\(2\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Gire",
+       "Estique em cada eixo",
+       "Gire de novo"
+      ]
+     }
+    },
+    {
+     "s": "Um livro girando no ar é estável em dois eixos e cambaleia no do meio. Os autovetores da matriz de inércia são esses eixos. Em fotos, poucos valores singulares guardam quase toda a aparência, o que ajuda a comprimir. Em dados, mostram as direções que mais variam.",
+     "ex": [
+      "Foto de \\(100\\times100\\): \\(10\\,000\\) números.",
+      "Com 5 termos: \\(5\\cdot(100+100+1)=1005\\).",
+      "É cerca de um décimo do tamanho."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "original",
+        10000
+       ],
+       [
+        "5 termos",
+        1005
+       ],
+       [
+        "20 termos",
+        4020
+       ]
+      ],
+      "un": "números"
+     }
+    }
+   ],
+   "resumo": [
+    "O termo cruzado se divide ao meio na matriz.",
+    "Os sinais dos autovalores dizem o tipo de curva.",
+    "SVD é girar, esticar e girar.",
+    "Poucos valores singulares grandes resumem os dados."
+   ]
+  }
+ ]
+}

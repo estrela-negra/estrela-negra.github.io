@@ -1,0 +1,1119 @@
+{
+ "slug": "calculo-i",
+ "aulas": [
+  {
+   "t": "Limites e continuidade",
+   "frase": "Limite é o valor de que uma função se aproxima quando x chega perto de um ponto.",
+   "gancho": "O velocímetro mostra sua rapidez neste instante. Mas num instante você não anda nada. O limite resolve esse aperto.",
+   "palavras": [
+    [
+     "limite",
+     "valor do qual a função se aproxima"
+    ],
+    [
+     "limite lateral",
+     "aproximação só pela esquerda ou só pela direita"
+    ],
+    [
+     "indeterminação",
+     "conta como 0/0, que sozinha não diz o resultado"
+    ],
+    [
+     "contínua",
+     "sem furos nem saltos no gráfico"
+    ],
+    [
+     "assíntota",
+     "reta da qual o gráfico chega cada vez mais perto"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Você caminha até uma porta, sempre metade do que falta. Nunca precisa encostar para saber aonde vai. O <b>limite</b> é esse destino. A função pode nem existir naquele ponto, pois só olhamos os vizinhos. Se chegando pela esquerda e pela direita o destino é o mesmo, o limite existe.",
+     "ex": [
+      "Veja \\(f(x)=(x^2-9)/(x-3)\\), que não existe em 3.",
+      "Em \\(x=2{,}9\\) dá \\(5{,}9\\); em \\(x=3{,}1\\) dá \\(6{,}1\\).",
+      "Os dois lados apontam para 6."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        2,
+        5
+       ],
+       [
+        2.5,
+        5.5
+       ],
+       [
+        2.9,
+        5.9
+       ],
+       [
+        3.1,
+        6.1
+       ],
+       [
+        3.5,
+        6.5
+       ],
+       [
+        4,
+        7
+       ]
+      ],
+      "x": "x",
+      "y": "f(x)"
+     }
+    },
+    {
+     "s": "Primeiro tente colocar o número na conta. Se sair um valor, pronto. Se sair \\(0/0\\), é como um recado embaçado: a resposta existe ou não, mas está escondida. Para limpar, fatore e corte o pedaço que zera, ou multiplique pelo parceiro da raiz. Cortar vale porque \\(x\\) nunca é igual ao ponto.",
+     "ex": [
+      "\\((x^2-4x)/(x-4)\\) em \\(x=4\\) dá \\(0/0\\).",
+      "Fatore: \\(x(x-4)/(x-4)=x\\), para \\(x\\ne 4\\).",
+      "O limite é 4."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Substitua o número",
+       "Saiu valor: acabou",
+       "Saiu 0/0: transforme",
+       "Substitua de novo"
+      ]
+     }
+    },
+    {
+     "s": "Divida uma pizza entre mil, um milhão de pessoas: a fatia vai para zero. Isso é olhar o que acontece <b>no infinito</b>. Numa fração de polinômios, a maior potência manda. Se a função se estabiliza num número, há uma assíntota horizontal. Se ela dispara perto de um ponto, há uma assíntota vertical.",
+     "ex": [
+      "\\((4x+1)/(2x+3)\\): em \\(x=100\\), \\(401/203\\approx 1{,}98\\).",
+      "Dividindo por \\(x\\): \\((4+1/x)/(2+3/x)\\).",
+      "Quando \\(x\\) cresce, sobra \\(4/2=2\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "x",
+       "1 dividido por x"
+      ],
+      "lin": [
+       [
+        "10",
+        "0,1"
+       ],
+       [
+        "100",
+        "0,01"
+       ],
+       [
+        "1000",
+        "0,001"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Desenhar sem tirar o lápis do papel é a ideia de função <b>contínua</b>. Se de manhã faz 10 graus e à tarde 25, em algum momento fez exatamente 18. Esse é o <b>teorema do valor intermediário</b>. Ele acha raízes: se o sinal muda nas pontas, o zero está no meio. Cortando ao meio, você o cerca.",
+     "ex": [
+      "\\(f(x)=x^2-2\\): \\(f(1)=-1\\) e \\(f(2)=2\\).",
+      "No meio, \\(f(1{,}5)=0{,}25\\), positivo.",
+      "A raiz está entre \\(1\\) e \\(1{,}5\\)."
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 1,
+      "ate": 2,
+      "passo": 0.25,
+      "marcas": [
+       [
+        1,
+        "negativo"
+       ],
+       [
+        1.5,
+        "positivo"
+       ]
+      ],
+      "leg": "a raiz fica onde o sinal troca"
+     }
+    }
+   ],
+   "resumo": [
+    "O limite olha a vizinhança, não o ponto.",
+    "Em 0/0, transforme a expressão antes de substituir.",
+    "Os dois lados precisam concordar.",
+    "Contínua que troca de sinal tem uma raiz no meio."
+   ]
+  },
+  {
+   "t": "Derivada e regras de derivação",
+   "frase": "A derivada mede a velocidade com que uma quantidade muda em cada instante.",
+   "gancho": "Seu celular vai de 80 para 60 por cento de bateria. A derivada diz quão rápido ela cai agora.",
+   "palavras": [
+    [
+     "derivada",
+     "a taxa de mudança num instante"
+    ],
+    [
+     "reta tangente",
+     "reta que acompanha a curva bem de perto num ponto"
+    ],
+    [
+     "função composta",
+     "uma função colocada dentro de outra"
+    ],
+    [
+     "derivação implícita",
+     "derivar sem isolar o y antes"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa viagem, dividir distância por tempo dá a média. Para saber a rapidez agora, meça intervalos cada vez menores. O valor de que essas médias se aproximam é a <b>derivada</b>. No gráfico, ela é a inclinação da reta que encosta na curva. Um bico não tem inclinação única, então ali não há derivada.",
+     "ex": [
+      "Para \\(f(x)=x^2\\) em \\(x=1\\), com passo \\(0{,}1\\): \\((1{,}21-1)/0{,}1=2{,}1\\).",
+      "Com passo \\(0{,}01\\): \\((1{,}0201-1)/0{,}01=2{,}01\\).",
+      "As razões se aproximam de 2."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0.25
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1.5,
+        2.25
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      "x": "x",
+      "y": "x²"
+     }
+    },
+    {
+     "s": "Fazer o limite toda vez cansa, então há atalhos. Na potência, o expoente desce e diminui 1. No produto, pense num terreno que cresce nos dois lados: ganha uma faixa por causa de cada um. Por isso são <b>dois</b> termos. O número \\(e\\) é especial: \\(e^x\\) é igual à própria derivada.",
+     "ex": [
+      "\\((x^3)'=3x^2\\): o 3 desce.",
+      "\\((5x^2+4x)'=10x+4\\): cada parte separada.",
+      "\\((x\\cdot \\sen x)'=1\\cdot\\sen x+x\\cos x\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "função",
+       "derivada"
+      ],
+      "lin": [
+       [
+        "x² ",
+        "2x"
+       ],
+       [
+        "sen x",
+        "cos x"
+       ],
+       [
+        "cos x",
+        "−sen x"
+       ],
+       [
+        "ln x",
+        "1/x"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Uma engrenagem gira outra, que gira uma terceira. As rapidezes se multiplicam. A <b>regra da cadeia</b> é isso: derive a camada de fora e multiplique pela de dentro. Quando \\(y\\) não está isolado, derive os dois lados assim mesmo. Lembre que \\(y\\) depende de \\(x\\), então aparece \\(y'\\).",
+     "ex": [
+      "\\(y=(2x+1)^3\\): fora é o cubo, dentro é \\(2x+1\\).",
+      "\\(y'=3(2x+1)^2\\cdot 2=6(2x+1)^2\\).",
+      "Em \\(x=0\\), \\(y'=6\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache a camada de fora",
+       "Derive-a, mantendo o miolo",
+       "Multiplique pela derivada do miolo"
+      ]
+     }
+    },
+    {
+     "s": "Uma bola jogada para cima para um instante no topo. Ali a velocidade é zero. Se você sabe a posição no tempo, a derivada dá a <b>velocidade</b>. Derivando de novo, sai a <b>aceleração</b>, que mostra como a velocidade muda. A mesma ideia serve para temperatura, população ou carga elétrica.",
+     "ex": [
+      "Seja \\(s(t)=20t-5t^2\\), em metros.",
+      "\\(v(t)=20-10t\\), que zera em \\(t=2\\) s.",
+      "A altura máxima é \\(s(2)=40-20=20\\) m."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        15
+       ],
+       [
+        2,
+        20
+       ],
+       [
+        3,
+        15
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      "x": "t (s)",
+      "y": "s (m)"
+     }
+    }
+   ],
+   "resumo": [
+    "Derivada é a inclinação da tangente.",
+    "Produto tem dois termos na derivada.",
+    "Na composta, multiplique pela derivada de dentro.",
+    "Posição derivada dá velocidade, depois aceleração."
+   ]
+  },
+  {
+   "t": "Aplicações da derivada e otimização",
+   "frase": "A derivada mostra onde a função sobe, desce e atinge seu melhor ou pior valor.",
+   "gancho": "Você quer fazer o maior canteiro possível com pouca tela. A derivada aponta o tamanho ideal.",
+   "palavras": [
+    [
+     "ponto crítico",
+     "onde a derivada é zero ou não existe"
+    ],
+    [
+     "concavidade",
+     "se a curva tem forma de tigela ou de tampa"
+    ],
+    [
+     "otimizar",
+     "achar o melhor valor dentro de uma condição"
+    ],
+    [
+     "linearização",
+     "usar a reta tangente para aproximar a função"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa trilha, subindo a inclinação é positiva; descendo, negativa. No topo e no fundo do vale, o chão fica plano. São os <b>pontos críticos</b>. Se a curva parece tigela, é um mínimo; se parece tampa, máximo. Mas cuidado: plano nem sempre é extremo, e as pontas do caminho também contam.",
+     "ex": [
+      "\\(f(x)=x^2-6x\\): \\(f'=2x-6\\), zero em \\(x=3\\).",
+      "\\(f''=2\\gt 0\\): forma de tigela.",
+      "Mínimo em \\(x=3\\), valor \\(9-18=-9\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "sinal",
+       "o que a função faz"
+      ],
+      "lin": [
+       [
+        "f' positiva",
+        "sobe"
+       ],
+       [
+        "f' negativa",
+        "desce"
+       ],
+       [
+        "f'' positiva",
+        "tigela"
+       ],
+       [
+        "f'' negativa",
+        "tampa"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Com um barbante de tamanho fixo, um retângulo muito comprido e fino tem pouca área. Muito largo também. O melhor está no meio. Isso é <b>otimizar</b>. Escreva o que quer melhorar, use a condição para sobrar uma só letra, derive e iguale a zero. No fim, responda com unidade.",
+     "ex": [
+      "Perímetro 20 m: lados \\(x\\) e \\(10-x\\).",
+      "Área \\(A=10x-x^2\\), logo \\(A'=10-2x=0\\).",
+      "\\(x=5\\): um quadrado de \\(25\\,\\mathrm{m^2}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        16
+       ],
+       [
+        4,
+        24
+       ],
+       [
+        5,
+        25
+       ],
+       [
+        6,
+        24
+       ],
+       [
+        8,
+        16
+       ],
+       [
+        10,
+        0
+       ]
+      ],
+      "x": "lado (m)",
+      "y": "área (m²)"
+     }
+    },
+    {
+     "s": "Quando você sopra uma bexiga, volume e raio crescem juntos, em ritmos ligados. Derivando a equação no tempo, um ritmo revela o outro. Isso é <b>taxas relacionadas</b>. Já a <b>linearização</b> usa a reta tangente como régua: bem perto do ponto, curva e reta quase coincidem.",
+     "ex": [
+      "Quadrado de lado 3 cm cresce a 2 cm/s: \\(A'=2\\cdot 3\\cdot 2=12\\,\\mathrm{cm^2/s}\\).",
+      "Para \\(\\sqrt{9{,}6}\\): parta de \\(\\sqrt9=3\\), com inclinação \\(1/6\\).",
+      "\\(3+0{,}6/6=3{,}1\\), perto do exato \\(3{,}098\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Escreva a ligação",
+       "Derive no tempo",
+       "Substitua o instante",
+       "Confira o sinal"
+      ]
+     }
+    },
+    {
+     "s": "Jogando uma bola muito baixo, ela logo cai. Muito alto, sobe e quase não avança. Existe um ângulo melhor, e a derivada o encontra: \\(45^\\circ\\), sem resistência do ar. A luz também escolhe o trajeto de menor tempo, e isso explica por que ela entorta ao entrar na água.",
+     "ex": [
+      "Com \\(v_0=10\\) m/s e \\(g=10\\), o alcance é \\(10\\sen 2\\theta\\).",
+      "Em \\(45^\\circ\\): \\(\\sen 90^\\circ=1\\), alcance 10 m.",
+      "Em \\(15^\\circ\\): \\(\\sen 30^\\circ=0{,}5\\), alcance 5 m."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "15 graus",
+        5
+       ],
+       [
+        "30 graus",
+        8.7
+       ],
+       [
+        "45 graus",
+        10
+       ],
+       [
+        "60 graus",
+        8.7
+       ],
+       [
+        "75 graus",
+        5
+       ]
+      ],
+      "un": "m"
+     }
+    }
+   ],
+   "resumo": [
+    "Derivada positiva sobe, negativa desce.",
+    "Compare pontos críticos e extremidades.",
+    "Derive antes de substituir os valores do instante.",
+    "A tangente aproxima a função perto do ponto."
+   ]
+  },
+  {
+   "t": "Esboço de gráficos e regra de L'Hôpital",
+   "frase": "Sinais das derivadas, assíntotas e limites permitem desenhar um gráfico sem calcular muitos pontos.",
+   "gancho": "Um mapa de trilha mostra subidas, descidas e curvas sem cada pedrinha. Um esboço de gráfico faz o mesmo.",
+   "palavras": [
+    [
+     "inflexão",
+     "ponto onde a curva muda de tigela para tampa"
+    ],
+    [
+     "assíntota oblíqua",
+     "reta inclinada da qual o gráfico se aproxima"
+    ],
+    [
+     "par",
+     "função espelhada no eixo vertical"
+    ],
+    [
+     "regra de L'Hôpital",
+     "atalho que deriva em cima e embaixo num 0/0"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Para desenhar um rosto, você faz primeiro o contorno, depois os detalhes. No gráfico é igual: onde existe, onde cruza os eixos, se há espelhamento, para onde vai nas pontas. Depois, onde sobe e como se curva. A <b>inflexão</b> só acontece quando a curvatura realmente troca de lado.",
+     "ex": [
+      "\\(f(x)=x^3-3x\\): \\(f'=3x^2-3\\), zero em \\(\\pm 1\\).",
+      "\\(f(-1)=2\\) é máximo e \\(f(1)=-2\\) é mínimo.",
+      "\\(f''=6x\\) troca de sinal em 0: inflexão."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        -2,
+        -2
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        -2
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      "x": "x",
+      "y": "f(x)"
+     }
+    },
+    {
+     "s": "Ao longe, uma estrada parece uma linha reta. Alguns gráficos fazem isso: colam numa reta. Se a reta é em pé, a função dispara ali. Se é deitada, ela se acalma num valor. Se é inclinada, chama-se <b>oblíqua</b>. O gráfico pode cruzar uma assíntota deitada, mas nunca a que está em pé.",
+     "ex": [
+      "\\(f(x)=(x^2+3)/x=x+3/x\\).",
+      "Em \\(x=100\\), \\(f=100{,}03\\): colado em \\(y=x\\).",
+      "Perto de 0, \\(3/x\\) dispara: assíntota \\(x=0\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "assíntota",
+       "quando aparece"
+      ],
+      "lin": [
+       [
+        "vertical",
+        "f dispara perto de um ponto"
+       ],
+       [
+        "horizontal",
+        "f se estabiliza longe"
+       ],
+       [
+        "oblíqua",
+        "f acompanha uma reta inclinada"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Dois carros freiam até parar. Quem chega a zero mais rápido? <b>L'Hôpital</b> compara as velocidades: num \\(0/0\\), derive o de cima e o de baixo, cada um por si. Antes, confira se é mesmo indeterminação. Formas como zero vezes infinito precisam primeiro virar uma fração.",
+     "ex": [
+      "\\(\\sen(5x)/x\\) em 0 dá \\(0/0\\).",
+      "Derivando: \\(5\\cos(5x)/1\\).",
+      "Em 0, o limite é 5."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Confira se é 0/0",
+       "Derive em cima",
+       "Derive embaixo",
+       "Calcule o novo limite"
+      ]
+     }
+    },
+    {
+     "s": "Ao tomar um remédio, a quantidade no sangue pode subir rápido e depois sumir devagar. A curva \\(x e^{-x}\\) tem esse formato de corcova. Dois átomos também têm um gráfico assim, invertido: muito perto se empurram, um pouco longe se atraem. No fundo do vale fica a distância preferida.",
+     "ex": [
+      "\\(f(x)=x e^{-x}\\): \\(f'=(1-x)e^{-x}\\).",
+      "Zera em \\(x=1\\), e \\(f(1)\\approx 0{,}37\\).",
+      "Em \\(x=4\\): \\(f\\approx 0{,}07\\), quase no eixo."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0.3
+       ],
+       [
+        1,
+        0.37
+       ],
+       [
+        2,
+        0.27
+       ],
+       [
+        3,
+        0.15
+       ],
+       [
+        4,
+        0.07
+       ]
+      ],
+      "x": "x",
+      "y": "x·e^(−x)"
+     }
+    }
+   ],
+   "resumo": [
+    "Siga sempre o mesmo roteiro de esboço.",
+    "Inflexão exige troca de sinal em \\(f''\\).",
+    "L'Hôpital só vale em indeterminação.",
+    "A exponencial cresce mais que qualquer potência."
+   ]
+  },
+  {
+   "t": "Integral e Teorema Fundamental do Cálculo",
+   "frase": "Integrar é somar infinitos pedacinhos, e isso se calcula desfazendo a derivada.",
+   "gancho": "Você sabe a velocidade do carro a cada momento. Quanto andou no total? A integral soma tudo.",
+   "palavras": [
+    [
+     "integral definida",
+     "soma de infinitos pedacinhos entre dois pontos"
+    ],
+    [
+     "antiderivada",
+     "função cuja derivada é a função dada"
+    ],
+    [
+     "substituição",
+     "trocar um pedaço por uma letra para simplificar"
+    ],
+    [
+     "valor médio",
+     "altura constante que daria o mesmo total"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Para medir um lago de forma torta, cubra-o com tiras finas e some as áreas. Quanto mais finas, melhor. O valor de que essa soma se aproxima é a <b>integral</b>. Abaixo do eixo, a tira conta negativa, como uma dívida. A unidade é a da altura vezes a da largura.",
+     "ex": [
+      "Área sob \\(f(x)=x\\) de 0 a 2, com 2 tiras.",
+      "Alturas no meio de cada uma: \\(0{,}5\\) e \\(1{,}5\\).",
+      "Soma \\(1\\cdot 0{,}5+1\\cdot 1{,}5=2\\), o valor exato."
+     ],
+     "v": {
+      "tipo": "grade",
+      "l": 2,
+      "c": 4,
+      "cheias": 6,
+      "leg": "contar quadradinhos estima a área"
+     }
+    },
+    {
+     "s": "Uma torneira enche um balde. O volume acumulado cresce exatamente na rapidez da água que entra. Do mesmo modo, a área acumulada cresce na altura do gráfico. Por isso integrar desfaz derivar. O <b>Teorema Fundamental</b> permite trocar a soma infinita por uma subtração nas pontas.",
+     "ex": [
+      "Calcule \\(\\int_1^3 2x\\,dx\\).",
+      "Uma antiderivada é \\(x^2\\), pois \\((x^2)'=2x\\).",
+      "\\(3^2-1^2=8\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache uma antiderivada",
+       "Avalie no fim",
+       "Avalie no começo",
+       "Subtraia"
+      ]
+     }
+    },
+    {
+     "s": "Andar para trás é refazer o caminho de volta. A <b>antiderivada</b> faz isso: procura quem tinha aquela derivada. Sobra um número desconhecido \\(C\\), porque constantes somem ao derivar. Na <b>substituição</b>, dê um apelido \\(u\\) ao miolo da expressão, se a derivada dele também estiver ali.",
+     "ex": [
+      "Em \\(\\int 3x^2(x^3+1)^4dx\\), faça \\(u=x^3+1\\).",
+      "Então \\(du=3x^2dx\\).",
+      "Sobra \\(\\int u^4du=(x^3+1)^5/5+C\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "função",
+       "antiderivada"
+      ],
+      "lin": [
+       [
+        "x",
+        "x²/2 + C"
+       ],
+       [
+        "cos x",
+        "sen x + C"
+       ],
+       [
+        "1/x",
+        "ln do módulo de x, + C"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Se você caminha 5 passos e volta 5, seu <b>deslocamento</b> é zero, mas as pernas andaram 10. A integral da velocidade dá o primeiro; a do módulo dá o segundo. Somando força vezes pedacinho de caminho, sai o trabalho. Dividindo o total pelo tamanho do intervalo, sai a média.",
+     "ex": [
+      "Força \\(F=4x\\) numa mola, de 0 a 3 m.",
+      "\\(W=\\int_0^3 4x\\,dx=2\\cdot 9=18\\) J.",
+      "Força média: \\(18/3=6\\) N."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Deslocamento",
+       "ida e volta podem se cancelar"
+      ],
+      "b": [
+       "Distância",
+       "todo trecho soma"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Integral é área com sinal.",
+    "Calcule com \\(F(b)-F(a)\\).",
+    "Confira derivando a resposta.",
+    "Distância soma o módulo da velocidade."
+   ]
+  },
+  {
+   "t": "Técnicas de integração",
+   "frase": "Substituição, partes e frações parciais transformam integrais difíceis em outras mais fáceis.",
+   "gancho": "Um nó complicado se desfaz um laço de cada vez. Técnicas de integração fazem isso com contas.",
+   "palavras": [
+    [
+     "integração por partes",
+     "regra do produto usada ao contrário"
+    ],
+    [
+     "frações parciais",
+     "quebrar uma fração grande em frações simples"
+    ],
+    [
+     "integral imprópria",
+     "integral com infinito no intervalo ou na função"
+    ],
+    [
+     "primitiva",
+     "outro nome para antiderivada"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Trocar um nome comprido por um apelido deixa a frase curta. Aqui, o apelido é \\(u\\). Escolha o pedaço de dentro cuja derivada aparece fora. Se faltar só um número, compense. No fim, não pode sobrar \\(x\\) solto. Com limites, troque também as pontas para valores de \\(u\\).",
+     "ex": [
+      "Em \\(\\int_0^1 4(2x+1)\\,dx\\), faça \\(u=2x+1\\), \\(du=2\\,dx\\).",
+      "Os limites viram 1 e 3, e a integral vira \\(\\int_1^3 2u\\,du\\).",
+      "Resultado: \\(9-1=8\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Escolha u",
+       "Calcule du",
+       "Troque os limites",
+       "Integre em u"
+      ]
+     }
+    },
+    {
+     "s": "Às vezes você troca uma tarefa difícil por outra mais leve. <b>Por partes</b> faz isso com um produto: um fator você deriva, o outro integra. Escolha para derivar o que fica mais simples, como um logaritmo ou um \\(x\\). É a regra do produto lida de trás para a frente.",
+     "ex": [
+      "Em \\(\\int x\\cos x\\,dx\\), tome \\(u=x\\) e \\(dv=\\cos x\\,dx\\).",
+      "Então \\(du=dx\\) e \\(v=\\sen x\\).",
+      "Fica \\(x\\sen x-\\int\\sen x\\,dx=x\\sen x+\\cos x+C\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "papel",
+       "o que faz"
+      ],
+      "lin": [
+       [
+        "u",
+        "vai ser derivado"
+       ],
+       [
+        "dv",
+        "vai ser integrado"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Uma conta de restaurante fica clara quando separada por pessoa. Uma fração com produto embaixo também se quebra em <b>frações parciais</b>, cada uma dando um logaritmo. Para seno e cosseno ao quadrado, use identidades que baixam a potência. Para certas raízes, um triângulo ajuda a trocar a variável.",
+     "ex": [
+      "\\(2/(x^2-1)=1/(x-1)-1/(x+1)\\).",
+      "Confira em \\(x=3\\): \\(1/2-1/4=1/4=2/8\\).",
+      "Integral: \\(\\ln|x-1|-\\ln|x+1|+C\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Fatores lineares",
+       "viram logaritmos"
+      ],
+      "b": [
+       "x² + a² embaixo",
+       "vira arco tangente"
+      ]
+     }
+    },
+    {
+     "s": "Um saco de balas sem fim pode pesar pouco, se cada bala for bem menor que a anterior. Uma integral até o infinito é <b>imprópria</b>: calcule até \\(b\\) e depois faça \\(b\\) crescer. Foi assim que se achou a velocidade para escapar de um planeta sem cair de volta.",
+     "ex": [
+      "\\(\\int_1^b 2/x^3\\,dx=1-1/b^2\\).",
+      "Em \\(b=10\\) dá \\(0{,}99\\).",
+      "Quando \\(b\\) cresce, o valor tende a 1: converge."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "até 2",
+        0.75
+       ],
+       [
+        "até 5",
+        0.96
+       ],
+       [
+        "até 10",
+        0.99
+       ],
+       [
+        "até 100",
+        0.9999
+       ]
+      ],
+      "un": "área"
+     }
+    }
+   ],
+   "resumo": [
+    "Substituição desfaz a regra da cadeia.",
+    "Em partes, escolha \\(u\\) que simplifique ao derivar.",
+    "Frações parciais exigem grau menor em cima.",
+    "Infinito se trata com limite."
+   ]
+  },
+  {
+   "t": "Aplicações da integral: áreas, volumes, comprimento e trabalho",
+   "frase": "Para medir algo complicado, fatie em pedaços simples, calcule um e some todos com a integral.",
+   "gancho": "Um pão fatiado mostra a ideia: somando o volume das fatias, você tem o volume do pão.",
+   "palavras": [
+    [
+     "elemento",
+     "a fatia fina e simples usada na soma"
+    ],
+    [
+     "disco",
+     "fatia redonda de um sólido girado"
+    ],
+    [
+     "arruela",
+     "disco com furo no meio"
+    ],
+    [
+     "casca cilíndrica",
+     "tubo bem fino, como um rótulo de lata"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Para saber o peso de uma torre de moedas, pese uma e conte. Se as moedas mudam de tamanho, some uma a uma. A receita é: fatiar, achar quanto vale uma fatia e somar. A parte criativa é escolher a fatia. As unidades ajudam a conferir se a conta faz sentido.",
+     "ex": [
+      "Barra de 3 m com densidade \\(2x\\) kg/m.",
+      "Uma fatia pesa \\(2x\\,dx\\).",
+      "Total \\(\\int_0^3 2x\\,dx=9\\) kg."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Fatie",
+       "Calcule uma fatia",
+       "Some todas",
+       "Confira a unidade"
+      ]
+     }
+    },
+    {
+     "s": "Entre duas cercas, a largura do terreno muda de lugar para lugar. Cada tira fina tem altura igual à cerca de cima menos a de baixo. Some as tiras entre os cruzamentos. Se as curvas trocam de posição no meio, divida o intervalo, senão um pedaço apaga o outro.",
+     "ex": [
+      "Entre \\(y=4\\) e \\(y=x^2\\), os cruzamentos são \\(-2\\) e \\(2\\).",
+      "Altura da tira: \\(4-x^2\\).",
+      "Área \\(=16-16/3=32/3\\approx 10{,}7\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        -2,
+        0
+       ],
+       [
+        -1,
+        3
+       ],
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "x": "x",
+      "y": "y = 4 − x²"
+     }
+    },
+    {
+     "s": "Gire um retângulo preso num palito e surge um cilindro. Girando uma região, cada fatia vira uma moeda, o <b>disco</b>. Se há um furo, é uma <b>arruela</b>: área de fora menos a do furo. Girando de outro jeito, a fatia vira um tubo fino, a <b>casca</b>, cujo raio é a distância ao eixo.",
+     "ex": [
+      "Gire \\(y=x\\), de 0 a 3, em torno do eixo \\(x\\).",
+      "Cada disco tem área \\(\\pi x^2\\).",
+      "\\(V=\\pi\\cdot 3^3/3=9\\pi\\), o volume de um cone."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Disco ou arruela",
+       "fatia atravessa o eixo"
+      ],
+      "b": [
+       "Casca",
+       "tubo em volta do eixo"
+      ]
+     }
+    },
+    {
+     "s": "Uma estrada curva é quase reta em cada passinho, e Pitágoras dá o tamanho de cada um. Somando, sai o <b>comprimento de arco</b>. Para encher ou esvaziar um tanque, cada camada de água sobe uma altura diferente. Numa parede de piscina, a pressão é maior embaixo.",
+     "ex": [
+      "A reta \\(y=x\\sqrt3\\), de 0 a 4, tem inclinação \\(\\sqrt3\\).",
+      "Comprimento \\(\\int_0^4\\sqrt{1+3}\\,dx=8\\).",
+      "Pitágoras confere: \\(\\sqrt{16+48}=8\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "grandeza",
+       "uma fatia vale"
+      ],
+      "lin": [
+       [
+        "arco",
+        "raiz de 1 + f' ao quadrado, vezes dx"
+       ],
+       [
+        "trabalho",
+        "força vezes dx"
+       ],
+       [
+        "massa",
+        "densidade vezes dx"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Desenhe a fatia antes de escrever a integral.",
+    "Área é a curva de cima menos a de baixo.",
+    "Arruela: diferença dos quadrados dos raios.",
+    "Força variável: some força vezes pedacinho."
+   ]
+  },
+  {
+   "t": "Integrais impróprias",
+   "frase": "Integrais com infinito são limites, e podem somar um valor finito ou crescer sem parar.",
+   "gancho": "Para mandar uma sonda embora da Terra, há um preço de energia. Mesmo indo infinitamente longe, ele é finito.",
+   "palavras": [
+    [
+     "convergir",
+     "o limite dá um número finito"
+    ],
+    [
+     "divergir",
+     "não existe limite finito"
+    ],
+    [
+     "singularidade",
+     "ponto onde a função dispara"
+    ],
+    [
+     "comparação",
+     "julgar uma integral usando outra conhecida"
+    ],
+    [
+     "densidade de probabilidade",
+     "curva cuja área total vale 1"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Coma metade de um bolo, depois metade do resto, sem parar. Você nunca passa de um bolo. Uma área infinitamente comprida pode ser assim. Calcule até um ponto e veja para onde o total vai. Se há um número, a integral <b>converge</b>. Cuidado com pontos no meio onde a função dispara.",
+     "ex": [
+      "Some \\(1/2+1/4+1/8=7/8\\).",
+      "Com mais um pedaço, \\(15/16\\).",
+      "O total se aproxima de 1 sem passar."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "bloco 1",
+        0.5
+       ],
+       [
+        "bloco 2",
+        0.25
+       ],
+       [
+        "bloco 3",
+        0.125
+       ],
+       [
+        "bloco 4",
+        0.0625
+       ]
+      ],
+      "un": "área"
+     }
+    },
+    {
+     "s": "Duas rampas descem rumo ao zero. Uma desce depressa e a área total é finita. A outra desce devagar demais e a área não para de crescer. A fronteira é \\(p=1\\) em \\(1/x^p\\). Perto do zero a regra se inverte, pois ali o problema é a função subir demais.",
+     "ex": [
+      "\\(\\int_1^\\infty x^{-3}dx=1/(3-1)=1/2\\).",
+      "\\(\\int_0^1 x^{-1/2}dx=1/(1-0{,}5)=2\\).",
+      "\\(\\int_1^\\infty 1/x\\,dx\\) diverge: \\(\\ln b\\) cresce sempre."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "integral",
+       "p = 2",
+       "p = 1",
+       "p = 0,5"
+      ],
+      "lin": [
+       [
+        "de 1 ao infinito",
+        "converge",
+        "diverge",
+        "diverge"
+       ],
+       [
+        "de 0 a 1",
+        "diverge",
+        "diverge",
+        "converge"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Se sua mochila é mais leve que uma que você consegue carregar, a sua também dá. Comparar integrais é assim. Ficar abaixo de uma que converge garante convergência. Ficar acima de uma que diverge garante divergência. Olhe o termo que manda: ele diz com quem comparar.",
+     "ex": [
+      "Em \\(\\int_1^\\infty dx/(x^2+5)\\), note que \\(1/(x^2+5)\\lt 1/x^2\\).",
+      "\\(\\int_1^\\infty 1/x^2\\,dx=1\\).",
+      "Então a integral converge e vale menos que 1."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Abaixo de uma que converge",
+       "também converge"
+      ],
+      "b": [
+       "Acima de uma que diverge",
+       "também diverge"
+      ]
+     }
+    },
+    {
+     "s": "Um dado gelado de átomos radioativos vai decaindo ao acaso. A chance total de decair algum dia tem de ser 1, mesmo somando até o infinito. A curva que distribui essa chance é a <b>densidade</b>. A mesma ferramenta dá a velocidade de escape, porque a gravidade enfraquece depressa com a distância.",
+     "ex": [
+      "Com tempo médio \\(\\tau=10\\) anos, a meia-vida é \\(10\\ln 2\\approx 6{,}9\\) anos.",
+      "Sobrevive além de 10 anos: \\(e^{-1}\\approx 37\\%\\).",
+      "Além de 30 anos: \\(e^{-3}\\approx 5\\%\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        1
+       ],
+       [
+        10,
+        0.37
+       ],
+       [
+        20,
+        0.14
+       ],
+       [
+        30,
+        0.05
+       ]
+      ],
+      "x": "anos",
+      "y": "fração que resta"
+     }
+    }
+   ],
+   "resumo": [
+    "Infinito sempre entra como limite.",
+    "\\(1/x^p\\) no infinito converge só se \\(p\\gt 1\\).",
+    "Procure pontos onde a função dispara.",
+    "Compare com uma integral conhecida."
+   ]
+  }
+ ]
+}

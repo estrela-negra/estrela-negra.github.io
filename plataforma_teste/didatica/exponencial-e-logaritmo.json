@@ -1,0 +1,1199 @@
+{
+ "slug": "exponencial-e-logaritmo",
+ "aulas": [
+  {
+   "t": "Potências e equações exponenciais",
+   "frase": "Numa equação exponencial, a incógnita está no expoente e se descobre igualando as bases.",
+   "gancho": "Você manda uma foto para 2 amigos e cada um manda para mais 2. Em qual rodada chegam 32 pessoas? O número procurado é um expoente.",
+   "palavras": [
+    [
+     "base",
+     "o número que se multiplica repetidas vezes"
+    ],
+    [
+     "expoente",
+     "quantas vezes a base aparece na multiplicação"
+    ],
+    [
+     "equação exponencial",
+     "equação com a incógnita no expoente"
+    ],
+    [
+     "troca de variável",
+     "chamar uma potência repetida por uma letra nova"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Pense em caixas dentro de caixas, sempre 3 em cada uma. A cada nível, a quantidade é multiplicada por 3. Isso é potência. Ao juntar níveis, os expoentes somam. Expoente negativo desfaz multiplicações, virando o inverso. Expoente em fração indica raiz.",
+     "ex": [
+      "\\(3^4 = 81\\): quatro fatores iguais",
+      "\\(3^{-2} = \\frac19\\): negativo vira inverso",
+      "\\(4^{3/2} = (\\sqrt4)^3 = 8\\): o 2 de baixo é raiz"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Nível",
+       "3 elevado ao nível"
+      ],
+      "lin": [
+       [
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "3"
+       ],
+       [
+        "2",
+        "9"
+       ],
+       [
+        "3",
+        "27"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Numa <b>equação exponencial</b>, você pergunta quantas vezes multiplicar. Se os dois lados forem potências da mesma base, os expoentes precisam ser iguais. Isso vale porque expoentes diferentes dão resultados diferentes, com base positiva e diferente de 1. Uma potência assim nunca é zero nem negativa.",
+     "ex": [
+      "\\(5^x = 125\\), e \\(125 = 5^3\\), então \\(x=3\\)",
+      "\\(4^x = 8\\) vira \\(2^{2x} = 2^3\\)",
+      "\\(2x = 3\\), logo \\(x = \\frac32\\)"
+     ],
+     "v": {
+      "tipo": "balanca",
+      "esq": "5 elevado a x",
+      "dir": "5 elevado a 3",
+      "leg": "mesma base: então x = 3"
+     }
+    },
+    {
+     "s": "Quando há soma de potências, procure a parte que se repete e coloque em evidência. Uma potência com expoente somado é um múltiplo da menor. Se aparecerem \\(9^x\\) e \\(3^x\\), lembre que \\(9^x\\) é o quadrado de \\(3^x\\). Chame \\(3^x\\) de \\(y\\).",
+     "ex": [
+      "\\(2^{x+2}+2^x = 40\\) vira \\(5\\cdot2^x = 40\\)",
+      "\\(2^x = 8\\), então \\(x=3\\)",
+      "\\(9^x-4\\cdot3^x+3=0\\): \\(y^2-4y+3=0\\)",
+      "\\(y=1\\) ou 3, logo \\(x=0\\) ou 1"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache a potência repetida",
+       "Evidência ou troca",
+       "Resolva",
+       "Volte ao x"
+      ]
+     }
+    },
+    {
+     "s": "Nem todo número é potência exata da base. Como numa régua, você pode cercar a resposta entre dois inteiros. O valor exato vai aparecer com o logaritmo, mais à frente. Testar potências ajuda em perguntas de quando algo passa de um limite, como seguidores dobrando.",
+     "ex": [
+      "\\(2^x = 100\\): \\(2^6 = 64\\), pouco",
+      "\\(2^7 = 128\\), já passou",
+      "Então \\(x\\) está entre 6 e 7"
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "2^4",
+        16
+       ],
+       [
+        "2^5",
+        32
+       ],
+       [
+        "2^6",
+        64
+       ],
+       [
+        "2^7",
+        128
+       ]
+      ],
+      "un": "vezes"
+     }
+    },
+    {
+     "s": "Há três variações comuns. Expoente com \\(x^2\\) leva a uma equação do 2º grau. Bases diferentes com o mesmo expoente podem ser multiplicadas. Duas equações com duas letras viram um sistema simples nos expoentes. Antes de igualar, deixe a potência sozinha.",
+     "ex": [
+      "\\(4^x\\cdot5^x = 400\\) vira \\(20^x = 20^2\\), \\(x=2\\)",
+      "\\(2^{x+y}=64\\) e \\(2^{x-y}=4\\)",
+      "\\(x+y=6\\) e \\(x-y=2\\), logo \\(x=4\\), \\(y=2\\)"
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Mesma base",
+       "Somam-se os expoentes."
+      ],
+      "b": [
+       "Mesmo expoente",
+       "Multiplicam-se as bases."
+      ]
+     }
+    },
+    {
+     "s": "Na prova, a equação costuma vir numa história, como bactérias que se duplicam. Escreva a quantidade inicial vezes o fator elevado ao número de períodos. Divida para isolar a potência. Depois iguale as bases. No fim, veja se pedem o expoente ou o tempo.",
+     "ex": [
+      "Questão: 5 bactérias triplicam por hora. Quando são 405?",
+      "\\(5\\cdot3^t = 405\\), então \\(3^t = 81\\)",
+      "\\(3^t = 3^4\\), logo \\(t = 4\\) horas"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Monte o modelo",
+       "Isole a potência",
+       "Iguale as bases",
+       "Responda"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Mesma base dos dois lados: iguale os expoentes.",
+    "Isole a potência antes de comparar.",
+    "Potência de base positiva é sempre positiva.",
+    "Na troca de variável, volte para o \\(x\\)."
+   ]
+  },
+  {
+   "t": "Função exponencial e crescimento",
+   "frase": "Na função exponencial, a cada passo o valor é multiplicado pelo mesmo número.",
+   "gancho": "Uma planta aquática dobra a área que cobre num lago a cada semana. No começo quase não se vê, depois toma tudo.",
+   "palavras": [
+    [
+     "função exponencial",
+     "função \\(f(x)=a^x\\), com \\(a\\) positivo e diferente de 1"
+    ],
+    [
+     "fator",
+     "o número pelo qual se multiplica a cada período"
+    ],
+    [
+     "taxa",
+     "a porcentagem de aumento ou queda por período"
+    ],
+    [
+     "assíntota",
+     "reta de que a curva se aproxima sem tocar"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Imagine um saldo que triplica a cada rodada de um jogo. O tempo está no expoente: \\(f(x)=3^x\\). É a <b>função exponencial</b>. Ela aceita qualquer \\(x\\), dá sempre um valor positivo e passa por \\(1\\) quando \\(x=0\\). Somar sempre o mesmo seria outra coisa.",
+     "ex": [
+      "\\(f(0)=1\\), \\(f(1)=3\\), \\(f(2)=9\\)",
+      "Cada passo multiplica por 3",
+      "\\(f(-1)=\\frac13\\): pequeno, mas positivo"
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        9
+       ],
+       [
+        3,
+        27
+       ]
+      ],
+      "x": "x",
+      "y": "3 elevado a x"
+     }
+    },
+    {
+     "s": "Se a cada passo você multiplica por 2, o valor cresce. Se fica só com metade, diminui. A base decide: maior que 1 sobe, entre 0 e 1 desce. Isso importa nas comparações. Com base menor que 1, o sinal de maior ou menor se inverte nos expoentes.",
+     "ex": [
+      "\\(3^x\\gt 9\\) dá \\(x\\gt2\\): base maior que 1",
+      "\\(\\left(\\frac12\\right)^x\\gt\\frac14\\) dá \\(x\\lt2\\)",
+      "Teste \\(x=0\\): \\(1\\gt\\frac14\\), e 0 é menor que 2"
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Base maior que 1",
+       "Curva sobe. O sentido se mantém."
+      ],
+      "b": [
+       "Base entre 0 e 1",
+       "Curva desce. O sentido inverte."
+      ]
+     }
+    },
+    {
+     "s": "Aumentar 20% é ficar com tudo e mais um pedaço, ou seja, multiplicar por 1,2. Perder 20% é multiplicar por 0,8. O modelo é valor inicial vezes fator elevado ao tempo. O aumento cresce em reais, porque a porcentagem incide sobre um valor cada vez maior.",
+     "ex": [
+      "R$ 500 com alta de 20% ao mês",
+      "1 mês: \\(500\\cdot1{,}2=600\\)",
+      "2 meses: \\(600\\cdot1{,}2=720\\)",
+      "Dobra a cada 4 h: \\(100\\cdot2^{12/4}=800\\) em 12 h"
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Início",
+        500
+       ],
+       [
+        "Mês 1",
+        600
+       ],
+       [
+        "Mês 2",
+        720
+       ]
+      ],
+      "un": "reais"
+     }
+    },
+    {
+     "s": "Olhe uma tabela com tempos igualmente espaçados. Se cada valor é o anterior mais um número fixo, o crescimento é linear. Se é o anterior vezes um número fixo, é exponencial. Divida vizinhos para achar o fator. O primeiro valor dá o começo do modelo.",
+     "ex": [
+      "Valores: 5, 15, 45, 135",
+      "\\(15\\div5=3\\), \\(45\\div15=3\\): razão constante",
+      "Modelo \\(f(t)=5\\cdot3^t\\)"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "t",
+       "Soma 10",
+       "Vezes 3"
+      ],
+      "lin": [
+       [
+        "0",
+        "5",
+        "5"
+       ],
+       [
+        "1",
+        "15",
+        "15"
+       ],
+       [
+        "2",
+        "25",
+        "45"
+       ],
+       [
+        "3",
+        "35",
+        "135"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Somar um número à exponencial levanta a curva inteira, e o chão dela sobe junto. Essa linha que a curva quase toca é a <b>assíntota</b>. Com dois pontos, divida um valor pelo outro para descobrir a base. Depois ache o valor inicial.",
+     "ex": [
+      "\\(g(x)=2^x+1\\): assíntota \\(y=1\\), \\(g(2)=5\\)",
+      "\\(f(1)=10\\) e \\(f(2)=50\\): \\(a=50\\div10=5\\)",
+      "\\(k\\cdot5=10\\), então \\(k=2\\)"
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        -2,
+        1.25
+       ],
+       [
+        -1,
+        1.5
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "x": "x",
+      "y": "2 elevado a x, mais 1"
+     }
+    },
+    {
+     "s": "Na prova, procure o valor inicial e o que acontece em cada período. Porcentagem vira fator. A frase dobra a cada tanto tempo pede o tempo dividido por esse período no expoente. Confira a sua fórmula nos primeiros instantes, usando os dados do texto.",
+     "ex": [
+      "Questão: celular de R$ 1000 perde 50% ao ano. Em 3 anos?",
+      "Fator \\(1-0{,}5=0{,}5\\)",
+      "\\(1000\\cdot0{,}5^3=125\\) reais"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache o início",
+       "Ache o fator",
+       "Monte a lei",
+       "Teste em zero"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Exponencial multiplica pelo mesmo fator a cada passo.",
+    "Base maior que 1 cresce, entre 0 e 1 decresce.",
+    "Fator: \\(1+i\\) na alta, \\(1-i\\) na queda."
+   ]
+  },
+  {
+   "t": "Logaritmo: definição e propriedades",
+   "frase": "O logaritmo é o expoente que a base precisa ter para chegar a um certo número.",
+   "gancho": "Você sabe que o número de curtidas chegou a mil, multiplicando por 10 a cada dia. Quantos dias passaram? O logaritmo responde.",
+   "palavras": [
+    [
+     "logaritmo",
+     "o expoente que leva a base até o número dado"
+    ],
+    [
+     "logaritmando",
+     "o número do qual se quer o logaritmo"
+    ],
+    [
+     "logaritmo decimal",
+     "logaritmo de base 10, escrito só como \\(\\log\\)"
+    ],
+    [
+     "condição de existência",
+     "regras para o logaritmo poder ser calculado"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Quantas vezes multiplico 3 por ele mesmo para chegar a 81? Quatro. Dizemos que o <b>logaritmo</b> de 81 na base 3 é 4. Logaritmo é sempre um expoente. Para calcular, volte à forma de potência. Na base 10, ele indica o tamanho do número.",
+     "ex": [
+      "\\(\\log_3 81=4\\), porque \\(3^4=81\\)",
+      "\\(\\log_5\\frac1{25}=-2\\), porque \\(5^{-2}=\\frac1{25}\\)",
+      "\\(\\log 10000=4\\): quatro zeros"
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\log_a b = x \\iff a^x = b",
+      "leg": [
+       "a: base",
+       "b: logaritmando",
+       "x: o expoente procurado"
+      ]
+     }
+    },
+    {
+     "s": "Nenhuma quantidade de multiplicações de um número positivo dá zero ou negativo. Por isso o logaritmando precisa ser positivo. A base também, e não pode ser 1, que nunca sai do lugar. Daí vêm resultados prontos: o logaritmo de 1 é zero.",
+     "ex": [
+      "\\(\\log_7 1=0\\), porque \\(7^0=1\\)",
+      "\\(\\log_7 7=1\\), porque \\(7^1=7\\)",
+      "\\(5^{\\log_5 9}=9\\): ida e volta",
+      "\\(\\log_2(-8)\\) não existe"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Conta",
+       "Resultado"
+      ],
+      "lin": [
+       [
+        "logaritmo de 1",
+        "0"
+       ],
+       [
+        "logaritmo da própria base",
+        "1"
+       ],
+       [
+        "logaritmo de negativo",
+        "não existe"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Multiplicar potências é somar expoentes. Como logaritmo é expoente, o logaritmo de um produto vira soma. O de uma divisão vira subtração. O de uma potência traz o expoente para a frente multiplicando. Atenção: o logaritmo de uma soma não se separa.",
+     "ex": [
+      "Use \\(\\log2\\approx0{,}301\\) e \\(\\log3\\approx0{,}477\\)",
+      "\\(\\log18=\\log2+2\\log3\\)",
+      "\\(0{,}301+0{,}954=1{,}255\\)"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Dentro",
+       "Vira"
+      ],
+      "lin": [
+       [
+        "produto",
+        "soma"
+       ],
+       [
+        "quociente",
+        "diferença"
+       ],
+       [
+        "potência",
+        "multiplicação"
+       ],
+       [
+        "soma",
+        "não se separa"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Antes das calculadoras, logaritmos transformavam multiplicações longas em somas. Hoje servem para lidar com números enormes e para escalas como as de som e terremoto. Um truque: a parte inteira do logaritmo decimal mais 1 dá a quantidade de algarismos.",
+     "ex": [
+      "\\(\\log 2^{30}=30\\cdot0{,}301\\)",
+      "Isso dá \\(9{,}03\\)",
+      "\\(2^{30}\\) tem \\(9+1=10\\) algarismos"
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 0,
+      "ate": 4,
+      "passo": 1,
+      "marcas": [
+       [
+        0,
+        "1"
+       ],
+       [
+        1,
+        "10"
+       ],
+       [
+        2,
+        "100"
+       ],
+       [
+        3,
+        "1000"
+       ]
+      ],
+      "leg": "o logaritmo decimal conta potências de 10"
+     }
+    },
+    {
+     "s": "Se a base e o número são potências do mesmo número, escreva os dois assim. O resultado é uma fração: expoente de cima do número, expoente de baixo da base. Se a incógnita for a base, lembre que ela precisa ser positiva. Decimais entre 0 e 1 dão logaritmo negativo.",
+     "ex": [
+      "\\(\\log_8 16=\\frac43\\): \\(2^3\\) e \\(2^4\\)",
+      "\\(\\log_{25}125=\\frac32\\)",
+      "\\(\\log_x 25=2\\) dá \\(x=5\\), pois \\(-5\\) não serve"
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\log_{a^m} a^n = \\frac{n}{m}",
+      "leg": [
+       "n: expoente do logaritmando",
+       "m: expoente da base"
+      ]
+     }
+    },
+    {
+     "s": "Na prova, fatore o número dado em 2, 3 e 10. Lembre que 5 é 10 dividido por 2. Abra cada logaritmo em pedaços antes de substituir os valores. Se houver letra, escreva a condição de existência primeiro. Faça uma estimativa com potências de 10.",
+     "ex": [
+      "Questão: com \\(\\log2=0{,}301\\), quanto é \\(\\log 50\\)?",
+      "\\(50=\\frac{100}{2}\\)",
+      "\\(\\log50=2-0{,}301=1{,}699\\)"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Fatore o número",
+       "Aplique as propriedades",
+       "Substitua os valores",
+       "Confira o tamanho"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Logaritmo é um expoente.",
+    "Logaritmando positivo, base positiva e diferente de 1.",
+    "Produto vira soma e quociente vira diferença.",
+    "Logaritmo de soma não se separa."
+   ]
+  },
+  {
+   "t": "Equações logarítmicas e mudança de base",
+   "frase": "Para achar o \\(x\\) preso num logaritmo, volte à potência e confira as condições.",
+   "gancho": "Você quer saber em quantos anos um dinheiro guardado vai dobrar. A resposta está num expoente, e o logaritmo a tira de lá.",
+   "palavras": [
+    [
+     "equação logarítmica",
+     "equação com a incógnita dentro de um logaritmo"
+    ],
+    [
+     "mudança de base",
+     "reescrever um logaritmo usando outra base"
+    ],
+    [
+     "raiz falsa",
+     "valor que surge na conta, mas não serve"
+    ],
+    [
+     "calculadora",
+     "costuma ter só as bases 10 e \\(e\\)"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "É como abrir um pacote. Se há um só logaritmo igual a um número, reescreva como potência. Se há um logaritmo de cada lado, na mesma base, iguale o que está dentro. Se há vários, junte num só. Se aparece ao quadrado, troque por \\(y\\).",
+     "ex": [
+      "\\(\\log_2(2x+6)=4\\)",
+      "Vire potência: \\(2x+6=16\\)",
+      "\\(x=5\\), e \\(16\\) é positivo"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "O que aparece",
+       "O que fazer"
+      ],
+      "lin": [
+       [
+        "log = número",
+        "virar potência"
+       ],
+       [
+        "log = log",
+        "igualar dentro"
+       ],
+       [
+        "soma de logs",
+        "juntar num só"
+       ],
+       [
+        "log ao quadrado",
+        "trocar por y"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Um logaritmo só aceita número positivo. Depois de resolver, a equação nova não lembra dessa regra. Por isso pode surgir uma <b>raiz falsa</b>. Escreva a condição antes de começar e teste cada resposta. Quem deixar algum logaritmando zero ou negativo é descartado.",
+     "ex": [
+      "\\(\\log_{12}x+\\log_{12}(x-4)=1\\), com \\(x\\gt4\\)",
+      "\\(x(x-4)=12\\), raízes 6 e \\(-2\\)",
+      "Só \\(x=6\\) respeita \\(x\\gt4\\)"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Escreva a condição",
+       "Junte os logaritmos",
+       "Resolva",
+       "Descarte o que não serve"
+      ]
+     }
+    },
+    {
+     "s": "Se sua calculadora só fala em base 10, traduza. O logaritmo na base que você quer é uma divisão: o logaritmo do número dividido pelo logaritmo da base. Faz sentido porque você mede quantos passos de uma base cabem nos passos da outra.",
+     "ex": [
+      "\\(\\log_2 20=\\frac{\\log20}{\\log2}\\)",
+      "\\(\\approx\\frac{1{,}301}{0{,}301}\\approx4{,}32\\)",
+      "Confere: está entre \\(2^4=16\\) e \\(2^5=32\\)"
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\log_a b=\\frac{\\log b}{\\log a}",
+      "leg": [
+       "b: logaritmando fica em cima",
+       "a: a base vai para baixo"
+      ]
+     }
+    },
+    {
+     "s": "Quando os dois lados não têm a mesma base, aplique logaritmo nos dois. O expoente desce e vira um número que multiplica. Sobra uma conta de divisão. Serve para saber quanto tempo falta para algo dobrar ou cair pela metade.",
+     "ex": [
+      "\\(3^x=7\\), então \\(x\\log3=\\log7\\)",
+      "\\(x=\\frac{\\log7}{\\log3}\\approx1{,}77\\)",
+      "Dinheiro a 10% ao ano: \\(1{,}1^t=2\\)",
+      "\\(t\\approx\\frac{0{,}301}{0{,}0414}\\approx7{,}3\\) anos"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Isole a potência",
+       "Aplique log",
+       "Desça o expoente",
+       "Divida"
+      ]
+     }
+    },
+    {
+     "s": "Se o \\(x\\) está na base, ele tem duas exigências: ser positivo e diferente de 1. Se as bases são parentes, como 3 e 9, passe tudo para a menor. Em sistemas, cada equação com logaritmo vira uma conta comum entre \\(x\\) e \\(y\\).",
+     "ex": [
+      "\\(\\log_x(5x+6)=2\\): \\(x^2-5x-6=0\\)",
+      "Raízes 6 e \\(-1\\): só \\(x=6\\) serve",
+      "\\(\\log_2x+\\log_2y=4\\) e \\(x+y=10\\): valores 8 e 2"
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "x na base",
+       "Precisa ser positivo e diferente de 1."
+      ],
+      "b": [
+       "x no logaritmando",
+       "Precisa ser positivo."
+      ]
+     }
+    },
+    {
+     "s": "Na prova, escreva a condição primeiro e depois escolha o caminho. Em problemas de tempo, leia o que pedem: anos completos pede arredondar para cima, pois antes disso o valor ainda não foi atingido. Estime com potências inteiras para saber se a resposta é razoável.",
+     "ex": [
+      "Questão: \\(\\log_3(x+4)=\\log_3(2x-1)\\)",
+      "\\(x+4=2x-1\\), então \\(x=5\\)",
+      "Os dois dentro valem 9, positivos: serve"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Condição primeiro",
+       "Escolha o caminho",
+       "Resolva",
+       "Confira a resposta"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Volte à forma de potência para tirar o logaritmo.",
+    "Teste se o que está dentro fica positivo.",
+    "Mudança de base: a base vai para o denominador."
+   ]
+  },
+  {
+   "t": "Função logarítmica",
+   "frase": "A função logarítmica faz o caminho de volta da exponencial e cresce bem devagar.",
+   "gancho": "Num jogo de adivinhar um número, cada palpite corta as opções pela metade. Poucos palpites resolvem listas enormes. Isso é logaritmo.",
+   "palavras": [
+    [
+     "função logarítmica",
+     "a função \\(f(x)=\\log_a x\\)"
+    ],
+    [
+     "inversa",
+     "função que desfaz o que a outra fez"
+    ],
+    [
+     "domínio",
+     "os valores de \\(x\\) permitidos"
+    ],
+    [
+     "assíntota vertical",
+     "reta em pé de que a curva se aproxima sem tocar"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "A exponencial pergunta: dado o número de dobras, quanto dá? A logarítmica pergunta o contrário: dado o total, quantas dobras? Uma desfaz a outra, são <b>inversas</b>. Basta inverter a tabela. Como só há total positivo, o \\(x\\) do logaritmo é positivo.",
+     "ex": [
+      "\\(2^4=16\\), então \\(\\log_2 16=4\\)",
+      "\\(2^0=1\\), então \\(\\log_2 1=0\\)",
+      "\\(\\log_2(2^7)=7\\): foi e voltou"
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Exponencial",
+       "Entra 4, sai 16."
+      ],
+      "b": [
+       "Logarítmica",
+       "Entra 16, sai 4."
+      ]
+     }
+    },
+    {
+     "s": "O desenho do logaritmo é o da exponencial visto num espelho inclinado, a reta \\(y=x\\). Ele passa sempre pelo ponto \\((1,0)\\). Sobe se a base é maior que 1. Perto do zero despenca, sem tocar o eixo em pé. Depois cresce muito devagar.",
+     "ex": [
+      "\\(\\log_3\\frac13=-1\\)",
+      "\\(\\log_3 1=0\\) e \\(\\log_3 3=1\\)",
+      "\\(\\log_3 9=2\\): x triplicou, y subiu só 1"
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        9,
+        2
+       ],
+       [
+        27,
+        3
+       ]
+      ],
+      "x": "x",
+      "y": "logaritmo na base 3"
+     }
+    },
+    {
+     "s": "Para saber onde a função existe, olhe só o que está dentro do logaritmo e exija que seja positivo. Se for uma expressão do 2º grau, estude o sinal dela. Deslocar o gráfico para a direita leva junto a assíntota e o começo do domínio.",
+     "ex": [
+      "\\(\\log(2x-8)\\): \\(2x-8\\gt0\\), \\(x\\gt4\\)",
+      "\\(\\log(9-x)\\): \\(x\\lt9\\)",
+      "\\(\\log(x^2-16)\\): \\(x\\lt-4\\) ou \\(x\\gt4\\)"
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 0,
+      "ate": 10,
+      "passo": 1,
+      "marcas": [
+       [
+        4,
+        "não entra"
+       ]
+      ],
+      "leg": "domínio de log(2x - 8): maior que 4"
+     }
+    },
+    {
+     "s": "Se a função só sobe, comparar resultados é comparar os números de dentro. Com base entre 0 e 1, a comparação inverte. Nunca esqueça que dentro precisa ser positivo. Na busca pela metade, o número de passos é um logaritmo na base 2.",
+     "ex": [
+      "\\(\\log_3 x\\lt2\\) dá \\(0\\lt x\\lt9\\)",
+      "\\(\\log_{1/3}x\\gt1\\) dá \\(0\\lt x\\lt\\frac13\\)",
+      "64 nomes: \\(\\log_2 64=6\\) cortes"
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Início",
+        64
+       ],
+       [
+        "1 corte",
+        32
+       ],
+       [
+        "2 cortes",
+        16
+       ],
+       [
+        "3 cortes",
+        8
+       ],
+       [
+        "4 cortes",
+        4
+       ]
+      ],
+      "un": "nomes"
+     }
+    },
+    {
+     "s": "Para comparar logaritmos, descubra entre quais inteiros cada um fica. Se um lado só sobe e o outro só desce, há no máximo uma solução, achada testando. Para a inversa, desfaça as operações de trás para frente, como quem desamarra um nó.",
+     "ex": [
+      "\\(\\log_2 5\\) entre 2 e 3; \\(\\log_5 2\\) entre 0 e 1",
+      "\\(\\log_3 x=4-x\\): \\(x=3\\) funciona",
+      "\\(y=\\log_5 x+1\\) tem inversa \\(x=5^{y-1}\\)"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Tire a soma",
+       "Vire potência",
+       "Isole o x",
+       "Confira um ponto"
+      ]
+     }
+    },
+    {
+     "s": "Na prova, desenhe três pontos fáceis para reconhecer o gráfico. Em domínio, liste o que precisa ser positivo. Em inequação, resolva e depois cruze com o domínio. Lembre que a logarítmica corta o eixo horizontal em 1, e a exponencial corta o vertical em 1.",
+     "ex": [
+      "Questão: \\(\\log_2(x-5)\\lt2\\)",
+      "Existe se \\(x\\gt5\\). Também \\(x-5\\lt4\\)",
+      "Resposta: \\(5\\lt x\\lt9\\)"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache o domínio",
+       "Resolva a desigualdade",
+       "Junte as duas"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Logarítmica e exponencial são inversas.",
+    "Domínio: só número positivo dentro do logaritmo.",
+    "O gráfico passa por \\((1,0)\\).",
+    "Base entre 0 e 1 inverte as comparações."
+   ]
+  },
+  {
+   "t": "Aplicações: juros compostos, pH, decibéis e meia-vida",
+   "frase": "Juros, acidez, som e radioatividade usam as mesmas ideias de potência e logaritmo.",
+   "gancho": "Você compara o rendimento do cofrinho no banco, ouve música no fone e toma um suco de limão. Nos três há expoentes escondidos.",
+   "palavras": [
+    [
+     "juros compostos",
+     "juros calculados sobre o saldo que já cresceu"
+    ],
+    [
+     "pH",
+     "número que mede a acidez de um líquido"
+    ],
+    [
+     "decibel",
+     "unidade do nível de volume do som"
+    ],
+    [
+     "meia-vida",
+     "tempo para a quantidade cair pela metade"
+    ],
+    [
+     "escala logarítmica",
+     "cada passo multiplica a grandeza pelo mesmo fator"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma bola de neve rolando pega neve sobre a neve que já tem. Nos <b>juros compostos</b> é assim: o juro rende juro. Multiplica-se o saldo pelo mesmo fator a cada período. Nos juros simples, soma-se sempre o mesmo valor. Taxa e tempo usam a mesma unidade.",
+     "ex": [
+      "R$ 2000 a 10% ao ano, 2 anos",
+      "Compostos: \\(2000\\cdot1{,}1^2=2420\\)",
+      "Simples: \\(2000+200+200=2400\\)"
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Simples",
+       "2000, 2200, 2400: soma 200 por ano."
+      ],
+      "b": [
+       "Compostos",
+       "2000, 2200, 2420: multiplica por 1,1."
+      ]
+     }
+    },
+    {
+     "s": "Limão é azedo, sabão escorrega. O <b>pH</b> mede isso. Ele vem de um logaritmo da quantidade de íons de hidrogênio na água, com sinal trocado. Abaixo de 7 é ácido, acima é básico. Cada unidade a menos quer dizer 10 vezes mais desses íons.",
+     "ex": [
+      "Concentração \\(10^{-4}\\) mol/L dá pH 4",
+      "De pH 5 para pH 2: diferença 3",
+      "\\(10^3=1000\\) vezes mais íons"
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 0,
+      "ate": 14,
+      "passo": 2,
+      "marcas": [
+       [
+        2,
+        "limão"
+       ],
+       [
+        7,
+        "neutro"
+       ]
+      ],
+      "leg": "menor que 7: ácido; maior que 7: básico"
+     }
+    },
+    {
+     "s": "Do cochicho à turbina, a força do som muda bilhões de vezes. A escala em <b>decibéis</b> usa logaritmo para encolher esses números. Somar 10 decibéis significa 10 vezes mais intensidade. Somar 20 significa 100 vezes. Som muito alto por muito tempo prejudica a audição.",
+     "ex": [
+      "Intensidade \\(10^{-5}\\): \\(10\\log10^{7}=70\\) dB",
+      "De 70 para 90 dB: \\(+20\\) dB",
+      "Intensidade \\(10^2=100\\) vezes maior"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Diferença",
+       "Intensidade"
+      ],
+      "lin": [
+       [
+        "+10 dB",
+        "10 vezes"
+       ],
+       [
+        "+20 dB",
+        "100 vezes"
+       ],
+       [
+        "+30 dB",
+        "1000 vezes"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Alguns átomos se transformam com o tempo. Depois de um certo período, sobra metade. Depois de outro igual, metade da metade. Esse período é a <b>meia-vida</b>. Para saber quanto resta, multiplique por um meio a cada período. Para saber o tempo, use logaritmo.",
+     "ex": [
+      "200 g com meia-vida de 5 anos",
+      "15 anos são \\(15\\div5=3\\) meias-vidas",
+      "Restam \\(200\\cdot\\left(\\frac12\\right)^3=25\\) g"
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "0 anos",
+        200
+       ],
+       [
+        "5 anos",
+        100
+       ],
+       [
+        "10 anos",
+        50
+       ],
+       [
+        "15 anos",
+        25
+       ]
+      ],
+      "un": "gramas"
+     }
+    },
+    {
+     "s": "Um terremoto um ponto mais forte faz o ponteiro balançar 10 vezes mais. Um copo quente esfria rápido no começo e devagar depois. Descontos em sequência se multiplicam, porque o segundo age sobre o preço já reduzido. Em todos, há um fator agindo.",
+     "ex": [
+      "Magnitude 6 contra 4: \\(10^2=100\\) vezes a amplitude",
+      "Chá: \\(25+64\\cdot\\left(\\frac12\\right)^{2}=41\\) °C",
+      "Descontos de 10% e 30%: \\(0{,}9\\cdot0{,}7=0{,}63\\), ou 37%"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Situação",
+       "Fator"
+      ],
+      "lin": [
+       [
+        "desconto de 10%",
+        "0,9"
+       ],
+       [
+        "desconto de 30%",
+        "0,7"
+       ],
+       [
+        "os dois juntos",
+        "0,63"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Na prova, a fórmula costuma ser dada. Seu trabalho é identificar o valor inicial, o fator e a unidade de tempo. Se pedem quanto vai ter, calcule a potência. Se pedem quando ou qual o nível, use logaritmo. Não trate escalas logarítmicas como somas comuns.",
+     "ex": [
+      "Questão: meia-vida de 8 dias. Quando restam 12,5%?",
+      "\\(12{,}5\\%=\\frac18=\\left(\\frac12\\right)^3\\)",
+      "Três meias-vidas: \\(24\\) dias"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache o início",
+       "Ache o fator",
+       "Veja a unidade",
+       "Calcule"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Juros compostos multiplicam por \\(1+i\\) a cada período.",
+    "Uma unidade de pH vale fator 10.",
+    "Mais 10 dB é intensidade 10 vezes maior.",
+    "Cada meia-vida corta pela metade o que restou."
+   ]
+  },
+  {
+   "t": "Inequações exponenciais e logarítmicas",
+   "frase": "Nas inequações com potências ou logaritmos, a base decide se o sinal se mantém ou inverte.",
+   "gancho": "Você quer saber a partir de que mês suas economias passam de um valor. A resposta é uma faixa de tempo, não um dia só.",
+   "palavras": [
+    [
+     "inequação",
+     "comparação com maior que ou menor que"
+    ],
+    [
+     "sentido",
+     "para que lado aponta o sinal de maior ou menor"
+    ],
+    [
+     "condição de existência",
+     "o que garante que o logaritmo pode ser calculado"
+    ],
+    [
+     "interseção",
+     "a parte que atende todas as exigências juntas"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Se a cada mês o dinheiro aumenta, mais meses dão mais dinheiro: a ordem se mantém. Se um refrigerante perde metade do gás por hora, mais horas dão menos gás: a ordem vira. Base maior que 1 mantém o sinal. Base entre 0 e 1 inverte.",
+     "ex": [
+      "\\(3^u\\gt3^v\\) quer dizer \\(u\\gt v\\)",
+      "\\(\\left(\\frac13\\right)^u\\gt\\left(\\frac13\\right)^v\\) quer dizer \\(u\\lt v\\)",
+      "Teste: \\(\\frac13\\gt\\frac19\\), com \\(1\\lt2\\)"
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Base maior que 1",
+       "Mantém o sinal."
+      ],
+      "b": [
+       "Base entre 0 e 1",
+       "Inverte o sinal."
+      ]
+     }
+    },
+    {
+     "s": "Primeiro escreva os dois lados com a mesma base. Depois compare só os expoentes, cuidando do sentido. Se há duas potências parentes, chame a menor de \\(y\\). Lembre que \\(y\\) é sempre positivo, então qualquer faixa negativa é jogada fora.",
+     "ex": [
+      "\\(3^{x-1}\\gt27\\): \\(x-1\\gt3\\), \\(x\\gt4\\)",
+      "\\(4^x-6\\cdot2^x+8\\lt0\\): \\(y^2-6y+8\\lt0\\)",
+      "\\(2\\lt y\\lt4\\), então \\(1\\lt x\\lt2\\)"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Iguale as bases",
+       "Olhe a base",
+       "Compare os expoentes",
+       "Teste um valor"
+      ]
+     }
+    },
+    {
+     "s": "Com logaritmo há duas tarefas. Uma é garantir que o que está dentro seja positivo. Outra é comparar, mantendo ou invertendo o sinal pela base. A resposta é só o que passa nas duas. Faça a condição antes de juntar logaritmos.",
+     "ex": [
+      "\\(\\log_5(x-2)\\le1\\): existe se \\(x\\gt2\\)",
+      "\\(x-2\\le5\\), então \\(x\\le7\\)",
+      "Resposta: \\(2\\lt x\\le7\\)"
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 0,
+      "ate": 10,
+      "passo": 1,
+      "marcas": [
+       [
+        2,
+        "fora"
+       ],
+       [
+        7,
+        "dentro"
+       ]
+      ],
+      "leg": "maior que 2 e até 7"
+     }
+    },
+    {
+     "s": "Domínio é a lista de entradas que não quebram a conta. Raiz quadrada exige zero ou mais dentro. Logaritmo exige positivo. Denominador não pode zerar. Cada exigência vira uma inequação, e você fica com o trecho que obedece a todas ao mesmo tempo.",
+     "ex": [
+      "\\(\\sqrt{\\log_3(x-1)}\\): \\(x\\gt1\\)",
+      "E \\(\\log_3(x-1)\\ge0\\) pede \\(x-1\\ge1\\)",
+      "Domínio: \\(x\\ge2\\)"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Peça",
+       "Exigência"
+      ],
+      "lin": [
+       [
+        "raiz quadrada",
+        "maior ou igual a 0"
+       ],
+       [
+        "logaritmo",
+        "maior que 0"
+       ],
+       [
+        "denominador",
+        "diferente de 0"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Monte o valor inicial vezes o fator elevado ao tempo. Deixe a potência sozinha e aplique logaritmo nos dois lados. Cuidado: o logaritmo de um número menor que 1 é negativo. Dividir por ele vira o sinal. Para tempo em meses completos, arredonde para cima.",
+     "ex": [
+      "R$ 100 a 10% ao mês passam de 200 quando \\(1{,}1^t\\gt2\\)",
+      "\\(t\\gt\\frac{0{,}301}{0{,}0414}\\approx7{,}3\\)",
+      "Como os juros entram por mês: 8 meses"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Monte o modelo",
+       "Isole a potência",
+       "Aplique log",
+       "Arredonde para cima"
+      ]
+     }
+    },
+    {
+     "s": "Na prova, expressões como no mínimo, ultrapassa e fica abaixo de avisam que é inequação. Anote ao lado se a base mantém ou inverte. Se pedem quantos inteiros servem, olhe bem se as pontas entram. Termine testando um número de dentro e um de fora.",
+     "ex": [
+      "Questão: quantos inteiros têm \\(\\log_2(x-3)\\lt3\\)?",
+      "\\(x\\gt3\\) e \\(x-3\\lt8\\): \\(3\\lt x\\lt11\\)",
+      "Inteiros de 4 a 10: são 7"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Anote a base",
+       "Ache a condição",
+       "Resolva",
+       "Conte com as pontas"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Base maior que 1 mantém, entre 0 e 1 inverte.",
+    "Logaritmo pede condição de existência.",
+    "Dividir por número negativo inverte o sinal.",
+    "Em tempo completo, arredonde para cima."
+   ]
+  }
+ ]
+}

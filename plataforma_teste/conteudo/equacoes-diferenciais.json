@@ -515,7 +515,7 @@
      "com": "Vem de \\(\\psi_{xy} = \\psi_{yx}\\). A pegadinha é trocar as variáveis: derivar \\(M\\) em \\(x\\) e \\(N\\) em \\(y\\) não testa nada."
     },
     {
-     "q": "\\(O\\) PVI \\(y' = y^{1/3}, y(0) = 0\\) tem mais de uma solução porque:",
+     "q": "O PVI \\(y' = y^{1/3}, y(0) = 0\\) tem mais de uma solução porque:",
      "alts": [
       "\\(f\\) não é contínua em \\(y = 0\\)",
       "\\(\\partial f/\\partial y\\) não é contínua (é ilimitada) em \\(y = 0\\)",
@@ -2126,9 +2126,9 @@
     {
      "h": "Degraus, impulsos e a função de transferência",
      "p": [
-      "O degrau \\(u(t - c)\\) modela algo que liga no instante \\(c\\), como uma chave fechando num circuito. \\(O\\) <b>delta de Dirac</b> \\(\\delta(t - c)\\) modela um impulso, um golpe de martelo: uma força enorme durante um tempo curtíssimo, com integral finita (o impulso transferido). Sua transformada é \\(\\mathcal{L}\\{\\delta(t - c)\\} = e^{-cs}\\). Esses forçamentos são trabalhosos para os coeficientes indeterminados, mas triviais para Laplace.",
+      "O degrau \\(u(t - c)\\) modela algo que liga no instante \\(c\\), como uma chave fechando num circuito. O <b>delta de Dirac</b> \\(\\delta(t - c)\\) modela um impulso, um golpe de martelo: uma força enorme durante um tempo curtíssimo, com integral finita (o impulso transferido). Sua transformada é \\(\\mathcal{L}\\{\\delta(t - c)\\} = e^{-cs}\\). Esses forçamentos são trabalhosos para os coeficientes indeterminados, mas triviais para Laplace.",
       "Para um sistema linear com condições iniciais nulas, \\(Y(s) = H(s)F(s)\\), em que \\(H(s)\\) é a <b>função de transferência</b>. Para \\(m y'' + b y' + k y = f(t)\\), \\(H(s) = 1/(ms^{2} + bs + k)\\). A resposta ao impulso unitário é a transformada inversa de \\(H\\), e a resposta a qualquer força é a convolução dessa resposta com \\(f\\). Esse é o conceito central para engenheiros de controle e para quem estuda sistemas lineares em geral.",
-      "A resposta ao impulso amarra várias conteúdos. Para \\(y'' + \\omega^{2}y = \\delta(t)\\) com repouso inicial, \\((s^{2} + \\omega^{2})Y = 1\\), \\(Y = H(s) = 1/(s^{2} + \\omega^{2})\\) e \\(h(t) = \\operatorname{sen} (\\omega t)/\\omega\\): é exatamente a função de Green \\(G(t, 0)\\) da variação de parâmetros. A resposta a uma força qualquer é a convolução \\(y = h * f\\), a integral de Duhamel. Fisicamente, uma martelada num sino de repouso faz ele vibrar com a frequência natural, e o som de uma batida contínua é a soma de muitas marteladinhas.",
+      "A resposta ao impulso amarra vários conteúdos. Para \\(y'' + \\omega^{2}y = \\delta(t)\\) com repouso inicial, \\((s^{2} + \\omega^{2})Y = 1\\), \\(Y = H(s) = 1/(s^{2} + \\omega^{2})\\) e \\(h(t) = \\operatorname{sen} (\\omega t)/\\omega\\): é exatamente a função de Green \\(G(t, 0)\\) da variação de parâmetros. A resposta a uma força qualquer é a convolução \\(y = h * f\\), a integral de Duhamel. Fisicamente, uma martelada num sino de repouso faz ele vibrar com a frequência natural, e o som de uma batida contínua é a soma de muitas marteladinhas.",
       "Fazendo \\(s = i\\omega\\) em \\(H(s)\\) obtém-se a <b>resposta em frequência</b>. Para o oscilador amortecido, \\(H(i\\omega) = 1/(k - m\\omega^{2} + ib\\omega)\\), cujo módulo é a curva de ressonância \\(A(\\omega)/F_{0}\\) das oscilações forçadas e cujo argumento é o atraso de fase. Os diagramas de Bode usados em controle e em eletrônica são gráficos desse módulo e dessa fase. Assim, olhar os polos de \\(H\\) no plano \\(s\\) diz tudo: a parte real dá a estabilidade e o decaimento, a parte imaginária dá a frequência de oscilação, e a proximidade de um polo do eixo imaginário mede o quão aguda é a ressonância."
      ]
     }

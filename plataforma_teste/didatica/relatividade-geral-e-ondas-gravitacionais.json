@@ -1,0 +1,999 @@
+{
+ "slug": "relatividade-geral-e-ondas-gravitacionais",
+ "aulas": [
+  {
+   "t": "Princípio de equivalência e redshift gravitacional",
+   "frase": "Cair e flutuar, subir e acelerar: dessa semelhança sai que relógios mais baixos andam mais devagar.",
+   "gancho": "O mapa do seu celular usa satélites. Sem corrigir o ritmo dos relógios deles, a sua posição erraria quilômetros em um dia.",
+   "palavras": [
+    [
+     "massa inercial",
+     "o quanto um corpo resiste a mudar de velocidade"
+    ],
+    [
+     "princípio de equivalência",
+     "em região pequena, gravidade e aceleração parecem a mesma coisa"
+    ],
+    [
+     "redshift gravitacional",
+     "luz que sobe chega com frequência menor"
+    ],
+    [
+     "força de maré",
+     "diferença de atração entre pontos vizinhos"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Num elevador que despenca, você e sua mochila flutuam. Num foguete acelerando, a mochila solta vai ao chão, como na Terra. Lá dentro não dá para saber a diferença. Isso é o <b>princípio de equivalência</b>. Ele vale em espaços pequenos: em regiões grandes, a <b>maré</b> denuncia a gravidade. E pesado ou leve cai igual.",
+     "ex": [
+      "Massa \\(2\\): peso \\(2 \\times 10 = 20\\), aceleração \\(20/2 = 10\\,\\mathrm{m/s^2}\\).",
+      "Massa \\(8\\): peso \\(80\\), aceleração \\(80/8 = 10\\).",
+      "A massa se cancela."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Elevador parado na Terra",
+       "a maçã cai"
+      ],
+      "b": [
+       "Foguete acelerando no espaço",
+       "a maçã também cai"
+      ]
+     }
+    },
+    {
+     "s": "Jogue bolinhas para um amigo que está se afastando: elas chegam com intervalos maiores. No foguete acelerado, o teto foge um pouco da luz. Então a luz chega com frequência menor, mais vermelha. Na Terra é igual. A explicação mais funda é que o <b>relógio de baixo anda mais devagar</b> que o de cima.",
+     "ex": [
+      "Fração perdida: \\(gh/c^2\\).",
+      "Com \\(g = 10\\), \\(h = 90\\,\\mathrm{m}\\): \\(gh = 900\\).",
+      "\\(900/(9 \\times 10^{16}) = 10^{-14}\\)."
+     ],
+     "v": {
+      "tipo": "balanca",
+      "esq": "relógio em cima: mais rápido",
+      "dir": "relógio embaixo: mais lento",
+      "leg": "a diferença cresce com a altura"
+     }
+    },
+    {
+     "s": "Um efeito pequeno demais para o olho pode ser medido com um bom instrumento. Pound e Rebka mediram isso numa torre de 22,5 m com raios gama. Hoje relógios atômicos percebem 33 cm de altura. Perto de estrelas compactas, como anãs brancas, o efeito é bem maior e revela o raio delas.",
+     "ex": [
+      "Em \\(100\\,\\mathrm{m}\\), o ganho é de \\(0{,}94\\,\\mathrm{ns}\\) por dia.",
+      "Em \\(1\\,000\\,\\mathrm{m}\\): \\(10 \\times 0{,}94\\).",
+      "\\(9{,}4\\,\\mathrm{ns}\\) por dia."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Sol",
+        0.64
+       ],
+       [
+        "Sirius B",
+        80
+       ]
+      ],
+      "un": "desvio em km/s"
+     }
+    },
+    {
+     "s": "Um relógio que depende do lugar mostra que a gravidade mexe no próprio tempo. O <b>GPS</b> é a prova diária. Nos satélites, mais altos, o relógio adianta pela gravidade e atrasa um pouco pela velocidade. O saldo é adiantar, e é corrigido antes do lançamento. A luz também curva ao passar perto de massas.",
+     "ex": [
+      "Gravidade: \\(+45{,}7\\). Velocidade: \\(-7{,}2\\).",
+      "Saldo: \\(45{,}7 - 7{,}2 = 38{,}5\\,\\mu\\mathrm{s}\\) por dia.",
+      "A \\(0{,}3\\,\\mathrm{km}\\) por \\(\\mu\\mathrm{s}\\): cerca de \\(11{,}5\\,\\mathrm{km}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "gravidade",
+        45.7
+       ],
+       [
+        "velocidade",
+        7.2
+       ],
+       [
+        "saldo",
+        38.5
+       ]
+      ],
+      "un": "microssegundos por dia"
+     }
+    }
+   ],
+   "resumo": [
+    "Todos os corpos caem do mesmo jeito.",
+    "Luz que sobe perde frequência.",
+    "Relógio mais baixo anda mais devagar.",
+    "O GPS precisa dessa correção."
+   ]
+  },
+  {
+   "t": "Espaço-tempo curvo, métrica e geodésicas",
+   "frase": "Massas curvam o espaço-tempo, e corpos em queda seguem os caminhos mais retos que existem nele.",
+   "gancho": "Num voo longo, o caminho reto sobre o globo parece curvo no mapa. No espaço-tempo acontece algo parecido com tudo que cai.",
+   "palavras": [
+    [
+     "evento",
+     "um lugar num certo instante"
+    ],
+    [
+     "métrica",
+     "regra que mede tempos e distâncias entre eventos vizinhos"
+    ],
+    [
+     "geodésica",
+     "o caminho mais reto possível num espaço curvo"
+    ],
+    [
+     "cone de luz",
+     "conjunto dos caminhos que a luz pode seguir a partir de um evento"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Marque um encontro: você precisa de lugar e hora. Isso é um <b>evento</b>. Entre dois eventos há um <b>intervalo</b> que todos os observadores calculam igual. Se um relógio pode ir de um ao outro, ele é do tipo tempo. O <b>cone de luz</b> mostra o que pode ser alcançado. Quem vai em linha reta vê o relógio marcar mais.",
+     "ex": [
+      "Unidades com \\(c = 1\\): \\(dt = 5\\), \\(dx = 3\\).",
+      "\\(ds^2 = -25 + 9 = -16\\): tipo tempo.",
+      "Tempo próprio: \\(\\sqrt{16} = 4\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Gêmeo que fica",
+       "mais tempo marcado"
+      ],
+      "b": [
+       "Gêmeo que viaja e volta",
+       "menos tempo marcado"
+      ]
+     }
+    },
+    {
+     "s": "Num mapa do mundo, um centímetro perto do polo não vale o mesmo que no equador. Precisamos de uma regra que diga quanto vale cada passo: a <b>métrica</b>. Mudar os rótulos não cria curvatura. Ela aparece quando linhas paralelas se encontram. Perto de um ponto, sempre dá para fingir que tudo é plano.",
+     "ex": [
+      "Globo de raio \\(10\\): \\(1\\) radiano de longitude no equador mede \\(10\\).",
+      "A \\(60^\\circ\\) de latitude, o fator é \\(\\cos 60^\\circ = 0{,}5\\).",
+      "Ali mede \\(5\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Plano em coordenadas polares",
+       "métrica varia, sem curvatura"
+      ],
+      "b": [
+       "Esfera",
+       "curvatura de verdade"
+      ]
+     }
+    },
+    {
+     "s": "Uma formiga que anda sempre em frente numa bola não vira, mas o caminho dela se curva visto de fora. Uma <b>geodésica</b> é esse caminho. Uma maçã em queda segue uma geodésica no espaço-tempo, a que faz o relógio dela marcar mais tempo. Para campos fracos, dá a mesma resposta de Newton.",
+     "ex": [
+      "Relógio alto ganha \\(5\\) partes por correr mais rápido.",
+      "O movimento custa \\(2\\) partes.",
+      "Saldo: \\(5 - 2 = 3\\). A trajetória real busca o maior saldo."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Métrica",
+       "Tempo próprio",
+       "Caminho de maior valor",
+       "Trajetória da queda"
+      ]
+     }
+    },
+    {
+     "s": "Uma cama elástica afunda com peso, e isso muda o caminho das bolinhas. É uma imagem parcial, mas ajuda. As <b>equações de Einstein</b> ligam a curvatura à energia e à pressão presentes. A matéria diz como curvar, e a curvatura diz como se mover. Quanto maior \\(GM/(rc^2)\\), mais Newton erra.",
+     "ex": [
+      "Indicador \\(GM/(rc^2)\\): estrela de nêutrons, \\(0{,}2\\).",
+      "Sol: \\(0{,}000002\\).",
+      "\\(0{,}2/0{,}000002 = 100\\,000\\) vezes maior."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Lugar",
+       "indicador"
+      ],
+      "lin": [
+       [
+        "Terra",
+        "0,000000001"
+       ],
+       [
+        "Sol",
+        "0,000002"
+       ],
+       [
+        "estrela de nêutrons",
+        "0,2"
+       ],
+       [
+        "horizonte",
+        "perto de 1"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A métrica diz como medir intervalos.",
+    "Queda livre é geodésica.",
+    "O caminho inercial marca o maior tempo próprio.",
+    "Matéria e energia curvam o espaço-tempo."
+   ]
+  },
+  {
+   "t": "A métrica de Schwarzschild",
+   "frase": "A solução de Schwarzschild descreve o espaço-tempo fora de uma massa redonda, com um raio especial.",
+   "gancho": "Quanto você teria de espremer a Terra para virar um buraco negro? Até menos de um centímetro. A conta aparece aqui.",
+   "palavras": [
+    [
+     "raio de Schwarzschild",
+     "raio em que uma massa vira buraco negro"
+    ],
+    [
+     "horizonte de eventos",
+     "fronteira de onde nada volta"
+    ],
+    [
+     "tempo próprio",
+     "o tempo que o relógio do próprio objeto marca"
+    ],
+    [
+     "potencial efetivo",
+     "curva que mostra onde a órbita pode estar"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma receita vale para qualquer bolo redondo, não importa o recheio. A métrica de <b>Schwarzschild</b> vale fora de qualquer massa esférica e só depende da massa. O número \\(r\\) não é bem a distância ao centro: ele é definido pela área da esfera. O raio especial é \\(r_s\\), o <b>raio de Schwarzschild</b>.",
+     "ex": [
+      "Para o Sol, \\(r_s \\approx 3\\,\\mathrm{km}\\).",
+      "Estrela de \\(4\\) massas solares.",
+      "\\(r_s \\approx 4 \\times 3 = 12\\,\\mathrm{km}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "r_s = \\frac{2GM}{c^2}",
+      "leg": [
+       "M: massa",
+       "G: constante da gravitação",
+       "c: velocidade da luz"
+      ]
+     }
+    },
+    {
+     "s": "Quanto mais fundo no vale, mais devagar o relógio. Perto de \\(r_s\\), o relógio visto de longe quase para. A luz que sai dali chega esticada, mais vermelha. A distância na direção do centro também é maior do que a diferença dos raios sugere. Na queda dos corpos, o que mais pesa é a curvatura do tempo.",
+     "ex": [
+      "Em \\(r = 2r_s\\): \\(1 - 1/2 = 0{,}5\\).",
+      "Ritmo: \\(\\sqrt{0{,}5} \\approx 0{,}71\\).",
+      "Em \\(100\\,\\mathrm{s}\\) de longe, o relógio marca \\(71\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0.71
+       ],
+       [
+        4,
+        0.87
+       ],
+       [
+        10,
+        0.95
+       ]
+      ],
+      "x": "r / rs",
+      "y": "ritmo do relógio"
+     }
+    },
+    {
+     "s": "No polo da Terra a longitude perde o sentido, mas o chão está normal. Em \\(r_s\\) acontece algo parecido: a fórmula falha, mas quem cai não sente nada especial ali. Porém é o <b>horizonte</b>: depois dele, todos os caminhos levam ao centro. De longe, parece que o objeto nunca chega.",
+     "ex": [
+      "Buraco negro de \\(20\\) massas solares.",
+      "\\(r_s \\approx 20 \\times 2{,}95\\).",
+      "Cerca de \\(59\\,\\mathrm{km}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Quem cai",
+       "atravessa em tempo finito"
+      ],
+      "b": [
+       "Quem olha de longe",
+       "vê o objeto frear e avermelhar"
+      ]
+     }
+    },
+    {
+     "s": "Num skate numa pista, saber a energia diz até onde você sobe. Aqui é igual: a energia e o giro se conservam. Com eles se monta um <b>potencial efetivo</b>. Aparecem a gravidade de Newton, a barreira do giro e um termo novo que puxa forte bem perto. A luz segue regra parecida.",
+     "ex": [
+      "O termo novo cai como \\(1/r^3\\).",
+      "Ao chegar à metade da distância, \\(2^3 = 8\\).",
+      "Ele fica \\(8\\) vezes mais forte; o de Newton, só \\(2\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Termo",
+       "cresce perto como",
+       "efeito"
+      ],
+      "lin": [
+       [
+        "gravidade",
+        "1 sobre r",
+        "puxa"
+       ],
+       [
+        "giro",
+        "1 sobre r ao quadrado",
+        "empurra"
+       ],
+       [
+        "relatividade",
+        "1 sobre r ao cubo",
+        "puxa"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "O raio de Schwarzschild cresce com a massa.",
+    "Relógios andam devagar perto do horizonte.",
+    "A singularidade real está no centro.",
+    "Um termo novo corrige Newton."
+   ]
+  },
+  {
+   "t": "Testes clássicos: Mercúrio, deflexão da luz, atraso de Shapiro e GPS",
+   "frase": "No Sistema Solar, a relatividade acerta Mercúrio, a curva da luz, o atraso de sinais e o GPS.",
+   "gancho": "Uma boa regra precisa prever algo antes de ver. Einstein previu quanto a luz das estrelas desviaria perto do Sol.",
+   "palavras": [
+    [
+     "periélio",
+     "ponto da órbita mais perto do Sol"
+    ],
+    [
+     "deflexão",
+     "desvio do caminho da luz"
+    ],
+    [
+     "atraso de Shapiro",
+     "sinal que demora mais ao passar perto de uma massa"
+    ],
+    [
+     "parâmetro γ",
+     "número que vale 1 se a relatividade geral estiver certa"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um relógio que adianta um pouco todo dia revela um defeito na conta. A elipse de Mercúrio girava um pouco mais que o explicado pelos outros planetas: sobravam \\(43''\\) por século. A relatividade prevê exatamente isso, sem ajustar nada. O efeito é maior em órbitas pequenas e achatadas.",
+     "ex": [
+      "Mercúrio dá perto de \\(415\\) voltas por século.",
+      "\\(43''/415 \\approx 0{,}10''\\) por volta.",
+      "Minúsculo, mas se acumula."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Mercúrio",
+        43
+       ],
+       [
+        "Vênus",
+        8.6
+       ],
+       [
+        "Terra",
+        3.8
+       ]
+      ],
+      "un": "segundos de arco por século"
+     }
+    },
+    {
+     "s": "A luz que passa rente ao Sol se desvia um pouco, como num copo d'água. Newton daria metade. Einstein soma a curvatura do tempo e a do espaço, e dá o dobro. Num eclipse de 1919, com uma expedição em Sobral, no Ceará, mediram as estrelas perto do Sol. Favoreceu Einstein.",
+     "ex": [
+      "Na borda do Sol: \\(1{,}75''\\).",
+      "Passando a \\(5\\) raios do centro: desvio \\(5\\) vezes menor.",
+      "\\(1{,}75/5 = 0{,}35''\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Conta antiga",
+       "0,87 segundo de arco"
+      ],
+      "b": [
+       "Relatividade geral",
+       "1,75 segundo de arco"
+      ]
+     }
+    },
+    {
+     "s": "Um carro que passa por uma baixada leva um pouco mais de tempo. Um sinal de radar que passa perto do Sol também demora mais: é o <b>atraso de Shapiro</b>. A sonda Cassini mediu isso com grande precisão. Em pulsares duplos, o mesmo atraso ajuda a pesar a estrela companheira.",
+     "ex": [
+      "Um atraso de \\(200\\,\\mu\\mathrm{s}\\) num sinal de rádio.",
+      "A luz anda \\(0{,}3\\,\\mathrm{km}\\) por \\(\\mu\\mathrm{s}\\).",
+      "\\(200 \\times 0{,}3 = 60\\,\\mathrm{km}\\) a mais de caminho aparente."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Envie o radar",
+       "Passa perto do Sol",
+       "Volta atrasado",
+       "Compare com a previsão"
+      ]
+     }
+    },
+    {
+     "s": "Seu receptor calcula onde você está medindo quanto tempo os sinais levaram. Um erro de 1 ns já são 30 cm. Por isso o GPS corrige o ritmo dos relógios, e ainda um vaivém pequeno porque as órbitas não são círculos perfeitos. Todos esses testes usam gravidade fraca.",
+     "ex": [
+      "Erro de relógio de \\(20\\,\\mathrm{ns}\\).",
+      "Cada ns vale \\(30\\,\\mathrm{cm}\\).",
+      "\\(20 \\times 30 = 600\\,\\mathrm{cm} = 6\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Teste",
+       "o que mediu"
+      ],
+      "lin": [
+       [
+        "Mercúrio",
+        "giro da elipse"
+       ],
+       [
+        "eclipse",
+        "curva da luz"
+       ],
+       [
+        "Cassini",
+        "atraso e frequência"
+       ],
+       [
+        "GPS",
+        "ritmo de relógios"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Sobravam 43 segundos de arco por século.",
+    "A luz desvia o dobro do previsto por Newton.",
+    "Sinais perto do Sol atrasam.",
+    "Esses testes são de campo fraco."
+   ]
+  },
+  {
+   "t": "Buracos negros: horizonte, órbitas e sombra",
+   "frase": "Buracos negros têm uma última órbita estável, um anel de luz e uma sombra que já foi fotografada.",
+   "gancho": "Você já viu a foto de um anel alaranjado em volta de um círculo escuro. Esta aula explica o que aparece nela.",
+   "palavras": [
+    [
+     "ISCO",
+     "a menor órbita circular estável em volta do buraco negro"
+    ],
+    [
+     "esfera de fótons",
+     "onde a luz pode dar voltas, de forma instável"
+    ],
+    [
+     "sombra",
+     "região escura vista, maior que o horizonte"
+    ],
+    [
+     "interferometria",
+     "juntar antenas distantes para formar um telescópio enorme"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma pilha alta demais de caixas desaba. Uma estrela morta pesada demais também, e nada segura. Forma-se o <b>horizonte</b>. Depois sobram só três números: massa, giro e carga. Perto de um buraco negro pequeno, a maré estica você como massinha. Nos gigantes, a maré no horizonte é suave.",
+     "ex": [
+      "A maré no horizonte cai como \\(1/M^2\\).",
+      "Massa \\(10\\) vezes maior.",
+      "Maré \\(10^2 = 100\\) vezes menor."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Número",
+       "significa"
+      ],
+      "lin": [
+       [
+        "M",
+        "massa"
+       ],
+       [
+        "J",
+        "giro"
+       ],
+       [
+        "Q",
+        "carga, quase zero na prática"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Numa pista em forma de bacia, a bolinha gira estável até certo ponto. Muito no fundo, qualquer toque a derruba. A menor órbita estável é a <b>ISCO</b>, em \\(6GM/c^2\\). Gás que desce até ali já soltou parte da energia como luz, bem mais do que a fusão de hidrogênio solta.",
+     "ex": [
+      "\\(GM/c^2 \\approx 1{,}5\\,\\mathrm{km}\\) por massa solar.",
+      "Buraco de \\(10\\) sóis: \\(GM/c^2 = 15\\,\\mathrm{km}\\).",
+      "ISCO: \\(6 \\times 15 = 90\\,\\mathrm{km}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "fusão de hidrogênio",
+        0.7
+       ],
+       [
+        "disco até a ISCO",
+        5.7
+       ]
+      ],
+      "un": "% da energia de repouso"
+     }
+    },
+    {
+     "s": "Perto do buraco negro, a luz pode fazer uma curva tão fechada que dá a volta nele. Isso ocorre na <b>esfera de fótons</b>, em \\(3GM/c^2\\). Luz mirada muito perto cai. Por isso vemos um círculo escuro, a <b>sombra</b>, maior que o horizonte, com um anel brilhante em volta.",
+     "ex": [
+      "Horizonte: \\(r_s = 30\\,\\mathrm{km}\\).",
+      "Raio da sombra: \\(2{,}6 \\times r_s\\).",
+      "\\(2{,}6 \\times 30 = 78\\,\\mathrm{km}\\)."
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 0,
+      "ate": 6,
+      "passo": 1,
+      "marcas": [
+       [
+        2,
+        "horizonte"
+       ],
+       [
+        3,
+        "fótons"
+       ],
+       [
+        5.2,
+        "sombra"
+       ]
+      ],
+      "leg": "raio em unidades de GM sobre c ao quadrado"
+     }
+    },
+    {
+     "s": "Para ler uma moeda muito longe, você precisaria de um olho enorme. O <b>Event Horizon Telescope</b> liga antenas em vários continentes e age como um telescópio do tamanho da Terra. Viu o anel em M87 e depois em Sagitário A*. O tamanho bate com a teoria, dentro de cerca de 10%.",
+     "ex": [
+      "Anel de \\(42\\,\\mu\\mathrm{as}\\), resolução de \\(25\\,\\mu\\mathrm{as}\\).",
+      "\\(42/25 \\approx 1{,}7\\).",
+      "O anel cabe em menos de duas resoluções: a imagem sai borrada."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Antenas gravam",
+       "Levam os discos",
+       "Combinam os sinais",
+       "Reconstroem a imagem"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Um buraco negro se descreve com três números.",
+    "Abaixo da ISCO, a matéria mergulha.",
+    "A sombra é maior que o horizonte.",
+    "O EHT fotografou duas sombras."
+   ]
+  },
+  {
+   "t": "Ondas gravitacionais: o que são e como se medem",
+   "frase": "Massas em movimento criam ondas no espaço-tempo, que esticam distâncias por uma fração minúscula.",
+   "gancho": "Jogue uma pedra num lago e a ondinha chega à margem. Dois buracos negros se fundindo fazem algo assim com o espaço.",
+   "palavras": [
+    [
+     "onda gravitacional",
+     "ondulação da geometria que viaja com a velocidade da luz"
+    ],
+    [
+     "strain",
+     "fração em que uma distância muda"
+    ],
+    [
+     "chirp",
+     "sinal que sobe em frequência e força até a fusão"
+    ],
+    [
+     "interferômetro",
+     "aparelho que compara dois caminhos de luz"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Puxe um elástico quadrado: fica comprido num sentido e estreito no outro. Uma <b>onda gravitacional</b> faz isso, alternando, em direções atravessadas ao seu caminho. A fração de mudança é o <b>strain</b> \\(h\\). Só movimentos desiguais de massas geram ondas. Uma esfera que apenas incha e encolhe não gera.",
+     "ex": [
+      "Braço de \\(1\\,000\\,\\mathrm{m}\\), \\(h = 10^{-21}\\).",
+      "Diferença entre braços: \\(h \\times L\\).",
+      "\\(10^{-21} \\times 10^3 = 10^{-18}\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Primeira metade do ciclo",
+       "estica em x, aperta em y"
+      ],
+      "b": [
+       "Segunda metade",
+       "aperta em x, estica em y"
+      ]
+     }
+    },
+    {
+     "s": "O canto de um passarinho que sobe de tom é um chirp. Duas estrelas girando perdem energia em ondas e se aproximam. Giram mais rápido, e o sinal fica mais agudo e forte. A <b>massa de chirp</b> resume as massas. Do sinal também sai a distância, sem escada de distâncias.",
+     "ex": [
+      "Órbita com \\(20\\) voltas por segundo.",
+      "A onda tem o dobro: \\(2 \\times 20\\).",
+      "Frequência: \\(40\\,\\mathrm{Hz}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Espiral lenta",
+       "Espiral rápida",
+       "Fusão",
+       "Vibração final"
+      ]
+     }
+    },
+    {
+     "s": "Para notar um degrau minúsculo, compare duas réguas em ângulo reto. O <b>LIGO</b> manda um laser por dois braços de 4 km e junta os feixes. Se um braço muda em relação ao outro, aparece luz. Dois locais distantes evitam enganos: um caminhão só sacode um deles.",
+     "ex": [
+      "Sinal chega com até \\(10\\,\\mathrm{ms}\\) de diferença.",
+      "Um tremor visto só em um local: ruído.",
+      "Sinal igual nos dois, \\(7\\,\\mathrm{ms}\\) depois: candidato real."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Laser se divide",
+       "Percorre dois braços",
+       "Volta e se junta",
+       "Sobra de luz indica onda"
+      ]
+     }
+    },
+    {
+     "s": "Em setembro de 2015, o LIGO ouviu dois buracos negros se fundindo. O sinal durou uma fração de segundo. O buraco final ficou mais leve que a soma dos dois. A massa que faltou virou ondas. Foi a primeira vez que se viu um par de buracos negros assim.",
+     "ex": [
+      "Massas: \\(36 + 29 = 65\\) sóis.",
+      "Final: \\(62\\) sóis.",
+      "Energia em ondas: \\(65 - 62 = 3\\) sóis."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "buraco 1",
+        36
+       ],
+       [
+        "buraco 2",
+        29
+       ],
+       [
+        "final",
+        62
+       ]
+      ],
+      "un": "massas solares"
+     }
+    }
+   ],
+   "resumo": [
+    "A onda estica um lado enquanto aperta o outro.",
+    "O sinal de um par que espirala sobe até a fusão.",
+    "O LIGO mede variações menores que um próton.",
+    "A primeira detecção foi em 2015."
+   ]
+  },
+  {
+   "t": "Pulsares binários e testes de precisão",
+   "frase": "Pulsares em pares são relógios naturais que mostraram que a órbita perde energia em ondas gravitacionais.",
+   "gancho": "Se um relógio muito preciso viajasse numa montanha-russa, o tique-taque contaria o caminho. Um pulsar em órbita faz isso.",
+   "palavras": [
+    [
+     "pulsar",
+     "estrela de nêutrons que envia pulsos regulares de rádio"
+    ],
+    [
+     "timing",
+     "registro preciso da chegada de cada pulso"
+    ],
+    [
+     "periastro",
+     "ponto de maior aproximação das duas estrelas"
+    ],
+    [
+     "parâmetro pós-kepleriano",
+     "efeito extra da relatividade, que permite pesar e testar"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma ambulância muda de tom ao se aproximar e se afastar. Um <b>pulsar</b> em órbita faz o ritmo dos pulsos apertar e esticar. Hulse e Taylor viram isso em 1974. Medindo cada chegada, sabe-se a órbita. A relatividade acrescenta efeitos que permitem pesar as duas estrelas.",
+     "ex": [
+      "O período orbital é de \\(7{,}75\\) horas.",
+      "Em \\(24\\) horas: \\(24/7{,}75 \\approx 3{,}1\\).",
+      "O pulsar dá mais de três voltas por dia."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Registre os pulsos",
+       "Ajuste a órbita",
+       "Meça os efeitos extras",
+       "Calcule as massas"
+      ]
+     }
+    },
+    {
+     "s": "Duas pistas diferentes localizam um tesouro onde se cruzam. Aqui cada efeito medido desenha uma curva num gráfico de massas. O giro do periastro dá a soma das massas. O vaivém do relógio separa as duas. Um terceiro efeito testa a teoria: deve passar pelo mesmo ponto.",
+     "ex": [
+      "Exemplo: a pista 1 diz que a soma das massas é \\(3\\).",
+      "A pista 2 diz que uma tem \\(0{,}2\\) a mais que a outra.",
+      "Então são \\(1{,}6\\) e \\(1{,}4\\), pois somam \\(3\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Efeito",
+       "o que mede"
+      ],
+      "lin": [
+       [
+        "avanço do periastro",
+        "giro da elipse"
+       ],
+       [
+        "parâmetro de Einstein",
+        "vaivém do relógio"
+       ],
+       [
+        "decaimento",
+        "encolhimento da órbita"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Um patinador que perde energia faz voltas cada vez menores. O par emite ondas, a órbita encolhe e a volta fica mais curta. A mudança é minúscula, mas os atrasos se acumulam como o quadrado do tempo. Os pontos medidos caem sobre a curva prevista. A onda em si não foi vista ali.",
+     "ex": [
+      "Atraso cresce com \\(t^2\\).",
+      "Em \\(10\\) anos, um valor \\(a\\).",
+      "Em \\(30\\) anos: \\(3^2 = 9\\) vezes \\(a\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        4.3
+       ],
+       [
+        20,
+        17
+       ],
+       [
+        30,
+        39
+       ]
+      ],
+      "x": "anos",
+      "y": "atraso acumulado (s)"
+     }
+    },
+    {
+     "s": "Se dois relógios falam um do outro, o teste fica melhor. No <b>pulsar duplo</b>, as duas estrelas pulsavam para nós quando foi descoberto. Ele testa a emissão de ondas com enorme precisão. Outros arranjos testam se corpos muito compactos caem como os comuns, e redes de pulsares buscam ondas muito lentas.",
+     "ex": [
+      "Periastro do pulsar duplo: \\(16{,}9^\\circ\\) por ano.",
+      "Em \\(10\\) anos: \\(16{,}9 \\times 10 = 169^\\circ\\).",
+      "A elipse quase inverte de direção."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Hulse e Taylor",
+        4.2
+       ],
+       [
+        "pulsar duplo",
+        16.9
+       ]
+      ],
+      "un": "graus por ano"
+     }
+    }
+   ],
+   "resumo": [
+    "O ritmo dos pulsos revela a órbita.",
+    "Dois efeitos dão as massas, o terceiro testa.",
+    "A órbita encolhe como prevê a relatividade.",
+    "É uma evidência indireta das ondas."
+   ]
+  },
+  {
+   "t": "Relatividade e cosmologia: FLRW e equações de Friedmann",
+   "frase": "Aplicada ao Universo inteiro, a relatividade geral vira equações que descrevem a expansão e a idade.",
+   "gancho": "Um pão com passas cresce no forno, e as passas se afastam. O Universo cresce assim, e dá para calcular a sua idade.",
+   "palavras": [
+    [
+     "princípio cosmológico",
+     "em grande escala, nenhum lugar ou direção é especial"
+    ],
+    [
+     "fator de escala",
+     "o quanto o Universo está esticado, igual a 1 hoje"
+    ],
+    [
+     "densidade crítica",
+     "a densidade que deixa o espaço plano"
+    ],
+    [
+     "energia escura",
+     "componente que faz a expansão acelerar"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma foto de um pote de arroz mostra o mesmo padrão em toda parte. Em escala muito grande, o Universo também: é o <b>princípio cosmológico</b>. Basta então um número que muda com o tempo, o <b>fator de escala</b> \\(a\\). Distâncias crescem com ele, e a luz estica junto.",
+     "ex": [
+      "Galáxia a \\(100\\) unidades hoje.",
+      "Quando \\(a = 0{,}5\\), a distância era \\(0{,}5 \\times 100 = 50\\).",
+      "A luz dessa época chega com \\(z = 1/0{,}5 - 1 = 1\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "k",
+       "forma",
+       "soma dos ângulos"
+      ],
+      "lin": [
+       [
+        "zero",
+        "plano",
+        "180 graus"
+       ],
+       [
+        "positivo",
+        "fechado",
+        "mais de 180"
+       ],
+       [
+        "negativo",
+        "aberto",
+        "menos de 180"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Numa conta de água, o que entra e o que sai decidem o nível. A <b>equação de Friedmann</b> diz o ritmo da expansão pelo que há dentro. A matéria se dilui com o volume. A radiação dilui mais, porque a luz também perde energia. A energia escura, no caso simples, não se dilui.",
+     "ex": [
+      "Universo com o dobro do tamanho: \\(a\\) vezes \\(2\\).",
+      "Matéria: \\(1/2^3 = 1/8\\) da densidade.",
+      "Radiação: \\(1/2^4 = 1/16\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Componente",
+       "quando o tamanho dobra"
+      ],
+      "lin": [
+       [
+        "matéria",
+        "um oitavo"
+       ],
+       [
+        "radiação",
+        "um dezesseis avos"
+       ],
+       [
+        "constante cosmológica",
+        "igual"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Se você sabe a velocidade de um carro em cada momento, calcula quando ele partiu. Aqui se volta o filme usando o ritmo da expansão. Só com matéria, o Universo seria jovem demais para estrelas antigas. Supernovas de 1998 mostraram aceleração. Com energia escura, a idade dá 13,8 bilhões de anos.",
+     "ex": [
+      "Tempo de Hubble: \\(14{,}5\\) bilhões de anos.",
+      "Só matéria: \\(2/3 \\times 14{,}5\\).",
+      "Cerca de \\(9{,}7\\): menos que estrelas de \\(12\\) bilhões."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "só matéria",
+        9.7
+       ],
+       [
+        "tempo de Hubble",
+        14.5
+       ],
+       [
+        "ΛCDM",
+        13.8
+       ]
+      ],
+      "un": "bilhões de anos"
+     }
+    },
+    {
+     "s": "Uma história é mais confiável quando testemunhas diferentes concordam. A luz de fundo, o padrão das galáxias e os elementos leves apontam para o mesmo modelo. Mas há a <b>tensão de Hubble</b> e perguntas sobre as partes escuras. E voltando demais, as equações dão densidade infinita: ali a teoria deixa de valer.",
+     "ex": [
+      "Medidas locais: \\(73\\). Da radiação de fundo: \\(67{,}4\\).",
+      "Diferença: \\(73 - 67{,}4 = 5{,}6\\).",
+      "Isso dá cerca de \\(8\\%\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Testes que concordam",
+       "fundo de micro-ondas, galáxias, elementos"
+      ],
+      "b": [
+       "Em aberto",
+       "tensão de Hubble e partes escuras"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Uma função do tempo descreve a expansão.",
+    "Matéria, radiação e energia escura diluem de modos diferentes.",
+    "A idade calculada é 13,8 bilhões de anos.",
+    "Há tensões em aberto."
+   ]
+  }
+ ]
+}

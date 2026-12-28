@@ -1,0 +1,972 @@
+{
+ "slug": "circuitos-eletricos",
+ "aulas": [
+  {
+   "t": "Grandezas elétricas, leis de Kirchhoff e associações",
+   "frase": "Corrente é carga passando, tensão é energia por carga, e duas leis de conservação resolvem o circuito.",
+   "gancho": "Você liga o carregador, a tomada, o chuveiro. Por que um puxa tão pouco e outro tanto? Três ideias respondem.",
+   "palavras": [
+    [
+     "corrente",
+     "quantidade de carga que atravessa o fio a cada segundo"
+    ],
+    [
+     "tensão",
+     "energia que cada coulomb ganha ou perde entre dois pontos"
+    ],
+    [
+     "potência",
+     "energia transferida a cada segundo, medida em watts"
+    ],
+    [
+     "nó",
+     "ponto onde dois ou mais componentes se ligam"
+    ],
+    [
+     "malha",
+     "caminho fechado sem outro caminho fechado dentro"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Pense num cano. A <b>corrente</b> é quanta água passa por segundo, e aqui a água é a carga elétrica. A <b>tensão</b> é como o desnível entre duas caixas d'água: diz quanta energia cada porção ganha ou perde. Multiplicando as duas, sai a <b>potência</b>, a energia entregue por segundo. Se a corrente entra pelo lado marcado com \\(+\\), o componente está absorvendo energia.",
+     "ex": [
+      "Passam \\(6\\,\\mathrm{C}\\) em \\(2\\,\\mathrm{s}\\): \\(i = 6/2 = 3\\,\\mathrm{A}\\).",
+      "Uma lâmpada com \\(9\\,\\mathrm{V}\\) e \\(2\\,\\mathrm{A}\\) absorve \\(p = 9 \\times 2 = 18\\,\\mathrm{W}\\).",
+      "Em \\(10\\,\\mathrm{s}\\) ela recebe \\(18 \\times 10 = 180\\,\\mathrm{J}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "p = v \\cdot i",
+      "leg": [
+       "p: potência (W)",
+       "v: tensão (V)",
+       "i: corrente (A)"
+      ]
+     }
+    },
+    {
+     "s": "Cada componente tem uma regra que liga tensão e corrente. No <b>resistor</b>, que dificulta a passagem, a regra é a lei de Ohm: dobrar a tensão dobra a corrente. A <b>fonte de tensão ideal</b> segura a tensão, custe a corrente que custar. A <b>fonte de corrente ideal</b> segura a corrente. Uma pilha de verdade tem uma pequena resistência escondida dentro, por isso enfraquece sob esforço.",
+     "ex": [
+      "Um resistor de \\(4\\,\\Omega\\) ligado em \\(12\\,\\mathrm{V}\\): \\(i = 12/4 = 3\\,\\mathrm{A}\\).",
+      "Potência: \\(p = 12 \\times 3 = 36\\,\\mathrm{W}\\).",
+      "Pela outra fórmula: \\(R\\,i^2 = 4 \\times 3^2 = 36\\,\\mathrm{W}\\). Fecha."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Curto-circuito",
+       "resistência zero, tensão zero"
+      ],
+      "b": [
+       "Circuito aberto",
+       "resistência infinita, corrente zero"
+      ]
+     }
+    },
+    {
+     "s": "Num cruzamento de canos, a água não some nem aparece: o que chega tem que sair. Essa é a <b>lei das correntes</b> de Kirchhoff. Numa trilha que volta ao ponto de partida, tudo que você subiu, você desceu. Essa é a <b>lei das tensões</b>. Delas sai que componentes em <b>série</b> têm a mesma corrente e em <b>paralelo</b> têm a mesma tensão.",
+     "ex": [
+      "Num nó chegam \\(5\\,\\mathrm{A}\\) e um ramo leva \\(2\\,\\mathrm{A}\\): o outro leva \\(5 - 2 = 3\\,\\mathrm{A}\\).",
+      "Numa volta, a fonte sobe \\(10\\,\\mathrm{V}\\) e um resistor desce \\(4\\,\\mathrm{V}\\).",
+      "O outro resistor desce o resto: \\(10 - 4 = 6\\,\\mathrm{V}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Lei das correntes",
+       "conservação da carga no nó"
+      ],
+      "b": [
+       "Lei das tensões",
+       "conservação da energia na volta"
+      ]
+     }
+    },
+    {
+     "s": "Vários resistores podem virar um só. Em <b>série</b>, como pedágios na mesma estrada, as resistências somam. Em <b>paralelo</b>, como mais caixas abertas no mercado, a passagem fica mais fácil e o total diminui. O <b>divisor de tensão</b> reparte a tensão em proporção às resistências em série. Assim se lê um sensor cuja resistência muda com a temperatura ou a luz.",
+     "ex": [
+      "\\(6\\,\\Omega\\) e \\(3\\,\\Omega\\) em série: \\(6 + 3 = 9\\,\\Omega\\).",
+      "Os mesmos em paralelo: \\(6 \\times 3/(6+3) = 2\\,\\Omega\\).",
+      "Divisor com \\(8\\,\\Omega\\) e \\(4\\,\\Omega\\) em \\(12\\,\\mathrm{V}\\): no de \\(4\\,\\Omega\\) ficam \\(12 \\times 4/12 = 4\\,\\mathrm{V}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "R1",
+        6
+       ],
+       [
+        "R2",
+        3
+       ],
+       [
+        "série",
+        9
+       ],
+       [
+        "paralelo",
+        2
+       ]
+      ],
+      "un": "Ω"
+     }
+    }
+   ],
+   "resumo": [
+    "Corrente atravessa o elemento; tensão é medida entre dois pontos.",
+    "No nó, o que entra sai.",
+    "Numa volta fechada, as tensões somam zero.",
+    "Em série, mesma corrente; em paralelo, mesma tensão."
+   ]
+  },
+  {
+   "t": "Análise nodal e análise de malhas",
+   "frase": "A análise nodal e a de malhas transformam qualquer circuito linear num sistema de equações.",
+   "gancho": "Às vezes você tenta juntar resistores em série e paralelo e trava. Há um método que sempre funciona, o mesmo que os simuladores usam.",
+   "palavras": [
+    [
+     "nó de referência",
+     "ponto escolhido como zero volt"
+    ],
+    [
+     "corrente de malha",
+     "corrente imaginária que circula em uma janela do circuito"
+    ],
+    [
+     "condutância",
+     "inverso da resistência, mede a facilidade de passagem"
+    ],
+    [
+     "supernó",
+     "contorno que envolve uma fonte de tensão entre dois nós"
+    ],
+    [
+     "supermalha",
+     "volta que contorna uma fonte de corrente compartilhada"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Para medir alturas, você escolhe um chão. No circuito, o chão é o <b>nó de referência</b>, com \\(0\\,\\mathrm{V}\\). Cada outro nó tem uma altura desconhecida. A corrente num resistor é a diferença de alturas dividida pela resistência. Em cada nó, escreva todas as correntes como saindo. Se alguma der negativa, ela só corre no sentido contrário.",
+     "ex": [
+      "Uma fonte injeta \\(5\\,\\mathrm{A}\\) num nó com \\(2\\,\\Omega\\) e \\(4\\,\\Omega\\) para o chão.",
+      "Correntes saindo: \\(v/2 + v/4 = 5\\).",
+      "Somando, \\(0{,}75\\,v = 5\\), logo \\(v \\approx 6{,}67\\,\\mathrm{V}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "i_{a \\to b} = \\frac{v_a - v_b}{R}",
+      "leg": [
+       "v_a, v_b: tensões dos nós",
+       "R: resistência entre eles"
+      ]
+     }
+    },
+    {
+     "s": "Uma fonte de tensão não diz quanta corrente passa por ela. Se um lado dela está no chão, ótimo: a altura do outro lado já é conhecida. Se ela liga dois nós soltos, desenhe um cerco em volta dos três. Esse cerco é o <b>supernó</b>. A corrente que entra no cerco também precisa sair. A fonte dá a segunda equação.",
+     "ex": [
+      "Uma fonte de \\(10\\,\\mathrm{V}\\) liga o nó A ao chão: \\(v_A = 10\\,\\mathrm{V}\\), sem conta.",
+      "Outra fonte de \\(2\\,\\mathrm{V}\\) entre dois nós soltos: \\(v_B - v_C = 2\\).",
+      "Se \\(v_B = 10\\,\\mathrm{V}\\) na solução, então \\(v_C = 10 - 2 = 8\\,\\mathrm{V}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Fonte ligada ao chão",
+       "a tensão do nó já é conhecida"
+      ],
+      "b": [
+       "Fonte entre dois nós",
+       "use supernó e a restrição da fonte"
+      ]
+     }
+    },
+    {
+     "s": "Agora olhe o circuito como uma janela dividida em vidros. Em cada vidro, imagine uma corrente girando no sentido horário: a <b>corrente de malha</b>. Num resistor que separa dois vidros, as duas passam em sentidos opostos, então vale a diferença. Depois, em cada vidro, some as quedas de tensão e iguale às subidas das fontes.",
+     "ex": [
+      "Duas malhas dividem um resistor de \\(4\\,\\Omega\\), com \\(i_1 = 3\\,\\mathrm{A}\\) e \\(i_2 = 1\\,\\mathrm{A}\\).",
+      "Corrente real nele: \\(3 - 1 = 2\\,\\mathrm{A}\\).",
+      "Queda de tensão nele: \\(4 \\times 2 = 8\\,\\mathrm{V}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Desenhe as correntes de malha",
+       "Some as quedas",
+       "Iguale às fontes",
+       "Resolva o sistema"
+      ]
+     }
+    },
+    {
+     "s": "Resolvido o sistema, faça a prova. A energia que as fontes entregam precisa ser igual à que os outros componentes consomem, como dinheiro que sai e entra num caixa. Se uma fonte tem corrente entrando pelo \\(+\\), ela está recebendo energia, como uma bateria carregando. A mesma conta de nós serve para redes de energia elétrica inteiras.",
+     "ex": [
+      "Fonte A entrega \\(14\\,\\mathrm{V} \\times 3\\,\\mathrm{A} = 42\\,\\mathrm{W}\\); fonte B recebe \\(6\\,\\mathrm{V} \\times 1\\,\\mathrm{A} = 6\\,\\mathrm{W}\\).",
+      "Resistores: \\(2 \\times 3^2 = 18\\), \\(4 \\times 2^2 = 16\\) e \\(2 \\times 1^2 = 2\\,\\mathrm{W}\\).",
+      "Balanço: \\(18 + 16 + 2 = 36 = 42 - 6\\). Fecha."
+     ],
+     "v": {
+      "tipo": "balanca",
+      "esq": "42 W da fonte A",
+      "dir": "36 W nos resistores + 6 W na fonte B",
+      "leg": "o que entra é o que se gasta"
+     }
+    }
+   ],
+   "resumo": [
+    "Nodal: incógnitas são tensões; escreva correntes saindo de cada nó.",
+    "Malhas: incógnitas são correntes; escreva a soma das tensões.",
+    "Fonte entre nós pede supernó; fonte compartilhada pede supermalha.",
+    "Confira sempre pelo balanço de potência."
+   ]
+  },
+  {
+   "t": "Teoremas de Thévenin, Norton e superposição",
+   "frase": "Visto de dois terminais, um circuito linear se comporta como uma fonte com um resistor.",
+   "gancho": "A pilha, a tomada, a saída de um aparelho: você não precisa saber o que há dentro para prever o que entregam.",
+   "palavras": [
+    [
+     "linear",
+     "dobrar as fontes dobra todas as respostas"
+    ],
+    [
+     "superposição",
+     "somar o efeito de cada fonte agindo sozinha"
+    ],
+    [
+     "equivalente de Thévenin",
+     "uma fonte de tensão em série com um resistor"
+    ],
+    [
+     "equivalente de Norton",
+     "uma fonte de corrente em paralelo com um resistor"
+    ],
+    [
+     "carga",
+     "o que você liga nos terminais para receber energia"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Duas torneiras enchem um balde. Você pode medir cada uma sozinha e somar. Circuitos <b>lineares</b> permitem o mesmo: é a <b>superposição</b>. Para desligar uma fonte de tensão, ponha um fio no lugar. Para desligar uma fonte de corrente, abra o ramo. Potência não soma assim, porque depende do quadrado da corrente.",
+     "ex": [
+      "Num resistor de \\(2\\,\\Omega\\), a fonte 1 sozinha põe \\(3\\,\\mathrm{A}\\) e a fonte 2 põe \\(1\\,\\mathrm{A}\\).",
+      "Juntas: \\(3 + 1 = 4\\,\\mathrm{A}\\), e a potência é \\(2 \\times 4^2 = 32\\,\\mathrm{W}\\).",
+      "Somar potências daria \\(18 + 2 = 20\\,\\mathrm{W}\\): errado."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Desligar fonte de tensão",
+       "vira curto-circuito"
+      ],
+      "b": [
+       "Desligar fonte de corrente",
+       "vira circuito aberto"
+      ]
+     }
+    },
+    {
+     "s": "Imagine uma caixa fechada com dois fios saindo. Por mais complicada que seja, se for linear, ela age como uma fonte e um resistor em série. É o <b>equivalente de Thévenin</b>. A tensão da fonte é a medida com nada ligado. A resistência é a vista dos fios, com as fontes independentes desligadas. Fontes controladas continuam ligadas.",
+     "ex": [
+      "A caixa mostra \\(8\\,\\mathrm{V}\\) em aberto e tem \\(R_{Th} = 2\\,\\Omega\\).",
+      "Ligue uma carga de \\(2\\,\\Omega\\): o total é \\(4\\,\\Omega\\).",
+      "Corrente: \\(i = 8/4 = 2\\,\\mathrm{A}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Tire a carga",
+       "Meça a tensão em aberto",
+       "Desligue as fontes",
+       "Calcule a resistência vista"
+      ]
+     }
+    },
+    {
+     "s": "A mesma caixa pode ser descrita de outro jeito: uma fonte de corrente com um resistor ao lado. É o <b>equivalente de Norton</b>. A corrente é a que passa quando você encosta os dois fios. O resistor é o mesmo de Thévenin. Trocar de uma forma para a outra, várias vezes, encolhe o circuito passo a passo.",
+     "ex": [
+      "Uma fonte de \\(12\\,\\mathrm{V}\\) em série com \\(3\\,\\Omega\\).",
+      "Vira fonte de corrente de \\(12/3 = 4\\,\\mathrm{A}\\) com \\(3\\,\\Omega\\) em paralelo.",
+      "Voltando: \\(4 \\times 3 = 12\\,\\mathrm{V}\\). É a mesma coisa vista de fora."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Thévenin",
+       "fonte de tensão com resistor em série"
+      ],
+      "b": [
+       "Norton",
+       "fonte de corrente com resistor em paralelo"
+      ]
+     }
+    },
+    {
+     "s": "Quanto a carga deve resistir para receber o máximo de potência? Com resistência zero, não há tensão nela. Com resistência enorme, quase não há corrente. O ponto ótimo é a carga igual a \\(R_{Th}\\). Só que aí metade da energia fica dentro da fonte. Isso serve para sinais fracos, como antenas, e não para usinas.",
+     "ex": [
+      "Fonte equivalente de \\(8\\,\\mathrm{V}\\) com \\(R_{Th} = 2\\,\\Omega\\) e carga de \\(2\\,\\Omega\\).",
+      "Corrente: \\(8/4 = 2\\,\\mathrm{A}\\), e a carga recebe \\(2 \\times 2^2 = 8\\,\\mathrm{W}\\).",
+      "Pela fórmula: \\(8^2/(4 \\times 2) = 8\\,\\mathrm{W}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "p_{max} = \\frac{V_{Th}^2}{4 R_{Th}}",
+      "leg": [
+       "V_Th: tensão de Thévenin",
+       "R_Th: resistência de Thévenin",
+       "vale com carga igual a R_Th"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Superposição soma tensões e correntes, nunca potências.",
+    "Thévenin: tensão em aberto e resistência vista dos terminais.",
+    "Norton tem o mesmo resistor e a corrente de curto.",
+    "Potência máxima na carga quando ela iguala a resistência de Thévenin."
+   ]
+  },
+  {
+   "t": "Capacitores, indutores e circuitos de 1ª ordem",
+   "frase": "Capacitor e indutor guardam energia, e por isso o circuito muda aos poucos, seguindo uma exponencial.",
+   "gancho": "O flash da câmera demora para carregar e descarrega num instante. Você vai calcular quanto tempo cada coisa leva.",
+   "palavras": [
+    [
+     "capacitor",
+     "duas placas separadas que acumulam carga e guardam energia"
+    ],
+    [
+     "indutor",
+     "bobina que guarda energia no campo magnético"
+    ],
+    [
+     "transitório",
+     "o período de mudança até o circuito se acalmar"
+    ],
+    [
+     "constante de tempo",
+     "tempo para sobrar cerca de 37% da diferença inicial"
+    ],
+    [
+     "degrau",
+     "fonte ligada de repente e mantida constante"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um <b>capacitor</b> é como um balde: encher muda o nível aos poucos. Sua tensão não pula de repente. Um <b>indutor</b> é como uma roda pesada girando: a corrente não para nem dispara num instante. Depois de muito tempo, com tudo parado, o capacitor age como fio cortado e o indutor como fio comum.",
+     "ex": [
+      "Um capacitor de \\(2\\,\\mu\\mathrm{F}\\) com \\(1000\\,\\mathrm{V}\\) guarda \\(q = 2\\,\\mathrm{mC}\\).",
+      "Um de \\(100\\,\\mu\\mathrm{F}\\) em \\(10\\,\\mathrm{V}\\): \\(w = \\frac{1}{2} \\cdot 100\\,\\mu\\mathrm{F} \\cdot 10^2 = 5\\,\\mathrm{mJ}\\).",
+      "Um indutor de \\(2\\,\\mathrm{H}\\) com \\(3\\,\\mathrm{A}\\): \\(w = \\frac{1}{2} \\cdot 2 \\cdot 3^2 = 9\\,\\mathrm{J}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Capacitor",
+       "tensão não salta; em regime vira circuito aberto"
+      ],
+      "b": [
+       "Indutor",
+       "corrente não salta; em regime vira curto"
+      ]
+     }
+    },
+    {
+     "s": "Um balde furado perde água depressa quando está cheio e devagar quando está quase vazio. O capacitor descarregando num resistor faz igual. A curva é uma <b>exponencial</b>. A <b>constante de tempo</b> \\(\\tau = RC\\) diz o ritmo: passado um \\(\\tau\\), sobra cerca de \\(37\\%\\). O resistor que conta é o visto pelo capacitor.",
+     "ex": [
+      "\\(R = 2000\\,\\Omega\\) e \\(C = 500\\,\\mu\\mathrm{F}\\): \\(\\tau = 1\\,\\mathrm{s}\\).",
+      "Partindo de \\(10\\,\\mathrm{V}\\), depois de \\(1\\,\\mathrm{s}\\) restam cerca de \\(3{,}68\\,\\mathrm{V}\\).",
+      "Depois de \\(2\\,\\mathrm{s}\\), cerca de \\(1{,}35\\,\\mathrm{V}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        10
+       ],
+       [
+        1,
+        3.68
+       ],
+       [
+        2,
+        1.35
+       ],
+       [
+        3,
+        0.5
+       ],
+       [
+        4,
+        0.18
+       ],
+       [
+        5,
+        0.07
+       ]
+      ],
+      "x": "t (em constantes de tempo)",
+      "y": "v (V)"
+     }
+    },
+    {
+     "s": "Ao ligar uma fonte, o circuito sai de onde estava e caminha até um novo ponto de descanso. Só precisa de três números: o valor logo depois de ligar, o valor final e \\(\\tau\\). A distância que falta encolhe na exponencial. Para o valor logo depois, lembre o que não pode saltar: tensão no capacitor, corrente no indutor.",
+     "ex": [
+      "Capacitor vazio ligado a \\(12\\,\\mathrm{V}\\): começa em \\(0\\,\\mathrm{V}\\) e termina em \\(12\\,\\mathrm{V}\\).",
+      "Depois de um \\(\\tau\\): \\(12 - 12 \\times 0{,}368 \\approx 7{,}59\\,\\mathrm{V}\\).",
+      "Depois de \\(5\\tau\\), está praticamente em \\(12\\,\\mathrm{V}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache o valor antes",
+       "Use a continuidade",
+       "Ache o valor final",
+       "Calcule a constante de tempo"
+      ]
+     }
+    },
+    {
+     "s": "Carregar e descarregar leva um tempo previsível, então o circuito RC serve de relógio. É assim que um pisca-pisca marca o ritmo. Ele também alisa sinais, porque não consegue seguir mudanças muito rápidas: funciona como <b>filtro</b>. Até a membrana de um neurônio é descrita como um capacitor com um resistor, que lembra o estímulo por alguns milissegundos.",
+     "ex": [
+      "Com \\(R = 1\\,\\mathrm{k\\Omega}\\) e \\(C = 1\\,\\mathrm{mF}\\): \\(\\tau = 1\\,\\mathrm{s}\\).",
+      "Para percorrer metade do caminho leva \\(\\tau \\ln 2\\).",
+      "Isso dá cerca de \\(0{,}69\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Sinal lento",
+       "o capacitor acompanha"
+      ],
+      "b": [
+       "Sinal muito rápido",
+       "o capacitor suaviza"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "No capacitor, a tensão não salta; no indutor, a corrente não salta.",
+    "A constante de tempo é RC ou L dividido por R.",
+    "Toda resposta vai do valor inicial ao final numa exponencial.",
+    "Depois de cinco constantes de tempo, o transitório acabou."
+   ]
+  },
+  {
+   "t": "Circuitos de 2ª ordem: RLC e amortecimento",
+   "frase": "Com capacitor e indutor juntos, a energia pode ir e voltar, e o circuito pode oscilar.",
+   "gancho": "Empurre um balanço e solte: ele vai, volta e vai parando. Um circuito de rádio faz o mesmo com eletricidade.",
+   "palavras": [
+    [
+     "amortecimento",
+     "perda de energia que vai apagando a oscilação"
+    ],
+    [
+     "frequência natural",
+     "ritmo em que o circuito oscilaria sem nenhuma perda"
+    ],
+    [
+     "subamortecido",
+     "oscila várias vezes enquanto vai se acalmando"
+    ],
+    [
+     "crítico",
+     "volta o mais rápido possível sem passar do ponto"
+    ],
+    [
+     "fator de qualidade",
+     "número que cresce quando as perdas por ciclo são pequenas"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Pense numa mola com um peso dentro de um pote de mel. O peso tem inércia, a mola puxa de volta e o mel freia. No circuito, o <b>indutor</b> faz o papel do peso, o <b>capacitor</b> o da mola e o <b>resistor</b> o do mel. Dois números resumem tudo: \\(\\omega_0\\), o ritmo natural, e \\(\\alpha\\), a força do freio.",
+     "ex": [
+      "\\(L = 1\\,\\mathrm{H}\\) e \\(C = 0{,}25\\,\\mathrm{F}\\): \\(\\omega_0 = 1/\\sqrt{0{,}25} = 2\\,\\mathrm{rad/s}\\).",
+      "Com \\(R = 4\\,\\Omega\\) em série: \\(\\alpha = 4/(2 \\times 1) = 2\\,\\mathrm{s^{-1}}\\).",
+      "Aqui \\(\\alpha = \\omega_0\\): freio na medida crítica."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Mecânica",
+       "Circuito"
+      ],
+      "lin": [
+       [
+        "massa",
+        "indutância"
+       ],
+       [
+        "mola",
+        "inverso da capacitância"
+       ],
+       [
+        "atrito",
+        "resistência"
+       ],
+       [
+        "posição",
+        "carga"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Solte o balanço no ar, na água ou no mel. No ar ele oscila muito: é o <b>subamortecido</b>. No mel ele volta devagar, sem passar do meio: é o <b>superamortecido</b>. Entre os dois está o <b>crítico</b>, o retorno mais rápido sem passar. Para saber o caso, compare \\(\\alpha\\) com \\(\\omega_0\\). Oscilando, o ritmo fica um pouco mais lento.",
+     "ex": [
+      "Com \\(\\omega_0 = 5\\) e \\(\\alpha = 3\\): \\(\\alpha < \\omega_0\\), então oscila.",
+      "Frequência da oscilação: \\(\\omega_d = \\sqrt{25 - 9} = 4\\,\\mathrm{rad/s}\\).",
+      "Se fosse \\(\\alpha = 6\\), não haveria oscilação."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Caso",
+       "Condição",
+       "O que se vê"
+      ],
+      "lin": [
+       [
+        "super",
+        "alfa maior",
+        "volta lenta"
+       ],
+       [
+        "crítico",
+        "alfa igual",
+        "volta rápida"
+       ],
+       [
+        "sub",
+        "alfa menor",
+        "oscila e apaga"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Ligue uma fonte de repente. O capacitor caminha até o valor final e, se o freio é fraco, passa dele e volta. Esse excesso é a <b>ultrapassagem</b>. Quanto menor a razão de amortecimento \\(\\zeta\\), maior o excesso. Já o <b>fator de qualidade</b> \\(Q\\) diz o contrário: quanto maior, mais o circuito balança antes de parar.",
+     "ex": [
+      "Se \\(\\alpha = 2\\,\\mathrm{s^{-1}}\\), o tempo de acomodação é \\(t_s \\approx 4/2 = 2\\,\\mathrm{s}\\).",
+      "Se \\(\\zeta = 0{,}1\\), então \\(Q = 1/(2 \\times 0{,}1) = 5\\).",
+      "Com \\(\\zeta = 0{,}7\\), a ultrapassagem fica perto de \\(4{,}6\\%\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Amortecimento 0,2",
+       "passa 53% do valor final"
+      ],
+      "b": [
+       "Amortecimento 0,7",
+       "passa cerca de 4,6%"
+      ]
+     }
+    },
+    {
+     "s": "Freio errado causa problema. Fios têm indutância e capacitância escondidas, e ao chavear surgem oscilações com picos de tensão que queimam componentes. Um resistor com capacitor, chamado <b>snubber</b>, acalma. Ponteiros de medidores são projetados perto do ponto crítico para marcar logo. Já o rádio quer oscilação seletiva, para separar uma estação das vizinhas.",
+     "ex": [
+      "Questão: num RLC série, \\(\\omega_0 = 10\\) e \\(\\alpha = 1\\). Qual o regime?",
+      "Como \\(1 < 10\\), é subamortecido.",
+      "A razão é \\(\\zeta = 1/10 = 0{,}1\\), com \\(Q = 5\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache alfa",
+       "Ache a frequência natural",
+       "Compare os dois",
+       "Escolha a solução"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "O indutor age como massa, o capacitor como mola, o resistor como atrito.",
+    "Compare alfa com a frequência natural para saber o regime.",
+    "As condições iniciais valem para a resposta completa.",
+    "No série, mais resistência amortece mais; no paralelo, amortece menos."
+   ]
+  },
+  {
+   "t": "Regime senoidal e fasores",
+   "frase": "Com fasores e impedâncias, circuitos em corrente alternada se resolvem como circuitos de resistores.",
+   "gancho": "A tomada da sua casa vai e volta 60 vezes por segundo. Há um truque para calcular isso sem sofrimento.",
+   "palavras": [
+    [
+     "senoide",
+     "onda suave que sobe e desce repetidamente"
+    ],
+    [
+     "fase",
+     "adiantamento ou atraso de uma onda, medido em ângulo"
+    ],
+    [
+     "valor eficaz",
+     "tensão contínua que aqueceria um resistor do mesmo jeito"
+    ],
+    [
+     "fasor",
+     "número complexo que guarda o tamanho e a fase da onda"
+    ],
+    [
+     "impedância",
+     "a resistência generalizada, que também registra o atraso"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um balanço vai e volta sempre no mesmo ritmo. A tensão da tomada faz isso, desenhando uma <b>senoide</b>. Três coisas a descrevem: o pico, a frequência e a <b>fase</b>, que diz quem chega primeiro ao topo. Como o valor muda o tempo todo, usamos o <b>valor eficaz</b>: a tensão contínua que aqueceria um resistor igualmente.",
+     "ex": [
+      "Uma senoide com pico de \\(10\\,\\mathrm{V}\\).",
+      "Valor eficaz: \\(10/\\sqrt{2} \\approx 7{,}07\\,\\mathrm{V}\\).",
+      "Não é a média, que numa volta completa dá zero."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Pico",
+       "o ponto mais alto da onda"
+      ],
+      "b": [
+       "Eficaz",
+       "pico dividido por raiz de 2"
+      ]
+     }
+    },
+    {
+     "s": "Imagine um ponteiro girando. O comprimento é o pico da onda e o ângulo inicial é a fase. Como todos giram juntos, basta fotografar o instante zero. Essa foto é o <b>fasor</b>. O ganho é enorme: derivar vira multiplicar por \\(j\\omega\\), e \\(j\\) só gira o ponteiro em \\(90^\\circ\\). Somar ondas vira somar setas.",
+     "ex": [
+      "Uma seta de \\(6\\) para a direita e outra de \\(8\\) para cima.",
+      "A soma mede \\(\\sqrt{6^2 + 8^2} = 10\\).",
+      "Ângulo: cerca de \\(53{,}1^\\circ\\)."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "6",
+        "direita",
+        3
+       ],
+       [
+        "8",
+        "cima",
+        4
+       ]
+      ],
+      "leg": "somadas em ângulo reto dão 10"
+     }
+    },
+    {
+     "s": "No regime de ondas, cada componente ganha uma resistência especial, a <b>impedância</b>. No resistor, tensão e corrente andam juntas. No indutor, a corrente chega atrasada. No capacitor, a corrente chega adiantada. O número complexo guarda esse atraso. E a impedância de bobina e capacitor muda com a frequência: a bobina dificulta as rápidas; o capacitor, as lentas.",
+     "ex": [
+      "Indutor de \\(0{,}08\\,\\mathrm{H}\\) com \\(\\omega = 100\\,\\mathrm{rad/s}\\).",
+      "Reatância: \\(X_L = 100 \\times 0{,}08 = 8\\,\\Omega\\).",
+      "Em série com \\(6\\,\\Omega\\): \\(Z = 6 + j8\\), de módulo \\(10\\,\\Omega\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Elemento",
+       "Impedância",
+       "Corrente"
+      ],
+      "lin": [
+       [
+        "resistor",
+        "R",
+        "junto"
+       ],
+       [
+        "indutor",
+        "jωL",
+        "atrasa"
+       ],
+       [
+        "capacitor",
+        "1/(jωC)",
+        "adianta"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "O roteiro é traduzir, resolver e traduzir de volta. Troque cada fonte por seu fasor e cada peça por sua impedância. Use Kirchhoff, divisores e Thévenin como antes. No fim, o ângulo volta para dentro do cosseno. Os módulos das quedas podem somar mais que a fonte, porque os picos acontecem em momentos diferentes.",
+     "ex": [
+      "Questão: fonte de pico \\(20\\,\\mathrm{V}\\) com \\(Z = 6 + j8\\,\\Omega\\). Qual a corrente?",
+      "Módulo: \\(20/10 = 2\\,\\mathrm{A}\\), atrasada \\(53{,}1^\\circ\\).",
+      "Quedas: \\(12\\,\\mathrm{V}\\) no resistor e \\(16\\,\\mathrm{V}\\) no indutor, que somam \\(20\\) como setas."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Passe para fasores",
+       "Calcule as impedâncias",
+       "Resolva o circuito",
+       "Volte para o tempo"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Valor eficaz de senoide é o pico dividido por raiz de 2.",
+    "Fasor guarda amplitude e fase; derivar vira multiplicar por jω.",
+    "Cada elemento vira uma impedância na frequência da fonte.",
+    "Tensões em fases diferentes se somam como vetores."
+   ]
+  },
+  {
+   "t": "Potência em CA e fator de potência",
+   "frase": "Em corrente alternada, parte da energia trabalha e parte só vai e volta, ocupando os fios.",
+   "gancho": "Num copo de refrigerante, a espuma ocupa espaço e não mata a sede. Na rede elétrica existe algo parecido, e pode custar dinheiro.",
+   "palavras": [
+    [
+     "potência ativa",
+     "a que vira trabalho ou calor, em watts"
+    ],
+    [
+     "potência reativa",
+     "energia que vai e volta sem ser consumida, em var"
+    ],
+    [
+     "potência aparente",
+     "tensão vezes corrente, o que os equipamentos precisam suportar"
+    ],
+    [
+     "fator de potência",
+     "fração da potência aparente que vira trabalho útil"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "A tensão e a corrente oscilam, então a potência pulsa. O que paga a conta é a média. No resistor, a energia só vai, e a média é positiva. Numa bobina ideal, metade do tempo ela pega energia e metade devolve: a média é zero. Quando há atraso entre tensão e corrente, a média leva o fator \\(\\cos\\theta\\).",
+     "ex": [
+      "Com \\(100\\,\\mathrm{V}\\) e \\(5\\,\\mathrm{A}\\) eficazes e \\(\\cos\\theta = 0{,}6\\):",
+      "\\(P = 100 \\times 5 \\times 0{,}6 = 300\\,\\mathrm{W}\\).",
+      "Num resistor puro, \\(\\cos\\theta = 1\\) e seriam \\(500\\,\\mathrm{W}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Resistor",
+       "consome: a média é positiva"
+      ],
+      "b": [
+       "Indutor ou capacitor ideal",
+       "devolve tudo: a média é zero"
+      ]
+     }
+    },
+    {
+     "s": "Puxe um carrinho com uma corda inclinada: só parte do seu esforço o leva para a frente. Na rede, a parte que trabalha é a <b>ativa</b> \\(P\\), a que vai e volta é a <b>reativa</b> \\(Q\\), e o total que os fios carregam é a <b>aparente</b> \\(|S|\\). Elas formam um triângulo retângulo. O <b>fator de potência</b> é \\(P/|S|\\).",
+     "ex": [
+      "\\(P = 300\\,\\mathrm{W}\\) e \\(Q = 400\\,\\mathrm{var}\\).",
+      "\\(|S| = \\sqrt{300^2 + 400^2} = 500\\,\\mathrm{VA}\\).",
+      "Fator de potência: \\(300/500 = 0{,}6\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "P (W)",
+        300
+       ],
+       [
+        "Q (var)",
+        400
+       ],
+       [
+        "S (VA)",
+        500
+       ]
+      ],
+      "un": ""
+     }
+    },
+    {
+     "s": "Um motor pede energia de ida e volta. Se ela vem de longe, os fios esquentam à toa. A solução é pôr um <b>capacitor</b> ao lado do motor, em paralelo. Ele troca essa energia ali mesmo com a bobina. O motor não percebe diferença, pois sua tensão é a mesma. A corrente que vem da rua diminui.",
+     "ex": [
+      "Carga com \\(Q = 400\\,\\mathrm{var}\\) e \\(P = 300\\,\\mathrm{W}\\).",
+      "Um capacitor que fornece \\(400\\,\\mathrm{var}\\) zera a reativa.",
+      "A aparente cai de \\(500\\) para \\(300\\,\\mathrm{VA}\\), e a corrente cai na mesma proporção."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache P e Q",
+       "Escolha o fator desejado",
+       "Calcule o Q do capacitor",
+       "Ligue em paralelo"
+      ]
+     }
+    },
+    {
+     "s": "Para a carga receber o máximo, sua impedância deve ser a <b>conjugada</b> da fonte: mesma resistência e reatância de sinal oposto, para uma cancelar a outra. Para medir o consumo, o wattímetro leva em conta o atraso entre tensão e corrente. Multiplicar só volts por amperes dá a potência aparente, que pode ser bem maior que a consumida.",
+     "ex": [
+      "Questão: fonte com \\(Z_{Th} = 5 + j3\\,\\Omega\\) e \\(20\\,\\mathrm{V}\\) eficazes.",
+      "Carga ideal: \\(Z_L = 5 - j3\\,\\Omega\\), que cancela o \\(j3\\).",
+      "Potência: \\(20^2/(4 \\times 5) = 20\\,\\mathrm{W}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Fonte",
+       "5 + j3 ohms"
+      ],
+      "b": [
+       "Carga ideal",
+       "5 - j3 ohms"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Só a parte resistiva consome potência média.",
+    "Ativa, reativa e aparente formam um triângulo retângulo.",
+    "Fator de potência é ativa dividida por aparente.",
+    "Capacitor em paralelo reduz a corrente sem mudar a carga."
+   ]
+  },
+  {
+   "t": "Resposta em frequência, filtros e amplificador operacional",
+   "frase": "Um circuito trata cada frequência de um jeito, e com isso filtra sinais; o amplificador operacional reforça.",
+   "gancho": "No som, você aumenta o grave ou corta o chiado. Por trás disso há filtros que escolhem quais frequências passam.",
+   "palavras": [
+    [
+     "função de transferência",
+     "quanto o circuito multiplica e atrasa cada frequência"
+    ],
+    [
+     "decibel",
+     "escala em que multiplicar por 10 soma 20, para tensões"
+    ],
+    [
+     "frequência de corte",
+     "ponto em que a amplitude cai a cerca de 71%"
+    ],
+    [
+     "amplificador operacional",
+     "componente de ganho enorme com duas entradas"
+    ],
+    [
+     "realimentação negativa",
+     "levar parte da saída de volta para corrigir a entrada"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um porteiro que deixa uns entrarem e barra outros: é isso que um circuito faz com frequências. A <b>função de transferência</b> diz quanto a saída é em relação à entrada, para cada frequência. O <b>diagrama de Bode</b> desenha isso em escalas que comprimem números grandes. A unidade do ganho é o <b>decibel</b>. No corte, restam cerca de \\(71\\%\\).",
+     "ex": [
+      "Ganho de \\(10\\) vezes em tensão: \\(20 \\log_{10} 10 = 20\\,\\mathrm{dB}\\).",
+      "Ganho de \\(1\\), sem mudar nada: \\(0\\,\\mathrm{dB}\\).",
+      "No corte o ganho é \\(1/\\sqrt{2} \\approx 0{,}707\\), cerca de \\(-3\\,\\mathrm{dB}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Ganho",
+       "Decibéis"
+      ],
+      "lin": [
+       [
+        "10",
+        "+20"
+       ],
+       [
+        "2",
+        "+6"
+       ],
+       [
+        "1",
+        "0"
+       ],
+       [
+        "0,707",
+        "-3"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Um resistor e um capacitor já fazem um filtro. Tirando a saída no capacitor, passam as frequências baixas. Tirando no resistor, passam as altas. Com bobina junto, surge a <b>ressonância</b>: numa frequência certa, bobina e capacitor se cancelam e a corrente é máxima. Quanto maior o \\(Q\\), mais estreita a faixa que passa.",
+     "ex": [
+      "\\(R = 10\\,\\mathrm{k\\Omega}\\) e \\(C = 16\\,\\mathrm{nF}\\).",
+      "Corte: \\(f_c = 1/(2\\pi RC) \\approx 995\\,\\mathrm{Hz}\\).",
+      "Bem acima disso, cada vez que a frequência fica \\(10\\) vezes maior, a saída cai cerca de \\(10\\) vezes."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Filtro",
+       "Deixa passar"
+      ],
+      "lin": [
+       [
+        "passa-baixas",
+        "graves"
+       ],
+       [
+        "passa-altas",
+        "agudos"
+       ],
+       [
+        "passa-faixa",
+        "uma faixa do meio"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "O <b>amplificador operacional</b> compara duas entradas e amplifica muito a diferença. Sozinho, satura com qualquer coisa. Ligando a saída de volta à entrada negativa, ele se corrige, como você ao ajustar o volante. No modelo ideal, as entradas não puxam corrente e ficam com a mesma tensão. O ganho passa a depender só dos resistores.",
+     "ex": [
+      "Inversor com \\(R_f = 10\\,\\mathrm{k\\Omega}\\) e \\(R_1 = 2\\,\\mathrm{k\\Omega}\\): ganho \\(-5\\).",
+      "Entrada de \\(0{,}3\\,\\mathrm{V}\\) vira saída de \\(-1{,}5\\,\\mathrm{V}\\).",
+      "Não inversor com \\(9\\,\\mathrm{k\\Omega}\\) e \\(1\\,\\mathrm{k\\Omega}\\): \\(0{,}2\\,\\mathrm{V}\\) vira \\(2\\,\\mathrm{V}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Inversor",
+       "ganho negativo: menos Rf dividido por R1"
+      ],
+      "b": [
+       "Não inversor",
+       "ganho: 1 mais Rf dividido por R1"
+      ]
+     }
+    },
+    {
+     "s": "Juntando capacitor e amplificador, surge o <b>filtro ativo</b>: ele filtra e ainda pode aumentar o sinal. Um estágio não atrapalha o seguinte. O mesmo componente soma sinais ou calcula integrais. Em medições, a ordem comum é sensor, amplificador, filtro e conversor digital. É assim que se captam sinais minúsculos, como os do coração.",
+     "ex": [
+      "Questão: filtro ativo com \\(R_f = 20\\,\\mathrm{k\\Omega}\\) e \\(R_1 = 2\\,\\mathrm{k\\Omega}\\). Qual o ganho nos graves?",
+      "Em frequência baixa, o capacitor é quase um circuito aberto.",
+      "O ganho é \\(-20/2 = -10\\), ou seja, \\(20\\,\\mathrm{dB}\\) e sinal invertido."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Sensor",
+       "Amplificador",
+       "Filtro",
+       "Conversor digital"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A função de transferência muda com a frequência.",
+    "No corte, o ganho é 0,707, ou menos 3 decibéis.",
+    "Ressonância deixa passar uma faixa estreita.",
+    "No amplificador ideal, entradas não puxam corrente e têm a mesma tensão."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1113 @@
+{
+ "slug": "metodos-matematicos",
+ "aulas": [
+  {
+   "t": "Análise vetorial em coordenadas curvilíneas",
+   "frase": "Escolher coordenadas com o mesmo formato do problema deixa as contas curtas, desde que se ajustem as distâncias.",
+   "gancho": "Para dizer onde está um avião, você pode usar a direção e a distância, não só leste e norte. Coordenadas curvas fazem isso.",
+   "palavras": [
+    [
+     "fator de escala",
+     "quanto se anda quando uma coordenada muda um pouco"
+    ],
+    [
+     "gradiente",
+     "seta que aponta para onde algo cresce mais rápido"
+    ],
+    [
+     "divergente",
+     "quanto um campo se espalha a partir de um ponto"
+    ],
+    [
+     "rotacional",
+     "quanto um campo faz girar em torno de um ponto"
+    ],
+    [
+     "laplaciano",
+     "compara um ponto com a média dos vizinhos"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Num carrossel, girar o mesmo ângulo faz quem está na ponta andar mais que quem está perto do centro. Em coordenadas curvas, o <b>fator de escala</b> transforma a mudança de uma coordenada em distância. No plano, um arco é o raio vezes o ângulo. As setas que indicam as direções também mudam de lugar para lugar.",
+     "ex": [
+      "Raio \\(\\rho = 2\\) m e giro de \\(0{,}5\\) rad.",
+      "Arco: \\(2 \\times 0{,}5 = 1\\) m.",
+      "Com raio 4 m, o mesmo giro dá 2 m."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "coordenadas",
+       "fatores"
+      ],
+      "lin": [
+       [
+        "cilíndricas",
+        "1, ρ, 1"
+       ],
+       [
+        "esféricas",
+        "1, r, r sen θ"
+       ],
+       [
+        "cartesianas",
+        "1, 1, 1"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "O <b>gradiente</b> é a seta da subida mais íngreme. O <b>divergente</b> mede quanto sai de um volumezinho, como água de um chuveiro. O <b>rotacional</b> mede quanto uma rodinha giraria ali. O <b>laplaciano</b> vê se o ponto está abaixo ou acima da média ao redor. Em coordenadas curvas, as faces mudam de tamanho, e as fórmulas levam isso em conta.",
+     "ex": [
+      "Para \\(f = r^2\\), o gradiente radial é \\(2r\\).",
+      "Divergente: \\((1/r^2)\\) vezes a derivada de \\(r^2 \\cdot 2r = 2r^3\\).",
+      "A derivada é \\(6r^2\\); dividindo por \\(r^2\\), o laplaciano é \\(6\\).",
+      "Nas cartesianas: \\(2 + 2 + 2 = 6\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\nabla^2 f = \\frac{1}{r^2}\\frac{d}{dr}\\left(r^2 \\frac{df}{dr}\\right)",
+      "leg": [
+       "r: distância ao centro",
+       "f: função só de r",
+       "r²: área das cascas crescendo"
+      ]
+     }
+    },
+    {
+     "s": "Somar o que acontece dentro de um volume equivale a olhar o que atravessa a casca. Esse é o <b>teorema de Gauss</b>. O de Stokes faz o mesmo entre uma superfície e sua borda. Uma fonte no centro joga o mesmo total através de qualquer casca fechada: a casca maior tem mais área, mas o campo é mais fraco.",
+     "ex": [
+      "Campo radial \\(1/R^2\\) numa esfera de raio \\(R\\).",
+      "Área: \\(4\\pi R^2\\).",
+      "Fluxo: \\((1/R^2) \\times 4\\pi R^2 = 4\\pi\\).",
+      "O raio se cancela: vale para \\(R = 1\\) ou \\(R = 100\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "raio",
+       "campo",
+       "área ÷ 4π"
+      ],
+      "lin": [
+       [
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "2",
+        "1/4",
+        "4"
+       ],
+       [
+        "3",
+        "1/9",
+        "9"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Quando o problema é redondo como uma bola, o campo só depende da distância, e a conta vira multiplicar pela área. Quando é como um cano, usa-se o cilindro. Assim se acha a gravidade dentro de um planeta uniforme, o campo de um fio e o calor atravessando um tubo. Na prova, desenhe a simetria antes de escolher.",
+     "ex": [
+      "Planeta uniforme: \\(g(r) = g_0\\,r/R\\).",
+      "Com \\(g_0 = 10\\) m/s², na metade do raio \\(g = 5\\) m/s².",
+      "No centro, \\(r = 0\\) e \\(g = 0\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.25,
+        2.5
+       ],
+       [
+        0.5,
+        5
+       ],
+       [
+        0.75,
+        7.5
+       ],
+       [
+        1,
+        10
+       ]
+      ],
+      "x": "r / R",
+      "y": "g (m/s²)"
+     }
+    }
+   ],
+   "resumo": [
+    "Ângulo não é distância: multiplique pelo fator de escala.",
+    "Em esféricas, os fatores são 1, r e r sen θ.",
+    "A área das cascas explica o r² no divergente.",
+    "Escolha as coordenadas pela simetria."
+   ]
+  },
+  {
+   "t": "Função gama, delta de Dirac e distribuições",
+   "frase": "A função gama estende o fatorial, e o delta de Dirac representa algo concentrado em um só ponto.",
+   "gancho": "Uma martelada dura um instante, mas empurra de verdade. Para descrever algo tão concentrado, matemáticos e físicos usam o delta.",
+   "palavras": [
+    [
+     "fatorial",
+     "produto de todos os inteiros de 1 até o número"
+    ],
+    [
+     "função gama",
+     "versão do fatorial que aceita números não inteiros"
+    ],
+    [
+     "delta de Dirac",
+     "pico infinitamente fino com área igual a 1"
+    ],
+    [
+     "distribuição",
+     "objeto definido pelo que faz dentro de uma integral"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "O fatorial conta filas: 4 pessoas podem se ordenar de \\(4 \\times 3 \\times 2 \\times 1 = 24\\) jeitos. Mas e o fatorial de meio? A <b>função gama</b>, uma integral, preenche os espaços entre os inteiros. Ela obedece à regra: gama de \\(x+1\\) é \\(x\\) vezes gama de \\(x\\). Para números enormes, a fórmula de <b>Stirling</b> aproxima bem.",
+     "ex": [
+      "\\(\\Gamma(5) = 4! = 24\\).",
+      "\\(\\Gamma(1/2) = \\sqrt{\\pi}\\).",
+      "\\(\\Gamma(3/2) = (1/2)\\,\\Gamma(1/2) = \\sqrt{\\pi}/2 \\approx 0{,}886\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "n",
+       "n!",
+       "Γ(n+1)"
+      ],
+      "lin": [
+       [
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "2",
+        "2",
+        "2"
+       ],
+       [
+        "3",
+        "6",
+        "6"
+       ],
+       [
+        "4",
+        "24",
+        "24"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "A gama aparece onde há integrais com exponencial de \\(x\\) ao quadrado, como nas velocidades das moléculas de um gás. Também dá o volume de bolas em muitas dimensões. Curiosamente, em dimensões altas quase todo o volume fica perto da casca, como se a bola fosse só casquinha. Isso importa quando há muitíssimas partículas.",
+     "ex": [
+      "Fração de uma bola dentro de 90% do raio: \\(0{,}9^n\\).",
+      "Em 3 dimensões: \\(0{,}9^3 \\approx 0{,}73\\).",
+      "Em 50 dimensões: \\(0{,}9^{50} \\approx 0{,}005\\).",
+      "Quase tudo fica na casca."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "2D",
+        81
+       ],
+       [
+        "3D",
+        73
+       ],
+       [
+        "10D",
+        35
+       ],
+       [
+        "50D",
+        0.5
+       ]
+      ],
+      "un": "% no miolo"
+     }
+    },
+    {
+     "s": "Imagine apertar um montinho de areia até virar uma agulha, mantendo a mesma areia. O <b>delta de Dirac</b> é o limite disso: zero em quase todo lugar e área total 1. Multiplicado por uma função e integrado, ele pesca o valor dela no ponto do pico. Com três coordenadas, representa uma carga pontual.",
+     "ex": [
+      "\\(\\int (x^2 + 1)\\,\\delta(x - 3)\\,dx\\) pega o valor em \\(x = 3\\).",
+      "\\(3^2 + 1 = 10\\).",
+      "E \\(\\delta(2x)\\) integra a \\(1/2\\), pois vale \\(\\delta(x)/2\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "largura",
+       "altura",
+       "área"
+      ],
+      "lin": [
+       [
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "0,5",
+        "2",
+        "1"
+       ],
+       [
+        "0,1",
+        "10",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Como algo que só existe num ponto pode ser rigoroso? Em vez de perguntar o valor do delta, perguntamos o que ele faz com funções suaves. Isso é uma <b>distribuição</b>. Sua derivada se define jogando a derivada na outra função. Assim, o degrau, que salta de 0 a 1, tem como derivada o delta.",
+     "ex": [
+      "\\(|x|\\) tem inclinação \\(-1\\) à esquerda e \\(+1\\) à direita.",
+      "A inclinação salta \\(1 - (-1) = 2\\).",
+      "Então a segunda derivada é \\(2\\delta(x)\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Degrau",
+       "salto de 1 vira delta"
+      ],
+      "b": [
+       "Quina de |x|",
+       "salto de 2 vira dois deltas"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Gama de n mais 1 é n fatorial.",
+    "O delta seleciona o valor da função num ponto.",
+    "δ(ax) é δ(x) dividido por |a|.",
+    "Delta só faz sentido dentro de uma integral."
+   ]
+  },
+  {
+   "t": "Séries de Fourier",
+   "frase": "Uma série de Fourier escreve qualquer sinal periódico como soma de ondas simples de frequências múltiplas.",
+   "gancho": "A mesma nota soa diferente no violino e na flauta. Cada instrumento mistura, em quantidades próprias, a onda principal com outras mais rápidas.",
+   "palavras": [
+    [
+     "período",
+     "tempo ou distância até o sinal se repetir"
+    ],
+    [
+     "harmônico",
+     "onda com frequência múltipla da principal"
+    ],
+    [
+     "ortogonal",
+     "duas funções cuja integral do produto dá zero"
+    ],
+    [
+     "paridade",
+     "se a função é espelhada ou espelhada com sinal trocado"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Como uma vitamina é feita de frutas em certas porções, um sinal que se repete é feito de ondas simples. A principal tem o período do sinal, e as outras são duas, três, quatro vezes mais rápidas. São os <b>harmônicos</b>. As ondas são <b>ortogonais</b>, então cada porção se mede sem interferir nas outras.",
+     "ex": [
+      "Nota principal de 200 Hz.",
+      "Harmônicos: \\(2 \\times 200 = 400\\) Hz e \\(3 \\times 200 = 600\\) Hz.",
+      "Uma soma possível: \\(\\operatorname{sen}(x) + 0{,}5\\operatorname{sen}(2x)\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "200 Hz",
+        10
+       ],
+       [
+        "400 Hz",
+        5
+       ],
+       [
+        "600 Hz",
+        2
+       ]
+      ],
+      "un": "força (exemplo)"
+     }
+    },
+    {
+     "s": "Para achar quanto há de cada onda, multiplique o sinal por ela e integre. As outras somem, como um filtro. Antes, olhe a simetria. Função <b>par</b> parece refletida num espelho e usa só cossenos. Função <b>ímpar</b> troca de sinal ao refletir e usa só senos. O termo constante é a média.",
+     "ex": [
+      "\\(x^2\\) é par, pois \\((-2)^2 = 4 = 2^2\\): só cossenos.",
+      "\\(x^3\\) é ímpar: \\((-2)^3 = -8\\): só senos.",
+      "Um sinal entre 1 e 3, meio tempo cada, tem média 2."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Par: espelho",
+       "só cossenos e constante"
+      ],
+      "b": [
+       "Ímpar: espelho invertido",
+       "só senos"
+      ]
+     }
+    },
+    {
+     "s": "Onde o sinal é liso, a série se aproxima dele. Num salto, ela fica no meio dos dois lados. Perto do salto sobra um pico de cerca de 9% do salto, que não some com mais termos, só fica mais fino: o <b>fenômeno de Gibbs</b>. A identidade de Parseval diz que a energia total é a soma das energias das ondas.",
+     "ex": [
+      "Sinal salta de 2 para 6.",
+      "No salto, a série vale \\((2 + 6)/2 = 4\\).",
+      "O salto é 4, e 9% disso é \\(0{,}36\\).",
+      "O pico chega perto de \\(6{,}36\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "formato",
+       "coeficientes caem como"
+      ],
+      "lin": [
+       [
+        "com salto",
+        "1/n"
+       ],
+       [
+        "com quina",
+        "1/n²"
+       ],
+       [
+        "muito suave",
+        "mais rápido ainda"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "A onda quadrada alterna entre ligado e desligado. Ela é ímpar, então só tem senos, e só os de número ímpar, cada vez menores. É assim que um sintetizador monta esse timbre. Na astronomia, o brilho de estrelas que pulsam também se descreve com poucos harmônicos. Na prova, comece pela paridade.",
+     "ex": [
+      "Coeficientes da onda entre \\(-1\\) e \\(1\\): \\(4/(n\\pi)\\), com \\(n\\) ímpar.",
+      "\\(b_1 \\approx 1{,}27\\), \\(b_3 \\approx 0{,}42\\), \\(b_5 \\approx 0{,}25\\).",
+      "Os pares valem 0."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "n = 1",
+        1.27
+       ],
+       [
+        "n = 2",
+        0
+       ],
+       [
+        "n = 3",
+        0.42
+       ],
+       [
+        "n = 4",
+        0
+       ],
+       [
+        "n = 5",
+        0.25
+       ]
+      ],
+      "un": "amplitude"
+     }
+    }
+   ],
+   "resumo": [
+    "Some senos e cossenos de frequências múltiplas.",
+    "Função ímpar só tem senos; par só cossenos.",
+    "No salto, a série vai para a média.",
+    "Sinais suaves precisam de poucos termos."
+   ]
+  },
+  {
+   "t": "EDPs e separação de variáveis",
+   "frase": "Calor, ondas e potenciais se resolvem separando cada variável e somando soluções simples.",
+   "gancho": "Uma colher na sopa esquenta aos poucos, e uma corda de violão vibra. As duas situações mudam no espaço e no tempo ao mesmo tempo.",
+   "palavras": [
+    [
+     "EDP",
+     "equação com mudanças em mais de uma variável"
+    ],
+    [
+     "condição de contorno",
+     "o que se exige nas bordas"
+    ],
+    [
+     "separação de variáveis",
+     "procurar solução como produto de funções"
+    ],
+    [
+     "modo",
+     "padrão simples de vibração ou temperatura"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma <b>EDP</b> é uma regra sobre algo que muda em mais de uma direção, como a temperatura ao longo de uma barra e no tempo. A do <b>calor</b> alisa os picos. A da <b>onda</b> leva perturbações com velocidade fixa. A de <b>Laplace</b> descreve o equilíbrio. Para ter uma só resposta, informe as bordas e o começo.",
+     "ex": [
+      "Três pontos de uma barra: 0, 100 e 0 graus.",
+      "O meio está acima da média dos vizinhos, que é 0.",
+      "Pela equação do calor, ele esfria.",
+      "Se estivesse abaixo da média, esquentaria."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "equação",
+       "o que faz"
+      ],
+      "lin": [
+       [
+        "calor",
+        "suaviza com o tempo"
+       ],
+       [
+        "onda",
+        "propaga e oscila"
+       ],
+       [
+        "Laplace",
+        "equilíbrio"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "A ideia é supor que a solução é um produto: um formato no espaço vezes um comportamento no tempo. Substituindo, cada lado passa a depender de uma só variável, então ambos valem a mesma constante. Sobram duas equações comuns. As bordas fixas só aceitam formatos em que cabe um número inteiro de meias ondas.",
+     "ex": [
+      "Barra de comprimento \\(L = 2\\), pontas em zero.",
+      "Formato \\(n\\): \\(\\operatorname{sen}(n\\pi x/2)\\).",
+      "Com \\(n = 1\\) cabe meia onda; com \\(n = 2\\), uma onda.",
+      "\\(\\lambda_1 = (\\pi/2)^2 \\approx 2{,}47\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Suponha um produto",
+       "Separe os lados",
+       "Use as bordas",
+       "Resolva cada parte"
+      ]
+     }
+    },
+    {
+     "s": "Como a equação é linear, somar soluções também dá solução, como sons que tocam juntos. A soma dos modos precisa bater com o estado inicial, e é aí que entra Fourier. No calor, os modos de muitas ondulações somem primeiro. Depois de um tempo, quase só resta o formato mais suave.",
+     "ex": [
+      "Início: \\(3\\operatorname{sen}(x) + 2\\operatorname{sen}(2x)\\), com \\(\\alpha = 1\\) e \\(L = \\pi\\).",
+      "Modo 1 decai com \\(e^{-t}\\); modo 2 com \\(e^{-4t}\\).",
+      "Em \\(t = 1\\): \\(3 \\times 0{,}368 \\approx 1{,}10\\) e \\(2 \\times 0{,}018 \\approx 0{,}04\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        2
+       ],
+       [
+        0.25,
+        0.74
+       ],
+       [
+        0.5,
+        0.27
+       ],
+       [
+        1,
+        0.04
+       ]
+      ],
+      "x": "t",
+      "y": "peso do modo 2"
+     }
+    },
+    {
+     "s": "Na corda, cada modo é um harmônico, e o ponto onde você a puxa decide quais aparecem. Puxar no meio apaga os pares. No calor, o tempo de esfriamento cresce com o quadrado do tamanho. O Sol também vibra em modos, que revelam seu interior. Na prova, comece pelas bordas, que escolhem seno ou cosseno.",
+     "ex": [
+      "Peça de 1 cm esfria em cerca de \\(t\\).",
+      "Peça de 2 cm: \\(2^2 = 4\\) vezes \\(t\\).",
+      "Peça de 10 cm: \\(100\\,t\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "1 cm",
+        1
+       ],
+       [
+        "2 cm",
+        4
+       ],
+       [
+        "3 cm",
+        9
+       ],
+       [
+        "4 cm",
+        16
+       ]
+      ],
+      "un": "tempo relativo"
+     }
+    }
+   ],
+   "resumo": [
+    "Calor suaviza, onda viaja, Laplace descreve equilíbrio.",
+    "Separe u em X vezes T.",
+    "As bordas escolhem as frequências permitidas.",
+    "A condição inicial é ajustada com série de Fourier."
+   ]
+  },
+  {
+   "t": "Funções especiais: Legendre e Bessel",
+   "frase": "Em problemas esféricos e cilíndricos, senos dão lugar às funções de Legendre e de Bessel.",
+   "gancho": "A pele de um tambor vibra em círculos e linhas paradas. Os senos comuns não descrevem isso bem. Entram funções feitas para formas redondas.",
+   "palavras": [
+    [
+     "equação de Legendre",
+     "a que aparece na parte angular em esferas"
+    ],
+    [
+     "equação de Bessel",
+     "a que aparece na parte radial em cilindros"
+    ],
+    [
+     "zero da função",
+     "valor de x em que a função vale zero"
+    ],
+    [
+     "multipolo",
+     "peça da expansão do campo de várias cargas"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa caixa, as ondas são senos. Numa bola ou num cano, o mesmo método de separar variáveis leva a outras equações: a de <b>Legendre</b> e a de <b>Bessel</b>. Elas se resolvem por séries. As soluções oscilam como senos e também são ortogonais, então servem como peças para montar outras funções.",
+     "ex": [
+      "Na esfera, a variável é \\(x = \\cos\\theta\\).",
+      "No polo norte, \\(x = \\cos 0 = 1\\).",
+      "No equador, \\(x = \\cos 90° = 0\\).",
+      "No polo sul, \\(x = -1\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "formato",
+       "funções"
+      ],
+      "lin": [
+       [
+        "caixa",
+        "seno e cosseno"
+       ],
+       [
+        "esfera",
+        "Legendre"
+       ],
+       [
+        "cilindro ou disco",
+        "Bessel"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Os <b>polinômios de Legendre</b> são curvas simples: \\(P_0 = 1\\), \\(P_1 = x\\), depois uma parábola, depois uma cúbica. Todos valem 1 em \\(x = 1\\). Somando-os com pesos, você descreve o potencial em torno de uma esfera. Cada termo é um <b>multipolo</b>: carga total, par de cargas opostas e assim por diante.",
+     "ex": [
+      "\\(P_2(x) = (3x^2 - 1)/2\\).",
+      "Em \\(x = 1\\): \\((3 - 1)/2 = 1\\).",
+      "Em \\(x = 0\\): \\(-1/2\\).",
+      "Em \\(x = 0{,}5\\): \\((0{,}75 - 1)/2 = -0{,}125\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        -1,
+        1
+       ],
+       [
+        -0.5,
+        -0.125
+       ],
+       [
+        0,
+        -0.5
+       ],
+       [
+        0.5,
+        -0.125
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "x": "x",
+      "y": "P2(x)"
+     }
+    },
+    {
+     "s": "As <b>funções de Bessel</b> parecem ondas que perdem força ao se afastar do centro, como anéis numa poça. A família \\(J\\) é finita no centro e a \\(Y\\) explode ali. Os pontos onde \\(J\\) cruza o zero não são igualmente espaçados no começo. O primeiro zero de \\(J_1\\) explica o limite de nitidez de um telescópio.",
+     "ex": [
+      "Primeiros zeros de \\(J_0\\): \\(2{,}405\\); \\(5{,}520\\); \\(8{,}654\\).",
+      "Diferenças: \\(3{,}115\\) e \\(3{,}134\\).",
+      "Elas se aproximam de \\(\\pi \\approx 3{,}142\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "J",
+       "finita no centro"
+      ],
+      "b": [
+       "Y",
+       "explode no centro"
+      ]
+     }
+    },
+    {
+     "s": "A borda do tambor está presa, então ali a vibração é zero. Isso só acontece se a borda coincide com um zero de Bessel, e cada zero é uma nota. As notas não são múltiplos inteiros da mais grave, por isso o tambor soa sem altura definida. No céu, Legendre ajuda a estudar a radiação do universo primitivo.",
+     "ex": [
+      "Primeira nota: zero \\(2{,}405\\). Modo \\((1,1)\\): \\(3{,}832\\).",
+      "Razão: \\(3{,}832/2{,}405 \\approx 1{,}59\\).",
+      "Se a principal é 100 Hz, essa fica perto de 159 Hz.",
+      "Numa corda, seria 200 Hz."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "(0,1)",
+        1
+       ],
+       [
+        "(1,1)",
+        1.59
+       ],
+       [
+        "(0,2)",
+        2.3
+       ],
+       [
+        "(0,3)",
+        3.6
+       ]
+      ],
+      "un": "vezes a nota grave"
+     }
+    }
+   ],
+   "resumo": [
+    "O formato do problema escolhe a família de funções.",
+    "Legendre é polinômio quando l é inteiro.",
+    "Só J é finita no centro, não Y.",
+    "Zeros de Bessel dão as notas do tambor."
+   ]
+  },
+  {
+   "t": "Sturm-Liouville, polinômios ortogonais e cálculo variacional",
+   "frase": "Muitas equações da física são um só tipo, cujas soluções são ortogonais e minimizam uma energia.",
+   "gancho": "Uma bolha de sabão e uma bolinha numa rampa escolhem formas e caminhos econômicos. O cálculo variacional procura o melhor entre infinitas curvas.",
+   "palavras": [
+    [
+     "autovalor",
+     "valor especial para o qual existe solução não nula"
+    ],
+    [
+     "peso",
+     "função que diz quanto cada trecho conta na integral"
+    ],
+    [
+     "funcional",
+     "regra que dá um número para uma curva inteira"
+    ],
+    [
+     "Euler-Lagrange",
+     "equação que a melhor curva precisa satisfazer"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "A corda presa só vibra em certas frequências. O problema de <b>Sturm-Liouville</b> generaliza isso: só certos números \\(\\lambda\\), os <b>autovalores</b>, permitem solução. Cada um tem sua função, e funções diferentes são ortogonais quando se usa o <b>peso</b> certo. Com elas, você monta quase qualquer função, como em Fourier.",
+     "ex": [
+      "Corda em \\([0, \\pi]\\): \\(y'' + \\lambda y = 0\\) com pontas zero.",
+      "Soluções \\(\\operatorname{sen}(nx)\\) com \\(\\lambda = n^2\\).",
+      "Então \\(1, 4, 9, 16\\).",
+      "\\(\\operatorname{sen}(x)\\) e \\(\\operatorname{sen}(2x)\\) integram a zero juntos."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "n = 1",
+        1
+       ],
+       [
+        "n = 2",
+        4
+       ],
+       [
+        "n = 3",
+        9
+       ],
+       [
+        "n = 4",
+        16
+       ]
+      ],
+      "un": "autovalor"
+     }
+    },
+    {
+     "s": "Algumas dessas equações têm polinômios como solução: <b>Legendre</b>, <b>Hermite</b>, <b>Laguerre</b> e <b>Chebyshev</b>. A diferença está no intervalo e no peso. Uma regra de três termos calcula o próximo polinômio a partir dos dois anteriores. As raízes deles dão os melhores pontos para somar integrais no computador.",
+     "ex": [
+      "Regra com \\(n = 1\\): \\(2P_2 = 3xP_1 - P_0\\).",
+      "Com \\(x = 2\\): \\(2P_2 = 3 \\times 2 \\times 2 - 1 = 11\\).",
+      "\\(P_2(2) = 5{,}5\\), igual a \\((3 \\times 4 - 1)/2\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "família",
+       "intervalo",
+       "peso"
+      ],
+      "lin": [
+       [
+        "Legendre",
+        "de -1 a 1",
+        "1"
+       ],
+       [
+        "Hermite",
+        "reta toda",
+        "exp(-x²)"
+       ],
+       [
+        "Laguerre",
+        "de 0 ao infinito",
+        "exp(-x)"
+       ],
+       [
+        "Chebyshev",
+        "de -1 a 1",
+        "1/raiz(1-x²)"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Qual o caminho mais curto entre duas cidades num plano? Uma reta. Para provar, comparamos todas as curvas. Uma regra que dá um número a cada curva é um <b>funcional</b>. Mexendo um pouco na curva e exigindo que o número quase não mude, surge a equação de <b>Euler-Lagrange</b>. Na mecânica, ela dá a lei de Newton.",
+     "ex": [
+      "Caminhos de \\((0,0)\\) a \\((2,0)\\).",
+      "Reto: comprimento 2.",
+      "Passando por \\((1,1)\\): \\(2\\sqrt{2} \\approx 2{,}83\\).",
+      "A reta vence."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Função comum",
+       "acha o melhor número"
+      ],
+      "b": [
+       "Cálculo variacional",
+       "acha a melhor curva"
+      ]
+     }
+    },
+    {
+     "s": "Você pode estimar a nota mais grave sem resolver a equação. Chute um formato que respeite as bordas e calcule uma razão de integrais, o <b>quociente de Rayleigh</b>. O resultado nunca fica abaixo do valor verdadeiro. Melhorando o chute com ajustes livres, chega-se cada vez mais perto. Essa é a raiz dos elementos finitos.",
+     "ex": [
+      "Em \\([0, 2]\\), chute \\(y = x(2 - x)\\).",
+      "\\(\\int y'^2 dx = 8/3\\) e \\(\\int y^2 dx = 16/15\\).",
+      "\\(R = 2{,}5\\).",
+      "O exato é \\(\\pi^2/4 \\approx 2{,}467\\), e o chute ficou um pouco acima."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Chute um formato",
+       "Respeite as bordas",
+       "Calcule a razão",
+       "Ajuste para baixar"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Autofunções diferentes são ortogonais com peso.",
+    "Cada família de polinômios tem seu peso.",
+    "Euler-Lagrange acha curvas estacionárias.",
+    "Rayleigh nunca fica abaixo do menor autovalor."
+   ]
+  },
+  {
+   "t": "Variáveis complexas e resíduos",
+   "frase": "No plano dos números complexos, muitas integrais difíceis viram uma soma de poucos números chamados resíduos.",
+   "gancho": "Para saber o que há numa casa fechada, você não precisa entrar em cada canto se contar o que passa pela porta.",
+   "palavras": [
+    [
+     "número complexo",
+     "número com parte real e parte imaginária"
+    ],
+    [
+     "analítica",
+     "função com derivada complexa em toda a região"
+    ],
+    [
+     "polo",
+     "ponto onde a função vai ao infinito de modo controlado"
+    ],
+    [
+     "resíduo",
+     "coeficiente que decide o valor da volta em torno do polo"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um número complexo é um ponto num mapa: tanto para o lado, tanto para cima. Uma função <b>analítica</b> tem a mesma derivada em qualquer direção que você se aproxime. Isso é muito exigente, e gera duas condições, as de <b>Cauchy-Riemann</b>. Por causa delas, as duas partes servem como potenciais na física.",
+     "ex": [
+      "\\(z = 2 + i\\): \\(z^2 = 4 + 4i + i^2 = 3 + 4i\\).",
+      "Partes: \\(u = x^2 - y^2\\) e \\(v = 2xy\\).",
+      "Em \\((2, 1)\\): \\(u_x = 4 = v_y\\) e \\(u_y = -2 = -v_x\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "z ao quadrado",
+       "é analítica"
+      ],
+      "b": [
+       "conjugado de z",
+       "não é analítica"
+      ]
+     }
+    },
+    {
+     "s": "Integrar aqui é somar ao longo de um caminho no mapa. Se a função é analítica em todo o interior de uma volta fechada, a soma dá zero. Se há um ponto problemático, sobra algo. A <b>série de Laurent</b> descreve a função perto dele, e só o termo \\(1/(z - z_0)\\) contribui. Seu coeficiente é o <b>resíduo</b>.",
+     "ex": [
+      "Em torno da origem, \\(\\oint z^2\\,dz = 0\\).",
+      "\\(\\oint dz/z = 2\\pi i\\).",
+      "\\(\\oint 5\\,dz/z = 5 \\times 2\\pi i = 10\\pi i\\).",
+      "\\(\\oint dz/z^2 = 0\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "função",
+       "volta na origem"
+      ],
+      "lin": [
+       [
+        "z²",
+        "0"
+       ],
+       [
+        "1/z",
+        "2πi"
+       ],
+       [
+        "1/z²",
+        "0"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "O <b>teorema dos resíduos</b> resume tudo: a volta completa vale \\(2\\pi i\\) vezes a soma dos resíduos que ficam dentro. Para um polo simples, multiplique a função por \\(z - z_0\\) e veja o limite. Polos repetidos pedem derivada. Antes de somar, desenhe o caminho e marque quem está dentro.",
+     "ex": [
+      "\\(f = 1/(z(z - 2))\\), com volta de raio 1.",
+      "Só \\(z = 0\\) está dentro.",
+      "Resíduo: \\(1/(0 - 2) = -1/2\\).",
+      "Integral: \\(2\\pi i \\times (-1/2) = -\\pi i\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Polo dentro da volta",
+       "entra na soma"
+      ],
+      "b": [
+       "Polo fora da volta",
+       "não conta"
+      ]
+     }
+    },
+    {
+     "s": "Para integrar na reta inteira, feche o caminho com um semicírculo enorme por cima. Se a função cai bem depressa, o arco não contribui, e sobra a reta. Então basta somar resíduos da metade de cima. Integrais com senos viram voltas no círculo. A mesma ideia liga absorção de luz e índice de refração.",
+     "ex": [
+      "Calcule \\(\\int dx/(x^2 + 1)\\) na reta toda.",
+      "Polo de cima: \\(z = i\\), resíduo \\(1/(2i)\\).",
+      "Integral: \\(2\\pi i \\times 1/(2i) = \\pi\\).",
+      "O resultado é real, como deve."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Feche o contorno",
+       "Ache os polos",
+       "Fique com os de dentro",
+       "Some os resíduos"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Analítica obedece às equações de Cauchy-Riemann.",
+    "Sem singularidade dentro, a volta integra zero.",
+    "A volta vale 2πi vezes a soma dos resíduos.",
+    "Conte só os polos de dentro."
+   ]
+  },
+  {
+   "t": "Transformada de Fourier e funções de Green",
+   "frase": "Fourier mostra as frequências de qualquer sinal, e a função de Green resolve qualquer fonte.",
+   "gancho": "Um aplicativo que afina violão separa o som em frequências. E quem conhece o eco de uma palma pode prever o som na sala.",
+   "palavras": [
+    [
+     "transformada de Fourier",
+     "mostra quanto há de cada frequência num sinal"
+    ],
+    [
+     "espectro",
+     "a lista das frequências com suas intensidades"
+    ],
+    [
+     "convolução",
+     "soma de respostas deslocadas e pesadas pela fonte"
+    ],
+    [
+     "função de Green",
+     "resposta do sistema a uma fonte num ponto"
+    ],
+    [
+     "causalidade",
+     "o efeito não vem antes da causa"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Série de Fourier serve para sinais que se repetem. E um estalo, que não se repete? Imagine o período crescendo sem fim: as frequências se juntam e a soma vira integral. É a <b>transformada de Fourier</b>. Há um preço curioso: quanto mais curto o sinal, mais frequências diferentes ele precisa.",
+     "ex": [
+      "Um pulso com largura \\(\\sigma = 1\\) ms tem espectro de largura \\(1/\\sigma = 1000\\) rad/s.",
+      "Com \\(\\sigma = 0{,}1\\) ms: \\(10\\,000\\) rad/s.",
+      "Pulso 10 vezes mais curto, espectro 10 vezes mais largo."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Sinal curto",
+       "muitas frequências"
+      ],
+      "b": [
+       "Sinal longo",
+       "poucas frequências"
+      ]
+     }
+    },
+    {
+     "s": "A grande vantagem: derivar vira multiplicar por \\(ik\\). Uma equação com derivadas vira conta de álgebra. A <b>convolução</b>, uma mistura em que um sinal borra o outro, vira produto simples. No calor, um ponto quente se espalha como um sino cada vez mais largo, e a largura cresce com a raiz do tempo.",
+     "ex": [
+      "A largura do sino é \\(\\sqrt{2\\alpha t}\\). Seja \\(\\alpha = 2\\).",
+      "Em \\(t = 1\\): \\(\\sqrt{4} = 2\\).",
+      "Em \\(t = 4\\): \\(\\sqrt{16} = 4\\).",
+      "Tempo 4 vezes maior, largura só 2 vezes."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        9,
+        6
+       ]
+      ],
+      "x": "t",
+      "y": "largura"
+     }
+    },
+    {
+     "s": "Bata uma vez num sino e escute: essa resposta revela o sino. A <b>função de Green</b> é a resposta a um golpe num único ponto, representado pelo delta. Qualquer fonte é uma coleção de golpes, então basta somar as respostas, cada uma do tamanho do golpe. Vale para equações lineares.",
+     "ex": [
+      "Golpe unitário produz resposta 3 num ponto.",
+      "Um golpe de tamanho 2 ali produz \\(2 \\times 3 = 6\\).",
+      "Outro golpe que dá 1 soma: \\(6 + 1 = 7\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache a resposta pontual",
+       "Pese pela fonte",
+       "Some tudo"
+      ]
+     }
+    },
+    {
+     "s": "Num balanço, o movimento só começa depois do empurrão. Isso é <b>causalidade</b>, e a função de Green do oscilador vale zero antes do golpe. A resposta a uma força qualquer é a convolução. Na luz, a figura atrás de uma fenda é a transformada do seu formato. Radiotelescópios montam imagens assim.",
+     "ex": [
+      "Fenda: o primeiro escuro obedece \\(\\operatorname{sen}\\theta = \\lambda/a\\).",
+      "Com \\(\\lambda/a = 0{,}01\\), o ângulo é cerca de \\(0{,}01\\) rad.",
+      "Dobrando a largura \\(a\\): \\(0{,}005\\) rad.",
+      "Fenda mais larga, figura mais estreita."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Fenda estreita",
+       "luz se espalha muito"
+      ],
+      "b": [
+       "Fenda larga",
+       "luz se espalha pouco"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Sinal curto tem espectro largo.",
+    "Derivar vira multiplicar por ik.",
+    "Some respostas pontuais para qualquer fonte.",
+    "Confira a convenção do 2π."
+   ]
+  }
+ ]
+}

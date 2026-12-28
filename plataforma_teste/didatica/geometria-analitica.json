@@ -1,0 +1,1068 @@
+{
+ "slug": "geometria-analitica",
+ "aulas": [
+  {
+   "t": "Ponto, distância e ponto médio",
+   "frase": "Com dois números para cada ponto, distâncias e meios de caminho viram contas simples.",
+   "gancho": "Você combina um encontro dizendo quantas quadras andar para cada lado. O plano cartesiano faz isso e ainda calcula a distância.",
+   "palavras": [
+    [
+     "abscissa",
+     "o primeiro número do par, quanto andar para os lados"
+    ],
+    [
+     "ordenada",
+     "o segundo número, quanto subir ou descer"
+    ],
+    [
+     "origem",
+     "o ponto \\((0,0)\\), onde os eixos se cruzam"
+    ],
+    [
+     "ponto médio",
+     "o ponto exatamente no meio de um segmento"
+    ],
+    [
+     "quadrante",
+     "cada um dos quatro pedaços do plano"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa cidade com quadras iguais, \"duas para a direita e três para cima\" indica um lugar. Aqui o primeiro número é o <b>x</b> e o segundo é o <b>y</b>. A ordem importa. Sinal negativo quer dizer esquerda ou para baixo. As duas retas numeradas cortam o papel em quatro partes, os quadrantes, contados no sentido contrário ao dos ponteiros.",
+     "ex": [
+      "\\((3,2)\\): direita e cima, 1º quadrante.",
+      "\\((-3,2)\\): esquerda e cima, 2º quadrante.",
+      "\\((0,5)\\): está no eixo \\(y\\), sem quadrante."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Quadrante",
+       "x",
+       "y"
+      ],
+      "lin": [
+       [
+        "1º",
+        "+",
+        "+"
+       ],
+       [
+        "2º",
+        "-",
+        "+"
+       ],
+       [
+        "3º",
+        "-",
+        "-"
+       ],
+       [
+        "4º",
+        "+",
+        "-"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Para ir de um canto ao outro de um campo, há o caminho em L e o atalho em linha reta. Os dois pedaços do L formam um canto reto. Então o atalho é a hipotenusa. Subtraia os \\(x\\) e os \\(y\\), eleve ao quadrado, some e tire a raiz. Se cada quadradinho vale metros, converta no fim.",
+     "ex": [
+      "\\(A(1,1)\\) e \\(B(9,7)\\).",
+      "Diferenças: 8 e 6.",
+      "\\(d=\\sqrt{64+36}=10\\).",
+      "Com 100 m por quadradinho: 1000 m."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "d=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}",
+      "leg": [
+       "d: distância",
+       "A e B: os dois pontos"
+      ]
+     }
+    },
+    {
+     "s": "Se você está no km 2 e um amigo no km 8, o meio do caminho é o km 5: a média. No plano, faça a média dos \\(x\\) e, separada, a média dos \\(y\\). Sabendo o meio e uma ponta, dobre o meio e tire a ponta conhecida. O ponto de equilíbrio do triângulo é a média dos três cantos.",
+     "ex": [
+      "Meio \\(M(1,5)\\) e ponta \\(A(7,2)\\).",
+      "\\(x_B=2\\cdot 1-7=-5\\).",
+      "\\(y_B=2\\cdot 5-2=8\\), logo \\(B(-5,8)\\).",
+      "Triângulo \\((0,0)\\), \\((6,0)\\), \\((3,9)\\): centro \\((3,3)\\)."
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 0,
+      "ate": 10,
+      "passo": 1,
+      "marcas": [
+       [
+        2,
+        "você"
+       ],
+       [
+        5,
+        "meio"
+       ],
+       [
+        8,
+        "amigo"
+       ]
+      ],
+      "leg": "meio entre 2 e 8 é 5"
+     }
+    },
+    {
+     "s": "Três pontos no mapa formam um triângulo. Com a fórmula da distância, você mede os três lados sem régua. Dois lados iguais indicam isósceles. Três iguais, equilátero. Para saber se há canto reto, veja se o quadrado do maior lado é a soma dos quadrados dos outros dois. Um desenho rápido ajuda a conferir.",
+     "ex": [
+      "\\((0,0)\\), \\((5,0)\\), \\((0,5)\\).",
+      "Lados: 5, 5 e \\(\\sqrt{50}\\).",
+      "\\(50=25+25\\): há canto reto.",
+      "É um triângulo retângulo isósceles."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Isósceles",
+       "dois lados com a mesma medida"
+      ],
+      "b": [
+       "Retângulo",
+       "maior lado ao quadrado igual à soma dos outros"
+      ]
+     }
+    },
+    {
+     "s": "Um espelho no chão inverte o que está em cima para baixo. No plano, o <b>simétrico</b> de um ponto pelo eixo \\(x\\) troca o sinal de \\(y\\). Pelo eixo \\(y\\), troca o de \\(x\\). Os pontos à mesma distância de duas casas formam uma reta, a <b>mediatriz</b>. Para achá-la, iguale os quadrados das duas distâncias.",
+     "ex": [
+      "Simétrico de \\((4,3)\\) pelo eixo \\(x\\): \\((4,-3)\\).",
+      "Pelo eixo \\(y\\): \\((-4,3)\\).",
+      "Pela origem: \\((-4,-3)\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Espelho",
+       "(a, b) vira"
+      ],
+      "lin": [
+       [
+        "eixo x",
+        "(a, -b)"
+       ],
+       [
+        "eixo y",
+        "(-a, b)"
+       ],
+       [
+        "origem",
+        "(-a, -b)"
+       ],
+       [
+        "reta y = x",
+        "(b, a)"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Na prova, o mapa costuma vir com quadradinhos e uma escala. Marque os pontos num rascunho e leia os pares na ordem certa. Cuidado ao subtrair número negativo: vira soma. Não some as diferenças como se fosse o caminho em L. Não esqueça a raiz. No fim, multiplique pela escala.",
+     "ex": [
+      "\\(P(-2,1)\\) e \\(Q(1,5)\\), cada unidade vale 2 km.",
+      "Diferenças: \\(1-(-2)=3\\) e 4.",
+      "Distância: 5 unidades.",
+      "Em km: \\(5\\cdot 2=10\\) km."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Marque os pontos",
+       "Subtraia as coordenadas",
+       "Use Pitágoras",
+       "Aplique a escala"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Primeiro \\(x\\), depois \\(y\\).",
+    "Distância vem de Pitágoras.",
+    "Ponto médio é a média das coordenadas.",
+    "Esboce os pontos antes de calcular."
+   ]
+  },
+  {
+   "t": "Equações da reta",
+   "frase": "Quando algo cresce num ritmo constante, o gráfico é uma reta, e a equação prevê valores.",
+   "gancho": "Uma corrida de carro por aplicativo cobra um valor fixo e um tanto por quilômetro. A equação da reta diz o preço antes de sair.",
+   "palavras": [
+    [
+     "coeficiente angular",
+     "quanto \\(y\\) muda quando \\(x\\) aumenta 1"
+    ],
+    [
+     "coeficiente linear",
+     "valor de \\(y\\) quando \\(x\\) é zero"
+    ],
+    [
+     "forma reduzida",
+     "a reta escrita como \\(y=mx+n\\)"
+    ],
+    [
+     "forma geral",
+     "a reta escrita como \\(ax+by+c=0\\)"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa escada, quanto você sobe a cada passo para frente diz se ela é íngreme. Na reta, esse número é o <b>coeficiente angular</b> \\(m\\). Ele é a subida dividida pelo avanço. Positivo sobe, negativo desce, zero é plano. A reta em pé não tem avanço, então não tem \\(m\\). O \\(m\\) é igual em qualquer trecho.",
+     "ex": [
+      "Pontos \\((1,3)\\) e \\((4,9)\\).",
+      "Subida: \\(9-3=6\\). Avanço: \\(4-1=3\\).",
+      "\\(m=6/3=2\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        9
+       ]
+      ],
+      "x": "x",
+      "y": "y"
+     }
+    },
+    {
+     "s": "Se você sabe um lugar por onde a rampa passa e sua inclinação, a rampa inteira está definida. Qualquer outro ponto dela tem de dar a mesma inclinação em relação ao conhecido. Escrever isso leva à equação \\(y-y_0=m(x-x_0)\\). Depois de achar, teste o ponto para ver se a igualdade fecha.",
+     "ex": [
+      "Ponto \\((1,3)\\) e \\(m=2\\).",
+      "\\(y-3=2(x-1)\\).",
+      "\\(y=2x+1\\).",
+      "Teste: \\(2\\cdot 1+1=3\\), certo."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "y-y_0=m(x-x_0)",
+      "leg": [
+       "x0 e y0: ponto conhecido",
+       "m: inclinação"
+      ]
+     }
+    },
+    {
+     "s": "A mesma reta pode ser escrita de formas diferentes, como um mesmo endereço. Na forma <b>reduzida</b>, \\(y=mx+n\\), você lê a inclinação e onde ela corta o eixo vertical. Na forma <b>geral</b>, tudo fica de um lado e até retas em pé cabem. Para passar de uma à outra, isole o \\(y\\).",
+     "ex": [
+      "\\(2x+y-5=0\\).",
+      "Isole: \\(y=-2x+5\\).",
+      "\\(m=-2\\) e corta o eixo \\(y\\) em 5.",
+      "Com \\(y=0\\): \\(x=2{,}5\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Reduzida",
+       "y = mx + n: boa para ler e desenhar"
+      ],
+      "b": [
+       "Geral",
+       "ax + by + c = 0: boa para distâncias"
+      ]
+     }
+    },
+    {
+     "s": "Uma entrega cobra um valor fixo e mais um tanto por quilômetro. O fixo é \\(n\\) e o valor por quilômetro é \\(m\\). Se você conhece dois preços, pode descobrir os dois. Primeiro calcule quanto o preço muda por unidade. Depois use um dos pontos para achar o fixo.",
+     "ex": [
+      "10 kWh custam 60 reais e 30 kWh custam 100.",
+      "\\(m=\\frac{100-60}{30-10}=2\\) por kWh.",
+      "Fixo: \\(60-2\\cdot 10=40\\).",
+      "\\(C=2x+40\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "kWh",
+       "Conta (reais)"
+      ],
+      "lin": [
+       [
+        "10",
+        "60"
+       ],
+       [
+        "20",
+        "80"
+       ],
+       [
+        "30",
+        "100"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Algumas retas são bem curtas de escrever. \\(y=3\\) é deitada, \\(x=3\\) é em pé. Ao ler um gráfico, veja onde corta o eixo vertical e escolha outro ponto certinho. Em problemas reais, a inclinação é uma taxa, como litros por minuto, e o fixo é o começo. Onde duas retas se cruzam, há empate.",
+     "ex": [
+      "Caixa com 500 L perde 20 L por minuto.",
+      "\\(V=500-20t\\).",
+      "Vazia quando \\(20t=500\\), em \\(t=25\\) min."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        500
+       ],
+       [
+        10,
+        300
+       ],
+       [
+        20,
+        100
+       ],
+       [
+        25,
+        0
+       ]
+      ],
+      "x": "minutos",
+      "y": "litros"
+     }
+    },
+    {
+     "s": "Na prova, descubra o que \\(x\\) e \\(y\\) representam. Calcule \\(m\\) subtraindo na mesma ordem em cima e embaixo. Depois ache o valor fixo. Cuidado: ele é o ponto no eixo \\(y\\), não no eixo \\(x\\). Ao terminar, coloque os dois pontos do enunciado na equação. Se um não servir, há erro.",
+     "ex": [
+      "Reta por \\((0,4)\\) e \\((2,0)\\).",
+      "\\(m=\\frac{0-4}{2-0}=-2\\).",
+      "\\(y=-2x+4\\).",
+      "Teste \\(x=2\\): \\(y=0\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Entenda x e y",
+       "Calcule m",
+       "Ache n",
+       "Teste os pontos"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "\\(m\\) é a subida dividida pelo avanço.",
+    "\\(n\\) é onde a reta corta o eixo \\(y\\).",
+    "Um ponto e o \\(m\\) bastam para a equação.",
+    "Confira substituindo os pontos dados."
+   ]
+  },
+  {
+   "t": "Posições relativas e distância de ponto a reta",
+   "frase": "Comparando inclinações, você sabe se duas retas se cruzam, e há fórmula para a menor distância.",
+   "gancho": "Você quer saber o caminho mais curto de casa até uma estrada reta. Ou se duas ruas vão se cruzar. A equação responde.",
+   "palavras": [
+    [
+     "paralelas",
+     "retas de mesma inclinação que nunca se encontram"
+    ],
+    [
+     "concorrentes",
+     "retas que se cruzam em um ponto"
+    ],
+    [
+     "coincidentes",
+     "a mesma reta escrita de formas diferentes"
+    ],
+    [
+     "perpendiculares",
+     "retas que se cruzam em ângulo reto"
+    ],
+    [
+     "distância a uma reta",
+     "comprimento do caminho mais curto até ela"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Duas escadas rolantes lado a lado sobem no mesmo ritmo e nunca se encontram. Retas com a mesma inclinação e começos diferentes são <b>paralelas</b>. Se começam no mesmo ponto também, são a mesma reta. Com inclinações diferentes, por pouco que seja, elas se cruzam uma vez, mesmo que longe do desenho.",
+     "ex": [
+      "\\(y=3x+1\\) e \\(y=3x-2\\): mesmo \\(m\\), paralelas.",
+      "\\(y=3x+1\\) e \\(y=x+1\\): \\(m\\) diferente, cruzam.",
+      "\\(2x+2y=4\\) e \\(x+y=2\\) são a mesma reta."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Inclinação",
+       "Começo n",
+       "Posição"
+      ],
+      "lin": [
+       [
+        "diferente",
+        "qualquer",
+        "concorrentes"
+       ],
+       [
+        "igual",
+        "diferente",
+        "paralelas"
+       ],
+       [
+        "igual",
+        "igual",
+        "coincidentes"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "As linhas do caderno quadriculado se cruzam em canto reto: <b>perpendiculares</b>. Uma inclinação é a outra de cabeça para baixo, com o sinal trocado. Para achar o ponto de encontro de duas retas, procure o par que serve nas duas equações. Se não houver nenhum, elas são paralelas.",
+     "ex": [
+      "\\(y=2x-1\\) e \\(y=-\\frac{x}{2}+4\\): perpendiculares.",
+      "\\(2x-1=-\\frac{x}{2}+4\\).",
+      "\\(2{,}5x=5\\), \\(x=2\\) e \\(y=3\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Uma reta",
+       "inclinação 2"
+      ],
+      "b": [
+       "Perpendicular",
+       "inclinação -1/2"
+      ]
+     }
+    },
+    {
+     "s": "De casa até uma estrada reta, o caminho mais curto chega fazendo canto reto. Esse comprimento é a <b>distância</b> do ponto à reta. A fórmula coloca o ponto na equação, ignora o sinal e divide por um número que ajusta a escala. A reta precisa estar com tudo de um lado.",
+     "ex": [
+      "Ponto \\((3,4)\\) e reta \\(3x+4y-5=0\\).",
+      "Substitua: \\(9+16-5=20\\).",
+      "Divida por \\(\\sqrt{9+16}=5\\).",
+      "Distância: 4."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "d=\\frac{|ax_0+by_0+c|}{\\sqrt{a^2+b^2}}",
+      "leg": [
+       "x0 e y0: o ponto",
+       "a, b, c: números da reta"
+      ]
+     }
+    },
+    {
+     "s": "Entre duas ruas paralelas, a largura é a mesma em todo lugar. Basta pegar um ponto de uma e medir até a outra. Num triângulo, a altura é a distância de um canto até a reta do lado oposto. Quando a pergunta fala em menor distância até um muro reto, pense em perpendicular.",
+     "ex": [
+      "\\(3x+4y-5=0\\) e \\(3x+4y-20=0\\).",
+      "Mesmos \\(a\\) e \\(b\\).",
+      "\\(d=\\frac{|-5-(-20)|}{5}=\\frac{15}{5}=3\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Largura da rua",
+       "distância entre duas paralelas"
+      ],
+      "b": [
+       "Altura do triângulo",
+       "distância do canto ao lado oposto"
+      ]
+     }
+    },
+    {
+     "s": "Três postes formam um triângulo. O <b>determinante</b> das coordenadas dá o dobro da área, a menos do sinal. Se ele der zero, os postes estão alinhados. O ângulo entre duas ruas sai das inclinações, com a tangente. Quando o ângulo é reto, o denominador dessa conta vira zero.",
+     "ex": [
+      "\\(A(0,0)\\), \\(B(4,0)\\), \\(C(0,3)\\).",
+      "\\(D=0(0-3)+4(3-0)+0(0-0)=12\\).",
+      "Área: \\(12/2=6\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "S=\\frac{|D|}{2}",
+      "leg": [
+       "S: área do triângulo",
+       "D: determinante dos três pontos"
+      ]
+     }
+    },
+    {
+     "s": "Antes de qualquer fórmula, escreva as retas com tudo de um lado e anote os números. Em paralelas, deixe os mesmos \\(a\\) e \\(b\\) nas duas. Na perpendicular, inverta e troque o sinal. Não esqueça o módulo nas distâncias nem a metade na área. Um esboço mostra se o resultado tem sentido.",
+     "ex": [
+      "\\(3x+4y-5=0\\) e \\(6x+8y-40=0\\).",
+      "Divida a segunda por 2: \\(3x+4y-20=0\\).",
+      "\\(d=\\frac{15}{5}=3\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Forma geral",
+       "Anote a, b, c",
+       "Escolha a fórmula",
+       "Confira no desenho"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Mesmo \\(m\\): paralelas ou a mesma reta.",
+    "Perpendiculares: \\(m_1m_2=-1\\).",
+    "Encontro: resolva as duas equações juntas.",
+    "Distância até reta usa a forma geral."
+   ]
+  },
+  {
+   "t": "Circunferência",
+   "frase": "A circunferência reúne os pontos à mesma distância do centro, e sua equação mostra isso.",
+   "gancho": "Um roteador alcança até certa distância. A circunferência mostra quem está dentro do sinal, quem está na borda e quem ficou fora.",
+   "palavras": [
+    [
+     "centro",
+     "o ponto do meio"
+    ],
+    [
+     "raio",
+     "distância do centro até a borda"
+    ],
+    [
+     "equação reduzida",
+     "a forma que mostra centro e raio direto"
+    ],
+    [
+     "secante",
+     "reta que corta a circunferência em dois pontos"
+    ],
+    [
+     "tangente",
+     "reta que encosta em um único ponto"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um cachorro preso por uma corda esticada anda em círculo. Todo ponto está à mesma distância da estaca: o <b>centro</b>. A corda é o <b>raio</b>. Escrever essa distância com Pitágoras dá a equação. Dentro dos parênteses, o sinal aparece trocado. Para saber se um ponto está na curva, substitua e veja se fecha.",
+     "ex": [
+      "\\((x-1)^2+(y+2)^2=16\\).",
+      "Centro \\((1,-2)\\), raio 4.",
+      "Teste \\((5,-2)\\): \\(16+0=16\\), está na borda."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "(x-a)^2+(y-b)^2=r^2",
+      "leg": [
+       "a e b: centro",
+       "r: raio"
+      ]
+     }
+    },
+    {
+     "s": "Às vezes a equação vem toda aberta, como uma caixa desmontada. Para remontar, junte os termos de \\(x\\) e complete um quadrado perfeito. Faça igual com \\(y\\). O que você somar de um lado, some do outro. Só é circunferência se \\(x^2\\) e \\(y^2\\) tiverem o mesmo número e o raio ao quadrado for positivo.",
+     "ex": [
+      "\\(x^2+y^2-4x-6y-3=0\\).",
+      "\\((x-2)^2+(y-3)^2=3+4+9\\).",
+      "Lado direito: 16.",
+      "Centro \\((2,3)\\), raio 4."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Agrupe x e y",
+       "Complete os quadrados",
+       "Some nos dois lados",
+       "Leia centro e raio"
+      ]
+     }
+    },
+    {
+     "s": "Uma pizzaria entrega até certa distância. Para saber se sua casa entra, meça até a pizzaria e compare com o limite. Menor que o raio: dentro. Igual: na borda. Maior: fora. Na conta, basta colocar o ponto no lado esquerdo e comparar com \\(r^2\\), sem tirar raiz.",
+     "ex": [
+      "Antena em \\((0,0)\\), alcance 5.",
+      "Casa \\((3,3)\\): \\(18\\lt 25\\), dentro.",
+      "Casa \\((3,4)\\): \\(25\\), na borda.",
+      "Casa \\((5,1)\\): \\(26\\gt 25\\), fora."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Menor que r",
+       "o ponto está dentro"
+      ],
+      "b": [
+       "Maior que r",
+       "o ponto está fora"
+      ]
+     }
+    },
+    {
+     "s": "Uma estrada reta pode atravessar um lago redondo, só encostar nele ou passar longe. Meça a distância do centro até a reta e compare com o raio. Menor, corta em dois pontos: <b>secante</b>. Igual, encosta: <b>tangente</b>. Maior, não toca. Para achar os pontos, resolva as duas equações juntas.",
+     "ex": [
+      "Centro \\((0,0)\\), raio 3, reta \\(y=3\\).",
+      "Distância 3, igual ao raio: tangente.",
+      "Reta \\(y=1\\): corta em 2 pontos.",
+      "Reta \\(y=5\\): não toca."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Distância d",
+       "Nome",
+       "Pontos"
+      ],
+      "lin": [
+       [
+        "d menor que r",
+        "secante",
+        "2"
+       ],
+       [
+        "d igual a r",
+        "tangente",
+        "1"
+       ],
+       [
+        "d maior que r",
+        "exterior",
+        "0"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Duas moedas na mesa podem estar separadas, encostadas, sobrepostas ou uma sobre a outra por inteiro. Compare a distância entre os centros com a soma e a diferença dos raios. Com o sinal de menor ou igual, a equação descreve o disco inteiro. A tangente num ponto é perpendicular ao raio.",
+     "ex": [
+      "Centros a 7 de distância, raios 4 e 3.",
+      "\\(7=4+3\\): encostam por fora.",
+      "Com distância 5: cortam em dois pontos.",
+      "Com distância 10: separadas."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Distância entre centros",
+       "Situação"
+      ],
+      "lin": [
+       [
+        "maior que r1 + r2",
+        "separadas"
+       ],
+       [
+        "igual a r1 + r2",
+        "tocam por fora"
+       ],
+       [
+        "entre diferença e soma",
+        "cortam"
+       ],
+       [
+        "igual à diferença",
+        "tocam por dentro"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Na prova, primeiro ache centro e raio. Troque o sinal ao ler o centro e tire a raiz para achar o raio. Depois meça a distância pedida e compare. Teste um ponto fácil, à direita do centro, na equação original. Se não fechar, revise o completamento de quadrados.",
+     "ex": [
+      "\\(x^2+y^2+2x-8=0\\).",
+      "\\((x+1)^2+y^2=9\\).",
+      "Centro \\((-1,0)\\), raio 3.",
+      "Teste \\((2,0)\\): \\(4+4-8=0\\), certo."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache o centro",
+       "Ache o raio",
+       "Meça a distância",
+       "Compare com r"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "\\((x-a)^2+(y-b)^2=r^2\\): centro \\((a,b)\\), raio \\(r\\).",
+    "Na geral, complete quadrados.",
+    "Compare a distância ao centro com o raio.",
+    "A tangente faz ângulo reto com o raio."
+   ]
+  },
+  {
+   "t": "Cônicas: elipse, hipérbole e parábola",
+   "frase": "Elipse, hipérbole e parábola nascem do corte de um cone e seguem regras de distância.",
+   "gancho": "A órbita da Terra, a antena de TV e o farol do carro usam curvas parecidas. Cada uma segue uma regra simples de distâncias.",
+   "palavras": [
+    [
+     "cônica",
+     "curva que aparece ao cortar um cone"
+    ],
+    [
+     "foco",
+     "ponto especial que entra na regra da curva"
+    ],
+    [
+     "eixo maior",
+     "a maior largura da elipse"
+    ],
+    [
+     "assíntota",
+     "reta de que a hipérbole se aproxima sem tocar"
+    ],
+    [
+     "diretriz",
+     "reta usada para definir a parábola"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Corte um cone de massinha com um fio. Corte reto dá um círculo. Inclinando um pouco, sai uma forma oval: a <b>elipse</b>. Paralelo ao lado do cone, sai a <b>parábola</b>. Mais inclinado, cortando os dois cones unidos pela ponta, sai a <b>hipérbole</b>. Por isso se chamam <b>cônicas</b>.",
+     "ex": [
+      "Corte perpendicular ao eixo: circunferência.",
+      "Corte levemente inclinado: elipse.",
+      "Corte paralelo à lateral: parábola.",
+      "Corte nos dois cones: hipérbole."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Corte do cone",
+       "Curva"
+      ],
+      "lin": [
+       [
+        "reto",
+        "circunferência"
+       ],
+       [
+        "um pouco inclinado",
+        "elipse"
+       ],
+       [
+        "paralelo à lateral",
+        "parábola"
+       ],
+       [
+        "pega os dois cones",
+        "hipérbole"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Prenda um barbante em duas tachinhas e desenhe com o lápis esticando o fio. Sai uma <b>elipse</b>. As tachinhas são os focos. Como o barbante não estica, a soma das duas distâncias é sempre igual ao seu comprimento, \\(2a\\). Quanto mais afastadas as tachinhas, mais achatada fica a forma.",
+     "ex": [
+      "\\(\\frac{x^2}{100}+\\frac{y^2}{64}=1\\): \\(a=10\\), \\(b=8\\).",
+      "\\(c^2=100-64=36\\), \\(c=6\\).",
+      "Focos \\((\\pm6,0)\\), barbante 20.",
+      "\\(e=6/10=0{,}6\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1",
+      "leg": [
+       "a: semieixo maior",
+       "b: semieixo menor",
+       "focos a distância c, com a2 = b2 + c2"
+      ]
+     }
+    },
+    {
+     "s": "Duas pessoas ouvem um trovão em instantes diferentes. A diferença de distâncias até elas fica determinada. Todos os lugares com essa diferença formam um ramo de <b>hipérbole</b>. Na equação aparece um sinal de menos. Longe do centro, os ramos se encostam em duas retas, as assíntotas, sem nunca tocá-las.",
+     "ex": [
+      "\\(\\frac{x^2}{36}-\\frac{y^2}{64}=1\\): \\(a=6\\), \\(b=8\\).",
+      "\\(c^2=36+64=100\\), \\(c=10\\).",
+      "Assíntotas \\(y=\\pm\\frac43x\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Elipse",
+       "a2 = b2 + c2 e e menor que 1"
+      ],
+      "b": [
+       "Hipérbole",
+       "c2 = a2 + b2 e e maior que 1"
+      ]
+     }
+    },
+    {
+     "s": "Numa antena de TV, o sinal bate no prato curvo e vai todo para uma peça na frente. Essa peça fica no <b>foco</b>. Cada ponto da <b>parábola</b> está à mesma distância do foco e de uma reta, a diretriz. Por causa disso, o que chega paralelo ao eixo se reflete para o foco.",
+     "ex": [
+      "Antena com 20 cm de largura e 5 cm de fundo.",
+      "A borda passa por \\((10,5)\\).",
+      "\\(10^2=4p\\cdot 5\\), então \\(p=100/20=5\\).",
+      "O receptor fica a 5 cm do fundo."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        -10,
+        5
+       ],
+       [
+        -5,
+        1.25
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        5,
+        1.25
+       ],
+       [
+        10,
+        5
+       ]
+      ],
+      "x": "x (cm)",
+      "y": "y (cm)"
+     }
+    },
+    {
+     "s": "Para reconhecer a curva, olhe os termos ao quadrado, como quem olha a etiqueta. Se só uma letra está ao quadrado, é parábola, e a outra letra indica para onde abre. Duas com mesmo número: círculo. Números diferentes e mesmo sinal: elipse. Sinais opostos: hipérbole. Mudar o centro só desloca a figura.",
+     "ex": [
+      "\\(y^2=12x\\): abre para a direita, \\(p=3\\).",
+      "Foco \\((3,0)\\), diretriz \\(x=-3\\).",
+      "\\(x^2-y^2=4\\): hipérbole."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Termos ao quadrado",
+       "Curva"
+      ],
+      "lin": [
+       [
+        "só um",
+        "parábola"
+       ],
+       [
+        "mesmo número",
+        "circunferência"
+       ],
+       [
+        "números diferentes",
+        "elipse"
+       ],
+       [
+        "sinais opostos",
+        "hipérbole"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Primeiro, divida tudo para o lado direito virar 1. Depois anote \\(a\\), \\(b\\) e \\(c\\). Na elipse, o maior número embaixo é \\(a^2\\), e os focos ficam no eixo dessa letra. Na parábola, divida por 4 para achar \\(p\\). Não misture a conta de \\(c\\) da elipse com a da hipérbole.",
+     "ex": [
+      "\\(25x^2+9y^2=225\\).",
+      "Divida por 225: \\(\\frac{x^2}{9}+\\frac{y^2}{25}=1\\).",
+      "\\(a=5\\) no eixo \\(y\\), \\(c=4\\).",
+      "Focos \\((0,\\pm4)\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Iguale a 1",
+       "Ache a e b",
+       "Calcule c",
+       "Situe os focos"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Elipse: soma das distâncias fixa.",
+    "Hipérbole: diferença fixa.",
+    "Parábola: distância igual ao foco e à diretriz.",
+    "Deixe a equação igual a 1 antes de ler."
+   ]
+  },
+  {
+   "t": "Área de polígonos, regiões do plano e posições relativas com a circunferência",
+   "frase": "Coordenadas calculam áreas, desenham regiões com restrições e ajudam a achar a melhor escolha.",
+   "gancho": "Você tem um dinheiro limitado e quer aproveitar o máximo. Desenhar as restrições num plano mostra todas as escolhas possíveis.",
+   "palavras": [
+    [
+     "determinante",
+     "conta com as coordenadas que dá o dobro da área"
+    ],
+    [
+     "semiplano",
+     "um dos dois lados de uma reta"
+    ],
+    [
+     "inequação",
+     "comparação com menor, maior, no máximo ou pelo menos"
+    ],
+    [
+     "vértice",
+     "canto de uma região"
+    ],
+    [
+     "corda",
+     "segmento entre dois pontos da circunferência"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um terreno triangular marcado por três estacas pode ser medido só com os endereços delas. Multiplique cada \\(x\\) pela diferença dos \\(y\\) dos outros dois pontos e some. O resultado é o <b>determinante</b> \\(D\\). Metade do seu módulo é a área. Se der zero, as três estacas estão em linha.",
+     "ex": [
+      "\\(A(0,0)\\), \\(B(6,0)\\), \\(C(0,4)\\).",
+      "\\(D=0(0-4)+6(4-0)+0(0-0)=24\\).",
+      "Área: \\(24/2=12\\).",
+      "Confere: \\(6\\cdot 4/2=12\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "S=\\frac{|D|}{2}",
+      "leg": [
+       "S: área",
+       "D: xA(yB - yC) + xB(yC - yA) + xC(yA - yB)"
+      ]
+     }
+    },
+    {
+     "s": "Para um terreno de muitos cantos, há a <b>fórmula do cadarço</b>. Liste os cantos na ordem em que aparecem na cerca e volte ao primeiro. Multiplique em cruz cada par vizinho, subtraia e some tudo. Metade do módulo é a área. Fora de ordem, a cerca se cruza e a conta erra.",
+     "ex": [
+      "Retângulo \\((0,0)\\), \\((4,0)\\), \\((4,3)\\), \\((0,3)\\).",
+      "Parcelas: 0, 12, 12, 0.",
+      "Soma 24, área \\(24/2=12\\).",
+      "Confere: \\(4\\cdot 3=12\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ordene os cantos",
+       "Multiplique em cruz",
+       "Some tudo",
+       "Divida por 2"
+      ]
+     }
+    },
+    {
+     "s": "Uma cerca reta divide o quintal em dois lados. Uma <b>inequação</b> escolhe um deles: \"gaste no máximo\" é um lado da reta. Para saber qual, teste um ponto fora dela, como a origem. Se a frase ficar verdadeira, é o lado dele. Várias regras juntas deixam só o pedaço comum.",
+     "ex": [
+      "Lanche \\(x\\) custa 3, suco \\(y\\) custa 2, máximo 12 reais.",
+      "\\(3x+2y\\le 12\\).",
+      "Teste \\((0,0)\\): \\(0\\le 12\\), verdadeiro.",
+      "A região é o lado da origem."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Ponto",
+       "3x + 2y",
+       "Cabe em 12?"
+      ],
+      "lin": [
+       [
+        "(0, 0)",
+        "0",
+        "sim"
+       ],
+       [
+        "(2, 3)",
+        "12",
+        "sim"
+       ],
+       [
+        "(3, 3)",
+        "15",
+        "não"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Uma cantina vende dois doces e tem limite de ingredientes. Os planos possíveis formam um polígono. O lucro igual é uma reta, e lucro maior é a mesma reta mais adiante. Empurrando-a, o último toque acontece num canto. Por isso basta testar os <b>vértices</b> da região.",
+     "ex": [
+      "Limites: \\(x+y\\le 6\\), \\(x\\le 4\\), \\(x,y\\ge 0\\).",
+      "Lucro \\(5x+4y\\).",
+      "Cantos: \\((0,6)\\) dá 24, \\((4,0)\\) dá 20, \\((4,2)\\) dá 28.",
+      "Máximo: 28."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "(0,0)",
+        0
+       ],
+       [
+        "(4,0)",
+        20
+       ],
+       [
+        "(4,2)",
+        28
+       ],
+       [
+        "(0,6)",
+        24
+       ]
+      ],
+      "un": "lucro"
+     }
+    },
+    {
+     "s": "Uma estrada corta um lago redondo, e o trecho dentro dele é a <b>corda</b>. Do centro, o caminho reto até a corda cai no meio dela. Forma-se um canto reto, e Pitágoras dá a metade. Dobre. A tangente num ponto é perpendicular ao raio. De um ponto de fora, o raio e a tangente também fazem canto reto.",
+     "ex": [
+      "Raio 10, reta a 6 do centro.",
+      "Meia corda: \\(\\sqrt{100-36}=8\\).",
+      "Corda: 16.",
+      "Ponto a 10 de um centro de raio 8: tangente \\(\\sqrt{100-64}=6\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "AB=2\\sqrt{r^2-d^2}",
+      "leg": [
+       "AB: corda",
+       "r: raio",
+       "d: distância do centro à reta"
+      ]
+     }
+    },
+    {
+     "s": "Na prova, desenhe antes de calcular. Para área com letra, lembre que o módulo costuma dar duas respostas. Para regiões, teste um ponto em cada inequação e jogue fora cruzamentos que não obedecem a todas. Na corda, dobre a metade achada. Confira com um segundo caminho sempre que puder.",
+     "ex": [
+      "\\(A(0,0)\\), \\(B(4,0)\\), \\(C(1,k)\\), área 6.",
+      "\\(D=4k\\), então \\(|4k|=12\\).",
+      "\\(k=3\\) ou \\(k=-3\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Desenhe",
+       "Monte a conta",
+       "Considere o módulo",
+       "Confira"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Área do triângulo: \\(\\frac{|D|}{2}\\).",
+    "Teste um ponto para saber o lado da inequação.",
+    "O máximo linear fica num canto.",
+    "Corda: \\(2\\sqrt{r^2-d^2}\\)."
+   ]
+  }
+ ]
+}

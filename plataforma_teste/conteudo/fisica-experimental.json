@@ -341,9 +341,9 @@
     {
      "h": "Método dos mínimos quadrados (MMQ)",
      "p": [
-      "Dados \\(N\\) pontos \\((x_{i}, y_{i})\\) e o modelo \\(y\\) = ax + \\(b\\), o MMQ escolhe a e \\(b\\) que minimizam a soma dos quadrados dos resíduos, \\(S = \\sum (y_{i} -\\text{ ax}_{i} - b)^{2}\\). Derivando \\(S\\) em relação a a e a \\(b\\) e igualando a zero, saem duas equações lineares cuja solução é: \\(a = (N\\sum xy - \\sum x\\sum y)/\\Delta\\) e \\(b = (\\sum x^{2}\\sum y - \\sum x\\sum xy)/\\Delta\\), com \\(\\Delta = N\\sum x^{2} - (\\sum x)^{2}\\). A justificativa estatística: se os erros em \\(y\\) são gaussianos com a mesma variância, essa escolha é a de máxima verossimilhança.",
-      "As incertezas dos parâmetros vêm da dispersão dos pontos em torno da reta. Estime \\(\\sigma _{y} = \\sqrt{\\sum (y_{i} -\\text{ ax}_{i} - b)^{2}/(N - 2)}\\) (\\(N - 2\\) porque dois parâmetros foram ajustados) e então \\(\\sigma _{a} = \\sigma _{y}\\sqrt{N/\\Delta}\\) e \\(\\sigma _{b} = \\sigma _{y}\\sqrt{\\sum x^{2}/\\Delta}\\). Quando cada ponto tem incerteza própria \\(\\sigma _{i}\\), use o <b>ajuste ponderado</b>, com pesos \\(w_{i} = 1/\\sigma _{i}^{2}\\), em que todas as somas levam \\(w_{i}\\) (e \\(N\\) vira \\(\\sum w\\)).",
-      "Para julgar se o modelo é bom, olhe os <b>resíduos</b> (devem oscilar aleatoriamente em torno de zero, sem forma de \\(U\\) ou de tendência) e, no ajuste ponderado, o <b>qui-quadrado reduzido</b> \\(\\chi ^{2}_{\\nu} = [\\sum (y_{i} -\\text{ ax}_{i} - b)^{2}/\\sigma _{i}^{2}]/(N - 2)\\). Valores perto de 1 indicam que modelo e incertezas são coerentes; muito maior que 1 indica modelo errado ou incertezas subestimadas; muito menor que 1, incertezas superestimadas. Hoje qualquer planilha ou biblioteca (a função de ajuste linear do LibreOffice, o numpy.polyfit ou o \\(scipy.optimize.curve_{\\mathrm{fit}}\\) do Python) faz essas contas; o que o software não faz é decidir se o modelo é adequado, se as barras são realistas e se os resíduos têm estrutura. Faça as contas à mão pelo menos uma vez, com 4 ou 5 pontos, para saber o que os números da tela significam."
+      "Dados \\(N\\) pontos \\((x_{i}, y_{i})\\) e o modelo \\(y = ax + b\\), o MMQ escolhe a e \\(b\\) que minimizam a soma dos quadrados dos resíduos, \\(S = \\sum (y_{i} -a x_{i} - b)^{2}\\). Derivando \\(S\\) em relação a a e a \\(b\\) e igualando a zero, saem duas equações lineares cuja solução é: \\(a = (N\\sum xy - \\sum x\\sum y)/\\Delta\\) e \\(b = (\\sum x^{2}\\sum y - \\sum x\\sum xy)/\\Delta\\), com \\(\\Delta = N\\sum x^{2} - (\\sum x)^{2}\\). A justificativa estatística: se os erros em \\(y\\) são gaussianos com a mesma variância, essa escolha é a de máxima verossimilhança.",
+      "As incertezas dos parâmetros vêm da dispersão dos pontos em torno da reta. Estime \\(\\sigma _{y} = \\sqrt{\\sum (y_{i} -a x_{i} - b)^{2}/(N - 2)}\\) (\\(N - 2\\) porque dois parâmetros foram ajustados) e então \\(\\sigma _{a} = \\sigma _{y}\\sqrt{N/\\Delta}\\) e \\(\\sigma _{b} = \\sigma _{y}\\sqrt{\\sum x^{2}/\\Delta}\\). Quando cada ponto tem incerteza própria \\(\\sigma _{i}\\), use o <b>ajuste ponderado</b>, com pesos \\(w_{i} = 1/\\sigma _{i}^{2}\\), em que todas as somas levam \\(w_{i}\\) (e \\(N\\) vira \\(\\sum w\\)).",
+      "Para julgar se o modelo é bom, olhe os <b>resíduos</b> (devem oscilar aleatoriamente em torno de zero, sem forma de \\(U\\) ou de tendência) e, no ajuste ponderado, o <b>qui-quadrado reduzido</b> \\(\\chi ^{2}_{\\nu} = [\\sum (y_{i} -a x_{i} - b)^{2}/\\sigma _{i}^{2}]/(N - 2)\\). Valores perto de 1 indicam que modelo e incertezas são coerentes; muito maior que 1 indica modelo errado ou incertezas subestimadas; muito menor que 1, incertezas superestimadas. Hoje qualquer planilha ou biblioteca (a função de ajuste linear do LibreOffice, o numpy.polyfit ou o scipy.optimize.curve_fit do Python) faz essas contas; o que o software não faz é decidir se o modelo é adequado, se as barras são realistas e se os resíduos têm estrutura. Faça as contas à mão pelo menos uma vez, com 4 ou 5 pontos, para saber o que os números da tela significam."
      ]
     },
     {
@@ -373,7 +373,7 @@
      "d": "coeficientes angular e linear da melhor reta pelo MMQ"
     },
     {
-     "f": "\\[\\sigma _{y} = \\sqrt{\\sum (y_{i} -\\text{ ax}_{i} - b)^{2}/(N - 2)}\\]",
+     "f": "\\[\\sigma _{y} = \\sqrt{\\sum (y_{i} -a x_{i} - b)^{2}/(N - 2)}\\]",
      "d": "dispersão dos pontos em torno da reta ajustada"
     },
     {
@@ -381,7 +381,7 @@
      "d": "incertezas dos coeficientes"
     },
     {
-     "f": "\\[\\chi ^{2}_{\\nu} = [\\sum (y_{i} -\\text{ ax}_{i} - b)^{2}/\\sigma _{i}^{2}]/(N - 2)\\]",
+     "f": "\\[\\chi ^{2}_{\\nu} = [\\sum (y_{i} -a x_{i} - b)^{2}/\\sigma _{i}^{2}]/(N - 2)\\]",
      "d": "qui-quadrado reduzido; \\(\\approx 1\\) indica ajuste coerente com as incertezas"
     },
     {
@@ -391,8 +391,8 @@
    ],
    "exemplos": [
     {
-     "q": "Medidas de um pêndulo: \\(L (m) = 0{,}20\\); 0,40; 0,60; 0,80; 1,00 e \\(\\mathrm{T^{2}}\\) \\((s^{2}) = 0{,}81\\); 1,61; 2,42; 3,23; 4,03. Ajuste \\(\\mathrm{T^{2}}\\) = \\(aL + b\\) e obtenha \\(g\\).",
-     "r": "Passo 1: \\(\\sum x = 3{,}00\\); \\(\\sum y = 12{,}10\\); \\(\\sum x^{2} = 2{,}20\\); \\(\\sum xy = 8{,}872\\); \\(N = 5\\); \\(\\Delta = 5 \\times 2{,}20 - 3{,}00^{2} = 2{,}00\\). Passo 2: \\[a = (5 \\times 8{,}872 - 3{,}00 \\times 12{,}10)/2{,}00 = (44{,}36 - 36{,}30)/2{,}00 = 4{,}030\\,\\mathrm{s^{2}/m}\\]. \\(b = (2{,}20 \\times 12{,}10 - 3{,}00 \\times 8{,}872)/2{,}00 = 0{,}002\\,\\mathrm{s^{2}}\\). Passo 3: resíduos \\(y\\) − (ax + \\(b\\)) = +0,002; −0,004; 0,000; +0,004; \\(-0{,}002\\,\\mathrm{s^{2}}\\); \\(\\sum r^{2} = 4{,}0 \\times 10^{-5}\\,\\mathrm{s^{4}}\\), e \\(\\sigma _{y} = \\sqrt{4{,}0 \\times 10^{-5}/3} = 0{,}0037\\,\\mathrm{s^{2}}\\). Passo 4: \\(\\sigma _{a} = 0{,}0037\\sqrt{5/2} = 0{,}006\\,\\mathrm{s^{2}/m}\\); \\(\\sigma _{b} = 0{,}0037\\sqrt{2{,}2/2} = 0{,}004\\,\\mathrm{s^{2}}\\) (\\(b\\) compatível com zero). Passo 5: \\(g = 4\\pi ^{2}/a = 39{,}478/4{,}030 = 9{,}796\\,\\mathrm{m/s^{2}}\\), \\(u_{g} = g \\times 0{,}006/4{,}030 = 0{,}014\\). Resultado: \\(g = (9{,}796 \\pm 0{,}014)\\,\\mathrm{m/s^{2}}\\)."
+     "q": "Medidas de um pêndulo: \\(L (m) = 0{,}20\\); 0,40; 0,60; 0,80; 1,00 e \\(\\mathrm{T^{2}}\\) \\((s^{2}) = 0{,}81\\); 1,61; 2,42; 3,23; 4,03. Ajuste \\(\\mathrm{T^{2}} = aL + b\\) e obtenha \\(g\\).",
+     "r": "Passo 1: \\(\\sum x = 3{,}00\\); \\(\\sum y = 12{,}10\\); \\(\\sum x^{2} = 2{,}20\\); \\(\\sum xy = 8{,}872\\); \\(N = 5\\); \\(\\Delta = 5 \\times 2{,}20 - 3{,}00^{2} = 2{,}00\\). Passo 2: \\[a = (5 \\times 8{,}872 - 3{,}00 \\times 12{,}10)/2{,}00 = (44{,}36 - 36{,}30)/2{,}00 = 4{,}030\\,\\mathrm{s^{2}/m}\\]. \\(b = (2{,}20 \\times 12{,}10 - 3{,}00 \\times 8{,}872)/2{,}00 = 0{,}002\\,\\mathrm{s^{2}}\\). Passo 3: resíduos \\(y - (ax + b)\\) = +0,002; −0,004; 0,000; +0,004; \\(-0{,}002\\,\\mathrm{s^{2}}\\); \\(\\sum r^{2} = 4{,}0 \\times 10^{-5}\\,\\mathrm{s^{4}}\\), e \\(\\sigma _{y} = \\sqrt{4{,}0 \\times 10^{-5}/3} = 0{,}0037\\,\\mathrm{s^{2}}\\). Passo 4: \\(\\sigma _{a} = 0{,}0037\\sqrt{5/2} = 0{,}006\\,\\mathrm{s^{2}/m}\\); \\(\\sigma _{b} = 0{,}0037\\sqrt{2{,}2/2} = 0{,}004\\,\\mathrm{s^{2}}\\) (\\(b\\) compatível com zero). Passo 5: \\(g = 4\\pi ^{2}/a = 39{,}478/4{,}030 = 9{,}796\\,\\mathrm{m/s^{2}}\\), \\(u_{g} = g \\times 0{,}006/4{,}030 = 0{,}014\\). Resultado: \\(g = (9{,}796 \\pm 0{,}014)\\,\\mathrm{m/s^{2}}\\)."
     },
     {
      "q": "Use os dados planetários (a em UA, \\(T\\) em anos): Mercúrio 0,387 e 0,241; Vênus 0,723 e 0,615; Terra 1 e 1; Marte 1,524 e 1,881; Júpiter 5,203 e 11,86. Linearize e determine o expoente \\(n\\) em \\(T \\propto a^{n}\\).",
@@ -415,8 +415,8 @@
     },
     {
      "nivel": "médio",
-     "q": "Ajuste \\(y\\) = ax + \\(b\\) aos pontos (1; 2,1), (2; 3,9), (3; 6,2), (4; 7,8). Dê a e \\(b\\).",
-     "r": "\\(\\sum x = 10\\); \\(\\sum y = 20{,}0\\); \\(\\sum x^{2} = 30\\); \\(\\sum xy = 2{,}1 + 7{,}8 + 18{,}6 + 31{,}2 = 59{,}7\\); \\(\\Delta = 4 \\times 30 - 100 = 20\\). \\(a = (4 \\times 59{,}7 - 10 \\times 20{,}0)/20 = (238{,}8 - 200)/20 = 1{,}94\\). \\(b = (30 \\times 20{,}0 - 10 \\times 59{,}7)/20 = (600 - 597)/20 = 0{,}15\\). Reta: \\(y\\) = 1,94x + 0,15.",
+     "q": "Ajuste \\(y = ax + b\\) aos pontos (1; 2,1), (2; 3,9), (3; 6,2), (4; 7,8). Dê a e \\(b\\).",
+     "r": "\\(\\sum x = 10\\); \\(\\sum y = 20{,}0\\); \\(\\sum x^{2} = 30\\); \\(\\sum xy = 2{,}1 + 7{,}8 + 18{,}6 + 31{,}2 = 59{,}7\\); \\(\\Delta = 4 \\times 30 - 100 = 20\\). \\(a = (4 \\times 59{,}7 - 10 \\times 20{,}0)/20 = (238{,}8 - 200)/20 = 1{,}94\\). \\(b = (30 \\times 20{,}0 - 10 \\times 59{,}7)/20 = (600 - 597)/20 = 0{,}15\\). Reta: \\(y = 1{,}94x + 0{,}15\\).",
      "gab": {
       "t": "num",
       "v": [
@@ -539,7 +539,7 @@
      "com": "Com \\(X = x^{3}\\) o modelo vira \\(y = kX\\), uma reta pela origem cuja inclinação é \\(k\\). Se o expoente fosse desconhecido, usaria \\(\\log y\\) contra \\(\\log x\\)."
     },
     {
-     "q": "No ajuste de \\(y\\) = ax + \\(b\\) por mínimos quadrados não ponderado, o divisor \\(N - 2\\) na estimativa de \\(\\sigma _{y}\\) aparece porque:",
+     "q": "No ajuste de \\(y = ax + b\\) por mínimos quadrados não ponderado, o divisor \\(N - 2\\) na estimativa de \\(\\sigma _{y}\\) aparece porque:",
      "alts": [
       "há duas variáveis, \\(x\\) e \\(y\\)",
       "o método é de segunda ordem",
@@ -586,7 +586,7 @@
     },
     {
      "f": "O que o MMQ minimiza?",
-     "v": "A soma dos quadrados dos resíduos \\(\\sum (y_{i} -\\text{ ax}_{i} - b)^{2}\\)."
+     "v": "A soma dos quadrados dos resíduos \\(\\sum (y_{i} -a x_{i} - b)^{2}\\)."
     },
     {
      "f": "Peso de um ponto no ajuste ponderado",
@@ -643,7 +643,7 @@
     {
      "h": "Comparando com o valor aceito",
      "p": [
-      "A pergunta certa não é «quanto errei em porcentagem», e sim «a diferença entre meu valor e o de referência é explicável pelas incertezas?». Calcule a discrepância |x \\(- x_{\\mathrm{ref}}|\\) e divida pela incerteza combinada: \\(z\\) = |x \\(- x_{\\mathrm{ref}}|/u\\), com \\(u = \\sqrt{u_{x}^{2} + u_{\\mathrm{ref}}^{2}}\\). Se o valor de referência for muito mais preciso (constantes do CODATA, por exemplo), \\(u_{\\mathrm{ref}}\\) é desprezível e \\(u \\approx u_{x}\\).",
+      "A pergunta certa não é «quanto errei em porcentagem», e sim «a diferença entre meu valor e o de referência é explicável pelas incertezas?». Calcule a discrepância \\(|x - x_{\\mathrm{ref}}|\\) e divida pela incerteza combinada: \\(z = |x - x_{\\mathrm{ref}}|/u\\), com \\(u = \\sqrt{u_{x}^{2} + u_{\\mathrm{ref}}^{2}}\\). Se o valor de referência for muito mais preciso (constantes do CODATA, por exemplo), \\(u_{\\mathrm{ref}}\\) é desprezível e \\(u \\approx u_{x}\\).",
       "A convenção usada na maioria dos laboratórios didáticos (Vuolo, Helene e Vanin, Taylor): \\(z\\) &lt; 2, resultados <b>compatíveis</b>; \\(2 \\le z \\le 3\\), compatibilidade <b>duvidosa</b>, merece discussão; \\(z \\gt 3\\), <b>incompatíveis</b>, há erro sistemático não identificado ou modelo inadequado. A lógica é gaussiana: uma flutuação puramente aleatória maior que \\(2\\sigma\\) acontece em cerca de 5% das vezes, e maior que \\(3\\sigma\\) em cerca de 0,3%. Com números: para \\(u = 0{,}03\\,\\mathrm{m/s^{2}}\\), uma diferença de \\(0{,}04\\,\\mathrm{m/s^{2}}\\) dá \\(z = 1{,}3\\) (compatível), de 0,07 dá \\(z = 2{,}3\\) (duvidoso) e de 0,10 dá \\(z = 3{,}3\\) (incompatível). O mesmo valor muda de classe se a incerteza for subestimada ou superestimada; avaliar a incerteza com honestidade importa tanto quanto o próprio valor.",
       "O <b>desvio percentual</b> |x \\(- x_{\\mathrm{ref}}|/x_{\\mathrm{ref}}\\) só diz o tamanho da diferença, não se ela é significativa. Um desvio de 0,7% pode ser incompatível se a incerteza for 0,1%, e um de 5% pode ser compatível se a incerteza for 4%. Use-o como informação complementar, nunca como critério. O mesmo teste vale para comparar dois resultados medidos (dois grupos, dois métodos): \\(z = |x_{1} - x_{2}|/\\sqrt{u_{1}^{2} + u_{2}^{2}}\\). Escolha bem o valor de referência: para \\(g\\), use o valor local (ele varia de cerca de \\(9{,}78\\,\\mathrm{m/s^{2}}\\) no equador a \\(9{,}83\\,\\mathrm{m/s^{2}}\\) nos polos, e diminui com a altitude), não o padrão \\(9{,}80665\\,\\mathrm{m/s^{2}}\\), que é só uma convenção; para constantes fundamentais, use o CODATA mais recente; para propriedades de materiais, diga de qual tabela tirou e lembre que ligas comerciais variam."
      ]
@@ -1571,7 +1571,7 @@
      "p": [
       "Todo experimento térmico perde calor; a pergunta é quanto. A ferramenta mais útil é a <b>curva de temperatura no tempo</b>: registre \\(T\\) antes, durante e depois da mistura. Antes e depois do evento, a temperatura deriva lentamente (troca com o ambiente); extrapolando as duas derivas até o instante da mistura, você obtém o \\(\\Delta T\\) que haveria sem perdas. É a correção usada nos calorímetros de verdade, e qualquer planilha faz.",
       "Outras táticas: minimizar o tempo de transferência; usar \\(\\Delta T\\) grandes em relação à resolução do termômetro, mas temperaturas finais perto do ambiente (as perdas crescem com a diferença para o ambiente, lei de resfriamento de Newton); agitar sempre; tampar. No experimento de gases, esperar o equilíbrio térmico depois de cada compressão e manter todo o gás na temperatura medida.",
-      "Na discussão, use o sinal dos erros. Perdas no calorímetro fazem a água esfriar menos (no método das misturas com amostra quente) e o calor específico calculado sair <i>menor</i>; no Callendar, perdas fazem \\(\\Delta T\\) menor e \\(J\\) <i>maior</i>. Se o seu desvio tem o sinal previsto por uma perda e o tamanho compatível com a deriva observada, você tem uma explicação quantitativa; se tem o sinal contrário, procure outra causa."
+      "Na discussão, use o sinal dos erros. Perdas no calorímetro fazem a água esquentar menos (no método das misturas com amostra quente) e o calor específico calculado sair <i>menor</i>; no Callendar, perdas fazem \\(\\Delta T\\) menor e \\(J\\) <i>maior</i>. Se o seu desvio tem o sinal previsto por uma perda e o tamanho compatível com a deriva observada, você tem uma explicação quantitativa; se tem o sinal contrário, procure outra causa."
      ]
     }
    ],
@@ -1893,7 +1893,7 @@
    ],
    "formulas": [
     {
-     "f": "\\[u = [p\\% \\times leitura + n \\times resolução]/\\sqrt{3}\\]",
+     "f": "\\[u = [p\\% \\times \\text{leitura} + n \\times \\text{resolução}]/\\sqrt{3}\\]",
      "d": "incerteza do tipo \\(B\\) de um multímetro a partir da exatidão especificada"
     },
     {

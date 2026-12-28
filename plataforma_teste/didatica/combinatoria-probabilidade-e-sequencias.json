@@ -1,0 +1,1412 @@
+{
+ "slug": "combinatoria-probabilidade-e-sequencias",
+ "aulas": [
+  {
+   "t": "Progressões aritméticas e geométricas",
+   "frase": "Há listas que crescem somando sempre o mesmo número e listas que crescem multiplicando sempre pelo mesmo.",
+   "gancho": "Você guarda um valor fixo por mês no cofrinho, ou vê um vídeo cujas visualizações dobram por dia. São dois jeitos diferentes de crescer.",
+   "palavras": [
+    [
+     "sequência",
+     "lista de números em ordem, cada um numa posição"
+    ],
+    [
+     "PA",
+     "lista em que se soma sempre o mesmo número"
+    ],
+    [
+     "PG",
+     "lista em que se multiplica sempre pelo mesmo número"
+    ],
+    [
+     "razão",
+     "o número somado ou multiplicado a cada passo"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Pense em dois cofrinhos. No primeiro, você põe 5 moedas a cada semana. No segundo, a quantidade de moedas dobra a cada semana. O primeiro cresce por soma: é uma <b>progressão aritmética</b>, a PA. O segundo cresce por multiplicação: é uma <b>progressão geométrica</b>, a PG. O número repetido chama-se <b>razão</b>. Com o tempo, a PG dispara muito mais.",
+     "ex": [
+      "PA: 4, 7, 10, 13. A razão é \\(7-4=3\\).",
+      "PG: 4, 8, 16, 32. A razão é \\(8/4=2\\).",
+      "Na PA você subtrai para achar a razão; na PG, divide."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Passo",
+       "PA (+5)",
+       "PG (x2)"
+      ],
+      "lin": [
+       [
+        "1",
+        "5",
+        "5"
+       ],
+       [
+        "2",
+        "10",
+        "10"
+       ],
+       [
+        "3",
+        "15",
+        "20"
+       ],
+       [
+        "4",
+        "20",
+        "40"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Numa escada, para ir do primeiro ao quinto degrau você sobe quatro vezes, não cinco. Por isso o termo de posição \\(n\\) usa \\(n-1\\) razões. Para somar, emparelhe o primeiro com o último, o segundo com o penúltimo, e assim vai. Todos os pares dão o mesmo valor. Então basta contar quantos pares existem.",
+     "ex": [
+      "PA que começa em 5 com razão 3: sétimo termo.",
+      "São 6 passos: \\(5+6\\cdot 3=23\\).",
+      "Soma de \\(2+4+\\dots+20\\): 10 termos.",
+      "\\(\\frac{(2+20)\\cdot 10}{2}=110\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "a_n=a_1+(n-1)r",
+      "leg": [
+       "a_n: termo na posição n",
+       "a_1: primeiro termo",
+       "r: razão"
+      ]
+     }
+    },
+    {
+     "s": "Um boato em que cada pessoa conta a três outras cresce multiplicando. O termo \\(n\\) é o primeiro vezes a razão repetida \\(n-1\\) vezes. Para somar, há um atalho que cancela quase tudo. Se a razão está entre \\(-1\\) e \\(1\\), os pedaços ficam cada vez menores. Aí até uma soma sem fim chega perto de um valor fixo.",
+     "ex": [
+      "PG: 2, 6, 18, com quinto termo \\(2\\cdot 3^4=162\\).",
+      "Soma \\(1+3+9+27+81\\): \\(\\frac{3^5-1}{2}=121\\).",
+      "Sem fim: \\(8+4+2+\\dots=\\frac{8}{1-0{,}5}=16\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "1º",
+        8
+       ],
+       [
+        "2º",
+        4
+       ],
+       [
+        "3º",
+        2
+       ],
+       [
+        "4º",
+        1
+       ]
+      ],
+      "un": "parte"
+     }
+    },
+    {
+     "s": "Um carro que ganha a mesma velocidade a cada segundo tem velocidades em PA. Um dinheiro que ganha juros sobre juros cresce em PG. Na astronomia, o brilho das estrelas segue uma escala em que somar um número na escala multiplica o brilho. Reconhecer se há soma ou multiplicação é o primeiro passo para escolher a fórmula.",
+     "ex": [
+      "Velocidade 10 m/s, aumentando 4 m/s por segundo.",
+      "Após 5 s: \\(10+5\\cdot 4=30\\) m/s.",
+      "Já 100 reais a 10% ao mês: \\(100\\cdot 1{,}1^2=121\\) após 2 meses."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Soma constante",
+       "juros simples e velocidade uniformemente variada"
+      ],
+      "b": [
+       "Fator constante",
+       "juros compostos e decaimento radioativo"
+      ]
+     }
+    },
+    {
+     "s": "Na prova, procure o que se repete. Palitos que aumentam sempre 3 indicam PA. Algo que dobra ou cai pela metade indica PG. Escreva os dois primeiros termos e teste a sua fórmula com eles. Se não bater, o erro está na montagem. Ao contar termos, some 1 ao número de passos. A soma infinita exige razão pequena.",
+     "ex": [
+      "Três números em PA: \\(x-1\\), 7, \\(x+5\\).",
+      "O do meio é a média: \\(2\\cdot 7=2x+4\\).",
+      "\\(x=5\\): a lista é 4, 7, 10, com razão 3."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Some ou multiplica?",
+       "Ache a razão",
+       "Monte a fórmula",
+       "Teste com n = 1"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "PA soma a razão; PG multiplica por ela.",
+    "Para o termo \\(n\\), dão-se \\(n-1\\) passos.",
+    "Soma da PA: primeiro mais último, vezes \\(n\\), dividido por 2.",
+    "Soma infinita só existe se \\(|q|\\lt 1\\)."
+   ]
+  },
+  {
+   "t": "Princípio fundamental da contagem e permutações",
+   "frase": "Para contar possibilidades sem listar, divida a escolha em etapas e multiplique as opções.",
+   "gancho": "Você monta um lanche com pão, recheio e bebida, ou cria uma senha. Dá para saber quantas opções existem sem escrever todas.",
+   "palavras": [
+    [
+     "princípio multiplicativo",
+     "etapas seguidas se contam multiplicando as opções de cada uma"
+    ],
+    [
+     "permutação",
+     "cada jeito de colocar todos os elementos em ordem"
+    ],
+    [
+     "fatorial",
+     "produto de um número por todos os naturais menores até 1"
+    ],
+    [
+     "anagrama",
+     "nova ordem das letras de uma palavra"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Você tem 2 pães e 3 recheios. Para cada pão, pode usar qualquer recheio. São 2 grupos de 3 lanches, ou seja, 6. Essa é a ideia do <b>princípio multiplicativo</b>: quando você escolhe isto <b>e</b> depois aquilo, multiplica. Já quando é um caminho <b>ou</b> outro, sem misturar, você soma. Um desenho em forma de árvore mostra cada combinação.",
+     "ex": [
+      "4 camisetas, 3 calças e 2 tênis.",
+      "Escolhe uma de cada: \\(4\\cdot 3\\cdot 2=24\\).",
+      "Ir de ônibus (3 linhas) ou metrô (4 linhas): \\(3+4=7\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "E (etapas)",
+       "multiplique as opções"
+      ],
+      "b": [
+       "Ou (casos separados)",
+       "some as opções"
+      ]
+     }
+    },
+    {
+     "s": "Ao formar um número de dois algarismos, o primeiro não pode ser zero. Comece sempre pela casa com mais regras. Se você deixar para depois, não sabe quantas opções sobraram. Quando a regra cria situações diferentes, resolva cada uma separadamente e some. Às vezes é mais fácil contar o que não serve e tirar do total.",
+     "ex": [
+      "Números de 2 algarismos: 9 opções na 1ª casa, 10 na 2ª.",
+      "Total: \\(9\\cdot 10=90\\).",
+      "Senha com 3 letras diferentes de A a E: \\(5\\cdot 4\\cdot 3=60\\).",
+      "Cada letra usada sai da lista."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Veja as restrições",
+       "Preencha a casa difícil",
+       "Preencha as outras",
+       "Multiplique"
+      ]
+     }
+    },
+    {
+     "s": "Quatro amigos numa fila: há 4 escolhas para o primeiro lugar, 3 para o segundo, 2 e depois 1. Essa conta é o <b>fatorial</b>, escrito \\(4!\\). Se há letras iguais, trocar uma pela outra não muda nada, então dividimos por essas trocas. Numa mesa redonda, girar todos não muda os vizinhos.",
+     "ex": [
+      "4 amigos em fila: \\(4!=24\\).",
+      "Anagramas de CASA: A aparece 2 vezes, \\(4!/2!=12\\).",
+      "4 pessoas em mesa redonda: \\((4-1)!=6\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Situação",
+       "Conta"
+      ],
+      "lin": [
+       [
+        "fila",
+        "n!"
+       ],
+       [
+        "letras repetidas",
+        "n! / repetições!"
+       ],
+       [
+        "mesa redonda",
+        "(n - 1)!"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Andando numa cidade em quadriculado, só para a direita ou para cima, cada caminho é uma palavra com letras D e C. Contar caminhos é contar anagramas. O DNA e as senhas funcionam como posições preenchidas com letras. Cada posição a mais multiplica as possibilidades, e é por isso que senhas longas são mais seguras.",
+     "ex": [
+      "3 quadras à direita e 2 para cima: palavra DDDCC.",
+      "Anagramas: \\(\\frac{5!}{3!\\,2!}=10\\) caminhos.",
+      "Cadeado de 3 rodas com 10 algarismos: \\(10^3=1000\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "1 roda",
+        10
+       ],
+       [
+        "2 rodas",
+        100
+       ],
+       [
+        "3 rodas",
+        1000
+       ]
+      ],
+      "un": "senhas"
+     }
+    },
+    {
+     "s": "Na prova, escreva um exemplo do que está contando, como uma senha ou uma fila. Veja quais trocas geram um resultado diferente. Para pessoas que precisam ficar juntas, cole-as num bloco e não esqueça das trocas dentro dele. Para pessoas separadas, conte o total e tire os casos juntos.",
+     "ex": [
+      "5 pessoas em fila, Ana e Bia juntas.",
+      "Bloco mais 3 pessoas: \\(4!=24\\), vezes 2 trocas: 48.",
+      "Separadas: \\(5!-48=120-48=72\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Escreva um exemplo",
+       "Separe as etapas",
+       "Trate as restrições",
+       "Confira caso pequeno"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Etapas com \"e\" multiplicam; casos com \"ou\" somam.",
+    "Comece pela posição com mais restrição.",
+    "\\(n!\\) ordena \\(n\\) objetos diferentes.",
+    "Letras repetidas: divida pelas trocas entre elas."
+   ]
+  },
+  {
+   "t": "Arranjos, combinações e binômio de Newton",
+   "frase": "Se a ordem muda o resultado, é arranjo; se só importa quem foi escolhido, é combinação.",
+   "gancho": "Sua turma vai escolher representante e vice, ou apenas uma dupla para um trabalho. Parece igual, mas as contas são diferentes.",
+   "palavras": [
+    [
+     "arranjo",
+     "escolha em que a ordem ou o cargo faz diferença"
+    ],
+    [
+     "combinação",
+     "escolha de um grupo em que a ordem não importa"
+    ],
+    [
+     "binômio",
+     "soma de duas parcelas elevada a uma potência"
+    ],
+    [
+     "triângulo de Pascal",
+     "tabela em que cada número soma os dois de cima"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Num pódio de corrida, ouro para Lia e prata para Davi é diferente do contrário. A ordem importa: isso é <b>arranjo</b>. Já escolher duas pessoas para carregar a mesa não tem ordem: Lia e Davi é a mesma dupla que Davi e Lia. Isso é <b>combinação</b>. Faça o teste: troque os escolhidos e veja se muda algo.",
+     "ex": [
+      "5 alunos, representante e vice: \\(5\\cdot 4=20\\).",
+      "Dupla sem cargos: cada dupla foi contada 2 vezes.",
+      "\\(20/2=10\\) duplas."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Arranjo",
+       "pódio, cargos, senha: a ordem muda o resultado"
+      ],
+      "b": [
+       "Combinação",
+       "time, comissão, sorteio: só importa quem"
+      ]
+     }
+    },
+    {
+     "s": "Para combinar, primeiro escolha como se a ordem contasse. Depois divida pelas ordens repetidas de cada grupo. Há um atalho: escolher quem entra é o mesmo que escolher quem fica de fora. Quando a pergunta tiver \"pelo menos um\", conte todos os grupos e tire os que não têm nenhum do tipo pedido.",
+     "ex": [
+      "De 6 pessoas, escolher 2: \\(\\frac{6\\cdot 5}{2}=15\\).",
+      "Escolher 4 de 6 também dá 15: é escolher 2 para sair.",
+      "3 meninos e 4 meninas: duplas com pelo menos uma menina.",
+      "Tire as só de meninos: \\(C_{7,2}-C_{3,2}=21-3=18\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "C_{n,p}=\\frac{n!}{p!\\,(n-p)!}",
+      "leg": [
+       "n: total disponível",
+       "p: quantos escolher"
+      ]
+     }
+    },
+    {
+     "s": "Ao multiplicar \\((a+b)\\) várias vezes, em cada parêntese você pega \\(a\\) ou \\(b\\). O número de jeitos de pegar \\(b\\) exatamente \\(k\\) vezes é uma combinação. Por isso os números do <b>triângulo de Pascal</b> aparecem como coeficientes. Cada número é a soma dos dois que estão acima dele. Somando uma linha, dá uma potência de 2.",
+     "ex": [
+      "\\((x+1)^3=x^3+3x^2+3x+1\\).",
+      "Coeficientes: 1, 3, 3, 1, a linha 3.",
+      "Soma: \\(8=2^3\\), o mesmo que colocar \\(x=1\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "n",
+       "Linha",
+       "Soma"
+      ],
+      "lin": [
+       [
+        "0",
+        "1",
+        "1"
+       ],
+       [
+        "1",
+        "1 1",
+        "2"
+       ],
+       [
+        "2",
+        "1 2 1",
+        "4"
+       ],
+       [
+        "3",
+        "1 3 3 1",
+        "8"
+       ],
+       [
+        "4",
+        "1 4 6 4 1",
+        "16"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Loterias usam combinações: marcar mais números numa aposta é apostar em vários jogos ao mesmo tempo. Jogar uma moeda várias vezes e contar caras também é escolher em quais jogadas elas saem. Para números muito pequenos \\(x\\), o binômio dá uma aproximação rápida, \\(1+nx\\), porque as outras parcelas quase somem.",
+     "ex": [
+      "4 moedas: exatamente 2 caras.",
+      "Escolher as 2 jogadas: \\(C_{4,2}=6\\).",
+      "São \\(2^4=16\\) sequências.",
+      "Então 6 das 16 têm 2 caras."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "0 caras",
+        1
+       ],
+       [
+        "1",
+        4
+       ],
+       [
+        "2",
+        6
+       ],
+       [
+        "3",
+        4
+       ],
+       [
+        "4",
+        1
+       ]
+      ],
+      "un": "jeitos"
+     }
+    },
+    {
+     "s": "Antes de calcular, faça o teste da troca. No binômio, escreva o termo geral inteiro, com sinais e números dentro do parêntese elevados. Só depois iguale o expoente que a questão pede. Cuidado: o termo que usa o coeficiente de \\(k\\) é o de número \\(k+1\\), porque a contagem começa do zero.",
+     "ex": [
+      "Coeficiente de \\(x^2\\) em \\((2x+1)^4\\).",
+      "Termo: \\(C_{4,2}(2x)^2\\cdot 1^2\\).",
+      "\\(6\\cdot 4x^2=24x^2\\).",
+      "O coeficiente é 24."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "A ordem importa?",
+       "Escolha a fórmula",
+       "Escreva o termo",
+       "Confira o expoente"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Troque dois escolhidos: mudou, é arranjo.",
+    "\\(A_{n,p}=C_{n,p}\\cdot p!\\).",
+    "\"Pelo menos um\" é o total menos \"nenhum\".",
+    "A linha \\(n\\) de Pascal soma \\(2^n\\)."
+   ]
+  },
+  {
+   "t": "Probabilidade",
+   "frase": "Probabilidade mede a chance de algo acontecer, comparando os casos que interessam com todos os possíveis.",
+   "gancho": "Você ouve que há 70% de chance de chuva ou tenta a sorte num sorteio. Probabilidade é o jeito de medir essa incerteza.",
+   "palavras": [
+    [
+     "espaço amostral",
+     "a lista de todos os resultados possíveis"
+    ],
+    [
+     "evento",
+     "o resultado ou grupo de resultados que interessa"
+    ],
+    [
+     "complemento",
+     "o evento de aquilo não acontecer"
+    ],
+    [
+     "independentes",
+     "eventos em que um não muda a chance do outro"
+    ],
+    [
+     "condicional",
+     "chance calculada sabendo que algo já aconteceu"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa sacola com 10 balas, 3 são de morango. Pegando sem olhar, a chance de morango é 3 em 10. Isso funciona porque cada bala tem a mesma chance. A lista de tudo que pode sair é o <b>espaço amostral</b>. Cuidado: ao somar dois dados, as somas não têm a mesma chance. Conte os pares, não as somas.",
+     "ex": [
+      "Dado comum, sair número par: {2, 4, 6}.",
+      "3 casos favoráveis de 6.",
+      "\\(P=\\frac36=0{,}5\\), ou 50%."
+     ],
+     "v": {
+      "tipo": "barra",
+      "partes": 10,
+      "cheias": 3,
+      "leg": "3 balas de morango em 10"
+     }
+    },
+    {
+     "s": "Calcular a chance de não chover pode ser mais fácil que a de chover: as duas somam 1. Isso é o <b>complemento</b>. Quando a pergunta junta duas coisas com \"ou\", some as chances. Mas quem está nos dois grupos foi contado duas vezes, então tire uma vez. Um desenho com dois círculos ajuda.",
+     "ex": [
+      "3 moedas, pelo menos uma cara.",
+      "Nenhuma cara: \\(\\left(\\frac12\\right)^3=\\frac18\\).",
+      "Pelo menos uma: \\(1-\\frac18=\\frac78\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)",
+      "leg": [
+       "A ou B: pelo menos um dos dois",
+       "A e B: os dois juntos, descontados"
+      ]
+     }
+    },
+    {
+     "s": "Se você já tirou uma bala vermelha e não devolveu, a sacola mudou. A chance seguinte depende do que saiu: é a <b>probabilidade condicional</b>. Moedas não têm memória: cada lançamento é <b>independente</b>. Para repetições independentes, conte em quais vezes o sucesso acontece e multiplique as chances de cada sequência.",
+     "ex": [
+      "Sacola: 3 azuis e 2 verdes, duas sem repor.",
+      "1ª azul: \\(\\frac35\\). Sobram 2 azuis em 4.",
+      "2ª azul: \\(\\frac24\\).",
+      "Ambas: \\(\\frac35\\cdot\\frac24=0{,}3\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Com reposição",
+       "a sacola volta igual: chances repetem"
+      ],
+      "b": [
+       "Sem reposição",
+       "a sacola muda: chances mudam"
+      ]
+     }
+    },
+    {
+     "s": "Um exame pode errar: às vezes acusa doença em quem não tem. Se a doença é rara, há muito mais gente saudável, e os alarmes falsos se acumulam. Por isso um positivo não significa certeza. A melhor forma de enxergar é imaginar mil pessoas e contar quantas caem em cada grupo.",
+     "ex": [
+      "Em 1000 pessoas, 20 doentes e 980 sadias.",
+      "Exame acerta todos os doentes e erra 5% dos sadios: 49.",
+      "Positivos: \\(20+49=69\\).",
+      "Doentes entre eles: \\(20/69\\approx 29\\%\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Grupo",
+       "Pessoas",
+       "Positivos"
+      ],
+      "lin": [
+       [
+        "doentes",
+        "20",
+        "20"
+       ],
+       [
+        "sadios",
+        "980",
+        "49"
+       ],
+       [
+        "total",
+        "1000",
+        "69"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Leia a pergunta duas vezes. Veja se ela diz \"sabendo que\": aí o total diminui para aquele grupo. Se disser \"pelo menos um\", use o complemento. Confira se os casos têm a mesma chance antes de contar. A resposta precisa ficar entre 0 e 1. Com porcentagens em cadeia, monte uma tabela com mil pessoas.",
+     "ex": [
+      "Numa turma de 30, há 18 meninas, 6 delas canhotas.",
+      "Sabendo que é menina, chance de canhota: \\(\\frac{6}{18}=\\frac13\\).",
+      "O total passa a ser 18, não 30."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Liste os casos",
+       "Há condição?",
+       "Conte favoráveis",
+       "Confira entre 0 e 1"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Favoráveis sobre possíveis, se todos têm a mesma chance.",
+    "\"Pelo menos um\" é 1 menos \"nenhum\".",
+    "Ao somar \"ou\", desconte o que contou duas vezes.",
+    "Sem reposição, a segunda chance muda."
+   ]
+  },
+  {
+   "t": "Estatística básica: médias, mediana, moda, desvio padrão e gráficos",
+   "frase": "A estatística resume muitos dados em um valor central e uma medida de quanto eles se espalham.",
+   "gancho": "Você compara suas notas do ano ou o tempo de tela da semana. Em vez de olhar tudo, resume em poucos números.",
+   "palavras": [
+    [
+     "média",
+     "soma dos valores dividida por quantos são"
+    ],
+    [
+     "mediana",
+     "valor do meio da lista em ordem"
+    ],
+    [
+     "moda",
+     "valor que mais se repete"
+    ],
+    [
+     "desvio padrão",
+     "quanto os valores costumam se afastar da média"
+    ],
+    [
+     "frequência",
+     "quantas vezes um valor aparece"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Duas turmas podem ter média 5: numa todos tiraram 5, na outra uns tiraram 2 e outros 8. Só a média esconde a diferença. Precisamos de um número para o <b>centro</b> e outro para o <b>espalhamento</b>. Antes, organize: conte quantas vezes cada valor aparece. Quando se estuda só uma parte do grupo, ela se chama amostra.",
+     "ex": [
+      "Notas: 6, 8, 6, 10, 8, 6.",
+      "O 6 aparece 3 vezes, o 8 duas, o 10 uma.",
+      "Total: \\(3+2+1=6\\) notas."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Nota",
+       "Frequência"
+      ],
+      "lin": [
+       [
+        "6",
+        "3"
+       ],
+       [
+        "8",
+        "2"
+       ],
+       [
+        "10",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Para dividir igualmente a mesada de um grupo, você usa a <b>média</b>. Para saber quem está no meio da fila por altura, usa a <b>mediana</b>. O sabor mais pedido é a <b>moda</b>. Um valor enorme puxa a média para cima, mas quase não mexe na mediana. Provas com pesos usam média ponderada.",
+     "ex": [
+      "Dados: 3, 5, 5, 7, 10.",
+      "Média: \\(30/5=6\\).",
+      "Mediana: o 3º valor, 5. Moda: 5.",
+      "Notas 8 (peso 1) e 6 (peso 3): \\(\\frac{8+18}{4}=6{,}5\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "média",
+        6
+       ],
+       [
+        "mediana",
+        5
+       ],
+       [
+        "moda",
+        5
+       ]
+      ],
+      "un": "valor"
+     }
+    },
+    {
+     "s": "Imagine flechas em um alvo: juntas ou espalhadas. Para medir isso, veja a distância de cada valor até a média. Essas distâncias, ao quadrado, são somadas e divididas pela quantidade: é a <b>variância</b>. A raiz dela é o <b>desvio padrão</b>, na mesma unidade dos dados. Somar o mesmo número a todos não muda o espalhamento.",
+     "ex": [
+      "Dados 2, 4, 6, com média 4.",
+      "Desvios: \\(-2\\), 0, 2. Quadrados: 4, 0, 4.",
+      "Variância: \\(8/3\\approx 2{,}67\\).",
+      "Desvio padrão: \\(\\sqrt{8/3}\\approx 1{,}63\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Turma 5, 5, 5",
+       "desvio zero: todos iguais"
+      ],
+      "b": [
+       "Turma 2, 5, 8",
+       "desvio grande: notas espalhadas"
+      ]
+     }
+    },
+    {
+     "s": "Gráfico de barras compara categorias. Linha mostra mudança no tempo. Pizza mostra partes de um todo, com ângulo proporcional à parte. Atenção ao eixo que não começa no zero: ele faz uma diferença pequena parecer enorme. Num laboratório, repetir a medida e informar a média com o espalhamento dá mais confiança.",
+     "ex": [
+      "Pizza: 25% das pessoas escolhem suco.",
+      "Ângulo: \\(360\\cdot 0{,}25=90^\\circ\\).",
+      "Barras 98 e 102 num eixo de 95 a 105 parecem muito diferentes."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Gráfico",
+       "Serve para"
+      ],
+      "lin": [
+       [
+        "barras",
+        "comparar categorias"
+       ],
+       [
+        "linha",
+        "ver evolução"
+       ],
+       [
+        "setores",
+        "partes do todo"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Na prova, primeiro veja o que foi pedido: média, mediana ou moda. Ordene a lista antes de procurar o meio. Em tabelas, escreva a contagem acumulada. A moda é o valor, não a quantidade de vezes. Para grupos de tamanhos diferentes, use pesos. No fim, a média precisa ficar entre o menor e o maior valor.",
+     "ex": [
+      "10 alunos com média 6 e 30 com média 8.",
+      "\\(\\frac{10\\cdot 6+30\\cdot 8}{40}=\\frac{300}{40}=7{,}5\\).",
+      "A média simples, 7, estaria errada."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Leia o pedido",
+       "Ordene os dados",
+       "Calcule",
+       "Veja se faz sentido"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Ordene antes de achar a mediana.",
+    "Um valor extremo puxa a média, quase não a mediana.",
+    "Desvio padrão pequeno: dados parecidos.",
+    "Confira título, eixos e escala do gráfico."
+   ]
+  },
+  {
+   "t": "Matemática financeira: porcentagem, juros simples e compostos",
+   "frase": "Aumentos e descontos são multiplicações, e juros compostos crescem cada vez mais rápido.",
+   "gancho": "Você vê um desconto na loja ou um dinheiro rendendo no banco. Entender porcentagem evita pagar caro e fazer mau negócio.",
+   "palavras": [
+    [
+     "porcentagem",
+     "parte de cada cem"
+    ],
+    [
+     "fator",
+     "número que multiplica o valor para aplicar um aumento ou desconto"
+    ],
+    [
+     "juros",
+     "aluguel pago pelo uso de um dinheiro"
+    ],
+    [
+     "montante",
+     "valor inicial mais os juros"
+    ],
+    [
+     "inflação",
+     "aumento geral dos preços"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Cem reais com 10% de desconto viram 90: você pagou 90 de cada 100. Isso é multiplicar por 0{,}90. Aumento de 10% é multiplicar por 1{,}10. Esse número é o <b>fator</b>. Dois descontos seguidos não se somam, porque o segundo vale sobre o preço já reduzido. Para achar a variação, divida o novo pelo antigo.",
+     "ex": [
+      "15% de 200: \\(0{,}15\\cdot 200=30\\). Preço com desconto: 170.",
+      "Sobe 10% e depois cai 10%: \\(1{,}1\\cdot 0{,}9=0{,}99\\).",
+      "O preço final é 1% menor."
+     ],
+     "v": {
+      "tipo": "barra",
+      "partes": 20,
+      "cheias": 17,
+      "leg": "15% de desconto: pago 85 de 100"
+     }
+    },
+    {
+     "s": "Quando alguém empresta dinheiro, cobra por isso: os <b>juros</b>. Nos juros simples, a cobrança é sempre sobre o valor inicial. Então cada mês acrescenta a mesma quantia. O dinheiro inicial é o capital, e o total no fim é o montante. A taxa e o tempo precisam estar na mesma unidade, como meses.",
+     "ex": [
+      "1000 reais a 2% ao mês, por 3 meses.",
+      "Juros: \\(1000\\cdot 0{,}02\\cdot 3=60\\).",
+      "Montante: \\(1000+60=1060\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Mês",
+       "Montante simples"
+      ],
+      "lin": [
+       [
+        "0",
+        "1000"
+       ],
+       [
+        "1",
+        "1020"
+       ],
+       [
+        "2",
+        "1040"
+       ],
+       [
+        "3",
+        "1060"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Nos <b>juros compostos</b>, o juro de um mês entra no bolo e também rende no mês seguinte. É como uma bola de neve: quanto maior, mais cresce. Por isso multiplicamos pelo mesmo fator a cada período. Uma taxa mensal não vira anual só multiplicando por 12: é preciso elevar o fator à décima segunda potência.",
+     "ex": [
+      "1000 reais a 2% ao mês, por 3 meses.",
+      "\\(1000\\cdot 1{,}02^3\\approx 1061{,}21\\).",
+      "No simples seria 1060: a diferença vem dos juros sobre juros."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "M=C(1+i)^t",
+      "leg": [
+       "M: montante",
+       "C: capital inicial",
+       "i: taxa por período",
+       "t: períodos"
+      ]
+     }
+    },
+    {
+     "s": "Se os preços sobem mais que o salário, você compra menos. Para ver o ganho de verdade, divida o fator do salário pelo fator da inflação. A mesma conta de juros descreve populações que crescem e substâncias que diminuem. E dinheiro de amanhã vale menos hoje: divide-se o valor futuro pelo fator.",
+     "ex": [
+      "Salário sobe 10% e preços 5%.",
+      "Ganho real: \\(\\frac{1{,}10}{1{,}05}\\approx 1{,}0476\\).",
+      "Você ganha cerca de 4{,}76% de poder de compra, não 5%."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Inflação maior",
+       "o poder de compra cai"
+      ],
+      "b": [
+       "Salário maior",
+       "o poder de compra sobe"
+      ]
+     }
+    },
+    {
+     "s": "Na prova, troque cada porcentagem por um fator antes de qualquer conta. Veja se os juros são simples ou compostos. Se o texto diz que os juros entram no saldo, são compostos. Converta a taxa para a mesma unidade do tempo. Use as potências que o enunciado oferece e, no fim, volte para porcentagem.",
+     "ex": [
+      "Preço cai 20% e depois sobe 25%.",
+      "Fatores: \\(0{,}8\\cdot 1{,}25=1\\).",
+      "Variação final: zero."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Vire fator",
+       "Simples ou composto?",
+       "Iguale as unidades",
+       "Calcule e interprete"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Aumentar 15% é multiplicar por 1{,}15.",
+    "Variações seguidas multiplicam, não somam.",
+    "Juros simples formam PA; compostos, PG.",
+    "Taxa e tempo na mesma unidade."
+   ]
+  },
+  {
+   "t": "Indução matemática, somatórios e recorrências",
+   "frase": "A indução prova que uma regra vale para todos os naturais, como dominós caindo em fila.",
+   "gancho": "Você alinha dominós e derruba o primeiro. Se cada um empurra o próximo, todos caem. A matemática usa essa mesma ideia.",
+   "palavras": [
+    [
+     "indução",
+     "prova em dois passos, o começo e a passagem de um caso ao seguinte"
+    ],
+    [
+     "base",
+     "o primeiro caso, verificado diretamente"
+    ],
+    [
+     "hipótese",
+     "supor que a regra vale para um número qualquer"
+    ],
+    [
+     "somatório",
+     "jeito curto de escrever uma soma longa"
+    ],
+    [
+     "recorrência",
+     "regra que define cada termo pelos anteriores"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Imagine uma fila de dominós sem fim. Para todos caírem, o primeiro precisa cair e cada um precisa derrubar o seguinte. Na matemática é igual. Verifique o primeiro caso, a <b>base</b>. Depois mostre que, se vale para um número, vale para o próximo. Testar muitos casos não basta, porque um padrão pode falhar lá na frente.",
+     "ex": [
+      "A conta \\(n^2-n+11\\) dá número primo para \\(n\\) de 1 a 10.",
+      "Com \\(n=11\\) ela dá \\(121=11\\cdot 11\\), que não é primo.",
+      "Dez testes certos não provaram a regra."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Verifique o primeiro",
+       "Suponha um caso k",
+       "Prove o caso k+1",
+       "Conclua para todos"
+      ]
+     }
+    },
+    {
+     "s": "Numa escada, se você pisa no primeiro degrau e sempre consegue ir ao próximo, chega a qualquer um. O segredo do passo é escrever o caso \\(k+1\\) e encontrar dentro dele o caso \\(k\\), que você já supôs verdadeiro. A base é obrigatória: sem ela, o passo sozinho não prova nada.",
+     "ex": [
+      "Soma dos pares: \\(2+4+\\dots+2n=n(n+1)\\).",
+      "Base: \\(n=1\\) dá \\(2=1\\cdot 2\\).",
+      "Passo: \\(k(k+1)+2(k+1)=(k+1)(k+2)\\).",
+      "É a regra para \\(k+1\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Base",
+       "mostra que o primeiro dominó cai"
+      ],
+      "b": [
+       "Passo",
+       "mostra que cada um derruba o próximo"
+      ]
+     }
+    },
+    {
+     "s": "Escrever uma soma enorme cansa. O símbolo \\(\\Sigma\\) diz: some os termos, um para cada valor do contador. Há somas famosas com fórmula pronta, como a dos primeiros naturais. Em outras, cada parcela cancela a vizinha, como peças que se desfazem. Cuidado: a soma de produtos não é o produto das somas.",
+     "ex": [
+      "\\(\\sum_{k=1}^{5}k=1+2+3+4+5=15\\).",
+      "Quadrados até 4: \\(1+4+9+16=30\\).",
+      "Pela fórmula: \\(\\frac{4\\cdot 5\\cdot 9}{6}=30\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Soma",
+       "Fórmula"
+      ],
+      "lin": [
+       [
+        "naturais",
+        "n(n+1)/2"
+       ],
+       [
+        "quadrados",
+        "n(n+1)(2n+1)/6"
+       ],
+       [
+        "cubos",
+        "quadrado da soma dos naturais"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Numa <b>recorrência</b>, cada termo vem dos anteriores, como num jogo em que cada jogada depende da última. Na Torre de Hanói, mover os discos pede repetir o movimento menor duas vezes. Em Fibonacci, soma-se os dois últimos. Ao tomar remédio em horários fixos, a quantidade no corpo também segue uma regra assim, até quase parar de subir.",
+     "ex": [
+      "Hanói com 3 discos: \\(H_1=1\\), \\(H_2=2\\cdot 1+1=3\\).",
+      "\\(H_3=2\\cdot 3+1=7\\).",
+      "Confira: \\(2^3-1=7\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "1 disco",
+        1
+       ],
+       [
+        "2",
+        3
+       ],
+       [
+        "3",
+        7
+       ],
+       [
+        "4",
+        15
+       ]
+      ],
+      "un": "movimentos"
+     }
+    },
+    {
+     "s": "Na prova, escreva três etiquetas: base, hipótese e passo. No passo, marque onde usou a hipótese. Nunca comece supondo o que quer provar. Em somatórios, teste a fórmula com 1 e 2 antes de usar. Conte as parcelas: de um número até outro, some 1 à diferença.",
+     "ex": [
+      "Soma \\(2k\\) de 1 até 4.",
+      "Parcelas: 2, 4, 6, 8, total 20.",
+      "Pela fórmula \\(2\\cdot\\frac{4\\cdot 5}{2}=20\\).",
+      "As duas contas batem."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Base",
+       "Hipótese",
+       "Passo",
+       "Conclusão"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Indução precisa da base e do passo.",
+    "Testar alguns casos não prova nada.",
+    "\\(1+2+\\dots+n=\\frac{n(n+1)}{2}\\).",
+    "Recorrência calcula o próximo a partir dos anteriores."
+   ]
+  },
+  {
+   "t": "Probabilidade condicional, teorema de Bayes e distribuição binomial",
+   "frase": "Uma informação nova muda o grupo que você observa, e isso muda as chances.",
+   "gancho": "Um filtro marca um e-mail como spam ou um exame dá positivo. Saber o quanto acreditar no alerta é o que esta aula ensina.",
+   "palavras": [
+    [
+     "condicional",
+     "chance de algo sabendo que outra coisa aconteceu"
+    ],
+    [
+     "árvore",
+     "desenho com ramos para cada etapa do sorteio"
+    ],
+    [
+     "Bayes",
+     "regra para achar a causa a partir do efeito observado"
+    ],
+    [
+     "binomial",
+     "contagem de sucessos em tentativas iguais e independentes"
+    ],
+    [
+     "valor esperado",
+     "média de sucessos em muitas repetições"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Se você sorteia alguém da escola, há uma chance de ser do 6º ano. Ao saber que a pessoa é baixinha, essa chance muda. Você passou a olhar só para os baixinhos. Numa tabela, a condição escolhe a linha ou a coluna que vira o total. Independentes são as coisas em que essa informação não altera nada.",
+     "ex": [
+      "Há 40 alunos: 15 usam óculos, sendo 9 meninas, e há 20 meninas.",
+      "Dentre as meninas: \\(\\frac{9}{20}=45\\%\\).",
+      "Dentre os de óculos, ser menina: \\(\\frac{9}{15}=60\\%\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Grupo",
+       "Óculos",
+       "Sem",
+       "Total"
+      ],
+      "lin": [
+       [
+        "meninas",
+        "9",
+        "11",
+        "20"
+       ],
+       [
+        "meninos",
+        "6",
+        "14",
+        "20"
+       ],
+       [
+        "total",
+        "15",
+        "25",
+        "40"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Desenhe os caminhos como galhos de árvore. Cada galho tem sua chance. Ao seguir um caminho até o fim, multiplique. Se vários caminhos levam ao mesmo final, some. Assim a chance total vira uma média com pesos: quem produz mais peças conta mais. Não faça média simples das porcentagens.",
+     "ex": [
+      "Máquina A faz 60% das peças, com 1% de defeito.",
+      "B faz 40%, com 5% de defeito.",
+      "Defeito: \\(0{,}6\\cdot 0{,}01+0{,}4\\cdot 0{,}05=0{,}026\\), ou 2{,}6%."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Máquina",
+       "Peças",
+       "Defeito",
+       "Caminho"
+      ],
+      "lin": [
+       [
+        "A",
+        "60%",
+        "1%",
+        "0,6%"
+       ],
+       [
+        "B",
+        "40%",
+        "5%",
+        "2,0%"
+       ],
+       [
+        "total",
+        "100%",
+        "",
+        "2,6%"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Achou uma peça com defeito. De qual máquina ela veio? Agora você olha do fim para o começo. Divida o caminho daquela máquina pelo total de todos os caminhos que terminam em defeito. Isso é o <b>teorema de Bayes</b>. Um segundo exame positivo usa o primeiro resultado como ponto de partida e aumenta a confiança.",
+     "ex": [
+      "Usando os caminhos anteriores: defeito total 2{,}6%.",
+      "Veio de B: \\(\\frac{2{,}0}{2{,}6}\\approx 77\\%\\).",
+      "Veio de A: \\(\\frac{0{,}6}{2{,}6}\\approx 23\\%\\)."
+     ],
+     "v": {
+      "tipo": "barra",
+      "partes": 13,
+      "cheias": 10,
+      "leg": "10 em cada 13 peças defeituosas vêm de B"
+     }
+    },
+    {
+     "s": "Arremesse várias vezes a mesma bola, sempre com a mesma chance de acertar e sem um lance influir no outro. Contar acertos segue a distribuição <b>binomial</b>. A média de acertos esperada é o número de tentativas vezes a chance. O desvio padrão diz o quanto o resultado costuma fugir disso. Sorteio sem devolver não se encaixa.",
+     "ex": [
+      "3 moedas, exatamente 2 caras.",
+      "Escolhas: 3. Cada sequência: \\(0{,}5^3=0{,}125\\).",
+      "\\(3\\cdot 0{,}125=0{,}375\\).",
+      "Em 4 moedas, espera-se \\(4\\cdot 0{,}5=2\\) caras."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "0 caras",
+        12.5
+       ],
+       [
+        "1",
+        37.5
+       ],
+       [
+        "2",
+        37.5
+       ],
+       [
+        "3",
+        12.5
+       ]
+      ],
+      "un": "chance %"
+     }
+    },
+    {
+     "s": "Na prova, procure as palavras \"sabendo que\", \"dentre\" ou \"dado que\": elas indicam o novo total. Imagine mil pessoas e preencha uma árvore ou tabela. Responda o que foi perguntado, sem inverter causa e efeito. Antes de usar a binomial, confira se as tentativas são independentes e se a chance não muda.",
+     "ex": [
+      "Em 2000 e-mails, 20 são golpe e o filtro pega 18.",
+      "Ele marca por engano 5% dos 1980 bons: 99.",
+      "Marcados: \\(18+99=117\\).",
+      "Ser golpe, sabendo que foi marcado: \\(\\frac{18}{117}\\approx 15\\%\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache a condição",
+       "Monte a árvore",
+       "Some os caminhos",
+       "Divida pelo total"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Condicionar é trocar o total pelo grupo conhecido.",
+    "Multiplique no caminho e some entre caminhos.",
+    "Uma causa rara continua rara mesmo com alerta.",
+    "Na binomial, espera-se \\(n\\cdot p\\) sucessos."
+   ]
+  },
+  {
+   "t": "Leitura de gráficos e tabelas, média ponderada e análise de dados",
+   "frase": "Ler um gráfico é transformar o desenho em números, conferir a escala e só depois calcular.",
+   "gancho": "Você vê o tempo de tela em barras no celular ou o consumo na conta de luz. Ler bem evita conclusões erradas.",
+   "palavras": [
+    [
+     "escala",
+     "quanto cada divisão do eixo representa"
+    ],
+    [
+     "variação percentual",
+     "quanto mudou em relação ao valor inicial"
+    ],
+    [
+     "classe",
+     "faixa de valores, como de 0 a 10"
+    ],
+    [
+     "quartis",
+     "três cortes que dividem os dados em quatro partes"
+    ],
+    [
+     "boxplot",
+     "desenho em caixa com mínimo, quartis e máximo"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um gráfico é um desenho que guarda números. Antes de olhar a pergunta, leia o título: do que se trata. Depois veja cada eixo e sua unidade: pessoas, reais, porcentagem. Veja de quanto em quanto anda a escala e o que cada cor significa. O gráfico mostra o que foi medido, não explica o porquê.",
+     "ex": [
+      "Eixo em \"mil visitantes\", barra de março na altura 40.",
+      "São 40 mil pessoas, não 40.",
+      "Abril em 50: foram 10 mil a mais."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Título",
+       "Eixos e unidades",
+       "Escala",
+       "Legenda"
+      ]
+     }
+    },
+    {
+     "s": "Barras comparam categorias separadas. Linhas mostram o que muda no tempo: trecho mais inclinado é mudança mais rápida. A pizza mostra partes de um total, e a porcentagem vezes o total dá a quantidade. O histograma junta barras de faixas vizinhas. Fatias de pizzas com totais diferentes não podem ser comparadas só pela porcentagem.",
+     "ex": [
+      "30% de 200 alunos: 60.",
+      "20% de 500 alunos: 100.",
+      "A fatia menor representa mais gente."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Gráfico",
+       "O que mostra"
+      ],
+      "lin": [
+       [
+        "barras",
+        "categorias"
+       ],
+       [
+        "linhas",
+        "evolução no tempo"
+       ],
+       [
+        "setores",
+        "partes de um todo"
+       ],
+       [
+        "histograma",
+        "faixas numéricas"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Se o eixo vertical começa perto dos valores, uma diferença pequena parece gigante. Compare os números, não o tamanho das barras. A <b>variação percentual</b> compara a mudança com o valor inicial. Quando os valores já são porcentagens, a diferença direta se chama pontos percentuais. Aumentos e quedas seguidos se multiplicam.",
+     "ex": [
+      "De 50 para 60: \\(\\frac{10}{50}=20\\%\\) de aumento.",
+      "De 30% para 45%: 15 pontos percentuais.",
+      "Em termos relativos: \\(\\frac{15}{30}=50\\%\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Loja A",
+        80
+       ],
+       [
+        "Loja B",
+        92
+       ]
+      ],
+      "un": "R$ mil"
+     }
+    },
+    {
+     "s": "Numa tabela, cada valor vem com quantas vezes apareceu. A média usa essas quantidades como peso. A coluna acumulada vai somando e responde perguntas de \"no máximo\". Quando os dados vêm em faixas, não sabemos cada valor. Então usamos o meio da faixa como representante, e a média vira uma estimativa.",
+     "ex": [
+      "Livros lidos: 0 (1 aluno), 1 (3), 2 (4), 3 (2).",
+      "Média: \\(\\frac{3+8+6}{10}=1{,}7\\).",
+      "Faixas 0 a 10 (6 pessoas) e 10 a 20 (4): \\(\\frac{6\\cdot 5+4\\cdot 15}{10}=9\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Livros",
+       "Alunos",
+       "Acumulado"
+      ],
+      "lin": [
+       [
+        "0",
+        "1",
+        "1"
+       ],
+       [
+        "1",
+        "3",
+        "4"
+       ],
+       [
+        "2",
+        "4",
+        "8"
+       ],
+       [
+        "3",
+        "2",
+        "10"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Alinhe os dados em ordem e corte em quatro partes iguais. Os cortes são os <b>quartis</b>, e o do meio é a mediana. O <b>boxplot</b> desenha uma caixa entre o primeiro e o terceiro corte, com um risco na mediana e linhas até os extremos. Trecho comprido significa dados espalhados, não mais dados.",
+     "ex": [
+      "Dados: 1, 3, 5, 7, 9, 11, 13, 15.",
+      "Mediana: \\(\\frac{7+9}{2}=8\\).",
+      "\\(Q_1=\\frac{3+5}{2}=4\\) e \\(Q_3=\\frac{11+13}{2}=12\\).",
+      "Largura da caixa: \\(12-4=8\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Medida",
+       "Valor"
+      ],
+      "lin": [
+       [
+        "mínimo",
+        "1"
+       ],
+       [
+        "Q1",
+        "4"
+       ],
+       [
+        "mediana",
+        "8"
+       ],
+       [
+        "Q3",
+        "12"
+       ],
+       [
+        "máximo",
+        "15"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Antes de calcular, escreva ao lado do gráfico os números lidos, com a unidade. Depois veja o que foi pedido: diferença simples ou percentual. Desconfie de eixo cortado e de tempos com intervalos desiguais. Escolha só a conclusão que o gráfico sustenta. Causas e previsões não aparecem nos dados.",
+     "ex": [
+      "Seguidores: janeiro 400, fevereiro 500.",
+      "Aumento absoluto: 100.",
+      "Percentual: \\(\\frac{100}{400}=25\\%\\).",
+      "Não dá para dizer o motivo do aumento."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Leia o gráfico",
+       "Anote os números",
+       "Calcule o pedido",
+       "Teste a conclusão"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Leia título, eixos, unidades e escala primeiro.",
+    "Variação percentual usa sempre o valor inicial.",
+    "Em faixas, use o ponto médio.",
+    "Cada trecho do boxplot tem cerca de 25% dos dados."
+   ]
+  }
+ ]
+}

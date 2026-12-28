@@ -382,6 +382,9 @@
     return '<path class="' + cl + '" d="M' + x1 + " " + y1 + "L" + x2 + " " + y2 + "M" + p(.45) + "L" + x2 + " " + y2 + "L" + p(-.45) + '"/>';
   }
   var CAPA = {
+    "medidas-figuras-e-espaco": function () { var s = '<path class="k2" d="M36 74H212V96H36z"/>'; for (var k = 1; k < 16; k++) s += '<path class="k1" d="M' + (36 + k * 11) + " 74V" + (k % 5 ? 80 : 86) + '"/>'; return s + '<path class="k1" d="M96 30H150V62H96z"/><circle class="k3" cx="150" cy="30" r="3.4"/>'; },
+    "dados-graficos-e-chance": function () { return '<path class="k1" d="M40 96H212"/>' + [34, 52, 26, 60, 44].map(function (h, i) { return '<path class="' + (i === 3 ? "k5r" : "k1") + '" d="M' + (52 + i * 32) + " 96V" + (96 - h) + "h18V96" + '"/>'; }).join(""); },
+    "terra-ceu-e-maquinas": function () { return '<circle class="k2" cx="126" cy="62" r="26"/><path class="k1" d="M100 62H152M126 36c-11 14-11 38 0 52M126 36c11 14 11 38 0 52"/><path class="k1" d="M60 84a74 40 0 0 1 132 -44"/><circle class="k3" cx="192" cy="40" r="6"/><circle class="k4" cx="58" cy="34" r="1.6"/><circle class="k4" cx="212" cy="86" r="1.6"/>'; },
     // 17/12 (V16): capas das disciplinas da Escola
     "numeros-naturais-e-as-quatro-operacoes": function () { return '<text class="kt" x="44" y="72">3</text><text class="kt" x="84" y="72">×</text><text class="kt" x="122" y="72">4</text><text class="kt" x="160" y="72">=</text><text class="kt k3t" x="192" y="72">12</text>' + '<path class="k1" d="M40 88H220"/>'; },
     "multiplos-divisores-e-numeros-primos": function () { var s = "", pr = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]; for (var n = 1; n <= 30; n++) { var x = 36 + ((n - 1) % 10) * 19, y = 34 + Math.floor((n - 1) / 10) * 26; s += pr.indexOf(n) >= 0 ? '<circle class="k3" cx="' + x + '" cy="' + y + '" r="3.4"/>' : '<circle class="k4" cx="' + x + '" cy="' + y + '" r="1.1"/>'; } return s; },
@@ -494,10 +497,10 @@
   // ---------- 28/12 (V78): ANO ESCOLAR. Cada aula da Educação Básica tem um ano (6 a 9 = Fundamental, 10 a 12 = 1º a 3º do Médio), pela BNCC no
   // Fundamental e pela ordem usual das escolas no Médio. Depois do 3º ano não há ano: só a área (matematica, fisica, observacao).
   // ANO_MOD = ano do módulo; ANO_EX = aulas que fogem do ano do módulo (chave estável curso-id).
-  var ANO_MOD = { "numeros-naturais-e-as-quatro-operacoes": 6, "multiplos-divisores-e-numeros-primos": 6, "fracoes-e-numeros-decimais": 6, "numeros-inteiros-razao-e-proporcao": 7, "algebra-expressoes-e-equacoes": 7, "geometria-do-ensino-fundamental": 7, "potencias-raizes-e-equacao-do-2o-grau": 9, "ciencias-primeiros-passos-na-fisica": 9,
+  var ANO_MOD = { "numeros-naturais-e-as-quatro-operacoes": 6, "multiplos-divisores-e-numeros-primos": 6, "fracoes-e-numeros-decimais": 6, "numeros-inteiros-razao-e-proporcao": 7, "algebra-expressoes-e-equacoes": 7, "geometria-do-ensino-fundamental": 7, "potencias-raizes-e-equacao-do-2o-grau": 9, "ciencias-primeiros-passos-na-fisica": 9, "medidas-figuras-e-espaco": 6, "dados-graficos-e-chance": 6, "terra-ceu-e-maquinas": 8,
     "funcoes": 10, "exponencial-e-logaritmo": 10, "trigonometria": 11, "geometria-plana-e-espacial": 11, "matrizes-determinantes-e-sistemas-lineares": 11, "combinatoria-probabilidade-e-sequencias": 11, "geometria-analitica": 12, "numeros-complexos-e-polinomios": 12,
     "cinematica": 10, "dinamica-as-leis-de-newton": 10, "energia-e-quantidade-de-movimento": 10, "estatica-e-hidrostatica": 10, "termologia": 11, "optica-e-ondas": 11, "eletricidade-e-magnetismo": 12, "fisica-moderna-no-ensino-medio": 12, "fundamentos-de-fisica": 12 };
-  var ANO_EX = {}; [[6, "matematica-131"], [7, "matematica-110 matematica-111 matematica-115 fisica-105"], [8, "matematica-127 matematica-128 matematica-129 matematica-196 matematica-133 matematica-134 matematica-136 fisica-104 fisica-107"], [9, "matematica-135"],
+  var ANO_EX = {}; [[6, "matematica-131 fisica-174"], [7, "matematica-110 matematica-111 matematica-115 fisica-105 matematica-204 matematica-205 matematica-210 matematica-211 fisica-175"], [8, "matematica-206 matematica-212 matematica-127 matematica-128 matematica-129 matematica-196 matematica-133 matematica-134 matematica-136 fisica-104 fisica-107"], [9, "matematica-135 matematica-207 matematica-208 matematica-213 fisica-178"],
     [10, "matematica-154 matematica-155 matematica-9 matematica-10 matematica-11 matematica-198 matematica-15"], [12, "matematica-77 matematica-78 matematica-79 matematica-80 matematica-19 matematica-20 matematica-200"]].forEach(function (x) { x[1].split(" ").forEach(function (k) { ANO_EX[k] = x[0]; }); });
   var ANOS = [
     { y: 6, n: "6º", t: "6º ano", l: "6º ano", e: "Ensino Fundamental", f: "Domina as quatro operações, divide quantidades em frações e decimais e reconhece figuras pelos lados e pelos ângulos." },
@@ -648,6 +651,9 @@
   }
   // 19/12 (V22): ícones minimalistas por disciplina — traço fino na cor do texto + um detalhe roxo (k = traço roxo, f = preenchimento roxo)
   var ICD = {
+    "medidas-figuras-e-espaco": '<path d="M8 32L32 8l8 8-24 24zM14 26l4 4M20 20l4 4M26 14l4 4"/><circle class="f" cx="35" cy="35" r="3"/>',
+    "dados-graficos-e-chance": '<path d="M8 40h32M13 40V28M23 40V18M33 40V24"/><path class="k" d="M11 18l11-8 13 6"/><circle class="f" cx="22" cy="10" r="2.4"/>',
+    "terra-ceu-e-maquinas": '<circle cx="24" cy="26" r="11"/><path d="M13 26h22M24 15c-5 6-5 16 0 22M24 15c5 6 5 16 0 22"/><path class="k" d="M8 14a22 22 0 0 1 32 0"/><circle class="f" cx="40" cy="14" r="2.6"/>',
     "numeros-naturais-e-as-quatro-operacoes": '<path d="M15 9v12M9 15h12M27 15h12M10 29l10 10M20 29L10 39"/><path class="k" d="M27 34h12"/><circle class="f" cx="33" cy="28.5" r="1.6"/><circle class="f" cx="33" cy="39.5" r="1.6"/>',
     "multiplos-divisores-e-numeros-primos": '<circle cx="12" cy="12" r="2"/><circle cx="36" cy="12" r="2"/><circle cx="12" cy="24" r="2"/><circle cx="36" cy="36" r="2"/><circle cx="24" cy="36" r="2"/><circle class="f" cx="24" cy="12" r="2.6"/><circle class="f" cx="24" cy="24" r="2.6"/><circle class="f" cx="36" cy="24" r="2.6"/><circle class="f" cx="12" cy="36" r="2.6"/>',
     "fracoes-e-numeros-decimais": '<circle cx="24" cy="24" r="15"/><path d="M24 9v30M9 24h15"/><path class="fk" d="M24 24V9a15 15 0 0 1 15 15z"/>',
@@ -1137,10 +1143,10 @@
   var TRILHAS = [
     { id: "fundamental", t: "Ensino Fundamental", s: "6º ao 9º ano", d: "Do zero à equação do 2º grau: as quatro operações, frações, números inteiros, álgebra, geometria e os primeiros passos na física.", fases: [
       ["6º ano", "A base de tudo: contas e divisibilidade.", ["numeros-naturais-e-as-quatro-operacoes", "multiplos-divisores-e-numeros-primos"]],
-      ["6º e 7º ano", "Partes de um inteiro e as primeiras figuras.", ["fracoes-e-numeros-decimais", "geometria-do-ensino-fundamental"]],
-      ["7º ano", "Números negativos, razão e porcentagem.", ["numeros-inteiros-razao-e-proporcao"]],
+      ["6º e 7º ano", "Partes de um inteiro, figuras e medidas.", ["fracoes-e-numeros-decimais", "geometria-do-ensino-fundamental", "medidas-figuras-e-espaco"]],
+      ["7º ano", "Números negativos, porcentagem e leitura de dados.", ["numeros-inteiros-razao-e-proporcao", "dados-graficos-e-chance"]],
       ["7º e 8º ano", "Letras no lugar de números.", ["algebra-expressoes-e-equacoes"]],
-      ["8º e 9º ano", "Potências, Bhaskara e a física do dia a dia.", ["potencias-raizes-e-equacao-do-2o-grau", "ciencias-primeiros-passos-na-fisica"]]] },
+      ["8º e 9º ano", "Potências, Bhaskara e a física do dia a dia.", ["potencias-raizes-e-equacao-do-2o-grau", "terra-ceu-e-maquinas", "ciencias-primeiros-passos-na-fisica"]]] },
     { id: "medio", t: "Ensino Médio e ENEM", s: "1º ao 3º ano", d: "Toda a matemática e a física do Ensino Médio, na ordem da escola, com questões no estilo ENEM e vestibular.", fases: [
       ["1º ano do Médio", "Funções e mecânica.", ["funcoes", "exponencial-e-logaritmo", "cinematica", "dinamica-as-leis-de-newton", "energia-e-quantidade-de-movimento", "estatica-e-hidrostatica"]],
       ["2º ano do Médio", "Trigonometria, geometria, calor e ondas.", ["trigonometria", "geometria-plana-e-espacial", "matrizes-determinantes-e-sistemas-lineares", "combinatoria-probabilidade-e-sequencias", "termologia", "optica-e-ondas"]],
@@ -1602,14 +1608,15 @@
   }
 
   // 19/12 (V20): a aula vira um caminho em passos (Teoria → Fórmulas → Exemplos → Exercícios → Teste), um de cada vez
-  var PASSOS = [["missao", "Missão", "Um desafio para começar e o seu palpite. No fim da aula você descobre se acertou."], ["teoria", "Teoria", "Leia com calma. As figuras e o laboratório mostram a ideia acontecendo."], ["brinque", "Brinque", "Mexa, arraste e teste: cada missão mostra a ideia da aula acontecendo."], ["formulas", "Fórmulas", "O resumo do que usar e as pegadinhas que mais derrubam."], ["exemplos", "Exemplos", "Tente resolver no papel antes de abrir a resolução."], ["exercicios", "Exercícios", "Resolva no papel, digite o resultado e aperte Conferir. São duas tentativas antes de mostrar o gabarito."], ["teste", "Teste rápido", "Múltipla escolha com correção na hora. Feche aqui e conclua a aula."]];
+  var PASSOS = [["missao", "Missão", "Um desafio para começar e o seu palpite. No fim da aula você descobre se acertou."], ["slides", "Slides", "A aula inteira em slides. Passe no seu ritmo e, se quiser, veja em tela cheia."], ["teoria", "Teoria", "Leia com calma. As figuras e o laboratório mostram a ideia acontecendo."], ["brinque", "Brinque", "Mexa, arraste e teste: cada missão mostra a ideia da aula acontecendo."], ["formulas", "Fórmulas", "O resumo do que usar e as pegadinhas que mais derrubam."], ["exemplos", "Exemplos", "Tente resolver no papel antes de abrir a resolução."], ["exercicios", "Exercícios", "Resolva no papel, digite o resultado e aperte Conferir. São duas tentativas antes de mostrar o gabarito."], ["teste", "Teste rápido", "Múltipla escolha com correção na hora. Feche aqui e conclua a aula."]];
   function etapasAula() {
     var mat = main.querySelector(".materia"); if (!mat || mat.dataset.et) return; mat.dataset.et = 1; window.PT_RESUMO = null;
     var MX = !!(window.EN_MISSAO && window.PT_D && window.PT_D.missao);  // 18/12: Educação Básica com missões (escola.js)
     if (MX) window.EN_MISSAO.prepara(mat, window.PT_D.missao, { estado: function () { return ((LS().aula || {})[aulaK()]) || {}; }, salva: salvaAula, luz: function (n) { return ganhaLuz(n).catch(function () {}); }, toast: toast });
+    if (window.EN_SLIDES) window.EN_SLIDES.prepara(mat, { t: C[AC].aulas[AI - 1][0], ano: anoI(anoDe(AC, AI)).l, area: C[AC].area });
     var gr = {}; PASSOS.forEach(function (p) { gr[p[0]] = []; });
     [].slice.call(mat.children).forEach(function (el) {
-      var k = el.matches(".mx-gancho") ? "missao" : el.matches(".mx-brinque") ? "brinque" : el.matches(".mx-relampago") ? "teste" : el.matches(".box.fx,.box.er") ? "formulas" : el.matches(".box.ex") ? "exemplos" : el.matches(".box.exr") ? "exercicios" : el.matches("#pt-quiz,#pt-cards") ? "teste" : "teoria";
+      var k = el.matches(".mx-gancho") ? "missao" : el.matches(".sl-casa") ? "slides" : el.matches(".mx-brinque") ? "brinque" : el.matches(".mx-relampago") ? "teste" : el.matches(".box.fx,.box.er") ? "formulas" : el.matches(".box.ex") ? "exemplos" : el.matches(".box.exr") ? "exercicios" : el.matches("#pt-quiz,#pt-cards") ? "teste" : "teoria";
       if (k === "teste" && !el.children.length) return; gr[k].push(el);
     });
     var L = PASSOS.filter(function (p) { return gr[p[0]].length; }).map(function (p) { return MX && p[0] === "teste" ? ["teste", "Desafio", "O desafio relâmpago com combo e, depois, o teste do conteúdo."] : p; }); if (L.length < 2) return;
@@ -1639,6 +1646,7 @@
   function auFala(k, sec) {
     var n = function (q) { return sec.querySelectorAll(q).length; }, h2 = sec.querySelector("h2[id]");
     if (k === "missao") return { pose: "aponta", txt: "Antes de estudar, chuta uma resposta. Errar o palpite faz parte: o cérebro presta mais atenção quando quer saber se acertou." };
+    if (k === "slides") return { pose: "aponta", txt: "Aqui a aula vai em slides, uma ideia por vez. Tenta responder antes de abrir cada passo." };
     if (k === "brinque") return { pose: "acao", txt: pl(n(".mx-w"), "missão", "missões") + " para mexer com as mãos. Vai testando sem medo: aqui não tem nota." };
     if (k === "teste" && n(".mx-relampago")) return { pose: "comemora", txt: "Desafio relâmpago: uma pergunta de cada vez, com combo para acertos seguidos. Depois vem o teste do conteúdo." };
     if (k === "teoria") return { pose: "pensa", txt: "São " + pl(n("h2[id]"), "seção", "seções") + (h2 ? '. Começa por "' + h2.textContent.trim() + '"' : "") + " e não pula as figuras: elas explicam muito." };
@@ -1649,7 +1657,7 @@
   }
   function auResumo(k, els) {
     var n = 0; els.forEach(function (el) { n += k === "teoria" ? (el.tagName === "H2" ? 1 : 0) : k === "exemplos" ? 1 : k === "exercicios" ? el.querySelectorAll(".exq").length : k === "teste" ? el.querySelectorAll(".qz-i").length : k === "formulas" ? el.querySelectorAll("li").length : 0; });
-    if (k === "missao") return "palpite"; if (k === "brinque") { var nb = 0; els.forEach(function (el) { nb += el.querySelectorAll(".mx-w").length; }); return pl(nb, "missão", "missões"); }
+    if (k === "slides") return pl(els[0].querySelectorAll(".sl").length, "slide"); if (k === "missao") return "palpite"; if (k === "brinque") { var nb = 0; els.forEach(function (el) { nb += el.querySelectorAll(".mx-w").length; }); return pl(nb, "missão", "missões"); }
     if (k === "teste" && els.some(function (el) { return el.matches(".mx-relampago"); })) { var nq = 0; els.forEach(function (el) { nq += el.querySelectorAll(".qz-i").length; }); return "relâmpago" + (nq ? " + " + pl(nq, "questão", "questões") : ""); }
     return k === "teoria" ? (n ? pl(n, "seção", "seções") : "leitura") : k === "exemplos" ? pl(n, "resolvido", "resolvidos") : k === "exercicios" ? pl(n, "exercício") : k === "teste" ? pl(n, "questão", "questões") : pl(n, "item", "itens");
   }
@@ -1673,7 +1681,7 @@
     var bo = document.querySelector("#au-passos button.on"), nvv = document.getElementById("au-passos"); if (bo && nvv && nvv.scrollWidth > nvv.clientWidth) nvv.scrollTo({ left: bo.offsetLeft - nvv.clientWidth / 2 + bo.clientWidth / 2, behavior: ini ? "auto" : "smooth" });
     var sx = document.querySelector('.au-p[data-p="' + i + '"]'); if (sx) { var fl = auFala(k, sx); fl.k = AU_L[i][1]; fl.i = i; fl.ini = !!ini; window.PT_PASSO = fl; try { document.dispatchEvent(new CustomEvent("pt:passo", { detail: fl })); } catch (e) {} }
     if (CENA) { main.scrollTop = 0; delete CN_I[k]; cenaPe(); } else if (!ini) { var nv = document.getElementById("au-passos"); scrollTo({ top: nv.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); }
-    var sm = document.querySelector('.au-p[data-p="' + i + '"]'); if (sm) { montaSims(sm); if (window.EN_MISSAO) window.EN_MISSAO.monta(sm); }
+    var sm = document.querySelector('.au-p[data-p="' + i + '"]'); if (sm) { montaSims(sm); if (window.EN_MISSAO) window.EN_MISSAO.monta(sm); if (window.EN_SLIDES) window.EN_SLIDES.mostra(sm); }
   }
   function auProg() { var nv = document.getElementById("au-passos"); if (!nv || !AU_L) return; var d = AU_L.filter(function (p) { return auFeito(p[0]); }).length; nv.style.setProperty("--au", (100 * d / AU_L.length) + "%"); }
   document.addEventListener("keydown", function (ev) {
@@ -2124,6 +2132,7 @@
       var r = m.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / r.height));
       document.getElementById("pt-fixa").classList.toggle("on", r.top < 0);
       if (p > .97) p = 1;
+      var pt_ = AU_L && document.querySelector("#au-passos button.on"); if (pt_ && AU_L[+pt_.getAttribute("data-passo")][0] !== "teoria") return;
       if (p > (st.lido || 0) + .02) { st.lido = p; clearTimeout(ult); ult = setTimeout(function () { salvaAula(function (s) { s.lido = Math.max(s.lido || 0, st.lido); }); }, 400); }
     }, { passive: true });
     progressoAula();

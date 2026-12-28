@@ -1,0 +1,1007 @@
+{
+ "slug": "radiacao-e-estrelas",
+ "aulas": [
+  {
+   "t": "Radiação de corpo negro e magnitudes",
+   "frase": "Brilho, cor e distância de uma estrela se ligam por poucas regras, e delas saem temperatura e tamanho.",
+   "gancho": "Um farol de carro ofusca de perto e vira um pontinho ao longe. Com estrelas é igual, e isso permite medir distâncias.",
+   "palavras": [
+    [
+     "luminosidade",
+     "energia total que a estrela emite por segundo"
+    ],
+    [
+     "fluxo",
+     "energia que chega em cada metro quadrado por segundo"
+    ],
+    [
+     "corpo negro",
+     "objeto ideal cuja luz depende só da temperatura"
+    ],
+    [
+     "magnitude",
+     "escala de brilho em que número menor é mais brilhante"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Borrife tinta numa parede de perto e a mancha fica forte. De longe, a mesma tinta se espalha e fica fraca. A luz faz isso numa esfera cada vez maior. A energia total da estrela é a <b>luminosidade</b>. O que chega a cada metro quadrado é o <b>fluxo</b>. Ao dobrar a distância, a área fica 4 vezes maior.",
+     "ex": [
+      "A certa distância você mede fluxo \\(90\\).",
+      "Triplicando a distância, a área cresce \\(3^2 = 9\\) vezes.",
+      "Fluxo: \\(90/9 = 10\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "distância 1",
+        90
+       ],
+       [
+        "distância 2",
+        22.5
+       ],
+       [
+        "distância 3",
+        10
+       ]
+      ],
+      "un": "fluxo"
+     }
+    },
+    {
+     "s": "Um ferro no fogo fica vermelho, depois amarelo, depois quase branco. A cor revela a temperatura. Um <b>corpo negro</b> é o objeto ideal que faz exatamente isso, e a estrela se parece com ele. A lei de Wien diz onde está a cor mais forte. A de Stefan-Boltzmann diz quanta energia sai: ela cresce com \\(T^4\\).",
+     "ex": [
+      "Mesma área, temperatura 3 vezes maior.",
+      "Energia: \\(3^4 = 81\\) vezes mais.",
+      "A cor mais forte vai para um comprimento de onda 3 vezes menor."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\lambda_{\\mathrm{máx}}\\,T = 2{,}898 \\times 10^{-3}\\,\\mathrm{m\\cdot K}",
+      "leg": [
+       "λ: comprimento de onda do pico",
+       "T: temperatura em kelvin"
+      ]
+     }
+    },
+    {
+     "s": "Numa corrida, o primeiro lugar tem o menor número. Nas <b>magnitudes</b> também: a mais brilhante tem o menor valor. A magnitude <b>aparente</b> é o brilho visto daqui. A <b>absoluta</b> é o brilho se a estrela estivesse a 10 parsecs, e permite comparar de forma justa. A diferença entre as duas revela a distância.",
+     "ex": [
+      "Estrela com \\(m = 8\\) e \\(M = 3\\): \\(m - M = 5\\).",
+      "\\(5 = 5 \\log(d/10)\\), então \\(\\log(d/10) = 1\\).",
+      "\\(d = 100\\) parsecs."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "m - M = 5\\log\\left(\\frac{d}{10\\,\\mathrm{pc}}\\right)",
+      "leg": [
+       "m: magnitude aparente",
+       "M: magnitude absoluta",
+       "d: distância"
+      ]
+     }
+    },
+    {
+     "s": "Uma fogueira grande e morna pode aquecer mais que um fósforo muito quente, porque tem mais área. Betelgeuse é fria para uma estrela, mas é gigantesca, por isso brilha muito. Sirius B é o contrário: muito quente e minúscula, então é fraca. Conhecendo dois entre raio, temperatura e luminosidade, você calcula o terceiro.",
+     "ex": [
+      "Estrela com raio 10 vezes o do Sol e metade da temperatura.",
+      "Área: \\(10^2 = 100\\). Temperatura: \\((1/2)^4 = 1/16\\).",
+      "\\(L = 100/16 = 6{,}25\\) sóis."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\frac{L}{L_\\odot} = \\left(\\frac{R}{R_\\odot}\\right)^2 \\left(\\frac{T}{T_\\odot}\\right)^4",
+      "leg": [
+       "L: luminosidade",
+       "R: raio",
+       "T: temperatura efetiva"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "O fluxo cai com o quadrado da distância.",
+    "Estrela mais quente brilha mais azul.",
+    "Luminosidade depende do raio e da temperatura.",
+    "Cinco magnitudes valem um fator 100."
+   ]
+  },
+  {
+   "t": "Telescópios, detectores e fotometria",
+   "frase": "O telescópio junta luz e separa detalhes, o sensor conta fótons e a conta do ruído diz quanto confiar.",
+   "gancho": "Uma foto noturna do celular sai granulada. A mesma causa limita os maiores telescópios do mundo.",
+   "palavras": [
+    [
+     "fóton",
+     "o menor pacote de luz"
+    ],
+    [
+     "eficiência quântica",
+     "fração dos fótons que o detector realmente registra"
+    ],
+    [
+     "sinal-ruído",
+     "quanto o sinal se destaca da variação aleatória"
+    ],
+    [
+     "fotometria",
+     "medir com precisão o brilho de um astro"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma bacia larga pega mais chuva que um copo. O telescópio largo pega mais luz, de acordo com a área, ou o diâmetro ao quadrado. A largura também separa pontos próximos, o que se chama <b>resolver</b>. Aumentar a imagem importa menos. No solo, o ar tremendo borra tudo, o <b>seeing</b>.",
+     "ex": [
+      "Espelho de \\(70\\,\\mathrm{cm}\\) contra pupila de \\(0{,}7\\,\\mathrm{cm}\\).",
+      "Razão de diâmetros: \\(100\\).",
+      "Luz: \\(100^2 = 10\\,000\\) vezes, ou \\(10\\) magnitudes."
+     ],
+     "v": {
+      "tipo": "grade",
+      "l": 10,
+      "c": 10,
+      "cheias": 100,
+      "leg": "10 vezes mais largo, 100 vezes mais luz"
+     }
+    },
+    {
+     "s": "Imagine copinhos num quintal juntando gotas. Num <b>CCD</b>, cada pixel é um copinho: cada fóton solta um elétron que fica guardado. Depois se conta tudo. Mas cada copinho é um pouco diferente, então tiram-se fotos de calibração para descontar o zero, o calor e as diferenças entre pixels.",
+     "ex": [
+      "Pixel bruto: \\(130\\). Bias: \\(10\\). Dark: \\(20\\).",
+      "Flat desse pixel: \\(0{,}5\\).",
+      "Corrigido: \\((130 - 10 - 20)/0{,}5 = 200\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Foto bruta",
+       "Tire o bias",
+       "Tire o dark",
+       "Divida pelo flat"
+      ]
+     }
+    },
+    {
+     "s": "Contar gotas num intervalo nunca dá exatamente o mesmo número. Com fótons também. Se você conta \\(N\\), a variação típica é \\(\\sqrt{N}\\). O <b>sinal-ruído</b> compara o que você quer com essa variação. Para estrelas fracas, a luz do próprio céu atrapalha muito. Olhar perto do horizonte também enfraquece a estrela.",
+     "ex": [
+      "Estrela brilhante com \\(400\\) fótons.",
+      "Ruído: \\(\\sqrt{400} = 20\\). Sinal-ruído: \\(400/20 = 20\\).",
+      "Com \\(1600\\) fótons: \\(1600/40 = 40\\), o dobro."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        100,
+        10
+       ],
+       [
+        400,
+        20
+       ],
+       [
+        900,
+        30
+       ],
+       [
+        1600,
+        40
+       ]
+      ],
+      "x": "fótons contados",
+      "y": "sinal-ruído"
+     }
+    },
+    {
+     "s": "Para saber se uma lâmpada piscou num dia de neblina, compare com a lâmpada ao lado. A neblina afeta as duas. Isso é <b>fotometria diferencial</b>. Ela percebe quedas de brilho minúsculas, como a de um planeta passando na frente da estrela. A queda diz o tamanho do planeta em relação ao da estrela.",
+     "ex": [
+      "A estrela cai de \\(1000\\) para \\(996\\) contagens.",
+      "Queda: \\(4/1000 = 0{,}4\\%\\).",
+      "Se a vizinha também caiu \\(0{,}4\\%\\), foi o ar, não um planeta."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Planeta como Júpiter",
+       "queda de 1 por cento"
+      ],
+      "b": [
+       "Planeta como a Terra",
+       "queda de 0,008 por cento"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A área do espelho decide quanta luz se junta.",
+    "Os sensores modernos registram mais de 90% em algumas cores.",
+    "O ruído cresce com a raiz da contagem.",
+    "Comparar estrelas no mesmo campo cancela o ar."
+   ]
+  },
+  {
+   "t": "Espectroscopia e classificação estelar",
+   "frase": "As linhas escuras no arco-íris de uma estrela contam temperatura, composição e movimento.",
+   "gancho": "Um código de barras identifica um produto no mercado. A luz de uma estrela traz um código parecido.",
+   "palavras": [
+    [
+     "espectro",
+     "a luz separada em suas cores"
+    ],
+    [
+     "linha de absorção",
+     "faixa escura onde um elemento retirou luz"
+    ],
+    [
+     "ionizado",
+     "átomo que perdeu elétron"
+    ],
+    [
+     "efeito Doppler",
+     "mudança da cor observada por causa do movimento"
+    ],
+    [
+     "classe espectral",
+     "letra que organiza as estrelas por temperatura"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa escada, você só pode parar nos degraus. O elétron do átomo também só ocupa certos <b>níveis de energia</b>. Para mudar de degrau, engole ou solta um fóton de cor exata. Um gás frio na frente de uma luz quente rouba essas cores e deixa <b>linhas escuras</b>. Cada elemento tem as suas.",
+     "ex": [
+      "Níveis do hidrogênio: \\(E_1 = -13{,}6\\) e \\(E_2 = -3{,}4\\,\\mathrm{eV}\\).",
+      "Diferença: \\(-3{,}4 - (-13{,}6) = 10{,}2\\,\\mathrm{eV}\\).",
+      "Só um fóton dessa energia faz esse salto."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Série",
+       "chega ao nível",
+       "onde aparece"
+      ],
+      "lin": [
+       [
+        "Lyman",
+        "1",
+        "ultravioleta"
+       ],
+       [
+        "Balmer",
+        "2",
+        "visível"
+       ],
+       [
+        "Paschen",
+        "3",
+        "infravermelho"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Pipoca só estoura em certa temperatura, e depois de estourada não estoura de novo. As linhas do hidrogênio visíveis precisam de átomos já no segundo degrau. No frio quase não há. No calor extremo o átomo perde o elétron. O auge fica perto de \\(10\\,000\\,\\mathrm{K}\\). A linha também se desloca e se alarga com o movimento.",
+     "ex": [
+      "Linha de laboratório em \\(500\\,\\mathrm{nm}\\); na estrela, \\(500{,}5\\,\\mathrm{nm}\\).",
+      "\\(\\Delta\\lambda/\\lambda = 0{,}5/500 = 0{,}001\\).",
+      "\\(v = 0{,}001 \\times 300\\,000 = 300\\,\\mathrm{km/s}\\), afastando."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Desvio para o vermelho",
+       "a fonte se afasta"
+      ],
+      "b": [
+       "Desvio para o azul",
+       "a fonte se aproxima"
+      ]
+     }
+    },
+    {
+     "s": "É como organizar camisetas por tamanho, mesmo que as letras fiquem fora da ordem do alfabeto. As classes <b>O B A F G K M</b> vão da mais quente à mais fria, com números de 0 a 9. Um número romano diz o porte: <b>V</b> é anã, <b>III</b> gigante, <b>I</b> supergigante. O Sol é G2V.",
+     "ex": [
+      "Duas estrelas K, com a mesma temperatura.",
+      "Uma é V (anã), outra é III (gigante).",
+      "A gigante tem mais área, então brilha mais."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Classe",
+       "temperatura em K",
+       "destaque"
+      ],
+      "lin": [
+       [
+        "O",
+        "acima de 30 000",
+        "hélio ionizado"
+       ],
+       [
+        "A",
+        "7 500 a 10 000",
+        "Balmer forte"
+       ],
+       [
+        "G",
+        "5 200 a 6 000",
+        "metais e cálcio"
+       ],
+       [
+        "M",
+        "2 400 a 3 700",
+        "óxido de titânio"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Dois patinadores de mãos dadas giram: o mais leve se move mais depressa. Em estrelas duplas, as linhas balançam para o azul e o vermelho. A velocidade de cada uma mostra qual é mais pesada. Com um planeta, só a estrela é vista, balançando bem devagar. Assim acharam 51 Pegasi b.",
+     "ex": [
+      "Estrela 1 balança a \\(20\\,\\mathrm{km/s}\\), estrela 2 a \\(60\\,\\mathrm{km/s}\\).",
+      "\\(M_1/M_2 = K_2/K_1 = 60/20 = 3\\).",
+      "A estrela 1 tem o triplo da massa."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "51 Peg b (na sua estrela)",
+        56
+       ],
+       [
+        "Júpiter",
+        12.5
+       ],
+       [
+        "Terra",
+        0.09
+       ]
+      ],
+      "un": "m/s no Sol"
+     }
+    }
+   ],
+   "resumo": [
+    "Cada elemento tem suas próprias linhas.",
+    "A força da linha depende muito da temperatura.",
+    "A sequência OBAFGKM vai do quente ao frio.",
+    "O Doppler mede velocidades e revela planetas."
+   ]
+  },
+  {
+   "t": "Estrelas binárias e massas estelares",
+   "frase": "Estrelas em pares permitem pesar e medir estrelas, e mostram que a massa decide o brilho.",
+   "gancho": "Numa gangorra você compara pesos sem balança. Duas estrelas girando juntas fazem o mesmo por nós.",
+   "palavras": [
+    [
+     "binária",
+     "par de estrelas presas pela gravidade"
+    ],
+    [
+     "eclipsante",
+     "binária em que uma estrela passa na frente da outra"
+    ],
+    [
+     "centro de massa",
+     "ponto de equilíbrio em torno do qual as duas giram"
+    ],
+    [
+     "inclinação",
+     "ângulo em que vemos a órbita"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Você pode perceber um par de dançarinos de vários jeitos: vendo os dois, vendo um que rodopia sozinho, ou vendo um tampar o outro. Com estrelas é igual. Há binárias <b>visuais</b>, <b>astrométricas</b>, <b>espectroscópicas</b> e <b>eclipsantes</b>. Quando um sistema é de dois tipos ao mesmo tempo, aprendemos muito mais.",
+     "ex": [
+      "Um eclipse principal a cada \\(5\\) dias.",
+      "Em \\(30\\) dias: \\(30/5 = 6\\) eclipses principais.",
+      "O intervalo repetido é o período da órbita."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Tipo",
+       "como se percebe"
+      ],
+      "lin": [
+       [
+        "visual",
+        "as duas aparecem"
+       ],
+       [
+        "astrométrica",
+        "uma estrela bamboleia"
+       ],
+       [
+        "espectroscópica",
+        "as linhas oscilam"
+       ],
+       [
+        "eclipsante",
+        "o brilho cai"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Na gangorra, quem é mais pesado fica mais perto do apoio. Nas estrelas, a mais massiva faz o círculo menor e anda mais devagar. Isso dá a <b>razão</b> das massas. A terceira lei de Kepler dá a <b>soma</b>. Com as duas, saem os dois pesos. Sem saber a inclinação, só se obtém um valor mínimo.",
+     "ex": [
+      "\\(a = 4\\,\\mathrm{UA}\\), \\(P = 4\\) anos: soma \\(= 64/16 = 4\\) sóis.",
+      "Razão \\(M_1/M_2 = 3\\).",
+      "Então \\(M_1 = 3\\) e \\(M_2 = 1\\) massa solar."
+     ],
+     "v": {
+      "tipo": "balanca",
+      "esq": "massa 3 perto do apoio",
+      "dir": "massa 1 longe do apoio",
+      "leg": "mesmo equilíbrio: 3 x 1 = 1 x 3"
+     }
+    },
+    {
+     "s": "Ver um carro passar atrás de um poste permite estimar o tamanho dele pelo tempo. Num eclipse estelar, a duração da entrada de uma estrela na frente da outra revela o raio, se a velocidade for conhecida. A profundidade da queda compara as temperaturas. Estrelas muito próximas podem até passar gás uma para a outra.",
+     "ex": [
+      "Velocidade relativa \\(v = 100\\,\\mathrm{km/s}\\). Entrada: \\(3\\,600\\,\\mathrm{s}\\).",
+      "Raio da menor: \\((100/2) \\times 3\\,600\\).",
+      "\\(R = 180\\,000\\,\\mathrm{km}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        100
+       ],
+       [
+        1,
+        100
+       ],
+       [
+        2,
+        80
+       ],
+       [
+        3,
+        80
+       ],
+       [
+        4,
+        100
+       ],
+       [
+        5,
+        100
+       ]
+      ],
+      "x": "tempo",
+      "y": "brilho"
+     }
+    },
+    {
+     "s": "Uma fogueira maior queima a lenha muito mais depressa. Na <b>sequência principal</b>, a fase em que a estrela funde hidrogênio, um pouco mais de massa rende muito mais brilho: \\(L\\) cresce perto de \\(M^{3{,}5}\\). Há mais combustível, mas o gasto cresce bem mais. Então as pesadas vivem pouco e as leves, muitíssimo.",
+     "ex": [
+      "Estrela de 4 massas solares: \\(L \\approx 4^{3{,}5} = 128\\) sóis.",
+      "Combustível: \\(4\\) vezes.",
+      "Vida: \\(4/128 = 1/32\\) da vida do Sol."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "1 massa",
+        1
+       ],
+       [
+        "2 massas",
+        11
+       ],
+       [
+        "4 massas",
+        128
+       ]
+      ],
+      "un": "sóis de luminosidade"
+     }
+    }
+   ],
+   "resumo": [
+    "Kepler dá a soma das massas.",
+    "O movimento de cada uma dá a razão.",
+    "Eclipses dão os raios.",
+    "Estrela mais pesada brilha muito mais e vive menos."
+   ]
+  },
+  {
+   "t": "Diagrama HR e estrutura estelar",
+   "frase": "No diagrama HR cada estrela tem um lugar, que mostra seu tamanho, sua fase e sua energia.",
+   "gancho": "Num gráfico de altura e peso, bebês e adultos ficam em cantos diferentes. Com brilho e temperatura, as estrelas também.",
+   "palavras": [
+    [
+     "diagrama HR",
+     "gráfico de luminosidade contra temperatura das estrelas"
+    ],
+    [
+     "sequência principal",
+     "faixa onde estrelas fundem hidrogênio no núcleo"
+    ],
+    [
+     "equilíbrio hidrostático",
+     "pressão para fora segurando a gravidade para dentro"
+    ],
+    [
+     "fusão",
+     "união de núcleos leves que libera energia"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Organize alunos por altura e peso e surgem grupos. No <b>diagrama HR</b>, o eixo de baixo é a temperatura, ao contrário do usual: quente à esquerda. A maioria das estrelas fica numa faixa diagonal, a <b>sequência principal</b>. No alto à direita estão as gigantes. Embaixo à esquerda, as anãs brancas, quentes e pequenas.",
+     "ex": [
+      "Estrela com a temperatura do Sol e brilho \\(100\\) vezes maior.",
+      "Raio: \\(\\sqrt{100} = 10\\) vezes o do Sol.",
+      "Ela fica bem acima do Sol no diagrama."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Região",
+       "temperatura",
+       "tamanho"
+      ],
+      "lin": [
+       [
+        "sequência principal",
+        "várias",
+        "várias"
+       ],
+       [
+        "gigantes",
+        "fria",
+        "grande"
+       ],
+       [
+        "anãs brancas",
+        "quente",
+        "como a Terra"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Numa pirâmide humana, quem está embaixo aguenta mais peso. Numa estrela, cada camada segura as de cima com a <b>pressão</b> do gás quente. A gravidade puxa para dentro, a pressão empurra para fora, e as duas se equilibram. Se a fusão acelera, a estrela incha e esfria, voltando ao normal. É um termostato.",
+     "ex": [
+      "Uma camada precisa segurar peso \\(10\\).",
+      "A diferença de pressão entre baixo e cima deve valer \\(10\\).",
+      "Se valesse \\(8\\), a camada cairia."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "Pressão",
+        "cima",
+        3
+       ],
+       [
+        "Gravidade",
+        "baixo",
+        3
+       ]
+      ],
+      "leg": "forças em equilíbrio numa camada"
+     }
+    },
+    {
+     "s": "Junte quatro peças e a peça montada pesa um pouco menos que as soltas. A diferença virou energia. No centro do Sol, quatro hidrogênios viram um hélio, e 0,7% da massa se transforma em luz e calor. Os prótons se repelem, mas alguns atravessam a barreira pelo <b>tunelamento quântico</b>.",
+     "ex": [
+      "Parta de \\(1\\,000\\,\\mathrm{g}\\) de hidrogênio.",
+      "\\(0{,}7\\%\\) de \\(1\\,000 = 7\\,\\mathrm{g}\\) viram energia.",
+      "Sobram \\(993\\,\\mathrm{g}\\) de hélio."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Próton com próton",
+       "Forma deutério",
+       "Forma hélio 3",
+       "Forma hélio 4"
+      ]
+     }
+    },
+    {
+     "s": "O calor precisa sair do centro. Onde a luz passa, ele vai por <b>radiação</b>, aos tropeços. Onde o gás é opaco, o gás sobe e desce como água fervendo: <b>convecção</b>. Quanto mais massa, mais luminosa a estrela, e muito. O combustível cresce com a massa, mas o gasto cresce muito mais, então a vida encurta.",
+     "ex": [
+      "Vida: \\(t \\approx 10^{10} \\times M^{-2{,}5}\\) anos.",
+      "Para \\(M = 4\\): \\(4^{2{,}5} = 32\\).",
+      "\\(t = 10^{10}/32 \\approx 3 \\times 10^{8}\\) anos."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Radiação",
+       "a energia passa como luz"
+      ],
+      "b": [
+       "Convecção",
+       "o próprio gás sobe e desce"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A temperatura cresce para a esquerda no diagrama.",
+    "A pressão sustenta o peso da estrela.",
+    "A energia vem da fusão de hidrogênio.",
+    "A massa manda no brilho e na duração."
+   ]
+  },
+  {
+   "t": "O Sol e a nucleossíntese estelar",
+   "frase": "O Sol brilha por fusão nuclear, e estrelas como ele e maiores fabricaram os elementos do seu corpo.",
+   "gancho": "O ferro do seu sangue e o cálcio dos seus ossos vieram de algum lugar. A resposta está dentro das estrelas.",
+   "palavras": [
+    [
+     "tunelamento",
+     "partícula atravessando uma barreira sem ter energia para passar por cima"
+    ],
+    [
+     "neutrino",
+     "partícula muito leve que quase atravessa tudo"
+    ],
+    [
+     "catalisador",
+     "ajuda a reação e reaparece no final"
+    ],
+    [
+     "captura de nêutrons",
+     "núcleo engolindo nêutrons e ficando mais pesado"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma vela do tamanho do Sol apagaria em milhares de anos. O Sol brilha há 4,57 bilhões. Contrair por gravidade daria só 30 milhões. A resposta é a <b>fusão</b>: hidrogênio virando hélio, com um pouco de massa virando energia. Esse truque sustenta o Sol por cerca de 10 bilhões de anos.",
+     "ex": [
+      "Contração: \\(30\\) milhões de anos.",
+      "Idade do Sol: \\(4\\,570\\) milhões.",
+      "\\(4\\,570/30 \\approx 150\\): a contração não basta."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "contração",
+        30
+       ],
+       [
+        "fusão",
+        10000
+       ]
+      ],
+      "un": "milhões de anos"
+     }
+    },
+    {
+     "s": "Montar um carrinho por etapas é mais fácil que juntar tudo de uma vez. A <b>cadeia próton-próton</b> faz o hélio em passos. O primeiro é raríssimo, por isso o Sol dura tanto. Os prótons atravessam a repulsão por <b>tunelamento</b>. Em estrelas maiores, carbono, nitrogênio e oxigênio ajudam: é o <b>ciclo CNO</b>.",
+     "ex": [
+      "Cada ppI usa duas vezes os dois primeiros passos.",
+      "Cada hélio 3 gasta \\(3\\) prótons.",
+      "Dois gastam \\(6\\), o último passo devolve \\(2\\): saldo \\(4\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Cadeia próton-próton",
+       "domina no Sol, 99 por cento"
+      ],
+      "b": [
+       "Ciclo CNO",
+       "domina em estrelas mais massivas"
+      ]
+     }
+    },
+    {
+     "s": "Num estádio lotado, atravessar a multidão leva muito tempo. A luz produzida no centro é absorvida e solta incontáveis vezes. Mais fora, o gás ferve e leva o calor. O <b>neutrino</b> passa direto e sai em segundos. Ele e as vibrações da superfície, a <b>heliossismologia</b>, mostram o interior.",
+     "ex": [
+      "O neutrino leva perto de \\(8\\) minutos até a Terra.",
+      "Em segundos: \\(8 \\times 60 = 480\\).",
+      "A luz do centro leva milhares de anos antes de partir."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Núcleo gera energia",
+       "Zona radiativa",
+       "Zona convectiva",
+       "Fotosfera solta a luz"
+      ]
+     }
+    },
+    {
+     "s": "Uma cozinha usa o que sobrou de um prato para fazer o próximo. Estrelas fundem hélio em carbono e depois, as maiores, até o <b>ferro</b>. Além dele, fundir não dá energia. Os mais pesados nascem quando núcleos engolem nêutrons, devagar em gigantes ou muito depressa em choques de estrelas de nêutrons.",
+     "ex": [
+      "Três núcleos de hélio 4: \\(3 \\times 4 = 12\\), carbono 12.",
+      "Mais um hélio: \\(12 + 4 = 16\\).",
+      "Surge o oxigênio 16."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Origem",
+       "exemplos"
+      ],
+      "lin": [
+       [
+        "Big Bang",
+        "hidrogênio e hélio"
+       ],
+       [
+        "fusão em estrelas",
+        "carbono até ferro"
+       ],
+       [
+        "processo s",
+        "bário e chumbo"
+       ],
+       [
+        "processo r",
+        "ouro e urânio"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A fonte do Sol é a fusão de hidrogênio.",
+    "A luz demora milênios para sair; o neutrino, segundos.",
+    "Elementos até o ferro vêm da fusão.",
+    "Mais pesados vêm de captura de nêutrons."
+   ]
+  },
+  {
+   "t": "Evolução estelar",
+   "frase": "A massa com que a estrela nasce decide quanto ela vive, o que fabrica e como termina.",
+   "gancho": "Um cachorro pequeno e um grande envelhecem em ritmos diferentes. Entre estrelas, a diferença é de bilhões de anos.",
+   "palavras": [
+    [
+     "massa de Jeans",
+     "massa mínima para uma nuvem colapsar"
+    ],
+    [
+     "gigante vermelha",
+     "estrela inchada e fria do fim da vida"
+    ],
+    [
+     "supernova",
+     "explosão que encerra certas estrelas"
+    ],
+    [
+     "ponto de desvio",
+     "onde um grupo de estrelas deixa a sequência principal"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Vapor vira gotas quando esfria. Uma nuvem fria e densa de gás se quebra em pedaços que caem sob o próprio peso. Cada pedaço precisa de massa suficiente, a <b>massa de Jeans</b>. Ele encolhe, esquenta e, ao chegar perto de 10 milhões de kelvin, acende o hidrogênio. Abaixo de 0,08 do Sol, não acende.",
+     "ex": [
+      "Para o hidrogênio, o limite é \\(0{,}08\\) massa solar.",
+      "Objeto de \\(0{,}05\\): menor que o limite, anã marrom.",
+      "Objeto de \\(0{,}5\\): acende, vira anã vermelha."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Nuvem fria",
+       "Fragmenta",
+       "Contrai e esquenta",
+       "Acende o hidrogênio"
+      ]
+     }
+    },
+    {
+     "s": "Quando o combustível do centro acaba, ele encolhe e esquenta. Uma casca em volta passa a queimar e a estrela incha: <b>gigante vermelha</b>. Depois o hélio acende, às vezes num estalo. No fim, ela solta as camadas de fora, a <b>nebulosa planetária</b>, sem relação com planetas. Sobra uma anã branca.",
+     "ex": [
+      "Sol: termina com perto de \\(0{,}55\\) massa solar.",
+      "Devolvida ao espaço: \\(1 - 0{,}55 = 0{,}45\\).",
+      "Quase metade volta a ser gás."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Sequência principal",
+       "Gigante vermelha",
+       "Queima de hélio",
+       "Nebulosa planetária",
+       "Anã branca"
+      ]
+     }
+    },
+    {
+     "s": "Uma estrela grande funde em camadas, como uma cebola, cada etapa mais curta. Ao chegar no <b>ferro</b>, a energia acaba. Sem sustento, o centro desaba em menos de um segundo, e a explosão sai como <b>supernova</b>. Outro tipo, o Ia, vem de uma anã branca que ganha massa demais numa dupla.",
+     "ex": [
+      "Energia total perto de \\(100\\) partes.",
+      "Neutrinos levam cerca de \\(99\\).",
+      "Sobra \\(100 - 99 = 1\\) parte para a explosão e a luz."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Combustível",
+       "duração em 25 sóis"
+      ],
+      "lin": [
+       [
+        "hidrogênio",
+        "7 milhões de anos"
+       ],
+       [
+        "hélio",
+        "0,7 milhão"
+       ],
+       [
+        "carbono",
+        "200 anos"
+       ],
+       [
+        "silício",
+        "1 dia"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Numa turma que nasceu junta, quem gasta a energia mais depressa sai primeiro da brincadeira. Num aglomerado, as estrelas pesadas deixam a sequência principal antes. O ponto onde ela termina, o <b>ponto de desvio</b>, funciona como relógio. E as estrelas devolvem ao espaço os elementos que fabricaram.",
+     "ex": [
+      "Desvio em estrelas de \\(2\\) massas solares.",
+      "Idade: \\(10^{10}/2^{2{,}5}\\), e \\(2^{2{,}5} \\approx 5{,}7\\).",
+      "Cerca de \\(1{,}8 \\times 10^{9}\\) anos."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Plêiades",
+        0.1
+       ],
+       [
+        "globulares",
+        12
+       ]
+      ],
+      "un": "idade em bilhões de anos"
+     }
+    }
+   ],
+   "resumo": [
+    "Estrelas nascem em grupos, de nuvens frias.",
+    "Estrelas como o Sol deixam anãs brancas.",
+    "As massivas explodem.",
+    "O ponto de desvio revela a idade do grupo."
+   ]
+  },
+  {
+   "t": "Remanescentes: anãs brancas, estrelas de nêutrons e buracos negros",
+   "frase": "O que sobra de uma estrela pode ser anã branca, estrela de nêutrons ou buraco negro.",
+   "gancho": "Amasse uma latinha: há um limite antes de ela resistir. Nas estrelas mortas, esse limite é decidido pela física quântica.",
+   "palavras": [
+    [
+     "degenerescência",
+     "resistência de partículas apertadas, que não depende do calor"
+    ],
+    [
+     "pulsar",
+     "estrela de nêutrons que envia pulsos como um farol"
+    ],
+    [
+     "horizonte de eventos",
+     "fronteira de onde nem a luz volta"
+    ],
+    [
+     "compacidade",
+     "quão perto um objeto está de ser buraco negro"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Num ônibus lotado, ninguém ocupa o lugar do outro. Os elétrons seguem uma regra parecida, o princípio de Pauli. Apertados, resistem, mesmo frios. Isso é a <b>degenerescência</b>, que segura a <b>anã branca</b>. Estranho: a mais pesada é menor. Acima de cerca de 1,4 massa solar, essa resistência não basta.",
+     "ex": [
+      "Regra: \\(R\\) cai como \\(M^{-1/3}\\).",
+      "Massa \\(8\\) vezes maior: \\(8^{1/3} = 2\\).",
+      "O raio fica metade."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Anã branca leve",
+       "raio maior"
+      ],
+      "b": [
+       "Anã branca pesada",
+       "raio menor"
+      ]
+     }
+    },
+    {
+     "s": "Passando do limite, elétrons e prótons se juntam em nêutrons. Surge uma <b>estrela de nêutrons</b>, com massa de um Sol e meio numa bola do tamanho de uma cidade. Como a patinadora que fecha os braços, ela gira rápido. Se o ímã dela aponta torto, vemos pulsos: é um <b>pulsar</b>.",
+     "ex": [
+      "Raio encolhe \\(100\\) vezes.",
+      "Giro cresce \\(100^2 = 10\\,000\\) vezes.",
+      "De \\(1\\) volta por dia vai a \\(10\\,000\\) por dia."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\omega_2 = \\omega_1 \\left(\\frac{R_1}{R_2}\\right)^2",
+      "leg": [
+       "ω: velocidade de giro",
+       "R: raio antes (1) e depois (2)"
+      ]
+     }
+    },
+    {
+     "s": "Se correr rio acima é mais lento que a correnteza, você não volta. No <b>buraco negro</b>, a fronteira em que nem a luz volta é o <b>horizonte de eventos</b>. Longe dele, a gravidade é a de qualquer corpo de mesma massa. Ele é percebido pelo gás quente em volta e por ondas gravitacionais.",
+     "ex": [
+      "Raio do horizonte: cerca de \\(3\\,\\mathrm{km}\\) por massa solar.",
+      "Buraco negro de \\(10\\) massas solares.",
+      "\\(R_s \\approx 10 \\times 3 = 30\\,\\mathrm{km}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "1 sol",
+        3
+       ],
+       [
+        "10 sóis",
+        30
+       ],
+       [
+        "36 sóis",
+        106
+       ]
+      ],
+      "un": "km de raio do horizonte"
+     }
+    },
+    {
+     "s": "Para comparar os três, use a <b>compacidade</b>: o raio de buraco negro daquela massa dividido pelo raio real. Vai de quase zero até 1. Perto de 1, a gravidade de Newton já não serve. O destino depende sobretudo da massa inicial, e perder ou ganhar massa numa dupla pode mudar o resultado.",
+     "ex": [
+      "Objeto com \\(R_s = 4\\,\\mathrm{km}\\) e raio \\(10\\,\\mathrm{km}\\).",
+      "\\(C = 4/10 = 0{,}4\\).",
+      "Já exige a relatividade geral."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Massa inicial",
+       "destino provável"
+      ],
+      "lin": [
+       [
+        "menos de 8 sóis",
+        "anã branca"
+       ],
+       [
+        "8 a 20 sóis",
+        "estrela de nêutrons"
+       ],
+       [
+        "mais de 20 sóis",
+        "buraco negro"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Anã branca é sustentada pelos elétrons.",
+    "Estrela de nêutrons é muito mais densa.",
+    "Buraco negro tem horizonte de eventos.",
+    "A massa do núcleo final decide o destino."
+   ]
+  }
+ ]
+}

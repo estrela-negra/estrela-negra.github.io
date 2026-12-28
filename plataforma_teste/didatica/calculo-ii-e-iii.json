@@ -1,0 +1,1054 @@
+{
+ "slug": "calculo-ii-e-iii",
+ "aulas": [
+  {
+   "t": "Séries numéricas, séries de potências e Taylor",
+   "frase": "Somando infinitos termos cada vez menores, às vezes sai um número, e assim se imitam funções difíceis.",
+   "gancho": "Sua calculadora só faz contas simples, mas mostra o seno de um ângulo. Somas longas como estas explicam isso.",
+   "palavras": [
+    [
+     "série",
+     "soma de infinitos termos, um atrás do outro"
+    ],
+    [
+     "soma parcial",
+     "o total até um certo termo"
+    ],
+    [
+     "convergir",
+     "as somas parciais se aproximam de um número"
+    ],
+    [
+     "série de Taylor",
+     "polinômio sem fim que imita uma função"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Coma meia barra de chocolate, depois metade do que sobrou, sem parar. Você come cada vez menos e nunca passa de uma barra. Somar infinitos termos assim é uma <b>série</b>. Olhamos os totais parciais: se chegam perto de um número, ela converge. Mas termos pequenos não bastam: às vezes a soma cresce sem fim.",
+     "ex": [
+      "Série \\(1+1/3+1/9+\\dots\\), com razão \\(1/3\\).",
+      "Totais: \\(1\\), \\(1{,}333\\), \\(1{,}444\\), \\(1{,}481\\).",
+      "A soma é \\(1/(1-1/3)=1{,}5\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "1 termo",
+        1
+       ],
+       [
+        "2 termos",
+        1.33
+       ],
+       [
+        "3 termos",
+        1.44
+       ],
+       [
+        "4 termos",
+        1.48
+       ]
+      ],
+      "un": "soma parcial"
+     }
+    },
+    {
+     "s": "Para saber se alguém chega à escola, você pode compará-lo com um colega mais lento que chega. Com séries, vale <b>comparar</b> com outra conhecida. O teste da <b>razão</b> vê quanto cada termo encolhe em relação ao anterior. Se os sinais alternam e os termos diminuem até zero, a soma converge.",
+     "ex": [
+      "Em \\(\\sum 3^n/n!\\), a razão é \\(3/(n+1)\\).",
+      "Ela tende a 0, menor que 1.",
+      "Logo a série converge."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "o termo tem",
+       "tente"
+      ],
+      "lin": [
+       [
+        "fatorial ou n no expoente",
+        "razão"
+       ],
+       [
+        "fração de polinômios",
+        "comparação"
+       ],
+       [
+        "sinais alternados",
+        "Leibniz"
+       ],
+       [
+        "logaritmo",
+        "integral"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Para desenhar uma curva, você pode copiar primeiro a altura, depois a inclinação, depois a curvatura. A <b>série de Taylor</b> faz isso num ponto, termo após termo, até virar um polinômio sem fim. Ela só vale até certa distância, chamada <b>raio de convergência</b>. Nas pontas do intervalo, teste separado.",
+     "ex": [
+      "Para \\(e^x\\) em \\(x=0{,}1\\), use \\(1+x+x^2/2\\).",
+      "Dá \\(1+0{,}1+0{,}005=1{,}105\\).",
+      "O valor real é \\(1{,}10517\\dots\\), muito perto."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        -1,
+        0.5
+       ],
+       [
+        -0.5,
+        0.625
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        0.5,
+        1.625
+       ],
+       [
+        1,
+        2.5
+       ]
+      ],
+      "x": "x",
+      "y": "1 + x + x²/2"
+     }
+    },
+    {
+     "s": "Perto de casa, o chão parece plano, mesmo a Terra sendo redonda. Em física é igual: para ângulos pequenos, \\(\\sen\\theta\\) é quase \\(\\theta\\). Os termos seguintes são pequenas correções. A energia de Einstein, aberta em série, mostra primeiro a energia de repouso e depois a energia de movimento que Newton usava.",
+     "ex": [
+      "Em \\(\\theta=0{,}1\\) rad, \\(\\sen\\theta=0{,}099833\\).",
+      "A aproximação \\(\\theta\\) erra cerca de \\(0{,}00017\\).",
+      "Com \\(\\theta-\\theta^3/6=0{,}099833\\), o erro quase some."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Só o primeiro termo",
+       "rápido e bom para ângulo pequeno"
+      ],
+      "b": [
+       "Mais um termo",
+       "corrige o erro principal"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Termos irem a zero não garante a soma.",
+    "A geométrica converge se \\(|r|\\lt 1\\).",
+    "Escolha o teste pela cara do termo.",
+    "Perto do centro, poucos termos já aproximam bem."
+   ]
+  },
+  {
+   "t": "Curvas parametrizadas e coordenadas polares",
+   "frase": "Dar a posição em função do tempo, ou por distância e ângulo, descreve curvas com facilidade.",
+   "gancho": "Um jogo move um personagem em círculos. Ele calcula x e y a cada instante, ou usa distância e ângulo.",
+   "palavras": [
+    [
+     "parâmetro",
+     "número, como o tempo, que vai gerando os pontos"
+    ],
+    [
+     "cicloide",
+     "curva feita por um ponto de uma roda que rola"
+    ],
+    [
+     "coordenadas polares",
+     "localizar por distância à origem e ângulo"
+    ],
+    [
+     "excentricidade",
+     "número que diz o formato de uma órbita"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma formiga anda pela mesa. Para cada instante, anote onde ela está para o lado e para cima. Isso é uma <b>curva parametrizada</b>. Duas formigas podem fazer o mesmo caminho em velocidades diferentes. Às vezes dá para sumir com o tempo e ficar só com uma equação em \\(x\\) e \\(y\\).",
+     "ex": [
+      "Seja \\(x=2t\\) e \\(y=t+1\\).",
+      "Tire \\(t=x/2\\): \\(y=x/2+1\\), uma reta.",
+      "Em \\(t=3\\), o ponto é \\((6,4)\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "t",
+       "x",
+       "y"
+      ],
+      "lin": [
+       [
+        "0",
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "2",
+        "2"
+       ],
+       [
+        "2",
+        "4",
+        "3"
+       ],
+       [
+        "3",
+        "6",
+        "4"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Num passeio de bicicleta, a rapidez combina o quanto você anda para o lado e para cima. Pitágoras junta os dois. A inclinação do caminho é a divisão dessas mudanças. Somando a rapidez no tempo, sai o <b>comprimento</b>. Um ponto do pneu que rola desenha a <b>cicloide</b>.",
+     "ex": [
+      "Seja \\(x=3t\\), \\(y=4t\\), de \\(t=0\\) a \\(2\\).",
+      "Rapidez: \\(\\sqrt{9+16}=5\\).",
+      "Comprimento: \\(5\\cdot 2=10\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Derive x e y",
+       "Junte com Pitágoras",
+       "Integre no tempo"
+      ]
+     }
+    },
+    {
+     "s": "Um radar diz: o avião está a 10 km, naquela direção. São as <b>coordenadas polares</b>, distância \\(r\\) e ângulo \\(\\theta\\). Círculos e flores ficam simples assim. Para a área, corte em fatias fininhas como pizza. Cuidado com o ângulo: olhe em qual canto do plano o ponto está.",
+     "ex": [
+      "Círculo \\(r=3\\): área \\(\\frac12\\int_0^{2\\pi}9\\,d\\theta=9\\pi\\).",
+      "O ponto \\(r=2\\), \\(\\theta=90^\\circ\\), é \\((0,2)\\).",
+      "Já \\(x=-1\\), \\(y=0\\) tem \\(\\theta=180^\\circ\\), não \\(0\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Cartesianas",
+       "lado e altura: boas para retas"
+      ],
+      "b": [
+       "Polares",
+       "distância e ângulo: boas para círculos"
+      ]
+     }
+    },
+    {
+     "s": "Os planetas fazem ovais, chamadas <b>elipses</b>, com o Sol num dos focos, fora do centro. Uma só fórmula em polares dá também parábolas e hipérboles, conforme a <b>excentricidade</b>. Quando o planeta está perto do Sol, corre mais. Assim a área varrida em tempos iguais é sempre a mesma.",
+     "ex": [
+      "Órbita com \\(a=10\\) e \\(e=0{,}2\\).",
+      "Ponto mais perto: \\(10\\cdot 0{,}8=8\\).",
+      "Ponto mais longe: \\(10\\cdot 1{,}2=12\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "excentricidade",
+       "forma"
+      ],
+      "lin": [
+       [
+        "0",
+        "círculo"
+       ],
+       [
+        "entre 0 e 1",
+        "elipse"
+       ],
+       [
+        "1",
+        "parábola"
+       ],
+       [
+        "maior que 1",
+        "hipérbole"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Uma curva paramétrica também guarda sentido e rapidez.",
+    "Inclinação é \\(dy/dt\\) sobre \\(dx/dt\\).",
+    "Área polar soma fatias de pizza.",
+    "Planetas correm mais perto do Sol."
+   ]
+  },
+  {
+   "t": "Funções de várias variáveis e derivadas parciais",
+   "frase": "Quando algo depende de várias coisas, a derivada parcial mexe em uma e segura as outras.",
+   "gancho": "O preço de uma pizza muda com o tamanho e com os ingredientes. Você pode mudar um de cada vez.",
+   "palavras": [
+    [
+     "curva de nível",
+     "linha onde a função tem sempre o mesmo valor"
+    ],
+    [
+     "derivada parcial",
+     "taxa ao mudar só uma variável"
+    ],
+    [
+     "plano tangente",
+     "plano que acompanha a superfície perto de um ponto"
+    ],
+    [
+     "diferencial",
+     "estimativa de quanto a função muda"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um mapa de montanha mostra linhas ligando pontos de mesma altura. São <b>curvas de nível</b> de uma função de duas variáveis. Linhas juntinhas indicam ladeira forte. Para o limite existir num ponto, chegar por qualquer caminho tem de dar o mesmo valor, e há infinitos caminhos, não só dois.",
+     "ex": [
+      "Seja \\(f(x,y)=x+2y\\).",
+      "Os pontos \\((4,0)\\), \\((2,1)\\) e \\((0,2)\\) dão \\(f=4\\).",
+      "Eles ficam numa mesma reta de nível."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Linhas apertadas",
+       "muda depressa"
+      ],
+      "b": [
+       "Linhas afastadas",
+       "muda devagar"
+      ]
+     }
+    },
+    {
+     "s": "Num chuveiro, você gira só a torneira quente e sente o que muda, sem tocar na fria. A <b>derivada parcial</b> faz isso: trata as outras variáveis como números parados. Ter as duas parciais não garante que a superfície seja inteira, pois elas olham apenas duas direções.",
+     "ex": [
+      "Seja \\(f=x^2y\\).",
+      "Parcial em \\(x\\), com \\(y\\) parado: \\(2xy\\).",
+      "Parcial em \\(y\\): \\(x^2\\). Em \\((3,2)\\): \\(12\\) e \\(9\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "em (3, 2)",
+       "valor"
+      ],
+      "lin": [
+       [
+        "f = x²y",
+        "18"
+       ],
+       [
+        "parcial em x",
+        "12"
+       ],
+       [
+        "parcial em y",
+        "9"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Visto de muito perto, um morro parece uma rampa lisa. Essa rampa é o <b>plano tangente</b>, e a função que aceita isso é <b>diferenciável</b>. Se \\(x\\) e \\(y\\) mudam com o tempo, cada um empurra o resultado um pouco. Some as duas contribuições: é a <b>regra da cadeia</b>.",
+     "ex": [
+      "Área \\(A=xy\\), com \\(x=4\\), \\(y=6\\).",
+      "\\(x\\) cresce 2 por segundo e \\(y\\) cresce 1.",
+      "\\(dA/dt=6\\cdot 2+4\\cdot 1=16\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Desenhe quem depende de quem",
+       "Siga cada caminho",
+       "Multiplique as taxas",
+       "Some os caminhos"
+      ]
+     }
+    },
+    {
+     "s": "Num balão de gás, esquentar aumenta a pressão e dar mais espaço a diminui. Cada efeito é uma parcial. Quando se mede algo com régua e relógio, os pequenos erros se somam, e a diferencial estima quanto. Muitas leis, como as das ondas e do calor, são escritas com parciais.",
+     "ex": [
+      "Lado de um quadrado: \\(10\\) cm, com erro de \\(0{,}1\\).",
+      "\\(A=x^2\\), então \\(\\Delta A\\approx 2x\\,\\Delta x=2\\).",
+      "A área é cerca de \\(100\\pm 2\\,\\mathrm{cm^2}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Temperatura sobe",
+       "pressão sobe"
+      ],
+      "b": [
+       "Volume aumenta",
+       "pressão cai"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Curvas apertadas indicam mudança rápida.",
+    "Na parcial, o resto é constante.",
+    "Na cadeia, some um termo por caminho.",
+    "Limite em duas variáveis exige todos os caminhos."
+   ]
+  },
+  {
+   "t": "Gradiente, extremos e multiplicadores de Lagrange",
+   "frase": "O gradiente aponta a subida mais forte, e com ele se encontram máximos e mínimos.",
+   "gancho": "Numa trilha no nevoeiro, sentir para onde o chão mais sobe leva você ao alto. Esse é o gradiente.",
+   "palavras": [
+    [
+     "gradiente",
+     "seta com todas as derivadas parciais"
+    ],
+    [
+     "ponto de sela",
+     "sobe numa direção e desce em outra"
+    ],
+    [
+     "restrição",
+     "condição que os valores têm de obedecer"
+    ],
+    [
+     "multiplicador",
+     "número que liga os dois gradientes"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Solte uma bola num morro: ela rola para o lado mais íngreme. O contrário dessa direção é o <b>gradiente</b>, a subida mais forte. Seu tamanho diz quão íngreme é. Andando ao longo de uma curva de nível, a altura não muda, por isso o gradiente fica em ângulo reto com ela.",
+     "ex": [
+      "Em \\(f=x^2+y^2\\), o gradiente é \\((2x,2y)\\).",
+      "Em \\((3,4)\\) vale \\((6,8)\\).",
+      "Seu tamanho é \\(10\\), apontando para longe da origem."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "Subida mais forte",
+        "ne",
+        4
+       ],
+       [
+        "Descida mais forte",
+        "so",
+        4
+       ],
+       [
+        "Mesmo nível",
+        "se",
+        2
+       ]
+      ],
+      "leg": "o nível fica em ângulo reto"
+     }
+    },
+    {
+     "s": "No fundo de uma tigela, no topo de um morro e no meio de uma sela de cavalo, o chão é plano. São os <b>pontos críticos</b>. Para saber qual é qual, uma conta chamada <b>hessiana</b> mede as curvaturas. Se a região tem borda, compare também os valores sobre ela.",
+     "ex": [
+      "\\(f=x^2+y^2-4x\\): parciais zeram em \\((2,0)\\).",
+      "\\(D=2\\cdot 2-0=4\\gt 0\\) e \\(f_{xx}=2\\gt 0\\).",
+      "É mínimo, com \\(f=-4\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "D",
+       "fxx",
+       "o que é"
+      ],
+      "lin": [
+       [
+        "positivo",
+        "positivo",
+        "mínimo"
+       ],
+       [
+        "positivo",
+        "negativo",
+        "máximo"
+       ],
+       [
+        "negativo",
+        "qualquer",
+        "sela"
+       ],
+       [
+        "zero",
+        "qualquer",
+        "não decide"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Você quer subir o mais alto possível sem sair de uma trilha. No ponto mais alto, a trilha só encosta numa curva de nível, sem cruzá-la. Então os dois gradientes apontam na mesma linha. <b>Lagrange</b> escreve isso como uma equação, com um número \\(\\lambda\\) entre eles.",
+     "ex": [
+      "Maior \\(f=xy\\) com \\(x+y=10\\).",
+      "Gradientes: \\((y,x)=\\lambda(1,1)\\), então \\(x=y\\).",
+      "Logo \\(x=y=5\\) e \\(f=25\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Escreva f e a restrição",
+       "Iguale os gradientes",
+       "Use a restrição",
+       "Compare os valores"
+      ]
+     }
+    },
+    {
+     "s": "Uma bola descansa no fundo de um vale, onde a energia é mínima. A força empurra sempre ladeira abaixo, contra o gradiente da energia. Computadores aprendem do mesmo jeito: medem o erro e dão passinhos contra o gradiente. Passo grande demais pula o vale; pequeno demais demora.",
+     "ex": [
+      "Minimize \\(f=x^2\\), partindo de \\(x=4\\), com passo \\(0{,}25\\).",
+      "A derivada é \\(8\\): novo \\(x=4-0{,}25\\cdot 8=2\\).",
+      "Repetindo: \\(x=1\\), depois \\(0{,}5\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        0.5
+       ],
+       [
+        4,
+        0.25
+       ]
+      ],
+      "x": "passo",
+      "y": "x"
+     }
+    }
+   ],
+   "resumo": [
+    "O gradiente é perpendicular às curvas de nível.",
+    "Ponto crítico pode ser máximo, mínimo ou sela.",
+    "Com restrição, os gradientes ficam paralelos.",
+    "Não esqueça a fronteira."
+   ]
+  },
+  {
+   "t": "Integrais múltiplas",
+   "frase": "Integrais múltiplas somam pedacinhos de área ou volume para achar massa, volume e centro de massa.",
+   "gancho": "Para saber quanta água caiu num quintal, some a chuva de cada pedacinho. Isso é uma integral dupla.",
+   "palavras": [
+    [
+     "integral dupla",
+     "soma de uma grandeza sobre uma área"
+    ],
+    [
+     "integral tripla",
+     "soma de uma grandeza sobre um sólido"
+    ],
+    [
+     "densidade",
+     "quanto de massa há em cada pedaço"
+    ],
+    [
+     "jacobiano",
+     "fator que corrige o tamanho do pedacinho ao trocar coordenadas"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Divida o piso da sala em azulejos. Some o que há em cada um e você tem o total. Com azulejos cada vez menores, surge a <b>integral dupla</b>. Na prática, faça uma integral por vez: primeiro numa direção, depois na outra. O desenho da região mostra onde cada uma começa e termina.",
+     "ex": [
+      "\\(\\int_0^2\\int_0^3 2\\,dy\\,dx\\): altura 2 sobre um retângulo.",
+      "Dentro: \\(2\\cdot 3=6\\).",
+      "Fora: \\(6\\cdot 2=12\\)."
+     ],
+     "v": {
+      "tipo": "grade",
+      "l": 2,
+      "c": 3,
+      "cheias": 6,
+      "leg": "2 por 3 azulejos, cada um com altura 2"
+     }
+    },
+    {
+     "s": "Cortar uma pizza em quadradinhos é ruim: a borda é redonda. Melhor usar fatias e anéis. São as <b>coordenadas polares</b>. Um pedacinho longe do centro é maior que um perto, por isso entra o fator \\(r\\). Em três dimensões, há versões para cilindros e esferas.",
+     "ex": [
+      "Área do disco de raio 3: \\(\\int_0^{2\\pi}\\int_0^3 r\\,dr\\,d\\theta\\).",
+      "Dentro: \\(9/2\\).",
+      "Vezes \\(2\\pi\\): \\(9\\pi\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "forma",
+       "fator"
+      ],
+      "lin": [
+       [
+        "disco",
+        "r"
+       ],
+       [
+        "cilindro",
+        "r"
+       ],
+       [
+        "esfera",
+        "ρ² sen φ"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Um bolo com recheio pesado embaixo tem o ponto de equilíbrio mais baixo. Somando a densidade em cada cubinho, sai a massa. A posição média, pesada pela massa, é o <b>centro de massa</b>. O <b>momento de inércia</b> usa a distância ao eixo ao quadrado e mede a dificuldade de fazer girar.",
+     "ex": [
+      "Caixa de lados 1, 2 e 3, com densidade \\(5\\).",
+      "Volume: \\(6\\).",
+      "Massa: \\(5\\cdot 6=30\\), centro no meio da caixa."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache a sombra no chão",
+       "Veja de onde a onde vai z",
+       "Monte os limites",
+       "Integre de dentro para fora"
+      ]
+     }
+    },
+    {
+     "s": "Uma curva em forma de sino, \\(e^{-x^2}\\), não tem antiderivada comum. O truque é multiplicar a área por ela mesma, o que vira um volume redondo. Em polares, o fator \\(r\\) resolve a conta. O resultado, \\(\\sqrt\\pi\\), sustenta a curva normal da estatística.",
+     "ex": [
+      "O volume redondo vale \\(2\\pi\\cdot 1/2=\\pi\\).",
+      "Ele é o quadrado da área: \\(I^2=\\pi\\).",
+      "Então \\(I=\\sqrt\\pi\\approx 1{,}77\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        -2,
+        0.02
+       ],
+       [
+        -1,
+        0.37
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0.37
+       ],
+       [
+        2,
+        0.02
+       ]
+      ],
+      "x": "x",
+      "y": "e^(−x²)"
+     }
+    }
+   ],
+   "resumo": [
+    "Desenhe a região antes dos limites.",
+    "Limites de fora são constantes.",
+    "Em polares, não esqueça o \\(r\\).",
+    "Simetria economiza contas."
+   ]
+  },
+  {
+   "t": "Mudança de variáveis, jacobiano e coordenadas cilíndricas e esféricas",
+   "frase": "Ao trocar de coordenadas, o jacobiano corrige o quanto cada pedacinho estica ou encolhe.",
+   "gancho": "Num mapa do mundo, áreas perto dos polos parecem enormes. É preciso corrigir a distorção, como faz o jacobiano.",
+   "palavras": [
+    [
+     "jacobiano",
+     "fator que diz quantas vezes a área ou volume amplia"
+    ],
+    [
+     "determinante",
+     "número que mede a área feita por duas setas"
+    ],
+    [
+     "coordenadas cilíndricas",
+     "polares no chão mais a altura"
+    ],
+    [
+     "coordenadas esféricas",
+     "distância ao centro e dois ângulos"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Para medir um terreno torto, ajuda usar uma régua alinhada com as cercas. Trocar de coordenadas é isso: a região vira um retângulo ou a função fica simples. O preço é um fator de correção. Ele diz quanto um quadradinho do mapa novo ocupa no terreno original.",
+     "ex": [
+      "Troque \\(x=2u\\), \\(y=3v\\).",
+      "Um quadrado de lado 1 vira retângulo \\(2\\) por \\(3\\).",
+      "A área fica \\(6\\) vezes maior."
+     ],
+     "v": {
+      "tipo": "grade",
+      "l": 2,
+      "c": 3,
+      "cheias": 6,
+      "leg": "um quadrado vira área 6"
+     }
+    },
+    {
+     "s": "Estique um desenho numa borracha: cada quadradinho vira quase um paralelogramo. Sua área sai de um <b>determinante</b>, uma conta cruzada com quatro derivadas. Esse é o <b>jacobiano</b>. O sinal só indica se o desenho foi espelhado, então usamos o valor sem sinal.",
+     "ex": [
+      "Seja \\(x=u+v\\), \\(y=u-v\\).",
+      "\\(J=1\\cdot(-1)-1\\cdot 1=-2\\).",
+      "A área usa \\(|J|=2\\): \\(dA=2\\,du\\,dv\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "J = x_u y_v - x_v y_u",
+      "leg": [
+       "x_u: quanto x muda com u",
+       "y_v: quanto y muda com v",
+       "J: fator de área"
+      ]
+     }
+    },
+    {
+     "s": "Para achar um lugar numa torre redonda, diga distância ao eixo, ângulo e andar. São as <b>cilíndricas</b>. Na Terra, diga distância ao centro e dois ângulos, como latitude e longitude. São as <b>esféricas</b>. Livros de física costumam trocar os nomes dos ângulos, então confira.",
+     "ex": [
+      "Cilindro de raio 2 e altura 5.",
+      "Volume: \\(\\int_0^5\\int_0^{2\\pi}\\int_0^2 r\\,dr\\,d\\theta\\,dz\\).",
+      "Dá \\(2\\cdot 2\\pi\\cdot 5=20\\pi\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Cilíndricas",
+       "canos, tubos e cones de pé"
+      ],
+      "b": [
+       "Esféricas",
+       "bolas e cones pela origem"
+      ]
+     }
+    },
+    {
+     "s": "Uma patinadora gira mais rápido ao encolher os braços, pois massa perto do eixo resiste menos. O <b>momento de inércia</b> mede isso. A Terra tem um núcleo pesado, então gira como se fosse mais fácil que uma bola uniforme. Integrando em cascas, também se estuda o brilho do Sol.",
+     "ex": [
+      "Bola maciça uniforme: \\(I=\\frac25MR^2\\).",
+      "Com \\(M=5\\) e \\(R=1\\): \\(I=2\\).",
+      "Uma casca fina daria \\(\\frac23MR^2\\), maior."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "densidade linear",
+        0.27
+       ],
+       [
+        "Terra",
+        0.33
+       ],
+       [
+        "bola uniforme",
+        0.4
+       ]
+      ],
+      "un": "I dividido por MR²"
+     }
+    }
+   ],
+   "resumo": [
+    "Escolha as variáveis que simplificam a região.",
+    "Use o módulo do jacobiano.",
+    "Em esféricas, \\(\\varphi\\) vai de 0 a \\(\\pi\\).",
+    "Confira com um volume conhecido."
+   ]
+  },
+  {
+   "t": "Integrais de linha, campos conservativos e integrais de superfície",
+   "frase": "Integrais sobre curvas e superfícies medem trabalho, massa de fios e quanto atravessa uma área.",
+   "gancho": "Empurrar um carrinho por um caminho gasta energia. A chuva que atravessa uma janela também se mede assim.",
+   "palavras": [
+    [
+     "integral de linha",
+     "soma de algo ao longo de uma curva"
+    ],
+    [
+     "campo vetorial",
+     "uma seta em cada ponto"
+    ],
+    [
+     "conservativo",
+     "o trabalho só depende de onde começa e termina"
+    ],
+    [
+     "fluxo",
+     "quanto do campo atravessa uma superfície"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa estrada, o vento a favor ajuda e o contra atrapalha; o de lado não empurra para a frente. A <b>integral de linha</b> vetorial soma só a parte do vento ao longo do caminho. A escalar soma uma quantidade, como o peso de cada pedacinho de um arame.",
+     "ex": [
+      "Força constante \\(\\vec F=(3,4)\\), indo de \\((0,0)\\) a \\((2,0)\\).",
+      "Só o \\(3\\) age no caminho.",
+      "Trabalho: \\(3\\cdot 2=6\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Vetorial",
+       "inverter o sentido troca o sinal"
+      ],
+      "b": [
+       "Escalar",
+       "inverter o sentido não muda"
+      ]
+     }
+    },
+    {
+     "s": "Subir um prédio pela escada ou pelo elevador dá o mesmo ganho de energia de altura. Forças assim são <b>conservativas</b>: existe um <b>potencial</b>, e o trabalho é sua diferença entre fim e começo. Para testar, compare derivadas cruzadas. Cuidado se a região tiver um buraco.",
+     "ex": [
+      "\\(\\vec F=(2x,2y)\\) vem de \\(\\phi=x^2+y^2\\).",
+      "De \\((0,0)\\) a \\((1,2)\\): \\(\\phi=1+4=5\\).",
+      "O trabalho é \\(5\\), por qualquer caminho."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Teste as derivadas cruzadas",
+       "Veja se há buraco",
+       "Ache o potencial",
+       "Subtraia fim menos começo"
+      ]
+     }
+    },
+    {
+     "s": "Segure um aro na chuva: se ele fica de frente, entra muita água; de lado, quase nada. O <b>fluxo</b> conta só a parte que atravessa. Para isso precisamos da <b>normal</b>, a seta espetada para fora da superfície, e do tamanho de cada pedacinho dela.",
+     "ex": [
+      "Vento de \\(4\\) m/s através de uma janela de \\(2\\,\\mathrm{m^2}\\).",
+      "De frente: \\(4\\cdot 2=8\\,\\mathrm{m^3/s}\\).",
+      "A \\(60^\\circ\\) da normal: metade, \\(4\\,\\mathrm{m^3/s}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "0 grau",
+        8
+       ],
+       [
+        "60 graus",
+        4
+       ],
+       [
+        "90 graus",
+        0
+       ]
+      ],
+      "un": "m³/s"
+     }
+    },
+    {
+     "s": "A gravidade é conservativa: a energia para subir um objeto não depende do trajeto. Já o campo de uma carga elétrica sai igual para todos os lados. Numa esfera maior, ele é mais fraco, mas a área cresce na mesma proporção. Por isso o fluxo total não muda.",
+     "ex": [
+      "Raio \\(1\\): campo \\(36\\), área \\(4\\pi\\), fluxo \\(144\\pi\\).",
+      "Raio \\(3\\): campo \\(36/9=4\\), área \\(36\\pi\\).",
+      "Fluxo \\(4\\cdot 36\\pi=144\\pi\\), igual."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "raio",
+       "campo",
+       "área ÷ 4π",
+       "produto"
+      ],
+      "lin": [
+       [
+        "1",
+        "36",
+        "1",
+        "36"
+       ],
+       [
+        "2",
+        "9",
+        "4",
+        "36"
+       ],
+       [
+        "3",
+        "4",
+        "9",
+        "36"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Só a parte tangente realiza trabalho.",
+    "Campo gradiente: trabalho é diferença do potencial.",
+    "Só a parte normal atravessa.",
+    "Fixe a orientação antes do fluxo."
+   ]
+  },
+  {
+   "t": "Cálculo vetorial: Green, Stokes e Gauss",
+   "frase": "Green, Stokes e Gauss ligam o que acontece dentro de uma região ao que acontece na borda.",
+   "gancho": "Para saber quantas pessoas ganhou uma sala, você pode contar só quem passa pelas portas.",
+   "palavras": [
+    [
+     "divergente",
+     "quanto o campo sai de cada ponto"
+    ],
+    [
+     "rotacional",
+     "quanto o campo faz girar em cada ponto"
+    ],
+    [
+     "circulação",
+     "soma do campo ao longo de um caminho fechado"
+    ],
+    [
+     "fronteira",
+     "a borda de uma região"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Num rio, um ralo puxa a água e um redemoinho a faz girar. O <b>divergente</b> mede o quanto sai ou entra num ponto. O <b>rotacional</b> mede o giro, como uma rodinha de pás. Se o rotacional é zero e não há buraco, o trabalho só depende dos pontos inicial e final.",
+     "ex": [
+      "\\(\\vec F=(x,y)\\): divergente \\(1+1=2\\), sai de todo ponto.",
+      "\\(\\vec F=(-y,x)\\): divergente \\(0\\).",
+      "Giro dele: \\(1-(-1)=2\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Divergente",
+       "mede o que sai ou entra"
+      ],
+      "b": [
+       "Rotacional",
+       "mede o que gira"
+      ]
+     }
+    },
+    {
+     "s": "Pense em muitas rodinhas girando lado a lado. Entre vizinhas, os giros se anulam, e só sobra o movimento na borda. É o <b>Teorema de Green</b>: a volta pela borda, no sentido anti-horário, é a soma do giro de dentro. Dá até para medir áreas andando pela borda.",
+     "ex": [
+      "\\(\\vec F=(-y,x)\\) num quadrado de lado 3.",
+      "O giro é \\(2\\) e a área é \\(9\\).",
+      "A circulação na borda é \\(18\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Borda anti-horária",
+       "Calcule o giro dentro",
+       "Some sobre a área"
+      ]
+     }
+    },
+    {
+     "s": "Encha uma bexiga de sabão: o ar que sai pela casca vem do que é criado dentro. <b>Gauss</b> diz que o fluxo para fora é a soma do divergente no volume. <b>Stokes</b> faz o mesmo com giro numa superfície e sua borda. Você escolhe o lado mais fácil de calcular.",
+     "ex": [
+      "\\(\\vec F=(x,y,z)\\) numa bola de raio 3.",
+      "Divergente \\(3\\), volume \\(36\\pi\\).",
+      "Fluxo \\(3\\cdot 36\\pi=108\\pi\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "teorema",
+       "borda",
+       "dentro"
+      ],
+      "lin": [
+       [
+        "Green",
+        "curva",
+        "área plana"
+       ],
+       [
+        "Stokes",
+        "curva",
+        "superfície"
+       ],
+       [
+        "Gauss",
+        "superfície",
+        "volume"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "As leis da eletricidade e do magnetismo dizem como campos saem de cargas e giram ao redor de mudanças. Na gravidade, vale uma regra parecida: dentro de um planeta uniforme, só a massa abaixo de você puxa. Na água, o que entra menos o que sai explica a mudança de massa.",
+     "ex": [
+      "Planeta uniforme, \\(g=10\\) na superfície.",
+      "Na metade do raio: \\(g=10\\cdot 0{,}5=5\\).",
+      "No centro: \\(g=0\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.25,
+        2.5
+       ],
+       [
+        0.5,
+        5
+       ],
+       [
+        0.75,
+        7.5
+       ],
+       [
+        1,
+        10
+       ]
+      ],
+      "x": "fração do raio",
+      "y": "g (m/s²)"
+     }
+    }
+   ],
+   "resumo": [
+    "Divergente mede fontes, rotacional mede giro.",
+    "Green: borda plana igual a soma do giro dentro.",
+    "Gauss: fluxo para fora igual às fontes.",
+    "Confira orientação e buracos."
+   ]
+  }
+ ]
+}

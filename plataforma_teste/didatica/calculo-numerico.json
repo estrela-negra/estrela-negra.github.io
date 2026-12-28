@@ -1,0 +1,1041 @@
+{
+ "slug": "calculo-numerico",
+ "aulas": [
+  {
+   "t": "Erros e aritmética de ponto flutuante",
+   "frase": "O computador guarda números com poucas casas, e certas contas transformam um errinho em um errão.",
+   "gancho": "Sua calculadora mostra 1 dividido por 3 como 0,3333333. Falta um pedaço. Você vai ver quando esse pedaço pode estragar tudo.",
+   "palavras": [
+    [
+     "erro absoluto",
+     "diferença entre o valor certo e o aproximado"
+    ],
+    [
+     "erro relativo",
+     "erro comparado com o tamanho do valor certo"
+    ],
+    [
+     "arredondamento",
+     "corte das casas que não cabem na memória"
+    ],
+    [
+     "cancelamento",
+     "perda de casas ao subtrair números quase iguais"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Se você mede uma mesa com régua, já há erro. Se simplifica o problema, há erro de <b>modelagem</b>. Se para uma conta infinita no meio, há <b>truncamento</b>. Se corta casas decimais, há <b>arredondamento</b>. Para julgar a gravidade, compare o erro com o tamanho da coisa: errar um metro numa estrada é pouco, numa porta é muito.",
+     "ex": [
+      "Valor certo 200, aproximação 198.",
+      "Erro absoluto: \\(200 - 198 = 2\\).",
+      "Erro relativo: \\(2/200 = 0{,}01\\), ou 1%.",
+      "O mesmo erro 2 em um valor 4 seria 50%."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Errar 2 em 200",
+       "erro relativo de 1%"
+      ],
+      "b": [
+       "Errar 2 em 4",
+       "erro relativo de 50%"
+      ]
+     }
+    },
+    {
+     "s": "O computador escreve números em binário, só com zeros e uns, num espaço de tamanho fixo. O padrão usado se chama <b>IEEE 754</b>. Alguns decimais simples, como 0,1, não terminam em binário, e sobra um pedaço. Por isso duas contas que deveriam dar igual podem diferir na última casa. Compare com uma folga, a tolerância.",
+     "ex": [
+      "Em um terço decimal, \\(0{,}333 + 0{,}333 + 0{,}333 = 0{,}999\\).",
+      "O certo seria 1: faltou \\(0{,}001\\).",
+      "Com tolerância \\(0{,}01\\), aceitamos como igual."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Número decimal",
+       "Vira binário",
+       "Cabe em 64 bits",
+       "Sobra é arredondada"
+      ]
+     }
+    },
+    {
+     "s": "Imagine pesar um caminhão com e sem uma moeda para descobrir o peso da moeda. A diferença se perde no erro da balança. No computador é igual: subtrair dois números quase iguais apaga as casas certas e sobra lixo. Isso é o <b>cancelamento catastrófico</b>. A cura é reescrever a fórmula para não subtrair.",
+     "ex": [
+      "Guardando 4 casas úteis: \\(a = 1{,}0004\\) vira \\(1{,}000\\).",
+      "Então \\(a - 1\\) dá \\(0\\), mas o certo é \\(0{,}0004\\).",
+      "O erro relativo foi de 100%."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Fórmula que subtrai",
+       "perde casas"
+      ],
+      "b": [
+       "Fórmula reescrita",
+       "mantém as casas"
+      ]
+     }
+    },
+    {
+     "s": "Para calcular a inclinação de uma curva, você usa dois pontos bem próximos. Quanto mais próximos, mais parecido com a inclinação real. Mas os valores ficam quase iguais, e o arredondamento aparece. Há um passo do meio que é o melhor. Falhas assim, com relógios e conversões de números, já causaram acidentes reais.",
+     "ex": [
+      "Para \\(f = x^2\\) em \\(x = 3\\), a inclinação certa é 6.",
+      "Com \\(h = 1\\): \\((16 - 9)/1 = 7\\), erro 1.",
+      "Com \\(h = 0{,}1\\): \\((9{,}61 - 9)/0{,}1 = 6{,}1\\), erro \\(0{,}1\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "passo h",
+       "resultado",
+       "erro de corte"
+      ],
+      "lin": [
+       [
+        "1",
+        "7",
+        "1"
+       ],
+       [
+        "0,1",
+        "6,1",
+        "0,1"
+       ],
+       [
+        "0,01",
+        "6,01",
+        "0,01"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Olhe o erro relativo para saber se é grave.",
+    "Não compare decimais do computador com igualdade exata.",
+    "Evite subtrair números quase iguais.",
+    "Passo pequeno demais também piora a resposta."
+   ]
+  },
+  {
+   "t": "Zeros de funções: bisseção, Newton-Raphson e secante",
+   "frase": "Para achar onde uma função vale zero, você pode cortar o intervalo ou seguir retas até lá.",
+   "gancho": "Você tenta adivinhar um número e alguém diz só maior ou menor. Cortando ao meio a cada vez, acha rápido. Computadores fazem o mesmo.",
+   "palavras": [
+    [
+     "raiz",
+     "valor de x em que a função vale zero"
+    ],
+    [
+     "bisseção",
+     "cortar o intervalo ao meio e ficar com a metade certa"
+    ],
+    [
+     "derivada",
+     "a inclinação da curva num ponto"
+    ],
+    [
+     "convergência",
+     "aproximação cada vez maior da resposta certa"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Antes de procurar, cerque o alvo. Se a função é contínua e tem sinais opostos nas duas pontas, existe zero no meio: para ir de baixo para cima é preciso cruzar. A <b>bisseção</b> calcula o ponto do meio e fica com a metade onde o sinal troca. A cada passo, a dúvida cai pela metade.",
+     "ex": [
+      "\\(f(x) = x^2 - 5\\): \\(f(2) = -1\\) e \\(f(3) = 4\\).",
+      "Meio: \\(f(2{,}5) = 1{,}25\\), positivo, fica \\([2;\\ 2{,}5]\\).",
+      "Meio: \\(f(2{,}25) = 0{,}0625\\), fica \\([2;\\ 2{,}25]\\)."
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 2,
+      "ate": 3,
+      "passo": 0.25,
+      "marcas": [
+       [
+        2,
+        "a"
+       ],
+       [
+        2.25,
+        "novo b"
+       ],
+       [
+        3,
+        "b"
+       ]
+      ],
+      "leg": "a raiz de 5 está aqui"
+     }
+    },
+    {
+     "s": "Imagine descer uma ladeira mirando em linha reta. <b>Newton-Raphson</b> troca a curva pela reta que só encosta nela, a tangente, e pula para onde essa reta cruza o zero. Perto da raiz, o número de casas certas quase dobra a cada passo. Longe dela, ou onde a curva está quase deitada, o pulo pode errar feio.",
+     "ex": [
+      "Para \\(x^2 - 5\\), o passo é \\(x - (x^2 - 5)/(2x)\\).",
+      "De \\(x = 2\\): \\(2 + 1/4 = 2{,}25\\).",
+      "De \\(2{,}25\\): \\(2{,}25 - 0{,}0625/4{,}5 \\approx 2{,}2361\\).",
+      "A raiz certa é \\(2{,}23607\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "passo",
+       "x",
+       "erro"
+      ],
+      "lin": [
+       [
+        "0",
+        "2",
+        "0,236"
+       ],
+       [
+        "1",
+        "2,25",
+        "0,014"
+       ],
+       [
+        "2",
+        "2,2361",
+        "0,00004"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "E se você não sabe a inclinação? Use a reta que passa pelos dois últimos pontos: é a <b>secante</b>. Cada passo custa uma conta nova da função. A <b>ordem</b> de um método diz quão rápido o erro encolhe: bisseção é 1, secante cerca de 1,6 e Newton 2. Programas bons misturam segurança e velocidade.",
+     "ex": [
+      "\\(x^2 - 5\\) com \\(x_0 = 2\\) e \\(x_1 = 3\\).",
+      "Valores: \\(-1\\) e \\(4\\).",
+      "Novo ponto: \\(3 - 4 \\times (3 - 2)/(4 - (-1)) = 2{,}2\\).",
+      "Já perto de \\(2{,}236\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Newton",
+       "precisa da derivada, muito rápido"
+      ],
+      "b": [
+       "Secante",
+       "usa dois pontos, quase tão rápido"
+      ]
+     }
+    },
+    {
+     "s": "Para saber onde um planeta está numa data, aparece uma equação que não se resolve isolando a letra. É a <b>equação de Kepler</b>. Programas resolvem com Newton, começando num bom chute. Tubos, circuitos e ondas trazem equações parecidas. A receita é sempre: cercar a raiz, chegar perto com segurança e terminar com um método rápido.",
+     "ex": [
+      "Resolva \\(x = 2 + \\operatorname{sen}(x)/2\\) repetindo, a partir de \\(x = 2\\).",
+      "\\(x_1 = 2 + 0{,}909/2 = 2{,}455\\).",
+      "\\(x_2 = 2 + \\operatorname{sen}(2{,}455)/2 \\approx 2{,}317\\).",
+      "A sequência fecha perto de \\(2{,}354\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Faça um esboço",
+       "Cerque a raiz",
+       "Aproxime com segurança",
+       "Acelere com Newton"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Isole a raiz com mudança de sinal.",
+    "Bisseção é lenta e segura.",
+    "Newton é rápido perto da raiz.",
+    "A secante dispensa a derivada."
+   ]
+  },
+  {
+   "t": "Sistemas lineares: Gauss com pivoteamento, LU e condicionamento",
+   "frase": "Para resolver muitas equações juntas, zere coeficientes em ordem, trocando linhas para evitar divisores pequenos.",
+   "gancho": "Dois amigos compraram lanches e sucos e sabem só os totais. Para achar cada preço, você elimina uma incógnita. Computadores fazem com milhares.",
+   "palavras": [
+    [
+     "sistema linear",
+     "várias equações com as mesmas incógnitas, sem potências"
+    ],
+    [
+     "pivô",
+     "número usado para zerar os que estão abaixo dele"
+    ],
+    [
+     "fatoração LU",
+     "guardar a eliminação em duas tabelas triangulares"
+    ],
+    [
+     "número de condição",
+     "quanto o sistema amplia pequenos erros"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Você sabe que 1 lanche e 1 suco custam 12, e 2 lanches e 1 suco custam 19. Subtraindo, sobra o preço do lanche. A <b>eliminação de Gauss</b> faz isso em ordem: usa uma linha para apagar uma incógnita das de baixo, até formar um triângulo. Depois resolve de baixo para cima, a <b>retrossubstituição</b>.",
+     "ex": [
+      "\\(x + y = 12\\) e \\(2x + y = 19\\).",
+      "Linha 2 menos 2 vezes linha 1: \\(-y = -5\\).",
+      "Então \\(y = 5\\) e \\(x = 12 - 5 = 7\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "linha",
+       "x",
+       "y",
+       "total"
+      ],
+      "lin": [
+       [
+        "1",
+        "1",
+        "1",
+        "12"
+       ],
+       [
+        "2",
+        "0",
+        "-1",
+        "-5"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Dividir por um número quase zero gera números enormes, que engolem os demais. Por isso, antes de eliminar, escolha a linha com o maior valor na coluna e troque de lugar. Isso é o <b>pivoteamento parcial</b>. Os multiplicadores ficam com tamanho no máximo 1, e os erros não se ampliam.",
+     "ex": [
+      "Coluna com \\(0{,}001\\) em cima e \\(5\\) embaixo.",
+      "Sem trocar: \\(m = 5/0{,}001 = 5000\\).",
+      "Trocando: \\(m = 0{,}001/5 = 0{,}0002\\).",
+      "O segundo não amplifica erros."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Sem troca",
+       "multiplicador 5000"
+      ],
+      "b": [
+       "Com troca",
+       "multiplicador 0,0002"
+      ]
+     }
+    },
+    {
+     "s": "Se a máquina é a mesma e só mudam os totais, não refaça tudo. Guarde os multiplicadores numa tabela triangular \\(L\\) e o resultado da eliminação em \\(U\\). É como anotar uma receita para repetir depois. Essa <b>fatoração LU</b> torna cada novo conjunto de totais muito mais barato de resolver.",
+     "ex": [
+      "Para o sistema \\(x + y\\), \\(2x + y\\): \\(m = 2\\).",
+      "\\(U\\) tem linhas \\((1, 1)\\) e \\((0, -1)\\).",
+      "Com totais 10 e 17: \\(-y = 17 - 2 \\times 10 = -3\\).",
+      "Então \\(y = 3\\) e \\(x = 7\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Fatore uma vez",
+       "Resolva com L",
+       "Resolva com U"
+      ]
+     }
+    },
+    {
+     "s": "Se duas retas são quase paralelas, um empurrãozinho em uma move muito o cruzamento. Sistemas assim são <b>mal condicionados</b>. O <b>número de condição</b> diz quanto um erro nos dados pode crescer na resposta. Cada fator de 10 nesse número pode custar uma casa certa. O problema é do sistema, não do método.",
+     "ex": [
+      "\\(x + y = 2\\) e \\(x + 1{,}01y = 2{,}01\\) dão \\((1, 1)\\).",
+      "Mude \\(2{,}01\\) para \\(2{,}02\\).",
+      "Agora \\(0{,}01y = 0{,}02\\), \\(y = 2\\) e \\(x = 0\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Retas cruzando em ângulo aberto",
+       "resposta estável"
+      ],
+      "b": [
+       "Retas quase paralelas",
+       "resposta muito sensível"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Elimine para formar um triângulo e resolva de baixo para cima.",
+    "Troque linhas para usar o maior pivô.",
+    "Fatore uma vez e reaproveite para outros totais.",
+    "Sistema mal condicionado perde casas certas."
+   ]
+  },
+  {
+   "t": "Sistemas lineares: métodos iterativos de Jacobi e Gauss-Seidel",
+   "frase": "Em sistemas enormes, você chuta uma resposta e melhora repetindo contas simples até parar de mudar.",
+   "gancho": "Numa chapa quente, cada ponto fica na média dos vizinhos. Calculando médias de novo e de novo, o mapa de temperatura se acomoda.",
+   "palavras": [
+    [
+     "iteração",
+     "uma rodada de contas que usa o resultado anterior"
+    ],
+    [
+     "Jacobi",
+     "usa só os valores da rodada anterior"
+    ],
+    [
+     "Gauss-Seidel",
+     "usa cada valor novo assim que sai"
+    ],
+    [
+     "diagonal dominante",
+     "o coeficiente principal supera a soma dos outros"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Pense em ajustar várias torneiras para acertar a água: mexe numa, depois noutra, e repete. Aqui cada equação isola sua incógnita, e você usa um chute para calcular um melhor. É um <b>método iterativo</b>. Ele é ótimo quando a tabela do sistema é quase toda de zeros e grande demais para eliminar.",
+     "ex": [
+      "Equação \\(4x - y = 7\\) vira \\(x = (7 + y)/4\\).",
+      "Com chute \\(y = 0\\): \\(x = 1{,}75\\).",
+      "Com \\(y = 1\\): \\(x = 2\\).",
+      "Cada chute melhor gera um \\(x\\) melhor."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Isole cada incógnita",
+       "Chute valores",
+       "Calcule novos",
+       "Repita até estabilizar"
+      ]
+     }
+    },
+    {
+     "s": "Em <b>Jacobi</b>, todos calculam olhando o quadro antigo, como uma turma que só atualiza o mural no fim. Em <b>Gauss-Seidel</b>, cada resultado novo já é usado pelo colega seguinte. Como a informação circula mais rápido, muitas vezes chega à resposta em menos rodadas. Jacobi é mais fácil de dividir entre vários processadores.",
+     "ex": [
+      "\\(4x - y = 7\\) e \\(-x + 4y = 2\\), partindo de zero.",
+      "Jacobi: \\(x = 1{,}75\\) e \\(y = 2/4 = 0{,}5\\).",
+      "Gauss-Seidel: \\(x = 1{,}75\\) e \\(y = (2 + 1{,}75)/4 = 0{,}9375\\).",
+      "A resposta certa é \\(x = 2\\), \\(y = 1\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "método",
+       "x",
+       "y"
+      ],
+      "lin": [
+       [
+        "Jacobi",
+        "1,75",
+        "0,5"
+       ],
+       [
+        "Gauss-Seidel",
+        "1,75",
+        "0,9375"
+       ],
+       [
+        "exato",
+        "2",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Repetir nem sempre aproxima; às vezes os valores fogem. Há um teste fácil: em cada linha, o número principal deve ser maior que a soma dos outros, ignorando o sinal. Isso é <b>dominância diagonal</b> e garante a convergência. Se falhar, o método ainda pode funcionar: o critério exato usa o <b>raio espectral</b> menor que 1.",
+     "ex": [
+      "Linha \\(5, 1, 2\\): \\(5 > 1 + 2 = 3\\).",
+      "Linha com \\(2\\) principal e \\(3, 1\\): \\(2 < 4\\), falhou.",
+      "Se o erro cai à metade por rodada, 10 rodadas dividem por 1024."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Teste passa",
+       "converge com certeza"
+      ],
+      "b": [
+       "Teste falha",
+       "pode converger ou não"
+      ]
+     }
+    },
+    {
+     "s": "Numa chapa dividida em quadradinhos, cada ponto interno vira a média dos quatro vizinhos. Repetir isso é usar Jacobi ou Gauss-Seidel. Em grades finas fica lento. O truque <b>SOR</b> dá um passo um pouco maior que o sugerido, como quem antecipa o caminho, e economiza muitas rodadas.",
+     "ex": [
+      "Vizinhos a 100, 60, 40 e 20 graus.",
+      "Média: \\(220/4 = 55\\).",
+      "Se o valor antigo era 45 e \\(\\omega = 1{,}5\\):",
+      "SOR dá \\(45 + 1{,}5 \\times 10 = 60\\)."
+     ],
+     "v": {
+      "tipo": "grade",
+      "l": 3,
+      "c": 3,
+      "cheias": 9,
+      "leg": "grade de pontos da chapa"
+     }
+    }
+   ],
+   "resumo": [
+    "Isole uma incógnita em cada equação.",
+    "Gauss-Seidel aproveita logo os valores novos.",
+    "Diagonal dominante garante que converge.",
+    "Passo pequeno nem sempre significa erro pequeno."
+   ]
+  },
+  {
+   "t": "Interpolação polinomial: Lagrange, Newton, fenômeno de Runge e splines",
+   "frase": "Interpolar é desenhar uma curva que passa pelos pontos conhecidos para estimar o que há entre eles.",
+   "gancho": "Você mediu a temperatura às 8 e às 10 horas. Quanto era às 9? Ligar os pontos com uma curva dá um palpite razoável.",
+   "palavras": [
+    [
+     "interpolação",
+     "estimar valores entre pontos conhecidos passando por eles"
+    ],
+    [
+     "nó",
+     "cada ponto de x em que o valor é conhecido"
+    ],
+    [
+     "polinômio",
+     "soma de potências de x com coeficientes"
+    ],
+    [
+     "spline",
+     "várias curvas curtas emendadas suavemente"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Por dois pontos passa uma reta; por três, uma parábola. A regra continua: \\(n+1\\) pontos definem um só polinômio de grau até \\(n\\). A forma de <b>Lagrange</b> monta esse polinômio como uma soma de peças. Cada peça vale 1 num ponto e 0 nos outros, como um interruptor.",
+     "ex": [
+      "Pontos \\((0, 1)\\) e \\((2, 5)\\).",
+      "Peças em \\(x = 1\\): ambas valem \\(0{,}5\\).",
+      "\\(p(1) = 1 \\times 0{,}5 + 5 \\times 0{,}5 = 3\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "x": "x",
+      "y": "y"
+     }
+    },
+    {
+     "s": "Se aparece um ponto novo, seria chato refazer tudo. A forma de <b>Newton</b> constrói o polinômio em camadas. Os coeficientes saem das <b>diferenças divididas</b>: quanto o valor muda dividido por quanto \\(x\\) mudou, e depois o mesmo sobre essas taxas. Um ponto novo só acrescenta mais uma camada.",
+     "ex": [
+      "Pontos \\((0, 1)\\), \\((1, 2)\\), \\((2, 5)\\).",
+      "Taxas: \\((2 - 1)/1 = 1\\) e \\((5 - 2)/1 = 3\\).",
+      "Segunda ordem: \\((3 - 1)/2 = 1\\).",
+      "\\(p(x) = 1 + x + x(x - 1) = x^2 + 1\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "x",
+       "y",
+       "1ª taxa",
+       "2ª taxa"
+      ],
+      "lin": [
+       [
+        "0",
+        "1",
+        "1",
+        "1"
+       ],
+       [
+        "1",
+        "2",
+        "3",
+        ""
+       ],
+       [
+        "2",
+        "5",
+        "",
+        ""
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Seria natural achar que mais pontos sempre melhoram. Nem sempre. Com pontos igualmente espaçados e grau alto, a curva pode sacudir nas pontas, como uma corda agitada. É o <b>fenômeno de Runge</b>. Uma cura é juntar mais pontos perto das pontas, nos <b>nós de Chebyshev</b>. Outra é usar várias curvas baixas.",
+     "ex": [
+      "Três nós de Chebyshev em \\([-1, 1]\\): \\(\\cos(30°)\\), \\(\\cos(90°)\\), \\(\\cos(150°)\\).",
+      "Eles valem \\(0{,}866\\); \\(0\\); \\(-0{,}866\\).",
+      "Com muitos nós, eles se apertam perto de \\(-1\\) e \\(1\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "grau 4",
+        0.44
+       ],
+       [
+        "grau 8",
+        1.05
+       ],
+       [
+        "grau 12",
+        3.66
+       ]
+      ],
+      "un": "erro, pontos iguais"
+     }
+    },
+    {
+     "s": "Uma <b>spline cúbica</b> é uma fileira de curvas de grau 3, uma entre cada par de pontos. Nas emendas, elas têm o mesmo valor, a mesma inclinação e a mesma curvatura, sem quinas. É como uma régua flexível presa por pinos. Programas de desenho, fontes de letras e movimentos de robôs usam essa ideia.",
+     "ex": [
+      "Com 5 pontos há 4 trechos.",
+      "Cada cúbica tem 4 coeficientes: \\(4 \\times 4 = 16\\).",
+      "Há \\(16 - 2 = 14\\) condições de passagem e emenda.",
+      "Faltam 2, que vêm das pontas."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Divida em trechos",
+       "Use uma cúbica em cada",
+       "Emende sem quinas",
+       "Fixe as pontas"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Há um só polinômio de grau até n por n mais 1 pontos.",
+    "Lagrange monta direto; Newton aceita pontos novos.",
+    "Grau alto com pontos igualmente espaçados pode oscilar.",
+    "Spline usa curvas curtas e suaves."
+   ]
+  },
+  {
+   "t": "Ajuste de curvas pelo método dos mínimos quadrados",
+   "frase": "Mínimos quadrados acham a curva que passa mais perto de dados com ruído, sem passar em todos.",
+   "gancho": "Você anotou horas de estudo e nota de vários colegas. Os pontos se espalham, mas há uma tendência. Uma reta pode resumi-la.",
+   "palavras": [
+    [
+     "resíduo",
+     "diferença entre o dado e o valor da curva"
+    ],
+    [
+     "ajuste",
+     "escolha dos números da curva que melhor acompanham os dados"
+    ],
+    [
+     "equações normais",
+     "sistema que dá os números do melhor ajuste"
+    ],
+    [
+     "linearizar",
+     "transformar uma curva em reta para ajustar"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Se os pontos têm tremidas de medição, passar por todos é copiar o erro. Melhor escolher uma família, como as retas, e achar a que erra menos no total. O erro de cada ponto é o <b>resíduo</b>. Somar os quadrados impede que erros positivos cancelem negativos, e castiga mais os erros grandes.",
+     "ex": [
+      "Resíduos \\(1\\), \\(-1\\), \\(2\\), \\(-2\\) somam \\(0\\).",
+      "Parece perfeito, mas não é.",
+      "Quadrados: \\(1 + 1 + 4 + 4 = 10\\).",
+      "Uma reta com soma menor é melhor."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Interpolação",
+       "passa por todos os pontos"
+      ],
+      "b": [
+       "Ajuste",
+       "passa perto, mostra a tendência"
+      ]
+     }
+    },
+    {
+     "s": "Para achar a melhor reta, você quer o ponto mais baixo da soma dos erros. Ali as inclinações zeram, e saem duas equações com duas incógnitas: as <b>equações normais</b>. Em modelos maiores, o computador usa métodos mais cuidadosos com os arredondamentos. A reta sempre passa pelo ponto das médias.",
+     "ex": [
+      "Pontos \\((0, 1)\\), \\((1, 2)\\), \\((2, 4)\\): \\(m = 3\\), \\(\\sum x = 3\\), \\(\\sum y = 7\\).",
+      "\\(\\sum x^2 = 5\\) e \\(\\sum xy = 10\\).",
+      "\\(a_1 = (30 - 21)/(15 - 9) = 1{,}5\\).",
+      "\\(a_0 = 7/3 - 1{,}5 = 5/6\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "x",
+       "y",
+       "reta"
+      ],
+      "lin": [
+       [
+        "0",
+        "1",
+        "0,83"
+       ],
+       [
+        "1",
+        "2",
+        "2,33"
+       ],
+       [
+        "2",
+        "4",
+        "3,83"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Depois de ajustar, confira o que sobrou. Os resíduos devem parecer sorteados, sem desenho. Se formam um arco, a reta é o modelo errado. O <b>R²</b> diz quanto da variação dos dados a reta explica. Cada coeficiente tem incerteza, então não escreva casas demais.",
+     "ex": [
+      "No ajuste anterior, resíduos: \\(1/6\\), \\(-1/3\\), \\(1/6\\).",
+      "Soma dos quadrados: \\(1/6 \\approx 0{,}167\\).",
+      "Variação total: \\(42/9 \\approx 4{,}667\\).",
+      "\\(R^2 = 1 - 0{,}167/4{,}667 \\approx 0{,}964\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ajuste a reta",
+       "Calcule os resíduos",
+       "Procure desenhos neles",
+       "Informe a incerteza"
+      ]
+     }
+    },
+    {
+     "s": "Algumas curvas viram retas com um truque, como o logaritmo. Um decaimento exponencial vira reta quando você usa \\(\\ln y\\). Aí basta o ajuste simples. Mas os erros mudam de peso, e valores pequenos passam a mandar mais. Para acabamento fino, use esse resultado como chute de um ajuste não linear.",
+     "ex": [
+      "Dados \\(y = 8, 4, 2\\) nos tempos \\(0, 1, 2\\).",
+      "\\(\\ln y \\approx 2{,}08;\\ 1{,}39;\\ 0{,}69\\).",
+      "Cai \\(0{,}69\\) a cada passo.",
+      "Logo \\(y = 8e^{-0{,}69t}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        2.08
+       ],
+       [
+        1,
+        1.39
+       ],
+       [
+        2,
+        0.69
+       ]
+      ],
+      "x": "t",
+      "y": "ln y"
+     }
+    }
+   ],
+   "resumo": [
+    "Ajuste não força a curva por todos os pontos.",
+    "Minimize a soma dos quadrados dos resíduos.",
+    "Olhe os resíduos, não só o R².",
+    "Linearizar muda o que se minimiza."
+   ]
+  },
+  {
+   "t": "Integração numérica: trapézio, Simpson e quadratura de Gauss",
+   "frase": "Para calcular áreas sob curvas, troque a curva por retas ou parábolas e some poucos valores.",
+   "gancho": "Para saber quanto você andou, basta o velocímetro anotado a cada minuto. Somando pedaços de área, sai a distância aproximada.",
+   "palavras": [
+    [
+     "integral",
+     "área acumulada embaixo de uma curva"
+    ],
+    [
+     "trapézio",
+     "aproxima cada pedaço da curva por uma reta"
+    ],
+    [
+     "Simpson",
+     "aproxima cada par de pedaços por uma parábola"
+    ],
+    [
+     "quadratura de Gauss",
+     "escolhe pontos e pesos especiais para errar menos"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "A área de uma forma curva é difícil, mas a de um trapézio é fácil. Então trocamos a curva por uma reta entre dois pontos, ou por uma parábola entre três: essa é a regra de <b>Simpson</b>. Com vários pedaços pequenos, somamos tudo. Cada fórmula é uma soma de alturas com pesos.",
+     "ex": [
+      "\\(f = x^2\\) de 0 a 2.",
+      "Trapézio: \\((2/2)(0 + 4) = 4\\).",
+      "Simpson: \\((1/3)(0 + 4 \\times 1 + 4) = 8/3\\).",
+      "O valor certo é \\(8/3\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0.25
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        1.5,
+        2.25
+       ],
+       [
+        2,
+        4
+       ]
+      ],
+      "x": "x",
+      "y": "f(x)"
+     }
+    },
+    {
+     "s": "Quanto menor o pedaço, menor o erro, mas em ritmos diferentes. No trapézio, cortar o passo pela metade divide o erro por cerca de 4. Em Simpson, por cerca de 16. Comparando duas aproximações, dá para cancelar parte do erro. Isso é a <b>extrapolação de Richardson</b>.",
+     "ex": [
+      "Integral de \\(x^2\\) de 0 a 2, certo \\(\\approx 2{,}667\\).",
+      "\\(T_1 = 4\\) (erro \\(1{,}333\\)); \\(T_2 = 3\\) (erro \\(0{,}333\\)).",
+      "O erro caiu 4 vezes.",
+      "\\((4 \\times 3 - 4)/3 = 8/3\\), exato."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "pedaços",
+       "trapézio",
+       "erro"
+      ],
+      "lin": [
+       [
+        "1",
+        "4",
+        "1,333"
+       ],
+       [
+        "2",
+        "3",
+        "0,333"
+       ],
+       [
+        "4",
+        "2,75",
+        "0,083"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Até aqui os pontos eram igualmente espaçados. <b>Gauss</b> perguntou se escolher onde medir ajudaria. Ajuda muito: com apenas dois pontos bem escolhidos, o resultado é exato até polinômios de grau 3. Os pontos vêm dos polinômios de Legendre. Serve quando você pode calcular a função onde quiser.",
+     "ex": [
+      "Integral de \\(x^2\\) de \\(-1\\) a \\(1\\).",
+      "Pontos \\(\\pm 1/\\sqrt{3}\\), cada um com peso 1.",
+      "\\(x^2 = 1/3\\) em ambos.",
+      "Soma: \\(1/3 + 1/3 = 2/3\\), o valor exato."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Newton-Cotes",
+       "pontos fixos igualmente espaçados"
+      ],
+      "b": [
+       "Gauss",
+       "pontos e pesos escolhidos"
+      ]
+     }
+    },
+    {
+     "s": "Quando a função são medidas, como as de um sensor, o trapézio é o mais prático, mesmo com intervalos desiguais. Somando aceleração, sai velocidade; somando velocidade, posição. Cuidado: um errinho constante cresce com o tempo. Na prova, confira se há número par de pedaços e se o intervalo foi ajustado.",
+     "ex": [
+      "Velocidades 0, 4 e 6 m/s em 0, 1 e 2 s.",
+      "Primeiro pedaço: \\((0 + 4)/2 \\times 1 = 2\\) m.",
+      "Segundo: \\((4 + 6)/2 \\times 1 = 5\\) m.",
+      "Total: \\(7\\) m."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "0 a 1 s",
+        2
+       ],
+       [
+        "1 a 2 s",
+        5
+       ]
+      ],
+      "un": "m"
+     }
+    }
+   ],
+   "resumo": [
+    "Dividir em mais pedaços reduz o erro.",
+    "Metade do passo: trapézio erra 4 vezes menos.",
+    "Simpson exige número par de pedaços.",
+    "Dados medidos pedem quase sempre o trapézio."
+   ]
+  },
+  {
+   "t": "EDOs numéricas: Euler, Runge-Kutta e estabilidade",
+   "frase": "Para simular algo que muda, avance em passinhos, e escolha o método para não explodir.",
+   "gancho": "Num jogo, a bola precisa de nova posição a cada quadro. O programa soma um pequeno movimento de cada vez. Passos grandes geram trapalhadas.",
+   "palavras": [
+    [
+     "passo h",
+     "o pedacinho de tempo avançado de cada vez"
+    ],
+    [
+     "Euler",
+     "usa só a inclinação do começo do passo"
+    ],
+    [
+     "Runge-Kutta",
+     "combina várias inclinações dentro do passo"
+    ],
+    [
+     "instabilidade",
+     "erro que cresce até destruir a simulação"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Você está num ponto, sabe para onde a curva aponta e anda um pouco nessa direção. Depois olha de novo. Esse é o <b>método de Euler</b>. Cada passo erra um pouco, e os erros se somam. Cortar o passo pela metade só corta o erro total pela metade. Equações de ordem maior viram sistemas.",
+     "ex": [
+      "\\(y' = y\\), \\(y(0) = 1\\), passo \\(h = 0{,}5\\).",
+      "\\(y_1 = 1 + 0{,}5 \\times 1 = 1{,}5\\).",
+      "\\(y_2 = 1{,}5 + 0{,}5 \\times 1{,}5 = 2{,}25\\).",
+      "O certo em \\(t = 1\\) é \\(2{,}718\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        1
+       ],
+       [
+        0.5,
+        1.5
+       ],
+       [
+        1,
+        2.25
+       ]
+      ],
+      "x": "t",
+      "y": "y"
+     }
+    },
+    {
+     "s": "Antes de dar o passo, por que não espiar o meio e o fim? O <b>RK4</b> calcula quatro inclinações e faz uma média, dando mais peso às do meio. O erro total cai com \\(h\\) à quarta potência: metade do passo, um dezesseis avos do erro. Por isso é um dos métodos mais usados.",
+     "ex": [
+      "\\(y' = y\\), \\(h = 1\\), \\(y_0 = 1\\): \\(k_1 = 1\\), \\(k_2 = 1{,}5\\).",
+      "\\(k_3 = 1{,}75\\) e \\(k_4 = 2{,}75\\).",
+      "\\(y_1 = 1 + (1 + 3 + 3{,}5 + 2{,}75)/6 \\approx 2{,}708\\).",
+      "Euler daria apenas \\(2\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Euler",
+       "uma inclinação por passo"
+      ],
+      "b": [
+       "RK4",
+       "quatro inclinações por passo"
+      ]
+     }
+    },
+    {
+     "s": "Às vezes a solução verdadeira só diminui, mas a simulação fica pulando e cresce. O passo foi grande demais: isso é <b>instabilidade</b>. Problemas com partes muito rápidas e muito lentas, chamados <b>rígidos</b>, sofrem muito. Os métodos <b>implícitos</b> usam a inclinação do ponto de chegada e aceitam passos maiores.",
+     "ex": [
+      "\\(y' = -4y\\), \\(y_0 = 1\\). Euler multiplica por \\(1 - 4h\\).",
+      "Com \\(h = 0{,}1\\): \\(0{,}6\\), decai.",
+      "Com \\(h = 1\\): \\(-3\\), explode.",
+      "Implícito com \\(h = 1\\): \\(1/5\\), decai."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "h",
+       "fator de Euler",
+       "efeito"
+      ],
+      "lin": [
+       [
+        "0,1",
+        "0,6",
+        "decai"
+       ],
+       [
+        "0,4",
+        "-0,6",
+        "decai pulando"
+       ],
+       [
+        "1",
+        "-3",
+        "explode"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Para simular um planeta, guardamos posição e velocidade e avançamos juntas. Com Euler simples, a órbita abre como espiral, porque o método injeta energia. Métodos <b>simpléticos</b>, como o leapfrog, mantêm a energia oscilando sem fugir. Sempre rode de novo com passo menor e veja se a resposta muda.",
+     "ex": [
+      "Mola: \\(x' = v\\), \\(v' = -x\\), início \\((1, 0)\\), \\(h = 0{,}5\\).",
+      "Euler: \\((1;\\ -0{,}5)\\).",
+      "Energia \\(x^2 + v^2\\) foi de \\(1\\) para \\(1{,}25\\).",
+      "Cresceu sem motivo físico."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Euler explícito",
+       "energia cresce"
+      ],
+      "b": [
+       "Método simplético",
+       "energia fica limitada"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Euler é simples e de ordem 1.",
+    "RK4 usa quatro inclinações e é muito mais preciso.",
+    "Passo grande demais pode explodir.",
+    "Órbitas longas pedem método simplético."
+   ]
+  }
+ ]
+}

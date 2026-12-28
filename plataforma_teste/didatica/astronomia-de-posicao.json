@@ -1,0 +1,949 @@
+{
+ "slug": "astronomia-de-posicao",
+ "aulas": [
+  {
+   "t": "Esfera celeste e coordenadas",
+   "frase": "Para achar um astro no céu basta saber a direção dele, medida com ângulos.",
+   "gancho": "Você quer mostrar uma estrela a um amigo. Dizer que ela está ali não ajuda. Com dois ângulos, qualquer pessoa consegue achá-la.",
+   "palavras": [
+    [
+     "esfera celeste",
+     "esfera imaginária em volta de você, onde cada astro é um ponto"
+    ],
+    [
+     "zênite",
+     "o ponto do céu exatamente acima da sua cabeça"
+    ],
+    [
+     "declinação",
+     "a latitude do céu, contada a partir do equador celeste"
+    ],
+    [
+     "ascensão reta",
+     "a longitude do céu, medida em horas"
+    ],
+    [
+     "ângulo horário",
+     "quanto um astro já andou desde que cruzou o meridiano"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Olhe as luzes distantes de uma cidade à noite. Você sabe para onde apontar, mas não sabe qual está mais longe. No céu é igual. Imaginamos uma bola enorme em volta de você, a <b>esfera celeste</b>, com os astros colados nela. Só importa a direção. Por isso a separação entre duas estrelas é um <b>ângulo</b>. A altura do polo do céu é igual à sua latitude.",
+     "ex": [
+      "Você está numa cidade de latitude \\(30^\\circ\\) sul.",
+      "O polo sul celeste fica \\(30^\\circ\\) acima do horizonte, para o sul.",
+      "Do polo até o zênite faltam \\(90 - 30 = 60^\\circ\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "No equador",
+       "polo celeste no horizonte"
+      ],
+      "b": [
+       "No polo da Terra",
+       "polo celeste no zênite"
+      ]
+     }
+    },
+    {
+     "s": "Há dois jeitos de dar um endereço no céu. Um usa o seu chão: <b>altura</b> é quanto você levanta a cabeça, e <b>azimute</b> é quanto você gira a partir do norte. Esses números mudam o tempo todo. O outro está preso às estrelas: <b>declinação</b>, como a latitude, e <b>ascensão reta</b>, como a longitude. Este quase não muda, então serve para os catálogos.",
+     "ex": [
+      "Uma estrela tem ascensão reta de \\(3\\,\\mathrm{h}\\).",
+      "Cada hora vale \\(15^\\circ\\), porque \\(360/24 = 15\\).",
+      "Em graus: \\(3 \\times 15 = 45^\\circ\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Sistema",
+       "preso a",
+       "números"
+      ],
+      "lin": [
+       [
+        "horizontal",
+        "chão",
+        "altura e azimute"
+       ],
+       [
+        "equatorial",
+        "estrelas",
+        "declinação e ascensão reta"
+       ],
+       [
+        "eclíptico",
+        "órbita da Terra",
+        "longitude e latitude"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Pense num relógio que diz qual faixa do céu está passando agora na linha que vai do norte ao sul, por cima de você. Essa linha é o <b>meridiano</b>. O relógio é o <b>tempo sideral</b>. O <b>ângulo horário</b> \\(H\\) diz há quanto tempo a estrela passou por ali. Quando \\(H = 0\\), ela está no ponto mais alto. Com ele, a declinação e a latitude, calcula-se a altura.",
+     "ex": [
+      "Tempo sideral de \\(10\\,\\mathrm{h}\\), estrela com ascensão reta \\(8\\,\\mathrm{h}\\): \\(H = 10 - 8 = 2\\,\\mathrm{h}\\).",
+      "Ela passou do meridiano há duas horas, ou \\(30^\\circ\\) para oeste.",
+      "No meridiano, com \\(\\varphi = -20^\\circ\\) e \\(\\delta = -50^\\circ\\): \\(h = 90 - 30 = 60^\\circ\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "H = \\mathrm{TSL} - \\alpha",
+      "leg": [
+       "H: ângulo horário",
+       "TSL: tempo sideral local",
+       "α: ascensão reta"
+      ]
+     }
+    },
+    {
+     "s": "Algumas estrelas giram em volta do polo sem nunca descer abaixo do chão. São as <b>circumpolares</b>, como um carrossel que você vê inteiro. Outras nascem a leste e se põem a oeste. Há também as que, da sua cidade, nunca aparecem. Tudo depende da sua latitude e da declinação da estrela. Uma estrela passa exatamente sobre a sua cabeça quando a declinação dela é igual à latitude.",
+     "ex": [
+      "Latitude \\(40^\\circ\\) sul: o limite é \\(90 - 40 = 50^\\circ\\).",
+      "Estrela com \\(\\delta = -60^\\circ\\) passa do limite: nunca se põe.",
+      "Estrela com \\(\\delta = +60^\\circ\\): nunca aparece dali."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Declinação igual à latitude",
+       "passa pelo zênite"
+      ],
+      "b": [
+       "Declinação zero",
+       "nasce no leste e se põe no oeste"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "No céu, distâncias são ângulos.",
+    "A altura do polo celeste é igual à latitude.",
+    "Altura e azimute mudam; declinação e ascensão reta quase não.",
+    "O ângulo horário zero marca o ponto mais alto."
+   ]
+  },
+  {
+   "t": "Trigonometria esférica e conversão de coordenadas",
+   "frase": "Na esfera, os triângulos são feitos de arcos, e suas regras transformam um endereço do céu em outro.",
+   "gancho": "No mapa de um voo longo, a rota do avião parece uma curva. Na verdade é o caminho mais curto. Você vai entender por quê.",
+   "palavras": [
+    [
+     "círculo máximo",
+     "círculo na esfera cujo plano passa pelo centro dela"
+    ],
+    [
+     "triângulo esférico",
+     "figura de três arcos de círculo máximo"
+    ],
+    [
+     "azimute",
+     "ângulo ao longo do horizonte, contado do norte para leste"
+    ],
+    [
+     "distância angular",
+     "ângulo entre as direções de dois astros"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Estique um barbante entre duas cidades num globo. Ele se deita sobre um <b>círculo máximo</b>, um círculo que divide a bola em duas metades iguais. Três desses arcos formam um <b>triângulo esférico</b>. Nele, até os lados são medidos em graus. Os três ângulos somam mais de \\(180^\\circ\\), porque a superfície é curva. Quanto maior o triângulo, maior essa sobra.",
+     "ex": [
+      "Triângulo com ângulos de \\(90^\\circ\\), \\(90^\\circ\\) e \\(60^\\circ\\).",
+      "Soma: \\(90 + 90 + 60 = 240^\\circ\\).",
+      "Sobra em relação ao plano: \\(240 - 180 = 60^\\circ\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "No papel",
+       "três ângulos somam 180 graus"
+      ],
+      "b": [
+       "Na bola",
+       "três ângulos somam mais de 180 graus"
+      ]
+     }
+    },
+    {
+     "s": "Se você conhece duas estradas que saem de um ponto e o ângulo entre elas, consegue achar a distância entre as pontas. Na esfera, a <b>lei dos cossenos</b> faz isso com arcos. A <b>lei dos senos</b> liga cada lado ao ângulo da frente. Cuidado: a calculadora só devolve uma das respostas possíveis de um ângulo. Com seno e cosseno juntos, você sabe em qual quarto da volta está.",
+     "ex": [
+      "Lados \\(b = c = 90^\\circ\\) e ângulo \\(A = 50^\\circ\\).",
+      "Como \\(\\cos 90^\\circ = 0\\), o primeiro termo some.",
+      "Sobra \\(\\cos a = \\cos 50^\\circ\\), logo \\(a = 50^\\circ\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\cos a = \\cos b\\,\\cos c + \\operatorname{sen} b\\,\\operatorname{sen} c\\,\\cos A",
+      "leg": [
+       "a, b, c: lados, em ângulos",
+       "A: ângulo oposto ao lado a"
+      ]
+     }
+    },
+    {
+     "s": "Ligue três pontos do céu: o polo, o ponto sobre sua cabeça e a estrela. Esse é o <b>triângulo de posição</b>. Cada lado é o que falta para \\(90^\\circ\\): da latitude, da declinação e da altura. Aplicando a lei dos cossenos, o endereço das estrelas vira o endereço visto do seu quintal. No fundo, você só olhou a mesma seta com eixos girados.",
+     "ex": [
+      "Latitude \\(30^\\circ\\): o lado polo ao zênite mede \\(90 - 30 = 60^\\circ\\).",
+      "Declinação \\(20^\\circ\\): o lado polo à estrela mede \\(70^\\circ\\).",
+      "Altura \\(50^\\circ\\): o lado zênite à estrela mede \\(40^\\circ\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Lado",
+       "medida"
+      ],
+      "lin": [
+       [
+        "polo ao zênite",
+        "90 menos latitude"
+       ],
+       [
+        "polo ao astro",
+        "90 menos declinação"
+       ],
+       [
+        "zênite ao astro",
+        "90 menos altura"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Quer saber se a Lua e um planeta cabem na mesma foto? Você precisa do ângulo entre eles, a <b>distância angular</b>. Sai da mesma lei dos cossenos. Trocando declinação por latitude e ascensão reta por longitude, ela vale para cidades. O caminho mais curto entre elas é a <b>ortodromia</b>. Seguir sempre o mesmo rumo de bússola, a <b>loxodromia</b>, é mais longo.",
+     "ex": [
+      "Duas estrelas com a mesma ascensão reta, declinações \\(10^\\circ\\) e \\(14^\\circ\\).",
+      "Elas estão no mesmo arco que passa pelos polos.",
+      "Separação: \\(14 - 10 = 4^\\circ\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Ortodromia",
+       "a mais curta, curva no mapa de Mercator"
+      ],
+      "b": [
+       "Loxodromia",
+       "reta no mapa, porém mais longa"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "O caminho mais curto na esfera é um arco de círculo máximo.",
+    "Os ângulos de um triângulo esférico somam mais de 180 graus.",
+    "Trocar de coordenadas é girar os eixos.",
+    "Calcule seno e cosseno para acertar o quadrante."
+   ]
+  },
+  {
+   "t": "Movimento diurno e anual",
+   "frase": "O céu gira a cada noite pela rotação da Terra e muda ao longo do ano pela órbita.",
+   "gancho": "A janela do seu quarto recebe Sol num mês e sombra no outro. Você vai descobrir por que o Sol muda de lugar para nascer.",
+   "palavras": [
+    [
+     "eclíptica",
+     "o caminho aparente do Sol entre as estrelas ao longo do ano"
+    ],
+    [
+     "solstício",
+     "dia em que o Sol está mais afastado do equador celeste"
+    ],
+    [
+     "equinócio",
+     "dia em que o Sol cruza o equador celeste"
+    ],
+    [
+     "paralaxe",
+     "mudança aparente de posição quando o observador se desloca"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Num carrossel, parece que o parque gira em volta de você. Com a Terra é igual: ela gira, e o céu parece rodar. São \\(15^\\circ\\) por hora, em torno do polo do céu. Em relação às estrelas, uma volta leva 23 h 56 min. O dia do relógio tem 24 h porque a Terra também avançou na órbita e precisa girar um pouco mais para reencontrar o Sol.",
+     "ex": [
+      "Em 4 horas o céu gira \\(4 \\times 15 = 60^\\circ\\).",
+      "Cada dia o atraso é de cerca de 4 minutos.",
+      "Em 15 dias a estrela nasce \\(15 \\times 4 = 60\\) minutos mais cedo."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Dia sideral",
+       "23 h 56 min, medido pelas estrelas"
+      ],
+      "b": [
+       "Dia solar",
+       "24 h, medido pelo Sol"
+      ]
+     }
+    },
+    {
+     "s": "Ande em volta de uma mesa olhando a lâmpada no centro. O fundo atrás dela vai mudando. O mesmo acontece com o Sol: visto da Terra, ele percorre as constelações. Esse caminho é a <b>eclíptica</b>, inclinada \\(23{,}44^\\circ\\) em relação ao equador celeste. Por isso o Sol passa meio ano ao norte e meio ano ao sul, e o ponto onde ele nasce se desloca.",
+     "ex": [
+      "O Sol anda perto de \\(1^\\circ\\) por dia entre as estrelas.",
+      "Em 30 dias são cerca de \\(30^\\circ\\).",
+      "Uma volta de \\(360^\\circ\\) em 30 em 30 leva 12 passos, os 12 meses."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Data aproximada",
+       "declinação do Sol"
+      ],
+      "lin": [
+       [
+        "20 de março",
+        "0"
+       ],
+       [
+        "21 de junho",
+        "+23,44"
+       ],
+       [
+        "22 de setembro",
+        "0"
+       ],
+       [
+        "21 de dezembro",
+        "-23,44"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Aponte uma lanterna direto para o chão: a mancha é pequena e forte. Incline: a mancha cresce e fica fraca. No verão o Sol bate mais de cima e fica mais tempo no céu. Isso vem da <b>inclinação do eixo</b>, e não da distância. A Terra está até mais perto do Sol em janeiro, quando é inverno no hemisfério norte.",
+     "ex": [
+      "Sol a \\(90^\\circ\\): \\(\\operatorname{sen} 90^\\circ = 1\\), potência total.",
+      "Sol a \\(30^\\circ\\): \\(\\operatorname{sen} 30^\\circ = 0{,}5\\).",
+      "O mesmo chão recebe metade da potência."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "90 graus",
+        100
+       ],
+       [
+        "60 graus",
+        87
+       ],
+       [
+        "30 graus",
+        50
+       ]
+      ],
+      "un": "% da potência"
+     }
+    },
+    {
+     "s": "Há mudanças bem lentas. O eixo da Terra balança como um pião, num ciclo de uns 25 772 anos: é a <b>precessão</b>. Por isso a estrela polar muda ao longo dos milênios. E há a <b>paralaxe</b>: feche um olho e depois o outro, e seu dedo pula contra a parede. As estrelas próximas fazem isso durante o ano, e o tamanho do pulo revela a distância.",
+     "ex": [
+      "Estrela com paralaxe de \\(0{,}5''\\).",
+      "Distância: \\(d = 1/0{,}5 = 2\\) parsecs.",
+      "Paralaxe menor, de \\(0{,}1''\\), dá \\(d = 10\\) parsecs: mais longe."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "d = \\frac{1}{p}",
+      "leg": [
+       "d: distância em parsecs",
+       "p: paralaxe em segundos de arco"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "As estações vêm da inclinação do eixo.",
+    "O Sol só nasce exatamente a leste nos equinócios.",
+    "As estrelas nascem quatro minutos mais cedo a cada noite.",
+    "Distância em parsecs é um dividido pela paralaxe."
+   ]
+  },
+  {
+   "t": "Tempo e calendário",
+   "frase": "Os relógios e calendários são acordos para acompanhar o giro da Terra e a volta dela ao Sol.",
+   "gancho": "Seu celular marca meio-dia, mas a sombra do poste diz outra coisa. Os dois estão certos, e você vai entender a diferença.",
+   "palavras": [
+    [
+     "equação do tempo",
+     "diferença entre o relógio do Sol e um relógio regular"
+    ],
+    [
+     "longitude",
+     "ângulo que diz quanto um lugar está a leste ou oeste"
+    ],
+    [
+     "dia juliano",
+     "contagem corrida de dias, sem meses nem anos"
+    ],
+    [
+     "ano trópico",
+     "tempo entre dois equinócios de março"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um relógio de sol marca meio-dia quando o Sol cruza o meridiano. Mas ele é um relógio irregular: ora adianta, ora atrasa. A órbita é oval e o caminho do Sol é inclinado. Então inventaram um <b>Sol médio</b>, que anda sempre no mesmo ritmo. A diferença entre o Sol de verdade e o médio é a <b>equação do tempo</b>.",
+     "ex": [
+      "Suponha \\(E = +10\\) minutos num certo dia.",
+      "O Sol está adiantado em relação ao relógio médio.",
+      "Ele cruza o meridiano às \\(11\\,\\mathrm{h}\\,50\\,\\mathrm{min}\\) do tempo médio."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "E = T_{\\mathrm{verdadeiro}} - T_{\\mathrm{médio}}",
+      "leg": [
+       "E: equação do tempo",
+       "T verdadeiro: hora pelo Sol real",
+       "T médio: hora pelo Sol médio"
+      ]
+     }
+    },
+    {
+     "s": "Quando é meio-dia na sua casa, mais a leste já passou do meio-dia. A Terra gira \\(15^\\circ\\) por hora, então cada grau de <b>longitude</b> vale 4 minutos. Para não ter uma hora por cidade, criaram os <b>fusos</b>, faixas com a mesma hora. O padrão mundial é o <b>UTC</b>, marcado por relógios atômicos. Brasília usa \\(\\mathrm{UTC}-3\\).",
+     "ex": [
+      "Uma cidade fica a \\(48^\\circ\\) oeste, no fuso de \\(45^\\circ\\) oeste.",
+      "Diferença: \\(48 - 45 = 3^\\circ\\).",
+      "\\(3 \\times 4 = 12\\) minutos: o Sol chega lá 12 minutos depois."
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 30,
+      "ate": 60,
+      "passo": 5,
+      "marcas": [
+       [
+        45,
+        "meridiano do fuso"
+       ],
+       [
+        48,
+        "cidade"
+       ]
+      ],
+      "leg": "longitude oeste em graus"
+     }
+    },
+    {
+     "s": "Contar os dias entre duas datas com meses de tamanhos diferentes dá trabalho. Os astrônomos numeram os dias em fila, o <b>dia juliano</b>. O intervalo vira uma subtração. Ele começa ao meio-dia, para uma noite inteira ter o mesmo número. Há também o <b>tempo sideral</b>, um relógio que segue as estrelas e adianta quase 4 minutos por dia.",
+     "ex": [
+      "Uma estrela brilha no máximo no dia juliano \\(2\\,460\\,000\\).",
+      "O máximo seguinte vem no dia \\(2\\,460\\,012\\).",
+      "Período: \\(2\\,460\\,012 - 2\\,460\\,000 = 12\\) dias."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Tempo solar",
+       "segue o Sol"
+      ],
+      "b": [
+       "Tempo sideral",
+       "segue as estrelas"
+      ]
+     }
+    },
+    {
+     "s": "Uma volta da Terra, de estação a estação, leva 365,2422 dias. Sobra quase um quarto de dia por ano. Se ignorássemos, o verão ia mudar de mês. O calendário <b>juliano</b> somava um dia a cada 4 anos, um pouco demais. O <b>gregoriano</b> corrige: anos de século só ganham o dia extra se forem divisíveis por 400.",
+     "ex": [
+      "2000 dividido por 400 dá 5: foi bissexto.",
+      "2100 dividido por 400 dá 5,25: não será.",
+      "2028 não é ano de século e divide por 4: é bissexto."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Calendário",
+       "ano médio em dias"
+      ],
+      "lin": [
+       [
+        "juliano",
+        "365,25"
+       ],
+       [
+        "gregoriano",
+        "365,2425"
+       ],
+       [
+        "trópico (real)",
+        "365,2422"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "O Sol não é um relógio regular.",
+    "Cada grau de longitude vale 4 minutos.",
+    "O dia juliano facilita calcular intervalos.",
+    "Anos de século só são bissextos se divisíveis por 400."
+   ]
+  },
+  {
+   "t": "Precessão, nutação, refração e aberração",
+   "frase": "Quatro efeitos deslocam a posição de um astro, e é preciso corrigi-los para o telescópio acertar.",
+   "gancho": "Uma colher num copo com água parece quebrada. O ar também entorta a luz, e você vê o Sol onde ele já não está.",
+   "palavras": [
+    [
+     "precessão",
+     "giro lento da direção do eixo da Terra"
+    ],
+    [
+     "nutação",
+     "pequeno balanço do eixo por cima da precessão"
+    ],
+    [
+     "refração",
+     "curvatura da luz ao atravessar a atmosfera"
+    ],
+    [
+     "aberração",
+     "inclinação aparente da luz porque o observador se move"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um pião inclinado não cai logo: o cabo dele desenha um círculo no ar. A Terra é um pião achatado, puxado pelo Sol e pela Lua. O eixo dela desenha um cone em cerca de 25 800 anos. É a <b>precessão</b>. Com isso, o polo do céu passeia entre as estrelas e o ponto de partida das coordenadas anda uns \\(50''\\) por ano.",
+     "ex": [
+      "O ponto vernal recua cerca de \\(1^\\circ\\) a cada 72 anos.",
+      "Em 720 anos: \\(720/72 = 10^\\circ\\).",
+      "As coordenadas de todas as estrelas mudam junto."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Polo norte hoje",
+       "perto de Polaris"
+      ],
+      "b": [
+       "Daqui a uns 12 mil anos",
+       "perto de Vega"
+      ]
+     }
+    },
+    {
+     "s": "Se a régua anda, a medida muda, mesmo com o objeto parado. Por isso o catálogo diz a data a que as coordenadas se referem, a <b>época</b>, hoje J2000.0. Para usar em outro ano, você corrige. Além da precessão, há um tremor pequeno, a <b>nutação</b>, causado pela Lua, com ciclo de 18,6 anos.",
+     "ex": [
+      "Numa estrela, a declinação muda \\(+20''\\) por ano.",
+      "Passaram 10 anos: \\(10 \\times 20 = 200''\\).",
+      "Em minutos de arco: \\(200/60 \\approx 3{,}3'\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Movimento próprio",
+       "Precessão e nutação",
+       "Aberração",
+       "Paralaxe",
+       "Refração"
+      ]
+     }
+    },
+    {
+     "s": "A luz que entra no ar se curva, como o lápis que parece torto no copo. Resultado: o astro parece <b>mais alto</b> do que está. Lá no alto, no zênite, o efeito é zero. Perto do horizonte ele é enorme, maior que o tamanho do Sol. Então, quando você vê o Sol tocar o mar, na verdade ele já desceu inteiro.",
+     "ex": [
+      "A \\(45^\\circ\\) do zênite, \\(\\operatorname{tg} 45^\\circ = 1\\).",
+      "Refração: \\(58'' \\times 1 = 58''\\).",
+      "No zênite, \\(\\operatorname{tg} 0^\\circ = 0\\): não há desvio."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "z = 0",
+        0
+       ],
+       [
+        "z = 45",
+        58
+       ],
+       [
+        "z = 60",
+        100
+       ]
+      ],
+      "un": "segundos de arco"
+     }
+    },
+    {
+     "s": "Correndo na chuva reta, você inclina o guarda-chuva para a frente. Com a luz é parecido. A Terra corre a quase 30 km/s em volta do Sol, e as estrelas parecem um pouco inclinadas para onde vamos. É a <b>aberração</b>, de até \\(20{,}5''\\). Vale igual para estrelas perto ou longe, e por isso não é paralaxe.",
+     "ex": [
+      "Velocidade da Terra: \\(30\\,\\mathrm{km/s}\\); da luz: \\(300\\,000\\,\\mathrm{km/s}\\).",
+      "Razão: \\(30/300\\,000 = 0{,}0001\\).",
+      "Em segundos de arco: \\(0{,}0001 \\times 206\\,265 \\approx 21''\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Aberração",
+       "depende da velocidade da Terra"
+      ],
+      "b": [
+       "Paralaxe",
+       "depende da distância da estrela"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Precessão e nutação movem as coordenadas de referência.",
+    "A refração faz o astro parecer mais alto.",
+    "A aberração vem da velocidade da Terra.",
+    "Cada catálogo tem uma época."
+   ]
+  },
+  {
+   "t": "Fases da Lua e eclipses",
+   "frase": "As fases vêm do ângulo de onde vemos a Lua iluminada, e eclipses exigem alinhamento quase perfeito.",
+   "gancho": "Numa semana a Lua é um risco fino, na outra é um disco inteiro. Você vai entender que nada está sumindo.",
+   "palavras": [
+    [
+     "elongação",
+     "ângulo entre o Sol e a Lua, visto da Terra"
+    ],
+    [
+     "mês sinódico",
+     "tempo de uma lua nova até a próxima"
+    ],
+    [
+     "nodo",
+     "ponto onde a órbita da Lua cruza a eclíptica"
+    ],
+    [
+     "umbra",
+     "a parte mais escura de uma sombra"
+    ],
+    [
+     "Saros",
+     "ciclo de 18 anos em que os eclipses se repetem"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Segure uma bola perto de um abajur e gire em volta de si. Metade da bola está sempre iluminada. O que muda é quanto dessa metade você vê. Com a Lua é assim. O ângulo entre o Sol e a Lua no seu céu é a <b>elongação</b>. Na lua nova ele é quase zero. No quarto, \\(90^\\circ\\). Na cheia, \\(180^\\circ\\).",
+     "ex": [
+      "No quarto, \\(E = 90^\\circ\\) e \\(\\cos 90^\\circ = 0\\).",
+      "\\(f = (1 - 0)/2 = 0{,}5\\): meio disco.",
+      "Na cheia, \\(\\cos 180^\\circ = -1\\) e \\(f = 1\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Fase",
+       "elongação",
+       "disco iluminado"
+      ],
+      "lin": [
+       [
+        "nova",
+        "0",
+        "nada"
+       ],
+       [
+        "quarto",
+        "90",
+        "metade"
+       ],
+       [
+        "cheia",
+        "180",
+        "inteiro"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Num relógio, o ponteiro dos minutos precisa dar mais que uma volta para reencontrar o das horas, que também andou. A Lua volta às mesmas estrelas em 27,3 dias. Mas o Sol pareceu andar nesse tempo, então a próxima lua nova leva 29,5 dias. A Lua também gira em 27,3 dias, por isso vemos sempre a mesma face.",
+     "ex": [
+      "Diferença entre os meses: \\(29{,}5 - 27{,}3 = 2{,}2\\) dias.",
+      "A Lua anda perto de \\(13^\\circ\\) por dia.",
+      "Nesses dias: \\(2{,}2 \\times 13 \\approx 29^\\circ\\) extras."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Mês sideral",
+       "27,3 dias, em relação às estrelas"
+      ],
+      "b": [
+       "Mês sinódico",
+       "29,5 dias, de nova a nova"
+      ]
+     }
+    },
+    {
+     "s": "Eclipse é um jogo de sombras. No <b>solar</b>, a Lua tampa o Sol, sempre na lua nova. No <b>lunar</b>, a Lua entra na sombra da Terra, na lua cheia. Não acontece todo mês porque a órbita da Lua é inclinada uns \\(5^\\circ\\). Quase sempre ela passa acima ou abaixo. Só dá certo perto dos <b>nodos</b>, os cruzamentos.",
+     "ex": [
+      "As janelas de eclipse se repetem a cada \\(173\\) dias.",
+      "Duas janelas: \\(2 \\times 173 = 346\\) dias.",
+      "É menos que um ano, então as datas vão adiantando."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Eclipse solar",
+       "lua nova entre Sol e Terra"
+      ],
+      "b": [
+       "Eclipse lunar",
+       "Terra entre Sol e lua cheia"
+      ]
+     }
+    },
+    {
+     "s": "Três ritmos da Lua quase batem depois de um mesmo intervalo: 6 585,3 dias, ou 18 anos, 11 dias e 8 horas. É o <b>Saros</b>. Depois dele, Sol, Lua e nodos voltam quase ao mesmo arranjo, e vem um eclipse parecido. As 8 horas a mais deixam a Terra girar um terço de volta, então ele cai em outro lugar.",
+     "ex": [
+      "8 horas são \\(8/24 = 1/3\\) de um dia.",
+      "Um terço de volta: \\(360/3 = 120^\\circ\\) a oeste.",
+      "Após três ciclos: \\(3 \\times 120 = 360^\\circ\\), quase a mesma longitude."
+     ],
+     "v": {
+      "tipo": "barra",
+      "partes": 3,
+      "cheias": 1,
+      "leg": "8 horas: um terço de um giro da Terra"
+     }
+    }
+   ],
+   "resumo": [
+    "As fases são perspectiva, não sombra da Terra.",
+    "A Lua mostra sempre a mesma face.",
+    "Só há eclipse perto de um nodo.",
+    "O Saros repete eclipses a cada 18 anos."
+   ]
+  },
+  {
+   "t": "Instrumentos e observação",
+   "frase": "Telescópios juntam mais luz e mostram mais detalhe, mas o ar e as cidades limitam o que se vê.",
+   "gancho": "Você pensa em comprar um telescópio e a caixa promete ampliar 500 vezes. Depois desta aula, você saberá o que olhar.",
+   "palavras": [
+    [
+     "magnitude",
+     "escala de brilho em que número menor é mais brilhante"
+    ],
+    [
+     "abertura",
+     "o diâmetro da lente ou do espelho do telescópio"
+    ],
+    [
+     "resolução",
+     "o menor ângulo entre dois pontos que ainda se separam"
+    ],
+    [
+     "seeing",
+     "o borrão causado pela turbulência do ar"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "No golfe, ganha quem faz menos pontos. No brilho das estrelas também: quanto menor a <b>magnitude</b>, mais brilhante. Cinco magnitudes de diferença são 100 vezes mais luz. Antes de chegar a você, a luz atravessa o ar, que a entorta, enfraquece e borra. A iluminação das cidades ainda apaga as estrelas fracas.",
+     "ex": [
+      "Estrela A tem magnitude 1; estrela B, magnitude 6.",
+      "Diferença: \\(6 - 1 = 5\\).",
+      "A estrela A entrega 100 vezes mais luz."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "1 mag",
+        2.5
+       ],
+       [
+        "3 mag",
+        16
+       ],
+       [
+        "5 mag",
+        100
+       ]
+      ],
+      "un": "vezes mais luz"
+     }
+    },
+    {
+     "s": "Um balde largo junta mais chuva que um copo. O telescópio faz isso com a luz: quem manda é a <b>abertura</b>, a largura da lente ou do espelho. Abertura maior também separa detalhes menores, a <b>resolução</b>. A ampliação só estica a imagem. Se o ar estiver agitado, esticar demais mostra apenas um borrão maior.",
+     "ex": [
+      "Abertura de \\(70\\,\\mathrm{mm}\\) contra pupila de \\(7\\,\\mathrm{mm}\\): 10 vezes mais larga.",
+      "A área, e a luz, crescem \\(10^2 = 100\\) vezes.",
+      "Ampliação com foco \\(700\\) e ocular \\(10\\): \\(700/10 = 70\\) vezes."
+     ],
+     "v": {
+      "tipo": "grade",
+      "l": 10,
+      "c": 10,
+      "cheias": 100,
+      "leg": "10 vezes mais largo, 100 vezes mais área"
+     }
+    },
+    {
+     "s": "Medir o céu é medir ângulos, como usar um transferidor gigante. O <b>sextante</b> mede a altura de um astro, e com isso o marinheiro achava a latitude. Hoje o satélite <b>Gaia</b> mede mais de um bilhão de estrelas. Ele também vê o <b>movimento próprio</b>, o deslizar lento de cada estrela, que junto da distância vira velocidade.",
+     "ex": [
+      "Sol ao meio-dia com declinação zero, ao norte, a \\(70^\\circ\\) de altura.",
+      "Distância do zênite: \\(z = 90 - 70 = 20^\\circ\\).",
+      "Sol ao norte: \\(\\varphi = 0 - 20 = -20^\\circ\\), ou \\(20^\\circ\\) sul."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Meça a altura do Sol",
+       "Calcule 90 menos altura",
+       "Consulte a declinação",
+       "Some ou subtraia"
+      ]
+     }
+    },
+    {
+     "s": "Seu olho vê um instante de cada vez. O sensor de uma câmera vai juntando luz por minutos, como um balde que fica na chuva. Por isso ele mostra objetos bem mais fracos. Algumas cores nem atravessam o ar, e por isso há telescópios no espaço. Em casa: espere os olhos se acostumarem ao escuro e anote tudo.",
+     "ex": [
+      "Um sensor aproveita \\(60\\) de cada \\(100\\) fótons; o olho, no máximo \\(10\\).",
+      "Razão: \\(60/10 = 6\\).",
+      "No mesmo instante, o sensor aproveita ao menos 6 vezes mais."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "olho",
+        10
+       ],
+       [
+        "sensor",
+        60
+       ]
+      ],
+      "un": "fótons em cada 100"
+     }
+    }
+   ],
+   "resumo": [
+    "Magnitude menor significa astro mais brilhante.",
+    "Abertura vale mais que ampliação.",
+    "O ar entorta, enfraquece e borra a luz.",
+    "Adapte os olhos ao escuro antes de observar."
+   ]
+  },
+  {
+   "t": "Céu do hemisfério sul na prática",
+   "frase": "Com o Cruzeiro do Sul, seus olhos e uma câmera simples, você já explora o céu do Brasil.",
+   "gancho": "Você está no sítio, sem bússola e sem sinal no celular. O céu ainda pode mostrar para que lado fica o sul.",
+   "palavras": [
+    [
+     "Cruzeiro do Sul",
+     "pequena constelação em forma de cruz, guia para o sul"
+    ],
+    [
+     "polo sul celeste",
+     "ponto em torno do qual o céu austral parece girar"
+    ],
+    [
+     "escala de Bortle",
+     "nota de 1 a 9 para a escuridão do céu"
+    ],
+    [
+     "exposição",
+     "tempo em que a câmera fica recebendo luz"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "O sul não tem uma estrela brilhante marcando o polo. A solução é seguir uma seta no céu. Pegue o braço maior do <b>Cruzeiro do Sul</b> e estique-o umas quatro vezes e meia. Ali fica o <b>polo sul celeste</b>. Desça uma linha até o chão e você achou o sul. A altura do polo é a sua latitude.",
+     "ex": [
+      "O braço maior mede cerca de \\(6^\\circ\\) no céu.",
+      "Prolongando \\(4{,}5\\) vezes: \\(4{,}5 \\times 6 = 27^\\circ\\).",
+      "Essa é a distância de Acrux ao polo."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache o Cruzeiro",
+       "Confira as Guardas",
+       "Prolongue o braço maior",
+       "Desça até o horizonte"
+      ]
+     }
+    },
+    {
+     "s": "Ande numa roda-gigante: a paisagem à sua frente vai mudando. A Terra dá a volta no Sol, e o céu da noite muda com os meses. No verão aparecem Órion e Sírius. No inverno, Escorpião passa bem alto no Sul e Sudeste. Longe das luzes, também se veem as <b>Nuvens de Magalhães</b>, duas galáxias vizinhas.",
+     "ex": [
+      "As estrelas nascem 4 minutos mais cedo a cada noite.",
+      "Em 30 noites: \\(30 \\times 4 = 120\\) minutos.",
+      "Uma estrela que nascia às 22 h passa a nascer às 20 h."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Estação",
+       "destaque"
+      ],
+      "lin": [
+       [
+        "verão",
+        "Órion e Sírius"
+       ],
+       [
+        "outono",
+        "Leão e Cruzeiro alto"
+       ],
+       [
+        "inverno",
+        "Escorpião"
+       ],
+       [
+        "primavera",
+        "Fomalhaut e Achernar"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Antes de gastar dinheiro, cuide dos olhos: no escuro, eles levam 20 a 30 minutos para ficar sensíveis. Use só luz vermelha fraca. Um <b>binóculo</b> \\(10\\times 50\\) aumenta 10 vezes e tem lentes de 50 mm. Ele já mostra crateras da Lua, luas de Júpiter e aglomerados. Um céu escuro vale mais que um aparelho maior.",
+     "ex": [
+      "Lente de \\(70\\,\\mathrm{mm}\\) e pupila de \\(7\\,\\mathrm{mm}\\): \\(70/7 = 10\\).",
+      "Luz captada: \\(10^2 = 100\\) vezes a do olho.",
+      "100 vezes em fluxo equivale a 5 magnitudes."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Luz branca forte",
+       "apaga a adaptação em segundos"
+      ],
+      "b": [
+       "Luz vermelha fraca",
+       "preserva a visão no escuro"
+      ]
+     }
+    },
+    {
+     "s": "Apoie a câmera num tripé e tire uma foto de vários segundos. Ela junta muita luz e revela a Via Láctea. Mas a Terra gira durante a foto, e as estrelas podem virar riscos. A <b>regra dos 500</b> estima o tempo máximo: 500 dividido pela lente, ajustada ao sensor. É só um palpite inicial: confira a foto ampliada.",
+     "ex": [
+      "Lente de \\(25\\,\\mathrm{mm}\\) em sensor com fator 2.",
+      "Lente ajustada: \\(25 \\times 2 = 50\\).",
+      "Tempo máximo: \\(500/50 = 10\\) segundos."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "t_{\\max} \\approx \\frac{500}{f \\times \\mathrm{corte}}",
+      "leg": [
+       "t: exposição em segundos",
+       "f: distância focal em mm",
+       "corte: fator do sensor"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Prolongue o braço maior da cruz para achar o polo sul.",
+    "Cada estação mostra estrelas diferentes.",
+    "Um binóculo é um ótimo primeiro instrumento.",
+    "Exposição longa demais transforma estrelas em traços."
+   ]
+  }
+ ]
+}

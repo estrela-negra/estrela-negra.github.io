@@ -1,0 +1,969 @@
+{
+ "slug": "numeros-complexos-e-polinomios",
+ "aulas": [
+  {
+   "t": "Números complexos na forma algébrica",
+   "frase": "Criando um número \\(i\\) com \\(i^2=-1\\), passamos a resolver equações que antes não tinham resposta.",
+   "gancho": "Você aprendeu que nenhum número vezes ele mesmo dá negativo. Aqui surge um número novo que dá, e ele é usado em eletricidade.",
+   "palavras": [
+    [
+     "unidade imaginária",
+     "o número \\(i\\), definido por \\(i^2=-1\\)"
+    ],
+    [
+     "número complexo",
+     "número com uma parte real e uma parte com \\(i\\)"
+    ],
+    [
+     "parte imaginária",
+     "o número que acompanha o \\(i\\)"
+    ],
+    [
+     "conjugado",
+     "o mesmo número com o sinal da parte imaginária trocado"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Se pedirem um número que vezes ele mesmo dê \\(-4\\), nenhum número comum serve: positivo e negativo ao quadrado dão positivo. Em vez de parar, os matemáticos inventaram o \\(i\\), com \\(i^2=-1\\). Assim a conta ganha resposta. Eles perceberam que esse número ajudava a achar resultados reais de equações difíceis.",
+     "ex": [
+      "Queremos \\(x^2=-4\\).",
+      "Teste \\(2i\\): \\((2i)^2=4i^2\\).",
+      "\\(4\\cdot(-1)=-4\\), funciona.",
+      "A outra solução é \\(-2i\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Com números reais",
+       "x ao quadrado nunca é negativo"
+      ],
+      "b": [
+       "Com o número i",
+       "i ao quadrado vale -1"
+      ]
+     }
+    },
+    {
+     "s": "Pense num endereço com duas informações: uma parte comum e uma parte marcada com \\(i\\). Isso é um <b>número complexo</b>, \\(a+bi\\). Se não há parte com \\(i\\), é um número real. Se só há ela, é <b>imaginário puro</b>. Dois são iguais quando as duas partes coincidem. O <b>conjugado</b> troca o sinal da parte com \\(i\\).",
+     "ex": [
+      "\\(z=5-3i\\): parte real 5, parte imaginária \\(-3\\).",
+      "Conjugado: \\(5+3i\\).",
+      "Se \\(x+yi=4+2i\\), então \\(x=4\\) e \\(y=2\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Número",
+       "Tipo"
+      ],
+      "lin": [
+       [
+        "7",
+        "real"
+       ],
+       [
+        "3i",
+        "imaginário puro"
+       ],
+       [
+        "2 + 5i",
+        "complexo geral"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Somar é como juntar moedas e notas separadas: cada tipo com o seu. Para multiplicar, cada pedaço de um multiplica cada pedaço do outro. Depois troque \\(i^2\\) por \\(-1\\). As potências de \\(i\\) andam em roda: \\(i\\), \\(-1\\), \\(-i\\), \\(1\\), e voltam. Para um expoente grande, olhe o resto da divisão por 4.",
+     "ex": [
+      "\\((2+3i)+(4-i)=6+2i\\).",
+      "\\((1+2i)(3+i)=3+i+6i+2i^2\\).",
+      "\\(=1+7i\\).",
+      "\\(i^{10}\\): resto 2, então vale \\(-1\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Expoente (resto por 4)",
+       "Valor"
+      ],
+      "lin": [
+       [
+        "0",
+        "1"
+       ],
+       [
+        "1",
+        "i"
+       ],
+       [
+        "2",
+        "-1"
+       ],
+       [
+        "3",
+        "-i"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Como tirar o \\(i\\) do denominador? Multiplique o número pelo seu conjugado: os termos com \\(i\\) somem e sobra um número comum. Faça isso em cima e embaixo da fração, para não mudar o valor. Depois separe as partes. Confira multiplicando o resultado pelo denominador para voltar ao de cima.",
+     "ex": [
+      "\\(\\frac{2+4i}{1+i}\\), multiplique por \\(1-i\\).",
+      "Embaixo: \\(1+1=2\\).",
+      "Em cima: \\((2+4i)(1-i)=6+2i\\).",
+      "Resultado: \\(3+i\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "z\\cdot\\bar{z}=a^2+b^2",
+      "leg": [
+       "z: número a + bi",
+       "z barra: conjugado a - bi"
+      ]
+     }
+    },
+    {
+     "s": "Quando a equação mistura \\(z\\) e seu conjugado, escreva \\(z=a+bi\\) e compare parte com parte. Para um resultado ser real, a parte com \\(i\\) deve sumir. Numa soma longa de potências de \\(i\\), cada grupo de quatro seguidas dá zero. Então corte os grupos e olhe só o que sobra.",
+     "ex": [
+      "Some \\(i^0\\) até \\(i^9\\): são 10 parcelas.",
+      "Dois grupos de 4 dão zero.",
+      "Sobram \\(i^8+i^9=1+i\\).",
+      "Outro atalho: \\((1+i)^4=(2i)^2=-4\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Escreva a + bi",
+       "Desenvolva",
+       "Iguale as partes",
+       "Confira"
+      ]
+     }
+    },
+    {
+     "s": "Na prova, leia o que se pede: parte real, imaginária ou o número todo. Lembre que a parte imaginária não leva o \\(i\\). Ao dividir, use o conjugado. Ao pedir imaginário puro, zere a parte real e garanta que a outra não zere. No fim, substitua a resposta na conta original.",
+     "ex": [
+      "Para que \\(k\\) o número \\((k-2)+5i\\) é imaginário puro?",
+      "Zere a parte real: \\(k-2=0\\).",
+      "\\(k=2\\), e sobra \\(5i\\), diferente de zero."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Leia o pedido",
+       "Use i ao quadrado",
+       "Separe as partes",
+       "Teste a resposta"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "\\(i^2=-1\\) é a única regra nova.",
+    "Some partes reais com reais e imaginárias com imaginárias.",
+    "Para dividir, use o conjugado.",
+    "As potências de \\(i\\) repetem de 4 em 4."
+   ]
+  },
+  {
+   "t": "Plano de Argand-Gauss e forma trigonométrica",
+   "frase": "Cada número complexo é um ponto no plano, com uma distância à origem e um ângulo.",
+   "gancho": "Num jogo, você localiza um tesouro pela distância e pela direção. Números complexos podem ser descritos exatamente assim.",
+   "palavras": [
+    [
+     "afixo",
+     "o ponto do plano que representa o número"
+    ],
+    [
+     "módulo",
+     "distância do ponto até a origem"
+    ],
+    [
+     "argumento",
+     "ângulo que a seta do número faz com o eixo real"
+    ],
+    [
+     "forma trigonométrica",
+     "o número escrito com módulo e ângulo"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um número complexo tem duas partes, como um endereço. A parte real vai no eixo horizontal e a imaginária no vertical. Esse mapa é o <b>plano de Argand-Gauss</b>, e o ponto se chama afixo. Somar números é juntar setas. O conjugado é o reflexo no eixo horizontal, como num espelho.",
+     "ex": [
+      "\\(z=2+3i\\) é o ponto \\((2,3)\\).",
+      "Conjugado \\(2-3i\\): ponto \\((2,-3)\\).",
+      "Oposto \\(-z\\): ponto \\((-2,-3)\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Número",
+       "Ponto"
+      ],
+      "lin": [
+       [
+        "2 + 3i",
+        "(2, 3)"
+       ],
+       [
+        "-4",
+        "(-4, 0)"
+       ],
+       [
+        "5i",
+        "(0, 5)"
+       ],
+       [
+        "2 - 3i",
+        "(2, -3)"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Quão longe o ponto está do centro? Essa distância é o <b>módulo</b>, e Pitágoras a calcula. Em que direção? O <b>argumento</b> é o ângulo medido no sentido contrário aos ponteiros, partindo da direita. Antes de escolher o ângulo, veja em qual pedaço do plano o ponto caiu, pelos sinais das duas partes.",
+     "ex": [
+      "\\(z=6+8i\\): \\(\\sqrt{36+64}=10\\).",
+      "\\(w=-3+3i\\): \\(\\sqrt{18}=3\\sqrt2\\).",
+      "\\(w\\) está no 2º quadrante.",
+      "O ângulo é \\(135^\\circ\\), não \\(45^\\circ\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\rho=\\sqrt{a^2+b^2}",
+      "leg": [
+       "rho: módulo",
+       "a: parte real",
+       "b: parte imaginária"
+      ]
+     }
+    },
+    {
+     "s": "Para chegar a um lugar, você pode dizer \"tantos passos para o lado e para cima\" ou \"tal distância naquela direção\". A segunda forma é a <b>trigonométrica</b>: \\(\\rho(\\cos\\theta+i\\,\\text{sen}\\,\\theta)\\). O cosseno dá a parte para o lado e o seno, a parte para cima.",
+     "ex": [
+      "Módulo 2 e ângulo \\(60^\\circ\\).",
+      "Parte real: \\(2\\cdot\\frac12=1\\).",
+      "Parte imaginária: \\(2\\cdot\\frac{\\sqrt3}{2}=\\sqrt3\\).",
+      "Número: \\(1+i\\sqrt3\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache o módulo",
+       "Ache cosseno e seno",
+       "Veja o quadrante",
+       "Escreva o ângulo"
+      ]
+     }
+    },
+    {
+     "s": "Multiplicar por \\(i\\) gira a seta um quarto de volta, sem mudar o tamanho. Em geral, ao multiplicar, os tamanhos se multiplicam e os ângulos se somam. Por isso elevar a uma potência é girar várias vezes. Essa regra é a fórmula de <b>De Moivre</b>: o módulo é elevado e o ângulo é multiplicado.",
+     "ex": [
+      "\\(1+i\\): módulo \\(\\sqrt2\\), ângulo \\(45^\\circ\\).",
+      "Elevado a 6: módulo \\((\\sqrt2)^6=8\\).",
+      "Ângulo: \\(6\\cdot45=270^\\circ\\).",
+      "Resultado: \\(-8i\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Produto",
+       "multiplica módulos e soma ângulos"
+      ],
+      "b": [
+       "Divisão",
+       "divide módulos e subtrai ângulos"
+      ]
+     }
+    },
+    {
+     "s": "O módulo de uma diferença é a distância entre dois pontos. Então quem está sempre à mesma distância de um centro desenha uma circunferência. Para \\(z^n\\) ser real, o ângulo multiplicado deve cair no eixo horizontal. O inverso de um número tem módulo invertido e ângulo com sinal contrário. Atenção a radianos.",
+     "ex": [
+      "\\(|(5+6i)-(2+2i)|=|3+4i|=5\\).",
+      "\\(|z-2|=3\\) é uma circunferência.",
+      "Centro \\((2,0)\\), raio 3."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "|z-z_0|=r",
+      "leg": [
+       "z0: centro",
+       "r: raio",
+       "z: pontos da circunferência"
+      ]
+     }
+    },
+    {
+     "s": "Na prova, comece marcando o ponto num rascunho. O desenho mostra o quadrante e o tamanho aproximado. Em potências, eleve o módulo e multiplique o ângulo. Depois tire as voltas completas. Se o enunciado usa \\(\\pi\\), ele está em radianos: \\(\\pi\\) é meia volta.",
+     "ex": [
+      "\\((1+i)^{10}\\): módulo \\((\\sqrt2)^{10}=32\\).",
+      "Ângulo: \\(450^\\circ\\).",
+      "\\(450-360=90^\\circ\\).",
+      "Resultado: \\(32i\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Marque o ponto",
+       "Módulo e ângulo",
+       "Aplique a regra",
+       "Reduza as voltas"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "\\(a+bi\\) é o ponto \\((a,b)\\).",
+    "Módulo vem de Pitágoras.",
+    "Confira o quadrante antes do ângulo.",
+    "Multiplicar soma os ângulos."
+   ]
+  },
+  {
+   "t": "Polinômios e operações",
+   "frase": "Polinômios são somas de potências de \\(x\\), e se operam juntando termos do mesmo grau.",
+   "gancho": "Para fazer uma caixa com uma folha, você corta os cantos e dobra. O volume, em função do corte, é um polinômio.",
+   "palavras": [
+    [
+     "polinômio",
+     "soma de números vezes potências inteiras de \\(x\\)"
+    ],
+    [
+     "grau",
+     "o maior expoente que aparece com número diferente de zero"
+    ],
+    [
+     "coeficiente",
+     "o número que multiplica cada potência"
+    ],
+    [
+     "raiz",
+     "valor de \\(x\\) que faz o polinômio dar zero"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma receita como \"três vezes o quadrado de um número, mais o número, menos 5\" é um <b>polinômio</b>. Só entram potências inteiras de \\(x\\), sem \\(x\\) no denominador nem dentro de raiz. O maior expoente é o <b>grau</b>. O termo sem \\(x\\) é o independente. Multiplicar medidas costuma produzir polinômios.",
+     "ex": [
+      "\\(P(x)=4x^3-x+7\\).",
+      "Grau: 3. Coeficiente do termo maior: 4.",
+      "Termo independente: 7.",
+      "Coeficiente de \\(x^2\\): 0."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Expressão",
+       "É polinômio?"
+      ],
+      "lin": [
+       [
+        "x² + 3x",
+        "sim"
+       ],
+       [
+        "1/x",
+        "não"
+       ],
+       [
+        "raiz de x",
+        "não"
+       ],
+       [
+        "5",
+        "sim, grau 0"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Colocar um número no lugar de \\(x\\) é como usar a receita com um ingrediente real: sai o <b>valor numérico</b>. Com \\(x=0\\) sobra só o termo sem \\(x\\). Com \\(x=1\\), somam-se todos os coeficientes. Se o resultado é zero, esse número é uma <b>raiz</b>, onde o gráfico corta o eixo.",
+     "ex": [
+      "\\(P(x)=x^3+2x-1\\).",
+      "\\(P(2)=8+4-1=11\\).",
+      "\\(P(0)=-1\\), o independente.",
+      "\\(P(1)=2\\), soma dos coeficientes."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "x",
+       "P(x) = x³ + 2x - 1"
+      ],
+      "lin": [
+       [
+        "0",
+        "-1"
+       ],
+       [
+        "1",
+        "2"
+       ],
+       [
+        "2",
+        "11"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Dois polinômios são <b>idênticos</b> quando dão o mesmo valor para todo \\(x\\). Isso só acontece se cada potência tem o mesmo número nos dois. É como conferir duas listas item por item. Assim você descobre letras desconhecidas. Se um lado está com parênteses, abra antes de comparar.",
+     "ex": [
+      "\\((x+2)(x+a)\\equiv x^2+5x+6\\).",
+      "Abrindo: \\(x^2+(a+2)x+2a\\).",
+      "\\(a+2=5\\), logo \\(a=3\\).",
+      "Confira: \\(2a=6\\), certo."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Abra os parênteses",
+       "Junte os semelhantes",
+       "Compare coeficientes",
+       "Resolva"
+      ]
+     }
+    },
+    {
+     "s": "Somar polinômios é juntar maçãs com maçãs: termos de mesmo grau. Na subtração, o sinal de menos troca todos os sinais do segundo. Para multiplicar, cada termo de um multiplica cada termo do outro, e os graus se somam. Na soma, os termos maiores podem se cancelar e o grau diminui.",
+     "ex": [
+      "\\((2x^2+x)-(2x^2-3)=x+3\\).",
+      "O grau caiu de 2 para 1.",
+      "\\((x+2)(x+3)=x^2+5x+6\\).",
+      "Teste \\(x=1\\): \\(3\\cdot4=12\\), igual."
+     ],
+     "v": {
+      "tipo": "grade",
+      "l": 3,
+      "c": 4,
+      "cheias": 12,
+      "leg": "teste em x = 1: 3 x 4 = 12"
+     }
+    },
+    {
+     "s": "Quando há uma letra no coeficiente, o grau pode mudar. Veja primeiro quando o termo maior some e quem sobra. Polinômio nulo tem todos os números iguais a zero. Em frações, tire o denominador e escolha valores de \\(x\\) que zerem um pedaço. Com \\(x=1\\) e \\(x=-1\\) separam-se graus pares e ímpares.",
+     "ex": [
+      "\\(P(x)=(m-3)x^2+2x+1\\).",
+      "Se \\(m\\ne3\\), grau 2.",
+      "Se \\(m=3\\), sobra \\(2x+1\\), grau 1."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "m diferente de 3",
+       "o termo ao quadrado existe: grau 2"
+      ],
+      "b": [
+       "m igual a 3",
+       "o termo some: grau 1"
+      ]
+     }
+    },
+    {
+     "s": "Na prova, veja se a questão pede um valor, um coeficiente ou o grau. Somas de coeficientes pedem \\(P(1)\\), sem desenvolver nada. O termo sem \\(x\\) pede \\(P(0)\\). Depois de qualquer conta, teste \\(x=1\\) nos dois lados. Se não baterem, procure um erro de sinal.",
+     "ex": [
+      "Soma dos coeficientes de \\((2x+1)^3\\).",
+      "Troque \\(x\\) por 1: \\(3^3=27\\).",
+      "Termo independente: \\(1^3=1\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Leia o pedido",
+       "Escolha x = 0 ou 1",
+       "Calcule",
+       "Confira sinais"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Grau é o maior expoente que sobra.",
+    "\\(P(1)\\) soma os coeficientes.",
+    "Polinômios idênticos têm coeficientes iguais.",
+    "No produto, os graus se somam."
+   ]
+  },
+  {
+   "t": "Divisão de polinômios e Briot-Ruffini",
+   "frase": "Dividir polinômios gera quociente e resto, e há atalhos quando o divisor é \\(x-a\\).",
+   "gancho": "Repartir 17 balas entre 5 pessoas deixa sobra. Com polinômios acontece igual, e a sobra revela muita coisa.",
+   "palavras": [
+    [
+     "quociente",
+     "resultado da divisão"
+    ],
+    [
+     "resto",
+     "o que sobra, de grau menor que o divisor"
+    ],
+    [
+     "Briot-Ruffini",
+     "atalho que usa só os coeficientes para dividir por \\(x-a\\)"
+    ],
+    [
+     "raiz",
+     "número que faz o polinômio valer zero"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Com 17 balas e 5 pessoas, cada uma leva 3 e sobram 2: \\(17=5\\cdot3+2\\). Com polinômios é igual: divisor vezes quociente, mais resto. O resto tem grau menor que o divisor. No método da chave, você divide o termo maior, multiplica, subtrai e repete. No fim, confira reconstruindo.",
+     "ex": [
+      "Divida \\(x^3-x^2+x+2\\) por \\(x^2+1\\).",
+      "\\(x^3\\div x^2=x\\). Subtraia \\(x^3+x\\): sobra \\(-x^2+2\\).",
+      "Depois \\(-1\\): sobra 3.",
+      "Quociente \\(x-1\\), resto 3."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "P=D\\cdot Q+R",
+      "leg": [
+       "P: dividido",
+       "D: divisor",
+       "Q: quociente",
+       "R: resto"
+      ]
+     }
+    },
+    {
+     "s": "Quer saber só a sobra, sem fazer a divisão? Quando o divisor é \\(x-a\\), troque \\(x\\) por \\(a\\). O pedaço com o divisor vira zero e sobra o resto. Se der zero, a divisão é exata e \\(a\\) é uma raiz. Para \\(x+2\\), o valor é \\(a=-2\\).",
+     "ex": [
+      "\\(P(x)=x^3-4x+5\\) por \\(x-2\\).",
+      "\\(P(2)=8-8+5=5\\): resto 5.",
+      "\\(x^5+1\\) por \\(x+1\\): \\((-1)^5+1=0\\).",
+      "A divisão é exata."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Dividir por x - 2",
+       "use a = 2"
+      ],
+      "b": [
+       "Dividir por x + 2",
+       "use a = -2"
+      ]
+     }
+    },
+    {
+     "s": "O <b>Briot-Ruffini</b> é uma linha de montagem só com números. Escreva os coeficientes e o valor \\(a\\). Desça o primeiro, multiplique por \\(a\\), some ao próximo e repita. Os números de baixo formam o quociente, um grau menor, e o último é o resto. Onde faltar um termo, escreva zero.",
+     "ex": [
+      "\\(x^3-6x^2+11x-6\\) por \\(x-1\\).",
+      "Desce 1. \\(1-6=-5\\). \\(-5+11=6\\). \\(6-6=0\\).",
+      "Quociente \\(x^2-5x+6\\), resto 0."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Coeficiente",
+       "Soma com",
+       "Desce"
+      ],
+      "lin": [
+       [
+        "1",
+        "nada",
+        "1"
+       ],
+       [
+        "-6",
+        "1",
+        "-5"
+       ],
+       [
+        "11",
+        "-5",
+        "6"
+       ],
+       [
+        "-6",
+        "6",
+        "0"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Achou uma raiz? Ruffini diminui o tamanho do problema. O que sobra muitas vezes é do 2º grau, e você já sabe resolver. Depois escreva o polinômio como multiplicação de pedaços simples. Em grau 4, pode ser preciso repetir. Teste raízes fáceis primeiro, como 1, \\(-1\\), 2 e \\(-2\\).",
+     "ex": [
+      "\\(x^3-3x^2+4\\) tem raiz 2.",
+      "Ruffini dá \\(x^2-x-2\\).",
+      "As raízes disso são 2 e \\(-1\\).",
+      "Logo \\((x-2)^2(x+1)\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache uma raiz",
+       "Aplique Ruffini",
+       "Resolva o resto",
+       "Fatore"
+      ]
+     }
+    },
+    {
+     "s": "Para divisor \\(2x-1\\), use a raiz \\(\\frac12\\) e depois divida o quociente por 2. Se o divisor é de grau 2, o resto pode ter a forma \\(ax+b\\): coloque as raízes do divisor no polinômio. Ser divisível por dois fatores diferentes exige zerar os dois. Repetir Ruffini mostra raiz repetida.",
+     "ex": [
+      "Resto de \\(x^4\\) por \\(x^2-1\\).",
+      "\\(R=ax+b\\), com \\(R(1)=1\\) e \\(R(-1)=1\\).",
+      "\\(a+b=1\\) e \\(-a+b=1\\).",
+      "\\(a=0\\), \\(b=1\\): resto 1."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Divisor",
+       "Como achar o resto"
+      ],
+      "lin": [
+       [
+        "x - a",
+        "P(a)"
+       ],
+       [
+        "ax + b",
+        "P(-b/a)"
+       ],
+       [
+        "grau 2",
+        "ax + b pelas raízes"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Na prova, pergunte se querem quociente ou resto. Para só o resto, substitua o número e pronto. No Ruffini, confira o sinal de \\(a\\) e os zeros. Para achar letras, escreva uma condição para cada raiz. No fim, calcule \\(P(a)\\) para confirmar o resto.",
+     "ex": [
+      "\\(x^2+kx+6\\) é divisível por \\(x-2\\).",
+      "\\(P(2)=4+2k+6=0\\).",
+      "\\(k=-5\\).",
+      "Então \\((x-2)(x-3)\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache o valor de a",
+       "Use P(a)",
+       "Monte a condição",
+       "Confira"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "\\(P=D\\cdot Q+R\\), com resto menor que o divisor.",
+    "Resto na divisão por \\(x-a\\) é \\(P(a)\\).",
+    "Resto zero: \\(a\\) é raiz.",
+    "No Ruffini, coloque zeros onde faltar."
+   ]
+  },
+  {
+   "t": "Equações algébricas e relações de Girard",
+   "frase": "Uma equação de grau \\(n\\) tem \\(n\\) raízes complexas, ligadas aos coeficientes por somas e produtos.",
+   "gancho": "Você sabe a soma e o produto de dois números e quer descobri-los. Em equações maiores, os coeficientes guardam pistas parecidas.",
+   "palavras": [
+    [
+     "equação algébrica",
+     "polinômio igualado a zero"
+    ],
+    [
+     "raiz múltipla",
+     "raiz que aparece mais de uma vez"
+    ],
+    [
+     "raiz racional",
+     "raiz que pode ser escrita como fração"
+    ],
+    [
+     "relações de Girard",
+     "ligações entre raízes e coeficientes"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um polinômio pode ser montado como blocos, um para cada raiz: \\((x-r)\\). O número de blocos é igual ao grau. Gauss provou que sempre existe ao menos uma raiz complexa, e aí Ruffini vai tirando uma por uma. Uma raiz pode aparecer repetida. Se aparece um número par de vezes, o gráfico só encosta no eixo.",
+     "ex": [
+      "\\((x-3)^2(x+1)=0\\).",
+      "Raízes: 3, 3 e \\(-1\\).",
+      "São 3, igual ao grau.",
+      "O 3 é raiz dupla."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Raiz repetida duas vezes",
+       "o gráfico encosta e volta"
+      ],
+      "b": [
+       "Raiz simples",
+       "o gráfico atravessa o eixo"
+      ]
+     }
+    },
+    {
+     "s": "Procurar raízes é como procurar chaves: há lugares mais prováveis. Se os números da equação são inteiros, a raiz em fração usa divisores do último número em cima e do primeiro embaixo. Teste 1 e \\(-1\\) primeiro. Com coeficientes reais, raízes com \\(i\\) vêm com seus conjugados.",
+     "ex": [
+      "\\(x^3-4x^2+x+6=0\\).",
+      "Candidatos: divisores de 6.",
+      "\\(P(-1)=-1-4-1+6=0\\).",
+      "Ruffini: \\(x^2-5x+6\\), raízes 2 e 3."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Liste candidatos",
+       "Teste valores",
+       "Reduza com Ruffini",
+       "Resolva o resto"
+      ]
+     }
+    },
+    {
+     "s": "Se você multiplica os blocos, aparecem as somas e os produtos das raízes. Esse é o segredo das <b>relações de Girard</b>. No 3º grau, a soma é \\(-\\frac ba\\), a soma dos pares é \\(\\frac ca\\) e o produto é \\(-\\frac da\\). Os sinais alternam. Divida sempre pelo primeiro coeficiente.",
+     "ex": [
+      "\\(x^3-6x^2+11x-6\\), raízes 1, 2, 3.",
+      "Soma: \\(6=-(-6)/1\\).",
+      "Pares: \\(2+3+6=11\\).",
+      "Produto: \\(6=-(-6)/1\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Relação",
+       "Vale"
+      ],
+      "lin": [
+       [
+        "soma",
+        "-b/a"
+       ],
+       [
+        "soma dos pares",
+        "c/a"
+       ],
+       [
+        "produto",
+        "-d/a"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Se a questão diz que as raízes estão igualmente espaçadas, escreva-as como \\(r-d\\), \\(r\\), \\(r+d\\). Na soma, o \\(d\\) some. Também dá para calcular expressões das raízes sem achá-las. E, conhecendo as raízes, monte a equação multiplicando os blocos e o número da frente.",
+     "ex": [
+      "Raízes em PA e soma 12.",
+      "\\(3r=12\\), então \\(r=4\\) é a raiz do meio.",
+      "Soma dos inversos de 1, 2, 3: \\(\\frac{11}{6}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\frac{1}{r_1}+\\frac{1}{r_2}+\\frac{1}{r_3}=\\frac{r_1r_2+r_1r_3+r_2r_3}{r_1r_2r_3}",
+      "leg": [
+       "r1, r2, r3: raízes",
+       "em cima: soma dos pares",
+       "embaixo: produto"
+      ]
+     }
+    },
+    {
+     "s": "Quando as raízes crescem multiplicando, escreva \\(\\frac rq\\), \\(r\\), \\(rq\\). No produto, o \\(q\\) some. No 4º grau, os sinais seguem alternando. Com coeficientes racionais, raízes com raiz quadrada vêm em pares. Cada par com \\(i\\) forma um fator do 2º grau só com números reais.",
+     "ex": [
+      "Raízes \\(3i\\) e \\(-3i\\): \\((x-3i)(x+3i)=x^2+9\\).",
+      "Raízes em PG com produto 27.",
+      "\\(r^3=27\\), então \\(r=3\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Raízes em PA",
+       "use a soma das raízes"
+      ],
+      "b": [
+       "Raízes em PG",
+       "use o produto das raízes"
+      ]
+     }
+    },
+    {
+     "s": "Na prova, anote \\(a\\), \\(b\\), \\(c\\) e \\(d\\) com os sinais antes de usar Girard. Lembre que o teste de frações só dá candidatos. Conte raízes repetidas quantas vezes aparecem. Só use pares conjugados se os coeficientes forem reais. Confira a soma com as raízes achadas.",
+     "ex": [
+      "\\(2x^3-4x^2-6x=0\\).",
+      "Raízes: 0, 3 e \\(-1\\).",
+      "Soma: \\(2=-(-4)/2\\).",
+      "Confere."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Anote a, b, c, d",
+       "Aplique Girard",
+       "Ache as raízes",
+       "Confira a soma"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Grau \\(n\\): \\(n\\) raízes, contando repetidas.",
+    "Coeficientes reais: raízes complexas vêm em pares.",
+    "Candidatos racionais vêm dos divisores.",
+    "Girard alterna os sinais."
+   ]
+  },
+  {
+   "t": "Potências e raízes de números complexos",
+   "frase": "Elevar é girar várias vezes, e as raízes \\(n\\)-ésimas formam um polígono regular no plano.",
+   "gancho": "Divida uma pizza em fatias iguais: os cortes ficam igualmente espaçados. As raízes de um número complexo se distribuem assim.",
+   "palavras": [
+    [
+     "potência",
+     "multiplicar um número por ele mesmo várias vezes"
+    ],
+    [
+     "raiz n-ésima",
+     "número que elevado a \\(n\\) devolve o original"
+    ],
+    [
+     "polígono regular",
+     "figura com lados e ângulos iguais"
+    ],
+    [
+     "raízes da unidade",
+     "soluções de \\(z^n=1\\)"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Imagine um ponteiro que a cada passo estica e gira o mesmo tanto. Elevar um número complexo faz isso. O módulo é elevado à potência e o ângulo é multiplicado por ela. Depois, tire as voltas completas. Essa é a fórmula de <b>De Moivre</b>. Com módulo 1, o ponteiro só gira, sem crescer.",
+     "ex": [
+      "\\(z=\\sqrt3+i\\): módulo 2, ângulo \\(30^\\circ\\).",
+      "\\(z^6\\): módulo \\(2^6=64\\).",
+      "Ângulo \\(180^\\circ\\).",
+      "Resultado: \\(-64\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "z^n=\\rho^n(\\cos n\\theta+i\\,\\text{sen}\\, n\\theta)",
+      "leg": [
+       "rho: módulo",
+       "theta: ângulo",
+       "n: expoente"
+      ]
+     }
+    },
+    {
+     "s": "Agora faça o caminho de volta: que número, elevado a 3, dá 27? O 3 serve, mas não é o único. Girar três vezes um ângulo de \\(120^\\circ\\) dá uma volta, que volta ao mesmo lugar. A raiz do módulo é igual para todas. Os ângulos saem repartindo o giro e somando \\(360/n\\).",
+     "ex": [
+      "\\(z^3=27\\): módulo 3.",
+      "Ângulos: \\(0^\\circ\\), \\(120^\\circ\\), \\(240^\\circ\\).",
+      "Raízes: 3 e \\(-\\frac32\\pm\\frac{3\\sqrt3}{2}i\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "k",
+       "Ângulo",
+       "Raiz"
+      ],
+      "lin": [
+       [
+        "0",
+        "0 graus",
+        "3"
+       ],
+       [
+        "1",
+        "120 graus",
+        "-3/2 + i 3 raiz de 3 / 2"
+       ],
+       [
+        "2",
+        "240 graus",
+        "-3/2 - i 3 raiz de 3 / 2"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "As raízes têm a mesma distância do centro, como cadeiras numa mesa redonda. E estão igualmente espaçadas. Ligando-as, surge um <b>polígono regular</b>: triângulo com três, quadrado com quatro. Sabendo uma, gire para achar as outras. Somadas, elas se equilibram e dão zero.",
+     "ex": [
+      "\\(z^4=1\\): 1, \\(i\\), \\(-1\\), \\(-i\\).",
+      "Formam um quadrado.",
+      "Soma: \\(1+i-1-i=0\\)."
+     ],
+     "v": {
+      "tipo": "barra",
+      "partes": 6,
+      "cheias": 1,
+      "leg": "6 raízes: uma a cada 60 graus"
+     }
+    },
+    {
+     "s": "Uma equação com só a potência e um número se resolve isolando \\(z^n\\) e tirando as raízes. As raízes de 1 são especiais. Para \\(n=3\\), aparecem 1, \\(\\omega\\) e \\(\\omega^2\\). O cubo de \\(\\omega\\) é 1 e os três somados dão zero. Isso encurta muitas contas.",
+     "ex": [
+      "\\(z^4+4=0\\), então \\(z^4=-4\\).",
+      "Módulo \\(\\sqrt[4]{4}=\\sqrt2\\).",
+      "Ângulos 45, 135, 225 e 315 graus.",
+      "Raízes \\(\\pm1\\pm i\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Isole z^n",
+       "Ache o módulo",
+       "Divida o giro",
+       "Liste as n raízes"
+      ]
+     }
+    },
+    {
+     "s": "Para a raiz quadrada, escreva \\((a+bi)^2\\) e compare as partes. O lado do polígono depende do raio e do número de lados. Expoentes negativos seguem a mesma regra, com o ângulo ao contrário. Desenhe a circunferência para não perder raízes. Uma raiz quadrada vem sempre com a oposta.",
+     "ex": [
+      "Raízes quadradas de \\(5+12i\\).",
+      "\\(a^2-b^2=5\\) e \\(2ab=12\\).",
+      "\\(a=3\\), \\(b=2\\) servem.",
+      "Raízes: \\(3+2i\\) e \\(-3-2i\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Raiz quadrada",
+       "são duas, opostas"
+      ],
+      "b": [
+       "Raiz cúbica",
+       "são três, a cada 120 graus"
+      ]
+     }
+    },
+    {
+     "s": "Na prova, conte quantas raízes a equação deve ter. Se achar menos que o expoente, está faltando. No módulo, tire a raiz e não divida. Nas potências, eleve o módulo. Reduza o ângulo a menos de uma volta. Em contas com \\(\\omega\\), troque \\(\\omega^3\\) por 1.",
+     "ex": [
+      "Calcule \\(\\omega^{8}\\).",
+      "\\(8=3\\cdot2+2\\).",
+      "\\(\\omega^8=\\omega^2\\), pois \\(\\omega^3=1\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Conte as raízes",
+       "Desenhe o círculo",
+       "Reduza o ângulo",
+       "Confira"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Potência: eleve o módulo, multiplique o ângulo.",
+    "São \\(n\\) raízes, de \\(360/n\\) em \\(360/n\\) graus.",
+    "Elas formam um polígono regular.",
+    "A soma das raízes é zero."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1025 @@
+{
+ "slug": "fisica-avancada-analitica-quantica-e-estatistica",
+ "aulas": [
+  {
+   "t": "Mecânica Lagrangiana e Hamiltoniana",
+   "frase": "Com uma única função de energia, você obtém as equações do movimento sem calcular forças de vínculo.",
+   "gancho": "Para descrever um balanço, você precisa só do ângulo, não da tensão na corda. Lagrange e Hamilton usam essa economia.",
+   "palavras": [
+    [
+     "coordenada generalizada",
+     "a variável mínima que descreve a posição do sistema"
+    ],
+    [
+     "Lagrangiana",
+     "energia cinética menos energia potencial"
+    ],
+    [
+     "ação",
+     "soma da Lagrangiana ao longo do tempo"
+    ],
+    [
+     "momento canônico",
+     "derivada da Lagrangiana em relação à velocidade"
+    ],
+    [
+     "espaço de fase",
+     "mapa de posições e momentos possíveis"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma conta num arame não precisa de três números: basta dizer quanto ela andou. Essa é uma <b>coordenada generalizada</b>. Forma-se a <b>Lagrangiana</b>, energia de movimento menos energia de posição. A natureza escolhe o caminho em que a soma dela no tempo, a <b>ação</b>, fica estacionária: pequenas mudanças no caminho quase não a alteram.",
+     "ex": [
+      "Um carrinho de \\(2\\,\\mathrm{kg}\\) a \\(3\\,\\mathrm{m/s}\\): \\(T = \\frac{1}{2} \\cdot 2 \\cdot 3^2 = 9\\,\\mathrm{J}\\).",
+      "Suponha \\(V = 4\\,\\mathrm{J}\\) naquele ponto.",
+      "Lagrangiana: \\(L = 9 - 4 = 5\\,\\mathrm{J}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "L = T - V",
+      "leg": [
+       "T: energia cinética",
+       "V: energia potencial"
+      ]
+     }
+    },
+    {
+     "s": "Há uma receita para transformar \\(L\\) em equações do movimento: as de <b>Euler-Lagrange</b>. No caso simples, devolvem a lei de Newton. Se \\(L\\) não muda quando você mexe numa coordenada, o momento ligado a ela fica constante. Essa ligação entre simetria e conservação é o teorema de <b>Noether</b>.",
+     "ex": [
+      "Queda: \\(L = \\frac{1}{2}m(\\dot{x}^2 + \\dot{y}^2) - mgy\\).",
+      "A receita dá \\(m\\ddot{y} = -mg\\), a lei de Newton.",
+      "Na horizontal, \\(x\\) não aparece em \\(L\\), então \\(m\\dot{x}\\) se conserva."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Simetria",
+       "O que se conserva"
+      ],
+      "lin": [
+       [
+        "mudar de lugar",
+        "momento linear"
+       ],
+       [
+        "girar",
+        "momento angular"
+       ],
+       [
+        "mudar o instante",
+        "energia"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Hamilton troca a velocidade pelo momento como variável. A nova função, a <b>Hamiltoniana</b>, muitas vezes é a energia total. Em vez de uma equação de segunda ordem, surgem duas de primeira: como anda a posição e como anda o momento. O par é um ponto num mapa, o <b>espaço de fase</b>, que o sistema percorre.",
+     "ex": [
+      "Mola com \\(k = 4\\), \\(x = 3\\), e \\(m = 1\\), \\(p = 0\\).",
+      "\\(H = p^2/2m + kx^2/2 = 0 + 18 = 18\\,\\mathrm{J}\\).",
+      "No centro, \\(x = 0\\), toda energia é cinética: \\(p^2/2 = 18\\), então \\(p = 6\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        -3,
+        0
+       ],
+       [
+        -1.8,
+        4.8
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        1.8,
+        4.8
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        1.8,
+        -4.8
+       ],
+       [
+        0,
+        -6
+       ],
+       [
+        -1.8,
+        -4.8
+       ],
+       [
+        -3,
+        0
+       ]
+      ],
+      "x": "x",
+      "y": "p"
+     }
+    },
+    {
+     "s": "No pêndulo, basta o ângulo: nenhuma tensão entra na conta. Na órbita de um planeta, o ângulo não aparece em \\(L\\), e isso dá as áreas iguais de Kepler. Numa prova, escolha a coordenada, escreva as energias, faça a receita. Use Lagrange para obter equações e Hamilton para ver a estrutura.",
+     "ex": [
+      "Questão: bloco num plano inclinado com \\(\\operatorname{sen}\\alpha = 0{,}5\\), \\(g = 10\\), sem atrito.",
+      "Com \\(s\\) ao longo do plano: \\(L = \\frac{1}{2}m\\dot{s}^2 + mgs \\operatorname{sen}\\alpha\\).",
+      "Resultado: \\(\\ddot{s} = 10 \\times 0{,}5 = 5\\,\\mathrm{m/s^2}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Escolha a coordenada",
+       "Escreva T e V",
+       "Aplique Euler-Lagrange",
+       "Resolva"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Escolha coordenadas que já respeitam os vínculos.",
+    "Escreva L como cinética menos potencial.",
+    "Coordenada que não aparece dá grandeza conservada.",
+    "Hamilton usa posições e momentos no espaço de fase."
+   ]
+  },
+  {
+   "t": "Pequenas oscilações e corpo rígido",
+   "frase": "Perto do equilíbrio quase tudo oscila como molas, e corpos girando podem precessar como piões.",
+   "gancho": "Um pião inclinado não cai logo: seu eixo gira devagar em volta da vertical. A Terra faz algo parecido.",
+   "palavras": [
+    [
+     "equilíbrio estável",
+     "posição para onde o sistema volta após um empurrão"
+    ],
+    [
+     "modo normal",
+     "movimento em que tudo oscila na mesma frequência"
+    ],
+    [
+     "tensor de inércia",
+     "tabela que diz como a massa resiste a cada giro"
+    ],
+    [
+     "eixo principal",
+     "eixo em que o giro e o momento angular se alinham"
+    ],
+    [
+     "precessão",
+     "giro lento do próprio eixo de rotação"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma bolinha no fundo de uma tigela vai e volta. Perto do fundo, qualquer tigela lisa se parece com uma parábola, como uma mola. Por isso a frequência depende da curvatura do fundo e da inércia. Se a bolinha estivesse no topo de um morro, o empurrão cresceria: equilíbrio instável.",
+     "ex": [
+      "Curvatura \\(U'' = 8\\) e massa efetiva \\(2\\).",
+      "Frequência: \\(\\omega = \\sqrt{8/2} = 2\\,\\mathrm{rad/s}\\).",
+      "Massa \\(4\\) vezes maior reduziria \\(\\omega\\) à metade."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\omega = \\sqrt{U''(q_0) / m_{ef}}",
+      "leg": [
+       "U'': curvatura do potencial",
+       "m_ef: massa efetiva",
+       "ω: frequência"
+      ]
+     }
+    },
+    {
+     "s": "Dois balanços ligados por uma mola fraca trocam energia. Há jeitos especiais em que os dois oscilam no mesmo ritmo: juntos, ou um contra o outro. São os <b>modos normais</b>. Qualquer movimento pequeno é mistura deles. Matematicamente, acha-se as frequências resolvendo um determinante e muda-se de coordenadas até desacoplar.",
+     "ex": [
+      "Duas massas \\(m = 1\\), molas de parede \\(k = 1\\), mola central \\(k' = 4\\).",
+      "Juntas: \\(\\omega_1 = \\sqrt{1/1} = 1\\).",
+      "Opostas: \\(\\omega_2 = \\sqrt{(1 + 8)/1} = 3\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Em fase",
+       "mola do meio não se deforma"
+      ],
+      "b": [
+       "Em oposição",
+       "mola do meio trabalha em dobro"
+      ]
+     }
+    },
+    {
+     "s": "Jogue um celular girando. Em dois eixos ele gira firme; no intermediário, dá uma cambalhota. O <b>tensor de inércia</b> descreve como a massa se distribui. Só nos <b>eixos principais</b> o momento angular aponta junto com o giro. Fora deles, o eixo precisa fazer força o tempo todo, como numa roda desbalanceada.",
+     "ex": [
+      "Massa de \\(2\\,\\mathrm{kg}\\) a \\(5\\,\\mathrm{m}\\) do eixo: \\(I = 2 \\times 5^2 = 50\\).",
+      "Se o eixo passa pelo centro de massa com \\(I_{cm}\\), afastar soma \\(Md^2\\).",
+      "Exemplo: \\(I_{cm} = 4\\), \\(M = 1\\), \\(d = 1\\): \\(I = 5\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Eixo de inércia",
+       "Giro livre"
+      ],
+      "lin": [
+       [
+        "maior",
+        "estável"
+       ],
+       [
+        "intermediário",
+        "instável"
+       ],
+       [
+        "menor",
+        "estável num corpo rígido"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "O peso tenta derrubar o pião, mas ele está girando. Em vez de cair, o eixo dá voltas lentas: é a <b>precessão</b>. Quanto mais rápido o pião gira, mais lenta ela fica. A Terra também balança assim, puxada pelo Sol e pela Lua em sua barriga equatorial, em cerca de 26 mil anos.",
+     "ex": [
+      "Questão: um pião dobra sua rotação. O que acontece com a precessão?",
+      "\\(\\Omega = Mgl/(I_3 \\omega_3)\\), e \\(\\omega_3\\) está no denominador.",
+      "A precessão cai à metade."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        10,
+        4
+       ],
+       [
+        20,
+        2
+       ],
+       [
+        40,
+        1
+       ]
+      ],
+      "x": "rotação do pião (rad/s)",
+      "y": "precessão (rad/s)"
+     }
+    }
+   ],
+   "resumo": [
+    "Perto do mínimo, o potencial parece uma mola.",
+    "Modos normais somados formam qualquer pequena oscilação.",
+    "Momento angular nem sempre aponta junto com o giro.",
+    "Torque perpendicular gira o eixo: precessão."
+   ]
+  },
+  {
+   "t": "Equação de Schrödinger, poço e oscilador",
+   "frase": "A equação de Schrödinger diz como a onda de uma partícula evolui, e confinar cria níveis de energia.",
+   "gancho": "A cor de um nanocristal numa tela muda com o tamanho dele. O motivo é uma partícula presa numa caixinha.",
+   "palavras": [
+    [
+     "função de onda",
+     "descrição cujo quadrado dá a densidade de probabilidade"
+    ],
+    [
+     "estado estacionário",
+     "estado cuja probabilidade não muda no tempo"
+    ],
+    [
+     "normalizar",
+     "ajustar para a chance total ser um"
+    ],
+    [
+     "tunelamento",
+     "atravessar uma barreira sem energia suficiente para passar por cima"
+    ],
+    [
+     "energia de ponto zero",
+     "energia mínima que nunca é zero"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa previsão do tempo, você fala em chance de chuva. A física quântica também dá chances. A <b>função de onda</b> guarda o estado, e seu quadrado diz onde é mais provável achar a partícula. A equação de <b>Schrödinger</b> diz como ela muda no tempo. A chance total nunca some: flui como água.",
+     "ex": [
+      "Uma partícula tem chance \\(0{,}3\\) de estar à esquerda.",
+      "A chance de estar à direita é \\(1 - 0{,}3 = 0{,}7\\).",
+      "As duas somam \\(1\\): é a normalização."
+     ],
+     "v": {
+      "tipo": "barra",
+      "partes": 10,
+      "cheias": 3,
+      "leg": "chance de 3 em 10 de estar à esquerda"
+     }
+    },
+    {
+     "s": "Uma corda de violão presa nas pontas só vibra em formas inteiras. Uma partícula presa numa caixa também: cabem meias ondas inteiras. Por isso só certas energias existem, proporcionais a \\(n^2\\). Nem o nível mais baixo é zero. Caixa menor significa energias maiores, e isso muda a cor dos nanocristais.",
+     "ex": [
+      "Se o primeiro nível vale \\(1\\,\\mathrm{eV}\\), o segundo vale \\(2^2 = 4\\,\\mathrm{eV}\\).",
+      "O terceiro vale \\(9\\,\\mathrm{eV}\\).",
+      "Com a caixa na metade, o primeiro passa a \\(4\\,\\mathrm{eV}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "n=1",
+        1
+       ],
+       [
+        "n=2",
+        4
+       ],
+       [
+        "n=3",
+        9
+       ]
+      ],
+      "un": "eV"
+     }
+    },
+    {
+     "s": "Uma bola sem força para subir um morro volta. A partícula quântica tem uma chance de aparecer do outro lado: é o <b>tunelamento</b>. A onda entra na barreira e vai enfraquecendo, sem sumir de repente. A chance cai muito com a largura e a massa. É assim que o microscópio de tunelamento enxerga átomos.",
+     "ex": [
+      "Suponha transmissão proporcional a \\(e^{-2\\kappa a}\\), com \\(2\\kappa a = 3\\): cerca de \\(0{,}05\\).",
+      "Dobrando a largura, o expoente vai a \\(6\\).",
+      "A chance passa a ser cerca de \\(0{,}05 \\times 0{,}05 = 0{,}0025\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Mundo clássico",
+       "sem energia, não passa"
+      ],
+      "b": [
+       "Mundo quântico",
+       "há chance de atravessar"
+      ]
+     }
+    },
+    {
+     "s": "Molécula vibrando é quase uma mola. No oscilador quântico, os degraus de energia têm o mesmo tamanho, e o mais baixo vale meio degrau. A onda desse estado se concentra no centro. Para resolver problemas: escreva o potencial, resolva em cada região, ligue as soluções nas fronteiras, normalize e confira.",
+     "ex": [
+      "Questão: oscilador com \\(\\hbar\\omega = 2\\,\\mathrm{eV}\\). Quais os três primeiros níveis?",
+      "\\(E_n = (n + \\frac{1}{2}) \\hbar\\omega\\).",
+      "São \\(1\\), \\(3\\) e \\(5\\,\\mathrm{eV}\\), separados por \\(2\\)."
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 0,
+      "ate": 6,
+      "passo": 1,
+      "marcas": [
+       [
+        1,
+        "n=0"
+       ],
+       [
+        3,
+        "n=1"
+       ],
+       [
+        5,
+        "n=2"
+       ]
+      ],
+      "leg": "energia em eV"
+     }
+    }
+   ],
+   "resumo": [
+    "O quadrado da função de onda dá densidade de probabilidade.",
+    "Confinar deixa a energia em níveis separados.",
+    "A onda penetra barreiras e pode atravessá-las.",
+    "O oscilador tem níveis igualmente espaçados."
+   ]
+  },
+  {
+   "t": "Formalismo de Dirac, operadores e princípio da incerteza",
+   "frase": "Estados quânticos são vetores, medidas são operadores, e a ordem das operações importa.",
+   "gancho": "Calçar a meia e depois o sapato não é igual ao contrário. Algumas operações quânticas também dependem da ordem.",
+   "palavras": [
+    [
+     "ket",
+     "vetor que representa o estado do sistema"
+    ],
+    [
+     "operador hermitiano",
+     "ação matemática ligada a uma grandeza medível, com resultados reais"
+    ],
+    [
+     "autovalor",
+     "resultado possível de uma medida"
+    ],
+    [
+     "comutador",
+     "diferença entre fazer duas operações em ordens opostas"
+    ],
+    [
+     "valor esperado",
+     "média de muitas medidas em estados iguais"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma seta no papel pode ser descrita como passos para a direita e para cima. Um estado quântico é parecido: um vetor, o <b>ket</b>, escrito numa base. Os coeficientes dizem quanto há de cada estado básico. O <b>bra</b> é o par usado para medir sobreposição. Posição ou momento são bases diferentes para o mesmo estado.",
+     "ex": [
+      "Estado \\(= 0{,}6\\,|a\\rangle + 0{,}8\\,|b\\rangle\\).",
+      "Quadrados: \\(0{,}36 + 0{,}64 = 1\\).",
+      "O estado está normalizado."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "parte a",
+        "direita",
+        3
+       ],
+       [
+        "parte b",
+        "cima",
+        4
+       ]
+      ],
+      "leg": "o estado é a soma das duas partes"
+     }
+    },
+    {
+     "s": "Cada grandeza medível tem um <b>operador</b>. Os resultados possíveis são os seus <b>autovalores</b>, sempre reais. A chance de cada um vem do coeficiente ao quadrado. Depois da medida, o estado fica naquele resultado. A média de muitas repetições é o <b>valor esperado</b>. Com dois níveis, tudo vira matrizes pequenas.",
+     "ex": [
+      "Resultados \\(1\\) e \\(3\\) com chances \\(0{,}36\\) e \\(0{,}64\\).",
+      "Média: \\(1 \\times 0{,}36 + 3 \\times 0{,}64 = 2{,}28\\).",
+      "Numa medida só sai \\(1\\) ou \\(3\\), nunca \\(2{,}28\\)."
+     ],
+     "v": {
+      "tipo": "barra",
+      "partes": 20,
+      "cheias": 7,
+      "leg": "cerca de 36% de chance para o resultado 1"
+     }
+    },
+    {
+     "s": "Faça duas ações em ordens trocadas e compare: essa diferença é o <b>comutador</b>. Posição e momento não comutam. Por isso nenhum estado tem os dois bem definidos ao mesmo tempo. A dispersão de um vezes a do outro tem um mínimo. Isso é propriedade do estado, não defeito do aparelho.",
+     "ex": [
+      "Com \\(\\sigma_x \\sigma_p \\ge \\hbar/2\\), suponha um estado no mínimo.",
+      "Se \\(\\sigma_x\\) cai para um terço, \\(\\sigma_p\\) triplica.",
+      "O produto continua valendo \\(\\hbar/2\\)."
+     ],
+     "v": {
+      "tipo": "balanca",
+      "esq": "σx · σp",
+      "dir": "maior ou igual a ħ/2",
+      "leg": "um estreita, o outro alarga"
+     }
+    },
+    {
+     "s": "Estados de energia definida só giram uma fase com o tempo, como ponteiros. Quando você mistura dois, as fases batem e desencontram, e as probabilidades oscilam. As médias seguem algo parecido com Newton. No oscilador, operadores de <b>escada</b> sobem ou descem um degrau, sem resolver equação diferencial.",
+     "ex": [
+      "Questão: mistura de energias \\(3\\) e \\(1\\), com \\(\\hbar = 1\\). Com que frequência a chance oscila?",
+      "A frequência angular é a diferença de energias sobre \\(\\hbar\\).",
+      "\\(\\omega = 3 - 1 = 2\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Um só nível",
+       "probabilidades paradas"
+      ],
+      "b": [
+       "Mistura de níveis",
+       "probabilidades oscilam"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "O estado é um vetor; a base é escolha sua.",
+    "Medir dá autovalores, com probabilidade do coeficiente ao quadrado.",
+    "Se operadores não comutam, há incerteza mínima.",
+    "Autoestados de energia só ganham fase no tempo."
+   ]
+  },
+  {
+   "t": "Átomo de hidrogênio e spin",
+   "frase": "O hidrogênio tem estados definidos por números quânticos, e o spin explica como os elétrons ocupam camadas.",
+   "gancho": "A tabela periódica tem aquele formato estranho por um motivo: regras de como elétrons se acomodam nos átomos.",
+   "palavras": [
+    [
+     "orbital",
+     "região com certa probabilidade de achar o elétron"
+    ],
+    [
+     "número quântico",
+     "número que identifica o estado"
+    ],
+    [
+     "spin",
+     "momento angular próprio da partícula, sem igual clássico"
+    ],
+    [
+     "degenerescência",
+     "vários estados com a mesma energia"
+    ],
+    [
+     "exclusão de Pauli",
+     "dois elétrons não podem ter o mesmo conjunto de números"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Pense num endereço: andar, apartamento e quarto. No hidrogênio, o estado tem três números. \\(n\\) diz o andar, e com ele a energia. \\(l\\) diz a forma do giro. \\(m\\) diz a orientação. A equação de Schrödinger dá as mesmas energias de Bohr, mas sem precisar inventar regras.",
+     "ex": [
+      "Para \\(n = 2\\): \\(l\\) pode ser \\(0\\) ou \\(1\\).",
+      "Com \\(l = 0\\), só \\(m = 0\\); com \\(l = 1\\), \\(m = -1, 0, 1\\).",
+      "São \\(4\\) estados, igual a \\(2^2\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "l",
+       "Letra",
+       "Valores de m"
+      ],
+      "lin": [
+       [
+        "0",
+        "s",
+        "1"
+       ],
+       [
+        "1",
+        "p",
+        "3"
+       ],
+       [
+        "2",
+        "d",
+        "5"
+       ],
+       [
+        "3",
+        "f",
+        "7"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Não há órbita como um trilho. Há uma nuvem de chances, o <b>orbital</b>. No estado mais baixo, ela é redonda. A distância mais provável ao núcleo é o raio de Bohr, mesmo que a densidade seja maior no centro, porque há mais espaço em cascas maiores. Outros orbitais têm lóbulos.",
+     "ex": [
+      "Um orbital \\(3d\\) tem \\(n = 3\\) e \\(l = 2\\).",
+      "Nós radiais: \\(3 - 2 - 1 = 0\\).",
+      "Nós angulares: \\(l = 2\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Orbital s",
+       "esférico, existe no núcleo"
+      ],
+      "b": [
+       "Orbital p",
+       "dois lóbulos e um plano sem chance"
+      ]
+     }
+    },
+    {
+     "s": "Atiraram átomos de prata num ímã irregular e saíram só dois feixes, não uma mancha. O elétron tem um giro próprio, o <b>spin</b>, com dois resultados possíveis. Não é uma bolinha rodando. Num campo magnético, os dois ganham energias diferentes, o que se usa na ressonância magnética.",
+     "ex": [
+      "Separação: \\(\\Delta E = 2\\mu_B B\\), com \\(\\mu_B = 5{,}79 \\times 10^{-5}\\,\\mathrm{eV/T}\\).",
+      "Para \\(B = 2\\,\\mathrm{T}\\): \\(\\Delta E \\approx 2{,}32 \\times 10^{-4}\\,\\mathrm{eV}\\).",
+      "Campo dobrado, separação dobrada."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "spin +1/2",
+        "cima",
+        3
+       ],
+       [
+        "spin -1/2",
+        "baixo",
+        3
+       ]
+      ],
+      "leg": "só dois resultados ao medir num eixo"
+     }
+    },
+    {
+     "s": "Como assentos de um teatro, cada estado aceita um elétron. É o <b>princípio de Pauli</b>. Os orbitais enchem em ordem de energia, o que gera as colunas da tabela periódica. Para luz comum, o salto precisa mudar \\(l\\) em uma unidade. Saltos proibidos são muito raros, mas aparecem em nebulosas rarefeitas.",
+     "ex": [
+      "Questão: quantos elétrons cabem na subcamada \\(p\\)? E no nível \\(n = 3\\)?",
+      "\\(p\\): \\(2(2 \\times 1 + 1) = 6\\).",
+      "Nível \\(3\\): \\(2 \\times 3^2 = 18\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "s",
+        2
+       ],
+       [
+        "p",
+        6
+       ],
+       [
+        "d",
+        10
+       ],
+       [
+        "f",
+        14
+       ]
+      ],
+      "un": "elétrons"
+     }
+    }
+   ],
+   "resumo": [
+    "n define a energia no hidrogênio; l define a forma.",
+    "O spin tem só dois valores no elétron.",
+    "O nível n comporta 2n² elétrons.",
+    "Transições comuns exigem Δl igual a mais ou menos 1."
+   ]
+  },
+  {
+   "t": "Teoria de perturbação independente do tempo",
+   "frase": "Quando um problema resolvido recebe um efeito pequeno, calculam-se as correções aos poucos.",
+   "gancho": "Um violino afina quase certo; um ajuste mínimo na cravelha muda um pouco a nota. A física corrige soluções assim.",
+   "palavras": [
+    [
+     "perturbação",
+     "efeito pequeno somado a um problema já resolvido"
+    ],
+    [
+     "primeira ordem",
+     "a correção principal, proporcional ao efeito"
+    ],
+    [
+     "segunda ordem",
+     "correção menor, proporcional ao quadrado do efeito"
+    ],
+    [
+     "elemento de matriz",
+     "número que mede quanto o efeito liga dois estados"
+    ],
+    [
+     "degenerado",
+     "estados diferentes com a mesma energia"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Você sabe o tempo para ir à escola a pé. Se chove um pouco, não recalcula tudo: soma um atraso. Aqui é igual: parte-se de um problema resolvido e somam-se correções, a primeira, a segunda, cada vez menores. Assim se explicam os detalhes finos do espectro do hidrogênio.",
+     "ex": [
+      "Energia original \\(10\\), com correções \\(0{,}4\\) e \\(-0{,}02\\).",
+      "Primeira ordem: \\(10{,}4\\).",
+      "Segunda ordem: \\(10{,}38\\), ajuste bem menor."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Resolva o problema simples",
+       "Ache a primeira correção",
+       "Ache a segunda",
+       "Confira o tamanho"
+      ]
+     }
+    },
+    {
+     "s": "A primeira correção é a média do efeito extra no estado antigo. A segunda soma as ligações com os outros níveis, ao quadrado, divididas pela distância de energia. Níveis ligados se empurram: o de baixo desce, o de cima sobe. Por isso o estado mais baixo sempre desce em segunda ordem.",
+     "ex": [
+      "Estado em \\(10\\), outro em \\(14\\), ligação \\(3\\).",
+      "Segunda ordem: \\(3^2/(10 - 14) = -2{,}25\\).",
+      "O debaixo desce; como \\(3\\) não é pequeno perto de \\(4\\), o resultado é só grosseiro."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "E_n^2 = \\sum_{m \\neq n} \\frac{|H'_{mn}|^2}{E_n^0 - E_m^0}",
+      "leg": [
+       "H'_mn: ligação entre estados",
+       "E⁰: energias originais"
+      ]
+     }
+    },
+    {
+     "s": "Dois caminhos com o mesmo preço: qualquer empurrão decide qual você pega. Quando níveis têm a mesma energia, a fórmula dividiria por zero. Então montamos uma matriz pequena com o efeito entre eles e achamos as combinações certas, os <b>estados bons</b>. No campo elétrico, o hidrogênio em \\(n = 2\\) se separa assim.",
+     "ex": [
+      "Dois níveis em \\(10\\), com ligação \\(3\\).",
+      "Autovalores da matriz: \\(+3\\) e \\(-3\\).",
+      "Novas energias: \\(13\\) e \\(7\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "antes",
+        10
+       ],
+       [
+        "sobe",
+        13
+       ],
+       [
+        "desce",
+        7
+       ]
+      ],
+      "un": "energia"
+     }
+    },
+    {
+     "s": "Pequenos efeitos deixam marcas nas linhas de luz. O <b>Zeeman</b> divide linhas num campo magnético, e assim se mede o campo do Sol. A <b>estrutura fina</b> vem do spin e da velocidade do elétron. A inversão do spin do elétron no hidrogênio emite ondas de 21 centímetros, que mapeiam a galáxia.",
+     "ex": [
+      "Questão: um nível com \\(j = 3/2\\) num campo fraco se divide em quantos?",
+      "São \\(2j + 1 = 4\\) subníveis.",
+      "Igualmente espaçados, um para cada \\(m_j\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Zeeman",
+       "campo magnético divide linhas"
+      ],
+      "b": [
+       "Stark",
+       "campo elétrico desloca linhas"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Primeira ordem é a média da perturbação no estado original.",
+    "Segunda ordem faz os níveis se repelirem.",
+    "Com energias iguais, diagonalize antes.",
+    "O efeito deve ser pequeno comparado às separações de níveis."
+   ]
+  },
+  {
+   "t": "Ensemble canônico e função de partição",
+   "frase": "Conhecendo as energias possíveis, uma soma chamada função de partição revela o comportamento térmico.",
+   "gancho": "Uma xícara esfria sozinha, mas nunca esquenta sozinha. Com tantas partículas, o mais provável vira praticamente certeza.",
+   "palavras": [
+    [
+     "microestado",
+     "descrição completa de cada partícula"
+    ],
+    [
+     "macroestado",
+     "poucas medidas, como energia e volume"
+    ],
+    [
+     "entropia",
+     "medida de quantos microestados cabem num macroestado"
+    ],
+    [
+     "fator de Boltzmann",
+     "peso que desfavorece energias altas"
+    ],
+    [
+     "função de partição",
+     "soma dos pesos de todos os estados"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Jogue muitas moedas: metade cara é o resultado mais comum, porque há muito mais jeitos de obtê-lo. O resultado geral é o <b>macroestado</b>; cada sequência é um <b>microestado</b>. A <b>entropia</b> conta esses jeitos. Os sistemas vão para o caso com mais jeitos, e por isso o calor não volta sozinho.",
+     "ex": [
+      "Com \\(2\\) moedas há \\(4\\) sequências.",
+      "Uma cara e uma coroa: \\(2\\) jeitos; duas caras: \\(1\\).",
+      "O misto é o mais provável."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "0 caras",
+        1
+       ],
+       [
+        "1 cara",
+        2
+       ],
+       [
+        "2 caras",
+        1
+       ]
+      ],
+      "un": "jeitos"
+     }
+    },
+    {
+     "s": "Um sistema em contato com um ambiente enorme troca energia o tempo todo. Estados de energia alta aparecem menos, porque tiram energia do ambiente e lhe deixam menos opções. O peso é o <b>fator de Boltzmann</b>. A soma de todos os pesos é \\(Z\\), a <b>função de partição</b>. Dela saem as grandezas térmicas.",
+     "ex": [
+      "Níveis com energias \\(0\\) e \\(kT\\): pesos \\(1\\) e \\(e^{-1} \\approx 0{,}368\\).",
+      "\\(Z = 1{,}368\\).",
+      "Chance do excitado: \\(0{,}368/1{,}368 \\approx 0{,}27\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "P_i = \\frac{e^{-E_i / kT}}{Z}",
+      "leg": [
+       "E_i: energia do estado",
+       "T: temperatura",
+       "Z: soma dos pesos"
+      ]
+     }
+    },
+    {
+     "s": "Com só dois degraus, o de cima nunca passa da metade em equilíbrio. Num oscilador em baixa temperatura, falta energia para subir o primeiro degrau, e ele fica parado. Em alta, comporta-se como na física clássica. No gás ideal, a soma leva à conhecida equação \\(PV = NkT\\).",
+     "ex": [
+      "Dois níveis com \\(\\varepsilon = 2kT\\): peso \\(e^{-2} \\approx 0{,}135\\).",
+      "Chance do excitado: \\(0{,}135/1{,}135 \\approx 0{,}12\\).",
+      "Com \\(T\\) enorme, tende a \\(0{,}5\\), sem passar."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0.5
+       ],
+       [
+        1,
+        0.27
+       ],
+       [
+        2,
+        0.12
+       ],
+       [
+        3,
+        0.047
+       ]
+      ],
+      "x": "energia do degrau em kT",
+      "y": "chance do excitado"
+     }
+    },
+    {
+     "s": "A cor de uma estrela traz linhas que dependem de quantos átomos estão excitados, e Boltzmann conta isso. Em estrelas frias, quase nenhum hidrogênio está no segundo nível; nas muitíssimo quentes, ele perdeu o elétron. As velocidades das moléculas do ar também saem do mesmo fator.",
+     "ex": [
+      "Questão: dois níveis com \\(g_1 = 1\\), \\(g_2 = 2\\) e \\(\\Delta E = kT\\). Qual \\(N_2/N_1\\)?",
+      "\\(N_2/N_1 = (2/1) \\, e^{-1}\\).",
+      "Isso dá cerca de \\(0{,}74\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Compare a energia com kT",
+       "Conte a degenerescência",
+       "Aplique o fator",
+       "Confira"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Entropia é k vezes o logaritmo do número de microestados.",
+    "Estados com energia alta têm menor chance.",
+    "Calcule Z e o resto vem por derivadas.",
+    "Compare a energia com kT."
+   ]
+  },
+  {
+   "t": "Estatísticas quânticas",
+   "frase": "Partículas idênticas se contam de jeito diferente: férmions não dividem estado e bósons gostam de se juntar.",
+   "gancho": "Num estacionamento há um carro por vaga; num show, todos se apertam na frente. Elétrons e fótons agem assim.",
+   "palavras": [
+    [
+     "férmion",
+     "partícula que não divide o mesmo estado com outra igual"
+    ],
+    [
+     "bóson",
+     "partícula que pode dividir o mesmo estado sem limite"
+    ],
+    [
+     "potencial químico",
+     "energia de referência para entrada de partículas"
+    ],
+    [
+     "energia de Fermi",
+     "nível mais alto ocupado a temperatura zero"
+    ],
+    [
+     "condensação",
+     "muitos bósons no estado mais baixo"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Duas moedas idênticas sem marcas: trocar uma pela outra não cria situação nova. Partículas quânticas iguais são assim. Há dois tipos. <b>Férmions</b>, como o elétron, nunca dividem o mesmo estado. <b>Bósons</b>, como o fóton, podem dividir à vontade. O spin decide: metade ímpar é férmion, inteiro é bóson.",
+     "ex": [
+      "Dois férmions em dois estados: só \\(1\\) jeito, um em cada.",
+      "Dois bósons: os dois no primeiro, os dois no segundo ou um em cada.",
+      "São \\(3\\) jeitos."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Férmions",
+       "no máximo um por estado"
+      ],
+      "b": [
+       "Bósons",
+       "quantos quiserem no mesmo estado"
+      ]
+     }
+    },
+    {
+     "s": "Cada estado tem uma lotação média que depende da energia e da temperatura. Para férmions, fica entre zero e um: é <b>Fermi-Dirac</b>. Para bósons, pode ficar enorme: é <b>Bose-Einstein</b>. A única diferença na fórmula é um sinal. Em gás rarefeito e quente, as duas viram a clássica.",
+     "ex": [
+      "Tome \\((\\varepsilon - \\mu)/kT = 1\\).",
+      "Férmions: \\(1/(e + 1) \\approx 0{,}27\\).",
+      "Bósons: \\(1/(e - 1) \\approx 0{,}58\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "n = \\frac{1}{e^{(\\varepsilon - \\mu)/kT} \\pm 1}",
+      "leg": [
+       "+1: férmions",
+       "-1: bósons",
+       "μ: potencial químico"
+      ]
+     }
+    },
+    {
+     "s": "Num metal, os elétrons enchem os níveis de baixo para cima, como água num copo. O topo é a <b>energia de Fermi</b>. Só os de cima conseguem pegar calor. A mesma regra de exclusão cria uma pressão que segura anãs brancas contra a gravidade. Anãs brancas mais pesadas são menores.",
+     "ex": [
+      "Na anã branca, \\(R\\) é proporcional a \\(M^{-1/3}\\).",
+      "Com massa \\(8\\) vezes maior, \\(R\\) multiplica por \\(8^{-1/3} = 1/2\\).",
+      "Mais massa, estrela menor, enquanto não chega ao limite."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        1,
+        1
+       ],
+       [
+        8,
+        0.5
+       ],
+       [
+        27,
+        0.333
+       ]
+      ],
+      "x": "massa (relativa)",
+      "y": "raio (relativo)"
+     }
+    },
+    {
+     "s": "Bósons gostam de companhia. Fótons seguem Bose-Einstein e isso reproduz o brilho do corpo quente. Átomos muito frios podem cair quase todos no mesmo estado: a <b>condensação</b>. No hélio líquido surge fluxo sem atrito. No laser, muitos fótons repetem o mesmo modo. A luz que sobrou do início do universo é um gás assim.",
+     "ex": [
+      "Questão: um estado tem \\(\\mu = 0\\) e \\(\\varepsilon = kT\\), com fótons. Quantos em média?",
+      "\\(n = 1/(e^1 - 1)\\).",
+      "Cerca de \\(0{,}58\\) fóton nesse estado."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Partícula",
+       "Tipo",
+       "Exemplo de efeito"
+      ],
+      "lin": [
+       [
+        "elétron",
+        "férmion",
+        "anã branca"
+       ],
+       [
+        "fóton",
+        "bóson",
+        "laser"
+       ],
+       [
+        "hélio-4",
+        "bóson",
+        "superfluidez"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Spin semi-inteiro é férmion; inteiro é bóson.",
+    "Férmions ocupam no máximo um por estado.",
+    "Gás diluído e quente segue a estatística clássica.",
+    "A diferença entre as fórmulas é o sinal mais ou menos 1."
+   ]
+  }
+ ]
+}

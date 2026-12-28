@@ -1,0 +1,937 @@
+{
+ "slug": "fisica-moderna-fisica-iv",
+ "aulas": [
+  {
+   "t": "Relatividade restrita",
+   "frase": "A velocidade da luz é igual para todos, por isso tempo e comprimento dependem de quem mede.",
+   "gancho": "O GPS do seu celular precisa corrigir relógios de satélites que atrasam e adiantam. Sem relatividade, o mapa erraria quilômetros.",
+   "palavras": [
+    [
+     "referencial inercial",
+     "ponto de vista que se move em linha reta, sem acelerar"
+    ],
+    [
+     "evento",
+     "algo que acontece num lugar e num instante"
+    ],
+    [
+     "tempo próprio",
+     "tempo medido por um relógio presente nos dois eventos"
+    ],
+    [
+     "fator de Lorentz",
+     "número que diz quanto o tempo estica"
+    ],
+    [
+     "intervalo",
+     "combinação de tempo e distância igual para todos"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Se você corre atrás de um ônibus, ele parece fugir mais devagar. Com a luz não funciona: ela continua se afastando na mesma velocidade, \\(c\\). Experimentos não acharam diferença nenhuma. Einstein partiu daí com duas ideias: as leis são iguais para quem anda sem acelerar, e \\(c\\) é a mesma para todos.",
+     "ex": [
+      "Você a \\(100\\,\\mathrm{km/h}\\) vê um carro a \\(80\\) à frente se aproximar a \\(20\\,\\mathrm{km/h}\\).",
+      "Perseguindo a luz a \\(0{,}9c\\), você ainda a vê sair a \\(c\\).",
+      "Logo, réguas e relógios precisam mudar."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Carros",
+       "velocidades se subtraem"
+      ],
+      "b": [
+       "Luz",
+       "chega a c para qualquer observador"
+      ]
+     }
+    },
+    {
+     "s": "Imagine um relógio em que a luz vai e volta entre dois espelhos. Visto passando, o caminho vira diagonal, mais longo. Como a luz não acelera, cada tique demora mais. Isso é a <b>dilatação do tempo</b>. Objetos em movimento também ficam mais curtos na direção em que andam. E dois fatos simultâneos para um podem não ser para outro.",
+     "ex": [
+      "Com \\(v = 0{,}6c\\), o fator é \\(\\gamma = 1{,}25\\).",
+      "Um tique de \\(10\\,\\mathrm{s}\\) no relógio viajante dura \\(12{,}5\\,\\mathrm{s}\\) para você.",
+      "Uma nave de \\(100\\,\\mathrm{m}\\) passa medindo \\(80\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\Delta t = \\gamma \\, \\Delta t_0",
+      "leg": [
+       "Δt₀: tempo próprio",
+       "γ: fator de Lorentz",
+       "Δt: tempo visto de fora"
+      ]
+     }
+    },
+    {
+     "s": "Trocar de ponto de vista exige uma regra de tradução: a <b>transformação de Lorentz</b>. Em velocidades baixas, ela vira a velha conta de somar e subtrair. Em altas, as velocidades não se somam direto, e nunca passam de \\(c\\). Existe uma combinação de tempo e distância que todos calculam igual: o <b>intervalo</b>.",
+     "ex": [
+      "Uma nave a \\(0{,}5c\\) dispara algo a \\(0{,}5c\\) para frente.",
+      "Fórmula: \\((0{,}5 + 0{,}5)/(1 + 0{,}25) = 0{,}8c\\).",
+      "Não dá \\(c\\), como daria a soma comum."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Soma comum",
+       "0,5c mais 0,5c dá c"
+      ],
+      "b": [
+       "Soma relativística",
+       "0,5c com 0,5c dá 0,8c"
+      ]
+     }
+    },
+    {
+     "s": "Para o movimento continuar se conservando, a quantidade de movimento ganha o fator \\(\\gamma\\). A energia total também, e mesmo parada uma partícula guarda \\(mc^2\\). Chegar a \\(c\\) pediria energia infinita. Partículas do céu mostram isso: múons de vida curtíssima chegam ao chão porque seus relógios andam devagar para nós.",
+     "ex": [
+      "Partícula com \\(p c = 3\\) e \\(m c^2 = 4\\), em unidades de energia.",
+      "\\(E = \\sqrt{3^2 + 4^2} = 5\\).",
+      "Sua velocidade é \\(pc/E = 0{,}6\\) de \\(c\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "E^2 = (pc)^2 + (mc^2)^2",
+      "leg": [
+       "E: energia total",
+       "p: momento",
+       "m: massa"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A luz anda a c para qualquer observador.",
+    "Relógio em movimento demora mais, visto de fora.",
+    "Comprimento encurta só na direção do movimento.",
+    "Energia e massa se ligam por mc²."
+   ]
+  },
+  {
+   "t": "Dinâmica relativística e E = mc²",
+   "frase": "Massa é uma forma de energia guardada, e a conta relativística usa energia total e momento juntos.",
+   "gancho": "O Sol brilha gastando um pouquinho de massa a cada segundo. A mesma ideia move usinas nucleares.",
+   "palavras": [
+    [
+     "energia de repouso",
+     "energia que um corpo tem mesmo parado, mc²"
+    ],
+    [
+     "massa invariante",
+     "massa do conjunto, igual em qualquer ponto de vista"
+    ],
+    [
+     "energia de limiar",
+     "energia mínima para criar partículas novas"
+    ],
+    [
+     "defeito de massa",
+     "massa que falta num núcleo comparado às peças soltas"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "A regra antiga de movimento, massa vezes velocidade, falha perto da luz: deixa de se conservar quando você muda de ponto de vista. A solução é multiplicar pelo fator \\(\\gamma\\). A massa não muda; o que cresce é o momento. Empurrando cada vez mais, a velocidade quase para de subir, mas o momento continua crescendo.",
+     "ex": [
+      "Com \\(v = 0{,}6c\\), \\(\\gamma = 1{,}25\\).",
+      "Momento: \\(\\gamma m v = 1{,}25 \\times 0{,}6 = 0{,}75\\) em unidades de \\(mc\\).",
+      "A conta antiga daria só \\(0{,}6\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        0.6,
+        0.75
+       ],
+       [
+        0.8,
+        1.333
+       ]
+      ],
+      "x": "v/c",
+      "y": "momento (em mc)"
+     }
+    },
+    {
+     "s": "Uma partícula parada já tem energia, \\(mc^2\\). Em movimento, a energia total é maior, e o excesso é a <b>cinética</b>. Em baixa velocidade, volta a fórmula conhecida. Há uma relação que junta energia, momento e massa sem precisar de \\(\\gamma\\). O fóton não tem massa, então toda sua energia é momento.",
+     "ex": [
+      "Elétron: \\(mc^2 = 0{,}511\\,\\mathrm{MeV}\\), a \\(0{,}8c\\), \\(\\gamma = 5/3\\).",
+      "Cinética: \\((5/3 - 1) \\times 0{,}511 \\approx 0{,}341\\,\\mathrm{MeV}\\).",
+      "Para um fóton, \\(E = pc\\), sem parcela de repouso."
+     ],
+     "v": {
+      "tipo": "balanca",
+      "esq": "energia total",
+      "dir": "repouso + cinética",
+      "leg": "E = mc² + K"
+     }
+    },
+    {
+     "s": "Dois fótons iguais indo em sentidos opostos têm massa como conjunto, mesmo sem massa cada um. Ela se calcula com energia e momento totais. Para criar uma partícula nova, bater em alvo parado desperdiça energia movendo tudo. Bater dois feixes de frente aproveita tudo, por isso os grandes aceleradores são colisores.",
+     "ex": [
+      "Sistema com energia total \\(10\\) e momento total \\(pc = 6\\).",
+      "Massa invariante: \\(\\sqrt{10^2 - 6^2} = 8\\).",
+      "Se o momento fosse zero, toda energia \\(10\\) viraria massa."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Alvo parado",
+       "parte da energia move o conjunto"
+      ],
+      "b": [
+       "Feixes opostos",
+       "energia toda disponível para criar"
+      ]
+     }
+    },
+    {
+     "s": "Junte as peças de um núcleo e o conjunto pesa menos que as peças soltas. A massa que falta virou energia, que saiu: é o <b>defeito de massa</b>. Para separar de novo, é preciso devolver essa energia. No Sol, quatro prótons viram um hélio e cerca de \\(0{,}7\\%\\) da massa vira luz e calor.",
+     "ex": [
+      "De \\(1000\\,\\mathrm{g}\\) de hidrogênio fundido, cerca de \\(7\\,\\mathrm{g}\\) viram energia.",
+      "Fração: \\(7/1000 = 0{,}7\\%\\).",
+      "É pouca massa, mas \\(c^2\\) é um número enorme."
+     ],
+     "v": {
+      "tipo": "barra",
+      "partes": 20,
+      "cheias": 19,
+      "leg": "peças soltas pesam mais; o núcleo ligado pesa um pouco menos"
+     }
+    }
+   ],
+   "resumo": [
+    "O momento relativístico é γmv.",
+    "Energia cinética é a total menos a de repouso.",
+    "A massa de um conjunto não é a soma das massas.",
+    "Núcleos mais ligados pesam menos que as peças."
+   ]
+  },
+  {
+   "t": "Corpo negro e efeito fotoelétrico",
+   "frase": "A luz troca energia em pacotes, os fótons, e isso explica o brilho quente e o efeito fotoelétrico.",
+   "gancho": "Painéis solares e a câmera do celular funcionam porque a luz arranca elétrons em pacotes, não em fluxo contínuo.",
+   "palavras": [
+    [
+     "corpo negro",
+     "objeto ideal que absorve toda luz que chega"
+    ],
+    [
+     "fóton",
+     "pacote de energia da luz"
+    ],
+    [
+     "função trabalho",
+     "energia mínima para tirar um elétron do metal"
+    ],
+    [
+     "frequência de corte",
+     "abaixo dela nenhum elétron sai"
+    ],
+    [
+     "elétron-volt",
+     "energia que um elétron ganha em um volt"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Ferro na brasa fica vermelho, depois laranja, depois quase branco. A cor depende da temperatura. Um <b>corpo negro</b> é o modelo ideal desse brilho. Duas regras: a energia emitida cresce com a temperatura à quarta potência, e o comprimento de onda do pico encurta quanto mais quente. Assim se mede a temperatura de estrelas.",
+     "ex": [
+      "Dobre a temperatura em kelvin: a potência por área multiplica por \\(2^4 = 16\\).",
+      "A \\(6000\\,\\mathrm{K}\\), o pico fica em \\(2{,}898 \\times 10^{-3}/6000\\).",
+      "Isso dá cerca de \\(483\\,\\mathrm{nm}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Estrela fria",
+       "pico no vermelho ou infravermelho"
+      ],
+      "b": [
+       "Estrela quente",
+       "pico no azul ou ultravioleta"
+      ]
+     }
+    },
+    {
+     "s": "A física antiga previa energia infinita nas cores de alta frequência, o que não acontece. Planck supôs que a energia só é trocada em degraus, proporcionais à frequência. Para degraus altos, o calor não tem força para subir o primeiro, então essas cores quase não saem. Assim a curva do brilho fica correta.",
+     "ex": [
+      "Luz de frequência dobrada tem degraus com o dobro de energia.",
+      "Com agitação térmica fixa, degraus grandes são raramente alcançados.",
+      "Por isso o brilho cai nas frequências muito altas."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "E = n h \\nu",
+      "leg": [
+       "h: constante de Planck",
+       "ν: frequência",
+       "n: número inteiro de pacotes"
+      ]
+     }
+    },
+    {
+     "s": "Luz batendo em metal pode arrancar elétrons. Mas, abaixo de certa frequência, nada sai, nem com luz forte. Einstein explicou: a luz vem em <b>fótons</b>, e cada elétron pega um inteiro. Gasta um pedaço para sair, a <b>função trabalho</b>, e o resto vira velocidade. Luz mais intensa traz mais fótons, não fótons mais fortes.",
+     "ex": [
+      "Fóton de \\(3{,}1\\,\\mathrm{eV}\\) num metal com \\(\\varphi = 2{,}3\\,\\mathrm{eV}\\).",
+      "Energia máxima: \\(3{,}1 - 2{,}3 = 0{,}8\\,\\mathrm{eV}\\).",
+      "Tensão que freia esses elétrons: \\(0{,}8\\,\\mathrm{V}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "K_{max} = h\\nu - \\varphi",
+      "leg": [
+       "K_max: energia cinética máxima",
+       "hν: energia do fóton",
+       "φ: função trabalho"
+      ]
+     }
+    },
+    {
+     "s": "Para átomos, usamos o <b>elétron-volt</b>. Um atalho: energia do fóton em eV é \\(1240\\) dividido pelo comprimento de onda em nanômetros. Na prova, converta a cor em energia e compare com a função trabalho. Para temperatura, use kelvin. Sensores de câmera e células solares usam esse efeito.",
+     "ex": [
+      "Questão: luz de \\(400\\,\\mathrm{nm}\\) num metal com \\(\\varphi = 2{,}3\\,\\mathrm{eV}\\). Sai elétron?",
+      "Fóton: \\(1240/400 = 3{,}1\\,\\mathrm{eV}\\).",
+      "Como \\(3{,}1 > 2{,}3\\), sai, com até \\(0{,}8\\,\\mathrm{eV}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Converta em energia",
+       "Compare com a função trabalho",
+       "Subtraia",
+       "Responda"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Quanto mais quente, mais curta a onda do pico.",
+    "Energia do fóton é h vezes a frequência.",
+    "Intensidade muda o número de elétrons, não sua energia máxima.",
+    "Atalho: energia em eV é 1240 dividido por nanômetros."
+   ]
+  },
+  {
+   "t": "Átomo de Bohr e espectros",
+   "frase": "Os elétrons do hidrogênio têm energias em degraus, e cada salto solta uma cor específica.",
+   "gancho": "Luminosos de gás brilham em cores bem definidas. Cada elemento tem as suas, como um código de barras de luz.",
+   "palavras": [
+    [
+     "espectro de linhas",
+     "conjunto de cores específicas emitidas por um gás"
+    ],
+    [
+     "estado estacionário",
+     "órbita permitida em que o átomo não irradia"
+    ],
+    [
+     "nível de energia",
+     "degrau de energia que o elétron pode ocupar"
+    ],
+    [
+     "ionização",
+     "arrancar o elétron completamente do átomo"
+    ],
+    [
+     "momento angular",
+     "medida do giro de um corpo em torno de um centro"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Passe a luz de um gás de hidrogênio por um prisma: aparecem poucas linhas coloridas, não um arco-íris. A teoria antiga dizia que o elétron cairia no núcleo, soltando um arco-íris contínuo. Não acontece. As linhas servem para descobrir de que são feitas estrelas, quer brilhem, quer absorvam luz.",
+     "ex": [
+      "Uma linha brilhante indica que um átomo soltou um fóton daquela cor.",
+      "Uma linha escura indica que um gás frio absorveu aquela cor.",
+      "O hélio foi achado primeiro numa linha do Sol."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Emissão",
+       "linhas claras em fundo escuro"
+      ],
+      "b": [
+       "Absorção",
+       "linhas escuras no arco-íris"
+      ]
+     }
+    },
+    {
+     "s": "Bohr propôs regras novas. O elétron só ocupa certas órbitas, como degraus de escada, e ali não irradia. O giro dele vem em múltiplos inteiros de um valor mínimo. Ao pular de um degrau a outro, o átomo troca um fóton com a diferença de energia. O primeiro degrau fica mais fundo.",
+     "ex": [
+      "Nível \\(n = 3\\): raio \\(9 \\times 0{,}0529 \\approx 0{,}476\\,\\mathrm{nm}\\).",
+      "Íon de hélio, \\(Z = 2\\): o fundo vale \\(-13{,}6 \\times 4 = -54{,}4\\,\\mathrm{eV}\\).",
+      "Para tirar o elétron do hidrogênio: \\(13{,}6\\,\\mathrm{eV}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "E_n = -\\frac{13{,}6\\,\\mathrm{eV}}{n^2}",
+      "leg": [
+       "n: número do nível",
+       "sinal negativo: elétron preso"
+      ]
+     }
+    },
+    {
+     "s": "Cada destino de salto forma uma família de linhas. Quem cai para o primeiro nível solta ultravioleta: série de <b>Lyman</b>. Para o segundo, muita luz visível: <b>Balmer</b>. Para o terceiro, infravermelho: <b>Paschen</b>. Experimentos com elétrons batendo em vapor de mercúrio mostraram que átomos só aceitam energia em pedaços fixos.",
+     "ex": [
+      "Salto de \\(3\\) para \\(2\\): \\(\\Delta E = 13{,}6/4 - 13{,}6/9 \\approx 1{,}89\\,\\mathrm{eV}\\).",
+      "Comprimento de onda: \\(1240/1{,}89 \\approx 656\\,\\mathrm{nm}\\).",
+      "É a luz vermelha chamada H alfa."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Série",
+       "Nível final",
+       "Região"
+      ],
+      "lin": [
+       [
+        "Lyman",
+        "1",
+        "ultravioleta"
+       ],
+       [
+        "Balmer",
+        "2",
+        "visível"
+       ],
+       [
+        "Paschen",
+        "3",
+        "infravermelho"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "O modelo de Bohr acerta o hidrogênio, mas erra em átomos com mais elétrons e não explica a força das linhas. Falar em órbita definida também não se sustenta. Fica a ideia boa: energia em degraus. Em níveis muito altos, o resultado volta a combinar com a física clássica.",
+     "ex": [
+      "Questão: salto de \\(2\\) para \\(1\\) no hidrogênio. Qual a energia?",
+      "\\(E_2 = -3{,}4\\) e \\(E_1 = -13{,}6\\,\\mathrm{eV}\\).",
+      "Fóton: \\(-3{,}4 - (-13{,}6) = 10{,}2\\,\\mathrm{eV}\\), ultravioleta."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache os dois níveis",
+       "Subtraia as energias",
+       "Use 1240 sobre a energia",
+       "Identifique a série"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Cada elemento tem suas linhas próprias.",
+    "No hidrogênio, a energia é -13,6 eV dividido por n².",
+    "O fóton leva a diferença entre os dois níveis.",
+    "Bohr funciona para um elétron só."
+   ]
+  },
+  {
+   "t": "Raios X, efeito Compton e criação de pares",
+   "frase": "Fótons muito energéticos podem colidir com elétrons ou virar matéria, e isso dá exames médicos.",
+   "gancho": "A radiografia do seu dente e o exame PET do hospital usam fótons de alta energia interagindo com o corpo.",
+   "palavras": [
+    [
+     "raios X",
+     "luz de onda muito curta e alta energia"
+    ],
+    [
+     "efeito Compton",
+     "fóton perde energia ao bater num elétron"
+    ],
+    [
+     "pósitron",
+     "partícula igual ao elétron, mas com carga positiva"
+    ],
+    [
+     "aniquilação",
+     "elétron e pósitron somem e viram luz"
+    ],
+    [
+     "atenuação",
+     "enfraquecimento do feixe ao atravessar material"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Bata elétrons muito rápidos num metal. Ao frear, soltam raios X de várias energias. Ninguém sai com mais energia que o elétron trouxe, por isso há um limite de onda mais curta. Somam-se picos próprios de cada metal, quando um elétron de dentro é arrancado e outro cai no lugar.",
+     "ex": [
+      "Tubo de \\(20\\,\\mathrm{kV}\\): \\(\\lambda_{min} = 1239{,}84/20\\,000 \\approx 0{,}062\\,\\mathrm{nm}\\).",
+      "Para um metal com \\(Z = 26\\): \\(10{,}2 \\times 25^2 = 6375\\,\\mathrm{eV}\\).",
+      "Essa linha identifica o ferro."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Freamento",
+       "espectro contínuo com corte"
+      ],
+      "b": [
+       "Linhas características",
+       "picos próprios de cada metal"
+      ]
+     }
+    },
+    {
+     "s": "Uma bola de bilhar que bate em outra sai mais lenta. O fóton faz parecido ao bater num elétron: entrega energia e sai com onda mais longa. Isso mostra que a luz carrega momento. A mudança depende só do ângulo de desvio. Para luz visível ela é pequena demais para notar.",
+     "ex": [
+      "Desvio de \\(90^\\circ\\): \\(\\Delta\\lambda = 2{,}426 \\times (1 - 0) = 2{,}426\\,\\mathrm{pm}\\).",
+      "Onda de \\(10\\,\\mathrm{pm}\\) sai com \\(12{,}426\\,\\mathrm{pm}\\).",
+      "Numa luz de \\(500\\,\\mathrm{nm}\\), a diferença passaria despercebida."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\lambda' - \\lambda = \\frac{h}{m_e c}(1 - \\cos\\theta)",
+      "leg": [
+       "λ': onda espalhada",
+       "θ: ângulo de desvio"
+      ]
+     }
+    },
+    {
+     "s": "Um fóton forte, perto de um núcleo, pode sumir e criar um elétron e um <b>pósitron</b>. A energia vira massa, por isso há um mínimo. O núcleo ajuda a fechar a conta do momento. O contrário também ocorre: os dois se encontram e viram dois fótons, saindo em direções opostas. O exame PET detecta esses fótons.",
+     "ex": [
+      "Fóton de \\(3\\,\\mathrm{MeV}\\) cria um par.",
+      "Sobra: \\(3 - 1{,}022 = 1{,}978\\,\\mathrm{MeV}\\) de movimento.",
+      "Dividido por igual, seriam cerca de \\(0{,}989\\,\\mathrm{MeV}\\) cada."
+     ],
+     "v": {
+      "tipo": "balanca",
+      "esq": "1 fóton forte",
+      "dir": "elétron + pósitron + movimento",
+      "leg": "perto de um núcleo"
+     }
+    },
+    {
+     "s": "Um feixe atravessando um muro vai rareando: a cada espessura igual, sobra a mesma fração. Há três jeitos de perder fótons: fotoelétrico, Compton e pares. Qual vence depende da energia e do tipo de átomo. No raio X, o osso absorve mais que a carne, por isso aparece claro na imagem.",
+     "ex": [
+      "Questão: após três camadas semirredutoras, quanto sobra de \\(100\\) unidades?",
+      "Uma camada: \\(50\\). Duas: \\(25\\).",
+      "Três: \\(12{,}5\\) unidades."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "início",
+        100
+       ],
+       [
+        "1 camada",
+        50
+       ],
+       [
+        "2 camadas",
+        25
+       ],
+       [
+        "3 camadas",
+        12.5
+       ]
+      ],
+      "un": "unidades"
+     }
+    }
+   ],
+   "resumo": [
+    "Tensão maior dá raios X de onda mais curta.",
+    "Compton depende só do ângulo.",
+    "Criar par exige ao menos 1,022 MeV e um núcleo.",
+    "Metade do feixe some a cada camada igual."
+   ]
+  },
+  {
+   "t": "Dualidade onda-partícula e ondas de matéria",
+   "frase": "Tudo tem jeito de onda e de partícula, e por isso posição e momento não podem ser ambos exatos.",
+   "gancho": "O microscópio eletrônico vê átomos usando elétrons como se fossem ondas de comprimento minúsculo.",
+   "palavras": [
+    [
+     "onda de matéria",
+     "comportamento ondulatório de partículas como o elétron"
+    ],
+    [
+     "comprimento de de Broglie",
+     "onda associada, igual a h dividido pelo momento"
+    ],
+    [
+     "interferência",
+     "ondas que se somam ou se cancelam"
+    ],
+    [
+     "função de onda",
+     "descrição que dá a probabilidade de achar a partícula"
+    ],
+    [
+     "incerteza",
+     "limite natural para conhecer duas grandezas juntas"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "A luz parecia só onda, mas bate em elétrons como uma bolinha. No <b>efeito Compton</b>, ela perde energia e muda de cor, como bola de bilhar após a tacada. Uma onda simples não faria isso. Conclusão: o fóton tem momento, mesmo sem massa. Quanto menor a onda, maior o empurrão.",
+     "ex": [
+      "Se o comprimento de onda cai pela metade, o momento dobra.",
+      "Para \\(3\\,\\mathrm{m}\\) de onda: \\(p = 6{,}6 \\times 10^{-34}/3 = 2{,}2 \\times 10^{-34}\\).",
+      "Desvio de \\(180^\\circ\\) dá o maior salto: \\(4{,}85\\,\\mathrm{pm}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "p = \\frac{h}{\\lambda}",
+      "leg": [
+       "p: momento do fóton",
+       "h: constante de Planck",
+       "λ: comprimento de onda"
+      ]
+     }
+    },
+    {
+     "s": "De Broglie virou o raciocínio: se a luz age como partícula, a partícula age como onda. Quanto maior o momento, menor a onda. Numa bola, ela é tão minúscula que nunca se nota. No elétron, pode chegar ao tamanho de um átomo. Uma onda que se fecha sobre si explica as órbitas de Bohr.",
+     "ex": [
+      "Elétron acelerado por \\(100\\,\\mathrm{V}\\): \\(1{,}226/\\sqrt{100} = 0{,}123\\,\\mathrm{nm}\\).",
+      "Com \\(400\\,\\mathrm{V}\\): \\(1{,}226/20 \\approx 0{,}061\\,\\mathrm{nm}\\).",
+      "Tensão \\(4\\) vezes maior reduz a onda à metade."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        100,
+        0.1226
+       ],
+       [
+        400,
+        0.0613
+       ],
+       [
+        900,
+        0.0409
+       ]
+      ],
+      "x": "tensão (V)",
+      "y": "λ (nm)"
+     }
+    },
+    {
+     "s": "Atire elétrons um a um numa parede com duas fendas. Cada um chega como um ponto. Depois de muitos, surgem listras, como de ondas. Se você tenta descobrir por qual fenda cada um passou, as listras somem. A partícula é descrita por uma <b>função de onda</b>, que dá a chance de aparecer em cada lugar.",
+     "ex": [
+      "Amplitudes iguais a \\(1\\) e \\(1\\) somadas em fase dão \\(2\\), com intensidade \\(4\\).",
+      "Em oposição, \\(1 - 1 = 0\\): intensidade nula.",
+      "Somando só probabilidades daria sempre \\(2\\), sem listras."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Sem saber a fenda",
+       "aparecem franjas"
+      ],
+      "b": [
+       "Sabendo a fenda",
+       "as franjas somem"
+      ]
+     }
+    },
+    {
+     "s": "Para uma onda ficar curta e localizada, é preciso misturar muitas ondas, com momentos diferentes. Por isso não dá para saber bem onde está e quão rápido vai ao mesmo tempo. Não é defeito do aparelho. É essa regra que impede o átomo de desabar: espremer o elétron aumenta sua energia de movimento.",
+     "ex": [
+      "Questão: se \\(\\Delta x\\) cai pela metade, o que ocorre com o mínimo de \\(\\Delta p\\)?",
+      "O produto tem mínimo fixo, \\(\\hbar/2\\).",
+      "Logo, \\(\\Delta p\\) mínimo dobra."
+     ],
+     "v": {
+      "tipo": "balanca",
+      "esq": "Δx · Δp",
+      "dir": "maior ou igual a ħ/2",
+      "leg": "apertar um lado alarga o outro"
+     }
+    }
+   ],
+   "resumo": [
+    "Fóton tem momento h dividido pelo comprimento de onda.",
+    "Matéria também é onda, com λ = h sobre p.",
+    "Na dupla fenda, somam-se amplitudes, não probabilidades.",
+    "Localizar melhor aumenta a incerteza do momento."
+   ]
+  },
+  {
+   "t": "Núcleo e radioatividade",
+   "frase": "O núcleo é preso por uma força curta e forte; os instáveis se transformam em ritmo previsível.",
+   "gancho": "Arqueólogos descobrem a idade de um osso antigo contando carbono radioativo que foi sumindo.",
+   "palavras": [
+    [
+     "isótopos",
+     "átomos do mesmo elemento com números diferentes de nêutrons"
+    ],
+    [
+     "energia de ligação",
+     "energia necessária para desmontar o núcleo"
+    ],
+    [
+     "meia-vida",
+     "tempo para metade dos núcleos decair"
+    ],
+    [
+     "atividade",
+     "quantos decaimentos ocorrem por segundo"
+    ],
+    [
+     "força forte",
+     "atração de curto alcance entre prótons e nêutrons"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "O núcleo é um cacho minúsculo de prótons e nêutrons. O número de prótons diz qual é o elemento; os nêutrons podem variar, formando <b>isótopos</b>. Os prótons se repelem, mas a <b>força forte</b>, de alcance curtíssimo, segura tudo. Núcleos pesados precisam de mais nêutrons para se manter unidos.",
+     "ex": [
+      "Carbono-14 tem \\(6\\) prótons e \\(8\\) nêutrons: \\(6 + 8 = 14\\).",
+      "Carbono-12 tem \\(6\\) e \\(6\\).",
+      "Os dois são carbono, pois têm \\(6\\) prótons."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Núcleo",
+       "Prótons",
+       "Nêutrons"
+      ],
+      "lin": [
+       [
+        "carbono-12",
+        "6",
+        "6"
+       ],
+       [
+        "carbono-14",
+        "6",
+        "8"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Monte um núcleo e ele pesa menos que as peças. A diferença é a <b>energia de ligação</b>. Dividida pelo número de peças, ela cresce nos leves, chega ao máximo perto do ferro e cai nos pesados. Por isso juntar leves ou quebrar pesados libera energia: ambos vão para perto do topo.",
+     "ex": [
+      "Peças do hélio-4: \\(2 \\times 1{,}007825 + 2 \\times 1{,}008665\\) u.",
+      "Menos \\(4{,}002603\\): faltam \\(0{,}030377\\) u.",
+      "Vezes \\(931{,}5\\): cerca de \\(28{,}3\\,\\mathrm{MeV}\\), ou \\(7{,}07\\) por peça."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "hélio-4",
+        7.07
+       ],
+       [
+        "ferro-56",
+        8.8
+       ],
+       [
+        "urânio",
+        7.6
+       ]
+      ],
+      "un": "MeV por peça"
+     }
+    },
+    {
+     "s": "Núcleos instáveis mudam sozinhos. No <b>alfa</b>, saem dois prótons e dois nêutrons. No <b>beta</b>, um nêutron vira próton, ou o contrário. No <b>gama</b>, sai só energia. Não dá para saber quando um núcleo vai decair, mas, com muitos, a metade some a cada <b>meia-vida</b>.",
+     "ex": [
+      "Começando com \\(80\\) núcleos: após uma meia-vida, \\(40\\).",
+      "Após duas, \\(20\\); após três, \\(10\\).",
+      "No alfa, o urânio \\(92\\) perde \\(2\\) prótons e vira o elemento \\(90\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        80
+       ],
+       [
+        1,
+        40
+       ],
+       [
+        2,
+        20
+       ],
+       [
+        3,
+        10
+       ]
+      ],
+      "x": "meias-vidas",
+      "y": "núcleos restantes"
+     }
+    },
+    {
+     "s": "A radioatividade trata doenças, data rochas e alimenta sondas. Mas pode danificar células. Alfa para num papel, porém é perigosa se engolida ou inalada. Beta pede alumínio. Gama pede chumbo ou concreto. Para se proteger, fique pouco tempo, longe e atrás de blindagem adequada.",
+     "ex": [
+      "Questão: resta \\(1/8\\) do carbono-14 original. Qual a idade?",
+      "\\(1/8\\) equivale a \\(3\\) meias-vidas.",
+      "\\(3 \\times 5730 = 17\\,190\\) anos."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Alfa",
+       "alcance curto, ioniza muito"
+      ],
+      "b": [
+       "Gama",
+       "atravessa muito, pede chumbo"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "O número de massa soma prótons e nêutrons.",
+    "Perto do ferro, o núcleo é mais ligado.",
+    "A cada meia-vida sobra metade.",
+    "Tempo, distância e blindagem protegem da radiação."
+   ]
+  },
+  {
+   "t": "Partículas elementares e o Modelo Padrão",
+   "frase": "A matéria é feita de quarks e léptons, que interagem trocando partículas mensageiras.",
+   "gancho": "Todo o seu corpo é feito de poucas peças: dois tipos de quark e o elétron. O resto aparece em aceleradores.",
+   "palavras": [
+    [
+     "férmion",
+     "partícula de matéria, obedece ao princípio de exclusão"
+    ],
+    [
+     "bóson",
+     "partícula de spin inteiro, como o fóton"
+    ],
+    [
+     "hádron",
+     "partícula composta por quarks"
+    ],
+    [
+     "lépton",
+     "partícula elementar que não sente a força forte"
+    ],
+    [
+     "mediador",
+     "partícula trocada para transmitir uma força"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "No começo parecia haver poucas partículas. Aceleradores revelaram centenas, como uma caixa de peças bagunçada. A ordem veio quando se viu que a maioria é montada com peças menores. <b>Férmions</b> formam a matéria; <b>bósons</b> incluem os mensageiros das forças. <b>Hádrons</b> são compostos; <b>léptons</b>, até onde se sabe, não são.",
+     "ex": [
+      "Três quarks formam um bárion, como o próton.",
+      "Um quark com um antiquark forma um méson.",
+      "O elétron não é feito de quarks: é um lépton."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Bárion",
+       "três quarks"
+      ],
+      "b": [
+       "Méson",
+       "quark e antiquark"
+      ]
+     }
+    },
+    {
+     "s": "Há seis quarks e seis léptons, em três famílias. Os quarks têm cargas em terços e uma propriedade chamada <b>cor</b>. Puxar dois quarks é como esticar um elástico: a energia cresce até criar um novo par, e nunca sobra um sozinho. A matéria comum usa só a primeira família.",
+     "ex": [
+      "Próton, uud: \\(2/3 + 2/3 - 1/3 = +1\\).",
+      "Nêutron, udd: \\(2/3 - 1/3 - 1/3 = 0\\).",
+      "As cargas em terços somam valores inteiros."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Partícula",
+       "Quarks",
+       "Carga"
+      ],
+      "lin": [
+       [
+        "próton",
+        "uud",
+        "+1"
+       ],
+       [
+        "nêutron",
+        "udd",
+        "0"
+       ],
+       [
+        "píon mais",
+        "u e antid",
+        "+1"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Duas pessoas jogando bola num barco se empurram pelo lançamento. De modo parecido, forças são descritas por troca de <b>mediadores</b>. Luz e eletricidade usam o fóton. A força forte usa glúons. A fraca usa \\(W\\) e \\(Z\\), muito pesados, por isso age a curtíssima distância. O campo de Higgs dá massa.",
+     "ex": [
+      "Alcance: \\(R \\approx \\hbar c/(mc^2)\\).",
+      "Para um mediador com \\(mc^2 = 197{,}3\\,\\mathrm{MeV}\\), \\(R \\approx 1\\,\\mathrm{fm}\\).",
+      "Mediador mais pesado significa alcance menor."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Força",
+       "Mediador"
+      ],
+      "lin": [
+       [
+        "eletromagnética",
+        "fóton"
+       ],
+       [
+        "forte",
+        "glúons"
+       ],
+       [
+        "fraca",
+        "W e Z"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Antes de aceitar uma reação, confira os saldos: energia, momento, carga, número de bárions e de léptons, como um caixa que precisa fechar. Alguns saldos só a força forte e a eletromagnética respeitam. Quando há neutrinos, atua a fraca. Ainda não se explica matéria escura, gravidade quântica nem o excesso de matéria.",
+     "ex": [
+      "Questão: \\(n \\to p + e^-\\) fecha as contas?",
+      "Carga: \\(0 = 1 - 1\\), certo; bárions: \\(1 = 1\\), certo.",
+      "Léptons: \\(0\\) antes e \\(1\\) depois; falta um antineutrino."
+     ],
+     "v": {
+      "tipo": "balanca",
+      "esq": "nêutron",
+      "dir": "próton + elétron + antineutrino",
+      "leg": "léptons: 0 = 1 - 1"
+     }
+    }
+   ],
+   "resumo": [
+    "Próton é uud e nêutron é udd.",
+    "Nunca se vê um quark sozinho.",
+    "Cada força tem seus mediadores; a gravidade fica de fora.",
+    "Reações respeitam carga e números bariônico e leptônico."
+   ]
+  }
+ ]
+}

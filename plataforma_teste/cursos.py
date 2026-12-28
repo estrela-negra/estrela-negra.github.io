@@ -501,6 +501,8 @@ _ESCOLA = [  # (curso, título, série) na ordem de exibição
     ("fisica", "Física moderna no Ensino Médio", "3ª série"),
 ]
 for _c, _t, _s in _ESCOLA: _ins(_c, None, _t, _s)
+# 28/12 (V80): 18 aulas novas do Fundamental, em três disciplinas no fim de cada curso (os endereços antigos não mudam)
+for _c, _t, _s in [("matematica", "Medidas, figuras e espaço", "6º ao 9º ano"), ("matematica", "Dados, gráficos e chance", "6º ao 9º ano"), ("fisica", "Terra, céu e máquinas", "6º ao 9º ano")]: _ins(_c, None, _t, _s)
 for _m in CURSOS["matematica"]["modulos"]:
     if _m["t"] == "Geometria plana e espacial": _m["nivel"] = "2ª série"
     if _m["t"] == "Combinatória, probabilidade e sequências": _m["nivel"] = "2ª e 3ª série"
@@ -511,10 +513,11 @@ for _m in CURSOS["fisica"]["modulos"]:
 _ORDEM_ESCOLA = {
     "matematica": [t for c, t, s in _ESCOLA if c == "matematica" and s.endswith("ano")] + ["Funções", "Exponencial e logaritmo", "Trigonometria", "Geometria plana e espacial",
                    "Matrizes, determinantes e sistemas lineares", "Combinatória, probabilidade e sequências", "Geometria analítica", "Números complexos e polinômios"],
-    "fisica": ["Ciências: primeiros passos na física", "Cinemática", "Dinâmica: as leis de Newton", "Energia e quantidade de movimento", "Estática e hidrostática",
+    "fisica": ["Terra, céu e máquinas", "Ciências: primeiros passos na física", "Cinemática", "Dinâmica: as leis de Newton", "Energia e quantidade de movimento", "Estática e hidrostática",
                "Termologia", "Óptica e ondas", "Eletricidade e magnetismo", "Física moderna no Ensino Médio", "Fundamentos de física"],
     "observacao": [],
 }
+_i = _ORDEM_ESCOLA["matematica"].index("Geometria do Ensino Fundamental") + 1; _ORDEM_ESCOLA["matematica"][_i:_i] = ["Medidas, figuras e espaço", "Dados, gráficos e chance"]
 for _c, _x in CURSOS.items():
     _oe, _k = _ORDEM_ESCOLA[_c], 0
     for _m in _x["modulos"]:

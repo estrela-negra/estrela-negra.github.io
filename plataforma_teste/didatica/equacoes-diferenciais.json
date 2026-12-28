@@ -1,0 +1,1035 @@
+{
+ "slug": "equacoes-diferenciais",
+ "aulas": [
+  {
+   "t": "EDOs de primeira ordem",
+   "frase": "Uma equação diferencial conta como algo muda, e resolver é descobrir o que esse algo é.",
+   "gancho": "Seu café esfria rápido no começo e devagar depois. Você quer saber a temperatura daqui a dez minutos. A regra da mudança é uma equação diferencial.",
+   "palavras": [
+    [
+     "derivada",
+     "a velocidade com que uma quantidade muda"
+    ],
+    [
+     "EDO",
+     "equação que liga uma função desconhecida às suas derivadas"
+    ],
+    [
+     "solução geral",
+     "família de todas as respostas, com uma constante livre"
+    ],
+    [
+     "condição inicial",
+     "o valor de partida que escolhe uma única resposta"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Imagine uma regra: o seu dinheiro cresce, a cada instante, na proporção do que você já tem. A regra não diz quanto há, diz como muda. A <b>derivada</b> \\(y'\\) é essa velocidade de mudança. Uma <b>EDO</b> é uma equação com \\(y'\\), e resolver é descobrir a função \\(y\\). Como há muitos pontos de partida possíveis, você precisa informar o inicial.",
+     "ex": [
+      "A regra \\(y' = 2x\\) pede uma função cuja inclinação seja o dobro de \\(x\\).",
+      "\\(y = x^2 + C\\) serve, porque sua derivada é \\(2x\\).",
+      "Com \\(y(0) = 3\\), fica \\(C = 3\\) e \\(y = x^2 + 3\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        -2,
+        7
+       ],
+       [
+        -1,
+        4
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        7
+       ]
+      ],
+      "x": "x",
+      "y": "y"
+     }
+    },
+    {
+     "s": "Às vezes dá para arrumar a equação como se arruma roupa: tudo que tem \\(y\\) numa gaveta, tudo que tem \\(x\\) na outra. Isso é <b>separar variáveis</b>. Depois você integra os dois lados, ou seja, soma as pequenas mudanças. O caso mais comum é algo que cresce ou diminui na proporção do que existe, como material radioativo. A <b>meia-vida</b> é o tempo para sobrar a metade.",
+     "ex": [
+      "Uma amostra tem 80 g e meia-vida de 3 dias.",
+      "Em 9 dias passam \\(9/3 = 3\\) meias-vidas.",
+      "Sobra \\(80 \\times (1/2)^3 = 10\\) g."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "dias",
+       "massa (g)"
+      ],
+      "lin": [
+       [
+        "0",
+        "80"
+       ],
+       [
+        "3",
+        "40"
+       ],
+       [
+        "6",
+        "20"
+       ],
+       [
+        "9",
+        "10"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Uma caixa d'água recebe sal enquanto perde mistura. A equação é <b>linear</b>: \\(y\\) e \\(y'\\) aparecem sem potências nem produtos entre si. O truque é multiplicar tudo por uma função ajudante, o <b>fator integrante</b> \\(\\mu\\). Ela é escolhida para o lado esquerdo virar a derivada de um produto. Aí basta desfazer essa derivada, integrando.",
+     "ex": [
+      "Resolva \\(y' + y = 3\\): aqui \\(p = 1\\), logo \\(\\mu = e^{x}\\).",
+      "Multiplicando, \\((e^{x}y)' = 3e^{x}\\).",
+      "Integrando, \\(e^{x}y = 3e^{x} + C\\), então \\(y = 3 + Ce^{-x}\\).",
+      "Com \\(y(0) = 0\\), \\(C = -3\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Deixe y' sozinho",
+       "Calcule o fator",
+       "Multiplique tudo",
+       "Integre",
+       "Divida pelo fator"
+      ]
+     }
+    },
+    {
+     "s": "Uma lata gelada fora da geladeira esquenta depressa no início e devagar quando já está quase morna. A rapidez depende da diferença para o ambiente. Essa é a <b>lei de resfriamento de Newton</b>, que vale também para esquentar. A diferença encolhe sempre pela mesma fração em tempos iguais. O tempo \\(\\tau\\), chamado <b>constante de tempo</b>, diz se isso é rápido ou lento.",
+     "ex": [
+      "Sopa a 80 °C numa sala a 20 °C: a diferença é \\(80 - 20 = 60\\).",
+      "Suponha que a diferença caia à metade a cada 10 min.",
+      "Após 20 min: \\(60/4 = 15\\), e a sopa está a \\(20 + 15 = 35\\) °C."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        80
+       ],
+       [
+        10,
+        50
+       ],
+       [
+        20,
+        35
+       ],
+       [
+        30,
+        27.5
+       ],
+       [
+        40,
+        23.75
+       ]
+      ],
+      "x": "t (min)",
+      "y": "T (°C)"
+     }
+    }
+   ],
+   "resumo": [
+    "Resolver é achar a função, não um número.",
+    "A condição inicial escolhe uma curva da família.",
+    "Tente separar; se não der, veja se é linear.",
+    "Resfriamento: a diferença para o ambiente cai exponencialmente."
+   ]
+  },
+  {
+   "t": "Equações exatas, fator integrante, existência e unicidade",
+   "frase": "Algumas equações escondem uma quantidade que não muda, e antes de resolver convém saber se há resposta.",
+   "gancho": "Num mapa de montanha, cada linha liga pontos de mesma altura. Você pode resolver certas equações achando um mapa assim e seguindo uma linha.",
+   "palavras": [
+    [
+     "equação exata",
+     "equação que vem de uma função escondida, como de um mapa"
+    ],
+    [
+     "função potencial",
+     "a função escondida cujo valor fica constante ao longo da solução"
+    ],
+    [
+     "derivada parcial",
+     "mudança em uma variável com a outra parada"
+    ],
+    [
+     "unicidade",
+     "garantia de que só existe uma resposta"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa trilha que segue sempre a mesma altura, a altura não muda. Aqui é igual: procuramos uma função \\(\\psi(x,y)\\), a <b>potencial</b>, que fica constante ao longo da solução. Ela existe quando \\(M_y = N_x\\). Isso quer dizer: \\(M\\) muda com \\(y\\) no mesmo ritmo em que \\(N\\) muda com \\(x\\). Passando no teste, a equação é <b>exata</b>.",
+     "ex": [
+      "Equação: \\(2x\\,dx + 2y\\,dy = 0\\). Teste: \\(M_y = 0 = N_x\\).",
+      "A função é \\(\\psi = x^2 + y^2\\).",
+      "Passando por \\((3, 4)\\): \\(x^2 + y^2 = 25\\), um círculo de raio 5."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Teste M_y = N_x",
+       "Integre M em x",
+       "Ache a parte de y",
+       "Escreva psi = C"
+      ]
+     }
+    },
+    {
+     "s": "Se o teste falha, nem tudo está perdido. Às vezes multiplicar a equação inteira por uma função \\(\\mu\\) conserta. É como colocar óculos: a imagem é a mesma, mas as linhas aparecem. Esse \\(\\mu\\) é o <b>fator integrante</b>. Procurar um que dependa só de \\(x\\), ou só de \\(y\\), costuma ser o caminho mais fácil.",
+     "ex": [
+      "Em \\(y\\,dx - x\\,dy = 0\\): \\(M_y = 1\\) e \\(N_x = -1\\), não é exata.",
+      "Multiplique por \\(\\mu = 1/x^2\\).",
+      "Agora \\(M = y/x^2\\) e \\(N = -1/x\\), com \\(M_y = 1/x^2 = N_x\\).",
+      "A solução é \\(y/x = C\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Antes",
+       "M_y e N_x diferentes"
+      ],
+      "b": [
+       "Depois do fator",
+       "M_y e N_x iguais"
+      ]
+     }
+    },
+    {
+     "s": "Antes de procurar uma resposta, pergunte se ela existe e se é só uma. O <b>teorema de Picard-Lindelöf</b> dá uma garantia: se a regra da mudança for bem comportada perto do ponto de partida, há exatamente uma solução ali perto. Perto é a palavra importante. Em equações não lineares, a solução pode disparar para o infinito pouco depois.",
+     "ex": [
+      "Em \\(y' = y^2\\) com \\(y(0) = 2\\), a solução é \\(y = 2/(1 - 2x)\\).",
+      "Em \\(x = 0\\) ela vale 2, como pedido.",
+      "Em \\(x = 0{,}25\\) vale 4; em \\(x = 0{,}4\\) já vale 10.",
+      "Em \\(x = 0{,}5\\) o denominador zera e ela deixa de existir."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        2
+       ],
+       [
+        0.25,
+        4
+       ],
+       [
+        0.375,
+        8
+       ],
+       [
+        0.4,
+        10
+       ]
+      ],
+      "x": "x",
+      "y": "y"
+     }
+    },
+    {
+     "s": "Se você solta uma bola duas vezes do mesmo jeito, espera o mesmo movimento. A unicidade é essa promessa escrita em matemática. Onde ela vale, duas curvas de solução não se cruzam. Onde as condições falham, um mesmo começo pode ter mais de um futuro. E quando uma solução explode, é sinal de que o modelo parou de valer.",
+     "ex": [
+      "Em \\(y' = 2\\sqrt{y}\\) com \\(y(0) = 0\\), a função \\(y = 0\\) é solução.",
+      "\\(y = x^2\\), para \\(x \\ge 0\\), também: \\(y' = 2x = 2\\sqrt{x^2}\\).",
+      "Mesmo começo, dois futuros: a unicidade falhou."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Regra bem comportada",
+       "um começo, um futuro"
+      ],
+      "b": [
+       "Hipótese falha",
+       "pode haver vários futuros"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Exata quando as derivadas cruzadas são iguais.",
+    "A resposta é ψ(x, y) = C.",
+    "Um fator integrante pode tornar a equação exata.",
+    "Para equações não lineares, a garantia de solução é só local."
+   ]
+  },
+  {
+   "t": "EDOs lineares de segunda ordem com coeficientes constantes",
+   "frase": "Molas e circuitos obedecem a equações que se resolvem trocando derivadas por uma equação do segundo grau.",
+   "gancho": "Quando o carro passa num buraco, ele pode balançar várias vezes ou voltar logo. Você vai ver que uma conta de Bhaskara decide isso.",
+   "palavras": [
+    [
+     "segunda ordem",
+     "equação em que aparece a derivada da derivada"
+    ],
+    [
+     "homogênea",
+     "a equação sem força de fora, com zero à direita"
+    ],
+    [
+     "equação característica",
+     "equação do segundo grau que dá os expoentes da solução"
+    ],
+    [
+     "ressonância",
+     "quando a força imita o movimento natural do sistema"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa mola, dois ajustes definem o movimento: onde você solta e com que velocidade. Por isso a resposta tem duas constantes. Se duas soluções são diferentes de verdade, misturar as duas em qualquer proporção também resolve a equação sem força. Isso é <b>superposição</b>. Para achá-las, tente \\(e^{rx}\\): o problema vira uma equação do segundo grau.",
+     "ex": [
+      "Para \\(y'' - 5y' + 6y = 0\\), tente \\(y = e^{rx}\\).",
+      "Fica \\(r^2 - 5r + 6 = 0\\), com \\(r = 2\\) e \\(r = 3\\).",
+      "Solução: \\(y = C_1e^{2x} + C_2e^{3x}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Tente e elevado a rx",
+       "Ache as raízes",
+       "Some as soluções",
+       "Use as condições"
+      ]
+     }
+    },
+    {
+     "s": "Uma equação do segundo grau pode ter duas raízes, uma repetida ou raízes com número imaginário. Cada caso é um comportamento. Duas raízes reais: exponenciais somadas. Uma repetida: aparece um \\(x\\) multiplicando a segunda. Raízes complexas: o sistema <b>oscila</b>, como um balanço. A parte real diz se o balanço cresce ou morre.",
+     "ex": [
+      "Em \\(r^2 + 2r + 5 = 0\\), o discriminante é \\(4 - 20 = -16\\).",
+      "As raízes são \\(r = -1 \\pm 2i\\).",
+      "Logo \\(y = e^{-x}(C_1\\cos 2x + C_2 \\operatorname{sen} 2x)\\).",
+      "O \\(-1\\) faz a oscilação morrer aos poucos."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "discriminante",
+       "raízes",
+       "movimento"
+      ],
+      "lin": [
+       [
+        "positivo",
+        "duas reais",
+        "sem oscilar"
+       ],
+       [
+        "zero",
+        "uma dupla",
+        "sem oscilar"
+       ],
+       [
+        "negativo",
+        "complexas",
+        "oscila"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Agora existe uma força empurrando de fora. A ideia é chutar uma resposta parecida com o empurrão e ajustar os números. Isso se chama <b>coeficientes indeterminados</b>. Empurrão exponencial pede chute exponencial. Seno ou cosseno pedem os dois juntos. Se o chute já resolve a equação sem força, ele some na conta: multiplique por \\(x\\).",
+     "ex": [
+      "Para \\(y'' + y = 6\\), chute \\(y_p = A\\) constante.",
+      "A segunda derivada de \\(A\\) é 0, então \\(A = 6\\).",
+      "Geral: \\(y = C_1\\cos x + C_2 \\operatorname{sen} x + 6\\).",
+      "Com \\(y(0) = 0\\) e \\(y'(0) = 0\\): \\(C_1 = -6\\) e \\(C_2 = 0\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "força g",
+       "chute"
+      ],
+      "lin": [
+       [
+        "constante",
+        "A"
+       ],
+       [
+        "exponencial",
+        "A vezes a mesma exponencial"
+       ],
+       [
+        "cos 3x",
+        "A cos 3x + B sen 3x"
+       ],
+       [
+        "x ao quadrado",
+        "Ax² + Bx + C"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Um peso numa mola dentro de um pote de mel volta devagar. No ar, ele sobe e desce várias vezes. O <b>amortecimento</b> \\(b\\) é o freio. Com pouco freio, oscila. Com muito, rasteja de volta. No ponto exato entre os dois, o <b>crítico</b>, volta o mais rápido possível sem balançar. Um circuito com resistor, bobina e capacitor faz o mesmo.",
+     "ex": [
+      "Massa \\(m = 1\\) kg e mola \\(k = 9\\) N/m.",
+      "Freio crítico: \\(b = 2\\sqrt{mk} = 2 \\times 3 = 6\\).",
+      "Com \\(b = 2\\) oscila; com \\(b = 10\\) volta sem balançar."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Pouco freio",
+       "vai e volta várias vezes"
+      ],
+      "b": [
+       "Freio crítico",
+       "volta rápido sem passar"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Solução completa é a homogênea mais uma particular.",
+    "As raízes da característica decidem o formato do movimento.",
+    "Se o chute repete a homogênea, multiplique por x.",
+    "Condições iniciais entram só no final."
+   ]
+  },
+  {
+   "t": "Coeficientes indeterminados e variação de parâmetros",
+   "frase": "Há dois jeitos de achar a resposta a uma força: um chute esperto ou uma receita geral.",
+   "gancho": "Você empurra uma criança no balanço com empurrões irregulares. Para prever o movimento, pense cada empurrão separado e some os efeitos.",
+   "palavras": [
+    [
+     "solução particular",
+     "uma resposta qualquer que dá conta da força"
+    ],
+    [
+     "wronskiano",
+     "número que testa se duas soluções são diferentes de verdade"
+    ],
+    [
+     "variação de parâmetros",
+     "método em que as constantes viram funções"
+    ],
+    [
+     "função de Green",
+     "resposta do sistema a um golpe único e curto"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Pense no som de um violão numa sala barulhenta. Há o som da própria corda e o que vem do barulho de fora. A solução também se divide assim: a parte <b>livre</b>, com duas constantes, e a parte causada pela <b>força</b>. Para saber se as duas soluções livres são mesmo diferentes, calcule o <b>wronskiano</b>. Se não der zero, servem.",
+     "ex": [
+      "Para \\(y'' - y = 0\\), pegue \\(y_1 = e^{x}\\) e \\(y_2 = e^{-x}\\).",
+      "\\(W = y_1y_2' - y_1'y_2 = -1 - 1 = -2\\).",
+      "Como \\(W \\ne 0\\), elas formam a base da solução."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "y = C_1 y_1 + C_2 y_2 + y_p",
+      "leg": [
+       "y₁, y₂: soluções sem força",
+       "C₁, C₂: ajustam o começo",
+       "y_p: resposta à força"
+      ]
+     }
+    },
+    {
+     "s": "Quando a força é de um tipo comportado, a resposta imita a força. Você monta um modelo com letras no lugar dos números, substitui e descobre os valores. Há um detalhe: se o modelo já resolve a equação sem força, multiplique por \\(x\\). Se a raiz for repetida, por \\(x^2\\). Se a força é uma soma, resolva uma parte de cada vez e some.",
+     "ex": [
+      "Em \\(y'' - y = 2e^{x}\\), o termo \\(e^{x}\\) já resolve a livre.",
+      "Chute \\(y_p = Axe^{x}\\): então \\(y_p'' - y_p = 2Ae^{x}\\).",
+      "Logo \\(2A = 2\\), \\(A = 1\\) e \\(y_p = xe^{x}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Olhe a força",
+       "Monte o chute",
+       "Compare com a livre",
+       "Multiplique por x",
+       "Ache os números"
+      ]
+     }
+    },
+    {
+     "s": "E se a força for esquisita, como uma tangente? Troque as constantes por funções que mudam no tempo. É a <b>variação de parâmetros</b>. Sai um sistema de duas equações, resolvido com o wronskiano. Há ainda uma leitura bonita: a força vira uma fila de pequenos golpes, e a resposta é a soma do efeito de todos. Esse efeito é a <b>função de Green</b>.",
+     "ex": [
+      "Em \\(y'' = 6x\\), use \\(y_1 = 1\\), \\(y_2 = x\\) e \\(W = 1\\).",
+      "\\(u_1' = -x \\cdot 6x = -6x^2\\) e \\(u_2' = 6x\\).",
+      "\\(u_1 = -2x^3\\), \\(u_2 = 3x^2\\), logo \\(y_p = -2x^3 + 3x^3 = x^3\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "u_1' = -\\frac{y_2 g}{W}, \\quad u_2' = \\frac{y_1 g}{W}",
+      "leg": [
+       "g: força, com coeficiente 1 em y''",
+       "W: wronskiano",
+       "u₁, u₂: funções a integrar"
+      ]
+     }
+    },
+    {
+     "s": "Quem empurra um balanço sempre na hora certa vê a altura aumentar a cada ida. Quando a força tem o mesmo ritmo natural do sistema e não há freio, a amplitude cresce sem parar no modelo. Isso é <b>ressonância</b>. Na prova, escolha o método olhando a força e os coeficientes, e confira a resposta substituindo na equação.",
+     "ex": [
+      "Questão: qual \\(y_p\\) resolve \\(y'' + y = 2\\cos x\\)?",
+      "\\(\\cos x\\) já é livre, então o chute leva o fator \\(x\\).",
+      "\\(y_p = x\\operatorname{sen} x\\): derivando duas vezes, \\(y_p'' = 2\\cos x - x\\operatorname{sen} x\\).",
+      "Somando \\(y_p\\), sobra \\(2\\cos x\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Força simples, coeficientes constantes",
+       "coeficientes indeterminados"
+      ],
+      "b": [
+       "Força qualquer",
+       "variação de parâmetros"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Solução geral: parte livre mais parte da força.",
+    "Chute simples serve para polinômio, exponencial, seno e cosseno.",
+    "Variação de parâmetros serve para qualquer força contínua.",
+    "Deixe o coeficiente de y'' igual a 1."
+   ]
+  },
+  {
+   "t": "Oscilações forçadas e ressonância",
+   "frase": "Empurrar no ritmo certo faz o movimento crescer muito, e o atrito decide até onde.",
+   "gancho": "Num balanço, empurrões fracos no momento certo levam você bem alto. Fora do ritmo, quase nada acontece. Rádios usam essa mesma ideia.",
+   "palavras": [
+    [
+     "frequência natural",
+     "ritmo em que o sistema oscila sozinho"
+    ],
+    [
+     "amortecimento",
+     "o freio que rouba energia do movimento"
+    ],
+    [
+     "transiente",
+     "parte inicial do movimento, que some com o tempo"
+    ],
+    [
+     "fator de qualidade",
+     "número que diz quão fraco é o freio"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Dê um peteleco numa taça: ela canta num tom só dela e vai calando. O tom é a <b>frequência natural</b> \\(\\omega_0\\). A velocidade com que cala é o <b>amortecimento</b> \\(\\gamma\\). O <b>fator de qualidade</b> \\(Q\\) compara os dois. \\(Q\\) alto quer dizer muitas oscilações antes de parar. \\(Q\\) baixo quer dizer que morre quase de imediato.",
+     "ex": [
+      "Com \\(m = 1\\), \\(k = 16\\) e \\(b = 2\\): \\(\\omega_0 = \\sqrt{16} = 4\\).",
+      "\\(\\gamma = b/(2m) = 1\\).",
+      "\\(Q = \\omega_0/(2\\gamma) = 4/2 = 2\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "Q = \\frac{\\omega_0}{2\\gamma}",
+      "leg": [
+       "ω₀: frequência natural",
+       "γ: taxa de amortecimento",
+       "Q: fator de qualidade"
+      ]
+     }
+    },
+    {
+     "s": "Agora alguém empurra o sistema num ritmo fixo \\(\\omega\\). No começo o movimento é confuso: ele mistura o jeito dele com o seu. Essa mistura é o <b>transiente</b>, e o freio a apaga. Sobra o <b>regime estacionário</b>, no ritmo de quem empurra. Ele chega um pouco atrasado em relação à força, e esse atraso se chama <b>fase</b>.",
+     "ex": [
+      "Mola com \\(k = 100\\) N/m e força lenta de 5 N.",
+      "O sistema quase só acompanha: \\(x = F_0/k = 0{,}05\\) m.",
+      "Se a força for rápida demais, o movimento fica bem menor."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "ritmo da força",
+       "resposta",
+       "atraso"
+      ],
+      "lin": [
+       [
+        "muito lento",
+        "cerca de F0/k",
+        "quase zero"
+       ],
+       [
+        "igual ao natural",
+        "grande",
+        "um quarto de volta"
+       ],
+       [
+        "muito rápido",
+        "quase zero",
+        "quase meia volta"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "A <b>ressonância</b> é o ritmo em que a resposta fica maior. Com pouco freio, fica quase na frequência natural. O ganho no pico é cerca de \\(Q\\) vezes o deslocamento de um empurrão parado. Sem freio nenhum, o modelo cresce para sempre. Dois ritmos quase iguais produzem <b>batimentos</b>: o volume sobe e desce devagar.",
+     "ex": [
+      "Com \\(F_0/k = 2\\) mm e \\(Q = 50\\), o pico fica perto de \\(50 \\times 2 = 100\\) mm.",
+      "Duas notas de 300 Hz e 303 Hz tocadas juntas.",
+      "Você ouve \\(303 - 300 = 3\\) batimentos por segundo."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        1
+       ],
+       [
+        0.5,
+        1.32
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1.5,
+        0.78
+       ],
+       [
+        2,
+        0.33
+       ]
+      ],
+      "x": "ω / ω₀",
+      "y": "vezes o estático"
+     }
+    },
+    {
+     "s": "Pontes, prédios e turbinas têm ritmos próprios, e engenheiros evitam que algo de fora bata no mesmo ritmo. Já o rádio quer o contrário: ajusta o circuito para o ritmo da estação e ignora as outras. Átomos também absorvem melhor a luz de certas frequências. A ressonância pode ser perigo ou ferramenta, conforme o projeto.",
+     "ex": [
+      "Um prédio de 10 andares tem período perto de \\(0{,}1 \\times 10 = 1\\) s.",
+      "Se o chão balança com período de 1 s, os dois combinam.",
+      "A oscilação do prédio aumenta, e o projeto precisa de freio."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Perigo",
+       "estrutura no ritmo do terremoto"
+      ],
+      "b": [
+       "Ferramenta",
+       "rádio no ritmo da estação"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A parte inicial some e sobra o ritmo da força.",
+    "O pico fica perto da frequência natural.",
+    "Menos freio dá pico mais alto e mais fino.",
+    "Use γ = b/(2m), não o b direto."
+   ]
+  },
+  {
+   "t": "Soluções por séries de potências",
+   "frase": "Quando não há fórmula pronta, você monta a resposta como um polinômio sem fim, termo por termo.",
+   "gancho": "A calculadora dá o seno de um ângulo somando vários pedaços pequenos. Com essa mesma ideia você resolve equações sem fórmula pronta.",
+   "palavras": [
+    [
+     "série de potências",
+     "soma infinita de termos com x, x², x³ e assim por diante"
+    ],
+    [
+     "recorrência",
+     "regra que calcula cada coeficiente a partir dos anteriores"
+    ],
+    [
+     "raio de convergência",
+     "distância do centro em que a soma funciona"
+    ],
+    [
+     "ponto singular",
+     "lugar onde a equação deixa de se comportar bem"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Imagine montar um desenho com peças cada vez menores. Uma <b>série de potências</b> faz isso: soma um número, depois um tanto de \\(x\\), de \\(x^2\\), e segue. Os números de cada peça são os <b>coeficientes</b>. Você coloca a soma na equação e exige que cada potência feche sozinha. Daí sai a regra para calcular um coeficiente a partir do anterior.",
+     "ex": [
+      "Em \\(y' = y\\) com \\(y(0) = 1\\): a regra é \\((n+1)a_{n+1} = a_n\\).",
+      "\\(a_0 = 1\\), \\(a_1 = 1\\), \\(a_2 = 1/2\\), \\(a_3 = 1/6\\).",
+      "Em \\(x = 1\\), a soma até aí dá \\(2{,}667\\), perto de \\(e \\approx 2{,}718\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "1 termo",
+        1
+       ],
+       [
+        "2 termos",
+        2
+       ],
+       [
+        "3 termos",
+        2.5
+       ],
+       [
+        "4 termos",
+        2.67
+       ]
+      ],
+      "un": "valor em x = 1"
+     }
+    },
+    {
+     "s": "Um ponto é <b>ordinário</b> quando a equação se comporta bem ali. Então há duas soluções em série. Até onde elas valem? Pelo menos até o problema mais próximo, mesmo que ele esteja nos números complexos. A equação de <b>Airy</b>, \\(y'' = xy\\), não tem problema nenhum: sua série vale para todo \\(x\\). E cada coeficiente depende do que está três passos atrás.",
+     "ex": [
+      "Airy: \\(a_3 = a_0/(3 \\cdot 2) = a_0/6\\).",
+      "\\(a_4 = a_1/(4 \\cdot 3) = a_1/12\\).",
+      "\\(a_6 = a_3/(6 \\cdot 5) = a_0/180\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "trilho",
+       "começa em",
+       "segue para"
+      ],
+      "lin": [
+       [
+        "primeiro",
+        "a0",
+        "a3, a6"
+       ],
+       [
+        "segundo",
+        "a1",
+        "a4, a7"
+       ],
+       [
+        "terceiro",
+        "a2 = 0",
+        "sempre zero"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Às vezes o coeficiente de \\(y''\\) zera num ponto, e a solução pode ter raiz ou logaritmo ali. Se o problema não é grave demais, o ponto é <b>singular regular</b>. O <b>método de Frobenius</b> multiplica a série por \\(x^r\\). O expoente \\(r\\) sai de uma equação do segundo grau, chamada <b>indicial</b>. A equação de Bessel, dos tambores redondos, é o exemplo famoso.",
+     "ex": [
+      "Em \\(x^2y'' - 6y = 0\\), tente \\(y = x^r\\).",
+      "Fica \\(r(r-1) - 6 = 0\\), com \\(r = 3\\) ou \\(r = -2\\).",
+      "Solução: \\(y = C_1x^3 + C_2/x^2\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Raiz r = 3",
+       "solução bem comportada em zero"
+      ],
+      "b": [
+       "Raiz r = -2",
+       "solução que explode em zero"
+      ]
+     }
+    },
+    {
+     "s": "Um elétron preso como numa mola só pode ter certas energias. A série explica isso. Se ela continuar para sempre, a resposta cresce demais e não faz sentido físico. A saída é a soma <b>parar</b> em algum termo, virando um polinômio. Isso só acontece para energias específicas, em degraus igualmente espaçados. É a <b>quantização</b>.",
+     "ex": [
+      "A regra de energia é \\(E_n = (n + 1/2)\\hbar\\omega\\).",
+      "Em unidades de \\(\\hbar\\omega\\): \\(0{,}5\\), \\(1{,}5\\), \\(2{,}5\\).",
+      "O degrau entre dois níveis vizinhos é sempre 1."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "n = 0",
+        0.5
+       ],
+       [
+        "n = 1",
+        1.5
+       ],
+       [
+        "n = 2",
+        2.5
+       ],
+       [
+        "n = 3",
+        3.5
+       ]
+      ],
+      "un": "vezes ħω"
+     }
+    }
+   ],
+   "resumo": [
+    "Escreva y como série e compare potência por potência.",
+    "A recorrência gera os coeficientes um a um.",
+    "O raio é limitado pela singularidade mais próxima, até complexa.",
+    "Em ponto singular regular, use Frobenius."
+   ]
+  },
+  {
+   "t": "Sistemas de EDOs e plano de fase",
+   "frase": "Quando grandezas mudam juntas, uma matriz organiza tudo e seus autovalores mostram o futuro.",
+   "gancho": "Mais coelhos alimentam mais raposas, e mais raposas reduzem os coelhos. Você vai estudar os dois ao mesmo tempo, sem separar um do outro.",
+   "palavras": [
+    [
+     "sistema",
+     "várias equações de mudança que dependem umas das outras"
+    ],
+    [
+     "matriz",
+     "tabela de números que organiza os coeficientes"
+    ],
+    [
+     "autovalor",
+     "fator que diz quanto uma direção cresce ou encolhe"
+    ],
+    [
+     "equilíbrio",
+     "ponto onde nada muda"
+    ],
+    [
+     "espaço de fase",
+     "mapa em que cada ponto é um estado"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Para descrever um carro, não basta a posição: precisa também da velocidade. Juntando as duas, você tem um <b>estado</b>. Uma equação de segunda ordem vira duas de primeira: uma para a posição, outra para a velocidade. O mesmo vale para vários corpos ligados. Cada estado é um ponto no <b>espaço de fase</b>, e o movimento desenha um caminho.",
+     "ex": [
+      "Em \\(x'' + 9x = 0\\), chame \\(u = x\\) e \\(v = x'\\).",
+      "Então \\(u' = v\\) e \\(v' = -9u\\).",
+      "No estado \\((u, v) = (1, 0)\\): \\(u' = 0\\) e \\(v' = -9\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Uma equação de ordem 2",
+       "Dê nome à velocidade",
+       "Duas equações de ordem 1"
+      ]
+     }
+    },
+    {
+     "s": "Há direções especiais em que o sistema só estica ou encolhe, sem virar. São os <b>autovetores</b>. O quanto crescem ou encolhem é o <b>autovalor</b> \\(\\lambda\\). Começando numa dessas direções, o movimento é uma exponencial simples. Qualquer outro começo é uma mistura delas, e cada parte evolui por conta própria.",
+     "ex": [
+      "Seja \\(x' = 2x\\) e \\(y' = -y\\), dois autovalores: \\(2\\) e \\(-1\\).",
+      "Começo \\((1, 4)\\): \\(x = e^{2t}\\) e \\(y = 4e^{-t}\\).",
+      "O \\(x\\) cresce enquanto o \\(y\\) some."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "λ = 2, eixo x",
+       "cresce com o tempo"
+      ],
+      "b": [
+       "λ = -1, eixo y",
+       "encolhe até zero"
+      ]
+     }
+    },
+    {
+     "s": "Desenhando muitos caminhos de uma vez, você vê o <b>retrato de fase</b>. Ele mostra se o sistema volta ao equilíbrio ou foge. Há nomes para os formatos: nó, sela, espiral e centro. Para uma matriz de duas linhas, a soma da diagonal (<b>traço</b>) e o <b>determinante</b> já dizem qual é, sem achar as raízes.",
+     "ex": [
+      "Matriz diagonal com \\(-1\\) e \\(-3\\): traço \\(-4\\), determinante \\(3\\).",
+      "Os dois autovalores são negativos: nó estável.",
+      "Trocando por \\(1\\) e \\(-3\\): determinante \\(-3\\), é uma sela."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "autovalores",
+       "formato"
+      ],
+      "lin": [
+       [
+        "reais, mesmo sinal",
+        "nó"
+       ],
+       [
+        "reais, sinais opostos",
+        "sela"
+       ],
+       [
+        "complexos com parte real",
+        "espiral"
+       ],
+       [
+        "imaginários puros",
+        "centro"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "A vida real é curva, não reta. Mas bem de perto uma curva parece uma reta. Então você acha os pontos onde nada muda e troca o sistema, ali perto, por um linear. A tabela dessas inclinações é a <b>jacobiana</b>. Há uma ressalva: quando ela indica um centro, é preciso outra análise para confirmar.",
+     "ex": [
+      "Presas e predadores: \\(x' = 2x - xy\\) e \\(y' = -3y + xy\\).",
+      "Parado quando \\(y = 2\\) e \\(x = 3\\).",
+      "Ali a jacobiana tem \\(0\\) e \\(-3\\) na primeira linha, \\(2\\) e \\(0\\) na segunda.",
+      "Traço 0 e determinante 6: as populações giram em ciclos."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ache os equilíbrios",
+       "Calcule a jacobiana",
+       "Olhe os autovalores",
+       "Confira casos de centro"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Ordem alta vira sistema de primeira ordem.",
+    "Autovalor negativo encolhe, positivo cresce, imaginário faz girar.",
+    "Traço e determinante classificam o equilíbrio.",
+    "Sistema não linear se estuda perto do equilíbrio."
+   ]
+  },
+  {
+   "t": "Transformada de Laplace",
+   "frase": "A transformada de Laplace troca derivadas por multiplicações, e a equação diferencial vira álgebra.",
+   "gancho": "Para multiplicar números enormes, o logaritmo trocava o problema por uma soma. Aqui você troca uma equação difícil por uma conta comum.",
+   "palavras": [
+    [
+     "transformada",
+     "troca uma função do tempo por outra função de s"
+    ],
+    [
+     "transformada inversa",
+     "o caminho de volta para o tempo"
+    ],
+    [
+     "polo",
+     "valor de s que zera o denominador"
+    ],
+    [
+     "impulso",
+     "golpe muito forte e muito curto"
+    ],
+    [
+     "função de transferência",
+     "razão entre saída e entrada no mundo de s"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Pense num tradutor. Você leva o problema para outro idioma, onde ele é mais fácil, resolve e traduz de volta. A <b>transformada de Laplace</b> traduz uma função do tempo \\(t\\) em uma função de \\(s\\). Nesse idioma, derivar é multiplicar por \\(s\\) e descontar o valor inicial. A integral da definição faz essa tradução.",
+     "ex": [
+      "Se \\(y' = 0\\) e \\(y(0) = 5\\), transforme: \\(sY - 5 = 0\\).",
+      "Logo \\(Y = 5/s\\).",
+      "Voltando pela tabela, \\(y = 5\\): a função não muda."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Transforme a equação",
+       "Isole Y(s)",
+       "Separe em frações",
+       "Volte ao tempo"
+      ]
+     }
+    },
+    {
+     "s": "Ninguém calcula a integral toda vez. Existe uma <b>tabela</b> de traduções prontas, como um dicionário. Duas regras ampliam o dicionário: multiplicar por uma exponencial desloca \\(s\\), e atrasar a função faz aparecer um fator exponencial. Somas se traduzem parte por parte. A <b>convolução</b>, um tipo de mistura de duas funções, vira um simples produto.",
+     "ex": [
+      "\\(t\\) tem transformada \\(1/s^2\\).",
+      "Então \\(te^{3t}\\) tem \\(1/(s-3)^2\\): só deslocou \\(s\\).",
+      "E \\(4 + 2t\\) tem \\(4/s + 2/s^2\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "no tempo",
+       "em s"
+      ],
+      "lin": [
+       [
+        "1",
+        "1/s"
+       ],
+       [
+        "t",
+        "1/s²"
+       ],
+       [
+        "exp(at)",
+        "1/(s - a)"
+       ],
+       [
+        "sen wt",
+        "w/(s² + w²)"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Agora o roteiro inteiro. Você transforma a equação, já colocando os valores iniciais. Sobra uma conta de fração para achar \\(Y\\). Depois quebra a fração em pedaços simples, as <b>frações parciais</b>, e traduz cada um. Os <b>polos</b>, onde o denominador zera, dizem os expoentes: negativos apagam, positivos fazem crescer.",
+     "ex": [
+      "\\(y' + 2y = 0\\) com \\(y(0) = 3\\): \\(sY - 3 + 2Y = 0\\).",
+      "\\(Y = 3/(s+2)\\), com polo em \\(s = -2\\).",
+      "Na tabela, \\(y = 3e^{-2t}\\), que vai a zero."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Polo negativo",
+       "resposta que se apaga"
+      ],
+      "b": [
+       "Polo positivo",
+       "resposta que cresce"
+      ]
+     }
+    },
+    {
+     "s": "Ligar uma chave é um <b>degrau</b>: zero antes, um depois. Uma martelada é um <b>impulso</b>, representado pelo delta de Dirac. A resposta do sistema a uma martelada, partindo do repouso, diz tudo sobre ele. No mundo de \\(s\\), ela é a <b>função de transferência</b> \\(H\\). Para saber a saída, multiplique \\(H\\) pela entrada.",
+     "ex": [
+      "Sistema \\(y' + y = f\\), partindo de zero: \\(H = 1/(s+1)\\).",
+      "Entrada degrau: \\(F = 1/s\\), então \\(Y = 1/(s(s+1))\\).",
+      "\\(Y = 1/s - 1/(s+1)\\), logo \\(y = 1 - e^{-t}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "Y(s) = H(s)\\,F(s)",
+      "leg": [
+       "F: entrada",
+       "H: o sistema",
+       "Y: saída"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Derivar vira multiplicar por s.",
+    "As condições iniciais entram já no começo.",
+    "Frações parciais fazem o caminho de volta.",
+    "Os polos mostram se a resposta cresce ou morre."
+   ]
+  }
+ ]
+}

@@ -60,6 +60,73 @@ for _c, _x in PT_PLANO.items():
             if _a.get("treino"): _PT_TR["%s-%d" % (_c, _a.get("id", _n))] = copy.deepcopy(_a["treino"])
             if _a.get("exercicios"): _PT_EX["%s-%d" % (_c, _a.get("id", _n))] = copy.deepcopy(_a["exercicios"])  # 17/12: página Exercícios (blocos por tema)
             if _a.get("questoes") or _a.get("cards"): _PT_CRU["%s-%d" % (_c, _a.get("id", _n))] = copy.deepcopy({"q": _a.get("questoes", []), "cards": _a.get("cards", [])})
+# 28/12 (V80): camada didática (plataforma_teste/didatica/<slug>.json): explicação simples, palavras novas, mini exemplos e visuais.
+# Aparece antes do texto de cada seção e vira os slides da aula (EN_SLIDES em escola.js).
+_PT_DID = {}
+for _f in glob.glob(AQUI + "/plataforma_teste/didatica/*.json"):
+    _d = json.load(open(_f, encoding="utf-8")); _PT_DID[_d["slug"]] = {x["t"]: x for x in _d["aulas"]}
+for _x in PT_PLANO.values():
+    for _m in _x["modulos"]:
+        for _a in _m["aulas"]:
+            _d = _PT_DID.get(slug(_m["t"]), {}).get(_a["t"])
+            if not _d or len(_d["secoes"]) != len(_a.get("secoes", [])): continue
+            for _s in _d["secoes"]:
+                if _s.get("v", {}).get("tipo") == "formula" and not _s["v"]["tex"].startswith("\\["): _s["v"]["tex"] = "\\[" + _s["v"]["tex"] + "\\]"
+            _a["did"] = _d
+def _sb_visual(v):
+    """Desenha o visual da explicação simples (SVG/HTML nas cores do ano)."""
+    t, T, leg = v["tipo"], (lambda x: e(str(x))), v.get("leg", "")
+    N = lambda x: ("%g" % x).replace(".", ",").replace("-", "−")
+    L = lambda x, y, s, c="", a="middle": '<text x="%.1f" y="%.1f" text-anchor="%s" class="%s">%s</text>' % (x, y, a, c, T(s))
+    def svg(w, h, x, k=""): return '<svg class="vz %s" viewBox="0 0 %d %d" role="img" aria-label="%s">%s</svg>' % (k, w, h, T(leg if isinstance(leg, str) else t), x)
+    r = ""
+    if t == "barra":
+        w = 380 / v["partes"]; r = svg(400, 84, "".join('<rect x="%.1f" y="12" width="%.1f" height="60" rx="%d" class="%s"/>' % (10 + i * w + 1.5, w - 3, 6 if w > 16 else 3, "f" if i < v["cheias"] else "v") for i in range(v["partes"])))
+    elif t == "grade":
+        c = min(44, 300 / v["c"], 220 / v["l"]); W, H = c * v["c"], c * v["l"]
+        r = svg(W + 8, H + 8, "".join('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="4" class="%s"/>' % (4 + (i % v["c"]) * c + 1.5, 4 + (i // v["c"]) * c + 1.5, c - 3, c - 3, "f" if i < v["cheias"] else "v") for i in range(v["l"] * v["c"])))
+    elif t == "reta":
+        a, b, p = v["de"], v["ate"], v["passo"]; X = lambda q: 24 + 452 * (q - a) / (b - a); n = int(round((b - a) / p)); x = '<path d="M8 78H492" class="l"/><path d="M484 71l9 7-9 7" class="l"/>'
+        for i in range(n + 1): q = a + i * p; x += '<path d="M%.1f 71v14" class="l"/>' % X(q) + L(X(q), 106, N(round(q, 6)))
+        ms = sorted(v["marcas"], key=lambda m: m[0]); ult = {0: -99, 1: -99}
+        for q, s in ms:
+            lar = 4.6 * len(str(s)) + 6; nv = 0 if X(q) - lar > ult[0] else 1; ult[nv] = X(q) + lar
+            x += '<path d="M%.1f %dV68" class="p"/><circle cx="%.1f" cy="78" r="8" class="f"/>' % (X(q), 46 if nv == 0 else 24, X(q)) + L(min(max(X(q), lar), 500 - lar), 40 if nv == 0 else 17, s, "b")
+        r = svg(500, 114, x)
+    elif t == "balanca":
+        r = svg(420, 170, '<path d="M210 40v104M150 150h120M70 46h280M70 46l-34 56h68zM350 46l-34 56h68z" class="l"/><path d="M28 102h84a42 26 0 0 1-84 0zM308 102h84a42 26 0 0 1-84 0z" class="f"/><circle cx="210" cy="40" r="9" class="f"/>' + L(70, 30, v["esq"], "g") + L(350, 30, v["dir"], "g") + L(210, 24, "=", "g"))
+    elif t == "passos": r = '<ol class="vz-p">%s</ol>' % "".join("<li>%s</li>" % T(x) for x in v["itens"])
+    elif t == "compara": r = '<div class="vz-c">%s</div>' % "".join("<div><b>%s</b><span>%s</span></div>" % (T(v[k][0]), T(v[k][1])) for k in "ab")
+    elif t == "tabela": r = '<table class="vz-t"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>' % ("".join("<th>%s</th>" % T(x) for x in v["cab"]), "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % T(x) for x in l) for l in v["lin"]))
+    elif t == "setas":
+        D = {"cima": (0, -1), "baixo": (0, 1), "esquerda": (-1, 0), "direita": (1, 0), "ne": (.707, -.707), "no": (-.707, -.707), "se": (.707, .707), "so": (-.707, .707)}; x, cont = "", {}
+        for nome, d, k in v["itens"]:
+            dx, dy = D[d]; j = cont.get(d, 0); cont[d] = j + 1; ox, oy = -dy * 26 * j, dx * 26 * j; b0 = 30 if dx * dy == 0 else 34; tam = 26 + 20 * k
+            x1, y1, x2, y2 = 220 + dx * b0 + ox, 150 + dy * b0 + oy, 220 + dx * (b0 + tam) + ox, 150 + dy * (b0 + tam) + oy; px, py = -dy * 7, dx * 7
+            x += '<path d="M%.1f %.1fL%.1f %.1f" class="s"/><path d="M%.1f %.1fL%.1f %.1fL%.1f %.1fz" class="t"/>' % (x1, y1, x2, y2, x2 + dx * 12, y2 + dy * 12, x2 + px, y2 + py, x2 - px, y2 - py)
+            x += L(x2 + dx * 20 + (0 if dx else (10 if j % 2 == 0 else -10)), y2 + dy * 26 + 5 if dx == 0 else y2 + dy * 20 + 5, nome, "b", "start" if dx > 0 else "end" if dx < 0 else "middle")
+        r = svg(440, 300, '<rect x="190" y="120" width="60" height="60" rx="10" class="f"/>' + x)
+    elif t == "barras":
+        M = max(abs(x[1]) for x in v["itens"]) or 1; n = len(v["itens"]); w = 400 / n
+        r = svg(420, 220, "".join('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="6" class="f"/>' % (10 + i * w + w * .16, 182 - 140 * q / M, w * .68, max(1, 140 * q / M)) + L(10 + i * w + w / 2, 174 - 140 * q / M, N(q) + (" " + v["un"] if v.get("un") and n < 5 else ""), "b") + L(10 + i * w + w / 2, 204, s) for i, (s, q) in enumerate(v["itens"])) + '<path d="M10 183H410" class="l"/>')
+    elif t == "grafico":
+        P = v["pts"]; x0, x1, y0, y1 = min(0, min(p[0] for p in P)), max(p[0] for p in P), min(0, min(p[1] for p in P)), max(0, max(p[1] for p in P)); y1 = y1 if y1 > y0 else y0 + 1; x1 = x1 if x1 > x0 else x0 + 1
+        X, Y = (lambda q: 56 + 330 * (q - x0) / (x1 - x0)), (lambda q: 196 - 150 * (q - y0) / (y1 - y0))
+        x = '<path d="M%.1f 206V30M46 %.1fH404" class="l"/>' % (X(0), Y(0)) + '<path d="M%s" class="s" fill="none"/>' % "L".join("%.1f %.1f" % (X(a), Y(b)) for a, b in P)
+        x += "".join('<circle cx="%.1f" cy="%.1f" r="6" class="f"/>' % (X(a), Y(b)) for a, b in P)
+        ult = -99
+        for a, b in P:
+            if X(a) - ult > 30: x += L(X(a), 224, N(a)); ult = X(a)
+        vis = []
+        for a, b in P:
+            if all(abs(Y(b) - q) > 18 for q in vis): vis.append(Y(b)); x += L(40, Y(b) + 5, N(b), "", "end")
+        r = svg(420, 246, x + L(X(0), 20, v["y"], "b", "start") + L(404, 243, v["x"], "b", "end"))
+    elif t == "formula": return '<div class="vz-f"><div>%s</div><ul>%s</ul></div>' % (v["tex"], "".join("<li>%s</li>" % T(x) for x in v["leg"]))
+    return r + ('<p class="vz-l">%s</p>' % T(leg) if leg and isinstance(leg, str) else "")
+
+def _pt_simples(s):
+    return ['<div class="sb"><p class="sb-s">%s</p>%s<div class="sb-ex"><b>Exemplo rápido</b><ol>%s</ol></div></div>' % (s["s"], '<div class="sb-v">%s</div>' % _sb_visual(s["v"]) if s.get("v") else "", "".join("<li>%s</li>" % x for x in s["ex"])), '<p class="sb-m">Com mais detalhe</p>']
+
 _pt_tex_tudo()
 
 def _pt_pontos(chave, n):
@@ -85,7 +152,7 @@ def _pt_marca(c, n):
     """Marcação do vídeo de cada aula, para casar com o arquivo gravado: FIS-M2-A05 = Física, disciplina 2, aula 5 do curso."""
     return "%s-M%d-A%02d" % (PT_CURSOS[c]["sigla"], PT_CURSOS[c]["aulas"][n - 1][2] + 1, n)
 
-_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "jogo.css", "jogo.js", "escola.css", "escola.js", "arcade.js", "jornada.js", "app.css", "app.js", "sw.js", "oficiais.json", "cursos.py"] + sorted("sims/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/sims/*.js")) + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")) + sorted("marca/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/marca/*.svg")))).hexdigest()[:8]  # quebra o cache a cada mudança
+_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "jogo.css", "jogo.js", "escola.css", "escola.js", "arcade.js", "jornada.js", "app.css", "app.js", "sw.js", "oficiais.json", "cursos.py"] + sorted("sims/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/sims/*.js")) + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")) + sorted("didatica/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/didatica/*.json")) + sorted("marca/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/marca/*.svg")))).hexdigest()[:8]  # quebra o cache a cada mudança
 _PT_ICO = {  # ícones de traço (24 × 24)
     "inicio": "M4 11l8-7 8 7v9h-5v-6H9v6H4z", "ranking": "M8 21h8M12 17v4M6 4h12v4a6 6 0 0 1-12 0zM6 6H3a3 3 0 0 0 3 4M18 6h3a3 3 0 0 1-3 4",
     "conquistas": "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z", "plano": "M4 5h16v15H4zM4 9h16M9 3v4M15 3v4", "vestibulares": "M3 9l9-5 9 5-9 5zM7 11.2V16c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.8M21 9v6",
@@ -163,12 +230,15 @@ def _pt_materia(a):
                 '<div class="box exr"><span class="rot">Exercício</span><p>%s</p><details><summary>Ver resposta</summary><p>%s</p></details></div>'
                 '<div class="box le"><span class="rot">Para ler</span><p>%s</p></div></article></template>' % ("".join("<p>%s</p>" % x for x in a["p"]), a["ex"], ex_q, ex_r, e(a["le"])))
     h = ['<template id="pt-materia"><article class="materia">']
-    if a.get("intro"): h.append('<p class="intro">%s</p>' % a["intro"])
+    did = a.get("did")
+    if did: h.append('<div class="sb-in"><p class="sb-fr">%s</p><p class="sb-ga">%s</p><h3>Palavras novas</h3><dl>%s</dl></div>' % (did["frase"], did["gancho"], "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (p, q) for p, q in did["palavras"])))
+    elif a.get("intro"): h.append('<p class="intro">%s</p>' % a["intro"])
     for k, sec in enumerate(a["secoes"]):
-        h.append('<h2 id="s%d">%s</h2>' % (k + 1, sec["h"])); h += ["<p>%s</p>" % p for p in sec["p"]]
+        h.append('<h2 id="s%d">%s</h2>' % (k + 1, sec["h"])); h += _pt_simples(did["secoes"][k]) if did else []; h += ["<p>%s</p>" % p for p in sec["p"]]
         for fg in a.get("figs", []):  # 08/12 (noite): ilustrações SVG da aula, depois da seção indicada
             if fg.get("s", 0) == k and "<script" not in fg.get("svg", ""):
                 h.append('<figure class="fig">%s<figcaption>%s</figcaption></figure>' % (fg["svg"], fg.get("leg", "")))
+    if did: h.append('<div class="sb-re"><h3>Guarde isto</h3><ul>%s</ul></div>' % "".join("<li>%s</li>" % x for x in did["resumo"]))
     if a.get("formulas"):
         h.append('<div class="box fx"><span class="rot">Fórmulas-chave</span><ul>%s</ul></div>' % "".join('<li>%s<small>%s</small></li>' % (('<div class="fx-f">%s</div>' if "katex" in f["f"] else '<span class="f">%s</span>') % f["f"], f.get("d", "")) for f in a["formulas"]))
     for k, x in enumerate(a.get("exemplos", [])):

@@ -1,0 +1,980 @@
+{
+ "slug": "mecanica-fisica-i",
+ "aulas": [
+  {
+   "t": "Cinemática vetorial e movimento relativo",
+   "frase": "Posição, velocidade e aceleração são setas, e cada direção do movimento pode ser calculada separadamente.",
+   "gancho": "Quando você joga uma bola de papel no lixo, ela anda para a frente e, ao mesmo tempo, cai. Você vai aprender a descrever as duas coisas.",
+   "palavras": [
+    [
+     "vetor",
+     "grandeza com tamanho e direção, desenhada como uma seta"
+    ],
+    [
+     "velocidade",
+     "quanto a posição muda a cada segundo, e para onde"
+    ],
+    [
+     "aceleração",
+     "quanto a velocidade muda a cada segundo, em valor ou direção"
+    ],
+    [
+     "referencial",
+     "o lugar, com um relógio, de onde se observa o movimento"
+    ],
+    [
+     "componente",
+     "a parte de uma seta que aponta ao longo de um eixo"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Num mapa de jogo, você diz onde está o personagem com dois números: quanto para o lado e quanto para cima. Essa seta da origem até ele é a <b>posição</b>. A <b>velocidade</b> conta como essa seta muda a cada segundo, e a <b>aceleração</b> conta como a velocidade muda. Cada direção pode ser calculada sozinha, porque mexer para o lado não altera o que acontece para cima.",
+     "ex": [
+      "Um carrinho tem posição \\(x = 3t^2\\), em metros.",
+      "Velocidade é a taxa de mudança: \\(v = 6t\\), então em \\(t = 2\\,\\mathrm{s}\\) vale \\(12\\,\\mathrm{m/s}\\).",
+      "Aceleração é a taxa de mudança de \\(v\\): \\(6\\,\\mathrm{m/s^2}\\), sempre igual."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\vec v = \\frac{d\\vec r}{dt}",
+      "leg": [
+       "r: posição",
+       "t: tempo",
+       "v: velocidade"
+      ]
+     }
+    },
+    {
+     "s": "Num carro, o acelerador e o volante fazem coisas diferentes. O acelerador e o freio mudam o número do velocímetro: é a aceleração <b>tangencial</b>. O volante muda só para onde o carro aponta: é a aceleração <b>normal</b>, voltada para dentro da curva. Quanto mais rápido e mais fechada a curva, maior ela é. Por isso fazer uma curva já é acelerar.",
+     "ex": [
+      "Curva de raio 20 m, a \\(10\\,\\mathrm{m/s}\\) constantes.",
+      "Normal: \\(a_n = v^2/R = 100/20 = 5\\,\\mathrm{m/s^2}\\).",
+      "Tangencial: zero, pois o velocímetro não muda."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Tangencial",
+       "muda a rapidez: pedal"
+      ],
+      "b": [
+       "Normal",
+       "muda a direção: volante"
+      ]
+     }
+    },
+    {
+     "s": "Chute uma bola em diagonal. Para a frente, nada a empurra nem freia, se desprezarmos o ar: ela anda sempre o mesmo tanto por segundo. Para cima, a gravidade tira \\(10\\,\\mathrm{m/s}\\) da velocidade a cada segundo. Juntando os dois movimentos, o caminho vira um arco chamado <b>parábola</b>. No ponto mais alto, só a parte vertical da velocidade é zero.",
+     "ex": [
+      "Saída com \\(4\\,\\mathrm{m/s}\\) para a frente e \\(30\\,\\mathrm{m/s}\\) para cima, \\(g = 10\\).",
+      "Sobe até a velocidade vertical zerar: \\(30/10 = 3\\,\\mathrm{s}\\), e desce em mais \\(3\\,\\mathrm{s}\\).",
+      "Alcance: \\(4 \\times 6 = 24\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        25
+       ],
+       [
+        8,
+        40
+       ],
+       [
+        12,
+        45
+       ],
+       [
+        16,
+        40
+       ],
+       [
+        20,
+        25
+       ],
+       [
+        24,
+        0
+       ]
+      ],
+      "x": "x (m)",
+      "y": "y (m)"
+     }
+    },
+    {
+     "s": "Você anda dentro de um ônibus em movimento. Para quem está sentado, sua velocidade é pequena. Para quem está na calçada, é a sua velocidade no ônibus somada à do ônibus. Essa é a regra de Galileu: somar as setas, cuidando de quem observa quem. Ela funciona muito bem enquanto tudo é bem mais lento que a luz.",
+     "ex": [
+      "O ônibus vai a \\(8\\,\\mathrm{m/s}\\) e você anda para a frente a \\(1\\,\\mathrm{m/s}\\): a calçada vê \\(9\\,\\mathrm{m/s}\\).",
+      "Andando para trás, a calçada vê \\(8 - 1 = 7\\,\\mathrm{m/s}\\).",
+      "Barco a \\(3\\,\\mathrm{m/s}\\) atravessando rio de \\(4\\,\\mathrm{m/s}\\): \\(\\sqrt{9+16} = 5\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\vec v_{PA} = \\vec v_{PB} + \\vec v_{BA}",
+      "leg": [
+       "P: quem se move",
+       "B: veículo",
+       "A: calçada"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Cada direção do movimento pode ser calculada sozinha.",
+    "Curva tem aceleração mesmo com o velocímetro parado.",
+    "No alto do lançamento a gravidade continua puxando para baixo.",
+    "Velocidades relativas se somam como setas, com índices certos."
+   ]
+  },
+  {
+   "t": "Dinâmica da partícula: forças, atrito e movimento circular",
+   "frase": "Desenhando todas as forças e somando em cada eixo, você descobre como um corpo vai se mover.",
+   "gancho": "Por que o carro derrapa numa curva molhada, e por que você é jogado contra o banco quando ele arranca? Você vai calcular essas situações.",
+   "palavras": [
+    [
+     "força resultante",
+     "a soma de todas as forças, levando em conta a direção"
+    ],
+    [
+     "diagrama de corpo livre",
+     "desenho do corpo sozinho com todas as forças sobre ele"
+    ],
+    [
+     "força normal",
+     "empurrão da superfície, perpendicular a ela"
+    ],
+    [
+     "atrito",
+     "força entre superfícies que se opõe ao escorregamento"
+    ],
+    [
+     "velocidade terminal",
+     "velocidade em que o arrasto empata com o peso e ela para de crescer"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Empurrar um carrinho de mercado vazio é fácil; cheio, custa mais. A segunda lei diz isso: a soma das forças é igual à massa vezes a aceleração. Na faculdade, ela serve para prever o movimento inteiro. O roteiro é desenhar o corpo sozinho com todas as forças, escolher eixos que facilitem e escrever uma equação para cada direção.",
+     "ex": [
+      "Caixa de 4 kg, empurrão de 20 N e atrito de 8 N.",
+      "Resultante: \\(20 - 8 = 12\\,\\mathrm{N}\\), pois o atrito é contrário.",
+      "Aceleração: \\(12/4 = 3\\,\\mathrm{m/s^2}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Isole o corpo",
+       "Desenhe as forças",
+       "Escolha os eixos",
+       "Some por eixo",
+       "Resolva"
+      ]
+     }
+    },
+    {
+     "s": "Arraste um sofá: difícil começar, um pouco menos difícil continuar. Parado, o <b>atrito estático</b> vale só o necessário, até um máximo. Deslizando, vale o <b>atrito cinético</b>, em geral menor. No ar acontece algo parecido: quanto mais rápido você vai, mais o ar resiste. Na queda, a resistência cresce até empatar com o peso, e a velocidade para de aumentar.",
+     "ex": [
+      "Sofá com normal de 500 N, \\(\\mu_e = 0{,}6\\) e \\(\\mu_c = 0{,}4\\).",
+      "Começa a andar acima de \\(0{,}6 \\times 500 = 300\\,\\mathrm{N}\\).",
+      "Depois de andar, o atrito cai para \\(0{,}4 \\times 500 = 200\\,\\mathrm{N}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Atrito estático",
+       "parado, até um limite"
+      ],
+      "b": [
+       "Atrito cinético",
+       "deslizando, valor fixo"
+      ]
+     }
+    },
+    {
+     "s": "Gire uma chave presa a um barbante: a mão puxa o tempo todo para o centro. Sem esse puxão, a chave segue em linha reta. A força para o centro não é uma força nova: é o resultado das forças que já existem, como tração ou atrito. Dentro de um elevador ou carro que acelera, você sente um empurrão extra, que chamamos de força <b>fictícia</b>.",
+     "ex": [
+      "Carro de 1000 kg, curva de raio 50 m, a \\(10\\,\\mathrm{m/s}\\).",
+      "Precisa de \\(mv^2/r = 1000 \\times 100/50 = 2000\\,\\mathrm{N}\\) para o centro.",
+      "Numa pista plana, quem fornece isso é o atrito dos pneus."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "F_{\\text{centro}} = \\frac{m v^2}{r}",
+      "leg": [
+       "m: massa",
+       "v: rapidez",
+       "r: raio da curva"
+      ]
+     }
+    },
+    {
+     "s": "Dois baldes pendurados na mesma corda, sobre uma roldana: o mais pesado desce e o outro sobe, no mesmo ritmo. Como a corda não estica, os dois têm a mesma aceleração. Como corda e roldana são ideais, puxam com a mesma força, a <b>tração</b>. Faça um desenho para cada corpo e resolva as equações juntas. Numa rampa, divida o peso em duas partes.",
+     "ex": [
+      "Baldes de 2 kg e 3 kg, \\(g = 10\\).",
+      "Quem move o conjunto é a diferença dos pesos: \\(30 - 20 = 10\\,\\mathrm{N}\\) sobre 5 kg, logo \\(a = 2\\,\\mathrm{m/s^2}\\).",
+      "No balde leve: \\(T - 20 = 2 \\times 2\\), então \\(T = 24\\,\\mathrm{N}\\)."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "Tração",
+        "cima",
+        3
+       ],
+       [
+        "Peso",
+        "baixo",
+        2
+       ]
+      ],
+      "leg": "forças no balde leve"
+     }
+    }
+   ],
+   "resumo": [
+    "Desenhe só as forças reais e some eixo por eixo.",
+    "A normal se calcula, não se supõe igual ao peso.",
+    "Força para o centro é o resultado da soma, não força extra.",
+    "Fio ideal liga os corpos pela mesma tração."
+   ]
+  },
+  {
+   "t": "Trabalho e energia",
+   "frase": "Em vez de acompanhar cada instante, você pode fazer a contabilidade da energia antes e depois.",
+   "gancho": "Numa montanha-russa, o carrinho sobe devagar e depois dispara. Com energia, você calcula a velocidade embaixo sem saber o formato da pista.",
+   "palavras": [
+    [
+     "trabalho",
+     "energia transferida por uma força ao longo de um deslocamento"
+    ],
+    [
+     "energia cinética",
+     "energia do movimento, ligada à massa e à velocidade"
+    ],
+    [
+     "energia potencial",
+     "energia guardada pela posição, como altura ou mola esticada"
+    ],
+    [
+     "força conservativa",
+     "força cujo trabalho não depende do caminho"
+    ],
+    [
+     "potência",
+     "energia transferida a cada segundo"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Empurrar uma caixa por um corredor gasta sua energia e a entrega à caixa. Isso é <b>trabalho</b>: força vezes distância, contando só a parte da força que aponta no caminho. O trabalho total muda a energia do movimento, a <b>cinética</b>. Se a força varia, some os pedacinhos, o que é a área sob o gráfico. <b>Potência</b> é quão depressa a energia é entregue.",
+     "ex": [
+      "Caixa de 2 kg parada, força resultante de 8 N por 4 m.",
+      "Trabalho: \\(8 \\times 4 = 32\\,\\mathrm{J}\\).",
+      "Como \\(32 = \\frac12 \\cdot 2 \\cdot v^2\\), então \\(v^2 = 32\\) e \\(v \\approx 5{,}7\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "W_{\\text{total}} = \\Delta K",
+      "leg": [
+       "W: trabalho total",
+       "ΔK: variação da energia cinética"
+      ]
+     }
+    },
+    {
+     "s": "Subir uma mochila até a prateleira guarda energia nela. Se cair, a energia volta como movimento. Forças que devolvem assim, como peso e mola, são <b>conservativas</b>: o trabalho delas não depende do caminho. A energia guardada é a <b>potencial</b>. Já o atrito não devolve: transforma parte em calor. A energia total continua existindo, só muda de lugar.",
+     "ex": [
+      "Uma bola de 1 kg cai de 5 m, sem ar, \\(g = 10\\).",
+      "No alto, a potencial é \\(1 \\times 10 \\times 5 = 50\\,\\mathrm{J}\\).",
+      "Embaixo, \\(50 = \\frac12 v^2\\), então \\(v = 10\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Altura",
+       "Potencial",
+       "Cinética"
+      ],
+      "lin": [
+       [
+        "5 m",
+        "50 J",
+        "0 J"
+       ],
+       [
+        "3 m",
+        "30 J",
+        "20 J"
+       ],
+       [
+        "0 m",
+        "0 J",
+        "50 J"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Imagine uma bolinha numa pista com vales e morros. A altura da pista é a <b>energia potencial</b> e a força empurra sempre para baixo. A bolinha só chega até onde a energia dela permite, e ali volta. No fundo de um vale, ela fica estável e oscila se você cutucar. No topo de um morro, qualquer toque a faz ir embora.",
+     "ex": [
+      "Mola com \\(U = 2x^2\\), em joules, e energia total de 18 J.",
+      "Volta quando tudo vira potencial: \\(2x^2 = 18\\).",
+      "Logo os pontos de retorno são \\(x = -3\\) e \\(x = 3\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        -3,
+        18
+       ],
+       [
+        -2,
+        8
+       ],
+       [
+        -1,
+        2
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        3,
+        18
+       ]
+      ],
+      "x": "x (m)",
+      "y": "U (J)"
+     }
+    },
+    {
+     "s": "Uma mola lança um bloco, ele passa por um tapete áspero e sobe uma rampa lisa. Não acompanhe cada segundo. Anote a energia no começo e subtraia o que o atrito retirou no caminho. O resto é o que sobra no final. Para máquinas, use a potência: força vezes velocidade diz quanto de energia é preciso a cada segundo.",
+     "ex": [
+      "O bloco sai com 30 J e perde 10 J no tapete.",
+      "Sobram 20 J para subir; o bloco tem 1 kg e \\(g = 10\\).",
+      "Altura: \\(20 = 1 \\times 10 \\times h\\), então \\(h = 2\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Energia no início",
+       "Tire o atrito",
+       "Iguale ao final",
+       "Isole a incógnita"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "O trabalho total muda a energia cinética.",
+    "Sem atrito, cinética mais potencial fica constante.",
+    "A força empurra para onde a energia potencial diminui.",
+    "Potência é força vezes velocidade."
+   ]
+  },
+  {
+   "t": "Sistemas de partículas e centro de massa",
+   "frase": "Todo sistema tem um ponto, o centro de massa, que só se move por causa das forças de fora.",
+   "gancho": "Ao girar um martelo no ar, ele parece bagunçado. Mas há um ponto dele que voa numa curva limpa, e você vai encontrá-lo.",
+   "palavras": [
+    [
+     "centro de massa",
+     "ponto médio do sistema, dando mais peso a onde há mais massa"
+    ],
+    [
+     "força interna",
+     "força entre as próprias partes do sistema"
+    ],
+    [
+     "força externa",
+     "força que vem de fora do sistema"
+    ],
+    [
+     "baricentro",
+     "centro de massa em torno do qual dois astros giram"
+    ],
+    [
+     "massa reduzida",
+     "massa que transforma o problema de dois corpos no de um"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Jogue um chaveiro cheio de coisas para um amigo. As chaves giram e balançam, mas há um ponto que faz um arco simples, como o de uma pedrinha. É o <b>centro de massa</b>. Os empurrões entre as partes vêm em pares opostos e se anulam na soma. Por isso só as forças de fora, como o peso, mudam o caminho desse ponto.",
+     "ex": [
+      "Um foguete de festa estoura no ar em dois pedaços iguais.",
+      "Um vai 3 m para a esquerda do ponto médio; o outro, 3 m para a direita.",
+      "A média dos dois continua no mesmo arco de antes."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Forças internas",
+       "se anulam aos pares"
+      ],
+      "b": [
+       "Forças externas",
+       "mudam o centro de massa"
+      ]
+     }
+    },
+    {
+     "s": "Numa gangorra, o ponto de equilíbrio fica mais perto da pessoa pesada. O centro de massa funciona assim: é a média das posições, e cada posição conta tanto quanto a sua massa. Num objeto uniforme e simétrico, ele fica no eixo de simetria. Pode até cair no vazio, como no meio de uma aliança, onde não há material nenhum.",
+     "ex": [
+      "Massa de 1 kg em \\(x = 0\\) e de 3 kg em \\(x = 4\\,\\mathrm{m}\\).",
+      "Média ponderada: \\((1 \\cdot 0 + 3 \\cdot 4)/4 = 3\\,\\mathrm{m}\\).",
+      "Ficou mais perto da massa maior, como esperado."
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 0,
+      "ate": 4,
+      "passo": 1,
+      "marcas": [
+       [
+        0,
+        "1 kg"
+       ],
+       [
+        3,
+        "centro"
+       ],
+       [
+        4,
+        "3 kg"
+       ]
+      ],
+      "leg": "posição em metros"
+     }
+    },
+    {
+     "s": "Dois patinadores parados se empurram. Cada um sai para um lado, mas o ponto médio deles, pesado pelas massas, continua parado. O empurrão interno não move o conjunto. Ele pode, porém, criar movimento das partes. Por isso a energia se divide em duas: a do conjunto andando junto e a das partes em relação ao centro. Só a segunda pode virar calor numa batida.",
+     "ex": [
+      "Carrinho de 2 kg a \\(6\\,\\mathrm{m/s}\\) gruda em outro de 4 kg parado.",
+      "Juntos: \\(2 \\cdot 6/6 = 2\\,\\mathrm{m/s}\\), pois o momento se conserva.",
+      "Energia: \\(36\\,\\mathrm{J}\\) antes, \\(12\\,\\mathrm{J}\\) depois; \\(24\\,\\mathrm{J}\\) viraram calor e deformação."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Antes",
+        36
+       ],
+       [
+        "Conjunto",
+        12
+       ],
+       [
+        "Perdida",
+        24
+       ]
+      ],
+      "un": "J"
+     }
+    },
+    {
+     "s": "A Terra não fica parada enquanto a Lua gira: as duas giram em torno de um ponto comum, o <b>baricentro</b>. Ele fica mais perto da mais pesada. Astrônomos acham planetas vendo a estrela bambolear assim. Para calcular, trocamos os dois corpos por um só, com a <b>massa reduzida</b>, girando à distância que separa os dois.",
+     "ex": [
+      "Duas estrelas com massas 1 e 3 (mesma unidade), a 8 unidades uma da outra.",
+      "A leve fica 3 vezes mais longe do centro: \\(6\\) e \\(2\\).",
+      "Massa reduzida: \\(1 \\times 3/4 = 0{,}75\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "m_1 r_1 = m_2 r_2",
+      "leg": [
+       "m: massa de cada corpo",
+       "r: distância ao baricentro"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "O centro de massa é uma média ponderada pelas massas.",
+    "Só forças externas mudam o movimento dele.",
+    "A energia se divide entre o conjunto e as partes.",
+    "Dois corpos giram em torno de um ponto comum."
+   ]
+  },
+  {
+   "t": "Momento linear e colisões",
+   "frase": "Num sistema sem forças de fora, a soma de massa vezes velocidade nunca muda, mesmo numa batida.",
+   "gancho": "Na sinuca, uma bola para e a outra sai com a velocidade dela. Você vai entender por quê, e como o airbag protege.",
+   "palavras": [
+    [
+     "momento linear",
+     "massa vezes velocidade, com direção"
+    ],
+    [
+     "impulso",
+     "força média vezes o tempo em que ela age"
+    ],
+    [
+     "colisão elástica",
+     "batida em que a energia de movimento se conserva"
+    ],
+    [
+     "colisão inelástica",
+     "batida em que parte da energia vira calor e deformação"
+    ],
+    [
+     "sistema isolado",
+     "conjunto sem força resultante vinda de fora"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Parar uma bola de basquete é mais difícil que parar uma de tênis na mesma velocidade. O <b>momento linear</b>, massa vezes velocidade, mede isso. Para mudá-lo, é preciso uma força durante um tempo: esse produto é o <b>impulso</b>. Quando nada de fora empurra o sistema, o momento total fica igual, porque o que um corpo ganha o outro perde.",
+     "ex": [
+      "Bola de 0,5 kg bate a \\(6\\,\\mathrm{m/s}\\) e volta a \\(4\\,\\mathrm{m/s}\\).",
+      "Variação: \\(0{,}5 \\times (6 + 4) = 5\\,\\mathrm{kg\\,m/s}\\), pois o sentido inverteu.",
+      "Contato de 0,1 s: força média \\(5/0{,}1 = 50\\,\\mathrm{N}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "J = F_{\\text{méd}}\\,\\Delta t = \\Delta p",
+      "leg": [
+       "J: impulso",
+       "F: força média",
+       "p: momento linear"
+      ]
+     }
+    },
+    {
+     "s": "Duas massinhas batem e grudam; duas bolas de bilhar batem e se separam. Nos dois casos o momento total se conserva. A diferença está na energia do movimento. Na batida <b>elástica</b>, ela se mantém. Na <b>inelástica</b>, parte vira calor, som e amassado. Quando os corpos grudam, a perda é a maior possível sem quebrar a regra do momento.",
+     "ex": [
+      "Carrinhos iguais de 1 kg: um a \\(4\\,\\mathrm{m/s}\\), outro parado.",
+      "Se grudam, saem a \\(4/2 = 2\\,\\mathrm{m/s}\\).",
+      "Se a batida for elástica, trocam: um para e o outro sai a \\(4\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Elástica",
+       "momento e energia cinética conservados"
+      ],
+      "b": [
+       "Inelástica",
+       "só o momento é conservado"
+      ]
+     }
+    },
+    {
+     "s": "Sente num carrinho e arremesse uma mochila pesada para trás: você vai para a frente. O foguete faz isso sem parar, jogando gás. Como ele fica cada vez mais leve, cada porção de gás rende mais no fim. A conta leva a um logaritmo: para ganhar muita velocidade, quase todo o peso inicial precisa ser combustível.",
+     "ex": [
+      "Você de 50 kg parado no gelo lança 5 kg a \\(10\\,\\mathrm{m/s}\\).",
+      "O momento da pedra é \\(5 \\times 10 = 50\\,\\mathrm{kg\\,m/s}\\).",
+      "Você recua com \\(50/50 = 1\\,\\mathrm{m/s}\\) no sentido oposto."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\Delta v = v_e \\ln\\frac{m_0}{m_f}",
+      "leg": [
+       "Δv: ganho de velocidade",
+       "vₑ: velocidade do gás",
+       "m₀ e m_f: massa inicial e final"
+      ]
+     }
+    },
+    {
+     "s": "Filme uma batida andando junto com o centro de massa: os dois chegam com momentos opostos e saem com momentos opostos. Isso simplifica muito. O mesmo raciocínio explica o airbag: a mudança de momento é a mesma, mas espalhada em mais tempo, a força fica menor. E uma sonda ganha velocidade passando perto de um planeta em movimento.",
+     "ex": [
+      "Pessoa de 60 kg a \\(20\\,\\mathrm{m/s}\\) precisa parar.",
+      "Momento a retirar: \\(60 \\times 20 = 1200\\,\\mathrm{kg\\,m/s}\\).",
+      "Em 0,2 s a força média é \\(6000\\,\\mathrm{N}\\); em 0,02 s, \\(60000\\,\\mathrm{N}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "0,2 s",
+        6
+       ],
+       [
+        "0,02 s",
+        60
+       ]
+      ],
+      "un": "kN"
+     }
+    }
+   ],
+   "resumo": [
+    "Em sistema isolado, o momento total se conserva.",
+    "A energia cinética só se conserva na colisão elástica.",
+    "Mais tempo de batida significa força menor.",
+    "Foguete avança jogando massa para trás."
+   ]
+  },
+  {
+   "t": "Rotação e momento angular",
+   "frase": "Girar tem as mesmas regras de andar, com torque no lugar de força e momento de inércia no lugar de massa.",
+   "gancho": "Uma patinadora fecha os braços e de repente gira muito mais rápido, sem ninguém empurrar. Você vai saber explicar.",
+   "palavras": [
+    [
+     "velocidade angular",
+     "quanto o ângulo muda a cada segundo, em radianos"
+    ],
+    [
+     "torque",
+     "efeito de uma força para fazer algo girar"
+    ],
+    [
+     "momento de inércia",
+     "quanto um corpo resiste a mudar o giro"
+    ],
+    [
+     "momento angular",
+     "quantidade de giro, conservada sem torque externo"
+    ],
+    [
+     "precessão",
+     "lento giro do próprio eixo de um pião"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Num carrossel, todos dão a volta no mesmo tempo, mas quem está na borda percorre um caminho maior. Por isso descrevemos o giro pelo <b>ângulo</b>, igual para todos. A velocidade de cada ponto é o giro vezes a distância ao eixo. O ângulo precisa estar em <b>radianos</b>: uma volta inteira vale cerca de 6,28.",
+     "ex": [
+      "Um disco gira a \\(3\\,\\mathrm{rad/s}\\).",
+      "Ponto a 2 m do eixo: \\(v = 3 \\times 2 = 6\\,\\mathrm{m/s}\\).",
+      "Ponto a 4 m: \\(12\\,\\mathrm{m/s}\\), o dobro da distância dá o dobro da velocidade."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "v = \\omega r",
+      "leg": [
+       "v: velocidade do ponto",
+       "ω: velocidade angular",
+       "r: distância ao eixo"
+      ]
+     }
+    },
+    {
+     "s": "Empurre uma porta perto da dobradiça: quase nada. Longe dela, abre fácil. Esse poder de girar é o <b>torque</b>: força vezes a distância ao eixo, contando a parte perpendicular. O que resiste é o <b>momento de inércia</b>, que cresce quando a massa está espalhada longe do eixo. Um aro é mais difícil de girar que um disco de mesma massa.",
+     "ex": [
+      "Força perpendicular de 10 N a 0,5 m do eixo: torque \\(5\\,\\mathrm{N\\,m}\\).",
+      "Roda com \\(I = 2{,}5\\,\\mathrm{kg\\,m^2}\\).",
+      "Aceleração angular: \\(5/2{,}5 = 2\\,\\mathrm{rad/s^2}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Andar",
+       "Girar"
+      ],
+      "lin": [
+       [
+        "força",
+        "torque"
+       ],
+       [
+        "massa",
+        "momento de inércia"
+       ],
+       [
+        "aceleração",
+        "aceleração angular"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Sente numa cadeira giratória com livros nas mãos e peça um empurrão. Ao puxar os livros para o peito, você gira mais depressa. A quantidade de giro, o <b>momento angular</b>, é o momento de inércia vezes a velocidade angular. Sem torque de fora, ela não muda. Se o primeiro diminui, a segunda precisa aumentar. Estrelas que encolhem giram rapidíssimo pelo mesmo motivo.",
+     "ex": [
+      "Braços abertos: \\(I = 4\\) e \\(\\omega = 2\\,\\mathrm{rad/s}\\), então \\(L = 8\\).",
+      "Braços fechados: \\(I = 2\\).",
+      "Como \\(L\\) continua 8, \\(\\omega = 8/2 = 4\\,\\mathrm{rad/s}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Aberto",
+        2
+       ],
+       [
+        "Fechado",
+        4
+       ]
+      ],
+      "un": "rad/s"
+     }
+    },
+    {
+     "s": "Solte uma esfera e um aro no alto de uma rampa. A esfera chega primeiro. Quem rola reparte a energia da altura entre andar e girar, e o aro gasta mais no giro. O resultado só depende do formato, não da massa nem do tamanho. Já um pião inclinado não cai na hora: o torque do peso faz o eixo dar voltas lentas, a <b>precessão</b>.",
+     "ex": [
+      "Aro descendo 0,9 m, \\(g = 10\\), sem deslizar.",
+      "No aro, metade vai para girar: \\(gh = v^2\\).",
+      "Então \\(v^2 = 9\\) e \\(v = 3\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Esfera maciça",
+       "gasta pouco em girar, chega antes"
+      ],
+      "b": [
+       "Aro",
+       "gasta muito em girar, chega depois"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Força longe do eixo gira mais.",
+    "Massa longe do eixo é mais difícil de girar.",
+    "Sem torque externo, o momento angular se conserva.",
+    "Quem rola divide a energia entre andar e girar."
+   ]
+  },
+  {
+   "t": "Equilíbrio de corpos rígidos e elasticidade",
+   "frase": "Para ficar parado, um corpo precisa de força total zero e torque total zero, e mesmo assim se deforma.",
+   "gancho": "Você segura uma prateleira, sobe numa escada ou carrega uma sacola: em tudo, forças e giros precisam se compensar.",
+   "palavras": [
+    [
+     "equilíbrio estático",
+     "corpo parado, sem acelerar nem começar a girar"
+    ],
+    [
+     "polo",
+     "ponto escolhido para medir os torques"
+    ],
+    [
+     "tensão",
+     "força dividida pela área onde ela age"
+    ],
+    [
+     "deformação",
+     "quanto a peça esticou em comparação com o tamanho original"
+    ],
+    [
+     "módulo de Young",
+     "número que diz quão rígido é um material ao esticar"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Puxe um volante com as duas mãos em sentidos opostos: ele não sai do lugar, mas gira. Então força total zero não basta. Para ficar mesmo parado, o <b>torque</b> total também precisa ser zero. Você pode medir os torques em torno de qualquer ponto. Escolha um onde passe uma força desconhecida: o torque dela some da conta.",
+     "ex": [
+      "Gangorra: 30 kg a 2 m do apoio.",
+      "Onde fica uma pessoa de 40 kg? \\(30 \\times 2 = 40 \\times d\\).",
+      "Logo \\(d = 1{,}5\\,\\mathrm{m}\\) do outro lado."
+     ],
+     "v": {
+      "tipo": "balanca",
+      "esq": "30 kg × 2 m",
+      "dir": "40 kg × 1,5 m",
+      "leg": "torques iguais"
+     }
+    },
+    {
+     "s": "Uma estante que carrega livros só num lado pesa mais num apoio que no outro. Para resolver, isole a estante, desenhe cada força no lugar onde age e some forças e torques. Ela não tomba enquanto a linha vertical pelo centro de massa cair dentro da base. No braço, o músculo fica perto do cotovelo, por isso precisa fazer muita força.",
+     "ex": [
+      "Viga de peso desprezível, 4 m, apoios nas pontas e carga de 100 N a 1 m da esquerda.",
+      "Torques na esquerda: \\(100 \\times 1 = R_D \\times 4\\), então \\(R_D = 25\\,\\mathrm{N}\\).",
+      "Sobra para a esquerda: \\(R_E = 75\\,\\mathrm{N}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Isole o corpo",
+       "Desenhe as forças",
+       "Some as forças",
+       "Some os torques",
+       "Confira os sinais"
+      ]
+     }
+    },
+    {
+     "s": "Um elástico fino estica mais que um grosso com o mesmo puxão. Para comparar materiais, dividimos a força pela área: é a <b>tensão</b>. E dividimos o esticamento pelo comprimento: é a <b>deformação</b>. Para pequenos puxões, uma é proporcional à outra, e o fator é o <b>módulo de Young</b>. Puxando demais, a peça não volta ao normal ou arrebenta.",
+     "ex": [
+      "Fio de área \\(2 \\times 10^{-6}\\,\\mathrm{m^2}\\) segura 400 N.",
+      "Tensão: \\(400/(2 \\times 10^{-6}) = 2 \\times 10^8\\,\\mathrm{Pa}\\).",
+      "Com \\(Y = 2 \\times 10^{11}\\,\\mathrm{Pa}\\), a deformação é \\(0{,}001\\): 1 mm a cada metro."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\frac{F}{A} = Y \\frac{\\Delta L}{L_0}",
+      "leg": [
+       "F/A: tensão",
+       "ΔL/L₀: deformação",
+       "Y: módulo de Young"
+      ]
+     }
+    },
+    {
+     "s": "Se um bicho ficasse duas vezes maior em tudo, pesaria oito vezes mais, mas o osso teria só quatro vezes mais área. A tensão dobraria. Por isso elefantes têm pernas grossas. Na engenharia, cada peça usa o material no seu ponto forte: cabo de aço para puxar, pedra e concreto para apertar, como nos arcos.",
+     "ex": [
+      "Cubo de aresta 1 vira cubo de aresta 2.",
+      "Peso segue o volume: \\(2^3 = 8\\) vezes.",
+      "Área de apoio: \\(2^2 = 4\\) vezes; tensão: \\(8/4 = 2\\) vezes."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Volume",
+        8
+       ],
+       [
+        "Área",
+        4
+       ],
+       [
+        "Tensão",
+        2
+       ]
+      ],
+      "un": "vezes"
+     }
+    }
+   ],
+   "resumo": [
+    "Parado exige soma das forças e dos torques igual a zero.",
+    "Escolha o polo que apaga a força desconhecida.",
+    "Tensão é força por área.",
+    "Deformação permanente começa acima do limite de escoamento."
+   ]
+  },
+  {
+   "t": "Gravitação",
+   "frase": "Todas as massas se atraem, e essa única força explica quedas, órbitas, marés e viagens espaciais.",
+   "gancho": "A Lua não cai na sua cabeça e os satélites não despencam. Mas os dois estão caindo o tempo todo, e você vai entender.",
+   "palavras": [
+    [
+     "gravitação",
+     "atração entre quaisquer duas massas"
+    ],
+    [
+     "queda livre",
+     "movimento em que só a gravidade age"
+    ],
+    [
+     "velocidade de escape",
+     "velocidade mínima para se afastar sem nunca voltar"
+    ],
+    [
+     "órbita",
+     "caminho fechado em torno de um astro"
+    ],
+    [
+     "maré",
+     "efeito de a gravidade ser desigual nos dois lados de um corpo"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "A mesma força que derruba uma fruta segura a Lua. Toda massa puxa toda massa. Se uma delas for maior, o puxão é maior; se ficarem mais longe, é menor, e cai rápido: ao dobrar a distância entre os centros, sobra só um quarto. Astronautas flutuam não por falta de gravidade, mas porque caem junto com a nave.",
+     "ex": [
+      "Na superfície, a 1 raio do centro, \\(g = 10\\).",
+      "A 2 raios do centro: \\(10/2^2 = 2{,}5\\,\\mathrm{m/s^2}\\).",
+      "A 5 raios: \\(10/25 = 0{,}4\\,\\mathrm{m/s^2}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "F = \\frac{GMm}{r^2}",
+      "leg": [
+       "G: constante da gravitação",
+       "M e m: massas",
+       "r: distância entre os centros"
+      ]
+     }
+    },
+    {
+     "s": "Pense num poço: quem está no fundo precisa de energia para sair. Perto de um planeta é igual, por isso a energia potencial é negativa e chega a zero muito longe. Lançando rápido o bastante, o objeto sai e não volta: é a <b>velocidade de escape</b>. Para girar em círculo, basta menos: a gravidade entorta o caminho na medida certa.",
+     "ex": [
+      "Num planeta imaginário, a velocidade circular junto ao chão é \\(5\\,\\mathrm{km/s}\\).",
+      "Escape: \\(\\sqrt2 \\times 5\\).",
+      "Isso dá cerca de \\(7{,}1\\,\\mathrm{km/s}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Órbita circular",
+       "raiz de GM/r, fica girando"
+      ],
+      "b": [
+       "Escape",
+       "raiz de 2GM/R, vai embora"
+      ]
+     }
+    },
+    {
+     "s": "Kepler observou que os planetas andam em <b>elipses</b>, círculos achatados, com o Sol num dos focos, um ponto especial fora do meio. Quando estão perto, andam mais depressa. E quem está mais longe leva muito mais tempo para dar a volta. Newton mostrou que tudo isso sai da gravitação. Com o período e o tamanho da órbita, dá para pesar o astro central.",
+     "ex": [
+      "Meça o tamanho em distâncias Terra-Sol e o tempo em anos: \\(T^2 = a^3\\).",
+      "Um corpo com \\(a = 4\\) tem \\(T^2 = 64\\).",
+      "Então leva \\(T = 8\\) anos para dar a volta."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        9,
+        27
+       ]
+      ],
+      "x": "a (UA)",
+      "y": "T (anos)"
+     }
+    },
+    {
+     "s": "A Lua puxa mais o lado da Terra voltado para ela e menos o lado oposto. Essa diferença estica os oceanos em dois montes de água: são as <b>marés</b>. Para mudar de órbita, uma nave liga o motor duas vezes, passando por uma elipse que liga os dois círculos. E Newton tem limites: perto de massas enormes, entra a teoria de Einstein.",
+     "ex": [
+      "Para subir de órbita há dois empurrões: \\(2{,}40\\) e \\(1{,}46\\,\\mathrm{km/s}\\).",
+      "Total: \\(2{,}40 + 1{,}46 = 3{,}86\\,\\mathrm{km/s}\\).",
+      "Os dois aceleram a nave, mesmo que a órbita final seja mais lenta."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Órbita baixa",
+       "Primeiro empurrão",
+       "Sobe pela elipse",
+       "Segundo empurrão",
+       "Órbita alta"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A força cai com o quadrado da distância ao centro.",
+    "Em órbita há gravidade: a nave está em queda livre.",
+    "Escapar exige raiz de 2 vezes a velocidade circular.",
+    "As leis de Kepler saem da gravitação de Newton."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,904 @@
+{
+ "slug": "matrizes-determinantes-e-sistemas-lineares",
+ "aulas": [
+  {
+   "t": "Matrizes: tipos e operações",
+   "frase": "Matriz é uma tabela de números organizada em linhas e colunas, com contas próprias.",
+   "gancho": "Você anota os pontos de cada amigo em cada partida de um jogo. Essa tabela, com linhas e colunas, já é uma matriz.",
+   "palavras": [
+    [
+     "matriz",
+     "tabela de números com linhas e colunas"
+    ],
+    [
+     "ordem",
+     "número de linhas por número de colunas"
+    ],
+    [
+     "elemento",
+     "cada número da matriz, com linha e coluna próprias"
+    ],
+    [
+     "diagonal principal",
+     "elementos cuja linha e coluna têm o mesmo número"
+    ],
+    [
+     "transposta",
+     "matriz com linhas trocadas por colunas"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa sala de cinema, você acha o lugar pela fileira e pela cadeira. Numa <b>matriz</b>, cada número tem um endereço: primeiro a linha, depois a coluna. A ordem diz quantas linhas e colunas existem. Às vezes uma regra diz como calcular cada número.",
+     "ex": [
+      "Matriz \\(2\\times3\\): 2 linhas e 3 colunas, 6 números",
+      "Regra \\(a_{ij}=i+2j\\)",
+      "\\(a_{23}=2+6=8\\): linha 2, coluna 3",
+      "Primeira linha: 3, 5, 7"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "",
+       "coluna 1",
+       "coluna 2",
+       "coluna 3"
+      ],
+      "lin": [
+       [
+        "linha 1",
+        "3",
+        "5",
+        "7"
+       ],
+       [
+        "linha 2",
+        "4",
+        "6",
+        "8"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Há formatos que ganham apelido, como as peças de um jogo. Só uma linha, matriz linha. Mesmo número de linhas e colunas, matriz quadrada. Se só a diagonal principal tem 1 e o resto é zero, é a identidade. Trocar linhas por colunas dá a transposta.",
+     "ex": [
+      "\\(\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}\\): identidade de ordem 2",
+      "Transposta de \\(\\begin{bmatrix}2&7\\\\5&3\\end{bmatrix}\\) é \\(\\begin{bmatrix}2&5\\\\7&3\\end{bmatrix}\\)",
+      "Traço: \\(2+3=5\\), a soma da diagonal principal"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Nome",
+       "Como é"
+      ],
+      "lin": [
+       [
+        "quadrada",
+        "linhas = colunas"
+       ],
+       [
+        "identidade",
+        "1 na diagonal, 0 fora"
+       ],
+       [
+        "simétrica",
+        "igual à transposta"
+       ],
+       [
+        "antissimétrica",
+        "transposta = oposta"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Imagine duas caixas de ovos iguais, lado a lado. Para juntar, some o que está no mesmo buraco. Matrizes só se somam se tiverem a mesma ordem. Elas são iguais quando cada posição coincide, e por isso uma igualdade vira várias equações.",
+     "ex": [
+      "\\([1\\;\\;4]+[5\\;\\;2]=[6\\;\\;6]\\): posição por posição",
+      "\\([x+2\\;\\;\\;y]=[5\\;\\;\\;1]\\)",
+      "Então \\(x=3\\) e \\(y=1\\)"
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Pode somar",
+       "2 x 3 com 2 x 3."
+      ],
+      "b": [
+       "Não pode",
+       "2 x 3 com 3 x 2."
+      ]
+     }
+    },
+    {
+     "s": "Se uma receita vai ser feita três vezes, todos os ingredientes são multiplicados por 3. Com matriz é igual: o número de fora atinge cada elemento. Assim dá para resolver equações com matrizes, passando termos para o outro lado, como você já faz com números.",
+     "ex": [
+      "\\(3\\cdot[2\\;\\;5]=[6\\;\\;15]\\)",
+      "\\(2X+[3\\;\\;3]=[9\\;\\;7]\\)",
+      "\\(2X=[6\\;\\;4]\\), então \\(X=[3\\;\\;2]\\)"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Passe a matriz",
+       "Subtraia posição a posição",
+       "Divida cada número"
+      ]
+     }
+    },
+    {
+     "s": "Na prova, a matriz costuma ser uma tabela com história. Leia o que cada linha e cada coluna representam antes de procurar o número. Se houver regra por partes, veja quais posições usam cada caso. Anote a ordem ao lado de cada matriz.",
+     "ex": [
+      "Questão: \\(a_{ij}=i\\cdot j\\) numa \\(2\\times2\\). Qual a soma?",
+      "Elementos: 1, 2, 2, 4",
+      "Soma: \\(1+2+2+4=9\\)"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Leia linhas e colunas",
+       "Anote a ordem",
+       "Monte os elementos",
+       "Responda o pedido"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Primeiro a linha, depois a coluna.",
+    "Soma só com matrizes de mesma ordem.",
+    "O número de fora multiplica todos os elementos.",
+    "Transposta troca linhas por colunas."
+   ]
+  },
+  {
+   "t": "Multiplicação de matrizes e matriz inversa",
+   "frase": "Multiplicar matrizes combina linha com coluna, e a inversa desfaz essa multiplicação.",
+   "gancho": "Você compra frutas em quantidades diferentes, cada uma com seu preço. Para achar o total, multiplica quantidade por preço e soma.",
+   "palavras": [
+    [
+     "produto de matrizes",
+     "cada linha da primeira combinada com cada coluna da segunda"
+    ],
+    [
+     "comutativa",
+     "propriedade de trocar a ordem sem mudar o resultado"
+    ],
+    [
+     "identidade",
+     "matriz que, na multiplicação, não muda nada"
+    ],
+    [
+     "inversa",
+     "matriz que, multiplicada pela original, dá a identidade"
+    ],
+    [
+     "invertível",
+     "matriz que tem inversa"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa papelaria, 2 cadernos a 5 reais e 3 canetas a 4 reais dão um total. Você andou pela lista de quantidades e pela lista de preços, par a par, somando. Multiplicar matrizes repete isso: uma linha da primeira com uma coluna da segunda.",
+     "ex": [
+      "Quantidades \\([2\\;\\;3]\\), preços \\(\\begin{bmatrix}5\\\\4\\end{bmatrix}\\)",
+      "\\(2\\cdot5+3\\cdot4=22\\) reais",
+      "Outra compra \\([1\\;\\;4]\\): \\(5+16=21\\) reais"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Compra",
+       "Cadernos",
+       "Canetas",
+       "Total"
+      ],
+      "lin": [
+       [
+        "A",
+        "2",
+        "3",
+        "22"
+       ],
+       [
+        "B",
+        "1",
+        "4",
+        "21"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Para encaixar, o número de colunas da primeira tem de igualar o número de linhas da segunda, como peças que se conectam. O resultado herda as linhas da primeira e as colunas da segunda. Calcule uma posição de cada vez, escrevendo as parcelas.",
+     "ex": [
+      "\\(A=\\begin{bmatrix}2&0\\\\1&3\\end{bmatrix}\\), \\(B=\\begin{bmatrix}1&4\\\\5&2\\end{bmatrix}\\)",
+      "Linha 1: \\(2\\) e \\(8\\)",
+      "Linha 2: \\(1+15=16\\) e \\(4+6=10\\)",
+      "\\(AB=\\begin{bmatrix}2&8\\\\16&10\\end{bmatrix}\\)"
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "A_{m\\times n}\\cdot B_{n\\times p}=C_{m\\times p}",
+      "leg": [
+       "n: precisa ser igual nos dois",
+       "m x p: ordem do resultado"
+      ]
+     }
+    },
+    {
+     "s": "Calçar a meia e depois o sapato não é o mesmo que o contrário. Com matrizes também: a ordem importa, e \\(AB\\) pode ser diferente de \\(BA\\). A identidade não muda nada. Elevar ao quadrado é multiplicar a matriz por ela mesma.",
+     "ex": [
+      "Com as matrizes acima, \\(BA=\\begin{bmatrix}6&12\\\\12&6\\end{bmatrix}\\)",
+      "É diferente de \\(AB\\)",
+      "\\(\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}^2=\\begin{bmatrix}1&2\\\\0&1\\end{bmatrix}\\)"
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "AB",
+       "Primeira linha: 2 e 8."
+      ],
+      "b": [
+       "BA",
+       "Primeira linha: 6 e 12."
+      ]
+     }
+    },
+    {
+     "s": "Dividir por 4 é multiplicar por um quarto, que desfaz o vezes 4. A <b>inversa</b> desfaz uma matriz. Numa \\(2\\times2\\), troque os elementos da diagonal principal, mude o sinal dos outros dois e divida por \\(ad-bc\\). Se esse número for zero, não há inversa.",
+     "ex": [
+      "\\(A=\\begin{bmatrix}3&2\\\\1&1\\end{bmatrix}\\): \\(ad-bc=3-2=1\\)",
+      "\\(A^{-1}=\\begin{bmatrix}1&-2\\\\-1&3\\end{bmatrix}\\)",
+      "\\(AX=\\begin{bmatrix}13\\\\5\\end{bmatrix}\\) dá \\(X=A^{-1}B=\\begin{bmatrix}3\\\\2\\end{bmatrix}\\)"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Calcule ad - bc",
+       "Troque a diagonal",
+       "Mude os sinais",
+       "Divida e confira"
+      ]
+     }
+    },
+    {
+     "s": "Na prova, veja primeiro as ordens para saber se o produto existe. Em problemas, a tabela de quantidades vem vezes a tabela de preços, na ordem que faz sentido. Se a equação é \\(AX=B\\), a inversa entra pela esquerda nos dois lados.",
+     "ex": [
+      "Questão: \\(A\\) é \\(3\\times2\\) e \\(B\\) é \\(2\\times4\\). Ordem de \\(AB\\)?",
+      "Os de dentro: 2 e 2, existe",
+      "Os de fora: \\(3\\times4\\). Já \\(BA\\) não existe"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Anote as ordens",
+       "Veja se encaixa",
+       "Linha vezes coluna",
+       "Confira"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Linha da primeira vezes coluna da segunda.",
+    "A ordem dos fatores importa.",
+    "\\(AA^{-1}=I\\).",
+    "Sem inversa quando \\(ad-bc=0\\)."
+   ]
+  },
+  {
+   "t": "Determinantes",
+   "frase": "O determinante é um número da matriz quadrada que mostra se ela pode ser invertida.",
+   "gancho": "Você desenha um triângulo num papel quadriculado e quer a área só pelas coordenadas dos cantos. Um determinante faz essa conta.",
+   "palavras": [
+    [
+     "determinante",
+     "número calculado a partir de uma matriz quadrada"
+    ],
+    [
+     "Sarrus",
+     "regra das diagonais para matrizes \\(3\\times3\\)"
+    ],
+    [
+     "Laplace",
+     "método que abre o determinante por uma linha ou coluna"
+    ],
+    [
+     "cofator",
+     "determinante menor acompanhado do seu sinal"
+    ],
+    [
+     "triangular",
+     "matriz com zeros de um lado da diagonal principal"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Cada matriz quadrada tem um número que funciona como um selo: o <b>determinante</b>. Na \\(2\\times2\\), multiplique a diagonal que desce para a direita e tire o produto da outra. Se der zero, algo se achatou e a matriz não tem inversa.",
+     "ex": [
+      "\\(\\det\\begin{bmatrix}4&3\\\\-1&2\\end{bmatrix}=8-(-3)=11\\)",
+      "\\(\\det\\begin{bmatrix}2&6\\\\1&3\\end{bmatrix}=6-6=0\\)",
+      "\\(\\det\\begin{bmatrix}x&1\\\\1&x\\end{bmatrix}=24\\) dá \\(x^2=25\\), \\(x=\\pm5\\)"
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "ad-bc",
+      "leg": [
+       "a, d: diagonal principal",
+       "b, c: diagonal secundária"
+      ]
+     }
+    },
+    {
+     "s": "Para \\(3\\times3\\), copie as duas primeiras colunas ao lado. Some os produtos das três diagonais que descem para a direita. Tire os das três que descem para a esquerda. Outra opção é Laplace: abrir por uma linha com zeros encurta o trabalho.",
+     "ex": [
+      "Linhas: (1, 0, 2), (3, 1, 4), (0, 2, 1)",
+      "Laplace na linha 1: o zero some",
+      "\\(1\\cdot(1-8)=-7\\) e \\(2\\cdot(6-0)=12\\)",
+      "Determinante: \\(-7+12=5\\)"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Repita duas colunas",
+       "Some as diagonais",
+       "Subtraia as outras",
+       "Confira os sinais"
+      ]
+     }
+    },
+    {
+     "s": "Alguns casos dispensam conta. Linha de zeros, duas linhas iguais ou uma sendo múltipla da outra dão zero. Trocar linhas muda o sinal. Numa matriz triangular, basta multiplicar a diagonal. Somar a uma linha um múltiplo de outra não muda o resultado.",
+     "ex": [
+      "Triangular com 3, 2, 1 na diagonal: \\(\\det=6\\)",
+      "\\(\\det A=5\\), ordem 2: \\(\\det(2A)=2^2\\cdot5=20\\)",
+      "E \\(\\det A^{-1}=\\frac15\\)"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "O que você faz",
+       "Determinante"
+      ],
+      "lin": [
+       [
+        "trocar duas linhas",
+        "muda o sinal"
+       ],
+       [
+        "linha vezes k",
+        "vezes k"
+       ],
+       [
+        "matriz toda vezes k",
+        "vezes k elevado a n"
+       ],
+       [
+        "transpor",
+        "não muda"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "O determinante avisa se uma matriz tem inversa: precisa ser diferente de zero. Ele também mede áreas. Com três pontos no plano, monte uma linha para cada um e complete com 1. A área do triângulo é metade do valor sem sinal.",
+     "ex": [
+      "Pontos \\((0,0)\\), \\((4,0)\\), \\((0,3)\\): \\(D=12\\)",
+      "Área: \\(\\frac{12}{2}=6\\)",
+      "\\((0,0)\\), \\((1,2)\\), \\((2,4)\\): \\(D=0\\), estão em linha"
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "x": "x",
+      "y": "y"
+     }
+    },
+    {
+     "s": "Na prova, antes de calcular, procure zeros, linhas repetidas ou proporcionais. Se houver incógnita, o determinante vira uma equação comum. Cuidado com \\(\\det(kA)\\): cada linha foi multiplicada. Na área, use o módulo e não esqueça de dividir por 2.",
+     "ex": [
+      "Questão: \\(\\det A=4\\), ordem 3. Quanto é \\(\\det(2A)\\)?",
+      "São 3 linhas multiplicadas por 2",
+      "\\(2^3\\cdot4=32\\)"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Procure atalhos",
+       "Escolha o método",
+       "Calcule com parênteses",
+       "Confira"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Só matriz quadrada tem determinante.",
+    "Ordem 2: \\(ad-bc\\).",
+    "Linhas iguais ou proporcionais dão zero.",
+    "Tem inversa somente se o determinante não for zero."
+   ]
+  },
+  {
+   "t": "Sistemas lineares e escalonamento",
+   "frase": "Um sistema linear junta várias equações que precisam valer juntas, e o escalonamento o resolve.",
+   "gancho": "Você pagou dois lanches diferentes em dois dias e só lembra os totais. Com as duas informações, dá para descobrir cada preço.",
+   "palavras": [
+    [
+     "equação linear",
+     "incógnitas só multiplicadas por números e somadas"
+    ],
+    [
+     "sistema",
+     "equações que precisam valer ao mesmo tempo"
+    ],
+    [
+     "solução",
+     "valores que servem para todas as equações"
+    ],
+    [
+     "escalonar",
+     "deixar o sistema em forma de escada"
+    ],
+    [
+     "pivô",
+     "número usado para zerar os que estão abaixo"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Duas pistas sobre o mesmo mistério. Cada pista é uma <b>equação</b>. A resposta tem de obedecer às duas. Isso é um <b>sistema</b>. Uma forma de resolver é isolar uma letra e trocar na outra. Outra é somar equações para uma letra sumir.",
+     "ex": [
+      "\\(x+y=10\\) e \\(2x+y=17\\)",
+      "Subtraindo a primeira da segunda: \\(x=7\\)",
+      "Então \\(y=3\\): confira \\(14+3=17\\)"
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        8,
+        2
+       ]
+      ],
+      "x": "x",
+      "y": "y = 10 - x"
+     }
+    },
+    {
+     "s": "Para não repetir as letras, guarde só os números numa tabela. A matriz dos coeficientes tem quem multiplica cada incógnita. A matriz completa acrescenta a coluna dos resultados. Letra que não aparece numa equação ganha zero no seu lugar.",
+     "ex": [
+      "\\(x+y=10\\) e \\(2x+y=17\\)",
+      "Coeficientes: linhas (1, 1) e (2, 1)",
+      "Completa: (1, 1, 10) e (2, 1, 17)"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "x",
+       "y",
+       "resultado"
+      ],
+      "lin": [
+       [
+        "1",
+        "1",
+        "10"
+       ],
+       [
+        "2",
+        "1",
+        "17"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "<b>Escalonar</b> é montar uma escada: cada equação abaixo tem uma letra a menos. Você pode trocar linhas, multiplicar uma por número diferente de zero e somar a uma outra multiplicada. As respostas não mudam. Depois resolva de baixo para cima.",
+     "ex": [
+      "\\(x+y+z=6\\), \\(y+z=5\\), \\(y-z=-1\\)",
+      "Linha 3 menos linha 2: \\(-2z=-6\\), \\(z=3\\)",
+      "Então \\(y=2\\) e \\(x=6-2-3=1\\)"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Escolha o pivô",
+       "Zere abaixo",
+       "Repita na próxima",
+       "Volte substituindo"
+      ]
+     }
+    },
+    {
+     "s": "Terminou? Teste nas equações do começo, pois um erro no meio se esconde na escada. Se uma linha virar \\(0=0\\), há informação repetida. Se virar \\(0=5\\), há contradição. Ao montar de um texto, escreva o que cada letra significa.",
+     "ex": [
+      "Ingressos: \\(x\\) a 5 reais, \\(y\\) a 2 reais",
+      "\\(x+y=40\\) e \\(5x+2y=155\\)",
+      "Tire \\(2\\) vezes a primeira: \\(3x=75\\)",
+      "\\(x=25\\) e \\(y=15\\)"
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "0 = 0",
+       "Informação repetida: podem existir infinitas soluções."
+      ],
+      "b": [
+       "0 = 5",
+       "Contradição: não há solução."
+      ]
+     }
+    },
+    {
+     "s": "Na prova, o trabalho maior é traduzir o texto. Frases como o dobro de, juntos e a mais que viram equações. Conte se há informações suficientes. Resolva com calma, volte ao texto e responda exatamente a letra pedida.",
+     "ex": [
+      "Questão: dois números somam 20 e um é 6 a mais que o outro",
+      "\\(x+y=20\\) e \\(x=y+6\\)",
+      "\\(2y+6=20\\): \\(y=7\\) e \\(x=13\\)"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Nomeie as letras",
+       "Monte as equações",
+       "Escalone",
+       "Confira no texto"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A solução serve para todas as equações.",
+    "Matriz completa junta coeficientes e resultados.",
+    "Escalonar é zerar até formar escada.",
+    "Confira nas equações originais."
+   ]
+  },
+  {
+   "t": "Regra de Cramer e discussão de sistemas",
+   "frase": "Um sistema pode ter uma, infinitas ou nenhuma solução, e o determinante ajuda a descobrir.",
+   "gancho": "Duas pessoas dão instruções para um encontro. Elas podem indicar um só lugar, a mesma rua inteira ou nunca se cruzar.",
+   "palavras": [
+    [
+     "SPD",
+     "sistema com exatamente uma solução"
+    ],
+    [
+     "SPI",
+     "sistema com infinitas soluções"
+    ],
+    [
+     "SI",
+     "sistema sem nenhuma solução"
+    ],
+    [
+     "parâmetro",
+     "letra fixa, como \\(k\\), que muda o sistema"
+    ],
+    [
+     "homogêneo",
+     "sistema em que todos os resultados são zero"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Duas ruas retas podem se cruzar num ponto, correr lado a lado ou ser a mesma rua. São três finais: uma solução, nenhuma ou infinitas. Com infinitas, elas ainda seguem uma regra, escrita com uma letra livre. Nem todo par de números serve.",
+     "ex": [
+      "\\(x+y=5\\) e \\(x-y=1\\): só \\((3,2)\\)",
+      "\\(x+y=5\\) e \\(x+y=8\\): nenhuma",
+      "\\(x+y=5\\) e \\(2x+2y=10\\): \\((t,5-t)\\)"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Retas",
+       "Tipo",
+       "Soluções"
+      ],
+      "lin": [
+       [
+        "cruzam",
+        "SPD",
+        "uma"
+       ],
+       [
+        "coincidem",
+        "SPI",
+        "infinitas"
+       ],
+       [
+        "paralelas",
+        "SI",
+        "nenhuma"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Há um atalho com determinantes, a <b>regra de Cramer</b>. Calcule \\(D\\) com os coeficientes. Para uma incógnita, troque a coluna dela pelos resultados e calcule de novo. Divida por \\(D\\). Só funciona se \\(D\\) não for zero.",
+     "ex": [
+      "\\(2x+y=11\\) e \\(x-y=1\\)",
+      "\\(D=-3\\) e \\(D_x=-12\\), então \\(x=4\\)",
+      "\\(D_y=-9\\), então \\(y=3\\)"
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "x=\\frac{D_x}{D}",
+      "leg": [
+       "D: determinante dos coeficientes",
+       "Dx: coluna de x trocada",
+       "D não pode ser zero"
+      ]
+     }
+    },
+    {
+     "s": "Quando há uma letra como \\(k\\), o sistema muda conforme o valor dela. Calcule \\(D\\). Onde ele não é zero, há solução única. Nos valores que zeram \\(D\\), substitua e escalone para saber se são infinitas soluções ou nenhuma.",
+     "ex": [
+      "\\(x+3y=4\\) e \\(2x+ky=m\\): \\(D=k-6\\)",
+      "\\(k\\neq6\\): solução única",
+      "\\(k=6\\) e \\(m=8\\): infinitas",
+      "\\(k=6\\) e \\(m\\neq8\\): nenhuma"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Calcule D",
+       "Ache onde zera",
+       "Substitua o valor",
+       "Escalone e conclua"
+      ]
+     }
+    },
+    {
+     "s": "Se todos os resultados são zero, zerar todas as letras sempre funciona. Então nunca falta solução. A questão é se há outras. Com \\(D\\) diferente de zero, só essa. Com \\(D\\) zero, há infinitas, e todas seguem uma regra.",
+     "ex": [
+      "\\(3x+6y=0\\) e \\(x+2y=0\\): \\(D=0\\)",
+      "Regra: \\(x=-2y\\)",
+      "Soluções \\((-2t,\\,t)\\), como \\((-4,2)\\)"
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "D diferente de 0",
+       "Só a solução com tudo zero."
+      ],
+      "b": [
+       "D igual a 0",
+       "Infinitas soluções."
+      ]
+     }
+    },
+    {
+     "s": "Na prova, calcule \\(D\\) primeiro. Separe cada valor do parâmetro que o zera e escreva uma conclusão para cada caso. Não decida só por \\(D\\) ser zero, porque ainda faltam dois finais possíveis. Se pedem apenas uma incógnita, Cramer pode poupar tempo.",
+     "ex": [
+      "Questão: para qual \\(k\\) há outra solução em \\(kx+4y=0\\), \\(x+2y=0\\)?",
+      "\\(D=2k-4\\)",
+      "Exija \\(D=0\\): \\(k=2\\)"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Calcule D",
+       "Separe os casos",
+       "Escalone se D = 0",
+       "Escreva a conclusão"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "SPD, SPI e SI: uma, infinitas ou nenhuma.",
+    "Cramer só vale com \\(D\\) diferente de zero.",
+    "Se \\(D=0\\), escalone para decidir.",
+    "Sistema homogêneo sempre tem solução."
+   ]
+  },
+  {
+   "t": "Sistemas lineares em problemas: modelagem e interpretação geométrica",
+   "frase": "Resolver problemas é transformar o texto em equações, que também podem ser vistas como retas ou planos.",
+   "gancho": "Na lanchonete, um grupo pede sucos e sanduíches e recebe só o total. Dá para descobrir quanto foi de cada coisa.",
+   "palavras": [
+    [
+     "modelagem",
+     "transformar as informações do texto em equações"
+    ],
+    [
+     "teor",
+     "fração do ingrediente dentro de uma mistura"
+    ],
+    [
+     "reta",
+     "desenho de uma equação com duas incógnitas"
+    ],
+    [
+     "plano",
+     "superfície lisa que representa uma equação com três incógnitas"
+    ],
+    [
+     "homogêneo",
+     "sistema com todos os resultados iguais a zero"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Um enunciado é uma caixa de pistas. Dê nome a cada quantidade desconhecida, com a unidade. Cada pista vira uma equação, somando coisas do mesmo tipo. Some cabeças com cabeças e reais com reais. Depois resolva e releia o texto.",
+     "ex": [
+      "13 moedas, de 2 e 5 centavos, somam 41 centavos",
+      "\\(x+y=13\\) e \\(2x+5y=41\\)",
+      "\\(3y=41-26=15\\), então \\(y=5\\) e \\(x=8\\)"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Nomeie",
+       "Uma equação por pista",
+       "Resolva",
+       "Volte ao texto"
+      ]
+     }
+    },
+    {
+     "s": "Ao misturar dois sucos, duas coisas se somam: os litros e a polpa de verdade. A polpa é o <b>teor</b> vezes os litros. O teor da mistura sempre fica entre os dois originais. Não basta tirar a média das porcentagens.",
+     "ex": [
+      "Sucos com 10% e 40%, para fazer 10 L com 19%",
+      "\\(x+y=10\\) e \\(0{,}1x+0{,}4y=1{,}9\\)",
+      "\\(0{,}3y=0{,}9\\), então \\(y=3\\) e \\(x=7\\)"
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Suco A",
+        10
+       ],
+       [
+        "Mistura",
+        19
+       ],
+       [
+        "Suco B",
+        40
+       ]
+      ],
+      "un": "% de polpa"
+     }
+    },
+    {
+     "s": "Cada equação com duas letras é uma reta, a lista de todos os pares que servem. A solução é o ponto comum. Compare os números que multiplicam as letras para saber se as retas cruzam. Resposta negativa ou quebrada pode não fazer sentido.",
+     "ex": [
+      "\\(x+2y=4\\) e \\(2x+4y=8\\): tudo dobrou, mesma reta",
+      "\\(x+2y=4\\) e \\(2x+4y=9\\): paralelas",
+      "\\(x+2y=4\\) e \\(x+y=3\\): cruzam em \\((2,1)\\)"
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        0
+       ]
+      ],
+      "x": "x",
+      "y": "y"
+     }
+    },
+    {
+     "s": "Com três letras, cada equação é um <b>plano</b>, como uma parede. Chão e duas paredes se encontram num canto: uma solução. Folhas de um livro dividem a lombada: infinitas. Chão e teto nunca se tocam: nenhuma. São precisas três informações diferentes.",
+     "ex": [
+      "\\(x+y+z=2\\) e \\(x+y+z=7\\): planos paralelos",
+      "Subtraindo: \\(0=5\\), impossível",
+      "Duas equações e três letras nunca dão resposta única"
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Desenho",
+       "Soluções"
+      ],
+      "lin": [
+       [
+        "canto da sala",
+        "uma"
+       ],
+       [
+        "folhas na lombada",
+        "infinitas"
+       ],
+       [
+        "chão e teto",
+        "nenhuma"
+       ],
+       [
+        "faces de um prisma",
+        "nenhuma"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Se o texto só dá comparações, sem número fixo, o sistema é homogêneo. Ele mostra a proporção, não a quantidade. Todas as retas ou planos passam pela origem. Uma informação com número, como o peso total, escolhe a resposta certa.",
+     "ex": [
+      "Azul é o dobro do branco: \\(x-2y=0\\)",
+      "Verde é igual ao branco: \\(z-y=0\\)",
+      "Soluções \\((2t,t,t)\\). Com 700 mL, \\(t=175\\)"
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Só proporções",
+       "Infinitas respostas, todas na mesma razão."
+      ],
+      "b": [
+       "Com um total",
+       "Uma única resposta."
+      ]
+     }
+    },
+    {
+     "s": "Na prova, escreva o que é cada letra e use a mesma unidade em tudo. Depois de resolver, confira nas frases do texto, não só nas suas equações. Veja se perguntam um item, o total ou a diferença entre eles.",
+     "ex": [
+      "Questão: 2 sucos e 1 bolo custam 17; 1 suco e 1 bolo, 11. E o bolo?",
+      "Subtraindo: suco \\(=17-11=6\\)",
+      "Bolo: \\(11-6=5\\) reais"
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Defina as letras",
+       "Confira as unidades",
+       "Resolva",
+       "Responda o pedido"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Cada informação vira uma equação.",
+    "Na mistura, some quantidades e ingrediente.",
+    "Duas letras: retas. Três letras: planos.",
+    "Confira a resposta no texto original."
+   ]
+  }
+ ]
+}

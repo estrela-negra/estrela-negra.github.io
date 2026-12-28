@@ -228,6 +228,14 @@ Monitoria de física do básico ao fim da graduação: mecânica, ondas, termodi
 - **FIS-M20-A160** · Radioatividade e energia nuclear · 25 min · leitura: Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 3, Moderna, capítulo sobre física nuclear (radioatividade, meia-vida, fissão e fusão).
 - **FIS-M20-A161** · Dualidade onda-partícula e o átomo de Bohr · 26 min · leitura: Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 3, Moderna, capítulo sobre física quântica (dualidade onda-partícula e átomo de Bohr).
 
+### Disciplina 21 · Terra, céu e máquinas (6º ao 9º ano)
+
+- **FIS-M21-A162** · A Terra no espaço: dia, noite e estações do ano · 20 min · leitura: Kepler & Saraiva. Astronomia e Astrofísica, UFRGS, capítulo sobre o movimento anual do Sol e as estações do ano.
+- **FIS-M21-A163** · Máquinas simples: alavanca, polia e plano inclinado · 22 min · leitura: Hewitt, P. G. Física Conceitual, Bookman, capítulo sobre energia, parte sobre máquinas.
+- **FIS-M21-A164** · As fases da Lua e os eclipses · 22 min · leitura: Kepler & Saraiva. Astronomia e Astrofísica, UFRGS, capítulos sobre as fases da Lua e os eclipses.
+- **FIS-M21-A165** · Circuitos elétricos simples · 24 min · leitura: Hewitt, P. G. Física Conceitual, Bookman, capítulo sobre corrente elétrica e circuitos.
+- **FIS-M21-A166** · O Sistema Solar e a gravidade · 24 min · leitura: Hewitt, P. G. Física Conceitual, Bookman, capítulos sobre gravidade e sobre movimento de satélites.
+
 **Livros:**
 
 - Fundamentos de Física (vols. 1 a 4), Halliday, Resnick e Walker (LTC). O livro-texto padrão da Física I a IV, com muitos exercícios.
@@ -488,6 +496,25 @@ Monitoria de matemática do pré-cálculo ao fim da graduação: cálculo, álge
 - **MAT-M23-A168** · Divisão de polinômios e Briot-Ruffini · 22 min · leitura: Iezzi, G. Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), Atual, capítulo sobre divisão de polinômios (método da chave, teorema do resto e Briot-Ruffini).
 - **MAT-M23-A169** · Equações algébricas e relações de Girard · 24 min · leitura: Iezzi, G. Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), Atual, capítulo sobre equações polinomiais (teorema fundamental, raízes e relações de Girard).
 - **MAT-M23-A170** · Potências e raízes de números complexos · 28 min · leitura: Iezzi et al., Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), capítulo sobre números complexos (potenciação e radiciação na forma trigonométrica).
+
+### Disciplina 24 · Medidas, figuras e espaço (6º ao 9º ano)
+
+- **MAT-M24-A171** · Unidades de medida: comprimento, massa e tempo · 20 min · leitura: Dante, Teláris Matemática 6º ano, capítulo de grandezas e medidas.
+- **MAT-M24-A172** · Figuras planas e sólidos geométricos · 20 min · leitura: Dante, Teláris Matemática 6º ano, capítulo de figuras planas e sólidos geométricos.
+- **MAT-M24-A173** · Perímetro e área: primeiras ideias · 20 min · leitura: Dante, Teláris Matemática 6º ano, capítulo de perímetro e área.
+- **MAT-M24-A174** · Simetria, translação e rotação · 22 min · leitura: Dante, Teláris Matemática 7º ano, capítulo de simetria e transformações geométricas.
+- **MAT-M24-A175** · Ângulos dos polígonos · 22 min · leitura: Dante, Teláris Matemática 7º ano, capítulo de ângulos internos e externos de polígonos.
+- **MAT-M24-A176** · Congruência de triângulos · 22 min · leitura: Dante, Teláris Matemática 8º ano, capítulo de congruência de triângulos.
+- **MAT-M24-A177** · Semelhança de triângulos e teorema de Tales · 25 min · leitura: Dante, Teláris Matemática 9º ano, capítulo de semelhança e teorema de Tales.
+- **MAT-M24-A178** · Relações métricas no triângulo retângulo · 25 min · leitura: Dante, Teláris Matemática 9º ano, capítulo de relações métricas no triângulo retângulo.
+
+### Disciplina 25 · Dados, gráficos e chance (6º ao 9º ano)
+
+- **MAT-M25-A179** · Tabelas e gráficos: ler e construir · 20 min · leitura: Dante, Teláris Matemática, 6º ano: capítulo sobre tabelas e gráficos.
+- **MAT-M25-A180** · Média, moda e mediana · 22 min · leitura: Dante, Teláris Matemática, 7º ano: capítulo sobre estatística.
+- **MAT-M25-A181** · Probabilidade: primeiras ideias · 21 min · leitura: Dante, Teláris Matemática, 7º ano: capítulo sobre probabilidade.
+- **MAT-M25-A182** · Contagem e probabilidade · 23 min · leitura: Dante, Teláris Matemática, 8º ano: capítulo sobre contagem e probabilidade.
+- **MAT-M25-A183** · Pesquisa estatística e gráficos que enganam · 24 min · leitura: Dante, Teláris Matemática, 9º ano: capítulo sobre estatística.
 
 **Livros:**
 

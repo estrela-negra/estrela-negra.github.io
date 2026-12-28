@@ -1,0 +1,970 @@
+{
+ "slug": "mecanica-dos-fluidos",
+ "aulas": [
+  {
+   "t": "Propriedades dos fluidos e viscosidade",
+   "frase": "Fluido é o que escorre sem parar quando empurrado de lado, e a viscosidade diz quão grosso ele é.",
+   "gancho": "Vire um pote de mel e um copo d'água. A água cai depressa, o mel demora. Essa diferença tem nome e número.",
+   "palavras": [
+    [
+     "fluido",
+     "material que se deforma continuamente sob força de lado"
+    ],
+    [
+     "massa específica",
+     "quanta massa cabe em cada metro cúbico"
+    ],
+    [
+     "viscosidade",
+     "resistência do fluido a escorrer e a deslizar em camadas"
+    ],
+    [
+     "tensão de cisalhamento",
+     "força de raspão dividida pela área"
+    ],
+    [
+     "tensão superficial",
+     "efeito que faz a superfície do líquido agir como película"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Empurre um livro de leve: ele resiste e fica parado. Sopre uma poça: ela anda enquanto você sopra. Um material que escorre sob qualquer força de raspão é um <b>fluido</b>. Líquidos e gases entram nesse grupo. Em vez de seguir cada molécula, tratamos o fluido como uma massa lisa, o <b>meio contínuo</b>, porque há moléculas demais num milímetro cúbico.",
+     "ex": [
+      "Um cubinho de ar de \\(1\\,\\mathrm{mm^3}\\) tem cerca de \\(2{,}5 \\times 10^{16}\\) moléculas.",
+      "Com tanta gente, a média fica estável.",
+      "Por isso faz sentido falar em densidade e pressão num ponto."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Sólido",
+       "deforma um pouco e para"
+      ],
+      "b": [
+       "Fluido",
+       "continua se deformando"
+      ]
+     }
+    },
+    {
+     "s": "Um litro de mercúrio pesa muito mais que um litro de água: a <b>massa específica</b> dele é maior. A água quase não encolhe quando apertada, por isso a tratamos como <b>incompressível</b>. O gás encolhe bastante. Mesmo assim, ar lento se comporta quase como incompressível. Se a pressão cai demais, o líquido ferve frio e surgem bolhas: <b>cavitação</b>.",
+     "ex": [
+      "\\(2\\,\\mathrm{m^3}\\) de um líquido pesam \\(3000\\,\\mathrm{kg}\\): \\(\\rho = 3000/2 = 1500\\,\\mathrm{kg/m^3}\\).",
+      "Densidade relativa: \\(1{,}5\\), comparando com a água, \\(1000\\).",
+      "Ele afunda em água, pois é mais denso."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "ar",
+        1.2
+       ],
+       [
+        "água",
+        998
+       ],
+       [
+        "mercúrio",
+        13550
+       ]
+      ],
+      "un": "kg/m³"
+     }
+    },
+    {
+     "s": "Deslize um baralho: cada carta arrasta um pouco a de baixo. Num fluido entre duas placas, a camada colada na parada não se move e a colada na móvel vai junto. A força necessária cresce com a velocidade e a <b>viscosidade</b> \\(\\mu\\). Dividindo \\(\\mu\\) pela massa específica, temos a viscosidade cinemática \\(\\nu\\).",
+     "ex": [
+      "Placa sobre óleo com \\(\\mu = 2\\), velocidade \\(1{,}5\\,\\mathrm{m/s}\\) e folga \\(0{,}01\\,\\mathrm{m}\\).",
+      "Tensão: \\(\\tau = 2 \\times 1{,}5/0{,}01 = 300\\,\\mathrm{Pa}\\).",
+      "Numa placa de \\(0{,}5\\,\\mathrm{m^2}\\), força de \\(150\\,\\mathrm{N}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\tau = \\mu \\frac{du}{dy}",
+      "leg": [
+       "τ: tensão de cisalhamento",
+       "μ: viscosidade dinâmica",
+       "du/dy: quanto a velocidade muda na espessura"
+      ]
+     }
+    },
+    {
+     "s": "Ketchup parece preso no vidro, mas escorre quando você agita: ele afina quando cisalhado. Pasta de dente só anda depois de um aperto mínimo. São fluidos <b>não newtonianos</b>. Já a superfície da água age como uma película esticada: é a <b>tensão superficial</b>. Ela deixa insetos apoiados e faz a água subir em tubos finos.",
+     "ex": [
+      "Um tubo fino faz a água subir cerca de \\(3\\,\\mathrm{cm}\\) com raio de \\(0{,}5\\,\\mathrm{mm}\\).",
+      "A altura é inversamente proporcional ao raio.",
+      "Com raio dobrado, sobe cerca de metade: \\(1{,}5\\,\\mathrm{cm}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Newtoniano",
+       "viscosidade fixa: água e ar"
+      ],
+      "b": [
+       "Não newtoniano",
+       "viscosidade muda ou só escoa acima de um limite"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Fluido escorre enquanto houver força de lado.",
+    "Encostado na parede, o fluido tem a velocidade dela.",
+    "Viscosidade cinemática é a dinâmica dividida pela massa específica.",
+    "Líquido quente afina; gás quente fica mais viscoso."
+   ]
+  },
+  {
+   "t": "Estática dos fluidos e forças em superfícies",
+   "frase": "Num fluido parado, a pressão cresce com a profundidade, e isso explica forças em barragens e o empuxo.",
+   "gancho": "Mergulhe no fundo da piscina e sinta o ouvido apertar. Quanto mais fundo, mais água em cima de você.",
+   "palavras": [
+    [
+     "pressão",
+     "força que empurra cada pedaço de área, sempre de frente"
+    ],
+    [
+     "manométrica",
+     "pressão medida acima da pressão atmosférica"
+    ],
+    [
+     "centro de pressão",
+     "ponto onde a força total age numa parede"
+    ],
+    [
+     "empuxo",
+     "força para cima igual ao peso do fluido deslocado"
+    ],
+    [
+     "manômetro",
+     "tubo com líquido que mede diferença de pressão"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Cada camada de água segura o peso das de cima. Assim, quanto mais fundo, maior a pressão. Ela é a mesma em todas as direções e igual em pontos na mesma altura. Um cano fino de dez metros aperta o fundo como um lago de dez metros. Um aperto num líquido fechado se espalha inteiro: é o macaco hidráulico.",
+     "ex": [
+      "Com \\(g = 10\\), a \\(2\\,\\mathrm{m}\\): \\(\\rho g h = 1000 \\times 10 \\times 2 = 20\\,000\\,\\mathrm{Pa}\\).",
+      "Somando a atmosfera de \\(100\\,000\\): \\(120\\,000\\,\\mathrm{Pa}\\).",
+      "Macaco: \\(100\\,\\mathrm{N}\\) em \\(0{,}01\\,\\mathrm{m^2}\\) viram \\(5000\\,\\mathrm{N}\\) em \\(0{,}5\\,\\mathrm{m^2}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        20
+       ],
+       [
+        3,
+        30
+       ]
+      ],
+      "x": "profundidade (m)",
+      "y": "ρgh (kPa)"
+     }
+    },
+    {
+     "s": "O medidor de pneu conta só o que passa do ar lá fora: pressão <b>manométrica</b>. Somando a atmosfera, vem a <b>absoluta</b>. Num tubo em U com líquido, o desnível revela a diferença de pressão. Comece num ponto conhecido, some ao descer, subtraia ao subir. No ar, a pressão também cai com a altura, cada vez mais devagar.",
+     "ex": [
+      "Pneu com \\(200\\,\\mathrm{kPa}\\) manométricos e atmosfera de \\(101\\): absoluta \\(301\\,\\mathrm{kPa}\\).",
+      "Descer \\(0{,}5\\,\\mathrm{m}\\) em água soma \\(1000 \\times 10 \\times 0{,}5 = 5000\\,\\mathrm{Pa}\\).",
+      "Subir a mesma altura subtrai igual."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Parta de pressão conhecida",
+       "Some ao descer",
+       "Subtraia ao subir",
+       "Iguale no mesmo líquido"
+      ]
+     }
+    },
+    {
+     "s": "Numa parede submersa, a pressão é maior embaixo. Somando todos os empurrões, a força é a pressão no meio geométrico da placa, o <b>centroide</b>, vezes a área. Mas o ponto onde ela age fica mais abaixo, porque a parte funda pesa mais na conta. Esse é o <b>centro de pressão</b>.",
+     "ex": [
+      "Comporta vertical de \\(2\\,\\mathrm{m}\\) de altura e \\(1\\,\\mathrm{m}\\) de largura, topo na superfície.",
+      "Força: \\(1000 \\times 10 \\times 1 \\times 2 = 20\\,000\\,\\mathrm{N}\\).",
+      "Age a \\(2/3\\) da altura: cerca de \\(1{,}33\\,\\mathrm{m}\\) de profundidade."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "F = \\rho g h_c A",
+      "leg": [
+       "h_c: profundidade do centroide",
+       "A: área",
+       "ρ g: peso específico do líquido"
+      ]
+     }
+    },
+    {
+     "s": "Segure uma bola embaixo d'água: ela quer subir. A pressão embaixo é maior que em cima, e sobra uma força para cima, o <b>empuxo</b>. Ele é igual ao peso da água que a bola empurrou para o lado. Para um navio não virar, o empuxo precisa endireitá-lo quando ele inclina.",
+     "ex": [
+      "Um bloco com \\(900\\,\\mathrm{kg/m^3}\\) flutua em água de \\(1000\\).",
+      "Fração submersa: \\(900/1000 = 90\\%\\).",
+      "Sobram apenas \\(10\\%\\) para fora, como num iceberg."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Flutua",
+       "empuxo iguala o peso com parte fora d'água"
+      ],
+      "b": [
+       "Afunda",
+       "peso maior que o empuxo máximo"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A pressão cresce com a profundidade, não com a forma do recipiente.",
+    "A força na placa é a pressão no centro vezes a área.",
+    "Ela age abaixo do centro da placa.",
+    "O empuxo é o peso do fluido deslocado."
+   ]
+  },
+  {
+   "t": "Cinemática e equação da continuidade",
+   "frase": "Como a massa não some, a água acelera onde o caminho aperta.",
+   "gancho": "Aperte a ponta da mangueira com o dedo e a água vai longe. Sem nenhuma bomba nova.",
+   "palavras": [
+    [
+     "vazão",
+     "volume de fluido que passa por segundo"
+    ],
+    [
+     "linha de corrente",
+     "curva que mostra a direção da velocidade em cada ponto"
+    ],
+    [
+     "permanente",
+     "cada ponto fixo mantém sempre a mesma velocidade"
+    ],
+    [
+     "euleriano",
+     "observar pontos fixos e anotar o que passa"
+    ],
+    [
+     "divergência",
+     "mede se o fluido está se expandindo num ponto"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Você pode seguir um barquinho no rio ou ficar numa ponte vendo o que passa. A primeira visão é a <b>lagrangiana</b>; a segunda, a <b>euleriana</b>, usada em fluidos. Mesmo que na ponte nada mude com o tempo, o barquinho pode acelerar ao passar por um trecho estreito. Além de andar, um pedaço de fluido pode girar e se deformar.",
+     "ex": [
+      "Num bocal, a velocidade num ponto fixo é sempre a mesma.",
+      "Uma gota entra a \\(2\\,\\mathrm{m/s}\\) e sai a \\(8\\,\\mathrm{m/s}\\).",
+      "Ela acelerou, mesmo com o escoamento permanente."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Lagrangiana",
+       "segue cada partícula"
+      ],
+      "b": [
+       "Euleriana",
+       "observa pontos fixos"
+      ]
+     }
+    },
+    {
+     "s": "Desenhe setas de velocidade e una-as por curvas que as tocam de lado: são as <b>linhas de corrente</b>. Nenhum fluido as cruza. O rastro de uma partícula é a <b>trajetória</b>. A fumaça que sai de um mesmo ponto forma a <b>linha de emissão</b>. Quando nada muda no tempo, as três coincidem.",
+     "ex": [
+      "Uma chaminé solta fumaça num vento que muda de direção.",
+      "A linha de fumaça mostra onde estão partículas que saíram em momentos diferentes.",
+      "Nenhuma delas percorreu exatamente aquela curva."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Curva",
+       "O que mostra"
+      ],
+      "lin": [
+       [
+        "corrente",
+        "direção agora"
+       ],
+       [
+        "trajetória",
+        "caminho de uma partícula"
+       ],
+       [
+        "emissão",
+        "quem passou pelo mesmo ponto"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Numa esteira sem acúmulo, sai o mesmo que entra. Com água, o volume por segundo, a <b>vazão</b>, se conserva: área vezes velocidade. Área menor exige velocidade maior. Como a área depende do diâmetro ao quadrado, apertar o diâmetro faz um efeito grande. Se o campo de velocidade cria ou destrói volume, não serve para líquido.",
+     "ex": [
+      "Cano de área \\(0{,}02\\,\\mathrm{m^2}\\) com água a \\(3\\,\\mathrm{m/s}\\): \\(Q = 0{,}06\\,\\mathrm{m^3/s}\\).",
+      "O diâmetro cai de \\(20\\) para \\(10\\,\\mathrm{cm}\\).",
+      "A velocidade multiplica por \\(4\\): de \\(2\\) iria a \\(8\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "A_1 V_1 = A_2 V_2",
+      "leg": [
+       "A: área da seção",
+       "V: velocidade média",
+       "vale para líquido, sem acúmulo"
+      ]
+     }
+    },
+    {
+     "s": "Num tanque, se entra mais do que sai, o nível sobe: a diferença fica guardada. No corpo, o sangue passa devagar nos capilares, apesar de cada um ser finíssimo. O motivo é que são bilhões lado a lado, e a soma das áreas é enorme. Essa lentidão dá tempo para a troca de oxigênio.",
+     "ex": [
+      "Questão: num tanque entram \\(5\\,\\mathrm{L/s}\\) e saem \\(3\\,\\mathrm{L/s}\\).",
+      "Sobram \\(2\\,\\mathrm{L}\\) a cada segundo.",
+      "Em \\(10\\,\\mathrm{s}\\), o tanque ganha \\(20\\,\\mathrm{L}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "aorta",
+        17
+       ],
+       [
+        "capilar",
+        0.1
+       ]
+      ],
+      "un": "cm/s"
+     }
+    }
+   ],
+   "resumo": [
+    "Acompanhar partículas e observar pontos fixos são visões diferentes.",
+    "Permanente não quer dizer sem aceleração.",
+    "Área vezes velocidade se conserva num líquido.",
+    "Metade do diâmetro dá quatro vezes a velocidade."
+   ]
+  },
+  {
+   "t": "Bernoulli e aplicações (Venturi, Pitot)",
+   "frase": "Bernoulli troca pressão, velocidade e altura ao longo do escoamento, quando não há atrito nem bombas.",
+   "gancho": "A cortina do box, o telhado arrancado no vendaval, o velocímetro do avião: tudo envolve a troca entre pressão e velocidade.",
+   "palavras": [
+    [
+     "pressão estática",
+     "a pressão do próprio fluido, medida sem freá-lo"
+    ],
+    [
+     "pressão dinâmica",
+     "parcela ligada à velocidade do fluido"
+    ],
+    [
+     "estagnação",
+     "ponto onde o fluido é trazido ao repouso"
+    ],
+    [
+     "carga",
+     "energia por peso, escrita como altura em metros"
+    ],
+    [
+     "cavitação",
+     "bolhas de vapor quando a pressão cai demais"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa montanha-russa sem atrito, altura vira velocidade. No fluido há três moedas: pressão, velocidade e altura. Ao longo de uma linha de corrente, a soma fica constante: é a <b>equação de Bernoulli</b>. Ela vem da segunda lei de Newton. Só vale em condições limpas: sem atrito, sem bomba e com escoamento estável.",
+     "ex": [
+      "Água horizontal passa de \\(1\\,\\mathrm{m/s}\\) para \\(4\\,\\mathrm{m/s}\\).",
+      "Queda de pressão: \\(\\frac{1}{2} \\cdot 1000 \\cdot (4^2 - 1^2) = 7500\\,\\mathrm{Pa}\\).",
+      "A altura não mudou, então só há essa troca."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "p + \\frac{1}{2}\\rho V^2 + \\rho g z = cte",
+      "leg": [
+       "p: pressão estática",
+       "ρV²/2: pressão dinâmica",
+       "ρgz: parcela da altura"
+      ]
+     }
+    },
+    {
+     "s": "Dividindo tudo pelo peso específico, cada parcela vira uma altura, a <b>carga</b>. Uma é quanto o líquido subiria num tubinho; outra, quanto um jato subiria. A soma é a carga total. Onde o caminho aperta, o fluido corre e a pressão cai. Cuidado: a asa não funciona por caminho mais longo por cima.",
+     "ex": [
+      "Jato vertical a \\(10\\,\\mathrm{m/s}\\), com \\(g = 10\\).",
+      "Carga cinética: \\(10^2/(2 \\times 10) = 5\\,\\mathrm{m}\\).",
+      "Sem atrito, o jato subiria até \\(5\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Carga de pressão",
+       "Carga de velocidade",
+       "Cota",
+       "Some a carga total"
+      ]
+     }
+    },
+    {
+     "s": "Para medir vazão, o <b>Venturi</b> aperta o cano: a velocidade sobe e a pressão cai, e a queda revela a vazão. A placa com furo faz o mesmo, mais barata, mas desperdiça energia. O <b>tubo de Pitot</b> aponta contra o fluxo e freia o fluido. Comparando com a pressão lateral, acha a velocidade.",
+     "ex": [
+      "No ar, o Pitot lê uma diferença de \\(600\\,\\mathrm{Pa}\\), com \\(\\rho = 1{,}2\\).",
+      "\\(V = \\sqrt{2 \\times 600/1{,}2}\\).",
+      "Isso dá cerca de \\(31{,}6\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Venturi",
+       "perde pouca energia, custa mais"
+      ],
+      "b": [
+       "Placa de orifício",
+       "barata, perde mais pressão"
+      ]
+     }
+    },
+    {
+     "s": "Fure um tanque: a água sai como se tivesse caído da altura da superfície até o furo. Essa é a <b>fórmula de Torricelli</b>. O sifão usa isso para passar por cima de uma borda sem bomba. No topo dele, a pressão fica baixa; se baixar demais, o líquido ferve e a coluna se rompe.",
+     "ex": [
+      "Questão: furo \\(5\\,\\mathrm{m}\\) abaixo da superfície, \\(g = 10\\). Qual a velocidade?",
+      "\\(V = \\sqrt{2 \\times 10 \\times 5} = \\sqrt{100}\\).",
+      "\\(V = 10\\,\\mathrm{m/s}\\), sem contar a contração do jato."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Escolha dois pontos",
+       "Superfície: velocidade quase zero",
+       "Saída: pressão atmosférica",
+       "Isole a velocidade"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Onde a velocidade sobe, a pressão ou a altura cai.",
+    "Bernoulli exige permanente, sem atrito, sem bombas, líquido incompressível.",
+    "Pitot mede velocidade; Venturi mede vazão.",
+    "Saída de tanque: velocidade é raiz de 2gh."
+   ]
+  },
+  {
+   "t": "Quantidade de movimento em volumes de controle",
+   "frase": "Somando a quantidade de movimento que entra e sai de uma região, você acha as forças do escoamento.",
+   "gancho": "Um jato de mangueira empurra um balde para longe. Dá para calcular essa força sem saber cada detalhe da água.",
+   "palavras": [
+    [
+     "volume de controle",
+     "região escolhida do espaço por onde o fluido passa"
+    ],
+    [
+     "quantidade de movimento",
+     "massa vezes velocidade, com direção"
+    ],
+    [
+     "fluxo",
+     "quanto de algo atravessa a superfície a cada segundo"
+    ],
+    [
+     "empuxo",
+     "força que o motor gera ao jogar massa para trás"
+    ],
+    [
+     "torque",
+     "efeito de giro de uma força em torno de um eixo"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "As leis de Newton falam de um pedaço fixo de matéria, mas na engenharia olhamos um trecho de cano. A ponte é o <b>teorema de transporte de Reynolds</b>. É como contar pessoas numa loja: a mudança é o que se acumula dentro mais o que sai pela porta. Serve para massa, movimento e energia.",
+     "ex": [
+      "Numa loja entram \\(5\\) pessoas e saem \\(3\\) por minuto.",
+      "Dentro, o número cresce \\(2\\) por minuto.",
+      "Parado o acúmulo, o que entra é igual ao que sai: regime permanente."
+     ],
+     "v": {
+      "tipo": "balanca",
+      "esq": "mudança do sistema",
+      "dir": "acúmulo dentro + saída líquida",
+      "leg": "o teorema de transporte"
+     }
+    },
+    {
+     "s": "Uma bola que quica troca a direção e empurra a parede. Com um jato é parecido. A soma das forças é a <b>quantidade de movimento</b> que sai por segundo menos a que entra. Velocidade tem direção, então faça a conta em cada eixo. Não esqueça a pressão empurrando nas entradas e saídas, além do peso e das paredes.",
+     "ex": [
+      "Entram \\(2\\,\\mathrm{kg/s}\\) a \\(4\\,\\mathrm{m/s}\\) e saem a \\(10\\,\\mathrm{m/s}\\), na mesma direção.",
+      "Força sobre o fluido: \\(2 \\times (10 - 4) = 12\\,\\mathrm{N}\\).",
+      "A peça recebe \\(12\\,\\mathrm{N}\\) no sentido oposto."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\sum F = \\sum \\dot m V_{sai} - \\sum \\dot m V_{entra}",
+      "leg": [
+       "ṁ: kg por segundo",
+       "V: velocidade com sinal",
+       "vale em regime permanente"
+      ]
+     }
+    },
+    {
+     "s": "Jato contra uma parede: ele se abre para os lados e perde toda a velocidade para frente. Essa perda vira força. Se uma concha faz o jato voltar, a força dobra, e assim funciona a turbina <b>Pelton</b>. Numa curva de cano pressurizado, a pressão costuma fazer a maior parte do esforço, por isso há blocos de concreto.",
+     "ex": [
+      "Jato de \\(2\\,\\mathrm{kg/s}\\) a \\(10\\,\\mathrm{m/s}\\) bate numa placa fixa: \\(F = 20\\,\\mathrm{N}\\).",
+      "Numa concha que o devolve: \\(\\dot m V(1 - \\cos 180^\\circ) = 40\\,\\mathrm{N}\\).",
+      "O dobro, sem perda de velocidade."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "placa plana",
+        "direita",
+        2
+       ],
+       [
+        "concha que devolve",
+        "direita",
+        4
+       ]
+      ],
+      "leg": "força sobre a peça: 20 N e 40 N"
+     }
+    },
+    {
+     "s": "Solte um balão cheio e ele dispara: joga ar para trás e ganha empurrão para frente. Motores a jato fazem isso, acelerando o ar. Foguetes levam tudo o que vão jogar. Quando o escoamento gira, a conta usa o braço até o eixo, como no regador giratório, e projeta bombas e turbinas.",
+     "ex": [
+      "Questão: um motor admite \\(100\\,\\mathrm{kg/s}\\) a \\(200\\,\\mathrm{m/s}\\) e solta a \\(300\\,\\mathrm{m/s}\\).",
+      "Pressão de saída igual à ambiente.",
+      "Empuxo: \\(100 \\times (300 - 200) = 10\\,000\\,\\mathrm{N}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Motor a jato",
+       "pega ar de fora e o acelera"
+      ],
+      "b": [
+       "Foguete",
+       "leva todo o material que expele"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A força é o que sai menos o que entra de quantidade de movimento.",
+    "É um vetor: trabalhe cada eixo separado.",
+    "Não esqueça as forças de pressão nas seções.",
+    "A força sobre a peça é oposta à sobre o fluido."
+   ]
+  },
+  {
+   "t": "Análise dimensional e semelhança (Reynolds, Buckingham Π)",
+   "frase": "Agrupando variáveis sem unidade, poucos ensaios num modelo pequeno preveem o objeto grande.",
+   "gancho": "Antes de construir um avião, testa-se uma miniatura num túnel de vento. Mas o resultado da miniatura precisa ser traduzido.",
+   "palavras": [
+    [
+     "adimensional",
+     "número sem unidade, obtido dividindo grandezas compatíveis"
+    ],
+    [
+     "Reynolds",
+     "compara a inércia do fluido com o atrito viscoso"
+    ],
+    [
+     "Froude",
+     "compara a velocidade com os efeitos da gravidade"
+    ],
+    [
+     "semelhança",
+     "condições para o modelo imitar o objeto real"
+    ],
+    [
+     "coeficiente de arrasto",
+     "força de resistência em forma sem unidade"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Não se soma metro com segundo. Toda equação da física precisa ter as mesmas unidades dos dois lados. Isso serve para conferir contas e também para juntar variáveis. Em vez de testar diâmetro, velocidade, densidade e viscosidade um a um, combinamos tudo em grupos <b>adimensionais</b>. Vários experimentos viram uma única curva.",
+     "ex": [
+      "Quatro variáveis com \\(10\\) valores cada: \\(10^4 = 10\\,000\\) ensaios.",
+      "Com um grupo só variando, cerca de \\(10\\) ensaios.",
+      "A curva vale para qualquer fluido com o mesmo número."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "sem agrupar",
+        10000
+       ],
+       [
+        "agrupando",
+        10
+       ]
+      ],
+      "un": "ensaios"
+     }
+    },
+    {
+     "s": "O <b>teorema Pi</b> diz quantos grupos existem: número de variáveis menos número de dimensões básicas, como massa, comprimento e tempo. Escolha três variáveis para repetir e junte cada outra a elas, ajustando expoentes até sumirem as unidades. A matemática não dá a curva; o experimento dá.",
+     "ex": [
+      "Arrasto numa esfera: \\(F, D, V, \\rho, \\mu\\), então \\(n = 5\\).",
+      "Dimensões: massa, comprimento, tempo, \\(k = 3\\).",
+      "Grupos: \\(5 - 3 = 2\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Liste as variáveis",
+       "Escreva as dimensões",
+       "Escolha as repetidas",
+       "Monte os grupos",
+       "Confira"
+      ]
+     }
+    },
+    {
+     "s": "Cada número clássico compara dois efeitos, como uma disputa. <b>Reynolds</b> baixo: o atrito vence, como mel escorrendo. Reynolds alto: a inércia vence e surge turbulência. <b>Froude</b> pesa a gravidade, nas ondas. <b>Mach</b> compara com o som. Weber compara com a tensão superficial.",
+     "ex": [
+      "Água a \\(1\\,\\mathrm{m/s}\\) num cano de \\(0{,}1\\,\\mathrm{m}\\), com \\(\\nu = 10^{-6}\\).",
+      "\\(Re = 1 \\times 0{,}1/10^{-6} = 100\\,000\\).",
+      "É alto: espere escoamento turbulento."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Número",
+       "Compara inércia com"
+      ],
+      "lin": [
+       [
+        "Reynolds",
+        "viscosidade"
+       ],
+       [
+        "Froude",
+        "gravidade"
+       ],
+       [
+        "Weber",
+        "tensão superficial"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Uma miniatura só ensina se tiver a mesma forma e os mesmos números adimensionais importantes. Num navio pequeno, não dá para acertar Reynolds e Froude ao mesmo tempo. Então iguala-se Froude e corrige-se o atrito por cálculo. Em modelos muito rasos, surgem efeitos que o objeto real não tem.",
+     "ex": [
+      "Questão: modelo de navio \\(16\\) vezes menor, mesmo Froude. Que velocidade usar?",
+      "Froude usa \\(\\sqrt{L}\\): a velocidade divide por \\(\\sqrt{16} = 4\\).",
+      "Se o navio faz \\(2\\,\\mathrm{m/s}\\), o modelo faz \\(0{,}5\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Iguala Froude",
+       "acerta as ondas"
+      ],
+      "b": [
+       "Iguala Reynolds",
+       "pediria velocidade altíssima no modelo"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Toda equação correta tem as mesmas unidades dos dois lados.",
+    "Número de grupos é variáveis menos dimensões.",
+    "Reynolds compara inércia e viscosidade.",
+    "Modelo e real precisam ter os mesmos grupos importantes."
+   ]
+  },
+  {
+   "t": "Escoamento em tubos, perda de carga e diagrama de Moody",
+   "frase": "O atrito nos tubos gasta energia, e Darcy-Weisbach diz quanto, dependendo do regime do escoamento.",
+   "gancho": "Chuveiro fraco e bomba gastando energia têm a mesma causa: a água perde força pelo caminho. Dá para calcular.",
+   "palavras": [
+    [
+     "laminar",
+     "escoamento em camadas lisas, sem mistura"
+    ],
+    [
+     "turbulento",
+     "escoamento com redemoinhos e flutuações"
+    ],
+    [
+     "perda de carga",
+     "energia gasta no atrito, expressa em metros de coluna"
+    ],
+    [
+     "fator de atrito",
+     "número que mede quanto o tubo resiste"
+    ],
+    [
+     "rugosidade relativa",
+     "tamanho das irregularidades da parede dividido pelo diâmetro"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Abra pouco a torneira: o filete é liso como vidro. Abra mais: ele fica turvo e bagunçado. O primeiro é <b>laminar</b>, o segundo <b>turbulento</b>. O número de Reynolds decide. Logo na entrada do tubo o escoamento ainda se ajusta; depois de um certo comprimento o perfil para de mudar.",
+     "ex": [
+      "Água a \\(1\\,\\mathrm{m/s}\\) num cano de \\(1\\,\\mathrm{cm}\\), com \\(\\nu = 10^{-6}\\).",
+      "\\(Re = 1 \\times 0{,}01/10^{-6} = 10\\,000\\).",
+      "Passa de \\(4000\\): turbulento."
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 0,
+      "ate": 6000,
+      "passo": 1000,
+      "marcas": [
+       [
+        2300,
+        "fim do laminar"
+       ],
+       [
+        4000,
+        "turbulento"
+       ]
+      ],
+      "leg": "número de Reynolds"
+     }
+    },
+    {
+     "s": "No escoamento calmo, a parede segura a água e o centro corre mais, num perfil em <b>parábola</b>. A velocidade máxima é o dobro da média. A vazão depende do raio à quarta potência: apertar um pouco o tubo exige muito mais pressão. Por isso pequenas obstruções em artérias pesam tanto.",
+     "ex": [
+      "Laminar com \\(Re = 1600\\).",
+      "Fator de atrito: \\(f = 64/1600 = 0{,}04\\).",
+      "A rugosidade da parede não entra na conta."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "f = \\frac{64}{Re}",
+      "leg": [
+       "f: fator de atrito de Darcy",
+       "Re: número de Reynolds",
+       "só no laminar"
+      ]
+     }
+    },
+    {
+     "s": "No turbulento não há fórmula exata: os valores vêm de experimentos. A perda cresce com o comprimento, encurta com o diâmetro maior e cresce com o quadrado da velocidade. O fator \\(f\\) sai do <b>diagrama de Moody</b>, lendo Reynolds e rugosidade. A equação de <b>Colebrook</b> o descreve e se resolve por tentativas.",
+     "ex": [
+      "\\(f = 0{,}02\\), tubo de \\(100\\,\\mathrm{m}\\) e \\(0{,}1\\,\\mathrm{m}\\) de diâmetro, \\(V = 2\\,\\mathrm{m/s}\\), \\(g = 10\\).",
+      "\\(h_f = 0{,}02 \\times (100/0{,}1) \\times (2^2/20)\\).",
+      "Perda de \\(4\\,\\mathrm{m}\\) de coluna de água."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "h_f = f \\frac{L}{D}\\frac{V^2}{2g}",
+      "leg": [
+       "L: comprimento",
+       "D: diâmetro",
+       "V: velocidade média",
+       "f: fator de atrito"
+      ]
+     }
+    },
+    {
+     "s": "Cada curva, válvula ou saída faz redemoinho e gasta energia: são as <b>perdas localizadas</b>. Some tudo na equação da energia, junto com bombas. Na prova, veja o que falta: perda, vazão ou diâmetro. Quando falta vazão ou diâmetro, chute \\(f\\) e corrija. Tubo fino é barato na compra e caro na conta de luz.",
+     "ex": [
+      "Questão: um cotovelo com \\(K = 0{,}9\\) e \\(V = 2\\,\\mathrm{m/s}\\), \\(g = 10\\).",
+      "\\(h_m = 0{,}9 \\times 2^2/20\\).",
+      "\\(h_m = 0{,}18\\,\\mathrm{m}\\) de coluna de água."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "entrada viva",
+        0.5
+       ],
+       [
+        "cotovelo",
+        0.9
+       ],
+       [
+        "saída",
+        1.0
+       ],
+       [
+        "gaveta",
+        0.2
+       ]
+      ],
+      "un": "K"
+     }
+    }
+   ],
+   "resumo": [
+    "Laminar abaixo de Reynolds 2300; turbulento acima de cerca de 4000.",
+    "No laminar, fator de atrito é 64 dividido por Reynolds.",
+    "A perda cresce com o comprimento e com o quadrado da velocidade.",
+    "Curvas e válvulas também gastam energia."
+   ]
+  },
+  {
+   "t": "Camada limite, arrasto e sustentação",
+   "frase": "Perto da parede surge uma camada fina onde o atrito manda, e ela decide arrasto e sustentação.",
+   "gancho": "A bola de golfe tem covinhas e voa mais longe. O motivo está numa camada de ar finíssima colada nela.",
+   "palavras": [
+    [
+     "camada limite",
+     "região junto à parede onde a velocidade vai de zero ao valor externo"
+    ],
+    [
+     "separação",
+     "quando essa camada descola da superfície"
+    ],
+    [
+     "esteira",
+     "região bagunçada e de baixa pressão atrás do corpo"
+    ],
+    [
+     "arrasto",
+     "força que resiste ao movimento, na direção do escoamento"
+    ],
+    [
+     "sustentação",
+     "força perpendicular ao escoamento, que segura o avião"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Sopre sobre uma mesa: bem colado nela, o ar fica parado. Um pouco acima, já corre. Essa faixa de transição é a <b>camada limite</b>. Prandtl percebeu que o atrito importa quase só ali. Fora dela, pode-se ignorá-lo. Ela engrossa conforme você avança pela placa.",
+     "ex": [
+      "No modelo laminar, \\(\\delta/x = 5/\\sqrt{Re_x}\\).",
+      "Com \\(Re_x = 10\\,000\\): \\(\\delta/x = 5/100 = 0{,}05\\).",
+      "A \\(1\\,\\mathrm{m}\\) da borda, a camada teria \\(5\\,\\mathrm{cm}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Dentro da camada",
+       "atrito importante"
+      ],
+      "b": [
+       "Fora da camada",
+       "atrito quase sem efeito"
+      ]
+     }
+    },
+    {
+     "s": "No começo da placa a camada é lisa. Mais adiante ela vira turbulenta, mais grossa, e arrasta mais, porque os redemoinhos trazem ar rápido para junto da parede. Por isso planadores são muito lisos: querem manter a camada calma o máximo possível. Um inseto esmagado na frente da asa já a perturba.",
+     "ex": [
+      "A transição costuma ocorrer perto de \\(Re_x = 500\\,000\\).",
+      "Com \\(Re_L = 10^7\\), o atrito turbulento é cerca de \\(7\\) vezes o laminar.",
+      "Manter a camada lisa economiza combustível."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Camada",
+       "Espessura",
+       "Atrito"
+      ],
+      "lin": [
+       [
+        "laminar",
+        "fina",
+        "menor"
+       ],
+       [
+        "turbulenta",
+        "grossa",
+        "maior"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Num corpo arredondado, o ar acelera na frente e precisa frear atrás. Atrás a pressão sobe, e o ar lento perto da parede não vence: ele <b>descola</b>. Fica uma <b>esteira</b> de baixa pressão que puxa o corpo para trás. Covinhas deixam a camada turbulenta, que descola mais tarde e encolhe a esteira.",
+     "ex": [
+      "Carro com \\(C_D = 0{,}3\\), área \\(2\\,\\mathrm{m^2}\\), ar \\(1{,}2\\), a \\(30\\,\\mathrm{m/s}\\).",
+      "\\(F = 0{,}3 \\times \\frac{1}{2} \\times 1{,}2 \\times 30^2 \\times 2\\).",
+      "Força de arrasto: \\(324\\,\\mathrm{N}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "placa",
+        2.0
+       ],
+       [
+        "cilindro",
+        1.2
+       ],
+       [
+        "esfera",
+        0.47
+       ],
+       [
+        "carro",
+        0.3
+       ]
+      ],
+      "un": "Cd"
+     }
+    },
+    {
+     "s": "Ponha a mão para fora do carro e incline um pouco: ela sobe. A asa empurra o ar para baixo e o ar a empurra para cima. Inclinada demais, o ar descola e ela perde apoio: <b>estol</b>. Nas pontas, o ar contorna de baixo para cima e forma redemoinhos, que custam arrasto extra.",
+     "ex": [
+      "Questão: \\(C_L = 0{,}5\\), área \\(1\\,\\mathrm{m^2}\\), ar \\(1{,}2\\), \\(V = 20\\,\\mathrm{m/s}\\).",
+      "\\(F_L = 0{,}5 \\times \\frac{1}{2} \\times 1{,}2 \\times 20^2 \\times 1\\).",
+      "\\(F_L = 120\\,\\mathrm{N}\\)."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "sustentação",
+        "cima",
+        4
+       ],
+       [
+        "peso",
+        "baixo",
+        4
+       ],
+       [
+        "empuxo",
+        "direita",
+        2
+       ],
+       [
+        "arrasto",
+        "esquerda",
+        2
+       ]
+      ],
+      "leg": "voo nivelado: forças se equilibram"
+     }
+    }
+   ],
+   "resumo": [
+    "O atrito importa numa camada fina junto à parede.",
+    "Camada que descola cria esteira e muito arrasto.",
+    "Arrasto cresce com o quadrado da velocidade.",
+    "Asa em ângulo demais perde sustentação: é o estol."
+   ]
+  }
+ ]
+}

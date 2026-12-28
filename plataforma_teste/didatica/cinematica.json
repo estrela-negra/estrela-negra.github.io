@@ -1,0 +1,1521 @@
+{
+ "slug": "cinematica",
+ "aulas": [
+  {
+   "t": "Posição, deslocamento e velocidade média",
+   "frase": "Posição diz onde você está, deslocamento diz quanto mudou e velocidade média diz em que ritmo.",
+   "gancho": "O aplicativo de corrida mostra onde você começou, onde parou e o seu ritmo. Você vai entender como ele faz essas contas.",
+   "palavras": [
+    [
+     "referencial",
+     "o lugar, com um relógio, de onde se observa o movimento"
+    ],
+    [
+     "posição",
+     "o ponto da trajetória onde o corpo está, como o marco de uma estrada"
+    ],
+    [
+     "deslocamento",
+     "posição final menos posição inicial, com sinal"
+    ],
+    [
+     "distância percorrida",
+     "soma de todos os trechos andados, nunca negativa"
+    ],
+    [
+     "velocidade média",
+     "deslocamento total dividido pelo tempo total"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Num trem, a garrafa no seu colo parece quieta. Quem está na estação a vê passar depressa. Os dois têm razão, porque cada um olha de um lugar. Esse lugar, com um relógio, é o <b>referencial</b>. Há movimento quando a posição muda em relação a ele. Até o desenho do caminho, a <b>trajetória</b>, depende de quem observa.",
+     "ex": [
+      "Você e um amigo estão sentados no mesmo ônibus.",
+      "A distância entre vocês não muda: um está em repouso em relação ao outro.",
+      "Em relação ao poste da rua, os dois estão em movimento."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Referencial: ônibus",
+       "o passageiro está em repouso"
+      ],
+      "b": [
+       "Referencial: calçada",
+       "o passageiro está em movimento"
+      ]
+     }
+    },
+    {
+     "s": "Numa estrada, o marco de quilômetro é o seu endereço: é a <b>posição</b>. O <b>deslocamento</b> compara apenas o último endereço com o primeiro. Se você voltou, ele pode ficar negativo ou até zero. Já a <b>distância percorrida</b> é o que o contador do carro soma: cada trecho entra, indo ou voltando.",
+     "ex": [
+      "Do km 50 ao km 200: \\(\\Delta s = 200 - 50 = +150\\,\\mathrm{km}\\).",
+      "Depois volta ao km 120: \\(\\Delta s\\) desse trecho \\(= 120 - 200 = -80\\,\\mathrm{km}\\).",
+      "Distância percorrida no total: \\(150 + 80 = 230\\,\\mathrm{km}\\)."
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 0,
+      "ate": 250,
+      "passo": 50,
+      "marcas": [
+       [
+        50,
+        "saída"
+       ],
+       [
+        200,
+        "retorno"
+       ],
+       [
+        120,
+        "chegada"
+       ]
+      ],
+      "leg": "posição em km"
+     }
+    },
+    {
+     "s": "Se você fez 150 km em duas horas e meia, é como se tivesse andado 60 km em cada hora. Essa é a <b>velocidade média</b>. Ela não conta o que o velocímetro marcou a cada instante, que é a <b>velocidade instantânea</b>. No Sistema Internacional usamos m/s. Como 1 h tem 3600 s e 1 km tem 1000 m, divida km/h por 3,6.",
+     "ex": [
+      "150 km em 2,5 h: \\(v_m = 150/2{,}5 = 60\\,\\mathrm{km/h}\\).",
+      "Uma moto a 90 km/h: \\(90/3{,}6 = 25\\,\\mathrm{m/s}\\).",
+      "Em 4 s ela anda \\(25 \\times 4 = 100\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "v_m = \\frac{\\Delta s}{\\Delta t}",
+      "leg": [
+       "v_m: velocidade média",
+       "Δs: deslocamento",
+       "Δt: tempo total"
+      ]
+     }
+    },
+    {
+     "s": "Metade do caminho devagar e metade depressa não dá a média das duas velocidades. No trecho lento você passa mais tempo, então ele pesa mais. O jeito seguro é calcular o tempo de cada parte, somar e dividir o caminho total pelo tempo total. A média simples só vale quando os <b>tempos</b> dos trechos são iguais.",
+     "ex": [
+      "60 km a 30 km/h levam 2 h; mais 60 km a 60 km/h levam 1 h.",
+      "Total: \\(v_m = 120/3 = 40\\,\\mathrm{km/h}\\).",
+      "Se fosse 1 h em cada velocidade: \\(v_m = (30+60)/2 = 45\\,\\mathrm{km/h}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "trecho",
+       "distância",
+       "velocidade",
+       "tempo"
+      ],
+      "lin": [
+       [
+        "1º",
+        "60 km",
+        "30 km/h",
+        "2 h"
+       ],
+       [
+        "2º",
+        "60 km",
+        "60 km/h",
+        "1 h"
+       ],
+       [
+        "total",
+        "120 km",
+        "40 km/h",
+        "3 h"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "A questão costuma contar uma viagem com parada, ida e volta ou um radar. Antes de calcular, anote o deslocamento total e o tempo total, paradas incluídas. Confira as unidades: metro com segundo, quilômetro com hora. Se houver ida e volta, leia com cuidado se pedem deslocamento ou distância percorrida.",
+     "ex": [
+      "Questão: um radar vê um carro percorrer 30 m em 2 s. Qual a velocidade em km/h?",
+      "Primeiro em m/s: \\(30/2 = 15\\,\\mathrm{m/s}\\).",
+      "Depois converta: \\(15 \\times 3{,}6 = 54\\,\\mathrm{km/h}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Anote distância e tempo",
+       "Inclua as paradas",
+       "Iguale as unidades",
+       "Divida"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "O movimento depende do referencial.",
+    "Deslocamento é fim menos começo.",
+    "Velocidade média usa o tempo total.",
+    "De km/h para m/s, divida por 3,6."
+   ]
+  },
+  {
+   "t": "Movimento uniforme",
+   "frase": "No movimento uniforme a velocidade é constante, então dá para prever a posição em qualquer instante.",
+   "gancho": "Você combina de encontrar alguém no meio do caminho. Sabendo a velocidade de cada um, dá para prever a hora e o lugar.",
+   "palavras": [
+    [
+     "movimento uniforme",
+     "movimento com velocidade constante"
+    ],
+    [
+     "função horária",
+     "fórmula que dá a posição em cada instante"
+    ],
+    [
+     "progressivo",
+     "movimento no sentido em que as posições crescem"
+    ],
+    [
+     "velocidade relativa",
+     "rapidez com que a distância entre dois corpos muda"
+    ],
+    [
+     "corpo extenso",
+     "corpo cujo tamanho importa no problema, como um trem"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma esteira de bagagens leva a mala sempre no mesmo ritmo. Em cada segundo ela avança o mesmo pedaço. Isso é <b>movimento uniforme</b>. Se a posição aumenta, chamamos de <b>progressivo</b>. Se diminui, é <b>retrógrado</b>. O sinal da velocidade indica só o sentido, não se o corpo é rápido ou lento.",
+     "ex": [
+      "Posições nos segundos 0, 1, 2 e 3: 5 m, 9 m, 13 m e 17 m.",
+      "A cada segundo somam-se 4 m: a velocidade é constante, \\(4\\,\\mathrm{m/s}\\).",
+      "Como a posição cresce, o movimento é progressivo."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        5
+       ],
+       [
+        1,
+        9
+       ],
+       [
+        2,
+        13
+       ],
+       [
+        3,
+        17
+       ]
+      ],
+      "x": "t (s)",
+      "y": "s (m)"
+     }
+    },
+    {
+     "s": "Para saber onde alguém está, você precisa de duas coisas: onde ele estava no começo e quanto andou depois. Como a velocidade não muda, o quanto andou é velocidade vezes tempo. Somando os dois, temos a <b>função horária</b> \\(s = s_0 + v\\,t\\). Com dois momentos conhecidos, você descobre a velocidade e monta a fórmula.",
+     "ex": [
+      "Um carrinho está em 10 m no início e, aos 4 s, em 70 m.",
+      "Velocidade: \\((70 - 10)/4 = 15\\,\\mathrm{m/s}\\), logo \\(s = 10 + 15t\\).",
+      "Outro, com \\(s = 40 - 8t\\), passa pela origem quando \\(t = 5\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "s = s_0 + v\\,t",
+      "leg": [
+       "s: posição no instante t",
+       "s₀: posição inicial",
+       "v: velocidade"
+      ]
+     }
+    },
+    {
+     "s": "Duas pessoas num corredor se encontram quando estão no mesmo ponto na mesma hora. Então escreva a posição de cada uma, com a mesma origem, e iguale. Outro jeito é olhar só a distância entre elas. Vindo de frente, as velocidades se somam. No mesmo sentido, se subtraem.",
+     "ex": [
+      "A sai de 0 a 15 m/s; B sai de 100 m, vindo de frente a 10 m/s.",
+      "\\(15t = 100 - 10t\\), então \\(25t = 100\\) e \\(t = 4\\,\\mathrm{s}\\).",
+      "Lugar do encontro: \\(15 \\times 4 = 60\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        15
+       ],
+       [
+        2,
+        30
+       ],
+       [
+        3,
+        45
+       ],
+       [
+        4,
+        60
+       ]
+      ],
+      "x": "t (s)",
+      "y": "s de A (m)"
+     }
+    },
+    {
+     "s": "Um trem comprido só termina de passar por um túnel quando o último vagão sai. Acompanhe um ponto, a frente do trem. Ela precisa andar o comprimento do túnel e mais o comprimento do próprio trem. O tamanho do trem só pode ser ignorado quando é pequeno comparado ao caminho.",
+     "ex": [
+      "Trem de 100 m, ponte de 200 m, velocidade 15 m/s.",
+      "Caminho da frente do trem: \\(100 + 200 = 300\\,\\mathrm{m}\\).",
+      "Tempo: \\(300/15 = 20\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "trem",
+        100
+       ],
+       [
+        "ponte",
+        200
+       ],
+       [
+        "percurso",
+        300
+       ]
+      ],
+      "un": "m"
+     }
+    },
+    {
+     "s": "Desenhe a estrada antes de escrever qualquer equação. Marque a origem, o sentido positivo e onde cada móvel está no começo. Depois veja o que se pede: instante, lugar ou tempo de travessia. No gráfico da posição, a inclinação da reta é a velocidade, e o cruzamento de duas retas é o encontro.",
+     "ex": [
+      "Questão: um ciclista a 12 m/s está 50 m atrás de outro a 7 m/s. Quando o alcança?",
+      "Mesmo sentido: \\(v_{rel} = 12 - 7 = 5\\,\\mathrm{m/s}\\).",
+      "Tempo: \\(50/5 = 10\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Desenhe a estrada",
+       "Escolha a origem",
+       "Escreva as posições",
+       "Iguale e resolva"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "No movimento uniforme, a velocidade não muda.",
+    "A função horária é \\(s = s_0 + vt\\).",
+    "No encontro, as posições são iguais.",
+    "Na travessia, some o comprimento do trem."
+   ]
+  },
+  {
+   "t": "Movimento uniformemente variado",
+   "frase": "No movimento uniformemente variado, a velocidade ganha ou perde a mesma quantidade em cada segundo.",
+   "gancho": "Quando o carro arranca no sinal ou a bicicleta freia na descida, a velocidade muda. Dá para calcular quanto espaço isso exige.",
+   "palavras": [
+    [
+     "aceleração",
+     "quanto a velocidade muda a cada segundo, em m/s²"
+    ],
+    [
+     "movimento acelerado",
+     "a rapidez aumenta: velocidade e aceleração com mesmo sinal"
+    ],
+    [
+     "movimento retardado",
+     "a rapidez diminui: velocidade e aceleração com sinais opostos"
+    ],
+    [
+     "Torricelli",
+     "equação que liga velocidades e distância sem usar o tempo"
+    ],
+    [
+     "tempo de reação",
+     "intervalo entre ver o perigo e começar a frear"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Pense no velocímetro subindo num ritmo certo: a cada segundo, o mesmo tanto a mais. Esse ritmo é a <b>aceleração</b>. Se ela não muda, o movimento é uniformemente variado. Quando velocidade e aceleração apontam para o mesmo lado, o corpo fica mais rápido. Quando apontam para lados opostos, ele freia.",
+     "ex": [
+      "Uma moto passa de 8 m/s para 20 m/s em 4 s.",
+      "Aceleração: \\(a = (20 - 8)/4 = 3\\,\\mathrm{m/s^2}\\).",
+      "Ou seja, ganha 3 m/s a cada segundo: 8, 11, 14, 17, 20."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        8
+       ],
+       [
+        1,
+        11
+       ],
+       [
+        2,
+        14
+       ],
+       [
+        3,
+        17
+       ],
+       [
+        4,
+        20
+       ]
+      ],
+      "x": "t (s)",
+      "y": "v (m/s)"
+     }
+    },
+    {
+     "s": "A velocidade é a inicial mais o que ela ganhou: \\(v = v_0 + a\\,t\\). A posição cresce cada vez mais depressa, porque o corpo anda mais a cada segundo. Por isso aparece o termo com \\(t^2\\). Cuidado: o número que multiplica \\(t^2\\) é <b>metade</b> da aceleração, e não a aceleração inteira.",
+     "ex": [
+      "Parte de \\(s_0 = 0\\) com \\(v_0 = 6\\,\\mathrm{m/s}\\) e \\(a = 2\\,\\mathrm{m/s^2}\\).",
+      "Após 5 s: \\(v = 6 + 2 \\times 5 = 16\\,\\mathrm{m/s}\\).",
+      "Após 4 s: \\(s = 6 \\times 4 + 2 \\times 4^2/2 = 40\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "s = s_0 + v_0 t + \\frac{a t^2}{2}",
+      "leg": [
+       "s₀: posição inicial",
+       "v₀: velocidade inicial",
+       "a: aceleração"
+      ]
+     }
+    },
+    {
+     "s": "Às vezes o problema não fala em tempo: só diz a velocidade e pergunta a distância. Para isso existe a equação de <b>Torricelli</b>, \\(v^2 = v_0^2 + 2a\\,\\Delta s\\). Ela mostra algo importante. A distância de freada depende da velocidade ao quadrado. Com o dobro da velocidade, são necessários quatro vezes mais metros.",
+     "ex": [
+      "Bicicleta a 12 m/s freia com \\(a = -4\\,\\mathrm{m/s^2}\\) até parar.",
+      "\\(0 = 12^2 - 2 \\times 4 \\times \\Delta s\\), então \\(\\Delta s = 144/8 = 18\\,\\mathrm{m}\\).",
+      "Tempo: \\(0 = 12 - 4t\\), logo \\(t = 3\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        12
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "x": "t (s)",
+      "y": "v (m/s)"
+     }
+    },
+    {
+     "s": "Ao ver um obstáculo, o pé não chega ao freio na hora. Nesse <b>tempo de reação</b>, o carro segue com a mesma velocidade. Depois começa a frear. A distância total é a soma dos dois trechos. Se um corpo para e volta, calcule cada parte separada, porque a velocidade troca de sinal.",
+     "ex": [
+      "Carro a 15 m/s, reação de 1 s: anda \\(15 \\times 1 = 15\\,\\mathrm{m}\\).",
+      "Freando a \\(5\\,\\mathrm{m/s^2}\\): \\(15^2/(2 \\times 5) = 22{,}5\\,\\mathrm{m}\\).",
+      "Distância de parada: \\(15 + 22{,}5 = 37{,}5\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "reação",
+        15
+       ],
+       [
+        "freada",
+        22.5
+       ],
+       [
+        "total",
+        37.5
+       ]
+      ],
+      "un": "m"
+     }
+    },
+    {
+     "s": "Faça uma lista dos dados: velocidade inicial, velocidade final, aceleração, tempo e distância. Coloque sinal em cada um. Veja qual grandeza não aparece nem é pedida. A equação certa é a que não usa essa grandeza. Se há freada, a aceleração entra negativa. Se há km/h, converta antes.",
+     "ex": [
+      "Questão: um carro a 20 m/s acelera até 50 m/s em 5 s. Qual a aceleração?",
+      "Não há distância no problema: use \\(v = v_0 + at\\).",
+      "\\(50 = 20 + 5a\\), então \\(a = 6\\,\\mathrm{m/s^2}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "não aparece",
+       "use"
+      ],
+      "lin": [
+       [
+        "distância",
+        "v = v₀ + at"
+       ],
+       [
+        "tempo",
+        "Torricelli"
+       ],
+       [
+        "velocidade final",
+        "s = s₀ + v₀t + at²/2"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Aceleração é a mudança de velocidade por segundo.",
+    "Sem o tempo, use Torricelli.",
+    "O número junto de \\(t^2\\) é metade da aceleração.",
+    "Parada é reação mais freada."
+   ]
+  },
+  {
+   "t": "Gráficos do movimento",
+   "frase": "Num gráfico de movimento, a inclinação e a área contam o que aconteceu com o corpo.",
+   "gancho": "Seu relógio ou celular desenha linhas do seu treino. Sabendo ler, você descobre quando parou, voltou ou apertou o passo.",
+   "palavras": [
+    [
+     "inclinação",
+     "quanto a linha sobe ou desce para cada unidade de tempo"
+    ],
+    [
+     "área",
+     "a região entre a linha e o eixo do tempo"
+    ],
+    [
+     "parábola",
+     "a curva do gráfico da posição quando há aceleração constante"
+    ],
+    [
+     "reta tangente",
+     "reta que acompanha a curva em um único ponto"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Imagine a linha como um diário de viagem. Cada ponto diz onde o corpo estava em um instante. Linha deitada quer dizer parado. Linha subindo quer dizer que a posição aumenta. A <b>inclinação</b> é a velocidade: quanto mais em pé, mais rápido. Numa curva, vale a inclinação da reta que encosta naquele ponto.",
+     "ex": [
+      "A linha passa por \\((0, 20)\\) e \\((5, 50)\\).",
+      "Velocidade: \\((50 - 20)/5 = 6\\,\\mathrm{m/s}\\).",
+      "Depois fica em 50 m: inclinação zero, o corpo parou."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        20
+       ],
+       [
+        5,
+        50
+       ],
+       [
+        8,
+        50
+       ],
+       [
+        10,
+        30
+       ]
+      ],
+      "x": "t (s)",
+      "y": "s (m)"
+     }
+    },
+    {
+     "s": "Agora a altura da linha é a velocidade. Se ela sobe ou desce, há aceleração, e a inclinação diz quanto. A <b>área</b> embaixo da linha é o deslocamento, porque multiplica velocidade por tempo. Basta pensar em retângulos e triângulos. Abaixo do eixo, o corpo está voltando e a área entra negativa.",
+     "ex": [
+      "De 0 a 5 s a velocidade sobe de 0 a 8 m/s: área \\(= 5 \\times 8/2 = 20\\,\\mathrm{m}\\).",
+      "De 5 a 8 s fica em 8 m/s: área \\(= 3 \\times 8 = 24\\,\\mathrm{m}\\).",
+      "Total \\(44\\,\\mathrm{m}\\) em 8 s: \\(v_m = 5{,}5\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        8,
+        8
+       ]
+      ],
+      "x": "t (s)",
+      "y": "v (m/s)"
+     }
+    },
+    {
+     "s": "Existe um terceiro gráfico, o da aceleração. Quando ela é constante, a linha fica deitada. A área embaixo diz quanto a velocidade mudou. Os três gráficos contam a mesma história. Da posição você tira a velocidade. Da velocidade, a aceleração e o deslocamento. Da aceleração, a mudança de velocidade.",
+     "ex": [
+      "Aceleração de \\(3\\,\\mathrm{m/s^2}\\) durante 4 s.",
+      "Área: \\(3 \\times 4 = 12\\), então a velocidade aumenta \\(12\\,\\mathrm{m/s}\\).",
+      "Se começou em 2 m/s, termina em \\(14\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "gráfico",
+       "inclinação",
+       "área"
+      ],
+      "lin": [
+       [
+        "posição",
+        "velocidade",
+        "não se usa"
+       ],
+       [
+        "velocidade",
+        "aceleração",
+        "deslocamento"
+       ],
+       [
+        "aceleração",
+        "não se usa",
+        "mudança de v"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "No gráfico da velocidade, duas linhas que se cruzam mostram só que os corpos ficaram com a mesma velocidade. Não quer dizer que se encontraram. Para o encontro, os dois precisam ter andado o mesmo tanto. Ou seja, as áreas precisam ser iguais. No cruzamento, a distância entre eles costuma ser a maior.",
+     "ex": [
+      "A segue a 6 m/s. B parte do repouso ao lado, com \\(2\\,\\mathrm{m/s^2}\\).",
+      "Velocidades iguais em \\(t = 3\\,\\mathrm{s}\\), ainda sem encontro.",
+      "Áreas iguais: \\(6t = t^2\\), logo \\(t = 6\\,\\mathrm{s}\\), a 36 m."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        6,
+        12
+       ]
+      ],
+      "x": "t (s)",
+      "y": "v de B (m/s)"
+     }
+    },
+    {
+     "s": "Antes de olhar as alternativas, leia o nome e a unidade de cada eixo. Só então decida o que a inclinação e a área significam. Divida o desenho em trechos simples. Em cada um, pergunte se o corpo está parado, indo ou voltando. No fim, some com sinal para o deslocamento.",
+     "ex": [
+      "Questão: num gráfico de velocidade, há um retângulo de 4 s com altura 9 m/s. Quanto andou?",
+      "No gráfico \\(v \\times t\\), a distância é a área.",
+      "\\(4 \\times 9 = 36\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Leia os eixos",
+       "Divida em trechos",
+       "Use inclinação ou área",
+       "Some os resultados"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Na posição por tempo, inclinação é velocidade.",
+    "Na velocidade por tempo, área é deslocamento.",
+    "Cruzar no gráfico de velocidade não é encontro.",
+    "Leia os eixos antes de calcular."
+   ]
+  },
+  {
+   "t": "Queda livre e lançamento vertical",
+   "frase": "Sem o ar, tudo cai com a mesma aceleração, cerca de 10 m/s a cada segundo.",
+   "gancho": "Você deixa a chave escapar da mão e tenta pegar no ar. Em frações de segundo ela já está bem mais rápida.",
+   "palavras": [
+    [
+     "gravidade",
+     "aceleração para baixo perto da Terra, aqui 10 m/s²"
+    ],
+    [
+     "queda livre",
+     "queda de um corpo solto, só com a gravidade agindo"
+    ],
+    [
+     "altura máxima",
+     "ponto mais alto, onde a velocidade é zero por um instante"
+    ],
+    [
+     "velocidade terminal",
+     "velocidade que para de crescer quando o ar equilibra o peso"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Solte juntas uma moeda e uma chave: elas chegam praticamente ao mesmo tempo. Sem o ar atrapalhando, a massa não muda a queda. A velocidade cresce 10 m/s a cada segundo. Essa aceleração se chama <b>gravidade</b>, \\(g\\). Ela aponta para baixo. A queda de um corpo solto do repouso é a <b>queda livre</b>.",
+     "ex": [
+      "Após 1 s de queda: \\(10\\,\\mathrm{m/s}\\).",
+      "Após 2 s: \\(10 \\times 2 = 20\\,\\mathrm{m/s}\\).",
+      "Uma pedra pesada ao lado teria os mesmos valores."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "tempo",
+       "velocidade",
+       "altura caída"
+      ],
+      "lin": [
+       [
+        "1 s",
+        "10 m/s",
+        "5 m"
+       ],
+       [
+        "2 s",
+        "20 m/s",
+        "20 m"
+       ],
+       [
+        "3 s",
+        "30 m/s",
+        "45 m"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Como o corpo fica cada vez mais rápido, ele cai mais metros a cada segundo. A altura caída cresce com o tempo ao quadrado: \\(h = g\\,t^2/2\\). Por isso, cair de uma altura quatro vezes maior leva só o dobro do tempo. Para saber quanto caiu em um segundo específico, faça uma subtração.",
+     "ex": [
+      "Em 3 s: \\(h = 5 \\times 3^2 = 45\\,\\mathrm{m}\\).",
+      "Em 2 s: \\(h = 5 \\times 2^2 = 20\\,\\mathrm{m}\\).",
+      "Só no 3º segundo: \\(45 - 20 = 25\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        20
+       ],
+       [
+        3,
+        45
+       ],
+       [
+        4,
+        80
+       ]
+      ],
+      "x": "t (s)",
+      "y": "h (m)"
+     }
+    },
+    {
+     "s": "Jogue uma bola para cima. A gravidade tira 10 m/s dela a cada segundo, até parar por um instante no alto. Depois devolve 10 m/s a cada segundo na descida. Subida e descida são espelhadas: levam o mesmo tempo. No topo a velocidade é zero, mas a aceleração continua agindo.",
+     "ex": [
+      "Lançamento a 30 m/s. Subida: \\(30/10 = 3\\,\\mathrm{s}\\).",
+      "Altura máxima: \\(30^2/(2 \\times 10) = 45\\,\\mathrm{m}\\).",
+      "Volta à mão após \\(6\\,\\mathrm{s}\\), a 30 m/s para baixo."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        30
+       ],
+       [
+        1,
+        20
+       ],
+       [
+        2,
+        10
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        -10
+       ],
+       [
+        5,
+        -20
+       ],
+       [
+        6,
+        -30
+       ]
+      ],
+      "x": "t (s)",
+      "y": "v (m/s)"
+     }
+    },
+    {
+     "s": "Ao lançar de uma sacada, o chão fica abaixo da sua mão, então sua posição é negativa se o eixo aponta para cima. A mesma equação continua valendo. Na vida real, o ar empurra contra o movimento. Ele cresce com a velocidade. Quando empata com o peso, o corpo passa a cair sem acelerar.",
+     "ex": [
+      "Pedra atirada para baixo a 5 m/s, por 2 s.",
+      "Velocidade: \\(v = 5 + 10 \\times 2 = 25\\,\\mathrm{m/s}\\).",
+      "Distância: \\(h = 5 \\times 2 + 5 \\times 2^2 = 30\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Sem ar",
+       "a velocidade cresce sempre"
+      ],
+      "b": [
+       "Com ar",
+       "chega a um limite"
+      ]
+     }
+    },
+    {
+     "s": "Desenhe uma seta para o eixo e marque a origem. Se o eixo aponta para cima, \\(g\\) entra negativo. Se aponta para baixo, entra positivo. Leia com atenção se pedem a altura total ou a de um único segundo. Em pergunta teórica, lembre: sem ar, massa diferente não muda o tempo de queda.",
+     "ex": [
+      "Questão: um objeto cai do repouso por 1,8 m. Quanto tempo leva?",
+      "\\(1{,}8 = 5t^2\\), então \\(t^2 = 0{,}36\\).",
+      "Logo \\(t = 0{,}6\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Desenhe o eixo",
+       "Marque a origem",
+       "Dê sinal a g",
+       "Escolha a equação"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Sem ar, todos os corpos caem juntos.",
+    "Na queda livre, \\(h = gt^2/2\\).",
+    "No topo, a velocidade é zero, a aceleração não.",
+    "Subir e descer levam o mesmo tempo."
+   ]
+  },
+  {
+   "t": "Lançamento oblíquo e movimento circular",
+   "frase": "Um movimento curvo pode ser separado em partes simples: a horizontal, a vertical ou o giro.",
+   "gancho": "Ao arremessar uma bolinha de papel no lixo, você escolhe força e ângulo. A bicicleta que você pedala também esconde movimentos circulares.",
+   "palavras": [
+    [
+     "independência dos movimentos",
+     "o movimento horizontal não atrapalha o vertical"
+    ],
+    [
+     "componentes",
+     "as partes horizontal e vertical de uma velocidade"
+    ],
+    [
+     "alcance",
+     "distância horizontal até o corpo voltar à altura inicial"
+    ],
+    [
+     "período",
+     "tempo de uma volta completa"
+    ],
+    [
+     "aceleração centrípeta",
+     "aceleração que aponta para o centro e faz a curva"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Deixe uma borracha cair da mesa e empurre outra no mesmo instante. As duas batem no chão juntas. Andar para o lado não muda a queda. Então um lançamento é dois movimentos ao mesmo tempo. Na horizontal, velocidade constante. Na vertical, queda livre. O desenho que resulta é uma parábola.",
+     "ex": [
+      "Uma bola sai a 6 m/s de uma prateleira a 1,8 m.",
+      "Queda: \\(1{,}8 = 5t^2\\), então \\(t = 0{,}6\\,\\mathrm{s}\\).",
+      "Avanço: \\(6 \\times 0{,}6 = 3{,}6\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "vx: constante",
+        "direita",
+        3
+       ],
+       [
+        "vy: aumenta",
+        "baixo",
+        2
+       ],
+       [
+        "velocidade total",
+        "se",
+        4
+       ]
+      ],
+      "leg": "duas velocidades ao mesmo tempo"
+     }
+    },
+    {
+     "s": "Um chute inclinado sai com velocidade em diagonal. Separe em duas setas: uma deitada, \\(v_x\\), e uma em pé, \\(v_y\\). A deitada nunca muda. A em pé diminui na subida e cresce na descida. O tempo no ar vem só da vertical. O <b>alcance</b> é a velocidade horizontal vezes esse tempo.",
+     "ex": [
+      "Lance a 40 m/s, com \\(\\operatorname{sen}\\theta = 0{,}6\\) e \\(\\cos\\theta = 0{,}8\\): \\(v_x = 32\\), \\(v_y = 24\\,\\mathrm{m/s}\\).",
+      "Tempo no ar: \\(2 \\times 24/10 = 4{,}8\\,\\mathrm{s}\\).",
+      "Alcance: \\(32 \\times 4{,}8 = 153{,}6\\,\\mathrm{m}\\); altura máxima: \\(24^2/20 = 28{,}8\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "v₀",
+        "ne",
+        4
+       ],
+       [
+        "vx = 32",
+        "direita",
+        3
+       ],
+       [
+        "vy = 24",
+        "cima",
+        2
+       ]
+      ],
+      "leg": "partes da velocidade inicial"
+     }
+    },
+    {
+     "s": "Num carrossel, a velocidade tem sempre o mesmo valor, mas muda de direção o tempo todo. Ela aponta na <b>tangente</b>, a direção que raspa o círculo. O tempo de uma volta é o período. Voltas por segundo é a frequência. Como a direção muda, há uma aceleração voltada para o centro.",
+     "ex": [
+      "Raio 0,5 m, uma volta por segundo, \\(\\pi = 3\\).",
+      "Velocidade: \\(v = 2 \\times 3 \\times 0{,}5 / 1 = 3\\,\\mathrm{m/s}\\).",
+      "Aceleração: \\(a_c = 3^2/0{,}5 = 18\\,\\mathrm{m/s^2}\\)."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "velocidade (tangente)",
+        "direita",
+        3
+       ],
+       [
+        "aceleração (ao centro)",
+        "baixo",
+        3
+       ]
+      ],
+      "leg": "no alto do carrossel"
+     }
+    },
+    {
+     "s": "Na bicicleta, a corrente passa pela engrenagem do pedal e pela da roda de trás. Cada dente anda junto com a corrente, então as bordas têm a mesma velocidade. A engrenagem menor precisa girar mais vezes. Já peças presas no mesmo eixo giram juntas, com a mesma frequência.",
+     "ex": [
+      "Coroa de 40 dentes, catraca de 20 dentes.",
+      "A cada pedalada: \\(40/20 = 2\\) voltas da catraca.",
+      "A roda está no mesmo eixo, então também dá 2 voltas."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Corrente ou correia",
+       "mesma velocidade na borda"
+      ],
+      "b": [
+       "Mesmo eixo",
+       "mesma frequência"
+      ]
+     }
+    },
+    {
+     "s": "Faça duas colunas: horizontal, sem aceleração, e vertical, com gravidade. O tempo é o único dado que passa de uma coluna para a outra. No movimento circular, pergunte o que duas peças têm de igual. Troque rotações por minuto por hertz dividindo por 60. No topo do lançamento, ainda há velocidade horizontal.",
+     "ex": [
+      "Questão: uma bola rola a 5 m/s e cai da mesa em 0,4 s. Quanto avança?",
+      "Na horizontal a velocidade não muda.",
+      "\\(x = 5 \\times 0{,}4 = 2\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "",
+       "horizontal",
+       "vertical"
+      ],
+      "lin": [
+       [
+        "aceleração",
+        "zero",
+        "g para baixo"
+       ],
+       [
+        "velocidade",
+        "constante",
+        "muda"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Horizontal e vertical não se atrapalham.",
+    "Só o tempo liga os dois movimentos.",
+    "No giro, há aceleração para o centro.",
+    "Corrente iguala bordas, eixo iguala frequências."
+   ]
+  },
+  {
+   "t": "Vetores e composição de movimentos",
+   "frase": "Vetores são setas com tamanho e rumo, e para somar movimentos você soma essas setas.",
+   "gancho": "Numa escada rolante, andar a favor ou contra muda muito o tempo. O vento faz o mesmo com um avião ou uma bola.",
+   "palavras": [
+    [
+     "escalar",
+     "grandeza que se descreve só com número e unidade"
+    ],
+    [
+     "vetor",
+     "grandeza com tamanho, direção e sentido, desenhada como seta"
+    ],
+    [
+     "resultante",
+     "a soma de dois ou mais vetores"
+    ],
+    [
+     "componentes",
+     "as duas partes perpendiculares que formam um vetor"
+    ],
+    [
+     "correnteza",
+     "movimento da água que arrasta o barco"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Dizer que um suco tem 2 litros está completo. Dizer que você andou 2 km não basta: para onde? Massa e tempo são <b>escalares</b>. Deslocamento, velocidade e força são <b>vetores</b>. Eles têm módulo, que é o tamanho, direção, que é a linha, e sentido, que é o lado para onde a seta aponta.",
+     "ex": [
+      "Ande 3 km para o norte: módulo 3 km.",
+      "Direção norte-sul, sentido norte.",
+      "Andar 3 km para o sul muda o sentido, então o vetor é outro."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Escalar",
+       "massa, tempo, temperatura"
+      ],
+      "b": [
+       "Vetor",
+       "deslocamento, velocidade, força"
+      ]
+     }
+    },
+    {
+     "s": "Para somar setas, desenhe a segunda começando na ponta da primeira. A resultante vai do começo até o final. Na mesma direção e sentido, somamos. Em sentidos opostos, subtraímos. Em ângulo reto, forma-se um triângulo, e usamos Pitágoras. Em outro ângulo, vale a lei dos cossenos.",
+     "ex": [
+      "Setas de 10 e 6 no mesmo sentido: \\(10 + 6 = 16\\).",
+      "Em sentidos opostos: \\(10 - 6 = 4\\).",
+      "Setas de 9 e 12 em ângulo reto: \\(\\sqrt{81 + 144} = 15\\)."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "12",
+        "direita",
+        4
+       ],
+       [
+        "9",
+        "cima",
+        3
+       ],
+       [
+        "resultante 15",
+        "ne",
+        4
+       ]
+      ],
+      "leg": "soma em ângulo reto"
+     }
+    },
+    {
+     "s": "Uma seta inclinada pode virar duas: uma deitada e uma em pé, como andar de lado e depois subir. São as <b>componentes</b>. A vizinha do ângulo usa cosseno. A oposta usa seno. Depois some todas as deitadas e todas as em pé, com sinal. Por fim, junte as duas somas com Pitágoras.",
+     "ex": [
+      "Vetor 10 a \\(37^\\circ\\), com \\(\\cos = 0{,}8\\) e \\(\\operatorname{sen} = 0{,}6\\).",
+      "Deitada: \\(10 \\times 0{,}8 = 8\\).",
+      "Em pé: \\(10 \\times 0{,}6 = 6\\)."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "10",
+        "ne",
+        4
+       ],
+       [
+        "8",
+        "direita",
+        3
+       ],
+       [
+        "6",
+        "cima",
+        2
+       ]
+      ],
+      "leg": "o vetor e suas partes"
+     }
+    },
+    {
+     "s": "Um barco é empurrado pelo motor e pela água ao mesmo tempo. Cada movimento acontece sem atrapalhar o outro. Para atravessar apontando reto para a outra margem, só o motor conta no tempo. A <b>correnteza</b> apenas leva o barco para o lado. Para chegar bem em frente, é preciso apontar um pouco contra ela.",
+     "ex": [
+      "Rio de 60 m, barco a 3 m/s apontado reto, correnteza de 2 m/s.",
+      "Tempo: \\(60/3 = 20\\,\\mathrm{s}\\).",
+      "Arrastado: \\(2 \\times 20 = 40\\,\\mathrm{m}\\) rio abaixo."
+     ],
+     "v": {
+      "tipo": "setas",
+      "itens": [
+       [
+        "motor",
+        "cima",
+        3
+       ],
+       [
+        "correnteza",
+        "direita",
+        2
+       ],
+       [
+        "resultado",
+        "ne",
+        4
+       ]
+      ],
+      "leg": "velocidades do barco vistas da margem"
+     }
+    },
+    {
+     "s": "Desenhe as setas e escreva em relação a quê cada velocidade é medida: água, margem, carro. Depois veja o caso: mesmo sentido, opostas ou em ângulo reto. A resultante de duas setas nunca passa da soma nem fica abaixo da diferença. Isso já elimina alternativas.",
+     "ex": [
+      "Questão: barco a 5 m/s quer cruzar 60 m em linha reta, com correnteza de 3 m/s.",
+      "Velocidade útil: \\(\\sqrt{5^2 - 3^2} = 4\\,\\mathrm{m/s}\\).",
+      "Tempo: \\(60/4 = 15\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Desenhe as setas",
+       "Diga o referencial",
+       "Some as setas",
+       "Confira a faixa"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Vetor tem módulo, direção e sentido.",
+    "Em ângulo reto, use Pitágoras.",
+    "Correnteza arrasta, mas não muda o tempo reto.",
+    "Diga sempre em relação a quê se mede."
+   ]
+  },
+  {
+   "t": "Movimento circular uniforme e transmissão de movimento",
+   "frase": "No movimento circular uniforme, voltas iguais se repetem, e peças ligadas dividem velocidade ou frequência.",
+   "gancho": "A máquina de lavar anuncia rotações por minuto e a bicicleta tem marchas. As duas coisas saem das mesmas ideias de giro.",
+   "palavras": [
+    [
+     "período",
+     "tempo de uma volta, em segundos"
+    ],
+    [
+     "frequência",
+     "voltas por segundo, em hertz (Hz)"
+    ],
+    [
+     "velocidade angular",
+     "ângulo girado por segundo, em rad/s"
+    ],
+    [
+     "radiano",
+     "medida de ângulo: comprimento do arco dividido pelo raio"
+    ],
+    [
+     "transmissão",
+     "passagem do giro de uma peça para outra"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "O tambor de uma lavadora repete a mesma volta sem parar. Você pode perguntar quanto tempo dura uma volta: é o <b>período</b>. Ou quantas voltas cabem em um segundo: é a <b>frequência</b>. Uma é o inverso da outra. Muitas máquinas usam rotações por minuto. Para hertz, divida por 60.",
+     "ex": [
+      "Um tambor gira a 600 rpm.",
+      "Frequência: \\(600/60 = 10\\,\\mathrm{Hz}\\).",
+      "Período: \\(1/10 = 0{,}1\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "f = \\frac{1}{T}",
+      "leg": [
+       "f: frequência (Hz)",
+       "T: período (s)"
+      ]
+     }
+    },
+    {
+     "s": "Numa roda, um ponto perto do centro e outro na borda completam a volta juntos. O ângulo por segundo é igual: é a <b>velocidade angular</b>, \\(\\omega\\). Mas o ponto da borda faz um caminho maior, então anda mais depressa. A velocidade linear é \\(\\omega\\) vezes o raio. Uma volta inteira mede \\(2\\pi\\) radianos.",
+     "ex": [
+      "Roda a 5 Hz, \\(\\pi = 3\\): \\(\\omega = 2 \\times 3 \\times 5 = 30\\,\\mathrm{rad/s}\\).",
+      "A 0,2 m do eixo: \\(v = 30 \\times 0{,}2 = 6\\,\\mathrm{m/s}\\).",
+      "A 0,4 m, o dobro do raio: \\(12\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "v = \\omega R",
+      "leg": [
+       "v: velocidade linear (m/s)",
+       "ω: velocidade angular (rad/s)",
+       "R: raio (m)"
+      ]
+     }
+    },
+    {
+     "s": "Quem gira muda de direção o tempo todo, e isso exige aceleração para o centro. Ela vale \\(v^2/R\\) ou \\(\\omega^2 R\\). Use a primeira quando a velocidade da borda é igual, e a segunda quando o giro é igual. O ângulo também tem função horária: ângulo inicial mais \\(\\omega\\) vezes o tempo.",
+     "ex": [
+      "Com \\(R = 0{,}2\\,\\mathrm{m}\\) e \\(\\omega = 30\\,\\mathrm{rad/s}\\): \\(a_c = 30^2 \\times 0{,}2 = 180\\,\\mathrm{m/s^2}\\).",
+      "Conferindo com \\(v = 6\\): \\(6^2/0{,}2 = 180\\).",
+      "Com \\(\\omega = \\pi/3\\) rad/s, o período é \\(2\\pi/\\omega = 6\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Mesma velocidade v",
+       "raio maior, aceleração menor"
+      ],
+      "b": [
+       "Mesma velocidade angular",
+       "raio maior, aceleração maior"
+      ]
+     }
+    },
+    {
+     "s": "Numa pista redonda, o corredor rápido vai abrindo vantagem sobre o lento. Eles voltam a ficar lado a lado quando essa vantagem é de uma volta inteira. Se correm em sentidos opostos, o encontro vem antes: basta que, juntos, os dois completem uma volta.",
+     "ex": [
+      "Voltas de 30 s e 45 s, mesmo sentido: \\(1/t = 1/30 - 1/45 = 1/90\\).",
+      "Reencontro em \\(90\\,\\mathrm{s}\\): um deu 3 voltas e o outro, 2.",
+      "Sentidos opostos: \\(1/t = 1/30 + 1/45\\), logo \\(t = 18\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "rápido",
+        3
+       ],
+       [
+        "lento",
+        2
+       ]
+      ],
+      "un": "voltas em 90 s"
+     }
+    },
+    {
+     "s": "Para passar o giro adiante, há três ligações. Com correia ou corrente, as bordas andam com a mesma velocidade. Com engrenagens encostadas também, mas o sentido se inverte. No mesmo eixo, as peças dão voltas juntas. Em engrenagens, o número de dentes faz o papel do raio.",
+     "ex": [
+      "Engrenagem A: 40 dentes a 2 Hz. Engrenagem B: 10 dentes.",
+      "Dentes que passam são iguais: \\(2 \\times 40 = f_B \\times 10\\).",
+      "\\(f_B = 8\\,\\mathrm{Hz}\\), girando no sentido contrário."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "ligação",
+       "igual",
+       "sentido"
+      ],
+      "lin": [
+       [
+        "correia",
+        "velocidade v",
+        "mesmo"
+       ],
+       [
+        "engrenagens",
+        "velocidade v",
+        "contrário"
+       ],
+       [
+        "mesmo eixo",
+        "frequência",
+        "mesmo"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Antes da conta, escreva ao lado de cada par de peças o que é igual. Depois ajuste as unidades: rpm para hertz, centímetros para metros, diâmetro para raio. Em perguntas de comparação, use proporção. Se uma polia tem um quarto do raio da outra, gira quatro vezes mais rápido.",
+     "ex": [
+      "Questão: polia de raio 40 cm, a 2 Hz, move por correia outra de 10 cm. Qual a frequência?",
+      "Correia: \\(f_A R_A = f_B R_B\\).",
+      "\\(2 \\times 40 = f_B \\times 10\\), então \\(f_B = 8\\,\\mathrm{Hz}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Veja o que é igual",
+       "Ajuste as unidades",
+       "Monte a proporção",
+       "Confira o sentido"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Frequência é o inverso do período.",
+    "Velocidade linear é \\(\\omega\\) vezes o raio.",
+    "Correia iguala bordas, eixo iguala giro.",
+    "Na pista, reencontro é uma volta de vantagem."
+   ]
+  },
+  {
+   "t": "Movimento relativo, encontro e ultrapassagem",
+   "frase": "Em encontros e ultrapassagens, olhe quanto um móvel ganha do outro a cada segundo.",
+   "gancho": "Na estrada, ultrapassar um caminhão parece demorar, mas cruzar com um carro é num piscar. A velocidade relativa explica.",
+   "palavras": [
+    [
+     "velocidade relativa",
+     "velocidade de um corpo vista por quem está no outro"
+    ],
+    [
+     "ultrapassagem",
+     "passagem de um móvel por outro que vai no mesmo sentido"
+    ],
+    [
+     "função horária",
+     "fórmula que dá a posição em cada instante"
+    ],
+    [
+     "discriminante",
+     "parte da equação do 2º grau que diz se há solução"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Quando dois carros andam lado a lado com a mesma velocidade, um parece parado para o outro. Um carro de frente passa num instante. O que importa é o movimento de um <b>em relação ao outro</b>. Imagine que você está sentado em um deles. Ele fica parado, e só o outro se mexe.",
+     "ex": [
+      "Você a 20 m/s; um carro ao lado, também a 20 m/s: relativa \\(0\\).",
+      "Carro de frente a 10 m/s: relativa \\(20 + 10 = 30\\,\\mathrm{m/s}\\).",
+      "Carro à frente a 12 m/s: você ganha \\(20 - 12 = 8\\,\\mathrm{m}\\) por segundo."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Mesmo sentido",
+       "as velocidades se subtraem"
+      ],
+      "b": [
+       "Sentidos opostos",
+       "as velocidades se somam"
+      ]
+     }
+    },
+    {
+     "s": "Dê sinal às velocidades: positivo para um lado, negativo para o outro. A relativa é uma menos a outra. Com ela, o tempo para tirar uma distância é distância dividida por velocidade relativa. Para saber o lugar do encontro na estrada, volte à velocidade medida no chão.",
+     "ex": [
+      "Um carro a 20 m/s está 240 m atrás de outro a 12 m/s.",
+      "Relativa: \\(8\\,\\mathrm{m/s}\\); tempo: \\(240/8 = 30\\,\\mathrm{s}\\).",
+      "Lugar: o de trás andou \\(20 \\times 30 = 600\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "t = \\frac{d}{v_{rel}}",
+      "leg": [
+       "t: tempo até o encontro",
+       "d: distância a tirar",
+       "v_rel: velocidade relativa"
+      ]
+     }
+    },
+    {
+     "s": "Com trens e caminhões, o tamanho entra na conta. Acompanhe a frente do veículo e veja quanto ela precisa avançar. Para passar por um poste, o próprio comprimento. Para atravessar uma ponte, a soma dos comprimentos. Para ficar inteiro dentro de um túnel, a diferença entre o túnel e o trem.",
+     "ex": [
+      "Trem de 150 m, túnel de 450 m, a 20 m/s.",
+      "Atravessar: \\((450 + 150)/20 = 30\\,\\mathrm{s}\\).",
+      "Inteiro dentro: \\((450 - 150)/20 = 15\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "situação",
+       "quanto avançar"
+      ],
+      "lin": [
+       [
+        "passar por um poste",
+        "comprimento do trem"
+       ],
+       [
+        "atravessar ponte",
+        "trem + ponte"
+       ],
+       [
+        "inteiro no túnel",
+        "túnel - trem"
+       ],
+       [
+        "cruzar outro trem",
+        "soma dos trens"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Outro jeito é escrever onde cada um está em cada instante. Use a mesma origem e o mesmo sentido para os dois. Encontro é posição igual. Quem sai depois andou menos tempo, então use \\(t - t_0\\). Uma certa distância entre eles pode acontecer duas vezes: antes e depois do cruzamento.",
+     "ex": [
+      "\\(s_A = 4t\\) e \\(s_B = 60 - 2t\\): encontro em \\(6t = 60\\), \\(t = 10\\,\\mathrm{s}\\).",
+      "A 18 m de distância, antes: \\(60 - 6t = 18\\), \\(t = 7\\,\\mathrm{s}\\).",
+      "Depois do encontro: \\(60 - 6t = -18\\), \\(t = 13\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        60
+       ],
+       [
+        5,
+        30
+       ],
+       [
+        7,
+        18
+       ],
+       [
+        10,
+        0
+       ]
+      ],
+      "x": "t (s)",
+      "y": "distância (m)"
+     }
+    },
+    {
+     "s": "Se um dos móveis acelera, a posição dele tem \\(t^2\\), e a igualdade vira equação do 2º grau. Duas respostas positivas são dois encontros. Se não houver solução, um nunca alcança o outro. Nesse caso, a menor distância acontece quando as duas velocidades ficam iguais.",
+     "ex": [
+      "A segue a 6 m/s. B está 8 m à frente, parte do repouso com \\(2\\,\\mathrm{m/s^2}\\).",
+      "\\(6t = 8 + t^2\\), ou \\(t^2 - 6t + 8 = 0\\).",
+      "Raízes \\(2\\,\\mathrm{s}\\) e \\(4\\,\\mathrm{s}\\): A passa B e depois é alcançado."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        8
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        -1
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        5,
+        3
+       ]
+      ],
+      "x": "t (s)",
+      "y": "B à frente de A (m)"
+     }
+    },
+    {
+     "s": "Antes de calcular, escreva uma frase: quem precisa ganhar quanto, de quem, e com que velocidade relativa. Ela mostra se os comprimentos se somam e se as velocidades se subtraem. Converta km/h para m/s. Ao frear atrás de um veículo lento, o carro só precisa igualar a velocidade dele.",
+     "ex": [
+      "Questão: trens de 100 m e 140 m vêm de frente a 18 e 12 m/s. Quanto dura o cruzamento?",
+      "Avanço relativo: \\(100 + 140 = 240\\,\\mathrm{m}\\).",
+      "Tempo: \\(240/(18 + 12) = 8\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Quem ganha de quem",
+       "Quanto precisa ganhar",
+       "Ache a velocidade relativa",
+       "Divida"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Mesmo sentido subtrai, sentidos opostos somam.",
+    "Com trens, veja quais comprimentos entram.",
+    "A relativa dá o tempo, não o lugar.",
+    "Sem solução na equação, não há encontro."
+   ]
+  }
+ ]
+}

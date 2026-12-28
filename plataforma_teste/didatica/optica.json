@@ -1,0 +1,933 @@
+{
+ "slug": "optica",
+ "aulas": [
+  {
+   "t": "Natureza da luz, reflexão e espelhos planos e esféricos",
+   "frase": "Luz viaja em linha reta até encontrar algo, e nos espelhos reflete com o mesmo ângulo com que chegou.",
+   "gancho": "No retrovisor, os carros parecem menores. No espelho de maquiagem, seu rosto fica enorme. O formato do espelho explica.",
+   "palavras": [
+    [
+     "normal",
+     "linha imaginária perpendicular à superfície, no ponto onde a luz bate"
+    ],
+    [
+     "imagem virtual",
+     "imagem de onde os raios parecem vir, sem passar por lá"
+    ],
+    [
+     "imagem real",
+     "imagem onde os raios de fato se cruzam"
+    ],
+    [
+     "foco",
+     "ponto onde raios paralelos se juntam ou parecem sair"
+    ],
+    [
+     "aberração",
+     "defeito que deixa a imagem borrada ou distorcida"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa sala escura com um furo na janela, um feixe desenha uma linha reta na poeira. Por isso desenhamos a luz como <b>raios</b>. Mas ela também é uma onda eletromagnética, e sua energia chega em pacotes, os <b>fótons</b>. Para espelhos e lentes, bem maiores que a onda, os raios bastam. Entre dois pontos, a luz costuma seguir o caminho de menor tempo.",
+     "ex": [
+      "A luz anda cerca de \\(300000\\,\\mathrm{km}\\) por segundo.",
+      "A Lua fica a uns \\(384000\\,\\mathrm{km}\\).",
+      "O tempo é \\(384000/300000 = 1{,}28\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Modelo",
+       "Usado quando"
+      ],
+      "lin": [
+       [
+        "raio",
+        "objetos grandes"
+       ],
+       [
+        "onda",
+        "fendas e detalhes finos"
+       ],
+       [
+        "fóton",
+        "trocas de energia"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Jogue uma bola de sinuca na tabela: ela volta com o mesmo ângulo. A luz no espelho faz igual, medindo os ângulos a partir da <b>normal</b>, a linha perpendicular ao espelho. A imagem parece estar atrás, à mesma distância, do mesmo tamanho: é virtual. Com dois espelhos em ângulo, a luz reflete várias vezes e surgem várias imagens.",
+     "ex": [
+      "Raio faz \\(30^{\\circ}\\) com o espelho: o ângulo com a normal é \\(90 - 30 = 60^{\\circ}\\).",
+      "Ele sai a \\(60^{\\circ}\\) da normal.",
+      "Dois espelhos a \\(90^{\\circ}\\): \\(360/90 - 1 = 3\\) imagens."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Trace a normal",
+       "Meça a incidência",
+       "Copie o ângulo",
+       "Prolongue para trás"
+      ]
+     }
+    },
+    {
+     "s": "A parte de dentro de uma colher junta a luz; a de fora espalha. São os espelhos <b>côncavo</b> e <b>convexo</b>. No côncavo, raios paralelos se cruzam no <b>foco</b>, a meia distância do centro da curva. Uma equação liga distância do objeto, da imagem e do foco. Sinal negativo indica imagem virtual, e aumento negativo, imagem invertida.",
+     "ex": [
+      "Espelho côncavo com \\(f = 10\\,\\mathrm{cm}\\), objeto a 30 cm.",
+      "\\(1/p' = 1/10 - 1/30 = 2/30\\), então \\(p' = 15\\,\\mathrm{cm}\\).",
+      "\\(A = -15/30 = -0{,}5\\): invertida e com metade do tamanho."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\frac{1}{f} = \\frac{1}{p} + \\frac{1}{p'}",
+      "leg": [
+       "f: distância focal",
+       "p: do objeto ao espelho",
+       "p': da imagem ao espelho"
+      ]
+     }
+    },
+    {
+     "s": "Um espelho em forma de pedaço de esfera não é perfeito: os raios das bordas cruzam o eixo num lugar um pouco diferente dos raios do meio, e o ponto vira um borrão. É a <b>aberração esférica</b>. A forma <b>parabólica</b> resolve para luz que chega paralela ao eixo. Grandes telescópios usam espelhos, que não separam as cores como as lentes.",
+     "ex": [
+      "Espelho com raio de curvatura \\(R = 4\\,\\mathrm{m}\\).",
+      "Perto do eixo, o foco fica em \\(f = R/2 = 2\\,\\mathrm{m}\\).",
+      "Raios das bordas cruzam um pouco antes de 2 m."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Esférico",
+       "bordas focam em outro ponto"
+      ],
+      "b": [
+       "Parabólico",
+       "raios paralelos num só ponto"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Ângulos se medem a partir da normal.",
+    "Espelho plano: imagem virtual, do mesmo tamanho.",
+    "Côncavo concentra e convexo espalha a luz.",
+    "A equação de Gauss vale perto do eixo."
+   ]
+  },
+  {
+   "t": "Refração, lei de Snell, reflexão total e dispersão",
+   "frase": "Ao mudar de meio a luz muda de velocidade, e por isso se dobra, fica presa ou se separa em cores.",
+   "gancho": "O canudo no copo parece quebrado, e depois da chuva surge um arco colorido. É a mesma ideia: a luz muda de ritmo.",
+   "palavras": [
+    [
+     "refração",
+     "mudança de direção da luz ao passar de um meio para outro"
+    ],
+    [
+     "índice de refração",
+     "quantas vezes a luz é mais lenta que no vácuo"
+    ],
+    [
+     "ângulo crítico",
+     "inclinação a partir da qual a luz não consegue sair"
+    ],
+    [
+     "reflexão total",
+     "toda a luz volta para o meio de onde veio"
+    ],
+    [
+     "dispersão",
+     "separação das cores porque cada uma anda diferente"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Empurre um carrinho do piso para o tapete em diagonal: a roda que entra primeiro freia e ele vira. A luz faz o mesmo ao entrar em água ou vidro. O <b>índice de refração</b> diz quantas vezes ela fica mais lenta. A cor não muda, porque o número de ondas por segundo continua igual; o comprimento de onda encolhe.",
+     "ex": [
+      "Vidro com \\(n = 1{,}5\\).",
+      "Velocidade: \\(300000/1{,}5 = 200000\\,\\mathrm{km/s}\\).",
+      "Onda de 600 nm no vácuo vira \\(600/1{,}5 = 400\\,\\mathrm{nm}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "n_1 \\operatorname{sen}\\theta_1 = n_2 \\operatorname{sen}\\theta_2",
+      "leg": [
+       "n: índice de cada meio",
+       "θ: ângulo com a normal"
+      ]
+     }
+    },
+    {
+     "s": "Debaixo da água, olhando bem de lado para cima, a superfície vira um espelho. Ao sair para um meio de índice menor, o raio se afasta da normal. Há um ângulo em que ele já sairia rasante: o <b>ângulo crítico</b>. Passou dele, volta tudo. Assim a luz caminha dentro de fibras de vidro e leva a internet por cabos.",
+     "ex": [
+      "Vidro \\((n = 1{,}5)\\) para o ar.",
+      "Seno do ângulo crítico: \\(1/1{,}5 \\approx 0{,}667\\).",
+      "O ângulo é cerca de \\(42^{\\circ}\\); acima disso há reflexão total."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Abaixo do crítico",
+       "parte sai, parte volta"
+      ],
+      "b": [
+       "Acima do crítico",
+       "toda a luz volta"
+      ]
+     }
+    },
+    {
+     "s": "Ao pegar uma moeda no fundo da água, você erra a profundidade: ela está mais fundo do que parece. Os raios se dobram ao sair, e o cérebro os prolonga em linha reta. Uma superfície curva entre dois meios também forma imagem, e a córnea do seu olho é assim. A atmosfera também curva a luz das estrelas.",
+     "ex": [
+      "Piscina de 2 m, água com \\(n \\approx 4/3\\), olhando quase de cima.",
+      "Profundidade aparente: \\(2 \\times 1/(4/3)\\).",
+      "Parece ter \\(1{,}5\\,\\mathrm{m}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Real",
+        2
+       ],
+       [
+        "Aparente",
+        1.5
+       ]
+      ],
+      "un": "m"
+     }
+    },
+    {
+     "s": "Um cristal ao sol pinta a parede de cores. A luz branca é mistura, e o vidro freia um pouco mais o azul que o vermelho, que se desviam em ângulos diferentes. Isso é a <b>dispersão</b>. Nas gotas de chuva, a luz entra, reflete no fundo e sai, e o arco-íris aparece de costas para o Sol.",
+     "ex": [
+      "No arco-íris principal, o vermelho volta a cerca de \\(42^{\\circ}\\).",
+      "O violeta volta a cerca de \\(40^{\\circ}\\).",
+      "Diferença de \\(2^{\\circ}\\): é essa abertura que separa as cores."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Cor",
+       "Índice na água",
+       "Ângulo do arco"
+      ],
+      "lin": [
+       [
+        "vermelho",
+        "1,331",
+        "42°"
+       ],
+       [
+        "violeta",
+        "1,343",
+        "40°"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Entrando em meio mais lento, o raio se aproxima da normal.",
+    "A frequência não muda na refração.",
+    "Reflexão total só indo para índice menor.",
+    "O azul desvia mais que o vermelho."
+   ]
+  },
+  {
+   "t": "Lentes e instrumentos ópticos: olho, lupa, microscópio e telescópios",
+   "frase": "Lentes dobram a luz para juntar ou espalhar raios, e combinadas formam óculos, microscópios e telescópios.",
+   "gancho": "Seus óculos, a câmera do celular e a lupa que amplia letras miúdas usam a mesma equação.",
+   "palavras": [
+    [
+     "lente convergente",
+     "mais grossa no meio, junta os raios"
+    ],
+    [
+     "lente divergente",
+     "mais fina no meio, espalha os raios"
+    ],
+    [
+     "vergência",
+     "o inverso da distância focal em metros, em dioptrias"
+    ],
+    [
+     "acomodação",
+     "ajuste do cristalino para focar perto ou longe"
+    ],
+    [
+     "abertura",
+     "diâmetro por onde a luz entra no instrumento"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Com uma lupa ao sol você junta a luz num pontinho: esse é o <b>foco</b>. A lente mais grossa no meio é convergente; a mais fina no meio, divergente, faz os raios se abrirem. A <b>vergência</b> diz a força da lente: quanto menor o foco em metros, maior o número de dioptrias. A equação é a mesma dos espelhos.",
+     "ex": [
+      "Lente com \\(f = 0{,}5\\,\\mathrm{m}\\): vergência \\(1/0{,}5 = +2\\,\\mathrm{di}\\).",
+      "Objeto a 30 cm com \\(f = 10\\,\\mathrm{cm}\\): \\(1/p' = 1/10 - 1/30\\), \\(p' = 15\\,\\mathrm{cm}\\).",
+      "Imagem real, do outro lado, invertida."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\frac{1}{f} = \\frac{1}{p} + \\frac{1}{p'}",
+      "leg": [
+       "f: distância focal",
+       "p: distância do objeto",
+       "p': distância da imagem"
+      ]
+     }
+    },
+    {
+     "s": "O olho é uma câmera: a córnea e o cristalino formam a imagem na retina, de cabeça para baixo. Para focar perto, o cristalino muda de formato. No olho <b>míope</b>, a imagem de longe cai antes da retina; uma lente divergente corrige. No <b>hipermétrope</b>, falta força para perto, e a lente convergente ajuda.",
+     "ex": [
+      "Um míope enxerga nítido só até 0,5 m.",
+      "A lente leva o infinito para 0,5 m: \\(f = -0{,}5\\,\\mathrm{m}\\).",
+      "Vergência: \\(1/(-0{,}5) = -2\\,\\mathrm{di}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Miopia",
+       "foca antes da retina, lente divergente"
+      ],
+      "b": [
+       "Hipermetropia",
+       "falta convergir, lente convergente"
+      ]
+     }
+    },
+    {
+     "s": "Para ver um detalhe, você aproxima o objeto do olho, até não focar mais, por volta de 25 cm. A <b>lupa</b> deixa chegar mais perto. O <b>microscópio</b> usa duas lentes: a primeira amplia, e a segunda funciona como lupa sobre essa imagem. Os aumentos se multiplicam. A luz impõe um limite: detalhes menores que sua onda não aparecem.",
+     "ex": [
+      "Lupa de \\(f = 5\\,\\mathrm{cm}\\): aumento \\(25/5 = 5\\) vezes.",
+      "Objetiva que amplia 40 e ocular que amplia 10.",
+      "Total: \\(40 \\times 10 = 400\\) vezes."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Objetiva amplia",
+       "Forma imagem real",
+       "Ocular faz de lupa",
+       "Aumentos se multiplicam"
+      ]
+     }
+    },
+    {
+     "s": "Um balde largo pega mais chuva que um copo. O telescópio é um balde de luz: o que mais importa é o <b>diâmetro</b>, que define quanta luz entra e quão fino o detalhe pode ser. O aumento se troca mudando a ocular. Os maiores usam espelhos, porque lentes grandes se curvam com o próprio peso e separam as cores.",
+     "ex": [
+      "Telescópio com objetiva de 1000 mm e ocular de 20 mm: \\(1000/20 = 50\\) vezes.",
+      "Abertura de 200 mm contra pupila de 5 mm.",
+      "Luz coletada: \\((200/5)^2 = 1600\\) vezes mais."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Pupila 5 mm",
+        1
+       ],
+       [
+        "Abertura 50 mm",
+        100
+       ]
+      ],
+      "un": "área relativa de coleta"
+     }
+    }
+   ],
+   "resumo": [
+    "Na lente, imagem real fica do lado oposto ao objeto.",
+    "Míope usa lente divergente; hipermétrope, convergente.",
+    "Lupa amplia o ângulo que o objeto ocupa.",
+    "No telescópio, o diâmetro importa mais que o aumento."
+   ]
+  },
+  {
+   "t": "Interferência: Young, filmes finos e o interferômetro de Michelson",
+   "frase": "Somando duas ondas de luz você pode obter claro ou escuro, e isso mede distâncias minúsculas.",
+   "gancho": "A bolha de sabão fica colorida, mas a água e o sabão não têm essas cores. Elas vêm da soma de ondas.",
+   "palavras": [
+    [
+     "interferência",
+     "soma de ondas que reforça ou cancela"
+    ],
+    [
+     "coerentes",
+     "ondas que mantêm a mesma diferença de fase"
+    ],
+    [
+     "franjas",
+     "faixas alternadas claras e escuras"
+    ],
+    [
+     "caminho óptico",
+     "distância percorrida multiplicada pelo índice do meio"
+    ],
+    [
+     "inversão de fase",
+     "a onda refletida volta virada, como meia onda de atraso"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Duas ondas na água podem se somar e subir mais, ou se anular. Com luz também: crista com crista dá claro, crista com vale dá escuro. Para ver isso, as duas precisam andar em compasso, ser <b>coerentes</b>, em geral vindas da mesma fonte. A energia não some; sai dos escuros e vai para os claros.",
+     "ex": [
+      "Duas ondas iguais, cada uma com intensidade 1.",
+      "Em fase, a amplitude dobra e a intensidade é \\(2^2 = 4\\).",
+      "Em oposição é 0; a média \\((4+0)/2 = 2\\) confere com a energia."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Em fase",
+       "claro: 4 vezes uma só"
+      ],
+      "b": [
+       "Em oposição",
+       "escuro: zero"
+      ]
+     }
+    },
+    {
+     "s": "Young fez a luz passar por duas fendas bem próximas. Na tela apareceram faixas claras e escuras. Em cada ponto, um caminho é um pouco maior que o outro. Sobrando uma onda inteira, fica claro; sobrando meia, escuro. Como as faixas são grandes o bastante para uma régua, dá para medir o tamanho minúsculo da onda.",
+     "ex": [
+      "\\(\\lambda = 500\\,\\mathrm{nm}\\), tela a 2 m, fendas separadas por 0,5 mm.",
+      "Espaço entre faixas: \\(\\lambda L/d = 500 \\times 10^{-9} \\times 2/0{,}0005\\).",
+      "Dá \\(0{,}002\\,\\mathrm{m}\\), ou 2 mm."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\Delta y = \\frac{\\lambda L}{d}",
+      "leg": [
+       "Δy: distância entre franjas",
+       "λ: comprimento de onda",
+       "L: distância à tela",
+       "d: separação das fendas"
+      ]
+     }
+    },
+    {
+     "s": "Numa bolha, parte da luz reflete na face de fora e parte na de dentro, e as duas se juntam. A espessura decide qual cor é reforçada. Um detalhe: ao refletir num meio de índice maior, a onda volta invertida. Nas lentes, uma camada muito fina faz as duas reflexões se anularem: é o antirreflexo.",
+     "ex": [
+      "Camada antirreflexo com \\(n = 1{,}375\\) sobre vidro, para luz de 550 nm.",
+      "Espessura: \\(t = \\lambda/(4n) = 550/5{,}5\\).",
+      "\\(t = 100\\,\\mathrm{nm}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Inversões",
+       "Claro quando"
+      ],
+      "lin": [
+       [
+        "uma",
+        "2nt = (m + 1/2)λ"
+       ],
+       [
+        "duas ou nenhuma",
+        "2nt = mλ"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "O <b>interferômetro de Michelson</b> divide um feixe em dois, manda cada um por um braço, reflete e junta. Se um braço muda de tamanho por uma fração de onda, as franjas se movem. É uma régua finíssima. Michelson e Morley não acharam o éter que esperavam, e o LIGO usa a ideia para detectar ondas gravitacionais.",
+     "ex": [
+      "Um espelho se move e passam 1000 franjas com luz de 600 nm.",
+      "Cada franja é meia onda de movimento: 300 nm.",
+      "Deslocamento: \\(1000 \\times 300\\,\\mathrm{nm} = 0{,}3\\,\\mathrm{mm}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Divide o feixe",
+       "Percorre dois braços",
+       "Reflete e junta",
+       "Conta as franjas"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Caminho extra de ondas inteiras costuma dar claro.",
+    "Fontes precisam ser coerentes para mostrar franjas.",
+    "Nos filmes finos, conte as inversões de fase.",
+    "O interferômetro mede frações de comprimento de onda."
+   ]
+  },
+  {
+   "t": "Difração: fenda simples, rede, critério de Rayleigh e resolução de telescópios",
+   "frase": "A luz se espalha ao passar por aberturas, e isso limita a nitidez de qualquer instrumento.",
+   "gancho": "Olhando os faróis de um carro muito longe, você vê uma só mancha. Há um limite físico para separar os dois.",
+   "palavras": [
+    [
+     "difração",
+     "espalhamento da onda ao passar por uma abertura"
+    ],
+    [
+     "rede de difração",
+     "muitas fendas ou riscos igualmente espaçados"
+    ],
+    [
+     "poder de resolução",
+     "capacidade de separar detalhes ou cores muito próximos"
+    ],
+    [
+     "disco de Airy",
+     "mancha central formada por uma abertura redonda"
+    ],
+    [
+     "seeing",
+     "borrão causado pela turbulência da atmosfera"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Falar atrás de uma porta entreaberta ainda se ouve do outro lado: a onda contorna. A luz também, mas pouco, porque a onda é minúscula. Numa fenda estreita ela se abre numa faixa central larga com faixas fracas ao lado. Cada ponto da abertura funciona como fonte de ondinhas, que em certas direções se cancelam.",
+     "ex": [
+      "Fenda de 0,05 mm com luz de 500 nm.",
+      "Primeiro escuro: \\(\\operatorname{sen}\\theta = \\lambda/a = 0{,}01\\).",
+      "Numa tela a 2 m, fica a cerca de \\(2 \\times 0{,}01 = 2\\,\\mathrm{cm}\\) do centro."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "a \\operatorname{sen}\\theta = m\\lambda",
+      "leg": [
+       "a: largura da fenda",
+       "θ: direção do escuro",
+       "m: 1, 2, 3 (nunca zero)"
+      ]
+     }
+    },
+    {
+     "s": "Vire um CD na luz e veja cores: os sulcos muito juntos funcionam como milhares de fendas. É uma <b>rede de difração</b>. Cada cor sai num ângulo bem definido, e quanto mais riscos iluminados, mais fininhas as linhas. Assim os astrônomos abrem a luz de uma estrela e leem de que ela é feita.",
+     "ex": [
+      "Rede com 500 riscos por milímetro.",
+      "Distância entre riscos: \\(1/500 = 0{,}002\\,\\mathrm{mm} = 2\\,\\mathrm{\\mu m}\\).",
+      "Com 1000 riscos iluminados, ordem 1: \\(R = N m = 1000\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Poucas fendas",
+       "faixas largas"
+      ],
+      "b": [
+       "Muitas fendas",
+       "linhas finas e separadas"
+      ]
+     }
+    },
+    {
+     "s": "Uma estrela vista por um telescópio não é um ponto: é uma manchinha com anéis, por causa da abertura redonda. Se duas estrelas estão muito juntas, as manchas se misturam. O <b>critério de Rayleigh</b> diz o limite: o centro de uma cai no primeiro anel escuro da outra. Abertura maior ou luz de onda menor dão limite melhor.",
+     "ex": [
+      "Abertura de 0,61 m com luz de 500 nm.",
+      "\\(\\theta = 1{,}22 \\times 500 \\times 10^{-9}/0{,}61\\).",
+      "\\(\\theta = 10^{-6}\\,\\mathrm{rad}\\), o limite desse instrumento."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\theta_R \\approx 1{,}22\\,\\frac{\\lambda}{D}",
+      "leg": [
+       "θ: menor ângulo separável (rad)",
+       "λ: comprimento de onda",
+       "D: diâmetro"
+      ]
+     }
+    },
+    {
+     "s": "No papel, um telescópio grande no chão seria muito nítido. Mas o ar em movimento faz a imagem tremer, como o asfalto quente. Há três saídas: ir para o espaço, corrigir a tremida com espelhos que se deformam, ou combinar telescópios afastados. Ondas de rádio são longas, por isso precisam de distâncias enormes.",
+     "ex": [
+      "Telescópio de 2 m e de 8 m, mesma cor de luz.",
+      "O limite é proporcional a \\(1/D\\).",
+      "O de 8 m teria detalhe \\(8/2 = 4\\) vezes mais fino, sem a atmosfera."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Luz chega plana",
+       "Ar a distorce",
+       "Sensor mede",
+       "Espelho corrige"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Abertura menor espalha mais a luz.",
+    "Mínimos da fenda: a vezes seno igual a m lambda.",
+    "Rede separa as cores em ângulos diferentes.",
+    "Telescópio maior separa detalhes mais finos."
+   ]
+  },
+  {
+   "t": "Polarização: lei de Malus, ângulo de Brewster e birrefringência",
+   "frase": "A luz pode vibrar em diferentes direções transversais, e filtros escolhem qual delas passa.",
+   "gancho": "Óculos de sol polarizados apagam o brilho do asfalto e da água. Você vai entender o que eles bloqueiam.",
+   "palavras": [
+    [
+     "polarização",
+     "direção em que o campo elétrico da luz oscila"
+    ],
+    [
+     "polarizador",
+     "filtro que deixa passar só uma direção de oscilação"
+    ],
+    [
+     "transversal",
+     "onda que oscila de lado em relação à viagem"
+    ],
+    [
+     "ângulo de Brewster",
+     "inclinação em que o reflexo sai todo polarizado"
+    ],
+    [
+     "birrefringência",
+     "índice diferente para direções diferentes de polarização"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Balance uma corda para cima e para baixo: passa por uma grade de barras verticais, mas não por barras deitadas. A luz também oscila de lado. Se sempre na mesma linha, é <b>polarizada</b>. A do Sol mistura todas as direções ao acaso. Se o campo gira em círculo, chamamos de polarização circular. O som no ar não se polariza.",
+     "ex": [
+      "Duas partes iguais do campo, uma na horizontal e outra na vertical.",
+      "Em fase: oscilam numa reta a \\(45^{\\circ}\\).",
+      "Atrasadas um quarto de ciclo: a ponta gira em círculo."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Linear",
+       "oscila numa reta"
+      ],
+      "b": [
+       "Circular",
+       "a ponta gira"
+      ]
+     }
+    },
+    {
+     "s": "Um <b>polarizador</b> é como uma porta estreita que só passa quem está na posição certa. Luz comum perde metade. Se a luz já está polarizada, passa mais quando o filtro está alinhado e nada quando está a 90 graus. A intensidade segue o cosseno ao quadrado do ângulo: a lei de Malus.",
+     "ex": [
+      "Luz comum de \\(80\\,\\mathrm{W/m^2}\\) no primeiro filtro: saem 40.",
+      "Segundo filtro a \\(60^{\\circ}\\): \\(\\cos 60^{\\circ} = 0{,}5\\).",
+      "Saem \\(40 \\times 0{,}25 = 10\\,\\mathrm{W/m^2}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Antes",
+        80
+       ],
+       [
+        "1º filtro",
+        40
+       ],
+       [
+        "2º filtro",
+        10
+       ]
+      ],
+      "un": "W/m²"
+     }
+    },
+    {
+     "s": "O brilho no lago vem de luz refletida, que fica em boa parte polarizada na horizontal. Há um ângulo em que fica toda assim: o <b>ângulo de Brewster</b>. Por isso os óculos polarizados deixam passar a vertical e cortam o reflexo. O céu também polariza, porque as moléculas do ar espalham a luz como pequenas antenas.",
+     "ex": [
+      "Luz do ar batendo num meio com \\(n = 1{,}732\\).",
+      "\\(\\tan\\theta_B = 1{,}732\\), então \\(\\theta_B = 60^{\\circ}\\).",
+      "O raio refratado sai a \\(90 - 60 = 30^{\\circ}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\tan\\theta_B = \\frac{n_2}{n_1}",
+      "leg": [
+       "θ_B: ângulo de Brewster",
+       "n₁: meio de onde vem",
+       "n₂: meio onde bate"
+      ]
+     }
+    },
+    {
+     "s": "Olhe um texto através de um cristal de calcita: ele aparece duplo. O cristal tem um índice para cada direção de vibração, então separa a luz em dois raios. Cortado de certo jeito, um raio apenas se atrasa em relação ao outro. Com o atraso certo, muda o tipo de polarização. Plásticos apertados mostram cores entre filtros.",
+     "ex": [
+      "Lâmina atrasa um raio em um quarto de onda: polarização a \\(45^{\\circ}\\) vira circular.",
+      "Atrasa meia onda: a direção linear gira.",
+      "A \\(45^{\\circ}\\) do eixo, gira \\(2 \\times 45 = 90^{\\circ}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Lâmina",
+       "Atraso",
+       "Efeito"
+      ],
+      "lin": [
+       [
+        "quarto de onda",
+        "λ/4",
+        "linear vira circular"
+       ],
+       [
+        "meia onda",
+        "λ/2",
+        "gira a direção"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Luz comum perde metade no primeiro polarizador.",
+    "Depois vale a lei de Malus, com cosseno ao quadrado.",
+    "Reflexão e espalhamento polarizam a luz.",
+    "Cristais podem dividir um raio em dois."
+   ]
+  },
+  {
+   "t": "Lasers e fibras ópticas: emissão estimulada, coerência e guias de onda",
+   "frase": "Átomos excitados podem ser estimulados a emitir fótons idênticos, e a fibra prende essa luz no vidro.",
+   "gancho": "O leitor de código no mercado e a internet rápida da sua casa usam laser e luz guiada.",
+   "palavras": [
+    [
+     "emissão estimulada",
+     "um fóton faz o átomo excitado soltar outro igual"
+    ],
+    [
+     "inversão de população",
+     "mais átomos excitados que no estado de baixo"
+    ],
+    [
+     "cavidade",
+     "par de espelhos que faz a luz ir e voltar"
+    ],
+    [
+     "coerência",
+     "quanto a onda mantém um ritmo previsível"
+    ],
+    [
+     "atenuação",
+     "perda de luz ao longo da fibra"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma bola num degrau alto pode cair sozinha ou com um toque. Um átomo excitado também. Sozinho, solta um fóton em qualquer direção. Se um fóton com a energia certa passa, o átomo solta um igualzinho ao primeiro: mesma cor, direção e passo. Mas normalmente quase todos os átomos estão embaixo, e a luz é absorvida.",
+     "ex": [
+      "1 fóton estimula um átomo: saem 2.",
+      "Os 2 estimulam dois átomos: saem 4.",
+      "Depois de 10 etapas: \\(2^{10} = 1024\\) fótons iguais."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Processo",
+       "O que acontece"
+      ],
+      "lin": [
+       [
+        "absorção",
+        "átomo sobe"
+       ],
+       [
+        "espontânea",
+        "cai e emite ao acaso"
+       ],
+       [
+        "estimulada",
+        "sai um clone"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Para ter mais clones que perdas, precisa haver mais átomos em cima que embaixo, o contrário do normal: a <b>inversão de população</b>. Uma fonte de energia bombeia os átomos até um nível onde demoram a cair. Dois espelhos fazem a luz passar várias vezes, e um deles deixa escapar o feixe. Só certas cores cabem entre eles.",
+     "ex": [
+      "Espelhos separados por \\(L = 0{,}15\\,\\mathrm{m}\\).",
+      "Separação entre modos: \\(c/(2L) = 3 \\times 10^8/0{,}3\\).",
+      "\\(10^9\\,\\mathrm{Hz}\\), ou 1 GHz."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Bombear átomos",
+       "Inverter população",
+       "Estimular emissão",
+       "Ir e voltar",
+       "Sair o feixe"
+      ]
+     }
+    },
+    {
+     "s": "Uma multidão batendo palmas ao acaso faz barulho sem ritmo; batendo junto, o ritmo dura. A <b>coerência temporal</b> diz por quanto tempo a onda segue previsível, e é maior quanto mais pura a cor. A <b>coerência espacial</b> compara pontos lado a lado. O laser tem as duas em alto grau.",
+     "ex": [
+      "Luz de 600 nm com faixa de cores de 6 nm.",
+      "\\(\\ell_c \\approx \\lambda^2/\\Delta\\lambda = 600^2/6 = 60000\\,\\mathrm{nm}\\).",
+      "São \\(60\\,\\mathrm{\\mu m}\\); acima disso de diferença, as franjas somem."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Lâmpada",
+       "ondas curtas e desorganizadas"
+      ],
+      "b": [
+       "Laser",
+       "onda longa e em compasso"
+      ]
+     }
+    },
+    {
+     "s": "A fibra é um fio de vidro em duas camadas. A luz bate na divisa bem inclinada e volta sempre para dentro. Ela só entra se vier dentro de um cone. Com o caminho enfraquece, e medimos a perda em decibéis, que se somam. Numa fibra larga, raios por caminhos diferentes chegam em tempos diferentes; a fina evita isso.",
+     "ex": [
+      "Cada trecho perde 10 dB, ou seja, sobra um décimo.",
+      "Dois trechos: \\(10 + 10 = 20\\,\\mathrm{dB}\\).",
+      "Sobra \\(1/10 \\times 1/10 = 1/100\\) da luz."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Entrada",
+        100
+       ],
+       [
+        "10 dB",
+        10
+       ],
+       [
+        "20 dB",
+        1
+       ]
+      ],
+      "un": "% da luz"
+     }
+    }
+   ],
+   "resumo": [
+    "O laser nasce da emissão estimulada numa cavidade.",
+    "Sem inversão de população não há ganho.",
+    "Coerência permite ver interferência a longa distância.",
+    "Na fibra, a reflexão total guia a luz."
+   ]
+  },
+  {
+   "t": "Óptica e astronomia: espectrógrafos, óptica adaptativa e interferometria",
+   "frase": "Os observatórios usam redes, espelhos ajustáveis e interferência para extrair informação da luz.",
+   "gancho": "Ninguém foi até uma estrela, mas sabemos do que ela é feita e se ela se aproxima. A luz conta.",
+   "palavras": [
+    [
+     "espectrógrafo",
+     "aparelho que abre a luz em cores e registra o resultado"
+    ],
+    [
+     "linha espectral",
+     "faixa estreita que identifica um elemento"
+    ],
+    [
+     "óptica adaptativa",
+     "correção em tempo real do borrão do ar"
+    ],
+    [
+     "linha de base",
+     "distância entre dois telescópios combinados"
+    ],
+    [
+     "visibilidade",
+     "nitidez das franjas medidas por um par de telescópios"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Cada elemento deixa na luz um código de barras de linhas. O <b>espectrógrafo</b> abre a luz em cores para lê-lo. Se a estrela se afasta, as linhas deslizam para o vermelho; se se aproxima, para o azul. O tamanho do deslizamento dá a velocidade. Um planeta faz a estrela balançar, e isso o denuncia.",
+     "ex": [
+      "Linha de 600 nm aparece deslocada em 0,001 nm.",
+      "\\(v = c \\times \\Delta\\lambda/\\lambda = 3 \\times 10^8 \\times 0{,}001/600\\).",
+      "A estrela se move a \\(500\\,\\mathrm{m/s}\\) na linha de visada."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "v \\approx c\\,\\frac{\\Delta\\lambda}{\\lambda}",
+      "leg": [
+       "v: velocidade radial",
+       "Δλ: deslocamento da linha",
+       "c: velocidade da luz"
+      ]
+     }
+    },
+    {
+     "s": "Vista do fundo de uma piscina agitada, uma lâmpada dança. O ar faz isso com as estrelas. A <b>óptica adaptativa</b> mede o quanto a onda chegou amassada e entorta um espelho ao contrário, centenas de vezes por segundo. Se não há estrela brilhante perto, um laser cria uma artificial no alto da atmosfera. No infravermelho funciona melhor.",
+     "ex": [
+      "A frente chega adiantada em 100 nm de um lado.",
+      "O espelho recua metade disso ali: 50 nm.",
+      "A luz vai e volta, \\(2 \\times 50 = 100\\,\\mathrm{nm}\\), e a frente fica plana."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Estrela de referência",
+       "Sensor mede",
+       "Computador calcula",
+       "Espelho se deforma"
+      ]
+     }
+    },
+    {
+     "s": "Dois telescópios afastados, com a luz combinada, formam franjas como as fendas de Young. A separação entre eles, a <b>linha de base</b>, faz o papel do diâmetro para o detalhe. Não faz o mesmo para a quantidade de luz. Com muitos pares e a Terra girando, monta-se a imagem. Foi assim que se fotografou a sombra de um buraco negro.",
+     "ex": [
+      "Um espelho de 10 m contra dois telescópios a 100 m.",
+      "A resolução segue \\(\\lambda/B\\).",
+      "\\(100/10 = 10\\) vezes mais detalhe na direção da linha de base."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Resolução",
+       "depende da separação"
+      ],
+      "b": [
+       "Luz coletada",
+       "só a soma das áreas"
+      ]
+     }
+    },
+    {
+     "s": "Projetar um observatório é escolher com o que se quer ver. Espelho maior pega mais luz e separa mais detalhe. A rede define quão finas são as cores separadas. Camadas finas melhoram os reflexos. No espaço não há ar, mas o espelho precisa ficar estável. A geometria diz onde a imagem cai; a onda diz quão boa ela é.",
+     "ex": [
+      "Trocar um espelho de 2 m por um de 6 m.",
+      "A luz coletada cresce \\((6/2)^2 = 9\\) vezes.",
+      "O menor ângulo cai a um terço."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Diâmetro",
+        3
+       ],
+       [
+        "Área",
+        9
+       ]
+      ],
+      "un": "vezes"
+     }
+    }
+   ],
+   "resumo": [
+    "Linhas revelam elementos e velocidades.",
+    "O ar borra e o espelho deformável corrige.",
+    "Telescópios combinados resolvem como um maior.",
+    "A luz coletada é a soma das áreas."
+   ]
+  }
+ ]
+}

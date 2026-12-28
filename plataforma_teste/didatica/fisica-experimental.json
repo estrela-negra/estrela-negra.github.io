@@ -1,0 +1,1012 @@
+{
+ "slug": "fisica-experimental",
+ "aulas": [
+  {
+   "t": "Medidas e incertezas",
+   "frase": "Toda medida tem uma margem de dúvida, e o resultado só vale quando você informa essa margem.",
+   "gancho": "Sua balança de cozinha marca 200 g, mas se pesar de novo pode dar 201. Qual é o peso certo?",
+   "palavras": [
+    [
+     "incerteza",
+     "número que diz o quanto o valor pode razoavelmente variar"
+    ],
+    [
+     "erro sistemático",
+     "desvio que empurra todas as leituras para o mesmo lado"
+    ],
+    [
+     "desvio-padrão",
+     "medida de quanto as leituras se espalham"
+    ],
+    [
+     "resolução",
+     "menor diferença que o instrumento consegue mostrar"
+    ],
+    [
+     "propagação",
+     "cálculo da incerteza de um resultado a partir das medidas"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Meça a mesa com uma trena três vezes e os números mudam um pouco. O valor verdadeiro ninguém sabe, então informamos uma faixa: a <b>incerteza</b>. Há dois problemas diferentes. O acaso espalha as leituras. Um defeito fixo, como uma balança que já marca 5 g vazia, desloca todas. Repetir ajuda só no primeiro.",
+     "ex": [
+      "Uma balança vazia marca 5 g.",
+      "Um pacote aparece como 205 g em todas as vezes.",
+      "Corrigindo o zero: \\(205 - 5 = 200\\,\\mathrm{g}\\). Repetir não revelaria isso."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Preciso",
+       "leituras próximas entre si"
+      ],
+      "b": [
+       "Exato",
+       "perto do valor verdadeiro"
+      ]
+     }
+    },
+    {
+     "s": "Cronometre a mesma queda várias vezes. A melhor aposta é a <b>média</b>. O <b>desvio-padrão</b> diz quanto uma leitura costuma fugir dela. Já a média é mais confiável que cada leitura, porque altos e baixos se compensam. Sua incerteza é o desvio dividido pela raiz do número de medidas. Quatro medidas cortam a dúvida pela metade.",
+     "ex": [
+      "Leituras: 10, 12, 11 e 11 s. A média é \\(44/4 = 11\\,\\mathrm{s}\\).",
+      "Desvios ao quadrado somam 2, então \\(s = \\sqrt{2/3} \\approx 0{,}82\\,\\mathrm{s}\\).",
+      "Incerteza da média: \\(0{,}82/\\sqrt4 = 0{,}41\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "1ª",
+        10
+       ],
+       [
+        "2ª",
+        12
+       ],
+       [
+        "3ª",
+        11
+       ],
+       [
+        "4ª",
+        11
+       ]
+      ],
+      "un": "s"
+     }
+    },
+    {
+     "s": "Uma régua só mostra até os milímetros, por mais que você repita. Essa dúvida do aparelho é do <b>tipo B</b>, vinda do manual ou da resolução. Juntamos com a do tipo A como lados de um triângulo, porque raramente erram juntas para o mesmo lado. No final, arredonde: um ou dois algarismos na incerteza e o valor na mesma casa.",
+     "ex": [
+      "Tipo A igual a 0,3 mm e tipo B igual a 0,4 mm.",
+      "Combinada: \\(\\sqrt{0{,}3^2 + 0{,}4^2} = 0{,}5\\,\\mathrm{mm}\\).",
+      "Resultado: \\((25{,}0 \\pm 0{,}5)\\,\\mathrm{mm}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "u_c = \\sqrt{u_A^2 + u_B^2}",
+      "leg": [
+       "u_c: incerteza combinada",
+       "u_A: das repetições",
+       "u_B: do instrumento"
+      ]
+     }
+    },
+    {
+     "s": "Para saber a área de um quarto você mede os lados, e a dúvida de cada um passa para a área. Isso é <b>propagação</b>. Em somas, combinam-se as incertezas como estão. Em multiplicações e divisões, combinam-se as porcentagens. Uma grandeza ao quadrado pesa em dobro. Antes do experimento, veja qual medida domina e capriche nela.",
+     "ex": [
+      "Lado de um quadrado: \\((10{,}0 \\pm 0{,}1)\\,\\mathrm{cm}\\), incerteza de 1%.",
+      "A área é o lado ao quadrado: a porcentagem dobra, 2%.",
+      "Área: \\((100 \\pm 2)\\,\\mathrm{cm^2}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Conta",
+       "O que se combina"
+      ],
+      "lin": [
+       [
+        "soma ou diferença",
+        "incertezas absolutas"
+       ],
+       [
+        "produto ou divisão",
+        "incertezas relativas"
+       ],
+       [
+        "potência n",
+        "relativa vezes n"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Escreva sempre valor, incerteza e unidade.",
+    "Repetir reduz o acaso, não o erro sistemático.",
+    "A incerteza da média é s dividido pela raiz de N.",
+    "Incertezas independentes se somam em quadratura."
+   ]
+  },
+  {
+   "t": "Gráficos, linearização e método dos mínimos quadrados",
+   "frase": "Um bom gráfico, transformado em reta, revela a lei física e dá a grandeza procurada.",
+   "gancho": "Numa tabela de tempo e distância é difícil ver um padrão. Desenhe os pontos e a resposta aparece.",
+   "palavras": [
+    [
+     "linearizar",
+     "escolher variáveis para a relação virar uma reta"
+    ],
+    [
+     "inclinação",
+     "quanto o valor vertical sobe para cada passo horizontal"
+    ],
+    [
+     "mínimos quadrados",
+     "método que acha a reta com menor soma de desvios ao quadrado"
+    ],
+    [
+     "resíduo",
+     "distância vertical entre um ponto e a reta"
+    ],
+    [
+     "qui-quadrado",
+     "teste de acordo entre modelo, dados e incertezas"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Num mapa do tesouro você quer ver o caminho, não uma lista de passos. No gráfico é igual. Ponha no eixo horizontal o que você controla e no vertical a resposta, com unidades. Marque pontos com barras de dúvida e não ligue um ao outro. Faça um rascunho durante o experimento, para repetir o que parecer estranho.",
+     "ex": [
+      "Você pendura 1, 2 e 3 massas e a mola estica 2, 4 e 6 cm.",
+      "Massas vão no eixo horizontal, pois você as escolhe.",
+      "Cada massa a mais estica 2 cm: os pontos se alinham."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Nomeie os eixos",
+       "Escolha a escala",
+       "Marque os pontos",
+       "Desenhe o modelo"
+      ]
+     }
+    },
+    {
+     "s": "Seus olhos reconhecem uma reta melhor que qualquer curva. Então trocamos o que vai nos eixos até a curva endireitar. Isso é <b>linearizar</b>. No pêndulo, o período faz uma curva contra o comprimento, mas o período ao quadrado faz uma reta. Ao transformar os dados, a incerteza também se transforma, e alguns pontos ficam piores que outros.",
+     "ex": [
+      "Período \\(T = (3{,}0 \\pm 0{,}1)\\,\\mathrm{s}\\), e você vai usar \\(T^2 = 9\\,\\mathrm{s^2}\\).",
+      "Incerteza: \\(2 \\times 3 \\times 0{,}1 = 0{,}6\\,\\mathrm{s^2}\\).",
+      "A barra do ponto no gráfico é essa."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Modelo",
+       "Eixos",
+       "Inclinação"
+      ],
+      "lin": [
+       [
+        "pêndulo",
+        "T² e L",
+        "4π²/g"
+       ],
+       [
+        "descarga",
+        "ln V e t",
+        "-1/τ"
+       ],
+       [
+        "potência",
+        "log y e log x",
+        "expoente n"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Passe um fio esticado no meio de pontos espalhados. Qual posição é a melhor? O método dos <b>mínimos quadrados</b> escolhe a reta em que a soma das distâncias verticais ao quadrado é a menor possível. Ele também dá a dúvida da inclinação. Depois olhe o que sobrou, os <b>resíduos</b>: se formam um desenho, o modelo está errado.",
+     "ex": [
+      "Pontos (1; 3), (2; 5) e (3; 7).",
+      "A reta \\(y = 2x + 1\\) passa por todos.",
+      "Resíduos zero; com dados reais eles variam um pouco em torno de zero."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        7
+       ]
+      ],
+      "x": "x",
+      "y": "y"
+     }
+    },
+    {
+     "s": "A inclinação não é o fim: é um recado sobre o mundo. No pêndulo, ela permite calcular a gravidade. O valor onde a reta cruza o eixo também fala: se deveria ser zero e não é, há algo fixo errado na medida. Espalhe os pontos por uma faixa grande e não force a reta pela origem.",
+     "ex": [
+      "Gráfico de \\(T^2\\) contra \\(L\\) com inclinação \\(4\\,\\mathrm{s^2/m}\\).",
+      "\\(g = 4\\pi^2/4\\).",
+      "\\(g \\approx 9{,}87\\,\\mathrm{m/s^2}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Inclinação",
+       "a lei física, dá g"
+      ],
+      "b": [
+       "Intercepto",
+       "denuncia erro fixo"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Pontos são dados; a linha é o modelo.",
+    "Curvas viram retas com quadrados ou logaritmos.",
+    "Os resíduos devem parecer aleatórios.",
+    "Inclinação e intercepto têm significado físico."
+   ]
+  },
+  {
+   "t": "O relatório científico",
+   "frase": "Um relatório mostra o que você fez, o que obteve, com que incerteza e se concorda com o esperado.",
+   "gancho": "Você conta a um amigo como fez um bolo. Sem quantidades e passos, ele não consegue repetir.",
+   "palavras": [
+    [
+     "resumo",
+     "poucas linhas com objetivo, método, resultado e conclusão"
+    ],
+    [
+     "discussão",
+     "parte que explica o que os números significam"
+    ],
+    [
+     "valor de referência",
+     "valor aceito, usado para comparar"
+    ],
+    [
+     "discrepância",
+     "diferença entre seu valor e o de referência"
+    ],
+    [
+     "compatível",
+     "diferença explicável pelas incertezas"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma receita tem nome, ingredientes, modo de fazer e como ficou. O relatório também: título, resumo, teoria curta, procedimento, resultados, discussão, conclusão e referências. O resumo sozinho já diz o que você achou. A maior parte do espaço vai para o que você mediu e interpretou. Escreva de modo que outra pessoa consiga repetir.",
+     "ex": [
+      "Resumo ruim: fizemos o experimento e deu certo.",
+      "Melhor: medimos \\(g\\) com um pêndulo.",
+      "Obtivemos \\((9{,}80 \\pm 0{,}02)\\,\\mathrm{m/s^2}\\), compatível com o valor local."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Título e resumo",
+       "Teoria e procedimento",
+       "Resultados",
+       "Discussão",
+       "Conclusão"
+      ]
+     }
+    },
+    {
+     "s": "Uma tabela sem unidade é como preço sem moeda. Cada coluna leva o nome da grandeza, a unidade e a incerteza. Os números de uma coluna têm as mesmas casas. O gráfico mostra pontos, barras e a curva ajustada. O resultado final aparece em destaque, e uma conta da incerteza fica mostrada para o leitor refazer.",
+     "ex": [
+      "Leituras de comprimento: 0,5 m, 0,75 m e 1 m.",
+      "Escreva no mesmo formato: 0,500, 0,750 e 1,000.",
+      "O cabeçalho diz: \\(L\\) em metros, \\(\\pm 0{,}001\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "L (m) ± 0,001",
+       "T (s) ± 0,01"
+      ],
+      "lin": [
+       [
+        "0,500",
+        "1,42"
+       ],
+       [
+        "0,750",
+        "1,74"
+       ],
+       [
+        "1,000",
+        "2,01"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Seu relógio difere 2 minutos do de um amigo. Isso é muito? Depende da precisão dos relógios. No laboratório, divida a diferença pela incerteza: o número é o <b>z</b>. Abaixo de 2, compatível. De 2 a 3, duvidoso. Acima de 3, incompatível. A porcentagem de desvio mostra o tamanho, mas sozinha não decide.",
+     "ex": [
+      "Medida \\(10{,}3 \\pm 0{,}2\\) e referência 10,0, praticamente exata.",
+      "\\(z = (10{,}3 - 10{,}0)/0{,}2 = 1{,}5\\).",
+      "Menor que 2: compatível."
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 0,
+      "ate": 4,
+      "passo": 1,
+      "marcas": [
+       [
+        1.5,
+        "z = 1,5"
+       ],
+       [
+        2,
+        "limite"
+       ],
+       [
+        3,
+        "incompatível"
+       ]
+      ],
+      "leg": "valor de z"
+     }
+    },
+    {
+     "s": "Se a massa de um bolo saiu baixa, dizer que foi erro humano não ajuda ninguém. Procure causas concretas, com direção e tamanho. O efeito precisa empurrar o resultado para o lado certo e ser grande o bastante. Se o resultado concordou, diga qual incerteza pesou mais e como melhorar. Feche respondendo ao objetivo.",
+     "ex": [
+      "Questão: \\(c = 52 \\pm 0{,}5\\), referência 50. Avalie.",
+      "\\(z = 2/0{,}5 = 4\\), incompatível, com desvio de \\(100 \\times 2/50 = 4\\%\\).",
+      "Procure um efeito que aumente o resultado em cerca de 2."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Calcule z",
+       "Ache o sinal",
+       "Estime o tamanho",
+       "Proponha melhoria"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Outra pessoa deve conseguir repetir seu procedimento.",
+    "Tabelas e gráficos sempre com unidade e incerteza.",
+    "Compare a diferença com a incerteza, não só com porcentagem.",
+    "Explique discrepâncias com efeitos concretos."
+   ]
+  },
+  {
+   "t": "Laboratório de mecânica: pêndulo, plano inclinado e colisões",
+   "frase": "Pêndulo, plano inclinado e colisões testam leis conhecidas, agora com incerteza e comparação.",
+   "gancho": "Um relógio de pêndulo atrasa se o fio estiver um pouco mais longo. Dá para medir a gravidade assim.",
+   "palavras": [
+    [
+     "pêndulo simples",
+     "massa pequena balançando num fio leve"
+    ],
+    [
+     "fotoporta",
+     "sensor que marca quando algo corta um feixe de luz"
+    ],
+    [
+     "trilho de ar",
+     "trilho com sopro de ar que reduz muito o atrito"
+    ],
+    [
+     "momento linear",
+     "massa vezes velocidade"
+    ],
+    [
+     "erro sistemático",
+     "desvio que sempre puxa o resultado para o mesmo lado"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Num balanço, a corda longa dá um vai e vem lento. O <b>pêndulo</b> obedece a isso: o tempo depende do comprimento e da gravidade, quase nada da massa. Solte com pouca abertura. Conte dez voltas e divida, assim o atraso do seu dedo se dilui. Meça o comprimento até o centro da esfera e varie vários valores.",
+     "ex": [
+      "Dez oscilações levam 20,0 s: \\(T = 20/10 = 2{,}0\\,\\mathrm{s}\\).",
+      "Com \\(L = 1\\,\\mathrm{m}\\): \\(g = 4\\pi^2 L/T^2 = 4\\pi^2/4\\).",
+      "\\(g \\approx 9{,}87\\,\\mathrm{m/s^2}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "g = \\frac{4\\pi^2 L}{T^2}",
+      "leg": [
+       "L: do apoio ao centro da esfera",
+       "T: tempo de uma oscilação"
+      ]
+     }
+    },
+    {
+     "s": "Uma bolinha numa rampa suave ganha velocidade aos poucos. No <b>trilho de ar</b>, o carrinho flutua quase sem atrito. A altura do calço dividida pela distância entre os pés dá o seno do ângulo. Primeiro confira se, sem calço, o carrinho fica parado. Depois solte sem empurrar e meça tempos em várias posições.",
+     "ex": [
+      "O carrinho parte do repouso e anda 0,5 m em 1,0 s.",
+      "\\(a = 2x/t^2 = 2 \\times 0{,}5/1^2\\).",
+      "\\(a = 1{,}0\\,\\mathrm{m/s^2}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Nivele",
+       "Coloque o calço",
+       "Solte sem empurrar",
+       "Meça os tempos",
+       "Ajuste a reta"
+      ]
+     }
+    },
+    {
+     "s": "Bata um carrinho em outro parado. Com elástico, se forem iguais, o primeiro para e o segundo segue. Com velcro, andam juntos, mais devagar. Nos dois casos, a soma de massa vezes velocidade se mantém. A energia de movimento só se mantém na batida elástica. Fotoportas medem a velocidade pela largura de uma bandeirinha.",
+     "ex": [
+      "Carrinho de 0,2 kg a \\(3\\,\\mathrm{m/s}\\) bate e gruda em outro igual parado.",
+      "Momento antes: \\(0{,}2 \\times 3 = 0{,}6\\,\\mathrm{kg\\,m/s}\\).",
+      "Depois: \\(0{,}4 \\times 1{,}5 = 0{,}6\\). Sobra metade da energia cinética."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Elástica",
+       "momento e energia se mantêm"
+      ],
+      "b": [
+       "Grudados",
+       "só o momento se mantém"
+      ]
+     }
+    },
+    {
+     "s": "Se toda vez você dispara o cronômetro atrasado, repetir não conserta a causa. Nos três roteiros, a dúvida do acaso diminui com repetições, e os defeitos fixos ficam. Para cada um, diga se aumenta ou diminui o resultado e quanto. Teste casos fáceis de prever e anote tudo no caderno, sem apagar nada.",
+     "ex": [
+      "Cronometrando com erro de 0,2 s no começo e fim.",
+      "Em 1 oscilação de 2 s, isso é \\(0{,}2/2 = 10\\%\\).",
+      "Em 10 oscilações, 20 s, cai para \\(1\\%\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "1 oscilação",
+        10
+       ],
+       [
+        "10 oscilações",
+        1
+       ]
+      ],
+      "un": "% de dúvida"
+     }
+    }
+   ],
+   "resumo": [
+    "Meça o pêndulo até o centro da esfera.",
+    "Nivele o trilho antes de tudo.",
+    "Momento se conserva; energia cinética, nem sempre.",
+    "Diga o sinal e o tamanho de cada erro."
+   ]
+  },
+  {
+   "t": "Laboratório de oscilações e ondas: MHS com sensor, corda vibrante e tubo ressonante",
+   "frase": "Mola, corda e tubo de ar mostram que variar um parâmetro e ajustar uma reta revela a física.",
+   "gancho": "Ao encher uma garrafa, o som da água fica cada vez mais agudo. A coluna de ar está mudando de tamanho.",
+   "palavras": [
+    [
+     "constante elástica",
+     "força necessária para esticar a mola um metro"
+    ],
+    [
+     "envelope",
+     "curva que acompanha os picos de uma oscilação"
+    ],
+    [
+     "harmônico",
+     "cada uma das formas de vibração estacionária"
+    ],
+    [
+     "ressonância",
+     "vibração forte quando a frequência combina"
+    ],
+    [
+     "correção de extremidade",
+     "pequeno prolongamento efetivo do tubo além da boca"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Pendure mochilas diferentes num elástico: mais peso, mais esticão. Esse é o método parado de medir a mola. No outro, você puxa e solta, e um sensor grava o vai e vem. Mais massa, balanço mais lento. A própria mola pesa: conta um terço dela. Os picos vão diminuindo por causa das perdas.",
+     "ex": [
+      "Parado: 2 N esticam a mola 0,1 m, então \\(k = 2/0{,}1 = 20\\,\\mathrm{N/m}\\).",
+      "Mola de 30 g: a massa efetiva ganha \\(30/3 = 10\\,\\mathrm{g}\\).",
+      "Massa de 190 g passa a contar como 200 g."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Método parado",
+       "força contra alongamento"
+      ],
+      "b": [
+       "Método oscilando",
+       "período contra massa"
+      ]
+     }
+    },
+    {
+     "s": "Balance uma corda no ritmo certo e surgem gomos. Um gerador faz isso com precisão. Você sobe a frequência devagar e anota quando aparecem um, dois, três gomos. O peso pendurado estica a corda, e mais tensão dá ondas mais rápidas. As frequências saem em passos iguais, e a inclinação da reta dá a velocidade.",
+     "ex": [
+      "Corda de 1 m com primeiro gomo em 20 Hz.",
+      "Os próximos saem em \\(2 \\times 20 = 40\\) e \\(3 \\times 20 = 60\\,\\mathrm{Hz}\\).",
+      "Velocidade: \\(v = 2 L f_1 = 2 \\times 1 \\times 20 = 40\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        1,
+        20
+       ],
+       [
+        2,
+        40
+       ],
+       [
+        3,
+        60
+       ],
+       [
+        4,
+        80
+       ]
+      ],
+      "x": "n (gomos)",
+      "y": "f (Hz)"
+     }
+    },
+    {
+     "s": "Sopre ou toque um diapasão na boca de um tubo com água. Em certas alturas o som fica alto: a coluna de ar ressoa. Baixando a água, há outra posição forte. A distância entre as duas é meia onda. Usar a diferença elimina um pequeno efeito na boca do tubo. Com a frequência, sai a velocidade do som.",
+     "ex": [
+      "Ressonâncias com colunas de 0,25 e 0,75 m.",
+      "Onda: \\(2 \\times (0{,}75 - 0{,}25) = 1\\,\\mathrm{m}\\).",
+      "Diapasão de 340 Hz: \\(v = 340 \\times 1 = 340\\,\\mathrm{m/s}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "v = 2f(L_2 - L_1)",
+      "leg": [
+       "f: frequência",
+       "L₁ e L₂: duas ressonâncias seguidas"
+      ]
+     }
+    },
+    {
+     "s": "Os três roteiros seguem a mesma receita: mude uma coisa que você controla, meça a frequência ou o tempo e faça uma reta. A inclinação traz a física, e o ponto de cruzamento pega o erro fixo. Com sensores, ajuste a curva inteira. O <b>fator Q</b> diz quão estreita e alta é a ressonância.",
+     "ex": [
+      "Questão: \\(T^2\\) contra \\(m\\) tem inclinação \\(2\\,\\mathrm{s^2/kg}\\). Qual o \\(k\\)?",
+      "A inclinação é \\(4\\pi^2/k\\).",
+      "\\(k = 4\\pi^2/2 \\approx 19{,}7\\,\\mathrm{N/m}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Experimento",
+       "Eixos"
+      ],
+      "lin": [
+       [
+        "mola",
+        "T² e massa"
+       ],
+       [
+        "corda",
+        "f e número de gomos"
+       ],
+       [
+        "tubo",
+        "L e 2n-1"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A mola tem massa e parte dela conta.",
+    "Na corda, frequência cresce em passos iguais.",
+    "Use duas ressonâncias para eliminar a correção do tubo.",
+    "Compare nas mesmas condições do experimento."
+   ]
+  },
+  {
+   "t": "Laboratório de termodinâmica: calorimetria, lei dos gases e equivalente mecânico do calor",
+   "frase": "Nos experimentos de calor, o principal é controlar e estimar a energia que escapa para o ambiente.",
+   "gancho": "Você mistura café quente com leite frio e quer adivinhar a temperatura final. A xícara também entra na conta.",
+   "palavras": [
+    [
+     "calorímetro",
+     "recipiente isolado usado para medir trocas de calor"
+    ],
+    [
+     "calor específico",
+     "energia para aquecer um grama em um grau"
+    ],
+    [
+     "capacidade térmica",
+     "energia para aquecer o objeto inteiro em um grau"
+    ],
+    [
+     "volume morto",
+     "gás escondido no tubo que a escala não mostra"
+    ],
+    [
+     "equivalente mecânico",
+     "quantos joules valem uma caloria"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Junte água quente e fria numa garrafa térmica. O calor que uma perde, a outra ganha, e o próprio recipiente fica com uma parte. Primeiro descobrimos quanto o <b>calorímetro</b> absorve. Depois colocamos um metal quente na água fria e a temperatura final revela o calor específico dele. Transfira rápido para não esfriar no ar.",
+     "ex": [
+      "100 g de água a 50 graus entram em 100 g a 10, sem perdas e sem contar o pote.",
+      "Massas iguais: a final é \\((50+10)/2\\).",
+      "Dá \\(30\\,^{\\circ}\\mathrm{C}\\); se der menos, o pote pegou calor."
+     ],
+     "v": {
+      "tipo": "balanca",
+      "esq": "calor cedido",
+      "dir": "calor recebido + pote",
+      "leg": ""
+     }
+    },
+    {
+     "s": "Aperte uma seringa tampada: o ar resiste mais quanto menor o espaço. Essa é a <b>lei de Boyle</b>, com temperatura fixa. Em volume fixo, a pressão sobe em linha reta com a temperatura. Prolongando a reta até pressão zero, achamos o zero absoluto. Espere o gás esfriar após apertar e lembre do ar no tubinho.",
+     "ex": [
+      "A pressão é 100 kPa a 0 graus e 136,6 kPa a 100 graus.",
+      "Sobe \\(0{,}366\\,\\mathrm{kPa}\\) por grau.",
+      "Zero em \\(-100/0{,}366 \\approx -273\\,^{\\circ}\\mathrm{C}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        -273,
+        0
+       ],
+       [
+        0,
+        100
+       ],
+       [
+        100,
+        136.6
+       ]
+      ],
+      "x": "temperatura (°C)",
+      "y": "p (kPa)"
+     }
+    },
+    {
+     "s": "Esfregue as mãos e elas esquentam: trabalho vira calor. No aparelho de <b>Callendar</b>, você gira um cilindro contra uma fita que segura um peso. Contando voltas, sabe o trabalho em joules. Medindo o aquecimento, sabe o calor em calorias. Dividindo um pelo outro, sai quantos joules há numa caloria. O valor aceito é 4,186.",
+     "ex": [
+      "Trabalho de \\(840\\,\\mathrm{J}\\) aquece o cilindro.",
+      "O termômetro indica que entraram \\(200\\,\\mathrm{cal}\\).",
+      "\\(J = 840/200 = 4{,}2\\,\\mathrm{J/cal}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Meça massa e diâmetro",
+       "Esfrie o cilindro",
+       "Gire contando voltas",
+       "Anote a temperatura",
+       "Divida W por Q"
+      ]
+     }
+    },
+    {
+     "s": "Uma sopa no prato esfria mesmo enquanto você mede. Registre a temperatura no tempo, antes e depois da mistura, e prolongue as retas até o instante dela. Tampe, agite e seja rápido. Na discussão, veja o sentido: numa mistura com metal quente, perdas fazem a água esquentar menos e o calor específico sair menor.",
+     "ex": [
+      "Questão: no Callendar, o calor escapa. O que ocorre com \\(J\\)?",
+      "O aquecimento fica menor, então \\(Q\\) calculado diminui.",
+      "Como \\(J = W/Q\\), o valor de \\(J\\) sai maior."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Experimento",
+       "Efeito da perda"
+      ],
+      "lin": [
+       [
+        "mistura com metal",
+        "calor específico menor"
+       ],
+       [
+        "Callendar",
+        "J maior"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Inclua o calorímetro no balanço de calor.",
+    "Espere o gás voltar à temperatura antes de ler.",
+    "Trabalho mecânico também aquece.",
+    "Perdas têm sinal previsível: use isso na discussão."
+   ]
+  },
+  {
+   "t": "Instrumentos e circuitos: multímetro, osciloscópio, circuito RC e ponte de Wheatstone",
+   "frase": "Os instrumentos também fazem parte do circuito, e usá-los bem evita medir algo que você alterou.",
+   "gancho": "Para testar uma pilha você encosta um aparelho nela. Mas o aparelho também puxa um pouco de corrente.",
+   "palavras": [
+    [
+     "multímetro",
+     "aparelho que mede tensão, corrente e resistência"
+    ],
+    [
+     "efeito de carga",
+     "alteração que o próprio instrumento causa no circuito"
+    ],
+    [
+     "osciloscópio",
+     "aparelho que desenha a tensão ao longo do tempo"
+    ],
+    [
+     "trigger",
+     "ajuste que faz o desenho ficar parado na tela"
+    ],
+    [
+     "ponte de Wheatstone",
+     "montagem que compara resistências quando a corrente central zera"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Para medir quanta água passa num cano, o medidor vai no caminho. A corrente é igual: o amperímetro entra em <b>série</b>. A tensão é a diferença entre dois pontos: o voltímetro vai ao lado, em <b>paralelo</b>. O manual informa a exatidão, em porcentagem mais dígitos. Um voltímetro com pouca resistência muda o que mede.",
+     "ex": [
+      "Leitura 5,00 V, manual: 1% mais 2 dígitos de 0,01 V.",
+      "Limite: \\(0{,}05 + 0{,}02 = 0{,}07\\,\\mathrm{V}\\).",
+      "Incerteza: \\(0{,}07/\\sqrt3 \\approx 0{,}04\\,\\mathrm{V}\\)."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Voltímetro",
+       "paralelo, resistência muito alta"
+      ],
+      "b": [
+       "Amperímetro",
+       "série, resistência muito baixa"
+      ]
+     }
+    },
+    {
+     "s": "O monitor do hospital desenha o coração no tempo. O <b>osciloscópio</b> faz isso com a tensão. A altura diz quantos volts, a largura de um ciclo diz o período. O <b>trigger</b> faz cada varredura começar no mesmo ponto, e a imagem para. Ele mede tempos com grande exatidão; amplitudes, com menos.",
+     "ex": [
+      "Um sinal ocupa 4 divisões na vertical, a 0,5 V cada: \\(4 \\times 0{,}5 = 2\\,\\mathrm{V}\\) de pico a pico.",
+      "Um ciclo ocupa 4 divisões de 0,5 ms: \\(T = 2\\,\\mathrm{ms}\\).",
+      "Frequência: \\(1/0{,}002 = 500\\,\\mathrm{Hz}\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Ajuste a escala",
+       "Ajuste o trigger",
+       "Conte as divisões",
+       "Multiplique pela escala"
+      ]
+     }
+    },
+    {
+     "s": "Um balde com furo perde água depressa quando está cheio e devagar quando está quase vazio. O capacitor descarregando pelo resistor faz igual. O tempo típico é \\(\\tau\\), resistência vezes capacitância. Para ver uma reta, desenhe o logaritmo da tensão contra o tempo: a inclinação dá \\(\\tau\\) e, medindo a resistência, a capacitância.",
+     "ex": [
+      "A tensão cai à metade a cada 0,7 s.",
+      "Começando em 8 V: 4 V, depois 2 V e 1 V.",
+      "Como \\(t_{1/2} = 0{,}693\\,\\tau\\), \\(\\tau \\approx 0{,}7/0{,}693 \\approx 1{,}0\\,\\mathrm{s}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        8
+       ],
+       [
+        0.7,
+        4
+       ],
+       [
+        1.4,
+        2
+       ],
+       [
+        2.1,
+        1
+       ]
+      ],
+      "x": "t (s)",
+      "y": "V (volts)"
+     }
+    },
+    {
+     "s": "Numa balança de pratos você compara o desconhecido com um peso conhecido até equilibrar. A <b>ponte de Wheatstone</b> faz isso com resistências. Você desliza um contato num fio até o medidor central marcar zero. Então a razão dos pedaços do fio é a razão das resistências. Com o equilíbrio perto do meio, a medida fica melhor.",
+     "ex": [
+      "Padrão de \\(100\\,\\mathrm{\\Omega}\\), equilíbrio em 40 cm de um fio de 100 cm.",
+      "\\(R_x = 100 \\times 40/(100 - 40)\\).",
+      "\\(R_x \\approx 66{,}7\\,\\mathrm{\\Omega}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "R_x = R_p \\frac{\\ell}{L - \\ell}",
+      "leg": [
+       "R_x: desconhecida",
+       "R_p: padrão",
+       "ℓ: posição do cursor",
+       "L: comprimento do fio"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Voltímetro em paralelo, amperímetro em série.",
+    "A exatidão do manual costuma dominar a incerteza.",
+    "Tempos saem bem no osciloscópio.",
+    "Na ponte, o equilíbrio não depende da calibração do medidor."
+   ]
+  },
+  {
+   "t": "Laboratório de eletromagnetismo: campo de bobina com sensor Hall, indução e razão e/m",
+   "frase": "Com bobinas, sensores e um feixe de elétrons você testa as leis do magnetismo na bancada.",
+   "gancho": "O celular tem uma bússola digital e sabe para onde você aponta. Dentro dele há um sensor de campo magnético.",
+   "palavras": [
+    [
+     "sensor Hall",
+     "lâmina que gera tensão proporcional ao campo magnético"
+    ],
+    [
+     "bobina de prova",
+     "bobina pequena usada para sentir um campo variável"
+    ],
+    [
+     "razão carga sobre massa",
+     "carga do elétron dividida por sua massa"
+    ],
+    [
+     "bobinas de Helmholtz",
+     "par de bobinas que cria campo quase uniforme"
+    ],
+    [
+     "medida diferencial",
+     "repetir de outro jeito para que um erro se cancele"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma balança se zera antes de pesar. O <b>sensor Hall</b> também: desligue a bobina e zere, para descontar o campo da Terra. Depois ligue e meça no centro, mudando a corrente, e ao longo do eixo, mudando a distância. O campo cresce junto com a corrente e enfraquece ao afastar. Sonda torta mede menos.",
+     "ex": [
+      "No centro, a bobina dá \\(1{,}26\\,\\mathrm{mT}\\) por ampère.",
+      "Com 0,5 A: \\(1{,}26 \\times 0{,}5 = 0{,}63\\,\\mathrm{mT}\\).",
+      "Dobrando para 1 A, o campo dobra."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        1.257
+       ],
+       [
+        5,
+        0.899
+       ],
+       [
+        10,
+        0.444
+       ],
+       [
+        15,
+        0.214
+       ]
+      ],
+      "x": "z (cm)",
+      "y": "B (mT)"
+     }
+    },
+    {
+     "s": "A luz de uma lanterna de dínamo aumenta quando você gira mais rápido. A tensão induzida cresce com a rapidez da mudança do campo, com o número de espiras e com o tamanho do campo. Uma bobina grande cria o campo variável e uma pequena o sente. Um ímã caindo por uma bobina dá um pulso para cada lado.",
+     "ex": [
+      "Em 50 Hz a bobina de prova mostra \\(20\\,\\mathrm{mV}\\).",
+      "Mantendo a corrente, passe para 150 Hz, o triplo.",
+      "A tensão deve ir a \\(3 \\times 20 = 60\\,\\mathrm{mV}\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        50,
+        20
+       ],
+       [
+        100,
+        40
+       ],
+       [
+        150,
+        60
+       ]
+      ],
+      "x": "f (Hz)",
+      "y": "tensão (mV)"
+     }
+    },
+    {
+     "s": "Jogue duas bolas com a mesma força numa curva: a mais leve é desviada mais. Elétrons acelerados por uma tensão entram num campo e fazem um círculo visível num tubo. Medindo o diâmetro, a tensão e o campo, sai a carga dividida pela massa. Alinhe o olho com a imagem no espelho para ler bem o raio.",
+     "ex": [
+      "\\(V = 200\\,\\mathrm{V}\\), \\(B = 1\\,\\mathrm{mT}\\), raio de 5 cm.",
+      "\\(e/m = 2 \\times 200/(0{,}001^2 \\times 0{,}05^2)\\).",
+      "Dá \\(1{,}6 \\times 10^{11}\\,\\mathrm{C/kg}\\)."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "\\frac{e}{m} = \\frac{2V}{B^2 r^2}",
+      "leg": [
+       "V: tensão de aceleração",
+       "B: campo",
+       "r: raio da órbita"
+      ]
+     }
+    },
+    {
+     "s": "Para pesar seu gato, você sobe na balança com ele e depois sozinho. Assim o que você não quer some na subtração. Nos campos é igual: zere o sensor, inverta a corrente, faça a média. A geometria das bobinas costuma ser o maior defeito fixo, então meça o campo sempre que puder, além de calculá-lo.",
+     "ex": [
+      "Com a corrente num sentido o sensor lê 105; no outro, \\(-95\\).",
+      "Campo da bobina: \\((105 + 95)/2 = 100\\).",
+      "Sobra fixa: \\((105 - 95)/2 = 5\\), que foi cancelada."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Truque",
+       "Cancela"
+      ],
+      "lin": [
+       [
+        "zerar o sensor",
+        "campo de fundo"
+       ],
+       [
+        "inverter a corrente",
+        "deslocamento fixo"
+       ],
+       [
+        "girar o tubo",
+        "campo da Terra"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Zere o sensor com a corrente desligada.",
+    "A tensão induzida cresce com a frequência.",
+    "O raio da órbita entra ao quadrado.",
+    "Planeje o experimento para os erros se cancelarem."
+   ]
+  }
+ ]
+}

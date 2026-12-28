@@ -1,0 +1,1048 @@
+{
+ "slug": "mecanica-celeste",
+ "aulas": [
+  {
+   "t": "Leis de Kepler e gravitação",
+   "frase": "Os planetas andam em elipses, e a gravidade explica o ritmo deles e permite pesar o Sol.",
+   "gancho": "Ninguém tem uma balança para o Sol. Mesmo assim você pode descobrir o peso dele só olhando quanto a Terra demora numa volta.",
+   "palavras": [
+    [
+     "elipse",
+     "círculo achatado, com dois pontos especiais chamados focos"
+    ],
+    [
+     "semieixo maior",
+     "metade do comprimento da elipse no lado mais longo"
+    ],
+    [
+     "excentricidade",
+     "número de 0 a 1 que mede o achatamento"
+    ],
+    [
+     "periélio",
+     "ponto da órbita mais perto do Sol"
+    ],
+    [
+     "momento angular",
+     "quantidade de giro, que se conserva se nada torce o movimento"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Prenda um barbante em dois pregos e estique com um lápis. O desenho é uma <b>elipse</b>, e cada prego é um <b>foco</b>. Kepler descobriu que os planetas fazem esse desenho, com o Sol num foco. Também viu que eles correm mais perto do Sol, e que órbitas maiores demoram mais. A <b>excentricidade</b> \\(e\\) diz quanto a elipse é achatada.",
+     "ex": [
+      "Uma órbita com \\(a = 10\\) e \\(e = 0{,}2\\).",
+      "Ponto mais perto: \\(10 \\times (1 - 0{,}2) = 8\\).",
+      "Ponto mais longe: \\(10 \\times (1 + 0{,}2) = 12\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Lei",
+       "o que diz"
+      ],
+      "lin": [
+       [
+        "primeira",
+        "órbita é elipse, Sol num foco"
+       ],
+       [
+        "segunda",
+        "áreas iguais em tempos iguais"
+       ],
+       [
+        "terceira",
+        "período ao quadrado segue o semieixo ao cubo"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Uma patinadora gira mais rápido quando fecha os braços. O planeta faz algo parecido. A gravidade puxa sempre na direção do Sol, sem torcer o movimento. Por isso o <b>momento angular</b> não muda: chegando perto, o planeta precisa acelerar. Nos pontos mais perto e mais longe, distância vezes velocidade dá o mesmo resultado.",
+     "ex": [
+      "Mais perto: distância \\(2\\), velocidade \\(30\\). Produto: \\(60\\).",
+      "Mais longe: distância \\(6\\).",
+      "Velocidade: \\(60/6 = 10\\), três vezes menor."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "r_p v_p = r_a v_a",
+      "leg": [
+       "r: distância ao Sol",
+       "v: velocidade",
+       "p e a: periélio e afélio"
+      ]
+     }
+    },
+    {
+     "s": "Gire uma pedra presa num barbante: a mão puxa e a pedra faz a volta. A gravidade é o barbante do planeta. Newton mostrou que ela enfraquece com o quadrado da distância. Daí sai a terceira lei, com um bônus: medindo o tempo da volta e o tamanho da órbita, você calcula a massa do astro do centro.",
+     "ex": [
+      "Estrela de 1 massa solar, planeta a \\(a = 4\\,\\mathrm{UA}\\).",
+      "\\(T^2 = 4^3 = 64\\).",
+      "\\(T = 8\\) anos."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "a = 1 UA",
+        1
+       ],
+       [
+        "a = 4 UA",
+        8
+       ],
+       [
+        "a = 9 UA",
+        27
+       ]
+      ],
+      "un": "anos"
+     }
+    },
+    {
+     "s": "A mesma regra serve para qualquer coisa em órbita: duas estrelas, um cometa ou um satélite. Em estrelas duplas, ela dá a soma das duas massas. No centro da nossa galáxia, o giro de uma estrela revela um buraco negro. E um satélite bem alto leva 1 dia para dar a volta, parecendo parado no céu.",
+     "ex": [
+      "Duas estrelas com \\(a = 2\\,\\mathrm{UA}\\) e \\(T = 2\\) anos.",
+      "Soma das massas: \\(2^3/2^2 = 8/4 = 2\\).",
+      "São 2 massas solares juntas."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Corpo",
+       "período"
+      ],
+      "lin": [
+       [
+        "Estação Espacial",
+        "92 min"
+       ],
+       [
+        "satélite geoestacionário",
+        "23 h 56 min"
+       ],
+       [
+        "cometa Halley",
+        "75 anos"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A órbita é uma elipse com o Sol num foco.",
+    "O planeta corre mais perto do Sol.",
+    "Período ao quadrado cresce como o semieixo ao cubo.",
+    "Período e tamanho da órbita revelam a massa central."
+   ]
+  },
+  {
+   "t": "O problema de dois corpos e as órbitas",
+   "frase": "Dois corpos que se atraem descrevem curvas conhecidas, e a equação de Kepler diz onde eles estão.",
+   "gancho": "Um aplicativo mostra onde a Estação Espacial estará às 20 h de hoje. Você vai ver a ideia que permite essa previsão.",
+   "palavras": [
+    [
+     "baricentro",
+     "o ponto de equilíbrio entre dois corpos"
+    ],
+    [
+     "massa reduzida",
+     "massa que substitui as duas, tratando o problema como um corpo só"
+    ],
+    [
+     "cônica",
+     "círculo, elipse, parábola ou hipérbole"
+    ],
+    [
+     "anomalia",
+     "um ângulo que marca a posição na órbita"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa gangorra, o ponto de equilíbrio fica perto da criança mais pesada. Dois astros também giram em torno desse ponto, o <b>baricentro</b>. O leve faz um círculo grande, o pesado faz um pequeno. Para calcular, juntamos tudo num só corpo, com a <b>massa reduzida</b>, que gira em torno da massa total. Até o Sol balança por causa de Júpiter.",
+     "ex": [
+      "Massas \\(m_1 = 3\\) e \\(m_2 = 1\\), separadas por \\(4\\).",
+      "O baricentro fica a \\(4 \\times 1/4 = 1\\) do mais pesado.",
+      "Massa reduzida: \\(3 \\times 1/(3 + 1) = 0{,}75\\)."
+     ],
+     "v": {
+      "tipo": "reta",
+      "de": 0,
+      "ate": 4,
+      "passo": 1,
+      "marcas": [
+       [
+        0,
+        "massa 3"
+       ],
+       [
+        1,
+        "baricentro"
+       ],
+       [
+        4,
+        "massa 1"
+       ]
+      ],
+      "leg": "distância entre os corpos"
+     }
+    },
+    {
+     "s": "Jogue uma bola para cima: ela volta. Se fosse rápida o bastante, não voltaria nunca. No espaço é assim, e o formato do caminho depende da energia. Energia negativa prende o corpo: círculo ou elipse. Energia zero dá uma parábola, o limite da fuga. Energia positiva dá uma hipérbole, e o visitante vai embora. Seis números descrevem uma órbita.",
+     "ex": [
+      "Cometa com \\(e = 0{,}5\\): elipse, ele volta.",
+      "Visitante com \\(e = 1{,}2\\): maior que 1, hipérbole.",
+      "Ele passa uma vez só."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Excentricidade",
+       "forma",
+       "volta?"
+      ],
+      "lin": [
+       [
+        "0",
+        "círculo",
+        "sim"
+       ],
+       [
+        "entre 0 e 1",
+        "elipse",
+        "sim"
+       ],
+       [
+        "1",
+        "parábola",
+        "não"
+       ],
+       [
+        "maior que 1",
+        "hipérbole",
+        "não"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Um ônibus que anda rápido nas descidas não se acha só pelo relógio. O planeta também muda de velocidade. A <b>anomalia média</b> \\(M\\) é um ângulo de faz de conta que cresce por igual com o tempo. A <b>anomalia excêntrica</b> \\(E\\) é a ponte até a posição real. A equação de Kepler liga as duas, e se resolve por tentativas.",
+     "ex": [
+      "Período de 12 meses, passaram 3 desde o periélio.",
+      "\\(M = 360 \\times 3/12 = 90^\\circ\\).",
+      "Numa órbita circular, o corpo estaria exatamente a \\(90^\\circ\\)."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Meça o tempo",
+       "Calcule M",
+       "Resolva para E",
+       "Ache distância e ângulo"
+      ]
+     }
+    },
+    {
+     "s": "Dois dançarinos sozinhos repetem o mesmo passo. Com mais gente na pista, um esbarra no outro. Os planetas também se puxam, e a elipse de cada um gira lentamente. Esse giro é a <b>precessão do periélio</b>. Em Mercúrio sobrava um pedacinho sem explicação, \\(43''\\) por século. A relatividade de Einstein explicou.",
+     "ex": [
+      "Sobra de \\(43''\\) por século.",
+      "Em dez séculos: \\(43 \\times 10 = 430''\\).",
+      "Em minutos de arco: \\(430/60 \\approx 7{,}2'\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "planetas",
+        532
+       ],
+       [
+        "relatividade",
+        43
+       ]
+      ],
+      "un": "segundos de arco por século"
+     }
+    }
+   ],
+   "resumo": [
+    "Os dois corpos giram em torno do baricentro.",
+    "A energia decide se a órbita fecha ou escapa.",
+    "A anomalia média cresce no ritmo do relógio.",
+    "Outros planetas fazem a elipse girar devagar."
+   ]
+  },
+  {
+   "t": "Energia orbital e manobras",
+   "frase": "Mudar de órbita é mudar de energia, e cada mudança custa velocidade, paga em combustível.",
+   "gancho": "Numa viagem de carro você calcula a gasolina. Uma sonda até Marte faz o mesmo, mas a conta é feita em velocidade.",
+   "palavras": [
+    [
+     "vis-viva",
+     "fórmula que dá a velocidade em qualquer ponto da órbita"
+    ],
+    [
+     "delta-v",
+     "a mudança de velocidade que o motor precisa fazer"
+    ],
+    [
+     "Hohmann",
+     "caminho em meia elipse entre duas órbitas circulares"
+    ],
+    [
+     "prógrado",
+     "no mesmo sentido do movimento"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Numa rampa de skate, você é rápido embaixo e lento em cima, mas o total de energia se mantém. Na órbita é igual. A energia depende só do tamanho da elipse, o semieixo \\(a\\). Com ela sai a <b>vis-viva</b>, que dá a velocidade em cada distância. Órbitas circulares altas são mais lentas, apesar de terem mais energia.",
+     "ex": [
+      "Unidades com \\(GM = 1\\). Círculo de raio \\(r = 4\\).",
+      "\\(v^2 = 1/r = 0{,}25\\), então \\(v = 0{,}5\\).",
+      "No raio \\(1\\) seria \\(v = 1\\): mais baixo, mais rápido."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Estação",
+        7.67
+       ],
+       [
+        "geoestacionário",
+        3.07
+       ],
+       [
+        "Lua",
+        1.02
+       ]
+      ],
+      "un": "km/s"
+     }
+    },
+    {
+     "s": "Para subir um andar numa torre redonda você usa uma rampa que encosta nos dois. No espaço, a rampa é meia elipse: a <b>transferência de Hohmann</b>. Um empurrão entra na elipse, outro arredonda a órbita lá no alto. Entre planetas é igual, e é preciso partir quando o destino está no lugar certo, a janela de lançamento.",
+     "ex": [
+      "Órbitas de raio \\(1\\) e \\(3\\) (mesma unidade).",
+      "Semieixo da transferência: \\((1 + 3)/2 = 2\\).",
+      "É a média das duas."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Órbita de baixo",
+       "Primeiro empurrão",
+       "Meia elipse",
+       "Segundo empurrão",
+       "Órbita de cima"
+      ]
+     }
+    },
+    {
+     "s": "Virar um caminhão correndo é difícil. Girar o plano de uma órbita também custa caro, então se faz onde a sonda é lenta. Já acelerar rende mais onde ela é rápida: é o <b>efeito Oberth</b>. E há a <b>assistência gravitacional</b>: passando perto de um planeta em movimento, a sonda ganha velocidade sem gastar combustível.",
+     "ex": [
+      "Empurrão pequeno: ganho de energia perto de \\(v \\times \\Delta v\\).",
+      "A \\(10\\,\\mathrm{km/s}\\): \\(10 \\times 0{,}1 = 1\\).",
+      "A \\(2\\,\\mathrm{km/s}\\): \\(2 \\times 0{,}1 = 0{,}2\\), cinco vezes menos."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Efeito Oberth",
+       "motor ligado no ponto mais rápido"
+      ],
+      "b": [
+       "Assistência gravitacional",
+       "ganho de velocidade sem motor"
+      ]
+     }
+    },
+    {
+     "s": "Um mochileiro que leva muita comida precisa de força para carregar a própria comida. O foguete leva o próprio combustível, e por isso a massa cresce muito depressa com o <b>delta-v</b> pedido. Essa é a equação do foguete. Por isso se soltam tanques vazios, os estágios. Motores elétricos gastam pouco, mas empurram muito fraco.",
+     "ex": [
+      "Gases saem a \\(3\\,\\mathrm{km/s}\\). Delta-v de \\(6\\,\\mathrm{km/s}\\).",
+      "Razão de massas: \\(e^{6/3} = e^2 \\approx 7{,}4\\).",
+      "Com \\(3\\,\\mathrm{km/s}\\) seria só \\(e \\approx 2{,}7\\)."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        1
+       ],
+       [
+        3,
+        2.72
+       ],
+       [
+        6,
+        7.39
+       ],
+       [
+        9,
+        20.1
+       ]
+      ],
+      "x": "delta-v (km/s)",
+      "y": "massa inicial / final"
+     }
+    }
+   ],
+   "resumo": [
+    "A energia da órbita depende só do semieixo maior.",
+    "Hohmann usa dois empurrões.",
+    "Empurrão rende mais onde a velocidade é maior.",
+    "O combustível cresce exponencialmente com o delta-v."
+   ]
+  },
+  {
+   "t": "Problema de três corpos e pontos de Lagrange",
+   "frase": "Três corpos não têm fórmula geral, mas há cinco pontos especiais onde dá para estacionar uma sonda.",
+   "gancho": "O telescópio James Webb fica a 1,5 milhão de quilômetros e acompanha a Terra em volta do Sol. Você vai entender esse endereço.",
+   "palavras": [
+    [
+     "caos",
+     "quando diferenças minúsculas no começo viram diferenças enormes depois"
+    ],
+    [
+     "ponto de Lagrange",
+     "lugar onde as forças se equilibram no referencial que gira"
+    ],
+    [
+     "referencial girante",
+     "ponto de vista que roda junto com os dois corpos"
+    ],
+    [
+     "troiano",
+     "asteroide que divide a órbita com um planeta"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Com um só pêndulo você prevê o balanço. Pendure outro embaixo e o movimento vira bagunça. Na gravidade, o terceiro corpo faz isso. Não há fórmula geral, e começos quase iguais terminam bem diferentes: é o <b>caos</b>. Mesmo assim o computador calcula o caminho passo a passo, com boa precisão por um tempo limitado.",
+     "ex": [
+      "Erro inicial de \\(1\\,\\mathrm{m}\\), dobrando a cada período.",
+      "Após 10 períodos: \\(2^{10} = 1\\,024\\,\\mathrm{m}\\).",
+      "Após 20: cerca de 1 milhão de metros."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Dois corpos",
+       "fórmula exata: elipse, parábola ou hipérbole"
+      ],
+      "b": [
+       "Três corpos",
+       "cálculo passo a passo no computador"
+      ]
+     }
+    },
+    {
+     "s": "Imagine um grão num carrossel com duas pessoas grandes girando. O grão sente os dois, mas não os incomoda. Esse é o <b>problema restrito</b>. Vendo do carrossel, as pessoas ficam paradas. Uma conta que se conserva, a <b>constante de Jacobi</b>, diz onde o grão pode ir, como uma cerca invisível que depende da energia dele.",
+     "ex": [
+      "Regra: \\(v^2 = 2\\Omega - C\\), e \\(v^2\\) não pode ser negativo.",
+      "Se \\(2\\Omega = 5\\) e \\(C = 4\\): \\(v^2 = 1\\), pode estar ali.",
+      "Se \\(2\\Omega = 3\\): \\(v^2 = -1\\), lugar proibido."
+     ],
+     "v": {
+      "tipo": "formula",
+      "tex": "C_J = 2\\Omega - v^2",
+      "leg": [
+       "C: constante de Jacobi",
+       "Ω: potencial efetivo",
+       "v: velocidade no referencial girante"
+      ]
+     }
+    },
+    {
+     "s": "No cabo de guerra, existe um ponto onde o lenço quase não se mexe. No carrossel Sol e Terra há cinco: os <b>pontos de Lagrange</b>. L1, L2 e L3 ficam na linha reta, e são como equilibrar uma bola no alto de um morro. L4 e L5 formam triângulos de lados iguais com os dois corpos, e ali um objeto pode ficar.",
+     "ex": [
+      "Triângulo de lados iguais: três ângulos de \\(180/3 = 60^\\circ\\).",
+      "Por isso L4 fica \\(60^\\circ\\) à frente do planeta.",
+      "L5 fica \\(60^\\circ\\) atrás."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Ponto",
+       "onde",
+       "estável?"
+      ],
+      "lin": [
+       [
+        "L1",
+        "entre os dois",
+        "não"
+       ],
+       [
+        "L2",
+        "além do menor",
+        "não"
+       ],
+       [
+        "L3",
+        "oposto, além do maior",
+        "não"
+       ],
+       [
+        "L4 e L5",
+        "60 graus à frente e atrás",
+        "sim, se a massa permitir"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Esses pontos viraram endereços. Em L2, Sol e Terra ficam do mesmo lado, e um só escudo protege o telescópio do calor. Em L1 se vigia o Sol sem interrupção. Perto de L4 e L5 de Júpiter vivem milhares de asteroides, os <b>troianos</b>. Há também caminhos que quase não gastam combustível, mas demoram muito.",
+     "ex": [
+      "Luz a \\(300\\,000\\,\\mathrm{km/s}\\), L2 a \\(1{,}5\\) milhão de km.",
+      "\\(1\\,500\\,000/300\\,000 = 5\\).",
+      "O sinal do telescópio leva 5 segundos."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "L1 Sol e Terra",
+       "SOHO vigia o Sol"
+      ],
+      "b": [
+       "L2 Sol e Terra",
+       "James Webb observa o céu frio"
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "Três corpos não têm solução geral em fórmula.",
+    "Há cinco pontos de Lagrange.",
+    "L1, L2 e L3 são instáveis.",
+    "L4 e L5 guardam os troianos."
+   ]
+  },
+  {
+   "t": "Marés e ressonâncias",
+   "frase": "A gravidade puxa diferente em cada lado de um corpo, e isso gera marés, afasta a Lua e molda órbitas.",
+   "gancho": "Na praia, a água sobe duas vezes por dia, mas a Lua passa uma vez só. A resposta está na diferença de puxão.",
+   "palavras": [
+    [
+     "força de maré",
+     "a diferença de atração entre um lado e outro de um corpo"
+    ],
+    [
+     "rotação síncrona",
+     "girar no mesmo tempo em que se dá a volta"
+    ],
+    [
+     "limite de Roche",
+     "distância abaixo da qual a maré despedaça um satélite"
+    ],
+    [
+     "ressonância",
+     "períodos numa razão de números inteiros pequenos"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Três pessoas em fila são puxadas por uma corda: a primeira com mais força, a última com menos. A fila se estica. A Lua faz isso com a Terra, e surgem dois bojos de água, um de cada lado. É a <b>força de maré</b>. Ela cai com o cubo da distância, por isso a Lua vence o Sol, muito maior.",
+     "ex": [
+      "Mesmo astro, agora ao dobro da distância.",
+      "Maré: \\(1/2^3 = 1/8\\).",
+      "A gravidade cairia só para \\(1/2^2 = 1/4\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Sol",
+        1
+       ],
+       [
+        "Lua",
+        2.2
+       ]
+      ],
+      "un": "maré (Sol = 1)"
+     }
+    },
+    {
+     "s": "Passe a mão sobre um pião girando: o atrito o freia. A Terra gira debaixo dos bojos e os arrasta um pouco à frente. O bojo puxa a Lua e a empurra para longe, enquanto a Terra gira mais devagar. A Lua já foi freada assim até mostrar sempre a mesma face, a <b>rotação síncrona</b>. A maré também aquece a lua Io.",
+     "ex": [
+      "A Lua se afasta \\(3{,}8\\,\\mathrm{cm}\\) por ano.",
+      "Em 100 anos: \\(3{,}8 \\times 100 = 380\\,\\mathrm{cm}\\).",
+      "São \\(3{,}8\\,\\mathrm{m}\\) por século."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Terra gira rápido",
+       "Bojo vai à frente",
+       "Lua é acelerada",
+       "Lua se afasta"
+      ]
+     }
+    },
+    {
+     "s": "Um castelo de areia molhada aguenta, até a onda puxar mais que ele segura. Um satélite muito perto do planeta se desfaz pela maré. Essa fronteira é o <b>limite de Roche</b>, e os anéis de Saturno ficam dentro dela. Mais longe há a <b>esfera de Hill</b>: até onde o planeta consegue manter uma lua, apesar do Sol.",
+     "ex": [
+      "Satélite com a mesma densidade do planeta.",
+      "Roche: \\(2{,}44\\) raios do planeta.",
+      "Planeta de raio \\(10\\): limite em \\(24{,}4\\), e a \\(20\\) o satélite se desfaz."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Limite de Roche",
+       "perto demais: o satélite se desfaz"
+      ],
+      "b": [
+       "Esfera de Hill",
+       "longe demais: o planeta perde o satélite"
+      ]
+     }
+    },
+    {
+     "s": "Empurre um balanço sempre no mesmo ponto e ele sobe cada vez mais. Quando dois períodos formam razões como 2 para 1, os encontros se repetem no mesmo lugar e os puxões se acumulam. É a <b>ressonância</b>. Ela pode limpar faixas do cinturão de asteroides, ou proteger uma órbita, como a de Plutão.",
+     "ex": [
+      "Laplace: Io dá 4 voltas enquanto Europa dá 2 e Ganimedes 1.",
+      "Se Ganimedes leva 7 dias, aproximadamente, Europa leva \\(7/2 = 3{,}5\\).",
+      "Io leva \\(7/4 = 1{,}75\\) dia."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Io",
+        4
+       ],
+       [
+        "Europa",
+        2
+       ],
+       [
+        "Ganimedes",
+        1
+       ]
+      ],
+      "un": "voltas no mesmo tempo"
+     }
+    }
+   ],
+   "resumo": [
+    "A maré vem da diferença de atração, e forma dois bojos.",
+    "O atrito de maré afasta a Lua.",
+    "Perto demais, um satélite se desfaz.",
+    "Ressonâncias podem proteger ou esvaziar órbitas."
+   ]
+  },
+  {
+   "t": "Perturbações e precessão do periélio",
+   "frase": "Pequenos puxões extras fazem as elipses girarem, revelam planetas e ajudam a projetar satélites.",
+   "gancho": "Um carro puxa levemente para um lado e você conclui que há algo errado. Astrônomos acharam um planeta raciocinando assim.",
+   "palavras": [
+    [
+     "perturbação",
+     "força pequena além da atração do corpo central"
+    ],
+    [
+     "elipse osculadora",
+     "a órbita que valeria se as forças extras sumissem agora"
+    ],
+    [
+     "nodo",
+     "ponto onde a órbita cruza o plano de referência"
+    ],
+    [
+     "achatamento",
+     "a Terra ser mais larga no equador que nos polos"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma foto de um carro fazendo curva mostra a direção dele naquele instante. Com as órbitas, fazemos isso: em cada momento desenhamos a elipse que valeria sem os puxões extras. É a <b>elipse osculadora</b>. Ela muda aos poucos. Algumas mudanças vão e voltam. Outras se acumulam por milhares de anos, as <b>seculares</b>.",
+     "ex": [
+      "Um periélio gira \\(2^\\circ\\) a cada mil anos.",
+      "Em 9 mil anos: \\(9 \\times 2 = 18^\\circ\\).",
+      "A oscilação que vai e volta não se soma assim."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Periódicas",
+       "vão e voltam, média zero"
+      ],
+      "b": [
+       "Seculares",
+       "se acumulam sempre no mesmo sentido"
+      ]
+     }
+    },
+    {
+     "s": "Se uma bola rola torta numa mesa, algo invisível pode estar empurrando. Urano não seguia o caminho previsto. Dois astrônomos calcularam onde estaria um planeta capaz de causar o desvio. Apontaram o telescópio e lá estava <b>Netuno</b>. O mesmo raciocínio hoje revela planetas em outras estrelas pelos atrasos nas passagens.",
+     "ex": [
+      "Trânsitos previstos a cada \\(10\\) dias: dias \\(0\\), \\(10\\), \\(20\\).",
+      "Observado o terceiro no dia \\(20{,}01\\).",
+      "Atraso de \\(0{,}01\\) dia, cerca de 14 minutos: algo está puxando."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Preveja a órbita",
+       "Meça o desvio",
+       "Calcule o culpado",
+       "Aponte o telescópio"
+      ]
+     }
+    },
+    {
+     "s": "Um caderno com contas do mês não fecha por um trocado. Em Mercúrio também sobrava: \\(43''\\) por século depois de somar tudo. Não havia planeta escondido. Einstein mostrou que, perto do Sol, a gravidade é um pouco diferente da de Newton. A elipse não fecha e gira um tiquinho a cada volta.",
+     "ex": [
+      "Total medido: \\(5600''\\). Referencial: \\(5025''\\). Planetas: \\(532''\\).",
+      "Explicado sem Einstein: \\(5025 + 532 = 5557''\\).",
+      "Sobra: \\(5600 - 5557 = 43''\\)."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Vênus",
+        277
+       ],
+       [
+        "Júpiter",
+        154
+       ],
+       [
+        "Terra",
+        90
+       ],
+       [
+        "relatividade",
+        43
+       ]
+      ],
+      "un": "segundos de arco por século"
+     }
+    },
+    {
+     "s": "A Terra é um pouco barriguda no equador. Essa barriga, medida por \\(J_2\\), torce o plano das órbitas baixas. Os engenheiros aproveitam. Na órbita <b>heliossíncrona</b>, o plano gira uma volta por ano e o satélite passa sempre na mesma hora solar. Numa inclinação especial, \\(63{,}4^\\circ\\), o ponto mais alto para de girar.",
+     "ex": [
+      "Uma volta de \\(360^\\circ\\) em \\(365\\) dias.",
+      "\\(360/365 \\approx 0{,}986^\\circ\\) por dia.",
+      "Em 30 dias o plano gira quase \\(30^\\circ\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Órbita",
+       "inclinação",
+       "vantagem"
+      ],
+      "lin": [
+       [
+        "heliossíncrona",
+        "perto de 98 graus",
+        "mesma luz a cada passagem"
+       ],
+       [
+        "Molniya",
+        "63,4 graus",
+        "ponto alto fica no mesmo hemisfério"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A órbita real muda devagar.",
+    "Desvios de Urano revelaram Netuno.",
+    "A relatividade explica 43 segundos de arco em Mercúrio.",
+    "O achatamento da Terra serve para projetar satélites."
+   ]
+  },
+  {
+   "t": "Formação e dinâmica do Sistema Solar",
+   "frase": "O Sistema Solar nasceu de um disco de gás e poeira, e depois os planetas mudaram de lugar.",
+   "gancho": "Gire massa de pizza e ela vira um disco. Algo parecido explica por que os planetas andam quase no mesmo plano.",
+   "palavras": [
+    [
+     "disco protoplanetário",
+     "disco de gás e poeira onde os planetas se formam"
+    ],
+    [
+     "linha de neve",
+     "distância a partir da qual a água congela no disco"
+    ],
+    [
+     "planetesimal",
+     "bloco de quilômetros que serve de tijolo para planetas"
+    ],
+    [
+     "migração",
+     "mudança de órbita de um planeta depois de formado"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Uma patinadora que fecha os braços gira mais rápido. Uma nuvem de gás e poeira que encolhe faz o mesmo. Girando, ela não cai toda no centro e se espalha num <b>disco</b>, com a jovem estrela no meio. Por isso os planetas andam quase no mesmo plano e no mesmo sentido. Hoje telescópios fotografam discos assim em outras estrelas.",
+     "ex": [
+      "Regra: \\(t_{\\mathrm{ff}}\\) cai com a raiz da densidade.",
+      "Densidade 4 vezes maior: \\(\\sqrt{4} = 2\\).",
+      "O colapso leva metade do tempo."
+     ],
+     "v": {
+      "tipo": "passos",
+      "itens": [
+       "Nuvem fria",
+       "Gravidade vence a pressão",
+       "Giro acelera",
+       "Disco com estrela no centro"
+      ]
+     }
+    },
+    {
+     "s": "No inverno, a água congela onde está frio e vira gelo que dá para empilhar. No disco, além de certa distância, a <b>linha de neve</b>, havia rocha e gelo. Mais material permitiu núcleos grandes, que puxaram gás e viraram gigantes. Perto do Sol só rocha e metal, e nasceram planetas pequenos.",
+     "ex": [
+      "Regra: \\(T \\approx 278/\\sqrt{r}\\), com \\(r\\) em UA.",
+      "Em \\(4\\,\\mathrm{UA}\\): \\(278/2 = 139\\,\\mathrm{K}\\), frio para gelo.",
+      "Em \\(1\\,\\mathrm{UA}\\): \\(278\\,\\mathrm{K}\\), quente demais para haver gelo."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Dentro da linha de neve",
+       "rocha e metal: planetas pequenos"
+      ],
+      "b": [
+       "Fora da linha de neve",
+       "mais gelo: núcleos grandes e gás"
+      ]
+     }
+    },
+    {
+     "s": "Nem todo mundo mora onde nasceu, e planetas também não. Trocando giro com o gás e com pedaços menores, eles <b>migram</b>. No modelo Grand Tack, Júpiter foi para dentro e voltou, o que ajudaria a explicar o Marte pequeno. No modelo de Nice, os gigantes eram mais juntos e depois se desarrumaram. Os detalhes ainda são debatidos.",
+     "ex": [
+      "Júpiter fica hoje perto de \\(5{,}2\\,\\mathrm{UA}\\).",
+      "O Grand Tack o leva até \\(1{,}5\\,\\mathrm{UA}\\).",
+      "Ida de \\(5{,}2 - 1{,}5 = 3{,}7\\,\\mathrm{UA}\\), se partisse dali."
+     ],
+     "v": {
+      "tipo": "compara",
+      "a": [
+       "Grand Tack",
+       "Júpiter vai para dentro e volta"
+      ],
+      "b": [
+       "Modelo de Nice",
+       "gigantes se afastam após instabilidade"
+      ]
+     }
+    },
+    {
+     "s": "Depois de uma obra sobram entulhos em certos cantos. O <b>cinturão de asteroides</b> é o que não virou planeta. O <b>cinturão de Kuiper</b>, além de Netuno, guarda corpos gelados. Muito mais longe, a <b>nuvem de Oort</b> manda cometas. O Sol tem quase toda a massa, mas Júpiter carrega a maior parte do giro.",
+     "ex": [
+      "Massa do Sol: \\(99{,}86\\%\\) do total.",
+      "Resto: \\(100 - 99{,}86 = 0{,}14\\%\\).",
+      "Essa fatia pequena leva mais de \\(99\\%\\) do giro."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Região",
+       "distância em UA",
+       "o que há"
+      ],
+      "lin": [
+       [
+        "asteroides",
+        "2,1 a 3,3",
+        "rocha e metal"
+       ],
+       [
+        "Kuiper",
+        "30 a 50",
+        "corpos gelados"
+       ],
+       [
+        "Oort",
+        "milhares",
+        "cometas de período longo"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A nuvem colapsou e virou um disco.",
+    "Além da linha de neve havia mais sólidos.",
+    "Os planetas migraram.",
+    "As marcas aparecem nos asteroides e cometas."
+   ]
+  },
+  {
+   "t": "Exoplanetas e métodos de detecção",
+   "frase": "Quase não vemos planetas de outras estrelas, mas percebemos o balanço e a sombra que eles causam.",
+   "gancho": "Uma mosca passa na frente de um poste de luz. Você quase não a vê, mas o brilho muda. Assim se acham planetas.",
+   "palavras": [
+    [
+     "exoplaneta",
+     "planeta que gira em torno de outra estrela"
+    ],
+    [
+     "velocidade radial",
+     "rapidez com que a estrela se aproxima ou se afasta de nós"
+    ],
+    [
+     "trânsito",
+     "passagem do planeta na frente da estrela"
+    ],
+    [
+     "zona habitável",
+     "faixa onde poderia haver água líquida"
+    ],
+    [
+     "viés de seleção",
+     "a amostra mostrar só o que é fácil de achar"
+    ]
+   ],
+   "secoes": [
+    {
+     "s": "Antes de 1992 não se conhecia nenhum planeta fora do Sistema Solar. Hoje são mais de 6 mil. Vieram surpresas, como gigantes colados à estrela. A <b>zona habitável</b> é a distância em que não é quente nem frio demais para água líquida. Estar nela não garante vida nem água: a atmosfera também conta.",
+     "ex": [
+      "A Terra sem estufa teria \\(255\\,\\mathrm{K}\\).",
+      "A média real é \\(288\\,\\mathrm{K}\\).",
+      "O efeito estufa soma \\(288 - 255 = 33\\,\\mathrm{K}\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Ano",
+       "marco"
+      ],
+      "lin": [
+       [
+        "1992",
+        "planetas em torno de um pulsar"
+       ],
+       [
+        "1995",
+        "51 Pegasi b"
+       ],
+       [
+        "2009",
+        "telescópio Kepler"
+       ],
+       [
+        "2018",
+        "telescópio TESS"
+       ]
+      ]
+     }
+    },
+    {
+     "s": "Gire segurando um cachorro que puxa a coleira: você também balança. A estrela balança porque o planeta a puxa. Quando ela vem na nossa direção, a luz fica um pouco mais azul, e quando se afasta, mais vermelha. Só vemos a parte do movimento voltada para nós, então o método dá a <b>massa mínima</b>.",
+     "ex": [
+      "Órbita inclinada com \\(\\operatorname{sen} i = 0{,}5\\).",
+      "Medimos \\(m \\operatorname{sen} i = 1\\) massa de Júpiter.",
+      "Massa real: \\(1/0{,}5 = 2\\) massas de Júpiter."
+     ],
+     "v": {
+      "tipo": "barras",
+      "itens": [
+       [
+        "Júpiter",
+        12.5
+       ],
+       [
+        "Terra",
+        0.09
+       ]
+      ],
+      "un": "m/s no Sol"
+     }
+    },
+    {
+     "s": "Quando um inseto passa na frente de uma lâmpada, ela escurece um pouco. No <b>trânsito</b> é o mesmo. A queda de luz revela o tamanho do planeta comparado ao da estrela. Só funciona se a órbita for vista quase de lado, o que é raro. Com a massa do outro método, sai a densidade.",
+     "ex": [
+      "Planeta com \\(1/10\\) do raio da estrela.",
+      "Queda: \\((1/10)^2 = 1/100\\).",
+      "A estrela perde \\(1\\%\\) do brilho."
+     ],
+     "v": {
+      "tipo": "grafico",
+      "pts": [
+       [
+        0,
+        100
+       ],
+       [
+        1,
+        100
+       ],
+       [
+        2,
+        99
+       ],
+       [
+        3,
+        99
+       ],
+       [
+        4,
+        100
+       ],
+       [
+        5,
+        100
+       ]
+      ],
+      "x": "tempo",
+      "y": "brilho (%)"
+     }
+    },
+    {
+     "s": "Há outras maneiras. Fotografar o planeta exige tapar o brilho da estrela. A <b>astrometria</b> mede o balanço da posição no céu. A <b>microlente</b> usa a gravidade como lupa. Cada uma enxerga um tipo, como redes de furos diferentes pescam peixes diferentes. Isso é <b>viés de seleção</b>: o que achamos não é uma amostra justa.",
+     "ex": [
+      "Numa rede pescam-se \\(9\\) peixes grandes e \\(1\\) pequeno.",
+      "No lago há \\(9\\) grandes e \\(91\\) pequenos.",
+      "A rede mostra \\(90\\%\\) grandes, o lago só \\(9\\%\\)."
+     ],
+     "v": {
+      "tipo": "tabela",
+      "cab": [
+       "Método",
+       "vê melhor"
+      ],
+      "lin": [
+       [
+        "velocidade radial",
+        "planetas pesados e próximos"
+       ],
+       [
+        "trânsito",
+        "planetas próximos, órbita de lado"
+       ],
+       [
+        "imagem",
+        "jovens e distantes"
+       ],
+       [
+        "microlente",
+        "planetas frios"
+       ]
+      ]
+     }
+    }
+   ],
+   "resumo": [
+    "A velocidade radial dá a massa mínima.",
+    "O trânsito dá o raio.",
+    "Juntos, dão a densidade.",
+    "Cada método acha um tipo de planeta."
+   ]
+  }
+ ]
+}
