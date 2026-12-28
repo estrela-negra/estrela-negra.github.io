@@ -497,8 +497,9 @@
     filhos.forEach(function (x) { if (x.matches("h2[id]")) bl++; x.setAttribute("data-bl", Math.max(0, bl)); });
     M.nBl = bl + 1; if (M.nBl < 2) return;
     for (var k = 0; k < M.nBl - 1; k++) { var ult = filhos.filter(function (x) { return +x.getAttribute("data-bl") === k; }).pop(); var bt = document.createElement("button"); bt.type = "button"; bt.className = "vpill mx-cont"; bt.setAttribute("data-cont", k + 1); bt.innerHTML = "Continuar <span>" + (k + 2) + "/" + M.nBl + "</span>"; ult.insertAdjacentElement("afterend", bt); if (ult.classList.contains("mx-ck") && !ult.classList.contains("mx-ok") && !ult.classList.contains("mx-no")) bt.disabled = true; }
+    ate = M.nBl - 1;  // V81: teoria inteira aberta, sem esperar a resposta das checagens
     M.mostraAte(sec, ate);
-    sec.insertAdjacentHTML("afterbegin", ""); var tudo = document.createElement("button"); tudo.type = "button"; tudo.className = "mx-tudo"; tudo.textContent = "Mostrar a teoria inteira"; sec.querySelector(".au-ph").appendChild(tudo);
+    sec.insertAdjacentHTML("afterbegin", ""); var tudo = document.createElement("button"); tudo.type = "button"; tudo.className = "mx-tudo"; tudo.textContent = "Mostrar a teoria inteira"; sec.querySelector(".au-ph").appendChild(tudo); tudo.hidden = ate >= M.nBl - 1;
     tudo.onclick = function () { M.mostraAte(sec, M.nBl - 1); };
     sec.addEventListener("click", function (e) { var b = e.target.closest("[data-cont]"); if (!b) return; var k = +b.getAttribute("data-cont"); M.mostraAte(sec, k); M.api.salva(function (s) { s.mx = s.mx || {}; s.mx.bl = Math.max(s.mx.bl || 0, k); }); var h = sec.querySelector('h2[data-bl="' + k + '"]'); if (h) scrollTo({ top: h.getBoundingClientRect().top + scrollY - 110, behavior: "smooth" }); });
   };

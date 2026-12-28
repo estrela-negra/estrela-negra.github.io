@@ -17,7 +17,7 @@
   function chaveModo() {
     if (document.querySelector(".j-modo")) return;
     var el = document.createElement("div"); el.className = "j-modo"; el.setAttribute("role", "group"); el.setAttribute("aria-label", "Layout da plataforma");
-    el.innerHTML = '<span class="j-modo-t">Layout</span><button type="button" data-jmodo="jogo" aria-pressed="' + (MODO === "jogo") + '"><i>✦</i><span class="j-mx">Modelo </span>gamificado</button><button type="button" data-jmodo="classico" aria-pressed="' + (MODO === "classico") + '"><i>◻</i><span class="j-mx">Modelo </span>clássico</button><span class="j-modo-s"></span>' + botaoTema() + (MODO === "jogo" ? (function () { var t = ""; try { t = localStorage.getItem("pt_arte") === "pintura" ? "" : "traco"; } catch (x) { t = "traco"; } return '<span class="j-modo-s j-modo-s2"></span><span class="j-modo-t j-modo-ta">Personagens</span><button type="button" data-jarte="traco" aria-pressed="' + (!!t) + '" title="Personagens em traço (padrão)">Traço</button><button type="button" data-jarte="" aria-pressed="' + (!t) + '" title="Personagens em pintura">Pintura</button>'; })() : "");
+    el.innerHTML = '<span class="j-modo-t">Layout</span><span class="j-seg"><button type="button" data-jmodo="jogo" aria-pressed="' + (MODO === "jogo") + '"><i>✦</i><span class="j-mx">Modelo </span>gamificado</button><button type="button" data-jmodo="classico" aria-pressed="' + (MODO === "classico") + '"><i>◻</i><span class="j-mx">Modelo </span>clássico</button></span><span class="j-modo-s"></span><span class="j-seg">' + botaoTema() + "</span>" + (MODO === "jogo" ? (function () { var t = ""; try { t = localStorage.getItem("pt_arte") === "pintura" ? "" : "traco"; } catch (x) { t = "traco"; } return '<span class="j-modo-s j-modo-s2"></span><span class="j-seg"><span class="j-modo-t j-modo-ta">Personagens</span><button type="button" data-jarte="traco" aria-pressed="' + (!!t) + '" title="Personagens em traço (padrão)">Traço</button><button type="button" data-jarte="" aria-pressed="' + (!t) + '" title="Personagens em pintura">Pintura</button></span>'; })() : "");
     var alvo = document.querySelector(".pt-topbar");
     if (alvo) alvo.insertBefore(el, alvo.firstChild); else { var pt = document.getElementById("pt") || document.querySelector(".pt-app2"); if (pt) pt.parentNode.insertBefore(el, pt); }
     el.addEventListener("click", function (e) {
@@ -1321,7 +1321,9 @@
   function aulaFinal(slug) { var x = MODS[slug]; return x ? x.m.ini + x.m.n - 1 : 0; }
   function temRel(slug) { if (vip()) return true; var x = MODS[slug]; return !!x && feitaK(x.c, aulaFinal(slug)); }
   function iniciada(slug) { var x = MODS[slug]; if (!x) return false; for (var i = x.m.ini; i < x.m.ini + x.m.n; i++) if (feitaK(x.c, i)) return true; return false; }
-  function aberta(slug) { if (vip() || !MODS[slug]) return true; return iniciada(slug) || !!(J().abreD || {})[slug] || (PRE[slug] || []).every(temRel); }
+  // V81 (28/12): a pedido do Bruno nenhuma disciplina fica trancada; as relíquias viram só coleção. Para voltar com a trava: TRAVA = true
+  var TRAVA = false;
+  function aberta(slug) { if (!TRAVA || vip() || !MODS[slug]) return true; return iniciada(slug) || !!(J().abreD || {})[slug] || (PRE[slug] || []).every(temRel); }
   function custoAbrir(s) { return (PRE[s] || []).filter(function (q) { return !temRel(q); }).length * 150; }  // V46: cada relíquia que falta = 150 fótons
   function prof(slug) { var p = PRE[slug] || []; return p.length ? 1 + Math.max.apply(null, p.map(prof)) : 0; }
   function rRel(slug) { var d = prof(slug); return d >= 3 ? 5 : d >= 1 ? 4 : 3; }
@@ -1351,7 +1353,7 @@
     var j = J(), vis = j.relV || [], nov = Object.keys(MODS).filter(function (s) { return RELIQ[s] && temRel(s) && vis.indexOf(s) < 0; });
     if (!nov.length) return;
     j.relV = vis.concat(nov); salvaJ(j);
-    var lib = []; nov.forEach(function (s) { liberaQuem(s).forEach(function (k) { if (aberta(k) && lib.indexOf(k) < 0) lib.push(k); }); });
+    var lib = []; if (TRAVA) nov.forEach(function (s) { liberaQuem(s).forEach(function (k) { if (aberta(k) && lib.indexOf(k) < 0) lib.push(k); }); });
     obtidos(nov.map(function (s) { return { img: s, r: rRel(s), n: RELIQ[s][0] }; }), nov.length > 1 ? "Relíquias obtidas" : "Relíquia obtida",
       lib.length ? "Disciplina liberada: " + lib.map(nomeDisc).join(", ") : "Guardada no inventário.");
     travas();
@@ -1368,7 +1370,7 @@
     return null;
   }
   function travas() {
-    if (vip()) return;
+    if (!TRAVA || vip()) return;
     [].forEach.call(document.querySelectorAll("a.disc"), function (a) {
       var s = slugDoLink(a.getAttribute("href")); if (!s) return;
       var tr = !aberta(s); a.classList.toggle("j-trancada", tr);
@@ -1421,9 +1423,9 @@
       if (!x) return '<p class="j-d">Seu inventário está vazio por enquanto. Estude, cumpra missões e entre todo dia: os itens chegam sozinhos.</p>';
       var h = '<div class="jinv-big">' + item(x.img, { r: x.r, cls: x.tem ? "" : "sil-i" }) + "</div><h3>" + esc(x.tem || !x.rel ? x.n : "Relíquia desconhecida") + '</h3><p class="j-t">' + (x.rel ? "Relíquia · " + esc(nomeDisc(x.id)) : x.id[0] === "_" ? "Moeda" : esc(INV[x.id].t)) + " · " + new Array(x.r + 1).join("★") + "</p>";
       if (x.rel) {
-        var lib = liberaQuem(x.id);
+        var lib = TRAVA ? liberaQuem(x.id) : [];
         h += '<p class="j-d">' + (x.tem ? esc(RELIQ[x.id][1]) : "Conclua o conteúdo final de " + esc(nomeDisc(x.id)) + " para receber esta relíquia.") + "</p>"
-          + (lib.length ? '<p class="jinv-k">Libera</p><ul class="jinv-lib">' + lib.map(function (k) { var falta = (PRE[k] || []).filter(function (q) { return !temRel(q); }).length; return '<li class="' + (aberta(k) ? "ok" : "") + '"><img src="' + ITM + k + '.webp" alt="">' + esc(nomeDisc(k)) + (aberta(k) ? " <em>aberta</em>" : falta > 1 || (falta === 1 && x.tem) ? " <em>falta outra relíquia</em>" : "") + "</li>"; }).join("") + "</ul>" : '<p class="jinv-k">Não tranca nada: é um troféu da disciplina.</p>');
+          + (lib.length ? '<p class="jinv-k">Libera</p><ul class="jinv-lib">' + lib.map(function (k) { var falta = (PRE[k] || []).filter(function (q) { return !temRel(q); }).length; return '<li class="' + (aberta(k) ? "ok" : "") + '"><img src="' + ITM + k + '.webp" alt="">' + esc(nomeDisc(k)) + (aberta(k) ? " <em>aberta</em>" : falta > 1 || (falta === 1 && x.tem) ? " <em>falta outra relíquia</em>" : "") + "</li>"; }).join("") + "</ul>" : '<p class="jinv-k">É o troféu de quem fechou a disciplina.</p>');
         if (!x.tem) h += '<a class="j-bt" href="' + R + "aula/" + MODS[x.id].c + "/" + aulaFinal(x.id) + '/">Ir para o conteúdo final</a>';
       } else if (x.id === "_foton") h += '<p class="j-d">A moeda da Loja. Vem dos conteúdos, questões, flashcards, missões e do diário de bordo.</p><button class="j-bt" data-jloja>Abrir a Loja</button>';
       else if (x.id === "_pulsar") h += '<p class="j-d">A moeda rara do Sinal. Vem do dia 7 do diário, de cada nível novo, da semana completa e dos fragmentos de pulsar.</p><button class="j-bt" data-jsinal>Abrir o Sinal</button>';

@@ -21,7 +21,8 @@
   function salva(P) { try { localStorage.setItem(LSK, JSON.stringify(P)); } catch (e) {} var g = JG(); if (g) { var j = g.J(); j.arc = P; g.salva(j); } }
   function estrelasDe(P, id) { var o = P[id] || {}, s = 0; for (var f in o) s += o[f]; return s; }
   function total(P) { return JOGOS.reduce(function (s, j) { return s + estrelasDe(P, j.id); }, 0); }
-  function aberto(P, j) { return !j.req || total(P) >= j.req || !!(P._abre && P._abre[j.id]); }
+  var ARC_LIVRE = true;  // V81 (28/12): todos os jogos abertos. false = volta a abrir por estrelas
+  function aberto(P, j) { return ARC_LIVRE || !j.req || total(P) >= j.req || !!(P._abre && P._abre[j.id]); }
   function faseAberta(P, j, f) { return f === 0 || ((P[j.id] || {})[f - 1] || 0) > 0; }
   function chefe(f) { return f % 5 === 4; }
   function fotons() { var g = JG(); return g ? g.fotons() : 0; }
@@ -710,8 +711,8 @@
   function lista(main) {
     var P = prog(), tot = total(P), maxT = JOGOS.length * 30, prox = JOGOS.filter(function (j) { return !aberto(P, j); })[0];
     var dd = desafio(P), ul = ultimo(P), seta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
-    var h = '<div class="pt-cab ax-cab ax-cab2"><div><span class="rot">Fliperama de bordo</span><h1>Arcade</h1><p>Cada fase vale até 3 estrelas e a quinta de cada bloco é fase-chefe, que vale o dobro. Estrelas viram fótons e luz, e abrem os próximos jogos.</p></div>'
-      + '<dl class="ax-res2"><div><dt>Estrelas</dt><dd>' + tot + "<small>/" + maxT + '</small></dd></div><div><dt>Fótons</dt><dd>' + fotons() + '</dd></div><div><dt>Próximo jogo</dt><dd class="ax-px">' + (prox ? esc(prox.n) + "<small> com " + prox.req + " ★</small>" : "Todos abertos") + "</dd></div></dl></div>"
+    var h = '<div class="pt-cab ax-cab ax-cab2"><div><span class="rot">Fliperama de bordo</span><h1>Arcade</h1><p>Cada fase vale até 3 estrelas e a quinta de cada bloco é fase-chefe, que vale o dobro. Estrelas viram fótons e luz.</p></div>'
+      + '<dl class="ax-res2"><div><dt>Estrelas</dt><dd>' + tot + "<small>/" + maxT + '</small></dd></div><div><dt>Fótons</dt><dd>' + fotons() + '</dd></div><div><dt>Jogos</dt><dd>' + (prox ? esc(prox.n) + "<small> com " + prox.req + " ★</small>" : JOGOS.length) + "</dd></div></dl></div>"
       + '<div class="ax-dest">'
       + '<a class="ax-dia a-' + dd.j.area + (dd.ok ? " feito" : "") + '" href="#' + dd.j.id + "/" + (dd.f + 1) + '"><span class="ax-dia-ic">' + ico(dd.j.id) + '</span><span class="ax-dia-tx"><small>Desafio do dia' + (dd.seq > 1 ? " · " + dd.seq + " dias seguidos" : "") + "</small><b>" + esc(dd.j.n) + " · fase " + (dd.f + 1) + "</b><i>" + (dd.ok ? "Vencido hoje. Amanhã tem outro, valendo mais." : "Vença hoje e ganhe +" + dd.fot + " fótons e +" + dd.luz + " de luz, além das estrelas.") + "</i></span>" + (dd.ok ? '<span class="ax-dia-ok">Feito</span>' : seta) + "</a>"
       + (ul ? '<a class="ax-cont a-' + ul.j.area + '" href="#' + ul.j.id + (ul.fim ? "" : "/" + (ul.f + 1)) + '"><span class="ax-dia-ic">' + ico(ul.j.id) + '</span><span class="ax-dia-tx"><small>Continuar de onde parou</small><b>' + esc(ul.j.n) + (ul.fim ? "" : " · fase " + (ul.f + 1)) + "</b><i>" + (ul.fim ? "Todas as fases vencidas. Falta fechar as 3 estrelas." : esc(ul.j.fases[ul.f])) + "</i></span>" + seta + "</a>" : "")

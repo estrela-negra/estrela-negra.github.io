@@ -44,7 +44,8 @@
   // 18/12: Astronomia virou curso à parte (compra separada). Sem a matrícula "observacao", ela some de Disciplinas, Exercícios, Trilhas, busca e contagens;
   // aparece só na Loja/Cursos e nos planos. ajustaAstro() roda no começo de cada desenho, depois de carregar as matrículas.
   var DISC_TODAS = DISC.slice(), ETAPAS_TODAS = ETAPAS.slice(), TRILHAS_TODAS = null;
-  function temAstro() { return !!(ST && ST.mat && ST.mat.observacao); }
+  var ASTRO_LIVRE = true;  // V81 (28/12): Astronomia aberta para todos. false = volta a ser curso à parte
+  function temAstro() { return ASTRO_LIVRE || !!(ST && ST.mat && ST.mat.observacao); }
   function ajustaAstro() {
     var t = temAstro(); ETAPAS.length = 0; ETAPAS_TODAS.forEach(function (e) { if (e !== "astronomia" || t) ETAPAS.push(e); });
     DISC.length = 0; DISC_TODAS.forEach(function (d) { if (d.c !== "observacao" || t) DISC.push(d); });
@@ -368,7 +369,7 @@
   function gate() {
     var na = DISC.length, nl = ORD.reduce(function (s, c) { return s + C[c].aulas.length; }, 0);
     main.innerHTML = '<div class="pt-login"><div><span class="pt-login-logo">' + LOGO.v + '</span><span class="rot">Astra Academy · acesso por convite</span><h2>Entre para <em>estudar</em></h2>'
-      + "<p>Física e matemática do básico ao fim da graduação, e um curso de astronomia à parte, com texto, exemplo resolvido e exercício em cada conteúdo. Entre com a sua conta Google: o primeiro acesso passa pela liberação da equipe.</p>"
+      + "<p>Física e matemática do básico ao fim da graduação, e" + (ASTRO_LIVRE ? " astronomia" : " um curso de astronomia à parte") + ", com texto, exemplo resolvido e exercício em cada conteúdo. Entre com a sua conta Google: o primeiro acesso passa pela liberação da equipe.</p>"
       + '<button class="bt bt-g" data-entrar><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg>Entrar com Google</button>'
       + '<small>Só usamos seu nome e foto para o ranking da turma. Dá para apagar tudo depois, em Conquistas.</small><a class="pt-login-pl" href="' + R + 'acesso/#planos">Ver planos e valores →</a></div>'
       + '<ul class="pt-login-n"><li><b>' + ORD.length + "</b>áreas</li><li><b>" + na + "</b>disciplinas</li><li><b>" + nl + '</b>conteúdos</li><li><b>8</b>medalhas</li></ul></div>';
@@ -834,7 +835,7 @@
     var sem = []; dias.forEach(function (x) { var w = Math.floor(x.d / 5); (sem[w] = sem[w] || []).push(x); });
     var dataDe = function (n) { var dt = new Date(); var k = 0; while (n > 0 || dt.getDay() === 0 || dt.getDay() === 6) { dt.setDate(dt.getDate() + 1); if (dt.getDay() !== 0 && dt.getDay() !== 6) n--; if (++k > 900) break; } return dt; };
     var fdt = function (dt) { return dt.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }).replace(".", ""); };
-    main.innerHTML = '<div class="pt-topo"><div><h2>Plano de estudos</h2><p>As ' + resto.length + " conteúdos que faltam, distribuídas de segunda a sexta pela sua meta diária (conteúdo + questões). No ritmo atual, você termina tudo em <b>" + Math.ceil(dias.length / 5) + " semanas</b>.</p></div>"
+    main.innerHTML = '<div class="pt-topo"><div><h2>Plano de estudos</h2><p>Os ' + resto.length + " conteúdos que faltam, distribuídos de segunda a sexta pela sua meta diária (conteúdo + questões). No ritmo atual, você termina tudo em <b>" + Math.ceil(dias.length / 5) + " semanas</b>.</p></div>"
       + '<label class="meta">Meta diária <select id="pt-meta">' + [30, 45, 60, 90, 120].map(function (m) { return '<option value="' + m + '"' + (m === o.meta ? " selected" : "") + ">" + dur(m) + "</option>"; }).join("") + "</select></label></div>"
       + sem.slice(0, 6).map(function (w, wi) {
         return '<section class="card semana-p"><h3>Semana ' + (wi + 1) + " <small>" + fdt(dataDe(w[0].d)) + " – " + fdt(dataDe(w[w.length - 1].d)) + "</small></h3>" + w.map(function (x) {
@@ -1849,7 +1850,7 @@
     main.innerHTML = '<div class="pt-topo"><div><h2>Cursos</h2><p>Cada curso reúne as disciplinas de uma área, do básico ao fim da graduação. Por enquanto a matrícula é liberada pela equipe: R$ 0, sem cartão.</p></div></div><div class="loja">'
       + ORD.map(function (c) {
         var x = C[c], tem = ST.mat[c], min = x.aulas.reduce(function (s, a) { return s + a[1]; }, 0);
-        return '<article class="curso a-' + c + '" id="c-' + c + '">' + capaCurso(c) + '<div class="curso-in"><span class="rot"><i class="dot"></i>' + esc(x.area) + (c === "observacao" ? " · curso à parte" : "") + "</span><h3>" + esc(x.nome) + "</h3><p>" + esc(x.desc) + "</p>"
+        return '<article class="curso a-' + c + '" id="c-' + c + '">' + capaCurso(c) + '<div class="curso-in"><span class="rot"><i class="dot"></i>' + esc(x.area) + (c === "observacao" && !ASTRO_LIVRE ? " · curso à parte" : "") + "</span><h3>" + esc(x.nome) + "</h3><p>" + esc(x.desc) + "</p>"
           + '<ul class="inclui"><li><b>' + x.modulos.length + "</b>disciplinas</li><li><b>" + x.aulas.length + "</b>conteúdos</li><li><b>" + Math.round(min / 60) + " h</b>de conteúdo</li><li><b>" + x.livros.length + "</b>livros indicados</li></ul>"
           + (function () {  // V45: disciplinas agrupadas por etapa, as primeiras à vista e o resto num "ver todas"
             var g = {}; x.modulos.forEach(function (m, mi) { var e = etapaDe(m); (g[e] = g[e] || []).push([m, mi]); });
@@ -1859,7 +1860,7 @@
                 + (L.length > 6 ? '<details class="cu-mais"><summary>Ver as outras ' + (L.length - 6) + '</summary><ol class="curso-discs" start="7">' + L.slice(6).map(li).join("") + "</ol></details>" : "") + "</div>";
             }).join("") + "</div>";
           })()
-          + (c === "observacao" ? '<p class="curso-extra"><b>Curso à parte.</b> Não vem no plano Estudante. Depois de comprado, entra nas suas disciplinas, trilhas e exercícios.</p>' : "")
+          + (c === "observacao" && !ASTRO_LIVRE ? '<p class="curso-extra"><b>Curso à parte.</b> Não vem no plano Estudante. Depois de comprado, entra nas suas disciplinas, trilhas e exercícios.</p>' : "")
           + '<div class="preco"><div><b>' + (c === "observacao" ? "R$ 119/ano" : "R$ 0") + "</b><small>" + (c === "observacao" ? "ou R$ 14,90/mês · na fase de convite, a compra de teste sai por R$ 0" : "acesso por convite · cobrança em breve") + "</small></div>"
           + (tem ? '<span class="comprado">✓ Comprado</span><a class="bt lin" href="' + discUrl(c, 0) + '">Abrir o curso</a>' : '<button class="bt" data-comprar="' + c + '">Comprar (teste)</button>') + "</div></div></article>";
       }).join("") + "</div>";
@@ -2621,7 +2622,7 @@
   var GSVG = '<svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg>';
   function acesso() {
     trilha([["Início", R], ["Entrar e planos"]]);
-    var na = DISC_TODAS.filter(function (d) { return d.c !== "observacao"; }).length, nl = ORD.reduce(function (s, c) { return s + (c === "observacao" ? 0 : C[c].aulas.length); }, 0), nex = 1386, nAst = C.observacao ? C.observacao.aulas.length : 0;
+    var na = DISC_TODAS.filter(function (d) { return ASTRO_LIVRE || d.c !== "observacao"; }).length, nl = ORD.reduce(function (s, c) { return s + (c === "observacao" && !ASTRO_LIVRE ? 0 : C[c].aulas.length); }, 0), nex = 1386, nAst = C.observacao ? C.observacao.aulas.length : 0;
     var ok = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var li = function (L) { return "<ul>" + L.map(function (t) { return "<li>" + ok + "<span>" + t + "</span></li>"; }).join("") + "</ul>"; };
     var cta = eu ? '<a class="vpill ac-go" href="' + R + '">Ir para a plataforma ' + ICV.seta + "</a>" : '<button class="bt bt-g ac-g" data-entrar>' + GSVG + "Entrar com Google</button>";
@@ -2629,7 +2630,7 @@
       + "<p>Conteúdos curtos com texto, exemplo resolvido, exercício com correção na hora e teste rápido. Você entra com a sua conta Google, sem senha nova, e o progresso fica salvo em qualquer aparelho.</p>"
       + '<div class="ac-cta">' + cta + '<a class="vpill lin" href="#planos">Ver planos e valores</a></div>'
       + (eu ? '<p class="ac-eu">Você está conectado como <b>' + esc(eu.displayName || eu.email || "aluno") + "</b>.</p>" : '<p class="ac-eu">Só usamos seu nome e foto para o ranking da turma. Dá para apagar tudo depois.</p>') + "</div>"
-      + '<ul class="ac-n"><li><b>' + na + "</b><span>disciplinas</span></li><li><b>" + nl + "</b><span>conteúdos</span></li><li><b>" + nex.toLocaleString("pt-BR") + '</b><span>exercícios com correção</span></li><li><b>+1</b><span>curso de astronomia à parte</span></li></ul></section>';
+      + '<ul class="ac-n"><li><b>' + na + "</b><span>disciplinas</span></li><li><b>" + nl + "</b><span>conteúdos</span></li><li><b>" + nex.toLocaleString("pt-BR") + '</b><span>exercícios com correção</span></li><li>' + (ASTRO_LIVRE ? "<b>" + nAst + "</b><span>aulas de astronomia</span>" : "<b>+1</b><span>curso de astronomia à parte</span>") + "</li></ul></section>";
     h += '<section class="ac-planos" id="planos"><div class="ac-cab"><div><p class="vk">Planos</p><h2>Escolha como estudar</h2><p>Preços de lançamento. Por enquanto o acesso é por convite e sem cobrança; quando os planos abrirem, quem já estuda aqui garante o valor de lançamento.</p></div>'
       + '<div class="ac-per" role="radiogroup" aria-label="Período"><button role="radio" aria-checked="false" data-acp="m">Mensal</button><button role="radio" aria-checked="true" class="on" data-acp="a">Anual <small>−33%</small></button></div></div>';
     h += '<div class="ac-g">'
@@ -2639,7 +2640,7 @@
       + '<article class="ac-p"><p class="ac-k">Estudante de escola pública</p><p class="ac-v" data-acv="17,45|11,58"><b>R$ <span>11,58</span></b><small>/mês</small></p><p class="ac-s" data-acs="metade do preço, cobrado por mês|R$ 139 por ano, metade do preço">R$ 139 por ano, metade do preço</p>'
       + li(["Tudo do plano Estudante", "Para quem estuda em escola ou universidade pública, ou tem ProUni ou Fies", "Comprovante de matrícula uma vez por ano"]) + '<button class="vpill lin" data-assinar="publica">Pedir o desconto</button></article>'
       + "</div>"
-      + '<article class="ac-p ac-extra"><div><p class="ac-k">Curso à parte</p><h3>Astronomia e Astrofísica</h3><p class="ac-s">' + nAst + ' conteúdos do céu a olho nu à cosmologia: astronomia de posição, mecânica celeste, estrelas, galáxias e relatividade geral. Compra separada, para somar a qualquer plano.</p></div>'
+      + '<article class="ac-p ac-extra"' + (ASTRO_LIVRE ? " hidden" : "") + '><div><p class="ac-k">Curso à parte</p><h3>Astronomia e Astrofísica</h3><p class="ac-s">' + nAst + ' conteúdos do céu a olho nu à cosmologia: astronomia de posição, mecânica celeste, estrelas, galáxias e relatividade geral. Compra separada, para somar a qualquer plano.</p></div>'
       + '<div class="ac-extra-v"><p class="ac-v" data-acv="14,90|9,92"><b>R$ <span>9,92</span></b><small>/mês</small></p><p class="ac-s" data-acs="cobrado por mês|R$ 119 por ano, à vista ou em até 12×">R$ 119 por ano, à vista ou em até 12×</p><a class="vpill lin" href="' + R + 'cursos/#c-observacao">Ver o curso</a></div></article>'
       + "</section>";
     h += '<section class="ac-esc"><div class="ac-esc-t"><p class="vk">Escolas e cursinhos</p><h2>Assine para os seus alunos</h2><p>A escola compra as vagas e cada aluno entra com o Google da escola ou o próprio. O professor acompanha a turma num painel só.</p>'
