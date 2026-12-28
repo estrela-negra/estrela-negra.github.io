@@ -801,7 +801,7 @@
       ac = (px ? '<a class="an-bt" href="' + aulaUrl(px.c, px.i) + '"><span><small>' + (fz ? "Continuar" : "Começar por") + "</small>" + esc(px.a[0]) + "</span>" + ICV.seta + "</a>" : "") + '<a class="an-bt lin" href="' + R + "exercicios/?ano=" + y + '">' + fmt(q.x) + " exercícios</a>";
     }
     var nb = tipo === "ex" ? anoBlocos(y) : null, orb = nb ? anoOrbe(y, nb.length, nb.filter(function (b) { return b.ex && b.n >= b.ex; }).length, nb.length === 1 ? "assunto completo" : "assuntos completos") : anoOrbe(y, tot, fz, fz === 1 ? "aula feita" : "aulas feitas");
-    return '<section class="an-cab ' + anoCl(y) + '"><div class="an-ct"><p class="an-k">' + esc(a.e) + (meu ? '<span class="an-eh">' + ICV.ok + (ANO_AR[y] ? "Sua área" : "Seu ano") + "</span>" : "") + "</p><h2>" + (tipo === "ex" ? "Exercícios" + (ANO_AR[y] ? " de " : " do ") : "") + esc(a.t) + '</h2><p class="an-f">' + (ANO_AR[y] ? "" : "Ao fim do ano, o aluno: ") + esc(ANO_AR[y] ? a.f : a.f.charAt(0).toLowerCase() + a.f.slice(1)) + '</p><div class="an-ac">' + ac + (meu ? "" : '<button type="button" class="an-fixa" data-anmeu="' + y + '">' + (ANO_AR[y] ? "Marcar como minha área" : "Estou neste ano") + "</button>") + "</div></div>" + orb + "</section>";
+    return '<section class="an-cab ' + anoCl(y) + '" data-a="' + y + '"><div class="an-ct"><p class="an-k">' + esc(a.e) + (meu ? '<span class="an-eh">' + ICV.ok + (ANO_AR[y] ? "Sua área" : "Seu ano") + "</span>" : "") + "</p><h2>" + (tipo === "ex" ? "Exercícios" + (ANO_AR[y] ? " de " : " do ") : "") + esc(a.t) + '</h2><p class="an-f">' + (ANO_AR[y] ? "" : "Ao fim do ano, o aluno: ") + esc(ANO_AR[y] ? a.f : a.f.charAt(0).toLowerCase() + a.f.slice(1)) + '</p><div class="an-ac">' + ac + (meu ? "" : '<button type="button" class="an-fixa" data-anmeu="' + y + '">' + (ANO_AR[y] ? "Marcar como minha área" : "Estou neste ano") + "</button>") + "</div></div>" + orb + "</section>";
   }
   function anoTiraJogos(y) {
     var J = anoJogos(y); if (!J.length) return "";
@@ -1799,7 +1799,7 @@
     var sp = seq.indexOf(AI), ia = seq[sp - 1], ip = seq[sp + 1];
     trilha([["Início", R], ["Aulas", R + "disciplinas/"], [anoI(anoDe(AC, AI)).l, R + "disciplinas/?ano=" + anoDe(AC, AI)], [m.t, discUrl(AC, a[2])], ["Aula " + n]]);
     anoVeste(anoDe(AC, AI));
-    var h = '<div class="aula-cab">' + anoSelo(anoDe(AC, AI)) + '<span class="rot">' + esc(x.area) + " · " + esc(m.t) + " · aula " + n + " de " + m.n + "</span><h1>" + esc(a[0]) + "</h1><p>" + a[1] + " min" + (ok ? ' · <b class="ok-t">✓ concluída</b>' : "") + '</p><span class="ac-art">' + mvSvg(mvAula(AC, AI)) + "</span></div>";
+    var h = '<div class="aula-cab" data-a="' + AC + '">' + anoSelo(anoDe(AC, AI)) + '<span class="rot">' + esc(x.area) + " · " + esc(m.t) + " · aula " + n + " de " + m.n + "</span><h1>" + esc(a[0]) + "</h1><p>" + a[1] + " min" + (ok ? ' · <b class="ok-t">✓ concluída</b>' : "") + '</p><span class="ac-art">' + mvSvg(mvAula(AC, AI)) + "</span></div>";
     h += a[3] ? '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(a[3]) + '?rel=0" title="' + esc(a[0]) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
       : "";  // 19/12 (V25): o aviso "Videoaula em gravação" virou um selo na faixa da aula (menos caixas antes do conteúdo)
     main.innerHTML = campAula() + h;
