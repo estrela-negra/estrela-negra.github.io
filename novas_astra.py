@@ -155,7 +155,7 @@ def pagina_astra():
     h = [cabeca("Astra Academy · plataforma de matemática e física, do 6º ano à faculdade", desc, URL + "plataforma/", OG.get("sobre", ""), "website", R, "plataforma/", ld)]
     h.append('</div><main class="as">')  # fecha o .topo do site
     # 1. herói
-    h.append('<section class="as-hero"><div class="as-hero-a"><img class="as-hero-mk" src="img/mk-hero.webp?v=2" srcset="img/mk-hero-m.webp?v=2 900w, img/mk-hero.webp?v=2 1800w" sizes="(max-width:1000px) 100vw, 50vw" alt="Painel da Astra Academy num notebook, com a tripulante Lyra" width="1800" height="1090" fetchpriority="high"></div>' 
+    h.append('<section class="as-hero"><div class="as-hero-a"><img class="as-hero-mk" src="img/mk-hero.webp?v=3" srcset="img/mk-hero-m.webp?v=3 900w, img/mk-hero.webp?v=3 1800w" sizes="(max-width:1000px) 100vw, 52vw" alt="Painel da Astra Academy num notebook, com a tripulante Lyra" width="1800" height="1497" fetchpriority="high"></div>' 
              + '<div class="as-w"><div class="as-hero-t"><span class="as-logo">%s</span>' % _ax_svg("astra_horizontal", True)
              + vk("A plataforma de matemática do Estrela Negra") + '<h1>Matemática explicada <em>até fazer sentido.</em></h1>'
              '<p class="as-sub">Do 6º ano à faculdade, com calma, sem pular conta e com exercícios corrigidos na hora. E, como uma puxa a outra, <b>a física também está aqui</b>, com o mesmo cuidado.</p>'
@@ -165,7 +165,7 @@ def pagina_astra():
         (N["aulas"], "aulas"), (_AX_FMT(N["ex"]), "exercícios corrigidos"), (_AX_FMT(N["q"]), "questões de simulado"), (N["disc"], "disciplinas"), ("6º ano", "até a faculdade"))))
     # imagens reais da plataforma (21/12, Bruno: mockups no topo, em "Como é estudar" e no gamificado); fonte em astra_lp/
     shutil.copytree(AQUI + "/astra_lp", OUT + "plataforma/img", dirs_exist_ok=True)
-    foto = lambda n, alt: ('<div class="as-cena as-cena-foto"><img src="img/%s.webp" srcset="img/%s-m.webp 1000w, img/%s.webp 2000w" sizes="(max-width:1000px) 100vw, 50vw" alt="%s" loading="lazy" width="2000" height="1500"></div>' % (n, n, n, alt))
+    foto = lambda n, alt: ('<div class="as-cena as-cena-foto"><img src="img/%s.webp" srcset="img/%s-m.webp 1000w, img/%s.webp 2000w" sizes="(max-width:1000px) 100vw, 52vw" alt="%s" loading="lazy" width="2000" height="1500"></div>' % (n, n, n, alt))
     # 1b. as duas matérias (28/12, Bruno: "2 personagens ilustrados"; "é uma plataforma de matemática, mas deixe claro que também tem física")
     def _mat_n(c):
         M = [m for m in _AXC[c]["modulos"] if m.get("seg") != "Astronomia"]
@@ -381,7 +381,7 @@ AX_CSS = """
 .as-mk2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
 @media(max-width:900px){.as-mk2{grid-template-columns:minmax(0,1fr);gap:32px}.as-mk img{border-radius:16px}}
 .as-cena-foto{background:#E9E9EC}.as .as-cena-foto img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;filter:none}
-.as-hero-a{align-items:center!important}.as .as-hero-a img.as-hero-mk{width:94%;max-width:860px;height:auto;max-height:none;margin:0;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
+.as-hero-a{align-items:center!important}.as .as-hero-a img.as-hero-mk{width:98%;max-width:860px;height:auto;max-height:none;margin:0;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
 @media(min-width:1001px){.as-hero-t{max-width:min(580px,43vw)}}
 @media(max-width:1000px){.as-split .as-cena-foto{height:auto!important;aspect-ratio:4/3}.as-hero-a{height:auto!important;padding:0 18px 40px}.as .as-hero-a img.as-hero-mk{width:100%;margin:0}}
 .as-hero .as-pill.as-aluno{background:rgba(185,162,255,.12);border-color:rgba(185,162,255,.35);color:#E2DAFF}.as-hero .as-pill.as-aluno:hover{background:rgba(185,162,255,.2);border-color:#B9A2FF;color:#fff;box-shadow:none}
