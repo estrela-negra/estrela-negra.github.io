@@ -923,14 +923,16 @@
   var MUS = { el: null, vol: .08, alvo: .08, t: 0 }, TRILHAS = [["Voyager", "trilha_2.m4a"]];
   function musMuda() { return localStorage.getItem("pt_musica_mudo") === "1"; }
   function musN() { var n = +localStorage.getItem("pt_trilha") || 1; return n >= 1 && n <= TRILHAS.length ? n : 1; }
-  function musFade(v) { MUS.alvo = v; clearInterval(MUS.t); var a = MUS.el; if (!a) return; MUS.t = setInterval(function () { var d = MUS.alvo - a.volume; if (Math.abs(d) < .004) { a.volume = MUS.alvo; clearInterval(MUS.t); if (MUS.alvo === 0) a.pause(); return; } a.volume = Math.max(0, Math.min(1, a.volume + d * .12)); }, 50); }
+  function musFilme() { return !!document.querySelector(".pf:not(.sai)"); }  // o prólogo em vídeo tem som próprio
+  function musFade(v) { if (musFilme()) v = 0; MUS.alvo = v; clearInterval(MUS.t); var a = MUS.el; if (!a) return; MUS.t = setInterval(function () { var d = MUS.alvo - a.volume; if (Math.abs(d) < .004) { a.volume = MUS.alvo; clearInterval(MUS.t); if (MUS.alvo === 0) a.pause(); return; } a.volume = Math.max(0, Math.min(1, a.volume + d * .12)); }, 50); }
   function musBotao() {
     var b = document.querySelector(".mus"); if (!b) return; var on = !musMuda() && MUS.el && !MUS.el.paused;
     b.classList.toggle("mus-on", on); b.classList.toggle("mus-off", musMuda());
     var t = b.querySelector("[data-mus]"); t.setAttribute("aria-pressed", String(!musMuda())); t.setAttribute("aria-label", musMuda() ? "Ligar a música" : "Silenciar a música"); t.title = musMuda() ? "Música desligada" : "Música: " + TRILHAS[musN() - 1][0];
   }
+  window.PT_MUS = { cala: function () { musFade(0); }, volta: function () { if (MUS.el || !musMuda()) musToca(); } };
   function musToca() {
-    if (musMuda()) return;
+    if (musMuda() || musFilme()) return;
     if (!MUS.el) {
       var n = musN(), a = MUS.el = new Audio(IMG + "musica/" + TRILHAS[n - 1][1]); a.loop = true; a.volume = 0; a.preload = "auto";
       var pos = +sessionStorage.getItem("pt_mus_t_" + n) || 0; a.addEventListener("loadedmetadata", function () { if (pos && pos < a.duration) a.currentTime = pos; });

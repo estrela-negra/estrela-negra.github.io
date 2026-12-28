@@ -332,6 +332,7 @@ def plataforma_teste():
     shutil.copy(_KATEX + "katex.min.js", PT_DIR + "katex/katex.min.js"); shutil.copy(_KATEX + "contrib/auto-render.min.js", PT_DIR + "katex/auto-render.min.js")
     for g in glob.glob(_KATEX + "fonts/*.woff2"): shutil.copy(g, PT_DIR + "katex/fonts/")
     open(PT_DIR + "cursos.js", "w", encoding="utf-8").write("window.PT_CURSOS=%s;window.PT_LOGO=%s;" % (json.dumps(PT_CURSOS, ensure_ascii=False, separators=(",", ":")), json.dumps(ASTRA_LOGO, ensure_ascii=False)))  # 08/12: uma vez em cache; 17/12: + logo
+    shutil.copytree(AQUI + "/plataforma_teste/video", PT_DIR + "video")  # 28/12 (V84): prólogo em vídeo do Modo História
     shutil.copytree(AQUI + "/plataforma_teste/marca", PT_DIR + "marca")  # 17/12: logo oficial (SVG)
     open(PT_DIR + "marca/astra_icone.svg", "w", encoding="utf-8").write(_astra_icone())  # 17/12: favicon (claro/escuro)
     json.dump(_pt_biblio(), open(PT_DIR + "biblio.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

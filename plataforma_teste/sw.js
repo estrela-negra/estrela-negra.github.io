@@ -10,7 +10,7 @@ function guarda(nome, req, res) { if (res && res.ok && res.type === "basic") { v
 self.addEventListener("fetch", function (e) {
   var r = e.request; if (r.method !== "GET") return;
   var u = new URL(r.url); if (u.origin !== self.location.origin || u.pathname.indexOf(self.registration.scope.replace(self.location.origin, "")) !== 0) return;
-  if (/\/sw\.js$/.test(u.pathname)) return;
+  if (/\/sw\.js$/.test(u.pathname) || /\.mp4$/i.test(u.pathname)) return; // video vai direto pela rede
   var fixo = /\.(webp|png|jpg|jpeg|svg|woff2|mp3|wav|ogg)$/i.test(u.pathname) || (/\.(css|js)$/i.test(u.pathname) && u.searchParams.has("v"));
   if (fixo) {
     e.respondWith(caches.match(r).then(function (c) {

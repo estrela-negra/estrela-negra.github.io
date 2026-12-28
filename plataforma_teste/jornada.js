@@ -557,6 +557,54 @@
     document.addEventListener("keydown", tecla);
     prox();
   }
+  // ---------- Prólogo em vídeo (28/12): abre o Capítulo 1. Sem vídeo (rede ou navegador), cai no diálogo escrito.
+  function filme(fim, gesto) {
+    var V = R + "video/", leve = Math.min(innerWidth, innerHeight) < 600 || (navigator.connection && navigator.connection.saveData), de = document.documentElement;
+    var ov = document.createElement("div"); ov.className = "pf espera"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Prólogo em vídeo");
+    ov.innerHTML = '<div class="pf-topo"><p><span>Modo História</span><b>Prólogo</b></p><button type="button" class="pf-pula">Pular <svg viewBox="0 0 24 24"><path d="M6 5l7 7-7 7M13 5l7 7-7 7"/></svg></button></div>'
+      + '<div class="pf-tela"><video playsinline preload="metadata" poster="' + V + 'prologo-capa.jpg" src="' + V + (leve ? "prologo-480.mp4" : "prologo-720.mp4") + '"><track kind="subtitles" srclang="pt-BR" label="Português" src="' + V + 'prologo.vtt" default></video>'
+      + '<button type="button" class="pf-play" aria-label="Assistir ao prólogo"><i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i><b>Assistir ao prólogo</b><small>2 minutos, com som</small></button></div>'
+      + '<p class="pf-leg" aria-hidden="true"></p>'
+      + '<div class="pf-pe"><button type="button" class="pf-bt" data-a="toca" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13"/></svg></button><input type="range" class="pf-bar" min="0" max="1000" value="0" aria-label="Posição do vídeo"><span class="pf-tp">0:00</span><button type="button" class="pf-bt pf-cc on" data-a="cc" aria-pressed="true">Legenda</button><button type="button" class="pf-bt" data-a="som" aria-label="Tirar o som"><svg viewBox="0 0 24 24"><path d="M5 9.5v5h3.5L13 18V6L8.5 9.5zM16.5 9a4.2 4.2 0 0 1 0 6"/></svg></button><button type="button" class="pf-bt" data-a="txt" title="Ler o prólogo em texto"><u>Ler em texto</u><em>Texto</em></button></div>';
+    var antes = document.activeElement; document.body.appendChild(ov); de.classList.add("jn-on"); if (window.PT_MUS) PT_MUS.cala();
+    var Q = function (x) { return ov.querySelector(x); }, v = Q("video"), leg = Q(".pf-leg"), bar = Q(".pf-bar"), tp = Q(".pf-tp"), bt = Q('[data-a="toca"]'), bs = Q('[data-a="som"]'), cc = true, some = null, arr = false, fora = false;
+    var IC = { p: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13"/></svg>', t: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>', s: '<svg viewBox="0 0 24 24"><path d="M5 9.5v5h3.5L13 18V6L8.5 9.5zM16.5 9a4.2 4.2 0 0 1 0 6"/></svg>', m: '<svg viewBox="0 0 24 24"><path d="M5 9.5v5h3.5L13 18V6L8.5 9.5zM16.5 10l4 4M20.5 10l-4 4"/></svg>' };
+    function min(s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+    function acorda() { ov.classList.remove("quieto"); clearTimeout(some); some = setTimeout(function () { if (!v.paused && !(ov.contains(document.activeElement) && document.activeElement.matches(":focus-visible"))) ov.classList.add("quieto"); }, 2600); }
+    function toca() { var p = v.play(); if (p && p.catch) p.catch(function () { if (!v.error && !fora) ov.classList.add("espera"); }); }
+    function sai(cont) { if (fora) return; fora = true; clearTimeout(some); document.removeEventListener("keydown", tecla, true); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} ov.classList.add("sai"); if (window.PT_MUS) PT_MUS.volta(); de.classList.remove("jn-on"); setTimeout(function () { ov.remove(); if (cont !== false && antes && antes.isConnected && antes.focus) antes.focus(); }, 280); if (cont !== false && fim) { var f = fim; fim = null; f(); } }
+    function texto() { sai(false); cena(PROLOGO, IMG + "ponte.webp", "Prólogo", fim); }
+    function tecla(e) {
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); return sai(); }
+      if (e.key === "Tab") { var F = [].filter.call(ov.querySelectorAll("button,input"), function (b) { return b.offsetParent; }), a = F[0], z = F[F.length - 1]; acorda(); if (!ov.contains(document.activeElement)) { e.preventDefault(); a.focus(); } else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } return; }
+      if (e.target.closest && e.target.closest("button,input")) return;
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (v.paused) toca(); else v.pause(); acorda(); }
+      else if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); v.currentTime = Math.max(0, v.currentTime + (e.key === "ArrowRight" ? 5 : -5)); acorda(); }
+    }
+    v.addEventListener("play", function () { ov.classList.remove("espera"); bt.innerHTML = IC.p; bt.setAttribute("aria-label", "Pausar"); acorda(); });
+    v.addEventListener("pause", function () { bt.innerHTML = IC.t; bt.setAttribute("aria-label", "Continuar"); ov.classList.remove("quieto"); });
+    v.addEventListener("timeupdate", function () { if (!arr && v.duration) { bar.value = v.currentTime / v.duration * 1000; bar.style.setProperty("--p", v.currentTime / v.duration * 100 + "%"); } tp.textContent = min(v.currentTime) + " / " + min(v.duration); });
+    v.addEventListener("ended", function () { sai(); });
+    v.addEventListener("error", function () { if (!fora) texto(); });
+    var tk = v.textTracks[0]; if (tk) { tk.mode = "hidden"; tk.addEventListener("cuechange", function () { var c = tk.activeCues && tk.activeCues[0], t = c ? c.text : "", m = /^([A-ZÁÉÍÓÚ]+): ([\s\S]*)$/.exec(t); leg.innerHTML = t ? "<span>" + (m ? "<b>" + esc(m[1].charAt(0) + m[1].slice(1).toLowerCase()) + "</b> " : "") + esc(m ? m[2] : t) + "</span>" : ""; }); }
+    bar.addEventListener("input", function () { arr = true; bar.style.setProperty("--p", bar.value / 10 + "%"); if (v.duration) v.currentTime = bar.value / 1000 * v.duration; acorda(); });
+    bar.addEventListener("change", function () { arr = false; });
+    ov.addEventListener("pointermove", acorda);
+    ov.addEventListener("click", function (e) {
+      if (e.target.closest(".pf-pula")) return sai();
+      var b = e.target.closest("[data-a]"), a = b && b.getAttribute("data-a");
+      if (a === "txt") return texto();
+      if (a === "cc") { cc = !cc; b.classList.toggle("on", cc); b.setAttribute("aria-pressed", cc); leg.hidden = !cc; return acorda(); }
+      if (a === "som") { v.muted = !v.muted; bs.innerHTML = v.muted ? IC.m : IC.s; bs.setAttribute("aria-label", v.muted ? "Ligar o som" : "Tirar o som"); return acorda(); }
+      if (e.target.closest(".pf-play") || a === "toca" || e.target.closest(".pf-tela")) {
+        // no toque, o primeiro toque só mostra os controles
+        if (!a && !v.paused && ov.classList.contains("quieto") && matchMedia("(hover: none)").matches) return acorda();
+        if (v.paused) toca(); else v.pause(); acorda();
+      }
+    });
+    document.addEventListener("keydown", tecla, true);
+    if (gesto && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) toca(); else setTimeout(function () { Q(".pf-play").focus({ preventScroll: true }); }, 60);
+  }
   // fila de cenas (uma depois da outra)
   function fila(L, fim, para) { var pare = false; (function vai(k) { if (pare) return; if (k >= L.length) { if (fim) fim(); return; } var c = L[k]; cena(c.f, c.bg, c.t, function () { if (c.dep) c.dep(); vai(k + 1); }, para ? function () { pare = true; } : null); })(0); }
   // ---------- Ilustrações (22/12, estilo aprovado): planetas, galáxia e mapa de cada planeta
@@ -581,8 +629,9 @@
       + '<div class="jg-mapa c' + CP.id + '">' + cartaGal(CP.id) + pls + "</div></div>"
       + '<div class="jc-cab"><h2>Planetas do capítulo</h2><p>' + CP.pl + '</p></div><div class="jc">' + caps + "</div></section>";
     var tp = CP.id === 1 ? "Prólogo" : CP.k + " · Prólogo";
-    main.querySelector("[data-prol]").onclick = function () { cena(CP.prol, IMG + "ponte.webp", tp); };
-    if (!o[CP.pk]) cena(CP.prol, IMG + "ponte.webp", tp, function () { marca(CP.pk); var P0 = PL.filter(function (P, k) { return G[k].ok < G[k].n; })[0]; if (P0) { if (segue) try { sessionStorage.setItem("pt_segue", "1"); } catch (e) {} location.hash = "#" + P0.id; } });
+    var abreProl = CP.id === 1 ? function (f, gesto) { filme(f, gesto); } : function (f) { cena(CP.prol, IMG + "ponte.webp", tp, f); };
+    main.querySelector("[data-prol]").onclick = function () { abreProl(null, true); };
+    if (!o[CP.pk]) abreProl(function () { marca(CP.pk); var P0 = PL.filter(function (P, k) { return G[k].ok < G[k].n; })[0]; if (P0) { if (segue) try { sessionStorage.setItem("pt_segue", "1"); } catch (e) {} location.hash = "#" + P0.id; } });
   }
   // ---------- Planeta (mapa de continentes em tela de jogo)
   function planeta(main, P, sel, anim, segue) {
