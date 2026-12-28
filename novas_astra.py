@@ -155,7 +155,7 @@ def pagina_astra():
     h = [cabeca("Astra Academy · plataforma de matemática e física, do 6º ano à faculdade", desc, URL + "plataforma/", OG.get("sobre", ""), "website", R, "plataforma/", ld)]
     h.append('</div><main class="as">')  # fecha o .topo do site
     # 1. herói
-    h.append('<section class="as-hero"><div class="as-hero-a"><img class="as-hero-mk" src="img/mk-hero.webp" srcset="img/mk-hero-m.webp 900w, img/mk-hero.webp 1800w" sizes="(max-width:1000px) 100vw, 52vw" alt="Painel da Astra Academy num notebook, com a tripulante Lyra" width="1800" height="1498" fetchpriority="high"></div>' 
+    h.append('<section class="as-hero"><div class="as-hero-a"><img class="as-hero-mk" src="img/mk-hero.webp?v=2" srcset="img/mk-hero-m.webp?v=2 900w, img/mk-hero.webp?v=2 1800w" sizes="(max-width:1000px) 100vw, 50vw" alt="Painel da Astra Academy num notebook, com a tripulante Lyra" width="1800" height="1090" fetchpriority="high"></div>' 
              + '<div class="as-w"><div class="as-hero-t"><span class="as-logo">%s</span>' % _ax_svg("astra_horizontal", True)
              + vk("A plataforma de matemática do Estrela Negra") + '<h1>Matemática explicada <em>até fazer sentido.</em></h1>'
              '<p class="as-sub">Do 6º ano à faculdade, com calma, sem pular conta e com exercícios corrigidos na hora. E, como uma puxa a outra, <b>a física também está aqui</b>, com o mesmo cuidado.</p>'
@@ -325,7 +325,7 @@ AX_CSS = """
 /* herói */
 .as-hero{position:relative;background:var(--esc);min-height:min(780px,calc(100vh - 60px));display:flex;align-items:center;overflow:hidden;isolation:isolate}
 .as-hero>.as-w{width:100%}
-.as-hero-a{position:absolute;z-index:-1;top:0;right:0;bottom:0;width:52%;background:radial-gradient(55% 55% at 55% 62%,rgba(122,92,240,.55),rgba(91,63,208,.14) 55%,rgba(18,16,25,0) 78%);display:flex;align-items:flex-end;justify-content:center}
+.as-hero-a{position:absolute;z-index:-1;top:0;right:0;bottom:0;width:52%;background:radial-gradient(60% 55% at 50% 52%,rgba(122,92,240,.55),rgba(91,63,208,.14) 55%,rgba(18,16,25,0) 78%);display:flex;align-items:flex-end;justify-content:center}
 .as-hero-a img{position:relative;height:94%;width:auto;max-height:760px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
 .as-hero-t{max-width:580px;padding:96px 0}
 .as-logo{display:block;margin:0 0 40px}.as-logo svg{display:block;height:30px;width:auto}
@@ -381,7 +381,8 @@ AX_CSS = """
 .as-mk2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
 @media(max-width:900px){.as-mk2{grid-template-columns:minmax(0,1fr);gap:32px}.as-mk img{border-radius:16px}}
 .as-cena-foto{background:#E9E9EC}.as .as-cena-foto img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;filter:none}
-.as-hero-a{align-items:center!important}.as .as-hero-a img.as-hero-mk{width:112%;max-width:900px;height:auto;max-height:none;margin-right:-10%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
+.as-hero-a{align-items:center!important}.as .as-hero-a img.as-hero-mk{width:94%;max-width:860px;height:auto;max-height:none;margin:0;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
+@media(min-width:1001px){.as-hero-t{max-width:min(580px,43vw)}}
 @media(max-width:1000px){.as-split .as-cena-foto{height:auto!important;aspect-ratio:4/3}.as-hero-a{height:auto!important;padding:0 18px 40px}.as .as-hero-a img.as-hero-mk{width:100%;margin:0}}
 .as-hero .as-pill.as-aluno{background:rgba(185,162,255,.12);border-color:rgba(185,162,255,.35);color:#E2DAFF}.as-hero .as-pill.as-aluno:hover{background:rgba(185,162,255,.2);border-color:#B9A2FF;color:#fff;box-shadow:none}
 .as-sub b{color:#F1EEE9;font-weight:500}
