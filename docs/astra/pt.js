@@ -14,6 +14,10 @@
   var SNAP_ON = !!(SNAP && SNAP.v === 1 && SNAP.uid && SNAP.st && !window.PT_DEMO_SEM_CACHE && ["admin", "acesso"].indexOf(B ? B.getAttribute("data-pg") : "") < 0);
   var QS = new URLSearchParams(location.search), AC = B.getAttribute("data-curso") || QS.get("c"), AI = parseInt(B.getAttribute("data-aula") || QS.get("a") || "1", 10);
   var MI = B.hasAttribute("data-mod") ? parseInt(B.getAttribute("data-mod"), 10) : (C[AC] && C[AC].aulas[AI - 1] ? C[AC].aulas[AI - 1][2] : 0);
+  // 28/12 (V76): esta página pode estar aberta num quadro por cima do mapa do Modo História. Voltar ao mapa = fechar o quadro.
+  var QUADRO = null; try { if (window.parent !== window && window.parent.PT_QUADRO_FIM) QUADRO = window.parent; } catch (e) {}
+  if (QUADRO) { if (PG === "jornada") { QUADRO.PT_QUADRO_FIM(); return; } document.documentElement.classList.add("no-quadro");
+    document.addEventListener("click", function (ev) { var a = ev.target.closest && ev.target.closest('a[href*="/jornada/"],a[href="' + R + 'jornada/"]'); if (!a) return; ev.preventDefault(); ev.stopPropagation(); if (a.hasAttribute("data-segue")) try { sessionStorage.setItem("pt_segue", "1"); } catch (e) {} if (QUADRO.PT_QUADRO_FIM) QUADRO.PT_QUADRO_FIM(); }, true); }
   function aulaUrl(c, i) { return R + "aula/" + c + "/" + i + "/"; }
   function discUrl(c, mi) { return R + "disciplinas/" + C[c].modulos[mi].slug + "/"; }
   if (PG === "aula" && !B.hasAttribute("data-curso") && C[AC]) { location.replace(aulaUrl(AC, AI)); return; }
@@ -1432,7 +1436,7 @@
   window.PT_CENA_VAI = function (el) { if (!CENA) return false; if (el) main.scrollTo({ top: main.scrollTop + el.getBoundingClientRect().top - main.getBoundingClientRect().top - 14, behavior: "smooth" }); return true; };
   function cenaHud() {
     var h = document.querySelector(".cn-hud"); if (!h || !CENA) return; var k = CENA, p = 0, t = "", ok = false;
-    if (PG === "aula" && eu && ST) { var e = campEst(k); p = e.p; ok = e.ok; t = e.ok ? "Fase concluída" : "Falta " + [e.fa ? "ler " + pl(e.fa, "aula") : "", e.fx ? pl(e.fx, "exercício") : ""].filter(Boolean).join(" e "); }
+    if (PG === "aula" && eu && ST) { var e = campEst(k); p = e.p; ok = e.ok; t = e.ok ? "Fase concluída" : "Falta " + [e.fa ? "ler " + pl(e.fa, "aula") : "", e.fx ? "fazer " + pl(e.fx, "exercício") : ""].filter(Boolean).join(" e "); }
     else if (k.j) { var o = {}, n = 0; try { o = (JSON.parse(localStorage.getItem("pt_arc") || "{}") || {})[k.j] || {}; } catch (x) {} for (var i = k.p * 5; i < k.p * 5 + 5; i++) if (o[i] > 0) n++; p = n / 5; ok = n === 5; t = n + " de 5 desafios vencidos"; }
     else if (k.v) { t = "Meta da fase: " + k.v; }
     h.innerHTML = '<a class="cn-map" href="' + esc(k.url) + '">' + CN_VOLTA + "<span>Mapa</span></a>" + '<div class="cn-ft"><small>' + esc(k.pl) + " · fase " + k.k + " de " + k.n + "</small><b>" + esc(k.fase) + '</b><span class="cn-pg' + (ok ? " ok" : "") + '"><i><u style="width:' + Math.round(p * 100) + '%"></u></i><em>' + t + "</em></span></div>";
@@ -1723,7 +1727,7 @@
     trilha([["Início", R], ["Jogar"], ["Modo História"]]);
     main.innerHTML = '<div class="sk"><i></i><i></i><i></i></div>';
     var v = ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1] || "", sc = document.createElement("script");
-    var api = { C: C, feita: feita, ka: ka, aulaUrl: aulaUrl, ls: function () { return LS(); }, exr: function () { return LS().exr || {}; } };
+    var api = { C: C, feita: feita, ka: ka, aulaUrl: aulaUrl, ls: function () { return LS(); }, exr: function () { return LS().exr || {}; }, banco: banco, mat: katexEm, recarrega: carregaDados, v: v };
     sc.src = R + "jornada.js?" + v; sc.onload = function () { window.PT_JORNADA(main, R, api); }; sc.onerror = function () { main.innerHTML = '<p class="vazio">Não entre em pânico: não deu para abrir o Modo História agora. Recarregue a página.</p>'; };
     document.head.appendChild(sc);
   }
@@ -1824,6 +1828,9 @@
   }
 
   // 08/12 (noite): Questões e Flashcards vêm do banco com TeX cru; o KaTeX (só nessas páginas) desenha a matemática quando o conteúdo muda
+  var KTX_OP = { delimiters: [{ left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }], throwOnError: false, strict: "ignore",
+    macros: { "\\sen": "\\operatorname{sen}", "\\tg": "\\operatorname{tg}", "\\cotg": "\\operatorname{cotg}", "\\cossec": "\\operatorname{cossec}", "\\arcsen": "\\operatorname{arcsen}", "\\arctg": "\\operatorname{arctg}" } }, KTX_P = null;
+  function katexEm(el) { KTX_P = KTX_P || carrega(R + "katex/katex.min.js").then(function () { return carrega(R + "katex/auto-render.min.js"); }); return KTX_P.then(function () { renderMathInElement(el, KTX_OP); }, function () { KTX_P = null; }); }
   function katexVivo() {
     if (["questoes", "flashcards", "inicio", "glossario", "exercicios"].indexOf(PG) < 0) return;
     var k = R + "katex/";

@@ -769,6 +769,14 @@
       if (compra(j)) { location.hash = j.id; } else { b.textContent = "Faltam " + (j.custo - fotons()) + " fótons"; b.disabled = true; }
     });
   };
+  // 28/12 (V76): um quebra-cabeça solto, dentro da cena do Modo História. Devolve o nome da fase.
+  var SOLTO = 0;
+  window.PT_ARCADE_JOGA = function (box, id, f, fim) {
+    var j = JOGOS.filter(function (x) { return x.id === id; })[0]; ARC._tecla = null; ARC._resize = null;
+    if (!SOLTO) { SOLTO = 1; document.addEventListener("keydown", function (e) { if (ARC._tecla) ARC._tecla(e); }); window.addEventListener("resize", function () { if (ARC._resize) ARC._resize(); }); }
+    ARC[id](box, f, function (e) { if (e) premia(j, f, e); fim(e); }); return j.fases[f];
+  };
+  window.PT_ARCADE_PARA = function () { ARC._tecla = null; ARC._resize = null; };
   window.PT_ARCADE_JOGOS = JOGOS.map(function (j) { return { id: j.id, n: j.n, tema: j.tema, area: j.area }; });
   window.PT_ARCADE_TESTE = { FUN: FUN, FAM: FAM, VET: VET, vetMin: vetMin, ORB: ORB, orbita: orbita, orbOk: orbOk, CIR: CIR, cirSol: cirSol, OND: OND, RET: RET, numV: numV, melhor: melhor, avalia: avalia, voo: voo, traca: traca, RAI: RAI, ALV: ALV, EQS: EQS, CAN: CAN, curva: curva, GRA: GRA };
 })();

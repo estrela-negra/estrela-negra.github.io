@@ -392,9 +392,9 @@
   ];
   PLANETAS = PLANETAS.concat(PLANETAS2).concat(PLANETAS3);
   var CAPS = [
-    { id: 1, h: "", k: "Capítulo 1", n: "O Arredondamento Universal", d: "Seis planetas, seis cristais. Cada continente é uma fase, vencida com as aulas lidas e os exercícios pedidos, que começam fáceis e sobem devagar.", pl: "Seis planetas, seis cristais. Cada um reúne as fases de uma área de estudo.", prol: PROLOGO, pk: "prologo", como: "Cada fase pede as aulas lidas e uma parte dos exercícios, que cresce aos poucos: no começo só os fáceis, depois os médios e, mais adiante, alguns difíceis. O que passa do pedido vale mais estrelas." },
-    { id: 2, h: "c2", k: "Capítulo 2", n: "O Barão do Gabarito", d: "Quatro planetas, quatro manivelas. Aqui não basta ler: cada fase se vence jogando cinco desafios do Arcade.", pl: "Quatro planetas, quatro manivelas. Cada um reúne jogos do Arcade de um assunto.", prol: PROLOGO2, pk: "prologo2", como: "Cada fase pede cinco desafios vencidos num jogo do Arcade." },
-    { id: 3, h: "c3", k: "Capítulo 3", n: "A Prova que Nunca Acaba", d: "Quatro planetas, quatro selos. Cada fase é uma meta de revisão, de questões ou de simulados, e conta tudo o que você já fez.", pl: "Quatro planetas, quatro selos: memória, raciocínio, tempo e a prova final.", prol: PROLOGO3, pk: "prologo3", como: "Cada fase é uma meta em Revisar ou em Simulados. O que você já fez conta." }];
+    { id: 1, h: "", k: "Capítulo 1", n: "O Arredondamento Universal", d: "Seis planetas, seis cristais. Em cada fase você abre os lacres do Entropius respondendo a cinco perguntas, e a história segue.", pl: "Seis planetas, seis cristais. Cada um reúne as fases de uma área de estudo.", prol: PROLOGO, pk: "prologo", como: "Vença os cinco lacres e a história segue. As aulas e os exercícios de cada fase valem a segunda e a terceira estrelas." },
+    { id: 2, h: "c2", k: "Capítulo 2", n: "O Barão do Gabarito", d: "Quatro planetas, quatro manivelas. Cada fase se vence resolvendo três quebra-cabeças do Arcade.", pl: "Quatro planetas, quatro manivelas. Cada um reúne jogos do Arcade de um assunto.", prol: PROLOGO2, pk: "prologo2", como: "Resolva três quebra-cabeças e a história segue. Os outros dois de cada fase valem estrelas no Arcade." },
+    { id: 3, h: "c3", k: "Capítulo 3", n: "A Prova que Nunca Acaba", d: "Quatro planetas, quatro selos. Cada fase é uma revisão do caminho: cinco lacres com perguntas de tudo o que a história já ensinou.", pl: "Quatro planetas, quatro selos: memória, raciocínio, tempo e a prova final.", prol: PROLOGO3, pk: "prologo3", como: "Vença os cinco lacres e a história segue. As metas de Revisar e de Simulados ficam como desafio extra." }];
   // metas do Capítulo 3, lidas do que a plataforma já guarda (flashcards, questões e simulados)
   var MET = { cv: { t: "Flashcards vistos", u: "cards vistos", ir: "flashcards/", bt: "Abrir os flashcards", d: "Cada card que você vira em Revisar conta. Entram no baralho os cards das aulas já concluídas." },
     cd: { t: "Flashcards dominados", u: "cards dominados", ir: "flashcards/", bt: "Abrir os flashcards", d: "Um card fica dominado depois de acertado várias vezes, em dias diferentes. Não dá para fazer tudo numa tarde." },
@@ -441,7 +441,9 @@
   // 23/12 (V58): rampa de exigência por planeta: [médios na 1ª fase, médios na última, difíceis na 1ª, difíceis na última], em fração do total do nível
   var EXIG = { abaco: [0, 0.6, 0, 0], inercia: [0.3, 0.7, 0, 0.1], parabola: [0.7, 1, 0.1, 0.3], limes: [1, 1, 0.3, 0.5], quanta: [1, 1, 0.4, 0.6], horizonte: [1, 1, 0.5, 0.65] }, NVN = ["fáceis", "médios", "difíceis"];
   PLANETAS.forEach(function (P) { P.cont.forEach(function (c, ci) { c._p = P.id; c._i = ci; c._t = P.cont.length > 1 ? ci / (P.cont.length - 1) : 0; }); });
-  function prog(ct) {
+  function dzOk(ct) { return !!(ct._p && est()["dz:" + ct._p + ":" + ct._i]); }
+  function prog(ct) { var r = prog0(ct); if (dzOk(ct)) { r.dz = 1; r.ok = true; if (!r.arc && !r.met) r.st = Math.max(1, r.st || 0); } if (r.ok) r.p = 1; return r; }
+  function prog0(ct) {
     if (ct.m) { var val = metV(ct.m), M = MET[ct.m]; return { ok: val >= ct.v, p: Math.min(1, val / ct.v), la: Math.min(val, ct.v), na: ct.v, fe: 0, ne: 0, aulas: [], met: ct.m, val: val, t: M.t + " · meta " + ct.v }; }
     if (ct.j) { var oa = arcP()[ct.j] || {}, N = [], v = 0, es = 0; for (var q = ct.p * 5; q < ct.p * 5 + 5; q++) { var st = oa[q] || 0; if (st) v++; es += st; N.push({ f: q, s: st }); } return { ok: v === 5, p: v / 5, la: v, na: 5, fe: es, ne: 15, aulas: [], niv: N, arc: ct.j, t: JOGO_N[ct.j] + " · desafios " + (ct.p * 5 + 1) + " a " + (ct.p * 5 + 5) }; }
     var C = A.C, m = C[ct.c] && C[ct.c].modulos[ct.mi]; if (!m) return { ok: 0, p: 0, la: 0, na: 0, fe: 0, ne: 0, aulas: [] };
@@ -491,11 +493,11 @@
   // 23/12 (V60): cena de diálogo refeita. Grade de três linhas (topo, palco, caixa): o palco é o que sobra acima da caixa, e a figura é dimensionada por ele,
   // então a personagem aparece da cintura para cima em qualquer tela. Quem não tem figura (Pi, moradores) aparece num emblema. Imagens da cena são carregadas antes.
   var VIL = { ent: ["Auditoria da Entropia", "Ludovico Entropius", "Auditor-Chefe · 13,8 bilhões de anos de serviço"], bar: ["Gabaritos S.A.", "Barão do Gabarito", "Presidente · respostas prontas, sem garantia"], ban: ["Banca Examinadora Universal", "Os Três Examinadores", "Unânimes, depois de discordar bastante"] };
-  function cena(falas, fundo, titulo, fim) {
+  function cena(falas, fundo, titulo, fim, para) {
     var SETA = '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', LG = fundo && typeof fundo === "object" ? fundo : null;
     var ov = document.createElement("div"); ov.className = "cz"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", titulo || "Cena");
     ov.innerHTML = '<div class="cz-bg' + (LG ? " cz-lug l-" + LG.tipo + '" style="--c:' + LG.cor + '"><img class="cz-lg" alt="" src="' + LG.src + '"><i class="cz-hora" style="opacity:' + (LG.hora * .75).toFixed(2) + '"></i><span class="cz-po"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' : '" style="background-image:url(' + (fundo || IMG + "ponte.webp") + ')">') + '</div><div class="cz-som" aria-hidden="true"></div><div class="cz-fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>'
-      + '<div class="cz-topo">' + (titulo ? '<p class="cz-tit"><span>Modo História</span><b>' + esc(titulo) + "</b></p>" : "<span></span>") + '<button class="cz-pula" type="button">Pular cena <svg viewBox="0 0 24 24"><path d="M6 5l7 7-7 7M13 5l7 7-7 7"/></svg></button></div>'
+      + '<div class="cz-topo">' + (titulo ? '<p class="cz-tit"><span>Modo História</span><b>' + esc(titulo) + "</b></p>" : "<span></span>") + '<button class="cz-pula" type="button">Pular cena <svg viewBox="0 0 24 24"><path d="M6 5l7 7-7 7M13 5l7 7-7 7"/></svg></button>' + (para ? '<button class="cz-para" type="button" aria-label="Parar e voltar ao mapa"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : "") + "</div>"
       + '<div class="cz-palco" aria-hidden="true"><div class="cz-ps cz-esq"></div><div class="cz-ps cz-dir"></div><div class="cz-emb"><span class="cz-disco"><img alt="" decoding="async"></span><b></b><small></small></div><div class="cz-faixa"><small></small><b></b><em></em></div></div>'
       + '<div class="cz-cx"><div class="cz-cab"><span class="cz-rt"><img alt="" decoding="async"></span><span class="cz-id"><b class="cz-nm"></b><small class="cz-pp"></small></span></div><p class="cz-tx"><span class="cz-v"></span><span class="cz-r" aria-hidden="true"></span></p><span class="cz-selo" aria-hidden="true">Arquive-se</span>'
       + '<div class="cz-pe"><button class="cz-volta" type="button" aria-label="Fala anterior"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><span class="cz-pg">' + falas.map(function () { return "<i></i>"; }).join("") + '</span><span class="cz-dica"><u>Continuar</u> ' + SETA + "</span></div></div>"
@@ -549,14 +551,14 @@
       i++; if (i >= falas.length) return sai(); mostra(i);
     }
     function volta() { if (i <= 0) return; clearInterval(tm); cheio = true; i--; mostra(i); }
-    function tecla(e) { if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); prox(); } else if (e.key === "ArrowLeft") { e.preventDefault(); volta(); } else if (e.key === "Escape") sai(); }
+    function tecla(e) { if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); prox(); } else if (e.key === "ArrowLeft") { e.preventDefault(); volta(); } else if (e.key === "Escape") { if (para) para(); sai(); } }
     function sai() { clearInterval(tm); document.removeEventListener("keydown", tecla); removeEventListener("resize", enquadra); ov.classList.add("sai"); document.documentElement.classList.remove("jn-on"); setTimeout(function () { ov.remove(); }, 320); if (fim) { var f2 = fim; fim = null; f2(); } }
-    ov.addEventListener("click", function (e) { if (e.target.closest(".cz-pula")) return sai(); if (e.target.closest(".cz-volta")) return volta(); prox(); });
+    ov.addEventListener("click", function (e) { if (e.target.closest(".cz-para")) { para(); return sai(); } if (e.target.closest(".cz-pula")) return sai(); if (e.target.closest(".cz-volta")) return volta(); prox(); });
     document.addEventListener("keydown", tecla);
     prox();
   }
   // fila de cenas (uma depois da outra)
-  function fila(L, fim) { (function vai(k) { if (k >= L.length) { if (fim) fim(); return; } var c = L[k]; cena(c.f, c.bg, c.t, function () { if (c.dep) c.dep(); vai(k + 1); }); })(0); }
+  function fila(L, fim, para) { var pare = false; (function vai(k) { if (pare) return; if (k >= L.length) { if (fim) fim(); return; } var c = L[k]; cena(c.f, c.bg, c.t, function () { if (c.dep) c.dep(); vai(k + 1); }, para ? function () { pare = true; } : null); })(0); }
   // ---------- Ilustrações (22/12, estilo aprovado): planetas, galáxia e mapa de cada planeta
   function esfera(P, cl) { return '<img class="jv-es ' + (cl || "") + '" src="' + IMG + "pl-" + (P.es || P.id) + '.webp"' + (P.fil ? ' style="filter:' + P.fil + '"' : "") + ' alt="" decoding="async">'; }
   function cartaGal(c) { return '<img class="jv-gal" src="' + IMG + (c === 3 ? "galaxia3" : c === 2 ? "galaxia2" : "galaxia") + '.webp" alt="" decoding="async">'; }
@@ -594,7 +596,7 @@
     main.innerHTML = '<section class="jp" style="--c:' + P.cor + '"><div class="jp-tela">'
       + '<header class="jp-hud"><div class="jp-id"><a class="jp-vol" href="#' + capDe(P).h + '" aria-label="Voltar para a galáxia"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></a>' + esfera(P, "cab") + '<div class="jp-tit"><p class="jg-k">' + capDe(P).k + " · Planeta " + (plsDe(P.cap || 1).indexOf(P) + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</p><h1>" + esc(P.n) + "</h1></div></div>"
       + '<div class="jh-lado"><div class="jh-pg"><span><b>' + (g.ok === g.n ? rec(P) : esc(P.cr)) + "</b><em>" + g.ok + " de " + g.n + ' fases</em></span><span class="jp-bar"><i style="width:' + (g.p * 100).toFixed(1) + '%"></i></span></div>'
-      + '<div class="jh-ac"><button class="jp-cta" type="button" data-cont><small>' + (atual < 0 ? "Planeta restaurado" : g.ps[prox].p > 0 || o["ab:" + P.id + ":" + prox] ? "Continuar" : "Próxima fase") + "</small><b>" + esc(P.cont[prox].n) + '</b><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button><span class="jh-ls"><button class="jh-ln" type="button" data-intro>Rever a chegada</button>' + (g.ok === g.n ? '<button class="jh-ln" type="button" data-fim>Rever o desfecho</button>' : "") + "</span></div></div></header>"
+      + '<div class="jh-ac"><button class="jp-cta" type="button" data-cont><small>' + (atual < 0 ? "Planeta restaurado" : "Jogar a próxima fase") + "</small><b>" + esc(P.cont[prox].n) + '</b><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button><span class="jh-ls"><button class="jh-ln" type="button" data-intro>Assistir à história</button>' + (g.ok === g.n ? '<button class="jh-ln" type="button" data-fim>Rever o desfecho</button>' : "") + "</span></div></div></header>"
       + '<div class="jp-palco">' + '<div class="jp-rol"><div class="jp-mapa">' + cartaPl(P, g) + '<svg class="jp-rota" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" class="tr"/>' + P.cont.map(function (c, ci) { return ci && g.ps[ci - 1].ok ? '<line data-l="' + ci + '" x1="' + P.cont[ci - 1].x + '" y1="' + P.cont[ci - 1].y + '" x2="' + c.x + '" y2="' + c.y + '" class="ok"/>' : ""; }).join("") + "</svg>" + nos + '<span class="jp-eu" aria-hidden="true"><img alt=""></span></div></div>'
       + '<aside class="jp-pain" aria-live="polite"></aside></div><div class="jp-doca" aria-live="polite"></div><p class="jp-leg"><em>Toque numa fase do mapa para abrir</em><span><i class="at"></i>Atual</span><span><i class="ab"></i>Aberta</span><span><i class="ok"></i>Vencida</span><span><i class="fe"></i>Bloqueada</span></p></div>'
       + trilha(P, g, o) + '<div class="jc-cab"><h2>Fases</h2><p>Na ordem. ' + capDe(P).como + "</p>" + '</div><ol class="jfs">' + P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe"; return '<li><button type="button" class="jf-c ' + cl + '" data-fi="' + ci + '"><span class="jf-n">' + (p.ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : cl === "fe" ? '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></svg>' : ci + 1) + '</span><span class="jf-t"><b>' + esc(c.n) + "</b><small>" + esc(p.t || "") + '</small></span><span class="jp-bar"><i style="width:' + (p.p * 100).toFixed(1) + '%"></i></span><i>' + (cl === "fe" ? "Bloqueada" : p.met ? p.la + "/" + p.na + " " + MET[p.met].u : p.arc ? p.la + "/5 desafios · " + p.fe + "/15 estrelas" : (p.st ? "★★★".slice(0, p.st) + " · " : "") + p.la + "/" + p.na + " aulas · " + p.fe + "/" + p.ne + " exercícios") + "</i>" + '<u class="jf-rc">' + (p.ok ? "Vencida" : cl === "fe" ? "" : "+40 fótons" + (ci + 1 === Math.ceil(g.n / 2) ? " · baú" : ci + 1 === g.n ? " · cristal" : "")) + '</u><svg class="jf-sv" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></li>'; }).join("") + "</ol></section>";
@@ -613,10 +615,10 @@
     function joga(ci) { marcaSel(ci); painel(main, P, ci, planProg(P), aberto); if (CEL()) pain.classList.add("oculto"); var b = pain.querySelector(".jm-ac"); if (b) b.click(); }
     function doca(ci) {
       var c = P.cont[ci], p = g.ps[ci], lib = aberto(ci), s = 5, bx = (c.x / 100 * s - .5) / (s - 1) * 100, by = ((c.y - 6) / 100 * s - .5) / (s - 1) * 100;
-      var falta = p.met ? p.la + " de " + p.na : p.arc ? p.la + " de 5 desafios" : p.la + " de " + p.na + " aulas" + (p.min ? " · " + Math.max(0, p.min - p.falta) + " de " + p.min + " exercícios" : "");
+      var falta = !p.ok ? (p.arc ? "3 quebra-cabeças para abrir" : "5 lacres para abrir") : p.met ? p.la + " de " + p.na : p.arc ? p.la + " de 5 desafios" : p.la + " de " + p.na + " aulas" + (p.min ? " · " + Math.max(0, p.min - p.falta) + " de " + p.min + " exercícios" : "");
       dc.innerHTML = '<button type="button" class="jd-a" data-det aria-label="Ver os detalhes da fase"><span class="jd-im" style="background-image:url(' + mapaSrc(P) + ");background-position:" + Math.max(0, Math.min(100, bx)).toFixed(1) + "% " + Math.max(0, Math.min(100, by)).toFixed(1) + '%"></span><span class="jd-tx"><small>Fase ' + (ci + 1) + " de " + g.n + (p.ok ? " · vencida" : "") + "</small><b>" + esc(c.n) + "</b><em>" + (lib ? falta : "Vença antes: " + esc(P.cont[ci - 1].n)) + '</em><span class="jp-bar"><i style="width:' + (p.p * 100).toFixed(0) + '%"></i></span></span><span class="jd-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span></button>'
         + (p.ok && g.ok >= g.n && proxPlaneta(P) ? '<a class="jd-go" href="#' + proxPlaneta(P).id + '"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span>Próximo planeta: ' + esc(proxPlaneta(P).n) + "</span></a>" : "")
-        + (lib ? '<button type="button" class="jd-go' + (p.ok ? " lin" : "") + '" data-joga><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span>' + (p.ok ? "Jogar de novo" : p.p > 0 || est()["ab:" + P.id + ":" + ci] ? "Continuar" : "Jogar") + "</span></button>" : '<button type="button" class="jd-go lin" data-atual><span>Ir para a fase atual</span></button>');
+        + (lib ? '<button type="button" class="jd-go' + (p.ok ? " lin" : "") + '" data-joga><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span>' + (p.ok ? "Jogar de novo" : "Jogar") + "</span></button>" : '<button type="button" class="jd-go lin" data-atual><span>Ir para a fase atual</span></button>');
       dc.querySelector("[data-det]").onclick = function () { abrePainel(ci, "folha"); };
       var bj = dc.querySelector("[data-joga]"); if (bj) bj.onclick = function () { joga(ci); };
       var ba = dc.querySelector("[data-atual]"); if (ba) ba.onclick = function () { abrePainel(prox, true); };
@@ -625,7 +627,7 @@
     main.querySelectorAll(".jp-no").forEach(function (b) { b.onclick = function () { abrePainel(+b.getAttribute("data-ci"), true); }; });
     main.querySelector("[data-cont]").onclick = function () { if (atual < 0) return abrePainel(prox, true); joga(prox); };
     main.querySelectorAll(".jf-c").forEach(function (b) { b.onclick = function () { if (CEL()) { window.scrollTo({ top: 0, behavior: "smooth" }); return abrePainel(+b.getAttribute("data-fi"), true); } abrePainel(+b.getAttribute("data-fi"), false); pain.scrollIntoView({ behavior: "smooth", block: "center" }); }; });
-    main.querySelector("[data-intro]").onclick = function () { cena(P.intro, lugar(P, null, "in"), P.n); };
+    main.querySelector("[data-intro]").onclick = function () { assiste(P, planProg(P)); };
     var bf = main.querySelector("[data-fim]"); if (bf) bf.onclick = function () { cena(P.fim, lugar(P, null, "fim"), P.cr); };
     if (abre) abrePainel(sel, false);
     // 23/12 (V61): de volta de uma fase vencida, o mapa mostra a conquista: o marcador vencido estoura, o caminho se desenha e a próxima fase acende
@@ -640,7 +642,7 @@
     // cenas pendentes: chegada, fases vencidas, desfecho do planeta
     var L = [], ganhas = [];
     if (!o["in:" + P.id]) L.push({ f: P.intro, bg: lugar(P, null, "in"), t: P.n, dep: function () { marca("in:" + P.id); } });
-    P.cont.forEach(function (c, ci) { if (g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]) L.push({ f: c.fe, bg: lugar(P, ci, "fe"), t: "Fase vencida · " + c.n, dep: function () { ganhas.push(ci); marca("fe:" + P.id + ":" + ci); premia(40, 20, "Fase vencida: " + c.n, (g.ps[ci].met ? "Meta batida. A tripulação avança." : g.ps[ci].arc ? "Cinco desafios vencidos. A tripulação avança." : "Aulas lidas e exercícios em dia. A tripulação avança.")); } }); });
+    P.cont.forEach(function (c, ci) { if (g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]) L.push({ f: c.fe, bg: lugar(P, ci, "fe"), t: "Fase vencida · " + c.n, dep: function () { ganhas.push(ci); marca("fe:" + P.id + ":" + ci); premia(40, 20, "Fase vencida: " + c.n, (g.ps[ci].met ? "Lacres abertos. A tripulação avança." : g.ps[ci].arc ? "Quebra-cabeças resolvidos. A tripulação avança." : "Lacres abertos. A tripulação avança.")); } }); });
     if (g.ok >= Math.ceil(g.n / 2) && !o["meio:" + P.id]) L.push({ f: [["pi", "", "Metade de " + P.n + " mapeada. Detectei um baú no caminho. Probabilidade de ser armadilha: 2%. Abrindo mesmo assim."]], bg: lugar(P, prox, "fe"), t: "Baú do meio do caminho", dep: function () { marca("meio:" + P.id); entrega([["ampulheta", 1]], 100, 0, "Baú do meio do caminho · " + P.n); } });
     if (g.ok === g.n && !o["fim:" + P.id]) L.push({ f: P.fim, bg: lugar(P, null, "fim"), t: P.cr + vb(P), dep: function () { marca("fim:" + P.id); entrega([["cartao", 1]], 150, 40, P.cr + vb(P) + (P.cap > 1 ? " · título liberado na Loja" : " · cenário e título liberados na Loja")); } });
     if (L.length) fila(L, function () { if (ganhas.length) { var pr = -1, g2 = planProg(P); for (var q = 0; q < P.cont.length; q++) if (!g2.ps[q].ok) { pr = q; break; } planeta(main, P, pr >= 0 ? pr : null, ganhas, true); } else planeta(main, P, abre ? sel : null, null, segue); });
@@ -666,6 +668,115 @@
       av.querySelector(".js-go").onclick = vai; av.querySelector(".js-fica").onclick = fecha;
       tela.addEventListener("pointerdown", function (e) { if (!av.contains(e.target)) fecha(); }, { once: true });
     })();
+  }
+  // ---------- 28/12 (V76): a história se joga inteira no mapa. Cada fase é um desafio curto (cinco lacres do Entropius) por cima do cenário:
+  // conversa → desafio → conversa de vitória → o pino anda → próxima fase, sem trocar de página. Aulas e exercícios viram as estrelas extras.
+  var BQ = null, DZ_VIU = {}, FALAS = {
+    ab: ["Cinco lacres, três luzes. Leia com calma e escolha.", "São cinco lacres. Cada resposta certa abre um.", "Vamos abrir isto juntos. O primeiro lacre é seu."],
+    ok: ["Isso! Um lacre a menos.", "Certo. O carimbo dele até desbotou.", "Boa conta. Vamos ao próximo.", "Confere. O lugar já está voltando.", "Certo de novo. Ele vai precisar de outro formulário.", "Perfeito. Pode seguir."],
+    no: ["Ainda não. Veja o porquê e siga, que vem outra.", "Essa engana mesmo. A explicação está logo abaixo.", "Errar aqui ensina. Só o Entropius cobra multa.", "Quase. Compare com a conta comentada."],
+    fim: ["Todos os lacres abertos! O lugar é nosso de novo.", "Aberto! Pode devolver o carimbo para o Entropius."], cai: ["As luzes acabaram, o lugar continua aqui. Respire e tente com perguntas novas."] };
+  function sorte(L) { return L[Math.floor(Math.random() * L.length)]; }
+  function mistura(L) { for (var i = L.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = L[i]; L[i] = L[j]; L[j] = t; } return L; }
+  function bancoQ() { return BQ ? Promise.resolve(BQ) : A.banco().then(function (b) { BQ = b; return b; }); }
+  var REVE = { lembrete: ["abaco", "inercia"], rascunho: ["abaco", "inercia", "parabola"], ponteiro: ["inercia", "parabola"], gabinete: ["parabola", "limes"] };  // Capítulo 3: revisão do que a história já ensinou
+  function perguntas(P, c, b) {
+    var ms = c.c ? [c] : [], G = [];
+    if (!ms.length) (REVE[P.id] || ["abaco"]).forEach(function (id) { PLANETAS.forEach(function (Q) { if (Q.id === id) Q.cont.forEach(function (x) { if (x.c) ms.push(x); }); }); });
+    ms.forEach(function (x) { var m = A.C[x.c] && A.C[x.c].modulos[x.mi]; if (!m) return; for (var i = m.ini; i < m.ini + m.n; i++) { var k = A.ka(x.c, i), d = b[k]; if (d && d.q && d.q.length) G.push(mistura(d.q.map(function (q, j) { return { k: k + "-" + j, q: q, a: A.C[x.c].aulas[i - 1][0], c: x.c, i: i }; }))); } });
+    if (c.c) { } else mistura(G);
+    var L = []; for (var r = 0; G.some(function (g) { return g[r]; }); r++) G.forEach(function (g) { if (g[r]) L.push(g[r]); });  // uma de cada aula, na ordem da fase, depois a segunda rodada
+    return L.filter(function (x) { return !DZ_VIU[x.k]; }).concat(L.filter(function (x) { return DZ_VIU[x.k]; }));
+  }
+  function guiaDe(c) { for (var k = 0; k < c.ab.length; k++) { var q = c.ab[k][0]; if (!LOCAIS[q] && ["nar", "ban", "pi", "ent", "bar"].indexOf(q) < 0) return q; } return "lyra"; }
+  function arcade() { return window.PT_ARCADE_JOGA ? Promise.resolve() : new Promise(function (ok, no) { var s = document.createElement("script"); s.src = R + "arcade.js?" + A.v; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  // rever uma aula a partir do desafio: abre no mesmo formato de cena, com a volta para o mapa
+  function reve(P, ci, x) { var c = P.cont[ci], m = A.C[x.c].modulos.filter(function (y) { return x.i >= y.ini && x.i < y.ini + y.n; })[0], L = []; for (var k = m.ini; k < m.ini + m.n; k++) L.push(k);
+    var o = { c: x.c, url: abs(R + "jornada/#" + P.id + "/" + (ci + 1)), fase: c.n, pl: P.n, cor: P.cor, k: ci + 1, n: P.cont.length, px: "", aulas: L, nec: null, ja: 1, prem: "", bg: abs(mapaSrc(P)), x: c.x, y: c.y };
+    try { sessionStorage.setItem("pt_camp", JSON.stringify(o)); sessionStorage.setItem("pt_volta", JSON.stringify(o)); sessionStorage.setItem("pt_cena", "1"); } catch (e) {} }
+  function rolaFim(cx, fb) { if (fb.offsetHeight + 20 < cx.clientHeight) cx.scrollTo({ top: cx.scrollHeight, behavior: "smooth" }); else cx.scrollTo({ top: fb.offsetTop - 12, behavior: "smooth" }); }
+  function desafio(P, ci, aoSair) {
+    var c = P.cont[ci], ja = prog(c).ok, guia = guiaDe(c), arc = !!c.j, N = arc ? 3 : 5, feitos = 0, luz = 3, fila_ = [], at = null, resp = false, cam = lugar(P, ci, "ab"), fechou = false, SX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
+    var ov = document.createElement("div"); ov.className = "dsf" + (arc ? " dsf-arc" : ""); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Desafio: " + c.n); ov.style.setProperty("--c", P.cor);
+    ov.innerHTML = '<div class="dsf-bg" aria-hidden="true"><img alt="" src="' + cam.src + '"></div>'
+      + '<header class="dsf-topo"><button type="button" class="dsf-sai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Mapa</span></button><p class="dsf-tit"><small>' + esc(P.n) + " · fase " + (ci + 1) + " de " + P.cont.length + "</small><b>" + esc(c.n) + '</b></p><p class="dsf-luz"></p></header>'
+      + '<div class="dsf-lac"></div><div class="dsf-gu"><img class="dsf-fig" alt="" src="' + retrato(guia, "aponta") + '"><img class="dsf-rt" alt="" src="' + R + "personagens/" + (window.PT_ARTE ? "traco/" : "") + guia + '_r.webp"><p class="dsf-fala" aria-live="polite"><b style="color:' + (COR[guia] || "#6B46E5") + '">' + esc(nomeDe(guia)) + '</b><span></span></p></div>'
+      + '<section class="dsf-cx" tabindex="-1"><p class="dsf-esp">Preparando o desafio…</p></section>';
+    document.body.appendChild(ov); document.documentElement.classList.add("jn-on");
+    var cx = ov.querySelector(".dsf-cx"), im = ov.querySelector(".dsf-bg img"), lac = ov.querySelector(".dsf-lac");
+    function enq() { camera(im, cam, innerWidth > 900 ? "esq" : "voz"); } enq(); addEventListener("resize", enq);
+    function fala(t, pose) { var f = ov.querySelector(".dsf-fala span"); f.textContent = t; f.parentNode.classList.remove("pop"); void f.offsetWidth; f.parentNode.classList.add("pop"); if (pose && !window.PT_ARTE) ov.querySelector(".dsf-fig").src = retrato(guia, pose); }
+    function placar() {
+      var h = ""; for (var i = 0; i < N; i++) h += '<i class="' + (i < feitos ? "ab" : i === feitos ? "at" : "") + '">' + (i < feitos ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : i + 1) + "</i>";
+      lac.innerHTML = h; lac.setAttribute("aria-label", feitos + " de " + N + " lacres abertos"); ov.style.setProperty("--q", (feitos / N).toFixed(2));
+      var l = ""; for (var j = 0; j < 3; j++) l += '<i class="' + (j < luz ? "on" : "") + '">✦</i>'; var pl = ov.querySelector(".dsf-luz"); pl.innerHTML = arc ? "" : l; if (!arc) pl.setAttribute("aria-label", luz + " de 3 luzes");
+    }
+    function sai(venceu) {
+      if (fechou) return; fechou = true; removeEventListener("resize", enq); removeEventListener("popstate", volta); document.removeEventListener("keydown", tecla, true); if (window.PT_ARCADE_PARA) window.PT_ARCADE_PARA();
+      ov.classList.add("sai"); setTimeout(function () { ov.remove(); }, 320); document.documentElement.classList.remove("jn-on"); if (history.state && history.state.dz) history.back(); setTimeout(function () { aoSair(!!venceu); }, 60);
+    }
+    function volta() { sai(false); }  // o botão voltar do celular fecha o desafio, não a história
+    history.pushState({ dz: 1 }, ""); addEventListener("popstate", volta);
+    ov.querySelector(".dsf-sai").onclick = function () { sai(false); };
+    function tecla(e) { if (document.querySelector(".cz:not(.sai),.jq")) return; if (e.key === "Escape") { e.preventDefault(); return sai(false); } if (arc && !resp) return; var b;
+      if (/^[1-5]$/.test(e.key) && !resp) b = cx.querySelectorAll("[data-r]")[+e.key - 1]; else if (e.key === "Enter" && resp && document.activeElement !== cx.querySelector("[data-px]")) b = cx.querySelector("[data-px]"); if (b) { e.preventDefault(); b.click(); } }
+    document.addEventListener("keydown", tecla, true);
+    function vence() {
+      resp = true; if (!ja) marca("dz:" + P.id + ":" + ci); fala(sorte(FALAS.fim), "comemora"); ov.classList.add("venceu");
+      cx.innerHTML = '<div class="dsf-fim"><span class="dsf-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h2>' + (ja ? "Desafio vencido de novo" : "Lacres abertos") + "</h2><p>" + (ja ? "Você treinou mais uma vez em " + esc(c.n) + "." : esc(c.n) + " voltou ao normal.") + '</p><button type="button" class="dsf-bt" data-px>' + (ja ? "Voltar ao mapa" : "Continuar a história") + SX + "</button></div>";
+      var b = cx.querySelector("[data-px]"); b.onclick = function () { sai(true); }; b.focus({ preventScroll: true });
+    }
+    function cai() {
+      resp = true; fala(FALAS.cai[0], "pensa"); var x = at;
+      cx.innerHTML = '<div class="dsf-fim"><h2>As luzes acabaram</h2><p>Você abriu ' + feitos + " de " + N + " lacres, e eles continuam abertos. Siga com outras perguntas ou reveja a aula antes.</p>" + '<button type="button" class="dsf-bt" data-px>Acender as luzes' + SX + '</button><button type="button" class="dsf-lk" data-aula>Rever: ' + esc(x.a) + "</button></div>";
+      cx.querySelector("[data-px]").onclick = function () { luz = 3; fila_ = perguntas(P, c, BQ); fala(sorte(FALAS.ab), "aponta"); proxima(); };
+      cx.querySelector("[data-aula]").onclick = function () { reve(P, ci, x); quadro(A.aulaUrl(x.c, x.i), P, ci, function () {}); };
+    }
+    function proxima() {
+      placar(); if (feitos >= N) return vence(); if (!arc && luz <= 0) return cai();
+      if (arc) return jogaArc(); resp = false; at = fila_.shift(); if (!at) { fila_ = perguntas(P, c, BQ); at = fila_.shift(); } DZ_VIU[at.k] = 1;
+      cx.innerHTML = '<p class="dsf-k">Lacre ' + (feitos + 1) + " de " + N + "<span> · " + esc(at.a) + '</span></p><h2 class="dsf-q">' + at.q.q + '</h2><div class="dsf-al">' + at.q.alts.map(function (t, i) { return '<button type="button" data-r="' + i + '"><i>' + "ABCDE".charAt(i) + "</i><span>" + t + "</span></button>"; }).join("") + '</div><div class="dsf-fb" aria-live="polite"></div>';
+      cx.scrollTop = 0; cx.classList.remove("entra"); void cx.offsetWidth; cx.classList.add("entra"); A.mat(cx);
+      cx.querySelectorAll("[data-r]").forEach(function (b) { b.onclick = function () { if (!resp) responde(+b.getAttribute("data-r")); }; });
+    }
+    function responde(i) {
+      resp = true; var ok = i === at.q.c, fb = cx.querySelector(".dsf-fb"); if (ok) feitos++; else { luz--; fila_ = fila_.filter(function (x) { return x.i !== at.i; }).slice(0, 2).concat(fila_.filter(function (x) { return x.i === at.i; }).slice(0, 1), fila_.slice(2)); var V = {}; fila_ = fila_.filter(function (x) { if (V[x.k]) return false; V[x.k] = 1; return true; }); }
+      cx.querySelectorAll("[data-r]").forEach(function (b, k) { b.disabled = true; b.className = k === at.q.c ? "bom" : k === i ? "mau" : "fora"; });
+      placar(); if (ok) { lac.classList.remove("bate"); void lac.offsetWidth; lac.classList.add("bate"); } fala(sorte(ok ? FALAS.ok : FALAS.no), ok ? "comemora" : "pensa");
+      fb.className = "dsf-fb vis " + (ok ? "bom" : "mau"); fb.innerHTML = "<b>" + (ok ? "Certo" : "Resposta: " + "ABCDE".charAt(at.q.c)) + "</b><p>" + (at.q.com || "") + '</p><button type="button" class="dsf-bt" data-px>' + (feitos >= N ? "Abrir o lugar" : ok ? "Próximo lacre" : "Tentar outra") + SX + "</button>"; A.mat(fb);
+      var b = fb.querySelector("[data-px]"); b.onclick = proxima; setTimeout(function () { if (b.isConnected) { b.focus({ preventScroll: true }); rolaFim(cx, fb); } }, 80);
+    }
+    // fases do Arcade: os próprios quebra-cabeças do jogo, dentro da cena. Três vencidos abrem o lugar; os outros dois ficam para as estrelas.
+    var af = c.p * 5, tent = 0;
+    function jogaArc() {
+      resp = false; var f = af + tent % 5;
+      cx.innerHTML = '<p class="dsf-k">Lacre ' + (feitos + 1) + " de " + N + "<span> · " + JOGO_N[c.j] + '</span></p><h2 class="dsf-q"></h2><div class="ax-palco dsf-ax"><div class="ax-box"></div></div><div class="dsf-fb"></div><button type="button" class="dsf-lk" data-tr>Trocar por outro quebra-cabeça</button>';
+      cx.scrollTop = 0; var fb = cx.querySelector(".dsf-fb"), tr = cx.querySelector("[data-tr]"), feito = false;
+      cx.querySelector(".dsf-q").textContent = window.PT_ARCADE_JOGA(cx.querySelector(".ax-box"), c.j, f, function (e) {
+        if (!e || feito || fechou) return; feito = true; resp = true; feitos++; tent++; placar(); lac.classList.remove("bate"); void lac.offsetWidth; lac.classList.add("bate"); fala(sorte(FALAS.ok), "comemora"); tr.hidden = true;
+        fb.className = "dsf-fb vis bom"; fb.innerHTML = "<b>" + "★★★".slice(0, e) + "☆☆☆".slice(0, 3 - e) + " Resolvido</b>" + '<button type="button" class="dsf-bt" data-px>' + (feitos >= N ? "Abrir o lugar" : "Próximo lacre") + SX + "</button>"; var b = fb.querySelector("[data-px]"); b.onclick = proxima; setTimeout(function () { if (b.isConnected) rolaFim(cx, fb); }, 80); });
+      tr.onclick = function () { tent++; proxima(); };
+    }
+    placar(); fala(arc ? "Três quebra-cabeças e o lugar se abre. Mexa à vontade, errar não custa nada." : sorte(FALAS.ab), "aponta");
+    (arc ? arcade() : bancoQ().then(function () { fila_ = perguntas(P, c, BQ); })).then(function () { if (!fechou) proxima(); }, function () { cx.innerHTML = '<div class="dsf-fim"><h2>Sem conexão</h2><p>Não deu para carregar o desafio agora.</p><button type="button" class="dsf-bt" data-px>Voltar ao mapa</button></div>'; cx.querySelector("[data-px]").onclick = function () { sai(false); }; });
+  }
+  // aula, Arcade completo e revisão abertos por cima do mapa, num quadro. Ao fechar, a história continua de onde estava.
+  function quadro(href, P, ci, fim) {
+    if (document.querySelector(".jq")) return; var q = document.createElement("div"); q.className = "jq"; q.style.setProperty("--c", P.cor);
+    q.innerHTML = '<p class="jq-esp"><b>' + esc(P.cont[ci].n) + '</b>Abrindo…</p><button type="button" class="jq-x">Voltar ao mapa</button><iframe title="' + esc(P.cont[ci].n) + '"></iframe>';
+    var fr = q.querySelector("iframe"), ok = false; document.body.appendChild(q); document.documentElement.classList.add("jn-on");
+    function volta() { fecha(); }
+    function fecha() { if (ok) return; ok = true; removeEventListener("popstate", volta); window.PT_QUADRO_FIM = null; var sg = false; try { sg = sessionStorage.getItem("pt_segue") === "1"; sessionStorage.removeItem("pt_segue"); sessionStorage.removeItem("pt_cena"); sessionStorage.removeItem("pt_volta"); } catch (e) {}
+      q.classList.add("sai"); setTimeout(function () { q.remove(); }, 300); if (!document.querySelector(".dsf:not(.sai)")) document.documentElement.classList.remove("jn-on");
+      (A.recarrega ? A.recarrega() : Promise.resolve()).then(function () { fim(sg); }, function () { fim(sg); }); }
+    window.PT_QUADRO_FIM = fecha; q.querySelector(".jq-x").onclick = fecha;
+    fr.onload = function () { q.classList.add("on"); try { q.classList.toggle("solto", !fr.contentDocument.body.classList.contains("cena")); } catch (e) {} }; fr.src = href;
+  }
+  // assistir à história: as cenas já liberadas do planeta, uma atrás da outra
+  function assiste(P, g) {
+    var L = [{ f: P.intro, bg: lugar(P, null, "in"), t: P.n }], o = est();
+    P.cont.forEach(function (c, i) { if (g.ps[i].ok || o["ab:" + P.id + ":" + i]) L.push({ f: c.ab, bg: lugar(P, i, "ab"), t: c.n }); if (g.ps[i].ok) L.push({ f: c.fe, bg: lugar(P, i, "fe"), t: c.n }); });
+    if (g.ok === g.n) L.push({ f: P.fim, bg: lugar(P, null, "fim"), t: P.cr }); fila(L, null, true);
   }
   function estrelas(n) { return '<span class="jp-es" aria-label="' + n + ' de 3 estrelas">' + [1, 2, 3].map(function (k) { return '<i class="' + (k <= n ? "on" : "") + '">★</i>'; }).join("") + "</span>"; }
   function painelAula(P, ci, c, p, o, lib, jogo) {
@@ -702,12 +813,12 @@
       o.ac = { href: R + M.ir, k: p.ok ? "Meta batida · continuar treinando" : "Próximo passo", t: M.bt };
     } else if (p.arc) { var prox = p.niv[0].f; if (!p.ok) for (var i = 0; i < p.niv.length; i++) if (!p.niv[i].s) { prox = p.niv[i].f; break; }
       var u = function (f) { return R + "arcade/#" + c.j + "/" + (Math.min(f, prox) + 1); };
-      o.objs.push({ t: "Vencer os desafios " + (c.p * 5 + 1) + " a " + (c.p * 5 + 5) + " de " + JOGO_N[c.j], a: p.la, b: 5 }); o.nota = "Cada desafio vale até 3 estrelas. Você tem " + p.fe + " de 15 nesta fase.";
+      o.objs.push({ t: "Vencer os desafios " + (c.p * 5 + 1) + " a " + (c.p * 5 + 5) + " de " + JOGO_N[c.j], a: p.la, b: 5 }); o.nota = "Cada quebra-cabeça vale até 3 estrelas. Você tem " + p.fe + " de 15 nesta fase.";
       o.ac = { href: u(prox), k: p.ok ? "Fase vencida · jogar de novo" : "Próximo passo · desafio " + (prox + 1), t: "Jogar " + JOGO_N[c.j], at: "data-arc" };
       o.lt = "Desafios desta fase (5)"; o.lista = p.niv.map(function (x) { return '<li class="' + (x.s ? "jp-fez" : "") + '"><a data-arc href="' + u(x.f) + '"><span class="jp-ck">' + (x.s ? CK : x.f + 1) + '</span><span class="jp-at">Desafio ' + (x.f + 1) + (x.f % 5 === 4 ? " · chefe" : "") + "</span><small>" + (x.s ? "★★★".slice(0, x.s) + "☆☆☆".slice(0, 3 - x.s) : "a vencer") + "</small></a></li>"; }).join("");
     } else { var px = p.px, ur = function (x, q) { return A.aulaUrl(c.c, x) + (q === "exr" ? "#exercicios" : ""); };
       o.objs.push({ t: "Ler as " + p.na + " aulas", a: p.la, b: p.na }); if (p.ne) for (var l = 0; l < 3; l++) if (p.nec[l]) o.objs.push({ t: (p.nec[l] === p.tt[l] ? "Fazer os " + p.nec[l] : "Fazer " + p.nec[l] + " dos " + p.tt[l]) + " exercícios " + NVN[l], a: Math.min(p.fz[l], p.nec[l]), b: p.nec[l] });
-      o.nota = !p.ne ? "" : p.st === 3 ? "Três estrelas: todos os " + p.ne + " exercícios feitos." : p.st ? estrelas(p.st) + " Próxima estrela: " + (p.st === 1 ? "todos os fáceis e médios" + (p.e2 ? " e " + p.e2 + " difíceis" : "") : "todos os " + p.ne + " exercícios") + ". Você fez " + p.fe + "." : "A fase tem " + p.ne + " exercícios, do fácil ao difícil. " + (p.nec[2] ? "O que passa do pedido vale estrelas extras." : p.nec[1] ? "Aqui os difíceis são opcionais e valem estrelas extras." : "Aqui só os fáceis são obrigatórios. Médios e difíceis valem estrelas extras.");
+      o.nota = !p.ne ? "" : p.st === 3 ? "Três estrelas: todos os " + p.ne + " exercícios feitos." : p.st ? estrelas(p.st) + " Próxima estrela: " + (p.st === 1 ? "todos os fáceis e médios" + (p.e2 ? " e " + p.e2 + " difíceis" : "") : "todos os " + p.ne + " exercícios") + ". Você fez " + p.fe + "." : "Travou no desafio? As aulas ensinam tudo o que ele cobra. Quem completa o estudo ganha a segunda e a terceira estrelas.";
       if (px) o.ac = { href: ur(px.i, px.q), k: (p.ok ? "Fase vencida · buscar mais estrelas" : "Próximo passo") + " · " + (px.q === "ler" ? "ler a aula" : "fazer os exercícios" + (px.nv != null ? " " + NVN[px.nv] : "")), t: px.t, at: "data-au" };
       o.lt = "Aulas desta fase (" + p.na + ")"; o.lista = p.aulas.map(function (x, k) { var ok = x.lida && x.f === x.n, at = px && px.i === x.i;
         return '<li class="' + (ok ? "jp-fez" : "") + (at ? " jp-vez" : "") + '"><a data-au href="' + ur(x.i, x.lida && x.f < x.n ? "exr" : "") + '"><span class="jp-ck">' + (ok ? CK : k + 1) + '</span><span class="jp-at">' + esc(x.t) + (at ? "<em>" + (px.q === "ler" ? "Comece por aqui" : "Continue os exercícios") + "</em>" : "") + '</span><span class="jp-st"><i class="' + (x.lida ? "ok" : "") + '">' + (x.lida ? "Lida" : "Ler") + "</i>" + (x.n ? '<i class="' + (x.f === x.n ? "ok" : x.f ? "mei" : "") + '">' + x.f + "/" + x.n + ' exerc.<u style="width:' + (x.f / x.n * 100).toFixed(0) + '%"></u></i>' : "") + "</span></a></li>"; }).join("");
@@ -723,19 +834,22 @@
     el.innerHTML = '<button class="jp-x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="jp-ct jp-mis">'
       + '<div class="jp-top"><img class="jp-gu" alt="" src="' + retrato(guia, "fala") + '"><div><p class="jg-k">Fase ' + (ci + 1) + " de " + P.cont.length + "</p><h2>" + esc(c.n) + '</h2><p class="jp-di">' + esc((p.t || "").split(" · ")[0]) + "</p></div></div>"
       + (p.ok ? '<p class="jm-sel ok">' + CK + "Fase vencida</p>" : lib ? "" : '<p class="jm-sel fe"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Bloqueada: vença antes <b>' + esc(P.cont[ci - 1].n) + "</b></p>")
-      + '<p class="jm-k">Para vencer a fase</p><ol class="jm-o">' + m.objs.map(function (x, k) { var ok = x.a >= x.b; return '<li class="' + (ok ? "ok" : "") + '"><span class="jm-n">' + (ok ? CK : k + 1) + '</span><span class="jm-t">' + x.t + "</span><b>" + x.a + "/" + x.b + '</b><i class="jp-bar"><i style="width:' + (x.b ? Math.min(100, x.a / x.b * 100) : 100).toFixed(0) + '%"></i></i></li>'; }).join("") + "</ol>"
+      + (lib ? '<a class="jm-ac" href="#' + P.id + "/" + (ci + 1) + '" data-dz><span><small>' + (p.arc ? "3 quebra-cabeças" : "5 lacres") + " · joga aqui no mapa</small><b>" + (p.ok ? "Jogar de novo" : "Jogar a fase") + "</b></span>" + seta + "</a>" : "")
+      + '<p class="jm-k">' + (p.arc || p.met ? "Para ir além" : "Estudo da fase · vale estrelas") + '</p><ol class="jm-o">' + m.objs.map(function (x, k) { var ok = x.a >= x.b; return '<li class="' + (ok ? "ok" : "") + '"><span class="jm-n">' + (ok ? CK : k + 1) + '</span><span class="jm-t">' + x.t + "</span><b>" + x.a + "/" + x.b + '</b><i class="jp-bar"><i style="width:' + (x.b ? Math.min(100, x.a / x.b * 100) : 100).toFixed(0) + '%"></i></i></li>'; }).join("") + "</ol>"
       + (m.nota ? '<p class="jm-nt">' + m.nota + "</p>" : "")
-      + (lib && m.ac ? '<a class="jm-ac" ' + (m.ac.at || "") + ' href="' + m.ac.href + '"><span><small>' + m.ac.k + "</small><b>" + esc(m.ac.t) + "</b></span>" + seta + "</a>" : "")
+      + (m.ac ? '<a class="jm-es" ' + (m.ac.at || "") + ' href="' + m.ac.href + '"><span><small>' + m.ac.k + "</small><b>" + esc(m.ac.t) + "</b></span>" + seta + "</a>" : "")
       + '<p class="jm-rc"><i></i>' + (p.ok ? "Você recebeu " : "Ao vencer você ganha ") + premio + "</p>"
       + (m.lista ? '<details class="jm-d" open><summary>' + m.lt + seta + '</summary><ol class="jp-au">' + m.lista + "</ol></details>" : "")
-      + '<p class="jm-ls"><button type="button" data-ab>' + (o["ab:" + P.id + ":" + ci] ? "Rever a cena da fase" : "Ver a cena da fase") + "</button>" + (jogo ? '<a href="' + R + "arcade/#" + jogo + '">Treinar no Arcade: ' + JOGO_N[jogo] + "</a>" : "") + "</p></div>";
+      + '<p class="jm-ls"><button type="button" data-ab>' + (o["ab:" + P.id + ":" + ci] ? "Rever a cena da fase" : "Ver a cena da fase") + "</button>" + '<button type="button" data-ass>Assistir à história até aqui</button>' + (jogo ? '<a href="' + R + "arcade/#" + jogo + '">Treinar no Arcade: ' + JOGO_N[jogo] + "</a>" : "") + "</p></div>";
     el.querySelector(".jp-x").onclick = function () { if (CEL()) { el.className = "jp-pain oculto"; return; } el.className = "jp-pain"; el.innerHTML = ""; main.querySelectorAll(".jp-no.sel").forEach(function (x) { x.classList.remove("sel"); }); };
     var ac1 = el.querySelector(".jm-ac"); if (ac1) ac1.addEventListener("click", function (e) {  // V74: na primeira vez, a conversa da fase abre antes da atividade
-      if (est()["ab:" + P.id + ":" + ci] || p.ok) return; e.preventDefault(); e.stopImmediatePropagation(); cena(c.ab, lugar(P, ci, "ab"), c.n, function () { marca("ab:" + P.id + ":" + ci); ac1.click(); }); }, true);
+      e.preventDefault(); if (est()["ab:" + P.id + ":" + ci] || p.ok) return; e.stopImmediatePropagation(); cena(c.ab, lugar(P, ci, "ab"), c.n, function () { marca("ab:" + P.id + ":" + ci); ac1.click(); }); }, true);
+    if (ac1) ac1.addEventListener("click", function (e) { e.preventDefault(); try { localStorage.setItem("pt_jor_ult", P.id + "/" + (ci + 1)); } catch (x) {} desafio(P, ci, function (v) { planeta(main, P, v ? null : ci, null, v); guardaProx(); }); });
     el.querySelectorAll("[data-au]").forEach(function (x) { x.onclick = function () { try { sessionStorage.setItem("pt_camp", JSON.stringify({ c: c.c, pl: P.n, fase: c.n, k: ci + 1, n: P.cont.length, px: prx, cor: P.cor, url: abs(R + "jornada/#" + P.id + "/" + (ci + 1)), aulas: p.aulas.map(function (y) { return y.i; }), nec: p.nec || null, ja: p.ok ? 1 : 0, prem: premio, bg: abs(mapaSrc(P)), x: c.x, y: c.y })); } catch (e) {} }; });
     el.querySelectorAll("[data-arc]").forEach(function (x) { x.onclick = function () { abreJogo(c.j); }; });
     // V57: quem sai da fase para jogar, revisar ou fazer simulado ganha um atalho de volta
-    el.querySelectorAll(".jm-ac,.jm-d a,.jm-ls a").forEach(function (x) { x.addEventListener("click", function () { try { localStorage.setItem("pt_jor_ult", P.id + "/" + (ci + 1)); if (x.closest(".jm-ls")) sessionStorage.removeItem("pt_cena"); else sessionStorage.setItem("pt_cena", "1"); sessionStorage.setItem("pt_volta", JSON.stringify({ url: abs(R + "jornada/#" + P.id + "/" + (ci + 1)), fase: c.n, pl: P.n, cor: P.cor, met: c.m || "", v: c.v || 0, j: c.j || "", p: c.p || 0, k: ci + 1, n: P.cont.length, px: prx, ja: p.ok ? 1 : 0, prem: premio, bg: abs(mapaSrc(P)), x: c.x, y: c.y })); } catch (e) {} }); });
+    el.querySelectorAll(".jm-es,.jm-d a,.jm-ls a").forEach(function (x) { x.addEventListener("click", function (event) { try { localStorage.setItem("pt_jor_ult", P.id + "/" + (ci + 1)); if (x.closest(".jm-ls")) sessionStorage.removeItem("pt_cena"); else sessionStorage.setItem("pt_cena", "1"); sessionStorage.setItem("pt_volta", JSON.stringify({ url: abs(R + "jornada/#" + P.id + "/" + (ci + 1)), fase: c.n, pl: P.n, cor: P.cor, met: c.m || "", v: c.v || 0, j: c.j || "", p: c.p || 0, k: ci + 1, n: P.cont.length, px: prx, ja: p.ok ? 1 : 0, prem: premio, bg: abs(mapaSrc(P)), x: c.x, y: c.y })); } catch (e) {} if (event && (event.metaKey || event.ctrlKey)) return; event.preventDefault(); quadro(x.href, P, ci, function (sg) { planeta(main, P, sg ? null : ci, null, sg); }); }); });
+    el.querySelector("[data-ass]").onclick = function () { assiste(P, planProg(P)); };
     el.querySelector("[data-ab]").onclick = function () { cena(c.ab, lugar(P, ci, p.ok ? "fe" : "ab"), c.n, function () { marca("ab:" + P.id + ":" + ci); painel(main, P, ci, planProg(P), aberto); }); };
   }
   // 24/12: "continuar de onde parou": a última fase aberta que ainda não foi vencida; senão, a próxima do mesmo planeta; senão, a primeira que falta na história
@@ -759,7 +873,8 @@
   window.PT_JORNADA = function (main, raiz, api) {
     R = raiz; A = api; IMG = R + "personagens/jornada/";
     try { sessionStorage.removeItem("pt_cena"); } catch (e) {}
+    setTimeout(function () { bancoQ().catch(function () {}); }, 2500);
     rota(main, true); window.addEventListener("hashchange", function () { rota(main); });
   };
-  window.PT_JORNADA_TESTE = { PLANETAS: PLANETAS, PROLOGO: PROLOGO, prog: function (ct) { return prog(ct); }, lugar: function (P, i, t) { return lugar(P, i, t); }, cena: function (f, bg, t, fim) { return cena(f, bg || IMG + "ponte.webp", t, fim); } };
+  window.PT_JORNADA_TESTE = { desafio: function (P, i, f) { return desafio(P, i, f || function () {}); }, PLANETAS: PLANETAS, PROLOGO: PROLOGO, prog: function (ct) { return prog(ct); }, lugar: function (P, i, t) { return lugar(P, i, t); }, cena: function (f, bg, t, fim) { return cena(f, bg || IMG + "ponte.webp", t, fim); } };
 })();

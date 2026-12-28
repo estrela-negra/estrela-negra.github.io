@@ -937,7 +937,7 @@
   }
   function musTroca(n) { localStorage.setItem("pt_trilha", n); if (MUS.el) { MUS.el.pause(); MUS.el = null; } musToca(); musBotao(); [].forEach.call(document.querySelectorAll("[data-mustr]"), function (x) { x.classList.toggle("on", +x.getAttribute("data-mustr") === n); }); }
   function musMonta() {
-    if (document.querySelector(".mus")) return;
+    if (document.querySelector(".mus") || document.documentElement.classList.contains("no-quadro")) return;  // no quadro, a música é a do mapa
     document.body.insertAdjacentHTML("beforeend", '<div class="mus"><button type="button" class="mus-b" data-mus><span class="mus-ic"><i></i><i></i><i></i><i></i></span><span class="mus-x"></span></button>'
       + "</div>");
     musBotao(); musToca();
