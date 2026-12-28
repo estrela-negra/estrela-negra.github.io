@@ -508,7 +508,7 @@
   }
   function temPose(p, pose) { return !!(pose && pose !== "p-base" && (pose === "p-fala" || COMPOSE[p.id])); }
   // V12: a roupa (loja) vale em todas as páginas; sem roupa, cada página tem a sua pose
-  var POSEPG = { inicio: "p-base", disciplinas: "p-fala", disciplina: "p-estudo", flashcards: "p-estudo", bibliografia: "p-estudo", trilhas: "p-aponta", conquistas: "p-comemora", ranking: "p-comemora", plano: "p-aponta", aula: "p-fala", exercicios: "p-acao", questoes: "p-acao", desempenho: "p-pensa", laboratorio: "p-acao", glossario: "p-pensa", formulario: "p-estudo", certificado: "p-comemora" };
+  var POSEPG = { inicio: "p-base", disciplinas: "p-fala", disciplina: "p-estudo", flashcards: "p-estudo", bibliografia: "p-estudo", oficiais: "p-aponta", trilhas: "p-aponta", conquistas: "p-comemora", ranking: "p-comemora", plano: "p-aponta", aula: "p-fala", exercicios: "p-acao", questoes: "p-acao", desempenho: "p-pensa", laboratorio: "p-acao", glossario: "p-pensa", formulario: "p-estudo", certificado: "p-comemora" };
   function poseAqui() { return POSEPG[PG] || "p-base"; }
   function chaveFig(p, pose, roupa) { if (ARTE) return p.id; var r = roupa || eq("roupa"); if (r !== "r-base" && LM[r] && LM[r].so && !LM[r].so[p.id]) r = "r-base"; if (r !== "r-base") return p.id + "_" + r.slice(2); return temPose(p, pose) ? p.id + "_" + pose.slice(2) : p.id; }
   function pasta(chv) { if (ARTE) return "traco/"; return /_(campo|polar|casual|classico)$/.test(chv) ? "roupas/" : chv.indexOf("_") > 0 ? "poses/" : ""; }
@@ -845,7 +845,8 @@
       laboratorio: { v: "dialogo", f: "Mexe nos parâmetros sem medo. Física se entende vendo acontecer." },
       disciplinas: { v: "dialogo", f: "Escolhe uma disciplina e eu vou junto. Começa pelo que está mais fresco na cabeça." },
       glossario: { v: "dialogo", f: "Esqueceu uma fórmula? Normal. Tá tudo aqui, com o significado de cada símbolo." },
-      bibliografia: { v: "dialogo", f: "Todos os livros que sustentam os conteúdos. Fonte boa é metade do caminho." }
+      bibliografia: { v: "dialogo", f: "Todos os livros que sustentam os conteúdos. Fonte boa é metade do caminho." },
+      oficiais: { v: "dialogo", f: "Módulos do IMPA, experimentos do acervo do MEC e provas do Enem. Escolhe um e bota a mão na massa." }
     }[PG];
   }
   // 19/12 (V23): cartão em que o tripulante resume a página (dados vêm do pt.js em window.PT_RESUMO)
@@ -1200,7 +1201,7 @@
 
   // ---------- títulos de tela no estilo de jogo (ícone + rótulo pequeno + nome)
   function cabecalhos() {
-    var nomes = { inicio: ["Terminal", "Resumo"], formulario: ["Arquivo", "Formulário"], arcade: ["Fliperama de bordo", "Arcade"], jornada: ["Campanha principal", "Modo História"], trilhas: ["Caminhos prontos", "Trilhas"], plano: ["Missões", "Plano de estudos"], ranking: ["Classificação", "Ranking"], conquistas: ["Registro", "Conquistas"], disciplinas: [document.body.classList.contains("sem-astro") ? "Educação Básica · Graduação" : "Educação Básica · Graduação · Astronomia", "Conteúdos"], exercicios: ["Treino por assunto", "Exercícios"], desempenho: ["Terminal", "Desempenho"], questoes: ["Treino", "Simulados"], flashcards: ["Treino", "Flashcards"], laboratorio: ["Simulação", "Laboratório"], glossario: ["Banco de dados", "Fórmulas"], bibliografia: ["Banco de dados", "Bibliografia"] };
+    var nomes = { inicio: ["Terminal", "Resumo"], formulario: ["Arquivo", "Formulário"], arcade: ["Fliperama de bordo", "Arcade"], jornada: ["Campanha principal", "Modo História"], trilhas: ["Caminhos prontos", "Trilhas"], plano: ["Missões", "Plano de estudos"], ranking: ["Classificação", "Ranking"], conquistas: ["Registro", "Conquistas"], disciplinas: [document.body.classList.contains("sem-astro") ? "Educação Básica · Graduação" : "Educação Básica · Graduação · Astronomia", "Conteúdos"], exercicios: ["Treino por assunto", "Exercícios"], desempenho: ["Terminal", "Desempenho"], questoes: ["Treino", "Simulados"], flashcards: ["Treino", "Flashcards"], laboratorio: ["Simulação", "Laboratório"], glossario: ["Banco de dados", "Fórmulas"], bibliografia: ["Banco de dados", "Bibliografia"], oficiais: ["Acervo público", "Materiais oficiais"] };
     var n = nomes[PG]; if (!n || document.querySelector(".j-tela")) return;
     var m = document.getElementById("pt"); if (!m) return;
     m.insertAdjacentHTML("beforebegin", '<div class="j-tela"><span class="j-logo"></span><div><small>' + n[0] + "</small><b>" + n[1] + "</b></div>" + (eu() ? '<button class="j-mini" data-jtroca title="Seu tripulante"><img src="' + RT(eu().id) + '" alt=""></button>' : "") + "</div>");

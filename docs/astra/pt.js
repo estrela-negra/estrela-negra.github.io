@@ -1511,7 +1511,7 @@
       : "";  // 19/12 (V25): o aviso "Videoaula em gravação" virou um selo na faixa da aula (menos caixas antes do conteúdo)
     main.innerHTML = campAula() + h;
     var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
-    extrasAula(); labNaAula(a[0]); arcNaAula(a[0] + " " + m.t);
+    extrasAula(); labNaAula(a[0]); arcNaAula(a[0] + " " + m.t); ofiNaAula();
     main.insertAdjacentHTML("beforeend", '<div class="pt-acoes aula-acoes">' + (ok ? '<span class="bt feito">✓ Conteúdo concluído · +' + LUZ_AULA + " de luz</span>" : '<button class="bt" data-concluir>Marcar como concluído · +' + LUZ_AULA + " de luz</button>") + "</div>"
       + '<nav class="aula-nav" aria-label="Outros conteúdos">' + (ia ? '<a class="ant" href="' + aulaUrl(AC, ia) + '"><small>← Anterior</small><b>' + esc(x.aulas[ia - 1][0]) + "</b></a>" : "<span></span>")
       + (ip ? '<a class="prx" href="' + aulaUrl(AC, ip) + '"><small>Próximo →</small><b>' + esc(x.aulas[ip - 1][0]) + "</b></a>" : "") + "</nav>");
@@ -1803,6 +1803,60 @@
       document.getElementById("bib-q").addEventListener("input", function () { var q = norm(this.value.trim()); main.querySelectorAll("[data-bbs]").forEach(function (sx) { if (q) sx.hidden = false; else sx.hidden = !main.querySelector('[data-bba="' + sx.getAttribute("data-bbs") + '"].on'); }); document.querySelectorAll(".bib-i").forEach(function (li) { li.hidden = q && li.getAttribute("data-bq").indexOf(q) < 0 && norm(li.textContent).indexOf(q) < 0; }); });
       resumo({ k: "Resumo da página", pose: "aponta", t: "São " + nL + " livros-texto nas três áreas.", itens: ["Os mais usados aparecem primeiro em cada área.", "Abra \"Usado em\" para pular direto para o conteúdo.", "Links abertos e artigos ficam nas Referências de cada conteúdo."] });
     }).catch(function () { main.insertAdjacentHTML("beforeend", '<section class="card biblio">' + ORD.map(function (c) { return "<h3>" + esc(C[c].nome) + "</h3>" + livros(c); }).join("") + "</section>"); });
+  }
+  // 28/12 (V77): Materiais oficiais. Só links para o acervo público (MEC RED, IMPA/OBMEP e Inep), com autor e licença em cada item; nada é copiado para cá.
+  var OFI = null, OF_TP = { modulo: "Videoaulas e exercícios", experimento: "Experimento · PDF", video: "Vídeo" },
+    OF_L = { "CC BY": "by", "CC BY-SA": "by-sa", "CC BY-NC": "by-nc", "CC BY-NC-SA": "by-nc-sa" },
+    OF_AV = { laser: "Usa laser: nunca aponte para os olhos e faça com um adulto.", calor: "Usa calor ou água quente: faça com um adulto.", corrente: "Use só pilhas, nunca a tomada, e faça com um adulto.", sol: "Nunca olhe para o Sol, nem com a luneta." };
+  function oficiaisJ() { OFI = OFI || fetch(R + "oficiais.json?" + ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1]).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function (e) { OFI = null; throw e; }); return OFI; }
+  function ofAula(k) { var c = k.slice(0, k.lastIndexOf("-")); if (ORD.indexOf(c) < 0) return null; for (var i = 1; i <= C[c].aulas.length; i++) if (ka(c, i) === k) return { c: c, i: i, t: C[c].aulas[i - 1][0], m: C[c].modulos[modDe(c, i)].t, o: (C[c].modulos[modDe(c, i)].etapa === "faculdade" ? 1000 : 0) + i }; return null; }
+  function ofLic(l) { return '<a class="of-lic" href="https://creativecommons.org/licenses/' + OF_L[l] + '/4.0/deed.pt-br" target="_blank" rel="noopener license">' + esc(l) + "</a>"; }
+  function ofBt(u, t, cl) { return '<a class="vpill' + (cl || "") + '" href="' + esc(u) + '" target="_blank" rel="noopener">' + t + ' <span aria-hidden="true">↗</span><span class="of-so"> (abre em outra aba)</span></a>'; }
+  function ofCard(o, naAula) {
+    var L = naAula ? [] : o.k.map(ofAula).filter(Boolean);
+    return '<li class="of-c of-' + o.tp + '" data-oq="' + esc(norm([o.t, o.d, o.au, o.nv || ""].concat(L.map(function (a) { return a.t + " " + a.m; })).join(" "))) + '"><p class="of-tp">' + OF_TP[o.tp] + (o.nv && naAula ? " · " + esc(o.nv) : "") + "</p><h4>" + esc(o.t) + "</h4>" + (o.d ? "<p>" + esc(o.d) + "</p>" : "") + (o.av ? '<p class="of-av">' + OF_AV[o.av] + "</p>" : "")
+      + (L.length ? '<div class="of-au"><small>Combina com</small>' + L.map(function (a) { return '<a href="' + aulaUrl(a.c, a.i) + '">' + esc(a.t) + "</a>"; }).join("") + "</div>" : "")
+      + '<div class="of-ac">' + ofBt(o.u, o.tp === "modulo" ? "Abrir no portal da OBMEP" : o.tp === "video" ? "Ver no MEC RED" : "Abrir no MEC RED") + (o.v ? ofBt(o.v, "Vídeo", " lin") : "") + '</div><p class="of-cr">' + esc(o.au) + " · " + (o.r ? '<a href="' + esc(o.r) + '" target="_blank" rel="noopener">ficha no MEC RED</a> · ' : "") + ofLic(o.l) + "</p></li>";
+  }
+  function oficiais() {
+    trilha([["Início", R], ["Materiais oficiais"]]);
+    main.innerHTML = '<div class="pt-topo"><div><h2>Materiais oficiais</h2><p>Módulos, experimentos e provas de acervos públicos, escolhidos para combinar com os conteúdos da Astra. Tudo gratuito, no site de origem.</p></div></div><div class="sk"><i></i><i></i><i></i></div>';
+    oficiaisJ().then(function (J) {
+      var ab = ORD.map(function (c) { return { id: c, n: C[c].area, L: J.itens.filter(function (o) { return o.ar === c; }) }; }).concat([{ id: "enem", n: "Enem", L: J.enem }]);
+      var ini = (location.hash.match(/^#o-(\w+)/) || [])[1]; if (!ab.some(function (a) { return a.id === ini; })) ini = ab[0].id;
+      var h = '<div class="bb-bar of-bar"><div class="bb-abas" role="tablist" style="grid-template-columns:repeat(' + ab.length + ',minmax(0,1fr))">' + ab.map(function (a) { return '<button role="tab" aria-selected="' + (a.id === ini) + '" class="a-' + a.id + (a.id === ini ? " on" : "") + '" data-ofa="' + a.id + '"><span>' + esc(a.n) + "</span><small>" + a.L.length + "</small></button>"; }).join("") + '</div><label class="busca bb-q"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="of-q" placeholder="Buscar assunto ou ano" aria-label="Buscar nos materiais oficiais" autocomplete="off"></label></div>';
+      h += ab.map(function (a) {
+        var cp;
+        if (a.id === "enem") cp = '<p class="of-in">O segundo dia do Enem: Ciências da Natureza e Matemática, com o gabarito oficial do Inep. Faça a prova inteira com o relógio ligado e confira depois.</p><ul class="of-g of-ge">' + a.L.map(function (e) { return '<li class="of-c of-enem" data-oq="enem prova gabarito ' + e.ano + '"><p class="of-tp">Prova oficial · PDF</p><h4>Enem ' + e.ano + '</h4><p>2º dia, caderno 5, aplicação regular.</p><div class="of-ac">' + ofBt(e.p, "Prova") + ofBt(e.g, "Gabarito", " lin") + '</div><p class="of-cr">Inep · <a href="' + e.f + '" target="_blank" rel="noopener">todos os cadernos</a></p></li>'; }).join("") + "</ul>";
+        else {
+          var G = [], ix = {};
+          a.L.forEach(function (o) { var p = o.nv ? { m: o.nv, o: (/M[ée]dio/.test(o.nv) ? 10 : 0) + parseInt(o.nv, 10) } : o.k.map(ofAula).filter(Boolean).sort(function (x, y) { return (x.c !== a.id) - (y.c !== a.id) || x.o - y.o; })[0], t = p ? p.m : "Outros"; if (ix[t] == null) { ix[t] = G.length; G.push([t, [], p ? p.o : 9e3]); } else if (p) G[ix[t]][2] = Math.min(G[ix[t]][2], p.o); G[ix[t]][1].push(o); });
+          G.sort(function (x, y) { return x[2] - y[2]; });
+          cp = '<p class="of-in">' + (a.id === "matematica" ? "Módulos do IMPA, com videoaulas, apostilas e exercícios resolvidos, organizados por ano escolar." : "Roteiros de experimentos e vídeos do acervo do MEC, organizados pela disciplina da Astra em que ajudam.") + "</p>" + G.map(function (g) { return '<section class="of-gr"><h3>' + esc(g[0]) + " <small>" + g[1].length + '</small></h3><ul class="of-g">' + g[1].map(function (o) { return ofCard(o); }).join("") + "</ul></section>"; }).join("");
+        }
+        return '<section class="of-area a-' + a.id + '" data-ofs="' + a.id + '"' + (a.id === ini ? "" : " hidden") + ">" + cp + "</section>";
+      }).join("");
+      h += '<p class="vazio" id="of-nada" hidden>Nenhum material com essa palavra. Tente outro assunto.</p><div class="bb-nota of-nota"><b>De onde vem e o que significa.</b> Os materiais são do <a href="https://mecred.mec.gov.br/" target="_blank" rel="noopener">MEC RED</a>, acervo de recursos educacionais do Ministério da Educação, do <a href="https://portaldaobmep.impa.br/" target="_blank" rel="noopener">Portal da OBMEP</a>, do IMPA, e do <a href="https://www.gov.br/inep/pt-br" target="_blank" rel="noopener">Inep</a>. A Astra só indica e abre cada um no site de origem, com o autor e a licença. A Astra não é parceira desses órgãos nem é avaliada ou reconhecida pelo MEC. Links conferidos em ' + J.em.split("-").reverse().join("/") + ".</div>";
+      main.innerHTML = main.innerHTML.replace(/<div class="sk">[\s\S]*$/, "") + h;
+      var q = document.getElementById("of-q"), atual = ini, ve = function () {
+        var t = norm(q.value.trim()), n = 0;
+        main.querySelectorAll("[data-ofs]").forEach(function (sx) {
+          sx.querySelectorAll(".of-c").forEach(function (li) { li.hidden = !!t && li.getAttribute("data-oq").indexOf(t) < 0; });
+          sx.querySelectorAll(".of-gr").forEach(function (g) { g.hidden = !g.querySelector(".of-c:not([hidden])"); });
+          var tem = !!sx.querySelector(".of-c:not([hidden])"); sx.hidden = t ? !tem : sx.getAttribute("data-ofs") !== atual; if (tem) n++;
+        });
+        document.getElementById("of-nada").hidden = n > 0;
+      };
+      q.addEventListener("input", ve);
+      main.querySelector(".of-bar .bb-abas").addEventListener("click", function (e) { var b = e.target.closest("[data-ofa]"); if (!b) return; atual = b.getAttribute("data-ofa"); q.value = ""; main.querySelectorAll("[data-ofa]").forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); }); ve(); history.replaceState(null, "", "#o-" + atual); });
+    }).catch(function () { var sk = main.querySelector(".sk"); if (sk) sk.outerHTML = '<p class="vazio">Não deu para abrir os materiais agora. Confira a internet e recarregue a página.</p>'; });
+  }
+  function ofiNaAula() {  // dentro da aula: até 3 materiais que combinam, junto das Referências
+    var ref = main.querySelector(".materia .refs"), k = ka(AC, AI); if (!ref) return;
+    oficiaisJ().then(function (J) {
+      var L = J.itens.filter(function (o) { return o.k.indexOf(k) >= 0; }); if (!L.length || !ref.isConnected) return;
+      ref.insertAdjacentHTML("beforebegin", '<section class="of-aula"><span class="rot">Materiais oficiais</span><h2>Para ir além deste conteúdo</h2><ul class="of-g">' + L.slice(0, 3).map(function (o) { return ofCard(o, true); }).join("") + '</ul><a class="refs-b" href="' + R + "oficiais/#o-" + AC + '">Ver todos os materiais oficiais →</a></section>');
+    }).catch(function () {});
   }
   function conquistas() {
     trilha([["Início", R], ["Conquistas"]]);
@@ -2589,7 +2643,7 @@
     if (PG === "aula") grid.classList.remove("so");
     ajustaAstro();
     if ((PG === "aula" || PG === "disciplina") && B.getAttribute("data-curso") === "observacao" && !temAstro()) { grid.classList.add("so"); lado.innerHTML = ""; astroVenda(); navCelular(); return; }
-    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, vestibulares: vestibulares, trilhas: trilhas, desempenho: desempenho, questoes: questoes, exercicios: exercicios, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, laboratorio: laboratorio, arcade: arcade, jornada: jornada, conquistas: conquistas, glossario: glossario, certificado: certificado, formulario: formulario }[PG] || inicio)();
+    ({ inicio: inicio, disciplinas: disciplinas, disciplina: disciplina, aula: aula, cursos: cursos, plano: plano, vestibulares: vestibulares, trilhas: trilhas, desempenho: desempenho, questoes: questoes, exercicios: exercicios, flashcards: flashcards, ranking: rankingPg, bibliografia: bibliografia, oficiais: oficiais, laboratorio: laboratorio, arcade: arcade, jornada: jornada, conquistas: conquistas, glossario: glossario, certificado: certificado, formulario: formulario }[PG] || inicio)();
     navCelular();
   }
 
