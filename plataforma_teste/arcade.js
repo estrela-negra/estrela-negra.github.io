@@ -716,13 +716,15 @@
       + '<a class="ax-dia a-' + dd.j.area + (dd.ok ? " feito" : "") + '" href="#' + dd.j.id + "/" + (dd.f + 1) + '"><span class="ax-dia-ic">' + ico(dd.j.id) + '</span><span class="ax-dia-tx"><small>Desafio do dia' + (dd.seq > 1 ? " · " + dd.seq + " dias seguidos" : "") + "</small><b>" + esc(dd.j.n) + " · fase " + (dd.f + 1) + "</b><i>" + (dd.ok ? "Vencido hoje. Amanhã tem outro, valendo mais." : "Vença hoje e ganhe +" + dd.fot + " fótons e +" + dd.luz + " de luz, além das estrelas.") + "</i></span>" + (dd.ok ? '<span class="ax-dia-ok">Feito</span>' : seta) + "</a>"
       + (ul ? '<a class="ax-cont a-' + ul.j.area + '" href="#' + ul.j.id + (ul.fim ? "" : "/" + (ul.f + 1)) + '"><span class="ax-dia-ic">' + ico(ul.j.id) + '</span><span class="ax-dia-tx"><small>Continuar de onde parou</small><b>' + esc(ul.j.n) + (ul.fim ? "" : " · fase " + (ul.f + 1)) + "</b><i>" + (ul.fim ? "Todas as fases vencidas. Falta fechar as 3 estrelas." : esc(ul.j.fases[ul.f])) + "</i></span>" + seta + "</a>" : "")
       + "</div>"
+      + (function () { var A = window.PT_ANO; if (!A) return ""; var fy = String(window.PT_ARC_ANO || ""); return '<div class="ax-anos" role="group" aria-label="Filtrar os jogos por ano"><button type="button" data-axa="" class="' + (fy ? "" : "on") + '">Todos</button>' + A.lista().filter(function (a) { return JOGOS.some(function (j) { return A.jogo(j.id).indexOf(a.y) >= 0; }); }).map(function (a) { return '<button type="button" data-axa="' + a.y + '" class="' + A.cl(a.y) + (fy === String(a.y) ? " on" : "") + '">' + esc(a.l) + "</button>"; }).join("") + "</div>"; })()
       + '<div class="ax-g">' + JOGOS.map(function (j, i) {
+        var yj = window.PT_ANO ? PT_ANO.jogo(j.id) : [], fz_ = window.PT_ARC_ANO; if (fz_ && yj.map(String).indexOf(String(fz_)) < 0) return "";
         var ab = aberto(P, j), st = estrelasDe(P, j.id), nf = Object.keys(P[j.id] || {}).filter(function (k) { return P[j.id][k] > 0; }).length;
-        return '<article class="ax-j a-' + j.area + (ab ? "" : " fecha") + '" style="--i:' + i + '"><div class="ax-capa">' + ico(j.id) + '<span class="ax-tema">' + esc(j.tema) + "</span></div>"
+        return '<article class="ax-j a-' + j.area + (ab ? "" : " fecha") + '" style="--i:' + i + '"><div class="ax-capa">' + ico(j.id) + '<span class="ax-tema">' + esc(j.tema) + "</span>" + (yj.length ? '<span class="ax-ys">' + yj.filter(function (y) { return typeof y === "number"; }).map(function (y) { return PT_ANO.selo(y); }).join("") + "</span>" : "") + "</div>"
           + '<div class="ax-in"><h3>' + esc(j.n) + "</h3><p>" + esc(j.d) + '</p><div class="ax-pr"><span>' + nf + "/10 fases</span>" + '<span>★ ' + st + "/30</span></div>"
           + (ab ? '<a class="ax-bt" href="#' + j.id + '">' + (nf ? "Continuar" : "Jogar") + "</a>" : '<div class="ax-tr"><span>Abre com ' + j.req + " estrelas (faltam " + (j.req - tot) + ')</span><button class="ax-bt sec" data-compra="' + j.id + '">Abrir já por ' + j.custo + " fótons</button></div>") + "</div></article>";
       }).join("") + "</div>"
-      + '<p class="ax-nota">Por que esses jogos: quebra-cabeças e simulações com fases que sobem aos poucos são o formato de jogo que mais ajuda a aprender; por isso aqui não tem cronômetro. Cada jogo treina um assunto dos conteúdos de apoio, e o conteúdo correspondente indica o jogo no fim da teoria.</p>';
+      + '<p class="ax-nota">Por que esses jogos: quebra-cabeças e simulações com fases que sobem aos poucos são o formato de jogo que mais ajuda a aprender; por isso aqui não tem cronômetro. Cada jogo treina um assunto das aulas, e o conteúdo correspondente indica o jogo no fim da teoria.</p>';
     main.innerHTML = h;
   }
   function jogo(main, j, fSel) {
@@ -765,6 +767,7 @@
     document.addEventListener("keydown", function (e) { if (ARC._tecla) ARC._tecla(e); });
     window.addEventListener("resize", function () { if (ARC._resize) ARC._resize(); });
     main.addEventListener("click", function (e) {
+      var fa = e.target.closest("[data-axa]"); if (fa) { window.PT_ARC_ANO = fa.getAttribute("data-axa"); return lista(main); }
       var b = e.target.closest("[data-compra]"); if (!b) return; var j = JOGOS.filter(function (x) { return x.id === b.getAttribute("data-compra"); })[0];
       if (compra(j)) { location.hash = j.id; } else { b.textContent = "Faltam " + (j.custo - fotons()) + " fótons"; b.disabled = true; }
     });

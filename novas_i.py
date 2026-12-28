@@ -95,7 +95,7 @@ _PT_ICO = {  # ícones de traço (24 × 24)
     "oficiais": "M3 10l9-6 9 6zM5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20.5h18", "glossario": "M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM18 20h2V8M8 9h6M8 13h4", "acesso": "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"}  # 16/12: Fórmulas e conceitos
 _PT_NAV = (("Início", (("inicio", "", "Resumo"), ("desempenho", "desempenho/", "Meu desempenho"), ("ranking", "ranking/", "Ranking"), ("conquistas", "conquistas/", "Conquistas"))),
            # 23/12 (V68): o grupo "Estudo" tinha 12 itens misturados; agora são quatro grupos pelo que o aluno vai fazer
-           ("Estudar", (("disciplinas", "disciplinas/", "Conteúdos de apoio"), ("trilhas", "trilhas/", "Trilhas"), ("plano", "plano/", "Plano de estudos"), ("vestibulares", "vestibulares/", "Vestibulares"))),
+           ("Estudar", (("disciplinas", "disciplinas/", "Aulas"), ("trilhas", "trilhas/", "Trilhas"), ("plano", "plano/", "Plano de estudos"), ("vestibulares", "vestibulares/", "Vestibulares"))),
            ("Praticar", (("exercicios", "exercicios/", "Exercícios"), ("questoes", "questoes/", "Simulados"), ("flashcards", "flashcards/", "Flashcards"), ("laboratorio", "laboratorio/", "Laboratório"))),
            ("Jogar", (("jornada", "jornada/", "Modo História"), ("arcade", "arcade/", "Arcade"))),
            ("Consulta", (("glossario", "glossario/", "Fórmulas e conceitos"), ("oficiais", "oficiais/", "Materiais oficiais"), ("bibliografia", "bibliografia/", "Bibliografia"))),
@@ -268,7 +268,7 @@ def plataforma_teste():
     def grava(rel, html_):
         os.makedirs(PT_DIR + rel, exist_ok=True); open(PT_DIR + rel + "index.html", "w", encoding="utf-8").write(html_)
     grava("", _pt_pagina("inicio", "", "../", "Início", "inicio"))
-    grava("disciplinas/", _pt_pagina("disciplinas", "../", "../../", "Conteúdos de apoio", "disciplinas"))
+    grava("disciplinas/", _pt_pagina("disciplinas", "../", "../../", "Aulas por ano escolar", "disciplinas"))
     grava("cursos/", _pt_pagina("cursos", "../", "../../", "Cursos", "cursos"))
     grava("acesso/", _pt_pagina("acesso", "../", "../../", "Entrar e planos", "acesso"))  # 19/12 (V25): login com Google + planos e valores
     grava("admin/", _pt_pagina("admin", "../", "../../", "Administração", "admin"))  # 19/12 (V28): liberação de acesso (só os e-mails de administração)
@@ -283,7 +283,7 @@ def plataforma_teste():
     json.dump(banco, open(PT_DIR + "banco.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(_PT_EX, open(PT_DIR + "exercicios.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))  # 17/12
     json.dump(_PT_TR, open(PT_DIR + "treino.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))  # 18/12
-    grava("exercicios/", _pt_pagina("exercicios", "../", "../../", "Exercícios por assunto", "exercicios"))
+    grava("exercicios/", _pt_pagina("exercicios", "../", "../../", "Exercícios por ano escolar", "exercicios"))
     grava("oficiais/", _pt_pagina("oficiais", "../", "../../", "Materiais oficiais", "oficiais"))  # 28/12 (V77): MEC RED, IMPA/OBMEP e Enem, só links
     grava("bibliografia/", _pt_pagina("bibliografia", "../", "../../", "Bibliografia", "bibliografia"))
     shutil.copytree(AQUI + "/plataforma_teste/sims", PT_DIR + "sims")  # 10/12: simuladores próprios (Laboratório)

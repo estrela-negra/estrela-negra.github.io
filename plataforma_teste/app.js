@@ -43,7 +43,7 @@
   }
 
   /* ---------- trilho lateral e menu (celular deitado) ---------- */
-  var ITENS = [["casa", "Início", ""], ["livro", "Estudar", "disciplinas/"], ["mapa", "História", "jornada/"], ["jogo", "Arcade", "arcade/"], ["ex", "Exercícios", "exercicios/"]];  // V65: as mesmas abas em pé e deitado
+  var ITENS = [["casa", "Início", ""], ["livro", "Aulas", "disciplinas/"], ["ex", "Exercícios", "exercicios/"], ["mapa", "História", "jornada/"], ["jogo", "Arcade", "arcade/"]];  // V65: as mesmas abas em pé e deitado
   function ativo(u) { var k = u.replace("/", ""), g = { aula: "disciplinas", disciplina: "disciplinas", trilhas: "disciplinas", plano: "disciplinas", vestibulares: "disciplinas", questoes: "exercicios", flashcards: "exercicios" }[PG] || PG; return u === "" ? PG === "inicio" || PG === "" || PG === "home" : g.indexOf(k) === 0; }
   function monta() {
     if (D.getElementById("ax-rail")) return;
