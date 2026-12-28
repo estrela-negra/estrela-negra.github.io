@@ -535,6 +535,7 @@
   function atualizaAv() { var p = eu(); if (!p) return; [].forEach.call(document.querySelectorAll(".jm, .jf, .jf2, .jb"), function (e) { e.remove(); }); montaTudo(); }
 
   function diaria() {
+    if (PG !== "inicio" && window.matchMedia && matchMedia("(max-width:760px),(max-height:540px)").matches) return;
     var j = J(), d = j.dia || {}, h = dstr(new Date()), on = new Date(); on.setDate(on.getDate() - 1);
     if (d.last === h || document.querySelector(".j-diaria, .j-sel, .j-faixa, .j-sinal")) return;
     var seq = d.last === dstr(on) ? (d.seq % 7) + 1 : 1, p = eu(), quebrou = d.last && d.last !== dstr(on) && d.seq && qtd("ampulheta") > 0;
@@ -851,7 +852,7 @@
 
   window.PT_MEDALHA = medalha;
   window.PT_PERS = PERS;
-  window.PT_JG = { ganha: function (l, t) { ganha(l, t); }, temItem: function (id) { return !!(LM[id] && tem(LM[id])); }, item: function (id) { return LM[id] || null; }, usa: function (id) { return eq(LM[id] ? LM[id].c : "") === id; }, J: function () { return J(); }, salva: function (o) { salvaJ(o); }, fotons: function () { return poeira(); }, pronto: function () { return !!U; }, alvo: function () { return alvo(); }, mis: function () { try { var e = misEstado(); return { n: e.d.length, ok: e.d.filter(function (i) { return i.ok; }).length, pend: e.pend || 0 }; } catch (x) { return null; } }, obtidos: function (l, t, sb) { obtidos(l, t, sb); },
+  window.PT_JG = { ganha: function (l, t) { ganha(l, t); }, temItem: function (id) { return !!(LM[id] && tem(LM[id])); }, item: function (id) { return LM[id] || null; }, usa: function (id) { return eq(LM[id] ? LM[id].c : "") === id; }, eu: function () { var p = eu(); return p ? p.id : ""; }, J: function () { return J(); }, salva: function (o) { salvaJ(o); }, fotons: function () { return poeira(); }, pronto: function () { return !!U; }, alvo: function () { return alvo(); }, mis: function () { try { var e = misEstado(); return { n: e.d.length, ok: e.d.filter(function (i) { return i.ok; }).length, pend: e.pend || 0 }; } catch (x) { return null; } }, obtidos: function (l, t, sb) { obtidos(l, t, sb); },
     vinculo: function (j) {  // V43: acerto conta para a lembrança do tripulante atual (antes ficava fora do escopo e travava o acerto)
       var pv = eu(); if (!pv) return; j.vin = j.vin || {}; j.vin[pv.id] = (j.vin[pv.id] || 0) + 1; var it = LM["a-s-" + pv.id];
       if (j.vin[pv.id] === VIN_N && it) setTimeout(function () { obtidos([{ img: "r-personagem", r: 5, n: it.n }], "Lembrança de " + pv.n, "Você acertou " + VIN_N + " exercícios com " + pv.n + " na equipe. A lembrança está na loja, aba Lembranças."); }, 1200);

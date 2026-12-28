@@ -416,6 +416,19 @@
   function arcP() { var a = {}, b = {}, o = {}; try { a = JSON.parse(localStorage.getItem("pt_arc") || "{}") || {}; } catch (e) {} var G = window.PT_JG; try { if (G && G.pronto()) b = G.J().arc || {}; } catch (e) {}
     [a, b].forEach(function (s) { for (var k in s) { if (k === "_abre") { o._abre = o._abre || {}; for (var q in s._abre) o._abre[q] = 1; continue; } o[k] = o[k] || {}; for (var f in s[k]) o[k][f] = Math.max(o[k][f] || 0, s[k][f]); } }); return o; }
   function abreJogo(id) { var P = arcP(); if (P._abre && P._abre[id]) return; P._abre = P._abre || {}; P._abre[id] = 1; try { localStorage.setItem("pt_arc", JSON.stringify(P)); } catch (e) {} var G = window.PT_JG; try { if (G && G.pronto()) { var j = G.J(); j.arc = P; G.salva(j); } } catch (e) {} }
+  // ---------- 28/12 (V74): cenário de cada cena. A câmera entra no mapa do planeta e para no lugar onde a conversa acontece.
+  // tipo: "ab" (o lugar ainda travado, cores frias), "fe" (o lugar de volta, cores vivas), "in"/"fim" (o planeta inteiro visto de longe)
+  function lugar(P, ci, tipo) { var c = ci != null ? P.cont[ci] : null; return { src: IMG + "cena-" + P.id + ".webp", x: c ? c.x : 50, y: c ? c.y - 7 : 50, longe: !c, tipo: tipo, cor: P.cor, hora: c && P.cont.length > 1 ? ci / (P.cont.length - 1) : 0 }; }
+  function camera(im, L, lado) {
+    var W = innerWidth, H = innerHeight, pe = W < H, voz = lado === "voz" || lado === "meio", r = 2688 / 1520, w, tx, ty;
+    if (L.longe) { w = pe ? W * 2.15 : Math.max(W * 1.08, H * r * 1.04); tx = .5; ty = pe ? .27 : .44; }
+    else { w = pe ? Math.max(W * 3.3, H * 1.5) : Math.max(W * 2.05, H * r * 1.5); if (lado === "voz") w *= 1.3; tx = lado === "esq" ? .7 : lado === "dir" ? .3 : .5; ty = pe ? (voz ? .32 : .2) : .36; }
+    var h = w / r, x = W * tx - w * L.x / 100, y = H * ty - h * L.y / 100;
+    if (!pe) { x = Math.min(0, Math.max(W - w, x)); y = Math.min(0, Math.max(H - h, y)); }
+    im.style.width = w.toFixed(0) + "px"; im.style.height = h.toFixed(0) + "px"; im.style.transform = "translate3d(" + x.toFixed(0) + "px," + y.toFixed(0) + "px,0)";
+  }
+  // cor de cada tripulante no balão (nome, ponteiro e barra)
+  var COR = { lyra: "#7A54EA", aurora: "#1F7F8C", iris: "#5B4BD1", orion: "#2F66B8", sirius: "#3A5BA8", atlas: "#9A5B14", vega: "#1D7A5F", nova: "#B4481F", selene: "#5F5A86", rigel: "#A33B32", altair: "#2B6E9E", deneb: "#4A6B2A", mira: "#8A4FBF", antares: "#A8442A", capella: "#8A6410", castor: "#46607A", spica: "#6C4FB0", hadar: "#2C7566" };
   // ---------- Motor
   var NOME = { pi: "Pi", ent: "Ludovico Entropius", nar: "Enciclopédia de Bordo", bar: "Barão do Gabarito", ban: "Banca Examinadora Universal", iris: "Íris", orion: "Órion", sirius: "Sírius" }, R, A, IMG;
   var ARC = [["reta", /fra[çc]|decima/i], ["balanca", /[áa]lgebra: exp|equa[çc][õo]es e|inteiros/i], ["equacao", /quatro opera|m[úu]ltiplos/i], ["funcao", /^fun[çc]|exponencial|pr[ée]-c[áa]lculo|trigonom/i], ["grafico", /cinem|c[áa]lculo i$/i], ["vetores", /din[âa]mica|mec[âa]nica ·|fundamentos de f|vetor/i], ["canhao", /energia e quant/i], ["orbita", /celeste|gravit|relatividade/i], ["circuito", /eletric|circuito|eletromag/i], ["ondas", /ondas|oscila|óptica$|optica$|m[ée]todos/i], ["raio", /[óo]ptica|radia[çc]/i], ["alvo", /pot[êe]ncias|combinat/i]];
@@ -479,16 +492,18 @@
   // então a personagem aparece da cintura para cima em qualquer tela. Quem não tem figura (Pi, moradores) aparece num emblema. Imagens da cena são carregadas antes.
   var VIL = { ent: ["Auditoria da Entropia", "Ludovico Entropius", "Auditor-Chefe · 13,8 bilhões de anos de serviço"], bar: ["Gabaritos S.A.", "Barão do Gabarito", "Presidente · respostas prontas, sem garantia"], ban: ["Banca Examinadora Universal", "Os Três Examinadores", "Unânimes, depois de discordar bastante"] };
   function cena(falas, fundo, titulo, fim) {
-    var SETA = '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
+    var SETA = '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>', LG = fundo && typeof fundo === "object" ? fundo : null;
     var ov = document.createElement("div"); ov.className = "cz"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", titulo || "Cena");
-    ov.innerHTML = '<div class="cz-bg" style="background-image:url(' + fundo + ')"></div><div class="cz-som" aria-hidden="true"></div><div class="cz-fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>'
+    ov.innerHTML = '<div class="cz-bg' + (LG ? " cz-lug l-" + LG.tipo + '" style="--c:' + LG.cor + '"><img class="cz-lg" alt="" src="' + LG.src + '"><i class="cz-hora" style="opacity:' + (LG.hora * .75).toFixed(2) + '"></i><span class="cz-po"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>' : '" style="background-image:url(' + (fundo || IMG + "ponte.webp") + ')">') + '</div><div class="cz-som" aria-hidden="true"></div><div class="cz-fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>'
       + '<div class="cz-topo">' + (titulo ? '<p class="cz-tit"><span>Modo História</span><b>' + esc(titulo) + "</b></p>" : "<span></span>") + '<button class="cz-pula" type="button">Pular cena <svg viewBox="0 0 24 24"><path d="M6 5l7 7-7 7M13 5l7 7-7 7"/></svg></button></div>'
       + '<div class="cz-palco" aria-hidden="true"><div class="cz-ps cz-esq"></div><div class="cz-ps cz-dir"></div><div class="cz-emb"><span class="cz-disco"><img alt="" decoding="async"></span><b></b><small></small></div><div class="cz-faixa"><small></small><b></b><em></em></div></div>'
       + '<div class="cz-cx"><div class="cz-cab"><span class="cz-rt"><img alt="" decoding="async"></span><span class="cz-id"><b class="cz-nm"></b><small class="cz-pp"></small></span></div><p class="cz-tx"><span class="cz-v"></span><span class="cz-r" aria-hidden="true"></span></p><span class="cz-selo" aria-hidden="true">Arquive-se</span>'
-      + '<div class="cz-pe"><button class="cz-volta" type="button" aria-label="Fala anterior"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><span class="cz-pg">' + falas.map(function () { return "<i></i>"; }).join("") + '</span><span class="cz-dica">Continuar ' + SETA + "</span></div></div>"
+      + '<div class="cz-pe"><button class="cz-volta" type="button" aria-label="Fala anterior"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><span class="cz-pg">' + falas.map(function () { return "<i></i>"; }).join("") + '</span><span class="cz-dica"><u>Continuar</u> ' + SETA + "</span></div></div>"
       + (titulo ? '<div class="cz-ab" aria-hidden="true"><small>Modo História</small><b>' + esc(titulo) + "</b><i></i></div>" : "");
     document.body.appendChild(ov); document.documentElement.classList.add("jn-on");
     var Q = function (x) { return ov.querySelector(x); }, i = -1, tv = Q(".cz-v"), tr = Q(".cz-r"), nm = Q(".cz-nm"), pp = Q(".cz-pp"), rt = Q(".cz-rt img"), segs = ov.querySelectorAll(".cz-pg i"), bv = Q(".cz-volta"), cx = Q(".cz-cx"), emb = Q(".cz-emb"), faixa = Q(".cz-faixa"), tm = null, cheio = true, alvo = "", visto = {};
+    var lgi = Q(".cz-lg"), ladoAt = "meio"; function enquadra() { if (lgi) camera(lgi, LG, ladoAt); }
+    if (lgi) { enquadra(); void lgi.offsetWidth; requestAnimationFrame(function () { lgi.classList.add("anda"); }); addEventListener("resize", enquadra); }
     var lado = { esq: Q(".cz-esq"), dir: Q(".cz-dir") }, ult = { esq: "", dir: "" };
     function figura(q, pose) { return q === "ban" ? IMG + "banca.webp" : retrato(q, pose); }
     function mini(q) { return q === "ban" ? IMG + "banca_r.webp" : q === "pi" ? IMG + "pi.webp" : q === "ent" ? IMG + "entropius_r.webp" : q === "bar" ? IMG + "barao_r.webp" : R + "personagens/" + (window.PT_ARTE ? "traco/" : "") + q + "_r.webp"; }
@@ -503,8 +518,9 @@
     function mostra(n) {
       var f = falas[n], q = f[0], t = tipoDe(q), dir = t === "pi" || t === "ent" || t === "bar" || t === "ban" || t === "loc";
       ov.className = "cz t-" + t + (dir ? " l-dir" : t === "nar" ? " l-meio" : " l-esq") + (n === 0 && !visto.abre ? " abre" : ""); visto.abre = 1;
-      cx.className = "cz-cx q-" + t; void cx.offsetWidth; cx.classList.add("entra");
-      nm.textContent = f[3] || nomeDe(q); pp.textContent = papelDe(q);
+      cx.className = "cz-cx q-" + t; cx.style.setProperty("--b", (t === "trip" && COR[q]) || ""); void cx.offsetWidth; cx.classList.add("entra");
+      ladoAt = t === "nar" ? "meio" : t === "loc" ? "voz" : dir ? "dir" : "esq"; enquadra();
+      nm.textContent = f[3] || nomeDe(q); pp.textContent = papelDe(q); cx.style.setProperty("--cz-tl", Math.min(nm.offsetWidth + 34, cx.offsetWidth - 70) + "px");
       var semRt = t === "nar" || t === "loc"; rt.parentNode.hidden = semRt; if (!semRt) rt.src = mini(q);
       for (var s = 0; s < segs.length; s++) segs[s].className = s < n ? "cz-f" : s === n ? "cz-a" : "";
       bv.disabled = n === 0;
@@ -525,13 +541,16 @@
       poeTexto(0); cheio = false; var t0 = performance.now(), ant = -1;
       tm = setInterval(function () { var k = Math.min(alvo.length, Math.floor((performance.now() - t0) / 16)); if (k !== ant) { ant = k; poeTexto(k); } if (k >= alvo.length) { clearInterval(tm); cheio = true; cx.classList.add("cz-fim"); } }, 32);
     }
+    // a caixa nasce com a altura da maior fala da cena: nada pula quando troca de personagem
+    function mede() { var tx = Q(".cz-tx"), m = 0; tx.style.minHeight = "0"; tr.textContent = ""; falas.forEach(function (f) { cx.className = "cz-cx q-" + tipoDe(f[0]); tv.textContent = f[2]; m = Math.max(m, tx.offsetHeight); }); tv.textContent = ""; tx.style.minHeight = Math.min(m, innerHeight * .42) + "px"; }
+    mede();
     function prox() {
       if (!cheio) { clearInterval(tm); tv.textContent = alvo; tr.textContent = ""; cheio = true; cx.classList.add("cz-fim"); return; }
       i++; if (i >= falas.length) return sai(); mostra(i);
     }
     function volta() { if (i <= 0) return; clearInterval(tm); cheio = true; i--; mostra(i); }
     function tecla(e) { if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); prox(); } else if (e.key === "ArrowLeft") { e.preventDefault(); volta(); } else if (e.key === "Escape") sai(); }
-    function sai() { clearInterval(tm); document.removeEventListener("keydown", tecla); ov.classList.add("sai"); document.documentElement.classList.remove("jn-on"); setTimeout(function () { ov.remove(); }, 320); if (fim) { var f2 = fim; fim = null; f2(); } }
+    function sai() { clearInterval(tm); document.removeEventListener("keydown", tecla); removeEventListener("resize", enquadra); ov.classList.add("sai"); document.documentElement.classList.remove("jn-on"); setTimeout(function () { ov.remove(); }, 320); if (fim) { var f2 = fim; fim = null; f2(); } }
     ov.addEventListener("click", function (e) { if (e.target.closest(".cz-pula")) return sai(); if (e.target.closest(".cz-volta")) return volta(); prox(); });
     document.addEventListener("keydown", tecla);
     prox();
@@ -544,7 +563,7 @@
   function cartaPl(P, g) { return '<img class="jv-pl' + (P.cap > 1 && !P.mapa ? " prov" : "") + '" src="' + mapaSrc(P) + '" alt="" decoding="async"><span class="jv-veu"></span>'; }
   // ---------- Galáxia
   function anel(p, cor) { var r = 46, c = 2 * Math.PI * r; return '<svg class="jg-anel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="' + r + '" class="t"/><circle cx="50" cy="50" r="' + r + '" class="v" style="stroke:' + cor + ';stroke-dasharray:' + (c * p).toFixed(1) + " " + c.toFixed(1) + '"/></svg>'; }
-  function galaxia(main, cap) {
+  function galaxia(main, cap, segue) {
     var CP = CAPS[(cap || 1) - 1], PL = plsDe(CP.id), G = PL.map(planProg), o = est(), tot = 0, okT = 0, nT = 0, cta = "", caps = "", seta = '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
     var pls = PL.map(function (P, k) { var g = G[k]; tot += g.p; okT += g.ok; nT += g.n; var novo = P.cont.some(function (ct, ci) { return g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]; }) || (g.ok === g.n && !o["fim:" + P.id]);
       return '<a class="jg-pl' + (g.ok === g.n ? " feito" : "") + '" href="#' + P.id + '" style="left:' + P.gx + "%;top:" + P.gy + "%;--c:" + P.cor + '"><span class="jg-img">' + anel(g.p, P.cor) + esfera(P, "g") + '</span><span class="jg-rot"><b>' + esc(P.n) + "</b><i>" + g.ok + "/" + g.n + " fases</i>" + (novo ? "<u>Nova cena</u>" : "") + "</span></a>"; }).join("");
@@ -561,54 +580,92 @@
       + '<div class="jc-cab"><h2>Planetas do capítulo</h2><p>' + CP.pl + '</p></div><div class="jc">' + caps + "</div></section>";
     var tp = CP.id === 1 ? "Prólogo" : CP.k + " · Prólogo";
     main.querySelector("[data-prol]").onclick = function () { cena(CP.prol, IMG + "ponte.webp", tp); };
-    if (!o[CP.pk]) cena(CP.prol, IMG + "ponte.webp", tp, function () { marca(CP.pk); });
+    if (!o[CP.pk]) cena(CP.prol, IMG + "ponte.webp", tp, function () { marca(CP.pk); var P0 = PL.filter(function (P, k) { return G[k].ok < G[k].n; })[0]; if (P0) { if (segue) try { sessionStorage.setItem("pt_segue", "1"); } catch (e) {} location.hash = "#" + P0.id; } });
   }
   // ---------- Planeta (mapa de continentes em tela de jogo)
-  function planeta(main, P, sel, anim) {
+  function planeta(main, P, sel, anim, segue) {
     var o = est(), g = planProg(P), k = PLANETAS.indexOf(P), atual = -1, abre = sel != null && sel >= 0 && sel < P.cont.length;
     for (var i = 0; i < P.cont.length; i++) if (!g.ps[i].ok) { atual = i; break; }
     var prox = atual < 0 ? P.cont.length - 1 : atual;
     var aberto = function (ci) { return ci === 0 || g.ps[ci - 1].ok || (!g.ps[ci].met && (g.ps[ci].ok || g.ps[ci].p > 0)); };
     var pts = P.cont.map(function (c) { return c.x + "," + c.y; }).join(" ");
     var nos = P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe";
-      return '<button type="button" class="jp-no ' + cl + '" data-ci="' + ci + '" style="left:' + c.x + "%;top:" + c.y + '%"><span class="jp-md">' + (p.ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : cl === "fe" ? '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></svg>' : ci + 1) + '</span><span class="jp-nm">' + esc(c.n) + "</span></button>"; }).join("");
+      return '<button type="button" class="jp-no ' + cl + '" data-ci="' + ci + '" style="left:' + c.x + "%;top:" + c.y + '%">' + (p.ok ? '<span class="jp-e3" aria-hidden="true">' + [1, 2, 3].map(function (k) { return '<i class="' + (k <= (p.st || (p.arc ? Math.max(1, Math.round(p.fe / 5)) : 3)) ? "on" : "") + '">★</i>'; }).join("") + "</span>" : "") + '<span class="jp-md">' + (p.ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : cl === "fe" ? '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></svg>' : ci + 1) + '</span><span class="jp-nm">' + esc(c.n) + "</span></button>"; }).join("");
     main.innerHTML = '<section class="jp" style="--c:' + P.cor + '"><div class="jp-tela">'
       + '<header class="jp-hud"><div class="jp-id"><a class="jp-vol" href="#' + capDe(P).h + '" aria-label="Voltar para a galáxia"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></a>' + esfera(P, "cab") + '<div class="jp-tit"><p class="jg-k">' + capDe(P).k + " · Planeta " + (plsDe(P.cap || 1).indexOf(P) + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</p><h1>" + esc(P.n) + "</h1></div></div>"
       + '<div class="jh-lado"><div class="jh-pg"><span><b>' + (g.ok === g.n ? rec(P) : esc(P.cr)) + "</b><em>" + g.ok + " de " + g.n + ' fases</em></span><span class="jp-bar"><i style="width:' + (g.p * 100).toFixed(1) + '%"></i></span></div>'
       + '<div class="jh-ac"><button class="jp-cta" type="button" data-cont><small>' + (atual < 0 ? "Planeta restaurado" : g.ps[prox].p > 0 || o["ab:" + P.id + ":" + prox] ? "Continuar" : "Próxima fase") + "</small><b>" + esc(P.cont[prox].n) + '</b><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button><span class="jh-ls"><button class="jh-ln" type="button" data-intro>Rever a chegada</button>' + (g.ok === g.n ? '<button class="jh-ln" type="button" data-fim>Rever o desfecho</button>' : "") + "</span></div></div></header>"
-      + '<div class="jp-palco">' + '<div class="jp-rol"><div class="jp-mapa">' + cartaPl(P, g) + '<svg class="jp-rota" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" class="tr"/>' + P.cont.map(function (c, ci) { return ci && g.ps[ci - 1].ok ? '<line data-l="' + ci + '" x1="' + P.cont[ci - 1].x + '" y1="' + P.cont[ci - 1].y + '" x2="' + c.x + '" y2="' + c.y + '" class="ok"/>' : ""; }).join("") + "</svg>" + nos + "</div></div>"
-      + '<aside class="jp-pain" aria-live="polite"></aside></div><p class="jp-leg"><em>Toque numa fase do mapa para abrir</em><span><i class="at"></i>Atual</span><span><i class="ab"></i>Aberta</span><span><i class="ok"></i>Vencida</span><span><i class="fe"></i>Bloqueada</span></p></div>'
+      + '<div class="jp-palco">' + '<div class="jp-rol"><div class="jp-mapa">' + cartaPl(P, g) + '<svg class="jp-rota" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" class="tr"/>' + P.cont.map(function (c, ci) { return ci && g.ps[ci - 1].ok ? '<line data-l="' + ci + '" x1="' + P.cont[ci - 1].x + '" y1="' + P.cont[ci - 1].y + '" x2="' + c.x + '" y2="' + c.y + '" class="ok"/>' : ""; }).join("") + "</svg>" + nos + '<span class="jp-eu" aria-hidden="true"><img alt=""></span></div></div>'
+      + '<aside class="jp-pain" aria-live="polite"></aside></div><div class="jp-doca" aria-live="polite"></div><p class="jp-leg"><em>Toque numa fase do mapa para abrir</em><span><i class="at"></i>Atual</span><span><i class="ab"></i>Aberta</span><span><i class="ok"></i>Vencida</span><span><i class="fe"></i>Bloqueada</span></p></div>'
       + trilha(P, g, o) + '<div class="jc-cab"><h2>Fases</h2><p>Na ordem. ' + capDe(P).como + "</p>" + '</div><ol class="jfs">' + P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe"; return '<li><button type="button" class="jf-c ' + cl + '" data-fi="' + ci + '"><span class="jf-n">' + (p.ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : cl === "fe" ? '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></svg>' : ci + 1) + '</span><span class="jf-t"><b>' + esc(c.n) + "</b><small>" + esc(p.t || "") + '</small></span><span class="jp-bar"><i style="width:' + (p.p * 100).toFixed(1) + '%"></i></span><i>' + (cl === "fe" ? "Bloqueada" : p.met ? p.la + "/" + p.na + " " + MET[p.met].u : p.arc ? p.la + "/5 desafios · " + p.fe + "/15 estrelas" : (p.st ? "★★★".slice(0, p.st) + " · " : "") + p.la + "/" + p.na + " aulas · " + p.fe + "/" + p.ne + " exercícios") + "</i>" + '<u class="jf-rc">' + (p.ok ? "Vencida" : cl === "fe" ? "" : "+40 fótons" + (ci + 1 === Math.ceil(g.n / 2) ? " · baú" : ci + 1 === g.n ? " · cristal" : "")) + '</u><svg class="jf-sv" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button></li>'; }).join("") + "</ol></section>";
     var pain = main.querySelector(".jp-pain");
+    // 28/12 (V74): no celular o mapa ocupa a tela e a fase escolhida aparece numa doca embaixo, com um botão só. Os detalhes sobem numa folha.
+    var tela = main.querySelector(".jp-tela"), rol = main.querySelector(".jp-rol"), dc = main.querySelector(".jp-doca"), pino = main.querySelector(".jp-eu"), eleito = prox;
+    altura(tela);
+    function vaiAte(ci, suave) { var c = P.cont[ci], mp = main.querySelector(".jp-mapa"); if (!c || !rol) return; rol.scrollTo({ left: mp.offsetWidth * c.x / 100 - rol.clientWidth / 2, top: mp.offsetHeight * c.y / 100 - rol.clientHeight * .55, behavior: suave ? "smooth" : "auto" }); }
+    function poePino(ci) { pino.style.left = P.cont[ci].x + "%"; pino.style.top = P.cont[ci].y + "%"; }
+    (function ret(t) { var G = window.PT_JG, id = G && G.eu && G.pronto() ? G.eu() : ""; if (id || t > 8) pino.querySelector("img").src = R + "personagens/" + (window.PT_ARTE ? "traco/" : "") + (id || "lyra") + "_r.webp"; else setTimeout(function () { ret(t + 1); }, 400); })(0);
+    function marcaSel(ci) { eleito = ci; main.querySelectorAll(".jp-no").forEach(function (x) { x.classList.toggle("sel", +x.getAttribute("data-ci") === ci); }); }
     function abrePainel(ci, rola) {
-      main.querySelectorAll(".jp-no").forEach(function (x) { x.classList.toggle("sel", +x.getAttribute("data-ci") === ci); });
-      painel(main, P, ci, planProg(P), aberto);
-      if (rola && window.matchMedia("(max-width:860px)").matches) pain.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      marcaSel(ci); painel(main, P, ci, planProg(P), aberto); doca(ci);
+      if (CEL()) { if (rola === "folha") { pain.classList.add("folha"); } else { pain.classList.add("oculto"); vaiAte(ci, true); } }
     }
+    function joga(ci) { marcaSel(ci); painel(main, P, ci, planProg(P), aberto); if (CEL()) pain.classList.add("oculto"); var b = pain.querySelector(".jm-ac"); if (b) b.click(); }
+    function doca(ci) {
+      var c = P.cont[ci], p = g.ps[ci], lib = aberto(ci), s = 5, bx = (c.x / 100 * s - .5) / (s - 1) * 100, by = ((c.y - 6) / 100 * s - .5) / (s - 1) * 100;
+      var falta = p.met ? p.la + " de " + p.na : p.arc ? p.la + " de 5 desafios" : p.la + " de " + p.na + " aulas" + (p.min ? " · " + Math.max(0, p.min - p.falta) + " de " + p.min + " exercícios" : "");
+      dc.innerHTML = '<button type="button" class="jd-a" data-det aria-label="Ver os detalhes da fase"><span class="jd-im" style="background-image:url(' + mapaSrc(P) + ");background-position:" + Math.max(0, Math.min(100, bx)).toFixed(1) + "% " + Math.max(0, Math.min(100, by)).toFixed(1) + '%"></span><span class="jd-tx"><small>Fase ' + (ci + 1) + " de " + g.n + (p.ok ? " · vencida" : "") + "</small><b>" + esc(c.n) + "</b><em>" + (lib ? falta : "Vença antes: " + esc(P.cont[ci - 1].n)) + '</em><span class="jp-bar"><i style="width:' + (p.p * 100).toFixed(0) + '%"></i></span></span><span class="jd-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span></button>'
+        + (p.ok && g.ok >= g.n && proxPlaneta(P) ? '<a class="jd-go" href="#' + proxPlaneta(P).id + '"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span>Próximo planeta: ' + esc(proxPlaneta(P).n) + "</span></a>" : "")
+        + (lib ? '<button type="button" class="jd-go' + (p.ok ? " lin" : "") + '" data-joga><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span>' + (p.ok ? "Jogar de novo" : p.p > 0 || est()["ab:" + P.id + ":" + ci] ? "Continuar" : "Jogar") + "</span></button>" : '<button type="button" class="jd-go lin" data-atual><span>Ir para a fase atual</span></button>');
+      dc.querySelector("[data-det]").onclick = function () { abrePainel(ci, "folha"); };
+      var bj = dc.querySelector("[data-joga]"); if (bj) bj.onclick = function () { joga(ci); };
+      var ba = dc.querySelector("[data-atual]"); if (ba) ba.onclick = function () { abrePainel(prox, true); };
+    }
+    poePino(prox); doca(abre ? sel : prox); marcaSel(abre ? sel : prox); vaiAte(abre ? sel : prox); if (!anim) [140, 800].forEach(function (t) { var tocou = 0; rol.addEventListener("pointerdown", function () { tocou = 1; }, { once: true }); setTimeout(function () { if (!tocou && rol.isConnected) vaiAte(eleito); }, t); });
     main.querySelectorAll(".jp-no").forEach(function (b) { b.onclick = function () { abrePainel(+b.getAttribute("data-ci"), true); }; });
-    main.querySelector("[data-cont]").onclick = function () {  // 24/12: continua direto na atividade; na primeira vez, passa antes pela cena da fase
-      abrePainel(prox, false); var vai = function () { var b = main.querySelector(".jp-pain .jm-ac"); if (b) b.click(); };
-      if (atual < 0) return abrePainel(prox, true); if (est()["ab:" + P.id + ":" + prox]) return vai();
-      cena(P.cont[prox].ab, IMG + "ponte.webp", P.cont[prox].n, function () { marca("ab:" + P.id + ":" + prox); vai(); });
-    };
-    main.querySelectorAll(".jf-c").forEach(function (b) { b.onclick = function () { abrePainel(+b.getAttribute("data-fi"), false); pain.scrollIntoView({ behavior: "smooth", block: "center" }); }; });
-    main.querySelector("[data-intro]").onclick = function () { cena(P.intro, IMG + "ponte.webp", P.n); };
-    var bf = main.querySelector("[data-fim]"); if (bf) bf.onclick = function () { cena(P.fim, IMG + "ponte.webp", P.cr); };
+    main.querySelector("[data-cont]").onclick = function () { if (atual < 0) return abrePainel(prox, true); joga(prox); };
+    main.querySelectorAll(".jf-c").forEach(function (b) { b.onclick = function () { if (CEL()) { window.scrollTo({ top: 0, behavior: "smooth" }); return abrePainel(+b.getAttribute("data-fi"), true); } abrePainel(+b.getAttribute("data-fi"), false); pain.scrollIntoView({ behavior: "smooth", block: "center" }); }; });
+    main.querySelector("[data-intro]").onclick = function () { cena(P.intro, lugar(P, null, "in"), P.n); };
+    var bf = main.querySelector("[data-fim]"); if (bf) bf.onclick = function () { cena(P.fim, lugar(P, null, "fim"), P.cr); };
     if (abre) abrePainel(sel, false);
     // 23/12 (V61): de volta de uma fase vencida, o mapa mostra a conquista: o marcador vencido estoura, o caminho se desenha e a próxima fase acende
     if (anim && anim.length) { var mp = main.querySelector(".jp-mapa"); anim.forEach(function (ci) {
       var no = mp.querySelector('.jp-no[data-ci="' + ci + '"]'), ln = mp.querySelector('line[data-l="' + (ci + 1) + '"]'), nx = mp.querySelector('.jp-no[data-ci="' + (ci + 1) + '"]');
       if (no) { no.classList.add("venceu"); no.insertAdjacentHTML("beforeend", '<span class="jp-fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>'); }
       if (ln) ln.classList.add("nova"); if (nx && !nx.classList.contains("ok")) nx.classList.add("libera"); });
-      var fx1 = mp.querySelector(".jp-no.venceu"); if (fx1 && fx1.scrollIntoView) try { fx1.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {}
+      var ua = anim[anim.length - 1]; pino.classList.add("ja"); poePino(ua); vaiAte(ua); void pino.offsetWidth; pino.classList.remove("ja");
+      if (prox !== ua && atual >= 0) setTimeout(function () { pino.classList.add("anda"); poePino(prox); vaiAte(prox, true); setTimeout(function () { pino.classList.remove("anda"); }, 1500); }, 1000);
+      var fx1 = !CEL() && mp.querySelector(".jp-no.venceu"); if (fx1 && fx1.scrollIntoView) try { fx1.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {}
       var av = document.createElement("p"); av.className = "jp-av"; av.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Fase vencida</b>' + (prox >= 0 && atual >= 0 ? "Próxima: " + esc(P.cont[prox].n) : esc(P.n) + " restaurado") + "</span>"; main.querySelector(".jp-palco").appendChild(av); setTimeout(function () { av.remove(); }, 4200); }
     // cenas pendentes: chegada, fases vencidas, desfecho do planeta
-    var L = [], bg = IMG + "ponte.webp", ganhas = [];
-    if (!o["in:" + P.id]) L.push({ f: P.intro, bg: bg, t: P.n, dep: function () { marca("in:" + P.id); } });
-    P.cont.forEach(function (c, ci) { if (g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]) L.push({ f: c.fe, bg: bg, t: "Fase vencida · " + c.n, dep: function () { ganhas.push(ci); marca("fe:" + P.id + ":" + ci); premia(40, 20, "Fase vencida: " + c.n, (g.ps[ci].met ? "Meta batida. A tripulação avança." : g.ps[ci].arc ? "Cinco desafios vencidos. A tripulação avança." : "Aulas lidas e exercícios em dia. A tripulação avança.")); } }); });
-    if (g.ok >= Math.ceil(g.n / 2) && !o["meio:" + P.id]) L.push({ f: [["pi", "", "Metade de " + P.n + " mapeada. Detectei um baú no caminho. Probabilidade de ser armadilha: 2%. Abrindo mesmo assim."]], bg: bg, t: "Baú do meio do caminho", dep: function () { marca("meio:" + P.id); entrega([["ampulheta", 1]], 100, 0, "Baú do meio do caminho · " + P.n); } });
-    if (g.ok === g.n && !o["fim:" + P.id]) L.push({ f: P.fim, bg: IMG + "ponte.webp", t: P.cr + vb(P), dep: function () { marca("fim:" + P.id); entrega([["cartao", 1]], 150, 40, P.cr + vb(P) + (P.cap > 1 ? " · título liberado na Loja" : " · cenário e título liberados na Loja")); } });
-    if (L.length) fila(L, function () { if (ganhas.length) { var pr = -1, g2 = planProg(P); for (var q = 0; q < P.cont.length; q++) if (!g2.ps[q].ok) { pr = q; break; } planeta(main, P, pr >= 0 ? pr : null, ganhas); } else planeta(main, P, abre ? sel : null); });
+    var L = [], ganhas = [];
+    if (!o["in:" + P.id]) L.push({ f: P.intro, bg: lugar(P, null, "in"), t: P.n, dep: function () { marca("in:" + P.id); } });
+    P.cont.forEach(function (c, ci) { if (g.ps[ci].ok && !o["fe:" + P.id + ":" + ci]) L.push({ f: c.fe, bg: lugar(P, ci, "fe"), t: "Fase vencida · " + c.n, dep: function () { ganhas.push(ci); marca("fe:" + P.id + ":" + ci); premia(40, 20, "Fase vencida: " + c.n, (g.ps[ci].met ? "Meta batida. A tripulação avança." : g.ps[ci].arc ? "Cinco desafios vencidos. A tripulação avança." : "Aulas lidas e exercícios em dia. A tripulação avança.")); } }); });
+    if (g.ok >= Math.ceil(g.n / 2) && !o["meio:" + P.id]) L.push({ f: [["pi", "", "Metade de " + P.n + " mapeada. Detectei um baú no caminho. Probabilidade de ser armadilha: 2%. Abrindo mesmo assim."]], bg: lugar(P, prox, "fe"), t: "Baú do meio do caminho", dep: function () { marca("meio:" + P.id); entrega([["ampulheta", 1]], 100, 0, "Baú do meio do caminho · " + P.n); } });
+    if (g.ok === g.n && !o["fim:" + P.id]) L.push({ f: P.fim, bg: lugar(P, null, "fim"), t: P.cr + vb(P), dep: function () { marca("fim:" + P.id); entrega([["cartao", 1]], 150, 40, P.cr + vb(P) + (P.cap > 1 ? " · título liberado na Loja" : " · cenário e título liberados na Loja")); } });
+    if (L.length) fila(L, function () { if (ganhas.length) { var pr = -1, g2 = planProg(P); for (var q = 0; q < P.cont.length; q++) if (!g2.ps[q].ok) { pr = q; break; } planeta(main, P, pr >= 0 ? pr : null, ganhas, true); } else planeta(main, P, abre ? sel : null, null, segue); });
+    else if (segue) avanca(main, P, prox, atual < 0, !!(anim && anim.length), joga);
+  }
+  function CEL() { return window.matchMedia("(max-width:860px),(orientation:landscape) and (max-height:540px)").matches; }
+  // altura da tela de jogo no celular: do cabeçalho até a barra de baixo
+  function altura(t) { function f() { if (!t.isConnected) return removeEventListener("resize", f); var nb = [].filter.call(document.querySelectorAll(".pt-bnav,.ax-rail"), function (x) { return x.offsetHeight; })[0], z = t.currentCSSZoom || 1, y = 0; if (z === 1) for (var e = t; e; e = e.offsetParent) y += e.offsetTop; else y = t.getBoundingClientRect().top + window.scrollY;  // offsetTop: a animação de entrada desloca o retângulo
+    t.style.setProperty("--jp-h", Math.round((innerHeight - y - (nb ? innerHeight - nb.getBoundingClientRect().top : 0)) / z) + "px"); } f(); setTimeout(f, 60); setTimeout(f, 700); addEventListener("resize", f); }
+  // ---------- 28/12 (V74): a história anda sozinha. Venceu a fase: fala de vitória, recompensa, o pino caminha no mapa e a próxima fase abre com o diálogo dela.
+  function proxPlaneta(P) { var i = PLANETAS.indexOf(P), L = PLANETAS.slice(i + 1).concat(PLANETAS.slice(0, i)); return L.filter(function (Q) { var g = planProg(Q); return g.ok < g.n; })[0] || null; }
+  function avanca(main, P, prox, fimPl, veio, joga) {
+    var Q = fimPl ? proxPlaneta(P) : null, SEG = veio ? 5 : 3.5, tela = main.querySelector(".jp-tela"); if (fimPl && !Q) return;
+    var t0 = Date.now(); (function espera() { if (!tela.isConnected) return; var ob = document.querySelector(".j-obt:not(.sai)"); if (ob && Date.now() - t0 > 3600) { t0 = Date.now(); ob.click(); }  // a recompensa aparece e sai sozinha
+      if (document.querySelector(".j-obt,.cz:not(.sai),.pt-modal,.j-diaria")) return setTimeout(espera, 300);
+      var av = document.createElement("div"); av.className = "jp-seg"; av.setAttribute("role", "status"); av.style.setProperty("--s", SEG + "s"); av.style.setProperty("--c", (Q || P).cor);
+      av.innerHTML = '<button type="button" class="js-go"><i></i><span><small>' + (Q ? (Q.cap !== P.cap ? "Próximo capítulo" : "Próximo planeta") : "Próxima fase") + "</small><b>" + esc(Q ? Q.n : P.cont[prox].n) + '</b></span><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button><button type="button" class="js-fica">Ficar no mapa</button>';
+      tela.appendChild(av); tela.classList.add("tem-seg"); var tm = setTimeout(vai, SEG * 1000);
+      function fecha() { clearTimeout(tm); av.remove(); tela.classList.remove("tem-seg"); }
+      function vai() { if (!tela.isConnected) return; if (document.hidden) { tm = setTimeout(vai, 800); return; } fecha();
+        if (!Q) return joga(prox);
+        try { sessionStorage.setItem("pt_segue", "1"); } catch (e) {} location.hash = "#" + ((Q.cap || 1) !== (P.cap || 1) && !est()[capDe(Q).pk] ? capDe(Q).h : Q.id); }
+      av.querySelector(".js-go").onclick = vai; av.querySelector(".js-fica").onclick = fecha;
+      tela.addEventListener("pointerdown", function (e) { if (!av.contains(e.target)) fecha(); }, { once: true });
+    })();
   }
   function estrelas(n) { return '<span class="jp-es" aria-label="' + n + ' de 3 estrelas">' + [1, 2, 3].map(function (k) { return '<i class="' + (k <= n ? "on" : "") + '">★</i>'; }).join("") + "</span>"; }
   function painelAula(P, ci, c, p, o, lib, jogo) {
@@ -660,6 +717,7 @@
   function painel(main, P, ci, g, aberto) {
     var c = P.cont[ci], p = g.ps[ci], el = main.querySelector(".jp-pain"), o = est(), CK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', seta = '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
     var guia = "lyra", jogo = null; for (var gq = 0; gq < c.ab.length; gq++) { var gk = c.ab[gq][0]; if (!LOCAIS[gk] && ["nar", "ban", "pi", "ent", "bar"].indexOf(gk) < 0) { guia = gk; break; } } if (!p.arc && !p.met) for (var a = 0; a < ARC.length; a++) if (ARC[a][1].test(p.t || "")) { jogo = ARC[a][0]; break; }
+    var nxf = P.cont[ci + 1], nxp = nxf ? null : proxPlaneta(P), prx = nxf ? nxf.n : nxp ? nxp.n : "";
     var lib = aberto(ci), m = missao(P, ci, c, p), premio = "40 fótons e 20 de luz" + (ci + 1 === Math.ceil(g.n / 2) ? " + baú do meio do caminho" : ci + 1 === g.n ? " + " + esc(P.cr) : "");
     el.className = "jp-pain on" + (c.x > 56 ? " esq" : "");
     el.innerHTML = '<button class="jp-x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="jp-ct jp-mis">'
@@ -671,12 +729,14 @@
       + '<p class="jm-rc"><i></i>' + (p.ok ? "Você recebeu " : "Ao vencer você ganha ") + premio + "</p>"
       + (m.lista ? '<details class="jm-d" open><summary>' + m.lt + seta + '</summary><ol class="jp-au">' + m.lista + "</ol></details>" : "")
       + '<p class="jm-ls"><button type="button" data-ab>' + (o["ab:" + P.id + ":" + ci] ? "Rever a cena da fase" : "Ver a cena da fase") + "</button>" + (jogo ? '<a href="' + R + "arcade/#" + jogo + '">Treinar no Arcade: ' + JOGO_N[jogo] + "</a>" : "") + "</p></div>";
-    el.querySelector(".jp-x").onclick = function () { el.className = "jp-pain"; el.innerHTML = ""; main.querySelectorAll(".jp-no.sel").forEach(function (x) { x.classList.remove("sel"); }); };
-    el.querySelectorAll("[data-au]").forEach(function (x) { x.onclick = function () { try { sessionStorage.setItem("pt_camp", JSON.stringify({ c: c.c, pl: P.n, fase: c.n, k: ci + 1, n: P.cont.length, cor: P.cor, url: abs(R + "jornada/#" + P.id + "/" + (ci + 1)), aulas: p.aulas.map(function (y) { return y.i; }), nec: p.nec || null, ja: p.ok ? 1 : 0, prem: premio, bg: abs(mapaSrc(P)), x: c.x, y: c.y })); } catch (e) {} }; });
+    el.querySelector(".jp-x").onclick = function () { if (CEL()) { el.className = "jp-pain oculto"; return; } el.className = "jp-pain"; el.innerHTML = ""; main.querySelectorAll(".jp-no.sel").forEach(function (x) { x.classList.remove("sel"); }); };
+    var ac1 = el.querySelector(".jm-ac"); if (ac1) ac1.addEventListener("click", function (e) {  // V74: na primeira vez, a conversa da fase abre antes da atividade
+      if (est()["ab:" + P.id + ":" + ci] || p.ok) return; e.preventDefault(); e.stopImmediatePropagation(); cena(c.ab, lugar(P, ci, "ab"), c.n, function () { marca("ab:" + P.id + ":" + ci); ac1.click(); }); }, true);
+    el.querySelectorAll("[data-au]").forEach(function (x) { x.onclick = function () { try { sessionStorage.setItem("pt_camp", JSON.stringify({ c: c.c, pl: P.n, fase: c.n, k: ci + 1, n: P.cont.length, px: prx, cor: P.cor, url: abs(R + "jornada/#" + P.id + "/" + (ci + 1)), aulas: p.aulas.map(function (y) { return y.i; }), nec: p.nec || null, ja: p.ok ? 1 : 0, prem: premio, bg: abs(mapaSrc(P)), x: c.x, y: c.y })); } catch (e) {} }; });
     el.querySelectorAll("[data-arc]").forEach(function (x) { x.onclick = function () { abreJogo(c.j); }; });
     // V57: quem sai da fase para jogar, revisar ou fazer simulado ganha um atalho de volta
-    el.querySelectorAll(".jm-ac,.jm-d a,.jm-ls a").forEach(function (x) { x.addEventListener("click", function () { try { localStorage.setItem("pt_jor_ult", P.id + "/" + (ci + 1)); if (x.closest(".jm-ls")) sessionStorage.removeItem("pt_cena"); else sessionStorage.setItem("pt_cena", "1"); sessionStorage.setItem("pt_volta", JSON.stringify({ url: abs(R + "jornada/#" + P.id + "/" + (ci + 1)), fase: c.n, pl: P.n, cor: P.cor, met: c.m || "", v: c.v || 0, j: c.j || "", p: c.p || 0, k: ci + 1, n: P.cont.length, ja: p.ok ? 1 : 0, prem: premio, bg: abs(mapaSrc(P)), x: c.x, y: c.y })); } catch (e) {} }); });
-    el.querySelector("[data-ab]").onclick = function () { cena(c.ab, IMG + "ponte.webp", c.n, function () { marca("ab:" + P.id + ":" + ci); painel(main, P, ci, planProg(P), aberto); }); };
+    el.querySelectorAll(".jm-ac,.jm-d a,.jm-ls a").forEach(function (x) { x.addEventListener("click", function () { try { localStorage.setItem("pt_jor_ult", P.id + "/" + (ci + 1)); if (x.closest(".jm-ls")) sessionStorage.removeItem("pt_cena"); else sessionStorage.setItem("pt_cena", "1"); sessionStorage.setItem("pt_volta", JSON.stringify({ url: abs(R + "jornada/#" + P.id + "/" + (ci + 1)), fase: c.n, pl: P.n, cor: P.cor, met: c.m || "", v: c.v || 0, j: c.j || "", p: c.p || 0, k: ci + 1, n: P.cont.length, px: prx, ja: p.ok ? 1 : 0, prem: premio, bg: abs(mapaSrc(P)), x: c.x, y: c.y })); } catch (e) {} }); });
+    el.querySelector("[data-ab]").onclick = function () { cena(c.ab, lugar(P, ci, p.ok ? "fe" : "ab"), c.n, function () { marca("ab:" + P.id + ":" + ci); painel(main, P, ci, planProg(P), aberto); }); };
   }
   // 24/12: "continuar de onde parou": a última fase aberta que ainda não foi vencida; senão, a próxima do mesmo planeta; senão, a primeira que falta na história
   function retoma() {
@@ -693,12 +753,13 @@
     var h = location.hash.replace(/^#/, "").split("/"), P = null;
     for (var i = 0; i < PLANETAS.length; i++) if (PLANETAS[i].id === h[0]) P = PLANETAS[i];
     window.scrollTo(0, 0);
-    if (P) planeta(main, P, h[1] ? +h[1] - 1 : null); else galaxia(main, h[0] === "c3" ? 3 : h[0] === "c2" ? 2 : 1);
+    var sg = false; try { sg = sessionStorage.getItem("pt_segue") === "1"; sessionStorage.removeItem("pt_segue"); } catch (e) {}
+    if (P) planeta(main, P, h[1] && !sg ? +h[1] - 1 : null, null, sg); else galaxia(main, h[0] === "c3" ? 3 : h[0] === "c2" ? 2 : 1, sg);
   }
   window.PT_JORNADA = function (main, raiz, api) {
     R = raiz; A = api; IMG = R + "personagens/jornada/";
     try { sessionStorage.removeItem("pt_cena"); } catch (e) {}
     rota(main, true); window.addEventListener("hashchange", function () { rota(main); });
   };
-  window.PT_JORNADA_TESTE = { PLANETAS: PLANETAS, PROLOGO: PROLOGO, prog: function (ct) { return prog(ct); }, cena: function (f, bg, t, fim) { return cena(f, bg || IMG + "ponte.webp", t, fim); } };
+  window.PT_JORNADA_TESTE = { PLANETAS: PLANETAS, PROLOGO: PROLOGO, prog: function (ct) { return prog(ct); }, lugar: function (P, i, t) { return lugar(P, i, t); }, cena: function (f, bg, t, fim) { return cena(f, bg || IMG + "ponte.webp", t, fim); } };
 })();

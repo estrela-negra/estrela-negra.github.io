@@ -603,3 +603,209 @@ html body.cena-arcade #pt :is(.ax-top .ax-tot,.ax-mapa){display:none!important}
   html body.cena.cena-aula[data-pg] :is(.ly,.j-trip){top:calc(var(--cn-o,0px) + var(--cn-h,100vh) - 60px)!important}
   html body.cena #pt{padding-top:12px!important;padding-bottom:14px!important}.cn-pts{margin-bottom:10px}
 }
+
+/* =====================================================================================================
+   28/12 (V74) · app no celular, balões de fala e Modo História com cara de jogo
+   ===================================================================================================== */
+/* ---------- 1. Balões: uma família só. Papel claro, nome numa etiqueta que morde a borda, ponteiro curvo na direção de quem fala. ---------- */
+.cz{--cz-f:clamp(17px,calc(.8vw + 1vh + 3px),21px)}
+.cz-cx{--b:#7A54EA;--pp:#FBFAFF;width:min(820px,calc(100% - 2*var(--cz-pad)));padding:30px 26px 14px;border-radius:26px;background:var(--pp);box-shadow:0 0 0 2px var(--b),0 24px 50px -20px rgba(4,3,10,.8)}
+.cz-cx:before{top:-25px;width:38px;height:26px;border-radius:0;background:var(--b);transform:none;box-shadow:none!important;clip-path:path("M0 26C9 23 13 12 9 0C19 7 32 17 38 26Z")}
+.cz-cx:after{content:"";position:absolute;top:-25px;width:38px;height:29px;background:var(--pp);clip-path:path("M5.5 29C13 23 15.5 13 12.6 5C20 10.500 29 19 33.500 29Z");pointer-events:none}
+.cz.l-esq .cz-cx:before,.cz.l-esq .cz-cx:after{left:var(--cz-tl,50%);transform:none}
+.cz.l-dir .cz-cx:before,.cz.l-dir .cz-cx:after{left:auto;right:var(--cz-tl,50%);transform:scaleX(-1)}
+.cz.l-meio .cz-cx:after,.cz-cx.q-nar:after{display:none}
+.cz-cab{display:block;margin:0 0 6px;padding:0!important;border:0!important}
+.cz-cx .cz-rt{display:none}
+.cz-id{display:block!important}
+.cz-cx .cz-nm,.cz-cx.q-ent .cz-nm,.cz-cx.q-ban .cz-nm,.cz-cx.q-nar .cz-nm{position:absolute;top:-17px;left:22px;max-width:calc(100% - 90px);padding:9px 17px 10px;border-radius:999px;background:var(--b);color:#fff;font-size:15.5px;font-weight:600;letter-spacing:0;text-transform:none;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1}
+.cz.l-dir .cz-cx .cz-nm{left:auto;right:22px}
+html body .cz .cz-cx .cz-pp{display:block;font:500 12.5px/1.3 "Space Grotesk",sans-serif;letter-spacing:0;text-transform:none;color:var(--b);white-space:normal}
+.cz.l-dir .cz-cx .cz-pp{text-align:right}
+html body .cz .cz-tx{line-height:1.48;text-align:left}
+.cz-pe{margin-top:10px;padding-top:0;border:0!important;gap:12px}
+.cz-volta{width:44px;height:44px;background:none!important}.cz-volta:disabled{opacity:0}
+.cz-pg i{height:5px;max-width:26px;background:color-mix(in srgb,currentColor 14%,transparent)!important}
+.cz-cx .cz-pg i.cz-f{background:color-mix(in srgb,var(--b) 45%,transparent)!important}.cz-cx .cz-pg i.cz-a{background:var(--b)!important}
+.cz-cx .cz-dica{height:44px;padding:0 14px 0 18px;border-radius:999px!important;background:var(--b)!important;color:var(--bt,#fff)!important;font-size:14px;opacity:.4}
+.cz-dica u{text-decoration:none}.cz-cx .cz-dica svg{stroke:currentColor!important}
+/* Pi: visor. Fundo escuro e letra de máquina, no mesmo corpo de balão */
+.cz-cx.q-pi{--b:#C9B5FF;--pp:#1B1826;--bt:#14121A;color:#EFEAFF}.cz-cx.q-pi .cz-nm{color:#14121A}
+html body .cz .cz-cx.q-pi .cz-pp{color:#C9B5FF}.cz-cx.q-pi .cz-volta{color:#EFEAFF}
+/* moradores: papel da casa, cor do lugar */
+.cz-cx.q-loc{--b:#A8650F;--pp:#FFF8EA;background:var(--pp);color:#2A1E0E;box-shadow:0 0 0 2px var(--b),0 24px 50px -20px rgba(4,3,10,.8)}
+html body .cz .cz-cx.q-loc .cz-pp{color:#8A5410}.cz-cx.q-loc .cz-volta{color:#2A1E0E}.cz-cx.q-loc .cz-nm{color:#fff}
+/* Enciclopédia: verbete, centralizado e sem ponteiro */
+.cz-cx.q-nar{--b:#E6C27A;--pp:#17141F;--bt:#14121A;color:#F5ECD8;border-radius:18px;box-shadow:0 0 0 1.5px rgba(230,194,122,.7),0 24px 50px -20px rgba(4,3,10,.8)}
+.cz-cx.q-nar .cz-nm{left:50%;translate:-50% 0;color:#14121A;border-radius:8px}html body .cz .cz-cx.q-nar .cz-pp{display:none}
+html body .cz .cz-cx.q-nar .cz-tx{font-style:normal}
+/* Entropius: ofício carimbado */
+.cz-cx.q-ent{--b:#8E2A4A;--pp:#F3EDDF;color:#1C1820;border-radius:10px;box-shadow:0 0 0 2px var(--b),inset 0 0 0 5px var(--pp),inset 0 0 0 6px rgba(142,42,74,.28),0 24px 50px -20px rgba(4,3,10,.85)}
+.cz-cx.q-ent .cz-nm{border-radius:4px}.cz-cx.q-ent .cz-selo{right:auto;left:18px;top:auto;bottom:8px;width:58px;height:58px;font-size:7px;opacity:.26;pointer-events:none}
+/* Barão: folheto */
+.cz-cx.q-bar{--b:#B4472C;--pp:#FFF1E6;color:#2A1A16;border-radius:14px;box-shadow:0 0 0 2px var(--b),0 24px 50px -20px rgba(4,3,10,.85)}.cz-cx.q-bar .cz-nm{border-radius:6px}
+/* Banca: ata */
+.cz-cx.q-ban{--b:#D8D4E8;--pp:#1E1A2B;--bt:#14121A;color:#F1EEF9;border-radius:10px;box-shadow:0 0 0 2px var(--b),0 24px 50px -20px rgba(4,3,10,.85)}.cz-cx.q-ban .cz-nm{color:#14121A;border-radius:4px}
+html body .cz .cz-cx.q-ban .cz-pp{color:#D8D4E8}
+/* balões fora das cenas: Lyra, tripulante e dicas */
+html body .bv{border-radius:22px!important;background:#FBFAFF!important;color:#17131F!important;box-shadow:0 0 0 2px #7A54EA,0 20px 44px -18px rgba(20,12,45,.5)!important;padding:28px 18px 14px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .bv .bv-k{position:absolute;top:-15px;left:18px;margin:0;padding:7px 14px 8px!important;border-radius:999px;background:#7A54EA;color:rgba(255,255,255,.86)!important;font-size:12.5px;line-height:1.1;letter-spacing:0}
+html body .bv .bv-k b{color:#fff!important;font-size:14px}html body .bv .bv-f{color:#17131F!important;font-size:16px;line-height:1.48;padding-right:22px}
+html body .bv .bv-play{height:42px;background:#7A54EA!important;color:#fff!important}html body .bv .bv-play i{border-left-color:#fff!important}
+html body .bv .bv-som{height:42px;color:#5F5878!important;font-size:13px}html body .bv .bv-x{width:40px;height:40px;top:2px;right:4px;color:#5F5878}
+html body.jogo .j-pop{border-radius:20px!important;clip-path:none!important;border:2px solid #7A54EA!important;background:#FBFAFF!important;box-shadow:0 20px 44px -18px rgba(20,12,45,.5)!important}
+html body.jogo .j-pop p{color:#17131F!important;font-size:15px}html body.jogo .j-pop small{color:#6A49D8!important}html body.jogo[data-pg=aula] .j-pop:after{background:#FBFAFF!important;border-color:#7A54EA!important;border-width:2px}
+html body.jogo .j-dicas{border-radius:20px!important;clip-path:none!important;border:2px solid #7A54EA!important}
+html body .j-fala-nm{position:relative;z-index:2;margin:0 0 -26px 24px;padding:9px 17px 10px;background:#7A54EA;color:#fff;font-size:15px;letter-spacing:0;text-transform:none}
+html body .pt-modal.j-falamod .pt-mcx{border-radius:26px!important;border:2px solid #7A54EA!important;padding-top:38px!important}
+
+/* ---------- 2. Cenários: a câmera dentro do mapa do planeta ---------- */
+.cz-lug{background:#17121F;overflow:hidden}
+.cz-lg{position:absolute;left:0;top:0;max-width:none!important;transform-origin:0 0;will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+.cz-lg.anda{transition:transform 1.3s cubic-bezier(.3,.1,.2,1)}
+.cz-lug.l-ab .cz-lg{filter:saturate(.62) brightness(.8)}.cz-lug.l-fim .cz-lg,.cz-lug.l-fe .cz-lg{filter:saturate(1.08) brightness(1.04)}
+.cz-hora{position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,28,120,.75),rgba(226,122,62,.55) 60%,transparent);mix-blend-mode:soft-light}
+.cz-po i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--c);opacity:0;animation:cz-po 7s linear infinite}
+.cz-po i:nth-child(1){left:9%;top:52%}.cz-po i:nth-child(2){left:23%;top:36%;animation-delay:-2s}.cz-po i:nth-child(3){left:38%;top:58%;animation-delay:-4s;width:3px;height:3px}.cz-po i:nth-child(4){left:52%;top:30%;animation-delay:-1s}.cz-po i:nth-child(5){left:66%;top:50%;animation-delay:-5s;width:3px;height:3px}.cz-po i:nth-child(6){left:78%;top:38%;animation-delay:-3s}.cz-po i:nth-child(7){left:90%;top:56%;animation-delay:-6s}.cz-po i:nth-child(8){left:46%;top:44%;animation-delay:-3.6s}
+.cz-lug.l-fe .cz-po i,.cz-lug.l-fim .cz-po i{background:#E6C27A;width:6px;height:6px}
+@keyframes cz-po{0%{opacity:0;transform:translateY(30px)}25%{opacity:.9}100%{opacity:0;transform:translate(16px,-90px)}}
+.cz-lug~.cz-som{background:linear-gradient(180deg,rgba(20,18,26,.62) 0,rgba(20,18,26,0) 16%,rgba(20,18,26,0) 52%,rgba(20,18,26,.8) 88%,#14121A 100%)}
+.cz.t-trip .cz-lug~.cz-palco:before,.cz.t-pi .cz-lug~.cz-palco:before,.cz.t-loc .cz-lug~.cz-palco:before{opacity:.45}
+.cz:has(.cz-lug).t-nar .cz-som:after{opacity:.12}.cz:has(.cz-lug).t-loc .cz-som:after,.cz:has(.cz-lug).t-pi .cz-som:after{opacity:.08}.cz:has(.cz-lug):is(.t-ent,.t-bar,.t-ban) .cz-som:after{opacity:.42}
+@media (max-aspect-ratio:1/1){.cz{--cz-x:36%;--cz-ex:64%}.cz-ps>img{top:24%;height:142%}.cz-ps.e-vil>img{top:20%;height:150%}.cz-ps.e-larga>img{top:22%;height:74%;left:50%}.cz-emb{top:62%}.cz-disco{width:min(38cqh,40cqw,220px)}.cz-emb b{font-size:17px}}
+@media (max-width:600px){.cz-cx{border-radius:24px;padding:26px 18px 10px}html body .cz .cz-tx{min-height:0}.cz-palco{margin-bottom:-8px}.cz-pula{height:44px}.cz-tit b{white-space:normal;font-size:16px;line-height:1.15}}
+@media (orientation:landscape) and (max-height:560px){.cz-cx{margin-top:20px;padding:24px 18px 8px;box-shadow:0 0 0 2px var(--b)}.cz-cx:before,.cz-cx:after{display:none!important}.cz.l-dir .cz-cx .cz-nm{left:22px;right:auto}.cz.l-dir .cz-cx .cz-pp{text-align:left}.cz-cx .cz-volta,.cz-cx .cz-dica{height:44px}.cz-lug~.cz-som{background:linear-gradient(90deg,rgba(20,18,26,.1),rgba(20,18,26,.45) 60%)}}
+
+/* morador fala: a câmera chega perto do lugar e o emblema do planeta sai de cena */
+.cz:has(.cz-lug) .cz-emb.e-loc{display:none}.cz:has(.cz-lug).t-loc .cz-palco:before{opacity:0!important}
+/* ---------- 3. Fase concluída leva à próxima ---------- */
+html body .fv .fv-bt{height:auto;min-height:66px;padding:10px 26px;border-radius:22px;width:min(380px,100%)}.fv-bt span{line-height:1.25;text-align:left}html body .fv .fv-bt small{display:block;font:500 13px/1.3 "Space Grotesk",sans-serif;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.84)}
+.jp-seg{position:absolute;left:50%;bottom:20px;translate:-50% 0;z-index:30;display:flex;flex-direction:column;align-items:center;gap:6px;width:min(420px,calc(100% - 28px));animation:js-sobe .4s cubic-bezier(.2,.9,.3,1.1) both;font-family:"Space Grotesk",sans-serif}
+@keyframes js-sobe{from{opacity:0;transform:translateY(24px)}}
+.js-go{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:68px;padding:10px 20px 11px 22px;border:0;border-radius:22px;background:#6B45DB;color:#fff;text-align:left;cursor:pointer;box-shadow:0 18px 40px -14px rgba(4,3,10,.9);font-family:inherit}
+.js-go>i{position:absolute;inset:0;background:rgba(255,255,255,.18);transform-origin:0 50%;transform:scaleX(0);animation:fv-conta var(--s) linear forwards}.js-go span,.js-go svg{position:relative}
+html body #pt .js-go small{display:block;font:500 13px/1.3 "Space Grotesk",sans-serif;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.86)}.js-go b{display:block;font-size:19px;font-weight:600;line-height:1.2}
+.js-go svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.js-fica{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:rgba(20,18,26,.86);color:#fff;font:500 14px "Space Grotesk",sans-serif;cursor:pointer}
+.jp-tela{position:relative}
+
+/* ---------- 4. Mapa: pino do jogador e estrelas ---------- */
+.jp-eu{position:absolute;z-index:6;width:clamp(38px,3.6cqw,54px);aspect-ratio:1;translate:-50% calc(-100% - 34px);pointer-events:none;filter:drop-shadow(0 6px 10px rgba(9,6,20,.6))}
+.jp-eu img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#2A2050;box-shadow:0 0 0 3px #fff;animation:jp-quica 1.6s ease-in-out infinite}
+.jp-eu:after{content:"";position:absolute;left:50%;bottom:-11px;width:14px;height:10px;translate:-50% 0;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%)}
+.jp-eu.anda{transition:left 1.4s cubic-bezier(.5,0,.3,1),top 1.4s cubic-bezier(.5,0,.3,1)}.jp-eu.ja{transition:none}
+@keyframes jp-quica{50%{transform:translateY(-5px)}}
+.jp-e3{position:absolute;left:50%;bottom:calc(100% + 1px);translate:-50% 0;display:flex;gap:1px;pointer-events:none}.jp-e3 i{font-style:normal;font-size:15px;line-height:1;color:rgba(20,18,26,.55)}.jp-e3 i.on{color:#FFD98A;text-shadow:0 1px 3px rgba(9,6,20,.8)}.jp-e3 i:nth-child(2){margin-top:-5px}
+.jp-doca{display:none}
+
+/* ---------- 5. Celular: o mapa é a tela ---------- */
+@media (max-width:860px),(orientation:landscape) and (max-height:540px){
+  html body[data-pg=jornada] :is(.pt-topbar,.pt-trilha,#pt-trilha){display:none!important}
+  html body[data-pg=jornada] :is(#pt,.pt-main,.pt-app2,#conteudo){padding-top:0!important;margin-top:0!important}
+  html body #pt .jp{margin:0!important;padding:0!important}
+  html body #pt .jp-tela{position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:100vw;margin:0 calc(50% - 50vw)!important;height:var(--jp-h,calc(100dvh - 120px));min-height:0;border-radius:0!important;box-shadow:none!important;overflow:hidden;background:#14121A}
+  html body #pt .jp-hud{position:absolute!important;left:0;right:0;top:0;z-index:12;display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;min-height:0!important;padding:10px 12px 26px!important;background:linear-gradient(180deg,rgba(20,18,26,.94) 30%,rgba(20,18,26,0))!important;border:0!important;pointer-events:none}
+  html body #pt .jp-hud>*{pointer-events:auto}
+  html body #pt .jp-hud .jp-id{gap:10px;min-width:0;flex:1 1 auto}html body #pt .jp-hud .jv-es,html body #pt .jp-hud .jg-k,html body #pt .jp-hud .jh-ac{display:none!important}
+  html body #pt .jp-tela .jp-tit h1{font-size:21px!important;margin:0!important;white-space:nowrap}
+  html body #pt .jp-hud .jp-vol{width:44px;height:44px;background:rgba(20,18,26,.8)}
+  html body #pt .jp-hud .jh-lado{width:auto!important;flex:0 1 160px!important;min-width:0}html body #pt .jh-pg{width:100%!important}html body #pt .jh-pg b{display:none}html body #pt .jh-pg>span:first-child{justify-content:flex-end}html body #pt .jh-pg em{font:600 13px "Space Grotesk",sans-serif!important;color:#fff}
+  html body #pt .jp-palco{flex:1 1 auto;min-height:0;position:relative}
+  html body #pt .jp-rol{position:absolute;inset:0;overflow:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}html body #pt .jp-rol::-webkit-scrollbar{display:none}
+  html body #pt .jp-mapa{position:relative;height:100%!important;min-height:0!important;width:auto!important;min-width:100%!important;aspect-ratio:16/9!important}
+  html body #pt .jp-mapa .jv-pl{width:100%;height:100%;object-fit:fill}
+  html body #pt .jp-leg{display:none!important}
+  html body #pt .jp-no .jp-md{width:46px;height:46px;font-size:18px}html body #pt .jp-no.fe .jp-md{width:38px;height:38px}
+  html body #pt .jp-no.sel .jp-md{outline:3px solid #fff;outline-offset:3px}
+  html body #pt .jp-no .jp-nm{font-size:13px;opacity:0}
+  html body #pt .jp-no.at .jp-nm:before{content:none}
+  .jp-eu{width:42px}.jp-av{top:68px!important}
+  /* doca: a fase escolhida e um botão */
+  html body #pt .jp-doca{display:flex;flex-direction:column;gap:10px;flex:none;position:relative;z-index:14;padding:12px 12px 14px;background:#1C1829;border-radius:22px 22px 0 0;margin-top:-20px;box-shadow:0 -12px 30px -14px rgba(4,3,10,.9);font-family:"Space Grotesk",sans-serif;color:#fff}
+  .jd-a{display:grid;grid-template-columns:72px minmax(0,1fr) 28px;gap:12px;align-items:center;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;font-family:inherit;cursor:pointer}
+  .jd-im{width:72px;height:72px;border-radius:16px;background-size:500% auto;background-color:#14121A;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+  .jd-tx{display:grid;gap:3px;min-width:0}html body #pt .jd-tx small{font:500 13px/1.25 "Space Grotesk",sans-serif;letter-spacing:0;text-transform:none;color:#C9B5FF}.jd-tx b{font-size:18px;font-weight:600;line-height:1.15;color:#fff}.jd-tx em{font-style:normal;font-size:13px;line-height:1.3;color:rgba(255,255,255,.76)}html body #pt .jd-tx .jp-bar{height:5px;margin:3px 0 0}
+  .jd-i svg,.jd-go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.jd-i{color:rgba(255,255,255,.7)}
+  .jd-go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:0;border-radius:18px;background:#7A54EA;color:#fff;font:600 18px "Space Grotesk",sans-serif;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(20,10,60,.32);transition:transform .1s}.jd-go:active{transform:translateY(2px);box-shadow:none}.jd-go svg{fill:currentColor;stroke:none}
+  .jd-go.lin{background:rgba(201,181,255,.16);box-shadow:none}
+  .jp-seg{bottom:14px;z-index:20}.jp-tela.tem-seg .jp-doca{visibility:hidden}
+  /* detalhes da fase: folha que sobe */
+  html body #pt .jp-pain.oculto{display:none!important}
+    html body #pt .jp-pain.on.folha{position:absolute!important;inset:auto 0 0 0!important;z-index:40!important;width:auto!important;max-width:680px;margin:0 auto!important;max-height:calc(100% - 14px)!important;height:auto!important;overflow:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0!important;background:#1C1829!important;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 0 0 100vmax rgba(10,8,16,.6)!important;animation:jp-folha .3s cubic-bezier(.2,.8,.2,1)!important}
+  @keyframes jp-folha{from{transform:translateY(60%)}}
+  html body #pt .jp-pain.folha .jp-x{position:sticky;float:right;top:12px;right:12px;margin:12px 12px 0 0;width:44px;height:44px;z-index:3}html body #pt .jp-pain.folha .jm-ac{position:static!important;box-shadow:none!important}
+  html body #pt .jp-tela:has(.folha) .jp-palco{position:static}html body #pt .jp-tela:has(.folha) :is(.jp-hud,.jp-doca){z-index:1}
+}
+/* galáxia no celular: planetas como fases de um mundo, em caminho */
+@media (max-width:760px){
+  html body #pt .jg-caps{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px;margin:10px 0 12px}html body #pt .jg-caps a{display:block;padding:10px 12px;min-height:56px;box-sizing:border-box;border-radius:14px}html body #pt .jg-caps b{display:none}html body #pt .jg-caps small{font:600 14px "Space Grotesk",sans-serif!important;letter-spacing:0!important;text-transform:none!important}html body #pt .jg-caps i{font:500 12px "Space Grotesk",sans-serif}
+  html body #pt .jg-tela{border-radius:22px}
+  html body #pt .jg-mapa{display:flex!important;flex-direction:column;gap:0;padding:26px 18px 30px!important}
+  html body #pt .jg-pl{position:relative;display:flex!important;flex-direction:row!important;align-items:center;gap:16px;width:76%!important;margin:0 0 34px!important;text-align:left}
+  html body #pt .jg-pl:nth-of-type(even){align-self:flex-end;flex-direction:row-reverse!important;text-align:right}
+  html body #pt .jg-pl:last-of-type{margin-bottom:0!important}
+  html body #pt .jg-pl .jg-img{width:112px!important;flex:none}html body #pt .jg-pl .jg-rot{position:static!important;transform:none!important;margin:0!important;min-width:0}
+  html body #pt .jg-pl:not(:last-of-type):after{content:"";position:absolute;left:56px;top:100%;width:46%;height:34px;border-left:3px dashed rgba(255,255,255,.4);border-bottom:3px dashed rgba(255,255,255,.4);border-radius:0 0 0 22px}
+  html body #pt .jg-pl:nth-of-type(even):not(:last-of-type):after{left:auto;right:56px;border-left:0;border-right:3px dashed rgba(255,255,255,.4);border-radius:0 0 22px 0}
+}
+
+/* ---------- 6. App e celular em geral ---------- */
+@media (max-width:760px){
+  /* cabeçalho limpo: Lyra e música moram no menu "Mais" (na fase continuam no topo) */
+  html body:not(.cena):not([data-pg=aula]):has(.pt-bnav) .ly{display:none!important}
+  html body:not(.cena):has(.pt-bnav) .mus{display:none!important}
+  .topo.ax-bar{border-top:env(safe-area-inset-top) solid transparent}
+  /* Início: a figura encolhe e o Jogar aparece sem rolar */
+  html body[data-pg=inicio] .pt-topbar{display:none!important}
+  html body #pt .jf2 .jf-palco{height:250px!important;min-height:0!important}
+  html body #pt .jf2-pan{display:flex!important;flex-direction:column}html body #pt .jf2-pan>*{order:3}
+  html body #pt .jf2-pan>.jf-jogar{order:1;margin:0 0 20px!important}html body #pt .jf2-pan>:is(.jf2-tag,h3,.jf2-sub){order:2}
+  html body #pt .jf2 .jf-classe{display:none!important}
+  /* texto do menu de baixo legível e alvo de toque inteiro */
+  .pt-bnav a,.pt-bnav button{font-size:12px!important;min-height:56px!important}
+}
+.gv-som{display:none}
+@media (max-width:900px){
+  .gv-som{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  html body .gv-som button{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 12px;border:0;border-radius:16px;background:#7A54EA;color:#fff;text-align:left;font-family:"Space Grotesk",sans-serif;cursor:pointer}
+  html body .gv-som button[data-gvmus]{background:rgba(135,98,243,.14);color:inherit}
+  .gv-som img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#120D22}.gv-som svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .gv-som b{display:block;font-size:14.5px;font-weight:600;line-height:1.2}.gv-som small{display:block;font-size:12.5px;line-height:1.3;opacity:.86}
+}
+@media (prefers-reduced-motion:reduce){.cz-lg.anda,.jp-eu.anda{transition:none}.cz-po i,.jp-eu img{animation:none}.jp-seg,.jp-pain.on.folha{animation:none!important}}
+/* 28/12: dentro da fase, no app instalado, a música cobria o topo e o tripulante cobria o botão de avançar */
+@media (max-width:760px){
+  html.app:not(.ax-deitado) body.cena .mus{right:10px!important;top:calc(9px + env(safe-area-inset-top))!important}
+  html body.cena:not(:has(.ly)) .cn-ft{margin-right:60px!important}
+  .cn-hud{top:env(safe-area-inset-top)}
+}
+html body.cena.cena-aula:has(.j-trip) .cn-pe{padding-right:66px!important}
+html body.cena.cena-aula:not(:has(.ly)) .cn-pe{padding-left:12px!important}
+/* 28/12: aparelho deitado: mapa na largura toda e doca numa linha só */
+@media (orientation:landscape) and (max-height:540px){
+  html[class] body #pt#pt>.jp{width:100%!important;max-width:none!important;zoom:1!important}
+  html[class] body[data-pg=jornada] #conteudo#conteudo:has(.jp-tela),html[class] body[data-pg=jornada] #pt#pt:has(.jp-tela){padding-top:0!important;padding-bottom:0!important}
+  html body #pt .jp-hud{padding:8px 16px 22px!important;min-height:0!important}
+  html body #pt .jp-doca{flex-direction:row;align-items:center;gap:16px;padding:8px 16px;margin-top:-14px;border-radius:18px 18px 0 0}
+  html body #pt .jp-doca .jd-a{flex:1 1 auto;width:auto;min-width:0;grid-template-columns:52px minmax(0,1fr) 28px}
+  html body #pt .jp-doca .jd-im{width:52px;height:52px;border-radius:12px}
+  html body #pt .jp-doca .jd-go{flex:0 0 220px;min-height:48px;font-size:17px}
+  html body #pt .jp-doca .jp-bar{display:none}
+  html body #pt .jp-no .jp-md{width:42px;height:42px}
+}
+/* na aula aberta dentro da fase, no celular, fica um avatar só (o da ajuda) */
+@media (max-width:760px){html body.cena.cena-aula:has(.ly) .j-trip{display:none!important}html body.cena.cena-aula:has(.ly) .cn-pe{padding-right:12px!important}}
+/* 28/12: no celular o mapa da fase é a tela inteira, sem rodapé embaixo */
+@media (max-width:860px),(orientation:landscape) and (max-height:540px){
+  html body[data-pg=jornada]:has(.jp-tela) :is(.pt-rod,.rodape,footer){display:none!important}
+}
+@media (max-width:860px),(orientation:landscape) and (max-height:540px){
+  html body[data-pg=jornada] #pt .jp:has(>.jp-tela)>:not(.jp-tela){display:none!important}
+  html body[data-pg=jornada]:has(.jp-tela){padding-bottom:0!important}
+  html body[data-pg=jornada] #conteudo#conteudo:has(.jp-tela),html body[data-pg=jornada] #pt#pt:has(.jp-tela),html body[data-pg=jornada]:has(.jp-tela) :is(.pt-app2,.pt-main,.pt-grid){padding-bottom:0!important;margin-bottom:0!important;min-height:0!important}
+}
+@media (max-width:860px),(orientation:landscape) and (max-height:540px){
+  html body[data-pg=jornada]:has(.jp-tela) .pt-nota{display:none!important}
+  a.jd-go{text-decoration:none!important;color:#fff!important}
+}
+@media (max-width:760px){html body:has(.ly) .j-trip{display:none!important}}

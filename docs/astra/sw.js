@@ -1,7 +1,7 @@
 /* Astra Academy · service worker do aplicativo (23/12/2026)
    Páginas e dados: rede primeiro, cópia guardada se estiver sem internet.
    Arquivos com ?v= e imagens: cópia guardada primeiro, atualizada em segundo plano. */
-var V = "astra-app-v1", FIXO = V + "-fixo", PAG = V + "-pag";
+var V = "astra-app-v2", FIXO = V + "-fixo", PAG = V + "-pag";
 self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("astra-app-") === 0 && k.indexOf(V) !== 0; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));

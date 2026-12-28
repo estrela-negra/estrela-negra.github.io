@@ -39,7 +39,7 @@
     var e = D.fullscreenElement || D.webkitFullscreenElement;
     if (e) { (D.exitFullscreen || D.webkitExitFullscreen).call(D); return; }
     var f = H.requestFullscreen || H.webkitRequestFullscreen; if (!f) return aviso("Este navegador não abre em tela cheia. Instale o aplicativo para jogar sem as barras.");
-    Promise.resolve(f.call(H)).then(function () { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {}); } catch (e) {} }).catch(function () {});
+    Promise.resolve(f.call(H)).then(function () {  }).catch(function () {});
   }
 
   /* ---------- trilho lateral e menu (celular deitado) ---------- */
@@ -86,22 +86,24 @@
   function convite() {
     if (APP || !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
     try { if (localStorage.getItem("pt_app_inst") || Date.now() - (+localStorage.getItem("pt_app_conv") || 0) < 7 * 864e5) return; } catch (e) { return; }
-    var c = el("div", "ax-conv", '<img alt="" src="' + R + 'marca/app-192.png"><span><b>Astra no celular</b><small>Instale o aplicativo e jogue deitado, em tela cheia.</small></span><button type="button" data-a="inst">Instalar</button><button type="button" data-a="x" aria-label="Agora não">' + svg("x") + "</button>");
+    var c = el("div", "ax-conv", '<img alt="" src="' + R + 'marca/app-192.png"><span><b>Astra no celular</b><small>Instale o aplicativo e jogue em tela cheia.</small></span><button type="button" data-a="inst">Instalar</button><button type="button" data-a="x" aria-label="Agora não">' + svg("x") + "</button>");
     B.appendChild(c); setTimeout(function () { c.classList.add("on"); }, 60);
     c.onclick = function (e) { var b = e.target.closest("[data-a]"); if (!b) return; try { localStorage.setItem("pt_app_conv", String(Date.now())); } catch (x) {} if (b.getAttribute("data-a") === "inst") instalar(); c.remove(); };
   }
   setTimeout(convite, 9000);
 
-  /* ---------- no aplicativo em pé: sugestão de girar ---------- */
-  if (APP && window.matchMedia) {
-    var mqP = matchMedia("(orientation:portrait) and (max-width:600px)");
-    var gira = function () {
-      var g = D.querySelector(".ax-gira");
-      if (mqP.matches && !sessionStorage.getItem("pt_gira")) { if (!g) { g = B.appendChild(el("button", "ax-gira", '<i></i><span>Gire o celular para jogar deitado</span>')); g.type = "button"; g.onclick = function () { sessionStorage.setItem("pt_gira", "1"); g.remove(); }; setTimeout(function () { if (g.parentNode) g.onclick(); }, 6000); } }
-      else if (g) g.remove();
-    };
-    gira(); (mqP.addEventListener ? mqP.addEventListener("change", gira) : mqP.addListener(gira));
+  /* ---------- 28/12 (V74): o aplicativo não obriga mais a deitar o celular ----------
+     quem instalou antes tem a trava antiga guardada no aparelho; aqui ela é solta na hora, sem reinstalar */
+  if (APP) try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("any").catch(function () {}); } catch (e) {}
+  /* Lyra e música saem de cima da tela no celular e viram dois botões dentro do menu "Mais" */
+  function somAjuda() {
+    var gv = D.querySelector(".pt-gaveta-in"), cab = gv && gv.querySelector(".pt-gaveta-cab"); if (!cab || gv.querySelector(".gv-som")) return;
+    var d = el("div", "gv-som"); cab.insertAdjacentElement("afterend", d);
+    d.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; if (b.hasAttribute("data-gvly")) { var g = D.getElementById("pt-gaveta"), l = D.querySelector(".ly"); if (g) g.hidden = true; B.classList.remove("sem-rolar"); if (l) l.click(); } else { var m = D.querySelector(".mus-b"); if (m) m.click(); setTimeout(pinta, 250); } };
+    function pinta() { var m = D.querySelector(".mus"), on = m && m.classList.contains("mus-on"); d.innerHTML = (D.querySelector(".ly") ? '<button type="button" data-gvly><img alt="" src="' + R + 'personagens/lyra_r.webp"><span><b>Perguntar à Lyra</b><small>Ela explica esta página</small></span></button>' : "") + (m ? '<button type="button" data-gvmus aria-pressed="' + !!on + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12M9 18a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zM20 16a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/></svg><span><b>Música</b><small>' + (on ? "Ligada" : "Desligada") + "</small></span></button>" : ""); }
+    pinta(); new MutationObserver(function () { if (!D.getElementById("pt-gaveta").hidden) pinta(); }).observe(D.getElementById("pt-gaveta"), { attributes: true, attributeFilter: ["hidden"] });
   }
+  (function t(n) { somAjuda(); if (n < 12 && !D.querySelector(".gv-som")) setTimeout(function () { t(n + 1); }, 500); })(0);
   /* ---------- atalho de volta à fase do Modo História (Arcade, Revisar, Simulados, aulas) ---------- */
   function metaV(m) {
     try { var k = null, i, n = 0, x; for (i = 0; i < localStorage.length; i++) { x = localStorage.key(i); if (/^pt_(?!jogo_|arc|jor|app|modo|tema|snap|camp)/.test(x) && localStorage.getItem(x).indexOf('"resp"') >= 0) { k = x; break; } }

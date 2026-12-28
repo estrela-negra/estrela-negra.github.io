@@ -1380,21 +1380,23 @@
     k.fez = 1; try { sessionStorage.setItem("pt_camp", JSON.stringify(k)); } catch (e) {}
     setTimeout(function () { campFesta(k); }, 1100);
   }
+  document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("[data-segue]")) try { sessionStorage.setItem("pt_segue", "1"); } catch (e) {} }, true);
   window.PT_FASE_FESTA = function (k) { campFesta(k); };
   function campFesta(k) {
     if (document.querySelector(".fv")) return;
-    var ov = document.createElement("div"), SEG = 7, tm = null, ray = ""; for (var r = 0; r < 12; r++) ray += '<i style="--a:' + r * 30 + "deg;--d:" + (r % 3) * 60 + 'ms"></i>';
+    var ov = document.createElement("div"), SEG = k.px ? 5 : 7, tm = null, ray = ""; for (var r = 0; r < 12; r++) ray += '<i style="--a:' + r * 30 + "deg;--d:" + (r % 3) * 60 + 'ms"></i>';
     ov.className = "fv"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Fase concluída"); ov.style.setProperty("--c", k.cor || "#8762F3");
     ov.innerHTML = '<div class="fv-in"><div class="fv-selo" aria-hidden="true"><span class="fv-an"></span><span class="fv-an b"></span><span class="fv-ra">' + ray + '</span><span class="fv-di"><svg viewBox="0 0 48 48"><path d="M12 25l8.5 8.5L36 16"/></svg></span></div>'
       + '<p class="fv-k">Modo História · ' + esc(k.pl) + " · fase " + k.k + " de " + k.n + '</p><h2 class="fv-t">Fase concluída</h2><p class="fv-n">' + esc(k.fase) + "</p>"
       + '<p class="fv-es" aria-hidden="true"><i>★</i><i>★</i><i>★</i></p>'
-      + '<p class="fv-rc"><i></i>' + (k.prem ? k.prem + " esperando você no mapa" : "Sua recompensa espera no mapa") + "</p>"
-      + '<a class="fv-bt" href="' + esc(k.url) + '"><span>Voltar ao mapa</span><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg><i style="animation-duration:' + SEG + 's"></i></a><button class="fv-fi" type="button">Ficar nesta aula</button></div>';
+      + '<p class="fv-rc"><i></i>' + (k.prem ? k.prem + "" : "Sua recompensa está chegando") + "</p>"
+      + '<a class="fv-bt" data-segue href="' + esc(k.url) + '"><span>' + (k.px ? "<small>Continuar a história</small>Próxima: " + esc(k.px) : "Continuar a história") + "</span>" + '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg><i style="animation-duration:' + SEG + 's"></i></a><button class="fv-fi" type="button">Ficar nesta aula</button></div>';
     document.body.appendChild(ov); document.documentElement.classList.add("jn-on");
     function fecha() { clearTimeout(tm); document.removeEventListener("keydown", tec); document.documentElement.classList.remove("jn-on"); ov.classList.add("sai"); setTimeout(function () { ov.remove(); }, 300); }
-    function tec(ev) { if (ev.key === "Escape") fecha(); else if (ev.key === "Enter") location.href = k.url; }
+    function tec(ev) { if (ev.key === "Escape") fecha(); else if (ev.key === "Enter") segue(); }
+    function segue() { try { sessionStorage.setItem("pt_segue", "1"); } catch (e) {} location.href = k.url; }
     ov.querySelector(".fv-fi").onclick = fecha; document.addEventListener("keydown", tec);
-    tm = setTimeout(function () { location.href = k.url; }, SEG * 1000);
+    tm = setTimeout(segue, SEG * 1000);
     try { ov.querySelector(".fv-bt").focus({ preventScroll: true }); } catch (e) {}
   }
   // 24/12: a fase acontece dentro do mapa. Quem vem do Modo História não cai mais numa página em branco: o cenário do planeta fica no fundo
@@ -1485,7 +1487,7 @@
       else if (!fz && !segue && nx) ac = bt('data-passo="' + (i + 1) + '"', "Deixar para depois", nx[1], "lin");
     }
     if (!ac && fim && ((px = cenaProx()))) { if (!nx || (o && o.k === "exercicios")) ac = bt('href="' + px.h + '"', px.k, esc(C[AC].aulas[px.i - 1][0])); }
-    if (!ac && fim && !px && (!nx || (o && o.k === "exercicios")) && campEst(CENA).ok) ac = bt('href="' + esc(CENA.url) + '"', "Fase concluída", "Voltar ao mapa", "ouro");
+    if (!ac && fim && !px && (!nx || (o && o.k === "exercicios")) && campEst(CENA).ok) ac = bt('href="' + esc(CENA.url) + '" data-segue', "Fase concluída", CENA.px ? "Próxima: " + esc(CENA.px) : "Continuar a história", "ouro");
     if (!ac && !nx && fim && pede.length) { var ie = -1; AU_L.forEach(function (x, j) { if (x[0] === "exercicios") ie = j; }); if (ie >= 0) ac = bt('data-passo="' + ie + '"', "Falta para a fase", pl(pede.length, "exercício")); }
     if (!ac) ac = nx ? bt('data-passo="' + (i + 1) + '"', "Próximo", nx[1]) : fim ? bt('href="' + esc(CENA.url) + '"', "Aula concluída", "Voltar ao mapa") : bt("data-concluir", "Terminei esta aula", "Concluir · +" + LUZ_AULA + " de luz");
     var h = volta + extra + ac; if (pe._h !== h) { pe._h = h; pe.innerHTML = h; }
