@@ -180,7 +180,7 @@ def pagina_astra():
              '<p class="as-lead">Boa parte da física que se estuda na escola e na faculdade é escrita em matemática. Fazia pouco sentido separar as duas, então a gente não separou.</p></header><div class="as-duo">'
              + duo("mat", "iris", "Matemática", "Das frações ao cálculo", "Quem recebe você é a Íris, geômetra do observatório. Antes de pedir que use uma fórmula, ela faz questão de mostrar de onde a fórmula veio.",
                    ["Frações", "Equações", "Funções", "Geometria", "Trigonometria", "Cálculo"], "matematica")
-             + duo("fis", "aurora", "E também física", "Do movimento à física moderna", "A Aurora, engenheira de campos, prefere ver a conta funcionando. Por isso leva você ao laboratório virtual sempre que pode.",
+             + duo("fis", "lyra", "E também física", "Do movimento à física moderna", "A Lyra, astrônoma da torre norte, prefere ver a conta funcionando. Por isso leva você ao laboratório virtual sempre que pode.",
                    ["Mecânica", "Energia", "Óptica", "Eletricidade"], "fisica")
              + '</div></div></section>')
     # 1c. para quem decide (21/12, Bruno: "atrativa para pais, professores e diretores de escola"); os recursos de escola são os do plano Escolas da própria plataforma (pt.js)
@@ -398,7 +398,7 @@ AX_CSS = """
 .as-duo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
 .as-duo-n{gap:30px;margin-top:auto!important;padding-top:28px!important}.as-duo-n b{display:block;font-size:34px;font-weight:500;letter-spacing:-.03em;line-height:1;color:#fff}.as-duo-n span{display:block;margin-top:6px;font-size:13px;color:#E2DAFF}
 .as-duo-c{gap:6px;margin-top:22px!important}.as-duo-c li{padding:6px 12px;border-radius:999px;background:rgba(18,16,25,.28);font-size:13px;color:#fff}.as-duo-fis .as-duo-c li{background:rgba(185,162,255,.16)}
-.as-duo img{position:absolute;z-index:1;right:-28px;bottom:0;height:556px;width:auto;max-width:none;filter:drop-shadow(0 10px 14px rgba(10,6,30,.3))}
+.as-duo img{position:absolute;z-index:1;right:-28px;bottom:0;height:556px;width:auto;max-width:none;filter:none}
 @media(max-width:1140px){.as-duo{grid-template-columns:minmax(0,1fr);gap:76px}.as-duo img{right:3%}}
 @media(max-width:600px){.as-duo{gap:20px}.as-duo-s .as-cab{margin-bottom:32px}.as-duo-p{flex-direction:column;min-height:0;overflow:hidden}.as-duo-t{width:auto;padding:28px 22px 0}.as-duo img{position:relative;right:auto;align-self:center;height:auto;width:78%;margin:18px 0 -52%}.as-duo-n{padding-top:22px!important}}
 /* públicos */
