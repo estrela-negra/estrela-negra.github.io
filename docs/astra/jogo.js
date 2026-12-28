@@ -535,7 +535,7 @@
   function atualizaAv() { var p = eu(); if (!p) return; [].forEach.call(document.querySelectorAll(".jm, .jf, .jf2, .jb"), function (e) { e.remove(); }); montaTudo(); }
 
   function diaria() {
-    if (PG !== "inicio" && window.matchMedia && matchMedia("(max-width:760px),(max-height:540px)").matches) return;
+    if (PG !== "inicio") return;
     var j = J(), d = j.dia || {}, h = dstr(new Date()), on = new Date(); on.setDate(on.getDate() - 1);
     if (d.last === h || document.querySelector(".j-diaria, .j-sel, .j-faixa, .j-sinal")) return;
     var seq = d.last === dstr(on) ? (d.seq % 7) + 1 : 1, p = eu(), quebrou = d.last && d.last !== dstr(on) && d.seq && qtd("ampulheta") > 0;
@@ -798,6 +798,17 @@
     sinal: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><path d="M12 2v5M12 17v5M5 5l3 3M16 16l3 3"/><circle cx="12" cy="12" r="7" stroke-dasharray="2 3"/></svg>',
     cad: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
   };
+  // 28/12 (V75): Jogar = cartão da fase em que o aluno está (cenário do lugar, nome, caminho do planeta) e um botão que já leva para ela
+  function jogarCard() {
+    var x = null; try { x = JSON.parse(localStorage.getItem("pt_jor_prox") || "null"); } catch (e) {}
+    var novo = !x || !x.id; if (novo) x = { id: "abaco", pl: "Ábaco", f: "Torre do Ábaco", i: 0, n: 7, x: 53.1, y: 85.4, v: [] };
+    var s = 2.4, pos = function (v) { return Math.max(0, Math.min(100, (v / 100 * s - .5) / (s - 1) * 100)).toFixed(1) + "%"; }, pt = "";
+    for (var k = 0; k < x.n; k++) pt += '<i class="' + (x.v && x.v[k] ? "ok" : k === x.i && x.f ? "at" : "") + '"></i>';
+    return '<a class="jplay" href="' + R + "jornada/" + (novo ? "" : x.f ? "#" + x.id : "#c" + (x.cap || 1)) + '"' + (novo || !x.f ? "" : " data-segue") + ">"
+      + '<span class="jy-im" style="background-image:url(' + IMG + "jornada/cena-" + x.id + ".webp);background-size:" + s * 100 + "% auto;background-position:" + pos(x.x) + " " + pos(x.y - 8) + '"></span>'
+      + '<span class="jy-tx"><small>' + esc(x.pl) + (x.f ? " · fase " + (x.i + 1) + " de " + x.n : " · planeta restaurado") + "</small><b>" + esc(x.f || "História completa") + '</b><span class="jy-pt" aria-hidden="true">' + pt + "</span></span>"
+      + '<span class="jy-bt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.3c0-.9 1-1.5 1.8-1l9.6 6.7c.7.5.7 1.500 0 2L10 19.700c-.8.5-1.800 0-1.800-1z"/></svg>' + (x.f ? "Jogar" : "Rever") + "</span></a>";
+  }
   function painel(p) {
     var lv = nivel(D.luz), tt = teto(lv), xp = D.luz % 100;
     var st = [["Luz", fmt(D.luz)], ["Noites seguidas", D.noites], ["Fótons", fmt(poeira())]];
@@ -809,8 +820,8 @@
       + '<div class="jf2-lv"><span class="jf2-nv"><small>Nível</small><b>' + lv + '</b><small class="jf2-md">' + mdNome(lv) + '</small></span><div><p><b>' + esc(tituloEq(lv)) + "</b><span>" + xp + '/100 de luz</span></p><div class="j-bar"><i style="width:' + xp + '%"></i></div>'
       + (prox ? '<small class="jf2-prox">No nível ' + prox.lv + ": " + esc(prox.t + " · " + prox.s) + "</small>" : "") + "</div></div>"
       + '<dl class="jf2-st">' + st.map(function (s) { return "<div><dt>" + s[0] + "</dt><dd>" + s[1] + "</dd></div>"; }).join("") + "</dl>"
-      + '<a class="jf-jogar" href="' + R + 'jornada/"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i><span><small>Modo História<u> · O Arredondamento Universal</u></small><b>Jogar</b></span><em aria-hidden="true">▸</em></a>'
-      + '<nav class="jf2-ac ac13"><button data-jmis>' + mini("m-acerto") + 'Missões</button><button data-jloja>' + mini("bau") + 'Loja</button><button data-jsinal>' + mini("pulsar") + 'Sinal</button><a href="' + R + 'plano/">' + mini("r-titulo") + 'Passe</a><a href="' + R + 'conquistas/">' + mini("t-semana") + 'Conquistas</a><a href="' + R + 'ranking/">' + mini("t-nivel") + 'Ranking</a><button data-jinv>' + mini("inventario") + "Inventário</button></nav>"
+      + jogarCard()
+      + '<nav class="jf2-ac ac13"><button data-jmis>' + mini("m-acerto") + 'Missões</button><button data-jloja>' + mini("bau") + 'Loja</button><button data-jsinal>' + mini("pulsar") + 'Sinal</button><a href="' + R + 'plano/">' + mini("r-titulo") + 'Passe</a><a href="' + R + 'conquistas/">' + mini("t-semana") + 'Conquistas</a><a href="' + R + 'ranking/">' + mini("t-nivel") + 'Ranking</a><button data-jinv>' + mini("inventario") + 'Inventário</button><a href="' + R + 'arcade/">' + mini("t-pega") + "Arcade</a></nav>"
       + "</div></section>";
   }
 

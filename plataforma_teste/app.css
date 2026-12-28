@@ -809,3 +809,86 @@ html body.cena.cena-aula:not(:has(.ly)) .cn-pe{padding-left:12px!important}
   a.jd-go{text-decoration:none!important;color:#fff!important}
 }
 @media (max-width:760px){html body:has(.ly) .j-trip{display:none!important}}
+
+/* ================= 28/12 (V75): botão Jogar e refino do layout ================= */
+/* 1. Jogar: a fase atual em um cartão */
+html body .jplay{position:relative;display:flex;flex-direction:column;flex:none;margin:0;padding:0 14px 14px;border-radius:24px;overflow:hidden;background:#1B1726;color:#fff!important;text-decoration:none!important;font-family:"Space Grotesk",sans-serif;box-shadow:0 22px 40px -26px rgba(30,14,80,.7);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.jy-im{position:relative;display:block;margin:0 -14px;aspect-ratio:16/9;background-color:#14121A;background-repeat:no-repeat;transition:scale .6s cubic-bezier(.2,.8,.2,1);transform-origin:50% 40%}
+.jy-tx{position:relative;display:grid;gap:4px;margin:-92px -14px 0;padding:44px 18px 16px;background:linear-gradient(180deg,rgba(27,23,38,0),rgba(27,23,38,.86) 46%,#1B1726 88%)}
+html body #pt .jy-tx small{font:500 14px/1.3 "Space Grotesk",sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#DCCFFF!important}
+html body #pt .jy-tx b{font-size:25px;font-weight:600;line-height:1.12;letter-spacing:-.01em;color:#fff}
+.jy-pt{display:flex;gap:5px;margin-top:8px}.jy-pt i{flex:1;max-width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.2)}.jy-pt i.ok{background:#E6C27A}.jy-pt i.at{background:#fff}
+.jy-bt{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:0 20px 4px;border-radius:18px;background:#7A54EA;color:#fff;font-size:22px;font-weight:600;letter-spacing:-.005em;box-shadow:inset 0 -5px 0 #5636B8;transition:background .2s,box-shadow .12s,padding .12s}
+.jy-bt svg{width:24px;height:24px;fill:currentColor}
+.jplay:hover .jy-bt{background:#8762F3}.jplay:hover .jy-im{scale:1.04}
+.jplay:active .jy-bt{box-shadow:inset 0 -1px 0 #5636B8;padding:3px 20px 0}
+.jplay:focus-visible{outline:3px solid #8762F3!important;outline-offset:3px}
+/* a mesma tecla em todo lugar que faz jogar */
+html body #pt .jd-go:not(.lin),html body #pt .jp-cta{border-radius:18px!important;background:#7A54EA!important;box-shadow:inset 0 -5px 0 #5636B8!important}
+html body #pt .jd-go:not(.lin){min-height:60px;padding-bottom:4px;font-size:20px}
+html body #pt :is(.jd-go:not(.lin),.jp-cta):hover{background:#8762F3!important}
+html body #pt :is(.jd-go:not(.lin),.jp-cta):active{box-shadow:inset 0 -1px 0 #5636B8!important;transform:translateY(2px)}
+
+/* 2. Início: a figura e o painel na mesma altura, o Jogar em primeiro */
+html body #pt .jf2-pan{display:flex;flex-direction:column;gap:16px}
+html body #pt .jf2-pan>*{order:3}html body #pt .jf2-pan>.jplay{order:1}html body #pt .jf2-pan>:is(.jf2-tag,h3,.jf2-sub){order:2}
+@media (min-width:901px){
+  html body.jogo #pt .jf2 .jf-palco{min-height:0!important;height:auto!important}
+  html body.jogo #pt .jf2 .jf-fig{height:clamp(560px,84vh,700px)!important;margin-bottom:0!important}
+  html body #pt .jf2-pan{position:relative;padding:22px 24px 24px!important;gap:12px}
+  html body #pt .jf2-pan .jf2-tag{margin:8px 0 0!important}html body #pt .jf2-pan h3{margin:-4px 0 0!important;font-size:34px!important}html body #pt .jf2-pan .jf2-sub{margin:-6px 0 0!important}
+  html body #pt .jf2-pan .jf2-st{margin:0!important}html body #pt .jf2-pan .jf2-st dd{font-size:24px!important}
+  html body #pt .jy-im{aspect-ratio:21/9}
+  html body #pt .jf2-pan .jf2-vz{order:2!important;position:relative;right:auto;align-self:flex-end;margin:-62px 0 14px!important}
+  html body #pt .jf2-pan .jf2-st{display:flex!important;gap:22px!important;padding:0!important;border:0!important}
+  html body #pt .jf2-pan .jf2-st>div{display:flex;flex-direction:row-reverse;align-items:baseline;gap:6px;padding:0!important;border:0!important}
+  html body #pt .jf2-pan .jf2-st dd{font-size:19px!important;margin:0!important}
+  html body #pt .jf2-pan .jf2-st dt{font:500 13.5px "Space Grotesk",sans-serif!important;letter-spacing:0!important;text-transform:lowercase!important}
+  html body #pt .jf2-pan .jf2-ac>*{min-height:72px!important}
+  html body .ax-hoje .ax-hj{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))!important}
+}
+/* atalhos: oito, em duas linhas cheias */
+html body #pt .jf2-pan .jf2-ac{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:4px 0 0!important}
+html body #pt .jf2-pan .jf2-ac>*{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:84px;padding:10px 2px!important;border-radius:16px!important;font-size:12.5px!important;line-height:1.15;text-align:center;white-space:nowrap}
+.h2-x:before{display:none!important}
+
+/* 3. Computador: cabeçalho e menu sem nada por cima */
+@media (min-width:1001px){
+  html body .pt-app>.mus.mus{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;flex:none;height:36px!important;padding:0!important;margin:0 4px 0 0!important;scale:1!important;background:rgba(135,98,243,.12)!important;box-shadow:none!important;backdrop-filter:none!important;transform:none!important;opacity:1!important;z-index:5!important}
+  html body.tema-claro .pt-app>.mus .mus-ic i{background:#6B46E5}
+  html body .pt-app>.mus .mus-pop{top:44px!important;bottom:auto!important;right:0!important;left:auto!important}
+  html body .pt-nav{max-height:calc(100vh - 222px)!important}
+}
+@media (min-width:901px){
+  html body.jogo .j-modo{background:transparent!important;box-shadow:none!important;border-color:transparent!important;padding-left:0!important}
+  html body.jogo.tema-claro .j-modo button[aria-pressed=true]{background:rgba(122,84,234,.14)!important;color:#3E2596!important;box-shadow:none!important}html body.jogo.tema-claro .j-modo button[aria-pressed=true] i{color:#6B46E5!important}
+}
+/* busca: um campo só, sem a caixa cinza por dentro */
+html body.jogo .pt-topbar label.busca-g.busca-g input,html body .busca-g input{background:transparent!important;box-shadow:none!important;border:0!important}
+html body.jogo.tema-claro .pt-topbar label.busca-g.busca-g{background:#fff!important;border:1px solid rgba(40,24,100,.12)!important;border-radius:16px!important}
+
+/* 4. Celular: páginas internas começam pelo conteúdo */
+@media (max-width:760px){
+  html body:not([data-pg=aula]):not([data-pg=inicio]) .pt-trilha{display:none!important}
+  html body:has(.cat-ban) .pt-topbar{display:none!important}
+  html body #pt .j-tela,html body .pt-main .j-tela{display:none!important}
+  html body #pt .jf2{border-radius:26px!important}html body #pt .jf2-pan{padding:14px 14px 20px!important}
+  html body #pt .jf2 .jf-palco{height:210px!important}
+}
+/* 5. Aparelho deitado: Jogar numa linha */
+@media (orientation:landscape) and (max-height:540px){
+  html body #pt .jf2-pan{gap:8px!important}
+  html body .jplay{flex-direction:row;align-items:center;gap:12px;padding:10px;min-height:96px;box-sizing:border-box}
+  html body #pt .jy-im{position:absolute;inset:0;margin:0;aspect-ratio:auto}
+  html body .jy-im:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,23,38,.9) 12%,rgba(27,23,38,.1) 78%)}
+  html body .jy-tx{flex:1;margin:0;padding:0 0 0 8px;background:none}html body #pt .jy-tx b{font-size:19px}
+  .jy-bt{flex:0 0 132px;min-height:56px;font-size:19px}
+}
+/* catálogo no celular: sem o "Como funciona" no topo e com o total legível */
+@media (max-width:760px){html body #pt .cat-ban .cb-cont:has(>.vk){display:none!important}}
+html body #pt .cat-ban :is(em,sup,sub){color:rgba(241,238,233,.62)}
+/* aparelho deitado: imagem do lugar inteira atrás do cartão */
+@media (orientation:landscape) and (max-height:540px){html body #pt .jy-im{background-size:cover!important;background-position:50% 62%!important}html body .ax-hoje .ax-hj{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html body.jogo #pt .cat-ban .dl-ban-p b small{color:rgba(241,238,233,.7)!important;-webkit-text-fill-color:rgba(241,238,233,.7)!important;opacity:1!important}
+@media (max-width:760px){html body #pt .cat-ban+*{margin-top:20px!important}}
+@media (max-width:760px){html body #pt#pt .cat2>.cat-ban{margin-bottom:0!important}html body #pt#pt .cat2>.cat-ban+*{margin-top:0!important;padding-top:34px!important;transform:none!important}}

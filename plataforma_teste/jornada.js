@@ -746,7 +746,7 @@
     L.some(function (P) { return P.cont.some(function (c, i) { if (prog(c).ok) return false; r = { P: P, i: i }; return true; }); });
     return r;
   }
-  function guardaProx() { try { var r = retoma(), P = r ? r.P : PLANETAS[0], ok = 0, n = 0; plsDe(P.cap || 1).forEach(function (q) { var g = planProg(q); ok += g.ok; n += g.n; }); localStorage.setItem("pt_jor_prox", JSON.stringify({ t: r ? P.n + " · " + P.cont[r.i].n : "Rever os planetas", cap: P.cap || 1, h: "", ok: ok, tot: n })); } catch (e) {} }
+  function guardaProx() { try { var r = retoma(), P = r ? r.P : PLANETAS[0], ok = 0, n = 0; plsDe(P.cap || 1).forEach(function (q) { var g = planProg(q); ok += g.ok; n += g.n; }); localStorage.setItem("pt_jor_prox", JSON.stringify({ t: r ? P.n + " · " + P.cont[r.i].n : "Rever os planetas", cap: P.cap || 1, h: "", ok: ok, tot: n, id: P.id, pl: P.n, cor: P.cor, f: r ? P.cont[r.i].n : "", i: r ? r.i : 0, n: P.cont.length, x: r ? P.cont[r.i].x : 50, y: r ? P.cont[r.i].y : 50, v: r ? P.cont.map(function (c) { return prog(c).ok ? 1 : 0; }) : [] })); } catch (e) {} }
   function rota(main, ini) {
     guardaProx();
     if (ini && !location.hash && est().prologo) { var rt = retoma(); if (rt) { history.replaceState(null, "", "#" + rt.P.id + "/" + (rt.i + 1)); } }
