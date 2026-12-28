@@ -787,7 +787,7 @@
   function monta(mat, o) {
     var L = [], q = function (s) { return mat.querySelector(s); }, qa = function (s) { return [].slice.call(mat.querySelectorAll(s)); }, inn = q(".sb-in"), at = null;
     function ad(k, t, h, k2) { L.push('<article class="sl sl-' + k + (k2 ? " " + k2 : "") + '"><div class="sl-in">' + (t ? "<h3>" + t + "</h3>" : "") + '<div class="sl-c">' + h + "</div></div></article>"); }
-    ad("capa", "", '<p class="sl-k">' + esc(o.area) + " · " + esc(o.ano) + "</p><h2>" + esc(o.t) + "</h2><p>" + (inn ? q(".sb-fr").innerHTML : (q(".intro") || { innerHTML: "" }).innerHTML) + "</p>");
+    ad("capa", "", '<p class="sl-k">' + esc(o.area) + " · " + esc(o.ano) + "</p><h2>" + esc(o.t) + "</h2><p>" + (inn ? q(".sb-fr").innerHTML : (q(".intro") || { innerHTML: "" }).innerHTML) + "</p>" + ((document.querySelector(".aula-cab .mv") || {}).outerHTML || "").replace(/^(.+)$/, '<span class="sl-art">$1</span>'));
     if (inn) { ad("gan", "Para que serve", "<p>" + q(".sb-ga").innerHTML + "</p>"); ad("pal", "Palavras novas", "<dl>" + inn.querySelector("dl").innerHTML + "</dl>"); }
     [].slice.call(mat.children).forEach(function (el) {
       if (el.matches("h2[id]")) { at = el.innerHTML; el._sl = 0; return; }
