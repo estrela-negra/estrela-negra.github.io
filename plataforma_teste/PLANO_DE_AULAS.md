@@ -1,4 +1,4 @@
-# Plano de aulas · Monitoria Exatas do Estrela Negra (versão de teste)
+# Plano de aulas · Astra Academy · Estrela Negra (versão de teste)
 
 Gerado por `site/novas_i.py` a partir de `site/plataforma_teste/cursos.py` (onde ficam os textos). Do básico ao fim da graduação.
 A marcação (ex.: FIS-M1-A01) é o nome a dar ao arquivo do vídeo gravado com o professor. Para publicar o vídeo, preencha `video` da aula em `cursos.py`.
@@ -7,16 +7,16 @@ A marcação (ex.: FIS-M1-A01) é o nome a dar ao arquivo do vídeo gravado com 
 
 Monitoria de física do básico ao fim da graduação: mecânica, ondas, termodinâmica, eletromagnetismo, física moderna, mecânica analítica, quântica e estatística.
 
-### Disciplina 1 · Fundamentos de física (Pré-universitário)
+### Disciplina 1 · Fundamentos de física (Revisão do Médio)
 
-- **FIS-M1-A01** · Medidas, unidades e análise dimensional · 22 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulo 1 (Medição); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulo 1.
-- **FIS-M1-A02** · Vetores · 22 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulo 3 (Vetores); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulo 3 (Movimento bidimensional, seções de vetores).
-- **FIS-M1-A03** · Cinemática · 25 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 2 e 4 (movimento em uma dimensão e em duas e três dimensões); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 2 e 3.
-- **FIS-M1-A04** · Leis de Newton · 28 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 5 e 6 (Força e movimento); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 4 e 5.
-- **FIS-M1-A05** · Trabalho e energia · 26 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 7 e 8 (Energia cinética e trabalho; Energia potencial e conservação da energia); Moysés Nussenzveig, Curso de Física Básica, vol. 1, capítulos 6 e 7.
-- **FIS-M1-A06** · Hidrostática: pressão, Stevin, Pascal e Arquimedes · 25 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 2, capítulo 14 (Fluidos); Moysés Nussenzveig, Curso de Física Básica, vol. 2, capítulo 1 (Hidrostática).
-- **FIS-M1-A07** · Termologia e calorimetria: escalas, calor e dilatação · 26 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 2, capítulo 18 (Temperatura, calor e a primeira lei da termodinâmica); Moysés Nussenzveig, Curso de Física Básica, vol. 2, capítulos 7 (Temperatura) e 8 (Calor e primeira lei).
-- **FIS-M1-A08** · Eletricidade básica: carga, corrente, lei de Ohm e circuitos · 28 min · leitura: Halliday, Resnick e Walker, Fundamentos de Física, vol. 3, capítulos 21 (A lei de Coulomb), 26 (Corrente e resistência) e 27 (Circuitos); Moysés Nussenzveig, Curso de Física Básica, vol. 3, capítulos 2 (A lei de Coulomb) e 6 (Corrente elétrica).
+- **FIS-M1-A01** · Medidas, unidades e análise dimensional · 22 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo de introdução (unidades e ordem de grandeza); para aprofundar, Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulo 1 (Medição).
+- **FIS-M1-A02** · Vetores · 22 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo de vetores; para aprofundar, Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulo 3 (Vetores).
+- **FIS-M1-A03** · Cinemática · 25 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulos de cinemática; para aprofundar, Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 2 e 4.
+- **FIS-M1-A04** · Leis de Newton · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulos de Dinâmica; para aprofundar, Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 5 e 6.
+- **FIS-M1-A05** · Trabalho e energia · 26 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulos de trabalho e energia; para aprofundar, Halliday, Resnick e Walker, Fundamentos de Física, vol. 1, capítulos 7 e 8.
+- **FIS-M1-A06** · Hidrostática: pressão, Stevin, Pascal e Arquimedes · 25 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulos de Hidrostática; para aprofundar, Halliday, Resnick e Walker, Fundamentos de Física, vol. 2, capítulo 14 (Fluidos).
+- **FIS-M1-A07** · Termologia e calorimetria: escalas, calor e dilatação · 26 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulos de Termologia; para aprofundar, Halliday, Resnick e Walker, Fundamentos de Física, vol. 2, capítulo 18.
+- **FIS-M1-A08** · Eletricidade básica: carga, corrente, lei de Ohm e circuitos · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 3, capítulos de Eletrostática e Eletrodinâmica; para aprofundar, Halliday, Resnick e Walker, Fundamentos de Física, vol. 3, capítulos 21, 26 e 27.
 
 ### Disciplina 2 · Mecânica · Física I (1º ano)
 
@@ -128,6 +128,106 @@ Monitoria de física do básico ao fim da graduação: mecânica, ondas, termodi
 - **FIS-M11-A87** · Ensemble canônico e função de partição · 30 min · leitura: Salinas, Introdução à Física Estatística, capítulos sobre o ensemble canônico; Halliday/Resnick/Walker, vol. 2, capítulos de teoria cinética e entropia; Tipler & Llewellyn, Física Moderna, capítulo de física estatística.
 - **FIS-M11-A88** · Estatísticas quânticas · 30 min · leitura: Salinas, Introdução à Física Estatística, capítulos de gases quânticos; Eisberg & Resnick, Física Quântica, capítulos 11 e 12; Griffiths, Mecânica Quântica, capítulo 5 (partículas idênticas e gases quânticos).
 
+### Disciplina 12 · Ciências: primeiros passos na física (8º e 9º ano)
+
+- **FIS-M12-A89** · O que a física estuda: grandezas e unidades · 22 min · leitura: Gaspar, A. Compreendendo a Física, vol. 1, Ática, capítulo introdutório sobre grandezas físicas, unidades e notação científica.
+- **FIS-M12-A90** · Movimento e velocidade · 24 min · leitura: Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 1, Moderna, capítulos sobre introdução à cinemática e movimento uniforme.
+- **FIS-M12-A91** · Forças e as leis de Newton · 26 min · leitura: Hewitt, P. G. Física Conceitual, Bookman, capítulos sobre as leis de Newton do movimento.
+- **FIS-M12-A92** · Energia e suas transformações · 26 min · leitura: Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 1, Moderna, capítulos sobre energia, trabalho e potência; Hewitt, P. G. Física Conceitual, Bookman, capítulo sobre energia.
+- **FIS-M12-A93** · Calor e temperatura · 26 min · leitura: Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 2, Moderna, capítulos sobre termometria, calorimetria e propagação do calor.
+- **FIS-M12-A94** · Luz e som · 26 min · leitura: Hewitt, P. G. Física Conceitual, Bookman, capítulos sobre som e sobre luz; Gaspar, A. Compreendendo a Física, vol. 2, Ática, capítulos sobre ondas, acústica e óptica.
+- **FIS-M12-A95** · Eletricidade e magnetismo no dia a dia · 28 min · leitura: Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 3, Moderna, capítulos sobre corrente elétrica, resistores, potência elétrica e campo magnético.
+
+### Disciplina 13 · Cinemática (1ª série)
+
+- **FIS-M13-A96** · Posição, deslocamento e velocidade média · 18 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulos de introdução à Cinemática e velocidade escalar média.
+- **FIS-M13-A97** · Movimento uniforme · 20 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre movimento uniforme.
+- **FIS-M13-A98** · Movimento uniformemente variado · 22 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre movimento uniformemente variado.
+- **FIS-M13-A99** · Gráficos do movimento · 22 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre gráficos do MU e do MUV.
+- **FIS-M13-A100** · Queda livre e lançamento vertical · 20 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre movimento vertical no vácuo.
+- **FIS-M13-A101** · Lançamento oblíquo e movimento circular · 25 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulos sobre lançamentos e movimento circular uniforme.
+- **FIS-M13-A102** · Vetores e composição de movimentos · 30 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulos de vetores e composição de movimentos.
+- **FIS-M13-A103** · Movimento circular uniforme e transmissão de movimento · 30 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo de movimentos circulares.
+- **FIS-M13-A104** · Movimento relativo, encontro e ultrapassagem · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo de movimento uniforme (encontro e ultrapassagem de móveis).
+
+### Disciplina 14 · Dinâmica: as leis de Newton (1ª série)
+
+- **FIS-M14-A105** · As três leis de Newton · 20 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre os princípios fundamentais da Dinâmica.
+- **FIS-M14-A106** · Peso, normal e tração · 20 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre aplicações das leis de Newton.
+- **FIS-M14-A107** · Atrito · 20 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre forças de atrito.
+- **FIS-M14-A108** · Plano inclinado e polias · 22 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre plano inclinado e polias.
+- **FIS-M14-A109** · Força centrípeta · 22 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre a dinâmica do movimento circular.
+- **FIS-M14-A110** · Gravitação universal · 24 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre gravitação universal.
+- **FIS-M14-A111** · Força elástica e lei de Hooke · 26 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo de Dinâmica sobre força elástica.
+- **FIS-M14-A112** · Leis de Kepler e movimento de satélites · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre gravitação universal (leis de Kepler e satélites).
+- **FIS-M14-A113** · Elevadores, peso aparente e sistemas acelerados · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre aplicações das leis de Newton.
+
+### Disciplina 15 · Energia e quantidade de movimento (1ª série)
+
+- **FIS-M15-A114** · Trabalho de uma força · 26 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre trabalho de uma força.
+- **FIS-M15-A115** · Energia cinética e energia potencial · 26 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre energia e suas formas.
+- **FIS-M15-A116** · Conservação da energia mecânica · 26 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre conservação da energia mecânica.
+- **FIS-M15-A117** · Potência e rendimento · 26 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre potência e rendimento.
+- **FIS-M15-A118** · Impulso e quantidade de movimento · 26 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre impulso e quantidade de movimento.
+- **FIS-M15-A119** · Colisões · 26 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre conservação da quantidade de movimento e choques.
+- **FIS-M15-A120** · Problemas combinados: pêndulo balístico, looping e centro de massa · 30 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulos sobre energia mecânica e sobre quantidade de movimento e choques.
+- **FIS-M15-A121** · Fontes de energia e usinas: transformações e rendimento · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulos sobre energia e sua conservação e sobre potência e rendimento.
+
+### Disciplina 16 · Estática e hidrostática (1ª série)
+
+- **FIS-M16-A122** · Equilíbrio do ponto material · 20 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre equilíbrio do ponto material.
+- **FIS-M16-A123** · Torque e equilíbrio do corpo extenso · 22 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre equilíbrio dos corpos extensos.
+- **FIS-M16-A124** · Densidade e pressão · 18 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo de introdução à hidrostática (densidade e pressão).
+- **FIS-M16-A125** · Teorema de Stevin e pressão atmosférica · 22 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo sobre o teorema de Stevin e a pressão atmosférica.
+- **FIS-M16-A126** · Princípio de Pascal e prensa hidráulica · 18 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo de hidrostática, seção sobre o princípio de Pascal.
+- **FIS-M16-A127** · Empuxo e princípio de Arquimedes · 22 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo de hidrostática, seção sobre o teorema de Arquimedes.
+- **FIS-M16-A128** · Hidrodinâmica: vazão, continuidade e Bernoulli · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 1, capítulo de hidrodinâmica (vazão, continuidade e Bernoulli).
+
+### Disciplina 17 · Termologia (2ª série)
+
+- **FIS-M17-A129** · Temperatura e escalas termométricas · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulo sobre termometria.
+- **FIS-M17-A130** · Dilatação térmica · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulo sobre dilatação térmica de sólidos e líquidos.
+- **FIS-M17-A131** · Calorimetria: calor sensível e calor latente · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulo sobre calorimetria.
+- **FIS-M17-A132** · Trocas de calor e mudanças de fase · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulos sobre calorimetria e mudanças de fase.
+- **FIS-M17-A133** · Estudo dos gases · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulo sobre o estudo dos gases.
+- **FIS-M17-A134** · Termodinâmica: primeira e segunda leis e máquinas térmicas · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulo sobre as leis da termodinâmica.
+- **FIS-M17-A135** · Propagação do calor: condução, convecção e irradiação · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulo de propagação do calor.
+- **FIS-M17-A136** · Diagramas P×V, trabalho de um gás e ciclos · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulo sobre as leis da termodinâmica (trabalho no diagrama e transformações cíclicas).
+
+### Disciplina 18 · Óptica e ondas (2ª série)
+
+- **FIS-M18-A137** · Princípios da óptica geométrica · 18 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulo sobre introdução à óptica geométrica.
+- **FIS-M18-A138** · Reflexão e espelhos · 22 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulos sobre reflexão da luz, espelhos planos e espelhos esféricos.
+- **FIS-M18-A139** · Refração da luz · 22 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulo sobre refração luminosa.
+- **FIS-M18-A140** · Lentes e o olho humano · 24 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulos sobre lentes esféricas delgadas e óptica da visão.
+- **FIS-M18-A141** · Ondas: conceitos e equação fundamental · 20 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulo sobre ondas (conceitos, classificação e equação fundamental).
+- **FIS-M18-A142** · Som e fenômenos ondulatórios · 24 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulos sobre fenômenos ondulatórios e acústica.
+- **FIS-M18-A143** · Movimento harmônico simples: massa-mola e pêndulo · 30 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulo de movimento harmônico simples.
+- **FIS-M18-A144** · Acústica: cordas vibrantes, tubos sonoros e efeito Doppler · 30 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulo sobre acústica (cordas vibrantes, tubos sonoros e efeito Doppler).
+- **FIS-M18-A145** · Interferência, difração e polarização da luz · 30 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 2, capítulos de ondas e de interferência de ondas (difração, polarização e experiência de Young).
+- **FIS-M18-A146** · Ondas eletromagnéticas e o espectro: do rádio aos raios gama · 28 min · leitura: Hewitt, Física Conceitual, capítulo sobre propriedades da luz (ondas eletromagnéticas e espectro eletromagnético).
+
+### Disciplina 19 · Eletricidade e magnetismo (3ª série)
+
+- **FIS-M19-A147** · Carga elétrica e lei de Coulomb · 22 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 3, capítulos sobre eletrização e lei de Coulomb.
+- **FIS-M19-A148** · Campo elétrico e potencial elétrico · 24 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 3, capítulos sobre campo elétrico e potencial elétrico.
+- **FIS-M19-A149** · Corrente, tensão, resistência e lei de Ohm · 22 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 3, capítulos sobre corrente elétrica e resistores (leis de Ohm).
+- **FIS-M19-A150** · Circuitos: associação de resistores e potência elétrica · 25 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 3, capítulos sobre associação de resistores e energia e potência elétrica.
+- **FIS-M19-A151** · Magnetismo e campo magnético · 24 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 3, capítulos sobre campo magnético e força magnética.
+- **FIS-M19-A152** · Indução eletromagnética · 24 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 3, capítulo sobre indução eletromagnética.
+- **FIS-M19-A153** · Geradores, receptores e circuitos com baterias · 30 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 3, capítulos sobre geradores, receptores e leis de Kirchhoff.
+- **FIS-M19-A154** · Capacitores · 30 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 3, capítulo sobre capacitores.
+- **FIS-M19-A155** · Força magnética sobre cargas e fios · 30 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 3, capítulo sobre força magnética.
+- **FIS-M19-A156** · Energia elétrica no dia a dia: consumo, conta de luz e segurança · 28 min · leitura: Ramalho, Ferraro e Soares, Os Fundamentos da Física, vol. 3, capítulo sobre resistores: efeito Joule, energia e potência elétrica.
+
+### Disciplina 20 · Física moderna no Ensino Médio (3ª série)
+
+- **FIS-M20-A157** · Relatividade restrita: tempo e espaço · 25 min · leitura: Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 3, Moderna, capítulo sobre relatividade especial (física moderna).
+- **FIS-M20-A158** · O fóton e o efeito fotoelétrico · 24 min · leitura: Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 3, Moderna, capítulo sobre física quântica (fótons e efeito fotoelétrico).
+- **FIS-M20-A159** · Modelos atômicos e espectros · 24 min · leitura: Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 3, Moderna, capítulo sobre física quântica (modelos atômicos e o átomo de Bohr).
+- **FIS-M20-A160** · Radioatividade e energia nuclear · 25 min · leitura: Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 3, Moderna, capítulo sobre física nuclear (radioatividade, meia-vida, fissão e fusão).
+- **FIS-M20-A161** · Dualidade onda-partícula e o átomo de Bohr · 26 min · leitura: Ramalho Junior, F.; Ferraro, N. G.; Soares, P. A. T. Os Fundamentos da Física, vol. 3, Moderna, capítulo sobre física quântica (dualidade onda-partícula e átomo de Bohr).
+
 **Livros:**
 
 - Fundamentos de Física (vols. 1 a 4), Halliday, Resnick e Walker (LTC). O livro-texto padrão da Física I a IV, com muitos exercícios.
@@ -150,7 +250,7 @@ Monitoria de física do básico ao fim da graduação: mecânica, ondas, termodi
 
 Monitoria de matemática do pré-cálculo ao fim da graduação: cálculo, álgebra linear, equações diferenciais e métodos matemáticos.
 
-### Disciplina 1 · Pré-cálculo (Pré-universitário)
+### Disciplina 1 · Pré-cálculo (Ponte para a faculdade)
 
 - **MAT-M1-A01** · Conjuntos, números reais, inequações e módulo · 26 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 1 (conjuntos, conjuntos numéricos, inequações e função modular); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 1 (números reais).
 - **MAT-M1-A02** · Funções e gráficos · 22 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 1 (conjuntos e funções); Stewart, Cálculo, vol. 1, cap. 1 (funções e modelos).
@@ -161,104 +261,233 @@ Monitoria de matemática do pré-cálculo ao fim da graduação: cálculo, álge
 - **MAT-M1-A07** · Geometria analítica e vetores no plano · 26 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 7 (geometria analítica); Stewart, Cálculo, vol. 2, cap. 12 (vetores) e vol. 1, apêndices B e C (retas e cônicas).
 - **MAT-M1-A08** · Números complexos e polinômios · 28 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 6 (números complexos, polinômios e equações polinomiais); Stewart, Cálculo, vol. 1, apêndice H (números complexos).
 
-### Disciplina 2 · Geometria plana e espacial (Ensino médio)
+### Disciplina 2 · Geometria plana e espacial (2ª série)
 
-- **MAT-M2-A09** · Ângulos, triângulos, Tales e Pitágoras · 25 min · leitura: Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 9 (Geometria Plana), capítulos de ângulos, triângulos, teorema de Tales e triângulos retângulos.
-- **MAT-M2-A10** · Semelhança e trigonometria no triângulo retângulo · 25 min · leitura: Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 9, capítulos de semelhança de triângulos e triângulos retângulos; Iezzi, FME vol. 3, razões trigonométricas no triângulo retângulo.
+- **MAT-M2-A09** · Ângulos, triângulos, Tales e Pitágoras · 25 min · leitura: Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 9 (Geometria Plana), capítulos de ângulos, triângulos, teorema de Tales e triângulos retângulos; Dante, Matemática: Contexto & Aplicações, capítulo de geometria plana.
+- **MAT-M2-A10** · Semelhança e trigonometria no triângulo retângulo · 25 min · leitura: Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 9, capítulos de semelhança de triângulos e triângulos retângulos; Iezzi, FME vol. 3 (Trigonometria), razões trigonométricas no triângulo retângulo.
 - **MAT-M2-A11** · Polígonos, áreas e circunferência · 25 min · leitura: Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 9, capítulos de polígonos, circunferência e círculo, comprimento da circunferência e áreas de superfícies planas.
 - **MAT-M2-A12** · Prismas e cilindros · 25 min · leitura: Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 10 (Geometria Espacial), capítulos de prisma e cilindro, incluindo o princípio de Cavalieri.
 - **MAT-M2-A13** · Pirâmides e cones · 25 min · leitura: Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 10, capítulos de pirâmide, cone e troncos.
 - **MAT-M2-A14** · Esfera e sólidos inscritos · 25 min · leitura: Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 10, capítulos de esfera e de inscrição e circunscrição de sólidos.
 - **MAT-M2-A15** · Geometria analítica: ponto, reta e distâncias · 28 min · leitura: Iezzi, Fundamentos de Matemática Elementar vol. 7 (Geometria Analítica), capítulos de coordenadas cartesianas, equação da reta, teoria angular e distância de ponto a reta.
 - **MAT-M2-A16** · Circunferência e cônicas: elipse, hipérbole e parábola · 30 min · leitura: Iezzi, Fundamentos de Matemática Elementar vol. 7 (Geometria Analítica), capítulos de circunferência, problemas sobre circunferências e cônicas.
+- **MAT-M2-A17** · Geometria de posição e poliedros · 28 min · leitura: Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 10 (Geometria Espacial), capítulos de paralelismo, perpendicularidade e poliedros convexos.
+- **MAT-M2-A18** · Troncos, sólidos de revolução e inscrição de sólidos · 28 min · leitura: Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 10 (Geometria Espacial), capítulos de sólidos semelhantes e troncos, inscrição e circunscrição de sólidos e sólidos de revolução.
+- **MAT-M2-A19** · Ângulos na circunferência, tangentes e potência de ponto · 28 min · leitura: Dolce & Pompeo, Fundamentos de Matemática Elementar vol. 9 (Geometria Plana), capítulos de circunferência e círculo, ângulos na circunferência e potência de ponto.
 
-### Disciplina 3 · Combinatória, probabilidade e sequências (Ensino médio)
+### Disciplina 3 · Combinatória, probabilidade e sequências (2ª e 3ª série)
 
-- **MAT-M3-A17** · Progressões aritméticas e geométricas · 25 min · leitura: Iezzi & Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulos de Progressão Aritmética e Progressão Geométrica.
-- **MAT-M3-A18** · Princípio fundamental da contagem e permutações · 24 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulo de Análise Combinatória (princípio fundamental da contagem e permutações).
-- **MAT-M3-A19** · Arranjos, combinações e binômio de Newton · 26 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulos de Análise Combinatória (arranjos e combinações) e Binômio de Newton.
-- **MAT-M3-A20** · Probabilidade · 28 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulo de Probabilidade (probabilidade condicional, independência e distribuição binomial).
-- **MAT-M3-A21** · Estatística básica: médias, mediana, moda, desvio padrão e gráficos · 26 min · leitura: Iezzi, Hazzan & Degenszajn, Fundamentos de Matemática Elementar, vol. 11, parte de Estatística Descritiva (medidas de centralidade e de dispersão, gráficos).
-- **MAT-M3-A22** · Matemática financeira: porcentagem, juros simples e compostos · 25 min · leitura: Iezzi, Hazzan & Degenszajn, Fundamentos de Matemática Elementar, vol. 11, partes de Matemática Comercial (porcentagem) e Matemática Financeira (juros simples e compostos).
-- **MAT-M3-A23** · Indução matemática, somatórios e recorrências · 28 min · leitura: Hefez, Indução Matemática (Programa de Iniciação Científica da OBMEP, vol. 4), capítulos 1 a 3: princípio de indução, recorrências, Torre de Hanói, Fibonacci e somatórios.
-- **MAT-M3-A24** · Probabilidade condicional, teorema de Bayes e distribuição binomial · 30 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulo de Probabilidade (probabilidade condicional, teorema da probabilidade total, teorema de Bayes e distribuição binomial).
+- **MAT-M3-A20** · Progressões aritméticas e geométricas · 25 min · leitura: Iezzi e Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulos de progressão aritmética e progressão geométrica; para revisar com exercícios de vestibular, Dante, Matemática: Contexto & Aplicações, capítulo de progressões.
+- **MAT-M3-A21** · Princípio fundamental da contagem e permutações · 24 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulo de análise combinatória (princípio fundamental da contagem e permutações); para aprofundar, Morgado et al., Análise Combinatória e Probabilidade (SBM).
+- **MAT-M3-A22** · Arranjos, combinações e binômio de Newton · 26 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulos de análise combinatória (arranjos e combinações) e binômio de Newton; para aprofundar, Morgado et al., Análise Combinatória e Probabilidade (SBM).
+- **MAT-M3-A23** · Probabilidade · 28 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulo de probabilidade (espaço amostral, complemento, união, condicional e lei binomial); Dante, Matemática: Contexto & Aplicações, capítulo de probabilidade.
+- **MAT-M3-A24** · Estatística básica: médias, mediana, moda, desvio padrão e gráficos · 26 min · leitura: Iezzi, Hazzan e Degenszajn, Fundamentos de Matemática Elementar, vol. 11, parte de estatística descritiva; Paiva, Matemática, capítulo de estatística.
+- **MAT-M3-A25** · Matemática financeira: porcentagem, juros simples e compostos · 25 min · leitura: Iezzi, Hazzan e Degenszajn, Fundamentos de Matemática Elementar, vol. 11, partes de matemática comercial e matemática financeira; Dante, Matemática: Contexto & Aplicações, capítulo de matemática financeira.
+- **MAT-M3-A26** · Indução matemática, somatórios e recorrências · 28 min · leitura: Hefez, Indução Matemática (Programa de Iniciação Científica da OBMEP, vol. 4), capítulos 1 a 3: princípio de indução, recorrências, Torre de Hanói, Fibonacci e somatórios.
+- **MAT-M3-A27** · Probabilidade condicional, teorema de Bayes e distribuição binomial · 30 min · leitura: Hazzan, Fundamentos de Matemática Elementar, vol. 5, capítulo de Probabilidade (probabilidade condicional, teorema da probabilidade total, teorema de Bayes e distribuição binomial).
+- **MAT-M3-A28** · Leitura de gráficos e tabelas, média ponderada e análise de dados · 28 min · leitura: Iezzi, Hazzan e Degenszajn, Fundamentos de Matemática Elementar, vol. 11, parte de estatística descritiva (distribuição de frequências, representação gráfica e medidas de posição).
 
 ### Disciplina 4 · Cálculo I (1º ano)
 
-- **MAT-M4-A25** · Limites e continuidade · 26 min · leitura: Stewart, Cálculo, vol. 1, cap. 2 (limites e derivadas); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 3 a 5 (limite e continuidade).
-- **MAT-M4-A26** · Derivada e regras de derivação · 28 min · leitura: Stewart, Cálculo, vol. 1, cap. 3 (regras de derivação); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 6 a 9 (derivada e regras).
-- **MAT-M4-A27** · Aplicações da derivada e otimização · 28 min · leitura: Stewart, Cálculo, vol. 1, cap. 4 (aplicações da derivação); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 10 a 14 (estudo de funções, máximos e mínimos).
-- **MAT-M4-A28** · Esboço de gráficos e regra de L'Hôpital · 28 min · leitura: Stewart, Cálculo, vol. 1, seções 4.3 a 4.5 (derivadas e forma do gráfico, L'Hôspital, esboço de curvas); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 9 (estudo da variação das funções).
-- **MAT-M4-A29** · Integral e Teorema Fundamental do Cálculo · 28 min · leitura: Stewart, Cálculo, vol. 1, cap. 5 (integrais); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 11 a 13 (integral e Teorema Fundamental).
-- **MAT-M4-A30** · Técnicas de integração · 30 min · leitura: Stewart, Cálculo, vol. 1, cap. 7 (técnicas de integração); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 11 a 14 (técnicas de integração) e vol. 1, cap. sobre integrais impróprias.
-- **MAT-M4-A31** · Aplicações da integral: áreas, volumes, comprimento e trabalho · 30 min · leitura: Stewart, Cálculo, vol. 1, cap. 6 (aplicações de integração) e seção 8.1 (comprimento de arco); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 13 (mais algumas aplicações da integral).
-- **MAT-M4-A32** · Integrais impróprias · 26 min · leitura: Stewart, Cálculo, vol. 1, seção 7.8 (integrais impróprias); Guidorizzi, Um Curso de Cálculo, vol. 2, capítulo de extensões do conceito de integral (integrais impróprias e critérios de comparação).
+- **MAT-M4-A29** · Limites e continuidade · 26 min · leitura: Stewart, Cálculo, vol. 1, cap. 2 (limites e derivadas); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 3 a 5 (limite e continuidade).
+- **MAT-M4-A30** · Derivada e regras de derivação · 28 min · leitura: Stewart, Cálculo, vol. 1, cap. 3 (regras de derivação); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 6 a 9 (derivada e regras).
+- **MAT-M4-A31** · Aplicações da derivada e otimização · 28 min · leitura: Stewart, Cálculo, vol. 1, cap. 4 (aplicações da derivação); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 10 a 14 (estudo de funções, máximos e mínimos).
+- **MAT-M4-A32** · Esboço de gráficos e regra de L'Hôpital · 28 min · leitura: Stewart, Cálculo, vol. 1, seções 4.3 a 4.5 (derivadas e forma do gráfico, L'Hôspital, esboço de curvas); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 9 (estudo da variação das funções).
+- **MAT-M4-A33** · Integral e Teorema Fundamental do Cálculo · 28 min · leitura: Stewart, Cálculo, vol. 1, cap. 5 (integrais); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 11 a 13 (integral e Teorema Fundamental).
+- **MAT-M4-A34** · Técnicas de integração · 30 min · leitura: Stewart, Cálculo, vol. 1, cap. 7 (técnicas de integração); Guidorizzi, Um Curso de Cálculo, vol. 1, caps. 11 a 14 (técnicas de integração) e vol. 1, cap. sobre integrais impróprias.
+- **MAT-M4-A35** · Aplicações da integral: áreas, volumes, comprimento e trabalho · 30 min · leitura: Stewart, Cálculo, vol. 1, cap. 6 (aplicações de integração) e seção 8.1 (comprimento de arco); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 13 (mais algumas aplicações da integral).
+- **MAT-M4-A36** · Integrais impróprias · 26 min · leitura: Stewart, Cálculo, vol. 1, seção 7.8 (integrais impróprias); Guidorizzi, Um Curso de Cálculo, vol. 2, capítulo de extensões do conceito de integral (integrais impróprias e critérios de comparação).
 
 ### Disciplina 5 · Cálculo II e III (1º e 2º ano)
 
-- **MAT-M5-A33** · Séries numéricas, séries de potências e Taylor · 28 min · leitura: Stewart, Cálculo, vol. 2, caps. de sequências, séries e séries de potências; Guidorizzi, vol. 4.
-- **MAT-M5-A34** · Curvas parametrizadas e coordenadas polares · 28 min · leitura: Stewart, Cálculo, vol. 2, cap. 10 (equações paramétricas e coordenadas polares); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 13 (coordenadas polares e aplicações da integral).
-- **MAT-M5-A35** · Funções de várias variáveis e derivadas parciais · 26 min · leitura: Stewart, Cálculo, vol. 2, cap. de derivadas parciais; Guidorizzi, vol. 2, funções de várias variáveis.
-- **MAT-M5-A36** · Gradiente, extremos e multiplicadores de Lagrange · 28 min · leitura: Stewart, Cálculo, vol. 2, gradiente, máximos e mínimos e multiplicadores de Lagrange; Guidorizzi, vol. 2.
-- **MAT-M5-A37** · Integrais múltiplas · 28 min · leitura: Stewart, Cálculo, vol. 2, integrais múltiplas; Guidorizzi, vol. 3.
-- **MAT-M5-A38** · Mudança de variáveis, jacobiano e coordenadas cilíndricas e esféricas · 30 min · leitura: Stewart, Cálculo, vol. 2, seções 15.8 a 15.10 (integrais triplas em cilíndricas e esféricas; mudança de variáveis); Guidorizzi, Um Curso de Cálculo, vol. 3 (mudança de variáveis nas integrais duplas e triplas).
-- **MAT-M5-A39** · Integrais de linha, campos conservativos e integrais de superfície · 30 min · leitura: Stewart, Cálculo, vol. 2, seções 16.1 a 16.3 e 16.6 a 16.7 (campos vetoriais, integrais de linha, teorema fundamental, superfícies e integrais de superfície); Guidorizzi, Um Curso de Cálculo, vol. 3.
-- **MAT-M5-A40** · Cálculo vetorial: Green, Stokes e Gauss · 30 min · leitura: Stewart, Cálculo, vol. 2, cálculo vetorial; Guidorizzi, vol. 3 e 4; Butkov, Física Matemática.
+- **MAT-M5-A37** · Séries numéricas, séries de potências e Taylor · 28 min · leitura: Stewart, Cálculo, vol. 2, caps. de sequências, séries e séries de potências; Guidorizzi, vol. 4.
+- **MAT-M5-A38** · Curvas parametrizadas e coordenadas polares · 28 min · leitura: Stewart, Cálculo, vol. 2, cap. 10 (equações paramétricas e coordenadas polares); Guidorizzi, Um Curso de Cálculo, vol. 1, cap. 13 (coordenadas polares e aplicações da integral).
+- **MAT-M5-A39** · Funções de várias variáveis e derivadas parciais · 26 min · leitura: Stewart, Cálculo, vol. 2, cap. de derivadas parciais; Guidorizzi, vol. 2, funções de várias variáveis.
+- **MAT-M5-A40** · Gradiente, extremos e multiplicadores de Lagrange · 28 min · leitura: Stewart, Cálculo, vol. 2, gradiente, máximos e mínimos e multiplicadores de Lagrange; Guidorizzi, vol. 2.
+- **MAT-M5-A41** · Integrais múltiplas · 28 min · leitura: Stewart, Cálculo, vol. 2, integrais múltiplas; Guidorizzi, vol. 3.
+- **MAT-M5-A42** · Mudança de variáveis, jacobiano e coordenadas cilíndricas e esféricas · 30 min · leitura: Stewart, Cálculo, vol. 2, seções 15.8 a 15.10 (integrais triplas em cilíndricas e esféricas; mudança de variáveis); Guidorizzi, Um Curso de Cálculo, vol. 3 (mudança de variáveis nas integrais duplas e triplas).
+- **MAT-M5-A43** · Integrais de linha, campos conservativos e integrais de superfície · 30 min · leitura: Stewart, Cálculo, vol. 2, seções 16.1 a 16.3 e 16.6 a 16.7 (campos vetoriais, integrais de linha, teorema fundamental, superfícies e integrais de superfície); Guidorizzi, Um Curso de Cálculo, vol. 3.
+- **MAT-M5-A44** · Cálculo vetorial: Green, Stokes e Gauss · 30 min · leitura: Stewart, Cálculo, vol. 2, cálculo vetorial; Guidorizzi, vol. 3 e 4; Butkov, Física Matemática.
 
 ### Disciplina 6 · Álgebra linear (1º e 2º ano)
 
-- **MAT-M6-A41** · Sistemas lineares e matrizes · 26 min · leitura: Boldrini, Álgebra Linear, cap. 1 (matrizes) e cap. 2 (sistemas); Strang, Álgebra Linear e Aplicações, cap. 1.
-- **MAT-M6-A42** · Vetores no espaço, retas e planos · 28 min · leitura: Winterle, Vetores e Geometria Analítica, caps. 1 a 6; Stewart, Cálculo, vol. 2, cap. 12 (vetores e a geometria do espaço).
-- **MAT-M6-A43** · Espaços vetoriais e bases · 28 min · leitura: Boldrini, Álgebra Linear, cap. 4 (espaços vetoriais); Strang, Álgebra Linear e Aplicações, cap. 2.
-- **MAT-M6-A44** · Transformações lineares · 28 min · leitura: Boldrini, Álgebra Linear, cap. 5 (transformações lineares); Strang, Álgebra Linear e Aplicações, cap. 2.
-- **MAT-M6-A45** · Produto interno, ortogonalidade, Gram-Schmidt e mínimos quadrados · 30 min · leitura: Strang, Álgebra Linear e Aplicações, cap. 3 (ortogonalidade, projeções, mínimos quadrados, Gram-Schmidt); Boldrini, Álgebra Linear, cap. 8 (produto interno).
-- **MAT-M6-A46** · Determinantes · 24 min · leitura: Boldrini, Álgebra Linear, cap. 3 (determinante e matriz inversa); Strang, Álgebra Linear e Aplicações, cap. 4.
-- **MAT-M6-A47** · Autovalores, autovetores e diagonalização · 30 min · leitura: Boldrini, Álgebra Linear, cap. 6 (autovalores e autovetores) e cap. 7 (diagonalização); Strang, Álgebra Linear e Aplicações, cap. 5 e 6.
-- **MAT-M6-A48** · Formas quadráticas, cônicas, quádricas e SVD · 30 min · leitura: Strang, Álgebra Linear e Aplicações, cap. 6 (matrizes positivas definidas e SVD); Boldrini, Álgebra Linear, caps. 10 e 11 (formas quadráticas, cônicas e quádricas).
+- **MAT-M6-A45** · Sistemas lineares e matrizes · 26 min · leitura: Boldrini, Álgebra Linear, cap. 1 (matrizes) e cap. 2 (sistemas); Strang, Álgebra Linear e Aplicações, cap. 1.
+- **MAT-M6-A46** · Vetores no espaço, retas e planos · 28 min · leitura: Winterle, Vetores e Geometria Analítica, caps. 1 a 6; Stewart, Cálculo, vol. 2, cap. 12 (vetores e a geometria do espaço).
+- **MAT-M6-A47** · Espaços vetoriais e bases · 28 min · leitura: Boldrini, Álgebra Linear, cap. 4 (espaços vetoriais); Strang, Álgebra Linear e Aplicações, cap. 2.
+- **MAT-M6-A48** · Transformações lineares · 28 min · leitura: Boldrini, Álgebra Linear, cap. 5 (transformações lineares); Strang, Álgebra Linear e Aplicações, cap. 2.
+- **MAT-M6-A49** · Produto interno, ortogonalidade, Gram-Schmidt e mínimos quadrados · 30 min · leitura: Strang, Álgebra Linear e Aplicações, cap. 3 (ortogonalidade, projeções, mínimos quadrados, Gram-Schmidt); Boldrini, Álgebra Linear, cap. 8 (produto interno).
+- **MAT-M6-A50** · Determinantes · 24 min · leitura: Boldrini, Álgebra Linear, cap. 3 (determinante e matriz inversa); Strang, Álgebra Linear e Aplicações, cap. 4.
+- **MAT-M6-A51** · Autovalores, autovetores e diagonalização · 30 min · leitura: Boldrini, Álgebra Linear, cap. 6 (autovalores e autovetores) e cap. 7 (diagonalização); Strang, Álgebra Linear e Aplicações, cap. 5 e 6.
+- **MAT-M6-A52** · Formas quadráticas, cônicas, quádricas e SVD · 30 min · leitura: Strang, Álgebra Linear e Aplicações, cap. 6 (matrizes positivas definidas e SVD); Boldrini, Álgebra Linear, caps. 10 e 11 (formas quadráticas, cônicas e quádricas).
 
 ### Disciplina 7 · Equações diferenciais (2º ano)
 
-- **MAT-M7-A49** · EDOs de primeira ordem · 25 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulos 1 e 2 (equações de primeira ordem, lineares, separáveis e exatas).
-- **MAT-M7-A50** · Equações exatas, fator integrante, existência e unicidade · 27 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 2 (2.4 lineares × não lineares, 2.6 equações exatas e fatores integrantes, 2.8 teorema de existência e unicidade).
-- **MAT-M7-A51** · EDOs lineares de segunda ordem com coeficientes constantes · 26 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 3 (equações lineares de segunda ordem, coeficientes indeterminados e variação de parâmetros).
-- **MAT-M7-A52** · Coeficientes indeterminados e variação de parâmetros · 28 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 3 (3.2 Wronskiano, 3.4 redução de ordem, 3.5 coeficientes indeterminados, 3.6 variação de parâmetros).
-- **MAT-M7-A53** · Oscilações forçadas e ressonância · 25 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 3 (vibrações mecânicas forçadas); Taylor, Mecânica Clássica, capítulo 5 (oscilações).
-- **MAT-M7-A54** · Soluções por séries de potências · 29 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 5 (soluções em série: pontos ordinários, equação de Euler, pontos singulares regulares, equação de Bessel).
-- **MAT-M7-A55** · Sistemas de EDOs e plano de fase · 27 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 7 (sistemas de equações lineares) e capítulo 9 (equações não lineares e estabilidade).
-- **MAT-M7-A56** · Transformada de Laplace · 28 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 6 (transformada de Laplace, funções degrau e impulso, convolução).
+- **MAT-M7-A53** · EDOs de primeira ordem · 25 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulos 1 e 2 (equações de primeira ordem, lineares, separáveis e exatas).
+- **MAT-M7-A54** · Equações exatas, fator integrante, existência e unicidade · 27 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 2 (2.4 lineares × não lineares, 2.6 equações exatas e fatores integrantes, 2.8 teorema de existência e unicidade).
+- **MAT-M7-A55** · EDOs lineares de segunda ordem com coeficientes constantes · 26 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 3 (equações lineares de segunda ordem, coeficientes indeterminados e variação de parâmetros).
+- **MAT-M7-A56** · Coeficientes indeterminados e variação de parâmetros · 28 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 3 (3.2 Wronskiano, 3.4 redução de ordem, 3.5 coeficientes indeterminados, 3.6 variação de parâmetros).
+- **MAT-M7-A57** · Oscilações forçadas e ressonância · 25 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 3 (vibrações mecânicas forçadas); Taylor, Mecânica Clássica, capítulo 5 (oscilações).
+- **MAT-M7-A58** · Soluções por séries de potências · 29 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 5 (soluções em série: pontos ordinários, equação de Euler, pontos singulares regulares, equação de Bessel).
+- **MAT-M7-A59** · Sistemas de EDOs e plano de fase · 27 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 7 (sistemas de equações lineares) e capítulo 9 (equações não lineares e estabilidade).
+- **MAT-M7-A60** · Transformada de Laplace · 28 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 6 (transformada de Laplace, funções degrau e impulso, convolução).
 
 ### Disciplina 8 · Probabilidade e estatística (2º ano)
 
-- **MAT-M8-A57** · Estatística descritiva: posição, dispersão, histograma e boxplot · 26 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 6 (Estatística descritiva); Bussab & Morettin, Estatística Básica, caps. 2 e 3.
-- **MAT-M8-A58** · Probabilidade, probabilidade condicional e teorema de Bayes · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 2 (Probabilidade); Meyer, Probabilidade, caps. 1 a 3.
-- **MAT-M8-A59** · Variáveis aleatórias discretas: binomial, Poisson e geométrica · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 3 (Variáveis aleatórias discretas); Meyer, Probabilidade, cap. 8.
-- **MAT-M8-A60** · Variáveis aleatórias contínuas: uniforme, exponencial e normal · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 4 (Variáveis aleatórias contínuas); Meyer, Probabilidade, cap. 9.
-- **MAT-M8-A61** · Esperança, variância, covariância e Teorema Central do Limite · 30 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 5 (Distribuições conjuntas: covariância, correlação, combinações lineares) e seção 7.2 (TCL); Meyer, Probabilidade, caps. 7 e 12.
-- **MAT-M8-A62** · Estimação pontual e intervalos de confiança · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 7 (Estimação pontual) e cap. 8 (Intervalos estatísticos para uma única amostra); Bussab & Morettin, Estatística Básica, cap. 11.
-- **MAT-M8-A63** · Testes de hipóteses: z, t, qui-quadrado e valor-p · 30 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 9 (Testes de hipóteses para uma única amostra); Bussab & Morettin, Estatística Básica, caps. 12 e 14.
-- **MAT-M8-A64** · Correlação e regressão linear simples · 30 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 11 (Regressão linear simples e correlação); Bussab & Morettin, Estatística Básica, caps. 4 e 16.
+- **MAT-M8-A61** · Estatística descritiva: posição, dispersão, histograma e boxplot · 26 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 6 (Estatística descritiva); Bussab & Morettin, Estatística Básica, caps. 2 e 3.
+- **MAT-M8-A62** · Probabilidade, probabilidade condicional e teorema de Bayes · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 2 (Probabilidade); Meyer, Probabilidade, caps. 1 a 3.
+- **MAT-M8-A63** · Variáveis aleatórias discretas: binomial, Poisson e geométrica · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 3 (Variáveis aleatórias discretas); Meyer, Probabilidade, cap. 8.
+- **MAT-M8-A64** · Variáveis aleatórias contínuas: uniforme, exponencial e normal · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 4 (Variáveis aleatórias contínuas); Meyer, Probabilidade, cap. 9.
+- **MAT-M8-A65** · Esperança, variância, covariância e Teorema Central do Limite · 30 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 5 (Distribuições conjuntas: covariância, correlação, combinações lineares) e seção 7.2 (TCL); Meyer, Probabilidade, caps. 7 e 12.
+- **MAT-M8-A66** · Estimação pontual e intervalos de confiança · 28 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 7 (Estimação pontual) e cap. 8 (Intervalos estatísticos para uma única amostra); Bussab & Morettin, Estatística Básica, cap. 11.
+- **MAT-M8-A67** · Testes de hipóteses: z, t, qui-quadrado e valor-p · 30 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 9 (Testes de hipóteses para uma única amostra); Bussab & Morettin, Estatística Básica, caps. 12 e 14.
+- **MAT-M8-A68** · Correlação e regressão linear simples · 30 min · leitura: Montgomery & Runger, Estatística Aplicada e Probabilidade para Engenheiros, cap. 11 (Regressão linear simples e correlação); Bussab & Morettin, Estatística Básica, caps. 4 e 16.
 
 ### Disciplina 9 · Cálculo numérico (2º ano)
 
-- **MAT-M9-A65** · Erros e aritmética de ponto flutuante · 28 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 1 (Noções básicas sobre erros); Burden & Faires, Análise Numérica, seção 1.2.
-- **MAT-M9-A66** · Zeros de funções: bisseção, Newton-Raphson e secante · 28 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 2 (Zeros reais de funções reais); Burden & Faires, Análise Numérica, cap. 2.
-- **MAT-M9-A67** · Sistemas lineares: Gauss com pivoteamento, LU e condicionamento · 30 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 3 (Resolução de sistemas lineares, métodos diretos); Burden & Faires, Análise Numérica, cap. 6.
-- **MAT-M9-A68** · Sistemas lineares: métodos iterativos de Jacobi e Gauss-Seidel · 26 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 3 (métodos iterativos: Gauss-Jacobi e Gauss-Seidel, critérios das linhas e de Sassenfeld); Burden & Faires, Análise Numérica, cap. 7.
-- **MAT-M9-A69** · Interpolação polinomial: Lagrange, Newton, fenômeno de Runge e splines · 28 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 5 (Interpolação); Burden & Faires, Análise Numérica, cap. 3.
-- **MAT-M9-A70** · Ajuste de curvas pelo método dos mínimos quadrados · 26 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 6 (Ajuste de curvas pelo método dos quadrados mínimos); Burden & Faires, Análise Numérica, seção 8.1.
-- **MAT-M9-A71** · Integração numérica: trapézio, Simpson e quadratura de Gauss · 27 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 7 (Integração numérica); Burden & Faires, Análise Numérica, cap. 4.
-- **MAT-M9-A72** · EDOs numéricas: Euler, Runge-Kutta e estabilidade · 30 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 8 (Soluções numéricas de equações diferenciais ordinárias); Burden & Faires, Análise Numérica, cap. 5.
+- **MAT-M9-A69** · Erros e aritmética de ponto flutuante · 28 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 1 (Noções básicas sobre erros); Burden & Faires, Análise Numérica, seção 1.2.
+- **MAT-M9-A70** · Zeros de funções: bisseção, Newton-Raphson e secante · 28 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 2 (Zeros reais de funções reais); Burden & Faires, Análise Numérica, cap. 2.
+- **MAT-M9-A71** · Sistemas lineares: Gauss com pivoteamento, LU e condicionamento · 30 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 3 (Resolução de sistemas lineares, métodos diretos); Burden & Faires, Análise Numérica, cap. 6.
+- **MAT-M9-A72** · Sistemas lineares: métodos iterativos de Jacobi e Gauss-Seidel · 26 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 3 (métodos iterativos: Gauss-Jacobi e Gauss-Seidel, critérios das linhas e de Sassenfeld); Burden & Faires, Análise Numérica, cap. 7.
+- **MAT-M9-A73** · Interpolação polinomial: Lagrange, Newton, fenômeno de Runge e splines · 28 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 5 (Interpolação); Burden & Faires, Análise Numérica, cap. 3.
+- **MAT-M9-A74** · Ajuste de curvas pelo método dos mínimos quadrados · 26 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 6 (Ajuste de curvas pelo método dos quadrados mínimos); Burden & Faires, Análise Numérica, seção 8.1.
+- **MAT-M9-A75** · Integração numérica: trapézio, Simpson e quadratura de Gauss · 27 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 7 (Integração numérica); Burden & Faires, Análise Numérica, cap. 4.
+- **MAT-M9-A76** · EDOs numéricas: Euler, Runge-Kutta e estabilidade · 30 min · leitura: Ruggiero & Lopes, Cálculo Numérico, cap. 8 (Soluções numéricas de equações diferenciais ordinárias); Burden & Faires, Análise Numérica, cap. 5.
 
 ### Disciplina 10 · Métodos matemáticos (3º e 4º ano)
 
-- **MAT-M10-A73** · Análise vetorial em coordenadas curvilíneas · 28 min · leitura: Griffiths, Eletrodinâmica, cap. 1 (1.4 coordenadas curvilíneas) e apêndice A; Butkov, Física Matemática, capítulo de vetores, matrizes e coordenadas.
-- **MAT-M10-A74** · Função gama, delta de Dirac e distribuições · 28 min · leitura: Griffiths, Eletrodinâmica, cap. 1 (1.5 a função delta de Dirac); Butkov, Física Matemática, capítulo de elementos da teoria das distribuições.
-- **MAT-M10-A75** · Séries de Fourier · 27 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10 (séries de Fourier); Butkov, Física Matemática, capítulo sobre séries de Fourier.
-- **MAT-M10-A76** · EDPs e separação de variáveis · 28 min · leitura: Butkov, Física Matemática, capítulos sobre equações diferenciais parciais (calor, onda, Laplace) e separação de variáveis; Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10.
-- **MAT-M10-A77** · Funções especiais: Legendre e Bessel · 28 min · leitura: Butkov, Física Matemática, capítulos de funções especiais (Legendre e Bessel); Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 5 (solução em séries, equações de Legendre e Bessel); Griffiths, Eletrodinâmica, capítulo 3 (expansão em multipolos).
-- **MAT-M10-A78** · Sturm-Liouville, polinômios ortogonais e cálculo variacional · 30 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 11 (problemas de Sturm-Liouville); Taylor, Mecânica Clássica, cap. 6 (cálculo variacional) e cap. 7 (Lagrange).
-- **MAT-M10-A79** · Variáveis complexas e resíduos · 29 min · leitura: Brown & Churchill, Variáveis Complexas e Aplicações, capítulos de funções analíticas, integrais, séries e resíduos; Butkov, Física Matemática, capítulos de variáveis complexas.
-- **MAT-M10-A80** · Transformada de Fourier e funções de Green · 30 min · leitura: Butkov, Física Matemática, capítulos sobre transformada de Fourier e funções de Green; Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10 (conexão com a série de Fourier); Griffiths, Eletrodinâmica, capítulo 1 (delta de Dirac).
+- **MAT-M10-A77** · Análise vetorial em coordenadas curvilíneas · 28 min · leitura: Griffiths, Eletrodinâmica, cap. 1 (1.4 coordenadas curvilíneas) e apêndice A; Butkov, Física Matemática, capítulo de vetores, matrizes e coordenadas.
+- **MAT-M10-A78** · Função gama, delta de Dirac e distribuições · 28 min · leitura: Griffiths, Eletrodinâmica, cap. 1 (1.5 a função delta de Dirac); Butkov, Física Matemática, capítulo de elementos da teoria das distribuições.
+- **MAT-M10-A79** · Séries de Fourier · 27 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10 (séries de Fourier); Butkov, Física Matemática, capítulo sobre séries de Fourier.
+- **MAT-M10-A80** · EDPs e separação de variáveis · 28 min · leitura: Butkov, Física Matemática, capítulos sobre equações diferenciais parciais (calor, onda, Laplace) e separação de variáveis; Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10.
+- **MAT-M10-A81** · Funções especiais: Legendre e Bessel · 28 min · leitura: Butkov, Física Matemática, capítulos de funções especiais (Legendre e Bessel); Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 5 (solução em séries, equações de Legendre e Bessel); Griffiths, Eletrodinâmica, capítulo 3 (expansão em multipolos).
+- **MAT-M10-A82** · Sturm-Liouville, polinômios ortogonais e cálculo variacional · 30 min · leitura: Boyce & DiPrima, Equações Diferenciais Elementares, cap. 11 (problemas de Sturm-Liouville); Taylor, Mecânica Clássica, cap. 6 (cálculo variacional) e cap. 7 (Lagrange).
+- **MAT-M10-A83** · Variáveis complexas e resíduos · 29 min · leitura: Brown & Churchill, Variáveis Complexas e Aplicações, capítulos de funções analíticas, integrais, séries e resíduos; Butkov, Física Matemática, capítulos de variáveis complexas.
+- **MAT-M10-A84** · Transformada de Fourier e funções de Green · 30 min · leitura: Butkov, Física Matemática, capítulos sobre transformada de Fourier e funções de Green; Boyce & DiPrima, Equações Diferenciais Elementares, capítulo 10 (conexão com a série de Fourier); Griffiths, Eletrodinâmica, capítulo 1 (delta de Dirac).
+
+### Disciplina 11 · Números naturais e as quatro operações (6º ano)
+
+- **MAT-M11-A85** · Sistema de numeração decimal e valor posicional · 16 min · leitura: Dante, Teláris Matemática 6º ano, capítulo sobre sistemas de numeração e números naturais.
+- **MAT-M11-A86** · Adição e subtração: algoritmos e problemas · 17 min · leitura: Dante, Teláris Matemática 6º ano, capítulo sobre operações com números naturais (adição e subtração).
+- **MAT-M11-A87** · Multiplicação: tabuada, algoritmo e propriedades · 18 min · leitura: Bianchini, Matemática Bianchini 6º ano (Moderna), capítulo de multiplicação de números naturais.
+- **MAT-M11-A88** · Divisão: algoritmo, resto e problemas · 19 min · leitura: Dante, Teláris Matemática 6º ano, capítulo sobre divisão de números naturais.
+- **MAT-M11-A89** · Expressões numéricas e ordem das operações · 17 min · leitura: Bianchini, Matemática Bianchini 6º ano (Moderna), capítulo de expressões numéricas.
+- **MAT-M11-A90** · Potenciação e raiz quadrada de números naturais · 18 min · leitura: Dante, Teláris Matemática 6º ano, capítulo sobre potenciação e raiz quadrada de números naturais.
+
+### Disciplina 12 · Múltiplos, divisores e números primos (6º ano)
+
+- **MAT-M12-A91** · Múltiplos e divisores · 16 min · leitura: Dante, Teláris Matemática 6º ano, capítulo sobre múltiplos e divisores.
+- **MAT-M12-A92** · Critérios de divisibilidade · 18 min · leitura: Bianchini, Matemática Bianchini 6º ano, capítulo sobre critérios de divisibilidade.
+- **MAT-M12-A93** · Números primos e fatoração · 20 min · leitura: Dante, Teláris Matemática 6º ano, capítulo sobre números primos e fatoração.
+- **MAT-M12-A94** · MMC e MDC · 20 min · leitura: Bianchini, Matemática Bianchini 6º ano, capítulo sobre MMC e MDC.
+- **MAT-M12-A95** · Problemas com MMC e MDC · 22 min · leitura: Dante, Teláris Matemática 6º ano, capítulo sobre MMC e MDC e resolução de problemas.
+
+### Disciplina 13 · Frações e números decimais (6º e 7º ano)
+
+- **MAT-M13-A96** · O que é fração: parte do todo, quociente e razão · 25 min · leitura: Dante, Teláris Matemática 6º ano, capítulo sobre frações (significados da fração).
+- **MAT-M13-A97** · Frações equivalentes, simplificação e comparação · 25 min · leitura: Bianchini, Matemática Bianchini 6º ano, capítulo de frações (equivalência, simplificação e comparação).
+- **MAT-M13-A98** · Adição e subtração de frações · 25 min · leitura: Dante, Teláris Matemática 6º ano, capítulo sobre frações (adição e subtração).
+- **MAT-M13-A99** · Multiplicação e divisão de frações · 25 min · leitura: Bianchini, Matemática Bianchini 6º ano, capítulo de operações com frações (multiplicação, divisão e potenciação).
+- **MAT-M13-A100** · Números decimais e suas operações · 25 min · leitura: Dante, Teláris Matemática 6º ano, capítulo sobre números decimais (operações).
+- **MAT-M13-A101** · Frações, decimais e porcentagens: conversões · 25 min · leitura: Dante, Teláris Matemática 7º ano, capítulo sobre porcentagem; Bianchini, Matemática Bianchini 7º ano, capítulo de porcentagem.
+
+### Disciplina 14 · Números inteiros, razão e proporção (7º ano)
+
+- **MAT-M14-A102** · Números inteiros e a reta numérica · 16 min · leitura: Dante, Teláris Matemática 7º ano, capítulo de números inteiros (reta numérica, módulo e oposto).
+- **MAT-M14-A103** · Operações com números inteiros e regras de sinais · 20 min · leitura: Bianchini, Matemática Bianchini 7º ano, capítulo de números inteiros (adição, subtração, multiplicação, divisão e potenciação).
+- **MAT-M14-A104** · Números racionais · 20 min · leitura: Dante, Teláris Matemática 7º ano, capítulo de números racionais (frações, decimais, dízimas e reta numérica).
+- **MAT-M14-A105** · Razão e proporção · 18 min · leitura: Dante, Teláris Matemática 7º ano, capítulo de razão e proporção (escala, taxas e divisão proporcional).
+- **MAT-M14-A106** · Regra de três simples e composta · 22 min · leitura: Iezzi, Dolce e Machado, Matemática e Realidade 7º ano, capítulo de grandezas proporcionais e regra de três.
+- **MAT-M14-A107** · Porcentagem, acréscimos, descontos e juros simples · 24 min · leitura: Dante, Teláris Matemática 7º ano, capítulo de porcentagem (acréscimos, descontos e juros simples).
+- **MAT-M14-A108** · Grandezas proporcionais, escalas e divisão proporcional · 26 min · leitura: Iezzi, Hazzan e Degenszajn, Fundamentos de Matemática Elementar, vol. 11, capítulo de razões e proporções (grandezas proporcionais e divisão proporcional).
+
+### Disciplina 15 · Álgebra: expressões e equações (7º e 8º ano)
+
+- **MAT-M15-A109** · Expressões algébricas e valor numérico · 24 min · leitura: Dante, Teláris Matemática 7º ano, capítulo sobre expressões algébricas e valor numérico.
+- **MAT-M15-A110** · Equações do 1º grau · 26 min · leitura: Bianchini, Matemática Bianchini 7º ano, capítulo sobre equações do 1º grau.
+- **MAT-M15-A111** · Problemas com equações do 1º grau · 28 min · leitura: Dante, Teláris Matemática 7º ano, capítulo sobre equações do 1º grau (resolução de problemas).
+- **MAT-M15-A112** · Inequações do 1º grau · 26 min · leitura: Bianchini, Matemática Bianchini 7º ano, capítulo sobre inequações do 1º grau.
+- **MAT-M15-A113** · Sistemas de equações do 1º grau · 28 min · leitura: Dante, Teláris Matemática 8º ano, capítulo sobre sistemas de equações do 1º grau.
+- **MAT-M15-A114** · Produtos notáveis e fatoração · 30 min · leitura: Bianchini, Matemática Bianchini 8º ano, capítulo sobre produtos notáveis e fatoração.
+- **MAT-M15-A115** · Frações algébricas e equações fracionárias · 30 min · leitura: Bianchini, Matemática Bianchini 8º ano, capítulo sobre frações algébricas e equações fracionárias.
+
+### Disciplina 16 · Geometria do Ensino Fundamental (6º ao 9º ano)
+
+- **MAT-M16-A116** · Ângulos, retas paralelas e transversais · 20 min · leitura: Dante, Teláris Matemática 7º ano, capítulo de ângulos e de retas paralelas cortadas por uma transversal.
+- **MAT-M16-A117** · Triângulos e quadriláteros · 22 min · leitura: Dante, Teláris Matemática 8º ano, capítulo de triângulos, quadriláteros e polígonos.
+- **MAT-M16-A118** · Perímetro e área de figuras planas · 22 min · leitura: Dante, Teláris Matemática 7º ano, capítulo de perímetro e área de figuras planas.
+- **MAT-M16-A119** · Circunferência e círculo · 22 min · leitura: Dante, Teláris Matemática 8º ano, capítulo de circunferência e círculo.
+- **MAT-M16-A120** · Volume e capacidade · 20 min · leitura: Dante, Teláris Matemática, capítulos de volume e capacidade e de volume de prismas e cilindros.
+- **MAT-M16-A121** · Teorema de Pitágoras · 22 min · leitura: Dante, Teláris Matemática 9º ano, capítulo de relações métricas no triângulo retângulo (teorema de Pitágoras).
+
+### Disciplina 17 · Potências, raízes e equação do 2º grau (8º e 9º ano)
+
+- **MAT-M17-A122** · Potências com expoente inteiro e notação científica · 20 min · leitura: Dante, L. R. Teláris Matemática, 8º ano, Ática, capítulo sobre potências e notação científica.
+- **MAT-M17-A123** · Radicais: propriedades e simplificação · 20 min · leitura: Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre radicais.
+- **MAT-M17-A124** · Equação do 2º grau e fórmula de Bhaskara · 22 min · leitura: Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre equações do 2º grau.
+- **MAT-M17-A125** · Soma e produto das raízes · 18 min · leitura: Iezzi, G.; Dolce, O.; Machado, A. Matemática e Realidade, 9º ano, Atual, capítulo sobre equação do 2º grau (relações entre coeficientes e raízes).
+- **MAT-M17-A126** · Problemas com equação do 2º grau · 22 min · leitura: Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre equações do 2º grau (problemas).
+- **MAT-M17-A127** · Noções de função: tabelas e gráficos · 20 min · leitura: Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre noções de função.
+- **MAT-M17-A128** · Equações biquadradas, irracionais e fracionárias · 25 min · leitura: Dante, L. R. Teláris Matemática, 9º ano, Ática, capítulo sobre equações do 2º grau.
+
+### Disciplina 18 · Funções (1ª série)
+
+- **MAT-M18-A129** · Conceito de função, domínio e imagem · 18 min · leitura: Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulos sobre relações e funções.
+- **MAT-M18-A130** · Gráficos e leitura de gráficos · 18 min · leitura: Dante, Matemática: Contexto & Aplicações, vol. 1, capítulo sobre funções e seus gráficos.
+- **MAT-M18-A131** · Função afim · 20 min · leitura: Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulo sobre função afim.
+- **MAT-M18-A132** · Função quadrática · 22 min · leitura: Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulo sobre função quadrática.
+- **MAT-M18-A133** · Função modular · 18 min · leitura: Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulo sobre função modular.
+- **MAT-M18-A134** · Função composta e função inversa · 22 min · leitura: Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulos sobre função composta e função inversa.
+- **MAT-M18-A135** · Inequações do 2º grau, produto e quociente · 30 min · leitura: Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulos sobre inequações.
+- **MAT-M18-A136** · Conjuntos, intervalos reais e diagramas de Venn · 30 min · leitura: Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulos sobre conjuntos e conjuntos numéricos.
+- **MAT-M18-A137** · Funções definidas por partes e problemas de máximo e mínimo · 30 min · leitura: Iezzi e Murakami, Fundamentos de Matemática Elementar, vol. 1 (Conjuntos e Funções), capítulos sobre função quadrática (máximos e mínimos) e sobre funções definidas por várias sentenças.
+
+### Disciplina 19 · Exponencial e logaritmo (1ª série)
+
+- **MAT-M19-A138** · Potências e equações exponenciais · 25 min · leitura: Iezzi et al., Matemática: ciência e aplicações, vol. 1, capítulo sobre função exponencial (potências e equações exponenciais).
+- **MAT-M19-A139** · Função exponencial e crescimento · 26 min · leitura: Dante, Matemática: contexto e aplicações, vol. 1, capítulo sobre função exponencial.
+- **MAT-M19-A140** · Logaritmo: definição e propriedades · 26 min · leitura: Iezzi, Dolce e Murakami, Fundamentos de Matemática Elementar, vol. 2, capítulo sobre logaritmos (definição e propriedades).
+- **MAT-M19-A141** · Equações logarítmicas e mudança de base · 28 min · leitura: Iezzi, Dolce e Murakami, Fundamentos de Matemática Elementar, vol. 2, capítulos sobre equações logarítmicas e mudança de base.
+- **MAT-M19-A142** · Função logarítmica · 26 min · leitura: Iezzi et al., Matemática: ciência e aplicações, vol. 1, capítulo sobre função logarítmica.
+- **MAT-M19-A143** · Aplicações: juros compostos, pH, decibéis e meia-vida · 30 min · leitura: Dante, Matemática: contexto e aplicações, vol. 1, capítulos sobre função exponencial e logarítmica (aplicações).
+- **MAT-M19-A144** · Inequações exponenciais e logarítmicas · 30 min · leitura: Iezzi, Dolce e Murakami, Fundamentos de Matemática Elementar, vol. 2 (Logaritmos), capítulos sobre inequações exponenciais e logarítmicas.
+
+### Disciplina 20 · Trigonometria (1ª e 2ª série)
+
+- **MAT-M20-A145** · Razões trigonométricas no triângulo retângulo · 20 min · leitura: Iezzi et al., Matemática: ciência e aplicações, vol. 1, capítulo sobre trigonometria no triângulo retângulo.
+- **MAT-M20-A146** · Lei dos senos e lei dos cossenos · 22 min · leitura: Dante, Matemática: contexto e aplicações, vol. 1, capítulo sobre trigonometria em triângulos quaisquer.
+- **MAT-M20-A147** · Ciclo trigonométrico e radianos · 22 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 3 (Trigonometria), capítulos sobre arcos e a circunferência trigonométrica.
+- **MAT-M20-A148** · Funções seno, cosseno e tangente · 24 min · leitura: Dante, Matemática: contexto e aplicações, vol. 2, capítulo sobre funções trigonométricas.
+- **MAT-M20-A149** · Identidades e fórmulas de adição · 24 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 3 (Trigonometria), capítulo sobre transformações (fórmulas de adição).
+- **MAT-M20-A150** · Equações trigonométricas · 25 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 3 (Trigonometria), capítulos sobre equações e inequações trigonométricas.
+- **MAT-M20-A151** · Arco duplo, arco metade e transformação em produto · 26 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 3 (Trigonometria), capítulos sobre transformações (arco duplo, arco metade e transformação em produto).
+- **MAT-M20-A152** · Inequações trigonométricas e funções trigonométricas inversas · 26 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 3 (Trigonometria), capítulos sobre inequações trigonométricas e funções circulares inversas.
+
+### Disciplina 21 · Matrizes, determinantes e sistemas lineares (2ª série)
+
+- **MAT-M21-A153** · Matrizes: tipos e operações · 18 min · leitura: Iezzi e Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulo de matrizes.
+- **MAT-M21-A154** · Multiplicação de matrizes e matriz inversa · 22 min · leitura: Dante, Matemática: Contexto & Aplicações, vol. 2, capítulo de matrizes (multiplicação e inversa).
+- **MAT-M21-A155** · Determinantes · 20 min · leitura: Iezzi e Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulo de determinantes.
+- **MAT-M21-A156** · Sistemas lineares e escalonamento · 22 min · leitura: Dante, Matemática: Contexto & Aplicações, vol. 2, capítulo de sistemas lineares (escalonamento).
+- **MAT-M21-A157** · Regra de Cramer e discussão de sistemas · 22 min · leitura: Iezzi e Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulo de sistemas lineares (Cramer e discussão).
+- **MAT-M21-A158** · Sistemas lineares em problemas: modelagem e interpretação geométrica · 26 min · leitura: Iezzi e Hazzan, Fundamentos de Matemática Elementar, vol. 4, capítulo de sistemas lineares (problemas, discussão e sistemas homogêneos).
+
+### Disciplina 22 · Geometria analítica (3ª série)
+
+- **MAT-M22-A159** · Ponto, distância e ponto médio · 24 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 7 (Geometria Analítica), capítulo sobre o ponto (distância, ponto médio e baricentro).
+- **MAT-M22-A160** · Equações da reta · 26 min · leitura: Dante, Matemática: contexto e aplicações, vol. 3, capítulo sobre a reta (coeficiente angular e equações).
+- **MAT-M22-A161** · Posições relativas e distância de ponto a reta · 28 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 7, capítulos sobre posições relativas de retas e distância de ponto a reta.
+- **MAT-M22-A162** · Circunferência · 26 min · leitura: Iezzi et al., Matemática: ciência e aplicações, vol. 3, capítulo sobre a circunferência.
+- **MAT-M22-A163** · Cônicas: elipse, hipérbole e parábola · 30 min · leitura: Dante, Matemática: contexto e aplicações, vol. 3, capítulo sobre cônicas.
+- **MAT-M22-A164** · Área de polígonos, regiões do plano e posições relativas com a circunferência · 30 min · leitura: Iezzi, Fundamentos de Matemática Elementar, vol. 7, capítulos sobre a reta (área, alinhamento e inequações) e sobre a circunferência.
+
+### Disciplina 23 · Números complexos e polinômios (3ª série)
+
+- **MAT-M23-A165** · Números complexos na forma algébrica · 20 min · leitura: Iezzi et al., Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), capítulo sobre números complexos na forma algébrica.
+- **MAT-M23-A166** · Plano de Argand-Gauss e forma trigonométrica · 22 min · leitura: Iezzi et al., Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), capítulo sobre a forma trigonométrica e a fórmula de De Moivre.
+- **MAT-M23-A167** · Polinômios e operações · 20 min · leitura: Dante, L. R. Matemática: contexto e aplicações, vol. 3, Ática, capítulo sobre polinômios (definição, valor numérico e operações).
+- **MAT-M23-A168** · Divisão de polinômios e Briot-Ruffini · 22 min · leitura: Iezzi, G. Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), Atual, capítulo sobre divisão de polinômios (método da chave, teorema do resto e Briot-Ruffini).
+- **MAT-M23-A169** · Equações algébricas e relações de Girard · 24 min · leitura: Iezzi, G. Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), Atual, capítulo sobre equações polinomiais (teorema fundamental, raízes e relações de Girard).
+- **MAT-M23-A170** · Potências e raízes de números complexos · 28 min · leitura: Iezzi et al., Fundamentos de Matemática Elementar, vol. 6 (Complexos, Polinômios, Equações), capítulo sobre números complexos (potenciação e radiciação na forma trigonométrica).
 
 **Livros:**
 

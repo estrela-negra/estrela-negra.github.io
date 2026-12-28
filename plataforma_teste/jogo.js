@@ -878,11 +878,12 @@
     a.addEventListener("ended", function () { lyEstado(false); BV_T = setTimeout(bvFecha, 5000); });
     var pr = a.play(); if (pr && pr.catch) pr.catch(function () { lyEstado(false); if (auto) c.classList.add("bv-pede"); BV_T = setTimeout(bvFecha, 12000); });
   }
+  function CEL() { return !!((window.PT_CENA && PT_CENA()) || window.matchMedia && matchMedia("(max-width:760px)").matches); }
   function lyDiz(tipo, auto) {
     var pg = lyPg(); if (!pg) return; var tx = tipo === "c" ? COMENT[pg] : FALAS[pg], arq = "lyra_" + (tipo === "c" ? "c_" : "") + pg + ".m4a"; if (!tx) return;
     var old = document.querySelector(".bv"); if (old) old.remove();
     var mudo = lyraMuda();
-    document.body.insertAdjacentHTML("beforeend", '<aside class="bv' + (mudo ? " bv-mudo" : "") + '" role="status" aria-live="polite"><button type="button" class="bv-x" data-bvx aria-label="Fechar">×</button>'
+    document.body.insertAdjacentHTML("beforeend", '<aside class="bv' + (mudo ? " bv-mudo" : "") + (auto && CEL() ? " bv-so-voz" : "") + '" role="status" aria-live="polite"><button type="button" class="bv-x" data-bvx aria-label="Fechar">×</button>'
       + '<p class="bv-k"><b>Lyra</b> · ' + (tipo === "c" ? "comentário" : "Astrônoma da torre norte") + '</p><p class="bv-f">' + esc(tx) + "</p>"
       + '<div class="bv-ac"><button type="button" class="bv-play" data-bvplay data-arq="' + arq + '"><i></i><span>Ouvir de novo</span></button>'
       + '<button type="button" class="bv-som" data-bvmudo aria-pressed="' + mudo + '">' + (mudo ? "Ligar as vozes" : "Silenciar as vozes") + "</button></div></aside>");
@@ -897,7 +898,7 @@
   window.PT_LYRA = function () { lyraFala(PG, true); };
   document.addEventListener("click", function (e) {
     var t = e.target;
-    if (t.closest("[data-ly]")) { var c0 = document.querySelector(".bv"); if (c0 && c0.classList.contains("bv-fala")) { BV_A.pause(); bvFecha(); return; } LY_N++; lyDiz(LY_N % 2 ? "c" : "f", false); var dc = document.querySelector(".ly-dica"); if (dc) dc.remove(); return; }
+    if (t.closest("[data-ly]")) { var c0 = document.querySelector(".bv"); if (c0 && c0.classList.contains("bv-so-voz") && c0.classList.contains("bv-fala")) { c0.classList.remove("bv-so-voz"); return; } if (c0 && c0.classList.contains("bv-fala")) { BV_A.pause(); bvFecha(); return; } LY_N++; lyDiz(LY_N % 2 ? "c" : "f", false); var dc = document.querySelector(".ly-dica"); if (dc) dc.remove(); return; }
     var pl = t.closest("[data-bvplay]"); if (pl) { var c1 = document.querySelector(".bv"); if (c1 && c1.classList.contains("bv-fala")) BV_A.pause(); else bvToca(pl.getAttribute("data-arq"), false); return; }
     var m = t.closest("[data-bvmudo]"); if (m) { var mu = !lyraMuda(); localStorage.setItem("pt_lyra_mudo", mu ? "1" : "0"); m.setAttribute("aria-pressed", mu); m.textContent = mu ? "Ligar as vozes" : "Silenciar as vozes"; if (mu && typeof vozPara === "function") vozPara(); var c2 = m.closest(".bv"); c2.classList.toggle("bv-mudo", mu); if (mu && BV_A) BV_A.pause(); return; }
     if (t.closest("[data-bvx]")) bvFecha();
@@ -1122,7 +1123,7 @@
     if (cxX) D2.push({ k: "Exercícios", h: esc("Tenta o fácil sem abrir a resposta. Travou? Volta no exemplo resolvido: ele usa a mesma ideia. Depois marca se acertou, que eu guardo para a sua revisão."), alvo: cxX });
     if (cxQ) D2.push({ k: "Teste rápido", h: esc("Lê todas as alternativas antes de marcar. A pegadinha costuma estar na que parece óbvia. " + p.f[0]), alvo: cxQ });
     var dock = document.createElement("div"); dock.className = "j-trip a-" + p.area;
-    dock.innerHTML = '<button type="button" class="j-trip-b" data-jdk aria-label="Dicas de ' + esc(p.n) + '"><span class="j-trip-fig" data-pose="fala">' + figuraViva(p, "", "p-fala") + '</span><span class="j-trip-t"><b>' + esc(p.n) + '</b><em>Dicas · <span class="j-dn">' + D2.length + '</span></em></span><i class="j-nova"></i></button>';
+    dock.innerHTML = '<button type="button" class="j-trip-b" data-jdk aria-label="Dicas de ' + esc(p.n) + '"><span class="j-trip-av"><img src="' + RT(p.id) + '" alt=""></span><span class="j-trip-fig" data-pose="fala">' + figuraViva(p, "", "p-fala") + '</span><span class="j-trip-t"><b>' + esc(p.n) + '</b><em>Dicas · <span class="j-dn">' + D2.length + '</span></em></span><i class="j-nova"></i></button>';
     var pop = document.createElement("div"); pop.className = "j-pop a-" + p.area; document.body.appendChild(pop);
     var pan = document.createElement("div"); pan.className = "j-dicas a-" + p.area; document.body.appendChild(pan);
     document.body.appendChild(dock);
@@ -1142,6 +1143,7 @@
     function fecha() { pan.classList.remove("on"); }
     function avisa(i, txt, tag) {
       if (pan.classList.contains("on")) return;
+      if (CEL()) { if (!txt) dock.classList.add("tem"); return; }  // 24/12: no celular o balão atrapalhava a leitura; a dica abre ao tocar no avatar
       var agora = Date.now(); if (agora - ultPop < 9000) return; ultPop = agora;
       pop.innerHTML = '<p class="jf-tag">' + esc(txt ? (tag || "Tripulante") : "Nova dica") + '</p><p>' + (txt ? esc(txt) : esc(D2[i].k)) + "</p>" + (txt ? "" : "<small>Toque para ler</small>");
       pop.setAttribute("data-i", txt ? "" : i); dock.classList.add("tem"); pop.classList.add("on"); posiciona(pop);
@@ -1154,7 +1156,7 @@
       if (e.target.closest("[data-jdx]")) fecha();
       else if (e.target.closest("[data-jdp]")) abre(cur - 1);
       else if (e.target.closest("[data-jdn]")) abre(cur + 1);
-      else if (e.target.closest("[data-jdir]")) { var a = D2[cur].alvo; if (a) { scrollTo({ top: a.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); } if (innerWidth <= 900) fecha(); }
+      else if (e.target.closest("[data-jdir]")) { var a = D2[cur].alvo; if (a && !(window.PT_CENA_VAI && PT_CENA_VAI(a))) { scrollTo({ top: a.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); } if (innerWidth <= 900) fecha(); }
     });
     addEventListener("scroll", function () { if (pan.classList.contains("on")) posiciona(pan); if (pop.classList.contains("on")) posiciona(pop); }, { passive: true });
     addEventListener("keydown", function (e) { if (e.key === "Escape") fecha(); });
@@ -1569,6 +1571,7 @@
     var st = est().ex.st; document.querySelectorAll("a.bl[href*='?b=']").forEach(function (a) { if (a.querySelector(".vx-mini")) return; var k = decodeURIComponent(a.getAttribute("href").split("?b=")[1] || ""), n = st[k] || 0; var alvo = a.querySelector(".dr-p"); if (alvo) alvo.insertAdjacentHTML("beforeend", '<span class="vx-mini" title="' + n + ' de 3 estrelas">' + stHtml(n) + "</span>"); });
   }
   function proximo(li) {  // botão para pular direto ao próximo exercício sem resposta
+    if (window.PT_CENA && PT_CENA()) return;  // no pop-up da fase, o botão de seguir fica no rodapé
     if (li.querySelector(".vx-prox")) return; var L = [].slice.call(document.querySelectorAll(".exq")), i = L.indexOf(li), nx = null;
     for (var a = 1; a < L.length; a++) { var c = L[(i + a) % L.length]; if (!c.hidden && !c.classList.contains("fez") && !c.classList.contains("errou") && c.offsetParent) { nx = c; break; } }
     if (!nx) return; var fb = li.querySelector(".exa-fb"); if (!fb) return;
