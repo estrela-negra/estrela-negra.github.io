@@ -469,7 +469,7 @@
   function planProg(P) { var s = 0, ok = 0, ps = P.cont.map(prog); ps.forEach(function (p) { s += p.p; if (p.ok) ok++; }); return { p: s / P.cont.length, ok: ok, n: P.cont.length, ps: ps }; }
   function retrato(q, pose) {
     if (q === "pi") return IMG + "pi.webp"; if (q === "ent") return IMG + "entropius.webp"; if (q === "bar") return IMG + "barao.webp"; if (q === "nar") return "";
-    return window.PT_ARTE ? R + "personagens/traco/" + q + ".webp" : R + "personagens/poses/" + q + "_" + (pose || "fala") + ".webp";
+    return R + "personagens/traco/" + q + ".webp";
   }
   function nomeDe(q) { if (NOME[q]) return NOME[q]; var P = window.PT_PERS; if (P) for (var i = 0; i < P.length; i++) if (P[i].id === q) return P[i].n; return q.charAt(0).toUpperCase() + q.slice(1); }
   // 23/12 (V59): moradores dos planetas. Falam sem retrato, com nome e papel próprios. A 4ª posição de uma fala troca o nome exibido (o Pi arredondado para "3").
@@ -511,7 +511,7 @@
     if (lgi) { enquadra(); void lgi.offsetWidth; requestAnimationFrame(function () { lgi.classList.add("anda"); }); addEventListener("resize", enquadra); }
     var lado = { esq: Q(".cz-esq"), dir: Q(".cz-dir") }, ult = { esq: "", dir: "" };
     function figura(q, pose) { return q === "ban" ? IMG + "banca.webp" : retrato(q, pose); }
-    function mini(q) { return q === "ban" ? IMG + "banca_r.webp" : q === "pi" ? IMG + "pi.webp" : q === "ent" ? IMG + "entropius_r.webp" : q === "bar" ? IMG + "barao_r.webp" : R + "personagens/" + (window.PT_ARTE ? "traco/" : "") + q + "_r.webp"; }
+    function mini(q) { return q === "ban" ? IMG + "banca_r.webp" : q === "pi" ? IMG + "pi.webp" : q === "ent" ? IMG + "entropius_r.webp" : q === "bar" ? IMG + "barao_r.webp" : R + "personagens/traco/" + q + "_r.webp"; }
     function tipoDe(q) { return q === "nar" ? "nar" : q === "pi" ? "pi" : q === "ent" || q === "bar" || q === "ban" ? q : LOCAIS[q] ? "loc" : "trip"; }
     // carrega antes tudo o que a cena vai mostrar, para a personagem não "pipocar" na troca de fala
     (function () { var S = {}; falas.forEach(function (f) { var t = tipoDe(f[0]); if (t === "nar") return; if (t === "loc") { S[IMG + "pl-" + LOCAIS[f[0]][2] + ".webp"] = 1; return; } if (t !== "pi") S[figura(f[0], f[1])] = 1; S[mini(f[0])] = 1; }); Object.keys(S).forEach(function (u) { var im = new Image(); im.decoding = "async"; im.src = u; }); })();
@@ -672,7 +672,7 @@
     altura(tela);
     function vaiAte(ci, suave) { var c = P.cont[ci], mp = main.querySelector(".jp-mapa"); if (!c || !rol) return; rol.scrollTo({ left: mp.offsetWidth * c.x / 100 - rol.clientWidth / 2, top: mp.offsetHeight * c.y / 100 - rol.clientHeight * .6, behavior: suave ? "smooth" : "auto" }); }
     function poePino(ci) { pino.style.left = P.cont[ci].x + "%"; pino.style.top = P.cont[ci].y + "%"; }
-    (function ret(t) { var G = window.PT_JG, id = G && G.eu && G.pronto() ? G.eu() : ""; if (id || t > 8) pino.querySelector("img").src = R + "personagens/" + (window.PT_ARTE ? "traco/" : "") + (id || "lyra") + "_r.webp"; else setTimeout(function () { ret(t + 1); }, 400); })(0);
+    (function ret(t) { var G = window.PT_JG, id = G && G.eu && G.pronto() ? G.eu() : ""; if (id || t > 8) pino.querySelector("img").src = R + "personagens/traco/" + (id || "lyra") + "_r.webp"; else setTimeout(function () { ret(t + 1); }, 400); })(0);
     function marcaSel(ci) { eleito = ci; main.querySelectorAll(".jp-no").forEach(function (x) { x.classList.toggle("sel", +x.getAttribute("data-ci") === ci); }); }
     function abrePainel(ci, rola) {
       marcaSel(ci); painel(main, P, ci, planProg(P), aberto); doca(ci);
@@ -779,12 +779,12 @@
     var ov = document.createElement("div"); ov.className = "dsf" + (arc ? " dsf-arc" : ""); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Desafio: " + c.n); ov.style.setProperty("--c", P.cor);
     ov.innerHTML = '<div class="dsf-bg" aria-hidden="true"><img alt="" src="' + cam.src + '"></div>'
       + '<header class="dsf-topo"><button type="button" class="dsf-sai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg><span>Mapa</span></button><p class="dsf-tit"><small>' + esc(P.n) + " · fase " + (ci + 1) + " de " + P.cont.length + "</small><b>" + esc(c.n) + '</b></p><p class="dsf-luz"></p></header>'
-      + '<div class="dsf-lac"></div><div class="dsf-gu"><img class="dsf-fig" alt="" src="' + retrato(guia, "aponta") + '"><img class="dsf-rt" alt="" src="' + R + "personagens/" + (window.PT_ARTE ? "traco/" : "") + guia + '_r.webp"><p class="dsf-fala" aria-live="polite"><b style="color:' + (COR[guia] || "#6B46E5") + '">' + esc(nomeDe(guia)) + '</b><span></span></p></div>'
+      + '<div class="dsf-lac"></div><div class="dsf-gu"><img class="dsf-fig" alt="" src="' + retrato(guia, "aponta") + '"><img class="dsf-rt" alt="" src="' + R + "personagens/traco/" + guia + '_r.webp"><p class="dsf-fala" aria-live="polite"><b style="color:' + (COR[guia] || "#6B46E5") + '">' + esc(nomeDe(guia)) + '</b><span></span></p></div>'
       + '<section class="dsf-cx" tabindex="-1"><p class="dsf-esp">Preparando o desafio…</p></section>';
     document.body.appendChild(ov); document.documentElement.classList.add("jn-on");
     var cx = ov.querySelector(".dsf-cx"), im = ov.querySelector(".dsf-bg img"), lac = ov.querySelector(".dsf-lac");
     function enq() { camera(im, cam, innerWidth > 900 ? "esq" : "voz"); } enq(); addEventListener("resize", enq);
-    function fala(t, pose) { var f = ov.querySelector(".dsf-fala span"); f.textContent = t; f.parentNode.classList.remove("pop"); void f.offsetWidth; f.parentNode.classList.add("pop"); if (pose && !window.PT_ARTE) ov.querySelector(".dsf-fig").src = retrato(guia, pose); }
+    function fala(t, pose) { var f = ov.querySelector(".dsf-fala span"); f.textContent = t; f.parentNode.classList.remove("pop"); void f.offsetWidth; f.parentNode.classList.add("pop"); }
     function placar() {
       var h = ""; for (var i = 0; i < N; i++) h += '<i class="' + (i < feitos ? "ab" : i === feitos ? "at" : "") + '">' + (i < feitos ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : i + 1) + "</i>";
       lac.innerHTML = h; lac.setAttribute("aria-label", feitos + " de " + N + " lacres abertos"); ov.style.setProperty("--q", (feitos / N).toFixed(2));
