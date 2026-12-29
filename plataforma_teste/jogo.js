@@ -803,7 +803,7 @@
   // 28/12 (V75): Jogar = cartão da fase em que o aluno está (cenário do lugar, nome, caminho do planeta) e um botão que já leva para ela
   function jogarCard() {
     var x = null; try { x = JSON.parse(localStorage.getItem("pt_jor_prox") || "null"); } catch (e) {}
-    var novo = !x || !x.id; if (novo) x = { id: "abaco", pl: "Ábaco", f: "Torre do Ábaco", i: 0, n: 7, x: 53.1, y: 85.4, v: [] };
+    var novo = !x || !x.id; if (novo) x = { id: "abaco", pl: "Ábaco", f: "Mercado das Moedas", i: 0, n: 7, x: 18.5, y: 78, v: [] };
     var s = 2.4, pos = function (v) { return Math.max(0, Math.min(100, (v / 100 * s - .5) / (s - 1) * 100)).toFixed(1) + "%"; }, pt = "";
     for (var k = 0; k < x.n; k++) pt += '<i class="' + (x.v && x.v[k] ? "ok" : k === x.i && x.f ? "at" : "") + '"></i>';
     return '<a class="jplay" href="' + R + "jornada/" + (novo ? "" : x.f ? "#" + x.id : "#c" + (x.cap || 1)) + '"' + (novo || !x.f ? "" : " data-segue") + ">"
