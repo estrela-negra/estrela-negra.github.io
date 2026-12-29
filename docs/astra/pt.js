@@ -1829,7 +1829,7 @@
     if (window.EN_SLIDES) window.EN_SLIDES.prepara(mat, { t: C[AC].aulas[AI - 1][0], ano: anoI(anoDe(AC, AI)).l, area: C[AC].area });
     var gr = {}; PASSOS.forEach(function (p) { gr[p[0]] = []; });
     [].slice.call(mat.children).forEach(function (el) {
-      var k = el.matches(".mx-gancho") ? "missao" : el.matches(".sl-casa") ? "slides" : el.matches(".mx-brinque") ? "brinque" : el.matches(".mx-relampago") ? "teste" : el.matches(".box.fx,.box.er") ? "formulas" : el.matches(".box.ex") ? "exemplos" : el.matches(".box.exr") ? "exercicios" : el.matches("#pt-quiz,#pt-cards") ? "teste" : "teoria";
+      var k = el.matches(".mx-gancho") ? "missao" : el.matches(".sl-casa") ? "slides" : el.matches(".mx-brinque") ? "brinque" : el.matches(".mx-relampago") ? "teste" : el.matches(".box.fx,.box.er") ? "formulas" : el.matches(".box.ex,.rf-mt") ? "exemplos" : el.matches(".box.exr") ? "exercicios" : el.matches("#pt-quiz,#pt-cards") ? "teste" : "teoria";
       if (k === "teste" && !el.children.length) return; gr[k].push(el);
     });
     var L = PASSOS.filter(function (p) { return gr[p[0]].length; }).map(function (p) { return MX && p[0] === "teste" ? ["teste", "Desafio", "O desafio relâmpago com combo e, depois, o teste do conteúdo."] : p; }); if (L.length < 2) return;
@@ -1869,7 +1869,7 @@
     return { pose: "acao", txt: pl(n(".qz-i"), "questão", "questões") + " com correção na hora. Fechando o teste, o conteúdo vale +" + LUZ_AULA + " de luz." };
   }
   function auResumo(k, els) {
-    var n = 0; els.forEach(function (el) { n += k === "teoria" ? (el.tagName === "H2" ? 1 : 0) : k === "exemplos" ? 1 : k === "exercicios" ? el.querySelectorAll(".exq").length : k === "teste" ? el.querySelectorAll(".qz-i").length : k === "formulas" ? el.querySelectorAll("li").length : 0; });
+    var n = 0; els.forEach(function (el) { n += k === "teoria" ? (el.tagName === "H2" ? 1 : 0) : k === "exemplos" ? (el.matches(".box.ex") ? 1 : 0) : k === "exercicios" ? el.querySelectorAll(".exq").length : k === "teste" ? el.querySelectorAll(".qz-i").length : k === "formulas" ? el.querySelectorAll("li").length : 0; });
     if (k === "slides") return pl(els[0].querySelectorAll(".sl").length, "slide"); if (k === "missao") return "palpite"; if (k === "brinque") { var nb = 0; els.forEach(function (el) { nb += el.querySelectorAll(".mx-w").length; }); return pl(nb, "missão", "missões"); }
     if (k === "teste" && els.some(function (el) { return el.matches(".mx-relampago"); })) { var nq = 0; els.forEach(function (el) { nq += el.querySelectorAll(".qz-i").length; }); return "relâmpago" + (nq ? " + " + pl(nq, "questão", "questões") : ""); }
     return k === "teoria" ? (n ? pl(n, "seção", "seções") : "leitura") : k === "exemplos" ? pl(n, "resolvido", "resolvidos") : k === "exercicios" ? pl(n, "exercício") : k === "teste" ? pl(n, "questão", "questões") : pl(n, "item", "itens");
@@ -1896,6 +1896,11 @@
     if (CENA) { main.scrollTop = 0; delete CN_I[k]; cenaPe(); } else if (!ini) { var nv = document.getElementById("au-passos"); scrollTo({ top: nv.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }); }
     var sm = document.querySelector('.au-p[data-p="' + i + '"]'); if (sm) { montaSims(sm); if (window.EN_MISSAO) window.EN_MISSAO.monta(sm); if (window.EN_SLIDES) window.EN_SLIDES.mostra(sm); }
   }
+  document.addEventListener("click", function (ev) {  // V95: pergunta rápida no fim de cada parte da Teoria (sem nota)
+    var b = ev.target.closest("[data-rf]"); if (!b) return; var cx = b.closest(".rf-ch"), ok = b.getAttribute("data-rf") === "1", rs = cx.querySelector(".rf-rs");
+    cx.querySelectorAll("[data-rf]").forEach(function (x) { x.classList.remove("rf-si", "rf-na"); }); b.classList.add(ok ? "rf-si" : "rf-na");
+    rs.innerHTML = b.querySelector("template").innerHTML; rs.hidden = false;
+  });
   function auProg() { var nv = document.getElementById("au-passos"); if (!nv || !AU_L) return; var d = AU_L.filter(function (p) { return auFeito(p[0]); }).length; nv.style.setProperty("--au", (100 * d / AU_L.length) + "%"); }
   document.addEventListener("keydown", function (ev) {
     if (!AU_L || ev.target.closest("input,textarea,select,[contenteditable]") || ev.metaKey || ev.ctrlKey || ev.altKey) return;
@@ -2663,7 +2668,7 @@
     var form = !g || g.t === "aberta"
       ? '<div class="exa exa-ab"><p class="exa-l">Resolva no papel, abra a resolução e diga como foi.</p><div class="auto"' + (est ? "" : " hidden") + '><span>Como foi?</span><button type="button" data-exab="1" class="' + (est && est.s ? "on" : "") + '">Acertei</button><button type="button" data-exab="0" class="' + (est && !est.s ? "on no" : "") + '">Errei ou travei</button></div></div>'
       : '<form class="exa" data-exf autocomplete="off"><label class="exa-l">Sua resposta</label><div class="exa-in"><input name="r" type="text" spellcheck="false" placeholder="' + esc(dica) + '"' + (est ? " disabled" : "") + ">" + (g.u ? '<span class="exa-u">' + esc(g.u) + "</span>" : "") + '</div><button class="vpill exa-b"' + (est ? " hidden" : "") + '>Conferir</button><button type="button" class="vpill lin exa-de"' + (est ? "" : " hidden") + ' data-exde>Refazer</button></form>';
-    return form + fb + '<details class="exa-res"' + (est && !est.s ? " open" : "") + '><summary>Ver a resolução</summary><p>' + r + "</p></details>";
+    return form + fb + '<details class="exa-res"' + (est && !est.s ? " open" : "") + '><summary>Ver a resolução</summary>' + emPassos(r) + "</details>";
   }
   function exResultado(li, s, g, n) {
     li.classList.toggle("fez", !!s); li.classList.toggle("errou", !s); li.classList.remove("tenta");
@@ -2697,6 +2702,11 @@
     var ab = li.querySelector(".exa-ab .auto"); if (ab) { ab.hidden = false; return; }
     var k = li.getAttribute("data-exk"); if (!exEstado(k) && !li.classList.contains("fez")) { var g = exGab(li); exMarca(k, 0, +(li.getAttribute("data-tent") || 0)); exResultado(li, 0, g, 0); li.querySelector(".exa-fb").innerHTML = "<b>Abriu a resolução antes de acertar.</b> <span>Conta como travei" + (g && g.t !== "aberta" ? ". Resposta: " + esc(exGabTxt(g)) : "") + ". Refaz depois sem olhar.</span>"; li.dispatchEvent(new CustomEvent("pt:ex", { bubbles: true, detail: { k: k, s: 0 } })); }
   }, true);
+  function emPassos(r) {  // V95: "Passo 1: … Passo 2: …" vira lista numerada (igual ao _passos do gerador)
+    var q = String(r).split(/(?=\bPasso \d+\b)/), ini = /^Passo \d/.test(q[0]) ? "" : q.shift().trim();
+    if (q.length < 2 || [ini].concat(q).some(function (x) { return ["b", "span", "i", "em", "strong", "p", "div"].some(function (t) { return (x.match(new RegExp("<" + t + "\\b", "g")) || []).length !== x.split("</" + t + ">").length - 1; }); })) return "<p>" + r + "</p>";
+    return (ini ? "<p>" + ini + "</p>" : "") + '<ol class="rf-ps rf-pz">' + q.map(function (x) { x = x.replace(/^Passo \d+(?:\s*\(([^)<]*)\))?\s*[:.,;–-]?\s*/, function (m, a) { return a ? a + ": " : ""; }).trim(); return "<li>" + x.charAt(0).toUpperCase() + x.slice(1) + "</li>"; }).join("") + "</ol>";
+  }
   function exMonta(root, legado) {  // troca o "Ver resposta" estático pelo campo de resposta com correção
     (root || document).querySelectorAll(".exq[data-gab]").forEach(function (q, i) {
       if (q.getAttribute("data-exm")) return; q.setAttribute("data-exm", 1);

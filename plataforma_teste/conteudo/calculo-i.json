@@ -40,7 +40,7 @@
      "h": "Continuidade e o teorema do valor intermediário",
      "p": [
       "Uma função é <b>contínua</b> em \\(a\\) se três condições valem: \\(f(a)\\) existe, o limite em \\(a\\) existe e os dois são iguais. Intuitivamente, é poder desenhar o gráfico sem tirar o lápis do papel. Polinômios, senos, cossenos e exponenciais são contínuos em todo o domínio, e somas, produtos, quocientes e composições de contínuas são contínuas.",
-      "As descontinuidades têm três cores: removível (o limite existe, mas \\(f(a)\\) falta ou está errado, e dá para consertar), de salto (laterais diferentes) e infinita (assíntota vertical). Em função definida por partes, escolha o valor do parâmetro que faz os limites laterais coincidirem.",
+      "As descontinuidades são de três tipos: removível (o limite existe, mas \\(f(a)\\) falta ou está errado, e dá para consertar), de salto (laterais diferentes) e infinita (assíntota vertical). Em função definida por partes, escolha o valor do parâmetro que faz os limites laterais coincidirem.",
       "O <b>teorema do valor intermediário</b> diz que uma função contínua em \\([a,b]\\) assume todos os valores entre \\(f(a)\\) e \\(f(b)\\). Em particular, se \\(f(a)\\) e \\(f(b)\\) têm sinais opostos, existe uma raiz entre \\(a\\) e \\(b\\). Dessa ideia nasce o método da bisseção: calcule o sinal no meio do intervalo e fique com a metade que ainda troca de sinal. Após \\(n\\) passos o intervalo mede \\((b-a)/2^n\\); partindo de \\([0,1]\\), 20 passos garantem a raiz com erro menor que \\(10^{-6}\\), porque \\(2^{20}\\approx1{,}05\\times10^6\\).",
       "Na física, continuidade é quase sempre uma hipótese silenciosa: a posição de um corpo não salta, a temperatura de uma barra varia suavemente. As descontinuidades que aparecem são idealizações úteis. Uma chave que liga um circuito em \\(t=0\\) é modelada por uma tensão que salta de 0 para \\(V_0\\) (um degrau, descontinuidade de salto); já a corrente num indutor não pode saltar, porque \\(V=L\\,\\frac{di}{dt}\\) exigiria tensão infinita. Saber onde uma grandeza é contínua é saber o que a natureza permite."
      ]
@@ -958,7 +958,7 @@
       "Quando \\(f\\) cresce como uma reta inclinada, há <b>assíntota oblíqua</b> \\(y=mx+b\\), com \\(m=\\lim\\frac{f(x)}{x}\\) e \\(b=\\lim\\,[f(x)-mx]\\). Em funções racionais com grau do numerador uma unidade acima do denominador, basta dividir: \\(f(x)=\\frac{x^2+1}{x-1}=x+1+\\frac{2}{x-1}\\). Para \\(x\\) grande, o resto \\(\\frac{2}{x-1}\\) some, e a assíntota é \\(y=x+1\\); a vertical é \\(x=1\\).",
       "Funções não racionais também têm assíntotas oblíquas, e aí as fórmulas de \\(m\\) e \\(b\\) são indispensáveis. Para \\(f(x)=\\sqrt{x^2+1}\\), quando \\(x\\to+\\infty\\), \\(m=\\lim\\frac{\\sqrt{x^2+1}}{x}=1\\) e \\(b=\\lim\\left(\\sqrt{x^2+1}-x\\right)=\\lim\\frac{1}{\\sqrt{x^2+1}+x}=0\\): assíntota \\(y=x\\) à direita e, por simetria, \\(y=-x\\) à esquerda. É a forma da energia relativística \\(E=\\sqrt{p^2c^2+m^2c^4}\\), que para momento grande se aproxima de \\(E=pc\\).",
       "O comportamento no infinito decide a escala: um modelo de população, um potencial que cai com a distância ou uma resposta de circuito que se estabiliza são, todos, perguntas sobre assíntotas. Antes de qualquer conta de derivada, pergunte-se «para onde a função vai nas pontas?». Muitas vezes a resposta já elimina metade dos desenhos possíveis.",
-      "Há também assíntotas que não vêm de denominadores. \\(f(x)=e^{-x}\\operatorname{sen}x\\) tende a 0 quando \\(x\\to\\infty\\) cruzando o eixo infinitas vezes: a assíntota horizontal pode ser cortada pelo gráfico, ao contrário da vertical. E \\(f(x)=\\ln x\\) tem assíntota vertical em \\(x=0\\) mas nenhuma horizontal, porque cresce sem limite, ainda que devagar: \\(\\ln x\\) só passa de 10 depois de \\(x\\approx22\\,000\\)."
+      "Há também assíntotas que não vêm de denominadores. \\(f(x)=e^{-x}\\operatorname{sen}x\\) tende a 0 quando \\(x\\to\\infty\\) cruzando o eixo infinitas vezes: a assíntota horizontal pode ser cortada pelo gráfico quantas vezes for; a vertical, no máximo uma. E \\(f(x)=\\ln x\\) tem assíntota vertical em \\(x=0\\) mas nenhuma horizontal, porque cresce sem limite, ainda que devagar: \\(\\ln x\\) só passa de 10 depois de \\(x\\approx22\\,000\\)."
      ]
     },
     {
@@ -2202,7 +2202,7 @@
      "p": [
       "A família mais importante é a das potências. No infinito, \\(\\int_1^\\infty\\frac{dx}{x^p}\\) converge se e somente se \\(p\\gt1\\), e então vale \\(\\frac{1}{p-1}\\). Perto de zero é o contrário: \\(\\int_0^1\\frac{dx}{x^p}\\) converge se e somente se \\(p\\lt1\\), valendo \\(\\frac{1}{1-p}\\). Em \\(p=1\\) as duas divergem, porque \\(\\ln x\\) vai a \\(\\infty\\) nas duas pontas. Exemplos: \\(\\int_1^\\infty\\frac{dx}{x^2}=1\\), \\(\\int_0^1\\frac{dx}{\\sqrt x}=2\\), \\(\\int_1^\\infty\\frac{dx}{\\sqrt x}=\\infty\\).",
       "Exponenciais decrescentes sempre convergem no infinito: \\(\\int_0^\\infty e^{-ax}\\,dx=\\frac1a\\) para \\(a\\gt0\\). Integrando por partes, \\(\\int_0^\\infty x\\,e^{-x}\\,dx=1\\), e de modo geral a <b>função gama</b> \\(\\Gamma(s)=\\int_0^\\infty t^{s-1}e^{-t}\\,dt\\) satisfaz \\(\\Gamma(s+1)=s\\,\\Gamma(s)\\), com \\(\\Gamma(1)=1\\). Logo \\(\\Gamma(n+1)=n!\\), e o fatorial ganha uma extensão aos reais; por exemplo, \\(\\Gamma(1/2)=\\sqrt\\pi\\).",
-      "Um paradoxo instrutivo: girando \\(y=1/x\\), \\(x\\ge1\\), em torno do eixo \\(x\\), obtém-se a «trombeta de Gabriel». O volume é \\(\\pi\\int_1^\\infty\\frac{dx}{x^2}=\\pi\\), finito, mas a área da superfície é \\(\\ge2\\pi\\int_1^\\infty\\frac{dx}{x}=\\infty\\). Daria para enchê-la de tinta, mas não para pintá-la por dentro. A diferença está só entre \\(p=2\\) e \\(p=1\\).",
+      "Um paradoxo instrutivo: girando \\(y=1/x\\), \\(x\\ge1\\), em torno do eixo \\(x\\), obtém-se a «trombeta de Gabriel». O volume é \\(\\pi\\int_1^\\infty\\frac{dx}{x^2}=\\pi\\), finito, mas a área da superfície é \\(\\ge2\\pi\\int_1^\\infty\\frac{dx}{x}=\\infty\\). Daria para enchê-la de tinta, mas não para cobrir a superfície com uma camada de espessura constante. A diferença está só entre \\(p=2\\) e \\(p=1\\).",
       "O resultado \\(\\Gamma(1/2)=\\sqrt\\pi\\) não é curiosidade: ele aparece no volume de esferas em \\(n\\) dimensões e na física estatística, onde a energia média de um gás ideal monoatômico, \\(\\frac32k_BT\\), sai de uma razão de funções gama. Em probabilidade, \\(n!\\) para \\(n\\) grande é estimado pela fórmula de Stirling, \\(n!\\approx\\sqrt{2\\pi n}\\,(n/e)^n\\), que também nasce de uma integral imprópria."
      ]
     },
@@ -2395,7 +2395,7 @@
       "\\(p\\gt0\\)",
       "\\(p\\lt1\\)",
       "\\(p\\gt1\\)",
-      "para todo \\(p\\gt0\\)"
+      "\\(p\\le1\\)"
      ],
      "c": 3,
      "com": "Converge para \\(p\\gt1\\), com valor \\(\\frac{1}{p-1}\\). Em \\(p=1\\) diverge (\\(\\ln b\\to\\infty\\)). A pegadinha \\(p\\lt1\\) é a condição para \\(\\int_0^1\\frac{dx}{x^p}\\), perto de zero."

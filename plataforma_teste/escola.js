@@ -549,7 +549,7 @@
   M.tex = function (el) {
     if (!KX) KX = (window.renderMathInElement ? Promise.resolve() : (window.katex ? Promise.resolve() : js(BASE + "katex/katex.min.js")).then(function () { return js(BASE + "katex/auto-render.min.js"); }))
       .then(function () { if (!document.querySelector('link[href*="katex.min.css"]')) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = BASE + "katex/katex.min.css"; document.head.appendChild(l); } });
-    return KX.then(function () { try { renderMathInElement(el, KOP); } catch (e) {} }).catch(function () {});
+    return KX.then(function () { try { renderMathInElement(el, KOP); [].forEach.call(el.querySelectorAll(".katex"), function (k) { var n = k.parentNode && k.parentNode.classList.contains("katex-display") ? null : k.nextSibling || (k.parentNode.childNodes.length === 1 && k.parentNode.nextSibling), m = n && n.nodeType === 3 && /^[.,;:!?)]+(?=\s|$)/.exec(n.data), b = k.querySelectorAll(".katex-html>.base"); if (m && b.length) { b[b.length - 1].appendChild(document.createTextNode(m[0])); n.data = n.data.slice(m[0].length); } }); } catch (e) {} }).catch(function () {});
   };
   // sons curtos e discretos (dá para desligar no alto-falante do treino; a escolha fica salva)
   var AC = null, MUDO = localStorage.getItem("astra_tr_mudo") === "1";
@@ -787,34 +787,41 @@
   function monta(mat, o) {
     var L = [], q = function (s) { return mat.querySelector(s); }, qa = function (s) { return [].slice.call(mat.querySelectorAll(s)); }, inn = q(".sb-in"), at = null;
     function ad(k, t, h, k2) { L.push('<article class="sl sl-' + k + (k2 ? " " + k2 : "") + '"><div class="sl-in">' + (t ? "<h3>" + t + "</h3>" : "") + '<div class="sl-c">' + h + "</div></div></article>"); }
+    // V96: no celular, cada quadro da cena vira um slide, para a letra continuar legível
+    function um(ce) { return ce.querySelectorAll("svg.il").length < 2 ? "sl-ce sl-ce1" : "sl-ce"; }  // V96: cena única ocupa a altura do slide, com título e legenda ao lado
+    function umPor(ce, t, lg) {
+      var qd = ce.matches(".ar") && innerWidth <= 640 ? ce.querySelectorAll("svg") : []; if (qd.length < 2) return false;
+      [].forEach.call(qd, function (x) { var um = ce.cloneNode(false); um.className = "il-g ar il-1 il-um"; um.appendChild(x.cloneNode(true)); ad("fig", t, um.outerHTML + lg, "sl-ce"); }); return true;
+    }
     ad("capa", "", '<p class="sl-k">' + esc(o.area) + " · " + esc(o.ano) + "</p><h2>" + esc(o.t) + "</h2><p>" + (inn ? q(".sb-fr").innerHTML : (q(".intro") || { innerHTML: "" }).innerHTML) + "</p>" + ((document.querySelector(".aula-cab .mv") || {}).outerHTML || "").replace(/^(.+)$/, '<span class="sl-art">$1</span>'));
     if (inn) { ad("gan", "Para que serve", "<p>" + q(".sb-ga").innerHTML + "</p>"); ad("pal", "Palavras novas", "<dl>" + inn.querySelector("dl").innerHTML + "</dl>"); }
     [].slice.call(mat.children).forEach(function (el) {
       if (el.matches("h2[id]")) { at = el.innerHTML; el._sl = 0; return; }
       if (!at) return;
       if (el.matches(".sb")) {
-        var v = el.querySelector(".sb-v"), s = el.querySelector(".sb-s").innerHTML;
-        ad("sec", at, "<div><p>" + s + "</p></div>" + (v ? '<div class="sl-v">' + v.innerHTML + "</div>" : ""), v ? "tem-v" : "");
+        var v = el.querySelector(".sb-v"), ce = v && v.querySelector(".il-g"), s = el.querySelector(".sb-s").innerHTML;
+        if (ce) { ad("sec", at, "<div><p>" + s + "</p></div>"); var lg = "<p>" + v.querySelector(".vz-l").innerHTML + "</p>"; if (!umPor(ce, at, lg)) ad("fig", at, ce.outerHTML + lg, um(ce)); }  // V95: a cena ganha um slide só dela
+        else ad("sec", at, "<div><p>" + s + "</p></div>" + (v ? '<div class="sl-v">' + v.innerHTML + "</div>" : ""), v ? "tem-v" : "");
         ad("exr", "Exemplo rápido", '<p class="sl-k">' + at + "</p>" + ol([].map.call(el.querySelectorAll(".sb-ex li"), function (x) { return x.innerHTML; }), true, true));
-      } else if (el.matches("figure.fig")) { var f = el.querySelector("svg"), l = el.querySelector("figcaption"); if (f) ad("fig", at, lim(f).outerHTML + (l ? "<p>" + l.innerHTML + "</p>" : "")); }
+      } else if (el.matches("figure.fig")) { var f = el.querySelector(".il-g") || el.querySelector("svg"), l = el.querySelector("figcaption"); if (f) { var lf = l ? "<p>" + l.innerHTML + "</p>" : ""; if (f.matches(".ar") && !umPor(f, at, lf)) ad("fig", at, f.outerHTML + lf, um(f)); else if (!f.matches(".ar")) ad("fig", at, lim(f).outerHTML + lf); } }
       else if (!inn && el.tagName === "P" && el.previousElementSibling && el.previousElementSibling.matches("h2[id]")) ad("sec", at, "<div><p>" + el.innerHTML + "</p></div>");
       else if (el.matches(".box")) at = null;
     });
     function partes(A, mx, n) { var R = [[]], t = 0; A.forEach(function (x) { var z = tam(x), u = R[R.length - 1]; if (u.length && (t + z > mx || u.length >= n)) { R.push(u = []); t = 0; } u.push(x); t += z; }); return R; }  // o que é longo vira mais de um slide
     function conta(k, t, p, r) {
-      var A = passos(r), tq = tam(p), tr = A.reduce(function (s, x) { return s + tam(x); }, 0), junto = tq + tr < 330 && A.length < 5, P = partes(A, 300, 4), n = 1;
+      var A = Array.isArray(r) ? r : passos(r), tq = tam(p), tr = A.reduce(function (s, x) { return s + tam(x); }, 0), junto = tq + tr < 330 && A.length < 5, P = partes(A, 300, 4), n = 1;
       if (junto) return ad(k, t, '<p class="sl-q">' + p + "</p>" + ol(A, true));
       ad(k, t, '<p class="sl-q">' + p + '</p><p class="sl-t">Tente no papel antes de continuar.</p>');
       P.forEach(function (x, i) { ad(k, i ? "Continuando a conta" : "Passo a passo", '<ol class="sl-ol" style="counter-reset:s ' + (n - 1) + '">' + x.map(function (y) { return '<li class="fr">' + y + "</li>"; }).join("") + "</ol>"); n += x.length; });
     }
     var fx = qa(".box.fx li"); partes(fx.map(function (x) { return x.innerHTML; }), 1e9, 2).forEach(function (P) { if (P.length) ad("for", fx.length > 1 ? "Fórmulas para guardar" : "Fórmula para guardar", '<ul class="sl-fx">' + P.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"); });
-    qa(".box.ex").slice(0, 2).forEach(function (x) { var p = x.querySelector("p"), r = x.querySelector("details p"); if (p && r) conta("ex", "Vamos resolver juntos", p.innerHTML, r.innerHTML); });
+    qa(".box.ex:not(.rf-ex)").slice(0, 2).forEach(function (x) { var p = x.querySelector("p"), r = x.querySelector("details p"), li = [].map.call(x.querySelectorAll(".rf-pz li"), function (y) { return y.innerHTML; }); if (p && (r || li.length)) conta("ex", "Vamos resolver juntos", p.innerHTML, li.length ? (r ? [r.innerHTML] : []).concat(li) : r.innerHTML); });
     var er = qa(".box.er li"); partes(er.slice(0, 3).map(function (x) { return x.innerHTML; }), 330, 3).forEach(function (P) { if (P.length) ad("err", "Cuidado com isto", '<ul class="sl-ul">' + P.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"); });
     var eq = qa(".exq"); [eq[0], eq[3]].filter(Boolean).forEach(function (x) { var p = x.querySelector("p"), r = x.querySelector("details p"); if (!p || !r) return; if (tam(p.innerHTML) + tam(r.innerHTML) < 340) ad("vez", "Agora é a sua vez", '<p class="sl-q">' + p.innerHTML + '</p><div class="fr sl-r"><b>Resposta</b><p>' + r.innerHTML + "</p></div>"); else { ad("vez", "Agora é a sua vez", '<p class="sl-q">' + p.innerHTML + '</p><p class="sl-t">Resolva no papel. A resposta está no próximo slide.</p>'); ad("vez", "Confira a sua resposta", '<div class="sl-r"><p>' + r.innerHTML + "</p></div>"); } });
     var re = qa(".sb-re li"); if (re.length) ad("res", "Guarde isto", '<ul class="sl-ul">' + re.map(function (x) { return "<li>" + x.innerHTML + "</li>"; }).join("") + "</ul>");
     return L;
   }
-  function cabe(sl) { var a = sl.querySelector(".sl-in"), k = sl.querySelector(".sl-c"), z = 1; if (!a || !a.clientHeight) return; sl.classList.remove('larga', 'rola', 'curta'); sl.style.setProperty("--z", 1); var it = [].slice.call(sl.querySelectorAll('.sl-fx li,.vz-f,.sl-v')); it.concat([].slice.call(sl.querySelectorAll('.sl-q,.sl-ol li,.sl-ul li,.sl-r p'))).forEach(function (x) { var f = 1; x.style.setProperty('--f', 1); while (x.scrollWidth > x.clientWidth + 2 && f > .5) { f -= .06; x.style.setProperty('--f', f.toFixed(2)); } if (x.scrollWidth > x.clientWidth + 2) sl.classList.add('larga'); }); if (sl.classList.contains('tem-v') && k.scrollHeight > k.clientHeight + 2) sl.classList.add('curta'); while ((a.scrollHeight > a.clientHeight + 2 || k.scrollHeight > k.clientHeight + 2 || k.scrollWidth > k.clientWidth + 2 || a.scrollWidth > a.clientWidth + 2 || it.some(function (x) { return x.scrollWidth > x.clientWidth + 2; })) && z > .52) { z -= .04; sl.style.setProperty("--z", z.toFixed(2)); } sl.classList.toggle("rola", z <= .52); }
+  function cabe(sl) { var a = sl.querySelector(".sl-in"), k = sl.querySelector(".sl-c"), z = 1; if (!a || !a.clientHeight) return; sl.classList.remove('larga', 'rola', 'curta'); sl.style.setProperty("--z", 1); var it = [].slice.call(sl.querySelectorAll('.sl-fx li,.sl-fx .fx-f,.sl-fx .katex-display,.vz-f,.sl-v')); it.concat([].slice.call(sl.querySelectorAll('.sl-q,.sl-ol li,.sl-ul li,.sl-r p'))).forEach(function (x) { var f = 1; x.style.setProperty('--f', 1); while (x.scrollWidth > x.clientWidth + 2 && f > .5) { f -= .06; x.style.setProperty('--f', f.toFixed(2)); } if (x.scrollWidth > x.clientWidth + 2) { sl.classList.add('larga'); if (sl.classList.contains('sl-for')) x.style.setProperty('--f', .82); } }); if (sl.classList.contains('tem-v') && k.scrollHeight > k.clientHeight + 2) sl.classList.add('curta'); while ((a.scrollHeight > a.clientHeight + 2 || k.scrollHeight > k.clientHeight + 2 || k.scrollWidth > k.clientWidth + 2 || a.scrollWidth > a.clientWidth + 2 || it.some(function (x) { return x.scrollWidth > x.clientWidth + 2; })) && z > .52) { z -= .04; sl.style.setProperty("--z", z.toFixed(2)); } sl.classList.toggle("rola", z <= .52); }
   function frs(x) { return [].slice.call(x.querySelectorAll(".fr")); }
   function pinta() {
     var c = S.c; S.L.forEach(function (x, i) { x.classList.toggle("on", i === S.i); x.setAttribute("aria-hidden", S.pg ? "false" : String(i !== S.i)); });

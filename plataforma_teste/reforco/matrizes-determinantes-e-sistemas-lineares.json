@@ -1,0 +1,844 @@
+{
+ "slug": "matrizes-determinantes-e-sistemas-lineares",
+ "aulas": {
+  "Matrizes: tipos e operações": {
+   "metas": [
+    "Localizar um número pela linha e pela coluna, usando \\(a_{ij}\\).",
+    "Montar uma matriz a partir de uma regra.",
+    "Somar, subtrair e multiplicar matrizes por um número.",
+    "Reconhecer transposta, identidade e matriz simétrica."
+   ],
+   "antes": [
+    "Contas com números negativos",
+    "Resolver equação do 1º grau"
+   ],
+   "metodo": [
+    "Escreva o que cada linha e cada coluna representam.",
+    "Anote a ordem ao lado de cada matriz: linhas primeiro, colunas depois.",
+    "Se houver uma regra, desenhe a grade vazia, escreva os índices e calcule casa por casa.",
+    "Em soma ou igualdade, compare as ordens e trabalhe posição por posição.",
+    "Em equação com matrizes, isole \\(X\\) como você faz com números.",
+    "No fim, refaça a conta de um elemento só, de preferência um que tenha sinal negativo."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Máquina de bebidas com 3 linhas e 4 colunas; só a garrafa da linha 2, coluna 3 é vermelha\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"276\" width=\"440\" height=\"54\" rx=\"0\" class=\"s2\"/><ellipse cx=\"226\" cy=\"303\" rx=\"140\" ry=\"9\" class=\"so\"/><rect x=\"112\" y=\"292\" width=\"26\" height=\"10\" rx=\"2\" class=\"ni1\"/><rect x=\"302\" y=\"292\" width=\"26\" height=\"10\" rx=\"2\" class=\"ni1\"/><rect x=\"96\" y=\"20\" width=\"248\" height=\"276\" rx=\"18\" class=\"s5\"/><rect x=\"96\" y=\"20\" width=\"236\" height=\"276\" rx=\"18\" class=\"s4\"/><rect x=\"128\" y=\"52\" width=\"196\" height=\"198\" rx=\"8\" class=\"ni1\"/><rect x=\"134\" y=\"58\" width=\"184\" height=\"186\" rx=\"3\" class=\"ni2\"/><text x=\"113\" y=\"95\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">1</text><rect x=\"134\" y=\"113\" width=\"184\" height=\"7\" rx=\"0\" class=\"ni3\"/><path d=\"M152.0 67h10v8q0 6 6 11v24q0 3 -3 3h-16q-3 0 -3 -3v-24q6 -5 6 -11z\" class=\"cr2\"/><path d=\"M159.0 67h3v8q0 6 6 11v24q0 3 -3 3h-6z\" class=\"cr3\"/><rect x=\"151\" y=\"62\" width=\"12\" height=\"7\" rx=\"2\" class=\"cr3\"/><rect x=\"146\" y=\"91\" width=\"22\" height=\"11\" rx=\"0\" class=\"cr0\"/><path d=\"M198.0 67h10v8q0 6 6 11v24q0 3 -3 3h-16q-3 0 -3 -3v-24q6 -5 6 -11z\" class=\"cr2\"/><path d=\"M205.0 67h3v8q0 6 6 11v24q0 3 -3 3h-6z\" class=\"cr3\"/><rect x=\"197\" y=\"62\" width=\"12\" height=\"7\" rx=\"2\" class=\"cr3\"/><rect x=\"192\" y=\"91\" width=\"22\" height=\"11\" rx=\"0\" class=\"cr0\"/><path d=\"M244.0 67h10v8q0 6 6 11v24q0 3 -3 3h-16q-3 0 -3 -3v-24q6 -5 6 -11z\" class=\"cr2\"/><path d=\"M251.0 67h3v8q0 6 6 11v24q0 3 -3 3h-6z\" class=\"cr3\"/><rect x=\"243\" y=\"62\" width=\"12\" height=\"7\" rx=\"2\" class=\"cr3\"/><rect x=\"238\" y=\"91\" width=\"22\" height=\"11\" rx=\"0\" class=\"cr0\"/><path d=\"M290.0 67h10v8q0 6 6 11v24q0 3 -3 3h-16q-3 0 -3 -3v-24q6 -5 6 -11z\" class=\"cr2\"/><path d=\"M297.0 67h3v8q0 6 6 11v24q0 3 -3 3h-6z\" class=\"cr3\"/><rect x=\"289\" y=\"62\" width=\"12\" height=\"7\" rx=\"2\" class=\"cr3\"/><rect x=\"284\" y=\"91\" width=\"22\" height=\"11\" rx=\"0\" class=\"cr0\"/><text x=\"113\" y=\"157\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">2</text><rect x=\"134\" y=\"175\" width=\"184\" height=\"7\" rx=\"0\" class=\"ni3\"/><path d=\"M152.0 129h10v8q0 6 6 11v24q0 3 -3 3h-16q-3 0 -3 -3v-24q6 -5 6 -11z\" class=\"cr2\"/><path d=\"M159.0 129h3v8q0 6 6 11v24q0 3 -3 3h-6z\" class=\"cr3\"/><rect x=\"151\" y=\"124\" width=\"12\" height=\"7\" rx=\"2\" class=\"cr3\"/><rect x=\"146\" y=\"153\" width=\"22\" height=\"11\" rx=\"0\" class=\"cr0\"/><path d=\"M198.0 129h10v8q0 6 6 11v24q0 3 -3 3h-16q-3 0 -3 -3v-24q6 -5 6 -11z\" class=\"cr2\"/><path d=\"M205.0 129h3v8q0 6 6 11v24q0 3 -3 3h-6z\" class=\"cr3\"/><rect x=\"197\" y=\"124\" width=\"12\" height=\"7\" rx=\"2\" class=\"cr3\"/><rect x=\"192\" y=\"153\" width=\"22\" height=\"11\" rx=\"0\" class=\"cr0\"/><path d=\"M244.0 129h10v8q0 6 6 11v24q0 3 -3 3h-16q-3 0 -3 -3v-24q6 -5 6 -11z\" class=\"vm1\"/><path d=\"M251.0 129h3v8q0 6 6 11v24q0 3 -3 3h-6z\" class=\"vm2\"/><rect x=\"243\" y=\"124\" width=\"12\" height=\"7\" rx=\"2\" class=\"vm2\"/><rect x=\"238\" y=\"153\" width=\"22\" height=\"11\" rx=\"0\" class=\"cr0\"/><path d=\"M290.0 129h10v8q0 6 6 11v24q0 3 -3 3h-16q-3 0 -3 -3v-24q6 -5 6 -11z\" class=\"cr2\"/><path d=\"M297.0 129h3v8q0 6 6 11v24q0 3 -3 3h-6z\" class=\"cr3\"/><rect x=\"289\" y=\"124\" width=\"12\" height=\"7\" rx=\"2\" class=\"cr3\"/><rect x=\"284\" y=\"153\" width=\"22\" height=\"11\" rx=\"0\" class=\"cr0\"/><text x=\"113\" y=\"219\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">3</text><rect x=\"134\" y=\"237\" width=\"184\" height=\"7\" rx=\"0\" class=\"ni3\"/><path d=\"M152.0 191h10v8q0 6 6 11v24q0 3 -3 3h-16q-3 0 -3 -3v-24q6 -5 6 -11z\" class=\"cr2\"/><path d=\"M159.0 191h3v8q0 6 6 11v24q0 3 -3 3h-6z\" class=\"cr3\"/><rect x=\"151\" y=\"186\" width=\"12\" height=\"7\" rx=\"2\" class=\"cr3\"/><rect x=\"146\" y=\"215\" width=\"22\" height=\"11\" rx=\"0\" class=\"cr0\"/><path d=\"M198.0 191h10v8q0 6 6 11v24q0 3 -3 3h-16q-3 0 -3 -3v-24q6 -5 6 -11z\" class=\"cr2\"/><path d=\"M205.0 191h3v8q0 6 6 11v24q0 3 -3 3h-6z\" class=\"cr3\"/><rect x=\"197\" y=\"186\" width=\"12\" height=\"7\" rx=\"2\" class=\"cr3\"/><rect x=\"192\" y=\"215\" width=\"22\" height=\"11\" rx=\"0\" class=\"cr0\"/><path d=\"M244.0 191h10v8q0 6 6 11v24q0 3 -3 3h-16q-3 0 -3 -3v-24q6 -5 6 -11z\" class=\"cr2\"/><path d=\"M251.0 191h3v8q0 6 6 11v24q0 3 -3 3h-6z\" class=\"cr3\"/><rect x=\"243\" y=\"186\" width=\"12\" height=\"7\" rx=\"2\" class=\"cr3\"/><rect x=\"238\" y=\"215\" width=\"22\" height=\"11\" rx=\"0\" class=\"cr0\"/><path d=\"M290.0 191h10v8q0 6 6 11v24q0 3 -3 3h-16q-3 0 -3 -3v-24q6 -5 6 -11z\" class=\"cr2\"/><path d=\"M297.0 191h3v8q0 6 6 11v24q0 3 -3 3h-6z\" class=\"cr3\"/><rect x=\"289\" y=\"186\" width=\"12\" height=\"7\" rx=\"2\" class=\"cr3\"/><rect x=\"284\" y=\"215\" width=\"22\" height=\"11\" rx=\"0\" class=\"cr0\"/><text x=\"157\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">1</text><text x=\"203\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">2</text><text x=\"249\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">3</text><text x=\"295\" y=\"44\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">4</text><rect x=\"166\" y=\"262\" width=\"120\" height=\"20\" rx=\"6\" class=\"ni1\"/><rect x=\"358\" y=\"128\" width=\"66\" height=\"46\" rx=\"11\" class=\"tg fz3\"/><text x=\"391\" y=\"157\" text-anchor=\"middle\" font-size=\"24\" class=\"b cl\">a₂₃</text></svg></div>",
+     "leg": "A máquina tem 3 linhas e 4 colunas: é uma matriz 3 × 4, com 12 lugares. A garrafa vermelha está na linha 2, coluna 3.",
+     "dica": [
+      "Macete",
+      "No alfabeto, o \\(i\\) vem antes do \\(j\\). Na matriz, a linha vem antes da coluna. É a mesma ordem: em \\(a_{ij}\\), \\(i\\) é a linha e \\(j\\) é a coluna."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Estojo de tintas com 2 linhas e 3 colunas e a transposta dele, com 3 linhas e 2 colunas\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s2\"/><rect x=\"68\" y=\"105\" width=\"192\" height=\"134\" rx=\"14\" class=\"so\"/><rect x=\"64\" y=\"99\" width=\"192\" height=\"134\" rx=\"14\" class=\"cr2\"/><rect x=\"64\" y=\"94\" width=\"192\" height=\"134\" rx=\"14\" class=\"cr0\"/><rect x=\"77\" y=\"107\" width=\"50\" height=\"50\" rx=\"8\" class=\"ro2\"/><path d=\"M116.0 107.0h3q8 0 8 8v34q0 8 -8 8h-34q27 -4 39 -50z\" class=\"ro3\"/><text x=\"102\" y=\"140\" text-anchor=\"middle\" font-size=\"23\" class=\"b cl\">2</text><rect x=\"135\" y=\"107\" width=\"50\" height=\"50\" rx=\"8\" class=\"ro2\"/><path d=\"M174.0 107.0h3q8 0 8 8v34q0 8 -8 8h-34q27 -4 39 -50z\" class=\"ro3\"/><text x=\"160\" y=\"140\" text-anchor=\"middle\" font-size=\"23\" class=\"b cl\">5</text><rect x=\"193\" y=\"107\" width=\"50\" height=\"50\" rx=\"8\" class=\"ro2\"/><path d=\"M232.0 107.0h3q8 0 8 8v34q0 8 -8 8h-34q27 -4 39 -50z\" class=\"ro3\"/><text x=\"218\" y=\"140\" text-anchor=\"middle\" font-size=\"23\" class=\"b cl\">1</text><rect x=\"77\" y=\"165\" width=\"50\" height=\"50\" rx=\"8\" class=\"s4\"/><path d=\"M116.0 165.0h3q8 0 8 8v34q0 8 -8 8h-34q27 -4 39 -50z\" class=\"s5\"/><text x=\"102\" y=\"198\" text-anchor=\"middle\" font-size=\"23\" class=\"b cl\">7</text><rect x=\"135\" y=\"165\" width=\"50\" height=\"50\" rx=\"8\" class=\"s4\"/><path d=\"M174.0 165.0h3q8 0 8 8v34q0 8 -8 8h-34q27 -4 39 -50z\" class=\"s5\"/><text x=\"160\" y=\"198\" text-anchor=\"middle\" font-size=\"23\" class=\"b cl\">4</text><rect x=\"193\" y=\"165\" width=\"50\" height=\"50\" rx=\"8\" class=\"s4\"/><path d=\"M232.0 165.0h3q8 0 8 8v34q0 8 -8 8h-34q27 -4 39 -50z\" class=\"s5\"/><text x=\"218\" y=\"198\" text-anchor=\"middle\" font-size=\"23\" class=\"b cl\">3</text><rect x=\"101.4\" y=\"14.9\" width=\"117.2\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"160\" y=\"36.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">A é 2 × 3</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 300\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s2\"/><rect x=\"417\" y=\"78\" width=\"134\" height=\"192\" rx=\"14\" class=\"so\"/><rect x=\"413\" y=\"72\" width=\"134\" height=\"192\" rx=\"14\" class=\"cr2\"/><rect x=\"413\" y=\"67\" width=\"134\" height=\"192\" rx=\"14\" class=\"cr0\"/><rect x=\"426\" y=\"80\" width=\"50\" height=\"50\" rx=\"8\" class=\"ro2\"/><path d=\"M465.0 80.0h3q8 0 8 8v34q0 8 -8 8h-34q27 -4 39 -50z\" class=\"ro3\"/><text x=\"451\" y=\"113\" text-anchor=\"middle\" font-size=\"23\" class=\"b cl\">2</text><rect x=\"484\" y=\"80\" width=\"50\" height=\"50\" rx=\"8\" class=\"s4\"/><path d=\"M523.0 80.0h3q8 0 8 8v34q0 8 -8 8h-34q27 -4 39 -50z\" class=\"s5\"/><text x=\"509\" y=\"113\" text-anchor=\"middle\" font-size=\"23\" class=\"b cl\">7</text><rect x=\"426\" y=\"138\" width=\"50\" height=\"50\" rx=\"8\" class=\"ro2\"/><path d=\"M465.0 138.0h3q8 0 8 8v34q0 8 -8 8h-34q27 -4 39 -50z\" class=\"ro3\"/><text x=\"451\" y=\"171\" text-anchor=\"middle\" font-size=\"23\" class=\"b cl\">5</text><rect x=\"484\" y=\"138\" width=\"50\" height=\"50\" rx=\"8\" class=\"s4\"/><path d=\"M523.0 138.0h3q8 0 8 8v34q0 8 -8 8h-34q27 -4 39 -50z\" class=\"s5\"/><text x=\"509\" y=\"171\" text-anchor=\"middle\" font-size=\"23\" class=\"b cl\">4</text><rect x=\"426\" y=\"196\" width=\"50\" height=\"50\" rx=\"8\" class=\"ro2\"/><path d=\"M465.0 196.0h3q8 0 8 8v34q0 8 -8 8h-34q27 -4 39 -50z\" class=\"ro3\"/><text x=\"451\" y=\"229\" text-anchor=\"middle\" font-size=\"23\" class=\"b cl\">1</text><rect x=\"484\" y=\"196\" width=\"50\" height=\"50\" rx=\"8\" class=\"s4\"/><path d=\"M523.0 196.0h3q8 0 8 8v34q0 8 -8 8h-34q27 -4 39 -50z\" class=\"s5\"/><text x=\"509\" y=\"229\" text-anchor=\"middle\" font-size=\"23\" class=\"b cl\">3</text><rect x=\"416\" y=\"14.9\" width=\"128\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"480\" y=\"36.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">Aᵗ é 3 × 2</text></svg></div>",
+     "leg": "A linha 1 de A, em roxo, vira a coluna 1 da transposta. Os números são os mesmos, só mudam de lugar.",
+     "dica": [
+      "Dica",
+      "Para testar se uma matriz é simétrica, imagine a folha dobrada na diagonal principal. Os números que se encostam precisam ser iguais. A diagonal pode ter qualquer valor."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-3 il-u\" role=\"img\" aria-label=\"Dois caixotes com 4 divisões: as laranjas da mesma divisão se somam no terceiro caixote\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"0 0 214 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"214\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"16\" y=\"32\" width=\"160\" height=\"160\" rx=\"7\" class=\"so\"/><rect x=\"12\" y=\"24\" width=\"160\" height=\"160\" rx=\"7\" class=\"wo2\"/><rect x=\"12\" y=\"24\" width=\"160\" height=\"5\" rx=\"4\" class=\"wo1\"/><rect x=\"12\" y=\"24\" width=\"5\" height=\"160\" rx=\"4\" class=\"wo1\"/><rect x=\"19\" y=\"31\" width=\"72\" height=\"72\" rx=\"3\" class=\"wo3\"/><rect x=\"23\" y=\"36\" width=\"68\" height=\"67\" rx=\"3\" class=\"cr2\"/><circle cx=\"44.5\" cy=\"64\" r=\"12.5\" class=\"so\"/><circle cx=\"43\" cy=\"61\" r=\"12\" class=\"vm1\"/><circle cx=\"41.5\" cy=\"59.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"38\" cy=\"56\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 38 56)\"/><circle cx=\"72.5\" cy=\"82\" r=\"12.5\" class=\"so\"/><circle cx=\"71\" cy=\"79\" r=\"12\" class=\"vm1\"/><circle cx=\"69.5\" cy=\"77.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"66\" cy=\"74\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 66 74)\"/><rect x=\"93\" y=\"31\" width=\"72\" height=\"72\" rx=\"3\" class=\"wo3\"/><rect x=\"97\" y=\"36\" width=\"68\" height=\"67\" rx=\"3\" class=\"cr2\"/><circle cx=\"132.5\" cy=\"73\" r=\"12.5\" class=\"so\"/><circle cx=\"131\" cy=\"70\" r=\"12\" class=\"vm1\"/><circle cx=\"129.5\" cy=\"68.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"126\" cy=\"65\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 126 65)\"/><rect x=\"19\" y=\"105\" width=\"72\" height=\"72\" rx=\"3\" class=\"wo3\"/><rect x=\"23\" y=\"110\" width=\"68\" height=\"67\" rx=\"3\" class=\"cr2\"/><circle cx=\"42.5\" cy=\"134\" r=\"12.5\" class=\"so\"/><circle cx=\"41\" cy=\"131\" r=\"12\" class=\"vm1\"/><circle cx=\"39.5\" cy=\"129.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"36\" cy=\"126\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 36 126)\"/><circle cx=\"73.5\" cy=\"137\" r=\"12.5\" class=\"so\"/><circle cx=\"72\" cy=\"134\" r=\"12\" class=\"vm1\"/><circle cx=\"70.5\" cy=\"132.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"67\" cy=\"129\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 67 129)\"/><circle cx=\"58.5\" cy=\"161\" r=\"12.5\" class=\"so\"/><circle cx=\"57\" cy=\"158\" r=\"12\" class=\"vm1\"/><circle cx=\"55.5\" cy=\"156.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"52\" cy=\"153\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 52 153)\"/><rect x=\"93\" y=\"105\" width=\"72\" height=\"72\" rx=\"3\" class=\"wo3\"/><rect x=\"97\" y=\"110\" width=\"68\" height=\"67\" rx=\"3\" class=\"cr2\"/><circle cx=\"118.5\" cy=\"138\" r=\"12.5\" class=\"so\"/><circle cx=\"117\" cy=\"135\" r=\"12\" class=\"vm1\"/><circle cx=\"115.5\" cy=\"133.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"112\" cy=\"130\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 112 130)\"/><circle cx=\"146.5\" cy=\"156\" r=\"12.5\" class=\"so\"/><circle cx=\"145\" cy=\"153\" r=\"12\" class=\"vm1\"/><circle cx=\"143.5\" cy=\"151.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"140\" cy=\"148\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 140 148)\"/><text x=\"73\" y=\"232.7\" text-anchor=\"middle\" font-size=\"22\" class=\"b\">2</text><text x=\"111\" y=\"232.7\" text-anchor=\"middle\" font-size=\"22\" class=\"b\">1</text><text x=\"73\" y=\"264.7\" text-anchor=\"middle\" font-size=\"22\" class=\"b\">3</text><text x=\"111\" y=\"264.7\" text-anchor=\"middle\" font-size=\"22\" class=\"b\">2</text><path d=\"M57 206h-8v70h8M127 206h8v70h-8\" class=\"ln\"/><text x=\"197\" y=\"249\" text-anchor=\"middle\" font-size=\"28\" class=\"b\">+</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"214 0 214 300\" aria-hidden=\"true\"><rect x=\"214\" y=\"0\" width=\"214\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"230\" y=\"32\" width=\"160\" height=\"160\" rx=\"7\" class=\"so\"/><rect x=\"226\" y=\"24\" width=\"160\" height=\"160\" rx=\"7\" class=\"wo2\"/><rect x=\"226\" y=\"24\" width=\"160\" height=\"5\" rx=\"4\" class=\"wo1\"/><rect x=\"226\" y=\"24\" width=\"5\" height=\"160\" rx=\"4\" class=\"wo1\"/><rect x=\"233\" y=\"31\" width=\"72\" height=\"72\" rx=\"3\" class=\"wo3\"/><rect x=\"237\" y=\"36\" width=\"68\" height=\"67\" rx=\"3\" class=\"cr2\"/><circle cx=\"272.5\" cy=\"73\" r=\"12.5\" class=\"so\"/><circle cx=\"271\" cy=\"70\" r=\"12\" class=\"vm1\"/><circle cx=\"269.5\" cy=\"68.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"266\" cy=\"65\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 266 65)\"/><rect x=\"307\" y=\"31\" width=\"72\" height=\"72\" rx=\"3\" class=\"wo3\"/><rect x=\"311\" y=\"36\" width=\"68\" height=\"67\" rx=\"3\" class=\"cr2\"/><circle cx=\"330.5\" cy=\"60\" r=\"12.5\" class=\"so\"/><circle cx=\"329\" cy=\"57\" r=\"12\" class=\"vm1\"/><circle cx=\"327.5\" cy=\"55.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"324\" cy=\"52\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 324 52)\"/><circle cx=\"361.5\" cy=\"63\" r=\"12.5\" class=\"so\"/><circle cx=\"360\" cy=\"60\" r=\"12\" class=\"vm1\"/><circle cx=\"358.5\" cy=\"58.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"355\" cy=\"55\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 355 55)\"/><circle cx=\"346.5\" cy=\"87\" r=\"12.5\" class=\"so\"/><circle cx=\"345\" cy=\"84\" r=\"12\" class=\"vm1\"/><circle cx=\"343.5\" cy=\"82.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"340\" cy=\"79\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 340 79)\"/><rect x=\"233\" y=\"105\" width=\"72\" height=\"72\" rx=\"3\" class=\"wo3\"/><rect x=\"237\" y=\"110\" width=\"68\" height=\"67\" rx=\"3\" class=\"cr2\"/><circle cx=\"258.5\" cy=\"138\" r=\"12.5\" class=\"so\"/><circle cx=\"257\" cy=\"135\" r=\"12\" class=\"vm1\"/><circle cx=\"255.5\" cy=\"133.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"252\" cy=\"130\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 252 130)\"/><circle cx=\"286.5\" cy=\"156\" r=\"12.5\" class=\"so\"/><circle cx=\"285\" cy=\"153\" r=\"12\" class=\"vm1\"/><circle cx=\"283.5\" cy=\"151.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"280\" cy=\"148\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 280 148)\"/><rect x=\"307\" y=\"105\" width=\"72\" height=\"72\" rx=\"3\" class=\"wo3\"/><rect x=\"311\" y=\"110\" width=\"68\" height=\"67\" rx=\"3\" class=\"cr2\"/><circle cx=\"332.5\" cy=\"138\" r=\"12.5\" class=\"so\"/><circle cx=\"331\" cy=\"135\" r=\"12\" class=\"vm1\"/><circle cx=\"329.5\" cy=\"133.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"326\" cy=\"130\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 326 130)\"/><circle cx=\"360.5\" cy=\"156\" r=\"12.5\" class=\"so\"/><circle cx=\"359\" cy=\"153\" r=\"12\" class=\"vm1\"/><circle cx=\"357.5\" cy=\"151.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"354\" cy=\"148\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 354 148)\"/><text x=\"287\" y=\"232.7\" text-anchor=\"middle\" font-size=\"22\" class=\"b\">1</text><text x=\"325\" y=\"232.7\" text-anchor=\"middle\" font-size=\"22\" class=\"b\">3</text><text x=\"287\" y=\"264.7\" text-anchor=\"middle\" font-size=\"22\" class=\"b\">2</text><text x=\"325\" y=\"264.7\" text-anchor=\"middle\" font-size=\"22\" class=\"b\">2</text><path d=\"M271 206h-8v70h8M341 206h8v70h-8\" class=\"ln\"/><text x=\"411\" y=\"249\" text-anchor=\"middle\" font-size=\"28\" class=\"b\">=</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"428 0 214 300\" aria-hidden=\"true\"><rect x=\"428\" y=\"0\" width=\"214\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"444\" y=\"32\" width=\"160\" height=\"160\" rx=\"7\" class=\"so\"/><rect x=\"440\" y=\"24\" width=\"160\" height=\"160\" rx=\"7\" class=\"wo2\"/><rect x=\"440\" y=\"24\" width=\"160\" height=\"5\" rx=\"4\" class=\"wo1\"/><rect x=\"440\" y=\"24\" width=\"5\" height=\"160\" rx=\"4\" class=\"wo1\"/><rect x=\"447\" y=\"31\" width=\"72\" height=\"72\" rx=\"3\" class=\"wo3\"/><rect x=\"451\" y=\"36\" width=\"68\" height=\"67\" rx=\"3\" class=\"cr2\"/><circle cx=\"470.5\" cy=\"60\" r=\"12.5\" class=\"so\"/><circle cx=\"469\" cy=\"57\" r=\"12\" class=\"vm1\"/><circle cx=\"467.5\" cy=\"55.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"464\" cy=\"52\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 464 52)\"/><circle cx=\"501.5\" cy=\"63\" r=\"12.5\" class=\"so\"/><circle cx=\"500\" cy=\"60\" r=\"12\" class=\"vm1\"/><circle cx=\"498.5\" cy=\"58.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"495\" cy=\"55\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 495 55)\"/><circle cx=\"486.5\" cy=\"87\" r=\"12.5\" class=\"so\"/><circle cx=\"485\" cy=\"84\" r=\"12\" class=\"vm1\"/><circle cx=\"483.5\" cy=\"82.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"480\" cy=\"79\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 480 79)\"/><rect x=\"521\" y=\"31\" width=\"72\" height=\"72\" rx=\"3\" class=\"wo3\"/><rect x=\"525\" y=\"36\" width=\"68\" height=\"67\" rx=\"3\" class=\"cr2\"/><circle cx=\"545.5\" cy=\"59\" r=\"12.5\" class=\"so\"/><circle cx=\"544\" cy=\"56\" r=\"12\" class=\"vm1\"/><circle cx=\"542.5\" cy=\"54.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"539\" cy=\"51\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 539 51)\"/><circle cx=\"575.5\" cy=\"59\" r=\"12.5\" class=\"so\"/><circle cx=\"574\" cy=\"56\" r=\"12\" class=\"vm1\"/><circle cx=\"572.5\" cy=\"54.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"569\" cy=\"51\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 569 51)\"/><circle cx=\"545.5\" cy=\"87\" r=\"12.5\" class=\"so\"/><circle cx=\"544\" cy=\"84\" r=\"12\" class=\"vm1\"/><circle cx=\"542.5\" cy=\"82.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"539\" cy=\"79\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 539 79)\"/><circle cx=\"575.5\" cy=\"87\" r=\"12.5\" class=\"so\"/><circle cx=\"574\" cy=\"84\" r=\"12\" class=\"vm1\"/><circle cx=\"572.5\" cy=\"82.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"569\" cy=\"79\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 569 79)\"/><rect x=\"447\" y=\"105\" width=\"72\" height=\"72\" rx=\"3\" class=\"wo3\"/><rect x=\"451\" y=\"110\" width=\"68\" height=\"67\" rx=\"3\" class=\"cr2\"/><circle cx=\"466.5\" cy=\"130\" r=\"12.5\" class=\"so\"/><circle cx=\"465\" cy=\"127\" r=\"12\" class=\"vm1\"/><circle cx=\"463.5\" cy=\"125.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"460\" cy=\"122\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 460 122)\"/><circle cx=\"506.5\" cy=\"130\" r=\"12.5\" class=\"so\"/><circle cx=\"505\" cy=\"127\" r=\"12\" class=\"vm1\"/><circle cx=\"503.5\" cy=\"125.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"500\" cy=\"122\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 500 122)\"/><circle cx=\"486.5\" cy=\"147\" r=\"12.5\" class=\"so\"/><circle cx=\"485\" cy=\"144\" r=\"12\" class=\"vm1\"/><circle cx=\"483.5\" cy=\"142.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"480\" cy=\"139\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 480 139)\"/><circle cx=\"466.5\" cy=\"164\" r=\"12.5\" class=\"so\"/><circle cx=\"465\" cy=\"161\" r=\"12\" class=\"vm1\"/><circle cx=\"463.5\" cy=\"159.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"460\" cy=\"156\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 460 156)\"/><circle cx=\"506.5\" cy=\"164\" r=\"12.5\" class=\"so\"/><circle cx=\"505\" cy=\"161\" r=\"12\" class=\"vm1\"/><circle cx=\"503.5\" cy=\"159.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"500\" cy=\"156\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 500 156)\"/><rect x=\"521\" y=\"105\" width=\"72\" height=\"72\" rx=\"3\" class=\"wo3\"/><rect x=\"525\" y=\"110\" width=\"68\" height=\"67\" rx=\"3\" class=\"cr2\"/><circle cx=\"545.5\" cy=\"133\" r=\"12.5\" class=\"so\"/><circle cx=\"544\" cy=\"130\" r=\"12\" class=\"vm1\"/><circle cx=\"542.5\" cy=\"128.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"539\" cy=\"125\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 539 125)\"/><circle cx=\"575.5\" cy=\"133\" r=\"12.5\" class=\"so\"/><circle cx=\"574\" cy=\"130\" r=\"12\" class=\"vm1\"/><circle cx=\"572.5\" cy=\"128.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"569\" cy=\"125\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 569 125)\"/><circle cx=\"545.5\" cy=\"161\" r=\"12.5\" class=\"so\"/><circle cx=\"544\" cy=\"158\" r=\"12\" class=\"vm1\"/><circle cx=\"542.5\" cy=\"156.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"539\" cy=\"153\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 539 153)\"/><circle cx=\"575.5\" cy=\"161\" r=\"12.5\" class=\"so\"/><circle cx=\"574\" cy=\"158\" r=\"12\" class=\"vm1\"/><circle cx=\"572.5\" cy=\"156.5\" r=\"10\" class=\"fg\"/><ellipse cx=\"569\" cy=\"153\" rx=\"3.4\" ry=\"2.2\" class=\"cr0\" transform=\"rotate(-35 569 153)\"/><text x=\"501\" y=\"232.7\" text-anchor=\"middle\" font-size=\"22\" class=\"b\">3</text><text x=\"539\" y=\"232.7\" text-anchor=\"middle\" font-size=\"22\" class=\"b\">4</text><text x=\"501\" y=\"264.7\" text-anchor=\"middle\" font-size=\"22\" class=\"b\">5</text><text x=\"539\" y=\"264.7\" text-anchor=\"middle\" font-size=\"22\" class=\"b\">4</text><path d=\"M485 206h-8v70h8M555 206h8v70h-8\" class=\"ln\"/></svg></div>",
+     "leg": "Some divisão com divisão. Em cima, à esquerda, 2 + 1 = 3 laranjas. Embaixo, à esquerda, 3 + 2 = 5.",
+     "dica": [
+      "Atenção",
+      "Ter a mesma quantidade de números não basta. Uma \\(2\\times3\\) e uma \\(3\\times2\\) têm 6 elementos cada uma, mas não se somam: os lugares não combinam."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Para 1 bolo: 3 ovos, 2 xícaras de farinha e 1 copo de leite; para 2 bolos: 6 ovos, 4 xícaras e 2 copos\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s2\"/><rect x=\"0\" y=\"176\" width=\"320\" height=\"124\" rx=\"0\" class=\"wo1\"/><rect x=\"0\" y=\"176\" width=\"320\" height=\"5\" rx=\"0\" class=\"cr2\"/><ellipse cx=\"62\" cy=\"207\" rx=\"46\" ry=\"6\" class=\"so\"/><ellipse cx=\"34\" cy=\"189\" rx=\"12\" ry=\"15.5\" class=\"cr2\"/><ellipse cx=\"32.6\" cy=\"188\" rx=\"10\" ry=\"13.5\" class=\"cr0\"/><ellipse cx=\"62\" cy=\"189\" rx=\"12\" ry=\"15.5\" class=\"cr2\"/><ellipse cx=\"60.6\" cy=\"188\" rx=\"10\" ry=\"13.5\" class=\"cr0\"/><ellipse cx=\"90\" cy=\"189\" rx=\"12\" ry=\"15.5\" class=\"cr2\"/><ellipse cx=\"88.6\" cy=\"188\" rx=\"10\" ry=\"13.5\" class=\"cr0\"/><path d=\"M15 192h94l-6 15h-82z\" class=\"cr3\"/><path d=\"M76 192h33l-6 15h-27z\" class=\"wo2\"/><ellipse cx=\"135\" cy=\"206\" rx=\"26\" ry=\"5\" class=\"so\"/><path d=\"M153 180q18 -2 15 11t-19 10\" class=\"al\"/><path d=\"M112 173h46l-5 28q-1 5 -6 5h-24q-5 0 -6 -5z\" class=\"s4\"/><path d=\"M143 173h15l-5 28q-1 5 -6 5h-8z\" class=\"s5\"/><path d=\"M112 173q23 -21 46 0z\" class=\"cr0\"/><path d=\"M137 163q12 1 21 10h-17z\" class=\"cr1\"/><ellipse cx=\"193\" cy=\"206\" rx=\"26\" ry=\"5\" class=\"so\"/><path d=\"M211 180q18 -2 15 11t-19 10\" class=\"al\"/><path d=\"M170 173h46l-5 28q-1 5 -6 5h-24q-5 0 -6 -5z\" class=\"s4\"/><path d=\"M201 173h15l-5 28q-1 5 -6 5h-8z\" class=\"s5\"/><path d=\"M170 173q23 -21 46 0z\" class=\"cr0\"/><path d=\"M195 163q12 1 21 10h-17z\" class=\"cr1\"/><ellipse cx=\"268\" cy=\"206\" rx=\"18\" ry=\"4\" class=\"so\"/><path d=\"M251 148h34l-3 58h-28z\" class=\"vi\"/><path d=\"M252 160h32l-2.500 44h-27z\" class=\"cr0\"/><path d=\"M273 160h11l-2.500 44h-11z\" class=\"cr1\"/><path d=\"M251 148h34l-3 58h-28z\" class=\"vb\"/><text x=\"62\" y=\"268\" text-anchor=\"middle\" font-size=\"29\" class=\"b\">3</text><text x=\"164\" y=\"268\" text-anchor=\"middle\" font-size=\"29\" class=\"b\">2</text><text x=\"268\" y=\"268\" text-anchor=\"middle\" font-size=\"29\" class=\"b\">1</text><path d=\"M30 238h-9v42h9M294 238h9v42h-9\" class=\"ln\"/><rect x=\"117.6\" y=\"16.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"160\" y=\"38.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">1 bolo</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 300\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s2\"/><rect x=\"320\" y=\"176\" width=\"320\" height=\"124\" rx=\"0\" class=\"wo1\"/><rect x=\"320\" y=\"176\" width=\"320\" height=\"5\" rx=\"0\" class=\"cr2\"/><ellipse cx=\"382\" cy=\"207\" rx=\"46\" ry=\"6\" class=\"so\"/><ellipse cx=\"354\" cy=\"172\" rx=\"12\" ry=\"15.5\" class=\"cr2\"/><ellipse cx=\"352.6\" cy=\"171\" rx=\"10\" ry=\"13.5\" class=\"cr0\"/><ellipse cx=\"382\" cy=\"172\" rx=\"12\" ry=\"15.5\" class=\"cr2\"/><ellipse cx=\"380.6\" cy=\"171\" rx=\"10\" ry=\"13.5\" class=\"cr0\"/><ellipse cx=\"410\" cy=\"172\" rx=\"12\" ry=\"15.5\" class=\"cr2\"/><ellipse cx=\"408.6\" cy=\"171\" rx=\"10\" ry=\"13.5\" class=\"cr0\"/><ellipse cx=\"354\" cy=\"189\" rx=\"12\" ry=\"15.5\" class=\"cr2\"/><ellipse cx=\"352.6\" cy=\"188\" rx=\"10\" ry=\"13.5\" class=\"cr0\"/><ellipse cx=\"382\" cy=\"189\" rx=\"12\" ry=\"15.5\" class=\"cr2\"/><ellipse cx=\"380.6\" cy=\"188\" rx=\"10\" ry=\"13.5\" class=\"cr0\"/><ellipse cx=\"410\" cy=\"189\" rx=\"12\" ry=\"15.5\" class=\"cr2\"/><ellipse cx=\"408.6\" cy=\"188\" rx=\"10\" ry=\"13.5\" class=\"cr0\"/><path d=\"M335 192h94l-6 15h-82z\" class=\"cr3\"/><path d=\"M396 192h33l-6 15h-27z\" class=\"wo2\"/><ellipse cx=\"455\" cy=\"173\" rx=\"26\" ry=\"5\" class=\"so\"/><path d=\"M473 147q18 -2 15 11t-19 10\" class=\"al\"/><path d=\"M432 140h46l-5 28q-1 5 -6 5h-24q-5 0 -6 -5z\" class=\"s4\"/><path d=\"M463 140h15l-5 28q-1 5 -6 5h-8z\" class=\"s5\"/><path d=\"M432 140q23 -21 46 0z\" class=\"cr0\"/><path d=\"M457 130q12 1 21 10h-17z\" class=\"cr1\"/><ellipse cx=\"511\" cy=\"173\" rx=\"26\" ry=\"5\" class=\"so\"/><path d=\"M529 147q18 -2 15 11t-19 10\" class=\"al\"/><path d=\"M488 140h46l-5 28q-1 5 -6 5h-24q-5 0 -6 -5z\" class=\"s4\"/><path d=\"M519 140h15l-5 28q-1 5 -6 5h-8z\" class=\"s5\"/><path d=\"M488 140q23 -21 46 0z\" class=\"cr0\"/><path d=\"M513 130q12 1 21 10h-17z\" class=\"cr1\"/><ellipse cx=\"455\" cy=\"209\" rx=\"26\" ry=\"5\" class=\"so\"/><path d=\"M473 183q18 -2 15 11t-19 10\" class=\"al\"/><path d=\"M432 176h46l-5 28q-1 5 -6 5h-24q-5 0 -6 -5z\" class=\"s4\"/><path d=\"M463 176h15l-5 28q-1 5 -6 5h-8z\" class=\"s5\"/><path d=\"M432 176q23 -21 46 0z\" class=\"cr0\"/><path d=\"M457 166q12 1 21 10h-17z\" class=\"cr1\"/><ellipse cx=\"511\" cy=\"209\" rx=\"26\" ry=\"5\" class=\"so\"/><path d=\"M529 183q18 -2 15 11t-19 10\" class=\"al\"/><path d=\"M488 176h46l-5 28q-1 5 -6 5h-24q-5 0 -6 -5z\" class=\"s4\"/><path d=\"M519 176h15l-5 28q-1 5 -6 5h-8z\" class=\"s5\"/><path d=\"M488 176q23 -21 46 0z\" class=\"cr0\"/><path d=\"M513 166q12 1 21 10h-17z\" class=\"cr1\"/><ellipse cx=\"570\" cy=\"206\" rx=\"18\" ry=\"4\" class=\"so\"/><path d=\"M553 148h34l-3 58h-28z\" class=\"vi\"/><path d=\"M554 160h32l-2.500 44h-27z\" class=\"cr0\"/><path d=\"M575 160h11l-2.500 44h-11z\" class=\"cr1\"/><path d=\"M553 148h34l-3 58h-28z\" class=\"vb\"/><ellipse cx=\"608\" cy=\"206\" rx=\"18\" ry=\"4\" class=\"so\"/><path d=\"M591 148h34l-3 58h-28z\" class=\"vi\"/><path d=\"M592 160h32l-2.500 44h-27z\" class=\"cr0\"/><path d=\"M613 160h11l-2.500 44h-11z\" class=\"cr1\"/><path d=\"M591 148h34l-3 58h-28z\" class=\"vb\"/><text x=\"382\" y=\"268\" text-anchor=\"middle\" font-size=\"29\" class=\"b\">6</text><text x=\"484\" y=\"268\" text-anchor=\"middle\" font-size=\"29\" class=\"b\">4</text><text x=\"588\" y=\"268\" text-anchor=\"middle\" font-size=\"29\" class=\"b\">2</text><path d=\"M350 238h-9v42h9M614 238h9v42h-9\" class=\"ln\"/><rect x=\"432.2\" y=\"16.9\" width=\"95.6\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"480\" y=\"38.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">2 bolos</text></svg></div>",
+     "leg": "Na ordem: ovos, xícaras de farinha e copos de leite. Dois bolos pedem o dobro de tudo: [3 2 1] vira [6 4 2].",
+     "dica": [
+      "Macete",
+      "Desconto também é multiplicação por número. Tirar 15% de uma tabela inteira de preços \\(P\\) é calcular \\(0{,}85\\,P\\), de uma vez só."
+     ]
+    },
+    {
+     "dica": [
+      "Na prova",
+      "Antes de somar, veja se a pergunta quer uma linha (tudo de um item), uma coluna (tudo de um dia ou loja) ou a tabela toda. Sublinhe essa palavra no enunciado."
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "A matriz \\(T=\\begin{bmatrix}30&45&20\\\\40&25&35\\end{bmatrix}\\) mostra os minutos de treino de Lia (linha 1) e Téo (linha 2) na segunda, na quarta e na sexta. Quanto vale \\(t_{21}\\), e o que ele significa? Quanto tempo Lia treinou ao todo?",
+     "p": [
+      [
+       "Leia o índice: o primeiro número é a linha, o segundo é a coluna.",
+       "\\(t_{21}\\): linha 2, coluna 1"
+      ],
+      [
+       "Vá até esse lugar e dê nome ao número.",
+       "\\(t_{21}=40\\): Téo, na segunda"
+      ],
+      [
+       "O total de Lia é a soma da linha 1.",
+       "\\(30+45+20=95\\) minutos"
+      ]
+     ],
+     "c": "Se você achou 45, trocou linha por coluna: esse é o \\(t_{12}\\), o treino de Lia na quarta."
+    },
+    {
+     "nv": "Médio",
+     "q": "Monte a matriz \\(C=(c_{ij})_{3\\times3}\\) em que \\(c_{ij}=5\\) se \\(i=j\\), \\(c_{ij}=3i-2j\\) se \\(i\\lt j\\) e \\(c_{ij}=0\\) se \\(i\\gt j\\). Depois, some todos os elementos.",
+     "p": [
+      [
+       "Comece pelo mais fácil: a diagonal principal, onde \\(i=j\\).",
+       "\\(c_{11}=c_{22}=c_{33}=5\\)"
+      ],
+      [
+       "Abaixo da diagonal, a linha é maior que a coluna. Tudo vale zero.",
+       "\\(c_{21}=c_{31}=c_{32}=0\\)"
+      ],
+      [
+       "Acima da diagonal, use a conta nas três posições que faltam.",
+       "\\(c_{12}=3-4=-1\\), \\(c_{13}=3-6=-3\\), \\(c_{23}=6-6=0\\)"
+      ],
+      [
+       "Junte tudo na grade.",
+       "\\(C=\\begin{bmatrix}5&-1&-3\\\\0&5&0\\\\0&0&5\\end{bmatrix}\\)"
+      ],
+      [
+       "Some os elementos.",
+       "\\(15-1-3=11\\)"
+      ]
+     ],
+     "c": "Conte as posições: 3 na diagonal, 3 abaixo e 3 acima. São 9, como pede uma matriz \\(3\\times3\\)."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Ache a matriz \\(X\\) tal que \\(3X-A=2A^t\\), com \\(A=\\begin{bmatrix}1&4\\\\-2&5\\end{bmatrix}\\).",
+     "p": [
+      [
+       "Isole o termo com \\(X\\), como numa equação comum.",
+       "\\(3X=2A^t+A\\)"
+      ],
+      [
+       "Escreva a transposta: a linha 1 vira a coluna 1.",
+       "\\(A^t=\\begin{bmatrix}1&-2\\\\4&5\\end{bmatrix}\\)"
+      ],
+      [
+       "Dobre todos os elementos dela.",
+       "\\(2A^t=\\begin{bmatrix}2&-4\\\\8&10\\end{bmatrix}\\)"
+      ],
+      [
+       "Some \\(A\\), posição por posição.",
+       "\\(3X=\\begin{bmatrix}3&0\\\\6&15\\end{bmatrix}\\)"
+      ],
+      [
+       "Divida cada elemento por 3.",
+       "\\(X=\\begin{bmatrix}1&0\\\\2&5\\end{bmatrix}\\)"
+      ]
+     ],
+     "c": "Teste uma posição na equação do começo, a de cima à direita: \\(3\\cdot0-4=-4\\), igual ao \\(-4\\) de \\(2A^t\\). Confere."
+    }
+   ]
+  },
+  "Multiplicação de matrizes e matriz inversa": {
+   "metas": [
+    "Decidir, só pelas ordens, se um produto de matrizes existe.",
+    "Calcular um produto com a regra linha vezes coluna.",
+    "Achar a inversa de uma matriz \\(2\\times2\\) e conferir.",
+    "Resolver equações como \\(AX=B\\), respeitando o lado."
+   ],
+   "antes": [
+    "Ordem de uma matriz e índices",
+    "Matriz identidade"
+   ],
+   "metodo": [
+    "Escreva as ordens lado a lado: \\((m\\times n)(n\\times p)\\). Os números de dentro precisam ser iguais.",
+    "Desenhe a grade vazia do resultado, com os números de fora: \\(m\\times p\\).",
+    "Em cada casa, cruze a linha da primeira com a coluna da segunda. Escreva as parcelas antes de somar.",
+    "Se for equação, calcule \\(ad-bc\\). Sendo diferente de zero, ache a inversa.",
+    "Multiplique os dois lados pela inversa, sempre do mesmo lado.",
+    "Confira multiplicando de volta."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Balde com 3 tulipas a 7 reais cada e balde com 2 margaridas a 9 reais cada: a conta dá 39 reais\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"s2\"/><rect x=\"0\" y=\"208\" width=\"440\" height=\"122\" rx=\"0\" class=\"wo1\"/><rect x=\"0\" y=\"208\" width=\"440\" height=\"5\" rx=\"0\" class=\"cr2\"/><path d=\"M92 72V146\" class=\"q3\"/><path d=\"M92 138q-4 -34 -20 -42q-2 28 20 42z\" class=\"ve2\"/><path d=\"M75 50l9 8 8 -14 8 14 9 -8q5 34 -17 34t-17 -34z\" class=\"vm1\"/><path d=\"M92 44l8 14 9 -8q5 34 -17 34q10 -16 0 -40z\" class=\"vm2\"/><path d=\"M158 72V146\" class=\"q3\"/><path d=\"M158 138q-4 -34 -20 -42q-2 28 20 42z\" class=\"ve2\"/><path d=\"M141 50l9 8 8 -14 8 14 9 -8q5 34 -17 34t-17 -34z\" class=\"vm1\"/><path d=\"M158 44l8 14 9 -8q5 34 -17 34q10 -16 0 -40z\" class=\"vm2\"/><path d=\"M125 56V146\" class=\"q3\"/><path d=\"M125 138q-4 -34 -20 -42q-2 28 20 42z\" class=\"ve2\"/><path d=\"M108 34l9 8 8 -14 8 14 9 -8q5 34 -17 34t-17 -34z\" class=\"vm1\"/><path d=\"M125 28l8 14 9 -8q5 34 -17 34q10 -16 0 -40z\" class=\"vm2\"/><ellipse cx=\"125\" cy=\"218\" rx=\"44\" ry=\"6\" class=\"so\"/><path d=\"M83 148h84l-10 70h-64z\" class=\"ci1\"/><path d=\"M141 148h26l-10 70h-22z\" class=\"ci2\"/><rect x=\"79\" y=\"142\" width=\"92\" height=\"9\" rx=\"4\" class=\"ci2\"/><path d=\"M294 70V144\" class=\"q3\"/><path d=\"M294 136q4 -30 20 -36q2 24 -20 36z\" class=\"ve2\"/><ellipse cx=\"308\" cy=\"70\" rx=\"9\" ry=\"5.4\" class=\"cr0\"/><ellipse cx=\"305.326\" cy=\"78.229\" rx=\"9\" ry=\"5.4\" class=\"cr1\" transform=\"rotate(36 305.326 78.229)\"/><ellipse cx=\"298.326\" cy=\"83.3148\" rx=\"9\" ry=\"5.4\" class=\"cr1\" transform=\"rotate(72 298.326 83.3148)\"/><ellipse cx=\"289.674\" cy=\"83.3148\" rx=\"9\" ry=\"5.4\" class=\"cr1\" transform=\"rotate(108 289.674 83.3148)\"/><ellipse cx=\"282.674\" cy=\"78.229\" rx=\"9\" ry=\"5.4\" class=\"cr0\" transform=\"rotate(144 282.674 78.229)\"/><ellipse cx=\"280\" cy=\"70\" rx=\"9\" ry=\"5.4\" class=\"cr0\" transform=\"rotate(180 280 70)\"/><ellipse cx=\"282.674\" cy=\"61.771\" rx=\"9\" ry=\"5.4\" class=\"cr0\" transform=\"rotate(216 282.674 61.771)\"/><ellipse cx=\"289.674\" cy=\"56.6852\" rx=\"9\" ry=\"5.4\" class=\"cr0\" transform=\"rotate(252 289.674 56.6852)\"/><ellipse cx=\"298.326\" cy=\"56.6852\" rx=\"9\" ry=\"5.4\" class=\"cr0\" transform=\"rotate(288 298.326 56.6852)\"/><ellipse cx=\"305.326\" cy=\"61.771\" rx=\"9\" ry=\"5.4\" class=\"cr0\" transform=\"rotate(324 305.326 61.771)\"/><circle cx=\"294\" cy=\"70\" r=\"8\" class=\"go2\"/><circle cx=\"293\" cy=\"69\" r=\"6.5\" class=\"go1\"/><path d=\"M336 60V144\" class=\"q3\"/><path d=\"M336 136q4 -30 20 -36q2 24 -20 36z\" class=\"ve2\"/><ellipse cx=\"350\" cy=\"60\" rx=\"9\" ry=\"5.4\" class=\"cr0\"/><ellipse cx=\"347.326\" cy=\"68.229\" rx=\"9\" ry=\"5.4\" class=\"cr1\" transform=\"rotate(36 347.326 68.229)\"/><ellipse cx=\"340.326\" cy=\"73.3148\" rx=\"9\" ry=\"5.4\" class=\"cr1\" transform=\"rotate(72 340.326 73.3148)\"/><ellipse cx=\"331.674\" cy=\"73.3148\" rx=\"9\" ry=\"5.4\" class=\"cr1\" transform=\"rotate(108 331.674 73.3148)\"/><ellipse cx=\"324.674\" cy=\"68.229\" rx=\"9\" ry=\"5.4\" class=\"cr0\" transform=\"rotate(144 324.674 68.229)\"/><ellipse cx=\"322\" cy=\"60\" rx=\"9\" ry=\"5.4\" class=\"cr0\" transform=\"rotate(180 322 60)\"/><ellipse cx=\"324.674\" cy=\"51.771\" rx=\"9\" ry=\"5.4\" class=\"cr0\" transform=\"rotate(216 324.674 51.771)\"/><ellipse cx=\"331.674\" cy=\"46.6852\" rx=\"9\" ry=\"5.4\" class=\"cr0\" transform=\"rotate(252 331.674 46.6852)\"/><ellipse cx=\"340.326\" cy=\"46.6852\" rx=\"9\" ry=\"5.4\" class=\"cr0\" transform=\"rotate(288 340.326 46.6852)\"/><ellipse cx=\"347.326\" cy=\"51.771\" rx=\"9\" ry=\"5.4\" class=\"cr0\" transform=\"rotate(324 347.326 51.771)\"/><circle cx=\"336\" cy=\"60\" r=\"8\" class=\"go2\"/><circle cx=\"335\" cy=\"59\" r=\"6.5\" class=\"go1\"/><ellipse cx=\"315\" cy=\"218\" rx=\"44\" ry=\"6\" class=\"so\"/><path d=\"M273 148h84l-10 70h-64z\" class=\"ci1\"/><path d=\"M331 148h26l-10 70h-22z\" class=\"ci2\"/><rect x=\"269\" y=\"142\" width=\"92\" height=\"9\" rx=\"4\" class=\"ci2\"/><rect x=\"77.2\" y=\"166.9\" width=\"95.6\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"125\" y=\"188.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">7 reais</text><rect x=\"267.2\" y=\"166.9\" width=\"95.6\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"315\" y=\"188.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">9 reais</text><text x=\"107\" y=\"288.45\" text-anchor=\"middle\" font-size=\"27\" class=\"b\">3</text><text x=\"149\" y=\"288.45\" text-anchor=\"middle\" font-size=\"27\" class=\"b\">2</text><path d=\"M89 257h-8v44h8M167 257h8v44h-8\" class=\"ln\"/><text x=\"187\" y=\"288\" text-anchor=\"middle\" font-size=\"30\" class=\"b\">·</text><text x=\"228\" y=\"271.25\" text-anchor=\"middle\" font-size=\"25\" class=\"b\">7</text><text x=\"228\" y=\"304.25\" text-anchor=\"middle\" font-size=\"25\" class=\"b\">9</text><path d=\"M211 243h-8v72h8M245 243h8v72h-8\" class=\"ln\"/><text x=\"275\" y=\"288\" text-anchor=\"middle\" font-size=\"27\" class=\"b\">=</text><text x=\"326\" y=\"288.45\" text-anchor=\"middle\" font-size=\"27\" class=\"b\">39</text><path d=\"M303 257h-8v44h8M349 257h8v44h-8\" class=\"ln\"/></svg></div>",
+     "leg": "Quantidade vezes preço, flor por flor: 3 · 7 = 21 e 2 · 9 = 18. A soma, 39, é um único número do produto.",
+     "dica": [
+      "Macete",
+      "Aponte com dois dedos: o da esquerda anda deitado na linha, o da direita desce na coluna. A cada passo, multiplique o par. No fim, some."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Plugue de 3 pinos encaixa na tomada de 3 furos; plugue de 4 pinos não encaixa na de 2 furos\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s1\"/><path d=\"M0 149h50v18h-50z\" class=\"ni2\"/><path d=\"M0 160h50v7h-50z\" class=\"ni1\"/><rect x=\"44\" y=\"102\" width=\"72\" height=\"122\" rx=\"14\" class=\"so\"/><rect x=\"44\" y=\"98\" width=\"72\" height=\"120\" rx=\"14\" class=\"s4\"/><path d=\"M86 98h16q14 0 14 14v92q0 14 -14 14h-16z\" class=\"s5\"/><rect x=\"114\" y=\"110\" width=\"12\" height=\"96\" rx=\"3\" class=\"ni2\"/><rect x=\"126\" y=\"123\" width=\"42\" height=\"10\" rx=\"4\" class=\"go1\"/><rect x=\"126\" y=\"128\" width=\"42\" height=\"5\" rx=\"3\" class=\"go2\"/><rect x=\"126\" y=\"153\" width=\"42\" height=\"10\" rx=\"4\" class=\"go1\"/><rect x=\"126\" y=\"158\" width=\"42\" height=\"5\" rx=\"3\" class=\"go2\"/><rect x=\"126\" y=\"183\" width=\"42\" height=\"10\" rx=\"4\" class=\"go1\"/><rect x=\"126\" y=\"188\" width=\"42\" height=\"5\" rx=\"3\" class=\"go2\"/><rect x=\"202\" y=\"102\" width=\"86\" height=\"122\" rx=\"12\" class=\"so\"/><rect x=\"202\" y=\"98\" width=\"86\" height=\"120\" rx=\"12\" class=\"cr0\"/><path d=\"M256 98h20q12 0 12 12v96q0 12 -12 12h-20z\" class=\"cr2\"/><rect x=\"200\" y=\"121\" width=\"46\" height=\"14\" rx=\"4\" class=\"ni2\"/><rect x=\"200\" y=\"151\" width=\"46\" height=\"14\" rx=\"4\" class=\"ni2\"/><rect x=\"200\" y=\"181\" width=\"46\" height=\"14\" rx=\"4\" class=\"ni2\"/><rect x=\"30.8\" y=\"234.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"84\" y=\"256.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">A: 2 × 3</text><rect x=\"186.8\" y=\"234.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"240\" y=\"256.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">B: 3 × 5</text><rect x=\"112.2\" y=\"20.9\" width=\"95.6\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"160\" y=\"42.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">encaixa</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 300\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s1\"/><path d=\"M320 149h50v18h-50z\" class=\"ni2\"/><path d=\"M320 160h50v7h-50z\" class=\"ni1\"/><rect x=\"364\" y=\"102\" width=\"72\" height=\"122\" rx=\"14\" class=\"so\"/><rect x=\"364\" y=\"98\" width=\"72\" height=\"120\" rx=\"14\" class=\"s4\"/><path d=\"M406 98h16q14 0 14 14v92q0 14 -14 14h-16z\" class=\"s5\"/><rect x=\"434\" y=\"110\" width=\"12\" height=\"96\" rx=\"3\" class=\"ni2\"/><rect x=\"446\" y=\"117\" width=\"42\" height=\"10\" rx=\"4\" class=\"go1\"/><rect x=\"446\" y=\"122\" width=\"42\" height=\"5\" rx=\"3\" class=\"go2\"/><rect x=\"446\" y=\"141\" width=\"42\" height=\"10\" rx=\"4\" class=\"go1\"/><rect x=\"446\" y=\"146\" width=\"42\" height=\"5\" rx=\"3\" class=\"go2\"/><rect x=\"446\" y=\"165\" width=\"42\" height=\"10\" rx=\"4\" class=\"go1\"/><rect x=\"446\" y=\"170\" width=\"42\" height=\"5\" rx=\"3\" class=\"go2\"/><rect x=\"446\" y=\"189\" width=\"42\" height=\"10\" rx=\"4\" class=\"go1\"/><rect x=\"446\" y=\"194\" width=\"42\" height=\"5\" rx=\"3\" class=\"go2\"/><rect x=\"522\" y=\"102\" width=\"86\" height=\"122\" rx=\"12\" class=\"so\"/><rect x=\"522\" y=\"98\" width=\"86\" height=\"120\" rx=\"12\" class=\"cr0\"/><path d=\"M576 98h20q12 0 12 12v96q0 12 -12 12h-20z\" class=\"cr2\"/><rect x=\"520\" y=\"136\" width=\"46\" height=\"14\" rx=\"4\" class=\"ni2\"/><rect x=\"520\" y=\"166\" width=\"46\" height=\"14\" rx=\"4\" class=\"ni2\"/><rect x=\"350.8\" y=\"234.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"404\" y=\"256.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">A: 5 × 4</text><rect x=\"506.8\" y=\"234.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"560\" y=\"256.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">B: 2 × 3</text><rect x=\"410.6\" y=\"20.9\" width=\"138.8\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"480\" y=\"42.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">não encaixa</text></svg></div>",
+     "leg": "Pinos são as colunas de A. Furos são as linhas de B. Se os números são iguais, encaixa, e os de fora dão a ordem do resultado.",
+     "dica": [
+      "Curiosidade",
+      "O tamanho pode surpreender: linha vezes coluna, \\((1\\times3)(3\\times1)\\), dá um número só. Na ordem trocada, \\((3\\times1)(1\\times3)\\) dá uma tabela \\(3\\times3\\)."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" style=\"--fd:#2C2247\" role=\"img\" aria-label=\"Foguete que gira e depois espelha termina apontado para cima; se espelha e depois gira, termina para baixo\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"ni2\"/><rect x=\"0\" y=\"165\" width=\"440\" height=\"165\" rx=\"0\" class=\"ni3\"/><g transform=\"translate(66 96) rotate(0)\"><g transform=\"translate(0 0) scale(1.2 1.2)\"><path d=\"M-26 -5l-15 5 15 5z\" class=\"go1\"/><path d=\"M-8 -10l-12 -15h-10l6 17z\" class=\"vm1\"/><path d=\"M-8 10l-12 15h-10l6 -17z\" class=\"cr3\"/><path d=\"M-26 -11h32q18 2 30 11q-12 9 -30 11h-32z\" class=\"cr0\"/><path d=\"M-26 0h62q-12 9 -30 11h-32z\" class=\"cr2\"/><circle cx=\"6\" cy=\"0\" r=\"6\" class=\"ni1\"/><circle cx=\"5\" cy=\"-1\" r=\"4\" class=\"s3\"/></g></g><g transform=\"translate(220 96) rotate(-90)\"><g transform=\"translate(0 0) scale(1.2 1.2)\"><path d=\"M-26 -5l-15 5 15 5z\" class=\"go1\"/><path d=\"M-8 -10l-12 -15h-10l6 17z\" class=\"vm1\"/><path d=\"M-8 10l-12 15h-10l6 -17z\" class=\"cr3\"/><path d=\"M-26 -11h32q18 2 30 11q-12 9 -30 11h-32z\" class=\"cr0\"/><path d=\"M-26 0h62q-12 9 -30 11h-32z\" class=\"cr2\"/><circle cx=\"6\" cy=\"0\" r=\"6\" class=\"ni1\"/><circle cx=\"5\" cy=\"-1\" r=\"4\" class=\"s3\"/></g></g><g transform=\"translate(374 96) scale(-1 1) rotate(-90)\"><g transform=\"translate(0 0) scale(1.2 1.2)\"><path d=\"M-26 -5l-15 5 15 5z\" class=\"go1\"/><path d=\"M-8 -10l-12 -15h-10l6 17z\" class=\"vm1\"/><path d=\"M-8 10l-12 15h-10l6 -17z\" class=\"cr3\"/><path d=\"M-26 -11h32q18 2 30 11q-12 9 -30 11h-32z\" class=\"cr0\"/><path d=\"M-26 0h62q-12 9 -30 11h-32z\" class=\"cr2\"/><circle cx=\"6\" cy=\"0\" r=\"6\" class=\"ni1\"/><circle cx=\"5\" cy=\"-1\" r=\"4\" class=\"s3\"/></g></g><g transform=\"translate(120 96) rotate(0.00)\"><path d=\"M0 -3.5H31.3V-9.450000000000001L46.0 0L31.3 9.450000000000001V3.5H0Z\" class=\"fz4\"/><path d=\"M0 0H46.0L31.3 9.450000000000001V3.5H0Z\" class=\"fz4s\"/></g><text x=\"143\" y=\"70\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">gira</text><g transform=\"translate(274 96) rotate(0.00)\"><path d=\"M0 -3.5H31.3V-9.450000000000001L46.0 0L31.3 9.450000000000001V3.5H0Z\" class=\"fz4\"/><path d=\"M0 0H46.0L31.3 9.450000000000001V3.5H0Z\" class=\"fz4s\"/></g><text x=\"297\" y=\"70\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">espelha</text><g transform=\"translate(66 261) rotate(0)\"><g transform=\"translate(0 0) scale(1.2 1.2)\"><path d=\"M-26 -5l-15 5 15 5z\" class=\"go1\"/><path d=\"M-8 -10l-12 -15h-10l6 17z\" class=\"vm1\"/><path d=\"M-8 10l-12 15h-10l6 -17z\" class=\"cr3\"/><path d=\"M-26 -11h32q18 2 30 11q-12 9 -30 11h-32z\" class=\"cr0\"/><path d=\"M-26 0h62q-12 9 -30 11h-32z\" class=\"cr2\"/><circle cx=\"6\" cy=\"0\" r=\"6\" class=\"ni1\"/><circle cx=\"5\" cy=\"-1\" r=\"4\" class=\"s3\"/></g></g><g transform=\"translate(220 261) rotate(0) scale(-1 1)\"><g transform=\"translate(0 0) scale(1.2 1.2)\"><path d=\"M-26 -5l-15 5 15 5z\" class=\"go1\"/><path d=\"M-8 -10l-12 -15h-10l6 17z\" class=\"vm1\"/><path d=\"M-8 10l-12 15h-10l6 -17z\" class=\"cr3\"/><path d=\"M-26 -11h32q18 2 30 11q-12 9 -30 11h-32z\" class=\"cr0\"/><path d=\"M-26 0h62q-12 9 -30 11h-32z\" class=\"cr2\"/><circle cx=\"6\" cy=\"0\" r=\"6\" class=\"ni1\"/><circle cx=\"5\" cy=\"-1\" r=\"4\" class=\"s3\"/></g></g><g transform=\"translate(374 261) rotate(-90) scale(-1 1)\"><g transform=\"translate(0 0) scale(1.2 1.2)\"><path d=\"M-26 -5l-15 5 15 5z\" class=\"go1\"/><path d=\"M-8 -10l-12 -15h-10l6 17z\" class=\"vm1\"/><path d=\"M-8 10l-12 15h-10l6 -17z\" class=\"cr3\"/><path d=\"M-26 -11h32q18 2 30 11q-12 9 -30 11h-32z\" class=\"cr0\"/><path d=\"M-26 0h62q-12 9 -30 11h-32z\" class=\"cr2\"/><circle cx=\"6\" cy=\"0\" r=\"6\" class=\"ni1\"/><circle cx=\"5\" cy=\"-1\" r=\"4\" class=\"s3\"/></g></g><g transform=\"translate(120 261) rotate(0.00)\"><path d=\"M0 -3.5H31.3V-9.450000000000001L46.0 0L31.3 9.450000000000001V3.5H0Z\" class=\"fz4\"/><path d=\"M0 0H46.0L31.3 9.450000000000001V3.5H0Z\" class=\"fz4s\"/></g><text x=\"143\" y=\"235\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">espelha</text><g transform=\"translate(274 261) rotate(0.00)\"><path d=\"M0 -3.5H31.3V-9.450000000000001L46.0 0L31.3 9.450000000000001V3.5H0Z\" class=\"fz4\"/><path d=\"M0 0H46.0L31.3 9.450000000000001V3.5H0Z\" class=\"fz4s\"/></g><text x=\"297\" y=\"235\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">gira</text></svg></div>",
+     "leg": "Girar 90° e espelhar são duas matrizes. Trocar a ordem muda o fim: em cima, o foguete aponta para cima; embaixo, para baixo.",
+     "dica": [
+      "Atenção",
+      "No produto \\(AB\\) aplicado a uma coluna, quem age primeiro é a matriz da <b>direita</b>. Leia \\(AB\\) como: primeiro \\(B\\), depois \\(A\\)."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Bilhete AR vai para um baú trancado com a chave C e vira 56 e 37; a chave inversa abre o baú e devolve AR\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s2\"/><rect x=\"0\" y=\"232\" width=\"320\" height=\"68\" rx=\"0\" class=\"s3\"/><g transform=\"translate(76 72) rotate(-5)\"><rect x=\"-46\" y=\"-33\" width=\"98\" height=\"78\" rx=\"4\" class=\"so\"/><rect x=\"-49\" y=\"-38\" width=\"98\" height=\"78\" rx=\"4\" class=\"cr0\"/><path d=\"M31 -38h18v18z\" class=\"cr2\"/><text x=\"0\" y=\"-3\" text-anchor=\"middle\" font-size=\"28\" class=\"b\">AR</text><text x=\"0\" y=\"25\" text-anchor=\"middle\" font-size=\"18\" class=\"m\">1 e 18</text></g><path d=\"M138 74q46 0 48 38\" class=\"tj\"/><path d=\"M177 108l9 15 9 -15z\" class=\"ni2\"/><ellipse cx=\"186\" cy=\"252\" rx=\"94\" ry=\"8\" class=\"so\"/><rect x=\"106\" y=\"180\" width=\"160\" height=\"70\" rx=\"5\" class=\"wo1\"/><rect x=\"220\" y=\"180\" width=\"46\" height=\"70\" rx=\"5\" class=\"wo2\"/><path d=\"M104 182q0 -44 34 -48h96q34 4 34 48z\" class=\"wo1\"/><path d=\"M218 134h16q34 4 34 48h-42q0 -30 -8 -48z\" class=\"wo2\"/><rect x=\"102\" y=\"176\" width=\"168\" height=\"9\" rx=\"3\" class=\"go1\"/><rect x=\"216\" y=\"176\" width=\"54\" height=\"9\" rx=\"3\" class=\"go2\"/><path d=\"M170 174v-14q0 -17 16 -17t16 17v14h-8v-14q0 -9 -8 -9t-8 9v14z\" class=\"ci2\"/><rect x=\"160\" y=\"171\" width=\"52\" height=\"44\" rx=\"9\" class=\"go1\"/><path d=\"M196 171h7q9 0 9 9v26q0 9 -9 9h-7z\" class=\"go2\"/><text x=\"186\" y=\"201\" text-anchor=\"middle\" font-size=\"24\" class=\"b\">C</text><rect x=\"138.2\" y=\"258.9\" width=\"95.6\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"186\" y=\"280.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">56 e 37</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 300\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s2\"/><rect x=\"320\" y=\"232\" width=\"320\" height=\"68\" rx=\"0\" class=\"s3\"/><ellipse cx=\"520\" cy=\"252\" rx=\"94\" ry=\"8\" class=\"so\"/><path d=\"M442 182q0 -56 30 -62h96q30 6 30 62z\" class=\"wo3\"/><path d=\"M454 180q2 -42 24 -48h84q22 6 24 48z\" class=\"ni2\"/><rect x=\"440\" y=\"180\" width=\"160\" height=\"70\" rx=\"5\" class=\"wo1\"/><rect x=\"554\" y=\"180\" width=\"46\" height=\"70\" rx=\"5\" class=\"wo2\"/><rect x=\"436\" y=\"176\" width=\"168\" height=\"9\" rx=\"3\" class=\"go1\"/><rect x=\"550\" y=\"176\" width=\"54\" height=\"9\" rx=\"3\" class=\"go2\"/><g transform=\"translate(520 128) rotate(4)\"><rect x=\"-46\" y=\"-33\" width=\"98\" height=\"78\" rx=\"4\" class=\"so\"/><rect x=\"-49\" y=\"-38\" width=\"98\" height=\"78\" rx=\"4\" class=\"cr0\"/><path d=\"M31 -38h18v18z\" class=\"cr2\"/><text x=\"0\" y=\"-3\" text-anchor=\"middle\" font-size=\"28\" class=\"b\">AR</text><text x=\"0\" y=\"25\" text-anchor=\"middle\" font-size=\"18\" class=\"m\">1 e 18</text></g><rect x=\"436\" y=\"176\" width=\"168\" height=\"9\" rx=\"3\" class=\"go1\"/><rect x=\"550\" y=\"176\" width=\"54\" height=\"9\" rx=\"3\" class=\"go2\"/><circle cx=\"380\" cy=\"100\" r=\"32\" class=\"go1\"/><path d=\"M380 68a32 32 0 0 1 0 64q15 -32 0 -64z\" class=\"go2\"/><rect x=\"373\" y=\"128\" width=\"14\" height=\"84\" rx=\"3\" class=\"go1\"/><rect x=\"380\" y=\"128\" width=\"7\" height=\"84\" rx=\"3\" class=\"go2\"/><path d=\"M387 178h18v9h-10v8h10v9h-18z\" class=\"go2\"/><circle cx=\"380\" cy=\"100\" r=\"24\" class=\"cr0\"/><text x=\"380\" y=\"108\" text-anchor=\"middle\" font-size=\"20\" class=\"b\">C⁻¹</text></svg></div>",
+     "leg": "A chave C, de linhas (2, 3) e (1, 2), troca 1 e 18 por 56 e 37. A inversa traz de volta a palavra AR.",
+     "dica": [
+      "Macete",
+      "Confira a inversa sem fazer tudo: a primeira linha de \\(A\\) com a primeira coluna de \\(A^{-1}\\) dá 1, e com a segunda coluna dá 0."
+     ]
+    },
+    {
+     "dica": [
+      "Na prova",
+      "Dê nome às ordens: (pessoas × itens)(itens × preços) resulta em (pessoas × preços). Se o nome de dentro não combina, a ordem do produto está trocada."
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Calcule \\(\\begin{bmatrix}3&1\\\\0&2\\end{bmatrix}\\cdot\\begin{bmatrix}2\\\\5\\end{bmatrix}\\).",
+     "p": [
+      [
+       "Confira as ordens. Os números de dentro são iguais, então o produto existe.",
+       "\\((2\\times2)(2\\times1)\\): resultado \\(2\\times1\\)"
+      ],
+      [
+       "Cruze a linha 1 com a coluna.",
+       "\\(3\\cdot2+1\\cdot5=11\\)"
+      ],
+      [
+       "Cruze a linha 2 com a mesma coluna.",
+       "\\(0\\cdot2+2\\cdot5=10\\)"
+      ],
+      [
+       "Escreva o resultado na grade.",
+       "\\(\\begin{bmatrix}11\\\\10\\end{bmatrix}\\)"
+      ]
+     ],
+     "c": "O resultado tem 2 linhas e 1 coluna, como as ordens avisaram. O zero da linha 2 apagou o 2 da coluna."
+    },
+    {
+     "nv": "Médio",
+     "q": "Numa seleção, a prova de Matemática tem peso 5, a de Português, peso 3, e a redação, peso 2. Rita tirou 6, 8 e 7. Davi tirou 9, 5 e 6. Use um produto de matrizes para achar a média ponderada de cada um.",
+     "p": [
+      [
+       "Ponha uma pessoa por linha e uma prova por coluna.",
+       "\\(N=\\begin{bmatrix}6&8&7\\\\9&5&6\\end{bmatrix}\\)"
+      ],
+      [
+       "Os pesos precisam ficar em coluna, para combinar prova com peso.",
+       "\\(P=\\begin{bmatrix}5\\\\3\\\\2\\end{bmatrix}\\)"
+      ],
+      [
+       "Cruze a linha de Rita com a coluna dos pesos.",
+       "\\(30+24+14=68\\)"
+      ],
+      [
+       "Faça o mesmo com Davi.",
+       "\\(45+15+12=72\\)"
+      ],
+      [
+       "Divida pela soma dos pesos, que é 10.",
+       "Rita \\(6{,}8\\); Davi \\(7{,}2\\)"
+      ]
+     ],
+     "c": "As duas médias ficam entre a menor e a maior nota de cada um. Na média simples, Rita ganharia (7 contra cerca de 6,7): o peso 5 de Matemática virou o jogo para Davi."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Ache a matriz \\(X\\) tal que \\(XA=B\\), com \\(A=\\begin{bmatrix}4&2\\\\1&1\\end{bmatrix}\\) e \\(B=\\begin{bmatrix}13&7\\\\2&2\\end{bmatrix}\\).",
+     "p": [
+      [
+       "Veja se \\(A\\) tem inversa.",
+       "\\(ad-bc=4\\cdot1-2\\cdot1=2\\)"
+      ],
+      [
+       "Troque a diagonal principal, mude o sinal dos outros dois e divida por 2.",
+       "\\(A^{-1}=\\frac{1}{2}\\begin{bmatrix}1&-2\\\\-1&4\\end{bmatrix}\\)"
+      ],
+      [
+       "\\(A\\) está à direita de \\(X\\). A inversa também entra pela direita.",
+       "\\(X=BA^{-1}\\)"
+      ],
+      [
+       "Multiplique primeiro sem a fração, para evitar meios.",
+       "\\(\\begin{bmatrix}13&7\\\\2&2\\end{bmatrix}\\begin{bmatrix}1&-2\\\\-1&4\\end{bmatrix}=\\begin{bmatrix}6&2\\\\0&4\\end{bmatrix}\\)"
+      ],
+      [
+       "Agora divida tudo por 2.",
+       "\\(X=\\begin{bmatrix}3&1\\\\0&2\\end{bmatrix}\\)"
+      ]
+     ],
+     "c": "Volte: a linha 1 de \\(X\\) com as colunas de \\(A\\) dá \\(12+1=13\\) e \\(6+1=7\\). A linha 2 dá 2 e 2. É a matriz \\(B\\)."
+    }
+   ]
+  },
+  "Determinantes": {
+   "metas": [
+    "Calcular determinantes de ordem 2 e de ordem 3.",
+    "Reconhecer, sem conta, quando o determinante é zero.",
+    "Usar as propriedades para poupar cálculo.",
+    "Achar a área de um triângulo pelas coordenadas."
+   ],
+   "antes": [
+    "Regra de sinais na multiplicação",
+    "Matriz quadrada e diagonal principal"
+   ],
+   "metodo": [
+    "Confirme que a matriz é quadrada. Se não for, não existe determinante.",
+    "Procure atalhos: linha de zeros, linhas iguais ou proporcionais, forma triangular.",
+    "Escolha o caminho: \\(ad-bc\\) na ordem 2, Sarrus na ordem 3, Laplace se houver zeros.",
+    "Escreva cada produto separado, com parênteses nos negativos.",
+    "Subtraia os dois grupos e volte à pergunta: era \\(D\\), \\(x\\) ou a área?"
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Setas (3, 1) e (2, 3) formam um paralelogramo de área 7; setas (2, 1) e (4, 2) ficam na mesma linha e a área é zero\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s2\"/><rect x=\"24\" y=\"52\" width=\"280\" height=\"234\" rx=\"14\" class=\"so\"/><rect x=\"20\" y=\"44\" width=\"280\" height=\"234.4\" rx=\"14\" class=\"cr0\"/><path d=\"M46.0 252.4V70.0\" class=\"gr\"/><path d=\"M91.6 252.4V70.0\" class=\"gr\"/><path d=\"M137.2 252.4V70.0\" class=\"gr\"/><path d=\"M182.8 252.4V70.0\" class=\"gr\"/><path d=\"M228.4 252.4V70.0\" class=\"gr\"/><path d=\"M274.0 252.4V70.0\" class=\"gr\"/><path d=\"M46.0 252.4H274.0\" class=\"gr\"/><path d=\"M46.0 206.8H274.0\" class=\"gr\"/><path d=\"M46.0 161.2H274.0\" class=\"gr\"/><path d=\"M46.0 115.6H274.0\" class=\"gr\"/><path d=\"M46.0 70.0H274.0\" class=\"gr\"/><path d=\"M46.0 252.4H283.0l-6 -4m6 4l-6 4M46.0 252.4V61.0l-4 6m4 -6l4 6\" class=\"ei\"/><path d=\"M46.0 252.4L182.8 206.8L274.0 70.0L137.2 115.6Z\" class=\"s3\"/><g transform=\"translate(46 252.4) rotate(-56.31)\"><path d=\"M0 -4.5H145.5V-12.15L164.4 0L145.5 12.15V4.5H0Z\" class=\"fz2\"/><path d=\"M0 0H164.4L145.5 12.15V4.5H0Z\" class=\"fz2s\"/></g><g transform=\"translate(46 252.4) rotate(-18.43)\"><path d=\"M0 -4.5H125.3V-12.15L144.2 0L125.3 12.15V4.5H0Z\" class=\"fz3\"/><path d=\"M0 0H144.2L125.3 12.15V4.5H0Z\" class=\"fz3s\"/></g><rect x=\"172.2\" y=\"210.65\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"212.8\" y=\"230.88\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">(3, 1)</text><rect x=\"68.6\" y=\"79.45\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"109.2\" y=\"99.68\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">(2, 3)</text><rect x=\"117.6\" y=\"10.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"160\" y=\"32.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">área 7</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 300\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s2\"/><rect x=\"344\" y=\"52\" width=\"280\" height=\"234\" rx=\"14\" class=\"so\"/><rect x=\"340\" y=\"44\" width=\"280\" height=\"234.4\" rx=\"14\" class=\"cr0\"/><path d=\"M366.0 252.4V70.0\" class=\"gr\"/><path d=\"M411.6 252.4V70.0\" class=\"gr\"/><path d=\"M457.2 252.4V70.0\" class=\"gr\"/><path d=\"M502.8 252.4V70.0\" class=\"gr\"/><path d=\"M548.4 252.4V70.0\" class=\"gr\"/><path d=\"M594.0 252.4V70.0\" class=\"gr\"/><path d=\"M366.0 252.4H594.0\" class=\"gr\"/><path d=\"M366.0 206.8H594.0\" class=\"gr\"/><path d=\"M366.0 161.2H594.0\" class=\"gr\"/><path d=\"M366.0 115.6H594.0\" class=\"gr\"/><path d=\"M366.0 70.0H594.0\" class=\"gr\"/><path d=\"M366.0 252.4H603.0l-6 -4m6 4l-6 4M366.0 252.4V61.0l-4 6m4 -6l4 6\" class=\"ei\"/><g transform=\"translate(366 252.4) rotate(-26.57)\"><path d=\"M0 -4.5H185.0V-12.15L203.9 0L185.0 12.15V4.5H0Z\" class=\"fz2\"/><path d=\"M0 0H203.9L185.0 12.15V4.5H0Z\" class=\"fz2s\"/></g><g transform=\"translate(366 252.4) rotate(-26.57)\"><path d=\"M0 -4.5H83.1V-12.15L102.0 0L83.1 12.15V4.5H0Z\" class=\"fz3\"/><path d=\"M0 0H102.0L83.1 12.15V4.5H0Z\" class=\"fz3s\"/></g><rect x=\"426.6\" y=\"220.65\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"467.2\" y=\"240.88\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">(2, 1)</text><rect x=\"483.8\" y=\"117.05\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"524.4\" y=\"137.28\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">(4, 2)</text><rect x=\"437.6\" y=\"10.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"480\" y=\"32.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">área 0</text></svg></div>",
+     "leg": "As colunas da matriz são setas. À esquerda, a área é 3 · 3 − 2 · 1 = 7. À direita, elas caem na mesma reta: área zero.",
+     "dica": [
+      "Macete",
+      "Atenção à palavra que decide o sinal: é principal <b>menos</b> secundária. Se \\(bc\\) já for negativo, a conta acaba somando."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Lousa com a regra de Sarrus: três diagonais douradas somam 26 e três tracejadas somam 7\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"s2\"/><rect x=\"30\" y=\"30\" width=\"388\" height=\"280\" rx=\"12\" class=\"so\"/><rect x=\"26\" y=\"22\" width=\"388\" height=\"280\" rx=\"12\" class=\"wo2\"/><rect x=\"26\" y=\"22\" width=\"388\" height=\"6\" rx=\"4\" class=\"wo1\"/><rect x=\"38\" y=\"34\" width=\"364\" height=\"256\" rx=\"5\" class=\"ni2\"/><path d=\"M120 74L256 226\" class=\"q4\"/><path d=\"M170 74L306 226\" class=\"q4\"/><path d=\"M220 74L356 226\" class=\"q4\"/><path d=\"M220 74L84 226\" class=\"tc\"/><path d=\"M270 74L134 226\" class=\"tc\"/><path d=\"M320 74L184 226\" class=\"tc\"/><circle cx=\"120\" cy=\"74\" r=\"17\" class=\"ni2\"/><text x=\"120\" y=\"83\" text-anchor=\"middle\" font-size=\"26\" class=\"b cl\">2</text><circle cx=\"170\" cy=\"74\" r=\"17\" class=\"ni2\"/><text x=\"170\" y=\"83\" text-anchor=\"middle\" font-size=\"26\" class=\"b cl\">1</text><circle cx=\"220\" cy=\"74\" r=\"17\" class=\"ni2\"/><text x=\"220\" y=\"83\" text-anchor=\"middle\" font-size=\"26\" class=\"b cl\">1</text><circle cx=\"270\" cy=\"74\" r=\"17\" class=\"ni2\"/><text x=\"270\" y=\"83\" text-anchor=\"middle\" font-size=\"26\" class=\"b ci2\">2</text><circle cx=\"320\" cy=\"74\" r=\"17\" class=\"ni2\"/><text x=\"320\" y=\"83\" text-anchor=\"middle\" font-size=\"26\" class=\"b ci2\">1</text><circle cx=\"120\" cy=\"130\" r=\"17\" class=\"ni2\"/><text x=\"120\" y=\"139\" text-anchor=\"middle\" font-size=\"26\" class=\"b cl\">1</text><circle cx=\"170\" cy=\"130\" r=\"17\" class=\"ni2\"/><text x=\"170\" y=\"139\" text-anchor=\"middle\" font-size=\"26\" class=\"b cl\">3</text><circle cx=\"220\" cy=\"130\" r=\"17\" class=\"ni2\"/><text x=\"220\" y=\"139\" text-anchor=\"middle\" font-size=\"26\" class=\"b cl\">2</text><circle cx=\"270\" cy=\"130\" r=\"17\" class=\"ni2\"/><text x=\"270\" y=\"139\" text-anchor=\"middle\" font-size=\"26\" class=\"b ci2\">1</text><circle cx=\"320\" cy=\"130\" r=\"17\" class=\"ni2\"/><text x=\"320\" y=\"139\" text-anchor=\"middle\" font-size=\"26\" class=\"b ci2\">3</text><circle cx=\"120\" cy=\"186\" r=\"17\" class=\"ni2\"/><text x=\"120\" y=\"195\" text-anchor=\"middle\" font-size=\"26\" class=\"b cl\">1</text><circle cx=\"170\" cy=\"186\" r=\"17\" class=\"ni2\"/><text x=\"170\" y=\"195\" text-anchor=\"middle\" font-size=\"26\" class=\"b cl\">0</text><circle cx=\"220\" cy=\"186\" r=\"17\" class=\"ni2\"/><text x=\"220\" y=\"195\" text-anchor=\"middle\" font-size=\"26\" class=\"b cl\">4</text><circle cx=\"270\" cy=\"186\" r=\"17\" class=\"ni2\"/><text x=\"270\" y=\"195\" text-anchor=\"middle\" font-size=\"26\" class=\"b ci2\">1</text><circle cx=\"320\" cy=\"186\" r=\"17\" class=\"ni2\"/><text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"26\" class=\"b ci2\">0</text><text x=\"270\" y=\"250\" text-anchor=\"middle\" font-size=\"25\" class=\"b go1\">24</text><text x=\"70\" y=\"250\" text-anchor=\"middle\" font-size=\"25\" class=\"b cl\">3</text><text x=\"320\" y=\"250\" text-anchor=\"middle\" font-size=\"25\" class=\"b go1\">2</text><text x=\"120\" y=\"250\" text-anchor=\"middle\" font-size=\"25\" class=\"b cl\">0</text><text x=\"370\" y=\"250\" text-anchor=\"middle\" font-size=\"25\" class=\"b go1\">0</text><text x=\"170\" y=\"250\" text-anchor=\"middle\" font-size=\"25\" class=\"b cl\">4</text></svg></div>",
+     "leg": "Douradas: 24 + 2 + 0 = 26. Tracejadas: 3 + 0 + 4 = 7. O determinante é 26 − 7 = 19.",
+     "dica": [
+      "Dica",
+      "Conte os produtos: são sempre seis, três de cada lado, e cada um usa um número de cada linha e de cada coluna. Se faltou algum, refaça as diagonais."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-3 il-u\" role=\"img\" aria-label=\"Um quadro de 6 quadradinhos passa a 12 quando só a altura dobra e a 24 quando altura e largura dobram\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"0 0 214 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"214\" height=\"300\" rx=\"0\" class=\"s2\"/><rect x=\"61.5\" y=\"124\" width=\"97\" height=\"70\" rx=\"4\" class=\"so\"/><rect x=\"57.5\" y=\"116\" width=\"99\" height=\"72\" rx=\"4\" class=\"wo2\"/><rect x=\"57.5\" y=\"116\" width=\"99\" height=\"4\" rx=\"3\" class=\"wo1\"/><g transform=\"translate(66.5 125) scale(1 1)\"><rect x=\"0\" y=\"0\" width=\"81\" height=\"54\" rx=\"0\" class=\"s1\"/><circle cx=\"60\" cy=\"16\" r=\"8\" class=\"go1\"/><path d=\"M0 40q20 -26 42 -8t39 -6v28H0Z\" class=\"s4\"/><path d=\"M0 46q30 -10 81 -2v10H0Z\" class=\"s5\"/></g><rect x=\"92.9\" y=\"125\" width=\"1.2\" height=\"54\" rx=\"0\" class=\"cr0\"/><rect x=\"119.9\" y=\"125\" width=\"1.2\" height=\"54\" rx=\"0\" class=\"cr0\"/><rect x=\"66.5\" y=\"151.4\" width=\"81\" height=\"1.2\" rx=\"0\" class=\"cr0\"/><rect x=\"92.2\" y=\"18.8\" width=\"29.6\" height=\"24.8\" rx=\"8\" class=\"tg fz2\"/><text x=\"107\" y=\"37.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">A</text><rect x=\"59.2\" y=\"248.9\" width=\"95.6\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"107\" y=\"270.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">det = 6</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"214 0 214 300\" aria-hidden=\"true\"><rect x=\"214\" y=\"0\" width=\"214\" height=\"300\" rx=\"0\" class=\"s2\"/><rect x=\"275.5\" y=\"97\" width=\"97\" height=\"124\" rx=\"4\" class=\"so\"/><rect x=\"271.5\" y=\"89\" width=\"99\" height=\"126\" rx=\"4\" class=\"wo2\"/><rect x=\"271.5\" y=\"89\" width=\"99\" height=\"4\" rx=\"3\" class=\"wo1\"/><g transform=\"translate(280.5 98) scale(1 2)\"><rect x=\"0\" y=\"0\" width=\"81\" height=\"54\" rx=\"0\" class=\"s1\"/><circle cx=\"60\" cy=\"16\" r=\"8\" class=\"go1\"/><path d=\"M0 40q20 -26 42 -8t39 -6v28H0Z\" class=\"s4\"/><path d=\"M0 46q30 -10 81 -2v10H0Z\" class=\"s5\"/></g><rect x=\"306.9\" y=\"98\" width=\"1.2\" height=\"108\" rx=\"0\" class=\"cr0\"/><rect x=\"333.9\" y=\"98\" width=\"1.2\" height=\"108\" rx=\"0\" class=\"cr0\"/><rect x=\"280.5\" y=\"124.4\" width=\"81\" height=\"1.2\" rx=\"0\" class=\"cr0\"/><rect x=\"280.5\" y=\"151.4\" width=\"81\" height=\"1.2\" rx=\"0\" class=\"cr0\"/><rect x=\"280.5\" y=\"178.4\" width=\"81\" height=\"1.2\" rx=\"0\" class=\"cr0\"/><rect x=\"248.6\" y=\"18.8\" width=\"144.8\" height=\"24.8\" rx=\"8\" class=\"tg fz2\"/><text x=\"321\" y=\"37.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">uma linha × 2</text><rect x=\"267.8\" y=\"248.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"321\" y=\"270.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">det = 12</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"428 0 214 300\" aria-hidden=\"true\"><rect x=\"428\" y=\"0\" width=\"214\" height=\"300\" rx=\"0\" class=\"s2\"/><rect x=\"449\" y=\"97\" width=\"178\" height=\"124\" rx=\"4\" class=\"so\"/><rect x=\"445\" y=\"89\" width=\"180\" height=\"126\" rx=\"4\" class=\"wo2\"/><rect x=\"445\" y=\"89\" width=\"180\" height=\"4\" rx=\"3\" class=\"wo1\"/><g transform=\"translate(454 98) scale(2 2)\"><rect x=\"0\" y=\"0\" width=\"81\" height=\"54\" rx=\"0\" class=\"s1\"/><circle cx=\"60\" cy=\"16\" r=\"8\" class=\"go1\"/><path d=\"M0 40q20 -26 42 -8t39 -6v28H0Z\" class=\"s4\"/><path d=\"M0 46q30 -10 81 -2v10H0Z\" class=\"s5\"/></g><rect x=\"480.4\" y=\"98\" width=\"1.2\" height=\"108\" rx=\"0\" class=\"cr0\"/><rect x=\"507.4\" y=\"98\" width=\"1.2\" height=\"108\" rx=\"0\" class=\"cr0\"/><rect x=\"534.4\" y=\"98\" width=\"1.2\" height=\"108\" rx=\"0\" class=\"cr0\"/><rect x=\"561.4\" y=\"98\" width=\"1.2\" height=\"108\" rx=\"0\" class=\"cr0\"/><rect x=\"588.4\" y=\"98\" width=\"1.2\" height=\"108\" rx=\"0\" class=\"cr0\"/><rect x=\"454\" y=\"124.4\" width=\"162\" height=\"1.2\" rx=\"0\" class=\"cr0\"/><rect x=\"454\" y=\"151.4\" width=\"162\" height=\"1.2\" rx=\"0\" class=\"cr0\"/><rect x=\"454\" y=\"178.4\" width=\"162\" height=\"1.2\" rx=\"0\" class=\"cr0\"/><rect x=\"486.6\" y=\"18.8\" width=\"96.8\" height=\"24.8\" rx=\"8\" class=\"tg fz2\"/><text x=\"535\" y=\"37.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">tudo × 2</text><rect x=\"481.8\" y=\"248.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"535\" y=\"270.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">det = 24</text></svg></div>",
+     "leg": "O determinante é a área. Dobrar uma linha dobra a área. Dobrar a matriz toda, de ordem 2, estica nos dois sentidos: vezes 4.",
+     "dica": [
+      "Atenção",
+      "Somar uma linha à outra não muda o determinante, mas <b>trocar</b> uma linha pelo dobro dela muda. No escalonamento, anote cada multiplicação que fizer."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Terreno triangular visto de cima, com estacas em (1, 1), (8, 2) e (3, 6) e área de 16,5 quadradinhos\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"ve2\"/><rect x=\"21.4\" y=\"0\" width=\"1.2\" height=\"330\" rx=\"0\" class=\"lz\"/><rect x=\"65.4\" y=\"0\" width=\"1.2\" height=\"330\" rx=\"0\" class=\"lz\"/><rect x=\"109.4\" y=\"0\" width=\"1.2\" height=\"330\" rx=\"0\" class=\"lz\"/><rect x=\"153.4\" y=\"0\" width=\"1.2\" height=\"330\" rx=\"0\" class=\"lz\"/><rect x=\"197.4\" y=\"0\" width=\"1.2\" height=\"330\" rx=\"0\" class=\"lz\"/><rect x=\"241.4\" y=\"0\" width=\"1.2\" height=\"330\" rx=\"0\" class=\"lz\"/><rect x=\"285.4\" y=\"0\" width=\"1.2\" height=\"330\" rx=\"0\" class=\"lz\"/><rect x=\"329.4\" y=\"0\" width=\"1.2\" height=\"330\" rx=\"0\" class=\"lz\"/><rect x=\"373.4\" y=\"0\" width=\"1.2\" height=\"330\" rx=\"0\" class=\"lz\"/><rect x=\"417.4\" y=\"0\" width=\"1.2\" height=\"330\" rx=\"0\" class=\"lz\"/><rect x=\"0\" y=\"313.4\" width=\"440\" height=\"1.2\" rx=\"0\" class=\"lz\"/><rect x=\"0\" y=\"269.4\" width=\"440\" height=\"1.2\" rx=\"0\" class=\"lz\"/><rect x=\"0\" y=\"225.4\" width=\"440\" height=\"1.2\" rx=\"0\" class=\"lz\"/><rect x=\"0\" y=\"181.4\" width=\"440\" height=\"1.2\" rx=\"0\" class=\"lz\"/><rect x=\"0\" y=\"137.4\" width=\"440\" height=\"1.2\" rx=\"0\" class=\"lz\"/><rect x=\"0\" y=\"93.4\" width=\"440\" height=\"1.2\" rx=\"0\" class=\"lz\"/><rect x=\"0\" y=\"49.4\" width=\"440\" height=\"1.2\" rx=\"0\" class=\"lz\"/><rect x=\"0\" y=\"5.4\" width=\"440\" height=\"1.2\" rx=\"0\" class=\"lz\"/><path d=\"M66 270L374 226L154 50Z\" class=\"go1\"/><path d=\"M66 270L374 226L154 50Z\" class=\"lc\"/><ellipse cx=\"69\" cy=\"273\" rx=\"9\" ry=\"5\" class=\"so\"/><rect x=\"61\" y=\"248\" width=\"10\" height=\"24\" rx=\"2\" class=\"wo2\"/><rect x=\"66\" y=\"248\" width=\"5\" height=\"24\" rx=\"2\" class=\"wo3\"/><ellipse cx=\"66\" cy=\"248\" rx=\"5\" ry=\"3\" class=\"wo1\"/><ellipse cx=\"377\" cy=\"229\" rx=\"9\" ry=\"5\" class=\"so\"/><rect x=\"369\" y=\"204\" width=\"10\" height=\"24\" rx=\"2\" class=\"wo2\"/><rect x=\"374\" y=\"204\" width=\"5\" height=\"24\" rx=\"2\" class=\"wo3\"/><ellipse cx=\"374\" cy=\"204\" rx=\"5\" ry=\"3\" class=\"wo1\"/><ellipse cx=\"157\" cy=\"53\" rx=\"9\" ry=\"5\" class=\"so\"/><rect x=\"149\" y=\"28\" width=\"10\" height=\"24\" rx=\"2\" class=\"wo2\"/><rect x=\"154\" y=\"28\" width=\"5\" height=\"24\" rx=\"2\" class=\"wo3\"/><ellipse cx=\"154\" cy=\"28\" rx=\"5\" ry=\"3\" class=\"wo1\"/><rect x=\"69.6\" y=\"274.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"112\" y=\"296.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">(1, 1)</text><rect x=\"335.6\" y=\"232.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"378\" y=\"254.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">(8, 2)</text><rect x=\"161.6\" y=\"18.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"204\" y=\"40.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">(3, 6)</text><text x=\"198\" y=\"191\" text-anchor=\"middle\" font-size=\"27\" class=\"b\">16,5</text></svg></div>",
+     "leg": "Cada estaca vira uma linha da matriz. O determinante dá 33, e a área é metade: 16,5 quadradinhos.",
+     "dica": [
+      "Macete",
+      "Se um vértice for a origem, a conta encurta: a área é metade de \\(|x_1y_2-x_2y_1|\\), com os outros dois pontos."
+     ]
+    },
+    {
+     "dica": [
+      "Na prova",
+      "O mapa costuma ter escala. Se cada unidade vale 10 m, cada quadradinho vale \\(100\\,\\mathrm{m^2}\\). Multiplique a área por 100, e não por 10."
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Calcule \\(\\det\\begin{bmatrix}6&-1\\\\4&2\\end{bmatrix}\\).",
+     "p": [
+      [
+       "Multiplique a diagonal principal.",
+       "\\(6\\cdot2=12\\)"
+      ],
+      [
+       "Multiplique a secundária, com o sinal.",
+       "\\((-1)\\cdot4=-4\\)"
+      ],
+      [
+       "Faça principal menos secundária.",
+       "\\(12-(-4)=16\\)"
+      ]
+     ],
+     "c": "Um dos quatro números é negativo e está na secundária. Por isso o resultado ficou maior que 12."
+    },
+    {
+     "nv": "Médio",
+     "q": "Calcule \\(\\det\\begin{bmatrix}0&3&0\\\\2&1&5\\\\4&-1&6\\end{bmatrix}\\) pelo caminho mais curto.",
+     "p": [
+      [
+       "Procure zeros. A linha 1 tem dois, então abra por ela com Laplace.",
+       "só o 3 conta"
+      ],
+      [
+       "Ache o sinal da posição linha 1, coluna 2.",
+       "\\((-1)^{1+2}=-1\\)"
+      ],
+      [
+       "Risque a linha 1 e a coluna 2 e calcule o que sobra.",
+       "\\(\\det\\begin{bmatrix}2&5\\\\4&6\\end{bmatrix}=12-20=-8\\)"
+      ],
+      [
+       "Junte sinal, elemento e determinante menor.",
+       "\\(-1\\cdot3\\cdot(-8)=24\\)"
+      ]
+     ],
+     "c": "Por Sarrus: para a direita, \\(0+60+0=60\\); para a esquerda, \\(0+0+36=36\\). A diferença é 24. Confere."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Um triângulo tem vértices \\((1,0)\\), \\((5,2)\\) e \\((3,k)\\), e área 6. Quais são os valores possíveis de \\(k\\)?",
+     "p": [
+      [
+       "Monte a matriz: um ponto por linha e uma coluna de 1.",
+       "\\(D=\\det\\begin{bmatrix}1&0&1\\\\5&2&1\\\\3&k&1\\end{bmatrix}\\)"
+      ],
+      [
+       "Calcule abrindo pela linha 1. O zero some.",
+       "\\(D=(2-k)+(5k-6)=4k-4\\)"
+      ],
+      [
+       "A área é metade do módulo de \\(D\\).",
+       "\\(\\frac{|4k-4|}{2}=6\\), então \\(|4k-4|=12\\)"
+      ],
+      [
+       "O módulo abre dois casos.",
+       "\\(4k-4=12\\) ou \\(4k-4=-12\\)"
+      ],
+      [
+       "Resolva cada um.",
+       "\\(k=4\\) ou \\(k=-2\\)"
+      ]
+     ],
+     "c": "Faz sentido ter duas respostas: o terceiro ponto pode ficar de um lado ou do outro da reta que passa pelos dois primeiros, à mesma distância."
+    }
+   ]
+  },
+  "Sistemas lineares e escalonamento": {
+   "metas": [
+    "Transformar um texto em equações lineares.",
+    "Escrever o sistema na forma de matriz completa.",
+    "Escalonar um sistema com três incógnitas.",
+    "Dizer o que significa chegar a \\(0=0\\) ou a \\(0=5\\)."
+   ],
+   "antes": [
+    "Equação do 1º grau",
+    "Sistemas com duas incógnitas",
+    "Contas com números negativos"
+   ],
+   "metodo": [
+    "Dê nome às incógnitas e escreva uma equação por informação.",
+    "Alinhe as letras em colunas. Onde faltar uma letra, escreva zero.",
+    "Ponha no alto uma equação em que \\(x\\) tenha coeficiente 1.",
+    "Zere o \\(x\\) das linhas de baixo. Depois zere o \\(y\\) da última.",
+    "Resolva de baixo para cima, substituindo.",
+    "Teste a resposta em todas as equações do começo."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Balança com 1 melancia e 1 melão marca 7 kg; com 1 melancia e 3 melões marca 11 kg\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s2\"/><rect x=\"0\" y=\"232\" width=\"320\" height=\"68\" rx=\"0\" class=\"s3\"/><ellipse cx=\"160\" cy=\"254\" rx=\"118\" ry=\"9\" class=\"so\"/><path d=\"M94 198h132l22 54h-176z\" class=\"s4\"/><path d=\"M194 198h32l22 54h-34z\" class=\"s5\"/><rect x=\"34\" y=\"186\" width=\"252\" height=\"13\" rx=\"6\" class=\"ci1\"/><rect x=\"34\" y=\"193\" width=\"252\" height=\"6\" rx=\"3\" class=\"ci2\"/><rect x=\"114\" y=\"210\" width=\"92\" height=\"34\" rx=\"7\" class=\"ni2\"/><text x=\"160\" y=\"235\" text-anchor=\"middle\" font-size=\"22\" class=\"b cl\">7 kg</text><ellipse cx=\"116\" cy=\"141\" rx=\"60\" ry=\"46\" class=\"ve3\"/><ellipse cx=\"112\" cy=\"138\" rx=\"54\" ry=\"41\" class=\"ve2\"/><path d=\"M86 103.6q-22.5 38 0 70.8q-15.5 -38 0 -70.8z\" class=\"ve3\"/><path d=\"M114 100.2q-1.5 38 0 77.5q5.5 -38 0 -77.5z\" class=\"ve3\"/><path d=\"M142 103.1q19.5 38 0 71.8q26.5 -38 0 -71.8z\" class=\"ve3\"/><ellipse cx=\"90\" cy=\"117\" rx=\"12\" ry=\"6\" class=\"ve1\" transform=\"rotate(-30 90 117)\"/><circle cx=\"206\" cy=\"160\" r=\"27\" class=\"go2\"/><circle cx=\"204\" cy=\"158\" r=\"24\" class=\"go1\"/><path d=\"M204 134q-14 24 0 48M204 134q16 24 0 48\" class=\"gv\"/><rect x=\"203\" y=\"127\" width=\"5\" height=\"8\" rx=\"2\" class=\"ve3\"/><ellipse cx=\"194\" cy=\"147\" rx=\"6\" ry=\"4\" class=\"cr0\" transform=\"rotate(-35 194 147)\"/></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 300\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s2\"/><rect x=\"320\" y=\"232\" width=\"320\" height=\"68\" rx=\"0\" class=\"s3\"/><ellipse cx=\"480\" cy=\"254\" rx=\"118\" ry=\"9\" class=\"so\"/><path d=\"M414 198h132l22 54h-176z\" class=\"s4\"/><path d=\"M514 198h32l22 54h-34z\" class=\"s5\"/><rect x=\"354\" y=\"186\" width=\"252\" height=\"13\" rx=\"6\" class=\"ci1\"/><rect x=\"354\" y=\"193\" width=\"252\" height=\"6\" rx=\"3\" class=\"ci2\"/><rect x=\"434\" y=\"210\" width=\"92\" height=\"34\" rx=\"7\" class=\"ni2\"/><text x=\"480\" y=\"235\" text-anchor=\"middle\" font-size=\"22\" class=\"b cl\">11 kg</text><ellipse cx=\"422\" cy=\"141\" rx=\"60\" ry=\"46\" class=\"ve3\"/><ellipse cx=\"418\" cy=\"138\" rx=\"54\" ry=\"41\" class=\"ve2\"/><path d=\"M392 103.6q-22.5 38 0 70.8q-15.5 -38 0 -70.8z\" class=\"ve3\"/><path d=\"M420 100.2q-1.5 38 0 77.5q5.5 -38 0 -77.5z\" class=\"ve3\"/><path d=\"M448 103.1q19.5 38 0 71.8q26.5 -38 0 -71.8z\" class=\"ve3\"/><ellipse cx=\"396\" cy=\"117\" rx=\"12\" ry=\"6\" class=\"ve1\" transform=\"rotate(-30 396 117)\"/><circle cx=\"568\" cy=\"160\" r=\"27\" class=\"go2\"/><circle cx=\"566\" cy=\"158\" r=\"24\" class=\"go1\"/><path d=\"M566 134q-14 24 0 48M566 134q16 24 0 48\" class=\"gv\"/><rect x=\"565\" y=\"127\" width=\"5\" height=\"8\" rx=\"2\" class=\"ve3\"/><ellipse cx=\"556\" cy=\"147\" rx=\"6\" ry=\"4\" class=\"cr0\" transform=\"rotate(-35 556 147)\"/><circle cx=\"511\" cy=\"160\" r=\"27\" class=\"go2\"/><circle cx=\"509\" cy=\"158\" r=\"24\" class=\"go1\"/><path d=\"M509 134q-14 24 0 48M509 134q16 24 0 48\" class=\"gv\"/><rect x=\"508\" y=\"127\" width=\"5\" height=\"8\" rx=\"2\" class=\"ve3\"/><ellipse cx=\"499\" cy=\"147\" rx=\"6\" ry=\"4\" class=\"cr0\" transform=\"rotate(-35 499 147)\"/><circle cx=\"539.5\" cy=\"114\" r=\"27\" class=\"go2\"/><circle cx=\"537.5\" cy=\"112\" r=\"24\" class=\"go1\"/><path d=\"M537.5 88q-14 24 0 48M537.5 88q16 24 0 48\" class=\"gv\"/><rect x=\"536.5\" y=\"81\" width=\"5\" height=\"8\" rx=\"2\" class=\"ve3\"/><ellipse cx=\"527.5\" cy=\"101\" rx=\"6\" ry=\"4\" class=\"cr0\" transform=\"rotate(-35 527.5 101)\"/></svg></div>",
+     "leg": "Da primeira para a segunda balança entraram 2 melões e 4 kg. Então cada melão tem 2 kg, e a melancia tem 5 kg.",
+     "dica": [
+      "Dica",
+      "Subtrair equações é comparar duas situações: o que é igual some, e a diferença explica o resto. Procure no texto o que se repete."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Caderno com um sistema de três equações à esquerda e a matriz completa à direita, com os zeros em destaque\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"310\" rx=\"0\" class=\"s2\"/><rect x=\"20\" y=\"42\" width=\"408\" height=\"240\" rx=\"12\" class=\"so\"/><rect x=\"14\" y=\"30\" width=\"412\" height=\"244\" rx=\"12\" class=\"s5\"/><rect x=\"22\" y=\"34\" width=\"197\" height=\"232\" rx=\"6\" class=\"cr0\"/><rect x=\"221\" y=\"34\" width=\"197\" height=\"232\" rx=\"6\" class=\"cr0\"/><path d=\"M206 34h13v232h-13q8 -116 0 -232z\" class=\"cr1\"/><path d=\"M221 34h22q-13 116 0 232h-22z\" class=\"cr2\"/><text x=\"44\" y=\"103\" text-anchor=\"middle\" font-size=\"19\" class=\"b\">x</text><text x=\"88\" y=\"103\" text-anchor=\"middle\" font-size=\"19\" class=\"b\">+ 2y</text><text x=\"133\" y=\"103\" text-anchor=\"middle\" font-size=\"19\" class=\"b\">+ z</text><text x=\"180\" y=\"103\" text-anchor=\"middle\" font-size=\"19\" class=\"b\">= 8</text><text x=\"44\" y=\"157\" text-anchor=\"middle\" font-size=\"19\" class=\"b\">3x</text><text x=\"133\" y=\"157\" text-anchor=\"middle\" font-size=\"19\" class=\"b\">+ z</text><text x=\"180\" y=\"157\" text-anchor=\"middle\" font-size=\"19\" class=\"b\">= 6</text><text x=\"88\" y=\"211\" text-anchor=\"middle\" font-size=\"19\" class=\"b\">y</text><text x=\"133\" y=\"211\" text-anchor=\"middle\" font-size=\"19\" class=\"b\">− 2z</text><text x=\"180\" y=\"211\" text-anchor=\"middle\" font-size=\"19\" class=\"b\">= −4</text><circle cx=\"307\" cy=\"150\" r=\"18\" class=\"fz3\"/><circle cx=\"269\" cy=\"204\" r=\"18\" class=\"fz3\"/><text x=\"269\" y=\"104.05\" text-anchor=\"middle\" font-size=\"23\" class=\"b\">1</text><text x=\"307\" y=\"104.05\" text-anchor=\"middle\" font-size=\"23\" class=\"b\">2</text><text x=\"345\" y=\"104.05\" text-anchor=\"middle\" font-size=\"23\" class=\"b\">1</text><text x=\"383\" y=\"104.05\" text-anchor=\"middle\" font-size=\"23\" class=\"b\">8</text><text x=\"269\" y=\"158.05\" text-anchor=\"middle\" font-size=\"23\" class=\"b\">3</text><text x=\"345\" y=\"158.05\" text-anchor=\"middle\" font-size=\"23\" class=\"b\">1</text><text x=\"383\" y=\"158.05\" text-anchor=\"middle\" font-size=\"23\" class=\"b\">6</text><text x=\"307\" y=\"212.05\" text-anchor=\"middle\" font-size=\"23\" class=\"b\">1</text><text x=\"345\" y=\"212.05\" text-anchor=\"middle\" font-size=\"23\" class=\"b\">−2</text><text x=\"383\" y=\"212.05\" text-anchor=\"middle\" font-size=\"23\" class=\"b\">−4</text><path d=\"M253 66h-8v168h8M399 66h8v168h-8\" class=\"ln\"/><text x=\"307\" y=\"158\" text-anchor=\"middle\" font-size=\"23\" class=\"b cl\">0</text><text x=\"269\" y=\"212\" text-anchor=\"middle\" font-size=\"23\" class=\"b cl\">0</text><path d=\"M364 74V226\" class=\"ln\"/></svg></div>",
+     "leg": "Letra que falta vira zero na matriz. A barra separa os coeficientes dos resultados.",
+     "dica": [
+      "Atenção",
+      "\\(x\\) sozinho tem coeficiente 1, e \\(-x\\) tem coeficiente \\(-1\\). Se a equação vier fora de ordem, arrume as letras antes de copiar os números."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Escada feita com os zeros do sistema: na base sai z = 3, no degrau do meio y = 2 e no alto x = 2\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"268\" width=\"440\" height=\"62\" rx=\"0\" class=\"s2\"/><ellipse cx=\"102\" cy=\"270\" rx=\"78\" ry=\"7\" class=\"so\"/><rect x=\"34\" y=\"132\" width=\"62\" height=\"68\" rx=\"0\" class=\"s4\"/><rect x=\"83\" y=\"132\" width=\"13\" height=\"68\" rx=\"0\" class=\"s5\"/><text x=\"60\" y=\"175\" text-anchor=\"middle\" font-size=\"26\" class=\"b cl\">0</text><rect x=\"34\" y=\"200\" width=\"62\" height=\"68\" rx=\"0\" class=\"s4\"/><rect x=\"83\" y=\"200\" width=\"13\" height=\"68\" rx=\"0\" class=\"s5\"/><text x=\"60\" y=\"243\" text-anchor=\"middle\" font-size=\"26\" class=\"b cl\">0</text><rect x=\"96\" y=\"200\" width=\"62\" height=\"68\" rx=\"0\" class=\"s4\"/><rect x=\"145\" y=\"200\" width=\"13\" height=\"68\" rx=\"0\" class=\"s5\"/><text x=\"122\" y=\"243\" text-anchor=\"middle\" font-size=\"26\" class=\"b cl\">0</text><rect x=\"31\" y=\"128\" width=\"68\" height=\"8\" rx=\"2\" class=\"cr1\"/><rect x=\"96\" y=\"196\" width=\"65\" height=\"8\" rx=\"2\" class=\"cr1\"/><text x=\"62\" y=\"108\" text-anchor=\"middle\" font-size=\"25\" class=\"b\">x</text><text x=\"131\" y=\"108\" text-anchor=\"middle\" font-size=\"25\" class=\"b\">+ y</text><text x=\"193\" y=\"108\" text-anchor=\"middle\" font-size=\"25\" class=\"b\">+ z</text><text x=\"255\" y=\"108\" text-anchor=\"middle\" font-size=\"25\" class=\"b\">= 7</text><text x=\"131\" y=\"176\" text-anchor=\"middle\" font-size=\"25\" class=\"b\">y</text><text x=\"193\" y=\"176\" text-anchor=\"middle\" font-size=\"25\" class=\"b\">+ 2z</text><text x=\"255\" y=\"176\" text-anchor=\"middle\" font-size=\"25\" class=\"b\">= 8</text><text x=\"193\" y=\"244\" text-anchor=\"middle\" font-size=\"25\" class=\"b\">2z</text><text x=\"255\" y=\"244\" text-anchor=\"middle\" font-size=\"25\" class=\"b\">= 6</text><rect x=\"347\" y=\"81\" width=\"82\" height=\"31\" rx=\"10\" class=\"tg fz3\"/><text x=\"388\" y=\"104.8\" text-anchor=\"middle\" font-size=\"20\" class=\"b cl\">x = 2</text><rect x=\"347\" y=\"149\" width=\"82\" height=\"31\" rx=\"10\" class=\"tg fz3\"/><text x=\"388\" y=\"172.8\" text-anchor=\"middle\" font-size=\"20\" class=\"b cl\">y = 2</text><rect x=\"347\" y=\"217\" width=\"82\" height=\"31\" rx=\"10\" class=\"tg fz3\"/><text x=\"388\" y=\"240.8\" text-anchor=\"middle\" font-size=\"20\" class=\"b cl\">z = 3</text><g transform=\"translate(316 262) rotate(-90.00)\"><path d=\"M0 -4.5H173.1V-12.15L192.0 0L173.1 12.15V4.5H0Z\" class=\"fz2\"/><path d=\"M0 0H192.0L173.1 12.15V4.5H0Z\" class=\"fz2s\"/></g></svg></div>",
+     "leg": "Os zeros formam a escada. Comece embaixo: 2z = 6, então z = 3. Suba um degrau e ache y = 2. No alto, x = 2.",
+     "dica": [
+      "Macete",
+      "Anote ao lado de cada linha a operação usada, como \\(L_2-2L_1\\). Se a conferência falhar, você acha o erro sem refazer tudo."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Duas comandas de 12 e 24 reais que combinam, e duas de 12 e 30 reais que se contradizem\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 290\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"290\" rx=\"0\" class=\"s2\"/><path d=\"M34 84h116v176l-8 -7 -8 7 -8 -7 -8 7 -8 -7 -8 7 -9 -7 -9 7 -8 -7 -9 7 -8 -7 -9 7 -8 -7 -8 7z\" class=\"so\"/><path d=\"M30 78h116v176l-8 -7 -8 7 -8 -7 -8 7 -8 -7 -9 7 -9 -7 -9 7 -8 -7 -9 7 -8 -7 -8 7 -8 -7 -8 7z\" class=\"cr0\"/><ellipse cx=\"86\" cy=\"130\" rx=\"17\" ry=\"3.4\" class=\"cr2\"/><path d=\"M96 112h5q8 0 8 7t-10 8v-4q5 0 5 -4t-4 -3h-4z\" class=\"s5\"/><path d=\"M73 109h26q0 19 -9 20h-8q-9 -1 -9 -20z\" class=\"s4\"/><ellipse cx=\"86\" cy=\"109\" rx=\"13\" ry=\"3.4\" class=\"wo3\"/><rect x=\"70\" y=\"129\" width=\"32\" height=\"3\" rx=\"1.5\" class=\"s5\"/><path d=\"M68 163l34 -12 6 12z\" class=\"cr1\"/><rect x=\"68\" y=\"163\" width=\"40\" height=\"13\" rx=\"1\" class=\"wo2\"/><rect x=\"68\" y=\"168\" width=\"40\" height=\"3.4\" rx=\"0\" class=\"cr1\"/><rect x=\"68\" y=\"161\" width=\"40\" height=\"4\" rx=\"1\" class=\"wo3\"/><path d=\"M46 192h84\" class=\"ln\"/><text x=\"88\" y=\"225\" text-anchor=\"middle\" font-size=\"24\" class=\"b\">12</text><path d=\"M178 84h116v176l-8 -7 -8 7 -8 -7 -8 7 -8 -7 -8 7 -9 -7 -9 7 -8 -7 -9 7 -8 -7 -9 7 -8 -7 -8 7z\" class=\"so\"/><path d=\"M174 78h116v176l-8 -7 -8 7 -8 -7 -8 7 -8 -7 -9 7 -9 -7 -9 7 -8 -7 -9 7 -8 -7 -8 7 -8 -7 -8 7z\" class=\"cr0\"/><ellipse cx=\"205\" cy=\"130\" rx=\"17\" ry=\"3.4\" class=\"cr2\"/><path d=\"M215 112h5q8 0 8 7t-10 8v-4q5 0 5 -4t-4 -3h-4z\" class=\"s5\"/><path d=\"M192 109h26q0 19 -9 20h-8q-9 -1 -9 -20z\" class=\"s4\"/><ellipse cx=\"205\" cy=\"109\" rx=\"13\" ry=\"3.4\" class=\"wo3\"/><rect x=\"189\" y=\"129\" width=\"32\" height=\"3\" rx=\"1.5\" class=\"s5\"/><ellipse cx=\"255\" cy=\"130\" rx=\"17\" ry=\"3.4\" class=\"cr2\"/><path d=\"M265 112h5q8 0 8 7t-10 8v-4q5 0 5 -4t-4 -3h-4z\" class=\"s5\"/><path d=\"M242 109h26q0 19 -9 20h-8q-9 -1 -9 -20z\" class=\"s4\"/><ellipse cx=\"255\" cy=\"109\" rx=\"13\" ry=\"3.4\" class=\"wo3\"/><rect x=\"239\" y=\"129\" width=\"32\" height=\"3\" rx=\"1.5\" class=\"s5\"/><path d=\"M187 163l34 -12 6 12z\" class=\"cr1\"/><rect x=\"187\" y=\"163\" width=\"40\" height=\"13\" rx=\"1\" class=\"wo2\"/><rect x=\"187\" y=\"168\" width=\"40\" height=\"3.4\" rx=\"0\" class=\"cr1\"/><rect x=\"187\" y=\"161\" width=\"40\" height=\"4\" rx=\"1\" class=\"wo3\"/><path d=\"M237 163l34 -12 6 12z\" class=\"cr1\"/><rect x=\"237\" y=\"163\" width=\"40\" height=\"13\" rx=\"1\" class=\"wo2\"/><rect x=\"237\" y=\"168\" width=\"40\" height=\"3.4\" rx=\"0\" class=\"cr1\"/><rect x=\"237\" y=\"161\" width=\"40\" height=\"4\" rx=\"1\" class=\"wo3\"/><path d=\"M190 192h84\" class=\"ln\"/><text x=\"232\" y=\"225\" text-anchor=\"middle\" font-size=\"24\" class=\"b\">24</text><rect x=\"120\" y=\"19\" width=\"80\" height=\"31\" rx=\"10\" class=\"tg fz2\"/><text x=\"160\" y=\"42.8\" text-anchor=\"middle\" font-size=\"20\" class=\"b cl\">0 = 0</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 290\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"290\" rx=\"0\" class=\"s2\"/><path d=\"M354 84h116v176l-8 -7 -8 7 -8 -7 -8 7 -8 -7 -8 7 -9 -7 -9 7 -8 -7 -9 7 -8 -7 -9 7 -8 -7 -8 7z\" class=\"so\"/><path d=\"M350 78h116v176l-8 -7 -8 7 -8 -7 -8 7 -8 -7 -9 7 -9 -7 -9 7 -8 -7 -9 7 -8 -7 -8 7 -8 -7 -8 7z\" class=\"cr0\"/><ellipse cx=\"406\" cy=\"130\" rx=\"17\" ry=\"3.4\" class=\"cr2\"/><path d=\"M416 112h5q8 0 8 7t-10 8v-4q5 0 5 -4t-4 -3h-4z\" class=\"s5\"/><path d=\"M393 109h26q0 19 -9 20h-8q-9 -1 -9 -20z\" class=\"s4\"/><ellipse cx=\"406\" cy=\"109\" rx=\"13\" ry=\"3.4\" class=\"wo3\"/><rect x=\"390\" y=\"129\" width=\"32\" height=\"3\" rx=\"1.5\" class=\"s5\"/><path d=\"M388 163l34 -12 6 12z\" class=\"cr1\"/><rect x=\"388\" y=\"163\" width=\"40\" height=\"13\" rx=\"1\" class=\"wo2\"/><rect x=\"388\" y=\"168\" width=\"40\" height=\"3.4\" rx=\"0\" class=\"cr1\"/><rect x=\"388\" y=\"161\" width=\"40\" height=\"4\" rx=\"1\" class=\"wo3\"/><path d=\"M366 192h84\" class=\"ln\"/><text x=\"408\" y=\"225\" text-anchor=\"middle\" font-size=\"24\" class=\"b\">12</text><path d=\"M498 84h116v176l-8 -7 -8 7 -8 -7 -8 7 -8 -7 -8 7 -9 -7 -9 7 -8 -7 -9 7 -8 -7 -9 7 -8 -7 -8 7z\" class=\"so\"/><path d=\"M494 78h116v176l-8 -7 -8 7 -8 -7 -8 7 -8 -7 -9 7 -9 -7 -9 7 -8 -7 -9 7 -8 -7 -8 7 -8 -7 -8 7z\" class=\"cr0\"/><ellipse cx=\"525\" cy=\"130\" rx=\"17\" ry=\"3.4\" class=\"cr2\"/><path d=\"M535 112h5q8 0 8 7t-10 8v-4q5 0 5 -4t-4 -3h-4z\" class=\"s5\"/><path d=\"M512 109h26q0 19 -9 20h-8q-9 -1 -9 -20z\" class=\"s4\"/><ellipse cx=\"525\" cy=\"109\" rx=\"13\" ry=\"3.4\" class=\"wo3\"/><rect x=\"509\" y=\"129\" width=\"32\" height=\"3\" rx=\"1.5\" class=\"s5\"/><ellipse cx=\"575\" cy=\"130\" rx=\"17\" ry=\"3.4\" class=\"cr2\"/><path d=\"M585 112h5q8 0 8 7t-10 8v-4q5 0 5 -4t-4 -3h-4z\" class=\"s5\"/><path d=\"M562 109h26q0 19 -9 20h-8q-9 -1 -9 -20z\" class=\"s4\"/><ellipse cx=\"575\" cy=\"109\" rx=\"13\" ry=\"3.4\" class=\"wo3\"/><rect x=\"559\" y=\"129\" width=\"32\" height=\"3\" rx=\"1.5\" class=\"s5\"/><path d=\"M507 163l34 -12 6 12z\" class=\"cr1\"/><rect x=\"507\" y=\"163\" width=\"40\" height=\"13\" rx=\"1\" class=\"wo2\"/><rect x=\"507\" y=\"168\" width=\"40\" height=\"3.4\" rx=\"0\" class=\"cr1\"/><rect x=\"507\" y=\"161\" width=\"40\" height=\"4\" rx=\"1\" class=\"wo3\"/><path d=\"M557 163l34 -12 6 12z\" class=\"cr1\"/><rect x=\"557\" y=\"163\" width=\"40\" height=\"13\" rx=\"1\" class=\"wo2\"/><rect x=\"557\" y=\"168\" width=\"40\" height=\"3.4\" rx=\"0\" class=\"cr1\"/><rect x=\"557\" y=\"161\" width=\"40\" height=\"4\" rx=\"1\" class=\"wo3\"/><path d=\"M510 192h84\" class=\"ln\"/><rect x=\"520\" y=\"200\" width=\"64\" height=\"34\" rx=\"7\" class=\"fz3\"/><text x=\"552\" y=\"225\" text-anchor=\"middle\" font-size=\"24\" class=\"b cl\">30</text><rect x=\"440\" y=\"19\" width=\"80\" height=\"31\" rx=\"10\" class=\"tg fz2\"/><text x=\"480\" y=\"42.8\" text-anchor=\"middle\" font-size=\"20\" class=\"b cl\">0 = 6</text></svg></div>",
+     "leg": "À esquerda, a segunda comanda só repete a primeira em dobro: 0 = 0. À direita, o dobro de 12 deveria ser 24, e não 30: 0 = 6.",
+     "dica": [
+      "Atenção",
+      "Uma linha \\(0=0\\) não garante infinitas soluções. Num sistema com 3 equações e 2 letras, ela pode ser só uma equação sobrando."
+     ]
+    },
+    {
+     "dica": [
+      "Na prova",
+      "Com alternativas, teste cada uma na equação mais simples do enunciado e corte as que falham. Depois confira a que sobrou em todas as outras."
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Um estojo e uma régua custam juntos 18 reais. O estojo custa 10 reais a mais que a régua. Quanto custa cada um?",
+     "p": [
+      [
+       "Dê nome: \\(e\\) é o preço do estojo e \\(r\\) é o da régua.",
+       "\\(e+r=18\\) e \\(e=r+10\\)"
+      ],
+      [
+       "Troque \\(e\\) por \\(r+10\\) na primeira equação.",
+       "\\(r+10+r=18\\)"
+      ],
+      [
+       "Resolva.",
+       "\\(2r=8\\), então \\(r=4\\)"
+      ],
+      [
+       "Volte para achar o estojo.",
+       "\\(e=4+10=14\\)"
+      ]
+     ],
+     "c": "A soma é \\(14+4=18\\) e a diferença é \\(14-4=10\\). Quem responde 8 e 10 acerta a soma, mas erra a diferença."
+    },
+    {
+     "nv": "Médio",
+     "q": "Escalone e resolva: \\(x+y+z=9\\), \\(x+2y-z=8\\) e \\(2x-y+z=7\\).",
+     "p": [
+      [
+       "Zere o \\(x\\) da segunda linha.",
+       "\\(L_2-L_1\\): \\(y-2z=-1\\)"
+      ],
+      [
+       "Zere o \\(x\\) da terceira linha.",
+       "\\(L_3-2L_1\\): \\(-3y-z=-11\\)"
+      ],
+      [
+       "Zere o \\(y\\) da terceira, usando a nova segunda.",
+       "\\(L_3+3L_2\\): \\(-7z=-14\\)"
+      ],
+      [
+       "Comece a subir a escada.",
+       "\\(z=2\\)"
+      ],
+      [
+       "Leve para a segunda linha.",
+       "\\(y=-1+4=3\\)"
+      ],
+      [
+       "Leve os dois para a primeira.",
+       "\\(x=9-3-2=4\\)"
+      ]
+     ],
+     "c": "Nas equações do começo: \\(4+3+2=9\\), \\(4+6-2=8\\) e \\(8-3+2=7\\). A solução é \\((4,3,2)\\)."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Três caixas só puderam ser pesadas de duas em duas. A e B juntas têm 95 kg. B e C têm 105 kg. A e C têm 100 kg. Quanto pesa cada caixa?",
+     "p": [
+      [
+       "Escreva uma equação por pesagem.",
+       "\\(a+b=95\\), \\(b+c=105\\), \\(a+c=100\\)"
+      ],
+      [
+       "Some as três. Cada caixa aparece duas vezes.",
+       "\\(2(a+b+c)=300\\)"
+      ],
+      [
+       "Divida por 2 para ter o peso das três juntas.",
+       "\\(a+b+c=150\\)"
+      ],
+      [
+       "Tire cada pesagem do total: sobra a caixa que ficou de fora.",
+       "\\(c=150-95=55\\)"
+      ],
+      [
+       "Repita para as outras.",
+       "\\(a=150-105=45\\) e \\(b=150-100=50\\)"
+      ]
+     ],
+     "c": "\\(45+50=95\\), \\(50+55=105\\) e \\(45+55=100\\). Escalonar também funciona, mas somar tudo foi mais rápido por causa da simetria."
+    }
+   ]
+  },
+  "Regra de Cramer e discussão de sistemas": {
+   "metas": [
+    "Dizer se um sistema tem uma, nenhuma ou infinitas soluções.",
+    "Resolver um sistema pela regra de Cramer.",
+    "Discutir um sistema que tem uma letra como \\(k\\) nos coeficientes.",
+    "Saber quando um sistema homogêneo tem solução além de tudo zero."
+   ],
+   "antes": [
+    "Determinante de ordem 2 e de ordem 3",
+    "Escalonamento"
+   ],
+   "metodo": [
+    "Alinhe as incógnitas e calcule \\(D\\) com os coeficientes.",
+    "Se \\(D\\) não for zero, a solução é única. Troque a coluna da incógnita pelos resultados e divida por \\(D\\).",
+    "Se há parâmetro, resolva \\(D=0\\) e liste os valores especiais.",
+    "Para cada valor especial, volte ao sistema, substitua e escalone.",
+    "Leia a última linha: \\(0=0\\) indica infinitas, e zero igual a outro número indica nenhuma.",
+    "Escreva uma conclusão para cada caso."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-3 il-u\" role=\"img\" aria-label=\"Duas ruas que se cruzam em um ponto, duas ruas paralelas e duas ruas que são a mesma\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"0 0 214 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"214\" height=\"300\" rx=\"0\" class=\"s2\"/><g transform=\"translate(107 168) rotate(-26.57)\"><rect x=\"-82\" y=\"-16\" width=\"164\" height=\"38\" rx=\"4\" class=\"so\"/><rect x=\"-84\" y=\"-19\" width=\"168\" height=\"38\" rx=\"4\" class=\"ni3\"/><rect x=\"-76\" y=\"-1.2\" width=\"152\" height=\"2.4\" rx=\"0\" class=\"go1\"/></g><g transform=\"translate(107 168) rotate(38.66)\"><rect x=\"-82\" y=\"-16\" width=\"164\" height=\"38\" rx=\"4\" class=\"so\"/><rect x=\"-84\" y=\"-19\" width=\"168\" height=\"38\" rx=\"4\" class=\"ni3\"/><rect x=\"-76\" y=\"-1.2\" width=\"152\" height=\"2.4\" rx=\"0\" class=\"cr0\"/></g><circle cx=\"107\" cy=\"168\" r=\"15\" class=\"cr0\"/><circle cx=\"107\" cy=\"168\" r=\"10.5\" class=\"fz3\"/><rect x=\"40.9\" y=\"19.85\" width=\"132.2\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"107\" y=\"40.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">uma solução</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"214 0 214 300\" aria-hidden=\"true\"><rect x=\"214\" y=\"0\" width=\"214\" height=\"300\" rx=\"0\" class=\"s2\"/><g transform=\"translate(321 132) rotate(-26.57)\"><rect x=\"-82\" y=\"-16\" width=\"164\" height=\"38\" rx=\"4\" class=\"so\"/><rect x=\"-84\" y=\"-19\" width=\"168\" height=\"38\" rx=\"4\" class=\"ni3\"/><rect x=\"-76\" y=\"-1.2\" width=\"152\" height=\"2.4\" rx=\"0\" class=\"go1\"/></g><g transform=\"translate(321 204) rotate(-26.57)\"><rect x=\"-82\" y=\"-16\" width=\"164\" height=\"38\" rx=\"4\" class=\"so\"/><rect x=\"-84\" y=\"-19\" width=\"168\" height=\"38\" rx=\"4\" class=\"ni3\"/><rect x=\"-76\" y=\"-1.2\" width=\"152\" height=\"2.4\" rx=\"0\" class=\"cr0\"/></g><rect x=\"275.3\" y=\"19.85\" width=\"91.4\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"321\" y=\"40.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">nenhuma</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"428 0 214 300\" aria-hidden=\"true\"><rect x=\"428\" y=\"0\" width=\"214\" height=\"300\" rx=\"0\" class=\"s2\"/><g transform=\"translate(535 168) rotate(-26.57)\"><rect x=\"-82\" y=\"-16\" width=\"164\" height=\"38\" rx=\"4\" class=\"so\"/><rect x=\"-84\" y=\"-19\" width=\"168\" height=\"38\" rx=\"4\" class=\"ni3\"/><rect x=\"-76\" y=\"-6\" width=\"152\" height=\"2.4\" rx=\"0\" class=\"go1\"/><rect x=\"-76\" y=\"3.6\" width=\"152\" height=\"2.4\" rx=\"0\" class=\"cr0\"/></g><rect x=\"479.1\" y=\"19.85\" width=\"111.8\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"535\" y=\"40.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">infinitas</text></svg></div>",
+     "leg": "Cada equação é uma rua. Elas se cruzam em um ponto, nunca se encontram ou são a mesma rua, contada duas vezes.",
+     "dica": [
+      "Macete",
+      "A sigla se lê por partes. <b>P</b> ou <b>I</b> diz se existe solução. <b>D</b> ou <b>I</b> no fim diz se ela é única. Impossível nem chega à segunda pergunta."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-3 il-u\" role=\"img\" aria-label=\"Três tabuleiros de peças: D com os coeficientes, Dx com os resultados na primeira coluna e Dy com os resultados na segunda\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"0 0 214 290\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"214\" height=\"290\" rx=\"0\" class=\"s2\"/><rect x=\"34\" y=\"91\" width=\"154\" height=\"154\" rx=\"12\" class=\"so\"/><rect x=\"30\" y=\"82\" width=\"154\" height=\"154\" rx=\"12\" class=\"wo2\"/><rect x=\"30\" y=\"82\" width=\"154\" height=\"6\" rx=\"4\" class=\"wo1\"/><rect x=\"38\" y=\"90\" width=\"138\" height=\"138\" rx=\"7\" class=\"wo3\"/><rect x=\"42\" y=\"94\" width=\"64\" height=\"64\" rx=\"9\" class=\"s5\"/><rect x=\"42\" y=\"94\" width=\"64\" height=\"57\" rx=\"9\" class=\"s4\"/><text x=\"74\" y=\"133\" text-anchor=\"middle\" font-size=\"28\" class=\"b cl\">4</text><rect x=\"42\" y=\"160\" width=\"64\" height=\"64\" rx=\"9\" class=\"s5\"/><rect x=\"42\" y=\"160\" width=\"64\" height=\"57\" rx=\"9\" class=\"s4\"/><text x=\"74\" y=\"199\" text-anchor=\"middle\" font-size=\"28\" class=\"b cl\">1</text><rect x=\"108\" y=\"94\" width=\"64\" height=\"64\" rx=\"9\" class=\"ni1\"/><rect x=\"108\" y=\"94\" width=\"64\" height=\"57\" rx=\"9\" class=\"ni2\"/><text x=\"140\" y=\"133\" text-anchor=\"middle\" font-size=\"28\" class=\"b cl\">1</text><rect x=\"108\" y=\"160\" width=\"64\" height=\"64\" rx=\"9\" class=\"ni1\"/><rect x=\"108\" y=\"160\" width=\"64\" height=\"57\" rx=\"9\" class=\"ni2\"/><text x=\"140\" y=\"199\" text-anchor=\"middle\" font-size=\"28\" class=\"b cl\">2</text><rect x=\"55\" y=\"21\" width=\"104\" height=\"31\" rx=\"10\" class=\"tg \"/><text x=\"107\" y=\"44.8\" text-anchor=\"middle\" font-size=\"20\" class=\"b \">D = 7</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"214 0 214 290\" aria-hidden=\"true\"><rect x=\"214\" y=\"0\" width=\"214\" height=\"290\" rx=\"0\" class=\"s2\"/><rect x=\"248\" y=\"91\" width=\"154\" height=\"154\" rx=\"12\" class=\"so\"/><rect x=\"244\" y=\"82\" width=\"154\" height=\"154\" rx=\"12\" class=\"wo2\"/><rect x=\"244\" y=\"82\" width=\"154\" height=\"6\" rx=\"4\" class=\"wo1\"/><rect x=\"252\" y=\"90\" width=\"138\" height=\"138\" rx=\"7\" class=\"wo3\"/><rect x=\"256\" y=\"94\" width=\"64\" height=\"64\" rx=\"9\" class=\"vm3\"/><rect x=\"256\" y=\"94\" width=\"64\" height=\"57\" rx=\"9\" class=\"vm2\"/><text x=\"288\" y=\"133\" text-anchor=\"middle\" font-size=\"28\" class=\"b cl\">11</text><rect x=\"256\" y=\"160\" width=\"64\" height=\"64\" rx=\"9\" class=\"vm3\"/><rect x=\"256\" y=\"160\" width=\"64\" height=\"57\" rx=\"9\" class=\"vm2\"/><text x=\"288\" y=\"199\" text-anchor=\"middle\" font-size=\"28\" class=\"b cl\">8</text><rect x=\"322\" y=\"94\" width=\"64\" height=\"64\" rx=\"9\" class=\"ni1\"/><rect x=\"322\" y=\"94\" width=\"64\" height=\"57\" rx=\"9\" class=\"ni2\"/><text x=\"354\" y=\"133\" text-anchor=\"middle\" font-size=\"28\" class=\"b cl\">1</text><rect x=\"322\" y=\"160\" width=\"64\" height=\"64\" rx=\"9\" class=\"ni1\"/><rect x=\"322\" y=\"160\" width=\"64\" height=\"57\" rx=\"9\" class=\"ni2\"/><text x=\"354\" y=\"199\" text-anchor=\"middle\" font-size=\"28\" class=\"b cl\">2</text><rect x=\"269\" y=\"21\" width=\"104\" height=\"31\" rx=\"10\" class=\"tg \"/><text x=\"321\" y=\"44.8\" text-anchor=\"middle\" font-size=\"20\" class=\"b \">D<tspan font-size=\"12\" dy=\"4\">x</tspan><tspan dy=\"-4\"> = 14</tspan></text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"428 0 214 290\" aria-hidden=\"true\"><rect x=\"428\" y=\"0\" width=\"214\" height=\"290\" rx=\"0\" class=\"s2\"/><rect x=\"462\" y=\"91\" width=\"154\" height=\"154\" rx=\"12\" class=\"so\"/><rect x=\"458\" y=\"82\" width=\"154\" height=\"154\" rx=\"12\" class=\"wo2\"/><rect x=\"458\" y=\"82\" width=\"154\" height=\"6\" rx=\"4\" class=\"wo1\"/><rect x=\"466\" y=\"90\" width=\"138\" height=\"138\" rx=\"7\" class=\"wo3\"/><rect x=\"470\" y=\"94\" width=\"64\" height=\"64\" rx=\"9\" class=\"s5\"/><rect x=\"470\" y=\"94\" width=\"64\" height=\"57\" rx=\"9\" class=\"s4\"/><text x=\"502\" y=\"133\" text-anchor=\"middle\" font-size=\"28\" class=\"b cl\">4</text><rect x=\"470\" y=\"160\" width=\"64\" height=\"64\" rx=\"9\" class=\"s5\"/><rect x=\"470\" y=\"160\" width=\"64\" height=\"57\" rx=\"9\" class=\"s4\"/><text x=\"502\" y=\"199\" text-anchor=\"middle\" font-size=\"28\" class=\"b cl\">1</text><rect x=\"536\" y=\"94\" width=\"64\" height=\"64\" rx=\"9\" class=\"vm3\"/><rect x=\"536\" y=\"94\" width=\"64\" height=\"57\" rx=\"9\" class=\"vm2\"/><text x=\"568\" y=\"133\" text-anchor=\"middle\" font-size=\"28\" class=\"b cl\">11</text><rect x=\"536\" y=\"160\" width=\"64\" height=\"64\" rx=\"9\" class=\"vm3\"/><rect x=\"536\" y=\"160\" width=\"64\" height=\"57\" rx=\"9\" class=\"vm2\"/><text x=\"568\" y=\"199\" text-anchor=\"middle\" font-size=\"28\" class=\"b cl\">8</text><rect x=\"483\" y=\"21\" width=\"104\" height=\"31\" rx=\"10\" class=\"tg \"/><text x=\"535\" y=\"44.8\" text-anchor=\"middle\" font-size=\"20\" class=\"b \">D<tspan font-size=\"12\" dy=\"4\">y</tspan><tspan dy=\"-4\"> = 21</tspan></text></svg></div>",
+     "leg": "Sistema 4x + y = 11, x + 2y = 8. Os resultados, em vermelho, entram na coluna da incógnita: x = 14/7 = 2 e y = 21/7 = 3.",
+     "dica": [
+      "Dica",
+      "Monte sempre a partir da matriz original. Depois de achar \\(D_x\\), devolva a coluna de \\(x\\) ao lugar antes de trocar a de \\(y\\)."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Tela com duas retas: com k igual a 2 elas se cruzam em (2, 2); com k igual a 1 ficam paralelas\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s2\"/><rect x=\"39\" y=\"64\" width=\"250\" height=\"232\" rx=\"20\" class=\"so\"/><rect x=\"34\" y=\"54\" width=\"250\" height=\"232\" rx=\"20\" class=\"ni1\"/><rect x=\"34\" y=\"54\" width=\"250\" height=\"228\" rx=\"20\" class=\"ni2\"/><rect x=\"48\" y=\"66\" width=\"224\" height=\"206\" rx=\"14\" class=\"cr0\"/><path d=\"M74.0 246.0V92.0\" class=\"gr\"/><path d=\"M102.7 246.0V92.0\" class=\"gr\"/><path d=\"M131.3 246.0V92.0\" class=\"gr\"/><path d=\"M160.0 246.0V92.0\" class=\"gr\"/><path d=\"M188.7 246.0V92.0\" class=\"gr\"/><path d=\"M217.3 246.0V92.0\" class=\"gr\"/><path d=\"M246.0 246.0V92.0\" class=\"gr\"/><path d=\"M74.0 246.0H246.0\" class=\"gr\"/><path d=\"M74.0 220.3H246.0\" class=\"gr\"/><path d=\"M74.0 194.7H246.0\" class=\"gr\"/><path d=\"M74.0 169.0H246.0\" class=\"gr\"/><path d=\"M74.0 143.3H246.0\" class=\"gr\"/><path d=\"M74.0 117.7H246.0\" class=\"gr\"/><path d=\"M74.0 92.0H246.0\" class=\"gr\"/><path d=\"M74.0 246.0H255.0l-6 -4m6 4l-6 4M74.0 246.0V83.0l-4 6m4 -6l4 6\" class=\"ei\"/><path d=\"M74.0 143.3L188.7 246.0\" class=\"ln\"/><path d=\"M74.0 92.0L160.0 246.0\" class=\"q2\"/><circle cx=\"131.333\" cy=\"194.667\" r=\"7\" class=\"ni2\"/><rect x=\"138.733\" y=\"164.517\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"179.333\" y=\"184.747\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">(2, 2)</text><rect x=\"121.5\" y=\"9.95\" width=\"77\" height=\"29.45\" rx=\"9.5\" class=\"tg fz2\"/><text x=\"160\" y=\"32.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">k = 2</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 310\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s2\"/><rect x=\"359\" y=\"64\" width=\"250\" height=\"232\" rx=\"20\" class=\"so\"/><rect x=\"354\" y=\"54\" width=\"250\" height=\"232\" rx=\"20\" class=\"ni1\"/><rect x=\"354\" y=\"54\" width=\"250\" height=\"228\" rx=\"20\" class=\"ni2\"/><rect x=\"368\" y=\"66\" width=\"224\" height=\"206\" rx=\"14\" class=\"cr0\"/><path d=\"M394.0 246.0V92.0\" class=\"gr\"/><path d=\"M422.7 246.0V92.0\" class=\"gr\"/><path d=\"M451.3 246.0V92.0\" class=\"gr\"/><path d=\"M480.0 246.0V92.0\" class=\"gr\"/><path d=\"M508.7 246.0V92.0\" class=\"gr\"/><path d=\"M537.3 246.0V92.0\" class=\"gr\"/><path d=\"M566.0 246.0V92.0\" class=\"gr\"/><path d=\"M394.0 246.0H566.0\" class=\"gr\"/><path d=\"M394.0 220.3H566.0\" class=\"gr\"/><path d=\"M394.0 194.7H566.0\" class=\"gr\"/><path d=\"M394.0 169.0H566.0\" class=\"gr\"/><path d=\"M394.0 143.3H566.0\" class=\"gr\"/><path d=\"M394.0 117.7H566.0\" class=\"gr\"/><path d=\"M394.0 92.0H566.0\" class=\"gr\"/><path d=\"M394.0 246.0H575.0l-6 -4m6 4l-6 4M394.0 246.0V83.0l-4 6m4 -6l4 6\" class=\"ei\"/><path d=\"M394.0 143.3L508.7 246.0\" class=\"ln\"/><path d=\"M394.0 92.0L566.0 246.0\" class=\"q2\"/><rect x=\"441.5\" y=\"9.95\" width=\"77\" height=\"29.45\" rx=\"9.5\" class=\"tg fz3\"/><text x=\"480\" y=\"32.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">k = 1</text></svg></div>",
+     "leg": "Retas x + y = 4 e kx + y = 6. Mudar k gira a reta vermelha. Em k = 1, onde D = 0, elas ficam paralelas.",
+     "dica": [
+      "Atenção",
+      "Não divida uma equação por \\(k\\) antes de pensar no caso \\(k=0\\). Dividir por algo que pode ser zero esconde um caso da resposta."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Duas moléculas de hidrogênio e uma de oxigênio formam duas de água; com tudo em dobro, quatro, duas e quatro\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s1\"/><circle cx=\"49.85\" cy=\"108\" r=\"14.85\" class=\"cr3\"/><circle cx=\"48.365\" cy=\"106.515\" r=\"12.771\" class=\"cr1\"/><ellipse cx=\"44.6525\" cy=\"102.06\" rx=\"3.564\" ry=\"2.2275\" class=\"cr0\" transform=\"rotate(-35 44.6525 102.06)\"/><circle cx=\"74.15\" cy=\"108\" r=\"14.85\" class=\"cr3\"/><circle cx=\"72.665\" cy=\"106.515\" r=\"12.771\" class=\"cr1\"/><ellipse cx=\"68.9525\" cy=\"102.06\" rx=\"3.564\" ry=\"2.2275\" class=\"cr0\" transform=\"rotate(-35 68.9525 102.06)\"/><circle cx=\"115.85\" cy=\"108\" r=\"14.85\" class=\"cr3\"/><circle cx=\"114.365\" cy=\"106.515\" r=\"12.771\" class=\"cr1\"/><ellipse cx=\"110.652\" cy=\"102.06\" rx=\"3.564\" ry=\"2.2275\" class=\"cr0\" transform=\"rotate(-35 110.652 102.06)\"/><circle cx=\"140.15\" cy=\"108\" r=\"14.85\" class=\"cr3\"/><circle cx=\"138.665\" cy=\"106.515\" r=\"12.771\" class=\"cr1\"/><ellipse cx=\"134.953\" cy=\"102.06\" rx=\"3.564\" ry=\"2.2275\" class=\"cr0\" transform=\"rotate(-35 134.953 102.06)\"/><circle cx=\"222.45\" cy=\"108\" r=\"21.6\" class=\"vm2\"/><circle cx=\"220.29\" cy=\"105.84\" r=\"18.576\" class=\"vm1\"/><ellipse cx=\"214.89\" cy=\"99.36\" rx=\"5.184\" ry=\"3.24\" class=\"cr0\" transform=\"rotate(-35 214.89 99.36)\"/><circle cx=\"257.55\" cy=\"108\" r=\"21.6\" class=\"vm2\"/><circle cx=\"255.39\" cy=\"105.84\" r=\"18.576\" class=\"vm1\"/><ellipse cx=\"249.99\" cy=\"99.36\" rx=\"5.184\" ry=\"3.24\" class=\"cr0\" transform=\"rotate(-35 249.99 99.36)\"/><circle cx=\"85.4491\" cy=\"241.009\" r=\"14.85\" class=\"cr3\"/><circle cx=\"83.9641\" cy=\"239.524\" r=\"12.771\" class=\"cr1\"/><ellipse cx=\"80.2516\" cy=\"235.069\" rx=\"3.564\" ry=\"2.2275\" class=\"cr0\" transform=\"rotate(-35 80.2516 235.069)\"/><circle cx=\"134.551\" cy=\"241.009\" r=\"14.85\" class=\"cr3\"/><circle cx=\"133.066\" cy=\"239.524\" r=\"12.771\" class=\"cr1\"/><ellipse cx=\"129.353\" cy=\"235.069\" rx=\"3.564\" ry=\"2.2275\" class=\"cr0\" transform=\"rotate(-35 129.353 235.069)\"/><circle cx=\"110\" cy=\"222\" r=\"21.6\" class=\"vm2\"/><circle cx=\"107.84\" cy=\"219.84\" r=\"18.576\" class=\"vm1\"/><ellipse cx=\"102.44\" cy=\"213.36\" rx=\"5.184\" ry=\"3.24\" class=\"cr0\" transform=\"rotate(-35 102.44 213.36)\"/><circle cx=\"185.449\" cy=\"241.009\" r=\"14.85\" class=\"cr3\"/><circle cx=\"183.964\" cy=\"239.524\" r=\"12.771\" class=\"cr1\"/><ellipse cx=\"180.252\" cy=\"235.069\" rx=\"3.564\" ry=\"2.2275\" class=\"cr0\" transform=\"rotate(-35 180.252 235.069)\"/><circle cx=\"234.551\" cy=\"241.009\" r=\"14.85\" class=\"cr3\"/><circle cx=\"233.066\" cy=\"239.524\" r=\"12.771\" class=\"cr1\"/><ellipse cx=\"229.353\" cy=\"235.069\" rx=\"3.564\" ry=\"2.2275\" class=\"cr0\" transform=\"rotate(-35 229.353 235.069)\"/><circle cx=\"210\" cy=\"222\" r=\"21.6\" class=\"vm2\"/><circle cx=\"207.84\" cy=\"219.84\" r=\"18.576\" class=\"vm1\"/><ellipse cx=\"202.44\" cy=\"213.36\" rx=\"5.184\" ry=\"3.24\" class=\"cr0\" transform=\"rotate(-35 202.44 213.36)\"/><text x=\"176\" y=\"119\" text-anchor=\"middle\" font-size=\"28\" class=\"b\">+</text><g transform=\"translate(160 154) rotate(90.00)\"><path d=\"M0 -4.5H17.1V-12.15L36.0 0L17.1 12.15V4.5H0Z\" class=\"fz2\"/><path d=\"M0 0H36.0L17.1 12.15V4.5H0Z\" class=\"fz2s\"/></g><rect x=\"98.7\" y=\"15.95\" width=\"122.6\" height=\"29.45\" rx=\"9.5\" class=\"tg fz2\"/><text x=\"160\" y=\"38.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">2 : 1 : 2</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 310\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s1\"/><circle cx=\"367.2\" cy=\"90\" r=\"13.2\" class=\"cr3\"/><circle cx=\"365.88\" cy=\"88.68\" r=\"11.352\" class=\"cr1\"/><ellipse cx=\"362.58\" cy=\"84.72\" rx=\"3.168\" ry=\"1.98\" class=\"cr0\" transform=\"rotate(-35 362.58 84.72)\"/><circle cx=\"388.8\" cy=\"90\" r=\"13.2\" class=\"cr3\"/><circle cx=\"387.48\" cy=\"88.68\" r=\"11.352\" class=\"cr1\"/><ellipse cx=\"384.18\" cy=\"84.72\" rx=\"3.168\" ry=\"1.98\" class=\"cr0\" transform=\"rotate(-35 384.18 84.72)\"/><circle cx=\"367.2\" cy=\"132\" r=\"13.2\" class=\"cr3\"/><circle cx=\"365.88\" cy=\"130.68\" r=\"11.352\" class=\"cr1\"/><ellipse cx=\"362.58\" cy=\"126.72\" rx=\"3.168\" ry=\"1.98\" class=\"cr0\" transform=\"rotate(-35 362.58 126.72)\"/><circle cx=\"388.8\" cy=\"132\" r=\"13.2\" class=\"cr3\"/><circle cx=\"387.48\" cy=\"130.68\" r=\"11.352\" class=\"cr1\"/><ellipse cx=\"384.18\" cy=\"126.72\" rx=\"3.168\" ry=\"1.98\" class=\"cr0\" transform=\"rotate(-35 384.18 126.72)\"/><circle cx=\"429.2\" cy=\"90\" r=\"13.2\" class=\"cr3\"/><circle cx=\"427.88\" cy=\"88.68\" r=\"11.352\" class=\"cr1\"/><ellipse cx=\"424.58\" cy=\"84.72\" rx=\"3.168\" ry=\"1.98\" class=\"cr0\" transform=\"rotate(-35 424.58 84.72)\"/><circle cx=\"450.8\" cy=\"90\" r=\"13.2\" class=\"cr3\"/><circle cx=\"449.48\" cy=\"88.68\" r=\"11.352\" class=\"cr1\"/><ellipse cx=\"446.18\" cy=\"84.72\" rx=\"3.168\" ry=\"1.98\" class=\"cr0\" transform=\"rotate(-35 446.18 84.72)\"/><circle cx=\"429.2\" cy=\"132\" r=\"13.2\" class=\"cr3\"/><circle cx=\"427.88\" cy=\"130.68\" r=\"11.352\" class=\"cr1\"/><ellipse cx=\"424.58\" cy=\"126.72\" rx=\"3.168\" ry=\"1.98\" class=\"cr0\" transform=\"rotate(-35 424.58 126.72)\"/><circle cx=\"450.8\" cy=\"132\" r=\"13.2\" class=\"cr3\"/><circle cx=\"449.48\" cy=\"130.68\" r=\"11.352\" class=\"cr1\"/><ellipse cx=\"446.18\" cy=\"126.72\" rx=\"3.168\" ry=\"1.98\" class=\"cr0\" transform=\"rotate(-35 446.18 126.72)\"/><circle cx=\"544.4\" cy=\"86\" r=\"19.2\" class=\"vm2\"/><circle cx=\"542.48\" cy=\"84.08\" r=\"16.512\" class=\"vm1\"/><ellipse cx=\"537.68\" cy=\"78.32\" rx=\"4.608\" ry=\"2.88\" class=\"cr0\" transform=\"rotate(-35 537.68 78.32)\"/><circle cx=\"575.6\" cy=\"86\" r=\"19.2\" class=\"vm2\"/><circle cx=\"573.68\" cy=\"84.08\" r=\"16.512\" class=\"vm1\"/><ellipse cx=\"568.88\" cy=\"78.32\" rx=\"4.608\" ry=\"2.88\" class=\"cr0\" transform=\"rotate(-35 568.88 78.32)\"/><circle cx=\"544.4\" cy=\"132\" r=\"19.2\" class=\"vm2\"/><circle cx=\"542.48\" cy=\"130.08\" r=\"16.512\" class=\"vm1\"/><ellipse cx=\"537.68\" cy=\"124.32\" rx=\"4.608\" ry=\"2.88\" class=\"cr0\" transform=\"rotate(-35 537.68 124.32)\"/><circle cx=\"575.6\" cy=\"132\" r=\"19.2\" class=\"vm2\"/><circle cx=\"573.68\" cy=\"130.08\" r=\"16.512\" class=\"vm1\"/><ellipse cx=\"568.88\" cy=\"124.32\" rx=\"4.608\" ry=\"2.88\" class=\"cr0\" transform=\"rotate(-35 568.88 124.32)\"/><circle cx=\"354.996\" cy=\"247.489\" r=\"12.1\" class=\"cr3\"/><circle cx=\"353.786\" cy=\"246.279\" r=\"10.406\" class=\"cr1\"/><ellipse cx=\"350.761\" cy=\"242.649\" rx=\"2.904\" ry=\"1.815\" class=\"cr0\" transform=\"rotate(-35 350.761 242.649)\"/><circle cx=\"395.004\" cy=\"247.489\" r=\"12.1\" class=\"cr3\"/><circle cx=\"393.794\" cy=\"246.279\" r=\"10.406\" class=\"cr1\"/><ellipse cx=\"390.769\" cy=\"242.649\" rx=\"2.904\" ry=\"1.815\" class=\"cr0\" transform=\"rotate(-35 390.769 242.649)\"/><circle cx=\"375\" cy=\"232\" r=\"17.6\" class=\"vm2\"/><circle cx=\"373.24\" cy=\"230.24\" r=\"15.136\" class=\"vm1\"/><ellipse cx=\"368.84\" cy=\"224.96\" rx=\"4.224\" ry=\"2.64\" class=\"cr0\" transform=\"rotate(-35 368.84 224.96)\"/><circle cx=\"424.996\" cy=\"247.489\" r=\"12.1\" class=\"cr3\"/><circle cx=\"423.786\" cy=\"246.279\" r=\"10.406\" class=\"cr1\"/><ellipse cx=\"420.761\" cy=\"242.649\" rx=\"2.904\" ry=\"1.815\" class=\"cr0\" transform=\"rotate(-35 420.761 242.649)\"/><circle cx=\"465.004\" cy=\"247.489\" r=\"12.1\" class=\"cr3\"/><circle cx=\"463.794\" cy=\"246.279\" r=\"10.406\" class=\"cr1\"/><ellipse cx=\"460.769\" cy=\"242.649\" rx=\"2.904\" ry=\"1.815\" class=\"cr0\" transform=\"rotate(-35 460.769 242.649)\"/><circle cx=\"445\" cy=\"232\" r=\"17.6\" class=\"vm2\"/><circle cx=\"443.24\" cy=\"230.24\" r=\"15.136\" class=\"vm1\"/><ellipse cx=\"438.84\" cy=\"224.96\" rx=\"4.224\" ry=\"2.64\" class=\"cr0\" transform=\"rotate(-35 438.84 224.96)\"/><circle cx=\"494.996\" cy=\"247.489\" r=\"12.1\" class=\"cr3\"/><circle cx=\"493.786\" cy=\"246.279\" r=\"10.406\" class=\"cr1\"/><ellipse cx=\"490.761\" cy=\"242.649\" rx=\"2.904\" ry=\"1.815\" class=\"cr0\" transform=\"rotate(-35 490.761 242.649)\"/><circle cx=\"535.004\" cy=\"247.489\" r=\"12.1\" class=\"cr3\"/><circle cx=\"533.794\" cy=\"246.279\" r=\"10.406\" class=\"cr1\"/><ellipse cx=\"530.769\" cy=\"242.649\" rx=\"2.904\" ry=\"1.815\" class=\"cr0\" transform=\"rotate(-35 530.769 242.649)\"/><circle cx=\"515\" cy=\"232\" r=\"17.6\" class=\"vm2\"/><circle cx=\"513.24\" cy=\"230.24\" r=\"15.136\" class=\"vm1\"/><ellipse cx=\"508.84\" cy=\"224.96\" rx=\"4.224\" ry=\"2.64\" class=\"cr0\" transform=\"rotate(-35 508.84 224.96)\"/><circle cx=\"564.996\" cy=\"247.489\" r=\"12.1\" class=\"cr3\"/><circle cx=\"563.786\" cy=\"246.279\" r=\"10.406\" class=\"cr1\"/><ellipse cx=\"560.761\" cy=\"242.649\" rx=\"2.904\" ry=\"1.815\" class=\"cr0\" transform=\"rotate(-35 560.761 242.649)\"/><circle cx=\"605.004\" cy=\"247.489\" r=\"12.1\" class=\"cr3\"/><circle cx=\"603.794\" cy=\"246.279\" r=\"10.406\" class=\"cr1\"/><ellipse cx=\"600.769\" cy=\"242.649\" rx=\"2.904\" ry=\"1.815\" class=\"cr0\" transform=\"rotate(-35 600.769 242.649)\"/><circle cx=\"585\" cy=\"232\" r=\"17.6\" class=\"vm2\"/><circle cx=\"583.24\" cy=\"230.24\" r=\"15.136\" class=\"vm1\"/><ellipse cx=\"578.84\" cy=\"224.96\" rx=\"4.224\" ry=\"2.64\" class=\"cr0\" transform=\"rotate(-35 578.84 224.96)\"/><text x=\"496\" y=\"119\" text-anchor=\"middle\" font-size=\"28\" class=\"b\">+</text><g transform=\"translate(480 154) rotate(90.00)\"><path d=\"M0 -4.5H17.1V-12.15L36.0 0L17.1 12.15V4.5H0Z\" class=\"fz2\"/><path d=\"M0 0H36.0L17.1 12.15V4.5H0Z\" class=\"fz2s\"/></g><rect x=\"418.7\" y=\"15.95\" width=\"122.6\" height=\"29.45\" rx=\"9.5\" class=\"tg fz2\"/><text x=\"480\" y=\"38.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">4 : 2 : 4</text></svg></div>",
+     "leg": "Hidrogênio, oxigênio e água, nessa ordem. O balanceamento é homogêneo: se 2, 1 e 2 serve, o dobro também serve.",
+     "dica": [
+      "Macete",
+      "Achou uma solução diferente de zero em um homogêneo? Multiplique por qualquer número e terá outra. Por isso ou existe só a trivial, ou existem infinitas."
+     ]
+    },
+    {
+     "dica": [
+      "Na prova",
+      "Leia o verbo do pedido. <b>Tem solução</b> inclui dois casos: única e infinitas. <b>Tem solução única</b> é só um. Essa diferença muda a alternativa."
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Resolva por Cramer: \\(3x-y=5\\) e \\(2x+y=10\\).",
+     "p": [
+      [
+       "Calcule \\(D\\) com os coeficientes.",
+       "\\(D=3\\cdot1-(-1)\\cdot2=5\\)"
+      ],
+      [
+       "Troque a coluna de \\(x\\) por 5 e 10.",
+       "\\(D_x=5\\cdot1-(-1)\\cdot10=15\\)"
+      ],
+      [
+       "Volte à matriz original e troque a coluna de \\(y\\).",
+       "\\(D_y=3\\cdot10-5\\cdot2=20\\)"
+      ],
+      [
+       "Divida cada um por \\(D\\).",
+       "\\(x=\\frac{15}{5}=3\\) e \\(y=\\frac{20}{5}=4\\)"
+      ]
+     ],
+     "c": "Nas equações: \\(9-4=5\\) e \\(6+4=10\\). Os dois resultados batem."
+    },
+    {
+     "nv": "Médio",
+     "q": "Para quais valores de \\(k\\) o sistema \\(kx+9y=0\\), \\(x+ky=0\\) tem outras soluções além de \\((0,0)\\)? Escreva essas soluções para o valor positivo.",
+     "p": [
+      [
+       "O sistema é homogêneo. Há outras soluções só se \\(D=0\\).",
+       "\\(D=k\\cdot k-9\\cdot1=k^2-9\\)"
+      ],
+      [
+       "Resolva \\(D=0\\), sem perder a raiz negativa.",
+       "\\(k=3\\) ou \\(k=-3\\)"
+      ],
+      [
+       "Troque \\(k\\) por 3 nas equações.",
+       "\\(3x+9y=0\\) e \\(x+3y=0\\)"
+      ],
+      [
+       "A primeira é o triplo da segunda. Sobra uma regra só.",
+       "\\(x=-3y\\)"
+      ],
+      [
+       "Use uma letra livre: \\(y=t\\).",
+       "\\((-3t,\\,t)\\), com \\(t\\) real"
+      ]
+     ],
+     "c": "Teste \\(t=1\\): o par \\((-3,1)\\) dá \\(-9+9=0\\) e \\(-3+3=0\\). Com \\(t=0\\) aparece a solução trivial, que sempre está na lista."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Discuta, em função de \\(k\\) e \\(m\\), o sistema \\(x+y-z=2\\), \\(2x+3y+z=7\\) e \\(x+2y+kz=m\\).",
+     "p": [
+      [
+       "Zere o \\(x\\) da segunda linha.",
+       "\\(L_2-2L_1\\): \\(y+3z=3\\)"
+      ],
+      [
+       "Zere o \\(x\\) da terceira.",
+       "\\(L_3-L_1\\): \\(y+(k+1)z=m-2\\)"
+      ],
+      [
+       "Subtraia as duas novas para tirar o \\(y\\).",
+       "\\((k-2)z=m-5\\)"
+      ],
+      [
+       "Se o número que multiplica \\(z\\) não é zero, dá para dividir.",
+       "\\(k\\neq2\\): solução única (SPD)"
+      ],
+      [
+       "Com \\(k=2\\), a linha vira \\(0=m-5\\). Se for verdade, sobra uma letra livre.",
+       "\\(k=2\\) e \\(m=5\\): infinitas (SPI)"
+      ],
+      [
+       "Se for falso, há contradição.",
+       "\\(k=2\\) e \\(m\\neq5\\): nenhuma (SI)"
+      ]
+     ],
+     "c": "O determinante dos coeficientes dá \\(D=k-2\\), que zera no mesmo valor. No caso SPI, a solução \\((-1,3,0)\\) serve nas três: \\(2\\), \\(7\\) e \\(5\\)."
+    }
+   ]
+  },
+  "Sistemas lineares em problemas: modelagem e interpretação geométrica": {
+   "metas": [
+    "Traduzir um problema em equações, com unidade.",
+    "Resolver misturas usando quantidade e teor.",
+    "Dizer a posição de duas retas só pelos coeficientes.",
+    "Interpretar um sistema de três incógnitas como três planos."
+   ],
+   "antes": [
+    "Escalonamento e substituição",
+    "Porcentagem de uma quantidade",
+    "Gráfico de uma reta"
+   ],
+   "metodo": [
+    "Escreva o que cada letra representa, com unidade.",
+    "Transforme cada informação em uma equação. Some só coisas da mesma espécie.",
+    "Conte: precisa haver tantas informações diferentes quantas são as letras.",
+    "Resolva por substituição ou escalonamento.",
+    "Pergunte se a resposta cabe no problema: não pode ser negativa, e às vezes precisa ser inteira.",
+    "Releia a pergunta e responda exatamente o que ela pede."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Gramado com 3 coelhos e 4 galinhas\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"320\" rx=\"0\" class=\"s1\"/><path d=\"M0 132q220 -34 440 0v188H0Z\" class=\"ve1\"/><g transform=\"translate(88 186) scale(1.12 1.12)\"><ellipse cx=\"0\" cy=\"0\" rx=\"36\" ry=\"5\" class=\"so\"/><circle cx=\"-32\" cy=\"-20\" r=\"7\" class=\"cr0\"/><path d=\"M20 -52q-14 -28 -6 -40q12 6 14 38z\" class=\"wo2\"/><path d=\"M25 -52q-2 -32 9 -41q10 12 -1 42z\" class=\"wo1\"/><path d=\"M28 -56q0 -20 5 -28q4 10 -1 28z\" class=\"cr2\"/><path d=\"M-30 -14q0 -26 28 -28q10 0 18 5l12 22v13h-50q-8 0 -8 -12z\" class=\"wo1\"/><path d=\"M-30 -14q0 -10 5 -17q22 14 53 14v15h-50q-8 0 -8 -12z\" class=\"wo2\"/><ellipse cx=\"27\" cy=\"-44\" rx=\"17\" ry=\"14\" class=\"wo1\" transform=\"rotate(12 27 -44)\"/><path d=\"M14 -36q12 10 29 -2q-4 9 -14 9.500t-15 -7.500z\" class=\"wo2\"/><circle cx=\"33\" cy=\"-47\" r=\"2.5\" class=\"ni1\"/><circle cx=\"43.5\" cy=\"-42\" r=\"2.4\" class=\"vm3\"/><rect x=\"-22\" y=\"-6\" width=\"18\" height=\"7\" rx=\"3.5\" class=\"wo1\"/><rect x=\"-8\" y=\"-5\" width=\"15\" height=\"6\" rx=\"3\" class=\"wo3\"/><rect x=\"12\" y=\"-8\" width=\"8\" height=\"9\" rx=\"3.5\" class=\"wo3\"/><rect x=\"20\" y=\"-9\" width=\"8\" height=\"10\" rx=\"3.5\" class=\"wo1\"/></g><g transform=\"translate(222 186) scale(1.12 1.12)\"><ellipse cx=\"0\" cy=\"0\" rx=\"36\" ry=\"5\" class=\"so\"/><circle cx=\"-32\" cy=\"-20\" r=\"7\" class=\"cr0\"/><path d=\"M20 -52q-14 -28 -6 -40q12 6 14 38z\" class=\"wo2\"/><path d=\"M25 -52q-2 -32 9 -41q10 12 -1 42z\" class=\"wo1\"/><path d=\"M28 -56q0 -20 5 -28q4 10 -1 28z\" class=\"cr2\"/><path d=\"M-30 -14q0 -26 28 -28q10 0 18 5l12 22v13h-50q-8 0 -8 -12z\" class=\"wo1\"/><path d=\"M-30 -14q0 -10 5 -17q22 14 53 14v15h-50q-8 0 -8 -12z\" class=\"wo2\"/><ellipse cx=\"27\" cy=\"-44\" rx=\"17\" ry=\"14\" class=\"wo1\" transform=\"rotate(12 27 -44)\"/><path d=\"M14 -36q12 10 29 -2q-4 9 -14 9.500t-15 -7.500z\" class=\"wo2\"/><circle cx=\"33\" cy=\"-47\" r=\"2.5\" class=\"ni1\"/><circle cx=\"43.5\" cy=\"-42\" r=\"2.4\" class=\"vm3\"/><rect x=\"-22\" y=\"-6\" width=\"18\" height=\"7\" rx=\"3.5\" class=\"wo1\"/><rect x=\"-8\" y=\"-5\" width=\"15\" height=\"6\" rx=\"3\" class=\"wo3\"/><rect x=\"12\" y=\"-8\" width=\"8\" height=\"9\" rx=\"3.5\" class=\"wo3\"/><rect x=\"20\" y=\"-9\" width=\"8\" height=\"10\" rx=\"3.5\" class=\"wo1\"/></g><g transform=\"translate(356 186) scale(1.12 1.12)\"><ellipse cx=\"0\" cy=\"0\" rx=\"36\" ry=\"5\" class=\"so\"/><circle cx=\"-32\" cy=\"-20\" r=\"7\" class=\"cr0\"/><path d=\"M20 -52q-14 -28 -6 -40q12 6 14 38z\" class=\"wo2\"/><path d=\"M25 -52q-2 -32 9 -41q10 12 -1 42z\" class=\"wo1\"/><path d=\"M28 -56q0 -20 5 -28q4 10 -1 28z\" class=\"cr2\"/><path d=\"M-30 -14q0 -26 28 -28q10 0 18 5l12 22v13h-50q-8 0 -8 -12z\" class=\"wo1\"/><path d=\"M-30 -14q0 -10 5 -17q22 14 53 14v15h-50q-8 0 -8 -12z\" class=\"wo2\"/><ellipse cx=\"27\" cy=\"-44\" rx=\"17\" ry=\"14\" class=\"wo1\" transform=\"rotate(12 27 -44)\"/><path d=\"M14 -36q12 10 29 -2q-4 9 -14 9.500t-15 -7.500z\" class=\"wo2\"/><circle cx=\"33\" cy=\"-47\" r=\"2.5\" class=\"ni1\"/><circle cx=\"43.5\" cy=\"-42\" r=\"2.4\" class=\"vm3\"/><rect x=\"-22\" y=\"-6\" width=\"18\" height=\"7\" rx=\"3.5\" class=\"wo1\"/><rect x=\"-8\" y=\"-5\" width=\"15\" height=\"6\" rx=\"3\" class=\"wo3\"/><rect x=\"12\" y=\"-8\" width=\"8\" height=\"9\" rx=\"3.5\" class=\"wo3\"/><rect x=\"20\" y=\"-9\" width=\"8\" height=\"10\" rx=\"3.5\" class=\"wo1\"/></g><g transform=\"translate(64 284) scale(1.08 1.08)\"><ellipse cx=\"2\" cy=\"0\" rx=\"24\" ry=\"4\" class=\"so\"/><path d=\"M-5 -12V-1h6M7 -12V-1h6\" class=\"q4\"/><path d=\"M-31 -48q12 0 18 10q14 6 22 -4q2 -20 12 -22q12 0 12 13q0 40 -30 40q-28 0 -34 -37z\" class=\"cr0\"/><path d=\"M-26 -28q12 18 32 14q18 -4 26 -28q2 31 -29 31q-20 0 -29 -17z\" class=\"cr2\"/><path d=\"M-10 -32q14 8 24 0q0 16 -13 16t-11 -16z\" class=\"cr3\"/><path d=\"M14 -54q-2 -9 5 -8q3 -6 7 0q7 -1 4 9z\" class=\"vm1\"/><path d=\"M33 -46l10 4 -10 4z\" class=\"go2\"/><path d=\"M31 -37q5 5 1 9q-5 -3 -1 -9z\" class=\"vm2\"/><circle cx=\"25\" cy=\"-45\" r=\"2.4\" class=\"ni1\"/></g><g transform=\"translate(168 284) scale(1.08 1.08)\"><ellipse cx=\"2\" cy=\"0\" rx=\"24\" ry=\"4\" class=\"so\"/><path d=\"M-5 -12V-1h6M7 -12V-1h6\" class=\"q4\"/><path d=\"M-31 -48q12 0 18 10q14 6 22 -4q2 -20 12 -22q12 0 12 13q0 40 -30 40q-28 0 -34 -37z\" class=\"cr0\"/><path d=\"M-26 -28q12 18 32 14q18 -4 26 -28q2 31 -29 31q-20 0 -29 -17z\" class=\"cr2\"/><path d=\"M-10 -32q14 8 24 0q0 16 -13 16t-11 -16z\" class=\"cr3\"/><path d=\"M14 -54q-2 -9 5 -8q3 -6 7 0q7 -1 4 9z\" class=\"vm1\"/><path d=\"M33 -46l10 4 -10 4z\" class=\"go2\"/><path d=\"M31 -37q5 5 1 9q-5 -3 -1 -9z\" class=\"vm2\"/><circle cx=\"25\" cy=\"-45\" r=\"2.4\" class=\"ni1\"/></g><g transform=\"translate(272 284) scale(1.08 1.08)\"><ellipse cx=\"2\" cy=\"0\" rx=\"24\" ry=\"4\" class=\"so\"/><path d=\"M-5 -12V-1h6M7 -12V-1h6\" class=\"q4\"/><path d=\"M-31 -48q12 0 18 10q14 6 22 -4q2 -20 12 -22q12 0 12 13q0 40 -30 40q-28 0 -34 -37z\" class=\"cr0\"/><path d=\"M-26 -28q12 18 32 14q18 -4 26 -28q2 31 -29 31q-20 0 -29 -17z\" class=\"cr2\"/><path d=\"M-10 -32q14 8 24 0q0 16 -13 16t-11 -16z\" class=\"cr3\"/><path d=\"M14 -54q-2 -9 5 -8q3 -6 7 0q7 -1 4 9z\" class=\"vm1\"/><path d=\"M33 -46l10 4 -10 4z\" class=\"go2\"/><path d=\"M31 -37q5 5 1 9q-5 -3 -1 -9z\" class=\"vm2\"/><circle cx=\"25\" cy=\"-45\" r=\"2.4\" class=\"ni1\"/></g><g transform=\"translate(376 284) scale(1.08 1.08)\"><ellipse cx=\"2\" cy=\"0\" rx=\"24\" ry=\"4\" class=\"so\"/><path d=\"M-5 -12V-1h6M7 -12V-1h6\" class=\"q4\"/><path d=\"M-31 -48q12 0 18 10q14 6 22 -4q2 -20 12 -22q12 0 12 13q0 40 -30 40q-28 0 -34 -37z\" class=\"cr0\"/><path d=\"M-26 -28q12 18 32 14q18 -4 26 -28q2 31 -29 31q-20 0 -29 -17z\" class=\"cr2\"/><path d=\"M-10 -32q14 8 24 0q0 16 -13 16t-11 -16z\" class=\"cr3\"/><path d=\"M14 -54q-2 -9 5 -8q3 -6 7 0q7 -1 4 9z\" class=\"vm1\"/><path d=\"M33 -46l10 4 -10 4z\" class=\"go2\"/><path d=\"M31 -37q5 5 1 9q-5 -3 -1 -9z\" class=\"vm2\"/><circle cx=\"25\" cy=\"-45\" r=\"2.4\" class=\"ni1\"/></g><rect x=\"76.7\" y=\"23.95\" width=\"122.6\" height=\"29.45\" rx=\"9.5\" class=\"tg \"/><text x=\"138\" y=\"46.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b \">7 animais</text><rect x=\"246.4\" y=\"23.95\" width=\"111.2\" height=\"29.45\" rx=\"9.5\" class=\"tg \"/><text x=\"302\" y=\"46.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b \">20 patas</text></svg></div>",
+     "leg": "Animais com animais: c + g = 7. Patas com patas: 4c + 2g = 20. Dá 3 coelhos e 4 galinhas. Conte no desenho.",
+     "dica": [
+      "Macete",
+      "Imagine que todos são galinhas: 14 patas. Faltam 6 para 20, e cada coelho acrescenta 2. São 3 coelhos. Serve para conferir a conta."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-3 il-u\" role=\"img\" aria-label=\"Jarra com 4 litros a 15% de polpa e jarra com 2 litros a 45% formam 6 litros a 25%\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"0 0 214 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"214\" height=\"310\" rx=\"0\" class=\"s2\"/><rect x=\"0\" y=\"232\" width=\"214\" height=\"78\" rx=\"0\" class=\"s3\"/><ellipse cx=\"96\" cy=\"250\" rx=\"60\" ry=\"7\" class=\"so\"/><rect x=\"42\" y=\"146\" width=\"100\" height=\"104\" rx=\"0\" class=\"cr1\"/><rect x=\"118\" y=\"146\" width=\"24\" height=\"104\" rx=\"0\" class=\"cr2\"/><rect x=\"42\" y=\"234.4\" width=\"100\" height=\"15.6\" rx=\"0\" class=\"fg\"/><rect x=\"118\" y=\"234.4\" width=\"24\" height=\"15.6\" rx=\"0\" class=\"vm1\"/><path d=\"M40 74V250H144V74\" class=\"vi\"/><path d=\"M40 74V250H144V74\" class=\"vb\"/><rect x=\"50\" y=\"82\" width=\"9\" height=\"156\" rx=\"4\" class=\"lz\"/><text x=\"92\" y=\"172\" text-anchor=\"middle\" font-size=\"20\" class=\"b\">4 L</text><text x=\"198\" y=\"170\" text-anchor=\"middle\" font-size=\"30\" class=\"b\">+</text><rect x=\"64.9\" y=\"17.95\" width=\"54.2\" height=\"29.45\" rx=\"9.5\" class=\"tg fz2\"/><text x=\"92\" y=\"40.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">15%</text><rect x=\"14.8\" y=\"266.8\" width=\"154.4\" height=\"24.8\" rx=\"8\" class=\"tg \"/><text x=\"92\" y=\"285.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b \">0,6 L de polpa</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"214 0 214 310\" aria-hidden=\"true\"><rect x=\"214\" y=\"0\" width=\"214\" height=\"310\" rx=\"0\" class=\"s2\"/><rect x=\"214\" y=\"232\" width=\"214\" height=\"78\" rx=\"0\" class=\"s3\"/><ellipse cx=\"310\" cy=\"250\" rx=\"60\" ry=\"7\" class=\"so\"/><rect x=\"256\" y=\"198\" width=\"100\" height=\"52\" rx=\"0\" class=\"cr1\"/><rect x=\"332\" y=\"198\" width=\"24\" height=\"52\" rx=\"0\" class=\"cr2\"/><rect x=\"256\" y=\"226.6\" width=\"100\" height=\"23.4\" rx=\"0\" class=\"fg\"/><rect x=\"332\" y=\"226.6\" width=\"24\" height=\"23.4\" rx=\"0\" class=\"vm1\"/><path d=\"M254 74V250H358V74\" class=\"vi\"/><path d=\"M254 74V250H358V74\" class=\"vb\"/><rect x=\"264\" y=\"82\" width=\"9\" height=\"156\" rx=\"4\" class=\"lz\"/><text x=\"306\" y=\"219\" text-anchor=\"middle\" font-size=\"20\" class=\"b\">2 L</text><text x=\"412\" y=\"170\" text-anchor=\"middle\" font-size=\"30\" class=\"b\">=</text><rect x=\"278.9\" y=\"17.95\" width=\"54.2\" height=\"29.45\" rx=\"9.5\" class=\"tg fz2\"/><text x=\"306\" y=\"40.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">45%</text><rect x=\"228.8\" y=\"266.8\" width=\"154.4\" height=\"24.8\" rx=\"8\" class=\"tg \"/><text x=\"306\" y=\"285.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b \">0,9 L de polpa</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"428 0 214 310\" aria-hidden=\"true\"><rect x=\"428\" y=\"0\" width=\"214\" height=\"310\" rx=\"0\" class=\"s2\"/><rect x=\"428\" y=\"232\" width=\"214\" height=\"78\" rx=\"0\" class=\"s3\"/><ellipse cx=\"524\" cy=\"250\" rx=\"60\" ry=\"7\" class=\"so\"/><rect x=\"470\" y=\"94\" width=\"100\" height=\"156\" rx=\"0\" class=\"cr1\"/><rect x=\"546\" y=\"94\" width=\"24\" height=\"156\" rx=\"0\" class=\"cr2\"/><rect x=\"470\" y=\"211\" width=\"100\" height=\"39\" rx=\"0\" class=\"fg\"/><rect x=\"546\" y=\"211\" width=\"24\" height=\"39\" rx=\"0\" class=\"vm1\"/><path d=\"M468 74V250H572V74\" class=\"vi\"/><path d=\"M468 74V250H572V74\" class=\"vb\"/><rect x=\"478\" y=\"82\" width=\"9\" height=\"156\" rx=\"4\" class=\"lz\"/><text x=\"520\" y=\"120\" text-anchor=\"middle\" font-size=\"20\" class=\"b\">6 L</text><rect x=\"492.9\" y=\"17.95\" width=\"54.2\" height=\"29.45\" rx=\"9.5\" class=\"tg fz3\"/><text x=\"520\" y=\"40.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">25%</text><rect x=\"442.8\" y=\"266.8\" width=\"154.4\" height=\"24.8\" rx=\"8\" class=\"tg \"/><text x=\"520\" y=\"285.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b \">1,5 L de polpa</text></svg></div>",
+     "leg": "A parte laranja mostra a polpa separada. Somam-se os litros (4 + 2 = 6) e a polpa (0,6 + 0,9 = 1,5). O teor é 1,5 ÷ 6 = 25%.",
+     "dica": [
+      "Macete",
+      "Água pura entra na conta com teor 0%, e o ingrediente puro, com 100%. Assim, diluir um suco também vira um problema de mistura."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Velas que tinham 20 cm e 14 cm ficam com 8 cm depois de 6 horas; no gráfico, as duas retas se cruzam em (6, 8)\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"320\" rx=\"0\" class=\"ni2\"/><rect x=\"0\" y=\"268\" width=\"320\" height=\"52\" rx=\"0\" class=\"ni3\"/><path d=\"M85 192.0V78.0H123V192.0\" class=\"tc\"/><ellipse cx=\"104\" cy=\"271\" rx=\"44\" ry=\"8\" class=\"go2\"/><ellipse cx=\"104\" cy=\"268\" rx=\"44\" ry=\"7\" class=\"go1\"/><rect x=\"85\" y=\"192\" width=\"38\" height=\"76\" rx=\"0\" class=\"cr1\"/><rect x=\"109\" y=\"192\" width=\"14\" height=\"76\" rx=\"0\" class=\"cr2\"/><ellipse cx=\"104\" cy=\"268\" rx=\"19\" ry=\"3.4\" class=\"cr2\"/><ellipse cx=\"104\" cy=\"192\" rx=\"19\" ry=\"4.4\" class=\"cr0\"/><circle cx=\"104\" cy=\"166\" r=\"34\" class=\"so1\"/><path d=\"M104 192.0v-9\" class=\"ln\"/><path d=\"M104 144.0q15 21 9 32q-9 12 -18 0q-6 -11 9 -32z\" class=\"fg\"/><path d=\"M104 160.0q7 10 4 16q-4 6 -8 0q-3 -6 4 -16z\" class=\"go1\"/><text x=\"104\" y=\"66\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">20 cm</text><path d=\"M197 192.0V135.0H235V192.0\" class=\"tc\"/><ellipse cx=\"216\" cy=\"271\" rx=\"44\" ry=\"8\" class=\"go2\"/><ellipse cx=\"216\" cy=\"268\" rx=\"44\" ry=\"7\" class=\"go1\"/><rect x=\"197\" y=\"192\" width=\"38\" height=\"76\" rx=\"0\" class=\"cr1\"/><rect x=\"221\" y=\"192\" width=\"14\" height=\"76\" rx=\"0\" class=\"cr2\"/><ellipse cx=\"216\" cy=\"268\" rx=\"19\" ry=\"3.4\" class=\"cr2\"/><ellipse cx=\"216\" cy=\"192\" rx=\"19\" ry=\"4.4\" class=\"cr0\"/><circle cx=\"216\" cy=\"166\" r=\"34\" class=\"so1\"/><path d=\"M216 192.0v-9\" class=\"ln\"/><path d=\"M216 144.0q15 21 9 32q-9 12 -18 0q-6 -11 9 -32z\" class=\"fg\"/><path d=\"M216 160.0q7 10 4 16q-4 6 -8 0q-3 -6 4 -16z\" class=\"go1\"/><text x=\"216\" y=\"123\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">14 cm</text><rect x=\"47.4\" y=\"282.9\" width=\"225.2\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"160\" y=\"304.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">depois de 6 h: 8 cm</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 320\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"320\" rx=\"0\" class=\"s2\"/><rect x=\"344\" y=\"28\" width=\"280\" height=\"280\" rx=\"14\" class=\"so\"/><rect x=\"340\" y=\"20\" width=\"280\" height=\"280\" rx=\"14\" class=\"cr0\"/><path d=\"M366.0 274.0V46.0\" class=\"gr\"/><path d=\"M404.0 274.0V46.0\" class=\"gr\"/><text x=\"404\" y=\"292\" text-anchor=\"middle\" font-size=\"15\" class=\"m hl\">2</text><path d=\"M442.0 274.0V46.0\" class=\"gr\"/><text x=\"442\" y=\"292\" text-anchor=\"middle\" font-size=\"15\" class=\"m hl\">4</text><path d=\"M480.0 274.0V46.0\" class=\"gr\"/><text x=\"480\" y=\"292\" text-anchor=\"middle\" font-size=\"15\" class=\"m hl\">6</text><path d=\"M518.0 274.0V46.0\" class=\"gr\"/><text x=\"518\" y=\"292\" text-anchor=\"middle\" font-size=\"15\" class=\"m hl\">8</text><path d=\"M556.0 274.0V46.0\" class=\"gr\"/><text x=\"556\" y=\"292\" text-anchor=\"middle\" font-size=\"15\" class=\"m hl\">10</text><path d=\"M594.0 274.0V46.0\" class=\"gr\"/><text x=\"594\" y=\"292\" text-anchor=\"middle\" font-size=\"15\" class=\"m hl\">12</text><path d=\"M366.0 274.0H594.0\" class=\"gr\"/><path d=\"M366.0 228.4H594.0\" class=\"gr\"/><text x=\"361\" y=\"233.65\" text-anchor=\"end\" font-size=\"15\" class=\"m hl\">4</text><path d=\"M366.0 182.8H594.0\" class=\"gr\"/><text x=\"361\" y=\"188.05\" text-anchor=\"end\" font-size=\"15\" class=\"m hl\">8</text><path d=\"M366.0 137.2H594.0\" class=\"gr\"/><text x=\"361\" y=\"142.45\" text-anchor=\"end\" font-size=\"15\" class=\"m hl\">12</text><path d=\"M366.0 91.6H594.0\" class=\"gr\"/><text x=\"361\" y=\"96.85\" text-anchor=\"end\" font-size=\"15\" class=\"m hl\">16</text><path d=\"M366.0 46.0H594.0\" class=\"gr\"/><text x=\"361\" y=\"51.25\" text-anchor=\"end\" font-size=\"15\" class=\"m hl\">20</text><path d=\"M366.0 274.0H603.0l-6 -4m6 4l-6 4M366.0 274.0V37.0l-4 6m4 -6l4 6\" class=\"ei\"/><text x=\"598\" y=\"265\" text-anchor=\"end\" font-size=\"16\" class=\"b\">h</text><text x=\"375\" y=\"43\" text-anchor=\"start\" font-size=\"16\" class=\"b\">cm</text><path d=\"M366.0 46.0L556.0 274.0\" class=\"q2\"/><path d=\"M366.0 114.4L594.0 251.2\" class=\"q1\"/><circle cx=\"480\" cy=\"182.8\" r=\"7\" class=\"ni2\"/><rect x=\"483.6\" y=\"143.7\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"526\" y=\"165.12\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">(6, 8)</text></svg></div>",
+     "leg": "Uma vela perde 2 cm por hora, e a outra, 1 cm por hora. As retas se cruzam em 6 h: é quando as alturas ficam iguais.",
+     "dica": [
+      "Dica",
+      "Para desenhar uma reta depressa, faça \\(x=0\\) e ache \\(y\\), depois faça \\(y=0\\) e ache \\(x\\). Dois pontos bastam."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-3 il-u\" role=\"img\" aria-label=\"Canto de sala com um ponto em comum, folhas de livro com uma reta em comum e dois planos paralelos sem ponto comum\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"0 0 214 300\" aria-hidden=\"true\"><path d=\"M0 0H107V176L0 236Z\" class=\"s2\"/><path d=\"M107 0H214V236L107 176Z\" class=\"s3\"/><path d=\"M0 236L107 176L214 236V300H0Z\" class=\"s5\"/><path d=\"M107 0V176M0 236L107 176L214 236\" class=\"lc\"/><circle cx=\"107\" cy=\"176\" r=\"12\" class=\"cr0\"/><circle cx=\"107\" cy=\"176\" r=\"8.5\" class=\"fz3\"/><rect x=\"56.2\" y=\"17.85\" width=\"101.6\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"107\" y=\"38.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">um ponto</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"214 0 214 300\" aria-hidden=\"true\"><rect x=\"214\" y=\"0\" width=\"214\" height=\"300\" rx=\"0\" class=\"s1\"/><ellipse cx=\"321\" cy=\"246\" rx=\"78\" ry=\"12\" class=\"so\"/><path d=\"M321 84L239 66V208L321 226Z\" class=\"s3\"/><path d=\"M321 84L401 60V202L321 226Z\" class=\"s4\"/><path d=\"M321 84L371 124V266L321 226Z\" class=\"s2\"/><rect x=\"317.5\" y=\"80\" width=\"7\" height=\"150\" rx=\"3\" class=\"fz3\"/><rect x=\"270.2\" y=\"17.85\" width=\"101.6\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"321\" y=\"38.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">uma reta</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"428 0 214 300\" aria-hidden=\"true\"><rect x=\"428\" y=\"0\" width=\"214\" height=\"300\" rx=\"0\" class=\"s1\"/><path d=\"M480 80H620L590 128H450Z\" class=\"s4\"/><path d=\"M450 128H590v8H450z\" class=\"s5\"/><path d=\"M620 80v8L590 136v-8z\" class=\"ni3\"/><path d=\"M480 190H620L590 238H450Z\" class=\"s4\"/><path d=\"M450 238H590v8H450z\" class=\"s5\"/><path d=\"M620 190v8L590 246v-8z\" class=\"ni3\"/><rect x=\"494.4\" y=\"17.85\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"535\" y=\"38.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">nenhum</text></svg></div>",
+     "leg": "Chão e duas paredes: um ponto. Três folhas presas à lombada: uma reta. Dois planos paralelos: nenhum ponto em comum.",
+     "dica": [
+      "Atenção",
+      "Num sistema de três incógnitas, \\(x=2\\) não é um ponto: é um plano inteiro. Letra que não aparece pode valer qualquer número."
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Uma lata de cimento, duas de areia e três de brita; no gráfico, a areia é sempre o dobro do cimento e a reta passa pela origem\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"320\" rx=\"0\" class=\"s1\"/><g transform=\"translate(134 106) scale(1.12 1.12)\"><ellipse cx=\"2\" cy=\"0\" rx=\"25\" ry=\"5\" class=\"so\"/><path d=\"M-22 -46h44l-4 46h-36z\" class=\"s4\"/><path d=\"M8 -46h14l-4 46h-13z\" class=\"s5\"/><path d=\"M-20 -46q4 -19 20 -19t20 19z\" class=\"ci1\"/><path d=\"M3 -65q14 1 17 19h-13q2 -10 -4 -19z\" class=\"ci2\"/><rect x=\"-24\" y=\"-49\" width=\"48\" height=\"6\" rx=\"3\" class=\"s5\"/></g><g transform=\"translate(134 196) scale(1.12 1.12)\"><ellipse cx=\"2\" cy=\"0\" rx=\"25\" ry=\"5\" class=\"so\"/><path d=\"M-22 -46h44l-4 46h-36z\" class=\"s4\"/><path d=\"M8 -46h14l-4 46h-13z\" class=\"s5\"/><path d=\"M-20 -46q4 -19 20 -19t20 19z\" class=\"go1\"/><path d=\"M3 -65q14 1 17 19h-13q2 -10 -4 -19z\" class=\"go2\"/><rect x=\"-24\" y=\"-49\" width=\"48\" height=\"6\" rx=\"3\" class=\"s5\"/></g><g transform=\"translate(200 196) scale(1.12 1.12)\"><ellipse cx=\"2\" cy=\"0\" rx=\"25\" ry=\"5\" class=\"so\"/><path d=\"M-22 -46h44l-4 46h-36z\" class=\"s4\"/><path d=\"M8 -46h14l-4 46h-13z\" class=\"s5\"/><path d=\"M-20 -46q4 -19 20 -19t20 19z\" class=\"go1\"/><path d=\"M3 -65q14 1 17 19h-13q2 -10 -4 -19z\" class=\"go2\"/><rect x=\"-24\" y=\"-49\" width=\"48\" height=\"6\" rx=\"3\" class=\"s5\"/></g><g transform=\"translate(134 286) scale(1.12 1.12)\"><ellipse cx=\"2\" cy=\"0\" rx=\"25\" ry=\"5\" class=\"so\"/><path d=\"M-22 -46h44l-4 46h-36z\" class=\"s4\"/><path d=\"M8 -46h14l-4 46h-13z\" class=\"s5\"/><path d=\"M-20 -46q4 -19 20 -19t20 19z\" class=\"ci3\"/><path d=\"M3 -65q14 1 17 19h-13q2 -10 -4 -19z\" class=\"ni3\"/><rect x=\"-24\" y=\"-49\" width=\"48\" height=\"6\" rx=\"3\" class=\"s5\"/></g><g transform=\"translate(200 286) scale(1.12 1.12)\"><ellipse cx=\"2\" cy=\"0\" rx=\"25\" ry=\"5\" class=\"so\"/><path d=\"M-22 -46h44l-4 46h-36z\" class=\"s4\"/><path d=\"M8 -46h14l-4 46h-13z\" class=\"s5\"/><path d=\"M-20 -46q4 -19 20 -19t20 19z\" class=\"ci3\"/><path d=\"M3 -65q14 1 17 19h-13q2 -10 -4 -19z\" class=\"ni3\"/><rect x=\"-24\" y=\"-49\" width=\"48\" height=\"6\" rx=\"3\" class=\"s5\"/></g><g transform=\"translate(266 286) scale(1.12 1.12)\"><ellipse cx=\"2\" cy=\"0\" rx=\"25\" ry=\"5\" class=\"so\"/><path d=\"M-22 -46h44l-4 46h-36z\" class=\"s4\"/><path d=\"M8 -46h14l-4 46h-13z\" class=\"s5\"/><path d=\"M-20 -46q4 -19 20 -19t20 19z\" class=\"ci3\"/><path d=\"M3 -65q14 1 17 19h-13q2 -10 -4 -19z\" class=\"ni3\"/><rect x=\"-24\" y=\"-49\" width=\"48\" height=\"6\" rx=\"3\" class=\"s5\"/></g><text x=\"20\" y=\"86\" text-anchor=\"start\" font-size=\"18\" class=\"b\">cimento</text><text x=\"20\" y=\"176\" text-anchor=\"start\" font-size=\"18\" class=\"b\">areia</text><text x=\"20\" y=\"266\" text-anchor=\"start\" font-size=\"18\" class=\"b\">brita</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 320\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"320\" rx=\"0\" class=\"s2\"/><rect x=\"344\" y=\"28\" width=\"280\" height=\"280\" rx=\"14\" class=\"so\"/><rect x=\"340\" y=\"20\" width=\"280\" height=\"280\" rx=\"14\" class=\"cr0\"/><path d=\"M366.0 274.0V46.0\" class=\"gr\"/><path d=\"M423.0 274.0V46.0\" class=\"gr\"/><text x=\"423\" y=\"292\" text-anchor=\"middle\" font-size=\"15\" class=\"m hl\">1</text><path d=\"M480.0 274.0V46.0\" class=\"gr\"/><text x=\"480\" y=\"292\" text-anchor=\"middle\" font-size=\"15\" class=\"m hl\">2</text><path d=\"M537.0 274.0V46.0\" class=\"gr\"/><text x=\"537\" y=\"292\" text-anchor=\"middle\" font-size=\"15\" class=\"m hl\">3</text><path d=\"M594.0 274.0V46.0\" class=\"gr\"/><text x=\"594\" y=\"292\" text-anchor=\"middle\" font-size=\"15\" class=\"m hl\">4</text><path d=\"M366.0 274.0H594.0\" class=\"gr\"/><path d=\"M366.0 217.0H594.0\" class=\"gr\"/><text x=\"361\" y=\"222.25\" text-anchor=\"end\" font-size=\"15\" class=\"m hl\">2</text><path d=\"M366.0 160.0H594.0\" class=\"gr\"/><text x=\"361\" y=\"165.25\" text-anchor=\"end\" font-size=\"15\" class=\"m hl\">4</text><path d=\"M366.0 103.0H594.0\" class=\"gr\"/><text x=\"361\" y=\"108.25\" text-anchor=\"end\" font-size=\"15\" class=\"m hl\">6</text><path d=\"M366.0 46.0H594.0\" class=\"gr\"/><text x=\"361\" y=\"51.25\" text-anchor=\"end\" font-size=\"15\" class=\"m hl\">8</text><path d=\"M366.0 274.0H603.0l-6 -4m6 4l-6 4M366.0 274.0V37.0l-4 6m4 -6l4 6\" class=\"ei\"/><text x=\"598\" y=\"265\" text-anchor=\"end\" font-size=\"16\" class=\"b\">cimento</text><text x=\"375\" y=\"43\" text-anchor=\"start\" font-size=\"16\" class=\"b\">areia</text><path d=\"M366.0 274.0L594.0 46.0\" class=\"q2\"/><circle cx=\"366\" cy=\"274\" r=\"7\" class=\"ni2\"/><circle cx=\"423\" cy=\"217\" r=\"7\" class=\"ni2\"/><circle cx=\"480\" cy=\"160\" r=\"7\" class=\"ni2\"/><circle cx=\"537\" cy=\"103\" r=\"7\" class=\"ni2\"/><rect x=\"430.4\" y=\"210.85\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"471\" y=\"231.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">(1, 2)</text><rect x=\"450.4\" y=\"80.85\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"491\" y=\"101.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">(3, 6)</text></svg></div>",
+     "leg": "Concreto na proporção 1 : 2 : 3. A receita só dá a razão, e por isso a reta passa pela origem. O total de latas escolhe o ponto.",
+     "dica": [
+      "Macete",
+      "Se a proporção é \\(1:2:3\\), some as partes: 6. Divida o total por 6 e multiplique cada parte. É a solução geral, sem escrever o sistema."
+     ]
+    },
+    {
+     "dica": [
+      "Na prova",
+      "Se pedem só o total ou a diferença, tente somar ou subtrair as equações antes de resolver tudo. Às vezes a resposta sai em uma linha."
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Para a mudança, 94 livros foram guardados em 14 caixas cheias. Cada caixa grande leva 8 livros, e cada pequena leva 5. Quantas caixas grandes foram usadas?",
+     "p": [
+      [
+       "Dê nome: \\(g\\) caixas grandes e \\(p\\) pequenas. Some caixas com caixas e livros com livros.",
+       "\\(g+p=14\\) e \\(8g+5p=94\\)"
+      ],
+      [
+       "Multiplique a primeira por 5, para igualar o \\(p\\).",
+       "\\(5g+5p=70\\)"
+      ],
+      [
+       "Subtraia da segunda. O \\(p\\) some.",
+       "\\(3g=24\\)"
+      ],
+      [
+       "Divida por 3.",
+       "\\(g=8\\) caixas grandes"
+      ]
+     ],
+     "c": "Sobram 6 pequenas. Livros: \\(8\\cdot8+6\\cdot5=64+30=94\\). E 8 é inteiro, como precisa ser ao contar caixas."
+    },
+    {
+     "nv": "Médio",
+     "q": "Um laticínio tem leite com 4% de gordura e leite com 1% de gordura. Quer 30 litros com 2%. Quantos litros de cada um deve misturar?",
+     "p": [
+      [
+       "Dê nome: \\(x\\) litros do leite de 4% e \\(y\\) litros do de 1%.",
+       "\\(x+y=30\\)"
+      ],
+      [
+       "Some a gordura, em litros. A mistura terá 2% de 30.",
+       "\\(0{,}04x+0{,}01y=0{,}6\\)"
+      ],
+      [
+       "Multiplique por 100 para tirar as vírgulas.",
+       "\\(4x+y=60\\)"
+      ],
+      [
+       "Subtraia a primeira equação.",
+       "\\(3x=30\\), então \\(x=10\\)"
+      ],
+      [
+       "Complete os 30 litros.",
+       "\\(y=20\\)"
+      ]
+     ],
+     "c": "Gordura: \\(0{,}4+0{,}2=0{,}6\\) litro. Como 2% está mais perto de 1% que de 4%, é natural entrar mais do leite fraco."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Numa granola, a massa de aveia é o triplo da massa de castanhas. A massa de passas é a metade da soma das outras duas. Cada pacote tem 600 g. Quanto vai de cada ingrediente? Quantos pacotes dá para fazer com 1,5 kg de aveia, se os outros não faltarem?",
+     "p": [
+      [
+       "Dê nome: \\(a\\), \\(c\\) e \\(p\\), em gramas. As frases só comparam: o sistema é homogêneo.",
+       "\\(a-3c=0\\) e \\(a+c-2p=0\\)"
+      ],
+      [
+       "Escreva tudo em função de \\(c\\).",
+       "\\(a=3c\\) e \\(p=\\frac{3c+c}{2}=2c\\)"
+      ],
+      [
+       "A proporção está pronta: \\(3:1:2\\). Use o total para achar \\(c\\).",
+       "\\(3c+c+2c=600\\), então \\(c=100\\)"
+      ],
+      [
+       "Volte às outras massas.",
+       "aveia 300 g, castanhas 100 g, passas 200 g"
+      ],
+      [
+       "Passe a aveia para gramas e divida.",
+       "\\(1500\\div300=5\\) pacotes"
+      ]
+     ],
+     "c": "Soma: \\(300+100+200=600\\) g. As passas são metade de 400 g. Se você dividiu 1,5 por 300, misturou quilos com gramas."
+    }
+   ]
+  }
+ }
+}

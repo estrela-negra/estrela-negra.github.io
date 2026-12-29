@@ -1,6 +1,6 @@
 {
  "slug": "matrizes-determinantes-e-sistemas-lineares",
- "resumo": "Matrizes como tabelas que fazem contas, multiplicação e inversa, determinantes e sistemas lineares resolvidos por escalonamento e pela regra de Cramer, com discussão de casos, para a 2ª série do Ensino Médio.",
+ "resumo": "Matrizes como tabelas que fazem contas, multiplicação e inversa, determinantes e sistemas lineares resolvidos por escalonamento e pela regra de Cramer, com discussão de casos, para o 2º ano do Ensino Médio.",
  "aulas": [
   {
    "t": "Matrizes: tipos e operações",
@@ -704,7 +704,7 @@
      "p": [
       "Com números, dividir por 5 é o mesmo que multiplicar pelo inverso, \\(\\tfrac{1}{5}\\), porque \\(5 \\cdot \\tfrac{1}{5} = 1\\). Com matrizes, não existe divisão, mas existe algo parecido. A <b>inversa</b> de uma matriz quadrada \\(A\\) é a matriz \\(A^{-1}\\) tal que \\(A \\cdot A^{-1} = A^{-1} \\cdot A = I\\). Quando ela existe, dizemos que \\(A\\) é <b>invertível</b>.",
       "Para achar a inversa de uma \\(2 \\times 2\\), você pode montar \\(A \\cdot X = I\\) com uma matriz de incógnitas e resolver os sistemas. Mas existe um atalho: troque de lugar os elementos da diagonal principal, troque o sinal dos elementos da diagonal secundária e divida tudo pelo número \\(ad - bc\\). Se \\(ad - bc = 0\\), a matriz não tem inversa. Esse número é o determinante, assunto do próximo conteúdo.",
-      "Uma aplicação simples é a <b>criptografia</b>. Troque cada letra pelo número da sua posição no alfabeto (A = 1, B = 2, …) e agrupe a mensagem em pares. Multiplicando cada par por uma matriz-chave \\(C\\), a mensagem fica embaralhada. Quem recebe, e conhece a chave, multiplica pela inversa \\(C^{-1}\\) e recupera o texto original. A palavra OI, por exemplo, vira o par \\((15, 9)\\); com \\(C = \\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}\\), ela é enviada como \\((39, 24)\\).",
+      "Uma aplicação simples é a <b>criptografia</b>. Troque cada letra pelo número da sua posição no alfabeto (A = 1, B = 2, …) e agrupe a mensagem em pares. Multiplicando cada par por uma matriz-chave \\(C\\), a mensagem fica embaralhada. Quem recebe, e conhece a chave, multiplica pela inversa \\(C^{-1}\\) e recupera o texto original. A sigla LU, por exemplo, vira o par \\((12, 21)\\); com \\(C = \\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}\\), ela é enviada como \\((45, 33)\\).",
       "A inversa resolve <b>equações matriciais</b>. Se \\(AX = B\\) e \\(A\\) é invertível, multiplique os dois lados por \\(A^{-1}\\) <b>pela esquerda</b>: \\(A^{-1}AX = A^{-1}B\\) e, como \\(A^{-1}A = I\\), sobra \\(X = A^{-1}B\\). Se a equação fosse \\(XA = B\\), a multiplicação seria pela direita, e \\(X = BA^{-1}\\), que em geral é outra matriz. Exemplo: com \\(A = \\begin{bmatrix}2&1\\\\1&1\\end{bmatrix}\\) e \\(B = \\begin{bmatrix}3\\\\2\\end{bmatrix}\\), temos \\(A^{-1} = \\begin{bmatrix}1&-1\\\\-1&2\\end{bmatrix}\\) e \\(X = A^{-1}B = \\begin{bmatrix}1\\\\1\\end{bmatrix}\\). Conferindo: \\(2 \\cdot 1 + 1 \\cdot 1 = 3\\) e \\(1 + 1 = 2\\).",
       "Por fim, sempre confira uma inversa multiplicando: se \\(A \\cdot A^{-1}\\) não der a identidade, houve erro de sinal ou de troca de posição. Essa conferência leva menos de um minuto e salva muita questão de prova."
      ]
@@ -2606,7 +2606,7 @@
      "p": [
       "Pense em duas retas no plano. Elas podem se cruzar num único ponto, ser paralelas e nunca se encontrar, ou ser a mesma reta desenhada duas vezes. Cada caso corresponde a um tipo de sistema \\(2 \\times 2\\), e essa classificação vale para sistemas de qualquer tamanho.",
       "<ul><li><b>SPD</b> (sistema possível e determinado): exatamente uma solução, como as retas que se cruzam.</li><li><b>SPI</b> (possível e indeterminado): infinitas soluções, como as retas coincidentes.</li><li><b>SI</b> (impossível): nenhuma solução, como as retas paralelas distintas.</li></ul>",
-      "No escalonamento, os três casos aparecem assim: se a escada chega até a última incógnita com um número diferente de zero na frente, é SPD. Se alguma equação vira \\(0 = 0\\) e sobram menos equações que incógnitas, é SPI. Se aparece uma equação do tipo \\(0 = 5\\), uma afirmação falsa, é SI. Por exemplo, \\(x + y = 3\\) e \\(2x + 2y = 7\\): dobrando a 1ª, \\(2x + 2y = 6\\), que contradiz \\(2x + 2y = 7\\).",
+      "No escalonamento, os três casos aparecem assim: se a escada chega até a última incógnita com um número diferente de zero na frente, é SPD. Se alguma equação vira \\(0 = 0\\) e sobram menos equações que incógnitas, é SPI. Se aparece uma equação do tipo \\(0 = 5\\), uma afirmação falsa, é SI. Por exemplo, \\(x + y = 4\\) e \\(2x + 2y = 9\\): dobrando a 1ª, \\(2x + 2y = 8\\), que contradiz \\(2x + 2y = 9\\).",
       "Quando o sistema é SPI, não é verdade que qualquer valor serve: as soluções seguem uma regra. Em \\(x + y = 3\\) e \\(2x + 2y = 6\\), a segunda equação é o dobro da primeira, e sobra só \\(x + y = 3\\). Escolhendo \\(x = t\\), vem \\(y = 3 - t\\), e a <b>solução geral</b> é \\((t,\\ 3 - t)\\), com \\(t\\) real: \\((0, 3)\\), \\((1, 2)\\) e \\((-2, 5)\\) são algumas delas. A incógnita que pode assumir qualquer valor é a <b>variável livre</b>; o número de variáveis livres é o número de incógnitas menos o de equações que sobram depois de escalonar."
      ]
     },
@@ -2743,12 +2743,12 @@
     },
     {
      "nivel": "difícil",
-     "q": "Para que valor de \\(k\\) o sistema homogêneo \\(x + y + z = 0\\), \\(x + 2y + 3z = 0\\), \\(x + 3y + kz = 0\\) tem soluções além da trivial?",
-     "r": "Precisa de \\(D = 0\\). \\(D = \\det \\begin{bmatrix}1&1&1\\\\1&2&3\\\\1&3&k\\end{bmatrix} = 1(2k - 9) - 1(k - 3) + 1(3 - 2) = k - 5\\). Logo \\(k = 5\\).",
+     "q": "Para que valor de \\(k\\) o sistema homogêneo \\(x + y + z = 0\\), \\(x + 2y + 4z = 0\\), \\(x + 3y + kz = 0\\) tem soluções além da trivial?",
+     "r": "Precisa de \\(D = 0\\). \\(D = \\det \\begin{bmatrix}1&1&1\\\\1&2&4\\\\1&3&k\\end{bmatrix} = 1(2k - 12) - 1(k - 4) + 1(3 - 2) = k - 7\\). Logo \\(k = 7\\).",
      "gab": {
       "t": "num",
       "v": [
-       5
+       7
       ],
       "u": "",
       "dica": "valor de k"
@@ -3244,7 +3244,7 @@
      "h": "Sistema 2 × 2: cada equação é uma reta",
      "p": [
       "Cada equação \\(ax + by = c\\) é uma reta no plano: o conjunto de todos os pares \\((x, y)\\) que a tornam verdadeira. Resolver o sistema é procurar os pontos que estão nas duas retas ao mesmo tempo. No problema do suco, a reta \\(x + y = 10\\) reúne todas as maneiras de completar 10 litros, e a reta \\(0{,}2x + 0{,}5y = 3{,}2\\) reúne todas as que levam 3,2 litros de polpa. Só o ponto \\((6, 4)\\) cumpre as duas condições.",
-      "Você já conhece as três posições possíveis: retas concorrentes (uma solução), paralelas distintas (nenhuma) e coincidentes (infinitas). O que a prova cobra agora é reconhecer a posição sem desenhar, comparando os coeficientes de \\(a_1x + b_1y = c_1\\) e \\(a_2x + b_2y = c_2\\): \\[\\frac{a_1}{a_2} \\ne \\frac{b_1}{b_2}\\ \\text{(concorrentes)}\\qquad \\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\ne \\frac{c_1}{c_2}\\ \\text{(paralelas)}\\qquad \\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}\\ \\text{(coincidentes)}\\] Em \\(2x - 3y = 4\\) e \\(6x - 9y = 12\\), as três razões valem \\(\\frac{1}{3}\\): é a mesma reta escrita duas vezes. Trocando o 12 por 10, a última razão muda e as retas ficam paralelas.",
+      "Você já conhece as três posições possíveis: retas concorrentes (uma solução), paralelas distintas (nenhuma) e coincidentes (infinitas). O que a prova cobra agora é reconhecer a posição sem desenhar, comparando os coeficientes de \\(a_1x + b_1y = c_1\\) e \\(a_2x + b_2y = c_2\\): \\[\\frac{a_1}{a_2} \\ne \\frac{b_1}{b_2}\\ \\text{(concorrentes)}\\qquad \\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\ne \\frac{c_1}{c_2}\\ \\text{(paralelas)}\\qquad \\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}\\ \\text{(coincidentes)}\\] Em \\(x - 4y = 3\\) e \\(2x - 8y = 6\\), as três razões valem \\(\\frac{1}{2}\\): é a mesma reta escrita duas vezes. Trocando o 6 por 5, a última razão muda e as retas ficam paralelas.",
       "Em problema com contexto, quase nunca a reta inteira vale. Quantidades não são negativas e, quando contam objetos, precisam ser inteiras. Por isso um sistema pode ser possível e determinado na matemática e não ter resposta no problema. Se as 11 notas de 10 e 20 reais somassem 175 reais, a conta daria \\(y = 6{,}5\\), e não existe meia nota."
      ]
     },

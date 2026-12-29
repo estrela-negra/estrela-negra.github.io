@@ -1,0 +1,1709 @@
+{
+ "slug": "mecanica-fisica-i",
+ "aulas": {
+  "Momento linear e colisões": {
+   "metas": [
+    "Calcular impulso e força média pela variação do momento, com sinais.",
+    "Prever as velocidades depois de colisões elásticas e perfeitamente inelásticas.",
+    "Usar a equação do foguete para ligar ganho de velocidade e razão de massas.",
+    "Analisar uma colisão no referencial do centro de massa."
+   ],
+   "antes": [
+    "Leis de Newton, com ação e reação",
+    "Trabalho e energia cinética",
+    "Vetores em componentes"
+   ],
+   "metodo": [
+    "Defina o sistema. Veja se a resultante externa é nula, ou desprezível durante o choque.",
+    "Escolha os eixos e escreva cada velocidade com sinal, antes e depois.",
+    "Iguale o momento total antes e depois, um eixo de cada vez.",
+    "Falta uma equação? Se a colisão é elástica, use a energia cinética. Se os corpos grudam, a velocidade final é a mesma.",
+    "Subida, queda ou atrito depois do choque é outra etapa: resolva à parte, com energia.",
+    "Confira: em toda colisão comum, a energia cinética final não passa da inicial."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Disco de hóquei visto de cima: chega à mureta com momento 4, volta com momento 3 e recebe impulso 7 para a esquerda\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"360\" y=\"0\" width=\"80\" height=\"300\" rx=\"0\" class=\"s3\"/><rect x=\"346\" y=\"0\" width=\"14\" height=\"300\" rx=\"0\" class=\"cr1\"/><rect x=\"354\" y=\"0\" width=\"6\" height=\"300\" rx=\"0\" class=\"cr2\"/><circle cx=\"55\" cy=\"61\" r=\"23\" class=\"so\"/><circle cx=\"52\" cy=\"56\" r=\"23\" class=\"ni1\"/><circle cx=\"51\" cy=\"54\" r=\"20\" class=\"ni3\"/><circle cx=\"52\" cy=\"56\" r=\"13\" class=\"ni2\"/><g transform=\"translate(80 56) rotate(0.00)\"><path d=\"M0 -6.0H106.8V-16.200000000000003L132.0 0L106.8 16.200000000000003V6.0H0Z\" class=\"fz2\"/><path d=\"M0 0H132.0L106.8 16.200000000000003V6.0H0Z\" class=\"fz2s\"/></g><rect x=\"218.8\" y=\"38.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"272\" y=\"60.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">chega: 4</text><circle cx=\"313\" cy=\"143\" r=\"23\" class=\"so\"/><circle cx=\"310\" cy=\"138\" r=\"23\" class=\"ni1\"/><circle cx=\"309\" cy=\"136\" r=\"20\" class=\"ni3\"/><circle cx=\"310\" cy=\"138\" r=\"13\" class=\"ni2\"/><g transform=\"translate(282 138) rotate(180.00)\"><path d=\"M0 -6.0H73.8V-16.200000000000003L99.0 0L73.8 16.200000000000003V6.0H0Z\" class=\"fz2\"/><path d=\"M0 0H99.0L73.8 16.200000000000003V6.0H0Z\" class=\"fz2s\"/></g><rect x=\"68.8\" y=\"120.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"122\" y=\"142.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">volta: 3</text><g transform=\"translate(340 246) rotate(180.00)\"><path d=\"M0 -7.0H201.6V-18.900000000000002L231.0 0L201.6 18.900000000000002V7.0H0Z\" class=\"fz3\"/><path d=\"M0 0H231.0L201.6 18.900000000000002V7.0H0Z\" class=\"fz3s\"/></g><rect x=\"160\" y=\"192.9\" width=\"128\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"224\" y=\"214.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">impulso: 7</text></svg></div>",
+     "leg": "Momentos em kg·m/s, para um disco de 0,2 kg visto de cima. Ele chega com 4 e volta com 3. Como o sentido inverteu, a mureta deu um impulso de 7.",
+     "dica": [
+      "Atenção",
+      "Impulso não é força. Uma força pequena por muito tempo e uma enorme por um instante podem dar o mesmo \\(J\\). No gráfico \\(F\\times t\\), compare <b>áreas</b>, não alturas."
+     ],
+     "ch": [
+      "Sem explodir, um projétil cairia a 100 m da saída. No ponto mais alto, ele se parte em dois pedaços iguais, e um deles cai na vertical. Onde cai o outro? Despreze o ar.",
+      [
+       [
+        "A 100 m",
+        0,
+        "A 100 m chega o centro de massa. Se um pedaço caiu antes, o outro tem de cair depois."
+       ],
+       [
+        "A 150 m",
+        1,
+        "Isso: um cai a 50 m e o centro de massa chega a 100 m. A média de 50 e 150 é 100."
+       ],
+       [
+        "A 200 m",
+        0,
+        "Com pedaços a 50 m e 200 m, o centro de massa estaria a 125 m, fora da parábola original."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Pêndulo de Newton, em que a última bola sobe tanto quanto a primeira; e um vagão a 6 m/s que engata em outro igual parado e segue a 3 m/s\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"252\" width=\"320\" height=\"48\" rx=\"0\" class=\"s2\"/><ellipse cx=\"160\" cy=\"263\" rx=\"152\" ry=\"7\" class=\"so\"/><rect x=\"16\" y=\"70\" width=\"10\" height=\"184\" rx=\"3\" class=\"wo1\"/><rect x=\"22\" y=\"70\" width=\"4\" height=\"184\" rx=\"0\" class=\"wo2\"/><rect x=\"294\" y=\"70\" width=\"10\" height=\"184\" rx=\"3\" class=\"wo1\"/><rect x=\"300\" y=\"70\" width=\"4\" height=\"184\" rx=\"0\" class=\"wo2\"/><rect x=\"12\" y=\"64\" width=\"296\" height=\"12\" rx=\"5\" class=\"wo1\"/><rect x=\"12\" y=\"71\" width=\"296\" height=\"5\" rx=\"2\" class=\"wo2\"/><rect x=\"10\" y=\"248\" width=\"300\" height=\"14\" rx=\"5\" class=\"wo2\"/><rect x=\"10\" y=\"248\" width=\"300\" height=\"6\" rx=\"3\" class=\"wo1\"/><path d=\"M224 74L274.8 173.8\" class=\"tj\"/><circle cx=\"274.8\" cy=\"173.8\" r=\"16\" class=\"tj\"/><path d=\"M96 74L45.2 173.8\" class=\"ln\"/><circle cx=\"45.1531\" cy=\"173.793\" r=\"16\" class=\"ci2\"/><circle cx=\"42.9131\" cy=\"171.553\" r=\"13.12\" class=\"ci1\"/><ellipse cx=\"39.3931\" cy=\"167.073\" rx=\"3.84\" ry=\"2.4\" class=\"lz\" transform=\"rotate(-35 39.3931 167.073)\"/><path d=\"M128 74L128.0 186.0\" class=\"ln\"/><circle cx=\"128\" cy=\"186\" r=\"16\" class=\"ci2\"/><circle cx=\"125.76\" cy=\"183.76\" r=\"13.12\" class=\"ci1\"/><ellipse cx=\"122.24\" cy=\"179.28\" rx=\"3.84\" ry=\"2.4\" class=\"lz\" transform=\"rotate(-35 122.24 179.28)\"/><path d=\"M160 74L160.0 186.0\" class=\"ln\"/><circle cx=\"160\" cy=\"186\" r=\"16\" class=\"ci2\"/><circle cx=\"157.76\" cy=\"183.76\" r=\"13.12\" class=\"ci1\"/><ellipse cx=\"154.24\" cy=\"179.28\" rx=\"3.84\" ry=\"2.4\" class=\"lz\" transform=\"rotate(-35 154.24 179.28)\"/><path d=\"M192 74L192.0 186.0\" class=\"ln\"/><circle cx=\"192\" cy=\"186\" r=\"16\" class=\"ci2\"/><circle cx=\"189.76\" cy=\"183.76\" r=\"13.12\" class=\"ci1\"/><ellipse cx=\"186.24\" cy=\"179.28\" rx=\"3.84\" ry=\"2.4\" class=\"lz\" transform=\"rotate(-35 186.24 179.28)\"/><path d=\"M224 74L224.0 186.0\" class=\"ln\"/><circle cx=\"224\" cy=\"186\" r=\"16\" class=\"ci2\"/><circle cx=\"221.76\" cy=\"183.76\" r=\"13.12\" class=\"ci1\"/><ellipse cx=\"218.24\" cy=\"179.28\" rx=\"3.84\" ry=\"2.4\" class=\"lz\" transform=\"rotate(-35 218.24 179.28)\"/><rect x=\"109.2\" y=\"13.85\" width=\"101.6\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"160\" y=\"34.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">Elástica</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 300\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s2\"/><rect x=\"320\" y=\"152\" width=\"320\" height=\"6\" rx=\"0\" class=\"s4\"/><rect x=\"320\" y=\"152\" width=\"320\" height=\"5\" rx=\"0\" class=\"s5\"/><rect x=\"320\" y=\"266\" width=\"320\" height=\"34\" rx=\"0\" class=\"s3\"/><rect x=\"320\" y=\"266\" width=\"320\" height=\"5\" rx=\"0\" class=\"s5\"/><rect x=\"338\" y=\"90\" width=\"92\" height=\"50\" rx=\"4\" class=\"vm1\"/><rect x=\"402.4\" y=\"90\" width=\"27.6\" height=\"50\" rx=\"4\" class=\"vm2\"/><rect x=\"336\" y=\"86\" width=\"96\" height=\"7\" rx=\"2\" class=\"vm3\"/><rect x=\"342\" y=\"138\" width=\"84\" height=\"5\" rx=\"0\" class=\"ni1\"/><circle cx=\"358\" cy=\"143\" r=\"9\" class=\"ni1\"/><circle cx=\"358\" cy=\"143\" r=\"4.5\" class=\"ci2\"/><circle cx=\"410\" cy=\"143\" r=\"9\" class=\"ni1\"/><circle cx=\"410\" cy=\"143\" r=\"4.5\" class=\"ci2\"/><rect x=\"532\" y=\"90\" width=\"92\" height=\"50\" rx=\"4\" class=\"vm1\"/><rect x=\"596.4\" y=\"90\" width=\"27.6\" height=\"50\" rx=\"4\" class=\"vm2\"/><rect x=\"530\" y=\"86\" width=\"96\" height=\"7\" rx=\"2\" class=\"vm3\"/><rect x=\"536\" y=\"138\" width=\"84\" height=\"5\" rx=\"0\" class=\"ni1\"/><circle cx=\"552\" cy=\"143\" r=\"9\" class=\"ni1\"/><circle cx=\"552\" cy=\"143\" r=\"4.5\" class=\"ci2\"/><circle cx=\"604\" cy=\"143\" r=\"9\" class=\"ni1\"/><circle cx=\"604\" cy=\"143\" r=\"4.5\" class=\"ci2\"/><g transform=\"translate(436 116) rotate(0.00)\"><path d=\"M0 -5.5H48.9V-14.850000000000001L72.0 0L48.9 14.850000000000001V5.5H0Z\" class=\"fz1\"/><path d=\"M0 0H72.0L48.9 14.850000000000001V5.5H0Z\" class=\"fz1s\"/></g><rect x=\"440\" y=\"70.8\" width=\"68\" height=\"24.8\" rx=\"8\" class=\"tg \"/><text x=\"474\" y=\"89.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b \">6 m/s</text><rect x=\"338\" y=\"204\" width=\"92\" height=\"50\" rx=\"4\" class=\"vm1\"/><rect x=\"402.4\" y=\"204\" width=\"27.6\" height=\"50\" rx=\"4\" class=\"vm2\"/><rect x=\"336\" y=\"200\" width=\"96\" height=\"7\" rx=\"2\" class=\"vm3\"/><rect x=\"342\" y=\"252\" width=\"84\" height=\"5\" rx=\"0\" class=\"ni1\"/><circle cx=\"358\" cy=\"257\" r=\"9\" class=\"ni1\"/><circle cx=\"358\" cy=\"257\" r=\"4.5\" class=\"ci2\"/><circle cx=\"410\" cy=\"257\" r=\"9\" class=\"ni1\"/><circle cx=\"410\" cy=\"257\" r=\"4.5\" class=\"ci2\"/><rect x=\"428\" y=\"248\" width=\"12\" height=\"6\" rx=\"0\" class=\"ni2\"/><rect x=\"438\" y=\"204\" width=\"92\" height=\"50\" rx=\"4\" class=\"vm1\"/><rect x=\"502.4\" y=\"204\" width=\"27.6\" height=\"50\" rx=\"4\" class=\"vm2\"/><rect x=\"436\" y=\"200\" width=\"96\" height=\"7\" rx=\"2\" class=\"vm3\"/><rect x=\"442\" y=\"252\" width=\"84\" height=\"5\" rx=\"0\" class=\"ni1\"/><circle cx=\"458\" cy=\"257\" r=\"9\" class=\"ni1\"/><circle cx=\"458\" cy=\"257\" r=\"4.5\" class=\"ci2\"/><circle cx=\"510\" cy=\"257\" r=\"9\" class=\"ni1\"/><circle cx=\"510\" cy=\"257\" r=\"4.5\" class=\"ci2\"/><g transform=\"translate(544 230) rotate(0.00)\"><path d=\"M0 -5.5H13.7V-14.850000000000001L36.0 0L13.7 14.850000000000001V5.5H0Z\" class=\"fz1\"/><path d=\"M0 0H36.0L13.7 14.850000000000001V5.5H0Z\" class=\"fz1s\"/></g><rect x=\"542\" y=\"182.8\" width=\"68\" height=\"24.8\" rx=\"8\" class=\"tg \"/><text x=\"576\" y=\"201.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b \">3 m/s</text><rect x=\"434.3\" y=\"13.85\" width=\"91.4\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"480\" y=\"34.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">Engatam</text></svg></div>",
+     "leg": "Na elástica, a última bola sai com a velocidade da primeira. No engate, dois vagões iguais dividem o momento: 6 m/s viram 3 m/s, e metade da energia cinética se perde.",
+     "dica": [
+      "Macete",
+      "Na elástica em uma dimensão, troque a equação da energia por esta: rapidez de <b>aproximação</b> igual à de <b>afastamento</b>. Com a do momento, você resolve um sistema de primeiro grau."
+     ],
+     "ch": [
+      "Duas esferas iguais vêm de frente, com velocidades \\(+3\\) e \\(-5\\,\\mathrm{m/s}\\), e colidem elasticamente. Com que velocidades saem, na mesma ordem?",
+      [
+       [
+        "\\(-5\\) e \\(+3\\,\\mathrm{m/s}\\)",
+        1,
+        "Isso: massas iguais trocam de velocidade. O momento e a energia ficam iguais aos de antes."
+       ],
+       [
+        "\\(-3\\) e \\(+5\\,\\mathrm{m/s}\\)",
+        0,
+        "Cada uma só inverte a própria velocidade quando o momento total é zero. Aqui ele não é."
+       ],
+       [
+        "\\(-1\\,\\mathrm{m/s}\\) as duas",
+        0,
+        "Essa é a velocidade do centro de massa. Elas sairiam assim se grudassem."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" style=\"--fd:#1D1630\" role=\"img\" aria-label=\"Foguete dividido em 13 partes de massa: 12 de combustível e 1 com motor, estrutura e carga\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 290\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"290\" rx=\"0\" class=\"ni1\"/><path d=\"M60 43Q60.6 47.4 65 48Q60.6 48.6 60 53Q59.4 48.6 55 48Q59.4 47.4 60 43Z\" class=\"cr1\"/><path d=\"M392 56Q392.5 59.5 396 60Q392.5 60.5 392 64Q391.5 60.5 388 60Q391.5 59.5 392 56Z\" class=\"cr1\"/><path d=\"M230 258Q230.5 261.5 234 262Q230.5 262.5 230 266Q229.5 262.5 226 262Q229.5 261.5 230 258Z\" class=\"cr1\"/><path d=\"M130 249Q130.4 251.6 133 252Q130.4 252.4 130 255Q129.6 252.4 127 252Q129.6 251.6 130 249Z\" class=\"cr1\"/><path d=\"M64 126Q18 132 8 146Q18 160 64 166Z\" class=\"fg\"/><path d=\"M64 135Q38 139 30 146Q38 153 64 157Z\" class=\"go1\"/><path d=\"M88 130L62 120V172L88 162Z\" class=\"ci2\"/><path d=\"M88 150L62 152V172L88 162Z\" class=\"ci3\"/><path d=\"M88 102.0h52l-34 -30h-26z\" class=\"ci1\"/><path d=\"M88 190.0h52l-34 30h-26z\" class=\"ci3\"/><rect x=\"88\" y=\"102\" width=\"288\" height=\"88\" rx=\"0\" class=\"vm1\"/><rect x=\"88\" y=\"156.56\" width=\"288\" height=\"33.44\" rx=\"0\" class=\"vm2\"/><rect x=\"110.8\" y=\"102\" width=\"2.4\" height=\"88\" rx=\"0\" class=\"cr1\"/><rect x=\"134.8\" y=\"102\" width=\"2.4\" height=\"88\" rx=\"0\" class=\"cr1\"/><rect x=\"158.8\" y=\"102\" width=\"2.4\" height=\"88\" rx=\"0\" class=\"cr1\"/><rect x=\"182.8\" y=\"102\" width=\"2.4\" height=\"88\" rx=\"0\" class=\"cr1\"/><rect x=\"206.8\" y=\"102\" width=\"2.4\" height=\"88\" rx=\"0\" class=\"cr1\"/><rect x=\"230.8\" y=\"102\" width=\"2.4\" height=\"88\" rx=\"0\" class=\"cr1\"/><rect x=\"254.8\" y=\"102\" width=\"2.4\" height=\"88\" rx=\"0\" class=\"cr1\"/><rect x=\"278.8\" y=\"102\" width=\"2.4\" height=\"88\" rx=\"0\" class=\"cr1\"/><rect x=\"302.8\" y=\"102\" width=\"2.4\" height=\"88\" rx=\"0\" class=\"cr1\"/><rect x=\"326.8\" y=\"102\" width=\"2.4\" height=\"88\" rx=\"0\" class=\"cr1\"/><rect x=\"350.8\" y=\"102\" width=\"2.4\" height=\"88\" rx=\"0\" class=\"cr1\"/><path d=\"M376 102.0Q448.0 146 376 190.0Z\" class=\"cr0\"/><path d=\"M376 156.6H409.5Q401.2 172.4 376 190.0Z\" class=\"cr2\"/><rect x=\"130.2\" y=\"24.9\" width=\"203.6\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"232\" y=\"46.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">12 de combustível</text><rect x=\"288\" y=\"220.9\" width=\"128\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"352\" y=\"242.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">1 de resto</text><path d=\"M390 186.0V222\" class=\"lc\"/></svg></div>",
+     "leg": "Com gás a 3 km/s, ganhar 7,8 km/s exige razão de massas de cerca de 13: em 13 partes de massa na partida, 12 são combustível.",
+     "dica": [
+      "Dica",
+      "Em estágios, os ganhos de velocidade se <b>somam</b> e as razões de massa se <b>multiplicam</b>, pois \\(\\ln R_1+\\ln R_2=\\ln(R_1R_2)\\). Soltar um tanque vazio melhora a razão do estágio seguinte."
+     ],
+     "ch": [
+      "No espaço livre, um foguete com razão de massas 4 ganha certa velocidade. Que razão dobra esse ganho, com o mesmo motor?",
+      [
+       [
+        "6",
+        0,
+        "\\(\\ln 6\\) é só cerca de 1,3 vez \\(\\ln 4\\). O logaritmo cresce devagar."
+       ],
+       [
+        "8",
+        0,
+        "Dobrar a razão não dobra o ganho: \\(\\ln 8\\) é 1,5 vez \\(\\ln 4\\)."
+       ],
+       [
+        "16",
+        1,
+        "Isso: \\(\\ln 16=\\ln 4^2=2\\ln 4\\). Para dobrar o ganho, a razão é elevada ao quadrado."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Ovo que para em 0,003 s no chão duro sofre 100 N e racha; na almofada para em 0,03 s e sofre 10 N\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"236\" width=\"320\" height=\"64\" rx=\"0\" class=\"s4\"/><rect x=\"0\" y=\"236\" width=\"320\" height=\"6\" rx=\"0\" class=\"s5\"/><ellipse cx=\"130\" cy=\"240\" rx=\"46\" ry=\"7\" class=\"so\"/><g transform=\"translate(130 239) scale(1.35 1.35)\"><path d=\"M0 0C-26 0 -35 -22 -33 -42C-31 -66 -14 -88 0 -88C14 -88 31 -66 33 -42C35 -22 26 0 0 0Z\" class=\"cr0\"/><path d=\"M8 -86C20 -78 31 -62 33 -42C35 -22 26 0 0 0C-8 0 -14 -2 -19 -5C10 -6 24 -34 8 -86Z\" class=\"cr2\"/><ellipse cx=\"-14\" cy=\"-58\" rx=\"5\" ry=\"11\" class=\"cr0\" transform=\"rotate(20 -14 -58)\"/><path d=\"M-33 -36l11 7 8 -12 9 13 10 -12 8 12 9 -11 11 7\" class=\"ln\"/></g><g transform=\"translate(226 236) rotate(-90.00)\"><path d=\"M0 -6.0H124.8V-16.200000000000003L150.0 0L124.8 16.200000000000003V6.0H0Z\" class=\"fz3\"/><path d=\"M0 0H150.0L124.8 16.200000000000003V6.0H0Z\" class=\"fz3s\"/></g><rect x=\"189\" y=\"48.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"226\" y=\"70.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">100 N</text><rect x=\"84.3\" y=\"261.85\" width=\"91.4\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"130\" y=\"282.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">0,003 s</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 300\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"320\" y=\"236\" width=\"320\" height=\"64\" rx=\"0\" class=\"s4\"/><rect x=\"320\" y=\"236\" width=\"320\" height=\"6\" rx=\"0\" class=\"s5\"/><ellipse cx=\"450\" cy=\"240\" rx=\"100\" ry=\"8\" class=\"so\"/><path d=\"M356 238Q340 218 354 188Q396 178 418 192Q450 214 482 192Q504 178 546 188Q560 218 544 238Q450 246 356 238Z\" class=\"ro1\"/><path d=\"M356 238Q346 226 348 214Q450 240 552 214Q554 226 544 238Q450 246 356 238Z\" class=\"ro2\"/><g transform=\"translate(450 212) scale(1.35 1.35)\"><path d=\"M0 0C-26 0 -35 -22 -33 -42C-31 -66 -14 -88 0 -88C14 -88 31 -66 33 -42C35 -22 26 0 0 0Z\" class=\"cr0\"/><path d=\"M8 -86C20 -78 31 -62 33 -42C35 -22 26 0 0 0C-8 0 -14 -2 -19 -5C10 -6 24 -34 8 -86Z\" class=\"cr2\"/><ellipse cx=\"-14\" cy=\"-58\" rx=\"5\" ry=\"11\" class=\"cr0\" transform=\"rotate(20 -14 -58)\"/></g><g transform=\"translate(590 236) rotate(-90.00)\"><path d=\"M0 -4.0H5.7V-10.8L15.0 0L5.7 10.8V4.0H0Z\" class=\"fz3\"/><path d=\"M0 0H15.0L5.7 10.8V4.0H0Z\" class=\"fz3s\"/></g><rect x=\"558.4\" y=\"178.9\" width=\"63.2\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"590\" y=\"200.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">10 N</text><rect x=\"409.4\" y=\"261.85\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"450\" y=\"282.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">0,03 s</text></svg></div>",
+     "leg": "Os dois ovos perdem o mesmo momento, 0,3 kg·m/s. A almofada torna a parada dez vezes mais longa, e a força média fica dez vezes menor.",
+     "dica": [
+      "Curiosidade",
+      "Só a energia do referencial do centro de massa pode virar outra coisa no choque. Por isso o LHC faz dois feixes baterem de frente, em vez de um feixe contra um alvo parado."
+     ],
+     "ch": [
+      "No referencial do centro de massa, um corpo de 2 kg se aproxima a 9 m/s de outro de 6 kg. Qual é a rapidez do de 6 kg?",
+      [
+       [
+        "9 m/s",
+        0,
+        "Iguais são os módulos dos momentos, não das velocidades. O corpo mais pesado vem mais devagar."
+       ],
+       [
+        "3 m/s",
+        1,
+        "Isso: \\(2\\cdot 9=6\\cdot 3\\). Os momentos se anulam nesse referencial."
+       ],
+       [
+        "27 m/s",
+        0,
+        "A razão das massas foi invertida. Quem tem mais massa tem menos velocidade."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Uma bola de tênis de \\(0{,}060\\,\\mathrm{kg}\\) chega à raquete a \\(30\\,\\mathrm{m/s}\\) e volta pela mesma reta a \\(40\\,\\mathrm{m/s}\\). O contato dura \\(5{,}0\\,\\mathrm{ms}\\). Ache o impulso e a força média da raquete sobre a bola.",
+     "p": [
+      [
+       "Escolha o sentido da volta como positivo. A velocidade de chegada fica negativa.",
+       "\\(v_i=-30\\,\\mathrm{m/s}\\); \\(v_f=+40\\,\\mathrm{m/s}\\)"
+      ],
+      [
+       "O impulso é a variação do momento.",
+       "\\(J=0{,}060\\cdot[40-(-30)]=4{,}2\\,\\mathrm{N\\cdot s}\\)"
+      ],
+      [
+       "Passe o tempo para segundos e divida.",
+       "\\(F_{\\mathrm{méd}}=4{,}2/0{,}0050=840\\,\\mathrm{N}\\)"
+      ]
+     ],
+     "c": "O peso da bola é cerca de 0,6 N, mais de mil vezes menor que 840 N. Por isso ele pode ser ignorado durante o choque."
+    },
+    {
+     "nv": "Médio",
+     "q": "Um vagão de 20 t, a \\(3{,}0\\,\\mathrm{m/s}\\), alcança outro de 10 t que ia no mesmo sentido a \\(1{,}5\\,\\mathrm{m/s}\\). Eles engatam. Ache a velocidade final e a energia cinética dissipada, em kJ. Despreze o atrito com os trilhos.",
+     "p": [
+      [
+       "Os trilhos quase não freiam, então o momento se conserva. Os dois andavam no mesmo sentido: tudo positivo.",
+       "\\(20\\cdot 3{,}0+10\\cdot 1{,}5=75\\,\\mathrm{t\\cdot m/s}\\)"
+      ],
+      [
+       "Engatados, eles têm uma só velocidade.",
+       "\\(v=75/30=2{,}5\\,\\mathrm{m/s}\\)"
+      ],
+      [
+       "Some a energia cinética antes. Tonelada com m/s dá kJ.",
+       "\\(\\tfrac12\\cdot 20\\cdot 9+\\tfrac12\\cdot 10\\cdot 2{,}25=101{,}25\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "Calcule a energia depois.",
+       "\\(\\tfrac12\\cdot 30\\cdot 6{,}25=93{,}75\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "Subtraia.",
+       "\\(101{,}25-93{,}75=7{,}5\\,\\mathrm{kJ}\\)"
+      ]
+     ],
+     "c": "Pela massa reduzida: \\(\\mu=20\\cdot 10/30=6{,}67\\,\\mathrm{t}\\), e \\(\\tfrac12\\mu v_{\\mathrm{rel}}^2=\\tfrac12\\cdot 6{,}67\\cdot 1{,}5^2=7{,}5\\,\\mathrm{kJ}\\). Confere."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Um bloco A de \\(2{,}0\\,\\mathrm{kg}\\) desce, do repouso, uma rampa lisa de \\(1{,}8\\,\\mathrm{m}\\) de altura. No plano, colide elasticamente com B, de \\(4{,}0\\,\\mathrm{kg}\\), parado. Depois, B entra num trecho com \\(\\mu_c=0{,}20\\). Até que altura A volta a subir e quanto B anda nesse trecho? Use \\(g=10\\,\\mathrm{m/s^2}\\).",
+     "p": [
+      [
+       "Descida sem atrito: energia mecânica conservada.",
+       "\\(v=\\sqrt{2\\cdot 10\\cdot 1{,}8}=6{,}0\\,\\mathrm{m/s}\\)"
+      ],
+      [
+       "Colisão elástica com alvo parado: ache a velocidade de A.",
+       "\\(v_A=\\frac{2-4}{6}\\cdot 6{,}0=-2{,}0\\,\\mathrm{m/s}\\)"
+      ],
+      [
+       "Ache a de B.",
+       "\\(v_B=\\frac{2\\cdot 2}{6}\\cdot 6{,}0=4{,}0\\,\\mathrm{m/s}\\)"
+      ],
+      [
+       "O sinal negativo diz que A volta para a rampa. Use energia de novo.",
+       "\\(h=2{,}0^2/(2\\cdot 10)=0{,}20\\,\\mathrm{m}\\)"
+      ],
+      [
+       "Em B, o atrito gasta toda a energia cinética. A massa cancela.",
+       "\\(d=v_B^2/(2\\mu_c g)=16/4{,}0=4{,}0\\,\\mathrm{m}\\)"
+      ]
+     ],
+     "c": "No choque, 36 J antes e \\(4+32=36\\) J depois. O momento também fecha: \\(12=-4+16\\)."
+    }
+   ]
+  },
+  "Rotação e momento angular": {
+   "metas": [
+    "Ligar grandezas angulares e lineares, sempre em radianos.",
+    "Calcular momentos de inércia e mudar de eixo com o teorema dos eixos paralelos.",
+    "Aplicar \\(\\tau=I\\alpha\\) a corpos com eixo fixo.",
+    "Reconhecer quando o momento angular se conserva e usar isso."
+   ],
+   "antes": [
+    "Movimento circular uniforme",
+    "Segunda lei de Newton",
+    "Energia cinética e potencial"
+   ],
+   "metodo": [
+    "Marque o eixo de rotação e escolha o sentido positivo do giro.",
+    "Ache o momento de inércia em relação a esse eixo. Se ele não passa pelo centro de massa, some \\(Md^2\\).",
+    "Pergunte se há torque externo. Sem ele, iguale \\(I\\omega\\) antes e depois.",
+    "Com torque, escreva \\(\\sum\\tau=I\\alpha\\) para o que gira e \\(\\sum F=ma\\) para o que anda.",
+    "Se não há deslizamento, ligue as duas partes com \\(v=\\omega R\\) e \\(a=\\alpha R\\).",
+    "A questão liga velocidade e altura? Use energia, sem esquecer \\(\\tfrac12 I\\omega^2\\)."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Disco de vinil visto de cima: um ponto a 6 cm do centro anda a 0,21 m/s e outro a 12 cm anda a 0,42 m/s\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"310\" rx=\"0\" class=\"s2\"/><rect x=\"34\" y=\"26\" width=\"380\" height=\"268\" rx=\"18\" class=\"so\"/><rect x=\"28\" y=\"18\" width=\"380\" height=\"268\" rx=\"18\" class=\"wo1\"/><rect x=\"28\" y=\"276\" width=\"380\" height=\"10\" rx=\"5\" class=\"wo2\"/><circle cx=\"187\" cy=\"160\" r=\"116\" class=\"so\"/><circle cx=\"184\" cy=\"155\" r=\"112\" class=\"ni1\"/><circle cx=\"184\" cy=\"155\" r=\"104\" class=\"ni2\"/><circle cx=\"184\" cy=\"155\" r=\"101\" class=\"ni1\"/><circle cx=\"184\" cy=\"155\" r=\"80\" class=\"ni2\"/><circle cx=\"184\" cy=\"155\" r=\"77\" class=\"ni1\"/><circle cx=\"184\" cy=\"155\" r=\"58\" class=\"ni2\"/><circle cx=\"184\" cy=\"155\" r=\"55\" class=\"ni1\"/><circle cx=\"184\" cy=\"155\" r=\"37\" class=\"vm1\"/><path d=\"M184 118A37 37 0 0 1 184 192Q202 155 184 118Z\" class=\"vm2\"/><circle cx=\"184\" cy=\"155\" r=\"4\" class=\"cr0\"/><circle cx=\"350\" cy=\"62\" r=\"20\" class=\"ci3\"/><circle cx=\"349\" cy=\"60\" r=\"17\" class=\"ci1\"/><path d=\"M345 60L352 60L346 196L294 240L289 234L339 192Z\" class=\"ci2\"/><path d=\"M298 228l-18 14 7 9 18 -14z\" class=\"ni3\"/><g transform=\"translate(139.2 155) rotate(-90.00)\"><path d=\"M0 -5.0H20.9V-13.5L41.9 0L20.9 13.5V5.0H0Z\" class=\"fz4\"/><path d=\"M0 0H41.9L20.9 13.5V5.0H0Z\" class=\"fz4s\"/></g><circle cx=\"139.2\" cy=\"155\" r=\"6\" class=\"go1\"/><rect x=\"143.2\" y=\"79.85\" width=\"101.6\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"194\" y=\"100.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">0,21 m/s</text><g transform=\"translate(94.4 155) rotate(-90.00)\"><path d=\"M0 -5.0H62.8V-13.5L83.8 0L62.8 13.5V5.0H0Z\" class=\"fz4\"/><path d=\"M0 0H83.8L62.8 13.5V5.0H0Z\" class=\"fz4s\"/></g><circle cx=\"94.4\" cy=\"155\" r=\"6\" class=\"go1\"/><rect x=\"61.2\" y=\"27.85\" width=\"101.6\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"112\" y=\"48.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">0,42 m/s</text></svg></div>",
+     "leg": "Disco a 33⅓ rotações por minuto, ou 3,5 rad/s. Os pontos dão a volta juntos, mas o de fora, a 12 cm do centro, é duas vezes mais rápido que o de 6 cm.",
+     "dica": [
+      "Atenção",
+      "A aceleração centrípeta existe mesmo com giro constante. A tangencial só aparece quando \\(\\omega\\) muda. As duas são perpendiculares: \\(a=\\sqrt{a_c^2+a_t^2}\\)."
+     ],
+     "ch": [
+      "Uma roda rola sem deslizar, com o centro a 10 m/s. Qual é a velocidade do ponto mais alto, em relação ao chão?",
+      [
+       [
+        "20 m/s",
+        1,
+        "Isso: a translação dá 10 m/s e o giro soma mais 10 m/s no mesmo sentido."
+       ],
+       [
+        "10 m/s",
+        0,
+        "Essa é a do centro. No topo, o giro ainda acrescenta \\(\\omega R\\)."
+       ],
+       [
+        "Zero",
+        0,
+        "Zero é a do ponto que toca o chão, onde translação e giro se cancelam."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Duas massas de 2 kg numa barra giratória: a 0,1 m do eixo o momento de inércia é 0,04; a 0,3 m é 0,36\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"250\" width=\"320\" height=\"50\" rx=\"0\" class=\"s2\"/><ellipse cx=\"160\" cy=\"262\" rx=\"66\" ry=\"8\" class=\"so\"/><path d=\"M108 262q4 -22 40 -26h24q36 4 40 26z\" class=\"ni3\"/><path d=\"M166 236h6q36 4 40 26h-34q0 -18 -12 -26z\" class=\"ni2\"/><rect x=\"154\" y=\"150\" width=\"12\" height=\"90\" rx=\"0\" class=\"ci2\"/><rect x=\"161\" y=\"150\" width=\"5\" height=\"90\" rx=\"0\" class=\"ci3\"/><rect x=\"18\" y=\"144\" width=\"284\" height=\"10\" rx=\"5\" class=\"ci1\"/><rect x=\"18\" y=\"150\" width=\"284\" height=\"4\" rx=\"2\" class=\"ci2\"/><circle cx=\"160\" cy=\"149\" r=\"13\" class=\"ni3\"/><circle cx=\"158\" cy=\"147\" r=\"8\" class=\"ci1\"/><rect x=\"107\" y=\"106\" width=\"26\" height=\"86\" rx=\"6\" class=\"vm1\"/><rect x=\"123\" y=\"106\" width=\"10\" height=\"86\" rx=\"5\" class=\"vm2\"/><rect x=\"187\" y=\"106\" width=\"26\" height=\"86\" rx=\"6\" class=\"vm1\"/><rect x=\"203\" y=\"106\" width=\"10\" height=\"86\" rx=\"5\" class=\"vm2\"/><path d=\"M160 88L200 88M160.0 94.0L160.0 82.0M200.0 94.0L200.0 82.0\" class=\"ln\"/><rect x=\"146\" y=\"50.8\" width=\"68\" height=\"24.8\" rx=\"8\" class=\"tg \"/><text x=\"180\" y=\"69.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b \">0,1 m</text><rect x=\"106.8\" y=\"8.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"160\" y=\"30.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">I = 0,04</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 300\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"320\" y=\"250\" width=\"320\" height=\"50\" rx=\"0\" class=\"s2\"/><ellipse cx=\"480\" cy=\"262\" rx=\"66\" ry=\"8\" class=\"so\"/><path d=\"M428 262q4 -22 40 -26h24q36 4 40 26z\" class=\"ni3\"/><path d=\"M486 236h6q36 4 40 26h-34q0 -18 -12 -26z\" class=\"ni2\"/><rect x=\"474\" y=\"150\" width=\"12\" height=\"90\" rx=\"0\" class=\"ci2\"/><rect x=\"481\" y=\"150\" width=\"5\" height=\"90\" rx=\"0\" class=\"ci3\"/><rect x=\"338\" y=\"144\" width=\"284\" height=\"10\" rx=\"5\" class=\"ci1\"/><rect x=\"338\" y=\"150\" width=\"284\" height=\"4\" rx=\"2\" class=\"ci2\"/><circle cx=\"480\" cy=\"149\" r=\"13\" class=\"ni3\"/><circle cx=\"478\" cy=\"147\" r=\"8\" class=\"ci1\"/><rect x=\"347\" y=\"106\" width=\"26\" height=\"86\" rx=\"6\" class=\"vm1\"/><rect x=\"363\" y=\"106\" width=\"10\" height=\"86\" rx=\"5\" class=\"vm2\"/><rect x=\"587\" y=\"106\" width=\"26\" height=\"86\" rx=\"6\" class=\"vm1\"/><rect x=\"603\" y=\"106\" width=\"10\" height=\"86\" rx=\"5\" class=\"vm2\"/><path d=\"M480 88L600 88M480.0 94.0L480.0 82.0M600.0 94.0L600.0 82.0\" class=\"ln\"/><rect x=\"506\" y=\"50.8\" width=\"68\" height=\"24.8\" rx=\"8\" class=\"tg \"/><text x=\"540\" y=\"69.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b \">0,3 m</text><rect x=\"426.8\" y=\"8.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"480\" y=\"30.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">I = 0,36</text></svg></div>",
+     "leg": "São as mesmas duas massas de 2 kg. Com o triplo da distância ao eixo, o momento de inércia, em kg·m², fica nove vezes maior. A barra tem massa desprezível.",
+     "dica": [
+      "Macete",
+      "Momentos de inércia em relação ao <b>mesmo eixo</b> se somam. Para uma peça com furo, calcule a peça inteira e subtraia o pedaço que falta."
+     ],
+     "ch": [
+      "Uma barra fina gira pelo centro. Se o eixo passar para a ponta, o momento de inércia fica quantas vezes maior?",
+      [
+       [
+        "2 vezes",
+        0,
+        "A distância máxima dobra, mas ela entra ao quadrado na soma \\(\\sum m_ir_i^2\\)."
+       ],
+       [
+        "3 vezes",
+        0,
+        "Três vezes é só a parcela \\(Md^2=ML^2/4\\). Falta somar o \\(I\\) do centro."
+       ],
+       [
+        "4 vezes",
+        1,
+        "Isso: de \\(ML^2/12\\) para \\(ML^2/3\\)."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" style=\"--fd:#1D1630\" role=\"img\" aria-label=\"Estrela de raio R girando com velocidade angular ω e a mesma estrela com metade do raio girando quatro vezes mais rápido\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"310\" rx=\"0\" class=\"ni1\"/><path d=\"M40 46Q40.5 49.5 44 50Q40.5 50.5 40 54Q39.5 50.5 36 50Q39.5 49.5 40 46Z\" class=\"cr1\"/><path d=\"M236 41Q236.6 45.4 241 46Q236.6 46.6 236 51Q235.4 46.6 231 46Q235.4 45.4 236 41Z\" class=\"cr1\"/><path d=\"M404 66Q404.5 69.5 408 70Q404.5 70.5 404 74Q403.5 70.5 400 70Q403.5 69.5 404 66Z\" class=\"cr1\"/><path d=\"M250 266Q250.5 269.5 254 270Q250.5 270.5 250 274Q249.5 270.5 246 270Q249.5 269.5 250 266Z\" class=\"cr1\"/><path d=\"M410 259Q410.4 261.6 413 262Q410.4 262.4 410 265Q409.6 262.4 407 262Q409.6 261.6 410 259Z\" class=\"cr1\"/><path d=\"M142 44V256\" class=\"tc\"/><circle cx=\"142\" cy=\"150\" r=\"92.8\" class=\"so1\"/><circle cx=\"142\" cy=\"150\" r=\"80\" class=\"go1\"/><path d=\"M166.0 73.7A80 80 0 0 1 118.0 226.3A104.0 104.0 0 0 0 166.0 73.7Z\" class=\"go2\"/><path d=\"M40.3 156.7A104.0 32.0 0 0 0 243.7 156.7\" class=\"lc\"/><path d=\"M230.7 155.7L243.7 156.7L246.7 170.7\" class=\"lc\"/><path d=\"M338 84V216\" class=\"tc\"/><circle cx=\"338\" cy=\"150\" r=\"46.4\" class=\"so1\"/><circle cx=\"338\" cy=\"150\" r=\"40\" class=\"go1\"/><path d=\"M350.0 111.8A40 40 0 0 1 326.0 188.2A52.0 52.0 0 0 0 350.0 111.8Z\" class=\"go2\"/><path d=\"M287.1 153.3A52.0 16.0 0 0 0 388.9 153.3\" class=\"lc\"/><path d=\"M375.9 152.3L388.9 153.3L391.9 167.3\" class=\"lc\"/><rect x=\"60.6\" y=\"265.85\" width=\"162.8\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"142\" y=\"286.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">raio R, giro ω</text><rect x=\"292.3\" y=\"217.85\" width=\"91.4\" height=\"26.35\" rx=\"8.5\" class=\"tg fz1\"/><text x=\"338\" y=\"238.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">R/2, 4ω</text></svg></div>",
+     "leg": "Uma esfera de gás que encolhe sem perder massa e sem torque externo: com metade do raio, \\(I\\) cai para um quarto e o giro fica quatro vezes mais rápido.",
+     "dica": [
+      "Atenção",
+      "Conservar \\(L\\) não é conservar energia. Como \\(K=L^2/(2I)\\), quem se encolhe ganha energia cinética. Quando dois discos se acoplam por atrito, perde-se energia."
+     ],
+     "ch": [
+      "Um disco gira livre a 6 rad/s. Um disco idêntico, parado, cai sobre ele, e os dois passam a girar juntos. O que acontece?",
+      [
+       [
+        "3 rad/s, com a mesma energia cinética",
+        0,
+        "O giro está certo, mas \\(K=L^2/(2I)\\): com \\(I\\) dobrado, a energia cai."
+       ],
+       [
+        "3 rad/s, com metade da energia cinética",
+        1,
+        "Isso: \\(L\\) se conserva e \\(I\\) dobra. O atrito entre os discos dissipa a outra metade."
+       ],
+       [
+        "Continua a 6 rad/s",
+        0,
+        "Assim \\(L\\) dobraria sem nenhum torque externo. É \\(I\\omega\\) que fica igual."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Esfera maciça e aro soltos juntos na mesma rampa: a esfera está na frente e o aro percorreu 70 por cento do caminho dela\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"320\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"262.091\" width=\"440\" height=\"57.9085\" rx=\"0\" class=\"s3\"/><path d=\"M24 84L424 262.1H24Z\" class=\"wo1\"/><path d=\"M24 84L424 262.1h-26L24 96Z\" class=\"wo2\"/><circle cx=\"81.7\" cy=\"82.3\" r=\"25\" class=\"tj\"/><circle cx=\"364.872\" cy=\"208.4\" r=\"25\" class=\"vm2\"/><circle cx=\"361.372\" cy=\"204.9\" r=\"20.5\" class=\"vm1\"/><ellipse cx=\"355.872\" cy=\"197.9\" rx=\"6\" ry=\"3.75\" class=\"lz\" transform=\"rotate(-35 355.872 197.9)\"/><circle cx=\"279.912\" cy=\"170.574\" r=\"25\" class=\"ni2\"/><circle cx=\"278.912\" cy=\"169.574\" r=\"23\" class=\"ni3\"/><circle cx=\"279.912\" cy=\"170.574\" r=\"17\" class=\"s1\"/><rect x=\"330.472\" y=\"143.3\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"372.872\" y=\"164.72\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">esfera</text><rect x=\"255.712\" y=\"105.474\" width=\"52.4\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"281.912\" y=\"126.894\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">aro</text><rect x=\"118.173\" y=\"46.1617\" width=\"71\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"153.673\" y=\"66.3917\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">saída</text></svg></div>",
+     "leg": "Esfera maciça e aro soltos juntos, no mesmo instante. A aceleração do aro é 70% da aceleração da esfera, então ele percorreu 70% do caminho dela.",
+     "dica": [
+      "Na prova",
+      "Rolar exige atrito. Numa rampa de ângulo \\(\\theta\\), a esfera maciça só rola sem deslizar se \\(\\mu_e\\ge\\tfrac27\\operatorname{tg}\\theta\\). Rampa lisa: ela desce sem girar."
+     ],
+     "ch": [
+      "Dois cilindros maciços, um de 1 kg e outro de 5 kg, com raios diferentes, rolam da mesma altura na mesma rampa. Quem chega primeiro?",
+      [
+       [
+        "O de 5 kg",
+        0,
+        "A massa aparece dos dois lados da conta de energia e cancela."
+       ],
+       [
+        "O de menor raio",
+        0,
+        "O raio também cancela: o menor gira mais rápido, mas tem \\(I\\) menor."
+       ],
+       [
+        "Chegam juntos",
+        1,
+        "Isso: a forma é a mesma, com \\(k=1/2\\). Só ela decide a corrida."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Um ventilador de teto gira a 90 rpm quando é desligado. Ele para em \\(12\\,\\mathrm{s}\\), com aceleração angular constante. Ache essa aceleração e o número de voltas até parar.",
+     "p": [
+      [
+       "Passe rpm para rad/s.",
+       "\\(\\omega_0=90\\cdot 2\\pi/60=3\\pi\\approx 9{,}42\\,\\mathrm{rad/s}\\)"
+      ],
+      [
+       "Use \\(\\omega=\\omega_0+\\alpha t\\), com \\(\\omega=0\\) no fim.",
+       "\\(\\alpha=-3\\pi/12\\approx -0{,}79\\,\\mathrm{rad/s^2}\\)"
+      ],
+      [
+       "O ângulo é a velocidade média vezes o tempo.",
+       "\\(\\Delta\\theta=\\tfrac12\\cdot 3\\pi\\cdot 12=18\\pi\\,\\mathrm{rad}\\)"
+      ],
+      [
+       "Cada volta tem \\(2\\pi\\) radianos.",
+       "\\(18\\pi/(2\\pi)=9\\) voltas"
+      ]
+     ],
+     "c": "Sem radianos: a média é 45 rpm durante 0,2 min, o que dá 9 voltas. Confere."
+    },
+    {
+     "nv": "Médio",
+     "q": "Um rebolo, disco maciço de \\(5{,}0\\,\\mathrm{kg}\\) e raio \\(0{,}10\\,\\mathrm{m}\\), gira a 1200 rpm com o motor desligado. Uma ferramenta é apertada contra a borda com força normal de \\(20\\,\\mathrm{N}\\), e \\(\\mu_c=0{,}50\\). Em quanto tempo ele para?",
+     "p": [
+      [
+       "Ache o momento de inércia do disco.",
+       "\\(I=\\tfrac12\\cdot 5{,}0\\cdot 0{,}10^2=0{,}025\\,\\mathrm{kg\\cdot m^2}\\)"
+      ],
+      [
+       "A normal aponta para o eixo e não gira nada. Quem freia é o atrito.",
+       "\\(f=0{,}50\\cdot 20=10\\,\\mathrm{N}\\)"
+      ],
+      [
+       "Torque do atrito, com braço igual ao raio.",
+       "\\(\\tau=10\\cdot 0{,}10=1{,}0\\,\\mathrm{N\\cdot m}\\)"
+      ],
+      [
+       "Segunda lei da rotação, em módulo.",
+       "\\(\\alpha=1{,}0/0{,}025=40\\,\\mathrm{rad/s^2}\\)"
+      ],
+      [
+       "Passe a rotação para rad/s e divida.",
+       "\\(\\omega_0=40\\pi\\,\\mathrm{rad/s}\\); \\(t=40\\pi/40\\approx 3{,}1\\,\\mathrm{s}\\)"
+      ]
+     ],
+     "c": "Por energia: \\(K=\\tfrac12\\cdot 0{,}025\\cdot(40\\pi)^2\\approx 197\\,\\mathrm{J}\\). O atrito de 10 N age por 19,7 m de borda e gasta os mesmos 197 J."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Uma bola de boliche, tratada como esfera maciça, é lançada a \\(7{,}0\\,\\mathrm{m/s}\\) <b>sem girar</b>. Ela desliza, com \\(\\mu_c=0{,}20\\), até começar a rolar sem deslizar. Ache a velocidade nesse momento, o tempo e a distância até lá. Use \\(g=10\\,\\mathrm{m/s^2}\\).",
+     "p": [
+      [
+       "O atrito freia o centro da bola.",
+       "\\(a=\\mu_c g=2{,}0\\,\\mathrm{m/s^2}\\), então \\(v=7{,}0-2{,}0\\,t\\)"
+      ],
+      [
+       "O mesmo atrito faz a bola girar.",
+       "\\(\\mu_c mgR=\\tfrac25 mR^2\\alpha\\)"
+      ],
+      [
+       "Isole \\(\\alpha R\\): é quanto a velocidade da borda cresce por segundo.",
+       "\\(\\alpha R=\\tfrac52\\cdot 2{,}0=5{,}0\\,\\mathrm{m/s^2}\\)"
+      ],
+      [
+       "O deslizamento acaba quando \\(v=\\omega R\\).",
+       "\\(7{,}0-2{,}0\\,t=5{,}0\\,t\\), logo \\(t=1{,}0\\,\\mathrm{s}\\)"
+      ],
+      [
+       "Ache a velocidade nesse instante.",
+       "\\(v=7{,}0-2{,}0=5{,}0\\,\\mathrm{m/s}\\)"
+      ],
+      [
+       "Calcule a distância.",
+       "\\(d=7{,}0\\cdot 1{,}0-\\tfrac12\\cdot 2{,}0\\cdot 1{,}0^2=6{,}0\\,\\mathrm{m}\\)"
+      ]
+     ],
+     "c": "O atrito não tem torque em relação a um ponto da pista. Então \\(mv_0R=\\tfrac75mvR\\), e \\(v=\\tfrac57\\cdot 7{,}0=5{,}0\\,\\mathrm{m/s}\\). O resultado não depende de \\(\\mu_c\\)."
+    }
+   ]
+  },
+  "Equilíbrio de corpos rígidos e elasticidade": {
+   "metas": [
+    "Montar as duas condições de equilíbrio e escolher o polo que simplifica a conta.",
+    "Calcular reações em apoios, cabos e articulações.",
+    "Decidir se um corpo apoiado tomba ou volta à posição.",
+    "Ligar tensão, deformação e módulo de Young."
+   ],
+   "antes": [
+    "Torque e braço de alavanca",
+    "Centro de massa",
+    "Lei de Hooke para molas"
+   ],
+   "metodo": [
+    "Isole o corpo e desenhe cada força no ponto onde ela age, com o peso no centro de massa.",
+    "Escreva \\(\\sum F_x=0\\) e \\(\\sum F_y=0\\).",
+    "Escolha como polo o ponto por onde passam mais forças desconhecidas.",
+    "Escreva \\(\\sum\\tau=0\\), com a distância perpendicular a cada força e um sinal para cada sentido.",
+    "Se a questão pede deformação, divida a força pela área e use \\(\\sigma=Y\\varepsilon\\), tudo no SI.",
+    "Confira refazendo a soma dos torques em outro ponto."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Volante visto de frente com 20 N para cima na esquerda e 20 N para baixo na direita, separadas por 0,40 m\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"320\" rx=\"0\" class=\"s1\"/><circle cx=\"224\" cy=\"153\" r=\"113\" class=\"so\"/><circle cx=\"220\" cy=\"146\" r=\"113\" class=\"ni1\"/><circle cx=\"219\" cy=\"144\" r=\"109\" class=\"ni3\"/><circle cx=\"220\" cy=\"146\" r=\"89\" class=\"ni1\"/><circle cx=\"220\" cy=\"146\" r=\"86\" class=\"s1\"/><path d=\"M130 132Q220 112 310 132V156Q260 152 235 180V238H205V180Q180 152 130 156Z\" class=\"ni3\"/><path d=\"M222 180H235V238H222Z\" class=\"ni2\"/><circle cx=\"220\" cy=\"148\" r=\"30\" class=\"ni2\"/><circle cx=\"219\" cy=\"146\" r=\"26\" class=\"ci2\"/><circle cx=\"218\" cy=\"145\" r=\"19\" class=\"ci1\"/><g transform=\"translate(120 190) rotate(-90.00)\"><path d=\"M0 -7.0H70.6V-18.900000000000002L100.0 0L70.6 18.900000000000002V7.0H0Z\" class=\"fz3\"/><path d=\"M0 0H100.0L70.6 18.900000000000002V7.0H0Z\" class=\"fz3s\"/></g><g transform=\"translate(320 102) rotate(90.00)\"><path d=\"M0 -7.0H70.6V-18.900000000000002L100.0 0L70.6 18.900000000000002V7.0H0Z\" class=\"fz3\"/><path d=\"M0 0H100.0L70.6 18.900000000000002V7.0H0Z\" class=\"fz3s\"/></g><rect x=\"27.2\" y=\"107.95\" width=\"65.6\" height=\"29.45\" rx=\"9.5\" class=\"tg fz3\"/><text x=\"60\" y=\"130.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">20 N</text><rect x=\"347.2\" y=\"147.95\" width=\"65.6\" height=\"29.45\" rx=\"9.5\" class=\"tg fz3\"/><text x=\"380\" y=\"170.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">20 N</text><path d=\"M120 290L320 290M120.0 296.0L120.0 284.0M320.0 296.0L320.0 284.0\" class=\"ln\"/><rect x=\"177.6\" y=\"272.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"220\" y=\"294.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">0,40 m</text></svg></div>",
+     "leg": "As duas forças se anulam, mas os torques se somam: 20 N com 0,40 m de separação dão 8 N·m. O volante gira sem sair do lugar.",
+     "dica": [
+      "Macete",
+      "Se só três forças não paralelas agem num corpo em equilíbrio, as linhas delas se cruzam num <b>mesmo ponto</b>. Ache o encontro das duas conhecidas: a terceira passa por ali."
+     ],
+     "ch": [
+      "No desenho, os torques foram somados em torno do centro do volante. E em torno de um ponto da borda, quanto dá o torque total?",
+      [
+       [
+        "Zero",
+        0,
+        "Uma das forças pode ter torque zero ali, mas a outra passa a ter o braço inteiro, de 0,40 m."
+       ],
+       [
+        "8 N·m",
+        1,
+        "Isso: com resultante nula, o torque total é o mesmo em qualquer ponto."
+       ],
+       [
+        "16 N·m",
+        0,
+        "O braço de uma força cresce, mas o da outra diminui na mesma medida."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Armário inclinado sobre a quina: com 16 graus a vertical do centro de massa cai do lado da base e ele volta; com 44 graus passa da quina e ele tomba\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"246\" width=\"320\" height=\"64\" rx=\"0\" class=\"s3\"/><rect x=\"0\" y=\"246\" width=\"320\" height=\"5\" rx=\"0\" class=\"s4\"/><ellipse cx=\"162\" cy=\"253\" rx=\"70\" ry=\"6\" class=\"so\"/><g transform=\"rotate(16 196 246)\"><rect x=\"96\" y=\"82\" width=\"100\" height=\"164\" rx=\"3\" class=\"wo2\"/><rect x=\"174\" y=\"82\" width=\"22\" height=\"164\" rx=\"3\" class=\"wo3\"/><rect x=\"102\" y=\"89\" width=\"41\" height=\"111.52\" rx=\"2\" class=\"wo1\"/><rect x=\"149\" y=\"89\" width=\"41\" height=\"111.52\" rx=\"2\" class=\"wo1\"/><rect x=\"102\" y=\"205\" width=\"88\" height=\"31.16\" rx=\"2\" class=\"wo1\"/><rect x=\"136\" y=\"218.12\" width=\"20\" height=\"4\" rx=\"2\" class=\"go1\"/><rect x=\"137\" y=\"111.52\" width=\"4\" height=\"18\" rx=\"2\" class=\"go1\"/><rect x=\"151\" y=\"111.52\" width=\"4\" height=\"18\" rx=\"2\" class=\"go1\"/></g><path d=\"M170.5 153.4V246\" class=\"tj\"/><g transform=\"translate(170.539 153.395) rotate(90.00)\"><path d=\"M0 -5.5H42.9V-14.850000000000001L66.0 0L42.9 14.850000000000001V5.5H0Z\" class=\"fz3\"/><path d=\"M0 0H66.0L42.9 14.850000000000001V5.5H0Z\" class=\"fz3s\"/></g><circle cx=\"170.539\" cy=\"153.395\" r=\"8\" class=\"cr0\"/><circle cx=\"170.539\" cy=\"153.395\" r=\"4.5\" class=\"ni1\"/><circle cx=\"196\" cy=\"246\" r=\"7\" class=\"go1\"/><rect x=\"123\" y=\"12.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"160\" y=\"34.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">Volta</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 310\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"320\" y=\"246\" width=\"320\" height=\"64\" rx=\"0\" class=\"s3\"/><rect x=\"320\" y=\"246\" width=\"320\" height=\"5\" rx=\"0\" class=\"s4\"/><ellipse cx=\"500\" cy=\"253\" rx=\"70\" ry=\"6\" class=\"so\"/><g transform=\"rotate(44 470 246)\"><rect x=\"370\" y=\"82\" width=\"100\" height=\"164\" rx=\"3\" class=\"wo2\"/><rect x=\"448\" y=\"82\" width=\"22\" height=\"164\" rx=\"3\" class=\"wo3\"/><rect x=\"376\" y=\"89\" width=\"41\" height=\"111.52\" rx=\"2\" class=\"wo1\"/><rect x=\"423\" y=\"89\" width=\"41\" height=\"111.52\" rx=\"2\" class=\"wo1\"/><rect x=\"376\" y=\"205\" width=\"88\" height=\"31.16\" rx=\"2\" class=\"wo1\"/><rect x=\"410\" y=\"218.12\" width=\"20\" height=\"4\" rx=\"2\" class=\"go1\"/><rect x=\"411\" y=\"111.52\" width=\"4\" height=\"18\" rx=\"2\" class=\"go1\"/><rect x=\"425\" y=\"111.52\" width=\"4\" height=\"18\" rx=\"2\" class=\"go1\"/></g><path d=\"M491.0 152.3V246\" class=\"tj\"/><g transform=\"translate(490.995 152.281) rotate(90.00)\"><path d=\"M0 -5.5H42.9V-14.850000000000001L66.0 0L42.9 14.850000000000001V5.5H0Z\" class=\"fz3\"/><path d=\"M0 0H66.0L42.9 14.850000000000001V5.5H0Z\" class=\"fz3s\"/></g><circle cx=\"490.995\" cy=\"152.281\" r=\"8\" class=\"cr0\"/><circle cx=\"490.995\" cy=\"152.281\" r=\"4.5\" class=\"ni1\"/><circle cx=\"470\" cy=\"246\" r=\"7\" class=\"go1\"/><rect x=\"443\" y=\"12.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"480\" y=\"34.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">Tomba</text></svg></div>",
+     "leg": "O ponto amarelo é a quina de apoio, e a seta é o peso. Se a vertical do centro de massa cai do lado da base, o armário volta. Se passa da quina, tomba.",
+     "dica": [
+      "Na prova",
+      "Prestes a tombar, o corpo só se apoia na quina: a normal inteira passa por ela. Tome os torques nesse ponto, e a normal e o atrito somem da conta."
+     ],
+     "ch": [
+      "Uma caixa homogênea, com base de 40 cm e altura de 80 cm, está numa rampa áspera e não escorrega. Acima de que ângulo de inclinação ela tomba?",
+      [
+       [
+        "Cerca de 27°",
+        1,
+        "Isso: no limite, a vertical do centro passa na quina, e \\(\\operatorname{tg}\\theta=20/40\\)."
+       ],
+       [
+        "45°",
+        0,
+        "Isso valeria para uma caixa com base igual à altura."
+       ],
+       [
+        "Cerca de 63°",
+        0,
+        "A razão foi invertida. Ela é metade da base dividida por metade da altura."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Duas cordas elásticas de mesmo comprimento com pesos iguais: a de área A estica 2x e a de área 2A estica x\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"s1\"/><rect x=\"56\" y=\"30\" width=\"328\" height=\"22\" rx=\"5\" class=\"wo1\"/><rect x=\"56\" y=\"43\" width=\"328\" height=\"9\" rx=\"4\" class=\"wo2\"/><path d=\"M60 136H380\" class=\"tj\"/><rect x=\"146\" y=\"48\" width=\"8\" height=\"172\" rx=\"0\" class=\"vm1\"/><rect x=\"150.8\" y=\"48\" width=\"3.2\" height=\"172\" rx=\"0\" class=\"vm2\"/><rect x=\"141\" y=\"46\" width=\"18\" height=\"9\" rx=\"3\" class=\"ni2\"/><circle cx=\"150\" cy=\"226\" r=\"9\" class=\"ni2\"/><circle cx=\"150\" cy=\"226\" r=\"4\" class=\"s1\"/><path d=\"M118 292L128 234H172L182 292Z\" class=\"ni3\"/><path d=\"M156 234H172L182 292H162Z\" class=\"ni2\"/><text x=\"148\" y=\"272\" text-anchor=\"middle\" font-size=\"22\" class=\"b cl\">P</text><path d=\"M98 136L98 216M92.0 136.0L104.0 136.0M92.0 216.0L104.0 216.0\" class=\"ln\"/><rect x=\"54\" y=\"158.9\" width=\"40\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"74\" y=\"180.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">2x</text><rect x=\"294.343\" y=\"48\" width=\"11.3137\" height=\"132\" rx=\"0\" class=\"vm1\"/><rect x=\"301.131\" y=\"48\" width=\"4.52548\" height=\"132\" rx=\"0\" class=\"vm2\"/><rect x=\"291\" y=\"46\" width=\"18\" height=\"9\" rx=\"3\" class=\"ni2\"/><circle cx=\"300\" cy=\"186\" r=\"9\" class=\"ni2\"/><circle cx=\"300\" cy=\"186\" r=\"4\" class=\"s1\"/><path d=\"M268 252.0L278 194.0H322L332 252.0Z\" class=\"ni3\"/><path d=\"M306 194.0H322L332 252.0H312Z\" class=\"ni2\"/><text x=\"298\" y=\"232\" text-anchor=\"middle\" font-size=\"22\" class=\"b cl\">P</text><path d=\"M248 136L248 176M242.0 136.0L254.0 136.0M242.0 176.0L254.0 176.0\" class=\"ln\"/><rect x=\"209\" y=\"138.9\" width=\"34\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"226\" y=\"160.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">x</text><rect x=\"178.6\" y=\"70.9\" width=\"30.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"194\" y=\"92.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">A</text><rect x=\"329.2\" y=\"70.9\" width=\"41.6\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"350\" y=\"92.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">2A</text></svg></div>",
+     "leg": "Mesmo material, mesmo comprimento e mesmo peso P. Com o dobro da área, a tensão cai à metade, e o esticamento também. O tracejado marca o comprimento sem carga.",
+     "dica": [
+      "Atenção",
+      "Dobrar o <b>diâmetro</b> do fio quadruplica a área. Veja se o enunciado dá raio, diâmetro ou área, e lembre que \\(1\\,\\mathrm{mm^2}=10^{-6}\\,\\mathrm{m^2}\\)."
+     ],
+     "ch": [
+      "Um fio estica 2 mm com certa carga. Você o corta ao meio e pendura a mesma carga em uma das metades. Quanto ela estica?",
+      [
+       [
+        "2 mm",
+        0,
+        "O que fica igual é a deformação, \\(\\Delta L/L_0\\). Com metade do comprimento, \\(\\Delta L\\) também cai."
+       ],
+       [
+        "4 mm",
+        0,
+        "É o contrário: fio mais curto é mais rígido, pois \\(k=YA/L_0\\)."
+       ],
+       [
+        "1 mm",
+        1,
+        "Isso: mesma tensão, mesma deformação, metade do comprimento."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Ponte estaiada: os cabos roxos trabalham em tração e a torre vermelha em compressão\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"246\" width=\"440\" height=\"64\" rx=\"0\" class=\"az1\"/><rect x=\"0\" y=\"278\" width=\"440\" height=\"32\" rx=\"0\" class=\"az2\"/><path d=\"M203 262L210 40H230L237 262Z\" class=\"vm1\"/><path d=\"M222 40H230L237 262H224Z\" class=\"vm2\"/><rect x=\"186\" y=\"254\" width=\"68\" height=\"14\" rx=\"4\" class=\"vm3\"/><path d=\"M212 54L20 198\" class=\"q1\"/><path d=\"M228 54L420 198\" class=\"q1\"/><path d=\"M212 67L48 198\" class=\"q1\"/><path d=\"M228 67L392 198\" class=\"q1\"/><path d=\"M212 80L76 198\" class=\"q1\"/><path d=\"M228 80L364 198\" class=\"q1\"/><path d=\"M212 93L104 198\" class=\"q1\"/><path d=\"M228 93L336 198\" class=\"q1\"/><path d=\"M212 106L132 198\" class=\"q1\"/><path d=\"M228 106L308 198\" class=\"q1\"/><path d=\"M212 119L160 198\" class=\"q1\"/><path d=\"M228 119L280 198\" class=\"q1\"/><rect x=\"0\" y=\"196\" width=\"440\" height=\"14\" rx=\"0\" class=\"cr1\"/><rect x=\"0\" y=\"205\" width=\"440\" height=\"7\" rx=\"0\" class=\"cr3\"/><rect x=\"33.6\" y=\"46.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"76\" y=\"68.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">tração</text><rect x=\"244\" y=\"214.9\" width=\"128\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"308\" y=\"236.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">compressão</text></svg></div>",
+     "leg": "Cada material no seu ponto forte: os cabos de aço são puxados e seguram a pista. A torre recebe tudo e é apertada contra a fundação.",
+     "dica": [
+      "Curiosidade",
+      "O concreto aguenta cerca de dez vezes menos tração que compressão. Por isso as vigas levam barras de aço do lado que é esticado: é o concreto armado."
+     ],
+     "ch": [
+      "Um animal imaginário é ampliado 3 vezes em todas as dimensões, com o mesmo material. A tensão nos ossos das pernas fica quantas vezes maior?",
+      [
+       [
+        "9 vezes",
+        0,
+        "Nove é o aumento da área do osso. Falta comparar com o do peso."
+       ],
+       [
+        "3 vezes",
+        1,
+        "Isso: o peso cresce 27 vezes e a área, 9. A tensão cresce \\(27/9=3\\)."
+       ],
+       [
+        "27 vezes",
+        0,
+        "Vinte e sete é o aumento do peso. A área do osso também cresceu e alivia parte dele."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Uma prateleira uniforme de \\(1{,}2\\,\\mathrm{m}\\) e peso \\(40\\,\\mathrm{N}\\) se apoia em suportes nas duas pontas. Um vaso de \\(60\\,\\mathrm{N}\\) está a \\(0{,}30\\,\\mathrm{m}\\) da ponta esquerda. Quanto cada suporte sustenta?",
+     "p": [
+      [
+       "Tome a ponta esquerda como polo: a força desse suporte sai da conta.",
+       "torque de \\(R_E\\) igual a zero"
+      ],
+      [
+       "Some os torques. O peso da prateleira age no meio, a 0,60 m.",
+       "\\(R_D\\cdot 1{,}2=40\\cdot 0{,}60+60\\cdot 0{,}30=42\\)"
+      ],
+      [
+       "Isole a força da direita.",
+       "\\(R_D=42/1{,}2=35\\,\\mathrm{N}\\)"
+      ],
+      [
+       "Agora some as forças verticais.",
+       "\\(R_E=40+60-35=65\\,\\mathrm{N}\\)"
+      ]
+     ],
+     "c": "O suporte mais perto do vaso carrega mais. Com polo na direita: \\(65\\cdot 1{,}2=78\\) e \\(40\\cdot 0{,}60+60\\cdot 0{,}90=78\\). Confere."
+    },
+    {
+     "nv": "Médio",
+     "q": "Uma corda de violão de aço \\((Y=2{,}0\\times 10^{11}\\,\\mathrm{Pa})\\) tem \\(0{,}65\\,\\mathrm{m}\\) e \\(0{,}30\\,\\mathrm{mm}\\) de diâmetro. Afinada, ela é puxada com \\(71\\,\\mathrm{N}\\). Ache a tensão no material, em MPa, e quanto a corda esticou.",
+     "p": [
+      [
+       "O raio é metade do diâmetro. Calcule a área.",
+       "\\(A=\\pi(0{,}15\\times 10^{-3})^2\\approx 7{,}07\\times 10^{-8}\\,\\mathrm{m^2}\\)"
+      ],
+      [
+       "Divida a força pela área.",
+       "\\(\\sigma=71/(7{,}07\\times 10^{-8})\\approx 1{,}0\\times 10^{9}\\,\\mathrm{Pa}=1000\\,\\mathrm{MPa}\\)"
+      ],
+      [
+       "Ache a deformação.",
+       "\\(\\varepsilon=\\sigma/Y\\approx 5{,}0\\times 10^{-3}\\)"
+      ],
+      [
+       "Multiplique pelo comprimento.",
+       "\\(\\Delta L=5{,}0\\times 10^{-3}\\cdot 0{,}65\\approx 3{,}3\\,\\mathrm{mm}\\)"
+      ]
+     ],
+     "c": "São 1000 MPa, quatro vezes o escoamento do aço estrutural comum. Por isso as cordas usam um aço especial, muito mais resistente."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Um trampolim uniforme de \\(4{,}0\\,\\mathrm{m}\\) e \\(300\\,\\mathrm{N}\\) está preso por um parafuso na ponta A e apoiado em B, a \\(1{,}5\\,\\mathrm{m}\\) de A. Uma pessoa de \\(600\\,\\mathrm{N}\\) está na ponta livre. Ache as forças em B e em A. Onde ela deve ficar para o parafuso puxar só \\(500\\,\\mathrm{N}\\)?",
+     "p": [
+      [
+       "Com polo em A, a força do parafuso some.",
+       "\\(N_B\\cdot 1{,}5=300\\cdot 2{,}0+600\\cdot 4{,}0=3000\\)"
+      ],
+      [
+       "Isole a força em B, para cima.",
+       "\\(N_B=2000\\,\\mathrm{N}\\)"
+      ],
+      [
+       "Some as forças verticais. O sinal mostra o sentido em A.",
+       "\\(F_A=300+600-2000=-1100\\,\\mathrm{N}\\)"
+      ],
+      [
+       "Negativo quer dizer para baixo: o parafuso segura a prancha.",
+       "\\(1100\\,\\mathrm{N}\\) para baixo"
+      ],
+      [
+       "Segunda pergunta: use o polo B, com a pessoa a uma distância \\(x\\) de A.",
+       "\\(500\\cdot 1{,}5=300\\cdot 0{,}5+600\\,(x-1{,}5)\\)"
+      ],
+      [
+       "Isole \\(x\\).",
+       "\\(x-1{,}5=600/600=1{,}0\\), logo \\(x=2{,}5\\,\\mathrm{m}\\)"
+      ]
+     ],
+     "c": "No primeiro caso, com polo em B: \\(1100\\cdot 1{,}5=1650\\) e \\(300\\cdot 0{,}5+600\\cdot 2{,}5=1650\\). Fecha. Recuar de 4,0 m para 2,5 m alivia o parafuso, como esperado."
+    }
+   ]
+  },
+  "Gravitação": {
+   "metas": [
+    "Calcular força e aceleração da gravidade com a distância ao centro.",
+    "Achar velocidades de órbita e de escape por força e por energia.",
+    "Aplicar as leis de Kepler e medir a massa do astro central.",
+    "Explicar as marés e a mudança de órbita com dois impulsos."
+   ],
+   "antes": [
+    "Força centrípeta",
+    "Conservação da energia mecânica",
+    "Momento angular e torque"
+   ],
+   "metodo": [
+    "Troque altitude por distância ao centro, \\(r=R+h\\), e ponha tudo no SI.",
+    "Decida o que a questão pede: força, velocidade, energia ou período.",
+    "Órbita circular: iguale a gravidade à força centrípeta. Sai \\(v=\\sqrt{GM/r}\\).",
+    "Lançamento ou elipse: use energia com \\(U=-GMm/r\\). Nos pontos extremos da elipse, use também \\(r_pv_p=r_av_a\\).",
+    "Período: use a terceira lei. Em torno do Sol, anos e unidades astronômicas dão \\(T^2=a^3\\).",
+    "Compare com valores da Terra: \\(9{,}8\\,\\mathrm{m/s^2}\\) no chão, \\(7{,}9\\,\\mathrm{km/s}\\) em órbita rasante e \\(11{,}2\\,\\mathrm{km/s}\\) no escape."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" style=\"--fd:#2C2247\" role=\"img\" aria-label=\"Terra e dois satélites iguais: à distância d a força é 100 N e à distância 2d é 25 N\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 280\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"280\" rx=\"0\" class=\"ni2\"/><path d=\"M180 36Q180.5 39.5 184 40Q180.5 40.5 180 44Q179.5 40.5 176 40Q179.5 39.5 180 36Z\" class=\"cr1\"/><path d=\"M300 49Q300.6 53.4 305 54Q300.6 54.6 300 59Q299.4 54.6 295 54Q299.4 53.4 300 49Z\" class=\"cr1\"/><path d=\"M410 30Q410.5 33.5 414 34Q410.5 34.5 410 38Q409.5 34.5 406 34Q409.5 33.5 410 30Z\" class=\"cr1\"/><path d=\"M206 37Q206.4 39.6 209 40Q206.4 40.4 206 43Q205.6 40.4 203 40Q205.6 39.6 206 37Z\" class=\"cr1\"/><g transform=\"translate(78 132) scale(1.08 1.08)\"><circle cx=\"0\" cy=\"0\" r=\"50\" class=\"az1\"/><path d=\"M-34 -24q12 -16 26 -12q10 4 2 14t-10 12t-2 14t-14 -4t-2 -24zM4 2q18 -10 30 0t-2 24t-18 14t-4 -20t-6 -18zM-2 -42q14 -8 24 0q-8 8 -24 0z\" class=\"ve1\"/><path d=\"M20 -46A50 50 0 0 1 -20 46A62 62 0 0 0 20 -46Z\" class=\"ns\"/></g><g transform=\"translate(207 132) rotate(180.00)\"><path d=\"M0 -6.0H34.8V-16.200000000000003L60.0 0L34.8 16.200000000000003V6.0H0Z\" class=\"fz4\"/><path d=\"M0 0H60.0L34.8 16.200000000000003V6.0H0Z\" class=\"fz4s\"/></g><g transform=\"translate(0 0) scale(1 1)\"><g transform=\"translate(233 132) rotate(90)\"><g transform=\"scale(.95)\"><rect x=\"-34\" y=\"-7\" width=\"22\" height=\"14\" rx=\"2\" class=\"az2\"/><rect x=\"12\" y=\"-7\" width=\"22\" height=\"14\" rx=\"2\" class=\"az2\"/><rect x=\"-34\" y=\"-7\" width=\"22\" height=\"6\" rx=\"2\" class=\"az1\"/><rect x=\"12\" y=\"-7\" width=\"22\" height=\"6\" rx=\"2\" class=\"az1\"/><rect x=\"-13\" y=\"-2\" width=\"26\" height=\"3\" rx=\"0\" class=\"ci2\"/><rect x=\"-9\" y=\"-11\" width=\"18\" height=\"22\" rx=\"3\" class=\"go1\"/><rect x=\"2\" y=\"-11\" width=\"7\" height=\"22\" rx=\"3\" class=\"go2\"/></g></g></g><rect x=\"196\" y=\"58.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"233\" y=\"80.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">100 N</text><g transform=\"translate(362 132) rotate(180.00)\"><path d=\"M0 -3.5H5.7V-9.450000000000001L15.0 0L5.7 9.450000000000001V3.5H0Z\" class=\"fz4\"/><path d=\"M0 0H15.0L5.7 9.450000000000001V3.5H0Z\" class=\"fz4s\"/></g><g transform=\"translate(0 0) scale(1 1)\"><g transform=\"translate(388 132) rotate(90)\"><g transform=\"scale(.95)\"><rect x=\"-34\" y=\"-7\" width=\"22\" height=\"14\" rx=\"2\" class=\"az2\"/><rect x=\"12\" y=\"-7\" width=\"22\" height=\"14\" rx=\"2\" class=\"az2\"/><rect x=\"-34\" y=\"-7\" width=\"22\" height=\"6\" rx=\"2\" class=\"az1\"/><rect x=\"12\" y=\"-7\" width=\"22\" height=\"6\" rx=\"2\" class=\"az1\"/><rect x=\"-13\" y=\"-2\" width=\"26\" height=\"3\" rx=\"0\" class=\"ci2\"/><rect x=\"-9\" y=\"-11\" width=\"18\" height=\"22\" rx=\"3\" class=\"go1\"/><rect x=\"2\" y=\"-11\" width=\"7\" height=\"22\" rx=\"3\" class=\"go2\"/></g></g></g><rect x=\"356.4\" y=\"58.9\" width=\"63.2\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"388\" y=\"80.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">25 N</text><path d=\"M78 222H388M78 214v16M233 214v16M388 214v16\" class=\"lc\"/><rect x=\"140.1\" y=\"204.9\" width=\"30.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"155.5\" y=\"226.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">d</text><rect x=\"295.1\" y=\"204.9\" width=\"30.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"310.5\" y=\"226.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">d</text></svg></div>",
+     "leg": "Dois satélites iguais. Com o dobro da distância ao centro da Terra, a força cai para um quarto: de 100 N para 25 N. Tamanhos fora de escala.",
+     "dica": [
+      "Macete",
+      "Trabalhe com razões e nem use \\(G\\): a 3 raios terrestres do centro, \\(g=9{,}8/3^2\\approx 1{,}1\\,\\mathrm{m/s^2}\\). Conte os raios a partir do <b>centro</b>, não do chão."
+     ],
+     "ch": [
+      "Um satélite está a uma altitude igual ao raio da Terra. Quanto vale \\(g\\) ali?",
+      [
+       [
+        "\\(9{,}8\\,\\mathrm{m/s^2}\\)",
+        0,
+        "Aqui a altitude entrou no lugar da distância ao centro. Some o raio da Terra."
+       ],
+       [
+        "\\(4{,}9\\,\\mathrm{m/s^2}\\)",
+        0,
+        "A distância ao centro dobrou, mas ela entra ao quadrado na lei."
+       ],
+       [
+        "\\(2{,}45\\,\\mathrm{m/s^2}\\)",
+        1,
+        "Isso: a distância ao centro é \\(2R\\), e \\(9{,}8/4=2{,}45\\)."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" style=\"--fd:var(--s5)\" role=\"img\" aria-label=\"Canhão no alto de uma montanha: devagar a bala cai, na velocidade certa entra em órbita circular e, mais rápido ainda, escapa\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"s5\"/><path d=\"M44 36Q44.5 39.5 48 40Q44.5 40.5 44 44Q43.5 40.5 40 40Q43.5 39.5 44 36Z\" class=\"cr1\"/><path d=\"M300 35Q300.6 39.4 305 40Q300.6 40.6 300 45Q299.4 40.6 295 40Q299.4 39.4 300 35Z\" class=\"cr1\"/><path d=\"M410 63Q410.4 65.6 413 66Q410.4 66.4 410 69Q409.6 66.4 407 66Q409.6 65.6 410 63Z\" class=\"cr1\"/><path d=\"M50 286Q50.5 289.5 54 290Q50.5 290.5 50 294Q49.5 290.5 46 290Q49.5 289.5 50 286Z\" class=\"cr1\"/><path d=\"M162 122L187 94H205L230 122Z\" class=\"ci2\"/><path d=\"M198 94H205L230 122H210Z\" class=\"ci3\"/><g transform=\"translate(196 196) scale(1.64 1.64)\"><circle cx=\"0\" cy=\"0\" r=\"50\" class=\"az1\"/><path d=\"M-34 -24q12 -16 26 -12q10 4 2 14t-10 12t-2 14t-14 -4t-2 -24zM4 2q18 -10 30 0t-2 24t-18 14t-4 -20t-6 -18zM-2 -42q14 -8 24 0q-8 8 -24 0z\" class=\"ve1\"/><path d=\"M20 -46A50 50 0 0 1 -20 46A62 62 0 0 0 20 -46Z\" class=\"ns\"/></g><circle cx=\"196\" cy=\"196\" r=\"104\" class=\"q4\"/><path d=\"M196.0 92.0L196.1 92.0L198.4 92.1L200.6 92.2L202.9 92.4L205.1 92.8L207.3 93.2L209.6 93.7L211.8 94.4L213.9 95.1L216.1 95.9L218.3 96.8L220.4 97.8L222.5 98.9L224.6 100.1L226.6 101.4L228.7 102.8L230.6 104.2L232.6 105.8L234.5 107.5L236.4 109.3L238.2 111.2L239.9 113.1L241.7 115.2L243.3 117.4L244.9 119.7L246.4 122.1L247.9 124.6L249.3 127.2L250.6 129.9L251.8 132.7L252.9 135.7\" class=\"tc\"/><path d=\"M196.0 92.0L196.3 92.0L200.7 92.1L205.1 92.2L209.5 92.4L213.9 92.8L218.3 93.2L222.6 93.7L227.0 94.3L231.3 95.0L235.5 95.8L239.8 96.6L244.0 97.6L248.1 98.6L252.3 99.7L256.4 100.8L260.4 102.0L264.4 103.3L268.4 104.7L272.3 106.1L276.2 107.5L280.0 109.0L283.7 110.6L287.5 112.2L291.1 113.8L294.8 115.5L298.3 117.3L301.9 119.0L305.3 120.8L308.8 122.7L312.2 124.5L315.5 126.4L318.8 128.4L322.0 130.3L325.2 132.3L328.4 134.3L331.5 136.3L334.6 138.3L337.6 140.4L340.6 142.4L343.6 144.5L346.5 146.6L349.4 148.7L352.2 150.8L355.0 153.0L357.8 155.1L360.5 157.2L363.2 159.4L365.9 161.6L368.5 163.7L371.1 165.9L373.6 168.1L376.2 170.3L378.7 172.4L381.2 174.6L383.6 176.8L386.0 179.0L388.4 181.2L390.8 183.4L393.1 185.6L395.4 187.9L397.7 190.1L399.9 192.3L402.2 194.5L404.4 196.7\" class=\"lc\"/><path d=\"M391.9 193.2L404.4 196.7L400.6 184.3\" class=\"lc\"/><rect x=\"178\" y=\"85\" width=\"36\" height=\"14\" rx=\"4\" class=\"ni1\"/><rect x=\"209\" y=\"83\" width=\"6\" height=\"18\" rx=\"2\" class=\"ni1\"/><circle cx=\"190\" cy=\"98\" r=\"9\" class=\"wo2\"/><circle cx=\"190\" cy=\"98\" r=\"4\" class=\"wo3\"/><rect x=\"19.6\" y=\"104.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"62\" y=\"126.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">órbita</text><rect x=\"323.6\" y=\"94.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"366\" y=\"116.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">escapa</text><rect x=\"203.8\" y=\"154.9\" width=\"52.4\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"230\" y=\"176.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">cai</text></svg></div>",
+     "leg": "O canhão imaginado por Newton. Bala lenta cai. Na velocidade certa, a queda acompanha a curva da Terra: é a órbita. Com 1,41 vez essa velocidade, ela escapa.",
+     "dica": [
+      "Atenção",
+      "A velocidade de escape vale para um lançamento <b>sem motor</b> e sem ar. Um foguete que continua empurrando pode se afastar devagar e ir embora do mesmo jeito."
+     ],
+     "ch": [
+      "Um planeta tem o dobro da massa e o dobro do raio da Terra. Qual é a velocidade de escape na superfície dele?",
+      [
+       [
+        "\\(11{,}2\\,\\mathrm{km/s}\\)",
+        1,
+        "Isso: só importa a razão \\(M/R\\), que não mudou."
+       ],
+       [
+        "\\(15{,}8\\,\\mathrm{km/s}\\)",
+        0,
+        "Você contou a massa maior, mas esqueceu que o raio também dobrou."
+       ],
+       [
+        "\\(22{,}4\\,\\mathrm{km/s}\\)",
+        0,
+        "Massa e raio não multiplicam a velocidade: entram como \\(\\sqrt{M/R}\\)."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" style=\"--fd:#1D1630\" role=\"img\" aria-label=\"Órbita elíptica com o Sol num foco: dois setores de mesma área, um largo e curto perto do Sol e outro fino e comprido longe dele\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 324\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"324\" rx=\"0\" class=\"ni1\"/><path d=\"M30 32Q30.5 35.5 34 36Q30.5 36.5 30 40Q29.5 36.5 26 36Q29.5 35.5 30 32Z\" class=\"cr1\"/><path d=\"M414 36Q414.5 39.5 418 40Q414.5 40.5 414 44Q413.5 40.5 410 40Q413.5 39.5 414 36Z\" class=\"cr1\"/><path d=\"M26 287Q26.4 289.6 29 290Q26.4 290.4 26 293Q25.6 290.4 23 290Q25.6 289.6 26 287Z\" class=\"cr1\"/><path d=\"M410 288Q410.5 291.5 414 292Q410.5 292.5 410 296Q409.5 292.5 406 292Q409.5 291.5 410 288Z\" class=\"cr1\"/><ellipse cx=\"226\" cy=\"162\" rx=\"172\" ry=\"137.6\" class=\"lc\"/><path d=\"M122.8 162.0L111.1 264.4L108.3 262.3L105.5 260.2L102.8 258.0L100.0 255.7L97.3 253.3L94.6 250.8L91.9 248.2L89.3 245.5L86.7 242.7L84.2 239.8L81.7 236.8L79.2 233.7L76.9 230.5L74.6 227.2L72.3 223.8L70.2 220.3L68.2 216.7L66.2 212.9L64.4 209.1L62.7 205.2L61.1 201.2L59.7 197.0L58.4 192.9L57.2 188.6L56.3 184.3L55.5 179.9L54.8 175.5L54.4 171.0L54.1 166.5L54.0 162.0L54.1 157.5L54.4 153.0L54.8 148.5L55.5 144.1L56.3 139.7L57.2 135.4L58.4 131.1L59.7 127.0L61.1 122.8L62.7 118.8L64.4 114.9L66.2 111.1L68.2 107.3L70.2 103.7L72.3 100.2L74.6 96.8L76.9 93.5L79.2 90.3L81.7 87.2L84.2 84.2L86.7 81.3L89.3 78.5L91.9 75.8L94.6 73.2L97.3 70.7L100.0 68.3L102.8 66.0L105.5 63.8L108.3 61.7L111.1 59.6Z\" class=\"ro1\"/><circle cx=\"111.086\" cy=\"264.384\" r=\"8\" class=\"az1\"/><circle cx=\"111.086\" cy=\"59.6161\" r=\"8\" class=\"az1\"/><path d=\"M122.8 162.0L392.8 128.4L393.1 129.5L393.5 130.7L393.8 131.8L394.1 132.9L394.4 134.0L394.7 135.1L395.0 136.2L395.2 137.3L395.5 138.4L395.7 139.5L395.9 140.7L396.1 141.8L396.3 142.9L396.5 144.0L396.7 145.1L396.9 146.3L397.0 147.4L397.2 148.5L397.3 149.6L397.4 150.8L397.5 151.9L397.6 153.0L397.7 154.1L397.8 155.2L397.9 156.4L397.9 157.5L397.9 158.6L398.0 159.7L398.0 160.9L398.0 162.0L398.0 163.1L398.0 164.3L397.9 165.4L397.9 166.5L397.9 167.6L397.8 168.8L397.7 169.9L397.6 171.0L397.5 172.1L397.4 173.2L397.3 174.4L397.2 175.5L397.0 176.6L396.9 177.7L396.7 178.9L396.5 180.0L396.3 181.1L396.1 182.2L395.9 183.3L395.7 184.5L395.5 185.6L395.2 186.7L395.0 187.8L394.7 188.9L394.4 190.0L394.1 191.1L393.8 192.2L393.5 193.3L393.1 194.5L392.8 195.6Z\" class=\"ro1\"/><circle cx=\"392.806\" cy=\"128.442\" r=\"8\" class=\"az1\"/><circle cx=\"392.806\" cy=\"195.558\" r=\"8\" class=\"az1\"/><circle cx=\"122.8\" cy=\"162\" r=\"27.9\" class=\"so1\"/><circle cx=\"122.8\" cy=\"162\" r=\"22.5\" class=\"so1\"/><circle cx=\"122.8\" cy=\"162\" r=\"18\" class=\"go1\"/><path d=\"M128.2 144.8A18 18 0 0 1 117.4 179.2A23.400000000000002 23.400000000000002 0 0 0 128.2 144.8Z\" class=\"go2\"/><rect x=\"153.6\" y=\"66.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"196\" y=\"88.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">rápido</text><rect x=\"268.2\" y=\"214.9\" width=\"95.6\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"316\" y=\"236.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">devagar</text></svg></div>",
+     "leg": "As duas fatias têm a mesma área e são varridas no mesmo tempo. Perto do Sol, o planeta percorre um arco bem maior. A elipse está exagerada: as dos planetas são quase círculos.",
+     "dica": [
+      "Macete",
+      "O eixo maior da elipse é a menor distância mais a maior: \\(a=(r_p+r_a)/2\\). É esse \\(a\\), e não a distância do momento, que entra na terceira lei."
+     ],
+     "ch": [
+      "Duas órbitas em torno do Sol têm o mesmo semieixo maior. Uma é circular e a outra é bem achatada. Qual tem o maior período?",
+      [
+       [
+        "A achatada",
+        0,
+        "Ela demora mais longe do Sol, mas compensa ao passar depressa perto dele."
+       ],
+       [
+        "As duas têm o mesmo período",
+        1,
+        "Isso: na terceira lei, \\(T\\) depende de \\(a\\) e da massa do Sol, não do achatamento."
+       ],
+       [
+        "A circular",
+        0,
+        "O caminho dela é até mais comprido, mas o período depende só de \\(a\\)."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" style=\"--fd:var(--s5)\" role=\"img\" aria-label=\"Nave que sai da órbita baixa da Terra, sobe por meia elipse e chega à órbita geoestacionária com dois impulsos, de 2,40 e 1,46 km/s\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"320\" rx=\"0\" class=\"s5\"/><path d=\"M40 40Q40.5 43.5 44 44Q40.5 44.5 40 48Q39.5 44.5 36 44Q39.5 43.5 40 40Z\" class=\"cr1\"/><path d=\"M408 46Q408.5 49.5 412 50Q408.5 50.5 408 54Q407.5 50.5 404 50Q407.5 49.5 408 46Z\" class=\"cr1\"/><path d=\"M410 282Q410.5 285.5 414 286Q410.5 286.5 410 290Q409.5 286.5 406 286Q409.5 285.5 410 282Z\" class=\"cr1\"/><path d=\"M46 277Q46.4 279.6 49 280Q46.4 280.4 46 283Q45.6 280.4 43 280Q45.6 279.6 46 277Z\" class=\"cr1\"/><circle cx=\"236\" cy=\"160\" r=\"136\" class=\"tc\"/><g transform=\"translate(236 160) scale(0.410993 0.410993)\"><circle cx=\"0\" cy=\"0\" r=\"50\" class=\"az1\"/><path d=\"M-34 -24q12 -16 26 -12q10 4 2 14t-10 12t-2 14t-14 -4t-2 -24zM4 2q18 -10 30 0t-2 24t-18 14t-4 -20t-6 -18zM-2 -42q14 -8 24 0q-8 8 -24 0z\" class=\"ve1\"/><path d=\"M20 -46A50 50 0 0 1 -20 46A62 62 0 0 0 20 -46Z\" class=\"ns\"/></g><circle cx=\"236\" cy=\"160\" r=\"21.8\" class=\"lc\"/><path d=\"M257.8 160A78.9 54.5 0 0 0 100 160\" class=\"q4\"/><g transform=\"translate(257.84 160) rotate(-90.00)\"><path d=\"M0 -5.0H46.2V-13.5L67.2 0L46.2 13.5V5.0H0Z\" class=\"fz3\"/><path d=\"M0 0H67.2L46.2 13.5V5.0H0Z\" class=\"fz3s\"/></g><g transform=\"translate(100 160) rotate(90.00)\"><path d=\"M0 -5.0H19.8V-13.5L40.8 0L19.8 13.5V5.0H0Z\" class=\"fz3\"/><path d=\"M0 0H40.8L19.8 13.5V5.0H0Z\" class=\"fz3s\"/></g><rect x=\"193\" y=\"53.85\" width=\"122\" height=\"26.35\" rx=\"8.5\" class=\"tg fz3\"/><text x=\"254\" y=\"74.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">+2,40 km/s</text><rect x=\"120\" y=\"205.85\" width=\"122\" height=\"26.35\" rx=\"8.5\" class=\"tg fz3\"/><text x=\"181\" y=\"226.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">+1,46 km/s</text></svg></div>",
+     "leg": "Órbitas em escala. O primeiro impulso troca o círculo baixo por meia elipse. Lá no alto, o segundo ajusta a velocidade à da órbita geoestacionária.",
+     "dica": [
+      "Curiosidade",
+      "O Sol puxa a Terra com força cerca de 180 vezes a da Lua, mas faz maré menor. A maré depende de \\(M/d^3\\), e não de \\(M/d^2\\): a distância pesa mais."
+     ],
+     "ch": [
+      "Por que a maioria dos litorais tem duas marés altas por dia?",
+      [
+       [
+        "A Lua dá duas voltas na Terra por dia",
+        0,
+        "A Lua leva cerca de 27 dias para dar uma volta. Quem gira depressa é a Terra."
+       ],
+       [
+        "Uma maré é da Lua e a outra é do Sol",
+        0,
+        "Cada um deles, sozinho, já faria dois bojos. O Sol só reforça ou enfraquece os da Lua."
+       ],
+       [
+        "A Terra gira e passa pelos dois bojos de água",
+        1,
+        "Isso: há um bojo do lado da Lua e outro do lado oposto."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Um planeta tem o triplo da massa da Terra e o dobro do raio. Qual é a aceleração da gravidade na superfície dele? Use \\(9{,}8\\,\\mathrm{m/s^2}\\) para a Terra.",
+     "p": [
+      [
+       "Escreva \\(g\\) e veja o que muda.",
+       "\\(g=GM/R^2\\)"
+      ],
+      [
+       "A massa multiplica por 3. O raio dobrado, ao quadrado, divide por 4.",
+       "\\(g=\\frac{3}{2^2}\\cdot 9{,}8\\)"
+      ],
+      [
+       "Calcule.",
+       "\\(g=0{,}75\\cdot 9{,}8=7{,}35\\,\\mathrm{m/s^2}\\)"
+      ]
+     ],
+     "c": "Mais massa e, mesmo assim, gravidade menor: o chão está mais longe do centro. Saturno é assim: tem 95 massas da Terra e gravidade parecida com a nossa."
+    },
+    {
+     "nv": "Médio",
+     "q": "Io, uma lua de Júpiter, tem órbita quase circular de raio \\(4{,}22\\times 10^{8}\\,\\mathrm{m}\\) e período de \\(1{,}77\\) dia. Ache a massa de Júpiter. Use \\(G=6{,}67\\times 10^{-11}\\,\\mathrm{N\\cdot m^2/kg^2}\\).",
+     "p": [
+      [
+       "Passe o período para segundos.",
+       "\\(T=1{,}77\\cdot 86\\,400\\approx 1{,}53\\times 10^{5}\\,\\mathrm{s}\\)"
+      ],
+      [
+       "Isole a massa central na terceira lei.",
+       "\\(M=\\frac{4\\pi^2r^3}{GT^2}\\)"
+      ],
+      [
+       "Calcule o numerador.",
+       "\\(4\\pi^2\\cdot(4{,}22\\times 10^{8})^3\\approx 2{,}97\\times 10^{27}\\)"
+      ],
+      [
+       "Calcule o denominador.",
+       "\\(6{,}67\\times 10^{-11}\\cdot(1{,}53\\times 10^{5})^2\\approx 1{,}56\\)"
+      ],
+      [
+       "Divida.",
+       "\\(M\\approx 1{,}9\\times 10^{27}\\,\\mathrm{kg}\\)"
+      ]
+     ],
+     "c": "Dá cerca de 318 vezes a massa da Terra, o valor aceito para Júpiter. A massa de Io nem entrou na conta."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Uma pedra é lançada na vertical da superfície da Lua \\((R=1737\\,\\mathrm{km})\\) com metade da velocidade de escape. Até que altura ela sobe? Compare com o resultado de \\(v^2/(2g)\\), que supõe gravidade constante.",
+     "p": [
+      [
+       "Metade da velocidade de escape quer dizer um quarto da energia cinética de escape.",
+       "\\(\\tfrac12mv^2=\\tfrac14\\cdot\\frac{GMm}{R}\\)"
+      ],
+      [
+       "Some a energia potencial na superfície.",
+       "\\(E=\\frac{GMm}{4R}-\\frac{GMm}{R}=-\\frac{3GMm}{4R}\\)"
+      ],
+      [
+       "No ponto mais alto, a pedra para e só resta a potencial.",
+       "\\(-\\frac{GMm}{r}=-\\frac{3GMm}{4R}\\)"
+      ],
+      [
+       "Isole \\(r\\) e desconte o raio.",
+       "\\(r=\\tfrac43R\\), logo \\(h=\\tfrac13R=579\\,\\mathrm{km}\\)"
+      ],
+      [
+       "Com \\(g=GM/R^2\\) constante, a mesma velocidade daria outra altura.",
+       "\\(h=v^2/(2g)=\\tfrac14R\\approx 434\\,\\mathrm{km}\\)"
+      ]
+     ],
+     "c": "A altura real é maior, porque a gravidade enfraquece na subida. A fórmula de gravidade constante só serve quando \\(h\\) é bem menor que \\(R\\)."
+    }
+   ]
+  },
+  "Cinemática vetorial e movimento relativo": {
+   "metas": [
+    "Derivar a posição para obter velocidade e aceleração, componente por componente.",
+    "Separar a aceleração em parte tangencial e parte normal.",
+    "Resolver lançamentos tratando a horizontal e a vertical como dois problemas.",
+    "Somar velocidades de referenciais diferentes sem trocar os índices."
+   ],
+   "antes": [
+    "Derivadas e integrais de polinômios",
+    "Componentes de vetores, seno e cosseno",
+    "Movimento com aceleração constante"
+   ],
+   "metodo": [
+    "Escolha a origem, os eixos e quem observa. Escreva tudo em componentes desde o começo.",
+    "Tem \\(\\vec r(t)\\)? Derive para achar \\(\\vec v\\) e \\(\\vec a\\). Tem \\(\\vec a(t)\\)? Integre e use as condições iniciais.",
+    "Num lançamento, faça uma equação para \\(x\\) e outra para \\(y\\). O tempo é o mesmo nas duas.",
+    "Numa curva, projete a aceleração sobre a velocidade: \\(a_t=\\vec a\\cdot\\vec v/|\\vec v|\\). O que sobra é a parte normal.",
+    "Com dois observadores, escreva \\(\\vec v_{PA}=\\vec v_{PB}+\\vec v_{BA}\\) e desenhe o triângulo antes da conta.",
+    "Confira as unidades e teste um instante fácil, como \\(t=0\\)."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Duas bolas em quatro instantes: uma cai na vertical, a outra sai de lado, e as duas estão sempre na mesma altura\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"285\" width=\"440\" height=\"45\" rx=\"0\" class=\"s2\"/><ellipse cx=\"58\" cy=\"288\" rx=\"42\" ry=\"5\" class=\"so\"/><rect x=\"28\" y=\"55.5\" width=\"52\" height=\"229.5\" rx=\"0\" class=\"wo2\"/><rect x=\"62\" y=\"55.5\" width=\"18\" height=\"229.5\" rx=\"0\" class=\"wo3\"/><rect x=\"18\" y=\"55.5\" width=\"76\" height=\"12\" rx=\"3\" class=\"wo1\"/><rect x=\"18\" y=\"62.5\" width=\"76\" height=\"5\" rx=\"2\" class=\"wo2\"/><path d=\"M133.5 69.5H218.5\" class=\"tj\"/><path d=\"M133.5 146.0H294.5\" class=\"tj\"/><path d=\"M133.5 273.5H370.5\" class=\"tj\"/><ellipse cx=\"116\" cy=\"288\" rx=\"14\" ry=\"3.5\" class=\"so\"/><ellipse cx=\"388\" cy=\"288\" rx=\"14\" ry=\"3.5\" class=\"so\"/><g transform=\"translate(116 44) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"11.5\" class=\"vm1\"/><path d=\"M3.4 -11.0A11.5 11.5 0 0 1 -3.4 11.0A15.0 15.0 0 0 0 3.4 -11.0Z\" class=\"vm2\"/><ellipse cx=\"-4.6\" cy=\"-5.175\" rx=\"2.76\" ry=\"1.725\" class=\"lz\" transform=\"rotate(-35 -4.6 -5.175)\"/></g><g transform=\"translate(160 44) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"11.5\" class=\"go1\"/><path d=\"M3.4 -11.0A11.5 11.5 0 0 1 -3.4 11.0A15.0 15.0 0 0 0 3.4 -11.0Z\" class=\"go2\"/><ellipse cx=\"-4.6\" cy=\"-5.175\" rx=\"2.76\" ry=\"1.725\" class=\"lz\" transform=\"rotate(-35 -4.6 -5.175)\"/></g><g transform=\"translate(116 69.5) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"11.5\" class=\"vm1\"/><path d=\"M3.4 -11.0A11.5 11.5 0 0 1 -3.4 11.0A15.0 15.0 0 0 0 3.4 -11.0Z\" class=\"vm2\"/><ellipse cx=\"-4.6\" cy=\"-5.175\" rx=\"2.76\" ry=\"1.725\" class=\"lz\" transform=\"rotate(-35 -4.6 -5.175)\"/></g><g transform=\"translate(236 69.5) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"11.5\" class=\"go1\"/><path d=\"M3.4 -11.0A11.5 11.5 0 0 1 -3.4 11.0A15.0 15.0 0 0 0 3.4 -11.0Z\" class=\"go2\"/><ellipse cx=\"-4.6\" cy=\"-5.175\" rx=\"2.76\" ry=\"1.725\" class=\"lz\" transform=\"rotate(-35 -4.6 -5.175)\"/></g><g transform=\"translate(116 146) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"11.5\" class=\"vm1\"/><path d=\"M3.4 -11.0A11.5 11.5 0 0 1 -3.4 11.0A15.0 15.0 0 0 0 3.4 -11.0Z\" class=\"vm2\"/><ellipse cx=\"-4.6\" cy=\"-5.175\" rx=\"2.76\" ry=\"1.725\" class=\"lz\" transform=\"rotate(-35 -4.6 -5.175)\"/></g><g transform=\"translate(312 146) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"11.5\" class=\"go1\"/><path d=\"M3.4 -11.0A11.5 11.5 0 0 1 -3.4 11.0A15.0 15.0 0 0 0 3.4 -11.0Z\" class=\"go2\"/><ellipse cx=\"-4.6\" cy=\"-5.175\" rx=\"2.76\" ry=\"1.725\" class=\"lz\" transform=\"rotate(-35 -4.6 -5.175)\"/></g><g transform=\"translate(116 273.5) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"11.5\" class=\"vm1\"/><path d=\"M3.4 -11.0A11.5 11.5 0 0 1 -3.4 11.0A15.0 15.0 0 0 0 3.4 -11.0Z\" class=\"vm2\"/><ellipse cx=\"-4.6\" cy=\"-5.175\" rx=\"2.76\" ry=\"1.725\" class=\"lz\" transform=\"rotate(-35 -4.6 -5.175)\"/></g><g transform=\"translate(388 273.5) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"11.5\" class=\"go1\"/><path d=\"M3.4 -11.0A11.5 11.5 0 0 1 -3.4 11.0A15.0 15.0 0 0 0 3.4 -11.0Z\" class=\"go2\"/><ellipse cx=\"-4.6\" cy=\"-5.175\" rx=\"2.76\" ry=\"1.725\" class=\"lz\" transform=\"rotate(-35 -4.6 -5.175)\"/></g><rect x=\"80.5\" y=\"295.85\" width=\"71\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"116\" y=\"316.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">solta</text><rect x=\"334.3\" y=\"295.85\" width=\"91.4\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"380\" y=\"316.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">lançada</text></svg></div>",
+     "leg": "As duas bolas saem juntas. A dourada também anda para o lado, mas em cada instante elas estão na mesma altura: a horizontal não interfere na vertical.",
+     "dica": [
+      "Macete",
+      "Integrou a aceleração? A constante que aparece é a velocidade inicial. Integrou de novo? É a posição inicial. Anote as duas antes de pôr números."
+     ],
+     "ch": [
+      "A posição é \\(\\vec r=4t\\,\\hat{\\imath}+t^2\\,\\hat{\\jmath}\\), em metros e segundos. Qual é a aceleração, em \\(\\mathrm{m/s^2}\\)?",
+      [
+       [
+        "\\(4\\,\\hat{\\imath}+2\\,\\hat{\\jmath}\\)",
+        0,
+        "O 4 é a velocidade horizontal. Ela é constante, então sua derivada é zero."
+       ],
+       [
+        "\\(2\\,\\hat{\\jmath}\\)",
+        1,
+        "Isso: \\(4t\\) derivado duas vezes dá 0, e \\(t^2\\) dá 2."
+       ],
+       [
+        "Zero",
+        0,
+        "Só a horizontal tem velocidade constante. A vertical, \\(2t\\), cresce com o tempo."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Carro visto de cima numa curva, com aceleração tangencial de 3, normal de 4 e total de 5 metros por segundo ao quadrado\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"s1\"/><circle cx=\"150\" cy=\"300\" r=\"238\" class=\"cr1\"/><circle cx=\"150\" cy=\"300\" r=\"234\" class=\"ni3\"/><circle cx=\"150\" cy=\"300\" r=\"158\" class=\"cr1\"/><circle cx=\"150\" cy=\"300\" r=\"154\" class=\"s1\"/><path d=\"M346.0 300.0A196 196 0 0 0 -46.0 300.0\" class=\"tc\"/><g transform=\"translate(270.7 145.5) rotate(-142.0) scale(1)\"><path d=\"M-44 -17q0 -7 8 -7h66q18 4 18 24t-18 24h-66q-8 0 -8 -7z\" class=\"so\"/><rect x=\"-39\" y=\"-24\" width=\"18\" height=\"7\" rx=\"2\" class=\"ni1\"/><rect x=\"-39\" y=\"17\" width=\"18\" height=\"7\" rx=\"2\" class=\"ni1\"/><rect x=\"17\" y=\"-24\" width=\"18\" height=\"7\" rx=\"2\" class=\"ni1\"/><rect x=\"17\" y=\"17\" width=\"18\" height=\"7\" rx=\"2\" class=\"ni1\"/><path d=\"M-46 -15q0 -7 8 -7h66q18 4 18 22t-18 22h-66q-8 0 -8 -7z\" class=\"vm1\"/><path d=\"M-46 4h92q-2 15 -18 18h-66q-8 0 -8 -7z\" class=\"vm2\"/><path d=\"M14 -16q9 16 0 32l-12 -4q4 -12 0 -24z\" class=\"ni3\"/><path d=\"M-32 -15q-5 15 0 30l10 -4q-3 -11 0 -22z\" class=\"ni3\"/><rect x=\"-21\" y=\"-12\" width=\"22\" height=\"24\" rx=\"4\" class=\"vm1\"/><rect x=\"40\" y=\"-16\" width=\"5\" height=\"8\" rx=\"2\" class=\"go1\"/><rect x=\"40\" y=\"8\" width=\"5\" height=\"8\" rx=\"2\" class=\"go1\"/></g><path d=\"M199.7 90.1L125.9 184.7L196.8 240.1\" class=\"tj\"/><g transform=\"translate(270.67 145.55) rotate(164.87)\"><path d=\"M0 -4.5H131.1V-12.15L150.0 0L131.1 12.15V4.5H0Z\" class=\"fz2\"/><path d=\"M0 0H150.0L131.1 12.15V4.5H0Z\" class=\"fz2s\"/></g><g transform=\"translate(270.67 145.55) rotate(-142.00)\"><path d=\"M0 -5.0H69.0V-13.5L90.0 0L69.0 13.5V5.0H0Z\" class=\"fz4\"/><path d=\"M0 0H90.0L69.0 13.5V5.0H0Z\" class=\"fz4s\"/></g><g transform=\"translate(270.67 145.55) rotate(128.00)\"><path d=\"M0 -5.0H99.0V-13.5L120.0 0L99.0 13.5V5.0H0Z\" class=\"fz1\"/><path d=\"M0 0H120.0L99.0 13.5V5.0H0Z\" class=\"fz1s\"/></g><circle cx=\"270.67\" cy=\"145.55\" r=\"6\" class=\"cr0\"/><circle cx=\"150\" cy=\"300\" r=\"5\" class=\"ni2\"/><rect x=\"175.349\" y=\"29.0404\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"217.749\" y=\"50.4604\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">3 m/s²</text><rect x=\"202.39\" y=\"239.011\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"244.79\" y=\"260.431\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">4 m/s²</text><rect x=\"49.4693\" y=\"189.602\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"91.8693\" y=\"211.022\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">5 m/s²</text></svg></div>",
+     "leg": "Carro acelerando numa curva, visto de cima. A parte de 3 m/s² aumenta a rapidez, a de 4 m/s² vira o carro, e as duas somadas como vetores dão 5 m/s².",
+     "dica": [
+      "Atenção",
+      "\\(d|\\vec v|/dt\\) e \\(|d\\vec v/dt|\\) são coisas diferentes. A primeira é só a parte tangencial. A segunda é o tamanho da aceleração inteira."
+     ],
+     "ch": [
+      "Um carro freia enquanto faz uma curva. Para onde aponta a aceleração?",
+      [
+       [
+        "Direto para o centro da curva",
+        0,
+        "Seria assim com rapidez constante. Ao frear, existe também a parte tangencial."
+       ],
+       [
+        "Só para trás, contra a velocidade",
+        0,
+        "Isso vale em linha reta. Na curva, a direção muda e surge a parte normal."
+       ],
+       [
+        "Para dentro da curva e para trás",
+        1,
+        "Isso: a normal aponta para o centro, e a tangencial, contra a velocidade."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Bola chutada em arco: a velocidade horizontal é igual nos três instantes, e a vertical aponta para cima, some no topo e aponta para baixo\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"255\" width=\"440\" height=\"55\" rx=\"0\" class=\"s2\"/><path d=\"M36.0 238.0L42.0 230.1L48.0 222.5L54.0 215.2L60.0 208.1L66.0 201.3L72.0 194.8L78.0 188.5L84.0 182.5L90.0 176.8L96.0 171.3L102.0 166.1L108.0 161.2L114.0 156.5L120.0 152.1L126.0 148.0L132.0 144.1L138.0 140.5L144.0 137.2L150.0 134.1L156.0 131.3L162.0 128.8L168.0 126.5L174.0 124.5L180.0 122.8L186.0 121.3L192.0 120.1L198.0 119.2L204.0 118.5L210.0 118.1L216.0 118.0L222.0 118.1L228.0 118.5L234.0 119.2L240.0 120.1L246.0 121.3L252.0 122.8L258.0 124.5L264.0 126.5L270.0 128.8L276.0 131.3L282.0 134.1L288.0 137.2L294.0 140.5L300.0 144.1L306.0 148.0L312.0 152.1L318.0 156.5L324.0 161.2L330.0 166.1L336.0 171.3L342.0 176.8L348.0 182.5L354.0 188.5L360.0 194.8L366.0 201.3L372.0 208.1L378.0 215.2L384.0 222.5L390.0 230.1L396.0 238.0\" class=\"tj\"/><g transform=\"translate(81 185.5) rotate(0.00)\"><path d=\"M0 -5.0H31.8V-13.5L52.8 0L31.8 13.5V5.0H0Z\" class=\"fz1\"/><path d=\"M0 0H52.8L31.8 13.5V5.0H0Z\" class=\"fz1s\"/></g><g transform=\"translate(81 185.5) rotate(-90.00)\"><path d=\"M0 -5.0H31.8V-13.5L52.8 0L31.8 13.5V5.0H0Z\" class=\"fz3\"/><path d=\"M0 0H52.8L31.8 13.5V5.0H0Z\" class=\"fz3s\"/></g><g transform=\"translate(81 185.5) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"15\" class=\"cr0\"/><path d=\"M4.5 -14.3A15 15 0 0 1 -4.5 14.3A19.5 19.5 0 0 0 4.5 -14.3Z\" class=\"cr2\"/><path d=\"M0.0 -6.3L6.0 -1.9L3.7 5.1L-3.7 5.1L-6.0 -1.9Z\" class=\"ni2\"/><path d=\"M-4.3 -13.9L-1.8 -11.0L1.8 -11.0L4.3 -13.9Z\" class=\"ni2\"/><path d=\"M11.9 -8.4L9.9 -5.1L11.0 -1.7L14.5 -0.2Z\" class=\"ni2\"/><path d=\"M11.6 8.7L7.9 7.8L5.0 9.9L4.7 13.8Z\" class=\"ni2\"/><path d=\"M-4.7 13.8L-5.0 9.9L-7.9 7.8L-11.6 8.7Z\" class=\"ni2\"/><path d=\"M-14.5 -0.2L-11.0 -1.7L-9.9 -5.1L-11.9 -8.4Z\" class=\"ni2\"/></g><g transform=\"translate(216 118) rotate(0.00)\"><path d=\"M0 -5.0H31.8V-13.5L52.8 0L31.8 13.5V5.0H0Z\" class=\"fz1\"/><path d=\"M0 0H52.8L31.8 13.5V5.0H0Z\" class=\"fz1s\"/></g><g transform=\"translate(216 118) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"15\" class=\"cr0\"/><path d=\"M4.5 -14.3A15 15 0 0 1 -4.5 14.3A19.5 19.5 0 0 0 4.5 -14.3Z\" class=\"cr2\"/><path d=\"M0.0 -6.3L6.0 -1.9L3.7 5.1L-3.7 5.1L-6.0 -1.9Z\" class=\"ni2\"/><path d=\"M-4.3 -13.9L-1.8 -11.0L1.8 -11.0L4.3 -13.9Z\" class=\"ni2\"/><path d=\"M11.9 -8.4L9.9 -5.1L11.0 -1.7L14.5 -0.2Z\" class=\"ni2\"/><path d=\"M11.6 8.7L7.9 7.8L5.0 9.9L4.7 13.8Z\" class=\"ni2\"/><path d=\"M-4.7 13.8L-5.0 9.9L-7.9 7.8L-11.6 8.7Z\" class=\"ni2\"/><path d=\"M-14.5 -0.2L-11.0 -1.7L-9.9 -5.1L-11.9 -8.4Z\" class=\"ni2\"/></g><g transform=\"translate(351 185.5) rotate(0.00)\"><path d=\"M0 -5.0H31.8V-13.5L52.8 0L31.8 13.5V5.0H0Z\" class=\"fz1\"/><path d=\"M0 0H52.8L31.8 13.5V5.0H0Z\" class=\"fz1s\"/></g><g transform=\"translate(351 185.5) rotate(90.00)\"><path d=\"M0 -5.0H31.8V-13.5L52.8 0L31.8 13.5V5.0H0Z\" class=\"fz3\"/><path d=\"M0 0H52.8L31.8 13.5V5.0H0Z\" class=\"fz3s\"/></g><g transform=\"translate(351 185.5) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"15\" class=\"cr0\"/><path d=\"M4.5 -14.3A15 15 0 0 1 -4.5 14.3A19.5 19.5 0 0 0 4.5 -14.3Z\" class=\"cr2\"/><path d=\"M0.0 -6.3L6.0 -1.9L3.7 5.1L-3.7 5.1L-6.0 -1.9Z\" class=\"ni2\"/><path d=\"M-4.3 -13.9L-1.8 -11.0L1.8 -11.0L4.3 -13.9Z\" class=\"ni2\"/><path d=\"M11.9 -8.4L9.9 -5.1L11.0 -1.7L14.5 -0.2Z\" class=\"ni2\"/><path d=\"M11.6 8.7L7.9 7.8L5.0 9.9L4.7 13.8Z\" class=\"ni2\"/><path d=\"M-4.7 13.8L-5.0 9.9L-7.9 7.8L-11.6 8.7Z\" class=\"ni2\"/><path d=\"M-14.5 -0.2L-11.0 -1.7L-9.9 -5.1L-11.9 -8.4Z\" class=\"ni2\"/></g><rect x=\"199.6\" y=\"66.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"242\" y=\"88.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">12 m/s</text></svg></div>",
+     "leg": "A seta roxa, horizontal, tem sempre o mesmo tamanho. A vermelha, vertical, encolhe na subida, some no topo e cresce para baixo na descida.",
+     "dica": [
+      "Na prova",
+      "O tempo de voo sai só da vertical. Resolva \\(y(t)\\) primeiro e leve o tempo para \\(x(t)\\). Começar pela horizontal quase sempre trava a conta."
+     ],
+     "ch": [
+      "Mesma rapidez de saída, chegada na mesma altura, sem ar. Qual par de ângulos dá o mesmo alcance?",
+      [
+       [
+        "\\(20^\\circ\\) e \\(70^\\circ\\)",
+        1,
+        "Isso: somam \\(90^\\circ\\), e \\(\\operatorname{sen}40^\\circ=\\operatorname{sen}140^\\circ\\)."
+       ],
+       [
+        "\\(30^\\circ\\) e \\(45^\\circ\\)",
+        0,
+        "\\(45^\\circ\\) dá o alcance máximo e não tem par. O ângulo que empata com \\(30^\\circ\\) é \\(60^\\circ\\)."
+       ],
+       [
+        "\\(40^\\circ\\) e \\(60^\\circ\\)",
+        0,
+        "Somam \\(100^\\circ\\). Para empatar, a soma precisa ser \\(90^\\circ\\)."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Drone visto de cima: 8 m/s para o norte no ar, vento de 6 m/s para leste e 10 m/s em diagonal em relação ao solo\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"320\" rx=\"0\" class=\"s1\"/><g transform=\"translate(140 86) rotate(0.00)\"><path d=\"M0 -5.5H108.9V-14.850000000000001L132.0 0L108.9 14.850000000000001V5.5H0Z\" class=\"fz3\"/><path d=\"M0 0H132.0L108.9 14.850000000000001V5.5H0Z\" class=\"fz3s\"/></g><g transform=\"translate(140 262) rotate(-53.13)\"><path d=\"M0 -5.5H196.9V-14.850000000000001L220.0 0L196.9 14.850000000000001V5.5H0Z\" class=\"fz2\"/><path d=\"M0 0H220.0L196.9 14.850000000000001V5.5H0Z\" class=\"fz2s\"/></g><g transform=\"translate(140 262) rotate(-90.00)\"><path d=\"M0 -5.5H152.9V-14.850000000000001L176.0 0L152.9 14.850000000000001V5.5H0Z\" class=\"fz1\"/><path d=\"M0 0H176.0L152.9 14.850000000000001V5.5H0Z\" class=\"fz1s\"/></g><g transform=\"translate(140 262) scale(0.78 0.78)\"><g transform=\"translate(0.0 0.0) rotate(45.0) scale(1)\"><rect x=\"0\" y=\"-4\" width=\"50\" height=\"8\" rx=\"3\" class=\"ni3\"/></g><g transform=\"translate(0.0 0.0) rotate(135.0) scale(1)\"><rect x=\"0\" y=\"-4\" width=\"50\" height=\"8\" rx=\"3\" class=\"ni3\"/></g><g transform=\"translate(0.0 0.0) rotate(225.0) scale(1)\"><rect x=\"0\" y=\"-4\" width=\"50\" height=\"8\" rx=\"3\" class=\"ni3\"/></g><g transform=\"translate(0.0 0.0) rotate(315.0) scale(1)\"><rect x=\"0\" y=\"-4\" width=\"50\" height=\"8\" rx=\"3\" class=\"ni3\"/></g><circle cx=\"32.5269\" cy=\"32.5269\" r=\"25\" class=\"vi\"/><circle cx=\"32.5269\" cy=\"32.5269\" r=\"25\" class=\"so\"/><g transform=\"translate(32.5 32.5) rotate(105.0) scale(1)\"><ellipse cx=\"0\" cy=\"0\" rx=\"23\" ry=\"3.4\" class=\"cr0\"/></g><circle cx=\"32.5269\" cy=\"32.5269\" r=\"5\" class=\"ni2\"/><circle cx=\"-32.5269\" cy=\"32.5269\" r=\"25\" class=\"vi\"/><circle cx=\"-32.5269\" cy=\"32.5269\" r=\"25\" class=\"so\"/><g transform=\"translate(-32.5 32.5) rotate(195.0) scale(1)\"><ellipse cx=\"0\" cy=\"0\" rx=\"23\" ry=\"3.4\" class=\"cr0\"/></g><circle cx=\"-32.5269\" cy=\"32.5269\" r=\"5\" class=\"ni2\"/><circle cx=\"-32.5269\" cy=\"-32.5269\" r=\"25\" class=\"vi\"/><circle cx=\"-32.5269\" cy=\"-32.5269\" r=\"25\" class=\"so\"/><g transform=\"translate(-32.5 -32.5) rotate(285.0) scale(1)\"><ellipse cx=\"0\" cy=\"0\" rx=\"23\" ry=\"3.4\" class=\"cr0\"/></g><circle cx=\"-32.5269\" cy=\"-32.5269\" r=\"5\" class=\"ni2\"/><circle cx=\"32.5269\" cy=\"-32.5269\" r=\"25\" class=\"vi\"/><circle cx=\"32.5269\" cy=\"-32.5269\" r=\"25\" class=\"so\"/><g transform=\"translate(32.5 -32.5) rotate(375.0) scale(1)\"><ellipse cx=\"0\" cy=\"0\" rx=\"23\" ry=\"3.4\" class=\"cr0\"/></g><circle cx=\"32.5269\" cy=\"-32.5269\" r=\"5\" class=\"ni2\"/><rect x=\"-19\" y=\"-27\" width=\"38\" height=\"54\" rx=\"13\" class=\"cr1\"/><path d=\"M4 -27h2q13 0 13 13v28q0 13 -13 13h-2z\" class=\"cr2\"/><rect x=\"-9\" y=\"-21\" width=\"18\" height=\"9\" rx=\"4\" class=\"ni2\"/><circle cx=\"0\" cy=\"8\" r=\"5\" class=\"vm1\"/></g><rect x=\"55.5\" y=\"131.95\" width=\"77\" height=\"29.45\" rx=\"9.5\" class=\"tg fz1\"/><text x=\"94\" y=\"154.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">8 m/s</text><rect x=\"136.6\" y=\"38.9\" width=\"138.8\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"206\" y=\"60.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">vento 6 m/s</text><rect x=\"217.8\" y=\"165.95\" width=\"88.4\" height=\"29.45\" rx=\"9.5\" class=\"tg fz2\"/><text x=\"262\" y=\"188.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">10 m/s</text></svg></div>",
+     "leg": "O drone aponta para o norte, a 8 m/s no ar, e o vento o leva para leste a 6 m/s. Visto do solo, ele segue em diagonal a 10 m/s.",
+     "dica": [
+      "Macete",
+      "Leia os índices como uma viagem: de P a B e de B a A dá de P a A. Se os índices de dentro não coincidem, inverta um par e troque o sinal."
+     ],
+     "ch": [
+      "O carro A vai a 25 m/s para leste, e o B, a 15 m/s para oeste. Qual é a velocidade de A em relação a B?",
+      [
+       [
+        "10 m/s para leste",
+        0,
+        "Faltou o sinal. Com leste positivo, B tem \\(-15\\), e a conta é \\(25-(-15)\\)."
+       ],
+       [
+        "40 m/s para leste",
+        1,
+        "Isso: \\(25-(-15)=40\\). Para B, A passa bem mais rápido."
+       ],
+       [
+        "40 m/s para oeste",
+        0,
+        "Essa é a velocidade de B vista por A. Trocar o observador inverte o sentido."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Um carrinho de controle remoto anda num pátio com \\(x=2t^2\\) e \\(y=3t\\), em metros e segundos. Ache a velocidade, a rapidez e a aceleração em \\(t=1\\,\\mathrm{s}\\).",
+     "p": [
+      [
+       "Derive cada coordenada para achar a velocidade.",
+       "\\(v_x=4t\\) e \\(v_y=3\\)"
+      ],
+      [
+       "Substitua \\(t=1\\,\\mathrm{s}\\).",
+       "\\(\\vec v=4\\,\\hat{\\imath}+3\\,\\hat{\\jmath}\\) (m/s)"
+      ],
+      [
+       "A rapidez é o módulo desse vetor.",
+       "\\(|\\vec v|=\\sqrt{4^2+3^2}=5\\,\\mathrm{m/s}\\)"
+      ],
+      [
+       "Derive a velocidade. A parte em \\(y\\) é constante e some.",
+       "\\(\\vec a=4\\,\\hat{\\imath}\\) (m/s²)"
+      ]
+     ],
+     "c": "Em \\(t=0\\), ele só anda em \\(y\\), a 3 m/s. Depois ganha velocidade em \\(x\\), e a trajetória se curva para esse lado, que é o da aceleração."
+    },
+    {
+     "nv": "Médio",
+     "q": "Uma bolinha rola numa bancada de \\(1{,}25\\,\\mathrm{m}\\) de altura e sai da borda na horizontal, a \\(3\\,\\mathrm{m/s}\\). A que distância da bancada ela toca o chão, e com que rapidez? Use \\(g=10\\,\\mathrm{m/s^2}\\) e despreze o ar.",
+     "p": [
+      [
+       "O tempo vem da vertical. A velocidade vertical inicial é zero.",
+       "\\(1{,}25=5t^2\\Rightarrow t=0{,}5\\,\\mathrm{s}\\)"
+      ],
+      [
+       "Na horizontal, a velocidade não muda.",
+       "\\(x=3\\cdot0{,}5=1{,}5\\,\\mathrm{m}\\)"
+      ],
+      [
+       "Ache a velocidade vertical ao tocar o chão.",
+       "\\(v_y=10\\cdot0{,}5=5\\,\\mathrm{m/s}\\)"
+      ],
+      [
+       "Junte as duas componentes.",
+       "\\(|\\vec v|=\\sqrt{3^2+5^2}=\\sqrt{34}\\approx5{,}8\\,\\mathrm{m/s}\\)"
+      ]
+     ],
+     "c": "Pela energia: \\(v^2=v_0^2+2gh=9+25=34\\). É o mesmo valor. A rapidez também ficou maior que cada componente, como deve ser."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Uma nadadora faz \\(1{,}3\\,\\mathrm{m/s}\\) em relação à água. O rio tem 90 m de largura e correnteza de \\(0{,}5\\,\\mathrm{m/s}\\). a) Para onde ela deve apontar para sair exatamente em frente, e quanto demora? b) Se quiser o menor tempo, quanto demora e onde chega?",
+     "p": [
+      [
+       "No item a, a parte da velocidade dela ao longo do rio cancela a correnteza.",
+       "\\(1{,}3\\operatorname{sen}\\theta=0{,}5\\Rightarrow\\theta\\approx22{,}6^\\circ\\) rio acima"
+      ],
+      [
+       "O que sobra atravessa o rio.",
+       "\\(\\sqrt{1{,}3^2-0{,}5^2}=1{,}2\\,\\mathrm{m/s}\\)"
+      ],
+      [
+       "Calcule o tempo da travessia reta.",
+       "\\(t=90/1{,}2=75\\,\\mathrm{s}\\)"
+      ],
+      [
+       "No item b, só a parte perpendicular à margem atravessa. Para ela ser máxima, aponte direto para a outra margem.",
+       "\\(t=90/1{,}3\\approx69{,}2\\,\\mathrm{s}\\)"
+      ],
+      [
+       "Enquanto isso, a correnteza a carrega.",
+       "\\(0{,}5\\cdot69{,}2\\approx34{,}6\\,\\mathrm{m}\\) rio abaixo"
+      ]
+     ],
+     "c": "Sem correnteza, os dois tempos seriam iguais. Se a correnteza passasse de \\(1{,}3\\,\\mathrm{m/s}\\), o seno passaria de 1: sair em frente seria impossível."
+    }
+   ]
+  },
+  "Dinâmica da partícula: forças, atrito e movimento circular": {
+   "metas": [
+    "Montar o diagrama de corpo livre e escrever uma equação por eixo.",
+    "Decidir entre atrito estático e cinético antes de calcular.",
+    "Explicar de onde vem a velocidade terminal.",
+    "Resolver curvas e corpos ligados por fios usando só forças reais."
+   ],
+   "antes": [
+    "Decomposição de vetores",
+    "Aceleração centrípeta, \\(v^2/r\\)",
+    "Integrais simples e logaritmo natural"
+   ],
+   "metodo": [
+    "Isole cada corpo e desenhe só as forças que têm autor: Terra, piso, fio, ar.",
+    "Escolha os eixos com um deles na direção da aceleração.",
+    "Em cada eixo, some as forças e iguale a \\(ma\\). A normal sai dessa conta.",
+    "Há atrito? Suponha o corpo parado e ache o atrito necessário. Passou de \\(\\mu_eN\\)? Então ele desliza, e vale \\(\\mu_cN\\).",
+    "Há vários corpos? Junte a condição do fio ideal: mesma aceleração em módulo e mesma tração.",
+    "Teste casos extremos: atrito zero, massas iguais, ângulo zero."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Trenó puxado por uma corda na neve e, ao lado, só o trenó com as quatro forças: puxão de 20 N, atrito de 8 N, peso e normal\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"330\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"214\" width=\"320\" height=\"116\" rx=\"0\" class=\"cr0\"/><ellipse cx=\"140\" cy=\"216\" rx=\"76\" ry=\"6\" class=\"so\"/><path d=\"M196 182H320\" class=\"ln\"/><g transform=\"translate(140 214) scale(1 1)\"><path d=\"M-70 -8H52q24 0 24 -24q0 -9 -9 -9v7q3 0 3 3q-1 15 -18 15H-70z\" class=\"ni2\"/><rect x=\"-54\" y=\"-28\" width=\"8\" height=\"22\" rx=\"0\" class=\"wo3\"/><rect x=\"-6\" y=\"-28\" width=\"8\" height=\"22\" rx=\"0\" class=\"wo3\"/><rect x=\"36\" y=\"-28\" width=\"8\" height=\"22\" rx=\"0\" class=\"wo3\"/><rect x=\"-68\" y=\"-38\" width=\"124\" height=\"12\" rx=\"4\" class=\"wo1\"/><rect x=\"-68\" y=\"-31\" width=\"124\" height=\"5\" rx=\"2\" class=\"wo2\"/><rect x=\"-46\" y=\"-94\" width=\"78\" height=\"56\" rx=\"4\" class=\"vm1\"/><rect x=\"10\" y=\"-94\" width=\"22\" height=\"56\" rx=\"4\" class=\"vm2\"/><rect x=\"-50\" y=\"-100\" width=\"86\" height=\"14\" rx=\"4\" class=\"vm1\"/><rect x=\"10\" y=\"-100\" width=\"26\" height=\"14\" rx=\"4\" class=\"vm3\"/><rect x=\"-15\" y=\"-100\" width=\"13\" height=\"62\" rx=\"0\" class=\"go1\"/><rect x=\"-9\" y=\"-100\" width=\"7\" height=\"62\" rx=\"0\" class=\"go2\"/></g></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 330\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"330\" rx=\"0\" class=\"s2\"/><g transform=\"translate(466 204) scale(1 1)\"><path d=\"M-70 -8H52q24 0 24 -24q0 -9 -9 -9v7q3 0 3 3q-1 15 -18 15H-70z\" class=\"ni2\"/><rect x=\"-54\" y=\"-28\" width=\"8\" height=\"22\" rx=\"0\" class=\"wo3\"/><rect x=\"-6\" y=\"-28\" width=\"8\" height=\"22\" rx=\"0\" class=\"wo3\"/><rect x=\"36\" y=\"-28\" width=\"8\" height=\"22\" rx=\"0\" class=\"wo3\"/><rect x=\"-68\" y=\"-38\" width=\"124\" height=\"12\" rx=\"4\" class=\"wo1\"/><rect x=\"-68\" y=\"-31\" width=\"124\" height=\"5\" rx=\"2\" class=\"wo2\"/><rect x=\"-46\" y=\"-94\" width=\"78\" height=\"56\" rx=\"4\" class=\"vm1\"/><rect x=\"10\" y=\"-94\" width=\"22\" height=\"56\" rx=\"4\" class=\"vm2\"/><rect x=\"-50\" y=\"-100\" width=\"86\" height=\"14\" rx=\"4\" class=\"vm1\"/><rect x=\"10\" y=\"-100\" width=\"26\" height=\"14\" rx=\"4\" class=\"vm3\"/><rect x=\"-15\" y=\"-100\" width=\"13\" height=\"62\" rx=\"0\" class=\"go1\"/><rect x=\"-9\" y=\"-100\" width=\"7\" height=\"62\" rx=\"0\" class=\"go2\"/></g><g transform=\"translate(461 102) rotate(-90.00)\"><path d=\"M0 -5.0H71.0V-13.5L92.0 0L71.0 13.5V5.0H0Z\" class=\"fz2\"/><path d=\"M0 0H92.0L71.0 13.5V5.0H0Z\" class=\"fz2s\"/></g><g transform=\"translate(461 204) rotate(90.00)\"><path d=\"M0 -5.0H71.0V-13.5L92.0 0L71.0 13.5V5.0H0Z\" class=\"fz2\"/><path d=\"M0 0H92.0L71.0 13.5V5.0H0Z\" class=\"fz2s\"/></g><g transform=\"translate(554 180) rotate(0.00)\"><path d=\"M0 -5.0H29.0V-13.5L50.0 0L29.0 13.5V5.0H0Z\" class=\"fz1\"/><path d=\"M0 0H50.0L29.0 13.5V5.0H0Z\" class=\"fz1s\"/></g><g transform=\"translate(396 194) rotate(180.00)\"><path d=\"M0 -5.0H7.6V-13.5L20.0 0L7.6 13.5V5.0H0Z\" class=\"fz3\"/><path d=\"M0 0H20.0L7.6 13.5V5.0H0Z\" class=\"fz3s\"/></g><rect x=\"546.4\" y=\"130.9\" width=\"63.2\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"578\" y=\"152.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">20 N</text><rect x=\"331.8\" y=\"148.9\" width=\"52.4\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"358\" y=\"170.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">8 N</text><rect x=\"468.3\" y=\"40.325\" width=\"79.4\" height=\"25.575\" rx=\"8.25\" class=\"tg \"/><text x=\"508\" y=\"59.96\" text-anchor=\"middle\" font-size=\"16.5\" class=\"b \">normal</text><rect x=\"472.2\" y=\"238.325\" width=\"59.6\" height=\"25.575\" rx=\"8.25\" class=\"tg \"/><text x=\"502\" y=\"257.96\" text-anchor=\"middle\" font-size=\"16.5\" class=\"b \">peso</text></svg></div>",
+     "leg": "À esquerda, a situação. À direita, só o trenó e as forças sobre ele. Peso e normal se cancelam, e sobram 20 − 8 = 12 N para a frente.",
+     "dica": [
+      "Atenção",
+      "Toda força tem autor. Se você não sabe dizer quem puxa ou empurra, ela não entra no desenho. Velocidade, embalo e \\(m\\vec a\\) não são forças."
+     ],
+     "ch": [
+      "A força depende só da posição, \\(F(x)\\). Que forma da aceleração leva direto a \\(v(x)\\), sem passar pelo tempo?",
+      [
+       [
+        "\\(a=v\\,\\dfrac{dv}{dx}\\)",
+        1,
+        "Isso: a equação fica só com \\(v\\) e \\(x\\) e pode ser integrada."
+       ],
+       [
+        "\\(a=\\dfrac{dv}{dt}\\)",
+        0,
+        "É verdadeira, mas põe \\(t\\) na equação, e a força não informa nada sobre \\(t\\)."
+       ],
+       [
+        "\\(a=\\dfrac{v^2}{r}\\)",
+        0,
+        "Essa é a parte centrípeta. Ela muda a direção da velocidade, não a rapidez."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" style=\"--fd:var(--s2)\" role=\"img\" aria-label=\"Sofá parado, com empurrão e atrito de 250 N, e sofá deslizando, com empurrão de 350 N e atrito de 200 N\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 290\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"290\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"212\" width=\"320\" height=\"78\" rx=\"0\" class=\"s2\"/><ellipse cx=\"160\" cy=\"215\" rx=\"84\" ry=\"6\" class=\"so\"/><g transform=\"translate(160 210) scale(1 1)\"><rect x=\"-64\" y=\"-8\" width=\"9\" height=\"10\" rx=\"0\" class=\"wo3\"/><rect x=\"55\" y=\"-8\" width=\"9\" height=\"10\" rx=\"0\" class=\"wo3\"/><rect x=\"-64\" y=\"-88\" width=\"128\" height=\"60\" rx=\"14\" class=\"vm2\"/><rect x=\"-56\" y=\"-82\" width=\"54\" height=\"50\" rx=\"9\" class=\"vm1\"/><rect x=\"2\" y=\"-82\" width=\"54\" height=\"50\" rx=\"9\" class=\"vm1\"/><rect x=\"-58\" y=\"-44\" width=\"116\" height=\"20\" rx=\"7\" class=\"vm1\"/><rect x=\"-58\" y=\"-28\" width=\"116\" height=\"22\" rx=\"4\" class=\"vm2\"/><rect x=\"-78\" y=\"-62\" width=\"24\" height=\"56\" rx=\"10\" class=\"vm1\"/><rect x=\"54\" y=\"-62\" width=\"24\" height=\"56\" rx=\"10\" class=\"vm2\"/><rect x=\"54\" y=\"-62\" width=\"18\" height=\"56\" rx=\"9\" class=\"vm1\"/></g><g transform=\"translate(240 166) rotate(0.00)\"><path d=\"M0 -6.5H22.7V-17.55L50.0 0L22.7 17.55V6.5H0Z\" class=\"fz1\"/><path d=\"M0 0H50.0L22.7 17.55V6.5H0Z\" class=\"fz1s\"/></g><g transform=\"translate(80 198) rotate(180.00)\"><path d=\"M0 -6.5H22.7V-17.55L50.0 0L22.7 17.55V6.5H0Z\" class=\"fz3\"/><path d=\"M0 0H50.0L22.7 17.55V6.5H0Z\" class=\"fz3s\"/></g><rect x=\"245\" y=\"117.375\" width=\"66\" height=\"27.125\" rx=\"8.75\" class=\"tg fz1\"/><text x=\"278\" y=\"138.2\" text-anchor=\"middle\" font-size=\"17.5\" class=\"b cl\">250 N</text><rect x=\"8\" y=\"149.375\" width=\"66\" height=\"27.125\" rx=\"8.75\" class=\"tg fz3\"/><text x=\"41\" y=\"170.2\" text-anchor=\"middle\" font-size=\"17.5\" class=\"b cl\">250 N</text><rect x=\"119.4\" y=\"17.85\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"160\" y=\"38.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">Parado</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 290\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"290\" rx=\"0\" class=\"s1\"/><rect x=\"320\" y=\"212\" width=\"320\" height=\"78\" rx=\"0\" class=\"s2\"/><ellipse cx=\"480\" cy=\"215\" rx=\"84\" ry=\"6\" class=\"so\"/><g transform=\"translate(480 210) scale(1 1)\"><rect x=\"-64\" y=\"-8\" width=\"9\" height=\"10\" rx=\"0\" class=\"wo3\"/><rect x=\"55\" y=\"-8\" width=\"9\" height=\"10\" rx=\"0\" class=\"wo3\"/><rect x=\"-64\" y=\"-88\" width=\"128\" height=\"60\" rx=\"14\" class=\"vm2\"/><rect x=\"-56\" y=\"-82\" width=\"54\" height=\"50\" rx=\"9\" class=\"vm1\"/><rect x=\"2\" y=\"-82\" width=\"54\" height=\"50\" rx=\"9\" class=\"vm1\"/><rect x=\"-58\" y=\"-44\" width=\"116\" height=\"20\" rx=\"7\" class=\"vm1\"/><rect x=\"-58\" y=\"-28\" width=\"116\" height=\"22\" rx=\"4\" class=\"vm2\"/><rect x=\"-78\" y=\"-62\" width=\"24\" height=\"56\" rx=\"10\" class=\"vm1\"/><rect x=\"54\" y=\"-62\" width=\"24\" height=\"56\" rx=\"10\" class=\"vm2\"/><rect x=\"54\" y=\"-62\" width=\"18\" height=\"56\" rx=\"9\" class=\"vm1\"/></g><g transform=\"translate(560 166) rotate(0.00)\"><path d=\"M0 -6.5H42.7V-17.55L70.0 0L42.7 17.55V6.5H0Z\" class=\"fz1\"/><path d=\"M0 0H70.0L42.7 17.55V6.5H0Z\" class=\"fz1s\"/></g><g transform=\"translate(400 198) rotate(180.00)\"><path d=\"M0 -6.5H15.2V-17.55L40.0 0L15.2 17.55V6.5H0Z\" class=\"fz3\"/><path d=\"M0 0H40.0L15.2 17.55V6.5H0Z\" class=\"fz3s\"/></g><rect x=\"565\" y=\"117.375\" width=\"66\" height=\"27.125\" rx=\"8.75\" class=\"tg fz1\"/><text x=\"598\" y=\"138.2\" text-anchor=\"middle\" font-size=\"17.5\" class=\"b cl\">350 N</text><rect x=\"328\" y=\"149.375\" width=\"66\" height=\"27.125\" rx=\"8.75\" class=\"tg fz3\"/><text x=\"361\" y=\"170.2\" text-anchor=\"middle\" font-size=\"17.5\" class=\"b cl\">200 N</text><rect x=\"419\" y=\"17.85\" width=\"122\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"480\" y=\"38.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">Deslizando</text></svg></div>",
+     "leg": "Normal de 500 N, \\(\\mu_e=0{,}6\\) e \\(\\mu_c=0{,}4\\). Parado, o atrito iguala o empurrão, até o limite de 300 N. Deslizando, ele fica em 200 N.",
+     "dica": [
+      "Curiosidade",
+      "Com arrasto proporcional a \\(v^2\\), a velocidade terminal cresce com a raiz da massa. Mesmo tamanho e forma, quatro vezes a massa: só o dobro da velocidade."
+     ],
+     "ch": [
+      "Um corpo solto no ar ainda não chegou à velocidade terminal. O que acontece com a aceleração enquanto ele ganha rapidez?",
+      [
+       [
+        "Continua igual a \\(g\\)",
+        0,
+        "Só no instante em que é solto, quando o arrasto ainda é zero."
+       ],
+       [
+        "Cresce até a velocidade terminal",
+        0,
+        "Quem cresce é a velocidade. O arrasto aumenta com ela, e a resultante encolhe."
+       ],
+       [
+        "Diminui e tende a zero",
+        1,
+        "Isso: o arrasto se aproxima do peso, e a resultante vai a zero."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Carro de cabeça para baixo no topo de um looping, com o peso e a normal apontando para o centro\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 340\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"340\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"292\" width=\"440\" height=\"48\" rx=\"0\" class=\"s2\"/><path d=\"M206 38L82 292h14L218 38zM222 38L344 292h14L234 38z\" class=\"s2\"/><circle cx=\"220\" cy=\"160\" r=\"131\" class=\"ro3\"/><circle cx=\"220\" cy=\"160\" r=\"125\" class=\"ro1\"/><circle cx=\"220\" cy=\"160\" r=\"121\" class=\"s1\"/><rect x=\"0\" y=\"282\" width=\"440\" height=\"10\" rx=\"0\" class=\"ro3\"/><rect x=\"0\" y=\"281\" width=\"440\" height=\"4\" rx=\"0\" class=\"ro1\"/><g transform=\"translate(220.0 42.4) rotate(180.0) scale(1)\"><g transform=\"translate(0 0) scale(0.62 0.62)\"><path d=\"M-92 -16v-18q0 -11 13 -14l25 -5 25 -28q6 -7 15 -7h45q11 0 18 9l19 25 20 5q12 3 12 15v18z\" class=\"vm1\"/><path d=\"M-92 -16v-12h192v12z\" class=\"vm2\"/><path d=\"M-1 -88h32q11 0 18 9l19 25 -4 2h-69z\" class=\"vm1\"/><path d=\"M-46 -53l19 -22q4 -5 10 -5h11v27z\" class=\"az1\"/><path d=\"M-46 -53l19 -22q4 -5 10 -5l-22 27z\" class=\"cr0\"/><path d=\"M2 -80h27q8 0 12 6l15 21h-54z\" class=\"az1\"/><path d=\"M2 -80h14l-14 20z\" class=\"cr0\"/><rect x=\"-90\" y=\"-38\" width=\"9\" height=\"7\" rx=\"3\" class=\"go1\"/><rect x=\"91\" y=\"-38\" width=\"9\" height=\"8\" rx=\"3\" class=\"vm3\"/><rect x=\"6\" y=\"-44\" width=\"14\" height=\"3.4\" rx=\"1.7\" class=\"vm3\"/><rect x=\"-94\" y=\"-20\" width=\"196\" height=\"6\" rx=\"3\" class=\"ni2\"/><circle cx=\"-52\" cy=\"-14\" r=\"18\" class=\"ni1\"/><circle cx=\"-52\" cy=\"-14\" r=\"10\" class=\"ci1\"/><path d=\"M-52 -24a10 10 0 0 1 0 20z\" class=\"ci2\"/><circle cx=\"-52\" cy=\"-14\" r=\"3.4\" class=\"ni2\"/><circle cx=\"58\" cy=\"-14\" r=\"18\" class=\"ni1\"/><circle cx=\"58\" cy=\"-14\" r=\"10\" class=\"ci1\"/><path d=\"M58 -24a10 10 0 0 1 0 20z\" class=\"ci2\"/><circle cx=\"58\" cy=\"-14\" r=\"3.4\" class=\"ni2\"/></g></g><circle cx=\"220\" cy=\"160\" r=\"5\" class=\"ni2\"/><g transform=\"translate(206 100.42) rotate(90.00)\"><path d=\"M0 -5.5H26.9V-14.850000000000001L50.0 0L26.9 14.850000000000001V5.5H0Z\" class=\"fz2\"/><path d=\"M0 0H50.0L26.9 14.850000000000001V5.5H0Z\" class=\"fz2s\"/></g><g transform=\"translate(234 100.42) rotate(90.00)\"><path d=\"M0 -5.5H13.7V-14.850000000000001L36.0 0L13.7 14.850000000000001V5.5H0Z\" class=\"fz1\"/><path d=\"M0 0H36.0L13.7 14.850000000000001V5.5H0Z\" class=\"fz1s\"/></g><rect x=\"125\" y=\"106.27\" width=\"62\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"156\" y=\"126.5\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">peso</text><rect x=\"253\" y=\"102.27\" width=\"74\" height=\"26.35\" rx=\"8.5\" class=\"tg fz1\"/><text x=\"290\" y=\"122.5\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">normal</text></svg></div>",
+     "leg": "No topo do looping, o peso e a normal dos trilhos apontam para o centro. A soma deles é a força centrípeta: não existe uma terceira seta.",
+     "dica": [
+      "Na prova",
+      "Perder contato quer dizer \\(N=0\\), e fio frouxo, \\(T=0\\). Escreva a equação radial no topo, ponha zero ali, e a rapidez mínima aparece: \\(v=\\sqrt{gr}\\)."
+     ],
+     "ch": [
+      "Um carro passa pelo ponto mais alto de uma lombada em arco de círculo. Como é a normal ali?",
+      [
+       [
+        "Igual ao peso",
+        0,
+        "Só se a aceleração vertical fosse zero. No arco, há aceleração para o centro, embaixo."
+       ],
+       [
+        "Menor que o peso",
+        1,
+        "Isso: \\(mg-N=mv^2/r\\), então \\(N\\) fica abaixo de \\(mg\\)."
+       ],
+       [
+        "Maior que o peso",
+        0,
+        "Isso acontece no fundo de uma depressão, onde o centro está acima do carro."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Dois baldes numa roldana: o fio puxa cada um com 24 N, e os pesos são 20 N e 30 N\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 350\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"350\" rx=\"0\" class=\"s1\"/><rect x=\"160\" y=\"0\" width=\"120\" height=\"14\" rx=\"0\" class=\"wo2\"/><rect x=\"160\" y=\"10\" width=\"120\" height=\"5\" rx=\"0\" class=\"wo3\"/><rect x=\"214\" y=\"14\" width=\"12\" height=\"56\" rx=\"0\" class=\"ci3\"/><path d=\"M170 166V70A50 50 0 0 1 270 70V186\" class=\"ln\"/><circle cx=\"220\" cy=\"70\" r=\"48\" class=\"wo2\"/><circle cx=\"220\" cy=\"70\" r=\"42\" class=\"wo1\"/><circle cx=\"220\" cy=\"70\" r=\"26\" class=\"wo2\"/><circle cx=\"220\" cy=\"70\" r=\"8\" class=\"ci1\"/><circle cx=\"220\" cy=\"70\" r=\"4\" class=\"ci3\"/><rect x=\"216\" y=\"14\" width=\"8\" height=\"50\" rx=\"0\" class=\"ci2\"/><path d=\"M144.0 194Q145.0 166 170 166T196.0 194\" class=\"ln\"/><path d=\"M141.0 192h58L192.04 238h-44.08z\" class=\"az1\"/><path d=\"M180.15 192H199.0L192.04 238H177.714z\" class=\"az2\"/><rect x=\"138\" y=\"189\" width=\"64\" height=\"8\" rx=\"3\" class=\"ci1\"/><rect x=\"180.15\" y=\"189\" width=\"21.85\" height=\"8\" rx=\"3\" class=\"ci2\"/><g transform=\"translate(170 166) rotate(-90.00)\"><path d=\"M0 -5.0H34.2V-13.5L55.2 0L34.2 13.5V5.0H0Z\" class=\"fz1\"/><path d=\"M0 0H55.2L34.2 13.5V5.0H0Z\" class=\"fz1s\"/></g><g transform=\"translate(170 238) rotate(90.00)\"><path d=\"M0 -5.0H25.0V-13.5L46.0 0L25.0 13.5V5.0H0Z\" class=\"fz2\"/><path d=\"M0 0H46.0L25.0 13.5V5.0H0Z\" class=\"fz2s\"/></g><rect x=\"90.4\" y=\"124.9\" width=\"63.2\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"122\" y=\"146.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">24 N</text><rect x=\"88.4\" y=\"243.9\" width=\"63.2\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"120\" y=\"265.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">20 N</text><path d=\"M239.0 214Q240.0 186 270 186T301.0 214\" class=\"ln\"/><path d=\"M236.0 212h68L295.84 266h-51.68z\" class=\"az1\"/><path d=\"M281.9 212H304.0L295.84 266H279.044z\" class=\"az2\"/><rect x=\"233\" y=\"209\" width=\"74\" height=\"8\" rx=\"3\" class=\"ci1\"/><rect x=\"281.9\" y=\"209\" width=\"25.1\" height=\"8\" rx=\"3\" class=\"ci2\"/><g transform=\"translate(270 186) rotate(-90.00)\"><path d=\"M0 -5.0H34.2V-13.5L55.2 0L34.2 13.5V5.0H0Z\" class=\"fz1\"/><path d=\"M0 0H55.2L34.2 13.5V5.0H0Z\" class=\"fz1s\"/></g><g transform=\"translate(270 266) rotate(90.00)\"><path d=\"M0 -5.0H48.0V-13.5L69.0 0L48.0 13.5V5.0H0Z\" class=\"fz2\"/><path d=\"M0 0H69.0L48.0 13.5V5.0H0Z\" class=\"fz2s\"/></g><rect x=\"286.4\" y=\"144.9\" width=\"63.2\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"318\" y=\"166.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">24 N</text><rect x=\"288.4\" y=\"283.4\" width=\"63.2\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"320\" y=\"304.82\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">30 N</text></svg></div>",
+     "leg": "Baldes de 2 kg e 3 kg, com \\(g=10\\,\\mathrm{m/s^2}\\). O fio puxa os dois com 24 N: mais que 20 N, um sobe; menos que 30 N, o outro desce acelerando.",
+     "dica": [
+      "Macete",
+      "Quer só a aceleração? Trate o conjunto como um corpo: força que move menos força que freia, dividida pela massa total. Para a tração, isole um dos blocos."
+     ],
+     "ch": [
+      "Numa máquina de Atwood ideal, as massas são iguais e os blocos já estão em movimento. O que acontece depois?",
+      [
+       [
+        "Param logo em seguida",
+        0,
+        "Para frear seria preciso resultante contrária. Aqui ela é zero em cada bloco."
+       ],
+       [
+        "Um deles passa a acelerar para baixo",
+        0,
+        "Com massas iguais, os pesos se compensam. Nenhum lado ganha."
+       ],
+       [
+        "Seguem com velocidade constante",
+        1,
+        "Isso: \\(a=0\\) não quer dizer parado, quer dizer velocidade que não muda."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Um armário de 40 kg está parado num piso plano, com \\(\\mu_e=0{,}5\\) e \\(\\mu_c=0{,}3\\). Qual é o atrito, e qual a aceleração, com um empurrão horizontal de 180 N? E de 220 N? Use \\(g=10\\,\\mathrm{m/s^2}\\).",
+     "p": [
+      [
+       "Na vertical não há aceleração, então a normal iguala o peso.",
+       "\\(N=40\\cdot10=400\\,\\mathrm{N}\\)"
+      ],
+      [
+       "Ache o limite do atrito estático.",
+       "\\(0{,}5\\cdot400=200\\,\\mathrm{N}\\)"
+      ],
+      [
+       "180 N não passa do limite: o armário fica parado.",
+       "\\(f=180\\,\\mathrm{N}\\) e \\(a=0\\)"
+      ],
+      [
+       "220 N passa. Ele desliza, e o atrito vira cinético.",
+       "\\(f=0{,}3\\cdot400=120\\,\\mathrm{N}\\)"
+      ],
+      [
+       "Aplique a segunda lei.",
+       "\\(a=\\dfrac{220-120}{40}=2{,}5\\,\\mathrm{m/s^2}\\)"
+      ]
+     ],
+     "c": "No primeiro caso, usar 200 N daria um armário parado que acelera contra o empurrão. O valor \\(\\mu_eN\\) é um teto, não o atrito de sempre."
+    },
+    {
+     "nv": "Médio",
+     "q": "Um carro de 900 kg passa a \\(10\\,\\mathrm{m/s}\\) pelo alto de uma lombada em arco de raio 40 m. Qual é a normal ali? A partir de que rapidez ele perderia o contato com a pista? Use \\(g=10\\,\\mathrm{m/s^2}\\).",
+     "p": [
+      [
+       "O centro do arco está embaixo. Tome o sentido para baixo como positivo.",
+       "\\(mg-N=\\dfrac{mv^2}{r}\\)"
+      ],
+      [
+       "Calcule a aceleração centrípeta.",
+       "\\(\\dfrac{10^2}{40}=2{,}5\\,\\mathrm{m/s^2}\\)"
+      ],
+      [
+       "Isole a normal.",
+       "\\(N=900\\,(10-2{,}5)=6750\\,\\mathrm{N}\\)"
+      ],
+      [
+       "Perder o contato é chegar a \\(N=0\\).",
+       "\\(v=\\sqrt{gr}=\\sqrt{10\\cdot40}=20\\,\\mathrm{m/s}\\)"
+      ]
+     ],
+     "c": "O peso é 9000 N, e a normal ficou menor, como se espera no alto. A massa sumiu da rapidez limite: moto e caminhão têm o mesmo valor."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Um barco de 500 kg desliga o motor a \\(8\\,\\mathrm{m/s}\\). A água o freia com força \\(F=-bv\\), com \\(b=50\\,\\mathrm{kg/s}\\). Em quanto tempo ele chega a \\(2\\,\\mathrm{m/s}\\)? Que distância percorre até aí, e quanto andaria ao todo?",
+     "p": [
+      [
+       "Escreva a segunda lei e separe as variáveis.",
+       "\\(m\\dfrac{dv}{dt}=-bv\\Rightarrow\\dfrac{dv}{v}=-\\dfrac{b}{m}\\,dt\\)"
+      ],
+      [
+       "Integre a partir de \\(v_0=8\\,\\mathrm{m/s}\\).",
+       "\\(v=8\\,e^{-t/\\tau}\\), com \\(\\tau=m/b=10\\,\\mathrm{s}\\)"
+      ],
+      [
+       "Iguale a 2 m/s e tire o logaritmo.",
+       "\\(t=10\\ln4\\approx13{,}9\\,\\mathrm{s}\\)"
+      ],
+      [
+       "Para a distância, troque o tempo pela posição: \\(a=v\\,dv/dx\\). O \\(v\\) cancela.",
+       "\\(m\\,\\dfrac{dv}{dx}=-b\\Rightarrow\\Delta x=\\tau\\,(v_0-v)\\)"
+      ],
+      [
+       "Calcule até 2 m/s.",
+       "\\(\\Delta x=10\\,(8-2)=60\\,\\mathrm{m}\\)"
+      ],
+      [
+       "Faça \\(v\\to0\\) para o total.",
+       "\\(\\Delta x=10\\cdot8=80\\,\\mathrm{m}\\)"
+      ]
+     ],
+     "c": "Em 13,9 s, sempre entre 2 e 8 m/s, a distância tem de ficar entre 28 m e 111 m: 60 m cabe. No modelo, a velocidade nunca zera, mas a distância é finita."
+    }
+   ]
+  },
+  "Trabalho e energia": {
+   "metas": [
+    "Calcular o trabalho de força constante e de força variável, pela área.",
+    "Achar a rapidez pelo teorema trabalho-energia, sem passar pelo tempo.",
+    "Ler uma curva de energia potencial: pontos de retorno e equilíbrios.",
+    "Fazer o balanço de energia com atrito e calcular potência."
+   ],
+   "antes": [
+    "Produto escalar",
+    "Integral como área sob o gráfico",
+    "Segunda lei de Newton"
+   ],
+   "metodo": [
+    "Defina o sistema e marque dois instantes: o começo e o fim.",
+    "Escolha onde a energia potencial gravitacional vale zero. O ponto mais baixo costuma ser prático.",
+    "Liste as energias em cada instante: cinética, gravitacional e elástica.",
+    "Some à energia inicial o trabalho das forças não conservativas. O do atrito cinético no piso é \\(-\\mu_cNd\\).",
+    "Iguale à energia final e isole a incógnita. Só depois ponha os números.",
+    "Pediram potência? Divida a energia pelo tempo ou use \\(P=\\vec F\\cdot\\vec v\\)."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Mola presa na parede e esticada 0,4 m; embaixo, o gráfico da força, que vai de 0 a 40 N, com a área de 8 J pintada\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 340\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"340\" rx=\"0\" class=\"s1\"/><rect x=\"24\" y=\"28\" width=\"16\" height=\"78\" rx=\"3\" class=\"wo2\"/><rect x=\"33\" y=\"28\" width=\"7\" height=\"78\" rx=\"3\" class=\"wo3\"/><path d=\"M40 67h10L56.6 52L69.8 82L83.0 52L96.1 82L109.3 52L122.5 82L135.7 52L148.9 82L162.0 52L175.2 82L188.4 52L201.6 82L214.8 52L228.0 82L241.1 52L254.3 82L267.5 52L280.7 82L293.9 52L307.0 82L320.2 52L333.4 82L340.0 67H350\" class=\"ln\"/><circle cx=\"360\" cy=\"67\" r=\"14\" class=\"vm2\"/><circle cx=\"360\" cy=\"67\" r=\"8\" class=\"s1\"/><rect x=\"72\" y=\"124\" width=\"344\" height=\"204\" rx=\"14\" class=\"cr0\"/><path d=\"M360 86V164\" class=\"tj\"/><path d=\"M170 292L360 164V292Z\" class=\"go1\"/><path d=\"M170 164H360\" class=\"tj\"/><path d=\"M160 292H398l-6 -4m6 4l-6 4M170 302V138l-4 6m4 -6l4 6\" class=\"ei\"/><path d=\"M170 292L360 164\" class=\"q1\"/><text x=\"160\" y=\"170\" text-anchor=\"end\" font-size=\"19\" class=\"b\">40 N</text><text x=\"360\" y=\"315\" text-anchor=\"middle\" font-size=\"19\" class=\"b\">0,4 m</text><text x=\"298\" y=\"266\" text-anchor=\"middle\" font-size=\"26\" class=\"b\">8 J</text></svg></div>",
+     "leg": "Esticar uma mola de 100 N/m até 0,4 m pede força cada vez maior, de 0 a 40 N. O trabalho é a área do triângulo: 8 J.",
+     "dica": [
+      "Atenção",
+      "Força grande não garante trabalho. Se ela é perpendicular ao caminho, como a tração num pêndulo, o trabalho é zero e a rapidez não muda por causa dela."
+     ],
+     "ch": [
+      "Um carro dobra a rapidez. Com a mesma força de freio, por quanto se multiplica a distância até parar?",
+      [
+       [
+        "2",
+        0,
+        "Seria assim se a energia crescesse com \\(v\\). Ela cresce com \\(v^2\\)."
+       ],
+       [
+        "4",
+        1,
+        "Isso: \\(Fd=\\frac12mv^2\\). Com \\(F\\) igual, \\(d\\) acompanha \\(v^2\\)."
+       ],
+       [
+        "8",
+        0,
+        "O fator 8 vem de \\(v^3\\), que aparece na potência contra o ar, não na frenagem."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Montanha com duas trilhas, uma curta e uma longa, entre os mesmos dois pontos, com desnível h\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"320\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"268\" width=\"440\" height=\"52\" rx=\"0\" class=\"s2\"/><path d=\"M10 268L232 48L432 268Z\" class=\"s3\"/><path d=\"M232 48L432 268H292L254 196L274 128Z\" class=\"s4\"/><path d=\"M86 258Q150 190 178 154T230 64\" class=\"q2\"/><path d=\"M86 258C200 268 330 262 330 236S190 226 190 200S292 186 288 160S214 140 216 116S250 92 230 64\" class=\"q4\"/><circle cx=\"86\" cy=\"258\" r=\"9\" class=\"cr0\"/><circle cx=\"86\" cy=\"258\" r=\"5\" class=\"ni2\"/><circle cx=\"230\" cy=\"64\" r=\"9\" class=\"cr0\"/><circle cx=\"230\" cy=\"64\" r=\"5\" class=\"ni2\"/><path d=\"M244 64H402\" class=\"tj\"/><path d=\"M410 258L410 64M416.0 258.0L404.0 258.0M416.0 64.0L404.0 64.0\" class=\"ln\"/><rect x=\"394\" y=\"142\" width=\"32\" height=\"31\" rx=\"10\" class=\"tg \"/><text x=\"410\" y=\"165.8\" text-anchor=\"middle\" font-size=\"20\" class=\"b \">h</text></svg></div>",
+     "leg": "As duas trilhas ligam os mesmos pontos. Na subida, o trabalho do peso é igual nas duas, \\(-mgh\\). O do atrito, não: ele depende do comprimento de cada trilha.",
+     "dica": [
+      "Macete",
+      "Não existe um zero obrigatório para a energia potencial. Mude o zero e todos os valores mudam juntos, mas a diferença fica igual. Por isso \\(U\\) pode ser negativa."
+     ],
+     "ch": [
+      "Um corpo dá uma volta completa e retorna ao ponto de partida. Que trabalho é zero com certeza?",
+      [
+       [
+        "O do atrito cinético",
+        0,
+        "Ele é negativo em cada trecho, então se acumula na volta inteira."
+       ],
+       [
+        "O de qualquer força",
+        0,
+        "Só o das conservativas. O atrito é um contraexemplo."
+       ],
+       [
+        "O de uma mola ideal",
+        1,
+        "Isso: a força elástica é conservativa, e no caminho fechado o trabalho dela se anula."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Pista com um vale e um morro: uma bola no fundo do vale, com a linha da energia E, e outra no topo do morro\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"s1\"/><path d=\"M-4.4 55.5L0.6 73.6L5.6 90.6L10.6 106.6L15.6 121.6L20.6 135.5L25.6 148.5L30.5 160.5L35.5 171.6L40.5 181.8L45.5 191.1L50.5 199.6L55.5 207.2L60.5 214.1L65.5 220.1L70.5 225.5L75.5 230.0L80.5 233.9L85.5 237.2L90.4 239.7L95.4 241.7L100.4 243.0L105.4 243.8L110.4 244.0L115.4 243.7L120.4 242.9L125.4 241.6L130.4 239.9L135.4 237.8L140.4 235.2L145.4 232.3L150.4 229.1L155.3 225.5L160.3 221.6L165.3 217.5L170.3 213.1L175.3 208.5L180.3 203.6L185.3 198.7L190.3 193.5L195.3 188.3L200.3 183.0L205.3 177.6L210.3 172.1L215.2 166.6L220.2 161.2L225.2 155.7L230.2 150.4L235.2 145.1L240.2 139.9L245.2 134.8L250.2 129.9L255.2 125.2L260.2 120.7L265.2 116.4L270.2 112.4L275.2 108.7L280.1 105.3L285.1 102.2L290.1 99.5L295.1 97.1L300.1 95.2L305.1 93.7L310.1 92.6L315.1 92.1L320.1 92.0L325.1 92.5L330.1 93.6L335.1 95.2L340.0 97.5L345.0 100.4L350.0 103.9L355.0 108.2L360.0 113.1L365.0 118.8L370.0 125.2L375.0 132.5L380.0 140.5L385.0 149.4L390.0 159.2L395.0 169.8L400.0 181.4L404.9 193.9L409.9 207.3L414.9 221.8L419.9 237.3L424.9 253.8L429.9 271.3L434.9 290.0L439.9 309.8L444.9 330.7V330H0Z\" class=\"s3\"/><path d=\"M-4.4 69.5L0.6 87.6L5.6 104.6L10.6 120.6L15.6 135.6L20.6 149.5L25.6 162.5L30.5 174.5L35.5 185.6L40.5 195.8L45.5 205.1L50.5 213.6L55.5 221.2L60.5 228.1L65.5 234.1L70.5 239.5L75.5 244.0L80.5 247.9L85.5 251.2L90.4 253.7L95.4 255.7L100.4 257.0L105.4 257.8L110.4 258.0L115.4 257.7L120.4 256.9L125.4 255.6L130.4 253.9L135.4 251.8L140.4 249.2L145.4 246.3L150.4 243.1L155.3 239.5L160.3 235.6L165.3 231.5L170.3 227.1L175.3 222.5L180.3 217.6L185.3 212.7L190.3 207.5L195.3 202.3L200.3 197.0L205.3 191.6L210.3 186.1L215.2 180.6L220.2 175.2L225.2 169.7L230.2 164.4L235.2 159.1L240.2 153.9L245.2 148.8L250.2 143.9L255.2 139.2L260.2 134.7L265.2 130.4L270.2 126.4L275.2 122.7L280.1 119.3L285.1 116.2L290.1 113.5L295.1 111.1L300.1 109.2L305.1 107.7L310.1 106.6L315.1 106.1L320.1 106.0L325.1 106.5L330.1 107.6L335.1 109.2L340.0 111.5L345.0 114.4L350.0 117.9L355.0 122.2L360.0 127.1L365.0 132.8L370.0 139.2L375.0 146.5L380.0 154.5L385.0 163.4L390.0 173.2L395.0 183.8L400.0 195.4L404.9 207.9L409.9 221.3L414.9 235.8L419.9 251.3L424.9 267.8L429.9 285.3L434.9 304.0L439.9 323.8L444.9 344.7V330H0Z\" class=\"s4\"/><path d=\"M24.3 145.2H235.1\" class=\"tj\"/><circle cx=\"24.2505\" cy=\"145.2\" r=\"6\" class=\"ni2\"/><circle cx=\"235.089\" cy=\"145.2\" r=\"6\" class=\"ni2\"/><g transform=\"translate(110 227) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"17\" class=\"go1\"/><path d=\"M5.1 -16.2A17 17 0 0 1 -5.1 16.2A22.1 22.1 0 0 0 5.1 -16.2Z\" class=\"go2\"/><ellipse cx=\"-6.8\" cy=\"-7.65\" rx=\"4.08\" ry=\"2.55\" class=\"lz\" transform=\"rotate(-35 -6.8 -7.65)\"/></g><g transform=\"translate(318 75) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"17\" class=\"vm1\"/><path d=\"M5.1 -16.2A17 17 0 0 1 -5.1 16.2A22.1 22.1 0 0 0 5.1 -16.2Z\" class=\"vm2\"/><ellipse cx=\"-6.8\" cy=\"-7.65\" rx=\"4.08\" ry=\"2.55\" class=\"lz\" transform=\"rotate(-35 -6.8 -7.65)\"/></g><rect x=\"98.3\" y=\"103.15\" width=\"31.4\" height=\"29.45\" rx=\"9.5\" class=\"tg fz2\"/><text x=\"114\" y=\"125.76\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">E</text><rect x=\"64.3\" y=\"263.85\" width=\"91.4\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"110\" y=\"284.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">estável</text><rect x=\"267.2\" y=\"129.85\" width=\"101.6\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"318\" y=\"150.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">instável</text></svg></div>",
+     "leg": "A pista é a curva \\(U(x)\\). Com energia \\(E\\), a bola do vale vai e volta entre os dois pontos marcados. A do topo cai com qualquer toque.",
+     "dica": [
+      "Macete",
+      "A força é menos a inclinação da curva. Onde \\(U\\) sobe para a direita, a força aponta para a esquerda. Quanto mais íngreme, mais intensa."
+     ],
+     "ch": [
+      "Se \\(U(x)=4x^2\\), em joules e metros, qual é a força em \\(x=-1\\,\\mathrm{m}\\)?",
+      [
+       [
+        "\\(+8\\,\\mathrm{N}\\)",
+        1,
+        "Isso: \\(F=-8x=8\\,\\mathrm{N}\\). Ela empurra de volta para a origem."
+       ],
+       [
+        "\\(-8\\,\\mathrm{N}\\)",
+        0,
+        "Esse é o valor de \\(dU/dx\\). Faltou o sinal de menos de \\(F=-dU/dx\\)."
+       ],
+       [
+        "\\(+4\\,\\mathrm{N}\\)",
+        0,
+        "4 é a energia nesse ponto, em joules. A força vem da derivada."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Carrinho que desce de um lado com 20 J, passa por uma faixa áspera onde perde 5 J e sobe do outro lado com 15 J\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"320\" rx=\"0\" class=\"s1\"/><path d=\"M0 80.6L4 80.1L8 80.1L12 80.6L16 81.8L20 83.5L24 85.7L28 88.5L32 91.8L36 95.6L40 99.9L44 104.6L48 109.8L52 115.4L56 121.3L60 127.5L64 134.0L68 140.8L72 147.8L76 154.9L80 162.1L84 169.5L88 176.8L92 184.2L96 191.5L100 198.7L104 205.8L108 212.6L112 219.3L116 225.7L120 231.7L124 237.5L128 242.8L132 247.8L136 252.3L140 256.3L144 259.9L148 262.9L152 265.5L156 267.4L160 268.9L164 269.7L168 270.0L172 270.0L176 270.0L180 270.0L184 270.0L188 270.0L192 270.0L196 270.0L200 270.0L204 270.0L208 270.0L212 270.0L216 270.0L220 270.0L224 270.0L228 270.0L232 270.0L236 270.0L240 270.0L244 270.0L248 270.0L252 270.0L256 270.0L260 270.0L264 270.0L268 270.0L272 270.0L276 269.7L280 268.9L284 267.4L288 265.5L292 262.9L296 259.9L300 256.3L304 252.3L308 247.8L312 242.8L316 237.5L320 231.7L324 225.7L328 219.3L332 212.6L336 205.8L340 198.7L344 191.5L348 184.2L352 176.8L356 169.5L360 162.1L364 154.9L368 147.8L372 140.8L376 134.0L380 127.5L384 121.3L388 115.4L392 109.8L396 104.6L400 99.9L404 95.6L408 91.8L412 88.5L416 85.7L420 83.5L424 81.8L428 80.6L432 80.1L436 80.1L440 80.6V320H0Z\" class=\"s3\"/><path d=\"M0 94.6L4 94.1L8 94.1L12 94.6L16 95.8L20 97.5L24 99.7L28 102.5L32 105.8L36 109.6L40 113.9L44 118.6L48 123.8L52 129.4L56 135.3L60 141.5L64 148.0L68 154.8L72 161.8L76 168.9L80 176.1L84 183.5L88 190.8L92 198.2L96 205.5L100 212.7L104 219.8L108 226.6L112 233.3L116 239.7L120 245.7L124 251.5L128 256.8L132 261.8L136 266.3L140 270.3L144 273.9L148 276.9L152 279.5L156 281.4L160 282.9L164 283.7L168 284.0L172 284.0L176 284.0L180 284.0L184 284.0L188 284.0L192 284.0L196 284.0L200 284.0L204 284.0L208 284.0L212 284.0L216 284.0L220 284.0L224 284.0L228 284.0L232 284.0L236 284.0L240 284.0L244 284.0L248 284.0L252 284.0L256 284.0L260 284.0L264 284.0L268 284.0L272 284.0L276 283.7L280 282.9L284 281.4L288 279.5L292 276.9L296 273.9L300 270.3L304 266.3L308 261.8L312 256.8L316 251.5L320 245.7L324 239.7L328 233.3L332 226.6L336 219.8L340 212.7L344 205.5L348 198.2L352 190.8L356 183.5L360 176.1L364 168.9L368 161.8L372 154.8L376 148.0L380 141.5L384 135.3L388 129.4L392 123.8L396 118.6L400 113.9L404 109.6L408 105.8L412 102.5L416 99.7L420 97.5L424 95.8L428 94.6L432 94.1L436 94.1L440 94.6V320H0Z\" class=\"s4\"/><rect x=\"174\" y=\"266\" width=\"92\" height=\"8\" rx=\"3\" class=\"vm3\"/><path d=\"M85 106.0H432\" class=\"tj\"/><g transform=\"translate(45.0 105.9) rotate(51.7) scale(0.92)\"><circle cx=\"-13\" cy=\"-6\" r=\"6\" class=\"ni1\"/><circle cx=\"13\" cy=\"-6\" r=\"6\" class=\"ni1\"/><path d=\"M-24 -10L-28 -34H28L24 -10Z\" class=\"vm1\"/><path d=\"M8 -10L10 -34H28L24 -10Z\" class=\"vm2\"/><rect x=\"-30\" y=\"-38\" width=\"60\" height=\"6\" rx=\"3\" class=\"vm3\"/></g><g transform=\"translate(368.0 147.8) rotate(-60.5) scale(0.92)\"><circle cx=\"-13\" cy=\"-6\" r=\"6\" class=\"ni1\"/><circle cx=\"13\" cy=\"-6\" r=\"6\" class=\"ni1\"/><path d=\"M-24 -10L-28 -34H28L24 -10Z\" class=\"vm1\"/><path d=\"M8 -10L10 -34H28L24 -10Z\" class=\"vm2\"/><rect x=\"-30\" y=\"-38\" width=\"60\" height=\"6\" rx=\"3\" class=\"vm3\"/></g><rect x=\"76.2\" y=\"55.95\" width=\"65.6\" height=\"29.45\" rx=\"9.5\" class=\"tg \"/><text x=\"109\" y=\"78.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b \">20 J</text><rect x=\"187.2\" y=\"217.95\" width=\"65.6\" height=\"29.45\" rx=\"9.5\" class=\"tg fz3\"/><text x=\"220\" y=\"240.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">−5 J</text><rect x=\"253.2\" y=\"120.95\" width=\"65.6\" height=\"29.45\" rx=\"9.5\" class=\"tg \"/><text x=\"286\" y=\"143.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b \">15 J</text></svg></div>",
+     "leg": "O carrinho começa com 20 J, perde 5 J na faixa áspera e para do outro lado com 15 J. Ele chega a três quartos da altura inicial.",
+     "dica": [
+      "Dica",
+      "A energia não diz quando nem para que lado. Se a pergunta é o tempo, volte à segunda lei. Se há batida, use também o momento linear."
+     ],
+     "ch": [
+      "Um guindaste ergue a mesma carga à mesma altura, em velocidade constante, na metade do tempo. O que dobra?",
+      [
+       [
+        "O trabalho",
+        0,
+        "Carga e altura são as mesmas, então o trabalho \\(mgh\\) não muda."
+       ],
+       [
+        "A potência",
+        1,
+        "Isso: a mesma energia entregue na metade do tempo."
+       ],
+       [
+        "O trabalho e a potência",
+        0,
+        "Só a potência depende do tempo. O trabalho continua \\(mgh\\)."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Um carrinho de 3 kg anda a \\(2\\,\\mathrm{m/s}\\). Uma força resultante de 12 N, no sentido do movimento, age por 4 m. Qual é a rapidez no fim?",
+     "p": [
+      [
+       "Calcule o trabalho da resultante.",
+       "\\(W=12\\cdot4=48\\,\\mathrm{J}\\)"
+      ],
+      [
+       "Ache a energia cinética inicial. Ela não é zero.",
+       "\\(K_0=\\frac12\\cdot3\\cdot2^2=6\\,\\mathrm{J}\\)"
+      ],
+      [
+       "O trabalho soma à energia que já havia.",
+       "\\(K=6+48=54\\,\\mathrm{J}\\)"
+      ],
+      [
+       "Volte da energia para a rapidez.",
+       "\\(v=\\sqrt{2\\cdot54/3}=6\\,\\mathrm{m/s}\\)"
+      ]
+     ],
+     "c": "Pela segunda lei, \\(a=4\\,\\mathrm{m/s^2}\\) e \\(v^2=2^2+2\\cdot4\\cdot4=36\\). Dá os mesmos 6 m/s."
+    },
+    {
+     "nv": "Médio",
+     "q": "Uma criança de 30 kg parte do repouso num escorregador reto de 6 m de comprimento e 3 m de altura. Chega embaixo a \\(6\\,\\mathrm{m/s}\\). Quanta energia mecânica se perdeu, e qual a força média de atrito? Use \\(g=10\\,\\mathrm{m/s^2}\\).",
+     "p": [
+      [
+       "No alto, só há energia potencial.",
+       "\\(mgh=30\\cdot10\\cdot3=900\\,\\mathrm{J}\\)"
+      ],
+      [
+       "Embaixo, só cinética.",
+       "\\(\\frac12\\cdot30\\cdot6^2=540\\,\\mathrm{J}\\)"
+      ],
+      [
+       "A diferença virou energia térmica.",
+       "\\(900-540=360\\,\\mathrm{J}\\)"
+      ],
+      [
+       "Esse é o trabalho do atrito, em módulo, ao longo dos 6 m do escorregador.",
+       "\\(f=360/6=60\\,\\mathrm{N}\\)"
+      ]
+     ],
+     "c": "Sem atrito, ela chegaria a \\(\\sqrt{2\\cdot10\\cdot3}\\approx7{,}7\\,\\mathrm{m/s}\\). Chegar a 6 m/s é coerente. Repare que a distância do atrito é o comprimento, não a altura."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Uma partícula de 2 kg tem \\(U(x)=x^4-8x^2\\), em joules e metros. a) Ache e classifique os equilíbrios. b) Solta do repouso em \\(x=1\\,\\mathrm{m}\\), entre que pontos ela se move, e qual a rapidez máxima? c) Quanta energia falta para ela alcançar o topo em \\(x=0\\)?",
+     "p": [
+      [
+       "Iguale a derivada a zero.",
+       "\\(4x^3-16x=0\\Rightarrow x=0\\) ou \\(x=\\pm2\\,\\mathrm{m}\\)"
+      ],
+      [
+       "Use a segunda derivada, \\(U''=12x^2-16\\).",
+       "\\(U''(0)=-16\\): instável. \\(U''(\\pm2)=32\\): estáveis."
+      ],
+      [
+       "Solta do repouso, a energia total é a potencial do ponto de partida.",
+       "\\(E=U(1)=1-8=-7\\,\\mathrm{J}\\)"
+      ],
+      [
+       "Nos pontos de retorno, \\(U=E\\). Resolva para \\(x^2\\).",
+       "\\(x^4-8x^2+7=0\\Rightarrow x^2=1\\) ou \\(7\\)"
+      ],
+      [
+       "Do lado positivo, ela oscila entre os dois retornos.",
+       "\\(1\\,\\mathrm{m}\\le x\\le\\sqrt7\\approx2{,}65\\,\\mathrm{m}\\)"
+      ],
+      [
+       "A rapidez é máxima no fundo do poço, onde \\(U(2)=-16\\,\\mathrm{J}\\).",
+       "\\(K=-7+16=9\\,\\mathrm{J}\\Rightarrow v=3\\,\\mathrm{m/s}\\)"
+      ],
+      [
+       "O topo tem \\(U(0)=0\\). Compare com \\(E\\).",
+       "\\(0-(-7)=7\\,\\mathrm{J}\\)"
+      ]
+     ],
+     "c": "A energia total negativa não é erro: o zero de \\(U\\) está no topo. E \\(x=2\\) fica entre 1 e 2,65, como o fundo do poço deve ficar."
+    }
+   ]
+  },
+  "Sistemas de partículas e centro de massa": {
+   "metas": [
+    "Localizar o centro de massa de partículas e de corpos compostos.",
+    "Reconhecer quando a velocidade do centro de massa não pode mudar.",
+    "Separar a energia cinética em parte do conjunto e parte interna.",
+    "Trocar dois corpos por um só, com a massa reduzida."
+   ],
+   "antes": [
+    "Terceira lei de Newton: ação e reação",
+    "Média ponderada",
+    "Energia cinética e momento linear"
+   ],
+   "metodo": [
+    "Decida o que está dentro do sistema. Força vinda de fora é externa.",
+    "Escolha uma origem prática: uma das massas ou um eixo de simetria.",
+    "Ache o centro de massa pela média ponderada. Cada parte vira um ponto, e um furo entra com massa negativa.",
+    "Some só as forças externas. Deu zero? Então \\(\\vec v_{CM}\\) é constante.",
+    "Para a energia, separe \\(\\frac12Mv_{CM}^2\\) e \\(K'\\). Num choque, só \\(K'\\) pode ser dissipada.",
+    "Confira: com duas massas, o centro fica entre elas, mais perto da maior."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Martelo girando no ar em cinco instantes, com o centro de massa sempre sobre uma parábola\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"320\" rx=\"0\" class=\"s1\"/><path d=\"M38.0 268.0L44.1 255.8L50.1 244.0L56.2 232.7L62.3 221.7L68.3 211.2L74.4 201.0L80.5 191.3L86.5 182.0L92.6 173.1L98.7 164.7L104.7 156.6L110.8 149.0L116.9 141.7L122.9 134.9L129.0 128.5L135.1 122.5L141.1 116.9L147.2 111.8L153.3 107.0L159.3 102.7L165.4 98.7L171.5 95.2L177.5 92.1L183.6 89.4L189.7 87.2L195.7 85.3L201.8 83.9L207.9 82.8L213.9 82.2L220.0 82.0L226.1 82.2L232.1 82.8L238.2 83.9L244.3 85.3L250.3 87.2L256.4 89.4L262.5 92.1L268.5 95.2L274.6 98.7L280.7 102.7L286.7 107.0L292.8 111.8L298.9 116.9L304.9 122.5L311.0 128.5L317.1 134.9L323.1 141.7L329.2 149.0L335.3 156.6L341.3 164.7L347.4 173.1L353.5 182.0L359.5 191.3L365.6 201.0L371.7 211.2L377.7 221.7L383.8 232.7L389.9 244.0L395.9 255.8L402.0 268.0\" class=\"tj\"/><g transform=\"translate(74.4 201.0) rotate(-62.0) scale(1)\"><rect x=\"-66\" y=\"-5\" width=\"76\" height=\"10\" rx=\"4\" class=\"wo1\"/><rect x=\"-66\" y=\"0\" width=\"76\" height=\"5\" rx=\"3\" class=\"wo2\"/><path d=\"M4 -21h22v42h-22q-4 -21 0 -42z\" class=\"ci2\"/><rect x=\"15\" y=\"-21\" width=\"11\" height=\"42\" rx=\"2\" class=\"ci3\"/></g><circle cx=\"74.4\" cy=\"201.04\" r=\"7.5\" class=\"ni2\"/><circle cx=\"74.4\" cy=\"201.04\" r=\"5.5\" class=\"go1\"/><g transform=\"translate(147.2 111.8) rotate(43.0) scale(1)\"><rect x=\"-66\" y=\"-5\" width=\"76\" height=\"10\" rx=\"4\" class=\"wo1\"/><rect x=\"-66\" y=\"0\" width=\"76\" height=\"5\" rx=\"3\" class=\"wo2\"/><path d=\"M4 -21h22v42h-22q-4 -21 0 -42z\" class=\"ci2\"/><rect x=\"15\" y=\"-21\" width=\"11\" height=\"42\" rx=\"2\" class=\"ci3\"/></g><circle cx=\"147.2\" cy=\"111.76\" r=\"7.5\" class=\"ni2\"/><circle cx=\"147.2\" cy=\"111.76\" r=\"5.5\" class=\"go1\"/><g transform=\"translate(220.0 82.0) rotate(148.0) scale(1)\"><rect x=\"-66\" y=\"-5\" width=\"76\" height=\"10\" rx=\"4\" class=\"wo1\"/><rect x=\"-66\" y=\"0\" width=\"76\" height=\"5\" rx=\"3\" class=\"wo2\"/><path d=\"M4 -21h22v42h-22q-4 -21 0 -42z\" class=\"ci2\"/><rect x=\"15\" y=\"-21\" width=\"11\" height=\"42\" rx=\"2\" class=\"ci3\"/></g><circle cx=\"220\" cy=\"82\" r=\"7.5\" class=\"ni2\"/><circle cx=\"220\" cy=\"82\" r=\"5.5\" class=\"go1\"/><g transform=\"translate(292.8 111.8) rotate(253.0) scale(1)\"><rect x=\"-66\" y=\"-5\" width=\"76\" height=\"10\" rx=\"4\" class=\"wo1\"/><rect x=\"-66\" y=\"0\" width=\"76\" height=\"5\" rx=\"3\" class=\"wo2\"/><path d=\"M4 -21h22v42h-22q-4 -21 0 -42z\" class=\"ci2\"/><rect x=\"15\" y=\"-21\" width=\"11\" height=\"42\" rx=\"2\" class=\"ci3\"/></g><circle cx=\"292.8\" cy=\"111.76\" r=\"7.5\" class=\"ni2\"/><circle cx=\"292.8\" cy=\"111.76\" r=\"5.5\" class=\"go1\"/><g transform=\"translate(365.6 201.0) rotate(358.0) scale(1)\"><rect x=\"-66\" y=\"-5\" width=\"76\" height=\"10\" rx=\"4\" class=\"wo1\"/><rect x=\"-66\" y=\"0\" width=\"76\" height=\"5\" rx=\"3\" class=\"wo2\"/><path d=\"M4 -21h22v42h-22q-4 -21 0 -42z\" class=\"ci2\"/><rect x=\"15\" y=\"-21\" width=\"11\" height=\"42\" rx=\"2\" class=\"ci3\"/></g><circle cx=\"365.6\" cy=\"201.04\" r=\"7.5\" class=\"ni2\"/><circle cx=\"365.6\" cy=\"201.04\" r=\"5.5\" class=\"go1\"/></svg></div>",
+     "leg": "O martelo gira no ar, mas o ponto dourado, seu centro de massa, descreve uma parábola, como faria uma pedrinha.",
+     "dica": [
+      "Atenção",
+      "Ser interna ou externa depende do sistema que você escolheu. O empurrão entre dois patinadores é interno para a dupla e externo para cada um deles."
+     ],
+     "ch": [
+      "Uma astronauta está parada em relação à nave, solta e sem apoio. O que a faz ir até a nave?",
+      [
+       [
+        "Agitar braços e pernas",
+        0,
+        "São forças internas. O corpo se contorce, mas o centro de massa fica onde está."
+       ],
+       [
+        "Puxar o próprio cinto com força",
+        0,
+        "Também é força interna: a mão puxa o cinto, e o cinto puxa a mão."
+       ],
+       [
+        "Arremessar uma ferramenta para o lado oposto",
+        1,
+        "Isso: o centro de massa do par fica parado, então ela vai para o outro lado."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Tábua equilibrada num apoio: melancia de 6 kg a 1 m e abacaxi de 2 kg a 3 m\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"262\" width=\"440\" height=\"68\" rx=\"0\" class=\"s2\"/><ellipse cx=\"172\" cy=\"265\" rx=\"40\" ry=\"5\" class=\"so\"/><path d=\"M172 212L206 262H138Z\" class=\"ro2\"/><path d=\"M172 212L206 262H178Z\" class=\"ro3\"/><rect x=\"44\" y=\"206\" width=\"384\" height=\"13\" rx=\"5\" class=\"wo1\"/><rect x=\"44\" y=\"213\" width=\"384\" height=\"6\" rx=\"3\" class=\"wo2\"/><g transform=\"translate(102 168) scale(1 1)\"><ellipse cx=\"0\" cy=\"0\" rx=\"50\" ry=\"40\" class=\"ve2\"/><path d=\"M-38 -27.9Q-52.9 0 -38 27.9h8Q-38.9 0 -30 -27.9z\" class=\"ve3\"/><path d=\"M-18 -36.5Q-25.9 0 -18 36.5h8Q-11.9 0 -10 -36.5z\" class=\"ve3\"/><path d=\"M4 -37.5Q3.8 0 4 37.5h8Q17.8 0 12 -37.5z\" class=\"ve3\"/><path d=\"M25 -31.0Q32.2 0 25 31.0h8Q46.2 0 33 -31.0z\" class=\"ve3\"/><ellipse cx=\"-22\" cy=\"-20\" rx=\"9\" ry=\"5\" class=\"lz\" transform=\"rotate(-35 -22 -20)\"/></g><g transform=\"translate(382 207) scale(1 1)\"><path d=\"M-5 -62Q-26 -76 -30 -88Q-3.8 -80 5 -62Z\" class=\"ve3\"/><path d=\"M-5 -62Q26 -76 30 -88Q11.8 -80 5 -62Z\" class=\"ve3\"/><path d=\"M-5 -62Q-13 -76 -16 -104Q0.1 -80 5 -62Z\" class=\"ve2\"/><path d=\"M-5 -62Q13 -76 16 -104Q7.9 -80 5 -62Z\" class=\"ve2\"/><path d=\"M-5 -62Q0 -76 0 -112Q4.0 -80 5 -62Z\" class=\"ve1\"/><ellipse cx=\"0\" cy=\"-34\" rx=\"25\" ry=\"34\" class=\"go1\"/><path d=\"M8 -66A25 34 0 0 1 8 -2Q22 -34 8 -66Z\" class=\"go2\"/><path d=\"M-22 -48L6 -4M-14 -61L19 -16M2 -67L25 -36M22 -48L-6 -4M14 -61L-19 -16M-2 -67L-25 -36\" class=\"gv\"/></g><path d=\"M102 296L172 296M102.0 302.0L102.0 290.0M172.0 302.0L172.0 290.0\" class=\"ln\"/><path d=\"M172 296L382 296M172.0 302.0L172.0 290.0M382.0 302.0L382.0 290.0\" class=\"ln\"/><text x=\"137\" y=\"322\" text-anchor=\"middle\" font-size=\"19\" class=\"b\">1 m</text><text x=\"277\" y=\"322\" text-anchor=\"middle\" font-size=\"19\" class=\"b\">3 m</text><rect x=\"69.2\" y=\"81.95\" width=\"65.6\" height=\"29.45\" rx=\"9.5\" class=\"tg \"/><text x=\"102\" y=\"104.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b \">6 kg</text><rect x=\"349.2\" y=\"49.95\" width=\"65.6\" height=\"29.45\" rx=\"9.5\" class=\"tg \"/><text x=\"382\" y=\"72.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b \">2 kg</text></svg></div>",
+     "leg": "A melancia de 6 kg e o abacaxi de 2 kg se equilibram com o apoio no centro de massa, três vezes mais perto da melancia. A tábua tem massa desprezível.",
+     "dica": [
+      "Macete",
+      "Com duas massas, dispense a fórmula: reparta a distância na razão inversa das massas. Com 6 kg e 2 kg a 4 m, dá 1 m e 3 m."
+     ],
+     "ch": [
+      "De um disco homogêneo, retira-se um pedaço à direita do centro. Para onde vai o centro de massa?",
+      [
+       [
+        "Para a esquerda",
+        1,
+        "Isso: sobrou mais massa à esquerda, e a média vai para lá."
+       ],
+       [
+        "Para a direita, na direção do furo",
+        0,
+        "É o contrário. O furo entra com massa negativa e afasta o centro de massa."
+       ],
+       [
+        "Não sai do lugar",
+        0,
+        "Só ficaria se o furo fosse no centro ou se houvesse outro igual do lado oposto."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" style=\"--fd:var(--s2)\" role=\"img\" aria-label=\"Dois carrinhos com uma mola entre eles, antes e depois de se afastarem: o centro de massa fica no mesmo lugar\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 290\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"290\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"214\" width=\"320\" height=\"76\" rx=\"0\" class=\"s2\"/><rect x=\"0\" y=\"206\" width=\"320\" height=\"8\" rx=\"0\" class=\"ci3\"/><rect x=\"0\" y=\"206\" width=\"320\" height=\"3\" rx=\"0\" class=\"ci1\"/><path d=\"M160 92V206\" class=\"tj\"/><path d=\"M111 187h10L123.0 179L127.0 195L131.0 179L135.0 195L139.0 179L143.0 195L147.0 179L151.0 195L155.0 179L159.0 195L161.0 187H171\" class=\"ln\"/><g transform=\"translate(84 206) scale(1 1)\"><circle cx=\"-16\" cy=\"-7\" r=\"7\" class=\"ni1\"/><circle cx=\"16\" cy=\"-7\" r=\"7\" class=\"ni1\"/><circle cx=\"-16\" cy=\"-7\" r=\"3\" class=\"ci1\"/><circle cx=\"16\" cy=\"-7\" r=\"3\" class=\"ci1\"/><rect x=\"-27\" y=\"-28\" width=\"54\" height=\"18\" rx=\"4\" class=\"ro1\"/><rect x=\"10\" y=\"-28\" width=\"17\" height=\"18\" rx=\"4\" class=\"ro2\"/><rect x=\"-19\" y=\"-56\" width=\"38\" height=\"28\" rx=\"3\" class=\"go1\"/><rect x=\"7\" y=\"-56\" width=\"12\" height=\"28\" rx=\"3\" class=\"go2\"/></g><g transform=\"translate(198 206) scale(1 1)\"><circle cx=\"-16\" cy=\"-7\" r=\"7\" class=\"ni1\"/><circle cx=\"16\" cy=\"-7\" r=\"7\" class=\"ni1\"/><circle cx=\"-16\" cy=\"-7\" r=\"3\" class=\"ci1\"/><circle cx=\"16\" cy=\"-7\" r=\"3\" class=\"ci1\"/><rect x=\"-27\" y=\"-28\" width=\"54\" height=\"18\" rx=\"4\" class=\"ro1\"/><rect x=\"10\" y=\"-28\" width=\"17\" height=\"18\" rx=\"4\" class=\"ro2\"/><rect x=\"-19\" y=\"-56\" width=\"38\" height=\"28\" rx=\"3\" class=\"go1\"/><rect x=\"7\" y=\"-56\" width=\"12\" height=\"28\" rx=\"3\" class=\"go2\"/><rect x=\"-19\" y=\"-86\" width=\"38\" height=\"28\" rx=\"3\" class=\"go1\"/><rect x=\"7\" y=\"-86\" width=\"12\" height=\"28\" rx=\"3\" class=\"go2\"/></g><circle cx=\"160\" cy=\"210\" r=\"9\" class=\"ni2\"/><circle cx=\"160\" cy=\"210\" r=\"6\" class=\"go1\"/><rect x=\"75.75\" y=\"232.325\" width=\"168.5\" height=\"25.575\" rx=\"8.25\" class=\"tg \"/><text x=\"160\" y=\"251.96\" text-anchor=\"middle\" font-size=\"16.5\" class=\"b \">centro de massa</text><rect x=\"124.5\" y=\"17.85\" width=\"71\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"160\" y=\"38.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">Antes</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 290\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"290\" rx=\"0\" class=\"s1\"/><rect x=\"320\" y=\"214\" width=\"320\" height=\"76\" rx=\"0\" class=\"s2\"/><rect x=\"320\" y=\"206\" width=\"320\" height=\"8\" rx=\"0\" class=\"ci3\"/><rect x=\"320\" y=\"206\" width=\"320\" height=\"3\" rx=\"0\" class=\"ci1\"/><path d=\"M480 92V206\" class=\"tj\"/><path d=\"M446 187h10L458.1 179L462.4 195L466.6 179L470.9 195L475.1 179L479.4 195L483.6 179L487.9 195L492.1 179L496.4 195L500.6 179L504.9 195L507.0 187H517\" class=\"ln\"/><g transform=\"translate(352 206) scale(1 1)\"><circle cx=\"-16\" cy=\"-7\" r=\"7\" class=\"ni1\"/><circle cx=\"16\" cy=\"-7\" r=\"7\" class=\"ni1\"/><circle cx=\"-16\" cy=\"-7\" r=\"3\" class=\"ci1\"/><circle cx=\"16\" cy=\"-7\" r=\"3\" class=\"ci1\"/><rect x=\"-27\" y=\"-28\" width=\"54\" height=\"18\" rx=\"4\" class=\"ro1\"/><rect x=\"10\" y=\"-28\" width=\"17\" height=\"18\" rx=\"4\" class=\"ro2\"/><rect x=\"-19\" y=\"-56\" width=\"38\" height=\"28\" rx=\"3\" class=\"go1\"/><rect x=\"7\" y=\"-56\" width=\"12\" height=\"28\" rx=\"3\" class=\"go2\"/></g><g transform=\"translate(544 206) scale(1 1)\"><circle cx=\"-16\" cy=\"-7\" r=\"7\" class=\"ni1\"/><circle cx=\"16\" cy=\"-7\" r=\"7\" class=\"ni1\"/><circle cx=\"-16\" cy=\"-7\" r=\"3\" class=\"ci1\"/><circle cx=\"16\" cy=\"-7\" r=\"3\" class=\"ci1\"/><rect x=\"-27\" y=\"-28\" width=\"54\" height=\"18\" rx=\"4\" class=\"ro1\"/><rect x=\"10\" y=\"-28\" width=\"17\" height=\"18\" rx=\"4\" class=\"ro2\"/><rect x=\"-19\" y=\"-56\" width=\"38\" height=\"28\" rx=\"3\" class=\"go1\"/><rect x=\"7\" y=\"-56\" width=\"12\" height=\"28\" rx=\"3\" class=\"go2\"/><rect x=\"-19\" y=\"-86\" width=\"38\" height=\"28\" rx=\"3\" class=\"go1\"/><rect x=\"7\" y=\"-86\" width=\"12\" height=\"28\" rx=\"3\" class=\"go2\"/></g><g transform=\"translate(370 122) rotate(180.00)\"><path d=\"M0 -5.5H20.9V-14.850000000000001L44.0 0L20.9 14.850000000000001V5.5H0Z\" class=\"fz1\"/><path d=\"M0 0H44.0L20.9 14.850000000000001V5.5H0Z\" class=\"fz1s\"/></g><g transform=\"translate(548 98) rotate(0.00)\"><path d=\"M0 -4.5H8.4V-12.15L22.0 0L8.4 12.15V4.5H0Z\" class=\"fz1\"/><path d=\"M0 0H22.0L8.4 12.15V4.5H0Z\" class=\"fz1s\"/></g><circle cx=\"480\" cy=\"210\" r=\"9\" class=\"ni2\"/><circle cx=\"480\" cy=\"210\" r=\"6\" class=\"go1\"/><rect x=\"395.75\" y=\"232.325\" width=\"168.5\" height=\"25.575\" rx=\"8.25\" class=\"tg \"/><text x=\"480\" y=\"251.96\" text-anchor=\"middle\" font-size=\"16.5\" class=\"b \">centro de massa</text><rect x=\"439.4\" y=\"17.85\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"480\" y=\"38.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">Depois</text></svg></div>",
+     "leg": "A mola empurra dois carrinhos que estavam parados. O de 1 kg se afasta o dobro do de 2 kg, e o centro de massa não sai do lugar.",
+     "dica": [
+      "Macete",
+      "Visto do centro de massa, o momento total é sempre zero. Com dois corpos, as velocidades ali têm sentidos opostos e tamanhos na razão inversa das massas."
+     ],
+     "ch": [
+      "Dois carrinhos iguais, com a mesma rapidez, batem de frente e grudam. Quanto da energia cinética se perde?",
+      [
+       [
+        "Metade",
+        0,
+        "Metade se perde quando um dos dois, de massas iguais, está parado antes."
+       ],
+       [
+        "Toda",
+        1,
+        "Isso: o momento total é zero, o conjunto fica parado, e toda a energia era interna."
+       ],
+       [
+        "Nada",
+        0,
+        "O que se conserva é o momento. A energia cinética vira calor e deformação."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" style=\"--fd:#2C2247\" role=\"img\" aria-label=\"Duas estrelas em lados opostos do baricentro: a mais pesada numa órbita pequena e a mais leve numa órbita três vezes maior\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"320\" rx=\"0\" class=\"ni2\"/><path d=\"M90.0 160a130.0 130.0 0 1 1 260.0 0a130.0 130.0 0 1 1 -260.0 0\" class=\"tc\"/><path d=\"M176.7 160a43.3 43.3 0 1 1 86.7 0a43.3 43.3 0 1 1 -86.7 0\" class=\"tc\"/><path d=\"M181.7 180.3L334.8 99.0\" class=\"lc\"/><circle cx=\"181.739\" cy=\"180.344\" r=\"37.2\" class=\"so1\"/><circle cx=\"181.739\" cy=\"180.344\" r=\"30\" class=\"so1\"/><circle cx=\"181.739\" cy=\"180.344\" r=\"24\" class=\"go1\"/><path d=\"M188.9 157.4A24 24 0 0 1 174.5 203.2A31.200000000000003 31.200000000000003 0 0 0 188.9 157.4Z\" class=\"go2\"/><circle cx=\"334.783\" cy=\"98.9687\" r=\"23\" class=\"so1\"/><g transform=\"translate(334.783 98.9687) scale(1 1)\"><circle cx=\"0\" cy=\"0\" r=\"15\" class=\"vm1\"/><path d=\"M4.5 -14.3A15 15 0 0 1 -4.5 14.3A19.5 19.5 0 0 0 4.5 -14.3Z\" class=\"vm2\"/><ellipse cx=\"-6\" cy=\"-6.75\" rx=\"3.6\" ry=\"2.25\" class=\"lz\" transform=\"rotate(-35 -6 -6.75)\"/></g><circle cx=\"220\" cy=\"160\" r=\"6.5\" class=\"cr0\"/><circle cx=\"220\" cy=\"160\" r=\"3\" class=\"ni1\"/><path d=\"M220 170V232\" class=\"lc\"/><rect x=\"159\" y=\"227.85\" width=\"122\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"220\" y=\"248.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">baricentro</text></svg></div>",
+     "leg": "Duas estrelas giram em torno do baricentro, sempre em lados opostos. A dourada tem o triplo da massa, e por isso a órbita dela é três vezes menor.",
+     "dica": [
+      "Curiosidade",
+      "A massa reduzida da dupla Terra e Sol é menor que a da Terra em só 3 partes por milhão. Por isso tratar o Sol como fixo funciona tão bem."
+     ],
+     "ch": [
+      "Dois corpos de massas diferentes orbitam o baricentro comum. O que é igual para os dois?",
+      [
+       [
+        "A rapidez",
+        0,
+        "O de órbita maior percorre mais distância no mesmo tempo, então é mais rápido."
+       ],
+       [
+        "O raio da órbita",
+        0,
+        "Os raios seguem \\(m_1r_1=m_2r_2\\). Só empatam com massas iguais."
+       ],
+       [
+        "O período",
+        1,
+        "Isso: eles ficam sempre em lados opostos, então completam a volta juntos."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Uma barra fina e uniforme tem 2 kg e \\(1{,}2\\,\\mathrm{m}\\). Na ponta direita, prende-se uma bola pequena de 1 kg. A que distância da ponta esquerda fica o centro de massa do conjunto?",
+     "p": [
+      [
+       "A barra vale como um ponto de 2 kg no próprio meio.",
+       "\\(x_1=0{,}6\\,\\mathrm{m}\\)"
+      ],
+      [
+       "A bola está na ponta direita.",
+       "\\(x_2=1{,}2\\,\\mathrm{m}\\)"
+      ],
+      [
+       "Faça a média ponderada pelas massas.",
+       "\\(x_{CM}=\\dfrac{2\\cdot0{,}6+1\\cdot1{,}2}{3}=0{,}8\\,\\mathrm{m}\\)"
+      ]
+     ],
+     "c": "Entre 0,6 m e 1,2 m, o centro ficou mais perto da barra, que tem o dobro da massa: 0,2 m de um lado e 0,4 m do outro."
+    },
+    {
+     "nv": "Médio",
+     "q": "Dois patinadores, de 50 kg e 75 kg, estão parados no gelo sem atrito, nas pontas de uma corda de 10 m. Eles puxam a corda até se encontrar. Quanto anda cada um? Quando o mais leve está a \\(1{,}5\\,\\mathrm{m/s}\\), qual a rapidez do outro?",
+     "p": [
+      [
+       "Os puxões são internos, e o conjunto começou parado. O centro de massa não se move.",
+       "\\(v_{CM}=0\\)"
+      ],
+      [
+       "Ache o centro de massa a partir do mais leve.",
+       "\\(x_{CM}=\\dfrac{75\\cdot10}{125}=6\\,\\mathrm{m}\\)"
+      ],
+      [
+       "Eles se encontram nesse ponto.",
+       "O de 50 kg anda 6 m; o de 75 kg, 4 m."
+      ],
+      [
+       "O momento total continua zero o tempo todo.",
+       "\\(50\\cdot1{,}5=75\\,v\\Rightarrow v=1\\,\\mathrm{m/s}\\)"
+      ]
+     ],
+     "c": "A razão das distâncias, 6 para 4, é a mesma das rapidezes, 1,5 para 1. E não importa quem puxa: o ponto de encontro é o mesmo."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Num trilho sem atrito, um carrinho de 6 kg a \\(5\\,\\mathrm{m/s}\\) vai de encontro a outro, de 4 kg, parado. O segundo tem uma mola leve de \\(k=1500\\,\\mathrm{N/m}\\) na frente. Qual é a compressão máxima da mola?",
+     "p": [
+      [
+       "Na compressão máxima, os dois têm a mesma velocidade: a do centro de massa.",
+       "\\(v_{CM}=\\dfrac{6\\cdot5}{10}=3\\,\\mathrm{m/s}\\)"
+      ],
+      [
+       "Nesse instante, a energia interna \\(K'\\) está toda na mola. Ache a massa reduzida.",
+       "\\(\\mu=\\dfrac{6\\cdot4}{10}=2{,}4\\,\\mathrm{kg}\\)"
+      ],
+      [
+       "Calcule \\(K'\\) com a velocidade relativa.",
+       "\\(K'=\\frac12\\cdot2{,}4\\cdot5^2=30\\,\\mathrm{J}\\)"
+      ],
+      [
+       "Iguale à energia elástica.",
+       "\\(\\frac12\\cdot1500\\,x^2=30\\Rightarrow x^2=0{,}04\\)"
+      ],
+      [
+       "Tire a raiz.",
+       "\\(x=0{,}2\\,\\mathrm{m}\\)"
+      ]
+     ],
+     "c": "Energia total: \\(\\frac12\\cdot6\\cdot5^2=75\\,\\mathrm{J}\\). Energia do conjunto: \\(\\frac12\\cdot10\\cdot3^2=45\\,\\mathrm{J}\\). A diferença é 30 J, como na conta. Usar os 75 J na mola seria o erro clássico."
+    }
+   ]
+  }
+ }
+}

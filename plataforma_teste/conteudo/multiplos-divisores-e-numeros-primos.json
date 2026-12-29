@@ -21,7 +21,7 @@
      "h": "Divisores: quem divide sem sobrar",
      "p": [
       "Agora pense em 12 bombons que você quer guardar em saquinhos, todos com a mesma quantidade e sem sobrar bombom. Dá para fazer 1 saquinho de 12, 2 de 6, 3 de 4, 4 de 3, 6 de 2 ou 12 de 1. Os números 1, 2, 3, 4, 6 e 12 são os <b>divisores de 12</b>: dividem o 12 com resto zero.",
-      "Diferente dos múltiplos, a lista de divisores é <b>finita</b>. Nenhum divisor de 12 é maior que o próprio 12, e todo número tem pelo menos dois divisores garantidos: o 1 e ele mesmo. Escrevemos \\(D(12)=\\{1, 2, 3, 4, 6, 12\\}\\).",
+      "Diferente dos múltiplos, a lista de divisores é <b>finita</b>. Nenhum divisor de 12 é maior que o próprio 12, e todo número maior que 1 tem pelo menos dois divisores garantidos: o 1 e ele mesmo. Escrevemos \\(D(12)=\\{1, 2, 3, 4, 6, 12\\}\\).",
       "Para achar todos os divisores sem esquecer nenhum, procure em <b>pares</b>. Comece pelo 1 e vá testando: \\(1\\cdot 12\\), \\(2\\cdot 6\\), \\(3\\cdot 4\\). Quando o próximo teste seria \\(4\\cdot 3\\), os pares começaram a se repetir, então você pode parar. Esse truque economiza muito tempo com números grandes: para achar os divisores de 100, basta testar de 1 até 10, porque \\(10\\cdot 10=100\\).",
       "Repare num detalhe que cai em olimpíada. Quando o número é um quadrado perfeito, como 36 ou 100, um dos pares tem os dois fatores iguais (\\(6\\cdot 6\\) e \\(10\\cdot 10\\)). Esse divisor do meio entra na lista uma vez só, e por isso os quadrados perfeitos têm uma quantidade <b>ímpar</b> de divisores: 36 e 100 têm 9 cada um. Os outros números têm quantidade par, porque os divisores vêm sempre em duplas, como os 6 divisores de 12."
      ]
@@ -98,8 +98,8 @@
    ],
    "erros": [
     "Achar que a lista de divisores é infinita, como a de múltiplos. Os divisores de um número nunca passam dele; os múltiplos nunca acabam.",
-    "Esquecer o 1 e o próprio número na lista de divisores. Todo número natural maior que zero tem pelo menos esses dois.",
-    "Confundir “6 é divisor de 24” com “24 é divisor de 6”. O divisor é o menor da relação (o que cabe dentro); o múltiplo é o maior.",
+    "Esquecer o 1 e o próprio número na lista de divisores. Todo número natural maior que 1 tem pelo menos esses dois.",
+    "Confundir “6 é divisor de 24” com “24 é divisor de 6”. O divisor é o que cabe dentro. Um múltiplo diferente de zero nunca é menor que o divisor.",
     "Errar o resto zero nos ciclos. Numa sequência que se repete de 3 em 3, a posição 30 (resto 0) é a <b>última</b> do grupo; e daqui a 14 dias (resto 0 na divisão por 7) é o mesmo dia da semana de hoje."
    ],
    "exercicios": [
@@ -673,7 +673,7 @@
      "tipo": "vf",
      "q": "24 é divisor de 6.",
      "v": false,
-     "com": "É o contrário: 6 é divisor de 24. O divisor é o menor da relação, o que cabe dentro."
+     "com": "É o contrário: 6 é divisor de 24. O divisor é o que cabe dentro."
     }
    ]
   },
@@ -1560,8 +1560,8 @@
     },
     {
      "nivel": "fácil",
-     "q": "O número 91 é primo?",
-     "r": "Teste os primos até a raiz de 91, que fica entre 9 e 10: 2, 3, 5 e 7. Não é par, a soma dos algarismos é 10 (não divide por 3), não termina em 0 nem 5. Mas \\(91\\div 7 = 13\\), exato. Então \\(91 = 7\\cdot 13\\) e ele não é primo. É um dos números que mais enganam, porque parece primo.",
+     "q": "O número 133 é primo?",
+     "r": "Teste os primos até a raiz de 133, que fica entre 11 e 12: 2, 3, 5, 7 e 11. Não é par, a soma dos algarismos é 7 (não divide por 3), não termina em 0 nem 5. Mas \\(133\\div 7 = 19\\), exato. Então \\(133 = 7\\cdot 19\\) e ele não é primo. É um dos números que mais enganam, porque parece primo.",
      "gab": {
       "t": "txt",
       "v": [

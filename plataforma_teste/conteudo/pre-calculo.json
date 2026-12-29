@@ -350,7 +350,7 @@
      "p": [
       "A composição \\((f\\circ g)(x) = f(g(x))\\) aplica \\(g\\) primeiro e \\(f\\) depois, e a ordem importa. Ela é a estrutura por trás da regra da cadeia do cálculo: a velocidade de uma sonda depende da distância, que depende do tempo, e a composição liga as duas dependências.",
       "A função inversa \\(f^{-1}\\) desfaz \\(f\\). Ela só existe se \\(f\\) for injetora, ou seja, se cada valor da imagem vier de um único \\(x\\) (teste da reta horizontal). O gráfico da inversa é o gráfico de \\(f\\) refletido na reta \\(y = x\\). A parábola \\(y = x^{2}\\), por exemplo, não tem inversa em todo o \\(\\mathbb{R}\\), mas tem se você restringir o domínio a \\(x \\ge 0\\), e a inversa é a raiz quadrada.",
-      "Aplicação: um objeto solto de altura \\(h_{0}\\) cai com \\(h(t) = h_{0} - 4{,}9t^{2}\\) (em metros, com \\(g \\approx 9{,}8 \\,\\mathrm{m/s^2}\\)). Essa é uma quadrática em \\(t\\) com \\(a \\lt 0\\): máximo em \\(t = 0\\), e o tempo de queda é a raiz positiva. A inversa dá o tempo em função da altura percorrida, \\(t = \\sqrt{d/4{,}9}\\), e é com ela que se estima a profundidade de um poço contando o tempo da pedra.",
+      "Aplicação: um objeto solto de altura \\(h_{0}\\) cai com \\(h(t) = h_{0} - 4{,}9t^{2}\\) (em metros, com \\(g \\approx 9{,}8 \\,\\mathrm{m/s^2}\\)). Essa é uma quadrática em \\(t\\) com \\(a \\lt 0\\): máximo em \\(t = 0\\), e o tempo de queda é a raiz positiva. A inversa dá o tempo em função da altura percorrida, \\(t = \\sqrt{d/4{,}9}\\). Já para estimar a profundidade de um poço contando o tempo da pedra, usa-se a função direta, \\(d = 4{,}9t^{2}\\).",
       "Um exemplo numérico para fixar: uma pedra leva \\(2{,}0\\,\\mathrm{s}\\) para atingir a água de um poço. Ignorando o tempo de volta do som, \\(d=4{,}9\\,t^2=4{,}9\\cdot 4{,}0=19{,}6\\,\\mathrm{m}\\). Na outra direção, se o poço tem \\(10\\,\\mathrm{m}\\), a queda dura \\(t=\\sqrt{10/4{,}9}\\approx 1{,}43\\,\\mathrm{s}\\). Note que dobrar o tempo quadruplica a profundidade: a função é quadrática, não afim, e a inversa \\(\\sqrt{d/4{,}9}\\) cresce cada vez mais devagar.",
       "Gráficos também revelam informações que a fórmula esconde. Ao desenhar \\(h(t)=h_0-4{,}9t^2\\) você vê que a altura cai devagar no início e depressa no fim, porque a curva vai ficando mais inclinada. Essa inclinação crescente é a velocidade aumentando, \\(9{,}8\\,\\mathrm{m/s}\\) a cada segundo. Ler crescimento, concavidade e pontos especiais direto do desenho é a habilidade que o Cálculo vai transformar em derivada primeira e derivada segunda."
      ]
@@ -381,7 +381,7 @@
    "exemplos": [
     {
      "q": "Encontre o domínio de \\(f(x) = \\sqrt{x - 2}/(x - 5)\\).",
-     "r": "Passo 1: a raiz exige \\(x - 2 \\ge 0\\), logo \\(x \\ge 2\\). Passo 2: o denominador não pode se anular, logo \\(x \\ne 5\\). Passo 3: juntando as condições, o domínio é \\([2, 5) \\cup (5, \\infty)\\). Conferência: \\(f(3) = \\sqrt{1}/(-2) = -0{,}5\\) existe; \\(f(5)\\) não existe; \\(f(1)\\) não existe."
+     "r": "Passo 1: a raiz exige \\(x - 2 \\ge 0\\), logo \\(x \\ge 2\\). Passo 2: o denominador não pode se anular, logo \\(x \\ne 5\\). Passo 3: juntando as condições, o domínio é \\([2, 5[ \\cup ]5, +\\infty[\\). Conferência: \\(f(3) = \\sqrt{1}/(-2) = -0{,}5\\) existe; \\(f(5)\\) não existe; \\(f(1)\\) não existe."
     },
     {
      "q": "Descreva e esboce \\(g(x) = -2(x - 1)^{2} + 3\\): vértice, concavidade e raízes.",
@@ -1000,7 +1000,7 @@
    "exemplos": [
     {
      "q": "Fatore \\(P(x) = x^{3} - 2x^{2} - 5x + 6\\) e resolva \\(P(x) \\gt 0\\).",
-     "r": "Passo 1: candidatos a raízes: divisores de 6, ou seja \\(\\pm 1, \\pm 2, \\pm 3, \\pm 6\\). Passo 2: \\(P(1) = 1 - 2 - 5 + 6 = 0\\), então \\((x - 1)\\) é fator. Passo 3: dividindo por \\((x - 1)\\) sai \\(x^{2} - x - 6 = (x - 3)(x + 2)\\). Logo \\(P(x) = (x - 1)(x - 3)(x + 2)\\), com raízes \\(-2, 1\\) e 3, todas simples. Passo 4: grau ímpar e \\(a_{n} \\gt 0\\), então \\(P \\to +\\infty\\) à direita. Alternando o sinal em cada raiz: \\(P \\gt 0\\) em \\((-2, 1)\\) e em \\((3, \\infty )\\)."
+     "r": "Passo 1: candidatos a raízes: divisores de 6, ou seja \\(\\pm 1, \\pm 2, \\pm 3, \\pm 6\\). Passo 2: \\(P(1) = 1 - 2 - 5 + 6 = 0\\), então \\((x - 1)\\) é fator. Passo 3: dividindo por \\((x - 1)\\) sai \\(x^{2} - x - 6 = (x - 3)(x + 2)\\). Logo \\(P(x) = (x - 1)(x - 3)(x + 2)\\), com raízes \\(-2, 1\\) e 3, todas simples. Passo 4: grau ímpar e \\(a_{n} \\gt 0\\), então \\(P \\to +\\infty\\) à direita. Alternando o sinal em cada raiz: \\(P \\gt 0\\) em \\(]-2, 1[\\) e em \\(]3, +\\infty[\\)."
     },
     {
      "q": "Analise \\(f(x) = (x^{2} - 1)/(x^{2} - x - 2)\\): buraco, assíntotas.",
@@ -1278,7 +1278,7 @@
      "h": "Escalas logarítmicas na ciência",
      "p": [
       "Quando uma grandeza varia por muitas ordens de grandeza, o logaritmo comprime a escala. O nível sonoro em decibéis é \\(\\beta = 10\\cdot \\log (I/I_{0})\\): multiplicar a intensidade por 10 soma 10 dB, e multiplicar por 100 soma 20 dB. O pH é \\(-\\log [H^{+}]\\), e a magnitude de um terremoto na escala Richter também é logarítmica.",
-      "Na astronomia, a magnitude aparente é logarítmica desde Hiparco. A diferença entre duas estrelas é \\(m_{1} - m_{2} = -2{,}5\\cdot \\log (F_{1}/F_{2})\\), onde F é o fluxo. Isso significa que cinco magnitudes de diferença correspondem a um fator 100 em brilho, e uma magnitude, a um fator \\(100^{1/5} \\approx 2{,}512\\).",
+      "Na astronomia, a magnitude aparente nasceu das classes de brilho de Hiparco, e Pogson lhe deu a forma logarítmica em 1856. A diferença entre duas estrelas é \\(m_{1} - m_{2} = -2{,}5\\cdot \\log (F_{1}/F_{2})\\), onde F é o fluxo. Isso significa que cinco magnitudes de diferença correspondem a um fator 100 em brilho, e uma magnitude, a um fator \\(100^{1/5} \\approx 2{,}512\\).",
       "Gráficos log-log também são ferramenta de laboratório: uma lei de potência \\(y = kx^{n}\\) vira a reta \\(\\log y = \\log k + n\\cdot \\log x\\), cuja inclinação é o expoente \\(n\\). Foi assim que se ajustaram, por exemplo, relações entre massa e luminosidade de estrelas.",
       "Outro uso astronômico é a magnitude absoluta \\(M\\), a magnitude que a estrela teria a \\(10\\,\\mathrm{pc}\\). Como o fluxo cai com o quadrado da distância, \\(m-M=5\\log\\frac{d}{10\\,\\mathrm{pc}}\\), o chamado módulo de distância. Uma estrela com \\(m=10\\) e \\(M=0\\) está a \\(d=10\\cdot 10^{10/5}=1000\\,\\mathrm{pc}\\). O fator 5 vem de \\(2{,}5\\times 2\\), o 2 do inverso do quadrado: a mesma conta mistura logaritmo, potência e propriedade do produto.",
       "O mesmo raciocínio explica por que tantos instrumentos usam escala logarítmica: o ouvido e o olho humanos respondem aproximadamente à razão entre estímulos, não à diferença. Dobrar a intensidade de um som soma cerca de \\(3\\,\\mathrm{dB}\\), porque \\(10\\log 2\\approx 3{,}0\\), seja o som fraco ou forte."
@@ -1595,7 +1595,7 @@
      "p": [
       "Num triângulo qualquer de lados a, b, c e ângulos opostos A, B, C, valem a <b>lei dos senos</b>, \\(a/\\sen A = b/\\sen B = c/\\sen C\\), e a <b>lei dos cossenos</b>, \\(a^{2} = b^{2} + c^{2} - 2bc\\cdot \\cos A\\). A segunda generaliza Pitágoras: com \\(A = 90^\\circ\\) o último termo some.",
       "A aplicação clássica é a paralaxe estelar. À medida que a Terra orbita o Sol, uma estrela próxima parece se mover contra o fundo de estrelas distantes. O ângulo \\(p\\) (a paralaxe) é o ângulo sob o qual se vê 1 UA da estrela, logo \\(\\tg p = 1 \\,\\mathrm{UA} / d\\). Para ângulos muito pequenos \\(\\tg p \\approx p\\) (em radianos).",
-      "Um parsec é a distância em que a paralaxe vale 1 segundo de arco, \\(1/3600\\) de grau \\(\\approx 4{,}848\\times 10^{-6} \\,\\mathrm{rad}\\). Então \\(1 \\,\\mathrm{pc} = 1 \\,\\mathrm{UA} / \\tg (1'') \\approx 206\\,265 \\,\\mathrm{UA} \\approx 3{,}086\\times 10^{16} m\\). Daí sai a regra prática \\(d(\\mathrm{pc}) = 1/p('')\\): uma estrela com paralaxe de \\(0{,}1''\\) está a 10 pc.",
+      "Um parsec é a distância em que a paralaxe vale 1 segundo de arco, \\(1/3600\\) de grau \\(\\approx 4{,}848\\times 10^{-6} \\,\\mathrm{rad}\\). Então \\(1 \\,\\mathrm{pc} = 1 \\,\\mathrm{UA} / \\tg (1'') \\approx 206\\,265 \\,\\mathrm{UA} \\approx 3{,}086\\times 10^{16}\\,\\mathrm{m}\\). Daí sai a regra prática \\(d(\\mathrm{pc}) = 1/p('')\\): uma estrela com paralaxe de \\(0{,}1''\\) está a 10 pc.",
       "A lei dos cossenos sai de geometria analítica pura. Ponha o vértice \\(A\\) na origem, o lado \\(c\\) sobre o eixo \\(x\\) e o vértice \\(C\\) em \\((b\\cos A,\\,b\\sen A)\\). Então \\(B=(c,0)\\) e \\(a^2=(b\\cos A-c)^2+(b\\sen A)^2=b^2(\\cos^2A+\\sen^2A)-2bc\\cos A+c^2\\), e a identidade fundamental fecha a conta: \\(a^2=b^2+c^2-2bc\\cos A\\).",
       "Com números: a estrela mais próxima depois do Sol, Proxima Centauri, tem paralaxe de cerca de \\(0{,}768''\\). Logo \\(d\\approx\\frac{1}{0{,}768}\\approx 1{,}30\\,\\mathrm{pc}\\), ou \\(1{,}30\\times 3{,}086\\times 10^{16}\\approx 4{,}0\\times 10^{16}\\,\\mathrm{m}\\), cerca de 4,2 anos-luz. Um ângulo de \\(0{,}768''\\) é o de uma moeda de 2 cm vista a cerca de 5,4 km: é por isso que a primeira paralaxe estelar só foi medida em 1838, por Bessel."
      ]
@@ -1836,7 +1836,7 @@
     },
     {
      "f": "Parsec",
-     "v": "Distância em que a paralaxe é \\(1''\\): \\(1 \\,\\mathrm{pc} \\approx 206\\,265 \\,\\mathrm{UA} \\approx 3{,}086\\times 10^{16} m\\)."
+     "v": "Distância em que a paralaxe é \\(1''\\): \\(1 \\,\\mathrm{pc} \\approx 206\\,265 \\,\\mathrm{UA} \\approx 3{,}086\\times 10^{16}\\,\\mathrm{m}\\)."
     }
    ],
    "le": "Iezzi, Fundamentos de Matemática Elementar, vol. 3 (trigonometria); Stewart, Cálculo, vol. 1, apêndice de trigonometria.",

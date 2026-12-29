@@ -90,7 +90,7 @@
    ],
    "erros": [
     "Aplicar o fator integrante sem antes dividir pela função que multiplica \\(y'\\). Se a equação é \\(x y' + y = x^{3}\\), primeiro vire \\(y' + y/x = x^{2}\\) e só então calcule \\(\\mu\\).",
-    "Esquecer a constante de integração, ou colocá-la antes de multiplicar por \\(1/\\mu\\). Na equação linear, a constante \\(C\\) também é dividida por \\(\\mu\\).",
+    "Esquecer a constante de integração, ou somá-la só depois de dividir por \\(\\mu\\). Na equação linear, a constante \\(C\\) também é dividida por \\(\\mu\\).",
     "Dividir por \\(h(y)\\) na separação de variáveis e esquecer as soluções constantes onde \\(h(y) = 0\\), que podem ser exatamente o equilíbrio que o problema pede."
    ],
    "exercicios": [
@@ -812,7 +812,7 @@
       "32"
      ],
      "c": 3,
-     "com": "O amortecimento crítico exige \\(b^{2} = 4mk = 4\\cdot 2\\cdot 8 = 64\\), então \\(b = 8\\,\\mathrm{N\\cdot s/m}\\). A pegadinha é esquecer a raiz quadrada e responder 64 (ou 4 se tomar \\(\\sqrt{mk}\\) sem o fator 2)."
+     "com": "O amortecimento crítico exige \\(b^{2} = 4mk = 4\\cdot 2\\cdot 8 = 64\\), então \\(b = 8\\,\\mathrm{N\\cdot s/m}\\). A pegadinha é responder 4, que é \\(\\sqrt{mk}\\) sem o fator 2 (ou 4 se tomar \\(\\sqrt{mk}\\) sem o fator 2)."
     },
     {
      "q": "Para \\(y'' - 3y' + 2y = e^{x}\\), a forma correta do chute da solução particular é",
@@ -1085,7 +1085,7 @@
       "\\(Ae^{-x}\\)",
       "\\(Axe^{-x}\\)",
       "\\((A + Bx)e^{-x}\\)",
-      "A \\(\\cos x + B \\operatorname{sen} x\\)",
+      "\\(A \\cos x + B \\operatorname{sen} x\\)",
       "\\(Ax^{2}e^{-x}\\)"
      ],
      "c": 4,
@@ -1424,7 +1424,7 @@
       "\\(2\\pi\\)"
      ],
      "c": 3,
-     "com": "tan \\(\\delta = 2\\gamma\\omega/(\\omega_{0}^{2} - \\omega^{2})\\) e, para \\(\\omega \\gg \\omega_{0}\\), o denominador é negativo, com \\(\\delta\\) indo para \\(\\pi\\): a resposta fica em oposição à força. Em \\(\\omega = \\omega_{0}\\) vale \\(\\pi/2\\), e para \\(\\omega \\ll \\omega_{0}\\) vale perto de 0."
+     "com": "\\(\\operatorname{tg}\\delta = 2\\gamma\\omega/(\\omega_{0}^{2} - \\omega^{2})\\) e, para \\(\\omega \\gg \\omega_{0}\\), o denominador é negativo, com \\(\\delta\\) indo para \\(\\pi\\): a resposta fica em oposição à força. Em \\(\\omega = \\omega_{0}\\) vale \\(\\pi/2\\), e para \\(\\omega \\ll \\omega_{0}\\) vale perto de 0."
     },
     {
      "q": "Uma massa de \\(0{,}2\\,\\mathrm{kg}\\) numa mola de \\(80\\,\\mathrm{N/m}\\) tem frequência natural, em rad/s, de",
@@ -1790,7 +1790,7 @@
   {
    "t": "Sistemas de EDOs e plano de fase",
    "min": 27,
-   "intro": "Quando duas ou mais grandezas se influenciam mutuamente, como presas e predadores, duas massas acopladas ou as populações de um circuito, uma EDO só não basta. Sistemas de EDOs organizam o problema com matrizes, e os autovalores contam a história completa do comportamento.",
+   "intro": "Quando duas ou mais grandezas se influenciam mutuamente, como presas e predadores, duas massas acopladas ou as correntes de um circuito, uma EDO só não basta. Sistemas de EDOs organizam o problema com matrizes, e os autovalores contam a história completa do comportamento.",
    "secoes": [
     {
      "h": "Do problema acoplado ao sistema de primeira ordem",
@@ -2129,7 +2129,7 @@
       "O degrau \\(u(t - c)\\) modela algo que liga no instante \\(c\\), como uma chave fechando num circuito. O <b>delta de Dirac</b> \\(\\delta(t - c)\\) modela um impulso, um golpe de martelo: uma força enorme durante um tempo curtíssimo, com integral finita (o impulso transferido). Sua transformada é \\(\\mathcal{L}\\{\\delta(t - c)\\} = e^{-cs}\\). Esses forçamentos são trabalhosos para os coeficientes indeterminados, mas triviais para Laplace.",
       "Para um sistema linear com condições iniciais nulas, \\(Y(s) = H(s)F(s)\\), em que \\(H(s)\\) é a <b>função de transferência</b>. Para \\(m y'' + b y' + k y = f(t)\\), \\(H(s) = 1/(ms^{2} + bs + k)\\). A resposta ao impulso unitário é a transformada inversa de \\(H\\), e a resposta a qualquer força é a convolução dessa resposta com \\(f\\). Esse é o conceito central para engenheiros de controle e para quem estuda sistemas lineares em geral.",
       "A resposta ao impulso amarra vários conteúdos. Para \\(y'' + \\omega^{2}y = \\delta(t)\\) com repouso inicial, \\((s^{2} + \\omega^{2})Y = 1\\), \\(Y = H(s) = 1/(s^{2} + \\omega^{2})\\) e \\(h(t) = \\operatorname{sen} (\\omega t)/\\omega\\): é exatamente a função de Green \\(G(t, 0)\\) da variação de parâmetros. A resposta a uma força qualquer é a convolução \\(y = h * f\\), a integral de Duhamel. Fisicamente, uma martelada num sino de repouso faz ele vibrar com a frequência natural, e o som de uma batida contínua é a soma de muitas marteladinhas.",
-      "Fazendo \\(s = i\\omega\\) em \\(H(s)\\) obtém-se a <b>resposta em frequência</b>. Para o oscilador amortecido, \\(H(i\\omega) = 1/(k - m\\omega^{2} + ib\\omega)\\), cujo módulo é a curva de ressonância \\(A(\\omega)/F_{0}\\) das oscilações forçadas e cujo argumento é o atraso de fase. Os diagramas de Bode usados em controle e em eletrônica são gráficos desse módulo e dessa fase. Assim, olhar os polos de \\(H\\) no plano \\(s\\) diz tudo: a parte real dá a estabilidade e o decaimento, a parte imaginária dá a frequência de oscilação, e a proximidade de um polo do eixo imaginário mede o quão aguda é a ressonância."
+      "Fazendo \\(s = i\\omega\\) em \\(H(s)\\) obtém-se a <b>resposta em frequência</b>. Para o oscilador amortecido, \\(H(i\\omega) = 1/(k - m\\omega^{2} + ib\\omega)\\), cujo módulo é a curva de ressonância \\(A(\\omega)/F_{0}\\) das oscilações forçadas e cujo argumento, com o sinal trocado, é o atraso de fase. Os diagramas de Bode usados em controle e em eletrônica são gráficos desse módulo e dessa fase. Assim, olhar os polos de \\(H\\) no plano \\(s\\) diz tudo: a parte real dá a estabilidade e o decaimento, a parte imaginária dá a frequência de oscilação, e a proximidade de um polo do eixo imaginário mede o quão aguda é a ressonância."
      ]
     }
    ],

@@ -25,8 +25,8 @@ for _x in PT_PLANO.values():
 # (\( \) inline, \[ \] em destaque) e aqui tudo vira HTML do KaTeX na geração (sem JS no navegador; só o CSS e as fontes em katex/).
 import subprocess
 _KATEX = os.path.expanduser("~/.local/share/katex-build/node_modules/katex/dist/")
-_TEX_RE = re.compile(r"\\\((.+?)\\\)|\\\[(.+?)\\\]([.,;:](?!\d))?", re.S)  # pontuação logo depois de \] entra na fórmula, como no LaTeX
-def _tx(m): return (m.group(1), False) if m.group(1) is not None else (m.group(2) + ("\\," + m.group(3) if m.group(3) else ""), True)
+_TEX_RE = re.compile(r"\\\((.+?)\\\)([.,;:!?)]+(?=\s|<|$))?|\\\[(.+?)\\\]([.,;:](?!\d))?", re.S)  # pontuação logo depois de \] entra na fórmula, como no LaTeX
+def _tx(m): return (m.group(1), False) if m.group(1) is not None else (m.group(3) + ("\\," + m.group(4) if m.group(4) else ""), True)
 def _pt_tex_tudo():
     pend, strs = {}, []
     def anda(x, dono, k):
@@ -43,7 +43,9 @@ def _pt_tex_tudo():
     if not pend: return
     r = subprocess.run([os.path.expanduser("~/.local/node/bin/node"), AQUI + "/plataforma_teste/katex_render.js"], input=json.dumps({v: [t, d] for (t, d), v in pend.items()}), capture_output=True, text=True, check=True)
     html_ = json.loads(r.stdout)
-    sub = lambda m: html_[pend[_tx(m)]]
+    def sub(m):  # V96: a pontuação depois da fórmula entra no último bloco dela, para nunca cair sozinha na linha de baixo
+        h, p = html_[pend[_tx(m)]], m.group(2) or ""
+        return h if not p else (h[:-21] + p + h[-21:] if h.endswith("</span>" * 3) else h + p)
     for dono, k in strs: dono[k] = _TEX_RE.sub(sub, dono[k])
     print("plataforma-teste: %d fórmulas TeX renderizadas com KaTeX" % len(pend))
 import copy
@@ -73,6 +75,48 @@ for _x in PT_PLANO.values():
             for _s in _d["secoes"]:
                 if _s.get("v", {}).get("tipo") == "formula" and not _s["v"]["tex"].startswith("\\["): _s["v"]["tex"] = "\\[" + _s["v"]["tex"] + "\\]"
             _a["did"] = _d
+# 29/12 (V95): reforço da aula (plataforma_teste/reforco/<slug>.json): metas, cenas ilustradas, dicas, pergunta rápida por seção,
+# método e exemplos em três níveis.
+# 29/12 (V97): tira a estampa de fundo (azulejo, listra, tijolo) das cenas prontas; só peças repetidas desenhadas antes do assunto
+import re,collections
+_IL_SVG=re.compile(r'(<svg[^>]*viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"[^>]*>)(.*?)(</svg>)',re.S)
+_IL_EL=re.compile(r'<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="([\d.]+)" rx="[\d.]+" class="([^"]+)"/>')
+_IL_FUNDO=set('s1 s2 s3 s4 ni1 ni2 ni3 wo1 wo2 wo3 cr1 cr2 vm1 vm2 vm3 lz ns gv'.split())
+def _il_cena(sv):
+    x0,_,W,H=map(float,sv.group(2,3,4,5)); d=sv.group(6)
+    i=0;L=[]
+    while True:
+        m=_IL_EL.match(d,i)
+        if not m: break
+        L.append((m.start(),m.end(),*map(float,m.group(1,2,3,4)),m.group(5))); i=m.end()
+    g=collections.defaultdict(list)
+    for e in L:
+        if e[6] in _IL_FUNDO: g[(e[6],round(e[5]))].append(e)
+    fora=[]
+    for (k,h),v in g.items():
+        if len(v)<5: continue
+        esp=max(e[2]+e[4] for e in v)-min(e[2] for e in v)
+        grande=max(e[4]*e[5] for e in v)>.2*W*H
+        if grande or esp<.7*W: continue
+        if len(v)>=10 or h>=.5*H: fora+=v          # azulejo e tijolo, ou listra alta
+    if not fora: return sv.group(0),0
+    fora.sort(); o='';p=0
+    for e in fora: o+=d[p:e[0]];p=e[1]
+    return sv.group(1)+o+d[p:]+sv.group(7),len(fora)
+def limpa_il(il):
+    n=[0]
+    def f(m):
+        s,k=_il_cena(m);n[0]+=k;return s
+    return _IL_SVG.sub(f,il),n[0]
+for _f in glob.glob(AQUI + "/plataforma_teste/reforco/*.json"):
+    _d = json.load(open(_f, encoding="utf-8"))
+    for _x in PT_PLANO.values():
+        for _m in _x["modulos"]:
+            if slug(_m["t"]) == _d["slug"]:
+                for _a in _m["aulas"]:
+                    if _a["t"] in _d["aulas"] and len(_d["aulas"][_a["t"]]["secoes"]) == len(_a.get("secoes", [])): _a["rf"] = _d["aulas"][_a["t"]]
+                    for _s in (_a.get("rf") or {}).get("secoes", []):
+                        if _s.get("il"): _s["il"] = limpa_il(_s["il"])[0]
 def _sb_visual(v):
     """Desenha o visual da explicação simples (SVG/HTML nas cores do ano)."""
     t, T, leg = v["tipo"], (lambda x: e(str(x))), v.get("leg", "")
@@ -124,8 +168,16 @@ def _sb_visual(v):
     elif t == "formula": return '<div class="vz-f"><div>%s</div><ul>%s</ul></div>' % (v["tex"], "".join("<li>%s</li>" % T(x) for x in v["leg"]))
     return r + ('<p class="vz-l">%s</p>' % T(leg) if leg and isinstance(leg, str) else "")
 
-def _pt_simples(s):
-    return ['<div class="sb"><p class="sb-s">%s</p>%s<div class="sb-ex"><b>Exemplo rápido</b><ol>%s</ol></div></div>' % (s["s"], '<div class="sb-v">%s</div>' % _sb_visual(s["v"]) if s.get("v") else "", "".join("<li>%s</li>" % x for x in s["ex"])), '<p class="sb-m">Com mais detalhe</p>']
+def _passos(r):
+    """V95: resolução escrita como "Passo 1: … Passo 2: …" vira lista numerada."""
+    q = re.split(r"(?=\bPasso \d+\b)", r); ini, q = q[0].strip(), q[1:]
+    if len(q) < 2 or any(len(re.findall(r"<%s\b" % t, x)) != x.count("</%s>" % t) for x in [ini] + q for t in ("b", "span", "i", "em", "strong", "p", "div")): return "<p>%s</p>" % r
+    L = []
+    for x in q:
+        x = re.sub(r"^Passo \d+(\s*\(([^)<]*)\))?\s*[:.,;–-]?\s*", lambda m: (m.group(2) + ": ") if m.group(2) else "", x).strip(); L.append(x[:1].upper() + x[1:])
+    return ("<p>%s</p>" % ini if ini else "") + '<ol class="rf-ps rf-pz">%s</ol>' % "".join("<li>%s</li>" % x for x in L)
+def _pt_simples(s, cena=None):
+    return ['<div class="sb"><p class="sb-s">%s</p>%s<div class="sb-ex"><b>Exemplo rápido</b><ol>%s</ol></div></div>' % (s["s"], '<div class="sb-v%s">%s</div>' % (" sb-il" if cena else "", cena or _sb_visual(s["v"])) if cena or s.get("v") else "", "".join("<li>%s</li>" % x for x in s["ex"])), '<p class="sb-m">Com mais detalhe</p>']
 
 _pt_tex_tudo()
 
@@ -152,7 +204,7 @@ def _pt_marca(c, n):
     """Marcação do vídeo de cada aula, para casar com o arquivo gravado: FIS-M2-A05 = Física, disciplina 2, aula 5 do curso."""
     return "%s-M%d-A%02d" % (PT_CURSOS[c]["sigla"], PT_CURSOS[c]["aulas"][n - 1][2] + 1, n)
 
-_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "jogo.css", "jogo.js", "escola.css", "escola.js", "arcade.js", "jornada.js", "app.css", "app.js", "sw.js", "oficiais.json", "cursos.py"] + sorted("sims/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/sims/*.js")) + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")) + sorted("didatica/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/didatica/*.json")) + sorted("marca/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/marca/*.svg")))).hexdigest()[:8]  # quebra o cache a cada mudança
+_PT_V = hashlib.md5(b"".join(open(AQUI + "/plataforma_teste/" + f, "rb").read() for f in ["pt.css", "pt.js", "jogo.css", "jogo.js", "escola.css", "escola.js", "arcade.js", "jornada.js", "app.css", "app.js", "sw.js", "oficiais.json", "cursos.py"] + sorted("sims/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/sims/*.js")) + sorted("conteudo/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json")) + sorted("didatica/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/didatica/*.json")) + sorted("reforco/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/reforco/*.json")) + sorted("marca/" + os.path.basename(g) for g in glob.glob(AQUI + "/plataforma_teste/marca/*.svg")))).hexdigest()[:8]  # quebra o cache a cada mudança
 _PT_ICO = {  # ícones de traço (24 × 24)
     "inicio": "M4 11l8-7 8 7v9h-5v-6H9v6H4z", "ranking": "M8 21h8M12 17v4M6 4h12v4a6 6 0 0 1-12 0zM6 6H3a3 3 0 0 0 3 4M18 6h3a3 3 0 0 1-3 4",
     "conquistas": "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z", "plano": "M4 5h16v15H4zM4 9h16M9 3v4M15 3v4", "vestibulares": "M3 9l9-5 9 5-9 5zM7 11.2V16c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.8M21 9v6",
@@ -235,16 +287,36 @@ def _pt_materia(a):
     did = a.get("did")
     if did: h.append('<div class="sb-in"><p class="sb-fr">%s</p><p class="sb-ga">%s</p><h3>Palavras novas</h3><dl>%s</dl></div>' % (did["frase"], did["gancho"], "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (p, q) for p, q in did["palavras"])))
     elif a.get("intro"): h.append('<p class="intro">%s</p>' % a["intro"])
+    rf = a.get("rf")
+    if rf: h.append('<div class="rf-me"><div><h3>Ao terminar, você vai conseguir</h3><ul>%s</ul></div><p><b>Antes de começar, lembre:</b> %s</p></div>' % ("".join("<li>%s</li>" % x for x in rf["metas"]), " · ".join(rf["antes"])))
     for k, sec in enumerate(a["secoes"]):
-        h.append('<h2 id="s%d">%s</h2>' % (k + 1, sec["h"])); h += _pt_simples(did["secoes"][k]) if did else []; h += ["<p>%s</p>" % p for p in sec["p"]]
+        rs = rf["secoes"][k] if rf else {}
+        h.append('<h2 id="s%d"%s>%s</h2>' % (k + 1, ' data-de="Parte %d de %d"' % (k + 1, len(a["secoes"])) if rf else "", sec["h"])); sb = _pt_simples(did["secoes"][k]) if did else []
+        if rf:
+            troca = did and rs.get("il") and did["secoes"][k].get("v", {}).get("tipo") in ("setas", "barra", "barras", None)  # a cena entra no lugar do desenho simples
+            if troca: sb = _pt_simples(did["secoes"][k], '%s<p class="vz-l">%s</p>' % (rs["il"].replace("{P}", "../../../personagens/"), rs["leg"]))
+            h += sb[:1]
+            if rs.get("il") and not troca: h.append('<figure class="fig rf-il">%s<figcaption>%s</figcaption></figure>' % (rs["il"].replace("{P}", "../../../personagens/"), rs["leg"]))
+            if rs.get("dica"): h.append('<aside class="rf-di"><b>%s</b><p>%s</p></aside>' % tuple(rs["dica"]))
+            if rs.get("ch") and not a.get("missao"): h.append('<div class="rf-ch"><b>Confira se entendeu</b><p>%s</p><div class="rf-op">%s</div><p class="rf-rs" role="status" hidden></p></div>' % (rs["ch"][0], "".join('<button type="button" data-rf="%d"><span>%s</span><template>%s</template></button>' % (c, o, x) for o, c, x in rs["ch"][1])))
+            h.append('<details class="rf-ap"%s><summary><span>Aprofundar</span><small>explicação completa, com mais detalhes</small></summary>%s</details>' % ("" if did and a.get("missao") else " open", "".join("<p>%s</p>" % p for p in sec["p"]) + ("".join('<figure class="fig">%s<figcaption>%s</figcaption></figure>' % (g["svg"], g.get("leg", "")) for g in a.get("figs", []) if g.get("s", 0) == k and "<script" not in g.get("svg", "")) if rs.get("il") else "")))
+        else: h += sb + ["<p>%s</p>" % p for p in sec["p"]]
         for fg in a.get("figs", []):  # 08/12 (noite): ilustrações SVG da aula, depois da seção indicada
-            if fg.get("s", 0) == k and "<script" not in fg.get("svg", ""):
+            if fg.get("s", 0) == k and not rs.get("il") and "<script" not in fg.get("svg", ""):
                 h.append('<figure class="fig">%s<figcaption>%s</figcaption></figure>' % (fg["svg"], fg.get("leg", "")))
     if did: h.append('<div class="sb-re"><h3>Guarde isto</h3><ul>%s</ul></div>' % "".join("<li>%s</li>" % x for x in did["resumo"]))
     if a.get("formulas"):
         h.append('<div class="box fx"><span class="rot">Fórmulas-chave</span><ul>%s</ul></div>' % "".join('<li>%s<small>%s</small></li>' % (('<div class="fx-f">%s</div>' if "katex" in f["f"] else '<span class="f">%s</span>') % f["f"], f.get("d", "")) for f in a["formulas"]))
-    for k, x in enumerate(a.get("exemplos", [])):
-        h.append('<div class="box ex"><span class="rot">Exemplo resolvido %d</span><p>%s</p><details><summary>Ver a resolução</summary><p>%s</p></details></div>' % (k + 1, x["q"], x["r"]))
+    if rf:  # exemplos do fácil ao desafio, com o passo e o motivo de cada um
+        h.append('<div class="rf-mt"><h3>Como resolver</h3><ol>%s</ol></div>' % "".join("<li>%s</li>" % x for x in rf["metodo"]))
+        nv, EX = ["Fácil", "Médio", "Desafio"], a.get("exemplos", [])
+        for j in range(3):
+            for x in [y for y in rf["exemplos"] if y["nv"] == nv[j]]:
+                h.append('<div class="box ex rf-ex" data-n="%d"><span class="rot">%s</span><p>%s</p><details><summary>Ver a resolução</summary><ol class="rf-ps">%s</ol><p class="rf-cf"><b>Confira.</b> %s</p></details></div>' % (j, nv[j], x["q"], "".join("<li><span>%s</span><b>%s</b></li>" % tuple(y) for y in x["p"]), x["c"]))
+            for x in (EX[j:j + 1] if j < 2 else EX[2:]):
+                h.append('<div class="box ex" data-n="%d"><span class="rot">%s</span><p>%s</p><details><summary>Ver a resolução</summary>%s</details></div>' % (j, nv[j], x["q"], _passos(x["r"])))
+    for k, x in enumerate([] if rf else a.get("exemplos", [])):
+        h.append('<div class="box ex"><span class="rot">Exemplo resolvido %d</span><p>%s</p><details><summary>Ver a resolução</summary>%s</details></div>' % (k + 1, x["q"], _passos(x["r"])))
     if a.get("erros"):
         h.append('<div class="box er"><span class="rot">Erros comuns</span><ul>%s</ul></div>' % "".join("<li>%s</li>" % x for x in a["erros"]))
     if a.get("exercicios"):

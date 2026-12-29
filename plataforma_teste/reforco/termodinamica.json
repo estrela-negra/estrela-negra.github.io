@@ -1,0 +1,1668 @@
+{
+ "slug": "termodinamica",
+ "aulas": {
+  "Sistemas, propriedades e estado": {
+   "metas": [
+    "Escolher a fronteira e dizer se o sistema é fechado ou volume de controle.",
+    "Separar propriedades de grandezas que dependem do caminho.",
+    "Converter pressão manométrica em absoluta e Celsius em kelvin.",
+    "Comparar energia interna, cinética e potencial na mesma unidade."
+   ],
+   "antes": [
+    "Pressão: força dividida por área",
+    "Energia cinética e potencial",
+    "Unidades: Pa, kPa, J e kJ"
+   ],
+   "metodo": [
+    "Desenhe o equipamento e passe uma linha tracejada em volta do que interessa.",
+    "Marque com setas tudo o que cruza a linha: massa, calor e trabalho. Isso decide o tipo de sistema.",
+    "Anote as propriedades conhecidas de cada estado e veja se há duas independentes.",
+    "Passe pressões para absolutas e temperaturas para kelvin.",
+    "Compare as formas de energia em kJ/kg e corte as que forem muito pequenas."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Pote vedado com água, em que só o calor atravessa a linha tracejada, e secador de cabelo, em que o ar entra e sai\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"258\" width=\"320\" height=\"42\" rx=\"0\" class=\"s2\"/><g transform=\"translate(0 20) scale(1 1)\"><ellipse cx=\"144\" cy=\"238\" rx=\"66\" ry=\"8\" class=\"so\"/><rect x=\"88\" y=\"96\" width=\"104\" height=\"142\" rx=\"16\" class=\"cr0\"/><path d=\"M88 150h104v72q0 16 -16 16h-72q-16 0 -16 -16z\" class=\"az1\"/><path d=\"M162 150h30v72q0 16 -16 16h-14z\" class=\"az2\"/><rect x=\"98\" y=\"106\" width=\"9\" height=\"118\" rx=\"4\" class=\"lz\"/><rect x=\"94\" y=\"76\" width=\"92\" height=\"22\" rx=\"5\" class=\"ni3\"/><rect x=\"156\" y=\"76\" width=\"30\" height=\"22\" rx=\"5\" class=\"ni2\"/><rect x=\"64\" y=\"54\" width=\"152\" height=\"200\" rx=\"18\" class=\"tj\"/><g transform=\"translate(300 166) rotate(180.00)\"><path d=\"M0 -6.5H66.7V-17.55L94.0 0L66.7 17.55V6.5H0Z\" class=\"fz3\"/><path d=\"M0 0H94.0L66.7 17.55V6.5H0Z\" class=\"fz3s\"/></g><rect x=\"226.5\" y=\"115.85\" width=\"71\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"262\" y=\"136.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">calor</text></g><rect x=\"58\" y=\"14.8\" width=\"164\" height=\"24.8\" rx=\"8\" class=\"tg fz2\"/><text x=\"140\" y=\"33.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">Sistema fechado</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 300\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"320\" y=\"258\" width=\"320\" height=\"42\" rx=\"0\" class=\"s2\"/><path d=\"M452 236q2 40 60 38t126 6\" class=\"ln\"/><path d=\"M422 168h44l-8 74q-1 8 -8 8h-22q-7 0 -7 -8z\" class=\"vm2\"/><path d=\"M448 168h18l-8 74q-1 8 -8 8h-8z\" class=\"vm3\"/><path d=\"M420 88h46l78 18v52l-78 18h-46q-44 0 -44 -44t44 -44z\" class=\"vm1\"/><path d=\"M376 132h168v26l-78 18h-46q-44 0 -44 -44z\" class=\"vm2\"/><rect x=\"538\" y=\"100\" width=\"16\" height=\"64\" rx=\"3\" class=\"ni3\"/><rect x=\"538\" y=\"132\" width=\"16\" height=\"32\" rx=\"3\" class=\"ni2\"/><circle cx=\"420\" cy=\"132\" r=\"26\" class=\"ni3\"/><circle cx=\"420\" cy=\"132\" r=\"18\" class=\"ni2\"/><circle cx=\"420\" cy=\"132\" r=\"7\" class=\"ci2\"/><rect x=\"434\" y=\"190\" width=\"12\" height=\"26\" rx=\"5\" class=\"cr1\"/><rect x=\"366\" y=\"66\" width=\"200\" height=\"194\" rx=\"18\" class=\"tj\"/><g transform=\"translate(326 132) rotate(0.00)\"><path d=\"M0 -6.0H20.8V-16.200000000000003L46.0 0L20.8 16.200000000000003V6.0H0Z\" class=\"fz1\"/><path d=\"M0 0H46.0L20.8 16.200000000000003V6.0H0Z\" class=\"fz1s\"/></g><g transform=\"translate(556 132) rotate(0.00)\"><path d=\"M0 -6.0H48.8V-16.200000000000003L74.0 0L48.8 16.200000000000003V6.0H0Z\" class=\"fz1\"/><path d=\"M0 0H74.0L48.8 16.200000000000003V6.0H0Z\" class=\"fz1s\"/></g><rect x=\"579.8\" y=\"81.85\" width=\"40.4\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"600\" y=\"102.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">ar</text><rect x=\"369.6\" y=\"14.8\" width=\"192.8\" height=\"24.8\" rx=\"8\" class=\"tg fz2\"/><text x=\"466\" y=\"33.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">Volume de controle</text></svg></div>",
+     "leg": "No pote, só a energia cruza a linha tracejada. No secador, o ar também cruza: entra por trás e sai pela frente.",
+     "dica": [
+      "Dica",
+      "Antes de escrever qualquer equação, desenhe uma seta para cada coisa que cruza a linha. Se nenhuma seta for de massa, o sistema é fechado."
+     ],
+     "ch": [
+      "A fronteira envolve uma geladeira inteira, ligada e de porta fechada. O que cruza a linha?",
+      [
+       [
+        "Energia, mas não massa",
+        1,
+        "Isso: entra energia elétrica e sai calor. O fluido que resfria circula dentro e nunca cruza a linha."
+       ],
+       [
+        "Massa e energia",
+        0,
+        "O fluido refrigerante circula, mas só por dentro da linha. Com a porta fechada, nenhuma massa sai."
+       ],
+       [
+        "Nada: é um sistema isolado",
+        0,
+        "A geladeira recebe energia elétrica e solta calor na cozinha, então há energia cruzando a linha."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Montanha com duas trilhas que saem do mesmo ponto, uma direta e outra em ziguezague, que chegam ao mesmo cume a 800 metros\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"262\" width=\"440\" height=\"48\" rx=\"0\" class=\"s2\"/><path d=\"M14 262L186 60L214 82L238 74L364 262Z\" class=\"s3\"/><path d=\"M186 60L214 82L238 74L364 262H226L204 176L216 120Z\" class=\"s4\"/><path d=\"M186 60L214 82L238 74L254 98L230 92L214 112L194 88L170 100L151.9 100Z\" class=\"cr0\"/><path d=\"M186 60L96 262\" class=\"lc\"/><path d=\"M186 60L254 124L150 164L288 208L96 262\" class=\"q4\"/><circle cx=\"186\" cy=\"60\" r=\"8\" class=\"vm2\"/><circle cx=\"186\" cy=\"60\" r=\"3.5\" class=\"cr0\"/><circle cx=\"96\" cy=\"262\" r=\"8\" class=\"ni2\"/><path d=\"M200 60H400\" class=\"tj\"/><path d=\"M390 62L390 260M384.0 62.0L396.0 62.0M384.0 260.0L396.0 260.0\" class=\"ln\"/><rect x=\"353\" y=\"143.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"390\" y=\"165.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">800 m</text></svg></div>",
+     "leg": "As duas trilhas sobem os mesmos 800 m: a altitude é como uma propriedade. A distância andada muda com o caminho, como o calor e o trabalho.",
+     "dica": [
+      "Macete",
+      "Maiúscula costuma ser do sistema todo (\\(V\\), \\(U\\), \\(H\\)) e minúscula, por quilograma (\\(v\\), \\(u\\), \\(h\\)). As exceções: \\(P\\) e \\(T\\) são intensivas, e a massa \\(m\\) é extensiva."
+     ],
+     "ch": [
+      "Um gás vai do estado 1 ao estado 2 por dois caminhos diferentes. O que pode mudar de um caminho para o outro?",
+      [
+       [
+        "A variação de energia interna",
+        0,
+        "Energia interna é propriedade: a variação só depende dos estados 1 e 2."
+       ],
+       [
+        "A temperatura final",
+        0,
+        "O estado 2 é o mesmo nos dois casos, então a temperatura final também é."
+       ],
+       [
+        "O trabalho realizado",
+        1,
+        "Isso: o trabalho depende do caminho, como a distância andada na trilha."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Panela de pressão com manômetro em 80 kPa ao lado de uma coluna com 100 da atmosfera mais 80 do manômetro, total de 180 kPa\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"254\" width=\"440\" height=\"56\" rx=\"0\" class=\"s2\"/><ellipse cx=\"154\" cy=\"256\" rx=\"120\" ry=\"9\" class=\"so\"/><rect x=\"28\" y=\"150\" width=\"34\" height=\"17\" rx=\"8\" class=\"ni2\"/><rect x=\"238\" y=\"150\" width=\"48\" height=\"17\" rx=\"8\" class=\"ni2\"/><path d=\"M56 142h188v88q0 24 -24 24h-140q-24 0 -24 -24z\" class=\"ci1\"/><path d=\"M184 142h60v88q0 24 -24 24h-50q14 -20 14 -44z\" class=\"ci2\"/><rect x=\"68\" y=\"158\" width=\"9\" height=\"70\" rx=\"4\" class=\"lz\"/><path d=\"M62 136q6 -26 88 -26t88 26z\" class=\"ci2\"/><path d=\"M170 111q62 3 68 25h-60z\" class=\"ci3\"/><rect x=\"50\" y=\"134\" width=\"200\" height=\"13\" rx=\"5\" class=\"ci3\"/><rect x=\"145\" y=\"92\" width=\"10\" height=\"22\" rx=\"0\" class=\"ci3\"/><circle cx=\"150\" cy=\"62\" r=\"38\" class=\"ni2\"/><circle cx=\"150\" cy=\"62\" r=\"32\" class=\"cr0\"/><path d=\"M125.8 76.0L130.9 73.0\" class=\"ln\"/><path d=\"M122.4 57.1L128.3 58.2\" class=\"ln\"/><path d=\"M132.0 40.6L135.9 45.1\" class=\"ln\"/><path d=\"M150.0 34.0L150.0 40.0\" class=\"ln\"/><path d=\"M168.0 40.6L164.1 45.1\" class=\"ln\"/><path d=\"M177.6 57.1L171.7 58.2\" class=\"ln\"/><path d=\"M174.2 76.0L169.1 73.0\" class=\"ln\"/><path d=\"M150 62L162.9 46.7\" class=\"q2\"/><circle cx=\"150\" cy=\"62\" r=\"4.5\" class=\"ni2\"/><rect x=\"189.6\" y=\"26.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"232\" y=\"48.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">80 kPa</text><ellipse cx=\"364\" cy=\"256\" rx=\"46\" ry=\"7\" class=\"so\"/><rect x=\"330\" y=\"144\" width=\"66\" height=\"110\" rx=\"0\" class=\"cr1\"/><rect x=\"374\" y=\"144\" width=\"22\" height=\"110\" rx=\"0\" class=\"cr2\"/><rect x=\"330\" y=\"56\" width=\"66\" height=\"88\" rx=\"0\" class=\"vm1\"/><rect x=\"374\" y=\"56\" width=\"22\" height=\"88\" rx=\"0\" class=\"vm2\"/><text x=\"362\" y=\"206\" text-anchor=\"middle\" font-size=\"20\" class=\"b\">100</text><text x=\"362\" y=\"107\" text-anchor=\"middle\" font-size=\"20\" class=\"b cl\">80</text><rect x=\"315.2\" y=\"16.9\" width=\"95.6\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"363\" y=\"38.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">180 kPa</text><text x=\"363\" y=\"284\" text-anchor=\"middle\" font-size=\"17\" class=\"b\">absoluta</text></svg></div>",
+     "leg": "O manômetro da panela marca 80 kPa. Somando os 100 kPa da atmosfera, a pressão absoluta lá dentro é 180 kPa.",
+     "dica": [
+      "Na prova",
+      "Se o enunciado diz que um instrumento marca o valor, desconfie: é pressão relativa. Se fala em estado, tabela ou equação do gás, a pressão é absoluta."
+     ],
+     "ch": [
+      "O manômetro de um tanque marca zero. O que isso garante?",
+      [
+       [
+        "Que há vácuo total lá dentro",
+        0,
+        "Vácuo total seria pressão absoluta zero. O manômetro mostra só a diferença para o ar de fora."
+       ],
+       [
+        "Que a pressão interna é igual à atmosférica",
+        1,
+        "Isso: a diferença é zero, então a pressão absoluta dentro vale o mesmo que a de fora."
+       ],
+       [
+        "Que o tanque está vazio",
+        0,
+        "Pode haver bastante gás, desde que esteja na mesma pressão do ar de fora."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Garrafa com um litro de água aquecida em 1 grau Celsius e a mesma garrafa no topo de um prédio de 426 metros\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"258\" width=\"320\" height=\"52\" rx=\"0\" class=\"s2\"/><g transform=\"translate(130 258) scale(1.75 1.75)\"><ellipse cx=\"2\" cy=\"1\" rx=\"27\" ry=\"4\" class=\"so\"/><path d=\"M-9 -96h18v14q15 8 15 24v52q0 6 -6 6h-36q-6 0 -6 -6v-52q0 -16 15 -24z\" class=\"cr0\"/><path d=\"M-24 -58h48v52q0 6 -6 6h-36q-6 0 -6 -6z\" class=\"az1\"/><path d=\"M8 -58h16v52q0 6 -6 6h-10z\" class=\"az2\"/><rect x=\"-18\" y=\"-52\" width=\"5\" height=\"42\" rx=\"2\" class=\"lz\"/><rect x=\"-11\" y=\"-106\" width=\"22\" height=\"13\" rx=\"3\" class=\"vm1\"/><rect x=\"3\" y=\"-106\" width=\"8\" height=\"13\" rx=\"3\" class=\"vm2\"/></g><rect x=\"212\" y=\"86\" width=\"30\" height=\"150\" rx=\"15\" class=\"cr0\"/><circle cx=\"227\" cy=\"240\" r=\"24\" class=\"cr0\"/><circle cx=\"227\" cy=\"240\" r=\"17\" class=\"vm1\"/><rect x=\"221\" y=\"150\" width=\"12\" height=\"84\" rx=\"4\" class=\"vm1\"/><rect x=\"228\" y=\"150\" width=\"5\" height=\"84\" rx=\"2\" class=\"vm2\"/><path d=\"M236 110h-6\" class=\"ln\"/><path d=\"M236 132h-6\" class=\"ln\"/><path d=\"M236 154h-6\" class=\"ln\"/><path d=\"M236 176h-6\" class=\"ln\"/><path d=\"M236 198h-6\" class=\"ln\"/><rect x=\"184.6\" y=\"40.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"227\" y=\"62.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">+ 1 °C</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 310\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"ni1\"/><rect x=\"320\" y=\"276\" width=\"320\" height=\"34\" rx=\"0\" class=\"ni3\"/><path d=\"M414 276V100h20V84h54v16h20v176z\" class=\"ci2\"/><path d=\"M470 84h18v16h20v176h-38z\" class=\"ci3\"/><rect x=\"424\" y=\"112\" width=\"38\" height=\"5\" rx=\"1\" class=\"go1\"/><rect x=\"424\" y=\"126.5\" width=\"38\" height=\"5\" rx=\"1\" class=\"go1\"/><rect x=\"424\" y=\"141\" width=\"38\" height=\"5\" rx=\"1\" class=\"go1\"/><rect x=\"424\" y=\"155.5\" width=\"38\" height=\"5\" rx=\"1\" class=\"go1\"/><rect x=\"424\" y=\"170\" width=\"38\" height=\"5\" rx=\"1\" class=\"go1\"/><rect x=\"424\" y=\"184.5\" width=\"38\" height=\"5\" rx=\"1\" class=\"go1\"/><rect x=\"424\" y=\"199\" width=\"38\" height=\"5\" rx=\"1\" class=\"go1\"/><rect x=\"424\" y=\"213.5\" width=\"38\" height=\"5\" rx=\"1\" class=\"go1\"/><rect x=\"424\" y=\"228\" width=\"38\" height=\"5\" rx=\"1\" class=\"go1\"/><rect x=\"424\" y=\"242.5\" width=\"38\" height=\"5\" rx=\"1\" class=\"go1\"/><rect x=\"424\" y=\"257\" width=\"38\" height=\"5\" rx=\"1\" class=\"go1\"/><g transform=\"translate(454 84) scale(0.55 0.55)\"><ellipse cx=\"2\" cy=\"1\" rx=\"27\" ry=\"4\" class=\"so\"/><path d=\"M-9 -96h18v14q15 8 15 24v52q0 6 -6 6h-36q-6 0 -6 -6v-52q0 -16 15 -24z\" class=\"cr0\"/><path d=\"M-24 -58h48v52q0 6 -6 6h-36q-6 0 -6 -6z\" class=\"az1\"/><path d=\"M8 -58h16v52q0 6 -6 6h-10z\" class=\"az2\"/><rect x=\"-18\" y=\"-52\" width=\"5\" height=\"42\" rx=\"2\" class=\"lz\"/><rect x=\"-11\" y=\"-106\" width=\"22\" height=\"13\" rx=\"3\" class=\"vm1\"/><rect x=\"3\" y=\"-106\" width=\"8\" height=\"13\" rx=\"3\" class=\"vm2\"/></g><path d=\"M556 276V84M550 276h12M550 84h12\" class=\"lc\"/><rect x=\"519\" y=\"162.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"556\" y=\"184.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">426 m</text></svg></div>",
+     "leg": "Aquecer 1 kg de água em 1 °C exige a mesma energia que erguê-lo até o topo de um prédio de 426 m.",
+     "dica": [
+      "Macete",
+      "Guarde a régua: 1 kJ/kg equivale a subir uns 100 m ou a chegar a uns 45 m/s. Se o problema tem bem menos que isso, a parte mecânica quase não pesa."
+     ],
+     "ch": [
+      "Um gás é comprimido num cilindro com isolamento térmico perfeito. A energia interna dele:",
+      [
+       [
+        "Aumenta",
+        1,
+        "Isso: o pistão entrega energia como trabalho e nenhum calor sai. O gás esquenta."
+       ],
+       [
+        "Fica igual, pois não há calor",
+        0,
+        "Sem calor não quer dizer sem energia: o trabalho do pistão também entra na conta."
+       ],
+       [
+        "Diminui, pois o volume cai",
+        0,
+        "Quem comprime entrega energia ao gás. A energia interna sobe, mesmo com volume menor."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Um botijão de cozinha tem volume interno de 31,5 L e guarda 13 kg de gás liquefeito. Calcule o volume específico médio e a massa específica média do conteúdo.",
+     "p": [
+      [
+       "Passe o volume para metros cúbicos, a unidade usada nas tabelas.",
+       "\\(V=31{,}5\\,\\mathrm{L}=0{,}0315\\,\\mathrm{m^3}\\)"
+      ],
+      [
+       "Divida volume por massa para achar o volume específico.",
+       "\\(v=0{,}0315/13\\approx 0{,}00242\\,\\mathrm{m^3/kg}\\)"
+      ],
+      [
+       "A massa específica é o inverso.",
+       "\\(\\rho=13/0{,}0315\\approx 413\\,\\mathrm{kg/m^3}\\)"
+      ]
+     ],
+     "c": "Deu menos que a água (1000 kg/m³) e muito mais que um gás comum (perto de 1 kg/m³). Faz sentido: a maior parte do conteúdo é líquida, com um pouco de vapor em cima."
+    },
+    {
+     "nv": "Médio",
+     "q": "Numa panela de pressão, o vapor escapa por um furo de 5 mm² quando consegue erguer o peso apoiado sobre ele. Qual deve ser a massa desse peso para a pressão manométrica ser 80 kPa? Qual é a pressão absoluta, com atmosfera de 100 kPa?",
+     "p": [
+      [
+       "O sistema é o peso, no instante em que começa a subir. O ar empurra por cima e o vapor por baixo: sobra a pressão manométrica.",
+       "\\(P_{\\text{man}}\\,A=m\\,g\\)"
+      ],
+      [
+       "Passe a área para metros quadrados e ache a força.",
+       "\\(80\\,000\\times 5\\times 10^{-6}=0{,}40\\,\\mathrm{N}\\)"
+      ],
+      [
+       "Divida por \\(g\\) para achar a massa.",
+       "\\(m=0{,}40/9{,}81\\approx 0{,}041\\,\\mathrm{kg}=41\\,\\mathrm{g}\\)"
+      ],
+      [
+       "Some a atmosfera para ter a pressão absoluta.",
+       "\\(P=80+100=180\\,\\mathrm{kPa}\\)"
+      ]
+     ],
+     "c": "41 g é a massa de umas seis moedas de 1 real, coerente com um pesinho de panela. Se o furo tivesse o dobro da área, o peso precisaria do dobro da massa."
+    },
+    {
+     "nv": "Desafio",
+     "q": "A água de uma cachoeira cai 80 m. Despreze o atrito com o ar e a evaporação. (a) Com que velocidade ela chega embaixo? (b) Quanto a água esquenta depois que se acalma no poço? (c) Que altura daria 1 °C? Use \\(c=4{,}18\\,\\mathrm{kJ/kg\\cdot K}\\).",
+     "p": [
+      [
+       "Trabalhe com 1 kg de água. Ache a energia potencial no alto.",
+       "\\(gz=9{,}81\\times 80\\approx 785\\,\\mathrm{J/kg}\\)"
+      ],
+      [
+       "Na queda, ela vira energia cinética.",
+       "\\(V=\\sqrt{2\\times 785}\\approx 39{,}6\\,\\mathrm{m/s}\\)"
+      ],
+      [
+       "No poço a água para. A energia cinética vira energia interna, sem calor trocado.",
+       "\\(\\Delta T=785/4180\\approx 0{,}19\\,\\mathrm{K}\\)"
+      ],
+      [
+       "Para 1 °C, iguale a energia potencial ao aquecimento de 1 K.",
+       "\\(z=4180/9{,}81\\approx 426\\,\\mathrm{m}\\)"
+      ]
+     ],
+     "c": "426 m é pouco mais de 5 vezes 80 m, e 1 °C é pouco mais de 5 vezes 0,19 °C. A massa de água sumiu da conta, porque aparece igual nas duas formas de energia."
+    }
+   ]
+  },
+  "Substâncias puras, tabelas de vapor e gás ideal": {
+   "metas": [
+    "Descobrir a fase da água comparando o estado com a saturação.",
+    "Localizar um estado no diagrama com o domo.",
+    "Usar título e interpolação para tirar propriedades das tabelas.",
+    "Decidir quando o modelo de gás ideal é confiável."
+   ],
+   "antes": [
+    "Pressão absoluta e temperatura em kelvin",
+    "Volume específico: volume por massa",
+    "Média ponderada"
+   ],
+   "metodo": [
+    "Anote as duas propriedades conhecidas, com pressão absoluta.",
+    "Abra a tabela de saturação e compare: menor que o valor do líquido, entre os dois ou maior que o do vapor.",
+    "Dentro do domo, ache o título. Com ele, tire todas as outras propriedades.",
+    "Fora do domo, vá à tabela de superaquecido e interpole. Para líquido comprimido, use o líquido saturado à mesma temperatura.",
+    "Para gases longe da condensação, use \\(Pv=RT\\).",
+    "Confira se o título ficou entre 0 e 1."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-3 il-u\" role=\"img\" aria-label=\"Três cilindros com pistão: água líquida a 20 graus, fervendo a 100 graus e só vapor a 200 graus, cada vez com mais volume\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"0 0 214 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"214\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"252\" width=\"214\" height=\"58\" rx=\"0\" class=\"s2\"/><ellipse cx=\"111\" cy=\"252\" rx=\"74\" ry=\"8\" class=\"so\"/><rect x=\"57\" y=\"68\" width=\"100\" height=\"172\" rx=\"0\" class=\"cr0\"/><rect x=\"57\" y=\"212\" width=\"100\" height=\"28\" rx=\"0\" class=\"az2\"/><rect x=\"57\" y=\"212\" width=\"68\" height=\"28\" rx=\"0\" class=\"az1\"/><rect x=\"47\" y=\"68\" width=\"10\" height=\"182\" rx=\"3\" class=\"ci2\"/><rect x=\"157\" y=\"68\" width=\"10\" height=\"182\" rx=\"3\" class=\"ci3\"/><rect x=\"47\" y=\"240\" width=\"120\" height=\"10\" rx=\"3\" class=\"ci3\"/><rect x=\"58\" y=\"196\" width=\"98\" height=\"16\" rx=\"2\" class=\"ni3\"/><rect x=\"127\" y=\"196\" width=\"29\" height=\"16\" rx=\"2\" class=\"ni2\"/><rect x=\"83\" y=\"174\" width=\"48\" height=\"22\" rx=\"4\" class=\"go1\"/><rect x=\"115\" y=\"174\" width=\"16\" height=\"22\" rx=\"4\" class=\"go2\"/><rect x=\"63.4\" y=\"14.8\" width=\"87.2\" height=\"24.8\" rx=\"8\" class=\"tg fz2\"/><text x=\"107\" y=\"33.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">Líquido</text><rect x=\"71.5\" y=\"263.85\" width=\"71\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"107\" y=\"284.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">20 °C</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"214 0 214 310\" aria-hidden=\"true\"><rect x=\"214\" y=\"0\" width=\"214\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"214\" y=\"252\" width=\"214\" height=\"58\" rx=\"0\" class=\"s2\"/><ellipse cx=\"325\" cy=\"252\" rx=\"74\" ry=\"8\" class=\"so\"/><rect x=\"271\" y=\"68\" width=\"100\" height=\"172\" rx=\"0\" class=\"cr0\"/><rect x=\"271\" y=\"166\" width=\"100\" height=\"74\" rx=\"0\" class=\"cr0\"/><rect x=\"271\" y=\"216\" width=\"100\" height=\"24\" rx=\"0\" class=\"az2\"/><rect x=\"271\" y=\"216\" width=\"68\" height=\"24\" rx=\"0\" class=\"az1\"/><circle cx=\"287\" cy=\"232\" r=\"3.4\" class=\"cr0\"/><circle cx=\"303\" cy=\"224\" r=\"3.4\" class=\"cr0\"/><circle cx=\"319\" cy=\"234\" r=\"3.4\" class=\"cr0\"/><circle cx=\"335\" cy=\"225\" r=\"3.4\" class=\"cr0\"/><circle cx=\"353\" cy=\"232\" r=\"3.4\" class=\"cr0\"/><circle cx=\"331.324\" cy=\"198.479\" r=\"4.2\" class=\"az2\"/><circle cx=\"281.436\" cy=\"189.366\" r=\"4.2\" class=\"az2\"/><circle cx=\"358.242\" cy=\"195.416\" r=\"4.2\" class=\"az2\"/><circle cx=\"354.676\" cy=\"177.736\" r=\"4.2\" class=\"az2\"/><circle cx=\"318.402\" cy=\"182.137\" r=\"4.2\" class=\"az2\"/><circle cx=\"302.477\" cy=\"204.239\" r=\"4.2\" class=\"az2\"/><circle cx=\"296.594\" cy=\"181.111\" r=\"4.2\" class=\"az2\"/><circle cx=\"283.394\" cy=\"206.274\" r=\"4.2\" class=\"az2\"/><rect x=\"261\" y=\"68\" width=\"10\" height=\"182\" rx=\"3\" class=\"ci2\"/><rect x=\"371\" y=\"68\" width=\"10\" height=\"182\" rx=\"3\" class=\"ci3\"/><rect x=\"261\" y=\"240\" width=\"120\" height=\"10\" rx=\"3\" class=\"ci3\"/><rect x=\"272\" y=\"150\" width=\"98\" height=\"16\" rx=\"2\" class=\"ni3\"/><rect x=\"341\" y=\"150\" width=\"29\" height=\"16\" rx=\"2\" class=\"ni2\"/><rect x=\"297\" y=\"128\" width=\"48\" height=\"22\" rx=\"4\" class=\"go1\"/><rect x=\"329\" y=\"128\" width=\"16\" height=\"22\" rx=\"4\" class=\"go2\"/><rect x=\"272.6\" y=\"14.8\" width=\"96.8\" height=\"24.8\" rx=\"8\" class=\"tg fz2\"/><text x=\"321\" y=\"33.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">Fervendo</text><rect x=\"280.4\" y=\"263.85\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg fz3\"/><text x=\"321\" y=\"284.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">100 °C</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"428 0 214 310\" aria-hidden=\"true\"><rect x=\"428\" y=\"0\" width=\"214\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"428\" y=\"252\" width=\"214\" height=\"58\" rx=\"0\" class=\"s2\"/><ellipse cx=\"539\" cy=\"252\" rx=\"74\" ry=\"8\" class=\"so\"/><rect x=\"485\" y=\"68\" width=\"100\" height=\"172\" rx=\"0\" class=\"cr0\"/><rect x=\"485\" y=\"110\" width=\"100\" height=\"130\" rx=\"0\" class=\"cr0\"/><circle cx=\"559.641\" cy=\"211.881\" r=\"4.2\" class=\"az2\"/><circle cx=\"533.743\" cy=\"148.563\" r=\"4.2\" class=\"az2\"/><circle cx=\"493.038\" cy=\"193.898\" r=\"4.2\" class=\"az2\"/><circle cx=\"532.501\" cy=\"204.85\" r=\"4.2\" class=\"az2\"/><circle cx=\"515.907\" cy=\"209.616\" r=\"4.2\" class=\"az2\"/><circle cx=\"554.305\" cy=\"165.783\" r=\"4.2\" class=\"az2\"/><circle cx=\"509.211\" cy=\"181.559\" r=\"4.2\" class=\"az2\"/><circle cx=\"560.63\" cy=\"149.004\" r=\"4.2\" class=\"az2\"/><circle cx=\"500.878\" cy=\"141.279\" r=\"4.2\" class=\"az2\"/><circle cx=\"572.915\" cy=\"185.508\" r=\"4.2\" class=\"az2\"/><circle cx=\"560.662\" cy=\"229.33\" r=\"4.2\" class=\"az2\"/><circle cx=\"495.387\" cy=\"159.836\" r=\"4.2\" class=\"az2\"/><circle cx=\"542.489\" cy=\"129.135\" r=\"4.2\" class=\"az2\"/><circle cx=\"558.357\" cy=\"120.928\" r=\"4.2\" class=\"az2\"/><circle cx=\"524.702\" cy=\"162.976\" r=\"4.2\" class=\"az2\"/><circle cx=\"503.654\" cy=\"231.986\" r=\"4.2\" class=\"az2\"/><circle cx=\"575.258\" cy=\"219.825\" r=\"4.2\" class=\"az2\"/><circle cx=\"507.459\" cy=\"121.472\" r=\"4.2\" class=\"az2\"/><circle cx=\"530.929\" cy=\"223.818\" r=\"4.2\" class=\"az2\"/><circle cx=\"574.163\" cy=\"167.669\" r=\"4.2\" class=\"az2\"/><circle cx=\"524.121\" cy=\"124.883\" r=\"4.2\" class=\"az2\"/><circle cx=\"553.175\" cy=\"191.901\" r=\"4.2\" class=\"az2\"/><rect x=\"475\" y=\"68\" width=\"10\" height=\"182\" rx=\"3\" class=\"ci2\"/><rect x=\"585\" y=\"68\" width=\"10\" height=\"182\" rx=\"3\" class=\"ci3\"/><rect x=\"475\" y=\"240\" width=\"120\" height=\"10\" rx=\"3\" class=\"ci3\"/><rect x=\"486\" y=\"94\" width=\"98\" height=\"16\" rx=\"2\" class=\"ni3\"/><rect x=\"555\" y=\"94\" width=\"29\" height=\"16\" rx=\"2\" class=\"ni2\"/><rect x=\"511\" y=\"72\" width=\"48\" height=\"22\" rx=\"4\" class=\"go1\"/><rect x=\"543\" y=\"72\" width=\"16\" height=\"22\" rx=\"4\" class=\"go2\"/><rect x=\"486.6\" y=\"14.8\" width=\"96.8\" height=\"24.8\" rx=\"8\" class=\"tg fz2\"/><text x=\"535\" y=\"33.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">Só vapor</text><rect x=\"494.4\" y=\"263.85\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"535\" y=\"284.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">200 °C</text></svg></div>",
+     "leg": "Água aquecida à pressão atmosférica. Enquanto há líquido e vapor juntos, a temperatura fica em 100 °C. O volume do vapor está fora de escala.",
+     "dica": [
+      "Curiosidade",
+      "Em La Paz, a cerca de 3600 m de altitude, a água ferve perto de 88 °C. Por isso o arroz demora mais: a água fervendo lá é menos quente."
+     ],
+     "ch": [
+      "A água já ferve numa panela aberta e você aumenta o fogo. A temperatura da água:",
+      [
+       [
+        "Sobe junto com o fogo",
+        0,
+        "Com líquido e vapor juntos, a pressão fixa a temperatura. A energia extra forma vapor mais depressa."
+       ],
+       [
+        "Continua igual",
+        1,
+        "Isso: a pressão é a do ar, então a temperatura de fervura não muda. A água só seca mais rápido."
+       ],
+       [
+        "Cai, porque evapora mais",
+        0,
+        "A evaporação consome a energia extra, mas não derruba a temperatura de saturação."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Diagrama de temperatura por volume específico da água, com o domo de saturação, o ponto crítico e um aquecimento a 1 megapascal\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"s1\"/><rect x=\"22\" y=\"16\" width=\"396\" height=\"298\" rx=\"16\" class=\"cr0\"/><path d=\"M135.7 276.0L136.0 261.3L136.4 246.5L137.0 231.8L137.6 217.0L138.3 202.3L139.1 187.5L140.0 172.8L141.2 158.1L142.5 143.3L144.1 128.6L146.3 113.8L149.7 99.1L151.9 93.2L155.9 87.3L164.6 85.0L176.7 87.3L185.4 93.2L191.5 99.1L203.8 113.8L214.8 128.6L225.5 143.3L236.4 158.1L248.0 172.8L260.5 187.5L274.2 202.3L289.6 217.0L307.0 231.8L327.0 246.5L350.3 261.3L378.0 276.0Z\" class=\"s2\"/><path d=\"M135.7 276.0L136.0 261.3L136.4 246.5L137.0 231.8L137.6 217.0L138.3 202.3L139.1 187.5L140.0 172.8L141.2 158.1L142.5 143.3L144.1 128.6L146.3 113.8L149.7 99.1L151.9 93.2L155.9 87.3L164.6 85.0L176.7 87.3L185.4 93.2L191.5 99.1L203.8 113.8L214.8 128.6L225.5 143.3L236.4 158.1L248.0 172.8L260.5 187.5L274.2 202.3L289.6 217.0L307.0 231.8L327.0 246.5L350.3 261.3L378.0 276.0\" class=\"q1\"/><path d=\"M64 276H404l-7 -4m7 4l-7 4M64 276V38l-4 7m4 -7l4 7\" class=\"ei\"/><path d=\"M135.7 276.0L136.4 246.5L137.6 217.0L138.4 199.4L271.4 199.4L272.9 187.5L276.1 158.1L278.7 128.6L280.6 105.0\" class=\"q2\"/><circle cx=\"164.617\" cy=\"84.9526\" r=\"8\" class=\"vm2\"/><circle cx=\"164.617\" cy=\"84.9526\" r=\"3.5\" class=\"cr0\"/><text x=\"180.617\" y=\"76.9526\" text-anchor=\"start\" font-size=\"17\" class=\"b\">ponto crítico</text><text x=\"97.5532\" y=\"200\" text-anchor=\"middle\" font-size=\"17\" class=\"b\">líquido</text><text x=\"222\" y=\"250\" text-anchor=\"middle\" font-size=\"17\" class=\"b\">líquido + vapor</text><text x=\"364\" y=\"150\" text-anchor=\"middle\" font-size=\"17\" class=\"b\">vapor</text><text x=\"80\" y=\"50\" text-anchor=\"start\" font-size=\"18\" class=\"b\">T</text><text x=\"396\" y=\"300\" text-anchor=\"middle\" font-size=\"18\" class=\"b\">v</text></svg></div>",
+     "leg": "A linha vermelha é um aquecimento a 1 MPa: sobe no líquido, fica plana a 180 °C dentro do domo e volta a subir no vapor. O eixo \\(v\\) é logarítmico.",
+     "dica": [
+      "Na prova",
+      "Esboce o domo e marque o ponto antes de abrir a tabela. Saber de que lado você está já diz qual tabela usar e evita o erro mais caro da questão."
+     ],
+     "ch": [
+      "Vapor a 500 °C é resfriado até 100 °C sob 25 MPa constantes. Você veria a fronteira entre líquido e vapor aparecer?",
+      [
+       [
+        "Sim, a 100 °C",
+        0,
+        "100 °C é a fervura à pressão atmosférica. Aqui a pressão é cerca de 250 vezes maior."
+       ],
+       [
+        "Sim, a 374 °C",
+        0,
+        "374 °C é a temperatura do ponto crítico, mas a pressão de 25 MPa passa acima dele."
+       ],
+       [
+        "Não, a passagem é contínua",
+        1,
+        "Isso: 25 MPa supera os 22 MPa do ponto crítico. O caminho passa por cima do domo."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Tanque com dez bolas de um quilograma: três no vapor e sete no líquido\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"262\" width=\"440\" height=\"48\" rx=\"0\" class=\"s2\"/><ellipse cx=\"224\" cy=\"266\" rx=\"150\" ry=\"9\" class=\"so\"/><rect x=\"84\" y=\"52\" width=\"272\" height=\"212\" rx=\"34\" class=\"ci3\"/><rect x=\"84\" y=\"52\" width=\"232\" height=\"212\" rx=\"34\" class=\"ci2\"/><rect x=\"98\" y=\"66\" width=\"244\" height=\"184\" rx=\"24\" class=\"cr0\"/><path d=\"M98 172h244v54q0 24 -24 24h-196q-24 0 -24 -24z\" class=\"az1\"/><path d=\"M98 172h244v7h-244z\" class=\"az2\"/><circle cx=\"142\" cy=\"104\" r=\"15\" class=\"vm2\"/><circle cx=\"140.2\" cy=\"102.5\" r=\"12.6\" class=\"vm1\"/><ellipse cx=\"136.6\" cy=\"97.7\" rx=\"3.6\" ry=\"2.25\" class=\"lz\" transform=\"rotate(-35 136.6 97.7)\"/><circle cx=\"226\" cy=\"132\" r=\"15\" class=\"vm2\"/><circle cx=\"224.2\" cy=\"130.5\" r=\"12.6\" class=\"vm1\"/><ellipse cx=\"220.6\" cy=\"125.7\" rx=\"3.6\" ry=\"2.25\" class=\"lz\" transform=\"rotate(-35 220.6 125.7)\"/><circle cx=\"300\" cy=\"98\" r=\"15\" class=\"vm2\"/><circle cx=\"298.2\" cy=\"96.5\" r=\"12.6\" class=\"vm1\"/><ellipse cx=\"294.6\" cy=\"91.7\" rx=\"3.6\" ry=\"2.25\" class=\"lz\" transform=\"rotate(-35 294.6 91.7)\"/><circle cx=\"142\" cy=\"204\" r=\"15\" class=\"ro2\"/><circle cx=\"140.2\" cy=\"202.5\" r=\"12.6\" class=\"ro1\"/><ellipse cx=\"136.6\" cy=\"197.7\" rx=\"3.6\" ry=\"2.25\" class=\"lz\" transform=\"rotate(-35 136.6 197.7)\"/><circle cx=\"194\" cy=\"204\" r=\"15\" class=\"ro2\"/><circle cx=\"192.2\" cy=\"202.5\" r=\"12.6\" class=\"ro1\"/><ellipse cx=\"188.6\" cy=\"197.7\" rx=\"3.6\" ry=\"2.25\" class=\"lz\" transform=\"rotate(-35 188.6 197.7)\"/><circle cx=\"246\" cy=\"204\" r=\"15\" class=\"ro2\"/><circle cx=\"244.2\" cy=\"202.5\" r=\"12.6\" class=\"ro1\"/><ellipse cx=\"240.6\" cy=\"197.7\" rx=\"3.6\" ry=\"2.25\" class=\"lz\" transform=\"rotate(-35 240.6 197.7)\"/><circle cx=\"298\" cy=\"204\" r=\"15\" class=\"ro2\"/><circle cx=\"296.2\" cy=\"202.5\" r=\"12.6\" class=\"ro1\"/><ellipse cx=\"292.6\" cy=\"197.7\" rx=\"3.6\" ry=\"2.25\" class=\"lz\" transform=\"rotate(-35 292.6 197.7)\"/><circle cx=\"168\" cy=\"232\" r=\"15\" class=\"ro2\"/><circle cx=\"166.2\" cy=\"230.5\" r=\"12.6\" class=\"ro1\"/><ellipse cx=\"162.6\" cy=\"225.7\" rx=\"3.6\" ry=\"2.25\" class=\"lz\" transform=\"rotate(-35 162.6 225.7)\"/><circle cx=\"220\" cy=\"232\" r=\"15\" class=\"ro2\"/><circle cx=\"218.2\" cy=\"230.5\" r=\"12.6\" class=\"ro1\"/><ellipse cx=\"214.6\" cy=\"225.7\" rx=\"3.6\" ry=\"2.25\" class=\"lz\" transform=\"rotate(-35 214.6 225.7)\"/><circle cx=\"272\" cy=\"232\" r=\"15\" class=\"ro2\"/><circle cx=\"270.2\" cy=\"230.5\" r=\"12.6\" class=\"ro1\"/><ellipse cx=\"266.6\" cy=\"225.7\" rx=\"3.6\" ry=\"2.25\" class=\"lz\" transform=\"rotate(-35 266.6 225.7)\"/><rect x=\"366.4\" y=\"94.9\" width=\"63.2\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"398\" y=\"116.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">3 kg</text><rect x=\"366.4\" y=\"194.9\" width=\"63.2\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"398\" y=\"216.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">7 kg</text></svg></div>",
+     "leg": "Cada bola é 1 kg de água. Das 10 bolas, 3 estão no vapor: o título é \\(3/10=0{,}30\\).",
+     "dica": [
+      "Macete",
+      "A conta do título avisa a região. Deu maior que 1? É vapor superaquecido. Deu negativo? É líquido comprimido. Troque de tabela e recomece."
+     ],
+     "ch": [
+      "No tanque do desenho, mais 2 kg de líquido evaporam. Qual é o novo título?",
+      [
+       [
+        "0,50",
+        1,
+        "Isso: o vapor passa a 5 kg e a massa total continua 10 kg."
+       ],
+       [
+        "0,43",
+        0,
+        "Isso seria 3 dividido por 7, vapor sobre líquido. O título divide pela massa total."
+       ],
+       [
+        "0,32",
+        0,
+        "Evaporar 2 kg não soma 0,02. São 2 kg em 10 kg, ou seja, 0,20 a mais no título."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Duas lupas: no ar da sala há poucas moléculas, bem afastadas; no vapor de caldeira há muitas, bem próximas\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s1\"/><g transform=\"translate(140 142) scale(1 1)\"><g transform=\"rotate(50)\"><rect x=\"92\" y=\"-9\" width=\"74\" height=\"18\" rx=\"8\" class=\"wo1\"/><rect x=\"92\" y=\"1\" width=\"74\" height=\"8\" rx=\"4\" class=\"wo3\"/></g></g><circle cx=\"143\" cy=\"147\" r=\"97\" class=\"so\"/><circle cx=\"140\" cy=\"142\" r=\"97\" class=\"go2\"/><circle cx=\"139\" cy=\"140.5\" r=\"94\" class=\"go1\"/><circle cx=\"140\" cy=\"142\" r=\"88\" class=\"cr0\"/><circle cx=\"102\" cy=\"108\" r=\"7\" class=\"ro2\"/><circle cx=\"101.16\" cy=\"107.3\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"99.48\" cy=\"105.06\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 99.48 105.06)\"/><circle cx=\"184\" cy=\"148\" r=\"7\" class=\"ro2\"/><circle cx=\"183.16\" cy=\"147.3\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"181.48\" cy=\"145.06\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 181.48 145.06)\"/><circle cx=\"120\" cy=\"190\" r=\"7\" class=\"ro2\"/><circle cx=\"119.16\" cy=\"189.3\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"117.48\" cy=\"187.06\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 117.48 187.06)\"/><rect x=\"82\" y=\"14.8\" width=\"116\" height=\"24.8\" rx=\"8\" class=\"tg fz2\"/><text x=\"140\" y=\"33.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">Ar da sala</text><rect x=\"113\" y=\"266.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"150\" y=\"288.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">Z ≈ 1</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 310\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s2\"/><g transform=\"translate(460 142) scale(1 1)\"><g transform=\"rotate(50)\"><rect x=\"92\" y=\"-9\" width=\"74\" height=\"18\" rx=\"8\" class=\"wo1\"/><rect x=\"92\" y=\"1\" width=\"74\" height=\"8\" rx=\"4\" class=\"wo3\"/></g></g><circle cx=\"463\" cy=\"147\" r=\"97\" class=\"so\"/><circle cx=\"460\" cy=\"142\" r=\"97\" class=\"go2\"/><circle cx=\"459\" cy=\"140.5\" r=\"94\" class=\"go1\"/><circle cx=\"460\" cy=\"142\" r=\"88\" class=\"cr0\"/><circle cx=\"452.571\" cy=\"151.324\" r=\"7\" class=\"ro2\"/><circle cx=\"451.731\" cy=\"150.624\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"450.051\" cy=\"148.384\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 450.051 148.384)\"/><circle cx=\"410.807\" cy=\"143.858\" r=\"7\" class=\"ro2\"/><circle cx=\"409.967\" cy=\"143.158\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"408.287\" cy=\"140.918\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 408.287 140.918)\"/><circle cx=\"484.012\" cy=\"160.028\" r=\"7\" class=\"ro2\"/><circle cx=\"483.172\" cy=\"159.328\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"481.492\" cy=\"157.088\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 481.492 157.088)\"/><circle cx=\"384.34\" cy=\"146.427\" r=\"7\" class=\"ro2\"/><circle cx=\"383.5\" cy=\"145.727\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"381.82\" cy=\"143.487\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 381.82 143.487)\"/><circle cx=\"411.672\" cy=\"101.743\" r=\"7\" class=\"ro2\"/><circle cx=\"410.832\" cy=\"101.043\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"409.152\" cy=\"98.8031\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 409.152 98.8031)\"/><circle cx=\"454.374\" cy=\"132.723\" r=\"7\" class=\"ro2\"/><circle cx=\"453.534\" cy=\"132.023\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"451.854\" cy=\"129.783\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 451.854 129.783)\"/><circle cx=\"462.983\" cy=\"163.886\" r=\"7\" class=\"ro2\"/><circle cx=\"462.143\" cy=\"163.186\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"460.463\" cy=\"160.946\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 460.463 160.946)\"/><circle cx=\"485.342\" cy=\"135.343\" r=\"7\" class=\"ro2\"/><circle cx=\"484.502\" cy=\"134.643\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"482.822\" cy=\"132.403\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 482.822 132.403)\"/><circle cx=\"492.418\" cy=\"113.183\" r=\"7\" class=\"ro2\"/><circle cx=\"491.578\" cy=\"112.483\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"489.898\" cy=\"110.243\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 489.898 110.243)\"/><circle cx=\"427.09\" cy=\"74.9549\" r=\"7\" class=\"ro2\"/><circle cx=\"426.25\" cy=\"74.2549\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"424.57\" cy=\"72.0149\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 424.57 72.0149)\"/><circle cx=\"444.462\" cy=\"196.067\" r=\"7\" class=\"ro2\"/><circle cx=\"443.622\" cy=\"195.367\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"441.942\" cy=\"193.127\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 441.942 193.127)\"/><circle cx=\"534.936\" cy=\"125.998\" r=\"7\" class=\"ro2\"/><circle cx=\"534.096\" cy=\"125.298\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"532.416\" cy=\"123.058\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 532.416 123.058)\"/><circle cx=\"480.195\" cy=\"185.448\" r=\"7\" class=\"ro2\"/><circle cx=\"479.355\" cy=\"184.748\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"477.675\" cy=\"182.508\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 477.675 182.508)\"/><circle cx=\"395.594\" cy=\"115.883\" r=\"7\" class=\"ro2\"/><circle cx=\"394.754\" cy=\"115.183\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"393.074\" cy=\"112.943\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 393.074 112.943)\"/><circle cx=\"500.254\" cy=\"82.4067\" r=\"7\" class=\"ro2\"/><circle cx=\"499.414\" cy=\"81.7067\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"497.734\" cy=\"79.4667\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 497.734 79.4667)\"/><circle cx=\"411.747\" cy=\"178.175\" r=\"7\" class=\"ro2\"/><circle cx=\"410.907\" cy=\"177.475\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"409.227\" cy=\"175.235\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 409.227 175.235)\"/><circle cx=\"482.42\" cy=\"82.1752\" r=\"7\" class=\"ro2\"/><circle cx=\"481.58\" cy=\"81.4752\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"479.9\" cy=\"79.2352\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 479.9 79.2352)\"/><circle cx=\"414.871\" cy=\"125.507\" r=\"7\" class=\"ro2\"/><circle cx=\"414.031\" cy=\"124.807\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"412.351\" cy=\"122.567\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 412.351 122.567)\"/><circle cx=\"433.317\" cy=\"110.227\" r=\"7\" class=\"ro2\"/><circle cx=\"432.477\" cy=\"109.527\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"430.797\" cy=\"107.287\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 430.797 107.287)\"/><circle cx=\"475.8\" cy=\"121.986\" r=\"7\" class=\"ro2\"/><circle cx=\"474.96\" cy=\"121.286\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"473.28\" cy=\"119.046\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 473.28 119.046)\"/><circle cx=\"517.178\" cy=\"92.5211\" r=\"7\" class=\"ro2\"/><circle cx=\"516.338\" cy=\"91.8211\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"514.658\" cy=\"89.5811\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 514.658 89.5811)\"/><circle cx=\"469.261\" cy=\"196.974\" r=\"7\" class=\"ro2\"/><circle cx=\"468.421\" cy=\"196.274\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"466.741\" cy=\"194.034\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 466.741 194.034)\"/><circle cx=\"425.714\" cy=\"207.108\" r=\"7\" class=\"ro2\"/><circle cx=\"424.874\" cy=\"206.408\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"423.194\" cy=\"204.168\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 423.194 204.168)\"/><circle cx=\"496.986\" cy=\"173.776\" r=\"7\" class=\"ro2\"/><circle cx=\"496.146\" cy=\"173.076\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"494.466\" cy=\"170.836\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 494.466 170.836)\"/><circle cx=\"505.323\" cy=\"198.702\" r=\"7\" class=\"ro2\"/><circle cx=\"504.483\" cy=\"198.002\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"502.803\" cy=\"195.762\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 502.803 195.762)\"/><circle cx=\"442.596\" cy=\"178.666\" r=\"7\" class=\"ro2\"/><circle cx=\"441.756\" cy=\"177.966\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"440.076\" cy=\"175.726\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 440.076 175.726)\"/><circle cx=\"457.029\" cy=\"99.9146\" r=\"7\" class=\"ro2\"/><circle cx=\"456.189\" cy=\"99.2146\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"454.509\" cy=\"96.9746\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 454.509 96.9746)\"/><circle cx=\"523.293\" cy=\"166.958\" r=\"7\" class=\"ro2\"/><circle cx=\"522.453\" cy=\"166.258\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"520.773\" cy=\"164.018\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 520.773 164.018)\"/><circle cx=\"521.109\" cy=\"115.006\" r=\"7\" class=\"ro2\"/><circle cx=\"520.269\" cy=\"114.306\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"518.589\" cy=\"112.066\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 518.589 112.066)\"/><circle cx=\"452.954\" cy=\"67.8573\" r=\"7\" class=\"ro2\"/><circle cx=\"452.114\" cy=\"67.1573\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"450.434\" cy=\"64.9173\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 450.434 64.9173)\"/><circle cx=\"534.468\" cy=\"147.765\" r=\"7\" class=\"ro2\"/><circle cx=\"533.628\" cy=\"147.065\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"531.948\" cy=\"144.825\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 531.948 144.825)\"/><circle cx=\"489.542\" cy=\"211.537\" r=\"7\" class=\"ro2\"/><circle cx=\"488.702\" cy=\"210.837\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"487.022\" cy=\"208.597\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 487.022 208.597)\"/><circle cx=\"506.967\" cy=\"151.807\" r=\"7\" class=\"ro2\"/><circle cx=\"506.127\" cy=\"151.107\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"504.447\" cy=\"148.867\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 504.447 148.867)\"/><circle cx=\"446.549\" cy=\"213.271\" r=\"7\" class=\"ro2\"/><circle cx=\"445.709\" cy=\"212.571\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"444.029\" cy=\"210.331\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 444.029 210.331)\"/><circle cx=\"437.434\" cy=\"160.684\" r=\"7\" class=\"ro2\"/><circle cx=\"436.594\" cy=\"159.984\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"434.914\" cy=\"157.744\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 434.914 157.744)\"/><circle cx=\"511.818\" cy=\"129.774\" r=\"7\" class=\"ro2\"/><circle cx=\"510.978\" cy=\"129.074\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"509.298\" cy=\"126.834\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 509.298 126.834)\"/><circle cx=\"460.886\" cy=\"182.272\" r=\"7\" class=\"ro2\"/><circle cx=\"460.046\" cy=\"181.572\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"458.366\" cy=\"179.332\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 458.366 179.332)\"/><circle cx=\"464.384\" cy=\"83.3948\" r=\"7\" class=\"ro2\"/><circle cx=\"463.544\" cy=\"82.6948\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"461.864\" cy=\"80.4548\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 461.864 80.4548)\"/><circle cx=\"521.261\" cy=\"186.352\" r=\"7\" class=\"ro2\"/><circle cx=\"520.421\" cy=\"185.652\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"518.741\" cy=\"183.412\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 518.741 183.412)\"/><circle cx=\"431.549\" cy=\"126.336\" r=\"7\" class=\"ro2\"/><circle cx=\"430.709\" cy=\"125.636\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"429.029\" cy=\"123.396\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 429.029 123.396)\"/><circle cx=\"447.591\" cy=\"86.8056\" r=\"7\" class=\"ro2\"/><circle cx=\"446.751\" cy=\"86.1056\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"445.071\" cy=\"83.8656\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 445.071 83.8656)\"/><circle cx=\"399.911\" cy=\"165.085\" r=\"7\" class=\"ro2\"/><circle cx=\"399.071\" cy=\"164.385\" r=\"5.88\" class=\"ro1\"/><ellipse cx=\"397.391\" cy=\"162.145\" rx=\"1.68\" ry=\"1.05\" class=\"lz\" transform=\"rotate(-35 397.391 162.145)\"/><rect x=\"368.4\" y=\"14.8\" width=\"183.2\" height=\"24.8\" rx=\"8\" class=\"tg fz2\"/><text x=\"460\" y=\"33.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">Vapor de caldeira</text><rect x=\"416.8\" y=\"266.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"470\" y=\"288.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">Z = 0,85</text></svg></div>",
+     "leg": "No ar da sala, as moléculas quase não se notam. No vapor a 10 MPa e 400 °C, estão perto e se atraem: o volume fica 15% abaixo do ideal.",
+     "dica": [
+      "Macete",
+      "Com \\(R\\) em kJ/(kg·K), use pressão em kPa e volume em m³. As unidades fecham sozinhas, porque \\(1\\,\\mathrm{kPa\\cdot m^3}=1\\,\\mathrm{kJ}\\)."
+     ],
+     "ch": [
+      "Em qual destes casos usar \\(Pv=RT\\) é a pior escolha?",
+      [
+       [
+        "Nitrogênio a 100 kPa e 20 °C",
+        0,
+        "Baixa pressão e temperatura muito acima da crítica: o modelo funciona muito bem."
+       ],
+       [
+        "Vapor de água saindo de uma caldeira de alta pressão",
+        1,
+        "Isso: perto de condensar, as moléculas se atraem bastante. Use a tabela."
+       ],
+       [
+        "Ar a 300 kPa e 500 K",
+        0,
+        "A pressão é pequena perto da crítica do ar, e a temperatura é alta. O erro é mínimo."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "A 150 °C, a pressão de saturação da água é 476,2 kPa. Em que fase está a água a 150 °C se a pressão for (a) 800 kPa? (b) 300 kPa?",
+     "p": [
+      [
+       "Compare a pressão dada com a de saturação na mesma temperatura.",
+       "\\(P_{\\text{sat}}=476{,}2\\,\\mathrm{kPa}\\)"
+      ],
+      [
+       "Em (a) a pressão é maior: ela segura as moléculas no líquido.",
+       "\\(800>476{,}2\\): líquido comprimido"
+      ],
+      [
+       "Em (b) a pressão é menor: já passou da fervura.",
+       "\\(300<476{,}2\\): vapor superaquecido"
+      ]
+     ],
+     "c": "Compare com a panela comum: a 100 kPa a água ferve a 100 °C, então a 150 °C só pode ser vapor. Baixar a pressão sempre favorece o vapor."
+    },
+    {
+     "nv": "Médio",
+     "q": "Vapor de água a 500 kPa tem \\(v=0{,}450\\,\\mathrm{m^3/kg}\\). Ache a temperatura e a entalpia. Dados a 500 kPa: \\(v_g=0{,}3748\\); a 200 °C, \\(v=0{,}42503\\) e \\(h=2855{,}8\\); a 250 °C, \\(v=0{,}47443\\,\\mathrm{m^3/kg}\\) e \\(h=2961{,}0\\,\\mathrm{kJ/kg}\\).",
+     "p": [
+      [
+       "Primeiro a região: compare com o vapor saturado.",
+       "\\(0{,}450>0{,}3748\\): superaquecido"
+      ],
+      [
+       "Veja que fração do intervalo da tabela já foi percorrida.",
+       "\\(\\dfrac{0{,}450-0{,}42503}{0{,}47443-0{,}42503}\\approx 0{,}505\\)"
+      ],
+      [
+       "Aplique a mesma fração à temperatura.",
+       "\\(T=200+0{,}505\\times 50\\approx 225\\,^\\circ\\mathrm{C}\\)"
+      ],
+      [
+       "Aplique a mesma fração à entalpia.",
+       "\\(h=2855{,}8+0{,}505\\times 105{,}2\\approx 2909\\,\\mathrm{kJ/kg}\\)"
+      ]
+     ],
+     "c": "O volume está quase no meio das duas linhas, então a temperatura também deve ficar perto de 225 °C, o meio do intervalo. A fração é a mesma para todas as propriedades."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Um balão de ar quente tem 2500 m³ e o ar dentro dele está a 100 °C. Fora, o ar está a 15 °C. A pressão é 100 kPa nos dois. Que massa total (tecido, cesto e pessoas) ele consegue sustentar? Use \\(R=0{,}287\\,\\mathrm{kJ/kg\\cdot K}\\).",
+     "p": [
+      [
+       "Passe as temperaturas para kelvin.",
+       "\\(288{,}15\\,\\mathrm{K}\\) e \\(373{,}15\\,\\mathrm{K}\\)"
+      ],
+      [
+       "Ache a massa específica do ar de fora.",
+       "\\(\\rho=\\dfrac{P}{RT}=\\dfrac{100}{0{,}287\\times 288{,}15}\\approx 1{,}209\\,\\mathrm{kg/m^3}\\)"
+      ],
+      [
+       "Repita para o ar quente.",
+       "\\(\\rho=\\dfrac{100}{0{,}287\\times 373{,}15}\\approx 0{,}934\\,\\mathrm{kg/m^3}\\)"
+      ],
+      [
+       "O empuxo equilibra o ar quente mais a carga. Sobra a diferença das massas de ar.",
+       "\\(m=2500\\times(1{,}209-0{,}934)\\approx 688\\,\\mathrm{kg}\\)"
+      ]
+     ],
+     "c": "O ar de fora ocupa o mesmo volume com umas 3 toneladas, e o de dentro com 2,3 toneladas. A diferença de uns 700 kg confere com um balão que leva algumas pessoas."
+    }
+   ]
+  },
+  "Primeira lei para sistemas fechados": {
+   "metas": [
+    "Calcular o trabalho de fronteira pela área no diagrama \\(P\\)-\\(V\\).",
+    "Fechar o balanço de energia com os sinais certos.",
+    "Escolher entre \\(c_v\\) e \\(c_p\\) em problemas de gás ideal.",
+    "Conferir se o resultado do balanço faz sentido."
+   ],
+   "antes": [
+    "Estado, propriedade e processo",
+    "Gás ideal: \\(Pv=RT\\)",
+    "Integral como área sob a curva"
+   ],
+   "metodo": [
+    "Desenhe o sistema e escreva o que está fixo: pressão, volume, temperatura ou nenhum deles.",
+    "Ache os estados 1 e 2, com duas propriedades em cada um.",
+    "Calcule o trabalho pela área do caminho. Volume fixo dá zero.",
+    "Ache a variação de energia interna por tabela ou por \\(m\\,c_v\\,\\Delta T\\).",
+    "Feche o balanço \\(Q=\\Delta U+W\\) e leia o sinal: positivo entra, negativo sai."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Gráfico de pressão por volume com a área sob a curva igual a 55 quilojoules, acima de um cilindro deitado cujo pistão avança\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"s1\"/><rect x=\"24\" y=\"14\" width=\"392\" height=\"206\" rx=\"14\" class=\"cr0\"/><path d=\"M134.0 49.8L136.4 54.9L138.8 59.7L141.2 64.2L143.6 68.3L146.0 72.2L148.4 75.9L150.8 79.3L153.2 82.6L155.6 85.7L158.0 88.6L160.4 91.3L162.8 93.9L165.2 96.4L167.6 98.7L170.0 101.0L172.4 103.1L174.8 105.1L177.2 107.1L179.6 109.0L182.0 110.7L184.4 112.4L186.8 114.1L189.2 115.6L191.6 117.1L194.0 118.6L196.4 120.0L198.8 121.3L201.2 122.6L203.6 123.9L206.0 125.1L208.4 126.2L210.8 127.4L213.2 128.4L215.6 129.5L218.0 130.5L220.4 131.5L222.8 132.4L225.2 133.4L227.6 134.2L230.0 135.1L232.4 136.0L234.8 136.8L237.2 137.6L239.6 138.3L242.0 139.1L244.4 139.8L246.8 140.5L249.2 141.2L251.6 141.9L254.0 142.5L256.4 143.2L258.8 143.8L261.2 144.4L263.6 145.0L266.0 145.6L268.4 146.1L270.8 146.7L273.2 147.2L275.6 147.7L278.0 148.2L280.4 148.7L282.8 149.2L285.2 149.7L287.6 150.2L290.0 150.6L292.4 151.1L294.8 151.5L297.2 151.9L299.6 152.4L302.0 152.8L304.4 153.2L306.8 153.6L309.2 153.9L311.6 154.3L314.0 154.7L316.4 155.1L318.8 155.4L321.2 155.8L323.6 156.1L326.0 156.4L326.0 192H134.0Z\" class=\"ro1\"/><path d=\"M134.0 49.8L136.4 54.9L138.8 59.7L141.2 64.2L143.6 68.3L146.0 72.2L148.4 75.9L150.8 79.3L153.2 82.6L155.6 85.7L158.0 88.6L160.4 91.3L162.8 93.9L165.2 96.4L167.6 98.7L170.0 101.0L172.4 103.1L174.8 105.1L177.2 107.1L179.6 109.0L182.0 110.7L184.4 112.4L186.8 114.1L189.2 115.6L191.6 117.1L194.0 118.6L196.4 120.0L198.8 121.3L201.2 122.6L203.6 123.9L206.0 125.1L208.4 126.2L210.8 127.4L213.2 128.4L215.6 129.5L218.0 130.5L220.4 131.5L222.8 132.4L225.2 133.4L227.6 134.2L230.0 135.1L232.4 136.0L234.8 136.8L237.2 137.6L239.6 138.3L242.0 139.1L244.4 139.8L246.8 140.5L249.2 141.2L251.6 141.9L254.0 142.5L256.4 143.2L258.8 143.8L261.2 144.4L263.6 145.0L266.0 145.6L268.4 146.1L270.8 146.7L273.2 147.2L275.6 147.7L278.0 148.2L280.4 148.7L282.8 149.2L285.2 149.7L287.6 150.2L290.0 150.6L292.4 151.1L294.8 151.5L297.2 151.9L299.6 152.4L302.0 152.8L304.4 153.2L306.8 153.6L309.2 153.9L311.6 154.3L314.0 154.7L316.4 155.1L318.8 155.4L321.2 155.8L323.6 156.1L326.0 156.4\" class=\"q1\"/><path d=\"M70 192H402l-7 -4m7 4l-7 4M70 192V30l-4 7m4 -7l4 7\" class=\"ei\"/><text x=\"80\" y=\"40\" text-anchor=\"start\" font-size=\"18\" class=\"b\">P</text><text x=\"398\" y=\"212\" text-anchor=\"middle\" font-size=\"18\" class=\"b\">V</text><circle cx=\"134\" cy=\"49.7778\" r=\"6\" class=\"ni2\"/><path d=\"M134.0 192V300\" class=\"tj\"/><circle cx=\"326\" cy=\"156.444\" r=\"6\" class=\"ni2\"/><path d=\"M326.0 192V300\" class=\"tj\"/><rect x=\"159\" y=\"154.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"196\" y=\"176.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">55 kJ</text><ellipse cx=\"236\" cy=\"316\" rx=\"190\" ry=\"7\" class=\"so\"/><rect x=\"58\" y=\"240\" width=\"302\" height=\"68\" rx=\"5\" class=\"ci2\"/><rect x=\"58\" y=\"294\" width=\"302\" height=\"14\" rx=\"5\" class=\"ci3\"/><rect x=\"70\" y=\"250\" width=\"256\" height=\"48\" rx=\"0\" class=\"cr1\"/><rect x=\"326\" y=\"250\" width=\"34\" height=\"48\" rx=\"0\" class=\"cr0\"/><rect x=\"326\" y=\"266\" width=\"82\" height=\"16\" rx=\"3\" class=\"ci1\"/><rect x=\"326\" y=\"275\" width=\"82\" height=\"7\" rx=\"3\" class=\"ci2\"/><rect x=\"326\" y=\"250\" width=\"14\" height=\"48\" rx=\"2\" class=\"ni2\"/><rect x=\"134\" y=\"252\" width=\"10\" height=\"44\" rx=\"2\" class=\"tj\"/><g transform=\"translate(168 274) rotate(0.00)\"><path d=\"M0 -5.0H121.0V-13.5L142.0 0L121.0 13.5V5.0H0Z\" class=\"fz1\"/><path d=\"M0 0H142.0L121.0 13.5V5.0H0Z\" class=\"fz1s\"/></g></svg></div>",
+     "leg": "O gás passa de 0,1 para 0,4 m³ com temperatura constante. A pressão cai de 400 para 100 kPa, e a área roxa é o trabalho: 55 kJ.",
+     "dica": [
+      "Macete",
+      "Leia a direção do caminho no gráfico. Para a direita, o gás realiza trabalho. Para a esquerda, recebe. Na vertical, o trabalho é zero."
+     ],
+     "ch": [
+      "Um gás parte do mesmo estado e dobra de volume. Em qual caminho ele realiza mais trabalho?",
+      [
+       [
+        "À temperatura constante",
+        0,
+        "Nesse caminho a pressão cai enquanto o volume cresce, e a área fica menor."
+       ],
+       [
+        "Tanto faz: o volume final é igual",
+        0,
+        "O trabalho depende do caminho, não só dos volumes. Compare as áreas."
+       ],
+       [
+        "À pressão constante",
+        1,
+        "Isso: a pressão não cai, então a curva fica mais alta e a área é maior."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Caixa que recebe 90 quilojoules de calor, solta 25 de trabalho e guarda 65 de energia interna\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"320\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"276\" width=\"440\" height=\"44\" rx=\"0\" class=\"s2\"/><ellipse cx=\"226\" cy=\"280\" rx=\"110\" ry=\"9\" class=\"so\"/><rect x=\"20\" y=\"64\" width=\"122\" height=\"20\" rx=\"4\" class=\"ci2\"/><rect x=\"20\" y=\"75\" width=\"122\" height=\"9\" rx=\"4\" class=\"ci3\"/><rect x=\"128\" y=\"58\" width=\"26\" height=\"46\" rx=\"5\" class=\"ci3\"/><path d=\"M132 104h18v96h-18z\" class=\"az1\"/><path d=\"M120 116h200l-14 150q-1 10 -12 10h-148q-11 0 -12 -10z\" class=\"ci1\"/><path d=\"M262 116h58l-14 150q-1 10 -12 10h-38z\" class=\"ci2\"/><path d=\"M133.2 150H306.8L296.0 262q-1 6 -8 6h-144q-7 0 -8 -6z\" class=\"az1\"/><path d=\"M260 150H306.8L296.0 262q-1 6 -8 6h-34z\" class=\"az2\"/><path d=\"M132 116h18v36h-18z\" class=\"az1\"/><rect x=\"300\" y=\"226\" width=\"66\" height=\"16\" rx=\"4\" class=\"ci3\"/><rect x=\"352\" y=\"222\" width=\"20\" height=\"30\" rx=\"4\" class=\"ni3\"/><ellipse cx=\"364\" cy=\"300\" rx=\"26\" ry=\"6\" class=\"az2\"/><path d=\"M356 252h12v46h-12z\" class=\"az1\"/><rect x=\"15.4\" y=\"16.9\" width=\"117.2\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"74\" y=\"38.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">Q = 90 kJ</text><rect x=\"155\" y=\"193.95\" width=\"134\" height=\"29.45\" rx=\"9.5\" class=\"tg \"/><text x=\"222\" y=\"216.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b \">ΔU = 65 kJ</text><rect x=\"320.1\" y=\"179.85\" width=\"111.8\" height=\"26.35\" rx=\"8.5\" class=\"tg fz1\"/><text x=\"376\" y=\"200.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">W = 25 kJ</text></svg></div>",
+     "leg": "Entraram 90 kJ de calor e saíram 25 kJ de trabalho. O que sobra, 65 kJ, fica guardado como energia interna.",
+     "dica": [
+      "Macete",
+      "Pistão livre quer dizer pressão constante. Se não houver outro trabalho além do pistão, vá direto: \\(Q=m\\,(h_2-h_1)\\), sem calcular \\(W\\)."
+     ],
+     "ch": [
+      "Um gás recebe 40 kJ de trabalho e perde 15 kJ de calor. A energia interna:",
+      [
+       [
+        "Sobe 25 kJ",
+        1,
+        "Isso: \\(Q=-15\\) e \\(W=-40\\), então \\(\\Delta U=-15-(-40)=25\\,\\mathrm{kJ}\\)."
+       ],
+       [
+        "Cai 25 kJ",
+        0,
+        "O valor está certo, mas o sinal não: entrou mais energia (40) do que saiu (15)."
+       ],
+       [
+        "Sobe 55 kJ",
+        0,
+        "Aqui os dois foram somados. O calor saiu, então desconta do trabalho que entrou."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Dois cilindros com um quilograma de ar aquecido em 100 kelvins: com pistão preso são 72 quilojoules, com pistão livre são 101, e 29 erguem o pistão\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"320\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"222\" width=\"320\" height=\"98\" rx=\"0\" class=\"s2\"/><ellipse cx=\"154\" cy=\"226\" rx=\"86\" ry=\"8\" class=\"so\"/><rect x=\"88\" y=\"50\" width=\"124\" height=\"164\" rx=\"0\" class=\"cr0\"/><rect x=\"88\" y=\"130\" width=\"124\" height=\"84\" rx=\"0\" class=\"go1\"/><rect x=\"88\" y=\"130\" width=\"84\" height=\"84\" rx=\"0\" class=\"cr1\"/><rect x=\"78\" y=\"50\" width=\"10\" height=\"174\" rx=\"3\" class=\"ci2\"/><rect x=\"212\" y=\"50\" width=\"10\" height=\"174\" rx=\"3\" class=\"ci3\"/><rect x=\"78\" y=\"214\" width=\"144\" height=\"10\" rx=\"3\" class=\"ci3\"/><rect x=\"89\" y=\"114\" width=\"122\" height=\"16\" rx=\"2\" class=\"ni3\"/><rect x=\"174.8\" y=\"114\" width=\"36.2\" height=\"16\" rx=\"2\" class=\"ni2\"/><rect x=\"120.24\" y=\"92\" width=\"59.52\" height=\"22\" rx=\"4\" class=\"go1\"/><rect x=\"159.92\" y=\"92\" width=\"19.84\" height=\"22\" rx=\"4\" class=\"go2\"/><rect x=\"66\" y=\"104\" width=\"32\" height=\"9\" rx=\"3\" class=\"vm2\"/><rect x=\"202\" y=\"104\" width=\"32\" height=\"9\" rx=\"3\" class=\"vm2\"/><g transform=\"translate(150 306) rotate(-90.00)\"><path d=\"M0 -8.0H20.2V-21.6L53.1 0L20.2 21.6V8.0H0Z\" class=\"fz3\"/><path d=\"M0 0H53.1L20.2 21.6V8.0H0Z\" class=\"fz3s\"/></g><rect x=\"176.5\" y=\"265.85\" width=\"71\" height=\"26.35\" rx=\"8.5\" class=\"tg fz3\"/><text x=\"212\" y=\"286.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">72 kJ</text><rect x=\"87.2\" y=\"8.8\" width=\"125.6\" height=\"24.8\" rx=\"8\" class=\"tg fz2\"/><text x=\"150\" y=\"27.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">Volume fixo</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 320\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"320\" rx=\"0\" class=\"s1\"/><rect x=\"320\" y=\"222\" width=\"320\" height=\"98\" rx=\"0\" class=\"s2\"/><ellipse cx=\"474\" cy=\"226\" rx=\"86\" ry=\"8\" class=\"so\"/><rect x=\"408\" y=\"50\" width=\"124\" height=\"164\" rx=\"0\" class=\"cr0\"/><rect x=\"408\" y=\"102\" width=\"124\" height=\"112\" rx=\"0\" class=\"go1\"/><rect x=\"408\" y=\"102\" width=\"84\" height=\"112\" rx=\"0\" class=\"cr1\"/><rect x=\"398\" y=\"50\" width=\"10\" height=\"174\" rx=\"3\" class=\"ci2\"/><rect x=\"532\" y=\"50\" width=\"10\" height=\"174\" rx=\"3\" class=\"ci3\"/><rect x=\"398\" y=\"214\" width=\"144\" height=\"10\" rx=\"3\" class=\"ci3\"/><rect x=\"409\" y=\"86\" width=\"122\" height=\"16\" rx=\"2\" class=\"ni3\"/><rect x=\"494.8\" y=\"86\" width=\"36.2\" height=\"16\" rx=\"2\" class=\"ni2\"/><rect x=\"440.24\" y=\"64\" width=\"59.52\" height=\"22\" rx=\"4\" class=\"go1\"/><rect x=\"479.92\" y=\"64\" width=\"19.84\" height=\"22\" rx=\"4\" class=\"go2\"/><rect x=\"409\" y=\"129\" width=\"122\" height=\"2\" rx=\"0\" class=\"ni3\"/><g transform=\"translate(562 130) rotate(-90.00)\"><path d=\"M0 -6.0H8.1V-16.200000000000003L21.2 0L8.1 16.200000000000003V6.0H0Z\" class=\"fz1\"/><path d=\"M0 0H21.2L8.1 16.200000000000003V6.0H0Z\" class=\"fz1s\"/></g><rect x=\"554\" y=\"72.8\" width=\"68\" height=\"24.8\" rx=\"8\" class=\"tg fz1\"/><text x=\"588\" y=\"91.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">29 kJ</text><g transform=\"translate(470 306) rotate(-90.00)\"><path d=\"M0 -8.0H40.8V-21.6L74.4 0L40.8 21.6V8.0H0Z\" class=\"fz3\"/><path d=\"M0 0H74.4L40.8 21.6V8.0H0Z\" class=\"fz3s\"/></g><rect x=\"491.4\" y=\"265.85\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg fz3\"/><text x=\"532\" y=\"286.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">101 kJ</text><rect x=\"402.4\" y=\"8.8\" width=\"135.2\" height=\"24.8\" rx=\"8\" class=\"tg fz2\"/><text x=\"470\" y=\"27.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">Pressão fixa</text></svg></div>",
+     "leg": "1 kg de ar, 100 K mais quente nos dois casos. Com o pistão livre são precisos 29 kJ a mais, porque o gás também ergue o peso.",
+     "dica": [
+      "Macete",
+      "Decore só \\(R\\) e \\(k\\): \\(c_v=\\dfrac{R}{k-1}\\) e \\(c_p=k\\,c_v\\). Para o ar, \\(0{,}287/0{,}4\\approx 0{,}718\\) e \\(1{,}4\\times 0{,}718\\approx 1{,}005\\)."
+     ],
+     "ch": [
+      "O ar é aquecido a pressão constante. Para achar a variação da energia interna, use:",
+      [
+       [
+        "\\(m\\,c_p\\,\\Delta T\\)",
+        0,
+        "Isso dá o calor nesse processo, que é a variação de entalpia. Falta descontar o trabalho."
+       ],
+       [
+        "\\(m\\,c_v\\,\\Delta T\\)",
+        1,
+        "Isso: no gás ideal, a energia interna só depende da temperatura, seja qual for o processo."
+       ],
+       [
+        "Zero, pois a pressão não muda",
+        0,
+        "O que manda é a temperatura. Se ela subiu, a energia interna subiu."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" style=\"--fd:#1D1630\" role=\"img\" aria-label=\"Cilindro de motor antes e depois da compressão a um dezoito avos do volume, com o ar passando de 300 para 950 kelvins\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"330\" rx=\"0\" class=\"ni1\"/><circle cx=\"132\" cy=\"264\" r=\"60\" class=\"ni3\"/><path d=\"M132 204.0a60.0 60.0 0 0 1 0 120.0z\" class=\"ni2\"/><rect x=\"66\" y=\"50\" width=\"132\" height=\"16\" rx=\"4\" class=\"ci2\"/><rect x=\"66\" y=\"56\" width=\"14\" height=\"150\" rx=\"3\" class=\"ci2\"/><rect x=\"184\" y=\"56\" width=\"14\" height=\"150\" rx=\"3\" class=\"ci3\"/><rect x=\"80\" y=\"66\" width=\"104\" height=\"108\" rx=\"0\" class=\"az1\"/><path d=\"M124 196.0L125 315.0H139L140 196.0Z\" class=\"ci3\"/><circle cx=\"132\" cy=\"315\" r=\"11\" class=\"ci1\"/><circle cx=\"132\" cy=\"315\" r=\"5\" class=\"ci3\"/><rect x=\"81\" y=\"174\" width=\"102\" height=\"34\" rx=\"3\" class=\"ci1\"/><rect x=\"152\" y=\"174\" width=\"31\" height=\"34\" rx=\"3\" class=\"ci2\"/><rect x=\"81\" y=\"181\" width=\"102\" height=\"3.5\" rx=\"0\" class=\"ni3\"/><rect x=\"81\" y=\"189\" width=\"102\" height=\"3.5\" rx=\"0\" class=\"ni3\"/><rect x=\"98\" y=\"10.8\" width=\"68\" height=\"24.8\" rx=\"8\" class=\"tg \"/><text x=\"132\" y=\"29.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b \">Antes</text><rect x=\"209\" y=\"82.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"246\" y=\"104.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">300 K</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 330\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"330\" rx=\"0\" class=\"ni1\"/><circle cx=\"452\" cy=\"264\" r=\"60\" class=\"ni3\"/><path d=\"M452 204.0a60.0 60.0 0 0 1 0 120.0z\" class=\"ni2\"/><rect x=\"386\" y=\"50\" width=\"132\" height=\"16\" rx=\"4\" class=\"ci2\"/><rect x=\"386\" y=\"56\" width=\"14\" height=\"150\" rx=\"3\" class=\"ci2\"/><rect x=\"504\" y=\"56\" width=\"14\" height=\"150\" rx=\"3\" class=\"ci3\"/><rect x=\"400\" y=\"66\" width=\"104\" height=\"6\" rx=\"0\" class=\"vm1\"/><path d=\"M444 94.0L445 213.0H459L460 94.0Z\" class=\"ci3\"/><circle cx=\"452\" cy=\"213\" r=\"11\" class=\"ci1\"/><circle cx=\"452\" cy=\"213\" r=\"5\" class=\"ci3\"/><rect x=\"401\" y=\"72\" width=\"102\" height=\"34\" rx=\"3\" class=\"ci1\"/><rect x=\"472\" y=\"72\" width=\"31\" height=\"34\" rx=\"3\" class=\"ci2\"/><rect x=\"401\" y=\"79\" width=\"102\" height=\"3.5\" rx=\"0\" class=\"ni3\"/><rect x=\"401\" y=\"87\" width=\"102\" height=\"3.5\" rx=\"0\" class=\"ni3\"/><rect x=\"413.2\" y=\"10.8\" width=\"77.6\" height=\"24.8\" rx=\"8\" class=\"tg \"/><text x=\"452\" y=\"29.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b \">Depois</text><rect x=\"529\" y=\"82.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"566\" y=\"104.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">950 K</text></svg></div>",
+     "leg": "O ar é espremido até 1/18 do volume e chega perto de 950 K, no caso ideal sem perda de calor. Aí o diesel acende sem vela.",
+     "dica": [
+      "Curiosidade",
+      "Existe um acendedor antigo, a seringa de fogo, que usa essa ideia: um golpe rápido no êmbolo aquece o ar e acende um pedacinho de algodão."
+     ],
+     "ch": [
+      "Dois cilindros iguais levam o mesmo ar até 1/18 do volume, um bem depressa e outro bem devagar. Qual termina mais quente?",
+      [
+       [
+        "O lento, pois o trabalho dura mais",
+        0,
+        "Durar mais dá tempo para o calor escapar pelas paredes. O ar termina mais frio."
+       ],
+       [
+        "Os dois iguais, pois o volume é o mesmo",
+        0,
+        "O volume final é igual, mas a perda de calor não. A temperatura depende dela."
+       ],
+       [
+        "O rápido",
+        1,
+        "Isso: quase não há tempo para perder calor, e o trabalho recebido fica no ar."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "O ar dentro do cilindro de uma prensa industrial empurra o êmbolo a 250 kPa constantes, e o volume vai de 0,04 para 0,10 m³. Nesse processo o ar recebe 52 kJ de calor. Ache o trabalho e a variação da energia interna.",
+     "p": [
+      [
+       "A pressão é constante, então a área é um retângulo.",
+       "\\(W=250\\times(0{,}10-0{,}04)=15\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "O volume cresceu, então esse trabalho sai do ar. Feche o balanço.",
+       "\\(\\Delta U=Q-W=52-15=37\\,\\mathrm{kJ}\\)"
+      ]
+     ],
+     "c": "Dos 52 kJ que entraram, 15 saíram como trabalho e 37 ficaram: \\(15+37=52\\). Unidade: kPa vezes m³ dá kJ."
+    },
+    {
+     "nv": "Médio",
+     "q": "Uma chaleira elétrica de 2000 W aquece 1,2 kg de água de 22 °C a 100 °C. (a) Quanto tempo leva, sem perdas? (b) Se ela não desligar, quanto tempo a mais para evaporar 0,30 kg? Use \\(c=4{,}18\\,\\mathrm{kJ/kg\\cdot K}\\) e \\(h_{fg}=2256\\,\\mathrm{kJ/kg}\\).",
+     "p": [
+      [
+       "O sistema é a água. Aqueça o líquido até 100 °C, uma subida de 78 K.",
+       "\\(Q=1{,}2\\times 4{,}18\\times 78\\approx 391\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "A chaleira entrega 2 kJ a cada segundo.",
+       "\\(t=391/2\\approx 196\\,\\mathrm{s}\\), pouco mais de 3 min"
+      ],
+      [
+       "Para evaporar a pressão constante, use a entalpia de vaporização.",
+       "\\(Q=0{,}30\\times 2256\\approx 677\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "Divida pela mesma potência.",
+       "\\(t=677/2\\approx 338\\,\\mathrm{s}\\), quase 6 min"
+      ]
+     ],
+     "c": "Evaporar só um quarto da água leva mais tempo do que aquecer tudo. Confere com a cozinha: a água ferve logo, mas demora muito para secar."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Ar a 400 kPa, 0,05 m³ e 300 K faz um ciclo: (1-2) dobra de volume a pressão constante; (2-3) esfria a volume constante até 300 K; (3-1) volta ao início a temperatura constante. Ache o trabalho líquido e o calor que entra em 1-2. Use \\(c_p=1{,}005\\) e \\(R=0{,}287\\,\\mathrm{kJ/kg\\cdot K}\\).",
+     "p": [
+      [
+       "Ache a massa pelo estado 1.",
+       "\\(m=\\dfrac{400\\times 0{,}05}{0{,}287\\times 300}\\approx 0{,}232\\,\\mathrm{kg}\\)"
+      ],
+      [
+       "A pressão constante, dobrar o volume dobra a temperatura absoluta.",
+       "\\(T_2=600\\,\\mathrm{K}\\) e \\(W_{12}=400\\times 0{,}05=20\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "Esse é o único trecho em que entra calor.",
+       "\\(Q_{12}=0{,}2323\\times 1{,}005\\times 300\\approx 70\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "A volume constante não há trabalho. A pressão cai pela metade.",
+       "\\(W_{23}=0\\) e \\(P_3=200\\,\\mathrm{kPa}\\)"
+      ],
+      [
+       "Na volta, a temperatura é constante e o gás é comprimido.",
+       "\\(W_{31}=200\\times 0{,}10\\times\\ln(0{,}5)\\approx -13{,}9\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "Some os três trechos.",
+       "\\(W_{\\text{líq}}=20+0-13{,}9\\approx 6{,}1\\,\\mathrm{kJ}\\)"
+      ]
+     ],
+     "c": "Some os calores: 70,0 em 1-2, −50,0 em 2-3 e −13,9 em 3-1, total 6,1 kJ. É igual ao trabalho líquido, como manda a primeira lei num ciclo."
+    }
+   ]
+  },
+  "Primeira lei para volumes de controle: bocais, turbinas e trocadores": {
+   "metas": [
+    "Usar a conservação da massa para achar vazão e velocidade.",
+    "Escrever o balanço de energia com entalpia.",
+    "Simplificar o balanço para bocal, turbina, válvula e trocador.",
+    "Reconhecer quando o processo é transiente."
+   ],
+   "antes": [
+    "Primeira lei para sistemas fechados",
+    "Entalpia: \\(h=u+Pv\\)",
+    "Área do círculo"
+   ],
+   "metodo": [
+    "Cerque o equipamento e marque cada entrada e cada saída.",
+    "Conserve a massa: em regime permanente, o que entra por segundo é o que sai.",
+    "Escreva o balanço completo, com entalpia, velocidade e altura.",
+    "Risque os termos nulos: sem eixo, sem trabalho; isolado, sem calor.",
+    "Ache as entalpias por tabela ou por \\(c_p\\,\\Delta T\\).",
+    "Passe a energia cinética de J/kg para kJ/kg antes de somar."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Tubo cujo diâmetro cai pela metade: a água passa de 2 para 8 metros por segundo e a mesma porção fica quatro vezes mais comprida\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"236\" width=\"440\" height=\"64\" rx=\"0\" class=\"s2\"/><ellipse cx=\"224\" cy=\"242\" rx=\"180\" ry=\"8\" class=\"so\"/><rect x=\"61\" y=\"152\" width=\"18\" height=\"90\" rx=\"2\" class=\"ci3\"/><rect x=\"61\" y=\"152\" width=\"9\" height=\"90\" rx=\"2\" class=\"ci2\"/><rect x=\"48\" y=\"232\" width=\"44\" height=\"9\" rx=\"3\" class=\"ci3\"/><rect x=\"347\" y=\"152\" width=\"18\" height=\"90\" rx=\"2\" class=\"ci3\"/><rect x=\"347\" y=\"152\" width=\"9\" height=\"90\" rx=\"2\" class=\"ci2\"/><rect x=\"334\" y=\"232\" width=\"44\" height=\"9\" rx=\"3\" class=\"ci3\"/><path d=\"M0 80H200Q226 80 236 102H440V162H236Q226 184 200 184H0Z\" class=\"ci2\"/><path d=\"M0 144H440V162H236Q226 184 200 184H0Z\" class=\"ci3\"/><path d=\"M0 88H200Q226 88 236 110H440V154H236Q226 176 200 176H0Z\" class=\"az1\"/><rect x=\"66\" y=\"88\" width=\"38\" height=\"88\" rx=\"0\" class=\"ro1\"/><rect x=\"66\" y=\"147.4\" width=\"38\" height=\"28.6\" rx=\"0\" class=\"ro2\"/><rect x=\"258\" y=\"110\" width=\"152\" height=\"44\" rx=\"0\" class=\"ro1\"/><rect x=\"258\" y=\"139.7\" width=\"152\" height=\"14.3\" rx=\"0\" class=\"ro2\"/><g transform=\"translate(66 58) rotate(0.00)\"><path d=\"M0 -5.5H14.9V-14.850000000000001L38.0 0L14.9 14.850000000000001V5.5H0Z\" class=\"fz2\"/><path d=\"M0 0H38.0L14.9 14.850000000000001V5.5H0Z\" class=\"fz2s\"/></g><g transform=\"translate(258 80) rotate(0.00)\"><path d=\"M0 -5.5H128.9V-14.850000000000001L152.0 0L128.9 14.850000000000001V5.5H0Z\" class=\"fz2\"/><path d=\"M0 0H152.0L128.9 14.850000000000001V5.5H0Z\" class=\"fz2s\"/></g><rect x=\"48\" y=\"10.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"85\" y=\"32.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">2 m/s</text><rect x=\"297\" y=\"32.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"334\" y=\"54.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">8 m/s</text></svg></div>",
+     "leg": "O diâmetro cai pela metade e a área, para um quarto. Para passar a mesma água por segundo, a porção roxa fica 4 vezes mais comprida e 4 vezes mais rápida.",
+     "dica": [
+      "Atenção",
+      "A área depende do diâmetro ao quadrado. Metade do diâmetro não é metade da área, é um quarto. Confira se o enunciado deu diâmetro, raio ou área."
+     ],
+     "ch": [
+      "O diâmetro de um cano com água cai para um terço. A velocidade fica:",
+      [
+       [
+        "3 vezes maior",
+        0,
+        "Seria assim se a área caísse para um terço. Aqui quem caiu para um terço foi o diâmetro."
+       ],
+       [
+        "9 vezes maior",
+        1,
+        "Isso: a área cai para um nono, e a velocidade compensa."
+       ],
+       [
+        "9 vezes menor",
+        0,
+        "No trecho estreito a água precisa andar mais rápido para passar a mesma massa por segundo."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Porção de um quilograma de vapor empurrada por um tubo para dentro de um equipamento, levando energia interna e trabalho de fluxo\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"250\" width=\"440\" height=\"50\" rx=\"0\" class=\"s2\"/><ellipse cx=\"338\" cy=\"254\" rx=\"96\" ry=\"9\" class=\"so\"/><rect x=\"262\" y=\"50\" width=\"150\" height=\"204\" rx=\"22\" class=\"ci1\"/><path d=\"M362 50h28q22 0 22 22v160q0 22 -22 22h-28z\" class=\"ci2\"/><rect x=\"276\" y=\"64\" width=\"9\" height=\"150\" rx=\"4\" class=\"lz\"/><rect x=\"0\" y=\"98\" width=\"280\" height=\"84\" rx=\"4\" class=\"ci2\"/><rect x=\"0\" y=\"152\" width=\"280\" height=\"30\" rx=\"4\" class=\"ci3\"/><rect x=\"0\" y=\"108\" width=\"280\" height=\"64\" rx=\"0\" class=\"cr0\"/><rect x=\"270\" y=\"94\" width=\"16\" height=\"92\" rx=\"4\" class=\"ci3\"/><rect x=\"138\" y=\"108\" width=\"96\" height=\"64\" rx=\"0\" class=\"go1\"/><rect x=\"206\" y=\"108\" width=\"28\" height=\"64\" rx=\"0\" class=\"go2\"/><circle cx=\"152\" cy=\"122\" r=\"4.5\" class=\"cr0\"/><circle cx=\"174\" cy=\"146\" r=\"4.5\" class=\"cr0\"/><circle cx=\"160\" cy=\"160\" r=\"4.5\" class=\"cr0\"/><circle cx=\"192\" cy=\"120\" r=\"4.5\" class=\"cr0\"/><circle cx=\"198\" cy=\"156\" r=\"4.5\" class=\"cr0\"/><circle cx=\"218\" cy=\"136\" r=\"4.5\" class=\"cr0\"/><rect x=\"128\" y=\"108\" width=\"10\" height=\"64\" rx=\"2\" class=\"ni2\"/><g transform=\"translate(38 140) rotate(0.00)\"><path d=\"M0 -8.5H52.3V-22.950000000000003L88.0 0L52.3 22.950000000000003V8.5H0Z\" class=\"fz3\"/><path d=\"M0 0H88.0L52.3 22.950000000000003V8.5H0Z\" class=\"fz3s\"/></g><rect x=\"4.6\" y=\"60.9\" width=\"138.8\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"74\" y=\"82.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">Pv = 258 kJ</text><rect x=\"110.6\" y=\"188.9\" width=\"138.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"180\" y=\"210.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">u = 2794 kJ</text><rect x=\"291\" y=\"133.85\" width=\"118\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"350\" y=\"154.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">h = 3052 kJ</text></svg></div>",
+     "leg": "Cada quilograma de vapor a 1 MPa e 300 °C traz a própria energia interna e mais o empurrão de quem vem atrás. A soma é a entalpia.",
+     "dica": [
+      "Na prova",
+      "Vazão em kg/s vezes entalpia em kJ/kg já dá kW. Se a resposta pede MW, divida por 1000 só no fim."
+     ],
+     "ch": [
+      "Um fluido entra com \\(u=2800\\) e \\(Pv=200\\,\\mathrm{kJ/kg}\\), bem devagar. Quanta energia cada quilograma traz?",
+      [
+       [
+        "2600 kJ",
+        0,
+        "O empurrão na entrada acrescenta energia ao equipamento. Ele soma, não desconta."
+       ],
+       [
+        "2800 kJ",
+        0,
+        "Faltou o trabalho de fluxo, feito para empurrar esse quilograma para dentro."
+       ],
+       [
+        "3000 kJ",
+        1,
+        "Isso: \\(h=u+Pv=2800+200\\). A energia cinética é desprezível."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-3 il-u\" role=\"img\" aria-label=\"Três aparelhos em corte: o bocal acelera o fluido, a turbina gira o eixo e a válvula derruba a pressão\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"0 0 214 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"214\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"236\" width=\"214\" height=\"64\" rx=\"0\" class=\"s2\"/><ellipse cx=\"107\" cy=\"240\" rx=\"70\" ry=\"7\" class=\"so\"/><rect x=\"98\" y=\"170\" width=\"18\" height=\"66\" rx=\"2\" class=\"ci3\"/><rect x=\"78\" y=\"230\" width=\"58\" height=\"8\" rx=\"3\" class=\"ci3\"/><path d=\"M36 88Q90 90 166 121V155Q90 186 36 188Z\" class=\"go1\"/><path d=\"M36 146H166V155Q90 186 36 188Z\" class=\"go2\"/><rect x=\"28\" y=\"82\" width=\"14\" height=\"112\" rx=\"3\" class=\"go3\"/><g transform=\"translate(4 138) rotate(0.00)\"><path d=\"M0 -5.0H8.7V-13.5L23.0 0L8.7 13.5V5.0H0Z\" class=\"fz1\"/><path d=\"M0 0H23.0L8.7 13.5V5.0H0Z\" class=\"fz1s\"/></g><g transform=\"translate(168 138) rotate(0.00)\"><path d=\"M0 -5.0H21.0V-13.5L42.0 0L21.0 13.5V5.0H0Z\" class=\"fz1\"/><path d=\"M0 0H42.0L21.0 13.5V5.0H0Z\" class=\"fz1s\"/></g><rect x=\"71.5\" y=\"13.85\" width=\"71\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"107\" y=\"34.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">Bocal</text><rect x=\"29.5\" y=\"253.75\" width=\"155\" height=\"23.25\" rx=\"7.5\" class=\"tg \"/><text x=\"107\" y=\"271.6\" text-anchor=\"middle\" font-size=\"15\" class=\"b \">mais velocidade</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"214 0 214 300\" aria-hidden=\"true\"><rect x=\"214\" y=\"0\" width=\"214\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"214\" y=\"236\" width=\"214\" height=\"64\" rx=\"0\" class=\"s2\"/><ellipse cx=\"321\" cy=\"240\" rx=\"74\" ry=\"7\" class=\"so\"/><rect x=\"276\" y=\"180\" width=\"16\" height=\"56\" rx=\"2\" class=\"ci3\"/><rect x=\"352\" y=\"190\" width=\"16\" height=\"46\" rx=\"2\" class=\"ci3\"/><rect x=\"258\" y=\"230\" width=\"128\" height=\"8\" rx=\"3\" class=\"ci3\"/><rect x=\"222\" y=\"131\" width=\"198\" height=\"14\" rx=\"3\" class=\"ci2\"/><rect x=\"222\" y=\"138\" width=\"198\" height=\"7\" rx=\"3\" class=\"ci3\"/><path d=\"M262 112L382 76V200L262 164Z\" class=\"vm1\"/><path d=\"M262 142H382V200L262 164Z\" class=\"vm2\"/><rect x=\"278\" y=\"121\" width=\"9\" height=\"34\" rx=\"2\" class=\"cr1\"/><rect x=\"283\" y=\"121\" width=\"4\" height=\"34\" rx=\"1\" class=\"cr2\"/><rect x=\"307\" y=\"111.8\" width=\"9\" height=\"52.4\" rx=\"2\" class=\"cr1\"/><rect x=\"312\" y=\"111.8\" width=\"4\" height=\"52.4\" rx=\"1\" class=\"cr2\"/><rect x=\"336\" y=\"102.6\" width=\"9\" height=\"70.8\" rx=\"2\" class=\"cr1\"/><rect x=\"341\" y=\"102.6\" width=\"4\" height=\"70.8\" rx=\"1\" class=\"cr2\"/><rect x=\"365\" y=\"93.4\" width=\"9\" height=\"89.2\" rx=\"2\" class=\"cr1\"/><rect x=\"370\" y=\"93.4\" width=\"4\" height=\"89.2\" rx=\"1\" class=\"cr2\"/><g transform=\"translate(270 66) rotate(90.00)\"><path d=\"M0 -5.0H21.0V-13.5L42.0 0L21.0 13.5V5.0H0Z\" class=\"fz1\"/><path d=\"M0 0H42.0L21.0 13.5V5.0H0Z\" class=\"fz1s\"/></g><g transform=\"translate(374 204) rotate(90.00)\"><path d=\"M0 -5.0H10.6V-13.5L28.0 0L10.6 13.5V5.0H0Z\" class=\"fz1\"/><path d=\"M0 0H28.0L10.6 13.5V5.0H0Z\" class=\"fz1s\"/></g><rect x=\"402\" y=\"112\" width=\"14\" height=\"52\" rx=\"4\" class=\"go1\"/><rect x=\"409\" y=\"112\" width=\"7\" height=\"52\" rx=\"3\" class=\"go2\"/><rect x=\"275.3\" y=\"13.85\" width=\"91.4\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"321\" y=\"34.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">Turbina</text><rect x=\"261.5\" y=\"253.75\" width=\"119\" height=\"23.25\" rx=\"7.5\" class=\"tg \"/><text x=\"321\" y=\"271.6\" text-anchor=\"middle\" font-size=\"15\" class=\"b \">gira o eixo</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:214\" viewBox=\"428 0 214 300\" aria-hidden=\"true\"><rect x=\"428\" y=\"0\" width=\"214\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"428\" y=\"236\" width=\"214\" height=\"64\" rx=\"0\" class=\"s2\"/><ellipse cx=\"535\" cy=\"240\" rx=\"60\" ry=\"7\" class=\"so\"/><rect x=\"428\" y=\"114\" width=\"214\" height=\"48\" rx=\"0\" class=\"ci2\"/><rect x=\"428\" y=\"144\" width=\"214\" height=\"18\" rx=\"0\" class=\"ci3\"/><rect x=\"428\" y=\"123\" width=\"214\" height=\"30\" rx=\"0\" class=\"az1\"/><rect x=\"535\" y=\"123\" width=\"107\" height=\"30\" rx=\"0\" class=\"cr0\"/><rect x=\"494\" y=\"102\" width=\"82\" height=\"72\" rx=\"8\" class=\"go2\"/><rect x=\"494\" y=\"102\" width=\"56\" height=\"72\" rx=\"8\" class=\"go1\"/><path d=\"M494 123Q520 123 531 134Q544 123 576 123V153Q544 153 531 142Q520 153 494 153Z\" class=\"cr0\"/><path d=\"M494 123Q520 123 531 134V142Q520 153 494 153Z\" class=\"az1\"/><rect x=\"529\" y=\"74\" width=\"12\" height=\"30\" rx=\"0\" class=\"ci3\"/><rect x=\"500\" y=\"62\" width=\"70\" height=\"14\" rx=\"6\" class=\"vm1\"/><rect x=\"540\" y=\"62\" width=\"30\" height=\"14\" rx=\"6\" class=\"vm2\"/><rect x=\"526\" y=\"174\" width=\"18\" height=\"64\" rx=\"2\" class=\"ci3\"/><rect x=\"506\" y=\"230\" width=\"58\" height=\"8\" rx=\"3\" class=\"ci3\"/><g transform=\"translate(440 138) rotate(0.00)\"><path d=\"M0 -5.0H23.0V-13.5L44.0 0L23.0 13.5V5.0H0Z\" class=\"fz1\"/><path d=\"M0 0H44.0L23.0 13.5V5.0H0Z\" class=\"fz1s\"/></g><g transform=\"translate(586 138) rotate(0.00)\"><path d=\"M0 -5.0H23.0V-13.5L44.0 0L23.0 13.5V5.0H0Z\" class=\"fz1\"/><path d=\"M0 0H44.0L23.0 13.5V5.0H0Z\" class=\"fz1s\"/></g><rect x=\"489.3\" y=\"13.85\" width=\"91.4\" height=\"26.35\" rx=\"8.5\" class=\"tg fz2\"/><text x=\"535\" y=\"34.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">Válvula</text><rect x=\"466.5\" y=\"253.75\" width=\"137\" height=\"23.25\" rx=\"7.5\" class=\"tg \"/><text x=\"535\" y=\"271.6\" text-anchor=\"middle\" font-size=\"15\" class=\"b \">menos pressão</text></svg></div>",
+     "leg": "Bocal, turbina e válvula em corte. O balanço de energia é o mesmo nos três; o que muda é o termo que sobra.",
+     "dica": [
+      "Macete",
+      "Faça três perguntas. Tem eixo? Se não, \\(\\dot W=0\\). Troca calor? Se não, \\(\\dot Q=0\\). A velocidade muda muito? Se não, risque a energia cinética."
+     ],
+     "ch": [
+      "Ar, tratado como gás ideal, passa por uma válvula isolada e a pressão cai muito. A temperatura:",
+      [
+       [
+        "Fica praticamente igual",
+        1,
+        "Isso: a entalpia não muda e, no gás ideal, ela só depende da temperatura."
+       ],
+       [
+        "Cai muito, como na geladeira",
+        0,
+        "Na geladeira parte do líquido evapora e esfria o resto. No gás ideal não há mudança de fase."
+       ],
+       [
+        "Sobe, por causa do atrito",
+        0,
+        "O balanço dá entalpia igual na entrada e na saída. No gás ideal, a temperatura também é igual."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Condensador em corte: 10 quilogramas por segundo de vapor viram líquido ao tocar tubos por onde passam 508 quilogramas por segundo de água\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"276\" width=\"440\" height=\"54\" rx=\"0\" class=\"s2\"/><ellipse cx=\"216\" cy=\"280\" rx=\"150\" ry=\"9\" class=\"so\"/><rect x=\"117\" y=\"222\" width=\"26\" height=\"54\" rx=\"3\" class=\"ci3\"/><rect x=\"117\" y=\"222\" width=\"13\" height=\"54\" rx=\"3\" class=\"ci2\"/><rect x=\"289\" y=\"222\" width=\"26\" height=\"54\" rx=\"3\" class=\"ci3\"/><rect x=\"289\" y=\"222\" width=\"13\" height=\"54\" rx=\"3\" class=\"ci2\"/><rect x=\"190\" y=\"40\" width=\"52\" height=\"66\" rx=\"3\" class=\"ci2\"/><rect x=\"222\" y=\"40\" width=\"20\" height=\"66\" rx=\"3\" class=\"ci3\"/><rect x=\"180\" y=\"32\" width=\"72\" height=\"14\" rx=\"4\" class=\"ci3\"/><rect x=\"202\" y=\"220\" width=\"28\" height=\"72\" rx=\"3\" class=\"ci3\"/><rect x=\"74\" y=\"96\" width=\"284\" height=\"132\" rx=\"30\" class=\"ci3\"/><rect x=\"74\" y=\"96\" width=\"284\" height=\"112\" rx=\"30\" class=\"ci2\"/><rect x=\"88\" y=\"108\" width=\"256\" height=\"108\" rx=\"22\" class=\"cr0\"/><path d=\"M88 192h256v2q0 22 -22 22h-212q-22 0 -22 -22z\" class=\"az1\"/><rect x=\"74\" y=\"122\" width=\"284\" height=\"12\" rx=\"0\" class=\"az2\"/><rect x=\"74\" y=\"122\" width=\"284\" height=\"5\" rx=\"0\" class=\"az1\"/><rect x=\"74\" y=\"144\" width=\"284\" height=\"12\" rx=\"0\" class=\"az2\"/><rect x=\"74\" y=\"144\" width=\"284\" height=\"5\" rx=\"0\" class=\"az1\"/><rect x=\"74\" y=\"166\" width=\"284\" height=\"12\" rx=\"0\" class=\"az2\"/><rect x=\"74\" y=\"166\" width=\"284\" height=\"5\" rx=\"0\" class=\"az1\"/><rect x=\"58\" y=\"112\" width=\"18\" height=\"78\" rx=\"4\" class=\"ci3\"/><rect x=\"356\" y=\"112\" width=\"18\" height=\"78\" rx=\"4\" class=\"ci3\"/><g transform=\"translate(6 151) rotate(0.00)\"><path d=\"M0 -11.0H19.0V-29.700000000000003L50.0 0L19.0 29.700000000000003V11.0H0Z\" class=\"fz1\"/><path d=\"M0 0H50.0L19.0 29.700000000000003V11.0H0Z\" class=\"fz1s\"/></g><g transform=\"translate(376 151) rotate(0.00)\"><path d=\"M0 -11.0H21.3V-29.700000000000003L56.0 0L21.3 29.700000000000003V11.0H0Z\" class=\"fz1\"/><path d=\"M0 0H56.0L21.3 29.700000000000003V11.0H0Z\" class=\"fz1s\"/></g><g transform=\"translate(216 52) rotate(90.00)\"><path d=\"M0 -4.5H29.1V-12.15L48.0 0L29.1 12.15V4.5H0Z\" class=\"fz3\"/><path d=\"M0 0H48.0L29.1 12.15V4.5H0Z\" class=\"fz3s\"/></g><g transform=\"translate(216 284) rotate(90.00)\"><path d=\"M0 -4.5H17.1V-12.15L36.0 0L17.1 12.15V4.5H0Z\" class=\"fz3\"/><path d=\"M0 0H36.0L17.1 12.15V4.5H0Z\" class=\"fz3s\"/></g><rect x=\"256.6\" y=\"45.85\" width=\"162.8\" height=\"26.35\" rx=\"8.5\" class=\"tg fz3\"/><text x=\"338\" y=\"66.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">vapor: 10 kg/s</text><rect x=\"10.6\" y=\"45.85\" width=\"162.8\" height=\"26.35\" rx=\"8.5\" class=\"tg fz1\"/><text x=\"92\" y=\"66.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">água: 508 kg/s</text></svg></div>",
+     "leg": "Para condensar 10 kg de vapor por segundo, passam 508 kg de água fria pelos tubos, que esquentam só 10 °C. Os dois não se misturam.",
+     "dica": [
+      "Curiosidade",
+      "A nuvem branca que sai das torres de resfriamento não é fumaça. São gotinhas de água, formadas quando o ar úmido e quente encontra o ar frio."
+     ],
+     "ch": [
+      "A usina quer usar metade da água de resfriamento para retirar o mesmo calor. A água dos tubos vai:",
+      [
+       [
+        "Esquentar metade",
+        0,
+        "Com menos água e menos aquecimento, sairia só um quarto do calor."
+       ],
+       [
+        "Esquentar o mesmo",
+        0,
+        "Assim, metade da água levaria só metade do calor."
+       ],
+       [
+        "Esquentar o dobro",
+        1,
+        "Isso: o calor é vazão vezes \\(c\\,\\Delta T\\). Se a vazão cai pela metade, a variação de temperatura dobra."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Uma torneira enche um balde de 12 L em 40 s. O bico tem 1,0 cm de diâmetro interno. Ache a vazão mássica e a velocidade da água na saída.",
+     "p": [
+      [
+       "Cada litro de água tem 1 kg. Divida a massa pelo tempo.",
+       "\\(\\dot m=12/40=0{,}30\\,\\mathrm{kg/s}\\)"
+      ],
+      [
+       "Calcule a área do bico, com o diâmetro em metros.",
+       "\\(A=\\pi(0{,}010)^2/4\\approx 7{,}85\\times 10^{-5}\\,\\mathrm{m^2}\\)"
+      ],
+      [
+       "Isole a velocidade na vazão mássica.",
+       "\\(V=\\dfrac{0{,}30}{1000\\times 7{,}85\\times 10^{-5}}\\approx 3{,}8\\,\\mathrm{m/s}\\)"
+      ]
+     ],
+     "c": "Em 40 s sai um filete de \\(3{,}8\\times 40=152\\,\\mathrm{m}\\). Vezes a área do bico, dá 0,012 m³, os 12 L do balde."
+    },
+    {
+     "nv": "Médio",
+     "q": "Um chuveiro elétrico de 5500 W recebe água a 20 °C com vazão de 0,060 kg/s. (a) A que temperatura ela sai? (b) No inverno a água chega a 12 °C. Que vazão mantém a saída em 38 °C? Use \\(c=4{,}18\\,\\mathrm{kJ/kg\\cdot K}\\) e despreze perdas.",
+     "p": [
+      [
+       "O volume de controle é o chuveiro. Em regime permanente, toda a potência aquece a água.",
+       "\\(5{,}5=\\dot m\\,c\\,\\Delta T\\)"
+      ],
+      [
+       "Isole a variação de temperatura.",
+       "\\(\\Delta T=\\dfrac{5{,}5}{0{,}060\\times 4{,}18}\\approx 21{,}9\\,\\mathrm{K}\\)"
+      ],
+      [
+       "Some à temperatura de entrada.",
+       "\\(T=20+21{,}9\\approx 42\\,^\\circ\\mathrm{C}\\)"
+      ],
+      [
+       "No inverno a subida precisa ser de 26 K. Isole a vazão.",
+       "\\(\\dot m=\\dfrac{5{,}5}{4{,}18\\times 26}\\approx 0{,}051\\,\\mathrm{kg/s}\\)"
+      ]
+     ],
+     "c": "0,051 kg/s são uns 3 litros por minuto, menos que os 3,6 de antes. É o que se faz no frio: fechar um pouco o registro para o banho esquentar."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Um secador de 1200 W aspira ar a 20 °C e 100 kPa, quase parado, e o solta a 60 °C por uma boca de 4,0 cm de diâmetro. Ache a vazão mássica e a velocidade de saída. Vale desprezar a energia cinética? Use \\(c_p=1{,}005\\) e \\(R=0{,}287\\,\\mathrm{kJ/kg\\cdot K}\\).",
+     "p": [
+      [
+       "Comece sem a energia cinética: a potência só aquece o ar.",
+       "\\(\\dot m=\\dfrac{1{,}2}{1{,}005\\times 40}\\approx 0{,}0299\\,\\mathrm{kg/s}\\)"
+      ],
+      [
+       "Ache o volume específico do ar quente, na saída.",
+       "\\(v=\\dfrac{0{,}287\\times 333{,}15}{100}\\approx 0{,}956\\,\\mathrm{m^3/kg}\\)"
+      ],
+      [
+       "Calcule a área da boca.",
+       "\\(A=\\pi(0{,}040)^2/4\\approx 1{,}257\\times 10^{-3}\\,\\mathrm{m^2}\\)"
+      ],
+      [
+       "Use a conservação da massa para a velocidade.",
+       "\\(V=\\dfrac{0{,}0299\\times 0{,}956}{0{,}001257}\\approx 22{,}7\\,\\mathrm{m/s}\\)"
+      ],
+      [
+       "Teste a hipótese do início.",
+       "\\(V^2/2\\approx 0{,}26\\,\\mathrm{kJ/kg}\\), contra \\(c_p\\,\\Delta T=40{,}2\\,\\mathrm{kJ/kg}\\)"
+      ]
+     ],
+     "c": "A energia cinética é menos de 1% do aquecimento, então a hipótese era boa. E 22,7 m/s são uns 80 km/h, um vento forte, como se sente na mão."
+    }
+   ]
+  },
+  "Segunda lei, ciclo de Carnot e eficiência": {
+   "metas": [
+    "Calcular eficiência e COP a partir dos calores e do trabalho.",
+    "Reconhecer o que torna um processo irreversível.",
+    "Achar o limite de Carnot entre duas temperaturas.",
+    "Julgar uma máquina real ou uma promessa de fabricante."
+   ],
+   "antes": [
+    "Primeira lei num ciclo: \\(W=Q_H-Q_L\\)",
+    "Temperatura em kelvin"
+   ],
+   "metodo": [
+    "Desenhe a máquina com as duas fontes e três setas: \\(Q_H\\), \\(Q_L\\) e \\(W\\).",
+    "Pergunte o que interessa: trabalho, frio retirado ou calor entregue. Isso escolhe \\(\\eta\\), \\(COP_R\\) ou \\(COP_{BC}\\).",
+    "Feche a energia: \\(Q_H=Q_L+W\\).",
+    "Passe as temperaturas para kelvin e ache o limite de Carnot.",
+    "Compare. Acima do limite é impossível; abaixo, a razão entre os dois é \\(\\eta_{II}\\)."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Carro e dez gotas de gasolina: três viram movimento e sete viram calor\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"232\" width=\"440\" height=\"68\" rx=\"0\" class=\"s2\"/><g transform=\"translate(216 264) scale(1.2 1.2)\"><g transform=\"translate(0 0) scale(1 1)\"><ellipse cx=\"0\" cy=\"2\" rx=\"96\" ry=\"7\" class=\"so\"/><path d=\"M-92 -16v-18q0 -11 13 -14l25 -5 25 -28q6 -7 15 -7h45q11 0 18 9l19 25 20 5q12 3 12 15v18z\" class=\"vm1\"/><path d=\"M-92 -16v-12h192v12z\" class=\"vm2\"/><path d=\"M-1 -88h32q11 0 18 9l19 25 -4 2h-69z\" class=\"vm1\"/><path d=\"M-46 -53l19 -22q4 -5 10 -5h11v27z\" class=\"az1\"/><path d=\"M-46 -53l19 -22q4 -5 10 -5l-22 27z\" class=\"cr0\"/><path d=\"M2 -80h27q8 0 12 6l15 21h-54z\" class=\"az1\"/><path d=\"M2 -80h14l-14 20z\" class=\"cr0\"/><rect x=\"-90\" y=\"-38\" width=\"9\" height=\"7\" rx=\"3\" class=\"go1\"/><rect x=\"91\" y=\"-38\" width=\"9\" height=\"8\" rx=\"3\" class=\"vm3\"/><rect x=\"6\" y=\"-44\" width=\"14\" height=\"3.4\" rx=\"1.7\" class=\"vm3\"/><rect x=\"-94\" y=\"-20\" width=\"196\" height=\"6\" rx=\"3\" class=\"ni2\"/><circle cx=\"-52\" cy=\"-14\" r=\"18\" class=\"ni1\"/><circle cx=\"-52\" cy=\"-14\" r=\"10\" class=\"ci1\"/><path d=\"M-52 -24a10 10 0 0 1 0 20z\" class=\"ci2\"/><circle cx=\"-52\" cy=\"-14\" r=\"3.4\" class=\"ni2\"/><circle cx=\"58\" cy=\"-14\" r=\"18\" class=\"ni1\"/><circle cx=\"58\" cy=\"-14\" r=\"10\" class=\"ci1\"/><path d=\"M58 -24a10 10 0 0 1 0 20z\" class=\"ci2\"/><circle cx=\"58\" cy=\"-14\" r=\"3.4\" class=\"ni2\"/></g></g><g transform=\"translate(44 102) scale(0.95 0.95)\"><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 -15 6Q-15 -4 0 -22Z\" class=\"go1\"/><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 0 21Q9 4 0 -22Z\" class=\"go2\"/><ellipse cx=\"-6\" cy=\"6\" rx=\"3\" ry=\"5\" class=\"lz\" transform=\"rotate(20 -6 6)\"/></g><g transform=\"translate(82 102) scale(0.95 0.95)\"><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 -15 6Q-15 -4 0 -22Z\" class=\"go1\"/><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 0 21Q9 4 0 -22Z\" class=\"go2\"/><ellipse cx=\"-6\" cy=\"6\" rx=\"3\" ry=\"5\" class=\"lz\" transform=\"rotate(20 -6 6)\"/></g><g transform=\"translate(120 102) scale(0.95 0.95)\"><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 -15 6Q-15 -4 0 -22Z\" class=\"go1\"/><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 0 21Q9 4 0 -22Z\" class=\"go2\"/><ellipse cx=\"-6\" cy=\"6\" rx=\"3\" ry=\"5\" class=\"lz\" transform=\"rotate(20 -6 6)\"/></g><g transform=\"translate(170 102) scale(0.95 0.95)\"><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 -15 6Q-15 -4 0 -22Z\" class=\"ci2\"/><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 0 21Q9 4 0 -22Z\" class=\"ci3\"/><ellipse cx=\"-6\" cy=\"6\" rx=\"3\" ry=\"5\" class=\"lz\" transform=\"rotate(20 -6 6)\"/></g><g transform=\"translate(208 102) scale(0.95 0.95)\"><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 -15 6Q-15 -4 0 -22Z\" class=\"ci2\"/><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 0 21Q9 4 0 -22Z\" class=\"ci3\"/><ellipse cx=\"-6\" cy=\"6\" rx=\"3\" ry=\"5\" class=\"lz\" transform=\"rotate(20 -6 6)\"/></g><g transform=\"translate(246 102) scale(0.95 0.95)\"><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 -15 6Q-15 -4 0 -22Z\" class=\"ci2\"/><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 0 21Q9 4 0 -22Z\" class=\"ci3\"/><ellipse cx=\"-6\" cy=\"6\" rx=\"3\" ry=\"5\" class=\"lz\" transform=\"rotate(20 -6 6)\"/></g><g transform=\"translate(284 102) scale(0.95 0.95)\"><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 -15 6Q-15 -4 0 -22Z\" class=\"ci2\"/><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 0 21Q9 4 0 -22Z\" class=\"ci3\"/><ellipse cx=\"-6\" cy=\"6\" rx=\"3\" ry=\"5\" class=\"lz\" transform=\"rotate(20 -6 6)\"/></g><g transform=\"translate(322 102) scale(0.95 0.95)\"><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 -15 6Q-15 -4 0 -22Z\" class=\"ci2\"/><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 0 21Q9 4 0 -22Z\" class=\"ci3\"/><ellipse cx=\"-6\" cy=\"6\" rx=\"3\" ry=\"5\" class=\"lz\" transform=\"rotate(20 -6 6)\"/></g><g transform=\"translate(360 102) scale(0.95 0.95)\"><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 -15 6Q-15 -4 0 -22Z\" class=\"ci2\"/><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 0 21Q9 4 0 -22Z\" class=\"ci3\"/><ellipse cx=\"-6\" cy=\"6\" rx=\"3\" ry=\"5\" class=\"lz\" transform=\"rotate(20 -6 6)\"/></g><g transform=\"translate(398 102) scale(0.95 0.95)\"><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 -15 6Q-15 -4 0 -22Z\" class=\"ci2\"/><path d=\"M0 -22Q15 -4 15 6A15 15 0 0 1 0 21Q9 4 0 -22Z\" class=\"ci3\"/><ellipse cx=\"-6\" cy=\"6\" rx=\"3\" ry=\"5\" class=\"lz\" transform=\"rotate(20 -6 6)\"/></g><rect x=\"34.2\" y=\"28.9\" width=\"95.6\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"82\" y=\"50.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">3 movem</text><rect x=\"203.8\" y=\"28.9\" width=\"160.4\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"284\" y=\"50.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">7 viram calor</text></svg></div>",
+     "leg": "Carro com eficiência de 30%. De cada 10 gotas de gasolina, 3 viram trabalho no motor. A energia das outras 7 sai pelo radiador e pelo escapamento.",
+     "dica": [
+      "Dica",
+      "Antes de escrever a razão, diga em voz alta: o que eu quero, dividido pelo que eu pago. Vale para motor, geladeira e bomba de calor."
+     ],
+     "ch": [
+      "Você deixa a geladeira ligada com a porta aberta, na cozinha fechada. A cozinha:",
+      [
+       [
+        "Esfria",
+        0,
+        "O frio que sai pela frente é menor que o calor que sai por trás."
+       ],
+       [
+        "Esquenta",
+        1,
+        "Isso: atrás sai \\(Q_L+W\\). O saldo para a cozinha é o trabalho elétrico, que vira calor."
+       ],
+       [
+        "Fica igual",
+        0,
+        "Ficaria se o motor não gastasse energia. A eletricidade que entra tem de aparecer em algum lugar."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Tira de filme com três quadros: o ovo cai e se quebra; a seta aponta só para a frente\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"42\" width=\"440\" height=\"176\" rx=\"0\" class=\"ni2\"/><rect x=\"12\" y=\"51\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"12\" y=\"198\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"42\" y=\"51\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"42\" y=\"198\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"72\" y=\"51\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"72\" y=\"198\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"102\" y=\"51\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"102\" y=\"198\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"132\" y=\"51\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"132\" y=\"198\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"162\" y=\"51\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"162\" y=\"198\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"192\" y=\"51\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"192\" y=\"198\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"222\" y=\"51\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"222\" y=\"198\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"252\" y=\"51\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"252\" y=\"198\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"282\" y=\"51\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"282\" y=\"198\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"312\" y=\"51\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"312\" y=\"198\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"342\" y=\"51\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"342\" y=\"198\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"372\" y=\"51\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"372\" y=\"198\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"402\" y=\"51\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"402\" y=\"198\" width=\"16\" height=\"11\" rx=\"3\" class=\"s1\"/><rect x=\"20\" y=\"74\" width=\"126\" height=\"112\" rx=\"5\" class=\"s2\"/><rect x=\"20\" y=\"162\" width=\"126\" height=\"24\" rx=\"0\" class=\"wo1\"/><rect x=\"20\" y=\"162\" width=\"126\" height=\"5\" rx=\"0\" class=\"wo2\"/><ellipse cx=\"83\" cy=\"102\" rx=\"17\" ry=\"21\" class=\"cr2\"/><ellipse cx=\"81\" cy=\"100\" rx=\"15\" ry=\"20\" class=\"cr0\"/><rect x=\"157\" y=\"74\" width=\"126\" height=\"112\" rx=\"5\" class=\"s2\"/><rect x=\"157\" y=\"162\" width=\"126\" height=\"24\" rx=\"0\" class=\"wo1\"/><rect x=\"157\" y=\"162\" width=\"126\" height=\"5\" rx=\"0\" class=\"wo2\"/><ellipse cx=\"220\" cy=\"168\" rx=\"14\" ry=\"3\" class=\"so\"/><ellipse cx=\"220\" cy=\"134\" rx=\"17\" ry=\"21\" class=\"cr2\"/><ellipse cx=\"218\" cy=\"132\" rx=\"15\" ry=\"20\" class=\"cr0\"/><rect x=\"294\" y=\"74\" width=\"126\" height=\"112\" rx=\"5\" class=\"s2\"/><rect x=\"294\" y=\"162\" width=\"126\" height=\"24\" rx=\"0\" class=\"wo1\"/><rect x=\"294\" y=\"162\" width=\"126\" height=\"5\" rx=\"0\" class=\"wo2\"/><ellipse cx=\"357\" cy=\"170\" rx=\"46\" ry=\"9\" class=\"cr0\"/><ellipse cx=\"361\" cy=\"166\" rx=\"15\" ry=\"8\" class=\"go2\"/><ellipse cx=\"360\" cy=\"164\" rx=\"14\" ry=\"8\" class=\"go1\"/><path d=\"M311 160a15 16 0 0 0 30 0l-6 -7 -6 6 -6 -7 -6 6z\" class=\"cr2\"/><path d=\"M311 160a15 16 0 0 0 19 15q-8 -8 -7 -18l-6 -2z\" class=\"cr0\"/><path d=\"M381 162a13 14 0 0 0 26 0l-5 -6 -5 5 -5 -5 -6 5z\" class=\"cr2\"/><g transform=\"translate(70 258) rotate(0.00)\"><path d=\"M0 -6.5H272.7V-17.55L300.0 0L272.7 17.55V6.5H0Z\" class=\"fz1\"/><path d=\"M0 0H300.0L272.7 17.55V6.5H0Z\" class=\"fz1s\"/></g></svg></div>",
+     "leg": "Passe o filme de trás para a frente e todos percebem o truque. A energia se conservaria nos dois sentidos. Quem proíbe a volta é a segunda lei.",
+     "dica": [
+      "Atenção",
+      "Irreversível não quer dizer que não dá para voltar. Você pode gelar de novo a água que esquentou. Só que a vizinhança paga trabalho, e essa marca fica."
+     ],
+     "ch": [
+      "Qual destes processos chega mais perto do reversível?",
+      [
+       [
+        "Gás enchendo de repente uma câmara vazia",
+        0,
+        "É expansão sem resistência: o gás podia ter feito trabalho e não fez."
+       ],
+       [
+        "Gelo derretendo na mão",
+        0,
+        "A mão está mais de 30 graus acima do gelo. O salto de temperatura é grande."
+       ],
+       [
+        "Gás comprimido bem devagar, com pistão quase sem atrito",
+        1,
+        "Isso: quase sem atrito e sempre perto do equilíbrio, dá para voltar quase pelo mesmo caminho."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Quatro cilindros com pistão: sobre o fogo o gás expande, isolado expande mais, sobre o gelo é comprimido e isolado volta ao início\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"256\" width=\"440\" height=\"54\" rx=\"0\" class=\"s2\"/><rect x=\"25\" y=\"157\" width=\"72\" height=\"65\" rx=\"0\" class=\"vm1\"/><rect x=\"56\" y=\"40\" width=\"10\" height=\"111\" rx=\"0\" class=\"ci2\"/><rect x=\"62\" y=\"40\" width=\"4\" height=\"111\" rx=\"0\" class=\"ci3\"/><rect x=\"41\" y=\"34\" width=\"40\" height=\"9\" rx=\"3\" class=\"ci3\"/><rect x=\"25\" y=\"143\" width=\"72\" height=\"14\" rx=\"2\" class=\"ci1\"/><path d=\"M78.3 143.0H95.0q2 0 2 2V155.0q0 2 -2 2H78.3Z\" class=\"ci3\"/><rect x=\"18\" y=\"76\" width=\"7\" height=\"153\" rx=\"2\" class=\"ni3\"/><rect x=\"97\" y=\"76\" width=\"7\" height=\"153\" rx=\"2\" class=\"ni3\"/><rect x=\"18\" y=\"222\" width=\"86\" height=\"8\" rx=\"2\" class=\"ni3\"/><path d=\"M27 183.0H95\" class=\"tc\"/><g transform=\"translate(61 183) rotate(-90.00)\"><path d=\"M0 -4.5H9.9V-12.15L26.0 0L9.9 12.15V4.5H0Z\" class=\"fz4\"/><path d=\"M0 0H26.0L9.9 12.15V4.5H0Z\" class=\"fz4s\"/></g><g transform=\"translate(39 259) scale(0.36 0.36)\"><path d=\"M0 0C-26 0 -30 -26 -14 -44C-12 -34 -6 -32 -4 -36C-8 -56 4 -68 10 -78C10 -58 30 -46 28 -22C26 -6 16 0 0 0Z\" class=\"vm1\"/><path d=\"M2 0C-14 0 -17 -16 -6 -28C-4 -20 2 -22 4 -40C16 -28 20 -18 16 -8C13 -2 8 0 2 0Z\" class=\"go1\"/></g><g transform=\"translate(61 259) scale(0.36 0.36)\"><path d=\"M0 0C-26 0 -30 -26 -14 -44C-12 -34 -6 -32 -4 -36C-8 -56 4 -68 10 -78C10 -58 30 -46 28 -22C26 -6 16 0 0 0Z\" class=\"vm1\"/><path d=\"M2 0C-14 0 -17 -16 -6 -28C-4 -20 2 -22 4 -40C16 -28 20 -18 16 -8C13 -2 8 0 2 0Z\" class=\"go1\"/></g><g transform=\"translate(83 259) scale(0.36 0.36)\"><path d=\"M0 0C-26 0 -30 -26 -14 -44C-12 -34 -6 -32 -4 -36C-8 -56 4 -68 10 -78C10 -58 30 -46 28 -22C26 -6 16 0 0 0Z\" class=\"vm1\"/><path d=\"M2 0C-14 0 -17 -16 -6 -28C-4 -20 2 -22 4 -40C16 -28 20 -18 16 -8C13 -2 8 0 2 0Z\" class=\"go1\"/></g><rect x=\"22.2\" y=\"271.8\" width=\"77.6\" height=\"24.8\" rx=\"8\" class=\"tg fz3\"/><text x=\"61\" y=\"290.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">quente</text><rect x=\"131\" y=\"105\" width=\"72\" height=\"117\" rx=\"0\" class=\"az1\"/><rect x=\"162\" y=\"40\" width=\"10\" height=\"59\" rx=\"0\" class=\"ci2\"/><rect x=\"168\" y=\"40\" width=\"4\" height=\"59\" rx=\"0\" class=\"ci3\"/><rect x=\"147\" y=\"34\" width=\"40\" height=\"9\" rx=\"3\" class=\"ci3\"/><rect x=\"131\" y=\"91\" width=\"72\" height=\"14\" rx=\"2\" class=\"ci1\"/><path d=\"M184.3 91.0H201.0q2 0 2 2V103.0q0 2 -2 2H184.3Z\" class=\"ci3\"/><rect x=\"124\" y=\"76\" width=\"7\" height=\"153\" rx=\"2\" class=\"ni3\"/><rect x=\"203\" y=\"76\" width=\"7\" height=\"153\" rx=\"2\" class=\"ni3\"/><rect x=\"124\" y=\"222\" width=\"86\" height=\"8\" rx=\"2\" class=\"ni3\"/><path d=\"M133 157.0H201\" class=\"tc\"/><g transform=\"translate(167 157) rotate(-90.00)\"><path d=\"M0 -4.5H33.1V-12.15L52.0 0L33.1 12.15V4.5H0Z\" class=\"fz4\"/><path d=\"M0 0H52.0L33.1 12.15V4.5H0Z\" class=\"fz4s\"/></g><rect x=\"127\" y=\"232\" width=\"80\" height=\"22\" rx=\"3\" class=\"wo1\"/><path d=\"M186.2 232H204.0q3 0 3 3V251.0q0 3 -3 3H186.2Z\" class=\"wo2\"/><rect x=\"123.4\" y=\"271.8\" width=\"87.2\" height=\"24.8\" rx=\"8\" class=\"tg \"/><text x=\"167\" y=\"290.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b \">isolado</text><rect x=\"237\" y=\"151.8\" width=\"72\" height=\"70.2\" rx=\"0\" class=\"az1\"/><rect x=\"268\" y=\"40\" width=\"10\" height=\"105.8\" rx=\"0\" class=\"ci2\"/><rect x=\"274\" y=\"40\" width=\"4\" height=\"105.8\" rx=\"0\" class=\"ci3\"/><rect x=\"253\" y=\"34\" width=\"40\" height=\"9\" rx=\"3\" class=\"ci3\"/><rect x=\"237\" y=\"137.8\" width=\"72\" height=\"14\" rx=\"2\" class=\"ci1\"/><path d=\"M290.3 137.8H307.0q2 0 2 2V149.8q0 2 -2 2H290.3Z\" class=\"ci3\"/><rect x=\"230\" y=\"76\" width=\"7\" height=\"153\" rx=\"2\" class=\"ni3\"/><rect x=\"309\" y=\"76\" width=\"7\" height=\"153\" rx=\"2\" class=\"ni3\"/><rect x=\"230\" y=\"222\" width=\"86\" height=\"8\" rx=\"2\" class=\"ni3\"/><path d=\"M239 105.0H307\" class=\"tj\"/><g transform=\"translate(297 107) rotate(90.00)\"><path d=\"M0 -4.5H11.9V-12.15L30.8 0L11.9 12.15V4.5H0Z\" class=\"fz2\"/><path d=\"M0 0H30.8L11.9 12.15V4.5H0Z\" class=\"fz2s\"/></g><rect x=\"237\" y=\"232\" width=\"22\" height=\"22\" rx=\"3\" class=\"cr0\"/><path d=\"M253.3 232H256.0q3 0 3 3V251.0q0 3 -3 3H253.3Z\" class=\"az1\"/><rect x=\"262\" y=\"232\" width=\"22\" height=\"22\" rx=\"3\" class=\"cr0\"/><path d=\"M278.3 232H281.0q3 0 3 3V251.0q0 3 -3 3H278.3Z\" class=\"az1\"/><rect x=\"287\" y=\"232\" width=\"22\" height=\"22\" rx=\"3\" class=\"cr0\"/><path d=\"M303.3 232H306.0q3 0 3 3V251.0q0 3 -3 3H303.3Z\" class=\"az1\"/><rect x=\"243.8\" y=\"271.8\" width=\"58.4\" height=\"24.8\" rx=\"8\" class=\"tg fz1\"/><text x=\"273\" y=\"290.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">frio</text><rect x=\"343\" y=\"183\" width=\"72\" height=\"39\" rx=\"0\" class=\"vm1\"/><rect x=\"374\" y=\"40\" width=\"10\" height=\"137\" rx=\"0\" class=\"ci2\"/><rect x=\"380\" y=\"40\" width=\"4\" height=\"137\" rx=\"0\" class=\"ci3\"/><rect x=\"359\" y=\"34\" width=\"40\" height=\"9\" rx=\"3\" class=\"ci3\"/><rect x=\"343\" y=\"169\" width=\"72\" height=\"14\" rx=\"2\" class=\"ci1\"/><path d=\"M396.3 169.0H413.0q2 0 2 2V181.0q0 2 -2 2H396.3Z\" class=\"ci3\"/><rect x=\"336\" y=\"76\" width=\"7\" height=\"153\" rx=\"2\" class=\"ni3\"/><rect x=\"415\" y=\"76\" width=\"7\" height=\"153\" rx=\"2\" class=\"ni3\"/><rect x=\"336\" y=\"222\" width=\"86\" height=\"8\" rx=\"2\" class=\"ni3\"/><path d=\"M345 151.8H413\" class=\"tj\"/><g transform=\"translate(403 153.8) rotate(90.00)\"><path d=\"M0 -4.5H5.8V-12.15L15.2 0L5.8 12.15V4.5H0Z\" class=\"fz2\"/><path d=\"M0 0H15.2L5.8 12.15V4.5H0Z\" class=\"fz2s\"/></g><rect x=\"339\" y=\"232\" width=\"80\" height=\"22\" rx=\"3\" class=\"wo1\"/><path d=\"M398.2 232H416.0q3 0 3 3V251.0q0 3 -3 3H398.2Z\" class=\"wo2\"/><rect x=\"335.4\" y=\"271.8\" width=\"87.2\" height=\"24.8\" rx=\"8\" class=\"tg \"/><text x=\"379\" y=\"290.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b \">isolado</text></svg></div>",
+     "leg": "O tracejado marca o começo de cada etapa. No fogo e no gelo o gás troca calor com temperatura fixa. Isolado, ele muda de temperatura sem trocar calor.",
+     "dica": [
+      "Macete",
+      "Em Carnot, calor e temperatura andam na mesma proporção: \\(Q_L/Q_H=T_L/T_H\\). Se \\(T_L\\) é um terço de \\(T_H\\), um terço do calor é rejeitado."
+     ],
+     "ch": [
+      "Um ciclo de Carnot com ar é refeito com hélio, entre as mesmas duas temperaturas. A eficiência:",
+      [
+       [
+        "Fica igual",
+        1,
+        "Isso: ela só depende de \\(T_H\\) e \\(T_L\\). A substância não entra na fórmula."
+       ],
+       [
+        "Aumenta, porque o hélio é mais leve",
+        0,
+        "A massa da molécula muda pressões e volumes, mas a razão entre os calores continua a mesma."
+       ],
+       [
+        "Diminui, porque o hélio é monoatômico",
+        0,
+        "O calor específico muda a forma das adiabáticas, e não a razão \\(Q_L/Q_H\\)."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Casa num degrau baixo, 15 graus acima da rua, com COP 19,6, e num degrau com o dobro da altura, com COP 9,8\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"262\" width=\"320\" height=\"48\" rx=\"0\" class=\"s3\"/><rect x=\"146\" y=\"199\" width=\"174\" height=\"111\" rx=\"0\" class=\"s4\"/><rect x=\"146\" y=\"199\" width=\"174\" height=\"8\" rx=\"0\" class=\"s2\"/><g transform=\"translate(236 201) scale(1.02 1.02)\"><ellipse cx=\"0\" cy=\"1\" rx=\"62\" ry=\"6\" class=\"so\"/><rect x=\"-48\" y=\"-58\" width=\"96\" height=\"58\" rx=\"0\" class=\"cr0\"/><rect x=\"18\" y=\"-58\" width=\"30\" height=\"58\" rx=\"0\" class=\"cr2\"/><path d=\"M-60 -56L0 -100L60 -56Z\" class=\"vm1\"/><path d=\"M0 -100L60 -56H18Z\" class=\"vm2\"/><rect x=\"-34\" y=\"-42\" width=\"26\" height=\"22\" rx=\"2\" class=\"go1\"/><rect x=\"-22.5\" y=\"-42\" width=\"3\" height=\"22\" rx=\"0\" class=\"cr0\"/><rect x=\"0\" y=\"-38\" width=\"18\" height=\"38\" rx=\"2\" class=\"wo2\"/><circle cx=\"14\" cy=\"-18\" r=\"1.8\" class=\"go1\"/></g><g transform=\"translate(112 258) rotate(-90.00)\"><path d=\"M0 -7.5H23.5V-20.25L55.0 0L23.5 20.25V7.5H0Z\" class=\"fz3\"/><path d=\"M0 0H55.0L23.5 20.25V7.5H0Z\" class=\"fz3s\"/></g><rect x=\"199\" y=\"211.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"236\" y=\"233.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">21 °C</text><rect x=\"24.4\" y=\"268.9\" width=\"63.2\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"56\" y=\"290.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">6 °C</text><rect x=\"22.8\" y=\"22.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"76\" y=\"44.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">COP 19,6</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 310\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"320\" y=\"262\" width=\"320\" height=\"48\" rx=\"0\" class=\"s3\"/><rect x=\"466\" y=\"136\" width=\"174\" height=\"174\" rx=\"0\" class=\"s4\"/><rect x=\"466\" y=\"136\" width=\"174\" height=\"8\" rx=\"0\" class=\"s2\"/><g transform=\"translate(556 138) scale(1.02 1.02)\"><ellipse cx=\"0\" cy=\"1\" rx=\"62\" ry=\"6\" class=\"so\"/><rect x=\"-48\" y=\"-58\" width=\"96\" height=\"58\" rx=\"0\" class=\"cr0\"/><rect x=\"18\" y=\"-58\" width=\"30\" height=\"58\" rx=\"0\" class=\"cr2\"/><path d=\"M-60 -56L0 -100L60 -56Z\" class=\"vm1\"/><path d=\"M0 -100L60 -56H18Z\" class=\"vm2\"/><rect x=\"-34\" y=\"-42\" width=\"26\" height=\"22\" rx=\"2\" class=\"go1\"/><rect x=\"-22.5\" y=\"-42\" width=\"3\" height=\"22\" rx=\"0\" class=\"cr0\"/><rect x=\"0\" y=\"-38\" width=\"18\" height=\"38\" rx=\"2\" class=\"wo2\"/><circle cx=\"14\" cy=\"-18\" r=\"1.8\" class=\"go1\"/></g><g transform=\"translate(432 258) rotate(-90.00)\"><path d=\"M0 -7.5H86.5V-20.25L118.0 0L86.5 20.25V7.5H0Z\" class=\"fz3\"/><path d=\"M0 0H118.0L86.5 20.25V7.5H0Z\" class=\"fz3s\"/></g><rect x=\"519\" y=\"148.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"556\" y=\"170.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">21 °C</text><rect x=\"339\" y=\"268.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"376\" y=\"290.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">−9 °C</text><rect x=\"348.2\" y=\"22.9\" width=\"95.6\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"396\" y=\"44.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">COP 9,8</text></svg></div>",
+     "leg": "Degrau em escala com a diferença de temperatura: 15 e 30 graus. Com o dobro do degrau, o COP máximo da bomba de calor cai à metade.",
+     "dica": [
+      "Na prova",
+      "Promessa de inventor se testa em duas linhas: a primeira lei fecha? O valor passa de Carnot? Basta uma falha para dizer que é impossível."
+     ],
+     "ch": [
+      "Uma máquina ideal trabalha entre 500 K e 300 K. O que aumenta mais a eficiência?",
+      [
+       [
+        "Subir a fonte quente em 50 K",
+        0,
+        "Vai de 40% para 45,5%. Ajuda, mas há opção melhor."
+       ],
+       [
+        "Descer a fonte fria em 50 K",
+        1,
+        "Isso: \\(1-250/500=50\\%\\). O mesmo número de graus vale mais do lado frio. Na prática, o ambiente impede."
+       ],
+       [
+        "As duas mudanças dão o mesmo",
+        0,
+        "A eficiência depende da razão \\(T_L/T_H\\), e não da diferença entre as duas."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "No mar tropical, a água da superfície está a \\(26\\,^{\\circ}\\mathrm{C}\\) e a do fundo, a \\(5\\,^{\\circ}\\mathrm{C}\\). Uma usina quer gerar energia com essa diferença. Qual é a eficiência máxima possível?",
+     "p": [
+      [
+       "Passe para kelvin.",
+       "\\(T_H=299{,}15\\,\\mathrm{K}\\) e \\(T_L=278{,}15\\,\\mathrm{K}\\)"
+      ],
+      [
+       "O máximo é o de Carnot.",
+       "\\(\\eta=1-\\frac{278{,}15}{299{,}15}\\)"
+      ],
+      [
+       "Calcule.",
+       "\\(\\eta\\approx0{,}070=7{,}0\\%\\)"
+      ]
+     ],
+     "c": "O degrau é de só 21 K, então o teto é baixo. Por isso uma usina assim precisa bombear muita água para gerar pouca energia."
+    },
+    {
+     "nv": "Médio",
+     "q": "Uma câmara de sorvetes fica a \\(-25\\,^{\\circ}\\mathrm{C}\\), num galpão a \\(35\\,^{\\circ}\\mathrm{C}\\). Pelas paredes entram \\(3{,}0\\,\\mathrm{kW}\\) de calor. O equipamento alcança 40% do COP de Carnot. Qual é a potência do compressor e quanto calor vai para o galpão?",
+     "p": [
+      [
+       "Passe para kelvin e ache a diferença.",
+       "\\(T_L=248{,}15\\,\\mathrm{K}\\); \\(T_H-T_L=60\\,\\mathrm{K}\\)"
+      ],
+      [
+       "Calcule o COP reversível do refrigerador.",
+       "\\(248{,}15/60\\approx4{,}14\\)"
+      ],
+      [
+       "Aplique os 40%.",
+       "\\(COP_R\\approx1{,}65\\)"
+      ],
+      [
+       "Para manter a temperatura, retire tudo o que entra: \\(\\dot Q_L=3{,}0\\,\\mathrm{kW}\\).",
+       "\\(\\dot W=3{,}0/1{,}65\\approx1{,}81\\,\\mathrm{kW}\\)"
+      ],
+      [
+       "Feche a energia.",
+       "\\(\\dot Q_H=3{,}0+1{,}81=4{,}81\\,\\mathrm{kW}\\)"
+      ]
+     ],
+     "c": "O mínimo possível seria \\(3{,}0/4{,}14\\approx0{,}73\\,\\mathrm{kW}\\). O real gasta 2,5 vezes mais, que é \\(1/0{,}40\\). Bate."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Um motor sem perdas internas recebe \\(600\\,\\mathrm{kJ}\\) de uma fonte a \\(800\\,\\mathrm{K}\\) e rejeita calor a \\(300\\,\\mathrm{K}\\). Para o calor passar pelos trocadores, o fluido precisa estar a \\(750\\,\\mathrm{K}\\) no lado quente e a \\(350\\,\\mathrm{K}\\) no frio. Quanto trabalho se perde por causa desses dois saltos?",
+     "p": [
+      [
+       "Primeiro, o ideal: sem salto entre a fonte e o fluido.",
+       "\\(\\eta=1-\\frac{300}{800}=62{,}5\\%\\)"
+      ],
+      [
+       "Ache o trabalho ideal.",
+       "\\(600\\cdot0{,}625=375\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "Agora o fluido só enxerga 750 K e 350 K.",
+       "\\(\\eta=1-\\frac{350}{750}\\approx53{,}3\\%\\)"
+      ],
+      [
+       "Ache o trabalho real.",
+       "\\(600\\cdot\\left(1-\\frac{350}{750}\\right)=320\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "Subtraia.",
+       "\\(375-320=55\\,\\mathrm{kJ}\\)"
+      ]
+     ],
+     "c": "O rejeito sobe de 225 para 280 kJ, os mesmos 55 kJ. Dois saltos de 50 K custam quase 15% do trabalho, mesmo com o motor perfeito por dentro."
+    }
+   ]
+  },
+  "Entropia e processos isentrópicos": {
+   "metas": [
+    "Calcular a variação de entropia de sólidos, líquidos, gases ideais e reservatórios.",
+    "Usar a entropia gerada para dizer se um processo é possível.",
+    "Aplicar a eficiência isentrópica em turbinas e compressores.",
+    "Ler calor e trabalho como áreas no diagrama \\(T\\)-\\(s\\)."
+   ],
+   "antes": [
+    "Segunda lei e ciclo de Carnot",
+    "Entalpia em volumes de controle",
+    "Logaritmo natural"
+   ],
+   "metodo": [
+    "Escreva o que é sistema e o que é vizinhança. Passe tudo para kelvin.",
+    "Escolha a conta: \\(Q/T\\) para temperatura fixa, \\(mc\\ln(T_2/T_1)\\) para líquido e sólido, a de \\(c_p\\) e \\(R\\) para gás ideal.",
+    "Some as variações de todos os corpos envolvidos. O total é \\(S_{\\text{ger}}\\).",
+    "Confira o sinal: negativo é impossível, zero é reversível, positivo é real.",
+    "Em turbina ou compressor, ache antes o estado \\(2s\\): mesma entropia da entrada, pressão da saída."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Barra de ferro a 500 K sobre um bloco de gelo a 250 K: o ferro perde 2 joules por kelvin de entropia e o gelo ganha 4\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"300\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"238\" width=\"440\" height=\"62\" rx=\"0\" class=\"s2\"/><ellipse cx=\"142\" cy=\"264\" rx=\"112\" ry=\"10\" class=\"so\"/><rect x=\"42\" y=\"152\" width=\"200\" height=\"112\" rx=\"8\" class=\"az1\"/><path d=\"M190.0 152H234.0q8 0 8 8V256.0q0 8 -8 8H190.0Z\" class=\"az2\"/><path d=\"M56 166h60l-34 84h-26z\" class=\"lz\"/><path d=\"M92 152L104 94H176L188 152Z\" class=\"vm1\"/><path d=\"M158 94h18l12 58h-22z\" class=\"vm2\"/><path d=\"M104 94l8 -8h56l8 8z\" class=\"go1\"/><rect x=\"97\" y=\"104.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"134\" y=\"126.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">500 K</text><rect x=\"105\" y=\"214.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"142\" y=\"236.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">250 K</text><g transform=\"translate(142 150) rotate(90.00)\"><path d=\"M0 -7.5H26.5V-20.25L58.0 0L26.5 20.25V7.5H0Z\" class=\"fz3\"/><path d=\"M0 0H58.0L26.5 20.25V7.5H0Z\" class=\"fz3s\"/></g><circle cx=\"328\" cy=\"92\" r=\"14\" class=\"ro2\"/><circle cx=\"326.32\" cy=\"90.32\" r=\"11.76\" class=\"ro1\"/><ellipse cx=\"322.96\" cy=\"86.12\" rx=\"3.36\" ry=\"2.1\" class=\"lz\" transform=\"rotate(-35 322.96 86.12)\"/><circle cx=\"360\" cy=\"92\" r=\"14\" class=\"ro2\"/><circle cx=\"358.32\" cy=\"90.32\" r=\"11.76\" class=\"ro1\"/><ellipse cx=\"354.96\" cy=\"86.12\" rx=\"3.36\" ry=\"2.1\" class=\"lz\" transform=\"rotate(-35 354.96 86.12)\"/><rect x=\"303.4\" y=\"115.85\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"344\" y=\"136.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">−2 J/K</text><circle cx=\"296\" cy=\"186\" r=\"14\" class=\"ro2\"/><circle cx=\"294.32\" cy=\"184.32\" r=\"11.76\" class=\"ro1\"/><ellipse cx=\"290.96\" cy=\"180.12\" rx=\"3.36\" ry=\"2.1\" class=\"lz\" transform=\"rotate(-35 290.96 180.12)\"/><circle cx=\"328\" cy=\"186\" r=\"14\" class=\"ro2\"/><circle cx=\"326.32\" cy=\"184.32\" r=\"11.76\" class=\"ro1\"/><ellipse cx=\"322.96\" cy=\"180.12\" rx=\"3.36\" ry=\"2.1\" class=\"lz\" transform=\"rotate(-35 322.96 180.12)\"/><circle cx=\"360\" cy=\"186\" r=\"14\" class=\"ro2\"/><circle cx=\"358.32\" cy=\"184.32\" r=\"11.76\" class=\"ro1\"/><ellipse cx=\"354.96\" cy=\"180.12\" rx=\"3.36\" ry=\"2.1\" class=\"lz\" transform=\"rotate(-35 354.96 180.12)\"/><circle cx=\"392\" cy=\"186\" r=\"14\" class=\"ro2\"/><circle cx=\"390.32\" cy=\"184.32\" r=\"11.76\" class=\"ro1\"/><ellipse cx=\"386.96\" cy=\"180.12\" rx=\"3.36\" ry=\"2.1\" class=\"lz\" transform=\"rotate(-35 386.96 180.12)\"/><rect x=\"303.4\" y=\"209.85\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg fz1\"/><text x=\"344\" y=\"230.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">+4 J/K</text></svg></div>",
+     "leg": "Passam 1000 J do ferro para o gelo, grandes o bastante para quase não mudar de temperatura. Cada bolinha vale 1 J/K: saem 2 e chegam 4.",
+     "dica": [
+      "Macete",
+      "O mesmo calor pesa mais na temperatura baixa, porque \\(T\\) está embaixo na fração. Por isso o frio sempre ganha mais entropia do que o quente perde."
+     ],
+     "ch": [
+      "A água no congelador vira gelo, e a entropia dela diminui. Isso viola a segunda lei?",
+      [
+       [
+        "Sim, a entropia nunca diminui",
+        0,
+        "Quem nunca diminui é o total. Um corpo sozinho pode perder entropia ao ceder calor."
+       ],
+       [
+        "Não, porque a geladeira é reversível",
+        0,
+        "Nenhuma geladeira real é reversível. O motivo é outro: a conta inclui a cozinha."
+       ],
+       [
+        "Não, porque a cozinha ganha mais entropia",
+        1,
+        "Isso: o calor do gelo e o trabalho do compressor saem na cozinha, e o total aumenta."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Gráfico de temperatura por entropia: o ciclo de Carnot é um retângulo entre 300 K e 600 K; a área de dentro é o trabalho e a de baixo é o calor rejeitado\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"310\" rx=\"0\" class=\"s2\"/><rect x=\"22\" y=\"14\" width=\"396\" height=\"282\" rx=\"14\" class=\"cr0\"/><path d=\"M48.0 270.0V40.0\" class=\"gr\"/><path d=\"M134.0 270.0V40.0\" class=\"gr\"/><path d=\"M220.0 270.0V40.0\" class=\"gr\"/><path d=\"M306.0 270.0V40.0\" class=\"gr\"/><path d=\"M392.0 270.0V40.0\" class=\"gr\"/><path d=\"M48.0 270.0H392.0\" class=\"gr\"/><path d=\"M48.0 212.5H392.0\" class=\"gr\"/><path d=\"M48.0 155.0H392.0\" class=\"gr\"/><path d=\"M48.0 97.5H392.0\" class=\"gr\"/><path d=\"M48.0 40.0H392.0\" class=\"gr\"/><path d=\"M48.0 270.0H401.0l-6 -4m6 4l-6 4M48.0 270.0V31.0l-4 6m4 -6l4 6\" class=\"ei\"/><text x=\"396\" y=\"261\" text-anchor=\"end\" font-size=\"15\" class=\"b\">s</text><text x=\"57\" y=\"37\" text-anchor=\"start\" font-size=\"15\" class=\"b\">T</text><rect x=\"134\" y=\"183.75\" width=\"172\" height=\"86.25\" rx=\"0\" class=\"ci1\"/><rect x=\"134\" y=\"97.5\" width=\"172\" height=\"86.25\" rx=\"0\" class=\"go1\"/><path d=\"M134.0 97.5H306.0V183.8H134.0Z\" class=\"q1\"/><path d=\"M227.0 97.5l-14 -9v18z\" class=\"fz1\"/><path d=\"M213.0 183.8l14 -9v18z\" class=\"fz1\"/><path d=\"M48.0 270.0H401.0\" class=\"ei\"/><text x=\"220\" y=\"147.625\" text-anchor=\"middle\" font-size=\"20\" class=\"b\">trabalho</text><text x=\"220\" y=\"234.875\" text-anchor=\"middle\" font-size=\"20\" class=\"b\">rejeitado</text><rect x=\"52.5\" y=\"80.35\" width=\"71\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"88\" y=\"100.58\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">600 K</text><rect x=\"52.5\" y=\"166.6\" width=\"71\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"88\" y=\"186.83\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">300 K</text></svg></div>",
+     "leg": "Ciclo de Carnot entre 600 K e 300 K. A área de dentro é o trabalho; a de baixo, o calor rejeitado. São iguais: a eficiência é 50%.",
+     "dica": [
+      "Dica",
+      "Não decore quatro fórmulas para o gás ideal. Guarde \\(T\\,ds=dh-v\\,dP\\), divida por \\(T\\) e integre: sai a versão com \\(c_p\\) e \\(R\\)."
+     ],
+     "ch": [
+      "Um gás ideal se expande a temperatura constante. A entropia dele:",
+      [
+       [
+        "Não muda, porque \\(T\\) não muda",
+        0,
+        "A entropia depende também do volume. Isotérmico não é o mesmo que isentrópico."
+       ],
+       [
+        "Aumenta",
+        1,
+        "Isso: \\(\\Delta s=R\\ln(v_2/v_1)\\), positivo na expansão. O gás recebe calor para manter a temperatura."
+       ],
+       [
+        "Diminui",
+        0,
+        "Diminuiria na compressão isotérmica, quando o gás cede calor."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Mesmo vapor em duas turbinas: a ideal acende dez lâmpadas, a real acende nove e uma fica apagada\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"310\" rx=\"0\" class=\"s1\"/><path d=\"M122 112H424\" class=\"ln\"/><g transform=\"translate(62 92) scale(0.86 0.86)\"><ellipse cx=\"4\" cy=\"50\" rx=\"66\" ry=\"6\" class=\"so\"/><rect x=\"-34\" y=\"26\" width=\"9\" height=\"24\" rx=\"0\" class=\"ci3\"/><rect x=\"20\" y=\"34\" width=\"9\" height=\"16\" rx=\"0\" class=\"ci3\"/><path d=\"M-46 -20L32 -42V42L-46 20Z\" class=\"ci1\"/><path d=\"M-46 4L32 10V42L-46 20Z\" class=\"ci2\"/><path d=\"M-30 -19.5V19.5\" class=\"ln\"/><path d=\"M-12 -24.6V24.6\" class=\"ln\"/><path d=\"M6 -29.7V29.7\" class=\"ln\"/><path d=\"M22 -34.2V34.2\" class=\"ln\"/><rect x=\"32\" y=\"-5\" width=\"12\" height=\"10\" rx=\"0\" class=\"ci3\"/><rect x=\"42\" y=\"-22\" width=\"30\" height=\"44\" rx=\"5\" class=\"s4\"/><path d=\"M64.2 -22H67.0q5 0 5 5V17.0q0 5 -5 5H64.2Z\" class=\"s5\"/></g><circle cx=\"153\" cy=\"92\" r=\"21\" class=\"so1\"/><rect x=\"148\" y=\"101\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"153\" cy=\"92\" r=\"12.5\" class=\"go1\"/><path d=\"M157 80.2A12.5 12.5 0 0 1 153 104.5Q161 94 157 80.2Z\" class=\"go2\"/><ellipse cx=\"149\" cy=\"87\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 149 87)\"/><circle cx=\"182\" cy=\"92\" r=\"21\" class=\"so1\"/><rect x=\"177\" y=\"101\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"182\" cy=\"92\" r=\"12.5\" class=\"go1\"/><path d=\"M186 80.2A12.5 12.5 0 0 1 182 104.5Q190 94 186 80.2Z\" class=\"go2\"/><ellipse cx=\"178\" cy=\"87\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 178 87)\"/><circle cx=\"211\" cy=\"92\" r=\"21\" class=\"so1\"/><rect x=\"206\" y=\"101\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"211\" cy=\"92\" r=\"12.5\" class=\"go1\"/><path d=\"M215 80.2A12.5 12.5 0 0 1 211 104.5Q219 94 215 80.2Z\" class=\"go2\"/><ellipse cx=\"207\" cy=\"87\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 207 87)\"/><circle cx=\"240\" cy=\"92\" r=\"21\" class=\"so1\"/><rect x=\"235\" y=\"101\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"240\" cy=\"92\" r=\"12.5\" class=\"go1\"/><path d=\"M244 80.2A12.5 12.5 0 0 1 240 104.5Q248 94 244 80.2Z\" class=\"go2\"/><ellipse cx=\"236\" cy=\"87\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 236 87)\"/><circle cx=\"269\" cy=\"92\" r=\"21\" class=\"so1\"/><rect x=\"264\" y=\"101\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"269\" cy=\"92\" r=\"12.5\" class=\"go1\"/><path d=\"M273 80.2A12.5 12.5 0 0 1 269 104.5Q277 94 273 80.2Z\" class=\"go2\"/><ellipse cx=\"265\" cy=\"87\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 265 87)\"/><circle cx=\"298\" cy=\"92\" r=\"21\" class=\"so1\"/><rect x=\"293\" y=\"101\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"298\" cy=\"92\" r=\"12.5\" class=\"go1\"/><path d=\"M302 80.2A12.5 12.5 0 0 1 298 104.5Q306 94 302 80.2Z\" class=\"go2\"/><ellipse cx=\"294\" cy=\"87\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 294 87)\"/><circle cx=\"327\" cy=\"92\" r=\"21\" class=\"so1\"/><rect x=\"322\" y=\"101\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"327\" cy=\"92\" r=\"12.5\" class=\"go1\"/><path d=\"M331 80.2A12.5 12.5 0 0 1 327 104.5Q335 94 331 80.2Z\" class=\"go2\"/><ellipse cx=\"323\" cy=\"87\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 323 87)\"/><circle cx=\"356\" cy=\"92\" r=\"21\" class=\"so1\"/><rect x=\"351\" y=\"101\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"356\" cy=\"92\" r=\"12.5\" class=\"go1\"/><path d=\"M360 80.2A12.5 12.5 0 0 1 356 104.5Q364 94 360 80.2Z\" class=\"go2\"/><ellipse cx=\"352\" cy=\"87\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 352 87)\"/><circle cx=\"385\" cy=\"92\" r=\"21\" class=\"so1\"/><rect x=\"380\" y=\"101\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"385\" cy=\"92\" r=\"12.5\" class=\"go1\"/><path d=\"M389 80.2A12.5 12.5 0 0 1 385 104.5Q393 94 389 80.2Z\" class=\"go2\"/><ellipse cx=\"381\" cy=\"87\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 381 87)\"/><circle cx=\"414\" cy=\"92\" r=\"21\" class=\"so1\"/><rect x=\"409\" y=\"101\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"414\" cy=\"92\" r=\"12.5\" class=\"go1\"/><path d=\"M418 80.2A12.5 12.5 0 0 1 414 104.5Q422 94 418 80.2Z\" class=\"go2\"/><ellipse cx=\"410\" cy=\"87\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 410 87)\"/><rect x=\"133\" y=\"28.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"170\" y=\"50.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">ideal</text><path d=\"M122 252H424\" class=\"ln\"/><g transform=\"translate(62 232) scale(0.86 0.86)\"><ellipse cx=\"4\" cy=\"50\" rx=\"66\" ry=\"6\" class=\"so\"/><rect x=\"-34\" y=\"26\" width=\"9\" height=\"24\" rx=\"0\" class=\"ci3\"/><rect x=\"20\" y=\"34\" width=\"9\" height=\"16\" rx=\"0\" class=\"ci3\"/><path d=\"M-46 -20L32 -42V42L-46 20Z\" class=\"ci1\"/><path d=\"M-46 4L32 10V42L-46 20Z\" class=\"ci2\"/><path d=\"M-30 -19.5V19.5\" class=\"ln\"/><path d=\"M-12 -24.6V24.6\" class=\"ln\"/><path d=\"M6 -29.7V29.7\" class=\"ln\"/><path d=\"M22 -34.2V34.2\" class=\"ln\"/><rect x=\"32\" y=\"-5\" width=\"12\" height=\"10\" rx=\"0\" class=\"ci3\"/><rect x=\"42\" y=\"-22\" width=\"30\" height=\"44\" rx=\"5\" class=\"s4\"/><path d=\"M64.2 -22H67.0q5 0 5 5V17.0q0 5 -5 5H64.2Z\" class=\"s5\"/></g><circle cx=\"153\" cy=\"232\" r=\"21\" class=\"so1\"/><rect x=\"148\" y=\"241\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"153\" cy=\"232\" r=\"12.5\" class=\"go1\"/><path d=\"M157 220.2A12.5 12.5 0 0 1 153 244.5Q161 234 157 220.2Z\" class=\"go2\"/><ellipse cx=\"149\" cy=\"227\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 149 227)\"/><circle cx=\"182\" cy=\"232\" r=\"21\" class=\"so1\"/><rect x=\"177\" y=\"241\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"182\" cy=\"232\" r=\"12.5\" class=\"go1\"/><path d=\"M186 220.2A12.5 12.5 0 0 1 182 244.5Q190 234 186 220.2Z\" class=\"go2\"/><ellipse cx=\"178\" cy=\"227\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 178 227)\"/><circle cx=\"211\" cy=\"232\" r=\"21\" class=\"so1\"/><rect x=\"206\" y=\"241\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"211\" cy=\"232\" r=\"12.5\" class=\"go1\"/><path d=\"M215 220.2A12.5 12.5 0 0 1 211 244.5Q219 234 215 220.2Z\" class=\"go2\"/><ellipse cx=\"207\" cy=\"227\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 207 227)\"/><circle cx=\"240\" cy=\"232\" r=\"21\" class=\"so1\"/><rect x=\"235\" y=\"241\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"240\" cy=\"232\" r=\"12.5\" class=\"go1\"/><path d=\"M244 220.2A12.5 12.5 0 0 1 240 244.5Q248 234 244 220.2Z\" class=\"go2\"/><ellipse cx=\"236\" cy=\"227\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 236 227)\"/><circle cx=\"269\" cy=\"232\" r=\"21\" class=\"so1\"/><rect x=\"264\" y=\"241\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"269\" cy=\"232\" r=\"12.5\" class=\"go1\"/><path d=\"M273 220.2A12.5 12.5 0 0 1 269 244.5Q277 234 273 220.2Z\" class=\"go2\"/><ellipse cx=\"265\" cy=\"227\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 265 227)\"/><circle cx=\"298\" cy=\"232\" r=\"21\" class=\"so1\"/><rect x=\"293\" y=\"241\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"298\" cy=\"232\" r=\"12.5\" class=\"go1\"/><path d=\"M302 220.2A12.5 12.5 0 0 1 298 244.5Q306 234 302 220.2Z\" class=\"go2\"/><ellipse cx=\"294\" cy=\"227\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 294 227)\"/><circle cx=\"327\" cy=\"232\" r=\"21\" class=\"so1\"/><rect x=\"322\" y=\"241\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"327\" cy=\"232\" r=\"12.5\" class=\"go1\"/><path d=\"M331 220.2A12.5 12.5 0 0 1 327 244.5Q335 234 331 220.2Z\" class=\"go2\"/><ellipse cx=\"323\" cy=\"227\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 323 227)\"/><circle cx=\"356\" cy=\"232\" r=\"21\" class=\"so1\"/><rect x=\"351\" y=\"241\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"356\" cy=\"232\" r=\"12.5\" class=\"go1\"/><path d=\"M360 220.2A12.5 12.5 0 0 1 356 244.5Q364 234 360 220.2Z\" class=\"go2\"/><ellipse cx=\"352\" cy=\"227\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 352 227)\"/><circle cx=\"385\" cy=\"232\" r=\"21\" class=\"so1\"/><rect x=\"380\" y=\"241\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"385\" cy=\"232\" r=\"12.5\" class=\"go1\"/><path d=\"M389 220.2A12.5 12.5 0 0 1 385 244.5Q393 234 389 220.2Z\" class=\"go2\"/><ellipse cx=\"381\" cy=\"227\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 381 227)\"/><rect x=\"409\" y=\"241\" width=\"10\" height=\"10\" rx=\"2\" class=\"ci3\"/><circle cx=\"414\" cy=\"232\" r=\"12.5\" class=\"ci1\"/><path d=\"M418 220.2A12.5 12.5 0 0 1 414 244.5Q422 234 418 220.2Z\" class=\"ci2\"/><ellipse cx=\"410\" cy=\"227\" rx=\"3\" ry=\"4\" class=\"lz\" transform=\"rotate(30 410 227)\"/><rect x=\"138.4\" y=\"168.9\" width=\"63.2\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"170\" y=\"190.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">real</text></svg></div>",
+     "leg": "As duas turbinas recebem o mesmo vapor e soltam na mesma pressão. Com eficiência isentrópica de 90%, a real acende 9 lâmpadas das 10 da ideal.",
+     "dica": [
+      "Macete",
+      "A nota nunca passa de 1. Na turbina, o real é o menor e vai em cima. No compressor, o real é o maior e vai embaixo."
+     ],
+     "ch": [
+      "Uma turbina real e uma ideal recebem o mesmo gás e soltam na mesma pressão. O gás da real sai:",
+      [
+       [
+        "Mais quente",
+        1,
+        "Isso: ela tirou menos trabalho do gás, então sobra mais entalpia e a temperatura é maior."
+       ],
+       [
+        "Mais frio",
+        0,
+        "Para sair mais frio, ele teria de entregar mais trabalho que o ideal, o que é impossível."
+       ],
+       [
+        "Na mesma temperatura",
+        0,
+        "A pressão de saída é a mesma, mas a entropia não. São estados diferentes."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Água a 60 graus e água a 20 graus se juntam num cano e caem numa bacia, a 40 graus\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"262\" width=\"440\" height=\"48\" rx=\"0\" class=\"s2\"/><rect x=\"0\" y=\"82\" width=\"192\" height=\"50\" rx=\"0\" class=\"vm1\"/><rect x=\"0\" y=\"112\" width=\"192\" height=\"20\" rx=\"0\" class=\"vm2\"/><rect x=\"248\" y=\"82\" width=\"192\" height=\"50\" rx=\"0\" class=\"az1\"/><rect x=\"248\" y=\"112\" width=\"192\" height=\"20\" rx=\"0\" class=\"az2\"/><rect x=\"198\" y=\"120\" width=\"44\" height=\"146\" rx=\"0\" class=\"ro1\"/><rect x=\"226\" y=\"120\" width=\"16\" height=\"146\" rx=\"0\" class=\"ro2\"/><rect x=\"184\" y=\"70\" width=\"72\" height=\"74\" rx=\"8\" class=\"ci1\"/><rect x=\"184\" y=\"110\" width=\"72\" height=\"34\" rx=\"8\" class=\"ci2\"/><rect x=\"174\" y=\"72\" width=\"13\" height=\"70\" rx=\"3\" class=\"ci3\"/><rect x=\"253\" y=\"72\" width=\"13\" height=\"70\" rx=\"3\" class=\"ci3\"/><rect x=\"188\" y=\"140\" width=\"64\" height=\"14\" rx=\"3\" class=\"ci3\"/><ellipse cx=\"220\" cy=\"286\" rx=\"106\" ry=\"9\" class=\"so\"/><path d=\"M116 214H324L306 274Q303 284 292 284H148Q137 284 134 274Z\" class=\"cr0\"/><path d=\"M282 214h42l-18 60q-3 10 -14 10h-32q18 -30 22 -70z\" class=\"cr2\"/><ellipse cx=\"220\" cy=\"214\" rx=\"104\" ry=\"13\" class=\"cr1\"/><ellipse cx=\"220\" cy=\"216\" rx=\"93\" ry=\"9\" class=\"ro2\"/><ellipse cx=\"216\" cy=\"215\" rx=\"86\" ry=\"7\" class=\"ro1\"/><rect x=\"198\" y=\"154\" width=\"44\" height=\"62\" rx=\"0\" class=\"ro1\"/><rect x=\"226\" y=\"154\" width=\"16\" height=\"62\" rx=\"0\" class=\"ro2\"/><g transform=\"translate(30 107) rotate(0.00)\"><path d=\"M0 -6.5H54.7V-17.55L82.0 0L54.7 17.55V6.5H0Z\" class=\"fz4\"/><path d=\"M0 0H82.0L54.7 17.55V6.5H0Z\" class=\"fz4s\"/></g><g transform=\"translate(410 107) rotate(180.00)\"><path d=\"M0 -6.5H54.7V-17.55L82.0 0L54.7 17.55V6.5H0Z\" class=\"fz4\"/><path d=\"M0 0H82.0L54.7 17.55V6.5H0Z\" class=\"fz4s\"/></g><rect x=\"49\" y=\"36.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"86\" y=\"58.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">60 °C</text><rect x=\"317\" y=\"36.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"354\" y=\"58.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">20 °C</text><rect x=\"177\" y=\"238.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg fz1\"/><text x=\"214\" y=\"260.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">40 °C</text></svg></div>",
+     "leg": "Partes iguais de água quente e fria viram água morna. Nenhum joule se perdeu, mas a entropia cresceu: a morna não se separa sozinha de novo.",
+     "dica": [
+      "Na prova",
+      "Compressor resfriado pode ter \\(s_2\\lt s_1\\), porque perde calor. Só acuse violação da segunda lei depois de somar o termo \\(\\dot Q/T\\)."
+     ],
+     "ch": [
+      "Vapor passa por uma válvula isolada e a pressão cai. Não há calor nem trabalho. A entropia do vapor:",
+      [
+       [
+        "Fica igual, porque nada foi trocado",
+        0,
+        "Sem calor, a entropia só não muda se o processo for reversível. A válvula tem atrito forte."
+       ],
+       [
+        "Diminui, porque a pressão caiu",
+        0,
+        "Queda de pressão puxa a entropia para cima, e não para baixo."
+       ],
+       [
+        "Aumenta",
+        1,
+        "Isso: \\(s_2-s_1=s_{\\text{ger}}\\), que é positivo. A pressão caiu sem produzir trabalho."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Uma panela a \\(100\\,^{\\circ}\\mathrm{C}\\) evapora \\(0{,}50\\,\\mathrm{kg}\\) de água sobre uma chapa mantida a \\(150\\,^{\\circ}\\mathrm{C}\\). Ache a variação de entropia da água e a entropia gerada. Use \\(h_{lv}=2257\\,\\mathrm{kJ/kg}\\).",
+     "p": [
+      [
+       "Ache o calor que passa da chapa para a água.",
+       "\\(Q=0{,}50\\cdot2257=1128{,}5\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "A água ferve com temperatura fixa: use \\(Q/T\\).",
+       "\\(\\Delta S=\\frac{1128{,}5}{373{,}15}\\approx3{,}02\\,\\mathrm{kJ/K}\\)"
+      ],
+      [
+       "A chapa perde o mesmo calor, a 423,15 K.",
+       "\\(\\Delta S=-\\frac{1128{,}5}{423{,}15}\\approx-2{,}67\\,\\mathrm{kJ/K}\\)"
+      ],
+      [
+       "Some os dois.",
+       "\\(S_{\\text{ger}}\\approx0{,}36\\,\\mathrm{kJ/K}\\)"
+      ]
+     ],
+     "c": "Deu positivo, como todo processo real. Com a chapa a 101 °C a geração seria quase zero, mas a água levaria muito tempo para ferver."
+    },
+    {
+     "nv": "Médio",
+     "q": "Num balde isolado, você junta \\(2{,}0\\,\\mathrm{kg}\\) de água a \\(70\\,^{\\circ}\\mathrm{C}\\) com \\(3{,}0\\,\\mathrm{kg}\\) a \\(20\\,^{\\circ}\\mathrm{C}\\). Ache a temperatura final e a entropia gerada. Use \\(c=4{,}18\\,\\mathrm{kJ/(kg\\cdot K)}\\).",
+     "p": [
+      [
+       "Mesmo líquido: a temperatura final é a média com pesos.",
+       "\\(T=\\frac{2\\cdot70+3\\cdot20}{5}=40\\,^{\\circ}\\mathrm{C}\\)"
+      ],
+      [
+       "Variação de entropia da água quente, em kelvin.",
+       "\\(2\\cdot4{,}18\\ln\\frac{313{,}15}{343{,}15}\\approx-0{,}765\\,\\mathrm{kJ/K}\\)"
+      ],
+      [
+       "Variação da água fria.",
+       "\\(3\\cdot4{,}18\\ln\\frac{313{,}15}{293{,}15}\\approx0{,}828\\,\\mathrm{kJ/K}\\)"
+      ],
+      [
+       "O balde é isolado: a soma é o que foi gerado.",
+       "\\(S_{\\text{ger}}\\approx0{,}063\\,\\mathrm{kJ/K}\\)"
+      ]
+     ],
+     "c": "A quente cede \\(250{,}8\\,\\mathrm{kJ}\\) e a fria recebe \\(250{,}8\\,\\mathrm{kJ}\\): a energia fecha. A soma das entropias é pequena e positiva, como deve ser."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Hélio entra numa turbina adiabática a \\(800\\,\\mathrm{K}\\) e sai com pressão 4 vezes menor. O termômetro da saída marca \\(520\\,\\mathrm{K}\\). Ache a eficiência isentrópica e a entropia gerada por kg. Use \\(k=5/3\\), \\(c_p=5{,}193\\) e \\(R=2{,}077\\,\\mathrm{kJ/(kg\\cdot K)}\\).",
+     "p": [
+      [
+       "Expoente do hélio.",
+       "\\(\\frac{k-1}{k}=0{,}40\\)"
+      ],
+      [
+       "Temperatura de saída se fosse isentrópica.",
+       "\\(T_{2s}=800\\cdot\\left(\\frac14\\right)^{0{,}40}\\approx459{,}5\\,\\mathrm{K}\\)"
+      ],
+      [
+       "Com \\(c_p\\) constante, a razão de entalpias é a de temperaturas.",
+       "\\(\\eta_T=\\frac{800-520}{800-459{,}5}\\approx82\\%\\)"
+      ],
+      [
+       "Sem calor, a entropia gerada é \\(s_2-s_1\\).",
+       "\\(5{,}193\\ln\\frac{520}{800}-2{,}077\\ln\\frac14\\)"
+      ],
+      [
+       "Calcule.",
+       "\\(-2{,}237+2{,}879\\approx0{,}642\\,\\mathrm{kJ/(kg\\cdot K)}\\)"
+      ]
+     ],
+     "c": "Eficiência abaixo de 1 e geração positiva: as duas contas concordam. O trabalho é \\(5{,}193\\cdot280\\approx1454\\,\\mathrm{kJ/kg}\\), alto porque o hélio tem \\(c_p\\) enorme."
+    }
+   ]
+  },
+  "Ciclos de potência: Rankine, Otto, Diesel e Brayton": {
+   "metas": [
+    "Trocar uma máquina real por um ciclo ideal e dizer o que se perde nisso.",
+    "Calcular trabalho e eficiência de um ciclo Rankine com tabelas.",
+    "Relacionar compressão e eficiência nos ciclos Otto, Diesel e Brayton.",
+    "Explicar por que o ciclo combinado rende mais."
+   ],
+   "antes": [
+    "Primeira lei em bombas e turbinas",
+    "Processo isentrópico",
+    "Título de vapor \\(x\\)"
+   ],
+   "metodo": [
+    "Identifique o ciclo: há mudança de fase (Rankine), pistão (Otto, Diesel) ou fluxo de gás (Brayton)?",
+    "Numere os quatro estados e esboce o diagrama \\(T\\)-\\(s\\).",
+    "Ache as propriedades estado por estado. Use \\(s\\) constante na compressão e na expansão ideais.",
+    "Calcule calor que entra, calor que sai e os trabalhos, por kg.",
+    "Ache \\(\\eta=w_{\\text{líq}}/q_{\\text{ent}}\\) e confira com \\(1-q_{\\text{sai}}/q_{\\text{ent}}\\).",
+    "Se pedem potência, multiplique pela vazão de massa."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Motor real, em que entra ar e saem gases, ao lado do modelo, fechado, em que só o calor entra e sai\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"92\" y=\"92\" width=\"136\" height=\"76\" rx=\"0\" class=\"az1\"/><path d=\"M153 198L149 268h22L167 198Z\" class=\"ci2\"/><path d=\"M161 198L162 268h9L167 198Z\" class=\"ci3\"/><circle cx=\"160\" cy=\"270\" r=\"15\" class=\"ni3\"/><circle cx=\"160\" cy=\"270\" r=\"6\" class=\"ci1\"/><rect x=\"92\" y=\"168\" width=\"136\" height=\"36\" rx=\"3\" class=\"ci1\"/><path d=\"M192.6 168H225.0q3 0 3 3V201.0q0 3 -3 3H192.6Z\" class=\"ci3\"/><rect x=\"92\" y=\"176\" width=\"136\" height=\"3\" rx=\"0\" class=\"ni3\"/><rect x=\"92\" y=\"183\" width=\"136\" height=\"3\" rx=\"0\" class=\"ni3\"/><rect x=\"82\" y=\"92\" width=\"10\" height=\"150\" rx=\"0\" class=\"ni3\"/><rect x=\"228\" y=\"92\" width=\"10\" height=\"150\" rx=\"0\" class=\"ni2\"/><circle cx=\"160\" cy=\"114\" r=\"28\" class=\"so1\"/><circle cx=\"160\" cy=\"112\" r=\"14\" class=\"go1\"/><rect x=\"82\" y=\"78\" width=\"156\" height=\"16\" rx=\"3\" class=\"ni3\"/><rect x=\"154\" y=\"52\" width=\"12\" height=\"44\" rx=\"3\" class=\"cr0\"/><rect x=\"150\" y=\"70\" width=\"20\" height=\"9\" rx=\"2\" class=\"ci2\"/><rect x=\"157\" y=\"94\" width=\"6\" height=\"8\" rx=\"0\" class=\"ci3\"/><g transform=\"translate(22 126) rotate(0.00)\"><path d=\"M0 -7.0H70.6V-18.900000000000002L100.0 0L70.6 18.900000000000002V7.0H0Z\" class=\"fz1\"/><path d=\"M0 0H100.0L70.6 18.900000000000002V7.0H0Z\" class=\"fz1s\"/></g><g transform=\"translate(198 126) rotate(0.00)\"><path d=\"M0 -7.0H70.6V-18.900000000000002L100.0 0L70.6 18.900000000000002V7.0H0Z\" class=\"fz2\"/><path d=\"M0 0H100.0L70.6 18.900000000000002V7.0H0Z\" class=\"fz2s\"/></g><rect x=\"25.8\" y=\"79.85\" width=\"40.4\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"46\" y=\"100.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">ar</text><rect x=\"240.5\" y=\"79.85\" width=\"71\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"276\" y=\"100.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">gases</text><rect x=\"96\" y=\"12.9\" width=\"128\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"160\" y=\"34.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">motor real</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 310\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s1\"/><rect x=\"412\" y=\"92\" width=\"136\" height=\"76\" rx=\"0\" class=\"az1\"/><path d=\"M473 198L469 268h22L487 198Z\" class=\"ci2\"/><path d=\"M481 198L482 268h9L487 198Z\" class=\"ci3\"/><circle cx=\"480\" cy=\"270\" r=\"15\" class=\"ni3\"/><circle cx=\"480\" cy=\"270\" r=\"6\" class=\"ci1\"/><rect x=\"412\" y=\"168\" width=\"136\" height=\"36\" rx=\"3\" class=\"ci1\"/><path d=\"M512.6 168H545.0q3 0 3 3V201.0q0 3 -3 3H512.6Z\" class=\"ci3\"/><rect x=\"412\" y=\"176\" width=\"136\" height=\"3\" rx=\"0\" class=\"ni3\"/><rect x=\"412\" y=\"183\" width=\"136\" height=\"3\" rx=\"0\" class=\"ni3\"/><rect x=\"402\" y=\"92\" width=\"10\" height=\"150\" rx=\"0\" class=\"ni3\"/><rect x=\"548\" y=\"92\" width=\"10\" height=\"150\" rx=\"0\" class=\"ni2\"/><rect x=\"402\" y=\"78\" width=\"156\" height=\"16\" rx=\"3\" class=\"ni3\"/><g transform=\"translate(342 132) rotate(0.00)\"><path d=\"M0 -9.0H68.2V-24.3L106.0 0L68.2 24.3V9.0H0Z\" class=\"fz3\"/><path d=\"M0 0H106.0L68.2 24.3V9.0H0Z\" class=\"fz3s\"/></g><g transform=\"translate(518 132) rotate(0.00)\"><path d=\"M0 -5.5H76.9V-14.850000000000001L100.0 0L76.9 14.850000000000001V5.5H0Z\" class=\"fz3\"/><path d=\"M0 0H100.0L76.9 14.850000000000001V5.5H0Z\" class=\"fz3s\"/></g><rect x=\"329.5\" y=\"81.85\" width=\"71\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"365\" y=\"102.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">calor</text><rect x=\"559.5\" y=\"81.85\" width=\"71\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"595\" y=\"102.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">calor</text><rect x=\"437.6\" y=\"12.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg fz2\"/><text x=\"480\" y=\"34.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">modelo</text></svg></div>",
+     "leg": "No motor, o ar é trocado e o combustível queima dentro. No modelo, o mesmo ar fica preso e só o calor atravessa a parede. A seta menor é o rejeito.",
+     "dica": [
+      "Atenção",
+      "O modelo exagera: promete perto de 60% onde o motor real dá 25% a 35%. Use-o para comparar escolhas, e não para prever consumo."
+     ],
+     "ch": [
+      "Para que serve um ciclo ideal que erra o valor da eficiência?",
+      [
+       [
+        "Para mostrar o que melhora o ciclo",
+        1,
+        "Isso: as tendências valem na máquina real. Mais compressão ou calor mais quente ajudam nos dois casos."
+       ],
+       [
+        "Para dar o consumo exato do motor",
+        0,
+        "O consumo depende de atrito, perdas de calor e queima, que o modelo ignora."
+       ],
+       [
+        "Para nada, já que a máquina não existe",
+        0,
+        "O atrito zero também não existe, e ainda assim ensina muito sobre o movimento."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Circuito da usina a vapor: caldeira, turbina com gerador, condensador e bomba ligados por canos\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"320\" rx=\"0\" class=\"s1\"/><rect x=\"120\" y=\"46\" width=\"102\" height=\"12\" rx=\"0\" class=\"cr0\"/><rect x=\"120\" y=\"53.2\" width=\"102\" height=\"4.8\" rx=\"0\" class=\"cr2\"/><rect x=\"120\" y=\"46\" width=\"12\" height=\"60\" rx=\"0\" class=\"cr0\"/><rect x=\"127.2\" y=\"46\" width=\"4.8\" height=\"60\" rx=\"0\" class=\"cr2\"/><rect x=\"290\" y=\"120\" width=\"12\" height=\"90\" rx=\"0\" class=\"cr0\"/><rect x=\"297.2\" y=\"120\" width=\"4.8\" height=\"90\" rx=\"0\" class=\"cr2\"/><rect x=\"88\" y=\"268\" width=\"214\" height=\"12\" rx=\"0\" class=\"az1\"/><rect x=\"88\" y=\"275.2\" width=\"214\" height=\"4.8\" rx=\"0\" class=\"az2\"/><rect x=\"88\" y=\"220\" width=\"12\" height=\"54\" rx=\"0\" class=\"az1\"/><rect x=\"95.2\" y=\"220\" width=\"4.8\" height=\"54\" rx=\"0\" class=\"az2\"/><rect x=\"290\" y=\"240\" width=\"12\" height=\"34\" rx=\"0\" class=\"az1\"/><rect x=\"297.2\" y=\"240\" width=\"4.8\" height=\"34\" rx=\"0\" class=\"az2\"/><rect x=\"44\" y=\"92\" width=\"100\" height=\"140\" rx=\"12\" class=\"s4\"/><path d=\"M118.0 92H132.0q12 0 12 12V220.0q0 12 -12 12H118.0Z\" class=\"s5\"/><rect x=\"62\" y=\"166\" width=\"64\" height=\"50\" rx=\"8\" class=\"ni1\"/><g transform=\"translate(94 214) scale(0.56 0.56)\"><path d=\"M0 0C-26 0 -30 -26 -14 -44C-12 -34 -6 -32 -4 -36C-8 -56 4 -68 10 -78C10 -58 30 -46 28 -22C26 -6 16 0 0 0Z\" class=\"vm1\"/><path d=\"M2 0C-14 0 -17 -16 -6 -28C-4 -20 2 -22 4 -40C16 -28 20 -18 16 -8C13 -2 8 0 2 0Z\" class=\"go1\"/></g><rect x=\"62\" y=\"108\" width=\"64\" height=\"44\" rx=\"6\" class=\"cr0\"/><rect x=\"62\" y=\"130\" width=\"64\" height=\"22\" rx=\"4\" class=\"az1\"/><circle cx=\"80\" cy=\"124\" r=\"3.5\" class=\"az1\"/><circle cx=\"102\" cy=\"120\" r=\"4.5\" class=\"az1\"/><g transform=\"translate(268 84) scale(1.12 1.12)\"><path d=\"M-46 -20L42 -46V46L-46 20Z\" class=\"ci1\"/><path d=\"M-46 4L42 10V46L-46 20Z\" class=\"ci2\"/><path d=\"M-28 -19.3V19.3\" class=\"ln\"/><path d=\"M-8 -25.2V25.2\" class=\"ln\"/><path d=\"M12 -31.1V31.1\" class=\"ln\"/><path d=\"M30 -36.4V36.4\" class=\"ln\"/><rect x=\"42\" y=\"-5\" width=\"14\" height=\"10\" rx=\"0\" class=\"ci3\"/></g><rect x=\"330\" y=\"60\" width=\"48\" height=\"48\" rx=\"7\" class=\"go1\"/><path d=\"M365.5 60H371.0q7 0 7 7V101.0q0 7 -7 7H365.5Z\" class=\"go2\"/><rect x=\"236\" y=\"194\" width=\"120\" height=\"54\" rx=\"24\" class=\"ci1\"/><path d=\"M324.8 194H332.0q24 0 24 24V224.0q0 24 -24 24H324.8Z\" class=\"ci2\"/><rect x=\"254\" y=\"206\" width=\"84\" height=\"5\" rx=\"2.5\" class=\"az2\"/><rect x=\"254\" y=\"218\" width=\"84\" height=\"5\" rx=\"2.5\" class=\"az2\"/><rect x=\"254\" y=\"230\" width=\"84\" height=\"5\" rx=\"2.5\" class=\"az2\"/><circle cx=\"200\" cy=\"274\" r=\"24\" class=\"ro2\"/><circle cx=\"198\" cy=\"272\" r=\"20\" class=\"ro1\"/><path d=\"M192 262l-12 11l12 11v-6h20v-10h-20z\" class=\"cr0\"/><rect x=\"11.2\" y=\"55.85\" width=\"101.6\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"62\" y=\"76.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">caldeira</text><rect x=\"150.3\" y=\"9.85\" width=\"91.4\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"196\" y=\"30.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">turbina</text><rect x=\"303.2\" y=\"154.8\" width=\"125.6\" height=\"24.8\" rx=\"8\" class=\"tg \"/><text x=\"366\" y=\"173.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b \">condensador</text><rect x=\"148.5\" y=\"211.85\" width=\"71\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"184\" y=\"232.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">bomba</text></svg></div>",
+     "leg": "Azul é água líquida; claro é vapor. A água dá a volta sem parar: a caldeira põe calor, a turbina tira trabalho e o condensador tira calor.",
+     "dica": [
+      "Dica",
+      "O condensador parece desperdício, mas sem ele a bomba teria de comprimir vapor. Isso comeria boa parte do trabalho da turbina."
+     ],
+     "ch": [
+      "Por que as usinas a vapor costumam ficar perto de rio ou de mar?",
+      [
+       [
+        "Para ter água para virar vapor",
+        0,
+        "A água do ciclo é tratada e circula em circuito fechado. A reposição é pequena."
+       ],
+       [
+        "Para girar a turbina com a correnteza",
+        0,
+        "Isso é hidrelétrica. Aqui quem gira a turbina é o vapor."
+       ],
+       [
+        "Para resfriar o condensador",
+        1,
+        "Isso: mais da metade do calor é rejeitada, e a água fria leva embora."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Cilindro de gasolina com o gás apertado a um décimo do volume e cilindro diesel com o gás apertado a um vinte avos\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 330\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"330\" rx=\"0\" class=\"s1\"/><rect x=\"42\" y=\"52\" width=\"100\" height=\"186\" rx=\"0\" class=\"s2\"/><rect x=\"42\" y=\"52\" width=\"100\" height=\"18\" rx=\"0\" class=\"vm1\"/><path d=\"M85 100.0L81 264h22L99 100.0Z\" class=\"ci2\"/><path d=\"M93 100.0L94 264h9L99 100.0Z\" class=\"ci3\"/><circle cx=\"92\" cy=\"266\" r=\"15\" class=\"ni3\"/><circle cx=\"92\" cy=\"266\" r=\"6\" class=\"ci1\"/><rect x=\"42\" y=\"70\" width=\"100\" height=\"36\" rx=\"3\" class=\"ci1\"/><path d=\"M116.0 70.0H139.0q3 0 3 3V103.0q0 3 -3 3H116.0Z\" class=\"ci3\"/><rect x=\"42\" y=\"78\" width=\"100\" height=\"3\" rx=\"0\" class=\"ni3\"/><rect x=\"42\" y=\"85\" width=\"100\" height=\"3\" rx=\"0\" class=\"ni3\"/><rect x=\"32\" y=\"52\" width=\"10\" height=\"186\" rx=\"0\" class=\"ni3\"/><rect x=\"142\" y=\"52\" width=\"10\" height=\"186\" rx=\"0\" class=\"ni2\"/><path d=\"M44 232H140\" class=\"tj\"/><rect x=\"32\" y=\"36\" width=\"120\" height=\"17\" rx=\"3\" class=\"ni3\"/><rect x=\"86\" y=\"12\" width=\"12\" height=\"28\" rx=\"3\" class=\"cr0\"/><rect x=\"83\" y=\"28\" width=\"18\" height=\"8\" rx=\"2\" class=\"ci2\"/><rect x=\"153.2\" y=\"45.95\" width=\"65.6\" height=\"29.45\" rx=\"9.5\" class=\"tg fz3\"/><text x=\"186\" y=\"68.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">1/10</text><rect x=\"38.8\" y=\"286.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"92\" y=\"308.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">gasolina</text><rect x=\"246\" y=\"52\" width=\"100\" height=\"186\" rx=\"0\" class=\"s2\"/><rect x=\"246\" y=\"52\" width=\"100\" height=\"9\" rx=\"0\" class=\"vm1\"/><path d=\"M289 91.0L285 264h22L303 91.0Z\" class=\"ci2\"/><path d=\"M297 91.0L298 264h9L303 91.0Z\" class=\"ci3\"/><circle cx=\"296\" cy=\"266\" r=\"15\" class=\"ni3\"/><circle cx=\"296\" cy=\"266\" r=\"6\" class=\"ci1\"/><rect x=\"246\" y=\"61\" width=\"100\" height=\"36\" rx=\"3\" class=\"ci1\"/><path d=\"M320.0 61.0H343.0q3 0 3 3V94.0q0 3 -3 3H320.0Z\" class=\"ci3\"/><rect x=\"246\" y=\"69\" width=\"100\" height=\"3\" rx=\"0\" class=\"ni3\"/><rect x=\"246\" y=\"76\" width=\"100\" height=\"3\" rx=\"0\" class=\"ni3\"/><rect x=\"236\" y=\"52\" width=\"10\" height=\"186\" rx=\"0\" class=\"ni3\"/><rect x=\"346\" y=\"52\" width=\"10\" height=\"186\" rx=\"0\" class=\"ni2\"/><path d=\"M248 232H344\" class=\"tj\"/><rect x=\"236\" y=\"36\" width=\"120\" height=\"17\" rx=\"3\" class=\"ni3\"/><rect x=\"287\" y=\"12\" width=\"18\" height=\"24\" rx=\"3\" class=\"go1\"/><rect x=\"298\" y=\"12\" width=\"7\" height=\"24\" rx=\"3\" class=\"go2\"/><path d=\"M290 36h12l-4 14h-4z\" class=\"go2\"/><rect x=\"357.2\" y=\"45.95\" width=\"65.6\" height=\"29.45\" rx=\"9.5\" class=\"tg fz3\"/><text x=\"390\" y=\"68.56\" text-anchor=\"middle\" font-size=\"19\" class=\"b cl\">1/20</text><rect x=\"253.6\" y=\"286.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"296\" y=\"308.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">diesel</text></svg></div>",
+     "leg": "Pistões no ponto mais alto; o tracejado marca o mais baixo. A gasolina é apertada até 1/10 do volume e o ar do diesel, até 1/20.",
+     "dica": [
+      "Curiosidade",
+      "O motor a diesel não tem vela. O ar apertado passa de 500 °C, e o combustível pega fogo assim que é injetado."
+     ],
+     "ch": [
+      "Com a mesma razão de compressão, o Otto ideal rende mais que o Diesel ideal. Por que o motor diesel gasta menos?",
+      [
+       [
+        "O óleo diesel não rejeita calor",
+        0,
+        "Todo ciclo rejeita calor. A segunda lei não abre exceção para combustível."
+       ],
+       [
+        "Ele usa razão de compressão bem maior",
+        1,
+        "Isso: como só o ar é apertado, não há batida de pino, e a razão chega ao dobro."
+       ],
+       [
+        "Ele trabalha mais frio",
+        0,
+        "É o contrário: o ar fica mais quente no fim da compressão."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Motor a jato em corte: compressor, câmara de queima e turbina presos ao mesmo eixo\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 300\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"300\" rx=\"0\" class=\"s1\"/><path d=\"M40 60L190 88L280 88L336 74L412 98L412 178L336 202L280 188L190 188L40 216Z\" class=\"ni2\"/><rect x=\"56\" y=\"67.9867\" width=\"11\" height=\"140.027\" rx=\"3\" class=\"ci1\"/><rect x=\"62\" y=\"67.9867\" width=\"5\" height=\"140.027\" rx=\"3\" class=\"ci2\"/><rect x=\"79\" y=\"72.28\" width=\"11\" height=\"131.44\" rx=\"3\" class=\"ci1\"/><rect x=\"85\" y=\"72.28\" width=\"5\" height=\"131.44\" rx=\"3\" class=\"ci2\"/><rect x=\"102\" y=\"76.5733\" width=\"11\" height=\"122.853\" rx=\"3\" class=\"ci1\"/><rect x=\"108\" y=\"76.5733\" width=\"5\" height=\"122.853\" rx=\"3\" class=\"ci2\"/><rect x=\"125\" y=\"80.8667\" width=\"11\" height=\"114.267\" rx=\"3\" class=\"ci1\"/><rect x=\"131\" y=\"80.8667\" width=\"5\" height=\"114.267\" rx=\"3\" class=\"ci2\"/><rect x=\"148\" y=\"85.16\" width=\"11\" height=\"105.68\" rx=\"3\" class=\"ci1\"/><rect x=\"154\" y=\"85.16\" width=\"5\" height=\"105.68\" rx=\"3\" class=\"ci2\"/><rect x=\"171\" y=\"89.4533\" width=\"11\" height=\"97.0933\" rx=\"3\" class=\"ci1\"/><rect x=\"177\" y=\"89.4533\" width=\"5\" height=\"97.0933\" rx=\"3\" class=\"ci2\"/><rect x=\"288\" y=\"90\" width=\"13\" height=\"96\" rx=\"3\" class=\"go1\"/><rect x=\"295\" y=\"90\" width=\"6\" height=\"96\" rx=\"3\" class=\"go2\"/><rect x=\"312\" y=\"84\" width=\"13\" height=\"108\" rx=\"3\" class=\"go1\"/><rect x=\"319\" y=\"84\" width=\"6\" height=\"108\" rx=\"3\" class=\"go2\"/><g transform=\"translate(0 0) scale(1 1)\"><g transform=\"translate(200 107) rotate(90)\"><g transform=\"translate(0 0) scale(0.62 0.98)\"><path d=\"M0 0C-26 0 -30 -26 -14 -44C-12 -34 -6 -32 -4 -36C-8 -56 4 -68 10 -78C10 -58 30 -46 28 -22C26 -6 16 0 0 0Z\" class=\"vm1\"/><path d=\"M2 0C-14 0 -17 -16 -6 -28C-4 -20 2 -22 4 -40C16 -28 20 -18 16 -8C13 -2 8 0 2 0Z\" class=\"go1\"/></g></g></g><g transform=\"translate(0 0) scale(1 1)\"><g transform=\"translate(200 169) rotate(90)\"><g transform=\"translate(0 0) scale(0.62 0.98)\"><path d=\"M0 0C-26 0 -30 -26 -14 -44C-12 -34 -6 -32 -4 -36C-8 -56 4 -68 10 -78C10 -58 30 -46 28 -22C26 -6 16 0 0 0Z\" class=\"vm1\"/><path d=\"M2 0C-14 0 -17 -16 -6 -28C-4 -20 2 -22 4 -40C16 -28 20 -18 16 -8C13 -2 8 0 2 0Z\" class=\"go1\"/></g></g></g><path d=\"M22 138Q34 121 56 121H334Q352 126 370 138Q352 150 334 155H56Q34 155 22 138Z\" class=\"ci2\"/><path d=\"M22 138H370Q352 150 334 155H56Q34 155 22 138Z\" class=\"ci3\"/><path d=\"M34 60Q44 46 74 46H300Q350 46 412 92V98L336 74L280 88H190L40 62Z\" class=\"cr0\"/><path d=\"M34 216Q44 230 74 230H300Q350 230 412 184V178L336 202L280 188H190L40 214Z\" class=\"cr2\"/><rect x=\"51\" y=\"247.85\" width=\"122\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"112\" y=\"268.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">compressor</text><rect x=\"195.4\" y=\"247.85\" width=\"81.2\" height=\"26.35\" rx=\"8.5\" class=\"tg fz3\"/><text x=\"236\" y=\"268.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">queima</text><rect x=\"294.3\" y=\"247.85\" width=\"91.4\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"340\" y=\"268.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">turbina</text></svg></div>",
+     "leg": "Compressor e turbina giram presos ao mesmo eixo. A turbina paga o trabalho do compressor, e o gás que sobra sai rápido e empurra o avião.",
+     "dica": [
+      "Atenção",
+      "Com \\(r=8\\), o Otto dá 56,5%. Com \\(r_p=8\\), o Brayton dá 44,8%. Volume e pressão têm expoentes diferentes: veja qual razão o enunciado deu."
+     ],
+     "ch": [
+      "Compressor e turbina perdem um pouco de eficiência. Por que o Brayton sofre bem mais que o Rankine?",
+      [
+       [
+        "Porque usa ar, que tem pouca energia",
+        0,
+        "O problema não é o tipo de fluido em si, e sim quanto custa comprimi-lo."
+       ],
+       [
+        "Porque a queima é a pressão constante",
+        0,
+        "A caldeira do Rankine também trabalha a pressão constante."
+       ],
+       [
+        "Porque o compressor consome boa parte da turbina",
+        1,
+        "Isso: o trabalho líquido é a diferença entre dois números grandes. Pequenas perdas em cada um pesam muito."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Num motor a gasolina, o volume do cilindro vai de \\(480\\,\\mathrm{cm^3}\\), com o pistão embaixo, a \\(40\\,\\mathrm{cm^3}\\), com o pistão em cima. Qual é a eficiência do ciclo Otto ideal? Use \\(k=1{,}4\\).",
+     "p": [
+      [
+       "Ache a razão de compressão. A unidade se cancela.",
+       "\\(r=480/40=12\\)"
+      ],
+      [
+       "Escreva a eficiência do Otto.",
+       "\\(\\eta=1-\\frac{1}{12^{0{,}4}}\\)"
+      ],
+      [
+       "Calcule.",
+       "\\(\\eta\\approx1-0{,}370=63\\%\\)"
+      ]
+     ],
+     "c": "Fica acima dos 60,2% de \\(r=10\\), como esperado: mais compressão, mais eficiência. Um motor real com essa razão rende perto da metade disso."
+    },
+    {
+     "nv": "Médio",
+     "q": "Uma usina queima bagaço de cana num ciclo Rankine ideal: caldeira a \\(3\\,\\mathrm{MPa}\\) e \\(400\\,^{\\circ}\\mathrm{C}\\) (\\(h_3=3231{,}7\\), \\(s_3=6{,}9234\\)), condensador a \\(10\\,\\mathrm{kPa}\\) (\\(h_f=191{,}81\\), \\(h_{fg}=2392{,}1\\), \\(s_f=0{,}6492\\), \\(s_{fg}=7{,}4996\\), \\(v_f=0{,}001010\\,\\mathrm{m^3/kg}\\)). Unidades em kJ, kg e K. Ache a eficiência e a potência com \\(20\\,\\mathrm{kg/s}\\).",
+     "p": [
+      [
+       "Trabalho da bomba e entalpia na saída dela.",
+       "\\(w_B=0{,}001010\\cdot2990\\approx3{,}02\\); \\(h_2\\approx194{,}83\\)"
+      ],
+      [
+       "Turbina isentrópica: \\(s_4=s_3\\). Ache o título.",
+       "\\(x_4=\\frac{6{,}9234-0{,}6492}{7{,}4996}\\approx0{,}8366\\)"
+      ],
+      [
+       "Entalpia na saída da turbina.",
+       "\\(h_4=191{,}81+0{,}8366\\cdot2392{,}1\\approx2193{,}1\\)"
+      ],
+      [
+       "Trabalho da turbina e calor da caldeira.",
+       "\\(w_T\\approx1038{,}6\\); \\(q_{\\text{ent}}\\approx3036{,}9\\,\\mathrm{kJ/kg}\\)"
+      ],
+      [
+       "Divida o trabalho líquido pelo calor.",
+       "\\(\\eta=\\frac{1038{,}6-3{,}0}{3036{,}9}\\approx34{,}1\\%\\)"
+      ],
+      [
+       "Multiplique pela vazão.",
+       "\\(20\\cdot1035{,}6\\approx20{,}7\\,\\mathrm{MW}\\)"
+      ]
+     ],
+     "c": "O limite de Carnot entre 400 °C e 45,8 °C é 52,6%, então 34,1% é possível. A bomba gasta 0,3% do que a turbina entrega, como se espera do Rankine."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Uma turbina a gás gera \\(100\\,\\mathrm{MW}\\) com eficiência de 38%. Uma caldeira de recuperação aproveita 75% do calor rejeitado para mover um ciclo a vapor com eficiência de 35%. Qual é a potência total e a eficiência do conjunto?",
+     "p": [
+      [
+       "Ache o calor do combustível.",
+       "\\(100/0{,}38\\approx263{,}2\\,\\mathrm{MW}\\)"
+      ],
+      [
+       "Ache o que a turbina a gás rejeita.",
+       "\\(263{,}2-100=163{,}2\\,\\mathrm{MW}\\)"
+      ],
+      [
+       "Só 75% disso chega à água.",
+       "\\(0{,}75\\cdot163{,}2\\approx122{,}4\\,\\mathrm{MW}\\)"
+      ],
+      [
+       "Potência do ciclo a vapor.",
+       "\\(0{,}35\\cdot122{,}4\\approx42{,}8\\,\\mathrm{MW}\\)"
+      ],
+      [
+       "Some e divida pelo mesmo combustível.",
+       "\\(\\frac{142{,}8}{263{,}2}\\approx54{,}3\\%\\)"
+      ]
+     ],
+     "c": "Fica acima dos 38% e dos 35%, sem queimar nada a mais. Somar as duas eficiências daria 73%, errado: a segunda age só sobre a sobra da primeira."
+    }
+   ]
+  },
+  "Refrigeração, bombas de calor e exergia": {
+   "metas": [
+    "Seguir o refrigerante pelos quatro componentes da geladeira.",
+    "Calcular frio, trabalho e COP com entalpias.",
+    "Comparar bomba de calor e aquecimento por resistência.",
+    "Usar a exergia para achar onde se perde capacidade de trabalho."
+   ],
+   "antes": [
+    "Mudança de fase e tabelas de saturação",
+    "Válvula: entalpia constante",
+    "Entropia gerada"
+   ],
+   "metodo": [
+    "Numere os estados: 1 entra no compressor, 2 sai dele, 3 sai do condensador, 4 sai da válvula.",
+    "Ache \\(h_1\\) e \\(h_3\\) na saturação, \\(h_2\\) com \\(s_2=s_1\\), e use \\(h_4=h_3\\).",
+    "Se o compressor é real, divida o trabalho ideal pela eficiência dele.",
+    "Calcule \\(q_L\\), \\(w\\) e \\(q_H\\), e confira \\(q_H=q_L+w\\).",
+    "Em exergia, declare \\(T_0\\) em kelvin antes de tudo.",
+    "Ache a perda por \\(T_0S_{\\text{ger}}\\) ou por exergia que entra menos a que sai."
+   ],
+   "secoes": [
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Geladeira em corte: evaporador azul dentro, compressor embaixo, condensador vermelho atrás e válvula em cima\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"320\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"270\" width=\"440\" height=\"50\" rx=\"0\" class=\"s2\"/><ellipse cx=\"196\" cy=\"292\" rx=\"150\" ry=\"9\" class=\"so\"/><rect x=\"70\" y=\"30\" width=\"200\" height=\"258\" rx=\"14\" class=\"cr0\"/><rect x=\"244\" y=\"30\" width=\"26\" height=\"258\" rx=\"10\" class=\"cr2\"/><rect x=\"86\" y=\"46\" width=\"158\" height=\"226\" rx=\"8\" class=\"cr1\"/><rect x=\"54\" y=\"30\" width=\"18\" height=\"258\" rx=\"7\" class=\"cr2\"/><rect x=\"130\" y=\"102\" width=\"110\" height=\"9\" rx=\"4.5\" class=\"az2\"/><rect x=\"130\" y=\"102\" width=\"9\" height=\"37\" rx=\"4.5\" class=\"az1\"/><rect x=\"130\" y=\"130\" width=\"110\" height=\"9\" rx=\"4.5\" class=\"az2\"/><rect x=\"231\" y=\"130\" width=\"9\" height=\"37\" rx=\"4.5\" class=\"az1\"/><rect x=\"130\" y=\"158\" width=\"110\" height=\"9\" rx=\"4.5\" class=\"az2\"/><rect x=\"130\" y=\"158\" width=\"9\" height=\"37\" rx=\"4.5\" class=\"az1\"/><rect x=\"130\" y=\"186\" width=\"110\" height=\"9\" rx=\"4.5\" class=\"az2\"/><rect x=\"231\" y=\"186\" width=\"9\" height=\"37\" rx=\"4.5\" class=\"az1\"/><rect x=\"130\" y=\"214\" width=\"110\" height=\"9\" rx=\"4.5\" class=\"az2\"/><rect x=\"130\" y=\"214\" width=\"9\" height=\"40\" rx=\"4\" class=\"az1\"/><rect x=\"130\" y=\"247\" width=\"176\" height=\"9\" rx=\"4\" class=\"az1\"/><rect x=\"231\" y=\"57\" width=\"9\" height=\"54\" rx=\"4\" class=\"az1\"/><rect x=\"231\" y=\"57\" width=\"62\" height=\"9\" rx=\"4\" class=\"az1\"/><rect x=\"290\" y=\"57\" width=\"74\" height=\"9\" rx=\"4\" class=\"vm1\"/><rect x=\"355\" y=\"57\" width=\"9\" height=\"40\" rx=\"4\" class=\"vm1\"/><rect x=\"306\" y=\"88\" width=\"58\" height=\"9\" rx=\"4.5\" class=\"vm1\"/><rect x=\"306\" y=\"88\" width=\"9\" height=\"41\" rx=\"4.5\" class=\"vm2\"/><rect x=\"306\" y=\"120\" width=\"58\" height=\"9\" rx=\"4.5\" class=\"vm1\"/><rect x=\"355\" y=\"120\" width=\"9\" height=\"41\" rx=\"4.5\" class=\"vm2\"/><rect x=\"306\" y=\"152\" width=\"58\" height=\"9\" rx=\"4.5\" class=\"vm1\"/><rect x=\"306\" y=\"152\" width=\"9\" height=\"41\" rx=\"4.5\" class=\"vm2\"/><rect x=\"306\" y=\"184\" width=\"58\" height=\"9\" rx=\"4.5\" class=\"vm1\"/><rect x=\"355\" y=\"184\" width=\"9\" height=\"41\" rx=\"4.5\" class=\"vm2\"/><rect x=\"306\" y=\"216\" width=\"58\" height=\"9\" rx=\"4.5\" class=\"vm1\"/><rect x=\"306\" y=\"216\" width=\"9\" height=\"20\" rx=\"4\" class=\"vm1\"/><rect x=\"284\" y=\"232\" width=\"72\" height=\"46\" rx=\"16\" class=\"ni3\"/><path d=\"M337.3 232H340.0q16 0 16 16V262.0q0 16 -16 16H337.3Z\" class=\"ni2\"/><rect x=\"292\" y=\"276\" width=\"14\" height=\"8\" rx=\"2\" class=\"ni1\"/><rect x=\"334\" y=\"276\" width=\"14\" height=\"8\" rx=\"2\" class=\"ni1\"/><rect x=\"284\" y=\"57\" width=\"12\" height=\"9\" rx=\"0\" class=\"go2\"/><path d=\"M270 48L290 61.5L270 75Z\" class=\"go1\"/><path d=\"M310 48L290 61.5L310 75Z\" class=\"go2\"/><rect x=\"93\" y=\"55.85\" width=\"122\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"154\" y=\"76.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">evaporador</text><rect x=\"303.2\" y=\"12.8\" width=\"125.6\" height=\"24.8\" rx=\"8\" class=\"tg fz3\"/><text x=\"366\" y=\"31.84\" text-anchor=\"middle\" font-size=\"16\" class=\"b cl\">condensador</text><rect x=\"271\" y=\"285.85\" width=\"122\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"332\" y=\"306.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">compressor</text><rect x=\"204.3\" y=\"11.85\" width=\"91.4\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"250\" y=\"32.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">válvula</text></svg></div>",
+     "leg": "Azul: baixa pressão, o fluido ferve e rouba calor dos alimentos. Vermelho: alta pressão, ele condensa e solta calor na cozinha.",
+     "dica": [
+      "Dica",
+      "Ponha a mão atrás ou na lateral da geladeira: está morna. É o calor dos alimentos somado ao trabalho do compressor. Sem espaço para ventilar, ela gasta mais."
+     ],
+     "ch": [
+      "Por que o fluido consegue ferver num congelador a −18 °C?",
+      [
+       [
+        "Porque a pressão ali é baixa",
+        1,
+        "Isso: a temperatura de ebulição cai com a pressão. A 0,14 MPa, o R-134a ferve a cerca de −19 °C."
+       ],
+       [
+        "Porque o compressor o aquece ali",
+        0,
+        "O compressor aquece o fluido depois, já fora do congelador."
+       ],
+       [
+        "Porque o congelador é quente para qualquer líquido",
+        0,
+        "A água, nessa temperatura, congela. O que importa é a substância e a pressão."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Pilhas de gelo com a altura do COP: Carnot 5,1, ciclo ideal 4,0 e ciclo real 3,2\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"320\" rx=\"0\" class=\"s1\"/><rect x=\"0\" y=\"262\" width=\"440\" height=\"58\" rx=\"0\" class=\"s2\"/><ellipse cx=\"84\" cy=\"272\" rx=\"54\" ry=\"8\" class=\"so\"/><rect x=\"38\" y=\"232\" width=\"84\" height=\"38.5\" rx=\"5\" class=\"az1\"/><path d=\"M100.2 232H117.0q5 0 5 5V265.5q0 5 -5 5H100.2Z\" class=\"az2\"/><path d=\"M46 239.0h22l-9 25.0h-13z\" class=\"lz\"/><rect x=\"38\" y=\"192\" width=\"84\" height=\"38.5\" rx=\"5\" class=\"az1\"/><path d=\"M100.2 192H117.0q5 0 5 5V225.5q0 5 -5 5H100.2Z\" class=\"az2\"/><path d=\"M46 199.0h22l-9 25.0h-13z\" class=\"lz\"/><rect x=\"38\" y=\"152\" width=\"84\" height=\"38.5\" rx=\"5\" class=\"az1\"/><path d=\"M100.2 152H117.0q5 0 5 5V185.5q0 5 -5 5H100.2Z\" class=\"az2\"/><path d=\"M46 159.0h22l-9 25.0h-13z\" class=\"lz\"/><rect x=\"38\" y=\"112\" width=\"84\" height=\"38.5\" rx=\"5\" class=\"az1\"/><path d=\"M100.2 112H117.0q5 0 5 5V145.5q0 5 -5 5H100.2Z\" class=\"az2\"/><path d=\"M46 119.0h22l-9 25.0h-13z\" class=\"lz\"/><rect x=\"38\" y=\"72\" width=\"84\" height=\"38.5\" rx=\"5\" class=\"az1\"/><path d=\"M100.2 72H117.0q5 0 5 5V105.5q0 5 -5 5H100.2Z\" class=\"az2\"/><path d=\"M46 79.0h22l-9 25.0h-13z\" class=\"lz\"/><rect x=\"38\" y=\"68\" width=\"84\" height=\"4\" rx=\"1.33333\" class=\"az1\"/><path d=\"M100.2 68.00000000000001H120.7q1.3333333333333286 0 1.3333333333333286 1.3333333333333286V70.7q0 1.3333333333333286 -1.3333333333333286 1.3333333333333286H100.2Z\" class=\"az2\"/><rect x=\"19\" y=\"27.85\" width=\"122\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"80\" y=\"48.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">Carnot 5,1</text><ellipse cx=\"224\" cy=\"272\" rx=\"54\" ry=\"8\" class=\"so\"/><rect x=\"178\" y=\"232\" width=\"84\" height=\"38.5\" rx=\"5\" class=\"az1\"/><path d=\"M240.2 232H257.0q5 0 5 5V265.5q0 5 -5 5H240.2Z\" class=\"az2\"/><path d=\"M186 239.0h22l-9 25.0h-13z\" class=\"lz\"/><rect x=\"178\" y=\"192\" width=\"84\" height=\"38.5\" rx=\"5\" class=\"az1\"/><path d=\"M240.2 192H257.0q5 0 5 5V225.5q0 5 -5 5H240.2Z\" class=\"az2\"/><path d=\"M186 199.0h22l-9 25.0h-13z\" class=\"lz\"/><rect x=\"178\" y=\"152\" width=\"84\" height=\"38.5\" rx=\"5\" class=\"az1\"/><path d=\"M240.2 152H257.0q5 0 5 5V185.5q0 5 -5 5H240.2Z\" class=\"az2\"/><path d=\"M186 159.0h22l-9 25.0h-13z\" class=\"lz\"/><rect x=\"178\" y=\"112\" width=\"84\" height=\"38.5\" rx=\"5\" class=\"az1\"/><path d=\"M240.2 112H257.0q5 0 5 5V145.5q0 5 -5 5H240.2Z\" class=\"az2\"/><path d=\"M186 119.0h22l-9 25.0h-13z\" class=\"lz\"/><rect x=\"164.1\" y=\"71.85\" width=\"111.8\" height=\"26.35\" rx=\"8.5\" class=\"tg \"/><text x=\"220\" y=\"92.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b \">ideal 4,0</text><ellipse cx=\"364\" cy=\"272\" rx=\"54\" ry=\"8\" class=\"so\"/><rect x=\"318\" y=\"232\" width=\"84\" height=\"38.5\" rx=\"5\" class=\"az1\"/><path d=\"M380.2 232H397.0q5 0 5 5V265.5q0 5 -5 5H380.2Z\" class=\"az2\"/><path d=\"M326 239.0h22l-9 25.0h-13z\" class=\"lz\"/><rect x=\"318\" y=\"192\" width=\"84\" height=\"38.5\" rx=\"5\" class=\"az1\"/><path d=\"M380.2 192H397.0q5 0 5 5V225.5q0 5 -5 5H380.2Z\" class=\"az2\"/><path d=\"M326 199.0h22l-9 25.0h-13z\" class=\"lz\"/><rect x=\"318\" y=\"152\" width=\"84\" height=\"38.5\" rx=\"5\" class=\"az1\"/><path d=\"M380.2 152H397.0q5 0 5 5V185.5q0 5 -5 5H380.2Z\" class=\"az2\"/><path d=\"M326 159.0h22l-9 25.0h-13z\" class=\"lz\"/><rect x=\"318\" y=\"144\" width=\"84\" height=\"6.5\" rx=\"2.66667\" class=\"az1\"/><path d=\"M380.2 144.0H399.3q2.666666666666669 0 2.666666666666669 2.666666666666669V147.8q0 2.666666666666669 -2.666666666666669 2.666666666666669H380.2Z\" class=\"az2\"/><rect x=\"309.2\" y=\"103.85\" width=\"101.6\" height=\"26.35\" rx=\"8.5\" class=\"tg fz3\"/><text x=\"360\" y=\"124.08\" text-anchor=\"middle\" font-size=\"17\" class=\"b cl\">real 3,2</text></svg></div>",
+     "leg": "Altura da pilha igual ao COP, com o mesmo gasto de energia. São as temperaturas do R-134a no texto. No real, o compressor tem eficiência de 80%.",
+     "dica": [
+      "Atenção",
+      "O compressor pior não muda o frio por quilo, \\(h_1-h_4\\). Ele aumenta só o trabalho e o calor a jogar fora. Corrija \\(h_2\\), e nunca \\(h_1\\)."
+     ],
+     "ch": [
+      "Por que garantir que o fluido saia do evaporador só como vapor?",
+      [
+       [
+        "Para a válvula funcionar",
+        0,
+        "A válvula fica do outro lado do circuito e recebe líquido do condensador."
+       ],
+       [
+        "Para ele não gastar energia fervendo",
+        0,
+        "Ferver é o objetivo: é assim que ele retira calor."
+       ],
+       [
+        "Para não entrar líquido no compressor",
+        1,
+        "Isso: líquido quase não se comprime, e as gotas quebram o compressor."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-1\" role=\"img\" aria-label=\"Bomba de calor: quatro partes de calor vêm da rua e uma da tomada, e cinco chegam ao lado de dentro da casa, onde está Mira\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:440\" viewBox=\"0 0 440 320\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"440\" height=\"320\" rx=\"0\" class=\"s2\"/><rect x=\"0\" y=\"274\" width=\"440\" height=\"46\" rx=\"0\" class=\"cr0\"/><path d=\"M176 92L312 26L448 92Z\" class=\"s5\"/><rect x=\"196\" y=\"90\" width=\"250\" height=\"186\" rx=\"0\" class=\"cr1\"/><rect x=\"196\" y=\"90\" width=\"14\" height=\"186\" rx=\"0\" class=\"s4\"/><rect x=\"196\" y=\"268\" width=\"250\" height=\"10\" rx=\"0\" class=\"wo2\"/><ellipse cx=\"92\" cy=\"278\" rx=\"64\" ry=\"7\" class=\"so\"/><rect x=\"34\" y=\"196\" width=\"116\" height=\"80\" rx=\"8\" class=\"cr0\"/><path d=\"M119.8 196H142.0q8 0 8 8V268.0q0 8 -8 8H119.8Z\" class=\"cr2\"/><circle cx=\"82\" cy=\"236\" r=\"30\" class=\"ci2\"/><circle cx=\"82\" cy=\"236\" r=\"25\" class=\"ni3\"/><ellipse cx=\"95\" cy=\"236\" rx=\"12\" ry=\"5.5\" class=\"ci1\"/><ellipse cx=\"75.5044\" cy=\"247.261\" rx=\"12\" ry=\"5.5\" class=\"ci1\" transform=\"rotate(119.97736230039438 75.5044 247.261)\"/><ellipse cx=\"75.5024\" cy=\"224.74\" rx=\"12\" ry=\"5.5\" class=\"ci1\" transform=\"rotate(240.01202038030186 75.5024 224.74)\"/><circle cx=\"82\" cy=\"236\" r=\"5\" class=\"ci2\"/><rect x=\"210\" y=\"112\" width=\"86\" height=\"30\" rx=\"7\" class=\"cr0\"/><path d=\"M273.6 112H289.0q7 0 7 7V135.0q0 7 -7 7H273.6Z\" class=\"cr2\"/><rect x=\"218\" y=\"132\" width=\"58\" height=\"4\" rx=\"2\" class=\"ci3\"/><circle cx=\"46\" cy=\"156\" r=\"13\" class=\"vm2\"/><circle cx=\"44.44\" cy=\"154.44\" r=\"10.92\" class=\"vm1\"/><ellipse cx=\"41.32\" cy=\"150.54\" rx=\"3.12\" ry=\"1.95\" class=\"lz\" transform=\"rotate(-35 41.32 150.54)\"/><circle cx=\"77\" cy=\"156\" r=\"13\" class=\"vm2\"/><circle cx=\"75.44\" cy=\"154.44\" r=\"10.92\" class=\"vm1\"/><ellipse cx=\"72.32\" cy=\"150.54\" rx=\"3.12\" ry=\"1.95\" class=\"lz\" transform=\"rotate(-35 72.32 150.54)\"/><circle cx=\"108\" cy=\"156\" r=\"13\" class=\"vm2\"/><circle cx=\"106.44\" cy=\"154.44\" r=\"10.92\" class=\"vm1\"/><ellipse cx=\"103.32\" cy=\"150.54\" rx=\"3.12\" ry=\"1.95\" class=\"lz\" transform=\"rotate(-35 103.32 150.54)\"/><circle cx=\"139\" cy=\"156\" r=\"13\" class=\"vm2\"/><circle cx=\"137.44\" cy=\"154.44\" r=\"10.92\" class=\"vm1\"/><ellipse cx=\"134.32\" cy=\"150.54\" rx=\"3.12\" ry=\"1.95\" class=\"lz\" transform=\"rotate(-35 134.32 150.54)\"/><rect x=\"38.8\" y=\"100.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"92\" y=\"122.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">4 da rua</text><g transform=\"translate(156 156) rotate(0.00)\"><path d=\"M0 -6.0H24.8V-16.200000000000003L50.0 0L24.8 16.200000000000003V6.0H0Z\" class=\"fz3\"/><path d=\"M0 0H50.0L24.8 16.200000000000003V6.0H0Z\" class=\"fz3s\"/></g><circle cx=\"228\" cy=\"182\" r=\"13\" class=\"vm2\"/><circle cx=\"226.44\" cy=\"180.44\" r=\"10.92\" class=\"vm1\"/><ellipse cx=\"223.32\" cy=\"176.54\" rx=\"3.12\" ry=\"1.95\" class=\"lz\" transform=\"rotate(-35 223.32 176.54)\"/><circle cx=\"257\" cy=\"182\" r=\"13\" class=\"vm2\"/><circle cx=\"255.44\" cy=\"180.44\" r=\"10.92\" class=\"vm1\"/><ellipse cx=\"252.32\" cy=\"176.54\" rx=\"3.12\" ry=\"1.95\" class=\"lz\" transform=\"rotate(-35 252.32 176.54)\"/><circle cx=\"286\" cy=\"182\" r=\"13\" class=\"vm2\"/><circle cx=\"284.44\" cy=\"180.44\" r=\"10.92\" class=\"vm1\"/><ellipse cx=\"281.32\" cy=\"176.54\" rx=\"3.12\" ry=\"1.95\" class=\"lz\" transform=\"rotate(-35 281.32 176.54)\"/><circle cx=\"315\" cy=\"182\" r=\"13\" class=\"vm2\"/><circle cx=\"313.44\" cy=\"180.44\" r=\"10.92\" class=\"vm1\"/><ellipse cx=\"310.32\" cy=\"176.54\" rx=\"3.12\" ry=\"1.95\" class=\"lz\" transform=\"rotate(-35 310.32 176.54)\"/><circle cx=\"344\" cy=\"182\" r=\"13\" class=\"go2\"/><circle cx=\"342.44\" cy=\"180.44\" r=\"10.92\" class=\"go1\"/><ellipse cx=\"339.32\" cy=\"176.54\" rx=\"3.12\" ry=\"1.95\" class=\"lz\" transform=\"rotate(-35 339.32 176.54)\"/><rect x=\"232.8\" y=\"202.9\" width=\"106.4\" height=\"27.9\" rx=\"9\" class=\"tg fz3\"/><text x=\"286\" y=\"224.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b cl\">5 dentro</text><ellipse cx=\"392\" cy=\"272\" rx=\"23.8\" ry=\"3.92\" class=\"so\"/><g transform=\"translate(392 272) scale(1 1)\"><image href=\"{P}traco/mira_casual.webp\" x=\"-46.8\" y=\"-144.0\" width=\"93.6\" height=\"146.7\"/></g></svg></div>",
+     "leg": "COP igual a 5: para cada parte de energia da tomada, em amarelo, o aparelho traz 4 partes de calor da rua. Dentro chegam 5.",
+     "dica": [
+      "Na prova",
+      "Leia o que interessa no enunciado. Pediu frio? Use \\(COP_R\\). Pediu aquecimento? Use \\(COP_{BC}\\). Trocar um pelo outro erra por exatamente 1."
+     ],
+     "ch": [
+      "No inverno, faz 5 °C na rua. De onde vem o calor que a bomba leva para dentro?",
+      [
+       [
+        "Só da eletricidade",
+        0,
+        "Isso é o aquecedor de resistência, com COP igual a 1."
+       ],
+       [
+        "Do ar da rua e da eletricidade",
+        1,
+        "Isso: ar a 5 °C ainda tem energia. O fluido passa mais frio que ele e recebe calor."
+       ],
+       [
+        "Do ar da casa, que é reaproveitado",
+        0,
+        "O ar da casa recebe calor. Se ele cedesse, a casa esfriaria."
+       ]
+      ]
+     ]
+    },
+    {
+     "il": "<div class=\"il-g ar il-2\" role=\"img\" aria-label=\"Chama a 1200 K com bateria 75% cheia e banheira a 320 K com bateria 6% cheia\"><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"0 0 320 310\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s1\"/><circle cx=\"160\" cy=\"112\" r=\"74\" class=\"so1\"/><g transform=\"translate(158 184) scale(1.5 1.5)\"><path d=\"M0 0C-26 0 -30 -26 -14 -44C-12 -34 -6 -32 -4 -36C-8 -56 4 -68 10 -78C10 -58 30 -46 28 -22C26 -6 16 0 0 0Z\" class=\"vm1\"/><path d=\"M2 0C-14 0 -17 -16 -6 -28C-4 -20 2 -22 4 -40C16 -28 20 -18 16 -8C13 -2 8 0 2 0Z\" class=\"go1\"/></g><rect x=\"126\" y=\"182\" width=\"68\" height=\"12\" rx=\"5\" class=\"ni3\"/><rect x=\"211.6\" y=\"52.9\" width=\"84.8\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"254\" y=\"74.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">1200 K</text><rect x=\"56\" y=\"222\" width=\"212\" height=\"58\" rx=\"10\" class=\"ni3\"/><rect x=\"268\" y=\"238\" width=\"10\" height=\"26\" rx=\"3\" class=\"ni3\"/><rect x=\"62\" y=\"228\" width=\"200\" height=\"46\" rx=\"6\" class=\"cr0\"/><rect x=\"64\" y=\"230\" width=\"147\" height=\"42\" rx=\"4\" class=\"go1\"/><rect x=\"64\" y=\"258\" width=\"147\" height=\"14\" rx=\"4\" class=\"go2\"/><text x=\"138\" y=\"259\" text-anchor=\"middle\" font-size=\"25\" class=\"b\">75%</text></svg><svg xmlns=\"http://www.w3.org/2000/svg\" class=\"il ar\" style=\"flex-grow:320\" viewBox=\"320 0 320 310\" aria-hidden=\"true\"><rect x=\"320\" y=\"0\" width=\"320\" height=\"310\" rx=\"0\" class=\"s1\"/><ellipse cx=\"480\" cy=\"192\" rx=\"100\" ry=\"7\" class=\"so\"/><rect x=\"410\" y=\"176\" width=\"14\" height=\"16\" rx=\"4\" class=\"go2\"/><rect x=\"536\" y=\"176\" width=\"14\" height=\"16\" rx=\"4\" class=\"go2\"/><path d=\"M380 104H580Q578 182 528 182H432Q382 182 380 104Z\" class=\"cr0\"/><path d=\"M532 104H580Q578 182 528 182H490Q532 164 532 104Z\" class=\"cr2\"/><rect x=\"372\" y=\"96\" width=\"216\" height=\"13\" rx=\"6\" class=\"cr0\"/><rect x=\"530\" y=\"96\" width=\"58\" height=\"13\" rx=\"6\" class=\"cr2\"/><ellipse cx=\"480\" cy=\"97\" rx=\"92\" ry=\"8\" class=\"az2\"/><ellipse cx=\"475\" cy=\"96\" rx=\"84\" ry=\"6\" class=\"az1\"/><rect x=\"443\" y=\"40.9\" width=\"74\" height=\"27.9\" rx=\"9\" class=\"tg \"/><text x=\"480\" y=\"62.32\" text-anchor=\"middle\" font-size=\"18\" class=\"b \">320 K</text><rect x=\"376\" y=\"222\" width=\"212\" height=\"58\" rx=\"10\" class=\"ni3\"/><rect x=\"588\" y=\"238\" width=\"10\" height=\"26\" rx=\"3\" class=\"ni3\"/><rect x=\"382\" y=\"228\" width=\"200\" height=\"46\" rx=\"6\" class=\"cr0\"/><rect x=\"384\" y=\"230\" width=\"12.25\" height=\"42\" rx=\"2\" class=\"go1\"/><rect x=\"384\" y=\"258\" width=\"12.25\" height=\"14\" rx=\"2\" class=\"go2\"/><text x=\"494\" y=\"259\" text-anchor=\"middle\" font-size=\"25\" class=\"b\">6%</text></svg></div>",
+     "leg": "As duas fontes entregam os mesmos 1000 kJ de calor, com ambiente a 300 K. A bateria mostra quanto poderia virar trabalho: 750 kJ e cerca de 60 kJ.",
+     "dica": [
+      "Macete",
+      "Trabalho e eletricidade são exergia pura: 1 kJ vale 1 kJ. Calor vale só a fração \\(1-T_0/T\\). Na temperatura do ambiente, não vale nada."
+     ],
+     "ch": [
+      "A placa diz: economize energia. Pela primeira lei, a energia nunca acaba. O que se gasta, então?",
+      [
+       [
+        "Exergia",
+        1,
+        "Isso: a energia continua lá, espalhada em calor morno, sem capacidade de fazer trabalho."
+       ],
+       [
+        "Entropia",
+        0,
+        "A entropia aumenta com o uso. O que diminui é a capacidade de fazer trabalho."
+       ],
+       [
+        "Calor",
+        0,
+        "O calor é o que mais sobra no fim. Quase todo uso de energia termina nele."
+       ]
+      ]
+     ]
+    }
+   ],
+   "exemplos": [
+    {
+     "nv": "Fácil",
+     "q": "Um aquecedor de água com bomba de calor tem \\(COP_{BC}=3{,}5\\). Ele leva \\(150\\,\\mathrm{kg}\\) de água de \\(20\\,^{\\circ}\\mathrm{C}\\) a \\(50\\,^{\\circ}\\mathrm{C}\\). Quantos kWh de eletricidade gasta? E uma resistência? Use \\(c=4{,}18\\,\\mathrm{kJ/(kg\\cdot K)}\\).",
+     "p": [
+      [
+       "Ache o calor que a água precisa receber.",
+       "\\(Q=150\\cdot4{,}18\\cdot30=18\\,810\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "Passe para kWh: divida por 3600.",
+       "\\(Q\\approx5{,}23\\,\\mathrm{kWh}\\)"
+      ],
+      [
+       "A resistência entrega 1 para cada 1 que gasta.",
+       "\\(5{,}23\\,\\mathrm{kWh}\\)"
+      ],
+      [
+       "A bomba de calor entrega 3,5 para cada 1.",
+       "\\(W=5{,}23/3{,}5\\approx1{,}49\\,\\mathrm{kWh}\\)"
+      ]
+     ],
+     "c": "A diferença, cerca de 3,7 kWh, não surgiu do nada: veio do ar em volta. A primeira lei continua fechada."
+    },
+    {
+     "nv": "Médio",
+     "q": "Numa caldeira industrial, \\(900\\,\\mathrm{kJ}\\) de calor passam de gases a \\(1200\\,\\mathrm{K}\\) para vapor a \\(400\\,\\mathrm{K}\\). Trate as duas temperaturas como fixas, com \\(T_0=300\\,\\mathrm{K}\\). Quanta exergia é destruída? Resolva por dois caminhos.",
+     "p": [
+      [
+       "Exergia do calor ao sair dos gases.",
+       "\\(900\\left(1-\\frac{300}{1200}\\right)=675\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "Exergia do mesmo calor ao chegar ao vapor.",
+       "\\(900\\left(1-\\frac{300}{400}\\right)=225\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "A diferença foi destruída.",
+       "\\(675-225=450\\,\\mathrm{kJ}\\)"
+      ],
+      [
+       "Outro caminho: ache a entropia gerada.",
+       "\\(S_{\\text{ger}}=\\frac{900}{400}-\\frac{900}{1200}=1{,}5\\,\\mathrm{kJ/K}\\)"
+      ],
+      [
+       "Use Gouy-Stodola.",
+       "\\(T_0S_{\\text{ger}}=300\\cdot1{,}5=450\\,\\mathrm{kJ}\\)"
+      ]
+     ],
+     "c": "Os dois caminhos concordam. A energia passou inteira, os 900 kJ, mas dois terços da capacidade de trabalho sumiram no salto de temperatura."
+    },
+    {
+     "nv": "Desafio",
+     "q": "Um congelador de laboratório a \\(-80\\,^{\\circ}\\mathrm{C}\\), numa sala a \\(25\\,^{\\circ}\\mathrm{C}\\), usa dois ciclos em cascata. O de baixo tem \\(COP_R=2{,}0\\) e retira \\(300\\,\\mathrm{W}\\). O de cima, com \\(COP_R=2{,}5\\), retira todo o calor que o de baixo rejeita. Ache o COP do conjunto e a eficiência de segunda lei.",
+     "p": [
+      [
+       "Potência do ciclo de baixo.",
+       "\\(300/2{,}0=150\\,\\mathrm{W}\\)"
+      ],
+      [
+       "Calor que ele entrega ao ciclo de cima.",
+       "\\(300+150=450\\,\\mathrm{W}\\)"
+      ],
+      [
+       "Potência do ciclo de cima.",
+       "\\(450/2{,}5=180\\,\\mathrm{W}\\)"
+      ],
+      [
+       "COP total: frio útil sobre todo o trabalho.",
+       "\\(\\frac{300}{150+180}\\approx0{,}91\\)"
+      ],
+      [
+       "COP de Carnot entre as duas temperaturas.",
+       "\\(\\frac{193{,}15}{105}\\approx1{,}84\\)"
+      ],
+      [
+       "Divida.",
+       "\\(\\eta_{II}=\\frac{0{,}91}{1{,}84}\\approx49\\%\\)"
+      ]
+     ],
+     "c": "O COP do conjunto fica abaixo do de cada ciclo, porque o de cima também retira o trabalho do de baixo. Está sob o limite de Carnot, então é possível."
+    }
+   ]
+  }
+ }
+}
