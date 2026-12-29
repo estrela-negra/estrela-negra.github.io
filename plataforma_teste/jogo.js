@@ -323,7 +323,7 @@
   var DIA = [10, 10, 15, 15, 20, 20, 50];
   function poeira() { var j = J(); return Math.floor((D.luz || 0) / 2) + (D.noites || 0) * 10 + ((j.dia && j.dia.tot) || 0) + ((j.mis && j.mis.tot) || 0) + (j.gFot || 0) - (j.gasto || 0); }
   var LOJA = [
-    { id: "r-base", c: "roupa", n: "Uniforme de bordo", p: 0, d: "A roupa de sempre de cada tripulante." }, { id: "r-campo", c: "roupa", n: "Jaqueta de expedição", p: 400, d: "Lona encerada, bolsos de campo, colete e bota de couro: para noites de observação longe da cidade." }, { id: "r-classico", c: "roupa", n: "Uniforme clássico", p: 300, so: { rigel: 1, altair: 1, antares: 1, castor: 1, selene: 1 }, d: "O primeiro uniforme, de antes da reforma do guarda-roupa da estação. Só para Rigel, Altair, Antares, Castor e Selene." }, { id: "r-polar", c: "roupa", n: "Parka do observatório polar", p: 800, d: "Pluma grossa até o joelho, capuz de fleece e luva de neve, feita para a noite antártica." },
+    { id: "r-base", c: "roupa", n: "Uniforme de bordo", p: 0, d: "A roupa de sempre de cada tripulante." }, { id: "r-campo", c: "roupa", n: "Jaqueta de expedição", p: 400, d: "Lona encerada, bolsos de campo, colete e bota de couro: para noites de observação longe da cidade." }, { id: "r-classico", c: "roupa", n: "Uniforme clássico", p: 300, so: { rigel: 1, altair: 1, antares: 1, castor: 1, selene: 1 }, d: "O primeiro uniforme, de antes da reforma do guarda-roupa da estação. Só para Rigel, Altair, Antares, Castor e Selene." }, { id: "r-polar", c: "roupa", n: "Parka do observatório polar", p: 800, d: "Pluma grossa até o joelho, capuz forrado, cachecol de lã e bota de neve, feita para a noite antártica." },
     { id: "m-base", c: "mold", n: "Fio simples", p: 0 }, { id: "m-prata", c: "mold", n: "Anel de prata", req: { lv: 3 } }, { id: "m-violeta", c: "mold", n: "Ametista real", req: { lv: 6 } },
     { id: "m-orbita", c: "mold", n: "Órbitas gêmeas", p: 400 }, { id: "m-cristal", c: "mold", n: "Retículo de cristal", p: 500 }, { id: "m-constelacao", c: "mold", n: "Constelação", p: 650 },
     { id: "m-ouro", c: "mold", n: "Coroa solar", p: 900 }, { id: "m-astrolabio", c: "mold", n: "Astrolábio antigo", p: 1200 }, { id: "m-noite", c: "mold", n: "Lua notívaga", req: { noites: 7 }, ex: 1 },
@@ -352,7 +352,7 @@
     { id: "a-rosa", c: "acc", s: "chao", n: "Rosa dos ventos", p: 350, d: "Uma rosa dos ventos de latão incrustada no chão da estação." },
     { id: "a-cristais", c: "acc", s: "chao", n: "Pedestal de ametista", p: 600, d: "Uma pedra escura cercada de cristais de ametista." },
     // V41: itens baratos (comuns) e lembranças: o objeto de cada tripulante, que só se ganha acertando exercícios com ele na equipe
-    { id: "r-casual", c: "roupa", n: "Moletom da estação", p: 250, d: "Roupa de folga: moletom preto com forro roxo e uma estrela de quatro pontas bordada." },
+    { id: "r-casual", c: "roupa", n: "Moletom da estação", p: 250, d: "Roupa de folga: moletom claro com forro roxo e uma estrela de quatro pontas bordada." },
     { id: "a-aviao", c: "acc", s: "comp", n: "Avião de papel", p: 150, d: "Dobrado numa folha quadriculada, com uma parábola desenhada a lápis." },
     { id: "a-caneca", c: "acc", s: "comp", n: "Caneca em órbita", p: 200, d: "Esmaltada, com uma estrela de prata; o vapor sobe em espiral, como uma galáxia." },
     { id: "a-balao", c: "acc", s: "comp", n: "Balão-sonda", p: 250, d: "Um balão meteorológico com a caixinha de instrumentos pendurada." },
@@ -410,17 +410,21 @@
     { id: "bib", n: "Biblioteca", d: "Livros, mapas antigos e um gato dormindo.", r: 350, t: "t-c-bib", it: ["f-biblioteca", "a-livro", "a-gato", "m-astrolabio", "t-pega"] },
     { id: "via", n: "Viagem longa", d: "O equipamento de quem vai mais longe.", r: 400, t: "t-c-via", it: ["r-polar", "f-ponte", "a-asas", "a-lua", "m-ouro"] }
   ];
+  // V93: roupas redesenhadas em Traço (personagens/traco/<id>_<roupa>.webp). os 18 tripulantes têm as três; o Uniforme clássico (arte antiga) saiu da loja
+  var OCULTA = {};
+  function vest(p, roupa) { var r = roupa || eq("roupa"); return (r === "r-casual" || r === "r-campo" || r === "r-polar") ? "_" + r.slice(2) : ""; }
+  COL.forEach(function (c) { c.it = c.it.filter(function (id) { return !LM[id] || !OCULTA[LM[id].c]; }); });
   var CM = {}; COL.forEach(function (c) { CM[c.id] = c; });
   function colN(c) { return c.it.filter(function (id) { return LM[id] && tem(LM[id]); }).length; }
   function colDe(id) { for (var i = 0; i < COL.length; i++) if (COL[i].it.indexOf(id) >= 0) return COL[i]; return null; }
   // oferta do dia: um item à venda com 30% de desconto, sorteado uma vez por dia entre os que o aluno ainda não tem
   function oferta() {
     var j = lj(), h = dstr(new Date());
-    if (!j.oferta || j.oferta.d !== h) { var L = LOJA.filter(function (i) { return i.p > 0 && !i.so && j.loja.tem.indexOf(i.id) < 0; }); var n = 0; for (var k = 0; k < h.length; k++) n = (n * 31 + h.charCodeAt(k)) % 9973; j.oferta = { d: h, id: L.length ? L[n % L.length].id : "" }; salvaJ(j); }
+    if (!j.oferta || j.oferta.d !== h || (LM[j.oferta.id] && OCULTA[LM[j.oferta.id].c])) { var L = LOJA.filter(function (i) { return i.p > 0 && !OCULTA[i.c] && !i.so && j.loja.tem.indexOf(i.id) < 0; }); var n = 0; for (var k = 0; k < h.length; k++) n = (n * 31 + h.charCodeAt(k)) % 9973; j.oferta = { d: h, id: L.length ? L[n % L.length].id : "" }; salvaJ(j); }
     return j.oferta.id;
   }
   function preco(i) { return i.p && oferta() === i.id ? Math.round(i.p * 0.7 / 10) * 10 : i.p; }
-  function alvo() { var j = lj(), i = LM[j.alvo]; if (!i || !i.p || tem(i)) return null; var pr = preco(i), po = poeira(); return { id: i.id, n: i.n, p: pr, falta: Math.max(0, pr - po), pc: Math.min(100, Math.round(100 * po / pr)) }; }
+  function alvo() { var j = lj(), i = LM[j.alvo]; if (!i || !i.p || OCULTA[i.c] || tem(i)) return null; var pr = preco(i), po = poeira(); return { id: i.id, n: i.n, p: pr, falta: Math.max(0, pr - po), pc: Math.min(100, Math.round(100 * po / pr)) }; }
   // V29: acessórios: um por encaixe (companheiro, cabeça, costas, chão); a chave de uso é "a-<encaixe>"
   var SLOT = { comp: "Companheiro", cab: "Cabeça", cos: "Costas", chao: "Chão" };
   function slotK(it) { return it.c === "acc" ? "a-" + it.s : it.c; }
@@ -446,11 +450,27 @@
   }
   function reqTxt(i) { var r = i.req || {}; return r.jor ? "Restaure o planeta " + JORN[r.jor] : r.jorf ? Math.min(jorFases(), r.jorf) + " de " + r.jorf + " fases do Modo História" : r.vin ? Math.min(vin(r.vin), VIN_N) + " de " + VIN_N + " acertos com " + PM[r.vin].n : r.lv ? "Nível " + r.lv : r.noites ? r.noites + " noites seguidas" : r.sem ? "1 semana completa de missões" : r.combo ? "Combo de " + r.combo + " acertos" : r.st ? r.st + " estrelas de bloco" : r.dom ? r.dom + " blocos dominados" : r.liga != null ? "Chegar à Liga Ouro" : r.col ? "Coleção " + CM[r.col].n + " completa" : ""; }
   function tem(i) { if (vip()) return true; var j = lj(); return i.p === 0 || (i.req && reqOk(i)) || j.loja.tem.indexOf(i.id) >= 0; }
-  function eq(c) { var id = lj().loja.eq[c]; return id && LM[id] && tem(LM[id]) ? id : PAD[c]; }
+  function eq(c) { var id = lj().loja.eq[c]; return id && LM[id] && !LM[id].so && tem(LM[id]) ? id : PAD[c]; }
   function tituloEq(lv) { var t = eq("tit"); return t !== "t-nivel" ? LM[t].n : titulo(lv); }
-  function figAcc(p) { return '<span class="jac-w"><img src="' + FB(p.id) + '" alt="" loading="lazy"></span>'; }
-  function figuraViva(p, cls) { return '<span class="jf-fig pg-' + (PG || "x") + " p-base" + (cls ? " " + cls : "") + '" style="--d:' + ((p.id.charCodeAt(0) % 5) * 0.7).toFixed(1) + 's" title="Trocar de tripulante"><img src="' + FB(p.id) + '" alt="' + esc(p.n) + '"></span>'; }
-  function figura(p) { return FB(p.id); }
+  // V92: acessórios nas figuras em Traço. ENC = [cabeça x, topo da cabeça y, largura da cabeça, pés x, pés y, largura dos pés, companheiro x, companheiro y] em % da imagem (gerado por _v92/encaixes.py)
+  var ENC = {"altair":[43,3.2,16,47.9,98.1,18.4,84.8,22.3],"antares":[46,2.8,16,44.7,98.1,49.6,8.5,21.4],"atlas":[43,2.7,16,45.6,98.1,49.6,8.5,22.3],"aurora":[54.5,3.8,16,42.2,98.1,39.3,22.2,22.3],"capella":[53.5,2.7,16,48.4,98.1,17.7,80.3,22.3],"castor":[53.5,2.7,16,50.7,98.1,31.9,11.9,21.4],"deneb":[52.5,2.7,16,51.9,98.1,29.1,22.2,21.4],"hadar":[47,2.7,16,45.4,98.1,47.6,8.5,18.7],"iris":[46,2.7,16,44.4,98.1,31.6,8.5,22.3],"lyra":[51,2.7,16,44.9,98.1,23.2,90.5,33.2],"mira":[60,3.8,16,56.3,98.1,14.7,8.5,39.6],"nova":[51,2.7,16,48.5,98.1,30.6,23.3,10.5],"orion":[47,2.7,16,48.4,98.1,18.4,14.2,22.3],"rigel":[52.5,3.0,16,50.1,98.1,22.4,14.2,22.3],"selene":[45,2.7,16,43.4,98.1,42.5,80.3,14.1],"sirius":[48,2.7,16,51.9,98.1,31.5,90.5,21.4],"spica":[52.5,2.7,16,45.3,98.1,20.8,8.5,10.5],"vega":[56,2.7,16,55.6,98.1,40.5,84.8,16.0]};
+  var ACC_AR = {"a-aneis":"640/354","a-asas":"640/313","a-aviao":"640/478","a-balao":"287/640","a-caneca":"428/640","a-coroa":"640/306","a-coruja":"640/479","a-cristais":"640/235","a-drone":"640/503","a-drone2":"640/472","a-estrela":"625/640","a-gato":"555/640","a-giz":"640/295","a-halo":"640/240","a-livro":"640/470","a-lua":"640/360","a-relogio":"639/640","a-rosa":"640/217","a-s-altair":"640/572","a-s-antares":"344/640","a-s-atlas":"640/495","a-s-aurora":"569/640","a-s-capella":"619/640","a-s-castor":"526/640","a-s-deneb":"640/602","a-s-hadar":"622/640","a-s-iris":"585/640","a-s-lyra":"640/615","a-s-mira":"502/640","a-s-nova":"640/556","a-s-orion":"640/364","a-s-rigel":"591/640","a-s-selene":"640/612","a-s-sirius":"640/467","a-s-spica":"640/596","a-s-vega":"640/640"};
+  var ACC_W = { "a-aviao": 25, "a-caneca": 17, "a-balao": 16, "a-drone": 26, "a-drone2": 27, "a-livro": 27, "a-coruja": 29, "a-gato": 24, "a-relogio": 78, "a-aneis": 104, "a-asas": 108 };
+  function acessHtml(id, acc) {
+    var a = ENC[id], h = ""; if (!a || !acc) return "";
+    function el(it, s, x, y, w) { return '<span class="jac jac-' + s + " " + it + '" aria-hidden="true" style="left:' + x + "%;top:" + y + "%;--w:" + w.toFixed(1) + "%;aspect-ratio:" + (ACC_AR[it] || "1/1") + ";background-image:url(" + IMG + "acess/" + it.slice(2) + '.webp)"></span>'; }
+    if (acc.cos) h += el(acc.cos, "cos", a[0], a[1] + (acc.cos === "a-aneis" ? 34 : 21), ACC_W[acc.cos]);
+    if (acc.chao) h += el(acc.chao, "chao", a[3], a[4] - 0.5, Math.max(58, a[5] * 1.5));
+    if (acc.cab) {
+      var c = acc.cab, orb = c === "a-lua" || c === "a-estrela";
+      h += el(c, "cab" + (orb ? " jac-orb" : ""), orb ? a[0] + a[2] * 0.95 : a[0], orb ? a[1] + 1 : a[1] + (c === "a-halo" ? 0.4 : 3), a[2] * (c === "a-lua" ? 0.72 : c === "a-estrela" ? 0.5 : c === "a-halo" ? 1.6 : 1.1));
+    }
+    if (acc.comp) h += el(acc.comp, "comp", a[6], a[7], ACC_W[acc.comp] || 23);
+    return h;
+  }
+  function figAcc(p, roupa, acc) { return '<span class="jac-w"><img src="' + FB(p.id + vest(p, roupa)) + '" alt="" loading="lazy">' + acessHtml(p.id, acc) + "</span>"; }
+  function figuraViva(p, cls, semAc) { return '<span class="jf-fig pg-' + (PG || "x") + " p-base" + (cls ? " " + cls : "") + '" style="--d:' + ((p.id.charCodeAt(0) % 5) * 0.7).toFixed(1) + 's" title="Trocar de tripulante"><img src="' + FB(p.id + (semAc === true ? "" : vest(p))) + '" alt="' + esc(p.n) + '">' + (semAc === true ? "" : acessHtml(p.id, eqAcc())) + "</span>"; }
+  function figura(p, pose, roupa) { return FB(p.id + vest(p, roupa)); }
   // molduras desenhadas em SVG (viewBox 120): anéis, marcas e ornamentos por cima do retrato redondo
   var MOLD = {
     "m-ponto": '<circle cx="60" cy="60" r="48" fill="none" stroke="#E8DFFF" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 7.4"/>',
@@ -555,7 +575,7 @@
     var p = eu(); if (!p) return; aba = aba || "trip";
     var m = document.createElement("div"); m.className = "j-sel j-loja"; var sel = aba === "trip" ? p.id : selDe(aba);
     var filtro = "todos";
-    function daAba(i, ab) { return ab === "lem" ? !!i.lem : i.c === ab && !i.lem && (!i.so || i.so[p.id]); }
+    function daAba(i, ab) { return ab === "lem" ? !!i.lem : i.c === ab && !i.lem && !i.so; }
     function lista(ab) { return LOJA.filter(function (i) { return daAba(i, ab) && (filtro === "todos" || (filtro === "falta" ? !tem(i) : rar(i) === +filtro)); }).sort(function (a, b) { return ab === "lem" ? 0 : (a.p === 0 ? -1 : a.p || 5000 + rar(a)) - (b.p === 0 ? -1 : b.p || 5000 + rar(b)); }); }
     function selDe(ab) { if (ab === "lem") { var mine = LM["a-s-" + p.id]; return mine ? mine.id : LOJA.filter(function (i) { return i.lem; })[0].id; } if (ab !== "acc") return eq(ab); var e = eqAcc(), k = Object.keys(e).filter(function (x) { return !LM[e[x]].lem; }); return k.length ? e[k[0]] : lista("acc")[0].id; }
     function accCom(it) { var e = eqAcc(), o = {}; Object.keys(e).forEach(function (k) { o[k] = e[k]; }); o[it.s] = it.id; return o; }
@@ -566,7 +586,7 @@
       if (i.c === "roupa" || i.c === "fundo") return '<span class="jl-pose" style="background-image:url(' + IMG + "fundos/" + (i.c === "fundo" ? i.id : eq("fundo")) + '.webp?v=12)"><img src="' + figura(p, "p-base", i.c === "roupa" ? i.id : null) + '" alt="" loading="lazy"></span>';
       return av(p, i.c === "mold" ? i.id : eq("mold"), i.c === "fundo" ? i.id : eq("fundo"));
     }
-    var abas = [["trip", "Tripulante"], ["col", "Coleções"], ["roupa", "Roupas"], ["acc", "Acessórios"], ["lem", "Lembranças"], ["mold", "Molduras"], ["fundo", "Cenários"], ["tit", "Títulos"]];
+    var abas = [["trip", "Tripulante"], ["col", "Coleções"], ["roupa", "Roupas"], ["acc", "Acessórios"], ["lem", "Lembranças"], ["mold", "Molduras"], ["fundo", "Cenários"], ["tit", "Títulos"]].filter(function (a) { return !OCULTA[a[0]]; });
     function navAbas() { return '<nav class="j-fil">' + abas.map(function (a) { return '<button data-jab="' + a[0] + '" class="' + (a[0] === aba ? "on" : "") + '">' + a[1] + "</button>"; }).join("") + "</nav>"; }
     function cab(po) { return '<header class="j-cab"><span class="j-logo"></span><div><small>Estação Estrela Negra</small><b>Loja e avatar</b></div><span class="j-idx jl-saldo"><i class="j-po"></i>' + fmt(po) + ' <em>fótons</em></span><button class="j-x" data-jx aria-label="Fechar"></button></header>'; }
     function desenhaTrip() {
