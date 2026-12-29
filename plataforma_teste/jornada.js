@@ -636,13 +636,14 @@
     if (!o[CP.pk]) abreProl(function () { marca(CP.pk); var P0 = PL.filter(function (P, k) { return G[k].ok < G[k].n; })[0]; if (P0) { if (segue) try { sessionStorage.setItem("pt_segue", "1"); } catch (e) {} location.hash = "#" + P0.id; } });
   }
   // ---------- Planeta (mapa de continentes em tela de jogo)
-  // V87: desenho do caminho. Trecho vencido = linha dourada; próximo trecho = pontos. Coordenadas em 1600x900, a proporção do mapa.
+  // V87: desenho do caminho. Só o próximo trecho aparece, em pontos. Coordenadas em 1600x900, a proporção do mapa.
   function curva(t) { var v = t.split(" ").map(Number), p = [], d, i; for (i = 0; i < v.length; i += 2) p.push([v[i] * 16, v[i + 1] * 9]); d = "M" + p[0].join(" ");
     for (i = 0; i < p.length - 1; i++) { var a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c; d += "C" + [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map(function (x) { return x.toFixed(1); }).join(" "); } return d; }
-  function rotas(P, g, atual, anda) { var L = ROTAS[P.id] || [], base = "", ouro = "", px = "";
-    L.forEach(function (t, i) { var ci = i + 1, d = curva(t); if (g.ps[i].ok) { var x = ' data-l="' + ci + '" d="' + d + '"' + (anda && ci === atual ? ' style="stroke-dasharray:0 9999"' : "") + "/>"; base += '<path class="bs"' + x; ouro += '<path class="ok"' + x; }
-      else if (ci === atual + 1) px = '<g class="px' + (anda ? "" : " vis") + '"><path class="p0" d="' + d + '"/><path class="p1" d="' + d + '"/></g>'; });
-    return px + base + ouro; }
+  // 29/12: sem linha dourada nos trechos vencidos (pedido do Bruno); "via" é invisível e só guia a caminhada
+  function rotas(P, g, atual, anda) { var L = ROTAS[P.id] || [], h = "";
+    L.forEach(function (t, i) { var ci = i + 1, d = curva(t); if (anda && ci === atual) h += '<path class="via" data-l="' + ci + '" d="' + d + '"/>';
+      else if (ci === atual + 1) h += '<g class="px' + (anda ? "" : " vis") + '"><path class="p0" d="' + d + '"/><path class="p1" d="' + d + '"/></g>'; });
+    return h; }
   function planeta(main, P, sel, anim, segue) {
     var o = est(), g = planProg(P), k = PLANETAS.indexOf(P), atual = -1, abre = sel != null && sel >= 0 && sel < P.cont.length;
     for (var i = 0; i < P.cont.length; i++) if (!g.ps[i].ok) { atual = i; break; }
@@ -688,7 +689,7 @@
     main.querySelector("[data-intro]").onclick = function () { assiste(P, planProg(P)); };
     var bf = main.querySelector("[data-fim]"); if (bf) bf.onclick = function () { cena(P.fim, lugar(P, null, "fim"), P.cr); };
     if (abre) abrePainel(sel, false); else if (!CEL() && tela.clientWidth >= 1380) abrePainel(prox, false);
-    // V87: de volta de uma fase vencida. Primeiro a fase ganha o carimbo dourado; depois a personagem caminha pela estrada, com a linha se acendendo atrás dela; ao chegar, a fase seguinte destrava.
+    // V87: de volta de uma fase vencida. Primeiro a fase ganha o carimbo dourado; depois a personagem caminha pela estrada; ao chegar, a fase seguinte destrava.
     if (anim && anim.length) { var mp = main.querySelector(".jp-mapa"), lento = window.matchMedia("(prefers-reduced-motion:reduce)").matches; poePino(ult); vaiAte(ult); tela.classList.add("andando");
       (function livre() { if (!tela.isConnected) return; if (document.hidden || document.querySelector(".j-obt,.cz:not(.sai),.pt-modal,.j-diaria,.dsf")) return setTimeout(livre, 200);  // só anda quando nada cobre o mapa
         if (!CEL()) { var rp = mp.getBoundingClientRect(), dy = Math.min(rp.bottom - innerHeight + 16, rp.top - 76); if (dy > 8) window.scrollBy({ top: dy, behavior: lento ? "auto" : "smooth" }); }  // em tela baixa, traz o mapa para a vista
@@ -699,12 +700,11 @@
     }
     function aviso(a, b) { var av = document.createElement("p"); av.className = "jp-av"; av.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>' + a + "</b>" + esc(b) + "</span>"; main.querySelector(".jp-palco").appendChild(av); setTimeout(function () { av.remove(); }, 4200); }
     function caminha(de, ate, lento, fim) {
-      var L = [].slice.call(main.querySelectorAll('.jp-rota [data-l="' + ate + '"]')), l = L[L.length - 1], mp = main.querySelector(".jp-mapa"); if (!l || lento) { L.forEach(function (x) { x.style.strokeDashoffset = 0; }); poePino(ate); vaiAte(ate); return fim(); }
+      var l = main.querySelector('.jp-rota [data-l="' + ate + '"]'), mp = main.querySelector(".jp-mapa"); if (!l || lento) { poePino(ate); vaiAte(ate); return fim(); }
       var n = l.getTotalLength(), T = Math.max(1500, Math.min(3200, n * 3.4)), passos = Math.max(3, Math.round(n / 62)), t0 = 0, foto = pino.querySelector("b"), som = pino.querySelector("u"), cel = CEL();
-      L.forEach(function (x) { x.style.strokeDasharray = n + " " + n; x.style.strokeDashoffset = n; }); pino.classList.add("anda");
+      pino.classList.add("anda");
       requestAnimationFrame(function q(t) { if (!pino.isConnected) return; if (!t0) t0 = t; var k = Math.min(1, (t - t0) / T), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, p = l.getPointAtLength(n * e), h = Math.abs(Math.sin(e * passos * Math.PI)), v = l.getPointAtLength(Math.min(n, n * e + 6)).x - p.x;
         pino.style.left = p.x / 16 + "%"; pino.style.top = p.y / 9 + "%"; foto.style.transform = "translateY(" + (-h * 26).toFixed(1) + "%) rotate(" + (Math.max(-1, Math.min(1, v / 5)) * 7 * h).toFixed(1) + "deg) scale(" + (1 + .05 * (1 - h)).toFixed(3) + "," + (1 - .07 * (1 - h)).toFixed(3) + ")"; som.style.transform = "scale(" + (1 - .4 * h).toFixed(2) + ")";
-        L.forEach(function (x) { x.style.strokeDashoffset = n * (1 - e); });
         if (cel) rol.scrollTo(mp.offsetWidth * p.x / 1600 - rol.clientWidth / 2, mp.offsetHeight * p.y / 900 - rol.clientHeight * .6);
         if (k < 1) return requestAnimationFrame(q); foto.style.transform = som.style.transform = ""; pino.classList.remove("anda"); pino.classList.add("chega"); setTimeout(function () { pino.classList.remove("chega"); }, 600); fim(); });
     }
