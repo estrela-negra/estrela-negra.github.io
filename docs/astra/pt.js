@@ -226,6 +226,7 @@
     .then(function () { return Promise.all([carrega("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"), carrega("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js")]); }))
     .then(inicia).catch(erro);
 
+  function ordena(o) { return JSON.stringify(o, function (k, v) { if (!v || typeof v !== "object" || Array.isArray(v)) return v; var r = {}; Object.keys(v).sort().forEach(function (c) { r[c] = v[c]; }); return r; }); }
   function inicia() {
     firebase.initializeApp(window.EN_FIREBASE); auth = firebase.auth(); db = firebase.firestore(); DB_OK(db);
     auth.onAuthStateChanged(function (u) {
@@ -237,9 +238,9 @@
         window.PT_LIBERADO = ok; if (!ok) { snapLimpa(); if (cache) { location.reload(); return; } LIB = ok; return desenha(); }
         var antes = cache ? SNAP_J : null, velho = ST;
         return carregaDados().then(function () {
-          LIB = ok; var igual = cache && !SNAP_FALHOU && JSON.stringify(ST) === antes;
+          LIB = ok; var igual = cache && !SNAP_FALHOU && ordena(ST) === ordena(JSON.parse(antes));  // V86: compara o conteúdo, não a ordem dos campos
           if (igual) ST = velho;  // mantém o mesmo objeto que a tela já usa
-          else desenha();
+          else { desenha(); if (cache && window.PT_ASSENTA) window.PT_ASSENTA(); }  // redesenho silencioso, sem repetir as entradas
           vivo();
         });
       }).catch(function (e) { vivo(); erro(e); });
@@ -3011,4 +3012,42 @@
     try { desenha(); } catch (e) { SNAP_FALHOU = true; console.warn("retrato:", e); }
     setTimeout(function () { if (!VIVO) vivo(); }, 15000);  // sem rede: não deixa botão preso para sempre
   }
+})();
+
+/* V86 (29/12): troca de página sem piscar.
+   A página nova entra pronta por cima da antiga; topo, menu e guia ficam parados; o próximo endereço é adiantado ao encostar no link. */
+(function () {
+  var H = document.documentElement, K = "pt_menu_y", feito = false;
+  function menu() {  // o menu lateral continua onde estava
+    var n = document.querySelector(".pt-nav"); if (!n) return;
+    try { var y = sessionStorage.getItem(K); if (y !== null) n.scrollTop = +y; } catch (e) {}
+    var a = n.querySelector("a.on");
+    if (a && n.scrollHeight > n.clientHeight) { var r = a.getBoundingClientRect(), q = n.getBoundingClientRect(); if (r.top < q.top + 8) n.scrollTop -= q.top - r.top + 60; else if (r.bottom > q.bottom - 8) n.scrollTop += r.bottom - q.bottom + 60; }
+    H.classList.add("menu-ok");
+  }
+  function guarda() { var n = document.querySelector(".pt-nav"); if (n) try { sessionStorage.setItem(K, n.scrollTop); } catch (e) {} }
+  function chega() { if (feito) return; feito = true; menu(); if (H.classList.contains("pt-cache")) assenta(); }
+  function assenta() {
+    if (!document.getAnimations) return;
+    document.getAnimations().forEach(function (a) {  // as entradas já aparecem no fim; só as contínuas seguem
+      try { if (a.effect && isFinite(a.effect.getComputedTiming().endTime) && !(a.effect.pseudoElement || "").startsWith("::view-transition")) a.finish(); } catch (e) {}
+    });
+  }
+  window.PT_ASSENTA = assenta;
+  function passando(vt) { if (!vt) return; H.classList.add("pt-vt"); var fim = function () { H.classList.remove("pt-vt"); }; vt.finished.then(fim, fim); }
+  addEventListener("pagereveal", function (e) { chega(); passando(e.viewTransition); });
+  addEventListener("pageswap", function (e) { guarda(); passando(e.viewTransition); });
+  addEventListener("pagehide", guarda);
+  if (!("onpagereveal" in window)) requestAnimationFrame(chega);
+
+  var rede = navigator.connection || {}, vistos = {};
+  function adianta(a, pr) {
+    if (!a || !a.href || a.target === "_blank" || a.hasAttribute("download") || rede.saveData || /2g/.test(rede.effectiveType || "")) return;
+    var u; try { u = new URL(a.href); } catch (e) { return; }
+    if (u.origin !== location.origin || u.pathname === location.pathname || !/\/$/.test(u.pathname) || vistos[u.pathname]) return;
+    vistos[u.pathname] = 1; fetch(u.pathname + u.search, { credentials: "same-origin", priority: pr }).catch(function () { delete vistos[u.pathname]; });
+  }
+  function toca(e) { adianta(e.target.closest && e.target.closest("a[href]"), "high"); }
+  document.addEventListener("pointerover", toca, { passive: true }); document.addEventListener("touchstart", toca, { passive: true }); document.addEventListener("focusin", toca);
+  addEventListener("load", function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { [].slice.call(document.querySelectorAll(".pt-atalhos a,.pt-bnav a")).filter(function (a) { return a.offsetWidth; }).slice(0, 7).forEach(function (a) { adianta(a, "low"); }); }, { timeout: 4000 }); });
 })();

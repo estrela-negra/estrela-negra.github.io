@@ -880,6 +880,7 @@
   function lyDock() {
     if (document.querySelector(".ly") || !lyPg()) return;
     document.body.insertAdjacentHTML("beforeend", '<button type="button" class="ly" data-ly aria-label="Falar com a Lyra" title="Clique para a Lyra comentar esta página"><span class="ly-av"><img src="' + RT("lyra") + '" alt=""></span><i class="ly-on"></i><i class="ly-on"></i><span class="ly-dica">?</span></button>');
+    if (PRONTA) { document.querySelector(".ly").classList.add("in", "ly-ja"); return; }  // V86: já estava na tela anterior, continua no lugar
     setTimeout(function () { var d = document.querySelector(".ly"); if (d) d.classList.add("in"); }, 60);
   }
   function lyEstado(falando) { var d = document.querySelector(".ly"); if (d) d.classList.toggle("ly-fala", falando); var c = document.querySelector(".bv"); if (c) c.classList.toggle("bv-fala", falando); }
@@ -1047,7 +1048,7 @@
   var HOME_OBS = null;
   function poeHome() { var hero = document.querySelector("#pt .hero2"), p = eu(); if (!hero || !p || document.querySelector(".jf, .jf2")) return; hero.insertAdjacentHTML("beforebegin", painel(p)); }
   function montaHome() {
-    espera(function () { return document.querySelector("#pt .hero2"); }, poeHome);
+    ja(function () { return document.querySelector("#pt .hero2"); }, poeHome);
     var alvo = document.getElementById("pt"); if (HOME_OBS || !alvo || !window.MutationObserver) return;
     var tH = 0; HOME_OBS = new MutationObserver(function () { clearTimeout(tH); tH = setTimeout(poeHome, 40); }); HOME_OBS.observe(alvo, { childList: true, subtree: true });
   }
@@ -1215,8 +1216,8 @@
   function anima() {
     if (!document.querySelector(".j-ceu")) document.body.insertAdjacentHTML("afterbegin", '<div class="j-ceu" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');
     if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // números contam até o valor
-    document.querySelectorAll("#pt b, #pt strong, .jm-r > span").forEach(function (e) {
+    // números contam até o valor (V86: só na primeira visita, não a cada troca de página)
+    if (!PRONTA) document.querySelectorAll("#pt b, #pt strong, .jm-r > span").forEach(function (e) {
       var t = e.lastChild; if (!t || t.nodeType !== 3 || e.dataset.jc) return;
       var s = t.textContent.trim(); if (!/^(\d{1,3}(\.\d{3})+|\d+)$/.test(s)) return;
       var v = +s.replace(/\./g, ""); if (v < 10 || v > 999999) return; e.dataset.jc = 1;
@@ -1247,6 +1248,9 @@
     addEventListener("scroll", rola, { passive: true }); addEventListener("resize", rola);
     setTimeout(confere, 120);
   }
+  // V86: com o retrato salvo a página já nasce montada; nada entra depois empurrando o resto
+  var PRONTA = document.documentElement.classList.contains("pt-cache");
+  function ja(teste, fn, max) { var el = teste(); if (el) fn(el); else espera(teste, fn, max); }
   function montaTudo() {
     cabecalhos();
     var p = eu(); if (!p) return;
@@ -1259,10 +1263,11 @@
     troca(); setTimeout(troca, 1500); setTimeout(troca, 4000);
     cartaoMenu(p); setTimeout(function () { cartaoMenu(p); }, 1500);
     setTimeout(diaria, 1400);
-    espera(function () { var m = document.getElementById("pt"); return m && m.querySelector("h1, .pt-topo, .pt-cab") ? m : null; }, function () { setTimeout(function () { bannerTela(p); }, PG === "conquistas" || PG === "ranking" ? 700 : 0); }, 60);
+    ja(function () { var m = document.getElementById("pt"); return m && m.querySelector("h1, .pt-topo, .pt-cab") ? m : null; }, function () { if (PRONTA) return bannerTela(p); setTimeout(function () { bannerTela(p); }, PG === "conquistas" || PG === "ranking" ? 700 : 0); }, 60);
     guardaPagina(); travas(); var trT = 0; new MutationObserver(function () { clearTimeout(trT); trT = setTimeout(travas, 80); }).observe(document.getElementById("pt") || B, { childList: true, subtree: true });
     setTimeout(checaReliquias, 2600); setTimeout(anima, 60);
     if (PG === "inicio") montaHome();
+    if (PRONTA) lyDock();
     setTimeout(function () { lyraFala(PG, false); }, PG === "inicio" ? 1800 : 1200);
     if (PG === "plano") montaPlano();
     if (PG === "aula") espera(function () { return document.querySelector(".pa li"); }, montaAula, 120);
@@ -1525,7 +1530,7 @@
 
 /* menu lateral: abre já mostrando o item ativo */
 (function () {
-  function foca() { var n = document.querySelector(".pt-nav"), a = n && n.querySelector("a.on"); if (!n || !a || n.scrollHeight <= n.clientHeight) return; var y = a.offsetTop - n.clientHeight / 2 + a.offsetHeight / 2; if (y > 0) n.scrollTop = y; }
+  function foca() { if (document.documentElement.classList.contains("menu-ok")) return; var n = document.querySelector(".pt-nav"), a = n && n.querySelector("a.on"); if (!n || !a || n.scrollHeight <= n.clientHeight) return; var y = a.offsetTop - n.clientHeight / 2 + a.offsetHeight / 2; if (y > 0) n.scrollTop = y; }
   if (document.readyState === "complete") setTimeout(foca, 300); else addEventListener("load", function () { setTimeout(foca, 300); });
 })();
 

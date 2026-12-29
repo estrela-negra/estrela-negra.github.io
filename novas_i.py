@@ -197,7 +197,9 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
                   '<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" rel="stylesheet">'
                   '<link rel="stylesheet" href="%skatex/katex.min.css"><link rel="stylesheet" href="%spt.css?v=%s"><link rel="stylesheet" href="%sjogo.css?v=%s"><link rel="stylesheet" href="%sescola.css?v=%s"><link rel="stylesheet" href="%sapp.css?v=%s">'
                   '<link rel="manifest" href="%smanifest.webmanifest"><meta name="theme-color" content="#14121A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">'
-                  '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Astra"><link rel="apple-touch-icon" href="%smarca/app-180.png"></head>' % (raiz, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V, raiz, raiz), 1)
+                  '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Astra"><link rel="apple-touch-icon" href="%smarca/app-180.png">'
+                  # V86 (29/12): blocking="render" só vale dentro do <head>; no corpo o navegador ignora e mostrava o esqueleto
+                  '<script src="%sescola.js?v=%s" defer blocking="render"></script><script src="%spt.js?v=%s" defer blocking="render"></script><script src="%sjogo.js?v=%s" defer blocking="render"></script></head>' % (raiz, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V, raiz, raiz, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V), 1)
     # V57 (23/12): aplicativo instalável; a tela usa a área inteira do aparelho (entalhe incluído)
     h = re.sub(r'<meta name="viewport"[^>]*>', '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">', h, count=1)
     # 18/12 (Bruno): dentro da plataforma não há topo nem rodapé do Estrela Negra; o topo fixo é o da própria Astra
@@ -212,8 +214,8 @@ def _pt_pagina(pg, raiz, site, titulo, aba, extra="", attrs="", lado=False):
         '<div class="w pt"><div class="pt-app2"><nav class="pt-nav" aria-label="Plataforma">' + nav + '</nav><div class="pt-main"><div class="pt-topbar"><label class="busca-g"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="pt-busca-g" placeholder="Buscar disciplinas e conteúdos…" autocomplete="off"><div class="busca-r" id="pt-busca-r" hidden></div></label></div><nav class="pt-trilha" id="pt-trilha" aria-label="Você está em"></nav><div class="pt-grid%s"><div id="pt"><div class="sk" aria-label="Carregando"><i></i><i></i><i></i></div></div><aside class="pt-lado" id="pt-lado"></aside></div>%s'
         '<p class="pt-nota">Astra Academy, plataforma de física, matemática e astronomia. Acesso por convite com a conta Google; os vídeos dos conteúdos ainda serão gravados com os professores.</p></div></div></div>'
         % ("" if lado else " so", extra),
-        '<script src="%scursos.js?v=%s"></script><script src="%sassets/firebase-config.js"></script><script src="%sescola.js?v=%s" defer blocking="render"></script><script src="%spt.js?v=%s" defer blocking="render"></script><script src="%sjogo.js?v=%s" defer blocking="render"></script><script src="%sapp.js?v=%s" defer></script>'
-        % (raiz, _PT_V, site, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V, raiz, _PT_V),
+        '<script src="%scursos.js?v=%s"></script><script src="%sassets/firebase-config.js"></script><script src="%sapp.js?v=%s" defer></script>'
+        % (raiz, _PT_V, site, raiz, _PT_V),
         '<footer class="pt-rod"><div class="w"><a class="pt-rod-m" href="%s" aria-label="Astra Academy, início">%s</a><span>Astra Academy · acesso por convite</span><span>© 2026</span></div></footer></body></html>' % (raiz, ASTRA_LOGO["h"])]).replace("<body", '<body data-pg="%s" data-raiz="%s" data-site="%s"%s' % (pg, raiz, site, attrs), 1)
     # V45 (22/12): layout e tema aplicados antes do primeiro quadro (antes vinham do jogo.js, depois da página aparecer: piscava)
     pagina = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + _PT_CEDO, pagina, count=1)
