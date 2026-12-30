@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Entrar · Astra Academy</title>
-<meta name="description" content="Entre ou crie sua conta na Astra Academy, com o Google ou com e-mail e senha."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#04161B">
+<meta name="description" content="Entre ou crie sua conta na Astra Academy com o Google."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#04161B">
 <link rel="icon" type="image/svg+xml" href="../marca/astra_icone.svg"><link rel="apple-touch-icon" href="../marca/app-180.png"><link rel="manifest" href="../manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ a{color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4
 <a class="logo" href="../../plataforma/" aria-label="Astra Academy, conhecer a plataforma">{{LOGO}}</a>
 <div class="cx"><h1 id="tit">A tripulação está à sua espera.</h1><p class="sub" id="sub">Entre com a sua conta Google.</p>
 <button class="bt" id="ir" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg><span>Entrar com Google</span></button>
-<button class="bt lin" id="mail" type="button">Usar e-mail e senha</button>
+<button class="bt lin" id="mail" type="button" hidden>Usar e-mail e senha</button>
 <button class="outra" id="outra" type="button" hidden>Usar outra conta</button>
 <form class="fm" id="fm" novalidate hidden>
 <label id="l-nome">Nome<input id="nome" name="name" autocomplete="name" maxlength="60"></label>
@@ -58,7 +58,7 @@ a{color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4
 <script src="../../assets/firebase-config.js"></script>
 <script>
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, ir = $("ir"), G = ir.innerHTML, auth, eu = null, vai = false, criar = /[?&]criar=1/.test(location.search), form = false;
+  var $ = function (i) { return document.getElementById(i); }, ir = $("ir"), G = ir.innerHTML, auth, eu = null, vai = false, MAIL = false /* true quando "E-mail/senha" estiver ligado no Firebase (Authentication > Sign-in method) */, criar = /[?&]criar=1/.test(location.search), form = false;
   // fundo: a nave, sem som; versão em pé no celular; parada para quem prefere menos movimento ou economiza dados
   var v = document.querySelector("video"), pe = matchMedia("(max-width:760px),(max-aspect-ratio:1/1)"), calmo = matchMedia("(prefers-reduced-motion:reduce)").matches || (navigator.connection && navigator.connection.saveData);
   function bt() { $("pausa").innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (v.paused ? "M4 2l10 6-10 6z" : "M3 2h3.5v12H3zM9.5 2H13v12H9.5z") + '"/></svg>'; $("pausa").setAttribute("aria-label", v.paused ? "Continuar a animação de fundo" : "Pausar a animação de fundo"); }
@@ -75,14 +75,14 @@ a{color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4
   function segue() { ir.disabled = true; ir.textContent = "Abrindo a Astra…"; location.replace(destino()); }
   // quatro telas: entrar ou criar conta, com os dois botões ou com o formulário de e-mail e senha
   function telas() {
-    var u = eu; ir.hidden = form; $("mail").hidden = form || !!u; $("fm").hidden = !form; $("outra").hidden = !u; $("priv").hidden = !criar || !!u;
+    var u = eu; ir.hidden = form; $("mail").hidden = !MAIL || form || !!u; $("fm").hidden = !form; $("outra").hidden = !u; $("priv").hidden = !criar || !!u;
     $("l-nome").hidden = !criar; $("esq").hidden = criar; $("senha").autocomplete = criar ? "new-password" : "current-password"; $("senha").placeholder = criar ? "Pelo menos 6 caracteres" : "";
     $("vai").textContent = criar ? "Criar conta" : "Entrar"; $("mail").textContent = criar ? "Criar com e-mail e senha" : "Entrar com e-mail e senha";
     $("tp").textContent = criar ? "Já tem conta?" : "Ainda não tem conta?"; $("troca").textContent = criar ? "Entrar" : "Criar conta";
     document.title = (criar ? "Criar conta" : "Entrar") + " · Astra Academy";
     if (u) return;
     $("tit").textContent = criar ? "Embarque na Astra." : "A tripulação está à sua espera.";
-    $("sub").textContent = criar ? "Crie sua conta grátis. Leva menos de um minuto." : "Entre na sua conta para continuar.";
+    $("sub").textContent = criar ? "Crie sua conta grátis com o Google. É um toque, sem senha nova." : "Entre com a sua conta Google.";
     ir.innerHTML = G; if (criar) ir.querySelector("span").textContent = "Criar com Google";
   }
   function diz(t, bom) { $("msg").textContent = t; $("msg").classList.toggle("bom", !!bom); }
@@ -131,9 +131,9 @@ a{color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4
     auth.signInWithPopup(g).then(segue).catch(function (e) {
       vai = false; var c = e.code || "";
       if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return;
-      $("msg").textContent = c === "auth/popup-blocked" ? "O navegador bloqueou a janela do Google. Libere os pop-ups ou use e-mail e senha."
+      $("msg").textContent = c === "auth/popup-blocked" ? "O navegador bloqueou a janela do Google. Libere os pop-ups e tente de novo."
         : c === "auth/network-request-failed" ? "Parece que a internet caiu. Confira a conexão e tente de novo."
-        : c === "auth/operation-not-supported-in-this-environment" || c === "auth/web-storage-unsupported" ? "Este navegador não permite entrar com o Google. Use e-mail e senha, ou abra a página no Chrome ou no Safari."
+        : c === "auth/operation-not-supported-in-this-environment" || c === "auth/web-storage-unsupported" ? "Este navegador não permite entrar com o Google. Abra a página no Chrome ou no Safari."
         : "Não deu para entrar agora. Tente de novo em alguns instantes.";
     });
   }

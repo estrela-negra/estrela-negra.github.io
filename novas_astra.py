@@ -321,7 +321,7 @@ v.addEventListener("ended",function(){if(document.fullscreenElement&&document.ex
            ("Como os pais acompanham?", "A tela Meu desempenho mostra o acerto por assunto e o que vale revisar, e o progresso fica salvo na conta do aluno. Dá para acompanhar junto, em qualquer aparelho."),
            ("Para quem é a Astra?", "Para quem está no 6º ano e quer firmar a base, para quem se prepara para o ENEM e para quem encontrou Cálculo ou Física no primeiro semestre da faculdade. Quem parou de estudar há anos e quer fazer as pazes com a matemática também é muito bem-vindo."),
            ("Como eu assino?", "Preencha o formulário acima com o plano que você quer. A gente responde no seu e-mail com o passo a passo e libera o acesso."),
-           ("Como crio a minha conta?", "Toque em Criar conta e entre com o Google ou com e-mail e senha. Não precisa preencher formulário. Nesta fase de testes, a equipe libera cada conta nova antes do primeiro acesso."),
+           ("Como crio a minha conta?", "Toque em Criar conta e entre com a sua conta Google. Não precisa preencher formulário. Nesta fase de testes, a equipe libera cada conta nova antes do primeiro acesso."),
            ("Preciso pagar para começar?", "Não. O plano Grátis não tem prazo e já dá acesso à 1ª aula de cada disciplina."),
            ("Tem videoaula?", "As aulas já estão completas em texto, slides, ilustrações e exercícios, e as primeiras fases do Modo História têm vídeo animado. As videoaulas com professor estão sendo gravadas e entram sem custo extra."),
            ("Preciso jogar para estudar?", "Não. O modo clássico tem as mesmas aulas e os mesmos exercícios, sem missões nem personagens. Dá para trocar de modo quando quiser, com um toque."),
