@@ -237,6 +237,11 @@ T.forEach(function(t,i){t.addEventListener("click",function(){vai(i)});t.addEven
              vk("Modo gamificado") + '<h2>Matemática com mapa, <em>fases e tripulação.</em></h2>'
              '<p>Cada conteúdo concluído vale XP, e com ele você sobe de nível, ganha medalhas e avança na história. É um bom motivo para abrir o caderno numa terça-feira à noite. Se preferir silêncio e foco, o <b>modo clássico</b> tem os mesmos conteúdos, sem o jogo.</p>'
              '<div class="as-rec as-rec-esc">%s</div>' % "".join('<div>%s<div><h3>%s</h3><p>%s</p></div></div>' % (ic(k), t, d) for k, t, d in JOGO), "d"))
+    # 3a. vídeo promocional (30/12, Bruno: segundo vídeo ao falar do modo gamificado): ASTRA_PROMO_1MIN_v02; legenda por promo_1min/v02/legenda.py
+    h.append('<section class="as-bd as-escuro as-promo" id="video"><div class="as-w"><header class="as-cab">' + vk("Cenas do Modo História") + '<h2>Um passeio rápido <em>pelos primeiros planetas.</em></h2>'
+             '<p class="as-lead">Uma maçã despenca da torre, um pão vira fração e alguém tenta convencer o universo de que π vale 3. Tudo isso em pouco mais de um minuto.</p></header>'
+             '<figure class="as-vid"><video controls playsinline preload="none" poster="img/promo.webp?v=1" width="1280" height="720" aria-label="Vídeo com cenas do Modo História da Astra"><source src="img/promo-720.mp4?v=1" type="video/mp4" media="(min-width:700px)"><source src="img/promo-480.mp4?v=1" type="video/mp4"><track kind="captions" src="img/promo.vtt?v=1" srclang="pt-BR" label="Português"></video>'
+             '<figcaption>1 min 13 s, com som e legendas.</figcaption></figure></div></section>')
     # 3b. a história em vídeo (30/12): abertura do Modo História, o mesmo arquivo da plataforma
     h.append('<section class="as-bd as-escuro as-hist" id="historia"><div class="as-w as-hist-g"><div class="as-hist-t">' + vk("Modo História") + '<h2>Alguém resolveu arredondar <em>o universo.</em></h2>'
              '<p>Ludovico Entropius, Auditor-Chefe da Entropia, acha que o cosmos tem casas decimais demais. Por ele, π vale 3 e assunto encerrado. A tripulação da Astra discorda, e para consertar o estrago precisa entender cada número que ele carimbou.</p>'
@@ -447,8 +452,9 @@ AX_CSS = """
 .as .as-pd-p img{display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:1456/1110;object-fit:contain;padding:2.4% 0;background:#fff;border-radius:16px;box-shadow:0 40px 70px -34px rgba(10,6,30,.75)}
 .as-pd-p figcaption{display:none}
 @media(prefers-reduced-motion:reduce){.as-pd-p{transition:none}}
-#por-dentro,#historia{scroll-margin-top:70px}
+#por-dentro,#video,#historia{scroll-margin-top:70px}
 /* a história em vídeo */
+.as-promo{border-top:1px solid rgba(255,255,255,.07)}.as-promo .as-lead{color:#B5B0C5}
 .as-hist{border-top:1px solid rgba(255,255,255,.07)}
 .as-hist-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
 .as-hist h2{font-size:clamp(32px,3.5vw,48px);line-height:1.06}.as-hist-t>p:not(.as-vk){margin:20px 0 0;font-size:16.5px;line-height:1.65;color:#B5B0C5}
