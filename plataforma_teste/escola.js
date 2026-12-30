@@ -793,7 +793,7 @@
       var qd = ce.matches(".ar") && innerWidth <= 640 ? ce.querySelectorAll("svg") : []; if (qd.length < 2) return false;
       [].forEach.call(qd, function (x) { var um = ce.cloneNode(false); um.className = "il-g ar il-1 il-um"; um.appendChild(x.cloneNode(true)); ad("fig", t, um.outerHTML + lg, "sl-ce"); }); return true;
     }
-    ad("capa", "", '<p class="sl-k">' + esc(o.area) + " · " + esc(o.ano) + "</p><h2>" + esc(o.t) + "</h2><p>" + (inn ? q(".sb-fr").innerHTML : (q(".intro") || { innerHTML: "" }).innerHTML) + "</p>" + ((document.querySelector(".aula-cab .mv") || {}).outerHTML || "").replace(/^(.+)$/, '<span class="sl-art">$1</span>'));
+    ad("capa", "", '<p class="sl-k">' + esc(o.area) + (o.ano && o.ano !== o.area ? " · " + esc(o.ano) : "") + "</p><h2>" + esc(o.t) + "</h2><p>" + (inn ? q(".sb-fr").innerHTML : (q(".intro") || { innerHTML: "" }).innerHTML) + "</p>" + ((document.querySelector(".aula-cab .mv") || {}).outerHTML || "").replace(/^(.+)$/, '<span class="sl-art">$1</span>'));
     if (inn) { ad("gan", "Para que serve", "<p>" + q(".sb-ga").innerHTML + "</p>"); ad("pal", "Palavras novas", "<dl>" + inn.querySelector("dl").innerHTML + "</dl>"); }
     [].slice.call(mat.children).forEach(function (el) {
       if (el.matches("h2[id]")) { at = el.innerHTML; el._sl = 0; return; }

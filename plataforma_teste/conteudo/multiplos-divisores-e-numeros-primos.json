@@ -705,7 +705,7 @@
      "p": [
       "Um número é divisível por <b>6</b> quando é divisível por 2 <b>e</b> por 3 ao mesmo tempo. O 234 é par e tem soma 9, então é divisível por 6. O 345 tem soma 12, mas é ímpar, então não é. Do mesmo jeito, divisível por 15 é ser divisível por 3 e por 5, e por 12 é ser divisível por 3 e por 4.",
       "Mas atenção: isso só funciona quando os dois números não têm fator em comum. Ser divisível por 2 e por 4 <b>não</b> garante ser divisível por 8. O 12 é divisível por 2 e por 4, e \\(12\\div 8\\) sobra 4. É que o 4 já contém o 2, então “divisível por 2 e por 4” é a mesma coisa que só “divisível por 4”.",
-      "Um critério curioso é o do <b>11</b>: some os algarismos das posições ímpares, some os das posições pares e subtraia. Se a diferença for 0 ou múltiplo de 11, o número é divisível por 11. Em 2 728, \\((2+2)-(7+8)=-11\\), então 2 728 é divisível por 11 (\\(2728=11\\cdot 248\\))."
+      "Um critério curioso é o do <b>11</b>: some os algarismos das posições ímpares, some os das posições pares e tire a soma menor da maior. Se a diferença for 0 ou múltiplo de 11, o número é divisível por 11. Em 2 728, \\((7+8)-(2+2)=11\\), então 2 728 é divisível por 11 (\\(2728=11\\cdot 248\\))."
      ]
     },
     {
@@ -932,7 +932,7 @@
     {
      "nivel": "difícil",
      "q": "(Estilo vestibular) Uma fábrica identifica cada lote com um código de cinco algarismos da forma \\(38A7B\\), em que \\(A\\) e \\(B\\) são algarismos. O sistema só aceita códigos que sejam divisíveis por 5 e por 11 ao mesmo tempo. Quais são os códigos aceitos?",
-     "r": "Por 5: \\(B\\) é 0 ou 5. Por 11: some os algarismos das posições ímpares, \\(3 + A + B\\), e os das posições pares, \\(8 + 7 = 15\\). A diferença \\((3 + A + B) - 15 = A + B - 12\\) tem de ser 0 ou múltiplo de 11. Com \\(B = 0\\): \\(A - 12\\) vale entre \\(-12\\) e \\(-3\\), e só \\(-11\\) serve, então \\(A = 1\\). Com \\(B = 5\\): \\(A - 7\\) vale entre \\(-7\\) e \\(2\\), e só \\(0\\) serve, então \\(A = 7\\). Códigos: \\(38\\,170\\) e \\(38\\,775\\). Conferindo: \\(38\\,170 = 55\\times 694\\) e \\(38\\,775 = 55\\times 705\\).",
+     "r": "Por 5: \\(B\\) é 0 ou 5. Por 11: some os algarismos das posições ímpares, \\(3 + A + B\\), e os das posições pares, \\(8 + 7 = 15\\). A diferença entre as duas somas tem de ser 0 ou múltiplo de 11. Com \\(B = 0\\): a primeira soma é \\(3 + A\\), que vai de 3 a 12, e só 4 serve (\\(15 - 4 = 11\\)), então \\(A = 1\\). Com \\(B = 5\\): a primeira soma é \\(8 + A\\), que vai de 8 a 17, e só 15 serve (diferença 0), então \\(A = 7\\). Códigos: \\(38\\,170\\) e \\(38\\,775\\). Conferindo: \\(38\\,170 = 55\\times 694\\) e \\(38\\,775 = 55\\times 705\\).",
      "gab": {
       "t": "num",
       "v": [
@@ -1025,7 +1025,7 @@
     },
     {
      "f": "Por que a soma dos algarismos funciona para o 9?",
-     "v": "Porque \\(10=9+1\\), \\(100=99+1\\), …: o resto é a soma dos algarismos."
+     "v": "Porque \\(10=9+1\\), \\(100=99+1\\), …: tirando os múltiplos de 9, sobra a soma dos algarismos."
     },
     {
      "f": "Resto de 2 459 por 9?",
@@ -1374,7 +1374,7 @@
      "p": [
       "Quantos zeros tem no final o número \\(2^5\\cdot 5^3\\)? Cada zero no final é um fator 10, e cada 10 é um par \\(2\\cdot 5\\). Com cinco fatores 2 e três fatores 5 dá para formar três pares: \\(2^5\\cdot 5^3=2^2\\cdot(2\\cdot 5)^3=4\\cdot 1000=4000\\), com três zeros. Quem manda é o fator que aparece menos vezes. No produto \\(1\\cdot 2\\cdot 3\\cdots 10\\), o fator 5 aparece só no 5 e no 10, então o resultado, 3 628 800, termina em dois zeros.",
       "A fatoração também dá raízes quadradas exatas sem tentativa. Como um quadrado perfeito tem todos os expoentes pares, basta dividir cada expoente por 2: \\(576=2^6\\cdot 3^2\\), então \\(\\sqrt{576}=2^3\\cdot 3=24\\). E, se o número não é quadrado, a fatoração mostra o que falta. Em \\(72=2^3\\cdot 3^2\\), o 2 tem expoente ímpar; o menor número pelo qual se multiplica 72 para obter um quadrado perfeito é 2, e \\(72\\cdot 2=144=12^2\\).",
-      "Por fim, os números com exatamente <b>3 divisores</b> são os quadrados de primos, como \\(4=2^2\\), \\(9=3^2\\) e \\(25=5^2\\): os divisores de \\(p^2\\) são só 1, \\(p\\) e \\(p^2\\). Pela regra da contagem, \\(p^2\\) tem \\(2+1=3\\) divisores, e nenhum outro tipo de número chega a 3. Essa observação resolve questões de olimpíada como “quantos números de 1 a 100 têm exatamente 3 divisores?”: são 4, 9, 25 e 49, porque o próximo, \\(11^2=121\\), já passa de 100."
+      "Por fim, os números com exatamente <b>3 divisores</b> são os quadrados de primos, como \\(4=2^2\\), \\(9=3^2\\) e \\(25=5^2\\): os divisores de \\(p^2\\) são só 1, \\(p\\) e \\(p^2\\). Pela regra da contagem, \\(p^2\\) tem \\(2+1=3\\) divisores, e nenhum outro tipo de número tem exatamente 3. Essa observação resolve questões de olimpíada como “quantos números de 1 a 100 têm exatamente 3 divisores?”: são 4, 9, 25 e 49, porque o próximo, \\(11^2=121\\), já passa de 100."
      ]
     },
     {

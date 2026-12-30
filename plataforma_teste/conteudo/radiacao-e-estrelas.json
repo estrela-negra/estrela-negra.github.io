@@ -10,24 +10,24 @@
     {
      "h": "Fluxo, luminosidade e a lei do inverso do quadrado",
      "p": [
-      "Uma estrela emite energia em todas as direções. A <b>luminosidade</b> L é a energia total emitida por segundo (em watts); o <b>fluxo</b> F é a energia que atravessa cada metro quadrado do seu detector por segundo (\\(\\mathrm{W/m^{2}}\\)). Se a estrela está a uma distância d e emite igualmente em todas as direções, a energia se espalha sobre uma esfera de área \\(4\\pi d^{2}\\), e então \\(F = L/(4\\pi d^{2})\\). O brilho que você vê cai com o quadrado da distância: duas vezes mais longe, quatro vezes mais fraca.",
-      "Isso dá o primeiro método de medir distâncias em astronomia: se você conhece L (uma vela padrão) e mede F, obtém d. O Sol tem \\(L = 3{,}828\\times 10^{26}\\,\\mathrm{W}\\); na Terra, a \\(1\\,\\mathrm{UA}\\), o fluxo vale \\(F \\approx 1\\,361\\,\\mathrm{W/m^{2}}\\), a chamada constante solar. Os astrônomos distinguem o fluxo bolométrico, somado em todos os comprimentos de onda, do fluxo medido numa faixa específica, como a do visual, porque cada detector enxerga só uma parte do espectro.",
+      "Uma estrela emite energia em todas as direções. A <b>luminosidade</b> \\(L\\) é a energia total emitida por segundo (em watts); o <b>fluxo</b> \\(F\\) é a energia que atravessa cada metro quadrado do seu detector por segundo (\\(\\mathrm{W/m^{2}}\\)). Se a estrela está a uma distância \\(d\\) e emite igualmente em todas as direções, a energia se espalha sobre uma esfera de área \\(4\\pi d^{2}\\), e então \\(F = L/(4\\pi d^{2})\\). O brilho que você vê cai com o quadrado da distância: duas vezes mais longe, quatro vezes mais fraca.",
+      "Isso dá o primeiro método de medir distâncias em astronomia: se você conhece \\(L\\) (uma vela padrão) e mede \\(F\\), obtém \\(d\\). O Sol tem \\(L = 3{,}828\\times 10^{26}\\,\\mathrm{W}\\); na Terra, a \\(1\\,\\mathrm{UA}\\), o fluxo vale \\(F \\approx 1\\,361\\,\\mathrm{W/m^{2}}\\), a chamada constante solar. Os astrônomos distinguem o fluxo bolométrico, somado em todos os comprimentos de onda, do fluxo medido numa faixa específica, como a do visual, porque cada detector enxerga só uma parte do espectro.",
       "A conta da constante solar sai direto da fórmula: \\(F = 3{,}828\\times 10^{26} / (4\\pi \\times (1{,}496\\times 10^{11})^{2}) \\approx 1\\,361\\,\\mathrm{W/m^{2}}\\). Em Marte, a \\(1{,}52\\,\\mathrm{UA}\\), o fluxo cai para \\(1\\,361/1{,}52^{2} \\approx 590\\,\\mathrm{W/m^{2}}\\), menos da metade, e por isso os painéis solares de sondas marcianas precisam ser bem maiores; em Júpiter, a \\(5{,}2\\,\\mathrm{UA}\\), sobram cerca de \\(50\\,\\mathrm{W/m^{2}}\\). A mesma lei vale para qualquer radiação que se espalhe igualmente em todas as direções (luz, neutrinos, ondas de rádio), desde que nada seja absorvido no caminho. Quando há poeira ou gás absorvendo, o fluxo cai mais rápido que \\(1/d^{2}\\), e a diferença precisa ser corrigida."
      ]
     },
     {
      "h": "Radiação de corpo negro",
      "p": [
-      "Uma estrela se comporta, em boa aproximação, como um <b>corpo negro</b>: um objeto que absorve toda a radiação que recebe e emite um espectro contínuo que depende somente da temperatura. No fim do século XIX a física clássica (Rayleigh-Jeans) previa intensidade crescendo sem limite no ultravioleta, a «catástrofe do ultravioleta». Planck resolveu o problema em 1900 supondo que a energia é trocada em pacotes \\(E = hf\\) e chegou à função de Planck: \\(B_{\\lambda}(T) = (2hc^{2}/\\lambda ^{5}) / (e^{hc/\\lambda kT} - 1)\\).",
-      "Dois resultados práticos saem daí. A <b>lei de Wien</b> diz que o pico do espectro está em \\(\\lambda _{\\text{máx}}\\cdot T = 2{,}898\\times 10^{-3}\\,\\mathrm{m\\cdot K}\\): quanto mais quente, mais azul. A <b>lei de Stefan-Boltzmann</b> diz que cada metro quadrado da superfície emite \\(\\sigma T^{4}\\), com \\(\\sigma = 5{,}670\\times 10^{-8}\\,\\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}\\). Multiplicando pela área \\(4\\pi R^{2}\\), a luminosidade de uma estrela é \\(L = 4\\pi R^{2}\\sigma T^{4}\\). Repare na sensibilidade à temperatura: dobrar T multiplica por 16 a potência emitida por área. De onde vêm as duas leis? Ambas saem da mesma curva. Integrando a função de Planck em todos os comprimentos de onda e trocando de variável para \\(x = hc/\\lambda kT\\), a temperatura sai da integral como \\(T^{4}\\), e o que sobra é um número puro \\((\\int x^{3}/(e^{x} - 1)dx = \\pi ^{4}/15)\\). Daí \\(\\sigma = 2\\pi ^{5}k^{4}/(15c^{2}h^{3})\\). Já o pico vem de derivar \\(B_{\\lambda}\\) e igualar a zero, o que leva à equação \\(x = 5(1 - e^{-x})\\), cuja solução é \\(x \\approx 4{,}965\\); logo \\(\\lambda _{\\text{máx}}T = hc/(4{,}965k) = 2{,}898\\times 10^{-3}\\,\\mathrm{m\\cdot K}\\). Não é preciso decorar constantes: basta saber que as duas leis são propriedades da curva de Planck.",
-      "A temperatura que você obtém ajustando essa curva (ou usando L e R) é a <b>temperatura efetiva</b>, \\(T_{\\mathrm{ef}}\\): a de um corpo negro com o mesmo raio e a mesma luminosidade da estrela. Para o Sol, \\(T_{\\mathrm{ef}} = 5\\,772\\,\\mathrm{K}\\). Nessas contas use sempre kelvin; com graus Celsius o resultado sai absurdo. Um corpo humano, a \\(\\sim 310\\,\\mathrm{K}\\), tem pico em \\(2{,}898\\times 10^{-3}/310 \\approx 9{,}3\\,\\mathrm{\\mu m}\\), no infravermelho térmico: é a faixa das câmeras térmicas. O Sol tem pico perto de \\(500\\,\\mathrm{nm}\\), no verde-azulado, mas parece branco porque a curva é larga e cobre todo o visível."
+      "Uma estrela se comporta, em boa aproximação, como um <b>corpo negro</b>: um objeto que absorve toda a radiação que recebe e emite um espectro contínuo que depende somente da temperatura. No fim do século XIX a física clássica (Rayleigh-Jeans) previa intensidade crescendo sem limite no ultravioleta, a “catástrofe do ultravioleta”. Planck resolveu o problema em 1900 supondo que a energia é trocada em pacotes \\(E = hf\\) e chegou à função de Planck: \\(B_{\\lambda}(T) = (2hc^{2}/\\lambda ^{5}) / (e^{hc/\\lambda kT} - 1)\\).",
+      "Dois resultados práticos saem daí. A <b>lei de Wien</b> diz que o pico do espectro está em \\(\\lambda _{\\text{máx}}\\cdot T = 2{,}898\\times 10^{-3}\\,\\mathrm{m\\cdot K}\\): quanto mais quente, mais azul. A <b>lei de Stefan-Boltzmann</b> diz que cada metro quadrado da superfície emite \\(\\sigma T^{4}\\), com \\(\\sigma = 5{,}670\\times 10^{-8}\\,\\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}\\). Multiplicando pela área \\(4\\pi R^{2}\\), a luminosidade de uma estrela é \\(L = 4\\pi R^{2}\\sigma T^{4}\\). Repare na sensibilidade à temperatura: dobrar \\(T\\) multiplica por 16 a potência emitida por área. De onde vêm as duas leis? Ambas saem da mesma curva. Integrando a função de Planck em todos os comprimentos de onda e trocando de variável para \\(x = hc/\\lambda kT\\), a temperatura sai da integral como \\(T^{4}\\), e o que sobra é um número puro \\((\\int x^{3}/(e^{x} - 1)dx = \\pi ^{4}/15)\\). Daí \\(\\sigma = 2\\pi ^{5}k^{4}/(15c^{2}h^{3})\\). Já o pico vem de derivar \\(B_{\\lambda}\\) e igualar a zero, o que leva à equação \\(x = 5(1 - e^{-x})\\), cuja solução é \\(x \\approx 4{,}965\\); logo \\(\\lambda _{\\text{máx}}T = hc/(4{,}965k) = 2{,}898\\times 10^{-3}\\,\\mathrm{m\\cdot K}\\). Não é preciso decorar constantes: basta saber que as duas leis são propriedades da curva de Planck.",
+      "A temperatura que você obtém ajustando essa curva (ou usando \\(L\\) e \\(R\\)) é a <b>temperatura efetiva</b>, \\(T_{\\mathrm{ef}}\\): a de um corpo negro com o mesmo raio e a mesma luminosidade da estrela. Para o Sol, \\(T_{\\mathrm{ef}} = 5\\,772\\,\\mathrm{K}\\). Nessas contas use sempre kelvin; com graus Celsius o resultado sai absurdo. Um corpo humano, a \\(\\sim 310\\,\\mathrm{K}\\), tem pico em \\(2{,}898\\times 10^{-3}/310 \\approx 9{,}3\\,\\mathrm{\\mu m}\\), no infravermelho térmico: é a faixa das câmeras térmicas. O Sol tem pico perto de \\(500\\,\\mathrm{nm}\\), no verde-azulado, mas parece branco porque a curva é larga e cobre todo o visível."
      ]
     },
     {
      "h": "Magnitudes: a escala logarítmica do brilho",
      "p": [
       "Hiparco classificou as estrelas visíveis em seis grupos, da 1ª (mais brilhante) à 6ª magnitude. O olho humano responde de forma aproximadamente logarítmica ao brilho, e por isso a escala moderna, fixada por Pogson em 1856, também é logarítmica: cinco magnitudes correspondem exatamente a um fator 100 no fluxo, e portanto uma magnitude equivale a um fator \\(100^{1/5} \\approx 2{,}512\\). A fórmula é \\(m_{1} - m_{2} = -2{,}5 \\log (F_{1}/F_{2})\\). O sinal negativo faz com que objetos mais brilhantes tenham magnitude menor: Vênus chega a \\(-4{,}6\\), Sirius tem \\(-1{,}46\\) e o Sol, \\(-26{,}74\\).",
-      "A <b>magnitude aparente</b> m diz como o astro parece daqui. A <b>magnitude absoluta</b> M é a magnitude que ele teria a 10 parsecs \\((1\\,\\mathrm{pc} = 3{,}086\\times 10^{16}\\,\\mathrm{m})\\) e mede o brilho intrínseco. A diferença entre as duas é o <b>módulo de distância</b>: \\(m - M = 5 \\log (d/10\\,\\mathrm{pc})\\), ou seja, \\(m - M = 5 \\log d - 5\\) com d em parsecs. O Sol tem \\(M = +4{,}83\\): a \\(10\\,\\mathrm{pc}\\) seria uma estrela fraca, visível a olho nu apenas em céu escuro. Exemplo: Sirius tem \\(m = -1{,}46\\) e está a \\(2{,}64\\,\\mathrm{pc}\\), então \\(M = -1{,}46 - 5 \\log (0{,}264) \\approx -1{,}46 + 2{,}89 = +1{,}43\\). Comparada com o Sol \\((M = +4{,}83)\\), ela é intrinsecamente \\(10^{0{,}4 \\times 3{,}40} \\approx 23\\) vezes mais luminosa no visual; parece a estrela mais brilhante do céu noturno sobretudo porque está perto.",
+      "A <b>magnitude aparente</b> \\(m\\) diz como o astro parece daqui. A <b>magnitude absoluta</b> \\(M\\) é a magnitude que ele teria a 10 parsecs \\((1\\,\\mathrm{pc} = 3{,}086\\times 10^{16}\\,\\mathrm{m})\\) e mede o brilho intrínseco. A diferença entre as duas é o <b>módulo de distância</b>: \\(m - M = 5 \\log (d/10\\,\\mathrm{pc})\\), ou seja, \\(m - M = 5 \\log d - 5\\) com \\(d\\) em parsecs. O Sol tem \\(M = +4{,}83\\): a \\(10\\,\\mathrm{pc}\\) seria uma estrela fraca, visível a olho nu apenas em céu escuro. Exemplo: Sirius tem \\(m = -1{,}46\\) e está a \\(2{,}64\\,\\mathrm{pc}\\), então \\(M = -1{,}46 - 5 \\log (0{,}264) \\approx -1{,}46 + 2{,}89 = +1{,}43\\). Comparada com o Sol \\((M = +4{,}83)\\), ela é intrinsecamente \\(10^{0{,}4 \\times 3{,}40} \\approx 23\\) vezes mais luminosa no visual; parece a estrela mais brilhante do céu noturno sobretudo porque está perto.",
       "Medindo o brilho através de filtros (U, B, V, ...), obtêm-se índices de cor como \\(B - V\\), a diferença entre as magnitudes nos filtros azul e visual. Estrelas quentes são azuis e têm \\(B - V\\) pequeno ou negativo; estrelas frias são vermelhas e têm \\(B - V\\) grande. A cor é, portanto, um termômetro que não exige espectro. Cuidado com a poeira interestelar: ela absorve mais o azul que o vermelho e deixa as estrelas mais fracas e mais avermelhadas do que realmente são. É preciso corrigir essa extinção antes de usar o módulo de distância."
      ]
     },
@@ -43,7 +43,7 @@
    "formulas": [
     {
      "f": "\\[F = L / (4\\pi d^{2})\\]",
-     "d": "fluxo recebido a uma distância d de uma fonte de luminosidade L"
+     "d": "fluxo recebido a uma distância \\(d\\) de uma fonte de luminosidade \\(L\\)"
     },
     {
      "f": "\\[\\lambda _{\\text{máx}}\\cdot T = 2{,}898\\times 10^{-3}\\,\\mathrm{m\\cdot K}\\]",
@@ -51,7 +51,7 @@
     },
     {
      "f": "\\[L = 4\\pi R^{2}\\sigma T^{4}\\]",
-     "d": "lei de Stefan-Boltzmann aplicada a uma estrela (T em kelvin)"
+     "d": "lei de Stefan-Boltzmann aplicada a uma estrela (\\(T\\) em kelvin)"
     },
     {
      "f": "\\[m_{1} - m_{2} = -2{,}5 \\log (F_{1}/F_{2})\\]",
@@ -75,7 +75,7 @@
    "erros": [
     "Usar graus Celsius na lei de Wien ou na de Stefan-Boltzmann. Converta antes: \\(T_{\\mathrm{K}} = T_{^{\\circ}\\mathrm{C}} + 273{,}15\\).",
     "Achar que magnitude maior é mais brilhante. A escala é invertida: \\(-1\\) é mais brilhante que \\(+1\\), e cada 5 magnitudes valem exatamente um fator 100.",
-    "Esquecer que L depende de \\(R^{2}\\) e de \\(T^{4}\\) ao mesmo tempo, ou trocar o módulo de distância (\\(m = M\\) quando \\(d = 10\\,\\mathrm{pc}\\): se não der zero nesse caso, a fórmula está errada)."
+    "Esquecer que \\(L\\) depende de \\(R^{2}\\) e de \\(T^{4}\\) ao mesmo tempo, ou trocar o módulo de distância (\\(m = M\\) quando \\(d = 10\\,\\mathrm{pc}\\): se não der zero nesse caso, a fórmula está errada)."
    ],
    "exercicios": [
     {
@@ -129,7 +129,7 @@
       "aumenta 32 vezes"
      ],
      "c": 3,
-     "com": "Pela lei de Stefan-Boltzmann, \\(P \\propto T^{4}\\), e \\(2^{4} = 16\\). Quem responde «dobra» esquece o expoente; quem responde «quadruplica» usou \\(T^{2}\\) em vez de \\(T^{4}\\)."
+     "com": "Pela lei de Stefan-Boltzmann, \\(P \\propto T^{4}\\), e \\(2^{4} = 16\\). Quem responde “dobra” esquece o expoente; quem responde “quadruplica” usou \\(T^{2}\\) em vez de \\(T^{4}\\)."
     },
     {
      "q": "Duas estrelas têm magnitudes aparentes 2 e 7. Em fluxo, a primeira é mais brilhante por um fator de:",
@@ -153,7 +153,7 @@
       "\\(2\\,000\\,\\mathrm{nm}\\)"
      ],
      "c": 1,
-     "com": "Wien: \\(\\lambda _{\\text{máx}} \\propto 1/T\\). Dobrando T, o pico cai pela metade, de \\(500\\,\\mathrm{nm}\\) para \\(\\approx 250\\,\\mathrm{nm}\\) (ultravioleta). A pegadinha é inverter a proporção e achar \\(1\\,000\\,\\mathrm{nm}\\)."
+     "com": "Wien: \\(\\lambda _{\\text{máx}} \\propto 1/T\\). Dobrando \\(T\\), o pico cai pela metade, de \\(500\\,\\mathrm{nm}\\) para \\(\\approx 250\\,\\mathrm{nm}\\) (ultravioleta). A pegadinha é inverter a proporção e achar \\(1\\,000\\,\\mathrm{nm}\\)."
     },
     {
      "q": "Uma estrela com magnitude aparente \\(m = 5\\) e magnitude absoluta \\(M = 0\\) está a uma distância de:",
@@ -174,7 +174,7 @@
      "v": "\\(\\lambda _{\\text{máx}}\\cdot T = 2{,}898\\times 10^{-3}\\,\\mathrm{m\\cdot K}\\). Quanto mais quente, mais azul."
     },
     {
-     "f": "Luminosidade de uma estrela em função de R e T?",
+     "f": "Luminosidade de uma estrela em função de \\(R\\) e \\(T\\)?",
      "v": "\\(L = 4\\pi R^{2}\\sigma T^{4}\\), com \\(\\sigma = 5{,}670\\times 10^{-8}\\,\\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}\\)."
     },
     {
@@ -240,7 +240,7 @@
      "p": [
       "A primeira função de um telescópio é <b>coletar luz</b>. A quantidade de fótons recolhida por segundo é proporcional à área da abertura, ou seja, a \\(D^{2}\\). Um espelho de \\(8{,}2\\,\\mathrm{m}\\), como os do VLT, recolhe \\((8{,}2/0{,}007)^{2} \\approx 1{,}4\\) milhão de vezes mais luz que a pupila de \\(7\\,\\mathrm{mm}\\). Em magnitudes, o ganho é \\(2{,}5 \\log_{10}\\) dessa razão: cerca de 15 magnitudes. Aumento, ao contrário do que muita gente pensa, é secundário: estrelas continuam pontos em qualquer aumento.",
       "A segunda é <b>resolver</b>, isto é, separar detalhes. Pela difração, a imagem de uma fonte pontual através de uma abertura circular é o disco de Airy, e duas fontes só são separáveis se estiverem a mais que \\(\\theta \\approx 1{,}22 \\lambda /D\\) (critério de Rayleigh). O Hubble \\((2{,}4\\,\\mathrm{m})\\) chega a \\(\\sim 0{,}05''\\) no visível; o James Webb \\((6{,}5\\,\\mathrm{m})\\) a \\(\\sim 0{,}08''\\) em \\(2\\,\\mathrm{\\mu m}\\); o ELT do ESO, com \\(39\\,\\mathrm{m}\\), chegará a poucos milésimos de segundo de arco no infravermelho próximo.",
-      "No solo, porém, a turbulência da atmosfera borra as imagens: é o <b>seeing</b>, tipicamente \\(0{,}5''\\) a \\(1''\\) nos melhores sítios (como Paranal e Mauna Kea) e \\(2''\\) ou mais em locais comuns. Um telescópio amador de \\(20\\,\\mathrm{cm}\\) tem limite de difração de \\(\\sim 0{,}7''\\), mas quase sempre trabalha limitado pelo seeing. Para contornar isso existem a <b>óptica adaptativa</b>, que deforma um espelho centenas de vezes por segundo para corrigir a frente de onda, os telescópios espaciais e a <b>interferometria</b>, que combina antenas separadas por uma distância B e atinge \\(\\theta \\approx \\lambda /B\\): é assim que o Event Horizon Telescope, com antenas espalhadas pela Terra, resolve dezenas de microssegundos de arco."
+      "No solo, porém, a turbulência da atmosfera borra as imagens: é o <b>seeing</b>, tipicamente \\(0{,}5''\\) a \\(1''\\) nos melhores sítios (como Paranal e Mauna Kea) e \\(2''\\) ou mais em locais comuns. Um telescópio amador de \\(20\\,\\mathrm{cm}\\) tem limite de difração de \\(\\sim 0{,}7''\\), mas quase sempre trabalha limitado pelo seeing. Para contornar isso existem a <b>óptica adaptativa</b>, que deforma um espelho centenas de vezes por segundo para corrigir a frente de onda, os telescópios espaciais e a <b>interferometria</b>, que combina antenas separadas por uma distância \\(B\\) e atinge \\(\\theta \\approx \\lambda /B\\): é assim que o Event Horizon Telescope, com antenas espalhadas pela Terra, resolve dezenas de microssegundos de arco."
      ]
     },
     {
@@ -255,8 +255,8 @@
      "h": "Fotometria: sinal, ruído e magnitudes",
      "p": [
       "Fotometria é medir fluxo. Soma-se a contagem dentro de uma abertura em torno da estrela, subtrai-se o céu (medido num anel ao redor) e converte-se em magnitude instrumental \\(m = -2{,}5 \\log_{10} (\\text{contagens}/s)\\) + constante. A constante (ponto zero) é obtida observando estrelas-padrão de magnitude conhecida. Em vez de luz branca, mede-se através de <b>filtros</b> padronizados: o sistema de Johnson-Cousins (U, B, V, R, I), o do SDSS (u, g, r, i, z) e o do Gaia (G, \\(G_{\\mathrm{BP}}\\), \\(G_{\\mathrm{RP}}\\)). A diferença entre dois filtros, como \\(B - V\\), é o índice de cor, que mede a temperatura.",
-      "O limite de qualquer medida é o ruído. A chegada de fótons segue a estatística de Poisson: se você conta N, a incerteza é \\(\\sqrt{N}\\). Somando as fontes de ruído, chega-se à <b>equação do CCD</b>: \\[\\text{SNR} = N_{*} / \\sqrt{N_{*} + n_{\\mathrm{pix}}(N_{\\text{céu}} + N_{\\mathrm{dark}} + R^{2})}\\], em que R é o ruído de leitura por pixel. Para fontes brilhantes domina o próprio ruído da estrela e \\(\\text{SNR} \\approx \\sqrt{N_{*}}\\); para fontes fracas domina o céu. A incerteza em magnitude é \\(\\sigma _{m} \\approx 1{,}0857/\\text{SNR}\\). Um exemplo mostra os dois regimes. Se uma estrela fraca dá só 100 elétrons espalhados em 25 pixels, com céu de \\(50\\,e^{-}\\) por pixel e ruído de leitura de \\(5\\,e^{-}\\), o ruído total é \\(\\sqrt{100 + 25 \\times 75} = \\sqrt{1\\,975} \\approx 44\\,e^{-}\\) e a SNR cai para ~2,3. A mesma configuração que dá \\(\\text{SNR} \\approx 135\\) com 20 000 elétrons mal detecta a fonte fraca. Para objetos fracos, céu escuro e uma abertura fotométrica pequena (menos pixels somando céu) valem tanto quanto um espelho maior.",
-      "A atmosfera absorve parte da luz, mais quanto maior o caminho. A <b>massa de ar</b> \\(X \\approx \\sec z\\) (para \\(z \\lesssim 60^{\\circ}\\)) mede esse caminho em unidades do caminho vertical, e a magnitude observada é \\(m = m_{0} + kX\\), com coeficiente de extinção \\(k \\approx 0{,}1\\text{ a }0{,}3\\,\\mathrm{mag}\\) por massa de ar no visível. Observando a mesma estrela em várias alturas obtém-se k e o valor fora da atmosfera, \\(m_{0}\\)."
+      "O limite de qualquer medida é o ruído. A chegada de fótons segue a estatística de Poisson: se você conta \\(N\\), a incerteza é \\(\\sqrt{N}\\). Somando as fontes de ruído, chega-se à <b>equação do CCD</b>: \\[\\text{SNR} = N_{*} / \\sqrt{N_{*} + n_{\\mathrm{pix}}(N_{\\text{céu}} + N_{\\mathrm{dark}} + R^{2})}\\], em que \\(R\\) é o ruído de leitura por pixel. Para fontes brilhantes domina o próprio ruído da estrela e \\(\\text{SNR} \\approx \\sqrt{N_{*}}\\); para fontes fracas domina o céu. A incerteza em magnitude é \\(\\sigma _{m} \\approx 1{,}0857/\\text{SNR}\\). Um exemplo mostra os dois regimes. Se uma estrela fraca dá só 100 elétrons espalhados em 25 pixels, com céu de \\(50\\,e^{-}\\) por pixel e ruído de leitura de \\(5\\,e^{-}\\), o ruído total é \\(\\sqrt{100 + 25 \\times 75} = \\sqrt{1\\,975} \\approx 44\\,e^{-}\\) e a SNR cai para ~2,3. A mesma configuração que dá \\(\\text{SNR} \\approx 135\\) com 20 000 elétrons mal detecta a fonte fraca. Para objetos fracos, céu escuro e uma abertura fotométrica pequena (menos pixels somando céu) valem tanto quanto um espelho maior.",
+      "A atmosfera absorve parte da luz, mais quanto maior o caminho. A <b>massa de ar</b> \\(X \\approx \\sec z\\) (para \\(z \\lesssim 60^{\\circ}\\)) mede esse caminho em unidades do caminho vertical, e a magnitude observada é \\(m = m_{0} + kX\\), com coeficiente de extinção \\(k \\approx 0{,}1\\text{ a }0{,}3\\,\\mathrm{mag}\\) por massa de ar no visível. Observando a mesma estrela em várias alturas obtém-se \\(k\\) e o valor fora da atmosfera, \\(m_{0}\\)."
      ]
     },
     {
@@ -302,7 +302,7 @@
    ],
    "erros": [
     "Achar que o mais importante num telescópio é o aumento. Abertura define quanta luz e quanto detalhe; aumento sem abertura só amplia um borrão.",
-    "Usar \\(1{,}22 \\lambda /D\\) com \\(\\lambda\\) em nm e D em m sem converter. Ponha tudo no SI para obter radianos e depois multiplique por 206 265 para ter segundos de arco.",
+    "Usar \\(1{,}22 \\lambda /D\\) com \\(\\lambda\\) em nm e \\(D\\) em m sem converter. Ponha tudo no SI para obter radianos e depois multiplique por 206 265 para ter segundos de arco.",
     "Esquecer que, no regime limitado pelo ruído da fonte, a SNR cresce com a raiz do tempo: quadruplicar a exposição só dobra a SNR."
    ],
    "exercicios": [
@@ -321,7 +321,7 @@
     },
     {
      "nivel": "médio",
-     "q": "Uma estrela tem magnitude observada 10,45 a \\(X = 1{,}0\\) e 10,70 a \\(X = 2{,}0\\). Ache k e a magnitude fora da atmosfera.",
+     "q": "Uma estrela tem magnitude observada 10,45 a \\(X = 1{,}0\\) e 10,70 a \\(X = 2{,}0\\). Ache \\(k\\) e a magnitude fora da atmosfera.",
      "r": "\\(k = (10{,}70 - 10{,}45)/(2{,}0 - 1{,}0) = 0{,}25\\,\\mathrm{mag}\\) por massa de ar. \\(m_{0} = 10{,}45 - 0{,}25 \\times 1{,}0 = 10{,}20\\).",
      "gab": {
       "t": "num",
@@ -373,7 +373,7 @@
      "com": "A placa fotográfica registrava ~1–3% dos fótons e não era linear. O CCD multiplicou a eficiência dezenas de vezes."
     },
     {
-     "q": "Para estrelas brilhantes, a SNR de uma medida fotométrica cresce com o número de fótons N como:",
+     "q": "Para estrelas brilhantes, a SNR de uma medida fotométrica cresce com o número de fótons \\(N\\) como:",
      "alts": [
       "N",
       "\\(N^{2}\\)",
@@ -475,7 +475,7 @@
     {
      "h": "O que uma linha revela",
      "p": [
-      "A força de uma linha depende de quantos átomos estão no nível de partida e no estado de ionização certo. Dois fatores controlam isso. A <b>equação de Boltzmann</b> dá a população dos níveis, \\[N_{b}/N_{a} = (g_{b}/g_{a}) e^{-(E_{b}-E_{a})/kT}\\], e a <b>equação de Saha</b> dá a fração ionizada, que cresce rapidamente com T e cai com a densidade de elétrons. As linhas de Balmer exigem elétrons no nível \\(n = 2\\), a \\(10{,}2\\,\\mathrm{eV}\\) do fundamental: em estrelas frias quase nenhum átomo está excitado, e em estrelas muito quentes o hidrogênio está ionizado. O máximo ocorre perto de \\(10\\,000\\,\\mathrm{K}\\). Os números mostram a competição. A \\(5\\,800\\,\\mathrm{K}\\), a razão \\(N_{2}/N_{1}\\) é só \\(\\sim 5\\times 10^{-9}\\); a \\(10\\,000\\,\\mathrm{K}\\) sobe para \\(\\sim 3\\times 10^{-5}\\), mas a essa temperatura cerca de dois terços do hidrogênio já estão ionizados (Saha, com pressão eletrônica típica de fotosfera). O produto das duas tendências tem um pico estreito, e é ele que define as estrelas A como as de Balmer mais forte.",
+      "A força de uma linha depende de quantos átomos estão no nível de partida e no estado de ionização certo. Dois fatores controlam isso. A <b>equação de Boltzmann</b> dá a população dos níveis, \\[N_{b}/N_{a} = (g_{b}/g_{a}) e^{-(E_{b}-E_{a})/kT}\\], e a <b>equação de Saha</b> dá a fração ionizada, que cresce rapidamente com \\(T\\) e cai com a densidade de elétrons. As linhas de Balmer exigem elétrons no nível \\(n = 2\\), a \\(10{,}2\\,\\mathrm{eV}\\) do fundamental: em estrelas frias quase nenhum átomo está excitado, e em estrelas muito quentes o hidrogênio está ionizado. O máximo ocorre perto de \\(10\\,000\\,\\mathrm{K}\\). Os números mostram a competição. A \\(5\\,800\\,\\mathrm{K}\\), a razão \\(N_{2}/N_{1}\\) é só \\(\\sim 5\\times 10^{-9}\\); a \\(10\\,000\\,\\mathrm{K}\\) sobe para \\(\\sim 3\\times 10^{-5}\\), mas a essa temperatura cerca de dois terços do hidrogênio já estão ionizados (Saha, com pressão eletrônica típica de fotosfera). O produto das duas tendências tem um pico estreito, e é ele que define as estrelas A como as de Balmer mais forte.",
       "O <b>efeito Doppler</b> mede a velocidade radial: \\(\\Delta \\lambda /\\lambda _{0} = v_{r}/c\\) para \\(v \\ll c\\), com sinal positivo (desvio para o vermelho) quando a fonte se afasta. A largura das linhas conta mais coisas: rotação rápida alarga as linhas (estrelas A giram a mais de \\(100\\,\\mathrm{km/s}\\)), a pressão alarga mais nas anãs que nas gigantes (daí se tira a gravidade superficial) e campos magnéticos desdobram as linhas pelo efeito Zeeman, usado para medir campos em manchas solares e estrelas magnéticas.",
       "Quanto à composição, a conclusão errada durou décadas. Em 1925 Cecilia Payne mostrou, em sua tese, que as diferenças entre os espectros das estrelas refletem sobretudo a temperatura, e não a composição química. Ao corrigir a ionização, ela concluiu que as estrelas são feitas quase só de hidrogênio e hélio: no Sol, cerca de 74% da massa é hidrogênio, 25% hélio e apenas 1 a 2% elementos mais pesados."
      ]
@@ -484,8 +484,8 @@
      "h": "Classificação espectral de Harvard e Morgan-Keenan",
      "p": [
       "As primeiras classes (A, B, C...) ordenavam as estrelas pela força das linhas de hidrogênio. Annie Cannon e colegas de Harvard perceberam que a ordem fazia sentido por temperatura e rearranjaram as letras na sequência <b>O B A F G K M</b>, da mais quente para a mais fria, cada classe dividida em subtipos de 0 a 9 (o Sol é G2). Em resumo: O, acima de \\(30\\,000\\,\\mathrm{K}\\), com He II, azul; B, de 10 000 a \\(30\\,000\\,\\mathrm{K}\\), com He I; A, de 7 500 a \\(10\\,000\\,\\mathrm{K}\\), com Balmer no máximo; F, de 6 000 a \\(7\\,500\\,\\mathrm{K}\\); G, de 5 200 a \\(6\\,000\\,\\mathrm{K}\\), com Ca II e metais neutros; K, de 3 700 a \\(5\\,200\\,\\mathrm{K}\\); M, de 2 400 a \\(3\\,700\\,\\mathrm{K}\\), com bandas de óxido de titânio. Abaixo disso vêm L, T e Y, as anãs marrons.",
-      "Só a temperatura não basta: uma estrela M pode ser pequena e fraca ou gigantesca. A classificação de Morgan-Keenan (1943) acrescenta a <b>classe de luminosidade</b>: I (supergigantes, com Ia e Ib), II (gigantes brilhantes), III (gigantes), IV (subgigantes) e V (anãs, a sequência principal). A pressão na atmosfera alarga as linhas, e é essa largura que distingue uma gigante de uma anã de mesma T. O Sol é G2V, Sirius A é A1V e Betelgeuse é M1-2 Ia-ab.",
-      "Isso permite a <b>paralaxe espectroscópica</b>: o espectro dá o tipo MK, o tipo dá a magnitude absoluta M (pelo diagrama HR), a magnitude aparente m dá o módulo de distância e daí sai d. É útil onde a paralaxe geométrica, hoje fornecida em abundância pelo satélite Gaia, é imprecisa demais."
+      "Só a temperatura não basta: uma estrela M pode ser pequena e fraca ou gigantesca. A classificação de Morgan-Keenan (1943) acrescenta a <b>classe de luminosidade</b>: I (supergigantes, com Ia e Ib), II (gigantes brilhantes), III (gigantes), IV (subgigantes) e V (anãs, a sequência principal). A pressão na atmosfera alarga as linhas, e é essa largura que distingue uma gigante de uma anã de mesma \\(T\\). O Sol é G2V, Sirius A é A1V e Betelgeuse é M1-2 Ia-ab.",
+      "Isso permite a <b>paralaxe espectroscópica</b>: o espectro dá o tipo MK, o tipo dá a magnitude absoluta \\(M\\) (pelo diagrama HR), a magnitude aparente \\(m\\) dá o módulo de distância e daí sai \\(d\\). É útil onde a paralaxe geométrica, hoje fornecida em abundância pelo satélite Gaia, é imprecisa demais."
      ]
     },
     {
@@ -591,7 +591,7 @@
      "q": "As linhas de Balmer do hidrogênio atingem intensidade máxima em estrelas \\(A (\\approx 10\\,000\\,\\mathrm{K})\\) porque:",
      "alts": [
       "essas estrelas têm mais hidrogênio que as outras",
-      "em T menores quase nenhum átomo está excitado em \\(n = 2\\), e em T maiores o hidrogênio se ioniza",
+      "em \\(T\\) menores quase nenhum átomo está excitado em \\(n = 2\\), e em \\(T\\) maiores o hidrogênio se ioniza",
       "as linhas de Balmer só existem em estrelas A",
       "a atmosfera da Terra absorve a luz azul",
       "o hidrogênio só existe nas estrelas A"
@@ -612,7 +612,7 @@
      "com": "\\(\\Delta \\lambda /\\lambda _{0} = 0{,}5/500 = 10^{-3}\\), e \\(v = 10^{-3} \\times c \\approx 300\\,\\mathrm{km/s}\\). Como o comprimento de onda aumentou, a fonte se afasta. O erro típico é errar uma casa decimal ou o sentido."
     },
     {
-     "q": "Sirius A é classificada como A1V. O «V» indica que ela é:",
+     "q": "Sirius A é classificada como A1V. O “V” indica que ela é:",
      "alts": [
       "supergigante",
       "gigante",
@@ -621,7 +621,7 @@
       "anã branca"
      ],
      "c": 3,
-     "com": "A classe de luminosidade V é a da sequência principal (as «anãs»). Não confunda com anã branca, que é um remanescente e tem outra classificação (tipo D)."
+     "com": "A classe de luminosidade V é a da sequência principal (as “anãs”). Não confunda com anã branca, que é um remanescente e tem outra classificação (tipo D)."
     }
    ],
    "cards": [
@@ -698,9 +698,9 @@
     {
      "h": "Massas a partir da terceira lei de Kepler",
      "p": [
-      "Para duas estrelas em órbita mútua, a terceira lei de Kepler, na forma de Newton, dá a soma das massas: \\(G(M_{1} + M_{2}) = 4\\pi ^{2}a^{3}/P^{2}\\), em que a é o semieixo maior da órbita relativa. Em unidades convenientes (a em UA, P em anos, massas em \\(M_{\\odot}\\)) ela fica simplesmente \\(M_{1} + M_{2} = a^{3}/P^{2}\\). Para uma binária visual, mede-se o semieixo angular \\(\\alpha\\) (em segundos de arco) e a paralaxe \\(\\varpi\\) (também em segundos de arco); então \\(a\\,(\\mathrm{UA}) = \\alpha /\\varpi\\). A distância entra ao cubo, e por isso paralaxes precisas, como as do Gaia, são essenciais.",
-      "A razão das massas vem do centro de massa: cada estrela descreve uma elipse em torno dele, com semieixos \\(a_{1}\\) e \\(a_{2}\\) tais que \\(M_{1}a_{1} = M_{2}a_{2}\\). Logo \\(M_{1}/M_{2} = a_{2}/a_{1}\\). Em binárias espectroscópicas, as velocidades seguem a mesma regra, \\(M_{1}/M_{2} = K_{2}/K_{1}\\), em que K é a semiamplitude da curva de velocidade radial. Com soma e razão, sai cada massa.",
-      "Para binárias espectroscópicas, sem saber a inclinação i da órbita, só se obtém \\((M_{1} + M_{2}) \\operatorname{sen} ^{3}i = P(K_{1} + K_{2})^{3}/(2\\pi G)\\) (para órbitas circulares). Numa SB1 só se tem a <b>função de massa</b>, f(M) \\(= PK_{1}^{3}/(2\\pi G) = M_{2}^{3} \\operatorname{sen} ^{3}i/(M_{1} + M_{2})^{2}\\), que dá um limite inferior para a massa da companheira invisível. É a mesma conta usada para estimar a massa mínima de exoplanetas por velocidade radial e para identificar buracos negros em binárias de raios X, quando f(M) passa de \\(\\sim 3\\,M_{\\odot}\\)."
+      "Para duas estrelas em órbita mútua, a terceira lei de Kepler, na forma de Newton, dá a soma das massas: \\(G(M_{1} + M_{2}) = 4\\pi ^{2}a^{3}/P^{2}\\), em que \\(a\\) é o semieixo maior da órbita relativa. Em unidades convenientes (\\(a\\) em UA, \\(P\\) em anos, massas em \\(M_{\\odot}\\)) ela fica simplesmente \\(M_{1} + M_{2} = a^{3}/P^{2}\\). Para uma binária visual, mede-se o semieixo angular \\(\\alpha\\) (em segundos de arco) e a paralaxe \\(\\varpi\\) (também em segundos de arco); então \\(a\\,(\\mathrm{UA}) = \\alpha /\\varpi\\). A distância entra ao cubo, e por isso paralaxes precisas, como as do Gaia, são essenciais.",
+      "A razão das massas vem do centro de massa: cada estrela descreve uma elipse em torno dele, com semieixos \\(a_{1}\\) e \\(a_{2}\\) tais que \\(M_{1}a_{1} = M_{2}a_{2}\\). Logo \\(M_{1}/M_{2} = a_{2}/a_{1}\\). Em binárias espectroscópicas, as velocidades seguem a mesma regra, \\(M_{1}/M_{2} = K_{2}/K_{1}\\), em que \\(K\\) é a semiamplitude da curva de velocidade radial. Com soma e razão, sai cada massa.",
+      "Para binárias espectroscópicas, sem saber a inclinação \\(i\\) da órbita, só se obtém \\((M_{1} + M_{2}) \\operatorname{sen} ^{3}i = P(K_{1} + K_{2})^{3}/(2\\pi G)\\) (para órbitas circulares). Numa SB1 só se tem a <b>função de massa</b>, \\(f(M) = PK_{1}^{3}/(2\\pi G) = M_{2}^{3} \\operatorname{sen} ^{3}i/(M_{1} + M_{2})^{2}\\), que dá um limite inferior para a massa da companheira invisível. É a mesma conta usada para estimar a massa mínima de exoplanetas por velocidade radial e para identificar buracos negros em binárias de raios X, quando \\(f(M)\\) passa de \\(\\sim 3\\,M_{\\odot}\\)."
      ]
     },
     {
@@ -714,8 +714,8 @@
     {
      "h": "A relação massa-luminosidade",
      "p": [
-      "Juntando massas medidas em binárias com luminosidades obtidas das magnitudes e distâncias, encontra-se, para estrelas da sequência principal, uma relação empírica aproximada \\(L \\propto M^{a}\\), com a \\(\\approx 3{,}5\\) a 4 na faixa de massas próximas à solar, menor para estrelas muito leves e muito massivas. É uma das relações mais importantes da astrofísica: uma estrela de \\(10\\,M_{\\odot}\\) é milhares de vezes mais luminosa que o Sol.",
-      "Daí sai uma consequência sobre a vida das estrelas. O combustível disponível é proporcional a M, e a taxa de queima, a L. O tempo de vida na sequência principal escala como \\(t \\propto M/L \\propto M^{1-a}\\), aproximadamente \\(M^{-2{,}5}\\). Com o Sol durando ~10 bilhões de anos, uma estrela de \\(10\\,M_{\\odot}\\) dura algumas dezenas de milhões de anos, e uma anã vermelha de \\(0{,}2\\,M_{\\odot}\\) dura, pela extrapolação \\(M^{-2{,}5}\\), mais de 500 bilhões de anos; os modelos completos, em que toda a estrela é convectiva e queima quase todo o hidrogênio, chegam a trilhões de anos, muito mais que a idade atual do Universo. Um teste rápido: com a \\(\\approx 3{,}5\\), uma estrela de \\(2\\,M_{\\odot}\\) tem \\(L \\approx 2^{3{,}5} \\approx 11\\,L_{\\odot}\\) e vive \\(2/11 \\approx 0{,}18\\) do tempo do Sol, cerca de 1,8 bilhão de anos. É essa conta, invertida, que permite datar aglomerados pelo ponto em que as estrelas deixam a sequência principal.",
+      "Juntando massas medidas em binárias com luminosidades obtidas das magnitudes e distâncias, encontra-se, para estrelas da sequência principal, uma relação empírica aproximada \\(L \\propto M^{a}\\), com \\(a \\approx 3{,}5\\) a 4 na faixa de massas próximas à solar, menor para estrelas muito leves e muito massivas. É uma das relações mais importantes da astrofísica: uma estrela de \\(10\\,M_{\\odot}\\) é milhares de vezes mais luminosa que o Sol.",
+      "Daí sai uma consequência sobre a vida das estrelas. O combustível disponível é proporcional a \\(M\\), e a taxa de queima, a \\(L\\). O tempo de vida na sequência principal escala como \\(t \\propto M/L \\propto M^{1-a}\\), aproximadamente \\(M^{-2{,}5}\\). Com o Sol durando ~10 bilhões de anos, uma estrela de \\(10\\,M_{\\odot}\\) dura algumas dezenas de milhões de anos, e uma anã vermelha de \\(0{,}2\\,M_{\\odot}\\) dura, pela extrapolação \\(M^{-2{,}5}\\), mais de 500 bilhões de anos; os modelos completos, em que toda a estrela é convectiva e queima quase todo o hidrogênio, chegam a trilhões de anos, muito mais que a idade atual do Universo. Um teste rápido: com \\(a \\approx 3{,}5\\), uma estrela de \\(2\\,M_{\\odot}\\) tem \\(L \\approx 2^{3{,}5} \\approx 11\\,L_{\\odot}\\) e vive \\(2/11 \\approx 0{,}18\\) do tempo do Sol, cerca de 1,8 bilhão de anos. É essa conta, invertida, que permite datar aglomerados pelo ponto em que as estrelas deixam a sequência principal.",
       "A relação também é uma ferramenta prática: uma vez calibrada nas binárias, permite estimar a massa de estrelas isoladas da sequência principal só pela luminosidade, ou pela posição no diagrama HR. Exoplanetas herdam essa incerteza, porque a massa do planeta medida por velocidade radial depende da massa da estrela. Toda a cadeia começa no velho teste de Kepler."
      ]
     }
@@ -723,7 +723,7 @@
    "formulas": [
     {
      "f": "\\[M_{1} + M_{2} = a^{3} / P^{2}\\]",
-     "d": "massas em \\(M_{\\odot}\\), a em UA, P em anos (terceira lei de Kepler)"
+     "d": "massas em \\(M_{\\odot}\\), \\(a\\) em UA, \\(P\\) em anos (terceira lei de Kepler)"
     },
     {
      "f": "\\[a\\,(\\mathrm{UA}) = \\alpha'' / \\varpi''\\]",
@@ -745,22 +745,22 @@
    "exemplos": [
     {
      "q": "Sírius A e B: semieixo angular \\(\\alpha = 7{,}50''\\), paralaxe \\(\\varpi = 0{,}3792''\\), período \\(P = 50{,}13\\) anos. Qual a massa total?",
-     "r": "<b>1)</b> a \\(= \\alpha /\\varpi = 7{,}50/0{,}3792 = 19{,}78\\,\\mathrm{UA}\\). <b>2)</b> \\(a^{3} = 7738\\); \\(P^{2} = 2513\\). <b>3)</b> \\(M_{1} + M_{2} = 7738/2513 \\approx 3{,}08\\,M_{\\odot}\\). <b>4)</b> Medindo as órbitas em torno do centro de massa, obtém-se que Sírius A tem \\(\\approx 2{,}06\\,M_{\\odot}\\) e a anã branca Sírius B \\(\\approx 1{,}02\\,M_{\\odot}\\): uma estrela com a massa do Sol no tamanho da Terra."
+     "r": "<b>1)</b> \\(a = \\alpha /\\varpi = 7{,}50/0{,}3792 = 19{,}78\\,\\mathrm{UA}\\). <b>2)</b> \\(a^{3} = 7738\\); \\(P^{2} = 2513\\). <b>3)</b> \\(M_{1} + M_{2} = 7738/2513 \\approx 3{,}08\\,M_{\\odot}\\). <b>4)</b> Medindo as órbitas em torno do centro de massa, obtém-se que Sírius A tem \\(\\approx 2{,}06\\,M_{\\odot}\\) e a anã branca Sírius B \\(\\approx 1{,}02\\,M_{\\odot}\\): uma estrela com a massa do Sol no tamanho da Terra."
     },
     {
      "q": "Uma binária eclipsante de duas linhas tem \\(P = 10{,}0\\) dias, \\(K_{1} = 50{,}0\\,\\mathrm{km/s}\\) e \\(K_{2} = 100\\,\\mathrm{km/s}\\), órbita circular e \\(i \\approx 90^{\\circ}\\). Ache as massas e a separação.",
-     "r": "<b>1)</b> \\(P = 8{,}64\\times 10^{5}\\,\\mathrm{s}\\); \\(K_{1} + K_{2} = 1{,}50\\times 10^{5}\\,\\mathrm{m/s}\\). <b>2)</b> \\[M_{1} + M_{2} = P(K_{1} + K_{2})^{3}/(2\\pi G) = 8{,}64\\times 10^{5} \\times 3{,}375\\times 10^{15} / (2\\pi \\times 6{,}674\\times 10^{-11}) = 6{,}95\\times 10^{30}\\,\\mathrm{kg} \\approx 3{,}50\\,M_{\\odot}\\]. <b>3)</b> \\(M_{1}/M_{2} = K_{2}/K_{1} = 2\\): \\(M_{1} \\approx 2{,}33\\,M_{\\odot}\\) e \\(M_{2} \\approx 1{,}17\\,M_{\\odot}\\). <b>4)</b> a \\(= (K_{1} + K_{2})P/(2\\pi ) = 2{,}06\\times 10^{10}\\,\\mathrm{m} \\approx 29{,}6\\,R_{\\odot} \\approx 0{,}14\\,\\mathrm{UA}\\)."
+     "r": "<b>1)</b> \\(P = 8{,}64\\times 10^{5}\\,\\mathrm{s}\\); \\(K_{1} + K_{2} = 1{,}50\\times 10^{5}\\,\\mathrm{m/s}\\). <b>2)</b> \\[M_{1} + M_{2} = P(K_{1} + K_{2})^{3}/(2\\pi G) = 8{,}64\\times 10^{5} \\times 3{,}375\\times 10^{15} / (2\\pi \\times 6{,}674\\times 10^{-11}) = 6{,}95\\times 10^{30}\\,\\mathrm{kg} \\approx 3{,}50\\,M_{\\odot}\\]. <b>3)</b> \\(M_{1}/M_{2} = K_{2}/K_{1} = 2\\): \\(M_{1} \\approx 2{,}33\\,M_{\\odot}\\) e \\(M_{2} \\approx 1{,}17\\,M_{\\odot}\\). <b>4)</b> \\(a = (K_{1} + K_{2})P/(2\\pi ) = 2{,}06\\times 10^{10}\\,\\mathrm{m} \\approx 29{,}6\\,R_{\\odot} \\approx 0{,}14\\,\\mathrm{UA}\\)."
     }
    ],
    "erros": [
-    "Esquecer que \\(M_{1} + M_{2} = a^{3}/P^{2}\\) só vale com a em UA, P em anos e M em massas solares. Em SI, use \\(G(M_{1}+M_{2}) = 4\\pi ^{2}a^{3}/P^{2}\\).",
+    "Esquecer que \\(M_{1} + M_{2} = a^{3}/P^{2}\\) só vale com \\(a\\) em UA, \\(P\\) em anos e \\(M\\) em massas solares. Em SI, use \\(G(M_{1}+M_{2}) = 4\\pi ^{2}a^{3}/P^{2}\\).",
     "Inverter a razão das massas: a estrela mais massiva tem a órbita menor e a menor velocidade \\((M_{1}/M_{2} = K_{2}/K_{1})\\).",
-    "Tratar a massa de uma SB1 sem eclipse como medida. A função de massa dá só um limite inferior, porque sen i é desconhecido."
+    "Tratar a massa de uma SB1 sem eclipse como medida. A função de massa dá só um limite inferior, porque \\(\\operatorname{sen} i\\) é desconhecido."
    ],
    "exercicios": [
     {
      "nivel": "fácil",
-     "q": "Uma binária visual tem a \\(= 4\\,\\mathrm{UA}\\) e \\(P = 4\\) anos. Qual a massa total?",
+     "q": "Uma binária visual tem \\(a = 4\\,\\mathrm{UA}\\) e \\(P = 4\\) anos. Qual a massa total?",
      "r": "\\(M = a^{3}/P^{2} = 64/16 = 4\\,M_{\\odot}\\).",
      "gab": {
       "t": "num",
@@ -788,7 +788,7 @@
     {
      "nivel": "difícil",
      "q": "Na binária de raios X V404 Cygni, a estrela visível tem \\(P = 6{,}473\\) dias e \\(K_{1} = 208{,}5\\,\\mathrm{km/s}\\). Calcule a função de massa e conclua sobre a companheira invisível.",
-     "r": "\\(P = 5{,}593\\times 10^{5}\\,\\mathrm{s}\\); \\(K_{1}^{3} = (2{,}085\\times 10^{5})^{3} = 9{,}06\\times 10^{15}\\,\\mathrm{m^{3}/s^{3}}\\). \\[f = PK_{1}^{3}/(2\\pi G) = 5{,}593\\times 10^{5} \\times 9{,}06\\times 10^{15} / (2\\pi \\times 6{,}674\\times 10^{-11}) = 1{,}21\\times 10^{31}\\,\\mathrm{kg} \\approx 6{,}1\\,M_{\\odot}\\]. Como f(M) \\(= M_{2}^{3} \\operatorname{sen} ^{3}i/(M_{1}+M_{2})^{2} \\le M_{2}\\), a companheira tem no mínimo \\(6{,}1\\,M_{\\odot}\\), acima do limite máximo de uma estrela de nêutrons (~2–3 \\(M_{\\odot}\\)), e não emite luz: é um buraco negro.",
+     "r": "\\(P = 5{,}593\\times 10^{5}\\,\\mathrm{s}\\); \\(K_{1}^{3} = (2{,}085\\times 10^{5})^{3} = 9{,}06\\times 10^{15}\\,\\mathrm{m^{3}/s^{3}}\\). \\[f = PK_{1}^{3}/(2\\pi G) = 5{,}593\\times 10^{5} \\times 9{,}06\\times 10^{15} / (2\\pi \\times 6{,}674\\times 10^{-11}) = 1{,}21\\times 10^{31}\\,\\mathrm{kg} \\approx 6{,}1\\,M_{\\odot}\\]. Como \\(f(M) = M_{2}^{3} \\operatorname{sen} ^{3}i/(M_{1}+M_{2})^{2} \\le M_{2}\\), a companheira tem no mínimo \\(6{,}1\\,M_{\\odot}\\), acima do limite máximo de uma estrela de nêutrons (~2–3 \\(M_{\\odot}\\)), e não emite luz: é um buraco negro.",
      "gab": {
       "t": "num",
       "v": [
@@ -935,7 +935,7 @@
      "h": "Fusão nuclear: a fonte de energia",
      "p": [
       "Dois prótons se repelem eletricamente, e a barreira de Coulomb a \\(\\sim 1\\,\\mathrm{fm}\\) vale cerca de \\(1\\,\\mathrm{MeV}\\). Mas a energia térmica típica no centro do Sol é \\(kT \\approx 1{,}35\\,\\mathrm{keV}\\), mil vezes menor. A fusão acontece por <b>tunelamento quântico</b> dos prótons mais rápidos da cauda da distribuição de Maxwell. A taxa resultante é extremamente sensível à temperatura, e é isso que faz o termostato funcionar.",
-      "A cadeia próton-próton começa com \\(p + p \\to {}^{2}\\mathrm{H} + e^{+} + \\nu\\), uma reação mediada pela força fraca e por isso lentíssima (é por isso que o Sol dura 10 bilhões de anos), seguida de \\({}^{2}\\mathrm{H} + p \\to {}^{3}\\mathrm{He} + \\gamma\\) e \\({}^{3}\\mathrm{He} + {}^{3}\\mathrm{He} \\to {}^{4}\\mathrm{He} + 2p\\). O saldo é \\(4\\,{}^{1}\\mathrm{H} \\to {}^{4}\\mathrm{He} + 2e^{+} + 2\\nu + 26{,}7\\,\\mathrm{MeV}\\), já contando a aniquilação dos dois pósitrons com elétrons: cerca de 0,7% da massa vira energia, \\(E = \\Delta m c^{2}\\). Nessa cadeia, \\(\\varepsilon \\propto T^{4}\\). O <b>ciclo CNO</b> usa carbono, nitrogênio e oxigênio como catalisadores, é muito mais sensível a T (\\(\\varepsilon \\propto T^{16}\\) a \\(T^{20}\\)) e domina em estrelas acima de \\(\\sim 1{,}3\\,M_{\\odot}\\); no Sol responde por cerca de 1% da energia. De onde vem esse 0,7%: quatro átomos de hidrogênio somam \\(4 \\times 1{,}007825\\,\\mathrm{u} = 4{,}0313\\,\\mathrm{u}\\), e um de hélio tem \\(4{,}0026\\,\\mathrm{u}\\); a diferença, \\(0{,}0287\\,\\mathrm{u}\\), é 0,71% da massa inicial e equivale a \\(26{,}7\\,\\mathrm{MeV}\\).",
+      "A cadeia próton-próton começa com \\(p + p \\to {}^{2}\\mathrm{H} + e^{+} + \\nu\\), uma reação mediada pela força fraca e por isso lentíssima (é por isso que o Sol dura 10 bilhões de anos), seguida de \\({}^{2}\\mathrm{H} + p \\to {}^{3}\\mathrm{He} + \\gamma\\) e \\({}^{3}\\mathrm{He} + {}^{3}\\mathrm{He} \\to {}^{4}\\mathrm{He} + 2p\\). O saldo é \\(4\\,{}^{1}\\mathrm{H} \\to {}^{4}\\mathrm{He} + 2e^{+} + 2\\nu + 26{,}7\\,\\mathrm{MeV}\\), já contando a aniquilação dos dois pósitrons com elétrons: cerca de 0,7% da massa vira energia, \\(E = \\Delta m c^{2}\\). Nessa cadeia, \\(\\varepsilon \\propto T^{4}\\). O <b>ciclo CNO</b> usa carbono, nitrogênio e oxigênio como catalisadores, é muito mais sensível a \\(T\\) (\\(\\varepsilon \\propto T^{16}\\) a \\(T^{20}\\)) e domina em estrelas acima de \\(\\sim 1{,}3\\,M_{\\odot}\\); no Sol responde por cerca de 1% da energia. De onde vem esse 0,7%: quatro átomos de hidrogênio somam \\(4 \\times 1{,}007825\\,\\mathrm{u} = 4{,}0313\\,\\mathrm{u}\\), e um de hélio tem \\(4{,}0026\\,\\mathrm{u}\\); a diferença, \\(0{,}0287\\,\\mathrm{u}\\), é 0,71% da massa inicial e equivale a \\(26{,}7\\,\\mathrm{MeV}\\).",
       "Com isso dá para estimar a vida do Sol: só o núcleo, cerca de 10% da massa, chega a fundir. A energia disponível é \\(0{,}007 \\times 0{,}1 \\times M_{\\odot}c^{2} \\approx 1{,}3\\times 10^{44}\\,\\mathrm{J}\\), e dividindo pela luminosidade de \\(3{,}83\\times 10^{26}\\,\\mathrm{W}\\) obtêm-se \\(3\\times 10^{17}\\,\\mathrm{s}\\), ou cerca de 10 bilhões de anos. A conta confere com a idade da Terra e dos meteoritos, e com a evolução do Sol que vem a seguir."
      ]
     },
@@ -943,8 +943,8 @@
      "h": "Transporte de energia e relação massa-luminosidade",
      "p": [
       "A energia gerada no núcleo precisa sair. Há dois jeitos: <b>radiação</b>, quando a opacidade é baixa, e <b>convecção</b>, quando o gás é opaco e o gradiente de temperatura é muito íngreme. No Sol, o núcleo e a zona radiativa vão até \\(0{,}71\\,R_{\\odot}\\) e, acima, o gás ferve em células convectivas, a granulação que se vê na superfície. Um fóton dá um passeio aleatório de \\(\\sim 10^{5}\\) anos até emergir, enquanto o neutrino sai em 2 segundos. Estrelas de menos de \\(\\sim 0{,}35\\,M_{\\odot}\\) são inteiramente convectivas; as mais massivas que \\(\\sim 1{,}3\\,M_{\\odot}\\) têm o núcleo convectivo.",
-      "Resolvendo as equações da estrutura estelar, obtém-se a <b>relação massa-luminosidade</b> da sequência principal, \\(L \\propto M^{3{,}5}\\) (o expoente varia de ~2,3 a ~4 conforme a faixa de massa). Como o combustível é proporcional a M e o consumo a L, o tempo de vida é \\(t \\propto M/L \\propto M^{-2{,}5}\\). Uma estrela de \\(10\\,M_{\\odot}\\) queima 3 000 vezes mais rápido que o Sol e vive em torno de 30 milhões de anos. Uma anã vermelha de \\(0{,}5\\,M_{\\odot}\\) vive dezenas de bilhões de anos, mais que a idade do Universo.",
-      "Por que L cresce tão depressa com M? Uma estimativa de ordem de grandeza mostra o mecanismo. A luminosidade é a energia térmica vazando por difusão de fótons, \\(L \\propto R^{4}T^{4}/(\\kappa M)\\), em que \\(\\kappa\\) é a opacidade. Pelo virial, \\(T \\propto \\mu M/R\\). Substituindo, \\(L \\propto \\mu ^{4}M^{3}/\\kappa\\): o raio se cancela, e a luminosidade depende basicamente da massa e da composição. Com opacidade constante (espalhamento por elétrons, dominante nas estrelas massivas) sai \\(L \\propto M^{3}\\); nas estrelas de massa solar a opacidade cai com a temperatura e o expoente sobe para perto de 4. É uma dedução tosca, mas captura o essencial: a massa manda."
+      "Resolvendo as equações da estrutura estelar, obtém-se a <b>relação massa-luminosidade</b> da sequência principal, \\(L \\propto M^{3{,}5}\\) (o expoente varia de ~2,3 a ~4 conforme a faixa de massa). Como o combustível é proporcional a \\(M\\) e o consumo a \\(L\\), o tempo de vida é \\(t \\propto M/L \\propto M^{-2{,}5}\\). Uma estrela de \\(10\\,M_{\\odot}\\) queima 3 000 vezes mais rápido que o Sol e vive em torno de 30 milhões de anos. Uma anã vermelha de \\(0{,}5\\,M_{\\odot}\\) vive dezenas de bilhões de anos, mais que a idade do Universo.",
+      "Por que \\(L\\) cresce tão depressa com \\(M\\)? Uma estimativa de ordem de grandeza mostra o mecanismo. A luminosidade é a energia térmica vazando por difusão de fótons, \\(L \\propto R^{4}T^{4}/(\\kappa M)\\), em que \\(\\kappa\\) é a opacidade. Pelo virial, \\(T \\propto \\mu M/R\\). Substituindo, \\(L \\propto \\mu ^{4}M^{3}/\\kappa\\): o raio se cancela, e a luminosidade depende basicamente da massa e da composição. Com opacidade constante (espalhamento por elétrons, dominante nas estrelas massivas) sai \\(L \\propto M^{3}\\); nas estrelas de massa solar a opacidade cai com a temperatura e o expoente sobe para perto de 4. É uma dedução tosca, mas captura o essencial: a massa manda."
      ]
     }
    ],
@@ -1091,7 +1091,7 @@
     },
     {
      "f": "Qual fusão domina em estrelas acima de \\(\\sim 1{,}3\\,M_{\\odot}\\)?",
-     "v": "O ciclo CNO, muito mais sensível a T (\\(\\varepsilon \\propto T^{16}\\) a \\(T^{20}\\))."
+     "v": "O ciclo CNO, muito mais sensível a \\(T\\) (\\(\\varepsilon \\propto T^{16}\\) a \\(T^{20}\\))."
     },
     {
      "f": "Temperatura central do Sol?",
@@ -1370,7 +1370,7 @@
      "h": "Nascimento: da nuvem à sequência principal",
      "p": [
       "As estrelas nascem em nuvens moleculares frias (10 a \\(20\\,\\mathrm{K}\\)), densas o bastante para proteger as moléculas da radiação. Uma região colapsa quando sua gravidade vence a pressão do gás, o que acontece acima da massa de Jeans, \\[M_{J} \\approx (5kT / G\\mu m_{H})^{3/2} (3 / 4\\pi \\rho )^{1/2}\\]. Quanto mais frio e mais denso o gás, menor a massa de Jeans: a nuvem fragmenta em dezenas ou centenas de pedaços, e é por isso que as estrelas nascem em aglomerados. Para uma nuvem a \\(10\\,\\mathrm{K}\\) com \\(10^{10}\\) moléculas de \\(H_{2}\\) por \\(\\mathrm{m^{3}}\\) (\\(\\rho \\approx 3{,}3\\times 10^{-17}\\,\\mathrm{kg/m^{3}}\\), \\(\\mu \\approx 2\\)), a fórmula dá \\(M_{J} \\approx 7\\,M_{\\odot}\\); à medida que o colapso aumenta a densidade sem esquentar muito o gás, a massa de Jeans cai e a nuvem se quebra em pedaços cada vez menores.",
-      "A protoestrela se contrai e se aquece, irradiando a energia gravitacional liberada. O tempo dessa fase é o de Kelvin-Helmholtz, \\(t_{\\mathrm{KH}} \\approx GM^{2}/(RL)\\), cerca de \\(3\\times 10^{7}\\) anos para o Sol. Ela percorre a trilha de Hayashi no diagrama HR, quase vertical e totalmente convectiva, até a temperatura central chegar a \\(\\sim 10^{7}\\,\\mathrm{K}\\). Então a fusão do hidrogênio acende, a estrela entra em equilíbrio e chega à <b>sequência principal de idade zero</b> (ZAMS). Como \\(t_{\\mathrm{KH}}\\) cai rapidamente com a massa (L cresce muito mais depressa que \\(M^{2}/R\\)), uma protoestrela de \\(10\\,M_{\\odot}\\) passa por essa fase em algumas centenas de milhares de anos, enquanto uma de \\(0{,}5\\,M_{\\odot}\\) leva mais de 100 milhões de anos.",
+      "A protoestrela se contrai e se aquece, irradiando a energia gravitacional liberada. O tempo dessa fase é o de Kelvin-Helmholtz, \\(t_{\\mathrm{KH}} \\approx GM^{2}/(RL)\\), cerca de \\(3\\times 10^{7}\\) anos para o Sol. Ela percorre a trilha de Hayashi no diagrama HR, quase vertical e totalmente convectiva, até a temperatura central chegar a \\(\\sim 10^{7}\\,\\mathrm{K}\\). Então a fusão do hidrogênio acende, a estrela entra em equilíbrio e chega à <b>sequência principal de idade zero</b> (ZAMS). Como \\(t_{\\mathrm{KH}}\\) cai rapidamente com a massa (\\(L\\) cresce muito mais depressa que \\(M^{2}/R\\)), uma protoestrela de \\(10\\,M_{\\odot}\\) passa por essa fase em algumas centenas de milhares de anos, enquanto uma de \\(0{,}5\\,M_{\\odot}\\) leva mais de 100 milhões de anos.",
       "Existe um limite inferior: objetos com menos de \\(\\sim 0{,}08\\,M_{\\odot}\\) (cerca de 80 massas de Júpiter) nunca atingem a temperatura de fusão do hidrogênio e viram <b>anãs marrons</b>; acima de ~13 massas de Júpiter eles chegam a fundir o deutério. A função de massa inicial favorece muito as estrelas pequenas: para cada estrela de \\(10\\,M_{\\odot}\\) nascem centenas de anãs vermelhas."
      ]
     },
@@ -1386,7 +1386,7 @@
      "h": "Estrelas massivas e supernovas",
      "p": [
       "Estrelas com mais de \\(\\sim 8\\,M_{\\odot}\\) atingem temperaturas para fundir carbono \\((\\sim 6\\times 10^{8}\\,\\mathrm{K})\\), neônio, oxigênio e silício, em sequência. Cada estágio é mais curto que o anterior: numa estrela de \\(25\\,M_{\\odot}\\), hidrogênio dura ~7 milhões de anos, hélio ~0,7 milhão, carbono ~200 anos, oxigênio meses e silício cerca de um dia. O interior fica em camadas, como uma cebola. O processo termina no ferro: o \\({}^{56}\\mathrm{Fe}\\) e o \\({}^{62}\\mathrm{Ni}\\) têm a maior energia de ligação por núcleon \\((\\sim 8{,}8\\,\\mathrm{MeV})\\), então fundi-los ou fissioná-los absorve energia em vez de liberar.",
-      "Sem fonte de energia, o núcleo de ferro \\((\\sim 1{,}4\\,M_{\\odot})\\) colapsa em menos de um segundo. A fotodesintegração do ferro e a captura de elétrons por prótons, \\(e^{-} + p \\to n + \\nu\\), removem a pressão que o sustentava, e o núcleo cai de milhares de km até cerca de \\(10\\,\\mathrm{km}\\), na densidade nuclear. A energia gravitacional liberada é da ordem de \\((3/5)GM^{2}/R \\approx 3\\times 10^{46}\\,\\mathrm{J}\\), e cerca de 99% dela é levada por neutrinos. Só \\(\\sim 10^{44}\\,\\mathrm{J}\\) vão para a energia cinética do material ejetado, e \\(\\sim 10^{42}\\,\\mathrm{J}\\) viram luz. Na SN 1987A, na Grande Nuvem de Magalhães, foram detectados 24 neutrinos em ~13 segundos, a confirmação direta do modelo. Para comparar: a energia da explosão, \\(\\sim 10^{44}\\,\\mathrm{J}\\), é quase o que o Sol irradia em toda a vida \\((\\approx 1{,}2\\times 10^{44}\\,\\mathrm{J})\\), e mesmo assim é só ~1% do que os neutrinos carregam.",
+      "Sem fonte de energia, o núcleo de ferro \\((\\sim 1{,}4\\,M_{\\odot})\\) colapsa em menos de um segundo. A fotodesintegração do ferro e a captura de elétrons por prótons, \\(e^{-} + p \\to n + \\nu\\), removem a pressão que o sustentava, e o núcleo cai de milhares de km até cerca de \\(10\\,\\mathrm{km}\\), na densidade nuclear. A energia gravitacional liberada é da ordem de \\((3/5)GM^{2}/R \\approx 3\\times 10^{46}\\,\\mathrm{J}\\), e cerca de 99% dela é levada por neutrinos. Só \\(\\sim 10^{44}\\,\\mathrm{J}\\) vão para a energia cinética do material ejetado, e \\(\\sim 10^{42}\\,\\mathrm{J}\\) viram luz. Na SN 1987A, na Grande Nuvem de Magalhães, foram detectados 24 neutrinos em ~13 segundos, a confirmação direta do modelo. Para comparar: a energia da explosão, \\(\\sim 10^{44}\\,\\mathrm{J}\\), é quase o que o Sol irradia em toda a vida \\((\\approx 1{,}2\\times 10^{44}\\,\\mathrm{J})\\), e mesmo assim é menos de 1% do que os neutrinos carregam.",
       "As supernovas do tipo Ia são diferentes: uma anã branca de C-O em sistema binário ganha massa (ou se funde com uma companheira) e chega perto de \\(1{,}4\\,M_{\\odot}\\), onde a fusão do carbono dispara de forma descontrolada e destrói a estrela por completo. Como a luminosidade de pico é bem calibrada \\((M \\approx -19{,}3)\\), elas funcionam como velas padrão e foram essenciais para descobrir a expansão acelerada do Universo, assunto do curso de galáxias e cosmologia."
      ]
     },
@@ -1496,7 +1496,7 @@
       "o núcleo de hélio está em fusão contínua desde a sequência principal",
       "o hidrogênio da casca explode",
       "as camadas externas desabam sobre o núcleo",
-      "o núcleo é degenerado: a pressão não depende de T, então o aquecimento não faz o núcleo expandir e esfriar"
+      "o núcleo é degenerado: a pressão não depende de \\(T\\), então o aquecimento não faz o núcleo expandir e esfriar"
      ],
      "c": 4,
      "com": "Num gás degenerado não há termostato. Ao acender, o triplo-alfa aquece o núcleo sem expandi-lo, o que acelera a reação até que a degenerescência seja levantada."
@@ -1608,14 +1608,14 @@
      "h": "Buracos negros",
      "p": [
       "Se o remanescente passa de ~2 a \\(3\\,M_{\\odot}\\), nenhuma pressão conhecida o sustenta, e ele colapsa. A relatividade geral (solução de Schwarzschild, 1916) prevê um <b>horizonte de eventos</b> de raio \\(R_{s} = 2GM/c^{2} \\approx 2{,}95\\,\\mathrm{km} \\times (M/M_{\\odot})\\), dentro do qual nem a luz escapa. Não é uma superfície material: é a fronteira do ponto sem retorno. Pelo teorema da calvície, um buraco negro é descrito só por massa, momento angular e carga (solução de Kerr, para rotação). A última órbita circular estável fica em \\(3R_{s} = 6GM/c^{2}\\).",
-      "Longe do horizonte, o campo é o de qualquer massa M: se o Sol virasse um buraco negro de mesma massa, a órbita da Terra não mudaria. A densidade média dentro do horizonte cai com o quadrado da massa, e as forças de maré no horizonte são fatais para buracos pequenos e suaves para os supermassivos. Hawking mostrou, em 1974, que eles emitem radiação térmica de temperatura \\[T_{H} = \\hbar c^{3} / (8\\pi GMk_{B}) \\approx 6\\times 10^{-8}\\,\\mathrm{K} \\times (M_{\\odot}/M)\\], muito abaixo da radiação cósmica de fundo; hoje eles absorvem mais do que emitem. Para ter uma ideia: um buraco negro de \\(10\\,M_{\\odot}\\) tem \\(T_{H} \\approx 6\\times 10^{-9}\\,\\mathrm{K}\\), e só um buraco negro de \\(\\sim 4{,}5\\times 10^{22}\\,\\mathrm{kg}\\), menos que a massa da Lua, estaria à temperatura da radiação de fundo \\((2{,}7\\,\\mathrm{K})\\).",
+      "Longe do horizonte, o campo é o de qualquer massa \\(M\\): se o Sol virasse um buraco negro de mesma massa, a órbita da Terra não mudaria. A densidade média dentro do horizonte cai com o quadrado da massa, e as forças de maré no horizonte são fatais para buracos pequenos e suaves para os supermassivos. Hawking mostrou, em 1974, que eles emitem radiação térmica de temperatura \\[T_{H} = \\hbar c^{3} / (8\\pi GMk_{B}) \\approx 6\\times 10^{-8}\\,\\mathrm{K} \\times (M_{\\odot}/M)\\], muito abaixo da radiação cósmica de fundo; hoje eles absorvem mais do que emitem. Para ter uma ideia: um buraco negro de \\(10\\,M_{\\odot}\\) tem \\(T_{H} \\approx 6\\times 10^{-9}\\,\\mathrm{K}\\), e só um buraco negro de \\(\\sim 4{,}5\\times 10^{22}\\,\\mathrm{kg}\\), menos que a massa da Lua, estaria à temperatura da radiação de fundo \\((2{,}7\\,\\mathrm{K})\\).",
       "A matéria que cai forma um disco de acreção, e a eficiência de converter massa em energia vai de ~6% (sem rotação) a até ~42% (rotação máxima), contra 0,7% da fusão do hidrogênio: é a fonte dos quasares. Cygnus X-1 foi o primeiro candidato, a partir de raios X. Em 14 de setembro de 2015, o LIGO detectou a fusão de dois buracos negros de ~36 e \\(\\sim 29\\,M_{\\odot}\\) (GW150914), e cerca de \\(3\\,M_{\\odot}c^{2}\\) viraram ondas gravitacionais. O Event Horizon Telescope obteve a imagem da sombra de M87* \\((6{,}5\\times 10^{9}\\,M_{\\odot})\\), em 2019, e de Sagitário A* \\((4\\times 10^{6}\\,M_{\\odot})\\), em 2022."
      ]
     },
     {
      "h": "Comparando os três: compacidade",
      "p": [
-      "Uma forma de unificar os três é a <b>compacidade</b> \\(C = R_{s}/R = 2GM/(Rc^{2})\\). Para o Sol, \\(C \\approx 4\\times 10^{-6}\\); para Sirius B, \\(\\approx 5\\times 10^{-4}\\); para uma estrela de nêutrons de \\(1{,}4\\,M_{\\odot}\\) e \\(12\\,\\mathrm{km}\\), \\(\\approx 0{,}35\\); para um buraco negro, \\(C = 1\\). Quando C se aproxima de 1, a gravidade de Newton falha e a relatividade geral é obrigatória: é o caso das estrelas de nêutrons e dos buracos negros.",
+      "Uma forma de unificar os três é a <b>compacidade</b> \\(C = R_{s}/R = 2GM/(Rc^{2})\\). Para o Sol, \\(C \\approx 4\\times 10^{-6}\\); para Sirius B, \\(\\approx 5\\times 10^{-4}\\); para uma estrela de nêutrons de \\(1{,}4\\,M_{\\odot}\\) e \\(12\\,\\mathrm{km}\\), \\(\\approx 0{,}34\\); para um buraco negro, \\(C = 1\\). Quando \\(C\\) se aproxima de 1, a gravidade de Newton falha e a relatividade geral é obrigatória: é o caso das estrelas de nêutrons e dos buracos negros.",
       "O destino depende principalmente da massa inicial e de como ela é perdida em ventos: abaixo de \\(\\sim 8\\,M_{\\odot}\\) a estrela termina como anã branca; entre ~8 e \\(\\sim 20\\,M_{\\odot}\\), como estrela de nêutrons; acima disso, como buraco negro, às vezes por colapso direto sem uma supernova brilhante. Os limites dependem de rotação, de metalicidade e de binaridade e continuam sendo estudados. O caminho até cada destino passa pela massa do núcleo no fim da vida, e não pela massa total: uma estrela de \\(25\\,M_{\\odot}\\) pode perder metade da massa em ventos, e uma de \\(5\\,M_{\\odot}\\) numa binária próxima pode ganhar matéria suficiente para mudar de categoria. Por isso as previsões são estatísticas, calibradas pelas massas medidas de anãs brancas, pulsares e buracos negros em binárias."
      ]
     }
@@ -1653,9 +1653,9 @@
     }
    ],
    "erros": [
-    "Dizer que buracos negros «sugam» tudo. Longe do horizonte, a atração é a de qualquer massa igual: se o Sol virasse um buraco negro, a órbita da Terra não mudaria.",
+    "Dizer que buracos negros “sugam” tudo. Longe do horizonte, a atração é a de qualquer massa igual: se o Sol virasse um buraco negro, a órbita da Terra não mudaria.",
     "Confundir o raio de Schwarzschild com o tamanho do objeto. \\(R_{s}\\) é o raio do horizonte de eventos; a matéria está concentrada na singularidade.",
-    "Tratar pressão de degenerescência como pressão térmica. Ela vem de Pauli e independe de T, e por isso a anã branca não encolhe mais ao esfriar e fica estável sem fonte de energia."
+    "Tratar pressão de degenerescência como pressão térmica. Ela vem de Pauli e independe de \\(T\\), e por isso a anã branca não encolhe mais ao esfriar e fica estável sem fonte de energia."
    ],
    "exercicios": [
     {
@@ -1686,8 +1686,8 @@
     },
     {
      "nivel": "difícil",
-     "q": "Calcule a velocidade de escape da superfície de Sirius B (\\(M = 2{,}03\\times 10^{30}\\,\\mathrm{kg}\\), \\(R = 5{,}85\\times 10^{6}\\,\\mathrm{m}\\)) e compare com c.",
-     "r": "\\[v = \\sqrt{2GM/R} = \\sqrt{2 \\times 6{,}674\\times 10^{-11} \\times 2{,}03\\times 10^{30} / 5{,}85\\times 10^{6}} = \\sqrt{4{,}63\\times 10^{13}} \\approx 6{,}8\\times 10^{6}\\,\\mathrm{m/s} \\approx 6\\,800\\,\\mathrm{km/s}\\], ou cerca de 2,3% de c. Como \\(v/c\\) é pequeno, a gravidade newtoniana ainda dá uma boa aproximação, e o desvio para o vermelho é pequeno, \\(z \\approx 2{,}6\\times 10^{-4}\\).",
+     "q": "Calcule a velocidade de escape da superfície de Sirius B (\\(M = 2{,}03\\times 10^{30}\\,\\mathrm{kg}\\), \\(R = 5{,}85\\times 10^{6}\\,\\mathrm{m}\\)) e compare com \\(c\\).",
+     "r": "\\[v = \\sqrt{2GM/R} = \\sqrt{2 \\times 6{,}674\\times 10^{-11} \\times 2{,}03\\times 10^{30} / 5{,}85\\times 10^{6}} = \\sqrt{4{,}63\\times 10^{13}} \\approx 6{,}8\\times 10^{6}\\,\\mathrm{m/s} \\approx 6\\,800\\,\\mathrm{km/s}\\], ou cerca de 2,3% de \\(c\\). Como \\(v/c\\) é pequeno, a gravidade newtoniana ainda dá uma boa aproximação, e o desvio para o vermelho é pequeno, \\(z \\approx 2{,}6\\times 10^{-4}\\).",
      "gab": {
       "t": "num",
       "v": [
@@ -1724,7 +1724,7 @@
      "com": "O campo gravitacional fora do horizonte depende só da massa total. A Terra, a \\(1\\,\\mathrm{UA}\\), está muito longe de \\(R_{s} \\approx 3\\,\\mathrm{km}\\), e nada muda na órbita (a luz deixaria de chegar, o que é outra história)."
     },
     {
-     "q": "O núcleo de uma estrela, ao reduzir seu raio por um fator 1 000 conservando o momento angular (esfera rígida), passa a girar mais rápido por um fator de:",
+     "q": "O núcleo de uma estrela, ao reduzir seu raio por um fator 1 000 conservando o momento angular (esfera uniforme), passa a girar mais rápido por um fator de:",
      "alts": [
       "\\(10^{3}\\)",
       "\\(10^{4}\\)",

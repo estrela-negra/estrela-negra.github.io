@@ -1062,7 +1062,7 @@
         return '<div class="j-niv' + (ok ? " j-ganho" : "") + (r.lv === lv ? " j-atual" : "") + '"><span>Nv. ' + r.lv + '</span><div class="j-rec j-rec13 r' + (r.lv >= 10 ? 5 : r.lv >= 5 ? 4 : 3) + '"><img class="j-rimg" src="' + ITM + (RIMG[r.t] || "r-titulo") + '.webp" alt="" loading="lazy">' + '' + (ok ? '<em class="j-ok">✓</em>' : '<em class="j-cad"></em>') + "</div><b>" + esc(r.t) + "</b><small>" + esc(r.s) + "</small></div>";
       }).join("") + "</div></section>";
   }
-  function montaPlano() { espera(function () { var m = document.getElementById("pt"); return m && m.children.length ? m : null; }, function (m) { if (!document.querySelector(".j-passe")) m.insertAdjacentHTML("afterbegin", passe()); }); }
+  function montaPlano() { espera(function () { var m = document.getElementById("pt"); return m && m.querySelector(".pt-topo") ? m : null; }, function (m) { if (!document.querySelector(".j-passe")) m.querySelector(".pt-topo").insertAdjacentHTML("afterend", passe()); }); }
 
   // ---------- menus da aula: o menu de navegação e o painel de progresso recolhem para as laterais (abas clicáveis)
   function menusAula() {

@@ -10,17 +10,17 @@
     {
      "h": "De onde vêm os erros",
      "p": [
-      "Um cálculo numérico acumula três tipos de erro. O <b>erro de modelagem</b> vem de simplificar o problema físico (desprezar o arrasto, supor material homogêneo). O <b>erro de truncamento</b> vem de trocar um processo infinito por um finito: cortar uma série de Taylor, trocar uma derivada por uma diferença, parar uma iteração depois de k passos. O <b>erro de arredondamento</b> vem de guardar números reais com uma quantidade finita de dígitos.",
-      "Para medir o tamanho do estrago, use o <b>erro absoluto</b> \\(E_{a} = |x - \\bar{x}|\\), em que x é o valor exato e \\(\\bar{x}\\) a aproximação, e o <b>erro relativo</b> \\(E_{r} = |x - \\bar{x}| / |x|\\). O relativo é o que importa na prática: errar 1 m na distância da Terra à Lua é excelente, errar 1 m no comprimento de uma peça de 2 m é um desastre. Um erro relativo da ordem de \\(10^{-p}\\) significa, grosso modo, p dígitos significativos corretos.",
-      "Os dois erros numéricos puxam em sentidos opostos. Diminuir o passo h de uma fórmula reduz o truncamento, mas faz você subtrair números cada vez mais próximos, e aí o arredondamento cresce. Boa parte do Cálculo Numérico é achar o ponto de equilíbrio entre os dois.",
-      "Há um terceiro conceito que ajuda a separar culpas: o <b>condicionamento</b> do problema. Para avaliar f em x, o número de condição relativo é \\(\\kappa_f(x)=|x\\,f'(x)/f(x)|\\): quanto um erro relativo em x é amplificado no resultado. Para \\(f(x)=x-1\\) com \\(x=1{,}000001\\), \\(\\kappa_f=x/(x-1)\\approx 10^6\\): um erro de \\(10^{-16}\\) nos dados vira \\(10^{-10}\\) na resposta, e nenhum algoritmo resolve isso. Já um algoritmo <b>instável</b> estraga um problema bem condicionado, como as fórmulas ingênuas da seção seguinte. Diagnosticar qual dos dois está acontecendo é o primeiro passo de qualquer depuração numérica."
+      "Um cálculo numérico acumula três tipos de erro. O <b>erro de modelagem</b> vem de simplificar o problema físico (desprezar o arrasto, supor material homogêneo). O <b>erro de truncamento</b> vem de trocar um processo infinito por um finito: cortar uma série de Taylor, trocar uma derivada por uma diferença, parar uma iteração depois de \\(k\\) passos. O <b>erro de arredondamento</b> vem de guardar números reais com uma quantidade finita de dígitos.",
+      "Para medir o tamanho do estrago, use o <b>erro absoluto</b> \\(E_{a} = |x - \\bar{x}|\\), em que \\(x\\) é o valor exato e \\(\\bar{x}\\) a aproximação, e o <b>erro relativo</b> \\(E_{r} = |x - \\bar{x}| / |x|\\). O relativo é o que importa na prática: errar 1 m na distância da Terra à Lua é excelente, errar 1 m no comprimento de uma peça de 2 m é um desastre. Um erro relativo da ordem de \\(10^{-p}\\) significa, grosso modo, \\(p\\) dígitos significativos corretos.",
+      "Os dois erros numéricos puxam em sentidos opostos. Diminuir o passo \\(h\\) de uma fórmula reduz o truncamento, mas faz você subtrair números cada vez mais próximos, e aí o arredondamento cresce. Boa parte do Cálculo Numérico é achar o ponto de equilíbrio entre os dois.",
+      "Há um terceiro conceito que ajuda a separar culpas: o <b>condicionamento</b> do problema. Para avaliar \\(f\\) em \\(x\\), o número de condição relativo é \\(\\kappa_f(x)=|x\\,f'(x)/f(x)|\\): quanto um erro relativo em \\(x\\) é amplificado no resultado. Para \\(f(x)=x-1\\) com \\(x=1{,}000001\\), \\(\\kappa_f=x/(x-1)\\approx 10^6\\): um erro de \\(10^{-16}\\) nos dados vira \\(10^{-10}\\) na resposta, e nenhum algoritmo resolve isso. Já um algoritmo <b>instável</b> estraga um problema bem condicionado, como as fórmulas ingênuas da seção seguinte. Diagnosticar qual dos dois está acontecendo é o primeiro passo de qualquer depuração numérica."
      ]
     },
     {
      "h": "O padrão IEEE 754",
      "p": [
       "Quase todo processador moderno segue o padrão IEEE 754. Em <b>precisão dupla</b> (o float do Python, o double do C), um número ocupa 64 bits: 1 de sinal, 11 de expoente e 52 de fração, e vale \\(x = (-1)^{s} \\cdot(1,f)_{2} \\cdot2^{e - 1023}\\). O 1 antes da vírgula fica implícito, então a mantissa tem na prática 53 bits, o que dá cerca de 15 a 16 dígitos decimais. O maior número representável é \\(\\approx1{,}80 \\times10^{308}\\) e o menor normalizado é \\(\\approx2{,}23 \\times10^{-308}\\); passar disso gera overflow (inf) ou underflow.",
-      "A grandeza-chave é o <b>épsilon da máquina</b>, a distância entre 1 e o próximo número representável: \\(\\varepsilon = 2^{-52} \\approx2{,}22 \\times10^{-16}\\). Arredondando para o mais próximo, todo real x dentro da faixa vira \\(\\operatorname{fl} (x) = x(1 + \\delta )\\) com \\(|\\delta | \\le u = \\varepsilon /2 \\approx1{,}11 \\times10^{-16}\\). Em precisão simples (32 bits, 24 bits de mantissa) o épsilon é \\(2^{-23} \\approx1{,}19 \\times10^{-7}\\), só uns 7 dígitos.",
+      "A grandeza-chave é o <b>épsilon da máquina</b>, a distância entre 1 e o próximo número representável: \\(\\varepsilon = 2^{-52} \\approx2{,}22 \\times10^{-16}\\). Arredondando para o mais próximo, todo real \\(x\\) dentro da faixa vira \\(\\operatorname{fl} (x) = x(1 + \\delta )\\) com \\(|\\delta | \\le u = \\varepsilon /2 \\approx1{,}11 \\times10^{-16}\\). Em precisão simples (32 bits, 24 bits de mantissa) o épsilon é \\(2^{-23} \\approx1{,}19 \\times10^{-7}\\), só uns 7 dígitos.",
       "Números que parecem simples em decimal podem não ter representação exata em binário. O 0,1 é uma dízima periódica em base 2 \\((0{,}000110011\\ldots_{2})\\) e é guardado como 0,1000000000000000055511151231257827…. Por isso, em Python, <code>0.1 + 0.2 == 0.3</code> dá False (a soma vale 0,30000000000000004), e somar 0,1 dez vezes dá 0,9999999999999999. Moral: nunca compare floats com \\(==\\); compare com uma tolerância, \\(|a - b| \\le\\text{ tol } \\cdot\\max (|a|, |b|)\\).",
       "Abaixo de \\(2{,}23\\times 10^{-308}\\) o padrão ainda tem os números <b>subnormais</b>, que perdem bits de mantissa mas evitam saltar direto para zero (o chamado underflow gradual). E o arredondamento padrão é \"para o mais próximo, empate para o par\", que não tem viés sistemático em contas longas. Os outros modos (para cima, para baixo, para zero) existem para a aritmética intervalar, que calcula ao mesmo tempo uma cota inferior e uma superior do resultado."
      ]
@@ -28,20 +28,20 @@
     {
      "h": "Cancelamento catastrófico",
      "p": [
-      "Cada operação isolada em ponto flutuante tem erro relativo de no máximo u. O perigo está na subtração de dois números quase iguais: os dígitos iniciais, que concordam, se cancelam, e sobram só os dígitos finais, justamente os contaminados pelo arredondamento. O erro relativo do resultado pode ser bilhões de vezes maior que u. Isso é o <b>cancelamento catastrófico</b>.",
-      "Veja a função \\(g(x) = (1 - \\cos x)/x^{2}\\), que tende a 1/2 quando \\(x \\to0\\). Para x pequeno, cos x é quase 1 e a subtração destrói a informação. A fórmula equivalente \\(g(x) = 2 \\operatorname{sen} ^{2}(x/2)/x^{2}\\) não subtrai nada e funciona até o fim. A tabela compara as duas em precisão dupla:",
-      "<table><tr><th>x</th><th>\\((1 - \\cos x)/x^{2}\\)</th><th>\\(2 \\operatorname{sen} ^{2}(x/2)/x^{2}\\)</th></tr><tr><td>\\(10^{-1}\\)</td><td>0,4995834722</td><td>0,4995834722</td></tr><tr><td>\\(10^{-2}\\)</td><td>0,4999958333</td><td>0,4999958333</td></tr><tr><td>\\(10^{-4}\\)</td><td>0,4999999970</td><td>0,4999999996</td></tr><tr><td>\\(10^{-6}\\)</td><td>0,5000444503</td><td>0,5000000000</td></tr><tr><td>\\(10^{-8}\\)</td><td>0 (!)</td><td>0,5000000000</td></tr></table>",
-      "Em \\(x = 10^{-8}\\), cos x arredonda para exatamente 1,0 e a fórmula ingênua devolve zero: 100% de erro. O código abaixo reproduz o efeito. O mesmo vale para a fórmula de Bhaskara: em \\(x^{2} - 10^{8}x + 1 = 0\\), calcular a raiz pequena como \\((|b| - \\sqrt{b^{2} - 4ac})/(2a)\\) dá \\(7{,}45 \\times10^{-9}\\), quando o certo é \\(\\approx1{,}0 \\times10^{-8}\\). A saída é calcular a raiz grande \\(x_{1}\\) e obter a pequena por \\(x_{2} = c/(a\\cdot x_{1})\\), sem subtração.",
+      "Cada operação isolada em ponto flutuante tem erro relativo de no máximo \\(u\\). O perigo está na subtração de dois números quase iguais: os dígitos iniciais, que concordam, se cancelam, e sobram só os dígitos finais, justamente os contaminados pelo arredondamento. O erro relativo do resultado pode ser bilhões de vezes maior que \\(u\\). Isso é o <b>cancelamento catastrófico</b>.",
+      "Veja a função \\(g(x) = (1 - \\cos x)/x^{2}\\), que tende a 1/2 quando \\(x \\to0\\). Para \\(x\\) pequeno, \\(\\cos x\\) é quase 1 e a subtração destrói a informação. A fórmula equivalente \\(g(x) = 2 \\operatorname{sen} ^{2}(x/2)/x^{2}\\) não subtrai nada e funciona até o fim. A tabela compara as duas em precisão dupla:",
+      "<table><tr><th>\\(x\\)</th><th>\\((1 - \\cos x)/x^{2}\\)</th><th>\\(2 \\operatorname{sen} ^{2}(x/2)/x^{2}\\)</th></tr><tr><td>\\(10^{-1}\\)</td><td>0,4995834722</td><td>0,4995834722</td></tr><tr><td>\\(10^{-2}\\)</td><td>0,4999958333</td><td>0,4999958333</td></tr><tr><td>\\(10^{-4}\\)</td><td>0,4999999970</td><td>0,4999999996</td></tr><tr><td>\\(10^{-6}\\)</td><td>0,5000444503</td><td>0,5000000000</td></tr><tr><td>\\(10^{-8}\\)</td><td>0 (errado)</td><td>0,5000000000</td></tr></table>",
+      "Em \\(x = 10^{-8}\\), \\(\\cos x\\) arredonda para exatamente 1,0 e a fórmula ingênua devolve zero: 100% de erro. O código abaixo reproduz o efeito. O mesmo vale para a fórmula de Bhaskara: em \\(x^{2} - 10^{8}x + 1 = 0\\), calcular a raiz pequena como \\((|b| - \\sqrt{b^{2} - 4ac})/(2a)\\) dá \\(7{,}45 \\times10^{-9}\\), quando o certo é \\(\\approx1{,}0 \\times10^{-8}\\). A saída é calcular a raiz grande \\(x_{1}\\) e obter a pequena por \\(x_{2} = c/(a\\cdot x_{1})\\), sem subtração.",
       "<code>import math<br>x = 1e-8<br>ingenua = (1 - math.cos(x)) / x**2     # 0.0  (cancelamento)<br>estavel = 2 * math.sin(x/2)**2 / x**2  # 0.5<br>print(ingenua, estavel)<br>print(0.1 + 0.2 == 0.3)                # False<br>print(abs((0.1 + 0.2) - 0.3) &lt; 1e-12)  # True: compare com tolerância</code>"
      ]
     },
     {
      "h": "Truncamento contra arredondamento, e por que isso importa",
      "p": [
-      "A derivada por diferença progressiva \\(f'(x) \\approx[f(x + h) - f(x)]/h\\) tem erro de truncamento \\(\\approx(h/2)|f''|\\), que cai com h. Mas o numerador é uma subtração de números quase iguais, com erro de arredondamento \\(\\approx2u|f|/h\\), que cresce quando h diminui. Somando os dois, o erro total é mínimo perto de \\(h \\approx\\sqrt{\\varepsilon} \\approx10^{-8}\\). Para \\(f = \\operatorname{sen} x\\) em \\(x = 1\\) (derivada exata \\(\\cos 1 = 0{,}5403023059\\)):",
-      "<table><tr><th>h</th><th>aproximação</th><th>erro</th></tr><tr><td>\\(10^{-1}\\)</td><td>0,4973637525</td><td>\\(4{,}3 \\times10^{-2}\\)</td></tr><tr><td>\\(10^{-2}\\)</td><td>0,5360859810</td><td>\\(4{,}2 \\times10^{-3}\\)</td></tr><tr><td>\\(10^{-4}\\)</td><td>0,5402602314</td><td>\\(4{,}2 \\times10^{-5}\\)</td></tr><tr><td>\\(10^{-6}\\)</td><td>0,5403018851</td><td>\\(4{,}2 \\times10^{-7}\\)</td></tr><tr><td>\\(10^{-8}\\)</td><td>0,5403022918</td><td>\\(1{,}4 \\times10^{-8}\\)</td></tr><tr><td>\\(10^{-10}\\)</td><td>0,5403022474</td><td>\\(5{,}8 \\times10^{-8}\\)</td></tr><tr><td>\\(10^{-12}\\)</td><td>0,5403455461</td><td>\\(4{,}3 \\times10^{-5}\\)</td></tr></table>",
-      "Até \\(h = 10^{-8}\\) o erro cai 10 vezes a cada década de h (truncamento de ordem 1). Depois sobe: com \\(h = 10^{-12}\\) o erro é igual ao de \\(h = 10^{-4}\\). Diminuir o passo além do ponto ótimo piora a resposta.",
-      "Esses detalhes já custaram caro em engenharia. Na Guerra do Golfo, em 1991, uma bateria de mísseis Patriot contava o tempo em décimos de segundo num registrador de 24 bits; como 0,1 não é exato em binário, cada tique perdia cerca de \\(10^{-7} s\\), e depois de 100 horas ligada o relógio estava atrasado \\(\\approx0{,}34 s\\), o suficiente para o radar procurar o alvo no lugar errado. Em 1996, o foguete Ariane 5 se destruiu 37 s após o lançamento porque um valor em ponto flutuante de 64 bits foi convertido para um inteiro de 16 bits que não o comportava. Saber de onde vem o erro é parte do projeto.",
+      "A derivada por diferença progressiva \\(f'(x) \\approx[f(x + h) - f(x)]/h\\) tem erro de truncamento \\(\\approx(h/2)|f''|\\), que cai com \\(h\\). Mas o numerador é uma subtração de números quase iguais, com erro de arredondamento \\(\\approx2u|f|/h\\), que cresce quando \\(h\\) diminui. Somando os dois, o erro total é mínimo perto de \\(h \\approx\\sqrt{\\varepsilon} \\approx10^{-8}\\). Para \\(f = \\operatorname{sen} x\\) em \\(x = 1\\) (derivada exata \\(\\cos 1 = 0{,}5403023059\\)):",
+      "<table><tr><th>\\(h\\)</th><th>aproximação</th><th>erro</th></tr><tr><td>\\(10^{-1}\\)</td><td>0,4973637525</td><td>\\(4{,}3 \\times10^{-2}\\)</td></tr><tr><td>\\(10^{-2}\\)</td><td>0,5360859810</td><td>\\(4{,}2 \\times10^{-3}\\)</td></tr><tr><td>\\(10^{-4}\\)</td><td>0,5402602314</td><td>\\(4{,}2 \\times10^{-5}\\)</td></tr><tr><td>\\(10^{-6}\\)</td><td>0,5403018851</td><td>\\(4{,}2 \\times10^{-7}\\)</td></tr><tr><td>\\(10^{-8}\\)</td><td>0,5403022918</td><td>\\(1{,}4 \\times10^{-8}\\)</td></tr><tr><td>\\(10^{-10}\\)</td><td>0,5403022474</td><td>\\(5{,}8 \\times10^{-8}\\)</td></tr><tr><td>\\(10^{-12}\\)</td><td>0,5403455461</td><td>\\(4{,}3 \\times10^{-5}\\)</td></tr></table>",
+      "Até \\(h = 10^{-8}\\) o erro cai 10 vezes a cada década de \\(h\\) (truncamento de ordem 1). Depois sobe: com \\(h = 10^{-12}\\) o erro é igual ao de \\(h = 10^{-4}\\). Diminuir o passo além do ponto ótimo piora a resposta.",
+      "Esses detalhes já custaram caro em engenharia. Na Guerra do Golfo, em 1991, uma bateria de mísseis Patriot contava o tempo em décimos de segundo num registrador de 24 bits; como 0,1 não é exato em binário, cada tique perdia cerca de \\(10^{-7}\\,\\mathrm{s}\\), e depois de 100 horas ligada o relógio estava atrasado \\(\\approx0{,}34\\,\\mathrm{s}\\), o suficiente para o radar procurar o alvo no lugar errado. Em 1996, o foguete Ariane 5 se destruiu 37 s após o lançamento porque um valor em ponto flutuante de 64 bits foi convertido para um inteiro de 16 bits que não o comportava. Saber de onde vem o erro é parte do projeto.",
       "O acúmulo de arredondamentos em somas longas tem remédio barato. Somar 0,1 dez milhões de vezes em precisão dupla dá 999 999,9998389754, um erro de \\(1{,}6\\times 10^{-4}\\), porque cada parcela pequena é somada a um acumulador grande e perde os bits finais. A <b>soma compensada de Kahan</b> guarda numa segunda variável o pedaço que se perdeu em cada adição e o devolve na seguinte; com ela o resultado é 1 000 000,0 até o último dígito, ao custo de quatro operações por parcela. Somar do menor para o maior, ou em pares (como faz <code>numpy.sum</code>), também reduz o erro, de \\(O(nu)\\) para \\(O(u\\log n)\\)."
      ]
     }
@@ -61,7 +61,7 @@
     },
     {
      "f": "\\[\\operatorname{fl} (x) = x(1 + \\delta ),\\quad |\\delta | \\le u = \\varepsilon /2\\]",
-     "d": "modelo de arredondamento: erro relativo de no máximo u por operação"
+     "d": "modelo de arredondamento: erro relativo de no máximo \\(u\\) por operação"
     },
     {
      "f": "\\[h_{\\text{ótimo}} \\approx\\sqrt{\\varepsilon} \\approx10^{-8}\\]",
@@ -71,23 +71,23 @@
    "exemplos": [
     {
      "q": "A raiz pequena de \\(x^{2} - 10^{8}x + 1 = 0\\) calculada por Bhaskara em precisão dupla sai \\(7{,}450580596923828 \\times10^{-9}\\). Qual o erro relativo, e como corrigir?",
-     "r": "As raízes são \\(x = (10^{8} \\pm\\sqrt{10^{16} - 4})/2\\). A grande é \\(x_{1} \\approx10^{8}\\). Pelo produto das raízes, \\(x_{1}x_{2} = c/a = 1\\), então \\(x_{2} = 1/x_{1} \\approx1{,}0 \\times10^{-8}\\) (o valor exato é \\(1{,}0000000000000001 \\times10^{-8}\\)). Erro relativo da conta ingênua: \\(|1{,}0 - 0{,}745|/1{,}0 \\approx0{,}25\\), ou seja 25%, sem nenhum dígito confiável além do primeiro. O culpado é \\(|b| - \\sqrt{b^{2} - 4ac}\\): os dois termos valem \\(\\approx10^{8}\\) e diferem só no 17º dígito. Correção: calcule \\(x_{1} = (|b| + \\sqrt{b^{2} - 4ac})/(2a)\\) (soma de positivos, sem cancelamento) e \\(x_{2} = c/(a\\,x_{1}) = 1{,}0 \\times10^{-8}\\), com erro relativo da ordem de \\(10^{-16}\\)."
+     "r": "As raízes são \\(x = (10^{8} \\pm\\sqrt{10^{16} - 4})/2\\). A grande é \\(x_{1} \\approx10^{8}\\). Pelo produto das raízes, \\(x_{1}x_{2} = c/a = 1\\), então \\(x_{2} = 1/x_{1} \\approx1{,}0 \\times10^{-8}\\) (o valor exato é \\(1{,}0000000000000001 \\times10^{-8}\\)). Erro relativo da conta ingênua: \\(|1{,}0 - 0{,}745|/1{,}0 \\approx0{,}25\\), ou seja 25%, sem nenhum dígito confiável. O culpado é \\(|b| - \\sqrt{b^{2} - 4ac}\\): os dois termos valem \\(\\approx10^{8}\\) e diferem só no 17º dígito. Correção: calcule \\(x_{1} = (|b| + \\sqrt{b^{2} - 4ac})/(2a)\\) (soma de positivos, sem cancelamento) e \\(x_{2} = c/(a\\,x_{1}) = 1{,}0 \\times10^{-8}\\), com erro relativo da ordem de \\(10^{-16}\\)."
     },
     {
      "q": "Quantos dígitos decimais significativos tem a precisão simples (24 bits de mantissa)? E a dupla?",
-     "r": "Com p bits de mantissa, o épsilon é \\(2^{1-p}\\). Simples: \\(2^{-23} \\approx1{,}19 \\times10^{-7}\\), o que dá \\(-\\log _{10}(1{,}19 \\times10^{-7}) \\approx6{,}9\\), ou seja, uns 7 dígitos. Dupla: \\(2^{-52} \\approx2{,}22 \\times10^{-16}\\), uns 15,7 dígitos, ou seja, 15 a 16. Um jeito rápido de lembrar: cada bit vale \\(\\log _{10}2 \\approx0{,}301\\) dígito, e \\(53 \\times0{,}301 \\approx16\\)."
+     "r": "Com \\(p\\) bits de mantissa, o épsilon é \\(2^{1-p}\\). Simples: \\(2^{-23} \\approx1{,}19 \\times10^{-7}\\), o que dá \\(-\\log _{10}(1{,}19 \\times10^{-7}) \\approx6{,}9\\), ou seja, uns 7 dígitos. Dupla: \\(2^{-52} \\approx2{,}22 \\times10^{-16}\\), uns 15,7 dígitos, ou seja, 15 a 16. Um jeito rápido de lembrar: cada bit vale \\(\\log _{10}2 \\approx0{,}301\\) dígito, e \\(53 \\times0{,}301 \\approx16\\)."
     }
    ],
    "erros": [
     "Comparar floats com <code>==</code> (por exemplo, <code>while x != 1.0</code> num laço que soma 0,1). Use uma tolerância relativa ou controle o laço por um contador inteiro.",
-    "Achar que diminuir o passo h sempre melhora a aproximação. Abaixo de \\(\\approx\\sqrt{\\varepsilon}\\) o arredondamento domina e o erro volta a crescer.",
-    "Subtrair números quase iguais sem perceber (Bhaskara com \\(b^{2} \\gg 4ac\\), \\(1 - \\cos x\\) com x pequeno, variância por \\(E[x^{2}] - E[x]^{2}\\)). Reescreva a fórmula para eliminar a subtração."
+    "Achar que diminuir o passo \\(h\\) sempre melhora a aproximação. Abaixo de \\(\\approx\\sqrt{\\varepsilon}\\) o arredondamento domina e o erro volta a crescer.",
+    "Subtrair números quase iguais sem perceber (Bhaskara com \\(b^{2} \\gg 4ac\\), \\(1 - \\cos x\\) com \\(x\\) pequeno, variância por \\(E[x^{2}] - E[x]^{2}\\)). Reescreva a fórmula para eliminar a subtração."
    ],
    "exercicios": [
     {
      "nivel": "fácil",
      "q": "Uma medida dá \\(\\bar{x} = 3{,}14\\) para \\(x = \\pi\\). Calcule os erros absoluto e relativo.",
-     "r": "\\(E_{a} = |3{,}14159265 - 3{,}14| \\approx1{,}59 \\times10^{-3}\\). \\[E_{r} = 1{,}59 \\times10^{-3}/3{,}14159 \\approx5{,}07 \\times10^{-4}\\], ou seja, \\(\\approx0{,}05\\)%: três dígitos significativos corretos.",
+     "r": "\\(E_{a} = |3{,}14159265 - 3{,}14| \\approx1{,}59 \\times10^{-3}\\). \\[E_{r} = 1{,}59 \\times10^{-3}/3{,}14159 \\approx5{,}07 \\times10^{-4},\\] ou seja, \\(\\approx0{,}05\\)%: três dígitos significativos corretos.",
      "gab": {
       "t": "num",
       "v": [
@@ -100,8 +100,8 @@
     },
     {
      "nivel": "médio",
-     "q": "Reescreva \\(\\sqrt{x + 1} - \\sqrt{x}\\) para evitar cancelamento quando x é grande e calcule o valor para \\(x = 10^{8}\\).",
-     "r": "Multiplique e divida pelo conjugado: \\(\\sqrt{x+1} - \\sqrt{x} = 1/(\\sqrt{x+1} + \\sqrt{x})\\). Para \\(x = 10^{8}\\): \\(\\sqrt{x} = 10^{4}\\), \\(\\sqrt{x+1} \\approx10^{4} + 5 \\times10^{-5}\\), e o resultado é \\[1/(2{,}0000000025 \\times10^{4}) \\approx4{,}99999999875 \\times10^{-5}\\]. A forma original subtrai dois números de \\(10^{4}\\) que concordam em 9 dígitos e perde esses dígitos.",
+     "q": "Reescreva \\(\\sqrt{x + 1} - \\sqrt{x}\\) para evitar cancelamento quando \\(x\\) é grande e calcule o valor para \\(x = 10^{8}\\).",
+     "r": "Multiplique e divida pelo conjugado: \\(\\sqrt{x+1} - \\sqrt{x} = 1/(\\sqrt{x+1} + \\sqrt{x})\\). Para \\(x = 10^{8}\\): \\(\\sqrt{x} = 10^{4}\\), \\(\\sqrt{x+1} \\approx10^{4} + 5 \\times10^{-5}\\), e o resultado é \\[1/(2{,}0000000025 \\times10^{4}) \\approx4{,}99999999875 \\times10^{-5}.\\] A forma original subtrai dois números de \\(10^{4}\\) que concordam em 9 dígitos e perde esses dígitos.",
      "gab": {
       "t": "num",
       "v": [
@@ -113,7 +113,7 @@
     },
     {
      "nivel": "difícil",
-     "q": "Para a diferença progressiva, o erro total é aproximadamente \\(E(h) = (h/2)M + 2uF/h\\), com \\(M = |f''|\\) e \\(F = |f|\\). Ache o h que minimiza E e avalie para \\(f = \\operatorname{sen} x\\) em \\(x = 1\\).",
+     "q": "Para a diferença progressiva, o erro total é aproximadamente \\(E(h) = (h/2)M + 2uF/h\\), com \\(M = |f''|\\) e \\(F = |f|\\). Ache o \\(h\\) que minimiza E e avalie para \\(f = \\operatorname{sen} x\\) em \\(x = 1\\).",
      "r": "\\(E'(h) = M/2 - 2uF/h^{2} = 0 \\Rightarrow h^{*} = 2\\sqrt{uF/M}\\). Com \\(F = \\operatorname{sen} 1 \\approx0{,}841\\), \\(M = |-\\operatorname{sen} 1| \\approx0{,}841\\) e \\(u \\approx1{,}11 \\times10^{-16}\\): \\(h^{*} = 2\\sqrt{1{,}11 \\times10^{-16}} \\approx2{,}1 \\times10^{-8}\\). O erro mínimo é \\(E(h^{*}) = 2\\sqrt{uFM} \\approx1{,}8 \\times10^{-8}\\), coerente com a tabela do conteúdo (\\(1{,}4 \\times10^{-8}\\) em \\(h = 10^{-8}\\)).",
      "gab": {
       "t": "num",
@@ -243,7 +243,7 @@
       "cancelamento no numerador \\(f(x + h) - f(x)\\)"
      ],
      "c": 4,
-     "com": "Com h minúsculo o truncamento \\((\\approx h|f''|/2)\\) é desprezível; o que domina é o arredondamento da subtração de dois valores quase iguais, que cresce como u/h."
+     "com": "Com \\(h\\) minúsculo o truncamento \\((\\approx h|f''|/2)\\) é desprezível; o que domina é o arredondamento da subtração de dois valores quase iguais, que cresce como \\(u/h\\)."
     },
     {
      "q": "Qual fórmula é mais adequada para calcular \\((1 - \\cos x)/x^{2}\\) com \\(x = 10^{-8}\\)?",
@@ -317,15 +317,15 @@
   {
    "t": "Zeros de funções: bisseção, Newton-Raphson e secante",
    "min": 28,
-   "intro": "Achar x tal que \\(f(x) = 0\\) é o problema numérico mais comum da engenharia: o ponto de operação de um circuito com diodo, a profundidade de escoamento num canal, a posição de um planeta na órbita pela equação de Kepler. Neste conteúdo você vê os três métodos clássicos, quão rápido cada um converge e quando cada um falha.",
+   "intro": "Achar \\(x\\) tal que \\(f(x) = 0\\) é o problema numérico mais comum da engenharia: o ponto de operação de um circuito com diodo, a profundidade de escoamento num canal, a posição de um planeta na órbita pela equação de Kepler. Neste conteúdo você vê os três métodos clássicos, quão rápido cada um converge e quando cada um falha.",
    "secoes": [
     {
      "h": "Isolar a raiz e o método da bisseção",
      "p": [
-      "O primeiro passo é sempre <b>isolar</b> a raiz: achar um intervalo [a, b] que contenha uma raiz e só uma. O teorema do valor intermediário garante: se f é contínua e \\(f(a)\\cdot f(b) \\lt0\\), existe pelo menos uma raiz em (a, b). Esboçar o gráfico, ou tabelar f em alguns pontos, resolve isso na prática.",
-      "A <b>bisseção</b> corta o intervalo ao meio: calcula \\(m = (a + b)/2\\), olha o sinal de f(m) e fica com a metade em que f troca de sinal. Cada passo divide o intervalo por 2, então depois de k passos o erro é no máximo \\((b - a)/2^{k}\\). Para atingir uma tolerância \\(\\varepsilon\\) bastam \\(k \\ge\\log _{2}[(b - a)/\\varepsilon ]\\) iterações, número que você sabe <i>antes</i> de começar.",
+      "O primeiro passo é sempre <b>isolar</b> a raiz: achar um intervalo \\([a, b]\\) que contenha uma raiz e só uma. O teorema do valor intermediário garante: se \\(f\\) é contínua e \\(f(a)\\cdot f(b) \\lt0\\), existe pelo menos uma raiz em \\((a, b)\\). Esboçar o gráfico, ou tabelar \\(f\\) em alguns pontos, resolve isso na prática.",
+      "A <b>bisseção</b> corta o intervalo ao meio: calcula \\(m = (a + b)/2\\), olha o sinal de \\(f(m)\\) e fica com a metade em que \\(f\\) troca de sinal. Cada passo divide o intervalo por 2, então depois de \\(k\\) passos o erro é no máximo \\((b - a)/2^{k}\\). Para atingir uma tolerância \\(\\varepsilon\\) bastam \\(k \\ge\\log _{2}[(b - a)/\\varepsilon ]\\) iterações, número que você sabe <i>antes</i> de começar.",
       "Aplicando a \\(f(x) = x^{2} - 2\\) em [1, 2] (raiz \\(\\sqrt{2} = 1{,}41421356\\dots\\)):",
-      "<table><tr><th>k</th><th>a</th><th>b</th><th>m</th><th>f(m)</th></tr><tr><td>1</td><td>1</td><td>2</td><td>1,5</td><td>+0,25</td></tr><tr><td>2</td><td>1</td><td>1,5</td><td>1,25</td><td>\\(-0{,}4375\\)</td></tr><tr><td>3</td><td>1,25</td><td>1,5</td><td>1,375</td><td>\\(-0{,}109375\\)</td></tr><tr><td>4</td><td>1,375</td><td>1,5</td><td>1,4375</td><td>+0,06640625</td></tr><tr><td>5</td><td>1,375</td><td>1,4375</td><td>1,40625</td><td>\\(-0{,}0224609375\\)</td></tr><tr><td>6</td><td>1,40625</td><td>1,4375</td><td>1,421875</td><td>+0,0217285156</td></tr><tr><td>7</td><td>1,40625</td><td>1,421875</td><td>1,4140625</td><td>\\(-0{,}0004272461\\)</td></tr><tr><td>8</td><td>1,4140625</td><td>1,421875</td><td>1,41796875</td><td>+0,0106353760</td></tr></table>",
+      "<table><tr><th>\\(k\\)</th><th>\\(a\\)</th><th>\\(b\\)</th><th>\\(m\\)</th><th>\\(f(m)\\)</th></tr><tr><td>1</td><td>1</td><td>2</td><td>1,5</td><td>+0,25</td></tr><tr><td>2</td><td>1</td><td>1,5</td><td>1,25</td><td>\\(-0{,}4375\\)</td></tr><tr><td>3</td><td>1,25</td><td>1,5</td><td>1,375</td><td>\\(-0{,}109375\\)</td></tr><tr><td>4</td><td>1,375</td><td>1,5</td><td>1,4375</td><td>+0,06640625</td></tr><tr><td>5</td><td>1,375</td><td>1,4375</td><td>1,40625</td><td>\\(-0{,}0224609375\\)</td></tr><tr><td>6</td><td>1,40625</td><td>1,4375</td><td>1,421875</td><td>+0,0217285156</td></tr><tr><td>7</td><td>1,40625</td><td>1,421875</td><td>1,4140625</td><td>\\(-0{,}0004272461\\)</td></tr><tr><td>8</td><td>1,4140625</td><td>1,421875</td><td>1,41796875</td><td>+0,0106353760</td></tr></table>",
       "Repare que no passo 7 o ponto médio chegou a \\(1{,}5 \\times10^{-4}\\) da raiz, mas no passo 8 se afastou de novo \\((3{,}8 \\times10^{-3})\\): a bisseção não melhora monotonamente, só garante que o <i>intervalo</i> encolhe. Ela é lenta (ganha um dígito a cada \\(\\approx3{,}3\\) passos), mas nunca falha se a raiz estiver isolada.",
       "Na bisseção, o erro garantido também diz quantos dígitos você tem: como \\(2^{10}\\approx 10^3\\), cada 10 passos rendem 3 casas decimais. Isso faz dela o método de referência quando a função é cara mas segura (uma simulação inteira por avaliação, por exemplo) e quando não há derivada. Uma variante, a <b>falsa posição</b>, troca o ponto médio pelo zero da reta que liga \\((a,f(a))\\) e \\((b,f(b))\\): costuma ser mais rápida, mas pode estagnar com uma ponta fixa em funções muito curvas."
      ]
@@ -334,31 +334,31 @@
      "h": "Newton-Raphson",
      "p": [
       "A ideia de Newton é trocar a curva pela reta tangente no ponto atual e tomar o zero dessa reta como próxima aproximação: \\(x_{k+1} = x_{k} - f(x_{k})/f'(x_{k})\\). Perto de uma raiz simples \\((f' \\ne0)\\), o erro satisfaz \\(e_{k+1} \\approx[f''(r)/2f'(r)] e_{k}^{2}\\): convergência <b>quadrática</b>, o número de dígitos corretos praticamente dobra a cada passo.",
-      "Para \\(x^{2} - 2\\) a iteração vira \\[x_{k+1} = x_{k} - (x_{k}^{2} - 2)/(2x_{k}) = (x_{k} + 2/x_{k})/2\\], o método babilônico da raiz quadrada. Partindo de \\(x_{0} = 1\\):",
-      "<table><tr><th>k</th><th>\\(x_{k}\\)</th><th>\\(|x_{k} - \\sqrt{2}|\\)</th></tr><tr><td>1</td><td>1,5</td><td>\\(8{,}6 \\times10^{-2}\\)</td></tr><tr><td>2</td><td>1,4166666667</td><td>\\(2{,}5 \\times10^{-3}\\)</td></tr><tr><td>3</td><td>1,4142156863</td><td>\\(2{,}1 \\times10^{-6}\\)</td></tr><tr><td>4</td><td>1,4142135624</td><td>\\(1{,}6 \\times10^{-12}\\)</td></tr><tr><td>5</td><td>1,4142135624</td><td>0 (precisão de máquina)</td></tr></table>",
-      "Confira a lei quadrática: \\(f''/(2f') = 2/(4\\sqrt{2}) \\approx0{,}354\\), e \\(0{,}354 \\times(2{,}45 \\times10^{-3})^{2} \\approx2{,}1 \\times10^{-6}\\), exatamente o erro seguinte. O preço é precisar de f' e de um bom chute inicial. Se \\(f'(x_{k}) \\approx0\\) o passo explode; longe da raiz o método pode oscilar ou divergir (em \\(f(x) = \\operatorname{arctg} x\\), partir de \\(|x_{0}| \\gt 1{,}39\\) faz as iterações se afastarem). Em raiz múltipla a convergência cai para linear.",
+      "Para \\(x^{2} - 2\\) a iteração vira \\[x_{k+1} = x_{k} - (x_{k}^{2} - 2)/(2x_{k}) = (x_{k} + 2/x_{k})/2,\\] o método babilônico da raiz quadrada. Partindo de \\(x_{0} = 1\\):",
+      "<table><tr><th>\\(k\\)</th><th>\\(x_{k}\\)</th><th>\\(|x_{k} - \\sqrt{2}|\\)</th></tr><tr><td>1</td><td>1,5</td><td>\\(8{,}6 \\times10^{-2}\\)</td></tr><tr><td>2</td><td>1,4166666667</td><td>\\(2{,}5 \\times10^{-3}\\)</td></tr><tr><td>3</td><td>1,4142156863</td><td>\\(2{,}1 \\times10^{-6}\\)</td></tr><tr><td>4</td><td>1,4142135624</td><td>\\(1{,}6 \\times10^{-12}\\)</td></tr><tr><td>5</td><td>1,4142135624</td><td>0 (precisão de máquina)</td></tr></table>",
+      "Confira a lei quadrática: \\(f''/(2f') = 2/(4\\sqrt{2}) \\approx0{,}354\\), e \\(0{,}354 \\times(2{,}45 \\times10^{-3})^{2} \\approx2{,}1 \\times10^{-6}\\), exatamente o erro seguinte. O preço é precisar de \\(f'\\) e de um bom chute inicial. Se \\(f'(x_{k}) \\approx0\\) o passo explode; longe da raiz o método pode oscilar ou divergir (em \\(f(x) = \\operatorname{arctg} x\\), partir de \\(|x_{0}| \\gt 1{,}39\\) faz as iterações se afastarem). Em raiz múltipla a convergência cai para linear.",
       "<code>def newton(f, df, x, tol=1e-12, kmax=50):<br>&nbsp;&nbsp;&nbsp;&nbsp;for k in range(kmax):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dx = f(x) / df(x)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x = x - dx<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if abs(dx) &lt; tol * max(1.0, abs(x)):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return x, k + 1<br>&nbsp;&nbsp;&nbsp;&nbsp;raise RuntimeError(\"não convergiu\")<br><br>raiz, it = newton(lambda x: x*x - 2, lambda x: 2*x, 1.0)</code>",
-      "Newton generaliza direto para sistemas. Para \\(\\mathbf{F}(\\mathbf{x})=\\mathbf{0}\\) com n equações, troca-se a derivada pela matriz jacobiana \\(J_{ij}=\\partial F_i/\\partial x_j\\) e cada passo resolve um sistema linear: \\[J(\\mathbf{x}_k)\\,\\Delta\\mathbf{x}=-\\mathbf{F}(\\mathbf{x}_k),\\qquad \\mathbf{x}_{k+1}=\\mathbf{x}_k+\\Delta\\mathbf{x}.\\] É assim que simuladores de circuitos (SPICE), programas de fluxo de potência em redes elétricas e solvers de elementos finitos não lineares funcionam. A convergência continua quadrática perto da solução, e o custo de cada passo é o de uma fatoração LU (próximo conteúdo)."
+      "Newton generaliza direto para sistemas. Para \\(\\mathbf{F}(\\mathbf{x})=\\mathbf{0}\\) com \\(n\\) equações, troca-se a derivada pela matriz jacobiana \\(J_{ij}=\\partial F_i/\\partial x_j\\) e cada passo resolve um sistema linear: \\[J(\\mathbf{x}_k)\\,\\Delta\\mathbf{x}=-\\mathbf{F}(\\mathbf{x}_k),\\qquad \\mathbf{x}_{k+1}=\\mathbf{x}_k+\\Delta\\mathbf{x}.\\] É assim que simuladores de circuitos (SPICE), programas de fluxo de potência em redes elétricas e solvers de elementos finitos não lineares funcionam. A convergência continua quadrática perto da solução, e o custo de cada passo é o de uma fatoração LU (próximo conteúdo)."
      ]
     },
     {
      "h": "Secante e ordem de convergência",
      "p": [
-      "Quando f' é cara ou desconhecida, troque a derivada pela inclinação da reta que passa pelos dois últimos pontos: \\(x_{k+1} = x_{k} - f(x_{k})(x_{k} - x_{k-1})/[f(x_{k}) - f(x_{k-1})]\\). É a <b>secante</b>. Ela precisa de dois pontos iniciais, mas só de uma avaliação nova de f por passo (Newton precisa de f e f').",
-      "Dizemos que um método tem <b>ordem p</b> se \\(|e_{k+1}| \\approx C|e_{k}|^{p}\\). A bisseção é linear \\((p = 1, C = 1/2)\\), Newton é quadrático \\((p = 2)\\) e a secante tem \\(p = (1 + \\sqrt{5})/2 \\approx1{,}618\\), a razão áurea. Com \\(x_{0} = 1\\) e \\(x_{1} = 2\\) em \\(x^{2} - 2\\):",
-      "<table><tr><th>k</th><th>\\(x_{k+1}\\)</th><th>\\(|x_{k+1} - \\sqrt{2}|\\)</th></tr><tr><td>1</td><td>1,3333333333</td><td>\\(8{,}1 \\times10^{-2}\\)</td></tr><tr><td>2</td><td>1,4000000000</td><td>\\(1{,}4 \\times10^{-2}\\)</td></tr><tr><td>3</td><td>1,4146341463</td><td>\\(4{,}2 \\times10^{-4}\\)</td></tr><tr><td>4</td><td>1,4142114385</td><td>\\(2{,}1 \\times10^{-6}\\)</td></tr><tr><td>5</td><td>1,4142135621</td><td>\\(3{,}2 \\times10^{-10}\\)</td></tr><tr><td>6</td><td>1,4142135624</td><td>\\(2{,}2 \\times10^{-16}\\)</td></tr></table>",
-      "Por avaliação de função, a secante costuma ganhar de Newton. Na prática, as bibliotecas (como o brentq do SciPy) combinam a segurança da bisseção com a velocidade da secante e da interpolação: mantêm um intervalo com troca de sinal e só aceitam o passo rápido quando ele cai dentro dele. Como critério de parada, use os dois testes juntos: \\(|x_{k+1} - x_{k}| \\lt\\varepsilon\\) (relativo, se x for grande) e \\(|f(x_{k+1})| \\lt\\delta\\); um só pode enganar em funções muito achatadas ou muito íngremes.",
-      "Todos esses métodos são casos de <b>iteração de ponto fixo</b>: reescreva \\(f(x)=0\\) como \\(x=g(x)\\) e itere \\(x_{k+1}=g(x_k)\\). Pelo teorema do valor médio, \\(e_{k+1}=g'(\\xi)e_k\\), então a iteração converge perto da raiz r se \\(|g'(r)|<1\\), linearmente com taxa \\(|g'(r)|\\). Exemplo: \\(x=\\cos x\\). Apertando a tecla cos repetidamente numa calculadora (em radianos), a sequência converge para 0,739085, com \\(|g'(r)|=\\operatorname{sen}0{,}739\\approx 0{,}674\\): cada passo reduz o erro em só um terço. Newton é o ponto fixo com \\(g=x-f/f'\\), que tem \\(g'(r)=0\\), e por isso converge quadraticamente.",
-      "Na prática, a escolha entre Newton e secante depende do custo da derivada. Se f' custa tanto quanto f, dois passos de secante (duas avaliações) avançam a ordem \\(1{,}618^2\\approx 2{,}6\\), mais que um passo de Newton (ordem 2) pelo mesmo preço. Se a derivada sai quase de graça junto com f, como em polinômios avaliados por Horner, Newton vence. E se f vem de uma simulação ruidosa, nenhum dos dois funciona bem perto da raiz: o ruído domina as diferenças, e a bisseção, que só olha sinais, é a mais robusta."
+      "Quando \\(f'\\) é cara ou desconhecida, troque a derivada pela inclinação da reta que passa pelos dois últimos pontos: \\(x_{k+1} = x_{k} - f(x_{k})(x_{k} - x_{k-1})/[f(x_{k}) - f(x_{k-1})]\\). É a <b>secante</b>. Ela precisa de dois pontos iniciais, mas só de uma avaliação nova de \\(f\\) por passo (Newton precisa de \\(f\\) e \\(f'\\)).",
+      "Dizemos que um método tem <b>ordem \\(p\\)</b> se \\(|e_{k+1}| \\approx C|e_{k}|^{p}\\). A bisseção é linear \\((p = 1, C = 1/2)\\), Newton é quadrático \\((p = 2)\\) e a secante tem \\(p = (1 + \\sqrt{5})/2 \\approx1{,}618\\), a razão áurea. Com \\(x_{0} = 1\\) e \\(x_{1} = 2\\) em \\(x^{2} - 2\\):",
+      "<table><tr><th>\\(k\\)</th><th>\\(x_{k+1}\\)</th><th>\\(|x_{k+1} - \\sqrt{2}|\\)</th></tr><tr><td>1</td><td>1,3333333333</td><td>\\(8{,}1 \\times10^{-2}\\)</td></tr><tr><td>2</td><td>1,4000000000</td><td>\\(1{,}4 \\times10^{-2}\\)</td></tr><tr><td>3</td><td>1,4146341463</td><td>\\(4{,}2 \\times10^{-4}\\)</td></tr><tr><td>4</td><td>1,4142114385</td><td>\\(2{,}1 \\times10^{-6}\\)</td></tr><tr><td>5</td><td>1,4142135621</td><td>\\(3{,}2 \\times10^{-10}\\)</td></tr><tr><td>6</td><td>1,4142135624</td><td>\\(2{,}2 \\times10^{-16}\\)</td></tr></table>",
+      "Por avaliação de função, a secante costuma ganhar de Newton. Na prática, as bibliotecas (como o brentq do SciPy) combinam a segurança da bisseção com a velocidade da secante e da interpolação: mantêm um intervalo com troca de sinal e só aceitam o passo rápido quando ele cai dentro dele. Como critério de parada, use os dois testes juntos: \\(|x_{k+1} - x_{k}| \\lt\\varepsilon\\) (relativo, se \\(x\\) for grande) e \\(|f(x_{k+1})| \\lt\\delta\\); um só pode enganar em funções muito achatadas ou muito íngremes.",
+      "Todos esses métodos são casos de <b>iteração de ponto fixo</b>: reescreva \\(f(x)=0\\) como \\(x=g(x)\\) e itere \\(x_{k+1}=g(x_k)\\). Pelo teorema do valor médio, \\(e_{k+1}=g'(\\xi)e_k\\), então a iteração converge perto da raiz \\(r\\) se \\(|g'(r)|<1\\), linearmente com taxa \\(|g'(r)|\\). Exemplo: \\(x=\\cos x\\). Apertando a tecla cos repetidamente numa calculadora (em radianos), a sequência converge para 0,739085, com \\(|g'(r)|=\\operatorname{sen}0{,}739\\approx 0{,}674\\): cada passo reduz o erro em só um terço. Newton é o ponto fixo com \\(g=x-f/f'\\), que tem \\(g'(r)=0\\), e por isso converge quadraticamente.",
+      "Na prática, a escolha entre Newton e secante depende do custo da derivada. Se \\(f'\\) custa tanto quanto \\(f\\), dois passos de secante (duas avaliações) avançam a ordem \\(1{,}618^2\\approx 2{,}6\\), mais que um passo de Newton (ordem 2) pelo mesmo preço. Se a derivada sai quase de graça junto com \\(f\\), como em polinômios avaliados por Horner, Newton vence. E se \\(f\\) vem de uma simulação ruidosa, nenhum dos dois funciona bem perto da raiz: o ruído domina as diferenças, e a bisseção, que só olha sinais, é a mais robusta."
      ]
     },
     {
      "h": "Aplicação: a equação de Kepler",
      "p": [
-      "Para saber onde está um planeta, cometa ou satélite num instante t, a mecânica celeste fornece a anomalia média \\(M = 2\\pi (t - \\tau )/T\\) (cresce uniformemente no tempo) e pede a anomalia excêntrica E, que dá a posição na elipse. A relação é a <b>equação de Kepler</b>, \\(E - e \\operatorname{sen} E = M\\), que não tem solução em forma fechada. Todo software de efemérides resolve essa equação numericamente, milhões de vezes.",
+      "Para saber onde está um planeta, cometa ou satélite num instante \\(t\\), a mecânica celeste fornece a anomalia média \\(M = 2\\pi (t - \\tau )/T\\) (cresce uniformemente no tempo) e pede a anomalia excêntrica \\(E\\), que dá a posição na elipse. A relação é a <b>equação de Kepler</b>, \\(E - e \\operatorname{sen} E = M\\), que não tem solução em forma fechada. Todo software de efemérides resolve essa equação numericamente, milhões de vezes.",
       "Com \\(f(E) = E - e\\operatorname{sen} E - M\\), temos \\(f'(E) = 1 - e\\cos E\\), que nunca se anula para \\(e \\lt 1\\). Newton com chute \\(E_{0} = M\\) é o padrão. Para \\(e = 0{,}5\\) e \\(M = 1\\) rad: \\(E_{1} = 1{,}5764693527\\), \\(E_{2} = 1{,}5002082686\\), \\(E_{3} = 1{,}4987017207\\), \\(E_{4} = 1{,}4987011335\\), \\(E_{5} = 1{,}4987011335\\). Quatro passos dão 10 dígitos. Para órbitas muito excêntricas (\\(e\\) perto de 1, como cometas), o chute \\(E_{0} = \\pi\\) é mais seguro.",
       "O mesmo roteiro aparece em toda a engenharia: o fator de atrito de Colebrook em escoamento turbulento, a tensão num circuito com diodo (lei exponencial de Shockley), o comprimento de onda numa relação de dispersão de ondas na água. Isole a raiz, escolha um método robusto para chegar perto e termine com Newton ou secante.",
-      "Um exemplo de engenharia hidráulica: a equação de Colebrook, \\(1/\\sqrt{f}=-2\\log_{10}\\big(\\tfrac{\\varepsilon/D}{3{,}7}+\\tfrac{2{,}51}{Re\\,\\sqrt{f}}\\big)\\), dá o fator de atrito f de um tubo e só pode ser resolvida numericamente. Com \\(Re=10^5\\) e rugosidade relativa \\(\\varepsilon/D=0{,}001\\), chamando \\(x=1/\\sqrt{f}\\) e iterando o ponto fixo \\(x_{k+1}=-2\\log_{10}(0{,}001/3{,}7+2{,}51\\,x_k/10^5)\\) a partir de \\(x_0=8\\), os valores são 6,654; 6,718; 6,7153; 6,71542; 6,715413, e \\(f\\approx 0{,}02217\\). Converge depressa porque \\(|g'|\\) é pequeno \\((\\approx0{,}05)\\). É o número que o diagrama de Moody mostra, agora com quantas casas você quiser."
+      "Um exemplo de engenharia hidráulica: a equação de Colebrook, \\(1/\\sqrt{f}=-2\\log_{10}\\big(\\tfrac{\\varepsilon/D}{3{,}7}+\\tfrac{2{,}51}{Re\\,\\sqrt{f}}\\big)\\), dá o fator de atrito \\(f\\) de um tubo e só pode ser resolvida numericamente. Com \\(Re=10^5\\) e rugosidade relativa \\(\\varepsilon/D=0{,}001\\), chamando \\(x=1/\\sqrt{f}\\) e iterando o ponto fixo \\(x_{k+1}=-2\\log_{10}(0{,}001/3{,}7+2{,}51\\,x_k/10^5)\\) a partir de \\(x_0=8\\), os valores são 6,654; 6,718; 6,7153; 6,71542; 6,715413, e \\(f\\approx 0{,}02217\\). Converge depressa porque \\(|g'|\\) é pequeno \\((\\approx0{,}05)\\). É o número que o diagrama de Moody mostra, agora com quantas casas você quiser."
      ]
     }
    ],
@@ -377,7 +377,7 @@
     },
     {
      "f": "\\[|e_{k+1}| \\approx C|e_{k}|^{p}\\]",
-     "d": "ordem p: bisseção 1, secante \\(\\approx1{,}618\\), Newton 2"
+     "d": "ordem \\(p\\): bisseção 1, secante \\(\\approx1{,}618\\), Newton 2"
     },
     {
      "f": "\\[E - e \\operatorname{sen} E = M\\]",
@@ -387,7 +387,7 @@
    "exemplos": [
     {
      "q": "Quantas iterações de bisseção são necessárias para achar a raiz de \\(x^{2} - 2\\) em [1, 2] com erro menor que \\(10^{-6}\\)?",
-     "r": "\\[k \\ge\\log _{2}[(2 - 1)/10^{-6}] = \\log _{2}(10^{6}) = 6 \\cdot\\log _{2}10 \\approx6 \\times3{,}3219 = 19{,}93\\]. Logo <b>\\(k = 20\\)</b> iterações. Compare: Newton chegou a \\(1{,}6 \\times10^{-12}\\) em 4 passos."
+     "r": "\\[k \\ge\\log _{2}[(2 - 1)/10^{-6}] = \\log _{2}(10^{6}) = 6 \\cdot\\log _{2}10 \\approx6 \\times3{,}3219 = 19{,}93.\\] Logo <b>\\(k = 20\\)</b> iterações. Compare: Newton chegou a \\(1{,}6 \\times10^{-12}\\) em 4 passos."
     },
     {
      "q": "Resolva a equação de Kepler \\(E - 0{,}5 \\operatorname{sen} E = 1\\) por Newton, com \\(E_{0} = 1\\), até 4 casas estáveis.",
@@ -417,7 +417,7 @@
     {
      "nivel": "médio",
      "q": "Mostre que Newton para \\(f(x) = x^{2} - c\\) dá \\(x_{k+1} = (x_{k} + c/x_{k})/2\\) e calcule \\(\\sqrt{10}\\) com \\(x_{0} = 3\\) em 2 passos.",
-     "r": "\\(x - (x^{2} - c)/(2x) = (2x^{2} - x^{2} + c)/(2x) = (x + c/x)/2\\). \\(x_{1} = (3 + 10/3)/2 = 19/6 \\approx3{,}166667\\). \\[x_{2} = (3{,}166667 + 10/3{,}166667)/2 = (3{,}166667 + 3{,}157895)/2 = 3{,}162281\\]. Valor exato: \\(\\sqrt{10} = 3{,}16227766\\); erro \\(\\approx3{,}0 \\times10^{-6}\\).",
+     "r": "\\(x - (x^{2} - c)/(2x) = (2x^{2} - x^{2} + c)/(2x) = (x + c/x)/2\\). \\(x_{1} = (3 + 10/3)/2 = 19/6 \\approx3{,}166667\\). \\[x_{2} = (3{,}166667 + 10/3{,}166667)/2 = (3{,}166667 + 3{,}157895)/2 = 3{,}162281.\\] Valor exato: \\(\\sqrt{10} = 3{,}16227766\\); erro \\(\\approx3{,}0 \\times10^{-6}\\).",
      "gab": {
       "t": "num",
       "v": [
@@ -430,7 +430,7 @@
     {
      "nivel": "difícil",
      "q": "Aplique Newton a \\(f(x) = (x - 1)^{2}\\). Qual é a ordem de convergência? Como recuperar a convergência quadrática?",
-     "r": "\\[x_{k+1} = x_{k} - (x_{k} - 1)^{2}/[2(x_{k} - 1)] = x_{k} - (x_{k} - 1)/2\\], então \\(e_{k+1} = e_{k}/2\\): convergência <b>linear</b> com \\(C = 1/2\\), porque a raiz é dupla \\((f'(1) = 0)\\). Se a multiplicidade m é conhecida, use \\(x_{k+1} = x_{k} - m f/f'\\) (aqui \\(m = 2\\)), que acerta em um passo; se não é conhecida, aplique Newton a \\(u = f/f'\\), que tem raiz simples.",
+     "r": "\\[x_{k+1} = x_{k} - (x_{k} - 1)^{2}/[2(x_{k} - 1)] = x_{k} - (x_{k} - 1)/2,\\] então \\(e_{k+1} = e_{k}/2\\): convergência <b>linear</b> com \\(C = 1/2\\), porque a raiz é dupla \\((f'(1) = 0)\\). Se a multiplicidade \\(m\\) é conhecida, use \\(x_{k+1} = x_{k} - m f/f'\\) (aqui \\(m = 2\\)), que acerta em um passo; se não é conhecida, aplique Newton a \\(u = f/f'\\), que tem raiz simples.",
      "gab": {
       "t": "txt",
       "v": [
@@ -546,7 +546,7 @@
       "1000"
      ],
      "c": 1,
-     "com": "\\[k \\ge\\log _{2}(8/10^{-3}) = \\log _{2}(8000) \\approx12{,}97\\], então \\(k = 13\\). Com 10 passos o intervalo ainda tem \\(8/1024 \\approx7{,}8 \\times10^{-3}\\)."
+     "com": "\\[k \\ge\\log _{2}(8/10^{-3}) = \\log _{2}(8000) \\approx12{,}97,\\] então \\(k = 13\\). Com 10 passos o intervalo ainda tem \\(8/1024 \\approx7{,}8 \\times10^{-3}\\)."
     },
     {
      "q": "Newton-Raphson aplicado a uma raiz dupla converge",
@@ -558,19 +558,19 @@
       "em um único passo"
      ],
      "c": 2,
-     "com": "Em raiz de multiplicidade m, \\(f'(r) = 0\\) e a convergência cai para linear com \\(C = 1 - 1/m\\) (\\(1/2\\) para raiz dupla). A versão modificada \\(x - m f/f'\\) recupera a ordem 2."
+     "com": "Em raiz de multiplicidade \\(m\\), \\(f'(r) = 0\\) e a convergência cai para linear com \\(C = 1 - 1/m\\) (\\(1/2\\) para raiz dupla). A versão modificada \\(x - m f/f'\\) recupera a ordem 2."
     },
     {
      "q": "Na equação de Kepler \\(E - e\\operatorname{sen} E = M\\), com \\(0 \\le e \\lt 1\\), por que Newton é seguro?",
      "alts": [
       "Porque \\(f'(E) = 1 - e\\cos E \\ge 1 - e \\gt 0\\), nunca se anula",
       "Porque a função é linear",
-      "Porque M é sempre pequeno",
+      "Porque \\(M\\) é sempre pequeno",
       "Porque \\(\\operatorname{sen} E\\) é limitado por 1, então a raiz é \\(E = M\\)",
       "Porque a bisseção não pode ser usada"
      ],
      "c": 0,
-     "com": "A derivada é positiva em todo lugar (f é estritamente crescente), então há uma única raiz e a tangente nunca é horizontal. \\(E = M\\) só vale para órbita circular \\((e = 0)\\)."
+     "com": "A derivada é positiva em todo lugar (\\(f\\) é estritamente crescente), então há uma única raiz e a tangente nunca é horizontal. \\(E = M\\) só vale para órbita circular \\((e = 0)\\)."
     }
    ],
    "cards": [
@@ -642,17 +642,17 @@
     {
      "h": "Eliminação de Gauss",
      "p": [
-      "A eliminação de Gauss transforma \\(Ax = b\\) num sistema triangular superior equivalente, que se resolve de baixo para cima (<b>retrossubstituição</b>). Na etapa k, para cada linha i abaixo do pivô \\(a_{kk}\\), calcula-se o multiplicador \\(m_{ik} = a_{ik}/a_{kk}\\) e faz-se \\(L_{i} \\leftarrow L_{i} - m_{ik}L_{k}\\), zerando a coluna k abaixo da diagonal.",
-      "O custo é o que torna o método viável ou não: a eliminação gasta \\(\\approx 2n^{3}/3\\) operações de ponto flutuante e a retrossubstituição \\(\\approx n^{2}\\). Para \\(n = 1000\\) são \\(\\approx6{,}7 \\times10^{8}\\) flops, menos de um segundo num notebook. Já a regra de Cramer com determinantes por cofatores cresce como n!, inviável a partir de \\(n \\approx20\\). Calcular \\(A^{-1}\\) e depois \\(A^{-1}b\\) também é pior: custa \\(\\approx2n^{3}\\) e é menos preciso. Nunca inverta a matriz para resolver um sistema.",
-      "Exemplo que seguiremos: \\[2x_{1} + x_{2} - x_{3} = 8,\\quad -3x_{1} - x_{2} + 2x_{3} = -11,\\quad -2x_{1} + x_{2} + 2x_{3} = -3\\], cuja solução é \\(x = (2, 3, -1)\\).",
-      "A retrossubstituição tem uma fórmula compacta: com U triangular superior, \\[x_n=\\frac{y_n}{u_{nn}},\\qquad x_i=\\frac{1}{u_{ii}}\\Big(y_i-\\sum_{j=i+1}^{n}u_{ij}x_j\\Big),\\quad i=n-1,\\dots,1.\\] Cada \\(x_i\\) usa os já calculados abaixo dele, e o total é \\(\\approx n^2\\) operações. A substituição progressiva com L é a mesma ideia de cima para baixo. Na prática você nunca escreve isso: <code>numpy.linalg.solve</code> e <code>scipy.linalg.solve_triangular</code> chamam rotinas do LAPACK otimizadas para a memória cache, dezenas de vezes mais rápidas que laços em Python."
+      "A eliminação de Gauss transforma \\(Ax = b\\) num sistema triangular superior equivalente, que se resolve de baixo para cima (<b>retrossubstituição</b>). Na etapa \\(k\\), para cada linha \\(i\\) abaixo do pivô \\(a_{kk}\\), calcula-se o multiplicador \\(m_{ik} = a_{ik}/a_{kk}\\) e faz-se \\(L_{i} \\leftarrow L_{i} - m_{ik}L_{k}\\), zerando a coluna \\(k\\) abaixo da diagonal.",
+      "O custo é o que torna o método viável ou não: a eliminação gasta \\(\\approx 2n^{3}/3\\) operações de ponto flutuante e a retrossubstituição \\(\\approx n^{2}\\). Para \\(n = 1000\\) são \\(\\approx6{,}7 \\times10^{8}\\) flops, menos de um segundo num notebook. Já a regra de Cramer com determinantes por cofatores cresce como \\(n!\\), inviável a partir de \\(n \\approx20\\). Calcular \\(A^{-1}\\) e depois \\(A^{-1}b\\) também é pior: custa \\(\\approx2n^{3}\\) e é menos preciso. Nunca inverta a matriz para resolver um sistema.",
+      "Exemplo que seguiremos: \\[2x_{1} + x_{2} - x_{3} = 8,\\quad -3x_{1} - x_{2} + 2x_{3} = -11,\\quad -2x_{1} + x_{2} + 2x_{3} = -3,\\] cuja solução é \\(x = (2, 3, -1)\\).",
+      "A retrossubstituição tem uma fórmula compacta: com \\(U\\) triangular superior, \\[x_n=\\frac{y_n}{u_{nn}},\\qquad x_i=\\frac{1}{u_{ii}}\\Big(y_i-\\sum_{j=i+1}^{n}u_{ij}x_j\\Big),\\quad i=n-1,\\dots,1.\\] Cada \\(x_i\\) usa os já calculados abaixo dele, e o total é \\(\\approx n^2\\) operações. A substituição progressiva com \\(L\\) é a mesma ideia de cima para baixo. Na prática você nunca escreve isso: <code>numpy.linalg.solve</code> e <code>scipy.linalg.solve_triangular</code> chamam rotinas do LAPACK otimizadas para a memória cache, dezenas de vezes mais rápidas que laços em Python."
      ]
     },
     {
      "h": "Por que pivotear",
      "p": [
       "Se o pivô \\(a_{kk}\\) for zero, a eliminação para. Se for apenas <i>pequeno</i>, é pior: os multiplicadores ficam enormes, e o arredondamento cometido em cada operação é multiplicado por eles. Considere \\(10^{-17}x_{1} + x_{2} = 1,\\quad x_{1} + x_{2} = 2\\), cuja solução é \\(x \\approx(1, 1)\\). Sem trocar linhas, \\(m = 10^{17}\\), o elemento \\(a_{22}\\) vira \\(1 - 10^{17}\\), que em precisão dupla arredonda para \\(-10^{17}\\), e o computador devolve \\(x = (0, 1)\\): \\(x_{1}\\) totalmente errado.",
-      "O <b>pivoteamento parcial</b> resolve: na etapa k, troque a linha k com a linha (de k para baixo) que tem o maior \\(|a_{ik}|\\) na coluna k. Assim \\(|m_{ik}| \\le1\\) e os erros não são amplificados. No exemplo, trocar as linhas faz o pivô ser 1, e a resposta sai (1, 1) correta. Pivoteamento parcial é o padrão de qualquer biblioteca séria (LAPACK, numpy.linalg.solve).",
+      "O <b>pivoteamento parcial</b> resolve: na etapa \\(k\\), troque a linha \\(k\\) com a linha (de \\(k\\) para baixo) que tem o maior \\(|a_{ik}|\\) na coluna \\(k\\). Assim \\(|m_{ik}| \\le1\\) e os erros não são amplificados. No exemplo, trocar as linhas faz o pivô ser 1, e a resposta sai (1, 1) correta. Pivoteamento parcial é o padrão de qualquer biblioteca séria (LAPACK, numpy.linalg.solve).",
       "No nosso sistema \\(3 \\times3\\), as etapas ficam assim (última coluna \\(=\\) lado direito):",
       "<table><tr><th>etapa</th><th>pivô escolhido</th><th>multiplicadores</th><th>matriz aumentada depois da etapa</th></tr><tr><td>1</td><td>\\(-3\\) (troca \\(L_{1} \\leftrightarrow L_{2}\\))</td><td>\\(m_{21} = -2/3\\), \\(m_{31} = 2/3\\)</td><td>\\(\\left[\\begin{array}{ccc|c}-3&-1&2&-11\\\\0&1/3&1/3&2/3\\\\0&5/3&2/3&13/3\\end{array}\\right]\\)</td></tr><tr><td>2</td><td>5/3 (troca \\(L_{2} \\leftrightarrow L_{3}\\))</td><td>\\(m_{32} = (1/3)/(5/3) = 1/5\\)</td><td>\\(\\left[\\begin{array}{ccc|c}-3&-1&2&-11\\\\0&5/3&2/3&13/3\\\\0&0&1/5&-1/5\\end{array}\\right]\\)</td></tr><tr><td>retro</td><td></td><td></td><td>\\(x_{3} = -1\\); \\(x_{2} = (13/3 + 2/3)/(5/3) = 3\\); \\(x_{1} = (-11 + 3 + 2)/(-3) = 2\\)</td></tr></table>",
       "Existem variantes mais caras. O <b>pivoteamento total</b> busca o maior elemento em toda a submatriz restante, trocando linhas e colunas; é mais robusto, mas a busca custa \\(O(n^{3})\\) a mais e quase nunca é necessária. Também ajuda <b>escalar</b> as equações antes (dividir cada linha pelo seu maior coeficiente), para que unidades diferentes, como newtons numa equação e meganewtons em outra, não enganem a escolha do pivô.",
@@ -662,9 +662,9 @@
     {
      "h": "Fatoração LU",
      "p": [
-      "Os multiplicadores não precisam ser jogados fora. Guardados numa matriz triangular inferior L (com 1 na diagonal), e com U a matriz triangular final, vale \\(PA = LU\\), em que P registra as trocas de linhas. No exemplo: \\(L = \\begin{bmatrix}1&0&0\\\\2/3&1&0\\\\-2/3&1/5&1\\end{bmatrix}\\) e \\(U = \\begin{bmatrix}-3&-1&2\\\\0&5/3&2/3\\\\0&0&1/5\\end{bmatrix}\\). De quebra, \\(\\det A = (\\text{sinal de } P) \\times u_{11}u_{22}u_{33} = (+1)(-3)(5/3)(1/5) = -1\\).",
-      "A vantagem aparece quando o mesmo A aparece com vários lados direitos, que é a regra na engenharia: a mesma treliça sob vários carregamentos, o mesmo circuito com várias fontes, cada passo de tempo de um método implícito. Fatore uma vez \\((2n^{3}/3)\\) e, para cada b, resolva \\(Ly = Pb\\) (substituição progressiva) e \\(Ux = y\\) (retrossubstituição), \\(\\approx2n^{2}\\) cada. Para \\(n = 1000\\) e 100 carregamentos, isso é \\(\\approx100\\) vezes mais barato que refazer Gauss.",
-      "Matrizes simétricas positivas definidas (rigidez de estruturas, matrizes de covariância) admitem a fatoração de <b>Cholesky</b> \\(A = GG^{T}\\), com metade do custo e sem pivoteamento. Matrizes tridiagonais (splines, difusão 1D) se resolvem em O(n) pelo algoritmo de Thomas.",
+      "Os multiplicadores não precisam ser jogados fora. Guardados numa matriz triangular inferior \\(L\\) (com 1 na diagonal), e com \\(U\\) a matriz triangular final, vale \\(PA = LU\\), em que \\(P\\) registra as trocas de linhas. No exemplo: \\(L = \\begin{bmatrix}1&0&0\\\\2/3&1&0\\\\-2/3&1/5&1\\end{bmatrix}\\) e \\(U = \\begin{bmatrix}-3&-1&2\\\\0&5/3&2/3\\\\0&0&1/5\\end{bmatrix}\\). De quebra, \\(\\det A = (\\text{sinal de } P) \\times u_{11}u_{22}u_{33} = (+1)(-3)(5/3)(1/5) = -1\\).",
+      "A vantagem aparece quando o mesmo A aparece com vários lados direitos, que é a regra na engenharia: a mesma treliça sob vários carregamentos, o mesmo circuito com várias fontes, cada passo de tempo de um método implícito. Fatore uma vez \\((2n^{3}/3)\\) e, para cada \\(b\\), resolva \\(Ly = Pb\\) (substituição progressiva) e \\(Ux = y\\) (retrossubstituição): o par custa \\(\\approx2n^{2}\\) operações. Para \\(n = 1000\\) e 100 carregamentos, isso é \\(\\approx77\\) vezes mais barato que refazer Gauss.",
+      "Matrizes simétricas positivas definidas (rigidez de estruturas, matrizes de covariância) admitem a fatoração de <b>Cholesky</b> \\(A = GG^{T}\\), com metade do custo e sem pivoteamento. Matrizes tridiagonais (splines, difusão 1D) se resolvem em \\(O(n)\\) pelo algoritmo de Thomas.",
       "<code>import numpy as np<br>from scipy.linalg import lu_factor, lu_solve<br>A = np.array([[2., 1, -1], [-3, -1, 2], [-2, 1, 2]])<br>lu, piv = lu_factor(A)            # fatora uma vez: PA = LU<br>for b in ([8., -11, -3], [1., 0, 0]):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(lu_solve((lu, piv), b))  # cada b custa só O(n^2)</code>",
       "Um exemplo pequeno de Cholesky: para \\(A=\\begin{bmatrix}4&2\\\\2&3\\end{bmatrix}\\), \\(g_{11}=\\sqrt{4}=2\\), \\(g_{21}=2/2=1\\) e \\(g_{22}=\\sqrt{3-1^2}=\\sqrt{2}\\), ou seja, \\(G=\\begin{bmatrix}2&0\\\\1&\\sqrt{2}\\end{bmatrix}\\), e confere-se \\(GG^T=A\\). Se em algum passo aparecer raiz de número negativo, A não é positiva definida: o próprio algoritmo serve de teste. Em análise estrutural isso costuma indicar uma estrutura instável (um apoio faltando), um diagnóstico útil antes de qualquer resultado."
      ]
@@ -674,8 +674,8 @@
      "p": [
       "Mesmo com o melhor algoritmo, alguns sistemas são intrinsecamente sensíveis. Veja \\(x_{1} + x_{2} = 2,\\quad x_{1} + 1{,}0001x_{2} = 2{,}0001\\), com solução (1, 1). Mude o último número para 2,0002, uma alteração de 0,005%, e a solução vira (0, 2). As duas retas são quase paralelas, e um empurrãozinho move muito o ponto de encontro.",
       "Essa sensibilidade é medida pelo <b>número de condição</b> \\(\\kappa (A) = \\| A\\| \\cdot\\| A^{-1}\\| \\ge1\\), e vale \\(\\| \\delta x\\| /\\| x\\| \\le\\kappa (A) \\cdot\\| \\delta b\\| /\\| b\\|\\). No exemplo, \\(A^{-1} = \\begin{bmatrix}10001&-10000\\\\-10000&10000\\end{bmatrix}\\), e na norma infinito (máxima soma de linha), \\(\\kappa = 2{,}0001 \\times20001 \\approx4{,}0 \\times10^{4}\\). Regra prática: você perde cerca de \\(\\log _{10} \\kappa\\) dígitos dos \\(\\approx16\\) da precisão dupla.",
-      "O exemplo clássico de mal condicionamento é a matriz de Hilbert, \\(h_{ij} = 1/(i + j - 1)\\), que aparece ao ajustar polinômios por mínimos quadrados na base 1, x, \\(x^{2}\\), …. Os números de condição (norma 2) crescem explosivamente:",
-      "<table><tr><th>n</th><th>\\(\\kappa _{2}(H_{n})\\)</th><th>dígitos perdidos \\(\\approx\\)</th></tr><tr><td>3</td><td>\\(5{,}24 \\times10^{2}\\)</td><td>3</td></tr><tr><td>4</td><td>\\(1{,}55 \\times10^{4}\\)</td><td>4</td></tr><tr><td>5</td><td>\\(4{,}77 \\times10^{5}\\)</td><td>6</td></tr><tr><td>6</td><td>\\(1{,}50 \\times10^{7}\\)</td><td>7</td></tr><tr><td>8</td><td>\\(1{,}53 \\times10^{10}\\)</td><td>10</td></tr><tr><td>10</td><td>\\(1{,}60 \\times10^{13}\\)</td><td>13</td></tr></table>",
+      "O exemplo clássico de mal condicionamento é a matriz de Hilbert, \\(h_{ij} = 1/(i + j - 1)\\), que aparece ao ajustar polinômios por mínimos quadrados na base 1, \\(x\\), \\(x^{2}\\), …. Os números de condição (norma 2) crescem explosivamente:",
+      "<table><tr><th>\\(n\\)</th><th>\\(\\kappa _{2}(H_{n})\\)</th><th>dígitos perdidos \\(\\approx\\)</th></tr><tr><td>3</td><td>\\(5{,}24 \\times10^{2}\\)</td><td>3</td></tr><tr><td>4</td><td>\\(1{,}55 \\times10^{4}\\)</td><td>4</td></tr><tr><td>5</td><td>\\(4{,}77 \\times10^{5}\\)</td><td>6</td></tr><tr><td>6</td><td>\\(1{,}50 \\times10^{7}\\)</td><td>7</td></tr><tr><td>8</td><td>\\(1{,}53 \\times10^{10}\\)</td><td>10</td></tr><tr><td>10</td><td>\\(1{,}60 \\times10^{13}\\)</td><td>13</td></tr></table>",
       "Com \\(n = 10\\), só sobram uns 3 dígitos confiáveis, e nenhum pivoteamento salva isso: o problema é do sistema, não do algoritmo. Um determinante pequeno <i>não</i> indica mal condicionamento (multiplique A por 0,1 e o determinante cai \\(10^{n}\\) vezes sem mudar \\(\\kappa\\)). Verifique com numpy.linalg.cond. Um resíduo pequeno \\(\\| b - A\\bar{x}\\|\\) tampouco garante erro pequeno quando \\(\\kappa\\) é grande.",
       "Dois remédios práticos quando \\(\\kappa\\) é grande. Primeiro, <b>refinamento iterativo</b>: calcule o resíduo \\(\\mathbf{r}=\\mathbf{b}-A\\bar{\\mathbf{x}}\\) em precisão maior, resolva \\(A\\,\\delta=\\mathbf{r}\\) com a LU já pronta e corrija \\(\\bar{\\mathbf{x}}+\\delta\\); um ou dois passos recuperam dígitos a custo \\(O(n^{2})\\). Segundo, reformular o problema: no ajuste de polinômios, trocar a base \\(1,x,x^2,\\dots\\) por polinômios ortogonais (Legendre, Chebyshev) leva a matrizes com \\(\\kappa\\) pequeno. Em análise estrutural, um \\(\\kappa\\) enorme costuma denunciar um modelo mal vinculado, como uma treliça quase mecanismo, e aí a correção é na engenharia, não no algoritmo."
      ]
@@ -706,11 +706,11 @@
    "exemplos": [
     {
      "q": "Use a fatoração LU do exemplo do conteúdo (\\(L = \\begin{bmatrix}1&0&0\\\\2/3&1&0\\\\-2/3&1/5&1\\end{bmatrix}\\), \\(U = \\begin{bmatrix}-3&-1&2\\\\0&5/3&2/3\\\\0&0&1/5\\end{bmatrix}\\) e \\(P\\), que troca a ordem das linhas para \\((L_{2}, L_{3}, L_{1})\\)) para resolver \\(Ax = b\\), com \\(b = (8, -11, -3)\\).",
-     "r": "\\(Pb\\) reordena \\(b\\) para \\((-11, -3, 8)\\). Substituição progressiva \\(Ly = Pb\\): \\(y_{1} = -11\\); \\(y_{2} = -3 - (2/3)(-11) = -3 + 22/3 = 13/3\\); \\[y_{3} = 8 - (-2/3)(-11) - (1/5)(13/3) = 8 - 22/3 - 13/15 = (120 - 110 - 13)/15 = -1/5\\]. Retrossubstituição \\(Ux = y\\): \\(x_{3} = (-1/5)/(1/5) = -1\\); \\(x_{2} = (13/3 - (2/3)(-1))/(5/3) = (15/3)/(5/3) = 3\\); \\(x_{1} = (-11 + x_{2} - 2x_{3})/(-3) = (-11 + 3 + 2)/(-3) = 2\\). <b>\\(x = (2, 3, -1)\\)</b>."
+     "r": "\\(Pb\\) reordena \\(b\\) para \\((-11, -3, 8)\\). Substituição progressiva \\(Ly = Pb\\): \\(y_{1} = -11\\); \\(y_{2} = -3 - (2/3)(-11) = -3 + 22/3 = 13/3\\); \\[y_{3} = 8 - (-2/3)(-11) - (1/5)(13/3) = 8 - 22/3 - 13/15 = (120 - 110 - 13)/15 = -1/5.\\] Retrossubstituição \\(Ux = y\\): \\(x_{3} = (-1/5)/(1/5) = -1\\); \\(x_{2} = (13/3 - (2/3)(-1))/(5/3) = (15/3)/(5/3) = 3\\); \\(x_{1} = (-11 + x_{2} - 2x_{3})/(-3) = (-11 + 3 + 2)/(-3) = 2\\). <b>\\(x = (2, 3, -1)\\)</b>."
     },
     {
      "q": "Calcule \\(\\kappa _{\\infty}\\) de \\(A = \\begin{bmatrix}1&1\\\\1&1{,}0001\\end{bmatrix}\\) e explique por que trocar \\(b_{2} = 2{,}0001\\) por 2,0002 muda tanto a solução.",
-     "r": "\\(\\det A = 1{,}0001 - 1 = 10^{-4}\\), então \\[A^{-1} = 10^{4}\\begin{bmatrix}1{,}0001&-1\\\\-1&1\\end{bmatrix} = \\begin{bmatrix}10001&-10000\\\\-10000&10000\\end{bmatrix}\\]. \\(\\| A\\| _{\\infty} = \\max (2; 2{,}0001) = 2{,}0001\\) e \\(\\| A^{-1}\\| _{\\infty} = 20001\\). \\(\\kappa _{\\infty} \\approx40004\\). A perturbação relativa em b é \\(10^{-4}/2{,}0001 \\approx5 \\times10^{-5}\\); multiplicada por \\(\\kappa\\), o limite para a mudança relativa em x é \\(\\approx2\\), ou seja, 200%. De fato x foi de (1, 1) para (0, 2)."
+     "r": "\\(\\det A = 1{,}0001 - 1 = 10^{-4}\\), então \\[A^{-1} = 10^{4}\\begin{bmatrix}1{,}0001&-1\\\\-1&1\\end{bmatrix} = \\begin{bmatrix}10001&-10000\\\\-10000&10000\\end{bmatrix}.\\] \\(\\| A\\| _{\\infty} = \\max (2; 2{,}0001) = 2{,}0001\\) e \\(\\| A^{-1}\\| _{\\infty} = 20001\\). \\(\\kappa _{\\infty} \\approx40004\\). A perturbação relativa em \\(b\\) é \\(10^{-4}/2{,}0001 \\approx5 \\times10^{-5}\\); multiplicada por \\(\\kappa\\), o limite para a mudança relativa em \\(x\\) é \\(\\approx2\\), ou seja, 200%. De fato \\(x\\) foi de (1, 1) para (0, 2)."
     }
    ],
    "erros": [
@@ -735,7 +735,7 @@
     },
     {
      "nivel": "médio",
-     "q": "Ache a fatoração LU (sem pivoteamento) de \\(A = \\begin{bmatrix}4&3\\\\6&3\\end{bmatrix}\\) e use-a para calcular det A.",
+     "q": "Ache a fatoração LU (sem pivoteamento) de \\(A = \\begin{bmatrix}4&3\\\\6&3\\end{bmatrix}\\) e use-a para calcular \\(\\det A\\).",
      "r": "\\(m_{21} = 6/4 = 1{,}5\\). \\(U = \\begin{bmatrix}4&3\\\\0&3 - 1{,}5\\cdot3\\end{bmatrix} = \\begin{bmatrix}4&3\\\\0&-1{,}5\\end{bmatrix}\\), \\(L = \\begin{bmatrix}1&0\\\\1{,}5&1\\end{bmatrix}\\). \\(\\det A = 4 \\times(-1{,}5) = -6\\) (confira: \\(4\\cdot3 - 3\\cdot6 = -6\\)).",
      "gab": {
       "t": "num",
@@ -849,14 +849,14 @@
     {
      "q": "Qual é a ordem de grandeza do custo da eliminação de Gauss para uma matriz densa \\(n \\times n\\)?",
      "alts": [
-      "n",
+      "\\(n\\)",
       "\\(n^{2}\\)",
-      "n log n",
-      "n!",
+      "\\(n\\log n\\)",
+      "\\(n!\\)",
       "\\(2n^{3}/3\\)"
      ],
      "c": 4,
-     "com": "A eliminação faz \\(\\approx2n^{3}/3\\) flops; as substituições triangulares é que custam \\(O(n^{2})\\). n! é o custo de Cramer com cofatores."
+     "com": "A eliminação faz \\(\\approx2n^{3}/3\\) flops; as substituições triangulares é que custam \\(O(n^{2})\\). \\(n!\\) é o custo de Cramer com cofatores."
     },
     {
      "q": "O objetivo principal do pivoteamento parcial é",
@@ -892,7 +892,7 @@
       "Calcula autovalores de graça"
      ],
      "c": 0,
-     "com": "Fatorar custa \\(2n^{3}/3\\) uma vez; cada novo b sai por duas substituições triangulares. LU não resolve matriz singular, continua precisando de pivoteamento em geral e não altera o condicionamento."
+     "com": "Fatorar custa \\(2n^{3}/3\\) uma vez; cada novo \\(b\\) sai por duas substituições triangulares. LU não resolve matriz singular, continua precisando de pivoteamento em geral e não altera o condicionamento."
     }
    ],
    "cards": [
@@ -964,7 +964,7 @@
     {
      "h": "A ideia: transformar Ax = b num ponto fixo",
      "p": [
-      "Separe \\(A = D + L + U\\), com D a diagonal, L a parte estritamente inferior e U a estritamente superior. A equação i, isolando \\(x_{i}\\), fica \\(x_{i} = (b_{i} - \\sum_{j\\ne i} a_{ij}x_{j})/a_{ii}\\). Se você tem um chute \\(x^{(k)}\\), pode usar o lado direito para produzir \\(x^{(k+1)}\\). Isso é uma iteração de ponto fixo \\(x^{(k+1)} = T x^{(k)} + c\\), a mesma ideia do conteúdo de zeros de funções, agora em n dimensões.",
+      "Separe \\(A = D + L + U\\), com \\(D\\) a diagonal, \\(L\\) a parte estritamente inferior e \\(U\\) a estritamente superior. A equação \\(i\\), isolando \\(x_{i}\\), fica \\(x_{i} = (b_{i} - \\sum_{j\\ne i} a_{ij}x_{j})/a_{ii}\\). Se você tem um chute \\(x^{(k)}\\), pode usar o lado direito para produzir \\(x^{(k+1)}\\). Isso é uma iteração de ponto fixo \\(x^{(k+1)} = T x^{(k)} + c\\), a mesma ideia do conteúdo de zeros de funções, agora em \\(n\\) dimensões.",
       "Por que não usar Gauss? Uma matriz esparsa vinda de uma malha \\(1000 \\times1000\\) tem \\(10^{6}\\) incógnitas e só \\(\\approx5 \\times10^{6}\\) elementos não nulos. A fatoração LU preenche boa parte dos zeros (o chamado fill-in), exigindo memória e tempo enormes. Uma iteração de Jacobi custa só um produto matriz-vetor, proporcional ao número de não nulos.",
       "Outra vantagem: você para quando a precisão basta. Se os dados têm 3 dígitos, não faz sentido pagar por 16. E um bom chute inicial (a solução do passo de tempo anterior, por exemplo) corta muitas iterações.",
       "Os números de memória deixam claro o problema. A matriz do calor numa malha de \\(1000 \\times1000\\) tem cerca de \\(5\\times 10^6\\) elementos não nulos, uns 40 MB em precisão dupla. Ordenando os nós linha a linha, ela é uma matriz de banda com largura \\(\\approx1000\\), e a LU preenche toda essa banda: da ordem de \\(10^9\\) números, vários gigabytes, e \\(\\approx 10^{12}\\) operações. Um passo de Jacobi custa \\(\\approx 5\\times 10^6\\) operações, e mesmo milhares de passos saem mais baratos que uma única fatoração."
@@ -975,19 +975,19 @@
      "p": [
       "No método de <b>Jacobi</b>, todas as componentes novas são calculadas com o vetor antigo: \\(x_{i}^{(k+1)} = (b_{i} - \\sum_{j\\ne i} a_{ij}x_{j}^{(k)})/a_{ii}\\). Em forma matricial, \\(T_{J} = -D^{-1}(L + U)\\). As componentes são independentes, o que facilita paralelizar.",
       "No <b>Gauss-Seidel</b>, cada componente nova é usada assim que fica pronta: \\(x_{i}^{(k+1)} = (b_{i} - \\sum_{j\\lt i} a_{ij}x_{j}^{(k+1)} - \\sum_{j\\gt i} a_{ij}x_{j}^{(k)})/a_{ii}\\), e \\(T_{\\mathrm{GS}} = -(D + L)^{-1}U\\). Ocupa só um vetor na memória e, em geral, converge mais rápido.",
-      "Compare os dois no sistema \\[4x_{1} - x_{2} + x_{3} = 12,\\quad -x_{1} + 4x_{2} - 2x_{3} = -1,\\quad x_{1} - 2x_{2} + 4x_{3} = 5\\], de solução exata (3, 1, 1), partindo de \\(x^{(0)} = (0, 0, 0)\\). A última coluna é o erro máximo \\(\\| x^{(k)} - x\\| _{\\infty}\\):",
-      "<table><tr><th>k</th><th>Jacobi \\(x^{(k)}\\)</th><th>erro J</th><th>Gauss-Seidel \\(x^{(k)}\\)</th><th>erro GS</th></tr><tr><td>1</td><td>\\((3; -0{,}25; 1{,}25)\\)</td><td>1,25</td><td>(3; 0,5; 0,75)</td><td>0,50</td></tr><tr><td>2</td><td>(2,625; 1,125; 0,375)</td><td>0,625</td><td>(2,9375; 0,859375; 0,945313)</td><td>0,14</td></tr><tr><td>3</td><td>(3,1875; 0,59375; 1,15625)</td><td>0,41</td><td>(2,978516; 0,967285; 0,989014)</td><td>\\(3{,}3 \\times10^{-2}\\)</td></tr><tr><td>4</td><td>(2,859375; 1,125; 0,75)</td><td>0,25</td><td>(2,994568; 0,993149; 0,997932)</td><td>\\(6{,}9 \\times10^{-3}\\)</td></tr><tr><td>5</td><td>(3,093750; 0,839844; 1,097656)</td><td>0,16</td><td>(2,998804; 0,998667; 0,999633)</td><td>\\(1{,}3 \\times10^{-3}\\)</td></tr><tr><td>6</td><td>(2,935547; 1,072266; 0,896484)</td><td>0,10</td><td>(2,999759; 0,999756; 0,999938)</td><td>\\(2{,}4 \\times10^{-4}\\)</td></tr><tr><td>8</td><td>(2,969971; 1,037109; 0,955078)</td><td>\\(4{,}5 \\times10^{-2}\\)</td><td>(2,999992; 0,999993; 0,999999)</td><td>\\(8{,}1 \\times10^{-6}\\)</td></tr></table>",
+      "Compare os dois no sistema \\[4x_{1} - x_{2} + x_{3} = 12,\\quad -x_{1} + 4x_{2} - 2x_{3} = -1,\\quad x_{1} - 2x_{2} + 4x_{3} = 5,\\] de solução exata (3, 1, 1), partindo de \\(x^{(0)} = (0, 0, 0)\\). A última coluna é o erro máximo \\(\\| x^{(k)} - x\\| _{\\infty}\\):",
+      "<table><tr><th>\\(k\\)</th><th>Jacobi \\(x^{(k)}\\)</th><th>erro \\(J\\)</th><th>Gauss-Seidel \\(x^{(k)}\\)</th><th>erro GS</th></tr><tr><td>1</td><td>\\((3; -0{,}25; 1{,}25)\\)</td><td>1,25</td><td>(3; 0,5; 0,75)</td><td>0,50</td></tr><tr><td>2</td><td>(2,625; 1,125; 0,375)</td><td>0,625</td><td>(2,9375; 0,859375; 0,945313)</td><td>0,14</td></tr><tr><td>3</td><td>(3,1875; 0,59375; 1,15625)</td><td>0,41</td><td>(2,978516; 0,967285; 0,989014)</td><td>\\(3{,}3 \\times10^{-2}\\)</td></tr><tr><td>4</td><td>(2,859375; 1,125; 0,75)</td><td>0,25</td><td>(2,994568; 0,993149; 0,997932)</td><td>\\(6{,}9 \\times10^{-3}\\)</td></tr><tr><td>5</td><td>(3,093750; 0,839844; 1,097656)</td><td>0,16</td><td>(2,998804; 0,998667; 0,999633)</td><td>\\(1{,}3 \\times10^{-3}\\)</td></tr><tr><td>6</td><td>(2,935547; 1,072266; 0,896484)</td><td>0,10</td><td>(2,999759; 0,999756; 0,999938)</td><td>\\(2{,}4 \\times10^{-4}\\)</td></tr><tr><td>8</td><td>(2,969971; 1,037109; 0,955078)</td><td>\\(4{,}5 \\times10^{-2}\\)</td><td>(2,999992; 0,999993; 0,999999)</td><td>\\(8{,}1 \\times10^{-6}\\)</td></tr></table>",
       "Em 8 passos, Gauss-Seidel tem 5 casas corretas e Jacobi ainda erra na segunda. O código de Gauss-Seidel é curto:",
       "<code>import numpy as np<br>def gauss_seidel(A, b, x, tol=1e-8, kmax=500):<br>&nbsp;&nbsp;&nbsp;&nbsp;n = len(b)<br>&nbsp;&nbsp;&nbsp;&nbsp;for k in range(kmax):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x_ant = x.copy()<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for i in range(n):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s = A[i, :i] @ x[:i] + A[i, i+1:] @ x[i+1:]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x[i] = (b[i] - s) / A[i, i]<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if np.max(abs(x - x_ant)) &lt; tol * np.max(abs(x)):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return x, k + 1<br>&nbsp;&nbsp;&nbsp;&nbsp;raise RuntimeError(\"não convergiu\")</code>",
-      "Para ver de onde vem a forma matricial, escreva \\(A\\mathbf{x}=\\mathbf{b}\\) como \\(D\\mathbf{x}=\\mathbf{b}-(L+U)\\mathbf{x}\\) e itere: \\(\\mathbf{x}^{(k+1)}=D^{-1}[\\mathbf{b}-(L+U)\\mathbf{x}^{(k)}]\\), que é Jacobi. Em Gauss-Seidel, a parte L já usa os valores novos: \\((D+L)\\mathbf{x}^{(k+1)}=\\mathbf{b}-U\\mathbf{x}^{(k)}\\), um sistema triangular resolvido por substituição progressiva a cada passo. Ninguém calcula \\(D^{-1}\\) ou \\((D+L)^{-1}\\) explicitamente: essas matrizes só servem para a análise de convergência.",
-      "Um teste rápido à mão com o exercício fácil: em \\(10x_1+x_2=11\\), \\(2x_1+10x_2=12\\), Gauss-Seidel a partir de (0, 0) dá \\(x_1=1{,}1\\) e, já com esse valor, \\(x_2=(12-2{,}2)/10=0{,}98\\); no passo seguinte, \\(x_1=(11-0{,}98)/10=1{,}002\\) e \\(x_2=(12-2{,}004)/10=0{,}9996\\). Em dois passos o erro já é \\(2\\times 10^{-3}\\), contra \\(2\\times 10^{-2}\\) de Jacobi no mesmo número de passos."
+      "Para ver de onde vem a forma matricial, escreva \\(A\\mathbf{x}=\\mathbf{b}\\) como \\(D\\mathbf{x}=\\mathbf{b}-(L+U)\\mathbf{x}\\) e itere: \\(\\mathbf{x}^{(k+1)}=D^{-1}[\\mathbf{b}-(L+U)\\mathbf{x}^{(k)}]\\), que é Jacobi. Em Gauss-Seidel, a parte \\(L\\) já usa os valores novos: \\((D+L)\\mathbf{x}^{(k+1)}=\\mathbf{b}-U\\mathbf{x}^{(k)}\\), um sistema triangular resolvido por substituição progressiva a cada passo. Ninguém calcula \\(D^{-1}\\) ou \\((D+L)^{-1}\\) explicitamente: essas matrizes só servem para a análise de convergência.",
+      "Um teste rápido à mão: em \\(10x_1+x_2=11\\), \\(2x_1+10x_2=12\\), Gauss-Seidel a partir de (0, 0) dá \\(x_1=1{,}1\\) e, já com esse valor, \\(x_2=(12-2{,}2)/10=0{,}98\\); no passo seguinte, \\(x_1=(11-0{,}98)/10=1{,}002\\) e \\(x_2=(12-2{,}004)/10=0{,}9996\\). Em dois passos o erro já é \\(2\\times 10^{-3}\\), contra \\(2\\times 10^{-2}\\) de Jacobi no mesmo número de passos."
      ]
     },
     {
      "h": "Quando converge: raio espectral e critérios práticos",
      "p": [
       "O erro \\(e^{(k)} = x^{(k)} - x\\) obedece \\(e^{(k+1)} = T e^{(k)}\\), então \\(e^{(k)} = T^{k}e^{(0)}\\). A iteração converge para qualquer chute <b>se e somente se</b> o raio espectral (maior |autovalor|) satisfaz \\(\\rho (T) \\lt1\\), e o erro cai como \\(\\rho ^{k}\\). No exemplo, \\(\\rho (T_{J}) \\approx0{,}683\\) e \\(\\rho (T_{\\mathrm{GS}}) \\approx0{,}177\\), o que explica a diferença na tabela: cada passo de Jacobi reduz o erro em \\(\\approx32\\)%, cada passo de Gauss-Seidel em \\(\\approx82\\)%. Para ganhar um dígito, Jacobi precisa de \\(\\approx-1/\\log _{10}0{,}683 \\approx6\\) passos; Gauss-Seidel, de \\(\\approx1{,}3\\).",
-      "Calcular autovalores dá trabalho, então usamos condições suficientes. O <b>critério das linhas</b> (diagonal estritamente dominante): \\(|a_{ii}| \\gt\\sum _{j\\ne i} |a_{ij}|\\) em toda linha garante a convergência de Jacobi e de Gauss-Seidel. O <b>critério de Sassenfeld</b> é específico de Gauss-Seidel e mais fraco de satisfazer: defina \\(\\beta _{1} = \\sum_{j\\gt1}|a_{1j}|/|a_{11}|\\) e \\(\\beta _{i} = (\\sum_{j\\lt i} |a_{ij}|\\beta _{j} + \\sum_{j\\gt i} |a_{ij}|)/|a_{ii}|\\); se \\(\\max \\beta _{i} \\lt1\\), Gauss-Seidel converge. Matrizes simétricas positivas definidas também garantem a convergência de Gauss-Seidel.",
+      "Calcular autovalores dá trabalho, então usamos condições suficientes. O <b>critério das linhas</b> (diagonal estritamente dominante): \\(|a_{ii}| \\gt\\sum _{j\\ne i} |a_{ij}|\\) em toda linha garante a convergência de Jacobi e de Gauss-Seidel. O <b>critério de Sassenfeld</b> é específico de Gauss-Seidel e mais fácil de satisfazer: defina \\(\\beta _{1} = \\sum_{j\\gt1}|a_{1j}|/|a_{11}|\\) e \\(\\beta _{i} = (\\sum_{j\\lt i} |a_{ij}|\\beta _{j} + \\sum_{j\\gt i} |a_{ij}|)/|a_{ii}|\\); se \\(\\max \\beta _{i} \\lt1\\), Gauss-Seidel converge. Matrizes simétricas positivas definidas também garantem a convergência de Gauss-Seidel.",
       "Esses critérios são suficientes, não necessários: falhar neles não prova divergência. Às vezes basta reordenar as equações para obter dominância diagonal. E Gauss-Seidel não é sempre melhor: há matrizes em que Jacobi converge e Gauss-Seidel diverge, e vice-versa. Para matrizes tridiagonais (consistentemente ordenadas) vale \\(\\rho (T_{\\mathrm{GS}}) = \\rho (T_{J})^{2}\\), e Gauss-Seidel é exatamente duas vezes mais rápido.",
       "O raio espectral também dá uma estimativa de erro útil na prática. Como \\(\\mathbf{x}-\\mathbf{x}^{(k)}\\) é aproximadamente um múltiplo do autovetor dominante, vale \\[\\|\\mathbf{x}-\\mathbf{x}^{(k)}\\|\\approx\\frac{\\rho}{1-\\rho}\\,\\|\\mathbf{x}^{(k)}-\\mathbf{x}^{(k-1)}\\|,\\] e \\(\\rho\\) pode ser estimado pela razão entre dois passos sucessivos. Com \\(\\rho=0{,}99\\), um passo de \\(10^{-6}\\) ainda esconde um erro de \\(\\approx 10^{-4}\\): é o alerta do terceiro erro comum deste conteúdo, agora com número."
      ]
@@ -995,7 +995,7 @@
     {
      "h": "Aplicação: temperatura numa placa e o SOR",
      "p": [
-      "Numa placa em regime permanente, a temperatura satisfaz a equação de Laplace, \\(\\nabla ^{2}T = 0\\). Discretizando numa malha de espaçamento h com diferenças finitas, cada nó interno obedece \\(T_{i,j} = (T_{i+1,j} + T_{i-1,j} + T_{i,j+1} + T_{i,j-1})/4\\): a temperatura é a média dos quatro vizinhos. Aplicar essa média repetidamente é exatamente Jacobi (ou Gauss-Seidel, se você atualizar no lugar). O mesmo vale para o potencial elétrico numa região sem cargas e para a pressão em escoamentos lentos.",
+      "Numa placa em regime permanente, a temperatura satisfaz a equação de Laplace, \\(\\nabla ^{2}T = 0\\). Discretizando numa malha de espaçamento \\(h\\) com diferenças finitas, cada nó interno obedece \\(T_{i,j} = (T_{i+1,j} + T_{i-1,j} + T_{i,j+1} + T_{i,j-1})/4\\): a temperatura é a média dos quatro vizinhos. Aplicar essa média repetidamente é exatamente Jacobi (ou Gauss-Seidel, se você atualizar no lugar). O mesmo vale para o potencial elétrico numa região sem cargas e para a pressão em escoamentos lentos.",
       "A matriz desse problema tem 4 na diagonal e no máximo quatro \\(-1\\) por linha: dominância diagonal fraca, mas convergência garantida (a matriz é simétrica positiva definida). O defeito é a lentidão em malhas finas: \\(\\rho (T_{J}) = \\cos (\\pi h) \\to1\\) quando \\(h \\to0\\), e o número de iterações cresce como \\(1/h^{2}\\).",
       "A correção clássica é a <b>sobrerrelaxação sucessiva</b> (SOR): calcule o valor de Gauss-Seidel e ande um pouco além, \\(x_{i}^{\\text{novo}} = (1 - \\omega )x_{i}^{\\text{antigo}} + \\omega x_{i}^{\\mathrm{GS}}\\), com \\(1 \\lt\\omega \\lt2\\). Com o \\(\\omega\\) ótimo, o número de iterações cai de \\(\\sim 1/h^{2}\\) para \\(\\sim 1/h\\). Hoje, para sistemas grandes, usa-se gradientes conjugados (matrizes simétricas positivas definidas) ou GMRES com precondicionadores, mas a lógica de ponto fixo e raio espectral que você viu aqui continua sendo a base.",
       "Os números mostram o tamanho do ganho. Numa malha quadrada com \\(h=1/50\\) (2401 nós internos), \\(\\rho(T_J)=\\cos(\\pi h)\\approx 0{,}998\\), e reduzir o erro por \\(10^6\\) exige \\(\\approx7000\\) iterações de Jacobi e \\(\\approx3500\\) de Gauss-Seidel. O \\(\\omega\\) ótimo do SOR para esse problema é \\(\\omega=2/(1+\\operatorname{sen}\\pi h)\\approx 1{,}882\\), com \\(\\rho=\\omega-1\\approx 0{,}882\\), e a mesma redução sai em \\(\\approx110\\) iterações. Para malhas ainda mais finas, métodos <b>multigrid</b> atacam o problema em várias resoluções ao mesmo tempo e chegam a um custo proporcional ao número de nós, o ótimo possível."
@@ -1043,7 +1043,7 @@
     {
      "nivel": "fácil",
      "q": "Faça 2 iterações de Jacobi para \\(10x_{1} + x_{2} = 11\\), \\(2x_{1} + 10x_{2} = 12\\), com \\(x^{(0)} = (0, 0)\\). Qual a solução exata?",
-     "r": "\\(x^{(1)} = (11/10; 12/10) = (1{,}1; 1{,}2)\\). \\[x^{(2)} = ((11 - 1{,}2)/10; (12 - 2{,}2)/10) = (0{,}98; 0{,}98)\\]. Solução exata: (1, 1) (confira: \\(10 + 1 = 11, 2 + 10 = 12\\)).",
+     "r": "\\(x^{(1)} = (11/10; 12/10) = (1{,}1; 1{,}2)\\). \\[x^{(2)} = ((11 - 1{,}2)/10; (12 - 2{,}2)/10) = (0{,}98; 0{,}98).\\] Solução exata: (1, 1) (confira: \\(10 + 1 = 11, 2 + 10 = 12\\)).",
      "gab": {
       "t": "num",
       "v": [
@@ -1072,7 +1072,7 @@
     {
      "nivel": "difícil",
      "q": "Um método tem \\(\\rho (T) = 0{,}9\\). Quantas iterações são necessárias para reduzir o erro por um fator \\(10^{6}\\)? E com \\(\\rho = 0{,}9^{2} = 0{,}81\\)?",
-     "r": "\\[\\rho ^{k} \\le10^{-6} \\Rightarrow k \\ge6/(-\\log _{10}0{,}9) = 6/0{,}04576 \\approx131{,}1\\], ou seja, 132 iterações. Com \\(\\rho = 0{,}81\\): \\(k \\ge6/0{,}09151 \\approx65{,}6\\), ou seja, 66: metade, que é exatamente o ganho de Gauss-Seidel sobre Jacobi numa matriz tridiagonal.",
+     "r": "\\[\\rho ^{k} \\le10^{-6} \\Rightarrow k \\ge6/(-\\log _{10}0{,}9) = 6/0{,}04576 \\approx131{,}1,\\] ou seja, 132 iterações. Com \\(\\rho = 0{,}81\\): \\(k \\ge6/0{,}09151 \\approx65{,}6\\), ou seja, 66: metade, que é exatamente o ganho de Gauss-Seidel sobre Jacobi numa matriz tridiagonal.",
      "gab": {
       "t": "num",
       "v": [
@@ -1172,7 +1172,7 @@
      "alts": [
       "\\(\\det T \\lt1\\)",
       "A simétrica",
-      "T diagonal",
+      "\\(T\\) diagonal",
       "\\(\\rho (T) \\lt1\\)",
       "\\(\\| T\\| \\gt1\\)"
      ],
@@ -1235,7 +1235,7 @@
     },
     {
      "f": "SOR",
-     "v": "\\[x^{\\text{novo}} = (1 - \\omega )x^{\\text{antigo}} + \\omega x^{\\mathrm{GS}}\\], \\(1 \\lt\\omega \\lt2\\)"
+     "v": "\\[x^{\\text{novo}} = (1 - \\omega )x^{\\text{antigo}} + \\omega x^{\\mathrm{GS}},\\] \\(1 \\lt\\omega \\lt2\\)"
     }
    ],
    "le": "Ruggiero & Lopes, Cálculo Numérico, cap. 3 (métodos iterativos: Gauss-Jacobi e Gauss-Seidel, critérios das linhas e de Sassenfeld); Burden & Faires, Análise Numérica, cap. 7.",
@@ -1285,38 +1285,38 @@
     {
      "h": "O polinômio interpolador e a forma de Lagrange",
      "p": [
-      "Dados n + 1 pontos \\((x_{0}, y_{0})\\), …, \\((x_{n}, y_{n})\\) com abscissas distintas, existe <b>um único</b> polinômio p de grau \\(\\le n\\) com \\(p(x_{i}) = y_{i}\\). A unicidade é fácil de ver: a diferença entre dois deles seria um polinômio de grau \\(\\le n\\) com n + 1 raízes, logo identicamente nulo. Escrever \\(p = a_{0} + a_{1}x + \\dots\\) e resolver o sistema de Vandermonde funciona, mas a matriz é muito mal condicionada para n grande.",
+      "Dados \\(n + 1\\) pontos \\((x_{0}, y_{0})\\), …, \\((x_{n}, y_{n})\\) com abscissas distintas, existe <b>um único</b> polinômio \\(p\\) de grau \\(\\le n\\) com \\(p(x_{i}) = y_{i}\\). A unicidade é fácil de ver: a diferença entre dois deles seria um polinômio de grau \\(\\le n\\) com \\(n + 1\\) raízes, logo identicamente nulo. Escrever \\(p = a_{0} + a_{1}x + \\dots\\) e resolver o sistema de Vandermonde funciona, mas a matriz é muito mal condicionada para \\(n\\) grande.",
       "A forma de <b>Lagrange</b> escreve o polinômio diretamente: \\(p(x) = \\sum y_{i} L_{i}(x)\\), com \\(L_{i}(x) = \\prod _{j\\ne i} (x - x_{j})/(x_{i} - x_{j})\\). Cada \\(L_{i}\\) vale 1 em \\(x_{i}\\) e 0 nos outros nós, então a soma passa por todos os pontos. É ótima para teoria e para deduzir fórmulas (as regras de integração do conteúdo 7 saem daqui).",
       "Exemplo: pontos (1, 1), (2, 3), (4, 2). Em \\(x = 3\\): \\(L_{0}(3) = (3 - 2)(3 - 4)/[(1 - 2)(1 - 4)] = -1/3\\), \\(L_{1}(3) = (3 - 1)(3 - 4)/[(2 - 1)(2 - 4)] = 1\\), \\(L_{2}(3) = (3 - 1)(3 - 2)/[(4 - 1)(4 - 2)] = 1/3\\). Então \\(p(3) = 1(-1/3) + 3(1) + 2(1/3) = 10/3 \\approx3{,}333\\).",
-      "Para cálculo numérico de verdade, use a <b>fórmula baricêntrica</b> de Lagrange: com pesos \\(w_i=1/\\prod_{j\\ne i}(x_i-x_j)\\) calculados uma vez, \\[p(x)=\\frac{\\sum_i \\frac{w_i}{x-x_i}\\,y_i}{\\sum_i \\frac{w_i}{x-x_i}}.\\] Cada avaliação custa O(n), é estável mesmo com milhares de nós e acrescentar um ponto só exige atualizar os pesos. É a forma usada pelo <code>scipy.interpolate.BarycentricInterpolator</code>."
+      "Para cálculo numérico de verdade, use a <b>fórmula baricêntrica</b> de Lagrange: com pesos \\(w_i=1/\\prod_{j\\ne i}(x_i-x_j)\\) calculados uma vez, \\[p(x)=\\frac{\\sum_i \\frac{w_i}{x-x_i}\\,y_i}{\\sum_i \\frac{w_i}{x-x_i}}.\\] Cada avaliação custa \\(O(n)\\), é estável mesmo com milhares de nós e acrescentar um ponto só exige atualizar os pesos. É a forma usada pelo <code>scipy.interpolate.BarycentricInterpolator</code>."
      ]
     },
     {
      "h": "Forma de Newton e diferenças divididas",
      "p": [
-      "A forma de Newton organiza o mesmo polinômio de modo que acrescentar um ponto não obrigue a refazer tudo: \\[p(x) = f[x_{0}] + f[x_{0},x_{1}](x - x_{0}) + f[x_{0},x_{1},x_{2}](x - x_{0})(x - x_{1}) + \\dots\\]. Os coeficientes são as <b>diferenças divididas</b>, definidas recursivamente por \\(f[x_{i}] = y_{i}\\) e \\(f[x_{i},\\dots ,x_{i+k}] = (f[x_{i+1},\\dots ,x_{i+k}] - f[x_{i},\\dots ,x_{i+k-1}])/(x_{i+k} - x_{i})\\).",
+      "A forma de Newton organiza o mesmo polinômio de modo que acrescentar um ponto não obrigue a refazer tudo: \\[p(x) = f[x_{0}] + f[x_{0},x_{1}](x - x_{0}) + f[x_{0},x_{1},x_{2}](x - x_{0})(x - x_{1}) + \\dots.\\] Os coeficientes são as <b>diferenças divididas</b>, definidas recursivamente por \\(f[x_{i}] = y_{i}\\) e \\(f[x_{i},\\dots ,x_{i+k}] = (f[x_{i+1},\\dots ,x_{i+k}] - f[x_{i},\\dots ,x_{i+k-1}])/(x_{i+k} - x_{i})\\).",
       "Para os mesmos pontos (1, 1), (2, 3), (4, 2), a tabela fica:",
       "<table><tr><th>\\(x_{i}\\)</th><th>\\(f[x_{i}]\\)</th><th>ordem 1</th><th>ordem 2</th></tr><tr><td>1</td><td>1</td><td>\\((3 - 1)/(2 - 1) = 2\\)</td><td>\\((-1/2 - 2)/(4 - 1) = -5/6\\)</td></tr><tr><td>2</td><td>3</td><td>\\((2 - 3)/(4 - 2) = -1/2\\)</td><td></td></tr><tr><td>4</td><td>2</td><td></td><td></td></tr></table>",
-      "Os coeficientes são a primeira linha: \\(p(x) = 1 + 2(x - 1) - (5/6)(x - 1)(x - 2)\\), e \\(p(3) = 1 + 4 - 5/3 = 10/3\\), como antes. A avaliação se faz em forma aninhada (tipo Horner), com O(n) operações:",
+      "Os coeficientes são a primeira linha: \\(p(x) = 1 + 2(x - 1) - (5/6)(x - 1)(x - 2)\\), e \\(p(3) = 1 + 4 - 5/3 = 10/3\\), como antes. A avaliação se faz em forma aninhada (tipo Horner), com \\(O(n)\\) operações:",
       "<code>def dif_divididas(x, y):<br>&nbsp;&nbsp;&nbsp;&nbsp;c = list(y)<br>&nbsp;&nbsp;&nbsp;&nbsp;n = len(x)<br>&nbsp;&nbsp;&nbsp;&nbsp;for k in range(1, n):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for i in range(n - 1, k - 1, -1):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c[i] = (c[i] - c[i-1]) / (x[i] - x[i-k])<br>&nbsp;&nbsp;&nbsp;&nbsp;return c                      # [f[x0], f[x0,x1], ...]<br><br>def newton_aval(c, x, t):<br>&nbsp;&nbsp;&nbsp;&nbsp;p = c[-1]<br>&nbsp;&nbsp;&nbsp;&nbsp;for k in range(len(c) - 2, -1, -1):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;p = p * (t - x[k]) + c[k]<br>&nbsp;&nbsp;&nbsp;&nbsp;return p</code>",
-      "Com nós igualmente espaçados (\\(x_i=x_0+ih\\)), as diferenças divididas viram <b>diferenças finitas</b>: \\(f[x_0,\\dots,x_k]=\\Delta^k f_0/(k!\\,h^k)\\), com \\(\\Delta f_i=f_{i+1}-f_i\\). Era assim que se interpolavam tábuas de logaritmos e efemérides antes dos computadores, e as diferenças ainda servem de diagnóstico: se as diferenças de ordem k de uma tabela são quase constantes, um polinômio de grau k a descreve bem; se oscilam de sinal crescendo, a tabela tem erro de digitação ou ruído."
+      "Com nós igualmente espaçados (\\(x_i=x_0+ih\\)), as diferenças divididas viram <b>diferenças finitas</b>: \\(f[x_0,\\dots,x_k]=\\Delta^k f_0/(k!\\,h^k)\\), com \\(\\Delta f_i=f_{i+1}-f_i\\). Era assim que se interpolavam tábuas de logaritmos e efemérides antes dos computadores, e as diferenças ainda servem de diagnóstico: se as diferenças de ordem \\(k\\) de uma tabela são quase constantes, um polinômio de grau \\(k\\) a descreve bem; se oscilam de sinal crescendo, a tabela tem erro de digitação ou ruído."
      ]
     },
     {
      "h": "O erro da interpolação e o fenômeno de Runge",
      "p": [
-      "Se f tem n + 1 derivadas contínuas, o erro em cada x é \\(f(x) - p(x) = f^{(n+1)}(\\xi )/(n + 1)! \\cdot\\prod (x - x_{i})\\), para algum \\(\\xi\\) no intervalo dos nós. Dois fatores mandam: o tamanho das derivadas de f e o produto nodal \\(\\prod (x - x_{i})\\), que depende só de onde estão os nós. Com nós igualmente espaçados, esse produto é pequeno no meio do intervalo e enorme perto das pontas.",
-      "Runge mostrou em 1901 o que isso causa. Interpole \\(f(x) = 1/(1 + 25x^{2})\\) em \\([-1, 1]\\), uma função suave e bem-comportada. Com nós igualmente espaçados, aumentar o grau <i>piora</i> o resultado: o polinômio oscila cada vez mais perto de \\(\\pm1\\). A tabela dá o erro máximo em \\([-1, 1]\\) para três estratégias com n + 1 nós (\\(n =\\) grau do polinômio ou número de subintervalos da spline):",
-      "<table><tr><th>n</th><th>polinômio, nós igualmente espaçados</th><th>polinômio, nós de Chebyshev</th><th>spline cúbica natural</th></tr><tr><td>4</td><td>0,438</td><td>0,402</td><td>0,279</td></tr><tr><td>8</td><td>1,045</td><td>0,171</td><td>0,056</td></tr><tr><td>12</td><td>3,66</td><td>0,069</td><td>0,0069</td></tr><tr><td>16</td><td>14,4</td><td>0,033</td><td>0,0037</td></tr><tr><td>20</td><td>59,8</td><td>0,015</td><td>0,0032</td></tr></table>",
-      "Há duas saídas. A primeira é escolher bem os nós: os <b>nós de Chebyshev</b> \\(x_{k} = \\cos [(2k + 1)\\pi /(2n + 2)]\\), \\(k = 0, \\dots, n\\), se acumulam perto das pontas e minimizam o máximo do produto nodal; com eles o erro cai com n para qualquer função suave. É a base de bibliotecas como o Chebfun, que avaliam o polinômio pela fórmula baricêntrica de Lagrange, estável mesmo com milhares de nós. A segunda saída é não usar um polinômio de grau alto: usar vários de grau baixo, emendados.",
-      "O ganho dos nós de Chebyshev tem conta simples. Com eles, o produto nodal satisfaz \\(\\max_{[-1,1]}|\\prod(x-x_k)|=2^{-n}\\), o menor valor possível para n + 1 nós. Com nós igualmente espaçados o máximo é maior, e a razão entre os dois cresce exponencialmente com n: \\(\\approx9\\) para \\(n = 10\\) e \\(\\approx250\\) para \\(n = 20\\), sempre por causa das pontas. Por isso a mesma fórmula do erro que explica Runge também garante que, para funções analíticas, a interpolação de Chebyshev converge exponencialmente rápido."
+      "Se \\(f\\) tem \\(n + 1\\) derivadas contínuas, o erro em cada \\(x\\) é \\(f(x) - p(x) = f^{(n+1)}(\\xi )/(n + 1)! \\cdot\\prod (x - x_{i})\\), para algum \\(\\xi\\) no intervalo dos nós. Dois fatores mandam: o tamanho das derivadas de \\(f\\) e o produto nodal \\(\\prod (x - x_{i})\\), que depende só de onde estão os nós. Com nós igualmente espaçados, esse produto é pequeno no meio do intervalo e enorme perto das pontas.",
+      "Runge mostrou em 1901 o que isso causa. Interpole \\(f(x) = 1/(1 + 25x^{2})\\) em \\([-1, 1]\\), uma função suave e bem-comportada. Com nós igualmente espaçados, aumentar o grau <i>piora</i> o resultado: o polinômio oscila cada vez mais perto de \\(\\pm1\\). A tabela dá o erro máximo em \\([-1, 1]\\) para três estratégias com \\(n + 1\\) nós (\\(n =\\) grau do polinômio ou número de subintervalos da spline):",
+      "<table><tr><th>\\(n\\)</th><th>polinômio, nós igualmente espaçados</th><th>polinômio, nós de Chebyshev</th><th>spline cúbica natural</th></tr><tr><td>4</td><td>0,438</td><td>0,402</td><td>0,279</td></tr><tr><td>8</td><td>1,045</td><td>0,171</td><td>0,056</td></tr><tr><td>12</td><td>3,66</td><td>0,069</td><td>0,0069</td></tr><tr><td>16</td><td>14,4</td><td>0,033</td><td>0,0037</td></tr><tr><td>20</td><td>59,8</td><td>0,015</td><td>0,0032</td></tr></table>",
+      "Há duas saídas. A primeira é escolher bem os nós: os <b>nós de Chebyshev</b> \\(x_{k} = \\cos [(2k + 1)\\pi /(2n + 2)]\\), \\(k = 0, \\dots, n\\), se acumulam perto das pontas e minimizam o máximo do produto nodal; com eles o erro cai com \\(n\\) para qualquer função suave. É a base de bibliotecas como o Chebfun, que avaliam o polinômio pela fórmula baricêntrica de Lagrange, estável mesmo com milhares de nós. A segunda saída é não usar um polinômio de grau alto: usar vários de grau baixo, emendados.",
+      "O ganho dos nós de Chebyshev tem conta simples. Com eles, o produto nodal satisfaz \\(\\max_{[-1,1]}|\\prod(x-x_k)|=2^{-n}\\), o menor valor possível para \\(n + 1\\) nós. Com nós igualmente espaçados o máximo é maior, e a razão entre os dois cresce exponencialmente com \\(n\\): \\(\\approx9\\) para \\(n = 10\\) e \\(\\approx250\\) para \\(n = 20\\), sempre por causa das pontas. Por isso a mesma fórmula do erro que explica Runge também garante que, para funções analíticas, a interpolação de Chebyshev converge exponencialmente rápido."
      ]
     },
     {
      "h": "Splines cúbicas e aplicações",
      "p": [
-      "Uma <b>spline cúbica</b> é um polinômio de grau 3 em cada subintervalo \\([x_{i}, x_{i+1}]\\), com valor, primeira e segunda derivadas contínuas nos nós internos. São 4n coeficientes e \\(4n - 2\\) condições (interpolação e continuidade); as duas que faltam vêm das pontas. Na spline <b>natural</b>, \\(S''(x_{0}) = S''(x_{n}) = 0\\); na <b>restrita</b> (clamped), você impõe as derivadas nas pontas, se as conhece.",
-      "As incógnitas convenientes são os momentos \\(M_{i} = S''(x_{i})\\). A continuidade de S' leva a um sistema <b>tridiagonal</b> e diagonalmente dominante, \\[h_{i-1}M_{i-1} + 2(h_{i-1} + h_{i})M_{i} + h_{i}M_{i+1} = 6(f[x_{i},x_{i+1}] - f[x_{i-1},x_{i}])\\], resolvido em O(n) pelo algoritmo de Thomas. Para f suave e espaçamento h, o erro da spline restrita é \\(O(h^{4})\\): dobrar o número de pontos divide o erro por \\(\\approx16\\).",
+      "Uma <b>spline cúbica</b> é um polinômio de grau 3 em cada subintervalo \\([x_{i}, x_{i+1}]\\), com valor, primeira e segunda derivadas contínuas nos nós internos. São \\(4n\\) coeficientes e \\(4n - 2\\) condições (interpolação e continuidade); as duas que faltam vêm das pontas. Na spline <b>natural</b>, \\(S''(x_{0}) = S''(x_{n}) = 0\\); na <b>restrita</b> (clamped), você impõe as derivadas nas pontas, se as conhece.",
+      "As incógnitas convenientes são os momentos \\(M_{i} = S''(x_{i})\\). A continuidade de \\(S'\\) leva a um sistema <b>tridiagonal</b> e diagonalmente dominante, \\[h_{i-1}M_{i-1} + 2(h_{i-1} + h_{i})M_{i} + h_{i}M_{i+1} = 6(f[x_{i},x_{i+1}] - f[x_{i-1},x_{i}]),\\] resolvido em \\(O(n)\\) pelo algoritmo de Thomas. Para \\(f\\) suave e espaçamento \\(h\\), o erro da spline restrita é \\(O(h^{4})\\): dobrar o número de pontos divide o erro por \\(\\approx16\\).",
       "O nome vem das réguas flexíveis de madeira que desenhistas navais usavam para traçar cascos: a régua presa em pinos assume a forma de menor energia de flexão, que é justamente a spline cúbica natural. Hoje as splines (e suas parentes B-splines e NURBS) estão em todo software de CAD, em fontes tipográficas, em trajetórias de robôs e câmeras e na interpolação de tabelas de efemérides e de propriedades termodinâmicas. Regra de bolso: para dados tabelados, use spline cúbica; para aproximar uma função que você pode avaliar onde quiser, use polinômio em nós de Chebyshev; e nunca use um polinômio de grau alto em nós igualmente espaçados.",
       "Outra variante útil é a <b>interpolação de Hermite</b>, que impõe valor e derivada em cada nó. Ela é natural quando a derivada é conhecida de graça: em efemérides, posição e velocidade de um planeta vêm juntas, e uma cúbica de Hermite por intervalo reproduz a trajetória com erro \\(O(h^4)\\) e derivada contínua. As tabelas de efemérides do JPL (as DE) vão além e guardam coeficientes de Chebyshev por intervalos de poucos dias, a mesma ideia deste conteúdo aplicada à escala do Sistema Solar."
      ]
@@ -1351,7 +1351,7 @@
     },
     {
      "q": "Interpole \\(e^{x}\\) linearmente entre \\(x = 0\\) e \\(x = 1\\) e estime o erro em \\(x = 0{,}5\\) pela fórmula do erro. Compare com o erro real.",
-     "r": "\\(p(x) = 1 + (e - 1)x\\), \\(p(0{,}5) = (1 + e)/2 = 1{,}859141\\). Pela fórmula: \\[|\\text{erro}| \\le\\max |f''|/2! \\cdot|(0{,}5 - 0)(0{,}5 - 1)| = e/2 \\times0{,}25 = e/8 \\approx0{,}3398\\]. Erro real: \\[|1{,}859141 - e^{0{,}5}| = |1{,}859141 - 1{,}648721| = 0{,}2104\\], dentro da cota (que usa o pior \\(\\xi\\))."
+     "r": "\\(p(x) = 1 + (e - 1)x\\), \\(p(0{,}5) = (1 + e)/2 = 1{,}859141\\). Pela fórmula: \\[|\\text{erro}| \\le\\max |f''|/2! \\cdot|(0{,}5 - 0)(0{,}5 - 1)| = e/2 \\times0{,}25 = e/8 \\approx0{,}3398.\\] Erro real: \\[|1{,}859141 - e^{0{,}5}| = |1{,}859141 - 1{,}648721| = 0{,}2104,\\] dentro da cota (que usa o pior \\(\\xi\\))."
     }
    ],
    "erros": [
@@ -1363,7 +1363,7 @@
     {
      "nivel": "fácil",
      "q": "Ache o polinômio de grau \\(\\le1\\) que passa por (2, 5) e (5, 11) na forma de Lagrange e avalie em \\(x = 3\\).",
-     "r": "\\[p(x) = 5(x - 5)/(2 - 5) + 11(x - 2)/(5 - 2) = -(5/3)(x - 5) + (11/3)(x - 2)\\]. \\(p(3) = -(5/3)(-2) + (11/3)(1) = 10/3 + 11/3 = 7\\). Confira: a reta tem inclinação 2 e \\(p(3) = 5 + 2 = 7\\).",
+     "r": "\\[p(x) = 5(x - 5)/(2 - 5) + 11(x - 2)/(5 - 2) = -(5/3)(x - 5) + (11/3)(x - 2).\\] \\(p(3) = -(5/3)(-2) + (11/3)(1) = 10/3 + 11/3 = 7\\). Confira: a reta tem inclinação 2 e \\(p(3) = 5 + 2 = 7\\).",
      "gab": {
       "t": "num",
       "v": [
@@ -1389,7 +1389,7 @@
     {
      "nivel": "difícil",
      "q": "Quantos nós igualmente espaçados em \\([0, \\pi /2]\\) garantem erro \\(\\le10^{-6}\\) na interpolação linear por partes de \\(\\operatorname{sen} x\\)?",
-     "r": "Em cada subintervalo de largura h, \\[|\\text{erro}| \\le\\max |f''|/2 \\cdot\\max |(x - x_{i})(x - x_{i+1})| = 1/2 \\cdot h^{2}/4 = h^{2}/8\\] (pois \\(\\max |\\operatorname{sen}''| = 1\\)). \\(h^{2}/8 \\le10^{-6} \\Rightarrow h \\le2{,}83 \\times10^{-3}\\). Número de subintervalos: \\((\\pi /2)/h \\ge1{,}5708/0{,}002828 \\approx555{,}4\\), então 556 subintervalos, ou seja, <b>557 nós</b>.",
+     "r": "Em cada subintervalo de largura \\(h\\), \\[|\\text{erro}| \\le\\max |f''|/2 \\cdot\\max |(x - x_{i})(x - x_{i+1})| = 1/2 \\cdot h^{2}/4 = h^{2}/8\\] (pois \\(\\max |\\operatorname{sen}''| = 1\\)). \\(h^{2}/8 \\le10^{-6} \\Rightarrow h \\le2{,}83 \\times10^{-3}\\). Número de subintervalos: \\((\\pi /2)/h \\ge1{,}5708/0{,}002828 \\approx555{,}4\\), então 556 subintervalos, ou seja, <b>557 nós</b>.",
      "gab": {
       "t": "num",
       "v": [
@@ -1484,16 +1484,16 @@
    ],
    "questoes": [
     {
-     "q": "Por n + 1 pontos com abscissas distintas passa",
+     "q": "Por \\(n + 1\\) pontos com abscissas distintas passa",
      "alts": [
-      "nenhum polinômio de grau n, em geral",
+      "nenhum polinômio de grau \\(n\\), em geral",
       "infinitos polinômios de grau \\(\\le n\\)",
       "um único polinômio de grau \\(\\le n\\)",
-      "um único polinômio de grau exatamente n + 1",
-      "um único polinômio de grau 2n"
+      "um único polinômio de grau exatamente \\(n + 1\\)",
+      "um único polinômio de grau \\(2n\\)"
      ],
      "c": 2,
-     "com": "Existência e unicidade do polinômio interpolador de grau \\(\\le n\\). Pode ter grau menor que n (se os pontos estiverem, por exemplo, sobre uma reta), por isso “\\(\\le n\\)”."
+     "com": "Existência e unicidade do polinômio interpolador de grau \\(\\le n\\). Pode ter grau menor que \\(n\\) (se os pontos estiverem, por exemplo, sobre uma reta), por isso “\\(\\le n\\)”."
     },
     {
      "q": "O fenômeno de Runge é causado principalmente por",
@@ -1514,10 +1514,10 @@
       "\\(S'(x_{0}) = S'(x_{n}) = 0\\)",
       "\\(S(x_{0}) = S(x_{n})\\)",
       "\\(S'''(x_{0}) = 0\\)",
-      "S' contínua nos nós"
+      "\\(S'\\) contínua nos nós"
      ],
      "c": 0,
-     "com": "Natural \\(=\\) momentos nulos nas pontas (a régua solta). Derivada primeira imposta é a spline restrita; continuidade de S' vale em qualquer spline cúbica e não é condição de ponta."
+     "com": "Natural \\(=\\) momentos nulos nas pontas (a régua solta). Derivada primeira imposta é a spline restrita; continuidade de \\(S'\\) vale em qualquer spline cúbica e não é condição de ponta."
     },
     {
      "q": "A maior vantagem da forma de Newton sobre a de Lagrange é",
@@ -1535,7 +1535,7 @@
    "cards": [
     {
      "f": "Polinômio base de Lagrange \\(L_{i}(x)\\)",
-     "v": "\\[\\prod _{j\\ne i}(x - x_{j})/(x_{i} - x_{j})\\]; vale 1 em \\(x_{i}\\), 0 nos outros nós"
+     "v": "\\[\\prod _{j\\ne i}(x - x_{j})/(x_{i} - x_{j});\\] vale 1 em \\(x_{i}\\), 0 nos outros nós"
     },
     {
      "f": "Diferença dividida de ordem 1",
@@ -1602,19 +1602,19 @@
      "h": "A ideia: minimizar a soma dos quadrados dos resíduos",
      "p": [
       "Escolha uma família de funções com parâmetros, por exemplo a reta \\(\\varphi (x) = a_{0} + a_{1}x\\). Para cada dado \\((x_{i}, y_{i})\\), o <b>resíduo</b> é \\(r_{i} = y_{i} - \\varphi (x_{i})\\). O método dos mínimos quadrados escolhe os parâmetros que minimizam \\(S = \\sum r_{i}^{2} = \\sum[y_{i} - \\varphi (x_{i})]^{2}\\).",
-      "Por que o quadrado? Somar os resíduos com sinal deixaria erros positivos e negativos se cancelarem; somar os módulos leva a um problema não diferenciável. O quadrado é suave, penaliza mais os desvios grandes e, quando os erros de medida são independentes e gaussianos com a mesma variância, dá exatamente a estimativa de máxima verossimilhança (foi assim que Gauss o justificou, ao calcular a órbita do asteroide Ceres em 1801).",
-      "A diferença com a interpolação é fundamental: aqui há <b>mais dados que parâmetros</b> (m pontos, n + 1 coeficientes, \\(m \\gt n + 1\\)), e a curva em geral não passa por nenhum ponto. Ela captura a tendência e deixa o ruído nos resíduos.",
+      "Por que o quadrado? Somar os resíduos com sinal deixaria erros positivos e negativos se cancelarem; somar os módulos leva a um problema não diferenciável. O quadrado é suave, penaliza mais os desvios grandes e, quando os erros de medida são independentes e gaussianos com a mesma variância, dá exatamente a estimativa de máxima verossimilhança (foi assim que Gauss o justificou em 1809, anos depois de calcular a órbita do asteroide Ceres).",
+      "A diferença com a interpolação é fundamental: aqui há <b>mais dados que parâmetros</b> (\\(m\\) pontos, \\(n + 1\\) coeficientes, \\(m \\gt n + 1\\)), e a curva em geral não passa por nenhum ponto. Ela captura a tendência e deixa o ruído nos resíduos.",
       "Quando os pontos têm incertezas diferentes \\(\\sigma_i\\), cada resíduo deve pesar de acordo: minimiza-se \\(\\chi^2=\\sum (r_i/\\sigma_i)^2\\), os <b>mínimos quadrados ponderados</b>. Um ponto com \\(\\sigma\\) duas vezes maior pesa quatro vezes menos. Se o modelo é bom e as incertezas estão certas, o mínimo de \\(\\chi^2\\) fica perto do número de graus de liberdade \\(m-(n+1)\\), o mesmo critério de qualidade usado em Estatística."
      ]
     },
     {
      "h": "As equações normais",
      "p": [
-      "Para a reta, derive S em relação a \\(a_{0}\\) e \\(a_{1}\\) e iguale a zero. Sai um sistema \\(2 \\times2\\), as <b>equações normais</b>: \\(m a_{0} + (\\sum x_{i}) a_{1} = \\sum y_{i}\\) e \\((\\sum x_{i}) a_{0} + (\\sum x_{i}^{2}) a_{1} = \\sum x_{i}y_{i}\\). Resolvendo: \\(a_{1} = (m\\sum x_{i}y_{i} - \\sum x_{i}\\sum y_{i})/(m\\sum x_{i}^{2} - (\\sum x_{i})^{2})\\) e \\(a_{0} = \\bar{y} - a_{1}\\bar{x}\\): a reta passa pelo ponto médio \\((\\bar{x}, \\bar{y})\\).",
-      "Em geral, qualquer modelo <b>linear nos parâmetros</b>, \\(\\varphi (x) = a_{0}g_{0}(x) + a_{1}g_{1}(x) + \\dots + a_{n}g_{n}(x)\\), serve: polinômios, senos e cossenos, combinações de exponenciais com expoentes fixos. Monte a matriz A com \\(A_{ij} = g_{j}(x_{i})\\); o problema é minimizar \\(\\| y - Aa\\| ^{2}\\), e a condição de mínimo é \\(A^{T}A a = A^{T}y\\). Geometricamente, \\(Aa\\) é a projeção ortogonal de y no espaço gerado pelas colunas de A, e o resíduo é perpendicular a esse espaço.",
-      "Um cuidado numérico: \\(\\kappa (A^{T}A) = \\kappa (A)^{2}\\). Ajustar polinômio de grau alto na base 1, x, \\(x^{2}\\), … gera matrizes parecidas com a de Hilbert do conteúdo 3, e as equações normais perdem o dobro de dígitos. As bibliotecas (numpy.linalg.lstsq, numpy.polyfit) usam fatoração QR ou SVD diretamente em A, que evitam esse quadrado. Para graus baixos (reta, parábola) as equações normais funcionam bem.",
+      "Para a reta, derive \\(S\\) em relação a \\(a_{0}\\) e \\(a_{1}\\) e iguale a zero. Sai um sistema \\(2 \\times2\\), as <b>equações normais</b>: \\(m a_{0} + (\\sum x_{i}) a_{1} = \\sum y_{i}\\) e \\((\\sum x_{i}) a_{0} + (\\sum x_{i}^{2}) a_{1} = \\sum x_{i}y_{i}\\). Resolvendo: \\(a_{1} = (m\\sum x_{i}y_{i} - \\sum x_{i}\\sum y_{i})/(m\\sum x_{i}^{2} - (\\sum x_{i})^{2})\\) e \\(a_{0} = \\bar{y} - a_{1}\\bar{x}\\): a reta passa pelo ponto médio \\((\\bar{x}, \\bar{y})\\).",
+      "Em geral, qualquer modelo <b>linear nos parâmetros</b>, \\(\\varphi (x) = a_{0}g_{0}(x) + a_{1}g_{1}(x) + \\dots + a_{n}g_{n}(x)\\), serve: polinômios, senos e cossenos, combinações de exponenciais com expoentes fixos. Monte a matriz A com \\(A_{ij} = g_{j}(x_{i})\\); o problema é minimizar \\(\\| y - Aa\\| ^{2}\\), e a condição de mínimo é \\(A^{T}A a = A^{T}y\\). Geometricamente, \\(Aa\\) é a projeção ortogonal de \\(y\\) no espaço gerado pelas colunas de A, e o resíduo é perpendicular a esse espaço.",
+      "Um cuidado numérico: \\(\\kappa (A^{T}A) = \\kappa (A)^{2}\\). Ajustar polinômio de grau alto na base 1, \\(x\\), \\(x^{2}\\), … gera matrizes parecidas com a de Hilbert do conteúdo 3, e as equações normais perdem o dobro de dígitos. As bibliotecas (numpy.linalg.lstsq, numpy.polyfit) usam fatoração QR ou SVD diretamente em A, que evitam esse quadrado. Para graus baixos (reta, parábola) as equações normais funcionam bem.",
       "<code>import numpy as np<br>x = np.array([0, 1, 2, 3, 4.])<br>y = np.array([1.0, 1.9, 3.2, 3.8, 5.1])<br>A = np.column_stack([np.ones_like(x), x])   # colunas: 1, x<br>coef, *_ = np.linalg.lstsq(A, y, rcond=None)<br>print(coef)                                 # [0.98 1.01]</code>",
-      "Como a QR resolve o problema? Fatore \\(A=QR\\), com Q de colunas ortonormais (\\(Q^TQ=I\\)) e R triangular superior. Como Q preserva comprimentos, minimizar \\(\\|\\mathbf{y}-A\\mathbf{a}\\|\\) equivale a resolver o sistema triangular \\(R\\mathbf{a}=Q^T\\mathbf{y}\\), sem formar \\(A^TA\\). No ajuste da próxima seção, \\(\\kappa(A)\\approx 4{,}7\\) e \\(\\kappa(A^TA)\\approx 22\\): nada grave; com um polinômio de grau 10 em x entre 0 e 100, \\(\\kappa (A)\\) passaria de \\(10^{15}\\) e as equações normais simplesmente falhariam."
+      "Como a QR resolve o problema? Fatore \\(A=QR\\), com \\(Q\\) de colunas ortonormais (\\(Q^TQ=I\\)) e \\(R\\) triangular superior. Como \\(Q\\) preserva comprimentos, minimizar \\(\\|\\mathbf{y}-A\\mathbf{a}\\|\\) equivale a resolver o sistema triangular \\(R\\mathbf{a}=Q^T\\mathbf{y}\\), sem formar \\(A^TA\\). No ajuste da próxima seção, \\(\\kappa(A)\\approx 4{,}7\\) e \\(\\kappa(A^TA)\\approx 22\\): nada grave; com um polinômio de grau 10 em \\(x\\) entre 0 e 100, \\(\\kappa (A)\\) passaria de \\(10^{15}\\) e as equações normais simplesmente falhariam."
      ]
     },
     {
@@ -1630,9 +1630,9 @@
      "h": "Linearização e aplicações na engenharia e na astronomia",
      "p": [
       "Modelos não lineares nos parâmetros podem, às vezes, ser linearizados por uma mudança de variáveis. Decaimento \\(y = b e^{-\\lambda t}\\): tome \\(\\ln y = \\ln b - \\lambda t\\) e ajuste uma reta a \\((t, \\ln y)\\). Lei de potência \\(y = b x^{a}\\): \\(\\ln y = \\ln b + a\\ln x\\), reta no gráfico log-log. Saturação \\(y = ax/(b + x)\\): \\(1/y = 1/a + (b/a)(1/x)\\).",
-      "O preço é que o ajuste linearizado minimiza os resíduos de \\(\\ln y\\), não de y: pontos com y pequeno ganham peso relativo maior. Para uma estimativa final rigorosa, use o resultado linearizado como chute de um ajuste não linear (Gauss-Newton ou Levenberg-Marquardt, como em scipy.optimize.curve_fit).",
-      "Os exemplos estão em toda parte. Calibração de sensores (termopar, extensômetro, célula de carga) é uma reta ou polinômio de grau baixo ajustado por mínimos quadrados. A lei de Hooke de uma mola sai da inclinação do ajuste força \\(\\times\\) alongamento. Em astronomia, a constante de Hubble foi estimada pela primeira vez (1929) como inclinação de velocidade de recessão \\(\\times\\) distância de galáxias; a terceira lei de Kepler aparece como reta de inclinação 3/2 no gráfico log-log de período \\(\\times\\) semieixo maior das luas de Júpiter. E toda determinação de órbita a partir de observações é um grande problema de mínimos quadrados, desde Gauss e Ceres.",
-      "O problema histórico de Gauss mostra a escala do método. No início de 1801, Piazzi acompanhou Ceres por cerca de 40 dias antes de perdê-lo no brilho do Sol; com essas poucas posições, cobrindo um arco curto da órbita, Gauss ajustou os seis elementos orbitais por mínimos quadrados e previu onde reencontrá-lo, e o asteroide foi achado no fim daquele ano bem perto da posição prevista. Hoje, o mesmo princípio, linearizado e iterado (Gauss-Newton), ajusta órbitas de satélites a partir de milhares de medidas de radar e GPS."
+      "O preço é que o ajuste linearizado minimiza os resíduos de \\(\\ln y\\), não de \\(y\\): pontos com \\(y\\) pequeno ganham peso relativo maior. Para uma estimativa final rigorosa, use o resultado linearizado como chute de um ajuste não linear (Gauss-Newton ou Levenberg-Marquardt, como em scipy.optimize.curve_fit).",
+      "Os exemplos estão em toda parte. Calibração de sensores (termopar, extensômetro, célula de carga) é uma reta ou polinômio de grau baixo ajustado por mínimos quadrados. A lei de Hooke de uma mola sai da inclinação do ajuste força \\(\\times\\) alongamento. Em astronomia, Hubble estimou em 1929 a constante que leva o seu nome pela inclinação do gráfico de velocidade de recessão \\(\\times\\) distância de galáxias (Lemaître já tinha publicado uma estimativa em 1927); a terceira lei de Kepler aparece como reta de inclinação 3/2 no gráfico log-log de período \\(\\times\\) semieixo maior das luas de Júpiter. E toda determinação de órbita a partir de observações é um grande problema de mínimos quadrados, desde Gauss e Ceres.",
+      "O problema histórico de Gauss mostra a escala do método. No início de 1801, Piazzi acompanhou Ceres por cerca de 40 dias antes de perdê-lo no brilho do Sol; com essas poucas posições, cobrindo um arco curto da órbita, Gauss determinou os seis elementos orbitais, refinando a órbita com a ideia dos mínimos quadrados, e previu onde reencontrá-lo, e o asteroide foi achado no fim daquele ano bem perto da posição prevista. Hoje, o mesmo princípio, linearizado e iterado (Gauss-Newton), ajusta órbitas de satélites a partir de milhares de medidas de radar e GPS."
      ]
     }
    ],
@@ -1661,7 +1661,7 @@
    "exemplos": [
     {
      "q": "Contagens de uma fonte radioativa: \\(t\\) (h) \\(= 0\\), 1, 2, 3, 4 e \\(N = 100\\), 61, 37, 22, 14. Ajuste \\(N = N_{0}e^{-\\lambda t}\\) por linearização e estime a meia-vida.",
-     "r": "Calcule \\(z = \\ln N\\): 4,60517; 4,11087; 3,61092; 3,09104; 2,63906. Somas: \\(\\sum t = 10\\), \\(\\sum t^{2} = 30\\), \\(\\sum z = 18{,}05706\\), \\(\\sum tz = 0 + 4{,}11087 + 7{,}22184 + 9{,}27313 + 10{,}55623 = 31{,}16207\\). Inclinação: \\[(5 \\times31{,}16207 - 10 \\times18{,}05706)/(150 - 100) = (155{,}81035 - 180{,}57062)/50 = -0{,}495205\\], então \\(\\lambda = 0{,}4952\\,\\mathrm{h^{-1}}\\). Intercepto: \\[\\ln N_{0} = 18{,}05706/5 + 0{,}495205 \\times2 = 3{,}611412 + 0{,}990410 = 4{,}601822\\], \\(N_{0} = e^{4{,}601822} \\approx99{,}7\\). Meia-vida: \\(t_{\\tfrac{1}{2}} = \\ln 2/\\lambda = 0{,}693147/0{,}495205 \\approx\\) <b>1,40 h</b>."
+     "r": "Calcule \\(z = \\ln N\\): 4,60517; 4,11087; 3,61092; 3,09104; 2,63906. Somas: \\(\\sum t = 10\\), \\(\\sum t^{2} = 30\\), \\(\\sum z = 18{,}05706\\), \\(\\sum tz = 0 + 4{,}11087 + 7{,}22184 + 9{,}27313 + 10{,}55623 = 31{,}16207\\). Inclinação: \\[(5 \\times31{,}16207 - 10 \\times18{,}05706)/(150 - 100) = (155{,}81035 - 180{,}57062)/50 = -0{,}495205,\\] então \\(\\lambda = 0{,}4952\\,\\mathrm{h^{-1}}\\). Intercepto: \\[\\ln N_{0} = 18{,}05706/5 + 0{,}495205 \\times2 = 3{,}611412 + 0{,}990410 = 4{,}601822,\\] \\(N_{0} = e^{4{,}601822} \\approx99{,}7\\). Meia-vida: \\(t_{\\tfrac{1}{2}} = \\ln 2/\\lambda = 0{,}693147/0{,}495205 \\approx\\) <b>1,40 h</b>."
     },
     {
      "q": "Monte as equações normais para ajustar a parábola \\(\\varphi (x) = a_{0} + a_{1}x + a_{2}x^{2}\\) aos pontos \\((-1, 2)\\), (0, 1), (1, 2), (2, 5).",
@@ -1669,9 +1669,9 @@
     }
    ],
    "erros": [
-    "Confundir ajuste com interpolação e usar polinômio de grau \\(m - 1\\) em m dados com ruído: a curva passa por todos os pontos e oscila entre eles.",
+    "Confundir ajuste com interpolação e usar polinômio de grau \\(m - 1\\) em \\(m\\) dados com ruído: a curva passa por todos os pontos e oscila entre eles.",
     "Julgar o ajuste só pelo \\(R^{2}\\) alto. Resíduos com padrão sistemático (arco, tendência) mostram que o modelo está errado mesmo com \\(R^{2} = 0{,}99\\).",
-    "Ajustar a forma linearizada (\\(\\ln y\\)) e apresentar o resultado como se minimizasse os erros em y. São problemas diferentes; para precisão final, refine com ajuste não linear."
+    "Ajustar a forma linearizada (\\(\\ln y\\)) e apresentar o resultado como se minimizasse os erros em \\(y\\). São problemas diferentes; para precisão final, refine com ajuste não linear."
    ],
    "exercicios": [
     {
@@ -1691,7 +1691,7 @@
     {
      "nivel": "médio",
      "q": "Mostre que, para a reta de mínimos quadrados com termo constante, a soma dos resíduos é zero.",
-     "r": "A primeira equação normal vem de \\(\\partial S/\\partial a_{0} = -2\\sum(y_{i} - a_{0} - a_{1}x_{i}) = 0\\), ou seja, \\(\\sum r_{i} = 0\\). Dividindo por m: \\(\\bar{y} = a_{0} + a_{1}\\bar{x}\\), então a reta passa por \\((\\bar{x}, \\bar{y})\\).",
+     "r": "A primeira equação normal vem de \\(\\partial S/\\partial a_{0} = -2\\sum(y_{i} - a_{0} - a_{1}x_{i}) = 0\\), ou seja, \\(\\sum r_{i} = 0\\). Dividindo por \\(m\\): \\(\\bar{y} = a_{0} + a_{1}\\bar{x}\\), então a reta passa por \\((\\bar{x}, \\bar{y})\\).",
      "gab": {
       "t": "aberta"
      }
@@ -1699,7 +1699,7 @@
     {
      "nivel": "difícil",
      "q": "Períodos e semieixos de quatro luas de Júpiter (Io, Europa, Ganimedes, Calisto): \\(a = 4{,}217\\); 6,711; 10,70; \\(18{,}83\\) (\\(10^{5}\\) km) e \\(T = 1{,}769\\); 3,551; 7,155; 16,69 (dias). Ajuste \\(\\ln T = c + p \\ln a\\) e interprete \\(p\\).",
-     "r": "\\(\\ln a = 1{,}4391\\); 1,9037; 2,3702; 2,9355; \\(\\ln T = 0{,}5704\\); 1,2672; 1,9678; 2,8148. Somas (\\(u = \\ln a\\), \\(v = \\ln T\\)): \\(\\sum u = 8{,}6486\\), \\(\\sum v = 6{,}6203\\), \\(\\sum u^{2} = 19{,}9303\\), \\(\\sum uv = 16{,}1603\\). \\[p = (4 \\times16{,}1603 - 8{,}6486 \\times6{,}6203)/(4 \\times19{,}9303 - 8{,}6486^{2}) = (64{,}6412 - 57{,}2558)/(79{,}7211 - 74{,}7977) = 7{,}3854/4{,}9234 \\approx1{,}500\\]. É a terceira lei de Kepler, \\(T \\propto a^{3/2}\\).",
+     "r": "\\(\\ln a = 1{,}4391\\); 1,9037; 2,3702; 2,9355; \\(\\ln T = 0{,}5704\\); 1,2672; 1,9678; 2,8148. Somas (\\(u = \\ln a\\), \\(v = \\ln T\\)): \\(\\sum u = 8{,}6486\\), \\(\\sum v = 6{,}6203\\), \\(\\sum u^{2} = 19{,}9303\\), \\(\\sum uv = 16{,}1603\\). \\[p = (4 \\times16{,}1603 - 8{,}6486 \\times6{,}6203)/(4 \\times19{,}9303 - 8{,}6486^{2}) = (64{,}6412 - 57{,}2558)/(79{,}7211 - 74{,}7977) = 7{,}3854/4{,}9234 \\approx1{,}500.\\] É a terceira lei de Kepler, \\(T \\propto a^{3/2}\\).",
      "gab": {
       "t": "num",
       "v": [
@@ -1811,7 +1811,7 @@
       "\\((\\ln x, \\ln y)\\)",
       "\\((x, \\ln y)\\)",
       "\\((\\ln x, y)\\)",
-      "(1/x, 1/y)",
+      "(\\(1/x\\), \\(1/y\\))",
       "\\((x^{2}, y)\\)"
      ],
      "c": 0,
@@ -1911,30 +1911,30 @@
     {
      "h": "A ideia: integrar o polinômio interpolador",
      "p": [
-      "Se você não sabe integrar f, troque f pelo polinômio que a interpola em alguns pontos e integre o polinômio. Todas as fórmulas têm a forma \\(\\int_{a}^{b} f(x) \\,dx \\approx\\sum w_{i} f(x_{i})\\): uma soma ponderada de valores de f. Com nós igualmente espaçados, as fórmulas se chamam de <b>Newton-Cotes</b>.",
-      "Com dois pontos (reta) sai a <b>regra do trapézio</b>, \\(\\int_{a}^{b} f \\approx(h/2)[f(a) + f(b)]\\), \\(h = b - a\\). Com três pontos (parábola) sai a <b>regra de Simpson</b>, \\(\\int_{a}^{b} f \\approx(h/3)[f(a) + 4f(m) + f(b)]\\), agora com \\(h = (b - a)/2\\) e m o ponto médio. Simpson tem uma surpresa boa: por simetria, ela integra exatamente polinômios de grau até 3, não só 2.",
-      "Uma fórmula só, em intervalo grande, é imprecisa. Na prática você divide [a, b] em n subintervalos de largura \\(h = (b - a)/n\\) e aplica a regra em cada um: são as regras <b>compostas</b>. Trapézio composto: \\(T_{n} = h[f_{0}/2 + f_{1} + \\dots + f_{n-1} + f_{n}/2]\\). Simpson composto (n par): \\(S_{n} = (h/3)[f_{0} + 4f_{1} + 2f_{2} + 4f_{3} + \\dots + 4f_{n-1} + f_{n}]\\).",
-      "Há uma terceira regra simples, a do <b>ponto médio</b>, \\(\\int_a^b f\\approx (b-a)\\,f\\big(\\tfrac{a+b}{2}\\big)\\), que usa um ponto só e tem erro \\(+(b-a)^3f''/24\\), metade do erro do trapézio e com sinal oposto. Isso sugere combiná-las: \\((2M+T)/3\\) cancela o termo de \\(h^2\\), e o resultado é exatamente Simpson. Em \\(\\int_0^1 e^{-x^2}dx\\) com 4 subintervalos, \\(M_4=0{,}748747\\) (erro \\(+1{,}9\\times 10^{-3}\\)), \\(T_4=0{,}742984\\) (erro \\(-3{,}8\\times 10^{-3}\\)) e \\((2M_4+T_4)/3=0{,}746826=S_8\\)."
+      "Se você não sabe integrar \\(f\\), troque \\(f\\) pelo polinômio que a interpola em alguns pontos e integre o polinômio. Todas as fórmulas têm a forma \\(\\int_{a}^{b} f(x) \\,dx \\approx\\sum w_{i} f(x_{i})\\): uma soma ponderada de valores de \\(f\\). Com nós igualmente espaçados, as fórmulas se chamam de <b>Newton-Cotes</b>.",
+      "Com dois pontos (reta) sai a <b>regra do trapézio</b>, \\(\\int_{a}^{b} f \\approx(h/2)[f(a) + f(b)]\\), \\(h = b - a\\). Com três pontos (parábola) sai a <b>regra de Simpson</b>, \\(\\int_{a}^{b} f \\approx(h/3)[f(a) + 4f(m) + f(b)]\\), agora com \\(h = (b - a)/2\\) e \\(m\\) o ponto médio. Simpson tem uma surpresa boa: por simetria, ela integra exatamente polinômios de grau até 3, não só 2.",
+      "Uma fórmula só, em intervalo grande, é imprecisa. Na prática você divide \\([a, b]\\) em \\(n\\) subintervalos de largura \\(h = (b - a)/n\\) e aplica a regra em cada um: são as regras <b>compostas</b>. Trapézio composto: \\(T_{n} = h[f_{0}/2 + f_{1} + \\dots + f_{n-1} + f_{n}/2]\\). Simpson composto (\\(n\\) par): \\(S_{n} = (h/3)[f_{0} + 4f_{1} + 2f_{2} + 4f_{3} + \\dots + 4f_{n-1} + f_{n}]\\).",
+      "Há uma terceira regra simples, a do <b>ponto médio</b>, \\(\\int_a^b f\\approx (b-a)\\,f\\big(\\tfrac{a+b}{2}\\big)\\), que usa um ponto só e tem erro \\(+(b-a)^3f''/24\\), metade do erro do trapézio e com sinal oposto. Isso sugere combiná-las: \\((2M+T)/3\\) cancela o termo de \\(h^2\\), e o resultado é exatamente Simpson. Em \\(\\int_0^1 e^{-x^2}dx\\) com 4 subintervalos, \\(M_4=0{,}748747\\) (erro \\(-1{,}9\\times 10^{-3}\\)), \\(T_4=0{,}742984\\) (erro \\(+3{,}8\\times 10^{-3}\\)) e \\((2M_4+T_4)/3=0{,}746826=S_8\\)."
      ]
     },
     {
      "h": "Erros e convergência",
      "p": [
-      "Os erros das regras compostas são \\(E_{T} = -(b - a)h^{2} f''(\\xi )/12\\) e \\(E_{S} = -(b - a)h^{4} f^{(4)}(\\xi )/180\\). O expoente de h é o que importa: dividindo h por 2, o erro do trapézio cai \\(\\approx4\\) vezes e o de Simpson \\(\\approx16\\) vezes.",
+      "Os erros das regras compostas são \\(E_{T} = -(b - a)h^{2} f''(\\xi )/12\\) e \\(E_{S} = -(b - a)h^{4} f^{(4)}(\\xi )/180\\). O expoente de \\(h\\) é o que importa: dividindo \\(h\\) por 2, o erro do trapézio cai \\(\\approx4\\) vezes e o de Simpson \\(\\approx16\\) vezes.",
       "Teste em \\(I = \\int_{0}^{1} e^{-x^{2}} \\,dx = 0{,}7468241328\\dots\\):",
-      "<table><tr><th>n</th><th>trapézio \\(T_{n}\\)</th><th>erro</th><th>Simpson \\(S_{n}\\)</th><th>erro</th></tr><tr><td>2</td><td>0,73137025</td><td>\\(1{,}55 \\times10^{-2}\\)</td><td>0,74718043</td><td>\\(3{,}56 \\times10^{-4}\\)</td></tr><tr><td>4</td><td>0,74298410</td><td>\\(3{,}84 \\times10^{-3}\\)</td><td>0,74685538</td><td>\\(3{,}12 \\times10^{-5}\\)</td></tr><tr><td>8</td><td>0,74586561</td><td>\\(9{,}59 \\times10^{-4}\\)</td><td>0,74682612</td><td>\\(1{,}99 \\times10^{-6}\\)</td></tr><tr><td>16</td><td>0,74658460</td><td>\\(2{,}40 \\times10^{-4}\\)</td><td>0,74682426</td><td>\\(1{,}25 \\times10^{-7}\\)</td></tr></table>",
-      "As razões confirmam a teoria: os erros do trapézio caem por 4,0; os de Simpson, por \\(\\approx11\\), 16 e 16. Com 17 avaliações de f, Simpson acerta 6 casas decimais; o trapézio, 3. Note também que \\(S_{2n} = (4T_{2n} - T_{n})/3\\): \\((4 \\times0{,}74298410 - 0{,}73137025)/3 = 0{,}74685538 = S_{4}\\). Essa combinação que cancela o termo \\(h^{2}\\) é a <b>extrapolação de Richardson</b>; repetida sistematicamente, vira o método de Romberg.",
+      "<table><tr><th>\\(n\\)</th><th>trapézio \\(T_{n}\\)</th><th>erro</th><th>Simpson \\(S_{n}\\)</th><th>erro</th></tr><tr><td>2</td><td>0,73137025</td><td>\\(1{,}55 \\times10^{-2}\\)</td><td>0,74718043</td><td>\\(3{,}56 \\times10^{-4}\\)</td></tr><tr><td>4</td><td>0,74298410</td><td>\\(3{,}84 \\times10^{-3}\\)</td><td>0,74685538</td><td>\\(3{,}12 \\times10^{-5}\\)</td></tr><tr><td>8</td><td>0,74586561</td><td>\\(9{,}59 \\times10^{-4}\\)</td><td>0,74682612</td><td>\\(1{,}99 \\times10^{-6}\\)</td></tr><tr><td>16</td><td>0,74658460</td><td>\\(2{,}40 \\times10^{-4}\\)</td><td>0,74682426</td><td>\\(1{,}25 \\times10^{-7}\\)</td></tr></table>",
+      "As razões confirmam a teoria: os erros do trapézio caem por 4,0; os de Simpson, por \\(\\approx11\\), 16 e 16. Com 17 avaliações de \\(f\\), Simpson acerta 6 casas decimais; o trapézio, 3. Note também que \\(S_{2n} = (4T_{2n} - T_{n})/3\\): \\((4 \\times0{,}74298410 - 0{,}73137025)/3 = 0{,}74685538 = S_{4}\\). Essa combinação que cancela o termo \\(h^{2}\\) é a <b>extrapolação de Richardson</b>; repetida sistematicamente, vira o método de Romberg.",
       "<code>import math<br>def simpson(f, a, b, n):          # n par<br>&nbsp;&nbsp;&nbsp;&nbsp;h = (b - a) / n<br>&nbsp;&nbsp;&nbsp;&nbsp;s = f(a) + f(b)<br>&nbsp;&nbsp;&nbsp;&nbsp;for i in range(1, n):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s += (4 if i % 2 else 2) * f(a + i*h)<br>&nbsp;&nbsp;&nbsp;&nbsp;return s * h / 3<br><br>print(simpson(lambda x: math.exp(-x*x), 0, 1, 16))  # 0.74682426...</code>",
-      "A extrapolação pode ser repetida. Simpson tem erro \\(O(h^4)\\), então \\((16S_{2n}-S_n)/15\\) cancela o termo seguinte: com \\(S_4\\) e \\(S_8\\) da tabela, \\((16\\cdot 0{,}74682612-0{,}74685538)/15=0{,}74682417\\), erro \\(4\\times 10^{-8}\\) com as mesmas 9 avaliações de f. Organizando isso numa tabela triangular, cada coluna ganhando duas ordens, obtém-se o <b>método de Romberg</b>, ótimo para integrandos suaves em intervalos finitos."
+      "A extrapolação pode ser repetida. Simpson tem erro \\(O(h^4)\\), então \\((16S_{2n}-S_n)/15\\) cancela o termo seguinte: com \\(S_4\\) e \\(S_8\\) da tabela, \\((16\\cdot 0{,}74682612-0{,}74685538)/15=0{,}74682417\\), erro \\(4\\times 10^{-8}\\) com as mesmas 9 avaliações de \\(f\\). Organizando isso numa tabela triangular, cada coluna ganhando duas ordens, obtém-se o <b>método de Romberg</b>, ótimo para integrandos suaves em intervalos finitos."
      ]
     },
     {
      "h": "Quadratura de Gauss",
      "p": [
-      "Newton-Cotes fixa os nós e escolhe os pesos. Gauss perguntou: e se eu escolher também os nós? Com n pontos há 2n incógnitas (n nós, n pesos), e dá para integrar exatamente todos os polinômios de grau até \\(2n - 1\\), o máximo possível. Os nós ótimos em \\([-1, 1]\\) são as raízes do polinômio de Legendre \\(P_{n}\\).",
+      "Newton-Cotes fixa os nós e escolhe os pesos. Gauss perguntou: e se eu escolher também os nós? Com \\(n\\) pontos há \\(2n\\) incógnitas (\\(n\\) nós, \\(n\\) pesos), e dá para integrar exatamente todos os polinômios de grau até \\(2n - 1\\), o máximo possível. Os nós ótimos em \\([-1, 1]\\) são as raízes do polinômio de Legendre \\(P_{n}\\).",
       "Com 2 pontos: \\(\\int_{-1}^{1} f \\approx f(-1/\\sqrt{3}) + f(1/\\sqrt{3})\\), exata até grau 3 com só duas avaliações. Com 3 pontos: nós 0 e \\(\\pm\\sqrt{3/5} \\approx\\pm 0{,}774597\\), pesos 8/9 e 5/9, exata até grau 5. Para outro intervalo, mude a variável: \\(x = [(b - a)t + (a + b)]/2\\), \\(\\,dx = (b - a)/2 \\,dt\\).",
       "Em \\(\\int_{0}^{1} e^{-x^{2}} \\,dx\\), Gauss com 2 pontos dá 0,7465947 (erro \\(2{,}3 \\times10^{-4}\\), melhor que Simpson com 3 pontos) e com 3 pontos dá 0,7468146 (erro \\(9{,}5 \\times10^{-6}\\), melhor que Simpson com 5 pontos). É por isso que códigos de elementos finitos calculam as integrais de rigidez de cada elemento com quadratura de Gauss. A limitação é que os nós são irracionais e fixos: serve para funções que você pode avaliar onde quiser, não para dados tabelados em pontos igualmente espaçados.",
-      "Gauss com 3 pontos no exemplo de \\(\\int_0^\\pi\\operatorname{sen}x\\,dx\\) dá 2,0013889, erro \\(1{,}4\\times 10^{-3}\\), melhor que Simpson com 5 pontos (erro \\(4{,}6\\times 10^{-3}\\)). Por que os nós são raízes de Legendre? Porque, dividindo um polinômio de grau \\(2n-1\\) por \\(P_n\\), o quociente tem grau menor que n e é ortogonal a \\(P_n\\), então sua integral some; e o resto, de grau menor que n, é integrado exatamente pela interpolação nos n nós. Essa conta de duas linhas é a demonstração completa da exatidão \\(2n-1\\)."
+      "Gauss com 3 pontos no exemplo de \\(\\int_0^\\pi\\operatorname{sen}x\\,dx\\) dá 2,0013889, erro \\(1{,}4\\times 10^{-3}\\), melhor que Simpson com 5 pontos (erro \\(4{,}6\\times 10^{-3}\\)). Por que os nós são raízes de Legendre? Porque, dividindo um polinômio de grau \\(2n-1\\) por \\(P_n\\), o quociente tem grau menor que \\(n\\) e é ortogonal a \\(P_n\\), então sua integral some; e o resto, de grau menor que \\(n\\), é integrado exatamente pela interpolação nos \\(n\\) nós. Essa conta de duas linhas é a demonstração completa da exatidão \\(2n-1\\)."
      ]
     },
     {
@@ -1942,7 +1942,7 @@
      "p": [
       "Para dados experimentais, o trapézio é o padrão por ser simples e funcionar com espaçamento irregular. Exemplo: um acelerômetro registra a cada 0,1 s; a velocidade é a integral da aceleração, \\(v(t) = v_{0} + \\int a \\,dt\\), acumulada passo a passo com trapézios. Integrar de novo dá a posição, mas cuidado: qualquer viés constante na aceleração cresce como \\(t^{2}\\) na posição, motivo pelo qual navegação inercial precisa de correção externa (GPS, estrelas).",
       "A integral da tabela não é exercício gratuito: ela define a função erro, \\(\\operatorname{erf} (x) = (2/\\sqrt{\\pi})\\int_{0}^{x} e^{-t^{2}} \\,dt\\), que aparece em probabilidade normal, difusão de calor e de poluentes e no perfil de linhas espectrais. Com o nosso valor, \\(\\operatorname{erf} (1) = (2/\\sqrt{\\pi}) \\times0{,}7468241 = 0{,}8427008\\), exatamente o tabelado. Outras integrais sem primitiva elementar que se calculam assim: o perímetro da elipse (integral elíptica, relevante para comprimento de órbitas), o período do pêndulo de grande amplitude e a integral de Planck para a luminosidade de uma estrela numa faixa de comprimentos de onda.",
-      "Cuidados práticos: singularidades nas pontas (como \\(\\int_{0}^{1} \\,dx /\\sqrt{x}\\)) arruínam a ordem de convergência; prefira uma mudança de variável ou uma quadratura adaptada. Funções oscilantes exigem h menor que o período. E integradores adaptativos (como scipy.integrate.quad) refinam só onde o integrando varia muito, estimando o erro pela diferença entre duas regras.",
+      "Cuidados práticos: singularidades nas pontas (como \\(\\int_{0}^{1} \\,dx /\\sqrt{x}\\)) arruínam a ordem de convergência; prefira uma mudança de variável ou uma quadratura adaptada. Funções oscilantes exigem \\(h\\) menor que o período. E integradores adaptativos (como scipy.integrate.quad) refinam só onde o integrando varia muito, estimando o erro pela diferença entre duas regras.",
       "Um exemplo da mudança de variável: \\(\\int_0^1 dx/\\sqrt{x}=2\\) tem integrando infinito em 0, e o trapézio nem pode começar. Com \\(x=t^2\\), \\(dx=2t\\,dt\\) e a integral vira \\(\\int_0^1 2\\,dt\\), que qualquer regra integra exatamente. A mesma técnica (absorver a singularidade numa substituição) aparece no cálculo de órbitas perto do pericentro e em integrais de potencial perto de cargas pontuais.",
       "Um caso em que o trapézio surpreende: para integrandos <b>periódicos</b> e suaves integrados sobre um período inteiro, ele converge exponencialmente, muito mais rápido que \\(h^2\\). Em \\(\\int_0^{2\\pi}e^{\\cos x}\\,dx=2\\pi I_0(1)\\approx 7{,}9549265\\), o trapézio com 4 pontos erra \\(3{,}4\\times 10^{-2}\\), com 8 pontos \\(1{,}3\\times 10^{-6}\\) e com 16 pontos já atinge a precisão de máquina. Os termos de erro das pontas se cancelam pela periodicidade; é a razão de o trapézio ser o método padrão para médias sobre uma órbita ou um ciclo de máquina rotativa."
      ]
@@ -1955,7 +1955,7 @@
     },
     {
      "f": "\\[S_{n} = (h/3)[f_{0} + 4f_{1} + 2f_{2} + \\dots + 4f_{n-1} + f_{n}]\\]",
-     "d": "Simpson composto, n par"
+     "d": "Simpson composto, \\(n\\) par"
     },
     {
      "f": "\\[E_{T} = -(b - a)h^{2}f''(\\xi )/12,\\quad E_{S} = -(b - a)h^{4}f^{(4)}(\\xi )/180\\]",
@@ -1967,7 +1967,7 @@
     },
     {
      "f": "\\[x = [(b - a)t + (a + b)]/2\\]",
-     "d": "mudança de \\([-1, 1]\\) para [a, b] na quadratura de Gauss"
+     "d": "mudança de \\([-1, 1]\\) para \\([a, b]\\) na quadratura de Gauss"
     }
    ],
    "exemplos": [
@@ -1977,12 +1977,12 @@
     },
     {
      "q": "Quantos subintervalos garantem erro \\(\\le10^{-6}\\) em \\(\\int_{0}^{1} e^{-x^{2}} \\,dx\\) pelo trapézio e por Simpson?",
-     "r": "\\(f'' = (4x^{2} - 2)e^{-x^{2}}\\), cujo máximo em módulo em [0, 1] é 2 (em \\(x = 0\\)). Trapézio: \\[h^{2} \\times2/12 \\le10^{-6} \\Rightarrow h \\le2{,}449 \\times10^{-3} \\Rightarrow n \\ge408{,}2\\], ou seja, <b>\\(n = 409\\)</b>. \\(f^{(4)} = (16x^{4} - 48x^{2} + 12)e^{-x^{2}}\\), com máximo 12 em \\(x = 0\\). Simpson: \\(h^{4} \\times12/180 \\le10^{-6} \\Rightarrow h \\le0{,}0622 \\Rightarrow n \\ge16{,}07\\), ou seja, <b>\\(n = 18\\)</b> (par). As cotas são pessimistas: a tabela mostra que \\(S_{16}\\) já erra só \\(1{,}25 \\times10^{-7}\\)."
+     "r": "\\(f'' = (4x^{2} - 2)e^{-x^{2}}\\), cujo máximo em módulo em [0, 1] é 2 (em \\(x = 0\\)). Trapézio: \\[h^{2} \\times2/12 \\le10^{-6} \\Rightarrow h \\le2{,}449 \\times10^{-3} \\Rightarrow n \\ge408{,}2,\\] ou seja, <b>\\(n = 409\\)</b>. \\(f^{(4)} = (16x^{4} - 48x^{2} + 12)e^{-x^{2}}\\), com máximo 12 em \\(x = 0\\). Simpson: \\(h^{4} \\times12/180 \\le10^{-6} \\Rightarrow h \\le0{,}0622 \\Rightarrow n \\ge16{,}07\\), ou seja, <b>\\(n = 18\\)</b> (par). As cotas são pessimistas: a tabela mostra que \\(S_{16}\\) já erra só \\(1{,}25 \\times10^{-7}\\)."
     }
    ],
    "erros": [
-    "Aplicar Simpson composto com número ímpar de subintervalos. Simpson usa pares de subintervalos; com n ímpar, combine com a regra 3/8 num trecho ou use o trapézio.",
-    "Esquecer o fator \\((b - a)/2\\) ao levar a quadratura de Gauss de \\([-1, 1]\\) para [a, b].",
+    "Aplicar Simpson composto com número ímpar de subintervalos. Simpson usa pares de subintervalos; com \\(n\\) ímpar, combine com a regra 3/8 num trecho ou use o trapézio.",
+    "Esquecer o fator \\((b - a)/2\\) ao levar a quadratura de Gauss de \\([-1, 1]\\) para \\([a, b]\\).",
     "Confiar na ordem teórica com integrando singular ou não suave (bico, descontinuidade, \\(1/\\sqrt{x}\\)). A taxa de convergência cai; quebre a integral no ponto problemático ou mude a variável."
    ],
    "exercicios": [
@@ -2003,7 +2003,7 @@
     {
      "nivel": "médio",
      "q": "Um carro registra velocidades \\(v = 0\\), 4, 9, 13, 16 m/s nos instantes \\(t = 0\\), 1, 2, 3, 4 s. Estime a distância percorrida pelo trapézio composto e por Simpson.",
-     "r": "Trapézio \\((h = 1)\\): \\(0/2 + 4 + 9 + 13 + 16/2 = 34 m\\). Simpson \\((n = 4)\\): \\((1/3)[0 + 4(4) + 2(9) + 4(13) + 16] = (1/3)(102) = 34 m\\). As duas coincidem aqui; com dados medidos, a diferença entre as regras é uma estimativa grosseira do erro de integração.",
+     "r": "Trapézio \\((h = 1)\\): \\(0/2 + 4 + 9 + 13 + 16/2 = 34\\,\\mathrm{m}\\). Simpson \\((n = 4)\\): \\((1/3)[0 + 4(4) + 2(9) + 4(13) + 16] = (1/3)(102) = 34\\,\\mathrm{m}\\). As duas coincidem aqui; com dados medidos, a diferença entre as regras é uma estimativa grosseira do erro de integração.",
      "gab": {
       "t": "num",
       "v": [
@@ -2105,7 +2105,7 @@
    ],
    "questoes": [
     {
-     "q": "Ao dividir h por 2 no Simpson composto (f suave), o erro fica aproximadamente",
+     "q": "Ao dividir \\(h\\) por 2 no Simpson composto (\\(f\\) suave), o erro fica aproximadamente",
      "alts": [
       "dividido por 2",
       "dividido por 4",
@@ -2117,16 +2117,16 @@
      "com": "\\(E_{S} \\propto h^{4}\\), e \\(2^{4} = 16\\). Dividir por 4 é o comportamento do trapézio \\((h^{2})\\)."
     },
     {
-     "q": "A quadratura de Gauss-Legendre com n pontos é exata para polinômios de grau até",
+     "q": "A quadratura de Gauss-Legendre com \\(n\\) pontos é exata para polinômios de grau até",
      "alts": [
       "\\(n - 1\\)",
       "\\(2n - 1\\)",
-      "n",
-      "2n",
-      "n + 1"
+      "\\(n\\)",
+      "\\(2n\\)",
+      "\\(n + 1\\)"
      ],
      "c": 1,
-     "com": "Com n nós e n pesos livres há 2n parâmetros, o que permite exatidão até grau \\(2n - 1\\). Newton-Cotes com n pontos atinge \\(n - 1\\) (ou \\(n\\), nos casos simétricos como Simpson)."
+     "com": "Com \\(n\\) nós e \\(n\\) pesos livres há \\(2n\\) parâmetros, o que permite exatidão até grau \\(2n - 1\\). Newton-Cotes com \\(n\\) pontos atinge \\(n - 1\\) (ou \\(n\\), nos casos simétricos como Simpson)."
     },
     {
      "q": "A regra de Simpson simples é exata para",
@@ -2150,17 +2150,17 @@
       "0,74682413"
      ],
      "c": 0,
-     "com": "\\[(4 \\times0{,}74298410 - 0{,}73137025)/3 = (2{,}97193640 - 0{,}73137025)/3 = 2{,}24056615/3 = 0{,}74685538\\], que é \\(S_{4}\\). Richardson aplicado ao trapézio reproduz Simpson."
+     "com": "\\[(4 \\times0{,}74298410 - 0{,}73137025)/3 = (2{,}97193640 - 0{,}73137025)/3 = 2{,}24056615/3 = 0{,}74685538,\\] que é \\(S_{4}\\). Richardson aplicado ao trapézio reproduz Simpson."
     }
    ],
    "cards": [
     {
      "f": "Trapézio simples",
-     "v": "(h/2)[f(a) + f(b)], erro \\(-h^{3}f''/12\\)"
+     "v": "\\((h/2)[f(a) + f(b)]\\), erro \\(-h^{3}f''/12\\)"
     },
     {
      "f": "Simpson simples",
-     "v": "(h/3)[f(a) + 4f(m) + f(b)], exata até grau 3"
+     "v": "\\((h/3)[f(a) + 4f(m) + f(b)]\\), exata até grau 3"
     },
     {
      "f": "Ordem do erro composto",
@@ -2222,19 +2222,19 @@
     {
      "h": "O método de Euler",
      "p": [
-      "O problema de valor inicial é \\(y' = f(t, y),\\quad y(t_{0}) = y_{0}\\). A ideia mais simples é seguir a reta tangente por um passo h: \\(y_{n+1} = y_{n} + h f(t_{n}, y_{n})\\). É o <b>método de Euler explícito</b>: a derivada no início do passo é usada como se valesse no passo inteiro.",
-      "Pela série de Taylor, \\(y(t + h) = y + hy' + (h^{2}/2)y'' + \\dots\\), então cada passo comete um erro local \\(O(h^{2})\\). Como são \\((T - t_{0})/h\\) passos até o tempo final, os erros se acumulam num <b>erro global O(h)</b>: Euler é de <b>ordem 1</b>. Dividir h por 2 só divide o erro por 2, o que torna o método caro para alta precisão.",
+      "O problema de valor inicial é \\(y' = f(t, y),\\quad y(t_{0}) = y_{0}\\). A ideia mais simples é seguir a reta tangente por um passo \\(h\\): \\(y_{n+1} = y_{n} + h f(t_{n}, y_{n})\\). É o <b>método de Euler explícito</b>: a derivada no início do passo é usada como se valesse no passo inteiro.",
+      "Pela série de Taylor, \\(y(t + h) = y + hy' + (h^{2}/2)y'' + \\dots\\), então cada passo comete um erro local \\(O(h^{2})\\). Como são \\((T - t_{0})/h\\) passos até o tempo final, os erros se acumulam num <b>erro global \\(O(h)\\)</b>: Euler é de <b>ordem 1</b>. Dividir \\(h\\) por 2 só divide o erro por 2, o que torna o método caro para alta precisão.",
       "Toda EDO de ordem maior vira um sistema de primeira ordem. O pêndulo \\(\\theta '' = -(g/L) \\operatorname{sen} \\theta\\) vira, com \\(\\omega = \\theta '\\), o par \\(\\theta ' = \\omega ,\\quad \\omega ' = -(g/L) \\operatorname{sen} \\theta\\). O vetor de estado \\((\\theta , \\omega )\\) avança com a mesma fórmula, componente a componente. Assim, um único integrador serve para órbitas, circuitos e estruturas.",
-      "Um degrau acima de Euler está o <b>método de Heun</b> (Euler melhorado, RK2): dê um passo de Euler de teste, calcule a inclinação no ponto de chegada e use a média das duas, \\[y_{n+1}=y_n+\\frac{h}{2}\\Big[f(t_n,y_n)+f\\big(t_{n+1},\\,y_n+hf(t_n,y_n)\\big)\\Big].\\] É a regra do trapézio aplicada à EDO, com erro global \\(O(h^2)\\). Em \\(y'=y\\) com \\(h=0{,}1\\), cada passo multiplica y por 1,105, e em \\(t = 1\\) o resultado é \\(1{,}105^{10}\\approx 2{,}71408\\), erro \\(4{,}2\\times 10^{-3}\\), trinta vezes melhor que Euler com as mesmas 10 etapas (e o dobro de avaliações)."
+      "Um degrau acima de Euler está o <b>método de Heun</b> (Euler melhorado, RK2): dê um passo de Euler de teste, calcule a inclinação no ponto de chegada e use a média das duas, \\[y_{n+1}=y_n+\\frac{h}{2}\\Big[f(t_n,y_n)+f\\big(t_{n+1},\\,y_n+hf(t_n,y_n)\\big)\\Big].\\] É a regra do trapézio aplicada à EDO, com erro global \\(O(h^2)\\). Em \\(y'=y\\) com \\(h=0{,}1\\), cada passo multiplica \\(y\\) por 1,105, e em \\(t = 1\\) o resultado é \\(1{,}105^{10}\\approx 2{,}71408\\), erro \\(4{,}2\\times 10^{-3}\\), trinta vezes melhor que Euler com as mesmas 10 etapas (e o dobro de avaliações)."
      ]
     },
     {
      "h": "Runge-Kutta de quarta ordem",
      "p": [
-      "Os métodos de Runge-Kutta avaliam f em pontos intermediários do passo e combinam as inclinações para cancelar os termos de erro de Taylor sem precisar derivar f. O clássico <b>RK4</b> usa quatro inclinações: \\(k_{1} = f(t_{n}, y_{n})\\), \\(k_{2} = f(t_{n} + h/2, y_{n} + hk_{1}/2)\\), \\(k_{3} = f(t_{n} + h/2, y_{n} + hk_{2}/2)\\), \\(k_{4} = f(t_{n} + h, y_{n} + hk_{3})\\) e \\(y_{n+1} = y_{n} + (h/6)(k_{1} + 2k_{2} + 2k_{3} + k_{4})\\). Para f que só depende de t, isso é exatamente a regra de Simpson do conteúdo anterior.",
-      "O erro global é \\(O(h^{4})\\): dividir h por 2 divide o erro por 16. Compare os dois métodos em \\(y' = y,\\quad y(0) = 1\\), até \\(t = 1\\) (exato: \\(e = 2{,}718281828\\)):",
-      "<table><tr><th>h</th><th>passos</th><th>Euler</th><th>erro</th><th>RK4</th><th>erro</th></tr><tr><td>0,1</td><td>10</td><td>2,59374246</td><td>\\(1{,}25 \\times10^{-1}\\)</td><td>2,7182797441</td><td>\\(2{,}08 \\times10^{-6}\\)</td></tr><tr><td>0,05</td><td>20</td><td>2,65329771</td><td>\\(6{,}50 \\times10^{-2}\\)</td><td>2,7182816927</td><td>\\(1{,}36 \\times10^{-7}\\)</td></tr><tr><td>0,025</td><td>40</td><td>2,68506384</td><td>\\(3{,}32 \\times10^{-2}\\)</td><td>2,7182818198</td><td>\\(8{,}67 \\times10^{-9}\\)</td></tr></table>",
-      "Os erros de Euler caem por \\(\\approx2\\) e os do RK4 por \\(\\approx15{,}3\\) e 15,7, perto de 16. Com 10 passos (40 avaliações de f), RK4 erra \\(2 \\times10^{-6}\\); para Euler chegar a esse erro seriam necessários cerca de 650 mil passos (o erro de Euler aqui é \\(\\approx1{,}36h\\)). Na prática, usam-se pares embutidos (RK45 de Dormand-Prince, o padrão do solve_ivp do SciPy) que estimam o erro a cada passo e ajustam h automaticamente.",
+      "Os métodos de Runge-Kutta avaliam \\(f\\) em pontos intermediários do passo e combinam as inclinações para cancelar os termos de erro de Taylor sem precisar derivar \\(f\\). O clássico <b>RK4</b> usa quatro inclinações: \\(k_{1} = f(t_{n}, y_{n})\\), \\(k_{2} = f(t_{n} + h/2, y_{n} + hk_{1}/2)\\), \\(k_{3} = f(t_{n} + h/2, y_{n} + hk_{2}/2)\\), \\(k_{4} = f(t_{n} + h, y_{n} + hk_{3})\\) e \\(y_{n+1} = y_{n} + (h/6)(k_{1} + 2k_{2} + 2k_{3} + k_{4})\\). Para \\(f\\) que só depende de \\(t\\), isso é exatamente a regra de Simpson do conteúdo anterior.",
+      "O erro global é \\(O(h^{4})\\): dividir \\(h\\) por 2 divide o erro por 16. Compare os dois métodos em \\(y' = y,\\quad y(0) = 1\\), até \\(t = 1\\) (exato: \\(e = 2{,}718281828\\)):",
+      "<table><tr><th>\\(h\\)</th><th>passos</th><th>Euler</th><th>erro</th><th>RK4</th><th>erro</th></tr><tr><td>0,1</td><td>10</td><td>2,59374246</td><td>\\(1{,}25 \\times10^{-1}\\)</td><td>2,7182797441</td><td>\\(2{,}08 \\times10^{-6}\\)</td></tr><tr><td>0,05</td><td>20</td><td>2,65329771</td><td>\\(6{,}50 \\times10^{-2}\\)</td><td>2,7182816927</td><td>\\(1{,}36 \\times10^{-7}\\)</td></tr><tr><td>0,025</td><td>40</td><td>2,68506384</td><td>\\(3{,}32 \\times10^{-2}\\)</td><td>2,7182818198</td><td>\\(8{,}67 \\times10^{-9}\\)</td></tr></table>",
+      "Os erros de Euler caem por \\(\\approx2\\) e os do RK4 por \\(\\approx15{,}3\\) e 15,7, perto de 16. Com 10 passos (40 avaliações de \\(f\\)), RK4 erra \\(2 \\times10^{-6}\\); para Euler chegar a esse erro seriam necessários cerca de 650 mil passos (o erro de Euler aqui é \\(\\approx1{,}36h\\)). Na prática, usam-se pares embutidos (RK45 de Dormand-Prince, o padrão do solve_ivp do SciPy) que estimam o erro a cada passo e ajustam \\(h\\) automaticamente.",
       "<code>def rk4(f, t, y, h, n):<br>&nbsp;&nbsp;&nbsp;&nbsp;for _ in range(n):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;k1 = f(t, y)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;k2 = f(t + h/2, y + h/2 * k1)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;k3 = f(t + h/2, y + h/2 * k2)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;k4 = f(t + h, y + h * k3)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;y = y + h/6 * (k1 + 2*k2 + 2*k3 + k4)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;t = t + h<br>&nbsp;&nbsp;&nbsp;&nbsp;return y<br><br>print(rk4(lambda t, y: y, 0.0, 1.0, 0.1, 10))  # 2.71827974...</code>"
      ]
     },
@@ -2242,19 +2242,19 @@
      "h": "Estabilidade: quando o passo grande explode",
      "p": [
       "Precisão não é tudo. Considere o problema-teste \\(y' = \\lambda y\\) com \\(\\lambda \\lt0\\), cuja solução exata \\(e^{\\lambda t}\\) decai. Euler dá \\(y_{n+1} = (1 + h\\lambda )y_{n}\\), ou seja, \\(y_{n} = (1 + h\\lambda )^{n}y_{0}\\). A solução numérica só decai se \\(|1 + h\\lambda | \\le1\\), isto é, \\(h \\le2/|\\lambda |\\). Passou disso, os números crescem e alternam de sinal, por mais suave que seja a solução exata. Com \\(\\lambda = -10\\):",
-      "<table><tr><th>h</th><th>\\(1 + h\\lambda\\)</th><th>\\(y_{1}\\)</th><th>\\(y_{2}\\)</th><th>\\(y_{3}\\)</th><th>\\(y_{6}\\)</th><th>comportamento</th></tr><tr><td>0,05</td><td>0,5</td><td>0,5</td><td>0,25</td><td>0,125</td><td>0,0156</td><td>decai, sem oscilar</td></tr><tr><td>0,15</td><td>\\(-0{,}5\\)</td><td>\\(-0{,}5\\)</td><td>0,25</td><td>\\(-0{,}125\\)</td><td>0,0156</td><td>decai, oscilando</td></tr><tr><td>0,25</td><td>\\(-1{,}5\\)</td><td>\\(-1{,}5\\)</td><td>2,25</td><td>\\(-3{,}375\\)</td><td>11,39</td><td>explode</td></tr></table>",
+      "<table><tr><th>\\(h\\)</th><th>\\(1 + h\\lambda\\)</th><th>\\(y_{1}\\)</th><th>\\(y_{2}\\)</th><th>\\(y_{3}\\)</th><th>\\(y_{6}\\)</th><th>comportamento</th></tr><tr><td>0,05</td><td>0,5</td><td>0,5</td><td>0,25</td><td>0,125</td><td>0,0156</td><td>decai, sem oscilar</td></tr><tr><td>0,15</td><td>\\(-0{,}5\\)</td><td>\\(-0{,}5\\)</td><td>0,25</td><td>\\(-0{,}125\\)</td><td>0,0156</td><td>decai, oscilando</td></tr><tr><td>0,25</td><td>\\(-1{,}5\\)</td><td>\\(-1{,}5\\)</td><td>2,25</td><td>\\(-3{,}375\\)</td><td>11,39</td><td>explode</td></tr></table>",
       "Cada método tem sua <b>região de estabilidade absoluta</b> no plano complexo \\(z = h\\lambda\\). Para Euler, é o disco \\(|1 + z| \\le1\\); para RK4, no eixo real, vai de \\(\\approx-2{,}785\\) a 0 (com \\(z = -2{,}5\\) o fator de amplificação é 0,648; com \\(z = -3\\), é 1,375 e o método explode). Para oscilações (\\(\\lambda\\) imaginário puro, como num sistema massa-mola sem atrito), Euler explícito <i>sempre</i> amplifica, com \\(|1 + ih\\omega | = \\sqrt{1 + h^{2}\\omega ^{2}} \\gt1\\): a energia simulada cresce a cada passo e a órbita espirala para fora.",
-      "Problemas com escalas de tempo muito diferentes, como uma reação química com etapas de microssegundos e de minutos ou um circuito com constantes RC muito distintas, são chamados <b>rígidos</b> (stiff). O \\(\\lambda\\) mais negativo obriga h minúsculo mesmo depois que aquela componente já desapareceu. A saída são os métodos implícitos: Euler implícito, \\(y_{n+1} = y_{n} + h f(t_{n+1}, y_{n+1})\\), dá \\(y_{n+1} = y_{n}/(1 - h\\lambda )\\), estável para qualquer \\(h \\gt0\\) quando \\(\\operatorname{Re} \\lambda \\lt0\\) (A-estável). O custo é resolver uma equação (em geral por Newton) a cada passo.",
-      "Veja a diferença do Euler implícito no mesmo problema da tabela: com \\(\\lambda=-10\\) e \\(h=0{,}25\\), cada passo multiplica y por \\(1/(1-h\\lambda)=1/3{,}5\\approx 0{,}286\\), e a solução decai sem oscilar, como a exata. O preço é a precisão: o fator exato seria \\(e^{-2{,}5}\\approx 0{,}082\\). Métodos implícitos são estáveis, não mágicos; eles permitem passos grandes onde a solução é suave, e é isso que interessa em problemas rígidos."
+      "Problemas com escalas de tempo muito diferentes, como uma reação química com etapas de microssegundos e de minutos ou um circuito com constantes RC muito distintas, são chamados <b>rígidos</b> (stiff). O \\(\\lambda\\) mais negativo obriga \\(h\\) minúsculo mesmo depois que aquela componente já desapareceu. A saída são os métodos implícitos: Euler implícito, \\(y_{n+1} = y_{n} + h f(t_{n+1}, y_{n+1})\\), dá \\(y_{n+1} = y_{n}/(1 - h\\lambda )\\), estável para qualquer \\(h \\gt0\\) quando \\(\\operatorname{Re} \\lambda \\lt0\\) (A-estável). O custo é resolver uma equação (em geral por Newton) a cada passo.",
+      "Veja a diferença do Euler implícito no mesmo problema da tabela: com \\(\\lambda=-10\\) e \\(h=0{,}25\\), cada passo multiplica \\(y\\) por \\(1/(1-h\\lambda)=1/3{,}5\\approx 0{,}286\\), e a solução decai sem oscilar, como a exata. O preço é a precisão: o fator exato seria \\(e^{-2{,}5}\\approx 0{,}082\\). Métodos implícitos são estáveis, não mágicos; eles permitem passos grandes onde a solução é suave, e é isso que interessa em problemas rígidos."
      ]
     },
     {
      "h": "Aplicação: órbitas e simulação física",
      "p": [
       "Simular uma órbita é integrar \\(r'' = -GM r/|r|^{3}\\), um sistema de 4 equações de primeira ordem no plano (posição e velocidade). Com Euler explícito, a órbita circular espirala para fora e a energia cresce sem parar, pelo mesmo motivo do oscilador. RK4 com passo pequeno mantém a órbita por muito mais tempo, mas ainda deixa a energia derivar lentamente em integrações de milhões de períodos.",
-      "Para mecânica celeste e dinâmica molecular de longo prazo, usam-se integradores <b>simpléticos</b>, como o leapfrog (Verlet) e o Euler semi-implícito (atualiza v com a posição atual e depois x com a velocidade nova). Eles não conservam a energia exatamente, mas o erro de energia fica limitado e oscila, em vez de crescer. É por isso que simulações do Sistema Solar por bilhões de anos são possíveis.",
-      "Resumo para escolher o método: problema não rígido e precisão moderada, RK4 ou RK45 adaptativo; problema rígido, métodos implícitos (BDF, Radau; no SciPy, <code>method='BDF'</code> ou <code>'Radau'</code>); conservação de longo prazo em sistemas hamiltonianos, simpléticos. Em qualquer caso, teste a convergência: rode com h e h/2 e veja se a resposta muda menos que a tolerância de que você precisa.",
-      "O leapfrog (Verlet de velocidade) para \\(\\mathbf{r}''=\\mathbf{a}(\\mathbf{r})\\) tem três linhas: \\(\\mathbf{v}_{n+1/2}=\\mathbf{v}_n+\\tfrac{h}{2}\\mathbf{a}(\\mathbf{r}_n)\\), \\(\\mathbf{r}_{n+1}=\\mathbf{r}_n+h\\,\\mathbf{v}_{n+1/2}\\) e \\(\\mathbf{v}_{n+1}=\\mathbf{v}_{n+1/2}+\\tfrac{h}{2}\\mathbf{a}(\\mathbf{r}_{n+1})\\). Custa uma avaliação de força por passo, tem ordem 2, é reversível no tempo e simplético. É o integrador padrão de dinâmica molecular, de simulações de N corpos em astrofísica e de motores de física em jogos."
+      "Para mecânica celeste e dinâmica molecular de longo prazo, usam-se integradores <b>simpléticos</b>, como o leapfrog (Verlet) e o Euler semi-implícito (atualiza \\(v\\) com a posição atual e depois \\(x\\) com a velocidade nova). Eles não conservam a energia exatamente, mas o erro de energia fica limitado e oscila, em vez de crescer. É por isso que simulações do Sistema Solar por bilhões de anos são possíveis.",
+      "Resumo para escolher o método: problema não rígido e precisão moderada, RK4 ou RK45 adaptativo; problema rígido, métodos implícitos (BDF, Radau; no SciPy, <code>method='BDF'</code> ou <code>'Radau'</code>); conservação de longo prazo em sistemas hamiltonianos, simpléticos. Em qualquer caso, teste a convergência: rode com \\(h\\) e \\(h/2\\) e veja se a resposta muda menos que a tolerância de que você precisa.",
+      "O leapfrog (Verlet de velocidade) para \\(\\mathbf{r}''=\\mathbf{a}(\\mathbf{r})\\) tem três linhas: \\(\\mathbf{v}_{n+1/2}=\\mathbf{v}_n+\\tfrac{h}{2}\\mathbf{a}(\\mathbf{r}_n)\\), \\(\\mathbf{r}_{n+1}=\\mathbf{r}_n+h\\,\\mathbf{v}_{n+1/2}\\) e \\(\\mathbf{v}_{n+1}=\\mathbf{v}_{n+1/2}+\\tfrac{h}{2}\\mathbf{a}(\\mathbf{r}_{n+1})\\). Custa uma avaliação de força por passo, tem ordem 2, é reversível no tempo e simplético. É o integrador padrão de dinâmica molecular, de simulações de \\(N\\) corpos em astrofísica e de motores de física em jogos."
      ]
     }
    ],
@@ -2277,7 +2277,7 @@
     },
     {
      "f": "\\[\\text{erro global}: \\text{ Euler } O(h), \\text{ RK4 } O(h^{4})\\]",
-     "d": "dividir h por 2 divide o erro por 2 e por 16"
+     "d": "dividir \\(h\\) por 2 divide o erro por 2 e por 16"
     }
    ],
    "exemplos": [
@@ -2287,13 +2287,13 @@
     },
     {
      "q": "Um circuito RC tem \\(\\tau = RC = 1\\) ms, então \\(V' = -V/\\tau\\), ou seja, \\(\\lambda = -1000\\,\\mathrm{s^{-1}}\\). Qual o maior passo estável para Euler explícito e para RK4? E para Euler implícito?",
-     "r": "Euler explícito: \\(h \\le2/|\\lambda | = 2/1000 = 2\\) ms. RK4: \\(h \\le2{,}785/1000 \\approx2{,}8\\) ms. Euler implícito: qualquer h. Se você quer simular 10 minutos (600 s) de um sistema que contém esse circuito, com Euler explícito precisa de pelo menos 300 mil passos só por estabilidade, mesmo que V já tenha decaído a zero no primeiro centésimo de segundo: é a rigidez em ação."
+     "r": "Euler explícito: \\(h \\le2/|\\lambda | = 2/1000 = 0{,}002\\,\\mathrm{s} = 2\\,\\mathrm{ms}\\). RK4: \\(h \\le2{,}785/1000 \\approx0{,}0028\\,\\mathrm{s} = 2{,}8\\,\\mathrm{ms}\\). Euler implícito: qualquer \\(h\\). Se você quer simular 10 minutos (600 s) de um sistema que contém esse circuito, com Euler explícito precisa de pelo menos 300 mil passos só por estabilidade, mesmo que \\(V\\) já tenha decaído a zero no primeiro centésimo de segundo: é a rigidez em ação."
     }
    ],
    "erros": [
     "Achar que passo pequeno é só questão de precisão. Acima do limite de estabilidade a solução explode, por mais suave que seja a solução exata.",
     "Usar Euler explícito para oscilações ou órbitas por longos tempos: ele bombeia energia a cada passo. Use RK4 com passo pequeno ou um integrador simplético.",
-    "No RK4, avaliar \\(k_{2}\\) e \\(k_{3}\\) em \\(y_{n} + hk/2\\), mas com \\(t_{n}\\) em vez de \\(t_{n} + h/2\\) (o erro some quando f não depende de t e reaparece quando depende)."
+    "No RK4, avaliar \\(k_{2}\\) e \\(k_{3}\\) em \\(y_{n} + hk/2\\), mas com \\(t_{n}\\) em vez de \\(t_{n} + h/2\\) (o erro some quando \\(f\\) não depende de \\(t\\) e reaparece quando depende)."
    ],
    "exercicios": [
     {
@@ -2312,7 +2312,7 @@
     {
      "nivel": "médio",
      "q": "Para o mesmo problema, dê um passo de RK4 com \\(h = 0{,}1\\).",
-     "r": "\\(k_{1} = 0 + 1 = 1\\). \\(k_{2} = 0{,}05 + (1 + 0{,}05) = 1{,}1\\). \\(k_{3} = 0{,}05 + (1 + 0{,}055) = 1{,}105\\). \\(k_{4} = 0{,}1 + (1 + 0{,}1105) = 1{,}2105\\). \\[y_{1} = 1 + (0{,}1/6)(1 + 2{,}2 + 2{,}21 + 1{,}2105) = 1 + (0{,}1/6)(6{,}6205) = 1{,}1103417\\]. Exato: \\(2e^{0{,}1} - 1{,}1 = 1{,}1103418\\); erro \\(\\approx1{,}7 \\times10^{-7}\\).",
+     "r": "\\(k_{1} = 0 + 1 = 1\\). \\(k_{2} = 0{,}05 + (1 + 0{,}05) = 1{,}1\\). \\(k_{3} = 0{,}05 + (1 + 0{,}055) = 1{,}105\\). \\(k_{4} = 0{,}1 + (1 + 0{,}1105) = 1{,}2105\\). \\[y_{1} = 1 + (0{,}1/6)(1 + 2{,}2 + 2{,}21 + 1{,}2105) = 1 + (0{,}1/6)(6{,}6205) = 1{,}1103417.\\] Exato: \\(2e^{0{,}1} - 1{,}1 = 1{,}1103418\\); erro \\(\\approx1{,}7 \\times10^{-7}\\).",
      "gab": {
       "t": "num",
       "v": [
@@ -2325,7 +2325,7 @@
     {
      "nivel": "difícil",
      "q": "Mostre que Euler explícito aplicado ao oscilador \\(x' = v\\), \\(v' = -\\omega ^{2}x\\) multiplica a energia \\(E = (v^{2} + \\omega ^{2}x^{2})/2\\) por \\((1 + h^{2}\\omega ^{2})\\) a cada passo.",
-     "r": "\\(x_{n+1} = x_{n} + hv_{n}\\), \\(v_{n+1} = v_{n} - h\\omega ^{2}x_{n}\\). Então \\(v_{n+1}^{2} + \\omega ^{2}x_{n+1}^{2} = v^{2} - 2h\\omega ^{2}xv + h^{2}\\omega ^{4}x^{2} + \\omega ^{2}x^{2} + 2h\\omega ^{2}xv + h^{2}\\omega ^{2}v^{2} = (1 + h^{2}\\omega ^{2})(v^{2} + \\omega ^{2}x^{2})\\). Logo \\(E_{n+1} = (1 + h^{2}\\omega ^{2})E_{n}\\): a energia cresce geometricamente, por menor que seja h.",
+     "r": "\\(x_{n+1} = x_{n} + hv_{n}\\), \\(v_{n+1} = v_{n} - h\\omega ^{2}x_{n}\\). Então \\(v_{n+1}^{2} + \\omega ^{2}x_{n+1}^{2} = v^{2} - 2h\\omega ^{2}xv + h^{2}\\omega ^{4}x^{2} + \\omega ^{2}x^{2} + 2h\\omega ^{2}xv + h^{2}\\omega ^{2}v^{2} = (1 + h^{2}\\omega ^{2})(v^{2} + \\omega ^{2}x^{2})\\). Logo \\(E_{n+1} = (1 + h^{2}\\omega ^{2})E_{n}\\): a energia cresce geometricamente, por menor que seja \\(h\\).",
      "gab": {
       "t": "aberta"
      }
@@ -2420,12 +2420,12 @@
      "alts": [
       "\\(O(h^{2})\\)",
       "\\(O(h^{4})\\)",
-      "O(1)",
-      "O(h)",
+      "\\(O(1)\\)",
+      "\\(O(h)\\)",
       "\\(O(h^{3})\\)"
      ],
      "c": 3,
-     "com": "O erro local por passo é \\(O(h^{2})\\), mas há O(1/h) passos, e o global fica O(h). Confundir erro local com global é a pegadinha clássica."
+     "com": "O erro local por passo é \\(O(h^{2})\\), mas há \\(O(1/h)\\) passos, e o global fica \\(O(h)\\). Confundir erro local com global é a pegadinha clássica."
     },
     {
      "q": "Para \\(y' = -20y\\), o maior passo para o qual Euler explícito não explode é",
@@ -2434,7 +2434,7 @@
       "0,1",
       "0,2",
       "0,01",
-      "qualquer h"
+      "qualquer \\(h\\)"
      ],
      "c": 1,
      "com": "\\(|1 + h\\lambda | \\le1\\) com \\(\\lambda = -20\\) dá \\(h \\le2/20 = 0{,}1\\). Com \\(h = 0{,}05\\) a solução decai sem oscilar \\((1 + h\\lambda = 0)\\), mas o limite de estabilidade é 0,1."
@@ -2449,10 +2449,10 @@
       "o passo precisa ser grande"
      ],
      "c": 2,
-     "com": "Rigidez é sobre escalas de tempo: a componente rápida já sumiu, mas continua limitando h dos métodos explícitos. Métodos implícitos (A-estáveis) resolvem isso."
+     "com": "Rigidez é sobre escalas de tempo: a componente rápida já sumiu, mas continua limitando \\(h\\) dos métodos explícitos. Métodos implícitos (A-estáveis) resolvem isso."
     },
     {
-     "q": "Ao reduzir h pela metade no RK4, o erro global fica aproximadamente",
+     "q": "Ao reduzir \\(h\\) pela metade no RK4, o erro global fica aproximadamente",
      "alts": [
       "dividido por 16",
       "dividido por 2",
@@ -2467,7 +2467,7 @@
    "cards": [
     {
      "f": "Euler explícito",
-     "v": "\\[y_{n+1} = y_{n} + h f(t_{n}, y_{n})\\], ordem 1"
+     "v": "\\[y_{n+1} = y_{n} + h f(t_{n}, y_{n}),\\] ordem 1"
     },
     {
      "f": "RK4: pesos das inclinações",

@@ -11,7 +11,7 @@
      "h": "Por que resumir dados",
      "p": [
       "Imagine uma linha que produz resistores de \\(100 \\Omega\\). Ninguém lê 5 000 medições uma por uma. O que interessa é responder a três perguntas: qual é o valor típico, quanto as peças se afastam dele e se a forma da distribuição tem algo a dizer (assimetria, duas modas, valores muito fora). A estatística descritiva transforma a lista em poucos números e figuras que respondem a isso.",
-      "Vale separar dois conceitos desde já. A <b>população</b> é o conjunto inteiro que interessa (todos os resistores que a linha produz); a <b>amostra</b> é a parte que você mediu. Números calculados na amostra, como a média \\(\\bar{x}\\) e o desvio padrão s, são <b>estatísticas</b>; os valores correspondentes da população, \\(\\mu\\) e \\(\\sigma\\), são <b>parâmetros</b>, quase sempre desconhecidos. Toda a parte de inferência do curso (conteúdos 6 a 8) é sobre usar estatísticas para dizer algo sobre parâmetros.",
+      "Vale separar dois conceitos desde já. A <b>população</b> é o conjunto inteiro que interessa (todos os resistores que a linha produz); a <b>amostra</b> é a parte que você mediu. Números calculados na amostra, como a média \\(\\bar{x}\\) e o desvio padrão \\(s\\), são <b>estatísticas</b>; os valores correspondentes da população, \\(\\mu\\) e \\(\\sigma\\), são <b>parâmetros</b>, quase sempre desconhecidos. Toda a parte de inferência do curso (conteúdos 6 a 8) é sobre usar estatísticas para dizer algo sobre parâmetros.",
       "As variáveis também têm tipos. <b>Qualitativas</b> (cor, fornecedor, turno) se resumem com frequências e gráficos de barras. <b>Quantitativas</b> podem ser discretas (número de defeitos por lote) ou contínuas (diâmetro, tensão, tempo de falha). Médias, desvios e histogramas só fazem sentido para as quantitativas."
      ]
     },
@@ -19,8 +19,8 @@
      "h": "Medidas de posição",
      "p": [
       "A <b>média amostral</b> é \\(\\bar{x} = (1/n)\\sum x_{i}\\): o centro de massa dos dados, no sentido físico mesmo. Se você colocar massas iguais nas posições \\(x_{i}\\) de uma régua, ela equilibra em \\(\\bar{x}\\). Por isso a média é sensível a valores extremos: um único ponto muito longe desloca o ponto de equilíbrio.",
-      "A <b>mediana</b> é o valor do meio dos dados ordenados (com n par, a média dos dois centrais). Metade dos dados fica abaixo e metade acima, e um valor extremo não a move, porque só a ordem importa. Em dados assimétricos, como tempo de reparo ou renda, média e mediana se separam, e a média é puxada para o lado da cauda longa. A <b>moda</b> é o valor mais frequente e serve sobretudo para dados qualitativos ou para perceber distribuições com dois picos (duas máquinas misturadas, por exemplo).",
-      "Os <b>quartis</b> generalizam a mediana: \\(Q_{1}\\) deixa 25% dos dados abaixo, \\(Q_{2}\\) é a mediana e \\(Q_{3}\\) deixa 75% abaixo. Mais geralmente, o percentil p deixa p% abaixo. Atenção: há várias convenções para calcular quartis em amostras pequenas (mediana das metades, interpolação linear, a do software que você usa). Elas dão valores um pouco diferentes; o que importa é ser consistente e dizer qual usou.",
+      "A <b>mediana</b> é o valor do meio dos dados ordenados (com \\(n\\) par, a média dos dois centrais). Metade dos dados fica abaixo e metade acima, e um valor extremo não a move, porque só a ordem importa. Em dados assimétricos, como tempo de reparo ou renda, média e mediana se separam, e a média é puxada para o lado da cauda longa. A <b>moda</b> é o valor mais frequente e serve sobretudo para dados qualitativos ou para perceber distribuições com dois picos (duas máquinas misturadas, por exemplo).",
+      "Os <b>quartis</b> generalizam a mediana: \\(Q_{1}\\) deixa 25% dos dados abaixo, \\(Q_{2}\\) é a mediana e \\(Q_{3}\\) deixa 75% abaixo. Mais geralmente, o percentil \\(p\\) deixa \\(p\\)% abaixo. Atenção: há várias convenções para calcular quartis em amostras pequenas (mediana das metades, interpolação linear, a do software que você usa). Elas dão valores um pouco diferentes; o que importa é ser consistente e dizer qual usou.",
       "Entre a média e a mediana existe um meio-termo útil, a <b>média aparada</b>: descarte uma fração fixa dos menores e dos maiores valores (10% de cada lado é comum) e tire a média do que sobrou. Nos 11 rolamentos do exemplo 2, cortar um valor de cada ponta remove o 12 e o 48 e dá \\((240-12-48)/9 = 180/9 = 20{,}0\\), igual à mediana: o valor extremo deixou de mandar no resultado, mas os outros nove dados continuam contando. Juízes de competições esportivas e índices de inflação usam a mesma ideia."
      ]
     },
@@ -28,8 +28,8 @@
      "h": "Medidas de dispersão",
      "p": [
       "Duas linhas com a mesma média de \\(100 \\Omega\\) podem ser muito diferentes: uma produz tudo entre 99 e \\(101 \\Omega\\), a outra entre 90 e \\(110 \\Omega\\). A <b>amplitude</b> (máximo \\(-\\) mínimo) é a medida mais simples, mas depende só de dois pontos. A <b>variância amostral</b> usa todos: \\(s^{2} = \\sum(x_{i} - \\bar{x})^{2}/(n - 1)\\), a média dos quadrados dos desvios. O <b>desvio padrão</b> \\(s = \\sqrt{s^{2}}\\) volta à unidade dos dados (\\(\\Omega\\), mm, s), por isso é o que se reporta.",
-      "Por que \\(n - 1\\) e não n? Os desvios \\(x_{i} - \\bar{x}\\) somam zero, então só \\(n - 1\\) deles são livres: são os <b>graus de liberdade</b>. Dividir por \\(n - 1\\) faz \\(s^{2}\\) ser um estimador não viesado de \\(\\sigma ^{2}\\) (você vai ver isso formalmente no conteúdo 6). Para n grande a diferença some; para \\(n = 5\\) ela é de 25% na variância.",
-      "O <b>coeficiente de variação</b> \\(\\mathrm{CV} = s/\\bar{x}\\) compara dispersões em escalas diferentes: um desvio de \\(2 \\Omega\\) num resistor de \\(100\\,\\Omega\\) (\\(\\mathrm{CV} = 2\\)%) é bem pior, relativamente, que \\(2 \\Omega\\) num de \\(10\\,\\mathrm{k}\\Omega\\). A <b>amplitude interquartil</b> \\(\\mathrm{IQR} = Q_{3} - Q_{1}\\) é a medida robusta de dispersão: como a mediana, ela não se abala com poucos valores extremos. Uma regra útil: se você somar uma constante a todos os dados, a média se desloca e s não muda; se multiplicar por \\(a\\), a média é multiplicada por \\(a\\) e s, por \\(|a|\\).",
+      "Por que \\(n - 1\\) e não \\(n\\)? Os desvios \\(x_{i} - \\bar{x}\\) somam zero, então só \\(n - 1\\) deles são livres: são os <b>graus de liberdade</b>. Dividir por \\(n - 1\\) faz \\(s^{2}\\) ser um estimador não viesado de \\(\\sigma ^{2}\\) (você vai ver isso formalmente no conteúdo 6). Para \\(n\\) grande a diferença some; para \\(n = 5\\) ela é de 25% na variância.",
+      "O <b>coeficiente de variação</b> \\(\\mathrm{CV} = s/\\bar{x}\\) compara dispersões em escalas diferentes: um desvio de \\(2 \\Omega\\) num resistor de \\(100\\,\\Omega\\) (\\(\\mathrm{CV} = 2\\)%) é bem pior, relativamente, que \\(2 \\Omega\\) num de \\(10\\,\\mathrm{k}\\Omega\\). A <b>amplitude interquartil</b> \\(\\mathrm{IQR} = Q_{3} - Q_{1}\\) é a medida robusta de dispersão: como a mediana, ela não se abala com poucos valores extremos. Uma regra útil: se você somar uma constante a todos os dados, a média se desloca e \\(s\\) não muda; se multiplicar por \\(a\\), a média é multiplicada por \\(a\\) e \\(s\\), por \\(|a|\\).",
       "Há uma fórmula alternativa, cômoda para contas à mão: \\[s^2=\\frac{\\sum x_i^2-n\\bar{x}^2}{n-1}.\\] Nos resistores do exemplo 1, \\(\\sum x_i^2 = 80\\,028\\) e \\(n\\bar{x}^2 = 8\\cdot 100^2 = 80\\,000\\), e a diferença 28 dá de novo \\(s^2 = 28/7 = 4\\,\\Omega^2\\). Repare que ela subtrai dois números grandes e quase iguais: numa calculadora com poucos dígitos, ou num computador com dados da ordem de milhões e desvios pequenos, essa subtração perde a precisão (é o cancelamento que você vai estudar em Cálculo Numérico). Em programa, prefira sempre a definição com os desvios \\(x_i-\\bar{x}\\)."
      ]
     },
@@ -40,7 +40,7 @@
       "O <b>boxplot</b> resume cinco números: mínimo, \\(Q_{1}\\), mediana, \\(Q_{3}\\) e máximo. A caixa vai de \\(Q_{1}\\) a \\(Q_{3}\\), com um traço na mediana; os bigodes vão até o dado mais extremo que ainda está dentro das <b>cercas</b> \\(Q_{1} - 1{,}5\\cdot\\mathrm{IQR}\\) e \\(Q_{3} + 1{,}5\\cdot\\mathrm{IQR}\\); pontos além das cercas são marcados individualmente como possíveis <b>outliers</b>. O boxplot brilha na comparação: três turnos lado a lado mostram de imediato qual tem mediana deslocada ou maior variabilidade.",
       "Na prática de engenharia, esse é o primeiro passo do <b>controle estatístico de processo</b>. Antes de montar uma carta de controle (que acompanha a média de pequenos lotes ao longo do tempo, com limites em \\(\\mu \\pm3\\sigma /\\sqrt{n}\\)), o engenheiro faz histograma e boxplot das medições para ver se o processo é estável, se há valores absurdos (erro de digitação, sensor com defeito) e se a distribuição parece normal. Um outlier não deve ser apagado por ser incômodo: ele deve ser investigado. Às vezes é erro de registro; às vezes é o sinal mais importante da planilha.",
       "Em física experimental, o mesmo raciocínio aparece quando você repete uma medida: a média das repetições estima o valor, o desvio padrão mede a dispersão de cada medida individual, e o histograma das repetições mostra se os erros parecem aleatórios (em sino em torno da média) ou se há algo sistemático, como um salto no meio da série.",
-      "Um último número muito usado é o <b>escore padronizado</b> \\(z_i=(x_i-\\bar{x})/s\\): quantos desvios padrão um dado está acima ou abaixo da média. No exemplo 1, o resistor de \\(103\\,\\Omega\\) tem \\(z=(103-100)/2=1{,}5\\). Para dados em forma de sino, cerca de 95% dos valores ficam com \\(|z|\\le 2\\), e um \\(|z|>3\\) merece investigação. Esse mesmo z reaparece na normal padrão e em todos os testes estatísticos do curso."
+      "Um último número muito usado é o <b>escore padronizado</b> \\(z_i=(x_i-\\bar{x})/s\\): quantos desvios padrão um dado está acima ou abaixo da média. No exemplo 1, o resistor de \\(103\\,\\Omega\\) tem \\(z=(103-100)/2=1{,}5\\). Para dados em forma de sino, cerca de 95% dos valores ficam com \\(|z|\\le 2\\), e um \\(|z|>3\\) merece investigação. Esse mesmo \\(z\\) reaparece na normal padrão e em todos os testes estatísticos do curso."
      ]
     }
    ],
@@ -77,7 +77,7 @@
     }
    ],
    "erros": [
-    "Dividir por n ao calcular a variância amostral. Para estimar \\(\\sigma ^{2}\\) a partir de uma amostra, use \\(n - 1\\). Calculadoras costumam ter as duas teclas (\\(\\sigma _{n}\\) e s ou \\(\\sigma _{n-1}\\)): saiba qual está usando.",
+    "Dividir por \\(n\\) ao calcular a variância amostral. Para estimar \\(\\sigma ^{2}\\) a partir de uma amostra, use \\(n - 1\\). Calculadoras costumam ter as duas teclas (\\(\\sigma _{n}\\) e \\(s\\) ou \\(\\sigma _{n-1}\\)): saiba qual está usando.",
     "Usar a média para resumir dados muito assimétricos ou com outliers. Nesses casos reporte a mediana e o IQR, ou as duas coisas, e mostre o gráfico.",
     "Apagar um outlier só porque ele atrapalha. Primeiro investigue a causa (erro de registro, instrumento, mudança no processo); retire só com justificativa e diga que retirou."
    ],
@@ -182,7 +182,7 @@
     {
      "nivel": "difícil",
      "q": "(Estilo prova) Nove corpos de prova de concreto deram resistência média \\(\\bar x=20{,}0\\,\\mathrm{MPa}\\) e desvio padrão \\(s=3{,}0\\,\\mathrm{MPa}\\). Um décimo corpo de prova rompeu com \\(26{,}0\\,\\mathrm{MPa}\\). Sem os dados originais, atualize a média e o desvio padrão para \\(n=10\\).",
-     "r": "Média: \\(\\frac{9\\cdot20{,}0+26{,}0}{10}=20{,}6\\,\\mathrm{MPa}\\). Para o desvio, recupere a soma dos quadrados: \\(\\sum(x_i-\\bar x)^2=8\\cdot3{,}0^2=72\\), então \\(\\sum x_i^2=72+9\\cdot20{,}0^2=3\\,672\\). Com o novo dado: \\(3\\,672+26{,}0^2=4\\,348\\). Nova soma dos desvios: \\(4\\,348-10\\cdot20{,}6^2=104{,}4\\). \\(s=\\sqrt{104{,}4/9}\\approx3{,}41\\,\\mathrm{MPa}\\). Um único valor a \\(2\\sigma\\) da média puxou a média \\(0{,}6\\,\\mathrm{MPa}\\) para cima e aumentou \\(s\\).",
+     "r": "Média: \\(\\frac{9\\cdot20{,}0+26{,}0}{10}=20{,}6\\,\\mathrm{MPa}\\). Para o desvio, recupere a soma dos quadrados: \\(\\sum(x_i-\\bar x)^2=8\\cdot3{,}0^2=72\\), então \\(\\sum x_i^2=72+9\\cdot20{,}0^2=3\\,672\\). Com o novo dado: \\(3\\,672+26{,}0^2=4\\,348\\). Nova soma dos desvios: \\(4\\,348-10\\cdot20{,}6^2=104{,}4\\). \\(s=\\sqrt{104{,}4/9}\\approx3{,}41\\,\\mathrm{MPa}\\). Um único valor a \\(2s\\) da média puxou a média \\(0{,}6\\,\\mathrm{MPa}\\) para cima e aumentou \\(s\\).",
      "gab": {
       "t": "num",
       "v": [
@@ -231,7 +231,7 @@
       "vira zero"
      ],
      "c": 3,
-     "com": "Uma translação desloca a média em 10 e todos os desvios \\(x_{i} - \\bar{x}\\) ficam iguais; logo s não muda. Multiplicar os dados por uma constante, sim, multiplica s."
+     "com": "Uma translação desloca a média em 10 e todos os desvios \\(x_{i} - \\bar{x}\\) ficam iguais; logo \\(s\\) não muda. Multiplicar os dados por uma constante, sim, multiplica \\(s\\)."
     },
     {
      "q": "Num boxplot, \\(Q_{1} = 40\\) e \\(Q_{3} = 60\\). A partir de qual valor um ponto acima da caixa é marcado como outlier?",
@@ -264,7 +264,7 @@
      "v": "Os desvios somam zero: só \\(n - 1\\) são livres. Assim \\(s^{2}\\) é não viesado para \\(\\sigma ^{2}\\)."
     },
     {
-     "f": "Mediana com n par",
+     "f": "Mediana com \\(n\\) par",
      "v": "Média dos dois valores centrais dos dados ordenados."
     },
     {
@@ -324,24 +324,24 @@
      "h": "Espaço amostral, eventos e axiomas",
      "p": [
       "Um <b>experimento aleatório</b> é qualquer processo cujo resultado não se prevê com certeza, mesmo repetido nas mesmas condições: medir a vida de uma lâmpada, inspecionar uma peça, contar partículas num detector. O <b>espaço amostral</b> \\(\\Omega\\) é o conjunto de todos os resultados possíveis; um <b>evento</b> é um subconjunto de \\(\\Omega\\). Eventos se combinam como conjuntos: \\(A \\cup B\\) (\\(A\\) ou \\(B\\)), \\(A \\cap B\\) (\\(A\\) e \\(B\\)), \\(A^{c}\\) (não \\(A\\)).",
-      "A probabilidade P é uma função que atribui a cada evento um número e obedece a três <b>axiomas</b> (Kolmogorov): \\(P(A) \\ge0\\); \\(P(\\Omega ) = 1\\); e, se A e B são disjuntos (mutuamente exclusivos), \\(P(A \\cup B) = P(A) + P(B)\\). Tudo o resto sai daí: \\(P(A^{c}) = 1 - P(A)\\), \\(P(\\varnothing) = 0\\) e a <b>regra da adição</b> geral, \\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\). O termo subtraído corrige a dupla contagem da interseção.",
-      "De onde vêm os números? Em espaços finitos com resultados igualmente prováveis, \\(P(A) = (\\text{casos favoráveis})/(\\text{casos possíveis})\\), e a análise combinatória entra para contar: permutações n!, arranjos e combinações \\(C(n, k) = n!/[k!(n - k)!]\\). Na engenharia, muitas vezes a probabilidade é a <b>frequência relativa de longo prazo</b>: se 3% das peças de uma linha estável saem defeituosas, \\(P(\\text{defeito}) = 0{,}03\\). Há ainda a leitura <b>subjetiva</b> (grau de crença), que é a base da estatística bayesiana.",
+      "A probabilidade \\(P\\) é uma função que atribui a cada evento um número e obedece a três <b>axiomas</b> (Kolmogorov): \\(P(A) \\ge0\\); \\(P(\\Omega ) = 1\\); e, se \\(A\\) e \\(B\\) são disjuntos (mutuamente exclusivos), \\(P(A \\cup B) = P(A) + P(B)\\). Tudo o resto sai daí: \\(P(A^{c}) = 1 - P(A)\\), \\(P(\\varnothing) = 0\\) e a <b>regra da adição</b> geral, \\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\). O termo subtraído corrige a dupla contagem da interseção.",
+      "De onde vêm os números? Em espaços finitos com resultados igualmente prováveis, \\(P(A) = (\\text{casos favoráveis})/(\\text{casos possíveis})\\), e a análise combinatória entra para contar: permutações \\(n!\\), arranjos e combinações \\(C(n, k) = n!/[k!(n - k)!]\\). Na engenharia, muitas vezes a probabilidade é a <b>frequência relativa de longo prazo</b>: se 3% das peças de uma linha estável saem defeituosas, \\(P(\\text{defeito}) = 0{,}03\\). Há ainda a leitura <b>subjetiva</b> (grau de crença), que é a base da estatística bayesiana.",
       "Um exemplo que junta contagem e complementar: um lote tem 20 peças, 3 delas defeituosas, e você sorteia 5 sem reposição. A chance de não pegar nenhuma defeituosa é a razão entre as amostras só de peças boas e todas as amostras possíveis, \\(\\binom{17}{5}/\\binom{20}{5} = 6188/15\\,504 \\approx 0{,}399\\). Logo a probabilidade de a inspeção encontrar ao menos uma defeituosa é \\(1-0{,}399 \\approx 0{,}601\\). Sempre que aparecer \"ao menos um\", pense primeiro no complementar \"nenhum\": é quase sempre uma conta só."
      ]
     },
     {
      "h": "Probabilidade condicional e independência",
      "p": [
-      "Informação muda probabilidades. Se você sabe que a peça veio da máquina B, a chance de ela ser defeituosa é a fração de defeituosas <i>entre as da máquina B</i>. Formalmente, \\(P(A | B) = P(A \\cap B)/P(B)\\), com \\(P(B) \\gt0\\): você reduz o espaço amostral a B e renormaliza. Rearranjando, vem a <b>regra do produto</b>: \\(P(A \\cap B) = P(A | B)\\cdot P(B)\\).",
-      "A e B são <b>independentes</b> quando saber de um não muda a probabilidade do outro: \\(P(A | B) = P(A)\\), o que equivale a \\(P(A \\cap B) = P(A)\\cdot P(B)\\). Não confunda com mutuamente exclusivos: eventos disjuntos com probabilidade positiva são fortemente <i>dependentes</i>, porque se um ocorre o outro fica impossível.",
+      "Informação muda probabilidades. Se você sabe que a peça veio da máquina B, a chance de ela ser defeituosa é a fração de defeituosas <i>entre as da máquina B</i>. Formalmente, \\(P(A | B) = P(A \\cap B)/P(B)\\), com \\(P(B) \\gt0\\): você reduz o espaço amostral a \\(B\\) e renormaliza. Rearranjando, vem a <b>regra do produto</b>: \\(P(A \\cap B) = P(A | B)\\cdot P(B)\\).",
+      "\\(A\\) e \\(B\\) são <b>independentes</b> quando saber de um não muda a probabilidade do outro: \\(P(A | B) = P(A)\\), o que equivale a \\(P(A \\cap B) = P(A)\\cdot P(B)\\). Não confunda com mutuamente exclusivos: eventos disjuntos com probabilidade positiva são fortemente <i>dependentes</i>, porque se um ocorre o outro fica impossível.",
       "A independência é a hipótese de trabalho da <b>confiabilidade</b>. Num sistema em <b>série</b> (todos precisam funcionar), a confiabilidade é o produto: três componentes com \\(R = 0{,}95\\) cada dão \\(0{,}95^{3} \\approx0{,}857\\). Num sistema em <b>paralelo</b> (basta um funcionar), calcule pelo complementar: o sistema só falha se todos falham, então \\(R = 1 - (1 - 0{,}90)^{2} = 0{,}99\\) para dois componentes de 0,90. Redundância é a forma clássica de transformar peças medianas num sistema muito confiável, desde que as falhas sejam de fato independentes (mesma fonte de alimentação, por exemplo, quebra essa hipótese).",
-      "O mesmo truque vale com independência. Se cada um de 50 componentes de uma placa falha com probabilidade 0,01 durante o ensaio, independentemente, a chance de a placa ter ao menos uma falha é \\(1-0{,}99^{50}\\approx 0{,}395\\): componentes individualmente bons não garantem um sistema bom quando há muitos em série. Cuidado também com a definição para mais de dois eventos: A, B e C são independentes quando todos os pares são independentes <i>e</i> \\(P(A\\cap B\\cap C)=P(A)P(B)P(C)\\); a independência dois a dois sozinha não basta."
+      "O mesmo truque vale com independência. Se cada um de 50 componentes de uma placa falha com probabilidade 0,01 durante o ensaio, independentemente, a chance de a placa ter ao menos uma falha é \\(1-0{,}99^{50}\\approx 0{,}395\\): componentes individualmente bons não garantem um sistema bom quando há muitos em série. Cuidado também com a definição para mais de dois eventos: \\(A\\), \\(B\\) e \\(C\\) são independentes quando todos os pares são independentes <i>e</i> \\(P(A\\cap B\\cap C)=P(A)P(B)P(C)\\); a independência dois a dois sozinha não basta."
      ]
     },
     {
      "h": "Probabilidade total e teorema de Bayes",
      "p": [
-      "Suponha que os eventos \\(B_{1}\\), …, \\(B_{k}\\) formam uma <b>partição</b> de \\(\\Omega\\): são disjuntos e cobrem tudo (por exemplo, a máquina de origem de cada peça). Então qualquer evento A se decompõe pelos pedaços: \\(P(A) = \\sum P(A | B_{i})\\cdot P(B_{i})\\). É a <b>lei da probabilidade total</b>, e o diagrama de árvore é a forma visual de aplicá-la: multiplique ao longo dos galhos, some os galhos que levam a A.",
+      "Suponha que os eventos \\(B_{1}\\), …, \\(B_{k}\\) formam uma <b>partição</b> de \\(\\Omega\\): são disjuntos e cobrem tudo (por exemplo, a máquina de origem de cada peça). Então qualquer evento \\(A\\) se decompõe pelos pedaços: \\(P(A) = \\sum P(A | B_{i})\\cdot P(B_{i})\\). É a <b>lei da probabilidade total</b>, e o diagrama de árvore é a forma visual de aplicá-la: multiplique ao longo dos galhos, some os galhos que levam a \\(A\\).",
       "O <b>teorema de Bayes</b> inverte a condicional: \\(P(B_{j} | A) = P(A | B_{j})\\cdot P(B_{j}) / \\sum P(A | B_{i})\\cdot P(B_{i})\\). Você conhece a probabilidade do efeito dada a causa (o defeito dada a máquina) e quer a da causa dado o efeito (a máquina dado o defeito). \\(P(B_{j})\\) é a probabilidade <b>a priori</b>; \\(P(B_{j} | A)\\) é a <b>a posteriori</b>, depois de observar A.",
       "O resultado mais contraintuitivo aparece quando o evento de interesse é raro. Um detector de falhas com 99% de sensibilidade e 5% de falsos positivos parece excelente, mas se só 1% dos equipamentos está de fato com defeito, a maioria dos alarmes é falso (exemplo 2). O motivo é que os 5% de falso positivo incidem sobre 99% da população, e isso gera muito mais alarmes do que os 99% de acerto sobre 1%. Esquecer a probabilidade a priori é a <b>falácia da taxa-base</b>, e ela aparece em diagnóstico médico, detecção de fraude e triagem de sinais em física de partículas.",
       "Uma forma de Bayes muito prática usa <b>chances</b> (odds), \\(O(A)=P(A)/P(A^c)\\). Ela fica \\[O(D\\mid +)=O(D)\\cdot\\frac{P(+\\mid D)}{P(+\\mid D^c)},\\] ou seja, chance a posteriori \\(=\\) chance a priori \\(\\times\\) <b>razão de verossimilhança</b>. No exemplo 2, a chance a priori é \\(1/99\\) e a razão vale \\(0{,}99/0{,}05 = 19{,}8\\), o que dá chance \\(0{,}2\\), isto é, \\(P(D\\mid +)=0{,}2/1{,}2\\approx 0{,}167\\), o mesmo resultado. A vantagem aparece com indícios sucessivos: se um segundo detector, independente do primeiro dado o estado do equipamento, também alarmar, basta multiplicar de novo por 19,8. A chance vira \\(3{,}96\\) e a probabilidade sobe para \\(3{,}96/4{,}96\\approx 0{,}80\\). É por isso que diagnósticos sérios pedem um segundo exame antes de agir."
@@ -375,7 +375,7 @@
     },
     {
      "f": "\\[P(B_{j} | A) = P(A | B_{j}) P(B_{j}) / P(A)\\]",
-     "d": "teorema de Bayes: da priori à posteriori"
+     "d": "teorema de Bayes: da probabilidade a priori para a probabilidade a posteriori"
     }
    ],
    "exemplos": [
@@ -390,7 +390,7 @@
    ],
    "erros": [
     "Confundir \\(P(A | B)\\) com \\(P(B | A)\\). A probabilidade de alarme dado defeito (99%) não é a de defeito dado alarme (\\(\\approx17\\)%). Escreva sempre qual é o evento condicionante.",
-    "Achar que eventos mutuamente exclusivos são independentes. Se A e B não podem ocorrer juntos e ambos têm probabilidade positiva, \\(P(A \\cap B) = 0 \\ne P(A)P(B)\\): são dependentes.",
+    "Achar que eventos mutuamente exclusivos são independentes. Se \\(A\\) e \\(B\\) não podem ocorrer juntos e ambos têm probabilidade positiva, \\(P(A \\cap B) = 0 \\ne P(A)P(B)\\): são dependentes.",
     "Multiplicar confiabilidades em paralelo. Em paralelo, calcule a probabilidade de todos falharem e tome o complementar; o produto direto vale para série."
    ],
    "exercicios": [
@@ -409,7 +409,7 @@
     },
     {
      "nivel": "médio",
-     "q": "A e B são independentes com \\(P(A) = 0{,}3\\) e \\(P(B) = 0{,}5\\). Calcule \\(P(A \\cup B)\\).",
+     "q": "\\(A\\) e \\(B\\) são independentes com \\(P(A) = 0{,}3\\) e \\(P(B) = 0{,}5\\). Calcule \\(P(A \\cup B)\\).",
      "r": "\\(P(A \\cap B) = 0{,}3\\cdot0{,}5 = 0{,}15\\). \\(P(A \\cup B) = 0{,}3 + 0{,}5 - 0{,}15 = 0{,}65\\).",
      "gab": {
       "t": "num",
@@ -519,7 +519,7 @@
     {
      "q": "Se \\(P(A) = 0{,}4\\), \\(P(B) = 0{,}5\\) e \\(P(A \\cap B) = 0{,}2\\), então:",
      "alts": [
-      "A e B são mutuamente exclusivos",
+      "\\(A\\) e \\(B\\) são mutuamente exclusivos",
       "\\(P(A \\cup B) = 0{,}9\\)",
       "\\(P(A | B) = 0{,}5\\)",
       "A e B são independentes",
@@ -562,7 +562,7 @@
       "3/10"
      ],
      "c": 4,
-     "com": "Regra do produto: \\[P(V_{1})\\cdot P(V_{2} | V_{1}) = (3/5)(2/4) = 6/20 = 3/10\\]. A pegadinha é 9/25, que seria com reposição."
+     "com": "Regra do produto: \\[P(V_{1})\\cdot P(V_{2} | V_{1}) = (3/5)(2/4) = 6/20 = 3/10.\\] A pegadinha é 9/25, que seria com reposição."
     }
    ],
    "cards": [
@@ -575,7 +575,7 @@
      "v": "\\(P(A \\cap B) = P(A)\\cdot P(B)\\), ou \\(P(A | B) = P(A)\\)"
     },
     {
-     "f": "Confiabilidade em paralelo (n componentes iguais R)",
+     "f": "Confiabilidade em paralelo (\\(n\\) componentes iguais, de confiabilidade \\(R\\))",
      "v": "\\(1 - (1 - R)^{n}\\)"
     },
     {
@@ -634,37 +634,37 @@
     {
      "h": "Variável aleatória, função de probabilidade e acumulada",
      "p": [
-      "Uma <b>variável aleatória</b> X é uma função que associa um número a cada resultado do experimento. É <b>discreta</b> quando assume valores isolados (0, 1, 2, …), como contagens. Ela fica descrita pela <b>função de probabilidade</b> \\(p(x) = P(X = x)\\), que satisfaz \\(p(x) \\ge0\\) e \\(\\sum p(x) = 1\\), e pela <b>função de distribuição acumulada</b> \\(F(x) = P(X \\le x)\\), uma escada que sobe de 0 a 1 com degraus nos valores possíveis.",
-      "Duas grandezas resumem a distribuição. A <b>esperança</b> (média) \\(E[X] = \\sum x\\cdot p(x)\\) é o centro de massa das probabilidades, o valor médio em muitas repetições. A <b>variância</b> \\(V(X) = E[(X - \\mu )^{2}] = E[X^{2}] - \\mu ^{2}\\) mede o espalhamento, e o desvio padrão \\(\\sigma = \\sqrt{V(X)}\\) volta à unidade de X. Exemplo: num dado honesto, \\(E[X] = 3{,}5\\) e \\(V(X) = 35/12 \\approx2{,}92\\). A esperança não precisa ser um valor possível de X.",
-      "Na prática você raramente monta p(x) do zero: reconhece o mecanismo físico do problema e escolhe um modelo pronto. É isso que as próximas seções ensinam.",
-      "Um exemplo de acumulada: para o número de caras em 4 lançamentos de moeda honesta, as probabilidades de 0 a 4 são \\(1/16,\\ 4/16,\\ 6/16,\\ 4/16,\\ 1/16\\), e a acumulada vale \\(F(0)=1/16\\), \\(F(1)=5/16\\), \\(F(2)=11/16\\), \\(F(3)=15/16\\) e \\(F(4)=1\\). Qualquer probabilidade de intervalo sai como diferença de dois valores de F: \\(P(1\\le X\\le 3)=F(3)-F(0)=14/16\\). Tabelas e funções de software (como <code>binom.cdf</code> do SciPy) devolvem justamente F."
+      "Uma <b>variável aleatória</b> \\(X\\) é uma função que associa um número a cada resultado do experimento. É <b>discreta</b> quando assume valores isolados (0, 1, 2, …), como contagens. Ela fica descrita pela <b>função de probabilidade</b> \\(p(x) = P(X = x)\\), que satisfaz \\(p(x) \\ge0\\) e \\(\\sum p(x) = 1\\), e pela <b>função de distribuição acumulada</b> \\(F(x) = P(X \\le x)\\), uma escada que sobe de 0 a 1 com degraus nos valores possíveis.",
+      "Duas grandezas resumem a distribuição. A <b>esperança</b> (média) \\(E[X] = \\sum x\\cdot p(x)\\) é o centro de massa das probabilidades, o valor médio em muitas repetições. A <b>variância</b> \\(V(X) = E[(X - \\mu )^{2}] = E[X^{2}] - \\mu ^{2}\\) mede o espalhamento, e o desvio padrão \\(\\sigma = \\sqrt{V(X)}\\) volta à unidade de \\(X\\). Exemplo: num dado honesto, \\(E[X] = 3{,}5\\) e \\(V(X) = 35/12 \\approx2{,}92\\). A esperança não precisa ser um valor possível de \\(X\\).",
+      "Na prática você raramente monta \\(p(x)\\) do zero: reconhece o mecanismo físico do problema e escolhe um modelo pronto. É isso que as próximas seções ensinam.",
+      "Um exemplo de acumulada: para o número de caras em 4 lançamentos de moeda honesta, as probabilidades de 0 a 4 são \\(1/16,\\ 4/16,\\ 6/16,\\ 4/16,\\ 1/16\\), e a acumulada vale \\(F(0)=1/16\\), \\(F(1)=5/16\\), \\(F(2)=11/16\\), \\(F(3)=15/16\\) e \\(F(4)=1\\). Qualquer probabilidade de intervalo sai como diferença de dois valores de \\(F\\): \\(P(1\\le X\\le 3)=F(3)-F(0)=14/16\\). Tabelas e funções de software (como <code>binom.cdf</code> do SciPy) devolvem justamente \\(F\\)."
      ]
     },
     {
      "h": "Bernoulli e binomial: contar sucessos em n tentativas",
      "p": [
-      "Uma <b>tentativa de Bernoulli</b> tem dois resultados, sucesso (probabilidade p) ou fracasso \\((1 - p)\\): a peça é defeituosa ou não, o bit chega trocado ou não. Repita n tentativas <b>independentes</b> com o mesmo p e conte os sucessos: X segue a <b>binomial</b> B(n, p), com \\(P(X = k) = C(n, k) p^{k} (1 - p)^{n-k}\\), \\(k = 0\\), 1, …, n. O fator C(n, k) conta de quantas maneiras os k sucessos podem se distribuir entre as n tentativas.",
+      "Uma <b>tentativa de Bernoulli</b> tem dois resultados, sucesso (probabilidade \\(p\\)) ou fracasso \\((1 - p)\\): a peça é defeituosa ou não, o bit chega trocado ou não. Repita \\(n\\) tentativas <b>independentes</b> com o mesmo \\(p\\) e conte os sucessos: \\(X\\) segue a <b>binomial</b> \\(B(n, p)\\), com \\(P(X = k) = C(n, k) p^{k} (1 - p)^{n-k}\\), \\(k = 0\\), 1, …, \\(n\\). O fator \\(C(n, k)\\) conta de quantas maneiras os \\(k\\) sucessos podem se distribuir entre as \\(n\\) tentativas.",
       "A média é \\(E[X] = np\\) e a variância, \\(V(X) = np(1 - p)\\). Faz sentido: em 100 peças com 5% de defeito, você espera 5 defeituosas, com desvio padrão \\(\\sqrt{100\\cdot0{,}05\\cdot0{,}95} \\approx2{,}2\\).",
-      "O uso clássico é a <b>inspeção por amostragem</b>: de cada lote, tira-se uma amostra de n peças e aceita-se o lote se houver no máximo c defeituosas. A probabilidade de aceitação é \\(P(X \\le c)\\), calculada pela binomial (exemplo 1). Quando a amostra é uma fração grande de um lote pequeno, as tentativas deixam de ser independentes (sem reposição) e o modelo exato passa a ser a <b>hipergeométrica</b>; se n é menos de cerca de 10% do lote, a binomial é uma boa aproximação.",
-      "Repetindo a conta do exemplo 1 para várias frações de defeituosas, obtém-se a <b>curva característica de operação</b> (curva CO) do plano \\(n = 10\\), \\(c = 1\\): \\(P(\\text{aceitar})\\approx 0{,}996\\) com \\(p=0{,}01\\); 0,914 com \\(p=0{,}05\\); 0,736 com \\(p=0{,}10\\); e ainda 0,376 com \\(p=0{,}20\\). Ela mostra o problema do plano: mesmo lotes com 20% de defeituosas passam mais de um terço das vezes. Para tornar a curva mais íngreme, ou seja, separar melhor lotes bons de ruins, é preciso aumentar n; é assim que normas de amostragem (como a ABNT NBR 5426) escolhem seus planos."
+      "O uso clássico é a <b>inspeção por amostragem</b>: de cada lote, tira-se uma amostra de \\(n\\) peças e aceita-se o lote se houver no máximo \\(c\\) defeituosas. A probabilidade de aceitação é \\(P(X \\le c)\\), calculada pela binomial (exemplo 1). Quando a amostra é uma fração grande de um lote pequeno, as tentativas deixam de ser independentes (sem reposição) e o modelo exato passa a ser a <b>hipergeométrica</b>; se \\(n\\) é menos de cerca de 10% do lote, a binomial é uma boa aproximação.",
+      "Repetindo a conta do exemplo 1 para várias frações de defeituosas, obtém-se a <b>curva característica de operação</b> (curva CO) do plano \\(n = 10\\), \\(c = 1\\): \\(P(\\text{aceitar})\\approx 0{,}996\\) com \\(p=0{,}01\\); 0,914 com \\(p=0{,}05\\); 0,736 com \\(p=0{,}10\\); e ainda 0,376 com \\(p=0{,}20\\). Ela mostra o problema do plano: mesmo lotes com 20% de defeituosas passam mais de um terço das vezes. Para tornar a curva mais íngreme, ou seja, separar melhor lotes bons de ruins, é preciso aumentar \\(n\\); é assim que normas de amostragem (como a ABNT NBR 5426) escolhem seus planos."
      ]
     },
     {
      "h": "Poisson: contagens de eventos raros no tempo ou no espaço",
      "p": [
-      "Muitas contagens não têm um \"n\" natural: número de partículas \\(\\alpha\\) que chegam a um detector em 10 s, de falhas numa rede por mês, de defeitos por metro quadrado de chapa. Se os eventos ocorrem independentemente, a uma taxa média constante, e não ocorrem dois ao mesmo tempo, o número X num intervalo segue a <b>Poisson</b> com parâmetro \\(\\lambda\\) (número médio de eventos no intervalo): \\(P(X = k) = e^{-\\lambda} \\lambda ^{k}/k!\\).",
-      "Propriedade marcante: <b>média e variância são iguais a \\(\\lambda\\)</b>. Daí vem uma regra que todo físico experimental usa: se você contou N eventos, a incerteza da contagem é \\(\\approx\\sqrt{N}\\). Contou 100, a incerteza relativa é 10%; contou 10 000, é 1%. Para melhorar a precisão por um fator 10, é preciso contar 100 vezes mais.",
-      "O <b>decaimento radioativo</b> é o exemplo canônico. Cada núcleo decai independentemente, com probabilidade pequena por unidade de tempo, e há um número enorme de núcleos: é a binomial com n enorme e p minúsculo, cujo limite (com \\(np = \\lambda\\) fixo) é exatamente a Poisson. Em 1910, Rutherford e Geiger contaram partículas \\(\\alpha\\) de uma fonte de polônio em 2 608 intervalos de 7,5 s e obtiveram em média 3,87 contagens por intervalo; o histograma das contagens segue de perto a Poisson com \\(\\lambda = 3{,}87\\). Esse mesmo limite justifica usar Poisson como aproximação da binomial quando \\(n \\ge20\\) e \\(p \\le0{,}05\\), aproximadamente: 1 000 peças com \\(p = 0{,}002\\) viram Poisson com \\(\\lambda = 2\\).",
+      "Muitas contagens não têm um \"\\(n\\)\" natural: número de partículas \\(\\alpha\\) que chegam a um detector em 10 s, de falhas numa rede por mês, de defeitos por metro quadrado de chapa. Se os eventos ocorrem independentemente, a uma taxa média constante, e não ocorrem dois ao mesmo tempo, o número \\(X\\) num intervalo segue a <b>Poisson</b> com parâmetro \\(\\lambda\\) (número médio de eventos no intervalo): \\(P(X = k) = e^{-\\lambda} \\lambda ^{k}/k!\\).",
+      "Propriedade marcante: <b>média e variância são iguais a \\(\\lambda\\)</b>. Daí vem uma regra que todo físico experimental usa: se você contou \\(N\\) eventos, a incerteza da contagem é \\(\\approx\\sqrt{N}\\). Contou 100, a incerteza relativa é 10%; contou 10 000, é 1%. Para melhorar a precisão por um fator 10, é preciso contar 100 vezes mais.",
+      "O <b>decaimento radioativo</b> é o exemplo canônico. Cada núcleo decai independentemente, com probabilidade pequena por unidade de tempo, e há um número enorme de núcleos: é a binomial com \\(n\\) enorme e \\(p\\) minúsculo, cujo limite (com \\(np = \\lambda\\) fixo) é exatamente a Poisson. Em 1910, Rutherford e Geiger contaram partículas \\(\\alpha\\) de uma fonte de polônio em 2 608 intervalos de 7,5 s e obtiveram em média 3,87 contagens por intervalo; o histograma das contagens segue de perto a Poisson com \\(\\lambda = 3{,}87\\). Esse mesmo limite justifica usar Poisson como aproximação da binomial quando \\(n \\ge20\\) e \\(p \\le0{,}05\\), aproximadamente: 1 000 peças com \\(p = 0{,}002\\) viram Poisson com \\(\\lambda = 2\\).",
       "Duas propriedades tornam a Poisson muito prática no laboratório. Primeira: a soma de contagens de Poisson independentes é Poisson, com as taxas somadas. Segunda, consequência direta: ao subtrair a radiação de fundo, as variâncias <i>somam</i>. Se em 100 s você contou 400 eventos com a fonte e, em outros 100 s, 100 eventos sem ela, a contagem líquida é 300, com incerteza \\(\\sqrt{400+100}\\approx 22\\), e não \\(\\sqrt{300}\\approx 17\\). Medir o fundo por mais tempo reduz essa parcela, o que orienta como dividir o tempo de medida entre fonte e fundo."
      ]
     },
     {
      "h": "Geométrica: esperar o primeiro sucesso",
      "p": [
-      "Agora a pergunta é outra: repetindo tentativas de Bernoulli independentes, quantas são necessárias <b>até o primeiro sucesso</b>? Para isso ocorrer na tentativa k, as \\(k - 1\\) primeiras precisam falhar: \\(P(X = k) = (1 - p)^{k-1} p\\), \\(k = 1\\), 2, …. É a <b>geométrica</b>, com \\(E[X] = 1/p\\) e \\(V(X) = (1 - p)/p^{2}\\). Se 5% das peças são defeituosas, você inspeciona em média 20 até achar a primeira.",
-      "A cauda tem forma simples: \\(P(X \\gt k) = (1 - p)^{k}\\), porque as k primeiras falharam. E vale a <b>falta de memória</b>: \\(P(X \\gt s + t | X \\gt s) = P(X \\gt t)\\). Se já foram 30 tentativas sem sucesso, a chance de precisar de mais 10 é a mesma de precisar de mais de 10 começando do zero. O processo não \"lembra\" que está atrasado. A geométrica é a única distribuição discreta com essa propriedade; no conteúdo 4 você vai ver sua versão contínua, a exponencial.",
+      "Agora a pergunta é outra: repetindo tentativas de Bernoulli independentes, quantas são necessárias <b>até o primeiro sucesso</b>? Para isso ocorrer na tentativa \\(k\\), as \\(k - 1\\) primeiras precisam falhar: \\(P(X = k) = (1 - p)^{k-1} p\\), \\(k = 1\\), 2, …. É a <b>geométrica</b>, com \\(E[X] = 1/p\\) e \\(V(X) = (1 - p)/p^{2}\\). Se 5% das peças são defeituosas, você inspeciona em média 20 até achar a primeira.",
+      "A cauda tem forma simples: \\(P(X \\gt k) = (1 - p)^{k}\\), porque as \\(k\\) primeiras falharam. E vale a <b>falta de memória</b>: \\(P(X \\gt s + t | X \\gt s) = P(X \\gt t)\\). Se já foram 30 tentativas sem sucesso, a chance de precisar de mais de 10 tentativas extras é a mesma de precisar de mais de 10 começando do zero. O processo não \"lembra\" que está atrasado. A geométrica é a única distribuição discreta com essa propriedade; no conteúdo 4 você vai ver sua versão contínua, a exponencial.",
       "Aplicações: número de transmissões até um pacote chegar sem erro (protocolos com retransmissão), número de ciclos até a primeira falha de um componente sujeito a choques independentes, número de lançamentos até acertar um alvo. Cuidado com a convenção: alguns livros definem a geométrica como o número de <i>fracassos</i> antes do primeiro sucesso (começa em 0, média \\((1 - p)/p\\)). Confira qual o seu livro usa.",
-      "Uma generalização natural é perguntar pelo número de tentativas até o <b>r-ésimo</b> sucesso: é a <b>binomial negativa</b>, soma de r geométricas independentes, com média \\(r/p\\) e variância \\(r(1-p)/p^2\\). Se 5% das peças são defeituosas e o laboratório precisa de 3 peças defeituosas para um ensaio destrutivo, espera inspecionar em média \\(3/0{,}05=60\\) peças, com desvio padrão \\(\\sqrt{3\\cdot 0{,}95}/0{,}05\\approx 34\\): o número real pode variar bastante, e o planejamento deve prever folga."
+      "Uma generalização natural é perguntar pelo número de tentativas até o <b>r-ésimo</b> sucesso: é a <b>binomial negativa</b>, soma de \\(r\\) geométricas independentes, com média \\(r/p\\) e variância \\(r(1-p)/p^2\\). Se 5% das peças são defeituosas e o laboratório precisa de 3 peças defeituosas para um ensaio destrutivo, espera inspecionar em média \\(3/0{,}05=60\\) peças, com desvio padrão \\(\\sqrt{3\\cdot 0{,}95}/0{,}05\\approx 34\\): o número real pode variar bastante, e o planejamento deve prever folga."
      ]
     }
    ],
@@ -675,7 +675,7 @@
     },
     {
      "f": "\\[P(X = k) = C(n, k) p^{k}(1 - p)^{n-k};\\quad E = np, V = np(1 - p)\\]",
-     "d": "binomial: k sucessos em n tentativas independentes"
+     "d": "binomial: \\(k\\) sucessos em \\(n\\) tentativas independentes"
     },
     {
      "f": "\\[P(X = k) = e^{-\\lambda}\\lambda ^{k}/k!;\\quad E = V = \\lambda\\]",
@@ -687,21 +687,21 @@
     },
     {
      "f": "\\[\\sigma _{N} \\approx\\sqrt{N}\\]",
-     "d": "incerteza de uma contagem de Poisson com N eventos"
+     "d": "incerteza de uma contagem de Poisson com \\(N\\) eventos"
     }
    ],
    "exemplos": [
     {
      "q": "Um plano de inspeção tira 10 peças de cada lote e aceita o lote se houver no máximo 1 defeituosa. Se a fração de defeituosas do processo é 5%, qual a probabilidade de aceitar o lote?",
-     "r": "Passo 1: \\(X \\sim B(10; 0{,}05)\\). Passo 2: \\(P(X = 0) = 0{,}95^{10} \\approx0{,}5987\\). Passo 3: \\(P(X = 1) = 10\\cdot0{,}05\\cdot0{,}95^{9} = 0{,}5\\cdot0{,}6302 \\approx0{,}3151\\). Passo 4: \\(P(\\text{aceitar}) = P(X \\le1) \\approx0{,}5987 + 0{,}3151 = 0{,}9139\\). Cerca de 91% dos lotes com 5% de defeito passam: o plano é pouco exigente, e um engenheiro aumentaria n ou reduziria c."
+     "r": "Passo 1: \\(X \\sim B(10; 0{,}05)\\). Passo 2: \\(P(X = 0) = 0{,}95^{10} \\approx0{,}5987\\). Passo 3: \\(P(X = 1) = 10\\cdot0{,}05\\cdot0{,}95^{9} = 0{,}5\\cdot0{,}6302 \\approx0{,}3151\\). Passo 4: \\(P(\\text{aceitar}) = P(X \\le1) \\approx0{,}5987 + 0{,}3151 = 0{,}9139\\). Cerca de 91% dos lotes com 5% de defeito passam: o plano é pouco exigente, e um engenheiro aumentaria \\(n\\) ou reduziria \\(c\\)."
     },
     {
      "q": "Um contador Geiger registra em média 2 contagens por segundo de uma fonte fraca (radiação de fundo descontada). Qual a probabilidade de, num segundo, registrar zero contagens? E 3 ou mais?",
-     "r": "Passo 1: \\(X \\sim \\text{Poisson}(\\lambda = 2)\\). Passo 2: \\(P(X = 0) = e^{-2} \\approx0{,}1353\\). Passo 3: \\[P(X \\le2) = e^{-2}(1 + 2 + 2^{2}/2) = 5e^{-2} \\approx0{,}6767\\]. Passo 4: \\(P(X \\ge3) = 1 - 0{,}6767 \\approx0{,}3233\\). Mesmo com média 2, em quase 14% dos segundos o contador fica mudo: flutuação é parte do fenômeno, não defeito do aparelho."
+     "r": "Passo 1: \\(X \\sim \\text{Poisson}(\\lambda = 2)\\). Passo 2: \\(P(X = 0) = e^{-2} \\approx0{,}1353\\). Passo 3: \\[P(X \\le2) = e^{-2}(1 + 2 + 2^{2}/2) = 5e^{-2} \\approx0{,}6767.\\] Passo 4: \\(P(X \\ge3) = 1 - 0{,}6767 \\approx0{,}3233\\). Mesmo com média 2, em quase 14% dos segundos o contador fica mudo: flutuação é parte do fenômeno, não defeito do aparelho."
     }
    ],
    "erros": [
-    "Usar binomial quando as tentativas não são independentes ou p muda (amostragem sem reposição de lote pequeno). Nesse caso a hipergeométrica é o modelo correto.",
+    "Usar binomial quando as tentativas não são independentes ou \\(p\\) muda (amostragem sem reposição de lote pequeno). Nesse caso a hipergeométrica é o modelo correto.",
     "Esquecer de ajustar \\(\\lambda\\) ao intervalo. Se a taxa é 4 por hora, em 30 minutos \\(\\lambda = 2\\), não 4.",
     "Calcular \\(P(X \\ge1)\\) somando muitos termos. Use o complementar: \\(P(X \\ge1) = 1 - P(X = 0)\\)."
    ],
@@ -709,7 +709,7 @@
     {
      "nivel": "fácil",
      "q": "Uma moeda honesta é lançada 4 vezes. Qual a probabilidade de exatamente 2 caras?",
-     "r": "B(4; 0,5): \\(C(4, 2)\\cdot0{,}5^{4} = 6/16 = 0{,}375\\).",
+     "r": "\\(B(4; 0{,}5)\\): \\(C(4, 2)\\cdot0{,}5^{4} = 6/16 = 0{,}375\\).",
      "gab": {
       "t": "num",
       "v": [
@@ -888,11 +888,11 @@
     },
     {
      "f": "Geométrica: média",
-     "v": "1/p tentativas até o 1º sucesso"
+     "v": "\\(1/p\\) tentativas até o 1º sucesso"
     },
     {
      "f": "Quando a Poisson aproxima a binomial?",
-     "v": "n grande, p pequeno \\((n \\ge20, p \\le0{,}05)\\), com \\(\\lambda = np\\)"
+     "v": "\\(n\\) grande, \\(p\\) pequeno \\((n \\ge20, p \\le0{,}05)\\), com \\(\\lambda = np\\)"
     },
     {
      "f": "Rutherford–Geiger (1910)",
@@ -946,35 +946,35 @@
     {
      "h": "Densidade de probabilidade e acumulada",
      "p": [
-      "Com uma variável contínua, a pergunta \"qual a probabilidade de o eixo ter exatamente 25,000 000 mm?\" tem resposta zero: há infinitos valores possíveis. O que faz sentido é a probabilidade de um <b>intervalo</b>. Ela é dada pela <b>função densidade de probabilidade</b> f(x): \\(P(a \\le X \\le b) = \\int_{a}^{b} f(x) \\,dx\\), com \\(f(x) \\ge0\\) e área total 1.",
-      "A analogia física ajuda: f(x) é como uma densidade linear de massa numa barra de massa total 1. A densidade num ponto não é massa, e f(x) não é probabilidade: pode até ser maior que 1, desde que a área total seja 1. Como \\(P(X = a) = 0\\), tanto faz usar \\(\\lt\\) ou \\(\\le\\) nos intervalos.",
-      "A <b>acumulada</b> \\(F(x) = P(X \\le x) = \\int_{-\\infty}^{x} f(t) \\,dt\\) cresce de 0 a 1, e \\(f(x) = F'(x)\\). A esperança e a variância trocam a soma por integral: \\(E[X] = \\int x f(x) \\,dx\\) e \\(V(X) = \\int(x - \\mu )^{2} f(x) \\,dx\\). A <b>mediana</b> é o x com \\(F(x) = 0{,}5\\); o percentil p é o x com \\(F(x) = p\\).",
-      "Um exemplo completo ajuda a fixar. Seja \\(f(x)=3x^2\\) em \\([0,1]\\) (e zero fora). A área total é \\(\\int_0^1 3x^2\\,dx=1\\), então f é uma densidade. A acumulada é \\(F(x)=x^3\\), logo \\(P(X\\le 0{,}5)=0{,}125\\) e a mediana sai de \\(x^3=0{,}5\\), \\(x\\approx 0{,}794\\). A média é \\(E[X]=\\int_0^1 3x^3\\,dx=3/4\\), e com \\(E[X^2]=\\int_0^1 3x^4\\,dx=3/5\\) vem \\(V(X)=3/5-9/16=3/80=0{,}0375\\). Note que a média (0,75) fica abaixo da mediana: a cauda longa está à esquerda."
+      "Com uma variável contínua, a pergunta \"qual a probabilidade de o eixo ter exatamente 25,000 000 mm?\" tem resposta zero: há infinitos valores possíveis. O que faz sentido é a probabilidade de um <b>intervalo</b>. Ela é dada pela <b>função densidade de probabilidade</b> \\(f(x)\\): \\(P(a \\le X \\le b) = \\int_{a}^{b} f(x) \\,dx\\), com \\(f(x) \\ge0\\) e área total 1.",
+      "A analogia física ajuda: \\(f(x)\\) é como uma densidade linear de massa numa barra de massa total 1. A densidade num ponto não é massa, e \\(f(x)\\) não é probabilidade: pode até ser maior que 1, desde que a área total seja 1. Como \\(P(X = a) = 0\\), tanto faz usar \\(\\lt\\) ou \\(\\le\\) nos intervalos.",
+      "A <b>acumulada</b> \\(F(x) = P(X \\le x) = \\int_{-\\infty}^{x} f(t) \\,dt\\) cresce de 0 a 1, e \\(f(x) = F'(x)\\). A esperança e a variância trocam a soma por integral: \\(E[X] = \\int x f(x) \\,dx\\) e \\(V(X) = \\int(x - \\mu )^{2} f(x) \\,dx\\). A <b>mediana</b> é o \\(x\\) com \\(F(x) = 0{,}5\\); o percentil \\(p\\) é o \\(x\\) com \\(F(x) = p\\).",
+      "Um exemplo completo ajuda a fixar. Seja \\(f(x)=3x^2\\) em \\([0,1]\\) (e zero fora). A área total é \\(\\int_0^1 3x^2\\,dx=1\\), então \\(f\\) é uma densidade. A acumulada é \\(F(x)=x^3\\), logo \\(P(X\\le 0{,}5)=0{,}125\\) e a mediana sai de \\(x^3=0{,}5\\), \\(x\\approx 0{,}794\\). A média é \\(E[X]=\\int_0^1 3x^3\\,dx=3/4\\), e com \\(E[X^2]=\\int_0^1 3x^4\\,dx=3/5\\) vem \\(V(X)=3/5-9/16=3/80=0{,}0375\\). Note que a média (0,75) fica abaixo da mediana: a cauda longa está à esquerda."
      ]
     },
     {
      "h": "Uniforme: o modelo do \"não sei nada além do intervalo\"",
      "p": [
-      "Na <b>uniforme</b> em [a, b], todos os subintervalos de mesmo comprimento têm a mesma probabilidade: \\(f(x) = 1/(b - a)\\) dentro do intervalo e 0 fora. A probabilidade é só comprimento relativo: \\(P(c \\le X \\le d) = (d - c)/(b - a)\\). Média (a + b)/2 e variância \\((b - a)^{2}/12\\).",
+      "Na <b>uniforme</b> em \\([a, b]\\), todos os subintervalos de mesmo comprimento têm a mesma probabilidade: \\(f(x) = 1/(b - a)\\) dentro do intervalo e 0 fora. A probabilidade é só comprimento relativo: \\(P(c \\le X \\le d) = (d - c)/(b - a)\\). Média \\((a + b)/2\\) e variância \\((b - a)^{2}/12\\).",
       "Há uma aplicação direta em metrologia. Um voltímetro digital com resolução \\(\\Delta = 0{,}01\\,\\mathrm{V}\\) arredonda o valor real; o erro de arredondamento fica em \\([-\\Delta /2, \\Delta /2]\\), sem preferência por nenhum ponto. Modelado como uniforme, ele tem desvio padrão \\(\\Delta /\\sqrt{12} \\approx0{,}0029\\,\\mathrm{V}\\). É exatamente essa conta que o Guia para a Expressão da Incerteza de Medição (GUM) usa para a \"incerteza tipo B\" de resolução.",
       "A uniforme em [0, 1] também é a matéria-prima da simulação: geradores de números aleatórios produzem valores uniformes, e qualquer outra distribuição pode ser obtida transformando-os (por exemplo, \\(-\\ln (U)/\\lambda\\) é exponencial).",
-      "A ideia da última frase vale para qualquer acumulada F contínua e crescente: se U é uniforme em [0, 1], então \\(X=F^{-1}(U)\\) tem acumulada F. É o <b>método da transformação inversa</b>. Para a exponencial, \\(F(t)=1-e^{-\\lambda t}\\) e \\(F^{-1}(u)=-\\ln(1-u)/\\lambda\\); como \\(1-U\\) também é uniforme, basta \\(T=-\\ln U/\\lambda\\). Com \\(\\lambda=0{,}002\\,\\mathrm{h^{-1}}\\) e um sorteio \\(U=0{,}3\\), o tempo simulado é \\(-\\ln 0{,}3/0{,}002\\approx 602\\,\\mathrm{h}\\). Simulações de Monte Carlo de confiabilidade, de transporte de partículas e de filas são feitas assim."
+      "A ideia da última frase vale para qualquer acumulada \\(F\\) contínua e crescente: se \\(U\\) é uniforme em [0, 1], então \\(X=F^{-1}(U)\\) tem acumulada \\(F\\). É o <b>método da transformação inversa</b>. Para a exponencial, \\(F(t)=1-e^{-\\lambda t}\\) e \\(F^{-1}(u)=-\\ln(1-u)/\\lambda\\); como \\(1-U\\) também é uniforme, basta \\(T=-\\ln U/\\lambda\\). Com \\(\\lambda=0{,}002\\,\\mathrm{h^{-1}}\\) e um sorteio \\(U=0{,}3\\), o tempo simulado é \\(-\\ln 0{,}3/0{,}002\\approx 602\\,\\mathrm{h}\\). Simulações de Monte Carlo de confiabilidade, de transporte de partículas e de filas são feitas assim."
      ]
     },
     {
      "h": "Exponencial: tempo até o próximo evento",
      "p": [
-      "Se eventos ocorrem como um processo de Poisson com taxa \\(\\lambda\\) (eventos por unidade de tempo), o tempo T até o próximo evento segue a <b>exponencial</b>: \\(f(t) = \\lambda e^{-\\lambda t}\\) para \\(t \\ge0\\). A probabilidade de esperar mais que t é \\(P(T \\gt t) = e^{-\\lambda t}\\) (a chance de zero eventos em [0, t], pela Poisson). Média \\(1/\\lambda\\), desvio padrão também \\(1/\\lambda\\).",
+      "Se eventos ocorrem como um processo de Poisson com taxa \\(\\lambda\\) (eventos por unidade de tempo), o tempo \\(T\\) até o próximo evento segue a <b>exponencial</b>: \\(f(t) = \\lambda e^{-\\lambda t}\\) para \\(t \\ge0\\). A probabilidade de esperar mais que \\(t\\) é \\(P(T \\gt t) = e^{-\\lambda t}\\) (a chance de zero eventos em \\([0, t]\\), pela Poisson). Média \\(1/\\lambda\\), desvio padrão também \\(1/\\lambda\\).",
       "Ela é a versão contínua da geométrica e herda a <b>falta de memória</b>: \\(P(T \\gt s + t | T \\gt s) = P(T \\gt t)\\). Para um componente eletrônico na fase de vida útil, com taxa de falha constante, isso significa que uma peça que já funcionou 1 000 h está \"tão nova\" quanto uma recém-instalada. Por isso a exponencial modela bem falhas aleatórias, mas não desgaste: rolamentos e lâmpadas que envelhecem pedem distribuições como a Weibull.",
       "No <b>decaimento radioativo</b>, o tempo de vida de cada núcleo é exponencial com constante de decaimento \\(\\lambda\\). A vida média é \\(\\tau = 1/\\lambda\\) e a <b>meia-vida</b>, o tempo em que metade decai (a mediana da exponencial), é \\(t_{1/2} = \\ln 2/\\lambda \\approx0{,}693 \\tau\\). A lei \\(N(t) = N_{0}e^{-\\lambda t}\\) que você vê em física é a esperança do número de sobreviventes, consequência direta desse modelo para cada núcleo.",
-      "O que caracteriza a exponencial é a <b>taxa de falha</b> \\(h(t)=f(t)/[1-F(t)]\\), a probabilidade por unidade de tempo de falhar logo após t, dado que sobreviveu até t. Para a exponencial, \\(h(t)=\\lambda e^{-\\lambda t}/e^{-\\lambda t}=\\lambda\\), constante. Componentes reais seguem a <b>curva da banheira</b>: taxa alta no início (defeitos de fabricação, a \"mortalidade infantil\"), um platô de taxa constante na vida útil e taxa crescente no desgaste. A Weibull, com \\(h(t)=(\\beta/\\eta)(t/\\eta)^{\\beta-1}\\), cobre as três fases: \\(\\beta<1\\), \\(\\beta=1\\) (exponencial) e \\(\\beta>1\\)."
+      "O que caracteriza a exponencial é a <b>taxa de falha</b> \\(h(t)=f(t)/[1-F(t)]\\), a probabilidade por unidade de tempo de falhar logo após \\(t\\), dado que sobreviveu até \\(t\\). Para a exponencial, \\(h(t)=\\lambda e^{-\\lambda t}/e^{-\\lambda t}=\\lambda\\), constante. Componentes reais seguem a <b>curva da banheira</b>: taxa alta no início (defeitos de fabricação, a \"mortalidade infantil\"), um platô de taxa constante na vida útil e taxa crescente no desgaste. A Weibull, com \\(h(t)=(\\beta/\\eta)(t/\\eta)^{\\beta-1}\\), cobre as três fases: \\(\\beta<1\\), \\(\\beta=1\\) (exponencial) e \\(\\beta>1\\)."
      ]
     },
     {
      "h": "Normal: o modelo dos erros e das somas",
      "p": [
       "A <b>normal</b> \\(N(\\mu , \\sigma ^{2})\\) tem a famosa curva em sino: \\(f(x) = (1/(\\sigma \\sqrt{2\\pi})) e^{-(x-\\mu )^{2}/(2\\sigma ^{2})}\\), simétrica em torno de \\(\\mu\\), com pontos de inflexão em \\(\\mu \\pm\\sigma\\). Ela aparece sempre que uma grandeza é a soma de muitas pequenas contribuições independentes: o diâmetro de uma peça soma variações de temperatura, desgaste da ferramenta, vibração; um erro de medida soma muitas perturbações. A razão matemática é o Teorema Central do Limite (conteúdo 5). Foi estudando erros de observação em astronomia que Gauss a popularizou.",
-      "Não há primitiva elementar da normal, então tudo passa pela <b>padronização</b>: \\(Z = (X - \\mu )/\\sigma\\) segue N(0, 1), cuja acumulada \\(\\Phi (z)\\) está tabelada. \\(P(X \\le x) = \\Phi ((x - \\mu )/\\sigma )\\), e pela simetria \\(\\Phi (-z) = 1 - \\Phi (z)\\). Valores para guardar: \\(P(|Z| \\le1) \\approx68{,}27\\)%, \\(P(|Z| \\le2) \\approx95{,}45\\)%, \\(P(|Z| \\le3) \\approx99{,}73\\)%; e os percentis \\(z_{0{,}95} = 1{,}645\\), \\(z_{0{,}975} = 1{,}960\\), \\(z_{0{,}995} = 2{,}576\\).",
+      "Não há primitiva elementar da normal, então tudo passa pela <b>padronização</b>: \\(Z = (X - \\mu )/\\sigma\\) segue \\(N(0, 1)\\), cuja acumulada \\(\\Phi (z)\\) está tabelada. \\(P(X \\le x) = \\Phi ((x - \\mu )/\\sigma )\\), e pela simetria \\(\\Phi (-z) = 1 - \\Phi (z)\\). Valores para guardar: \\(P(|Z| \\le1) \\approx68{,}27\\)%, \\(P(|Z| \\le2) \\approx95{,}45\\)%, \\(P(|Z| \\le3) \\approx99{,}73\\)%; e os percentis \\(z_{0{,}95} = 1{,}645\\), \\(z_{0{,}975} = 1{,}960\\), \\(z_{0{,}995} = 2{,}576\\).",
       "No controle de qualidade, a normal liga variabilidade a fração fora da especificação. Se um processo tem os limites de especificação a \\(3\\sigma\\) da média, cerca de 0,27% das peças saem fora; a \\(6\\sigma\\) (a meta do programa Seis Sigma, que admite um deslocamento de \\(1{,}5\\sigma\\) da média), a fração cai para poucas partes por milhão. As cartas de controle de Shewhart usam limites em \\(\\pm3\\sigma\\) pela mesma razão: um ponto além deles é raro demais para ser só acaso.",
       "A normal também aproxima a binomial (\\(np\\) e \\(n(1 - p) \\ge5\\)) e a Poisson (\\(\\lambda\\) grande), sempre com a mesma média e variância. Para contagens grandes, isso permite trocar somas enormes por um \\(\\Phi\\).",
       "O caminho inverso também é comum: achar o valor que deixa uma fração dada abaixo dele. Para os eixos do exemplo 1, o diâmetro que só 1% supera é \\(x=\\mu+z_{0{,}99}\\,\\sigma=25{,}00+2{,}326\\cdot 0{,}02\\approx 25{,}047\\,\\mathrm{mm}\\). E, ao aproximar uma variável discreta pela normal, use a <b>correção de continuidade</b>: para \\(X\\sim B(100;\\,0{,}5)\\), \\(P(X\\le 45)\\approx\\Phi\\big((45{,}5-50)/5\\big)=\\Phi(-0{,}9)\\approx 0{,}184\\), praticamente o valor exato 0,1841; sem o meio ponto, \\(\\Phi(-1)\\approx 0{,}159\\) erraria bastante."
@@ -1010,18 +1010,18 @@
     },
     {
      "q": "Um tipo de sensor tem taxa de falha constante \\(\\lambda = 0{,}002\\) falhas/h. Qual a probabilidade de um sensor funcionar mais de 500 h? Qual o tempo mediano até a falha?",
-     "r": "Passo 1: modelo exponencial, \\(P(T \\gt t) = e^{-\\lambda t}\\). Passo 2: \\[P(T \\gt500) = e^{-0{,}002\\cdot500} = e^{-1} \\approx0{,}368\\]. Passo 3: vida média \\(1/\\lambda = 500\\,\\mathrm{h}\\); só 36,8% passam da média, porque a distribuição é assimétrica. Passo 4: mediana: \\(e^{-\\lambda t} = 0{,}5 \\Rightarrow t = \\ln 2/\\lambda = 0{,}693/0{,}002 \\approx347\\,\\mathrm{h}\\) (o análogo da meia-vida)."
+     "r": "Passo 1: modelo exponencial, \\(P(T \\gt t) = e^{-\\lambda t}\\). Passo 2: \\[P(T \\gt500) = e^{-0{,}002\\cdot500} = e^{-1} \\approx0{,}368.\\] Passo 3: vida média \\(1/\\lambda = 500\\,\\mathrm{h}\\); só 36,8% passam da média, porque a distribuição é assimétrica. Passo 4: mediana: \\(e^{-\\lambda t} = 0{,}5 \\Rightarrow t = \\ln 2/\\lambda = 0{,}693/0{,}002 \\approx347\\,\\mathrm{h}\\) (o análogo da meia-vida)."
     }
    ],
    "erros": [
-    "Tratar f(x) como probabilidade. Probabilidade é área; f(x) pode ser maior que 1 (uniforme em [0; 0,5] tem \\(f = 2\\)).",
+    "Tratar \\(f(x)\\) como probabilidade. Probabilidade é área; \\(f(x)\\) pode ser maior que 1 (uniforme em [0; 0,5] tem \\(f = 2\\)).",
     "Padronizar com a variância em vez do desvio padrão. Se \\(X \\sim N(10, 4)\\), \\(\\sigma = 2\\): \\(Z = (X - 10)/2\\), não \\((X - 10)/4\\).",
     "Usar a exponencial para peças que se desgastam. Falta de memória só vale com taxa de falha constante; com envelhecimento, use Weibull ou outra."
    ],
    "exercicios": [
     {
      "nivel": "fácil",
-     "q": "X é uniforme em [0, 10]. Calcule \\(P(2 \\lt X \\lt5)\\), a média e o desvio padrão.",
+     "q": "\\(X\\) é uniforme em [0, 10]. Calcule \\(P(2 \\lt X \\lt5)\\), a média e o desvio padrão.",
      "r": "\\(P = 3/10 = 0{,}3\\). Média \\(= 5\\). \\(\\sigma = 10/\\sqrt{12} \\approx2{,}89\\).",
      "gab": {
       "t": "num",
@@ -1050,7 +1050,7 @@
     {
      "nivel": "difícil",
      "q": "Um isótopo tem meia-vida de 8,0 dias. Qual a constante de decaimento e a probabilidade de um núcleo sobreviver 20 dias?",
-     "r": "\\(\\lambda = \\ln 2/8{,}0 \\approx0{,}0866\\,\\mathrm{d^{-1}}\\). \\[P(T \\gt20) = e^{-0{,}0866\\cdot20} = 2^{-20/8} = 2^{-2{,}5} \\approx0{,}177\\].",
+     "r": "\\(\\lambda = \\ln 2/8{,}0 \\approx0{,}0866\\,\\mathrm{d^{-1}}\\). \\[P(T \\gt20) = e^{-0{,}0866\\cdot20} = 2^{-20/8} = 2^{-2{,}5} \\approx0{,}177.\\]",
      "gab": {
       "t": "num",
       "v": [
@@ -1165,7 +1165,7 @@
       "\\(e^{-0{,}8} \\approx0{,}45\\)"
      ],
      "c": 0,
-     "com": "Falta de memória: \\[P(T \\gt1300 | T \\gt800) = P(T \\gt500) = e^{-500/1000} \\approx0{,}61\\]. As 800 h já vividas não importam."
+     "com": "Falta de memória: \\[P(T \\gt1300 | T \\gt800) = P(T \\gt500) = e^{-500/1000} \\approx0{,}61.\\] As 800 h já vividas não importam."
     },
     {
      "q": "Um instrumento digital tem resolução de 1 mm. O desvio padrão associado ao arredondamento, modelado como uniforme, é:",
@@ -1195,10 +1195,10 @@
    "cards": [
     {
      "f": "Probabilidade numa variável contínua",
-     "v": "Área sob f(x); \\(P(X = a) = 0\\)"
+     "v": "Área sob \\(f(x)\\); \\(P(X = a) = 0\\)"
     },
     {
-     "f": "Desvio padrão da uniforme [a, b]",
+     "f": "Desvio padrão da uniforme \\([a, b]\\)",
      "v": "\\((b - a)/\\sqrt{12}\\)"
     },
     {
@@ -1206,7 +1206,7 @@
      "v": "\\(t_{1/2} = \\ln 2/\\lambda \\approx0{,}693/\\lambda\\)"
     },
     {
-     "f": "z para 95% bilateral",
+     "f": "\\(z\\) para 95% bilateral",
      "v": "1,960"
     },
     {
@@ -1262,17 +1262,17 @@
     {
      "h": "Propriedades da esperança e da variância",
      "p": [
-      "A esperança é <b>linear</b>: \\(E[aX + bY + c] = aE[X] + bE[Y] + c\\), sempre, sejam X e Y independentes ou não. É a propriedade mais usada do curso: a média de uma soma é a soma das médias. Se cada uma de 100 peças pesa em média 50 g, a caixa pesa em média 5 000 g, sem precisar saber mais nada.",
+      "A esperança é <b>linear</b>: \\(E[aX + bY + c] = aE[X] + bE[Y] + c\\), sempre, sejam \\(X\\) e \\(Y\\) independentes ou não. É a propriedade mais usada do curso: a média de uma soma é a soma das médias. Se cada uma de 100 peças pesa em média 50 g, a caixa pesa em média 5 000 g, sem precisar saber mais nada.",
       "A variância não é linear. Uma constante somada não muda a dispersão, e um fator multiplicativo entra ao quadrado: \\(V(aX + b) = a^{2}V(X)\\). Converter metros em milímetros multiplica a variância por \\(10^{6}\\) e o desvio padrão por \\(10^{3}\\).",
-      "Uma função de X tem esperança \\(E[g(X)] = \\sum g(x)p(x)\\) (ou \\(\\int g(x)f(x)\\,dx\\)). Em geral \\(E[g(X)] \\ne g(E[X])\\): a energia cinética média de moléculas, \\(E[mv^{2}/2]\\), não é \\(m(E[v])^{2}/2\\). É exatamente por isso que \\(V(X) = E[X^{2}] - (E[X])^{2}\\) é positiva.",
-      "Um exemplo numérico de \\(E[g(X)]\\ne g(E[X])\\): se a velocidade v de uma partícula é uniforme em \\([0,2]\\,\\mathrm{m/s}\\), então \\(E[v]=1\\,\\mathrm{m/s}\\), mas \\(E[v^2]=\\int_0^2 v^2\\,\\tfrac{1}{2}\\,dv=4/3\\,\\mathrm{m^2/s^2}\\). A energia cinética média de uma partícula de 1 kg é \\(\\tfrac{1}{2}\\cdot\\tfrac{4}{3}\\approx 0{,}67\\,\\mathrm{J}\\), e não \\(\\tfrac{1}{2}\\cdot 1^2=0{,}5\\,\\mathrm{J}\\). Para funções convexas, como \\(v^2\\), a média da função é sempre maior ou igual à função da média (desigualdade de Jensen); é a mesma razão pela qual a temperatura de um gás se relaciona com \\(E[v^2]\\), não com \\(E[v]^2\\)."
+      "Uma função de \\(X\\) tem esperança \\(E[g(X)] = \\sum g(x)p(x)\\) (ou \\(\\int g(x)f(x)\\,dx\\)). Em geral \\(E[g(X)] \\ne g(E[X])\\): a energia cinética média de moléculas, \\(E[mv^{2}/2]\\), não é \\(m(E[v])^{2}/2\\). É exatamente por isso que \\(V(X) = E[X^{2}] - (E[X])^{2}\\) é positiva.",
+      "Um exemplo numérico de \\(E[g(X)]\\ne g(E[X])\\): se a velocidade \\(v\\) de uma partícula é uniforme em \\([0,2]\\,\\mathrm{m/s}\\), então \\(E[v]=1\\,\\mathrm{m/s}\\), mas \\(E[v^2]=\\int_0^2 v^2\\,\\tfrac{1}{2}\\,dv=4/3\\,\\mathrm{m^2/s^2}\\). A energia cinética média de uma partícula de 1 kg é \\(\\tfrac{1}{2}\\cdot\\tfrac{4}{3}\\approx 0{,}67\\,\\mathrm{J}\\), e não \\(\\tfrac{1}{2}\\cdot 1^2=0{,}5\\,\\mathrm{J}\\). Para funções convexas, como \\(v^2\\), a média da função é sempre maior ou igual à função da média (desigualdade de Jensen); é a mesma razão pela qual a temperatura de um gás se relaciona com \\(E[v^2]\\), não com \\(E[v]^2\\)."
      ]
     },
     {
      "h": "Covariância e correlação",
      "p": [
-      "Quando duas variáveis andam juntas (temperatura e resistência de um fio, altura e peso), a <b>covariância</b> mede isso: \\(\\operatorname{Cov} (X, Y) = E[(X - \\mu _{X})(Y - \\mu _{Y})] = E[XY] - \\mu _{X}\\mu _{Y}\\). Positiva quando valores altos de X vêm com valores altos de Y; negativa quando vêm com valores baixos. Sua unidade é o produto das unidades, o que dificulta a leitura, então se usa o <b>coeficiente de correlação</b> \\(\\rho = \\operatorname{Cov} (X, Y)/(\\sigma _{X}\\sigma _{Y})\\), adimensional, entre \\(-1\\) e 1. \\(|\\rho | = 1\\) só quando Y é função linear exata de X.",
-      "Com covariância, a variância de uma soma ganha um termo cruzado: \\(V(X \\pm Y) = V(X) + V(Y) \\pm2\\operatorname{Cov} (X, Y)\\). Se X e Y são independentes, \\(\\operatorname{Cov} = 0\\) e as variâncias simplesmente se somam (note: somam também na diferença). O inverso não vale: covariância nula não implica independência. Se X é uniforme em \\([-1, 1]\\) e \\(Y = X^{2}\\), Y é totalmente determinada por X, mas \\(\\operatorname{Cov} (X, Y) = E[X^{3}] - E[X]E[X^{2}] = 0\\) por simetria. Correlação só enxerga dependência <i>linear</i>.",
+      "Quando duas variáveis andam juntas (temperatura e resistência de um fio, altura e peso), a <b>covariância</b> mede isso: \\(\\operatorname{Cov} (X, Y) = E[(X - \\mu _{X})(Y - \\mu _{Y})] = E[XY] - \\mu _{X}\\mu _{Y}\\). Positiva quando valores altos de \\(X\\) vêm com valores altos de \\(Y\\); negativa quando vêm com valores baixos. Sua unidade é o produto das unidades, o que dificulta a leitura, então se usa o <b>coeficiente de correlação</b> \\(\\rho = \\operatorname{Cov} (X, Y)/(\\sigma _{X}\\sigma _{Y})\\), adimensional, entre \\(-1\\) e 1. \\(|\\rho | = 1\\) só quando \\(Y\\) é função linear exata de \\(X\\).",
+      "Com covariância, a variância de uma soma ganha um termo cruzado: \\(V(X \\pm Y) = V(X) + V(Y) \\pm2\\operatorname{Cov} (X, Y)\\). Se \\(X\\) e \\(Y\\) são independentes, \\(\\operatorname{Cov} = 0\\) e as variâncias simplesmente se somam (note: somam também na diferença). O inverso não vale: covariância nula não implica independência. Se \\(X\\) é uniforme em \\([-1, 1]\\) e \\(Y = X^{2}\\), \\(Y\\) é totalmente determinada por \\(X\\), mas \\(\\operatorname{Cov} (X, Y) = E[X^{3}] - E[X]E[X^{2}] = 0\\) por simetria. Correlação só enxerga dependência <i>linear</i>.",
       "Essas regras dão a <b>propagação de incertezas</b> que você usa no laboratório. Para uma soma de medidas independentes, \\(\\sigma _{q} = \\sqrt{\\sigma _{x}^{2} + \\sigma _{y}^{2}}\\): incertezas somam em quadratura. Para uma função qualquer \\(q = f(x, y)\\), linearizando por Taylor, \\(\\sigma _{q}^{2} \\approx(\\partial f/\\partial x)^{2}\\sigma _{x}^{2} + (\\partial f/\\partial y)^{2}\\sigma _{y}^{2} + 2(\\partial f/\\partial x)(\\partial f/\\partial y)\\operatorname{Cov} (x, y)\\). Daí sai a regra prática de que, para produtos e quocientes de grandezas independentes, as incertezas <i>relativas</i> somam em quadratura.",
       "Veja a regra em ação num pêndulo. Com \\(g=4\\pi^2L/T^2\\), \\(L=1{,}000\\pm 0{,}002\\,\\mathrm{m}\\) e \\(T=2{,}007\\pm 0{,}004\\,\\mathrm{s}\\) (incertezas independentes), as incertezas relativas entram em quadratura, com o expoente de cada grandeza como peso: \\[\\frac{\\sigma_g}{g}=\\sqrt{\\Big(\\frac{\\sigma_L}{L}\\Big)^2+\\Big(2\\,\\frac{\\sigma_T}{T}\\Big)^2}=\\sqrt{(0{,}0020)^2+(0{,}0040)^2}\\approx 0{,}0045.\\] Como \\(g=4\\pi^2/2{,}007^2\\approx 9{,}801\\,\\mathrm{m/s^2}\\), o resultado é \\(g=9{,}80\\pm 0{,}04\\,\\mathrm{m/s^2}\\). O período, que aparece ao quadrado, domina a incerteza: é nele que vale a pena investir (cronometrar 20 oscilações em vez de uma)."
      ]
@@ -1280,7 +1280,7 @@
     {
      "h": "Somas, médias e a lei dos grandes números",
      "p": [
-      "Sejam \\(X_{1}\\), …, \\(X_{n}\\) independentes e identicamente distribuídas (i.i.d.), com média \\(\\mu\\) e variância \\(\\sigma ^{2}\\), como n medições repetidas de uma mesma grandeza. A soma tem média \\(n\\mu\\) e variância \\(n\\sigma ^{2}\\). A média amostral \\(\\bar{X}\\) tem \\(E[\\bar{X}] = \\mu\\) e \\(V(\\bar{X}) = \\sigma ^{2}/n\\), ou seja, desvio padrão <b>\\(\\sigma /\\sqrt{n}\\)</b>, o chamado <b>erro padrão</b> da média.",
+      "Sejam \\(X_{1}\\), …, \\(X_{n}\\) independentes e identicamente distribuídas (i.i.d.), com média \\(\\mu\\) e variância \\(\\sigma ^{2}\\), como \\(n\\) medições repetidas de uma mesma grandeza. A soma tem média \\(n\\mu\\) e variância \\(n\\sigma ^{2}\\). A média amostral \\(\\bar{X}\\) tem \\(E[\\bar{X}] = \\mu\\) e \\(V(\\bar{X}) = \\sigma ^{2}/n\\), ou seja, desvio padrão <b>\\(\\sigma /\\sqrt{n}\\)</b>, o chamado <b>erro padrão</b> da média.",
       "Esse \\(\\sqrt{n}\\) é uma das fórmulas mais importantes da ciência experimental. Para reduzir pela metade a incerteza da média, você precisa de 4 vezes mais medições; para dividir por 10, de 100 vezes mais. E ela só combate erros aleatórios: um erro sistemático (calibração errada) aparece igual em todas as medições e não diminui com a média.",
       "A <b>lei dos grandes números</b> formaliza a intuição de que a média de muitas repetições converge para \\(\\mu\\): como \\(V(\\bar{X}) \\to0\\), a probabilidade de \\(\\bar{X}\\) se afastar de \\(\\mu\\) mais que qualquer \\(\\varepsilon\\) fixo vai a zero (a desigualdade de Chebyshev, \\(P(|X - \\mu | \\ge k\\sigma ) \\le1/k^{2}\\), dá isso em uma linha). É o que justifica interpretar probabilidade como frequência de longo prazo.",
       "A desigualdade de Chebyshev é pessimista porque vale para <i>qualquer</i> distribuição. Com \\(k=2\\), ela garante no máximo 25% de probabilidade fora de \\(\\mu\\pm 2\\sigma\\); para uma normal, a fração real é 4,55%. Com \\(k=3\\), o limite é 11,1% contra 0,27% da normal. Use-a quando não souber nada sobre a forma da distribuição; quando souber (ou quando o TCL se aplicar), a normal dá respostas muito mais finas."
@@ -1289,8 +1289,8 @@
     {
      "h": "O Teorema Central do Limite",
      "p": [
-      "A lei dos grandes números diz para onde \\(\\bar{X}\\) vai; o <b>Teorema Central do Limite</b> (TCL) diz com que forma ela flutua em torno disso. Se \\(X_{1}\\), …, \\(X_{n}\\) são i.i.d. com média \\(\\mu\\) e variância \\(\\sigma ^{2}\\) finita, então, para n grande, \\(Z = (\\bar{X} - \\mu )/(\\sigma /\\sqrt{n})\\) tem distribuição aproximadamente N(0, 1), <b>qualquer que seja a distribuição original</b>. O mesmo vale para a soma, com média \\(n\\mu\\) e desvio \\(\\sigma \\sqrt{n}\\).",
-      "É por isso que a normal está em toda parte. Um erro de medida é a soma de muitas pequenas perturbações independentes; a altura de uma pessoa, de muitos fatores genéticos e ambientais; o ruído térmico num resistor, de movimentos de um número enorme de elétrons. Na prática, \\(n \\ge30\\) costuma bastar; se a distribuição original já é simétrica, n bem menor serve, e se ela é muito assimétrica (exponencial, por exemplo), pode ser preciso mais. A aproximação da binomial e da Poisson pela normal (conteúdo 4) é um caso particular: a binomial é soma de Bernoullis.",
+      "A lei dos grandes números diz para onde \\(\\bar{X}\\) vai; o <b>Teorema Central do Limite</b> (TCL) diz com que forma ela flutua em torno disso. Se \\(X_{1}\\), …, \\(X_{n}\\) são i.i.d. com média \\(\\mu\\) e variância \\(\\sigma ^{2}\\) finita, então, para \\(n\\) grande, \\(Z = (\\bar{X} - \\mu )/(\\sigma /\\sqrt{n})\\) tem distribuição aproximadamente \\(N(0, 1)\\), <b>qualquer que seja a distribuição original</b>. O mesmo vale para a soma, com média \\(n\\mu\\) e desvio \\(\\sigma \\sqrt{n}\\).",
+      "É por isso que a normal está em toda parte. Um erro de medida é a soma de muitas pequenas perturbações independentes; a altura de uma pessoa, de muitos fatores genéticos e ambientais; o ruído térmico num resistor, de movimentos de um número enorme de elétrons. Na prática, \\(n \\ge30\\) costuma bastar; se a distribuição original já é simétrica, \\(n\\) bem menor serve, e se ela é muito assimétrica (exponencial, por exemplo), pode ser preciso mais. A aproximação da binomial e da Poisson pela normal (conteúdo 4) é um caso particular: a binomial é soma de Bernoullis.",
       "Em engenharia, o TCL resolve problemas de tolerância de montagem: uma pilha de 10 chapas, cada uma com espessura de distribuição qualquer, tem espessura total aproximadamente normal, com média \\(10\\mu\\) e desvio \\(\\sigma \\sqrt{10}\\), bem menor que os \\(10\\sigma\\) do \"pior caso\" de somar todas as tolerâncias. E é a base de toda a inferência dos próximos conteúdos: intervalos de confiança e testes para médias usam a normalidade aproximada de \\(\\bar{X}\\).",
       "Um exemplo em que dá para comparar com o valor exato: a soma de 10 dados honestos tem média \\(10\\cdot 3{,}5=35\\) e desvio padrão \\(\\sqrt{10\\cdot 35/12}\\approx 5{,}40\\). Pelo TCL, com correção de continuidade, \\(P(\\text{soma}\\ge 45)\\approx 1-\\Phi\\big((44{,}5-35)/5{,}40\\big)=1-\\Phi(1{,}76)\\approx 0{,}039\\). A conta exata, somando as \\(6^{10}\\) combinações por computador, dá 0,0390. Com apenas 10 parcelas de uma distribuição uniforme discreta, a normal já acerta três casas: é o TCL funcionando bem porque a distribuição original é simétrica."
      ]
@@ -1325,13 +1325,13 @@
     },
     {
      "q": "Peças têm massa com média 50 g e desvio padrão 5 g (distribuição desconhecida). Uma caixa leva 100 peças independentes. Qual a probabilidade aproximada de a caixa passar de 5 100 g?",
-     "r": "Passo 1: soma S de 100 i.i.d.: \\(E[S] = 100\\cdot50 = 5\\,000\\,\\mathrm{g}\\); \\(\\sigma _{S} = 5\\cdot\\sqrt{100} = 50\\,\\mathrm{g}\\). Passo 2: pelo TCL, \\(S \\approx N(5 000, 50^{2})\\). Passo 3: \\(z = (5 100 - 5 000)/50 = 2\\). Passo 4: \\(P(S \\gt5 100) \\approx1 - \\Phi (2) \\approx0{,}0228\\). Cerca de 2,3% das caixas, mesmo sem conhecer a distribuição de cada peça."
+     "r": "Passo 1: soma \\(S\\) de 100 i.i.d.: \\(E[S] = 100\\cdot50 = 5\\,000\\,\\mathrm{g}\\); \\(\\sigma _{S} = 5\\cdot\\sqrt{100} = 50\\,\\mathrm{g}\\). Passo 2: pelo TCL, \\(S \\approx N(5 000, 50^{2})\\). Passo 3: \\(z = (5 100 - 5 000)/50 = 2\\). Passo 4: \\(P(S \\gt5 100) \\approx1 - \\Phi (2) \\approx0{,}0228\\). Cerca de 2,3% das caixas, mesmo sem conhecer a distribuição de cada peça."
     }
    ],
    "erros": [
     "Somar desvios padrão de variáveis independentes. O que se soma são as variâncias; o desvio da soma é a raiz da soma dos quadrados.",
     "Achar que \\(V(X - Y) = V(X) - V(Y)\\). Para independentes, \\(V(X - Y) = V(X) + V(Y)\\): subtrair também acrescenta incerteza.",
-    "Concluir independência a partir de covariância zero. Covariância nula só exclui dependência linear (veja \\(Y = X^{2}\\) com X simétrica)."
+    "Concluir independência a partir de covariância zero. Covariância nula só exclui dependência linear (veja \\(Y = X^{2}\\) com \\(X\\) simétrica)."
    ],
    "exercicios": [
     {
@@ -1468,14 +1468,14 @@
       "\\(\\sigma /\\sqrt{10}\\)"
      ],
      "c": 3,
-     "com": "\\(\\sigma _{\\bar{X}} = \\sigma /\\sqrt{n} = \\sigma /\\sqrt{100} = \\sigma /10\\). A pegadinha é \\(\\sigma /100\\): quem cai por n é a variância \\((\\sigma ^{2}/100)\\), não o desvio padrão."
+     "com": "\\(\\sigma _{\\bar{X}} = \\sigma /\\sqrt{n} = \\sigma /\\sqrt{100} = \\sigma /10\\). A pegadinha é \\(\\sigma /100\\): quem cai por \\(n\\) é a variância \\((\\sigma ^{2}/100)\\), não o desvio padrão."
     },
     {
      "q": "Sobre o Teorema Central do Limite, é correto afirmar:",
      "alts": [
       "Só vale se as variáveis forem normais",
-      "A média amostral é aproximadamente normal para n grande, se a variância for finita",
-      "A variância da média cresce com n",
+      "A média amostral é aproximadamente normal para \\(n\\) grande, se a variância for finita",
+      "A variância da média cresce com \\(n\\)",
       "Garante que cada observação individual é normal",
       "Só vale para variáveis discretas"
      ],
@@ -1483,7 +1483,7 @@
      "com": "O TCL fala da distribuição da média (ou soma), não das observações, e não exige normalidade da população, só i.i.d. com variância finita."
     },
     {
-     "q": "Se X e Y são independentes, com \\(\\sigma _{X} = 3\\) e \\(\\sigma _{Y} = 4\\), o desvio padrão de X + Y é:",
+     "q": "Se \\(X\\) e \\(Y\\) são independentes, com \\(\\sigma _{X} = 3\\) e \\(\\sigma _{Y} = 4\\), o desvio padrão de \\(X + Y\\) é:",
      "alts": [
       "7",
       "1",
@@ -1497,8 +1497,8 @@
     {
      "q": "\\(\\operatorname{Cov} (X, Y) = 0\\) implica que:",
      "alts": [
-      "X e Y não têm relação linear",
-      "X e Y são independentes",
+      "\\(X\\) e \\(Y\\) não têm relação linear",
+      "\\(X\\) e \\(Y\\) são independentes",
       "\\(X = Y\\)",
       "\\(V(X + Y) = 0\\)",
       "\\(\\rho = 1\\)"
@@ -1572,18 +1572,18 @@
     {
      "h": "Estimadores e suas qualidades",
      "p": [
-      "Um <b>estimador</b> é uma regra que, a partir da amostra, produz um palpite para um parâmetro desconhecido: \\(\\bar{X}\\) para \\(\\mu\\), \\(S^{2}\\) para \\(\\sigma ^{2}\\), a proporção amostral \\(\\hat{p}\\) para p. Como a amostra é aleatória, o estimador também é uma variável aleatória, com a sua própria distribuição, a <b>distribuição amostral</b>. O valor que ele toma numa amostra concreta é a <b>estimativa</b>.",
-      "Duas qualidades importam. Um estimador \\(\\hat{\\Theta}\\) é <b>não viesado</b> se \\(E[\\hat{\\Theta}] = \\theta\\): em média ele acerta o alvo. \\(\\bar{X}\\) é não viesado para \\(\\mu\\); \\(S^{2}\\) com divisor \\(n - 1\\) é não viesado para \\(\\sigma ^{2}\\), e com divisor n subestimaria \\(\\sigma ^{2}\\) pelo fator \\((n - 1)/n\\). E ele deve ter <b>variância pequena</b>: entre dois não viesados, prefere-se o de menor variância. O critério que junta os dois é o <b>erro quadrático médio</b>, \\(\\mathrm{EQM} = V(\\hat{\\Theta}) + (\\text{viés})^{2}\\).",
-      "Como achar estimadores? O método mais usado é a <b>máxima verossimilhança</b>: escolha o valor do parâmetro que torna os dados observados mais prováveis. Para contagens de Poisson, o estimador de máxima verossimilhança de \\(\\lambda\\) é a média das contagens; para tempos exponenciais, \\(\\hat{\\lambda} = 1/\\bar{x}\\); para a normal, \\(\\hat{\\mu} = \\bar{x}\\) (e \\(\\hat{\\sigma}^{2}\\) com divisor n, levemente viesado). O <b>erro padrão</b> de um estimador, o desvio padrão da sua distribuição amostral, é o que se reporta como barra de erro: para \\(\\bar{X}\\), \\(\\sigma /\\sqrt{n}\\), estimado por \\(s/\\sqrt{n}\\).",
-      "Veja a máxima verossimilhança em ação para tempos de falha exponenciais \\(t_1,\\dots,t_n\\). A verossimilhança é o produto das densidades, \\(L(\\lambda)=\\prod\\lambda e^{-\\lambda t_i}=\\lambda^n e^{-\\lambda\\sum t_i}\\). É mais fácil maximizar o logaritmo, \\(\\ln L=n\\ln\\lambda-\\lambda\\sum t_i\\); derivando e igualando a zero, \\(n/\\lambda-\\sum t_i=0\\), ou seja, \\(\\hat\\lambda=n/\\sum t_i=1/\\bar{t}\\). Para cinco falhas em 120, 340, 80, 560 e 400 h, \\(\\bar{t}=300\\,\\mathrm{h}\\) e \\(\\hat\\lambda\\approx 0{,}0033\\,\\mathrm{h^{-1}}\\). O mesmo roteiro (escrever L, tomar o log, derivar) serve para qualquer modelo."
+      "Um <b>estimador</b> é uma regra que, a partir da amostra, produz um palpite para um parâmetro desconhecido: \\(\\bar{X}\\) para \\(\\mu\\), \\(S^{2}\\) para \\(\\sigma ^{2}\\), a proporção amostral \\(\\hat{p}\\) para \\(p\\). Como a amostra é aleatória, o estimador também é uma variável aleatória, com a sua própria distribuição, a <b>distribuição amostral</b>. O valor que ele toma numa amostra concreta é a <b>estimativa</b>.",
+      "Duas qualidades importam. Um estimador \\(\\hat{\\Theta}\\) é <b>não viesado</b> se \\(E[\\hat{\\Theta}] = \\theta\\): em média ele acerta o alvo. \\(\\bar{X}\\) é não viesado para \\(\\mu\\); \\(S^{2}\\) com divisor \\(n - 1\\) é não viesado para \\(\\sigma ^{2}\\), e com divisor \\(n\\) subestimaria \\(\\sigma ^{2}\\) pelo fator \\((n - 1)/n\\). E ele deve ter <b>variância pequena</b>: entre dois não viesados, prefere-se o de menor variância. O critério que junta os dois é o <b>erro quadrático médio</b>, \\(\\mathrm{EQM} = V(\\hat{\\Theta}) + (\\text{viés})^{2}\\).",
+      "Como achar estimadores? O método mais usado é a <b>máxima verossimilhança</b>: escolha o valor do parâmetro que torna os dados observados mais prováveis. Para contagens de Poisson, o estimador de máxima verossimilhança de \\(\\lambda\\) é a média das contagens; para tempos exponenciais, \\(\\hat{\\lambda} = 1/\\bar{x}\\); para a normal, \\(\\hat{\\mu} = \\bar{x}\\) (e \\(\\hat{\\sigma}^{2}\\) com divisor \\(n\\), levemente viesado). O <b>erro padrão</b> de um estimador, o desvio padrão da sua distribuição amostral, é o que se reporta como barra de erro: para \\(\\bar{X}\\), \\(\\sigma /\\sqrt{n}\\), estimado por \\(s/\\sqrt{n}\\).",
+      "Veja a máxima verossimilhança em ação para tempos de falha exponenciais \\(t_1,\\dots,t_n\\). A verossimilhança é o produto das densidades, \\(L(\\lambda)=\\prod\\lambda e^{-\\lambda t_i}=\\lambda^n e^{-\\lambda\\sum t_i}\\). É mais fácil maximizar o logaritmo, \\(\\ln L=n\\ln\\lambda-\\lambda\\sum t_i\\); derivando e igualando a zero, \\(n/\\lambda-\\sum t_i=0\\), ou seja, \\(\\hat\\lambda=n/\\sum t_i=1/\\bar{t}\\). Para cinco falhas em 120, 340, 80, 560 e 400 h, \\(\\bar{t}=300\\,\\mathrm{h}\\) e \\(\\hat\\lambda\\approx 0{,}0033\\,\\mathrm{h^{-1}}\\). O mesmo roteiro (escrever \\(L\\), tomar o log, derivar) serve para qualquer modelo."
      ]
     },
     {
      "h": "Intervalo de confiança para a média",
      "p": [
-      "Uma estimativa pontual sozinha não diz nada sobre a precisão. O <b>intervalo de confiança</b> (IC) dá uma faixa. Se \\(\\sigma\\) é conhecido e \\(\\bar{X}\\) é normal (população normal ou n grande pelo TCL), então \\(Z = (\\bar{X} - \\mu )/(\\sigma /\\sqrt{n}) \\sim N(0, 1)\\), e \\(P(-1{,}96 \\le Z \\le1{,}96) = 0{,}95\\). Isolando \\(\\mu\\): \\(\\bar{x} \\pm z_{\\alpha /2}\\cdot\\sigma /\\sqrt{n}\\) é um IC de 95% para \\(\\mu\\) (com \\(z_{\\alpha /2} = 1{,}96\\)).",
-      "Quase sempre \\(\\sigma\\) é desconhecido e é substituído por s. Isso acrescenta incerteza, e a estatística \\((\\bar{X} - \\mu )/(S/\\sqrt{n})\\) passa a seguir a <b>distribuição t de Student</b> com \\(n - 1\\) graus de liberdade, com caudas mais pesadas que a normal. O IC fica \\(\\bar{x} \\pm t_{\\alpha /2, n-1}\\cdot s/\\sqrt{n}\\). Para \\(n = 16\\), \\(t_{0{,}025; 15} = 2{,}131\\), contra 1,960 da normal; com n grande, t tende a z. William Gosset, químico da cervejaria Guinness, publicou essa distribuição em 1908 sob o pseudônimo \"Student\", justamente para trabalhar com amostras pequenas de controle de qualidade.",
-      "<b>Interpretação correta</b>: o procedimento, repetido em muitas amostras, produz intervalos que contêm \\(\\mu\\) em 95% das vezes. Depois de calculado, um intervalo específico contém ou não contém \\(\\mu\\); o \"95%\" é a confiabilidade do método, não a probabilidade de \\(\\mu\\) estar naquele intervalo (\\(\\mu\\) não é aleatório na abordagem frequentista). O intervalo fica mais estreito com n maior (fator \\(1/\\sqrt{n}\\)), menor dispersão ou menor nível de confiança.",
+      "Uma estimativa pontual sozinha não diz nada sobre a precisão. O <b>intervalo de confiança</b> (IC) dá uma faixa. Se \\(\\sigma\\) é conhecido e \\(\\bar{X}\\) é normal (população normal ou \\(n\\) grande pelo TCL), então \\(Z = (\\bar{X} - \\mu )/(\\sigma /\\sqrt{n}) \\sim N(0, 1)\\), e \\(P(-1{,}96 \\le Z \\le1{,}96) = 0{,}95\\). Isolando \\(\\mu\\): \\(\\bar{x} \\pm z_{\\alpha /2}\\cdot\\sigma /\\sqrt{n}\\) é um IC de 95% para \\(\\mu\\) (com \\(z_{\\alpha /2} = 1{,}96\\)).",
+      "Quase sempre \\(\\sigma\\) é desconhecido e é substituído por \\(s\\). Isso acrescenta incerteza, e a estatística \\((\\bar{X} - \\mu )/(S/\\sqrt{n})\\) passa a seguir a <b>distribuição \\(t\\) de Student</b> com \\(n - 1\\) graus de liberdade, com caudas mais pesadas que a normal. O IC fica \\(\\bar{x} \\pm t_{\\alpha /2, n-1}\\cdot s/\\sqrt{n}\\). Para \\(n = 16\\), \\(t_{0{,}025; 15} = 2{,}131\\), contra 1,960 da normal; com \\(n\\) grande, \\(t\\) tende a \\(z\\). William Gosset, químico da cervejaria Guinness, publicou essa distribuição em 1908 sob o pseudônimo \"Student\", justamente para trabalhar com amostras pequenas de controle de qualidade.",
+      "<b>Interpretação correta</b>: o procedimento, repetido em muitas amostras, produz intervalos que contêm \\(\\mu\\) em 95% das vezes. Depois de calculado, um intervalo específico contém ou não contém \\(\\mu\\); o \"95%\" é a confiabilidade do método, não a probabilidade de \\(\\mu\\) estar naquele intervalo (\\(\\mu\\) não é aleatório na abordagem frequentista). O intervalo fica mais estreito com \\(n\\) maior (fator \\(1/\\sqrt{n}\\)), menor dispersão ou menor nível de confiança.",
       "De onde vem a fórmula? O truque é a <b>quantidade pivotal</b>: uma função dos dados e do parâmetro cuja distribuição não depende do parâmetro, como \\(T=(\\bar{X}-\\mu)/(S/\\sqrt{n})\\). Escreve-se \\(P(-t_{\\alpha/2}\\le T\\le t_{\\alpha/2})=1-\\alpha\\) e isola-se \\(\\mu\\) dentro das desigualdades. Às vezes só um lado interessa, como na resistência mínima de um lote de concreto ou no tempo máximo de resposta de um sistema; aí usa-se o <b>limite unilateral</b>, por exemplo \\(\\mu\\ge\\bar{x}-t_{\\alpha,\\,n-1}\\,s/\\sqrt{n}\\), com todo o \\(\\alpha\\) numa cauda só."
      ]
     },
@@ -1592,7 +1592,7 @@
      "p": [
       "Para uma <b>proporção</b> (fração de defeituosas, fração de eleitores), \\(\\hat{p} = X/n\\) é aproximadamente normal com erro padrão \\(\\sqrt{p(1 - p)/n}\\), desde que \\(n\\hat{p}\\) e \\(n(1 - \\hat{p})\\) sejam pelo menos 5 a 10. O IC aproximado é \\(\\hat{p} \\pm z_{\\alpha /2}\\sqrt{\\hat{p}(1 - \\hat{p})/n}\\). É o \"margem de erro\" das pesquisas: com \\(n = 1 000\\) e \\(\\hat{p} \\approx0{,}5\\), a margem de 95% é \\(\\approx3\\) pontos percentuais.",
       "Para a <b>variância</b> de uma população normal, usa-se que \\((n - 1)S^{2}/\\sigma ^{2}\\) segue a distribuição <b>qui-quadrado</b> com \\(n - 1\\) graus de liberdade. O IC para \\(\\sigma ^{2}\\) é \\([(n - 1)s^{2}/\\chi ^{2}_{\\alpha /2}; (n - 1)s^{2}/\\chi ^{2}_{1-\\alpha /2}]\\), assimétrico em torno de \\(s^{2}\\), porque a qui-quadrado é assimétrica. Em engenharia, isso serve para verificar se a variabilidade de um processo está dentro do aceitável.",
-      "Antes de medir, dá para planejar: qual n garante uma margem E com confiança \\(1 - \\alpha\\)? Da fórmula do IC, \\(n = (z_{\\alpha /2}\\sigma /E)^{2}\\), arredondando para cima. Exige um palpite de \\(\\sigma\\) (estudo piloto, dados antigos, especificação). Para proporções, sem palpite, use \\(p = 0{,}5\\), o caso mais pessimista: \\(n = z^{2}\\cdot0{,}25/E^{2}\\).",
+      "Antes de medir, dá para planejar: qual \\(n\\) garante uma margem E com confiança \\(1 - \\alpha\\)? Da fórmula do IC, \\(n = (z_{\\alpha /2}\\sigma /E)^{2}\\), arredondando para cima. Exige um palpite de \\(\\sigma\\) (estudo piloto, dados antigos, especificação). Para proporções, sem palpite, use \\(p = 0{,}5\\), o caso mais pessimista: \\(n = z^{2}\\cdot0{,}25/E^{2}\\).",
       "Um exemplo do IC para a variância: com \\(n=10\\) e \\(s=0{,}5\\,\\mathrm{mm}\\), os quantis da qui-quadrado com 9 g.l. são \\(\\chi^2_{0{,}025}=19{,}02\\) e \\(\\chi^2_{0{,}975}=2{,}70\\). O IC de 95% para \\(\\sigma^2\\) fica \\([9\\cdot 0{,}25/19{,}02;\\ 9\\cdot 0{,}25/2{,}70]\\approx[0{,}118;\\ 0{,}833]\\,\\mathrm{mm^2}\\), e, tirando a raiz, \\(\\sigma\\in[0{,}34;\\ 0{,}91]\\,\\mathrm{mm}\\). Repare como o intervalo é largo e assimétrico em torno de 0,5: estimar dispersão exige muito mais dados que estimar a média."
      ]
     },
@@ -1617,7 +1617,7 @@
     },
     {
      "f": "\\[\\bar{x} \\pm t_{\\alpha /2, n-1} s/\\sqrt{n}\\]",
-     "d": "IC para \\(\\mu\\) com \\(\\sigma\\) desconhecido (t de Student, \\(n - 1\\) g.l.)"
+     "d": "IC para \\(\\mu\\) com \\(\\sigma\\) desconhecido (\\(t\\) de Student, \\(n - 1\\) g.l.)"
     },
     {
      "f": "\\[\\hat{p} \\pm z_{\\alpha /2} \\sqrt{\\hat{p}(1 - \\hat{p})/n}\\]",
@@ -1630,7 +1630,7 @@
    ],
    "exemplos": [
     {
-     "q": "Em 16 medições da aceleração da gravidade com um pêndulo, obteve-se \\(\\bar{x} = 9{,}79\\,\\mathrm{m/s^{2}}\\) e \\(s = 0{,}08\\,\\mathrm{m/s^{2}}\\). Construa o IC de 95% para g e verifique se é compatível com o valor padrão \\(9{,}806\\,65\\,\\mathrm{m/s^{2}}\\).",
+     "q": "Em 16 medições da aceleração da gravidade com um pêndulo, obteve-se \\(\\bar{x} = 9{,}79\\,\\mathrm{m/s^{2}}\\) e \\(s = 0{,}08\\,\\mathrm{m/s^{2}}\\). Construa o IC de 95% para \\(g\\) e verifique se é compatível com o valor padrão \\(9{,}806\\,65\\,\\mathrm{m/s^{2}}\\).",
      "r": "Passo 1: \\(\\sigma\\) desconhecido, \\(n = 16 \\Rightarrow t\\) com 15 g.l.: \\(t_{0{,}025; 15} = 2{,}131\\). Passo 2: erro padrão \\(= 0{,}08/\\sqrt{16} = 0{,}02\\,\\mathrm{m/s^{2}}\\). Passo 3: margem \\(= 2{,}131\\cdot0{,}02 \\approx0{,}043\\,\\mathrm{m/s^{2}}\\). Passo 4: \\(\\mathrm{IC} = [9{,}747; 9{,}833]\\,\\mathrm{m/s^{2}}\\). Passo 5: 9,807 está dentro: o resultado é compatível com o valor de referência ao nível de 95%."
     },
     {
@@ -1640,7 +1640,7 @@
    ],
    "erros": [
     "Dizer que \"há 95% de probabilidade de \\(\\mu\\) estar neste intervalo\". O 95% é a taxa de acerto do procedimento em amostras repetidas; o intervalo calculado contém \\(\\mu\\) ou não.",
-    "Usar z em vez de t com amostra pequena e \\(\\sigma\\) estimado. Com \\(n = 10\\), \\(t_{0{,}025; 9} = 2{,}262\\), e usar 1,96 dá um intervalo 13% estreito demais.",
+    "Usar \\(z\\) em vez de \\(t\\) com amostra pequena e \\(\\sigma\\) estimado. Com \\(n = 10\\), \\(t_{0{,}025; 9} = 2{,}262\\), e usar 1,96 dá um intervalo 13% estreito demais.",
     "Arredondar o tamanho de amostra para baixo. Se a conta deu 61,5, use 62: com 61 a margem desejada não é garantida."
    ],
    "exercicios": [
@@ -1673,7 +1673,7 @@
     },
     {
      "nivel": "difícil",
-     "q": "Dez medições deram \\(\\bar{x} = 12{,}0\\) mm e \\(s = 0{,}5\\) mm. Construa o IC de 99% para \\(\\mu (t_{0{,}005; 9} = 3{,}250)\\).",
+     "q": "Dez medições deram \\(\\bar{x} = 12{,}0\\) mm e \\(s = 0{,}5\\) mm. Construa o IC de 99% para \\(\\mu\\) (\\(t_{0{,}005;\\,9} = 3{,}250\\)).",
      "r": "Erro padrão \\(= 0{,}5/\\sqrt{10} \\approx0{,}158\\). Margem \\(= 3{,}250\\cdot0{,}158 \\approx0{,}514\\). \\(\\mathrm{IC} \\approx[11{,}49; 12{,}51]\\) mm.",
      "gab": {
       "t": "num",
@@ -1770,28 +1770,28 @@
    ],
    "questoes": [
     {
-     "q": "Mantidos o nível de confiança e s, para reduzir pela metade a largura de um IC para \\(\\mu\\) é preciso:",
+     "q": "Mantidos o nível de confiança e \\(s\\), para reduzir pela metade a largura de um IC para \\(\\mu\\) é preciso:",
      "alts": [
-      "dobrar n",
-      "multiplicar n por 4",
-      "dividir n por 2",
-      "multiplicar n por \\(\\sqrt{2}\\)",
-      "nada, a largura não depende de n"
+      "dobrar \\(n\\)",
+      "multiplicar \\(n\\) por 4",
+      "dividir \\(n\\) por 2",
+      "multiplicar \\(n\\) por \\(\\sqrt{2}\\)",
+      "nada, a largura não depende de \\(n\\)"
      ],
      "c": 1,
-     "com": "Largura \\(\\propto 1/\\sqrt{n}\\); para dividi-la por 2, \\(\\sqrt{n}\\) dobra, ou seja, n quadruplica."
+     "com": "Largura \\(\\propto 1/\\sqrt{n}\\); para dividi-la por 2, \\(\\sqrt{n}\\) dobra, ou seja, \\(n\\) quadruplica."
     },
     {
-     "q": "A distribuição t de Student é usada no IC para a média quando:",
+     "q": "A distribuição \\(t\\) de Student é usada no IC para a média quando:",
      "alts": [
       "a população é discreta",
       "a amostra é muito grande e \\(\\sigma\\) conhecido",
-      "\\(\\sigma\\) é desconhecido e estimado por s, com população aproximadamente normal",
+      "\\(\\sigma\\) é desconhecido e estimado por \\(s\\), com população aproximadamente normal",
       "se quer estimar uma proporção",
       "se quer estimar a variância"
      ],
      "c": 2,
-     "com": "Substituir \\(\\sigma\\) por s faz \\((\\bar{X} - \\mu )/(S/\\sqrt{n})\\) seguir t com \\(n - 1\\) g.l. Para variância usa-se qui-quadrado; para proporção, a normal."
+     "com": "Substituir \\(\\sigma\\) por \\(s\\) faz \\((\\bar{X} - \\mu )/(S/\\sqrt{n})\\) seguir \\(t\\) com \\(n - 1\\) g.l. Para variância usa-se qui-quadrado; para proporção, a normal."
     },
     {
      "q": "Um estimador é não viesado quando:",
@@ -1888,47 +1888,47 @@
      "h": "A lógica do teste",
      "p": [
       "O teste funciona como um julgamento. A <b>hipótese nula</b> \\(H_{0}\\) é a situação de referência, que se mantém até prova em contrário (\"\\(\\mu = 500\\) mL\", \"o dado é honesto\", \"turno e defeito são independentes\"). A <b>hipótese alternativa</b> \\(H_{1}\\) é o que você quer detectar \\((\\mu \\ne500, \\mu \\lt500)\\). Você calcula uma <b>estatística de teste</b> que mede a distância entre os dados e o que \\(H_{0}\\) prevê e pergunta: se \\(H_{0}\\) fosse verdadeira, um resultado tão extremo seria raro?",
-      "Há dois erros possíveis. <b>Erro tipo I</b>: rejeitar \\(H_{0}\\) quando ela é verdadeira (condenar um inocente); sua probabilidade é o <b>nível de significância</b> \\(\\alpha\\), que você escolhe (5% e 1% são comuns). <b>Erro tipo II</b>: não rejeitar \\(H_{0}\\) quando ela é falsa (absolver um culpado), com probabilidade \\(\\beta\\). O <b>poder</b> do teste é \\(1 - \\beta\\), a chance de detectar um efeito que existe. Para n fixo, diminuir \\(\\alpha\\) aumenta \\(\\beta\\); a única forma de reduzir os dois é aumentar a amostra.",
+      "Há dois erros possíveis. <b>Erro tipo I</b>: rejeitar \\(H_{0}\\) quando ela é verdadeira (condenar um inocente); sua probabilidade é o <b>nível de significância</b> \\(\\alpha\\), que você escolhe (5% e 1% são comuns). <b>Erro tipo II</b>: não rejeitar \\(H_{0}\\) quando ela é falsa (absolver um culpado), com probabilidade \\(\\beta\\). O <b>poder</b> do teste é \\(1 - \\beta\\), a chance de detectar um efeito que existe. Para \\(n\\) fixo, diminuir \\(\\alpha\\) aumenta \\(\\beta\\); a única forma de reduzir os dois é aumentar a amostra.",
       "Note a assimetria: rejeitar \\(H_{0}\\) é uma conclusão forte (\"há evidência de que \\(\\mu \\ne500\\)\"); não rejeitar é fraca (\"os dados não mostraram diferença\"), nunca \"provamos que \\(\\mu = 500\\)\". Ausência de evidência não é evidência de ausência, sobretudo com amostras pequenas e pouco poder.",
-      "O poder pode ser calculado antes de medir. Na envasadora, suponha \\(\\sigma=5\\,\\mathrm{mL}\\) conhecido, \\(n=25\\) (erro padrão 1 mL) e teste bilateral a 5%. Se a média real for 497 mL, a estatística Z fica centrada em \\((497-500)/1=-3\\), e a probabilidade de cair fora de \\(\\pm 1{,}96\\) é \\(\\Phi(-1{,}96+3)+[1-\\Phi(1{,}96+3)]\\approx\\Phi(1{,}04)\\approx 0{,}85\\). O teste detecta um desvio de 3 mL em 85% das vezes; para um desvio de 1 mL o poder cai para cerca de 17%, e detectá-lo exigiria uma amostra muito maior. Planejar n pelo poder desejado é a prática correta em ensaios de engenharia e em estudos clínicos."
+      "O poder pode ser calculado antes de medir. Na envasadora, suponha \\(\\sigma=5\\,\\mathrm{mL}\\) conhecido, \\(n=25\\) (erro padrão 1 mL) e teste bilateral a 5%. Se a média real for 497 mL, a estatística \\(Z\\) fica centrada em \\((497-500)/1=-3\\), e a probabilidade de cair fora de \\(\\pm 1{,}96\\) é \\(\\Phi(-1{,}96+3)+[1-\\Phi(1{,}96+3)]\\approx\\Phi(1{,}04)\\approx 0{,}85\\). O teste detecta um desvio de 3 mL em 85% das vezes; para um desvio de 1 mL o poder cai para cerca de 17%, e detectá-lo exigiria uma amostra muito maior. Planejar \\(n\\) pelo poder desejado é a prática correta em ensaios de engenharia e em estudos clínicos."
      ]
     },
     {
      "h": "Testes z e t para a média; o valor-p",
      "p": [
-      "Para testar \\(H_{0}\\): \\(\\mu = \\mu _{0}\\), padroniza-se a média. Com \\(\\sigma\\) conhecido, \\(Z_{0} = (\\bar{x} - \\mu _{0})/(\\sigma /\\sqrt{n})\\), comparado com a normal. Com \\(\\sigma\\) desconhecido (o caso usual), \\(T_{0} = (\\bar{x} - \\mu _{0})/(s/\\sqrt{n})\\), comparado com a t de Student de \\(n - 1\\) graus de liberdade. No teste bilateral a 5%, rejeita-se \\(H_{0}\\) se \\(|Z_{0}| \\gt1{,}96\\) (ou \\(|T_{0}| \\gt t_{0{,}025; n-1}\\)); no unilateral à esquerda, se \\(Z_{0} \\lt-1{,}645\\).",
+      "Para testar \\(H_{0}\\): \\(\\mu = \\mu _{0}\\), padroniza-se a média. Com \\(\\sigma\\) conhecido, \\(Z_{0} = (\\bar{x} - \\mu _{0})/(\\sigma /\\sqrt{n})\\), comparado com a normal. Com \\(\\sigma\\) desconhecido (o caso usual), \\(T_{0} = (\\bar{x} - \\mu _{0})/(s/\\sqrt{n})\\), comparado com a \\(t\\) de Student de \\(n - 1\\) graus de liberdade. No teste bilateral a 5%, rejeita-se \\(H_{0}\\) se \\(|Z_{0}| \\gt1{,}96\\) (ou \\(|T_{0}| \\gt t_{0{,}025; n-1}\\)); no unilateral à esquerda, se \\(Z_{0} \\lt-1{,}645\\).",
       "Mais informativo que \"rejeita/não rejeita\" é o <b>valor-p</b>: a probabilidade, supondo \\(H_{0}\\) verdadeira, de obter uma estatística tão ou mais extrema que a observada. Rejeita-se \\(H_{0}\\) ao nível \\(\\alpha\\) quando \\(p \\le\\alpha\\). O valor-p mostra quão perto da fronteira você está: \\(p = 0{,}049\\) e \\(p = 0{,}0001\\) rejeitam ambos a 5%, mas a evidência é muito diferente.",
-      "O que o valor-p <b>não</b> é: não é a probabilidade de \\(H_{0}\\) ser verdadeira, nem a probabilidade de o resultado ser \"acaso\". E significância estatística não é importância prática: com n enorme, uma diferença de 0,01 mL pode dar p minúsculo sem importar para ninguém. Reporte sempre o tamanho do efeito (de preferência com IC) junto com o valor-p. Em física de partículas, como muitas hipóteses são testadas, o padrão para anunciar uma descoberta é \\(5\\sigma\\) (\\(p \\approx3 \\times10^{-7}\\), unilateral), como no anúncio do bóson de Higgs em 2012.",
-      "No teste unilateral, o valor-p soma só a cauda do lado de \\(H_1\\). No exercício médio, \\(Z_0=2{,}0\\) daria \\(p=1-\\Phi(2)\\approx 0{,}023\\) para \\(H_1:\\mu>100\\), metade do bilateral. A escolha entre uni e bilateral deve ser feita <i>antes</i> de olhar os dados, pela pergunta de engenharia (\"a máquina enche <i>menos</i> que o rótulo?\"); escolhê-la depois, para conseguir \\(p \\lt0{,}05\\), invalida o teste."
+      "O que o valor-p <b>não</b> é: não é a probabilidade de \\(H_{0}\\) ser verdadeira, nem a probabilidade de o resultado ser \"acaso\". E significância estatística não é importância prática: com \\(n\\) enorme, uma diferença de 0,01 mL pode dar \\(p\\) minúsculo sem importar para ninguém. Reporte sempre o tamanho do efeito (de preferência com IC) junto com o valor-p. Em física de partículas, como muitas hipóteses são testadas, o padrão para anunciar uma descoberta é \\(5\\sigma\\) (\\(p \\approx3 \\times10^{-7}\\), unilateral), como no anúncio do bóson de Higgs em 2012.",
+      "No teste unilateral, o valor-p soma só a cauda do lado de \\(H_1\\). No teste com \\(\\sigma=2\\), \\(n=16\\) e \\(\\bar x=101\\) (exercício 2), \\(Z_0=2{,}0\\) daria \\(p=1-\\Phi(2)\\approx 0{,}023\\) para \\(H_1:\\mu>100\\), metade do bilateral. A escolha entre uni e bilateral deve ser feita <i>antes</i> de olhar os dados, pela pergunta de engenharia (\"a máquina enche <i>menos</i> que o rótulo?\"); escolhê-la depois, para conseguir \\(p \\lt0{,}05\\), invalida o teste."
      ]
     },
     {
      "h": "Testes qui-quadrado",
      "p": [
       "Quando os dados são contagens em categorias, a ferramenta é o <b>qui-quadrado</b> de Pearson: \\(\\chi ^{2}_{0} = \\sum(O_{i} - E_{i})^{2}/E_{i}\\), em que \\(O_{i}\\) são as frequências observadas e \\(E_{i}\\) as esperadas sob \\(H_{0}\\). Quanto maior, pior o ajuste. Sob \\(H_{0}\\), e com todas as \\(E_{i} \\ge5\\) (regra prática), \\(\\chi ^{2}_{0}\\) segue aproximadamente a distribuição qui-quadrado; rejeita-se \\(H_{0}\\) para valores grandes (teste unilateral à direita).",
-      "No <b>teste de aderência</b> (bondade de ajuste), \\(H_{0}\\) diz que os dados seguem uma distribuição especificada: o dado é honesto, as contagens de um detector seguem Poisson, os defeitos se distribuem igualmente entre os dias da semana. Os graus de liberdade são \\(k - 1 - m\\), com k categorias e m parâmetros estimados dos dados (para Poisson com \\(\\lambda\\) estimado pela média, \\(m = 1\\)).",
+      "No <b>teste de aderência</b> (bondade de ajuste), \\(H_{0}\\) diz que os dados seguem uma distribuição especificada: o dado é honesto, as contagens de um detector seguem Poisson, os defeitos se distribuem igualmente entre os dias da semana. Os graus de liberdade são \\(k - 1 - m\\), com \\(k\\) categorias e \\(m\\) parâmetros estimados dos dados (para Poisson com \\(\\lambda\\) estimado pela média, \\(m = 1\\)).",
       "No <b>teste de independência</b>, os dados estão numa tabela de contingência \\(r \\times c\\) (turno \\(\\times\\) defeito, fornecedor \\(\\times\\) tipo de falha), e \\(H_{0}\\) diz que as duas classificações são independentes. As frequências esperadas são \\(E_{ij} = (\\text{total da linha } i)(\\text{total da coluna } j)/n\\), e os graus de liberdade \\((r - 1)(c - 1)\\). Há ainda o teste para uma variância normal, com \\((n - 1)s^{2}/\\sigma _{0}^{2}\\), útil para verificar se a variabilidade de um processo excedeu um limite.",
-      "Um cuidado que vale para todos os testes é o das <b>comparações múltiplas</b>. Se você faz 20 testes independentes a 5% e todas as hipóteses nulas são verdadeiras, a chance de ao menos um \"resultado significativo\" falso é \\(1-0{,}95^{20}\\approx 0{,}64\\). A correção mais simples, a de Bonferroni, usa \\(\\alpha/m\\) em cada um dos m testes. É o mesmo raciocínio por trás do critério de \\(5\\sigma\\) na física de partículas, em que se procura um sinal em muitas faixas de massa ao mesmo tempo (o chamado <i>look-elsewhere effect</i>)."
+      "Um cuidado que vale para todos os testes é o das <b>comparações múltiplas</b>. Se você faz 20 testes independentes a 5% e todas as hipóteses nulas são verdadeiras, a chance de ao menos um \"resultado significativo\" falso é \\(1-0{,}95^{20}\\approx 0{,}64\\). A correção mais simples, a de Bonferroni, usa \\(\\alpha/m\\) em cada um dos \\(m\\) testes. É o mesmo raciocínio por trás do critério de \\(5\\sigma\\) na física de partículas, em que se procura um sinal em muitas faixas de massa ao mesmo tempo (o chamado <i>look-elsewhere effect</i>)."
      ]
     },
     {
      "h": "Aplicações e relação com intervalos de confiança",
      "p": [
       "Teste e IC são duas faces da mesma conta. O teste bilateral de \\(H_{0}\\): \\(\\mu = \\mu _{0}\\) ao nível \\(\\alpha\\) rejeita exatamente quando \\(\\mu _{0}\\) cai fora do IC de \\(1 - \\alpha\\). Na prática, o IC costuma ser mais útil, porque mostra todos os valores compatíveis com os dados e o tamanho do efeito.",
-      "Em engenharia, testes aparecem em aceitação de lotes (a resistência média do concreto atingiu o \\(f_{ck}\\)?), comparação de fornecedores ou processos (testes t para duas amostras, assunto da continuação da disciplina), validação de modelos (os resíduos de uma calibração parecem aleatórios?) e no controle estatístico de processo, em que cada ponto fora dos limites de \\(3\\sigma\\) de uma carta de controle é, no fundo, um teste com \\(\\alpha \\approx0{,}27\\)%.",
+      "Em engenharia, testes aparecem em aceitação de lotes (a resistência média do concreto atingiu o \\(f_{ck}\\)?), comparação de fornecedores ou processos (testes \\(t\\) para duas amostras, assunto da continuação da disciplina), validação de modelos (os resíduos de uma calibração parecem aleatórios?) e no controle estatístico de processo, em que cada ponto fora dos limites de \\(3\\sigma\\) de uma carta de controle é, no fundo, um teste com \\(\\alpha \\approx0{,}27\\)%.",
       "Em física, o qui-quadrado é o critério padrão de ajuste de modelos a dados com barras de erro: se o modelo é bom e as incertezas estão bem estimadas, \\(\\chi ^{2}\\) por grau de liberdade fica perto de 1. Muito maior que 1 indica modelo errado ou incertezas subestimadas; muito menor, incertezas superestimadas. Rutherford e Geiger, aliás, só puderam afirmar que as contagens de partículas \\(\\alpha\\) seguiam a Poisson comparando observados e esperados, exatamente o espírito do teste de aderência.",
-      "Comparar dois fornecedores é o caso mais comum. Com amostras independentes, use a diferença das médias dividida pelo seu erro padrão, \\(T_0=(\\bar{x}_A-\\bar{x}_B)/\\sqrt{s_A^2/n_A+s_B^2/n_B}\\) (teste t de Welch). Para \\(n_A=n_B=10\\), \\(\\bar{x}_A=52{,}1\\), \\(s_A=2{,}0\\), \\(\\bar{x}_B=49{,}8\\) e \\(s_B=2{,}4\\) MPa, o erro padrão é \\(\\sqrt{0{,}4+0{,}576}\\approx 0{,}99\\) e \\(T_0\\approx 2{,}33\\). Com cerca de 17 graus de liberdade (fórmula de Welch-Satterthwaite), o valor crítico bilateral a 5% é \\(\\approx2{,}11\\) e o valor-\\(p \\approx0{,}03\\): há evidência de que o concreto de A é mais resistente."
+      "Comparar dois fornecedores é o caso mais comum. Com amostras independentes, use a diferença das médias dividida pelo seu erro padrão, \\(T_0=(\\bar{x}_A-\\bar{x}_B)/\\sqrt{s_A^2/n_A+s_B^2/n_B}\\) (teste \\(t\\) de Welch). Para \\(n_A=n_B=10\\), \\(\\bar{x}_A=52{,}1\\), \\(s_A=2{,}0\\), \\(\\bar{x}_B=49{,}8\\) e \\(s_B=2{,}4\\) MPa, o erro padrão é \\(\\sqrt{0{,}4+0{,}576}\\approx 0{,}99\\) e \\(T_0\\approx 2{,}33\\). Com cerca de 17 graus de liberdade (fórmula de Welch-Satterthwaite), o valor crítico bilateral a 5% é \\(\\approx2{,}11\\) e o valor-\\(p \\approx0{,}03\\): há evidência de que o concreto de A é mais resistente."
      ]
     }
    ],
    "formulas": [
     {
      "f": "\\[Z_{0} = (\\bar{x} - \\mu _{0})/(\\sigma /\\sqrt{n})\\]",
-     "d": "teste z para a média com \\(\\sigma\\) conhecido"
+     "d": "teste \\(z\\) para a média com \\(\\sigma\\) conhecido"
     },
     {
      "f": "\\[T_{0} = (\\bar{x} - \\mu _{0})/(s/\\sqrt{n}),\\quad n - 1 \\text{ g.l.}\\]",
-     "d": "teste t para a média com \\(\\sigma\\) desconhecido"
+     "d": "teste \\(t\\) para a média com \\(\\sigma\\) desconhecido"
     },
     {
      "f": "\\[\\chi ^{2}_{0} = \\sum(O_{i} - E_{i})^{2}/E_{i}\\]",
@@ -1946,7 +1946,7 @@
    "exemplos": [
     {
      "q": "Uma envasadora deve encher garrafas com 500 mL. Uma amostra de 25 garrafas deu \\(\\bar{x} = 497{,}8\\) mL e \\(s = 5{,}0\\) mL. Teste \\(H_{0}\\): \\(\\mu = 500\\) contra \\(H_{1}\\): \\(\\mu \\ne500\\) a 5%.",
-     "r": "Passo 1: \\(\\sigma\\) desconhecido \\(\\Rightarrow\\) teste t com 24 g.l. Passo 2: erro padrão \\(= 5{,}0/\\sqrt{25} = 1{,}0\\) mL. Passo 3: \\(T_{0} = (497{,}8 - 500)/1{,}0 = -2{,}2\\). Passo 4: valor crítico \\(t_{0{,}025; 24} = 2{,}064\\); \\(|-2{,}2| \\gt2{,}064 \\Rightarrow\\) rejeita \\(H_{0}\\). Passo 5: valor-p bilateral \\(\\approx0{,}038 \\lt0{,}05\\). Há evidência de que a máquina enche menos que 500 mL; a 1% \\((p \\gt0{,}01)\\) não se rejeitaria."
+     "r": "Passo 1: \\(\\sigma\\) desconhecido \\(\\Rightarrow\\) teste \\(t\\) com 24 g.l. Passo 2: erro padrão \\(= 5{,}0/\\sqrt{25} = 1{,}0\\) mL. Passo 3: \\(T_{0} = (497{,}8 - 500)/1{,}0 = -2{,}2\\). Passo 4: valor crítico \\(t_{0{,}025; 24} = 2{,}064\\); \\(|-2{,}2| \\gt2{,}064 \\Rightarrow\\) rejeita \\(H_{0}\\). Passo 5: valor-p bilateral \\(\\approx0{,}038 \\lt0{,}05\\). Há evidência de que a máquina enche menos que 500 mL; a 1% \\((p \\gt0{,}01)\\) não se rejeitaria."
     },
     {
      "q": "Um dado foi lançado 120 vezes: as faces 1 a 6 saíram 25, 17, 15, 23, 24 e 16 vezes. Teste a 5% se o dado é honesto.",
@@ -1992,7 +1992,7 @@
     {
      "nivel": "difícil",
      "q": "Em dois turnos, 200 peças cada: turno A teve 30 defeituosas, turno B teve 50. Teste a 5% se defeito e turno são independentes.",
-     "r": "Totais: 80 defeituosas, 320 boas, \\(n = 400\\). Esperados em cada turno: 40 defeituosas e 160 boas. \\[\\chi ^{2} = 10^{2}/40 + 10^{2}/160 + 10^{2}/40 + 10^{2}/160 = 2{,}5 + 0{,}625 + 2{,}5 + 0{,}625 = 6{,}25\\]. g.l. \\(= 1\\); \\(\\chi ^{2}_{0{,}05; 1} = 3{,}841 \\Rightarrow\\) rejeita \\((p \\approx0{,}012)\\): o turno B tem taxa de defeito maior.",
+     "r": "Totais: 80 defeituosas, 320 boas, \\(n = 400\\). Esperados em cada turno: 40 defeituosas e 160 boas. \\[\\chi ^{2} = 10^{2}/40 + 10^{2}/160 + 10^{2}/40 + 10^{2}/160 = 2{,}5 + 0{,}625 + 2{,}5 + 0{,}625 = 6{,}25.\\] g.l. \\(= 1\\); \\(\\chi ^{2}_{0{,}05; 1} = 3{,}841 \\Rightarrow\\) rejeita \\((p \\approx0{,}012)\\): o turno B tem taxa de defeito maior.",
      "gab": {
       "t": "num",
       "v": [
@@ -2005,7 +2005,7 @@
     },
     {
      "nivel": "fácil",
-     "q": "Num teste unilateral à esquerda (\\(H_1\\): \\(\\mu<\\mu_0\\)) obteve-se \\(Z_0=-1{,}80\\). Qual é o valor-p? Dado: \\(\\Phi(1{,}80)=0{,}9641\\).",
+     "q": "Num teste unilateral à esquerda (\\(H_1\\): \\(\\mu \\lt \\mu_0\\)) obteve-se \\(Z_0=-1{,}80\\). Qual é o valor-p? Dado: \\(\\Phi(1{,}80)=0{,}9641\\).",
      "r": "No teste à esquerda, o valor-p é a área abaixo de \\(Z_0\\): \\(p=\\Phi(-1{,}80)=1-0{,}9641=0{,}0359\\). Como \\(p<0{,}05\\), rejeita-se \\(H_0\\) a 5% (de fato, \\(-1{,}80<-1{,}645\\)). Num teste bilateral o valor-p seria o dobro, \\(0{,}072\\), e não se rejeitaria.",
      "gab": {
       "t": "num",
@@ -2073,7 +2073,7 @@
     {
      "nivel": "difícil",
      "q": "(Estilo prova) Um fornecedor garante no máximo 5% de peças defeituosas. Numa amostra de 400 peças, 28 eram defeituosas. Teste \\(H_0\\): \\(p=0{,}05\\) contra \\(H_1\\): \\(p>0{,}05\\) usando a aproximação normal para \\(\\hat p\\). Dê \\(Z_0\\) e o valor-p. Dado: \\(\\Phi(1{,}835)=0{,}9667\\).",
-     "r": "\\(\\hat p=\\frac{28}{400}=0{,}07\\). Sob \\(H_0\\), o erro padrão usa \\(p_0\\): \\(\\sqrt{\\frac{0{,}05\\cdot0{,}95}{400}}\\approx0{,}0109\\). \\(Z_0=\\frac{0{,}07-0{,}05}{0{,}0109}\\approx1{,}835\\). Valor-p \\(=P(Z>1{,}835)=1-0{,}9667\\approx0{,}0332\\). Rejeita-se a 5% (\\(1{,}835>1{,}645\\)), mas não a 1%. A pegadinha: no teste o erro padrão é calculado com \\(p_0\\), e não com \\(\\hat p\\) como no IC.",
+     "r": "\\(\\hat p=\\frac{28}{400}=0{,}07\\). Sob \\(H_0\\), o erro padrão usa \\(p_0\\): \\(\\sqrt{\\frac{0{,}05\\cdot0{,}95}{400}}\\approx0{,}0109\\). \\(Z_0=\\frac{0{,}07-0{,}05}{0{,}0109}\\approx1{,}835\\). Valor-p \\(=P(Z>1{,}835)=1-0{,}9667=0{,}0333\\). Rejeita-se a 5% (\\(1{,}835>1{,}645\\)), mas não a 1%. A pegadinha: no teste o erro padrão é calculado com \\(p_0\\), e não com \\(\\hat p\\) como no IC.",
      "gab": {
       "t": "num",
       "v": [
@@ -2132,7 +2132,7 @@
       "deve-se aumentar \\(\\alpha\\)"
      ],
      "c": 2,
-     "com": "Com n grande, diferenças minúsculas ficam estatisticamente significativas. Significância não é relevância: avalie o tamanho do efeito."
+     "com": "Com \\(n\\) grande, diferenças minúsculas ficam estatisticamente significativas. Significância não é relevância: avalie o tamanho do efeito."
     }
    ],
    "cards": [
@@ -2145,7 +2145,7 @@
      "v": "\\(P(\\text{estatística tão ou mais extrema que a observada} | H_{0})\\)"
     },
     {
-     "f": "Valor crítico bilateral a 5% (z)",
+     "f": "Valor crítico bilateral a 5% (\\(z\\))",
      "v": "\\(\\pm1{,}96\\)"
     },
     {
@@ -2207,34 +2207,34 @@
      "p": [
       "Com pares \\((x_{i}, y_{i})\\), o primeiro passo é sempre o <b>diagrama de dispersão</b>. Ele mostra se a relação é aproximadamente linear, curva, se há grupos ou pontos isolados. Nenhum número substitui esse gráfico: o famoso quarteto de Anscombe tem quatro conjuntos com médias, variâncias, correlação e reta ajustada praticamente iguais, e gráficos completamente diferentes (uma reta, uma parábola, uma reta com um outlier, uma nuvem vertical com um ponto distante).",
       "Para quantificar a associação linear, use as somas \\(S_{xx} = \\sum(x_{i} - \\bar{x})^{2}\\), \\(S_{yy} = \\sum(y_{i} - \\bar{y})^{2}\\) e \\(S_{xy} = \\sum(x_{i} - \\bar{x})(y_{i} - \\bar{y})\\). O <b>coeficiente de correlação amostral</b> é \\(r = S_{xy}/\\sqrt{S_{xx}S_{yy}}\\), a versão amostral do \\(\\rho\\) do conteúdo 5: entre \\(-1\\) e 1, com sinal dando o sentido da relação e \\(|r|\\) perto de 1 indicando pontos perto de uma reta.",
-      "Dois cuidados. Primeiro, r mede só relação <b>linear</b>: dados num arco perfeito de parábola podem ter \\(r \\approx0\\). Segundo, <b>correlação não é causalidade</b>: vendas de sorvete e afogamentos são correlacionados porque ambos dependem do calor. Para afirmar causa é preciso um experimento controlado ou um mecanismo físico.",
-      "Os números de Anscombe (1973) mostram o tamanho do engano possível: nos quatro conjuntos, \\(\\bar{x}=9\\), \\(\\bar{y}\\approx 7{,}50\\), \\(r\\approx 0{,}816\\) e a reta ajustada é \\(\\hat{y}\\approx 3{,}00+0{,}500x\\). Só o gráfico revela que apenas o primeiro é uma nuvem linear com ruído. Uma regra prática para ler r: \\(|r|>0{,}9\\) costuma indicar relação linear forte em dados de laboratório, mas o limiar depende de n; com 5 pontos, um r de 0,88 ainda pode sair por acaso com probabilidade de 5%."
+      "Dois cuidados. Primeiro, \\(r\\) mede só relação <b>linear</b>: dados num arco perfeito de parábola podem ter \\(r \\approx0\\). Segundo, <b>correlação não é causalidade</b>: vendas de sorvete e afogamentos são correlacionados porque ambos dependem do calor. Para afirmar causa é preciso um experimento controlado ou um mecanismo físico.",
+      "Os números de Anscombe (1973) mostram o tamanho do engano possível: nos quatro conjuntos, \\(\\bar{x}=9\\), \\(\\bar{y}\\approx 7{,}50\\), \\(r\\approx 0{,}816\\) e a reta ajustada é \\(\\hat{y}\\approx 3{,}00+0{,}500x\\). Só o gráfico revela que apenas o primeiro é uma nuvem linear com ruído. Uma regra prática para ler \\(r\\): \\(|r|>0{,}9\\) costuma indicar relação linear forte em dados de laboratório, mas o limiar depende de \\(n\\); com 5 pontos, um \\(r\\) de 0,88 ainda pode sair por acaso com probabilidade de 5%."
      ]
     },
     {
      "h": "Mínimos quadrados",
      "p": [
-      "O modelo de regressão linear simples é \\(Y = \\beta _{0} + \\beta _{1}x + \\varepsilon\\), em que x é a variável controlada ou medida com precisão (a força aplicada, a temperatura de referência), e \\(\\varepsilon\\) é um erro aleatório de média zero e variância \\(\\sigma ^{2}\\), independente entre observações. O método dos <b>mínimos quadrados</b> escolhe a reta que minimiza a soma dos quadrados dos resíduos verticais, \\[\\mathrm{SQ}_{E} = \\sum(y_{i} - b_{0} - b_{1}x_{i})^{2}\\].",
+      "O modelo de regressão linear simples é \\(Y = \\beta _{0} + \\beta _{1}x + \\varepsilon\\), em que \\(x\\) é a variável controlada ou medida com precisão (a força aplicada, a temperatura de referência), e \\(\\varepsilon\\) é um erro aleatório de média zero e variância \\(\\sigma ^{2}\\), independente entre observações. O método dos <b>mínimos quadrados</b> escolhe a reta que minimiza a soma dos quadrados dos resíduos verticais, \\[\\mathrm{SQ}_{E} = \\sum(y_{i} - b_{0} - b_{1}x_{i})^{2}.\\]",
       "Derivando em relação a \\(b_{0}\\) e \\(b_{1}\\) e igualando a zero, saem as equações normais, cuja solução é \\(b_{1} = S_{xy}/S_{xx}\\) e \\(b_{0} = \\bar{y} - b_{1}\\bar{x}\\). A reta sempre passa pelo ponto \\((\\bar{x}, \\bar{y})\\). Se os erros forem normais, mínimos quadrados coincide com máxima verossimilhança, e é por isso que Gauss e Legendre o usaram no início do século XIX para calcular órbitas a partir de observações astronômicas com erro.",
-      "A variância do erro é estimada por \\(s^{2} = \\mathrm{SQ}_{E}/(n - 2)\\): dois graus de liberdade são gastos com \\(b_{0}\\) e \\(b_{1}\\). Uma forma rápida de calcular é \\[\\mathrm{SQ}_{E} = S_{yy} - b_{1}S_{xy}\\].",
-      "As duas equações normais vêm de \\(\\partial\\mathrm{SQ_E}/\\partial b_0=-2\\sum(y_i-b_0-b_1x_i)=0\\) e \\(\\partial\\mathrm{SQ_E}/\\partial b_1=-2\\sum x_i(y_i-b_0-b_1x_i)=0\\). A primeira diz que os resíduos somam zero; a segunda, que eles não têm correlação com x. Uma forma equivalente da inclinação é \\(b_1=r\\,s_y/s_x\\), que explica a <b>regressão à média</b>: como \\(|r|<1\\), um x a dois desvios padrão da média prevê um y a menos de dois desvios padrão. Pais muito altos tendem a ter filhos altos, mas menos altos que eles, que foi a observação de Galton que deu nome ao método."
+      "A variância do erro é estimada por \\(s^{2} = \\mathrm{SQ}_{E}/(n - 2)\\): dois graus de liberdade são gastos com \\(b_{0}\\) e \\(b_{1}\\). Uma forma rápida de calcular é \\[\\mathrm{SQ}_{E} = S_{yy} - b_{1}S_{xy}.\\]",
+      "As duas equações normais vêm de \\(\\partial\\mathrm{SQ_E}/\\partial b_0=-2\\sum(y_i-b_0-b_1x_i)=0\\) e \\(\\partial\\mathrm{SQ_E}/\\partial b_1=-2\\sum x_i(y_i-b_0-b_1x_i)=0\\). A primeira diz que os resíduos somam zero; a segunda, que eles não têm correlação com \\(x\\). Uma forma equivalente da inclinação é \\(b_1=r\\,s_y/s_x\\), que explica a <b>regressão à média</b>: como \\(|r|<1\\), um \\(x\\) a dois desvios padrão da média prevê um \\(y\\) a menos de dois desvios padrão. Pais muito altos tendem a ter filhos altos, mas menos altos que eles, que foi a observação de Galton que deu nome ao método."
      ]
     },
     {
      "h": "Inferência e qualidade do ajuste",
      "p": [
-      "Os coeficientes têm incerteza. O erro padrão da inclinação é \\(\\mathrm{ep}(b_{1}) = s/\\sqrt{S_{xx}}\\): ele diminui com mais pontos e com x mais espalhados, o que diz como planejar um experimento de calibração (cubra bem a faixa de x). Para testar se há relação linear, \\(H_{0}\\): \\(\\beta _{1} = 0\\), usa-se \\(T_{0} = b_{1}/\\mathrm{ep}(b_{1})\\) com \\(n - 2\\) graus de liberdade; o IC para \\(\\beta _{1}\\) é \\(b_{1} \\pm t_{\\alpha /2, n-2}\\cdot\\mathrm{ep}(b_{1})\\).",
-      "O <b>coeficiente de determinação</b> \\(R^{2} = 1 - \\mathrm{SQ}_{E}/S_{yy}\\) é a fração da variabilidade de y explicada pela reta. Na regressão simples, \\(R^{2} = r^{2}\\). Um \\(R^{2}\\) alto não garante que o modelo esteja certo, e um \\(R^{2}\\) modesto pode ser o melhor possível se o ruído é grande.",
-      "O diagnóstico de verdade é o <b>gráfico de resíduos</b> (\\(e_{i} = y_{i} - \\hat{y}_{i}\\) contra x ou \\(\\hat{y}\\)). Se o modelo é bom, ele parece uma faixa horizontal sem padrão. Uma curva indica relação não linear; um funil, variância que cresce com x; um ponto isolado, outlier ou ponto influente. E não <b>extrapole</b>: a reta foi validada só na faixa de x medida. Uma mola segue Hooke até o limite elástico, e não depois.",
-      "A reta serve para prever, e a incerteza da previsão tem duas versões. Para a <b>média</b> de y num \\(x_{0}\\), \\(\\hat{y}_0\\pm t_{\\alpha/2,\\,n-2}\\,s\\sqrt{1/n+(x_0-\\bar{x})^2/S_{xx}}\\); para uma <b>nova observação</b>, acrescenta-se 1 dentro da raiz, porque ela traz o seu próprio ruído. Na mola do exemplo 1, em \\(x_0=6\\,\\mathrm{N}\\) (já fora da faixa medida), \\(\\hat{y}_0=0{,}09+1{,}97\\cdot 6=11{,}91\\,\\mathrm{mm}\\); com \\(s=0{,}174\\) e \\(t=3{,}182\\), a margem é \\(\\pm0{,}58\\) mm para a média e \\(\\pm0{,}80\\) mm para uma nova medida. Os intervalos alargam longe de \\(\\bar{x}\\) pelo termo \\((x_0-\\bar{x})^2\\), que é a tradução matemática do conselho de não extrapolar.",
-      "Nem todo ponto pesa igual no ajuste. A <b>alavancagem</b> do ponto i, \\(h_{ii}=1/n+(x_i-\\bar{x})^2/S_{xx}\\), mede quanto ele puxa a reta para si: na mola, os pontos das pontas (1 N e 5 N) têm \\(h=0{,}2+4/10=0{,}6\\), e o do meio, só 0,2. Um ponto de alavancagem alta com resíduo grande é <b>influente</b>: retirá-lo muda bastante a inclinação. Vale conferir esses pontos antes de confiar no resultado, e é mais um argumento para espalhar bem os valores de x no planejamento."
+      "Os coeficientes têm incerteza. O erro padrão da inclinação é \\(\\mathrm{ep}(b_{1}) = s/\\sqrt{S_{xx}}\\): ele diminui com mais pontos e com \\(x\\) mais espalhados, o que diz como planejar um experimento de calibração (cubra bem a faixa de \\(x\\)). Para testar se há relação linear, \\(H_{0}\\): \\(\\beta _{1} = 0\\), usa-se \\(T_{0} = b_{1}/\\mathrm{ep}(b_{1})\\) com \\(n - 2\\) graus de liberdade; o IC para \\(\\beta _{1}\\) é \\(b_{1} \\pm t_{\\alpha /2, n-2}\\cdot\\mathrm{ep}(b_{1})\\).",
+      "O <b>coeficiente de determinação</b> \\(R^{2} = 1 - \\mathrm{SQ}_{E}/S_{yy}\\) é a fração da variabilidade de \\(y\\) explicada pela reta. Na regressão simples, \\(R^{2} = r^{2}\\). Um \\(R^{2}\\) alto não garante que o modelo esteja certo, e um \\(R^{2}\\) modesto pode ser o melhor possível se o ruído é grande.",
+      "O diagnóstico de verdade é o <b>gráfico de resíduos</b> (\\(e_{i} = y_{i} - \\hat{y}_{i}\\) contra \\(x\\) ou \\(\\hat{y}\\)). Se o modelo é bom, ele parece uma faixa horizontal sem padrão. Uma curva indica relação não linear; um funil, variância que cresce com \\(x\\); um ponto isolado, outlier ou ponto influente. E não <b>extrapole</b>: a reta foi validada só na faixa de \\(x\\) medida. Uma mola segue Hooke até o limite elástico, e não depois.",
+      "A reta serve para prever, e a incerteza da previsão tem duas versões. Para a <b>média</b> de \\(y\\) num \\(x_{0}\\), \\(\\hat{y}_0\\pm t_{\\alpha/2,\\,n-2}\\,s\\sqrt{1/n+(x_0-\\bar{x})^2/S_{xx}}\\); para uma <b>nova observação</b>, acrescenta-se 1 dentro da raiz, porque ela traz o seu próprio ruído. Na mola do exemplo 1, em \\(x_0=6\\,\\mathrm{N}\\) (já fora da faixa medida), \\(\\hat{y}_0=0{,}09+1{,}97\\cdot 6=11{,}91\\,\\mathrm{mm}\\); com \\(s=0{,}174\\) e \\(t=3{,}182\\), a margem é \\(\\pm0{,}58\\) mm para a média e \\(\\pm0{,}80\\) mm para uma nova medida. Os intervalos alargam longe de \\(\\bar{x}\\) pelo termo \\((x_0-\\bar{x})^2\\), que é a tradução matemática do conselho de não extrapolar.",
+      "Nem todo ponto pesa igual no ajuste. A <b>alavancagem</b> do ponto \\(i\\), \\(h_{ii}=1/n+(x_i-\\bar{x})^2/S_{xx}\\), mede quanto ele puxa a reta para si: na mola, os pontos das pontas (1 N e 5 N) têm \\(h=0{,}2+4/10=0{,}6\\), e o do meio, só 0,2. Um ponto de alavancagem alta com resíduo grande é <b>influente</b>: retirá-lo muda bastante a inclinação. Vale conferir esses pontos antes de confiar no resultado, e é mais um argumento para espalhar bem os valores de \\(x\\) no planejamento."
      ]
     },
     {
      "h": "Aplicações: calibração, Hooke e linearização",
      "p": [
       "Calibrar um instrumento é ajustar uma reta entre a leitura e o valor de referência (termopar contra termômetro padrão, célula de carga contra massas conhecidas) e depois inverter a reta para converter leituras. A incerteza da calibração vem dos erros padrão de \\(b_{0}\\) e \\(b_{1}\\). No laboratório de física, a constante elástica de uma mola sai da inclinação de força \\(\\times\\) alongamento (exemplo 1), e a gravidade, da inclinação de \\(T^{2} \\times L\\) num pêndulo (\\(T^{2} = (4\\pi ^{2}/g)L\\)).",
-      "Muitas leis físicas não são lineares, mas viram lineares com uma transformação. O decaimento \\(N = N_{0}e^{-\\lambda t}\\) vira \\(\\ln N = \\ln N_{0} - \\lambda t\\): a inclinação de \\(\\ln N\\) contra t dá \\(-\\lambda\\) (exemplo 2). Leis de potência \\(y = ax^{k}\\) viram retas em log-log, com inclinação k: é assim que se verifica a terceira lei de Kepler, \\(T^{2} \\propto a^{3}\\), com os planetas do Sistema Solar, e a relação período-luminosidade das cefeidas, que serviu para medir distâncias a galáxias.",
+      "Muitas leis físicas não são lineares, mas viram lineares com uma transformação. O decaimento \\(N = N_{0}e^{-\\lambda t}\\) vira \\(\\ln N = \\ln N_{0} - \\lambda t\\): a inclinação de \\(\\ln N\\) contra \\(t\\) dá \\(-\\lambda\\) (exemplo 2). Leis de potência \\(y = ax^{k}\\) viram retas em log-log, com inclinação \\(k\\): é assim que se verifica a terceira lei de Kepler, \\(T^{2} \\propto a^{3}\\), com os planetas do Sistema Solar, e a relação período-luminosidade das cefeidas, que serviu para medir distâncias a galáxias.",
       "Cuidado com a linearização: ela muda a estrutura dos erros. Em \\(\\ln N\\), contagens pequenas têm erro relativo grande, e uma regressão sem pesos dá importância demais a elas. O tratamento completo usa mínimos quadrados ponderados (pesos \\(1/\\sigma _{i}^{2}\\)), que é o que softwares de ajuste fazem quando você informa as barras de erro. Com mais de uma variável explicativa, o mesmo método vira a <b>regressão múltipla</b>, assunto da continuação natural deste curso.",
       "Com números: para a Terra, \\(a=1\\,\\mathrm{ua}\\) e \\(T=1\\) ano; para Júpiter, \\(a=5{,}203\\,\\mathrm{ua}\\) e \\(T=11{,}86\\) anos. A inclinação no gráfico log-log é \\(\\ln 11{,}86/\\ln 5{,}203\\approx 2{,}473/1{,}649\\approx 1{,}500\\), exatamente o 3/2 da terceira lei. Com todos os planetas e uma regressão, o ajuste dá 1,500 com erro padrão de poucos décimos de milésimo, uma das verificações mais precisas de uma lei física que se pode fazer com dados públicos de efemérides."
      ]
@@ -2264,18 +2264,18 @@
    ],
    "exemplos": [
     {
-     "q": "Numa mola, forças de 1, 2, 3, 4 e 5 N produziram alongamentos de 2,1; 3,9; 6,2; 7,8 e 10,0 mm. Ajuste a reta alongamento \\(\\times\\) força, calcule r e a constante elástica, e teste se a inclinação é significativa.",
-     "r": "Passo 1: \\(\\bar{x} = 3\\,\\mathrm{N}\\), \\(\\bar{y} = 30{,}0/5 = 6{,}0\\) mm. Passo 2: \\(S_{xx} = 4 + 1 + 0 + 1 + 4 = 10\\); \\[S_{xy} = (-2)(-3{,}9) + (-1)(-2{,}1) + 0 + (1)(1{,}8) + (2)(4{,}0) = 19{,}7\\]; \\(S_{yy} = 15{,}21 + 4{,}41 + 0{,}04 + 3{,}24 + 16{,}00 = 38{,}9\\). Passo 3: \\(b_{1} = 19{,}7/10 = 1{,}97\\) mm/N; \\(b_{0} = 6{,}0 - 1{,}97\\cdot3 = 0{,}09\\) mm. Passo 4: \\(r = 19{,}7/\\sqrt{389} \\approx0{,}9988\\); \\(R^{2} \\approx0{,}998\\). Passo 5: \\(\\mathrm{SQ}_{E} = 38{,}9 - 1{,}97\\cdot19{,}7 = 0{,}091\\); \\(s = \\sqrt{0{,}091/3} \\approx0{,}174\\) mm; \\(\\mathrm{ep}(b_{1}) = 0{,}174/\\sqrt{10} \\approx0{,}055\\); \\(T_{0} \\approx35{,}8 \\gg t_{0{,}025; 3} = 3{,}182\\): relação linear clara. Passo 6: \\(k = 1/b_{1} \\approx0{,}508\\,\\mathrm{N/mm} = 508\\,\\mathrm{N/m}\\)."
+     "q": "Numa mola, forças de 1, 2, 3, 4 e 5 N produziram alongamentos de 2,1; 3,9; 6,2; 7,8 e 10,0 mm. Ajuste a reta alongamento \\(\\times\\) força, calcule \\(r\\) e a constante elástica, e teste se a inclinação é significativa.",
+     "r": "Passo 1: \\(\\bar{x} = 3\\,\\mathrm{N}\\), \\(\\bar{y} = 30{,}0/5 = 6{,}0\\) mm. Passo 2: \\(S_{xx} = 4 + 1 + 0 + 1 + 4 = 10\\); \\[S_{xy} = (-2)(-3{,}9) + (-1)(-2{,}1) + 0 + (1)(1{,}8) + (2)(4{,}0) = 19{,}7;\\] \\(S_{yy} = 15{,}21 + 4{,}41 + 0{,}04 + 3{,}24 + 16{,}00 = 38{,}9\\). Passo 3: \\(b_{1} = 19{,}7/10 = 1{,}97\\) mm/N; \\(b_{0} = 6{,}0 - 1{,}97\\cdot3 = 0{,}09\\) mm. Passo 4: \\(r = 19{,}7/\\sqrt{389} \\approx0{,}9988\\); \\(R^{2} \\approx0{,}998\\). Passo 5: \\(\\mathrm{SQ}_{E} = 38{,}9 - 1{,}97\\cdot19{,}7 = 0{,}091\\); \\(s = \\sqrt{0{,}091/3} \\approx0{,}174\\) mm; \\(\\mathrm{ep}(b_{1}) = 0{,}174/\\sqrt{10} \\approx0{,}055\\); \\(T_{0} \\approx35{,}8 \\gg t_{0{,}025; 3} = 3{,}182\\): relação linear clara. Passo 6: \\(k = 1/b_{1} \\approx0{,}508\\,\\mathrm{N/mm} = 508\\,\\mathrm{N/m}\\)."
     },
     {
-     "q": "Contagens de uma amostra radioativa (fundo descontado) a cada hora: \\(t = 0\\), 1, 2, 3 h; \\(N = 1 000\\), 607, 368, 223. Estime a constante de decaimento e a meia-vida por regressão de \\(\\ln N\\) contra t.",
-     "r": "Passo 1: \\(y = \\ln N = 6{,}908\\); 6,409; 5,908; 5,407. Passo 2: \\(\\bar{t} = 1{,}5\\); \\(S_{tt} = 2{,}25 + 0{,}25 + 0{,}25 + 2{,}25 = 5\\). Passo 3: \\(\\bar{y} \\approx6{,}158\\); \\[S_{ty} = (-1{,}5)(0{,}750) + (-0{,}5)(0{,}251) + (0{,}5)(-0{,}250) + (1{,}5)(-0{,}751) \\approx-2{,}501\\]. Passo 4: \\(b_{1} = -2{,}501/5 \\approx-0{,}500\\,\\mathrm{h^{-1}}\\), logo \\(\\lambda \\approx0{,}500\\,\\mathrm{h^{-1}}\\). Passo 5: \\(t_{1/2} = \\ln 2/\\lambda \\approx0{,}693/0{,}500 \\approx1{,}39\\,\\mathrm{h}\\). O ajuste é quase perfeito (\\(r \\approx-1{,}000\\)) porque os dados foram arredondados de uma exponencial exata; com contagens reais, a flutuação de Poisson \\((\\pm\\sqrt{N})\\) apareceria nos resíduos."
+     "q": "Contagens de uma amostra radioativa (fundo descontado) a cada hora: \\(t = 0\\), 1, 2, 3 h; \\(N = 1 000\\), 607, 368, 223. Estime a constante de decaimento e a meia-vida por regressão de \\(\\ln N\\) contra \\(t\\).",
+     "r": "Passo 1: \\(y = \\ln N = 6{,}908\\); 6,409; 5,908; 5,407. Passo 2: \\(\\bar{t} = 1{,}5\\); \\(S_{tt} = 2{,}25 + 0{,}25 + 0{,}25 + 2{,}25 = 5\\). Passo 3: \\(\\bar{y} \\approx6{,}158\\); \\[S_{ty} = (-1{,}5)(0{,}750) + (-0{,}5)(0{,}251) + (0{,}5)(-0{,}250) + (1{,}5)(-0{,}751) \\approx-2{,}501.\\] Passo 4: \\(b_{1} = -2{,}501/5 \\approx-0{,}500\\,\\mathrm{h^{-1}}\\), logo \\(\\lambda \\approx0{,}500\\,\\mathrm{h^{-1}}\\). Passo 5: \\(t_{1/2} = \\ln 2/\\lambda \\approx0{,}693/0{,}500 \\approx1{,}39\\,\\mathrm{h}\\). O ajuste é quase perfeito (\\(r \\approx-1{,}000\\)) porque os dados foram arredondados de uma exponencial exata; com contagens reais, a flutuação de Poisson \\((\\pm\\sqrt{N})\\) apareceria nos resíduos."
     }
    ],
    "erros": [
     "Concluir causalidade a partir de correlação alta. A correlação pode vir de uma terceira variável ou de coincidência; causa exige experimento controlado ou mecanismo.",
     "Achar que \\(R^{2}\\) alto prova que o modelo linear está certo. Olhe o gráfico de resíduos: um padrão curvo denuncia não linearidade mesmo com \\(R^{2} = 0{,}98\\).",
-    "Extrapolar a reta para fora da faixa de x medida. A relação pode mudar (limite elástico da mola, saturação do sensor)."
+    "Extrapolar a reta para fora da faixa de \\(x\\) medida. A relação pode mudar (limite elástico da mola, saturação do sensor)."
    ],
    "exercicios": [
     {
@@ -2418,7 +2418,7 @@
      "com": "De \\(b_{0} = \\bar{y} - b_{1}\\bar{x}\\) segue \\(\\hat{y}(\\bar{x}) = \\bar{y}\\). A reta só passa pela origem se \\(b_{0} = 0\\) por acaso ou se o modelo for forçado a isso."
     },
     {
-     "q": "Dados num arco simétrico de parábola (\\(y = x^{2}\\) com x de \\(-3\\) a 3) têm correlação r próxima de:",
+     "q": "Dados num arco simétrico de parábola (\\(y = x^{2}\\) com \\(x\\) de \\(-3\\) a 3) têm correlação \\(r\\) próxima de:",
      "alts": [
       "1",
       "0",
@@ -2432,11 +2432,11 @@
     {
      "q": "Na regressão linear simples, a variância residual é estimada dividindo \\(\\mathrm{SQ}_{E}\\) por:",
      "alts": [
-      "n",
+      "\\(n\\)",
       "\\(n - 1\\)",
       "\\(n - 2\\)",
       "\\(S_{xx}\\)",
-      "n + 2"
+      "\\(n + 2\\)"
      ],
      "c": 2,
      "com": "Dois parâmetros \\((b_{0}, b_{1})\\) foram estimados, restam \\(n - 2\\) graus de liberdade."
@@ -2444,14 +2444,14 @@
     {
      "q": "Para estimar \\(\\lambda\\) num decaimento \\(N = N_{0}e^{-\\lambda t}\\) com regressão linear, o mais adequado é ajustar uma reta a:",
      "alts": [
-      "N contra t",
-      "N contra \\(\\ln t\\)",
+      "\\(N\\) contra \\(t\\)",
+      "\\(N\\) contra \\(\\ln t\\)",
       "\\(\\ln N\\) contra \\(\\ln t\\)",
-      "1/N contra t",
-      "\\(\\ln N\\) contra t, com inclinação \\(-\\lambda\\)"
+      "\\(1/N\\) contra \\(t\\)",
+      "\\(\\ln N\\) contra \\(t\\), com inclinação \\(-\\lambda\\)"
      ],
      "c": 4,
-     "com": "\\(\\ln N = \\ln N_{0} - \\lambda t\\) é linear em t. Log-log serve para leis de potência, não exponenciais."
+     "com": "\\(\\ln N = \\ln N_{0} - \\lambda t\\) é linear em \\(t\\). Log-log serve para leis de potência, não exponenciais."
     }
    ],
    "cards": [
@@ -2461,7 +2461,7 @@
     },
     {
      "f": "\\(R^{2}\\) na regressão simples",
-     "v": "\\(r^{2}\\), a fração da variância de y explicada pela reta"
+     "v": "\\(r^{2}\\), a fração da variância de \\(y\\) explicada pela reta"
     },
     {
      "f": "Graus de liberdade dos resíduos",
@@ -2469,7 +2469,7 @@
     },
     {
      "f": "Lei de potência \\(y = ax^{k}\\)",
-     "v": "Vira reta em log-log, com inclinação k"
+     "v": "Vira reta em log-log, com inclinação \\(k\\)"
     },
     {
      "f": "Quarteto de Anscombe",

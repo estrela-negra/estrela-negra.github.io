@@ -225,7 +225,7 @@
    ],
    "questoes": [
     {
-     "q": "Um sistema \\(3\\times 3\\) com posto da matriz de coeficientes igual a 2 e consistente tem:",
+     "q": "Um sistema \\(3\\times 3\\) com posto da matriz de coeficientes igual a 2 e possível (tem ao menos uma solução) tem:",
      "alts": [
       "solução única",
       "nenhuma solução",
@@ -284,7 +284,7 @@
     },
     {
      "f": "Quando \\(A\\mathbf{x}=\\mathbf{b}\\) tem solução única?",
-     "v": "Quando o posto de A é igual ao nº de incógnitas e o sistema é consistente."
+     "v": "Quando o posto de \\(A\\) é igual ao nº de incógnitas e o sistema é possível (tem solução)."
     },
     {
      "f": "Fórmula da inversa \\(2\\times 2\\)",
@@ -479,7 +479,7 @@
     },
     {
      "nivel": "médio",
-     "q": "Uma força \\(\\mathbf{F}=(10,0,5)\\,\\mathrm{N}\\) é aplicada no ponto de posição \\(\\mathbf{r}=(0{,}3;\\ 0{,}4;\\ 0)\\,\\mathrm{m}\\) em relação a um eixo na origem. Calcule o módulo do torque \\(\\boldsymbol{\\tau}=\\mathbf{r}\\times\\mathbf{F}\\).",
+     "q": "Uma força \\(\\mathbf{F}=(10,0,5)\\,\\mathrm{N}\\) é aplicada no ponto de posição \\(\\mathbf{r}=(0{,}3;\\ 0{,}4;\\ 0)\\,\\mathrm{m}\\) em relação à origem. Calcule o módulo do torque \\(\\boldsymbol{\\tau}=\\mathbf{r}\\times\\mathbf{F}\\).",
      "r": "\\(\\boldsymbol{\\tau}=(0{,}4\\cdot5-0\\cdot0,\\ 0\\cdot10-0{,}3\\cdot5,\\ 0{,}3\\cdot0-0{,}4\\cdot10)=(2;\\ -1{,}5;\\ -4)\\,\\mathrm{N\\,m}\\). Módulo: \\(\\sqrt{4+2{,}25+16}=\\sqrt{22{,}25}\\approx4{,}72\\,\\mathrm{N\\,m}\\).",
      "gab": {
       "t": "num",
@@ -1310,7 +1310,7 @@
      "d": "projeção de \\(b\\) na reta gerada por \\(a\\); \\(P^2=P\\)"
     },
     {
-     "f": "\\[u_k=v_k-\\sum_{j<k}\\frac{\\langle v_k,u_j\\rangle}{\\langle u_j,u_j\\rangle}\\,u_j\\]",
+     "f": "\\[u_k=v_k-\\sum_{j \\lt k}\\frac{\\langle v_k,u_j\\rangle}{\\langle u_j,u_j\\rangle}\\,u_j\\]",
      "d": "passo de Gram-Schmidt"
     },
     {
@@ -1333,7 +1333,7 @@
     }
    ],
    "erros": [
-    "Esquecer de normalizar no fim de Gram-Schmidt (ou normalizar no meio e depois usar a fórmula com \\(\\langle u_j,u_j\\rangle\\) no denominador como se não fosse 1). Escolha uma versão e seja consistente.",
+    "Esquecer de normalizar no fim de Gram-Schmidt (ou normalizar no meio e continuar dividindo pelo \\(\\langle u_j,u_j\\rangle\\) antigo: depois de normalizar, esse denominador vale 1). Escolha uma versão e seja consistente.",
     "Achar que mínimos quadrados exige modelo linear em \\(t\\). O que precisa ser linear são os parâmetros: \\(y=a+bt^2+c\\operatorname{sen}t\\) é linear em \\(a,b,c\\) e se resolve pelas equações normais.",
     "Usar a fórmula de projeção \\(p=A(A^{T}A)^{-1}A^{T}b\\) com colunas LD. \\(A^{T}A\\) só é invertível se as colunas de \\(A\\) forem LI."
    ],
@@ -1570,7 +1570,7 @@
      "h": "Propriedades e cálculo por eliminação",
      "p": [
       "O determinante é linear em cada linha (separadamente). Trocar duas linhas muda o sinal; multiplicar uma linha por \\(c\\) multiplica o det por \\(c\\); somar a uma linha um múltiplo de outra não altera nada. Matriz com duas linhas iguais ou uma linha nula tem det 0. Em matriz triangular, o det é o produto da diagonal. Essa última regra é a que torna a eliminação útil: depois de escalonar, sobra uma triangular, e o determinante sai de graça. As três operações elementares são, aliás, exatamente o que define o determinante: qualquer função das linhas que seja linear em cada linha, troque de sinal quando duas linhas trocam e valha 1 na identidade é o determinante.",
-      "Valem também \\(\\det(AB)=\\det A\\cdot\\det B\\), \\(\\det A^{T}=\\det A\\), \\(\\det A^{-1}=1/\\det A\\) e \\(\\det(cA)=c^n\\det A\\) (\\(n\\) é a ordem, pois \\(c\\) multiplica cada uma das \\(n\\) linhas). Observe que \\(\\det(A+B)\\neq\\det A+\\det B\\) em geral. O método eficiente é escalonar, controlando os sinais das trocas, e multiplicar a diagonal: cerca de \\(n^3\\) operações.",
+      "Valem também \\(\\det(AB)=\\det A\\cdot\\det B\\), \\(\\det A^{T}=\\det A\\), \\(\\det A^{-1}=1/\\det A\\) e \\(\\det(cA)=c^n\\det A\\) (\\(n\\) é a ordem, pois \\(c\\) multiplica cada uma das \\(n\\) linhas). Observe que \\(\\det(A+B)\\neq\\det A+\\det B\\) em geral. O método eficiente é escalonar, controlando os sinais das trocas, e multiplicar a diagonal: cerca de \\(2n^3/3\\) operações.",
       "A regra do produto tem leitura geométrica imediata: \\(AB\\) é “faça \\(B\\), depois \\(A\\)”; se \\(B\\) multiplica áreas por \\(\\det B\\) e \\(A\\) por \\(\\det A\\), a composição multiplica por \\(\\det A\\cdot\\det B\\). Dela saem as outras: como \\(AA^{-1}=I\\) e \\(\\det I=1\\), \\(\\det A^{-1}=1/\\det A\\); e matrizes semelhantes, \\(B=P^{-1}AP\\), têm o mesmo determinante, porque o \\(\\det P\\) e o \\(\\det P^{-1}\\) se cancelam. O determinante é uma propriedade da transformação, não da base escolhida.",
       "Exemplo: para \\(\\det\\begin{bmatrix}1&2&3\\\\2&5&7\\\\1&1&4\\end{bmatrix}\\), faça \\(L_2-2L_1=(0,1,1)\\), \\(L_3-L_1=(0,-1,1)\\) e \\(L_3+L_2=(0,0,2)\\). Nenhuma troca de linha foi feita, então \\(\\det=1\\cdot1\\cdot2=2\\). Por cofatores: \\(1(20-7)-2(8-7)+3(2-5)=13-2-9=2\\). A eliminação é bem mais curta a partir de \\(4\\times4\\): para \\(n=20\\), são cerca de 5 mil operações contra \\(20!\\approx2{,}4\\times10^{18}\\) termos na expansão completa."
      ]
@@ -1895,7 +1895,7 @@
     {
      "h": "Aplicações",
      "p": [
-      "Sequência de Fibonacci: \\(\\begin{bmatrix}F_{n+1}\\\\F_n\\end{bmatrix}=M^n\\begin{bmatrix}1\\\\0\\end{bmatrix}\\) com \\(M=\\begin{bmatrix}1&1\\\\1&0\\end{bmatrix}\\). Os autovalores são as raízes de \\(\\lambda^2-\\lambda-1=0\\), ou seja, \\(\\varphi=(1+\\sqrt5)/2\\approx1{,}618\\) e \\((1-\\sqrt5)/2\\), e dá a fórmula \\(F_n\\approx\\varphi^n/\\sqrt5\\). O crescimento é decidido pelo maior autovalor, e a razão \\(F_{n+1}/F_n\\) tende a \\(\\varphi\\). O mesmo raciocínio vale para qualquer recorrência linear: o modelo de Leslie para populações por faixa etária, por exemplo, usa uma matriz cujo maior autovalor dá a taxa de crescimento a longo prazo da população, e cujo autovetor dá a distribuição estável de idades.",
+      "Sequência de Fibonacci: \\(\\begin{bmatrix}F_{n+1}\\\\F_n\\end{bmatrix}=M^n\\begin{bmatrix}1\\\\0\\end{bmatrix}\\) com \\(M=\\begin{bmatrix}1&1\\\\1&0\\end{bmatrix}\\). Os autovalores são as raízes de \\(\\lambda^2-\\lambda-1=0\\), ou seja, \\(\\varphi=(1+\\sqrt5)/2\\approx1{,}618\\) e \\((1-\\sqrt5)/2\\), e isso dá a fórmula \\(F_n\\approx\\varphi^n/\\sqrt5\\). O crescimento é decidido pelo maior autovalor, e a razão \\(F_{n+1}/F_n\\) tende a \\(\\varphi\\). O mesmo raciocínio vale para qualquer recorrência linear: o modelo de Leslie para populações por faixa etária, por exemplo, usa uma matriz cujo maior autovalor dá a taxa de crescimento a longo prazo da população, e cujo autovetor dá a distribuição estável de idades.",
       "Em física, os modos normais de vibração de moléculas e estruturas são autovetores da matriz de rigidez, com frequências ligadas aos autovalores. Na mecânica quântica, observáveis são matrizes hermitianas, e os resultados de medida são seus autovalores: os níveis de energia do átomo de hidrogênio, \\(E_n=-13{,}6\\,\\mathrm{eV}/n^2\\), são autovalores do operador hamiltoniano. Em dados, a análise de componentes principais (PCA) diagonaliza a matriz de covariância e o PageRank do Google é o autovetor dominante de uma matriz de links. Em astronomia, os autovalores da matriz de covariância de milhares de espectros de galáxias mostram que poucos componentes explicam quase toda a variação, o que permite classificar galáxias com dois ou três números em vez de milhares de comprimentos de onda.",
       "Um exemplo de engenharia com números: duas populações (ou duas concentrações num reator) evoluem por \\(x_{k+1}=Ax_k\\) com \\(A=\\begin{bmatrix}0{,}9&0{,}2\\\\0{,}1&0{,}8\\end{bmatrix}\\). As colunas somam 1, então \\(\\lambda=1\\) é autovalor, e o traço dá o outro: \\(\\lambda_2=1{,}7-1=0{,}7\\). Depois de muitos passos, a parte com \\(0{,}7^k\\) some e o sistema chega ao autovetor de \\(\\lambda=1\\), \\((2,1)\\), normalizado: 2/3 num compartimento e 1/3 no outro, qualquer que seja o início.",
       "Na estabilidade de sistemas dinâmicos, as soluções de \\(x'=Ax\\) são combinações de \\(e^{\\lambda t}v\\), então o sinal da parte real dos autovalores decide: todos negativos, o equilíbrio é estável (as soluções decaem); algum positivo, instável. Para sistemas discretos \\(x_{k+1}=Ax_k\\), o critério é \\(|\\lambda|<1\\). É assim que se analisa a estabilidade de circuitos, populações e algoritmos iterativos sem resolver as equações em detalhe."
@@ -2181,7 +2181,7 @@
      "h": "Formas quadráticas e matrizes simétricas",
      "p": [
       "Uma forma quadrática em \\(n\\) variáveis é um polinômio homogêneo de grau 2, como \\(Q(x,y)=ax^2+2bxy+cy^2\\). Ela sempre se escreve como \\(Q(x)=x^{T}Ax\\) com \\(A\\) simétrica: aqui \\(A=\\begin{bmatrix}a&b\\\\b&c\\end{bmatrix}\\) (atenção: o coeficiente do termo cruzado se divide ao meio entre as duas posições fora da diagonal). Em três variáveis, \\(A\\) é \\(3\\times3\\) e simétrica do mesmo jeito.",
-      "Pelo teorema espectral, \\(A\\) simétrica tem autovalores reais e autovetores ortonormais: \\(A=Q\\Lambda Q^{T}\\), com \\(Q\\) ortogonal (uma rotação, ajustando o sinal de uma coluna se preciso). Mudando para as coordenadas \\(x'=Q^{T}x\\), a forma perde o termo cruzado: \\(Q=\\lambda_1x'^2+\\lambda_2y'^2\\). Os autovetores são os <b>eixos principais</b>, e é por isso que essa operação também se chama rotação de eixos.",
+      "Pelo teorema espectral, \\(A\\) simétrica tem autovalores reais e autovetores ortonormais: \\(A=Q\\Lambda Q^{T}\\), com \\(Q\\) ortogonal (uma rotação, ajustando o sinal de uma coluna se preciso). Mudando para as coordenadas \\(x'=Q^{T}x\\), a forma perde o termo cruzado: \\(Q(\\mathbf{x})=\\lambda_1x'^2+\\lambda_2y'^2\\). Os autovetores são os <b>eixos principais</b>, e é por isso que essa operação também se chama rotação de eixos.",
       "O passo que some com o termo cruzado é uma linha: com \\(x=Qx'\\), \\(x^{T}Ax=x'^{T}Q^{T}AQx'=x'^{T}\\Lambda x'\\), e \\(\\Lambda\\) diagonal só tem quadrados puros. Em \\(2\\times2\\) há ainda um atalho para o ângulo de rotação: \\(\\operatorname{tg}2\\theta=2b/(a-c)\\). Para \\(5x^2-4xy+8y^2\\), \\(\\operatorname{tg}2\\theta=-4/(-3)=4/3\\), \\(2\\theta\\approx53{,}1^\\circ\\) e \\(\\theta\\approx26{,}6^\\circ\\), o mesmo ângulo que sai do autovetor. A fórmula vem de exigir que o coeficiente de \\(x'y'\\) se anule depois da rotação \\(x=x'\\cos\\theta-y'\\operatorname{sen}\\theta\\), \\(y=x'\\operatorname{sen}\\theta+y'\\cos\\theta\\); fazer essa conta à mão uma vez convence de que os autovetores são o caminho mais curto.",
       "A forma (e a matriz) é <b>positiva definida</b> se \\(Q(x)>0\\) para todo \\(x\\neq0\\), o que equivale a todos os autovalores positivos, ou a todos os menores principais líderes positivos (critério de Sylvester; em \\(2\\times2\\), \\(a>0\\) e \\(ac-b^2>0\\)). Positiva definida é a versão matricial de “concavidade para cima”: num ponto crítico de \\(f(x,y)\\), a hessiana positiva definida garante mínimo local, e a energia cinética \\(\\tfrac12v^{T}Mv\\) é sempre positiva definida."
      ]
@@ -2232,7 +2232,7 @@
      "d": "forma quadrática com matriz simétrica"
     },
     {
-     "f": "\\[A=Q\\Lambda Q^{T}\\ \\Rightarrow\\ Q=\\lambda_1x'^2+\\lambda_2y'^2+\\lambda_3z'^2\\]",
+     "f": "\\[A=Q\\Lambda Q^{T}\\ \\Rightarrow\\ Q(\\mathbf{x})=\\lambda_1x'^2+\\lambda_2y'^2+\\lambda_3z'^2\\]",
      "d": "eixos principais: a forma sem termos cruzados"
     },
     {
@@ -2260,7 +2260,7 @@
    ],
    "erros": [
     "Montar a matriz da forma com o coeficiente cruzado inteiro fora da diagonal: em \\(5x^2-4xy+8y^2\\), as entradas são \\(-2\\), não \\(-4\\).",
-    "Achar que os valores singulares são os autovalores de \\(A\\). São as raízes dos autovalores de \\(A^{T}A\\); só coincidem (em módulo) quando \\(A\\) é simétrica.",
+    "Achar que os valores singulares são os autovalores de \\(A\\). São as raízes dos autovalores de \\(A^{T}A\\); a coincidência, em módulo, só é garantida em casos especiais, como quando \\(A\\) é simétrica.",
     "Classificar a quádrica pelos coeficientes da equação sem antes eliminar os termos cruzados: \\(x^2+y^2+z^2+4xy=1\\) parece elipsoide, mas a matriz tem autovalores \\(3\\), \\(-1\\) e \\(1\\), e é um hiperboloide de uma folha."
    ],
    "exercicios": [

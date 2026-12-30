@@ -1201,7 +1201,7 @@
     DISC.forEach(function (d) { var id = d.c + ":" + d.mi; if (!SQ.sel[id]) return; nd++; var q = nQ(d, so); pool += q; var e = etapaDe(d.m); porE[e] = (porE[e] || 0) + 1; });
     ETAPAS.forEach(function (e) { var sm = document.querySelector('[data-sqn="' + e + '"]'); if (sm) sm.textContent = porE[e] ? porE[e] + " marcada" + (porE[e] > 1 ? "s" : "") : ""; });
     var real = Math.min(n, pool);
-    r.innerHTML = '<p class="vk">Seu simulado</p><p class="vbig">' + real + '<small> questões</small></p><ul class="sq-rl"><li><span>Modo</span><b>' + (modo === "simulado" ? "Simulado de prova" : "Treino com correção") + "</b></li><li><span>Disciplinas</span><b>" + (nd ? nd + " marcada" + (nd > 1 ? "s" : "") : "nenhuma") + "</b></li><li><span>Banco disponível</span><b>" + pool + " questões</b></li><li><span>Tempo</span><b>uns " + real * 2 + " min</b></li></ul>"
+    r.innerHTML = '<p class="vk">Seu simulado</p><p class="vbig">' + real + '<small> questões</small></p><ul class="sq-rl"><li><span>Modo</span><b>' + (modo === "simulado" ? "Simulado de prova" : "Treino com correção") + "</b></li><li><span>Disciplinas</span><b>" + (nd ? nd + " marcada" + (nd > 1 ? "s" : "") : "nenhuma") + "</b></li><li><span>Banco disponível</span><b>" + pool.toLocaleString("pt-BR") + " questões</b></li><li><span>Tempo</span><b>uns " + real * 2 + " min</b></li></ul>"
       + (pool ? '<button class="vpill sq-go" data-comecar>Começar ' + ICV.seta + "</button>" + (pool < n ? '<small class="sq-av">Só há ' + pool + " questões nessas disciplinas; o simulado terá " + pool + ".</small>" : "") : '<p class="sq-av">' + (nd ? "Essas disciplinas ainda não têm questões dos conteúdos que você estudou. Desmarque “Só dos conteúdos que já estudei” ou marque outras." : "Marque ao menos uma disciplina no passo 2.") + "</p>");
   }
   function montaExame() {
@@ -2844,7 +2844,7 @@
   var GSVG = '<svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg>';
   function acesso() {
     trilha([["Início", R], ["Entrar e planos"]]);
-    var na = DISC_TODAS.filter(function (d) { return ASTRO_LIVRE || d.c !== "observacao"; }).length, nl = ORD.reduce(function (s, c) { return s + (c === "observacao" && !ASTRO_LIVRE ? 0 : C[c].aulas.length); }, 0), nex = 1386, nAst = C.observacao ? C.observacao.aulas.length : 0;
+    var na = DISC_TODAS.filter(function (d) { return ASTRO_LIVRE || d.c !== "observacao"; }).length, nl = ORD.reduce(function (s, c) { return s + (c === "observacao" && !ASTRO_LIVRE ? 0 : C[c].aulas.length); }, 0), nex = 3972, nAst = C.observacao ? C.observacao.aulas.length : 0;
     var ok = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var li = function (L) { return "<ul>" + L.map(function (t) { return "<li>" + ok + "<span>" + t + "</span></li>"; }).join("") + "</ul>"; };
     var cta = eu ? '<a class="vpill ac-go" href="' + R + '">Ir para a plataforma ' + ICV.seta + "</a>" : '<button class="bt bt-g ac-g" data-entrar>' + GSVG + "Entrar com Google</button>";
