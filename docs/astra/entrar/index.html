@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Entrar · Astra Academy</title>
-<meta name="description" content="Entre na Astra Academy com a sua conta Google."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#04161B">
+<meta name="description" content="Entre ou crie sua conta na Astra Academy, com o Google ou com e-mail e senha."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#04161B">
 <link rel="icon" type="image/svg+xml" href="../marca/astra_icone.svg"><link rel="apple-touch-icon" href="../marca/app-180.png"><link rel="manifest" href="../manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -19,6 +19,11 @@ h1{margin:0;font-weight:500;font-size:clamp(38px,3.6vw,54px);line-height:1.04;le
 .bt:hover{background:#E6DEFF}.bt:active{transform:scale(.985)}.bt[disabled]{opacity:.65;cursor:progress}
 .bt svg{width:20px;height:20px;flex:none}.bt img{width:30px;height:30px;border-radius:50%;margin-left:-8px}
 .outra{display:block;margin:14px auto 0;padding:10px;border:0;background:none;color:#D3E1E2;font:inherit;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35)}.outra:hover{color:#fff}
+.bt.lin{margin-top:12px;background:rgba(4,18,23,.35);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}.bt.lin:hover{background:rgba(255,255,255,.14)}
+.fm{display:grid;gap:12px}.fm label{display:grid;gap:6px;font-size:14px;color:#D3E1E2}
+.fm input{width:100%;min-height:54px;padding:0 18px;border:1px solid transparent;border-radius:14px;background:#fff;color:#14121A;font:400 16px/1.3 "Space Grotesk",system-ui,sans-serif}.fm input:focus{outline:3px solid #B9A2FF;outline-offset:2px}.fm input[aria-invalid=true]{border-color:#E4572E;box-shadow:0 0 0 2px #E4572E}
+.fm .bt{margin-top:6px}.fm-l{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 20px}.fm-l .outra{margin:0;padding:8px 0}
+.priv{margin:14px 0 0;font-size:13.5px;color:#B9CBCD}.msg.bom{color:#BDF0CF}
 .msg{margin:16px 0 0;font-size:15px;color:#FFC9BC;min-height:1.5em}
 .pe{display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:15px;color:#D3E1E2}.pe p{margin:0}
 a{color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}a:hover{text-decoration-color:#fff}
@@ -38,15 +43,22 @@ a{color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4
 <a class="logo" href="../../plataforma/" aria-label="Astra Academy, conhecer a plataforma"><svg class="astra-logo astra-horizontal" role="img" aria-label="Astra Academy" xmlns="http://www.w3.org/2000/svg" viewBox="133 115 336 92"><path transform="matrix(1,0,0,-1,172.1941,126.96692)" d="M0 0C0-4.129-3.347-7.476-7.476-7.476-11.605-7.476-14.953-4.129-14.953 0-14.953 4.129-11.605 7.476-7.476 7.476-3.347 7.476 0 4.129 0 0" fill="currentColor"/><path transform="matrix(1,0,0,-1,216.8058,200.23831)" d="M0 0C.981-.987 1.802-1.775 2.94-2.558 2.413-1.657 1.754-1.047 1.086-.335L-1.087 1.985-3.289 4.279-4.072 5.088-5.264 6.397-6.969 8.257-9.98 11.605-15.833 18.163-18.432 21.255C-19.356 22.355-20.197 23.479-20.869 24.752-22.518 27.878-22.131 30.528-20.746 33.675-20.22 34.872-19.475 35.966-18.706 37.038L-16.822 39.664C-12.769 45.31-8.43 52.8-7.584 59.717L-7.47 61.45C-7.266 64.558-8.396 68.177-11.199 69.687-12.378 70.322-13.563 70.755-14.893 70.766L-18.015 70.791C-24.224 70.181-31.328 66.634-36.593 63.245-39.717 61.233-42.593 59.012-45.459 56.673L-47.653 54.621C-48.146 54.16-48.702 53.837-49.064 53.138L-47.474 54.458-46.029 55.517-42.963 57.861-39.981 59.905C-37.899 61.331-35.782 62.48-33.519 63.624-30.324 65.239-27.045 66.481-23.579 67.418L-21.369 67.864C-19.21 68.3-17.075 68.334-14.954 67.829-13.272 67.428-12.026 66.463-11.412 64.828-11.285 64.489-10.96 64.037-10.924 63.622-10.77 61.851-10.855 60.162-11.292 58.406-12.074 55.259-13.284 52.248-15.127 49.587L-17.415 46.287C-19.083 43.879-21.265 41.888-23.514 40.007-25.187 38.609-26.92 37.606-29.018 37.022-30.161 36.704-31.27 36.39-32.466 36.518-34.084 36.69-35.666 37.033-36.875 38.246L-48.791 50.204-50.074 51.591-50.679 52.178-62.34 63.866-65.102 66.667-66.372 67.95-77.574 79.161-79.432 80.748-79.504 80.511-74.945 75.594-73.304 73.937-71.188 71.684-69.37 69.673-66.246 66.205-64.977 64.809-59.042 58.082-57.012 55.471-55.683 53.355C-54.51 51.486-54.27 49.23-54.925 47.069L-55.944 44.271C-56.708 42.664-57.747 41.308-58.797 39.857-61.391 36.271-63.79 32.68-65.703 28.682-66.801 26.387-67.728 24.136-68.372 21.689L-68.837 19.48-69.064 17.578C-69.161 16.764-69.13 16.021-69.069 15.191-68.763 10.993-66.462 7.974-62.186 7.489-57.849 6.996-54.117 8.055-50.113 9.632-45.12 11.599-39.292 15.07-35.08 18.389L-30.935 21.656-29.633 22.863-28.697 23.754C-28.652 23.797-28.581 23.961-28.629 23.945-28.677 23.93-28.9 23.875-28.94 23.844L-29.897 23.132-33.521 20.389C-39.091 16.172-46.766 12.263-53.607 10.625L-56.869 10.094-59.885 10.08C-61.058 10.074-62.257 10.474-63.252 11.021-64.161 11.519-64.681 12.317-65.083 13.201-65.262 13.593-65.542 14.072-65.603 14.526-66.302 19.689-63.496 25.801-60.47 30.032L-58.587 32.665C-56.279 35.495-53.671 38.001-50.545 39.92-49.18 40.758-47.615 41.165-46.07 41.525-44.002 42.007-41.173 41.414-39.668 39.918L-36.743 37.012-34.474 34.674-33.535 33.754-31.705 31.899-29.985 30.183-25.897 26.053-15.491 15.59Z" fill="currentColor"/><g transform="translate(174.67 -77.5)"><path transform="matrix(1,0,0,-1,98.4023,250.23712)" d="M0 0C0-3.12-1.067-5.62-3.199-7.497-5.333-9.376-8.085-10.314-11.459-10.314-14.006-10.314-15.948-9.774-17.285-8.691-18.622-7.609-19.29-6.207-19.29-4.489-19.29-2.77-18.654-1.433-17.38-.478-16.107 .477-14.357 .955-12.128 .955H0ZM-12.987 9.931C-16.553 9.931-19.72 9.374-22.489 8.26-25.259 7.146-27.424 5.491-28.983 3.294-30.544 1.098-31.323-1.623-31.323-4.87-31.323-8.118-30.544-10.872-28.983-13.131-27.424-15.392-25.307-17.111-22.633-18.288-19.959-19.465-16.935-20.055-13.56-20.055-10.251-20.055-7.64-19.577-5.73-18.622-3.82-17.667-2.42-16.569-1.528-15.327-.637-14.086-.064-13.083 .191-12.32H2.006V-12.415C2.006-14.325 2.77-15.853 4.298-16.999 4.672-17.28 5.073-17.524 5.497-17.736 9.464-17.151 13.691-16.611 18.145-16.121V-8.786H14.325C12.542-8.786 11.651-7.831 11.651-5.921V11.746C11.651 17.667 9.836 22.186 6.208 25.307 2.578 28.425-2.356 29.986-8.594 29.986-12.669 29.986-16.124 29.365-18.956 28.124-21.789 26.882-24.05 25.259-25.736 23.253-27.424 21.248-28.649 19.035-29.413 16.617L-18.335 12.892C-17.89 15.055-16.935 16.822-15.47 18.192-14.006 19.561-11.779 20.245-8.785 20.245-5.73 20.245-3.502 19.529-2.101 18.097-.701 16.664 0 14.833 0 12.605V9.931Z" fill="currentColor"/><path transform="matrix(1,0,0,-1,148.1557,259.2619)" d="M0 0C-1.337-.988-3.406-1.48-6.207-1.48-8.055-1.48-9.757-1.21-11.317-.669-12.877-.128-14.181 .779-15.232 2.053-16.282 3.326-17.031 5.077-17.476 7.306L-28.554 4.441C-27.808-.039-25.78-3.577-22.494-6.191-12.21-5.276-.951-4.611 10.97-4.248 12.747-1.874 13.656 1.046 13.656 4.536 13.656 7.846 12.811 10.472 11.126 12.415 9.438 14.356 7.146 15.853 4.25 16.903 1.352 17.954-1.879 18.797-5.444 19.434L-8.118 19.911C-10.283 20.293-12.001 20.85-13.274 21.583-14.549 22.314-15.184 23.445-15.184 24.973-15.184 26.372-14.58 27.471-13.369 28.268-12.161 29.063-10.409 29.461-8.118 29.461-5.825 29.461-3.9 28.951-2.339 27.933-.78 26.914 .254 25.195 .764 22.776L11.937 26.214C10.854 30.034 8.562 33.121 5.061 35.477 1.559 37.832-2.833 39.011-8.118 39.011-13.72 39.011-18.24 37.753-21.678 35.239-25.115 32.723-26.835 29.11-26.835 24.4-26.835 21.28-26.008 18.733-24.352 16.76-22.697 14.786-20.501 13.242-17.763 12.128-15.026 11.013-12.001 10.138-8.691 9.502L-6.017 9.025C-3.216 8.514-1.179 7.862 .096 7.067 1.368 6.27 2.006 5.14 2.006 3.677 2.006 2.211 1.337 .986 0 0" fill="currentColor"/><path transform="matrix(1,0,0,-1,176.3262,258.25923)" d="M0 0C0-1.863 .33-3.504 .97-4.937 1.967-4.933 2.967-4.93 3.97-4.93 10.761-4.93 17.412-5.027 23.874-5.212V-.764H14.706C12.924-.764 12.033 .191 12.033 2.101V26.739H25.021V36.671H12.033V51.378H0V36.671H-11.842V26.739H0Z" fill="currentColor"/><path transform="matrix(1,0,0,-1,221.5914,264.4425)" d="M0 0V22.418C0 25.792 .986 28.291 2.961 29.914 4.934 31.538 7.449 32.35 10.505 32.35H16.426V43.045H10.696C8.531 43.045 6.637 42.599 5.014 41.708 3.39 40.816 2.228 39.416 1.528 37.507H-.19V42.855H-12.032V.636C-7.925 .459-3.909 .247 0 0" fill="currentColor"/><path transform="matrix(1,0,0,-1,271.8231,250.23712)" d="M0 0C0-3.12-1.066-5.62-3.199-7.497-5.332-9.376-8.086-10.314-11.459-10.314-14.007-10.314-15.948-9.774-17.285-8.691-18.622-7.609-19.29-6.207-19.29-4.489-19.29-2.77-18.654-1.433-17.38-.478-16.107 .477-14.357 .955-12.128 .955H0ZM-12.988 9.931C-16.553 9.931-19.719 9.374-22.489 8.26-25.259 7.146-27.424 5.491-28.983 3.294-30.544 1.098-31.323-1.623-31.323-4.87-31.323-8.118-30.544-10.872-28.983-13.131-28.134-14.362-27.103-15.418-25.923-16.328-18.933-17.131-12.539-18.059-6.853-19.092-6.458-18.949-6.078-18.796-5.73-18.622-3.82-17.667-2.42-16.569-1.527-15.327-.637-14.086-.064-13.083 .191-12.32H2.006V-12.415C2.006-14.325 2.77-15.853 4.298-16.999 5.825-18.145 7.767-18.718 10.123-18.718H18.145V-8.786H14.325C12.542-8.786 11.651-7.831 11.651-5.921V11.746C11.651 17.667 9.836 22.186 6.208 25.307 2.578 28.425-2.356 29.986-8.594 29.986-12.67 29.986-16.124 29.365-18.956 28.124-21.79 26.882-24.05 25.259-25.736 23.253-27.424 21.248-28.649 19.035-29.412 16.617L-18.335 12.892C-17.89 15.055-16.936 16.822-15.47 18.192-14.007 19.561-11.779 20.245-8.785 20.245-5.73 20.245-3.502 19.529-2.1 18.097-.701 16.664 0 14.833 0 12.605V9.931Z" fill="currentColor"/></g></svg></a>
 <div class="cx"><h1 id="tit">A tripulação está à sua espera.</h1><p class="sub" id="sub">Entre com a sua conta Google.</p>
 <button class="bt" id="ir" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg><span>Entrar com Google</span></button>
+<button class="bt lin" id="mail" type="button">Usar e-mail e senha</button>
 <button class="outra" id="outra" type="button" hidden>Usar outra conta</button>
-<p class="msg" id="msg" role="status" aria-live="polite"></p></div>
-<div class="pe"><p>Ainda não é aluno? <a href="../../plataforma/#planos">Veja os planos</a></p>
+<form class="fm" id="fm" novalidate hidden>
+<label id="l-nome">Nome<input id="nome" name="name" autocomplete="name" maxlength="60"></label>
+<label>E-mail<input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></label>
+<label id="l-senha">Senha<input id="senha" name="password" type="password" autocomplete="current-password"></label>
+<button class="bt" id="vai" type="submit">Entrar</button>
+<div class="fm-l"><button class="outra" id="volta" type="button">Voltar</button><button class="outra" id="esq" type="button">Esqueci a senha</button></div></form>
+<p class="msg" id="msg" role="status" aria-live="polite"></p><p class="priv" id="priv" hidden>Usamos seu nome e e-mail só para a sua conta. <a href="../../privacidade/">Privacidade</a></p></div>
+<div class="pe"><p><span id="tp">Ainda não tem conta?</span> <a href="?criar=1" id="troca">Criar conta</a></p>
 <button class="pausa" type="button" id="pausa" aria-label="Pausar a animação de fundo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg></button></div>
 </main>
 <script src="../../assets/firebase-config.js"></script>
 <script>
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, ir = $("ir"), G = ir.innerHTML, auth, eu = null, vai = false;
+  var $ = function (i) { return document.getElementById(i); }, ir = $("ir"), G = ir.innerHTML, auth, eu = null, vai = false, criar = /[?&]criar=1/.test(location.search), form = false;
   // fundo: a nave, sem som; versão em pé no celular; parada para quem prefere menos movimento ou economiza dados
   var v = document.querySelector("video"), pe = matchMedia("(max-width:760px),(max-aspect-ratio:1/1)"), calmo = matchMedia("(prefers-reduced-motion:reduce)").matches || (navigator.connection && navigator.connection.saveData);
   function bt() { $("pausa").innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (v.paused ? "M4 2l10 6-10 6z" : "M3 2h3.5v12H3zM9.5 2H13v12H9.5z") + '"/></svg>'; $("pausa").setAttribute("aria-label", v.paused ? "Continuar a animação de fundo" : "Pausar a animação de fundo"); }
@@ -61,9 +73,51 @@ a{color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4
     return raiz.href;
   }
   function segue() { ir.disabled = true; ir.textContent = "Abrindo a Astra…"; location.replace(destino()); }
+  // quatro telas: entrar ou criar conta, com os dois botões ou com o formulário de e-mail e senha
+  function telas() {
+    var u = eu; ir.hidden = form; $("mail").hidden = form || !!u; $("fm").hidden = !form; $("outra").hidden = !u; $("priv").hidden = !criar || !!u;
+    $("l-nome").hidden = !criar; $("esq").hidden = criar; $("senha").autocomplete = criar ? "new-password" : "current-password"; $("senha").placeholder = criar ? "Pelo menos 6 caracteres" : "";
+    $("vai").textContent = criar ? "Criar conta" : "Entrar"; $("mail").textContent = criar ? "Criar com e-mail e senha" : "Entrar com e-mail e senha";
+    $("tp").textContent = criar ? "Já tem conta?" : "Ainda não tem conta?"; $("troca").textContent = criar ? "Entrar" : "Criar conta";
+    document.title = (criar ? "Criar conta" : "Entrar") + " · Astra Academy";
+    if (u) return;
+    $("tit").textContent = criar ? "Embarque na Astra." : "A tripulação está à sua espera.";
+    $("sub").textContent = criar ? "Crie sua conta grátis. Leva menos de um minuto." : "Entre na sua conta para continuar.";
+    ir.innerHTML = G; if (criar) ir.querySelector("span").textContent = "Criar com Google";
+  }
+  function diz(t, bom) { $("msg").textContent = t; $("msg").classList.toggle("bom", !!bom); }
+  $("troca").onclick = function (e) { e.preventDefault(); criar = !criar; diz(""); limpa(); var q = new URLSearchParams(location.search); if (criar) q.set("criar", "1"); else q.delete("criar"); q = q.toString(); history.replaceState(null, "", location.pathname + (q ? "?" + q : "")); if (eu) { form = false; auth.signOut(); } else telas(); };
+  $("mail").onclick = function () { form = true; diz(""); telas(); $(criar ? "nome" : "email").focus(); };
+  $("volta").onclick = function () { form = false; diz(""); limpa(); telas(); };
+  function limpa() { ["nome", "email", "senha"].forEach(function (i) { $(i).removeAttribute("aria-invalid"); }); }
+  function falha(i, t) { $(i).setAttribute("aria-invalid", "true"); $(i).focus(); diz(t); return false; }
+  function emailOk() { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("email").value.trim()) || falha("email", "Confira o e-mail."); }
+  function erroMail(c) {
+    if (c === "auth/email-already-in-use") return falha("email", "Esse e-mail já tem conta. Toque em Entrar, aqui embaixo.");
+    if (c === "auth/invalid-email") return falha("email", "Confira o e-mail.");
+    if (c === "auth/weak-password") return falha("senha", "A senha precisa de pelo menos 6 caracteres.");
+    if (c === "auth/wrong-password" || c === "auth/user-not-found" || c === "auth/invalid-credential" || c === "auth/invalid-login-credentials" || c === "auth/internal-error") return falha("senha", "E-mail ou senha não conferem. Se você criou a conta com o Google, volte e entre com ele.");
+    diz(c === "auth/too-many-requests" ? "Muitas tentativas seguidas. Espere alguns minutos e tente de novo." : c === "auth/network-request-failed" ? "Parece que a internet caiu. Confira a conexão e tente de novo." : "Não deu certo agora. Tente de novo em alguns instantes.");
+  }
+  $("fm").onsubmit = function (e) {
+    e.preventDefault(); limpa(); if (!auth) return diz("Só um instante, ainda estamos conectando.");
+    var n = $("nome").value.trim().replace(/\s+/g, " "), em = $("email").value.trim(), s = $("senha").value, b = $("vai"), rot = b.textContent;
+    if (criar && n.length < 2) return falha("nome", "Diga como podemos chamar você.");
+    if (!emailOk()) return; if (criar && s.length < 6) return falha("senha", "A senha precisa de pelo menos 6 caracteres."); if (!s) return falha("senha", "Digite a senha.");
+    b.disabled = true; b.textContent = criar ? "Criando a conta…" : "Entrando…"; diz(""); vai = true;
+    (criar ? auth.createUserWithEmailAndPassword(em, s).then(function (r) {
+      // a conta já existe aqui: se o nome ou o e-mail de confirmação falharem, a pessoa entra do mesmo jeito
+      return r.user.updateProfile({ displayName: n }).catch(function () {}).then(function () { return r.user.sendEmailVerification(); }).catch(function () {});
+    }) : auth.signInWithEmailAndPassword(em, s)).then(segue).catch(function (x) { vai = false; b.disabled = false; b.textContent = rot; erroMail(x.code || ""); });
+  };
+  $("esq").onclick = function () {
+    limpa(); if (!auth || !emailOk()) return; var ok = function () { diz("Se esse e-mail tiver conta, você vai receber um link para criar outra senha. Confira também o spam.", true); };
+    auth.sendPasswordResetEmail($("email").value.trim()).then(ok).catch(function (x) { if (x.code === "auth/user-not-found") ok(); else erroMail(x.code || ""); });
+  };
   function pinta(u) {
     if (vai) return; eu = u; ir.disabled = false; $("outra").hidden = !u;
-    if (!u) { $("tit").textContent = "A tripulação está à sua espera."; $("sub").textContent = "Entre com a sua conta Google."; ir.innerHTML = G; return; }
+    if (u) form = false;
+    telas(); if (!u) return;
     var n = (u.displayName || "").trim().split(/\s+/)[0]; $("tit").textContent = n ? "Que bom ver você, " + n + "." : "Que bom ver você.";
     $("sub").textContent = "Sua conta já está conectada" + (u.email ? " (" + u.email + ")" : "") + ".";
     ir.innerHTML = ""; if (u.photoURL) { var i = new Image(); i.alt = ""; i.referrerPolicy = "no-referrer"; i.onerror = function () { i.remove(); }; i.src = u.photoURL; ir.appendChild(i); }
@@ -73,21 +127,21 @@ a{color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4
     if (!auth) { $("msg").textContent = "Só um instante, ainda estamos conectando."; return; }
     if (eu && !outra) { vai = true; return segue(); }
     var g = new firebase.auth.GoogleAuthProvider(); if (outra && g.setCustomParameters) g.setCustomParameters({ prompt: "select_account" });
-    $("msg").textContent = ""; vai = true;
+    diz(""); vai = true;
     auth.signInWithPopup(g).then(segue).catch(function (e) {
       vai = false; var c = e.code || "";
       if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return;
-      $("msg").textContent = c === "auth/popup-blocked" ? "O navegador bloqueou a janela do Google. Libere os pop-ups e tente de novo."
+      $("msg").textContent = c === "auth/popup-blocked" ? "O navegador bloqueou a janela do Google. Libere os pop-ups ou use e-mail e senha."
         : c === "auth/network-request-failed" ? "Parece que a internet caiu. Confira a conexão e tente de novo."
-        : c === "auth/operation-not-supported-in-this-environment" || c === "auth/web-storage-unsupported" ? "Este navegador não permite entrar com o Google. Abra a página no Chrome ou no Safari."
+        : c === "auth/operation-not-supported-in-this-environment" || c === "auth/web-storage-unsupported" ? "Este navegador não permite entrar com o Google. Use e-mail e senha, ou abra a página no Chrome ou no Safari."
         : "Não deu para entrar agora. Tente de novo em alguns instantes.";
     });
   }
-  ir.onclick = function () { entra(false); }; $("outra").onclick = function () { entra(true); };
+  ir.onclick = function () { entra(false); }; $("outra").onclick = function () { entra(true); }; telas();
   function carrega(u) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   var B = "https://www.gstatic.com/firebasejs/10.12.2/firebase-";
   (window.PT_DEMO && window.firebase ? Promise.resolve() : carrega(B + "app-compat.js").then(function () { return carrega(B + "auth-compat.js"); }))
-    .then(function () { firebase.initializeApp(window.EN_FIREBASE); auth = firebase.auth(); $("msg").textContent = ""; auth.onAuthStateChanged(pinta); })
+    .then(function () { firebase.initializeApp(window.EN_FIREBASE); auth = firebase.auth(); auth.languageCode = "pt-BR"; $("msg").textContent = ""; auth.onAuthStateChanged(pinta); })
     .catch(function () { $("msg").textContent = "Não foi possível conectar. Confira a internet e recarregue a página."; });
 })();
 </script></body></html>

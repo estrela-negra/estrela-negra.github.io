@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Entrar · Astra Academy</title>
-<meta name="description" content="Entre na Astra Academy com a sua conta Google."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#04161B">
+<meta name="description" content="Entre ou crie sua conta na Astra Academy, com o Google ou com e-mail e senha."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#04161B">
 <link rel="icon" type="image/svg+xml" href="../marca/astra_icone.svg"><link rel="apple-touch-icon" href="../marca/app-180.png"><link rel="manifest" href="../manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -19,6 +19,11 @@ h1{margin:0;font-weight:500;font-size:clamp(38px,3.6vw,54px);line-height:1.04;le
 .bt:hover{background:#E6DEFF}.bt:active{transform:scale(.985)}.bt[disabled]{opacity:.65;cursor:progress}
 .bt svg{width:20px;height:20px;flex:none}.bt img{width:30px;height:30px;border-radius:50%;margin-left:-8px}
 .outra{display:block;margin:14px auto 0;padding:10px;border:0;background:none;color:#D3E1E2;font:inherit;font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35)}.outra:hover{color:#fff}
+.bt.lin{margin-top:12px;background:rgba(4,18,23,.35);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}.bt.lin:hover{background:rgba(255,255,255,.14)}
+.fm{display:grid;gap:12px}.fm label{display:grid;gap:6px;font-size:14px;color:#D3E1E2}
+.fm input{width:100%;min-height:54px;padding:0 18px;border:1px solid transparent;border-radius:14px;background:#fff;color:#14121A;font:400 16px/1.3 "Space Grotesk",system-ui,sans-serif}.fm input:focus{outline:3px solid #B9A2FF;outline-offset:2px}.fm input[aria-invalid=true]{border-color:#E4572E;box-shadow:0 0 0 2px #E4572E}
+.fm .bt{margin-top:6px}.fm-l{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 20px}.fm-l .outra{margin:0;padding:8px 0}
+.priv{margin:14px 0 0;font-size:13.5px;color:#B9CBCD}.msg.bom{color:#BDF0CF}
 .msg{margin:16px 0 0;font-size:15px;color:#FFC9BC;min-height:1.5em}
 .pe{display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:15px;color:#D3E1E2}.pe p{margin:0}
 a{color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}a:hover{text-decoration-color:#fff}
@@ -38,15 +43,22 @@ a{color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4
 <a class="logo" href="../../plataforma/" aria-label="Astra Academy, conhecer a plataforma">{{LOGO}}</a>
 <div class="cx"><h1 id="tit">A tripulação está à sua espera.</h1><p class="sub" id="sub">Entre com a sua conta Google.</p>
 <button class="bt" id="ir" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg><span>Entrar com Google</span></button>
+<button class="bt lin" id="mail" type="button">Usar e-mail e senha</button>
 <button class="outra" id="outra" type="button" hidden>Usar outra conta</button>
-<p class="msg" id="msg" role="status" aria-live="polite"></p></div>
-<div class="pe"><p>Ainda não é aluno? <a href="../../plataforma/#planos">Veja os planos</a></p>
+<form class="fm" id="fm" novalidate hidden>
+<label id="l-nome">Nome<input id="nome" name="name" autocomplete="name" maxlength="60"></label>
+<label>E-mail<input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></label>
+<label id="l-senha">Senha<input id="senha" name="password" type="password" autocomplete="current-password"></label>
+<button class="bt" id="vai" type="submit">Entrar</button>
+<div class="fm-l"><button class="outra" id="volta" type="button">Voltar</button><button class="outra" id="esq" type="button">Esqueci a senha</button></div></form>
+<p class="msg" id="msg" role="status" aria-live="polite"></p><p class="priv" id="priv" hidden>Usamos seu nome e e-mail só para a sua conta. <a href="../../privacidade/">Privacidade</a></p></div>
+<div class="pe"><p><span id="tp">Ainda não tem conta?</span> <a href="?criar=1" id="troca">Criar conta</a></p>
 <button class="pausa" type="button" id="pausa" aria-label="Pausar a animação de fundo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg></button></div>
 </main>
 <script src="../../assets/firebase-config.js"></script>
 <script>
 (function () {
-  var $ = function (i) { return document.getElementById(i); }, ir = $("ir"), G = ir.innerHTML, auth, eu = null, vai = false;
+  var $ = function (i) { return document.getElementById(i); }, ir = $("ir"), G = ir.innerHTML, auth, eu = null, vai = false, criar = /[?&]criar=1/.test(location.search), form = false;
   // fundo: a nave, sem som; versão em pé no celular; parada para quem prefere menos movimento ou economiza dados
   var v = document.querySelector("video"), pe = matchMedia("(max-width:760px),(max-aspect-ratio:1/1)"), calmo = matchMedia("(prefers-reduced-motion:reduce)").matches || (navigator.connection && navigator.connection.saveData);
   function bt() { $("pausa").innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + (v.paused ? "M4 2l10 6-10 6z" : "M3 2h3.5v12H3zM9.5 2H13v12H9.5z") + '"/></svg>'; $("pausa").setAttribute("aria-label", v.paused ? "Continuar a animação de fundo" : "Pausar a animação de fundo"); }
@@ -61,9 +73,51 @@ a{color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4
     return raiz.href;
   }
   function segue() { ir.disabled = true; ir.textContent = "Abrindo a Astra…"; location.replace(destino()); }
+  // quatro telas: entrar ou criar conta, com os dois botões ou com o formulário de e-mail e senha
+  function telas() {
+    var u = eu; ir.hidden = form; $("mail").hidden = form || !!u; $("fm").hidden = !form; $("outra").hidden = !u; $("priv").hidden = !criar || !!u;
+    $("l-nome").hidden = !criar; $("esq").hidden = criar; $("senha").autocomplete = criar ? "new-password" : "current-password"; $("senha").placeholder = criar ? "Pelo menos 6 caracteres" : "";
+    $("vai").textContent = criar ? "Criar conta" : "Entrar"; $("mail").textContent = criar ? "Criar com e-mail e senha" : "Entrar com e-mail e senha";
+    $("tp").textContent = criar ? "Já tem conta?" : "Ainda não tem conta?"; $("troca").textContent = criar ? "Entrar" : "Criar conta";
+    document.title = (criar ? "Criar conta" : "Entrar") + " · Astra Academy";
+    if (u) return;
+    $("tit").textContent = criar ? "Embarque na Astra." : "A tripulação está à sua espera.";
+    $("sub").textContent = criar ? "Crie sua conta grátis. Leva menos de um minuto." : "Entre na sua conta para continuar.";
+    ir.innerHTML = G; if (criar) ir.querySelector("span").textContent = "Criar com Google";
+  }
+  function diz(t, bom) { $("msg").textContent = t; $("msg").classList.toggle("bom", !!bom); }
+  $("troca").onclick = function (e) { e.preventDefault(); criar = !criar; diz(""); limpa(); var q = new URLSearchParams(location.search); if (criar) q.set("criar", "1"); else q.delete("criar"); q = q.toString(); history.replaceState(null, "", location.pathname + (q ? "?" + q : "")); if (eu) { form = false; auth.signOut(); } else telas(); };
+  $("mail").onclick = function () { form = true; diz(""); telas(); $(criar ? "nome" : "email").focus(); };
+  $("volta").onclick = function () { form = false; diz(""); limpa(); telas(); };
+  function limpa() { ["nome", "email", "senha"].forEach(function (i) { $(i).removeAttribute("aria-invalid"); }); }
+  function falha(i, t) { $(i).setAttribute("aria-invalid", "true"); $(i).focus(); diz(t); return false; }
+  function emailOk() { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("email").value.trim()) || falha("email", "Confira o e-mail."); }
+  function erroMail(c) {
+    if (c === "auth/email-already-in-use") return falha("email", "Esse e-mail já tem conta. Toque em Entrar, aqui embaixo.");
+    if (c === "auth/invalid-email") return falha("email", "Confira o e-mail.");
+    if (c === "auth/weak-password") return falha("senha", "A senha precisa de pelo menos 6 caracteres.");
+    if (c === "auth/wrong-password" || c === "auth/user-not-found" || c === "auth/invalid-credential" || c === "auth/invalid-login-credentials" || c === "auth/internal-error") return falha("senha", "E-mail ou senha não conferem. Se você criou a conta com o Google, volte e entre com ele.");
+    diz(c === "auth/too-many-requests" ? "Muitas tentativas seguidas. Espere alguns minutos e tente de novo." : c === "auth/network-request-failed" ? "Parece que a internet caiu. Confira a conexão e tente de novo." : "Não deu certo agora. Tente de novo em alguns instantes.");
+  }
+  $("fm").onsubmit = function (e) {
+    e.preventDefault(); limpa(); if (!auth) return diz("Só um instante, ainda estamos conectando.");
+    var n = $("nome").value.trim().replace(/\s+/g, " "), em = $("email").value.trim(), s = $("senha").value, b = $("vai"), rot = b.textContent;
+    if (criar && n.length < 2) return falha("nome", "Diga como podemos chamar você.");
+    if (!emailOk()) return; if (criar && s.length < 6) return falha("senha", "A senha precisa de pelo menos 6 caracteres."); if (!s) return falha("senha", "Digite a senha.");
+    b.disabled = true; b.textContent = criar ? "Criando a conta…" : "Entrando…"; diz(""); vai = true;
+    (criar ? auth.createUserWithEmailAndPassword(em, s).then(function (r) {
+      // a conta já existe aqui: se o nome ou o e-mail de confirmação falharem, a pessoa entra do mesmo jeito
+      return r.user.updateProfile({ displayName: n }).catch(function () {}).then(function () { return r.user.sendEmailVerification(); }).catch(function () {});
+    }) : auth.signInWithEmailAndPassword(em, s)).then(segue).catch(function (x) { vai = false; b.disabled = false; b.textContent = rot; erroMail(x.code || ""); });
+  };
+  $("esq").onclick = function () {
+    limpa(); if (!auth || !emailOk()) return; var ok = function () { diz("Se esse e-mail tiver conta, você vai receber um link para criar outra senha. Confira também o spam.", true); };
+    auth.sendPasswordResetEmail($("email").value.trim()).then(ok).catch(function (x) { if (x.code === "auth/user-not-found") ok(); else erroMail(x.code || ""); });
+  };
   function pinta(u) {
     if (vai) return; eu = u; ir.disabled = false; $("outra").hidden = !u;
-    if (!u) { $("tit").textContent = "A tripulação está à sua espera."; $("sub").textContent = "Entre com a sua conta Google."; ir.innerHTML = G; return; }
+    if (u) form = false;
+    telas(); if (!u) return;
     var n = (u.displayName || "").trim().split(/\s+/)[0]; $("tit").textContent = n ? "Que bom ver você, " + n + "." : "Que bom ver você.";
     $("sub").textContent = "Sua conta já está conectada" + (u.email ? " (" + u.email + ")" : "") + ".";
     ir.innerHTML = ""; if (u.photoURL) { var i = new Image(); i.alt = ""; i.referrerPolicy = "no-referrer"; i.onerror = function () { i.remove(); }; i.src = u.photoURL; ir.appendChild(i); }
@@ -73,21 +127,21 @@ a{color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4
     if (!auth) { $("msg").textContent = "Só um instante, ainda estamos conectando."; return; }
     if (eu && !outra) { vai = true; return segue(); }
     var g = new firebase.auth.GoogleAuthProvider(); if (outra && g.setCustomParameters) g.setCustomParameters({ prompt: "select_account" });
-    $("msg").textContent = ""; vai = true;
+    diz(""); vai = true;
     auth.signInWithPopup(g).then(segue).catch(function (e) {
       vai = false; var c = e.code || "";
       if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return;
-      $("msg").textContent = c === "auth/popup-blocked" ? "O navegador bloqueou a janela do Google. Libere os pop-ups e tente de novo."
+      $("msg").textContent = c === "auth/popup-blocked" ? "O navegador bloqueou a janela do Google. Libere os pop-ups ou use e-mail e senha."
         : c === "auth/network-request-failed" ? "Parece que a internet caiu. Confira a conexão e tente de novo."
-        : c === "auth/operation-not-supported-in-this-environment" || c === "auth/web-storage-unsupported" ? "Este navegador não permite entrar com o Google. Abra a página no Chrome ou no Safari."
+        : c === "auth/operation-not-supported-in-this-environment" || c === "auth/web-storage-unsupported" ? "Este navegador não permite entrar com o Google. Use e-mail e senha, ou abra a página no Chrome ou no Safari."
         : "Não deu para entrar agora. Tente de novo em alguns instantes.";
     });
   }
-  ir.onclick = function () { entra(false); }; $("outra").onclick = function () { entra(true); };
+  ir.onclick = function () { entra(false); }; $("outra").onclick = function () { entra(true); }; telas();
   function carrega(u) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   var B = "https://www.gstatic.com/firebasejs/10.12.2/firebase-";
   (window.PT_DEMO && window.firebase ? Promise.resolve() : carrega(B + "app-compat.js").then(function () { return carrega(B + "auth-compat.js"); }))
-    .then(function () { firebase.initializeApp(window.EN_FIREBASE); auth = firebase.auth(); $("msg").textContent = ""; auth.onAuthStateChanged(pinta); })
+    .then(function () { firebase.initializeApp(window.EN_FIREBASE); auth = firebase.auth(); auth.languageCode = "pt-BR"; $("msg").textContent = ""; auth.onAuthStateChanged(pinta); })
     .catch(function () { $("msg").textContent = "Não foi possível conectar. Confira a internet e recarregue a página."; });
 })();
 </script></body></html>

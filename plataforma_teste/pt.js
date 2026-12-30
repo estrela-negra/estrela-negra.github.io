@@ -260,8 +260,8 @@
     }, function () { return false; });
   }
   function aguarda() {
-    main.innerHTML = '<div class="pt-login pt-espera"><div><span class="pt-login-logo">' + LOGO.v + '</span><span class="rot">Astra Academy · acesso por convite</span><h2>Seu pedido está <em>em análise</em></h2>'
-      + "<p>Recebemos seu pedido de acesso com a conta <b>" + esc(meuEmail()) + "</b>. Assim que a equipe liberar, é só voltar aqui: a plataforma abre sozinha.</p>"
+    main.innerHTML = '<div class="pt-login pt-espera"><div><span class="pt-login-logo">' + LOGO.v + '</span><span class="rot">Astra Academy</span><h2>Sua conta está <em>criada</em></h2>'
+      + "<p>Você entrou como <b>" + esc(meuEmail()) + "</b>. Nesta fase de testes, a equipe libera cada conta nova. Assim que a sua for liberada, é só voltar aqui e entrar.</p>"
       + '<div class="pt-esp-ac"><button class="bt" data-reconf>Já fui liberado, conferir de novo</button><button class="bt lin" data-sair>Entrar com outra conta</button></div>'
       + '<small>Dúvidas ou acesso para escolas: fale com a gente pelo Instagram @estrelanegra_p.</small><a class="pt-login-pl" href="' + R + 'acesso/#planos">Ver planos e valores →</a></div></div>';
   }
@@ -371,7 +371,7 @@
     var na = DISC.length, nl = ORD.reduce(function (s, c) { return s + C[c].aulas.length; }, 0);
     main.innerHTML = '<div class="pt-login"><div><span class="pt-login-logo">' + LOGO.v + '</span><span class="rot">Astra Academy · acesso por convite</span><h2>Entre para <em>estudar</em></h2>'
       + "<p>Física e matemática do básico ao fim da graduação, e" + (ASTRO_LIVRE ? " astronomia" : " um curso de astronomia à parte") + ", com texto, exemplo resolvido e exercício em cada conteúdo. Entre com a sua conta Google: o primeiro acesso passa pela liberação da equipe.</p>"
-      + '<button class="bt bt-g" data-entrar><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg>Entrar com Google</button>'
+      + '<button class="bt bt-g" data-entrar><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.1 6.6 3.6 9 3.6z"/></svg>Entrar com Google</button><a class="pt-login-pl" href="' + R + 'entrar/?criar=1">Criar conta ou entrar com e-mail →</a>'
       + '<small>Só usamos seu nome e foto para o ranking da turma. Dá para apagar tudo depois, em Conquistas.</small><a class="pt-login-pl" href="' + R + 'acesso/#planos">Ver planos e valores →</a></div>'
       + '<ul class="pt-login-n"><li><b>' + ORD.length + "</b>áreas</li><li><b>" + na + "</b>disciplinas</li><li><b>" + nl + '</b>conteúdos</li><li><b>8</b>medalhas</li></ul></div>';
   }

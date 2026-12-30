@@ -84,13 +84,13 @@ _AX_IC.update({"fam": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5
                 "prof": "M3 4h18v12H3zM12 16v4M8 20h8M7 8.5h7M7 12h4",
                 "pred": "M3 21h18M5 21V9l7-5 7 5v12M10 21v-5h4v5M9 11h.01M15 11h.01"})
 _AX_EMAIL = "estrelanegra.p@gmail.com"
-_AX_PLANOS = [("gratis", "Grátis"), ("estudante-anual", "Estudante · anual (R$ 279/ano)"), ("estudante-mensal", "Estudante · mensal (R$ 34,90/mês)"),
+_AX_PLANOS = [("estudante-anual", "Estudante · anual (R$ 279/ano)"), ("estudante-mensal", "Estudante · mensal (R$ 34,90/mês)"),
               ("escola-publica-anual", "Escola pública · anual (R$ 139/ano)"), ("escola-publica-mensal", "Escola pública · mensal (R$ 17,45/mês)"),
               ("astronomia-anual", "Astronomia e Astrofísica · anual (R$ 119/ano)"), ("astronomia-mensal", "Astronomia e Astrofísica · mensal (R$ 14,90/mês)"),
               ("escolas", "Escolas e cursinhos (a partir de 50 alunos)"), ("nao-sei", "Ainda não sei, quero ajuda")]
 
 def _ax_form(origem):
-    """Formulário de interesse da Astra. Envia por FormSubmit (AJAX) para o e-mail da Astra; se o serviço falhar, oferece o e-mail já preenchido.
+    """Formulário de orçamento da Astra (30/12: criar conta não passa mais por aqui, é em /astra/entrar/?criar=1). Abre o e-mail da pessoa com o pedido já escrito.
     Usado em /plataforma/ (#assinar) e no Contato (#astra). Lê ?plano= da URL e aceita cliques em [data-axplano] da página."""
     opt = "".join('<option value="%s">%s</option>' % (v, html.escape(t)) for v, t in _AX_PLANOS)
     perfis = "".join("<option>%s</option>" % t for t in ("Estudante", "Mãe, pai ou responsável", "Professor(a)", "Escola ou cursinho"))
@@ -104,7 +104,7 @@ def _ax_form(origem):
             '<label><span>Mensagem <small>(opcional)</small></span><textarea name="mensagem" rows="3" placeholder="Conte o que você precisa"></textarea></label>'
             '<input type="text" name="_honey" tabindex="-1" autocomplete="off" class="axf-h" aria-hidden="true">'
             '<input type="hidden" name="origem" value="%s">'
-            '<button type="submit" class="axf-bt">Enviar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+            '<button type="submit" class="axf-bt">Pedir orçamento <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
             '<p class="axf-msg" role="status" aria-live="polite"></p>'
             '<p class="axf-pv">Seus dados vão só para a equipe da Astra e servem apenas para responder ao seu pedido.</p></form>'
             % (perfis, opt, html.escape(origem))
@@ -125,6 +125,7 @@ _AX_FORM_CSS = """
 .axf-msg{margin:0;font-size:14px;line-height:1.5;min-height:0}.axf-msg:empty{display:none}.axf-msg.ok{color:#2F7A4B}.axf-msg.er{color:#B4441B}.axf-msg a{color:#5B3FD0;text-decoration:underline}
 .axf-pv{margin:0;font-size:12px;color:#8A8599;line-height:1.5}
 .axf.enviado>*:not(.axf-fim){display:none}.axf-fim{text-align:center;padding:24px 8px}.axf-fim b{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em;margin:14px 0 8px}.axf-fim p{margin:0;color:#5E596C;font-size:15px;line-height:1.55}
+.axf-fim .axf-nao{margin-top:14px;font-size:14px}.axf-nao strong{font-weight:500;color:#16141C;overflow-wrap:anywhere}.axf-ac{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px;margin-top:20px}.axf-ac .axf-bt{padding:0 28px;margin:0}.axf-v{border:0;background:none;padding:12px 4px;color:#5B3FD0;font:500 15px/1 "Space Grotesk",system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .axf-fim i{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#EDE9FA;color:#5B3FD0;font-style:normal;font-size:24px}
 @media(max-width:560px){.axf-g{grid-template-columns:1fr}}
 """
@@ -136,10 +137,14 @@ if(!ok){msg.className="axf-msg er";msg.textContent="Preencha nome e um e-mail v�
 if(f._honey&&f._honey.value)return;var d={};new FormData(f).forEach(function(v,k){if(k!=="_honey")d[k]=v});var nome=d.nome,pt=sel.options[sel.selectedIndex].text;
 var corpo={"Nome":d.nome,"E-mail":d.email,"WhatsApp":d.whatsapp||"-","Perfil":d.perfil,"Plano":pt,"Estuda":d.estuda||"-","Mensagem":d.mensagem||"-","Página":d.origem,_subject:"[Astra] "+pt+" · "+nome,_replyto:d.email,_template:"table",_captcha:"false"};
 var mt="mailto:__EMAIL__?subject="+encodeURIComponent("[Astra] "+pt+" · "+nome)+"&body="+encodeURIComponent(Object.keys(corpo).filter(function(k){return k[0]!=="_"}).map(function(k){return k+": "+corpo[k]}).join("\n"));
-bt.disabled=true;msg.className="axf-msg";msg.textContent="Enviando…";
-fetch("https://formsubmit.co/ajax/__EMAIL__",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(corpo)}).then(function(r){return r.json()}).then(function(j){
-if(j&&String(j.success)==="true"){f.classList.add("enviado");var fim=document.createElement("div");fim.className="axf-fim";fim.innerHTML="<i>✓</i><b>Recebemos, "+nome.split(" ")[0].replace(/[<>&]/g,"")+".</b><p>A gente responde no seu e-mail com o passo a passo do plano escolhido.</p>";f.appendChild(fim)}
-else throw 0}).catch(function(){bt.disabled=false;msg.className="axf-msg er";msg.innerHTML='Não conseguimos enviar agora. <a href="'+mt+'">Envie por e-mail</a> que os seus dados já vão preenchidos.'})})})})()"""
+var txt=decodeURIComponent(mt.split("&body=")[1]);
+// 30/12: o FormSubmit saiu do ar (domínio não existe mais) e não volta para cá: o pedido sai pelo e-mail da própria pessoa, já escrito
+var fim=f.querySelector(".axf-fim")||f.appendChild(document.createElement("div"));fim.className="axf-fim";
+fim.innerHTML='<i>✉</i><b>Falta só enviar.</b><p>Abrimos o seu e-mail com o pedido já escrito. Confira e toque em enviar.</p><p class="axf-nao">Não abriu? Copie o pedido e mande para <strong>__EMAIL__</strong>.</p><div class="axf-ac"><button type="button" class="axf-bt" data-axc>Copiar pedido</button><button type="button" class="axf-v" data-axv2>Voltar ao formulário</button></div>';
+f.classList.add("enviado");msg.textContent="";
+fim.querySelector("[data-axc]").onclick=function(){var b=this,ok=function(){b.textContent="Copiado"};if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){prompt("Copie o pedido:",txt)});else prompt("Copie o pedido:",txt)};
+fim.querySelector("[data-axv2]").onclick=function(){f.classList.remove("enviado");fim.remove()};
+location.href=mt})})})()"""
 
 def pagina_astra():
     os.makedirs(OUT + "plataforma", exist_ok=True)
@@ -148,6 +153,7 @@ def pagina_astra():
     seta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     li = lambda L: "<ul>" + "".join("<li>%s<span>%s</span></li>" % (ok, t) for t in L) + "</ul>"
     cta = lambda plano, rot, cls="as-pill", pf="": '<a class="%s" href="#assinar" data-axplano="%s"%s>%s %s</a>' % (cls, plano, ' data-axperfil="%s"' % pf if pf else "", rot, seta)
+    conta = lambda rot, cls="as-pill": '<a class="%s" href="../astra/entrar/?criar=1">%s %s</a>' % (cls, rot, seta)  # 30/12: criar conta direto, sem formulário
     vk = lambda t: '<p class="as-vk"><span>%s</span></p>' % t
     ic = lambda k: '<span class="as-ic">%s</span>' % _ax_ic(k)
     cena = lambda tom, per="", extra="", cls="": '<div class="as-cena as-palco-%s %s">%s%s</div>' % (tom, cls, '<img src="%s%s.webp" alt="" loading="lazy">' % (P, per) if per else "", extra)
@@ -163,7 +169,7 @@ def pagina_astra():
              + '<div class="as-w"><div class="as-hero-t"><span class="as-logo">%s</span>' % _ax_svg("astra_horizontal", True)
              + vk("A plataforma de matemática do Estrela Negra") + '<h1>Matemática explicada <em>até fazer sentido.</em></h1>'
              '<p class="as-sub">Escolha o seu ano e comece: aulas ilustradas, conta sem passagem pulada e exercícios corrigidos na hora, do 6º ano à faculdade. E, como uma puxa a outra, <b>a física também está aqui</b>, com o mesmo cuidado.</p>'
-             '<div class="as-cta">' + cta("gratis", "Começar grátis") + '<a class="as-pill as-aluno" href="../astra/entrar/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Sou aluno</a><a class="as-lk" href="#planos">Ver planos</a></div>'
+             '<div class="as-cta">' + conta("Criar conta grátis") + '<a class="as-pill as-aluno" href="../astra/entrar/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Sou aluno</a><a class="as-lk" href="#planos">Ver planos</a></div>'
              '<p class="as-garante">%s Grátis para começar, sem prazo: a 1ª aula de cada disciplina é aberta</p></div></div></section>' % ok)
     h.append('<div class="as-barra"><div class="as-w"><ul>%s</ul></div></div>' % "".join('<li><b>%s</b><span>%s</span></li>' % (v, t) for v, t in (
         (N["aulas"], "aulas ilustradas"), (_AX_FMT(N["ex"]), "exercícios corrigidos"), (_AX_FMT(N["q"]), "questões de simulado"), (_AX_FMT(IL), "ilustrações nas aulas"), (N["disc"], "disciplinas, do 6º ano à faculdade"))))
@@ -299,7 +305,7 @@ v.addEventListener("ended",function(){if(document.fullscreenElement&&document.ex
     h.append('<section class="as-bd as-claro" id="planos"><div class="as-w"><div class="as-pl"><div class="as-pl-cab">' + vk("Planos") + '<h2>Para estudar em casa <em>ou levar para a escola inteira.</em></h2>'
              '<div class="as-per" role="radiogroup" aria-label="Período de cobrança"><button type="button" role="radio" aria-checked="false" data-axp="m">Mensal</button><button type="button" role="radio" aria-checked="true" class="on" data-axp="a">Anual <small>−33%</small></button></div></div>'
              '<div class="as-planos">'
-             '<article class="as-p"><p class="as-pk">Grátis</p><p class="as-pv"><b>R$ 0</b></p><p class="as-ps">Para conhecer, sem prazo.</p>' + li(["A 1ª aula de cada disciplina", "Exercícios corrigidos nessas aulas", "Flashcards do dia"]) + cta("gratis", "Começar grátis", "as-pill lin") + '</article>'
+             '<article class="as-p"><p class="as-pk">Grátis</p><p class="as-pv"><b>R$ 0</b></p><p class="as-ps">Para conhecer, sem prazo.</p>' + li(["A 1ª aula de cada disciplina", "Exercícios corrigidos nessas aulas", "Flashcards do dia"]) + conta("Criar conta grátis", "as-pill lin") + '</article>'
              '<article class="as-p as-dest"><span class="as-tag">Para estudar em casa</span><p class="as-pk">Estudante</p><p class="as-pv" data-axv="34,90|23,25"><b>R$ <span>23,25</span></b><small>/mês</small></p><p class="as-ps" data-axs="cobrado por mês, cancele quando quiser|R$ 279 por ano, em até 12×">R$ 279 por ano, em até 12×</p>'
              + li(["Todas as %d aulas de matemática e física" % N["aulas"], "Slides, exercícios e simulados", "Laboratório, trilhas e plano de estudos", "Modo História, Arcade e todo o jogo", "Certificado por disciplina"]) + cta("estudante", "Assinar o Estudante") + '</article>'
              '<article class="as-p as-p-esc"><span class="as-tag as-tag-l">Para a turma toda</span><p class="as-pk">Escolas e cursinhos</p><p class="as-pv"><small class="as-de">a partir de</small><b>R$ 14,90</b><small>/aluno por mês</small></p><p class="as-ps">Contrato anual, a partir de 50 alunos.</p>'
@@ -315,13 +321,14 @@ v.addEventListener("ended",function(){if(document.fullscreenElement&&document.ex
            ("Como os pais acompanham?", "A tela Meu desempenho mostra o acerto por assunto e o que vale revisar, e o progresso fica salvo na conta do aluno. Dá para acompanhar junto, em qualquer aparelho."),
            ("Para quem é a Astra?", "Para quem está no 6º ano e quer firmar a base, para quem se prepara para o ENEM e para quem encontrou Cálculo ou Física no primeiro semestre da faculdade. Quem parou de estudar há anos e quer fazer as pazes com a matemática também é muito bem-vindo."),
            ("Como eu assino?", "Preencha o formulário acima com o plano que você quer. A gente responde no seu e-mail com o passo a passo e libera o acesso."),
+           ("Como crio a minha conta?", "Toque em Criar conta e entre com o Google ou com e-mail e senha. Não precisa preencher formulário. Nesta fase de testes, a equipe libera cada conta nova antes do primeiro acesso."),
            ("Preciso pagar para começar?", "Não. O plano Grátis não tem prazo e já dá acesso à 1ª aula de cada disciplina."),
            ("Tem videoaula?", "As aulas já estão completas em texto, slides, ilustrações e exercícios, e as primeiras fases do Modo História têm vídeo animado. As videoaulas com professor estão sendo gravadas e entram sem custo extra."),
            ("Preciso jogar para estudar?", "Não. O modo clássico tem as mesmas aulas e os mesmos exercícios, sem missões nem personagens. Dá para trocar de modo quando quiser, com um toque."),
            ("Funciona no celular?", "Funciona no navegador do celular, do tablet e do computador, sem instalar nada.")]
-    h.append('<section class="as-bd as-roxo" id="assinar"><div class="as-w as-form"><div class="as-form-t">' + vk("Quero assinar") + '<h2>Guardamos um lugar <em>para você.</em></h2>'
-             '<p class="as-lead">Conte quem você é e qual plano faz sentido para o seu momento. A gente lê, responde por e-mail com o passo a passo e libera o seu acesso.</p>'
-             '<ol class="as-passos3"><li><b>1</b>Você preenche o formulário</li><li><b>2</b>A gente responde por e-mail</li><li><b>3</b>Seu acesso é liberado</li></ol></div>'
+    h.append('<section class="as-bd as-roxo" id="assinar"><div class="as-w as-form"><div class="as-form-t">' + vk("Orçamento") + '<h2>Peça um orçamento <em>para você ou sua escola.</em></h2>'
+             '<p class="as-lead">Conte qual plano faz sentido, ou quantos alunos a sua escola tem. A gente responde por e-mail com valores e próximos passos.</p>'
+             '<ol class="as-passos3"><li><b>1</b>Você preenche o formulário</li><li><b>2</b>Envia o e-mail que a gente deixa escrito</li><li><b>3</b>A resposta chega na sua caixa de entrada</li></ol><p class="as-so-conta">Quer só criar a sua conta? Não precisa de formulário. <a href="../astra/entrar/?criar=1">Criar conta grátis</a></p></div>'
              '<div class="as-form-c">%s</div></div></section>' % _ax_form("Página da Astra (/plataforma/)"))
     h.append('<section class="as-bd as-branco as-faq-sec"><div class="as-w"><header class="as-cab">' + vk("Dúvidas") + '<h2>Perguntas frequentes</h2></header><div class="as-faq">%s</div></div></section></main>'
              % "".join("<details><summary>%s</summary><p>%s</p></details>" % q for q in FAQ))
@@ -543,6 +550,7 @@ AX_CSS = """
 .as-x h3{font-size:19px;margin:8px 0 6px}.as-x .as-ps{margin:0}
 /* formulário */
 .as-form{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:center}
+.as-so-conta{margin:28px 0 0;font-size:16px;line-height:1.6;color:#E2DAFF}.as-so-conta a{color:#fff;font-weight:500;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 .as-form-c{background:#fff;border-radius:22px;padding:36px;box-shadow:0 50px 100px -50px rgba(20,10,60,.7)}
 .as-passos3{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:14px}
 .as-passos3 li{display:flex;align-items:center;gap:14px;font-size:15.5px;color:#F1EEE9}

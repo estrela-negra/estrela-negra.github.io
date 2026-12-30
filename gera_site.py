@@ -667,7 +667,7 @@ MOT = [("01", "Dúvidas e sugestões de tema", "Tem uma pergunta sobre o univers
 # os botões de /plataforma/ antigos chegam aqui com ?plano=… e o plano já vem escolhido no formulário
 h.append('<div class="w"><section class="ct-astra" id="astra"><div class="ct-astra-t"><span class="ct-astra-logo">' + _ax_svg("astra_horizontal", True) + '</span><span class="rot">Astra Academy</span><h2>Quer assinar a <span>Astra?</span></h2>'
          '<p>A Astra Academy é a plataforma de estudos do Estrela Negra: matemática e física do 6º ano à faculdade, com exercícios corrigidos na hora, simulados, laboratório virtual e um modo gamificado. <a href="../plataforma/">Conheça a plataforma e os planos</a>.</p>'
-         '<p>Preencha o formulário com o plano que você quer. A gente responde por e-mail com o passo a passo e libera o seu acesso.</p></div>'
+         '<p>Para um orçamento, conte qual plano você quer ou quantos alunos a sua escola tem. Para criar a sua conta não precisa de formulário: <a href="../astra/entrar/?criar=1">crie aqui</a>.</p></div>'
          '<div class="ct-astra-a">' + _ax_form("Contato do Estrela Negra") + '</div></section></div>'
          '<style>.ct-astra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center;padding:48px;margin:8px 0 72px;border-radius:20px;background:radial-gradient(80% 90% at 0% 0%,rgba(122,92,240,.35),rgba(18,16,25,0) 60%),#121019;color:#F1EEE9;font-family:"Space Grotesk",system-ui,sans-serif;scroll-margin-top:90px}'
          '.ct-astra-logo{display:block;margin:0 0 20px}.ct-astra-logo svg{display:block;height:30px;width:auto}'
