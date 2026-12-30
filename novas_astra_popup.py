@@ -62,8 +62,8 @@ def astra_home(raiz):
     seta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     P = raiz + "astra/personagens/"
     IT = [("Do 6º ano à faculdade", "Matemática na ordem da escola, do reforço ao ENEM e ao começo da graduação. A física vem junto."),
-          ("Exercício corrigido na hora", "Você sabe na hora se acertou e vê o caminho certo quando erra."),
-          ("Estudar vira jogo", "Missões, XP, níveis, medalhas e um tripulante que estuda com você.")]
+          ("Aula ilustrada, exercício corrigido", "Cenas e slides explicam a ideia. No exercício, você sabe na hora se acertou e vê o caminho certo quando erra."),
+          ("Estudar vira jogo", "Um Modo História com vídeos animados, missões, medalhas e um tripulante que estuda com você.")]
     med = "".join('<img src="%smedalhas/md-%s.webp" alt="" loading="lazy">' % (P, m) for m in ("bronze", "prata", "ouro", "platina", "estelar"))
     return ('<div class="w"><section class="axh"><div class="axh-t"><span class="axh-logo">%s</span><p class="axh-k"><span>Novo · a plataforma de matemática do Estrela Negra</span></p>'
             '<h2>Matemática explicada <em>até fazer sentido.</em></h2>'

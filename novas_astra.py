@@ -8,11 +8,22 @@ _ax_ns = {}; exec(open(AQUI + "/plataforma_teste/cursos.py", encoding="utf-8").r
 _AXJ = {}
 for _f in glob.glob(AQUI + "/plataforma_teste/conteudo/*.json"):
     _d = json.load(open(_f, encoding="utf-8")); _AXJ[_d["slug"]] = _d["aulas"]
-def _ax_conta(k): return sum(len(a.get(k) or []) for L in _AXJ.values() for a in L)
-_AX_ASTRO = [m["t"] for m in _AXC["observacao"]["modulos"]]
+_AX_ASTRO = [m["t"] for m in _AXC["observacao"]["modulos"]]; _AX_SLA = {_ax_slug(t) for t in _AX_ASTRO}
+def _ax_conta(k): return sum(len(a.get(k) or []) for sl, L in _AXJ.items() if sl not in _AX_SLA for a in L)  # só matemática e física: astronomia é curso à parte
 _AX_AULAS = sum(len(L) for L in _AXJ.values())
 _AX_AULAS_ASTRO = sum(len(_AXJ.get(_ax_slug(t), [])) for t in _AX_ASTRO)
 _AX_N = {"disc": len(_AXJ) - len(_AX_ASTRO), "aulas": _AX_AULAS - _AX_AULAS_ASTRO, "ex": _ax_conta("exercicios"), "q": _ax_conta("questoes"), "cards": _ax_conta("cards")}
+def _ax_ilustr():
+    """cenas ilustradas das aulas de matemática e física (reforço V96 em diante)"""
+    n = 0
+    for f in glob.glob(AQUI + "/plataforma_teste/reforco/*.json"):
+        d = json.load(open(f, encoding="utf-8"))
+        if d["slug"] in _AX_SLA: continue
+        A = d["aulas"]; A = A.values() if isinstance(A, dict) else A
+        n += sum(1 for a in A for x in (a.get("secoes") or []) if isinstance(x, dict) and x.get("il"))
+    return n
+_AX_VID = len(glob.glob(AQUI + "/plataforma_teste/video/abaco-*-720.mp4"))  # fases do Modo História que já abrem com vídeo
+_AX_FASES = 48 + 24 + 19  # capítulos 1, 2 e 3 (conferido na tela do Modo História em 30/12/2026)
 def _ax_etapa(seg):
     L = []
     for c in ("matematica", "fisica"):
@@ -148,24 +159,24 @@ def pagina_astra():
     ic = lambda k: '<span class="as-ic">%s</span>' % _ax_ic(k)
     cena = lambda tom, per="", extra="", cls="": '<div class="as-cena as-palco-%s %s">%s%s</div>' % (tom, cls, '<img src="%s%s.webp" alt="" loading="lazy">' % (P, per) if per else "", extra)
     split = lambda cls, img, txt, lado="e", id_="": '<section class="as-split as-split-%s %s"%s>%s<div class="as-split-t"><div>%s</div></div></section>' % (lado, cls, ' id="%s"' % id_ if id_ else "", img, txt)
-    N = _AX_N; EB = _ax_seg_stats(("Fundamental", "Médio"))
-    desc = "Astra Academy, a plataforma de matemática do Estrela Negra, com física incluída: do 6º ano à faculdade, %d aulas e %s exercícios corrigidos na hora, simulados, laboratório virtual e modo gamificado. Comece grátis." % (N["aulas"], _AX_FMT(N["ex"]))
+    N = _AX_N; IL = _ax_ilustr(); IL_T = "mais de " + _AX_FMT(IL // 100 * 100); EB = _ax_seg_stats(("Fundamental", "Médio"))
+    desc = "Astra Academy, a plataforma de matemática do Estrela Negra, com física incluída: do 6º ano à faculdade, %d aulas ilustradas, %s exercícios corrigidos na hora, slides, laboratório virtual e uma história em vídeo. Comece grátis." % (N["aulas"], _AX_FMT(N["ex"]))
     ld = '<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@type": "Course", "name": "Astra Academy · Matemática e Física", "description": desc, "url": URL + "plataforma/", "inLanguage": "pt-BR",
         "provider": {"@type": "Organization", "name": "Estrela Negra", "url": URL}, "offers": {"@type": "Offer", "category": "Assinatura", "price": "23.25", "priceCurrency": "BRL"}}, ensure_ascii=False)
     h = [cabeca("Astra Academy · plataforma de matemática e física, do 6º ano à faculdade", desc, URL + "plataforma/", OG.get("sobre", ""), "website", R, "plataforma/", ld)]
     h.append('</div><main class="as">')  # fecha o .topo do site
     # 1. herói
-    h.append('<section class="as-hero"><div class="as-hero-a"><img class="as-hero-mk" src="img/mk-hero.webp?v=3" srcset="img/mk-hero-m.webp?v=3 900w, img/mk-hero.webp?v=3 1800w" sizes="(max-width:1000px) 100vw, 52vw" alt="Painel da Astra Academy num notebook, com a tripulante Lyra" width="1800" height="1497" fetchpriority="high"></div>' 
+    h.append('<section class="as-hero"><div class="as-hero-a"><img class="as-hero-mk" src="img/mk-hero.webp?v=4" srcset="img/mk-hero-m.webp?v=4 900w, img/mk-hero.webp?v=4 1800w" sizes="(max-width:1000px) 100vw, 52vw" alt="Tela inicial da Astra Academy num notebook: escolha do ano, aulas, exercícios e jogo" width="1800" height="1497" fetchpriority="high"></div>' 
              + '<div class="as-w"><div class="as-hero-t"><span class="as-logo">%s</span>' % _ax_svg("astra_horizontal", True)
              + vk("A plataforma de matemática do Estrela Negra") + '<h1>Matemática explicada <em>até fazer sentido.</em></h1>'
-             '<p class="as-sub">Do 6º ano à faculdade, com calma, sem pular conta e com exercícios corrigidos na hora. E, como uma puxa a outra, <b>a física também está aqui</b>, com o mesmo cuidado.</p>'
+             '<p class="as-sub">Escolha o seu ano e comece: aulas ilustradas, conta sem passagem pulada e exercícios corrigidos na hora, do 6º ano à faculdade. E, como uma puxa a outra, <b>a física também está aqui</b>, com o mesmo cuidado.</p>'
              '<div class="as-cta">' + cta("gratis", "Começar grátis") + '<a class="as-pill lin" href="#planos">Ver planos</a><a class="as-pill as-aluno" href="../astra/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sou aluno</a></div>'
              '<p class="as-garante">%s Grátis para começar, sem prazo: a 1ª aula de cada disciplina é aberta</p></div></div></section>' % ok)
     h.append('<div class="as-barra"><div class="as-w"><ul>%s</ul></div></div>' % "".join('<li><b>%s</b><span>%s</span></li>' % (v, t) for v, t in (
-        (N["aulas"], "aulas"), (_AX_FMT(N["ex"]), "exercícios corrigidos"), (_AX_FMT(N["q"]), "questões de simulado"), (N["disc"], "disciplinas"), ("6º ano", "até a faculdade"))))
+        (N["aulas"], "aulas ilustradas"), (_AX_FMT(N["ex"]), "exercícios corrigidos"), (_AX_FMT(N["q"]), "questões de simulado"), (_AX_FMT(IL), "ilustrações nas aulas"), (N["disc"], "disciplinas, do 6º ano à faculdade"))))
     # imagens reais da plataforma (21/12, Bruno: mockups no topo, em "Como é estudar" e no gamificado); fonte em astra_lp/
     shutil.copytree(AQUI + "/astra_lp", OUT + "plataforma/img", dirs_exist_ok=True)
-    foto = lambda n, alt: ('<div class="as-cena as-cena-foto"><img src="img/%s.webp" srcset="img/%s-m.webp 1000w, img/%s.webp 2000w" sizes="(max-width:1000px) 100vw, 52vw" alt="%s" loading="lazy" width="2000" height="1500"></div>' % (n, n, n, alt))
+    foto = lambda n, alt: ('<div class="as-cena as-cena-foto"><img src="img/%s.webp?v=4" srcset="img/%s-m.webp?v=4 1000w, img/%s.webp?v=4 2000w" sizes="(max-width:1000px) 100vw, 52vw" alt="%s" loading="lazy" width="2000" height="1500"></div>' % (n, n, n, alt))
     # 1b. as duas matérias (28/12, Bruno: "2 personagens ilustrados"; "é uma plataforma de matemática, mas deixe claro que também tem física")
     def _mat_n(c):
         M = [m for m in _AXC[c]["modulos"] if m.get("seg") != "Astronomia"]
@@ -190,43 +201,63 @@ def pagina_astra():
             cta("estudante", "Quero para o meu filho", "as-link", "Mãe, pai ou responsável"), ""),
            ("prof", "Professores", "Menos pilha de correção. <em>Mais tempo de aula.</em>",
             "A plataforma corrige os exercícios e mostra em que assunto a turma travou. Você entra em sala já sabendo por onde começar.",
-            ["Painel do professor com turmas, progresso e assuntos fracos", "Listas e simulados montados a partir de %s exercícios" % _AX_FMT(N["ex"]), "Conteúdo na ordem da escola, do 6º ano ao Ensino Médio", "Acesso de professores incluso, sem custo extra"],
+            ["Painel do professor com turmas, progresso e assuntos fracos", "Slides prontos em todas as aulas, para projetar na sala", "Listas e simulados montados a partir de %s exercícios" % _AX_FMT(N["ex"]), "Conteúdo na ordem da escola, do 6º ano ao Ensino Médio", "Acesso de professores incluso, sem custo extra"],
             cta("escolas", "Quero usar com a minha turma", "as-link", "Professor(a)"), ""),
            ("pred", "Diretores e coordenadores", "A matemática da escola inteira, <em>bem acompanhada.</em>",
             "Matemática e física no mesmo lugar, com relatórios que a coordenação lê em poucos minutos e consegue usar na reunião seguinte.",
             ["Relatório mensal por turma para a coordenação", "Implantação com formação dos professores", "Contrato anual com nota fiscal, a partir de 50 alunos", "Pode entrar no material didático da mensalidade"],
             cta("escolas", "Quero para a minha escola", "as-pill", "Escola ou cursinho"), " as-pub-d")]
-    h.append('<section class="as-bd as-branco" id="para-quem"><div class="as-w"><header class="as-cab">' + vk("Para quem é") + '<h2>Para quem estuda <em>e para quem torce por quem estuda.</em></h2>'
-             '<p class="as-lead">O aluno encontra uma explicação que respeita o tempo dele. Família, professores e escola conseguem ver o que ele já entendeu e onde ainda precisa de uma mão.</p></header>'
-             '<div class="as-pubs">%s</div></div></section>' % "".join(
-                 '<article class="as-pub%s">%s<p class="as-pk">%s</p><h3>%s</h3><p class="as-pub-p">%s</p>%s%s</article>' % (cls, ic(k), r, t, d, li(L), c) for k, r, t, d, L, c, cls in PUB))
     # 2. a plataforma: maquete + 4 recursos
     REC = [("lab", "Laboratório virtual", "Mude o ângulo, a massa ou a velocidade e veja o que acontece com a conta."),
            ("sim", "Simulados comentados", "Questões no estilo das provas, com a resolução inteira, sem “é fácil ver que”."),
            ("tri", "Trilhas prontas", "A trilha mostra o que vem antes de quê, para ninguém chegar ao cálculo sem passar pelas funções."),
            ("des", "Seu desempenho", "O que você já domina e qual assunto merece mais uma visita.")]
-    h.append(split("as-claro", foto("mk-conteudos", "Tela de disciplina da Astra Academy num notebook"), vk("Como é estudar na Astra") + '<h2>Primeiro você tenta. <em>Depois a gente conversa.</em></h2>'
-             '<p>Cada conteúdo abre com um desafio, e errar nessa hora faz parte do combinado. Depois vem a teoria, com todas as passagens da conta, e os exercícios corrigidos na hora. As fontes ficam citadas, como em tudo que o Estrela Negra publica.</p>'
+    h.append(split("as-claro", foto("mk-conteudos", "Aula de números racionais da Astra Academy aberta num notebook"), vk("Como é estudar na Astra") + '<h2>Primeiro você tenta. <em>Depois a gente conversa.</em></h2>'
+             '<p>Toda aula abre com um desafio, e errar nessa hora faz parte do combinado. Depois vêm os slides, a teoria ilustrada com todas as passagens da conta e os exercícios corrigidos na hora. As fontes ficam citadas, como em tudo que o Estrela Negra publica.</p>'
              '<div class="as-rec">%s</div>' % "".join('<div>%s<div><h3>%s</h3><p>%s</p></div></div>' % (ic(k), t, d) for k, t, d in REC), id_="plataforma"))
+    # 2b. por dentro da aula (30/12, Bruno: "atualize prints e layout"): os 8 passos e recortes reais das telas; fonte em plataforma/divulgacao/MOCKUP_FRENTE/telas_3012
+    PAS = [("Missão", "Um palpite para começar"), ("Slides", "A aula, uma ideia por vez"), ("Teoria", "Texto, macetes e cenas"), ("Brinque", "Atividades para mexer"),
+           ("Fórmulas", "O que vale guardar"), ("Exemplos", "Resolvidos passo a passo"), ("Exercícios", "Correção na hora"), ("Desafio", "O teste do fim")]
+    PR = [("pr-teoria", 1400, 1114, "Cena que explica a ideia", "O 7 cabe em três caixas, uma dentro da outra. A definição chega depois, e já faz sentido.", "Ilustração de uma aula: números naturais dentro dos inteiros, dentro dos racionais"),
+          ("pr-slides", 1400, 1056, "A aula também em slides", "Uma ideia por tela, com letra grande. Serve para o projetor da sala e para a revisão no ônibus.", "Primeiro slide da aula de números racionais"),
+          ("pr-refracao", 1400, 773, "Física que se enxerga", "O raio entra na água, muda de direção, e cada ângulo está medido no desenho.", "Ilustração da aula de refração: raio de luz entrando na água e saindo dela"),
+          ("pr-arcade", 1400, 538, "Arcade", "Para achar o x, tire o mesmo dos dois pratos. É equação do 1º grau, disfarçada de balança.", "Jogo Balança, do Arcade, com a equação 3x + 1 = 10"),
+          ("pr-lab", 1400, 562, "Laboratório virtual", "Escolha a velocidade e o ângulo, lance e compare a curva com a conta que você fez.", "Simulador de lançamento oblíquo com a trajetória desenhada")]
+    h.append('<section class="as-bd as-branco" id="por-dentro"><div class="as-w"><header class="as-cab">' + vk("Por dentro da aula") + '<h2>Oito passos curtos. <em>Você sempre sabe qual é o próximo.</em></h2>'
+             '<p class="as-lead">São %s ilustrações feitas para as aulas de matemática e física. Nenhuma está ali só para enfeitar a página.</p></header>' % IL_T
+             + '<ol class="as-pas">%s</ol>' % "".join('<li><b>%d</b><strong>%s</strong><span>%s</span></li>' % (k + 1, t, d) for k, (t, d) in enumerate(PAS))
+             + '<div class="as-prs">%s</div></div></section>' % "".join('<figure class="as-pr%s"><div class="as-pr-i %s"><img src="img/%s.webp?v=4" alt="%s" width="%d" height="%d" loading="lazy"></div><figcaption><b>%s</b>%s</figcaption></figure>'
+                                                                       % (" as-pr-g" if k > 2 else "", n, n, alt, w, ht, t, d) for k, (n, w, ht, t, d, alt) in enumerate(PR)))
     # 3. gamificado
     JOGO = [("usr", "Escolha seu tripulante", "São %d companheiros de estudo, cada um com voz, história e um jeito próprio de explicar." % len(_AX_PERS)),
-            ("jog", "Modo História", "Uma aventura em capítulos em que você avança de fase estudando a matéria."),
+            ("jog", "Modo História", "São 3 capítulos e %d fases. Cada planeta guarda uma área da matéria." % _AX_FASES),
             ("tri", "Missões, medalhas e ranking", "Metas diárias com XP, medalhas de bronze a estelar e a sua posição na tripulação."),
             ("fla", "Arcade, loja e relíquias", "Minijogos para revisar e uma coleção de insígnias, molduras e roupas para conquistar.")]
     MED = ["md-bronze", "md-prata", "md-ouro", "md-platina", "md-estelar"]
-    h.append(split("as-escuro as-split-jogo", foto("mk-ranking", "Tela de ranking da Astra Academy num notebook"),
+    h.append(split("as-escuro as-split-jogo", foto("mk-ranking", "Mapa do planeta Ábaco, do Modo História, num notebook"),
              vk("Modo gamificado") + '<h2>Matemática com mapa, <em>fases e tripulação.</em></h2>'
              '<p>Cada conteúdo concluído vale XP, e com ele você sobe de nível, ganha medalhas e avança na história. É um bom motivo para abrir o caderno numa terça-feira à noite. Se preferir silêncio e foco, o <b>modo clássico</b> tem os mesmos conteúdos, sem o jogo.</p>'
              '<div class="as-rec as-rec-esc">%s</div>' % "".join('<div>%s<div><h3>%s</h3><p>%s</p></div></div>' % (ic(k), t, d) for k, t, d in JOGO), "d"))
+    # 3b. a história em vídeo (30/12): abertura do Modo História, o mesmo arquivo da plataforma
+    h.append('<section class="as-bd as-escuro as-hist" id="historia"><div class="as-w as-hist-g"><div class="as-hist-t">' + vk("Modo História") + '<h2>Alguém resolveu arredondar <em>o universo.</em></h2>'
+             '<p>Ludovico Entropius, Auditor-Chefe da Entropia, acha que o cosmos tem casas decimais demais. Por ele, π vale 3 e assunto encerrado. A tripulação da Astra discorda, e para consertar o estrago precisa entender cada número que ele carimbou.</p>'
+             '<p>As fases abrem respondendo a perguntas da matéria. As %d primeiras do planeta Ábaco já começam com um vídeo animado, dublado e com legendas.</p></div>' % _AX_VID
+             + '<figure class="as-vid"><video controls playsinline preload="none" poster="img/abertura.webp?v=4" width="1280" height="720"><source src="../astra/video/prologo-720.mp4" type="video/mp4" media="(min-width:700px)"><source src="../astra/video/prologo-480.mp4" type="video/mp4"><track kind="captions" src="../astra/video/prologo.vtt" srclang="pt-BR" label="Português"></video>'
+             '<figcaption>Abertura do capítulo 1, O Arredondamento Universal. 2 min 14 s, com som.</figcaption></figure></div></section>')
+    # 1c. para quem decide: a lista PUB está acima
+    h.append('<section class="as-bd as-branco" id="para-quem"><div class="as-w"><header class="as-cab">' + vk("Para quem é") + '<h2>Para quem estuda <em>e para quem torce por quem estuda.</em></h2>'
+             '<p class="as-lead">O aluno encontra uma explicação que respeita o tempo dele. Família, professores e escola conseguem ver o que ele já entendeu e onde ainda precisa de uma mão.</p></header>'
+             '<div class="as-pubs">%s</div></div></section>' % "".join(
+                 '<article class="as-pub%s">%s<p class="as-pk">%s</p><h3>%s</h3><p class="as-pub-p">%s</p>%s%s</article>' % (cls, ic(k), r, t, d, li(L), c) for k, r, t, d, L, c, cls in PUB))
     # 4. Educação Básica
     g = _ax_missao(); vit = ""
     if g:
         pa = g["palpite"]
         vit = ('<div class="as-vit"><p class="as-vit-k">Missão · Frações · 6º ano</p><h3>%s</h3><p>%s</p><p class="as-vit-q">%s</p><ul>%s</ul></div>'
                % (html.escape(_ax_tex(g["h"])), html.escape(_ax_tex(g["p"])), html.escape(_ax_tex(pa["q"])), "".join('<li class="%s">%s</li>' % ("ok" if k == pa["c"] else "", html.escape(_ax_tex(x))) for k, x in enumerate(pa["alts"]))))
-    h.append(split("as-claro", cena("esc", "", vit, "as-cena-vit"), vk("Novo · Ensino Fundamental e Médio") + '<h2>Uma boa base começa <em>com uma boa pergunta.</em></h2>'
+    h.append(split("as-claro", cena("esc", "", vit, "as-cena-vit"), vk("Ensino Fundamental e Médio") + '<h2>Uma boa base começa <em>com uma boa pergunta.</em></h2>'
              '<p>Três pizzas, quatro amigos e ninguém querendo sair perdendo: é assim que as frações começam por aqui. As %d disciplinas de matemática e física do Fundamental e do Médio seguem essa ideia. Em cada conteúdo, você:</p>' % EB["disc"]
-             + li(["Dá o seu palpite numa missão antes de ver a teoria", "Entende a matéria e descobre <b>como ela cai na prova</b>", "Acompanha 3 exemplos resolvidos e pratica com 9 exercícios em 3 níveis", "Fixa com treinos interativos: arrastar, ordenar e ligar pares"])
+             + li(["Dá o seu palpite numa missão antes de ver a teoria", "Entende a matéria e descobre <b>como ela cai na prova</b>", "Acompanha 6 exemplos resolvidos e pratica com 12 exercícios em 3 níveis", "Fixa com treinos interativos: arrastar, ordenar e ligar pares"])
              + '<ul class="as-eb-n"><li><b>%d</b><span>conteúdos</span></li><li><b>%s</b><span>exercícios</span></li><li><b>%s</b><span>atividades de treino</span></li></ul>' % (EB["aulas"], _AX_FMT(EB["ex"]), _AX_FMT(EB["treino"]))))
     # 4b. graduação (21/12, Bruno: "uma parte destinada a alunos de graduação, fazendo ele se interessar em um suporte pra universidade")
     GR = _ax_seg_stats(("Graduação",))
@@ -234,7 +265,7 @@ def pagina_astra():
     h.append('<section class="as-bd as-escuro as-grad" id="graduacao"><div class="as-w as-grad-g"><div class="as-grad-t">' + vk("Para quem está na faculdade")
              + '<h2>Cálculo I assusta. <em>Acompanhado, assusta bem menos.</em></h2>'
              '<p>Do Pré-cálculo às Equações Diferenciais, da Física I à Física Moderna: são %d disciplinas de matemática e física da graduação, explicadas com aquelas passagens que o livro costuma deixar “a cargo do leitor”.</p>' % GR["disc"]
-             + li(["<b>Pré-cálculo</b> para recuperar a base que ficou do Ensino Médio", "Exemplos resolvidos passo a passo, como numa monitoria", "Exercícios corrigidos na hora, para o susto não ficar para a prova", "Formulário e lista de cada disciplina, para aquela revisão da véspera"])
+             + li(["<b>Pré-cálculo</b> para recuperar a base que ficou do Ensino Médio", "Aulas ilustradas e exemplos resolvidos passo a passo, como numa monitoria", "Exercícios corrigidos na hora, para o susto não ficar para a prova", "Formulário e lista de cada disciplina, para aquela revisão da véspera"])
              + '<ul class="as-eb-n"><li><b>%d</b><span>disciplinas</span></li><li><b>%d</b><span>conteúdos</span></li><li><b>%s</b><span>exercícios</span></li></ul>' % (GR["disc"], GR["aulas"], _AX_FMT(GR["ex"]))
              + '<div class="as-cta">' + cta("estudante", "Quero suporte na faculdade", "as-pill", "Estudante") + '</div></div>'
              '<div class="as-grad-c"><div><p class="as-pk">Matemática</p><ul>%s</ul></div><div><p class="as-pk">Física</p><ul>%s</ul></div></div></div></section>' % (grl("matematica"), grl("fisica")))
@@ -263,7 +294,7 @@ def pagina_astra():
              '<div class="as-planos">'
              '<article class="as-p"><p class="as-pk">Grátis</p><p class="as-pv"><b>R$ 0</b></p><p class="as-ps">Para conhecer, sem prazo.</p>' + li(["A 1ª aula de cada disciplina", "Exercícios corrigidos nessas aulas", "Flashcards do dia"]) + cta("gratis", "Começar grátis", "as-pill lin") + '</article>'
              '<article class="as-p as-dest"><span class="as-tag">Para estudar em casa</span><p class="as-pk">Estudante</p><p class="as-pv" data-axv="34,90|23,25"><b>R$ <span>23,25</span></b><small>/mês</small></p><p class="as-ps" data-axs="cobrado por mês, cancele quando quiser|R$ 279 por ano, em até 12×">R$ 279 por ano, em até 12×</p>'
-             + li(["Todas as %d aulas de matemática e física" % N["aulas"], "Todos os exercícios e simulados", "Laboratório, trilhas e plano de estudos", "Modo gamificado completo", "Certificado por disciplina"]) + cta("estudante", "Assinar o Estudante") + '</article>'
+             + li(["Todas as %d aulas de matemática e física" % N["aulas"], "Slides, exercícios e simulados", "Laboratório, trilhas e plano de estudos", "Modo História, Arcade e todo o jogo", "Certificado por disciplina"]) + cta("estudante", "Assinar o Estudante") + '</article>'
              '<article class="as-p as-p-esc"><span class="as-tag as-tag-l">Para a turma toda</span><p class="as-pk">Escolas e cursinhos</p><p class="as-pv"><small class="as-de">a partir de</small><b>R$ 14,90</b><small>/aluno por mês</small></p><p class="as-ps">Contrato anual, a partir de 50 alunos.</p>'
              '<dl class="as-faixas">%s</dl>' % "".join("<div><dt>%s</dt><dd>%s</dd></div>" % f for f in FAIXAS)
              + li(["Painel do professor com turmas e progresso", "Relatório mensal para a coordenação", "Acesso de professores incluso"]) + cta("escolas", "Quero para a minha escola", "as-pill lin", "Escola ou cursinho") + '</article></div>'
@@ -278,7 +309,8 @@ def pagina_astra():
            ("Para quem é a Astra?", "Para quem está no 6º ano e quer firmar a base, para quem se prepara para o ENEM e para quem encontrou Cálculo ou Física no primeiro semestre da faculdade. Quem parou de estudar há anos e quer fazer as pazes com a matemática também é muito bem-vindo."),
            ("Como eu assino?", "Preencha o formulário acima com o plano que você quer. A gente responde no seu e-mail com o passo a passo e libera o acesso."),
            ("Preciso pagar para começar?", "Não. O plano Grátis não tem prazo e já dá acesso à 1ª aula de cada disciplina."),
-           ("Tem videoaula?", "As aulas já estão completas em texto, figuras, simuladores e exercícios. As videoaulas estão sendo gravadas e entram sem custo extra."),
+           ("Tem videoaula?", "As aulas já estão completas em texto, slides, ilustrações e exercícios, e as primeiras fases do Modo História têm vídeo animado. As videoaulas com professor estão sendo gravadas e entram sem custo extra."),
+           ("Preciso jogar para estudar?", "Não. O modo clássico tem as mesmas aulas e os mesmos exercícios, sem missões nem personagens. Dá para trocar de modo quando quiser, com um toque."),
            ("Funciona no celular?", "Funciona no navegador do celular, do tablet e do computador, sem instalar nada.")]
     h.append('<section class="as-bd as-roxo" id="assinar"><div class="as-w as-form"><div class="as-form-t">' + vk("Quero assinar") + '<h2>Guardamos um lugar <em>para você.</em></h2>'
              '<p class="as-lead">Conte quem você é e qual plano faz sentido para o seu momento. A gente lê, responde por e-mail com o passo a passo e libera o seu acesso.</p>'
@@ -372,7 +404,7 @@ AX_CSS = """
 .as-app-fb b{display:block;font-size:14px;font-weight:600;color:#2F7A4B}.as-app-fb span{display:block;font-size:13px;color:#3F5A48;margin-top:2px;line-height:1.4}
 .as-vit{padding:28px}.as-vit-k{margin:0 0 14px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--k)}
 .as-vit h3{font-size:21px;margin:0 0 10px}.as-vit>p{margin:0;color:var(--mu);font-size:14.5px;line-height:1.55}.as-vit .as-vit-q{margin:18px 0 10px;color:var(--tx);font-weight:500}
-.as-vit ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.as-vit li{padding:11px 15px;border:1px solid var(--fio);border-radius:12px;font-size:14px}.as-vit li.ok{border-color:var(--k);background:#F3EFFE;font-weight:500}
+.as-vit ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.as-split .as-vit ul:not(.as-eb-n){margin:0}.as-split .as-vit ul:not(.as-eb-n) li{padding:11px 15px;color:var(--tx);line-height:1.4;border:1px solid var(--fio);border-radius:12px;font-size:14px}.as-vit li.ok{border-color:var(--k);background:#F3EFFE;font-weight:500}
 .as-split-jogo .as-cena{flex-direction:column;justify-content:flex-end;align-items:center}.as-split-jogo .as-cena>img{height:80%}
 .as-premios{position:relative;z-index:2;display:flex;gap:10px;margin:-40px 0 44px;padding:12px 18px;border-radius:999px;background:rgba(18,16,25,.6);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px)}.as-premios img{width:46px;height:46px;filter:none}
 .as-dentro .as-cab{max-width:760px}
@@ -401,6 +433,24 @@ AX_CSS = """
 .as-duo img{position:absolute;z-index:1;right:-28px;bottom:0;height:556px;width:auto;max-width:none;filter:none}
 @media(max-width:1140px){.as-duo{grid-template-columns:minmax(0,1fr);gap:76px}.as-duo img{right:3%}}
 @media(max-width:600px){.as-duo{gap:20px}.as-duo-s .as-cab{margin-bottom:32px}.as-duo-p{flex-direction:column;min-height:0;overflow:hidden}.as-duo-t{width:auto;padding:28px 22px 0}.as-duo img{position:relative;right:auto;align-self:center;height:auto;width:78%;margin:18px 0 -52%}.as-duo-n{padding-top:22px!important}}
+/* por dentro da aula */
+.as-pas{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid var(--fio)}
+.as-pas li{position:relative;padding:22px 12px 0 0}.as-pas li:before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;background:var(--k);transform:rotate(45deg)}
+.as-pas b{display:block;font-size:13px;font-weight:500;color:var(--k)}.as-pas strong{display:block;margin:4px 0;font-size:17px;font-weight:500;letter-spacing:-.02em}.as-pas span{display:block;font-size:13.5px;line-height:1.4;color:var(--mu)}
+.as-prs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 20px}
+.as-pr{margin:0;grid-column:span 2}.as-pr-g{grid-column:span 3}
+.as-pr-i{display:flex;align-items:center;aspect-ratio:5/4;border-radius:var(--rd);overflow:hidden;background:#fff;border:1px solid var(--fio);box-sizing:border-box}.as-pr-g .as-pr-i{aspect-ratio:2.5/1}
+.as-pr-i.pr-lab{background:#0C0A12;border-color:#0C0A12}.as .as-pr-i img{display:block;width:100%;height:auto}
+.as-pr figcaption{margin:16px 2px 0;font-size:14.5px;line-height:1.55;color:var(--mu)}.as-pr figcaption b{display:block;margin-bottom:3px;font-size:17px;font-weight:500;letter-spacing:-.02em;color:var(--tx)}
+#por-dentro,#historia{scroll-margin-top:70px}
+/* a história em vídeo */
+.as-hist{border-top:1px solid rgba(255,255,255,.07)}
+.as-hist-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
+.as-hist h2{font-size:clamp(32px,3.5vw,48px);line-height:1.06}.as-hist-t>p:not(.as-vk){margin:20px 0 0;font-size:16.5px;line-height:1.65;color:#B5B0C5}
+.as-vid{margin:0}.as-vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--rd);background:#0B0A10}.as-vid figcaption{margin:14px 2px 0;font-size:13.5px;color:#8F89A3}
+@media(max-width:1000px){.as-pas{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px;border-top:0}.as-pas li{border-top:1px solid var(--fio)}.as-hist-g{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media(max-width:800px){.as-pr,.as-pr-g{grid-column:1/-1}}
+@media(max-width:640px){.as-pas{grid-template-columns:repeat(2,minmax(0,1fr))}.as-pr .as-pr-i{aspect-ratio:auto}}
 /* públicos */
 .as-pubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .as-pub{display:flex;flex-direction:column;padding:34px 30px 30px;border-radius:var(--rd);background:var(--pg)}
