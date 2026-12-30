@@ -70,13 +70,6 @@ def _ax_tex(t):
     """TeX simples para texto corrido (\\frac{a}{b} → a/b), só para a vitrine da missão"""
     t = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"\1/\2", t); t = t.replace("\\div", "÷").replace("\\times", "×")
     return re.sub(r"\\[()\[\]]", "", t).replace("  ", " ").strip()
-def _ax_missao():
-    for a in _AXJ.get("fracoes-e-numeros-decimais", []):
-        g = (a.get("missao") or {}).get("gancho")
-        if isinstance(g, dict) and g.get("palpite"): return g
-    return None
-
-
 # ---- v7 (21/12, Bruno: "matérias em lista/tabelinha; resuma, deixe mais objetiva; melhore o design e a diagramação;
 # formulário que envia para estrelanegra.p@gmail.com, também na aba Contato").
 # Página em 8 blocos: herói, barra, plataforma, gamificado, Educação Básica, matérias (tabela por etapa), planos, formulário + dúvidas.
@@ -170,7 +163,7 @@ def pagina_astra():
              + '<div class="as-w"><div class="as-hero-t"><span class="as-logo">%s</span>' % _ax_svg("astra_horizontal", True)
              + vk("A plataforma de matemática do Estrela Negra") + '<h1>Matemática explicada <em>até fazer sentido.</em></h1>'
              '<p class="as-sub">Escolha o seu ano e comece: aulas ilustradas, conta sem passagem pulada e exercícios corrigidos na hora, do 6º ano à faculdade. E, como uma puxa a outra, <b>a física também está aqui</b>, com o mesmo cuidado.</p>'
-             '<div class="as-cta">' + cta("gratis", "Começar grátis") + '<a class="as-pill lin" href="#planos">Ver planos</a><a class="as-pill as-aluno" href="../astra/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sou aluno</a></div>'
+             '<div class="as-cta">' + cta("gratis", "Começar grátis") + '<a class="as-pill as-aluno" href="../astra/entrar/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Sou aluno</a><a class="as-lk" href="#planos">Ver planos</a></div>'
              '<p class="as-garante">%s Grátis para começar, sem prazo: a 1ª aula de cada disciplina é aberta</p></div></div></section>' % ok)
     h.append('<div class="as-barra"><div class="as-w"><ul>%s</ul></div></div>' % "".join('<li><b>%s</b><span>%s</span></li>' % (v, t) for v, t in (
         (N["aulas"], "aulas ilustradas"), (_AX_FMT(N["ex"]), "exercícios corrigidos"), (_AX_FMT(N["q"]), "questões de simulado"), (_AX_FMT(IL), "ilustrações nas aulas"), (N["disc"], "disciplinas, do 6º ano à faculdade"))))
@@ -216,18 +209,24 @@ def pagina_astra():
              '<p>Toda aula abre com um desafio, e errar nessa hora faz parte do combinado. Depois vêm os slides, a teoria ilustrada com todas as passagens da conta e os exercícios corrigidos na hora. As fontes ficam citadas, como em tudo que o Estrela Negra publica.</p>'
              '<div class="as-rec">%s</div>' % "".join('<div>%s<div><h3>%s</h3><p>%s</p></div></div>' % (ic(k), t, d) for k, t, d in REC), id_="plataforma"))
     # 2b. por dentro da aula (30/12, Bruno: "atualize prints e layout"): os 8 passos e recortes reais das telas; fonte em plataforma/divulgacao/MOCKUP_FRENTE/telas_3012
-    PAS = [("Missão", "Um palpite para começar"), ("Slides", "A aula, uma ideia por vez"), ("Teoria", "Texto, macetes e cenas"), ("Brinque", "Atividades para mexer"),
-           ("Fórmulas", "O que vale guardar"), ("Exemplos", "Resolvidos passo a passo"), ("Exercícios", "Correção na hora"), ("Desafio", "O teste do fim")]
-    PR = [("pr-teoria", 1400, 1114, "Cena que explica a ideia", "O 7 cabe em três caixas, uma dentro da outra. A definição chega depois, e já faz sentido.", "Ilustração de uma aula: números naturais dentro dos inteiros, dentro dos racionais"),
-          ("pr-slides", 1400, 1056, "A aula também em slides", "Uma ideia por tela, com letra grande. Serve para o projetor da sala e para a revisão no ônibus.", "Primeiro slide da aula de números racionais"),
-          ("pr-refracao", 1400, 773, "Física que se enxerga", "O raio entra na água, muda de direção, e cada ângulo está medido no desenho.", "Ilustração da aula de refração: raio de luz entrando na água e saindo dela"),
-          ("pr-arcade", 1400, 538, "Arcade", "Para achar o x, tire o mesmo dos dois pratos. É equação do 1º grau, disfarçada de balança.", "Jogo Balança, do Arcade, com a equação 3x + 1 = 10"),
-          ("pr-lab", 1400, 562, "Laboratório virtual", "Escolha a velocidade e o ângulo, lance e compare a curva com a conta que você fez.", "Simulador de lançamento oblíquo com a trajetória desenhada")]
+    PAS = [("Missão", "Um problema de abertura e o seu palpite, antes de qualquer teoria.", 1090, "Missão da aula: qual é o número racional logo depois de 0,5?"),
+           ("Slides", "Uma ideia por tela, com letra grande. Serve para o projetor e para o celular.", 1060, "Primeiro slide da aula de números racionais"),
+           ("Teoria", "Texto curto e uma cena que mostra a ideia antes da definição.", 1000, "Ilustração da teoria: naturais dentro dos inteiros, dentro dos racionais"),
+           ("Brinque", "Arraste, mexa e veja o que muda. Aqui o ponto anda na reta.", 912, "Atividade: levar o ponto até menos cinco quartos na reta numérica"),
+           ("Fórmulas", "O que vale guardar, com uma linha dizendo para que serve.", 1006, "Quadro de fórmulas dos números racionais"),
+           ("Exemplos", "O método em etapas e problemas resolvidos sem pular passagem.", 1110, "Como resolver, em cinco etapas, e um exemplo"),
+           ("Exercícios", "Três níveis e correção na hora. Errou, você vê por quê.", 1024, "Treino rápido e exercícios com correção na hora"),
+           ("Desafio", "Seis perguntas seguidas para saber se a aula ficou.", 966, "Desafio relâmpago com seis perguntas")]
     h.append('<section class="as-bd as-branco" id="por-dentro"><div class="as-w"><header class="as-cab">' + vk("Por dentro da aula") + '<h2>Oito passos curtos. <em>Você sempre sabe qual é o próximo.</em></h2>'
-             '<p class="as-lead">São %s ilustrações feitas para as aulas de matemática e física. Nenhuma está ali só para enfeitar a página.</p></header>' % IL_T
-             + '<ol class="as-pas">%s</ol>' % "".join('<li><b>%d</b><strong>%s</strong><span>%s</span></li>' % (k + 1, t, d) for k, (t, d) in enumerate(PAS))
-             + '<div class="as-prs">%s</div></div></section>' % "".join('<figure class="as-pr%s"><div class="as-pr-i %s"><img src="img/%s.webp?v=4" alt="%s" width="%d" height="%d" loading="lazy"></div><figcaption><b>%s</b>%s</figcaption></figure>'
-                                                                       % (" as-pr-g" if k > 2 else "", n, n, alt, w, ht, t, d) for k, (n, w, ht, t, d, alt) in enumerate(PR)))
+             '<p class="as-lead">Toda aula segue o mesmo caminho. Aqui está uma inteira, a de números racionais, do 7º ano. Escolha um passo para ver a tela.</p></header>'
+             + '<div class="as-pd"><div class="as-pd-l" role="tablist" aria-label="Os 8 passos da aula">%s</div>' % "".join(
+                 '<button type="button" role="tab" id="pd-t%d" aria-controls="pd-p%d" aria-selected="%s"%s><b>%d</b><span><strong>%s</strong><small>%s</small></span></button>' % (k, k, "true" if k == 1 else "false", "" if k == 1 else ' tabindex="-1"', k, t, d) for k, (t, d, ht, alt) in enumerate(PAS, 1))
+             + '<div class="as-pd-v">%s</div></div></div></section>' % "".join(
+                 '<figure class="as-pd-p%s" id="pd-p%d" role="tabpanel" aria-labelledby="pd-t%d"><picture><source media="(max-width:640px)" srcset="img/passo-%d-m.webp?v=1"><img src="img/passo-%d.webp?v=1" alt="%s" width="1456" height="%d" loading="lazy"></picture><figcaption>%s</figcaption></figure>' % (" on" if k == 1 else "", k, k, k, k, alt, ht, d) for k, (t, d, ht, alt) in enumerate(PAS, 1))
+             + """<script>(function(){var r=document.querySelector(".as-pd");if(!r)return;var T=[].slice.call(r.querySelectorAll("[role=tab]")),P=[].slice.call(r.querySelectorAll("[role=tabpanel]")),L=r.querySelector(".as-pd-l");
+function vai(k,foco){T.forEach(function(t,i){t.setAttribute("aria-selected",i===k);t.tabIndex=i===k?0:-1;P[i].classList.toggle("on",i===k)});if(foco)T[k].focus({preventScroll:true});if(L.scrollWidth>L.clientWidth)L.scrollTo({left:T[k].offsetLeft-L.offsetLeft-(L.clientWidth-T[k].offsetWidth)/2,behavior:"smooth"})}
+if(window.IntersectionObserver){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();r.querySelectorAll("img").forEach(function(i){i.loading="eager"})}},{rootMargin:"900px"});o.observe(r)}
+T.forEach(function(t,i){t.addEventListener("click",function(){vai(i)});t.addEventListener("keydown",function(e){var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();vai((i+d+T.length)%T.length,1)}})})})()</script>""")
     # 3. gamificado
     JOGO = [("usr", "Escolha seu tripulante", "São %d companheiros de estudo, cada um com voz, história e um jeito próprio de explicar." % len(_AX_PERS)),
             ("jog", "Modo História", "São 3 capítulos e %d fases. Cada planeta guarda uma área da matéria." % _AX_FASES),
@@ -250,13 +249,12 @@ def pagina_astra():
              '<div class="as-pubs">%s</div></div></section>' % "".join(
                  '<article class="as-pub%s">%s<p class="as-pk">%s</p><h3>%s</h3><p class="as-pub-p">%s</p>%s%s</article>' % (cls, ic(k), r, t, d, li(L), c) for k, r, t, d, L, c, cls in PUB))
     # 4. Educação Básica
-    g = _ax_missao(); vit = ""
-    if g:
-        pa = g["palpite"]
-        vit = ('<div class="as-vit"><p class="as-vit-k">Missão · Frações · 6º ano</p><h3>%s</h3><p>%s</p><p class="as-vit-q">%s</p><ul>%s</ul></div>'
-               % (html.escape(_ax_tex(g["h"])), html.escape(_ax_tex(g["p"])), html.escape(_ax_tex(pa["q"])), "".join('<li class="%s">%s</li>' % ("ok" if k == pa["c"] else "", html.escape(_ax_tex(x))) for k, x in enumerate(pa["alts"]))))
-    h.append(split("as-claro", cena("esc", "", vit, "as-cena-vit"), vk("Ensino Fundamental e Médio") + '<h2>Uma boa base começa <em>com uma boa pergunta.</em></h2>'
-             '<p>Três pizzas, quatro amigos e ninguém querendo sair perdendo: é assim que as frações começam por aqui. As %d disciplinas de matemática e física do Fundamental e do Médio seguem essa ideia. Em cada conteúdo, você:</p>' % EB["disc"]
+    # 30/12 (Bruno: tirar a caixa da pizza): o caminho do 6º ano ao 3º do Médio, com o que se aprende em cada ano (assuntos dos módulos da plataforma)
+    ANO = [("6º", "ano", "Quatro operações, frações, decimais"), ("7º", "ano", "Negativos, proporção, primeiras equações"), ("8º", "ano", "Sistemas, áreas e volumes, energia"), ("9º", "ano", "2º grau, Pitágoras, luz e som"),
+           ("1º", "médio", "Funções, logaritmo, leis de Newton"), ("2º", "médio", "Trigonometria, probabilidade, ondas"), ("3º", "médio", "Geometria analítica, eletricidade")]
+    anos = '<ol class="as-anos">%s</ol>' % "".join('<li><b>%s</b><i>%s</i><span>%s</span></li>' % x for x in ANO)
+    h.append(split("as-claro", '<div class="as-cena as-palco-esc as-cena-anos">%s</div>' % anos, vk("Ensino Fundamental e Médio") + '<h2>Uma boa base começa <em>com uma boa pergunta.</em></h2>'
+             '<p>Você entra pelo seu ano e segue a mesma ordem da escola. Se faltar alguma coisa lá de trás, é só voltar um degrau. São %d disciplinas de matemática e física e, em cada conteúdo, você:</p>' % EB["disc"]
              + li(["Dá o seu palpite numa missão antes de ver a teoria", "Entende a matéria e descobre <b>como ela cai na prova</b>", "Acompanha 6 exemplos resolvidos e pratica com 12 exercícios em 3 níveis", "Fixa com treinos interativos: arrastar, ordenar e ligar pares"])
              + '<ul class="as-eb-n"><li><b>%d</b><span>conteúdos</span></li><li><b>%s</b><span>exercícios</span></li><li><b>%s</b><span>atividades de treino</span></li></ul>' % (EB["aulas"], _AX_FMT(EB["ex"]), _AX_FMT(EB["treino"]))))
     # 4b. graduação (21/12, Bruno: "uma parte destinada a alunos de graduação, fazendo ele se interessar em um suporte pra universidade")
@@ -378,7 +376,6 @@ AX_CSS = """
 .as-escuro .as-split-t p{color:#B5B0C5}.as-escuro .as-split-t p b{color:#F1EEE9}
 .as-cena{position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .as-cena img{position:relative;z-index:1;height:90%;max-height:780px;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
-.as-cena-vit{align-items:center;padding:64px}
 .as-palco-esc{background:radial-gradient(60% 55% at 50% 60%,rgba(122,92,240,.6),rgba(91,63,208,.16) 52%,rgba(11,10,16,0) 78%),#0B0A10}
 .as-rec{display:grid;grid-template-columns:1fr 1fr;gap:24px 28px;margin-top:34px;padding-top:30px;border-top:1px solid var(--fio)}
 .as-rec>div{display:flex;gap:14px;align-items:flex-start}
@@ -386,7 +383,7 @@ AX_CSS = """
 .as-rec-esc{border-top-color:rgba(255,255,255,.1)}.as-rec-esc h3{color:#F1EEE9}
 .as-split ul:not(.as-eb-n){list-style:none;margin:18px 0 0;padding:0}.as-split ul:not(.as-eb-n) li{display:flex;gap:12px;padding:6px 0;font-size:16px;line-height:1.5;color:var(--mu)}.as-split li b{color:var(--tx);font-weight:500}
 .as-eb-n{list-style:none;margin:28px 0 0;padding:26px 0 0;border-top:1px solid var(--fio);display:flex;gap:44px;flex-wrap:wrap}.as-eb-n b{display:block;font-size:32px;font-weight:500;letter-spacing:-.03em;line-height:1}.as-eb-n span{display:block;margin-top:6px;font-size:13.5px;color:var(--mu)}
-.as-app,.as-vit{position:relative;z-index:1;width:100%;max-width:460px;background:#fff;color:var(--tx);border-radius:18px;box-shadow:0 50px 90px -40px rgba(0,0,0,.8)}
+.as-app{position:relative;z-index:1;width:100%;max-width:460px;background:#fff;color:var(--tx);border-radius:18px;box-shadow:0 50px 90px -40px rgba(0,0,0,.8)}
 .as-app{overflow:hidden}
 .as-app-top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--fio)}
 .as-app-av{width:40px;height:40px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#8E73F5,#3D2896)}.as .as-app-av img{width:100%;height:auto;max-height:none;transform:scale(2.3) translateY(26%);filter:none}
@@ -402,9 +399,12 @@ AX_CSS = """
 .as-app-fb{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:12px;background:#EEF8F1}
 .as-app-ok{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#2F7A4B;color:#fff;flex:none}.as .as-app-ok svg{width:14px;height:14px;margin:0;color:#fff}
 .as-app-fb b{display:block;font-size:14px;font-weight:600;color:#2F7A4B}.as-app-fb span{display:block;font-size:13px;color:#3F5A48;margin-top:2px;line-height:1.4}
-.as-vit{padding:28px}.as-vit-k{margin:0 0 14px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--k)}
-.as-vit h3{font-size:21px;margin:0 0 10px}.as-vit>p{margin:0;color:var(--mu);font-size:14.5px;line-height:1.55}.as-vit .as-vit-q{margin:18px 0 10px;color:var(--tx);font-weight:500}
-.as-vit ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.as-split .as-vit ul:not(.as-eb-n){margin:0}.as-split .as-vit ul:not(.as-eb-n) li{padding:11px 15px;color:var(--tx);line-height:1.4;border:1px solid var(--fio);border-radius:12px;font-size:14px}.as-vit li.ok{border-color:var(--k);background:#F3EFFE;font-weight:500}
+.as-cena-anos{align-items:stretch;padding:88px 64px}
+.as-anos{list-style:none;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:6px;width:100%;max-width:520px;margin:auto;padding:0;min-height:min(560px,100%)}
+.as-anos:before{content:"";position:absolute;left:5px;top:30px;bottom:30px;width:1px;background:linear-gradient(180deg,rgba(185,162,255,.25),#B9A2FF)}
+.as-anos li{position:relative;display:grid;grid-template-columns:72px 58px minmax(0,1fr);align-items:baseline;padding:8px 0 8px 40px;color:#F1EEE9}
+.as-anos li:before{content:"";position:absolute;left:0;top:50%;width:11px;height:11px;border-radius:50%;background:#B9A2FF;transform:translateY(-50%);box-shadow:0 0 0 6px #17122B}
+.as-split .as-anos li b{color:#fff;font-size:42px;font-weight:500;letter-spacing:-.04em;line-height:1}.as-anos i{font-style:normal;font-size:15px;color:#B9A2FF}.as-anos span{font-size:17px;line-height:1.4;color:#DAD4E8}
 .as-split-jogo .as-cena{flex-direction:column;justify-content:flex-end;align-items:center}.as-split-jogo .as-cena>img{height:80%}
 .as-premios{position:relative;z-index:2;display:flex;gap:10px;margin:-40px 0 44px;padding:12px 18px;border-radius:999px;background:rgba(18,16,25,.6);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px)}.as-premios img{width:46px;height:46px;filter:none}
 .as-dentro .as-cab{max-width:760px}
@@ -416,7 +416,8 @@ AX_CSS = """
 .as-hero-a{align-items:center!important}.as .as-hero-a img.as-hero-mk{width:98%;max-width:860px;height:auto;max-height:none;margin:0;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
 @media(min-width:1001px){.as-hero-t{max-width:min(580px,43vw)}}
 @media(max-width:1000px){.as-split .as-cena-foto{height:auto!important;aspect-ratio:4/3}.as-hero-a{height:auto!important;padding:0 18px 40px}.as .as-hero-a img.as-hero-mk{width:100%;margin:0}}
-.as-hero .as-pill.as-aluno{background:rgba(185,162,255,.12);border-color:rgba(185,162,255,.35);color:#E2DAFF}.as-hero .as-pill.as-aluno:hover{background:rgba(185,162,255,.2);border-color:#B9A2FF;color:#fff;box-shadow:none}
+.as-hero .as-pill.as-aluno{background:#fff;border-color:#fff;color:#121019;font-weight:500}.as-hero .as-pill.as-aluno:hover{background:#E6DEFF;border-color:#E6DEFF;color:#121019;box-shadow:none}
+.as-hero .as-lk{align-self:center;padding:10px 6px;color:#CFC8E2;font-size:15.5px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(185,162,255,.5)}.as-hero .as-lk:hover{color:#fff;text-decoration-color:#fff}
 .as-sub b{color:#F1EEE9;font-weight:500}
 /* as duas matérias, com Íris e Aurora */
 .as-duo-s{padding-bottom:56px}.as-duo-s .as-cab{margin-bottom:96px}
@@ -434,23 +435,29 @@ AX_CSS = """
 @media(max-width:1140px){.as-duo{grid-template-columns:minmax(0,1fr);gap:76px}.as-duo img{right:3%}}
 @media(max-width:600px){.as-duo{gap:20px}.as-duo-s .as-cab{margin-bottom:32px}.as-duo-p{flex-direction:column;min-height:0;overflow:hidden}.as-duo-t{width:auto;padding:28px 22px 0}.as-duo img{position:relative;right:auto;align-self:center;height:auto;width:78%;margin:18px 0 -52%}.as-duo-n{padding-top:22px!important}}
 /* por dentro da aula */
-.as-pas{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid var(--fio)}
-.as-pas li{position:relative;padding:22px 12px 0 0}.as-pas li:before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;background:var(--k);transform:rotate(45deg)}
-.as-pas b{display:block;font-size:13px;font-weight:500;color:var(--k)}.as-pas strong{display:block;margin:4px 0;font-size:17px;font-weight:500;letter-spacing:-.02em}.as-pas span{display:block;font-size:13.5px;line-height:1.4;color:var(--mu)}
-.as-prs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 20px}
-.as-pr{margin:0;grid-column:span 2}.as-pr-g{grid-column:span 3}
-.as-pr-i{display:flex;align-items:center;aspect-ratio:5/4;border-radius:var(--rd);overflow:hidden;background:#fff;border:1px solid var(--fio);box-sizing:border-box}.as-pr-g .as-pr-i{aspect-ratio:2.5/1}
-.as-pr-i.pr-lab{background:#0C0A12;border-color:#0C0A12}.as .as-pr-i img{display:block;width:100%;height:auto}
-.as-pr figcaption{margin:16px 2px 0;font-size:14.5px;line-height:1.55;color:var(--mu)}.as-pr figcaption b{display:block;margin-bottom:3px;font-size:17px;font-weight:500;letter-spacing:-.02em;color:var(--tx)}
+.as-pd{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:48px;align-items:stretch}
+.as-pd-l{display:flex;flex-direction:column;justify-content:space-between}
+.as-pd-l button{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;width:100%;margin:0;padding:11px 16px 11px 12px;border:0;border-radius:18px;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:background .2s}
+.as-pd-l button:hover{background:#F6F4FB}.as-pd-l b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#F0ECFB;color:var(--k);font-size:15px;font-weight:500}
+.as-pd-l strong{display:block;font-size:18px;font-weight:500;letter-spacing:-.02em;line-height:1.3}.as-pd-l small{display:none;margin-top:4px;font-size:14.5px;line-height:1.5;color:var(--mu)}
+.as-pd-l [aria-selected=true]{background:#F0ECFB;align-items:start;padding-top:16px;padding-bottom:16px}.as-pd-l [aria-selected=true] b{background:var(--k);color:#fff}.as-pd-l [aria-selected=true] strong{line-height:36px}.as-pd-l [aria-selected=true] small{display:block;margin-top:0}
+.as-pd-l button:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+.as-pd-v{display:grid;border-radius:26px;background:radial-gradient(90% 90% at 78% 12%,#7A5CF0 0%,#4A32B0 48%,#241A4A 100%);padding:clamp(18px,4vw,56px)}
+.as-pd-p{grid-area:1/1;margin:0;display:flex;flex-direction:column;justify-content:center;visibility:hidden;opacity:0;transition:opacity .3s}.as-pd-p.on{visibility:visible;opacity:1}
+.as .as-pd-p img{display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:1456/1110;object-fit:contain;padding:2.4% 0;background:#fff;border-radius:16px;box-shadow:0 40px 70px -34px rgba(10,6,30,.75)}
+.as-pd-p figcaption{display:none}
+@media(prefers-reduced-motion:reduce){.as-pd-p{transition:none}}
 #por-dentro,#historia{scroll-margin-top:70px}
 /* a história em vídeo */
 .as-hist{border-top:1px solid rgba(255,255,255,.07)}
 .as-hist-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
 .as-hist h2{font-size:clamp(32px,3.5vw,48px);line-height:1.06}.as-hist-t>p:not(.as-vk){margin:20px 0 0;font-size:16.5px;line-height:1.65;color:#B5B0C5}
 .as-vid{margin:0}.as-vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--rd);background:#0B0A10}.as-vid figcaption{margin:14px 2px 0;font-size:13.5px;color:#8F89A3}
-@media(max-width:1000px){.as-pas{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px;border-top:0}.as-pas li{border-top:1px solid var(--fio)}.as-hist-g{grid-template-columns:minmax(0,1fr);gap:36px}}
-@media(max-width:800px){.as-pr,.as-pr-g{grid-column:1/-1}}
-@media(max-width:640px){.as-pas{grid-template-columns:repeat(2,minmax(0,1fr))}.as-pr .as-pr-i{aspect-ratio:auto}}
+@media(max-width:1000px){.as-pd{grid-template-columns:minmax(0,1fr);gap:20px}.as-pd-l{flex-direction:row;justify-content:flex-start;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(50% - 50vw);padding:4px calc(50vw - 50%)}.as-pd-l::-webkit-scrollbar{display:none}
+ .as-pd-l button,.as-pd-l [aria-selected=true]{display:flex;width:auto;flex:none;gap:8px;align-items:center;padding:6px 18px 6px 6px;border-radius:999px;background:#F6F4FB}.as-pd-l [aria-selected=true]{background:var(--k);color:#fff}.as-pd-l [aria-selected=true] b{background:rgba(255,255,255,.2)}.as-pd-l b{width:34px;height:34px;background:#fff}.as-pd-l strong,.as-pd-l [aria-selected=true] strong{font-size:16px;line-height:1.3}.as-pd-l [aria-selected=true] small{display:none}
+ .as-pd-p{justify-content:flex-start}.as-pd-p figcaption{display:block;margin:16px 2px 0;font-size:15.5px;line-height:1.5;color:#EFEAFF}}
+@media(max-width:1000px){.as-hist-g{grid-template-columns:minmax(0,1fr);gap:36px}}
+@media(max-width:640px){.as-pd-v{border-radius:20px;padding:14px}.as .as-pd-p img{border-radius:12px;aspect-ratio:346/430;padding:0}}
 /* públicos */
 .as-pubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .as-pub{display:flex;flex-direction:column;padding:34px 30px 30px;border-radius:var(--rd);background:var(--pg)}
@@ -533,14 +540,14 @@ AX_CSS = """
 .as-faq details p{margin:12px 0 0;color:var(--mu);font-size:15.5px;line-height:1.6}
 @media(max-width:1000px){.as-bd{padding:88px 0}.as-hero{min-height:0;flex-direction:column;align-items:stretch}.as-hero-a{position:relative;width:100%;height:420px;order:2}.as-hero-t{padding:60px 0 36px}
  .as-barra ul{grid-template-columns:repeat(3,minmax(0,1fr))}.as-barra li:nth-child(4){border-left:0;padding-left:0}.as-barra li:nth-child(n+4){border-top:1px solid rgba(255,255,255,.07)}
- .as-split{grid-template-columns:minmax(0,1fr);min-height:0}.as-split .as-cena{order:0;height:440px}.as-split .as-cena-vit{height:auto}.as-split-t,.as-split-d .as-split-t{padding:64px 32px 80px}
+ .as-split{grid-template-columns:minmax(0,1fr);min-height:0}.as-split .as-cena{order:0;height:440px}.as-split .as-cena-anos{height:auto;padding:64px 32px}.as-split-t,.as-split-d .as-split-t{padding:64px 32px 80px}
  .as-mat,.as-form,.as-faq-sec .as-w{grid-template-columns:minmax(0,1fr);gap:36px}.as-mat .as-cab{position:static}
  .as-planos,.as-extras{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.as-bd{padding:68px 0}.as-w{padding:0 18px}.as-cab{margin-bottom:32px}.as-hero-t{padding:44px 0 28px}.as-logo{margin-bottom:28px}.as-logo svg{height:24px}.as-sub{font-size:16.5px}.as-hero-a{height:340px}
  .as-barra ul{grid-template-columns:repeat(2,minmax(0,1fr))}.as-barra li{padding:20px 12px;border-left:0!important;border-top:1px solid rgba(255,255,255,.07)}.as-barra li:nth-child(odd){padding-left:0}.as-barra li:nth-child(-n+2){border-top:0}.as-barra li:last-child{grid-column:1/-1}.as-barra b{font-size:24px}
- .as-split .as-cena{height:360px}.as-split .as-cena-vit{height:auto;padding:28px 18px}.as-split-t,.as-split-d .as-split-t{padding:52px 18px 64px}.as-rec{grid-template-columns:minmax(0,1fr)}.as-eb-n{gap:24px}.as-eb-n b{font-size:26px}
+ .as-split .as-cena{height:360px}.as-split .as-cena-anos{height:auto;padding:44px 18px}.as-anos li{grid-template-columns:62px minmax(0,1fr);padding:10px 0 10px 34px}.as-split .as-anos li b{grid-row:1/3;font-size:36px;align-self:center}.as-anos span{font-size:16px}.as-anos i{font-size:14px}.as-split-t,.as-split-d .as-split-t{padding:52px 18px 64px}.as-rec{grid-template-columns:minmax(0,1fr)}.as-eb-n{gap:24px}.as-eb-n b{font-size:26px}
  .as-premios img{width:34px;height:34px}.as-abas{width:100%;border-radius:16px}.as-abas button{flex:1 1 40%}.as-tab td,.as-tab th{padding-left:6px;padding-right:6px}.as-tab th:nth-child(2),.as-tab td:nth-child(2){width:96px}.as-tab th:last-child,.as-tab td:last-child{width:56px}
  .as-pl-cab{grid-template-columns:minmax(0,1fr)}.as-per{width:100%}.as-per button{flex:1}.as-x{flex-direction:column;align-items:flex-start}.as-form-c{padding:24px 18px}
- .as-cta .as-pill{flex:1 1 100%}}
+ .as-cta .as-pill{flex:1 1 100%}.as-hero .as-lk{margin:0 auto}}
 """
 pagina_astra()

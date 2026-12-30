@@ -416,6 +416,9 @@ def plataforma_teste():
     grava("disciplinas/", _pt_pagina("disciplinas", "../", "../../", "Aulas por ano escolar", "disciplinas"))
     grava("cursos/", _pt_pagina("cursos", "../", "../../", "Cursos", "cursos"))
     grava("acesso/", _pt_pagina("acesso", "../", "../../", "Entrar e planos", "acesso"))  # 19/12 (V25): login com Google + planos e valores
+    # 30/12: página de login (nave voando ao fundo, sem som). Laço do vídeo: PROLOGO_ANIMADO/ASSINATURA/laco_login.sh
+    grava("entrar/", open(AQUI + "/plataforma_teste/entrar/entrar.html", encoding="utf-8").read().replace("{{LOGO}}", ASTRA_LOGO["h"]))
+    for f in ("nave.mp4", "nave.jpg", "nave-m.mp4", "nave-m.jpg"): shutil.copy(AQUI + "/plataforma_teste/entrar/" + f, PT_DIR + "entrar/")
     grava("admin/", _pt_pagina("admin", "../", "../../", "Administração", "admin"))  # 19/12 (V28): liberação de acesso (só os e-mails de administração)
     grava("plano/", _pt_pagina("plano", "../", "../../", "Plano de estudos", "plano"))
     grava("vestibulares/", _pt_pagina("vestibulares", "../", "../../", "Vestibulares", "vestibulares"))  # 22/12 (V44): ENEM, Fuvest, Unicamp, Unesp + plano
