@@ -568,10 +568,10 @@
   function vFase(P, ci) { var id = P.id + "-" + (ci + 1); return VIDEOS[id] ? { id: id, k: P.n + " · fase " + (ci + 1), t: P.cont[ci].n, txt: P.cont[ci].ab, bg: lugar(P, ci, "ab") } : null; }
   function vPlan(P) { return VIDEOS[P.id] ? { id: P.id, k: capDe(P).k + " · Planeta " + (plsDe(P.cap || 1).indexOf(P) + 1), t: P.n, txt: P.intro, bg: lugar(P, null, "in") } : null; }  // 30/12: abertura do planeta
   var PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>';
-  function filme(O, fim, gesto) {
+  function filme(O, fim, gesto, E) {  // E (só no catálogo) = { de: segundos, prox: próximo vídeo, ir: abre o próximo }
     var V = R + "video/", leve = Math.min(innerWidth, innerHeight) < 600 || (navigator.connection && navigator.connection.saveData), de = document.documentElement;
     var ov = document.createElement("div"); ov.className = "pf espera"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Vídeo: " + O.t);
-    ov.innerHTML = '<div class="pf-topo"><p><span>' + esc(O.k) + "</span><b>" + esc(O.t) + '</b></p><button type="button" class="pf-pula">Pular <svg viewBox="0 0 24 24"><path d="M6 5l7 7-7 7M13 5l7 7-7 7"/></svg></button></div>'
+    ov.innerHTML = '<div class="pf-topo"><p><span>' + esc(O.k) + "</span><b>" + esc(O.t) + '</b></p><button type="button" class="pf-pula">' + (E ? 'Fechar <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>' : 'Pular <svg viewBox="0 0 24 24"><path d="M6 5l7 7-7 7M13 5l7 7-7 7"/></svg>') + '</button></div>'
       + '<div class="pf-tela"><video playsinline preload="metadata" poster="' + vCapa(O.id) + '" src="' + V + O.id + (leve ? "-480" : "-720") + ".mp4?v=" + VIDEOS[O.id].v + '">' + (VIDEOS[O.id].l ? '<track kind="subtitles" srclang="pt-BR" label="Português" src="' + V + O.id + ".vtt?v=" + VIDEOS[O.id].v + '" default>' : "") + "</video>"
       + '<button type="button" class="pf-play" aria-label="Assistir ao vídeo"><i><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i><b>Assistir ao vídeo</b><small>' + dura(VIDEOS[O.id].s) + ', com som</small></button></div>'
       + '<p class="pf-leg" aria-hidden="true"></p>'
@@ -582,25 +582,36 @@
     function min(s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
     function acorda() { ov.classList.remove("quieto"); clearTimeout(some); some = setTimeout(function () { if (!v.paused && !(ov.contains(document.activeElement) && document.activeElement.matches(":focus-visible"))) ov.classList.add("quieto"); }, 2600); }
     function toca() { var p = v.play(); if (p && p.catch) p.catch(function () { if (!v.error && !fora) ov.classList.add("espera"); }); }
-    function sai(cont) { if (fora) return; fora = true; clearTimeout(some); document.removeEventListener("keydown", tecla, true); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} ov.classList.add("sai"); if (window.PT_MUS) PT_MUS.volta(); de.classList.remove("jn-on"); setTimeout(function () { ov.remove(); if (cont !== false && antes && antes.isConnected && antes.focus) antes.focus(); }, 280); if (cont !== false && fim) { var f = fim; fim = null; f(); } }
+    function sai(cont) { if (fora) return; if (!ov.classList.contains("acabou")) vidSalva(O.id, v.currentTime, v.duration); fora = true; clearTimeout(some); document.removeEventListener("keydown", tecla, true); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} ov.classList.add("sai"); if (window.PT_MUS) PT_MUS.volta(); de.classList.remove("jn-on"); setTimeout(function () { ov.remove(); if (cont !== false && antes && antes.isConnected && antes.focus) antes.focus(); }, 280); if (cont !== false && fim) { var f = fim; fim = null; f(); } }
     function texto() { sai(false); cena(O.txt, O.bg, O.t, fim); }
     function tecla(e) {
       if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); return sai(); }
       if (e.key === "Tab") { var F = [].filter.call(ov.querySelectorAll("button,input"), function (b) { return b.offsetParent; }), a = F[0], z = F[F.length - 1]; acorda(); if (!ov.contains(document.activeElement)) { e.preventDefault(); a.focus(); } else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } return; }
-      if (e.target.closest && e.target.closest("button,input")) return;
+      if (ov.classList.contains("acabou") || e.target.closest && e.target.closest("button,input")) return;
       if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (v.paused) toca(); else v.pause(); acorda(); }
       else if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); v.currentTime = Math.max(0, v.currentTime + (e.key === "ArrowRight" ? 5 : -5)); acorda(); }
     }
     v.addEventListener("play", function () { ov.classList.remove("espera"); bt.innerHTML = IC.p; bt.setAttribute("aria-label", "Pausar"); acorda(); });
     v.addEventListener("pause", function () { bt.innerHTML = IC.t; bt.setAttribute("aria-label", "Continuar"); ov.classList.remove("quieto"); });
     v.addEventListener("timeupdate", function () { if (!arr && v.duration) { bar.value = v.currentTime / v.duration * 1000; bar.style.setProperty("--p", v.currentTime / v.duration * 100 + "%"); } tp.textContent = min(v.currentTime) + " / " + min(v.duration); });
-    v.addEventListener("ended", function () { sai(); });
+    var salvo = 0; v.addEventListener("timeupdate", function () { if (!v.paused && Math.abs(v.currentTime - salvo) > 4) { salvo = v.currentTime; vidSalva(O.id, salvo, v.duration); } });
+    if (E && E.de) v.addEventListener("loadedmetadata", function () { if (E.de < v.duration - 3) v.currentTime = E.de; }, { once: true });
+    v.addEventListener("ended", function () { vidSalva(O.id, v.duration, v.duration); if (E && E.prox) seguinte(); else sai(); });
+    function seguinte() {
+      ov.classList.add("acabou"); ov.classList.remove("quieto"); clearTimeout(some);
+      var X = E.prox, n = 8, auto = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches), c = document.createElement("div"); c.className = "pf-px";
+      c.innerHTML = '<div><img alt="" src="' + vCapa(X.id) + '"><p>A seguir, episódio ' + X.nEp + "</p><b>" + esc(X.t) + '</b><span><button type="button" data-px>Assistir' + (auto ? " (" + n + ")" : "") + '</button><button type="button" data-pv>Voltar aos episódios</button></span></div>';
+      ov.appendChild(c); var b = c.querySelector("[data-px]"), ir = function () { if (fora) return; sai(false); E.ir(); };
+      b.onclick = function (e) { e.stopPropagation(); ir(); }; c.querySelector("[data-pv]").onclick = function (e) { e.stopPropagation(); sai(); }; b.focus({ preventScroll: true });
+      if (auto) (function conta() { setTimeout(function () { if (fora) return; if (!document.hidden) n--; if (n <= 0) return ir(); b.textContent = "Assistir (" + n + ")"; conta(); }, 1000); })();
+    }
     v.addEventListener("error", function () { if (!fora) texto(); });
     var tk = v.textTracks[0]; if (tk) { tk.mode = "hidden"; tk.addEventListener("cuechange", function () { var c = tk.activeCues && tk.activeCues[0], t = c ? c.text : "", m = /^([A-ZÁÉÍÓÚ]+): ([\s\S]*)$/.exec(t); leg.innerHTML = t ? "<span>" + (m ? "<b>" + esc(m[1].charAt(0) + m[1].slice(1).toLowerCase()) + "</b> " : "") + esc(m ? m[2] : t) + "</span>" : ""; }); }
     bar.addEventListener("input", function () { arr = true; bar.style.setProperty("--p", bar.value / 10 + "%"); if (v.duration) v.currentTime = bar.value / 1000 * v.duration; acorda(); });
     bar.addEventListener("change", function () { arr = false; });
     ov.addEventListener("pointermove", acorda);
     ov.addEventListener("click", function (e) {
+      if (ov.classList.contains("acabou")) return;
       if (e.target.closest(".pf-pula")) return sai();
       var b = e.target.closest("[data-a]"), a = b && b.getAttribute("data-a");
       if (a === "txt") return texto();
@@ -614,6 +625,62 @@
     });
     document.addEventListener("keydown", tecla, true);
     if (gesto && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) toca(); else setTimeout(function () { Q(".pf-play").focus({ preventScroll: true }); }, 60);
+  }
+  // ---------- Episódios (30/12, V100): catálogo com todos os vídeos da história, em ordem. A lista sai sozinha de VIDEOS.
+  // Progresso do vídeo: pt_vid (neste aparelho) guarda onde parou; "vd:<id>" em pt_jor (vai com a conta) marca o que já foi visto até o fim.
+  var SINOPSE = {
+    "prologo": "Pi mede uma caneca com um barbante e descobre um número que não acaba nunca. Entropius ouve a conversa e resolve arredondar o universo.",
+    "abaco-1": "Dona Dízima encaixota 36 pães sem deixar sobra, até alguém trocar a placa. É assim que se descobre o que é um divisor.",
+    "abaco-2": "A Torre diz que a padaria assou zero pães hoje. Para consertar a contagem, a tripulação recomeça da unidade, da dezena e da centena.",
+    "abaco-3": "Sobrou um pão só, e agora é proibido cortar. Pi escolhe um oitavo, achando que é mais do que um meio.",
+    "abaco-4": "A receita faz 12 pães e a cidade precisa de 36. Pi resolve somando e vira sopa. Falta aprender proporção.",
+    "abaco-5": "O farol só acende para quem disser quanto vale x. São três potes iguais de fermento, mais quatro colheres, e tudo dá 25.",
+    "abaco-6": "Uma assadeira quadrada para 36 pães: quanto mede cada lado? A resposta explica o quadrado de um número e a raiz.",
+    "abaco-7": "Os canteiros ficaram “meio retangulares”. Com barbante e pão, a tripulação acerta os cantos e chega ao teorema de Pitágoras.",
+    "inercia": "Num planeta de chão liso, quem começa a andar não para mais. Aurora mostra por quê, e conta o que Entropius fez com a queda das maçãs.",
+    "inercia-1": "Quantos passinhos tem o vão da ponte? Depende de quem anda. Pi descobre para que serve o metro."
+  };
+  function epLista() {
+    var L = [], G = [];
+    CAPS.forEach(function (CP) {
+      function junta(g, O, ir) { if (!O) return; O.nEp = L.length + 1; O.ir = ir; O.sin = SINOPSE[O.id] || (O.txt && O.txt[0] ? O.txt[0][2] : ""); O.gr = g.t; L.push(O); g.L.push(O); }
+      var g0 = { t: "Abertura", s: CP.k + " · " + CP.n, L: [] }; junta(g0, vCap(CP), null); if (g0.L.length) G.push(g0);
+      plsDe(CP.id).forEach(function (P) {
+        var g = { t: P.n, s: CP.k + " · " + P.sub.split(" · ")[0], P: P, L: [] };
+        junta(g, vPlan(P), P.id); P.cont.forEach(function (c, ci) { junta(g, vFase(P, ci), P.id + "/" + (ci + 1)); });
+        if (g.L.length) G.push(g);
+      });
+    });
+    return { L: L, G: G };
+  }
+  function vidLe() { try { return JSON.parse(localStorage.getItem("pt_vid") || "{}") || {}; } catch (e) { return {}; } }
+  function vidSalva(id, t, d) { if (!d || t < 3) return; var o = vidLe(); if (t > d * .95) { t = 0; if (!est()["vd:" + id]) marca("vd:" + id); } o[id] = { t: Math.round(t), q: Date.now() }; try { localStorage.setItem("pt_vid", JSON.stringify(o)); } catch (e) {} }
+  function epEstado(O, v, o) { var t = (v[O.id] || {}).t || 0, s = VIDEOS[O.id].s; return { t: t, p: Math.min(100, t / s * 100), visto: !!o["vd:" + O.id], falta: Math.max(1, s - t) }; }
+  function epToca(main, L, i, zero) {
+    var O = L[i]; if (!O) return;
+    filme(O, function () { if (location.hash === "#episodios") episodios(main, O.id); }, true, { de: zero ? 0 : (vidLe()[O.id] || {}).t || 0, prox: L[i + 1], ir: function () { epToca(main, L, i + 1, true); } });
+  }
+  function abasCaps(on) {
+    var E = epLista(), o = est(), vi = E.L.filter(function (O) { return o["vd:" + O.id]; }).length;
+    return '<nav class="jg-caps q4" aria-label="Partes do Modo História">' + CAPS.map(function (c) { var ok = 0, n = 0; plsDe(c.id).forEach(function (P) { var g = planProg(P); ok += g.ok; n += g.n; }); return '<a href="#' + c.h + '"' + (c === on ? ' class="on" aria-current="page"' : "") + "><span><small>" + c.k + "</small><b>" + esc(c.n) + "</b></span><i>" + ok + "/" + n + " fases</i></a>"; }).join("")
+      + '<a href="#episodios"' + (on === "ep" ? ' class="on" aria-current="page"' : "") + "><span><small>Vídeos</small><b>Episódios</b></span><i>" + vi + "/" + E.L.length + " vistos</i></a></nav>";
+  }
+  function episodios(main, foca) {
+    var E = epLista(), L = E.L, v = vidLe(), o = est(), S = L.map(function (O) { return epEstado(O, v, o); }), d = -1, q = 0, k = "Comece por aqui";
+    L.forEach(function (O, i) { if (S[i].t && v[O.id].q > q) { q = v[O.id].q; d = i; } });
+    if (d >= 0) k = "Continue assistindo"; else { for (var i = 0; i < L.length; i++) if (!S[i].visto) { d = i; break; } if (d > 0) k = "Próximo episódio"; if (d < 0) { d = 0; k = "Você já viu todos"; } }
+    var D = L[d], sd = S[d], tot = L.reduce(function (a, O) { return a + VIDEOS[O.id].s; }, 0);
+    var lin = function (O) { var i = O.nEp - 1, s = S[i];
+      return '<li class="ep-l' + (s.visto ? " visto" : "") + '"><button type="button" class="ep-b" data-ep="' + i + '" data-id="' + O.id + '" aria-label="' + (s.t ? "Continuar" : "Assistir") + " episódio " + O.nEp + ": " + esc(O.t) + ", " + dura(VIDEOS[O.id].s) + (s.visto ? ", já visto" : "") + '"><span class="ep-n" aria-hidden="true">' + O.nEp + '</span><span class="ep-im"><img src="' + vCapa(O.id) + '" alt="" loading="lazy" decoding="async"><i>' + PLAY + "</i>" + (s.t ? '<u><u style="width:' + s.p.toFixed(1) + '%"></u></u>' : "") + '</span><span class="ep-tx"><span class="ep-t"><b>' + esc(O.t) + "</b><small>" + (s.t ? "Faltam " + dura(s.falta) : dura(VIDEOS[O.id].s)) + "</small></span><em>" + esc(O.sin) + "</em></span></button>"
+        + (s.visto || O.ir && O.ir.indexOf("/") > 0 ? '<span class="ep-pe">' + (s.visto ? '<span class="ep-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Visto</span>' : "") + (O.ir && O.ir.indexOf("/") > 0 ? '<a href="#' + O.ir + '" aria-label="Abrir a fase ' + esc(O.t) + '">Abrir a fase</a>' : "") + "</span>" : "") + "</li>"; };
+    main.innerHTML = '<section class="jg ep">' + abasCaps("ep")
+      + '<div class="ep-dq"><img src="' + vCapa(D.id) + '" alt="" decoding="async"><div class="ep-dt"><p>' + k + "</p><h1>" + esc(D.t) + '</h1><p class="ep-ds">' + esc(D.sin) + '</p><p class="ep-dm">Episódio ' + D.nEp + " · " + esc(D.gr) + " · " + (sd.t ? "faltam " + dura(sd.falta) : dura(VIDEOS[D.id].s)) + "</p>"
+      + (sd.t ? '<span class="ep-br"><i style="width:' + sd.p.toFixed(1) + '%"></i></span>' : "")
+      + '<div class="ep-ac"><button type="button" class="ep-go" data-ep="' + d + '">' + PLAY + (sd.t ? "Continuar" : sd.visto ? "Assistir de novo" : "Assistir") + "</button>" + (sd.t ? '<button type="button" class="ep-g2" data-ep="' + d + '" data-zero>Do começo</button>' : "") + "</div></div></div>"
+      + '<div class="ep-cab"><h2>Todos os episódios</h2><p>' + L.length + " vídeos, em ordem · " + dura(Math.round(tot / 60) * 60) + "</p></div>"
+      + E.G.map(function (g) { return '<section class="ep-g"><header>' + (g.P ? esfera(g.P, "ep-es") : "") + "<div><h3>" + esc(g.t) + "</h3><p>" + esc(g.s) + "</p></div></header><ol>" + g.L.map(lin).join("") + "</ol></section>"; }).join("") + "</section>";
+    main.querySelectorAll("[data-ep]").forEach(function (b) { b.onclick = function () { epToca(main, L, +b.getAttribute("data-ep"), b.hasAttribute("data-zero")); }; });
+    if (foca) { var f = main.querySelector('.ep-b[data-id="' + foca + '"]'); if (f) f.focus({ preventScroll: true }); }
   }
   // fila de cenas (uma depois da outra)
   function fila(L, fim, para) { var pare = false; (function vai(k) { if (pare) return; if (k >= L.length) { if (fim) fim(); return; } var c = L[k], prox = function () { if (c.dep) c.dep(); vai(k + 1); }; if (c.v) return filme(c.v, prox, true); cena(c.f, c.bg, c.t, prox, para ? function () { pare = true; } : null); })(0); }
@@ -632,7 +699,7 @@
       if (!cta && at >= 0) cta = '<a class="jp-cta" href="#' + P.id + "/" + (at + 1) + '"><small>' + (tot > 0 ? "Continuar a história" : "Começar o capítulo") + "</small><b>" + esc(P.n) + " · " + esc(P.cont[at].n) + "</b>" + seta + "</a>";
       caps += '<a class="jc-c' + (g.ok === g.n ? " feito" : "") + '" href="#' + P.id + '" style="--c:' + P.cor + '"><span class="jc-im"><img' + (P.cap > 1 && !P.mapa ? ' class="prov"' : "") + ' src="' + mapaSrc(P) + '" alt="" loading="lazy" decoding="async">' + esfera(P, "jc-pl") + '</span><span class="jc-tx"><small>Planeta ' + (k + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</small><b>" + esc(P.n) + "</b><em>" + (g.ok === g.n ? rec(P) : esc(P.cr)) + (r[0] ? " · cenário " + esc(itemLoja(r[0]).n) : r[1] ? " · título “" + esc(itemLoja(r[1]).n) + "”" : "") + '</em><span class="jc-pe"><span class="jp-bar"><i style="width:' + (g.p * 100).toFixed(1) + '%"></i></span><i>' + g.ok + " de " + g.n + " fases</i></span></span></a>"; });
     if (!cta) cta = '<a class="jp-cta" href="#' + PL[0].id + '"><small>Capítulo concluído</small><b>Rever os planetas</b>' + seta + "</a>";
-    var tabs = '<nav class="jg-caps" aria-label="Capítulos do Modo História">' + CAPS.map(function (c) { var ok = 0, n = 0; plsDe(c.id).forEach(function (P) { var g = planProg(P); ok += g.ok; n += g.n; }); return '<a href="#' + c.h + '"' + (c === CP ? ' class="on" aria-current="page"' : "") + "><span><small>" + c.k + "</small><b>" + esc(c.n) + "</b></span><i>" + ok + "/" + n + " fases</i></a>"; }).join("") + "</nav>";
+    var tabs = abasCaps(CP);
     main.innerHTML = '<section class="jg">' + tabs + '<div class="jg-tela">'
       + '<header class="jg-cab"><div class="jg-tx"><p class="jg-k">Modo História · ' + CP.k + "</p><h1>" + esc(CP.n) + '</h1><p class="jg-d">' + CP.d + "</p></div>"
       + '<div class="jh-lado"><div class="jh-pg"><span><b>' + pct + "% do capítulo</b><em>" + okT + " de " + nT + ' fases</em></span><span class="jp-bar"><i style="width:' + pct + '%"></i></span></div><div class="jh-ac">' + cta + (vCap(CP) ? '<button class="jv-vd" type="button" data-prol><span class="jv-vc"><img alt="" src="' + vCapa(CP.pk) + '"><i>' + PLAY + "</i></span><span><b>Assistir ao vídeo</b><small>Abertura do capítulo · " + dura(VIDEOS[CP.pk].s) + "</small></span></button>" : "") + '<span class="jh-ls">' + (vCap(CP) ? "" : '<button class="jh-ln" type="button" data-prol>Rever o prólogo</button>') + '<a class="jh-ln" href="' + R + (CP.id === 3 ? 'flashcards/">Abrir Revisar' : CP.id === 2 ? 'arcade/">Abrir o Arcade' : 'arcade/">Treinar no Arcade') + "</a></span></div></div></header>"
@@ -661,7 +728,7 @@
     var nos = P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe";
       return '<button type="button" class="jp-no ' + cl + (anda && ci === atual ? " espera" : "") + '" data-ci="' + ci + '" aria-label="Fase ' + (ci + 1) + ": " + esc(c.n) + (p.ok ? ", vencida" : cl === "fe" ? ", bloqueada" : "") + '" style="left:' + c.x + "%;top:" + c.y + '%"><span class="jp-md"><b>' + (ci + 1) + "</b>" + (p.ok ? '<i class="jp-sl"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>' : cl === "fe" || (anda && ci === atual) ? '<i class="jp-sl"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></i>' : "") + "</span>" + (p.ok ? '<span class="jp-e3" aria-hidden="true">' + [1, 2, 3].map(function (k) { return '<i class="' + (k <= (p.st || (p.arc ? Math.max(1, Math.round(p.fe / 5)) : 3)) ? "on" : "") + '">★</i>'; }).join("") + "</span>" : "") + '<span class="jp-nm">' + esc(c.n) + "</span></button>" + (vFase(P, ci) ? '<button type="button" class="jp-fv ' + cl + '" data-fv="' + ci + '" title="Assistir ao vídeo da fase" aria-label="Assistir ao vídeo da fase ' + (ci + 1) + ": " + esc(c.n) + '" style="left:' + c.x + "%;top:" + c.y + '%">' + PLAY + "<span>Vídeo</span></button>" : ""); }).join("");
     main.innerHTML = '<section class="jp" style="--c:' + P.cor + '"><div class="jp-tela">'
-      + '<header class="jp-hud"><div class="jp-id"><a class="jp-vol" href="#' + capDe(P).h + '" aria-label="Voltar para a galáxia"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></a>' + esfera(P, "cab") + '<div class="jp-tit"><p class="jg-k">' + capDe(P).k + " · Planeta " + (plsDe(P.cap || 1).indexOf(P) + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</p><h1>" + esc(P.n) + "</h1></div>" + (vPlan(P) || vCap(capDe(P)) ? '<button class="jp-vd" type="button" data-vcap aria-label="Assistir ao vídeo do ' + (vPlan(P) ? "planeta" : "capítulo") + '"><i>' + PLAY + "</i><span>Vídeo do " + (vPlan(P) ? "planeta" : "capítulo") + "</span></button>" : "") + "</div>"
+      + '<header class="jp-hud"><div class="jp-id"><a class="jp-vol" href="#' + capDe(P).h + '" aria-label="Voltar para a galáxia"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></a>' + esfera(P, "cab") + '<div class="jp-tit"><p class="jg-k">' + capDe(P).k + " · Planeta " + (plsDe(P.cap || 1).indexOf(P) + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</p><h1" + (P.n.length > 10 ? ' class="nm-lg"' : "") + ">" + esc(P.n) + "</h1></div>" + (vPlan(P) || vCap(capDe(P)) ? '<button class="jp-vd' + (vPlan(P) ? "" : " cap") + '" type="button" data-vcap aria-label="Assistir ao vídeo do ' + (vPlan(P) ? "planeta" : "capítulo") + '"><i>' + PLAY + "</i><span>Vídeo do " + (vPlan(P) ? "planeta" : "capítulo") + "</span></button>" : "") + '<a class="jp-ep" href="#episodios" aria-label="Episódios" title="Todos os episódios"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h7M4 18h7M15 11.5v8l6-4z"/></svg><span>Episódios</span></a></div>'
       + '<div class="jh-lado"><div class="jh-pg"><span><b>' + (g.ok === g.n ? rec(P) : esc(P.cr)) + "</b><em>" + g.ok + " de " + g.n + ' fases</em></span><span class="jh-seg">' + g.ps.map(function (p, k) { return '<i class="' + (p.ok ? "fz" : k === atual ? "at" : "") + '"></i>'; }).join("") + "</span></div>"
       + '<div class="jh-ac"><button class="jp-cta" type="button" data-cont><small>' + (atual < 0 ? "Planeta restaurado" : "Jogar a próxima fase") + "</small><b>" + esc(P.cont[prox].n) + '</b><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button><span class="jh-ls"><button class="jh-ln" type="button" data-intro>Assistir à história</button>' + (g.ok === g.n ? '<button class="jh-ln" type="button" data-fim>Rever o desfecho</button>' : "") + "</span></div></div></header>"
       + '<div class="jp-palco">' + '<div class="jp-rol"><div class="jp-mapa">' + cartaPl(P, g) + '<svg class="jp-rota" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">' + rotas(P, g, atual, anda) + "</svg>" + nos + '<span class="jp-eu" aria-hidden="true"><u></u><b><img alt=""></b></span></div></div>'
@@ -952,6 +1019,7 @@
     for (var i = 0; i < PLANETAS.length; i++) if (PLANETAS[i].id === h[0]) P = PLANETAS[i];
     window.scrollTo(0, 0);
     var sg = false; try { sg = sessionStorage.getItem("pt_segue") === "1"; sessionStorage.removeItem("pt_segue"); } catch (e) {}
+    if (h[0] === "episodios") return episodios(main);
     if (P) planeta(main, P, h[1] && !sg ? +h[1] - 1 : null, null, sg); else galaxia(main, h[0] === "c3" ? 3 : h[0] === "c2" ? 2 : 1, sg);
   }
   window.PT_JORNADA = function (main, raiz, api) {
