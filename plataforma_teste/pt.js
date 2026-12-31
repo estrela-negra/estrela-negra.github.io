@@ -12,6 +12,15 @@
   var SNAPK = "pt_snap", SNAP = null, SNAP_J = null, SNAP_FALHOU = false, VIVO = false, FILA = null;  // V45: retrato da última sessão
   try { SNAP = JSON.parse(localStorage.getItem(SNAPK) || "null"); } catch (e) {}
   var SNAP_ON = !!(SNAP && SNAP.v === 1 && SNAP.uid && SNAP.st && !window.PT_DEMO_SEM_CACHE && ["admin", "acesso"].indexOf(B ? B.getAttribute("data-pg") : "") < 0);
+  // 31/12 (V101): vídeo explicativo próprio da aula (arquivo em /astra/video/). chave "curso/aula": [arquivo, versão, legenda]
+  var AULA_VID = {/*AULA_VID*/ "matematica/1": ["aula-mat-1", "f3e2d3", "Vídeo da aula: união e interseção de conjuntos"], "matematica/2": ["aula-mat-2", "dc1f38", "Vídeo da aula: o que é uma função"], "matematica/3": ["aula-mat-3", "5ac941", "Vídeo da aula: composição e função inversa"], "matematica/4": ["aula-mat-4", "21b71a", "Vídeo da aula: raízes e grau de um polinômio"] };
+  function aulaVid(v) {
+    var u = R + "video/" + v[0];
+    return '<div class="video" style="aspect-ratio:auto;overflow:visible;background:none"><div style="position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)">'
+      + '<video controls playsinline preload="metadata" poster="' + u + '-capa.jpg?v=' + v[1] + '" style="position:absolute;inset:0;width:100%;height:100%;display:block">'
+      + '<source src="' + u + '-720.mp4?v=' + v[1] + '" type="video/mp4"><track kind="subtitles" srclang="pt-BR" label="Português" src="' + u + '.vtt?v=' + v[1] + '"></video></div>'
+      + '<p style="margin:.55em 0 0;font-size:.86em;opacity:.72">' + esc(v[2]) + "</p></div>";
+  }
   var QS = new URLSearchParams(location.search), AC = B.getAttribute("data-curso") || QS.get("c"), AI = parseInt(B.getAttribute("data-aula") || QS.get("a") || "1", 10);
   var MI = B.hasAttribute("data-mod") ? parseInt(B.getAttribute("data-mod"), 10) : (C[AC] && C[AC].aulas[AI - 1] ? C[AC].aulas[AI - 1][2] : 0);
   // 28/12 (V76): esta página pode estar aberta num quadro por cima do mapa do Modo História. Voltar ao mapa = fechar o quadro.
@@ -1802,6 +1811,7 @@
     anoVeste(anoDe(AC, AI));
     var h = '<div class="aula-cab" data-a="' + AC + '">' + anoSelo(anoDe(AC, AI)) + '<span class="rot">' + esc(x.area) + " · " + esc(m.t) + " · aula " + n + " de " + m.n + "</span><h1>" + esc(a[0]) + "</h1><p>" + a[1] + " min" + (ok ? ' · <b class="ok-t">✓ concluída</b>' : "") + '</p><span class="ac-art">' + mvSvg(mvAula(AC, AI)) + "</span></div>";
     h += a[3] ? '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(a[3]) + '?rel=0" title="' + esc(a[0]) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
+      : AULA_VID[AC + "/" + AI] ? aulaVid(AULA_VID[AC + "/" + AI])
       : "";  // 19/12 (V25): o aviso "Videoaula em gravação" virou um selo na faixa da aula (menos caixas antes do conteúdo)
     main.innerHTML = campAula() + h;
     var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
