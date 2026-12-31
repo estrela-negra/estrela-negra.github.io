@@ -1811,7 +1811,7 @@
     anoVeste(anoDe(AC, AI));
     var h = '<div class="aula-cab" data-a="' + AC + '">' + anoSelo(anoDe(AC, AI)) + '<span class="rot">' + esc(x.area) + " · " + esc(m.t) + " · aula " + n + " de " + m.n + "</span><h1>" + esc(a[0]) + "</h1><p>" + a[1] + " min" + (ok ? ' · <b class="ok-t">✓ concluída</b>' : "") + '</p><span class="ac-art">' + mvSvg(mvAula(AC, AI)) + "</span></div>";
     h += a[3] ? '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(a[3]) + '?rel=0" title="' + esc(a[0]) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
-      : AULA_VID[AC + "/" + AI] ? aulaVid(AULA_VID[AC + "/" + AI])
+      : AULA_VID[AC + "/" + (a[4] || AI)] ? aulaVid(AULA_VID[AC + "/" + (a[4] || AI)])  // 31/12: o mapa dos vídeos usa o número fixo da aula (a[4]), não a posição na lista
       : "";  // 19/12 (V25): o aviso "Videoaula em gravação" virou um selo na faixa da aula (menos caixas antes do conteúdo)
     main.innerHTML = campAula() + h;
     var tpl = document.getElementById("pt-materia"); if (tpl) main.appendChild(tpl.content.cloneNode(true));
