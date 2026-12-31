@@ -13,7 +13,7 @@
   try { SNAP = JSON.parse(localStorage.getItem(SNAPK) || "null"); } catch (e) {}
   var SNAP_ON = !!(SNAP && SNAP.v === 1 && SNAP.uid && SNAP.st && !window.PT_DEMO_SEM_CACHE && ["admin", "acesso"].indexOf(B ? B.getAttribute("data-pg") : "") < 0);
   // 31/12 (V101): vídeo explicativo próprio da aula (arquivo em /astra/video/). chave "curso/aula": [arquivo, versão, legenda]
-  var AULA_VID = {/*AULA_VID*/ "matematica/1": ["aula-mat-1", "f3e2d3", "Vídeo da aula: união e interseção de conjuntos"], "matematica/2": ["aula-mat-2", "dc1f38", "Vídeo da aula: o que é uma função"], "matematica/3": ["aula-mat-3", "5ac941", "Vídeo da aula: composição e função inversa"], "matematica/4": ["aula-mat-4", "21b71a", "Vídeo da aula: raízes e grau de um polinômio"] };
+  var AULA_VID = {/*AULA_VID*/ "matematica/1": ["aula-mat-1", "f3e2d3", "Vídeo da aula: união e interseção de conjuntos"], "matematica/2": ["aula-mat-2", "dc1f38", "Vídeo da aula: o que é uma função"], "matematica/3": ["aula-mat-3", "5ac941", "Vídeo da aula: composição e função inversa"], "matematica/4": ["aula-mat-4", "21b71a", "Vídeo da aula: raízes e grau de um polinômio"], "matematica/5": ["aula-mat-5", "8dfd05", "Vídeo da aula: exponencial e logaritmo"], "matematica/6": ["aula-mat-6", "a7fc37", "Vídeo da aula: seno e cosseno no círculo unitário"], "matematica/7": ["aula-mat-7", "06b95e", "Vídeo da aula: distância entre dois pontos"] };
   function aulaVid(v) {
     var u = R + "video/" + v[0];
     return '<div class="video" style="aspect-ratio:auto;overflow:visible;background:none"><div style="position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)">'
