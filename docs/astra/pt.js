@@ -2038,7 +2038,7 @@
     trilha([["Início", R], ["Jogar"], ["Modo História"]]);
     main.innerHTML = '<div class="sk"><i></i><i></i><i></i></div>';
     var v = ((document.querySelector('script[src*="pt.js?v="]') || {}).src || "").split("?")[1] || "", sc = document.createElement("script");
-    var api = { C: C, feita: feita, ka: ka, aulaUrl: aulaUrl, ls: function () { return LS(); }, exr: function () { return LS().exr || {}; }, banco: banco, mat: katexEm, recarrega: carregaDados, v: v };
+    var api = { C: C, feita: feita, ka: ka, aulaUrl: aulaUrl, ls: function () { return LS(); }, exr: function () { return LS().exr || {}; }, banco: banco, mat: katexEm, recarrega: carregaDados, v: v, ano: { de: anoDe, meu: function () { var pf = LS().perfil || {}; return pf.ano && anoOk(pf.ano) ? pf.ano : null; }, salva: anoSalva } };
     sc.src = R + "jornada.js?" + v; sc.onload = function () { window.PT_JORNADA(main, R, api); }; sc.onerror = function () { main.innerHTML = '<p class="vazio">Não entre em pânico: não deu para abrir o Modo História agora. Recarregue a página.</p>'; };
     document.head.appendChild(sc);
   }

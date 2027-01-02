@@ -444,27 +444,70 @@
   // 23/12 (V58): rampa de exigência por planeta: [médios na 1ª fase, médios na última, difíceis na 1ª, difíceis na última], em fração do total do nível
   var EXIG = { abaco: [0, 0.6, 0, 0], inercia: [0.3, 0.7, 0, 0.1], parabola: [0.7, 1, 0.1, 0.3], limes: [1, 1, 0.3, 0.5], quanta: [1, 1, 0.4, 0.6], horizonte: [1, 1, 0.5, 0.65] }, NVN = ["fáceis", "médios", "difíceis"];
   PLANETAS.forEach(function (P) { P.cont.forEach(function (c, ci) { c._p = P.id; c._i = c.k != null ? c.k : ci; c._t = P.cont.length > 1 ? ci / (P.cont.length - 1) : 0; }); });
-  function dzOk(ct) { return !!(ct._p && est()["dz:" + ct._p + ":" + ct._i]); }
+  // ---------- 02/01/2027 (V101): rota por ano. O aluno escolhe o ano na galáxia; cada fase passa a usar só as aulas (etapas) daquele ano.
+  // Fases de anos anteriores ficam abertas como revisão, as de anos seguintes ficam travadas, e Limes e Quanta viram a trilha da graduação.
+  // Sem ano escolhido, tudo funciona como antes. Número = posição da aula no módulo da fase; "23:0" = aula 0 do módulo 23 da mesma disciplina.
+  // O ano de cada aula vem da classificação da própria plataforma (A.ano.de) e o ano do aluno, do perfil dele (A.ano.meu).
+  var ANOS = [[6, "6º ano"], [7, "7º ano"], [8, "8º ano"], [9, "9º ano"], [10, "1º ano do Médio"], [11, "2º ano do Médio"], [12, "3º ano do Médio"], [13, "Graduação"]];
+  // módulos do currículo que não tinham fase entram como etapas extras de uma fase do mesmo assunto: { planeta: { k da fase: [módulos] } }
+  var EXTRA = { abaco: { 5: [23, 24] }, inercia: { 0: [20] } };
+  // ordem preferida da rota no Ensino Médio: [planeta, k da fase], com matemática e física alternadas. Só vale a fase que tem aula daquele ano;
+  // as que faltarem entram depois, na ordem da história. No Fundamental a rota é a ordem da história: Ábaco e depois Inércia.
+  var ROTA_A = {
+    10: [["parabola", 0], ["inercia", 2], ["parabola", 1], ["inercia", 3], ["parabola", 2], ["inercia", 4], ["inercia", 5]], 11: [["parabola", 2], ["inercia", 6], ["parabola", 3], ["inercia", 7], ["parabola", 5], ["parabola", 4]], 12: [["parabola", 4], ["inercia", 8], ["parabola", 6], ["parabola", 7], ["inercia", 9], ["inercia", 1]] };
+  function anoEu() { var a = +est().ano || 0, y = null; if (a === -1 || !A || !A.ano) return 0; try { y = A.ano.meu(); } catch (e) {} if (typeof y === "number" && y >= 6 && y <= 12) return y; return y === "matematica" || y === "fisica" ? 13 : 0; }
+  function anoN(a) { for (var i = 0; i < ANOS.length; i++) if (ANOS[i][0] === a) return ANOS[i][1]; return ""; }
+  function rotN(a) { return a === 13 ? "da graduação" : "do " + anoN(a); }
+  function poeAno(v) { var o = est(), e = v ? 0 : -1; o.ano = e; try { localStorage.setItem("pt_jor", JSON.stringify(o)); } catch (x) {} var G = window.PT_JG; try { if (G && G.pronto()) { var j = G.J(); j.jor = j.jor || {}; j.jor.ano = e; G.salva(j); } } catch (x) {}
+    try { if (v >= 6 && v <= 12) A.ano.salva(v); else if (v === 13 && anoEu() !== 13) A.ano.salva("matematica"); } catch (x) {} }
+  function partes(ct) { if (!ct.c || !ct._p || !A || !A.ano) return null; if (ct._pa !== undefined) return ct._pa;
+    var C = A.C[ct.c], p = {}, n = 0; if (!C || !C.modulos[ct.mi]) return null;
+    [ct.mi].concat((EXTRA[ct._p] || {})[ct._i] || []).forEach(function (mi) { var m = C.modulos[mi]; if (!m) return; for (var i = m.ini; i < m.ini + m.n; i++) { var y = A.ano.de(ct.c, i); y = typeof y === "number" ? y : y === "matematica" || y === "fisica" ? 13 : 0; if (y) { (p[y] = p[y] || []).push(i); n++; } } });
+    return (ct._pa = n ? p : null); }
+  function anosDe(ct) { var p = partes(ct); return p ? Object.keys(p).map(Number).sort(function (a, b) { return a - b; }) : []; }
+  // "rota" (é do ano do aluno), "rev" (anos anteriores), "adi" (anos seguintes) ou "" (sem ano escolhido, ou fase livre)
+  function faixa(ct) { var Y = anoEu(), ys = anosDe(ct); if (!Y || !ys.length) return ""; if (ys.indexOf(Y) >= 0) return "rota"; return ys[0] < Y ? "rev" : "adi"; }
+  function aulasDe(ct) {
+    var C = A.C[ct.c], m = C && C.modulos[ct.mi], T = [], L = [], i; if (!m) return T; for (i = m.ini; i < m.ini + m.n; i++) T.push(i);
+    var f = faixa(ct), Y = anoEu(), p = partes(ct); if (!f || f === "adi") return T;
+    anosDe(ct).forEach(function (y) { if (f === "rota" ? y === Y : y < Y) L = L.concat(p[y]); });
+    return L.length ? L : T; }
+  // a vitória é guardada por ano (dz:planeta:fase:ano), para a fase dividida entre dois anos poder ser vencida de novo no ano seguinte.
+  // A chave antiga, sem ano, é de quem venceu a fase inteira antes da rota por ano: continua valendo para todos os anos.
+  function chA(ct) { return faixa(ct) === "rota" ? ":" + anoEu() : ""; }
+  function dzOk(ct) { if (!ct._p) return false; var o = est(), b = "dz:" + ct._p + ":" + ct._i, f = faixa(ct), Y = anoEu(); if (o[b]) return true;
+    return f === "rota" ? !!o[b + ":" + Y] : f === "adi" ? false : anosDe(ct).some(function (y) { return (!f || y < Y) && o[b + ":" + y]; }); }
+  function feV(o, ct) { var b = "fe:" + ct._p + ":" + ct._i; return !!(o[b] || o[b + chA(ct)]); }
+  function rotaAno() { var Y = anoEu(), L = [], tem = {}; if (!Y) return null;
+    function poe(P, i) { var k = P.id + ":" + i; if (tem[k] || faixa(P.cont[i]) !== "rota") return; tem[k] = 1; L.push({ P: P, i: i }); }
+    (ROTA_A[Y] || []).forEach(function (r) { PLANETAS.forEach(function (P) { if (P.id === r[0]) P.cont.forEach(function (c, i) { if (c._i === r[1]) poe(P, i); }); }); });
+    PLANETAS.forEach(function (P) { if ((P.cap || 1) === 1) P.cont.forEach(function (c, i) { poe(P, i); }); }); return L; }
+  function proxRota() { var L = rotaAno() || []; for (var k = 0; k < L.length; k++) if (!prog(L[k].P.cont[L[k].i]).ok) return L[k]; return null; }
+  function trv(P, ci) { var c = P.cont[ci]; if (faixa(c) === "adi") { var y = anosDe(c)[0]; return y === 13 ? "Fase da graduação" : "Fase do " + anoN(y); } return "Vença antes: " + (P.cont[ci - 1] ? P.cont[ci - 1].n : ""); }
+  function anoTag(c) { var f = faixa(c), ys = anosDe(c), Y = anoEu(); if (!f) return "";
+    var t = f === "rota" ? "Na rota " + rotN(Y) + (ys.length > 1 && ys[ys.length - 1] > Y ? " · continua no " + anoN(ys.filter(function (y) { return y > Y; })[0]) : "") : f === "rev" ? "Revisão · conteúdo do " + anoN(ys[0]) + (ys.filter(function (y) { return y < Y; }).length > 1 ? " ao " + anoN(ys.filter(function (y) { return y < Y; }).pop()) : "") : (ys[0] === 13 ? "Adiante · graduação" : "Adiante · " + anoN(ys[0]));
+    return '<p class="jm-ano ' + f + '">' + t + "</p>"; }
+  (function () { var st = document.createElement("style"); st.textContent = ".ja-ano{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;padding:10px 14px;border:1px solid rgba(127,120,160,.32);border-radius:14px;font-size:14px;line-height:1.35}.ja-ano b{font-weight:700}.ja-ano span{opacity:.78;flex:1 1 220px}.ja-ano select{font:inherit;font-weight:600;padding:8px 12px;border-radius:999px;border:1px solid rgba(127,120,160,.5);background:transparent;color:inherit;min-height:40px}.ja-ano select option{color:#181128;background:#fff}.ja-ano.novo{border-color:#7A54EA;box-shadow:0 0 0 3px rgba(122,84,234,.16)}.jm-ano{display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.01em;border:1px solid currentColor}.jm-ano.rota{color:#7A54EA}.jm-ano.rev{opacity:.7}.jm-ano.adi{opacity:.55}.jg-pl.ja-adi .jg-img{opacity:.45;filter:saturate(.5)}"; document.head.appendChild(st); })();
   function prog(ct) { var r = prog0(ct); if (dzOk(ct)) { r.dz = 1; r.ok = true; if (!r.arc && !r.met) r.st = Math.max(1, r.st || 0); } if (r.ok) r.p = 1; return r; }
   function prog0(ct) {
     if (ct.m) { var val = metV(ct.m), M = MET[ct.m]; return { ok: val >= ct.v, p: Math.min(1, val / ct.v), la: Math.min(val, ct.v), na: ct.v, fe: 0, ne: 0, aulas: [], met: ct.m, val: val, t: M.t + " · meta " + ct.v }; }
     if (ct.j) { var oa = arcP()[ct.j] || {}, N = [], v = 0, es = 0; for (var q = ct.p * 5; q < ct.p * 5 + 5; q++) { var st = oa[q] || 0; if (st) v++; es += st; N.push({ f: q, s: st }); } return { ok: v === 5, p: v / 5, la: v, na: 5, fe: es, ne: 15, aulas: [], niv: N, arc: ct.j, t: JOGO_N[ct.j] + " · desafios " + (ct.p * 5 + 1) + " a " + (ct.p * 5 + 5) }; }
     var C = A.C, m = C[ct.c] && C[ct.c].modulos[ct.mi]; if (!m) return { ok: 0, p: 0, la: 0, na: 0, fe: 0, ne: 0, aulas: [] };
     var exr = A.exr(), la = 0, fe = 0, ne = 0, L = [], T = [0, 0, 0], F = [0, 0, 0];
-    for (var i = m.ini; i < m.ini + m.n; i++) { var a = C[ct.c].aulas[i - 1], lida = A.feita(ct.c, i), n = a[6] || 0, f = 0, pn = [0, 0, 0], nv = a[9] || (a[8] ? "f".repeat(a[8][0]) + "m".repeat(a[8][1]) + "d".repeat(a[8][2]) : "");
+    var AL = aulasDe(ct); for (var ai = 0; ai < AL.length; ai++) { var i = AL[ai], a = C[ct.c].aulas[i - 1], lida = A.feita(ct.c, i), n = a[6] || 0, f = 0, pn = [0, 0, 0], nv = a[9] || (a[8] ? "f".repeat(a[8][0]) + "m".repeat(a[8][1]) + "d".repeat(a[8][2]) : "");
       for (var j = 0; j < n; j++) { var lv = Math.max(0, "fmd".indexOf(nv.charAt(j))); T[lv]++; if (exr[A.ka(ct.c, i) + "-" + j]) { f++; F[lv]++; } else pn[lv]++; }
       if (lida) la++; fe += f; ne += n; L.push({ i: i, t: a[0], lida: lida, f: f, n: n, pn: pn }); }
     // 23/12 (V58): a exigência cresce devagar. Todo planeta pede os fáceis; a parte dos médios e dos difíceis sobe de fase em fase.
     var E = EXIG[ct._p] || [1, 1, 0.3, 0.3], t = ct._t || 0, nec = [T[0], Math.round(T[1] * (E[0] + (E[1] - E[0]) * t)), Math.round(T[2] * (E[2] + (E[3] - E[2]) * t))];
     var falta = 0, min = 0; for (var l = 0; l < 3; l++) { falta += Math.max(0, nec[l] - F[l]); min += nec[l]; }
-    var lidas = la === m.n, e2 = Math.ceil((nec[2] + T[2]) / 2), st = !lidas || falta ? 0 : fe === ne ? 3 : F[0] === T[0] && F[1] === T[1] && F[2] >= e2 ? 2 : 1, px = null;
-    if (!st && ct._p && est()["fe:" + ct._p + ":" + ct._i]) st = 1;  // fase já vencida pela regra antiga continua vencida
+    var lidas = la === AL.length, e2 = Math.ceil((nec[2] + T[2]) / 2), st = !lidas || falta ? 0 : fe === ne ? 3 : F[0] === T[0] && F[1] === T[1] && F[2] >= e2 ? 2 : 1, px = null;
+    if (!st && ct._p && feV(est(), ct)) st = 1;  // fase já vencida pela regra antiga continua vencida
     // próximo passo da fase: primeiro o que falta ler; depois os exercícios, do nível mais fácil que ainda falta
     for (var a1 = 0; a1 < L.length && !px; a1++) if (!L[a1].lida) px = { i: L[a1].i, t: L[a1].t, q: "ler" };
     for (var l1 = 0; l1 < 3 && !px; l1++) if (F[l1] < nec[l1]) for (var a2 = 0; a2 < L.length && !px; a2++) if (L[a2].pn[l1]) px = { i: L[a2].i, t: L[a2].t, q: "exr", nv: l1 };
     for (var l2 = 0; l2 < 3 && !px; l2++) for (var a3 = 0; a3 < L.length && !px; a3++) if (L[a3].pn[l2]) px = { i: L[a3].i, t: L[a3].t, q: "exr", nv: l2 };
-    var tot = m.n + ne, feito = la + fe;
-    return { ok: st > 0, st: st, min: min, falta: falta, nec: nec, fz: F, tt: T, e2: e2, px: px, p: tot ? feito / tot : 0, la: la, na: m.n, fe: fe, ne: ne, aulas: L, t: m.t };
+    var tot = AL.length + ne, feito = la + fe;
+    return { ok: st > 0, st: st, min: min, falta: falta, nec: nec, fz: F, tt: T, e2: e2, px: px, p: tot ? feito / tot : 0, la: la, na: AL.length, fe: fe, ne: ne, aulas: L, t: m.t };
   }
   function planProg(P) { var s = 0, ok = 0, ps = P.cont.map(prog); ps.forEach(function (p) { s += p.p; if (p.ok) ok++; }); return { p: s / P.cont.length, ok: ok, n: P.cont.length, ps: ps }; }
   function retrato(q, pose) {
@@ -787,9 +830,12 @@
   function anel(p, cor) { var r = 46, c = 2 * Math.PI * r; return '<svg class="jg-anel" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="' + r + '" class="t"/><circle cx="50" cy="50" r="' + r + '" class="v" style="stroke:' + cor + ';stroke-dasharray:' + (c * p).toFixed(1) + " " + c.toFixed(1) + '"/></svg>'; }
   function galaxia(main, cap, segue) {
     var CP = CAPS[(cap || 1) - 1], PL = plsDe(CP.id), G = PL.map(planProg), o = est(), tot = 0, okT = 0, nT = 0, cta = "", caps = "", seta = '<svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg>';
-    var pls = PL.map(function (P, k) { var g = G[k]; tot += g.p; okT += g.ok; nT += g.n; var novo = P.cont.some(function (ct, ci) { return g.ps[ci].ok && !o["fe:" + P.id + ":" + P.cont[ci]._i]; }) || (g.ok === g.n && !o["fim:" + P.id]);
-      return '<a class="jg-pl' + (g.ok === g.n ? " feito" : "") + '" href="#' + P.id + '" style="left:' + P.gx + "%;top:" + P.gy + "%;--c:" + P.cor + '"><span class="jg-img">' + anel(g.p, P.cor) + esfera(P, "g") + '</span><span class="jg-rot"><b>' + esc(P.n) + "</b><i>" + g.ok + "/" + g.n + " fases</i>" + (novo ? "<u>Nova cena</u>" : "") + "</span></a>"; }).join("");
+    var pls = PL.map(function (P, k) { var g = G[k]; tot += g.p; okT += g.ok; nT += g.n; var novo = P.cont.some(function (ct, ci) { return g.ps[ci].ok && !feV(o, P.cont[ci]); }) || (g.ok === g.n && !o["fim:" + P.id]);
+      var fxs = P.cont.map(faixa), nr = 0, okr = 0; fxs.forEach(function (f, ci) { if (f === "rota") { nr++; if (g.ps[ci].ok) okr++; } }); var rotulo = !fxs.some(function (f) { return f; }) ? g.ok + "/" + g.n + " fases" : nr ? okr + "/" + nr + " no seu ano" : fxs.indexOf("rev") >= 0 ? "revisão" : P.id === "limes" || P.id === "quanta" ? "graduação" : "anos seguintes";
+      return '<a class="jg-pl' + (g.ok === g.n ? " feito" : "") + (fxs.indexOf("adi") >= 0 && !nr && fxs.indexOf("rev") < 0 ? " ja-adi" : "") + '" href="#' + P.id + '" style="left:' + P.gx + "%;top:" + P.gy + "%;--c:" + P.cor + '"><span class="jg-img">' + anel(g.p, P.cor) + esfera(P, "g") + '</span><span class="jg-rot"><b>' + esc(P.n) + "</b><i>" + rotulo + "</i>" + (novo ? "<u>Nova cena</u>" : "") + "</span></a>"; }).join("");
     var pct = Math.round(tot / PL.length * 100);
+    var Y = CP.id === 1 ? anoEu() : 0, nxG = Y ? proxRota() : null;
+    if (Y) cta = nxG ? '<a class="jp-cta" href="#' + nxG.P.id + "/" + (nxG.i + 1) + '"><small>Rota ' + rotN(Y) + "</small><b>" + esc(nxG.P.n) + " · " + esc(nxG.P.cont[nxG.i].n) + "</b>" + seta + "</a>" : '<a class="jp-cta" href="#' + PL[0].id + '"><small>Rota ' + rotN(Y) + " concluída</small><b>Rever os planetas</b>" + seta + "</a>";
     PL.forEach(function (P, k) { var g = G[k], at = -1, r = REC[P.id] || []; for (var i = 0; i < g.n; i++) if (!g.ps[i].ok) { at = i; break; }
       if (!cta && at >= 0) cta = '<a class="jp-cta" href="#' + P.id + "/" + (at + 1) + '"><small>' + (tot > 0 ? "Continuar a história" : "Começar o capítulo") + "</small><b>" + esc(P.n) + " · " + esc(P.cont[at].n) + "</b>" + seta + "</a>";
       caps += '<a class="jc-c' + (g.ok === g.n ? " feito" : "") + '" href="#' + P.id + '" style="--c:' + P.cor + '"><span class="jc-im"><img' + (P.cap > 1 && !P.mapa ? ' class="prov"' : "") + ' src="' + mapaSrc(P) + '" alt="" loading="lazy" decoding="async">' + esfera(P, "jc-pl") + '</span><span class="jc-tx"><small>Planeta ' + (k + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</small><b>" + esc(P.n) + "</b><em>" + (g.ok === g.n ? rec(P) : esc(P.cr)) + (r[0] ? " · cenário " + esc(itemLoja(r[0]).n) : r[1] ? " · título “" + esc(itemLoja(r[1]).n) + "”" : "") + '</em><span class="jc-pe"><span class="jp-bar"><i style="width:' + (g.p * 100).toFixed(1) + '%"></i></span><i>' + g.ok + " de " + g.n + " fases</i></span></span></a>"; });
@@ -800,6 +846,9 @@
       + '<div class="jh-lado"><div class="jh-pg"><span><b>' + pct + "% do capítulo</b><em>" + okT + " de " + nT + ' fases</em></span><span class="jp-bar"><i style="width:' + pct + '%"></i></span></div><div class="jh-ac">' + cta + (vCap(CP) ? '<button class="jv-vd" type="button" data-prol><span class="jv-vc"><img alt="" src="' + vCapa(CP.pk) + '"><i>' + PLAY + "</i></span><span><b>Assistir ao vídeo</b><small>Abertura do capítulo · " + dura(VIDEOS[CP.pk].s) + "</small></span></button>" : "") + '<span class="jh-ls">' + (vCap(CP) ? "" : '<button class="jh-ln" type="button" data-prol>Rever o prólogo</button>') + '<a class="jh-ln" href="' + R + (CP.id === 3 ? 'flashcards/">Abrir Revisar' : CP.id === 2 ? 'arcade/">Abrir o Arcade' : 'arcade/">Treinar no Arcade') + "</a></span></div></div></header>"
       + '<div class="jg-mapa c' + CP.id + '">' + cartaGal(CP.id) + pls + "</div></div>"
       + '<div class="jc-cab"><h2>Planetas do capítulo</h2><p>' + CP.pl + '</p></div><div class="jc">' + caps + "</div></section>";
+    if (CP.id === 1) { var ba = document.createElement("div"), ya = anoEu(), tl = main.querySelector(".jg-tela"); ba.className = "ja-ano" + (ya || +est().ano === -1 ? "" : " novo");
+      ba.innerHTML = "<b>" + (ya ? "Sua rota" : "Em que ano você está?") + "</b><span>" + (ya ? "As fases mostram as etapas " + rotN(ya) + ". Anos anteriores ficam abertos como revisão." : "Escolha o ano e a jornada mostra só as etapas e os exercícios do que você estuda agora.") + '</span><select aria-label="Ano que você está estudando"><option value="0">Todos os anos</option>' + ANOS.map(function (a) { return '<option value="' + a[0] + '"' + (a[0] === ya ? " selected" : "") + ">" + a[1] + "</option>"; }).join("") + "</select>";
+      tl.parentNode.insertBefore(ba, tl); ba.querySelector("select").onchange = function () { poeAno(+this.value); galaxia(main, cap, false); }; }
     var tp = CP.id === 1 ? "Prólogo" : CP.k + " · Prólogo";
     var abreProl = vCap(CP) ? function (f, gesto) { filme(vCap(CP), f, gesto); } : function (f) { cena(CP.prol, IMG + "ponte.webp", tp, f); };
     main.querySelector("[data-prol]").onclick = function () { abreProl(null, true); };
@@ -816,16 +865,18 @@
     return h; }
   function planeta(main, P, sel, anim, segue) {
     var o = est(), g = planProg(P), k = PLANETAS.indexOf(P), atual = -1, abre = sel != null && sel >= 0 && sel < P.cont.length;
-    for (var i = 0; i < P.cont.length; i++) if (!g.ps[i].ok) { atual = i; break; }
-    var prox = atual < 0 ? P.cont.length - 1 : atual;
-    var aberto = function (ci) { return ci === 0 || g.ps[ci - 1].ok || (!g.ps[ci].met && (g.ps[ci].ok || g.ps[ci].p > 0)); };
+    var FX = P.cont.map(faixa), comAno = FX.some(function (f) { return f; }), RA = comAno ? rotaAno() || [] : null, nxR = comAno ? proxRota() : null;
+    if (comAno) { RA.some(function (r) { if (r.P === P && !g.ps[r.i].ok) { atual = r.i; return true; } return false; }); if (atual < 0) for (var i0 = 0; i0 < P.cont.length; i0++) if (FX[i0] === "rev" && !g.ps[i0].ok) { atual = i0; break; } }
+    else for (var i = 0; i < P.cont.length; i++) if (!g.ps[i].ok) { atual = i; break; }
+    var prox = atual < 0 ? (comAno && FX.indexOf("adi") >= 0 && FX.lastIndexOf("rota") >= 0 ? FX.lastIndexOf("rota") : comAno && FX.indexOf("adi") === 0 ? 0 : P.cont.length - 1) : atual;
+    var aberto = function (ci) { if (FX[ci]) return FX[ci] !== "adi"; return ci === 0 || g.ps[ci - 1].ok || (!g.ps[ci].met && (g.ps[ci].ok || g.ps[ci].p > 0)); };
     var ult = anim && anim.length ? anim[anim.length - 1] : -1, anda = ult >= 0 && atual === ult + 1 && !!ROTAS[P.id];  // V87: a personagem vai caminhar de "ult" até a fase atual
     var nos = P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe";
       return '<button type="button" class="jp-no ' + cl + (anda && ci === atual ? " espera" : "") + '" data-ci="' + ci + '" aria-label="Fase ' + (ci + 1) + ": " + esc(c.n) + (p.ok ? ", vencida" : cl === "fe" ? ", bloqueada" : "") + '" style="left:' + c.x + "%;top:" + c.y + '%"><span class="jp-md"><b>' + (ci + 1) + "</b>" + (p.ok ? '<i class="jp-sl"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>' : cl === "fe" || (anda && ci === atual) ? '<i class="jp-sl"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></i>' : "") + "</span>" + (p.ok ? '<span class="jp-e3" aria-hidden="true">' + [1, 2, 3].map(function (k) { return '<i class="' + (k <= (p.st || (p.arc ? Math.max(1, Math.round(p.fe / 5)) : 3)) ? "on" : "") + '">★</i>'; }).join("") + "</span>" : "") + '<span class="jp-nm">' + esc(c.n) + "</span></button>" + (vFase(P, ci) ? '<button type="button" class="jp-fv ' + cl + '" data-fv="' + ci + '" title="Assistir ao vídeo da fase" aria-label="Assistir ao vídeo da fase ' + (ci + 1) + ": " + esc(c.n) + '" style="left:' + c.x + "%;top:" + c.y + '%">' + PLAY + "<span>Vídeo</span></button>" : ""); }).join("");
     main.innerHTML = '<section class="jp" style="--c:' + P.cor + '"><div class="jp-tela">'
       + '<header class="jp-hud"><div class="jp-id"><a class="jp-vol" href="#' + capDe(P).h + '" aria-label="Voltar para a galáxia"><svg viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></a>' + esfera(P, "cab") + '<div class="jp-tit"><p class="jg-k">' + capDe(P).k + " · Planeta " + (plsDe(P.cap || 1).indexOf(P) + 1) + " · " + esc(P.sub.split(" · ")[0]) + "</p><h1" + (P.n.length > 10 ? ' class="nm-lg"' : "") + ">" + esc(P.n) + "</h1></div>" + (vPlan(P) || vCap(capDe(P)) ? '<button class="jp-vd' + (vPlan(P) ? "" : " cap") + '" type="button" data-vcap aria-label="Assistir ao vídeo do ' + (vPlan(P) ? "planeta" : "capítulo") + '"><i>' + PLAY + "</i><span>Vídeo do " + (vPlan(P) ? "planeta" : "capítulo") + "</span></button>" : "") + '<a class="jp-ep" href="#episodios" aria-label="Episódios" title="Todos os episódios"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h7M4 18h7M15 11.5v8l6-4z"/></svg><span>Episódios</span></a></div>'
       + '<div class="jh-lado"><div class="jh-pg"><span><b>' + (g.ok === g.n ? rec(P) : esc(P.cr)) + "</b><em>" + g.ok + " de " + g.n + ' fases</em></span><span class="jh-seg">' + g.ps.map(function (p, k) { return '<i class="' + (p.ok ? "fz" : k === atual ? "at" : "") + '"></i>'; }).join("") + "</span></div>"
-      + '<div class="jh-ac"><button class="jp-cta" type="button" data-cont><small>' + (atual < 0 ? "Planeta restaurado" : "Jogar a próxima fase") + "</small><b>" + esc(P.cont[prox].n) + '</b><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button><span class="jh-ls"><button class="jh-ln" type="button" data-intro>Assistir à história</button>' + (g.ok === g.n ? '<button class="jh-ln" type="button" data-fim>Rever o desfecho</button>' : "") + "</span></div></div></header>"
+      + '<div class="jh-ac"><button class="jp-cta" type="button" data-cont><small>' + (atual < 0 ? (comAno && FX.indexOf("adi") >= 0 ? (FX.indexOf("rota") >= 0 || FX.indexOf("rev") >= 0 ? "Fases do seu ano vencidas" : "Fora da rota do seu ano") : "Planeta restaurado") : "Jogar a próxima fase") + "</small><b>" + esc(P.cont[prox].n) + '</b><svg viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button><span class="jh-ls"><button class="jh-ln" type="button" data-intro>Assistir à história</button>' + (g.ok === g.n ? '<button class="jh-ln" type="button" data-fim>Rever o desfecho</button>' : "") + "</span></div></div></header>"
       + '<div class="jp-palco">' + '<div class="jp-rol"><div class="jp-mapa">' + cartaPl(P, g) + '<svg class="jp-rota" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">' + rotas(P, g, atual, anda) + "</svg>" + nos + '<span class="jp-eu" aria-hidden="true"><u></u><b><img alt=""></b></span></div></div>'
       + '<aside class="jp-pain" aria-live="polite"></aside></div><div class="jp-doca" aria-live="polite"></div><p class="jp-leg"><em>Toque numa fase do mapa para abrir</em><span><i class="at"></i>Atual</span><span><i class="ab"></i>Aberta</span><span><i class="ok"></i>Vencida</span><span><i class="fe"></i>Bloqueada</span></p></div>'
       + trilha(P, g, o) + '<div class="jc-cab"><h2>Fases</h2><p>Na ordem. ' + capDe(P).como + "</p>" + '</div><ol class="jfs">' + P.cont.map(function (c, ci) { var p = g.ps[ci], cl = p.ok ? "ok" : ci === atual ? "at" : aberto(ci) ? "ab" : "fe"; return '<li' + (vFase(P, ci) ? ' class="tem-v"' : "") + '><button type="button" class="jf-c ' + cl + '" data-fi="' + ci + '"><span class="jf-n">' + (p.ok ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : cl === "fe" ? '<svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></svg>' : ci + 1) + '</span><span class="jf-t"><b>' + esc(c.n) + "</b><small>" + esc(p.t || "") + '</small></span><span class="jp-bar"><i style="width:' + (p.p * 100).toFixed(1) + '%"></i></span><i>' + (cl === "fe" ? "Bloqueada" : p.met ? p.la + "/" + p.na + " " + MET[p.met].u : p.arc ? p.la + "/5 desafios · " + p.fe + "/15 estrelas" : (p.st ? "★★★".slice(0, p.st) + " · " : "") + p.la + "/" + p.na + " aulas · " + p.fe + "/" + p.ne + " exercícios") + "</i>" + '<u class="jf-rc">' + (p.ok ? "Vencida" : cl === "fe" ? "" : "+40 fótons" + (ci + 1 === Math.ceil(g.n / 2) ? " · baú" : ci + 1 === g.n ? " · cristal" : "")) + '</u><svg class="jf-sv" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>' + (vFase(P, ci) ? '<button type="button" class="jf-fv" data-fv="' + ci + '" aria-label="Assistir ao vídeo da fase ' + (ci + 1) + '">' + PLAY + "<span>Ver vídeo</span></button>" : "") + "</li>"; }).join("") + "</ol></section>";
@@ -845,7 +896,7 @@
     function doca(ci) {
       var c = P.cont[ci], p = g.ps[ci], lib = aberto(ci), s = 5, bx = (c.x / 100 * s - .5) / (s - 1) * 100, by = ((c.y - 6) / 100 * s - .5) / (s - 1) * 100;
       var falta = !p.ok ? (p.arc ? "3 quebra-cabeças para abrir" : "5 lacres para abrir") : p.met ? p.la + " de " + p.na : p.arc ? p.la + " de 5 desafios" : p.la + " de " + p.na + " aulas" + (p.min ? " · " + Math.max(0, p.min - p.falta) + " de " + p.min + " exercícios" : "");
-      dc.innerHTML = '<button type="button" class="jd-a" data-det aria-label="Ver os detalhes da fase"><span class="jd-im" style="background-image:url(' + mapaSrc(P) + ");background-position:" + Math.max(0, Math.min(100, bx)).toFixed(1) + "% " + Math.max(0, Math.min(100, by)).toFixed(1) + '%"></span><span class="jd-tx"><small>Fase ' + (ci + 1) + " de " + g.n + (p.ok ? " · vencida" : "") + "</small><b>" + esc(c.n) + "</b><em>" + (lib ? falta : "Vença antes: " + esc(P.cont[ci - 1].n)) + '</em><span class="jp-bar"><i style="width:' + (p.p * 100).toFixed(0) + '%"></i></span></span><span class="jd-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span></button>'
+      dc.innerHTML = '<button type="button" class="jd-a" data-det aria-label="Ver os detalhes da fase"><span class="jd-im" style="background-image:url(' + mapaSrc(P) + ");background-position:" + Math.max(0, Math.min(100, bx)).toFixed(1) + "% " + Math.max(0, Math.min(100, by)).toFixed(1) + '%"></span><span class="jd-tx"><small>Fase ' + (ci + 1) + " de " + g.n + (p.ok ? " · vencida" : "") + "</small><b>" + esc(c.n) + "</b><em>" + (lib ? falta : esc(trv(P, ci))) + '</em><span class="jp-bar"><i style="width:' + (p.p * 100).toFixed(0) + '%"></i></span></span><span class="jd-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span></button>'
         + (p.ok && g.ok >= g.n && proxPlaneta(P) ? '<a class="jd-go" href="#' + proxPlaneta(P).id + '"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span>Próximo planeta: ' + esc(proxPlaneta(P).n) + "</span></a>" : "")
         + (vFase(P, ci) ? '<button type="button" class="jd-vd" data-vf>' + PLAY + "<span>Assistir ao vídeo da fase</span><small>" + dura(VIDEOS[P.id + "-" + (ci + 1)].s) + "</small></button>" : "")
         + (lib ? '<button type="button" class="jd-go' + (p.ok ? " lin" : "") + '" data-joga><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span>' + (p.ok ? "Jogar de novo" : "Jogar") + "</span></button>" : '<button type="button" class="jd-go lin" data-atual><span>Ir para a fase atual</span></button>');
@@ -885,18 +936,18 @@
     // cenas pendentes: chegada, fases vencidas, desfecho do planeta
     var L = [], ganhas = [];
     if (!o["in:" + P.id]) L.push({ v: vPlan(P), f: P.intro, bg: lugar(P, null, "in"), t: P.n, dep: function () { marca("in:" + P.id); } });
-    P.cont.forEach(function (c, ci) { if (g.ps[ci].ok && !o["fe:" + P.id + ":" + P.cont[ci]._i]) L.push({ f: c.fe, bg: lugar(P, ci, "fe"), t: "Fase vencida · " + c.n, dep: function () { ganhas.push(ci); marca("fe:" + P.id + ":" + P.cont[ci]._i); premia(40, 20, "Fase vencida: " + c.n, (g.ps[ci].met ? "Lacres abertos. A tripulação avança." : g.ps[ci].arc ? "Quebra-cabeças resolvidos. A tripulação avança." : "Lacres abertos. A tripulação avança.")); } }); });
+    P.cont.forEach(function (c, ci) { if (g.ps[ci].ok && !feV(o, P.cont[ci])) L.push({ f: c.fe, bg: lugar(P, ci, "fe"), t: "Fase vencida · " + c.n, dep: function () { ganhas.push(ci); marca("fe:" + P.id + ":" + P.cont[ci]._i + chA(P.cont[ci])); premia(40, 20, "Fase vencida: " + c.n, (g.ps[ci].met ? "Lacres abertos. A tripulação avança." : g.ps[ci].arc ? "Quebra-cabeças resolvidos. A tripulação avança." : "Lacres abertos. A tripulação avança.")); } }); });
     if (g.ok >= Math.ceil(g.n / 2) && !o["meio:" + P.id]) L.push({ f: [["pi", "", "Metade de " + P.n + " mapeada. Detectei um baú no caminho. Probabilidade de ser armadilha: 2%. Abrindo mesmo assim."]], bg: lugar(P, prox, "fe"), t: "Baú do meio do caminho", dep: function () { marca("meio:" + P.id); entrega([["ampulheta", 1]], 100, 0, "Baú do meio do caminho · " + P.n); } });
     if (g.ok === g.n && !o["fim:" + P.id]) L.push({ f: P.fim, bg: lugar(P, null, "fim"), t: P.cr + vb(P), dep: function () { marca("fim:" + P.id); entrega([["cartao", 1]], 150, 40, P.cr + vb(P) + (P.cap > 1 ? " · título liberado na Loja" : " · cenário e título liberados na Loja")); } });
     if (L.length) fila(L, function () { if (ganhas.length) { planeta(main, P, null, ganhas, true); } else planeta(main, P, abre ? sel : null, null, segue); });
-    else if (segue) avanca(main, P, prox, atual < 0, !!(anim && anim.length), joga);
+    else if (segue) avanca(main, P, prox, comAno ? !nxR || nxR.P !== P : atual < 0, !!(anim && anim.length), joga);
   }
   function CEL() { return window.matchMedia("(max-width:860px),(orientation:landscape) and (max-height:540px)").matches; }
   // altura da tela de jogo no celular: do cabeçalho até a barra de baixo
   function altura(t) { function f() { if (!t.isConnected) return removeEventListener("resize", f); var nb = [].filter.call(document.querySelectorAll(".pt-bnav,.ax-rail"), function (x) { return x.offsetHeight; })[0], z = t.currentCSSZoom || 1, y = 0; if (z === 1) for (var e = t; e; e = e.offsetParent) y += e.offsetTop; else y = t.getBoundingClientRect().top + window.scrollY;  // offsetTop: a animação de entrada desloca o retângulo
     t.style.setProperty("--jp-h", Math.round((innerHeight - y - (nb ? innerHeight - nb.getBoundingClientRect().top : 0)) / z) + "px"); } f(); setTimeout(f, 60); setTimeout(f, 700); addEventListener("resize", f); }
   // ---------- 28/12 (V74): a história anda sozinha. Venceu a fase: fala de vitória, recompensa, o pino caminha no mapa e a próxima fase abre com o diálogo dela.
-  function proxPlaneta(P) { var i = PLANETAS.indexOf(P), L = PLANETAS.slice(i + 1).concat(PLANETAS.slice(0, i)); return L.filter(function (Q) { var g = planProg(Q); return g.ok < g.n; })[0] || null; }
+  function proxPlaneta(P) { if (anoEu()) { var nx = proxRota(); return nx && nx.P !== P ? nx.P : null; } var i = PLANETAS.indexOf(P), L = PLANETAS.slice(i + 1).concat(PLANETAS.slice(0, i)); return L.filter(function (Q) { var g = planProg(Q); return g.ok < g.n; })[0] || null; }
   function avanca(main, P, prox, fimPl, veio, joga) {
     var Q = fimPl ? proxPlaneta(P) : null, SEG = veio ? 5 : 3.5, tela = main.querySelector(".jp-tela"); if (fimPl && !Q) return;
     var t0 = Date.now(); (function espera() { if (!tela.isConnected) return; var ob = document.querySelector(".j-obt:not(.sai)"); if (ob && Date.now() - t0 > 3600) { t0 = Date.now(); ob.click(); }  // a recompensa aparece e sai sozinha
@@ -926,7 +977,7 @@
   function perguntas(P, c, b) {
     var ms = c.c ? [c] : [], G = [];
     if (!ms.length) (REVE[P.id] || ["abaco"]).forEach(function (id) { PLANETAS.forEach(function (Q) { if (Q.id === id) Q.cont.forEach(function (x) { if (x.c) ms.push(x); }); }); });
-    ms.forEach(function (x) { var m = A.C[x.c] && A.C[x.c].modulos[x.mi]; if (!m) return; for (var i = m.ini; i < m.ini + m.n; i++) { var k = A.ka(x.c, i), d = b[k]; if (d && d.q && d.q.length) G.push(mistura(d.q.map(function (q, j) { return { k: k + "-" + j, q: q, a: A.C[x.c].aulas[i - 1][0], c: x.c, i: i }; }))); } });
+    ms.forEach(function (x) { var m = A.C[x.c] && A.C[x.c].modulos[x.mi]; if (!m) return; aulasDe(x).forEach(function (i) { var k = A.ka(x.c, i), d = b[k]; if (d && d.q && d.q.length) G.push(mistura(d.q.map(function (q, j) { return { k: k + "-" + j, q: q, a: A.C[x.c].aulas[i - 1][0], c: x.c, i: i }; }))); }); });
     if (c.c) { } else mistura(G);
     var L = []; for (var r = 0; G.some(function (g) { return g[r]; }); r++) G.forEach(function (g) { if (g[r]) L.push(g[r]); });  // uma de cada aula, na ordem da fase, depois a segunda rodada
     return L.filter(function (x) { return !DZ_VIU[x.k]; }).concat(L.filter(function (x) { return DZ_VIU[x.k]; }));
@@ -965,7 +1016,7 @@
       if (/^[1-5]$/.test(e.key) && !resp) b = cx.querySelectorAll("[data-r]")[+e.key - 1]; else if (e.key === "Enter" && resp && document.activeElement !== cx.querySelector("[data-px]")) b = cx.querySelector("[data-px]"); if (b) { e.preventDefault(); b.click(); } }
     document.addEventListener("keydown", tecla, true);
     function vence() {
-      resp = true; if (!ja) marca("dz:" + P.id + ":" + c._i); fala(sorte(FALAS.fim), "comemora"); ov.classList.add("venceu");
+      resp = true; if (!ja) marca("dz:" + P.id + ":" + c._i + chA(c)); fala(sorte(FALAS.fim), "comemora"); ov.classList.add("venceu");
       cx.innerHTML = '<div class="dsf-fim"><span class="dsf-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h2>' + (ja ? "Desafio vencido de novo" : "Lacres abertos") + "</h2><p>" + (ja ? "Você treinou mais uma vez em " + esc(c.n) + "." : esc(c.n) + " voltou ao normal.") + '</p><button type="button" class="dsf-bt" data-px>' + (ja ? "Voltar ao mapa" : "Continuar a história") + SX + "</button></div>";
       var b = cx.querySelector("[data-px]"); b.onclick = function () { sai(true); }; b.focus({ preventScroll: true });
     }
@@ -1060,10 +1111,10 @@
       o.ac = { href: u(prox), k: p.ok ? "Fase vencida · jogar de novo" : "Próximo passo · desafio " + (prox + 1), t: "Jogar " + JOGO_N[c.j], at: "data-arc" };
       o.lt = "Desafios desta fase (5)"; o.lista = p.niv.map(function (x) { return '<li class="' + (x.s ? "jp-fez" : "") + '"><a data-arc href="' + u(x.f) + '"><span class="jp-ck">' + (x.s ? CK : x.f + 1) + '</span><span class="jp-at">Desafio ' + (x.f + 1) + (x.f % 5 === 4 ? " · chefe" : "") + "</span><small>" + (x.s ? "★★★".slice(0, x.s) + "☆☆☆".slice(0, 3 - x.s) : "a vencer") + "</small></a></li>"; }).join("");
     } else { var px = p.px, ur = function (x, q) { return A.aulaUrl(c.c, x) + (q === "exr" ? "#exercicios" : ""); };
-      o.objs.push({ t: "Ler as " + p.na + " aulas", a: p.la, b: p.na }); if (p.ne) for (var l = 0; l < 3; l++) if (p.nec[l]) o.objs.push({ t: (p.nec[l] === p.tt[l] ? "Fazer os " + p.nec[l] : "Fazer " + p.nec[l] + " dos " + p.tt[l]) + " exercícios " + NVN[l], a: Math.min(p.fz[l], p.nec[l]), b: p.nec[l] });
+      o.objs.push({ t: p.na === 1 ? "Ler a aula" : "Ler as " + p.na + " aulas", a: p.la, b: p.na }); if (p.ne) for (var l = 0; l < 3; l++) if (p.nec[l]) o.objs.push({ t: (p.nec[l] === p.tt[l] ? "Fazer os " + p.nec[l] : "Fazer " + p.nec[l] + " dos " + p.tt[l]) + " exercícios " + NVN[l], a: Math.min(p.fz[l], p.nec[l]), b: p.nec[l] });
       o.nota = !p.ne ? "" : p.st === 3 ? "Três estrelas: todos os " + p.ne + " exercícios feitos." : p.st ? estrelas(p.st) + " Próxima estrela: " + (p.st === 1 ? "todos os fáceis e médios" + (p.e2 ? " e " + p.e2 + " difíceis" : "") : "todos os " + p.ne + " exercícios") + ". Você fez " + p.fe + "." : "Travou no desafio? As aulas ensinam tudo o que ele cobra. Quem completa o estudo ganha a segunda e a terceira estrelas.";
       if (px) o.ac = { href: ur(px.i, px.q), k: (p.ok ? "Fase vencida · buscar mais estrelas" : "Próximo passo") + " · " + (px.q === "ler" ? "ler a aula" : "fazer os exercícios" + (px.nv != null ? " " + NVN[px.nv] : "")), t: px.t, at: "data-au" };
-      o.lt = "Aulas desta fase (" + p.na + ")"; o.lista = p.aulas.map(function (x, k) { var ok = x.lida && x.f === x.n, at = px && px.i === x.i;
+      o.lt = (faixa(c) ? "Etapas desta fase (" : "Aulas desta fase (") + p.na + ")"; o.lista = p.aulas.map(function (x, k) { var ok = x.lida && x.f === x.n, at = px && px.i === x.i;
         return '<li class="' + (ok ? "jp-fez" : "") + (at ? " jp-vez" : "") + '"><a data-au href="' + ur(x.i, x.lida && x.f < x.n ? "exr" : "") + '"><span class="jp-ck">' + (ok ? CK : k + 1) + '</span><span class="jp-at">' + esc(x.t) + (at ? "<em>" + (px.q === "ler" ? "Comece por aqui" : "Continue os exercícios") + "</em>" : "") + '</span><span class="jp-st"><i class="' + (x.lida ? "fz" : "") + '">' + (x.lida ? "Lida" : "Ler") + "</i>" + (x.n ? '<i class="' + (x.f === x.n ? "fz" : x.f ? "mei" : "") + '">' + x.f + "/" + x.n + ' exerc.<u style="width:' + (x.f / x.n * 100).toFixed(0) + '%"></u></i>' : "") + "</span></a></li>"; }).join("");
     }
     return o;
@@ -1077,7 +1128,8 @@
     el.className = "jp-pain on" + (c.x > 56 ? " esq" : "");
     el.innerHTML = '<button class="jp-x" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="jp-ct jp-mis">'
       + '<div class="jm-ft' + (vf ? " vd" : "") + '" style="background-image:url(' + (vf ? vCapa(vf.id) : mapaSrc(P)) + ");background-position:" + (vf ? "50% 50%;--x:" : "") + foco(c.x, 3.2) + "% " + foco(c.y - 9, 3.2) + '%"><span class="jm-nu ' + (p.ok ? "fz" : lib ? "at" : "") + '">' + (ci + 1) + '</span>' + (vf ? '<button type="button" class="jm-cp" data-vf tabindex="-1" aria-hidden="true"><i>' + PLAY + "</i></button>" : "") + '</div><p class="jm-f">Fase ' + (ci + 1) + " de " + P.cont.length + (p.ok ? " · vencida" : lib ? "" : " · bloqueada") + "</p><h2>" + esc(c.n) + '</h2><p class="jp-di">' + esc((p.t || "").split(" · ")[0]) + "</p>"
-      + (p.ok || lib ? "" : '<p class="jm-sel fe"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Bloqueada: vença antes <b>' + esc(P.cont[ci - 1].n) + "</b></p>")
+      + anoTag(c)
+      + (p.ok || lib ? "" : '<p class="jm-sel fe"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>' + (faixa(c) === "adi" ? esc(trv(P, ci)) + ". Para jogar, troque o seu ano na galáxia." : "Bloqueada: vença antes <b>" + esc(P.cont[ci - 1] ? P.cont[ci - 1].n : "") + "</b>") + "</p>")
       + (vf ? '<button type="button" class="jm-vd" data-vf><i>' + PLAY + "</i><span><small>" + dura(VIDEOS[vf.id].s) + " de história, com som</small><b>Assistir ao vídeo da fase</b></span></button>" : "")
       + (lib ? '<a class="jm-ac" href="#' + P.id + "/" + (ci + 1) + '" data-dz><span><small>' + (p.arc ? "3 quebra-cabeças" : "5 lacres") + "</small><b>" + (p.ok ? "Jogar de novo" : "Jogar a fase") + "</b></span>" + seta + "</a>" : "")
       + '<p class="jm-rc"><i>✦</i>' + (p.ok ? "Você recebeu " : "Vale ") + premio + "</p>"
@@ -1102,8 +1154,9 @@
   function retoma() {
     var u = []; try { u = (localStorage.getItem("pt_jor_ult") || "").split("/"); } catch (e) {}
     var U = PLANETAS.filter(function (P) { return P.id === u[0]; })[0], L = PLANETAS.slice(), r = null;
-    if (U && u[1]) { var cu = U.cont[+u[1] - 1]; if (cu && !prog(cu).ok) return { P: U, i: +u[1] - 1 }; L = [U].concat(plsDe(U.cap || 1), L); }
-    L.some(function (P) { return P.cont.some(function (c, i) { if (prog(c).ok) return false; r = { P: P, i: i }; return true; }); });
+    if (U && u[1]) { var cu = U.cont[+u[1] - 1]; if (cu && !prog(cu).ok && faixa(cu) !== "adi") return { P: U, i: +u[1] - 1 }; L = [U].concat(plsDe(U.cap || 1), L); }
+    if (anoEu()) { var nx = proxRota(); if (nx) return nx; }
+    L.some(function (P) { return P.cont.some(function (c, i) { if (prog(c).ok || faixa(c) === "adi") return false; r = { P: P, i: i }; return true; }); });
     return r;
   }
   function guardaProx() { try { var r = retoma(), P = r ? r.P : PLANETAS[0], ok = 0, n = 0; plsDe(P.cap || 1).forEach(function (q) { var g = planProg(q); ok += g.ok; n += g.n; }); localStorage.setItem("pt_jor_prox", JSON.stringify({ t: r ? P.n + " · " + P.cont[r.i].n : "Rever os planetas", cap: P.cap || 1, h: "", ok: ok, tot: n, id: P.id, pl: P.n, cor: P.cor, f: r ? P.cont[r.i].n : "", i: r ? r.i : 0, n: P.cont.length, x: r ? P.cont[r.i].x : 50, y: r ? P.cont[r.i].y : 50, v: r ? P.cont.map(function (c) { return prog(c).ok ? 1 : 0; }) : [] })); } catch (e) {} }
@@ -1123,5 +1176,5 @@
     setTimeout(function () { bancoQ().catch(function () {}); }, 2500);
     rota(main, true); window.addEventListener("hashchange", function () { rota(main); });
   };
-  window.PT_JORNADA_TESTE = { desafio: function (P, i, f) { return desafio(P, i, f || function () {}); }, PLANETAS: PLANETAS, PROLOGO: PROLOGO, prog: function (ct) { return prog(ct); }, lugar: function (P, i, t) { return lugar(P, i, t); }, cena: function (f, bg, t, fim) { return cena(f, bg || IMG + "ponte.webp", t, fim); } };
+  window.PT_JORNADA_TESTE = { rota: function () { return rotaAno(); }, faixa: function (c) { return faixa(c); }, desafio: function (P, i, f) { return desafio(P, i, f || function () {}); }, PLANETAS: PLANETAS, PROLOGO: PROLOGO, prog: function (ct) { return prog(ct); }, lugar: function (P, i, t) { return lugar(P, i, t); }, cena: function (f, bg, t, fim) { return cena(f, bg || IMG + "ponte.webp", t, fim); } };
 })();
